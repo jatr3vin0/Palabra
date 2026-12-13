@@ -178,7 +178,7 @@ export const calle: GameDef = {
     const colsC = ["#ff6b6b", "#4dabf7", "#ffd43b", "#9775fa", "#51cf66", "#ff922b"];
     const lanes: Lane[] = [];
     for (let r = 1; r <= 5; r++) {
-      const dir = r % 2 ? 1 : -1, v = rand(90, 160);
+      const dir = r % 2 ? 1 : -1, v = rand(80, 135);
       const n = 2, gap = 960 / n, off = rand(0, 300);
       lanes[r] = { dir, v, cars: Array.from({ length: n }, (_, i) => ({ x: ((off + i * gap) % 960) - 120, col: colsC[(r * 2 + i) % 6] })) };
     }
@@ -205,7 +205,7 @@ export const calle: GameDef = {
       for (const car of L.cars) for (let t = 0; t <= within; t += 0.1) {
         let x = car.x + L.dir * L.v * t;
         x = ((x + 120) % 960 + 960) % 960 - 120;
-        if (Math.abs(x - px) < CW / 2 + 50) return false;
+        if (Math.abs(x - px) < CW / 2 + 36) return false;
       }
       return true;
     };
@@ -231,7 +231,7 @@ export const calle: GameDef = {
         }
         if (me.r >= 1 && me.r <= 5 && me.hop === 0) {
           const px = me.tx;
-          for (const car of lanes[me.r].cars) if (Math.abs(car.x - px) < CW / 2 + 22) { ctx.hurt(px, me.ty); place(); break; }
+          for (const car of lanes[me.r].cars) if (Math.abs(car.x - px) < CW / 2 + 10) { ctx.hurt(px, me.ty); place(); break; }
         }
       },
       draw(g) {
