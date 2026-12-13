@@ -285,6 +285,13 @@ export function QuestApp(): ReactNode {
                   <button aria-label="Armadura" className={`${BTN2} relative !rounded-full !p-1 !text-[30px] ${upgradable().length ? "animate-pulse ring-4 ring-amber-300" : "ring-2 ring-amber-300"}`} onClick={() => { setShop(true); hub.current?.setFrozen(true); say(T.armor); }}><HeroPic face className="h-[48px] w-[48px] rounded-full" />{upgradable().length ? <span className="absolute -right-1 -top-2 rounded-full bg-amber-400 px-1.5 text-[16px] font-extrabold text-amber-950">⬆</span> : null}</button>
                   <button aria-label="Ajustes" className={`${BTN2} !px-4 !py-2 !text-[30px]`} onClick={() => { setSettings(true); hub.current?.setFrozen(true); }}>⚙️</button>
                 </div>
+                {PIECES.some((d) => tierOf(d.id) > 0) && (
+                  <div aria-label="Mi armadura" className="pointer-events-none absolute left-2 top-[88px] flex flex-col gap-1 rounded-2xl bg-slate-900/45 p-1">
+                    {PIECES.map((d) => { const t = tierOf(d.id); return (
+                      <div key={d.id} className="relative"><PieceIcon piece={d.id} tier={t || 1} size={38} dim={!t} /><span className="absolute -bottom-0.5 -right-0.5 rounded-full bg-amber-300 px-1 text-[13px] font-extrabold leading-tight text-amber-950">{t || "–"}</span></div>
+                    ); })}
+                  </div>
+                )}
                 {!dialog && !shop && !path && !missionsOpen && !settings && !cross && !celeste && (
                   <div className="absolute bottom-4 left-0 right-0 text-center text-[22px] font-bold text-white drop-shadow-[0_2px_4px_rgba(0,0,0,.6)]">
                     Toca el camino para caminar · Busca a la gente con ❗
