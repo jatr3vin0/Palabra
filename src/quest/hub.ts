@@ -8,6 +8,7 @@ import { backdrop, clamp, cloud, emoji, hills, lerp, lin, NPC_LOOKS, PAL, person
 import { DH, DW, type Dir, type Pt, type Scene } from "./engine";
 import { S } from "./store";
 
+import { VILLAGES, type Village } from "./villageData";
 export const WH = 5600;
 export type Npc = { id: string; name: string; game: string; y: number; side: -1 | 1; look: Look; greet: { es: string; en: string } };
 export type Zone = { id: string; es: string; en: string; y0: number; y1: number; pal: keyof typeof PAL; say: string };
@@ -32,6 +33,8 @@ export const NPCS: Npc[] = [
   { id: "evangelista", name: "Evangelista", game: "globos", y: 5350, side: 1, look: L(0), greet: { es: "¡Hola, peregrino! Sigue la luz.", en: "Hello, pilgrim! Follow the light." } },
   { id: "obstinado", name: "Obstinado", game: "topos", y: 5100, side: -1, look: L(1), greet: { es: "¡No quiero ir! Atrápame si puedes.", en: "I don't want to go! Catch me if you can." } },
   { id: "flexible", name: "Flexible", game: "parejas", y: 4880, side: 1, look: L(2), greet: { es: "Yo voy contigo. ¿Jugamos un momento?", en: "I'll go with you. Shall we play a moment?" } },
+  { id: "esperanza", name: "Esperanza", game: "aventura", y: 4150, side: 1, look: L(3), greet: { es: "¡Vamos juntos! El mundo es grande. ¡Corre y salta conmigo!", en: "Let's go together! The world is big. Run and jump with me!" } },
+  { id: "servicial", name: "Servicial", game: "comecocos", y: 3250, side: -1, look: L(7), greet: { es: "Hay fantasmas en el laberinto. ¿Me ayudas a buscar las palabras?", en: "There are ghosts in the maze. Will you help me find the words?" } },
   { id: "ayuda", name: "Ayuda", game: "piedras", y: 4450, side: -1, look: L(4), greet: { es: "Cuidado con el pantano. Pisa las piedras en orden.", en: "Careful with the swamp. Step on the stones in order." } },
   { id: "buenavoluntad", name: "Buena Voluntad", game: "calle", y: 3800, side: 1, look: L(5), greet: { es: "La puerta está abierta. Cruza el camino con cuidado.", en: "The gate is open. Cross the road carefully." } },
   { id: "mundano", name: "Sr. Mundano", game: "bandejas", y: 3560, side: -1, look: L(6), greet: { es: "Yo te enseño un camino fácil. Primero ordena esto.", en: "I'll show you an easy way. First sort this." } },
@@ -74,6 +77,7 @@ export type HubHooks = {
   crossStart(): void;
   crossDone(): void;
   celeste(): void;
+  village(v: Village): void;
 };
 
 // ---------------------------------------------------------------- scenery
@@ -175,7 +179,9 @@ export class HubScene implements Scene {
   frozen = false;
   banner = 0;
   look: () => Look;
-  constructor(public hooks: HubHooks, startY?: number) {
+  vnear: string | null = null;
+  constructor(public hooks: HubHooks, startY?: number, atVillage?: string) {
+    this.vnear = atVillage ?? null;
     if (startY != null) { this.py = this.ty = startY; this.px = this.tx = pathX(startY); }
     this.look = () => pilgrimLook(S().gender, S().skin, S().stage, S().worn);
     this.cam = clamp(this.py - 640, 0, WH - DH);
@@ -192,6 +198,7 @@ export class HubScene implements Scene {
     this.ty = clamp(wy, 60, WH - 30);
   }
   dir(): void {}
+  gateX(v: Village): number { return clamp(pathX(v.gate.y) + v.gate.side * 210, 80, 640); }
   npcX(n: Npc): number { return clamp(pathX(n.y) + n.side * 150, 70, 650); }
   held: (d: Dir) => boolean = () => false;
   update(dt: number): void {
@@ -228,10 +235,15 @@ export class HubScene implements Scene {
         this.crossFired = true; this.crossT = 0; this.hooks.crossStart();
       }
       if (!this.celesteFired && this.py < CELESTE_Y + 160) { this.celesteFired = true; this.hooks.celeste(); }
-      let nearest: Npc | null = null;
-      for (const n of NPCS) if (Math.hypot(this.npcX(n) - this.px, n.y - this.py) < 105) nearest = n;
+      // whatever is closest wins: a village gate or an NPC (they can stand near each other)
+      let vg: Village | null = null, vd = 80;
+      for (const v of VILLAGES) { const d = Math.hypot(this.gateX(v) - this.px, v.gate.y - this.py); if (d < vd) { vg = v; vd = d; } }
+      let nearest: Npc | null = null, nd = 105;
+      for (const n of NPCS) { const d = Math.hypot(this.npcX(n) - this.px, n.y - this.py); if (d < nd && (!vg || d < vd)) { nearest = n; nd = d; } }
       if (nearest && this.near !== nearest.id && this.walk < 0.5) { this.near = nearest.id; this.hooks.npc(nearest); }
       if (!nearest) this.near = null;
+      if (vg && !nearest && this.vnear !== vg.id && this.walk < 0.5) { this.vnear = vg.id; this.hooks.village(vg); }
+      if (!vg) this.vnear = null;
     }
   }
   draw(g: CanvasRenderingContext2D): void {
@@ -284,6 +296,11 @@ export class HubScene implements Scene {
       if (sy < -160 || sy > DH + 80) continue;
       th.push({ y: n.y, f: () => this.drawNpc(g, n, sy) });
     }
+    for (const v of VILLAGES) {
+      const sy = v.gate.y - this.cam;
+      if (sy < -200 || sy > DH + 100) continue;
+      th.push({ y: v.gate.y, f: () => this.drawGate(g, v, sy) });
+    }
     const me = this.look();
     th.push({ y: this.py, f: () => person(g, this.px, this.py - this.cam, 1.0, me, this.t, { walk: this.walk, face: this.face, fall: this.crossT >= 0 ? clamp(this.crossT / 1.8, 0, 1) : S().stage >= 1 ? 0 : 0, glow: this.crossT >= 0 }) });
     th.sort((a, b) => a.y - b.y).forEach((o) => o.f());
@@ -301,6 +318,21 @@ export class HubScene implements Scene {
       if (S().immersion < 2) txt(g, this.zone.en, DW / 2, 276, { size: 26, color: "#ffe9a3", stroke: "rgba(25,35,80,.9)", sw: 7 });
       g.restore();
     }
+  }
+  private drawGate(g: CanvasRenderingContext2D, v: Village, sy: number): void {
+    const x = this.gateX(v), done = (S().vdone ?? []).includes(v.id), got = S().villages?.[v.id]?.length ?? 0;
+    // little arch with a signboard: "go in and explore"
+    g.fillStyle = "rgba(0,0,0,.22)"; g.beginPath(); g.ellipse(x, sy + 6, 64, 14, 0, 0, 6.283); g.fill();
+    g.fillStyle = "#8a5a2b"; g.fillRect(x - 54, sy - 118, 16, 122); g.fillRect(x + 38, sy - 118, 16, 122);
+    g.fillStyle = "#a8743a"; rr(g, x - 66, sy - 134, 132, 26, 10); g.fill();
+    emoji(g, "🏘️", x, sy - 70, 54);
+    g.font = "800 19px sans-serif";
+    const w = Math.max(120, g.measureText(v.title.es).width + 28);
+    rr(g, x - w / 2, sy + 12, w, 30, 15); g.fillStyle = "rgba(255,255,255,.94)"; g.fill();
+    txt(g, v.title.es, x, sy + 27, { size: 18, color: "#25305a" });
+    const b = Math.sin(this.t * 4 + v.gate.y) * 5;
+    if (!done) { rr(g, x - 17, sy - 178 + b, 34, 34, 17); g.fillStyle = "#7ee2a8"; g.fill(); txt(g, got ? `${got}` : "★", x, sy - 160 + b, { size: 22, color: "#0b4d2c" }); }
+    else txt(g, "✔", x, sy - 160, { size: 30, color: "#2fa04a", stroke: "#fff", sw: 6 });
   }
   private drawNpc(g: CanvasRenderingContext2D, n: Npc, sy: number): void {
     const x = this.npcX(n);

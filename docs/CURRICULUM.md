@@ -9,8 +9,8 @@ Nothing is retyped: Spanish, English and verse text are copied verbatim (only a 
 
 ## Ladder today
 A0: «Palabras de mi mundo» (pictured words), unit 1, numbers & time, weather & description, verbs · A1: units 1–8 (team-authored, verified verses).
-A2 (6 units), B1 (5), B2 (4), C1 (3), C2 (3): **DRAFT vocabulary** in `src/quest/data/draft/a2-c2.txt`, written by the assistant as a starting point.
-It is flagged "✎ borrador" in the «Mi camino» panel, has no verses, and still needs the curriculum designer's review, spoken lines and exam coverage.
+A2 (6 units), B1 (5), B2 (4), C1 (3), C2 (3): vocabulary in `src/quest/data/draft/a2-c2.txt`, **written and owned by the assistant** (the owner put the assistant in charge of the curriculum).
+No native-speaker review has happened and no verses are attached yet (none verified). Corrections welcome: edit the text file and re-run the script.
 
 ## How words are practised
 - One mastery record per word (Leitner box 0–5) shared by every game. Armor never touches it.
@@ -19,5 +19,5 @@ It is flagged "✎ borrador" in the «Mi camino» panel, has no verses, and stil
 - Weak, due and brand-new words are weighted up in whichever game the child plays next; solid words rest.
 - Unlock: 12 words to start, +3 for every word mastered, in ladder order.
 
-## Replacing the drafts
+## Editing the A2–C2 text
 Edit the draft text file (or add packs in the same shape (`words[]` with `id/es/en/say`, optional `scripture`) and append them to `ORDER` in the script), then re-run it.

@@ -249,7 +249,7 @@ export const pesca: GameDef = {
         if (wait > 0) { wait -= dt; if (wait <= 0) spawn(); return; }
         for (const f of fish) {
           if (f.caught || f.flee) { if (f.flee) { f.y += 200 * dt; f.x += f.v * 2 * dt; } continue; }
-          f.x += f.v * dt;
+          if (state !== "drop") f.x += f.v * dt; // fish hold still while the hook falls: a fair, aimable drop
           if (f.x < 70) f.v = Math.abs(f.v);
           if (f.x > 650) f.v = -Math.abs(f.v);
         }

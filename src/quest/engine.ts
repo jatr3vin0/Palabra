@@ -10,7 +10,7 @@
  */
 import { FX, shuffle, type Look } from "./draw";
 import { drawItem } from "./draw";
-import { perks, pickWords, pool, record, S } from "./store";
+import { perks, pickWords, pool, record, S, weakWords } from "./store";
 import type { Word } from "./words";
 import { notifyUserGesture, speakSpanish, stopSpeaking } from "~/lib/voice";
 
@@ -271,7 +271,7 @@ export class Session implements GameCtx {
   private done = false;
   private practiced = new Map<string, Practiced>();
 
-  constructor(public engine: Engine, public def: GameDef, private hooks: Hooks) {
+  constructor(public engine: Engine, public def: GameDef, private hooks: Hooks, private focus: Word[] | null = null) {
     const p = perks();
     this.speed = p.slow;
     this.lives = this.maxLives = p.lives;
@@ -290,11 +290,12 @@ export class Session implements GameCtx {
   get ptr() {
     return this.engine.ptr;
   }
+  /** The words in play: a village's words when the child came from one, otherwise everything unlocked. */
   pool(): Word[] {
-    return pool();
+    return this.focus && this.focus.length >= 5 ? this.focus : pool();
   }
   picPool(): Word[] {
-    return pool().filter((w) => w.emoji);
+    return this.pool().filter((w) => w.emoji);
   }
   held(d: Dir): boolean {
     return this.engine.held(d);
@@ -313,7 +314,7 @@ export class Session implements GameCtx {
   }
   round(n: number, o: { mode?: Mode; speak?: boolean; from?: Word[] } = {}): Round {
     const avoid = this.cur ? [this.cur.id] : [];
-    const src = o.from ?? pool();
+    const src = o.from ?? this.pool();
     const pics = src.filter((w) => w.emoji);
     const asked = o.mode === "w2p" || o.mode === "p2w";
     // Pictures first while the child is young in Spanish; words with no picture are drilled as text.
@@ -322,7 +323,17 @@ export class Session implements GameCtx {
       const ws = pickWords(n, from, avoid);
       return ws.length < n ? pickWords(n, from) : ws;
     };
-    let ws = draw(wantPic && pics.length >= n ? pics : src);
+    // STUCK WORDS FOLLOW THE CHILD: words missed repeatedly come back as the target in whatever game is
+    // being played, until they stick (box ≥ 3). Picture-only games can only carry stuck words that have a picture.
+    const clash = (a: Word, b: Word) => a.es.toLowerCase() === b.es.toLowerCase() || a.en.toLowerCase() === b.en.toLowerCase();
+    const stuck = weakWords(16).filter((w) => !avoid.includes(w.id) && src.includes(w) && (!asked || w.emoji));
+    let ws: Word[];
+    if (stuck.length && n > 1 && Math.random() < 0.55) {
+      const t = stuck[Math.floor(Math.random() * Math.min(stuck.length, 6))];
+      const pool2 = (wantPic && t.emoji ? pics : src).filter((w) => !clash(w, t));
+      const rest = pickWords(n - 1, pool2, [...avoid, t.id]);
+      ws = rest.length === n - 1 ? [t, ...rest] : draw(wantPic && pics.length >= n ? pics : src);
+    } else ws = draw(wantPic && pics.length >= n ? pics : src);
     const allPic = ws.every((w) => w.emoji);
     let mode: Mode = o.mode ?? (wantPic && allPic ? (Math.random() < 0.5 ? "w2p" : "p2w") : Math.random() < 0.5 ? "w2e" : "e2w");
     if (!allPic && (mode === "w2p" || mode === "p2w")) mode = mode === "w2p" ? "w2e" : "e2w";

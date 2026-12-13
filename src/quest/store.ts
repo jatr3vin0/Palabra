@@ -22,6 +22,8 @@ export type Save = {
   immersion: 0 | 1 | 2 | 3; // 0 = English glosses shown … 3 = none
   muted: boolean;
   y?: number; // last position on the road
+  villages?: Record<string, string[]>; // words touched per village
+  vdone?: string[]; // villages fully explored (reward paid once)
 };
 
 const MK = "palabra.quest.mastery.v1";

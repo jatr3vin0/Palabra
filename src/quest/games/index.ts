@@ -1,5 +1,6 @@
 import type { GameDef } from "../engine";
 import { carriles, escalada, honda, invasores, plinko } from "./action";
+import { aventura, comecocos } from "./classic";
 import { bandejas, conecta, deletrea, frases, parejas, piedras, simon } from "./brain";
 import { cesta, calle, empuja, laberinto, ladrillos, serpiente } from "./move";
 import { canon, escondidas, globos, pesca, topos } from "./tap";
@@ -8,5 +9,6 @@ export const GAMES: GameDef[] = [
   globos, topos, escondidas, pesca, canon, cesta, ladrillos, calle, serpiente, empuja, laberinto,
   parejas, conecta, deletrea, bandejas, simon, frases, piedras,
   escalada, carriles, plinko, invasores, honda,
+  aventura, comecocos,
 ];
 export const GAME_BY_ID: Record<string, GameDef> = Object.fromEntries(GAMES.map((g) => [g.id, g]));

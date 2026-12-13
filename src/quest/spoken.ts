@@ -1,0 +1,32 @@
+/**
+ * Every line the quest speaks, in ONE place. Call sites build their text with these helpers and
+ * `questLines()` (corpus.ts) lists every possible output, so scripts/gen-voice-clips.ts can pre-generate a clip
+ * for each (the owner's device has no usable Spanish device voice — clips are what it can hear).
+ * Add a new spoken string here, never inline, or it will be silent on such devices.
+ */
+export const T = {
+  welcome: "Bienvenido, peregrino. Tu camino empieza aquí.",
+  boy: "Soy un niño.",
+  girl: "Soy una niña.",
+  path: "Mi camino.",
+  armor: "Tu armadura.",
+  cross: "Al pie de la Cruz, tu carga cayó. Ahora llevas un manto blanco.",
+  celeste: "¡Llegaste a la Ciudad Celestial! Muy bien, peregrino.",
+  lose: "¡Casi! Inténtalo otra vez.",
+  pairs: "Encuentra las parejas",
+  match: "Une cada palabra con su pareja",
+  watch: "Mira y escucha",
+  yourTurn: "Tu turno",
+  numbersInOrder: "Toca los números en orden",
+  push: "Empuja cada caja a su dibujo",
+  villageDone: "¡Encontraste todas las palabras de la aldea! Muy bien.",
+  villageLeave: "Volvemos al camino.",
+} as const;
+
+export const npcLine = (name: string, greet: string) => `${name}. ${greet}`;
+export const howLine = (howto: string) => `¿Cómo se juega? ${howto}`;
+export const winLine = (coins: number) => `¡Muy bien! Ganaste ${coins} monedas.`;
+export const wearLine = (worn: boolean, es: string) => (worn ? "Te quitaste " + es : "Te pusiste " + es);
+export const touchLine = (es: string, say: string) => `${es}. ${say}`;
+export const buyLine = (es: string) => "Compraste " + es + ".";
+

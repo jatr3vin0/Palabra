@@ -6,6 +6,7 @@
  */
 import packs from "~/content/packs/a0-packs.json";
 import cur from "./data/curriculum.json";
+import { VILLAGES } from "./villageData";
 
 /** `emoji` is "" for words with no honest picture: those are drilled with text-only questions. `u` = curriculum unit. */
 export type Word = { id: string; es: string; en: string; emoji: string; cat: string; say?: string; u?: string };
@@ -100,6 +101,19 @@ const mundo: Word[] = [
 ];
 /** The team-authored ladder (A0 → A1 so far), in teaching order. Duplicates of picture words are skipped. */
 const esSeen = new Set(mundo.map((w) => w.es.toLowerCase()));
+/** Words met while exploring the villages: nouns with honest pictures (or vector art → text words). */
+export const ALDEAS = "a0-aldeas";
+const aldeas: Word[] = [];
+for (const v of VILLAGES) {
+  for (const o of v.objs) {
+    const es = o.es.toLowerCase();
+    if (esSeen.has(es) || (o.emoji && seen.has(o.emoji))) continue;
+    esSeen.add(es);
+    if (o.emoji) seen.add(o.emoji);
+    aldeas.push({ id: o.es, es: o.es, en: o.en, emoji: o.emoji, cat: "", say: o.say, u: ALDEAS });
+  }
+}
+
 const ladder: Word[] = [];
 for (const w of (cur as { words: Array<{ id: string; es: string; en: string; say: string; u: string }> }).words) {
   if (esSeen.has(w.es.toLowerCase())) continue;
@@ -109,12 +123,25 @@ for (const w of (cur as { words: Array<{ id: string; es: string; en: string; say
 /** Survival greetings come right after the first picture words, so a beginner meets "hola" in the first minutes. */
 const EARLY = ["hola", "buenos días", "buenas tardes", "buenas noches", "adiós", "hasta luego", "por favor", "gracias", "mucho gusto"];
 const early = EARLY.map((e) => ladder.find((w) => w.es === e)).filter((w): w is Word => !!w);
-export const ALL_WORDS: Word[] = [...mundo.slice(0, START.length), ...early, ...mundo.slice(START.length), ...ladder.filter((w) => !early.includes(w))];
+export const ALL_WORDS: Word[] = [...mundo.slice(0, START.length), ...early, ...mundo.slice(START.length), ...aldeas, ...ladder.filter((w) => !early.includes(w))];
 export const UNITS: Unit[] = [
   { id: MUNDO, cefr: "A0", title: "Palabras de mi mundo", n: mundo.length, verse: null },
+  { id: ALDEAS, cefr: "A0", title: "Aldeas del camino", n: aldeas.length, verse: null },
   ...(cur as { units: Unit[] }).units,
 ];
 export const UNIT_BY_ID: Record<string, Unit> = Object.fromEntries(UNITS.map((u) => [u.id, u]));
 /** Bands the product promises; only the ones with authored units are playable today. */
 export const BANDS = ["A0", "A1", "A2", "B1", "B2", "C1", "C2"] as const;
 export const BY_ID: Record<string, Word> = Object.fromEntries([...ALL_WORDS, ...NUMBERS].map((w) => [w.id, w]));
+
+/** The practice words that belong to a village (matched by Spanish or by picture, since duplicates were merged). */
+export function wordsForVillage(id: string): Word[] {
+  const v = VILLAGES.find((x) => x.id === id);
+  if (!v) return [];
+  const out: Word[] = [];
+  for (const o of v.objs) {
+    const w = ALL_WORDS.find((x) => x.es.toLowerCase() === o.es.toLowerCase()) ?? (o.emoji ? ALL_WORDS.find((x) => x.emoji === o.emoji) : undefined);
+    if (w && !out.includes(w)) out.push(w);
+  }
+  return out;
+}

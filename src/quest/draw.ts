@@ -70,6 +70,7 @@ export function emoji(g: CanvasRenderingContext2D, e: string, x: number, y: numb
   g.font = `${size}px ${EMOJI}`;
   g.textAlign = "center";
   g.textBaseline = "middle";
+  g.fillStyle = "#000"; // colour emoji ignore the colour but not its alpha: never inherit a see-through fill
   if (shadow) {
     g.shadowColor = "rgba(20,30,60,.35)";
     g.shadowBlur = size * 0.18;

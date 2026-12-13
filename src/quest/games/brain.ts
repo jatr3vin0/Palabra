@@ -1,3 +1,4 @@
+import { T } from "../spoken";
 import { backdrop, card, clamp, emoji, lin, rr, shuffle, txt } from "../draw";
 import type { GameDef, Round } from "../engine";
 import { S } from "../store";
@@ -14,8 +15,8 @@ export const parejas: GameDef = {
   make(ctx) {
     type Cd = { w: Word; pic: boolean; x: number; y: number; open: number; done: boolean; flash: number };
     const rd = ctx.round(6, { speak: false });
-    ctx.setPrompt({ say: "Encuentra las parejas", es: "Encuentra las parejas", en: "Find the pairs" });
-    ctx.say("Encuentra las parejas");
+    ctx.setPrompt({ say: T.pairs, es: T.pairs, en: "Find the pairs" });
+    ctx.say(T.pairs);
     const raw = shuffle(rd.options.flatMap((w) => [{ w, pic: false }, { w, pic: true }]));
     const cards: Cd[] = raw.map((c, i) => ({ ...c, x: 40 + (i % 3) * 215, y: 205 + Math.floor(i / 3) * 185, open: 0, done: false, flash: 0 }));
     let first: Cd | null = null, lock = 0, mism = 0;
@@ -86,7 +87,7 @@ export const conecta: GameDef = {
     const LX = 150, RX = 570;
     const spawn = () => {
       const rd = ctx.round(4, { speak: false });
-      ctx.setPrompt({ say: "Une cada palabra con su pareja", es: "Une cada palabra con su pareja", en: "Match each word with its pair" });
+      ctx.setPrompt({ say: T.match, es: T.match, en: "Match each word with its pair" });
       const pys = shuffle([0, 1, 2, 3]);
       rows = rd.options.map((w, i) => ({ w, y: 300 + i * 165, py: 300 + pys[i] * 165, done: false }));
       hintI = -1;
@@ -279,7 +280,7 @@ export const simon: GameDef = {
         seq = shuffle(opts).slice(0, L);
       }
       idx = 0; phase = "show"; showI = 0; showT = 0.9; lit = -1;
-      ctx.setPrompt({ say: "Mira y escucha", es: "Mira y escucha", en: "Watch and listen" });
+      ctx.setPrompt({ say: T.watch, es: T.watch, en: "Watch and listen" });
     };
     start(true);
     return {
@@ -289,7 +290,7 @@ export const simon: GameDef = {
           showT -= dt;
           if (showT <= 0) {
             if (showI < seq.length) { lit = opts.indexOf(seq[showI]); litT = 0.8; ctx.say(seq[showI].es); ctx.sfx("pop"); showI++; showT = 1.2; }
-            else { phase = "play"; lit = -1; ctx.setPrompt({ say: "Tu turno", es: "Tu turno: toca en orden", en: "Your turn: tap in order" }); ctx.say("Tu turno"); }
+            else { phase = "play"; lit = -1; ctx.setPrompt({ say: T.yourTurn, es: "Tu turno: toca en orden", en: "Your turn: tap in order" }); ctx.say(T.yourTurn); }
           }
         }
       },
@@ -424,8 +425,8 @@ export const piedras: GameDef = {
         const x = rand(100, 620), y = rand(260, 850);
         if (stones.every((s) => dist(s.x, s.y, x, y) > 150)) stones.push({ w: shuf[stones.length], x, y, ok: false, sink: 0 });
       }
-      ctx.setPrompt({ say: "Toca los números en orden", es: "Toca los números en orden", en: "Tap the numbers in order" });
-      ctx.say("Toca los números en orden");
+      ctx.setPrompt({ say: T.numbersInOrder, es: T.numbersInOrder, en: "Tap the numbers in order" });
+      ctx.say(T.numbersInOrder);
     };
     spawn();
     const tapStone = (s: St) => {

@@ -1,13 +1,17 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { DH, DW, Engine, Session, type Dir, type Hud, type Prompt, type Result } from "./engine";
 import { HubScene, TitleScene, START_Y, NPCS, CROSS_Y, type Npc, type Zone } from "./hub";
+import { VillageScene } from "./village";
+import { VILLAGES, VILLAGE_BY_ID, type VObj, type Village } from "./villageData";
 import { GAMES, GAME_BY_ID } from "./games";
-import { ALL_WORDS, BANDS } from "./words";
+import { ALL_WORDS, BANDS, wordsForVillage, type Word } from "./words";
+import { T, buyLine, howLine, npcLine, touchLine, winLine, wearLine } from "./spoken";
 import { GEAR, buy, commit, currentUnit, ladder, masteredCount, weakWords, perks, record, resetAll, S, toggleWear, unlockedCount, type Gear } from "./store";
 import { person, pilgrimLook, SKINS, backdrop } from "./draw";
 import { speakSpanish, stopSpeaking } from "~/lib/voice";
 
-type Screen = "boot" | "title" | "hub" | "play" | "result";
+const FRIENDLY = ["globos", "topos", "cesta", "pesca", "canon", "parejas", "conecta", "carriles"];
+type Screen = "boot" | "title" | "hub" | "play" | "result" | "village";
 const say = (t: string) => speakSpanish(t);
 const Gloss = ({ en, className = "" }: { en?: string; className?: string }) =>
   en && S().immersion < 2 ? <div className={`text-[20px] font-semibold text-slate-500 ${className}`}>{en}</div> : null;
@@ -24,6 +28,8 @@ export function QuestApp(): ReactNode {
   const lastY = useRef<number>(START_Y);
   const [scale, setScale] = useState(0.6);
   const [screen, setScreen] = useState<Screen>("boot");
+  const screenRef = useRef<Screen>("boot");
+  screenRef.current = screen;
   const [, bump] = useState(0);
   const re = () => bump((n) => n + 1);
   const [dialog, setDialog] = useState<{ npc: Npc; page: number } | null>(null);
@@ -39,16 +45,23 @@ export function QuestApp(): ReactNode {
   const [result, setResult] = useState<(Result & { gameId: string; first: boolean }) | null>(null);
   const [curGame, setCurGame] = useState<string>("");
   const [dpadOn, setDpadOn] = useState(false);
+  const [vill, setVill] = useState<{ v: Village; last: VObj | null; found: number; total: number } | null>(null);
+  const focusRef = useRef<Word[] | null>(null);
+  const returnVillage = useRef<string | null>(null);
+  const enterVillageRef = useRef<(id: string) => void>(() => {});
 
   // ---------------------------------------------------------------- engine
-  const goHub = useCallback(() => {
+  const goHub = useCallback((atVillage?: string) => {
     const e = eng.current;
     if (!e) return;
+    focusRef.current = null;
+    returnVillage.current = null;
+    setVill(null);
     e.session = null;
     e.swipe = false;
     const h = new HubScene(
       {
-        npc: (n) => { setDialog({ npc: n, page: 0 }); h.setFrozen(true); say(n.name + ". " + n.greet.es); },
+        npc: (n) => { setDialog({ npc: n, page: 0 }); h.setFrozen(true); say(npcLine(n.name, n.greet.es)); },
         zone: (z) => { setZoneName(z); say(z.say); },
         crossStart: () => setCross("fall"),
         crossDone: () => {
@@ -56,12 +69,14 @@ export function QuestApp(): ReactNode {
           s.stage = Math.max(s.stage, 1) as 1;
           commit();
           setCross("story");
-          say("Al pie de la Cruz, tu carga cayó. Ahora llevas un manto blanco.");
+          say(T.cross);
           re();
         },
-        celeste: () => { setCeleste(true); say("¡Llegaste a la Ciudad Celestial! Muy bien, peregrino."); },
+        celeste: () => { setCeleste(true); say(T.celeste); },
+        village: (v) => { h.setFrozen(true); enterVillageRef.current(v.id); },
       },
       lastY.current,
+      atVillage,
     );
     h.held = (d: Dir) => e.held(d);
     hub.current = h;
@@ -75,10 +90,11 @@ export function QuestApp(): ReactNode {
     setPicker(false);
   }, []);
 
-  const startGame = useCallback((id: string) => {
+  const startGame = useCallback((id: string, focus?: Word[]) => {
     const e = eng.current, def = GAME_BY_ID[id];
     if (!e || !def) return;
-    if (hub.current) lastY.current = hub.current.py;
+    if (focus) focusRef.current = focus;
+    if (hub.current && screenRef.current === "hub") lastY.current = hub.current.py;
     S().y = lastY.current;
     commit();
     setDialog(null);
@@ -103,10 +119,36 @@ export function QuestApp(): ReactNode {
         setScreen("result");
         setPrompt(null);
         setDpadOn(false);
-        say(r.win ? `¡Muy bien! Ganaste ${r.coins} monedas.` : "¡Casi! Inténtalo otra vez.");
+        say(r.win ? winLine(r.coins) : T.lose);
+      },
+    }, focusRef.current);
+  }, []);
+
+  const enterVillage = useCallback((id: string) => {
+    const e = eng.current, v = VILLAGE_BY_ID[id];
+    if (!e || !v) return;
+    if (hub.current && screenRef.current === "hub") { lastY.current = hub.current.py; S().y = lastY.current; commit(); }
+    returnVillage.current = id;
+    focusRef.current = null;
+    e.session = null;
+    e.swipe = false;
+    const sc: VillageScene = new VillageScene(v, {
+      touch: (o, _first, found, total) => { setVill({ v, last: o, found, total }); say(touchLine(o.es, o.say)); },
+      complete: () => {
+        const s = S();
+        const done = (s.vdone ??= []);
+        if (!done.includes(v.id)) { done.push(v.id); s.coins += 8; sc.fx.confetti(720); sc.fx.popup(360, 520, "+8 🪙", "#ffd93d"); commit(); say(T.villageDone); re(); }
       },
     });
+    sc.held = (d: Dir) => e.held(d);
+    e.setScene(sc);
+    setScreen("village");
+    setVill({ v, last: null, found: sc.found, total: sc.total });
+    setDialog(null); setPrompt(null); setHud(null); setResult(null); setPicker(false);
+    setDpadOn(true);
+    say(v.intro.es);
   }, []);
+  enterVillageRef.current = enterVillage;
 
   useEffect(() => {
     const e = new Engine(cv.current!);
@@ -117,9 +159,9 @@ export function QuestApp(): ReactNode {
     else { e.setScene(new TitleScene()); setScreen("title"); }
     (window as unknown as { __quest: unknown }).__quest = {
       play: startGame, hub: goHub, engine: e,
-      session: () => e.session, solve: () => e.session?.scene.solve?.(), save: S,
+      session: () => e.session, solve: () => (e.session?.scene ?? e.scene)?.solve?.(), save: S,
       scene: () => e.scene, games: GAMES.map((g) => g.id),
-      npcs: NPCS, crossY: CROSS_Y,
+      npcs: NPCS, crossY: CROSS_Y, villages: VILLAGES,
       unlockAll: () => ALL_WORDS.forEach((w) => { for (let i = 0; i < 3; i++) record(w.id, true); }),
     };
     return () => { e.stop(); eng.current = null; };
@@ -154,18 +196,50 @@ export function QuestApp(): ReactNode {
           <canvas ref={cv} style={{ width: DW, height: DH, display: "block", touchAction: "none" }} />
           <div className="pointer-events-none absolute inset-0 font-sans" style={{ fontFamily: '"Baloo 2","Nunito","Trebuchet MS",system-ui,sans-serif' }}>
             {/* ------------------------------------------------ TITLE */}
-            {screen === "title" && <Title onStart={() => { S().stage = 0; commit(); say("Bienvenido, peregrino. Tu camino empieza aquí."); goHub(); }} re={re} />}
+            {screen === "title" && <Title onStart={() => { S().stage = 0; commit(); say(T.welcome); goHub(); }} re={re} />}
+
+            {/* ------------------------------------------------ VILLAGE */}
+            {screen === "village" && vill && (
+              <>
+                <div className="absolute left-3 right-3 top-3 flex items-center gap-2">
+                  <button aria-label="Salir de la aldea" className={`${BTN2} !px-4 !py-2 !text-[26px]`} onClick={() => { stopSpeaking(); say(T.villageLeave); goHub(vill.v.id); }}>🛤️ Salir</button>
+                  <Pill>🔍 {vill.found}/{vill.total}</Pill>
+                  <div className="min-w-0 flex-1 truncate text-right text-[26px] font-extrabold text-white drop-shadow-[0_2px_4px_rgba(0,0,0,.7)]">{vill.v.title.es}</div>
+                </div>
+                <div className="pointer-events-auto absolute inset-x-3 top-[84px] rounded-[26px] bg-white/95 p-3 shadow-xl">
+                  {vill.last ? (
+                    <>
+                      <div className="flex items-center gap-3">
+                        <div className="text-[56px] leading-none">{vill.last.emoji || "✨"}</div>
+                        <div className="min-w-0 flex-1"><div className="truncate text-[38px] font-extrabold leading-tight text-slate-800">{vill.last.es}</div><Gloss en={vill.last.en} /></div>
+                        <button aria-label="Escuchar" className="h-[56px] w-[56px] shrink-0 rounded-full bg-teal-500 text-[28px] text-white shadow-[0_4px_0_#0f766e] active:translate-y-[2px]" onClick={() => say(touchLine(vill.last!.es, vill.last!.say))}>🔊</button>
+                      </div>
+                      <div className="mt-1 text-[24px] font-bold leading-snug text-teal-800">{vill.last.say}</div>
+                      <Gloss en={vill.last.sayEn} />
+                    </>
+                  ) : (
+                    <>
+                      <div className="text-[26px] font-bold leading-snug text-slate-800">{vill.v.intro.es}</div>
+                      <Gloss en={vill.v.intro.en} />
+                    </>
+                  )}
+                  <div className="mt-2 flex justify-end">
+                    <button className={`${BTN1} !px-4 !py-2 !text-[22px]`} onClick={() => { const g = FRIENDLY[Math.floor(Math.random() * FRIENDLY.length)]; startGame(g, wordsForVillage(vill.v.id)); }}>🎮 Jugar con estas palabras</button>
+                  </div>
+                </div>
+              </>
+            )}
 
             {/* ------------------------------------------------ HUB HUD */}
             {screen === "hub" && (
               <>
                 <div className="absolute left-3 right-3 top-3 flex items-center gap-2">
                   <Pill>🪙 {s.coins}</Pill>
-                  <button aria-label="Mi camino" className="pointer-events-auto rounded-full bg-white/85 px-4 py-1 text-[26px] font-extrabold text-slate-700 shadow active:translate-y-[2px]" onClick={() => { setPath(true); hub.current?.setFrozen(true); say("Mi camino."); }}>
+                  <button aria-label="Mi camino" className="pointer-events-auto rounded-full bg-white/85 px-4 py-1 text-[26px] font-extrabold text-slate-700 shadow active:translate-y-[2px]" onClick={() => { setPath(true); hub.current?.setFrozen(true); say(T.path); }}>
                     🎓 {currentUnit().cefr} · 📚 {masteredCount()}/{unlockedCount()}
                   </button>
                   <div className="flex-1" />
-                  <button aria-label="Armadura" className={`${BTN2} !px-4 !py-2 !text-[30px]`} onClick={() => { setShop(true); hub.current?.setFrozen(true); say("Tu armadura."); }}>🛡️</button>
+                  <button aria-label="Armadura" className={`${BTN2} !px-4 !py-2 !text-[30px]`} onClick={() => { setShop(true); hub.current?.setFrozen(true); say(T.armor); }}>🛡️</button>
                   <button aria-label="Ajustes" className={`${BTN2} !px-4 !py-2 !text-[30px]`} onClick={() => { setSettings(true); hub.current?.setFrozen(true); }}>⚙️</button>
                 </div>
                 {!dialog && !shop && !path && !settings && !cross && !celeste && (
@@ -231,7 +305,7 @@ export function QuestApp(): ReactNode {
                 <div className="mt-4 flex flex-wrap justify-center gap-3">
                   <button className={BTN1} onClick={() => startGame(result.gameId)}>▶ Otra vez</button>
                   <button className={`${btn} bg-sky-500 text-white`} onClick={() => setPicker(true)}>🎮 Otro juego</button>
-                  <button className={BTN2} onClick={goHub}>🛤️ Al camino</button>
+                  <button className={BTN2} onClick={() => (returnVillage.current ? enterVillage(returnVillage.current) : goHub())}>{returnVillage.current ? "🏘️ A la aldea" : "🛤️ Al camino"}</button>
                 </div>
               </Panel>
             )}
@@ -267,7 +341,7 @@ export function QuestApp(): ReactNode {
                     <div className="text-[32px] font-bold leading-snug text-slate-800">{dialog.npc.greet.es}</div>
                     <Gloss en={dialog.npc.greet.en} />
                     <div className="mt-4 flex gap-3">
-                      <button className={BTN1} onClick={() => { setDialog({ ...dialog, page: 1 }); say("¿Cómo se juega? " + def.howto.es); }}>Siguiente ▶</button>
+                      <button className={BTN1} onClick={() => { setDialog({ ...dialog, page: 1 }); say(howLine(def.howto.es)); }}>Siguiente ▶</button>
                       <button className={BTN2} onClick={() => say(dialog.npc.greet.es)}>🔊</button>
                       <button className={BTN2} onClick={() => { setDialog(null); hub.current?.setFrozen(false); stopSpeaking(); }}>Después</button>
                     </div>
@@ -301,7 +375,7 @@ export function QuestApp(): ReactNode {
                   <Gloss en="Now you can buy armor with your coins." />
                   <div className="mt-5 flex justify-center gap-3">
                     <button className={BTN1} onClick={() => { setCross(null); if (hub.current) { hub.current.crossT = -1; hub.current.setFrozen(false); } re(); }}>Seguir el camino ▶</button>
-                    <button className={BTN2} onClick={() => { setCross(null); setShop(true); say("Tu armadura."); }}>🛡️ Armadura</button>
+                    <button className={BTN2} onClick={() => { setCross(null); setShop(true); say(T.armor); }}>🛡️ Armadura</button>
                   </div>
                 </div>
               </Panel>
@@ -390,7 +464,7 @@ function Camino({ onClose, say }: { onClose: () => void; say: (t: string) => voi
               <div key={unit.id} className={`rounded-2xl p-3 ${unit.id === cur.id ? "bg-amber-50 ring-2 ring-amber-300" : "bg-slate-50"} ${open ? "" : "opacity-50"}`}>
                 <div className="flex items-center gap-2">
                   <div className="rounded-lg bg-slate-700 px-2 text-[18px] font-extrabold text-white">{unit.cefr}</div>
-                  <div className="min-w-0 flex-1 truncate text-[24px] font-bold text-slate-800">{open ? "" : "🔒 "}{unit.title}{unit.draft ? <span className="ml-1 text-[14px] font-bold text-amber-600">✎ borrador</span> : null}</div>
+                  <div className="min-w-0 flex-1 truncate text-[24px] font-bold text-slate-800">{open ? "" : "🔒 "}{unit.title}</div>
                   <div className="text-[20px] font-bold text-slate-500">{done}/{total}</div>
                 </div>
                 <div className="mt-1 h-3 overflow-hidden rounded-full bg-slate-200"><div className="h-full rounded-full bg-emerald-400" style={{ width: `${total ? (done / total) * 100 : 0}%` }} /></div>
@@ -431,7 +505,7 @@ function Title({ onStart, re }: { onStart: () => void; re: () => void }) {
         <div className="mb-2 text-[26px] font-extrabold text-white drop-shadow">¿Quién eres?</div>
         <div className="flex justify-center gap-3">
           {(["boy", "girl"] as const).map((g) => (
-            <button key={g} className={`${btn} ${s.gender === g ? "bg-emerald-500 text-white" : "bg-white text-slate-700"}`} onClick={() => { s.gender = g; commit(); re(); say(g === "boy" ? "Soy un niño." : "Soy una niña."); }}>
+            <button key={g} className={`${btn} ${s.gender === g ? "bg-emerald-500 text-white" : "bg-white text-slate-700"}`} onClick={() => { s.gender = g; commit(); re(); say(g === "boy" ? T.boy : T.girl); }}>
               {g === "boy" ? "🧒 Soy un niño" : "👧 Soy una niña"}
             </button>
           ))}
@@ -531,9 +605,9 @@ function Shop({ onClose, re }: { onClose: () => void; re: () => void }) {
                   {s.immersion < 2 && <div className="text-[16px] text-slate-500">{d.en} · {d.perk.en} · {d.verse}</div>}
                 </div>
                 {owned ? (
-                  <button className={`${btn} !px-4 !py-2 !text-[20px] ${worn ? "bg-emerald-500 text-white" : "bg-white text-slate-700"}`} onClick={() => { toggleWear(d.id as Gear); re(); say(worn ? "Te quitaste " + d.es : "Te pusiste " + d.es); }}>{worn ? "Puesto ✔" : "Ponerme"}</button>
+                  <button className={`${btn} !px-4 !py-2 !text-[20px] ${worn ? "bg-emerald-500 text-white" : "bg-white text-slate-700"}`} onClick={() => { toggleWear(d.id as Gear); re(); say(wearLine(worn, d.es)); }}>{worn ? "Puesto ✔" : "Ponerme"}</button>
                 ) : (
-                  <button disabled={s.coins < d.price || s.stage < 1} className={`${btn} !px-4 !py-2 !text-[20px] bg-amber-400 text-amber-950 disabled:opacity-40`} onClick={() => { if (buy(d.id as Gear)) { say("Compraste " + d.es + "."); re(); } }}>🪙 {d.price}</button>
+                  <button disabled={s.coins < d.price || s.stage < 1} className={`${btn} !px-4 !py-2 !text-[20px] bg-amber-400 text-amber-950 disabled:opacity-40`} onClick={() => { if (buy(d.id as Gear)) { say(buyLine(d.es)); re(); } }}>🪙 {d.price}</button>
                 )}
               </div>
             );

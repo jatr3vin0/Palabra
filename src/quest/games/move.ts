@@ -1,3 +1,4 @@
+import { T } from "../spoken";
 import { backdrop, card, clamp, easeOut, emoji, lin, person, pilgrimLook, rr, shuffle, txt } from "../draw";
 import type { Dir, GameCtx, GameDef, Round } from "../engine";
 import { S } from "../store";
@@ -383,8 +384,8 @@ export const empuja: GameDef = {
     const inB = (c: number, r: number) => c >= 0 && c < G && r >= 0 && r < G;
     const spawn = () => {
       const rd = ctx.round(2, { mode: "w2p", speak: false, from: ctx.picPool() });
-      ctx.setPrompt({ say: "Empuja cada caja a su dibujo", es: "Empuja cada caja a su dibujo", en: "Push each box to its picture" });
-      ctx.say("Empuja cada caja a su dibujo");
+      ctx.setPrompt({ say: T.push, es: T.push, en: "Push each box to its picture" });
+      ctx.say(T.push);
       const used = new Set<string>(), key = (c: number, r: number) => `${c},${r}`;
       const take = (lo: number, hi: number) => { let c = 0, r = 0; do { c = Math.floor(rand(lo, hi + 1)); r = Math.floor(rand(lo, hi + 1)); } while (used.has(key(c, r))); used.add(key(c, r)); return { c, r }; };
       crates = rd.options.map((w) => { const p = take(2, 4); return { w, c: p.c, r: p.r, sc: p.c, sr: p.r, placed: false, poof: 0 }; });

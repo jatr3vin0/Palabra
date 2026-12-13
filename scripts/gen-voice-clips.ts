@@ -331,6 +331,10 @@ for (const es of u05Words) {
 // ── dedupe (voiceKey, text) — the manifest key ───────────────────────────────
 type Clip = { voice: VoiceKey; text: string; hash: string; file: string; srcs: string[] };
 const byKey = new Map<string, Clip>();
+// ── the /quest world: every word + fixed line (src/quest/corpus.ts is the one list) ──
+import { questLines } from "../src/quest/corpus";
+for (const t of questLines()) add("narrator", t, "quest");
+
 for (const l of corpus) {
   const hash = createHash("sha1").update(l.text + "\u0000" + l.voice).digest("hex");
   const key = `${l.voice}\u0000${l.text}`;
