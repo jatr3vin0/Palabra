@@ -11,7 +11,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 
 import { Mascot } from "~/components/Mascot";
 import { useProgress } from "~/components/Chrome";
-import { PhaserIsland } from "~/components/PhaserGame";
+import { HUD_INSET, PhaserIsland } from "~/components/PhaserGame";
 import { BackButton, ExitButton, FrameShell, Gloss, HowtoCard, REWARD_COPY, RewardSummary, TIERS, type MissionResult } from "~/components/FrameGame";
 import { glossMode, type FrameDef } from "~/lib/frames";
 import {
@@ -402,7 +402,7 @@ export function RoadCrossFrame({
   return (
     <FrameShell frame={frame} p={p} progressPct={progressPct} embedded={embedded} onExit={onExit}>
       <div className="relative h-full overflow-hidden rounded-3xl border-2 border-amber-200 shadow-lg">
-        <PhaserIsland bridge={bridge} ctrl={ctrl} loader={() => import("~/games/templates/road-cross-word")} opts={{ gloss: glossMode(p.englishLevel, frame) }} />
+        <PhaserIsland bottomInset={HUD_INSET} bridge={bridge} ctrl={ctrl} loader={() => import("~/games/templates/road-cross-word")} opts={{ gloss: glossMode(p.englishLevel, frame) }} />
 
         {phase === "greet" && (
           <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 overflow-y-auto bg-white/55 px-6 py-4 text-center backdrop-blur-[2px]">

@@ -4,9 +4,9 @@
   "sideEffects": false,
   "type": "module",
   "scripts": {
-    "predev": "mkdir -p src/content && cp ../content/unit-01.json src/content/unit-01.json",
+    "predev": "[ ! -f ../content/unit-01.json ] || cp ../content/unit-01.json src/content/unit-01.json",
     "dev": "vite dev",
-    "prebuild": "mkdir -p src/content && cp ../content/unit-01.json src/content/unit-01.json",
+    "prebuild": "[ ! -f ../content/unit-01.json ] || cp ../content/unit-01.json src/content/unit-01.json",
     "build": "vite build",
     "start": "bun run serve.ts",
     "publish": "bash ./publish.sh",

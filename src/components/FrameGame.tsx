@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } fro
 
 import { StatsBar, useProgress } from "~/components/Chrome";
 import { Mascot } from "~/components/Mascot";
-import { PhaserIsland } from "~/components/PhaserGame";
+import { HUD_INSET, PhaserIsland } from "~/components/PhaserGame";
 import { unit } from "~/content/unit";
 import {
   bindingScriptureRound,
@@ -1284,7 +1284,7 @@ function SokobanFrame({
   return (
     <FrameShell frame={frame} p={p} progressPct={progressPct} embedded={embedded} onExit={onExit}>
       <div className="relative h-full overflow-hidden rounded-3xl border-2 border-amber-200 shadow-lg">
-        <PhaserIsland bridge={bridge} ctrl={ctrl} loader={() => import("~/games/templates/sokoban-word")} opts={{ gloss: glossMode(p.englishLevel, frame) }} />
+        <PhaserIsland bottomInset={HUD_INSET} bridge={bridge} ctrl={ctrl} loader={() => import("~/games/templates/sokoban-word")} opts={{ gloss: glossMode(p.englishLevel, frame) }} />
 
         {phase === "greet" && (
           <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 overflow-y-auto bg-white/55 px-6 py-4 text-center backdrop-blur-[2px]">

@@ -609,7 +609,7 @@ export function createGame(
     width: W,
     height: H,
     backgroundColor: "#0b1026",
-    scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
+    scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.NO_CENTER },
     banner: false,
     render: { antialias: true },
     physics: { default: "arcade", arcade: { gravity: { x: 0, y: 0 } } },

@@ -870,7 +870,7 @@ export function createGame(
     width: W,
     height: H,
     backgroundColor: "#4d7c0f",
-    scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
+    scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.NO_CENTER },
     banner: false,
     render: { antialias: true },
     scene: [],

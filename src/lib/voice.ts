@@ -171,7 +171,7 @@ let clipPending: { text: string; src: string; opts: SpeakOpts; seq: number; epoc
  * line replaces the queued one (the screen already moved on); the replaced
  * line's flow callback fires immediately so nothing hangs. stopSpeaking
  * flushes (an explicit stop cancels the wait). */
-let clipQueued: { text: string; opts: SpeakOpts; onEnd?: () => void } | null = null;
+let clipQueued: { text: string; opts: SpeakOpts; onEnd?: (() => void) | null } | null = null;
 
 /** QA counter — window.__palabraClips (live object, drive-readable). */
 export const clipStats = { hits: 0, misses: 0, notReady: 0, fallbacks: 0, errors: 0 };
@@ -291,7 +291,7 @@ function deliverQueued(): void {
   const q = clipQueued;
   if (!q) return;
   clipQueued = null;
-  speakSpanish(q.text, q.opts, q.onEnd);
+  speakSpanish(q.text, q.opts, q.onEnd ?? undefined);
 }
 
 /** Play one pre-generated clip. Instant: the file starts as soon as the
