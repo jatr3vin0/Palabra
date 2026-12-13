@@ -274,9 +274,16 @@ export const calle: GameDef = {
           if (safe(5, me.c, 0.55)) step("up");
           return;
         }
-        if (me.r === 1) { if (me.c === dc) step("up"); return; }
-        if (safe(me.r - 1, me.c, 0.55)) return void step("up");
-        if (!safe(me.r, me.c, 0.4)) step("down");
+        const toward = me.c < dc ? 1 : -1;
+        if (me.r === 1 && me.c === dc) return void step("up");
+        if (me.c === dc && safe(me.r - 1, me.c, 0.55)) return void step("up");
+        const now = safe(me.r, me.c, 0.4);
+        if (!now) {
+          if (safe(me.r + 1, me.c, 0.55)) return void step("down");
+          for (const dx of [toward, -toward]) if (me.c + dx >= 0 && me.c + dx < COLS && safe(me.r, me.c + dx, 0.4)) return void step(dx > 0 ? "right" : "left");
+          return;
+        }
+        if (me.c !== dc && safe(me.r, me.c + toward, 0.45)) return void step(toward > 0 ? "right" : "left");
       },
     };
   },

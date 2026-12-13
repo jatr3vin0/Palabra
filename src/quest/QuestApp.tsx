@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { DH, DW, Engine, Session, type Dir, type Hud, type Prompt, type Result } from "./engine";
-import { HubScene, TitleScene, START_Y, type Npc, type Zone } from "./hub";
+import { HubScene, TitleScene, START_Y, NPCS, CROSS_Y, type Npc, type Zone } from "./hub";
 import { GAMES, GAME_BY_ID } from "./games";
 import { ALL_WORDS, BANDS } from "./words";
 import { GEAR, buy, commit, currentUnit, ladder, masteredCount, weakWords, perks, record, resetAll, S, toggleWear, unlockedCount, type Gear } from "./store";
@@ -119,6 +119,7 @@ export function QuestApp(): ReactNode {
       play: startGame, hub: goHub, engine: e,
       session: () => e.session, solve: () => e.session?.scene.solve?.(), save: S,
       scene: () => e.scene, games: GAMES.map((g) => g.id),
+      npcs: NPCS, crossY: CROSS_Y,
       unlockAll: () => ALL_WORDS.forEach((w) => { for (let i = 0; i < 3; i++) record(w.id, true); }),
     };
     return () => { e.stop(); eng.current = null; };
@@ -351,7 +352,7 @@ function Pill({ children }: { children: ReactNode }) {
 }
 function Panel({ children, dark }: { children: ReactNode; dark?: boolean }) {
   return (
-    <div className="pointer-events-auto absolute inset-0 flex items-center justify-center bg-slate-900/45 p-5 backdrop-blur-[2px]">
+    <div className="pointer-events-auto absolute inset-0 flex items-center justify-center bg-slate-900/45 p-5">
       <div className={`w-full rounded-[32px] p-6 shadow-2xl ${dark ? "bg-indigo-900/95" : "bg-white/96"}`}>{children}</div>
     </div>
   );
@@ -364,7 +365,7 @@ function Camino({ onClose, say }: { onClose: () => void; say: (t: string) => voi
   const unlocked = unlockedCount();
   const firstIdx = (id: string) => ALL_WORDS.findIndex((w) => w.u === id);
   return (
-    <div className="pointer-events-auto absolute inset-0 overflow-y-auto bg-slate-900/55 p-4 backdrop-blur-[2px]">
+    <div className="pointer-events-auto absolute inset-0 overflow-y-auto bg-slate-900/55 p-4">
       <div className="mx-auto rounded-[32px] bg-white/97 p-5 shadow-2xl">
         <div className="text-[36px] font-extrabold text-slate-800">🎓 Mi camino</div>
         <Gloss en="My path — from first words to fluent" />
@@ -500,7 +501,7 @@ function Shop({ onClose, re }: { onClose: () => void; re: () => void }) {
   const s = S();
   const p = perks();
   return (
-    <div className="pointer-events-auto absolute inset-0 overflow-y-auto bg-slate-900/55 p-4 backdrop-blur-[2px]">
+    <div className="pointer-events-auto absolute inset-0 overflow-y-auto bg-slate-900/55 p-4">
       <div className="mx-auto rounded-[32px] bg-white/97 p-5 shadow-2xl">
         <div className="flex items-center gap-3">
           <div className="text-[36px] font-extrabold text-slate-800">🛡️ La Armadura de Dios</div>
