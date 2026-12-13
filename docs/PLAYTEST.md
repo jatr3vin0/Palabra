@@ -27,6 +27,13 @@ Best on a real phone on the same Wi-Fi (use the computer's LAN address) — port
 - [ ] Get a ⭐⭐⭐ game for the first time → 🎁 treasure chest (coins or a free upgrade).
 - [ ] Gold pulsing ⬆ on the 🛡️ button when something can be upgraded. Perks never touch the exams.
 
+## 3c. Pilgrim's Adventure (the platformer)
+- [ ] Esperanza (road) or 🎯 Misiones → world map: 8 worlds × 4 levels, unlocking one by one, ★ saved.
+- [ ] Controls on a real phone: ◀ ▶ left, big SALTO right (hold = higher jump). Keyboard: arrows + Space.
+- [ ] Bump bricks / "?" blocks, stomp bichos, pipes, piranha plants, coins, checkpoint flag, end flag + castle.
+- [ ] Word gates: bump the right word block · stand at the right door and press ↑ · stomp the right word bug. Spoken + readable?
+- [ ] Is it fun? Too hard early on? Does the jump feel good?
+
 ## 4. Learning loop
 - [ ] Deliberately miss the same word in one game; do you see it again in other games?
 - [ ] After the Cross scene: buy armor, check the perks (extra hint/life…) — they must never change the exam.

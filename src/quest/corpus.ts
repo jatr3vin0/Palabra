@@ -5,6 +5,7 @@ import exams from "./data/exams.json";
 import { ALL_WORDS, NUMBERS, PHRASES, UNITS } from "./words";
 import { VILLAGES } from "./villageData";
 import { ALL_MISSIONS } from "./missions";
+import { LEVELS_PER_WORLD, WORLDS, levelName } from "./games/platformer";
 import { T, chestLine, howLine, npcLine, pieceLine, touchLine, upgradeLine, winLine } from "./spoken";
 
 /** Every distinct line the quest can speak (coins 0–60 covers any win). */
@@ -37,6 +38,7 @@ export function questLines(): string[] {
     }
   }
   for (const m of ALL_MISSIONS) out.add(m.es);
+  for (let w = 0; w < WORLDS.length; w++) for (let n = 0; n < LEVELS_PER_WORLD; n++) out.add(levelName(w, n));
   for (const g of EXAM_GAMES) { out.add(g.name.es); out.add(g.howto.es); out.add(howLine(g.howto.es)); }
   // the official exams: every line they speak (listening items, verses, the gap-fill answers, reading passages)
   for (const ex of Object.values(exams as unknown as Record<string, { items: Array<{ type: string; say?: string; sentence?: string; es?: string; passage?: string; question?: string }> }>)) {

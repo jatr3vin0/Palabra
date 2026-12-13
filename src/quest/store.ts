@@ -18,6 +18,7 @@ export type Save = {
   worn: Gear[];
   gear?: Partial<Record<Gear, number>>; // armor tier per piece: 0/absent = none, 1 wood … 8 glorious gold
   chests?: number; // treasure chests opened
+  lv?: Record<string, number>; // platformer levels cleared: "world-level" → best stars
   stars: Record<string, number>; // best stars per game id (0-3)
   plays: Record<string, number>;
   last: Record<string, number>;

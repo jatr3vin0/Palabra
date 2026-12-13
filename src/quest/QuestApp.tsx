@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNo
 import { DH, DW, Engine, Session, type Dir, type Hud, type Prompt, type Result } from "./engine";
 import { HubScene, TitleScene, START_Y, NPCS, CROSS_Y, type Npc, type Zone } from "./hub";
 import { VillageScene } from "./village";
+import { LEVELS_PER_WORLD, WORLDS, levelKey, levelName, sel } from "./games/platformer";
 import { EXAMS, MISSIONS, OFFICIAL, type Mission } from "./missions";
 import { VILLAGES, VILLAGE_BY_ID, type VObj, type Village } from "./villageData";
 import { GAMES, GAME_BY_ID } from "./games";
@@ -49,6 +50,8 @@ export function QuestApp(): ReactNode {
   const [curGame, setCurGame] = useState<string>("");
   const [dpadOn, setDpadOn] = useState(false);
   const [missionsOpen, setMissionsOpen] = useState(false);
+  const [worldMap, setWorldMap] = useState(false);
+  const levelPicked = useRef(false);
   const missionRef = useRef<Mission | null>(null);
   const [vill, setVill] = useState<{ v: Village; last: VObj | null; found: number; total: number } | null>(null);
   const focusRef = useRef<Word[] | null>(null);
@@ -61,9 +64,11 @@ export function QuestApp(): ReactNode {
     if (!e) return;
     focusRef.current = null;
     missionRef.current = null;
+    levelPicked.current = false;
     returnVillage.current = null;
     setVill(null);
     setMissionsOpen(false);
+    setWorldMap(false);
     e.session = null;
     e.swipe = false;
     const h = new HubScene(
@@ -101,6 +106,7 @@ export function QuestApp(): ReactNode {
     const e = eng.current, def = GAME_BY_ID[id];
     if (!e || !def) return;
     if (focus) { focusRef.current = focus; missionRef.current = mission ?? null; }
+    if (id === "aventura" && !levelPicked.current) { setDialog(null); setPicker(false); setResult(null); setWorldMap(true); return; } // the platformer starts from its world map
     if (hub.current && screenRef.current === "hub") lastY.current = hub.current.py;
     S().y = lastY.current;
     commit();
@@ -123,6 +129,7 @@ export function QuestApp(): ReactNode {
         s.stars[id] = Math.max(s.stars[id] ?? 0, r.stars);
         s.plays[id] = (s.plays[id] ?? 0) + 1;
         s.last[id] = Date.now();
+        if (id === "aventura" && r.win) { const lk = levelKey(sel.world, sel.level), lv = (s.lv ??= {}); lv[lk] = Math.max(lv[lk] ?? 0, Math.max(1, r.stars)); }
         // 🎁 a treasure chest for a perfect game: always the first perfect in each game, later now and then
         let chest: { es: string; en: string } | undefined;
         let pendingSay = "";
@@ -194,6 +201,7 @@ export function QuestApp(): ReactNode {
       session: () => e.session, solve: () => (e.session?.scene ?? e.scene)?.solve?.(), save: S,
       scene: () => e.scene, games: GAMES.map((g) => g.id),
       npcs: NPCS, crossY: CROSS_Y, villages: VILLAGES,
+      pickLevel: (w: number, n: number) => { sel.world = w; sel.level = n; levelPicked.current = true; startGame("aventura"); },
       unlockAll: () => ALL_WORDS.forEach((w) => { for (let i = 0; i < 3; i++) record(w.id, true); }),
     };
     return () => { e.stop(); eng.current = null; };
@@ -309,7 +317,7 @@ export function QuestApp(): ReactNode {
                     <button aria-label="Pista" disabled={!hud || hud.hints <= 0} className="h-[60px] shrink-0 rounded-2xl bg-amber-300 px-3 text-[26px] font-extrabold text-amber-900 shadow-[0_4px_0_#b7791f] active:translate-y-[2px] disabled:opacity-35" onClick={() => (eng.current?.session as Session | null)?.useHint()}>💡{hud ? hud.hints : 0}</button>
                   </div>
                 )}
-                {dpadOn && <DPad eng={eng} rep={!!GAME_BY_ID[curGame]?.repeat} />}
+                {dpadOn && (curGame === "aventura" ? <PlatformPad eng={eng} /> : <DPad eng={eng} rep={!!GAME_BY_ID[curGame]?.repeat} />)}
               </>
             )}
 
@@ -338,6 +346,9 @@ export function QuestApp(): ReactNode {
                   ))}
                 </div>
                 <div className="mt-4 flex flex-wrap justify-center gap-3">
+                  {result.gameId === "aventura" && result.win && sel.level + 1 < LEVELS_PER_WORLD && <button className={`${btn} bg-amber-400 text-amber-950`} onClick={() => { sel.level++; startGame("aventura"); }}>⏭ Siguiente nivel</button>}
+                  {result.gameId === "aventura" && result.win && sel.level + 1 >= LEVELS_PER_WORLD && sel.world + 1 < WORLDS.length && <button className={`${btn} bg-amber-400 text-amber-950`} onClick={() => { sel.world++; sel.level = 0; startGame("aventura"); }}>🌍 Mundo siguiente</button>}
+                  {result.gameId === "aventura" && <button className={BTN2} onClick={() => { levelPicked.current = false; setWorldMap(true); setResult(null); }}>🗺️ Niveles</button>}
                   <button className={BTN1} onClick={() => startGame(result.gameId)}>▶ Otra vez</button>
                   <button className={`${btn} bg-sky-500 text-white`} onClick={() => setPicker(true)}>🎮 Otro juego</button>
                   <button className={BTN2} onClick={() => (returnVillage.current ? enterVillage(returnVillage.current) : goHub())}>{returnVillage.current ? "🏘️ A la aldea" : "🛤️ Al camino"}</button>
@@ -428,6 +439,37 @@ export function QuestApp(): ReactNode {
             )}
 
             {/* ------------------------------------------------ SHOP */}
+            {worldMap && (
+              <div className="pointer-events-auto absolute inset-0 overflow-y-auto bg-sky-900/70 p-4">
+                <div className="mx-auto rounded-[32px] bg-white/97 p-5 shadow-2xl">
+                  <div className="text-[34px] font-extrabold text-slate-800">🍄 Aventura del Peregrino</div>
+                  <Gloss en="Choose a level. Reach the flag! Open every word gate with the right word." />
+                  <div className="mt-3 flex flex-col gap-3">
+                    {WORLDS.map((w, wi) => {
+                      const prevDone = (wi === 0) || (S().lv?.[levelKey(wi - 1, LEVELS_PER_WORLD - 1)] ?? 0) > 0;
+                      return (
+                        <div key={w.id} className={`rounded-2xl p-3 ${prevDone ? "bg-slate-100" : "bg-slate-100 opacity-50"}`}>
+                          <div className="flex items-center gap-2"><span className="text-[34px]">{w.icon}</span><div className="text-[24px] font-extrabold text-slate-800">Mundo {wi + 1}: {w.es}</div><div className="flex-1" />{!prevDone && <span className="text-[22px]">🔒</span>}</div>
+                          <div className="mt-2 grid grid-cols-4 gap-2">
+                            {Array.from({ length: LEVELS_PER_WORLD }).map((_, ni) => {
+                              const st = S().lv?.[levelKey(wi, ni)] ?? 0;
+                              const open = prevDone && (ni === 0 || (S().lv?.[levelKey(wi, ni - 1)] ?? 0) > 0);
+                              return (
+                                <button key={ni} disabled={!open} className={`rounded-2xl py-2 text-center shadow ${open ? "bg-white active:scale-95" : "bg-slate-200 opacity-60"}`} onClick={() => { sel.world = wi; sel.level = ni; levelPicked.current = true; setWorldMap(false); say(levelName(wi, ni)); startGame("aventura"); }}>
+                                  <div className="text-[28px] font-extrabold text-slate-800">{wi + 1}-{ni + 1}</div>
+                                  <div className="text-[18px] text-amber-400">{open ? "★".repeat(st) + "☆".repeat(3 - st) : "🔒"}</div>
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                  <div className="mt-4 flex justify-center"><button className={BTN2} onClick={() => { setWorldMap(false); hub.current?.setFrozen(false); if (screenRef.current === "result") goHub(); }}>Volver</button></div>
+                </div>
+              </div>
+            )}
             {missionsOpen && (
               <div className="pointer-events-auto absolute inset-0 overflow-y-auto bg-slate-900/55 p-4">
                 <div className="mx-auto rounded-[32px] bg-white/97 p-5 shadow-2xl">
@@ -633,6 +675,21 @@ function DPad({ eng, rep }: { eng: React.RefObject<Engine | null>; rep: boolean 
       <B d="left" c="" label="◀" /><div /><B d="right" c="" label="▶" />
       <div /><B d="down" c="" label="▼" /><div />
     </div>
+  );
+}
+
+function PlatformPad({ eng }: { eng: React.RefObject<Engine | null> }) {
+  const press = (d: Dir) => { const e = eng.current; if (!e) return; e.dpadHeld.add(d); if (d === "up") e.scene?.dir?.("up"); };
+  const release = (d: Dir) => { eng.current?.dpadHeld.delete(d); };
+  const B = ({ d, label, c }: { d: Dir; label: string; c: string }) => (
+    <button aria-label={label} className={`pointer-events-auto select-none rounded-full bg-white/80 font-black text-slate-700 shadow-[0_5px_0_rgba(0,0,0,.25)] active:translate-y-[3px] active:bg-white ${c}`}
+      onPointerDown={(e) => { e.preventDefault(); press(d); }} onPointerUp={() => release(d)} onPointerLeave={() => release(d)} onPointerCancel={() => release(d)}>{label}</button>
+  );
+  return (
+    <>
+      <div className="absolute bottom-4 left-3 flex gap-3"><B d="left" label="◀" c="h-[88px] w-[88px] text-[40px]" /><B d="right" label="▶" c="h-[88px] w-[88px] text-[40px]" /></div>
+      <div className="absolute bottom-4 right-3"><B d="up" label="SALTO" c="h-[112px] w-[112px] bg-amber-300/90 text-[22px]" /></div>
+    </>
   );
 }
 

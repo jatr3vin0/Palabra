@@ -70,6 +70,10 @@ export interface GameCtx {
   answer(correct: boolean, x: number, y: number, word?: { id: string; es: string; en: string; emoji: string }, soft?: boolean): void;
   /** Lose a life to a hazard (car, collision) — never marks a word wrong. */
   hurt(x: number, y: number): void;
+  /** Level games end themselves (at the flag) instead of when progress reaches the goal. */
+  manualEnd: boolean;
+  /** Extra coins collected in play (platformer coins), added to the reward. */
+  extraCoins: number;
   /** End the game now (used by exams, which decide pass/fail themselves). */
   finish(win: boolean): void;
   item(g: CanvasRenderingContext2D, w: Word, mode: Mode, x: number, y: number, size: number, o?: { hl?: number; alpha?: number; tint?: string }): void;
@@ -263,6 +267,8 @@ export class Session implements GameCtx {
   fx = new FX();
   assisted = false;
   hintOn = false;
+  manualEnd = false;
+  extraCoins = 0;
   hintsLeft: number;
   cur: Word | null = null;
   private curMode: Mode = "w2p";
@@ -380,7 +386,7 @@ export class Session implements GameCtx {
       sfx("good");
       if (this.curMode === "e2w" && w) this.say(w.es);
       this.assisted = false;
-      if (this.progress >= this.goal) this.finishIn(0.9, true);
+      if (this.progress >= this.goal && !this.manualEnd) this.finishIn(0.9, true);
     } else {
       this.wrong++;
       this.combo = 0;
@@ -454,7 +460,7 @@ export class Session implements GameCtx {
       const base = this.endWin ? 6 + stars * 3 : Math.min(4, this.correct);
       this.hooks.finish({
         win: this.endWin, correct: this.correct, wrong: this.wrong, score: this.score, stars,
-        coins: Math.round(base * this.coinBonus), practiced: [...this.practiced.values()],
+        coins: Math.round(base * this.coinBonus) + Math.min(40, this.extraCoins), practiced: [...this.practiced.values()],
       });
     }
   }
