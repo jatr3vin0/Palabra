@@ -135,7 +135,7 @@ export const carriles: GameDef = {
 /* 21 ─ PLINKO: drop the coin so it lands in the bucket with your word ───── */
 export const plinko: GameDef = {
   id: "plinko", mechanic: "plinko-drop", name: { es: "Monedas y Cestas", en: "Coin Drop" }, icon: "🪙",
-  howto: { es: "Toca arriba para soltar la moneda. Que caiga en la cesta correcta.", en: "Tap the top to drop the coin. Make it land in the right bucket." },
+  howto: { es: "Toca arriba para soltar la moneda. Mueve el dedo para guiarla a la cesta correcta.", en: "Tap the top to drop the coin. Move your finger to steer it into the right bucket." },
   goal: 7, theme: "sunset",
   make(ctx) {
     let rd!: Round, coin: { x: number; y: number; vx: number; vy: number } | null = null, wait = 0;
@@ -150,7 +150,10 @@ export const plinko: GameDef = {
         if (!coin) return;
         for (let k = 0; k < 3; k++) {
           const h = dt / 3;
-          coin.vy += 1500 * ctx.speed * h * (ctx.speed < 1 ? 1 : 1);
+          coin.vy += 1500 * ctx.speed * h;
+          // steer: the coin leans toward the finger, so aiming is a skill, not luck
+          coin.vx += clamp(ctx.ptr.x - coin.x, -260, 260) * 3.2 * h;
+          coin.vx *= 1 - 0.9 * h;
           coin.x += coin.vx * h; coin.y += coin.vy * h;
           if (coin.x < 30) { coin.x = 30; coin.vx = Math.abs(coin.vx) * 0.6; }
           if (coin.x > 690) { coin.x = 690; coin.vx = -Math.abs(coin.vx) * 0.6; }
@@ -158,7 +161,7 @@ export const plinko: GameDef = {
             const dx = coin.x - p.x, dy = coin.y - p.y, d = Math.hypot(dx, dy), rr2 = 12 + 18;
             if (d < rr2 && d > 0.01) {
               const nx = dx / d, ny = dy / d, vn = coin.vx * nx + coin.vy * ny;
-              if (vn < 0) { coin.vx -= 1.45 * vn * nx; coin.vy -= 1.45 * vn * ny; coin.vx += rand(-25, 25); ctx.sfx("tick"); }
+              if (vn < 0) { coin.vx -= 1.45 * vn * nx; coin.vy -= 1.45 * vn * ny; coin.vx += rand(-7, 7); ctx.sfx("tick"); }
               coin.x = p.x + nx * rr2; coin.y = p.y + ny * rr2;
             }
           }
@@ -267,17 +270,6 @@ export const honda: GameDef = {
     type Cr = { w: Word; x: number; y: number; dead: number };
     const A = { x: 130, y: 790 }, G = 1300, K = 6.2, MAXP = 170;
     let rd!: Round, crates: Cr[] = [], pull: { x: number; y: number } | null = null, rock: { x: number; y: number; vx: number; vy: number } | null = null, wait = 0;
-    const spawn = () => {
-      rd = ctx.round(3);
-      crates = [];
-      let t = 0;
-      while (crates.length < 3 && t++ < 400) {
-        const x = rand(430, 640), y = rand(540, 780);
-        if (crates.every((c) => Math.abs(c.x - x) > 135 || Math.abs(c.y - y) > 135)) crates.push({ w: rd.options[crates.length], x, y, dead: 0 });
-      }
-      rock = null; pull = null;
-    };
-    spawn();
     const sim = (vx: number, vy: number): Cr | null => {
       let x = A.x, y = A.y;
       for (let t = 0; t < 3.5; t += 1 / 60) {
@@ -288,6 +280,30 @@ export const honda: GameDef = {
       return null;
     };
     const vel = (p: { x: number; y: number }) => ({ vx: (A.x - p.x) * K, vy: (A.y - p.y) * K });
+    const findShot = (t: Cr | undefined): { x: number; y: number } | undefined => {
+      if (!t) return undefined;
+      for (let L = 90; L <= MAXP; L += 10) for (let th = 0.15; th < 1.3; th += 0.025) {
+        const p = { x: A.x - L * Math.cos(th), y: A.y + L * Math.sin(th) };
+        if (p.y > 955) continue;
+        const { vx, vy } = vel(p);
+        if (sim(vx, vy) === t) return p;
+      }
+      return undefined;
+    };
+    const spawn = () => {
+      for (let attempt = 0; attempt < 40; attempt++) {
+        rd = ctx.round(3, { speak: attempt === 0 });
+        crates = [];
+        let t = 0;
+        while (crates.length < 3 && t++ < 400) {
+          const x = rand(430, 640), y = rand(540, 780);
+          if (crates.every((c) => Math.abs(c.x - x) > 135 || Math.abs(c.y - y) > 135)) crates.push({ w: rd.options[crates.length], x, y, dead: 0 });
+        }
+        if (crates.length === 3 && findShot(crates.find((c) => c.w.id === rd.target.id))) break; // always a hittable target
+      }
+      rock = null; pull = null;
+    };
+    spawn();
     return {
       update(dt) {
         for (const c of crates) if (c.dead > 0) c.dead += dt;
@@ -347,14 +363,8 @@ export const honda: GameDef = {
       },
       solve() {
         if (rock || wait > 0) return;
-        const t = crates.find((c) => c.w.id === rd.target.id && !c.dead);
-        if (!t) return;
-        for (let L = 90; L <= MAXP; L += 10) for (let th = 0.15; th < 1.3; th += 0.025) {
-          const p = { x: A.x - L * Math.cos(th), y: A.y + L * Math.sin(th) };
-          if (p.y > 955) continue;
-          const { vx, vy } = vel(p);
-          if (sim(vx, vy) === t) return { x: A.x, y: A.y, to: p };
-        }
+        const p = findShot(crates.find((c) => c.w.id === rd.target.id && !c.dead));
+        return p ? { x: A.x, y: A.y, to: p } : undefined;
       },
     };
   },

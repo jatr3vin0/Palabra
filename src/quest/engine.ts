@@ -259,6 +259,7 @@ export class Session implements GameCtx {
   hintOn = false;
   hintsLeft: number;
   cur: Word | null = null;
+  private curMode: Mode = "w2p";
   scene: Scene;
   correct = 0;
   wrong = 0;
@@ -336,7 +337,9 @@ export class Session implements GameCtx {
           ? { say: target.es, emoji: target.emoji, en: target.en }
           : { say: target.es, sub: target.en },
     );
-    if (o.speak !== false) this.say(target.es);
+    this.curMode = mode;
+    // English → Spanish: speaking the Spanish now would give the answer away; it is spoken once answered.
+    if (o.speak !== false && mode !== "e2w") this.say(target.es);
     ws = shuffle(ws);
     return { target, options: ws, mode };
   }
@@ -358,6 +361,7 @@ export class Session implements GameCtx {
       this.fx.burst(x, y, "#ffd93d", 18);
       this.fx.popup(x, y - 20, this.combo >= 3 ? `¡x${this.combo}!` : "¡Bien!", "#ffffff");
       sfx("good");
+      if (this.curMode === "e2w" && w) this.say(w.es);
       this.assisted = false;
       if (this.progress >= this.goal) this.finishIn(0.9, true);
     } else {

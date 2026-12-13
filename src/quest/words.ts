@@ -106,7 +106,10 @@ for (const w of (cur as { words: Array<{ id: string; es: string; en: string; say
   esSeen.add(w.es.toLowerCase());
   ladder.push({ id: w.id, es: w.es, en: w.en, say: w.say, emoji: "", cat: "", u: w.u });
 }
-export const ALL_WORDS: Word[] = [...mundo, ...ladder];
+/** Survival greetings come right after the first picture words, so a beginner meets "hola" in the first minutes. */
+const EARLY = ["hola", "buenos días", "buenas tardes", "buenas noches", "adiós", "hasta luego", "por favor", "gracias", "mucho gusto"];
+const early = EARLY.map((e) => ladder.find((w) => w.es === e)).filter((w): w is Word => !!w);
+export const ALL_WORDS: Word[] = [...mundo.slice(0, START.length), ...early, ...mundo.slice(START.length), ...ladder.filter((w) => !early.includes(w))];
 export const UNITS: Unit[] = [
   { id: MUNDO, cefr: "A0", title: "Palabras de mi mundo", n: mundo.length, verse: null },
   ...(cur as { units: Unit[] }).units,
