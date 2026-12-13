@@ -2,6 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNo
 import { DH, DW, Engine, Session, type Dir, type Hud, type Prompt, type Result } from "./engine";
 import { HubScene, TitleScene, START_Y, NPCS, CROSS_Y, type Npc, type Zone } from "./hub";
 import { VillageScene } from "./village";
+import { EXAMS, MISSIONS, type Mission } from "./missions";
 import { VILLAGES, VILLAGE_BY_ID, type VObj, type Village } from "./villageData";
 import { GAMES, GAME_BY_ID } from "./games";
 import { ALL_WORDS, BANDS, wordsForVillage, type Word } from "./words";
@@ -45,6 +46,8 @@ export function QuestApp(): ReactNode {
   const [result, setResult] = useState<(Result & { gameId: string; first: boolean }) | null>(null);
   const [curGame, setCurGame] = useState<string>("");
   const [dpadOn, setDpadOn] = useState(false);
+  const [missionsOpen, setMissionsOpen] = useState(false);
+  const missionRef = useRef<Mission | null>(null);
   const [vill, setVill] = useState<{ v: Village; last: VObj | null; found: number; total: number } | null>(null);
   const focusRef = useRef<Word[] | null>(null);
   const returnVillage = useRef<string | null>(null);
@@ -55,8 +58,10 @@ export function QuestApp(): ReactNode {
     const e = eng.current;
     if (!e) return;
     focusRef.current = null;
+    missionRef.current = null;
     returnVillage.current = null;
     setVill(null);
+    setMissionsOpen(false);
     e.session = null;
     e.swipe = false;
     const h = new HubScene(
@@ -90,10 +95,10 @@ export function QuestApp(): ReactNode {
     setPicker(false);
   }, []);
 
-  const startGame = useCallback((id: string, focus?: Word[]) => {
+  const startGame = useCallback((id: string, focus?: Word[], mission?: Mission) => {
     const e = eng.current, def = GAME_BY_ID[id];
     if (!e || !def) return;
-    if (focus) focusRef.current = focus;
+    if (focus) { focusRef.current = focus; missionRef.current = mission ?? null; }
     if (hub.current && screenRef.current === "hub") lastY.current = hub.current.py;
     S().y = lastY.current;
     commit();
@@ -119,6 +124,14 @@ export function QuestApp(): ReactNode {
         setScreen("result");
         setPrompt(null);
         setDpadOn(false);
+        const m = missionRef.current;
+        if (m) {
+          const ms = (s.mstars ??= {});
+          ms[m.id] = Math.max(ms[m.id] ?? 0, r.stars);
+          if (m.exam && r.win && r.stars >= 2) { const ex = (s.exams ??= []); if (!ex.includes(m.exam)) ex.push(m.exam); commit(); say(T.examPass); return; }
+          if (m.exam) { commit(); say(T.examFail); return; }
+          commit();
+        }
         say(r.win ? winLine(r.coins) : T.lose);
       },
     }, focusRef.current);
@@ -239,10 +252,11 @@ export function QuestApp(): ReactNode {
                     🎓 {currentUnit().cefr} · 📚 {masteredCount()}/{unlockedCount()}
                   </button>
                   <div className="flex-1" />
+                  <button aria-label="Misiones" className={`${BTN2} !px-4 !py-2 !text-[30px]`} onClick={() => { setMissionsOpen(true); hub.current?.setFrozen(true); say(T.missions); }}>🎯</button>
                   <button aria-label="Armadura" className={`${BTN2} !px-4 !py-2 !text-[30px]`} onClick={() => { setShop(true); hub.current?.setFrozen(true); say(T.armor); }}>🛡️</button>
                   <button aria-label="Ajustes" className={`${BTN2} !px-4 !py-2 !text-[30px]`} onClick={() => { setSettings(true); hub.current?.setFrozen(true); }}>⚙️</button>
                 </div>
-                {!dialog && !shop && !path && !settings && !cross && !celeste && (
+                {!dialog && !shop && !path && !missionsOpen && !settings && !cross && !celeste && (
                   <div className="absolute bottom-4 left-0 right-0 text-center text-[22px] font-bold text-white drop-shadow-[0_2px_4px_rgba(0,0,0,.6)]">
                     Toca el camino para caminar · Busca a la gente con ❗
                   </div>
@@ -393,6 +407,37 @@ export function QuestApp(): ReactNode {
             )}
 
             {/* ------------------------------------------------ SHOP */}
+            {missionsOpen && (
+              <div className="pointer-events-auto absolute inset-0 overflow-y-auto bg-slate-900/55 p-4">
+                <div className="mx-auto rounded-[32px] bg-white/97 p-5 shadow-2xl">
+                  <div className="text-[36px] font-extrabold text-slate-800">🎯 Misiones</div>
+                  <Gloss en="Missions — the same games, different words" />
+                  <div className="mt-3 text-[24px] font-extrabold text-slate-700">🎓 Exámenes</div>
+                  <div className="mt-1 grid grid-cols-2 gap-2">
+                    {EXAMS.map((m) => (
+                      <button key={m.id} className={`rounded-2xl p-3 text-left shadow ${(S().exams ?? []).includes(m.exam!) ? "bg-emerald-100" : "bg-amber-50"}`} onClick={() => { setMissionsOpen(false); say(m.es); startGame(m.game, m.pack!.words, m); }}>
+                        <div className="text-[26px] font-extrabold text-slate-800">{(S().exams ?? []).includes(m.exam!) ? "✅" : "🎓"} {m.es}</div>
+                        <div className="text-[16px] font-semibold text-slate-500">{m.pack!.words.length} palabras · 70% aprueba</div>
+                      </button>
+                    ))}
+                  </div>
+                  <div className="mt-4 text-[24px] font-extrabold text-slate-700">🎮 {MISSIONS.length} misiones <span className="text-[16px] font-bold text-slate-500">(un juego + un tema)</span></div>
+                  <div className="mt-1 grid grid-cols-2 gap-2">
+                    {MISSIONS.map((m) => {
+                      const g = GAME_BY_ID[m.game];
+                      const st = S().mstars?.[m.id] ?? 0;
+                      return (
+                        <button key={m.id} className="rounded-2xl bg-slate-50 p-2 text-left shadow active:scale-95" onClick={() => { setMissionsOpen(false); say(m.es); startGame(m.game, m.pack?.words ?? [], m); if (!m.pack) focusRef.current = null; missionRef.current = m; }}>
+                          <div className="flex items-center gap-2"><span className="text-[34px]">{g.icon}</span><span className="min-w-0 flex-1 text-[19px] font-extrabold leading-tight text-slate-800">{m.es}</span></div>
+                          <div className="text-[18px] text-amber-400">{"★".repeat(st)}<span className="text-slate-300">{"★".repeat(3 - st)}</span></div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <div className="mt-4 flex justify-center"><button className={BTN1} onClick={() => { setMissionsOpen(false); hub.current?.setFrozen(false); }}>Listo</button></div>
+                </div>
+              </div>
+            )}
             {path && <Camino onClose={() => { setPath(false); hub.current?.setFrozen(false); }} say={say} />}
             {shop && <Shop onClose={() => { setShop(false); hub.current?.setFrozen(false); re(); }} re={re} />}
             {settings && (
@@ -457,6 +502,7 @@ function Camino({ onClose, say }: { onClose: () => void; say: (t: string) => voi
             );
           })}
         </div>
+        {(S().exams ?? []).length > 0 && <div className="mt-2 text-[20px] font-extrabold text-emerald-700">{(S().exams ?? []).map((b) => `🎓 ${b} aprobado`).join("   ")}</div>}
         <div className="mt-4 space-y-2">
           {rows.map(({ unit, done, total }) => {
             const open = firstIdx(unit.id) < unlocked;

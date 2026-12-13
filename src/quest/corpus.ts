@@ -3,6 +3,7 @@ import { NPCS, ZONES } from "./hub";
 import { GAMES } from "./games";
 import { ALL_WORDS, NUMBERS, PHRASES, UNITS } from "./words";
 import { VILLAGES } from "./villageData";
+import { ALL_MISSIONS } from "./missions";
 import { T, buyLine, touchLine, howLine, npcLine, wearLine, winLine } from "./spoken";
 
 /** Every distinct line the quest can speak (coins 0–60 covers any win). */
@@ -38,6 +39,7 @@ export function questLines(): string[] {
       out.add(touchLine(o.es, o.say));
     }
   }
+  for (const m of ALL_MISSIONS) out.add(m.es);
   for (const u of UNITS) if (u.verse) out.add(u.verse.text);
   return [...out];
 }

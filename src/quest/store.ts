@@ -24,6 +24,8 @@ export type Save = {
   y?: number; // last position on the road
   villages?: Record<string, string[]>; // words touched per village
   vdone?: string[]; // villages fully explored (reward paid once)
+  mstars?: Record<string, number>; // best stars per mission
+  exams?: string[]; // bands passed
 };
 
 const MK = "palabra.quest.mastery.v1";
