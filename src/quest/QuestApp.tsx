@@ -2,7 +2,8 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNo
 import { DH, DW, Engine, Session, type Dir, type Hud, type Prompt, type Result } from "./engine";
 import { HubScene, TitleScene, START_Y, type Npc, type Zone } from "./hub";
 import { GAMES, GAME_BY_ID } from "./games";
-import { GEAR, buy, commit, level, masteredCount, perks, resetAll, S, toggleWear, unlockedCount, type Gear } from "./store";
+import { ALL_WORDS, BANDS } from "./words";
+import { GEAR, buy, commit, currentUnit, ladder, masteredCount, weakWords, perks, record, resetAll, S, toggleWear, unlockedCount, type Gear } from "./store";
 import { person, pilgrimLook, SKINS, backdrop } from "./draw";
 import { speakSpanish, stopSpeaking } from "~/lib/voice";
 
@@ -30,6 +31,7 @@ export function QuestApp(): ReactNode {
   const [cross, setCross] = useState<"fall" | "story" | null>(null);
   const [celeste, setCeleste] = useState(false);
   const [shop, setShop] = useState(false);
+  const [path, setPath] = useState(false);
   const [settings, setSettings] = useState(false);
   const [picker, setPicker] = useState(false);
   const [prompt, setPrompt] = useState<Prompt | null>(null);
@@ -117,6 +119,7 @@ export function QuestApp(): ReactNode {
       play: startGame, hub: goHub, engine: e,
       session: () => e.session, solve: () => e.session?.scene.solve?.(), save: S,
       scene: () => e.scene, games: GAMES.map((g) => g.id),
+      unlockAll: () => ALL_WORDS.forEach((w) => { for (let i = 0; i < 3; i++) record(w.id, true); }),
     };
     return () => { e.stop(); eng.current = null; };
   }, [goHub, startGame]);
@@ -157,13 +160,14 @@ export function QuestApp(): ReactNode {
               <>
                 <div className="absolute left-3 right-3 top-3 flex items-center gap-2">
                   <Pill>🪙 {s.coins}</Pill>
-                  <Pill>⭐ Nivel {level()}</Pill>
-                  <Pill>📚 {masteredCount()}/{unlockedCount()}</Pill>
+                  <button aria-label="Mi camino" className="pointer-events-auto rounded-full bg-white/85 px-4 py-1 text-[26px] font-extrabold text-slate-700 shadow active:translate-y-[2px]" onClick={() => { setPath(true); hub.current?.setFrozen(true); say("Mi camino."); }}>
+                    🎓 {currentUnit().cefr} · 📚 {masteredCount()}/{unlockedCount()}
+                  </button>
                   <div className="flex-1" />
                   <button aria-label="Armadura" className={`${BTN2} !px-4 !py-2 !text-[30px]`} onClick={() => { setShop(true); hub.current?.setFrozen(true); say("Tu armadura."); }}>🛡️</button>
                   <button aria-label="Ajustes" className={`${BTN2} !px-4 !py-2 !text-[30px]`} onClick={() => { setSettings(true); hub.current?.setFrozen(true); }}>⚙️</button>
                 </div>
-                {!dialog && !shop && !settings && !cross && !celeste && (
+                {!dialog && !shop && !path && !settings && !cross && !celeste && (
                   <div className="absolute bottom-4 left-0 right-0 text-center text-[22px] font-bold text-white drop-shadow-[0_2px_4px_rgba(0,0,0,.6)]">
                     Toca el camino para caminar · Busca a la gente con ❗
                   </div>
@@ -190,7 +194,8 @@ export function QuestApp(): ReactNode {
                     {prompt.emoji && <div className="text-[54px] leading-none">{prompt.emoji}</div>}
                     <div className="min-w-0 flex-1 leading-tight">
                       {prompt.es && <div className="truncate text-[38px] font-extrabold text-slate-800">{prompt.es}</div>}
-                      {!prompt.es && <div className="text-[26px] font-bold text-slate-500">Escucha y toca</div>}
+                      {prompt.sub && <div className="truncate text-[34px] font-extrabold text-orange-700">{prompt.sub}</div>}
+                      {!prompt.es && !prompt.sub && <div className="text-[26px] font-bold text-slate-500">Escucha y toca</div>}
                       <Gloss en={prompt.en} />
                     </div>
                     <button aria-label="Pista" disabled={!hud || hud.hints <= 0} className="h-[60px] shrink-0 rounded-2xl bg-amber-300 px-3 text-[26px] font-extrabold text-amber-900 shadow-[0_4px_0_#b7791f] active:translate-y-[2px] disabled:opacity-35" onClick={() => (eng.current?.session as Session | null)?.useHint()}>💡{hud ? hud.hints : 0}</button>
@@ -313,6 +318,7 @@ export function QuestApp(): ReactNode {
             )}
 
             {/* ------------------------------------------------ SHOP */}
+            {path && <Camino onClose={() => { setPath(false); hub.current?.setFrozen(false); }} say={say} />}
             {shop && <Shop onClose={() => { setShop(false); hub.current?.setFrozen(false); re(); }} re={re} />}
             {settings && (
               <Panel>
@@ -347,6 +353,67 @@ function Panel({ children, dark }: { children: ReactNode; dark?: boolean }) {
   return (
     <div className="pointer-events-auto absolute inset-0 flex items-center justify-center bg-slate-900/45 p-5 backdrop-blur-[2px]">
       <div className={`w-full rounded-[32px] p-6 shadow-2xl ${dark ? "bg-indigo-900/95" : "bg-white/96"}`}>{children}</div>
+    </div>
+  );
+}
+
+function Camino({ onClose, say }: { onClose: () => void; say: (t: string) => void }) {
+  const rows = ladder();
+  const cur = currentUnit();
+  const weak = weakWords(8);
+  const unlocked = unlockedCount();
+  const firstIdx = (id: string) => ALL_WORDS.findIndex((w) => w.u === id);
+  return (
+    <div className="pointer-events-auto absolute inset-0 overflow-y-auto bg-slate-900/55 p-4 backdrop-blur-[2px]">
+      <div className="mx-auto rounded-[32px] bg-white/97 p-5 shadow-2xl">
+        <div className="text-[36px] font-extrabold text-slate-800">🎓 Mi camino</div>
+        <Gloss en="My path — from first words to fluent" />
+        <div className="mt-3 grid grid-cols-7 gap-1.5">
+          {BANDS.map((b) => {
+            const us = rows.filter((r) => r.cefr === b);
+            const tot = us.reduce((a, r) => a + r.total, 0);
+            const done = us.reduce((a, r) => a + r.done, 0);
+            const pct = tot ? Math.round((done / tot) * 100) : 0;
+            return (
+              <div key={b} className={`rounded-2xl px-1 py-2 text-center ${b === cur.cefr ? "bg-amber-200 ring-4 ring-amber-400" : tot ? "bg-emerald-50" : "bg-slate-100 opacity-70"}`}>
+                <div className="text-[26px] font-extrabold text-slate-800">{b}</div>
+                <div className="text-[16px] font-bold text-slate-500">{tot ? `${pct}%` : "pronto"}</div>
+              </div>
+            );
+          })}
+        </div>
+        <div className="mt-4 space-y-2">
+          {rows.map(({ unit, done, total }) => {
+            const open = firstIdx(unit.id) < unlocked;
+            return (
+              <div key={unit.id} className={`rounded-2xl p-3 ${unit.id === cur.id ? "bg-amber-50 ring-2 ring-amber-300" : "bg-slate-50"} ${open ? "" : "opacity-50"}`}>
+                <div className="flex items-center gap-2">
+                  <div className="rounded-lg bg-slate-700 px-2 text-[18px] font-extrabold text-white">{unit.cefr}</div>
+                  <div className="min-w-0 flex-1 truncate text-[24px] font-bold text-slate-800">{open ? "" : "🔒 "}{unit.title}</div>
+                  <div className="text-[20px] font-bold text-slate-500">{done}/{total}</div>
+                </div>
+                <div className="mt-1 h-3 overflow-hidden rounded-full bg-slate-200"><div className="h-full rounded-full bg-emerald-400" style={{ width: `${total ? (done / total) * 100 : 0}%` }} /></div>
+                {unit.id === cur.id && unit.verse && (
+                  <button className="mt-2 w-full rounded-xl bg-white p-2 text-left text-[20px] italic text-slate-700" onClick={() => say(unit.verse!.text)}>
+                    🔊 «{unit.verse.text.length > 150 ? unit.verse.text.slice(0, 150) + "…" : unit.verse.text}» <span className="not-italic font-bold text-slate-500">— {unit.verse.ref}</span>
+                  </button>
+                )}
+              </div>
+            );
+          })}
+          <div className="rounded-2xl bg-slate-100 p-3 text-center text-[20px] font-bold text-slate-500">A2 · B1 · B2 · C1 · C2 — pronto / coming next</div>
+        </div>
+        <div className="mt-4 text-[26px] font-extrabold text-slate-800">💪 Palabras difíciles <span className="text-[18px] font-bold text-slate-500">(las repetimos en todos los juegos)</span></div>
+        <div className="mt-2 flex flex-wrap gap-2">
+          {weak.length === 0 && <div className="text-[20px] text-slate-500">¡Ninguna todavía! / None yet</div>}
+          {weak.map((w) => (
+            <button key={w.id} className="rounded-full bg-rose-100 px-3 py-1 text-[22px] font-bold text-rose-800" onClick={() => say(w.es)}>
+              {w.emoji} {w.es} <span className="text-[16px] font-medium opacity-70">{w.en}</span>
+            </button>
+          ))}
+        </div>
+        <div className="mt-5 flex justify-center"><button className={BTN1} onClick={onClose}>Listo</button></div>
+      </div>
     </div>
   );
 }

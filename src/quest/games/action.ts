@@ -110,7 +110,7 @@ export const carriles: GameDef = {
         for (const x of [255, 465]) { g.beginPath(); g.moveTo(x - (x - 360) * 0.0, 200); g.lineTo(x + (x - 360) * 0.9, 1000); g.stroke(); }
         g.setLineDash([]);
         if (gate) {
-          const gy = gate.y, big = 0.5 + gate.y / 900;
+          const gy = gate.y, big = Math.min(1.05, 0.45 + gate.y / 1400);
           g.fillStyle = "rgba(255,255,255,.18)"; g.fillRect(40, gy - 70 * big, 640, 8);
           gate.rd.options.forEach((w, i) => {
             const x = 360 + (LX[i] - 360) * (0.45 + gy / 1000 * 0.55);

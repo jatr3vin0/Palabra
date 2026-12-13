@@ -5,8 +5,12 @@
  * authored below in plain, certain Spanish.
  */
 import packs from "~/content/packs/a0-packs.json";
+import cur from "./data/curriculum.json";
 
-export type Word = { id: string; es: string; en: string; emoji: string; cat: string };
+/** `emoji` is "" for words with no honest picture: those are drilled with text-only questions. `u` = curriculum unit. */
+export type Word = { id: string; es: string; en: string; emoji: string; cat: string; say?: string; u?: string };
+export type Unit = { id: string; cefr: string; title: string; n: number; verse: { ref: string; text: string } | null };
+export const MUNDO = "a0-mundo";
 
 /** [emoji, category] for pack words that have an unambiguous picture. */
 const PICS: Record<string, [string, string]> = {
@@ -75,24 +79,39 @@ const fromPacks: Word[] = [];
 for (const pk of (packs as { packs: Array<{ words: PackWordRaw[] }> }).packs) {
   for (const w of pk.words) {
     const pic = PICS[w.es];
-    if (!pic) continue;
-    fromPacks.push({ id: w.id ?? w.es, es: w.es, en: w.en, emoji: pic[0], cat: pic[1] });
+    fromPacks.push(pic ? { id: w.id ?? w.es, es: w.es, en: w.en, emoji: pic[0], cat: pic[1], u: MUNDO } : { id: w.id ?? w.es, es: w.es, en: w.en, emoji: "", cat: "", u: MUNDO });
   }
 }
-const extras: Word[] = EXTRA.map(([es, en, emoji, cat]) => ({ id: es, es, en, emoji, cat }));
+const extras: Word[] = EXTRA.map(([es, en, emoji, cat]) => ({ id: es, es, en, emoji, cat, u: MUNDO }));
 
 /** Friendly starter set first (a mix of categories), then everything else. */
 const START = ["casa", "pan", "agua", "perro", "rojo", "árbol", "gato", "azul", "castillo", "oveja", "luz", "río"];
 const seen = new Set<string>();
 const merged: Word[] = [];
 for (const w of [...fromPacks, ...extras]) {
-  if (seen.has(w.es) || seen.has(w.emoji)) continue; // unique es AND unique picture
+  if (seen.has(w.es) || (w.emoji && seen.has(w.emoji))) continue; // unique es AND unique picture
   seen.add(w.es);
-  seen.add(w.emoji);
+  if (w.emoji) seen.add(w.emoji);
   merged.push(w);
 }
-export const ALL_WORDS: Word[] = [
+const mundo: Word[] = [
   ...START.map((s) => merged.find((w) => w.es === s)).filter((w): w is Word => !!w),
   ...merged.filter((w) => !START.includes(w.es)),
 ];
+/** The team-authored ladder (A0 → A1 so far), in teaching order. Duplicates of picture words are skipped. */
+const esSeen = new Set(mundo.map((w) => w.es.toLowerCase()));
+const ladder: Word[] = [];
+for (const w of (cur as { words: Array<{ id: string; es: string; en: string; say: string; u: string }> }).words) {
+  if (esSeen.has(w.es.toLowerCase())) continue;
+  esSeen.add(w.es.toLowerCase());
+  ladder.push({ id: w.id, es: w.es, en: w.en, say: w.say, emoji: "", cat: "", u: w.u });
+}
+export const ALL_WORDS: Word[] = [...mundo, ...ladder];
+export const UNITS: Unit[] = [
+  { id: MUNDO, cefr: "A0", title: "Palabras de mi mundo", n: mundo.length, verse: null },
+  ...(cur as { units: Unit[] }).units,
+];
+export const UNIT_BY_ID: Record<string, Unit> = Object.fromEntries(UNITS.map((u) => [u.id, u]));
+/** Bands the product promises; only the ones with authored units are playable today. */
+export const BANDS = ["A0", "A1", "A2", "B1", "B2", "C1", "C2"] as const;
 export const BY_ID: Record<string, Word> = Object.fromEntries([...ALL_WORDS, ...NUMBERS].map((w) => [w.id, w]));

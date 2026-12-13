@@ -9,7 +9,7 @@ const glossOn = () => S().immersion < 2;
 /* 12 ─ PAREJAS: flip cards and match each word with its picture ─────────── */
 export const parejas: GameDef = {
   id: "parejas", mechanic: "memory-pairs", name: { es: "Parejas de la Memoria", en: "Memory Pairs" }, icon: "🃏",
-  howto: { es: "Voltea dos cartas. Une cada palabra con su dibujo.", en: "Flip two cards. Match each word with its picture." },
+  howto: { es: "Voltea dos cartas. Une cada palabra con su pareja.", en: "Flip two cards. Match each word with its picture or meaning." },
   goal: 6, theme: "sunset",
   make(ctx) {
     type Cd = { w: Word; pic: boolean; x: number; y: number; open: number; done: boolean; flash: number };
@@ -50,8 +50,8 @@ export const parejas: GameDef = {
           g.scale(Math.max(0.05, k), 1);
           if (up) {
             card(g, -W / 2, -H / 2, W, H, { fill: "#ffffff", fill2: c.done ? "#c8f3d2" : "#e6efff", r: 24, glow: c.flash > 0 ? "#ffd93d" : undefined });
-            if (c.pic) emoji(g, c.w.emoji, 0, 0, 92);
-            else { g.font = "800 40px sans-serif"; const fs = Math.min(42, (W - 30) / Math.max(1, g.measureText(c.w.es).width) * 40); txt(g, c.w.es, 0, 2, { size: fs, color: "#1f2a44" }); }
+            if (c.pic && c.w.emoji) emoji(g, c.w.emoji, 0, 0, 92);
+            else { const label = c.pic ? c.w.en : c.w.es; g.font = "800 40px sans-serif"; const fs = Math.min(42, (W - 30) / Math.max(1, g.measureText(label).width) * 40); txt(g, label, 0, 2, { size: fs, color: c.pic ? "#b45309" : "#1f2a44" }); }
           } else {
             card(g, -W / 2, -H / 2, W, H, { fill: "#8f7cff", fill2: "#5a45d6", r: 24 });
             txt(g, "?", 0, 4, { size: 76, color: "rgba(255,255,255,.85)" });
@@ -86,7 +86,7 @@ export const conecta: GameDef = {
     const LX = 150, RX = 570;
     const spawn = () => {
       const rd = ctx.round(4, { speak: false });
-      ctx.setPrompt({ say: "Une cada palabra con su dibujo", es: "Une cada palabra con su dibujo", en: "Match each word with its picture" });
+      ctx.setPrompt({ say: "Une cada palabra con su pareja", es: "Une cada palabra con su pareja", en: "Match each word with its pair" });
       const pys = shuffle([0, 1, 2, 3]);
       rows = rd.options.map((w, i) => ({ w, y: 300 + i * 165, py: 300 + pys[i] * 165, done: false }));
       hintI = -1;
@@ -111,7 +111,7 @@ export const conecta: GameDef = {
         backdrop(g, ctx.W, ctx.H, "meadow", ctx.t);
         for (const r of rows) {
           // right picture (the thing at row's own py belongs to row whose word matches)
-          ctx.item(g, r.w, "w2p", RX, r.py, 96, { alpha: r.done ? 0.5 : 1 });
+          ctx.item(g, r.w, r.w.emoji ? "w2p" : "w2e", RX, r.py, 96, { alpha: r.done ? 0.5 : 1 });
         }
         for (const [i, r] of rows.entries()) {
           if (r.done) {
@@ -184,7 +184,7 @@ export const deletrea: GameDef = {
       draw(g) {
         backdrop(g, ctx.W, ctx.H, "castle", ctx.t);
         card(g, 210, 215, 300, 230, { fill: "#ffffff", fill2: "#e8efff", r: 40 });
-        emoji(g, rd.target.emoji, 360, 330, 150);
+        if (rd.target.emoji) emoji(g, rd.target.emoji, 360, 330, 150); else txt(g, rd.target.en, 360, 335, { size: 46, color: "#b45309" });
         const sw = 76, gap = 10, tot = word.length * (sw + gap) - gap;
         word.forEach((ch, i) => {
           const x = 360 - tot / 2 + i * (sw + gap);
@@ -217,7 +217,7 @@ export const bandejas: GameDef = {
     type Bin = { cat: string; x: number };
     let bins: Bin[] = [], rd!: Round, item = { x: 360, y: 400, drag: false }, home = { x: 360, y: 420 };
     const spawn = () => {
-      const present = [...new Set(ctx.pool().map((w) => w.cat))].filter((c) => ctx.pool().filter((w) => w.cat === c).length >= 2);
+      const present = [...new Set(ctx.pool().map((w) => w.cat))].filter((c) => !!CATS[c]).filter((c) => ctx.pool().filter((w) => w.cat === c).length >= 2);
       const cats = bins.length ? bins.map((b) => b.cat) : shuffle(present).slice(0, 3);
       if (!bins.length || Math.random() < 0.3) { bins = shuffle(present).slice(0, 3).map((cat, i) => ({ cat, x: 130 + i * 230 })); }
       void cats;
@@ -273,7 +273,7 @@ export const simon: GameDef = {
     const pos = (i: number) => ({ x: 130 + (i % 3) * 230, y: 560 + Math.floor(i / 3) * 230 });
     const start = (fresh: boolean) => {
       if (fresh) {
-        const rd = ctx.round(6, { speak: false });
+        const rd = ctx.round(6, { speak: false, from: ctx.picPool() });
         opts = rd.options;
         const L = Math.min(4, 2 + Math.floor(ctx.progress / 3));
         seq = shuffle(opts).slice(0, L);

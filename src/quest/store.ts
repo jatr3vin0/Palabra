@@ -4,7 +4,7 @@
  *  - SAVE: the pilgrim (look, coins, gear), story stage, per-game stars.
  * localStorage only; corrupt data falls back to fresh state, never a crash.
  */
-import { ALL_WORDS, type Word } from "./words";
+import { ALL_WORDS, MUNDO, UNIT_BY_ID, UNITS, type Unit, type Word } from "./words";
 
 export type Rec = { box: number; right: number; wrong: number; last: number };
 export type Gear = "belt" | "breastplate" | "shoes" | "shield" | "helmet" | "sword";
@@ -84,23 +84,59 @@ export function pool(): Word[] {
 export function level(): number {
   return 1 + Math.floor(masteredCount() / 6);
 }
-/** Weighted pick of n distinct words with distinct pictures: weak words come up more. */
+/** Spaced-repetition gaps by Leitner box: a word is "due" once this long has passed since its last answer. */
+const GAP = [0, 2 * 60e3, 10 * 60e3, 60 * 60e3, 24 * 3600e3, 3 * 24 * 3600e3];
+function weight(w: Word): number {
+  const r = rec(w.id);
+  let x = 1 + (5 - r.box) * 1.4 + Math.min(3, r.wrong);
+  if (r.right + r.wrong === 0) x += 2; // brand-new words surface quickly
+  else if (Date.now() - r.last > GAP[r.box]) x += 3; // due for review
+  else if (r.box >= 4) x *= 0.4; // fresh in memory: rest it
+  return x;
+}
+/** Words the child is struggling with right now (missed more than hit, not yet solid). */
+export function weakWords(n = 8): Word[] {
+  return ALL_WORDS.filter((w) => {
+    const r = rec(w.id);
+    return r.wrong > 0 && r.box < 3;
+  })
+    .sort((a, b) => rec(b.id).wrong - rec(b.id).right - (rec(a.id).wrong - rec(a.id).right))
+    .slice(0, n);
+}
+/**
+ * Weighted pick of n words for ONE question round. Weak and due words come up more, in whichever game
+ * the child is playing. Options never repeat a Spanish word OR an English meaning (so no two answers can
+ * both be right), and very long phrases are left to the sentence games.
+ */
 export function pickWords(n: number, from: Word[] = pool(), exclude: string[] = []): Word[] {
-  const cand = from.filter((w) => !exclude.includes(w.id));
+  const left = from.filter((w) => !exclude.includes(w.id) && w.es.length <= 22 && w.en.length <= 26);
   const out: Word[] = [];
-  const left = [...cand];
+  const clash = (a: Word, b: Word) => a.es.toLowerCase() === b.es.toLowerCase() || a.en.toLowerCase() === b.en.toLowerCase();
   while (out.length < n && left.length) {
-    const ws = left.map((w) => 1 + (5 - rec(w.id).box) * 1.4 + Math.min(3, rec(w.id).wrong));
+    const ws = left.map(weight);
     let r = Math.random() * ws.reduce((a, b) => a + b, 0);
     let i = 0;
     for (; i < left.length - 1; i++) {
       r -= ws[i];
       if (r <= 0) break;
     }
-    out.push(left[i]);
-    left.splice(i, 1);
+    const w = left[i];
+    out.push(w);
+    for (let k = left.length - 1; k >= 0; k--) if (clash(left[k], w)) left.splice(k, 1);
   }
   return out;
+}
+/** Where the child is on the A0 → C2 ladder. */
+export function ladder(): { cefr: string; unit: Unit; done: number; total: number }[] {
+  return UNITS.map((u) => {
+    const ws = ALL_WORDS.filter((w) => w.u === u.id);
+    return { cefr: u.cefr, unit: u, done: ws.filter((w) => rec(w.id).box >= 3).length, total: ws.length };
+  });
+}
+/** The newest unit that has been unlocked (the one the child is working in). */
+export function currentUnit(): Unit {
+  const last = pool()[pool().length - 1];
+  return UNIT_BY_ID[last?.u ?? MUNDO] ?? UNITS[0];
 }
 export function resetMastery(): void {
   mastery = {};

@@ -1,5 +1,6 @@
 import { backdrop, easeOut, lin, txt, emoji, rr } from "../draw";
 import type { GameDef, Round } from "../engine";
+import { pickWords } from "../store";
 import { dist, glass, rand } from "./kit";
 import type { Word } from "../words";
 
@@ -180,7 +181,7 @@ export const escondidas: GameDef = {
   goal: 6, theme: "sunset",
   make(ctx) {
     type It = { w: Word; x: number; y: number; found: boolean; ph: number };
-    const words = ctx.pool().slice(0, 18);
+    const words = pickWords(14, ctx.picPool());
     const items: It[] = [];
     let tries = 0;
     while (items.length < Math.min(14, words.length) && tries++ < 3000) {
@@ -310,7 +311,9 @@ export const pesca: GameDef = {
         const f = fish.find((x) => x.w.id === rd.target.id);
         if (!f || state !== "swing") return undefined;
         // wait until the pendulum lines up under the fish
-        if (Math.abs(ax() - f.x) < 40) return { x: 360, y: 500 };
+        // …and no other fish is on the way down (the hook would catch it first)
+        const blocked = fish.some((o) => o !== f && !o.flee && !o.caught && o.y < f.y && Math.abs(o.x - ax()) < 75);
+        if (!blocked && Math.abs(ax() - f.x) < 40) return { x: 360, y: 500 };
         return undefined;
       },
     };

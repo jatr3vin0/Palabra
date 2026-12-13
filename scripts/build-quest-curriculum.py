@@ -1,0 +1,41 @@
+#!/usr/bin/env python3
+"""Normalise the team-authored content packs into src/quest/data/curriculum.json.
+
+usage: build-quest-curriculum.py <dir-with-content-packs> <unit-01.json>
+Nothing is invented here: es/en/say/verse text are copied verbatim from the packs
+(only a trailing "(...)" gloss is trimmed from `en`, and only verified Scripture is kept).
+"""
+import json, re, sys, os
+
+packs, unit01 = sys.argv[1], sys.argv[2]
+ORDER = [("a0-u02", "A0"), ("a0-u06", "A0"), ("a0-verbs", "A0"),
+         ("a1-u01", "A1"), ("a1-u02", "A1"), ("a1-u03", "A1"), ("a1-u04", "A1"),
+         ("a1-u05", "A1"), ("a1-u06", "A1"), ("a1-u07", "A1"), ("a1-u08", "A1")]
+
+def clean_en(s): return re.sub(r"\s*\([^)]*\)\s*$", "", s).strip() or s
+
+def verse_of(sc):
+    if not isinstance(sc, dict): return None
+    ok = sc.get("status") == "verified" or "VERIFIED" in str(sc.get("verify", ""))
+    if not (ok and sc.get("reference") and sc.get("verse")): return None
+    return {"ref": sc["reference"], "text": sc["verse"]}
+
+units, words, seen = [], [], set()
+def add(uid, cefr, title, ws, verse):
+    n = 0
+    for w in ws:
+        es = w["es"].strip()
+        key = es.lower()
+        if key in seen or not w.get("en"): continue
+        seen.add(key); n += 1
+        words.append({"id": w.get("id") or es, "es": es, "en": clean_en(w["en"]), "say": w.get("say") or es, "u": uid})
+    units.append({"id": uid, "cefr": cefr, "title": title, "n": n, "verse": verse})
+
+u1 = json.load(open(unit01))
+add("a0-u01", "A0", u1["title"], [{"es": v["es"], "en": v["en"]} for v in u1["vocab"]], None)
+for pid, cefr in ORDER:
+    d = json.load(open(os.path.join(packs, pid + ".json")))
+    add(pid, cefr, d["theme"].split(" — ")[0].split(" / ")[0].split(";")[0].strip(), d["words"], verse_of(d.get("scripture")))
+json.dump({"units": units, "words": words}, open("src/quest/data/curriculum.json", "w"), ensure_ascii=False, separators=(",", ":"))
+print(len(units), "units", len(words), "words")
+for u in units: print(u["id"], u["n"], u["title"][:50], "verse" if u["verse"] else "-")

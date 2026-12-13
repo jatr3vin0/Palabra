@@ -101,7 +101,7 @@ export function card(g: CanvasRenderingContext2D, x: number, y: number, w: numbe
 }
 
 /** A quiz item: picture (w2p) or Spanish word chip (p2w). */
-export function drawItem(g: CanvasRenderingContext2D, w: Word, mode: "w2p" | "p2w", x: number, y: number, size: number, o: { hl?: number; alpha?: number; tint?: string } = {}): void {
+export function drawItem(g: CanvasRenderingContext2D, w: Word, mode: "w2p" | "p2w" | "w2e" | "e2w", x: number, y: number, size: number, o: { hl?: number; alpha?: number; tint?: string } = {}): void {
   g.save();
   if (o.alpha != null) g.globalAlpha = o.alpha;
   if (mode === "w2p") {
@@ -118,13 +118,15 @@ export function drawItem(g: CanvasRenderingContext2D, w: Word, mode: "w2p" | "p2
     g.stroke();
     emoji(g, w.emoji, x, y, size * 0.7);
   } else {
+    // Text chip: Spanish (p2w / e2w) or the English meaning (w2e).
+    const label = mode === "w2e" ? w.en : w.es;
     g.font = `800 ${size * 0.4}px ${FONT}`;
-    const tw = Math.max(size * 0.9, g.measureText(w.es).width + size * 0.45);
+    const tw = Math.max(size * 0.9, g.measureText(label).width + size * 0.45);
     const fs = tw > size * 2.3 ? size * 0.4 * ((size * 2.3) / tw) : size * 0.4;
     g.font = `800 ${fs}px ${FONT}`;
-    const ww = Math.min(size * 2.3, Math.max(size * 0.9, g.measureText(w.es).width + size * 0.45));
-    card(g, x - ww / 2, y - size * 0.34, ww, size * 0.68, { fill: "#ffffff", fill2: o.tint ?? "#e6efff", r: size * 0.3, glow: o.hl ? "#ffd93d" : undefined });
-    txt(g, w.es, x, y + 1, { size: fs, color: "#1f2a44" });
+    const ww = Math.min(size * 2.3, Math.max(size * 0.9, g.measureText(label).width + size * 0.45));
+    card(g, x - ww / 2, y - size * 0.34, ww, size * 0.68, { fill: "#ffffff", fill2: o.tint ?? (mode === "w2e" ? "#ffeccf" : "#e6efff"), r: size * 0.3, glow: o.hl ? "#ffd93d" : undefined });
+    txt(g, label, x, y + 1, { size: fs, color: "#1f2a44" });
   }
   g.restore();
 }

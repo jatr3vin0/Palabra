@@ -244,7 +244,7 @@ export const calle: GameDef = {
         }
         DOORS.forEach((c, i) => {
           const hl = ctx.hintOn && doors[i].id === rd.target.id ? 1 : 0;
-          const dw = rd.mode === "p2w" ? 150 : 78;
+          const dw = rd.mode === "w2p" ? 78 : 150;
           card(g, cx(c) - dw / 2, Y0 + 6, dw, 78, { fill: "#fff6d6", fill2: "#f0cf7a", r: 22, glow: hl ? "#ffd93d" : undefined });
           ctx.item(g, doors[i], rd.mode, cx(c), Y0 + 47, 54);
         });
@@ -375,7 +375,7 @@ export const empuja: GameDef = {
     let crates: Cr[] = [], pads: Pd[] = [], me = { c: 3, r: 6 }, wait = 0;
     const inB = (c: number, r: number) => c >= 0 && c < G && r >= 0 && r < G;
     const spawn = () => {
-      const rd = ctx.round(2, { mode: "w2p", speak: false });
+      const rd = ctx.round(2, { mode: "w2p", speak: false, from: ctx.picPool() });
       ctx.setPrompt({ say: "Empuja cada caja a su dibujo", es: "Empuja cada caja a su dibujo", en: "Push each box to its picture" });
       ctx.say("Empuja cada caja a su dibujo");
       const used = new Set<string>(), key = (c: number, r: number) => `${c},${r}`;
@@ -528,7 +528,7 @@ export const laberinto: GameDef = {
       me.c = Math.floor(rand(0, COLS)); me.r = ROWS - 1;
       if (!open[me.r][me.c]) me.c = 0;
       me.x = X0 + me.c * CS + CS / 2; me.y = Y0 + me.r * CS + CS / 2;
-      rd = ctx.round(3, { mode: "w2p" });
+      rd = ctx.round(3, { mode: "w2p", from: ctx.picPool() });
       const { dist } = bfs(me.c, me.r);
       const cells: Array<[number, number]> = [];
       const leaf = (c: number, r: number) => open[r][c].filter(Boolean).length === 1;

@@ -20,7 +20,8 @@ export const PLAY = { x: 0, y: 175, w: DW, h: DH - 175 };
 
 export type Pt = { x: number; y: number };
 export type Dir = "up" | "down" | "left" | "right";
-export type Mode = "w2p" | "p2w";
+/** w2p: hear/read Spanish → pick the picture · p2w: see the picture → pick the Spanish · w2e: Spanish → pick the English · e2w: English → pick the Spanish. */
+export type Mode = "w2p" | "p2w" | "w2e" | "e2w";
 export type Round = { target: Word; options: Word[]; mode: Mode };
 export type Prompt = { say: string; es?: string; emoji?: string; en?: string; sub?: string };
 export type Hud = { lives: number; maxLives: number; progress: number; goal: number; score: number; hints: number; combo: number };
@@ -59,6 +60,8 @@ export interface GameCtx {
   assisted: boolean;
   hintOn: boolean;
   pool(): Word[];
+  /** Unlocked words that have an honest picture (for games that draw the picture themselves). */
+  picPool(): Word[];
   round(n: number, o?: { mode?: Mode; speak?: boolean; from?: Word[] }): Round;
   setPrompt(p: Prompt): void;
   say(text: string): void;
@@ -289,6 +292,9 @@ export class Session implements GameCtx {
   pool(): Word[] {
     return pool();
   }
+  picPool(): Word[] {
+    return pool().filter((w) => w.emoji);
+  }
   held(d: Dir): boolean {
     return this.engine.held(d);
   }
@@ -306,16 +312,33 @@ export class Session implements GameCtx {
   }
   round(n: number, o: { mode?: Mode; speak?: boolean; from?: Word[] } = {}): Round {
     const avoid = this.cur ? [this.cur.id] : [];
-    let ws = pickWords(n, o.from ?? pool(), avoid);
-    if (ws.length < n) ws = pickWords(n, o.from ?? pool());
+    const src = o.from ?? pool();
+    const pics = src.filter((w) => w.emoji);
+    const asked = o.mode === "w2p" || o.mode === "p2w";
+    // Pictures first while the child is young in Spanish; words with no picture are drilled as text.
+    const wantPic = o.mode ? asked : pics.length >= n && Math.random() < 0.5;
+    const draw = (from: Word[]) => {
+      const ws = pickWords(n, from, avoid);
+      return ws.length < n ? pickWords(n, from) : ws;
+    };
+    let ws = draw(wantPic && pics.length >= n ? pics : src);
+    const allPic = ws.every((w) => w.emoji);
+    let mode: Mode = o.mode ?? (wantPic && allPic ? (Math.random() < 0.5 ? "w2p" : "p2w") : Math.random() < 0.5 ? "w2e" : "e2w");
+    if (!allPic && (mode === "w2p" || mode === "p2w")) mode = mode === "w2p" ? "w2e" : "e2w";
     const target = ws[0];
-    const mode: Mode = o.mode ?? (Math.random() < 0.5 ? "w2p" : "p2w");
     this.cur = target;
     this.assisted = false;
     this.hintOn = false;
-    this.setPrompt(mode === "w2p" ? { say: target.es, es: target.es, en: target.en } : { say: target.es, emoji: target.emoji, en: target.en });
+    this.setPrompt(
+      mode === "w2p" || mode === "w2e"
+        ? { say: target.es, es: target.es, en: mode === "w2p" ? target.en : undefined }
+        : mode === "p2w"
+          ? { say: target.es, emoji: target.emoji, en: target.en }
+          : { say: target.es, sub: target.en },
+    );
     if (o.speak !== false) this.say(target.es);
-    return { target, options: shuffle(ws), mode };
+    ws = shuffle(ws);
+    return { target, options: ws, mode };
   }
   answer(correct: boolean, x: number, y: number, word?: { id: string; es: string; en: string; emoji: string }): void {
     if (this.over) return;
