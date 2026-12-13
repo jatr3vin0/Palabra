@@ -65,7 +65,8 @@ export interface GameCtx {
   round(n: number, o?: { mode?: Mode; speak?: boolean; from?: Word[] }): Round;
   setPrompt(p: Prompt): void;
   say(text: string): void;
-  answer(correct: boolean, x: number, y: number, word?: { id: string; es: string; en: string; emoji: string }): void;
+  /** `soft`: a miss still counts for learning (and is spoken) but costs no life — for games where a stray bounce is not a real choice. */
+  answer(correct: boolean, x: number, y: number, word?: { id: string; es: string; en: string; emoji: string }, soft?: boolean): void;
   /** Lose a life to a hazard (car, collision) — never marks a word wrong. */
   hurt(x: number, y: number): void;
   item(g: CanvasRenderingContext2D, w: Word, mode: Mode, x: number, y: number, size: number, o?: { hl?: number; alpha?: number; tint?: string }): void;
@@ -354,7 +355,7 @@ export class Session implements GameCtx {
     ws = shuffle(ws);
     return { target, options: ws, mode };
   }
-  answer(correct: boolean, x: number, y: number, word?: { id: string; es: string; en: string; emoji: string }): void {
+  answer(correct: boolean, x: number, y: number, word?: { id: string; es: string; en: string; emoji: string }, soft = false): void {
     if (this.over) return;
     const w = word ?? this.cur;
     if (w) {
@@ -378,7 +379,7 @@ export class Session implements GameCtx {
     } else {
       this.wrong++;
       this.combo = 0;
-      this.loseLife(x, y);
+      if (soft) { this.fx.popup(x, y - 20, "Casi…", "#ffd1a1"); sfx("bad"); } else this.loseLife(x, y);
       if (w && !this.over) window.setTimeout(() => !this.over && this.say(w.es), 350);
     }
     this.pushHud();

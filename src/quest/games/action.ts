@@ -15,10 +15,11 @@ export const escalada: GameDef = {
     type Pl = { x: number; y: number; w?: Word; row: number; gone: number; done: boolean; wide?: boolean };
     const plats: Pl[] = [{ x: 360, y: 900, row: 0, gone: 0, done: true, wide: true }];
     const P = { x: 360, y: 880, vy: -1000, face: 1 };
-    let cam = 0, row = 0, rd!: Round, safe = { x: 360, y: 900 };
+    let cam = 0, row = 0, rd!: Round, safe = { x: 360, y: 900 }, softMiss = 0;
     const rowY = (k: number) => 900 - k * 210;
     const genRow = () => {
       row++;
+      softMiss = 0; // the first stray bounce on a wrong word in each row is free
       rd = ctx.round(3);
       const xs = shuffle([120, 360, 600]);
       rd.options.forEach((w, i) => plats.push({ x: clamp(xs[i] + rand(-30, 30), 90, 630), y: rowY(row), w, row, gone: 0, done: false }));
@@ -43,7 +44,7 @@ export const escalada: GameDef = {
               P.y = pl.y; P.vy = -1050; ctx.sfx("jump");
               if (pl.w && !pl.done) {
                 if (pl.w.id === rd.target.id) { pl.done = true; safe = { x: pl.x, y: pl.y }; ctx.answer(true, pl.x, pl.y - 80); if (!ctx.over) genRow(); }
-                else { pl.gone = 1; ctx.answer(false, pl.x, pl.y - 80); }
+                else { pl.gone = 1; ctx.answer(false, pl.x, pl.y - 80, undefined, softMiss++ === 0); }
               } else if (pl.done) safe = { x: pl.x, y: pl.y };
               break;
             }

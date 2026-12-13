@@ -207,7 +207,7 @@ export const comecocos: GameDef = {
     const ghostHomes: Array<[number, number]> = [[N - 2, 1], [N - 2, N - 2], [1, 1]];
     const cols = ["#ff6b6b", "#ff9ff3", "#48dbfb"];
     let ghosts: Ent[] = [];
-    let rd!: Round, items: Array<{ w: Word; c: number; r: number; gone: boolean }> = [], pellets = new Set<string>(), wait = 0, freeze = 2.5;
+    let rd!: Round, items: Array<{ w: Word; c: number; r: number; gone: boolean }> = [], pellets = new Set<string>(), wait = 0, freeze = 2.5, ghostFree = true;
     const bfs = (sc: number, sr: number, avoid: (c: number, r: number) => boolean = () => false) => {
       const d: number[][] = Array.from({ length: N }, () => Array(N).fill(-1)), from = new Map<string, [number, number]>();
       d[sr][sc] = 0; const q: Array<[number, number]> = [[sc, sr]];
@@ -239,7 +239,7 @@ export const comecocos: GameDef = {
       pellets = new Set();
       for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) if (open[r][c] && !(c === P.c && r === P.r) && !items.some((i) => i.c === c && i.r === r) && Math.random() < 0.7) pellets.add(`${c},${r}`);
       const n = ctx.progress >= 4 ? 3 : ctx.progress >= 2 ? 2 : 1;
-      freeze = 2.5;
+      freeze = 2.5; ghostFree = true;
       ghosts = ghostHomes.slice(0, n).map(([c, r]) => mk(c, r));
     };
     spawn();
@@ -287,7 +287,8 @@ export const comecocos: GameDef = {
           });
           const gp = pos(gh);
           if (inv <= 0 && Math.hypot(gp.x - pp.x, gp.y - pp.y) < CS * 0.62) {
-            ctx.hurt(pp.x, pp.y);
+            if (ghostFree) { ghostFree = false; ctx.fx.popup(pp.x, pp.y - 30, "¡Cuidado!", "#ffd1a1"); ctx.sfx("bad"); } // the first catch in a round is a warning
+            else ctx.hurt(pp.x, pp.y);
             Object.assign(P, mk(home.c, home.r)); want = [0, 0]; inv = 3; freeze = 2.2;
             ghosts.forEach((q, i) => Object.assign(q, mk(ghostHomes[i][0], ghostHomes[i][1])));
             break;
