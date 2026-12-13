@@ -271,57 +271,6 @@ export function pilgrimLook(gender: "boy" | "girl" | null, skin: number, stage: 
     tiers,
   };
 }
-function head(g: CanvasRenderingContext2D, L: Look, t: number): void {
-  const blink = Math.sin(t * 1.7) > 0.985 ? 0.15 : 1;
-  // back hair
-  if (L.style === "long") {
-    g.fillStyle = L.hair;
-    rr(g, -23, -112, 46, 56, 20);
-    g.fill();
-  }
-  if (L.style === "hood") {
-    g.fillStyle = L.robe;
-    g.beginPath();
-    g.arc(0, -98, 25, 0, 6.283);
-    g.fill();
-  }
-  g.beginPath();
-  g.arc(0, -98, 20, 0, 6.283);
-  g.fillStyle = lin(g, -14, -120, 14, -78, [[0, L.skin], [1, shade(L.skin, -0.12)]]);
-  g.fill();
-  // hair cap
-  if (L.style !== "bald" && L.style !== "hood") {
-    g.fillStyle = L.hair;
-    g.beginPath();
-    g.arc(0, -101, 21, Math.PI * 1.03, Math.PI * 1.97);
-    g.quadraticCurveTo(14, -104, 4, -108);
-    g.quadraticCurveTo(-8, -100, -20, -96);
-    g.closePath();
-    g.fill();
-    if (L.style === "bun") {
-      g.beginPath();
-      g.arc(0, -124, 9, 0, 6.283);
-      g.fill();
-    }
-  }
-  // face
-  g.fillStyle = "#2a1f2d";
-  g.beginPath();
-  g.ellipse(-7, -96, 2.6, 3.6 * blink, 0, 0, 6.283);
-  g.ellipse(7, -96, 2.6, 3.6 * blink, 0, 0, 6.283);
-  g.fill();
-  g.fillStyle = "rgba(255,120,120,.35)";
-  g.beginPath();
-  g.ellipse(-12, -89, 4, 2.6, 0, 0, 6.283);
-  g.ellipse(12, -89, 4, 2.6, 0, 0, 6.283);
-  g.fill();
-  g.strokeStyle = "#8a3d3d";
-  g.lineWidth = 2;
-  g.lineCap = "round";
-  g.beginPath();
-  g.arc(0, -90, 5, 0.15 * Math.PI, 0.85 * Math.PI);
-  g.stroke();
-}
 export function shade(hex: string, k: number): string {
   const n = parseInt(hex.slice(1), 16);
   const f = (v: number) => clamp(Math.round(k < 0 ? v * (1 + k) : v + (255 - v) * k), 0, 255);
@@ -343,194 +292,210 @@ const gem = (g: CanvasRenderingContext2D, x: number, y: number, r: number, c: st
   g.fillStyle = c; g.beginPath(); g.moveTo(x, y - r); g.lineTo(x + r, y); g.lineTo(x, y + r); g.lineTo(x - r, y); g.closePath(); g.fill();
   g.fillStyle = "rgba(255,255,255,.7)"; g.beginPath(); g.moveTo(x - r * 0.1, y - r * 0.8); g.lineTo(x + r * 0.5, y - r * 0.1); g.lineTo(x - r * 0.1, y - r * 0.2); g.closePath(); g.fill();
 };
-/** Feet at (x,y). height ≈ 135·s. `walk` 0..1 animates; `face` ±1; `fall` 0..1 drops the burden. */
+/** A limb as a tapered capsule from (x0,y0) to (x1,y1). */
+function limb(g: CanvasRenderingContext2D, x0: number, y0: number, x1: number, y1: number, w0: number, w1: number, fill: string | CanvasGradient): void {
+  const dx = x1 - x0, dy = y1 - y0, l = Math.hypot(dx, dy) || 1, nx = -dy / l, ny = dx / l;
+  g.fillStyle = fill;
+  g.beginPath();
+  g.moveTo(x0 + (nx * w0) / 2, y0 + (ny * w0) / 2); g.lineTo(x1 + (nx * w1) / 2, y1 + (ny * w1) / 2);
+  g.lineTo(x1 - (nx * w1) / 2, y1 - (ny * w1) / 2); g.lineTo(x0 - (nx * w0) / 2, y0 - (ny * w0) / 2);
+  g.closePath(); g.fill();
+  g.beginPath(); g.arc(x0, y0, w0 / 2, 0, 6.283); g.arc(x1, y1, w1 / 2, 0, 6.283); g.fill();
+}
+
+/** Head, face and hair: adult proportions (the head is ≈ 1/6 of the height). Centre (0,-130). */
+function head(g: CanvasRenderingContext2D, L: Look, t: number): void {
+  const blink = Math.sin(t * 1.7) > 0.985 ? 0.2 : 1;
+  const hc = L.hair, hd = shade(L.hair, -0.35), hl = shade(L.hair, 0.28);
+  // hair behind the head
+  if (L.style === "long") {
+    g.fillStyle = hc; g.beginPath(); g.moveTo(-12, -138); g.quadraticCurveTo(-17, -110, -13, -92); g.lineTo(-3, -96); g.lineTo(3, -96); g.lineTo(13, -92); g.quadraticCurveTo(17, -110, 12, -138); g.closePath(); g.fill();
+    g.fillStyle = hd; g.beginPath(); g.moveTo(-13, -100); g.quadraticCurveTo(-8, -94, 0, -96); g.quadraticCurveTo(8, -94, 13, -100); g.lineTo(13, -92); g.lineTo(-13, -92); g.closePath(); g.fill();
+  }
+  if (L.style === "hood") { g.fillStyle = shade(L.robe, -0.12); g.beginPath(); g.ellipse(0, -128, 17, 19, 0, 0, 6.283); g.fill(); }
+  // neck
+  g.fillStyle = shade(L.skin, -0.16); rr(g, -4.6, -121, 9.2, 11, 3); g.fill();
+  // ears
+  g.fillStyle = shade(L.skin, -0.06); g.beginPath(); g.arc(-11.2, -129, 2.7, 0, 6.283); g.arc(11.2, -129, 2.7, 0, 6.283); g.fill();
+  // face: a defined jaw
+  g.fillStyle = lin(g, -10, -144, 10, -114, [[0, shade(L.skin, 0.08)], [0.6, L.skin], [1, shade(L.skin, -0.14)]]);
+  g.beginPath(); g.moveTo(-11, -133); g.quadraticCurveTo(-11.4, -144, 0, -144.5); g.quadraticCurveTo(11.4, -144, 11, -133);
+  g.quadraticCurveTo(10.8, -121, 4.2, -116.6); g.quadraticCurveTo(0, -115.2, -4.2, -116.6); g.quadraticCurveTo(-10.8, -121, -11, -133); g.closePath(); g.fill();
+  // hair on top
+  if (L.style !== "bald" && L.style !== "hood") {
+    g.fillStyle = hc;
+    g.beginPath(); g.moveTo(-12.4, -131); g.quadraticCurveTo(-14, -148, 0, -148.5); g.quadraticCurveTo(14, -148, 12.4, -131);
+    g.quadraticCurveTo(11.2, -138, 6, -139.6); g.quadraticCurveTo(1.5, -134.5, -3, -139.4); g.quadraticCurveTo(-9, -137, -12.4, -131); g.closePath(); g.fill();
+    g.fillStyle = hl; g.beginPath(); g.moveTo(-6, -146); g.quadraticCurveTo(0, -149, 7, -145); g.quadraticCurveTo(0, -146.5, -6, -146); g.fill();
+    if (L.style === "long") { g.fillStyle = hc; g.beginPath(); g.moveTo(-12.4, -133); g.quadraticCurveTo(-14.6, -118, -12.5, -108); g.lineTo(-9.5, -110); g.quadraticCurveTo(-11, -122, -9.5, -133); g.closePath(); g.fill(); g.beginPath(); g.moveTo(12.4, -133); g.quadraticCurveTo(14.6, -118, 12.5, -108); g.lineTo(9.5, -110); g.quadraticCurveTo(11, -122, 9.5, -133); g.closePath(); g.fill(); }
+    if (L.style === "bun") { g.beginPath(); g.arc(0, -153, 6.4, 0, 6.283); g.fill(); g.fillStyle = hl; g.beginPath(); g.arc(-1.8, -154.5, 2.2, 0, 6.283); g.fill(); }
+    if (L.style === "short") { g.fillStyle = hc; g.beginPath(); g.moveTo(8, -146); g.quadraticCurveTo(15, -144, 14.5, -134); g.lineTo(11.5, -134); g.quadraticCurveTo(12, -140, 8, -144); g.closePath(); g.fill(); }
+  }
+  if (L.style === "hood") { g.strokeStyle = shade(L.robe, -0.3); g.lineWidth = 2; g.beginPath(); g.ellipse(0, -130, 12.4, 14.5, 0, Math.PI * 1.08, Math.PI * 1.92); g.stroke(); }
+  // eyes, brows, nose, mouth: calm and determined
+  g.fillStyle = "#2a1f2d";
+  g.beginPath(); g.ellipse(-4.6, -130, 1.9, 2.5 * blink, 0, 0, 6.283); g.ellipse(4.6, -130, 1.9, 2.5 * blink, 0, 0, 6.283); g.fill();
+  g.fillStyle = "rgba(255,255,255,.85)"; g.beginPath(); g.arc(-4, -131, 0.7, 0, 6.283); g.arc(5.2, -131, 0.7, 0, 6.283); g.fill();
+  g.strokeStyle = hd; g.lineWidth = 1.5; g.lineCap = "round";
+  g.beginPath(); g.moveTo(-8, -134.2); g.quadraticCurveTo(-5, -136, -2.4, -134.8); g.moveTo(8, -134.2); g.quadraticCurveTo(5, -136, 2.4, -134.8); g.stroke();
+  g.strokeStyle = shade(L.skin, -0.3); g.lineWidth = 1.1; g.beginPath(); g.moveTo(0.4, -129); g.lineTo(1.2, -124.6); g.lineTo(-0.4, -124); g.stroke();
+  g.strokeStyle = "#8a4040"; g.lineWidth = 1.5; g.beginPath(); g.moveTo(-3, -120.6); g.quadraticCurveTo(0, -119.2, 3, -120.8); g.stroke();
+  g.fillStyle = "rgba(255,120,120,.14)"; g.beginPath(); g.ellipse(-7.5, -123.5, 2.8, 1.8, 0, 0, 6.283); g.ellipse(7.5, -123.5, 2.8, 1.8, 0, 0, 6.283); g.fill();
+}
+
+/**
+ * The hero (and every villager): adult proportions, ≈150 units tall, feet at (0,0). `walk` 0..1 animates the stride; `face` ±1;
+ * `fall` 0..1 drops the burden. Armor tiers 1–8 (wood → glorious gold) show on boots, breastplate + pauldrons + bracers, belt,
+ * helmet, shield and sword; a full set of tier 4+ adds a cape that grows from crimson to radiant gold.
+ */
 export function person(g: CanvasRenderingContext2D, x: number, y: number, s: number, L: Look, t: number, o: { walk?: number; face?: number; fall?: number; glow?: boolean } = {}): void {
   const walk = o.walk ?? 0;
   const w = new Set(L.worn ?? []);
   const T = (k: string): number => L.tiers?.[k] ?? (w.has(k) ? 1 : 0);
   const sw = Math.sin(t * 11) * walk;
-  const setMin = ["belt", "shoes", "breastplate", "shield", "helmet", "sword"].every((k) => T(k) > 0) ? Math.min(...["belt", "shoes", "breastplate", "shield", "helmet", "sword"].map(T)) : 0;
-  const bob = -Math.abs(Math.sin(t * 11)) * 3.2 * walk + Math.sin(t * 2) * 1.2 * (1 - walk);
+  const ALL = ["belt", "shoes", "breastplate", "shield", "helmet", "sword"];
+  const setMin = ALL.every((k) => T(k) > 0) ? Math.min(...ALL.map(T)) : 0;
+  const armored = w.size > 0;
+  const bob = -Math.abs(Math.sin(t * 11)) * 3 * walk + Math.sin(t * 2) * 0.9 * (1 - walk);
+  const robe = L.robe, rd = shade(robe, -0.22), rl = shade(robe, 0.12);
   g.save();
   g.translate(x, y);
   g.scale(s * (o.face ?? 1), s);
   // ground shadow
-  g.fillStyle = "rgba(10,20,40,.28)";
-  g.beginPath();
-  g.ellipse(0, 1, 30, 8, 0, 0, 6.283);
-  g.fill();
-  if (o.glow) {
-    const gr = g.createRadialGradient(0, -70, 10, 0, -70, 95);
-    gr.addColorStop(0, "rgba(255,244,170,.75)");
-    gr.addColorStop(1, "rgba(255,244,170,0)");
-    g.fillStyle = gr;
-    g.fillRect(-100, -170, 200, 200);
-  }
-  if (setMin >= 3) { // a full set: the better the set, the brighter the pilgrim
-    const k = setMin / 8, gr = g.createRadialGradient(0, -70, 8, 0, -70, 80 + k * 70);
-    gr.addColorStop(0, `rgba(255,${230 - k * 40 | 0},${150 - k * 90 | 0},${0.25 + k * 0.45})`);
-    gr.addColorStop(1, "rgba(255,230,150,0)");
-    g.fillStyle = gr; g.fillRect(-160, -240, 320, 300);
-    if (setMin >= 8) for (let i = 0; i < 7; i++) { const a = t * 1.6 + i * 0.9, r = 38 + (i % 3) * 12; g.fillStyle = `rgba(255,248,190,${0.5 + 0.4 * Math.sin(t * 5 + i)})`; g.beginPath(); g.arc(Math.cos(a) * r, -70 + Math.sin(a * 1.3) * 62, 2.4 + (i % 2), 0, 6.283); g.fill(); }
+  g.fillStyle = "rgba(10,20,40,.3)"; g.beginPath(); g.ellipse(0, 1, 26, 7, 0, 0, 6.283); g.fill();
+  if (o.glow) { const gr = g.createRadialGradient(0, -80, 10, 0, -80, 110); gr.addColorStop(0, "rgba(255,244,170,.7)"); gr.addColorStop(1, "rgba(255,244,170,0)"); g.fillStyle = gr; g.fillRect(-120, -200, 240, 230); }
+  if (setMin >= 3) { // a full set: the better the set, the brighter the hero
+    const k = setMin / 8, gr = g.createRadialGradient(0, -80, 8, 0, -80, 90 + k * 70);
+    gr.addColorStop(0, `rgba(255,${230 - k * 40 | 0},${150 - k * 90 | 0},${0.22 + k * 0.45})`); gr.addColorStop(1, "rgba(255,230,150,0)");
+    g.fillStyle = gr; g.fillRect(-180, -260, 360, 320);
+    if (setMin >= 8) for (let i = 0; i < 8; i++) { const a = t * 1.6 + i * 0.8, r = 40 + (i % 3) * 13; g.fillStyle = `rgba(255,248,190,${0.5 + 0.4 * Math.sin(t * 5 + i)})`; g.beginPath(); g.arc(Math.cos(a) * r, -80 + Math.sin(a * 1.3) * 70, 2.4 + (i % 2), 0, 6.283); g.fill(); }
   }
   g.translate(0, bob);
-  // burden (behind)
+  // ---- cape (behind everything): appears with a full set from tier 4
+  if (setMin >= 4) {
+    const cols: Array<[string, string]> = [["#c8374c", "#7a1426"], ["#c8374c", "#7a1426"], ["#4d79e0", "#1a2f80"], ["#ffb02e", "#b36b00"], ["#fff0a0", "#ffb300"]];
+    const [c1, c2] = cols[Math.min(4, setMin - 4)];
+    const sway = Math.sin(t * 3) * 3 + walk * 7 + Math.sin(t * 11) * walk * 2;
+    g.save();
+    if (setMin >= 8) { g.shadowColor = "#fff3a0"; g.shadowBlur = 16; }
+    g.fillStyle = lin(g, 0, -108, 0, -22, [[0, c1], [1, c2]]);
+    g.beginPath(); g.moveTo(-16, -108); g.lineTo(16, -108); g.quadraticCurveTo(26 + sway, -70, 24 + sway * 1.6, -26); g.quadraticCurveTo(10 + sway, -20, 0 + sway, -24); g.quadraticCurveTo(-10 + sway, -18, -24 + sway * 1.6, -26); g.quadraticCurveTo(-26 + sway, -70, -16, -108); g.closePath(); g.fill();
+    g.strokeStyle = setMin >= 6 ? "#ffe27a" : "rgba(255,255,255,.35)"; g.lineWidth = 2; g.stroke();
+    g.restore();
+  }
+  // ---- burden (rags stage)
   const fall = o.fall ?? 0;
   if ((L.burden ?? 0) > 0 || fall > 0) {
     g.save();
-    g.translate(-24 - fall * 60, -62 + fall * fall * 70);
-    g.rotate(-fall * 1.6);
-    g.globalAlpha = 1 - fall * 0.9;
-    g.fillStyle = lin(g, -20, -30, 20, 30, [[0, "#9b7448"], [1, "#6a4a2a"]]);
-    rr(g, -22, -30, 44, 58, 18);
-    g.fill();
-    g.strokeStyle = "#e9d6a6";
-    g.lineWidth = 3;
-    g.beginPath();
-    g.moveTo(-22, -12);
-    g.quadraticCurveTo(0, -4, 22, -12);
-    g.stroke();
+    g.translate(-25 - fall * 60, -88 + fall * fall * 70); g.rotate(-fall * 1.6); g.globalAlpha = 1 - fall * 0.9;
+    g.fillStyle = lin(g, -20, -30, 20, 30, [[0, "#a67c4e"], [1, "#6a4a2a"]]); rr(g, -21, -32, 42, 60, 18); g.fill();
+    g.strokeStyle = "#e9d6a6"; g.lineWidth = 3; g.beginPath(); g.moveTo(-21, -12); g.quadraticCurveTo(0, -4, 21, -12); g.stroke();
+    g.strokeStyle = "#5a3a1a"; g.lineWidth = 2.4; g.beginPath(); g.moveTo(-8, -32); g.lineTo(-14, -48); g.moveTo(8, -32); g.lineTo(14, -48); g.stroke();
     g.restore();
   }
-  // legs + shoes (sandals → winged golden boots)
+  // ---- legs & boots
   const ts = T("shoes"), ms = MAT[Math.max(0, ts - 1)];
+  const legCol = L.rags ? "#7b5a3b" : armored ? "#cdbb8e" : shade(L.skin, -0.04);
   for (const sgn of [-1, 1]) {
-    const ox = sgn * 8, sv = sgn * sw * 7;
-    g.fillStyle = L.rags ? "#7b5a3b" : shade(L.skin, -0.05);
-    rr(g, ox - 4.5, -30, 9, 28 + Math.max(0, -sv) * 0.4, 4);
-    g.fill();
-    g.fillStyle = ts ? ms.b : L.rags ? "#4a3322" : "#6b4a2b";
-    g.beginPath();
-    g.ellipse(ox + 2, -1 + sv * 0.3, 10 + ts * 0.25, ts ? 5.8 + ts * 0.15 : 5.2, 0, 0, 6.283);
-    g.fill();
+    const sv = sgn * sw, ax = sgn * 6.4 + sv * 9, ay = -3 - Math.max(0, sv) * 6, kx = sgn * 6.4 + sv * 4.5, ky = -38 - Math.max(0, sv) * 3;
+    limb(g, sgn * 6, -68, kx, ky, 12.4, 9.6, legCol);
+    limb(g, kx, ky, ax, ay - 16, 9.6, 8.2, legCol);
+    // boot
+    const bootCol = ts ? ms.b : L.rags ? "#4a3322" : "#6b4a2b";
+    if (ts >= 2 || (!ts && armored)) { limb(g, ax, ay - 30, ax, ay - 9, 9.6, 9.2, ts ? metal(g, ax - 5, 0, ax + 5, 0, ms) : bootCol); } // tall boot shaft
+    else if (ts === 1) { g.strokeStyle = ms.d; g.lineWidth = 1.6; for (const k of [-24, -17]) { g.beginPath(); g.moveTo(ax - 4.6, ay + k * 0.9); g.lineTo(ax + 4.6, ay + k * 0.9 - 2); g.stroke(); } }
+    g.fillStyle = bootCol; g.beginPath(); g.ellipse(ax + 2.6, ay, 8.6 + ts * 0.15, 4.6, 0, 0, 6.283); g.fill();
+    g.fillStyle = ts ? ms.d : "#3a2614"; g.fillRect(ax - 5, ay + 2.6, 15, 2);
     if (ts) {
-      g.fillStyle = ms.l; g.fillRect(ox - 3, -8 + sv * 0.3, 10, 2.5); // strap
-      if (ts >= 3) { g.fillStyle = ms.t; g.fillRect(ox - 4, -14 + sv * 0.2, 12, 2.2); }
-      if (ts >= 5) { g.fillStyle = ms.d; g.fillRect(ox - 5, -20 + sv * 0.1, 14, 3); }
-      if (ts >= 7) { // little wings at the ankle
-        g.fillStyle = ts >= 8 ? "#ffffff" : ms.l;
-        for (let k = 0; k < 3; k++) { g.beginPath(); g.ellipse(ox - sgn * (6 + k * 2.5), -14 - k * 3.2 + sv * 0.2, 7 - k, 2.4, sgn * -0.5, 0, 6.283); g.fill(); }
-      }
-      if (ts >= 8) { g.fillStyle = "rgba(255,240,170,.35)"; g.beginPath(); g.ellipse(ox + 2, 0, 16, 5, 0, 0, 6.283); g.fill(); }
+      g.fillStyle = ms.t; if (ts >= 2) g.fillRect(ax - 5.4, ay - 31, 10.8, 3.4); // cuff
+      if (ts >= 4) { g.fillStyle = ms.l; rr(g, ax - 4.4, ay - 27, 8.8, 13, 3); g.fill(); } // shin guard
+      if (ts >= 3) { g.fillStyle = ms.t; g.fillRect(ax - 5, ay - 13, 10, 2.2); }
+      if (ts >= 7) { g.fillStyle = ts >= 8 ? "#ffffff" : ms.l; for (let k = 0; k < 3; k++) { g.beginPath(); g.ellipse(ax - sgn * (7 + k * 2.6), ay - 16 - k * 3.4, 7.5 - k, 2.5, sgn * -0.55, 0, 6.283); g.fill(); } }
+      if (ts >= 8) { g.fillStyle = "rgba(255,240,170,.35)"; g.beginPath(); g.ellipse(ax + 2, ay + 1, 17, 5, 0, 0, 6.283); g.fill(); }
     }
   }
-  // robe / rags
-  const base = L.robe;
-  g.fillStyle = lin(g, -26, -80, 26, -26, [[0, shade(base, 0.12)], [1, shade(base, -0.14)]]);
-  g.beginPath();
-  g.moveTo(-17, -80);
-  g.lineTo(17, -80);
-  if (L.rags) {
-    g.lineTo(27, -28);
-    for (let i = 0; i < 6; i++) g.lineTo(27 - (i + 1) * 9, -28 + (i % 2 ? -7 : 5));
-  } else {
-    g.quadraticCurveTo(30, -52, 28, -26);
-    g.quadraticCurveTo(0, -20, -28, -26);
-  }
-  g.quadraticCurveTo(-30, -52, -17, -80);
-  g.closePath();
-  g.fill();
-  if (L.rags) {
-    g.fillStyle = "#b98b5a";
-    rr(g, -12, -64, 11, 10, 2);
-    g.fill();
-    g.fillStyle = "#7d8b6a";
-    rr(g, 3, -48, 12, 11, 2);
-    g.fill();
-    g.strokeStyle = "rgba(0,0,0,.35)";
-    g.setLineDash([3, 3]);
-    g.strokeRect(-12, -64, 11, 10);
-    g.strokeRect(3, -48, 12, 11);
-    g.setLineDash([]);
-    g.strokeStyle = "#d8c28d"; // rope belt
-    g.lineWidth = 4;
-    g.beginPath();
-    g.moveTo(-20, -52);
-    g.quadraticCurveTo(0, -46, 20, -52);
-    g.stroke();
-  } else {
-    g.fillStyle = "rgba(255,255,255,.55)";
-    g.beginPath();
-    g.moveTo(0, -80);
-    g.lineTo(5, -26);
-    g.lineTo(-3, -26);
-    g.closePath();
-    g.fill();
-  }
-  // breastplate: wooden boards → leather → bronze → iron → steel → silver → gold → glorious
+  // ---- tunic / robe / rags
+  const hemY = L.rags ? -36 : armored ? -46 : -22;
+  g.fillStyle = lin(g, -18, -108, 18, hemY, [[0, rl], [0.5, robe], [1, rd]]);
+  g.beginPath(); g.moveTo(-17, -108); g.lineTo(17, -108); g.quadraticCurveTo(16, -92, 11.6, -76); g.lineTo(14.5, hemY + 4);
+  if (L.rags) { for (let i = 0; i < 7; i++) g.lineTo(14.5 - (i + 1) * 4.1, hemY + (i % 2 ? -6 : 4)); }
+  else { g.quadraticCurveTo(7, hemY + 8, 0, hemY + 5); g.quadraticCurveTo(-7, hemY + 8, -14.5, hemY + 4); }
+  g.lineTo(-11.6, -76); g.quadraticCurveTo(-16, -92, -17, -108); g.closePath(); g.fill();
+  if (!L.rags) { g.strokeStyle = shade(robe, -0.3); g.lineWidth = 0.9; g.stroke(); g.fillStyle = "rgba(255,220,120,.9)"; g.fillRect(-14, hemY + 2, 29, 2.4); g.strokeStyle = "rgba(0,0,0,.08)"; g.beginPath(); g.moveTo(-5, -76); g.lineTo(-7, hemY + 4); g.moveTo(5, -76); g.lineTo(7, hemY + 4); g.stroke(); }
+  else { g.fillStyle = "#6a4f35"; g.fillRect(-6, -90, 7, 6); g.fillStyle = "#7d6a46"; g.fillRect(3, -66, 6, 6); g.strokeStyle = "#d8c28d"; g.lineWidth = 3; g.beginPath(); g.moveTo(-12, -74); g.lineTo(12, -74); g.stroke(); } // rope belt
+  if (!armored && !L.rags) { g.fillStyle = "#e3b84a"; g.fillRect(-12, -76, 24, 4); } // a golden sash on the plain white robe
+  // ---- breastplate (+ pauldrons, bracers) and belt: positioned on the chest
   const tb = T("breastplate"), mb = MAT[Math.max(0, tb - 1)];
+  g.save(); g.translate(0, -28);
   if (tb) {
     if (tb >= 8) { g.save(); g.shadowColor = "#fff3a0"; g.shadowBlur = 16; }
     g.fillStyle = tb <= 2 ? mb.b : metal(g, -16, -80, 16, -48, mb);
-    g.beginPath();
-    g.moveTo(-17, -80); g.lineTo(17, -80); g.quadraticCurveTo(19, -62, 12, -48); g.lineTo(-12, -48); g.quadraticCurveTo(-19, -62, -17, -80);
-    g.fill();
+    g.beginPath(); g.moveTo(-17, -80); g.lineTo(17, -80); g.quadraticCurveTo(19, -62, 12, -48); g.lineTo(-12, -48); g.quadraticCurveTo(-19, -62, -17, -80); g.fill();
     g.strokeStyle = tb >= 5 ? mb.t : mb.d; g.lineWidth = tb >= 5 ? 2.4 : 1.5; g.stroke();
     if (tb >= 8) g.restore();
     if (tb === 1) { g.strokeStyle = mb.d; g.lineWidth = 1.2; for (const px of [-8, 0, 8]) { g.beginPath(); g.moveTo(px, -79); g.lineTo(px, -50); g.stroke(); } }
     if (tb === 2) { g.strokeStyle = mb.t; g.lineWidth = 1; g.setLineDash([2.5, 2.5]); g.beginPath(); g.moveTo(-14, -77); g.lineTo(14, -77); g.moveTo(-11, -52); g.lineTo(11, -52); g.stroke(); g.setLineDash([]); }
     if (tb >= 3) { g.fillStyle = mb.l; for (const [rx, ry] of [[-12, -75], [12, -75], [-10, -55], [10, -55]]) { g.beginPath(); g.arc(rx, ry, 1.5, 0, 6.283); g.fill(); } }
     if (tb >= 4) { g.strokeStyle = mb.d; g.lineWidth = 1; g.beginPath(); g.moveTo(-13, -66); g.lineTo(13, -66); g.stroke(); }
-    if (tb >= 6) { g.fillStyle = mb.t; g.fillRect(-2, -76, 4, 20); g.fillRect(-8, -70, 16, 4); } // a cross on the chest
+    if (tb >= 6) { g.fillStyle = mb.t; g.fillRect(-2, -76, 4, 20); g.fillRect(-8, -70, 16, 4); }
     if (tb >= 7) gem(g, 0, -63, tb >= 8 ? 5 : 3.5, tb >= 8 ? "#ff4d6d" : "#e0245e");
-    if (tb >= 5) { g.fillStyle = metal(g, 0, -84, 0, -76, mb); g.beginPath(); g.ellipse(-19, -78, 7, 4.5, -0.3, 0, 6.283); g.ellipse(19, -78, 7, 4.5, 0.3, 0, 6.283); g.fill(); } // shoulder plates
+    if (tb >= 3) { g.fillStyle = metal(g, 0, -86, 0, -74, mb); g.beginPath(); g.ellipse(-19.5, -79, 5 + tb * 0.45, 4 + tb * 0.3, -0.35, 0, 6.283); g.ellipse(19.5, -79, 5 + tb * 0.45, 4 + tb * 0.3, 0.35, 0, 6.283); g.fill(); if (tb >= 5) { g.strokeStyle = mb.t; g.lineWidth = 1.2; g.stroke(); } } // pauldrons grow with the tier
+    if (tb >= 5) { g.fillStyle = metal(g, 0, -50, 0, -40, mb); for (const sg of [-1, 1]) { g.beginPath(); g.moveTo(sg * 4, -49); g.lineTo(sg * 15, -49); g.lineTo(sg * 16, -39); g.lineTo(sg * 5, -38); g.closePath(); g.fill(); } } // hip plates
   }
-  // belt of truth
   const tl = T("belt"), ml = MAT[Math.max(0, tl - 1)];
   if (tl) {
-    g.fillStyle = tl <= 2 ? ml.b : metal(g, -20, -52, 20, -45, ml);
-    g.fillRect(-20, -52, 40, 7);
-    if (tl >= 3) { g.fillStyle = ml.t; g.fillRect(-20, -52, 40, 1.6); g.fillRect(-20, -46.6, 40, 1.4); }
-    g.fillStyle = tl <= 2 ? ml.d : ml.l;
-    rr(g, -5, -54, 10, 11, tl >= 4 ? 5 : 2); g.fill();
+    g.fillStyle = tl <= 2 ? ml.b : metal(g, -20, -52, 20, -45, ml); g.fillRect(-18, -52, 36, 7);
+    if (tl >= 3) { g.fillStyle = ml.t; g.fillRect(-18, -52, 36, 1.6); g.fillRect(-18, -46.6, 36, 1.4); }
+    g.fillStyle = tl <= 2 ? ml.d : ml.l; rr(g, -5, -54, 10, 11, tl >= 4 ? 5 : 2); g.fill();
     if (tl >= 6) gem(g, 0, -48.5, tl >= 8 ? 3.6 : 2.6, tl >= 8 ? "#4dd0ff" : "#5fa8ff");
-    if (tl >= 5) { g.fillStyle = ml.b; for (const tx of [-14, 14]) { g.beginPath(); g.moveTo(tx - 2, -45); g.lineTo(tx + 2, -45); g.lineTo(tx, -36); g.closePath(); g.fill(); } }
-    if (tl >= 8) { g.save(); g.shadowColor = "#fff3a0"; g.shadowBlur = 10; g.fillStyle = "#fff6c0"; g.fillRect(-20, -49.5, 40, 1.2); g.restore(); }
+    if (tl >= 5) { g.fillStyle = ml.b; for (const tx of [-14, 14]) { g.beginPath(); g.moveTo(tx - 2, -45); g.lineTo(tx + 2, -45); g.lineTo(tx, -33); g.closePath(); g.fill(); } }
+    if (tl >= 8) { g.save(); g.shadowColor = "#fff3a0"; g.shadowBlur = 10; g.fillStyle = "#fff6c0"; g.fillRect(-18, -49.5, 36, 1.2); g.restore(); }
   }
-  // arms
-  const armCol = L.rags ? "#8a6a4a" : base;
-  g.lineCap = "round";
-  g.lineWidth = 9;
+  g.restore();
+  // ---- arms: sleeves to the elbow, forearms (bracers with the breastplate), hands
+  const sleeve = L.rags ? "#8a6a4a" : robe;
+  const bracer = tb >= 3 ? metal(g, 0, 0, 6, 0, mb) : (L.rags ? "#8a6a4a" : shade(L.skin, -0.02));
+  const armPose = (sgn: number) => {
+    const a = sgn * sw;
+    if (sgn < 0) return { sx: -17, sy: -105, ex: -25, ey: -87 + a * 2, hx: -15, hy: -81 + a * 2 }; // shield arm
+    return { sx: 17, sy: -105, ex: 23 + a * 3, ey: -86, hx: 22 + a * 7, hy: -67 - Math.abs(a) * 2 }; // sword arm
+  };
   for (const sgn of [-1, 1]) {
-    const a = sgn * sw * 0.5;
-    g.strokeStyle = armCol;
-    g.beginPath();
-    g.moveTo(sgn * 17, -76);
-    g.lineTo(sgn * (23 + a * 6), -52 + a * 6);
-    g.stroke();
-    g.fillStyle = L.skin;
-    g.beginPath();
-    g.arc(sgn * (23 + a * 6), -50 + a * 6, 5.2, 0, 6.283);
-    g.fill();
+    const A = armPose(sgn);
+    limb(g, A.sx, A.sy, A.ex, A.ey, 9.4, 8.4, sleeve);
+    limb(g, A.ex, A.ey, A.hx, A.hy, 7.6, 6.4, bracer);
+    if (tb >= 3) { g.strokeStyle = mb.t; g.lineWidth = 1; g.beginPath(); g.moveTo(A.ex - 3.6, A.ey + 6); g.lineTo(A.ex + 3.6, A.ey + 6.6); g.stroke(); }
+    g.fillStyle = L.skin; g.beginPath(); g.arc(A.hx, A.hy, 4.1, 0, 6.283); g.fill();
   }
   head(g, L, t);
-  // helmet: wooden bowl → … → winged golden helm with a flaming plume
+  // ---- helmet (the old dome art, scaled onto the adult head)
   const th = T("helmet"), mh = MAT[Math.max(0, th - 1)];
   if (th) {
+    g.save(); g.translate(0, -71.6); g.scale(0.6, 0.6);
     if (th >= 8) { g.save(); g.shadowColor = "#fff3a0"; g.shadowBlur = 18; }
     if (th >= 7) { g.fillStyle = th >= 8 ? "#ffffff" : mh.l; for (const sg of [-1, 1]) for (let k = 0; k < 3; k++) { g.beginPath(); g.ellipse(sg * (24 + k * 4), -103 - k * 5, 10 - k, 3.2, sg * -0.6 - k * 0.12, 0, 6.283); g.fill(); } }
     g.fillStyle = th <= 2 ? mh.b : metal(g, -20, -124, 20, -94, mh);
     g.beginPath(); g.arc(0, -101, 22.5, Math.PI, 0); g.lineTo(22, -97); g.lineTo(-22, -97); g.closePath(); g.fill();
-    g.strokeStyle = mh.d; g.lineWidth = 1.4; g.stroke();
-    if (th === 1) { g.lineWidth = 1.1; for (const px of [-12, -4, 4, 12]) { g.beginPath(); g.moveTo(px, -122); g.lineTo(px * 1.05, -98); g.stroke(); } }
-    if (th === 2) { g.strokeStyle = mh.t; g.setLineDash([2.5, 2.5]); g.beginPath(); g.moveTo(0, -123); g.lineTo(0, -98); g.stroke(); g.setLineDash([]); g.fillStyle = mh.d; rr(g, -24, -99, 7, 14, 3); g.fill(); rr(g, 17, -99, 7, 14, 3); g.fill(); }
-    if (th >= 3) { g.fillStyle = mh.d; g.fillRect(-2.2, -100, 4.4, 15); } // nose guard
-    if (th >= 4) { g.fillStyle = mh.b; rr(g, -24, -99, 7, 15, 3); g.fill(); rr(g, 17, -99, 7, 15, 3); g.fill(); g.fillStyle = mh.d; g.fillRect(-22, -101, 44, 3); } // cheek plates and brim
-    if (th >= 5) { g.fillStyle = mh.l; g.beginPath(); g.moveTo(-3, -123); g.quadraticCurveTo(0, -131, 3, -123); g.lineTo(3, -100); g.lineTo(-3, -100); g.closePath(); g.fill(); } // crest ridge
-    if (th >= 6) { g.fillStyle = th >= 7 ? "#e8334a" : mh.t; g.beginPath(); g.moveTo(0, -124); g.quadraticCurveTo(20, -140, 26, -112); g.quadraticCurveTo(12, -124, 0, -118); g.fill(); } // plume
-    if (th >= 8) { // a flame plume and a jewel
+    g.strokeStyle = mh.d; g.lineWidth = 1.8; g.stroke();
+    if (th === 1) { g.lineWidth = 1.5; for (const px of [-12, -4, 4, 12]) { g.beginPath(); g.moveTo(px, -122); g.lineTo(px * 1.05, -98); g.stroke(); } }
+    if (th === 2) { g.strokeStyle = mh.t; g.lineWidth = 1.6; g.setLineDash([2.5, 2.5]); g.beginPath(); g.moveTo(0, -123); g.lineTo(0, -98); g.stroke(); g.setLineDash([]); g.fillStyle = mh.d; rr(g, -24, -99, 7, 14, 3); g.fill(); rr(g, 17, -99, 7, 14, 3); g.fill(); }
+    if (th >= 3) { g.fillStyle = mh.d; g.fillRect(-2.2, -100, 4.4, 15); }
+    if (th >= 4) { g.fillStyle = mh.b; rr(g, -24, -99, 7, 15, 3); g.fill(); rr(g, 17, -99, 7, 15, 3); g.fill(); g.fillStyle = mh.d; g.fillRect(-22, -101, 44, 3); }
+    if (th >= 5) { g.fillStyle = mh.l; g.beginPath(); g.moveTo(-3, -123); g.quadraticCurveTo(0, -131, 3, -123); g.lineTo(3, -100); g.lineTo(-3, -100); g.closePath(); g.fill(); }
+    if (th >= 6) { g.fillStyle = th >= 7 ? "#e8334a" : mh.t; g.beginPath(); g.moveTo(0, -124); g.quadraticCurveTo(20, -140, 26, -112); g.quadraticCurveTo(12, -124, 0, -118); g.fill(); }
+    if (th >= 8) {
       for (const [k, c] of [[0, "#ffb300"], [1, "#fff3a0"]] as const) { g.fillStyle = c; g.beginPath(); g.moveTo(-6 + k * 2, -123); g.quadraticCurveTo(-8, -142 - k * 4, 0, -150 + k * 6 + Math.sin(t * 9) * 3); g.quadraticCurveTo(8, -140, 6 - k * 2, -123); g.fill(); }
       gem(g, 0, -110, 4, "#ff4d6d");
     }
     if (th >= 8) g.restore();
+    g.restore();
   }
-  // shield (front hand): wooden buckler → … → a golden shield of faith with jewels
+  // ---- shield: held in front on the left arm, big and readable
   const tf = T("shield"), mf = MAT[Math.max(0, tf - 1)];
   if (tf) {
     g.save();
-    g.translate(-30, -50);
-    g.rotate(-0.12);
-    const k = 0.82 + tf * 0.045;
+    g.translate(-17, -80); g.rotate(-0.1);
+    const k = 1.02 + tf * 0.05;
     g.scale(k, k);
     if (tf >= 8) { g.shadowColor = "#fff3a0"; g.shadowBlur = 18; }
     if (tf >= 7) { g.fillStyle = tf >= 8 ? "#fff" : mf.l; for (const sg of [-1, 1]) { g.beginPath(); g.ellipse(sg * 19, -8, 8, 3, sg * -0.7, 0, 6.283); g.fill(); g.beginPath(); g.ellipse(sg * 21, -2, 7, 2.6, sg * -0.4, 0, 6.283); g.fill(); } }
@@ -548,26 +513,25 @@ export function person(g: CanvasRenderingContext2D, x: number, y: number, s: num
     if (tf >= 7) { gem(g, 0, -1, tf >= 8 ? 4 : 3, "#e0245e"); gem(g, -11, -15, 2.4, "#5fa8ff"); gem(g, 11, -15, 2.4, "#5fd18a"); }
     g.restore();
   }
-  // sword (right): wooden practice sword → … → a blade of light
+  // ---- sword: held low in the right hand, blade angled down and out
   const tw = T("sword"), mw = MAT[Math.max(0, tw - 1)];
   if (tw) {
+    const A = armPose(1);
     g.save();
-    g.translate(30, -52);
-    g.rotate(0.35 + Math.sin(t * 2) * 0.04);
+    g.translate(A.hx, A.hy); g.rotate(Math.PI - 0.42 + sw * 0.05); g.scale(1.12, 1.12); g.translate(0, -9);
     const len = 40 + tw * 3.5;
     if (tw >= 6) { g.shadowColor = tw >= 8 ? "#fff6a8" : "#cfe3ff"; g.shadowBlur = tw >= 8 ? 22 : 10; }
     g.fillStyle = tw <= 2 ? mw.b : tw >= 8 ? lin(g, -3, -len, 3, 0, [[0, "#ffffff"], [1, "#ffe680"]]) : metal(g, -3, -len, 3, 0, mw);
-    g.beginPath();
-    g.moveTo(-4, 0); g.lineTo(-3, -len + 6); g.lineTo(0, -len); g.lineTo(3, -len + 6); g.lineTo(4, 0);
-    g.closePath(); g.fill();
-    g.shadowBlur = 0;
-    g.strokeStyle = mw.d; g.lineWidth = 0.8; g.stroke();
-    g.fillStyle = tw <= 2 ? mw.d : mw.t; g.fillRect(-10 - (tw >= 5 ? 3 : 0), -2, 20 + (tw >= 5 ? 6 : 0), 5); // crossguard
+    g.beginPath(); g.moveTo(-4, 0); g.lineTo(-3, -len + 6); g.lineTo(0, -len); g.lineTo(3, -len + 6); g.lineTo(4, 0); g.closePath(); g.fill();
+    g.shadowBlur = 0; g.strokeStyle = mw.d; g.lineWidth = 0.8; g.stroke();
+    g.fillStyle = tw <= 2 ? mw.d : mw.t; g.fillRect(-10 - (tw >= 5 ? 3 : 0), -2, 20 + (tw >= 5 ? 6 : 0), 5);
     g.fillStyle = tw <= 2 ? "#7a4a22" : mw.d; g.fillRect(-2.5, 3, 5, 13);
-    if (tw === 2) { g.strokeStyle = "#e3cc96"; g.lineWidth = 1.2; for (let y = 5; y < 15; y += 3) { g.beginPath(); g.moveTo(-2.5, y); g.lineTo(2.5, y + 1.5); g.stroke(); } }
+    if (tw === 2) { g.strokeStyle = "#e3cc96"; g.lineWidth = 1.2; for (let yy = 5; yy < 15; yy += 3) { g.beginPath(); g.moveTo(-2.5, yy); g.lineTo(2.5, yy + 1.5); g.stroke(); } }
     if (tw >= 7) gem(g, 0, 18, 3, tw >= 8 ? "#4dd0ff" : "#e0245e");
     if (tw >= 8) for (let k = 0; k < 4; k++) { g.fillStyle = `rgba(255,248,190,${0.4 + 0.5 * Math.sin(t * 6 + k)})`; g.beginPath(); g.arc(Math.sin(t * 3 + k * 1.7) * 9, -((t * 30 + k * 18) % len), 2, 0, 6.283); g.fill(); }
     g.restore();
+    // the hand closes over the grip
+    g.fillStyle = L.skin; g.beginPath(); g.arc(A.hx, A.hy, 4.4, 0, 6.283); g.fill();
   }
   g.restore();
 }

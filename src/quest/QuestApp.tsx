@@ -709,7 +709,7 @@ function Preview({ size = 280 }: { size?: number }) {
       g.fillStyle = "#cfeaff";
       g.fillRect(0, 0, 300, 300);
       backdrop(g, 300, 300, "meadow", t);
-      person(g, 150, 285, 2.0, pilgrimLook(s.gender, s.skin, s.stage, (s.gear ?? {}) as Record<string, number>), t, { glow: s.stage >= 1 });
+      person(g, 150, 288, 1.78, pilgrimLook(s.gender, s.skin, s.stage, (s.gear ?? {}) as Record<string, number>), t, { glow: s.stage >= 1 });
       raf = requestAnimationFrame(loop);
     };
     loop();

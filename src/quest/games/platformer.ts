@@ -437,7 +437,7 @@ export const aventura: GameDef = {
         }
         // player
         const blink = P.inv > 0 && Math.floor(t * 16) % 2 === 0;
-        if (!blink) person(g, P.x - cam, P.y + 4, 0.62, look(), P.run, { walk: P.on && Math.abs(P.vx) > 20 ? 1 : 0, face: P.face });
+        if (!blink) person(g, P.x - cam, P.y + 4, 0.7, look(), P.run, { walk: P.on && Math.abs(P.vx) > 20 ? 1 : 0, face: P.face });
         for (const p of parts) { g.globalAlpha = clamp(p.life, 0, 1); g.fillStyle = p.c; g.fillRect(p.x - cam - 5, p.y - 5, 10, 10); }
         g.globalAlpha = 1;
         // hud bits

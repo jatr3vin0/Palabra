@@ -366,6 +366,6 @@ export class TitleScene implements Scene {
     // a little road
     g.fillStyle = "rgba(255,240,190,.9)";
     g.beginPath(); g.moveTo(300, DH); g.quadraticCurveTo(350, 800, 330, 620); g.lineTo(390, 620); g.quadraticCurveTo(400, 800, 500, DH); g.fill();
-    person(g, DW / 2, 760, 2.7, pilgrimLook(s.gender ?? "boy", s.skin, 0, {}), this.t, { glow: false });
+    person(g, DW / 2, 690, 2.15, pilgrimLook(s.gender ?? "boy", s.skin, 0, {}), this.t, { glow: false });
   }
 }
