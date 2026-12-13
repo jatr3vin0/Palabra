@@ -11,7 +11,7 @@ import { T, chestLine, howLine, npcLine, pieceLine, touchLine, upgradeLine, winL
 import { commit, currentUnit, ladder, masteredCount, weakWords, record, resetAll, S, unlockedCount, type Gear } from "./store";
 import { MATERIALS, MAX_TIER, PIECES, PIECE_BY_ID, check, costOf, gift, goalNeed, perks, setBonus, tierOf, upgradable, upgrade } from "./armor";
 import { person, pilgrimLook, SKINS, backdrop } from "./draw";
-import { speakSpanish, stopSpeaking } from "~/lib/voice";
+import { speakSpanish, stopSpeaking, warmVoice } from "~/lib/voice";
 
 const FRIENDLY = ["globos", "topos", "cesta", "pesca", "canon", "parejas", "conecta", "carriles"];
 type Screen = "boot" | "title" | "hub" | "play" | "result" | "village";
@@ -190,6 +190,7 @@ export function QuestApp(): ReactNode {
   enterVillageRef.current = enterVillage;
 
   useEffect(() => {
+    warmVoice(); // loads the pre-generated voice-clip manifest (and arms the device-voice fallback)
     const e = new Engine(cv.current!);
     eng.current = e;
     e.setScale(0.6);

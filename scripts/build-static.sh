@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# Build the quest-only static site into dist-quest/ (host it anywhere: Cloudflare Pages, Netlify, GitHub Pages…).
+set -euo pipefail
+cd "$(dirname "$0")/.."
+bunx vite build -c vite.quest.config.ts
+mv dist-quest/quest.html dist-quest/index.html
+cp -r public/voice-clips public/icons public/favicon.png dist-quest/
+# Cloudflare Pages: long cache for the hashed bundle and the (immutable, hash-named) voice clips; always-fresh html + manifest
+cat > dist-quest/_headers <<'H'
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+/voice-clips/manifest.json
+  Cache-Control: no-cache
+/voice-clips/*
+  Cache-Control: public, max-age=31536000, immutable
+/index.html
+  Cache-Control: no-cache
+H
+echo "built dist-quest: $(find dist-quest -type f | wc -l) files, $(du -sh dist-quest | cut -f1)"
