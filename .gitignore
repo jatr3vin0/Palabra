@@ -6,3 +6,4 @@ dist/
 !.env.example
 build/evidence-gate/
 dist-quest/
+dist-preview/

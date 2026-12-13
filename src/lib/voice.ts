@@ -160,6 +160,10 @@ export function onVoicePhase(cb: (phase: VoicePhase) => void): () => void {
 const CLIP_MANIFEST_URL = "/voice-clips/manifest.json";
 type ClipManifest = { clips?: Record<string, Record<string, string>> };
 let clipManifest: ClipManifest | null = null;
+/** Where a manifest file path is served from. Hosts that cannot serve thousands of files (e.g. a single-page preview) set
+ * `window.__clipBoot` to a promise of `{ manifest, url }`: the manifest plus a resolver that turns a clip path into a (blob) URL. */
+let clipUrl: (file: string) => string = (f) => "/voice-clips/" + f;
+type ClipBoot = { manifest: ClipManifest; url: (file: string) => string };
 let clipManifestState: "idle" | "loading" | "ready" | "failed" = "idle";
 let clipEl: HTMLAudioElement | null = null;
 /** Boot-time autoplay denial stashes the line here; the first user gesture
@@ -206,6 +210,20 @@ function qaAudio(n: number, ev: string, file?: string): void {
 function loadClips(): void {
   if (typeof window === "undefined" || clipManifestState !== "idle") return;
   clipManifestState = "loading";
+  const boot = (window as unknown as { __clipBoot?: Promise<ClipBoot> }).__clipBoot;
+  if (boot) {
+    boot
+      .then((b) => {
+        clipUrl = b.url;
+        clipManifest = b.manifest;
+        clipManifestState = "ready";
+        listeners.forEach((l) => l());
+      })
+      .catch(() => {
+        clipManifestState = "failed";
+      });
+    return;
+  }
   window
     .fetch(CLIP_MANIFEST_URL)
     .then((r) => (r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`))))
@@ -266,7 +284,7 @@ function clipFor(text: string, key?: string): string | null {
   const hit = bucket ? bucket[text] : undefined;
   if (hit) {
     clipStats.hits++;
-    return "/voice-clips/" + hit;
+    return clipUrl(hit);
   }
   clipStats.misses++;
   return null;
@@ -278,7 +296,7 @@ function clipForQuiet(text: string, key?: string): string | null {
   const m = clipManifest;
   if (!m || !m.clips) return null;
   const bucket = m.clips[key ?? "narrator"];
-  return bucket && bucket[text] ? "/voice-clips/" + bucket[text] : null;
+  return bucket && bucket[text] ? clipUrl(bucket[text]) : null;
 }
 
 /** A clip is audibly mid-play RIGHT NOW (never counts a stashed/denied line). */
