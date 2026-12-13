@@ -415,8 +415,12 @@ export function person(g: CanvasRenderingContext2D, x: number, y: number, s: num
   // ---- painted hero: the illustrated sprite replaces the vector body (the burden above still shows on the rags stage)
   if (art && L.art) {
     const H = 150, W = (art.naturalWidth / art.naturalHeight) * H;
-    if (L.art.n >= 10) { // glowing wings (the cut-out loses the faint ones)
-      for (const sg of [-1, 1]) for (let k = 0; k < 4; k++) { g.fillStyle = `rgba(255,${244 - k * 8},${200 - k * 18},${0.55 - k * 0.08})`; g.beginPath(); g.ellipse(sg * (28 + k * 9), -112 + k * 7 + Math.sin(t * 3 + k) * 2, 36 - k * 3, 11, sg * (-0.7 + k * 0.12), 0, 6.283); g.fill(); }
+    if (L.art.n >= 9) { // a golden glow (no wings): subtle at stage 9, full radiance at stage 10
+      const k = L.art.n >= 10 ? 1 : 0.45, pulse = 0.85 + 0.15 * Math.sin(t * 3);
+      const gr = g.createRadialGradient(0, -76, 8, 0, -76, 105 * k + 40);
+      gr.addColorStop(0, `rgba(255,236,150,${0.75 * k * pulse})`); gr.addColorStop(0.55, `rgba(255,205,90,${0.32 * k})`); gr.addColorStop(1, "rgba(255,200,80,0)");
+      g.fillStyle = gr; g.fillRect(-170, -250, 340, 330);
+      if (L.art.n >= 10) for (let i = 0; i < 9; i++) { const ph = (t * 0.55 + i * 0.37) % 1; g.fillStyle = `rgba(255,248,190,${0.9 * (1 - ph)})`; g.beginPath(); g.arc(Math.sin(i * 2.3) * 46, -20 - ph * 130, 1.8 + (i % 3) * 0.8, 0, 6.283); g.fill(); }
     }
     g.save(); g.rotate(sw * 0.035); g.scale(1, 1 + Math.sin(t * 2) * 0.006 - Math.abs(sw) * 0.01);
     g.drawImage(art, -W / 2, -H, W, H);

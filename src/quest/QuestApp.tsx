@@ -519,7 +519,7 @@ export function QuestApp(): ReactNode {
                 <div className="text-center">
                   <div className="text-[34px] font-extrabold text-amber-300">{forge.chest ? "🎁 ¡Cofre del tesoro!" : "⚒️ ¡Mejora!"}</div>
                   <Gloss en={forge.chest ? "Treasure chest! A free upgrade!" : "Upgrade!"} className="!text-center !text-slate-300" />
-                  <div className="my-2 flex justify-center"><HeroPic className="w-[230px] rounded-2xl shadow-xl ring-4 ring-amber-300" /></div>
+                  <div className="relative my-2 flex justify-center"><HeroPic className="w-[230px] rounded-2xl shadow-xl ring-4 ring-amber-300" /><div className="absolute -bottom-3 right-6 rounded-3xl bg-slate-900/80 p-2 ring-4 ring-amber-300"><PieceIcon piece={forge.piece} tier={forge.tier} size={96} /></div></div>
                   <div className="text-[20px] font-extrabold text-amber-200">Etapa {heroNow().n}/10 · {HERO_STAGES[heroNow().n - 1].es}</div>
                   <div className="text-[30px] font-extrabold text-white">{PIECE_BY_ID[forge.piece].emoji} {PIECE_BY_ID[forge.piece].es}</div>
                   <div className="text-[26px] font-extrabold text-amber-300">{MATERIALS[forge.tier - 1].emoji} {MATERIALS[forge.tier - 1].name} <span className="text-[18px] text-slate-300">({forge.tier}/{MAX_TIER})</span></div>
@@ -557,6 +557,13 @@ export function QuestApp(): ReactNode {
 
 const heroBase = (): string => (typeof window !== "undefined" && (window as unknown as { __HERO_BASE?: string }).__HERO_BASE) || "/hero/";
 const heroNow = () => ({ n: heroStageOf(S().stage, (S().gear ?? {}) as Record<string, number>), who: S().gender === "girl" ? "girl" : "boy" });
+/** The painted icon of one armor piece at a tier (falls back to the piece\'s emoji). */
+function PieceIcon({ piece, tier, size = 64, dim = false }: { piece: Gear; tier: number; size?: number; dim?: boolean }) {
+  const [bad, setBad] = useState(false);
+  if (bad) return <span style={{ fontSize: size * 0.7, lineHeight: 1 }}>{PIECE_BY_ID[piece].emoji}</span>;
+  const glow = tier >= 8 ? "drop-shadow(0 0 9px rgba(255,214,90,.95))" : tier >= 7 ? "drop-shadow(0 0 4px rgba(255,214,90,.6))" : "none";
+  return <img alt="" width={size} height={size} src={`${heroBase()}items/${piece}-${Math.max(1, tier)}.webp`} style={{ width: size, height: size, objectFit: "contain", filter: dim ? "grayscale(1) brightness(.55) opacity(.7)" : glow }} onError={() => setBad(true)} />;
+}
 /** The painted portrait of the hero at his current stage (falls back to the drawn hero while art is missing). */
 function HeroPic({ n, who, className, face }: { n?: number; who?: "boy" | "girl"; className?: string; face?: boolean }) {
   const cur = heroNow();
@@ -770,7 +777,7 @@ function Armory({ onClose, re, onForge }: { onClose: () => void; re: () => void;
             return (
               <div key={d.id} className={`rounded-2xl p-3 ${c.ok ? "bg-amber-50 ring-4 ring-amber-300" : "bg-slate-100"}`}>
                 <button className="flex w-full items-center gap-3 text-left" onClick={() => say(tier ? pieceLine(d.es, MATERIALS[tier - 1].es) : d.es)}>
-                  <div className="text-[42px]">{d.emoji}</div>
+                  <PieceIcon piece={d.id} tier={tier || 1} size={62} dim={!tier} />
                   <div className="min-w-0 flex-1 leading-tight">
                     <div className="text-[23px] font-extrabold text-slate-800">{d.es}</div>
                     <div className="text-[18px] font-bold text-teal-700">{tier ? `${MATERIALS[tier - 1].emoji} ${MATERIALS[tier - 1].name} · ${d.perk(tier).es}` : "Todavía no la tienes"}</div>
@@ -782,7 +789,7 @@ function Armory({ onClose, re, onForge }: { onClose: () => void; re: () => void;
                   <div className="mt-2 text-center text-[20px] font-extrabold text-amber-600">👑 ¡Nivel máximo! Armadura gloriosa.</div>
                 ) : (
                   <div className="mt-2">
-                    <div className="text-[17px] font-bold text-slate-700">Siguiente: {MATERIALS[next - 1].emoji} {MATERIALS[next - 1].name} → <span className="text-teal-700">{d.perk(next).es}</span></div>
+                    <div className="flex items-center gap-2 text-[17px] font-bold text-slate-700"><PieceIcon piece={d.id} tier={next} size={44} /><span>Siguiente: {MATERIALS[next - 1].emoji} {MATERIALS[next - 1].name} → <span className="text-teal-700">{d.perk(next).es}</span></span></div>
                     <div className="mt-1 flex items-center gap-2 text-[16px] font-semibold text-slate-600">
                       <span>{d.goal.icon} {d.goal.es}: {Math.min(c.have, c.need)}/{goalNeed(d.id, next)}</span>
                       <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-slate-300"><div className="h-full rounded-full bg-sky-400" style={{ width: `${pct}%` }} /></div>

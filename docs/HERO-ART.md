@@ -27,6 +27,12 @@ Everything is cut from the contact sheet you made: `python3 scripts/process-hero
 (needs `pip install rembg`; it removes the backgrounds). For art generated one stage at a time: save it as `public/hero/stage-N.webp`, then
 `python3 scripts/process-hero-art.py --cutout public/hero/stage-N.webp` writes the matching `body-N.webp`.
 
+## Armor piece icons
+`public/hero/items/<piece>-<tier>.webp` (piece = `helmet`, `sword`, `shield`, `breastplate`, `belt`, `shoes`; tier 1–8, transparent) show on the armory cards
+(current piece and the next upgrade) and on the upgrade screen. They are cut from the six contact sheets in `src-art/pieces-*.png`
+(left→right, top→bottom = tier 1…8; the swords sheet is one row) with `python3 scripts/process-piece-art.py`.
+Stage 10 is shown with a golden glow (no wings).
+
 ## Prompts for Gemini (higher resolution, consistent character)
 Use the SAME character description for every stage and only change the **stage block**. Generate each stage in a new chat turn of the same conversation so the face stays the same.
 
