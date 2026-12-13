@@ -2,6 +2,7 @@
  * Vector drawing kit — gradients, soft shadows, glossy cards, particles,
  * parallax scenery and a layered paper-doll pilgrim. No bitmaps, no fetches.
  */
+import { heroStageOf } from "./herostage";
 import type { Word } from "./words";
 
 export const FONT = '"Baloo 2","Nunito","Trebuchet MS","Segoe UI",system-ui,sans-serif';
@@ -256,7 +257,7 @@ export function backdrop(g: CanvasRenderingContext2D, W: number, H: number, kind
 export const SKINS = ["#ffe2c6", "#f1c08f", "#cf9266", "#9a6440", "#6b4128"];
 export type Look = {
   skin: string; hair: string; style: "short" | "long" | "bun" | "hood" | "bald";
-  robe: string; rags?: boolean; burden?: number; worn?: string[]; tiers?: Record<string, number>; hat?: string; faith?: boolean;
+  art?: { n: number; who: "boy" | "girl" }; robe: string; rags?: boolean; burden?: number; worn?: string[]; tiers?: Record<string, number>; hat?: string; faith?: boolean;
 };
 export function pilgrimLook(gender: "boy" | "girl" | null, skin: number, stage: number, tiers: Record<string, number>): Look {
   const girl = gender === "girl";
@@ -269,6 +270,7 @@ export function pilgrimLook(gender: "boy" | "girl" | null, skin: number, stage: 
     burden: stage < 1 ? 1 : 0,
     worn: Object.keys(tiers).filter((k) => tiers[k] > 0),
     tiers,
+    art: { n: heroStageOf(stage, tiers), who: gender === "girl" ? "girl" : "boy" },
   };
 }
 export function shade(hex: string, k: number): string {
@@ -278,20 +280,36 @@ export function shade(hex: string, k: number): string {
 }
 /** Armor materials, tier 1 (wood) … 8 (glorious gold): base, shadow, highlight, trim. */
 const MAT: Array<{ b: string; d: string; l: string; t: string }> = [
-  { b: "#a8733f", d: "#6e4a26", l: "#c99a62", t: "#6e4a26" },
-  { b: "#8a5a3a", d: "#5a3a22", l: "#b07a52", t: "#e3cc96" },
-  { b: "#c98a3b", d: "#8a5a1e", l: "#f0b765", t: "#f6d28a" },
-  { b: "#8f98a6", d: "#566070", l: "#c0c8d4", t: "#3f4652" },
-  { b: "#c4cedd", d: "#7d8aa0", l: "#f4f7fb", t: "#5b6b86" },
-  { b: "#e8edf5", d: "#98a5ba", l: "#ffffff", t: "#4f8cf0" },
-  { b: "#ffcf3f", d: "#b8860b", l: "#fff1a8", t: "#ff9d00" },
-  { b: "#ffe680", d: "#e0a000", l: "#ffffff", t: "#fff3b0" },
+  { b: "#a8733f", d: "#6e4a26", l: "#c99a62", t: "#6e4a26" }, // wood
+  { b: "#c98a3b", d: "#8a5a1e", l: "#f0b765", t: "#f6d28a" }, // bronze
+  { b: "#8f98a6", d: "#566070", l: "#c0c8d4", t: "#3f4652" }, // iron
+  { b: "#c4cedd", d: "#7d8aa0", l: "#f4f7fb", t: "#5b6b86" }, // steel
+  { b: "#e8edf5", d: "#98a5ba", l: "#ffffff", t: "#4f8cf0" }, // silver of the Word (royal blue trim)
+  { b: "#f6f2e6", d: "#b9b09a", l: "#ffffff", t: "#e3b84a" }, // holy silver (white and gold)
+  { b: "#ffcf3f", d: "#b8860b", l: "#fff1a8", t: "#ff9d00" }, // gold
+  { b: "#ffe680", d: "#e0a000", l: "#ffffff", t: "#fff3b0" }, // celestial gold
 ];
 const metal = (g: CanvasRenderingContext2D, x0: number, y0: number, x1: number, y1: number, m: { b: string; d: string; l: string }) => lin(g, x0, y0, x1, y1, [[0, m.l], [0.45, m.b], [1, m.d]]);
 const gem = (g: CanvasRenderingContext2D, x: number, y: number, r: number, c: string) => {
   g.fillStyle = c; g.beginPath(); g.moveTo(x, y - r); g.lineTo(x + r, y); g.lineTo(x, y + r); g.lineTo(x - r, y); g.closePath(); g.fill();
   g.fillStyle = "rgba(255,255,255,.7)"; g.beginPath(); g.moveTo(x - r * 0.1, y - r * 0.8); g.lineTo(x + r * 0.5, y - r * 0.1); g.lineTo(x - r * 0.1, y - r * 0.2); g.closePath(); g.fill();
 };
+/** Painted hero art (public/hero/body-N.webp, transparent cut-outs). Missing files simply fall back to the vector hero. */
+const heroBase = (): string => (typeof window !== "undefined" && (window as unknown as { __HERO_BASE?: string }).__HERO_BASE) || "/hero/";
+const sprites = new Map<string, HTMLImageElement | null>();
+export function heroSprite(n: number, who: "boy" | "girl"): HTMLImageElement | null {
+  if (typeof Image === "undefined") return null;
+  const key = `${who}/${n}`;
+  let v = sprites.get(key);
+  if (v === undefined) {
+    const im = new Image();
+    im.onerror = () => sprites.set(key, null);
+    im.src = `${heroBase()}${who === "girl" ? "girl/" : ""}body-${n}.webp`;
+    sprites.set(key, im);
+    v = im;
+  }
+  return v && v.complete && v.naturalWidth > 0 ? v : null;
+}
 /** A limb as a tapered capsule from (x0,y0) to (x1,y1). */
 function limb(g: CanvasRenderingContext2D, x0: number, y0: number, x1: number, y1: number, w0: number, w1: number, fill: string | CanvasGradient): void {
   const dx = x1 - x0, dy = y1 - y0, l = Math.hypot(dx, dy) || 1, nx = -dy / l, ny = dx / l;
@@ -356,6 +374,7 @@ export function person(g: CanvasRenderingContext2D, x: number, y: number, s: num
   const ALL = ["belt", "shoes", "breastplate", "shield", "helmet", "sword"];
   const setMin = ALL.every((k) => T(k) > 0) ? Math.min(...ALL.map(T)) : 0;
   const armored = w.size > 0;
+  const art = L.art ? heroSprite(L.art.n, L.art.who) : null;
   const bob = -Math.abs(Math.sin(t * 11)) * 3 * walk + Math.sin(t * 2) * 0.9 * (1 - walk);
   const robe = L.robe, rd = shade(robe, -0.22), rl = shade(robe, 0.12);
   g.save();
@@ -372,7 +391,7 @@ export function person(g: CanvasRenderingContext2D, x: number, y: number, s: num
   }
   g.translate(0, bob);
   // ---- cape (behind everything): appears with a full set from tier 4
-  if (setMin >= 4) {
+  if (setMin >= 4 && !art) {
     const cols: Array<[string, string]> = [["#c8374c", "#7a1426"], ["#c8374c", "#7a1426"], ["#4d79e0", "#1a2f80"], ["#ffb02e", "#b36b00"], ["#fff0a0", "#ffb300"]];
     const [c1, c2] = cols[Math.min(4, setMin - 4)];
     const sway = Math.sin(t * 3) * 3 + walk * 7 + Math.sin(t * 11) * walk * 2;
@@ -392,6 +411,18 @@ export function person(g: CanvasRenderingContext2D, x: number, y: number, s: num
     g.strokeStyle = "#e9d6a6"; g.lineWidth = 3; g.beginPath(); g.moveTo(-21, -12); g.quadraticCurveTo(0, -4, 21, -12); g.stroke();
     g.strokeStyle = "#5a3a1a"; g.lineWidth = 2.4; g.beginPath(); g.moveTo(-8, -32); g.lineTo(-14, -48); g.moveTo(8, -32); g.lineTo(14, -48); g.stroke();
     g.restore();
+  }
+  // ---- painted hero: the illustrated sprite replaces the vector body (the burden above still shows on the rags stage)
+  if (art && L.art) {
+    const H = 150, W = (art.naturalWidth / art.naturalHeight) * H;
+    if (L.art.n >= 10) { // glowing wings (the cut-out loses the faint ones)
+      for (const sg of [-1, 1]) for (let k = 0; k < 4; k++) { g.fillStyle = `rgba(255,${244 - k * 8},${200 - k * 18},${0.55 - k * 0.08})`; g.beginPath(); g.ellipse(sg * (28 + k * 9), -112 + k * 7 + Math.sin(t * 3 + k) * 2, 36 - k * 3, 11, sg * (-0.7 + k * 0.12), 0, 6.283); g.fill(); }
+    }
+    g.save(); g.rotate(sw * 0.035); g.scale(1, 1 + Math.sin(t * 2) * 0.006 - Math.abs(sw) * 0.01);
+    g.drawImage(art, -W / 2, -H, W, H);
+    g.restore();
+    g.restore();
+    return;
   }
   // ---- legs & boots
   const ts = T("shoes"), ms = MAT[Math.max(0, ts - 1)];

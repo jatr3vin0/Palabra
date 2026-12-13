@@ -9,6 +9,7 @@ import { GAMES, GAME_BY_ID } from "./games";
 import { ALL_WORDS, BANDS, wordsForVillage, type Word } from "./words";
 import { T, chestLine, howLine, npcLine, pieceLine, touchLine, upgradeLine, winLine } from "./spoken";
 import { commit, currentUnit, ladder, masteredCount, weakWords, record, resetAll, S, unlockedCount, type Gear } from "./store";
+import { HERO_STAGES, heroStageOf, stageLine } from "./herostage";
 import { MATERIALS, MAX_TIER, PIECES, PIECE_BY_ID, check, costOf, gift, goalNeed, perks, setBonus, tierOf, upgradable, upgrade } from "./armor";
 import { person, pilgrimLook, SKINS, backdrop } from "./draw";
 import { speakSpanish, stopSpeaking, warmVoice } from "~/lib/voice";
@@ -281,7 +282,7 @@ export function QuestApp(): ReactNode {
                   </button>
                   <div className="flex-1" />
                   <button aria-label="Misiones" className={`${BTN2} !px-4 !py-2 !text-[30px]`} onClick={() => { setMissionsOpen(true); hub.current?.setFrozen(true); say(T.missions); }}>🎯</button>
-                  <button aria-label="Armadura" className={`${BTN2} relative !px-4 !py-2 !text-[30px] ${upgradable().length ? "animate-pulse ring-4 ring-amber-300" : ""}`} onClick={() => { setShop(true); hub.current?.setFrozen(true); say(T.armor); }}>🛡️{upgradable().length ? <span className="absolute -right-1 -top-2 rounded-full bg-amber-400 px-1.5 text-[16px] font-extrabold text-amber-950">⬆</span> : null}</button>
+                  <button aria-label="Armadura" className={`${BTN2} relative !rounded-full !p-1 !text-[30px] ${upgradable().length ? "animate-pulse ring-4 ring-amber-300" : "ring-2 ring-amber-300"}`} onClick={() => { setShop(true); hub.current?.setFrozen(true); say(T.armor); }}><HeroPic face className="h-[48px] w-[48px] rounded-full" />{upgradable().length ? <span className="absolute -right-1 -top-2 rounded-full bg-amber-400 px-1.5 text-[16px] font-extrabold text-amber-950">⬆</span> : null}</button>
                   <button aria-label="Ajustes" className={`${BTN2} !px-4 !py-2 !text-[30px]`} onClick={() => { setSettings(true); hub.current?.setFrozen(true); }}>⚙️</button>
                 </div>
                 {!dialog && !shop && !path && !missionsOpen && !settings && !cross && !celeste && (
@@ -518,7 +519,8 @@ export function QuestApp(): ReactNode {
                 <div className="text-center">
                   <div className="text-[34px] font-extrabold text-amber-300">{forge.chest ? "🎁 ¡Cofre del tesoro!" : "⚒️ ¡Mejora!"}</div>
                   <Gloss en={forge.chest ? "Treasure chest! A free upgrade!" : "Upgrade!"} className="!text-center !text-slate-300" />
-                  <div className="my-2 flex justify-center"><Preview size={230} /></div>
+                  <div className="my-2 flex justify-center"><HeroPic className="w-[230px] rounded-2xl shadow-xl ring-4 ring-amber-300" /></div>
+                  <div className="text-[20px] font-extrabold text-amber-200">Etapa {heroNow().n}/10 · {HERO_STAGES[heroNow().n - 1].es}</div>
                   <div className="text-[30px] font-extrabold text-white">{PIECE_BY_ID[forge.piece].emoji} {PIECE_BY_ID[forge.piece].es}</div>
                   <div className="text-[26px] font-extrabold text-amber-300">{MATERIALS[forge.tier - 1].emoji} {MATERIALS[forge.tier - 1].name} <span className="text-[18px] text-slate-300">({forge.tier}/{MAX_TIER})</span></div>
                   <div className="mt-1 text-[22px] font-bold text-emerald-300">{PIECE_BY_ID[forge.piece].perk(forge.tier).es}</div>
@@ -551,6 +553,19 @@ export function QuestApp(): ReactNode {
       </div>
     </div>
   );
+}
+
+const heroBase = (): string => (typeof window !== "undefined" && (window as unknown as { __HERO_BASE?: string }).__HERO_BASE) || "/hero/";
+const heroNow = () => ({ n: heroStageOf(S().stage, (S().gear ?? {}) as Record<string, number>), who: S().gender === "girl" ? "girl" : "boy" });
+/** The painted portrait of the hero at his current stage (falls back to the drawn hero while art is missing). */
+function HeroPic({ n, who, className, face }: { n?: number; who?: "boy" | "girl"; className?: string; face?: boolean }) {
+  const cur = heroNow();
+  const nn = n ?? cur.n, ww = who ?? cur.who;
+  const [bad, setBad] = useState(false);
+  if (bad) return face ? <span className="text-[34px]">🛡️</span> : <Preview size={230} />;
+  const src = `${heroBase()}${ww === "girl" ? "girl/" : ""}stage-${nn}.webp`;
+  if (face) return <span className={`block overflow-hidden ${className ?? ""}`}><img alt={HERO_STAGES[nn - 1].en} src={src} className="h-full w-full object-cover" style={{ transform: "scale(2.5)", transformOrigin: "50% 21%" }} onError={() => setBad(true)} /></span>;
+  return <img alt={HERO_STAGES[nn - 1].en} className={className} src={src} onError={() => setBad(true)} />;
 }
 
 function Pill({ children }: { children: ReactNode }) {
@@ -732,7 +747,11 @@ function Armory({ onClose, re, onForge }: { onClose: () => void; re: () => void;
         </div>
         <Gloss en="The Armor of God — Ephesians 6. Upgrade every piece from wood to glorious gold!" />
         <div className="mt-2 flex items-center gap-4">
-          <Preview size={250} />
+          <button className="w-[168px] shrink-0 text-center" onClick={() => say(stageLine(heroNow().n))}>
+            <HeroPic className="w-full rounded-2xl shadow-lg ring-4 ring-amber-300" />
+            <div className="mt-1 text-[16px] font-extrabold leading-tight text-slate-800">Etapa {heroNow().n}/10</div>
+            <div className="text-[15px] font-bold leading-tight text-amber-700">{HERO_STAGES[heroNow().n - 1].es}</div>
+          </button>
           <div className="text-[21px] font-bold text-slate-700">
             <div>❤️ Vidas: {p.lives}</div>
             <div>💡 Pistas: {p.hints}</div>

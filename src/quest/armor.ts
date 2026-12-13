@@ -1,5 +1,5 @@
 /**
- * THE ARMOR OF GOD, TIERED. Six pieces (Ephesians 6), eight tiers each: wood → leather → bronze → iron → steel →
+ * THE ARMOR OF GOD, TIERED. Six pieces (Ephesians 6), eight tiers each: wood → bronze → iron → steel →
  * silver → gold → glorious gold. Every tier is visibly different on the pilgrim and gives a stronger PLAY benefit
  * (never a better learning score, never an exam advantage). A tier is earned with coins AND a goal that fits the
  * piece (learn words → belt, explore villages → shoes, perfect games → breastplate, perfect missions → shield,
@@ -10,13 +10,13 @@ import { S, commit, masteredCount, type Gear } from "./store";
 export const MAX_TIER = 8;
 export const MATERIALS = [
   { es: "de madera", en: "wooden", emoji: "🪵", name: "Madera" },
-  { es: "de cuero", en: "leather", emoji: "🟤", name: "Cuero" },
   { es: "de bronce", en: "bronze", emoji: "🥉", name: "Bronce" },
   { es: "de hierro", en: "iron", emoji: "⚙️", name: "Hierro" },
   { es: "de acero", en: "steel", emoji: "🔩", name: "Acero" },
-  { es: "de plata", en: "silver", emoji: "🥈", name: "Plata" },
+  { es: "de plata de la Palabra", en: "silver of the Word", emoji: "🥈", name: "Plata de la Palabra" },
+  { es: "de plata santa", en: "holy silver", emoji: "✨", name: "Plata santa" },
   { es: "de oro", en: "gold", emoji: "🥇", name: "Oro" },
-  { es: "de oro glorioso", en: "glorious gold", emoji: "👑", name: "Gloria" },
+  { es: "de oro celestial", en: "celestial gold", emoji: "👑", name: "Oro celestial" },
 ] as const;
 
 type Table = readonly number[];

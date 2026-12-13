@@ -2,6 +2,7 @@ import { MATERIALS, PIECES } from "./armor";
 import { NPCS, ZONES } from "./hub";
 import { EXAM_GAMES, GAMES } from "./games";
 import exams from "./data/exams.json";
+import { HERO_STAGES, stageLine } from "./herostage";
 import { ALL_WORDS, NUMBERS, PHRASES, UNITS } from "./words";
 import { VILLAGES } from "./villageData";
 import { ALL_MISSIONS } from "./missions";
@@ -37,6 +38,7 @@ export function questLines(): string[] {
       out.add(touchLine(o.es, o.say));
     }
   }
+  for (let n = 1; n <= HERO_STAGES.length; n++) out.add(stageLine(n));
   for (const m of ALL_MISSIONS) out.add(m.es);
   for (let w = 0; w < WORLDS.length; w++) for (let n = 0; n < LEVELS_PER_WORLD; n++) out.add(levelName(w, n));
   for (const g of EXAM_GAMES) { out.add(g.name.es); out.add(g.howto.es); out.add(howLine(g.howto.es)); }
