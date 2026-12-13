@@ -106,11 +106,25 @@ And one extra pair, stages 1 and 2 only (rags, robe):
 7. `kneel`: kneeling at the Cross with head bowed, hands together in prayer (the burden falls from his back in the rags version
    — draw the bundle on the ground beside him, separately, in a second cell).
 
-## 5. Optional round 2
+## 5. Girl version (same pipeline)
 
-- Girl version: repeat sections 1–4 with "a girl of about 12, long braid, same outfits adapted but the same armor designs and the same pose".
+Give her the SAME body silhouette, height, proportions and pose as the boy so the armor layers (breastplate, belt, boots, shield,
+sword, capes) are shared. Only the base, helmet, outfits and poses need redrawing (~12 images).
+
+```
+[shared rules, "boy" -> "girl"]
+GIRL VERSION. Exactly the same body silhouette, height, proportions and pose as the boy. A girl of about 12, warm brown skin,
+dark brown eyes, long dark hair in a single thick braid over her right shoulder, kind expression. Armor designs identical to the
+boy's; the armor is not gendered.
+```
+Files, in order: `base-girl.png` (white tunic, barefoot, braid behind the shoulder so it never clashes with the breastplate),
+`girl-layer-helmet.png` (8 tiers, braid exits the back/side of each helmet), `girl-outfit-rags.png`, `girl-outfit-robe.png`,
+`girl-walk-a/b`, `girl-jump`, `girl-attack`, `girl-hurt`, `girl-victory`, `girl-kneel` (the section 4 pose sheets with her).
+If shared layers look wrong on her, redraw only that layer for her silhouette.
+
+## 6. Optional round 3
+
 - Villagers/enemies for the hub, using the same style bible.
-
 ## What I do with them
 
 I key out magenta (and green), align each cell to the base, and the game composes `base + outfit/cape + your six piece tiers`.
