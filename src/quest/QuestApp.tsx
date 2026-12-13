@@ -6,8 +6,9 @@ import { EXAMS, MISSIONS, OFFICIAL, type Mission } from "./missions";
 import { VILLAGES, VILLAGE_BY_ID, type VObj, type Village } from "./villageData";
 import { GAMES, GAME_BY_ID } from "./games";
 import { ALL_WORDS, BANDS, wordsForVillage, type Word } from "./words";
-import { T, buyLine, howLine, npcLine, touchLine, winLine, wearLine } from "./spoken";
-import { GEAR, buy, commit, currentUnit, ladder, masteredCount, weakWords, perks, record, resetAll, S, toggleWear, unlockedCount, type Gear } from "./store";
+import { T, chestLine, howLine, npcLine, pieceLine, touchLine, upgradeLine, winLine } from "./spoken";
+import { commit, currentUnit, ladder, masteredCount, weakWords, record, resetAll, S, unlockedCount, type Gear } from "./store";
+import { MATERIALS, MAX_TIER, PIECES, PIECE_BY_ID, check, costOf, gift, goalNeed, perks, setBonus, tierOf, upgradable, upgrade } from "./armor";
 import { person, pilgrimLook, SKINS, backdrop } from "./draw";
 import { speakSpanish, stopSpeaking } from "~/lib/voice";
 
@@ -43,7 +44,8 @@ export function QuestApp(): ReactNode {
   const [picker, setPicker] = useState(false);
   const [prompt, setPrompt] = useState<Prompt | null>(null);
   const [hud, setHud] = useState<Hud | null>(null);
-  const [result, setResult] = useState<(Result & { gameId: string; first: boolean }) | null>(null);
+  const [result, setResult] = useState<(Result & { gameId: string; first: boolean; chest?: { es: string; en: string } }) | null>(null);
+  const [forge, setForge] = useState<{ piece: Gear; tier: number; chest?: boolean } | null>(null);
   const [curGame, setCurGame] = useState<string>("");
   const [dpadOn, setDpadOn] = useState(false);
   const [missionsOpen, setMissionsOpen] = useState(false);
@@ -115,12 +117,27 @@ export function QuestApp(): ReactNode {
       finish: (r) => {
         const s = S();
         const first = !(s.plays[id] > 0);
+        const first3 = r.stars >= 3 && (s.stars[id] ?? 0) < 3;
+        const had3 = (s.stars[id] ?? 0) >= 3;
         s.coins += r.coins;
         s.stars[id] = Math.max(s.stars[id] ?? 0, r.stars);
         s.plays[id] = (s.plays[id] ?? 0) + 1;
         s.last[id] = Date.now();
+        // 🎁 a treasure chest for a perfect game: always the first perfect in each game, later now and then
+        let chest: { es: string; en: string } | undefined;
+        let pendingSay = "";
+        if (!def.exam && r.win && r.stars >= 3 && (first3 || (had3 && Math.random() < 0.1))) {
+          s.chests = (s.chests ?? 0) + 1;
+          const can = PIECES.filter((p) => tierOf(p.id) < MAX_TIER);
+          if (s.stage >= 1 && can.length && Math.random() < 0.55) {
+            const p = can[Math.floor(Math.random() * can.length)], tier = gift(p.id);
+            chest = { es: `¡Cofre del tesoro! ${p.es} sube a ${MATERIALS[tier - 1].name}`, en: `Treasure chest! ${p.en} rises to ${MATERIALS[tier - 1].name}` };
+            setForge({ piece: p.id, tier, chest: true });
+            pendingSay = chestLine(p.es, MATERIALS[tier - 1].es);
+          } else { s.coins += 15; chest = { es: "¡Cofre del tesoro! +15 monedas", en: "Treasure chest! +15 coins" }; pendingSay = T.chestCoins; }
+        }
         commit();
-        setResult({ ...r, gameId: id, first });
+        setResult({ ...r, gameId: id, first, chest });
         setScreen("result");
         setPrompt(null);
         setDpadOn(false);
@@ -134,7 +151,7 @@ export function QuestApp(): ReactNode {
           }
           commit();
         }
-        say(r.win ? winLine(r.coins) : T.lose);
+        say(pendingSay || (r.win ? winLine(r.coins) : T.lose));
       },
     }, focusRef.current);
   }, []);
@@ -255,7 +272,7 @@ export function QuestApp(): ReactNode {
                   </button>
                   <div className="flex-1" />
                   <button aria-label="Misiones" className={`${BTN2} !px-4 !py-2 !text-[30px]`} onClick={() => { setMissionsOpen(true); hub.current?.setFrozen(true); say(T.missions); }}>🎯</button>
-                  <button aria-label="Armadura" className={`${BTN2} !px-4 !py-2 !text-[30px]`} onClick={() => { setShop(true); hub.current?.setFrozen(true); say(T.armor); }}>🛡️</button>
+                  <button aria-label="Armadura" className={`${BTN2} relative !px-4 !py-2 !text-[30px] ${upgradable().length ? "animate-pulse ring-4 ring-amber-300" : ""}`} onClick={() => { setShop(true); hub.current?.setFrozen(true); say(T.armor); }}>🛡️{upgradable().length ? <span className="absolute -right-1 -top-2 rounded-full bg-amber-400 px-1.5 text-[16px] font-extrabold text-amber-950">⬆</span> : null}</button>
                   <button aria-label="Ajustes" className={`${BTN2} !px-4 !py-2 !text-[30px]`} onClick={() => { setSettings(true); hub.current?.setFrozen(true); }}>⚙️</button>
                 </div>
                 {!dialog && !shop && !path && !missionsOpen && !settings && !cross && !celeste && (
@@ -305,6 +322,8 @@ export function QuestApp(): ReactNode {
                   <Gloss en={result.win ? "Mission complete!" : "Almost there!"} />
                   <div className="my-2 text-[54px] tracking-widest text-amber-400 drop-shadow">{"★".repeat(result.stars)}<span className="text-slate-300">{"★".repeat(3 - result.stars)}</span></div>
                   <div className="mx-auto w-fit rounded-2xl bg-amber-100 px-6 py-2 text-[30px] font-extrabold text-amber-700">+{result.coins} 🪙 monedas</div>
+                  {result.chest && <div className="mx-auto mt-2 w-fit rounded-2xl bg-fuchsia-100 px-4 py-2 text-[24px] font-extrabold text-fuchsia-700">🎁 {result.chest.es}<Gloss en={result.chest.en} /></div>}
+                  {!result.chest && upgradable().length > 0 && <div className="mx-auto mt-2 w-fit rounded-2xl bg-amber-100 px-4 py-1 text-[20px] font-extrabold text-amber-800">⬆ ¡Puedes mejorar tu {PIECE_BY_ID[upgradable()[0]].es}! 🛡️</div>}
                   <div className="mt-2 text-[22px] font-semibold text-slate-600">
                     {s.stage < 1 ? "Con las monedas comprarás armadura. Primero llega a la Cruz." : "Con las monedas compras armadura en 🛡️."}
                   </div>
@@ -450,7 +469,21 @@ export function QuestApp(): ReactNode {
               </div>
             )}
             {path && <Camino onClose={() => { setPath(false); hub.current?.setFrozen(false); }} say={say} />}
-            {shop && <Shop onClose={() => { setShop(false); hub.current?.setFrozen(false); re(); }} re={re} />}
+            {shop && <Armory onClose={() => { setShop(false); hub.current?.setFrozen(false); re(); }} re={re} onForge={(piece, tier) => setForge({ piece, tier })} />}
+            {forge && (
+              <Panel dark>
+                <div className="text-center">
+                  <div className="text-[34px] font-extrabold text-amber-300">{forge.chest ? "🎁 ¡Cofre del tesoro!" : "⚒️ ¡Mejora!"}</div>
+                  <Gloss en={forge.chest ? "Treasure chest! A free upgrade!" : "Upgrade!"} className="!text-center !text-slate-300" />
+                  <div className="my-2 flex justify-center"><Preview size={230} /></div>
+                  <div className="text-[30px] font-extrabold text-white">{PIECE_BY_ID[forge.piece].emoji} {PIECE_BY_ID[forge.piece].es}</div>
+                  <div className="text-[26px] font-extrabold text-amber-300">{MATERIALS[forge.tier - 1].emoji} {MATERIALS[forge.tier - 1].name} <span className="text-[18px] text-slate-300">({forge.tier}/{MAX_TIER})</span></div>
+                  <div className="mt-1 text-[22px] font-bold text-emerald-300">{PIECE_BY_ID[forge.piece].perk(forge.tier).es}</div>
+                  <Gloss en={PIECE_BY_ID[forge.piece].perk(forge.tier).en} className="!text-center !text-slate-300" />
+                  <div className="mt-4"><button className={BTN1} onClick={() => setForge(null)}>¡Genial! ▶</button></div>
+                </div>
+              </Panel>
+            )}
             {settings && (
               <Panel>
                 <div className="text-center text-[38px] font-extrabold text-slate-800">Ajustes ⚙️</div>
@@ -618,7 +651,7 @@ function Preview({ size = 280 }: { size?: number }) {
       g.fillStyle = "#cfeaff";
       g.fillRect(0, 0, 300, 300);
       backdrop(g, 300, 300, "meadow", t);
-      person(g, 150, 285, 2.0, pilgrimLook(s.gender, s.skin, s.stage, s.worn), t, { glow: s.stage >= 1 });
+      person(g, 150, 285, 2.0, pilgrimLook(s.gender, s.skin, s.stage, (s.gear ?? {}) as Record<string, number>), t, { glow: s.stage >= 1 });
       raf = requestAnimationFrame(loop);
     };
     loop();
@@ -627,44 +660,61 @@ function Preview({ size = 280 }: { size?: number }) {
   return <canvas ref={ref} width={size} height={size} className="mx-auto rounded-3xl shadow-inner" style={{ width: size, height: size }} />;
 }
 
-function Shop({ onClose, re }: { onClose: () => void; re: () => void }) {
+function Armory({ onClose, re, onForge }: { onClose: () => void; re: () => void; onForge: (piece: Gear, tier: number) => void }) {
   const s = S();
   const p = perks();
+  const set = setBonus();
   return (
     <div className="pointer-events-auto absolute inset-0 overflow-y-auto bg-slate-900/55 p-4">
       <div className="mx-auto rounded-[32px] bg-white/97 p-5 shadow-2xl">
         <div className="flex items-center gap-3">
-          <div className="text-[36px] font-extrabold text-slate-800">🛡️ La Armadura de Dios</div>
+          <div className="text-[34px] font-extrabold text-slate-800">🛡️ La Armadura de Dios</div>
           <div className="flex-1" />
           <Pill>🪙 {s.coins}</Pill>
         </div>
-        <Gloss en="The Armor of God — Ephesians 6" />
+        <Gloss en="The Armor of God — Ephesians 6. Upgrade every piece from wood to glorious gold!" />
         <div className="mt-2 flex items-center gap-4">
           <Preview size={250} />
-          <div className="text-[22px] font-bold text-slate-700">
+          <div className="text-[21px] font-bold text-slate-700">
             <div>❤️ Vidas: {p.lives}</div>
             <div>💡 Pistas: {p.hints}</div>
-            <div>🔰 Escudo: {p.shield}</div>
-            <div>⛑️ Segunda oportunidad: {p.revive}</div>
-            <div className="mt-1 text-[17px] font-medium text-slate-500">La armadura ayuda a jugar. Nunca cambia lo que aprendes.</div>
+            <div>🔰 Errores perdonados: {p.shield}</div>
+            <div>⛑️ Segundas oportunidades: {p.revive}</div>
+            <div>🪙 Monedas: ×{p.coinBonus.toFixed(2).replace(/0$/, "")}</div>
+            <div className="mt-1 text-[16px] font-medium text-slate-500">La armadura ayuda a jugar. Nunca cambia lo que aprendes ni los exámenes.</div>
           </div>
         </div>
+        {set > 0 && <div className="mt-1 rounded-2xl bg-amber-100 p-2 text-center text-[20px] font-extrabold text-amber-800">✨ ¡Armadura completa! Nivel mínimo {set}: {MATERIALS[set - 1].name} ✨</div>}
         {s.stage < 1 && <div className="mt-2 rounded-2xl bg-amber-100 p-3 text-[22px] font-bold text-amber-800">Primero llega a la Cruz. 🧎 <Gloss en="First reach the Cross." /></div>}
         <div className="mt-3 flex flex-col gap-2">
-          {GEAR.map((d) => {
-            const owned = s.owned.includes(d.id), worn = s.worn.includes(d.id);
+          {PIECES.map((d) => {
+            const tier = tierOf(d.id), c = check(d.id), next = tier + 1;
+            const pct = c.need ? Math.min(100, Math.round((c.have / c.need) * 100)) : 100;
             return (
-              <div key={d.id} className="flex items-center gap-3 rounded-2xl bg-slate-100 p-3">
-                <div className="text-[44px]">{d.emoji}</div>
-                <div className="min-w-0 flex-1 leading-tight">
-                  <div className="text-[24px] font-extrabold text-slate-800">{d.es}</div>
-                  <div className="text-[18px] font-semibold text-teal-700">{d.perk.es}</div>
-                  {s.immersion < 2 && <div className="text-[16px] text-slate-500">{d.en} · {d.perk.en} · {d.verse}</div>}
-                </div>
-                {owned ? (
-                  <button className={`${btn} !px-4 !py-2 !text-[20px] ${worn ? "bg-emerald-500 text-white" : "bg-white text-slate-700"}`} onClick={() => { toggleWear(d.id as Gear); re(); say(wearLine(worn, d.es)); }}>{worn ? "Puesto ✔" : "Ponerme"}</button>
+              <div key={d.id} className={`rounded-2xl p-3 ${c.ok ? "bg-amber-50 ring-4 ring-amber-300" : "bg-slate-100"}`}>
+                <button className="flex w-full items-center gap-3 text-left" onClick={() => say(tier ? pieceLine(d.es, MATERIALS[tier - 1].es) : d.es)}>
+                  <div className="text-[42px]">{d.emoji}</div>
+                  <div className="min-w-0 flex-1 leading-tight">
+                    <div className="text-[23px] font-extrabold text-slate-800">{d.es}</div>
+                    <div className="text-[18px] font-bold text-teal-700">{tier ? `${MATERIALS[tier - 1].emoji} ${MATERIALS[tier - 1].name} · ${d.perk(tier).es}` : "Todavía no la tienes"}</div>
+                    {s.immersion < 2 && <div className="text-[14px] text-slate-500">{d.en} · {tier ? d.perk(tier).en : "not yet yours"} · {d.verse}</div>}
+                  </div>
+                </button>
+                <div className="mt-1 flex gap-1">{Array.from({ length: MAX_TIER }).map((_, k) => <div key={k} className={`h-2.5 flex-1 rounded-full ${k < tier ? (k === MAX_TIER - 1 ? "bg-amber-400" : "bg-emerald-400") : "bg-slate-300"}`} />)}</div>
+                {c.reason === "max" ? (
+                  <div className="mt-2 text-center text-[20px] font-extrabold text-amber-600">👑 ¡Nivel máximo! Armadura gloriosa.</div>
                 ) : (
-                  <button disabled={s.coins < d.price || s.stage < 1} className={`${btn} !px-4 !py-2 !text-[20px] bg-amber-400 text-amber-950 disabled:opacity-40`} onClick={() => { if (buy(d.id as Gear)) { say(buyLine(d.es)); re(); } }}>🪙 {d.price}</button>
+                  <div className="mt-2">
+                    <div className="text-[17px] font-bold text-slate-700">Siguiente: {MATERIALS[next - 1].emoji} {MATERIALS[next - 1].name} → <span className="text-teal-700">{d.perk(next).es}</span></div>
+                    <div className="mt-1 flex items-center gap-2 text-[16px] font-semibold text-slate-600">
+                      <span>{d.goal.icon} {d.goal.es}: {Math.min(c.have, c.need)}/{goalNeed(d.id, next)}</span>
+                      <div className="h-2.5 flex-1 overflow-hidden rounded-full bg-slate-300"><div className="h-full rounded-full bg-sky-400" style={{ width: `${pct}%` }} /></div>
+                    </div>
+                    <div className="mt-2 flex items-center gap-2">
+                      <button disabled={!c.ok} className={`${btn} !px-4 !py-2 !text-[20px] ${c.ok ? "bg-amber-400 text-amber-950" : "bg-slate-300 text-slate-500"} disabled:opacity-70`} onClick={() => { const t = upgrade(d.id); if (t) { say(upgradeLine(d.es, MATERIALS[t - 1].es)); onForge(d.id, t); re(); } }}>⬆ Mejorar 🪙 {costOf(d.id, next)}</button>
+                      <div className="text-[15px] font-semibold text-slate-500">{c.reason === "cross" ? "Primero llega a la Cruz" : c.reason === "goal" ? "Cumple la meta ⭐" : c.reason === "coins" ? `Te faltan ${c.cost - s.coins} monedas` : "¡Lista para mejorar!"}</div>
+                    </div>
+                  </div>
                 )}
               </div>
             );

@@ -203,7 +203,7 @@ export class VillageScene implements Scene {
     type Th = { y: number; f: () => void };
     const th: Th[] = [];
     v.objs.forEach((o, i) => { if (o.kind !== "mud" && o.kind !== "fog") th.push({ y: o.y, f: () => this.drawObj(g, o, i) }); });
-    const me = pilgrimLook(S().gender, S().skin, S().stage, S().worn);
+    const me = pilgrimLook(S().gender, S().skin, S().stage, (S().gear ?? {}) as Record<string, number>);
     th.push({
       y: this.py,
       f: () => {

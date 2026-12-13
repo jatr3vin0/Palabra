@@ -3,7 +3,7 @@ import type { GameDef, Round } from "../engine";
 import { S } from "../store";
 import type { Word } from "../words";
 
-const look = () => pilgrimLook(S().gender, S().skin, S().stage, S().worn);
+const look = () => pilgrimLook(S().gender, S().skin, S().stage, (S().gear ?? {}) as Record<string, number>);
 
 /* 26 ─ VUELO: Flappy-style flight through the gap that holds your word ───── */
 export const vuelo: GameDef = {

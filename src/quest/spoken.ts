@@ -21,6 +21,7 @@ export const T = {
   push: "Empuja cada caja a su dibujo",
   villageDone: "¡Encontraste todas las palabras de la aldea! Muy bien.",
   missions: "Misiones.",
+  chestCoins: "¡Un cofre del tesoro! Ganaste quince monedas más.",
   examPass: "¡Aprobaste el examen! Muy bien, peregrino.",
   examFail: "Casi. Practica un poco más y vuelve a intentarlo.",
   villageLeave: "Volvemos al camino.",
@@ -29,8 +30,9 @@ export const T = {
 export const npcLine = (name: string, greet: string) => `${name}. ${greet}`;
 export const howLine = (howto: string) => `¿Cómo se juega? ${howto}`;
 export const winLine = (coins: number) => `¡Muy bien! Ganaste ${coins} monedas.`;
-export const wearLine = (worn: boolean, es: string) => (worn ? "Te quitaste " + es : "Te pusiste " + es);
+export const pieceLine = (es: string, mat: string) => `${es}, ${mat}.`;
+export const upgradeLine = (es: string, mat: string) => `¡Mejora! ${es}, ${mat}.`;
+export const chestLine = (es: string, mat: string) => `¡Un cofre del tesoro! ${es}, ${mat}.`;
 export const missionLine = (title: string) => title;
 export const touchLine = (es: string, say: string) => `${es}. ${say}`;
-export const buyLine = (es: string) => "Compraste " + es + ".";
 

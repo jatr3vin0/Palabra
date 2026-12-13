@@ -6,7 +6,7 @@ import type { Word } from "../words";
 import { pick, rand } from "./kit";
 
 const DV: Record<Dir, [number, number]> = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
-const look = () => pilgrimLook(S().gender, S().skin, S().stage, S().worn);
+const look = () => pilgrimLook(S().gender, S().skin, S().stage, (S().gear ?? {}) as Record<string, number>);
 
 /* 6 ─ CESTA: slide the basket under the falling word you heard ──────────── */
 export const cesta: GameDef = {

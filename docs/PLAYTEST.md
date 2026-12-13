@@ -20,6 +20,13 @@ Best on a real phone on the same Wi-Fi (use the computer's LAN address) — port
 - [ ] 🎯 Misiones: try a mission, a Repaso, and the official A0 exam.
 - [ ] 🎓 Mi camino: A0→C2 ladder, "palabras difíciles".
 
+## 3b. Armor (rags → white robe → Armor of God, 8 tiers per piece)
+- [ ] After the Cross scene open 🛡️: six pieces, each with wood → leather → bronze → iron → steel → silver → gold → glorious gold.
+- [ ] Each upgrade needs coins AND a goal (words mastered, village things touched, perfect games, perfect missions, games played, stars). Is the goal bar motivating?
+- [ ] Upgrade a piece: forge screen, new look on the pilgrim, new perk. Is the visual jump exciting at every tier?
+- [ ] Get a ⭐⭐⭐ game for the first time → 🎁 treasure chest (coins or a free upgrade).
+- [ ] Gold pulsing ⬆ on the 🛡️ button when something can be upgraded. Perks never touch the exams.
+
 ## 4. Learning loop
 - [ ] Deliberately miss the same word in one game; do you see it again in other games?
 - [ ] After the Cross scene: buy armor, check the perks (extra hint/life…) — they must never change the exam.

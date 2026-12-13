@@ -25,3 +25,9 @@ Edit the draft text file (or add packs in the same shape (`words[]` with `id/es/
 ## Exams
 - **Official exams (A0: 41 items, A1: 50 items):** the team-authored `exam-a0.json` / `exam-a1.json`, copied into `src/quest/data/exams.json` by the build script and played by `src/quest/games/exam.ts` under their rules: listening items have no printed caption, verses are heard and read before the blank, pass = total (33/41, 40/50) AND each per-type floor. No hints, no armor effect, a miss never costs a life. Only an official pass earns the 🎓 badge (+50 coins the first time).
 - **Repasos (A0–C2):** a quiz race over every word of a band — practice only, no badge.
+
+## Armor tiers (play help only)
+`src/quest/armor.ts`: six pieces × 8 tiers (madera, cuero, bronce, hierro, acero, plata, oro, oro glorioso). Perks scale per tier (belt: hints, breastplate: lives,
+shoes: slower games, shield: forgiven mistakes, helmet: second chances, sword: coin multiplier + hints). An upgrade needs coins AND a goal that fits the piece
+(words mastered, village things touched, perfect games, perfect missions, games played, stars). Perfect games drop treasure chests (coins or a free upgrade).
+Armor never changes mastery and is switched off in exams.

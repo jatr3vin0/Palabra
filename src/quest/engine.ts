@@ -10,7 +10,8 @@
  */
 import { FX, shuffle, type Look } from "./draw";
 import { drawItem } from "./draw";
-import { perks, pickWords, pool, record, S, weakWords } from "./store";
+import { perks } from "./armor";
+import { pickWords, pool, record, S, weakWords } from "./store";
 import type { Word } from "./words";
 import { notifyUserGesture, speakSpanish, stopSpeaking } from "~/lib/voice";
 

@@ -1,11 +1,11 @@
-import { GEAR } from "./store";
+import { MATERIALS, PIECES } from "./armor";
 import { NPCS, ZONES } from "./hub";
 import { EXAM_GAMES, GAMES } from "./games";
 import exams from "./data/exams.json";
 import { ALL_WORDS, NUMBERS, PHRASES, UNITS } from "./words";
 import { VILLAGES } from "./villageData";
 import { ALL_MISSIONS } from "./missions";
-import { T, buyLine, touchLine, howLine, npcLine, wearLine, winLine } from "./spoken";
+import { T, chestLine, howLine, npcLine, pieceLine, touchLine, upgradeLine, winLine } from "./spoken";
 
 /** Every distinct line the quest can speak (coins 0–60 covers any win). */
 export function questLines(): string[] {
@@ -26,11 +26,7 @@ export function questLines(): string[] {
   }
   for (const z of ZONES) out.add(z.say);
   for (let c = 0; c <= 60; c++) out.add(winLine(c));
-  for (const g of GEAR) {
-    out.add(wearLine(true, g.es));
-    out.add(wearLine(false, g.es));
-    out.add(buyLine(g.es));
-  }
+  for (const p of PIECES) for (const m of MATERIALS) { out.add(pieceLine(p.es, m.es)); out.add(upgradeLine(p.es, m.es)); out.add(chestLine(p.es, m.es)); }
   for (const v of VILLAGES) {
     out.add(v.title.es);
     out.add(v.intro.es);

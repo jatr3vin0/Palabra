@@ -187,7 +187,7 @@ export class HubScene implements Scene {
   constructor(public hooks: HubHooks, startY?: number, atVillage?: string) {
     this.vnear = atVillage ?? null;
     if (startY != null) { this.py = this.ty = startY; this.px = this.tx = pathX(startY); }
-    this.look = () => pilgrimLook(S().gender, S().skin, S().stage, S().worn);
+    this.look = () => pilgrimLook(S().gender, S().skin, S().stage, (S().gear ?? {}) as Record<string, number>);
     this.cam = clamp(this.py - 640, 0, WH - DH);
     this.zone = zoneAt(this.py);
     this.crossFired = S().stage >= 1;
@@ -366,6 +366,6 @@ export class TitleScene implements Scene {
     // a little road
     g.fillStyle = "rgba(255,240,190,.9)";
     g.beginPath(); g.moveTo(300, DH); g.quadraticCurveTo(350, 800, 330, 620); g.lineTo(390, 620); g.quadraticCurveTo(400, 800, 500, DH); g.fill();
-    person(g, DW / 2, 760, 2.7, pilgrimLook(s.gender ?? "boy", s.skin, 0, []), this.t, { glow: false });
+    person(g, DW / 2, 760, 2.7, pilgrimLook(s.gender ?? "boy", s.skin, 0, {}), this.t, { glow: false });
   }
 }

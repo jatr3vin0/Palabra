@@ -4,7 +4,7 @@ import { S } from "../store";
 import type { Word } from "../words";
 import { dist, rand } from "./kit";
 
-const look = () => pilgrimLook(S().gender, S().skin, S().stage, S().worn);
+const look = () => pilgrimLook(S().gender, S().skin, S().stage, (S().gear ?? {}) as Record<string, number>);
 
 /* 19 ─ ESCALADA: bounce up the hill — land on the platform with your word ── */
 export const escalada: GameDef = {

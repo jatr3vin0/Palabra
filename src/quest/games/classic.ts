@@ -9,7 +9,7 @@ import { S } from "../store";
 import type { Word } from "../words";
 import { dist } from "./kit";
 
-const look = () => pilgrimLook(S().gender, S().skin, S().stage, S().worn);
+const look = () => pilgrimLook(S().gender, S().skin, S().stage, (S().gear ?? {}) as Record<string, number>);
 
 /* 24 ─ AVENTURA: run, jump and bump the “?” block that holds your word ─────── */
 const WORLDS = ["meadow", "desert", "water", "sunset", "castle", "night", "snow", "cave"] as const;

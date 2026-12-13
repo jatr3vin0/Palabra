@@ -14,8 +14,10 @@ export type Save = {
   skin: number;
   coins: number;
   stage: 0 | 1 | 2; // 0 rags (burden) · 1 white robe (after the Cross) · 2 armor started
-  owned: Gear[];
+  owned: Gear[]; // legacy (v1 saves): migrated into `gear`
   worn: Gear[];
+  gear?: Partial<Record<Gear, number>>; // armor tier per piece: 0/absent = none, 1 wood … 8 glorious gold
+  chests?: number; // treasure chests opened
   stars: Record<string, number>; // best stars per game id (0-3)
   plays: Record<string, number>;
   last: Record<string, number>;
@@ -154,7 +156,13 @@ const freshSave = (): Save => ({
 });
 let save: Save | null = null;
 export function S(): Save {
-  return (save ??= { ...freshSave(), ...read<Partial<Save>>(SK, freshSave) });
+  if (!save) {
+    save = { ...freshSave(), ...read<Partial<Save>>(SK, freshSave) };
+    // migrate v1 saves (owned pieces) into tiers: everything owned starts at tier 1 (wood)
+    const gear = (save.gear ??= {});
+    for (const g of save.owned ?? []) gear[g] ??= 1;
+  }
+  return save;
 }
 export function commit(): void {
   write(SK, S());
@@ -164,56 +172,4 @@ export function resetAll(): void {
   mastery = {};
   write(SK, save);
   write(MK, mastery);
-}
-
-// ---------------- gear ----------------
-export type GearDef = {
-  id: Gear; es: string; en: string; verse: string; price: number; emoji: string;
-  perk: { es: string; en: string };
-};
-/** Armor of God, Ephesians 6:14–17. Perks help PLAY only — never the learning score. */
-export const GEAR: GearDef[] = [
-  { id: "belt", es: "Cinturón de la Verdad", en: "Belt of Truth", verse: "Efesios 6:14", price: 20, emoji: "🎗️",
-    perk: { es: "Una pista extra en cada juego", en: "One extra hint in every game" } },
-  { id: "shoes", es: "Calzado de la Paz", en: "Shoes of Peace", verse: "Efesios 6:15", price: 25, emoji: "👟",
-    perk: { es: "El juego va un poco más lento", en: "Games run a little slower" } },
-  { id: "breastplate", es: "Coraza de Justicia", en: "Breastplate of Righteousness", verse: "Efesios 6:14", price: 35, emoji: "🛡️",
-    perk: { es: "Una vida extra", en: "One extra life" } },
-  { id: "shield", es: "Escudo de la Fe", en: "Shield of Faith", verse: "Efesios 6:16", price: 40, emoji: "🔰",
-    perk: { es: "Perdona el primer error", en: "Forgives your first mistake" } },
-  { id: "helmet", es: "Yelmo de la Salvación", en: "Helmet of Salvation", verse: "Efesios 6:17", price: 45, emoji: "⛑️",
-    perk: { es: "Una segunda oportunidad al caer", en: "A second chance when you fall" } },
-  { id: "sword", es: "Espada del Espíritu", en: "Sword of the Spirit", verse: "Efesios 6:17", price: 60, emoji: "⚔️",
-    perk: { es: "Una pista más y más monedas", en: "One more hint and extra coins" } },
-];
-export const GEAR_BY_ID = Object.fromEntries(GEAR.map((g) => [g.id, g])) as Record<Gear, GearDef>;
-
-export type Perks = { lives: number; hints: number; slow: number; shield: number; revive: number; coinBonus: number };
-export function perks(): Perks {
-  const w = new Set(S().worn);
-  return {
-    lives: 3 + (w.has("breastplate") ? 1 : 0),
-    hints: 1 + (w.has("belt") ? 1 : 0) + (w.has("sword") ? 1 : 0),
-    slow: w.has("shoes") ? 0.85 : 1,
-    shield: w.has("shield") ? 1 : 0,
-    revive: w.has("helmet") ? 1 : 0,
-    coinBonus: w.has("sword") ? 1.25 : 1,
-  };
-}
-export function buy(g: Gear): boolean {
-  const s = S();
-  const d = GEAR_BY_ID[g];
-  if (s.owned.includes(g) || s.coins < d.price || s.stage < 1) return false;
-  s.coins -= d.price;
-  s.owned.push(g);
-  s.worn.push(g);
-  s.stage = 2;
-  commit();
-  return true;
-}
-export function toggleWear(g: Gear): void {
-  const s = S();
-  if (!s.owned.includes(g)) return;
-  s.worn = s.worn.includes(g) ? s.worn.filter((x) => x !== g) : [...s.worn, g];
-  commit();
 }

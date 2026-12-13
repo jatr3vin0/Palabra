@@ -256,9 +256,9 @@ export function backdrop(g: CanvasRenderingContext2D, W: number, H: number, kind
 export const SKINS = ["#ffe2c6", "#f1c08f", "#cf9266", "#9a6440", "#6b4128"];
 export type Look = {
   skin: string; hair: string; style: "short" | "long" | "bun" | "hood" | "bald";
-  robe: string; rags?: boolean; burden?: number; worn?: string[]; hat?: string; faith?: boolean;
+  robe: string; rags?: boolean; burden?: number; worn?: string[]; tiers?: Record<string, number>; hat?: string; faith?: boolean;
 };
-export function pilgrimLook(gender: "boy" | "girl" | null, skin: number, stage: number, worn: string[]): Look {
+export function pilgrimLook(gender: "boy" | "girl" | null, skin: number, stage: number, tiers: Record<string, number>): Look {
   const girl = gender === "girl";
   return {
     skin: SKINS[skin] ?? SKINS[1],
@@ -267,7 +267,8 @@ export function pilgrimLook(gender: "boy" | "girl" | null, skin: number, stage: 
     robe: stage >= 1 ? "#ffffff" : "#8a6a4a",
     rags: stage < 1,
     burden: stage < 1 ? 1 : 0,
-    worn,
+    worn: Object.keys(tiers).filter((k) => tiers[k] > 0),
+    tiers,
   };
 }
 function head(g: CanvasRenderingContext2D, L: Look, t: number): void {
@@ -326,11 +327,29 @@ export function shade(hex: string, k: number): string {
   const f = (v: number) => clamp(Math.round(k < 0 ? v * (1 + k) : v + (255 - v) * k), 0, 255);
   return `rgb(${f((n >> 16) & 255)},${f((n >> 8) & 255)},${f(n & 255)})`;
 }
+/** Armor materials, tier 1 (wood) … 8 (glorious gold): base, shadow, highlight, trim. */
+const MAT: Array<{ b: string; d: string; l: string; t: string }> = [
+  { b: "#a8733f", d: "#6e4a26", l: "#c99a62", t: "#6e4a26" },
+  { b: "#8a5a3a", d: "#5a3a22", l: "#b07a52", t: "#e3cc96" },
+  { b: "#c98a3b", d: "#8a5a1e", l: "#f0b765", t: "#f6d28a" },
+  { b: "#8f98a6", d: "#566070", l: "#c0c8d4", t: "#3f4652" },
+  { b: "#c4cedd", d: "#7d8aa0", l: "#f4f7fb", t: "#5b6b86" },
+  { b: "#e8edf5", d: "#98a5ba", l: "#ffffff", t: "#4f8cf0" },
+  { b: "#ffcf3f", d: "#b8860b", l: "#fff1a8", t: "#ff9d00" },
+  { b: "#ffe680", d: "#e0a000", l: "#ffffff", t: "#fff3b0" },
+];
+const metal = (g: CanvasRenderingContext2D, x0: number, y0: number, x1: number, y1: number, m: { b: string; d: string; l: string }) => lin(g, x0, y0, x1, y1, [[0, m.l], [0.45, m.b], [1, m.d]]);
+const gem = (g: CanvasRenderingContext2D, x: number, y: number, r: number, c: string) => {
+  g.fillStyle = c; g.beginPath(); g.moveTo(x, y - r); g.lineTo(x + r, y); g.lineTo(x, y + r); g.lineTo(x - r, y); g.closePath(); g.fill();
+  g.fillStyle = "rgba(255,255,255,.7)"; g.beginPath(); g.moveTo(x - r * 0.1, y - r * 0.8); g.lineTo(x + r * 0.5, y - r * 0.1); g.lineTo(x - r * 0.1, y - r * 0.2); g.closePath(); g.fill();
+};
 /** Feet at (x,y). height ≈ 135·s. `walk` 0..1 animates; `face` ±1; `fall` 0..1 drops the burden. */
 export function person(g: CanvasRenderingContext2D, x: number, y: number, s: number, L: Look, t: number, o: { walk?: number; face?: number; fall?: number; glow?: boolean } = {}): void {
   const walk = o.walk ?? 0;
   const w = new Set(L.worn ?? []);
+  const T = (k: string): number => L.tiers?.[k] ?? (w.has(k) ? 1 : 0);
   const sw = Math.sin(t * 11) * walk;
+  const setMin = ["belt", "shoes", "breastplate", "shield", "helmet", "sword"].every((k) => T(k) > 0) ? Math.min(...["belt", "shoes", "breastplate", "shield", "helmet", "sword"].map(T)) : 0;
   const bob = -Math.abs(Math.sin(t * 11)) * 3.2 * walk + Math.sin(t * 2) * 1.2 * (1 - walk);
   g.save();
   g.translate(x, y);
@@ -346,6 +365,13 @@ export function person(g: CanvasRenderingContext2D, x: number, y: number, s: num
     gr.addColorStop(1, "rgba(255,244,170,0)");
     g.fillStyle = gr;
     g.fillRect(-100, -170, 200, 200);
+  }
+  if (setMin >= 3) { // a full set: the better the set, the brighter the pilgrim
+    const k = setMin / 8, gr = g.createRadialGradient(0, -70, 8, 0, -70, 80 + k * 70);
+    gr.addColorStop(0, `rgba(255,${230 - k * 40 | 0},${150 - k * 90 | 0},${0.25 + k * 0.45})`);
+    gr.addColorStop(1, "rgba(255,230,150,0)");
+    g.fillStyle = gr; g.fillRect(-160, -240, 320, 300);
+    if (setMin >= 8) for (let i = 0; i < 7; i++) { const a = t * 1.6 + i * 0.9, r = 38 + (i % 3) * 12; g.fillStyle = `rgba(255,248,190,${0.5 + 0.4 * Math.sin(t * 5 + i)})`; g.beginPath(); g.arc(Math.cos(a) * r, -70 + Math.sin(a * 1.3) * 62, 2.4 + (i % 2), 0, 6.283); g.fill(); }
   }
   g.translate(0, bob);
   // burden (behind)
@@ -366,20 +392,26 @@ export function person(g: CanvasRenderingContext2D, x: number, y: number, s: num
     g.stroke();
     g.restore();
   }
-  // legs + shoes
-  const boot = w.has("shoes");
+  // legs + shoes (sandals → winged golden boots)
+  const ts = T("shoes"), ms = MAT[Math.max(0, ts - 1)];
   for (const sgn of [-1, 1]) {
     const ox = sgn * 8, sv = sgn * sw * 7;
     g.fillStyle = L.rags ? "#7b5a3b" : shade(L.skin, -0.05);
     rr(g, ox - 4.5, -30, 9, 28 + Math.max(0, -sv) * 0.4, 4);
     g.fill();
-    g.fillStyle = boot ? "#d9b648" : L.rags ? "#4a3322" : "#6b4a2b";
+    g.fillStyle = ts ? ms.b : L.rags ? "#4a3322" : "#6b4a2b";
     g.beginPath();
-    g.ellipse(ox + 2, -1 + sv * 0.3, 10, boot ? 6.5 : 5.2, 0, 0, 6.283);
+    g.ellipse(ox + 2, -1 + sv * 0.3, 10 + ts * 0.25, ts ? 5.8 + ts * 0.15 : 5.2, 0, 0, 6.283);
     g.fill();
-    if (boot) {
-      g.fillStyle = "#fff6c4";
-      g.fillRect(ox - 3, -8 + sv * 0.3, 10, 2.5);
+    if (ts) {
+      g.fillStyle = ms.l; g.fillRect(ox - 3, -8 + sv * 0.3, 10, 2.5); // strap
+      if (ts >= 3) { g.fillStyle = ms.t; g.fillRect(ox - 4, -14 + sv * 0.2, 12, 2.2); }
+      if (ts >= 5) { g.fillStyle = ms.d; g.fillRect(ox - 5, -20 + sv * 0.1, 14, 3); }
+      if (ts >= 7) { // little wings at the ankle
+        g.fillStyle = ts >= 8 ? "#ffffff" : ms.l;
+        for (let k = 0; k < 3; k++) { g.beginPath(); g.ellipse(ox - sgn * (6 + k * 2.5), -14 - k * 3.2 + sv * 0.2, 7 - k, 2.4, sgn * -0.5, 0, 6.283); g.fill(); }
+      }
+      if (ts >= 8) { g.fillStyle = "rgba(255,240,170,.35)"; g.beginPath(); g.ellipse(ox + 2, 0, 16, 5, 0, 0, 6.283); g.fill(); }
     }
   }
   // robe / rags
@@ -425,30 +457,35 @@ export function person(g: CanvasRenderingContext2D, x: number, y: number, s: num
     g.closePath();
     g.fill();
   }
-  // breastplate
-  if (w.has("breastplate")) {
-    g.fillStyle = lin(g, -16, -80, 16, -50, [[0, "#f4f7fb"], [0.5, "#aab6c9"], [1, "#e1e8f2"]]);
+  // breastplate: wooden boards → leather → bronze → iron → steel → silver → gold → glorious
+  const tb = T("breastplate"), mb = MAT[Math.max(0, tb - 1)];
+  if (tb) {
+    if (tb >= 8) { g.save(); g.shadowColor = "#fff3a0"; g.shadowBlur = 16; }
+    g.fillStyle = tb <= 2 ? mb.b : metal(g, -16, -80, 16, -48, mb);
     g.beginPath();
-    g.moveTo(-17, -80);
-    g.lineTo(17, -80);
-    g.quadraticCurveTo(19, -62, 12, -48);
-    g.lineTo(-12, -48);
-    g.quadraticCurveTo(-19, -62, -17, -80);
+    g.moveTo(-17, -80); g.lineTo(17, -80); g.quadraticCurveTo(19, -62, 12, -48); g.lineTo(-12, -48); g.quadraticCurveTo(-19, -62, -17, -80);
     g.fill();
-    g.strokeStyle = "#7a879c";
-    g.lineWidth = 1.5;
-    g.stroke();
-    g.fillStyle = "#e0b23a";
-    g.fillRect(-2, -74, 4, 18);
-    g.fillRect(-7, -69, 14, 4);
+    g.strokeStyle = tb >= 5 ? mb.t : mb.d; g.lineWidth = tb >= 5 ? 2.4 : 1.5; g.stroke();
+    if (tb >= 8) g.restore();
+    if (tb === 1) { g.strokeStyle = mb.d; g.lineWidth = 1.2; for (const px of [-8, 0, 8]) { g.beginPath(); g.moveTo(px, -79); g.lineTo(px, -50); g.stroke(); } }
+    if (tb === 2) { g.strokeStyle = mb.t; g.lineWidth = 1; g.setLineDash([2.5, 2.5]); g.beginPath(); g.moveTo(-14, -77); g.lineTo(14, -77); g.moveTo(-11, -52); g.lineTo(11, -52); g.stroke(); g.setLineDash([]); }
+    if (tb >= 3) { g.fillStyle = mb.l; for (const [rx, ry] of [[-12, -75], [12, -75], [-10, -55], [10, -55]]) { g.beginPath(); g.arc(rx, ry, 1.5, 0, 6.283); g.fill(); } }
+    if (tb >= 4) { g.strokeStyle = mb.d; g.lineWidth = 1; g.beginPath(); g.moveTo(-13, -66); g.lineTo(13, -66); g.stroke(); }
+    if (tb >= 6) { g.fillStyle = mb.t; g.fillRect(-2, -76, 4, 20); g.fillRect(-8, -70, 16, 4); } // a cross on the chest
+    if (tb >= 7) gem(g, 0, -63, tb >= 8 ? 5 : 3.5, tb >= 8 ? "#ff4d6d" : "#e0245e");
+    if (tb >= 5) { g.fillStyle = metal(g, 0, -84, 0, -76, mb); g.beginPath(); g.ellipse(-19, -78, 7, 4.5, -0.3, 0, 6.283); g.ellipse(19, -78, 7, 4.5, 0.3, 0, 6.283); g.fill(); } // shoulder plates
   }
   // belt of truth
-  if (w.has("belt")) {
-    g.fillStyle = "#c98f2b";
+  const tl = T("belt"), ml = MAT[Math.max(0, tl - 1)];
+  if (tl) {
+    g.fillStyle = tl <= 2 ? ml.b : metal(g, -20, -52, 20, -45, ml);
     g.fillRect(-20, -52, 40, 7);
-    g.fillStyle = "#ffe27a";
-    rr(g, -5, -54, 10, 11, 2);
-    g.fill();
+    if (tl >= 3) { g.fillStyle = ml.t; g.fillRect(-20, -52, 40, 1.6); g.fillRect(-20, -46.6, 40, 1.4); }
+    g.fillStyle = tl <= 2 ? ml.d : ml.l;
+    rr(g, -5, -54, 10, 11, tl >= 4 ? 5 : 2); g.fill();
+    if (tl >= 6) gem(g, 0, -48.5, tl >= 8 ? 3.6 : 2.6, tl >= 8 ? "#4dd0ff" : "#5fa8ff");
+    if (tl >= 5) { g.fillStyle = ml.b; for (const tx of [-14, 14]) { g.beginPath(); g.moveTo(tx - 2, -45); g.lineTo(tx + 2, -45); g.lineTo(tx, -36); g.closePath(); g.fill(); } }
+    if (tl >= 8) { g.save(); g.shadowColor = "#fff3a0"; g.shadowBlur = 10; g.fillStyle = "#fff6c0"; g.fillRect(-20, -49.5, 40, 1.2); g.restore(); }
   }
   // arms
   const armCol = L.rags ? "#8a6a4a" : base;
@@ -467,65 +504,69 @@ export function person(g: CanvasRenderingContext2D, x: number, y: number, s: num
     g.fill();
   }
   head(g, L, t);
-  // helmet
-  if (w.has("helmet")) {
-    g.fillStyle = lin(g, -20, -122, 20, -94, [[0, "#f4f7fb"], [0.6, "#aab6c9"], [1, "#8896ad"]]);
-    g.beginPath();
-    g.arc(0, -101, 22.5, Math.PI, 0);
-    g.lineTo(22, -97);
-    g.lineTo(-22, -97);
-    g.closePath();
-    g.fill();
-    g.fillStyle = "#d33";
-    g.beginPath();
-    g.moveTo(0, -123);
-    g.quadraticCurveTo(18, -134, 20, -108);
-    g.quadraticCurveTo(8, -118, 0, -118);
-    g.fill();
+  // helmet: wooden bowl → … → winged golden helm with a flaming plume
+  const th = T("helmet"), mh = MAT[Math.max(0, th - 1)];
+  if (th) {
+    if (th >= 8) { g.save(); g.shadowColor = "#fff3a0"; g.shadowBlur = 18; }
+    if (th >= 7) { g.fillStyle = th >= 8 ? "#ffffff" : mh.l; for (const sg of [-1, 1]) for (let k = 0; k < 3; k++) { g.beginPath(); g.ellipse(sg * (24 + k * 4), -103 - k * 5, 10 - k, 3.2, sg * -0.6 - k * 0.12, 0, 6.283); g.fill(); } }
+    g.fillStyle = th <= 2 ? mh.b : metal(g, -20, -124, 20, -94, mh);
+    g.beginPath(); g.arc(0, -101, 22.5, Math.PI, 0); g.lineTo(22, -97); g.lineTo(-22, -97); g.closePath(); g.fill();
+    g.strokeStyle = mh.d; g.lineWidth = 1.4; g.stroke();
+    if (th === 1) { g.lineWidth = 1.1; for (const px of [-12, -4, 4, 12]) { g.beginPath(); g.moveTo(px, -122); g.lineTo(px * 1.05, -98); g.stroke(); } }
+    if (th === 2) { g.strokeStyle = mh.t; g.setLineDash([2.5, 2.5]); g.beginPath(); g.moveTo(0, -123); g.lineTo(0, -98); g.stroke(); g.setLineDash([]); g.fillStyle = mh.d; rr(g, -24, -99, 7, 14, 3); g.fill(); rr(g, 17, -99, 7, 14, 3); g.fill(); }
+    if (th >= 3) { g.fillStyle = mh.d; g.fillRect(-2.2, -100, 4.4, 15); } // nose guard
+    if (th >= 4) { g.fillStyle = mh.b; rr(g, -24, -99, 7, 15, 3); g.fill(); rr(g, 17, -99, 7, 15, 3); g.fill(); g.fillStyle = mh.d; g.fillRect(-22, -101, 44, 3); } // cheek plates and brim
+    if (th >= 5) { g.fillStyle = mh.l; g.beginPath(); g.moveTo(-3, -123); g.quadraticCurveTo(0, -131, 3, -123); g.lineTo(3, -100); g.lineTo(-3, -100); g.closePath(); g.fill(); } // crest ridge
+    if (th >= 6) { g.fillStyle = th >= 7 ? "#e8334a" : mh.t; g.beginPath(); g.moveTo(0, -124); g.quadraticCurveTo(20, -140, 26, -112); g.quadraticCurveTo(12, -124, 0, -118); g.fill(); } // plume
+    if (th >= 8) { // a flame plume and a jewel
+      for (const [k, c] of [[0, "#ffb300"], [1, "#fff3a0"]] as const) { g.fillStyle = c; g.beginPath(); g.moveTo(-6 + k * 2, -123); g.quadraticCurveTo(-8, -142 - k * 4, 0, -150 + k * 6 + Math.sin(t * 9) * 3); g.quadraticCurveTo(8, -140, 6 - k * 2, -123); g.fill(); }
+      gem(g, 0, -110, 4, "#ff4d6d");
+    }
+    if (th >= 8) g.restore();
   }
-  // shield (front hand, left)
-  if (w.has("shield")) {
+  // shield (front hand): wooden buckler → … → a golden shield of faith with jewels
+  const tf = T("shield"), mf = MAT[Math.max(0, tf - 1)];
+  if (tf) {
     g.save();
     g.translate(-30, -50);
     g.rotate(-0.12);
-    g.fillStyle = lin(g, -14, -20, 14, 22, [[0, "#6aa6ff"], [1, "#2b5fd0"]]);
+    const k = 0.82 + tf * 0.045;
+    g.scale(k, k);
+    if (tf >= 8) { g.shadowColor = "#fff3a0"; g.shadowBlur = 18; }
+    if (tf >= 7) { g.fillStyle = tf >= 8 ? "#fff" : mf.l; for (const sg of [-1, 1]) { g.beginPath(); g.ellipse(sg * 19, -8, 8, 3, sg * -0.7, 0, 6.283); g.fill(); g.beginPath(); g.ellipse(sg * 21, -2, 7, 2.6, sg * -0.4, 0, 6.283); g.fill(); } }
+    g.fillStyle = tf <= 2 ? mf.b : metal(g, -14, -20, 14, 22, mf);
     g.beginPath();
-    g.moveTo(-15, -20);
-    g.lineTo(15, -20);
-    g.lineTo(15, 4);
-    g.quadraticCurveTo(15, 18, 0, 26);
-    g.quadraticCurveTo(-15, 18, -15, 4);
-    g.closePath();
+    if (tf <= 2) g.arc(0, 2, 17, 0, 6.283);
+    else { g.moveTo(-15, -20); g.lineTo(15, -20); g.lineTo(15, 4); g.quadraticCurveTo(15, 18, 0, 26); g.quadraticCurveTo(-15, 18, -15, 4); g.closePath(); }
     g.fill();
-    g.lineWidth = 3;
-    g.strokeStyle = "#ffe27a";
-    g.stroke();
-    g.fillStyle = "#ffe27a";
-    g.fillRect(-2, -12, 4, 26);
-    g.fillRect(-9, -3, 18, 4);
+    g.lineWidth = tf >= 5 ? 3.4 : 2.4; g.strokeStyle = tf >= 4 ? mf.t : mf.d; g.stroke();
+    if (tf === 1) { g.lineWidth = 1.2; g.strokeStyle = mf.d; for (const px of [-8, 0, 8]) { g.beginPath(); g.moveTo(px, -14); g.lineTo(px, 18); g.stroke(); } }
+    if (tf === 2) { g.strokeStyle = mf.t; g.lineWidth = 1.2; g.setLineDash([3, 3]); g.beginPath(); g.arc(0, 2, 13, 0, 6.283); g.stroke(); g.setLineDash([]); }
+    if (tf >= 4) { g.fillStyle = mf.l; for (const [rx, ry] of [[-11, -15], [11, -15], [-11, 2], [11, 2]]) { g.beginPath(); g.arc(rx, ry, 1.6, 0, 6.283); g.fill(); } }
+    if (tf >= 5) { g.fillStyle = mf.l; g.beginPath(); g.arc(0, 0, 5.5, 0, 6.283); g.fill(); g.strokeStyle = mf.d; g.lineWidth = 1; g.stroke(); }
+    if (tf >= 6) { g.fillStyle = mf.t; g.fillRect(-2, -14, 4, 28); g.fillRect(-9, -4, 18, 4); }
+    if (tf >= 7) { gem(g, 0, -1, tf >= 8 ? 4 : 3, "#e0245e"); gem(g, -11, -15, 2.4, "#5fa8ff"); gem(g, 11, -15, 2.4, "#5fd18a"); }
     g.restore();
   }
-  // sword (right)
-  if (w.has("sword")) {
+  // sword (right): wooden practice sword → … → a blade of light
+  const tw = T("sword"), mw = MAT[Math.max(0, tw - 1)];
+  if (tw) {
     g.save();
     g.translate(30, -52);
     g.rotate(0.35 + Math.sin(t * 2) * 0.04);
-    g.shadowColor = "#fff6a8";
-    g.shadowBlur = 14;
-    g.fillStyle = lin(g, -3, -60, 3, 0, [[0, "#ffffff"], [1, "#b9c6dc"]]);
+    const len = 40 + tw * 3.5;
+    if (tw >= 6) { g.shadowColor = tw >= 8 ? "#fff6a8" : "#cfe3ff"; g.shadowBlur = tw >= 8 ? 22 : 10; }
+    g.fillStyle = tw <= 2 ? mw.b : tw >= 8 ? lin(g, -3, -len, 3, 0, [[0, "#ffffff"], [1, "#ffe680"]]) : metal(g, -3, -len, 3, 0, mw);
     g.beginPath();
-    g.moveTo(-4, 0);
-    g.lineTo(-3, -56);
-    g.lineTo(0, -64);
-    g.lineTo(3, -56);
-    g.lineTo(4, 0);
-    g.closePath();
-    g.fill();
+    g.moveTo(-4, 0); g.lineTo(-3, -len + 6); g.lineTo(0, -len); g.lineTo(3, -len + 6); g.lineTo(4, 0);
+    g.closePath(); g.fill();
     g.shadowBlur = 0;
-    g.fillStyle = "#e0b23a";
-    g.fillRect(-10, -2, 20, 5);
-    g.fillStyle = "#7a4a22";
-    g.fillRect(-2.5, 3, 5, 13);
+    g.strokeStyle = mw.d; g.lineWidth = 0.8; g.stroke();
+    g.fillStyle = tw <= 2 ? mw.d : mw.t; g.fillRect(-10 - (tw >= 5 ? 3 : 0), -2, 20 + (tw >= 5 ? 6 : 0), 5); // crossguard
+    g.fillStyle = tw <= 2 ? "#7a4a22" : mw.d; g.fillRect(-2.5, 3, 5, 13);
+    if (tw === 2) { g.strokeStyle = "#e3cc96"; g.lineWidth = 1.2; for (let y = 5; y < 15; y += 3) { g.beginPath(); g.moveTo(-2.5, y); g.lineTo(2.5, y + 1.5); g.stroke(); } }
+    if (tw >= 7) gem(g, 0, 18, 3, tw >= 8 ? "#4dd0ff" : "#e0245e");
+    if (tw >= 8) for (let k = 0; k < 4; k++) { g.fillStyle = `rgba(255,248,190,${0.4 + 0.5 * Math.sin(t * 6 + k)})`; g.beginPath(); g.arc(Math.sin(t * 3 + k * 1.7) * 9, -((t * 30 + k * 18) % len), 2, 0, 6.283); g.fill(); }
     g.restore();
   }
   g.restore();
