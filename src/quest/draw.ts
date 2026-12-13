@@ -406,7 +406,9 @@ export function person(g: CanvasRenderingContext2D, x: number, y: number, s: num
   const fall = o.fall ?? 0;
   if ((L.burden ?? 0) > 0 || fall > 0) {
     g.save();
-    g.translate(-25 - fall * 60, -88 + fall * fall * 70); g.rotate(-fall * 1.6); g.globalAlpha = 1 - fall * 0.9;
+    if (art) { g.translate(16 + fall * 60, -92 + fall * fall * 70); g.scale(0.8, 0.8); g.rotate(fall * 1.6); } // painted boy: a bundle peeking over the far shoulder
+    else { g.translate(-25 - fall * 60, -88 + fall * fall * 70); g.rotate(-fall * 1.6); }
+    g.globalAlpha = 1 - fall * 0.9;
     g.fillStyle = lin(g, -20, -30, 20, 30, [[0, "#a67c4e"], [1, "#6a4a2a"]]); rr(g, -21, -32, 42, 60, 18); g.fill();
     g.strokeStyle = "#e9d6a6"; g.lineWidth = 3; g.beginPath(); g.moveTo(-21, -12); g.quadraticCurveTo(0, -4, 21, -12); g.stroke();
     g.strokeStyle = "#5a3a1a"; g.lineWidth = 2.4; g.beginPath(); g.moveTo(-8, -32); g.lineTo(-14, -48); g.moveTo(8, -32); g.lineTo(14, -48); g.stroke();
