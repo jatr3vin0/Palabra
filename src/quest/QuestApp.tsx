@@ -2,7 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNo
 import { DH, DW, Engine, Session, type Dir, type Hud, type Prompt, type Result } from "./engine";
 import { HubScene, TitleScene, START_Y, NPCS, CROSS_Y, type Npc, type Zone } from "./hub";
 import { VillageScene } from "./village";
-import { EXAMS, MISSIONS, type Mission } from "./missions";
+import { EXAMS, MISSIONS, OFFICIAL, type Mission } from "./missions";
 import { VILLAGES, VILLAGE_BY_ID, type VObj, type Village } from "./villageData";
 import { GAMES, GAME_BY_ID } from "./games";
 import { ALL_WORDS, BANDS, wordsForVillage, type Word } from "./words";
@@ -128,8 +128,10 @@ export function QuestApp(): ReactNode {
         if (m) {
           const ms = (s.mstars ??= {});
           ms[m.id] = Math.max(ms[m.id] ?? 0, r.stars);
-          if (m.exam && r.win && r.stars >= 2) { const ex = (s.exams ??= []); if (!ex.includes(m.exam)) ex.push(m.exam); commit(); say(T.examPass); return; }
-          if (m.exam) { commit(); say(T.examFail); return; }
+          if (m.official) {
+            if (r.win) { const ex = (s.exams ??= []); if (!ex.includes(m.exam!)) { ex.push(m.exam!); s.coins += 50; } commit(); say(T.examPass); } else { commit(); say(T.examFail); }
+            return;
+          }
           commit();
         }
         say(r.win ? winLine(r.coins) : T.lose);
@@ -270,7 +272,7 @@ export function QuestApp(): ReactNode {
                 <div className="absolute left-3 right-3 top-3 flex items-center gap-3">
                   <button aria-label="Salir" className={`${BTN2} !px-4 !py-1 !text-[28px]`} onClick={exitGame}>✕</button>
                   <div className="flex gap-1 text-[30px]">
-                    {hud && Array.from({ length: hud.maxLives }).map((_, i) => <span key={i} className={i < hud.lives ? "" : "opacity-25 grayscale"}>❤️</span>)}
+                    {hud && !curGame.startsWith("examen") && Array.from({ length: hud.maxLives }).map((_, i) => <span key={i} className={i < hud.lives ? "" : "opacity-25 grayscale"}>❤️</span>)}
                   </div>
                   <div className="relative h-5 flex-1 overflow-hidden rounded-full bg-white/60 shadow-inner">
                     <div className="h-full rounded-full bg-gradient-to-r from-amber-300 to-emerald-400 transition-all duration-300" style={{ width: `${hud ? (hud.progress / hud.goal) * 100 : 0}%` }} />
@@ -412,12 +414,21 @@ export function QuestApp(): ReactNode {
                 <div className="mx-auto rounded-[32px] bg-white/97 p-5 shadow-2xl">
                   <div className="text-[36px] font-extrabold text-slate-800">🎯 Misiones</div>
                   <Gloss en="Missions — the same games, different words" />
-                  <div className="mt-3 text-[24px] font-extrabold text-slate-700">🎓 Exámenes</div>
+                  <div className="mt-3 text-[24px] font-extrabold text-slate-700">🎓 Exámenes oficiales</div>
+                  <div className="mt-1 grid grid-cols-1 gap-2">
+                    {OFFICIAL.map((m) => (
+                      <button key={m.id} className={`rounded-2xl p-3 text-left shadow ${(S().exams ?? []).includes(m.exam!) ? "bg-emerald-100" : "bg-amber-100"}`} onClick={() => { setMissionsOpen(false); say(m.es); startGame(m.game, [], m); focusRef.current = null; missionRef.current = m; }}>
+                        <div className="text-[28px] font-extrabold text-slate-800">{(S().exams ?? []).includes(m.exam!) ? "✅" : "🎓"} {m.es}</div>
+                        <div className="text-[16px] font-semibold text-slate-600">{m.exam === "A0" ? "41 preguntas · 33 para aprobar" : "50 preguntas · 40 para aprobar"} · sin ayudas ni armadura</div>
+                      </button>
+                    ))}
+                  </div>
+                  <div className="mt-4 text-[22px] font-extrabold text-slate-700">📝 Repasos <span className="text-[15px] font-bold text-slate-500">(práctica, no dan insignia)</span></div>
                   <div className="mt-1 grid grid-cols-2 gap-2">
                     {EXAMS.map((m) => (
-                      <button key={m.id} className={`rounded-2xl p-3 text-left shadow ${(S().exams ?? []).includes(m.exam!) ? "bg-emerald-100" : "bg-amber-50"}`} onClick={() => { setMissionsOpen(false); say(m.es); startGame(m.game, m.pack!.words, m); }}>
-                        <div className="text-[26px] font-extrabold text-slate-800">{(S().exams ?? []).includes(m.exam!) ? "✅" : "🎓"} {m.es}</div>
-                        <div className="text-[16px] font-semibold text-slate-500">{m.pack!.words.length} palabras · 70% aprueba</div>
+                      <button key={m.id} className="rounded-2xl bg-amber-50 p-3 text-left shadow" onClick={() => { setMissionsOpen(false); say(m.es); startGame(m.game, m.pack!.words, m); }}>
+                        <div className="text-[26px] font-extrabold text-slate-800">📝 {m.es}</div>
+                        <div className="text-[16px] font-semibold text-slate-500">{m.pack!.words.length} palabras · {S().mstars?.[m.id] ? "★".repeat(S().mstars![m.id]) : "sin jugar"}</div>
                       </button>
                     ))}
                   </div>

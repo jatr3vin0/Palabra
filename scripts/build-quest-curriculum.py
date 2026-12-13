@@ -54,3 +54,18 @@ if os.path.exists(draft):
 json.dump({"units": units, "words": words}, open("src/quest/data/curriculum.json", "w"), ensure_ascii=False, separators=(",", ":"))
 print(len(units), "units", len(words), "words")
 for u in units: print(u["id"], u["n"], u["title"][:50], "verse" if u["verse"] else "-")
+
+# ---- CTO's authored level exams (A0, A1): copied verbatim into a compact file the exam game reads ----
+exams = {}
+for eid in ("exam-a0", "exam-a1"):
+    path = os.path.join(packs, eid + ".json")
+    if not os.path.exists(path): continue
+    d = json.load(open(path, encoding="utf-8"))
+    keep = ("type", "es", "en", "say", "options", "choices", "sentence", "passage", "question", "answer", "missing", "captionSplit", "verse", "reference", "gapCount", "unit")
+    exams[d["cefr"]] = {
+        "title": d["title"], "pass": d["scoring"]["pass"]["total"], "of": d["scoring"]["pass"]["of"], "floors": d["scoring"]["floors"],
+        "xp": d["onPass"].get("xp", 0),
+        "items": [{k: it[k] for k in keep if k in it} for it in d["items"]],
+    }
+json.dump(exams, open("src/quest/data/exams.json", "w"), ensure_ascii=False, separators=(",", ":"))
+print("exams:", {k: len(v["items"]) for k, v in exams.items()})

@@ -69,6 +69,8 @@ export interface GameCtx {
   answer(correct: boolean, x: number, y: number, word?: { id: string; es: string; en: string; emoji: string }, soft?: boolean): void;
   /** Lose a life to a hazard (car, collision) — never marks a word wrong. */
   hurt(x: number, y: number): void;
+  /** End the game now (used by exams, which decide pass/fail themselves). */
+  finish(win: boolean): void;
   item(g: CanvasRenderingContext2D, w: Word, mode: Mode, x: number, y: number, size: number, o?: { hl?: number; alpha?: number; tint?: string }): void;
   held(d: Dir): boolean;
   sfx(k: "good" | "bad" | "pop" | "flip" | "tick" | "win" | "jump"): void;
@@ -83,6 +85,8 @@ export interface GameDef {
   goal: number;
   theme?: string;
   dpad?: boolean;
+  /** Exams: no hints, no armor effects, never loses lives. */
+  exam?: boolean;
   swipe?: boolean;
   /** Holding a direction repeats it (grid movers). */
   repeat?: boolean;
@@ -274,12 +278,12 @@ export class Session implements GameCtx {
 
   constructor(public engine: Engine, public def: GameDef, private hooks: Hooks, private focus: Word[] | null = null) {
     const p = perks();
-    this.speed = p.slow;
-    this.lives = this.maxLives = p.lives;
-    this.hintsLeft = p.hints;
-    this.shield = p.shield;
-    this.revive = p.revive;
-    this.coinBonus = p.coinBonus;
+    this.speed = def.exam ? 1 : p.slow;
+    this.lives = this.maxLives = def.exam ? 3 : p.lives;
+    this.hintsLeft = def.exam ? 0 : p.hints;
+    this.shield = def.exam ? 0 : p.shield;
+    this.revive = def.exam ? 0 : p.revive;
+    this.coinBonus = def.exam ? 1 : p.coinBonus;
     this.goal = def.goal;
     engine.session = this;
     engine.swipe = !!def.swipe;
@@ -371,7 +375,7 @@ export class Session implements GameCtx {
       this.combo++;
       this.score += 10 + Math.min(this.combo, 10) * 2;
       this.fx.burst(x, y, "#ffd93d", 18);
-      this.fx.popup(x, y - 20, this.combo >= 3 ? `¡x${this.combo}!` : "¡Bien!", "#ffffff");
+      if (!this.def.exam) this.fx.popup(x, y - 20, this.combo >= 3 ? `¡x${this.combo}!` : "¡Bien!", "#ffffff");
       sfx("good");
       if (this.curMode === "e2w" && w) this.say(w.es);
       this.assisted = false;
@@ -423,6 +427,9 @@ export class Session implements GameCtx {
   }
   pushHud(): void {
     this.hooks.hud(this.hud());
+  }
+  finish(win: boolean): void {
+    this.finishIn(0.5, win);
   }
   private finishIn(sec: number, win: boolean): void {
     this.over = true;

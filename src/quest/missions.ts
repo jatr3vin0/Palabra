@@ -10,7 +10,7 @@ import { VILLAGES } from "./villageData";
 import { ALL_WORDS, BANDS, CATS, UNITS, UNIT_BY_ID, wordsForVillage, type Word } from "./words";
 
 export type Pack = { id: string; es: string; en: string; icon: string; words: Word[]; pics: number };
-export type Mission = { id: string; game: string; pack: Pack | null; exam?: string; es: string; en: string };
+export type Mission = { id: string; game: string; pack: Pack | null; exam?: string; official?: boolean; es: string; en: string };
 
 const mk = (id: string, es: string, en: string, icon: string, words: Word[]): Pack => ({ id, es, en, icon, words, pics: words.filter((w) => w.emoji).length });
 
@@ -40,8 +40,10 @@ export const EXAMS: Mission[] = BANDS.map((b) => {
   const words = ALL_WORDS.filter((w) => UNIT_BY_ID[w.u ?? ""]?.cefr === b);
   return { b, words };
 }).filter((x) => x.words.length >= 20).map(({ b, words }) => ({
-  id: `examen:${b}`, game: "carrera", exam: b, es: `Examen ${b}`, en: `${b} exam`,
-  pack: mk(`exam-${b}`, `Examen ${b}`, `${b} exam`, "🎓", words),
+  id: `repaso:${b}`, game: "carrera", exam: b, es: `Repaso ${b}`, en: `${b} review`,
+  pack: mk(`repaso-${b}`, `Repaso ${b}`, `${b} review`, "📝", words),
 }));
-export const ALL_MISSIONS: Mission[] = [...EXAMS, ...MISSIONS];
+/** The team-authored official exams (A0, A1). Pass = their total AND per-type floors; the badge is only ever earned here. */
+export const OFFICIAL: Mission[] = (["A0", "A1"] as const).map((b) => ({ id: `oficial:${b}`, game: `examen_${b.toLowerCase()}`, exam: b, official: true, pack: null, es: `Examen oficial ${b}`, en: `Official ${b} exam` }));
+export const ALL_MISSIONS: Mission[] = [...OFFICIAL, ...EXAMS, ...MISSIONS];
 export const MISSION_BY_ID: Record<string, Mission> = Object.fromEntries(ALL_MISSIONS.map((m) => [m.id, m]));

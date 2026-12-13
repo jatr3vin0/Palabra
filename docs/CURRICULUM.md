@@ -21,3 +21,7 @@ No native-speaker review has happened and no verses are attached yet (none verif
 
 ## Editing the A2–C2 text
 Edit the draft text file (or add packs in the same shape (`words[]` with `id/es/en/say`, optional `scripture`) and append them to `ORDER` in the script), then re-run it.
+
+## Exams
+- **Official exams (A0: 41 items, A1: 50 items):** the team-authored `exam-a0.json` / `exam-a1.json`, copied into `src/quest/data/exams.json` by the build script and played by `src/quest/games/exam.ts` under their rules: listening items have no printed caption, verses are heard and read before the blank, pass = total (33/41, 40/50) AND each per-type floor. No hints, no armor effect, a miss never costs a life. Only an official pass earns the 🎓 badge (+50 coins the first time).
+- **Repasos (A0–C2):** a quiz race over every word of a band — practice only, no badge.

@@ -1,6 +1,7 @@
 import { GEAR } from "./store";
 import { NPCS, ZONES } from "./hub";
-import { GAMES } from "./games";
+import { EXAM_GAMES, GAMES } from "./games";
+import exams from "./data/exams.json";
 import { ALL_WORDS, NUMBERS, PHRASES, UNITS } from "./words";
 import { VILLAGES } from "./villageData";
 import { ALL_MISSIONS } from "./missions";
@@ -40,6 +41,15 @@ export function questLines(): string[] {
     }
   }
   for (const m of ALL_MISSIONS) out.add(m.es);
+  for (const g of EXAM_GAMES) { out.add(g.name.es); out.add(g.howto.es); out.add(howLine(g.howto.es)); }
+  // the official exams: every line they speak (listening items, verses, the gap-fill answers, reading passages)
+  for (const ex of Object.values(exams as unknown as Record<string, { items: Array<{ type: string; say?: string; sentence?: string; es?: string; passage?: string; question?: string }> }>)) {
+    for (const it of ex.items) {
+      if (it.say) out.add(it.say);
+      if (it.type === "gap-fill" && it.sentence) { out.add(it.sentence.replace("___", "…")); out.add(it.sentence.replace("___", it.es ?? "")); }
+      if (it.type === "reading-item") out.add(`${it.passage} ${it.question}`);
+    }
+  }
   for (const u of UNITS) if (u.verse) out.add(u.verse.text);
   return [...out];
 }
