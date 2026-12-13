@@ -2,7 +2,9 @@
 # Build the quest-only static site into dist-quest/ (host it anywhere: Cloudflare Pages, Netlify, GitHub Pages…).
 set -euo pipefail
 cd "$(dirname "$0")/.."
-bunx vite build -c vite.quest.config.ts
+# works with bun or plain npm/node (Cloudflare Pages build images)
+if command -v bunx >/dev/null 2>&1; then RUN="bunx"; else RUN="npx --no-install"; fi
+$RUN vite build -c vite.quest.config.ts
 mv dist-quest/quest.html dist-quest/index.html
 cp -r public/voice-clips public/icons public/favicon.png dist-quest/
 # Cloudflare Pages: long cache for the hashed bundle and the (immutable, hash-named) voice clips; always-fresh html + manifest
