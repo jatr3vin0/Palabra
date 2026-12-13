@@ -21,7 +21,7 @@ def verse_of(sc):
     return {"ref": sc["reference"], "text": sc["verse"]}
 
 units, words, seen = [], [], set()
-def add(uid, cefr, title, ws, verse):
+def add(uid, cefr, title, ws, verse, draft=False):
     n = 0
     for w in ws:
         es = w["es"].strip()
@@ -29,13 +29,28 @@ def add(uid, cefr, title, ws, verse):
         if key in seen or not w.get("en"): continue
         seen.add(key); n += 1
         words.append({"id": w.get("id") or es, "es": es, "en": clean_en(w["en"]), "say": w.get("say") or es, "u": uid})
-    units.append({"id": uid, "cefr": cefr, "title": title, "n": n, "verse": verse})
+    units.append({"id": uid, "cefr": cefr, "title": title, "n": n, "verse": verse, **({"draft": True} if draft else {})})
 
 u1 = json.load(open(unit01))
 add("a0-u01", "A0", u1["title"], [{"es": v["es"], "en": v["en"]} for v in u1["vocab"]], None)
 for pid, cefr in ORDER:
     d = json.load(open(os.path.join(packs, pid + ".json")))
     add(pid, cefr, d["theme"].split(" — ")[0].split(" / ")[0].split(";")[0].strip(), d["words"], verse_of(d.get("scripture")))
+# A2–C2 drafts (plain text, one unit per "## id | CEFR | title"), flagged draft until the curriculum designer signs off.
+draft = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src", "quest", "data", "draft", "a2-c2.txt")
+if os.path.exists(draft):
+    cur = None
+    for line in open(draft, encoding="utf-8"):
+        line = line.strip()
+        if not line or line.startswith("#") and not line.startswith("##"): continue
+        if line.startswith("##"):
+            if cur: add(*cur[:3], cur[3], None, True)
+            uid, cefr, title = [x.strip() for x in line[2:].split("|")]
+            cur = (uid, cefr, title, [])
+        elif cur:
+            es, en = [x.strip() for x in line.split("|", 1)]
+            cur[3].append({"es": es, "en": en})
+    if cur: add(*cur[:3], cur[3], None, True)
 json.dump({"units": units, "words": words}, open("src/quest/data/curriculum.json", "w"), ensure_ascii=False, separators=(",", ":"))
 print(len(units), "units", len(words), "words")
 for u in units: print(u["id"], u["n"], u["title"][:50], "verse" if u["verse"] else "-")

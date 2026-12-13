@@ -9,7 +9,7 @@ import cur from "./data/curriculum.json";
 
 /** `emoji` is "" for words with no honest picture: those are drilled with text-only questions. `u` = curriculum unit. */
 export type Word = { id: string; es: string; en: string; emoji: string; cat: string; say?: string; u?: string };
-export type Unit = { id: string; cefr: string; title: string; n: number; verse: { ref: string; text: string } | null };
+export type Unit = { id: string; cefr: string; title: string; n: number; verse: { ref: string; text: string } | null; draft?: boolean };
 export const MUNDO = "a0-mundo";
 
 /** [emoji, category] for pack words that have an unambiguous picture. */

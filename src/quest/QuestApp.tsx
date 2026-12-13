@@ -390,7 +390,7 @@ function Camino({ onClose, say }: { onClose: () => void; say: (t: string) => voi
               <div key={unit.id} className={`rounded-2xl p-3 ${unit.id === cur.id ? "bg-amber-50 ring-2 ring-amber-300" : "bg-slate-50"} ${open ? "" : "opacity-50"}`}>
                 <div className="flex items-center gap-2">
                   <div className="rounded-lg bg-slate-700 px-2 text-[18px] font-extrabold text-white">{unit.cefr}</div>
-                  <div className="min-w-0 flex-1 truncate text-[24px] font-bold text-slate-800">{open ? "" : "🔒 "}{unit.title}</div>
+                  <div className="min-w-0 flex-1 truncate text-[24px] font-bold text-slate-800">{open ? "" : "🔒 "}{unit.title}{unit.draft ? <span className="ml-1 text-[14px] font-bold text-amber-600">✎ borrador</span> : null}</div>
                   <div className="text-[20px] font-bold text-slate-500">{done}/{total}</div>
                 </div>
                 <div className="mt-1 h-3 overflow-hidden rounded-full bg-slate-200"><div className="h-full rounded-full bg-emerald-400" style={{ width: `${total ? (done / total) * 100 : 0}%` }} /></div>
@@ -402,7 +402,6 @@ function Camino({ onClose, say }: { onClose: () => void; say: (t: string) => voi
               </div>
             );
           })}
-          <div className="rounded-2xl bg-slate-100 p-3 text-center text-[20px] font-bold text-slate-500">A2 · B1 · B2 · C1 · C2 — pronto / coming next</div>
         </div>
         <div className="mt-4 text-[26px] font-extrabold text-slate-800">💪 Palabras difíciles <span className="text-[18px] font-bold text-slate-500">(las repetimos en todos los juegos)</span></div>
         <div className="mt-2 flex flex-wrap gap-2">

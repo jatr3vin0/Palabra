@@ -1,0 +1,416 @@
+# DRAFT A2–C2 vocabulary, written for review by the curriculum designer.
+# One unit per "##" line: id | CEFR | title.  One word per line: es | en.
+# Not yet checked against the A0/A1 ledgers or any exam. No verses attached (none verified yet).
+## a2-u01 | A2 | El viaje y el camino
+viajar | to travel
+el viajero | the traveler
+la maleta | the suitcase
+el mapa | the map
+la estación | the station
+llegar | to arrive
+salir | to leave
+volver | to return
+perderse | to get lost
+encontrar | to find
+buscar | to look for
+el peligro | the danger
+seguro | safe
+peligroso | dangerous
+despacio | slowly
+rápido | fast
+la carga | the burden
+cansado | tired
+descansar | to rest
+la posada | the inn
+el compañero | the companion
+## a2-u02 | A2 | La salud y el cuerpo
+la cabeza | the head
+el corazón | the heart
+la mano | the hand
+el pie | the foot
+el ojo | the eye
+la boca | the mouth
+la oreja | the ear
+la espalda | the back
+doler | to hurt
+enfermo | sick
+sano | healthy
+la medicina | the medicine
+el médico | the doctor
+curar | to heal
+la herida | the wound
+la fiebre | the fever
+fuerte | strong
+débil | weak
+la fuerza | the strength
+respirar | to breathe
+## a2-u03 | A2 | La comida y la mesa
+el desayuno | breakfast
+el almuerzo | lunch
+la cena | dinner
+tener hambre | to be hungry
+tener sed | to be thirsty
+el pescado | the fish (food)
+la carne | the meat
+la sopa | the soup
+el vino | the wine
+el aceite | the oil
+el banquete | the banquet
+la cuenta | the bill
+probar | to taste
+cocinar | to cook
+delicioso | delicious
+sabroso | tasty
+amargo | bitter
+dulce | sweet
+compartir | to share
+la bendición | the blessing
+dar gracias | to give thanks
+## a2-u04 | A2 | La ropa y las compras
+la ropa | clothes
+la camisa | the shirt
+el vestido | the dress
+los zapatos | the shoes
+el abrigo | the coat
+el sombrero | the hat
+barato | cheap
+caro | expensive
+el precio | the price
+pagar | to pay
+gastar | to spend
+ahorrar | to save
+el dinero | the money
+la oferta | the offer
+probarse | to try on
+la talla | the size
+nuevo | new
+viejo | old
+la túnica | the tunic
+el manto | the cloak
+## a2-u05 | A2 | El tiempo y los planes
+ayer | yesterday
+pronto | soon
+tarde | late
+siempre | always
+nunca | never
+a veces | sometimes
+muchas veces | often
+el futuro | the future
+el pasado | the past
+el presente | the present
+esperar | to wait; to hope
+prometer | to promise
+planear | to plan
+decidir | to decide
+la promesa | the promise
+la esperanza | the hope
+la semana que viene | next week
+el año pasado | last year
+## a2-u06 | A2 | Sentimientos y carácter
+la alegría | joy
+la tristeza | sadness
+el miedo | fear
+el enojo | anger
+la paz | peace
+la paciencia | patience
+la bondad | kindness
+amable | kind
+valiente | brave
+cobarde | cowardly
+humilde | humble
+orgulloso | proud
+sabio | wise
+necio | foolish
+honesto | honest
+fiel | faithful
+confiar | to trust
+perdonar | to forgive
+temer | to fear
+alegrarse | to rejoice
+## b1-u01 | B1 | Opiniones y acuerdos
+creer | to believe
+pensar | to think
+opinar | to have an opinion
+estar de acuerdo | to agree
+tener razón | to be right
+equivocarse | to be mistaken
+quizás | perhaps
+probablemente | probably
+seguramente | surely
+en mi opinión | in my opinion
+por un lado | on one hand
+por otro lado | on the other hand
+sin embargo | however
+por eso | that is why
+además | besides
+aunque | although
+sin duda | without a doubt
+la verdad | the truth
+la mentira | the lie
+## b1-u02 | B1 | Trabajo y responsabilidad
+el trabajo | the work
+el empleo | the job
+el trabajador | the worker
+el jefe | the boss
+el siervo | the servant
+el salario | the wages
+la tarea | the task
+el deber | the duty
+la responsabilidad | the responsibility
+cumplir | to fulfil
+ayudar | to help
+servir | to serve
+dirigir | to lead
+obedecer | to obey
+el esfuerzo | the effort
+el éxito | the success
+el fracaso | the failure
+lograr | to achieve
+la reunión | the meeting
+## b1-u03 | B1 | La comunidad y la iglesia
+la comunidad | the community
+la iglesia | the church
+el pastor | the pastor
+el vecino | the neighbor
+la limosna | alms
+la hospitalidad | hospitality
+el huésped | the guest
+congregarse | to gather
+la oración | the prayer
+cantar | to sing
+la alabanza | the praise
+el sermón | the sermon
+la ofrenda | the offering
+el culto | the worship service
+el ministerio | the ministry
+la unidad | the unity
+el prójimo | the neighbor (fellow man)
+## b1-u04 | B1 | La naturaleza y el mundo
+el mundo | the world
+la tierra | the earth
+el mar | the sea
+el cielo | the sky
+la tormenta | the storm
+el viento | the wind
+la lluvia | the rain
+el trueno | the thunder
+el relámpago | the lightning
+la sequía | the drought
+la cosecha | the harvest
+sembrar | to sow
+cosechar | to reap
+el fruto | the fruit
+la semilla | the seed
+la raíz | the root
+crecer | to grow
+florecer | to bloom
+la creación | the creation
+## b1-u05 | B1 | Problemas y soluciones
+el problema | the problem
+la solución | the solution
+el error | the mistake
+la dificultad | the difficulty
+resolver | to solve
+intentar | to try
+arreglar | to fix
+romper | to break
+perder | to lose
+ganar | to win; to earn
+la tentación | the temptation
+resistir | to resist
+caer | to fall
+la prueba | the trial
+soportar | to endure
+la lucha | the struggle
+luchar | to fight
+vencer | to overcome
+## b2-u01 | B2 | Argumentos y debate
+el argumento | the argument
+la razón | the reason
+la consecuencia | the consequence
+la causa | the cause
+el propósito | the purpose
+demostrar | to demonstrate
+afirmar | to claim
+negar | to deny
+admitir | to admit
+reconocer | to acknowledge
+apoyar | to support
+rechazar | to reject
+convencer | to convince
+la evidencia | the evidence
+la conclusión | the conclusion
+contradecir | to contradict
+suponer | to suppose
+sugerir | to suggest
+advertir | to warn
+el compromiso | the commitment
+## b2-u02 | B2 | Fe y vida interior
+la fe | the faith
+la gracia | the grace
+la misericordia | the mercy
+el arrepentimiento | the repentance
+arrepentirse | to repent
+la conciencia | the conscience
+la culpa | the guilt
+la salvación | the salvation
+la redención | the redemption
+el pecado | the sin
+la santidad | the holiness
+la humildad | the humility
+la gratitud | the gratitude
+la fidelidad | the faithfulness
+el perdón | the forgiveness
+la sabiduría | the wisdom
+el discernimiento | the discernment
+la eternidad | the eternity
+## b2-u03 | B2 | Sociedad y justicia
+la justicia | the justice
+la injusticia | the injustice
+el derecho | the right
+la ley | the law
+el juez | the judge
+el castigo | the punishment
+la libertad | the freedom
+la esclavitud | the slavery
+el pobre | the poor person
+la riqueza | the wealth
+la pobreza | the poverty
+el gobierno | the government
+el rey | the king
+el pueblo | the people
+la guerra | the war
+el huérfano | the orphan
+la viuda | the widow
+defender | to defend
+oprimir | to oppress
+## b2-u04 | B2 | Emociones y relaciones
+la confianza | the trust
+la desconfianza | the distrust
+la envidia | the envy
+los celos | the jealousy
+la soledad | the loneliness
+el consuelo | the comfort
+consolar | to comfort
+la decepción | the disappointment
+reconciliar | to reconcile
+la lealtad | the loyalty
+la traición | the betrayal
+traicionar | to betray
+el rencor | the grudge
+la compasión | the compassion
+la ternura | the tenderness
+la angustia | the anguish
+la serenidad | the serenity
+el anhelo | the longing
+## c1-u01 | C1 | Matices y conectores
+no obstante | nevertheless
+a pesar de | despite
+con respecto a | regarding
+en cuanto a | as for
+por consiguiente | consequently
+de hecho | in fact
+en efecto | indeed
+a propósito | by the way
+en definitiva | ultimately
+si bien | although
+dado que | given that
+puesto que | since
+así pues | thus
+ahora bien | now then
+por lo tanto | therefore
+en resumidas cuentas | in short
+## c1-u02 | C1 | Ideas abstractas
+la voluntad | the will
+el destino | the destiny
+la providencia | the providence
+el misterio | the mystery
+la apariencia | the appearance
+la esencia | the essence
+el sentido | the meaning
+la paradoja | the paradox
+el dilema | the dilemma
+la virtud | the virtue
+el vicio | the vice
+la prudencia | the prudence
+la templanza | the temperance
+la perseverancia | the perseverance
+la renuncia | the renunciation
+el sacrificio | the sacrifice
+la plenitud | the fullness
+## c1-u03 | C1 | Expresiones de uso común
+poco a poco | little by little
+paso a paso | step by step
+a pesar de todo | in spite of everything
+de repente | suddenly
+sin querer | unintentionally
+de memoria | by heart
+en vano | in vain
+tener paciencia | to be patient
+dar fruto | to bear fruit
+dar la mano | to lend a hand
+perder la fe | to lose faith
+a solas | alone
+sano y salvo | safe and sound
+cara a cara | face to face
+día tras día | day after day
+de todo corazón | wholeheartedly
+con todo gusto | gladly
+tomar en cuenta | to take into account
+hacer caso | to pay attention
+echar de menos | to miss
+## c2-u01 | C2 | Lengua literaria y bíblica
+el peregrino | the pilgrim
+la peregrinación | the pilgrimage
+el sendero | the path
+la senda | the trail
+la cumbre | the summit
+el abismo | the abyss
+la aflicción | the affliction
+el júbilo | the jubilation
+el cántico | the canticle
+el salmo | the psalm
+la parábola | the parable
+el profeta | the prophet
+la profecía | the prophecy
+la gloria | the glory
+el resplandor | the radiance
+## c2-u02 | C2 | Precisión y estilo
+matizar | to nuance
+esclarecer | to clarify
+discernir | to discern
+ponderar | to weigh up
+sopesar | to weigh
+menoscabar | to undermine
+ensalzar | to exalt
+enaltecer | to extol
+fomentar | to foster
+acatar | to comply with
+desistir | to give up
+persistir | to persist
+perseverar | to persevere
+cavilar | to ponder
+ahondar | to delve deeper
+inferir | to infer
+aludir | to allude
+pregonar | to proclaim
+exhortar | to exhort
+amonestar | to admonish
+## c2-u03 | C2 | Sabiduría y proverbios
+la sensatez | good sense
+la mesura | moderation
+la insensatez | folly
+la soberbia | arrogance
+la mansedumbre | meekness
+la austeridad | austerity
+la clemencia | clemency
+la rectitud | uprightness
+la integridad | integrity
+la entereza | fortitude
+el sosiego | calm
+el desasosiego | restlessness
+la presunción | presumption
+la codicia | greed
+la avaricia | avarice
+la generosidad | generosity
+el desprendimiento | selflessness
