@@ -9,12 +9,18 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
+import { Route as QuestRouteImport } from './routes/quest'
 import { Route as MinigameRouteImport } from './routes/minigame'
 import { Route as AdventureRouteImport } from './routes/adventure'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as LessonIdRouteImport } from './routes/lesson.$id'
 import { Route as GameFrameIdRouteImport } from './routes/game.$frameId'
 
+const QuestRoute = QuestRouteImport.update({
+  id: '/quest',
+  path: '/quest',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const MinigameRoute = MinigameRouteImport.update({
   id: '/minigame',
   path: '/minigame',
@@ -45,6 +51,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/adventure': typeof AdventureRoute
   '/minigame': typeof MinigameRoute
+  '/quest': typeof QuestRoute
   '/game/$frameId': typeof GameFrameIdRoute
   '/lesson/$id': typeof LessonIdRoute
 }
@@ -52,6 +59,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/adventure': typeof AdventureRoute
   '/minigame': typeof MinigameRoute
+  '/quest': typeof QuestRoute
   '/game/$frameId': typeof GameFrameIdRoute
   '/lesson/$id': typeof LessonIdRoute
 }
@@ -60,19 +68,33 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/adventure': typeof AdventureRoute
   '/minigame': typeof MinigameRoute
+  '/quest': typeof QuestRoute
   '/game/$frameId': typeof GameFrameIdRoute
   '/lesson/$id': typeof LessonIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/adventure' | '/minigame' | '/game/$frameId' | '/lesson/$id'
+  fullPaths:
+    | '/'
+    | '/adventure'
+    | '/minigame'
+    | '/quest'
+    | '/game/$frameId'
+    | '/lesson/$id'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/adventure' | '/minigame' | '/game/$frameId' | '/lesson/$id'
+  to:
+    | '/'
+    | '/adventure'
+    | '/minigame'
+    | '/quest'
+    | '/game/$frameId'
+    | '/lesson/$id'
   id:
     | '__root__'
     | '/'
     | '/adventure'
     | '/minigame'
+    | '/quest'
     | '/game/$frameId'
     | '/lesson/$id'
   fileRoutesById: FileRoutesById
@@ -81,12 +103,20 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdventureRoute: typeof AdventureRoute
   MinigameRoute: typeof MinigameRoute
+  QuestRoute: typeof QuestRoute
   GameFrameIdRoute: typeof GameFrameIdRoute
   LessonIdRoute: typeof LessonIdRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
+    '/quest': {
+      id: '/quest'
+      path: '/quest'
+      fullPath: '/quest'
+      preLoaderRoute: typeof QuestRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/minigame': {
       id: '/minigame'
       path: '/minigame'
@@ -129,6 +159,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdventureRoute: AdventureRoute,
   MinigameRoute: MinigameRoute,
+  QuestRoute: QuestRoute,
   GameFrameIdRoute: GameFrameIdRoute,
   LessonIdRoute: LessonIdRoute,
 }

@@ -1,0 +1,479 @@
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { DH, DW, Engine, Session, type Dir, type Hud, type Prompt, type Result } from "./engine";
+import { HubScene, TitleScene, START_Y, type Npc, type Zone } from "./hub";
+import { GAMES, GAME_BY_ID } from "./games";
+import { GEAR, buy, commit, level, masteredCount, perks, resetAll, S, toggleWear, unlockedCount, type Gear } from "./store";
+import { person, pilgrimLook, SKINS, backdrop } from "./draw";
+import { speakSpanish, stopSpeaking } from "~/lib/voice";
+
+type Screen = "boot" | "title" | "hub" | "play" | "result";
+const say = (t: string) => speakSpanish(t);
+const Gloss = ({ en, className = "" }: { en?: string; className?: string }) =>
+  en && S().immersion < 2 ? <div className={`text-[20px] font-semibold text-slate-500 ${className}`}>{en}</div> : null;
+
+const btn = "pointer-events-auto rounded-2xl px-6 py-3 text-[26px] font-extrabold shadow-[0_5px_0_rgba(0,0,0,.22)] active:translate-y-[3px] active:shadow-[0_2px_0_rgba(0,0,0,.22)] transition";
+const BTN1 = `${btn} bg-emerald-500 text-white hover:bg-emerald-400`;
+const BTN2 = `${btn} bg-white text-slate-700 hover:bg-slate-50`;
+
+export function QuestApp(): ReactNode {
+  const box = useRef<HTMLDivElement>(null);
+  const cv = useRef<HTMLCanvasElement>(null);
+  const eng = useRef<Engine | null>(null);
+  const hub = useRef<HubScene | null>(null);
+  const lastY = useRef<number>(START_Y);
+  const [scale, setScale] = useState(0.6);
+  const [screen, setScreen] = useState<Screen>("boot");
+  const [, bump] = useState(0);
+  const re = () => bump((n) => n + 1);
+  const [dialog, setDialog] = useState<{ npc: Npc; page: number } | null>(null);
+  const [zoneName, setZoneName] = useState<Zone | null>(null);
+  const [cross, setCross] = useState<"fall" | "story" | null>(null);
+  const [celeste, setCeleste] = useState(false);
+  const [shop, setShop] = useState(false);
+  const [settings, setSettings] = useState(false);
+  const [picker, setPicker] = useState(false);
+  const [prompt, setPrompt] = useState<Prompt | null>(null);
+  const [hud, setHud] = useState<Hud | null>(null);
+  const [result, setResult] = useState<(Result & { gameId: string; first: boolean }) | null>(null);
+  const [curGame, setCurGame] = useState<string>("");
+  const [dpadOn, setDpadOn] = useState(false);
+
+  // ---------------------------------------------------------------- engine
+  const goHub = useCallback(() => {
+    const e = eng.current;
+    if (!e) return;
+    e.session = null;
+    e.swipe = false;
+    const h = new HubScene(
+      {
+        npc: (n) => { setDialog({ npc: n, page: 0 }); h.setFrozen(true); say(n.name + ". " + n.greet.es); },
+        zone: (z) => { setZoneName(z); say(z.say); },
+        crossStart: () => setCross("fall"),
+        crossDone: () => {
+          const s = S();
+          s.stage = Math.max(s.stage, 1) as 1;
+          commit();
+          setCross("story");
+          say("Al pie de la Cruz, tu carga cayó. Ahora llevas un manto blanco.");
+          re();
+        },
+        celeste: () => { setCeleste(true); say("¡Llegaste a la Ciudad Celestial! Muy bien, peregrino."); },
+      },
+      lastY.current,
+    );
+    h.held = (d: Dir) => e.held(d);
+    hub.current = h;
+    e.setScene(h);
+    setScreen("hub");
+    setPrompt(null);
+    setHud(null);
+    setResult(null);
+    setDpadOn(false);
+    setDialog(null);
+    setPicker(false);
+  }, []);
+
+  const startGame = useCallback((id: string) => {
+    const e = eng.current, def = GAME_BY_ID[id];
+    if (!e || !def) return;
+    if (hub.current) lastY.current = hub.current.py;
+    S().y = lastY.current;
+    commit();
+    setDialog(null);
+    setPicker(false);
+    setResult(null);
+    setCurGame(id);
+    setDpadOn(!!def.dpad);
+    setScreen("play");
+    setHud(null);
+    new Session(e, def, {
+      prompt: (p) => setPrompt(p),
+      hud: (h) => setHud(h),
+      finish: (r) => {
+        const s = S();
+        const first = !(s.plays[id] > 0);
+        s.coins += r.coins;
+        s.stars[id] = Math.max(s.stars[id] ?? 0, r.stars);
+        s.plays[id] = (s.plays[id] ?? 0) + 1;
+        s.last[id] = Date.now();
+        commit();
+        setResult({ ...r, gameId: id, first });
+        setScreen("result");
+        setPrompt(null);
+        setDpadOn(false);
+        say(r.win ? `¡Muy bien! Ganaste ${r.coins} monedas.` : "¡Casi! Inténtalo otra vez.");
+      },
+    });
+  }, []);
+
+  useEffect(() => {
+    const e = new Engine(cv.current!);
+    eng.current = e;
+    e.setScale(0.6);
+    e.start();
+    if (S().gender) goHub();
+    else { e.setScene(new TitleScene()); setScreen("title"); }
+    (window as unknown as { __quest: unknown }).__quest = {
+      play: startGame, hub: goHub, engine: e,
+      session: () => e.session, solve: () => e.session?.scene.solve?.(), save: S,
+      scene: () => e.scene, games: GAMES.map((g) => g.id),
+    };
+    return () => { e.stop(); eng.current = null; };
+  }, [goHub, startGame]);
+
+  useLayoutEffect(() => {
+    const fit = () => {
+      const b = box.current;
+      if (!b) return;
+      const s = Math.min(b.clientWidth / DW, b.clientHeight / DH);
+      setScale(s);
+      eng.current?.setScale(s);
+    };
+    fit();
+    const ro = new ResizeObserver(fit);
+    ro.observe(box.current!);
+    return () => ro.disconnect();
+  }, []);
+
+  // ---------------------------------------------------------------- helpers
+  const s = S();
+  const def = dialog ? GAME_BY_ID[dialog.npc.game] : null;
+  const suggestions = GAMES.filter((g) => g.id !== curGame)
+    .sort((a, b) => (s.last[a.id] ?? 0) - (s.last[b.id] ?? 0))
+    .slice(0, 4);
+  const exitGame = () => { stopSpeaking(); goHub(); };
+
+  return (
+    <div ref={box} className="fixed inset-0 flex items-center justify-center overflow-hidden bg-gradient-to-b from-sky-900 via-indigo-900 to-slate-900 select-none touch-none">
+      <div style={{ width: DW * scale, height: DH * scale }} className="relative">
+        <div style={{ width: DW, height: DH, transform: `scale(${scale})`, transformOrigin: "0 0" }} className="absolute left-0 top-0 overflow-hidden rounded-[28px] bg-black shadow-2xl">
+          <canvas ref={cv} style={{ width: DW, height: DH, display: "block", touchAction: "none" }} />
+          <div className="pointer-events-none absolute inset-0 font-sans" style={{ fontFamily: '"Baloo 2","Nunito","Trebuchet MS",system-ui,sans-serif' }}>
+            {/* ------------------------------------------------ TITLE */}
+            {screen === "title" && <Title onStart={() => { S().stage = 0; commit(); say("Bienvenido, peregrino. Tu camino empieza aquí."); goHub(); }} re={re} />}
+
+            {/* ------------------------------------------------ HUB HUD */}
+            {screen === "hub" && (
+              <>
+                <div className="absolute left-3 right-3 top-3 flex items-center gap-2">
+                  <Pill>🪙 {s.coins}</Pill>
+                  <Pill>⭐ Nivel {level()}</Pill>
+                  <Pill>📚 {masteredCount()}/{unlockedCount()}</Pill>
+                  <div className="flex-1" />
+                  <button aria-label="Armadura" className={`${BTN2} !px-4 !py-2 !text-[30px]`} onClick={() => { setShop(true); hub.current?.setFrozen(true); say("Tu armadura."); }}>🛡️</button>
+                  <button aria-label="Ajustes" className={`${BTN2} !px-4 !py-2 !text-[30px]`} onClick={() => { setSettings(true); hub.current?.setFrozen(true); }}>⚙️</button>
+                </div>
+                {!dialog && !shop && !settings && !cross && !celeste && (
+                  <div className="absolute bottom-4 left-0 right-0 text-center text-[22px] font-bold text-white drop-shadow-[0_2px_4px_rgba(0,0,0,.6)]">
+                    Toca el camino para caminar · Busca a la gente con ❗
+                  </div>
+                )}
+              </>
+            )}
+
+            {/* ------------------------------------------------ PLAY HUD */}
+            {screen === "play" && (
+              <>
+                <div className="absolute left-3 right-3 top-3 flex items-center gap-3">
+                  <button aria-label="Salir" className={`${BTN2} !px-4 !py-1 !text-[28px]`} onClick={exitGame}>✕</button>
+                  <div className="flex gap-1 text-[30px]">
+                    {hud && Array.from({ length: hud.maxLives }).map((_, i) => <span key={i} className={i < hud.lives ? "" : "opacity-25 grayscale"}>❤️</span>)}
+                  </div>
+                  <div className="relative h-5 flex-1 overflow-hidden rounded-full bg-white/60 shadow-inner">
+                    <div className="h-full rounded-full bg-gradient-to-r from-amber-300 to-emerald-400 transition-all duration-300" style={{ width: `${hud ? (hud.progress / hud.goal) * 100 : 0}%` }} />
+                  </div>
+                  <div className="rounded-full bg-white/80 px-4 py-1 text-[26px] font-extrabold text-amber-700">⭐ {hud?.score ?? 0}</div>
+                </div>
+                {prompt && (
+                  <div className="pointer-events-auto absolute left-3 right-3 top-[76px] flex items-center gap-3 rounded-3xl bg-white/92 px-4 py-2 shadow-lg">
+                    <button aria-label="Escuchar" className="h-[60px] w-[60px] shrink-0 rounded-full bg-teal-500 text-[30px] text-white shadow-[0_4px_0_#0f766e] active:translate-y-[2px]" onClick={() => say(prompt.say)}>🔊</button>
+                    {prompt.emoji && <div className="text-[54px] leading-none">{prompt.emoji}</div>}
+                    <div className="min-w-0 flex-1 leading-tight">
+                      {prompt.es && <div className="truncate text-[38px] font-extrabold text-slate-800">{prompt.es}</div>}
+                      {!prompt.es && <div className="text-[26px] font-bold text-slate-500">Escucha y toca</div>}
+                      <Gloss en={prompt.en} />
+                    </div>
+                    <button aria-label="Pista" disabled={!hud || hud.hints <= 0} className="h-[60px] shrink-0 rounded-2xl bg-amber-300 px-3 text-[26px] font-extrabold text-amber-900 shadow-[0_4px_0_#b7791f] active:translate-y-[2px] disabled:opacity-35" onClick={() => (eng.current?.session as Session | null)?.useHint()}>💡{hud ? hud.hints : 0}</button>
+                  </div>
+                )}
+                {dpadOn && <DPad eng={eng} rep={!!GAME_BY_ID[curGame]?.repeat} />}
+              </>
+            )}
+
+            {/* ------------------------------------------------ RESULT */}
+            {screen === "result" && result && (
+              <Panel>
+                <div className="text-center">
+                  <div className="text-[64px]">{result.win ? "🎉" : "💪"}</div>
+                  <div className="text-[44px] font-extrabold text-slate-800">{result.win ? "¡Misión cumplida!" : "¡Casi lo logras!"}</div>
+                  <Gloss en={result.win ? "Mission complete!" : "Almost there!"} />
+                  <div className="my-2 text-[54px] tracking-widest text-amber-400 drop-shadow">{"★".repeat(result.stars)}<span className="text-slate-300">{"★".repeat(3 - result.stars)}</span></div>
+                  <div className="mx-auto w-fit rounded-2xl bg-amber-100 px-6 py-2 text-[30px] font-extrabold text-amber-700">+{result.coins} 🪙 monedas</div>
+                  <div className="mt-2 text-[22px] font-semibold text-slate-600">
+                    {s.stage < 1 ? "Con las monedas comprarás armadura. Primero llega a la Cruz." : "Con las monedas compras armadura en 🛡️."}
+                  </div>
+                  <Gloss en={s.stage < 1 ? "Coins buy armor. First reach the Cross." : "Coins buy armor at 🛡️."} />
+                </div>
+                <div className="mt-3 text-[22px] font-bold text-slate-500">Palabras que practicaste:</div>
+                <div className="mt-1 flex max-h-[200px] flex-wrap justify-center gap-2 overflow-y-auto">
+                  {result.practiced.map((w) => (
+                    <button key={w.id} onClick={() => say(w.es)} className={`pointer-events-auto rounded-2xl px-3 py-1 text-[22px] font-bold shadow ${w.wrong ? "bg-orange-100 text-orange-800" : "bg-emerald-100 text-emerald-800"}`}>
+                      {w.emoji} {w.es}{S().immersion < 2 ? <span className="ml-1 text-[16px] font-medium opacity-70">{w.en}</span> : null}
+                    </button>
+                  ))}
+                </div>
+                <div className="mt-4 flex flex-wrap justify-center gap-3">
+                  <button className={BTN1} onClick={() => startGame(result.gameId)}>▶ Otra vez</button>
+                  <button className={`${btn} bg-sky-500 text-white`} onClick={() => setPicker(true)}>🎮 Otro juego</button>
+                  <button className={BTN2} onClick={goHub}>🛤️ Al camino</button>
+                </div>
+              </Panel>
+            )}
+            {picker && (
+              <Panel dark>
+                <div className="text-center text-[34px] font-extrabold text-white">¿Otro juego?</div>
+                <Gloss en="Another game?" className="!text-center !text-slate-300" />
+                <div className="mt-3 grid grid-cols-2 gap-3">
+                  {suggestions.map((g) => (
+                    <button key={g.id} className="pointer-events-auto rounded-3xl bg-white p-4 text-center shadow-lg active:scale-95" onClick={() => { say(g.name.es); startGame(g.id); }}>
+                      <div className="text-[56px]">{g.icon}</div>
+                      <div className="text-[24px] font-extrabold leading-tight text-slate-800">{g.name.es}</div>
+                      <Gloss en={g.name.en} />
+                      <div className="text-[22px] text-amber-400">{"★".repeat(S().stars[g.id] ?? 0) || "·"}</div>
+                    </button>
+                  ))}
+                </div>
+                <div className="mt-4 text-center"><button className={BTN2} onClick={() => setPicker(false)}>Volver</button></div>
+              </Panel>
+            )}
+
+            {/* ------------------------------------------------ DIALOG */}
+            {dialog && def && screen === "hub" && (
+              <div className="absolute inset-x-3 bottom-3 rounded-[28px] bg-white/96 p-5 shadow-2xl">
+                <div className="mb-1 flex items-center gap-3">
+                  <div className="text-[44px]">{def.icon}</div>
+                  <div className="text-[30px] font-extrabold text-indigo-700">{dialog.npc.name}</div>
+                  <div className="flex-1" />
+                  <div className="text-[22px] text-amber-400">{"★".repeat(S().stars[def.id] ?? 0)}</div>
+                </div>
+                {dialog.page === 0 ? (
+                  <>
+                    <div className="text-[32px] font-bold leading-snug text-slate-800">{dialog.npc.greet.es}</div>
+                    <Gloss en={dialog.npc.greet.en} />
+                    <div className="mt-4 flex gap-3">
+                      <button className={BTN1} onClick={() => { setDialog({ ...dialog, page: 1 }); say("¿Cómo se juega? " + def.howto.es); }}>Siguiente ▶</button>
+                      <button className={BTN2} onClick={() => say(dialog.npc.greet.es)}>🔊</button>
+                      <button className={BTN2} onClick={() => { setDialog(null); hub.current?.setFrozen(false); stopSpeaking(); }}>Después</button>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <div className="text-[26px] font-extrabold text-teal-700">{def.name.es}</div>
+                    <Gloss en={def.name.en} />
+                    <div className="mt-1 text-[30px] font-bold leading-snug text-slate-800">{def.howto.es}</div>
+                    <Gloss en={def.howto.en} />
+                    <div className="mt-4 flex gap-3">
+                      <button className={BTN1} onClick={() => { stopSpeaking(); startGame(def.id); }}>¡Jugar! ▶</button>
+                      <button className={BTN2} onClick={() => say(def.howto.es)}>🔊</button>
+                      <button className={BTN2} onClick={() => { setDialog(null); hub.current?.setFrozen(false); stopSpeaking(); }}>Después</button>
+                    </div>
+                  </>
+                )}
+              </div>
+            )}
+
+            {/* ------------------------------------------------ CROSS */}
+            {cross === "story" && (
+              <Panel>
+                <div className="text-center">
+                  <div className="text-[70px]">✝️</div>
+                  <div className="text-[38px] font-extrabold text-slate-800">Al pie de la Cruz, tu carga cayó.</div>
+                  <Gloss en="At the foot of the Cross, your burden fell away." />
+                  <div className="mt-3 text-[30px] font-bold text-slate-700">Ahora llevas un manto blanco. 🤍</div>
+                  <Gloss en="Now you wear a white robe." />
+                  <div className="mt-3 text-[22px] font-semibold text-slate-600">Ahora puedes comprar armadura con tus monedas.</div>
+                  <Gloss en="Now you can buy armor with your coins." />
+                  <div className="mt-5 flex justify-center gap-3">
+                    <button className={BTN1} onClick={() => { setCross(null); if (hub.current) { hub.current.crossT = -1; hub.current.setFrozen(false); } re(); }}>Seguir el camino ▶</button>
+                    <button className={BTN2} onClick={() => { setCross(null); setShop(true); say("Tu armadura."); }}>🛡️ Armadura</button>
+                  </div>
+                </div>
+              </Panel>
+            )}
+            {celeste && (
+              <Panel>
+                <div className="text-center">
+                  <div className="text-[70px]">🏰✨</div>
+                  <div className="text-[38px] font-extrabold text-slate-800">¡Llegaste a la Ciudad Celestial!</div>
+                  <Gloss en="You reached the Celestial City!" />
+                  <div className="mt-3 text-[24px] font-semibold text-slate-600">Sigue jugando para aprender más palabras.</div>
+                  <div className="mt-5"><button className={BTN1} onClick={() => setCeleste(false)}>Seguir ▶</button></div>
+                </div>
+              </Panel>
+            )}
+
+            {/* ------------------------------------------------ SHOP */}
+            {shop && <Shop onClose={() => { setShop(false); hub.current?.setFrozen(false); re(); }} re={re} />}
+            {settings && (
+              <Panel>
+                <div className="text-center text-[38px] font-extrabold text-slate-800">Ajustes ⚙️</div>
+                <div className="mt-3 text-[24px] font-bold text-slate-600">Ayuda en inglés / English help</div>
+                <div className="mt-1 flex flex-wrap justify-center gap-2">
+                  {["Mucho", "Algo", "Poco", "Nada"].map((l, i) => (
+                    <button key={l} className={`${btn} ${S().immersion === i ? "bg-emerald-500 text-white" : "bg-white text-slate-700"} !text-[22px]`} onClick={() => { S().immersion = i as 0 | 1 | 2 | 3; commit(); re(); }}>{l}</button>
+                  ))}
+                </div>
+                <div className="mt-4 flex justify-center gap-3">
+                  <button className={BTN2} onClick={() => { S().muted = !S().muted; commit(); re(); }}>{S().muted ? "🔇 Sonidos: no" : "🔊 Sonidos: sí"}</button>
+                </div>
+                <div className="mt-4 flex justify-center gap-3">
+                  <button className={`${btn} bg-rose-100 text-rose-700 !text-[20px]`} onClick={() => { if (confirm("¿Borrar todo el progreso?")) { resetAll(); lastY.current = START_Y; setSettings(false); window.location.reload(); } }}>Borrar progreso</button>
+                  <button className={BTN1} onClick={() => { setSettings(false); hub.current?.setFrozen(false); }}>Listo</button>
+                </div>
+              </Panel>
+            )}
+            {zoneName && false}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function Pill({ children }: { children: ReactNode }) {
+  return <div className="rounded-full bg-white/85 px-4 py-1 text-[26px] font-extrabold text-slate-700 shadow">{children}</div>;
+}
+function Panel({ children, dark }: { children: ReactNode; dark?: boolean }) {
+  return (
+    <div className="pointer-events-auto absolute inset-0 flex items-center justify-center bg-slate-900/45 p-5 backdrop-blur-[2px]">
+      <div className={`w-full rounded-[32px] p-6 shadow-2xl ${dark ? "bg-indigo-900/95" : "bg-white/96"}`}>{children}</div>
+    </div>
+  );
+}
+
+function Title({ onStart, re }: { onStart: () => void; re: () => void }) {
+  const s = S();
+  return (
+    <div className="pointer-events-auto absolute inset-0">
+      <div className="mt-10 text-center">
+        <div className="text-[84px] font-black leading-none text-white drop-shadow-[0_6px_0_rgba(30,50,120,.7)]">Palabra</div>
+        <div className="mt-1 text-[34px] font-extrabold text-amber-200 drop-shadow-[0_3px_0_rgba(30,50,120,.7)]">El Camino del Peregrino</div>
+        <div className="text-[22px] font-semibold text-white/90">Aprende español jugando</div>
+      </div>
+      <div className="absolute inset-x-0 bottom-6 px-6 text-center">
+        <div className="mb-2 text-[26px] font-extrabold text-white drop-shadow">¿Quién eres?</div>
+        <div className="flex justify-center gap-3">
+          {(["boy", "girl"] as const).map((g) => (
+            <button key={g} className={`${btn} ${s.gender === g ? "bg-emerald-500 text-white" : "bg-white text-slate-700"}`} onClick={() => { s.gender = g; commit(); re(); say(g === "boy" ? "Soy un niño." : "Soy una niña."); }}>
+              {g === "boy" ? "🧒 Soy un niño" : "👧 Soy una niña"}
+            </button>
+          ))}
+        </div>
+        <div className="mt-4 flex justify-center gap-3">
+          {SKINS.map((c, i) => (
+            <button key={c} aria-label={`Color ${i + 1}`} className={`h-14 w-14 rounded-full border-4 shadow ${s.skin === i ? "border-emerald-400 scale-110" : "border-white"}`} style={{ background: c }} onClick={() => { s.skin = i; commit(); re(); }} />
+          ))}
+        </div>
+        <div className="mt-5">
+          <button disabled={!s.gender} className={`${BTN1} disabled:opacity-40`} onClick={onStart}>¡Empezar el camino! ▶</button>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function DPad({ eng, rep }: { eng: React.RefObject<Engine | null>; rep: boolean }) {
+  const timer = useRef<number>(0);
+  const press = (d: Dir) => {
+    const e = eng.current;
+    if (!e) return;
+    e.dpadHeld.add(d);
+    e.scene?.dir?.(d);
+    if (rep) { window.clearInterval(timer.current); timer.current = window.setInterval(() => e.scene?.dir?.(d), 170); }
+  };
+  const release = (d: Dir) => { eng.current?.dpadHeld.delete(d); window.clearInterval(timer.current); };
+  const B = ({ d, c, label }: { d: Dir; c: string; label: string }) => (
+    <button aria-label={label} className={`pointer-events-auto h-[70px] w-[70px] rounded-3xl bg-white/80 text-[34px] font-black text-slate-700 shadow-[0_5px_0_rgba(0,0,0,.25)] active:translate-y-[3px] active:bg-white ${c}`}
+      onPointerDown={(e) => { e.preventDefault(); press(d); }} onPointerUp={() => release(d)} onPointerLeave={() => release(d)} onPointerCancel={() => release(d)}>{label}</button>
+  );
+  return (
+    <div className="absolute bottom-3 right-3 grid grid-cols-3 gap-1">
+      <div /><B d="up" c="" label="▲" /><div />
+      <B d="left" c="" label="◀" /><div /><B d="right" c="" label="▶" />
+      <div /><B d="down" c="" label="▼" /><div />
+    </div>
+  );
+}
+
+function Preview({ size = 280 }: { size?: number }) {
+  const ref = useRef<HTMLCanvasElement>(null);
+  useEffect(() => {
+    const c = ref.current!;
+    const g = c.getContext("2d")!;
+    let raf = 0, t = 0;
+    const loop = () => {
+      t += 0.016;
+      const s = S();
+      g.setTransform(1, 0, 0, 1, 0, 0);
+      g.clearRect(0, 0, c.width, c.height);
+      g.scale(c.width / 300, c.height / 300);
+      g.fillStyle = "#cfeaff";
+      g.fillRect(0, 0, 300, 300);
+      backdrop(g, 300, 300, "meadow", t);
+      person(g, 150, 285, 2.0, pilgrimLook(s.gender, s.skin, s.stage, s.worn), t, { glow: s.stage >= 1 });
+      raf = requestAnimationFrame(loop);
+    };
+    loop();
+    return () => cancelAnimationFrame(raf);
+  }, []);
+  return <canvas ref={ref} width={size} height={size} className="mx-auto rounded-3xl shadow-inner" style={{ width: size, height: size }} />;
+}
+
+function Shop({ onClose, re }: { onClose: () => void; re: () => void }) {
+  const s = S();
+  const p = perks();
+  return (
+    <div className="pointer-events-auto absolute inset-0 overflow-y-auto bg-slate-900/55 p-4 backdrop-blur-[2px]">
+      <div className="mx-auto rounded-[32px] bg-white/97 p-5 shadow-2xl">
+        <div className="flex items-center gap-3">
+          <div className="text-[36px] font-extrabold text-slate-800">🛡️ La Armadura de Dios</div>
+          <div className="flex-1" />
+          <Pill>🪙 {s.coins}</Pill>
+        </div>
+        <Gloss en="The Armor of God — Ephesians 6" />
+        <div className="mt-2 flex items-center gap-4">
+          <Preview size={250} />
+          <div className="text-[22px] font-bold text-slate-700">
+            <div>❤️ Vidas: {p.lives}</div>
+            <div>💡 Pistas: {p.hints}</div>
+            <div>🔰 Escudo: {p.shield}</div>
+            <div>⛑️ Segunda oportunidad: {p.revive}</div>
+            <div className="mt-1 text-[17px] font-medium text-slate-500">La armadura ayuda a jugar. Nunca cambia lo que aprendes.</div>
+          </div>
+        </div>
+        {s.stage < 1 && <div className="mt-2 rounded-2xl bg-amber-100 p-3 text-[22px] font-bold text-amber-800">Primero llega a la Cruz. 🧎 <Gloss en="First reach the Cross." /></div>}
+        <div className="mt-3 flex flex-col gap-2">
+          {GEAR.map((d) => {
+            const owned = s.owned.includes(d.id), worn = s.worn.includes(d.id);
+            return (
+              <div key={d.id} className="flex items-center gap-3 rounded-2xl bg-slate-100 p-3">
+                <div className="text-[44px]">{d.emoji}</div>
+                <div className="min-w-0 flex-1 leading-tight">
+                  <div className="text-[24px] font-extrabold text-slate-800">{d.es}</div>
+                  <div className="text-[18px] font-semibold text-teal-700">{d.perk.es}</div>
+                  {s.immersion < 2 && <div className="text-[16px] text-slate-500">{d.en} · {d.perk.en} · {d.verse}</div>}
+                </div>
+                {owned ? (
+                  <button className={`${btn} !px-4 !py-2 !text-[20px] ${worn ? "bg-emerald-500 text-white" : "bg-white text-slate-700"}`} onClick={() => { toggleWear(d.id as Gear); re(); say(worn ? "Te quitaste " + d.es : "Te pusiste " + d.es); }}>{worn ? "Puesto ✔" : "Ponerme"}</button>
+                ) : (
+                  <button disabled={s.coins < d.price || s.stage < 1} className={`${btn} !px-4 !py-2 !text-[20px] bg-amber-400 text-amber-950 disabled:opacity-40`} onClick={() => { if (buy(d.id as Gear)) { say("Compraste " + d.es + "."); re(); } }}>🪙 {d.price}</button>
+                )}
+              </div>
+            );
+          })}
+        </div>
+        <div className="mt-4 text-center"><button className={BTN1} onClick={onClose}>Listo</button></div>
+      </div>
+    </div>
+  );
+}

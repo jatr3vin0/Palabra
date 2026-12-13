@@ -1,0 +1,416 @@
+/**
+ * Engine + Session.
+ *
+ * ENGINE   — canvas loop, DPR scaling, unified pointer/keyboard/swipe input.
+ * SESSION  — the ONE contract every mini-game plugs into (GameCtx). A game
+ *            draws and moves things; the session owns rounds, lives, hints,
+ *            armor perks, mastery recording, rewards and spoken feedback.
+ *            Perks only change play (lives/hints/speed) — recording a word is
+ *            always the truth, and an assisted (hinted) answer is not scored.
+ */
+import { FX, shuffle, type Look } from "./draw";
+import { drawItem } from "./draw";
+import { perks, pickWords, pool, record, S } from "./store";
+import type { Word } from "./words";
+import { notifyUserGesture, speakSpanish, stopSpeaking } from "~/lib/voice";
+
+export const DW = 720;
+export const DH = 1000;
+export const PLAY = { x: 0, y: 175, w: DW, h: DH - 175 };
+
+export type Pt = { x: number; y: number };
+export type Dir = "up" | "down" | "left" | "right";
+export type Mode = "w2p" | "p2w";
+export type Round = { target: Word; options: Word[]; mode: Mode };
+export type Prompt = { say: string; es?: string; emoji?: string; en?: string; sub?: string };
+export type Hud = { lives: number; maxLives: number; progress: number; goal: number; score: number; hints: number; combo: number };
+export type Practiced = { id: string; es: string; en: string; emoji: string; right: number; wrong: number };
+export type Result = { win: boolean; correct: number; wrong: number; score: number; stars: number; coins: number; practiced: Practiced[] };
+export type Hooks = { prompt(p: Prompt | null): void; hud(h: Hud): void; finish(r: Result): void };
+
+export interface Scene {
+  update(dt: number): void;
+  draw(g: CanvasRenderingContext2D): void;
+  down?(p: Pt): void;
+  move?(p: Pt): void;
+  up?(p: Pt): void;
+  dir?(d: Dir): void;
+  act?(): void;
+  hint?(): void;
+  /** Test/QA: perform (or locate) the correct action. Returns a point to click, or does it itself. */
+  solve?(): (Pt & { to?: Pt }) | void;
+  destroy?(): void;
+  /** QA only: expose internal state to test scripts. */
+  dbg?(): unknown;
+}
+
+export interface GameCtx {
+  readonly W: number;
+  readonly H: number;
+  readonly PLAY: typeof PLAY;
+  t: number;
+  speed: number;
+  lives: number;
+  goal: number;
+  progress: number;
+  over: boolean;
+  fx: FX;
+  ptr: { x: number; y: number; down: boolean };
+  assisted: boolean;
+  hintOn: boolean;
+  pool(): Word[];
+  round(n: number, o?: { mode?: Mode; speak?: boolean; from?: Word[] }): Round;
+  setPrompt(p: Prompt): void;
+  say(text: string): void;
+  answer(correct: boolean, x: number, y: number, word?: { id: string; es: string; en: string; emoji: string }): void;
+  /** Lose a life to a hazard (car, collision) — never marks a word wrong. */
+  hurt(x: number, y: number): void;
+  item(g: CanvasRenderingContext2D, w: Word, mode: Mode, x: number, y: number, size: number, o?: { hl?: number; alpha?: number; tint?: string }): void;
+  held(d: Dir): boolean;
+  sfx(k: "good" | "bad" | "pop" | "flip" | "tick" | "win" | "jump"): void;
+}
+
+export interface GameDef {
+  id: string;
+  mechanic: string;
+  name: { es: string; en: string };
+  icon: string;
+  howto: { es: string; en: string };
+  goal: number;
+  theme?: string;
+  dpad?: boolean;
+  swipe?: boolean;
+  /** Holding a direction repeats it (grid movers). */
+  repeat?: boolean;
+  make(ctx: GameCtx): Scene;
+}
+
+// ---------------------------------------------------------------- engine
+export class Engine {
+  g: CanvasRenderingContext2D;
+  scene: Scene | null = null;
+  scale = 1;
+  dpr = 1;
+  t = 0;
+  ptr = { x: DW / 2, y: DH / 2, down: false };
+  keys = new Set<string>();
+  dpadHeld = new Set<Dir>();
+  swipe = false;
+  repeatKeys = false;
+  session: Session | null = null;
+  private raf = 0;
+  private last = 0;
+  private sx = 0;
+  private sy = 0;
+  private st = 0;
+  private offs: Array<() => void> = [];
+
+  constructor(public canvas: HTMLCanvasElement) {
+    this.g = canvas.getContext("2d", { alpha: false })!;
+    const on = (el: EventTarget, ev: string, fn: (e: never) => void) => {
+      el.addEventListener(ev, fn as EventListener);
+      this.offs.push(() => el.removeEventListener(ev, fn as EventListener));
+    };
+    on(canvas, "pointerdown", (e: PointerEvent) => {
+      notifyUserGesture();
+      canvas.setPointerCapture?.(e.pointerId);
+      const p = this.toL(e);
+      this.ptr = { ...p, down: true };
+      this.sx = p.x;
+      this.sy = p.y;
+      this.st = performance.now();
+      this.scene?.down?.(p);
+    });
+    on(canvas, "pointermove", (e: PointerEvent) => {
+      const p = this.toL(e);
+      this.ptr.x = p.x;
+      this.ptr.y = p.y;
+      this.scene?.move?.(p);
+    });
+    const up = (e: PointerEvent) => {
+      const p = this.toL(e);
+      this.ptr.down = false;
+      if (this.swipe) {
+        const dx = p.x - this.sx, dy = p.y - this.sy;
+        if (performance.now() - this.st < 600 && Math.max(Math.abs(dx), Math.abs(dy)) > 36) {
+          this.scene?.dir?.(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "right" : "left") : dy > 0 ? "down" : "up");
+        }
+      }
+      this.scene?.up?.(p);
+    };
+    on(canvas, "pointerup", up);
+    on(canvas, "pointercancel", up);
+    on(window, "keydown", (e: KeyboardEvent) => {
+      notifyUserGesture();
+      const d = KEYDIR[e.key];
+      if (d) {
+        e.preventDefault();
+        if (!this.keys.has(e.key) || this.repeatKeys) this.scene?.dir?.(d);
+        this.keys.add(e.key);
+      } else if (e.key === " " || e.key === "Enter") {
+        e.preventDefault();
+        if (!this.keys.has(e.key)) this.scene?.act?.();
+        this.keys.add(e.key);
+      }
+    });
+    on(window, "keyup", (e: KeyboardEvent) => this.keys.delete(e.key));
+  }
+  toL(e: PointerEvent): Pt {
+    const r = this.canvas.getBoundingClientRect();
+    return { x: ((e.clientX - r.left) * DW) / r.width, y: ((e.clientY - r.top) * DH) / r.height };
+  }
+  setScale(s: number): void {
+    this.scale = s;
+    this.dpr = Math.min(2, typeof devicePixelRatio === "number" ? devicePixelRatio : 1);
+    this.canvas.width = Math.round(DW * s * this.dpr);
+    this.canvas.height = Math.round(DH * s * this.dpr);
+  }
+  setScene(sc: Scene | null): void {
+    this.scene?.destroy?.();
+    this.scene = sc;
+    this.ptr.down = false;
+  }
+  held(d: Dir): boolean {
+    if (this.dpadHeld.has(d)) return true;
+    for (const k of this.keys) if (KEYDIR[k] === d) return true;
+    return false;
+  }
+  start(): void {
+    if (this.raf) return;
+    this.last = performance.now();
+    const loop = (now: number) => {
+      const dt = Math.min(0.05, (now - this.last) / 1000);
+      this.last = now;
+      this.t += dt;
+      this.session?.tick(dt);
+      this.scene?.update(dt);
+      const g = this.g;
+      g.setTransform(this.scale * this.dpr, 0, 0, this.scale * this.dpr, 0, 0);
+      this.scene?.draw(g);
+      this.session?.fx.update(dt);
+      this.session?.fx.draw(g);
+      this.raf = requestAnimationFrame(loop);
+    };
+    this.raf = requestAnimationFrame(loop);
+  }
+  stop(): void {
+    cancelAnimationFrame(this.raf);
+    this.raf = 0;
+    this.offs.forEach((f) => f());
+    this.offs = [];
+    this.scene?.destroy?.();
+    stopSpeaking();
+  }
+}
+const KEYDIR: Record<string, Dir> = {
+  ArrowUp: "up", ArrowDown: "down", ArrowLeft: "left", ArrowRight: "right",
+  w: "up", s: "down", a: "left", d: "right", W: "up", S: "down", A: "left", D: "right",
+};
+
+// ---------------------------------------------------------------- sfx
+let ac: AudioContext | null = null;
+function tone(f: number, d: number, type: OscillatorType = "sine", v = 0.12, delay = 0, slide = 0): void {
+  try {
+    ac ??= new (window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)();
+    const t0 = ac.currentTime + delay;
+    const o = ac.createOscillator(), gn = ac.createGain();
+    o.type = type;
+    o.frequency.setValueAtTime(f, t0);
+    if (slide) o.frequency.linearRampToValueAtTime(f + slide, t0 + d);
+    gn.gain.setValueAtTime(v, t0);
+    gn.gain.exponentialRampToValueAtTime(0.001, t0 + d);
+    o.connect(gn).connect(ac.destination);
+    o.start(t0);
+    o.stop(t0 + d + 0.02);
+  } catch {
+    /* audio unavailable */
+  }
+}
+export function sfx(k: string): void {
+  if (S().muted) return;
+  if (k === "good") { tone(660, 0.12, "triangle"); tone(990, 0.2, "triangle", 0.12, 0.09); }
+  else if (k === "bad") tone(190, 0.28, "sawtooth", 0.09, 0, -90);
+  else if (k === "pop") tone(520, 0.08, "square", 0.06, 0, 200);
+  else if (k === "flip") tone(420, 0.06, "triangle", 0.07);
+  else if (k === "tick") tone(800, 0.04, "square", 0.04);
+  else if (k === "jump") tone(300, 0.14, "sine", 0.09, 0, 260);
+  else if (k === "win") [523, 659, 784, 1047].forEach((f, i) => tone(f, 0.28, "triangle", 0.12, i * 0.12));
+}
+
+// ---------------------------------------------------------------- session
+export class Session implements GameCtx {
+  readonly W = DW;
+  readonly H = DH;
+  readonly PLAY = PLAY;
+  t = 0;
+  speed: number;
+  lives: number;
+  maxLives: number;
+  goal: number;
+  progress = 0;
+  score = 0;
+  combo = 0;
+  over = false;
+  fx = new FX();
+  assisted = false;
+  hintOn = false;
+  hintsLeft: number;
+  cur: Word | null = null;
+  scene: Scene;
+  correct = 0;
+  wrong = 0;
+  private shield: number;
+  private revive: number;
+  private coinBonus: number;
+  private endAt = 0;
+  private endWin = false;
+  private done = false;
+  private practiced = new Map<string, Practiced>();
+
+  constructor(public engine: Engine, public def: GameDef, private hooks: Hooks) {
+    const p = perks();
+    this.speed = p.slow;
+    this.lives = this.maxLives = p.lives;
+    this.hintsLeft = p.hints;
+    this.shield = p.shield;
+    this.revive = p.revive;
+    this.coinBonus = p.coinBonus;
+    this.goal = def.goal;
+    engine.session = this;
+    engine.swipe = !!def.swipe;
+    engine.repeatKeys = !!def.repeat;
+    this.scene = def.make(this);
+    engine.setScene(this.scene);
+    this.pushHud();
+  }
+  get ptr() {
+    return this.engine.ptr;
+  }
+  pool(): Word[] {
+    return pool();
+  }
+  held(d: Dir): boolean {
+    return this.engine.held(d);
+  }
+  item(g: CanvasRenderingContext2D, w: Word, mode: Mode, x: number, y: number, size: number, o?: { hl?: number; alpha?: number; tint?: string }): void {
+    drawItem(g, w, mode, x, y, size, o);
+  }
+  sfx(k: "good" | "bad" | "pop" | "flip" | "tick" | "win" | "jump"): void {
+    sfx(k);
+  }
+  say(text: string): void {
+    speakSpanish(text);
+  }
+  setPrompt(p: Prompt): void {
+    this.hooks.prompt(p);
+  }
+  round(n: number, o: { mode?: Mode; speak?: boolean; from?: Word[] } = {}): Round {
+    const avoid = this.cur ? [this.cur.id] : [];
+    let ws = pickWords(n, o.from ?? pool(), avoid);
+    if (ws.length < n) ws = pickWords(n, o.from ?? pool());
+    const target = ws[0];
+    const mode: Mode = o.mode ?? (Math.random() < 0.5 ? "w2p" : "p2w");
+    this.cur = target;
+    this.assisted = false;
+    this.hintOn = false;
+    this.setPrompt(mode === "w2p" ? { say: target.es, es: target.es, en: target.en } : { say: target.es, emoji: target.emoji, en: target.en });
+    if (o.speak !== false) this.say(target.es);
+    return { target, options: shuffle(ws), mode };
+  }
+  answer(correct: boolean, x: number, y: number, word?: { id: string; es: string; en: string; emoji: string }): void {
+    if (this.over) return;
+    const w = word ?? this.cur;
+    if (w) {
+      record(w.id, correct, this.assisted);
+      const pr = this.practiced.get(w.id) ?? { id: w.id, es: w.es, en: w.en, emoji: w.emoji, right: 0, wrong: 0 };
+      if (correct) pr.right++;
+      else pr.wrong++;
+      this.practiced.set(w.id, pr);
+    }
+    if (correct) {
+      this.correct++;
+      this.progress++;
+      this.combo++;
+      this.score += 10 + Math.min(this.combo, 10) * 2;
+      this.fx.burst(x, y, "#ffd93d", 18);
+      this.fx.popup(x, y - 20, this.combo >= 3 ? `¡x${this.combo}!` : "¡Bien!", "#ffffff");
+      sfx("good");
+      this.assisted = false;
+      if (this.progress >= this.goal) this.finishIn(0.9, true);
+    } else {
+      this.wrong++;
+      this.combo = 0;
+      this.loseLife(x, y);
+      if (w && !this.over) window.setTimeout(() => !this.over && this.say(w.es), 350);
+    }
+    this.pushHud();
+  }
+  hurt(x: number, y: number): void {
+    if (this.over) return;
+    this.combo = 0;
+    this.loseLife(x, y);
+    this.pushHud();
+  }
+  private loseLife(x: number, y: number): void {
+    sfx("bad");
+    if (this.shield > 0) {
+      this.shield--;
+      this.fx.popup(x, y - 20, "🔰 Escudo", "#9ad0ff");
+      return;
+    }
+    this.lives--;
+    this.fx.burst(x, y, "#ff6b6b", 10);
+    this.fx.popup(x, y - 20, "💔", "#ff6b6b");
+    if (this.lives <= 0) {
+      if (this.revive > 0) {
+        this.revive--;
+        this.lives = 1;
+        this.fx.popup(x, y - 60, "⛑️ ¡Otra oportunidad!", "#ffe27a");
+      } else this.finishIn(0.9, false);
+    }
+  }
+  useHint(): boolean {
+    if (this.hintsLeft <= 0 || this.over || this.hintOn) return false;
+    this.hintsLeft--;
+    this.hintOn = true;
+    this.assisted = true;
+    this.scene.hint?.();
+    this.pushHud();
+    return true;
+  }
+  /** Called by games when a new round starts so the hint resets. */
+  hud(): Hud {
+    return { lives: Math.max(0, this.lives), maxLives: this.maxLives, progress: this.progress, goal: this.goal, score: this.score, hints: this.hintsLeft, combo: this.combo };
+  }
+  pushHud(): void {
+    this.hooks.hud(this.hud());
+  }
+  private finishIn(sec: number, win: boolean): void {
+    this.over = true;
+    this.endWin = win;
+    this.endAt = this.t + sec;
+    if (win) {
+      sfx("win");
+      this.fx.confetti(DW);
+    }
+  }
+  /** Games with their own end rule (e.g. timer) call this. */
+  end(win: boolean): void {
+    if (!this.over) this.finishIn(0.6, win);
+  }
+  tick(dt: number): void {
+    this.t += dt;
+    if (this.over && !this.done && this.t >= this.endAt) {
+      this.done = true;
+      const acc = this.correct + this.wrong ? this.correct / (this.correct + this.wrong) : 0;
+      const stars = !this.endWin ? 0 : acc >= 0.9 ? 3 : acc >= 0.7 ? 2 : 1;
+      const base = this.endWin ? 6 + stars * 3 : Math.min(4, this.correct);
+      this.hooks.finish({
+        win: this.endWin, correct: this.correct, wrong: this.wrong, score: this.score, stars,
+        coins: Math.round(base * this.coinBonus), practiced: [...this.practiced.values()],
+      });
+    }
+  }
+}
+
+export type { Look };
