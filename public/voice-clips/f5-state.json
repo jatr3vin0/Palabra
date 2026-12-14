@@ -1,0 +1,462 @@
+{
+"version": 1,
+"engine": "f5-spanish (jpgallegoar/F5-Spanish), reference voice scripts/voice-f5/ref_alex.wav",
+"clips": {
+"narrator/4b61ef31c8d0f6451e459b8930aa55899b984991.mp3": {
+"text": "a",
+"status": "f5",
+"score": 0.67,
+"tries": 3
+},
+"narrator/0b50039ad2c3a3b818cbf3f870b36d47272cc4e9.mp3": {
+"text": "ve",
+"status": "fallback",
+"score": 0.0,
+"heard": " B."
+},
+"narrator/3dd2de998265a95b13ac33821a66899de50865b8.mp3": {
+"text": "mi",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/5cfc25d259cba6dc815050eb99b67912b9774ba9.mp3": {
+"text": "es",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/74475047f6ddc4da5cf39e8211e5b4094b8fcebe.mp3": {
+"text": "Yo",
+"status": "fallback",
+"score": 0.04,
+"heard": " a todos. Gracias a todos. Gracias a todos. Gracias a todos"
+},
+"narrator/7b5bc606f249892cd76b7fc89f9adce566c1f4d9.mp3": {
+"text": "va",
+"status": "f5",
+"score": 1.0,
+"tries": 2
+},
+"narrator/b01831d2de4c8f98ea2f74609ce41c93504ec911.mp3": {
+"text": "no",
+"status": "f5",
+"score": 1.0,
+"tries": 2
+},
+"narrator/c964aaacdbc8b83bff63c56cf908f0bdca08b66a.mp3": {
+"text": "al",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/d4ce4f20ac000b345ef0e6eb183a895d4cf3a530.mp3": {
+"text": "Mi",
+"status": "fallback",
+"score": 0.04,
+"heard": " a todos. Gracias a todos. Gracias a todos. Gracias a todos"
+},
+"narrator/faabb98dd9bed22eddde641d0fd76a5fcc8becc0.mp3": {
+"text": "de",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/167bb5037e21d099415df1548300faacbd17184e.mp3": {
+"text": "oró",
+"status": "f5",
+"score": 0.86,
+"tries": 1
+},
+"narrator/25c1b4c9a91fd9a5f5c988903881edf2e68261d1.mp3": {
+"text": "hay",
+"status": "f5",
+"score": 0.67,
+"tries": 1
+},
+"narrator/320770f626c338fc6a3f27bdb2bdfb6c5545e2d3.mp3": {
+"text": "tía",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/37e6353627fd1a152855749142ebf9b8536030a2.mp3": {
+"text": "tío",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/50ccfebfb8d7eebb550d27bc53761fe010f36c86.mp3": {
+"text": "paz",
+"status": "f5",
+"score": 0.67,
+"tries": 1
+},
+"narrator/5e1aea2e7cfc2d326f9dc8edb52404460be16457.mp3": {
+"text": "era",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/61a5189880beee94f7bec1f6a9a5eb3200bc219c.mp3": {
+"text": "sol",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/628f845cb860c7ec8c3f3692ea11eb512dc40339.mp3": {
+"text": "ojo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/68802b23ac6d5fbb2f266c30a44f855343d4ece6.mp3": {
+"text": "sus",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/7b119791138d92962b11d142d57aefe972eabd92.mp3": {
+"text": "vio",
+"status": "f5",
+"score": 0.67,
+"tries": 1
+},
+"narrator/7e6c60e67f87aeea0f93a23e282c681f0eba245d.mp3": {
+"text": "mis",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/87942f9804775ec54e767e752e4a73431884f2a0.mp3": {
+"text": "vas",
+"status": "f5",
+"score": 0.5,
+"tries": 1
+},
+"narrator/90ca05de020ff40eb70d94545689ca4c46f090a4.mp3": {
+"text": "dog",
+"status": "f5",
+"score": 0.8,
+"tries": 1
+},
+"narrator/b2255b569a1dea65e151a6d90107ec994bb9ad18.mp3": {
+"text": "muy",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/bb3fb5cc54d3c062cfafe485211835b28fdea8d7.mp3": {
+"text": "sal",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/c414a902e00f79ee148ecda017a69e6565abd132.mp3": {
+"text": "rey",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/ca638b70f718504888d22b98b8a411c1a3fe91b2.mp3": {
+"text": "luz",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/eed2570aa6b2891f011e7a96f9575d5da8ce9d1e.mp3": {
+"text": "ora",
+"status": "f5",
+"score": 0.86,
+"tries": 1
+},
+"narrator/f3afb3a6052fc26b9f708e2f7245e057c42b5651.mp3": {
+"text": "pie",
+"status": "f5",
+"score": 0.5,
+"tries": 1
+},
+"narrator/fe12e20f29da5ec4af6c3d4553058bbe002f745e.mp3": {
+"text": "hoy",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"villagerF/fb3609e403f997720d27db2675955ba9150e7023.mp3": {
+"text": "río",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/00c98c237a3bed2ecce1793473ae2e4debe29c0d.mp3": {
+"text": "diez",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/08b607554a113ce7bc59d0812f4d192902e5aa3d.mp3": {
+"text": "hora",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/0b1f1ef3ac2a81224cd6cad8fb41b7390df9636c.mp3": {
+"text": "miel",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/12e3d773730acbdcad4e5a437bee649ffea0b839.mp3": {
+"text": "león",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/0638681aacf60c68413b9db30f5779c96a989e94.mp3": {
+"text": "La",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/28aa2d8f43eb7fce811eb5b60d08db107013be3c.mp3": {
+"text": "su",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/46db5c0a21f05a6cac26b15994b984e61493a768.mp3": {
+"text": "tu",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/6f1c627309334e689674972194bc695544080fbb.mp3": {
+"text": "Me",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/7835de0f80e0fd4e9b2715e1a858f2dffa02328a.mp3": {
+"text": "El",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/9a133c53ae4c097aad310873b854f1df21f2a37a.mp3": {
+"text": "en",
+"status": "f5",
+"score": 0.5,
+"tries": 1
+},
+"narrator/c4fc112c7d1afa293c6f02b535878d7fe77de4bc.mp3": {
+"text": "un",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/ccbbb5c911dc44ee52714db2d061ecd77379bba3.mp3": {
+"text": "da",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/eed2150e429a2964c115b36c05717fcc1670c176.mp3": {
+"text": "tú",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/0e1ef23bc52ad802e53ef8822575819656fcbc46.mp3": {
+"text": "voy",
+"status": "f5",
+"score": 0.67,
+"tries": 1
+},
+"narrator/19e5f7c91979a1d0f2802b1da508e71495a6827e.mp3": {
+"text": "ese",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/2eaf731998ef8bba9c53ec606eea1f781b318621.mp3": {
+"text": "sur",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/35504394b03f6eb0ea27b8e8697af348d51a4e49.mp3": {
+"text": "van",
+"status": "f5",
+"score": 0.67,
+"tries": 1
+},
+"narrator/4e57ed19bc0e37bd882376eca81f6134a316aabd.mp3": {
+"text": "mío",
+"status": "f5",
+"score": 0.8,
+"tries": 1
+},
+"narrator/596f04c88b00ec1b0fad6bb85f62bf2d019a3d47.mp3": {
+"text": "pez",
+"status": "f5",
+"score": 0.5,
+"tries": 1
+},
+"narrator/6077a1bdcbd8c769af7e5ce0e19c7e7b705b9994.mp3": {
+"text": "soy",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/61c7e5afe5bf72fbb11f3943f4a9a04861deb09a.mp3": {
+"text": "río",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/67fad468abf5b357d3011d306b6ffed907c9b132.mp3": {
+"text": "ven",
+"status": "f5",
+"score": 0.67,
+"tries": 1
+},
+"narrator/6ab466303db922b976c0f37ec744d58ff4fb0bc6.mp3": {
+"text": "esa",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/7c1d2f3a20f4372ec991ab84db036631d971381a.mp3": {
+"text": "día",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/80eca494eff5e735a8c595e1fc9f8101a104248b.mp3": {
+"text": "tus",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/8ee715fc0c539ddbe543449ad95fe826b4e564fd.mp3": {
+"text": "qué",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/9e57859775d5c15372e6a8b9eb8fc61ba9ab99b6.mp3": {
+"text": "uva",
+"status": "f5",
+"score": 0.67,
+"tries": 1
+},
+"narrator/b4716e32598198aad4d69f1cfc35178283db4001.mp3": {
+"text": "lee",
+"status": "f5",
+"score": 0.8,
+"tries": 1
+},
+"narrator/bdbc9b2a7306719af442d96108785b05ec17254f.mp3": {
+"text": "uno",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/c589f3f51b713d2b6f74e11e277fea00f37c4b87.mp3": {
+"text": "red",
+"status": "f5",
+"score": 0.67,
+"tries": 1
+},
+"narrator/d36d09e5382dd5310741af97a1121798d7232fae.mp3": {
+"text": "pan",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/ef1e016523758174dcd8ca7711c79fa3a566f482.mp3": {
+"text": "Ana",
+"status": "f5",
+"score": 1.0,
+"tries": 2
+},
+"narrator/f7445c408620e4e26c442f8f60369565e0c5f468.mp3": {
+"text": "dos",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"villagerF/969436483a9eeaca06ba8ef61ce485eefaef55df.mp3": {
+"text": "sur",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"villagerM/a2a0439e4ba1b94e181b506afd7cc6a70a6b277d.mp3": {
+"text": "luz",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/0118e84bd8bf5fc75a45dcc7e49f7afdcca030b6.mp3": {
+"text": "cayó",
+"status": "f5",
+"score": 1.0,
+"tries": 2
+},
+"narrator/097f28aebd3c544b98e8b4b310fe2a99c9b78718.mp3": {
+"text": "abre",
+"status": "fallback",
+"score": 0.67,
+"heard": " ¡Aberí!"
+},
+"narrator/11ce1c6e1e2d782d26c7fd26d0150066a7560c9f.mp3": {
+"text": "malo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/12ee17085645ac5790c60003b4d645e900a111a3.mp3": {
+"text": "saco",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/19e49fa950e89fd12f7bd776c4ca5ee0d3ade7e7.mp3": {
+"text": "bebe",
+"status": "fallback",
+"score": 0.67,
+"heard": " Be."
+},
+"narrator/1a915c3d867e56af69e690e2aa5ac2b41380cccb.mp3": {
+"text": "Algo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/22f64afb64b4b9886fef834ad2041702aebf3d0c.mp3": {
+"text": "cómo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/258e5ae7e03d7f8a274dc9accf1c1a0c74639c6e.mp3": {
+"text": "frío",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/27bae9a0a80d23a6778c4214fba1bfa0f7a09eea.mp3": {
+"text": "bajó",
+"status": "f5",
+"score": 1.0,
+"tries": 2
+},
+"narrator/310b575dba6aabf65613e5bde66e445699cf8852.mp3": {
+"text": "Poco",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+}
+}
+}
