@@ -6,7 +6,7 @@
  */
 import { ALL_WORDS, MUNDO, UNIT_BY_ID, UNITS, type Unit, type Word } from "./words";
 
-export type Rec = { box: number; right: number; wrong: number; last: number };
+export type Rec = { box: number; right: number; wrong: number; last: number; s?: number };
 export type Gear = "belt" | "breastplate" | "shoes" | "shield" | "helmet" | "sword";
 export type Save = {
   v: 1;
@@ -18,6 +18,7 @@ export type Save = {
   worn: Gear[];
   gear?: Partial<Record<Gear, number>>; // armor tier per piece: 0/absent = none, 1 wood … 8 glorious gold
   chests?: number; // treasure chests opened
+  road?: number; // road stretches cleared (0..10): the pilgrim can only walk as far as the next closed barrier
   lv?: Record<string, number>; // platformer levels cleared: "world-level" → best stars
   stars: Record<string, number>; // best stars per game id (0-3)
   plays: Record<string, number>;
@@ -77,6 +78,27 @@ export function record(id: string, correct: boolean, assisted = false): void {
   m[id] = r;
   write(MK, m);
 }
+/** A word that has been shown (picture + sound) but not yet asked: it graduates from stage 0 without moving up a box. */
+export function markSeen(id: string): void {
+  const m = M();
+  if (m[id]) return;
+  m[id] = { box: 0, right: 0, wrong: 0, last: Date.now(), s: 1 };
+  write(MK, m);
+}
+/**
+ * Where a word is in the picture-first ladder:
+ *  0 NEW      – picture + sound, no written word
+ *  1 LISTEN   – sound only, pick the picture
+ *  2 PIC+WORD – see the picture, pick / read the written word
+ *  3 WORD     – written Spanish ⇄ English, no picture help
+ * A miss drops a box, so a word the child stumbles on comes back with pictures again.
+ */
+export function stageOf(id: string): 0 | 1 | 2 | 3 {
+  const r = rec(id);
+  if (!r.s && r.right + r.wrong === 0) return 0;
+  if (r.box <= 1) return 1;
+  return r.box === 2 ? 2 : 3;
+}
 export function masteredCount(): number {
   return Object.values(M()).filter((r) => r.box >= 3).length;
 }
@@ -118,7 +140,7 @@ export function weakWords(n = 8): Word[] {
 export function pickWords(n: number, from: Word[] = pool(), exclude: string[] = []): Word[] {
   const left = from.filter((w) => !exclude.includes(w.id) && w.es.length <= 22 && w.en.length <= 26);
   const out: Word[] = [];
-  const clash = (a: Word, b: Word) => a.es.toLowerCase() === b.es.toLowerCase() || a.en.toLowerCase() === b.en.toLowerCase();
+  const clash = (a: Word, b: Word) => a.es.toLowerCase() === b.es.toLowerCase() || a.en.toLowerCase() === b.en.toLowerCase() || (!!a.emoji && a.emoji === b.emoji);
   while (out.length < n && left.length) {
     const ws = left.map(weight);
     let r = Math.random() * ws.reduce((a, b) => a + b, 0);

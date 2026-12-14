@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { DH, DW, Engine, Session, type Dir, type Hud, type Prompt, type Result } from "./engine";
-import { HubScene, TitleScene, START_Y, NPCS, CROSS_Y, type Npc, type Zone } from "./hub";
+import { HubScene, TitleScene, START_Y, NPCS, CROSS_Y, ZONES, roadLevel, roadStatus, type Npc, type Zone } from "./hub";
 import { VillageScene } from "./village";
 import { LEVELS_PER_WORLD, WORLDS, levelKey, levelName, sel } from "./games/platformer";
 import { EXAMS, MISSIONS, OFFICIAL, type Mission } from "./missions";
@@ -53,6 +53,8 @@ export function QuestApp(): ReactNode {
   const [missionsOpen, setMissionsOpen] = useState(false);
   const [worldMap, setWorldMap] = useState(false);
   const levelPicked = useRef(false);
+  const roadRef = useRef<number | null>(null);
+  const [barrier, setBarrier] = useState<number | null>(null);
   const missionRef = useRef<Mission | null>(null);
   const [vill, setVill] = useState<{ v: Village; last: VObj | null; found: number; total: number } | null>(null);
   const focusRef = useRef<Word[] | null>(null);
@@ -66,6 +68,8 @@ export function QuestApp(): ReactNode {
     focusRef.current = null;
     missionRef.current = null;
     levelPicked.current = false;
+    roadRef.current = null;
+    setBarrier(null);
     returnVillage.current = null;
     setVill(null);
     setMissionsOpen(false);
@@ -87,6 +91,7 @@ export function QuestApp(): ReactNode {
         },
         celeste: () => { setCeleste(true); say(T.celeste); },
         village: (v) => { h.setFrozen(true); enterVillageRef.current(v.id); },
+        barrier: (k) => { h.setFrozen(true); setBarrier(k); say(roadStatus(k).ready ? T.roadReady : T.roadClosed); },
       },
       lastY.current,
       atVillage,
@@ -130,6 +135,7 @@ export function QuestApp(): ReactNode {
         s.stars[id] = Math.max(s.stars[id] ?? 0, r.stars);
         s.plays[id] = (s.plays[id] ?? 0) + 1;
         s.last[id] = Date.now();
+        if (id === "aventura" && roadRef.current != null && r.win) { const k = roadRef.current; if ((s.road ?? 0) <= k) { s.road = k + 1; s.coins += 25; } }
         if (id === "aventura" && r.win) { const lk = levelKey(sel.world, sel.level), lv = (s.lv ??= {}); lv[lk] = Math.max(lv[lk] ?? 0, Math.max(1, r.stars)); }
         // 🎁 a treasure chest for a perfect game: always the first perfect in each game, later now and then
         let chest: { es: string; en: string } | undefined;
@@ -163,6 +169,16 @@ export function QuestApp(): ReactNode {
       },
     }, focusRef.current);
   }, []);
+
+  /** The road between two zones IS a level: a side-scrolling run through the pilgrim's platformer world. */
+  const startRoad = useCallback((k: number) => {
+    const { world, level } = roadLevel(k);
+    sel.world = world; sel.level = level;
+    levelPicked.current = true;
+    roadRef.current = k;
+    setBarrier(null);
+    startGame("aventura");
+  }, [startGame]);
 
   const enterVillage = useCallback((id: string) => {
     const e = eng.current, v = VILLAGE_BY_ID[id];
@@ -204,7 +220,8 @@ export function QuestApp(): ReactNode {
       scene: () => e.scene, games: GAMES.map((g) => g.id),
       npcs: NPCS, crossY: CROSS_Y, villages: VILLAGES,
       pickLevel: (w: number, n: number) => { sel.world = w; sel.level = n; levelPicked.current = true; startGame("aventura"); },
-      unlockAll: () => ALL_WORDS.forEach((w) => { for (let i = 0; i < 3; i++) record(w.id, true); }),
+      unlockAll: () => { ALL_WORDS.forEach((w) => { for (let i = 0; i < 3; i++) record(w.id, true); }); S().road = 10; },
+      road: (k: number) => startRoad(k), setRoad: (r: number) => { S().road = r; hub.current?.setRoad(r); },
     };
     return () => { e.stop(); eng.current = null; };
   }, [goHub, startGame]);
@@ -292,7 +309,7 @@ export function QuestApp(): ReactNode {
                     ); })}
                   </div>
                 )}
-                {!dialog && !shop && !path && !missionsOpen && !settings && !cross && !celeste && (
+                {!dialog && barrier == null && !shop && !path && !missionsOpen && !settings && !cross && !celeste && (
                   <div className="absolute bottom-4 left-0 right-0 text-center text-[22px] font-bold text-white drop-shadow-[0_2px_4px_rgba(0,0,0,.6)]">
                     Toca el camino para caminar · Busca a la gente con ❗
                   </div>
@@ -355,12 +372,12 @@ export function QuestApp(): ReactNode {
                   ))}
                 </div>
                 <div className="mt-4 flex flex-wrap justify-center gap-3">
-                  {result.gameId === "aventura" && result.win && sel.level + 1 < LEVELS_PER_WORLD && <button className={`${btn} bg-amber-400 text-amber-950`} onClick={() => { sel.level++; startGame("aventura"); }}>⏭ Siguiente nivel</button>}
-                  {result.gameId === "aventura" && result.win && sel.level + 1 >= LEVELS_PER_WORLD && sel.world + 1 < WORLDS.length && <button className={`${btn} bg-amber-400 text-amber-950`} onClick={() => { sel.world++; sel.level = 0; startGame("aventura"); }}>🌍 Mundo siguiente</button>}
-                  {result.gameId === "aventura" && <button className={BTN2} onClick={() => { levelPicked.current = false; setWorldMap(true); setResult(null); }}>🗺️ Niveles</button>}
+                  {result.gameId === "aventura" && roadRef.current == null && result.win && sel.level + 1 < LEVELS_PER_WORLD && <button className={`${btn} bg-amber-400 text-amber-950`} onClick={() => { sel.level++; startGame("aventura"); }}>⏭ Siguiente nivel</button>}
+                  {result.gameId === "aventura" && roadRef.current == null && result.win && sel.level + 1 >= LEVELS_PER_WORLD && sel.world + 1 < WORLDS.length && <button className={`${btn} bg-amber-400 text-amber-950`} onClick={() => { sel.world++; sel.level = 0; startGame("aventura"); }}>🌍 Mundo siguiente</button>}
+                  {result.gameId === "aventura" && roadRef.current == null && <button className={BTN2} onClick={() => { levelPicked.current = false; setWorldMap(true); setResult(null); }}>🗺️ Niveles</button>}
                   <button className={BTN1} onClick={() => startGame(result.gameId)}>▶ Otra vez</button>
-                  <button className={`${btn} bg-sky-500 text-white`} onClick={() => setPicker(true)}>🎮 Otro juego</button>
-                  <button className={BTN2} onClick={() => (returnVillage.current ? enterVillage(returnVillage.current) : goHub())}>{returnVillage.current ? "🏘️ A la aldea" : "🛤️ Al camino"}</button>
+                  {roadRef.current == null && <button className={`${btn} bg-sky-500 text-white`} onClick={() => setPicker(true)}>🎮 Otro juego</button>}
+                  <button className={BTN2} onClick={() => (returnVillage.current ? enterVillage(returnVillage.current) : goHub())}>{returnVillage.current ? "🏘️ A la aldea" : roadRef.current != null && result.win ? "🛤️ ¡Seguir el camino!" : "🛤️ Al camino"}</button>
                 </div>
               </Panel>
             )}
@@ -381,6 +398,36 @@ export function QuestApp(): ReactNode {
                 <div className="mt-4 text-center"><button className={BTN2} onClick={() => setPicker(false)}>Volver</button></div>
               </Panel>
             )}
+
+            {/* ------------------------------------------------ CLOSED ROAD */}
+            {barrier != null && screen === "hub" && (() => {
+              const st = roadStatus(barrier), next = ZONES[Math.min(barrier + 1, ZONES.length - 1)], lv = roadLevel(barrier);
+              const close = () => { setBarrier(null); hub.current?.setFrozen(false); };
+              return (
+                <div className="absolute inset-x-3 bottom-3 rounded-[28px] bg-white/97 p-5 shadow-2xl">
+                  <div className="flex items-center gap-3">
+                    <div className="text-[52px]">🚧</div>
+                    <div className="min-w-0 flex-1">
+                      <div className="text-[30px] font-extrabold leading-tight text-rose-700">{st.ready ? "¡El camino sigue!" : "El camino está cerrado"}</div>
+                      <Gloss en={st.ready ? "The road goes on!" : "The road is closed"} />
+                    </div>
+                    <button aria-label="Escuchar" className="h-[56px] w-[56px] shrink-0 rounded-full bg-teal-500 text-[28px] text-white shadow-[0_4px_0_#0f766e]" onClick={() => say(st.ready ? T.roadReady : T.roadClosed)}>🔊</button>
+                  </div>
+                  <div className="mt-2 text-[24px] font-bold text-slate-700">Adelante: {next.es}</div>
+                  <div className="mt-1 flex items-center gap-2 text-[26px] font-extrabold text-slate-800">
+                    <span>1️⃣ Juega aquí</span>
+                    <span className="flex gap-1">{Array.from({ length: st.need }).map((_, i) => <span key={i} className={i < st.have ? "text-amber-400" : "text-slate-300"}>★</span>)}</span>
+                    <span className="text-[20px] font-bold text-slate-500">{Math.min(st.have, st.need)}/{st.need}</span>
+                  </div>
+                  {!st.ready && <div className="mt-1 text-[21px] font-semibold text-slate-600">Habla con: {st.todo.slice(0, 4).join(" · ")}</div>}
+                  <div className={`mt-2 text-[26px] font-extrabold ${st.ready ? "text-emerald-700" : "text-slate-400"}`}>2️⃣ Corre el tramo {st.ready ? "🏃" : "🔒"} <span className="text-[19px] font-bold text-slate-500">Mundo {lv.world + 1}-{lv.level + 1}</span></div>
+                  <div className="mt-3 flex flex-wrap gap-3">
+                    <button disabled={!st.ready} className={`${btn} ${st.ready ? "bg-emerald-500 text-white" : "bg-slate-200 text-slate-400"}`} onClick={() => startRoad(barrier)}>🏃 ¡Correr!</button>
+                    <button className={BTN2} onClick={close}>Seguir explorando</button>
+                  </div>
+                </div>
+              );
+            })()}
 
             {/* ------------------------------------------------ DIALOG */}
             {dialog && def && screen === "hub" && (

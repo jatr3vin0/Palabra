@@ -60,6 +60,27 @@ export const NPCS: Npc[] = [
   { id: "vigilante", name: "Pastor Vigilante", game: "canon", y: 330, side: -1, look: L(5, { robe: "#4a7ab8" }), greet: { es: "Vigila bien y apunta.", en: "Watch well and aim." } },
   { id: "sincero", name: "Pastor Sincero", game: "pesca", y: 250, side: 1, look: L(2, { robe: "#3a9a9a" }), greet: { es: "El lago está tranquilo. Pesca con calma.", en: "The lake is calm. Fish calmly." } },
 ];
+/** How many road stretches the pilgrim has cleared (0..10). Stretch k lets him pass from zone k into zone k+1. */
+export const ROAD_STRETCHES = ZONES.length - 1;
+export function zoneStops(k: number): { npcs: Npc[]; vills: Village[] } {
+  const z = ZONES[k];
+  return { npcs: NPCS.filter((n) => n.y >= z.y0 && n.y < z.y1), vills: VILLAGES.filter((v) => v.gate.y >= z.y0 && v.gate.y < z.y1) };
+}
+/** What the pilgrim must do before the road ahead of zone k opens: play a couple of the stops here, then run the stretch. */
+export function roadStatus(k: number): { have: number; need: number; total: number; ready: boolean; todo: string[] } {
+  const { npcs, vills } = zoneStops(k);
+  const st = S().stars, vd = S().vdone ?? [];
+  const played = npcs.filter((n) => (st[n.game] ?? 0) > 0), left = npcs.filter((n) => !((st[n.game] ?? 0) > 0));
+  const vplayed = vills.filter((v) => vd.includes(v.id)), vleft = vills.filter((v) => !vd.includes(v.id));
+  const total = npcs.length + vills.length, have = played.length + vplayed.length;
+  const need = Math.min(k === 0 ? 1 : 2, total);
+  return { have, need, total, ready: have >= need, todo: [...left.map((n) => n.name), ...vleft.map((v) => v.title.es)] };
+}
+/** Which platformer level the road stretch k is played on: spread over the 32 levels so the road gets harder as you go. */
+export function roadLevel(k: number): { world: number; level: number } {
+  const d = Math.min(31, Math.round(k * 3.1));
+  return { world: Math.floor(d / 4), level: d % 4 };
+}
 export const CROSS_Y = 2330;
 export const CELESTE_Y = 90;
 export const START_Y = 5480;
@@ -82,6 +103,7 @@ export type HubHooks = {
   crossDone(): void;
   celeste(): void;
   village(v: Village): void;
+  barrier(k: number): void;
 };
 
 // ---------------------------------------------------------------- scenery
@@ -184,6 +206,9 @@ export class HubScene implements Scene {
   banner = 0;
   look: () => Look;
   vnear: string | null = null;
+  limitY = 0;
+  road = 0;
+  barrierFired = false;
   constructor(public hooks: HubHooks, startY?: number, atVillage?: string) {
     this.vnear = atVillage ?? null;
     if (startY != null) { this.py = this.ty = startY; this.px = this.tx = pathX(startY); }
@@ -191,15 +216,29 @@ export class HubScene implements Scene {
     this.cam = clamp(this.py - 640, 0, WH - DH);
     this.zone = zoneAt(this.py);
     this.crossFired = S().stage >= 1;
+    this.setRoad(S().road ?? 0);
+    if (this.py < this.limitY) { this.py = this.ty = this.limitY + 60; this.px = this.tx = pathX(this.py); }
+  }
+  /** The road is closed ahead of zone `r` until its stretch has been run. */
+  setRoad(r: number): void {
+    this.road = clamp(r, 0, ROAD_STRETCHES);
+    if (this.road >= ROAD_STRETCHES) this.limitY = 0;
+    else { // the barricade sits just past the zone's last stop, so everyone in the zone stays reachable
+      const { npcs, vills } = zoneStops(this.road);
+      const top = Math.min(...npcs.map((n) => n.y), ...vills.map((v) => v.gate.y), Infinity);
+      this.limitY = Math.min(ZONES[this.road].y0 + 36, top - 90);
+    }
+    this.barrierFired = false;
   }
   setFrozen(f: boolean): void { this.frozen = f; if (f) { this.tx = this.px; this.ty = this.py; } }
   down(p: Pt): void {
     if (this.frozen || this.crossT >= 0) return;
     const wx = p.x, wy = p.y + this.cam;
     const n = NPCS.find((n) => Math.hypot(this.npcX(n) - wx, n.y - 40 - wy) < 70);
-    if (n) { this.tx = this.npcX(n) - n.side * 60; this.ty = n.y + 6; this.near = null; return; }
+    if (n && n.y > this.limitY + 20) { this.tx = this.npcX(n) - n.side * 60; this.ty = n.y + 6; this.near = null; return; }
+    if (this.limitY > 0 && wy < this.limitY + 30) this.barrierFired = false; // tapping the closed road re-opens its sign
     this.tx = clamp(wx, 40, 680);
-    this.ty = clamp(wy, 60, WH - 30);
+    this.ty = Math.max(this.limitY, clamp(wy, 60, WH - 30));
   }
   dir(): void {}
   gateX(v: Village): number { return clamp(pathX(v.gate.y) + v.gate.side * 210, 80, 640); }
@@ -229,6 +268,11 @@ export class HubScene implements Scene {
         if (Math.abs(dx) > 3) this.face = dx > 0 ? 1 : -1;
         this.walk = 1;
       } else this.walk = Math.max(0, this.walk - dt * 6);
+    }
+    if (this.py < this.limitY) { this.py = this.limitY; this.ty = Math.max(this.ty, this.limitY); }
+    if (this.limitY > 0 && this.crossT < 0 && !this.frozen) {
+      if (this.py <= this.limitY + 24 && !this.barrierFired && this.walk < 0.9) { this.barrierFired = true; this.tx = this.px; this.ty = this.py; this.hooks.barrier(this.road); }
+      else if (this.py > this.limitY + 110) this.barrierFired = false;
     }
     this.cam += (clamp(this.py - 640, 0, WH - DH) - this.cam) * Math.min(1, dt * 5);
     const z = zoneAt(this.py);
@@ -308,6 +352,7 @@ export class HubScene implements Scene {
     const me = this.look();
     th.push({ y: this.py, f: () => person(g, this.px, this.py - this.cam, 1.0, me, this.t, { walk: this.walk, face: this.face, fall: this.crossT >= 0 ? clamp(this.crossT / 1.8, 0, 1) : S().stage >= 1 ? 0 : 0, glow: this.crossT >= 0 }) });
     th.sort((a, b) => a.y - b.y).forEach((o) => o.f());
+    if (this.limitY > 0) this.drawBarrier(g);
     // cross: robe flash
     if (this.crossT >= 0 && this.crossT < 2.6) { g.fillStyle = `rgba(255,250,200,${Math.max(0, Math.sin(this.crossT * 1.2)) * 0.35})`; g.fillRect(0, 0, DW, DH); }
     // vignette
@@ -322,6 +367,42 @@ export class HubScene implements Scene {
       if (S().immersion < 2) txt(g, this.zone.en, DW / 2, 276, { size: 26, color: "#ffe9a3", stroke: "rgba(25,35,80,.9)", sw: 7 });
       g.restore();
     }
+  }
+  /** The closed road: fog over everything beyond, and a barricade across the path. */
+  private drawBarrier(g: CanvasRenderingContext2D): void {
+    const by = this.limitY - 26 - this.cam; // screen y of the barricade
+    const ahead = ZONES[Math.min(this.road + 1, ZONES.length - 1)];
+    if (by > 0) {
+      const fog = lin(g, 0, 0, 0, by, [[0, "rgba(14,20,52,.88)"], [0.7, "rgba(20,28,70,.72)"], [1, "rgba(30,40,90,.38)"]]);
+      g.fillStyle = fog; g.fillRect(0, 0, DW, Math.min(by, DH));
+    }
+    if (by < -120 || by > DH + 120) return;
+    const x = pathX(this.limitY - 26);
+    g.save();
+    g.fillStyle = "rgba(0,0,0,.28)"; g.beginPath(); g.ellipse(x, by + 6, 150, 16, 0, 0, 6.283); g.fill();
+    // thorn bushes either side
+    for (const sx of [-1, 1]) for (let i = 0; i < 4; i++) {
+      const bx = x + sx * (118 + i * 34), bw = 38 - i * 3;
+      g.fillStyle = i % 2 ? "#3c6b2f" : "#2c5424"; g.beginPath(); g.ellipse(bx, by - 6, bw, 24 + (i % 2) * 6, 0, 0, 6.283); g.fill();
+      g.strokeStyle = "#7a4a2a"; g.lineWidth = 3;
+      for (let k = -2; k <= 2; k++) { g.beginPath(); g.moveTo(bx + k * 10, by - 18); g.lineTo(bx + k * 12, by - 40 - (k % 2) * 6); g.stroke(); }
+    }
+    // posts + rails with warning stripes
+    g.fillStyle = "#6a4528"; g.fillRect(x - 124, by - 92, 18, 96); g.fillRect(x + 106, by - 92, 18, 96);
+    for (const ry of [-74, -40]) {
+      g.save(); g.beginPath(); g.rect(x - 128, by + ry, 256, 22); g.clip();
+      g.fillStyle = "#fff6e0"; g.fillRect(x - 128, by + ry, 256, 22);
+      g.fillStyle = "#e5483a"; for (let i = -2; i < 12; i++) { g.beginPath(); g.moveTo(x - 128 + i * 30, by + ry + 22); g.lineTo(x - 128 + i * 30 + 15, by + ry + 22); g.lineTo(x - 128 + i * 30 + 37, by + ry); g.lineTo(x - 128 + i * 30 + 22, by + ry); g.fill(); }
+      g.restore();
+      g.strokeStyle = "rgba(60,30,10,.7)"; g.lineWidth = 3; g.strokeRect(x - 128, by + ry, 256, 22);
+    }
+    // sign
+    const pulse = 1 + Math.sin(this.t * 4) * 0.05;
+    g.translate(x, by - 128); g.scale(pulse, pulse);
+    rr(g, -118, -34, 236, 62, 16); g.fillStyle = "#fff6c8"; g.fill(); g.strokeStyle = "#8a5a2b"; g.lineWidth = 5; g.stroke();
+    txt(g, "🚧 Camino cerrado", 0, -12, { size: 24, color: "#6a2a12" });
+    txt(g, `→ ${ahead.es}`, 0, 12, { size: 17, color: "#25305a" });
+    g.restore();
   }
   private drawGate(g: CanvasRenderingContext2D, v: Village, sy: number): void {
     const x = this.gateX(v), done = (S().vdone ?? []).includes(v.id), got = S().villages?.[v.id]?.length ?? 0;

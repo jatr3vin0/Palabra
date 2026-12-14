@@ -6,6 +6,7 @@
  */
 import packs from "~/content/packs/a0-packs.json";
 import cur from "./data/curriculum.json";
+import picsJson from "./data/pics.json";
 import { VILLAGES } from "./villageData";
 
 /** `emoji` is "" for words with no honest picture: those are drilled with text-only questions. `u` = curriculum unit. */
@@ -124,6 +125,9 @@ for (const w of (cur as { words: Array<{ id: string; es: string; en: string; say
 const EARLY = ["hola", "buenos días", "buenas tardes", "buenas noches", "adiós", "hasta luego", "por favor", "gracias", "mucho gusto"];
 const early = EARLY.map((e) => ladder.find((w) => w.es === e)).filter((w): w is Word => !!w);
 export const ALL_WORDS: Word[] = [...mundo.slice(0, START.length), ...early, ...mundo.slice(START.length), ...aldeas, ...ladder.filter((w) => !early.includes(w))];
+// Pictures for the ladder: only words with an honest picture get one (see data/pics.txt); the rest are taught with sound + meaning.
+const PIC_OF = picsJson as Record<string, string>;
+for (const w of ALL_WORDS) if (!w.emoji) w.emoji = PIC_OF[w.es.toLowerCase()] ?? "";
 export const UNITS: Unit[] = [
   { id: MUNDO, cefr: "A0", title: "Palabras de mi mundo", n: mundo.length, verse: null },
   { id: ALDEAS, cefr: "A0", title: "Aldeas del camino", n: aldeas.length, verse: null },

@@ -358,7 +358,7 @@ for (const [v, n] of [...perVoice.entries()].sort()) console.log(`  ${v}: ${n} c
 function phonemizeEs(text: string): string {
   let raw: string;
   try {
-    raw = execFileSync("espeak-ng", ["-q", "--ipa=3", "-v", "es", text], {
+    raw = execFileSync("espeak-ng", ["-q", "--ipa=3", "-v", process.env.ESPEAK_VOICE ?? "es-419", text], {
       encoding: "utf8",
       maxBuffer: 1024 * 1024,
     });

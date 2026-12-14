@@ -11,7 +11,7 @@
 import { FX, shuffle, type Look } from "./draw";
 import { drawItem } from "./draw";
 import { perks } from "./armor";
-import { pickWords, pool, record, S, weakWords } from "./store";
+import { markSeen, pickWords, pool, record, S, stageOf, weakWords } from "./store";
 import type { Word } from "./words";
 import { notifyUserGesture, speakSpanish, stopSpeaking } from "~/lib/voice";
 
@@ -272,6 +272,7 @@ export class Session implements GameCtx {
   hintsLeft: number;
   cur: Word | null = null;
   private curMode: Mode = "w2p";
+  private curStage: 0 | 1 | 2 | 3 = 3;
   scene: Scene;
   correct = 0;
   wrong = 0;
@@ -337,7 +338,7 @@ export class Session implements GameCtx {
     };
     // STUCK WORDS FOLLOW THE CHILD: words missed repeatedly come back as the target in whatever game is
     // being played, until they stick (box ≥ 3). Picture-only games can only carry stuck words that have a picture.
-    const clash = (a: Word, b: Word) => a.es.toLowerCase() === b.es.toLowerCase() || a.en.toLowerCase() === b.en.toLowerCase();
+    const clash = (a: Word, b: Word) => a.es.toLowerCase() === b.es.toLowerCase() || a.en.toLowerCase() === b.en.toLowerCase() || (!!a.emoji && a.emoji === b.emoji);
     const stuck = weakWords(16).filter((w) => !avoid.includes(w.id) && src.includes(w) && (!asked || w.emoji));
     let ws: Word[];
     if (stuck.length && n > 1 && Math.random() < 0.55) {
@@ -347,18 +348,28 @@ export class Session implements GameCtx {
       ws = rest.length === n - 1 ? [t, ...rest] : draw(wantPic && pics.length >= n ? pics : src);
     } else ws = draw(wantPic && pics.length >= n ? pics : src);
     const allPic = ws.every((w) => w.emoji);
-    let mode: Mode = o.mode ?? (wantPic && allPic ? (Math.random() < 0.5 ? "w2p" : "p2w") : Math.random() < 0.5 ? "w2e" : "e2w");
-    if (!allPic && (mode === "w2p" || mode === "p2w")) mode = mode === "w2p" ? "w2e" : "e2w";
     const target = ws[0];
+    const st = stageOf(target.id);
+    const r01 = Math.random();
+    // PICTURE-FIRST: new words are met as a picture + sound (no written word); then sound → picture; then picture → written
+    // word; only then plain written Spanish ⇄ English. Words with no honest picture are met as word + meaning.
+    let mode: Mode;
+    if (o.mode) mode = o.mode;
+    else if (allPic) mode = st <= 1 ? "w2p" : st === 2 ? "p2w" : r01 < 0.35 ? "w2p" : r01 < 0.6 ? "p2w" : r01 < 0.8 ? "w2e" : "e2w";
+    else mode = st <= 1 ? "w2e" : r01 < 0.5 ? "w2e" : "e2w";
+    if (!allPic && (mode === "w2p" || mode === "p2w")) mode = mode === "w2p" ? "w2e" : "e2w";
     this.cur = target;
+    this.curStage = st;
     this.assisted = false;
     this.hintOn = false;
     this.setPrompt(
-      mode === "w2p" || mode === "w2e"
-        ? { say: target.es, es: target.es, en: mode === "w2p" ? target.en : undefined }
-        : mode === "p2w"
-          ? { say: target.es, emoji: target.emoji, en: target.en }
-          : { say: target.es, sub: target.en },
+      mode === "w2p"
+        ? st === 0 ? { say: target.es, emoji: target.emoji } : st === 1 ? { say: target.es } : { say: target.es, es: target.es, en: target.en }
+        : mode === "w2e"
+          ? { say: target.es, es: target.es, en: st <= 1 ? target.en : undefined }
+          : mode === "p2w"
+            ? { say: target.es, emoji: target.emoji, en: st >= 2 ? undefined : target.en }
+            : { say: target.es, sub: target.en },
     );
     this.curMode = mode;
     // English → Spanish: speaking the Spanish now would give the answer away; it is spoken once answered.
@@ -369,8 +380,12 @@ export class Session implements GameCtx {
   answer(correct: boolean, x: number, y: number, word?: { id: string; es: string; en: string; emoji: string }, soft = false): void {
     if (this.over) return;
     const w = word ?? this.cur;
+    // A word's first meeting hands the child the answer (picture or gloss shown): it counts as "seen", not as a score.
+    const meet = !!w && w === this.cur && this.curStage === 0 && (this.curMode === "w2p" || this.curMode === "w2e");
+    if (meet) soft = true;
     if (w) {
-      record(w.id, correct, this.assisted);
+      if (meet) markSeen(w.id);
+      else record(w.id, correct, this.assisted);
       const pr = this.practiced.get(w.id) ?? { id: w.id, es: w.es, en: w.en, emoji: w.emoji, right: 0, wrong: 0 };
       if (correct) pr.right++;
       else pr.wrong++;
@@ -382,7 +397,9 @@ export class Session implements GameCtx {
       this.combo++;
       this.score += 10 + Math.min(this.combo, 10) * 2;
       this.fx.burst(x, y, "#ffd93d", 18);
-      if (!this.def.exam) this.fx.popup(x, y - 20, this.combo >= 3 ? `¡x${this.combo}!` : "¡Bien!", "#ffffff");
+      // Early on the written word appears only now, after the child has matched the sound to the picture.
+      const reveal = w && !this.def.exam && (meet || this.curStage <= 1) ? w.es : null;
+      if (!this.def.exam) this.fx.popup(x, y - 20, this.combo >= 3 ? `¡x${this.combo}!` : reveal ?? "¡Bien!", "#ffffff");
       sfx("good");
       if (this.curMode === "e2w" && w) this.say(w.es);
       this.assisted = false;
@@ -391,6 +408,7 @@ export class Session implements GameCtx {
       this.wrong++;
       this.combo = 0;
       if (soft) { this.fx.popup(x, y - 20, "Casi…", "#ffd1a1"); sfx("bad"); } else this.loseLife(x, y);
+      if (w && !this.def.exam && this.curStage <= 1) this.fx.popup(x, y - 62, w.es, "#ffffff");
       if (w && !this.over) window.setTimeout(() => !this.over && this.say(w.es), 350);
     }
     this.pushHud();

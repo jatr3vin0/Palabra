@@ -25,6 +25,10 @@ export const T = {
   examPass: "¡Aprobaste el examen! Muy bien, peregrino.",
   examFail: "Casi. Practica un poco más y vuelve a intentarlo.",
   villageLeave: "Volvemos al camino.",
+  roadClosed: "El camino está cerrado. Juega primero con la gente de aquí.",
+  roadReady: "El camino sigue. ¡Corre y salta hasta la bandera!",
+  roadOpen: "¡El camino está abierto! Sigue adelante, peregrino.",
+  roadFail: "Casi llegas. ¡Inténtalo otra vez!",
 } as const;
 
 export const npcLine = (name: string, greet: string) => `${name}. ${greet}`;
