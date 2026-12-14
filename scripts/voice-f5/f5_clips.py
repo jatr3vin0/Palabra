@@ -86,7 +86,7 @@ for idx, (v, text, f) in enumerate(jobs):
         gen = max(0.7, alex * (1.10 + 0.18 * att))
         w = outp + ".wav"
         _t = time.time()
-        f5.infer(ref_file=a.ref, ref_text=a.ref_text, gen_text=text, file_wave=w, remove_silence=False, seed=7 + att * 11, nfe_step=a.nfe,
+        f5.infer(ref_file=a.ref, ref_text=a.ref_text, gen_text=text.replace("¡", "").replace("¿", ""), file_wave=w,  # the inverted marks get vocalised as a stray sound remove_silence=False, seed=7 + att * 11, nfe_step=a.nfe,
                  fix_duration=(REF_DUR + gen) if len(text) <= a.max_chars else None, speed=1.0 if len(text) <= a.max_chars else 0.95 - 0.05 * att)
         tm["f5"] += time.time() - _t; _t = time.time()
         post(w, outp + ".try.mp3"); os.remove(w)
