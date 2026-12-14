@@ -4,6 +4,8 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 # works with bun or plain npm/node (Cloudflare Pages build images)
 if command -v bunx >/dev/null 2>&1; then RUN="bunx"; else RUN="npx --no-install"; fi
+# The standard: every word has a picture and a spoken clip (docs/VOICE.md). Fails the build otherwise.
+if command -v bun >/dev/null 2>&1; then bun scripts/check-words.ts; else echo "(bun not found: skipping the word check)"; fi
 $RUN vite build -c vite.quest.config.ts
 mv dist-quest/quest.html dist-quest/index.html
 cp -r public/voice-clips public/icons public/hero public/favicon.png dist-quest/

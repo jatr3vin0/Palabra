@@ -290,6 +290,11 @@ function clipFor(text: string, key?: string): string | null {
   return null;
 }
 
+/** True when a pre-generated clip exists for this exact text (narrator voice) — used by the "everything can be heard" audit. */
+export function hasClip(text: string): boolean {
+  return clipForQuiet(text) !== null;
+}
+
 /** clipFor WITHOUT the stats side effects — for QA logging at request time
  * (the queue branch) so hits/misses still count once, at delivery. */
 function clipForQuiet(text: string, key?: string): string | null {

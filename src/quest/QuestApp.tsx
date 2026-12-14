@@ -12,13 +12,14 @@ import { claimDaily, commit, currentUnit, ladder, markSeen, masteredCount, teach
 import { HERO_STAGES, heroStageOf, stageLine } from "./herostage";
 import { MATERIALS, MAX_TIER, PIECES, PIECE_BY_ID, check, costOf, gift, goalNeed, perks, setBonus, tierOf, upgradable, upgrade } from "./armor";
 import { person, pilgrimLook, SKINS, backdrop } from "./draw";
-import { speakSpanish, stopSpeaking, setClipRate, warmVoice } from "~/lib/voice";
+import { hasClip, speakSpanish, stopSpeaking, setClipRate, warmVoice } from "~/lib/voice";
+import { annotateSpeakable, sayTarget } from "./speakable";
 
 const FRIENDLY = ["globos", "topos", "cesta", "pesca", "canon", "parejas", "conecta", "carriles"];
 type Screen = "boot" | "title" | "hub" | "play" | "result" | "village";
 const say = (t: string) => speakSpanish(t);
 const Gloss = ({ en, className = "" }: { en?: string; className?: string }) =>
-  en && S().immersion < 2 ? <div className={`text-[20px] font-semibold text-slate-500 ${className}`}>{en}</div> : null;
+  en && S().immersion < 2 ? <div data-en className={`text-[20px] font-semibold text-slate-500 ${className}`}>{en}</div> : null;
 
 const btn = "pointer-events-auto rounded-2xl px-6 py-3 text-[26px] font-extrabold shadow-[0_5px_0_rgba(0,0,0,.22)] active:translate-y-[3px] active:shadow-[0_2px_0_rgba(0,0,0,.22)] transition";
 const BTN1 = `${btn} bg-emerald-500 text-white hover:bg-emerald-400`;
@@ -74,6 +75,7 @@ export function QuestApp(): ReactNode {
     levelPicked.current = false;
     roadRef.current = null;
     setBarrier(null);
+    setTeach(null);
     if (!dailyChecked.current) { dailyChecked.current = true; const d = claimDaily(); if (d) { setDaily(d); window.setTimeout(() => say(T.daily), 400); } }
     returnVillage.current = null;
     setVill(null);
@@ -234,10 +236,13 @@ export function QuestApp(): ReactNode {
       npcs: NPCS, crossY: CROSS_Y, villages: VILLAGES,
       pickLevel: (w: number, n: number) => { sel.world = w; sel.level = n; levelPicked.current = true; startGame("aventura"); },
       unlockAll: () => { ALL_WORDS.forEach((w) => { for (let i = 0; i < 3; i++) record(w.id, true); }); S().road = 10; },
-      road: (k: number) => startRoad(k), lesson: (g: string) => playWithLesson(g), setRoad: (r: number) => { S().road = r; hub.current?.setRoad(r); },
+      road: (k: number) => startRoad(k), closeAll: () => { setSettings(false); setShop(false); setPath(false); setMissionsOpen(false); setForge(null); setDaily(null); setTeach(null); setBarrier(null); setCross(null); setCeleste(false); setDialog(null); hub.current?.setFrozen(false); }, uiLines: () => (box.current ? [...new Set(annotateSpeakable(box.current))] : []), hasClip, lesson: (g: string) => playWithLesson(g), setRoad: (r: number) => { S().road = r; hub.current?.setRoad(r); },
     };
     return () => { e.stop(); eng.current = null; };
   }, [goHub, startGame]);
+
+  // EVERYTHING YOU CAN READ, YOU CAN HEAR: mark every visible Spanish text (tap = speak). See speakable.ts.
+  useEffect(() => { if (box.current) annotateSpeakable(box.current); });
 
   // The lesson card plays itself: each word is shown as a picture first, then spoken and written, one after the other.
   useEffect(() => {
@@ -272,7 +277,7 @@ export function QuestApp(): ReactNode {
   const exitGame = () => { stopSpeaking(); goHub(); };
 
   return (
-    <div ref={box} className="fixed inset-0 flex items-center justify-center overflow-hidden bg-gradient-to-b from-sky-900 via-indigo-900 to-slate-900 select-none touch-none">
+    <div ref={box} onClick={(e) => { const t = sayTarget(e.target); if (t) say(t); }} className="fixed inset-0 flex items-center justify-center overflow-hidden bg-gradient-to-b from-sky-900 via-indigo-900 to-slate-900 select-none touch-none">
       <div style={{ width: DW * scale, height: DH * scale }} className="relative">
         <div style={{ width: DW, height: DH, transform: `scale(${scale})`, transformOrigin: "0 0" }} className="absolute left-0 top-0 overflow-hidden rounded-[28px] bg-black shadow-2xl">
           <canvas ref={cv} style={{ width: DW, height: DH, display: "block", touchAction: "none" }} />
@@ -394,7 +399,7 @@ export function QuestApp(): ReactNode {
                 <div className="mt-1 flex max-h-[200px] flex-wrap justify-center gap-2 overflow-y-auto">
                   {result.practiced.map((w) => (
                     <button key={w.id} onClick={() => say(w.es)} className={`pointer-events-auto rounded-2xl px-3 py-1 text-[22px] font-bold shadow ${w.wrong ? "bg-orange-100 text-orange-800" : "bg-emerald-100 text-emerald-800"}`}>
-                      {w.emoji} {w.es}{S().immersion < 2 ? <span className="ml-1 text-[16px] font-medium opacity-70">{w.en}</span> : null}
+                      {w.emoji} {w.es}{S().immersion < 2 ? <span data-en className="ml-1 text-[16px] font-medium opacity-70">{w.en}</span> : null}
                     </button>
                   ))}
                 </div>
@@ -455,7 +460,7 @@ export function QuestApp(): ReactNode {
                           <div className="flex h-[112px] items-center justify-center text-[88px] leading-none">{w.emoji || "🔤"}</div>
                           <div className={`mt-1 min-h-[64px] transition-opacity ${shown ? "opacity-100" : "opacity-0"}`}>
                             <div className="truncate text-[34px] font-extrabold text-slate-800">{w.es}</div>
-                            {S().immersion < 2 && <div className="text-[19px] font-semibold text-slate-500">{w.en}</div>}
+                            {S().immersion < 2 && <div data-en className="text-[19px] font-semibold text-slate-500">{w.en}</div>}
                           </div>
                         </button>
                       );
@@ -484,13 +489,13 @@ export function QuestApp(): ReactNode {
                     </div>
                     <button aria-label="Escuchar" className="h-[56px] w-[56px] shrink-0 rounded-full bg-teal-500 text-[28px] text-white shadow-[0_4px_0_#0f766e]" onClick={() => say(st.ready ? T.roadReady : T.roadClosed)}>🔊</button>
                   </div>
-                  <div className="mt-2 text-[24px] font-bold text-slate-700">Adelante: {next.es}</div>
+                  <div className="mt-2 flex flex-wrap items-center gap-x-2 text-[24px] font-bold text-slate-700"><span>Adelante:</span><span className="text-indigo-700">{next.es}</span></div>
                   <div className="mt-1 flex items-center gap-2 text-[26px] font-extrabold text-slate-800">
                     <span>1️⃣ Juega aquí</span>
                     <span className="flex gap-1">{Array.from({ length: st.need }).map((_, i) => <span key={i} className={i < st.have ? "text-amber-400" : "text-slate-300"}>★</span>)}</span>
                     <span className="text-[20px] font-bold text-slate-500">{Math.min(st.have, st.need)}/{st.need}</span>
                   </div>
-                  {!st.ready && <div className="mt-1 text-[21px] font-semibold text-slate-600">Habla con: {st.todo.slice(0, 4).join(" · ")}</div>}
+                  {!st.ready && <div className="mt-1 flex flex-wrap items-center gap-x-2 text-[21px] font-semibold text-slate-600"><span>Habla con:</span>{st.todo.slice(0, 4).map((n) => <span key={n} className="rounded-full bg-indigo-50 px-2 text-indigo-700">{n}</span>)}</div>}
                   <div className={`mt-2 text-[26px] font-extrabold ${st.ready ? "text-emerald-700" : "text-slate-400"}`}>2️⃣ Corre el tramo {st.ready ? "🏃" : "🔒"} <span className="text-[19px] font-bold text-slate-500">Mundo {lv.world + 1}-{lv.level + 1}</span></div>
                   <div className="mt-3 flex flex-wrap gap-3">
                     <button disabled={!st.ready} className={`${btn} ${st.ready ? "bg-emerald-500 text-white" : "bg-slate-200 text-slate-400"}`} onClick={() => startRoad(barrier)}>🏃 ¡Correr!</button>
@@ -525,11 +530,11 @@ export function QuestApp(): ReactNode {
                     {goals.map(([n, es, en, coins]) => (
                       <div key={n} className={`flex items-center gap-2 rounded-xl px-3 py-1 text-[22px] font-bold ${best >= n ? "bg-amber-100 text-amber-800" : "bg-slate-50 text-slate-600"}`}>
                         <span className="w-[72px] text-[24px] text-amber-400">{"★".repeat(n)}<span className="text-slate-300">{"★".repeat(3 - n)}</span></span>
-                        <span className="min-w-0 flex-1 truncate">{es}{S().immersion < 2 && <span className="ml-1 text-[15px] font-medium opacity-60">{en}</span>}</span>
+                        <span className="min-w-0 flex-1 truncate">{es}{S().immersion < 2 && <span data-en className="ml-1 text-[15px] font-medium opacity-60">{en}</span>}</span>
                         <span>{best >= n ? "✔" : `+${coins}🪙`}</span>
                       </div>
                     ))}
-                    {(S().stars[def.id] ?? 0) < 3 && <div className="px-1 text-[17px] font-semibold text-fuchsia-700">🎁 La primera vez que consigas ★★★ ganas un cofre del tesoro.</div>}
+                    {(S().stars[def.id] ?? 0) < 3 && <div className="px-1 text-[17px] font-semibold text-fuchsia-700">🎁 La primera vez que consigas las tres estrellas ganas un cofre del tesoro.</div>}
                   </div>
                   <div className="mt-3 flex gap-3">
                     <button className={`${BTN1} flex-1`} onClick={() => { stopSpeaking(); playWithLesson(def.id); }}>¡Jugar! ▶</button>
@@ -661,7 +666,7 @@ export function QuestApp(): ReactNode {
             {settings && (
               <Panel>
                 <div className="text-center text-[38px] font-extrabold text-slate-800">Ajustes ⚙️</div>
-                <div className="mt-3 text-[24px] font-bold text-slate-600">Ayuda en inglés / English help</div>
+                <div className="mt-3 text-[24px] font-bold text-slate-600">Ayuda en inglés</div><Gloss en="English help" />
                 <div className="mt-1 flex flex-wrap justify-center gap-2">
                   {["Mucho", "Algo", "Poco", "Nada"].map((l, i) => (
                     <button key={l} className={`${btn} ${S().immersion === i ? "bg-emerald-500 text-white" : "bg-white text-slate-700"} !text-[22px]`} onClick={() => { S().immersion = i as 0 | 1 | 2 | 3; commit(); re(); }}>{l}</button>
@@ -767,7 +772,7 @@ function Camino({ onClose, say }: { onClose: () => void; say: (t: string) => voi
           {weak.length === 0 && <div className="text-[20px] text-slate-500">¡Ninguna todavía! / None yet</div>}
           {weak.map((w) => (
             <button key={w.id} className="rounded-full bg-rose-100 px-3 py-1 text-[22px] font-bold text-rose-800" onClick={() => say(w.es)}>
-              {w.emoji} {w.es} <span className="text-[16px] font-medium opacity-70">{w.en}</span>
+              {w.emoji} {w.es} <span data-en className="text-[16px] font-medium opacity-70">{w.en}</span>
             </button>
           ))}
         </div>
@@ -911,7 +916,7 @@ function Armory({ onClose, re, onForge }: { onClose: () => void; re: () => void;
                   <div className="min-w-0 flex-1 leading-tight">
                     <div className="text-[23px] font-extrabold text-slate-800">{d.es}</div>
                     <div className="text-[18px] font-bold text-teal-700">{tier ? `${MATERIALS[tier - 1].emoji} ${MATERIALS[tier - 1].name} · ${d.perk(tier).es}` : "Todavía no la tienes"}</div>
-                    {s.immersion < 2 && <div className="text-[14px] text-slate-500">{d.en} · {tier ? d.perk(tier).en : "not yet yours"} · {d.verse}</div>}
+                    {s.immersion < 2 && <div data-en className="text-[14px] text-slate-500">{d.en} · {tier ? d.perk(tier).en : "not yet yours"} · {d.verse}</div>}
                   </div>
                 </button>
                 <div className="mt-1 flex gap-1">{Array.from({ length: MAX_TIER }).map((_, k) => <div key={k} className={`h-2.5 flex-1 rounded-full ${k < tier ? (k === MAX_TIER - 1 ? "bg-amber-400" : "bg-emerald-400") : "bg-slate-300"}`} />)}</div>

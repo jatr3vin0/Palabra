@@ -4,6 +4,8 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 OUT=dist-preview
+# The standard: every word has a picture and a spoken clip (docs/VOICE.md). Fails the build otherwise.
+if command -v bun >/dev/null 2>&1; then bun scripts/check-words.ts; else echo "(bun not found: skipping the word check)"; fi
 bunx vite build -c vite.quest.config.ts --base=./ --outDir "$OUT"
 mv "$OUT/quest.html" "$OUT/index.html"
 cp public/favicon.png "$OUT/"

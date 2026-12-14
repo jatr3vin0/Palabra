@@ -7,11 +7,13 @@ import { ALL_WORDS, NUMBERS, PHRASES, UNITS } from "./words";
 import { VILLAGES } from "./villageData";
 import { ALL_MISSIONS } from "./missions";
 import { LEVELS_PER_WORLD, WORLDS, levelName } from "./games/platformer";
+import uiLines from "./data/ui-lines.json";
 import { T, chestLine, howLine, npcLine, pieceLine, touchLine, upgradeLine, winLine } from "./spoken";
 
 /** Every distinct line the quest can speak (coins 0–60 covers any win). */
 export function questLines(): string[] {
   const out = new Set<string>(Object.values(T));
+  for (const l of uiLines as string[]) out.add(l); // every visible UI text (collected by scripts/ui-audit.cjs)
   for (const w of [...ALL_WORDS, ...NUMBERS]) out.add(w.es);
   for (const p of PHRASES) {
     out.add(p.es);
