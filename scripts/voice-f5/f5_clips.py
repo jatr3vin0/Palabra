@@ -1,0 +1,92 @@
+#!/usr/bin/env python3
+"""Regenerate the quest's voice clips with F5-TTS Spanish, cloning the "Alex" reference voice.
+
+Why not plain F5: it guesses a clip's length from its text length and cuts short words off ("La cas…"). We instead take the
+length from the existing Kokoro clip of the same line (its real prosody), then verify every result with a Whisper
+transcription and retry / fall back to the original clip when it does not say the line.
+
+  python f5_clips.py --manifest ../../public/voice-clips/manifest.json --orig /path/to/original/voice-clips --out /path/to/out \
+        --voices narrator,villagerM,elder,villain,scripture [--shard 0/2] [--limit 50]
+
+Needs: pip install f5-tts transformers soundfile ; ffmpeg ; weights jpgallegoar/F5-Spanish (CC-BY-NC 4.0 — non commercial).
+Resumable: results.jsonl in --out records each line; finished lines are skipped.
+"""
+import argparse, difflib, json, os, re, subprocess, sys, time, unicodedata
+import soundfile as sf
+
+ap = argparse.ArgumentParser()
+ap.add_argument("--manifest", required=True); ap.add_argument("--orig", required=True); ap.add_argument("--out", required=True)
+ap.add_argument("--voices", default="narrator,villagerM,villagerF,elder,villain,scripture,hero,heroine,child")
+ap.add_argument("--max-chars", type=int, default=140, help="longer lines use F5's own length estimate instead of the Kokoro prior"); ap.add_argument("--shard", default="0/1"); ap.add_argument("--limit", type=int, default=0)
+ap.add_argument("--nfe", type=int, default=24); ap.add_argument("--threads", type=int, default=0)
+ap.add_argument("--ref", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "ref_alex.wav"))
+ap.add_argument("--ref-text", default="Me llamo Ana y tengo siete años. El camino es largo, pero Dios es bueno.")
+ap.add_argument("--state", default="", help="f5-state.json: lines already verified with F5 are skipped")
+ap.add_argument("--only", default="", help="JSON list of texts to (re)do, for testing")
+a = ap.parse_args()
+import torch
+if a.threads: torch.set_num_threads(a.threads)
+from huggingface_hub import hf_hub_download
+from f5_tts.api import F5TTS
+from transformers import pipeline
+
+ck = hf_hub_download("jpgallegoar/F5-Spanish", "model_1250000.safetensors"); vc = hf_hub_download("jpgallegoar/F5-Spanish", "vocab.txt")
+f5 = F5TTS(model="F5TTS_Base", ckpt_file=ck, vocab_file=vc, device="cpu")
+# bf16 transformer weights: ~3x faster on CPUs with AMX/AVX512-bf16 (the ODE solver and vocoder stay fp32)
+_m = f5.ema_model; _m.transformer = _m.transformer.to(torch.bfloat16); _orig = _m.transformer.forward
+_cast = lambda x: x.to(torch.bfloat16) if torch.is_tensor(x) and x.is_floating_point() else x
+_m.transformer.forward = lambda *x, **k: _orig(*[_cast(i) for i in x], **{kk: _cast(v) for kk, v in k.items()}).float()
+asr = pipeline("automatic-speech-recognition", model="openai/whisper-small", device=-1, torch_dtype=torch.bfloat16)
+REF_DUR = sf.info(a.ref).duration
+
+def norm(s):
+    s = unicodedata.normalize("NFD", s.lower()); s = "".join(c for c in s if unicodedata.category(c) != "Mn")
+    return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9ñ ]", " ", s)).strip()
+def dur(p):
+    return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p], capture_output=True, text=True).stdout or 0)
+def post(w, mp3):
+    af = ("silenceremove=start_periods=1:start_silence=0.04:start_threshold=-42dB,areverse,"
+          "silenceremove=start_periods=1:start_silence=0.10:start_threshold=-42dB,areverse,"
+          "loudnorm=I=-18:TP=-2:LRA=9,apad=pad_dur=0.06")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", w, "-af", af, "-ac", "1", "-ar", "24000", "-b:a", "64k", mp3], check=True)
+def check(mp3, text):
+    t = asr(mp3, generate_kwargs={"language": "spanish", "task": "transcribe", "max_new_tokens": 10 + 2 * len(text)})["text"]  # capped: Whisper loops on near-empty audio
+    return difflib.SequenceMatcher(None, norm(t), norm(text)).ratio(), t
+
+man = json.load(open(a.manifest))["clips"]; voices = a.voices.split(",")
+jobs = sorted([(v, t, f) for v in voices for t, f in man.get(v, {}).items()], key=lambda j: (len(j[1]), j[2]))  # short lines (the vocabulary) first
+if a.only: keep = set(json.loads(a.only)); jobs = [j for j in jobs if j[1] in keep] or [("narrator", t, "x/%d.mp3" % i) for i, t in enumerate(keep)]
+k, n = map(int, a.shard.split("/")); jobs = jobs[k::n]
+if a.limit: jobs = jobs[: a.limit]
+os.makedirs(a.out, exist_ok=True); resf = os.path.join(a.out, f"results-{k}.jsonl")
+done = {json.loads(l)["file"] for l in open(resf)} if os.path.exists(resf) else set()
+if a.state and os.path.exists(a.state):
+    st = json.load(open(a.state)).get("clips", {})
+    done |= {f for (_, t, f) in jobs if st.get(f, {}).get("status") == "f5" and st[f].get("text") == t}
+t0 = time.time(); fails = 0
+for idx, (v, text, f) in enumerate(jobs):
+    if f in done: continue
+    orig = os.path.join(a.orig, f); alex = dur(orig) if os.path.exists(orig) else max(0.6, 0.075 * len(text))
+    outp = os.path.join(a.out, f); os.makedirs(os.path.dirname(outp), exist_ok=True)
+    best = (-1, ""); ok = False; tries = 0; tm = {"f5": 0.0, "post": 0.0, "asr": 0.0}
+    for att in range(3):
+        tries += 1
+        gen = max(0.7, alex * (1.10 + 0.18 * att))
+        w = outp + ".wav"
+        _t = time.time()
+        f5.infer(ref_file=a.ref, ref_text=a.ref_text, gen_text=text, file_wave=w, remove_silence=False, seed=7 + att * 11, nfe_step=a.nfe,
+                 fix_duration=(REF_DUR + gen) if len(text) <= a.max_chars else None, speed=1.0 if len(text) <= a.max_chars else 0.95 - 0.05 * att)
+        tm["f5"] += time.time() - _t; _t = time.time()
+        post(w, outp + ".try.mp3"); os.remove(w)
+        tm["post"] += time.time() - _t; _t = time.time()
+        score, heard = check(outp + ".try.mp3", text); tm["asr"] += time.time() - _t
+        if score > best[0]: best = (score, heard); os.replace(outp + ".try.mp3", outp)
+        else: os.remove(outp + ".try.mp3")
+        need = 0.5 if len(norm(text)) <= 3 else 0.85 if len(norm(text)) <= 8 else 0.80
+        if score >= need: ok = True; break
+    if not ok:
+        fails += 1
+        if os.path.exists(outp) and best[0] < 0.6: os.remove(outp)  # too wrong to ship: keep the original clip
+    open(resf, "a").write(json.dumps({"file": f, "voice": v, "text": text, "ok": ok, "score": round(best[0], 2), "heard": best[1], "tries": tries, "t": {k: round(v, 1) for k, v in tm.items()}, "alex": round(alex, 2), "dur": round(dur(outp), 2) if os.path.exists(outp) else 0}, ensure_ascii=False) + "\n")
+    if (idx + 1) % 10 == 0: print(f"{idx+1}/{len(jobs)} · {(time.time()-t0)/(idx+1):.1f}s/clip · {fails} unverified", flush=True)
+print("done", len(jobs), "clips", round((time.time() - t0) / 60, 1), "min", flush=True)

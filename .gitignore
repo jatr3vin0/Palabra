@@ -7,3 +7,6 @@ dist/
 build/evidence-gate/
 dist-quest/
 dist-preview/
+
+.venv-f5/
+.voice-f5-out/

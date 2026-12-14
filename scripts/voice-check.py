@@ -1,0 +1,37 @@
+#!/usr/bin/env python3
+"""The voice standard, enforced. Every spoken line must have a clip, and every clip must be an F5-verified one.
+
+  python3 scripts/voice-check.py [--strict] [--asr N]
+
+  exit 2  a line in the manifest has no clip file, or the manifest lists text with no state (run scripts/voice.sh)
+  exit 1  (--strict) some lines are only Kokoro "fallback" clips or were never F5-processed
+  --asr N re-verifies N random clips with Whisper (needs .venv-f5) — a spot test of what is actually shipped
+Also runs the objective audio sanity check (scripts/check-voice-clips.py).
+"""
+import json, os, random, subprocess, sys
+root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+cl = os.path.join(root, "public", "voice-clips")
+man = json.load(open(os.path.join(cl, "manifest.json")))["clips"]
+sp = os.path.join(cl, "f5-state.json")
+st = json.load(open(sp))["clips"] if os.path.exists(sp) else {}
+lines = [(v, t, f) for v, d in man.items() for t, f in d.items()]
+missing = [l for l in lines if not os.path.exists(os.path.join(cl, l[2]))]
+status = {"f5": [], "fallback": [], "never": []}
+for v, t, f in lines:
+    s = st.get(f)
+    status["f5" if s and s["status"] == "f5" and s["text"] == t else "fallback" if s and s["status"] == "fallback" else "never"].append((v, t, f))
+print(f"{len(lines)} spoken lines: {len(status['f5'])} F5-verified · {len(status['fallback'])} Kokoro fallback · {len(status['never'])} not yet F5-processed · {len(missing)} missing")
+for v, t, f in status["fallback"][:15]: print(f"   fallback [{v}] {t[:60]!r}  heard: {st[f].get('heard','')[:50]!r}")
+if "--asr" in sys.argv:
+    n = int(sys.argv[sys.argv.index("--asr") + 1]); py = os.path.join(root, ".venv-f5", "bin", "python")
+    sample = random.sample(status["f5"], min(n, len(status["f5"])))
+    code = "import sys,json,re,unicodedata,difflib;from transformers import pipeline;a=pipeline('automatic-speech-recognition',model='openai/whisper-small',device=-1)\n" \
+           "def nm(s):\n s=unicodedata.normalize('NFD',s.lower());s=''.join(c for c in s if unicodedata.category(c)!='Mn');return re.sub(r'\\s+',' ',re.sub(r'[^a-z0-9ñ ]',' ',s)).strip()\n" \
+           "bad=0\nfor v,t,f in json.load(sys.stdin):\n h=a(f,generate_kwargs={'language':'spanish'})['text'];r=difflib.SequenceMatcher(None,nm(h),nm(t)).ratio()\n if r<0.75: bad+=1;print('  ASR MISMATCH',repr(t[:50]),'->',repr(h[:50]),round(r,2))\nprint('ASR spot test:',len(json.load(open('/dev/null')) if False else []) or 'done','bad =',bad);sys.exit(1 if bad else 0)"
+    r = subprocess.run([py, "-c", code], input=json.dumps([(v, t, os.path.join(cl, f)) for v, t, f in sample]), text=True)
+    if r.returncode: sys.exit(1)
+rc = subprocess.run([sys.executable, os.path.join(root, "scripts", "check-voice-clips.py")]).returncode
+if missing or rc: print("FAIL: missing or broken clips — run scripts/voice.sh"); sys.exit(2)
+if "--strict" in sys.argv and (status["fallback"] or status["never"]):
+    print("FAIL (--strict): every spoken line must be F5-verified — run scripts/voice.sh, then fix any fallback lines (reword them or add a pronunciation override)"); sys.exit(1)
+print("OK")

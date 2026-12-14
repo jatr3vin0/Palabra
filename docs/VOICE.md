@@ -1,0 +1,26 @@
+# Voice — the standard
+
+**Every spoken line in Palabra is spoken by the F5 voice (a clone of "Alex") and verified by speech recognition.**
+This is enforced by `scripts/voice-check.py --strict` (also `bun run voice:check`), which `build-static.sh` / `build-preview.sh` run.
+
+## When you add or change anything spoken
+1. Put the text in `src/quest/spoken.ts` (or `corpus.ts` / the word / dialogue data) — never inline in a component.
+2. Run **`bun run voice`** (= `bash scripts/voice.sh`). It
+   1. builds the corpus + manifest and a quick Kokoro draft clip for each NEW line (`scripts/gen-voice-clips.ts`, Latin-American phonemes `es-419`),
+   2. speaks every line not yet verified with F5-TTS Spanish cloning `scripts/voice-f5/ref_alex.wav`, taking each clip's length from the draft
+      (this is what stops F5 cutting words off — plain F5 said only "La cas…" for "la casa blanca"),
+   3. checks each result with Whisper (retrying up to 3×; lines that still do not say the text stay as the Kokoro draft and are listed as `fallback`),
+   4. installs the verified clips into `public/voice-clips/` and records them in `public/voice-clips/f5-state.json`,
+   5. runs `voice-check.py --strict`.
+3. Fix any `fallback` lines it lists (reword, or spell the word differently for pronunciation), rerun, commit the new clips + state file.
+   `python3 scripts/voice-check.py --asr 50` re-verifies a random sample of what is actually shipped.
+
+## Facts to know
+* Model: `jpgallegoar/F5-Spanish` — **CC-BY-NC 4.0 (non-commercial)**. Fine for a free app; if Palabra is ever sold, swap the engine before shipping
+  (the pipeline is isolated in `scripts/voice-f5/`).
+* Reference voice: `scripts/voice-f5/ref_alex.wav` (5 s, generated from Kokoro `em_alex`, Apache-2.0). Change it and every clip should be regenerated
+  (delete `f5-state.json` and the clips' state; rerun).
+* Speed: ~14 s per clip per worker on a 4-core CPU with bf16 weights (AMX). `SHARDS=2 THREADS=2 bun run voice` (default). ~2,400 lines ≈ 5 h; new lines are fast.
+* Env quirks in sandboxes: Hugging Face downloads need `HF_HUB_DISABLE_XET=1` (set by the script).
+* All characters (hero, heroine, villagers…) use the same F5 voice for now; per-gender voices need a female reference clip (add a second `--ref` run per cast key).
+* Playback speed: Settings → "Voz lenta" plays clips at 0.8×.
