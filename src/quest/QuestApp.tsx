@@ -255,9 +255,14 @@ export function QuestApp(): ReactNode {
   }, [teach]);
 
   useLayoutEffect(() => {
+    const noZoom = (e: Event) => e.preventDefault(); // iOS pinch / double-tap zoom would magnify and crop the whole game
+    document.addEventListener("gesturestart", noZoom as EventListener);
+    document.addEventListener("gesturechange", noZoom as EventListener);
     const fit = () => {
       const b = box.current;
       if (!b) return;
+      const vv = window.visualViewport;
+      if (vv && vv.scale > 1.01) window.scrollTo(0, 0);
       const s = Math.min(b.clientWidth / DW, b.clientHeight / DH);
       setScale(s);
       eng.current?.setScale(s);
@@ -265,7 +270,8 @@ export function QuestApp(): ReactNode {
     fit();
     const ro = new ResizeObserver(fit);
     ro.observe(box.current!);
-    return () => ro.disconnect();
+    window.visualViewport?.addEventListener("resize", fit);
+    return () => { ro.disconnect(); window.visualViewport?.removeEventListener("resize", fit); document.removeEventListener("gesturestart", noZoom as EventListener); document.removeEventListener("gesturechange", noZoom as EventListener); };
   }, []);
 
   // ---------------------------------------------------------------- helpers
@@ -769,7 +775,7 @@ function Camino({ onClose, say }: { onClose: () => void; say: (t: string) => voi
         </div>
         <div className="mt-4 text-[26px] font-extrabold text-slate-800">💪 Palabras difíciles <span className="text-[18px] font-bold text-slate-500">(las repetimos en todos los juegos)</span></div>
         <div className="mt-2 flex flex-wrap gap-2">
-          {weak.length === 0 && <div className="text-[20px] text-slate-500">¡Ninguna todavía! / None yet</div>}
+          {weak.length === 0 && <div className="text-[20px] text-slate-500">¡Ninguna todavía!<Gloss en="None yet" /></div>}
           {weak.map((w) => (
             <button key={w.id} className="rounded-full bg-rose-100 px-3 py-1 text-[22px] font-bold text-rose-800" onClick={() => say(w.es)}>
               {w.emoji} {w.es} <span data-en className="text-[16px] font-medium opacity-70">{w.en}</span>

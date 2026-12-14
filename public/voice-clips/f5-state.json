@@ -1,0 +1,1902 @@
+{
+"version": 1,
+"engine": "f5-spanish (jpgallegoar/F5-Spanish), reference voice scripts/voice-f5/ref_alex.wav",
+"clips": {
+"narrator/4b61ef31c8d0f6451e459b8930aa55899b984991.mp3": {
+"text": "a",
+"status": "fallback",
+"score": 0.05,
+"heard": " a todos. Gracias a todos. Gracias a todos."
+},
+"narrator/0b50039ad2c3a3b818cbf3f870b36d47272cc4e9.mp3": {
+"text": "ve",
+"status": "fallback",
+"score": 0.0,
+"heard": " B."
+},
+"narrator/3dd2de998265a95b13ac33821a66899de50865b8.mp3": {
+"text": "mi",
+"status": "f5",
+"score": 1.0,
+"tries": 3
+},
+"narrator/5cfc25d259cba6dc815050eb99b67912b9774ba9.mp3": {
+"text": "es",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/74475047f6ddc4da5cf39e8211e5b4094b8fcebe.mp3": {
+"text": "Yo",
+"status": "fallback",
+"score": 0.04,
+"heard": " Subtítulos realizados por la comunidad de Amara.org"
+},
+"narrator/7b5bc606f249892cd76b7fc89f9adce566c1f4d9.mp3": {
+"text": "va",
+"status": "f5",
+"score": 0.5,
+"tries": 3
+},
+"narrator/b01831d2de4c8f98ea2f74609ce41c93504ec911.mp3": {
+"text": "no",
+"status": "fallback",
+"score": 0.04,
+"heard": " a todos. Gracias a todos. Gracias a todos. Gracias a todos"
+},
+"narrator/c964aaacdbc8b83bff63c56cf908f0bdca08b66a.mp3": {
+"text": "al",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/d4ce4f20ac000b345ef0e6eb183a895d4cf3a530.mp3": {
+"text": "Mi",
+"status": "fallback",
+"score": 0.04,
+"heard": " a todos. Gracias a todos. Gracias a todos. Gracias a todos"
+},
+"narrator/faabb98dd9bed22eddde641d0fd76a5fcc8becc0.mp3": {
+"text": "de",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/167bb5037e21d099415df1548300faacbd17184e.mp3": {
+"text": "oró",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/25c1b4c9a91fd9a5f5c988903881edf2e68261d1.mp3": {
+"text": "hay",
+"status": "f5",
+"score": 0.8,
+"tries": 1
+},
+"narrator/320770f626c338fc6a3f27bdb2bdfb6c5545e2d3.mp3": {
+"text": "tía",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/37e6353627fd1a152855749142ebf9b8536030a2.mp3": {
+"text": "tío",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/50ccfebfb8d7eebb550d27bc53761fe010f36c86.mp3": {
+"text": "paz",
+"status": "f5",
+"score": 0.67,
+"tries": 1
+},
+"narrator/5e1aea2e7cfc2d326f9dc8edb52404460be16457.mp3": {
+"text": "era",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/61a5189880beee94f7bec1f6a9a5eb3200bc219c.mp3": {
+"text": "sol",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/628f845cb860c7ec8c3f3692ea11eb512dc40339.mp3": {
+"text": "ojo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/68802b23ac6d5fbb2f266c30a44f855343d4ece6.mp3": {
+"text": "sus",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/7b119791138d92962b11d142d57aefe972eabd92.mp3": {
+"text": "vio",
+"status": "f5",
+"score": 0.67,
+"tries": 1
+},
+"narrator/7e6c60e67f87aeea0f93a23e282c681f0eba245d.mp3": {
+"text": "mis",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/87942f9804775ec54e767e752e4a73431884f2a0.mp3": {
+"text": "vas",
+"status": "f5",
+"score": 0.67,
+"tries": 1
+},
+"narrator/9e57859775d5c15372e6a8b9eb8fc61ba9ab99b6.mp3": {
+"text": "uva",
+"status": "f5",
+"score": 1.0,
+"tries": 3
+},
+"narrator/b4716e32598198aad4d69f1cfc35178283db4001.mp3": {
+"text": "lee",
+"status": "f5",
+"score": 0.8,
+"tries": 1
+},
+"narrator/bdbc9b2a7306719af442d96108785b05ec17254f.mp3": {
+"text": "uno",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/c589f3f51b713d2b6f74e11e277fea00f37c4b87.mp3": {
+"text": "red",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/d36d09e5382dd5310741af97a1121798d7232fae.mp3": {
+"text": "pan",
+"status": "f5",
+"score": 1.0,
+"tries": 2
+},
+"narrator/ef1e016523758174dcd8ca7711c79fa3a566f482.mp3": {
+"text": "Ana",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/f7445c408620e4e26c442f8f60369565e0c5f468.mp3": {
+"text": "dos",
+"status": "fallback",
+"score": 0.0,
+"heard": " 2."
+},
+"villagerF/969436483a9eeaca06ba8ef61ce485eefaef55df.mp3": {
+"text": "sur",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"villagerM/a2a0439e4ba1b94e181b506afd7cc6a70a6b277d.mp3": {
+"text": "luz",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/0118e84bd8bf5fc75a45dcc7e49f7afdcca030b6.mp3": {
+"text": "cayó",
+"status": "f5",
+"score": 1.0,
+"tries": 2
+},
+"narrator/097f28aebd3c544b98e8b4b310fe2a99c9b78718.mp3": {
+"text": "abre",
+"status": "f5",
+"score": 1.0,
+"tries": 2
+},
+"narrator/11ce1c6e1e2d782d26c7fd26d0150066a7560c9f.mp3": {
+"text": "malo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/12ee17085645ac5790c60003b4d645e900a111a3.mp3": {
+"text": "saco",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/19e49fa950e89fd12f7bd776c4ca5ee0d3ade7e7.mp3": {
+"text": "bebe",
+"status": "f5",
+"score": 1.0,
+"tries": 2
+},
+"narrator/22d41d8dcb1f578b2ebf6a51effd20e9e4b3fb1b.mp3": {
+"text": "ropa",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/24aed20c79d5a0ae22cfcdb5e37a88ce276b9be0.mp3": {
+"text": "lago",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/26a26103d6b22d39c7fae6105067c6d588e63946.mp3": {
+"text": "casa",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/2c81b5b57ccf206b41045e5f3eeb8bb53ef51a50.mp3": {
+"text": "dice",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/31d95d1023df6e99a89ba78cffc7e0ec9930ab2e.mp3": {
+"text": "ganó",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/385111fa4911171877b6e00df00409f9d8bffc96.mp3": {
+"text": "bebo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/5399f1c569457685f0b454ed9b8c08cb2c2f0a6e.mp3": {
+"text": "mano",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/6a498060b8b145e23c4166b263cf33e0b8cf5a64.mp3": {
+"text": "años",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/7004680f6897eccae50d6aa9ac58f136228592db.mp3": {
+"text": "mira",
+"status": "f5",
+"score": 1.0,
+"tries": 2
+},
+"narrator/786e5da4b3108eb55087201cdf53874800d00565.mp3": {
+"text": "mesa",
+"status": "f5",
+"score": 1.0,
+"tries": 3
+},
+"narrator/8b1064b9aa371741e4accb23c2cd01f4c8807910.mp3": {
+"text": "creó",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/8e43ff5b241161749425048472aa6fc9fc46e89b.mp3": {
+"text": "esta",
+"status": "f5",
+"score": 1.0,
+"tries": 2
+},
+"narrator/91c8a13052ccf30a022f7ec6067781c5a45ca8cf.mp3": {
+"text": "agua",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/9904fa14819312b7b6dc10d7aa1ae32fbd1b134d.mp3": {
+"text": "once",
+"status": "fallback",
+"score": 0.08,
+"heard": " y nos vemos en el próximo vídeo, ¡hasta la próxima!"
+},
+"narrator/9e43e552cbe8deaed444a4d645d9dac250772190.mp3": {
+"text": "esto",
+"status": "f5",
+"score": 1.0,
+"tries": 2
+},
+"narrator/a0a76768c57f20222c5e5a5eaa27095ee94af49d.mp3": {
+"text": "cero",
+"status": "f5",
+"score": 1.0,
+"tries": 3
+},
+"narrator/a6a35afeaff305a503c5590b628b12f862956b3b.mp3": {
+"text": "tuyo",
+"status": "f5",
+"score": 1.0,
+"tries": 2
+},
+"narrator/aef761a72a447a39c11a629b2c85c0b49a050ede.mp3": {
+"text": "caer",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/afa1a5c086e6dbc79bbe1c3eb76b99c69dbe31a1.mp3": {
+"text": "hola",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/b865546c05b474956991db5c016554f5b3972cdf.mp3": {
+"text": "muro",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/bde20d3ba2bd7b7478f436719b71d67651f8ea0d.mp3": {
+"text": "días",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/c0287ead3787e0b379c69f615eed4574cf2e08db.mp3": {
+"text": "boca",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/c2e09915d23a46c5f099b024616533a9b9937d31.mp3": {
+"text": "está",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/c5f28f9cffc083579c8736613b613aac85da35b4.mp3": {
+"text": "vivo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/ce4f8ac1400c8f6aca55e7b251591186ec6b87c9.mp3": {
+"text": "sano",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/d38450a266b293accc0267499b62ee6e25c93bbc.mp3": {
+"text": "ocho",
+"status": "f5",
+"score": 1.0,
+"tries": 3
+},
+"narrator/e08ffbd37c5cc70f5e661a4a18e16fa4be9cd890.mp3": {
+"text": "olla",
+"status": "fallback",
+"score": 0.57,
+"heard": " Oya."
+},
+"narrator/e173926a603b292d6e546d7d65b6a3ac4250f0f0.mp3": {
+"text": "doce",
+"status": "fallback",
+"score": 0.75,
+"heard": " ¡Dosé!"
+},
+"narrator/ebf8d7182bd9f7f8a60b23eeac48b6db5472ebfe.mp3": {
+"text": "fiel",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/f04499589a94eaa73cf7c33a3bb448972305aaf8.mp3": {
+"text": "cuál",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/f61d15e7112a3c32a7ae0fc865507e3627993d18.mp3": {
+"text": "flor",
+"status": "f5",
+"score": 0.89,
+"tries": 1
+},
+"narrator/ff188d45f4056952379cc8449e91ccc1333716c2.mp3": {
+"text": "aquí",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"scripture/e75d7686dffd2866216342176fb29255da87b6c0.mp3": {
+"text": "días",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"villagerF/1a6c56a3f80106643d53b7f2ae6514a8160e4a29.mp3": {
+"text": "roca",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"villagerF/c2695edb259e811e1d52c84b40ae0b7649b8d7a7.mp3": {
+"text": "este",
+"status": "f5",
+"score": 1.0,
+"tries": 3
+},
+"villagerM/b41cb17ee0b15337b88b50fb5bb3e96a8b49cd59.mp3": {
+"text": "creó",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/02b6d2424457ff9e9e15dfe642c760799bf06a49.mp3": {
+"text": "julio",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/05e0e50fa44973340c855abff0427d58f780235f.mp3": {
+"text": "Voces",
+"status": "fallback",
+"score": 0.55,
+"heard": " Bosses"
+},
+"narrator/08684fe0946927cd06d4789d4587ff590ccc7f05.mp3": {
+"text": "nunca",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/0b8103dafd47d251b9de7ef06051c90cea745e57.mp3": {
+"text": "llegó",
+"status": "fallback",
+"score": 0.6,
+"heard": " Diego."
+},
+"narrator/0ca37939b37fab988019e38c6fa360660b57e8dd.mp3": {
+"text": "madre",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/128410615dd5b8a5f8e22b67f8675aeed062935b.mp3": {
+"text": "oveja",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/1a25b8631a56aaf0839ffa18cc1aa58a892cd759.mp3": {
+"text": "queso",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/1eac34460a194e37f09bd252612d425ad4050a64.mp3": {
+"text": "fuego",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/20b2a1aabe5d9548c381e239314284aa08685e60.mp3": {
+"text": "ganar",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/225269d8a34342eb788b7506ecc084c5c005886c.mp3": {
+"text": "gritó",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/2791b19e72a80a4a4dbc104ca0f64749ff6ece70.mp3": {
+"text": "suelo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/2c5d041b82ed223c01f431f75fb2a72738caf487.mp3": {
+"text": "color",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/30a0ae8d07656c4d691acf64f5c81384e9f6a1fd.mp3": {
+"text": "plaza",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/3375b8d787d54b3dbec1a3dc8c85c1932e1f6405.mp3": {
+"text": "vende",
+"status": "fallback",
+"score": 0.8,
+"heard": " Bende."
+},
+"narrator/395ae92319dbef7b943b0089432a3c5ffa18eece.mp3": {
+"text": "trece",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/3f3691b8e69e08f996025a663d9a6441111b08d6.mp3": {
+"text": "lanzó",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/400603efe3015e39cf75ea5797c32b59f855231f.mp3": {
+"text": "débil",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/42f74d7238b37cb7e62838fe94adcfe762741596.mp3": {
+"text": "buena",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/47cca35589aa00d6f13f2ba1bb4575faa750ce7e.mp3": {
+"text": "viejo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/4b0af6f1d046610ca8c7fd73d70d35c7b6811300.mp3": {
+"text": "nieve",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/4dcd2e228cff199248ba197a653c6b0e6ccbfea2.mp3": {
+"text": "largo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/58ec43c069978078c02f9b24609fd7e793b1ef59.mp3": {
+"text": "doler",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/6052be6908bef035fbd8da087f2291e70c8808a5.mp3": {
+"text": "noche",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/639cea65011a4c704461a9a009f19f511fd2dc84.mp3": {
+"text": "recto",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/6915c9a75d07b15f8235a332ca35c53525fffb58.mp3": {
+"text": "viaje",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/6c981f98abfc311b22fe8fd9c5bfbd1ab2cea50c.mp3": {
+"text": "oeste",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/6f115bc7e6ac24fe6b97becf4fa05b25df2e5752.mp3": {
+"text": "la fe",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/721bfc9ed81b2315c999a19dbd8cbdbbf1e9fb48.mp3": {
+"text": "campo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/7493a7b2c606be9d7d2a302447129118326cddb3.mp3": {
+"text": "cielo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/773fab728e18380eddf29a87c353244d106d20da.mp3": {
+"text": "salió",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/7d5933b2cd0709382d2626275a40c6bae3364c07.mp3": {
+"text": "crece",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/80103ed69a321616a4b3874e9979edab17740f6b.mp3": {
+"text": "patio",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/82d7054fd8b0d20a868fc20284ab575e28537a7c.mp3": {
+"text": "abajo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/8363c6b3dc27feaea1640b8273771e5ec77f88da.mp3": {
+"text": "dobla",
+"status": "f5",
+"score": 1.0,
+"tries": 2
+},
+"narrator/841c64b43afe46a1c9b26b32acddff990b19690e.mp3": {
+"text": "nueve",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/857782dc96aa283577a30d7489ed5d1cc3a970cf.mp3": {
+"text": "quién",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/8ae6d496e8ccff0ff7d47ccf1711340ddbecf325.mp3": {
+"text": "estos",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/8db95fedf888724d03ba3c3f5d4495bcec9fcf3b.mp3": {
+"text": "huevo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/8e13bb438b8e0caa9903d7e80994d86884369982.mp3": {
+"text": "nuevo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/97d557b8dff765d369c10dfa67907dd86114fb23.mp3": {
+"text": "salir",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/984c7e3d8cb5d88d60efaa4ccb633bb345f993ad.mp3": {
+"text": "fecha",
+"status": "f5",
+"score": 1.0,
+"tries": 2
+},
+"narrator/9e28280afd1943221cb3d4ae3ccec0d6becf97d3.mp3": {
+"text": "libro",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/a56c1b1e9d527b37b26e87185a23aa8aea81c8eb.mp3": {
+"text": "miedo",
+"status": "f5",
+"score": 1.0,
+"tries": 2
+},
+"narrator/a8056aaf7aa91ef771c8584d2d767556db15a352.mp3": {
+"text": "curar",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/ae8a8be2a7cfe6f5aaec7626cfcc750338ea4184.mp3": {
+"text": "bueno",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/b5dc7d7c8e78a074aa796aad39fa8586a228f282.mp3": {
+"text": "silla",
+"status": "fallback",
+"score": 0.36,
+"heard": " See ya."
+},
+"narrator/ba21066fe921734839ddd8273ba594cbcbbaa72c.mp3": {
+"text": "árbol",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/c27188e923b3d25b6ab2446d7b114c9d37704dc1.mp3": {
+"text": "primo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/c6dd5aaf7b1b3858503a0ce94bb9c11528b542be.mp3": {
+"text": "brazo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/cf850a770e165fb8bbd79ada05e2398d0a02c05e.mp3": {
+"text": "techo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/d29ac5efd5af2372b24e97592b53e5b52700a2e2.mp3": {
+"text": "hacer",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/d9f670220ef4627d1062966fa5021694b4f1be88.mp3": {
+"text": "perro",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/de46233100aba14c0eb301de3db1b2bbf57d7a4d.mp3": {
+"text": "luego",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/e5631d7a7dc6b666242398222d923832ef260523.mp3": {
+"text": "gente",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/e9b6a535d2e87fb7cb8f759710dbe06fb0de7e4c.mp3": {
+"text": "estas",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/ea1d6667ebaf8aa0c5569689aac1eff52d4d4479.mp3": {
+"text": "peleó",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/ef1009c064fb21b825b07e44f5aa61a2743f364c.mp3": {
+"text": "lanza",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/efd9473255deeaac3503df351b57dd650d445b14.mp3": {
+"text": "llamó",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/f46c1f3f33587fd32833c905a89942153ef8a871.mp3": {
+"text": "barco",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/f5731fee05b7a9c46acdebc09ca3133ceae47569.mp3": {
+"text": "tiene",
+"status": "f5",
+"score": 1.0,
+"tries": 2
+},
+"narrator/fcf7443973f3bc95397de100c7acb61b0af1c80e.mp3": {
+"text": "plato",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"scripture/23b2bdf279775364c8e5cc45ebaeebec3698b092.mp3": {
+"text": "padre",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"scripture/742b2c27df7b922d981c88201ed53cbed6aac973.mp3": {
+"text": "hijos",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"scripture/f152228789c1cb25d4216917f7254d5d707d53d5.mp3": {
+"text": "noche",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"villagerF/5d19b0f4a6a8e3c61a73790c1a29efd02fe8c2f0.mp3": {
+"text": "hielo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"villagerF/aca747bbc3bc26d8a3154f343b1bbf2f071ac389.mp3": {
+"text": "barro",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"villagerF/cafcde58aeec5531ebfb1daab09b2aa1c50caed6.mp3": {
+"text": "norte",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"villagerM/1173e193c8237e4f3427e2cb04053b450a4051ff.mp3": {
+"text": "cielo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"villagerM/709c0edb282094b9a17156639cee7fb0f1849bb0.mp3": {
+"text": "¡uva!",
+"status": "f5",
+"score": 0.57,
+"tries": 1
+},
+"villagerM/cdf02f88f005eb2b52e0ef90cfecf6fd155ab202.mp3": {
+"text": "adiós",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/0284171279ea8686bc8ae3d03284eb7d4aa21a00.mp3": {
+"text": "oscuro",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/04867a5be25c9c6796537380394d467eb2758eaf.mp3": {
+"text": "fuerte",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/064a6ff7776e1c8be3a5067c431e153b26fead95.mp3": {
+"text": "colina",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/0b5e38f23d8511fd785143dbcf4f4cd9dcdaf38c.mp3": {
+"text": "rápido",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/1563fe6dacb33e28e7aabc3227f2a5480e621513.mp3": {
+"text": "cuesta",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/174d146b21826541115476a00ada51fdf644f87f.mp3": {
+"text": "camino",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/1d9732468be0a396b237bc930672708257344cd6.mp3": {
+"text": "barato",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/1fc4854ae2610d2cab28afbce89632308353dad5.mp3": {
+"text": "espada",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/20c09636623fe8ca5facd1386a5d6125e2ad1cad.mp3": {
+"text": "grande",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/264ed10329648548e4070a715608e22735eabcc3.mp3": {
+"text": "perdón",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/0638681aacf60c68413b9db30f5779c96a989e94.mp3": {
+"text": "La",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/28aa2d8f43eb7fce811eb5b60d08db107013be3c.mp3": {
+"text": "su",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/46db5c0a21f05a6cac26b15994b984e61493a768.mp3": {
+"text": "tu",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/6f1c627309334e689674972194bc695544080fbb.mp3": {
+"text": "Me",
+"status": "f5",
+"score": 1.0,
+"tries": 2
+},
+"narrator/7835de0f80e0fd4e9b2715e1a858f2dffa02328a.mp3": {
+"text": "El",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/9a133c53ae4c097aad310873b854f1df21f2a37a.mp3": {
+"text": "en",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/c4fc112c7d1afa293c6f02b535878d7fe77de4bc.mp3": {
+"text": "un",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/ccbbb5c911dc44ee52714db2d061ecd77379bba3.mp3": {
+"text": "da",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/eed2150e429a2964c115b36c05717fcc1670c176.mp3": {
+"text": "tú",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/0e1ef23bc52ad802e53ef8822575819656fcbc46.mp3": {
+"text": "voy",
+"status": "f5",
+"score": 0.67,
+"tries": 1
+},
+"narrator/19e5f7c91979a1d0f2802b1da508e71495a6827e.mp3": {
+"text": "ese",
+"status": "f5",
+"score": 0.8,
+"tries": 1
+},
+"narrator/2eaf731998ef8bba9c53ec606eea1f781b318621.mp3": {
+"text": "sur",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/35504394b03f6eb0ea27b8e8697af348d51a4e49.mp3": {
+"text": "van",
+"status": "f5",
+"score": 0.67,
+"tries": 1
+},
+"narrator/4e57ed19bc0e37bd882376eca81f6134a316aabd.mp3": {
+"text": "mío",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/596f04c88b00ec1b0fad6bb85f62bf2d019a3d47.mp3": {
+"text": "pez",
+"status": "f5",
+"score": 0.5,
+"tries": 1
+},
+"narrator/6077a1bdcbd8c769af7e5ce0e19c7e7b705b9994.mp3": {
+"text": "soy",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/61c7e5afe5bf72fbb11f3943f4a9a04861deb09a.mp3": {
+"text": "río",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/67fad468abf5b357d3011d306b6ffed907c9b132.mp3": {
+"text": "ven",
+"status": "f5",
+"score": 0.67,
+"tries": 1
+},
+"narrator/6ab466303db922b976c0f37ec744d58ff4fb0bc6.mp3": {
+"text": "esa",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/7c1d2f3a20f4372ec991ab84db036631d971381a.mp3": {
+"text": "día",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/80eca494eff5e735a8c595e1fc9f8101a104248b.mp3": {
+"text": "tus",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/8ee715fc0c539ddbe543449ad95fe826b4e564fd.mp3": {
+"text": "qué",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/b2255b569a1dea65e151a6d90107ec994bb9ad18.mp3": {
+"text": "muy",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/bb3fb5cc54d3c062cfafe485211835b28fdea8d7.mp3": {
+"text": "sal",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/c414a902e00f79ee148ecda017a69e6565abd132.mp3": {
+"text": "rey",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/ca638b70f718504888d22b98b8a411c1a3fe91b2.mp3": {
+"text": "luz",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/eed2570aa6b2891f011e7a96f9575d5da8ce9d1e.mp3": {
+"text": "ora",
+"status": "f5",
+"score": 0.86,
+"tries": 1
+},
+"narrator/f3afb3a6052fc26b9f708e2f7245e057c42b5651.mp3": {
+"text": "pie",
+"status": "f5",
+"score": 1.0,
+"tries": 2
+},
+"narrator/fe12e20f29da5ec4af6c3d4553058bbe002f745e.mp3": {
+"text": "hoy",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"villagerF/fb3609e403f997720d27db2675955ba9150e7023.mp3": {
+"text": "río",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/00c98c237a3bed2ecce1793473ae2e4debe29c0d.mp3": {
+"text": "diez",
+"status": "fallback",
+"score": 0.0,
+"heard": " 10."
+},
+"narrator/08b607554a113ce7bc59d0812f4d192902e5aa3d.mp3": {
+"text": "hora",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/0b1f1ef3ac2a81224cd6cad8fb41b7390df9636c.mp3": {
+"text": "miel",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/12e3d773730acbdcad4e5a437bee649ffea0b839.mp3": {
+"text": "león",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/16d67e9feb1c1f67838ba8e62603c11a509fcb44.mp3": {
+"text": "rojo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/19efa51bd34e80b219f4997abf72e4d8f5128beb.mp3": {
+"text": "cama",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/22f64afb64b4b9886fef834ad2041702aebf3d0c.mp3": {
+"text": "cómo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/258e5ae7e03d7f8a274dc9accf1c1a0c74639c6e.mp3": {
+"text": "frío",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/27bae9a0a80d23a6778c4214fba1bfa0f7a09eea.mp3": {
+"text": "bajó",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/31af8e7142107da2dae7c1d861fc168343d0caf8.mp3": {
+"text": "vive",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/35ad46afd47182cae3643bab1e8bf42d1a04e4b0.mp3": {
+"text": "como",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/40249875f2403d1aaf7fac5eb8d2cfa410d8126e.mp3": {
+"text": "tela",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/57b4dcb3356e1431abb5b2e8877de04469e84ecf.mp3": {
+"text": "ayer",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/6a9f157704a69e341a65d0c5bac0e3c71bab4293.mp3": {
+"text": "maíz",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/7468806fe07b52b7c7459ed5f57f6867a8817046.mp3": {
+"text": "gato",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/7ec4c4d041aca717ef1b15e9f5a6779a34ea616c.mp3": {
+"text": "suyo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/8bdafd3a51656f7e0c3e612e17558c24b73332df.mp3": {
+"text": "este",
+"status": "f5",
+"score": 1.0,
+"tries": 2
+},
+"narrator/9094295dae7f8ae2290e0df7d38f1433aa17c482.mp3": {
+"text": "nada",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/972b4c04cbb9e29ec43697e3b509a6daa3a880a0.mp3": {
+"text": "Dios",
+"status": "f5",
+"score": 0.86,
+"tries": 2
+},
+"narrator/9a6fea1138dc76bcafbc0d555db332a52867b454.mp3": {
+"text": "cree",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/9e85f65564ce8502e7ba115d9a5e2709ff706566.mp3": {
+"text": "mayo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/a2f75ca4753ae7bf3ec6b3289620b911474064b9.mp3": {
+"text": "seis",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/aad4919d641a37645e8a5f28302381f3a2501170.mp3": {
+"text": "caro",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/aefe748d5e61cccf58b9a89d0c318f2cc7c6ae5d.mp3": {
+"text": "luna",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/b5e620be382de32b2ba0e3f7b22d39d614ceb6ee.mp3": {
+"text": "hija",
+"status": "f5",
+"score": 1.0,
+"tries": 2
+},
+"narrator/b9a5a18e9655407f933ef93e3b5bb485b52e4c1d.mp3": {
+"text": "amor",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/bef0620be9f5360de79e65f14f11fd571c9f0dbe.mp3": {
+"text": "vaca",
+"status": "fallback",
+"score": 0.57,
+"heard": " Bac."
+},
+"narrator/c061ddc290334d355dcfb57abba001ef17c07989.mp3": {
+"text": "cara",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/c3e16a67ef8a811291f7dbd2393090c44f24d311.mp3": {
+"text": "roca",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/c74fa26d3ed4961aab26b03f2b559e0aefad1879.mp3": {
+"text": "seco",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/d291b9104c5ba951319953953b5ce07d4e2b48b6.mp3": {
+"text": "hijo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/d4b36dbf11d04b35483487de6bce8cc31b2dbbed.mp3": {
+"text": "toca",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/e0e05366b0087247330c85351323757cc95c3cfb.mp3": {
+"text": "come",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/e4eef1d7f7f78144dd7c72de62eb2727768fef71.mp3": {
+"text": "azul",
+"status": "f5",
+"score": 1.0,
+"tries": 2
+},
+"narrator/ec0ae0d2700b409a0580c1a6f31dd37064296d93.mp3": {
+"text": "eres",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/f5e6fefdd2b3acb64b6ba0a453daad28ed142cde.mp3": {
+"text": "tres",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/fee628d13186a919731172dd6a7cb6739e861de2.mp3": {
+"text": "cena",
+"status": "fallback",
+"score": 0.75,
+"heard": " Sena."
+},
+"scripture/c7e52b5fb18d6a87221f279c0146e74444f612ef.mp3": {
+"text": "Dios",
+"status": "f5",
+"score": 1.0,
+"tries": 3
+},
+"scripture/f14d1a92e7af570778bb8f9fa72f4fd0c1f8cb07.mp3": {
+"text": "casa",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"villagerF/4a4f8b5400881d6b0473aaec99a6942e792b9a16.mp3": {
+"text": "Dios",
+"status": "fallback",
+"score": 0.14,
+"heard": " ¡Suscríbete!"
+},
+"villagerM/8a141d078ad5d069c86114eb1fa0c62bb48f6ea8.mp3": {
+"text": "hola",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"villagerM/c34ed8a3eb1bf7dcd646489857a4e0cd0ca43469.mp3": {
+"text": "Dios",
+"status": "f5",
+"score": 0.86,
+"tries": 1
+},
+"narrator/03fd557adbb5cf0d6c77a5a448e525016e35a3ae.mp3": {
+"text": "cruza",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/06ad339464200200cf9920791051799fe7715d55.mp3": {
+"text": "llamo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/098dbdc284434a5f1628b511a5550d4ba10eb11f.mp3": {
+"text": "temer",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/0bb173e97954356b3cf80303a05745145b01fc9c.mp3": {
+"text": "leche",
+"status": "f5",
+"score": 1.0,
+"tries": 2
+},
+"narrator/0f92c912d149cff5fb506504bd7cf7ef175ffdfa.mp3": {
+"text": "lleva",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/133a378fee4de69bc9054cf40a114847a31d0bf9.mp3": {
+"text": "abril",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/1bd3aa7c788f0091ac6627a36f059b6268fd47fd.mp3": {
+"text": "dolor",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/1f7d0c0d1274ec53b6c8def59a49cae21a3f99f3.mp3": {
+"text": "sabio",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/21b2e5b7b69a33a5742c7c04da8227e1290ddb73.mp3": {
+"text": "PAUSA",
+"status": "fallback",
+"score": 0.67,
+"heard": " a U.S.A."
+},
+"narrator/26d09eb9f6620ef94795ab2284d312bcd38ae8b7.mp3": {
+"text": "cerca",
+"status": "f5",
+"score": 1.0,
+"tries": 2
+},
+"narrator/288cc5b7e2f1963d0ea3f01ac1dedeaa09f0e3b9.mp3": {
+"text": "están",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/2ca88310299ab75164a80a6f2df85f6746fae59f.mp3": {
+"text": "falda",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/32b3587d9e363e7cc4f2f049a5a9d35ecc5935cf.mp3": {
+"text": "dulce",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/350c907715352a5915fc97d47cd0cca6519cd44e.mp3": {
+"text": "subió",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/3cb6c6577fcf0b8efe9c685a6da5a1177f62b462.mp3": {
+"text": "valle",
+"status": "fallback",
+"score": 0.22,
+"heard": " Badi."
+},
+"narrator/400293efe6c80c375892d469a5174cc6b0ec1206.mp3": {
+"text": "usted",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/42b6160d1dcf6a2fea05f421a96e151c464249cf.mp3": {
+"text": "tarde",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/4762a586e52be9633948c30ba1d0e4fd6d340efd.mp3": {
+"text": "negar",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/497bdb85b367668f4437012ac70171389ccbd1c4.mp3": {
+"text": "barro",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/4bd173dcce5544b8533c8fec8acdfc97fbf68bc1.mp3": {
+"text": "pagar",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/574a9dcf909628fd7ad74e8f2fbacd1ee682ad71.mp3": {
+"text": "lunes",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/5cb507431dfa35857fcc9f6c7149fe128946b0a9.mp3": {
+"text": "enero",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/619ddf6d3e253b6783ec10ef2197b3c0549dcfaa.mp3": {
+"text": "otoño",
+"status": "f5",
+"score": 0.91,
+"tries": 1
+},
+"narrator/65ffebf6e3a52dcb9110c9a49ec91c5fe3bdc4e0.mp3": {
+"text": "creer",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/6a37d53d3c621588aabcd3e8e586d7d878b8fd03.mp3": {
+"text": "marzo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/6da0f63d3f5a21f89fa228fa8a2d33690078b2df.mp3": {
+"text": "sucio",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/71865a5bf59c88b5a8108fa66ddd2ce9aff63571.mp3": {
+"text": "burro",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/7447d40a3b5da6b7aaa5934d9a68ccebb3804481.mp3": {
+"text": "siete",
+"status": "fallback",
+"score": 0.0,
+"heard": " 7."
+},
+"narrator/761155a2d612e2058f0fd9d117bf7e4cd68e5caa.mp3": {
+"text": "verde",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/7c9b7ff132627f163d8897fe05f5c6e075e3b1b1.mp3": {
+"text": "entre",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/7e3b42fec8ab7d6ae10c0a7cd3e2957df8412091.mp3": {
+"text": "llave",
+"status": "fallback",
+"score": 0.44,
+"heard": " Javi."
+},
+"narrator/802f052e313acf32e85f9ec938e00ddff96e8a27.mp3": {
+"text": "honda",
+"status": "f5",
+"score": 0.89,
+"tries": 1
+},
+"narrator/82f4474bf7cf3d0f445cf6cfacd02a508cc0e0e9.mp3": {
+"text": "sobre",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/83e64e2d70c045e434a16e5682d002067dfb2023.mp3": {
+"text": "prima",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/84bdf8766c7741c38b4bed79e421318bb865f130.mp3": {
+"text": "hielo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/875dbc5211656ba19d4d9a588d28d9b8b052c6f2.mp3": {
+"text": "cueva",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/8daac2d24fecaf09dcaf7dea0717151931422342.mp3": {
+"text": "calle",
+"status": "f5",
+"score": 1.0,
+"tries": 3
+},
+"narrator/8dfe91bd62edf99721f4c787e4037aa777375ce3.mp3": {
+"text": "vamos",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/909af20d5a503f40b0cd8950da4bd669cec360ca.mp3": {
+"text": "lejos",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/9803f7ed63544ac08e0df7d1c07beb862e25c559.mp3": {
+"text": "junio",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/9c4c2d47d4de5c51103aca890b49181fd2d47c89.mp3": {
+"text": "sigue",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/a21b6709e19a1efd8b83fc4cb9603dd714f646ad.mp3": {
+"text": "cinco",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/a7d5fc9360ed0d23085ac32d6d69eee9d0a62e02.mp3": {
+"text": "amiga",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/ad570c5563080aab9215f15030c2f3f678c1c9d0.mp3": {
+"text": "habló",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/b2c9a46d616b5e9b6b5aeef44b05d4f136aad8cd.mp3": {
+"text": "necio",
+"status": "fallback",
+"score": 0.8,
+"heard": " Nicio."
+},
+"narrator/b65d5da20e8a4b700eaa6eedbe3cb117b7b8849e.mp3": {
+"text": "trigo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/c23604ba8c10db89b1ea1d4ed4a5751e452570cb.mp3": {
+"text": "fruta",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/c2ac9e29bb07f49af60971a646f0c606304656d9.mp3": {
+"text": "ahora",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/cd3bf075a285d4bbdf68ac02b4666ec2d9cc5d14.mp3": {
+"text": "dónde",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/d19b07ceba1994e0bec4b3a084c6f5a6f3d98aab.mp3": {
+"text": "nadie",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/d4da91be6458ae4a70462404c3b95b4c409b184a.mp3": {
+"text": "carro",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/da3ef7fc442d67d3b426879dd862892ce7ef9f69.mp3": {
+"text": "adiós",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/e179a1e924540f73e089e2e92a185d758515832a.mp3": {
+"text": "nariz",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/e5e3e7253e0a09d3d16a8d961f316377859abe83.mp3": {
+"text": "amigo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/e9ef713cb850aabb5d599719f5c42e62902d1ba7.mp3": {
+"text": "padre",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/eb4030a8ece991cac2629d2848c7cec017a2c620.mp3": {
+"text": "norte",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/efd732c990004dfdc3f796f336f34a14f0df9f44.mp3": {
+"text": "negro",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/f03e22a1a000405f02a81136cde4b6bdf1e25acc.mp3": {
+"text": "entró",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/f5397df1f60f19ae47b443a2557111e0916d4ab3.mp3": {
+"text": "cesta",
+"status": "fallback",
+"score": 0.8,
+"heard": " Sesta."
+},
+"narrator/fcca6086523dfe9ae509526ae949d67e97d7968b.mp3": {
+"text": "tengo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/ff7974eeff6b53964c1eada12a6e1d717f7bad6e.mp3": {
+"text": "pared",
+"status": "f5",
+"score": 1.0,
+"tries": 3
+},
+"scripture/3b0de63a1a75367b1ceabb1f0060a895a44aa82a.mp3": {
+"text": "llave",
+"status": "fallback",
+"score": 0.6,
+"heard": " Ya ve."
+},
+"scripture/94dc6f7244c9cb5e52c2904c24290ecc76d933e9.mp3": {
+"text": "cielo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"villagerF/0c937999775bd60fc0797990b6cd69010d4cc13e.mp3": {
+"text": "oeste",
+"status": "f5",
+"score": 1.0,
+"tries": 2
+},
+"villagerF/a8d6ecf085274664259cf95a0bc37edb34e80f0c.mp3": {
+"text": "árbol",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"villagerF/c24af2f63afedd0f175cce1bfb1111a77830bee5.mp3": {
+"text": "cielo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"villagerF/d2f49bed70af52db104c87bd9989155f8907dc5e.mp3": {
+"text": "campo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"villagerM/332855fa4333fee838099f747d9e7d7bc821ed9a.mp3": {
+"text": "¡pan!",
+"status": "f5",
+"score": 0.86,
+"tries": 3
+},
+"villagerM/8f60c930e57a11e5497124be8af1523c1617150b.mp3": {
+"text": "¡sal!",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/00b2070df8820150ea15c63a525ab885fc83e1c4.mp3": {
+"text": "volver",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/030837868143b3a87ede52690b98859575e67d65.mp3": {
+"text": "sábado",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/062397212ddd21014bcf12d1bb4a64284657bdc9.mp3": {
+"text": "piedra",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/0b3d7878a08e40ef7906548d1fc1614719441238.mp3": {
+"text": "escoge",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/0df8ae77b71ad090ed76fd16618e39fb57af00bd.mp3": {
+"text": "tierra",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/15d78c6d3344444551dc6aa59f09c36b82c24fa6.mp3": {
+"text": "abrigo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/1d0bf404770bff287a1fdb77be492e5fbcf9ca1c.mp3": {
+"text": "puerta",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/1ee62b55ef9decacae0b91c74a64db907a4711d1.mp3": {
+"text": "verano",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/2094a7749ce0d699c3ee92e443e9726dbef343a9.mp3": {
+"text": "bonita",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/2621f7a57a59131c9f6ea7df9d16d4293040240a.mp3": {
+"text": "escudo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/26f982a72d544f71751a949d0ed9cf45a91257a9.mp3": {
+"text": "pierna",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/2abcdc18222baced530f649949e862629ac33ba1.mp3": {
+"text": "duermo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/2f19c91a4227dbec10e743e52057cc48640794c9.mp3": {
+"text": "ayudar",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/3781131955b61e9710a1bfabee974a4fba1d5092.mp3": {
+"text": "la paz",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/3a0b2173ef902769e2307eb8cdec24a3bba8dbe1.mp3": {
+"text": "tiempo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/3e0da34292783f0a6140cbae16f859248a375fb1.mp3": {
+"text": "dentro",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/4076fa316394cebdf5856a1d181a5feba7e715f0.mp3": {
+"text": "viajar",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/43813f7da0d6e2ba73c54c7df91bc232a5d3f20b.mp3": {
+"text": "señala",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/4e63798ded18de7e9c9980692f1e0f9504c2311a.mp3": {
+"text": "además",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/4fc113b7add31a4597bd094c5a5edbdb830b6a06.mp3": {
+"text": "probar",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/581d7fe740bdf9f4e7dd323f864b5d54fb268656.mp3": {
+"text": "zapato",
+"status": "fallback",
+"score": 0.83,
+"heard": " sapato."
+},
+"narrator/5dafd9eebf9784547a8597ccf893bbc4241d78a0.mp3": {
+"text": "hombre",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/600b9467ba9d3679a00d3479be824e17b5ab8ef1.mp3": {
+"text": "cabeza",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+}
+}
+}
