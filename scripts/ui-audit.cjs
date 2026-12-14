@@ -35,17 +35,20 @@ const known = fs.existsSync(jsonPath) ? JSON.parse(fs.readFileSync(jsonPath, "ut
     await p.getByText("Soy un niño").click(); await p.getByText("Empezar el camino").click(); await wait(1500);
     await grab("daily gift");
     await p.getByText("Gracias").click().catch(() => {}); await wait(300);
-    await grab("hub");
-    await p.evaluate(() => window.__quest.scene().hooks.npc(window.__quest.npcs[0])); await wait(500); await grab("stop card");
+    await grab("journey map");
+    await p.evaluate(() => window.__quest.openStation(0)); await wait(500); await grab("station card");
+    await p.getByText("Camino").first().click().catch(() => {}); await wait(500); await grab("road dialog (locked)");
+    await back();
+    await p.evaluate(() => window.__quest.learn(0)); await p.evaluate(() => window.__quest.openStation(0)); await wait(400);
+    await p.getByText("Camino").first().click().catch(() => {}); await wait(500); await grab("road dialog (ready)");
     await back();
     await p.evaluate(() => window.__quest.lesson("globos")); await wait(1000); await grab("new-words lesson"); await wait(9000); await grab("new-words lesson (revealed)");
     await back();
-    await p.evaluate(() => { const h = window.__quest.scene(); h.py = h.limitY + 100; h.ty = h.limitY - 100; }); await wait(6500); await grab("closed road");
-    await back();
     for (const [label, screen] of [["Ajustes", "settings"], ["Armadura", "armory"], ["Misiones", "missions"], ["Mi camino", "my path"]]) { if (await clickLabel(label)) { await grab(screen); await back(); } }
-    await p.evaluate(() => { window.__quest.scene().hooks.crossDone(); }); await wait(500); await grab("cross story"); await back();
-    await p.evaluate(() => { window.__quest.scene().hooks.celeste(); }); await wait(500); await grab("celestial city"); await back();
-    await p.evaluate(() => { const v = window.__quest.villages[0]; window.__quest.scene().hooks.village(v); }); await wait(900); await grab("village");
+    await p.evaluate(() => window.__quest.setRoute(13)); await p.evaluate(() => window.__quest.arrive(13)); await wait(500); await grab("cross story"); await back();
+    await p.evaluate(() => window.__quest.arrive(40)); await wait(500); await grab("celestial city"); await back();
+    await p.evaluate(() => window.__quest.setRoute(8)); await p.evaluate(() => window.__quest.openStation(2)); await wait(400);
+    await p.getByText("Explorar").first().click().catch(() => {}); await wait(900); await grab("village");
     await back();
     await p.evaluate(() => window.__quest.play("globos")); await wait(1500); await grab("game: prompt + hud");
     await p.evaluate(() => window.__quest.solve()); for (let i = 0; i < 60; i++) { await wait(1500); if (await p.evaluate(() => !!window.__quest.session()?.over)) break; } await wait(2500); await grab("results");
