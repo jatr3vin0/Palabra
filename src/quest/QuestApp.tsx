@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { DH, DW, Engine, Session, type Dir, type Hud, type Prompt, type Result } from "./engine";
-import { HubScene, TitleScene, START_Y, NPCS, CROSS_Y, ZONES, roadLevel, roadStatus, type Npc, type Zone } from "./hub";
+import { HubScene, TitleScene, START_Y, NPCS, CROSS_Y, ZONES, roadLevel, roadStatus, zoneAt, type Npc, type Zone } from "./hub";
 import { VillageScene } from "./village";
 import { LEVELS_PER_WORLD, WORLDS, levelKey, levelName, sel } from "./games/platformer";
 import { EXAMS, MISSIONS, OFFICIAL, type Mission } from "./missions";
@@ -501,39 +501,43 @@ export function QuestApp(): ReactNode {
             })()}
 
             {/* ------------------------------------------------ DIALOG */}
-            {dialog && def && screen === "hub" && (
-              <div className="absolute inset-x-3 bottom-3 rounded-[28px] bg-white/96 p-5 shadow-2xl">
-                <div className="mb-1 flex items-center gap-3">
-                  <div className="text-[44px]">{def.icon}</div>
-                  <div className="text-[30px] font-extrabold text-indigo-700">{dialog.npc.name}</div>
-                  <div className="flex-1" />
-                  <div className="text-[22px] text-amber-400">{"★".repeat(S().stars[def.id] ?? 0)}</div>
-                </div>
-                {dialog.page === 0 ? (
-                  <>
-                    <div className="text-[32px] font-bold leading-snug text-slate-800">{dialog.npc.greet.es}</div>
-                    <Gloss en={dialog.npc.greet.en} />
-                    <div className="mt-4 flex gap-3">
-                      <button className={BTN1} onClick={() => { setDialog({ ...dialog, page: 1 }); say(howLine(def.howto.es)); }}>Siguiente ▶</button>
-                      <button className={BTN2} onClick={() => say(dialog.npc.greet.es)}>🔊</button>
-                      <button className={BTN2} onClick={() => { setDialog(null); hub.current?.setFrozen(false); stopSpeaking(); }}>Después</button>
+            {dialog && def && screen === "hub" && (() => {
+              const best = S().stars[def.id] ?? 0, zn = zoneAt(dialog.npc.y);
+              const goals: Array<[number, string, string, number]> = [[1, "Termina el juego", "Finish the game", 9], [2, "70 % de aciertos", "70% correct", 12], [3, "90 % de aciertos", "90% correct", 15]];
+              const close = () => { setDialog(null); hub.current?.setFrozen(false); stopSpeaking(); };
+              return (
+                <div className="absolute inset-x-3 bottom-3 max-h-[92%] overflow-y-auto rounded-[28px] bg-white/97 p-4 shadow-2xl">
+                  <div className="text-[17px] font-bold uppercase tracking-wide text-slate-400">📍 {zn.es}</div>
+                  <div className="mb-1 flex items-center gap-3">
+                    <div className="text-[48px] leading-none">{def.icon}</div>
+                    <div className="min-w-0 flex-1">
+                      <div className="truncate text-[30px] font-extrabold leading-tight text-indigo-700">{dialog.npc.name}</div>
+                      <div className="truncate text-[22px] font-bold text-teal-700">{def.name.es}</div>
                     </div>
-                  </>
-                ) : (
-                  <>
-                    <div className="text-[26px] font-extrabold text-teal-700">{def.name.es}</div>
-                    <Gloss en={def.name.en} />
-                    <div className="mt-1 text-[30px] font-bold leading-snug text-slate-800">{def.howto.es}</div>
+                    <button aria-label="Escuchar" className="h-[56px] w-[56px] shrink-0 rounded-full bg-teal-500 text-[28px] text-white shadow-[0_4px_0_#0f766e] active:translate-y-[2px]" onClick={() => say(dialog.npc.greet.es)}>🔊</button>
+                  </div>
+                  <div className="rounded-2xl bg-indigo-50 px-3 py-2 text-[24px] font-bold leading-snug text-slate-800">“{dialog.npc.greet.es}”<Gloss en={dialog.npc.greet.en} /></div>
+                  <button className="pointer-events-auto mt-2 w-full rounded-2xl bg-slate-100 px-3 py-2 text-left active:scale-[.99]" onClick={() => say(howLine(def.howto.es))}>
+                    <span className="text-[22px] font-semibold leading-snug text-slate-700">🎮 {def.howto.es}</span> <span className="text-[18px]">🔊</span>
                     <Gloss en={def.howto.en} />
-                    <div className="mt-4 flex gap-3">
-                      <button className={BTN1} onClick={() => { stopSpeaking(); playWithLesson(def.id); }}>¡Jugar! ▶</button>
-                      <button className={BTN2} onClick={() => say(def.howto.es)}>🔊</button>
-                      <button className={BTN2} onClick={() => { setDialog(null); hub.current?.setFrozen(false); stopSpeaking(); }}>Después</button>
-                    </div>
-                  </>
-                )}
-              </div>
-            )}
+                  </button>
+                  <div className="mt-2 grid gap-1">
+                    {goals.map(([n, es, en, coins]) => (
+                      <div key={n} className={`flex items-center gap-2 rounded-xl px-3 py-1 text-[22px] font-bold ${best >= n ? "bg-amber-100 text-amber-800" : "bg-slate-50 text-slate-600"}`}>
+                        <span className="w-[72px] text-[24px] text-amber-400">{"★".repeat(n)}<span className="text-slate-300">{"★".repeat(3 - n)}</span></span>
+                        <span className="min-w-0 flex-1 truncate">{es}{S().immersion < 2 && <span className="ml-1 text-[15px] font-medium opacity-60">{en}</span>}</span>
+                        <span>{best >= n ? "✔" : `+${coins}🪙`}</span>
+                      </div>
+                    ))}
+                    {(S().stars[def.id] ?? 0) < 3 && <div className="px-1 text-[17px] font-semibold text-fuchsia-700">🎁 La primera vez que consigas ★★★ ganas un cofre del tesoro.</div>}
+                  </div>
+                  <div className="mt-3 flex gap-3">
+                    <button className={`${BTN1} flex-1`} onClick={() => { stopSpeaking(); playWithLesson(def.id); }}>¡Jugar! ▶</button>
+                    <button className={BTN2} onClick={close}>Después</button>
+                  </div>
+                </div>
+              );
+            })()}
 
             {/* ------------------------------------------------ CROSS */}
             {cross === "story" && (
