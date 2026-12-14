@@ -22,6 +22,7 @@ ap.add_argument("--nfe", type=int, default=24); ap.add_argument("--threads", typ
 ap.add_argument("--ref", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "ref_alex.wav"))
 ap.add_argument("--ref-text", default="Me llamo Ana y tengo siete años. El camino es largo, pero Dios es bueno.")
 ap.add_argument("--state", default="", help="f5-state.json: lines already verified with F5 are skipped")
+ap.add_argument("--skip-fallback", action="store_true", help="do not retry lines already recorded as fallback")
 ap.add_argument("--only", default="", help="JSON list of texts to (re)do, for testing")
 a = ap.parse_args()
 import torch
@@ -73,6 +74,7 @@ done = {json.loads(l)["file"] for l in open(resf)} if os.path.exists(resf) else 
 if a.state and os.path.exists(a.state):
     st = json.load(open(a.state)).get("clips", {})
     done |= {f for (_, t, f) in jobs if st.get(f, {}).get("status") == "f5" and st[f].get("text") == t}
+    if a.skip_fallback: done |= {f for (_, t, f) in jobs if st.get(f, {}).get("status") == "fallback" and st[f].get("text") == t}
 t0 = time.time(); fails = 0
 for idx, (v, text, f) in enumerate(jobs):
     if f in done: continue
