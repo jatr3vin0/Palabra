@@ -1075,6 +1075,162 @@
 "status": "f5",
 "score": 1.0,
 "tries": 1
+},
+"narrator/30a0ae8d07656c4d691acf64f5c81384e9f6a1fd.mp3": {
+"text": "plaza",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/3375b8d787d54b3dbec1a3dc8c85c1932e1f6405.mp3": {
+"text": "vende",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/395ae92319dbef7b943b0089432a3c5ffa18eece.mp3": {
+"text": "trece",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/3f3691b8e69e08f996025a663d9a6441111b08d6.mp3": {
+"text": "lanzó",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/400603efe3015e39cf75ea5797c32b59f855231f.mp3": {
+"text": "débil",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/42f74d7238b37cb7e62838fe94adcfe762741596.mp3": {
+"text": "buena",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/47cca35589aa00d6f13f2ba1bb4575faa750ce7e.mp3": {
+"text": "viejo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/4b0af6f1d046610ca8c7fd73d70d35c7b6811300.mp3": {
+"text": "nieve",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/4dcd2e228cff199248ba197a653c6b0e6ccbfea2.mp3": {
+"text": "largo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/58ec43c069978078c02f9b24609fd7e793b1ef59.mp3": {
+"text": "doler",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/6052be6908bef035fbd8da087f2291e70c8808a5.mp3": {
+"text": "noche",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/639cea65011a4c704461a9a009f19f511fd2dc84.mp3": {
+"text": "recto",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/6915c9a75d07b15f8235a332ca35c53525fffb58.mp3": {
+"text": "viaje",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/6c981f98abfc311b22fe8fd9c5bfbd1ab2cea50c.mp3": {
+"text": "oeste",
+"status": "f5",
+"score": 0.91,
+"tries": 1
+},
+"narrator/4762a586e52be9633948c30ba1d0e4fd6d340efd.mp3": {
+"text": "negar",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/497bdb85b367668f4437012ac70171389ccbd1c4.mp3": {
+"text": "barro",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/4bd173dcce5544b8533c8fec8acdfc97fbf68bc1.mp3": {
+"text": "pagar",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/574a9dcf909628fd7ad74e8f2fbacd1ee682ad71.mp3": {
+"text": "lunes",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/5cb507431dfa35857fcc9f6c7149fe128946b0a9.mp3": {
+"text": "enero",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/619ddf6d3e253b6783ec10ef2197b3c0549dcfaa.mp3": {
+"text": "otoño",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/65ffebf6e3a52dcb9110c9a49ec91c5fe3bdc4e0.mp3": {
+"text": "creer",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/6a37d53d3c621588aabcd3e8e586d7d878b8fd03.mp3": {
+"text": "marzo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/6da0f63d3f5a21f89fa228fa8a2d33690078b2df.mp3": {
+"text": "sucio",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/6f115bc7e6ac24fe6b97becf4fa05b25df2e5752.mp3": {
+"text": "la fe",
+"status": "f5",
+"score": 1.0,
+"tries": 3
+},
+"narrator/721bfc9ed81b2315c999a19dbd8cbdbbf1e9fb48.mp3": {
+"text": "campo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/7493a7b2c606be9d7d2a302447129118326cddb3.mp3": {
+"text": "cielo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
 }
 }
 }
