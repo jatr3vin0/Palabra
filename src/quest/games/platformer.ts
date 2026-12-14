@@ -250,7 +250,7 @@ export const aventura: GameDef = {
             else { const bug = lev.ens.find((e) => e.kind === "wbug" && e.gate === gi && e.idx === k && !e.dead); if (bug) { const dx = bug.x - P.x; ax = Math.abs(dx) < 30 ? 0 : Math.sign(dx); if (Math.abs(dx) < 70 && P.on && P.buf <= 0) { P.buf = 0.13; botHold = 0.2; } } }
           }
         }
-        const tvx = ax * RUN * ctx.speed;
+        const tvx = ax * RUN; // the shoes perk slows the enemies only: scaling the pilgrim's run would shorten his jump below the widest gaps
         P.vx += clamp(tvx - P.vx, -(ax ? 2600 : 3200) * dt, (ax ? 2600 : 3200) * dt);
         if (ax) P.face = ax;
         P.run += dt * Math.abs(P.vx) / 200;
