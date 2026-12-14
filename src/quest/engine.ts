@@ -11,7 +11,7 @@
 import { FX, shuffle, type Look } from "./draw";
 import { drawItem } from "./draw";
 import { perks } from "./armor";
-import { markSeen, pickWords, pool, record, S, stageOf, weakWords } from "./store";
+import { markSeen, pickWords, pool, record, S, stageOf } from "./store";
 import type { Word } from "./words";
 import { notifyUserGesture, speakSpanish, stopSpeaking } from "~/lib/voice";
 
@@ -330,23 +330,19 @@ export class Session implements GameCtx {
     const src = o.from ?? this.pool();
     const pics = src.filter((w) => w.emoji);
     const asked = o.mode === "w2p" || o.mode === "p2w";
-    // Pictures first while the child is young in Spanish; words with no picture are drilled as text.
-    const wantPic = o.mode ? asked : pics.length >= n && Math.random() < 0.5;
-    const draw = (from: Word[]) => {
-      const ws = pickWords(n, from, avoid);
-      return ws.length < n ? pickWords(n, from) : ws;
-    };
-    // STUCK WORDS FOLLOW THE CHILD: words missed repeatedly come back as the target in whatever game is
-    // being played, until they stick (box ≥ 3). Picture-only games can only carry stuck words that have a picture.
+    // The learning engine picks the target (due and failed words first, new words paced in); options are other words, never a duplicate meaning or picture.
     const clash = (a: Word, b: Word) => a.es.toLowerCase() === b.es.toLowerCase() || a.en.toLowerCase() === b.en.toLowerCase() || (!!a.emoji && a.emoji === b.emoji);
-    const stuck = weakWords(16).filter((w) => !avoid.includes(w.id) && src.includes(w) && (!asked || w.emoji));
-    let ws: Word[];
-    if (stuck.length && n > 1 && Math.random() < 0.55) {
-      const t = stuck[Math.floor(Math.random() * Math.min(stuck.length, 6))];
-      const pool2 = (wantPic && t.emoji ? pics : src).filter((w) => !clash(w, t));
-      const rest = pickWords(n - 1, pool2, [...avoid, t.id]);
-      ws = rest.length === n - 1 ? [t, ...rest] : draw(wantPic && pics.length >= n ? pics : src);
-    } else ws = draw(wantPic && pics.length >= n ? pics : src);
+    const draw = (from: Word[]) => {
+      const ws0 = pickWords(n, from, avoid);
+      return ws0.length < n ? pickWords(n, from) : ws0;
+    };
+    let ws = draw(asked ? pics : src);
+    // A target that still has a picture (stages 0–2) is asked with pictures: give it picture-only company when the pool allows.
+    if (!asked && ws[0]?.emoji && stageOf(ws[0].id) <= 2 && n > 1) {
+      const t = ws[0];
+      const rest = pickWords(n - 1, pics.filter((w) => !clash(w, t)), [...avoid, t.id]);
+      if (rest.length === n - 1) ws = [t, ...rest];
+    }
     const allPic = ws.every((w) => w.emoji);
     const target = ws[0];
     const st = stageOf(target.id);

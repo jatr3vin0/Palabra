@@ -5,8 +5,10 @@
  * localStorage only; corrupt data falls back to fresh state, never a crash.
  */
 import { ALL_WORDS, MUNDO, UNIT_BY_ID, UNITS, type Unit, type Word } from "./words";
+import { GAP, MASTERED_BOX, newCard, plan as srsPlan, review, stageOf as cardStage, type Card } from "./srs";
+import { STATION_COUNT, stationWords, unlockedWords } from "./stations";
 
-export type Rec = { box: number; right: number; wrong: number; last: number; s?: number };
+export type Rec = Card; // one card per word (src/quest/srs.ts) — shared by EVERY game; armor perks never touch it
 export type Gear = "belt" | "breastplate" | "shoes" | "shield" | "helmet" | "sword";
 export type Save = {
   v: 1;
@@ -21,7 +23,9 @@ export type Save = {
   slow?: boolean; // slow voice for learners
   day?: string; // last local calendar day played (YYYY-MM-DD)
   streak?: number; // consecutive days played
-  road?: number; // road stretches cleared (0..10): the pilgrim can only walk as far as the next closed barrier
+  road?: number; // (old free-walk road, unused)
+  route?: number; // furthest station reached on the 41-station journey (0-based); words are unlocked up to here
+  cleared?: Record<string, number>; // station id → best stars on its levels
   lv?: Record<string, number>; // platformer levels cleared: "world-level" → best stars
   stars: Record<string, number>; // best stars per game id (0-3)
   plays: Record<string, number>;
@@ -62,49 +66,46 @@ let mastery: Record<string, Rec> | null = null;
 function M(): Record<string, Rec> {
   return (mastery ??= read<Record<string, Rec>>(MK, () => ({})));
 }
+/** The card for a word. Cards saved by the old Leitner system (no `due`) are migrated on the fly. */
 export function rec(id: string): Rec {
-  return M()[id] ?? { box: 0, right: 0, wrong: 0, last: 0 };
+  const r = M()[id] as (Partial<Card> & { box: number; right: number; wrong: number; last: number; s?: number }) | undefined;
+  if (!r) return newCard();
+  if (r.due === undefined) {
+    const box = r.box <= 1 ? r.box : r.box === 2 ? 2 : r.box === 3 ? 4 : 5; // old boxes 0..5 → new 0..7
+    return { box, due: (r.last || 0) + GAP[box], last: r.last, right: r.right, wrong: r.wrong, lapses: 0, streak: Math.min(2, r.right), s: r.s };
+  }
+  return r as Card;
 }
-/** Record one answer. `assisted` (a hint was used) never changes mastery. */
+/** Record one answer. `assisted` (a hint was used) never changes anything. */
 export function record(id: string, correct: boolean, assisted = false): void {
   if (assisted) return;
   const m = M();
-  const r = { ...rec(id) };
-  if (correct) {
-    r.right++;
-    r.box = Math.min(5, r.box + 1);
-  } else {
-    r.wrong++;
-    r.box = Math.max(0, r.box - 1);
-  }
-  r.last = Date.now();
-  m[id] = r;
+  m[id] = review(rec(id), correct, Date.now());
   write(MK, m);
 }
 /** A word that has been shown (picture + sound) but not yet asked: it graduates from stage 0 without moving up a box. */
 export function markSeen(id: string): void {
   const m = M();
   if (m[id]) return;
-  m[id] = { box: 0, right: 0, wrong: 0, last: Date.now(), s: 1 };
+  m[id] = { ...newCard(), s: 1, last: Date.now() };
   write(MK, m);
 }
 /**
- * Where a word is in the picture-first ladder:
- *  0 NEW      – picture + sound, no written word
- *  1 LISTEN   – sound only, pick the picture
- *  2 PIC+WORD – see the picture, pick / read the written word
- *  3 WORD     – written Spanish ⇄ English, no picture help
- * A miss drops a box, so a word the child stumbles on comes back with pictures again.
+ * Where a word is in the picture-first ladder (0 new · 1 sound→picture · 2 picture→word · 3 word⇄English),
+ * from its card. A miss drops boxes, so a word the child stumbles on comes back with pictures again.
  */
 export function stageOf(id: string): 0 | 1 | 2 | 3 {
-  const r = rec(id);
-  if (!r.s && r.right + r.wrong === 0) return 0;
-  if (r.box <= 1) return 1;
-  return r.box === 2 ? 2 : 3;
+  return cardStage(rec(id));
+}
+/** Words not yet introduced, in the order they should be: the station being played first, then any earlier ones not yet shown. */
+export function introQueue(): Word[] {
+  const cur = stationWords(route());
+  const ids = new Set(cur.map((w) => w.id));
+  return [...cur, ...pool().filter((w) => !ids.has(w.id))];
 }
 /** The next few words the child has never met (picturable ones first), for the "palabras nuevas" lesson card before a game. */
 export function teachSet(n = 4): Word[] {
-  const fresh = pool().filter((w) => stageOf(w.id) === 0 && w.es.length <= 18);
+  const fresh = introQueue().filter((w) => stageOf(w.id) === 0 && w.es.length <= 18);
   const pics = fresh.filter((w) => w.emoji);
   const out: Word[] = [];
   const clash = (a: Word, b: Word) => a.en.toLowerCase() === b.en.toLowerCase() || (!!a.emoji && a.emoji === b.emoji);
@@ -130,67 +131,72 @@ export function claimDaily(): { streak: number; coins: number; chest: boolean } 
   commit();
   return { streak: sv.streak, coins, chest };
 }
-export function masteredCount(): number {
-  return Object.values(M()).filter((r) => r.box >= 3).length;
+/** Words learned (reached the daily-review boxes): what the HUD, the armor goals and the map count. */
+export function learnedCount(): number {
+  return Object.keys(M()).filter((id) => rec(id).box >= 2).length;
 }
-/** How many words are unlocked: 12 to start, +3 for every mastered word. */
-export function unlockedCount(): number {
-  return Math.min(ALL_WORDS.length, 12 + 3 * masteredCount());
+/** Words truly mastered: answered correctly when due on several separate days over weeks. */
+export function strongCount(): number {
+  return Object.keys(M()).filter((id) => rec(id).box >= MASTERED_BOX).length;
 }
+/** Kept for old call sites: = learnedCount(). */
+export const masteredCount = learnedCount;
+/** The furthest station reached on the journey (0-based). */
+export function route(): number {
+  return Math.max(0, Math.min(STATION_COUNT - 1, S().route ?? 0));
+}
+/** Words unlocked = everything introduced up to the furthest station reached. */
 export function pool(): Word[] {
-  return ALL_WORDS.slice(0, unlockedCount());
+  return unlockedWords(route());
+}
+export function unlockedCount(): number {
+  return pool().length;
+}
+/** How far the learner is in a station: words that have graduated from "new" (two right in a row) out of the station's words. */
+export function stationProgress(i: number): { learned: number; total: number } {
+  const ws = stationWords(i);
+  return { learned: ws.filter((w) => rec(w.id).box >= 1).length, total: ws.length };
+}
+/** The road onward opens once ≥ 60% of a station's words have graduated (the rest keep coming back through the engine). */
+export function canTravelOn(i: number): boolean {
+  const p = stationProgress(i);
+  return p.total === 0 || p.learned >= Math.ceil(p.total * 0.6);
 }
 /** Spanish level shown to the child. */
 export function level(): number {
-  return 1 + Math.floor(masteredCount() / 6);
+  return 1 + Math.floor(learnedCount() / 6);
 }
-/** Spaced-repetition gaps by Leitner box: a word is "due" once this long has passed since its last answer. */
-const GAP = [0, 2 * 60e3, 10 * 60e3, 60 * 60e3, 24 * 3600e3, 3 * 24 * 3600e3];
-function weight(w: Word): number {
-  const r = rec(w.id);
-  let x = 1 + (5 - r.box) * 1.4 + Math.min(3, r.wrong);
-  if (r.right + r.wrong === 0) x += 2; // brand-new words surface quickly
-  else if (Date.now() - r.last > GAP[r.box]) x += 3; // due for review
-  else if (r.box >= 4) x *= 0.4; // fresh in memory: rest it
-  return x;
-}
-/** Words the child is struggling with right now (missed more than hit, not yet solid). */
+/** Words the child is struggling with right now: failed more than passed, or lapsed, and not yet strong. */
 export function weakWords(n = 8): Word[] {
   return ALL_WORDS.filter((w) => {
     const r = rec(w.id);
-    return r.wrong > 0 && r.box < 3;
+    return (r.lapses > 0 || r.wrong > r.right) && r.box < MASTERED_BOX && r.right + r.wrong > 0;
   })
-    .sort((a, b) => rec(b.id).wrong - rec(b.id).right - (rec(a.id).wrong - rec(a.id).right))
+    .sort((a, b) => rec(b.id).lapses * 3 + rec(b.id).wrong - rec(b.id).right - (rec(a.id).lapses * 3 + rec(a.id).wrong - rec(a.id).right))
     .slice(0, n);
 }
 /**
- * Weighted pick of n words for ONE question round. Weak and due words come up more, in whichever game
- * the child is playing. Options never repeat a Spanish word OR an English meaning (so no two answers can
- * both be right), and very long phrases are left to the sentence games.
+ * The next words to ask (most urgent first) for ONE question round, chosen by the learning engine (src/quest/srs.ts): due and failed words
+ * before anything else, new words paced in, nothing asked before it is due. Options never repeat a Spanish word OR an English meaning or picture
+ * (so no two answers can both be right); very long phrases are left to the sentence games. The FIRST word is the target.
  */
 export function pickWords(n: number, from: Word[] = pool(), exclude: string[] = []): Word[] {
-  const left = from.filter((w) => !exclude.includes(w.id) && w.es.length <= 22 && w.en.length <= 26);
-  const out: Word[] = [];
+  const cand = from.filter((w) => !exclude.includes(w.id) && w.es.length <= 22 && w.en.length <= 26);
+  const byId = new Map(cand.map((w) => [w.id, w]));
   const clash = (a: Word, b: Word) => a.es.toLowerCase() === b.es.toLowerCase() || a.en.toLowerCase() === b.en.toLowerCase() || (!!a.emoji && a.emoji === b.emoji);
-  while (out.length < n && left.length) {
-    const ws = left.map(weight);
-    let r = Math.random() * ws.reduce((a, b) => a + b, 0);
-    let i = 0;
-    for (; i < left.length - 1; i++) {
-      r -= ws[i];
-      if (r <= 0) break;
-    }
-    const w = left[i];
-    out.push(w);
-    for (let k = left.length - 1; k >= 0; k--) if (clash(left[k], w)) left.splice(k, 1);
-  }
+  const ids = srsPlan({ n: Math.min(cand.length, n * 3), now: Date.now(), cards: rec, pool: cand.map((w) => w.id), current: introQueue().map((w) => w.id).filter((id) => byId.has(id)), maxNew: 3 });
+  const out: Word[] = [];
+  for (const id of ids) { const w = byId.get(id)!; if (out.length < n && !out.some((o) => clash(o, w))) out.push(w); }
+  // top up with random distinct words (distractors) if the plan did not yield enough
+  const rest = cand.filter((w) => !out.includes(w)).sort(() => Math.random() - 0.5);
+  for (const w of rest) { if (out.length >= n) break; if (!out.some((o) => clash(o, w))) out.push(w); }
   return out;
 }
 /** Where the child is on the A0 → C2 ladder. */
 export function ladder(): { cefr: string; unit: Unit; done: number; total: number }[] {
   return UNITS.map((u) => {
     const ws = ALL_WORDS.filter((w) => w.u === u.id);
-    return { cefr: u.cefr, unit: u, done: ws.filter((w) => rec(w.id).box >= 3).length, total: ws.length };
+    return { cefr: u.cefr, unit: u, done: ws.filter((w) => rec(w.id).box >= 2).length, total: ws.length };
   });
 }
 /** The newest unit that has been unlocked (the one the child is working in). */

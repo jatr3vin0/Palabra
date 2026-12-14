@@ -715,6 +715,204 @@
 "status": "f5",
 "score": 1.0,
 "tries": 1
+},
+"narrator/afa1a5c086e6dbc79bbe1c3eb76b99c69dbe31a1.mp3": {
+"text": "hola",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/b865546c05b474956991db5c016554f5b3972cdf.mp3": {
+"text": "muro",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/bde20d3ba2bd7b7478f436719b71d67651f8ea0d.mp3": {
+"text": "días",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/c0287ead3787e0b379c69f615eed4574cf2e08db.mp3": {
+"text": "boca",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/c2e09915d23a46c5f099b024616533a9b9937d31.mp3": {
+"text": "está",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/c5f28f9cffc083579c8736613b613aac85da35b4.mp3": {
+"text": "vivo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/ce4f8ac1400c8f6aca55e7b251591186ec6b87c9.mp3": {
+"text": "sano",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/d38450a266b293accc0267499b62ee6e25c93bbc.mp3": {
+"text": "ocho",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/e08ffbd37c5cc70f5e661a4a18e16fa4be9cd890.mp3": {
+"text": "olla",
+"status": "fallback",
+"score": 0.57,
+"heard": " Oya."
+},
+"narrator/e173926a603b292d6e546d7d65b6a3ac4250f0f0.mp3": {
+"text": "doce",
+"status": "fallback",
+"score": 0.5,
+"heard": " ¡Dosí!"
+},
+"narrator/ebf8d7182bd9f7f8a60b23eeac48b6db5472ebfe.mp3": {
+"text": "fiel",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/f04499589a94eaa73cf7c33a3bb448972305aaf8.mp3": {
+"text": "cuál",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/f61d15e7112a3c32a7ae0fc865507e3627993d18.mp3": {
+"text": "flor",
+"status": "f5",
+"score": 0.89,
+"tries": 1
+},
+"narrator/ff188d45f4056952379cc8449e91ccc1333716c2.mp3": {
+"text": "aquí",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"scripture/e75d7686dffd2866216342176fb29255da87b6c0.mp3": {
+"text": "días",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"villagerF/1a6c56a3f80106643d53b7f2ae6514a8160e4a29.mp3": {
+"text": "roca",
+"status": "f5",
+"score": 1.0,
+"tries": 2
+},
+"villagerF/c2695edb259e811e1d52c84b40ae0b7649b8d7a7.mp3": {
+"text": "este",
+"status": "f5",
+"score": 1.0,
+"tries": 2
+},
+"narrator/d4b36dbf11d04b35483487de6bce8cc31b2dbbed.mp3": {
+"text": "toca",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/e0e05366b0087247330c85351323757cc95c3cfb.mp3": {
+"text": "come",
+"status": "f5",
+"score": 0.86,
+"tries": 1
+},
+"narrator/e4eef1d7f7f78144dd7c72de62eb2727768fef71.mp3": {
+"text": "azul",
+"status": "fallback",
+"score": 0.75,
+"heard": " Asul."
+},
+"narrator/ec0ae0d2700b409a0580c1a6f31dd37064296d93.mp3": {
+"text": "eres",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/f5e6fefdd2b3acb64b6ba0a453daad28ed142cde.mp3": {
+"text": "tres",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/fee628d13186a919731172dd6a7cb6739e861de2.mp3": {
+"text": "cena",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"scripture/c7e52b5fb18d6a87221f279c0146e74444f612ef.mp3": {
+"text": "Dios",
+"status": "f5",
+"score": 1.0,
+"tries": 2
+},
+"scripture/f14d1a92e7af570778bb8f9fa72f4fd0c1f8cb07.mp3": {
+"text": "casa",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"villagerF/4a4f8b5400881d6b0473aaec99a6942e792b9a16.mp3": {
+"text": "Dios",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"villagerM/8a141d078ad5d069c86114eb1fa0c62bb48f6ea8.mp3": {
+"text": "hola",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"villagerM/c34ed8a3eb1bf7dcd646489857a4e0cd0ca43469.mp3": {
+"text": "Dios",
+"status": "f5",
+"score": 1.0,
+"tries": 2
+},
+"narrator/03fd557adbb5cf0d6c77a5a448e525016e35a3ae.mp3": {
+"text": "cruza",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/05e0e50fa44973340c855abff0427d58f780235f.mp3": {
+"text": "Voces",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/08684fe0946927cd06d4789d4587ff590ccc7f05.mp3": {
+"text": "nunca",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/0b8103dafd47d251b9de7ef06051c90cea745e57.mp3": {
+"text": "llegó",
+"status": "fallback",
+"score": 0.67,
+"heard": " Jego."
+},
+"narrator/0ca37939b37fab988019e38c6fa360660b57e8dd.mp3": {
+"text": "madre",
+"status": "f5",
+"score": 1.0,
+"tries": 1
 }
 }
 }

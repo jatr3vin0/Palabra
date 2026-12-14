@@ -235,7 +235,7 @@ export function QuestApp(): ReactNode {
       scene: () => e.scene, games: GAMES.map((g) => g.id),
       npcs: NPCS, crossY: CROSS_Y, villages: VILLAGES,
       pickLevel: (w: number, n: number) => { sel.world = w; sel.level = n; levelPicked.current = true; startGame("aventura"); },
-      unlockAll: () => { ALL_WORDS.forEach((w) => { for (let i = 0; i < 3; i++) record(w.id, true); }); S().road = 10; },
+      unlockAll: () => { ALL_WORDS.forEach((w) => { for (let i = 0; i < 3; i++) record(w.id, true); }); S().road = 10; S().route = 40; },
       road: (k: number) => startRoad(k), closeAll: () => { setSettings(false); setShop(false); setPath(false); setMissionsOpen(false); setForge(null); setDaily(null); setTeach(null); setBarrier(null); setCross(null); setCeleste(false); setDialog(null); hub.current?.setFrozen(false); }, uiLines: () => (box.current ? [...new Set(annotateSpeakable(box.current))] : []), hasClip, lesson: (g: string) => playWithLesson(g), setRoad: (r: number) => { S().road = r; hub.current?.setRoad(r); },
     };
     return () => { e.stop(); eng.current = null; };
