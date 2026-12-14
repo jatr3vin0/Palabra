@@ -180,11 +180,14 @@ export function weakWords(n = 8): Word[] {
  * before anything else, new words paced in, nothing asked before it is due. Options never repeat a Spanish word OR an English meaning or picture
  * (so no two answers can both be right); very long phrases are left to the sentence games. The FIRST word is the target.
  */
+let noNew = false;
+/** Review-only stops (the Arbour, Beulah…): the engine asks only words already learned. */
+export function setNoNew(v: boolean): void { noNew = v; }
 export function pickWords(n: number, from: Word[] = pool(), exclude: string[] = []): Word[] {
   const cand = from.filter((w) => !exclude.includes(w.id) && w.es.length <= 22 && w.en.length <= 26);
   const byId = new Map(cand.map((w) => [w.id, w]));
   const clash = (a: Word, b: Word) => a.es.toLowerCase() === b.es.toLowerCase() || a.en.toLowerCase() === b.en.toLowerCase() || (!!a.emoji && a.emoji === b.emoji);
-  const ids = srsPlan({ n: Math.min(cand.length, n * 3), now: Date.now(), cards: rec, pool: cand.map((w) => w.id), current: introQueue().map((w) => w.id).filter((id) => byId.has(id)), maxNew: 3 });
+  const ids = srsPlan({ n: Math.min(cand.length, n * 3), now: Date.now(), cards: rec, pool: cand.map((w) => w.id), current: introQueue().map((w) => w.id).filter((id) => byId.has(id)), maxNew: noNew ? 0 : 3 });
   const out: Word[] = [];
   for (const id of ids) { const w = byId.get(id)!; if (out.length < n && !out.some((o) => clash(o, w))) out.push(w); }
   // top up with random distinct words (distractors) if the plan did not yield enough

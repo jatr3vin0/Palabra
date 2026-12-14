@@ -1,14 +1,17 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { DH, DW, Engine, Session, type Dir, type Hud, type Prompt, type Result } from "./engine";
-import { HubScene, TitleScene, START_Y, NPCS, CROSS_Y, ZONES, roadLevel, roadStatus, zoneAt, type Npc, type Zone } from "./hub";
+import { TitleScene } from "./hub";
+import { MapScene } from "./map";
+import { LEVELS, STATION_VILLAGE, reviewOnly, stationGames, stationLevelKey } from "./kits";
+import { STATIONS, STATION_COUNT, roadLevelFor, stationWords } from "./stations";
 import { VillageScene } from "./village";
 import { LEVELS_PER_WORLD, WORLDS, levelKey, levelName, sel } from "./games/platformer";
 import { EXAMS, MISSIONS, OFFICIAL, type Mission } from "./missions";
 import { VILLAGES, VILLAGE_BY_ID, type VObj, type Village } from "./villageData";
 import { GAMES, GAME_BY_ID } from "./games";
 import { ALL_WORDS, BANDS, wordsForVillage, type Word } from "./words";
-import { T, chestLine, howLine, npcLine, pieceLine, touchLine, upgradeLine, winLine } from "./spoken";
-import { claimDaily, commit, currentUnit, ladder, markSeen, masteredCount, teachSet, weakWords, record, resetAll, S, unlockedCount, type Gear } from "./store";
+import { T, chestLine, pieceLine, touchLine, upgradeLine, winLine } from "./spoken";
+import { canTravelOn, claimDaily, commit, currentUnit, ladder, markSeen, masteredCount, record, resetAll, route, S, setNoNew, stationProgress, teachSet, unlockedCount, weakWords, type Gear } from "./store";
 import { HERO_STAGES, heroStageOf, stageLine } from "./herostage";
 import { MATERIALS, MAX_TIER, PIECES, PIECE_BY_ID, check, costOf, gift, goalNeed, perks, setBonus, tierOf, upgradable, upgrade } from "./armor";
 import { person, pilgrimLook, SKINS, backdrop } from "./draw";
@@ -29,16 +32,18 @@ export function QuestApp(): ReactNode {
   const box = useRef<HTMLDivElement>(null);
   const cv = useRef<HTMLCanvasElement>(null);
   const eng = useRef<Engine | null>(null);
-  const hub = useRef<HubScene | null>(null);
-  const lastY = useRef<number>(START_Y);
+  const hub = useRef<MapScene | null>(null);
+  const atRef = useRef<number | null>(null); // station the pilgrim last stood at
+  const pendingTravel = useRef<{ from: number; to: number } | null>(null); // a stretch was just won: walk to the next station
+  const levelRef = useRef<{ station: number; game: string; level: number } | null>(null);
   const [scale, setScale] = useState(0.6);
   const [screen, setScreen] = useState<Screen>("boot");
   const screenRef = useRef<Screen>("boot");
   screenRef.current = screen;
   const [, bump] = useState(0);
   const re = () => bump((n) => n + 1);
-  const [dialog, setDialog] = useState<{ npc: Npc; page: number } | null>(null);
-  const [zoneName, setZoneName] = useState<Zone | null>(null);
+  const setDialog = (_: null) => {}; // (the old NPC dialog is gone: stations have cards now)
+  const [station, setStation] = useState<number | null>(null);
   const [cross, setCross] = useState<"fall" | "story" | null>(null);
   const [celeste, setCeleste] = useState(false);
   const [shop, setShop] = useState(false);
@@ -67,7 +72,17 @@ export function QuestApp(): ReactNode {
   const enterVillageRef = useRef<(id: string) => void>(() => {});
 
   // ---------------------------------------------------------------- engine
-  const goHub = useCallback((atVillage?: string) => {
+  /** The pilgrim has just reached station i: story beats of the journey. */
+  const arrive = useCallback((i: number) => {
+    atRef.current = i;
+    hub.current?.refresh();
+    const st = STATIONS[i];
+    if (st.id === "cruz" && S().stage < 1) { const sv = S(); sv.stage = Math.max(sv.stage, 1) as 1; commit(); setCross("story"); say(T.cross); re(); }
+    else if (i === STATION_COUNT - 1) { setCeleste(true); say(T.celeste); }
+    else say(st.es);
+  }, []);
+
+  const goHub = useCallback((_atVillage?: string) => {
     const e = eng.current;
     if (!e) return;
     focusRef.current = null;
@@ -83,29 +98,21 @@ export function QuestApp(): ReactNode {
     setWorldMap(false);
     e.session = null;
     e.swipe = false;
-    const h = new HubScene(
+    const rt = route();
+    const pt = pendingTravel.current; pendingTravel.current = null;
+    const h: MapScene = new MapScene(
       {
-        npc: (n) => { setDialog({ npc: n, page: 0 }); h.setFrozen(true); say(npcLine(n.name, n.greet.es)); },
-        zone: (z) => { setZoneName(z); say(z.say); },
-        crossStart: () => setCross("fall"),
-        crossDone: () => {
-          const s = S();
-          s.stage = Math.max(s.stage, 1) as 1;
-          commit();
-          setCross("story");
-          say(T.cross);
-          re();
-        },
-        celeste: () => { setCeleste(true); say(T.celeste); },
-        village: (v) => { h.setFrozen(true); enterVillageRef.current(v.id); },
-        barrier: (k) => { h.setFrozen(true); setBarrier(k); say(roadStatus(k).ready ? T.roadReady : T.roadClosed); },
+        station: (i) => { h.setFrozen(true); setStation(i); atRef.current = i; say(STATIONS[i].es); },
+        road: (k) => { h.setFrozen(true); setBarrier(k); say(canTravelOn(k) ? T.roadReady : T.roadClosed); },
+        locked: () => say(T.stationLocked),
       },
-      lastY.current,
-      atVillage,
+      rt,
+      pt ? pt.from : Math.min(atRef.current ?? rt, rt),
     );
-    h.held = (d: Dir) => e.held(d);
     hub.current = h;
     e.setScene(h);
+    if (pt) { h.centerOn(pt.from); h.setFrozen(true); window.setTimeout(() => h.travelTo(pt.to, () => { h.setFrozen(false); arrive(pt.to); }), 700); }
+    else h.centerOn(h.at);
     setScreen("hub");
     setPrompt(null);
     setHud(null);
@@ -115,13 +122,11 @@ export function QuestApp(): ReactNode {
     setPicker(false);
   }, []);
 
-  const startGame = useCallback((id: string, focus?: Word[], mission?: Mission) => {
+  const startGame = useCallback((id: string, focus?: Word[], mission?: Mission, level = 1) => {
     const e = eng.current, def = GAME_BY_ID[id];
     if (!e || !def) return;
     if (focus) { focusRef.current = focus; missionRef.current = mission ?? null; }
     if (id === "aventura" && !levelPicked.current) { setDialog(null); setPicker(false); setResult(null); setWorldMap(true); return; } // the platformer starts from its world map
-    if (hub.current && screenRef.current === "hub") lastY.current = hub.current.py;
-    S().y = lastY.current;
     commit();
     setDialog(null);
     setPicker(false);
@@ -142,7 +147,9 @@ export function QuestApp(): ReactNode {
         s.stars[id] = Math.max(s.stars[id] ?? 0, r.stars);
         s.plays[id] = (s.plays[id] ?? 0) + 1;
         s.last[id] = Date.now();
-        if (id === "aventura" && roadRef.current != null && r.win) { const k = roadRef.current; if ((s.road ?? 0) <= k) { s.road = k + 1; s.coins += 25; } }
+        if (id === "aventura" && roadRef.current != null && r.win) { const k = roadRef.current; if ((s.route ?? 0) <= k) { s.route = k + 1; s.coins += 25; pendingTravel.current = { from: k, to: k + 1 }; } }
+        const lr = levelRef.current;
+        if (lr && r.win) { const sid = STATIONS[lr.station].id, key = stationLevelKey(sid, lr.game, lr.level), cl = (s.cleared ??= {}); cl[key] = Math.max(cl[key] ?? 0, r.stars); cl[sid] = Math.max(cl[sid] ?? 0, r.stars); }
         if (id === "aventura" && r.win) { const lk = levelKey(sel.world, sel.level), lv = (s.lv ??= {}); lv[lk] = Math.max(lv[lk] ?? 0, Math.max(1, r.stars)); }
         // 🎁 a treasure chest for a perfect game: always the first perfect in each game, later now and then
         let chest: { es: string; en: string } | undefined;
@@ -174,7 +181,7 @@ export function QuestApp(): ReactNode {
         }
         say(pendingSay || (r.win ? winLine(r.coins) : T.lose));
       },
-    }, focusRef.current);
+    }, focusRef.current, level);
   }, []);
 
   /** Before a destination game: meet the next few new words as picture + sound, then the written word. */
@@ -184,9 +191,9 @@ export function QuestApp(): ReactNode {
     startGame(game);
   }, [startGame]);
 
-  /** The road between two zones IS a level: a side-scrolling run through the pilgrim's platformer world. */
+  /** The road between two stations IS a level: a side-scrolling run through the pilgrim's platformer world. */
   const startRoad = useCallback((k: number) => {
-    const { world, level } = roadLevel(k);
+    const { world, level } = roadLevelFor(k);
     sel.world = world; sel.level = level;
     levelPicked.current = true;
     roadRef.current = k;
@@ -197,7 +204,6 @@ export function QuestApp(): ReactNode {
   const enterVillage = useCallback((id: string) => {
     const e = eng.current, v = VILLAGE_BY_ID[id];
     if (!e || !v) return;
-    if (hub.current && screenRef.current === "hub") { lastY.current = hub.current.py; S().y = lastY.current; commit(); }
     returnVillage.current = id;
     focusRef.current = null;
     e.session = null;
@@ -233,10 +239,10 @@ export function QuestApp(): ReactNode {
       play: startGame, hub: goHub, engine: e,
       session: () => e.session, solve: () => (e.session?.scene ?? e.scene)?.solve?.(), save: S,
       scene: () => e.scene, games: GAMES.map((g) => g.id),
-      npcs: NPCS, crossY: CROSS_Y, villages: VILLAGES,
+      learn: (i: number) => { for (const w of stationWords(i)) { record(w.id, true); record(w.id, true); } hub.current?.refresh(); }, villages: VILLAGES, stations: STATIONS, route: () => route(), openStation: (i: number) => { hub.current?.setFrozen(true); setStation(i); atRef.current = i; }, travel: (k: number) => { startRoad(k); },
       pickLevel: (w: number, n: number) => { sel.world = w; sel.level = n; levelPicked.current = true; startGame("aventura"); },
-      unlockAll: () => { ALL_WORDS.forEach((w) => { for (let i = 0; i < 3; i++) record(w.id, true); }); S().road = 10; S().route = 40; },
-      road: (k: number) => startRoad(k), closeAll: () => { setSettings(false); setShop(false); setPath(false); setMissionsOpen(false); setForge(null); setDaily(null); setTeach(null); setBarrier(null); setCross(null); setCeleste(false); setDialog(null); hub.current?.setFrozen(false); }, uiLines: () => (box.current ? [...new Set(annotateSpeakable(box.current))] : []), hasClip, lesson: (g: string) => playWithLesson(g), setRoad: (r: number) => { S().road = r; hub.current?.setRoad(r); },
+      unlockAll: () => { ALL_WORDS.forEach((w) => { for (let i = 0; i < 3; i++) record(w.id, true); }); S().route = 40; hub.current?.setRoute(40); },
+      road: (k: number) => startRoad(k), closeAll: () => { setSettings(false); setShop(false); setPath(false); setMissionsOpen(false); setForge(null); setDaily(null); setTeach(null); setBarrier(null); setCross(null); setCeleste(false); setDialog(null); hub.current?.setFrozen(false); }, uiLines: () => (box.current ? [...new Set(annotateSpeakable(box.current))] : []), hasClip, lesson: (g: string) => playWithLesson(g), setRoute: (r: number) => { S().route = r; hub.current?.setRoute(r); },
     };
     return () => { e.stop(); eng.current = null; };
   }, [goHub, startGame]);
@@ -276,7 +282,6 @@ export function QuestApp(): ReactNode {
 
   // ---------------------------------------------------------------- helpers
   const s = S();
-  const def = dialog ? GAME_BY_ID[dialog.npc.game] : null;
   const suggestions = GAMES.filter((g) => g.id !== curGame)
     .sort((a, b) => (s.last[a.id] ?? 0) - (s.last[b.id] ?? 0))
     .slice(0, 4);
@@ -343,12 +348,11 @@ export function QuestApp(): ReactNode {
                     ); })}
                   </div>
                 )}
-                {!dialog && barrier == null && !shop && !path && !missionsOpen && !settings && !cross && !celeste && (
+                {station == null && barrier == null && !shop && !path && !missionsOpen && !settings && !cross && !celeste && (
                   <div className="absolute bottom-4 left-0 right-0 text-center text-[22px] font-bold text-white drop-shadow-[0_2px_4px_rgba(0,0,0,.6)]">
                     {(() => {
-                      const r = hub.current ? roadStatus(hub.current.road) : null;
-                      if (!r || (hub.current?.road ?? 0) >= 10) return "Toca el camino para caminar · Busca a la gente con ❗";
-                      return r.ready ? "🏃 ¡Sigue el camino! La barrera te espera." : `🚧 Juega con la gente con ❗ para abrir el camino (${Math.min(r.have, r.need)}/${r.need})`;
+                      const rt = route(), pr = stationProgress(rt);
+                      return canTravelOn(rt) && rt < STATION_COUNT - 1 ? "🏃 ¡El camino te espera!" : `📍 ${STATIONS[rt].es}: ${pr.learned}/${Math.ceil(pr.total * 0.6)} 📚`;
                     })()}
                   </div>
                 )}
@@ -481,70 +485,88 @@ export function QuestApp(): ReactNode {
               </Panel>
             )}
 
-            {/* ------------------------------------------------ CLOSED ROAD */}
+            {/* ------------------------------------------------ THE ROAD ONWARD (a stretch between two stations) */}
             {barrier != null && screen === "hub" && (() => {
-              const st = roadStatus(barrier), next = ZONES[Math.min(barrier + 1, ZONES.length - 1)], lv = roadLevel(barrier);
+              const k = barrier, from = STATIONS[k], to = STATIONS[Math.min(k + 1, STATION_COUNT - 1)], pr = stationProgress(k);
+              const need = Math.ceil(pr.total * 0.6), ready = canTravelOn(k), again = k < route();
               const close = () => { setBarrier(null); hub.current?.setFrozen(false); };
               return (
                 <div className="absolute inset-x-3 bottom-3 rounded-[28px] bg-white/97 p-5 shadow-2xl">
                   <div className="flex items-center gap-3">
-                    <div className="text-[52px]">🚧</div>
+                    <div className="text-[52px]">🏃</div>
                     <div className="min-w-0 flex-1">
-                      <div className="text-[30px] font-extrabold leading-tight text-rose-700">{st.ready ? "¡El camino sigue!" : "El camino está cerrado"}</div>
-                      <Gloss en={st.ready ? "The road goes on!" : "The road is closed"} />
+                      <div className="text-[28px] font-extrabold leading-tight text-indigo-700">El camino sigue</div>
+                      <Gloss en="The road goes on" />
                     </div>
-                    <button aria-label="Escuchar" className="h-[56px] w-[56px] shrink-0 rounded-full bg-teal-500 text-[28px] text-white shadow-[0_4px_0_#0f766e]" onClick={() => say(st.ready ? T.roadReady : T.roadClosed)}>🔊</button>
+                    <button aria-label="Escuchar" className="h-[56px] w-[56px] shrink-0 rounded-full bg-teal-500 text-[28px] text-white shadow-[0_4px_0_#0f766e]" onClick={() => say(ready ? T.roadReady : T.roadClosed)}>🔊</button>
                   </div>
-                  <div className="mt-2 flex flex-wrap items-center gap-x-2 text-[24px] font-bold text-slate-700"><span>Adelante:</span><span className="text-indigo-700">{next.es}</span></div>
-                  <div className="mt-1 flex items-center gap-2 text-[26px] font-extrabold text-slate-800">
-                    <span>1️⃣ Juega aquí</span>
-                    <span className="flex gap-1">{Array.from({ length: st.need }).map((_, i) => <span key={i} className={i < st.have ? "text-amber-400" : "text-slate-300"}>★</span>)}</span>
-                    <span className="text-[20px] font-bold text-slate-500">{Math.min(st.have, st.need)}/{st.need}</span>
-                  </div>
-                  {!st.ready && <div className="mt-1 flex flex-wrap items-center gap-x-2 text-[21px] font-semibold text-slate-600"><span>Habla con:</span>{st.todo.slice(0, 4).map((n) => <span key={n} className="rounded-full bg-indigo-50 px-2 text-indigo-700">{n}</span>)}</div>}
-                  <div className={`mt-2 text-[26px] font-extrabold ${st.ready ? "text-emerald-700" : "text-slate-400"}`}>2️⃣ Corre el tramo {st.ready ? "🏃" : "🔒"} <span className="text-[19px] font-bold text-slate-500">Mundo {lv.world + 1}-{lv.level + 1}</span></div>
+                  <div className="mt-2 flex flex-wrap items-center gap-x-2 text-[24px] font-bold text-slate-700"><span>{from.icon} {from.es}</span><span>→</span><span className="text-indigo-700">{to.icon} {to.es}</span></div>
+                  {!again && (
+                    <div className="mt-2">
+                      <div className="text-[22px] font-extrabold text-slate-800">1️⃣ Aprende las palabras de aquí</div>
+                      <div className="mt-1 h-5 overflow-hidden rounded-full bg-slate-200"><div className="h-full rounded-full bg-amber-400" style={{ width: `${Math.min(100, (pr.learned / Math.max(1, need)) * 100)}%` }} /></div>
+                      <div className="text-[18px] font-bold text-slate-500">{Math.min(pr.learned, need)} / {need}</div>
+                    </div>
+                  )}
+                  <div className={`mt-2 text-[24px] font-extrabold ${ready ? "text-emerald-700" : "text-slate-400"}`}>{again ? "" : "2️⃣ "}Corre el tramo {ready ? "🏃" : "🔒"}</div>
                   <div className="mt-3 flex flex-wrap gap-3">
-                    <button disabled={!st.ready} className={`${btn} ${st.ready ? "bg-emerald-500 text-white" : "bg-slate-200 text-slate-400"}`} onClick={() => startRoad(barrier)}>🏃 ¡Correr!</button>
-                    <button className={BTN2} onClick={close}>Seguir explorando</button>
+                    <button disabled={!ready} className={`${btn} ${ready ? "bg-emerald-500 text-white" : "bg-slate-200 text-slate-400"}`} onClick={() => startRoad(k)}>🏃 ¡Correr!</button>
+                    <button className={BTN2} onClick={close}>Volver</button>
                   </div>
                 </div>
               );
             })()}
 
-            {/* ------------------------------------------------ DIALOG */}
-            {dialog && def && screen === "hub" && (() => {
-              const best = S().stars[def.id] ?? 0, zn = zoneAt(dialog.npc.y);
-              const goals: Array<[number, string, string, number]> = [[1, "Termina el juego", "Finish the game", 9], [2, "70 % de aciertos", "70% correct", 12], [3, "90 % de aciertos", "90% correct", 15]];
-              const close = () => { setDialog(null); hub.current?.setFrozen(false); stopSpeaking(); };
+            {/* ------------------------------------------------ STATION CARD: games with levels */}
+            {station != null && screen === "hub" && (() => {
+              const i = station, st = STATIONS[i], pr = stationProgress(i), games = stationGames(st), vil = STATION_VILLAGE[st.id];
+              const close = () => { setStation(null); hub.current?.setFrozen(false); stopSpeaking(); };
+              const go = (game: string, level: number) => {
+                stopSpeaking(); setStation(null); levelRef.current = { station: i, game, level };
+                setNoNew(reviewOnly(st));
+                if (game === "aventura") { sel.world = Math.min(WORLDS.length - 1, Math.floor((level - 1) / LEVELS_PER_WORLD)); sel.level = (level - 1) % LEVELS_PER_WORLD; levelPicked.current = true; startGame(game, undefined, undefined, level); }
+                else if (level === 1) playWithLesson(game); else startGame(game, undefined, undefined, level);
+              };
               return (
-                <div className="absolute inset-x-3 bottom-3 max-h-[92%] overflow-y-auto rounded-[28px] bg-white/97 p-4 shadow-2xl">
-                  <div className="text-[17px] font-bold uppercase tracking-wide text-slate-400">📍 {zn.es}</div>
-                  <div className="mb-1 flex items-center gap-3">
-                    <div className="text-[48px] leading-none">{def.icon}</div>
+                <div className="absolute inset-x-3 bottom-3 max-h-[94%] overflow-y-auto rounded-[28px] bg-white/97 p-4 shadow-2xl">
+                  <div className="flex items-center gap-3">
+                    <div className="text-[52px] leading-none">{st.icon}</div>
                     <div className="min-w-0 flex-1">
-                      <div className="truncate text-[30px] font-extrabold leading-tight text-indigo-700">{dialog.npc.name}</div>
-                      <div className="truncate text-[22px] font-bold text-teal-700">{def.name.es}</div>
+                      <div className="text-[17px] font-bold uppercase tracking-wide text-slate-400">Parada {i + 1} de {STATION_COUNT} · {st.band}</div>
+                      <div className="text-[28px] font-extrabold leading-tight text-indigo-700">{st.es}</div>
+                      <Gloss en={st.en} />
                     </div>
-                    <button aria-label="Escuchar" className="h-[56px] w-[56px] shrink-0 rounded-full bg-teal-500 text-[28px] text-white shadow-[0_4px_0_#0f766e] active:translate-y-[2px]" onClick={() => say(dialog.npc.greet.es)}>🔊</button>
+                    <button aria-label="Escuchar" className="h-[56px] w-[56px] shrink-0 rounded-full bg-teal-500 text-[28px] text-white shadow-[0_4px_0_#0f766e] active:translate-y-[2px]" onClick={() => say(st.es)}>🔊</button>
                   </div>
-                  <div className="rounded-2xl bg-indigo-50 px-3 py-2 text-[24px] font-bold leading-snug text-slate-800">“{dialog.npc.greet.es}”<Gloss en={dialog.npc.greet.en} /></div>
-                  <button className="pointer-events-auto mt-2 w-full rounded-2xl bg-slate-100 px-3 py-2 text-left active:scale-[.99]" onClick={() => say(howLine(def.howto.es))}>
-                    <span className="text-[22px] font-semibold leading-snug text-slate-700">🎮 {def.howto.es}</span> <span className="text-[18px]">🔊</span>
-                    <Gloss en={def.howto.en} />
-                  </button>
-                  <div className="mt-2 grid gap-1">
-                    {goals.map(([n, es, en, coins]) => (
-                      <div key={n} className={`flex items-center gap-2 rounded-xl px-3 py-1 text-[22px] font-bold ${best >= n ? "bg-amber-100 text-amber-800" : "bg-slate-50 text-slate-600"}`}>
-                        <span className="w-[72px] text-[24px] text-amber-400">{"★".repeat(n)}<span className="text-slate-300">{"★".repeat(3 - n)}</span></span>
-                        <span className="min-w-0 flex-1 truncate">{es}{S().immersion < 2 && <span data-en className="ml-1 text-[15px] font-medium opacity-60">{en}</span>}</span>
-                        <span>{best >= n ? "✔" : `+${coins}🪙`}</span>
-                      </div>
-                    ))}
-                    {(S().stars[def.id] ?? 0) < 3 && <div className="px-1 text-[17px] font-semibold text-fuchsia-700">🎁 La primera vez que consigas las tres estrellas ganas un cofre del tesoro.</div>}
+                  <div className="mt-2 flex items-center gap-2">
+                    <span className="text-[20px] font-bold text-slate-600">📚</span>
+                    <div className="h-4 flex-1 overflow-hidden rounded-full bg-slate-200"><div className="h-full rounded-full bg-emerald-400" style={{ width: `${(pr.learned / Math.max(1, pr.total)) * 100}%` }} /></div>
+                    <span className="text-[18px] font-bold text-slate-500">{pr.learned}/{pr.total}</span>
                   </div>
-                  <div className="mt-3 flex gap-3">
-                    <button className={`${BTN1} flex-1`} onClick={() => { stopSpeaking(); playWithLesson(def.id); }}>¡Jugar! ▶</button>
-                    <button className={BTN2} onClick={close}>Después</button>
+                  <div className="mt-2 grid gap-2">
+                    {games.map((gid) => {
+                      const gd = GAME_BY_ID[gid]; if (!gd) return null;
+                      return (
+                        <div key={gid} className="rounded-2xl bg-slate-50 p-2">
+                          <div className="flex items-center gap-2 text-[22px] font-extrabold text-slate-800"><span className="text-[30px]">{gd.icon}</span><span className="truncate">{gd.name.es}</span></div>
+                          <div className="mt-1 flex flex-wrap gap-1">
+                            {Array.from({ length: LEVELS }).map((_, n) => {
+                              const lv = n + 1, stars = S().cleared?.[stationLevelKey(st.id, gid, lv)] ?? 0, open = lv === 1 || (S().cleared?.[stationLevelKey(st.id, gid, lv - 1)] ?? 0) > 0;
+                              return (
+                                <button key={lv} disabled={!open} aria-label={`Nivel ${lv}`} className={`pointer-events-auto h-[52px] w-[52px] rounded-xl text-[20px] font-extrabold shadow ${open ? "bg-white text-slate-800 active:scale-95" : "bg-slate-200 text-slate-400"}`} onClick={() => go(gid, lv)}>
+                                  {open ? lv : "🔒"}<div className="-mt-1 text-[12px] leading-none text-amber-400">{stars ? "★".repeat(stars) : ""}</div>
+                                </button>
+                              );
+                            })}
+                          </div>
+                        </div>
+                      );
+                    })}
+                  </div>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    {vil && <button className={BTN2} onClick={() => { close(); enterVillage(vil); }}>🏘️ Explorar</button>}
+                    {i < STATION_COUNT - 1 && <button className={`${btn} bg-emerald-500 text-white`} onClick={() => { setStation(null); setBarrier(i); say(canTravelOn(i) ? T.roadReady : T.roadClosed); }}>🏃 Camino</button>}
+                    <button className={BTN2} onClick={close}>Volver</button>
                   </div>
                 </div>
               );
@@ -562,7 +584,7 @@ export function QuestApp(): ReactNode {
                   <div className="mt-3 text-[22px] font-semibold text-slate-600">Ahora puedes comprar armadura con tus monedas.</div>
                   <Gloss en="Now you can buy armor with your coins." />
                   <div className="mt-5 flex justify-center gap-3">
-                    <button className={BTN1} onClick={() => { setCross(null); if (hub.current) { hub.current.crossT = -1; hub.current.setFrozen(false); } re(); }}>Seguir el camino ▶</button>
+                    <button className={BTN1} onClick={() => { setCross(null); hub.current?.setFrozen(false); re(); }}>Seguir el camino ▶</button>
                     <button className={BTN2} onClick={() => { setCross(null); setShop(true); say(T.armor); }}>🛡️ Armadura</button>
                   </div>
                 </div>
@@ -683,12 +705,11 @@ export function QuestApp(): ReactNode {
                   <button className={BTN2} onClick={() => { S().slow = !S().slow; setClipRate(S().slow ? 0.8 : 1); commit(); re(); say("Hola"); }}>{S().slow ? "🐢 Voz lenta: sí" : "🐇 Voz lenta: no"}</button>
                 </div>
                 <div className="mt-4 flex justify-center gap-3">
-                  <button className={`${btn} bg-rose-100 text-rose-700 !text-[20px]`} onClick={() => { if (confirm("¿Borrar todo el progreso?")) { resetAll(); lastY.current = START_Y; setSettings(false); window.location.reload(); } }}>Borrar progreso</button>
+                  <button className={`${btn} bg-rose-100 text-rose-700 !text-[20px]`} onClick={() => { if (confirm("¿Borrar todo el progreso?")) { resetAll(); setSettings(false); window.location.reload(); } }}>Borrar progreso</button>
                   <button className={BTN1} onClick={() => { setSettings(false); hub.current?.setFrozen(false); }}>Listo</button>
                 </div>
               </Panel>
             )}
-            {zoneName && false}
           </div>
         </div>
       </div>

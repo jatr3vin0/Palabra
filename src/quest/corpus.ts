@@ -5,6 +5,7 @@ import exams from "./data/exams.json";
 import { HERO_STAGES, stageLine } from "./herostage";
 import { ALL_WORDS, NUMBERS, PHRASES, UNITS } from "./words";
 import { VILLAGES } from "./villageData";
+import { STATIONS } from "./stations";
 import { ALL_MISSIONS } from "./missions";
 import { LEVELS_PER_WORLD, WORLDS, levelName } from "./games/platformer";
 import uiLines from "./data/ui-lines.json";
@@ -29,6 +30,7 @@ export function questLines(): string[] {
     out.add(howLine(g.howto.es));
   }
   for (const z of ZONES) out.add(z.say);
+  for (const st of STATIONS) out.add(st.es); // the 41 station names
   for (let c = 0; c <= 60; c++) out.add(winLine(c));
   for (const p of PIECES) for (const m of MATERIALS) { out.add(pieceLine(p.es, m.es)); out.add(upgradeLine(p.es, m.es)); out.add(chestLine(p.es, m.es)); }
   for (const v of VILLAGES) {

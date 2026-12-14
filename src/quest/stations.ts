@@ -25,3 +25,8 @@ export function stationOfWordIndex(idx: number): number {
   for (let i = 0; i < STATION_COUNT; i++) if (idx < stationRange(i)[1]) return i;
   return STATION_COUNT - 1;
 }
+/** Which of the 32 platformer levels the stretch from station k to k+1 is played on (spread over the road so it gets harder). */
+export function roadLevelFor(k: number): { world: number; level: number } {
+  const d = Math.min(31, Math.floor((k * 32) / STRETCHES));
+  return { world: Math.floor(d / 4), level: d % 4 };
+}

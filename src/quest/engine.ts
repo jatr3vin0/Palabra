@@ -284,7 +284,7 @@ export class Session implements GameCtx {
   private done = false;
   private practiced = new Map<string, Practiced>();
 
-  constructor(public engine: Engine, public def: GameDef, private hooks: Hooks, private focus: Word[] | null = null) {
+  constructor(public engine: Engine, public def: GameDef, private hooks: Hooks, private focus: Word[] | null = null, public level = 1) {
     const p = perks();
     this.speed = def.exam ? 1 : p.slow;
     this.lives = this.maxLives = def.exam ? 3 : p.lives;
@@ -292,7 +292,8 @@ export class Session implements GameCtx {
     this.shield = def.exam ? 0 : p.shield;
     this.revive = def.exam ? 0 : p.revive;
     this.coinBonus = def.exam ? 1 : p.coinBonus;
-    this.goal = def.goal;
+    this.goal = def.goal + (def.exam ? 0 : Math.min(def.goal, Math.floor((level - 1) / 2) * 2)); // higher levels: a few more rounds…
+    if (!def.exam) this.speed = Math.min(1.8, this.speed * (1 + 0.06 * (level - 1))); // …and faster
     engine.session = this;
     engine.swipe = !!def.swipe;
     engine.repeatKeys = !!def.repeat;
