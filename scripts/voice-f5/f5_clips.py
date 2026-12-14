@@ -22,6 +22,7 @@ ap.add_argument("--nfe", type=int, default=32, help="F5 default; quality over sp
 ap.add_argument("--ref", default=os.path.join(os.path.dirname(os.path.abspath(__file__)), "ref_alex.wav"))
 ap.add_argument("--ref-text", default="Buenos días. ¿Cómo te llamas? Me llamo Ana y tengo siete años. El camino es largo, pero Dios es bueno.")
 ap.add_argument("--state", default="", help="f5-state.json: lines already verified with F5 are skipped")
+ap.add_argument("--device", default="cpu", help="cpu | cuda (a GPU, e.g. Colab T4: ~1–2 s per clip)")
 ap.add_argument("--skip-fallback", action="store_true", help="do not retry lines already recorded as fallback")
 ap.add_argument("--only", default="", help="JSON list of texts to (re)do, for testing")
 a = ap.parse_args()
@@ -32,12 +33,15 @@ from f5_tts.api import F5TTS
 from transformers import pipeline
 
 ck = hf_hub_download("jpgallegoar/F5-Spanish", "model_1250000.safetensors"); vc = hf_hub_download("jpgallegoar/F5-Spanish", "vocab.txt")
-f5 = F5TTS(model="F5TTS_Base", ckpt_file=ck, vocab_file=vc, device="cpu")
-# bf16 transformer weights: ~3x faster on CPUs with AMX/AVX512-bf16 (the ODE solver and vocoder stay fp32)
-_m = f5.ema_model; _m.transformer = _m.transformer.to(torch.bfloat16); _orig = _m.transformer.forward
-_cast = lambda x: x.to(torch.bfloat16) if torch.is_tensor(x) and x.is_floating_point() else x
-_m.transformer.forward = lambda *x, **k: _orig(*[_cast(i) for i in x], **{kk: _cast(v) for kk, v in k.items()}).float()
-asr = pipeline("automatic-speech-recognition", model="openai/whisper-small", device=-1, torch_dtype=torch.bfloat16)
+f5 = F5TTS(model="F5TTS_Base", ckpt_file=ck, vocab_file=vc, device=a.device)
+if a.device == "cpu":
+    # bf16 transformer weights: ~3x faster on CPUs with AMX/AVX512-bf16 (the ODE solver and vocoder stay fp32)
+    _m = f5.ema_model; _m.transformer = _m.transformer.to(torch.bfloat16); _orig = _m.transformer.forward
+    _cast = lambda x: x.to(torch.bfloat16) if torch.is_tensor(x) and x.is_floating_point() else x
+    _m.transformer.forward = lambda *x, **k: _orig(*[_cast(i) for i in x], **{kk: _cast(v) for kk, v in k.items()}).float()
+    asr = pipeline("automatic-speech-recognition", model="openai/whisper-small", device=-1, torch_dtype=torch.bfloat16)
+else:
+    asr = pipeline("automatic-speech-recognition", model="openai/whisper-small", device=0, torch_dtype=torch.float16)
 REF_DUR = sf.info(a.ref).duration
 
 _U = "cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciseis diecisiete dieciocho diecinueve veinte".split()
@@ -86,8 +90,12 @@ for idx, (v, text, f) in enumerate(jobs):
         gen = max(0.7, alex * (1.10 + 0.18 * att))
         w = outp + ".wav"
         _t = time.time()
-        f5.infer(ref_file=a.ref, ref_text=a.ref_text, gen_text=text.replace("¡", "").replace("¿", ""), file_wave=w,  # the inverted marks get vocalised as a stray sound remove_silence=False, seed=7 + att * 11, nfe_step=a.nfe,
-                 fix_duration=(REF_DUR + gen) if len(text) <= a.max_chars else None, speed=1.0 if len(text) <= a.max_chars else 0.95 - 0.05 * att)
+        long_line = len(text) > a.max_chars
+        say_text = text.replace("¡", "").replace("¿", "")  # the inverted marks get vocalised as a stray sound
+        with torch.autocast(a.device, dtype=torch.float16, enabled=(a.device != "cpu")):
+            f5.infer(ref_file=a.ref, ref_text=a.ref_text, gen_text=say_text, file_wave=w, remove_silence=False,
+                     seed=7 + att * 11, nfe_step=a.nfe,
+                     fix_duration=None if long_line else REF_DUR + gen, speed=(0.95 - 0.05 * att) if long_line else 1.0)
         tm["f5"] += time.time() - _t; _t = time.time()
         post(w, outp + ".try.mp3"); os.remove(w)
         tm["post"] += time.time() - _t; _t = time.time()
