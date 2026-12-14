@@ -1,0 +1,977 @@
+rank,id,es,en,emoji,tier,band
+1,casa,casa,house,🏠,1,A1
+2,pan,pan,bread,🍞,1,A1
+3,agua,agua,water,💧,1,A1
+4,perro,perro,dog,🐶,1,A1
+5,rojo,rojo,red,🔴,1,A1
+6,arbol,árbol,tree,🌳,1,A1
+7,gato,gato,cat,🐱,1,A1
+8,azul,azul,blue,🔵,1,A1
+9,castillo,castillo,castle,🏰,1,A1
+10,oveja,oveja,sheep,🐑,1,A1
+11,luz,luz,light,💡,1,A1
+12,rio,río,river,🏞️,1,A1
+13,hola,hola,hello,👋,1,A1
+14,buenos-dias,buenos días,good morning,🌅,1,A1
+15,buenas-tardes,buenas tardes,good afternoon,🌇,1,A1
+16,buenas-noches,buenas noches,good evening / good night,🌙,1,A1
+17,adios,adiós,goodbye,🚶,1,A1
+18,hasta-luego,hasta luego,see you later,🔜,1,A1
+19,por-favor,por favor,please,🥺,1,A1
+20,gracias,gracias,thank you,🙏,1,A1
+21,mucho-gusto,mucho gusto,pleased to meet you,🤝,1,A1
+22,mesa,mesa,table,🪑,1,A1
+23,silla,silla,chair,🪑,1,A1
+24,cama,cama,bed,🛏️,1,A1
+25,ventana,ventana,window,🪟,1,A1
+26,puerta,puerta,door,🚪,1,A1
+27,tienda,tienda,shop,🏪,1,A1
+28,moneda,moneda,coin,🪙,1,A1
+29,olla,olla,pot,🍲,1,A1
+30,cesta,cesta,basket,🧺,1,A1
+31,saco,saco,sack,🎒,1,A1
+32,pared,pared,wall (inside),🧱,1,A1
+33,verde,verde,green,🟢,1,A1
+34,blanco,blanco,white,⚪,1,A1
+35,sal,sal,salt,🧂,1,A1
+36,miel,miel,honey,🍯,1,A1
+37,leche,leche,milk,🥛,1,A1
+38,queso,queso,cheese,🧀,1,A1
+39,huevo,huevo,egg,🥚,1,A1
+40,plato,plato,plate,🍽️,1,A1
+41,uva,uva,grape,🍇,1,A1
+42,fruta,fruta,fruit,🍎,1,A1
+43,trigo,trigo,wheat,🌾,1,A1
+44,maiz,maíz,corn,🌽,1,A1
+45,campo,campo,field,🌄,1,A1
+46,planta,planta,plant,🌱,1,A1
+47,piedra,piedra,stone,🪨,1,A1
+48,roca,roca,rock,🏔️,1,A1
+49,barro,barro,mud,🟤,1,A1
+50,hielo,hielo,ice,🧊,1,A1
+51,serpiente,serpiente,snake,🐍,1,A1
+52,camino,camino,path,🛤️,1,A1
+53,norte,norte,north,⬆️,1,A1
+54,sur,sur,south,⬇️,1,A1
+55,este,este,this (m.),➡️,1,A1
+56,oeste,oeste,west,⬅️,1,A1
+57,ciudad,ciudad,city,🏙️,1,A1
+58,bosque,bosque,forest,🌲,1,A1
+59,lago,lago,lake,🛶,1,A1
+60,desierto,desierto,desert,🏜️,1,A1
+61,colina,colina,hill,⛰️,1,A1
+62,cueva,cueva,cave,🕳️,1,A1
+63,pantano,pantano,swamp,🐸,1,A1
+64,santuario,santuario,sanctuary,⛪,1,A1
+65,amarillo,amarillo,yellow,🟡,1,A1
+66,negro,negro,black,⚫,1,A1
+67,naranja,naranja,orange,🟠,1,A1
+68,morado,morado,purple,🟣,1,A1
+69,pez,pez,fish,🐟,1,A1
+70,caballo,caballo,horse,🐴,1,A1
+71,vaca,vaca,cow,🐄,1,A1
+72,leon,león,lion,🦁,1,A1
+73,paloma,paloma,dove,🕊️,1,A1
+74,pajaro,pájaro,bird,🐦,1,A1
+75,sol,sol,sun,☀️,1,A1
+76,luna,luna,moon,🌙,1,A1
+77,estrella,estrella,star,⭐,1,A1
+78,flor,flor,flower,🌷,1,A1
+79,fuego,fuego,fire,🔥,1,A1
+80,libro,libro,book,📖,1,A1
+81,corona,corona,crown,👑,1,A1
+82,playa,playa,beach,🏖️,1,A1
+83,espada,espada,sword,🗡️,1,A1
+84,barco,barco,boat,⛵,1,A1
+85,puente,puente,bridge,🌉,1,A1
+86,montana,montaña,mountain,🗻,1,A1
+87,el-barro,el barro,the mud,🟫💦,1,A1
+88,parque,parque,park,🏞️,1,A1
+89,la-niebla,la niebla,the fog,🌫️,1,A1
+90,el-mosquito,el mosquito,the mosquito,🦟,1,A1
+91,la-carga,la carga,the burden,🎒,1,A1
+92,la-ayuda,la ayuda,the help,🤝,1,A1
+93,la-campana,la campana,the bell,🔔,1,A1
+94,tren,tren,train,🚆,1,A1
+95,la-llave,la llave,the key,🔑,1,A1
+96,la-flecha,la flecha,the arrow,🏹,1,A1
+97,el-guardia,el guardia,the guard,💂,1,A1
+98,la-bota,la bota,the boot,🥾,1,A1
+99,el-mapa,el mapa,the map,🗺️,2,A1
+100,avion,avión,airplane,🛩️,2,A1
+101,la-vela,la vela,the candle,🕯️,2,A1
+102,el-cuadro,el cuadro,the painting,🖼️,2,A1
+103,el-polvo,el polvo,the dust,💨,2,A1
+104,la-escoba,la escoba,the broom,🧹,2,A1
+105,el-aceite,el aceite,the oil,🛢️,2,A1
+106,aeropuerto,aeropuerto,airport,🛫,2,A1
+107,la-lampara,la lámpara,the lamp,🪔,2,A1
+108,la-fuente,la fuente,the spring,⛲,2,A1
+109,el-baston,el bastón,the walking stick,🦯,2,A1
+110,el-sudor,el sudor,the sweat,💦,2,A1
+111,el-viento,el viento,the wind,💨,2,A1
+112,hotel,hotel,hotel,🏩,2,A1
+113,el-cactus,el cactus,the cactus,🌵,2,A1
+114,la-hierba,la hierba,the grass,🌿,2,A1
+115,el-escudo,el escudo,the shield,🛡️,2,A1
+116,la-biblioteca,la biblioteca,the library,📚,2,A1
+117,el-piano,el piano,the piano,🎹,2,A1
+118,coche,coche,car,🚗,2,A1
+119,el-violin,el violín,the violin,🎻,2,A1
+120,el-casco,el casco,the helmet,⛑️,2,A1
+121,el-dragon,el dragón,the dragon,🐉,2,A1
+122,la-batalla,la batalla,the battle,⚔️,2,A1
+123,la-venda,la venda,the bandage,🩹,2,A1
+124,bano,baño,bathroom,🚽,2,A1
+125,el-miedo,el miedo,the fear,😨,2,A1
+126,la-fe,la fe,the faith,✝️,2,A1
+127,la-nube,la nube,the cloud,☁️,2,A1
+128,el-murcielago,el murciélago,the bat,🦇,2,A1
+129,las-joyas,las joyas,the jewels,💎,2,A1
+130,piso,piso,apartment,🏢,2,A1
+131,el-vestido,el vestido,the dress,👗,2,A1
+132,el-anillo,el anillo,the ring,💍,2,A1
+133,el-globo,el globo,the balloon,🎈,2,A1
+134,la-bandera,la bandera,the flag,🚩,2,A1
+135,la-mascara,la máscara,the mask,🎭,2,A1
+136,correo,correo,mail,📬,2,A1
+137,el-reloj,el reloj,the clock,⏰,2,A1
+138,el-dulce,el dulce,the candy,🍬,2,A1
+139,el-tambor,el tambor,the drum,🥁,2,A1
+140,la-cadena,la cadena,the chain,⛓️,2,A1
+141,el-candado,el candado,the padlock,🔒,2,A1
+142,carta,carta,letter,✉️,2,A1
+143,la-arana,la araña,the spider,🕷️,2,A1
+144,la-celda,la celda,the cell,⛓️🏚️,2,A1
+145,el-gigante,el gigante,the giant,👹,2,A1
+146,la-esperanza,la esperanza,the hope,✨,2,A1
+147,el-pastor,el pastor,the shepherd,🧑‍🌾,2,A1
+148,tarjeta,tarjeta,card,💌,2,A1
+149,el-telescopio,el telescopio,the telescope,🔭,2,A1
+150,la-manzana,la manzana,the apple,🍏,2,A1
+151,el-girasol,el girasol,the sunflower,🌻,2,A1
+152,la-mariposa,la mariposa,the butterfly,🦋,2,A1
+153,el-arcoiris,el arcoíris,the rainbow,🌈,2,A1
+154,cafe,café,coffee,☕,2,A1
+155,la-abeja,la abeja,the bee,🐝,2,A1
+156,la-zanahoria,la zanahoria,the carrot,🥕,2,A1
+157,hasta-manana,hasta mañana,see you tomorrow,📆,2,A1
+158,me-llamo,me llamo,my name is,📛,2,A1
+159,comida,comida,food,🍱,2,A1
+160,usted,usted,you,🧑‍💼,2,A1
+161,soy,soy,I am,🙋,2,A1
+162,eres,eres,you are,👉🟰,2,A1
+163,muchas-gracias,muchas gracias,thank you very much,💐,2,A1
+164,fiesta,fiesta,party,🪅,2,A1
+165,de-nada,de nada,you're welcome,😊,2,A1
+166,perdon,perdón,sorry / pardon me,🙇,2,A1
+167,disculpe,disculpe,excuse me,✋,2,A1
+168,lo-siento,lo siento,I am sorry,😔,2,A1
+169,familia,familia,family,👨‍👩‍👧‍👦,2,A1
+170,regalo,regalo,gift,🎀,2,A1
+171,madre,madre,mother,👩,2,A1
+172,padre,padre,father,👨,2,A1
+173,hermano,hermano,brother,👦,2,A1
+174,hermana,hermana,sister,👧,2,A1
+175,hijo,hijo,son,👨‍👦,2,A1
+176,musica,música,music,🎵,2,A1
+177,hija,hija,daughter,👩‍👧,2,A1
+178,bueno,bueno,good,😇,2,A1
+179,dios,Dios,God,🌟✝️,2,A1
+180,amor,amor,love,❤️,2,A1
+181,cancion,canción,song,🎤,2,A1
+182,tierra,tierra,earth,🌍,2,A1
+183,cielo,cielo,sky,🌤️,2,A1
+184,dia,día,day,🌞,2,A1
+185,noche,noche,night,🌃,2,A1
+186,principio,principio,beginning,🔰,2,A1
+187,pelicula,película,movie,🎬,2,A1
+188,creo,creó,he created,🛠️🌍,2,A1
+189,vio,vio,he saw,👁️✨,2,A1
+190,era,era,it was,⏪,2,A1
+191,tinieblas,tinieblas,darkness,🌫️🌑,2,A1
+192,imagen,imagen,image,🪞,2,A1
+193,foto,foto,photo,📷,2,A1
+194,hombre,hombre,man,🧔,2,A1
+195,llave,llave,key,🗝️,2,A1
+196,manana,mañana,morning,📅➡️,2,A1
+197,jardin,jardín,garden,🏡🌷,3,A2
+198,espanol,español,Spanish,🇪🇸,3,A2
+199,television,televisión,television,📺,3,A2
+200,cero,cero,zero,0️⃣,3,A2
+201,uno,uno,one,1️⃣,3,A2
+202,dos,dos,two,2️⃣,3,A2
+203,tres,tres,three,3️⃣,3,A2
+204,cuatro,cuatro,four,4️⃣,3,A2
+205,telefono,teléfono,telephone,☎️,3,A2
+206,cinco,cinco,five,5️⃣,3,A2
+207,seis,seis,six,6️⃣,3,A2
+208,siete,siete,seven,7️⃣,3,A2
+209,ocho,ocho,eight,8️⃣,3,A2
+210,nueve,nueve,nine,9️⃣,3,A2
+211,radio,radio,radio,📻,3,A2
+212,diez,diez,ten,🔟,3,A2
+213,once,once,eleven,1️⃣1️⃣,3,A2
+214,doce,doce,twelve,1️⃣2️⃣,3,A2
+215,trece,trece,thirteen,1️⃣3️⃣,3,A2
+216,catorce,catorce,fourteen,1️⃣4️⃣,3,A2
+217,camara,cámara,camera,📸,3,A2
+218,quince,quince,fifteen,1️⃣5️⃣,3,A2
+219,dieciseis,dieciséis,sixteen,1️⃣6️⃣,3,A2
+220,diecisiete,diecisiete,seventeen,1️⃣7️⃣,3,A2
+221,dieciocho,dieciocho,eighteen,1️⃣8️⃣,3,A2
+222,diecinueve,diecinueve,nineteen,1️⃣9️⃣,3,A2
+223,cine,cine,cinema,🍿,3,A2
+224,veinte,veinte,twenty,2️⃣0️⃣,3,A2
+225,tienes,tienes,you have,👉🤲,3,A2
+226,anos,años,years,🎂,3,A2
+227,lunes,lunes,Monday,1️⃣📅,3,A2
+228,martes,martes,Tuesday,2️⃣📅,3,A2
+229,escuela,escuela,school,🏫,3,A2
+230,miercoles,miércoles,Wednesday,3️⃣📅,3,A2
+231,jueves,jueves,Thursday,4️⃣📅,3,A2
+232,viernes,viernes,Friday,5️⃣📅,3,A2
+233,sabado,sábado,Saturday,6️⃣📅,3,A2
+234,domingo,domingo,Sunday,7️⃣📅,3,A2
+235,profesor,profesor,teacher,👩‍🏫,3,A2
+236,hoy,hoy,today,📍,3,A2
+237,fecha,fecha,date,📆,3,A2
+238,hora,hora,hour,🕐,3,A2
+239,enero,enero,January,1️⃣🗓️,3,A2
+240,febrero,febrero,February,2️⃣🗓️,3,A2
+241,estudiante,estudiante,student,🎓,3,A2
+242,marzo,marzo,March,3️⃣🗓️,3,A2
+243,abril,abril,April,4️⃣🗓️,3,A2
+244,mayo,mayo,May,5️⃣🗓️,3,A2
+245,junio,junio,June,6️⃣🗓️,3,A2
+246,julio,julio,July,7️⃣🗓️,3,A2
+247,universidad,universidad,university,🏛️,3,A2
+248,agosto,agosto,August,8️⃣🗓️,3,A2
+249,septiembre,septiembre,September,9️⃣🗓️,3,A2
+250,octubre,octubre,October,🔟🗓️,3,A2
+251,noviembre,noviembre,November,1️⃣1️⃣🗓️,3,A2
+252,diciembre,diciembre,December,1️⃣2️⃣🗓️,3,A2
+253,hospital,hospital,hospital,🏥,3,A2
+254,hace-frio,hace frío,it is cold,🥶,3,A2
+255,hace-calor,hace calor,it is hot,🥵,3,A2
+256,hace-sol,hace sol,the sun is out,😎,3,A2
+257,hace-viento,hace viento,it is windy,🌬️,3,A2
+258,llueve,llueve,it is raining,🌧️,3,A2
+259,policia,policía,police officer,👮,3,A2
+260,nieve,nieve,snow,❄️,3,A2
+261,nublado,nublado,cloudy,🌥️,3,A2
+262,frio,frío,cold,🧣,3,A2
+263,caliente,caliente,hot,♨️,3,A2
+264,nuevo,nuevo,new,🆕,3,A2
+265,salud,salud,health,⚕️,3,A2
+266,viejo,viejo,old,🕰️,3,A2
+267,limpio,limpio,clean,🧼,3,A2
+268,sucio,sucio,dirty,🐖,3,A2
+269,oscuro,oscuro,dark,🌑,3,A2
+270,mojado,mojado,wet,💧🧍,3,A2
+271,cerebro,cerebro,brain,🧠,3,A2
+272,seco,seco,dry,🏜️,3,A2
+273,invierno,invierno,winter,⛄,3,A2
+274,verano,verano,summer,🏖️,3,A2
+275,otono,otoño,autumn,🍂,3,A2
+276,primavera,primavera,spring,🌸,3,A2
+277,bebe,bebé,baby,👶,3,A2
+278,tiempo,tiempo,weather,⛅,3,A2
+279,que,qué,what,❓,3,A2
+280,como,cómo,how,🤷,3,A2
+281,donde,dónde,where,📍❓,3,A2
+282,quien,quién,who,👤❓,3,A2
+283,mama,mamá,mom,🤱,3,A2
+284,cuando,cuándo,when,⏰❓,3,A2
+285,cual,cuál,which,☝️❓,3,A2
+286,hay,hay,there is / there are,👀📦,3,A2
+287,esta,está,is,📍,3,A2
+288,tengo,tengo,I have,🙋🤲,3,A2
+289,papa,papá,dad,👨‍👧,3,A2
+290,me-gusta,me gusta,I like,😍,3,A2
+291,mira,mira,look!,👀,3,A2
+292,dice,dice,says,💬,3,A2
+293,paz,paz,peace,☮️,3,A2
+294,ora,ora,prays,🙏🏽,3,A2
+295,nina,niña,girl,👧🏽,4,A2
+296,vamos,vamos,let's go / we go,🚶‍♂️,4,A2
+297,vivo,vivo,I live,🏡,4,A2
+298,quieres,quieres,you want,👉💭,4,A2
+299,jugamos,jugamos,we play,🎲,4,A2
+300,hacer,hacer,to do,🔨,4,A2
+301,chico,chico,boy,👦🏽,4,A2
+302,tambien,también,also,➕,4,A2
+303,muy,muy,very,💯,4,A2
+304,ahora,ahora,now,⏱️,4,A2
+305,crece,crece,grows,📈,4,A2
+306,chica,chica,young woman,👩🏽,4,A2
+307,como,como,I eat,🙋🍴,4,A2
+308,bebo,bebo,I drink,🥤,4,A2
+309,duermo,duermo,I sleep,😴,4,A2
+310,lleva,lleva,carries,🛍️,4,A2
+311,grande,grande,big,🐘,4,A2
+312,joven,joven,young,🧑,4,A2
+313,pequena,pequeña,small,🐜,4,A2
+314,bonita,bonita,pretty,🌺,4,A2
+315,aqui,aquí,here,📌,4,A2
+316,toca,toca,touch,☝️,4,A2
+317,senala,señala,point at,👆,4,A2
+318,adulto,adulto,adult,🧑‍🦱,4,A2
+319,abre,abre,open,🔓,4,A2
+320,calle,calle,street,🛣️,4,A2
+321,gente,gente,people,👥,4,A2
+322,muro,muro,wall,🧱🧱,4,A2
+323,perdicion,perdición,perdition,🔥🏙️,4,A2
+324,reina,reina,queen,👸,4,A2
+325,estan,están,are,📍📍,4,A2
+326,aprende,aprende,learns,🧑‍🎓,4,A2
+327,come,come,eats,🍴,4,A2
+328,bebe,bebe,drinks,🍹,4,A2
+329,vive,vive,lives,🏡🙂,4,A2
+330,novia,novia,girlfriend,💑,4,A2
+331,escribe,escribe,writes,✍️,4,A2
+332,lee,lee,reads,👓📖,4,A2
+333,escoge,escoge,chooses,☑️,4,A2
+334,cree,cree,believes,🙏💭,4,A2
+335,obedece,obedece,obeys,🙇‍♀️,4,A2
+336,esposa,esposa,wife,👰,4,A2
+337,nada,nada,nothing,🚫,4,A2
+338,nadie,nadie,nobody,👤🚫,4,A2
+339,nunca,nunca,never,🔁🚫,4,A2
+340,tampoco,tampoco,neither,➖➖,4,A2
+341,dormir,dormir,to sleep,💤,4,A2
+342,miedo,miedo,fear,😱,4,A2
+343,por-que,por qué,why,🤔❓,4,A2
+344,porque,porque,because,🔗,4,A2
+345,techo,techo,ceiling,🛖,4,A2
+346,suelo,suelo,floor,🟫,4,A2
+347,comer,comer,to eat,🥄,4,A2
+348,lampara,lámpara,lamp,🪔,4,A2
+349,alfombra,alfombra,rug,🧶,4,A2
+350,patio,patio,courtyard,🏛️⛲,4,A2
+351,tiene,tiene,he / she has,🙂🤲,4,A2
+352,tienen,tienen,they have,👥🤲,4,A2
+353,beber,beber,to drink,🧃,4,A2
+354,cuantos,cuántos,how many,🔢❓,4,A2
+355,nuestro,nuestro,our,👨‍👩‍👧🔗,4,A2
+356,correr,correr,to run,🏃,4,A2
+357,mio,mío,mine,🙋✅,4,A2
+358,sobre,sobre,on,⏫,4,A2
+359,debajo,debajo,under,⏬,4,A2
+360,dentro,dentro,inside,📥,4,A2
+361,saltar,saltar,to jump,🦘,4,A2
+362,entre,entre,between,↔️,4,A2
+363,detras,detrás,behind,🔙🧍,4,A2
+364,delante,delante,in front of,🔜🧍,4,A2
+365,cerca,cerca,near,🔎,4,A2
+366,lejos,lejos,far,🏔️↔️,4,A2
+367,bailar,bailar,to dance,💃,4,A2
+368,junto-a,junto a,next to,👫,4,A2
+369,pueblo,pueblo,town,🏘️,4,A2
+370,plaza,plaza,square,🏛️,4,A2
+371,mercado,mercado,market,🛒,4,A2
+372,derecha,derecha,right,↪️,4,A2
+373,llorar,llorar,to cry,😭,4,A2
+374,izquierda,izquierda,left,👈,4,A2
+375,recto,recto,straight,⏩,4,A2
+376,arriba,arriba,up,🔼,4,A2
+377,abajo,abajo,down,🔽,4,A2
+378,burro,burro,donkey,🧑‍🌾🐴,4,A2
+379,reir,reír,to laugh,😂,4,A2
+380,camello,camello,camel,🐪,4,A2
+381,carro,carro,cart,🛻,4,A2
+382,viaje,viaje,journey,🧳,4,A2
+383,voy,voy,I go,🚶➡️,4,A2
+384,caminar,caminar,to walk,👣,4,A2
+385,van,van,they go,👥➡️,4,A2
+386,ven,ven,come!,🤙,4,A2
+387,dobla,dobla,turn!,🔀,4,A2
+388,sigue,sigue,keep going,⏭️,4,A2
+389,volar,volar,to fly,🪁,4,A2
+390,cruza,cruza,cross!,🚸,4,A2
+391,espera,espera,wait!,✋⏳,4,A2
+392,pesebre,pesebre,manger,👶🌾,4,A2
+393,escribir,escribir,to write,✏️,5,B1
+394,mercader,mercader,merchant,🧑‍💼,5,B1
+395,compro,compro,I buy,🛍️💰,5,B1
+396,vende,vende,he / she sells,🏪💰,5,B1
+397,precio,precio,price,🏷️,5,B1
+398,cuesta,cuesta,it costs,🏷️❓,5,B1
+399,cerrar,cerrar,to close,🚪🔒,5,B1
+400,caro,caro,expensive,💎💲,5,B1
+401,barato,barato,cheap,🏷️✂️,5,B1
+402,dinero,dinero,money,💰,5,B1
+403,ropa,ropa,clothes,👕,5,B1
+404,vestido,vestido,dress,👗,5,B1
+405,subir,subir,to go up,🪜,5,B1
+406,camisa,camisa,shirt,👔,5,B1
+407,pantalon,pantalón,trousers,👖,5,B1
+408,falda,falda,skirt,🩳,5,B1
+409,zapato,zapato,shoe,👞,5,B1
+410,sombrero,sombrero,hat,🎩,5,B1
+411,bajar,bajar,to go down,🔻,5,B1
+412,cinturon,cinturón,belt,🪢,5,B1
+413,tela,tela,cloth,🧵,5,B1
+414,abrigo,abrigo,coat,🧥,5,B1
+415,purpura,púrpura,purple,🟪,5,B1
+416,color,color,colour,🎨,5,B1
+417,entrar,entrar,to enter,🔑🚪,5,B1
+418,esta,esta,this,👇♀️,5,B1
+419,esto,esto,this,👇,5,B1
+420,estos,estos,these,👇👇,5,B1
+421,estas,estas,these,👇👇♀️,5,B1
+422,ese,ese,that,👉🔸,5,B1
+423,mirar,mirar,to watch,🔭,5,B1
+424,esa,esa,that,👉🔹,5,B1
+425,me-levanto,me levanto,I get up,🛏️⬆️,5,B1
+426,te-levantas,te levantas,you get up,👉🛏️⬆️,5,B1
+427,se-levanta,se levanta,he / she gets up,🧑🛏️⬆️,5,B1
+428,nos-levantamos,nos levantamos,we get up,👥🛏️⬆️,5,B1
+429,escuchar,escuchar,to listen,🎧,5,B1
+430,me-lavo,me lavo,I wash myself,🚿,5,B1
+431,me-visto,me visto,I get dressed,👚,5,B1
+432,me-peino,me peino,I comb my hair,💇,5,B1
+433,me-acuesto,me acuesto,I go to bed,🛌,5,B1
+434,me-despierto,me despierto,I wake up,😴➡️😃,5,B1
+435,comprar,comprar,to buy,🛍️,5,B1
+436,temprano,temprano,early,🐓,5,B1
+437,siempre,siempre,always,♾️,5,B1
+438,despues,después,after,⏭️🕐,5,B1
+439,primero,primero,first,🥇,5,B1
+440,desayuno,desayuno,breakfast,🥞,5,B1
+441,vender,vender,to sell,🏷️🤝,5,B1
+442,cena,cena,dinner,🍝,5,B1
+443,tenemos,tenemos,we have,👥🤲🤲,5,B1
+444,cuerpo,cuerpo,body,🧍,5,B1
+445,cabeza,cabeza,head,🗣️,5,B1
+446,cara,cara,face,🙂,5,B1
+447,abrir,abrir,to open,🗝️,5,B1
+448,ojo,ojo,eye,👁️,5,B1
+449,boca,boca,mouth,👄,5,B1
+450,mano,mano,hand,🤚,5,B1
+451,brazo,brazo,arm,💪,5,B1
+452,pierna,pierna,leg,🦵,5,B1
+453,usar,usar,to use,🧰,5,B1
+454,pie,pie,foot,🦶,5,B1
+455,corazon,corazón,heart,🫀,5,B1
+456,enfermo,enfermo,sick,🤒,5,B1
+457,sano,sano,healthy,😄,5,B1
+458,medico,médico,doctor,🧑‍⚕️,5,B1
+459,llamar,llamar,to call,📲,5,B1
+460,dolor,dolor,pain,🤕,5,B1
+461,leproso,leproso,leper,🤢,5,B1
+462,me-duele,me duele,it hurts me / I have,😖,5,B1
+463,te-duele,te duele,it hurts you,👉😖,5,B1
+464,le-duele,le duele,it hurts him / her,🧑😖,5,B1
+465,pregunta,pregunta,question,🙋‍♀️❓,5,B1
+466,abuelo,abuelo,grandfather,👴,5,B1
+467,abuela,abuela,grandmother,👵,5,B1
+468,tio,tío,uncle,👨‍🦱,5,B1
+469,tia,tía,aunt,👩‍🦰,5,B1
+470,primo,primo,cousin,🧑‍🤝‍🧑👦,5,B1
+471,respuesta,respuesta,answer,💬✅,5,B1
+472,prima,prima,cousin,🧑‍🤝‍🧑👧,5,B1
+473,amigo,amigo,friend,🧑‍🤝‍🧑,5,B1
+474,amiga,amiga,friend,👭,5,B1
+475,vecino,vecino,neighbour,🏘️👨,5,B1
+476,vecina,vecina,neighbour,🏘️👩,5,B1
+477,idea,idea,idea,🧠💡,5,B1
+478,mis,mis,my,👈🙋🙋,5,B1
+479,tus,tus,your,☝️🙂🙂,5,B1
+480,sus,sus,his / her / their,🧑🔗🔗,5,B1
+481,nuestra,nuestra,our,👨‍👩‍👧🔗♀️,5,B1
+482,nuestros,nuestros,our,👨‍👩‍👧🔗🔗,5,B1
+483,sueno,sueño,dream,😴💭,5,B1
+484,malo,malo,bad,😈,5,B1
+485,amable,amable,kind,🤗,5,B1
+486,generoso,generoso,generous,🎁🙂,5,B1
+487,humilde,humilde,humble,🙏🌾,5,B1
+488,orgulloso,orgulloso,proud,🦚,5,B1
+489,juego,juego,game,🎮,5,B1
+490,celoso,celoso,jealous,😒,5,B1
+491,paciente,paciente,patient,⏳,6,B1
+492,tuyo,tuyo,yours,👉✅,6,B1
+493,suyo,suyo,his / hers / yours,🧑✅,6,B1
+494,fiel,fiel,faithful,🐕,6,B1
+495,jugar,jugar,to play,🕹️,6,B1
+496,enojado,enojado,angry,😡,6,B1
+497,egoista,egoísta,selfish,🙄,6,B1
+498,hablo,habló,spoke,🗣️⏪,6,B1
+499,escucho,escuchó,listened,👂⏪,6,B1
+500,lanzo,lanzó,threw,🤾⏪,6,B1
+501,jugador,jugador,player,🏅,6,B1
+502,cayo,cayó,fell,⬇️🍂,6,B1
+503,gano,ganó,won,🏆⏪,6,B1
+504,celebro,celebró,celebrated,🥳⏪,6,B1
+505,oro,oró,prayed,🙏⏪,6,B1
+506,grito,gritó,shouted,📢⏪,6,B1
+507,equipo,equipo,team,🏐,6,B1
+508,entro,entró,entered,🚪➡️,6,B1
+509,peleo,peleó,fought,🥊⏪,6,B1
+510,respondio,respondió,answered,💬↩️,6,B1
+511,salio,salió,went out,🚪⬅️,6,B1
+512,volvio,volvió,returned,🔙🚶,6,B1
+513,futbol,fútbol,football,⚽,6,B1
+514,subio,subió,went up,⬆️🧗,6,B1
+515,bajo,bajó,went down,⬇️🚶,6,B1
+516,llegue,llegué,I arrived,🙋🏁,6,B1
+517,llegaste,llegaste,you arrived,👉🏁,6,B1
+518,llego,llegó,he / she arrived,🧑🏁,6,B1
+519,deporte,deporte,sport,🏀,6,B1
+520,llegaron,llegaron,they arrived,👥🏁,6,B1
+521,gigante,gigante,giant,🧌,6,B1
+522,valle,valle,valley,🏞️🌫️,6,B1
+523,ejercito,ejército,army,🪖⚔️,6,B1
+524,escudo,escudo,shield,🛡️🔶,6,B1
+525,gol,gol,goal,🥅,6,B1
+526,lanza,lanza,spear,🔱,6,B1
+527,pastor,pastor,shepherd,🐑🧑‍🌾,6,B1
+528,rey,rey,king,🤴,6,B1
+529,honda,honda,sling,🎯,6,B1
+530,ayer,ayer,yesterday,📅⏪,6,B1
+531,premio,premio,prize,🎖️,6,B1
+532,entonces,entonces,then,⏺️,6,B1
+533,luego,luego,then,🔜,6,B1
+534,por-fin,por fin,at last,🏁😅,6,B1
+535,llamo,llamó,called,📞,6,B1
+536,red,red,net,🕸️,6,B1
+537,campeon,campeón,champion,🏅,6,B1
+538,pescador,pescador,fisherman,🎣,6,B1
+539,maestro,maestro,teacher,👨‍🏫,6,B1
+540,trabajo,trabajó,worked,🛠️⏪,6,B1
+541,escucharon,escucharon,they listened,👥👂⏪,6,B1
+542,vas,vas,you go,👉🚶➡️,6,B1
+543,isla,isla,island,🏝️,6,B1
+544,cuestan,cuestan,they cost,🏷️🏷️❓,6,B1
+545,se-levantan,se levantan,they get up,👥⬆️,6,B1
+546,tarde,tarde,late,🌆,6,B1
+547,a-veces,a veces,sometimes,🌗,6,B1
+548,almuerzo,almuerzo,lunch,🥪,6,B1
+549,costa,costa,coast,🏖️🌊,6,B1
+550,nariz,nariz,nose,👃,6,B1
+551,medicina,medicina,medicine,💊,6,B1
+552,fiebre,fiebre,fever,🌡️,6,B1
+553,diente,diente,tooth,🦷,6,B1
+554,viajar,viajar,to travel,✈️,6,B1
+555,puerto,puerto,port,⚓,6,B1
+556,el-viajero,el viajero,the traveler,🧳🚶,6,B1
+557,la-maleta,la maleta,the suitcase,🧳📦,6,B1
+558,la-estacion,la estación,the station,🚉,6,B1
+559,llegar,llegar,to arrive,🏁,6,B1
+560,salir,salir,to leave,🚶‍♂️🚪,6,B1
+561,ruta,ruta,route,🧭🛣️,6,B1
+562,volver,volver,to return,↩️,6,B1
+563,perderse,perderse,to get lost,🧭,6,B1
+564,encontrar,encontrar,to find,🔍,6,B1
+565,buscar,buscar,to look for,🔎👀,6,B1
+566,el-peligro,el peligro,the danger,⚠️,6,B1
+567,carretera,carretera,highway,🚧🛣️,6,B1
+568,seguro,seguro,safe,🔐,6,B1
+569,peligroso,peligroso,dangerous,☠️,6,B1
+570,despacio,despacio,slowly,🐢,6,B1
+571,rapido,rápido,fast,🐇,6,B1
+572,cansado,cansado,tired,🥱,6,B1
+573,barrio,barrio,neighbourhood,🏙️🏘️,6,B1
+574,descansar,descansar,to rest,🛋️,6,B1
+575,la-posada,la posada,the inn,🏨,6,B1
+576,el-companero,el compañero,the companion,🚶🚶,6,B1
+577,la-cabeza,la cabeza,the head,🗣️👤,6,B1
+578,el-corazon,el corazón,the heart,🫀,6,B1
+579,animal,animal,animal,🐾,6,B1
+580,la-mano,la mano,the hand,🤲,6,B1
+581,el-pie,el pie,the foot,🦶🦶,6,B1
+582,el-ojo,el ojo,the eye,👁️👁️,6,B1
+583,la-boca,la boca,the mouth,👄🗣️,6,B1
+584,la-oreja,la oreja,the ear,👂,6,B1
+585,ganado,ganado,cattle,🐂,6,B1
+586,la-espalda,la espalda,the back,🔙,6,B1
+587,doler,doler,to hurt,😣,6,B1
+588,la-medicina,la medicina,the medicine,💊💉,6,B1
+589,el-medico,el médico,the doctor,👨‍⚕️,7,B1
+590,curar,curar,to heal,🩺,7,B1
+591,aire,aire,air,🫧,7,B1
+592,la-herida,la herida,the wound,🩸,7,B1
+593,la-fiebre,la fiebre,the fever,🤒🌡️,7,B1
+594,fuerte,fuerte,strong,🏋️,7,B1
+595,debil,débil,weak,🥀,7,B1
+596,la-fuerza,la fuerza,the strength,💪💥,7,B1
+597,clima,clima,climate,🌡️🌍,7,B1
+598,respirar,respirar,to breathe,😮‍💨,7,B1
+599,el-desayuno,el desayuno,breakfast,🥞☕,7,B1
+600,el-almuerzo,el almuerzo,lunch,🥗🍗,7,B1
+601,la-cena,la cena,dinner,🍝🌙,7,B1
+602,tener-hambre,tener hambre,to be hungry,🤤🍴,7,B1
+603,calor,calor,heat,🥵☀️,7,B1
+604,tener-sed,tener sed,to be thirsty,🥵💧,7,B1
+605,el-pescado,el pescado,the fish,🐠,7,B1
+606,la-carne,la carne,the meat,🥩,7,B1
+607,la-sopa,la sopa,the soup,🍜,7,B1
+608,el-vino,el vino,the wine,🍷,7,B1
+609,bonito,bonito,pretty,🌈,7,B1
+610,el-banquete,el banquete,the banquet,🍖,7,B1
+611,la-cuenta,la cuenta,the bill,🧾,7,B1
+612,probar,probar,to taste,👅,7,B1
+613,cocinar,cocinar,to cook,👨‍🍳,7,B1
+614,delicioso,delicioso,delicious,😋🍰,7,B1
+615,hermoso,hermoso,beautiful,🦋,7,B1
+616,sabroso,sabroso,tasty,😋,7,B1
+617,amargo,amargo,bitter,🍋,7,B1
+618,dulce,dulce,sweet,🍭,7,B1
+619,compartir,compartir,to share,🤲,7,B1
+620,la-bendicion,la bendición,the blessing,🙌✨,7,B1
+621,lindo,lindo,cute,🐰,7,B1
+622,dar-gracias,dar gracias,to give thanks,🙏🏼,7,B1
+623,la-ropa,la ropa,clothes,👚👖,7,B1
+624,la-camisa,la camisa,the shirt,👕,7,B1
+625,los-zapatos,los zapatos,the shoes,👟👟,7,B1
+626,el-abrigo,el abrigo,the coat,🧥❄️,7,B1
+627,feliz,feliz,happy,🥰,7,B1
+628,el-sombrero,el sombrero,the hat,👒,7,B1
+629,el-precio,el precio,the price,💲,7,B1
+630,pagar,pagar,to pay,💳,7,B1
+631,gastar,gastar,to spend,💸,7,B1
+632,ahorrar,ahorrar,to save,🏦,7,B1
+633,triste,triste,sad,☹️,7,B1
+634,el-dinero,el dinero,the money,💵,7,B1
+635,la-oferta,la oferta,the offer,🏷️🔥,7,B1
+636,probarse,probarse,to try on,👗🪞,7,B1
+637,la-talla,la talla,the size,📏,7,B1
+638,la-tunica,la túnica,the tunic,👘,7,B1
+639,tranquilo,tranquilo,calm,🧘,7,B1
+640,el-manto,el manto,the cloak,🧣,7,B1
+641,pronto,pronto,soon,⌚,7,B1
+642,muchas-veces,muchas veces,often,🔁🔁🔁,7,B1
+643,el-futuro,el futuro,the future,🔮,7,B1
+644,el-pasado,el pasado,the past,📜,7,B1
+645,loco,loco,crazy,🥴,7,B1
+646,el-presente,el presente,the present,📍🕐,7,B1
+647,esperar,esperar,to wait,⌛,7,B1
+648,prometer,prometer,to promise,🤞,7,B1
+649,planear,planear,to plan,📝🗺️,7,B1
+650,decidir,decidir,to decide,✅,7,B1
+651,tonto,tonto,silly,🙃,7,B1
+652,la-promesa,la promesa,the promise,🤙📜,7,B1
+653,la-alegria,la alegría,joy,😁,7,B1
+654,la-tristeza,la tristeza,sadness,😢,7,B1
+655,el-enojo,el enojo,anger,💢,7,B1
+656,la-paz,la paz,peace,🕊️☮️,7,B1
+657,rico,rico,rich,💰🎩,7,B1
+658,la-paciencia,la paciencia,patience,🐌⏳,7,B1
+659,la-bondad,la bondad,kindness,🤗❤️,7,B1
+660,valiente,valiente,brave,🦸,7,B1
+661,cobarde,cobarde,cowardly,🐔,7,B1
+662,sabio,sabio,wise,🦉,7,B1
+663,facil,fácil,easy,🟢,7,B1
+664,necio,necio,foolish,🤡,7,B1
+665,honesto,honesto,honest,⚖️,7,B1
+666,confiar,confiar,to trust,🤝🏽,7,B1
+667,perdonar,perdonar,to forgive,🤝💞,7,B1
+668,temer,temer,to fear,😰,7,B1
+669,dificil,difícil,difficult,🔴,7,B1
+670,alegrarse,alegrarse,to rejoice,🎉,7,B1
+671,creer,creer,to believe,🙏🤍,7,B1
+672,pensar,pensar,to think,💭,7,B1
+673,opinar,opinar,to have an opinion,🗨️💭,7,B1
+674,tener-razon,tener razón,to be right,✅🧠,7,B1
+675,largo,largo,long,↔️🪢,7,B1
+676,equivocarse,equivocarse,to be mistaken,🙈❌,7,B1
+677,quizas,quizás,perhaps,🤔,7,B1
+678,probablemente,probablemente,probably,🎲🤔,7,B1
+679,seguramente,seguramente,surely,✅💯,7,B1
+680,sin-embargo,sin embargo,however,↩️⚡,7,B1
+681,corto,corto,short,🤏,7,B1
+682,por-eso,por eso,that is why,👉🔚,7,B1
+683,ademas,además,besides,➕➕,7,B1
+684,aunque,aunque,although,🌧️☀️,7,B1
+685,sin-duda,sin duda,without a doubt,💯😌,7,B1
+686,la-verdad,la verdad,the truth,🌟💎,7,B1
+687,cuidado,cuidado,careful,🚸,8,B2
+688,la-mentira,la mentira,the lie,🤥,8,B2
+689,el-trabajo,el trabajo,the work,🛠️,8,B2
+690,el-empleo,el empleo,the job,💼,8,B2
+691,el-trabajador,el trabajador,the worker,👷,8,B2
+692,el-jefe,el jefe,the boss,🧑‍💼👔,8,B2
+693,secreto,secreto,secret,🤫,8,B2
+694,el-siervo,el siervo,the servant,🙇‍♂️,8,B2
+695,el-salario,el salario,the wages,💵📅,8,B2
+696,la-tarea,la tarea,the task,📋✅,8,B2
+697,el-deber,el deber,the duty,📌🫡,8,B2
+698,la-responsabilidad,la responsabilidad,the responsibility,🎒⚖️,8,B2
+699,regla,regla,rule,📏,8,B2
+700,cumplir,cumplir,to fulfil,✔️🤝,8,B2
+701,ayudar,ayudar,to help,🆘,8,B2
+702,servir,servir,to serve,🍵,8,B2
+703,dirigir,dirigir,to lead,🧭🏽,8,B2
+704,obedecer,obedecer,to obey,🧒👍,8,B2
+705,memoria,memoria,memory,🐘,8,B2
+706,el-esfuerzo,el esfuerzo,the effort,😤💪,8,B2
+707,el-exito,el éxito,the success,🥇🎉,8,B2
+708,el-fracaso,el fracaso,the failure,😞💔,8,B2
+709,lograr,lograr,to achieve,🎯✅,8,B2
+710,la-reunion,la reunión,the meeting,👥🪑,8,B2
+711,letra,letra,letter (of the alphabet),🔤,8,B2
+712,la-comunidad,la comunidad,the community,🏘️🤝,8,B2
+713,la-iglesia,la iglesia,the church,⛪🔔,8,B2
+714,el-vecino,el vecino,the neighbor,🏠👨,8,B2
+715,la-limosna,la limosna,alms,🪙🤲,8,B2
+716,la-hospitalidad,la hospitalidad,hospitality,🚪🫖,8,B2
+717,palabra,palabra,word,🔤💬,8,B2
+718,el-huesped,el huésped,the guest,🛎️,8,B2
+719,congregarse,congregarse,to gather,👥⛪,8,B2
+720,la-oracion,la oración,the prayer,🙏🏾,8,B2
+721,cantar,cantar,to sing,🎤,8,B2
+722,la-alabanza,la alabanza,the praise,🙌🎶,8,B2
+723,frase,frase,sentence,🗨️,8,B2
+724,el-sermon,el sermón,the sermon,🗣️📖,8,B2
+725,la-ofrenda,la ofrenda,the offering,🧺🏽,8,B2
+726,el-culto,el culto,the worship service,⛪🕯️,8,B2
+727,el-ministerio,el ministerio,the ministry,🕊️🛠️,8,B2
+728,la-unidad,la unidad,the unity,🔗👥,8,B2
+729,idioma,idioma,language,🗣️🌐,8,B2
+730,el-projimo,el prójimo,the neighbor,🤝🧍,8,B2
+731,el-mundo,el mundo,the world,🌐,8,B2
+732,la-tierra,la tierra,the earth,🌍,8,B2
+733,el-mar,el mar,the sea,🌊,8,B2
+734,el-cielo,el cielo,the sky,🌌,8,B2
+735,lengua,lengua,tongue,👅💬,8,B2
+736,la-tormenta,la tormenta,the storm,⛈️,8,B2
+737,la-lluvia,la lluvia,the rain,☔,8,B2
+738,el-trueno,el trueno,the thunder,🌩️,8,B2
+739,el-relampago,el relámpago,the lightning,⚡,8,B2
+740,la-sequia,la sequía,the drought,🏜️🔥,8,B2
+741,oir,oír,to hear,🦻,8,B2
+742,la-cosecha,la cosecha,the harvest,🌾🧺,8,B2
+743,sembrar,sembrar,to sow,🌱🤲,8,B2
+744,cosechar,cosechar,to reap,✂️,8,B2
+745,el-fruto,el fruto,the fruit,🍑,8,B2
+746,la-semilla,la semilla,the seed,🌰,8,B2
+747,cocina,cocina,kitchen,🍳,8,B2
+748,la-raiz,la raíz,the root,🌿🪴,8,B2
+749,crecer,crecer,to grow,📈🌱,8,B2
+750,florecer,florecer,to bloom,🌺,8,B2
+751,la-creacion,la creación,the creation,🌍🌟,8,B2
+752,el-problema,el problema,the problem,❗,8,B2
+753,habitacion,habitación,room,🛏️🚪,8,B2
+754,la-solucion,la solución,the solution,💡✅,8,B2
+755,el-error,el error,the mistake,❌,8,B2
+756,la-dificultad,la dificultad,the difficulty,⛰️😓,8,B2
+757,resolver,resolver,to solve,🧩✅,8,B2
+758,intentar,intentar,to try,🔁💪,8,B2
+759,sala,sala,living room,🖼️🛋️,8,B2
+760,arreglar,arreglar,to fix,🔧,8,B2
+761,romper,romper,to break,💔,8,B2
+762,perder,perder,to lose,📉,8,B2
+763,ganar,ganar,to win,🏆,8,B2
+764,la-tentacion,la tentación,the temptation,🍎🐍,8,B2
+765,madera,madera,wood,🪵,8,B2
+766,resistir,resistir,to resist,🛡️😤,8,B2
+767,caer,caer,to fall,🍃,8,B2
+768,la-prueba,la prueba,the trial,📝🔥,8,B2
+769,soportar,soportar,to endure,🏋️😣,8,B2
+770,la-lucha,la lucha,the struggle,🥊,8,B2
+771,papel,papel,paper,📄,8,B2
+772,luchar,luchar,to fight,🤺,8,B2
+773,vencer,vencer,to overcome,🥇,8,B2
+774,el-argumento,el argumento,the argument,🗣️📌,8,B2
+775,la-razon,la razón,the reason,🧠💡,8,B2
+776,la-consecuencia,la consecuencia,the consequence,🎳💥,8,B2
+777,hoja,hoja,leaf,🍁,8,B2
+778,la-causa,la causa,the cause,🔙💡,8,B2
+779,el-proposito,el propósito,the purpose,🎯🧭,8,B2
+780,demostrar,demostrar,to demonstrate,📊👆,8,B2
+781,afirmar,afirmar,to claim,☝️✅,8,B2
+782,negar,negar,to deny,🙅,8,B2
+783,caja,caja,box,📦,8,B2
+784,admitir,admitir,to admit,🙋✋,8,B2
+785,reconocer,reconocer,to acknowledge,👀🤝,9,B2
+786,apoyar,apoyar,to support,🤝🧱,9,B2
+787,rechazar,rechazar,to reject,🙅‍♂️✋,9,B2
+788,convencer,convencer,to convince,🗣️🤝,9,B2
+789,bolsa,bolsa,bag,👜,9,B2
+790,la-evidencia,la evidencia,the evidence,🔍📄,9,B2
+791,la-conclusion,la conclusión,the conclusion,🏁📝,9,B2
+792,contradecir,contradecir,to contradict,⚡🗣️,9,B2
+793,suponer,suponer,to suppose,🤔🎲,9,B2
+794,sugerir,sugerir,to suggest,💡👉,9,B2
+795,oro,oro,gold,💛,9,B2
+796,advertir,advertir,to warn,⚠️🗣️,9,B2
+797,el-compromiso,el compromiso,the commitment,🤝🔒,9,B2
+798,la-gracia,la gracia,the grace,🎁👑,9,B2
+799,la-misericordia,la misericordia,the mercy,🤲💗,9,B2
+800,el-arrepentimiento,el arrepentimiento,the repentance,😢🔙,9,B2
+801,plata,plata,silver,🥈,9,B2
+802,arrepentirse,arrepentirse,to repent,🙇💔,9,B2
+803,la-conciencia,la conciencia,the conscience,🧠⚖️,9,B2
+804,la-culpa,la culpa,the guilt,😔🔨,9,B2
+805,la-salvacion,la salvación,the salvation,🛟✝️,9,B2
+806,la-redencion,la redención,the redemption,⛓️🔓,9,B2
+807,museo,museo,museum,🏺,9,B2
+808,el-pecado,el pecado,the sin,🍎❌,9,B2
+809,la-santidad,la santidad,the holiness,😇✨,9,B2
+810,la-humildad,la humildad,the humility,🙇🌱,9,B2
+811,la-gratitud,la gratitud,the gratitude,🙏💛,9,B2
+812,la-fidelidad,la fidelidad,the faithfulness,🐕❤️,9,B2
+813,teatro,teatro,theatre,🎭🎟️,9,B2
+814,el-perdon,el perdón,the forgiveness,🕊️🤍,9,B2
+815,la-sabiduria,la sabiduría,the wisdom,🦉📚,9,B2
+816,el-discernimiento,el discernimiento,the discernment,🔍⚖️,9,B2
+817,la-eternidad,la eternidad,the eternity,♾️🌌,9,B2
+818,la-justicia,la justicia,the justice,⚖️,9,B2
+819,palacio,palacio,palace,🏰👑,9,B2
+820,la-injusticia,la injusticia,the injustice,⚖️❌,9,B2
+821,el-derecho,el derecho,the right,📜🛡️,9,B2
+822,la-ley,la ley,the law,📜⚖️,9,B2
+823,el-juez,el juez,the judge,👨‍⚖️,9,B2
+824,el-castigo,el castigo,the punishment,⛓️🔒,9,B2
+825,torre,torre,tower,🗼,9,B2
+826,la-libertad,la libertad,the freedom,🕊️🔓,9,B2
+827,la-esclavitud,la esclavitud,the slavery,⛓️👤,9,B2
+828,el-pobre,el pobre,the poor person,🥣,9,B2
+829,la-riqueza,la riqueza,the wealth,💎💰,9,B2
+830,la-pobreza,la pobreza,the poverty,🥣🕳️,9,B2
+831,edificio,edificio,building,🏬,9,B2
+832,el-gobierno,el gobierno,the government,🏛️🏳️,9,B2
+833,el-rey,el rey,the king,👑,9,B2
+834,el-pueblo,el pueblo,the people,👥🏘️,9,B2
+835,la-guerra,la guerra,the war,💣,9,B2
+836,el-huerfano,el huérfano,the orphan,🧒🏿,9,B2
+837,mina,mina,mine,⛏️🪨,9,B2
+838,la-viuda,la viuda,the widow,🖤,9,B2
+839,defender,defender,to defend,🛡️🙌,9,B2
+840,oprimir,oprimir,to oppress,⬇️⛓️,9,B2
+841,la-confianza,la confianza,the trust,🤝🔒💚,9,B2
+842,la-desconfianza,la desconfianza,the distrust,🤨🔒,9,B2
+843,trabajar,trabajar,to work,💼,9,B2
+844,la-envidia,la envidia,the envy,😒💚,9,B2
+845,los-celos,los celos,the jealousy,👀💔,9,B2
+846,la-soledad,la soledad,the loneliness,🧍🌫️,9,B2
+847,el-consuelo,el consuelo,the comfort,🫂,9,B2
+848,consolar,consolar,to comfort,🤗🏽,9,B2
+849,estudiar,estudiar,to study,📚✏️,9,B2
+850,la-decepcion,la decepción,the disappointment,😞🎈,9,B2
+851,reconciliar,reconciliar,to reconcile,🤝💕,9,B2
+852,la-lealtad,la lealtad,the loyalty,🐕‍🦺,9,B2
+853,la-traicion,la traición,the betrayal,🗡️👤,9,B2
+854,traicionar,traicionar,to betray,🗡️🤝,9,B2
+855,preguntar,preguntar,to ask,🙋❓,9,B2
+856,el-rencor,el rencor,the grudge,😠🧱,9,B2
+857,la-compasion,la compasión,the compassion,🥺🤲,9,B2
+858,la-ternura,la ternura,the tenderness,🧸💗,9,B2
+859,la-angustia,la angustia,the anguish,😫🌀,9,B2
+860,la-serenidad,la serenidad,the serenity,😌🏞️,9,B2
+861,contar,contar,to count,🔢🗣️,9,B2
+862,el-anhelo,el anhelo,the longing,🌠💭,9,B2
+863,no-obstante,no obstante,nevertheless,🚧➡️,9,B2
+864,por-consiguiente,por consiguiente,consequently,➡️🔚,9,B2
+865,de-hecho,de hecho,in fact,✔️🔎,9,B2
+866,en-efecto,en efecto,indeed,✔️👍,9,B2
+867,regresar,regresar,to come back,🔙,9,B2
+868,a-proposito,a propósito,by the way,💡➡️,9,B2
+869,en-definitiva,en definitiva,ultimately,🏁🔚,9,B2
+870,si-bien,si bien,although,⚖️☝️,9,B2
+871,dado-que,dado que,given that,🔗📌,9,B2
+872,puesto-que,puesto que,since,🔗✅,9,B2
+873,levantar,levantar,to lift,🏋️,9,B2
+874,asi-pues,así pues,thus,👉🔚,9,B2
+875,ahora-bien,ahora bien,now then,⏱️➡️,9,B2
+876,la-voluntad,la voluntad,the will,💪🧠,9,B2
+877,el-destino,el destino,the destiny,🛤️🔮,9,B2
+878,la-providencia,la providencia,the providence,👁️🙏,9,B2
+879,empezar,empezar,to begin,🚦,9,B2
+880,el-misterio,el misterio,the mystery,🕵️❓,9,B2
+881,la-apariencia,la apariencia,the appearance,🎭,9,B2
+882,la-esencia,la esencia,the essence,💎🫀,9,B2
+883,el-sentido,el sentido,the meaning,🧭💬,10,B2
+884,la-paradoja,la paradoja,the paradox,♾️🔄,10,B2
+885,terminar,terminar,to finish,🔚,10,B2
+886,el-dilema,el dilema,the dilemma,🔀❓,10,B2
+887,la-virtud,la virtud,the virtue,🌟🧑,10,B2
+888,el-vicio,el vicio,the vice,🚬❌,10,B2
+889,la-prudencia,la prudencia,the prudence,🐍👀,10,B2
+890,la-templanza,la templanza,the temperance,⚖️🍷,10,B2
+891,recibir,recibir,to receive,📥,10,B2
+892,la-perseverancia,la perseverancia,the perseverance,🧗🔁,10,B2
+893,la-renuncia,la renuncia,the renunciation,🚪👋,10,B2
+894,el-sacrificio,el sacrificio,the sacrifice,🔥🙏,10,B2
+895,la-plenitud,la plenitud,the fullness,🌕,10,B2
+896,de-repente,de repente,suddenly,⚡,10,B2
+897,enviar,enviar,to send,📨,10,B2
+898,sin-querer,sin querer,unintentionally,🙈🤷,10,B2
+899,de-memoria,de memoria,by heart,🧠📖,10,B2
+900,en-vano,en vano,in vain,🕳️🏃,10,B2
+901,tener-paciencia,tener paciencia,to be patient,⏳😌,10,B2
+902,dar-fruto,dar fruto,to bear fruit,🌳🍎,10,B2
+903,cambiar,cambiar,to change,🔄,10,B2
+904,a-solas,a solas,alone,🧍🌌,10,B2
+905,hacer-caso,hacer caso,to pay attention,👂✅,10,B2
+906,el-peregrino,el peregrino,the pilgrim,🥾🧳,10,B2
+907,la-peregrinacion,la peregrinación,the pilgrimage,🛤️🥾,10,B2
+908,el-sendero,el sendero,the path,🌲🛤️,10,B2
+909,mover,mover,to move,↔️,10,B2
+910,la-senda,la senda,the trail,🌲🥾,10,B2
+911,la-cumbre,la cumbre,the summit,🏔️🚩,10,B2
+912,el-abismo,el abismo,the abyss,🕳️⬇️,10,B2
+913,la-afliccion,la aflicción,the affliction,😢⛈️,10,B2
+914,el-jubilo,el júbilo,the jubilation,🎉🎶,10,B2
+915,sentir,sentir,to feel,💓,10,B2
+916,el-cantico,el cántico,the canticle,🎶,10,B2
+917,el-salmo,el salmo,the psalm,🎼,10,B2
+918,la-parabola,la parábola,the parable,📖🌾,10,B2
+919,el-profeta,el profeta,the prophet,🧙,10,B2
+920,la-profecia,la profecía,the prophecy,🔮📜,10,B2
+921,morir,morir,to die,🥀,10,B2
+922,la-gloria,la gloria,the glory,🌟,10,B2
+923,el-resplandor,el resplandor,the radiance,✨🌟,10,B2
+924,matizar,matizar,to nuance,🎨🔍,10,B2
+925,esclarecer,esclarecer,to clarify,💡🔦,10,B2
+926,discernir,discernir,to discern,🔍🤔,10,B2
+927,nacer,nacer,to be born,🐣,10,B2
+928,ponderar,ponderar,to weigh up,⚖️💭,10,B2
+929,sopesar,sopesar,to weigh,⚖️🤲,10,B2
+930,menoscabar,menoscabar,to undermine,🪓📉,10,B2
+931,ensalzar,ensalzar,to exalt,👑🙌,10,B2
+932,enaltecer,enaltecer,to extol,🏆🙌,10,B2
+933,crear,crear,to create,🎨,10,B2
+934,fomentar,fomentar,to foster,🌱💦,10,B2
+935,acatar,acatar,to comply with,🧎📜,10,B2
+936,desistir,desistir,to give up,🏳️,10,B2
+937,persistir,persistir,to persist,🧗💪,10,B2
+938,perseverar,perseverar,to persevere,🏃‍♂️🔁,10,B2
+939,construir,construir,to build,🏗️,10,B2
+940,cavilar,cavilar,to ponder,🤔💭,10,B2
+941,ahondar,ahondar,to delve deeper,⛏️⬇️,10,B2
+942,inferir,inferir,to infer,🔎➡️,10,B2
+943,aludir,aludir,to allude,☝️💬,10,B2
+944,pregonar,pregonar,to proclaim,📣,10,B2
+945,minuto,minuto,minute,⏱️,10,B2
+946,exhortar,exhortar,to exhort,📣🤝,10,B2
+947,amonestar,amonestar,to admonish,☝️⚠️,10,B2
+948,la-sensatez,la sensatez,good sense,🧠⚖️🙂,10,B2
+949,la-mesura,la mesura,moderation,📏🙂,10,B2
+950,la-insensatez,la insensatez,folly,🤪,10,B2
+951,segundo,segundo,second,⏲️,10,B2
+952,la-soberbia,la soberbia,arrogance,🦚👑,10,B2
+953,la-mansedumbre,la mansedumbre,meekness,🐑😌,10,B2
+954,la-austeridad,la austeridad,austerity,🥖💧,10,B2
+955,la-clemencia,la clemencia,clemency,🕊️⚖️,10,B2
+956,la-rectitud,la rectitud,uprightness,📏✔️,10,B2
+957,siglo,siglo,century,🕰️💯,10,B2
+958,la-integridad,la integridad,integrity,🧱💎,10,B2
+959,la-entereza,la entereza,fortitude,🏔️🙂,10,B2
+960,el-sosiego,el sosiego,calm,🛋️😌,10,B2
+961,el-desasosiego,el desasosiego,restlessness,🌪️😟,10,B2
+962,la-presuncion,la presunción,presumption,🦚,10,B2
+963,numero,número,number,🔢,10,B2
+964,la-codicia,la codicia,greed,🤑,10,B2
+965,la-avaricia,la avaricia,avarice,💰🔒,10,B2
+966,la-generosidad,la generosidad,generosity,🎁🤲,10,B2
+967,el-desprendimiento,el desprendimiento,selflessness,🎁👋,10,B2
+968,lista,lista,list,📋,10,B2
+969,pagina,página,page,📃,10,B2
+970,articulo,artículo,article,📰,10,B2
+971,periodico,periódico,newspaper,🗞️,10,B2
+972,revista,revista,magazine,📕,10,B2
+973,noticia,noticia,news,📰📢,10,B2
+974,mensaje,mensaje,message,💬,10,B2
+975,internet,internet,internet,🌐,10,B2
+976,mono,mono,monkey,🐒,10,B2

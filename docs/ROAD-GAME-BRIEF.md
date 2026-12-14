@@ -116,7 +116,14 @@ export interface RoadConfig {
   help: { lives: number; shield: number; revive: number; hints: number; enemySlow: number /* 0.7..1 */; coinBonus: number /* 1..2 */ };
   hero: { stage: number /* 1..10 */; gender: "boy" | "girl"; sprite?: HTMLImageElement | null /* painted standing figure, see §7 */ };
   words?: Array<{ es: string; en: string; emoji: string }>;   // optional learning pick-ups
-  host: { speak(es: string): void; sfx(name: SfxName): void };
+  host: {
+    speak(es: string): void;                 // speak a Spanish line (every line you speak must be in STRINGS, see §6b)
+    sfx(name: SfxName): void;
+    /** The learning engine's next words for this moment (due and failed words first, new ones paced in). Call whenever a pickup, sign, gate or enemy needs a word. */
+    nextWords(n: number): Array<{ id: string; es: string; en: string; emoji: string }>;
+    /** Tell the engine what happened to a word: true = the player got it right, false = wrong, null = only shown/heard (no scoring). */
+    report(id: string, correct: boolean | null): void;
+  };
 }
 export interface RoadResult {
   win: boolean; stars: 0 | 1 | 2 | 3; coins: number; shards: number; deaths: number; seconds: number; wordsHeard: string[];
@@ -130,6 +137,17 @@ export interface RoadGame {
 export function createRoadGame(canvas: HTMLCanvasElement, cfg: RoadConfig, onDone: (r: RoadResult) => void): RoadGame;
 export const STRINGS: string[];   // every Spanish line the game can display or speak, nothing else
 ```
+
+### 6b. Practice words and the F5 voice file (READ THIS)
+* **Words:** the player practises Spanish *while* running. The words come from the file `words-1000.json` (a 1,000-word practice list in 10 tiers of ~100, A1 → B2; see Appendix A).
+  Stretch *k* uses tier `floor(k/4)+1` — about 25 new words per stretch — **plus whatever the engine says is due** (via `host.nextWords(n)`, never your own random choice).
+  In the standalone `demo.html`, implement `host.nextWords/report` with a small mock that serves the tier's words from `words-1000.json` and logs reports.
+* **How words appear (your design, guided by these rules):** picture first — a word token shows its picture (`emoji`) and is **spoken when touched** (`host.speak(es)` then `host.report(id, null)`);
+  later words can be asked lightly (pick the matching picture at a signpost / door / enemy; `host.report(id, true|false)`). Wrong answers never block progress and never cost more than a hint:
+  the word simply comes back later (the engine handles that). Hearing and seeing come before reading; the written word is a backup.
+* **Spoken text hand-off (the owner will put it through the F5 voice):** deliver ONE file named exactly **`STRINGS.json`** at the root of the folder: a flat JSON array of every Spanish
+  line the game can show or speak *other than* the practice words (banners, hints, "¡Muy bien!", boss lines, UI). Put a line at the very top of `README.md`: "**Voice lines: STRINGS.json**".
+  `npm run strings` regenerates it from the source, and `npm run check:strings` must fail if the source contains a Spanish string literal that is not in `STRINGS.json`.
 
 ## 7. The hero
 The hero is a painted character (10 stages, rags → golden armor). The host supplies one transparent PNG/WebP **front-facing standing figure** (`cfg.hero.sprite`).
@@ -154,3 +172,8 @@ Also implement a **vector fallback hero** (simple, charming) used when `sprite` 
 ## 10. Hand-off package
 A single folder `road-game/`: `src/*.ts`, `demo.html` (playable: stretch selector 1–10, seed box, help-perk toggles, a "bot plays it" button), `STRINGS.json`,
 `README.md`, `tests/` (solvability), and a `CHANGELOG.md`. It must build with one command and run with no server beyond static files.
+
+## Appendix A — the practice word list
+`words-1000.json` (also `words-1000.csv`): `{ id, rank, es, en, emoji, tier 1..10, band A1|A2|B1|B2, stretches:[k…] }`, ordered easiest → hardest, picturable and everyday first
+(A1 tiers 1–2, A2 tiers 3–4, B1 tiers 5–7, B2 tiers 8–10). It is a sample of the app's 5,000-word curriculum; the real words at run time come from `host.nextWords`.
+Pictures are emoji (draw them as text on the canvas). Every word already has its voice clip in the app, so these words do NOT go in `STRINGS.json`.
