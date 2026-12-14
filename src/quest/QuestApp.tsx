@@ -299,6 +299,7 @@ export function QuestApp(): ReactNode {
             {/* ------------------------------------------------ VILLAGE */}
             {screen === "village" && vill && (
               <>
+                {S().pad !== "arrows" && <StickPad eng={eng} rep={false} />}
                 <div className="absolute left-3 right-3 top-3 flex items-center gap-2">
                   <button aria-label="Salir de la aldea" className={`${BTN2} !px-4 !py-2 !text-[26px]`} onClick={() => { stopSpeaking(); say(T.villageLeave); goHub(vill.v.id); }}>🛤️ Salir</button>
                   <Pill>🔍 {vill.found}/{vill.total}</Pill>
@@ -329,6 +330,9 @@ export function QuestApp(): ReactNode {
             )}
 
             {/* ------------------------------------------------ HUB HUD */}
+            {screen === "hub" && station == null && barrier == null && !shop && !path && !missionsOpen && !settings && !cross && !celeste && !teach && !daily && (
+              <Joystick size={132} className="bottom-[78px] left-3" onChange={(_x, y) => hub.current?.setStick(y)} />
+            )}
             {screen === "hub" && (
               <>
                 <div className="absolute left-3 right-3 top-3 flex items-center gap-2">
@@ -385,7 +389,7 @@ export function QuestApp(): ReactNode {
                     <button aria-label="Pista" disabled={!hud || hud.hints <= 0} className="h-[60px] shrink-0 rounded-2xl bg-amber-300 px-3 text-[26px] font-extrabold text-amber-900 shadow-[0_4px_0_#b7791f] active:translate-y-[2px] disabled:opacity-35" onClick={() => (eng.current?.session as Session | null)?.useHint()}>💡{hud ? hud.hints : 0}</button>
                   </div>
                 )}
-                {dpadOn && (curGame === "aventura" ? <PlatformPad eng={eng} /> : <DPad eng={eng} rep={!!GAME_BY_ID[curGame]?.repeat} />)}
+                {dpadOn && (S().pad === "arrows" ? (curGame === "aventura" ? <PlatformPad eng={eng} /> : <DPad eng={eng} rep={!!GAME_BY_ID[curGame]?.repeat} />) : curGame === "aventura" ? <PlatformStick eng={eng} /> : <StickPad eng={eng} rep={!!GAME_BY_ID[curGame]?.repeat} />)}
               </>
             )}
 
@@ -702,6 +706,7 @@ export function QuestApp(): ReactNode {
                 </div>
                 <div className="mt-4 flex justify-center gap-3">
                   <button className={BTN2} onClick={() => { S().muted = !S().muted; commit(); re(); }}>{S().muted ? "🔇 Sonidos: no" : "🔊 Sonidos: sí"}</button>
+                  <button className={BTN2} onClick={() => { S().pad = S().pad === "arrows" ? "stick" : "arrows"; commit(); re(); }}>{S().pad === "arrows" ? "⬆️ Mando: flechas" : "🕹️ Mando: palanca"}</button>
                   <button className={BTN2} onClick={() => { S().slow = !S().slow; setClipRate(S().slow ? 0.8 : 1); commit(); re(); say("Hola"); }}>{S().slow ? "🐢 Voz lenta: sí" : "🐇 Voz lenta: no"}</button>
                 </div>
                 <div className="mt-4 flex justify-center gap-3">
@@ -837,6 +842,64 @@ function Title({ onStart, re }: { onStart: () => void; re: () => void }) {
         </div>
       </div>
     </div>
+  );
+}
+
+/** An analog on-screen joystick: drag the knob anywhere around the ring. Reports x, y in -1..1 (0,0 when released). */
+function Joystick({ onChange, size = 156, className = "" }: { onChange: (x: number, y: number) => void; size?: number; className?: string }) {
+  const base = useRef<HTMLDivElement>(null);
+  const id = useRef<number | null>(null);
+  const [k, setK] = useState({ x: 0, y: 0 });
+  const move = (e: React.PointerEvent) => {
+    const r = base.current?.getBoundingClientRect(); if (!r) return;
+    let dx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2), dy = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
+    const m = Math.hypot(dx, dy); if (m > 1) { dx /= m; dy /= m; }
+    setK({ x: dx, y: dy }); onChange(dx, dy);
+  };
+  const end = () => { id.current = null; setK({ x: 0, y: 0 }); onChange(0, 0); };
+  return (
+    <div ref={base} aria-label="Palanca" role="slider" style={{ width: size, height: size, touchAction: "none" }}
+      className={`pointer-events-auto absolute select-none rounded-full bg-white/25 ring-4 ring-white/60 backdrop-blur-[1px] ${className}`}
+      onPointerDown={(e) => { e.preventDefault(); id.current = e.pointerId; (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId); move(e); }}
+      onPointerMove={(e) => { if (id.current === e.pointerId) move(e); }} onPointerUp={end} onPointerCancel={end}>
+      <div className="pointer-events-none absolute left-1/2 top-1/2 rounded-full bg-white/90 shadow-[0_4px_0_rgba(0,0,0,.25)]" style={{ width: size * 0.42, height: size * 0.42, marginLeft: -size * 0.21, marginTop: -size * 0.21, transform: `translate(${k.x * size * 0.29}px, ${k.y * size * 0.29}px)` }} />
+    </div>
+  );
+}
+
+/** Turns a joystick into the engine's held directions (8-way); grid games get a step every time a direction is entered, and repeat while held. */
+function useStick(eng: React.RefObject<Engine | null>, rep: boolean, horizontalOnly = false) {
+  const timer = useRef<number>(0);
+  useEffect(() => () => { window.clearInterval(timer.current); eng.current?.dpadHeld.clear(); }, [eng]);
+  return (x: number, y: number) => {
+    const e = eng.current; if (!e) return;
+    const T = 0.38, want = new Set<Dir>();
+    if (x < -T) want.add("left"); if (x > T) want.add("right");
+    if (!horizontalOnly) { if (y < -T) want.add("up"); if (y > T) want.add("down"); }
+    for (const d of ["left", "right", "up", "down"] as Dir[]) {
+      if (want.has(d) && !e.dpadHeld.has(d)) { e.dpadHeld.add(d); e.scene?.dir?.(d); }
+      else if (!want.has(d) && e.dpadHeld.has(d)) e.dpadHeld.delete(d);
+    }
+    window.clearInterval(timer.current);
+    if (rep && want.size) timer.current = window.setInterval(() => { for (const d of want) e.scene?.dir?.(d); }, 170);
+  };
+}
+
+function StickPad({ eng, rep }: { eng: React.RefObject<Engine | null>; rep: boolean }) {
+  const onChange = useStick(eng, rep);
+  return <Joystick onChange={onChange} className="bottom-4 right-4" />;
+}
+
+function PlatformStick({ eng }: { eng: React.RefObject<Engine | null> }) {
+  const onChange = useStick(eng, false, true);
+  const press = () => { const e = eng.current; if (!e) return; e.dpadHeld.add("up"); e.scene?.dir?.("up"); };
+  const release = () => { eng.current?.dpadHeld.delete("up"); };
+  return (
+    <>
+      <Joystick onChange={onChange} className="bottom-4 left-4" />
+      <button aria-label="SALTO" className="pointer-events-auto absolute bottom-4 right-3 h-[128px] w-[128px] select-none rounded-full bg-amber-300/90 text-[24px] font-black text-slate-700 shadow-[0_5px_0_rgba(0,0,0,.25)] active:translate-y-[3px]"
+        onPointerDown={(e) => { e.preventDefault(); press(); }} onPointerUp={release} onPointerLeave={release} onPointerCancel={release}>SALTO</button>
+    </>
   );
 }
 

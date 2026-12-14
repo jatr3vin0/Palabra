@@ -35,6 +35,7 @@ export class MapScene implements Scene {
   route = 0;
   at = 0;
   private drag: { y: number; cam: number; moved: boolean } | null = null;
+  private stick = 0; // joystick scroll, -1 (up the road) … 1 (back down)
   private prog: Array<[number, number]> = [];
   private progT = -9;
   private travel: { from: number; to: number; t: number; done: () => void } | null = null;
@@ -44,7 +45,9 @@ export class MapScene implements Scene {
     this.setRoute(route, at ?? route);
     this.cam = clamp(nodeY(this.at) - 620, 0, MAP_H - DH);
   }
-  setFrozen(f: boolean): void { this.frozen = f; this.drag = null; }
+  setFrozen(f: boolean): void { this.frozen = f; this.drag = null; this.stick = 0; }
+  /** The on-screen joystick scrolls the road (vertical axis, analog). */
+  setStick(vy: number): void { this.stick = Math.abs(vy) < 0.15 ? 0 : vy; }
   setRoute(r: number, at?: number): void {
     this.route = clamp(r, 0, STATION_COUNT - 1);
     this.at = clamp(at ?? this.route, 0, this.route);
@@ -81,6 +84,7 @@ export class MapScene implements Scene {
   update(dt: number): void {
     this.t += dt;
     if (this.t - this.progT > 1) this.refresh();
+    if (this.stick && !this.frozen && !this.travel) this.cam = clamp(this.cam + this.stick * 900 * dt, 0, MAP_H - DH);
     if (this.shake) { this.shake.t += dt; if (this.shake.t > 0.5) this.shake = null; }
     const tr = this.travel;
     if (tr) {

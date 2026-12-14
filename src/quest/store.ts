@@ -20,6 +20,7 @@ export type Save = {
   worn: Gear[];
   gear?: Partial<Record<Gear, number>>; // armor tier per piece: 0/absent = none, 1 wood … 8 glorious gold
   chests?: number; // treasure chests opened
+  pad?: "stick" | "arrows"; // on-screen controls: joystick (default) or arrow buttons
   slow?: boolean; // slow voice for learners
   day?: string; // last local calendar day played (YYYY-MM-DD)
   streak?: number; // consecutive days played
