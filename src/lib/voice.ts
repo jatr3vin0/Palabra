@@ -320,12 +320,20 @@ function deliverQueued(): void {
  * CONTIGUOUS (owner choppy fix): a started clip runs start→end — a blocked
  * element restarts FROM 0 (never resumes mid-buffer), a failing element
  * retries from 0 (bounded) and NEVER degrades to the device voice. */
+let clipRate = 1;
+/** Playback speed of the pre-generated clips (0.8 = "voz lenta" for learners); pitch is preserved. */
+export function setClipRate(r: number): void {
+  clipRate = r;
+  if (clipEl) clipEl.playbackRate = r;
+}
 function playClip(text: string, src: string, o: SpeakOpts): void {
   const seq = lineSeq;
   const epoch = voiceEpoch;
   qaAudio(seq, "start", src.slice(src.indexOf("voice-clips")));
   if (!clipEl) clipEl = new Audio();
   const el = clipEl;
+  el.playbackRate = clipRate;
+  (el as HTMLAudioElement & { preservesPitch?: boolean }).preservesPitch = true;
   let retries = 0;
   // stop-before-play: the element may still carry the previous line (paused
   // or mid-flight) — silence it and detach its handlers before reusing.

@@ -12,7 +12,7 @@ import { claimDaily, commit, currentUnit, ladder, markSeen, masteredCount, teach
 import { HERO_STAGES, heroStageOf, stageLine } from "./herostage";
 import { MATERIALS, MAX_TIER, PIECES, PIECE_BY_ID, check, costOf, gift, goalNeed, perks, setBonus, tierOf, upgradable, upgrade } from "./armor";
 import { person, pilgrimLook, SKINS, backdrop } from "./draw";
-import { speakSpanish, stopSpeaking, warmVoice } from "~/lib/voice";
+import { speakSpanish, stopSpeaking, setClipRate, warmVoice } from "~/lib/voice";
 
 const FRIENDLY = ["globos", "topos", "cesta", "pesca", "canon", "parejas", "conecta", "carriles"];
 type Screen = "boot" | "title" | "hub" | "play" | "result" | "village";
@@ -219,6 +219,7 @@ export function QuestApp(): ReactNode {
   enterVillageRef.current = enterVillage;
 
   useEffect(() => {
+    setClipRate(S().slow ? 0.8 : 1);
     warmVoice(); // loads the pre-generated voice-clip manifest (and arms the device-voice fallback)
     const e = new Engine(cv.current!);
     eng.current = e;
@@ -664,6 +665,7 @@ export function QuestApp(): ReactNode {
                 </div>
                 <div className="mt-4 flex justify-center gap-3">
                   <button className={BTN2} onClick={() => { S().muted = !S().muted; commit(); re(); }}>{S().muted ? "🔇 Sonidos: no" : "🔊 Sonidos: sí"}</button>
+                  <button className={BTN2} onClick={() => { S().slow = !S().slow; setClipRate(S().slow ? 0.8 : 1); commit(); re(); say("Hola"); }}>{S().slow ? "🐢 Voz lenta: sí" : "🐇 Voz lenta: no"}</button>
                 </div>
                 <div className="mt-4 flex justify-center gap-3">
                   <button className={`${btn} bg-rose-100 text-rose-700 !text-[20px]`} onClick={() => { if (confirm("¿Borrar todo el progreso?")) { resetAll(); lastY.current = START_Y; setSettings(false); window.location.reload(); } }}>Borrar progreso</button>

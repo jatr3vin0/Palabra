@@ -18,6 +18,7 @@ export type Save = {
   worn: Gear[];
   gear?: Partial<Record<Gear, number>>; // armor tier per piece: 0/absent = none, 1 wood … 8 glorious gold
   chests?: number; // treasure chests opened
+  slow?: boolean; // slow voice for learners
   day?: string; // last local calendar day played (YYYY-MM-DD)
   streak?: number; // consecutive days played
   road?: number; // road stretches cleared (0..10): the pilgrim can only walk as far as the next closed barrier
