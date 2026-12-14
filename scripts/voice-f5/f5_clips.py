@@ -39,7 +39,16 @@ _m.transformer.forward = lambda *x, **k: _orig(*[_cast(i) for i in x], **{kk: _c
 asr = pipeline("automatic-speech-recognition", model="openai/whisper-small", device=-1, torch_dtype=torch.bfloat16)
 REF_DUR = sf.info(a.ref).duration
 
+_U = "cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciseis diecisiete dieciocho diecinueve veinte".split()
+_T = {3: "treinta", 4: "cuarenta", 5: "cincuenta", 6: "sesenta", 7: "setenta", 8: "ochenta", 9: "noventa"}
+def es_num(m):  # Whisper writes "7"; the line says "siete"
+    n = int(m.group(0))
+    if n <= 20: return _U[n]
+    if n < 30: return "veinti" + _U[n - 20]
+    if n < 100: return _T[n // 10] + ("" if n % 10 == 0 else " y " + _U[n % 10])
+    return m.group(0)
 def norm(s):
+    s = re.sub(r"\d+", es_num, s)
     s = unicodedata.normalize("NFD", s.lower()); s = "".join(c for c in s if unicodedata.category(c) != "Mn")
     return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9ñ ]", " ", s)).strip()
 def dur(p):
@@ -55,7 +64,8 @@ def check(mp3, text):
 
 man = json.load(open(a.manifest))["clips"]; voices = a.voices.split(",")
 jobs = sorted([(v, t, f) for v in voices for t, f in man.get(v, {}).items()], key=lambda j: (len(j[1]), j[2]))  # short lines (the vocabulary) first
-if a.only: keep = set(json.loads(a.only)); jobs = [j for j in jobs if j[1] in keep] or [("narrator", t, "x/%d.mp3" % i) for i, t in enumerate(keep)]
+if a.only:  # test mode: arbitrary texts; the length prior is <orig>/x/<index>.mp3
+    keep = json.loads(a.only); jobs = [("narrator", t, "x/%d.mp3" % i) for i, t in enumerate(keep)]
 k, n = map(int, a.shard.split("/")); jobs = jobs[k::n]
 if a.limit: jobs = jobs[: a.limit]
 os.makedirs(a.out, exist_ok=True); resf = os.path.join(a.out, f"results-{k}.jsonl")
@@ -82,7 +92,7 @@ for idx, (v, text, f) in enumerate(jobs):
         score, heard = check(outp + ".try.mp3", text); tm["asr"] += time.time() - _t
         if score > best[0]: best = (score, heard); os.replace(outp + ".try.mp3", outp)
         else: os.remove(outp + ".try.mp3")
-        need = 0.5 if len(norm(text)) <= 3 else 0.85 if len(norm(text)) <= 8 else 0.80
+        need = 0.5 if len(norm(text)) <= 3 else 0.85 if len(norm(text)) <= 8 else 0.92  # strict: a stray extra sound ("fro muy bien") must fail
         if score >= need: ok = True; break
     if not ok:
         fails += 1
