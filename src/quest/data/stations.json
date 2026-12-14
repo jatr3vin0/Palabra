@@ -1,0 +1,662 @@
+{
+ "stations": [
+  {
+   "route": 1,
+   "id": "ciudad",
+   "es": "La Ciudad de la Destrucción",
+   "en": "The City of Destruction",
+   "kind": "existing",
+   "part": 1,
+   "visual": "Smoky city of towers and fires at dusk",
+   "game": "match",
+   "twist": "start: the burden bundle on the hero's back",
+   "words": [
+    0,
+    122
+   ],
+   "band": "A1"
+  },
+  {
+   "route": 2,
+   "id": "campo-evangelista",
+   "es": "El Campo del Evangelista",
+   "en": "The Evangelist's Field",
+   "kind": "new",
+   "part": 1,
+   "visual": "A windblown field outside the city walls, a single light on the horizon",
+   "game": "balloons",
+   "twist": "follow the light",
+   "words": [
+    122,
+    244
+   ],
+   "band": "A1"
+  },
+  {
+   "route": 3,
+   "id": "pantano",
+   "es": "El Pantano del Desánimo",
+   "en": "The Slough of Despond",
+   "kind": "existing",
+   "part": 1,
+   "visual": "Mud, bubbles and sinking logs",
+   "game": "stepping",
+   "twist": "stones in order",
+   "words": [
+    244,
+    366
+   ],
+   "band": "A1"
+  },
+  {
+   "route": 4,
+   "id": "aldea-moralidad",
+   "es": "La Aldea de la Moralidad",
+   "en": "The Village of Morality",
+   "kind": "new",
+   "part": 1,
+   "visual": "Whitewashed cottages and tidy lanes",
+   "game": "village",
+   "twist": "explore the village; find the words",
+   "words": [
+    366,
+    488
+   ],
+   "band": "A1"
+  },
+  {
+   "route": 5,
+   "id": "monte-sinai",
+   "es": "El Monte Sinaí",
+   "en": "Mount Sinai",
+   "kind": "new",
+   "part": 1,
+   "visual": "Bare mountainside, thunderclouds, a rock face looming over the path",
+   "game": "climb",
+   "twist": "dodge falling rocks while climbing",
+   "words": [
+    488,
+    610
+   ],
+   "band": "A1"
+  },
+  {
+   "route": 6,
+   "id": "puerta",
+   "es": "La Puerta Estrecha",
+   "en": "The Narrow Gate",
+   "kind": "existing",
+   "part": 1,
+   "visual": "Thorn hedges and a narrow gate with a light",
+   "game": "lanes",
+   "twist": "cross, then pass the gate",
+   "words": [
+    610,
+    732
+   ],
+   "band": "A1"
+  },
+  {
+   "route": 7,
+   "id": "interprete",
+   "es": "La Casa del Intérprete",
+   "en": "The Interpreter's House",
+   "kind": "existing",
+   "part": 1,
+   "visual": "Warm castle halls, many rooms",
+   "game": "memory-seq",
+   "twist": "remember what you see",
+   "words": [
+    732,
+    854
+   ],
+   "band": "A2"
+  },
+  {
+   "route": 8,
+   "id": "sala-polvo",
+   "es": "La Sala del Polvo",
+   "en": "The Dusty Parlour",
+   "kind": "new",
+   "part": 1,
+   "visual": "Dark parlour; every sweep sends dust into shafts of sunlight",
+   "game": "sweep",
+   "twist": "swipe to sweep dust and reveal words",
+   "words": [
+    854,
+    976
+   ],
+   "band": "A2"
+  },
+  {
+   "route": 9,
+   "id": "cuarto-pasion",
+   "es": "El Cuarto de Pasión y Paciencia",
+   "en": "The Room of Passion and Patience",
+   "kind": "new",
+   "part": 1,
+   "visual": "Small room, two chairs, bright treasures and empty wrappings",
+   "game": "choice",
+   "twist": "patience: choose now or wait for more",
+   "words": [
+    976,
+    1098
+   ],
+   "band": "A2"
+  },
+  {
+   "route": 10,
+   "id": "fuego-muro",
+   "es": "El Fuego tras el Muro",
+   "en": "The Fire Behind the Wall",
+   "kind": "new",
+   "part": 1,
+   "visual": "Rock-hewn hearth chamber with a hidden passage behind the fire",
+   "game": "maze",
+   "twist": "find the hidden passage",
+   "words": [
+    1098,
+    1220
+   ],
+   "band": "A2"
+  },
+  {
+   "route": 11,
+   "id": "bano-jardin",
+   "es": "El Baño del Jardín",
+   "en": "The Garden Bath",
+   "kind": "new",
+   "part": 2,
+   "visual": "Open-air washing pool, tiled steps, rippling water",
+   "game": "match3",
+   "twist": "wash the tiles: match three",
+   "words": [
+    1220,
+    1341
+   ],
+   "band": "A2"
+  },
+  {
+   "route": 12,
+   "id": "hombre-rastrillo",
+   "es": "El Cuarto del Hombre del Rastrillo",
+   "en": "The Room of the Man with the Muckrake",
+   "kind": "new",
+   "part": 2,
+   "visual": "Cramped room of straw and debris, a crown above the solitary worker",
+   "game": "catch",
+   "twist": "rake in only the right words",
+   "words": [
+    1341,
+    1463
+   ],
+   "band": "A2"
+  },
+  {
+   "route": 13,
+   "id": "muro-salvacion",
+   "es": "El Camino del Muro de la Salvación",
+   "en": "The Way of the Wall of Salvation",
+   "kind": "new",
+   "part": 1,
+   "visual": "Long lane between high stone walls, leading to the Cross",
+   "game": "platformer",
+   "twist": "a long run toward the Cross",
+   "words": [
+    1463,
+    1585
+   ],
+   "band": "A2"
+  },
+  {
+   "route": 14,
+   "id": "cruz",
+   "es": "La Cruz",
+   "en": "The Cross",
+   "kind": "existing",
+   "part": 1,
+   "visual": "A green rise, a cross, light",
+   "game": "story",
+   "twist": "the burden falls (story beat)",
+   "words": [
+    1585,
+    1707
+   ],
+   "band": "B1"
+  },
+  {
+   "route": 15,
+   "id": "tres-durmientes",
+   "es": "La Hondonada de los Tres Durmientes",
+   "en": "The Hollow of the Three Sleepers",
+   "kind": "new",
+   "part": 1,
+   "visual": "Quiet grassy hollow, three sleeping figures, chains in the grass",
+   "game": "stealth",
+   "twist": "wake the right one; do not wake the others",
+   "words": [
+    1707,
+    1829
+   ],
+   "band": "B1"
+  },
+  {
+   "route": 16,
+   "id": "colina",
+   "es": "La Colina Dificultad",
+   "en": "The Hill Difficulty",
+   "kind": "existing",
+   "part": 1,
+   "visual": "Steep switchbacks and slopes",
+   "game": "climb",
+   "twist": "climb the hill",
+   "words": [
+    1829,
+    1951
+   ],
+   "band": "B1"
+  },
+  {
+   "route": 17,
+   "id": "cenador-colina",
+   "es": "El Cenador de la Colina",
+   "en": "The Arbour on the Hill",
+   "kind": "new",
+   "part": 1,
+   "visual": "Leafy shelter built into a switchback, a bench overlooking the climb",
+   "game": "rest-review",
+   "twist": "rest and review: a gentle revision stop",
+   "words": [
+    1951,
+    2073
+   ],
+   "band": "B1"
+  },
+  {
+   "route": 18,
+   "id": "paso-maul",
+   "es": "El Paso del Gigante Maul",
+   "en": "Giant Maul's Pass",
+   "kind": "new",
+   "part": 2,
+   "visual": "Broken ravine for Maul's encounter with Great-heart",
+   "game": "boss",
+   "twist": "a boss with many phases",
+   "words": [
+    2073,
+    2195
+   ],
+   "band": "B1"
+  },
+  {
+   "route": 19,
+   "id": "leones",
+   "es": "El Paso de los Leones Encadenados",
+   "en": "The Pass of the Chained Lions",
+   "kind": "new",
+   "part": 1,
+   "visual": "Narrow moonlit causeway between the lions, the gatekeeper's lantern ahead",
+   "game": "stealth",
+   "twist": "timing: cross when the chain is slack",
+   "words": [
+    2195,
+    2317
+   ],
+   "band": "B1"
+  },
+  {
+   "route": 20,
+   "id": "palacio",
+   "es": "El Palacio Hermoso",
+   "en": "The Palace Beautiful",
+   "kind": "existing",
+   "part": 1,
+   "visual": "Palace with pillars and gold roofs",
+   "game": "match",
+   "twist": "welcome: pictures and words",
+   "words": [
+    2317,
+    2439
+   ],
+   "band": "B1"
+  },
+  {
+   "route": 21,
+   "id": "humillacion",
+   "es": "El Valle de la Humillación",
+   "en": "The Valley of Humiliation",
+   "kind": "existing",
+   "part": 1,
+   "visual": "Dark valley, Apollyon",
+   "game": "boss",
+   "twist": "Apollyon",
+   "words": [
+    2439,
+    2561
+   ],
+   "band": "B1"
+  },
+  {
+   "route": 22,
+   "id": "sombra-muerte",
+   "es": "El Valle de Sombra de Muerte",
+   "en": "The Valley of the Shadow of Death",
+   "kind": "new",
+   "part": 1,
+   "visual": "Dark trail between a bog and a sheer drop, safe patches in the fog",
+   "game": "fog",
+   "twist": "listen and choose the safe path",
+   "words": [
+    2561,
+    2683
+   ],
+   "band": "B1"
+  },
+  {
+   "route": 23,
+   "id": "cueva-valle",
+   "es": "La Cueva a la Salida del Valle",
+   "en": "The Cave at the Valley's Exit",
+   "kind": "new",
+   "part": 1,
+   "visual": "Weathered cave, broken stonework, first daylight",
+   "game": "maze",
+   "twist": "find the way out",
+   "words": [
+    2683,
+    2805
+   ],
+   "band": "B1"
+  },
+  {
+   "route": 24,
+   "id": "posada-gayo",
+   "es": "La Posada de Gayo",
+   "en": "Gaius's Inn",
+   "kind": "new",
+   "part": 2,
+   "visual": "Warm roadside inn, long supper table, hearth, sleeping lofts",
+   "game": "feast",
+   "twist": "set the table: match foods and words",
+   "words": [
+    2805,
+    2927
+   ],
+   "band": "B1"
+  },
+  {
+   "route": 25,
+   "id": "feria",
+   "es": "La Feria de la Vanidad",
+   "en": "Vanity Fair",
+   "kind": "existing",
+   "part": 1,
+   "visual": "Carnival of stalls and banners",
+   "game": "market",
+   "twist": "buy and sell: sentences at the stalls",
+   "words": [
+    2927,
+    3049
+   ],
+   "band": "B1"
+  },
+  {
+   "route": 26,
+   "id": "tribunal-feria",
+   "es": "El Tribunal de la Feria",
+   "en": "The Court of the Fair",
+   "kind": "new",
+   "part": 1,
+   "visual": "Courtroom with tiered wooden benches and the judge's oversized seat",
+   "game": "court",
+   "twist": "build the sentence: evidence in order",
+   "words": [
+    3049,
+    3171
+   ],
+   "band": "B2"
+  },
+  {
+   "route": 27,
+   "id": "casa-mnason",
+   "es": "La Casa de Mnasón",
+   "en": "Mnason's House",
+   "kind": "new",
+   "part": 2,
+   "visual": "Quiet guesthouse reached through close-set streets and a small courtyard",
+   "game": "village",
+   "twist": "explore the house and courtyard",
+   "words": [
+    3171,
+    3293
+   ],
+   "band": "B2"
+  },
+  {
+   "route": 28,
+   "id": "mina-demas",
+   "es": "La Mina de Plata de Demas",
+   "en": "Demas's Silver Mine",
+   "kind": "new",
+   "part": 1,
+   "visual": "Silver-veined excavation with timber supports, glitter from below",
+   "game": "mine",
+   "twist": "dig for the right words; leave the fool's silver",
+   "words": [
+    3293,
+    3415
+   ],
+   "band": "B2"
+  },
+  {
+   "route": 29,
+   "id": "pilar-sal",
+   "es": "El Pilar de Sal",
+   "en": "The Pillar of Salt",
+   "kind": "new",
+   "part": 1,
+   "visual": "Solitary white pillar on an exposed roadside, salt crust and pale stones",
+   "game": "memory",
+   "twist": "do not look back: remember the sequence",
+   "words": [
+    3415,
+    3537
+   ],
+   "band": "B2"
+  },
+  {
+   "route": 30,
+   "id": "rio-dios",
+   "es": "El Río de Dios",
+   "en": "The River of God",
+   "kind": "new",
+   "part": 1,
+   "visual": "Clear gentle water bordered by fruit trees and grassy banks",
+   "game": "stepping",
+   "twist": "rest and refresh: gentle revision stop",
+   "words": [
+    3537,
+    3659
+   ],
+   "band": "B2"
+  },
+  {
+   "route": 31,
+   "id": "prado-atajo",
+   "es": "El Prado del Atajo",
+   "en": "By-path Meadow",
+   "kind": "new",
+   "part": 1,
+   "visual": "Lush meadow entered over a stile; rain floods the low path",
+   "game": "runner",
+   "twist": "outrun the rising water",
+   "words": [
+    3659,
+    3780
+   ],
+   "band": "B2"
+  },
+  {
+   "route": 32,
+   "id": "castillo-desesperacion",
+   "es": "El Castillo de la Desesperación",
+   "en": "Doubting Castle",
+   "kind": "new",
+   "part": 1,
+   "visual": "Barred stone keep, dungeon corridor, the lock opened by the Key of Promise",
+   "game": "escape",
+   "twist": "dungeon escape: the key opens each door",
+   "words": [
+    3780,
+    3902
+   ],
+   "band": "B2"
+  },
+  {
+   "route": 33,
+   "id": "montes",
+   "es": "Los Montes Deleitables",
+   "en": "The Delectable Mountains",
+   "kind": "existing",
+   "part": 1,
+   "visual": "Snowy peaks and shepherds",
+   "game": "telescope",
+   "twist": "look through the glass: find the word",
+   "words": [
+    3902,
+    4024
+   ],
+   "band": "B2"
+  },
+  {
+   "route": 34,
+   "id": "precipicio-error",
+   "es": "El Precipicio del Error",
+   "en": "Hill Error",
+   "kind": "new",
+   "part": 1,
+   "visual": "Jagged cliff high in the mountains, broken ledges far below",
+   "game": "climb",
+   "twist": "do not fall: careful ledges",
+   "words": [
+    4024,
+    4146
+   ],
+   "band": "B2"
+  },
+  {
+   "route": 35,
+   "id": "tumbas-cautela",
+   "es": "Las Tumbas del Monte Cautela",
+   "en": "The Tombs of Mount Caution",
+   "kind": "new",
+   "part": 1,
+   "visual": "Fog-covered hillside of tombs and winding paths",
+   "game": "fog",
+   "twist": "feel your way through the fog",
+   "words": [
+    4146,
+    4268
+   ],
+   "band": "B2"
+  },
+  {
+   "route": 36,
+   "id": "encrucijada-adulador",
+   "es": "La Encrucijada del Adulador",
+   "en": "The Flatterer's Crossroads",
+   "kind": "new",
+   "part": 1,
+   "visual": "Two equally inviting roads; a concealed net drops across one",
+   "game": "choice",
+   "twist": "choose the true road",
+   "words": [
+    4268,
+    4390
+   ],
+   "band": "B2"
+  },
+  {
+   "route": 37,
+   "id": "tierra-encantada",
+   "es": "La Tierra Encantada",
+   "en": "The Enchanted Ground",
+   "kind": "new",
+   "part": 1,
+   "visual": "Sleepy woodland, still air, heavy mist, a path fading away",
+   "game": "runner",
+   "twist": "stay awake: keep moving",
+   "words": [
+    4390,
+    4512
+   ],
+   "band": "B2"
+  },
+  {
+   "route": 38,
+   "id": "cenador-perezoso",
+   "es": "El Cenador del Perezoso",
+   "en": "The Sluggard's Arbour",
+   "kind": "new",
+   "part": 2,
+   "visual": "Secluded vine-covered shelter arranged to make travellers want to sleep",
+   "game": "stealth",
+   "twist": "resist: do not rest",
+   "words": [
+    4512,
+    4634
+   ],
+   "band": "B2"
+  },
+  {
+   "route": 39,
+   "id": "beulah",
+   "es": "Los Jardines de Beulah",
+   "en": "The Gardens of Beulah",
+   "kind": "new",
+   "part": 1,
+   "visual": "Flowering gardens and orchards, first clear view of the Celestial City",
+   "game": "rest-review",
+   "twist": "rest and review: the long revision stop",
+   "words": [
+    4634,
+    4756
+   ],
+   "band": "B2"
+  },
+  {
+   "route": 40,
+   "id": "rio-muerte",
+   "es": "El Río de la Muerte",
+   "en": "The River of Death",
+   "kind": "new",
+   "part": 1,
+   "visual": "Wide dark crossing, moving water, the city's lights on the far bank",
+   "game": "stepping",
+   "twist": "the final crossing",
+   "words": [
+    4756,
+    4878
+   ],
+   "band": "B2"
+  },
+  {
+   "route": 41,
+   "id": "celeste",
+   "es": "La Ciudad Celestial",
+   "en": "The Celestial City",
+   "kind": "existing",
+   "part": 1,
+   "visual": "Golden gates and light",
+   "game": "finale",
+   "twist": "graduation",
+   "words": [
+    4878,
+    5000
+   ],
+   "band": "B2"
+  }
+ ],
+ "stretches": 40,
+ "words": 5000
+}

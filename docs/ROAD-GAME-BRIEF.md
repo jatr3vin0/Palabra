@@ -17,29 +17,64 @@ then build in the milestones of §8. Do not start coding before you have the own
 * Original art only. **No Nintendo (or other) characters, sprites, names or music.** Family-friendly: no blood, no gore; enemies bonk/bounce away; a boss retreats.
 
 ## 2. The world
-Eleven stations in a line (bottom → top). The road has **10 stretches**; stretch *k* joins station *k* to station *k+1*. Beating stretch *k* opens the way on.
+The journey has **41 stations** in one required route (11 classic places + 30 new ones from *The Pilgrim's Progress*, Parts I and II), so the road has **40 stretches**;
+stretch *k* joins station *k* to station *k+1*. Beating stretch *k* opens the way on. **Every stretch is at least 2 minutes for a good player → 80+ minutes of road in total**
+(the stations have their own lesson games; the road is the platformer-style game between them).
+Each stretch is themed by the landscape of the station it leads **to** (its column below is the look of the destination; draw the road *approaching* it, ending at a small gate/landmark of it).
+Make the 40 stretches feel different (a new hazard, rhythm or set-piece every time; recurring themes may return with a twist) but keep one control scheme.
 
-| k | from → to (Spanish, as shown) | theme / suggested twist (you may improve — tell the owner) |
+| k | from → to | landscape to evoke (destination) |
 |---|---|---|
-| 0 | La Ciudad de la Destrucción → El Pantano del Desánimo | escape: burning rooftops/alleys, run + jump basics (tutorial feel, forgiving) |
-| 1 | El Pantano del Desánimo → La Puerta Estrecha | swamp: mud pits, sinking logs, stepping stones, bubbles |
-| 2 | La Puerta Estrecha → La Casa del Intérprete | thorn hedges, arrows of light, a gate to climb |
-| 3 | La Casa del Intérprete → La Cruz | castle halls: moving platforms, levers, secret rooms |
-| 4 | La Cruz → La Colina Dificultad | gentle, uplifting; the burden-bundle on the hero's back falls off at the end (a short, joyful level) |
-| 5 | La Colina Dificultad → El Palacio Hermoso | steep hill: climbing sections, rolling stones, slopes |
-| 6 | El Palacio Hermoso → El Valle de la Humillación | palace garden: sleeping lions (timing/stealth), narrow ledges |
-| 7 | El Valle de la Humillación → La Feria de la Vanidad | dark valley, **boss: Apolión** (cartoon dragon; dodge fireballs, use shield; he retreats when beaten) |
-| 8 | La Feria de la Vanidad → Los Montes Deleitables | carnival: moving stalls, balloon bounce-pads, jugglers, tempting traps |
-| 9 | Los Montes Deleitables → La Ciudad Celestial | snowy peaks then a river crossing; the hardest; glowing finale |
+| 0 | La Ciudad de la Destrucción → El Campo del Evangelista | A windblown field outside the city walls, a single light on the horizon |
+| 1 | El Campo del Evangelista → El Pantano del Desánimo | Mud, bubbles and sinking logs |
+| 2 | El Pantano del Desánimo → La Aldea de la Moralidad | Whitewashed cottages and tidy lanes |
+| 3 | La Aldea de la Moralidad → El Monte Sinaí | Bare mountainside, thunderclouds, a rock face looming over the path |
+| 4 | El Monte Sinaí → La Puerta Estrecha | Thorn hedges and a narrow gate with a light |
+| 5 | La Puerta Estrecha → La Casa del Intérprete | Warm castle halls, many rooms |
+| 6 | La Casa del Intérprete → La Sala del Polvo | Dark parlour; every sweep sends dust into shafts of sunlight |
+| 7 | La Sala del Polvo → El Cuarto de Pasión y Paciencia | Small room, two chairs, bright treasures and empty wrappings |
+| 8 | El Cuarto de Pasión y Paciencia → El Fuego tras el Muro | Rock-hewn hearth chamber with a hidden passage behind the fire |
+| 9 | El Fuego tras el Muro → El Baño del Jardín | Open-air washing pool, tiled steps, rippling water |
+| 10 | El Baño del Jardín → El Cuarto del Hombre del Rastrillo | Cramped room of straw and debris, a crown above the solitary worker |
+| 11 | El Cuarto del Hombre del Rastrillo → El Camino del Muro de la Salvación | Long lane between high stone walls, leading to the Cross |
+| 12 | El Camino del Muro de la Salvación → La Cruz | A green rise, a cross, light |
+| 13 | La Cruz → La Hondonada de los Tres Durmientes | Quiet grassy hollow, three sleeping figures, chains in the grass |
+| 14 | La Hondonada de los Tres Durmientes → La Colina Dificultad | Steep switchbacks and slopes |
+| 15 | La Colina Dificultad → El Cenador de la Colina | Leafy shelter built into a switchback, a bench overlooking the climb |
+| 16 | El Cenador de la Colina → El Paso del Gigante Maul | Broken ravine for Maul's encounter with Great-heart |
+| 17 | El Paso del Gigante Maul → El Paso de los Leones Encadenados | Narrow moonlit causeway between the lions, the gatekeeper's lantern ahead |
+| 18 | El Paso de los Leones Encadenados → El Palacio Hermoso | Palace with pillars and gold roofs |
+| 19 | El Palacio Hermoso → El Valle de la Humillación | Dark valley, Apollyon |
+| 20 | El Valle de la Humillación → El Valle de Sombra de Muerte | Dark trail between a bog and a sheer drop, safe patches in the fog |
+| 21 | El Valle de Sombra de Muerte → La Cueva a la Salida del Valle | Weathered cave, broken stonework, first daylight |
+| 22 | La Cueva a la Salida del Valle → La Posada de Gayo | Warm roadside inn, long supper table, hearth, sleeping lofts |
+| 23 | La Posada de Gayo → La Feria de la Vanidad | Carnival of stalls and banners |
+| 24 | La Feria de la Vanidad → El Tribunal de la Feria | Courtroom with tiered wooden benches and the judge's oversized seat |
+| 25 | El Tribunal de la Feria → La Casa de Mnasón | Quiet guesthouse reached through close-set streets and a small courtyard |
+| 26 | La Casa de Mnasón → La Mina de Plata de Demas | Silver-veined excavation with timber supports, glitter from below |
+| 27 | La Mina de Plata de Demas → El Pilar de Sal | Solitary white pillar on an exposed roadside, salt crust and pale stones |
+| 28 | El Pilar de Sal → El Río de Dios | Clear gentle water bordered by fruit trees and grassy banks |
+| 29 | El Río de Dios → El Prado del Atajo | Lush meadow entered over a stile; rain floods the low path |
+| 30 | El Prado del Atajo → El Castillo de la Desesperación | Barred stone keep, dungeon corridor, the lock opened by the Key of Promise |
+| 31 | El Castillo de la Desesperación → Los Montes Deleitables | Snowy peaks and shepherds |
+| 32 | Los Montes Deleitables → El Precipicio del Error | Jagged cliff high in the mountains, broken ledges far below |
+| 33 | El Precipicio del Error → Las Tumbas del Monte Cautela | Fog-covered hillside of tombs and winding paths |
+| 34 | Las Tumbas del Monte Cautela → La Encrucijada del Adulador | Two equally inviting roads; a concealed net drops across one |
+| 35 | La Encrucijada del Adulador → La Tierra Encantada | Sleepy woodland, still air, heavy mist, a path fading away |
+| 36 | La Tierra Encantada → El Cenador del Perezoso | Secluded vine-covered shelter arranged to make travellers want to sleep |
+| 37 | El Cenador del Perezoso → Los Jardines de Beulah | Flowering gardens and orchards, first clear view of the Celestial City |
+| 38 | Los Jardines de Beulah → El Río de la Muerte | Wide dark crossing, moving water, the city's lights on the far bank |
+| 39 | El Río de la Muerte → La Ciudad Celestial | Golden gates and light |
 
-Each stretch has its own palette/parallax background. Make every stretch feel **different** (a new mechanic or hazard each time) but share one control scheme.
+Difficulty over the whole road: stretches 0–7 gentle (a 7-year-old can finish them), 8–19 moderate, 20–31 demanding, 32–39 hard; bosses at stretches leading to Gigante Maul (k=17), Apolión (k=20), the Castillo de la Desesperación (k=31) and the final river (k=39).
+Repeating landscapes (rivers, mountains, fog, caves, gardens) must each get their own twist — not a palette swap.
 
 ## 3. Game design requirements
 * **Genre:** side-scrolling run-and-jump platformer (Mario-like feel), with the per-stretch twists above. 60–120 s per stretch for a good player.
 * **Feel (this is what makes it fun):** variable-height jump (hold = higher), coyote time (~0.1 s), jump buffering, acceleration/deceleration, stomp bounce,
   squash & stretch, particles, screen-shake on hits, parallax, juicy collectible feedback, readable telegraphing, fair checkpoints (every ~20 s),
   no cheap deaths, no unwinnable states, no dead ends.
-* **Difficulty curve:** stretch 0 is trivial for a 7-year-old; stretch 9 is genuinely challenging for an adult. Introduce one new thing per stretch,
+* **Difficulty curve:** stretch 0 is trivial for a 7-year-old; stretch 39 is genuinely challenging for an adult (see the curve in §2). Introduce one new thing per stretch,
   then combine. Provide a numeric difficulty table (§6 config `difficulty`).
 * **Content per stretch:** coins; 3 hidden "light shards" (secrets); 5+ enemy/hazard types across the game (gentle "bichos", thorns, mud, falling stones, fire);
   power-ups (shield bubble, magnet, speed shoes, star); set-pieces + procedurally assembled chunks (seeded, deterministic).
@@ -52,7 +87,7 @@ Each stretch has its own palette/parallax background. Make every stretch feel **
   Expose input setters so the host can draw its own buttons (§6). Support multi-touch (move + jump together).
 
 ## 4. Deliverable per stretch (write first)
-A one-page design for each of the 10 stretches: layout sketch in text, hazards, new mechanic, set-pieces, secrets, expected duration, difficulty 0–1, boss/finale.
+A one-page design for each of the 40 stretches: layout sketch in text, hazards, new mechanic, set-pieces, secrets, expected duration, difficulty 0–1, boss/finale.
 
 ## 5. Technical constraints (hard)
 * **TypeScript, no framework, no external libraries, no network, no external assets, no fonts to download** (system font stack). Canvas 2D only.
@@ -61,7 +96,7 @@ A one-page design for each of the 10 stretches: layout sketch in text, hazards, 
   keep gameplay and your own HUD below it, or draw nothing important there.
 * 60 fps on an iPhone 11 / mid Android (frame < 8 ms); fixed-timestep physics (e.g. 120 Hz) with interpolation; no per-frame allocations in hot loops.
 * Deterministic: same `seed` + same inputs ⇒ same level. The generator must guarantee **every level is completable**: provide a physics-based reachability check
-  or a bot, and a test that runs **10 stretches × 50 seeds** and fails on any unwinnable level. State the jump physics numbers (max jump height/distance) and keep
+  or a bot, and a test that runs **40 stretches × 25 seeds** and fails on any unwinnable level. State the jump physics numbers (max jump height/distance) and keep
   every gap/step within 75% of them.
 * All visible Spanish text must be (a) listed in `STRINGS` (§6) and (b) spoken via `host.speak()`. **Assume some players cannot read:** use icons, pictures and
   speech for everything; text is only a backup. No English on screen (the host adds English glosses itself).
@@ -72,10 +107,12 @@ A one-page design for each of the 10 stretches: layout sketch in text, hazards, 
 ```ts
 export type SfxName = "good" | "bad" | "pop" | "flip" | "tick" | "win" | "jump";
 export interface RoadConfig {
-  stretch: number;                 // 0..9
+  stretch: number;                 // 0..39
   seed: number;                    // deterministic level generation
   difficulty: number;              // 0..1, the host may nudge it per child
   fromEs: string; toEs: string;    // station names, for banners
+  toLandscape: string;             // the visual description of the destination (§2), to theme the stretch
+  isBoss: boolean;
   help: { lives: number; shield: number; revive: number; hints: number; enemySlow: number /* 0.7..1 */; coinBonus: number /* 1..2 */ };
   hero: { stage: number /* 1..10 */; gender: "boy" | "girl"; sprite?: HTMLImageElement | null /* painted standing figure, see §7 */ };
   words?: Array<{ es: string; en: string; emoji: string }>;   // optional learning pick-ups
@@ -102,8 +139,8 @@ Also implement a **vector fallback hero** (simple, charming) used when `sprite` 
 
 ## 8. Milestones — stop and show the owner after each
 1. **M1 Feel:** stretch 0 playable in `demo.html`: movement, jump, enemies, coins, checkpoints, win/lose, mobile controls. The owner plays it and approves the feel.
-2. **M2 Systems:** all mechanics/hazards/power-ups/boss, help perks, stars, `state()`, bot + 500-level solvability test.
-3. **M3 Content:** all 10 stretches, themes/backgrounds, difficulty curve, set-pieces, secrets.
+2. **M2 Systems:** all mechanics/hazards/power-ups/bosses, help perks, stars, `state()`, bot + 1,000-level solvability test.
+3. **M3 Content:** all 40 stretches, themes/backgrounds, difficulty curve, set-pieces, secrets.
 4. **M4 Polish + hand-off:** performance pass, `STRINGS.json`, README (how to run, build, tune difficulty), the contract exactly as in §6.
 
 ## 9. Ask the owner first (≤ 10 minutes)
