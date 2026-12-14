@@ -18,9 +18,9 @@ This is enforced by `scripts/voice-check.py --strict` (also `bun run voice:check
 ## Facts to know
 * Model: `jpgallegoar/F5-Spanish` — **CC-BY-NC 4.0 (non-commercial)**. Fine for a free app; if Palabra is ever sold, swap the engine before shipping
   (the pipeline is isolated in `scripts/voice-f5/`).
-* Reference voice: `scripts/voice-f5/ref_alex.wav` (5 s, generated from Kokoro `em_alex`, Apache-2.0). Change it and every clip should be regenerated
+* Reference voice: `scripts/voice-f5/ref_alex.wav` (7 s, generated from Kokoro `em_alex`, Apache-2.0); settings are the ones the owner approved by ear: 7 s reference, **32 generation steps (F5 default — quality over speed, do not lower)**, bf16 weights. Change it and every clip should be regenerated
   (delete `f5-state.json` and the clips' state; rerun).
-* Speed: ~14 s per clip per worker on a 4-core CPU with bf16 weights (AMX). `SHARDS=2 THREADS=2 bun run voice` (default). ~2,400 lines ≈ 5 h; new lines are fast.
+* Speed: ~16–60 s per clip per worker on a 4-core CPU (longer lines cost more). `SHARDS=2 THREADS=2 bun run voice` (default). The full ~2,500 lines take roughly 12–16 h; new lines are quick. The supervisor `scripts/voice-f5/run_all.sh` restarts interrupted runs and installs verified clips every 10 min.
 * Env quirks in sandboxes: Hugging Face downloads need `HF_HUB_DISABLE_XET=1` (set by the script).
 * All characters (hero, heroine, villagers…) use the same F5 voice for now; per-gender voices need a female reference clip (add a second `--ref` run per cast key).
 * Playback speed: Settings → "Voz lenta" plays clips at 0.8×.
