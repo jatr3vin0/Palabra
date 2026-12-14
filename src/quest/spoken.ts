@@ -28,6 +28,7 @@ export const T = {
   roadClosed: "El camino está cerrado. Juega primero con la gente de aquí.",
   roadReady: "El camino sigue. ¡Corre y salta hasta la bandera!",
   roadOpen: "¡El camino está abierto! Sigue adelante, peregrino.",
+  daily: "¡Qué bueno verte otra vez! Aquí tienes un regalo.",
   roadFail: "Casi llegas. ¡Inténtalo otra vez!",
 } as const;
 

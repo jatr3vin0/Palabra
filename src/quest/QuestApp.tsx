@@ -8,7 +8,7 @@ import { VILLAGES, VILLAGE_BY_ID, type VObj, type Village } from "./villageData"
 import { GAMES, GAME_BY_ID } from "./games";
 import { ALL_WORDS, BANDS, wordsForVillage, type Word } from "./words";
 import { T, chestLine, howLine, npcLine, pieceLine, touchLine, upgradeLine, winLine } from "./spoken";
-import { commit, currentUnit, ladder, masteredCount, weakWords, record, resetAll, S, unlockedCount, type Gear } from "./store";
+import { claimDaily, commit, currentUnit, ladder, markSeen, masteredCount, teachSet, weakWords, record, resetAll, S, unlockedCount, type Gear } from "./store";
 import { HERO_STAGES, heroStageOf, stageLine } from "./herostage";
 import { MATERIALS, MAX_TIER, PIECES, PIECE_BY_ID, check, costOf, gift, goalNeed, perks, setBonus, tierOf, upgradable, upgrade } from "./armor";
 import { person, pilgrimLook, SKINS, backdrop } from "./draw";
@@ -55,6 +55,10 @@ export function QuestApp(): ReactNode {
   const levelPicked = useRef(false);
   const roadRef = useRef<number | null>(null);
   const [barrier, setBarrier] = useState<number | null>(null);
+  const [daily, setDaily] = useState<{ streak: number; coins: number; chest: boolean } | null>(null);
+  const dailyChecked = useRef(false);
+  const [teach, setTeach] = useState<{ words: Word[]; game: string } | null>(null);
+  const [taught, setTaught] = useState<number>(-1); // how many of the lesson cards have been revealed so far
   const missionRef = useRef<Mission | null>(null);
   const [vill, setVill] = useState<{ v: Village; last: VObj | null; found: number; total: number } | null>(null);
   const focusRef = useRef<Word[] | null>(null);
@@ -70,6 +74,7 @@ export function QuestApp(): ReactNode {
     levelPicked.current = false;
     roadRef.current = null;
     setBarrier(null);
+    if (!dailyChecked.current) { dailyChecked.current = true; const d = claimDaily(); if (d) { setDaily(d); window.setTimeout(() => say(T.daily), 400); } }
     returnVillage.current = null;
     setVill(null);
     setMissionsOpen(false);
@@ -170,6 +175,13 @@ export function QuestApp(): ReactNode {
     }, focusRef.current);
   }, []);
 
+  /** Before a destination game: meet the next few new words as picture + sound, then the written word. */
+  const playWithLesson = useCallback((game: string) => {
+    const ws = teachSet(4);
+    if (ws.length >= 2) { setDialog(null); setPicker(false); setResult(null); setTeach({ words: ws, game }); setTaught(-1); return; }
+    startGame(game);
+  }, [startGame]);
+
   /** The road between two zones IS a level: a side-scrolling run through the pilgrim's platformer world. */
   const startRoad = useCallback((k: number) => {
     const { world, level } = roadLevel(k);
@@ -221,10 +233,20 @@ export function QuestApp(): ReactNode {
       npcs: NPCS, crossY: CROSS_Y, villages: VILLAGES,
       pickLevel: (w: number, n: number) => { sel.world = w; sel.level = n; levelPicked.current = true; startGame("aventura"); },
       unlockAll: () => { ALL_WORDS.forEach((w) => { for (let i = 0; i < 3; i++) record(w.id, true); }); S().road = 10; },
-      road: (k: number) => startRoad(k), setRoad: (r: number) => { S().road = r; hub.current?.setRoad(r); },
+      road: (k: number) => startRoad(k), lesson: (g: string) => playWithLesson(g), setRoad: (r: number) => { S().road = r; hub.current?.setRoad(r); },
     };
     return () => { e.stop(); eng.current = null; };
   }, [goHub, startGame]);
+
+  // The lesson card plays itself: each word is shown as a picture first, then spoken and written, one after the other.
+  useEffect(() => {
+    if (!teach) return;
+    const ids: number[] = [];
+    teach.words.forEach((w, i) => {
+      ids.push(window.setTimeout(() => { setTaught(i); say(w.es); }, 900 + i * 2200));
+    });
+    return () => ids.forEach((t) => window.clearTimeout(t));
+  }, [teach]);
 
   useLayoutEffect(() => {
     const fit = () => {
@@ -311,7 +333,11 @@ export function QuestApp(): ReactNode {
                 )}
                 {!dialog && barrier == null && !shop && !path && !missionsOpen && !settings && !cross && !celeste && (
                   <div className="absolute bottom-4 left-0 right-0 text-center text-[22px] font-bold text-white drop-shadow-[0_2px_4px_rgba(0,0,0,.6)]">
-                    Toca el camino para caminar · Busca a la gente con ❗
+                    {(() => {
+                      const r = hub.current ? roadStatus(hub.current.road) : null;
+                      if (!r || (hub.current?.road ?? 0) >= 10) return "Toca el camino para caminar · Busca a la gente con ❗";
+                      return r.ready ? "🏃 ¡Sigue el camino! La barrera te espera." : `🚧 Juega con la gente con ❗ para abrir el camino (${Math.min(r.have, r.need)}/${r.need})`;
+                    })()}
                   </div>
                 )}
               </>
@@ -387,7 +413,7 @@ export function QuestApp(): ReactNode {
                 <Gloss en="Another game?" className="!text-center !text-slate-300" />
                 <div className="mt-3 grid grid-cols-2 gap-3">
                   {suggestions.map((g) => (
-                    <button key={g.id} className="pointer-events-auto rounded-3xl bg-white p-4 text-center shadow-lg active:scale-95" onClick={() => { say(g.name.es); startGame(g.id); }}>
+                    <button key={g.id} className="pointer-events-auto rounded-3xl bg-white p-4 text-center shadow-lg active:scale-95" onClick={() => { say(g.name.es); playWithLesson(g.id); }}>
                       <div className="text-[56px]">{g.icon}</div>
                       <div className="text-[24px] font-extrabold leading-tight text-slate-800">{g.name.es}</div>
                       <Gloss en={g.name.en} />
@@ -396,6 +422,50 @@ export function QuestApp(): ReactNode {
                   ))}
                 </div>
                 <div className="mt-4 text-center"><button className={BTN2} onClick={() => setPicker(false)}>Volver</button></div>
+              </Panel>
+            )}
+
+            {daily && (
+              <Panel>
+                <div className="text-center">
+                  <div className="text-[76px]">🎁</div>
+                  <div className="text-[40px] font-extrabold text-slate-800">¡Regalo del día!</div>
+                  <Gloss en="Daily gift!" />
+                  <div className="mt-2 text-[34px] font-extrabold text-orange-600">🔥 {daily.streak} {daily.streak === 1 ? "día" : "días"} seguidos</div>
+                  <div className="mx-auto mt-2 w-fit rounded-2xl bg-amber-100 px-6 py-2 text-[32px] font-extrabold text-amber-700">+{daily.coins} 🪙</div>
+                  {daily.chest && <div className="mx-auto mt-2 w-fit rounded-2xl bg-fuchsia-100 px-4 py-2 text-[24px] font-extrabold text-fuchsia-700">🎁 ¡Cofre del tesoro de la semana!</div>}
+                  <div className="mt-2 text-[20px] font-semibold text-slate-500">Vuelve mañana para mantener tu racha.</div>
+                  <div className="mt-4"><button className={BTN1} onClick={() => { setDaily(null); re(); }}>¡Gracias! ▶</button></div>
+                </div>
+              </Panel>
+            )}
+
+            {/* ------------------------------------------------ NEW WORDS LESSON */}
+            {teach && (
+              <Panel>
+                <div className="text-center">
+                  <div className="text-[40px] font-extrabold text-indigo-700">🌟 Palabras nuevas</div>
+                  <Gloss en="New words" />
+                  <div className="mt-3 grid grid-cols-2 gap-3">
+                    {teach.words.map((w, i) => {
+                      const shown = i <= taught;
+                      return (
+                        <button key={w.id} className={`pointer-events-auto rounded-3xl p-3 shadow-lg transition active:scale-95 ${i === taught ? "bg-amber-100 ring-4 ring-amber-300" : "bg-white"}`} onClick={() => { setTaught((t) => Math.max(t, i)); say(w.es); }}>
+                          <div className="flex h-[112px] items-center justify-center text-[88px] leading-none">{w.emoji || "🔤"}</div>
+                          <div className={`mt-1 min-h-[64px] transition-opacity ${shown ? "opacity-100" : "opacity-0"}`}>
+                            <div className="truncate text-[34px] font-extrabold text-slate-800">{w.es}</div>
+                            {S().immersion < 2 && <div className="text-[19px] font-semibold text-slate-500">{w.en}</div>}
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                  <div className="mt-3 text-[20px] font-semibold text-slate-500">Toca cada dibujo para oír la palabra.</div>
+                  <div className="mt-3 flex justify-center gap-3">
+                    <button className={BTN1} onClick={() => { stopSpeaking(); teach.words.forEach((w) => markSeen(w.id)); const g = teach.game; setTeach(null); startGame(g); }}>¡A jugar! ▶</button>
+                    <button className={BTN2} onClick={() => { stopSpeaking(); setTeach(null); hub.current?.setFrozen(false); }}>Después</button>
+                  </div>
+                </div>
               </Panel>
             )}
 
@@ -455,7 +525,7 @@ export function QuestApp(): ReactNode {
                     <div className="mt-1 text-[30px] font-bold leading-snug text-slate-800">{def.howto.es}</div>
                     <Gloss en={def.howto.en} />
                     <div className="mt-4 flex gap-3">
-                      <button className={BTN1} onClick={() => { stopSpeaking(); startGame(def.id); }}>¡Jugar! ▶</button>
+                      <button className={BTN1} onClick={() => { stopSpeaking(); playWithLesson(def.id); }}>¡Jugar! ▶</button>
                       <button className={BTN2} onClick={() => say(def.howto.es)}>🔊</button>
                       <button className={BTN2} onClick={() => { setDialog(null); hub.current?.setFrozen(false); stopSpeaking(); }}>Después</button>
                     </div>

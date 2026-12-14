@@ -18,6 +18,8 @@ export type Save = {
   worn: Gear[];
   gear?: Partial<Record<Gear, number>>; // armor tier per piece: 0/absent = none, 1 wood … 8 glorious gold
   chests?: number; // treasure chests opened
+  day?: string; // last local calendar day played (YYYY-MM-DD)
+  streak?: number; // consecutive days played
   road?: number; // road stretches cleared (0..10): the pilgrim can only walk as far as the next closed barrier
   lv?: Record<string, number>; // platformer levels cleared: "world-level" → best stars
   stars: Record<string, number>; // best stars per game id (0-3)
@@ -98,6 +100,34 @@ export function stageOf(id: string): 0 | 1 | 2 | 3 {
   if (!r.s && r.right + r.wrong === 0) return 0;
   if (r.box <= 1) return 1;
   return r.box === 2 ? 2 : 3;
+}
+/** The next few words the child has never met (picturable ones first), for the "palabras nuevas" lesson card before a game. */
+export function teachSet(n = 4): Word[] {
+  const fresh = pool().filter((w) => stageOf(w.id) === 0 && w.es.length <= 18);
+  const pics = fresh.filter((w) => w.emoji);
+  const out: Word[] = [];
+  const clash = (a: Word, b: Word) => a.en.toLowerCase() === b.en.toLowerCase() || (!!a.emoji && a.emoji === b.emoji);
+  for (const w of [...pics, ...fresh.filter((x) => !x.emoji)]) {
+    if (out.length >= n) break;
+    if (!out.some((o) => clash(o, w))) out.push(w);
+  }
+  return out;
+}
+const dayKey = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+/** Call once per visit. The first day is silent; coming back on a new day gives a gift that grows with the streak (a chest on every 7th day). */
+export function claimDaily(): { streak: number; coins: number; chest: boolean } | null {
+  const sv = S(), today = dayKey(new Date());
+  if (sv.day === today) return null;
+  const y = new Date(); y.setDate(y.getDate() - 1);
+  const first = !sv.day;
+  sv.streak = sv.day === dayKey(y) ? (sv.streak ?? 1) + 1 : 1;
+  sv.day = today;
+  if (first) { commit(); return null; }
+  const coins = 10 + Math.min(sv.streak, 7) * 5, chest = sv.streak % 7 === 0;
+  sv.coins += coins;
+  if (chest) sv.chests = (sv.chests ?? 0) + 1;
+  commit();
+  return { streak: sv.streak, coins, chest };
 }
 export function masteredCount(): number {
   return Object.values(M()).filter((r) => r.box >= 3).length;

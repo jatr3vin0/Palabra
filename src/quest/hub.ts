@@ -400,7 +400,9 @@ export class HubScene implements Scene {
     const pulse = 1 + Math.sin(this.t * 4) * 0.05;
     g.translate(x, by - 128); g.scale(pulse, pulse);
     rr(g, -118, -34, 236, 62, 16); g.fillStyle = "#fff6c8"; g.fill(); g.strokeStyle = "#8a5a2b"; g.lineWidth = 5; g.stroke();
-    txt(g, "🚧 Camino cerrado", 0, -12, { size: 24, color: "#6a2a12" });
+    const ready = roadStatus(this.road).ready;
+    if (ready) { rr(g, -122, -38, 244, 70, 18); g.fillStyle = "rgba(120,255,170,.55)"; g.fill(); }
+    txt(g, ready ? "🏃 ¡Listo para correr!" : "🚧 Camino cerrado", 0, -12, { size: ready ? 22 : 24, color: ready ? "#0b5a2c" : "#6a2a12" });
     txt(g, `→ ${ahead.es}`, 0, 12, { size: 17, color: "#25305a" });
     g.restore();
   }
