@@ -40,6 +40,7 @@ export const parejas: GameDef = mission({
       board = 0,
       clock = 0;
     const scores = [0, 0, 0];
+    let remembered=new Set<string>(),lantern=0,treasure="",treasureTime=0;
     const signs = ["", "hielo", "fuego", "tiempo", "niebla"];
     let flips = 0,
       run = 0,
@@ -60,10 +61,13 @@ export const parejas: GameDef = mission({
       board++;
       clock = 0;
       mist = 0;
-      preview = 2.6 - 0.48 * rank;
+      remembered.clear();treasureTime=8;
+      preview = Math.max(.7,2.6-.48*rank-.12*(board-1))+(lantern?1.1:0);
+      lantern=0;
       const rd = ctx.round(Math.min(ctx.goal - ctx.progress, 3 + rank), { speak: false });
       ctx.setPrompt({ say: T.pairs, es: T.pairs, en: "Find the pairs" });
       ctx.say(T.pairs);
+      treasure=rd.target.id;
       const raw = shuffle(
         rd.options.flatMap((w) => [
           { w, pic: false },
@@ -115,6 +119,14 @@ export const parejas: GameDef = mission({
           scores[player] += steal ? 2 : 1;
           if (steal) ctx.fx.popup(360, 488, "¡mío! ×2", "#ffe44b");
         }
+        remembered.delete(c.w.id);
+        if(c.w.id===treasure&&treasureTime>0){
+          ctx.extraCoins+=4;ctx.fx.popup(360,470,"tesoro +4","#ffdf59");ctx.fx.burst(360,470,"#ffa043",44)
+        }
+        if(c.w.es==="llave")for(const q of cards)q.hazard=0;
+        if(c.w.es==="agua"){mist=0;ice=10}
+        if(c.w.es==="luz"||run>=1)lantern=1;
+        if(rank>0&&run%2===1)shuffleIn=0;
         chest.add(c.w.id);
         run++;
         loot += Math.min(5, run);
@@ -139,7 +151,12 @@ export const parejas: GameDef = mission({
         }
         lock = 1;
         run = 0;
-        rival += 0.1;
+        if(!duel){
+          const known=remembered.has(a.w.id)||remembered.has(c.w.id);
+          rival+=known?.24:.095;
+          remembered.add(a.w.id);remembered.add(c.w.id);
+          if(known)ctx.fx.popup(360,425,"¡recuerda!","#ff9362");
+        }
         shuffleIn -= 5;
         ctx.answer(false, c.x + W / 2, c.y + H / 2, a.w);
       }
@@ -156,7 +173,8 @@ export const parejas: GameDef = mission({
         preview -= dt;
         ice -= dt;
         if (preview <= 0 && ice <= 0) {
-          rival += dt / (75 - 10 * rank);
+          treasureTime-=dt;
+          if(!duel)rival += dt / (75 - 10 * rank);
           if (rival >= 1) {
             ctx.hurt(360, 260);
             rival = 0.25;
@@ -245,6 +263,7 @@ export const parejas: GameDef = mission({
             g.fillRect(-19, -19, 38, 38);
           }
           g.restore();
+          if(!c.done&&c.w.id===treasure&&treasureTime>0)txt(g,"◆",c.x+23,c.y+23,{size:28,color:"#ffd541",stroke:"#502510",sw:5});
           if (c.hazard > 0 && !up) txt(g, signs[c.hazard], c.x + 95, c.y + 144, { size: 19, color: "#fff" });
         }
       },
