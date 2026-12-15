@@ -912,6 +912,7 @@ export const comando: GameDef = mission({
   make(ctx: GameCtx) {
     ctx.manualEnd = true;
     const zones = ["selva", "pueblo", "río", "fortaleza"];
+    let escort=0, rescueWave=0, escapeJump=false, bridge=0;
     let sentry = 960,
       drone = 0,
       windup = 0,
@@ -1030,7 +1031,7 @@ export const comando: GameDef = mission({
     }
     function reward() {
       if (crateType % 2 === 0) {
-        rescues++;
+        rescues++;escort=5;rescueWave=1.2;
         gun = 1 + (rescues % 3);
         ammo = 14;
         shield = 2;
@@ -1061,6 +1062,14 @@ export const comando: GameDef = mission({
     return {
       update(dt) {
         if (fin > 0) {
+          if((botOn||ctx.held("up"))&&fin<1.55&&fin>.65)jump();
+          if(P.vy!==0||P.y<GROUND){
+            P.vy+=1800*dt;P.y+=P.vy*dt;
+            if(P.y>=GROUND){P.y=GROUND;P.vy=0}
+          }
+          if(fin<1.25&&fin>.55&&P.y<GROUND-42&&!escapeJump){
+            escapeJump=true;ctx.extraCoins+=4;ctx.fx.burst(P.x,P.y,"#5dffdc",48);ctx.sfx("win");
+          }
           if ((fin -= dt) <= 0) ctx.finish(true);
           return;
         }
@@ -1076,6 +1085,14 @@ export const comando: GameDef = mission({
             if (checkpoint === 1800) vehicle = 3;
           }
           scroll = distance;
+          escort-=dt;rescueWave-=dt;bridge-=dt;
+          if(escort>0&&rescueWave<=0&&sentry>240&&sentry<630){
+            ctx.fx.burst(sentry,868,"#77f9ff",48);sentry=-60;bolt=-120;ctx.sfx("good");rescueWave=3;
+          }
+          if(checkpoint===900&&bridge<=0&&distance>1200){
+            bridge=9;ctx.fx.popup(360,507,"¡puente!","#ffea61");ctx.sfx("tick")
+          }
+          if(bridge>6&&P.y===GROUND&&P.x<260)P.x+=dt*28;
           sentry -= dt * (drone === 2 && sentry < 405 ? 360 : 142);
           if (sentry < -50) {
             sentry = 1050;
@@ -1337,6 +1354,13 @@ export const comando: GameDef = mission({
             stroke: "#172340",
             sw: 6,
           });
+        if(escort>0&&!boss)runner(g,Math.min(655,P.x+110+(5-escort)*74),GROUND,ctx.t,"#6feaff");
+        if(bridge>6&&!boss)for(let j=0;j<9;j++)slab(g,j*90-scroll%90,GROUND-6+Math.sin(j+ctx.t*6)*6,86,21,"#a76f3e",4);
+        if(fin){
+          const wallX=P.x+(fin-.95)*420;
+          slab(g,wallX-44,GROUND-53,88,59,"#ce5027",8);
+          txt(g,escapeJump?"¡escape! +4":"¡salta!",360,518,{size:39,color:"#ffdb69",stroke:"#26193c",sw:5});
+        }
         if (fin)
           txt(g, rankText + "  " + hit + "/" + shots + "   " + Math.floor(elapsed) + " s", 360, 445, {
             size: 34,
