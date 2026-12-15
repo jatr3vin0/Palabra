@@ -101,7 +101,43 @@ Any new spoken text (game `name`, `howto`, prompt strings) must go through the v
 ## 8. Status board (Builder B updates)
 | id | status | notes |
 |---|---|---|
-| capsulas | todo | bot fails (5/8) |
-| defensor | todo | bot fails (1/7) |
-| justa … flipper | todo | |
-| (25 upgrades) | todo | |
+| capsulas | bot-pass | 8/8, 3 lives. Fresh aim and separate flight lanes. |
+| defensor | bot-pass | 8/8, 3 lives. Fresh aim and separate flight lanes. |
+| justa | todo |  |
+| piramide | todo |  |
+| excava | todo |  |
+| hamburguesa | todo |  |
+| pompas | todo |  |
+| arcoiris | todo |  |
+| nieve | todo |  |
+| selva | todo |  |
+| zona | todo |  |
+| misiles | todo |  |
+| bombas | todo |  |
+| buscaminas | todo |  |
+| adivina | todo |  |
+| crucigrama | todo |  |
+| flipper | todo |  |
+| ladrillos | todo |  |
+| calle | todo |  |
+| serpiente | todo |  |
+| empuja | todo |  |
+| laberinto | todo |  |
+| simon | todo |  |
+| piedras | todo |  |
+| escalada | todo |  |
+| carriles | todo |  |
+| invasores | todo |  |
+| honda | todo |  |
+| comecocos | todo |  |
+| vuelo | todo |  |
+| ahorcado | todo |  |
+| escuadron | todo |  |
+| meteoros | todo |  |
+| neon | todo |  |
+| aviones | todo |  |
+| rayo | todo |  |
+| campanas | todo |  |
+| modulo | todo |  |
+| tunel | todo |  |
+| ciempies | todo |  |
