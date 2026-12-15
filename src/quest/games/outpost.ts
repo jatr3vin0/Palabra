@@ -222,7 +222,7 @@ export function outpost(c: GameCtx, radio = false) {
       if (chip(p)) p.y = 1100;
       if (!shield && p.y > 861 && p.y < 920 && Math.abs(p.x - x) < 36) {
         p.y = 1100;
-        shield = 3.5;
+        shield = 4.4;
         c.hurt(x, 902);
         if (c.over) return;
       }
@@ -286,6 +286,11 @@ export function outpost(c: GameCtx, radio = false) {
       if (correct) {
         chain++;
         score += chain * 40;
+        if(chain%3===0){
+          shield=Math.max(shield,4);
+          c.fx.popup(x,780,"escudo ×"+chain,"#8afff0");
+          c.fx.burst(x,875,"#5fffe3",30);
+        }
       } else chain = 0;
       fleet.splice(i, 1);
       score += (3 - a.row) * 40;
@@ -350,6 +355,11 @@ export function outpost(c: GameCtx, radio = false) {
     for (let i = 0; i < 95; i++) oval(g, (i * 1537) % 719, (i * 669 + clock * 15) % 1000, 1 + (i % 3), 2, "#8da5df88");
     oval(g, 585, 514, 155, 155, "#262557");
     oval(g, 556, 493, 145, 147, "#191940");
+    if(!shield)for(const p of rain)if(p.y>690&&p.y<860&&Math.abs(p.x-x)<75){
+      line(g,p.x,p.y,p.x,914,"#ff853579",4);
+      text(g,"¡cuidado!",clamp(p.x,78,640),827,20,"#ffe5ae");
+      break;
+    }
     text(g, "◆ " + wave + " / 2", 111, 179, 24);
     text(g, String(score).padStart(6, "0"), 604, 179, 24, "#ffd45d");
     if (clock > 4) {
