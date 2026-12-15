@@ -103,13 +103,13 @@ Any new spoken text (game `name`, `howto`, prompt strings) must go through the v
 |---|---|---|
 | capsulas | bot-pass | 8/8, 3 lives. Fresh aim and separate flight lanes. |
 | defensor | bot-pass | 8/8, 3 lives. Fresh aim and separate flight lanes. |
-| justa | built | Portrait bot tuning in progress. |
-| piramide | built | Portrait bot tuning in progress. |
-| excava | built | Portrait bot tuning in progress. |
-| hamburguesa | built | Portrait bot tuning in progress. |
-| pompas | todo |  |
-| arcoiris | todo |  |
-| nieve | todo |  |
+| justa | bot-pass | Flap and descend, 8/8 in 44s. |
+| piramide | bot-pass | Rolling hazards, 8/8 in 42s. |
+| excava | bot-pass | Hold to tunnel and inflate, 8/8 in 50s. |
+| hamburguesa | bot-pass | Layer crossing, 8/8 in 62s. Retesting chef timing. |
+| pompas | built | Testing capture, bridges and snow rolls. |
+| arcoiris | built | Testing capture, bridges and snow rolls. |
+| nieve | built | Testing capture, bridges and snow rolls. |
 | selva | todo |  |
 | zona | todo |  |
 | misiles | todo |  |
