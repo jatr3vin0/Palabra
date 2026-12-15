@@ -1306,6 +1306,7 @@ export const frases: GameDef = mission({
     type T = { s: string; x: number; y: number; used: boolean; shake: number };
     const rank = tier(ctx);
     const codes = new Set<string>();
+    let opponent=0, perfectOrders=0, stolen=0, escaped=0;
     let channel = 0,
       dial = 0,
       tuned = false,
@@ -1374,6 +1375,14 @@ export const frases: GameDef = mission({
       if (ok) {
         ctx.say(ph.es);
         agents++;
+        if(!wr){
+          perfectOrders++;
+          if(agents>ctx.goal-5)escaped++;
+          if(tuned){armor++;ctx.fx.popup(360,439,"señal limpia +1","#73ffee")}
+        }
+        if(opponent>.62){stolen++;ctx.extraCoins+=2;ctx.fx.burst(548,349,"#ffac43",25)}
+        opponent=0;
+        if(agents===ctx.goal)ctx.extraCoins+=escaped+(perfectOrders===ctx.goal?5:0);
         if (!codes.has(ph.id)) {
           codes.add(ph.id);
           if (codes.size % 3 === 0) {
@@ -1410,6 +1419,7 @@ export const frases: GameDef = mission({
       dial = clamp(x, 60, 660);
       if (Math.abs(dial - channel) <= 34) {
         tuned = true;
+        opponent=Math.max(0,opponent-.4);
         cloak = Math.max(cloak, 2.3);
         chasing = 0;
         ctx.say(ph.es);
@@ -1428,6 +1438,11 @@ export const frases: GameDef = mission({
         step += (filled - step) * Math.min(1, dt * 9);
         if (wait <= 0 && cloak <= 0) {
           signal += dt;
+          opponent+=dt*(.067+.014*rank+(agents>=ctx.goal-5?.031:0));
+          if(opponent>=1){
+            opponent=0;chasing=5;swap=.1;alarm=.78;
+            ctx.fx.popup(360,415,"¡interferencia!","#ff8851");ctx.sfx("tick");
+          }
           alarm += dt * (0.045 + rank * 0.012 + ctx.progress * 0.002);
           if (alarm >= 1) {
             alarm = 0;
@@ -1510,6 +1525,9 @@ export const frases: GameDef = mission({
           size: 24,
           color: "#fff",
         });
+        g.fillStyle="#0c112f";g.fillRect(75,254,570,9);
+        g.fillStyle=opponent>.65?"#ff6d49":"#d57afa";g.fillRect(75,254,570*opponent,9);
+        txt(g,agents>=ctx.goal-5?"escape  "+escaped+" / 5":"agente  "+perfectOrders+"   ·   interceptados  "+stolen,360,283,{size:19,color:"#fff",stroke:"#18234b",sw:4});
         txt(g, "códigos " + codes.size + "   ◈ " + armor, 360, 873, { size: 19, color: "#adffe5" });
         g.fillStyle = "#111d39";
         g.fillRect(40, 894, 640, 83);
