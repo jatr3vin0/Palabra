@@ -279,3 +279,6 @@ The owner played the first build and said the voice "sounds Spaniard and weird" 
 
 ### 9g. Meaning review (done)
 All 1,177 draft English meanings were revised by the builder (owner reviewed the first 50 and delegated the rest). Corrections live in `scripts/vocab/build5000/en/review1-3.txt`; 4 junk non-lemmas (verla, osear, llevada, frutar) were replaced by real words (rendirse→ no: see vocab5000.json; acontecer added). List is 5,000 again, no `draft` flags. Still no native-speaker review and band levels are frequency-based, not CEFR-verified. Full 40-game bot pass on the 5,000-word build: 38/38 listed finished; comecocos is flaky for the bot (lost once).
+
+### 9h. Picture audit (done by the builder)
+Owner found "pared" showed bricks (an old emoji). All 2,965 pictogram words were reviewed on labelled contact sheets. Wrong or misleading pictures were removed (`scripts/vocab/build5000/pic_deny.txt`, 53 words → no picture rather than a wrong one) and 9 words got hand-picked ARASAAC replacements (`pic_overrides.json`: pared, lago, falda, mesa, cabeza, saco, pantano, celda). Re-run `python3 scripts/vocab/build5000/build_atlas.py` after editing either file. Emoji-pictured words (1,017) were read through; only the clear mismatches were overridden. Not native-reviewed.

@@ -8,10 +8,13 @@ ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), 
 RAW = f"{ROOT}/data-src/pictos-raw"; OUT = f"{ROOT}/public/pictos"
 words = json.load(open(f"{ROOT}/src/quest/data/vocab5000.json"))
 pmap = json.load(open(f"{RAW}/map.json"))
+OV = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "pic_overrides.json")))  # hand-picked fixes: word id -> pictogram id (beat the emoji)
+pmap.update(OV)
+DENY = {l.strip() for l in open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "pic_deny.txt"), encoding="utf8") if l.strip()}  # pictures judged wrong on review: the word shows no picture rather than a misleading one
 C, CELL = 12, 96
 by = {}
 for w in words:
-    if w.get("emoji") or w["id"] not in pmap: continue
+    if (w.get("emoji") and w["id"] not in OV) or w["id"] not in pmap or (w["es"] in DENY and w["id"] not in OV): continue
     if not os.path.exists(f"{RAW}/{pmap[w['id']]}.webp"): continue
     by.setdefault(w["station"], []).append(w["id"])
 atlas = {}

@@ -142,7 +142,7 @@ export const BAND_UNIT: Record<string, string> = { A1: "v-A1", A2: "v-A2", B1: "
 export const ALL_WORDS: Word[] = (v5 as V5[]).map((r) => {
   const o = OLD_BY_ES.get(r.es.toLowerCase());
   const a = AT[r.id];
-  return { id: o?.id ?? r.id, es: o?.es ?? r.es, en: o?.en ?? r.en, say: o?.say, emoji: o?.emoji || r.emoji || (a ? `pic:${a[0]}:${a[1]}` : ""), cat: o?.cat ?? r.topic ?? "", u: o?.u ?? r.u ?? BAND_UNIT[r.band], st: r.station };
+  return { id: o?.id ?? r.id, es: o?.es ?? r.es, en: o?.en ?? r.en, say: o?.say, emoji: a ? `pic:${a[0]}:${a[1]}` : (o?.emoji || r.emoji || ""), cat: o?.cat ?? r.topic ?? "", u: o?.u ?? r.u ?? BAND_UNIT[r.band], st: r.station };
 });
 export const UNITS: Unit[] = [
   { id: MUNDO, cefr: "A0", title: "Palabras de mi mundo", n: mundo.length, verse: null },
