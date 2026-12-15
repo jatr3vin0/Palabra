@@ -1,8 +1,13 @@
 import type { GameCtx, Pt, Scene, Session } from "../engine";
 import type { LessonId } from "./lessons";
-import { guardian, landscape, realms, setHorizon } from "./horizons";
+import { landscape, palette, setHorizon } from "./horizons";
 import { line, oval, ring, tau, type G } from "./field";
 
+import { journey, actions, relicRule } from "./pilgrimage";
+import { effigy } from "./effigy";
+import { insignia } from "./insignia";
+import { lantern } from "./trails";
+import { assault } from "./assault";
 // The order changes by route. Each row visits all nine outer regions once.
 // Formation, gift and end sequence use separate indices so successive games
 // don't always pair the same guardian with the same ability.
@@ -63,47 +68,18 @@ const routes: Record<LessonId, number> = {
   crucigrama: 53,
   flipper: 54,
 };
-const strides = [1, 2, 4, 5, 7, 8];
-const powers = [
-  "Imán",
-  "Doble golpe",
-  "Oleaje",
-  "Tiempo lento",
-  "Rayo",
-  "Espejo",
-  "Escudo",
-  "Portal",
-  "Renacer",
-  "Alas de luz",
-];
-const details = [
-  "Wider pickup range",
-  "First hit strikes twice",
-  "Each hit pushes danger back",
-  "Slow the guardian",
-  "Chain a hit on every second catch",
-  "A mirror catches on the opposite side",
-  "Block a hit",
-  "Dash across the arena",
-  "Restore a lost heart or gain armor",
-  "Fly faster with a shield",
-];
-const orders = [
-  "Slide the paddle under the star",
-  "Chase the ricochet",
-  "Carry the pearl to the green reef",
-  "Crack the ice, then catch the shard",
-  "Connect the two relays",
-  "Track the real sun with rays",
-  "Hold the lit seal",
-  "Intercept the orbit",
-  "Remember where the star fades",
-  "Steal the core and return to the gate",
-];
 const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 const sin = Math.sin,
   cos = Math.cos;
-function label(g: G, text: string, x: number, y: number, size: number, color: string, width = 620) {
+function label(
+  g: G,
+  text: string,
+  x: number,
+  y: number,
+  size: number,
+  color: string,
+  width = 620,
+) {
   g.font = "800 " + size + "px system-ui";
   g.textAlign = "center";
   g.textBaseline = "middle";
@@ -133,18 +109,23 @@ export function expedition(
   const route = routes[id],
     level = 1 + ((Math.max(1, position) - 1) % 10),
     final = level === 10;
-  const order = (n: number) => (route + strides[Math.floor(route / 9) % 6] * n) % 9;
-  // Every game has a distinct ordered pair of guardians for its gauntlet.
-  // Use a non-coprime interval for the 55th route beyond the six full rows.
-  const echoes = route === 54 ? [0, 3] : [order(1), order(2)];
-  const crown = route % 5;
-  const biome = final ? 9 : order(level - 1),
-    gift = final ? 9 : (order(level - 1) + Math.floor(route / 3)) % 9;
-  const seed = 937 * route + position * 239;
-  const title = position + "  ·  " + realms[biome][0] + "   /   " + realms[biome][1];
-  const banner = powers[gift] + "  ·  " + details[gift];
-  const art = landscape(biome, seed);
-  if (art) setHorizon(c, art, biome);
+  const visit = journey(id, route, level),
+    { area: biome, gift, moves, boss, place, bonus, power } = visit;
+  const seed = 937 * route + position * 239,
+    crown = route % 5;
+  const colors = palette(route, biome),
+    [nightColor, sky, ink] = colors;
+  const title = position + "  ·  " + place + "  /  " + boss;
+  const banner = power + "  ·  " + bonus;
+  const relic = relicRule(route);
+  const emblem = insignia(id);
+  const art = landscape(biome, seed, route, visit.profile, colors, emblem);
+  const drawBoss = effigy(visit, sky, ink, nightColor);
+  const attack = assault(visit);
+  const light = lantern(id, level);
+  if (art) setHorizon(c, art, colors);
+  let chain = 0,
+    saved = false;
   let active = false,
     elapsed = 0,
     earned = false,
@@ -172,8 +153,7 @@ export function expedition(
     hold = 0,
     travel = 0,
     miss = 0;
-  let kind = biome,
-    barrier = 0,
+  let kind = moves[0],
     combo = 0,
     done = false,
     flash = 0,
@@ -187,14 +167,29 @@ export function expedition(
     lastHit = 0;
   const target = { x: u, y: v };
   const phaseTitles = [
-    realms[echoes[0]][1] + "   I / III",
-    realms[echoes[1]][1] + "   II / III",
-    realms[9][1] + "   III / III",
+    boss + "   I / III",
+    boss + "   II / III",
+    boss + "   III / III",
   ];
-
-  const spark = realms[biome][5] + "99";
-  const night = realms[biome][5] + "2f";
-
+  const spark = ink + "99",
+    night = ink + "2f";
+  const trait = (n: number) => earned && relic.trait === n;
+  const ship = moves[0] === 18 || moves[0] === 7 || moves[0] === 12;
+  const transit = () =>
+    kind === 2 || kind === 4 || kind === 9 || kind === 11 || kind === 15;
+  const rail = () => kind === 0 || kind === 18;
+  const delay = () =>
+    kind === 6
+      ? 0.62
+      : kind === 3
+        ? 0.16
+        : kind === 17
+          ? 0.48
+          : kind === 18
+            ? 0.24
+            : kind === 19
+              ? 0.18
+              : 0.04;
   const autoCost = () => Math.max(1, Math.min(3, Math.ceil(c.goal * 0.24)));
   function gain() {
     if (active || c.over) return;
@@ -217,8 +212,9 @@ export function expedition(
       earned = true;
       notice = 2.1;
       c.sfx("win");
-      c.fx.burst(360, 330, realms[biome][5], 26);
-      if (gift === 8 && c.lives < (c as Session).maxLives) {
+      c.fx.burst(360, 330, ink, 26);
+      if (trait(4)) armor++;
+      if ((gift === 8 || trait(9)) && c.lives < (c as Session).maxLives) {
         c.lives++;
         (c as Session).pushHud?.();
       } else if (gift === 6 || gift === 8 || gift === 9) armor++;
@@ -228,7 +224,9 @@ export function expedition(
     if (!active) clean = 0;
   }
   function prepare() {
-    kind = final ? (phase === 2 ? 9 : echoes[phase]) : biome;
+    kind = moves[phase];
+    attack.reset();
+    light.reset();
     max = life = final ? (phase === 2 ? 5 : 3) : 2 + Math.floor(level / 4);
     age = clock = hold = 0;
     miss = 0;
@@ -237,6 +235,7 @@ export function expedition(
   }
   function choose() {
     index++;
+    chain = 0;
     carrying = false;
     clock = 0;
     hold = 0;
@@ -245,9 +244,13 @@ export function expedition(
     oy = 570 + ((index * 137 + seed) % 246);
     if (kind === 6) ox = 135 + 225 * ((index + route) % 3);
     if (kind === 9) ox = index % 2 ? 170 : 550;
+    if (kind === 11) oy = 592 + (index % 3) * 99;
+    if (kind === 12) ox = 140 + 220 * ((index + route) % 3);
+    if (kind === 18) oy = 801;
+    if (kind === 19) oy = 633 + (index % 3) * 90;
     dockX = ox < 360 ? 575 : 145;
     dockY = kind === 4 ? (index % 2 ? 545 : 812) : kind === 9 ? 840 : 539;
-    barrier = ox < 360 ? 560 : 160;
+    if (kind === 11) dockY = oy;
     u = ox;
     v = oy;
   }
@@ -273,6 +276,11 @@ export function expedition(
     if (shock > 0 || done || c.over) return;
     shock = 1.05;
     combo = 0;
+    if (earned && relic.trigger === 2) retreat = 1.75;
+    if (trait(7) && c.lives === 1 && armor === 0 && !saved) {
+      saved = true;
+      armor++;
+    }
     if (armor > 0) {
       armor--;
       c.sfx("flip");
@@ -287,11 +295,26 @@ export function expedition(
     miss = 0;
     hit = 0.45;
     travel = 0.29;
-    const multi = earned && ((gift === 1 && combo === 1) || (gift === 4 && combo % 2 === 0));
+    if (
+      earned &&
+      (relic.trigger === 0
+        ? combo === 1
+        : relic.trigger === 1
+          ? combo % 2 === 0
+          : relic.trigger === 3
+            ? Math.hypot(x - u, y - v) < 43
+            : relic.trigger === 4 && clock < 1)
+    )
+      retreat = 1.2;
+    const multi =
+      (trait(5) && combo % 3 === 0) ||
+      (trait(10) && life === max) ||
+      (earned &&
+        ((gift === 1 && combo === 1) || (gift === 4 && combo % 2 === 0)));
     life = Math.max(0, life - (multi ? 2 : 1));
     c.sfx("good");
     c.fx.burst(u, v, "#ffec73", 24);
-    c.fx.burst(bx, by, realms[kind][5], 36);
+    c.fx.burst(bx, by, ink, 36);
     if (earned && gift === 2) retreat = 1.45;
     if (!life) {
       c.fx.burst(bx, by, "#ff963d", 64);
@@ -328,27 +351,46 @@ export function expedition(
     }
     const dist = Math.hypot(tx - x, ty - y);
     portal = Math.max(0, portal - dt);
-    if (earned && gift === 7 && dist > 330 && !portal) {
+    if (((earned && gift === 7) || trait(3)) && dist > 330 && !portal) {
       x = tx;
       y = ty;
       portal = 1;
       c.fx.burst(x, y, "#a2eaff", 17);
     }
-    const step = Math.min(1, (dt * (earned && gift === 9 ? 910 : 660)) / Math.max(dist, 0.01));
+    const step = Math.min(
+      1,
+      (dt * (earned && gift === 9 ? 910 : trait(1) ? 820 : 660)) /
+        Math.max(dist, 0.01),
+    );
     x += (tx - x) * step;
     y += (ty - y) * step;
-    if (kind === 0) y = ty = 801;
+    if (rail()) y = ty = 801;
+    if (kind === 11 && carrying) y = ty = oy;
     flash = Math.max(0, flash - dt);
     if (flash > 0) return;
     age += dt;
     retreat = Math.max(0, retreat - dt);
-    clock += dt * (earned && gift === 3 ? 0.73 : 1);
-    bx = 360 + 94 * sin(age * 1.54 + seed);
+    clock += dt * (earned && gift === 3 ? 0.73 : 1) * (trait(2) ? 0.85 : 1);
+    attack.update(dt * (trait(2) ? 0.8 : 1), x, y, phase);
+    if (light.advance(age, x, y)) {
+      retreat = 1.7;
+      c.sfx("flip");
+      c.fx.burst(x, y, "#70fafa", 22);
+    }
+    if (!retreat && attack.cast(null, x, y, phase)) damage();
+    if (c.over) return;
+    bx =
+      360 +
+      (59 + visit.family * 5) * sin(age * (1 + visit.organ * 0.12) + seed);
     by = 363 + 18 * sin(age * 3.4);
     const f = clock;
     if (carrying) {
       u = dockX;
       v = dockY;
+      if (kind === 15) {
+        v = 680 + 141 * sin(age * 1.9);
+        u += 40 * cos(age * 2);
+      }
       if (kind === 9) {
         u += (38 + 5 * crown) * sin(age * (2.4 + crown * 0.28));
         if (crown % 2) v -= 70 * (1 + cos(age * 2));
@@ -390,42 +432,105 @@ export function expedition(
           u = ox;
           v = oy;
           break;
+        case 10:
+          u = 160 + 200 * ((index + chain + route) % 3);
+          v = 815 - 122 * chain;
+          break;
+        case 11:
+          u = ox;
+          v = oy;
+          break;
+        case 12:
+          u = ox;
+          v = Math.min(864, 518 + 174 * f);
+          break;
+        case 13:
+          u = chain === 0 ? ox : 720 - ox;
+          v = chain < 2 ? oy : 1370 - oy;
+          break;
+        case 14:
+          u = 141 + chain * 218;
+          v = 675 + 99 * sin((route + index + chain) * 2);
+          break;
+        case 15:
+          u = ox;
+          v = oy + 28 * sin(f * 4);
+          break;
+        case 16:
+          u = 360 + 226 * cos(f + index + chain * 0.84);
+          v = 689 + 118 * sin(f * 1.4 + chain * 0.84);
+          break;
+        case 17:
+          u = 135 + 225 * ((route + index) % 3);
+          v = 674;
+          break;
+        case 18:
+          u = 360 + 195 * sin(f * 1.37 + index);
+          v = 801;
+          break;
+        case 19:
+          u = ox + 40 * sin(f * 2);
+          v = oy;
+          break;
         case 9:
           u = ox + (56 + 8 * crown) * cos((3 + crown * 0.4) * f);
           v = 670 + 124 * sin(f * (2 + crown * 0.4) + index);
           break;
       }
-    const radius = earned && gift === 0 ? 105 : 65;
-    const near = Math.hypot(x - u, y - v) < radius || (earned && gift === 5 && Math.hypot(720 - x - u, y - v) < radius);
+    const radius =
+      (earned && gift === 0 ? 105 : 65) +
+      (trait(0) ? 17 : trait(8) && rail() ? 36 : 0);
+    if (trait(6) && Math.hypot(x - u, y - v) < 180) {
+      x += (u - x) * dt * 3;
+      y += (v - y) * dt * 3;
+    }
+    const near =
+      (trait(8) && Math.abs(x - u) < radius + 19 && Math.abs(y - v) < radius) ||
+      Math.hypot(x - u, y - v) < radius ||
+      (earned && gift === 5 && Math.hypot(720 - x - u, y - v) < radius);
     if (near) {
-      if (!carrying && (kind === 2 || kind === 4 || kind === 9)) {
+      if (!carrying && transit()) {
         carrying = true;
         hold = 0;
         clock = 0;
-        barrier = ox;
+
         retreat = 0.52;
         c.sfx("jump");
         c.fx.burst(x, y, "#ffde57", 20);
         return;
       }
       hold += dt;
+      if (
+        (kind === 10 || kind === 13 || kind === 14 || kind === 16) &&
+        chain < 2 &&
+        hold > 0.05
+      ) {
+        c.sfx("pop");
+        c.fx.burst(u, v, ink, 15);
+        chain++;
+        hold = 0;
+        clock = 0;
+        return;
+      }
       if (fragment && hold > 0.16) {
         fragment = 0;
         hold = 0;
         c.sfx("pop");
         c.fx.burst(u, v, "#aefaff", 15);
       }
-      if (!fragment && hold >= (kind === 6 ? 0.62 : kind === 3 ? 0.16 : 0.04)) {
+      if (!fragment && hold >= delay()) {
         impact();
         return;
       }
     } else hold = 0;
-    const strike = kind === 4 ? 1.43 : kind === 9 ? 1.8 : 2.14;
-    if (!retreat && clock >= strike && clock < strike + 0.28 && Math.abs(x - barrier) < 84) damage();
-    if (kind === 9 && clock > 1.05 && Math.abs(y - 685) < 28 && Math.abs(x - gapCenter()) > 103 && clock < 1.26)
+    if (
+      kind === 5 &&
+      Math.hypot(x - (720 - u), y - (1370 - v)) < 37 &&
+      clock > 0.8 &&
+      !near
+    )
       damage();
-    if (kind === 5 && Math.hypot(x - (720 - u), y - (1370 - v)) < 37 && clock > 0.8 && !near) damage();
-    if (clock > (kind === 0 ? 3 : kind === 4 ? 2.7 : 3.75)) {
+    if (clock > (kind === 0 ? 3 : kind === 12 ? 3.4 : 4.25)) {
       if (++miss >= 2) {
         damage();
         miss = 0;
@@ -433,26 +538,26 @@ export function expedition(
       choose();
     }
   }
-  function gapCenter() {
-    return 360 + (crown - 2) * 56 * sin(index * 1.75);
-  }
   function paint(g: G) {
-    const realm = realms[biome];
     g.save();
     if (!active) {
       if (!reduced)
         for (let i = 0; i < 19; i++) {
           const px = (seed + i * 199 + sin(elapsed + i) * 32) % 720,
-            py = 200 + ((i * 107 + ((elapsed * (biome === 2 ? -38 : 43)) % 780) + 780) % 780);
+            py =
+              200 +
+              ((i * 107 + ((elapsed * (biome === 2 ? -38 : 43)) % 780) + 780) %
+                780);
           if (biome === 2) ring(g, px, py, 6, "#a0faff77");
-          else if (biome === 4 || biome === 1) line(g, px, py, px - 4, py + 14, spark, 3);
-          else oval(g, px, py, biome === 0 ? 7 : 3, 3, realm[5] + "ab");
+          else if (biome === 4 || biome === 1)
+            line(g, px, py, px - 4, py + 14, spark, 3);
+          else oval(g, px, py, biome === 0 ? 7 : 3, 3, spark);
         }
       if (elapsed < 2.6 || notice > 0) {
         g.globalAlpha = Math.min(1, Math.max(2.6 - elapsed, notice) * 3);
         g.fillStyle = "#051226eb";
         g.fillRect(87, 234, 546, 49);
-        label(g, notice > 0 ? banner : title, 360, 258, 24, realm[5], 520);
+        label(g, notice > 0 ? banner : title, 360, 258, 24, ink, 520);
       }
       g.restore();
       return;
@@ -463,59 +568,75 @@ export function expedition(
     if (final) {
       for (let i = 0; i < 18; i++) {
         const a = (i * tau) / 18 + (reduced ? 0 : elapsed * 0.2);
-        line(g, 360 + 125 * cos(a), 360 + 125 * sin(a), 360 + 405 * cos(a), 360 + 405 * sin(a), night, 11);
+        line(
+          g,
+          360 + 125 * cos(a),
+          360 + 125 * sin(a),
+          360 + 405 * cos(a),
+          360 + 405 * sin(a),
+          night,
+          11,
+        );
       }
     }
     // Widen the arena in landscape without stretching its characters.
     const projection = g.getTransform();
     const aspect = Math.max(1, Math.abs(projection.a / projection.d));
     const fit = 1 / aspect;
-    const ink = realms[kind][5];
-    if (kind === 9) {
-      // Two echoes guard the crown while it sweeps the sides of the arena.
-      for (let i = 0; i < 2; i++) {
-        g.save();
-        const ex = i ? 601 : 119,
-          ey = 370 + sin(age * 2 + i * 3) * 42;
-        line(g, bx, by, ex, ey, ink, 4);
-        g.translate(ex, ey);
-        g.scale(0.48 * fit, 0.48);
-        guardian(g, echoes[i], reduced ? 0 : age, seed, hit);
-        g.restore();
-      }
-    }
     g.save();
     g.translate(bx, by);
     const scale = final && phase === 2 ? 1.24 : 0.94;
     g.scale(scale * fit, scale);
-    guardian(g, kind, reduced ? 0 : age, seed, hit * 2);
+    if (done) {
+      g.globalAlpha = hit / 0.45;
+      g.rotate((0.45 - hit) * 3);
+      g.scale(hit / 0.45, hit / 0.45);
+    }
+    drawBoss(g, reduced ? 0 : age, phase, hit * 2, attack.wind());
     g.restore();
     g.fillStyle = "#070f27dc";
     g.fillRect(0, 175, 720, 66);
-    label(g, final ? phaseTitles[phase] : realms[kind][1], 360, 198, 26, ink, 440);
+    label(g, final ? phaseTitles[phase] : boss, 360, 198, 26, ink, 440);
     for (let i = 0; i < max; i++) {
       g.fillStyle = i < life ? ink : "#43475d";
       g.fillRect(160 + (400 * i) / max, 221, 400 / max - 5, 10);
     }
     g.fillStyle = "#05112e7a";
     g.fillRect(0, 483, 720, 424);
-    const strike = kind === 4 ? 1.43 : kind === 9 ? 1.8 : 2.14;
-    if (!retreat && clock < strike + 0.28) {
-      g.fillStyle = clock >= strike ? "#ff3156b3" : "#ff496040";
-      g.fillRect(barrier - 84, 483, 168, 424);
-      line(g, barrier - 84, 489, barrier - 84 + 168 * Math.min(1, clock / strike), 489, "#ff7569", 8);
-      label(g, "!", barrier, 850, 46, "#ff8875");
+    light.paint(g, age);
+    if (!flash && !done) {
+      if (retreat) ring(g, x, y, 47 + retreat * 26, "#62ffdb");
+      // Keep the telegraph visible through immunity so a fading shield
+      // never reveals a live projectile without warning.
+      g.save();
+      if (retreat) g.globalAlpha = 0.46;
+      attack.cast(g, x, y, phase);
+      g.restore();
     }
-    if (kind === 9 && clock < 1.26) {
-      const beam = clock > 1.05 ? "#ff3641" : "#fc476680";
-      line(g, 0, 685, gapCenter() - 103, 685, beam, clock > 1.05 ? 55 : 7);
-      line(g, gapCenter() + 103, 685, 720, 685, beam, clock > 1.05 ? 55 : 7);
+    if (kind === 10 || kind === 13 || kind === 14 || kind === 16) {
+      for (let i = 0; i <= 2; i++)
+        ring(g, 308 + 52 * i, 506, 13, i < chain ? "#60ffbf" : "#f5c353");
+      if (kind === 13) {
+        line(g, ox, oy, 720 - ox, oy, spark);
+        line(g, 720 - ox, oy, 720 - ox, 1370 - oy, spark);
+      }
+      if (kind === 10) line(g, u - 80, v + 35, u + 80, v + 35, ink, 9);
     }
-    if (kind === 0) {
+    if (kind === 11) line(g, ox, oy, dockX, dockY, ink, 6);
+    if (kind === 12)
+      for (let j = 0; j < 2; j++)
+        line(g, 250 + j * 220, 500, 250 + j * 220, 902, "#d4fffb47", 5);
+    if (kind === 18) {
+      line(g, bx, by, u, 770, spark, 5);
+      line(g, x, 780, x, 497, "#77f9ed", 4);
+    }
+    if (kind === 17) ring(g, u, v, 83 - 31 * (clock % 1), ink);
+    if (kind === 19) line(g, u - 53, v - 47, u + 53, v - 47, ink, 12);
+    if (rail()) {
       line(g, 55, 811, 665, 811, "#95ffdf59", 6);
       line(g, x - 64, 805, x + 64, 805, "#8cfff0", 16);
     }
-    if (kind === 2 || kind === 4 || kind === 9) {
+    if (transit()) {
       const gx = carrying ? u : dockX,
         gy = carrying ? v : dockY;
       ring(g, gx, gy, 54, "#63ffb5");
@@ -523,15 +644,12 @@ export function expedition(
       if (carrying) line(g, x, y, gx, gy, "#70ffe8a5", 5);
       else label(g, "↳", gx, gy, 38, "#65ffad");
     }
-    if (kind === 4 && clock > 1.1) {
-      for (let i = 0; i < 7; i++)
-        line(g, barrier + 25 * sin(i * 2), 491 + 57 * i, barrier + 25 * sin(i * 2 + 2), 548 + 57 * i, "#fff0a4", 5);
-    }
     if (kind === 5) {
       oval(g, 720 - u, 1370 - v, 34, 34, "#ac5235");
       star(g, 720 - u, 1370 - v, 30, "#ff8570");
     }
-    if (kind === 6) for (let i = 0; i < 3; i++) ring(g, 135 + 225 * i, 675, 76, "#acffcb85");
+    if (kind === 6 || kind === 17)
+      for (let i = 0; i < 3; i++) ring(g, 135 + 225 * i, 675, 76, "#acffcb85");
     if (kind === 7) {
       g.beginPath();
       g.ellipse(360, 692, 226, 144, 0, 0, tau);
@@ -539,26 +657,67 @@ export function expedition(
       g.lineWidth = 3;
       g.stroke();
     }
-    if (!carrying && !done && (!flash || flash < 0.3) && (kind !== 8 || clock < 1.13 || clock > 2.7 || c.hintOn)) {
+    if (
+      !carrying &&
+      !done &&
+      (!flash || flash < 0.3) &&
+      (kind !== 8 || clock < 1.13 || clock > 2.7 || c.hintOn)
+    ) {
       g.save();
       g.translate(u, v);
       g.scale(fit, 1);
       g.translate(-u, -v);
       oval(g, u, v, 57, 57, "#fff18347");
       oval(g, u, v, 37, 37, "#53342a");
-      star(g, u, v, 34, "#ffde56");
+      emblem(g, u, v, 60, "#ffde56");
       g.restore();
-      ring(g, u, v, 43 + 3 * sin(7 * elapsed), fragment ? "#7ffaff" : "#fff8bd");
+      ring(
+        g,
+        u,
+        v,
+        43 + 3 * sin(7 * elapsed),
+        fragment ? "#7ffaff" : "#fff8bd",
+      );
       if (fragment) line(g, u - 18, v - 18, u + 18, v + 18, "#bfffff", 10);
-      if (hold > 0) ring(g, u, v, 55, "#6bffce", Math.min(1, hold / (kind === 6 ? 0.62 : 0.36)));
+      if (hold > 0) ring(g, u, v, 55, "#6bffce", Math.min(1, hold / delay()));
     }
-    if (travel > 0) line(g, x, y, bx, by, "#fff49e", travel * 45);
+    if (travel > 0) {
+      const q = 1 - travel / 0.29;
+      if (kind === 19) {
+        line(g, x, y, x, y - 135 * q, ink, 14);
+        emblem(g, x, y - 135 * q, 51, "white");
+      }
+      line(g, x, y, bx, by, "#fff49e", travel * 45);
+      if (!reduced) {
+        ring(g, bx, by, 36 + q * 189, "#ffe283");
+        for (let i = 0; i < 18; i++) {
+          const a = (tau * i) / 18 + q,
+            r = q * (i % 2 ? 174 : 133);
+          line(
+            g,
+            bx + r * cos(a),
+            by + r * sin(a),
+            bx + (r + 21) * cos(a),
+            by + (r + 21) * sin(a),
+            i % 2 ? "white" : ink,
+            8,
+          );
+        }
+      }
+    }
     if (earned && gift === 5) ring(g, 720 - x, y, 31, "#7bffff");
     g.save();
     g.translate(x, y);
     g.scale(fit, 1);
     oval(g, 0, 0, 29, 29, shock ? "#ff624c" : "#1a4674");
-    star(g, 0, 0, 21, carrying ? "#ffe26d" : "white");
+    if (ship) {
+      line(g, -24, 17, 0, -25, ink, 10);
+      line(g, 24, 17, 0, -25, ink, 10);
+      line(g, 0, 2, 0, 30 + 7 * sin(age * 16), "#ffac48", 9);
+    } else if (kind === 11 || kind === 14 || kind === 13) {
+      g.fillStyle = ink;
+      g.fillRect(-14, -14, 28, 28);
+    } else star(g, 0, 0, 21, carrying ? "#ffe26d" : "white");
     g.restore();
     ring(g, x, y, 30, "#91fffd");
     if (armor) ring(g, x, y, 42, "#c3ff8d");
@@ -569,7 +728,7 @@ export function expedition(
       g.fillRect(u - 31, v - 31, 62, 62);
       label(g, "✧", u, v, 42, "#fff");
     }
-    if (kind === 9 && !done) {
+    if (final && phase === 2 && !done) {
       for (let i = 0; i < life; i++) {
         const a = age * 1.9 + (i * tau) / life;
         const xx = bx + 127 * cos(a),
@@ -583,14 +742,27 @@ export function expedition(
         g.restore();
       }
     }
-    if (kind === 9 && life < 3) ring(g, bx, by, 108 + sin(age * 7) * 10, "#ffd66d");
-    if (!retreat && clock > 1.1) label(g, realms[kind][2], barrier, 519, 19, "#ffc8bc", 157);
+    if (final && phase === 2 && life < 3)
+      ring(g, bx, by, 108 + sin(age * 7) * 10, "#ffd66d");
     g.fillStyle = "#030d24ea";
     g.fillRect(0, 907, 720, 93);
-    label(g, done ? "¡Victoria!" : carrying ? "Return to the green ring" : orders[kind], 360, 932, 26, "white");
     label(
       g,
-      miss ? "Catch the next star or lose a heart" : "Drag to gold  ·  Avoid red  ·  Arrow keys",
+      done
+        ? "¡Victoria!"
+        : carrying
+          ? "Return to the green ring"
+          : actions[kind],
+      360,
+      932,
+      26,
+      "white",
+    );
+    label(
+      g,
+      miss
+        ? "Catch the next gold mark or lose a heart"
+        : "Drag / arrows  ·  Gold hits  ·  Blue shields  ·  Dodge red",
       360,
       973,
       23,
@@ -599,8 +771,8 @@ export function expedition(
     if (flash > 0) {
       g.fillStyle = "#070f28c9";
       g.fillRect(0, 565, 720, 121);
-      label(g, realm[0], 360, 601, 38, ink);
-      label(g, earned ? banner : "Drag to the golden star", 360, 653, 26, "white");
+      label(g, place, 360, 601, 38, ink);
+      label(g, earned ? relic.guide : actions[kind], 360, 653, 26, "white");
     }
     g.restore();
   }
@@ -629,8 +801,34 @@ export function expedition(
     };
     Object.assign(scene, {
       encounter: () => active && !flash,
-      realm: () => ({ biome, kind, gift, phase, active, level, life, earned, echoes, crown }),
+      realm: () => ({
+        biome,
+        kind,
+        gift,
+        phase,
+        active,
+        level,
+        life,
+        earned,
+        slot: visit.slot,
+        boss,
+        place,
+        power,
+        bonus,
+        action: actions[kind],
+        guide: relic.guide,
+        moves,
+      }),
     });
   }
-  return { begin, bind, tick, paint, gain, reset, active: () => active, rate: () => (drift > 0 ? 0.72 : 1) };
+  return {
+    begin,
+    bind,
+    tick,
+    paint,
+    gain,
+    reset,
+    active: () => active,
+    rate: () => (drift > 0 ? 0.72 : 1),
+  };
 }
