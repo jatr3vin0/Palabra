@@ -57,6 +57,10 @@ def norm(s):
     s = re.sub(r"\d+", es_num, s)
     s = unicodedata.normalize("NFD", s.lower()); s = "".join(c for c in s if unicodedata.category(c) != "Mn")
     return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9ñ ]", " ", s)).strip()
+def speak(t):  # what F5 is asked to say: digits and level codes spelled out ("A1" -> "a uno", "Mundo 1-1" -> "Mundo uno uno")
+    t = re.sub(r"\b([ABC])([0-9])\b", lambda m: m.group(1).lower() + " " + _U[int(m.group(2))], t)
+    t = re.sub(r"(?<=\d)-(?=\d)", " ", t).replace("·", ".")
+    return re.sub(r"\d+", es_num, t)
 def dur(p):
     return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p], capture_output=True, text=True).stdout or 0)
 def post(w, mp3):
@@ -66,7 +70,7 @@ def post(w, mp3):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", w, "-af", af, "-ac", "1", "-ar", "24000", "-b:a", "64k", mp3], check=True)
 def check(mp3, text):
     t = asr(mp3, generate_kwargs={"language": "spanish", "task": "transcribe", "max_new_tokens": 10 + 2 * len(text)})["text"]  # capped: Whisper loops on near-empty audio
-    return difflib.SequenceMatcher(None, norm(t), norm(text)).ratio(), t
+    return difflib.SequenceMatcher(None, norm(t), norm(speak(text))).ratio(), t
 
 man = json.load(open(a.manifest))["clips"]; voices = a.voices.split(",")
 jobs = sorted([(v, t, f) for v in voices for t, f in man.get(v, {}).items()], key=lambda j: (len(j[1]), j[2]))  # short lines (the vocabulary) first
@@ -92,7 +96,7 @@ for idx, (v, text, f) in enumerate(jobs):
         w = outp + ".wav"
         _t = time.time()
         long_line = len(text) > a.max_chars
-        say_text = text.replace("¡", "").replace("¿", "")  # the inverted marks get vocalised as a stray sound
+        say_text = speak(text).replace("¡", "").replace("¿", "")  # the inverted marks get vocalised as a stray sound
         with torch.autocast(a.device, dtype=torch.float16, enabled=(a.device != "cpu")):
             f5.infer(ref_file=a.ref, ref_text=a.ref_text, gen_text=say_text, file_wave=w, remove_silence=False,
                      seed=7 + att * 11, nfe_step=a.nfe,

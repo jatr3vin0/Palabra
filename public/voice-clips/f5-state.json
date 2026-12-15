@@ -1942,9 +1942,10 @@
 },
 "narrator/3d54db17d17cbb01025c4f5b306c58eb28b4c85a.mp3": {
 "text": "llegar",
-"status": "fallback",
-"score": 0.73,
-"heard": " ¡Jégar!"
+"status": "f5",
+"score": 1.0,
+"tries": 3,
+"asr": "whisper-medium"
 },
 "narrator/3e0da34292783f0a6140cbae16f859248a375fb1.mp3": {
 "text": "dentro",
@@ -2296,9 +2297,10 @@
 },
 "narrator/cc84fe404133637801fe8c48ecbc2c46c73714a8.mp3": {
 "text": "vencer",
-"status": "fallback",
-"score": 0.83,
-"heard": " ¡BENCER!"
+"status": "f5",
+"score": 1.0,
+"tries": 3,
+"asr": "whisper-medium"
 },
 "narrator/ce32cc3b37c3823ca95ad3e632aa8c761c757116.mp3": {
 "text": "pensar",
@@ -2326,9 +2328,10 @@
 },
 "narrator/d94efdf72348adc2c5f05dadc3042f7a9c0889f0.mp3": {
 "text": "vecina",
-"status": "fallback",
-"score": 0.62,
-"heard": " Bessina."
+"status": "f5",
+"score": 1.0,
+"tries": 3,
+"asr": "whisper-medium"
 },
 "narrator/dbfca1ae67a8cbb6afd166c0fe8100de839e765c.mp3": {
 "text": "¿y tú?",
@@ -2440,9 +2443,10 @@
 },
 "narrator/fbce6e4b6c6302dd0bb483b0d1e52c63a6af9e2a.mp3": {
 "text": "ciudad",
-"status": "fallback",
-"score": 0.62,
-"heard": " Siúdate."
+"status": "f5",
+"score": 1.0,
+"tries": 3,
+"asr": "whisper-medium"
 },
 "narrator/fdb6918052ee795d583c4374c732e689ba65155b.mp3": {
 "text": "camisa",
@@ -4912,9 +4916,10 @@
 },
 "narrator/83d0074a3207a09ca4529520ea74c4f78ef3444a.mp3": {
 "text": "el huésped",
-"status": "fallback",
-"score": 0.8,
-"heard": " el WESPEED."
+"status": "f5",
+"score": 1.0,
+"tries": 3,
+"asr": "whisper-medium"
 },
 "narrator/850967f659e86547497b3d5f89352b6e576189f8.mp3": {
 "text": "el viajero",
@@ -5290,9 +5295,10 @@
 },
 "narrator/518206f9183ed9d776e2ff0368ff9dd1379dfe60.mp3": {
 "text": "la sensatez",
-"status": "fallback",
-"score": 0.91,
-"heard": " La sensates."
+"status": "f5",
+"score": 1.0,
+"tries": 3,
+"asr": "whisper-medium"
 },
 "narrator/542d03dd582dd465a553e3e6b54f0caec6330a11.mp3": {
 "text": "la humildad",
@@ -5506,9 +5512,10 @@
 },
 "narrator/d3fb32cf4153ff9f16703906d922cead76111063.mp3": {
 "text": "Poción roja",
-"status": "fallback",
-"score": 0.91,
-"heard": " POSIÓN ROJA"
+"status": "f5",
+"score": 1.0,
+"tries": 3,
+"asr": "whisper-medium"
 },
 "narrator/d7365623dbe5e2b0ee50d0477df74847efe043c9.mp3": {
 "text": "no obstante",
@@ -6058,9 +6065,10 @@
 },
 "narrator/c119607b562d901a3475937bcfefb09760616eca.mp3": {
 "text": "Voz lenta: no",
-"status": "fallback",
-"score": 0.92,
-"heard": " Vos lenta. No."
+"status": "f5",
+"score": 1.0,
+"tries": 3,
+"asr": "whisper-medium"
 },
 "narrator/cc790390da47922ce336086b153f1384313cc38b.mp3": {
 "text": "el resplandor",
@@ -6304,9 +6312,10 @@
 },
 "narrator/375585f8c9c70427d4b964b0ba10703c69831ad4.mp3": {
 "text": "Sello de zafiro",
-"status": "fallback",
-"score": 0.9,
-"heard": " Sello desafiro."
+"status": "f5",
+"score": 1.0,
+"tries": 3,
+"asr": "whisper-medium"
 },
 "narrator/47b88f4415a0e6ecbfbb4157206963fa60339de2.mp3": {
 "text": "Escudo de la fe",
@@ -7726,9 +7735,10 @@
 },
 "narrator/ebee39efa22a53b05925e8997a97937222266b1b.mp3": {
 "text": "La Cesta: El pretérito",
-"status": "fallback",
-"score": 0.9,
-"heard": " La sexta, el pretérito."
+"status": "f5",
+"score": 0.952,
+"tries": 3,
+"asr": "whisper-medium"
 },
 "narrator/f2754947461de71c12e2167dc9ea615cd891d88b.mp3": {
 "text": "Feria de las Vanidades",
@@ -15028,9 +15038,10 @@
 },
 "elder/68efa36656470b19e29e45704b74c6c272ec399d.mp3": {
 "text": "Toma estas gemas para el viaje. La Puerta Angosta te espera. Ve al oeste. ¡Ve, peregrino!",
-"status": "fallback",
-"score": 0.89,
-"heard": " Toma estas gemas para el viaje. La Puertangosta te espera. B. Peregrino."
+"status": "f5",
+"score": 0.922,
+"tries": 3,
+"asr": "whisper-medium"
 },
 "narrator/81b674b1ab0e1a23acb87b70d6faa8cdf8152149.mp3": {
 "text": "¿Cómo se juega? Adivina la palabra letra por letra. Cinco errores y el peregrino se moja.",
