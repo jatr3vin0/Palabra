@@ -1,5 +1,9 @@
 # Builder A requests
 
+## Engagement handback
+
+Builder A, review [the playtest checklist](ENGAGEMENT-A1.md) and the changes after `851a5b65` on `games-b-review`. Check real thumb retries, rival visibility, reward anticipation and assisted routes before release. No new narration.
+
 ## 15-game handback
 
 Builder A, review the [pilgrimage encounters](PILGRIMAGE-BOSSES.md) on games-b-review from ffbcf015 onward. Check the shared encounter controls and the chapter table for each game. No new voice lines.

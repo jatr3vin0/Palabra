@@ -1,5 +1,7 @@
 # Builder B review of the 15 transferred games
 
+**Engagement review** · All fifteen are included in the [55-game playtest](ENGAGEMENT-A1.md). That report distinguishes simulated wins from open player checks.
+
 **Level review** · See the [current chapter guide and tests](PILGRIMAGE-BOSSES.md) for changes across all 55 games. The [earlier audit](LEVEL-REVIEW.md) records the original baseline.
 
 **Earlier gameplay pass** · See the [third pass](REVIEW-A-GAMES-V2.md) for playtest routes, limitations and QA.

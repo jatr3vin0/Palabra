@@ -303,4 +303,6 @@ See the [playtest notes](REVIEW-A-GAMES-V2.md) for 15 game-specific updates, sha
 
 ### 9m. Ten-level review · 15 December
 
+The [engagement playtest](ENGAGEMENT-A1.md) adds local pace rivals, rallies, stage retries and remix runs. Runner slots share the learning save. Never interpret a local rank or a guide target as vocabulary mastery.
+
 The [pilgrimage chapter guide](PILGRIMAGE-BOSSES.md) supersedes the shared crown finale. Each game has a route, relic, skyline, final opponent and bonus challenge. No new voice lines.
