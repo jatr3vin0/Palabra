@@ -1,3 +1,4 @@
+import { horizon } from "./horizons";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import { thumbs, axes } from "./thumbs";
@@ -577,6 +578,7 @@ export function canopy(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = "#23536a";
     g.fillRect(0, 0, 720, 1000);
+    horizon(g, c);
     oval(g, 515, 353, 104, 104, "#ffdb8e");
     for (let k = 0; k < 3; k++)
       for (let i = 0; i < 9; i++) {

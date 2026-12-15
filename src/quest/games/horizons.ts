@@ -1,3 +1,4 @@
+import type { GameCtx } from "../engine";
 import { line, oval, ring, tau, type G } from "./field";
 
 // The skyline is rendered once per visit. It doubles as the arena for the local guardian.
@@ -199,4 +200,19 @@ export function guardian(g: G, k: number, t: number, seed: number, hit: number) 
     }
   facet(g, 0, 98, 21, 46, glow);
   g.restore();
+}
+
+// Paint between the native sky and foreground so tiles, words and actors
+// keep their original contrast. The session owns this one cached image.
+const backdrops = new WeakMap<GameCtx,HTMLCanvasElement>()
+export function setHorizon(ctx:GameCtx,art:HTMLCanvasElement){
+  backdrops.set(ctx,art)
+}
+export function horizon(g:G,ctx:GameCtx,opacity=.69){
+  const art=backdrops.get(ctx)
+  if(!art)return
+  g.save()
+  g.globalAlpha=opacity
+  g.drawImage(art,0,0)
+  g.restore()
 }

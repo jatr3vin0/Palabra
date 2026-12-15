@@ -1,3 +1,4 @@
+import { horizon } from "./horizons";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import type { GameCtx, GameDef, Pt, Round } from "../engine";
@@ -366,6 +367,7 @@ export function swarm(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = "#090d25";
     g.fillRect(0, 0, 720, 1000);
+    horizon(g, c);
     for (let i = 0; i < 16; i++) line(g, i * 48, 202, i * 48, 722, "#222344", 2);
     for (let i = 0; i < 12; i++) line(g, 0, 202 + i * 47, 720, 202 + i * 47, "#222344", 2);
     if (ripple > 0)

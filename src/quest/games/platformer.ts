@@ -1,3 +1,4 @@
+import { horizon } from "./horizons";
 import { mission, onSurge, tier } from "./review";
 /**
  * AVENTURA DEL PEREGRINO — a real side-scrolling platformer with worlds and levels.
@@ -976,6 +977,7 @@ export const aventura: GameDef = mission({
       draw(g) {
         const t = ctx.t;
         backdrop(g, ctx.W, ctx.H, theme, t);
+        horizon(g, ctx);
         hills(g, 720, 560, 46, pal.h1, 4, cam * 0.12);
         hills(g, 720, 650, 56, pal.h2, 9, cam * 0.25);
         for (let i = 0; i < 6; i++)

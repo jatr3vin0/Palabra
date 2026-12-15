@@ -1,3 +1,4 @@
+import { horizon } from "./horizons";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import { thumbs } from "./thumbs";
@@ -446,6 +447,7 @@ export function frost(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = "#162544";
     g.fillRect(0, 0, 720, 1000);
+    horizon(g, c);
     for (let i = 0; i < 11; i++) {
       const x = (i * 149) % 720;
       g.fillStyle = i % 2 ? "#203b62" : "#274872";

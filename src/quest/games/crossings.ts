@@ -1,3 +1,4 @@
+import { horizon } from "./horizons";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import { T } from "../spoken";
@@ -337,6 +338,7 @@ export function crossings(c: GameCtx, radio = false) {
       w = gap();
     g.fillStyle = ["#1b1a34", "#11333f", "#272243"][board];
     g.fillRect(0, 0, 720, 1000);
+    horizon(g, c);
     label(g, "◆ " + Math.min(boards, board + 1) + " / " + boards, 95, 190, 24);
     slab(g, 210, 171, 130, 30, "#334669");
     slab(g, 210, 171, (130 * ink) / 65, 30, "#27ada5");

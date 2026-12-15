@@ -1,3 +1,4 @@
+import { horizon } from "./horizons";
 import { setPiece } from "./scenery";
 import { stageIndex, mission, onSurge, tier } from "./review";
 import { runner, oval, line, slab, ring } from "./field";
@@ -274,6 +275,7 @@ export const barriles: GameDef = mission({
       },
       draw(g) {
         scenery(g, ctx.t);
+        horizon(g, ctx);
         slab(g, 20, 188, 680, 57, "#172340", 18);
         txt(
           g,
@@ -882,6 +884,7 @@ export const tuberias: GameDef = mission({
       },
       draw(g) {
         scenery(g, ctx.t);
+        horizon(g, ctx);
         txt(
           g,
           ((phase + course) % 4 === 0 ? "gravedad baja " : "fase ") +
@@ -1450,6 +1453,7 @@ export const comando: GameDef = mission({
           zone === 0 ? "meadow" : zone === 1 ? "sunset" : zone === 2 ? "water" : "castle",
           ctx.t,
         );
+        horizon(g, ctx);
         for (let i = 0; i < 8; i++) {
           const x = i * 147 - ((scroll * 0.48) % 147) - 110,
             h = 180 + 80 * Math.sin(i * 2);

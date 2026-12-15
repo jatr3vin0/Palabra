@@ -1,3 +1,4 @@
+import { horizon } from "./horizons";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
@@ -352,6 +353,7 @@ export function outpost(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = "#0b1128";
     g.fillRect(0, 0, 720, 1000);
+    horizon(g, c);
     for (let i = 0; i < 95; i++) oval(g, (i * 1537) % 719, (i * 669 + clock * 15) % 1000, 1 + (i % 3), 2, "#8da5df88");
     oval(g, 585, 514, 155, 155, "#262557");
     oval(g, 556, 493, 145, 147, "#191940");

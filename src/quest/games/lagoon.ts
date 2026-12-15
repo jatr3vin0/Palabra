@@ -1,3 +1,4 @@
+import { horizon } from "./horizons";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import { thumbs } from "./thumbs";
@@ -502,6 +503,7 @@ export function lagoon(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = "#0c1136";
     g.fillRect(0, 0, 720, 1000);
+    horizon(g, c);
     oval(g, wind < 0 ? 604 : 116, 307, 72, 72, "#5c65b8");
     oval(g, wind < 0 ? 582 : 94, 286, 62, 62, "#191d51");
     for (let i = 0; i < 70; i++)

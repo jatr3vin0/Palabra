@@ -1,3 +1,4 @@
+import { horizon } from "./horizons";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import { T } from "../spoken";
@@ -375,6 +376,7 @@ export function kitchen(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = "#27172e";
     g.fillRect(0, 0, 720, 1000);
+    horizon(g, c);
     for (let i = 0; i < 5; i++) {
       const y = Y(i * width);
       for (let j = 0; j < 12; j++) slab(g, j * 60 + 2, y - 95, 55, 78, (i + j) % 2 ? "#36223b" : "#39253d", 6);

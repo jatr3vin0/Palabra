@@ -1,3 +1,4 @@
+import { horizon } from "./horizons";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import { T } from "../spoken";
@@ -327,6 +328,7 @@ export function chase(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = "#0d132c";
     g.fillRect(0, 0, 720, 1000);
+    horizon(g, c);
     label(g, "⚑ " + map + " / 2", 96, 172, 23);
     label(g, String(points).padStart(6, "0"), 360, 172, 24, "#ffd271");
     label(g, "● " + dots.size, 618, 172, 24);

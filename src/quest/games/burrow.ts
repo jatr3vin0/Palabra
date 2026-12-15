@@ -1,3 +1,4 @@
+import { horizon } from "./horizons";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import type { GameCtx, GameDef, Pt, Round } from "../engine";
@@ -476,6 +477,7 @@ export function mine(c: GameCtx, radio = false) {
     earth.addColorStop(1, depth === 1 ? "#482039" : "#26284b");
     g.fillStyle = earth;
     g.fillRect(0, 0, 720, 1000);
+    horizon(g, c);
     for (let i = 0; i < 130; i++) {
       const u = (i * 293) % 720,
         v = ((i * 311) % 680) + 210;

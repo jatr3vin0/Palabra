@@ -1,3 +1,4 @@
+import { horizon } from "./horizons";
 import { onSurge } from "./surge";
 import { guided, cue } from "./coach";
 import type { GameCtx, GameDef, Round, Pt } from "../engine";
@@ -322,6 +323,7 @@ export function siege(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = "#221c46";
     g.fillRect(0, 0, 720, 1000);
+    horizon(g, c);
     for (let i = 0; i < 13; i++) {
       const h = ((i * 89 + t * 116) % 1157) - 100,
         a = 360 + 100 * Math.sin(i * 3);

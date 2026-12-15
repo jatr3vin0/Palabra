@@ -1,3 +1,4 @@
+import { horizon } from "./horizons";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import { T } from "../spoken";
@@ -271,6 +272,7 @@ export function ferry(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = "#102b39";
     g.fillRect(0, 0, 720, 1000);
+    horizon(g, c);
     text(g, bank + " / 2", 64, 177, 23);
     text(g, "⚑ " + full.size + "/5", 640, 177, 23);
     slab(g, 140, 167, 440, 18, "#36525f");

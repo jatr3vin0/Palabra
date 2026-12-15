@@ -1,3 +1,4 @@
+import { horizon } from "./horizons";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import { T } from "../spoken";
@@ -333,6 +334,7 @@ export function depot(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = "#172437";
     g.fillRect(0, 0, 720, 1000);
+    horizon(g, c);
     msg(g, "▣ " + (room + 1) + " / 5", 119, 180);
     msg(g, "→ " + history.length + " / " + par, 360, 180);
     msg(g, "▤ " + s.pushes, 594, 180);

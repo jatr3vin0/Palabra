@@ -1,3 +1,4 @@
+import { horizon } from "./horizons";
 import { onSurge } from "./surge";
 import { guided, cue } from "./coach";
 import type { GameCtx, GameDef, Round, Pt } from "../engine";
@@ -415,6 +416,7 @@ export function crossing(c: GameCtx, radio = false) {
     water.addColorStop(1, "#023665");
     g.fillStyle = water;
     g.fillRect(0, 0, 720, 1000);
+    horizon(g, c);
     for (let i = 0; i < 53; i++) {
       const u = (i * 217) % 720,
         v = (t * 178 + i * 327) % 1020;

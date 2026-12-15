@@ -1,3 +1,4 @@
+import { horizon } from "./horizons";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import { thumbs, axes } from "./thumbs";
@@ -486,6 +487,7 @@ export function patrol(c: GameCtx, radio = false) {
     sky.addColorStop(1, "#ffac69");
     g.fillStyle = sky;
     g.fillRect(0, 0, 720, 1000);
+    horizon(g, c);
     for (let i = 0; i < 70; i++)
       oval(g, (i * 89 + 720 - ((x * 0.1) % 720)) % 720, 300 + ((i * 57) % 288), 1.6, 1.6, "#fff8e1ab");
     const view = axes(c).wide,

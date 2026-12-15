@@ -1,3 +1,4 @@
+import { horizon } from "./horizons";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import { T } from "../spoken";
@@ -371,6 +372,7 @@ export function survey(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = "#122638";
     g.fillRect(0, 0, 720, 1000);
+    horizon(g, c);
     label(g, "◆ " + (board + 1) + " / " + boards, 95, 189);
     label(g, "⚑ " + flags + " / " + count, 305, 189);
     label(g, safe + " / " + (N - count), 495, 189);

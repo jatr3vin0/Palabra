@@ -1,3 +1,4 @@
+import { horizon } from "./horizons";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import { T } from "../spoken";
@@ -267,6 +268,7 @@ export function chimes(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = "#131835";
     g.fillRect(0, 0, 720, 1000);
+    horizon(g, c);
     for (let j = 0; j < 6; j++) ring(g, 360, 574, 112 + 55 * j, "#22294c");
     const live = phase === "echo";
     text(

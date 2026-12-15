@@ -1,3 +1,4 @@
+import { horizon } from "./horizons";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import { thumbs, axes } from "./thumbs";
@@ -225,6 +226,7 @@ export function glide(c: GameCtx, radio = false) {
     grad.addColorStop(1, ["#ffb480", "#ff877c", "#469dba"][Math.floor(passed / 10) % 2 ? 2 : 0]);
     g.fillStyle = grad;
     g.fillRect(0, 0, 720, 1000);
+    horizon(g, c);
     oval(g, 508, 373, 113, 113, "#ffe0a2");
     for (let i = 0; i < 13; i++) {
       const x = 903 - ((z * 0.19 + i * 391) % 1120),

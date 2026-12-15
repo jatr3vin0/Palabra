@@ -1,3 +1,4 @@
+import { horizon } from "./horizons";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import { T } from "../spoken";
@@ -327,6 +328,7 @@ export function cascade(c: GameCtx, radio = false) {
     grad.addColorStop(1, "#ffe1a4");
     g.fillStyle = grad;
     g.fillRect(0, 0, 720, 1000);
+    horizon(g, c);
     oval(g, 548, 388, 95, 95, "#ffdc8d");
     for (let i = 0; i < 8; i++) oval(g, i * 126 - 65, 929, 174, 205 + 118 * Math.sin(i * 4), "#9c595f");
     g.fillStyle = "#402b49";

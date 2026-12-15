@@ -1,3 +1,4 @@
+import { horizon } from "./horizons";
 import { setPiece } from "./scenery";
 // Continuous falling pieces. Matching a side battery grants power while gravity stays live.
 import { stageIndex, mission, tier, onSurge } from "./review";
@@ -1394,8 +1395,9 @@ function puzzle(v: Variant): GameDef {
         },
         draw(g) {
           scenery(g, ctx.t);
+          horizon(g, ctx);
           g.save();
-          g.fillStyle = "rgba(10,16,40,.72)";
+          g.fillStyle = "rgba(10,16,40,.61)";
           rr(g, BX - 8, BY - 8, C * cs + 16, R * cs + 16, 14);
           g.fill();
           g.strokeStyle = "rgba(255,255,255,.12)";

@@ -1,3 +1,4 @@
+import { horizon } from "./horizons";
 import { setPiece } from "./scenery";
 import { stageIndex, mission, onSurge, tier } from "./review";
 import { T } from "../spoken";
@@ -213,6 +214,7 @@ export const parejas: GameDef = mission({
       },
       draw(g) {
         scenery(g, ctx.t);
+        horizon(g, ctx);
         if (rank < 2) {
           card(g, 182, 802, 356, 96, { fill: "#184258", fill2: "#08182d", r: 22 });
           txt(
@@ -570,6 +572,7 @@ export const conecta: GameDef = mission({
       draw(g) {
         g.fillStyle = "#0b162e";
         g.fillRect(0, 0, 720, 1000);
+        horizon(g, ctx);
         txt(
           g,
           wait > 0
@@ -934,6 +937,7 @@ export const deletrea: GameDef = mission({
       },
       draw(g) {
         scenery(g, ctx.t);
+        horizon(g, ctx);
         card(g, 210, 215, 300, 230, { fill: "#ffffff", fill2: "#e8efff", r: 40 });
         ctx.item(g, rd.target, rd.target.emoji ? "w2p" : "w2e", 360, 330, 142);
         g.fillStyle = "#291832";
@@ -1288,6 +1292,7 @@ export const bandejas: GameDef = mission({
       },
       draw(g) {
         scenery(g, ctx.t);
+        horizon(g, ctx);
         for (let i = 0; i < 12; i++) {
           g.fillStyle = i % 2 ? "#fff4d7" : "#d44a36";
           g.fillRect(i * 60, 188, 60, 61);
@@ -1636,6 +1641,7 @@ export const frases: GameDef = mission({
       },
       draw(g) {
         scenery(g, ctx.t);
+        horizon(g, ctx);
         g.fillStyle = "#10223a50";
         g.fillRect(0, 200, 720, 800);
         for (let i = 0; i < 15; i++) {

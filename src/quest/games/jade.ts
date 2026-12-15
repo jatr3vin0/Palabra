@@ -1,3 +1,4 @@
+import { horizon } from "./horizons";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import { T } from "../spoken";
@@ -468,6 +469,7 @@ export function jade(c: GameCtx, runes = false) {
     sky.addColorStop(1, "#151125");
     g.fillStyle = sky;
     g.fillRect(0, 0, 720, 1000);
+    horizon(g, c);
     for (let i = 0; i < 110; i++) oval(g, (i * 223) % 720, 240 + ((i * 173 + age * 6) % 650), 1.7, 1.7, "#abfff499");
     for (const p of tiles) tile(g, p);
     if (spell)

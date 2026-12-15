@@ -1,3 +1,4 @@
+import { horizon } from "./horizons";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import { T } from "../spoken";
@@ -399,6 +400,7 @@ export function table(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = "#14142c";
     g.fillRect(0, 0, 720, 1000);
+    horizon(g, c);
     for (let i = 0; i < 90; i++)
       oval(g, 64 + ((i * 163) % 590), 233 + ((i * 137) % 535), 2 + (i % 2), 2 + (i % 2), "#a984f155");
     for (let i = 0; i < 3; i++) ring(g, 360, 475, 137 + i * 39, "#7961c42c");

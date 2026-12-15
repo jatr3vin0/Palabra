@@ -1,3 +1,4 @@
+import { horizon } from "./horizons";
 import { onSurge } from "./surge";
 import { guided, cue, effect, powerName, showRoute } from "./coach";
 import { thumbs, axes } from "./thumbs";
@@ -633,6 +634,7 @@ export function flight(c: GameCtx, radio = false) {
     axes(c).showGear?.(bank ? slots[bank - 1] : "");
     const view = axes(c).wide;
     g.drawImage(sky!, 0, 0, 720, 1100);
+    horizon(g, c, 0.42);
     for (let i = 0; i < 73; i++) {
       const X = 746 - ((i * 229 + t * (22 + (i % 6) * 20)) % 746),
         Y = 251 + ((i * 433) % 619);

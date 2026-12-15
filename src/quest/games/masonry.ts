@@ -1,3 +1,4 @@
+import { horizon } from "./horizons";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import { T } from "../spoken";
@@ -357,6 +358,7 @@ export function masonry(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = "#141c35";
     g.fillRect(0, 0, 720, 1000);
+    horizon(g, c);
     for (let i = 0; i < 12; i++) line(g, 36 + i * 59, 216, 36 + i * 59, 976, "#242e4d", 2);
     for (let i = 0; i < 14; i++) line(g, 20, 219 + i * 58, 700, 219 + i * 58, "#242e4d", 2);
     for (const u of [10, 710]) line(g, u, 212, u, 933, "#6385a1", 11);

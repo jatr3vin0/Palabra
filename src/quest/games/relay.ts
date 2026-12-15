@@ -1,3 +1,4 @@
+import { horizon } from "./horizons";
 import { onInterrupt } from "./interrupt";
 import { onSurge } from "./surge";
 import { guided, cue } from "./coach";
@@ -368,6 +369,7 @@ export function passage(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = "#0b1b39";
     g.fillRect(0, 0, 720, 1000);
+    horizon(g, c);
     const view = axes(c).wide,
       wake = 300 * (view - 1);
     g.save();

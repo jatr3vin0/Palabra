@@ -1,3 +1,4 @@
+import { horizon } from "./horizons";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import { T } from "../spoken";
@@ -397,6 +398,7 @@ export function garden(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = "#162f38";
     g.fillRect(0, 0, 720, 1000);
+    horizon(g, c);
     slab(g, 0, 716, 720, 266, "#224956", 24);
     for (let i = 0; i < 182; i++) {
       const a = col(i),

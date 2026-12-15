@@ -1,3 +1,4 @@
+import { horizon } from "./horizons";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
@@ -435,6 +436,7 @@ export function orbit(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = "#0c1831";
     g.fillRect(0, 0, 720, 1000);
+    horizon(g, c);
     text(g, "◆ " + wave + " / 3", 101, 175);
     text(g, "● " + rocks.length, 358, 175);
     text(g, "✦ " + hits, 610, 175);

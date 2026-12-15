@@ -1,3 +1,4 @@
+import { horizon } from "./horizons";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import { T } from "../spoken";
@@ -283,6 +284,7 @@ export function rescue(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = "#15394d";
     g.fillRect(0, 0, 720, 1000);
+    horizon(g, c);
     for (let j = 0; j < 11; j++) oval(g, j * 76, 381 + Math.sin(t * 2 + j) * 9, 61, 35, "#2188a0");
     for (let j = 0; j < code.length; j++) {
       const w = 520 / code.length;

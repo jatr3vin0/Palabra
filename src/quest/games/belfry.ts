@@ -1,3 +1,4 @@
+import { horizon } from "./horizons";
 import { onInterrupt } from "./interrupt";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
@@ -398,6 +399,7 @@ export function chime(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = "#479776";
     g.fillRect(0, 0, 720, 1000);
+    horizon(g, c);
     for (let i = 0; i < 22; i++) {
       const a = (i * 193) % 720,
         b = ((t * 99 + i * 367) % 1188) - 92;

@@ -1,3 +1,4 @@
+import { horizon } from "./horizons";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import { T } from "../spoken";
@@ -334,6 +335,7 @@ export function codes(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = "#15172e";
     g.fillRect(0, 0, 720, 1000);
+    horizon(g, c);
     const len = secret.length,
       w = Math.min(104, 564 / len);
     label(g, (daily() ? "🎁 " : "▲ " + floor + "  ") + "🪙" + cash, 90, 186, 25, "#7ce0c4", 168);

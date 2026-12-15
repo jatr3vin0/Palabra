@@ -1,3 +1,4 @@
+import { horizon } from "./horizons";
 import { setPiece } from "./scenery";
 import { stageIndex, mission, onSurge, tier } from "./review";
 import { card, rr, txt } from "../draw";
@@ -444,6 +445,7 @@ export const burbujas: GameDef = mission({
       },
       draw(g) {
         scenery(g, ctx.t);
+        horizon(g, ctx);
         g.fillStyle = "rgba(10,40,90,.35)";
         rr(g, 0, TOP - 6, 720, LINE - TOP + 56, 0);
         g.fill();

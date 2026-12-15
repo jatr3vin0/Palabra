@@ -1,3 +1,4 @@
+import { horizon } from "./horizons";
 import { stageIndex, mission, tier, onSurge } from "./review";
 import { slab, line, oval, type G } from "./field";
 import { backdrop, txt } from "../draw";
@@ -407,10 +408,11 @@ export const carrera: GameDef = mission({
       draw(g) {
         g.fillStyle = grounds[stage()];
         g.fillRect(0, 0, 720, 1000);
+        horizon(g, ctx);
         for (let Y = 0; Y < 1000; Y += 8) {
           const B = bend(Y),
             stripe = (road - Y + 1100) % 110;
-          g.fillStyle = wet ? "#344c63" : "#242e43";
+          g.fillStyle = wet ? "#344c63aa" : "#242e438c";
           g.fillRect(B + 45, Y, 630, 9);
           g.fillStyle = stripe < 55 ? "#fa6037" : "#fff5c9";
           g.fillRect(B + 29, Y, 16, 9);

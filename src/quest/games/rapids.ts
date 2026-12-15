@@ -1,3 +1,4 @@
+import { horizon } from "./horizons";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import { T } from "../spoken";
@@ -254,6 +255,7 @@ export function rapids(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = "#0d637c";
     g.fillRect(0, 0, 720, 1000);
+    horizon(g, c);
     for (let i = 0; i < 74; i++) {
       const u = ((i * 141 + t * (30 + (i % 4) * 28)) % 800) - 50,
         v = ((i * 97 + view) % 1060) - 32;

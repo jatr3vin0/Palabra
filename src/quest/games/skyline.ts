@@ -1,3 +1,4 @@
+import { horizon } from "./horizons";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import { T } from "../spoken";
@@ -344,6 +345,7 @@ export function skyline(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = "#171631";
     g.fillRect(0, 0, 720, 1000);
+    horizon(g, c);
     for (let i = 0; i < 14; i++) {
       g.fillStyle = "rgba(216,82,92," + i * 0.009 + ")";
       g.fillRect(0, 258 + i * 42, 720, 614 - i * 42);

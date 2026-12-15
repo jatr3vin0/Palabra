@@ -1,3 +1,4 @@
+import { horizon } from "./horizons";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import { thumbs } from "./thumbs";
@@ -440,6 +441,7 @@ export function prism(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = ["#152e59", "#452b55", "#183f51", "#413668"][peak - 1];
     g.fillRect(0, 0, 720, 1000);
+    horizon(g, c);
     oval(g, 565, 315, 82, 82, "#ffce8a");
     for (let i = 0; i < 18; i++) {
       const x = (i * 277) % 720,

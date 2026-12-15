@@ -1,3 +1,4 @@
+import { horizon } from "./horizons";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
@@ -470,6 +471,7 @@ export function vault(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = "#171734";
     g.fillRect(0, 0, 720, 1000);
+    horizon(g, c);
     for (let i = 0; i < N; i++) {
       const x = X(i),
         y = Y(i);

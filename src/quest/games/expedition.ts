@@ -1,6 +1,6 @@
 import type { GameCtx, Pt, Scene, Session } from "../engine";
 import type { LessonId } from "./lessons";
-import { guardian, landscape, realms } from "./horizons";
+import { guardian, landscape, realms, setHorizon } from "./horizons";
 import { line, oval, ring, tau, type G } from "./field";
 
 // The order changes by route. Each row visits all nine outer regions once.
@@ -144,6 +144,7 @@ export function expedition(
   const title = position + "  ·  " + realms[biome][0] + "   /   " + realms[biome][1];
   const banner = powers[gift] + "  ·  " + details[gift];
   const art = landscape(biome, seed);
+  if (art) setHorizon(c,art);
   let active = false,
     elapsed = 0,
     earned = false,
@@ -439,11 +440,6 @@ export function expedition(
     const realm = realms[biome];
     g.save();
     if (!active) {
-      if (art) {
-        g.globalAlpha = 0.3;
-        g.drawImage(art, 0, 0);
-        g.globalAlpha = 1;
-      }
       if (!reduced)
         for (let i = 0; i < 19; i++) {
           const px = (seed + i * 199 + sin(elapsed + i) * 32) % 720,

@@ -1,3 +1,4 @@
+import { horizon } from "./horizons";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import { T } from "../spoken";
@@ -287,6 +288,7 @@ export function ascent(c: GameCtx, radio = false) {
     grad.addColorStop(1, ["#ffdeac", "#ffba86", "#6ca4c9"][band]);
     g.fillStyle = grad;
     g.fillRect(0, 0, 720, 1000);
+    horizon(g, c);
     for (let i = 0; i < 13; i++) {
       const u = ((i * 127 + 14 * t) % 930) - 95,
         y = ((i * 187 + cam * 0.28) % 1160) - 34;

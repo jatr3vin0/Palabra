@@ -1,3 +1,4 @@
+import { horizon } from "./horizons";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import { T } from "../spoken";
@@ -384,6 +385,7 @@ export function delta(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = ["#467958", "#8d6c41", "#3b6960"][sector % 3];
     g.fillRect(0, 0, 720, 1000);
+    horizon(g, c);
     for (let i = 0; i < 128; i++) {
       const x = (i * 227) % 720,
         y = (i * 101 + scroll) % 1120;

@@ -1,3 +1,4 @@
+import { horizon } from "./horizons";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import { T } from "../spoken";
@@ -262,6 +263,7 @@ export function ravine(c: GameCtx, radio = false) {
     sky.addColorStop(1, "#532b41");
     g.fillStyle = sky;
     g.fillRect(0, 0, 720, 1000);
+    horizon(g, c);
     oval(g, 465, 288, 84, 84, "#ffe9a3");
     for (let i = -1; i < 9; i++) {
       const x = i * 120 + 64 * Math.sin(z * 0.002 + i),

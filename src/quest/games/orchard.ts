@@ -1,3 +1,4 @@
+import { horizon } from "./horizons";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import { T } from "../spoken";
@@ -366,6 +367,7 @@ export function orchard(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = "#112c30";
     g.fillRect(0, 0, 720, 1000);
+    horizon(g, c);
     msg(g, "◆ " + zone + " / 3", 95, 172);
     msg(g, String(score).padStart(6, "0"), 360, 172, 25, "#fdd971");
     msg(g, "● " + eaten + " / " + quota(), 613, 172, 26, "#ff937b");

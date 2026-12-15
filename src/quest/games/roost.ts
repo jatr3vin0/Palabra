@@ -1,3 +1,4 @@
+import { horizon } from "./horizons";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import { thumbs } from "./thumbs";
@@ -449,6 +450,7 @@ export function roost(c: GameCtx, radio = false) {
     sky.addColorStop(1, "#ffa95c");
     g.fillStyle = sky;
     g.fillRect(0, 0, 720, 1000);
+    horizon(g, c);
     oval(g, 478, 556, 129, 129, "#ffda91");
     for (let j = 0; j < 3; j++) {
       g.fillStyle = ["#b05a74", "#743967", "#482951"][j];
