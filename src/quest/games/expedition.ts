@@ -134,6 +134,10 @@ export function expedition(
     level = 1 + ((Math.max(1, position) - 1) % 10),
     final = level === 10;
   const order = (n: number) => (route + strides[Math.floor(route / 9) % 6] * n) % 9;
+  // Every game has a distinct ordered pair of guardians for its gauntlet.
+  // Use a non-coprime interval for the 55th route beyond the six full rows.
+  const echoes = route === 54 ? [0, 3] : [order(1), order(2)];
+  const crown = route % 5;
   const biome = final ? 9 : order(level - 1),
     gift = final ? 9 : (order(level - 1) + Math.floor(route / 3)) % 9;
   const seed = 937 * route + position * 239;
@@ -182,8 +186,8 @@ export function expedition(
     lastHit = 0;
   const target = { x: u, y: v };
   const phaseTitles = [
-    realms[order(1)][1] + "   I / III",
-    realms[order(4)][1] + "   II / III",
+    realms[echoes[0]][1] + "   I / III",
+    realms[echoes[1]][1] + "   II / III",
     realms[9][1] + "   III / III",
   ];
 
@@ -223,11 +227,11 @@ export function expedition(
     if (!active) clean = 0;
   }
   function prepare() {
-    kind = final ? (phase === 2 ? 9 : order(phase * 3 + 1)) : biome;
+    kind = final ? (phase === 2 ? 9 : echoes[phase]) : biome;
     max = life = final ? (phase === 2 ? 5 : 3) : 2 + Math.floor(level / 4);
     age = clock = hold = 0;
     miss = 0;
-    flash = 0.84;
+    flash = phase === 0 ? 1.3 : 0.94;
     choose();
   }
   function choose() {
@@ -344,7 +348,10 @@ export function expedition(
     if (carrying) {
       u = dockX;
       v = dockY;
-      if (kind === 9) u += 47 * sin(age * 3);
+      if (kind === 9) {
+        u += (38 + 5 * crown) * sin(age * (2.4 + crown * 0.28));
+        if (crown % 2) v -= 70 * (1 + cos(age * 2));
+      }
     } else
       switch (kind) {
         case 0:
@@ -383,8 +390,8 @@ export function expedition(
           v = oy;
           break;
         case 9:
-          u = ox + 72 * cos(4 * f);
-          v = 670 + 124 * sin(f * 3 + index);
+          u = ox + (56 + 8 * crown) * cos((3 + crown * 0.4) * f);
+          v = 670 + 124 * sin(f * (2 + crown * 0.4) + index);
           break;
       }
     const radius = earned && gift === 0 ? 105 : 65;
@@ -414,7 +421,8 @@ export function expedition(
     } else hold = 0;
     const strike = kind === 4 ? 1.43 : kind === 9 ? 1.8 : 2.14;
     if (!retreat && clock >= strike && clock < strike + 0.28 && Math.abs(x - barrier) < 84) damage();
-    if (kind === 9 && clock > 1.05 && Math.abs(y - 685) < 28 && Math.abs(x - 360) > 103 && clock < 1.26) damage();
+    if (kind === 9 && clock > 1.05 && Math.abs(y - 685) < 28 && Math.abs(x - gapCenter()) > 103 && clock < 1.26)
+      damage();
     if (kind === 5 && Math.hypot(x - (720 - u), y - (1370 - v)) < 37 && clock > 0.8 && !near) damage();
     if (clock > (kind === 0 ? 3 : kind === 4 ? 2.7 : 3.75)) {
       if (++miss >= 2) {
@@ -423,6 +431,9 @@ export function expedition(
       }
       choose();
     }
+  }
+  function gapCenter() {
+    return 360 + (crown - 2) * 56 * sin(index * 1.75);
   }
   function paint(g: G) {
     const realm = realms[biome];
@@ -469,7 +480,7 @@ export function expedition(
         line(g, bx, by, ex, ey, ink, 4);
         g.translate(ex, ey);
         g.scale(0.48, 0.48);
-        guardian(g, order(1 + i * 3), reduced ? 0 : age, seed, hit);
+        guardian(g, echoes[i], reduced ? 0 : age, seed, hit);
         g.restore();
       }
     }
@@ -497,8 +508,8 @@ export function expedition(
     }
     if (kind === 9 && clock < 1.26) {
       const beam = clock > 1.05 ? "#ff3641" : "#fc476680";
-      line(g, 0, 685, 257, 685, beam, clock > 1.05 ? 55 : 7);
-      line(g, 463, 685, 720, 685, beam, clock > 1.05 ? 55 : 7);
+      line(g, 0, 685, gapCenter() - 103, 685, beam, clock > 1.05 ? 55 : 7);
+      line(g, gapCenter() + 103, 685, 720, 685, beam, clock > 1.05 ? 55 : 7);
     }
     if (kind === 0) {
       line(g, 55, 811, 665, 811, "#95ffdf59", 6);
@@ -548,6 +559,15 @@ export function expedition(
       g.fillRect(u - 31, v - 31, 62, 62);
       label(g, "✧", u, v, 42, "#fff");
     }
+    if (kind === 9 && !done) {
+      for (let i = 0; i < life; i++) {
+        const a = age * 1.9 + (i * tau) / life;
+        const xx = bx + 127 * cos(a),
+          yy = by + 98 * sin(a);
+        oval(g, xx, yy, 15, 15, "#352140");
+        star(g, xx, yy, 13, ink);
+      }
+    }
     if (kind === 9 && life < 3) ring(g, bx, by, 108 + sin(age * 7) * 10, "#ffd66d");
     if (!retreat && clock > 1.1) label(g, realms[kind][2], barrier, 519, 19, "#ffc8bc", 157);
     g.fillStyle = "#030d24ea";
@@ -594,7 +614,7 @@ export function expedition(
     };
     Object.assign(scene, {
       encounter: () => active && !flash,
-      realm: () => ({ biome, kind, gift, phase, active, level, life, earned }),
+      realm: () => ({ biome, kind, gift, phase, active, level, life, earned, echoes, crown }),
     });
   }
   return { begin, bind, tick, paint, gain, reset, active: () => active, rate: () => (drift > 0 ? 0.72 : 1) };
