@@ -1,5 +1,5 @@
 import { setPiece } from "./scenery";
-import { mission, onSurge, tier } from "./review";
+import { stageIndex, mission, onSurge, tier } from "./review";
 import { card, rr, txt } from "../draw";
 import type { GameCtx, GameDef, Round } from "../engine";
 
@@ -38,7 +38,7 @@ export const burbujas: GameDef = mission({
   make(ctx: GameCtx) {
     const scenery = setPiece("burbujas");
     ctx.manualEnd = true;
-    const rank = tier(ctx);
+    const pattern=stageIndex(ctx), rank = tier(ctx);
     let aiming = false,
       reload = 0,
       queued = false,
@@ -113,7 +113,10 @@ export const burbujas: GameDef = mission({
     const nColors = () => (rank > 1 ? 5 : rank ? 4 : 3);
     const fillRows = (n: number) => {
       for (let r = 0; r < n; r++)
-        grid.push(Array.from({ length: colsOf(r) }, () => Math.floor(Math.random() * nColors())));
+        grid.push(Array.from({ length: colsOf(r) }, (_,x) => {
+          const gap=pattern>0 && r>0 && (x + pattern*r + stage) % (3+pattern%4)===0
+          return gap ? null : Math.floor(Math.random()*nColors())
+        }));
     };
     const reindex = () => {
       grid = grid.map((row, r) => {
@@ -137,7 +140,7 @@ export const burbujas: GameDef = mission({
       bank = 0;
       phase = "aim";
       aiming = false;
-      wind = rank >= 2 ? (shots % 2 ? -120 : 120) : 0;
+      wind = pattern >= 4 ? ((shots+pattern) % 2 ? -1 : 1)*(45+9*pattern) : 0;
     }
     const colorsLeft = () => {
       const s = new Set<number>();
