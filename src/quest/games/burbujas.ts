@@ -30,8 +30,8 @@ export const burbujas: GameDef = mission({
   name: { es: "Burbujas de Palabras", en: "Word Bubbles" },
   icon: "🫧",
   howto: {
-    es: "Apunta y dispara. Junta tres burbujas del mismo color. La palabra correcta potencia el tiro.",
-    en: "Aim and fire. Match three bubbles of one color. The named bonus powers up your shot.",
+    es: "Apunta y junta tres burbujas iguales. La palabra correcta potencia el tiro.",
+    en: "Aim and match three bubbles. The named bonus powers up your shot.",
   },
   goal: 12,
   theme: "water",
