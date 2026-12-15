@@ -1,6 +1,21 @@
 import type { GameCtx } from "../engine";
 import type { LessonId } from "./lessons";
 export const specials: Record<LessonId, [string, string]> = {
+  aventura: ["Safe passage", "Block contact damage for six seconds."],
+  carrera: ["Clear road", "Sweep away barriers and start a speed boost."],
+  deletrea: ["Cold lock", "Freeze the fuse for seven seconds."],
+  frases: ["Relay", "Restore the signal and pause decay."],
+  parejas: ["Panorama", "Reveal the remaining cards briefly."],
+  conecta: ["Stabilizer", "Stop the clock and steady the endpoints."],
+  bandejas: ["Brake", "Hold the belt for six seconds."],
+  bloques: ["Excavator", "Cut away the bottom row."],
+  columnas: ["Shaft", "Clear the tallest column."],
+  pildoras: ["Remedy", "Remove a germ and settle loose halves."],
+  gemas: ["Prism", "Shatter the most common color."],
+  burbujas: ["Undertow", "Clear the lowest occupied row."],
+  barriles: ["Drum break", "Clear rolling drums and shield your climb."],
+  tuberias: ["Shockwave", "Stun every shell on the floor."],
+  comando: ["Force field", "Block contact damage for six seconds."],
   capsulas: ["Wing burst", "Clear incoming fire and call two escort pods for eight seconds."],
   escalada: ["Air dash", "Phase through hazards and recharge the air pulse."],
   campanas: ["Star guard", "Restore armor and wing guns."],

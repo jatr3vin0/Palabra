@@ -1,5 +1,20 @@
 // English play instructions for the arcade. No answers, audio or fixed lesson vocabulary.
 export const lessons = {
+  aventura: ["Run right and jump over gaps. Enter doors with ↑.", "Jump at the named gate", "Open every gate to reach the flag. A correct gate gives a short shield."],
+  carrera: ["Steer between lanes by dragging or tapping the road.", "Drive through the matching sign", "Dodge striped barriers. Use boosts to outrun the rival."],
+  deletrea: ["Fit the letters into the lock before the fuse runs out.", "Tap letters in spoken order", "A completed lock restores your fuse. Ignore spare keys."],
+  frases: ["Rebuild the message before the signal fades.", "Tap the words in spoken order", "Each restored message refills the signal."],
+  parejas: ["Remember the positions as the shutters close.", "Pair Spanish with its meaning", "A match briefly reveals another card. Each mismatch costs a heart."],
+  conecta: ["Drag between endpoints or tap each end.", "Link Spanish to its meaning", "Complete routes before the fuse expires. Each link buys time."],
+  bandejas: ["Route parcels before they reach the end of the belt.", "Tap or drag to the right crate", "Correct deliveries restore belt space. Watch the category labels."],
+  bloques: ["Complete rows. Use the arrows to move, rotate and drop.", "Match to unlock your drop", "Land every piece before the stack fills the well."],
+  columnas: ["Line up three gems horizontally, vertically or diagonally.", "Match then cycle the colors", "Arrange falling jewels to trigger cascades."],
+  pildoras: ["Connect four of one color to remove infections.", "Match then place the capsule", "Rotate the linked halves. Keep the entry clear."],
+  gemas: ["Group colors then land a matching breaker.", "Match then place a gem pair", "Break large clusters to keep the well open."],
+  burbujas: ["Drag to aim. Release to launch off a wall or straight up.", "Match to load a bubble", "Connect three colors to detach clusters. Stay above the line."],
+  barriles: ["Climb ladders and jump over rolling drums.", "Tap the matching prize nearby", "Get close and tap the prize or use the grab button."],
+  tuberias: ["Stomp a shell or bump the floor under it.", "Kick the stunned matching shell", "Run into the correct stunned shell. Watch for recovery."],
+  comando: ["Move and jump to dodge the patrol.", "Tap the matching machine", "Line up a clear shot. Avoid contact with machines."],
   capsulas: [
     "Fly through the canyon. Your ship fires on its own.",
     "Fly into matching cargo",
