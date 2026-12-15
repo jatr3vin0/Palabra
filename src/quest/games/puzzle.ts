@@ -87,13 +87,13 @@ const VARIANTS: Variant[] = [
     find: (g, C, R) => runs(g, C, R, 3, [[1, 0], [0, 1], [1, 1], [1, -1]], (a, b) => a.k === b.k),
   },
   {
-    id: "pildoras", mechanic: "dr-mario", es: "Pastillas y Virus", en: "Pills & Germs", icon: "💊",
+    id: "pildoras", mechanic: "linked-capsules", es: "Pastillas y Virus", en: "Pills & Germs", icon: "💊",
     howEs: "Elige la palabra correcta para recibir una pastilla. Junta 4 del mismo color para borrar los virus.", howEn: "Pick the right word to get a pill. Line up 4 of a colour to clear the germs.",
     theme: "meadow", goal: 10, C: 8, R: 11, cs: 44, colors: ["#ff5d73", "#ffcf3f", "#3ec6ff"], linked: true,
     make() { return { cells: [{ dc: 0, dr: 0, cell: { k: ri(3) } }, { dc: 1, dr: 0, cell: { k: ri(3) } }], c: 3, r: 1 }; },
     find: (g, C, R) => runs(g, C, R, 4, [[1, 0], [0, 1]], (a, b) => a.k === b.k),
     seed(g, ctx) {
-      const n = 4 + Math.round((ctx.speed - 1) * 7);
+      const n = 4 + tier(ctx)*3;
       const C = g[0].length, R = g.length;
       let tries = 0, placed = 0;
       while (placed < n && tries++ < 400) {
@@ -202,6 +202,11 @@ function drawCell(g2: CanvasRenderingContext2D, v: Variant, a: Cell, x: number, 
   const col = a.kind === "junk" ? "#8b93a7" : v.colors[a.k % v.colors.length];
   const p = 2;
   if (a.kind === "virus") {
+    g2.strokeStyle=col;g2.lineWidth=5;
+    for(let j=0;j<8;j++){
+      const a=j*Math.PI/4;g2.beginPath();g2.moveTo(x+s/2,y+s/2);
+      g2.lineTo(x+s/2+s*.51*Math.cos(a),y+s/2+s*.51*Math.sin(a));g2.stroke()
+    }
     g2.fillStyle = col; g2.beginPath(); g2.arc(x + s / 2, y + s / 2, s / 2 - 3, 0, 6.283); g2.fill();
     g2.fillStyle = "#fff"; g2.beginPath(); g2.arc(x + s * 0.36, y + s * 0.42, s * 0.11, 0, 6.283); g2.arc(x + s * 0.64, y + s * 0.42, s * 0.11, 0, 6.283); g2.fill();
     g2.fillStyle = "#222"; g2.beginPath(); g2.arc(x + s * 0.37, y + s * 0.44, s * 0.05, 0, 6.283); g2.arc(x + s * 0.65, y + s * 0.44, s * 0.05, 0, 6.283); g2.fill();
@@ -258,6 +263,9 @@ function puzzle(v: Variant): GameDef {
         grid[R-i-1][x]={kind:"gem",k:(x*2+i)%5};
       function sweep(){
         pending=false;
+        if(v.id==="pildoras"){
+          cure:for(const row of grid)for(let x=0;x<C;x++)if(row[x]?.kind==="virus"){row[x]=null;break cure}
+        }
         if(v.id==="bloques")grid[R-1].fill(null);
         if(v.id==="columnas"){
           let top=R,index=-1;
