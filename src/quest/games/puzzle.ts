@@ -614,7 +614,7 @@ function puzzle(v: Variant): GameDef {
         wind = true;
       const names = ["rojo", "amarillo", "azul", "verde", "morado"];
       const modeName = v.rowShift ? "40 filas" : v.linked ? "epidemia" : v.id === "columnas" ? "120 s" : "torneo";
-      let dig = false;
+      let dig = false, marathon=false, raceClock=360, rotations=0, tunnel=false;
       const noHold = () => special && v.rowShift && !dig && rowsCleared >= 20 && rowsCleared < 30;
       let splitDose = false,
         strain = 0,
@@ -637,8 +637,10 @@ function puzzle(v: Variant): GameDef {
       function mine() {
         if (pid || special || !v.rowShift) return;
         dig = special = true;
+        for(const row of grid)row.fill(null);
         for (let r = R - 4; r < R; r++)
-          for (let x = 0; x < C; x++) if (x !== C - 2) grid[r][x] = { k: 6, kind: "junk" };
+          for (let x = 0; x < C; x++) if (x !== (rank ? (C+2*r)%C:C-2)) grid[r][x] = { k: rank===1?1:6, kind: "junk" };
+        if(rank>=2)for(let x=0;x<C;x+=2)grid[R-5][x]={k:5,kind:"junk"};
         ctx.sfx("tick");
       }
       function challenge() {
@@ -723,7 +725,7 @@ function puzzle(v: Variant): GameDef {
           return;
         }
         if (special) {
-          if (v.rowShift && (dig ? !grid.some((row) => row.some((a) => a?.kind === "junk")) : rowsCleared >= 40)) {
+          if (v.rowShift && !marathon && (dig ? !grid.some((row) => row.some((a) => a?.kind === "junk")) : rowsCleared >= 40)) {
             ctx.finish(true);
             return;
           }
@@ -824,7 +826,7 @@ function puzzle(v: Variant): GameDef {
           ctx.fx.popup(360, 470, inverted ? "↑ arriba" : "↓ abajo", "#cbffff");
         }
         splitDose = false;
-        cycles = 0;
+        cycles = rotations = 0; tunnel=false;
         const p = take();
         piece = p;
         if (v.id === "columnas" && saveJewel && !fits(grid, p.cells, p.c, p.r, C, R)) {
@@ -896,6 +898,20 @@ function puzzle(v: Variant): GameDef {
           ctx.fx.burst(BX + (p.c + 0.5) * cs, BY + p.r * cs, "#ffab42", 34);
           score += impactRows * 10;
           if (charged && dig) pending = true;
+        }
+        if(v.rowShift&&tunnel){
+          for(let y=R-1;y>=0;y--)if(grid[y].some(a=>a?.kind==="junk")){
+            grid[y].fill(null);settle(v,grid);ctx.fx.popup(360,460,"¡vuelta!","#ffdf72");break
+          }
+        }
+        if(dig&&rank===1&&grid[R-1].some(a=>a?.kind==="junk")){
+          const row=grid[R-1];row.unshift(row.pop()!);
+        }
+        if(marathon&&pid%8===0){
+          if(!charged&&!grid[0].some(Boolean)){
+            grid.shift();grid.push(Array.from({length:C},(_,i)=>i===(pid% C)?null:{kind:"junk" as const,k:6}));
+            ctx.fx.popup(360,544,"¡muro!","#ff9a58")
+          }else if(charged){score+=500;ctx.fx.popup(360,507,"¡bloqueado!","#62fafa")}
         }
         impactRows = 0;
         if (special && v.id === "columnas") {
@@ -998,6 +1014,9 @@ function puzzle(v: Variant): GameDef {
               slow = 2;
               ctx.fx.popup(360, 442, "¡giro triple!", "#86ffea");
             }
+            if(v.rowShift&&!piece.norot&&++rotations===4){
+              tunnel=true;ctx.sfx("win");ctx.fx.burst(BX+piece.c*cs,BY+piece.r*cs,"#ffcd3d",18)
+            }
             spin = dropRow(piece) - piece.r <= 1;
             piece = { ...t, c: t.c + k };
             ctx.sfx("flip");
@@ -1086,6 +1105,8 @@ function puzzle(v: Variant): GameDef {
           const huge = !!v.rowShift && rows >= 4;
           if (huge) {
             blaze = back ? 12 : 5;
+            slow=back?0:5;
+            ctx.fx.popup(360,371,back?"¡en llamas!":"¡cuatro filas!","#ffd159");
             ctx.extraCoins += back ? 8 : 4;
             ctx.fx.confetti(720);
             ctx.sfx("win");
@@ -1205,6 +1226,7 @@ function puzzle(v: Variant): GameDef {
         update(dt) {
           if (ctx.over) return;
           if (reverseFor > 0) reverseFor = Math.max(0, reverseFor - dt);
+          if(v.rowShift&&special&&!dig&&!marathon&&(raceClock-=dt)<=0){ctx.finish(false);return}
           blaze -= dt;
           jam -= dt;
           slow -= dt;
@@ -1448,6 +1470,10 @@ function puzzle(v: Variant): GameDef {
                   });
               }
           }
+          if(v.rowShift&&(!pid&&!special||marathon)){
+            card(g,538,693,170,67,{fill:"#356685",fill2:"#183154",r:18});
+            txt(g,marathon?(rowsCleared>=5?"salir ✓":"5 filas"):"maratón",622,727,{size:23,color:"#fff"})
+          }
           if (v.rowShift && !pid && !special) {
             card(g, 26, 398, 130, 79, { fill: "#af692f", fill2: "#40284b", r: 21 });
             txt(g, "excavar", 91, 437, { size: 23, color: "#fff" });
@@ -1475,7 +1501,7 @@ function puzzle(v: Variant): GameDef {
             ? v.rowShift
               ? dig
                 ? "excava ↓"
-                : rowsCleared + " / 40"
+                : marathon?rowsCleared+" filas ∞":rowsCleared+" / 40   "+Math.ceil(raceClock)+" s"
               : v.linked
                 ? "sala " + patient + " / 3"
                 : v.id === "gemas"
@@ -1513,6 +1539,11 @@ function puzzle(v: Variant): GameDef {
             splitDose = !splitDose;
             ctx.sfx("flip");
             return;
+          }
+          if(v.rowShift&&p.y>=706&&p.y<765&&p.x>535){
+            if(!pid&&!special){marathon=special=true;ctx.sfx("win")}
+            else if(marathon&&rowsCleared>=5)ctx.finish(true);
+            return
           }
           if (v.rowShift && !pid && p.x < 170 && p.y >= 385 && p.y < 485) {
             mine();
