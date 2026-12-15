@@ -103,10 +103,10 @@ Any new spoken text (game `name`, `howto`, prompt strings) must go through the v
 |---|---|---|
 | capsulas | bot-pass | 8/8, 3 lives. Fresh aim and separate flight lanes. |
 | defensor | bot-pass | 8/8, 3 lives. Fresh aim and separate flight lanes. |
-| justa | todo |  |
-| piramide | todo |  |
-| excava | todo |  |
-| hamburguesa | todo |  |
+| justa | built | Portrait bot tuning in progress. |
+| piramide | built | Portrait bot tuning in progress. |
+| excava | built | Portrait bot tuning in progress. |
+| hamburguesa | built | Portrait bot tuning in progress. |
 | pompas | todo |  |
 | arcoiris | todo |  |
 | nieve | todo |  |

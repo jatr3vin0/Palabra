@@ -1,3 +1,4 @@
+import { justa, piramide, excava, hamburguesa } from "./heights";
 import type { GameDef } from "../engine";
 import { carriles, escalada, honda, invasores, plinko } from "./action";
 import { EXAM_GAMES } from "./exam";
@@ -11,6 +12,7 @@ import { aviones, campanas, capsulas, ciempies, defensor, modulo, rayo, tunel } 
 import { canon, escondidas, globos, pesca, topos } from "./tap";
 
 export const GAMES: GameDef[] = [
+  justa, piramide, excava, hamburguesa,
   globos, topos, escondidas, pesca, canon, cesta, ladrillos, calle, serpiente, empuja, laberinto,
   parejas, conecta, deletrea, bandejas, simon, frases, piedras,
   escalada, carriles, plinko, invasores, honda,
