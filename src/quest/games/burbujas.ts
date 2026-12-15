@@ -52,6 +52,7 @@ export const burbujas: GameDef = mission({
       core = 3,
       drift = 0,
       cage = 0;
+    let duel=false,rivalRows=0,rivalTimer=8,guardColor=0, orbit=0;
     let tower = false,
       freeze = 0,
       lock = 0,
@@ -235,10 +236,25 @@ export const burbujas: GameDef = mission({
       }
       if (power === 0 || (charge === 1 && shots % 2 === 0))
         for (const [a, b] of nbrs(r, c)) if (grid[a]?.[b] != null) seen.add(a + "," + b);
+      // A detached ball that crosses a matching bubble seeds a second pop.
+      if(seen.size>=3){
+        for(const key of [...seen]){
+          const row=Number(key.split(",")[0]),col=Number(key.split(",")[1]);
+          const color=grid[row]?.[col];
+          for(let y=row+2;y<grid.length;y++){
+            if(grid[y]?.[col]==null)continue;
+            if(grid[y][col]===color){seen.add(y+","+col);score+=150}
+            break
+          }
+        }
+      }
       if (seen.size >= (charge ? 2 : 3)) {
         hits++;
-        if (tower && core > 0 && (shot.k === stage % COL.length || bank)) {
+        if(duel)rivalRows+=1+Math.floor(seen.size/5)+bank;
+        if (tower && core > 0 && (shot.k === guardColor || bank>=2)) {
           core--;
+          ceiling=Math.min(ceiling,3.5);
+          guardColor=(guardColor+1)%Math.max(1,Math.min(COL.length,3+rank));
           ctx.fx.burst(360 + 207 * Math.sin(drift), 272, "#ffa031", 40);
           if (!core) {
             ctx.extraCoins += 8;
@@ -352,6 +368,10 @@ export const burbujas: GameDef = mission({
         if (ctx.over) return;
         if (reload > 0 && (reload -= dt) <= 0 && queued) fire({ x: qx, y: qy });
         drift += dt;
+        orbit+=dt*(4-core);
+        if(duel&&freeze<=0&&(rivalTimer-=dt)<=0){
+          rivalTimer=9-rank;ceiling=Math.min(ceiling,2.4);ctx.fx.popup(360,380,"¡ataque!","#ff9975")
+        }
         if (tower && core > 0 && phase === "aim" && freeze <= 0) wind = Math.sin(drift) * 135;
         freeze -= dt;
         if (freeze <= 0) {
@@ -392,7 +412,8 @@ export const burbujas: GameDef = mission({
             reload = 0.79;
             attach();
             if (!ctx.over) {
-              if (tower) {
+              if(duel&&rivalRows>=20)ctx.finish(true);
+              else if (tower) {
                 if (shots % 6 === 0) {
                   descend();
                   check();
@@ -430,8 +451,12 @@ export const burbujas: GameDef = mission({
           g.fillStyle = "#221445";
           g.fill();
           g.lineWidth = 9;
-          g.strokeStyle = COL[stage % COL.length];
+          g.strokeStyle = COL[guardColor];
           g.stroke();
+          for(let i=0;i<core+2;i++){
+            const a=orbit+i*Math.PI*2/(core+2);
+            bub(g,bx+58*Math.cos(a),272+58*Math.sin(a),guardColor,.33)
+          }
           txt(g, String(core), bx, 274, { size: 38, color: "#fff" });
         }
         if (lock > 0 && grid[0]?.[4] != null) {
@@ -506,6 +531,9 @@ export const burbujas: GameDef = mission({
           g.arc(360, 700, 58, -1.57, -1.57 + 6.28 * (1 - reload / 0.79));
           g.stroke();
         }
+        if(!shots&&!tower||duel){
+          txt(g,duel?"VS  "+Math.min(20,rivalRows)+"/20":"duelo",104,959,{size:25,color:"#fff",stroke:"#142249",sw:6});
+        }
         if (phase === "fly") bub(g, shot.x, shot.y, shot.k);
         txt(
           g,
@@ -553,6 +581,7 @@ export const burbujas: GameDef = mission({
       down(p) {
         if (ctx.over) return;
         if (phase === "aim" && p.y >= 656 && p.y <= 764 && p.x < 144) {
+          queued=false;
           if (!swapped) {
             const prior = loaded;
             loaded = spare;
@@ -562,9 +591,10 @@ export const burbujas: GameDef = mission({
           }
           return;
         }
+        if(!shots&&!tower&&p.y>927&&p.x<212){duel=!duel;ctx.sfx("flip");return}
         if (p.y > 908 && Math.abs(p.x - 360) < 110) {
           if (!shots && !tower) {
-            tower = true;
+            duel=false;tower = true;guardColor=loaded;
             lock = 3;
             ctx.sfx("win");
           } else if (tower && shots >= ctx.goal * 2 && hits >= 4) ctx.finish(true);
