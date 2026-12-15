@@ -182,7 +182,7 @@ export const zona = game(
         if (bomb) {
           const p = f.spots[f.selected];
           oval(g, x, 841 + (p.y - 841) * bomb, 18, 26, "#ff9944");
-          ring(g, x, p.y, 80 * (1 - bomb), "white");
+          ring(g, x, p.y, 80 * Math.max(0, 1 - bomb), "white");
         }
       },
       auto: attack,

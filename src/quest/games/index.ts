@@ -1,3 +1,4 @@
+import { bombas, buscaminas } from "./grid";
 import { selva, zona, misiles } from "./patrol";
 import { pompas, arcoiris, nieve } from "./islands";
 import { justa, piramide, excava, hamburguesa } from "./heights";
@@ -14,6 +15,7 @@ import { aviones, campanas, capsulas, ciempies, defensor, modulo, rayo, tunel } 
 import { canon, escondidas, globos, pesca, topos } from "./tap";
 
 export const GAMES: GameDef[] = [
+  bombas, buscaminas,
   selva, zona, misiles,
   pompas, arcoiris, nieve,
   justa, piramide, excava, hamburguesa,

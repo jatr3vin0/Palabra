@@ -107,14 +107,14 @@ Any new spoken text (game `name`, `howto`, prompt strings) must go through the v
 | piramide | bot-pass | Rolling hazards, 8/8 in 42s. |
 | excava | bot-pass | Hold to tunnel and inflate, 8/8 in 50s. |
 | hamburguesa | bot-pass | 8/8 in 75s with three lives after tuning. |
-| pompas | built | Testing capture, bridges and snow rolls. |
+| pompas | bot-pass | 8/8 in 35s. |
 | arcoiris | bot-pass | 8/8 in 45s, flood and bridge traversal. |
-| nieve | built | Testing capture, bridges and snow rolls. |
+| nieve | bot-pass | 8/8 in 41s. |
 | selva | bot-pass | 8/8 in 33s, jump and duck. |
 | zona | built | Air patrol and ground targets. |
 | misiles | bot-pass | 8/8 in 34s, harmless decoys. |
-| bombas | todo |  |
-| buscaminas | todo |  |
+| bombas | built | Crates and distance clues. |
+| buscaminas | built | Crates and distance clues. |
 | adivina | todo |  |
 | crucigrama | todo |  |
 | flipper | todo |  |
