@@ -1064,7 +1064,7 @@ export const comando: GameDef = mission({
             boltY = drone === 0 ? 901 : 800;
           }
           bolt -= dt * 308;
-          if(botOn&&crateType%2===0&&crate>P.x&&crate-P.x<55&&!P.vy)jump();
+          if (botOn && crateType % 2 === 0 && crate > P.x && crate - P.x < 55 && !P.vy) jump();
           if (botOn && P.vy === 0 && ((boltY > 850 && bolt > P.x && bolt - P.x < 130) || (sentry > P.x && sentry - P.x < 111)))
             jump();
           if (Math.abs(bolt - P.x) < 28 && Math.abs(P.y - 40 - boltY) < 47) {

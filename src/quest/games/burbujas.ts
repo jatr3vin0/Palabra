@@ -46,6 +46,12 @@ export const burbujas: GameDef = mission({
       qy = 0,
       streak = 0,
       stage = 1;
+    let tower = false,
+      freeze = 0,
+      lock = 0,
+      target = 2,
+      combo = 0;
+    const actions = ["explota", "congela", "cambia"];
     const dots = [4, 18],
       solid: number[] = [],
       warning = [14, 10];
@@ -113,6 +119,7 @@ export const burbujas: GameDef = mission({
         rd = ctx.round(2);
         charge = 0;
       }
+      target = (shots * 3 + stage) % 10;
       bank = 0;
       phase = "aim";
       aiming = false;
@@ -186,7 +193,24 @@ export const burbujas: GameDef = mission({
       if (!best) return;
       const [r, c] = best;
       while (grid.length <= r) grid.push(Array.from({ length: colsOf(grid.length) }, () => null));
+      const power = charge ? Math.floor((shots - 1) / 2) % 3 : -1;
+      if (power === 2) {
+        for (const [a, b] of nbrs(r, c)) {
+          const color = grid[a]?.[b];
+          if (color != null) {
+            shot.k = color;
+            break;
+          }
+        }
+      }
+      if (power === 1) freeze = 3;
       grid[r][c] = shot.k;
+      if (c === target) {
+        combo++;
+        ctx.extraCoins++;
+        score += combo * 300;
+        ctx.fx.popup(360, 539, "¡precisión! ×" + combo, "#fff");
+      } else combo = 0;
       // pop a same-colour cluster of 3+
       const seen = new Set<string>(),
         st: Array<[number, number]> = [[r, c]];
@@ -199,7 +223,8 @@ export const burbujas: GameDef = mission({
             st.push([a, b]);
           }
       }
-      if (charge === 1 && shots % 2 === 0) for (const [a, b] of nbrs(r, c)) if (grid[a]?.[b] != null) seen.add(a + "," + b);
+      if (power === 0 || (charge === 1 && shots % 2 === 0))
+        for (const [a, b] of nbrs(r, c)) if (grid[a]?.[b] != null) seen.add(a + "," + b);
       if (seen.size >= (charge ? 2 : 3)) {
         hits++;
         streak++;
@@ -216,6 +241,12 @@ export const burbujas: GameDef = mission({
         }
         for (const key of seen) {
           const [y, x] = key.split(",").map(Number);
+          if (y === 0 && x === 4 && lock > 0) {
+            lock--;
+            score += 400;
+            ctx.fx.burst(cx(y, x), cy(y), "#ffaf36", 31);
+            continue;
+          }
           popping.push({ x: cx(y, x), y: cy(y), k: grid[y][x]!, t: 0.35 });
           grid[y][x] = null;
         }
@@ -287,8 +318,13 @@ export const burbujas: GameDef = mission({
         while (falling.length && falling[0].y > 1100) falling.shift();
         if (ctx.over) return;
         if (reload > 0 && (reload -= dt) <= 0 && queued) fire({ x: qx, y: qy });
-        if ((ceiling -= dt) <= 0) {
-          ceiling = 17 - rank * 2;
+        freeze -= dt;
+        if (freeze <= 0) {
+          if (ceiling < 4 && Math.ceil(ceiling) !== Math.ceil(ceiling - dt)) ctx.sfx("tick");
+          ceiling -= dt;
+        }
+        if (ceiling <= 0) {
+          ceiling = tower ? Math.max(5, 13 - stage) : 17 - rank * 2;
           descend();
           check();
           ctx.sfx("tick");
@@ -321,7 +357,13 @@ export const burbujas: GameDef = mission({
             reload = 0.79;
             attach();
             if (!ctx.over) {
-              if (shots >= ctx.goal * 2 && hits >= 4) ctx.finish(true);
+              if (tower) {
+                if (shots % 6 === 0) {
+                  descend();
+                  check();
+                }
+                if (!ctx.over) spawn();
+              } else if (shots >= ctx.goal * 2 && hits >= 4) ctx.finish(true);
               else if (shots >= ctx.goal * 3) ctx.finish(false);
               else spawn();
             }
@@ -346,6 +388,19 @@ export const burbujas: GameDef = mission({
             const k = grid[r][c];
             if (k != null) bub(g, cx(r, c), cy(r), k);
           }
+        if (lock > 0 && grid[0]?.[4] != null) {
+          g.beginPath();
+          g.arc(cx(0, 4), cy(0), 34, 0, 6.29);
+          g.strokeStyle = "#ffe362";
+          g.lineWidth = 5;
+          g.stroke();
+          txt(g, String(lock), cx(0, 4), cy(0), { size: 23, color: "#fff", stroke: "#121939", sw: 5 });
+        }
+        g.beginPath();
+        g.arc(cx(0, target), LINE - 22, 19, 0, 6.29);
+        g.strokeStyle = "#fff8ac";
+        g.lineWidth = 4;
+        g.stroke();
         popping.forEach((p) => bub(g, p.x, p.y, p.k, Math.max(0, p.t / 0.35)));
         falling.forEach((f) => bub(g, f.x, f.y, f.k, 0.9));
         // cannon
@@ -415,6 +470,13 @@ export const burbujas: GameDef = mission({
           200,
           { size: 22, color: "#fff", stroke: "#10142a", sw: 5 },
         );
+        if (!shots || tower)
+          txt(g, tower ? (shots >= ctx.goal * 2 && hits >= 4 ? "salir ✓" : "torre ∞") : "torre ∞", 360, 939, {
+            size: 26,
+            color: "#ffdf7b",
+            stroke: "#141f32",
+            sw: 4,
+          });
         if (!charge && phase === "aim")
           for (let i = 0; i < 2; i++) {
             const w = rd.options[i],
@@ -427,16 +489,29 @@ export const burbujas: GameDef = mission({
             });
             ctx.item(g, w, rd.mode, x, CY, 83);
           }
-        txt(g, charge ? "¡explota!" : "extra", 360, CY, { size: 25, color: "#fff", stroke: "#10142a", sw: 5 });
+        txt(g, charge ? actions[Math.floor(shots / 2) % 3] : "extra", 360, CY, {
+          size: 25,
+          color: "#fff",
+          stroke: "#10142a",
+          sw: 5,
+        });
       },
       down(p) {
         if (ctx.over) return;
+        if (p.y > 908 && Math.abs(p.x - 360) < 110) {
+          if (!shots && !tower) {
+            tower = true;
+            lock = 3;
+            ctx.sfx("win");
+          } else if (tower && shots >= ctx.goal * 2 && hits >= 4) ctx.finish(true);
+          return;
+        }
         if (p.y > 764) {
           if (phase === "aim" && !charge && Math.abs(p.x - 360) > 110) {
             const i = p.x < 360 ? 0 : 1;
             charge = Number(rd.options[i] === rd.target);
             ctx.answer(!!charge, cardX(i), CY, rd.target);
-            if (charge) ceiling += 3;
+            if (charge) ceiling = Math.min(22, ceiling + 3);
           }
           return;
         }

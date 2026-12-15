@@ -11,7 +11,7 @@ export const lessons = {
   columnas: ["Line up three gems horizontally, vertically or diagonally.", "Tap named bonus for slow fall", "Chain cascades. Tap 120 s before dropping for a 2,000 point chase with bombs and gem rain."],
   pildoras: ["Connect four of one color to remove infections.", "Tap named bonus for slow fall", "Cure all viruses within your dose limit. Tap epidemia before dropping for three spreading outbreaks."],
   gemas: ["Group colors then land a matching breaker.", "Tap named bonus for slow fall", "Fill the rival board. Tap torneo before dropping for three rivals. Large squares power your attack."],
-  burbujas: ["Drag to aim. Release to launch off a wall or straight up.", "Aim freely. Match for blast shots", "Connect three of one color to detach clusters. Stay above the line."],
+  burbujas: ["Drag to aim. Release to launch off a wall or straight up.", "Aim freely. Match for blast shots", "Pop 4 groups and hit the shot count. Tap torre before firing for endless waves. Use salir to bank a clear."],
   barriles: ["Climb ladders and jump the drums. Grab named prizes nearby.", "Rescue the traveler at top right", "Jump near drums for time. Try the hammer-free challenge at the base."],
   tuberias: ["Jump under the ledge to flip shells. Kick before they recover.", "Kick the named shell", "Tap POW to flip active enemies or aliado for a partner. Collect coins between phases."],
   comando: ["Tap the named robot to shoot. Jump into cages to rescue travelers.", "Cross four zones and break the fortress", "Dodge the red sentries. Tap pulso for a blast. Destroy both outer towers then hit the orange core. Jump when warned."],
