@@ -106,13 +106,13 @@ Any new spoken text (game `name`, `howto`, prompt strings) must go through the v
 | justa | bot-pass | Flap and descend, 8/8 in 44s. |
 | piramide | bot-pass | Rolling hazards, 8/8 in 42s. |
 | excava | bot-pass | Hold to tunnel and inflate, 8/8 in 50s. |
-| hamburguesa | bot-pass | Layer crossing, 8/8 in 62s. Retesting chef timing. |
+| hamburguesa | bot-pass | 8/8 in 75s with three lives after tuning. |
 | pompas | built | Testing capture, bridges and snow rolls. |
-| arcoiris | built | Testing capture, bridges and snow rolls. |
+| arcoiris | bot-pass | 8/8 in 45s, flood and bridge traversal. |
 | nieve | built | Testing capture, bridges and snow rolls. |
-| selva | todo |  |
-| zona | todo |  |
-| misiles | todo |  |
+| selva | bot-pass | 8/8 in 33s, jump and duck. |
+| zona | built | Air patrol and ground targets. |
+| misiles | bot-pass | 8/8 in 34s, harmless decoys. |
 | bombas | todo |  |
 | buscaminas | todo |  |
 | adivina | todo |  |
