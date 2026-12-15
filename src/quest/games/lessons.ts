@@ -4,7 +4,7 @@ export const lessons = {
   carrera: ["Steer by tapping or dragging between lanes. Watch the turn signals.", "Collect named fuel for turbo", "Slip behind traffic then dodge. Reach checkpoints before time or fuel runs out."],
   deletrea: ["Tap a ledge to leap to its letter. The runner carries it to the lock.", "Spell before the boulder catches you", "Early escapes earn relics. Wrong letters wake the guardian."],
   frases: ["Build the spoken message to move the agent. Wait for the searchlight to pass.", "Send orders while clear", "Red light raises the alarm. Chain rescues to go invisible."],
-  parejas: ["Remember the positions as the shutters close.", "Pair Spanish with its meaning", "A match briefly reveals another card. Each mismatch costs a heart."],
+  parejas: ["Memorize the board before it turns over. Tap ver for a second look.", "Pair Spanish with its meaning", "Streaks freeze the rival and earn extra peeks. Watch for cards switching places."],
   conecta: ["Drag between endpoints or tap each end.", "Link Spanish to its meaning", "Complete routes before the fuse expires. Each link buys time."],
   bandejas: ["Route parcels before they reach the end of the belt.", "Tap or drag to the right crate", "Correct deliveries restore belt space. Watch the category labels."],
   bloques: ["Complete rows. Use the arrows to move, rotate and drop.", "Match to unlock your drop", "Land every piece before the stack fills the well."],
