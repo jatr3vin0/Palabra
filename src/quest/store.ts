@@ -4,7 +4,7 @@
  *  - SAVE: the pilgrim (look, coins, gear), story stage, per-game stars.
  * localStorage only; corrupt data falls back to fresh state, never a crash.
  */
-import { ALL_WORDS, MUNDO, UNIT_BY_ID, UNITS, type Unit, type Word } from "./words";
+import { ALL_WORDS, BY_ID, MUNDO, UNIT_BY_ID, UNITS, type Unit, type Word } from "./words";
 import { GAP, MASTERED_BOX, isNew, newCard, newPerTen, plan as srsPlan, review, stageOf as cardStage, type Card } from "./srs";
 import { STATION_COUNT, stationWords, unlockedWords } from "./stations";
 
@@ -154,11 +154,11 @@ export function claimDaily(): { streak: number; coins: number; chest: boolean } 
 }
 /** Words learned (reached the daily-review boxes): what the HUD, the armor goals and the map count. */
 export function learnedCount(): number {
-  return Object.keys(M()).filter((id) => rec(id).box >= 2).length;
+  return Object.keys(M()).filter((id) => BY_ID[id] && rec(id).box >= 2).length; // ids from an older word list are ignored
 }
 /** Words truly mastered: answered correctly when due on several separate days over weeks. */
 export function strongCount(): number {
-  return Object.keys(M()).filter((id) => rec(id).box >= MASTERED_BOX).length;
+  return Object.keys(M()).filter((id) => BY_ID[id] && rec(id).box >= MASTERED_BOX).length;
 }
 /** Kept for old call sites: = learnedCount(). */
 export const masteredCount = learnedCount;
