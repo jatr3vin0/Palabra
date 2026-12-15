@@ -270,7 +270,7 @@ function puzzle(v: Variant): GameDef {
         if(!v.rowShift)return v.make()
         if(!bag.length)for(let i=0;i<7;i++)bag.splice(ri(i+1),0,i)
         const k=bag.pop()!
-        return {cells:TETRO[k].o.map(([dc,dr])=>({dc,dr,cell:{k}})),c:3,r:0,norot:TETRO[k].norot}
+        return {cells:TETRO[k].o.map(([dc,dr])=>({dc,dr,cell:{k}})),c:3,r:1,norot:TETRO[k].norot}
       }
       nextP=generate()
       const queue=[generate(),generate()]
@@ -286,7 +286,7 @@ function puzzle(v: Variant): GameDef {
       const port=(i:number)=>i?626:94
       const spawn = () => {
         if (ctx.over) return;
-        if(pid>=ctx.goal*2&&(v.linked?!grid.some(row=>row.some(c=>c?.kind==="virus")):clears>0)){ctx.finish(true);return}
+        if(pid>=ctx.goal*2&&(v.linked?!grid.some(row=>row.some(c=>c?.kind==="virus")):v.id==="gemas"?rivalHeight===9:clears>0)){ctx.finish(true);return}
         if(!pid||charged&&pid%2===0&&ctx.progress<ctx.goal){rd=ctx.round(2);charged=false}
         swapped=false;spin=false;chainDepth=0;start()
       };
@@ -337,7 +337,7 @@ function puzzle(v: Variant): GameDef {
         const p = piece!;
         pid++;
         if(charged&&pid%2===0)slow=3
-        if(pid%6===0&&charged)pending=true
+        if(pid%6===0&&charged&&!v.rowShift)pending=true
         for (const q of p.cells) { const y = p.r + q.dr, x = p.c + q.dc; if (y >= 0 && y < R && x >= 0 && x < C) grid[y][x] = { ...q.cell, pid }; }
         if(v.id==="gemas"){
           if(pid%3===0&&rivalHeight<9){
@@ -391,6 +391,9 @@ function puzzle(v: Variant): GameDef {
           popT = 0.3; phase = "pop"; ctx.sfx("pop");
           return;
         }
+        if(v.rowShift&&charged&&pid%5===0&&!chainDepth){
+          sweep();ctx.fx.popup(360,630,"−1 fila","#81ffe3")
+        }
         if(!chainDepth)combo=0
         if(chainDepth&&!grid.some(row=>row.some(Boolean))){score+=2500;ctx.extraCoins+=5;ctx.fx.confetti(720)}
         panic=grid[2].some(Boolean);if(panic){slow=3;ctx.sfx("tick")}
@@ -415,7 +418,13 @@ function puzzle(v: Variant): GameDef {
             const n = chain(v, g2);
             let holes = 0, height = 0;
             for (let x = 0; x < C; x++) { let seen = false; for (let y = 0; y < R; y++) { if (g2[y][x]) { if (!seen) height += R - y; seen = true; } else if (seen) holes++; } }
-            const s = n * 100 - holes * 12 - height * 1.5 + (Math.random() - 0.5);
+            let rough=0,previous=0
+            for(let x=0;x<C;x++){
+              let top=0;while(top<R&&!g2[top][x])top++
+              if(x)rough+=Math.abs(top-previous)
+              previous=top
+            }
+            const s=n*100-holes*18-height*1.5-rough*2+(Math.random()-.5);
             if (s > best.s) best = { rot, c, s };
           }
           t = rotCells(t);
@@ -487,6 +496,7 @@ function puzzle(v: Variant): GameDef {
             txt(g,"dosis "+(ctx.goal*3-pid),95,430,{size:22,color:"#fff",stroke:"#112245",sw:4})
             for(let r=0;r<R;r++)for(let c=0;c<C;c++){const a=grid[r][c];if(a)txt(g,"●▲■"[a.k],BX+(c+.5)*cs,BY+(r+.52)*cs,{size:14,color:"#fff",stroke:"#162038",sw:3})}
           }
+          if(v.rowShift&&pid>=ctx.goal*2&&!clears)txt(g,"¡una fila!",95,430,{size:22,color:"#fff",stroke:"#112245",sw:4})
           if(v.id==="columnas")txt(g,"↺",92,447,{size:58,color:"#fff",stroke:"#122341",sw:5})
           if(!charged&&phase==="place")for(let i=0;i<2;i++){
             const w=rd.options[i],x=port(i)
