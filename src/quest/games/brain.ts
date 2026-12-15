@@ -323,6 +323,7 @@ export const conecta: GameDef = mission({
         ? -1
         : Math.floor((x - 40) / unit) + size * Math.floor((y - 260) / unit);
     const power = ["#29e3c4", "#ffae46", "#87bcff", "#fc86d5"];
+    let lightning=0,struck=false,chargedLine=-1,backup=false,stormWins=0;
     let rail = 0,
       decoy = -1,
       repair = false;
@@ -376,7 +377,7 @@ export const conecta: GameDef = mission({
       }
       repair = board % 3 === 1 && board > 1;
       decoy = rd.options.length > 4 ? (barriers.values().next().value ?? -1) : -1;
-      rail = 3;
+      rail = 3;lightning=16-rank*2;struck=false;chargedLine=-1;
       paths = [];
       route = [];
       for (let i = 0; i < 4; i++) {
@@ -422,6 +423,7 @@ export const conecta: GameDef = mission({
         k = last(p);
       if (j === k) return;
       if (owner[j] === i) {
+        night=Math.min(.94,night+.025);
         while (last(p) !== j) {
           owner[p.pop()!] = -1;
           count--;
@@ -463,6 +465,7 @@ export const conecta: GameDef = mission({
         }
         live = -1;
         if (owner.indexOf(-1) < 0 && paths.every((q, h) => last(q) === last(route[h]))) {
+          if(!cut&&lightning>0){backup=true;stormWins++;ctx.fx.burst(360,430,"#55eaff",40)}
           if (!cut) {
             bonus += 3;
             ctx.extraCoins += 3;
@@ -478,7 +481,7 @@ export const conecta: GameDef = mission({
       const i = ends[j];
       if (i >= 0 && i < 4) {
         if (live >= 0 && live !== i) clear(live);
-        if (paths[i].length) cut = true;
+        if (paths[i].length){cut=true;night=Math.min(.94,night+.055);}
         clear(i);
         live = i;
         paths[i].push(j);
@@ -511,6 +514,18 @@ export const conecta: GameDef = mission({
             for (const a of route) valves.set(a[2], a[1]);
           }
           ctx.sfx("tick");
+        }
+        if(!struck&&freeze<=0&&board>1){
+          lightning-=dt;
+          if(lightning<3&&chargedLine<0)chargedLine=paths.findIndex((q,i)=>q.length>1&&paid[i]===1);
+          if(lightning<=0&&live<0&&chargedLine>=0){
+            struck=true;
+            const tip=route[chargedLine][0];
+            ctx.fx.burst(X(tip),Y(tip),"#f8dc59",28);ctx.sfx("tick");
+            if(backup){backup=false;ctx.fx.popup(360,467,"escudo","#9bfffa")}
+            else{clear(chargedLine);cut=true;ctx.fx.popup(360,467,"¡repara!","#ffd043")}
+            chargedLine=-1;
+          }
         }
         surge -= dt;
         if ((freeze -= dt) <= 0) night += dt / (50 + rank * 5);
@@ -580,7 +595,7 @@ export const conecta: GameDef = mission({
             }
             g.stroke();
           }
-          g.strokeStyle = tint[i];
+          g.strokeStyle = chargedLine===i&&Math.sin(ctx.t*13)>0?"#ff6c39":tint[i];
           g.lineWidth = widths[i];
           g.lineJoin = "round";
           g.beginPath();
@@ -590,10 +605,13 @@ export const conecta: GameDef = mission({
           }
           g.stroke();
         }
+        if(!struck&&board>1&&wait<=0&&!repair)txt(g,lightning<3?"¡rayo!":(backup?"escudo ◆  ":"")+"tormenta  "+Math.ceil(lightning)+"  ·  "+stormWins,360,966,{size:23,color:"#ffe675"});
         if (repair && wait <= 0) txt(g, "repara", 360, 965, { size: 24, color: "#ffde97" });
         if (load === 3 && surge > 0 && cut) txt(g, "¡sobrecarga!", 360, 914, { size: 22, color: "#ff9e35" });
         g.fillStyle = "#fc784d";
         g.fillRect(40, 928, night * 640, 10);
+        g.fillStyle="#53baff35";
+        for(let b=0;b<size;b++)g.fillRect(40+b*unit,900-night*640+Math.sin(ctx.t*3+b)*4,unit,night*640);
       },
       down(p) {
         begin(cell(p.x, p.y));
