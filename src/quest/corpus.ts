@@ -3,7 +3,7 @@ import { NPCS, ZONES } from "./hub";
 import { EXAM_GAMES, GAMES } from "./games";
 import exams from "./data/exams.json";
 import { HERO_STAGES, stageLine } from "./herostage";
-import { ALL_WORDS, NUMBERS, PHRASES, UNITS } from "./words";
+import { allSentences, ALL_WORDS, NUMBERS, PHRASES, UNITS } from "./words";
 import { VILLAGES } from "./villageData";
 import { STATIONS } from "./stations";
 import { ALL_MISSIONS } from "./missions";
@@ -16,6 +16,7 @@ export function questLines(): string[] {
   const out = new Set<string>(Object.values(T));
   for (const l of uiLines as string[]) out.add(l); // every visible UI text (collected by scripts/ui-audit.cjs)
   for (const w of [...ALL_WORDS, ...NUMBERS]) out.add(w.es);
+  for (const x of allSentences()) out.add(x); // the example sentence shown with each word
   for (const p of PHRASES) {
     out.add(p.es);
     p.es.split(" ").forEach((x) => out.add(x));

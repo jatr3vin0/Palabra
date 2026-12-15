@@ -43,7 +43,7 @@ export const EXAMS: Mission[] = BANDS.map((b) => {
   id: `repaso:${b}`, game: "carrera", exam: b, es: `Repaso ${b}`, en: `${b} review`,
   pack: mk(`repaso-${b}`, `Repaso ${b}`, `${b} review`, "📝", words),
 }));
-/** The team-authored official exams (A0, A1). Pass = their total AND per-type floors; the badge is only ever earned here. */
-export const OFFICIAL: Mission[] = (["A0", "A1"] as const).map((b) => ({ id: `oficial:${b}`, game: `examen_${b.toLowerCase()}`, exam: b, official: true, pack: null, es: `Examen oficial ${b}`, en: `Official ${b} exam` }));
+/** The official exams (A0, A1 team-authored; A2, B1, B2 generated). Pass = their total AND per-type floors; the badge is only ever earned here. */
+export const OFFICIAL: Mission[] = (["A0", "A1", "A2", "B1", "B2"] as const).map((b) => ({ id: `oficial:${b}`, game: `examen_${b.toLowerCase()}`, exam: b, official: true, pack: null, es: `Examen oficial ${b}`, en: `Official ${b} exam` }));
 export const ALL_MISSIONS: Mission[] = [...OFFICIAL, ...EXAMS, ...MISSIONS];
 export const MISSION_BY_ID: Record<string, Mission> = Object.fromEntries(ALL_MISSIONS.map((m) => [m.id, m]));

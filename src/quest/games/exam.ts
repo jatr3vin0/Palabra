@@ -1,5 +1,5 @@
 /**
- * The OFFICIAL level exams (A0: 41 items, A1: 50 items), authored by the curriculum team and played here exactly by
+ * The OFFICIAL level exams (A0: 41 items, A1: 50 items, authored by the curriculum team; A2/B1/B2: 40 "hear the sentence, choose the word" items each, generated from the 5,000-word list) played here exactly by
  * their rules: listening items have no printed caption, the verse is heard and read before its blank is asked, and a
  * pass needs the total AND every per-type floor. Armor never helps (no hints, no extra lives, no slowdown) and a
  * miss costs no life: the exam always runs to the end, then says pass or not yet.
@@ -29,7 +29,7 @@ function wrap(g: CanvasRenderingContext2D, text: string, maxW: number, size: num
   return out;
 }
 
-function makeExam(band: "A0" | "A1"): GameDef {
+function makeExam(band: "A0" | "A1" | "A2" | "B1" | "B2"): GameDef {
   const ex = EXAMS[band];
   return {
     id: `examen_${band.toLowerCase()}`, mechanic: "official-exam", name: { es: `Examen de nivel ${band}`, en: `${band} level exam` }, icon: "🎓",
@@ -117,4 +117,5 @@ function makeExam(band: "A0" | "A1"): GameDef {
     },
   };
 }
-export const EXAM_GAMES: GameDef[] = [makeExam("A0"), makeExam("A1")];
+export const examInfo = (b: string) => ({ n: EXAMS[b].items.length, pass: EXAMS[b].pass });
+export const EXAM_GAMES: GameDef[] = [makeExam("A0"), makeExam("A1"), makeExam("A2"), makeExam("B1"), makeExam("B2")];

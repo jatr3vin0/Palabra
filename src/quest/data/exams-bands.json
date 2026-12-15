@@ -11,53 +11,53 @@
   "items": [
    {
     "type": "hear-choose",
-    "es": "aspecto",
-    "en": "appearance, aspect",
-    "say": "No tenéis buen aspecto.",
-    "sentenceEn": "You don't look well.",
+    "es": "capacidad",
+    "en": "ability, capacity",
+    "say": "He llegado al límite de mi capacidad.",
+    "sentenceEn": "I've reached the limits of my ability.",
     "options": [
-     "eléctrico",
-     "aspecto",
-     "consecuencia"
+     "término",
+     "pantalla",
+     "capacidad"
     ],
     "unit": "s11"
    },
    {
     "type": "hear-choose",
-    "es": "informar",
-    "en": "to inform",
-    "say": "¿Se te informó cuándo debes venir?",
-    "sentenceEn": "Have you been told when to come?",
+    "es": "acto",
+    "en": "act",
+    "say": "Esta obra tiene tres actos.",
+    "sentenceEn": "This play has three acts.",
     "options": [
      "realmente",
-     "informar",
+     "acto",
      "villa"
     ],
     "unit": "s7"
    },
    {
     "type": "hear-choose",
-    "es": "ingeniero",
-    "en": "engineer",
-    "say": "Mi hermano se hizo ingeniero.",
-    "sentenceEn": "My brother became an engineer.",
+    "es": "fábrica",
+    "en": "factory",
+    "say": "La fábrica cerró hace diez años.",
+    "sentenceEn": "The factory was shut down ten years ago.",
     "options": [
-     "máximo",
-     "ingeniero",
-     "propósito"
+     "puerto",
+     "fábrica",
+     "dedicar"
     ],
     "unit": "s12"
    },
    {
     "type": "hear-choose",
-    "es": "honesto",
-    "en": "honest",
-    "say": "Un hombre honesto nunca roba dinero.",
-    "sentenceEn": "An honest man never steals money.",
+    "es": "seguro",
+    "en": "safe",
+    "say": "Ese puente es todo menos seguro.",
+    "sentenceEn": "That bridge is anything but safe.",
     "options": [
-     "honesto",
-     "dicho",
-     "realidad"
+     "cansar",
+     "odiar",
+     "seguro"
     ],
     "unit": "s8"
    },
@@ -68,219 +68,76 @@
     "say": "Ordenamos los libros según su tamaño.",
     "sentenceEn": "We arranged the books according to size.",
     "options": [
-     "seguro",
-     "tamaño",
-     "aunque"
+     "capitán",
+     "cantar",
+     "tamaño"
     ],
     "unit": "s10"
    },
    {
     "type": "hear-choose",
-    "es": "encontrar",
-    "en": "to find",
-    "say": "A veces nos encontramos con ellos.",
-    "sentenceEn": "We sometimes meet them.",
+    "es": "salud",
+    "en": "health",
+    "say": "Correr es bueno para la salud.",
+    "sentenceEn": "Running is good for your health.",
     "options": [
      "gratis",
      "caminar",
-     "encontrar"
+     "salud"
     ],
     "unit": "s8"
    },
    {
     "type": "hear-choose",
-    "es": "aplicar",
-    "en": "to apply",
-    "say": "La misma cosa aplica para mi.",
-    "sentenceEn": "The same thing applies to me.",
+    "es": "ciento",
+    "en": "hundred",
+    "say": "Ella tiene cientos de libros.",
+    "sentenceEn": "She has hundreds of books.",
     "options": [
+     "gritar",
      "monte",
-     "género",
-     "aplicar"
+     "ciento"
     ],
     "unit": "s11"
    },
    {
     "type": "hear-choose",
-    "es": "molestar",
-    "en": "to bother",
-    "say": "Ellas molestaron a la estudiante nueva.",
-    "sentenceEn": "They teased the new student.",
+    "es": "herramienta",
+    "en": "tool",
+    "say": "¿Qué tipos de herramientas requieres para la tarea?",
+    "sentenceEn": "What type of tools do you require for the job?",
     "options": [
-     "incluso",
-     "molestar",
-     "ángel"
+     "herramienta",
+     "convertir",
+     "elegir"
     ],
     "unit": "s9"
    },
    {
     "type": "hear-choose",
-    "es": "soler",
-    "en": "to usually do",
-    "say": "Aquí solía haber un gran parque.",
-    "sentenceEn": "There used to be a large park here.",
+    "es": "importancia",
+    "en": "importance",
+    "say": "Este problema es de gran importancia.",
+    "sentenceEn": "This matter is of great importance.",
     "options": [
      "creer",
-     "soler",
+     "importancia",
      "móvil"
     ],
     "unit": "s11"
    },
    {
     "type": "hear-choose",
-    "es": "golpe",
-    "en": "blow, hit",
-    "say": "Fue un golpe de suerte.",
-    "sentenceEn": "It was a lucky guess.",
+    "es": "costo",
+    "en": "cost",
+    "say": "El costo de vida cada vez es mayor.",
+    "sentenceEn": "The cost of living is rising.",
     "options": [
      "esposa",
-     "golpe",
+     "costo",
      "presentación"
     ],
     "unit": "s9"
-   },
-   {
-    "type": "hear-choose",
-    "es": "permanecer",
-    "en": "to remain",
-    "say": "Ambos permanecieron un rato en silencio.",
-    "sentenceEn": "They were both silent for a while.",
-    "options": [
-     "salir",
-     "permanecer",
-     "divertido"
-    ],
-    "unit": "s12"
-   },
-   {
-    "type": "hear-choose",
-    "es": "discutir",
-    "en": "to argue, to discuss",
-    "say": "El plan fue discutido en detalles.",
-    "sentenceEn": "The plan was discussed in detail.",
-    "options": [
-     "banda",
-     "discutir",
-     "especialmente"
-    ],
-    "unit": "s10"
-   },
-   {
-    "type": "hear-choose",
-    "es": "abogado",
-    "en": "lawyer",
-    "say": "Parece que su padre es abogado.",
-    "sentenceEn": "It seems that his father is a lawyer.",
-    "options": [
-     "esperar",
-     "lector",
-     "abogado"
-    ],
-    "unit": "s9"
-   },
-   {
-    "type": "hear-choose",
-    "es": "independiente",
-    "en": "independent",
-    "say": "Mi abuela es una persona muy independiente.",
-    "sentenceEn": "My grandma is a very independent person.",
-    "options": [
-     "odiar",
-     "experto",
-     "independiente"
-    ],
-    "unit": "s10"
-   },
-   {
-    "type": "hear-choose",
-    "es": "chico",
-    "en": "boy",
-    "say": "Ahora soy un chico del campo.",
-    "sentenceEn": "I'm a country boy now.",
-    "options": [
-     "mayoría",
-     "causar",
-     "chico"
-    ],
-    "unit": "s8"
-   },
-   {
-    "type": "hear-choose",
-    "es": "tratar",
-    "en": "to try, to treat",
-    "say": "Ella le dijo que siguiera tratando.",
-    "sentenceEn": "She told him to try harder.",
-    "options": [
-     "tratar",
-     "comer",
-     "tradicional"
-    ],
-    "unit": "s7"
-   },
-   {
-    "type": "hear-choose",
-    "es": "extremo",
-    "en": "extreme; end",
-    "say": "Es un caso extremo.",
-    "sentenceEn": "It's an extreme case.",
-    "options": [
-     "beso",
-     "extremo",
-     "marcha"
-    ],
-    "unit": "s12"
-   },
-   {
-    "type": "hear-choose",
-    "es": "florar",
-    "en": "to bloom",
-    "say": "Dice que le gustan las flores.",
-    "sentenceEn": "He says he likes flowers.",
-    "options": [
-     "sueño",
-     "florar",
-     "cansado"
-    ],
-    "unit": "s10"
-   },
-   {
-    "type": "hear-choose",
-    "es": "moda",
-    "en": "fashion",
-    "say": "El pelo largo pasó de moda.",
-    "sentenceEn": "Long hair is out of fashion.",
-    "options": [
-     "ruta",
-     "ordenar",
-     "moda"
-    ],
-    "unit": "s13"
-   },
-   {
-    "type": "hear-choose",
-    "es": "solución",
-    "en": "solution",
-    "say": "No parecía haber solución al problema.",
-    "sentenceEn": "There seemed to be no answer to the problem.",
-    "options": [
-     "solución",
-     "valor",
-     "especial"
-    ],
-    "unit": "s10"
-   },
-   {
-    "type": "hear-choose",
-    "es": "gracia",
-    "en": "grace, charm, joke",
-    "say": "Gracias a usted llegué a tiempo.",
-    "sentenceEn": "Thanks to you, I arrived on time.",
-    "options": [
-     "escritor",
-     "prestar",
-     "gracia"
-    ],
-    "unit": "s7"
    },
    {
     "type": "hear-choose",
@@ -289,37 +146,50 @@
     "say": "No puedo revelar mis fuentes.",
     "sentenceEn": "I can't reveal my source.",
     "options": [
-     "vencer",
-     "cruzar",
+     "directo",
+     "visión",
      "revelar"
     ],
     "unit": "s12"
    },
    {
     "type": "hear-choose",
-    "es": "marcar",
-    "en": "to mark, to dial",
-    "say": "Los soldados estaban marcando el tiempo.",
-    "sentenceEn": "The soldiers were marking time.",
+    "es": "amar",
+    "en": "to love",
+    "say": "De hecho, él incluso la amaba.",
+    "sentenceEn": "In fact, he even loved her.",
     "options": [
-     "dicho",
-     "marcar",
-     "salvar"
+     "amar",
+     "proceso",
+     "corresponder"
     ],
     "unit": "s10"
    },
    {
     "type": "hear-choose",
-    "es": "empleado",
-    "en": "employee",
-    "say": "Ellos tratan bien a sus empleados.",
-    "sentenceEn": "They treat their employees well.",
+    "es": "marca",
+    "en": "brand, mark",
+    "say": "¿Qué marca prefieres?",
+    "sentenceEn": "Which brand do you prefer?",
     "options": [
-     "empleado",
-     "estadio",
-     "sufrir"
+     "marca",
+     "odio",
+     "cansar"
     ],
-    "unit": "s11"
+    "unit": "s9"
+   },
+   {
+    "type": "hear-choose",
+    "es": "prensa",
+    "en": "press",
+    "say": "No podemos tener una conferencia de prensa el viernes.",
+    "sentenceEn": "We can't have a press conference on Friday.",
+    "options": [
+     "odiar",
+     "experto",
+     "prensa"
+    ],
+    "unit": "s10"
    },
    {
     "type": "hear-choose",
@@ -328,35 +198,152 @@
     "say": "Comeremos a las seis en punto.",
     "sentenceEn": "We'll eat at six o'clock.",
     "options": [
-     "hogar",
-     "intento",
-     "comer"
+     "pista",
+     "comer",
+     "herida"
     ],
     "unit": "s8"
    },
    {
     "type": "hear-choose",
-    "es": "responsabilidad",
-    "en": "responsibility",
-    "say": "No puedo aceptar responsabilidad por eso.",
-    "sentenceEn": "I can't accept responsibility for that.",
+    "es": "incluso",
+    "en": "even",
+    "say": "Allí hace frío incluso en verano.",
+    "sentenceEn": "It's cold there even in the summer.",
     "options": [
-     "responsabilidad",
-     "resultar",
-     "rosa"
+     "contestar",
+     "incluso",
+     "especie"
     ],
-    "unit": "s9"
+    "unit": "s7"
    },
    {
     "type": "hear-choose",
-    "es": "señal",
-    "en": "sign, signal",
-    "say": "Es una señal de los tiempos.",
-    "sentenceEn": "It's a sign of the times.",
+    "es": "influencia",
+    "en": "influence",
+    "say": "Él es una mala influencia.",
+    "sentenceEn": "He's a bad influence.",
     "options": [
-     "descubrir",
-     "señal",
-     "posible"
+     "vino",
+     "influencia",
+     "estudiante"
+    ],
+    "unit": "s12"
+   },
+   {
+    "type": "hear-choose",
+    "es": "revisar",
+    "en": "to check, to review",
+    "say": "Revisé la hora en el reloj.",
+    "sentenceEn": "I checked the time on the clock.",
+    "options": [
+     "sueño",
+     "revisar",
+     "cansado"
+    ],
+    "unit": "s10"
+   },
+   {
+    "type": "hear-choose",
+    "es": "asiento",
+    "en": "seat",
+    "say": "Ella me encontró un buen asiento.",
+    "sentenceEn": "She found me a good seat.",
+    "options": [
+     "ruta",
+     "ordenar",
+     "asiento"
+    ],
+    "unit": "s13"
+   },
+   {
+    "type": "hear-choose",
+    "es": "positivo",
+    "en": "positive",
+    "say": "Tenemos que ser positivos.",
+    "sentenceEn": "We have to stay positive.",
+    "options": [
+     "positivo",
+     "formación",
+     "garantía"
+    ],
+    "unit": "s10"
+   },
+   {
+    "type": "hear-choose",
+    "es": "llamada",
+    "en": "call",
+    "say": "Estoy esperando una llamada muy importante.",
+    "sentenceEn": "I'm waiting for a very important call.",
+    "options": [
+     "diálogo",
+     "deseo",
+     "llamada"
+    ],
+    "unit": "s7"
+   },
+   {
+    "type": "hear-choose",
+    "es": "exactamente",
+    "en": "exactly",
+    "say": "Así es exactamente como lo quiero.",
+    "sentenceEn": "That's exactly how I want it.",
+    "options": [
+     "vencer",
+     "cruzar",
+     "exactamente"
+    ],
+    "unit": "s12"
+   },
+   {
+    "type": "hear-choose",
+    "es": "conocimiento",
+    "en": "knowledge",
+    "say": "El hombre era una fuente de conocimientos.",
+    "sentenceEn": "The man was a fountain of knowledge.",
+    "options": [
+     "conocimiento",
+     "hermoso",
+     "despertar"
+    ],
+    "unit": "s10"
+   },
+   {
+    "type": "hear-choose",
+    "es": "físico",
+    "en": "physical; physicist",
+    "say": "Su padre es físico.",
+    "sentenceEn": "His father is a physicist.",
+    "options": [
+     "físico",
+     "estadio",
+     "sufrir"
+    ],
+    "unit": "s11"
+   },
+   {
+    "type": "hear-choose",
+    "es": "débil",
+    "en": "weak",
+    "say": "Era un niño débil con mala vista.",
+    "sentenceEn": "He was a weak child with poor eyesight.",
+    "options": [
+     "cruz",
+     "débil",
+     "jamás"
+    ],
+    "unit": "s8"
+   },
+   {
+    "type": "hear-choose",
+    "es": "carne",
+    "en": "meat, flesh",
+    "say": "Prefiero carne en vez de pescado.",
+    "sentenceEn": "I'd prefer meat to fish.",
+    "options": [
+     "comentar",
+     "favor",
+     "carne"
     ],
     "unit": "s9"
    },
@@ -368,6 +355,19 @@
     "sentenceEn": "Is there any tax on this?",
     "options": [
      "impuesto",
+     "fácil",
+     "principalmente"
+    ],
+    "unit": "s9"
+   },
+   {
+    "type": "hear-choose",
+    "es": "sufrir",
+    "en": "to suffer",
+    "say": "Alguno de los pacientes están sufriendo.",
+    "sentenceEn": "Some of the patients are suffering.",
+    "options": [
+     "sufrir",
      "gritar",
      "cuánto"
     ],
@@ -375,94 +375,133 @@
    },
    {
     "type": "hear-choose",
-    "es": "natural",
-    "en": "natural",
-    "say": "Esto no es natural.",
-    "sentenceEn": "This is not natural.",
+    "es": "opinión",
+    "en": "opinion",
+    "say": "Dos opiniones son mejor que una.",
+    "sentenceEn": "Two opinions are better than one.",
     "options": [
-     "natural",
-     "conflicto",
-     "atender"
+     "visitar",
+     "construcción",
+     "opinión"
     ],
     "unit": "s7"
    },
    {
     "type": "hear-choose",
-    "es": "título",
-    "en": "title",
-    "say": "¿Cuál es el título del libro?",
-    "sentenceEn": "What is the title of the book?",
+    "es": "popular",
+    "en": "popular",
+    "say": "Los coches alemanes son muy populares.",
+    "sentenceEn": "German cars are very popular.",
     "options": [
      "contener",
-     "título",
+     "popular",
      "moderno"
     ],
     "unit": "s7"
    },
    {
     "type": "hear-choose",
-    "es": "escena",
-    "en": "scene",
-    "say": "Ella describió la escena en detalle.",
-    "sentenceEn": "She described the scene in detail.",
+    "es": "original",
+    "en": "original",
+    "say": "Sus ideas son bastante originales.",
+    "sentenceEn": "Her ideas are quite original.",
     "options": [
-     "energía",
-     "escena",
-     "encontrar"
+     "científico",
+     "recoger",
+     "original"
     ],
     "unit": "s11"
    },
    {
     "type": "hear-choose",
-    "es": "subir",
-    "en": "to go up",
-    "say": "El nivel del mar está subiendo.",
-    "sentenceEn": "The sea level is rising.",
+    "es": "muchacho",
+    "en": "boy, lad",
+    "say": "Mira al muchacho que va corriendo.",
+    "sentenceEn": "Look at that boy running.",
     "options": [
-     "niña",
-     "interesar",
-     "subir"
+     "biblioteca",
+     "moral",
+     "muchacho"
     ],
     "unit": "s13"
    },
    {
     "type": "hear-choose",
-    "es": "divertido",
-    "en": "fun, amusing",
-    "say": "A él no le pareció divertido.",
-    "sentenceEn": "He didn't think it was funny.",
+    "es": "crecer",
+    "en": "to grow",
+    "say": "Cuando crezca quiero ser como tú.",
+    "sentenceEn": "When I grow up, I want to be just like you.",
     "options": [
      "consecuencia",
-     "divertido",
+     "crecer",
      "simplemente"
     ],
     "unit": "s13"
    },
    {
     "type": "hear-choose",
-    "es": "arreglar",
-    "en": "to fix",
-    "say": "Aquí arreglamos todo tipo de relojes.",
-    "sentenceEn": "We fix all kinds of clocks here.",
+    "es": "griego",
+    "en": "Greek",
+    "say": "El griego es difícil de aprender.",
+    "sentenceEn": "Greek is difficult to learn.",
     "options": [
-     "despacio",
-     "famoso",
-     "arreglar"
+     "jamás",
+     "griego",
+     "activo"
     ],
     "unit": "s13"
    },
    {
     "type": "hear-choose",
-    "es": "profundo",
-    "en": "deep",
-    "say": "El hombre habló con voz profunda.",
-    "sentenceEn": "The man spoke in a low voice.",
+    "es": "pantalla",
+    "en": "screen",
+    "say": "No me gusta sentarme tan cerca de la pantalla.",
+    "sentenceEn": "I don't like to sit too close to the screen.",
     "options": [
-     "aún",
-     "naturaleza",
-     "profundo"
+     "gasto",
+     "rato",
+     "pantalla"
     ],
     "unit": "s12"
+   },
+   {
+    "type": "hear-choose",
+    "es": "histórico",
+    "en": "historic",
+    "say": "Visitamos los lugares históricos del país.",
+    "sentenceEn": "We visited the historic sites of the country.",
+    "options": [
+     "daño",
+     "histórico",
+     "poseer"
+    ],
+    "unit": "s8"
+   },
+   {
+    "type": "hear-choose",
+    "es": "risa",
+    "en": "laughter",
+    "say": "La risa es la mejor medicina.",
+    "sentenceEn": "Laughter is the best medicine.",
+    "options": [
+     "temer",
+     "interesante",
+     "risa"
+    ],
+    "unit": "s13"
+   },
+   {
+    "type": "hear-choose",
+    "es": "simple",
+    "en": "simple",
+    "say": "El trabajo aquí es bien simple.",
+    "sentenceEn": "The work here is fairly simple.",
+    "options": [
+     "tamaño",
+     "simple",
+     "presión"
+    ],
+    "unit": "s11"
    },
    {
     "type": "hear-choose",
@@ -471,61 +510,22 @@
     "say": "La universidad está cerca de aquí.",
     "sentenceEn": "The university's near here.",
     "options": [
-     "daño",
      "universidad",
-     "poseer"
-    ],
-    "unit": "s8"
-   },
-   {
-    "type": "hear-choose",
-    "es": "odiar",
-    "en": "to hate",
-    "say": "Mi esposa odia a los gatos.",
-    "sentenceEn": "My wife hates cats.",
-    "options": [
-     "cuánto",
-     "odiar",
-     "griego"
-    ],
-    "unit": "s13"
-   },
-   {
-    "type": "hear-choose",
-    "es": "activo",
-    "en": "active",
-    "say": "Esa estudiante es muy activa.",
-    "sentenceEn": "That student is very active.",
-    "options": [
-     "basura",
-     "aún",
-     "activo"
-    ],
-    "unit": "s11"
-   },
-   {
-    "type": "hear-choose",
-    "es": "niña",
-    "en": "girl",
-    "say": "Ella es una muy buena niña.",
-    "sentenceEn": "She is a really good girl.",
-    "options": [
-     "niña",
-     "dedicar",
+     "frontera",
      "temer"
     ],
     "unit": "s8"
    },
    {
     "type": "hear-choose",
-    "es": "pues",
-    "en": "well, then",
-    "say": "Pues yo también tengo hambre.",
-    "sentenceEn": "I'm kind of hungry, too.",
+    "es": "conversación",
+    "en": "conversation",
+    "say": "¿No te unes a nuestra conversación?",
+    "sentenceEn": "Won't you join our conversation?",
     "options": [
-     "carretera",
-     "pues",
-     "atacar"
+     "lenguaje",
+     "conversación",
+     "pretender"
     ],
     "unit": "s7"
    }
@@ -543,38 +543,38 @@
   "items": [
    {
     "type": "hear-choose",
-    "es": "riqueza",
-    "en": "wealth, richness",
-    "say": "El anciano posee una gran riqueza.",
-    "sentenceEn": "The old man possesses great wealth.",
+    "es": "lujo",
+    "en": "luxury",
+    "say": "Ella solía vivir en el lujo.",
+    "sentenceEn": "She used to live in luxury.",
     "options": [
      "intercambio",
      "privacidad",
-     "riqueza"
+     "lujo"
     ],
     "unit": "s18"
    },
    {
     "type": "hear-choose",
-    "es": "mascota",
-    "en": "pet",
-    "say": "Quiero un tigre de mascota.",
-    "sentenceEn": "I want a pet tiger.",
+    "es": "corredor",
+    "en": "runner, corridor",
+    "say": "Algunos corredores beben agua mientras corren.",
+    "sentenceEn": "Some runners drink water as they are running.",
     "options": [
      "asustar",
      "robot",
-     "mascota"
+     "corredor"
     ],
     "unit": "s21"
    },
    {
     "type": "hear-choose",
-    "es": "héroe",
-    "en": "hero",
-    "say": "Él es un héroe mal reconocido.",
-    "sentenceEn": "He is an unsung hero.",
+    "es": "conexión",
+    "en": "connection",
+    "say": "No tiene conexión una cosa con la otra.",
+    "sentenceEn": "There's no connection between the two things.",
     "options": [
-     "héroe",
+     "conexión",
      "insistir",
      "letra"
     ],
@@ -582,51 +582,51 @@
    },
    {
     "type": "hear-choose",
-    "es": "pasajero",
-    "en": "passenger",
-    "say": "El taxi recogió dos pasajeros.",
-    "sentenceEn": "The taxi picked up two passengers.",
+    "es": "fila",
+    "en": "row, line",
+    "say": "Había dos filas de soldados.",
+    "sentenceEn": "There were two lines of soldiers.",
     "options": [
      "leyenda",
-     "pasajero",
+     "fila",
      "feminista"
     ],
     "unit": "s14"
    },
    {
     "type": "hear-choose",
-    "es": "instalar",
-    "en": "to install",
-    "say": "¿Dónde se va a instalar?",
-    "sentenceEn": "Where is he going to settle down?",
+    "es": "breve",
+    "en": "brief, short",
+    "say": "El tren hizo una breve parada.",
+    "sentenceEn": "The train made a brief stop.",
     "options": [
      "selva",
-     "instalar",
+     "breve",
      "jurar"
     ],
     "unit": "s18"
    },
    {
     "type": "hear-choose",
-    "es": "arrojar",
-    "en": "to throw",
-    "say": "Le arrojé una piedra al pájaro.",
-    "sentenceEn": "I threw a stone at the bird.",
+    "es": "corregir",
+    "en": "to correct",
+    "say": "Corregid las siguientes oraciones.",
+    "sentenceEn": "Correct the following sentences.",
     "options": [
-     "coma",
-     "arrojar",
-     "doméstico"
+     "corregir",
+     "orgullo",
+     "hamaca"
     ],
     "unit": "s16"
    },
    {
     "type": "hear-choose",
-    "es": "trato",
-    "en": "deal, treatment",
-    "say": "Siempre trato de cumplir las normas.",
-    "sentenceEn": "I always try to obey the rules.",
+    "es": "confesar",
+    "en": "to confess",
+    "say": "Confesé haber robado el dinero.",
+    "sentenceEn": "I confessed to stealing the money.",
     "options": [
-     "trato",
+     "confesar",
      "cáncer",
      "parado"
     ],
@@ -634,38 +634,38 @@
    },
    {
     "type": "hear-choose",
-    "es": "bote",
-    "en": "jar; small boat",
-    "say": "Algunos botes están en el lago.",
-    "sentenceEn": "Some boats are on the lake.",
+    "es": "almorzar",
+    "en": "to have lunch",
+    "say": "A veces él también almuerza ahí.",
+    "sentenceEn": "He sometimes eats lunch there, too.",
     "options": [
-     "cartón",
-     "bote",
-     "pecado"
+     "gratuito",
+     "sacerdote",
+     "almorzar"
     ],
     "unit": "s20"
    },
    {
     "type": "hear-choose",
-    "es": "fundar",
-    "en": "to found, to establish",
-    "say": "Ellos fundarán una nueva compañía.",
-    "sentenceEn": "They will set up a new company.",
+    "es": "poquito",
+    "en": "a little bit",
+    "say": "¿Podrías bajar un poquito las luces?",
+    "sentenceEn": "Could you dim the lights a little?",
     "options": [
-     "fundar",
-     "pelea",
-     "atribuir"
+     "carpa",
+     "lujo",
+     "poquito"
     ],
     "unit": "s18"
    },
    {
     "type": "hear-choose",
-    "es": "temblar",
-    "en": "to shiver",
-    "say": "La chica estaba temblando de miedo.",
-    "sentenceEn": "The girl was trembling with fear.",
+    "es": "alquilar",
+    "en": "to rent",
+    "say": "Estoy buscando una casa para alquilar.",
+    "sentenceEn": "I am looking for a house to rent.",
     "options": [
-     "temblar",
+     "alquilar",
      "alerta",
      "tragar"
     ],
@@ -673,12 +673,12 @@
    },
    {
     "type": "hear-choose",
-    "es": "misa",
-    "en": "mass",
-    "say": "Deberías ir a misa más a menudo.",
-    "sentenceEn": "You should go to mass more often.",
+    "es": "guiar",
+    "en": "to guide",
+    "say": "Ella me guió al palacio.",
+    "sentenceEn": "She guided me to the palace.",
     "options": [
-     "misa",
+     "guiar",
      "caza",
      "sentir"
     ],
@@ -686,90 +686,90 @@
    },
    {
     "type": "hear-choose",
-    "es": "belleza",
-    "en": "beauty",
-    "say": "Ella ganó el concurso de belleza.",
-    "sentenceEn": "She won the beauty contest.",
+    "es": "placer",
+    "en": "pleasure",
+    "say": "Es un gran placer estar aquí.",
+    "sentenceEn": "It is a great pleasure to be here.",
     "options": [
-     "belleza",
-     "intérprete",
-     "plantilla"
+     "vigilancia",
+     "placer",
+     "mito"
     ],
     "unit": "s15"
    },
    {
     "type": "hear-choose",
-    "es": "amanecer",
-    "en": "to dawn",
-    "say": "Hablamos sin descanso hasta el amanecer.",
-    "sentenceEn": "We talked and talked until the day broke.",
+    "es": "cultivar",
+    "en": "to grow, to cultivate",
+    "say": "Ella cultiva muchos tipos de flores.",
+    "sentenceEn": "She grows many kinds of flowers.",
     "options": [
      "rural",
      "tumba",
-     "amanecer"
+     "cultivar"
     ],
     "unit": "s21"
    },
    {
     "type": "hear-choose",
-    "es": "demostrar",
-    "en": "to demonstrate",
-    "say": "Puedo demostrar que tengo la razón.",
-    "sentenceEn": "I can prove that I am right.",
+    "es": "eje",
+    "en": "axis, axle",
+    "say": "El eje está roto.",
+    "sentenceEn": "The axle is broken.",
     "options": [
      "polo",
      "dragón",
-     "demostrar"
+     "eje"
     ],
     "unit": "s19"
    },
    {
     "type": "hear-choose",
-    "es": "oprimir",
-    "en": "to oppress",
-    "say": "El rey oprimió a su pueblo.",
-    "sentenceEn": "The king oppressed his people.",
+    "es": "truco",
+    "en": "trick",
+    "say": "Ese truco yo no lo sabía.",
+    "sentenceEn": "I didn't know that trick.",
     "options": [
-     "atravesar",
-     "oprimir",
-     "sofá"
+     "marcador",
+     "catedral",
+     "truco"
     ],
     "unit": "s19"
    },
    {
     "type": "hear-choose",
-    "es": "botón",
-    "en": "button",
-    "say": "Tu camisa ha perdido un botón.",
-    "sentenceEn": "Your shirt is missing a button.",
+    "es": "apartamento",
+    "en": "apartment",
+    "say": "Ella está buscando un apartamento grande.",
+    "sentenceEn": "She is looking for a large apartment.",
     "options": [
      "confundir",
-     "botón",
+     "apartamento",
      "consagrar"
     ],
     "unit": "s21"
    },
    {
     "type": "hear-choose",
-    "es": "cruce",
-    "en": "crossing",
-    "say": "Cruza a la derecha en el próximo cruce.",
-    "sentenceEn": "Turn right at the next intersection.",
+    "es": "explorar",
+    "en": "to explore",
+    "say": "Estamos a punto de explorar territorio virgen.",
+    "sentenceEn": "We're about to explore some uncharted territory.",
     "options": [
-     "adquisición",
-     "cruce",
-     "cazar"
+     "trofeo",
+     "explorar",
+     "pasaje"
     ],
     "unit": "s21"
    },
    {
     "type": "hear-choose",
-    "es": "cabello",
-    "en": "hair",
-    "say": "Hay un cabello en mi sopa.",
-    "sentenceEn": "There's a hair in my soup.",
+    "es": "motor",
+    "en": "engine, motor",
+    "say": "Algo anda mal con el motor.",
+    "sentenceEn": "Something is wrong with the engine.",
     "options": [
-     "cabello",
+     "motor",
      "exploración",
      "besar"
     ],
@@ -777,12 +777,12 @@
    },
    {
     "type": "hear-choose",
-    "es": "defender",
-    "en": "to defend",
-    "say": "Ellos no pudieron defenderse por sí mismos.",
-    "sentenceEn": "They couldn't defend themselves.",
+    "es": "valioso",
+    "en": "valuable",
+    "say": "Ella lleva puesto un valioso anillo.",
+    "sentenceEn": "She is wearing a valuable ring.",
     "options": [
-     "defender",
+     "valioso",
      "camarero",
      "utilidad"
     ],
@@ -790,25 +790,25 @@
    },
    {
     "type": "hear-choose",
-    "es": "cementerio",
-    "en": "cemetery",
-    "say": "Él fue enterrado en este cementerio.",
-    "sentenceEn": "He was buried in this graveyard.",
+    "es": "tontería",
+    "en": "silly thing, nonsense",
+    "say": "¿No hemos oído ya suficientes tonterías?",
+    "sentenceEn": "Haven't we had enough of that nonsense already?",
     "options": [
      "paciencia",
-     "cementerio",
+     "tontería",
      "envolver"
     ],
     "unit": "s22"
    },
    {
     "type": "hear-choose",
-    "es": "criado",
-    "en": "servant",
-    "say": "Ella fue criada por su abuelo.",
-    "sentenceEn": "She was brought up by her grandfather.",
+    "es": "sandía",
+    "en": "watermelon",
+    "say": "Ahora es la temporada de las sandías.",
+    "sentenceEn": "Watermelons are in season now.",
     "options": [
-     "criado",
+     "sandía",
      "vigilancia",
      "verso"
     ],
@@ -816,12 +816,12 @@
    },
    {
     "type": "hear-choose",
-    "es": "ochenta",
-    "en": "80",
-    "say": "Ahora tiene ochenta y un años.",
-    "sentenceEn": "She is now eighty-one years old.",
+    "es": "testamento",
+    "en": "will, testament",
+    "say": "Él hizo un testamento el año pasado.",
+    "sentenceEn": "He made a will last year.",
     "options": [
-     "ochenta",
+     "testamento",
      "tenis",
      "vaya"
     ],
@@ -829,25 +829,25 @@
    },
    {
     "type": "hear-choose",
-    "es": "teatro",
-    "en": "theatre",
-    "say": "¿Queréis ir al teatro esta tarde?",
-    "sentenceEn": "Would you like to go to the theater this evening?",
+    "es": "mensaje",
+    "en": "message",
+    "say": "A ellos les gustó su mensaje.",
+    "sentenceEn": "They liked his message.",
     "options": [
      "aliviar",
      "aburrir",
-     "teatro"
+     "mensaje"
     ],
     "unit": "s20"
    },
    {
     "type": "hear-choose",
-    "es": "arquitecto",
-    "en": "architect",
-    "say": "Ese arquitecto construye casas muy modernas.",
-    "sentenceEn": "That architect builds very modern houses.",
+    "es": "examinar",
+    "en": "to examine",
+    "say": "El doctor comenzó a examinarla.",
+    "sentenceEn": "The doctor started to examine her.",
     "options": [
-     "arquitecto",
+     "examinar",
      "himno",
      "aburrido"
     ],
@@ -855,64 +855,64 @@
    },
    {
     "type": "hear-choose",
-    "es": "dorada",
-    "en": "golden",
-    "say": "Había una gran estrella dorada en la puerta.",
-    "sentenceEn": "There was a big gold star on the door.",
+    "es": "nadar",
+    "en": "to swim",
+    "say": "A veces nadamos en el lago.",
+    "sentenceEn": "We sometimes swim in the lake.",
     "options": [
      "introducción",
-     "dorada",
+     "nadar",
      "escaso"
     ],
     "unit": "s25"
    },
    {
     "type": "hear-choose",
-    "es": "inocente",
-    "en": "innocent",
-    "say": "Ella piensa que él es inocente.",
-    "sentenceEn": "She believes that he is innocent.",
+    "es": "paseo",
+    "en": "walk, stroll",
+    "say": "Ahora no quiero dar un paseo.",
+    "sentenceEn": "I don't want to take a walk now.",
     "options": [
      "lengua",
      "pulmón",
-     "inocente"
+     "paseo"
     ],
     "unit": "s14"
    },
    {
     "type": "hear-choose",
-    "es": "caballero",
-    "en": "gentleman, knight",
-    "say": "Un caballero no haría algo así.",
-    "sentenceEn": "A gentleman wouldn't do such a thing.",
+    "es": "palo",
+    "en": "stick, pole",
+    "say": "Mira aquel palo en la plaza.",
+    "sentenceEn": "Look at that pole in the square.",
     "options": [
      "frecuentemente",
-     "caballero",
+     "palo",
      "taza"
     ],
     "unit": "s14"
    },
    {
     "type": "hear-choose",
-    "es": "lobo",
-    "en": "wolf",
-    "say": "¿Alguna vez has visto un lobo?",
-    "sentenceEn": "Have you ever seen a wolf?",
+    "es": "escenario",
+    "en": "stage, scenery",
+    "say": "El director apareció en el escenario.",
+    "sentenceEn": "The conductor appeared on the stage.",
     "options": [
      "enterrar",
-     "lobo",
+     "escenario",
      "marina"
     ],
     "unit": "s15"
    },
    {
     "type": "hear-choose",
-    "es": "caber",
-    "en": "to fit",
-    "say": "En este autobús caben treinta personas.",
-    "sentenceEn": "The bus is capable of carrying thirty people.",
+    "es": "experimentar",
+    "en": "to experience, to experiment",
+    "say": "Es un profesor experimentado.",
+    "sentenceEn": "He is an experienced teacher.",
     "options": [
-     "caber",
+     "experimentar",
      "siglo",
      "broma"
     ],
@@ -925,59 +925,59 @@
     "say": "¿Puedo llamar a mi primer testigo?",
     "sentenceEn": "May I call my first witness?",
     "options": [
-     "bombero",
-     "recibo",
+     "puño",
+     "desgracia",
      "testigo"
     ],
     "unit": "s14"
    },
    {
     "type": "hear-choose",
-    "es": "cazador",
-    "en": "hunter",
-    "say": "El cazador disparó a un oso.",
-    "sentenceEn": "The hunter shot a bear.",
+    "es": "freno",
+    "en": "brake",
+    "say": "Algo anda mal con los frenos.",
+    "sentenceEn": "Something is wrong with the brakes.",
     "options": [
      "acusado",
      "mascota",
-     "cazador"
+     "freno"
     ],
     "unit": "s23"
    },
    {
     "type": "hear-choose",
-    "es": "advertir",
-    "en": "to warn",
-    "say": "No quiero tener que advertirte otra vez.",
-    "sentenceEn": "I don't want to have to warn you again.",
+    "es": "afirmar",
+    "en": "to claim",
+    "say": "Este producto afirma que ayuda a perder peso.",
+    "sentenceEn": "This product claims to help you lose weight.",
     "options": [
      "multitud",
      "atractivo",
-     "advertir"
+     "afirmar"
     ],
     "unit": "s19"
    },
    {
     "type": "hear-choose",
-    "es": "guante",
-    "en": "glove",
-    "say": "Estos guantes mantuvieron calientes sus manos.",
-    "sentenceEn": "These gloves kept her hands warm.",
+    "es": "puño",
+    "en": "fist",
+    "say": "Ella golpeó la mesa con su puño.",
+    "sentenceEn": "She banged the table with her fist.",
     "options": [
      "decoración",
      "célula",
-     "guante"
+     "puño"
     ],
     "unit": "s25"
    },
    {
     "type": "hear-choose",
-    "es": "harina",
-    "en": "flour",
-    "say": "La harina se hace con trigo.",
-    "sentenceEn": "Flour is made from wheat.",
+    "es": "tragar",
+    "en": "to swallow",
+    "say": "Me duele la garganta al tragar.",
+    "sentenceEn": "My throat hurts when I swallow.",
     "options": [
-     "harina",
+     "tragar",
      "arco",
      "delicado"
     ],
@@ -985,12 +985,12 @@
    },
    {
     "type": "hear-choose",
-    "es": "bala",
-    "en": "bullet",
-    "say": "La bala dio a su objetivo.",
-    "sentenceEn": "The bullet found its mark.",
+    "es": "paciencia",
+    "en": "patience",
+    "say": "Estoy al límite de mi paciencia.",
+    "sentenceEn": "I am at the end of my patience.",
     "options": [
-     "bala",
+     "paciencia",
      "cerdo",
      "incómodo"
     ],
@@ -998,25 +998,25 @@
    },
    {
     "type": "hear-choose",
-    "es": "cortina",
-    "en": "curtain",
-    "say": "Echa las cortinas, por favor.",
-    "sentenceEn": "Please close the drapes.",
+    "es": "algodón",
+    "en": "cotton",
+    "say": "Lleva una camisa blanca de algodón.",
+    "sentenceEn": "He's wearing a white cotton shirt.",
     "options": [
      "préstamo",
      "alarma",
-     "cortina"
+     "algodón"
     ],
     "unit": "s24"
    },
    {
     "type": "hear-choose",
-    "es": "espejo",
-    "en": "mirror",
-    "say": "Bajo el espejo había dos vasos.",
-    "sentenceEn": "There were two glasses under the mirror.",
+    "es": "embajador",
+    "en": "ambassador",
+    "say": "El embajador está de vuelta.",
+    "sentenceEn": "The ambassador returned.",
     "options": [
-     "espejo",
+     "embajador",
      "tejido",
      "malvado"
     ],
@@ -1024,39 +1024,39 @@
    },
    {
     "type": "hear-choose",
-    "es": "limón",
-    "en": "lemon",
-    "say": "Las naranjas son más dulces que los limones.",
-    "sentenceEn": "Oranges are sweeter than lemons.",
+    "es": "cuero",
+    "en": "leather",
+    "say": "Este bolso está hecho de cuero.",
+    "sentenceEn": "This bag is made of leather.",
     "options": [
      "admitir",
      "cortina",
-     "limón"
+     "cuero"
     ],
     "unit": "s23"
    },
    {
     "type": "hear-choose",
-    "es": "intercambiar",
-    "en": "to exchange",
-    "say": "¿Te gustaría que intercambiemos los trabajos?",
-    "sentenceEn": "Would you like to swap jobs?",
+    "es": "complicado",
+    "en": "complicated",
+    "say": "Esa es una pregunta muy complicada.",
+    "sentenceEn": "That's a very complicated question.",
     "options": [
      "criar",
-     "intercambiar",
+     "complicado",
      "portero"
     ],
     "unit": "s25"
    },
    {
     "type": "hear-choose",
-    "es": "divertir",
-    "en": "to entertain",
-    "say": "Espero que los dos se diviertan.",
-    "sentenceEn": "I hope you two have fun.",
+    "es": "periódico",
+    "en": "newspaper",
+    "say": "A él le gusta leer periódicos.",
+    "sentenceEn": "He likes to read newspapers.",
     "options": [
      "despedir",
-     "divertir",
+     "periódico",
      "recibir"
     ],
     "unit": "s20"
@@ -1075,81 +1075,315 @@
   "items": [
    {
     "type": "hear-choose",
-    "es": "hacha",
-    "en": "axe",
-    "say": "Jamás había utilizado un hacha hasta ahora.",
-    "sentenceEn": "Until now I've never used an axe.",
+    "es": "esquí",
+    "en": "skiing",
+    "say": "El esquí es mi deporte favorito.",
+    "sentenceEn": "Skiing is my favorite sport.",
     "options": [
      "conservatorio",
      "pizca",
-     "hacha"
+     "esquí"
     ],
     "unit": "s29"
    },
    {
     "type": "hear-choose",
-    "es": "judía",
-    "en": "bean",
-    "say": "Estoy plantando judías en mi jardín.",
-    "sentenceEn": "I am planting beans in my garden.",
+    "es": "pulsera",
+    "en": "bracelet",
+    "say": "Le regaló una pulsera de brillantes.",
+    "sentenceEn": "He gave her a diamond bracelet.",
     "options": [
      "cosmético",
      "merengue",
-     "judía"
+     "pulsera"
+    ],
+    "unit": "s29"
+   },
+   {
+    "type": "hear-choose",
+    "es": "geología",
+    "en": "geology",
+    "say": "No sé nada de geología.",
+    "sentenceEn": "I don't know anything about geology.",
+    "options": [
+     "costero",
+     "geología",
+     "inmersión"
     ],
     "unit": "s32"
    },
    {
     "type": "hear-choose",
-    "es": "infarto",
-    "en": "heart attack",
-    "say": "Ella parecía estar sufriendo un infarto.",
-    "sentenceEn": "She seemed to be suffering a heart attack.",
-    "options": [
-     "afecto",
-     "infarto",
-     "inmersión"
-    ],
-    "unit": "s27"
-   },
-   {
-    "type": "hear-choose",
-    "es": "desistir",
-    "en": "to give up",
-    "say": "Desistió de hacer el viaje.",
-    "sentenceEn": "He called off the trip.",
+    "es": "brújula",
+    "en": "compass",
+    "say": "No sé cómo ocupar esta brújula.",
+    "sentenceEn": "I don't know how to use this compass.",
     "options": [
      "traslado",
-     "desistir",
+     "brújula",
      "desodorante"
-    ],
-    "unit": "s41"
-   },
-   {
-    "type": "hear-choose",
-    "es": "bofetada",
-    "en": "slapped",
-    "say": "Le dio una bofetada.",
-    "sentenceEn": "She gave him a slap in the face.",
-    "options": [
-     "castaño",
-     "asta",
-     "bofetada"
     ],
     "unit": "s34"
    },
    {
     "type": "hear-choose",
-    "es": "ceja",
-    "en": "eyebrow",
-    "say": "Mi jefe me tiene entre ceja y ceja.",
-    "sentenceEn": "My boss has a grudge against me.",
+    "es": "mojada",
+    "en": "wet",
+    "say": "La toalla está mojada.",
+    "sentenceEn": "The towel is wet.",
     "options": [
-     "ceja",
+     "castaño",
+     "asta",
+     "mojada"
+    ],
+    "unit": "s31"
+   },
+   {
+    "type": "hear-choose",
+    "es": "hervir",
+    "en": "to boil",
+    "say": "El agua hierve a cien grados.",
+    "sentenceEn": "Water boils at 100 degrees.",
+    "options": [
      "conveniente",
-     "relatar"
+     "ballet",
+     "hervir"
     ],
     "unit": "s26"
+   },
+   {
+    "type": "hear-choose",
+    "es": "hormiga",
+    "en": "ant",
+    "say": "Tenemos hormigas en la cocina.",
+    "sentenceEn": "We have ants in the kitchen.",
+    "options": [
+     "finca",
+     "hormiga",
+     "tutorial"
+    ],
+    "unit": "s27"
+   },
+   {
+    "type": "hear-choose",
+    "es": "zumo",
+    "en": "juice",
+    "say": "Un poco de zumo, por favor.",
+    "sentenceEn": "Some juice, please.",
+    "options": [
+     "zumo",
+     "grúa",
+     "cóndor"
+    ],
+    "unit": "s31"
+   },
+   {
+    "type": "hear-choose",
+    "es": "monedero",
+    "en": "coin purse",
+    "say": "Ella encontró el monedero debajo del escritorio.",
+    "sentenceEn": "She found her purse under the desk.",
+    "options": [
+     "sucesor",
+     "monedero",
+     "cachorro"
+    ],
+    "unit": "s35"
+   },
+   {
+    "type": "hear-choose",
+    "es": "inconsciente",
+    "en": "unconscious",
+    "say": "Ella estuvo inconsciente por tres días.",
+    "sentenceEn": "She was unconscious for three days.",
+    "options": [
+     "pimienta",
+     "inconsciente",
+     "anticonceptivo"
+    ],
+    "unit": "s41"
+   },
+   {
+    "type": "hear-choose",
+    "es": "alergia",
+    "en": "allergy",
+    "say": "No sabía que tenías alergias.",
+    "sentenceEn": "I didn't know you had allergies.",
+    "options": [
+     "torreón",
+     "zapatero",
+     "alergia"
+    ],
+    "unit": "s29"
+   },
+   {
+    "type": "hear-choose",
+    "es": "patinaje",
+    "en": "skating",
+    "say": "Me encanta el patinaje sobre ruedas.",
+    "sentenceEn": "I love roller skating.",
+    "options": [
+     "cepillo",
+     "patinaje",
+     "sinagoga"
+    ],
+    "unit": "s35"
+   },
+   {
+    "type": "hear-choose",
+    "es": "lavadora",
+    "en": "washing machine",
+    "say": "¿Hay una lavadora en la casa?",
+    "sentenceEn": "Is there a washing machine in the house?",
+    "options": [
+     "almendra",
+     "lavadora",
+     "portar"
+    ],
+    "unit": "s33"
+   },
+   {
+    "type": "hear-choose",
+    "es": "comedia",
+    "en": "comedy",
+    "say": "Alquilamos una comedia romántica.",
+    "sentenceEn": "We rented a romantic comedy.",
+    "options": [
+     "salvavidas",
+     "sutil",
+     "comedia"
+    ],
+    "unit": "s37"
+   },
+   {
+    "type": "hear-choose",
+    "es": "roble",
+    "en": "oak",
+    "say": "Esta mesa está hecha de buen roble.",
+    "sentenceEn": "This table is made of good oak.",
+    "options": [
+     "roble",
+     "vomitar",
+     "rescate"
+    ],
+    "unit": "s40"
+   },
+   {
+    "type": "hear-choose",
+    "es": "reposar",
+    "en": "to rest",
+    "say": "Un anciano reposaba bajo un árbol.",
+    "sentenceEn": "An elderly person was resting under a tree.",
+    "options": [
+     "reposar",
+     "afeitar",
+     "escondite"
+    ],
+    "unit": "s32"
+   },
+   {
+    "type": "hear-choose",
+    "es": "ardilla",
+    "en": "squirrel",
+    "say": "¿Por qué os gustan tanto las ardillas?",
+    "sentenceEn": "Why do you like squirrels so much?",
+    "options": [
+     "ceguera",
+     "ardilla",
+     "moverse"
+    ],
+    "unit": "s32"
+   },
+   {
+    "type": "hear-choose",
+    "es": "telefónico",
+    "en": "telephone",
+    "say": "La llamada telefónica duró seis horas.",
+    "sentenceEn": "The telephone call lasted six hours.",
+    "options": [
+     "telefónico",
+     "brotar",
+     "rinoceronte"
+    ],
+    "unit": "s36"
+   },
+   {
+    "type": "hear-choose",
+    "es": "buzón",
+    "en": "mailbox",
+    "say": "Hay un buzón por esta calle.",
+    "sentenceEn": "There is a mailbox somewhere along this street.",
+    "options": [
+     "cuchara",
+     "buzón",
+     "ligamento"
+    ],
+    "unit": "s33"
+   },
+   {
+    "type": "hear-choose",
+    "es": "alivio",
+    "en": "relief",
+    "say": "Ella dio un suspiro de alivio.",
+    "sentenceEn": "She gave out a sigh of relief.",
+    "options": [
+     "batir",
+     "anticonceptivo",
+     "alivio"
+    ],
+    "unit": "s41"
+   },
+   {
+    "type": "hear-choose",
+    "es": "tribu",
+    "en": "tribe",
+    "say": "Por aquel entonces allí vivía una tribu salvaje.",
+    "sentenceEn": "A savage tribe lived there in those days.",
+    "options": [
+     "higuera",
+     "convencido",
+     "tribu"
+    ],
+    "unit": "s36"
+   },
+   {
+    "type": "hear-choose",
+    "es": "carpintero",
+    "en": "carpenter",
+    "say": "Esos tres hombres son carpinteros.",
+    "sentenceEn": "All three of those men are carpenters.",
+    "options": [
+     "pionero",
+     "demencia",
+     "carpintero"
+    ],
+    "unit": "s30"
+   },
+   {
+    "type": "hear-choose",
+    "es": "entretenimiento",
+    "en": "entertainment",
+    "say": "La música es una forma de entretenimiento.",
+    "sentenceEn": "Music is a form of entertainment.",
+    "options": [
+     "entretenimiento",
+     "cilindro",
+     "enemistad"
+    ],
+    "unit": "s38"
+   },
+   {
+    "type": "hear-choose",
+    "es": "práctico",
+    "en": "practical",
+    "say": "Tu sugerencia no tiene uso práctico.",
+    "sentenceEn": "Your suggestion is of no practical use.",
+    "options": [
+     "transportar",
+     "práctico",
+     "caricia"
+    ],
+    "unit": "s37"
    },
    {
     "type": "hear-choose",
@@ -1158,401 +1392,63 @@
     "say": "Le dejamos un poco de tarta.",
     "sentenceEn": "We left him some cake.",
     "options": [
-     "húmedo",
+     "vestíbulo",
      "tarta",
-     "tutorial"
+     "estancia"
     ],
     "unit": "s27"
-   },
-   {
-    "type": "hear-choose",
-    "es": "balde",
-    "en": "bucket",
-    "say": "El balde estaba lleno de agua.",
-    "sentenceEn": "The bucket was full of water.",
-    "options": [
-     "balde",
-     "grúa",
-     "cóndor"
-    ],
-    "unit": "s31"
-   },
-   {
-    "type": "hear-choose",
-    "es": "bañera",
-    "en": "bathtub",
-    "say": "Alguien la ahogó en la bañera.",
-    "sentenceEn": "Somebody had drowned her in the bathtub.",
-    "options": [
-     "fluir",
-     "bañera",
-     "cachorro"
-    ],
-    "unit": "s30"
-   },
-   {
-    "type": "hear-choose",
-    "es": "mermelada",
-    "en": "jam",
-    "say": "Ella hizo mermelada con las manzanas.",
-    "sentenceEn": "She made jam from the apples.",
-    "options": [
-     "pimienta",
-     "mermelada",
-     "anticonceptivo"
-    ],
-    "unit": "s31"
-   },
-   {
-    "type": "hear-choose",
-    "es": "anzuelo",
-    "en": "hook",
-    "say": "No tomes el anzuelo.",
-    "sentenceEn": "Don't take the bait.",
-    "options": [
-     "torreón",
-     "zapatero",
-     "anzuelo"
-    ],
-    "unit": "s35"
-   },
-   {
-    "type": "hear-choose",
-    "es": "flexible",
-    "en": "flexible",
-    "say": "Eres muy poco flexible.",
-    "sentenceEn": "You're too inflexible.",
-    "options": [
-     "cepillo",
-     "flexible",
-     "sinagoga"
-    ],
-    "unit": "s26"
-   },
-   {
-    "type": "hear-choose",
-    "es": "levadura",
-    "en": "yeast",
-    "say": "El pan se hace con harina, agua y levadura.",
-    "sentenceEn": "Bread is made from flour, water and yeast.",
-    "options": [
-     "almendra",
-     "levadura",
-     "portar"
-    ],
-    "unit": "s33"
-   },
-   {
-    "type": "hear-choose",
-    "es": "acatar",
-    "en": "to comply with",
-    "say": "Los soldados deben acatar órdenes.",
-    "sentenceEn": "Soldiers must follow orders.",
-    "options": [
-     "salvavidas",
-     "discreto",
-     "acatar"
-    ],
-    "unit": "s41"
-   },
-   {
-    "type": "hear-choose",
-    "es": "almendra",
-    "en": "almond",
-    "say": "¿Te comiste el resto de las almendras?",
-    "sentenceEn": "Did you eat the rest of the almonds?",
-    "options": [
-     "almendra",
-     "vomitar",
-     "rescate"
-    ],
-    "unit": "s30"
-   },
-   {
-    "type": "hear-choose",
-    "es": "zanja",
-    "en": "trench",
-    "say": "Me da miedo saltar la zanja.",
-    "sentenceEn": "I am afraid to jump over the ditch.",
-    "options": [
-     "zanja",
-     "afeitar",
-     "escondite"
-    ],
-    "unit": "s35"
-   },
-   {
-    "type": "hear-choose",
-    "es": "bombilla",
-    "en": "bulb",
-    "say": "¿Quién puede decirme cómo funciona una bombilla?",
-    "sentenceEn": "Who can tell me how a light bulb works?",
-    "options": [
-     "ceguera",
-     "bombilla",
-     "legislatura"
-    ],
-    "unit": "s32"
-   },
-   {
-    "type": "hear-choose",
-    "es": "discoteca",
-    "en": "discotheque",
-    "say": "Nos resultó difícil entrar en la discoteca.",
-    "sentenceEn": "We found it difficult to enter the disco.",
-    "options": [
-     "discoteca",
-     "brotar",
-     "rinoceronte"
-    ],
-    "unit": "s27"
-   },
-   {
-    "type": "hear-choose",
-    "es": "maligno",
-    "en": "evil",
-    "say": "Algunas personas son malignas.",
-    "sentenceEn": "Some people are evil.",
-    "options": [
-     "cuchara",
-     "maligno",
-     "ligamento"
-    ],
-    "unit": "s28"
-   },
-   {
-    "type": "hear-choose",
-    "es": "mandíbula",
-    "en": "jaw",
-    "say": "Me duele la mandíbula.",
-    "sentenceEn": "My jaw hurts.",
-    "options": [
-     "batir",
-     "anticonceptivo",
-     "mandíbula"
-    ],
-    "unit": "s28"
-   },
-   {
-    "type": "hear-choose",
-    "es": "porche",
-    "en": "porch",
-    "say": "He dejado todo en el porche.",
-    "sentenceEn": "I left everything on the porch.",
-    "options": [
-     "higuera",
-     "convencido",
-     "porche"
-    ],
-    "unit": "s36"
-   },
-   {
-    "type": "hear-choose",
-    "es": "herradura",
-    "en": "horseshoe",
-    "say": "Esta es una herradura hecha imán.",
-    "sentenceEn": "This is a horseshoe magnet.",
-    "options": [
-     "manuscrito",
-     "demencia",
-     "herradura"
-    ],
-    "unit": "s36"
-   },
-   {
-    "type": "hear-choose",
-    "es": "vibrar",
-    "en": "to vibrate",
-    "say": "Mi teléfono está vibrando.",
-    "sentenceEn": "My phone is vibrating.",
-    "options": [
-     "vibrar",
-     "cilindro",
-     "enemistad"
-    ],
-    "unit": "s29"
-   },
-   {
-    "type": "hear-choose",
-    "es": "conquistador",
-    "en": "conqueror",
-    "say": "Tenga usted cuidado con él; es un conquistador.",
-    "sentenceEn": "Be careful with him. He's a Don Juan.",
-    "options": [
-     "transportar",
-     "conquistador",
-     "caricia"
-    ],
-    "unit": "s28"
    },
    {
     "type": "hear-choose",
     "es": "murciélago",
     "en": "bat",
-    "say": "El niño lleva un murciélago bajo el brazo.",
-    "sentenceEn": "The boy has a bat under his arm.",
-    "options": [
-     "vestíbulo",
-     "murciélago",
-     "estancia"
-    ],
-    "unit": "s30"
-   },
-   {
-    "type": "hear-choose",
-    "es": "dique",
-    "en": "dam",
-    "say": "Vivo cerca del dique.",
-    "sentenceEn": "I live near the dike.",
+    "say": "¿Eso es un murciélago?",
+    "sentenceEn": "Is that a bat?",
     "options": [
      "patinaje",
-     "dique",
+     "murciélago",
      "escopeta"
     ],
     "unit": "s30"
    },
    {
     "type": "hear-choose",
-    "es": "berenjena",
-    "en": "aubergine",
-    "say": "Me encantan las berenjenas.",
-    "sentenceEn": "I love eggplant.",
+    "es": "bocadillo",
+    "en": "sandwich",
+    "say": "¿Tenía bocadillos para almorzar?",
+    "sentenceEn": "Did he have sandwiches for lunch?",
     "options": [
      "aparcamiento",
-     "berenjena",
+     "bocadillo",
      "válido"
-    ],
-    "unit": "s36"
-   },
-   {
-    "type": "hear-choose",
-    "es": "bocina",
-    "en": "horn",
-    "say": "Toca la bocina.",
-    "sentenceEn": "Honk the horn.",
-    "options": [
-     "ciervo",
-     "bocina",
-     "tejer"
-    ],
-    "unit": "s31"
-   },
-   {
-    "type": "hear-choose",
-    "es": "cóctel",
-    "en": "cocktail",
-    "say": "El cóctel de gambas estaba delicioso.",
-    "sentenceEn": "The prawn cocktail was delicious.",
-    "options": [
-     "atletismo",
-     "cóctel",
-     "denso"
-    ],
-    "unit": "s29"
-   },
-   {
-    "type": "hear-choose",
-    "es": "pulpo",
-    "en": "octopus",
-    "say": "¿Usted come pulpo?",
-    "sentenceEn": "Do you eat octopus?",
-    "options": [
-     "especificar",
-     "imparcial",
-     "pulpo"
-    ],
-    "unit": "s32"
-   },
-   {
-    "type": "hear-choose",
-    "es": "tambor",
-    "en": "drum",
-    "say": "Ese tambor tiene un sonido muy extraño.",
-    "sentenceEn": "That drum has a very strange sound.",
-    "options": [
-     "termo",
-     "tambor",
-     "títere"
-    ],
-    "unit": "s26"
-   },
-   {
-    "type": "hear-choose",
-    "es": "reciclar",
-    "en": "to recycle",
-    "say": "Esta tienda solía reciclar papel.",
-    "sentenceEn": "This shop uses only recycled paper.",
-    "options": [
-     "colgante",
-     "reciclar",
-     "garra"
     ],
     "unit": "s33"
    },
    {
     "type": "hear-choose",
-    "es": "jabón",
-    "en": "soap",
-    "say": "Ella gastó la pastilla de jabón.",
-    "sentenceEn": "She used up a bar of soap.",
+    "es": "lomo",
+    "en": "loin",
+    "say": "¿Le gusta el lomo de cerdo?",
+    "sentenceEn": "Do you like pork loin?",
     "options": [
-     "braga",
-     "jabón",
-     "bañera"
+     "ciervo",
+     "lomo",
+     "tejer"
     ],
-    "unit": "s27"
+    "unit": "s28"
    },
    {
     "type": "hear-choose",
-    "es": "barrer",
-    "en": "to sweep",
-    "say": "Me ordenó que barriera la habitación.",
-    "sentenceEn": "He ordered me to sweep the room.",
+    "es": "béisbol",
+    "en": "baseball",
+    "say": "A él le encanta el béisbol.",
+    "sentenceEn": "He really likes baseball.",
     "options": [
-     "barrer",
-     "vegetal",
-     "maligno"
+     "atletismo",
+     "béisbol",
+     "icono"
     ],
-    "unit": "s29"
-   },
-   {
-    "type": "hear-choose",
-    "es": "voleibol",
-    "en": "volleyball",
-    "say": "Estoy en la playa jugando voleibol.",
-    "sentenceEn": "I'm on the beach playing volleyball.",
-    "options": [
-     "hoguera",
-     "voleibol",
-     "mozo"
-    ],
-    "unit": "s34"
-   },
-   {
-    "type": "hear-choose",
-    "es": "persiana",
-    "en": "blind",
-    "say": "Cierra las persianas.",
-    "sentenceEn": "Close the blinds.",
-    "options": [
-     "moler",
-     "lenteja",
-     "persiana"
-    ],
-    "unit": "s34"
-   },
-   {
-    "type": "hear-choose",
-    "es": "afeitar",
-    "en": "to shave",
-    "say": "Algunos hombres se afeitan las piernas.",
-    "sentenceEn": "Some men shave their legs.",
-    "options": [
-     "afeitar",
-     "susurrar",
-     "alfabeto"
-    ],
-    "unit": "s35"
+    "unit": "s26"
    },
    {
     "type": "hear-choose",
@@ -1561,37 +1457,141 @@
     "say": "Mi hermana me plancha los pantalones.",
     "sentenceEn": "My sister irons my pants.",
     "options": [
-     "unicornio",
-     "exhortar",
+     "especificar",
+     "imparcial",
      "plancha"
     ],
     "unit": "s26"
    },
    {
     "type": "hear-choose",
-    "es": "empatía",
-    "en": "empathy",
-    "say": "Nada es más importante que la empatía.",
-    "sentenceEn": "Nothing is more important than empathy.",
+    "es": "pijama",
+    "en": "pajamas",
+    "say": "Algunas personas no usan pijamas.",
+    "sentenceEn": "Some people don't wear pajamas.",
     "options": [
-     "bañera",
-     "nervio",
-     "empatía"
+     "termo",
+     "pijama",
+     "títere"
+    ],
+    "unit": "s31"
+   },
+   {
+    "type": "hear-choose",
+    "es": "fax",
+    "en": "fax",
+    "say": "Recibí su fax el otro día.",
+    "sentenceEn": "I got your fax the other day.",
+    "options": [
+     "colgante",
+     "fax",
+     "garra"
+    ],
+    "unit": "s30"
+   },
+   {
+    "type": "hear-choose",
+    "es": "sucesor",
+    "en": "successor",
+    "say": "Tu sucesor ya ha sido escogido.",
+    "sentenceEn": "Your successor has already been chosen.",
+    "options": [
+     "braga",
+     "sucesor",
+     "bañera"
+    ],
+    "unit": "s40"
+   },
+   {
+    "type": "hear-choose",
+    "es": "baúl",
+    "en": "trunk, chest",
+    "say": "Pongamos esto en el baúl.",
+    "sentenceEn": "Let's put this in the trunk.",
+    "options": [
+     "baúl",
+     "vegetal",
+     "maligno"
+    ],
+    "unit": "s34"
+   },
+   {
+    "type": "hear-choose",
+    "es": "proyector",
+    "en": "projector",
+    "say": "El proyector no funciona.",
+    "sentenceEn": "The projector doesn't work.",
+    "options": [
+     "hoguera",
+     "proyector",
+     "mozo"
+    ],
+    "unit": "s34"
+   },
+   {
+    "type": "hear-choose",
+    "es": "semáforo",
+    "en": "traffic light",
+    "say": "Los semáforos funcionan todo el tiempo.",
+    "sentenceEn": "Traffic lights work all the time.",
+    "options": [
+     "moler",
+     "lenteja",
+     "semáforo"
     ],
     "unit": "s28"
    },
    {
     "type": "hear-choose",
-    "es": "astrónomo",
-    "en": "astronomer",
-    "say": "Los antiguos astrónomos encontraron constelaciones y les dieron nombres.",
-    "sentenceEn": "Ancient astronomers noticed constellations and gave them names.",
+    "es": "parabrisas",
+    "en": "windshield",
+    "say": "Deberías mantener el parabrisas limpio.",
+    "sentenceEn": "You should keep your windshield clean.",
     "options": [
-     "astrónomo",
+     "parabrisas",
+     "susurrar",
+     "alfabeto"
+    ],
+    "unit": "s35"
+   },
+   {
+    "type": "hear-choose",
+    "es": "pánico",
+    "en": "panic",
+    "say": "No quiero que entre en pánico.",
+    "sentenceEn": "I don't want you to panic.",
+    "options": [
+     "unicornio",
+     "amonestar",
+     "pánico"
+    ],
+    "unit": "s38"
+   },
+   {
+    "type": "hear-choose",
+    "es": "alambre",
+    "en": "wire",
+    "say": "Esta jaula está hecha de alambre.",
+    "sentenceEn": "This cage is made of wire.",
+    "options": [
+     "bañera",
+     "nervio",
+     "alambre"
+    ],
+    "unit": "s28"
+   },
+   {
+    "type": "hear-choose",
+    "es": "mantequilla",
+    "en": "butter",
+    "say": "Hacemos mantequilla a partir de leche.",
+    "sentenceEn": "We make butter from milk.",
+    "options": [
+     "mantequilla",
      "peluquería",
      "higo"
     ],
-    "unit": "s33"
+    "unit": "s27"
    }
   ]
  }

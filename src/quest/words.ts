@@ -9,6 +9,7 @@ import cur from "./data/curriculum.json";
 import picsJson from "./data/pics.json";
 import v5 from "./data/vocab5000.json";
 import atlas from "./data/pictos-atlas.json";
+import sentencesBest from "./data/sentences-best.json";
 import { VILLAGES } from "./villageData";
 
 /** `emoji` is "" for words with no honest picture: those are drilled with text-only questions. `u` = curriculum unit. */
@@ -144,6 +145,11 @@ export const ALL_WORDS: Word[] = (v5 as V5[]).map((r) => {
   const a = AT[r.id];
   return { id: o?.id ?? r.id, es: o?.es ?? r.es, en: o?.en ?? r.en, say: o?.say, emoji: a ? `pic:${a[0]}:${a[1]}` : (o?.emoji || r.emoji || ""), cat: o?.cat ?? r.topic ?? "", u: o?.u ?? r.u ?? BAND_UNIT[r.band], st: r.station };
 });
+/** One sense-checked example sentence per word (Tatoeba, CC BY 2.0 FR), spoken by the F5 voice; shown when a word is first met. */
+const SENT = new Map<string, { es: string; en: string }>();
+for (const r of v5 as V5[]) { const sx = (sentencesBest as Record<string, { es: string; en: string }>)[r.id]; if (sx) SENT.set(OLD_BY_ES.get(r.es.toLowerCase())?.id ?? r.id, sx); }
+export const sentenceOf = (id: string): { es: string; en: string } | undefined => SENT.get(id);
+export const allSentences = (): string[] => [...SENT.values()].map((x) => x.es);
 export const UNITS: Unit[] = [
   { id: MUNDO, cefr: "A0", title: "Palabras de mi mundo", n: mundo.length, verse: null },
   { id: ALDEAS, cefr: "A0", title: "Aldeas del camino", n: aldeas.length, verse: null },

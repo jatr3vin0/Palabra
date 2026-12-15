@@ -7,10 +7,11 @@ import { STATIONS, STATION_COUNT, roadLevelFor, stationWords } from "./stations"
 import { VillageScene } from "./village";
 import { LEVELS_PER_WORLD, WORLDS, levelKey, levelName, sel } from "./games/platformer";
 import { EXAMS, MISSIONS, OFFICIAL, type Mission } from "./missions";
+import { examInfo } from "./games/exam";
 import { VILLAGES, VILLAGE_BY_ID, type VObj, type Village } from "./villageData";
 import { GAMES, GAME_BY_ID } from "./games";
 import { Pic } from "./PicView";
-import { ALL_WORDS, BANDS, wordsForVillage, type Word } from "./words";
+import { ALL_WORDS, BANDS, sentenceOf, wordsForVillage, type Word } from "./words";
 import { T, chestLine, pieceLine, touchLine, upgradeLine, winLine } from "./spoken";
 import { canTravelOn, claimDaily, commit, currentUnit, ladder, markSeen, masteredCount, record, resetAll, route, S, setNoNew, stationProgress, teachSet, unlockedCount, weakWords, type Gear } from "./store";
 import { HERO_STAGES, heroStageOf, stageLine } from "./herostage";
@@ -481,6 +482,11 @@ export function QuestApp(): ReactNode {
                       );
                     })}
                   </div>
+                  {(() => { const cw = teach.words[Math.min(taught, teach.words.length - 1)]; const sx = cw && sentenceOf(cw.id); return sx ? (
+                    <button className="pointer-events-auto mt-3 w-full rounded-2xl bg-sky-50 px-4 py-2 text-left shadow active:scale-[0.98]" onClick={() => say(sx.es)}>
+                      <div className="text-[26px] font-bold text-slate-800">🔊 {sx.es}</div>
+                      {S().immersion < 2 && <div data-en className="text-[17px] font-semibold text-slate-500">{sx.en}</div>}
+                    </button>) : null; })()}
                   <div className="mt-3 text-[20px] font-semibold text-slate-500">Toca cada dibujo para oír la palabra.</div>
                   <div className="mt-3 flex justify-center gap-3">
                     <button className={BTN1} onClick={() => { stopSpeaking(); teach.words.forEach((w) => markSeen(w.id)); const g = teach.game; setTeach(null); startGame(g, undefined, undefined, teach.level ?? 1); }}>¡A jugar! ▶</button>
@@ -649,7 +655,7 @@ export function QuestApp(): ReactNode {
                     {OFFICIAL.map((m) => (
                       <button key={m.id} className={`rounded-2xl p-3 text-left shadow ${(S().exams ?? []).includes(m.exam!) ? "bg-emerald-100" : "bg-amber-100"}`} onClick={() => { setMissionsOpen(false); say(m.es); startGame(m.game, [], m); focusRef.current = null; missionRef.current = m; }}>
                         <div className="text-[28px] font-extrabold text-slate-800">{(S().exams ?? []).includes(m.exam!) ? "✅" : "🎓"} {m.es}</div>
-                        <div className="text-[16px] font-semibold text-slate-600">{m.exam === "A0" ? "41 preguntas · 33 para aprobar" : "50 preguntas · 40 para aprobar"} · sin ayudas ni armadura</div>
+                        <div className="text-[16px] font-semibold text-slate-600">{`${examInfo(m.exam!).n} preguntas · ${examInfo(m.exam!).pass} para aprobar`} · sin ayudas ni armadura</div>
                       </button>
                     ))}
                   </div>
