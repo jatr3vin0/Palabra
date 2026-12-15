@@ -1,3 +1,4 @@
+import {mission,onSurge,tier} from "./review";
 /**
  * BURBUJAS (Puzzle Bobble style). A cluster of coloured bubbles hangs from the ceiling. The prompt names a word; the right card loads
  * your cannon with a bubble, aim and shoot to pop 3+ of a colour (anything left hanging loose falls). A WRONG card costs a life AND the
@@ -17,20 +18,36 @@ const nbrs = (r: number, c: number): Array<[number, number]> => {
   return [[r, c - 1], [r, c + 1], [r - 1, c - 1 + o], [r - 1, c + o], [r + 1, c - 1 + o], [r + 1, c + o]];
 };
 
-export const burbujas: GameDef = {
+export const burbujas: GameDef = mission({
   id: "burbujas", mechanic: "bubble-shooter", name: { es: "Burbujas de Palabras", en: "Word Bubbles" }, icon: "🫧",
   howto: { es: "Elige la palabra correcta para cargar el cañón. Apunta y dispara: junta 3 burbujas del mismo color.", en: "Pick the right word to load the cannon. Aim and shoot: match 3 bubbles of a colour." },
-  goal: 7, theme: "water",
+  goal: 12, theme: "water",
   make(ctx: GameCtx) {
+    ctx.manualEnd=true;
+    const rank=tier(ctx);
+    let aiming=false;
+    const dots=[4,18],solid:number[]=[],warning=[14,10];
     let grid: Array<Array<number | null>> = [];
     let rd!: Round, phase: "ask" | "aim" | "fly" | "wait" = "ask", shot = { x: 360, y: 700, vx: 0, vy: 0, k: 0 }, loaded = 0, wait = 0, dead = new Set<string>();
     const falling: Array<{ x: number; y: number; vy: number; k: number }> = [];
     const popping: Array<{ x: number; y: number; k: number; t: number }> = [];
     const cardX = (i: number) => 99 + i * 174, CY = 860;
-    const nColors = () => (ctx.speed > 1.3 ? 5 : 4);
+    const stamps=COL.map(col=>{
+      const canvas=document.createElement("canvas");canvas.width=canvas.height=144;
+      const g=canvas.getContext("2d")!;g.scale(2,2);
+      const grad=g.createRadialGradient(22,16,2,39,41,39);
+      grad.addColorStop(0,"#ffffff");grad.addColorStop(.45,col);grad.addColorStop(.79,col);grad.addColorStop(1,"#122649");
+      g.fillStyle=grad;g.beginPath();g.arc(36,36,34,0,6.284);g.fill();
+      g.strokeStyle="#ffffffa8";g.lineWidth=3;g.stroke();g.beginPath();g.arc(37,36,26,.35,1.6);g.stroke();
+      return canvas
+    });
+    function bub(g:CanvasRenderingContext2D,x:number,y:number,k:number,a=1){
+      g.globalAlpha=a;g.drawImage(stamps[k],x-RAD,y-RAD,72,72);g.globalAlpha=1
+    }
+    const nColors = () => (rank>1?5:rank?4:3);
     const fillRows = (n: number) => { for (let r = 0; r < n; r++) grid.push(Array.from({ length: colsOf(r) }, () => Math.floor(Math.random() * nColors()))); };
     const reindex = () => { grid = grid.map((row, r) => { const want = colsOf(r); const out = row.slice(0, want); while (out.length < want) out.push(null); return out; }); };
-    fillRows(3);
+    fillRows(3+Math.min(2,rank));
     const spawn = () => { if (ctx.over) return; rd = ctx.round(4); dead = new Set(); phase = "ask"; };
     spawn();
 
@@ -46,9 +63,18 @@ export const burbujas: GameDef = {
         ctx.hurt(360, LINE);
         grid.splice(Math.max(0, MAXR - 3), grid.length);
       }
-      if (lowest() < 0) fillRows(3);
+      if (lowest() < 0) fillRows(3+Math.min(2,rank));
       while (grid.length && grid[grid.length - 1].every((k) => k == null) && grid.length > 3) grid.pop();
     };
+    onSurge(ctx,()=>{
+      const r=lowest();
+      if(r<0)return;
+      for(let i=0;i<grid[r].length;i++){
+        const k=grid[r][i];if(k==null)continue;
+        falling.push({x:cx(r,i),y:cy(r),vy:0,k});grid[r][i]=null
+      }
+      check()
+    });
     const attach = () => {
       // nearest empty cell to where the bubble stopped
       let best: [number, number] | null = null, bd = 1e9;
@@ -100,7 +126,7 @@ export const burbujas: GameDef = {
         for (const f of falling) { f.vy += 1800 * dt; f.y += f.vy * dt; }
         while (falling.length && falling[0].y > 1100) falling.shift();
         if (ctx.over) return;
-        if (phase === "wait") { wait -= dt; if (wait <= 0) { const cs = colorsLeft(); loaded = cs.length ? cs[Math.floor(Math.random() * cs.length)] : 0; phase = "aim"; } return; }
+        if (phase === "wait") { if((wait-=dt)<=0)phase="aim";return }
         if (phase !== "fly") return;
         const steps = 6;
         for (let i = 0; i < steps && phase === "fly"; i++) {
@@ -109,34 +135,35 @@ export const burbujas: GameDef = {
           if (shot.x > 720 - RAD) { shot.x = 720 - RAD; shot.vx = -Math.abs(shot.vx); }
           let hit = shot.y <= TOP + RAD;
           if (!hit) for (let r = 0; r < grid.length && !hit; r++) for (let c = 0; c < grid[r].length; c++) if (grid[r][c] != null && Math.hypot(cx(r, c) - shot.x, cy(r) - shot.y) < RAD * 1.75) { hit = true; break; }
-          if (hit) { attach(); if (!ctx.over) { phase = "wait"; wait = 0.5; spawn(); } }
+          if (hit) { attach(); if (!ctx.over) { if(ctx.progress===ctx.goal)ctx.finish(true);else spawn(); } }
         }
       },
       draw(g) {
         backdrop(g, ctx.W, ctx.H, "water", ctx.t);
         g.fillStyle = "rgba(10,40,90,.35)"; rr(g, 0, TOP - 6, 720, LINE - TOP + 56, 0); g.fill();
-        g.strokeStyle = "rgba(255,90,90,.8)"; g.lineWidth = 4; g.setLineDash([14, 10]); g.beginPath(); g.moveTo(0, LINE); g.lineTo(720, LINE); g.stroke(); g.setLineDash([]);
-        const bub = (x: number, y: number, k: number, a = 1) => {
-          g.save(); g.globalAlpha = a;
-          const gr = g.createRadialGradient(x - 10, y - 12, 4, x, y, RAD);
-          gr.addColorStop(0, "#fff"); gr.addColorStop(0.25, COL[k]); gr.addColorStop(1, COL[k]);
-          g.fillStyle = gr; g.beginPath(); g.arc(x, y, RAD - 2, 0, 6.283); g.fill();
-          g.strokeStyle = "rgba(0,0,0,.25)"; g.lineWidth = 2.5; g.stroke();
-          g.fillStyle = "rgba(255,255,255,.65)"; g.beginPath(); g.ellipse(x - 11, y - 14, 9, 5, -0.6, 0, 6.283); g.fill();
-          g.restore();
-        };
-        grid.forEach((row, r) => row.forEach((k, c) => { if (k != null) bub(cx(r, c), cy(r), k); }));
-        popping.forEach((p) => bub(p.x, p.y, p.k, Math.max(0, p.t / 0.35)));
-        falling.forEach((f) => bub(f.x, f.y, f.k, 0.9));
+        g.strokeStyle = "rgba(255,90,90,.8)"; g.lineWidth = 4; g.setLineDash(warning); g.beginPath(); g.moveTo(0, LINE); g.lineTo(720, LINE); g.stroke(); g.setLineDash(solid);
+        for(let r=0;r<grid.length;r++)for(let c=0;c<grid[r].length;c++){const k=grid[r][c];if(k!=null)bub(g,cx(r,c),cy(r),k)}
+        popping.forEach((p) => bub(g,p.x, p.y, p.k, Math.max(0, p.t / 0.35)));
+        falling.forEach((f) => bub(g,f.x, f.y, f.k, 0.9));
         // cannon
         g.fillStyle = "#37425e"; g.beginPath(); g.arc(360, 720, 46, 0, 6.283); g.fill();
         if (phase === "aim") {
           const a = Math.max(-2.95, Math.min(-0.19, Math.atan2(Math.min(-60, ctx.ptr.y - 700), ctx.ptr.x - 360)));
-          g.strokeStyle = "rgba(255,255,255,.75)"; g.lineWidth = 5; g.setLineDash([4, 18]); g.lineCap = "round";
-          g.beginPath(); g.moveTo(360, 700); g.lineTo(360 + Math.cos(a) * 420, 700 + Math.sin(a) * 420); g.stroke(); g.setLineDash([]);
-          bub(360, 700, loaded);
+          g.strokeStyle = "rgba(255,255,255,.75)"; g.lineWidth = 5; g.setLineDash(dots); g.lineCap = "round";
+          g.beginPath(); g.moveTo(360, 700); let x=360,y=700,vx=Math.cos(a)*14,vy=Math.sin(a)*14;
+          path:for(let i=0;i<185;i++){
+            x+=vx;y+=vy;
+            if(x<RAD||x>720-RAD){x=Math.max(RAD,Math.min(720-RAD,x));g.lineTo(x,y);vx=-vx}
+            if(y<=TOP+RAD)break;
+            for(let r=0;r<grid.length;r++){
+              if(Math.abs(cy(r)-y)>RAD*2)continue;
+              for(let c=0;c<grid[r].length;c++)if(grid[r][c]!=null&&Math.hypot(cx(r,c)-x,cy(r)-y)<RAD*1.75)break path;
+            }
+          }
+          g.lineTo(x,y);g.stroke();g.beginPath();g.arc(x,y,RAD-3,0,6.284);g.strokeStyle=COL[loaded];g.stroke(); g.setLineDash(solid);
+          bub(g,360, 700, loaded);
         }
-        if (phase === "fly") bub(shot.x, shot.y, shot.k);
+        if (phase === "fly") bub(g,shot.x, shot.y, shot.k);
         if (phase === "ask") {
           rd.options.forEach((w: Word, i: number) => {
             const x = cardX(i), isT = w.id === rd.target.id, d = dead.has(w.id);
@@ -154,11 +181,14 @@ export const burbujas: GameDef = {
           const i = rd.options.findIndex((w: Word, k: number) => Math.abs(p.x - cardX(k)) < 82 && Math.abs(p.y - CY) < 96 && !dead.has(w.id));
           if (i < 0) return;
           const w = rd.options[i];
-          if (w.id === rd.target.id) { ctx.answer(true, cardX(i), CY, w); const cs = colorsLeft(); loaded = cs.length ? cs[Math.floor(Math.random() * cs.length)] : 0; phase = "wait"; wait = 0.45; }
-          else { dead.add(w.id); ctx.answer(false, cardX(i), CY, w); if (!ctx.over) descend(); check(); }
+          if (w.id === rd.target.id) { ctx.answer(true, cardX(i), CY, w); const cs = colorsLeft(); loaded = cs.length ? cs[Math.floor(Math.random() * cs.length)] : 0; phase = "wait"; wait = 1.42; }
+          else { dead.add(w.id); ctx.answer(false,cardX(i),CY,rd.target); if(!ctx.over && lowest()<MAXR-1){descend();check()} }
           return;
         }
-        if (phase === "aim") fire(p);
+        if(phase==="aim")aiming=true;
+      },
+      up(p){if(aiming){aiming=false;fire(p)}} ,
+      hint(){ctx.sfx("flip");
       },
       dbg: () => ({ phase, rows: grid.length, target: rd.target.es }),
       solve() {
@@ -174,4 +204,4 @@ export const burbujas: GameDef = {
       },
     };
   },
-};
+});
