@@ -79,7 +79,7 @@ if a.only:  # test mode: arbitrary texts; the length prior is <orig>/x/<index>.m
 k, n = map(int, a.shard.split("/")); jobs = jobs[k::n]
 if a.limit: jobs = jobs[: a.limit]
 os.makedirs(a.out, exist_ok=True); resf = os.path.join(a.out, f"results-{k}.jsonl")
-done = {json.loads(l)["file"] for l in open(resf)} if os.path.exists(resf) else set()
+done = {r["file"] for r in map(json.loads, open(resf)) if r.get("ok")} if os.path.exists(resf) else set()  # only verified lines are done: failed ones are retried on the next run
 if a.state and os.path.exists(a.state):
     st = json.load(open(a.state)).get("clips", {})
     done |= {f for (_, t, f) in jobs if st.get(f, {}).get("status") == "f5" and st[f].get("text") == t}
