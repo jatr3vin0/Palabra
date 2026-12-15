@@ -144,7 +144,7 @@ export function expedition(
   const title = position + "  ·  " + realms[biome][0] + "   /   " + realms[biome][1];
   const banner = powers[gift] + "  ·  " + details[gift];
   const art = landscape(biome, seed);
-  if (art) setHorizon(c,art,biome);
+  if (art) setHorizon(c, art, biome);
   let active = false,
     elapsed = 0,
     earned = false,
@@ -261,7 +261,7 @@ export function expedition(
       const superButton = document.getElementById("pal-power");
       if (superButton) superButton.style.display = "none";
       const buttons = document.getElementById("pal-thumbs");
-      if (buttons) buttons.style.display = "none";
+      if (buttons) buttons.hidden = true;
     }
     c.sfx("jump");
   }
@@ -466,6 +466,10 @@ export function expedition(
         line(g, 360 + 125 * cos(a), 360 + 125 * sin(a), 360 + 405 * cos(a), 360 + 405 * sin(a), night, 11);
       }
     }
+    // Widen the arena in landscape without stretching its characters.
+    const projection = g.getTransform();
+    const aspect = Math.max(1, Math.abs(projection.a / projection.d));
+    const fit = 1 / aspect;
     const ink = realms[kind][5];
     if (kind === 9) {
       // Two echoes guard the crown while it sweeps the sides of the arena.
@@ -475,7 +479,7 @@ export function expedition(
           ey = 370 + sin(age * 2 + i * 3) * 42;
         line(g, bx, by, ex, ey, ink, 4);
         g.translate(ex, ey);
-        g.scale(0.48, 0.48);
+        g.scale(0.48 * fit, 0.48);
         guardian(g, echoes[i], reduced ? 0 : age, seed, hit);
         g.restore();
       }
@@ -483,7 +487,7 @@ export function expedition(
     g.save();
     g.translate(bx, by);
     const scale = final && phase === 2 ? 1.24 : 0.94;
-    g.scale(scale, scale);
+    g.scale(scale * fit, scale);
     guardian(g, kind, reduced ? 0 : age, seed, hit * 2);
     g.restore();
     g.fillStyle = "#070f27dc";
@@ -536,19 +540,29 @@ export function expedition(
       g.stroke();
     }
     if (!carrying && !done && (!flash || flash < 0.3) && (kind !== 8 || clock < 1.13 || clock > 2.7 || c.hintOn)) {
+      g.save();
+      g.translate(u, v);
+      g.scale(fit, 1);
+      g.translate(-u, -v);
       oval(g, u, v, 57, 57, "#fff18347");
       oval(g, u, v, 37, 37, "#53342a");
       star(g, u, v, 34, "#ffde56");
+      g.restore();
       ring(g, u, v, 43 + 3 * sin(7 * elapsed), fragment ? "#7ffaff" : "#fff8bd");
       if (fragment) line(g, u - 18, v - 18, u + 18, v + 18, "#bfffff", 10);
       if (hold > 0) ring(g, u, v, 55, "#6bffce", Math.min(1, hold / (kind === 6 ? 0.62 : 0.36)));
     }
     if (travel > 0) line(g, x, y, bx, by, "#fff49e", travel * 45);
     if (earned && gift === 5) ring(g, 720 - x, y, 31, "#7bffff");
-    oval(g, x, y, 29, 29, shock ? "#ff624c" : "#1a4674");
+    g.save();
+    g.translate(x, y);
+    g.scale(fit, 1);
+    oval(g, 0, 0, 29, 29, shock ? "#ff624c" : "#1a4674");
+    star(g, 0, 0, 21, carrying ? "#ffe26d" : "white");
+    g.restore();
     ring(g, x, y, 30, "#91fffd");
     if (armor) ring(g, x, y, 42, "#c3ff8d");
-    star(g, x, y, 21, carrying ? "#ffe26d" : "white");
+
     if (carrying) ring(g, x, y, 39, "#ffc844");
     if (kind === 3 && fragment) {
       g.fillStyle = "#98ebffd4";
@@ -560,8 +574,13 @@ export function expedition(
         const a = age * 1.9 + (i * tau) / life;
         const xx = bx + 127 * cos(a),
           yy = by + 98 * sin(a);
+        g.save();
+        g.translate(xx, yy);
+        g.scale(fit, 1);
+        g.translate(-xx, -yy);
         oval(g, xx, yy, 15, 15, "#352140");
         star(g, xx, yy, 13, ink);
+        g.restore();
       }
     }
     if (kind === 9 && life < 3) ring(g, bx, by, 108 + sin(age * 7) * 10, "#ffd66d");
