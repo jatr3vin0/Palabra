@@ -129,7 +129,7 @@ export const piramide = game(
         for (let i = 0; i < f.spots.length; i++) f.at(i, 140 + 220 * i, 756);
       },
       tap(p) {
-        if (p.y < 610 && row === 1 && p.y < 450) {
+        if (row === 1 && p.y < 450) {
           row = col = 0;
           hop = 0;
           return;
@@ -278,10 +278,19 @@ export const hamburguesa = game(
     let x = 90,
       y = 880,
       chef = 650,
+      jump = 0,
       drop = 0,
       side = 1;
     function go(i: number) {
       if (i >= 0 && !drop) {
+        // A second tap on the chosen layer vaults the moving chef.
+        if (f.selected === i) {
+          if (!jump) {
+            jump = 0.72;
+            c.sfx("jump");
+          }
+          return;
+        }
         f.selected = i;
         c.sfx("tick");
       }
@@ -291,6 +300,7 @@ export const hamburguesa = game(
         x = 90;
         y = 880;
         chef = 650;
+        jump = 0;
         drop = 0;
         side = 1;
         for (let i = 0; i < f.spots.length; i++) f.at(i, 360, 328 + 205 * i);
@@ -304,9 +314,11 @@ export const hamburguesa = game(
       },
       step(dt) {
         const p = f.spots[f.selected];
-        chef -= dt * 67;
+        jump = Math.max(0, jump - dt);
+        chef -= dt * (p && Math.abs(y - 607) < 60 ? 95 : 67);
         if (chef < 30) chef = 690;
-        if (!drop && Math.abs(chef - x) < 42 && Math.abs(y - 610) < 45) f.hurt(x, y);
+        if (!drop && Math.abs(chef - x) < 42 && Math.abs(y - 610) < 45 && Math.sin((Math.PI * jump) / 0.72) < 0.42)
+          f.hurt(x, y);
         if (!p) return;
         if (drop) {
           drop += dt * 670;
@@ -334,19 +346,26 @@ export const hamburguesa = game(
           const p = f.spots[i],
             h = p.y + 74 + (f.selected === i ? drop : 0);
           slab(g, 28, p.y + 76, 664, 17, "#263854");
-          slab(g, 212, h - 16, 296, 30, ["#ffb34e", "#7ec650", "#a54432"][i], 15);
+          slab(g, 212, h - 16, 296, 30, i === 0 ? "#ffb34e" : i === 1 ? "#7ec650" : "#a54432", 15);
           for (let j = 0; j < 7; j++) oval(g, 240 + j * 40, h - 10, 8, 4, "#ffe38a");
           f.item(g, i);
         }
         oval(g, 360, 939, 199, 23, "#fff5dc");
-        runner(g, x, y, f.age);
+        if (f.selected >= 0 && !drop && !jump && Math.abs(chef - x) < 200 && Math.abs(y - 607) < 100) {
+          const q = f.spots[f.selected];
+          ring(g, q.x, q.y, 66, "#ffe482");
+          line(g, q.x + 80, q.y + 18, q.x + 80, q.y - 22, "#fff", 6);
+          for (let k = -1; k <= 1; k += 2) line(g, q.x + 80, q.y - 22, q.x + 80 + k * 14, q.y - 5, "#fff", 6);
+        }
+        runner(g, x, y - 115 * Math.sin((Math.PI * jump) / 0.72), f.age);
         runner(g, chef, 607, f.age, "#ed5549");
         slab(g, chef - 26, 494, 52, 31, "white");
       },
       auto(i) {
-        if (f.selected < 0 && (i !== 1 || chef < 54)) go(i);
+        if (f.selected < 0) go(i);
+        else if (!jump && Math.abs(y - 607) < 74 && chef >= x && chef - x < 190) go(i);
       },
-      debug: () => ({ x, y, chef }),
+      debug: () => ({ x, y, chef, jump }),
     };
   },
 );
