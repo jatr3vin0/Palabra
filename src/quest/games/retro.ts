@@ -61,7 +61,7 @@ export const barriles: GameDef = mission({
       if (ctx.progress >= ctx.goal) return;
       rd = ctx.round(4);
       const lv = [1, 2, 3, 4].sort(() => Math.random() - 0.5);
-      prizes = rd.options.map((w: Word, i: number) => ({ w, L: lv[i], x: 100 + Math.random() * 520, got: false }));
+      prizes = rd.options.map((w: Word, i: number) => ({ w, L: lv[i], x: lv[i] === 4 ? 510 : 100 + Math.random() * 520, got: false }));
     };
     spawn();
     const jump = () => {
@@ -367,7 +367,7 @@ export const barriles: GameDef = mission({
           oval(g, X, Y + 2, 12, 18, "#ffda54");
         }
         if (!ctx.progress && P.L === 0)
-          txt(g, iron ? "sin martillo +8" : "reto · sin martillo", 364, 294, {
+          txt(g, iron ? "sin martillo +8" : "reto · sin martillo", 337, 294, {
             size: 20,
             color: "#ffe791",
             stroke: "#13223f",
@@ -435,7 +435,7 @@ export const barriles: GameDef = mission({
             return;
           }
         }
-        if (!ctx.progress && P.L === 0 && p.y < 315 && Math.abs(p.x - 360) < 136) {
+        if (!ctx.progress && P.L === 0 && p.y < 315 && Math.abs(p.x - 337) < 116) {
           iron = !iron;
           ctx.sfx("flip");
           return;
