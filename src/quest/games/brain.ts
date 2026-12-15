@@ -244,59 +244,79 @@ export const deletrea: GameDef = mission({
 });
 
 /* 15 ─ BANDEJAS: sort each word into the right basket ───────────────────── */
-export const bandejas: GameDef = {
+export const bandejas: GameDef = mission({
   id: "bandejas", mechanic: "sort-bins", name: { es: "Ordena el Mercado", en: "Sort the Market" }, icon: "🧺",
   howto: { es: "Arrastra cada cosa a su cesta, o toca la cesta.", en: "Drag each thing to its basket, or tap the basket." },
-  goal: 8, theme: "sunset",
+  goal: 10, theme: "sunset",
   make(ctx) {
     type Bin = { cat: string; x: number };
-    let bins: Bin[] = [], rd!: Round, item = { x: 360, y: 400, drag: false }, home = { x: 360, y: 420 };
-    const spawn = () => {
-      const present = [...new Set(ctx.pool().map((w) => w.cat))].filter((c) => !!CATS[c]).filter((c) => ctx.pool().filter((w) => w.cat === c).length >= 2);
-      const cats = bins.length ? bins.map((b) => b.cat) : shuffle(present).slice(0, 3);
-      if (!bins.length || Math.random() < 0.3) { bins = shuffle(present).slice(0, 3).map((cat, i) => ({ cat, x: 130 + i * 230 })); }
-      void cats;
-      rd = ctx.round(1, { mode: "w2p", from: ctx.pool().filter((w) => bins.some((b) => b.cat === w.cat)) });
-      item = { ...home, drag: false };
-    };
+    const rank=tier(ctx),pool=ctx.pool(),eligible=pool.filter(w=>CATS[w.cat]);
+    const cats=Object.keys(CATS);
+    let bins:Bin[]=[],rd:Round,item={x:360,y:420,drag:false},belt=0,brake=0,delivery=0,port=0;
+    function spawn(){
+      rd=ctx.round(1,{from:eligible.length?eligible:pool});
+      const key=rd.target.cat;
+      const other=shuffle(cats.filter(k=>k!==key)).slice(0,2);
+      bins=shuffle([...other,key]).map((cat,i)=>({cat,x:130+230*i}));
+      belt=0;item.x=92;item.y=420;item.drag=false
+    }
     spawn();
-    const choose = (b: Bin) => {
-      if (ctx.over) return;
-      const ok = b.cat === rd.target.cat;
-      ctx.answer(ok, b.x, 800);
-      if (ok) window.setTimeout(() => !ctx.over && spawn(), 600); else item = { ...home, drag: false };
-    };
-    const binAt = (p: { x: number; y: number }) => bins.find((b) => Math.abs(p.x - b.x) < 105 && p.y > 690);
+    onSurge(ctx,()=>{brake=6;belt=0});
+    function choose(b:Bin){
+      if(ctx.over||delivery>0)return;
+      item.drag=false;
+      const ok=b.cat===rd.target.cat;
+      ctx.answer(ok,b.x,800);
+      if(ok){port=b.x;delivery=2.75}else belt=0;
+    }
+    const binAt = (p: { x: number; y: number }) => bins.find((b) => Math.abs(p.x - b.x) < 105 && p.y > 665);
     return {
-      update(dt) { if (!item.drag) { item.x += (home.x - item.x) * Math.min(1, dt * 12); item.y += (home.y - item.y) * Math.min(1, dt * 12); } },
+      update(dt){
+        if(delivery>0){
+          delivery-=dt;
+          item.x+=(port-item.x)*Math.min(1,dt*4);
+          item.y+=(775-item.y)*Math.min(1,dt*3);
+          if(delivery<=0)spawn();
+          return
+        }
+        if((brake-=dt)<=0)belt+=dt/(12-rank*2);
+        if(belt>=1){ctx.hurt(605,460);belt=0;item.drag=false}
+        if(!item.drag){item.x=123+belt*474;item.y=425+5*Math.sin(ctx.t*6)}
+      },
       draw(g) {
-        backdrop(g, ctx.W, ctx.H, "sunset", ctx.t);
-        card(g, 200, 250, 320, 330, { fill: "#fff", fill2: "#fff1d6", r: 44 });
-        const t = rd.target;
-        g.save(); g.translate(item.x - 360, item.y - 420);
-        emoji(g, t.emoji, 360, 380, 150);
-        txt(g, t.es, 360, 505, { size: 52, color: "#1f2a44" });
-        g.restore();
-        for (const b of bins) {
-          const c = CATS[b.cat];
-          const hl = ctx.hintOn && b.cat === rd.target.cat ? "#ffd93d" : undefined;
-          card(g, b.x - 100, 700, 200, 200, { fill: "#c98f45", fill2: "#8a5a2c", border: "#e8c68e", r: 34, glow: hl });
-          emoji(g, c.emoji, b.x, 770, 76);
-          txt(g, c.es, b.x, 850, { size: 28, color: "#fff", stroke: "rgba(60,30,0,.7)", sw: 6 });
-          if (glossOn()) txt(g, c.en, b.x, 880, { size: 20, color: "#ffe9b8" });
+        backdrop(g,ctx.W,ctx.H,"sunset",ctx.t);
+        card(g,20,490,680,91,{fill:"#30455b",fill2:"#14263c",r:30});
+        for(let i=0;i<10;i++){
+          g.beginPath();g.arc(66+65*i,536,22,0,6.284);g.fillStyle="#8398a9";g.fill();
+          g.fillStyle="#16283f";g.fillRect(61+65*i+11*Math.cos(belt*48),531+11*Math.sin(belt*48),10,10)
+        }
+        g.fillStyle=brake>0?"#8defff":"#ffbf53";g.fillRect(32,601,656*(1-belt),10);
+        for(const b of bins){
+          const c=CATS[b.cat];
+          card(g,b.x-100,685,200,217,{fill:"#7d4a2d",fill2:"#392432",border:"#d9b173",r:18,glow:ctx.hintOn&&b.cat===rd.target.cat?"#ffe461":undefined});
+          for(let k=0;k<3;k++){g.fillStyle="#af6e3c";g.fillRect(b.x-91,701+23*k,182,18)}
+          txt(g,c?.es??b.cat,b.x,809,{size:27,color:"#fff"});
+          if(glossOn()&&c)txt(g,c.en,b.x,856,{size:20,color:"#ffdb9c"});
+        }
+        if(delivery<=0||delivery>1){
+          card(g,item.x-110,item.y-110,220,220,{fill:"#fff5ce",fill2:"#dfa453",r:14});
+          ctx.item(g,rd.target,rd.target.emoji?"w2p":"w2e",item.x,item.y-25,100);
+          ctx.item(g,rd.target,"p2w",item.x,item.y+65,65)
+        }else{
+          g.fillStyle="#9fffc9";g.fillRect(port-90,675,180*delivery,10)
         }
       },
       down(p) {
-        const b = binAt(p);
+        if(delivery>0)return;const b = binAt(p);
         if (b) return choose(b);
         if (Math.abs(p.x - item.x) < 140 && Math.abs(p.y - item.y) < 150) { item.drag = true; ctx.say(rd.target.es); }
       },
       move(p) { if (item.drag) { item.x = p.x; item.y = p.y - 40; } },
       up(p) { if (item.drag) { item.drag = false; const b = binAt(p); if (b) choose(b); } },
-      solve() { const b = bins.find((x) => x.cat === rd.target.cat); return b ? { x: item.x, y: item.y, to: { x: b.x, y: 800 } } : undefined; },
+      solve() { if(delivery>0)return;const b = bins.find((x) => x.cat === rd.target.cat); return b ? { x: item.x, y: item.y, to: { x: b.x, y: 800 } } : undefined; },
     };
   },
-};
+});
 
 export { simon } from "./chimes";
 
