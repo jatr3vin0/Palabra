@@ -1,3 +1,5 @@
+import { flipper } from "./table";
+import { adivina, crucigrama } from "./letters";
 import { bombas, buscaminas } from "./grid";
 import { selva, zona, misiles } from "./patrol";
 import { pompas, arcoiris, nieve } from "./islands";
@@ -15,6 +17,8 @@ import { aviones, campanas, capsulas, ciempies, defensor, modulo, rayo, tunel } 
 import { canon, escondidas, globos, pesca, topos } from "./tap";
 
 export const GAMES: GameDef[] = [
+  flipper,
+  adivina, crucigrama,
   bombas, buscaminas,
   selva, zona, misiles,
   pompas, arcoiris, nieve,

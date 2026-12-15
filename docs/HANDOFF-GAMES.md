@@ -111,13 +111,13 @@ Any new spoken text (game `name`, `howto`, prompt strings) must go through the v
 | arcoiris | bot-pass | 8/8 in 45s, flood and bridge traversal. |
 | nieve | bot-pass | 8/8 in 41s. |
 | selva | bot-pass | 8/8 in 33s, jump and duck. |
-| zona | built | Air patrol and ground targets. |
+| zona | bot-pass | 8/8 in 36s after fixing impact radius. |
 | misiles | bot-pass | 8/8 in 34s, harmless decoys. |
-| bombas | built | Crates and distance clues. |
-| buscaminas | built | Crates and distance clues. |
-| adivina | todo |  |
-| crucigrama | todo |  |
-| flipper | todo |  |
+| bombas | bot-pass | 8/8 in 56s. |
+| buscaminas | bot-pass | 8/8 in 34s. |
+| adivina | built | Registered and under test. |
+| crucigrama | built | Registered and under test. |
+| flipper | built | Registered and under test. |
 | ladrillos | todo |  |
 | calle | todo |  |
 | serpiente | todo |  |
