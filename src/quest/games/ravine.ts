@@ -416,6 +416,6 @@ export function ravine(c: GameCtx, radio = false) {
       if (Math.max(Math.abs(dx), Math.abs(dy)) > 34)
         input(Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? "left" : "right") : dy < 0 ? "up" : "down");
     },
-    dbg: () => ({ z, lane, aim, jump, slide, coins, turns, armor, ducks, vaults, next, pressure, impact }),
+    dbg: () => ({ gapText: Math.max(0,Math.ceil(finish-z))+" m left", z, lane, aim, jump, slide, coins, turns, armor, ducks, vaults, next, pressure, impact }),
   };
 }

@@ -370,6 +370,6 @@ export function ascent(c: GameCtx, radio = false) {
     dir(d: Dir) {
       if (d === "left" || d === "right") steer({ x: x + (d === "left" ? -91 : 91), y: 900 });
     },
-    dbg: () => ({ x, h, v, top, cam, home, bounces, drops, death, boosts, fragments, cleared: sleeping.size, ready }),
+    dbg: () => ({ gapText: Math.max(0,summit-top)+" ledges left", x, h, v, top, cam, home, bounces, drops, death, boosts, fragments, cleared: sleeping.size, ready }),
   };
 }

@@ -406,6 +406,6 @@ export function chase(c: GameCtx, radio = false) {
     down(p: Pt) {
       if (p.y >= 861) input(Math.floor(p.x / 180));
     },
-    dbg: () => ({ a, d, from, want, steps, eaten, tunnels, dead, map, left: dots.size, fright, wait, points, streak }),
+    dbg: () => ({ gapText: dots.size+" dots left", a, d, from, want, steps, eaten, tunnels, dead, map, left: dots.size, fright, wait, points, streak }),
   };
 }

@@ -337,6 +337,6 @@ export function glide(c: GameCtx, radio = false) {
     down(_: Pt) {
       flap();
     },
-    dbg: () => ({ y, v, z, shield, saves, ready, passed, home, dead, flaps, perfect, combo, air }),
+    dbg: () => ({ gapText: Math.max(0,total-passed)+" gates left", y, v, z, shield, saves, ready, passed, home, dead, flaps, perfect, combo, air }),
   };
 }

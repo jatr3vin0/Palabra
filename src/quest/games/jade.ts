@@ -581,7 +581,7 @@ export function jade(c: GameCtx, runes = false) {
       move(["left", "up", "down", "right"].indexOf(d));
     },
     solve: pilot,
-    dbg: () => ({
+    dbg: () => ({ gapText: left+" tiles left",
       marks,
       target: spell ? spell.options.indexOf(spell.target) : -1,
       freeze,

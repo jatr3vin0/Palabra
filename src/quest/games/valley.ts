@@ -700,7 +700,7 @@ export function patrol(c: GameCtx, radio = false) {
         releaseAt = time + 0.1;
       }
     },
-    dbg: () => ({
+    dbg: () => ({ gapText: Math.max(0,needed-saved)+" rescues left",
       x,
       y,
       vx,

@@ -965,7 +965,7 @@ export function flight(c: GameCtx, radio = false) {
       drag = undefined;
     },
     act: equip,
-    dbg: () => ({
+    dbg: () => ({ gapText: distance<END?Math.ceil(END-distance)+" m to core":core+" core HP",
       x,
       y,
       checkpoint,

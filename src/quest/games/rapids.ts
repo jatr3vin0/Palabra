@@ -367,6 +367,6 @@ export function rapids(c: GameCtx, radio = false) {
       }
     },
     act: launch,
-    dbg: () => ({ rock, beacon, weak, x, h, aim, power, home, jumps, landed, wet, flight, ox, oh, age, t }),
+    dbg: () => ({ gapText: Math.max(0,end-rock.n)+" stones left", rock, beacon, weak, x, h, aim, power, home, jumps, landed, wet, flight, ox, oh, age, t }),
   };
 }
