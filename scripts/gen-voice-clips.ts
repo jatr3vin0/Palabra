@@ -385,7 +385,9 @@ function assertPhonemeSanity(text: string, phonemes: string): void {
     ["copyright character name", /kopiɾa(?:it|jt)|kopiɾajt/u],
   ];
   for (const [label, re] of junk) {
-    if (re.test(p)) throw new Error(`phoneme sanity: ${label} in ${JSON.stringify(phonemes)}`);
+    // a line that really contains the word ("breve", "agudo", "tilde"…) legitimately sounds like the character name
+    const realWord: Record<string, RegExp> = { "breve character name": /breve/i, "acute character name": /agudo/i, "tilde character name": /tilde/i, "cedilla character name": /cedilla/i, "circumflex character name": /circunflejo/i };
+    if (re.test(p) && !realWord[label]?.test(text)) throw new Error(`phoneme sanity: ${label} in ${JSON.stringify(phonemes)}`);
   }
   if (/(?:^|\s)ɛne(?:\s|$)/u.test(p) && !/(?:^|[^\p{L}])n(?:$|[^\p{L}])/iu.test(text)) {
     throw new Error(`phoneme sanity: unexpected Latin letter-name "ene" in ${JSON.stringify(phonemes)}`);
