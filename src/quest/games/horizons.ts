@@ -205,7 +205,12 @@ export function guardian(g: G, k: number, t: number, seed: number, hit: number) 
 // Paint between the native sky and foreground so tiles, words and actors
 // keep their original contrast. The session owns this one cached image.
 const backdrops = new WeakMap<GameCtx,HTMLCanvasElement>()
-export function setHorizon(ctx:GameCtx,art:HTMLCanvasElement){
+const tones=new WeakMap<GameCtx,number>()
+export function tone(ctx:GameCtx,n:3|4|5){
+ return realms[tones.get(ctx)??0][n]
+}
+export function setHorizon(ctx:GameCtx,art:HTMLCanvasElement,k:number){
+  tones.set(ctx,k)
   backdrops.set(ctx,art)
 }
 export function horizon(g:G,ctx:GameCtx,opacity=.69){

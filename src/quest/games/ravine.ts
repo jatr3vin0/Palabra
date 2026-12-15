@@ -1,4 +1,4 @@
-import { horizon } from "./horizons";
+import { horizon, tone } from "./horizons";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import { T } from "../spoken";
@@ -263,13 +263,13 @@ export function ravine(c: GameCtx, radio = false) {
     sky.addColorStop(1, "#532b41");
     g.fillStyle = sky;
     g.fillRect(0, 0, 720, 1000);
-    horizon(g, c);
     oval(g, 465, 288, 84, 84, "#ffe9a3");
     for (let i = -1; i < 9; i++) {
       const x = i * 120 + 64 * Math.sin(z * 0.002 + i),
         y = 261 + 71 * Math.cos(i * 2);
       poly(g, i % 2 ? "#603d57" : "#a65353", x - 140, 750, x - 50, y, x + 46, y, x + 144, 750);
     }
+    horizon(g,c,.82);
     for (let i = 25; i >= 0; i--) {
       const d = i * 24 - (z % 24),
         k = scale(d),
@@ -280,7 +280,7 @@ export function ravine(c: GameCtx, radio = false) {
         b = Y(d + 24);
       poly(
         g,
-        (i + Math.floor(z / 24)) % 2 ? "#9b6048" : "#a56951",
+        (i + Math.floor(z / 24)) % 2 ? tone(c,3) : tone(c,4),
         a - 320 * kk,
         b,
         a + 320 * kk,
@@ -291,7 +291,7 @@ export function ravine(c: GameCtx, radio = false) {
         v,
       );
       for (const j of [-1, 1]) {
-        line(g, u + j * 318 * k, v, a + j * 318 * kk, b, "#ffc578", 10 * k);
+        line(g, u + j * 318 * k, v, a + j * 318 * kk, b, tone(c,5), 10 * k);
         if ((i + Math.floor(z / 24)) % 2) line(g, u + j * 106 * k, v, a + j * 106 * kk, b, "#e79563", 5 * k);
         if ((i + Math.floor(z / 24)) % 4 === 0) {
           const x = u + j * 354 * k;

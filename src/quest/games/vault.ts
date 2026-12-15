@@ -1,4 +1,4 @@
-import { horizon } from "./horizons";
+import { horizon, tone } from "./horizons";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
@@ -475,7 +475,7 @@ export function vault(c: GameCtx, radio = false) {
     for (let i = 0; i < N; i++) {
       const x = X(i),
         y = Y(i);
-      slab(g, x - 35, y - 35, 70, 70, i % 2 ? "#32305a" : "#2b2a50", 8);
+      slab(g, x - 35, y - 35, 70, 70, i % 2 ? tone(c,3) : "#10102a80", 8);
       if (wall[i] === 1) {
         slab(g, x - 33, y - 34, 66, 69, "#555b89");
         slab(g, x - 30, y - 32, 60, 51, "#8491bf");

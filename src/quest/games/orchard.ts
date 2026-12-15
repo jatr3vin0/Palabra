@@ -1,4 +1,4 @@
-import { horizon } from "./horizons";
+import { horizon, tone } from "./horizons";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import { T } from "../spoken";
@@ -374,10 +374,10 @@ export function orchard(c: GameCtx, radio = false) {
     for (let i = 0; i < 144; i++) {
       const x = X(i),
         y = Y(i);
-      g.fillStyle = (row(i) + i) % 2 ? "#234740" : "#20423e";
+      g.fillStyle = (row(i) + i) % 2 ? "#07122559" : "#08152d8a";
       g.fillRect(x - 28, y - 28, 56, 56);
       if (rocks.has(i)) {
-        slab(g, x - 27, y - 26, 54, 54, "#263339", 8);
+        slab(g, x - 27, y - 26, 54, 54, tone(c,3), 8);
         slab(g, x - 26, y - 26, 52, 43, "#748384", 8);
         line(g, x - 18, y - 18, x + 14, y - 18, "#b9c8b9", 5);
       }

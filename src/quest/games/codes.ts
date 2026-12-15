@@ -1,4 +1,4 @@
-import { horizon } from "./horizons";
+import { horizon, tone } from "./horizons";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import { T } from "../spoken";
@@ -362,7 +362,7 @@ export function codes(c: GameCtx, radio = false) {
           r = rows[j],
           active = j === rows.length && !wait;
         const k = r ? r.probe[i] : active ? entry[i] : "";
-        slab(g, x - w / 2 + 3, y - 22, w - 6, 44, r ? fill[r.result[i]] : active ? "#424b75" : "#242844", 10);
+        slab(g, x - w / 2 + 3, y - 22, w - 6, 44, r ? fill[r.result[i]] : active ? tone(c,4) : "#11163394", 10);
         if (k) label(g, k, x, y, 34, r && r.result[i] ? "#172442" : "#fff");
         if (i === cursor && active) line(g, x - w * 0.3, y + 21, x + w * 0.3, y + 21, "#68ffe2", 4);
       }
@@ -387,7 +387,7 @@ export function codes(c: GameCtx, radio = false) {
       const x = 51 + (j % 7) * 103,
         y = 645 + 101 * Math.floor(j / 7);
       const v = keys[j];
-      slab(g, x - 49, y - 48, 98, 96, j === 27 ? "#36c9ac" : v >= 0 ? fill[v] : "#30395b", 13);
+      slab(g, x - 49, y - 48, 98, 96, j === 27 ? "#36c9ac" : v >= 0 ? fill[v] : tone(c,3), 13);
       label(g, letters[j] ?? "OK", x, y, 33, j === 27 || v > 0 ? "#142333" : "#fff");
       if (focus === j) ring(g, x, y, 43, "#ffe68e");
     }

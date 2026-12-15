@@ -1,4 +1,4 @@
-import { horizon } from "./horizons";
+import { horizon, tone } from "./horizons";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import { T } from "../spoken";
@@ -284,7 +284,7 @@ export function rescue(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = "#15394d";
     g.fillRect(0, 0, 720, 1000);
-    horizon(g, c);
+    horizon(g,c,.9);
     for (let j = 0; j < 11; j++) oval(g, j * 76, 381 + Math.sin(t * 2 + j) * 9, 61, 35, "#2188a0");
     for (let j = 0; j < code.length; j++) {
       const w = 520 / code.length;
@@ -343,7 +343,7 @@ export function rescue(c: GameCtx, radio = false) {
     const word = mask();
     text(g, word.split("").join(" "), 360, 405, 43, wait ? (complete ? "#86fadb" : "#ffbc9a") : "#fff6d5");
     for (let i = 0; i < 3; i++) {
-      if (i !== 2 || writing) slab(g, 12 + i * 236, 459, 224, 99, writing ? "#2d6882" : "#234b60", 16);
+      if (i !== 2 || writing) slab(g, 12 + i * 236, 459, 224, 99, writing ? tone(c,4) : tone(c,3), 16);
       text(
         g,
         [

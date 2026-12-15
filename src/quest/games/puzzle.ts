@@ -1395,7 +1395,7 @@ function puzzle(v: Variant): GameDef {
         },
         draw(g) {
           scenery(g, ctx.t);
-          horizon(g, ctx);
+          horizon(g, ctx,.81);
           g.save();
           g.fillStyle = "rgba(10,16,40,.61)";
           rr(g, BX - 8, BY - 8, C * cs + 16, R * cs + 16, 14);

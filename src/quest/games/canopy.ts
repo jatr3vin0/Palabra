@@ -1,4 +1,4 @@
-import { horizon } from "./horizons";
+import { horizon, tone } from "./horizons";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import { thumbs, axes } from "./thumbs";
@@ -210,7 +210,7 @@ export function canopy(c: GameCtx, radio = false) {
   let prev = 0;
   for (let j = 0; j < 3; j++) {
     const base = section * j,
-      shift = ((j + level) % 4) * 43;
+      shift = ((j*43 + level*71) % 150);
     for (const pos of [base + 712 + shift, base + 1680 - shift]) {
       land.push({ x: prev, end: pos, y: floor });
       prev = pos + 119 + j * 14 + (level % 3) * 8;
@@ -578,7 +578,6 @@ export function canopy(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = "#23536a";
     g.fillRect(0, 0, 720, 1000);
-    horizon(g, c);
     oval(g, 515, 353, 104, 104, "#ffdb8e");
     for (let k = 0; k < 3; k++)
       for (let i = 0; i < 9; i++) {
@@ -590,6 +589,7 @@ export function canopy(c: GameCtx, radio = false) {
         oval(g, x + 37, v - 56, 67, 47, color);
         for (let l = 0; l < 3; l++) line(g, x + l * 34, v, x + l * 34, v + 80 + 40 * l, color, 6);
       }
+    horizon(g,c,.72);
     g.save();
     const view = axes(c).wide;
     const behind = (view - 1) * 163;
@@ -599,8 +599,8 @@ export function canopy(c: GameCtx, radio = false) {
       if (a.end > camera - behind && a.x < camera + 720 * view - behind) {
         const w = a.end - a.x;
         slab(g, a.x, a.y, w, a.y === floor ? 170 : 39, "#53384a");
-        slab(g, a.x, a.y - 5, w, 20, "#58c980");
-        line(g, a.x + 8, a.y, a.end - 8, a.y, "#afeb79", 6);
+        slab(g, a.x, a.y - 5, w, 20, tone(c,4));
+        line(g, a.x + 8, a.y, a.end - 8, a.y, tone(c,5), 6);
         for (let x = a.x + 14; x < a.end; x += 51) line(g, x, a.y + 20, x, a.y + 27, "#38935b", 9);
       }
     for (const a of logs) {

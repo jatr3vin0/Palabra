@@ -1,4 +1,4 @@
-import { horizon } from "./horizons";
+import { horizon, tone } from "./horizons";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import { T } from "../spoken";
@@ -320,7 +320,7 @@ export function garden(c: GameCtx, radio = false) {
       if (walls.has(n)) {
         const lock = gates.includes(n);
         slab(g, x - 30, y - 29, 60, 59, lock ? "#915933" : "#234d40", 7);
-        slab(g, x - 29, y - 30, 58, 50, lock ? "#e19a45" : "#498355", 9);
+        slab(g, x - 29, y - 30, 58, 50, lock ? "#e19a45" : tone(c,4), 9);
         if (lock) {
           ring(g, x, y - 9, 9, "#613e29");
           line(g, x, y - 2, x, y + 10, "#613e29", 7);
@@ -329,7 +329,7 @@ export function garden(c: GameCtx, radio = false) {
           oval(g, x + 9, y, 12, 9, "#5b9859");
         }
       } else {
-        g.fillStyle = seen.has(n) ? "#6f6349" : "#424541";
+        g.fillStyle = seen.has(n) ? "#6f6349ac" : "#0b13225e";
         g.fillRect(x - 30, y - 30, 60, 60);
         if (seen.has(n)) oval(g, x, y, 4, 4, "#e6bf82");
       }

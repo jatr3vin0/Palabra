@@ -660,7 +660,7 @@ export function mission(c: GameCtx, radio = false) {
     const shift = (t * 9) % 1100;
     g.drawImage(sky, 0, shift);
     g.drawImage(sky, 0, shift - 1100);
-    horizon(g, c, 0.42);
+    horizon(g, c, 0.57);
     for (let i = 0; i < 64; i++) {
       const X = (i * 337) % 720,
         Y = (i * 211 + t * (42 + (i % 5) * 26)) % 1000;

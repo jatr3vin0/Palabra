@@ -144,7 +144,7 @@ export function expedition(
   const title = position + "  ·  " + realms[biome][0] + "   /   " + realms[biome][1];
   const banner = powers[gift] + "  ·  " + details[gift];
   const art = landscape(biome, seed);
-  if (art) setHorizon(c,art);
+  if (art) setHorizon(c,art,biome);
   let active = false,
     elapsed = 0,
     earned = false,

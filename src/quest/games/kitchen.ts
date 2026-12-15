@@ -1,4 +1,4 @@
-import { horizon } from "./horizons";
+import { horizon, tone } from "./horizons";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import { T } from "../spoken";
@@ -379,8 +379,8 @@ export function kitchen(c: GameCtx, radio = false) {
     horizon(g, c);
     for (let i = 0; i < 5; i++) {
       const y = Y(i * width);
-      for (let j = 0; j < 12; j++) slab(g, j * 60 + 2, y - 95, 55, 78, (i + j) % 2 ? "#36223b" : "#39253d", 6);
-      slab(g, 15, y + 4, 690, 17, "#92546b", 6);
+      for (let j = 0; j < 12; j++) slab(g, j * 60 + 2, y - 95, 55, 78, (i + j) % 2 ? "#2515275c" : "#18133d81", 6);
+      slab(g, 15, y + 4, 690, 17, tone(c,4), 6);
       slab(g, 15, y, 690, 8, "#ffcd89", 4);
       for (const x of ladders[i] ?? []) {
         const u = X(x);
