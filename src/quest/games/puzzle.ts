@@ -284,7 +284,7 @@ function puzzle(v: Variant): GameDef {
       const port=(i:number)=>i?626:94
       const spawn = () => {
         if (ctx.over) return;
-        if(pid>=ctx.goal*2&&clears>0){ctx.finish(true);return}
+        if(pid>=ctx.goal*2&&(v.linked?!grid.some(row=>row.some(c=>c?.kind==="virus")):clears>0)){ctx.finish(true);return}
         if(!pid||charged&&pid%2===0&&ctx.progress<ctx.goal){rd=ctx.round(2);charged=false}
         swapped=false;spin=false;chainDepth=0;start()
       };
@@ -373,7 +373,10 @@ function puzzle(v: Variant): GameDef {
         if(!chainDepth)combo=0
         if(chainDepth&&!grid.some(row=>row.some(Boolean))){score+=2500;ctx.extraCoins+=5;ctx.fx.confetti(720)}
         panic=grid[2].some(Boolean);if(panic){slow=3;ctx.sfx("tick")}
-        v.refill?.(grid, ctx);
+        if(v.linked){
+          if(pid%4===0&&charged)sweep()
+          if(pid>=ctx.goal*3&&grid.some(row=>row.some(c=>c?.kind==="virus"))){ctx.finish(false);return}
+        }
         spawn();
       };
 
@@ -454,6 +457,10 @@ function puzzle(v: Variant): GameDef {
           card(g,30,252,126,112,{fill:swapped?"#465167":"#266993",fill2:"#15213e",r:17})
           txt(g,"reserva",93,274,{size:18,color:"#fff"})
           if(hold)for(const q of hold.cells)drawCell(g,v,q.cell,74+q.dc*21,310+q.dr*21,21)
+          if(v.linked){
+            txt(g,"dosis "+(ctx.goal*3-pid),95,430,{size:22,color:"#fff",stroke:"#112245",sw:4})
+            for(let r=0;r<R;r++)for(let c=0;c<C;c++){const a=grid[r][c];if(a)txt(g,"●▲■"[a.k],BX+(c+.5)*cs,BY+(r+.52)*cs,{size:14,color:"#fff",stroke:"#162038",sw:3})}
+          }
           if(v.id==="columnas")txt(g,"↺",92,447,{size:58,color:"#fff",stroke:"#122341",sw:5})
           if(!charged&&phase==="place")for(let i=0;i<2;i++){
             const w=rd.options[i],x=port(i)
