@@ -285,3 +285,6 @@ Owner found "pared" showed bricks (an old emoji). All 2,965 pictogram words were
 ## Builder B checkpoint · 2026-12-15 · games-b only
 
 The 15 new games are appended after the original 40 to preserve mission pack assignments. Builder B upgraded 25 existing games, including capsulas and defensor. See [the status board](HANDOFF-GAMES.md#8-status-board-builder-b-updates) for individual browser results and [integration requests](REQUESTS-B.md) for the shared shooter prompt and remaining audio checks. This branch still includes the eight games assigned to Builder A for removal. Builder A owns kits, missions, final voice generation and integration. Physical phone testing and owner approval remain open. No merge or deployment.
+
+### 9i. Game ownership (owner decision, 2026-12-15)
+Builder B finished its 40 games. The owner is giving Builder A's 15 games to Builder B for an upgrade pass (brief: `docs/HANDOFF-REVIEW-A-GAMES.md`, branch `games-b-review` cut from `games-integration`). While B holds them, Builder A does **not** edit those 15 games' files (`platformer.ts`, `arcade.ts` carrera, `brain.ts` deletrea/frases/parejas/conecta/bandejas, `puzzle.ts`, `burbujas.ts`, `retro.ts`). When B returns them, Builder A reviews the diff and takes **all 55 games** back (integration, station assignment, final test passes, owner play-test).
