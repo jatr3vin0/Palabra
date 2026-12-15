@@ -1,5 +1,5 @@
 import { setPiece } from "./scenery";
-import { mission, onSurge, tier } from "./review";
+import { stageIndex, mission, onSurge, tier } from "./review";
 import { T } from "../spoken";
 import { person, pilgrimLook, card, clamp, rr, shuffle, txt } from "../draw";
 import type { GameDef, Round } from "../engine";
@@ -33,7 +33,7 @@ export const parejas: GameDef = mission({
       done: boolean;
       flash: number;
     };
-    const rank = tier(ctx);
+    const chapter = stageIndex(ctx), rank = tier(ctx);
     let duel = false,
       player = 1,
       mist = 0,
@@ -65,10 +65,10 @@ export const parejas: GameDef = mission({
       clock = 0;
       mist = 0;
       remembered.clear();
-      treasureTime = 8;
+      treasureTime = [8,12,7,9,6,10,5,8,6,4][chapter];
       preview = Math.max(0.7, 2.6 - 0.48 * rank - 0.12 * (board - 1)) + (lantern ? 1.1 : 0);
       lantern = 0;
-      const rd = ctx.round(Math.min(ctx.goal - ctx.progress, 3 + rank), { speak: false });
+      const rd = ctx.round(Math.min(ctx.goal - ctx.progress, [3,4,3,4,5,4,5,6,5,6][chapter]), { speak: false });
       ctx.setPrompt({ say: T.pairs, es: T.pairs, en: "Find the pairs" });
       ctx.say(T.pairs);
       treasure = rd.target.id;
@@ -81,7 +81,7 @@ export const parejas: GameDef = mission({
       cards = raw.map((c, i) => ({
         ...c,
         seenBy: 0,
-        hazard: i === 1 && rank >= 1 ? 1 : i === 4 ? 2 : i === 5 ? 3 : 0,
+        hazard: i === (chapter + board) % raw.length && chapter >= 2 ? 1 : i === (chapter + 4) % raw.length ? 2 : i === (chapter + 5) % raw.length ? 3 : 0,
         x: 40 + (i % 3) * 215,
         y: 244 + Math.floor(i / 3) * 179,
         open: 0,
@@ -190,7 +190,7 @@ export const parejas: GameDef = mission({
             rival = 0.25;
           }
           if ((shuffleIn -= dt) <= 0 && !first && lock <= 0) {
-            shuffleIn = 30 - rank * 5;
+            shuffleIn = 30 - rank * 5 - (chapter % 3) * 4;
             const active = cards.filter((c) => !c.done);
             if (active.length > 1) {
               const a = active[0],
@@ -323,8 +323,8 @@ export const conecta: GameDef = mission({
   goal: 12,
   theme: "meadow",
   make(ctx) {
-    const rank = tier(ctx),
-      size = 5 + rank,
+    const chapter = stageIndex(ctx), rank = tier(ctx),
+      size = [5,6,5,6,7,6,7,8,7,8][chapter],
       unit = 640 / size,
       N = size * size;
     const X = (i: number) => 40 + ((i % size) + 0.5) * unit,
@@ -377,7 +377,8 @@ export const conecta: GameDef = mission({
       for (let i = 0; i < N; i++) {
         const row = Math.floor(i / size),
           col = row % 2 ? size - 1 - (i % size) : i % size;
-        order.push(board % 2 ? row * size + col : col * size + row);
+        const tile=(board+chapter)%2 ? row * size + col : col * size + row;
+        order.push(chapter%3===2?N-1-tile:tile);
       }
       barriers.clear();
       valves.clear();
@@ -393,7 +394,7 @@ export const conecta: GameDef = mission({
       repair = board % 3 === 1 && board > 1;
       decoy = rd.options.length > 4 ? (barriers.values().next().value ?? -1) : -1;
       rail = 3;
-      lightning = 16 - rank * 2;
+      lightning = 17 - rank * 2 - chapter % 3 * 2;
       struck = false;
       chargedLine = -1;
       paths = [];
@@ -708,7 +709,7 @@ export const deletrea: GameDef = mission({
       wr = 0,
       wait = 0,
       reveal = false;
-    const rank = tier(ctx);
+    const chapter = stageIndex(ctx), rank = tier(ctx);
     const suit = uniform();
     let relay = false,
       mimic: Tile | undefined,
@@ -772,7 +773,7 @@ export const deletrea: GameDef = mission({
       feet = 852;
       guard = 0;
       const keys = word.slice();
-      for (let i = 0; i < rank && keys.length < 10; i++) keys.push("rst"[i]);
+      for (let i = 0; i < [0,1,2,1,3,2,3,4,3,5][chapter] && keys.length < 10; i++) keys.push("rstln"[(i+chapter)%5]);
       filled = 0;
       wr = 0;
       reveal = false;
@@ -885,7 +886,7 @@ export const deletrea: GameDef = mission({
         veil -= dt;
         boost -= dt;
         if (wait <= 0 && boost <= 0) {
-          stone += (dt * (guard > 0 ? 1.6 : 1)) / (17 - rank * 2);
+          stone += (dt * (guard > 0 ? 1.6 : 1)) / (18 - rank * 2 - chapter % 3);
           if (stone >= 1) {
             traps++;
             ctx.hurt(runner, feet - 50);
@@ -1113,7 +1114,7 @@ export const bandejas: GameDef = mission({
   theme: "sunset",
   make(ctx) {
     const scenery = setPiece("bandejas");
-    const rank = tier(ctx),
+    const chapter = stageIndex(ctx), rank = tier(ctx),
       timer = [0, 0, 0],
       suit = uniform();
     ctx.goal = Math.max(ctx.goal, 18);
@@ -1155,12 +1156,12 @@ export const bandejas: GameDef = mission({
       offer = inspector || day % 2 ? -1 : 1;
       bargain = 0;
       conveyor = -1;
-      blocked = !inspector && day % 3 === 0 ? 1 : -1;
+      blocked = !inspector && (day + chapter) % 3 === 0 ? (1 + chapter) % 3 : -1;
       wave = ctx.round(3, { speak: false });
       order.splice(0, 3, ...shuffle([0, 1, 2]));
       for (let i = 0; i < 3; i++) {
         qty[i] =
-          i >= ctx.goal - ctx.progress ? 0 : inspector ? 1 : Math.min(4, 1 + (i === 1 ? rank : 0) + ((i + day) % 3));
+          i >= ctx.goal - ctx.progress ? 0 : inspector ? 1 : Math.min(4, 1 + (i === (1+chapter)%3 ? rank : 0) + ((i + day + chapter) % 3));
         timer[i] = 1;
         age[i] = 0;
       }
@@ -1448,7 +1449,7 @@ export const frases: GameDef = mission({
   make(ctx) {
     const scenery = setPiece("frases");
     type T = { s: string; x: number; y: number; used: boolean; shake: number };
-    const rank = tier(ctx);
+    const chapter = stageIndex(ctx), rank = tier(ctx);
     const codes = new Set<string>();
     let opponent = 0,
       perfectOrders = 0,
@@ -1484,16 +1485,16 @@ export const frases: GameDef = mission({
       wait = 0,
       reveal = false;
     const spawn = () => {
-      const list = phrases.filter((p) => p.es.split(" ").length <= 3 + rank + Math.floor(ctx.progress / 3));
+      const list = phrases.filter((p) => p.es.split(" ").length <= 3 + rank + Math.floor((ctx.progress + chapter%3) / 3));
       const rd = ctx.round(rank ? 2 : 1, { from: list.length >= 2 ? list : phrases, mode: "w2e", speak: false });
       ph = rd.target;
       channel = 100 + ((agents * 133 + ph.es.length * 21) % 520);
-      dial = 65;
+      dial = 65 + (chapter * 67) % 521;
       tuned = false;
       trace = 0;
       message = "";
       signal = 0;
-      swap = 6;
+      swap = 7 - chapter % 3 * 1.4;
       step = 0;
       words = ph.es.split(" ");
       filled = 0;
