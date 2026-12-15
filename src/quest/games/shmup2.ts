@@ -28,18 +28,20 @@ function scroller(o: {
     make(ctx: GameCtx) {
       // along = the axis the enemies travel on (y when vertical, x when horizontal); across = the other axis
       const xy = (a: number, c: number) => (vertical ? { x: c, y: a } : { x: a, y: c });
-      const ship = { a: vertical ? 900 : 120, c: vertical ? 360 : 600, face: 1 };
+      const ship = { a: vertical ? 900 : o.dir === "d" ? 360 : 100, c: vertical ? 360 : 600, face: 1 };
       let rd!: Round, en: Sc[] = [], bu: Bu[] = [], cool = 0, wait = 0, inv = 0, power = 0, aim: { x: number; y: number } | null = null;
+      let clock = 0, keyboard = false, armed = false, steady = 0;
       const target = () => en.find((e) => !e.dead && e.w.id === rd.target.id);
       const alive = () => en.filter((e) => !e.dead);
       const lanes = () => (vertical ? [110, 270, 450, 610] : [330, 480, 630, 780]);
       const spawn = () => {
         rd = ctx.round(4);
+        bu.length = 0; clock = steady = 0; armed = false; aim = null;
         const ls = lanes().sort(() => Math.random() - 0.5);
         en = rd.options.map((w, i) => {
           const side = o.dir === "d" ? (i % 2 ? 1 : -1) : -1;
-          const a0 = vertical ? TOP - 70 : o.dir === "h" || side > 0 ? 790 : -70;
-          return { w, a: a0, c: ls[i], c0: ls[i], spd: (130 + i * 10) * ctx.speed, ph: i * 1.3, dead: 0, delay: i * 0.55, side };
+          const a0 = vertical ? TOP - 60 : o.dir === "h" || side > 0 ? 785 : -65;
+          return { w, a: a0, c: ls[i], c0: ls[i], spd: (o.dir === "d" ? 47 : 82) + i * 3, ph: i * 1.3, dead: 0, delay: i * 0.12, side };
         });
       };
       const shoot = (da: number, dc: number) => { bu.push({ a: ship.a, c: ship.c, va: da * 1250, vc: dc * 1250, life: 1.3 }); };
@@ -48,10 +50,12 @@ function scroller(o: {
       return {
         update(dt) {
           if (ctx.over) return;
-          if (wait > 0) { wait -= dt; if (wait <= 0) spawn(); return; }
+          dt *= ctx.speed; clock += dt;
+          if (wait > 0) { for (const e of en) e.dead += dt; wait -= dt; if (wait <= 0) spawn(); return; }
           inv = Math.max(0, inv - dt); cool -= dt;
           const hx = (ctx.held("right") ? 1 : 0) - (ctx.held("left") ? 1 : 0), hy = (ctx.held("down") ? 1 : 0) - (ctx.held("up") ? 1 : 0);
-          const ptrC = vertical ? ctx.ptr.x : ctx.ptr.y;
+          if (hx || hy) armed = true;
+          const ptrC = keyboard ? ship.c : vertical ? ctx.ptr.x : ctx.ptr.y;
           // --- the ship
           if (o.dir === "d") {
             if (hx) ship.face = hx;
@@ -63,7 +67,11 @@ function scroller(o: {
             ship.c = clamp(ship.c + (hy ? hy * 760 * dt : clamp(ptrC - ship.c, -1700 * dt, 1700 * dt)), TOP + 40, BOT - 50);
           }
           const rate = o.power ? Math.max(0.12, 0.3 - power * 0.03) : 0.26;
-          if (cool <= 0) {
+          // Suppress fire while crossing other lanes or waiting for a fresh gesture.
+          const moving = o.dir === "d" ? (aim ? Math.abs(aim.y - ship.c) > 18 : hy !== 0)
+            : vertical ? hx || Math.abs(ptrC - ship.c) > 18 : hy || Math.abs(ptrC - ship.c) > 18;
+          steady = moving ? 0 : steady + dt;
+          if (armed && clock >= 2.95 && steady >= 0.16 && cool <= 0) {
             cool = rate;
             const f = o.dir === "d" ? ship.face : vertical ? -1 : 1;
             if (o.dir === "d") shoot(f, 0);
@@ -77,10 +85,10 @@ function scroller(o: {
           for (const e of en) {
             if (e.dead) { e.dead += dt; continue; }
             if (e.delay > 0) { e.delay -= dt; continue; }
-            if (o.dir === "d") e.a += (ship.a - e.a > 0 ? 1 : -1) * e.spd * 0.38 * dt * (Math.abs(ship.a - e.a) > 20 ? 1 : 0);
+            if (o.dir === "d") e.a += (ship.a - e.a > 0 ? 1 : -1) * e.spd * dt * (Math.abs(ship.a - e.a) > 20 ? 1 : 0);
             else e.a += (vertical ? 1 : -1) * e.spd * dt;
-            const sw = o.pattern === "sine" ? Math.sin(ctx.t * 2.1 + e.ph) * 90 : o.pattern === "zig" ? (Math.abs(((ctx.t * 1.4 + e.ph) % 2) - 1) * 2 - 1) * 110 : 0;
-            e.c = o.dir === "d" ? e.c + clamp(ship.c - e.c, -55 * dt, 55 * dt) : clamp(e.c0 + sw, vertical ? 50 : TOP + 40, vertical ? 670 : BOT - 40);
+            const sw = o.pattern === "sine" ? Math.sin(clock * 1.6 + e.ph) * 22 : o.pattern === "zig" ? (Math.abs(((clock * 0.85 + e.ph) % 2) - 1) * 2 - 1) * 24 : 0;
+            e.c = o.dir === "d" ? e.c0 + Math.sin(clock + e.ph) * 18 : clamp(e.c0 + sw, vertical ? 50 : TOP + 40, vertical ? 670 : BOT - 40);
           }
           // --- shots meet words
           for (const b of bu) for (const e of en) {
@@ -90,7 +98,7 @@ function scroller(o: {
             b.life = 0; e.dead = 0.001;
             const ok = e.w.id === rd.target.id;
             ctx.answer(ok, p.x, p.y);
-            if (ok) { power = Math.min(8, power + 1); clear(0.9); }
+            if (ok) { power = Math.min(8, power + 1); clear(1.05); return; }
             break;
           }
           bu = bu.filter((b) => b.life > 0);
@@ -147,16 +155,19 @@ function scroller(o: {
             if (o.pod && !vertical) { g.fillStyle = "#ffb347"; g.shadowColor = "#ffb347"; g.shadowBlur = 16; g.beginPath(); g.arc(s.x + 62, s.y, 16, 0, 6.283); g.fill(); g.shadowBlur = 0; }
           }
           if (o.power) { for (let k = 0; k < 8; k++) { g.fillStyle = k < power ? "#ffd84a" : "rgba(255,255,255,.25)"; rr(g, 215 + k * 36, 962, 30, 14, 5); g.fill(); } }
-          txt(g, o.dir === "d" ? "Palanca: volar · Toca: subir o bajar" : "Arrastra la nave", 360, 988, { size: 22, color: "rgba(255,255,255,.75)" });
+          g.fillStyle = "#14264e"; g.fillRect(210, 945, 300, 8);
+          g.fillStyle = armed ? "#70f5eb" : "#ffd565";
+          g.fillRect(210, 945, 300 * Math.min(clock / 2.95, 1), 8);
         },
-        down(p) { if (o.dir === "d") aim = { x: p.x, y: p.y }; },
-        move(p) { if (aim) aim = { x: p.x, y: p.y }; },
-        up() { aim = null; },
+        down(p) { keyboard = false; armed = true; if (o.dir === "d") aim = p; },
+        move(p) { keyboard = false; armed = true; if (aim) aim = p; },
+        dir() { keyboard = true; aim = null; armed = true; },
+        hint() { ctx.sfx("tick"); },
         solve() {
           const t = target();
-          if (!t || t.delay > 0 || wait > 0) return undefined;
+          if (!t || clock < 0.6 || wait > 0) return undefined;
           const p = xy(t.a, t.c);
-          return o.dir === "d" ? { x: ship.a + Math.sign(t.a - ship.a || 1) * 200, y: p.y } : p;
+          return o.dir === "d" ? { x: t.a < ship.a ? 145 : 575, y: p.y } : vertical ? { x: p.x, y: 550 } : { x: 430, y: p.y };
         },
         dbg() { const t = target(); return { target: t && xy(t.a, t.c), ship: { ...ship }, power }; },
       };
@@ -186,13 +197,13 @@ export const modulo = scroller({
 });
 export const capsulas = scroller({
   id: "capsulas", mechanic: "horizontal-shooter-power", es: "Cápsulas de Poder", en: "Power Capsules", icon: "💊",
-  howEs: "Sube y baja con el dedo. Cada acierto mejora tu nave. Dispara a la cápsula correcta.", howEn: "Slide your finger up and down. Each right answer powers up your ship. Shoot the right capsule.",
+  howEs: "Arrastra y apunta a la cápsula correcta para mejorar tu nave.", howEn: "Drag to shoot the right capsule and upgrade your ship.",
   theme: "desert", goal: 8, dir: "h", look: "capsule", hue: "#ff9d4a", power: true, pattern: "zig",
 });
 export const defensor = scroller({
   id: "defensor", mechanic: "defender", es: "Defensor del Valle", en: "Valley Defender", icon: "🛡️",
-  howEs: "La palanca vuela la nave y dispara hacia donde miras. Derriba a quien lleva la palabra correcta.", howEn: "The stick flies your ship and it fires the way you face. Shoot the lander with the right word.",
-  theme: "sunset", goal: 7, dir: "d", look: "lander", hue: "#9cff6b", pattern: "straight",
+  howEs: "Toca a la izquierda o derecha para disparar a la palabra.", howEn: "Tap left or right to fire at the matching word.",
+  theme: "sunset", goal: 8, dir: "d", look: "lander", hue: "#9cff6b", pattern: "straight",
 });
 
 /* TEMPEST ─ eight lanes down a tube; enemies climb up your lane ------------------------------ */
