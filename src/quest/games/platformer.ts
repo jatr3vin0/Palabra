@@ -13,6 +13,7 @@ import type { GameDef, Round } from "../engine";
 import { S } from "../store";
 import type { Word } from "../words";
 
+const powers=["botas","chaqueta","antorcha"];
 const look = () => pilgrimLook(S().gender, S().skin, S().stage, (S().gear ?? {}) as Record<string, number>);
 
 export const TS = 64, ROWS = 12, GR = 8, OY = 232;
@@ -134,7 +135,7 @@ export function build(world: number, n: number,rank=0): Level {
     const type = gateTypes[(s + n + world) % 3], gs = c;
     floor(17);
     const bc = gs + 15;
-    for (let r = GR - 6; r < GR; r++) set(bc, r, BARRIER);
+    // Supply stations are optional. The road remains open.
     if (type === "bloques") for (const [i, off] of [4, 8, 12].entries()) { set(gs + off, GR - 4, WBLOCK); ens.push({ kind: "wbug", x: -1, y: 0, dir: 0, dead: -2, x0: 0, x1: 0, ph: 0, gate: s, idx: i }); ens.pop(); }
     if (type === "bichos") for (let i = 0; i < 3; i++) ens.push({ kind: "wbug", x: px(gs + 3 + i * 4), y: GROUND_Y, dir: i % 2 ? 1 : -1, dead: 0, x0: px(gs + 2+i*4), x1: px(gs + 4+i*4), ph: i, gate: s, idx: i });
     gates.push({ type, c0: gs, barrierCol: bc, solved: false, active: false, rd: null, miss: 0, shake: [0, 0, 0] });
@@ -183,16 +184,31 @@ export const aventura: GameDef = mission({
       lev.ens.filter((e) => e.gate === lev.gates.indexOf(g) && e.kind === "wbug").forEach((e) => { if (!e.dead) e.dead = 0.001; });
       void x; void y;
     };
+    const skin=look()
+    let pace=0,chain=0,points=0,elapsed=0,gear="",reserve="",air=7,wet=false,slam=false,throwX=0,throwY=0,throwV=0,held=false
+    let guardian=n===3,attack=0,dodges=0,rock=0,perfect=true
+    const lair=lev.flagX-380
+    const caches=lev.gates.map(g=>({x:g.c0*TS-80,taken:false}))
+    const call=(msg:string)=>ctx.fx.popup(P.x-cam,P.y-130,msg,"#fff295")
+    const use=()=>{
+      if(held){held=false;throwX=P.x;throwY=P.y-54;throwV=P.face*810;ctx.sfx("pop");return}
+      if(guardian&&Math.abs(P.x-lair)<300){held=true;call("llave");return}
+      for(const box of caches)if(!box.taken&&Math.abs(P.x-box.x)<90){box.taken=held=true;call("ligero");return}
+      if(reserve){P.inv=6;call(reserve);reserve="";return}
+      if(!P.on){slam=true;P.vy=1350;return}
+      if(coinsGot>=5&&ctx.lives<3){coinsGot-=5;ctx.extraCoins-=5;ctx.lives++;call("pan +1");ctx.sfx("good")}
+    }
     const answerGate = (g: Gate, i: number, sx: number, sy: number): boolean => {
       const ok = gateWords(g)[i]?.id === g.rd?.target.id;
-      if (ok) { P.inv=Math.max(P.inv,2.4);ctx.answer(true, sx - cam, sy); solve(g, sx, sy); wait = 0.3; gi = Math.min(gi + 1, lev.gates.length); }
-      else { ctx.answer(false, sx - cam, sy, undefined); g.miss++; P.inv=1.2; g.shake[i] = 0.5; }
+      if (ok) { gear=powers[gi%3];reserve="escudo";call(gear);points+=250; P.inv=Math.max(P.inv,2.4);ctx.answer(true, sx - cam, sy); solve(g, sx, sy); wait = 0.3; gi = Math.min(gi + 1, lev.gates.length); }
+      else { perfect=false;gear="";ctx.answer(false, sx - cam, sy, undefined); g.miss++; P.inv=1.2; g.shake[i] = 0.5; }
       return ok;
     };
-    const hurt = () => { if (P.inv > 0 || P.win > 0) return; ctx.hurt(P.x - cam, P.y - 60); P.inv = 1.7; P.vy = -620; P.on = false; P.vx = -P.face * 240; };
+    const hurt = () => { if (P.inv > 0 || P.win > 0) return; perfect=false;gear="";ctx.hurt(P.x - cam, P.y - 60); P.inv = 1.7; P.vy = -620; P.on = false; P.vx = -P.face * 240; };
     const respawn = () => { P.x = check; P.y = GROUND_Y; P.vx = P.vy = 0; P.on = true; P.inv = 1.8; };
     const jumpPress = () => {
       if (ctx.over || P.win > 0) return;
+      if(wet&&!P.on){P.vy=-700;ctx.sfx("jump");return}
       // ↑ at a door enters it
       const g = lev.gates[gi];
       if (g && g.active && !g.solved && g.type === "puertas" && P.on) {
@@ -252,13 +268,40 @@ export const aventura: GameDef = mission({
             else { const bug = lev.ens.find((e) => e.kind === "wbug" && e.gate === gi && e.idx === k && !e.dead); if (bug) { const dx = bug.x - P.x; ax = Math.abs(dx) < 30 ? 0 : Math.sign(dx); if (Math.abs(dx) < 135 && P.on && P.buf <= 0) { P.buf = 0.13; botHold = 0.35; } } }
           }
         }
-        const tvx = ax * RUN; // the shoes perk slows the enemies only: scaling the pilgrim's run would shorten his jump below the widest gaps
+        elapsed+=dt
+        if(g&&P.x>(g.barrierCol+1)*TS&&!g.solved){solve(g,P.x,P.y);gi++}
+        if(P.on)chain=0
+        pace=clamp(pace+(ax&&ax===P.face?dt:-3*dt),0,2)
+        wet=theme==="water"&&P.y>GROUND_Y-20&&pace<2
+        if(wet){air-=dt;if(air<=0){hurt();air=7}if(Math.abs(P.x%900-400)<32){air=7;ctx.fx.burst(P.x-cam,P.y-50,"#68f3ff",2)}}else air=7
+        if(throwV){
+          throwX+=throwV*dt
+          for(const e of lev.ens)if(!e.dead&&e.kind!=="wbug"&&Math.abs(e.x-throwX)<42&&Math.abs(e.y-throwY)<100){e.dead=.001;points+=200;ctx.fx.burst(e.x-cam,e.y-40,"#ffb735",36)}
+          if(Math.abs(throwX-P.x)>820)throwV=0
+        }
+        if(guardian&&P.x>lair-300){
+          P.x=Math.min(P.x,lair)
+          if(dodges<3){
+            if(!attack)rock=P.x
+            attack+=dt
+            if(botOn&&attack>.74&&P.on)P.buf=.12
+            if(attack>1.23){
+              if(P.on&&(dodges===1||Math.abs(P.x-rock)<54)&&!P.inv)hurt()
+              else dodges++
+              attack=0
+            }
+          }else{
+            if(botOn&&P.on&&!throwV&&P.x>=lair-60)use()
+            if(throwV>0&&throwX>=lair+105){guardian=false;throwV=0;points+=1500;ctx.fx.burst(lair+105-cam,630,"#ffad38",85);call("¡llave!");ctx.sfx("win")}
+          }
+        }
+        const tvx = ax * RUN*(held?.88:pace===2?1.14:1)+(wet&&ax?24:0); // the shoes perk slows the enemies only: scaling the pilgrim's run would shorten his jump below the widest gaps
         P.vx += clamp(tvx - P.vx, -(ax ? 2600 : 3200) * dt, (ax ? 2600 : 3200) * dt);
         if (ax) P.face = ax;
         P.run += dt * Math.abs(P.vx) / 200;
         P.buf = Math.max(0, P.buf - dt);
         P.coyote = P.on ? 0.1 : Math.max(0, P.coyote - dt);
-        if (P.buf > 0 && (P.on || P.coyote > 0)) { P.vy = -JV; P.on = false; P.coyote = 0; P.buf = 0; ctx.sfx("jump"); }
+        if (P.buf > 0 && (P.on || P.coyote > 0)) { P.vy = -JV*(gear==="botas"?1.09:1); P.on = false; P.coyote = 0; P.buf = 0; ctx.sfx("jump"); }
         P.vy += GRAV * (P.vy < 0 && !jumpHeld ? 2.3 : 1) * dt;
         P.vy = Math.min(P.vy, 1500);
         // ---- move X
@@ -287,7 +330,10 @@ export const aventura: GameDef = mission({
           }
         }
         P.y = ny;
-        for (const cp of lev.checks) if (P.x > cp) check = Math.max(check, cp);
+        if(P.on&&slam){slam=false;ctx.fx.burst(P.x-cam,P.y,"#ffc53c",27);for(const e of lev.ens)if(!e.dead&&e.kind!=="wbug"&&Math.abs(e.x-P.x)<(gear==="botas"?240:125)){e.dead=.001;points+=150}}
+        if(theme==="desert"&&gear!=="chaqueta"&&elapsed%9>8.9&&P.on&&pace<1)hurt()
+        if(guardian&&P.x>lair)P.x=lair
+        for (const cp of lev.checks) if(P.x>cp&&cp>check){check=cp;points+=500;call("¡llegaste!");ctx.sfx("good");reserve="escudo"}
         // ---- coins
         for (const k of lev.coins) if (!k.got && Math.abs(k.x - P.x) < 34 && Math.abs(k.y - (P.y - 40)) < 54) { k.got = true; coinsGot++; ctx.extraCoins++; ctx.sfx("good"); ctx.fx.burst(k.x - cam, k.y, "#ffd93d", 6); }
         // ---- enemies
@@ -296,13 +342,13 @@ export const aventura: GameDef = mission({
           if (e.dead > 0) { e.dead += dt; continue; }
           if (e.dead < 0) continue;
           if (e.kind === "walker" || e.kind === "spiky" || e.kind === "wbug") {
-            const sp = e.kind === "wbug" ? 48 : e.kind === "spiky" ? 40 : 58;
+            const chase=lev.d>=3&&e.kind==="walker"&&(P.x-e.x)*P.face>0&&Math.abs(P.x-e.x)<300;if(chase)e.dir=P.face;const sp = chase?168:e.kind === "wbug" ? 48 : e.kind === "spiky" ? 40 : 58;
             const nxe = e.x + e.dir * sp * dt;
             const tc = Math.floor((nxe + e.dir * 26) / TS), hit = solidTile(T(tc, GR - 1)) || !solidTile(T(tc, GR));
             if ((e.kind === "wbug" && (nxe < e.x0 || nxe > e.x1)) || (e.kind !== "wbug" && hit)) e.dir *= -1; else e.x = nxe;
           } else if (e.kind === "flyer") { e.x += e.dir * 70 * dt; if (e.x < e.x0 || e.x > e.x1) e.dir *= -1; e.ph += dt * 3; }
           else if (e.kind === "piranha") e.ph += dt;
-          const out = e.kind === "piranha" ? Math.max(0, Math.sin(e.ph * 1.6)) : 1;
+          const out = e.kind === "piranha" ? (Math.abs(P.x-e.x)<60?0:Math.max(0, Math.sin(e.ph * 1.6))) : 1;
           const ey = e.kind === "flyer" ? e.y + Math.sin(e.ph) * 34 : e.kind === "piranha" ? e.y - out * 78 : e.y;
           const eh = e.kind === "flyer" ? 44 : e.kind === "piranha" ? 70 * out : 52;
           if (e.kind === "piranha" && out < 0.2) continue;
@@ -310,17 +356,17 @@ export const aventura: GameDef = mission({
           if (overlapX && overlapY && P.win === 0) {
             const stompable = e.kind === "walker" || e.kind === "flyer" || e.kind === "wbug";
             if (stompable && P.vy > 80 && py0 <= ey - eh + 30) {
-              P.vy = -720; P.on = false; ctx.sfx("pop");
+              chain++;points+=100*chain;if(chain===8)ctx.lives++;P.vy = gear==="botas"?-880:-720; P.on = false; ctx.sfx("pop");
               if (e.kind === "wbug") {
                 const gg = lev.gates[e.gate ?? -1];
                 if (gg && gg.active && !gg.solved && gg.type === "bichos") { if (answerGate(gg, e.idx ?? 0, e.x, ey - 30)) e.dead = 0.001; else { e.dir *= -1; } }
-              } else { e.dead = 0.001; ctx.fx.burst(e.x - cam, ey - 20, "#c9a46a", 10); ctx.fx.popup(e.x - cam, ey - 50, "+", "#fff"); }
+              } else { e.dead = 0.001; ctx.fx.burst(e.x - cam, ey - 20, "#c9a46a", 10); ctx.fx.popup(e.x - cam, ey - 50, "×"+chain, "#fff"); }
             } else if(e.kind!=="wbug") hurt();
           }
         }
         // ---- pits & flag
-        if (P.y > OY + ROWS * TS + 160) { ctx.hurt(P.x - cam, 900); respawn(); }
-        if (P.x > lev.flagX && P.win === 0) { P.win = 0.001; ctx.sfx("win"); ctx.fx.confetti(720); }
+        if (P.y > OY + ROWS * TS + 160) { gear="";perfect=false;ctx.hurt(P.x - cam, 900); respawn(); }
+        if (P.x > lev.flagX && P.win === 0) { points+=Math.max(0,90-Math.floor(elapsed))*10+(perfect?500:0);ctx.extraCoins+=Math.floor(points/1000);call("¡llegaste! +"+points);P.win = 0.001; ctx.sfx("win"); ctx.fx.confetti(720); }
         const target = clamp(P.x - 300 + P.vx * 0.12, 0, Math.max(0, lev.W * TS - 720));
         cam += (target - cam) * Math.min(1, dt * 8);
         void t;
@@ -400,7 +446,7 @@ export const aventura: GameDef = mission({
           if (ex < -90 || ex > 810) continue;
           const sq = e.dead > 0 ? 0.25 : 1;
           if (e.kind === "piranha") {
-            const out = Math.max(0, Math.sin(e.ph * 1.6)), ey = e.y - out * 78;
+            const out = (Math.abs(P.x-e.x)<60?0:Math.max(0, Math.sin(e.ph * 1.6))), ey = e.y - out * 78;
             g.save(); g.translate(ex, ey);
             g.fillStyle = "#2f8a2f"; g.fillRect(-4, 0, 8, 80);
             g.fillStyle = lin(g, 0, -40, 0, 8, [[0, "#ff5a6b"], [1, "#c8283a"]]); g.beginPath(); g.arc(0, -22, 30, 0, 6.283); g.fill();
@@ -447,18 +493,47 @@ export const aventura: GameDef = mission({
           g.fillStyle = "#3a2a1a"; rr(g, cxx + 78, GROUND_Y - 110, 64, 110, 30); g.fill();
         }
         // player
+        if(theme==="water"){
+          g.fillStyle="#21baff66";g.fillRect(0,GROUND_Y-100,720,400)
+          const bx=400+Math.ceil((cam-440)/900)*900-cam
+          txt(g,"aire",bx,675,{size:22,color:"#fff",stroke:"#185a94",sw:5})
+          g.fillStyle="#55eaff";g.fillRect(180,257,air*50,10)
+        }
+        if(theme==="desert"&&elapsed%9>6){
+          txt(g,"¡lluvia! → rápido",360,360,{size:26,color:"#efff82",stroke:"#152940",sw:6})
+          g.fillStyle="#cbff8a";for(let i=0;i<42;i++)g.fillRect(i*18,(elapsed*550+i*151)%735,3,25)
+        }
+        if(gear==="antorcha"){g.save();g.shadowBlur=40;g.shadowColor="#ff9f17";g.fillStyle="#ffcd43";g.beginPath();g.arc(P.x-cam+P.face*38,P.y-65,19,0,6.29);g.fill();g.restore()}
+        const label=(str:string,x:number,y:number)=>txt(g,str,x,y,{size:21,color:"#fff",stroke:"#142247",sw:5})
+        for(const box of caches)if(!box.taken&&Math.abs(box.x-cam-360)<420){g.fillStyle="#874322";g.fillRect(box.x-cam-22,696,44,48);label("×",box.x-cam,720);label("↓",box.x-cam,675)}
+        if(held||throwV)label(guardian?"llave":"caja",(held?P.x:throwX)-cam,held?P.y-110:throwY)
+        if(guardian&&lair-cam<820){
+          const x=lair+125-cam
+          g.save();g.translate(x,650);g.rotate(.08*Math.sin(t*5))
+          g.fillStyle=dodges===3?"#37ffc5":"#842947";rr(g,-80,-95,160,190,36);g.fill()
+          g.fillStyle="#18132c";rr(g,-68,-65,136,55,20);g.fill()
+          g.fillStyle="#ffda58";g.fillRect(-49,-49,33,12);g.fillRect(16,-49,33,12);g.restore()
+          label(dodges===3?"↓ llave · ↓ lanzar":dodges===1?"¡salta!":"¡cuidado!",x,505)
+          if(attack){g.fillStyle="#ff5d25";g.fillRect(rock-cam-42,737,84,7);g.beginPath();g.arc(rock-cam,295+393*(attack/1.23)**3,34,0,6.29);g.fill()}
+        }
+        g.fillStyle="#182943";g.fillRect(45,240,130,12);g.fillStyle="#39f4e6";g.fillRect(45,240,65*pace,12)
+        label(gear+"  "+(reserve?"↓ "+reserve:coinsGot>=5?"↓ pan":""),355,218)
+        label(points+" pts",615,251)
+        if(gear==="chaqueta"||gear==="botas"){g.fillStyle="#ffc145";g.fillRect(P.x-cam-23,P.y-(gear==="botas"?15:60),46,14)}
+        if(pace===2){g.fillStyle="#fff9";for(let i=0;i<4;i++)g.fillRect(P.x-cam-P.face*(50+i*9),P.y-20-i*13,-P.face*48,3)}
+        
         if(P.inv>0){g.strokeStyle="#86fffa";g.lineWidth=4;g.beginPath();g.arc(P.x-cam,P.y-43,54+3*Math.sin(t*9),0,6.284);g.stroke()}
         const blink = P.inv > 0 && P.inv < .65 && Math.floor(t * 16) % 2 === 0;
-        if (!blink) person(g, P.x - cam, P.y + 4, 0.8, look(), P.run, { walk: P.on && Math.abs(P.vx) > 20 ? 1 : 0, face: P.face });
+        if (!blink) person(g, P.x - cam, P.y + 4, 0.8, skin, P.run, { walk: P.on && Math.abs(P.vx) > 20 ? 1 : 0, face: P.face });
         for (const p of parts) { g.globalAlpha = clamp(p.life, 0, 1); g.fillStyle = p.c; g.fillRect(p.x - cam - 5, p.y - 5, 10, 10); }
         g.globalAlpha = 1;
         // hud bits
         txt(g, `◉ ${coinsGot}`, 60, 214, { size: 28, color: "#fff", stroke: "rgba(20,30,70,.8)", sw: 6, align: "left" });
-        if (gt && !gt.solved) txt(g, `Puerta ${Math.min(gi + 1, lev.gates.length)} de ${lev.gates.length}`, 690, 214, { size: 22, color: "#fff", stroke: "rgba(20,30,70,.8)", sw: 5, align: "right" });
+        if (gt && !gt.solved) txt(g, `Equipo ${Math.min(gi + 1, lev.gates.length)} de ${lev.gates.length}`, 690, 214, { size: 22, color: "#fff", stroke: "rgba(20,30,70,.8)", sw: 5, align: "right" });
         if (banner > 0) txt(g, levelName(world, n), 360, 330, { size: 36, color: "#fff", stroke: "rgba(20,30,70,.85)", sw: 8, alpha: clamp(banner, 0, 1) });
       },
       act: jumpPress,
-      dir(d) { if (d === "up") jumpPress(); },
+      dir(d) { if (d === "up") jumpPress();else if(d==="down")use(); },
       hint() {ctx.sfx("flip")},
       dbg: () => ({ x: Math.round(P.x), y: Math.round(P.y), vy: Math.round(P.vy), on: P.on, inv: +P.inv.toFixed(2), gi, gates: lev.gates.length, coins: coinsGot, W: lev.W, level: levelName(world, n), win: P.win }),
       solve() { botOn = true; },

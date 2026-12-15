@@ -8,7 +8,7 @@ const pads = new WeakMap<GameCtx, Pad>();
 const neutral: Pad = { x: 0, y: 0, wide: 1 };
 export const axes = (c: GameCtx) => pads.get(c) ?? neutral;
 const actions = {
-  aventura: ["Jump"],
+  aventura: ["Jump","Use"],
   barriles: ["Jump","Grab"],
   tuberias: ["Jump"],
   comando: ["Jump"],
@@ -183,7 +183,7 @@ export function thumbs<S extends Scene>(c: GameCtx, id: Id, scene: S): S {
         e.preventDefault();
         btn.setPointerCapture(e.pointerId);
         btn.classList.add("pressed");
-        if(id==="aventura")jumpFinger=e.pointerId;
+        if(id==="aventura"&&i){scene.dir?.("down");return}if(id==="aventura")jumpFinger=e.pointerId;
         if (id === "aventura" || id === "comando" || id === "tuberias") scene.dir?.("up");
         else if (id === "barriles" && i) scene.down?.({x:360,y:955});
         else if (jump && i === 0) scene.dir?.("up");

@@ -1,6 +1,6 @@
 // English play instructions for the arcade. No answers, audio or fixed lesson vocabulary.
 export const lessons = {
-  aventura: ["Run right and jump over gaps. Enter doors with ↑.", "Jump at the named gate", "Open every gate to reach the flag. A correct gate gives a short shield."],
+  aventura: ["Run right. Hold jump for height. Use throws crates or spends a shield.", "Collect gear or run past", "Hit the named block, door or creature for gear. At the guardian jump three attacks then use twice facing right."],
   carrera: ["Steer between lanes by dragging or tapping the road.", "Drive through the matching sign", "Dodge striped barriers. Use boosts to outrun the rival."],
   deletrea: ["Fit the letters into the lock before the fuse runs out.", "Tap letters in spoken order", "A completed lock restores your fuse. Ignore spare keys."],
   frases: ["Rebuild the message before the signal fades.", "Tap the words in spoken order", "Each restored message refills the signal."],
