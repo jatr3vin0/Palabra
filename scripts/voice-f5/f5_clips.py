@@ -24,6 +24,7 @@ ap.add_argument("--ref-text", default="Buenos días. ¿Cómo te llamas? Me llamo
 ap.add_argument("--state", default="", help="f5-state.json: lines already verified with F5 are skipped")
 ap.add_argument("--device", default="cpu", help="cpu | cuda (a GPU, e.g. Colab T4: ~1–2 s per clip)")
 ap.add_argument("--skip-fallback", action="store_true", help="do not retry lines already recorded as fallback")
+ap.add_argument("--asr", default="openai/whisper-small", help="Whisper model that verifies each clip (medium is more reliable on a GPU)")
 ap.add_argument("--only", default="", help="JSON list of texts to (re)do, for testing")
 a = ap.parse_args()
 import torch
@@ -39,9 +40,9 @@ if a.device == "cpu":
     _m = f5.ema_model; _m.transformer = _m.transformer.to(torch.bfloat16); _orig = _m.transformer.forward
     _cast = lambda x: x.to(torch.bfloat16) if torch.is_tensor(x) and x.is_floating_point() else x
     _m.transformer.forward = lambda *x, **k: _orig(*[_cast(i) for i in x], **{kk: _cast(v) for kk, v in k.items()}).float()
-    asr = pipeline("automatic-speech-recognition", model="openai/whisper-small", device=-1, torch_dtype=torch.bfloat16)
+    asr = pipeline("automatic-speech-recognition", model=a.asr, device=-1, torch_dtype=torch.bfloat16)
 else:
-    asr = pipeline("automatic-speech-recognition", model="openai/whisper-small", device=0, torch_dtype=torch.float16)
+    asr = pipeline("automatic-speech-recognition", model=a.asr, device=0, torch_dtype=torch.float16)
 REF_DUR = sf.info(a.ref).duration
 
 _U = "cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciseis diecisiete dieciocho diecinueve veinte".split()
