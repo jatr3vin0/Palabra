@@ -312,74 +312,85 @@ export const bandejas: GameDef = mission({
   howto: { es: "Arrastra cada cosa a su cesta, o toca la cesta.", en: "Drag each thing to its basket, or tap the basket." },
   goal: 10, theme: "sunset",
   make(ctx) {
-    type Bin = { cat: string; x: number };
-    const rank=tier(ctx),pool=ctx.pool(),eligible=pool.filter(w=>CATS[w.cat]);
-    let destination="";
-    const cats=Object.keys(CATS);
-    let bins:Bin[]=[],rd:Round,item={x:360,y:420,drag:false},belt=0,brake=0,delivery=0,port=0;
-    function spawn(){
-      rd=ctx.round(1,{from:eligible.length?eligible:pool});
-      const key=destination=CATS[rd.target.cat]?rd.target.cat:rd.target.es[0].toLocaleUpperCase();
-      const source=eligible.length?cats:"ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
-      const other=shuffle(source.filter(k=>k!==key)).slice(0,2);
-      bins=shuffle([...other,key]).map((cat,i)=>({cat,x:130+230*i}));
-      belt=0;item.x=92;item.y=420;item.drag=false
+    const rank=tier(ctx),timer=[0,0,0],suit=uniform()
+    let wave:Round,hot=0,chain=0,cash=0,freeze=0,held=-1,arm=0,served=-1,elapsed=0,receipt=0
+    const order=[0,1,2],qty=[1,1,1],x=[0,0,0],y=[0,0,0],age=[0,0,0]
+    function deal(){
+      wave=ctx.round(3,{speak:false})
+      order.splice(0,3,...shuffle([0,1,2]))
+      for(let i=0;i<3;i++){
+        qty[i]=i>=ctx.goal-ctx.progress?0:1+(i===1?rank:0)
+        timer[i]=1;age[i]=0
+      }
+      ctx.say(wave.options[0].es)
     }
-    spawn();
-    onSurge(ctx,()=>{brake=6;belt=0});
-    function choose(b:Bin){
-      if(ctx.over||delivery>0)return;
-      item.drag=false;
-      const ok=b.cat===destination;
-      ctx.answer(ok,b.x,800);
-      if(ok){port=b.x;delivery=2.75}else belt=0;
+    deal()
+    onSurge(ctx,()=>{freeze=9;timer.fill(1);age.fill(0)})
+    function serve(i:number){
+      const j=held;held=-1
+      if(j<0||i<0||i>2||!qty[i]||!qty[j])return
+      if(i!==j){chain=0;timer[i]=1;ctx.answer(false,120+i*240,355,wave.options[i]);arm=.5;return}
+      if(age[j]>1){ctx.hurt(x[j],y[j]);age[j]=0;chain=0;return}
+      age[j]=0;served=i;arm=.65
+      receipt=(timer[i]>.5?3:1)*(hot>0?2:1)*(chain>=4?2:1)
+      timer[i]=1;cash+=receipt
+      if(--qty[i]===0){
+        chain++;ctx.answer(true,120+i*240,385,wave.options[i]);ctx.extraCoins+=Math.floor(receipt/3)
+        if(chain%4===0)freeze=4
+      }else ctx.sfx("good")
     }
-    const binAt = (p: { x: number; y: number }) => bins.find((b) => Math.abs(p.x - b.x) < 105 && p.y > 665);
-    return {
+    return{
       update(dt){
-        if(delivery>0){
-          delivery-=dt;
-          item.x+=(port-item.x)*Math.min(1,dt*4);
-          item.y+=(775-item.y)*Math.min(1,dt*3);
-          if(delivery<=0)spawn();
-          return
-        }
-        if((brake-=dt)<=0)belt+=dt/(12-rank*2);
-        if(belt>=1){ctx.hurt(605,460);belt=0;item.drag=false}
-        if(!item.drag){item.x=123+belt*474;item.y=425+5*Math.sin(ctx.t*6)}
-      },
-      draw(g) {
-        backdrop(g,ctx.W,ctx.H,"sunset",ctx.t);
-        card(g,20,490,680,91,{fill:"#30455b",fill2:"#14263c",r:30});
-        for(let i=0;i<10;i++){
-          g.beginPath();g.arc(66+65*i,536,22,0,6.284);g.fillStyle="#8398a9";g.fill();
-          g.fillStyle="#16283f";g.fillRect(61+65*i+11*Math.cos(belt*48),531+11*Math.sin(belt*48),10,10)
-        }
-        g.fillStyle=brake>0?"#8defff":"#ffbf53";g.fillRect(32,601,656*(1-belt),10);
-        for(const b of bins){
-          const c=CATS[b.cat];
-          card(g,b.x-100,685,200,217,{fill:"#7d4a2d",fill2:"#392432",border:"#d9b173",r:18,glow:ctx.hintOn&&b.cat===destination?"#ffe461":undefined});
-          for(let k=0;k<3;k++){g.fillStyle="#af6e3c";g.fillRect(b.x-91,701+23*k,182,18)}
-          txt(g,c?.es??b.cat,b.x,809,{size:27,color:"#fff"});
-          if(glossOn()&&c)txt(g,c.en,b.x,856,{size:20,color:"#ffdb9c"});
-        }
-        if(delivery<=0||delivery>1){
-          card(g,item.x-110,item.y-110,220,220,{fill:"#fff5ce",fill2:"#dfa453",r:14});
-          ctx.item(g,rd.target,rd.target.emoji?"w2p":"w2e",item.x,item.y-25,100);
-          ctx.item(g,rd.target,"p2w",item.x,item.y+65,65)
-        }else{
-          g.fillStyle="#9fffc9";g.fillRect(port-90,675,180*delivery,10)
+        if(arm>0){if((arm-=dt)<=0){served=-1;if(!qty.some(Boolean)&&ctx.progress<ctx.goal)deal()}return}
+        elapsed+=dt;hot=elapsed%35>20?1:0;freeze-=dt
+        for(let j=0;j<3;j++)if(qty[j]){
+          if(freeze<=0){
+            age[j]+=dt/(22-rank*3);if(age[j]>1.1)age[j]=0
+            timer[j]-=dt*(hot?1.5:1)/(27-rank*3)
+            if(timer[j]<=0){chain=0;timer.fill(1);age.fill(0);ctx.hurt(120+j*240,390);break}
+          }
+          if(j!==held){
+            const k=order[j]
+            x[j]=k===1?360-223*Math.sin(elapsed*.65):k===0?175+77*Math.sin(elapsed):545+77*Math.sin(elapsed)
+            y[j]=k===1?820:606
+          }
         }
       },
-      down(p) {
-        if(delivery>0)return;const b = binAt(p);
-        if (b) return choose(b);
-        if (Math.abs(p.x - item.x) < 140 && Math.abs(p.y - item.y) < 150) { item.drag = true; ctx.say(rd.target.es); }
+      draw(g){
+        backdrop(g,720,1000,"sunset",ctx.t)
+        for(let i=0;i<12;i++){g.fillStyle=i%2?"#fff4d7":"#d44a36";g.fillRect(i*60,188,60,61)}
+        txt(g,(hot?"¡hora pico! ×2":freeze>0?"hielo":"mercado")+"   "+cash+"   "+(cash>=36?"★★★":cash>=20?"★★":"★")+"   ×"+chain,360,219,{size:24,color:"#fff",stroke:"#452231",sw:6})
+        for(let i=0;i<3;i++){
+          const X=120+i*240
+          if(qty[i]){
+            person(g,X,490,.86,suit,ctx.t,{walk:0})
+            card(g,X-105,260,210,125,{fill:"#fff",fill2:"#ffddae",r:20})
+            ctx.item(g,wave.options[i],"p2w",X,310,82)
+            txt(g,"×"+qty[i],X,363,{size:22,color:"#503321"})
+            g.fillStyle=timer[i]<.3?"#ff4f55":"#21ce98";g.fillRect(X-95,385,190*timer[i],9)
+          }
+          if(served===i)txt(g,"+"+receipt,X,414,{size:42,color:"#ffdb62",stroke:"#34163d",sw:6})
+        }
+        for(let i=0;i<2;i++){
+          card(g,8,510+i*215,704,190,{fill:"#384965",fill2:"#101825",r:28})
+          for(let j=0;j<10;j++){g.fillStyle="#64859a";g.fillRect(22+j*67+((elapsed*105)%42)*(1-2*i)+22*i,538+i*215,5,135)}
+        }
+        for(let j=0;j<3;j++)if(qty[j]){
+          const w=wave.options[j]
+          card(g,x[j]-87,y[j]-79,174,158,{fill:"#fff",fill2:age[j]>1?"#ff6758":"#fac884",r:22})
+          ctx.item(g,w,w.emoji?"w2p":"w2e",x[j],y[j]-12,84,{hl:ctx.hintOn?1:0})
+          txt(g,age[j]>1?"podrido":age[j]>.6?"maduro":"fresco",x[j],y[j]+56,{size:19,color:"#351c2b"})
+        }
       },
-      move(p) { if (item.drag) { item.x = p.x; item.y = p.y - 40; } },
-      up(p) { if (item.drag) { item.drag = false; const b = binAt(p); if (b) choose(b); } },
-      solve() { if(delivery>0)return;const b = bins.find((x) => x.cat === destination); return b ? { x: item.x, y: item.y, to: { x: b.x, y: 800 } } : undefined; },
-    };
+      down(p){
+        if(arm>0)return
+        if(p.y<505){const i=Math.floor(p.x/240);if(held>=0)serve(i);else if(qty[i])ctx.say(wave.options[i].es);return}
+        for(let i=0;i<3;i++)if(qty[i]&&Math.abs(x[i]-p.x)<92&&Math.abs(y[i]-p.y)<84){held=i;ctx.sfx("flip");break}
+      },
+      move(p){if(held>=0){x[held]=p.x;y[held]=p.y}},
+      up(p){if(p.y<505)serve(Math.floor(p.x/240));else held=-1},
+      solve(){if(arm>0)return;const i=qty.findIndex(n=>n>0);if(i>=0)return{x:x[i],y:y[i],to:{x:120+i*240,y:340}}}
+    }
   },
 });
 
