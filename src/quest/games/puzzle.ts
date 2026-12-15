@@ -622,6 +622,7 @@ function puzzle(v: Variant): GameDef {
       let inverted = false,
         reverseFor = 0;
       const boardRow = (r: number) => (inverted ? R - 1 - r : r);
+      let rainbow=-1, blastColumn=false;
       let cycles = 0,
         tide = 0,
         saveJewel = true;
@@ -826,8 +827,10 @@ function puzzle(v: Variant): GameDef {
           ctx.fx.popup(360, 470, inverted ? "↑ arriba" : "↓ abajo", "#cbffff");
         }
         splitDose = false;
+        blastColumn=false;
         cycles = rotations = 0; tunnel=false;
         const p = take();
+        if(rainbow>=0){p.cells[p.cells.length-1].cell.k=rainbow;rainbow=-1}
         piece = p;
         if (v.id === "columnas" && saveJewel && !fits(grid, p.cells, p.c, p.r, C, R)) {
           saveJewel = false;
@@ -914,6 +917,12 @@ function puzzle(v: Variant): GameDef {
           }else if(charged){score+=500;ctx.fx.popup(360,507,"¡bloqueado!","#62fafa")}
         }
         impactRows = 0;
+        if(v.id==="columnas"&&blastColumn){
+          for(let y=0;y<R;y++)if(grid[y][p.c]){
+            grid[y][p.c]=null;ctx.fx.burst(BX+(p.c+.5)*cs,BY+(y+.5)*cs,"#ff9a32",12)
+          }
+          score+=250;ctx.sfx("pop");
+        }
         if (special && v.id === "columnas") {
           for (let r = 0; r < R; r++)
             for (let x = 0; x < C; x++) {
@@ -1011,7 +1020,7 @@ function puzzle(v: Variant): GameDef {
         for (const k of [0, -1, 1, -2, 2])
           if (fits(grid, t.cells, t.c + k, t.r, C, R)) {
             if (v.id === "columnas" && ++cycles === 3) {
-              slow = 2;
+              blastColumn=true;slow = 2;
               ctx.fx.popup(360, 442, "¡giro triple!", "#86ffea");
             }
             if(v.rowShift&&!piece.norot&&++rotations===4){
@@ -1042,6 +1051,7 @@ function puzzle(v: Variant): GameDef {
                       (k === grid[y - 1][x + 1]?.k && k === grid[y + 1][x - 1]?.k))
                   ) {
                     diagonal = true;
+                    rainbow=k;
                     ctx.fx.burst(BX + x * cs, BY + y * cs, "#cd67ff", 28);
                   }
                 }
@@ -1049,7 +1059,13 @@ function puzzle(v: Variant): GameDef {
               slow = 4;
               ctx.fx.popup(360, 417, "diagonal ×3", "#f1a8ff");
             }
+            if(chainDepth===1&&special){
+              const x=ri(C);if(!grid[0][x])grid[0][x]={k:ri(5),kind:"gem"};
+              ctx.fx.popup(360,350,"¡lluvia!","#8ffaff")
+            }
             if (chainDepth >= 2) {
+              for(const row of grid)row.unshift(row.pop()!);
+              ctx.fx.popup(360,351,"¡derecha!","#eff87a");
               pending = true;
               tide = 0;
             }
@@ -1363,6 +1379,18 @@ function puzzle(v: Variant): GameDef {
             }
           if (piece && phase === "place") {
             const gr = dropRow(piece);
+            if(v.id==="columnas"){
+              for(const q of piece.cells){
+                const y=gr+q.dr,k=q.cell.k;
+                if(grid[y]?.[piece.c-1]?.k===k||grid[y]?.[piece.c+1]?.k===k||grid[y+1]?.[piece.c]?.k===k){
+                  g.strokeStyle="#7effda";g.lineWidth=2;g.strokeRect(BX+piece.c*cs,BY+y*cs,cs,cs)
+                }
+              }
+              if(blastColumn){
+                g.fillStyle="#ff924550";g.fillRect(BX+piece.c*cs,BY,cs,cs*R);
+                txt(g,"¡bomba!",360,700,{size:26,color:"#ffd664",stroke:"#523029",sw:5})
+              }
+            }
             for (const q of piece.cells)
               drawCell(g, v, q.cell, BX + (piece.c + q.dc) * cs, BY + boardRow(gr + q.dr) * cs, cs, 0.22);
             for (const q of piece.cells)
