@@ -87,44 +87,55 @@ export const parejas: GameDef = mission({
 });
 
 /* 13 ─ CONECTA: drag a line from each word to its picture ──────────────── */
-export const conecta: GameDef = {
+export const conecta: GameDef = mission({
   id: "conecta", mechanic: "drag-match", name: { es: "Conecta y Aprende", en: "Connect & Learn" }, icon: "🔗",
   howto: { es: "Arrastra cada palabra hasta su dibujo.", en: "Drag each word to its picture." },
-  goal: 8, theme: "meadow",
+  goal: 12, theme: "meadow",
   make(ctx) {
-    type Row = { w: Word; y: number; py: number; done: boolean };
+    type Row = { w: Word; y: number; base:number; py: number; done: boolean };
     let rows: Row[] = [], drag = -1, dp = { x: 0, y: 0 }, hintI = -1;
+    const rank=tier(ctx),timer=fuse(ctx,22-rank*2);
+    let freeze=0,cooling=0,clock=0;
+    onSurge(ctx,()=>{timer.stop();freeze=7});
     const LX = 150, RX = 570;
     const spawn = () => {
       const rd = ctx.round(4, { speak: false });
       ctx.setPrompt({ say: T.match, es: T.match, en: "Match each word with its pair" });
       const pys = shuffle([0, 1, 2, 3]);
-      rows = rd.options.map((w, i) => ({ w, y: 300 + i * 165, py: 300 + pys[i] * 165, done: false }));
+      rows = rd.options.map((w, i) => ({ w, y: 300 + i * 165, base:300+pys[i]*165,py: 300 + pys[i] * 165, done: false }));
       hintI = -1;
     };
     spawn();
-    const pairs = (i: number, j: number) => rows[i].w.id === rows.find((r) => r.py === rows[j].py)?.w.id;
+    
     const attempt = (i: number, p: { x: number; y: number }) => {
       const tj = rows.findIndex((r) => !r.done && dist(p.x, p.y, RX, r.py) < 80);
       if (tj < 0) return;
-      const target = rows.find((r) => r.py === rows[tj].py)!;
+      const target=rows[tj];cooling=1.95;drag=-1;
       const ok = target.w.id === rows[i].w.id;
       ctx.answer(ok, RX, target.py, rows[i].w);
       if (ok) {
         rows[i].done = true; hintI = -1;
-        if (rows.every((r) => r.done) && !ctx.over && ctx.progress + 0 < ctx.goal) window.setTimeout(() => !ctx.over && spawn(), 700);
+        timer.bonus(5);
       }
     };
-    void pairs;
+    
     return {
-      update() {},
+      update(dt) {
+        if(cooling>0){
+          if((cooling-=dt)<=0&&rows.every(r=>r.done)){timer.reset();spawn()}
+          return
+        }
+        timer.tick(dt);
+        if((freeze-=dt)<=0)clock+=dt;
+        for(const r of rows)if(!r.done)r.py=r.base+rank*10*Math.sin(clock*1.6+r.base)
+      },
       draw(g) {
         backdrop(g, ctx.W, ctx.H, "meadow", ctx.t);
         for (const r of rows) {
           // right picture (the thing at row's own py belongs to row whose word matches)
           ctx.item(g, r.w, r.w.emoji ? "w2p" : "w2e", RX, r.py, 96, { alpha: r.done ? 0.5 : 1 });
         }
-        for (const [i, r] of rows.entries()) {
+        for(let i=0;i<rows.length;i++){const r=rows[i];
           if (r.done) {
             g.strokeStyle = "#2fa04a"; g.lineWidth = 8; g.lineCap = "round";
             g.beginPath(); g.moveTo(LX + 80, r.y); g.bezierCurveTo(300, r.y, 420, r.py, RX - 60, r.py); g.stroke();
@@ -133,6 +144,8 @@ export const conecta: GameDef = {
           ctx.item(g, r.w, "p2w", LX, r.y, 94, { hl, alpha: r.done ? 0.55 : 1 });
           if (hl) { g.strokeStyle = "#ffd93d"; g.lineWidth = 6; g.beginPath(); g.moveTo(LX + 80, r.y); g.lineTo(RX - 60, r.py); g.stroke(); }
         }
+        timer.draw(g);
+        if(cooling>0){g.fillStyle="#f5c265";g.fillRect(44,908,632*cooling/1.95,10)}
         if (drag >= 0) {
           g.strokeStyle = "#ff8a3d"; g.lineWidth = 9; g.lineCap = "round";
           g.beginPath(); g.moveTo(LX + 80, rows[drag].y); g.lineTo(dp.x, dp.y); g.stroke();
@@ -140,21 +153,22 @@ export const conecta: GameDef = {
         }
       },
       down(p) {
-        if (ctx.over) return;
+        if (ctx.over||cooling>0) return;
+        if(drag>=0&&p.x>360){attempt(drag,p);return}
         const i = rows.findIndex((r) => !r.done && Math.abs(p.x - LX) < 120 && Math.abs(p.y - r.y) < 52);
         if (i >= 0) { drag = i; dp = p; ctx.say(rows[i].w.es); ctx.sfx("pop"); }
       },
       move(p) { if (drag >= 0) dp = p; },
-      up(p) { if (drag >= 0) { attempt(drag, p); drag = -1; } },
+      up(p) {if(drag>=0&&p.x>360)attempt(drag,p)},
       hint() { hintI = rows.findIndex((r) => !r.done); },
       solve() {
         const i = rows.findIndex((r) => !r.done);
-        if (i < 0) return;
+        if(i<0||cooling>0)return;
         return { x: LX, y: rows[i].y, to: { x: RX, y: rows[i].py } };
       },
     };
   },
-};
+});
 
 /* 14 ─ DELETREA: build the heard word from scrambled letters ────────────── */
 export const deletrea: GameDef = mission({
