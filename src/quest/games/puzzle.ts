@@ -1,6 +1,6 @@
 import { setPiece } from "./scenery";
 // Continuous falling pieces. Matching a side battery grants power while gravity stays live.
-import { mission, tier, onSurge } from "./review";
+import { stageIndex, mission, tier, onSurge } from "./review";
 import { card, lin, rr, txt } from "../draw";
 import type { GameCtx, GameDef, Round } from "../engine";
 
@@ -247,14 +247,14 @@ const VARIANTS: Variant[] = [
         (a, b) => a.k === b.k,
       ),
     seed(g, ctx) {
-      const n = 4 + tier(ctx) * 3;
+      const n = 4 + stageIndex(ctx);
       const C = g[0].length,
         R = g.length;
       let tries = 0,
         placed = 0;
       while (placed < n && tries++ < 400) {
         const c = ri(C),
-          r = R - 1 - ri(5);
+          r = R - 1 - ri(3 + stageIndex(ctx)%4);
         if (g[r][c]) continue;
         g[r][c] = { k: ri(3), kind: "virus" };
         if (
@@ -575,7 +575,7 @@ function puzzle(v: Variant): GameDef {
     make(ctx: GameCtx) {
       const scenery = setPiece(v.id as "bloques" | "columnas" | "pildoras" | "gemas");
       ctx.manualEnd = true;
-      const rank = tier(ctx);
+      const stage = stageIndex(ctx), rank = tier(ctx);
       const { C, R, cs } = v;
       const BX = Math.round((720 - C * cs) / 2),
         BY = 238;
@@ -783,14 +783,14 @@ function puzzle(v: Variant): GameDef {
       v.seed?.(grid, ctx);
       if (v.id === "bloques")
         for (let i = 0; i <= rank; i++)
-          for (let x = 0; x < C; x++) if ((x + 2 * i) % C > 1) grid[R - 1 - i][x] = { k: (i + x) % v.colors.length };
+          for (let x = 0; x < C; x++) if ((x + stage * 3 + (stage%2?1:2) * i) % C > 1) grid[R - 1 - i][x] = { k: (i + x) % v.colors.length };
       if (v.id === "columnas")
         for (let x = 0; x < C; x++)
-          for (let i = 0; i < 1 + ((x * 3 + rank) % (rank + 2)); i++)
+          for (let i = 0; i < 1 + ((x * (stage%3+1) + stage) % (rank + 2 + stage%2)); i++)
             grid[R - i - 1][x] = { kind: "gem", k: (x * 2 + i) % 5 };
       if (v.id === "gemas")
         for (let i = 0; i <= rank; i++)
-          for (let x = 0; x < C; x++) grid[R - i - 1][x] = { kind: "gem", k: (i + Math.floor(x / 2)) % 4 };
+          for (let x = 0; x < C; x++) grid[R - i - 1][x] = { kind: "gem", k: (i + Math.floor((x + stage%2) / (stage%3===2?3:2)) + stage) % 4 };
       function sweep() {
         pending = false;
         if (v.id === "gemas") {
