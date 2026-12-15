@@ -1,0 +1,36 @@
+# Engagement layer — how the owner's "File 2: The Ecosystem Engine" is built into Palabra
+
+Source: the owner's spec (`A2.md`, "Palabra Engagement — File 2"). Goal: make learning pull the player back voluntarily — more fun, never compulsion.
+Everything lives in `src/quest/engage/` (pure logic, tested by `bun scripts/sim-engage.ts`) plus one UI file `src/quest/EngageUI.tsx`. **Games are untouched**: they keep calling `ctx.answer / ctx.round / finish`; the layer listens at `Session.answer()` and `finish` (the "Engine API" of Part H, wired where the games already report).
+
+## The six jobs → where they live
+| Job | Module | What the player sees |
+|---|---|---|
+| 1 Cue | `director.ts` exit hook, `league.ts` rival gap | End screen always names the next almost-reached thing, with a number |
+| 2 Uncertainty | `rewards.ts` (drops, chests, golden hour), `surprise.ts` | Card drops (25 %, guaranteed by the 6th), chests, golden hour, visitors |
+| 3 Progress | `rewards.ts` miles, `mastery.ts` states | One shared currency ("millas") + camp chest bar; word states only go up |
+| 4 Personalisation | `srs.ts` (kept) + warm-up | Words picked by the learning engine; first minute = confidence words only |
+| 5 Social proof | `league.ts` ghosts, windowed board | Little pilgrims ahead/behind on the road and in the weekly league |
+| 6 Investment | album, showcase, titles, gear | Word album with silhouettes, shelf of 6, titles |
+
+## Decisions where the spec meets what already existed
+1. **Scheduler stays our Leitner/priority engine (`srs.ts`), not SM-2.** The spec's own acceptance test ("a missed word returns in an easier mechanic without a quiz") and the owner's rule ("missed words keep returning until passed") are already what `plan()` does, and it was stress-tested (`docs/DESIGN-LEARNING-ENGINE.md`). From the spec we ADD: the 6-state *display* ladder (unseen→seen→learning→known→mastered→golden), the **warm-up rule** (first 60 s of a game session: no trouble/overdue ambush, confidence words first), and confidence/wildcard slots.
+2. **"Mastery never decreases."** The *scheduler* may still lower a box after a miss (that is how forgetting is repaired), but what the player *sees* — album state, counts, badges — is the **peak** state ever reached (`pk`), so progress never visibly goes backward.
+3. **No loss-based streak.** The old "días seguidos" counter reset to 1 after a missed day. Replaced by **days played (only grows)**; the daily gift scales with words mastered this week, not streak length. Missing days loses nothing.
+4. **Miles vs. unlocking.** The spec lets miles unlock stops. Palabra's owner rule is that the road opens by *learning the station's words* (`canTravelOn`) — kept. Miles instead fill a **camp chest bar**; the next-stop cue is the learning gate ("N words to go"). Both numbers appear in the exit hook. (Nothing is ever locked that was earned.)
+5. **Chest gear** reuses the existing armor forge (`gift()` / `setForge`); the old "perfect game → chest" rule is replaced by the spec's milestones (first clear of a level, personal best, camp bar full) plus the pity-timer drops. Armor still only helps PLAY, never mastery.
+6. **Competition = local only.** Spec Phase 3 needs profiles/sync. Built now: weekly league of 10 with **ghost pilgrims**, windowed board (podium + 2 ahead + 1 behind, never last), named rival, daily point cap, tiers Bronce→Celestial, promotion/relegation at week reset, improvement stat, showcase + titles. **Deferred (needs multi-profile + sync):** family league, class groups, helper points, rival races. Tracked in the bible.
+7. **Parent layer**: PIN-gated panel: competition on/off, ghosts on/off, session limit (gentle "camp" ending), weekly report listing the actual words, data export/erase. No notifications to the player, ever.
+8. **Voice rule.** Every visible Spanish phrase is a fixed string in `spoken.ts` (→ clips). Numbers are shown in separate elements (not speakable), never inside a spoken sentence. New lines need the next Colab batch.
+9. **Audience.** The spec says "child"; the owner wants adult-friendly too. All safeguards (no chat, no strangers, no loss, no shaming, no purchases) apply to everyone.
+
+## Hard rules enforced in code (and by `sim-engage.ts`)
+No purchases · no streak loss · no stranger contact or free text · no notifications · rewards only from playing/understanding · lowest rank never sees "last" · points capped per day · turning competition off leaves a complete game.
+
+## Phases (spec Part K)
+- **Phase 1 (this build):** event log, mastery states, album + silhouettes + ink, miles + camp bar, chest + pity, exit hook, first-60-seconds guaranteed card/chest.
+- **Phase 2 (this build):** daily gift, word of the day, featured rotation, surprise visitors, warm-up personalisation, parent report.
+- **Phase 3 (partly):** ghost league, windowed board, rival, showcase, podium, titles. Family/class/helper/rival races deferred.
+- **Phase 4/5:** golden words, set bonuses, A/B flags (config-only), game-integration checklist for new games.
+
+Tuning lives in ONE file: `src/quest/engage/config.ts`.
