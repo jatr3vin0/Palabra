@@ -10,9 +10,9 @@
 },
 "narrator/0b50039ad2c3a3b818cbf3f870b36d47272cc4e9.mp3": {
 "text": "ve",
-"status": "fallback",
-"score": 0.0,
-"heard": " B."
+"status": "f5",
+"score": 0.5,
+"tries": 1
 },
 "narrator/3dd2de998265a95b13ac33821a66899de50865b8.mp3": {
 "text": "mi",
@@ -28,9 +28,9 @@
 },
 "narrator/74475047f6ddc4da5cf39e8211e5b4094b8fcebe.mp3": {
 "text": "Yo",
-"status": "fallback",
-"score": 0.04,
-"heard": " a todos. Gracias a todos. Gracias a todos. Gracias a todos"
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/7b5bc606f249892cd76b7fc89f9adce566c1f4d9.mp3": {
 "text": "va",
@@ -52,9 +52,9 @@
 },
 "narrator/d4ce4f20ac000b345ef0e6eb183a895d4cf3a530.mp3": {
 "text": "Mi",
-"status": "fallback",
-"score": 0.04,
-"heard": " a todos. Gracias a todos. Gracias a todos. Gracias a todos"
+"status": "f5",
+"score": 1.0,
+"tries": 2
 },
 "narrator/faabb98dd9bed22eddde641d0fd76a5fcc8becc0.mp3": {
 "text": "de",
@@ -406,9 +406,9 @@
 },
 "narrator/097f28aebd3c544b98e8b4b310fe2a99c9b78718.mp3": {
 "text": "abre",
-"status": "fallback",
-"score": 0.67,
-"heard": " ¡Aberí!"
+"status": "f5",
+"score": 1.0,
+"tries": 2
 },
 "narrator/11ce1c6e1e2d782d26c7fd26d0150066a7560c9f.mp3": {
 "text": "malo",
@@ -424,9 +424,9 @@
 },
 "narrator/19e49fa950e89fd12f7bd776c4ca5ee0d3ade7e7.mp3": {
 "text": "bebe",
-"status": "fallback",
-"score": 0.67,
-"heard": " Be."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/1a915c3d867e56af69e690e2aa5ac2b41380cccb.mp3": {
 "text": "Algo",
@@ -689,8 +689,8 @@
 "narrator/bef0620be9f5360de79e65f14f11fd571c9f0dbe.mp3": {
 "text": "vaca",
 "status": "fallback",
-"score": 0.5,
-"heard": " ¡Baka!"
+"score": 0.67,
+"heard": " Bacca."
 },
 "narrator/c061ddc290334d355dcfb57abba001ef17c07989.mp3": {
 "text": "cara",
@@ -772,9 +772,9 @@
 },
 "narrator/e173926a603b292d6e546d7d65b6a3ac4250f0f0.mp3": {
 "text": "doce",
-"status": "fallback",
-"score": 0.5,
-"heard": " ¡Dosí!"
+"status": "f5",
+"score": 1.0,
+"tries": 2
 },
 "narrator/ebf8d7182bd9f7f8a60b23eeac48b6db5472ebfe.mp3": {
 "text": "fiel",
@@ -832,9 +832,9 @@
 },
 "narrator/e4eef1d7f7f78144dd7c72de62eb2727768fef71.mp3": {
 "text": "azul",
-"status": "fallback",
-"score": 0.75,
-"heard": " Asul."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/ec0ae0d2700b409a0580c1a6f31dd37064296d93.mp3": {
 "text": "eres",
@@ -905,8 +905,8 @@
 "narrator/0b8103dafd47d251b9de7ef06051c90cea745e57.mp3": {
 "text": "llegó",
 "status": "fallback",
-"score": 0.67,
-"heard": " Jego."
+"score": 0.6,
+"heard": " Diego."
 },
 "narrator/0ca37939b37fab988019e38c6fa360660b57e8dd.mp3": {
 "text": "madre",
@@ -953,8 +953,8 @@
 "narrator/0f92c912d149cff5fb506504bd7cf7ef175ffdfa.mp3": {
 "text": "lleva",
 "status": "fallback",
-"score": 0.44,
-"heard": " Jeba."
+"score": 0.6,
+"heard": " Dieva."
 },
 "narrator/133a378fee4de69bc9054cf40a114847a31d0bf9.mp3": {
 "text": "abril",
@@ -1025,8 +1025,8 @@
 "narrator/21b2e5b7b69a33a5742c7c04da8227e1290ddb73.mp3": {
 "text": "PAUSA",
 "status": "fallback",
-"score": 0.67,
-"heard": " ¡Pehuasa!"
+"score": 0.6,
+"heard": " y usa."
 },
 "narrator/26d09eb9f6620ef94795ab2284d312bcd38ae8b7.mp3": {
 "text": "cerca",
@@ -1061,8 +1061,8 @@
 "narrator/3cb6c6577fcf0b8efe9c685a6da5a1177f62b462.mp3": {
 "text": "valle",
 "status": "fallback",
-"score": 0.6,
-"heard": " ¡Balli!"
+"score": 0.4,
+"heard": " Bajie"
 },
 "narrator/400293efe6c80c375892d469a5174cc6b0ec1206.mp3": {
 "text": "usted",
@@ -1277,8 +1277,8 @@
 "narrator/7e3b42fec8ab7d6ae10c0a7cd3e2957df8412091.mp3": {
 "text": "llave",
 "status": "fallback",
-"score": 0.6,
-"heard": " ¡Ya ve!"
+"score": 0.44,
+"heard": " Javi."
 },
 "narrator/80103ed69a321616a4b3874e9979edab17740f6b.mp3": {
 "text": "patio",
@@ -1666,9 +1666,9 @@
 },
 "scripture/3b0de63a1a75367b1ceabb1f0060a895a44aa82a.mp3": {
 "text": "llave",
-"status": "fallback",
-"score": 0.44,
-"heard": " Javi."
+"status": "f5",
+"score": 1.0,
+"tries": 3
 },
 "scripture/742b2c27df7b922d981c88201ed53cbed6aac973.mp3": {
 "text": "hijos",
@@ -1744,21 +1744,21 @@
 },
 "villagerM/709c0edb282094b9a17156639cee7fb0f1849bb0.mp3": {
 "text": "¡uva!",
-"status": "fallback",
+"status": "f5",
 "score": 0.67,
-"heard": " ¡Uba!"
+"tries": 1
 },
 "villagerM/8f60c930e57a11e5497124be8af1523c1617150b.mp3": {
 "text": "¡sal!",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Sal."
+"tries": 1
 },
 "villagerM/cdf02f88f005eb2b52e0ef90cfecf6fd155ab202.mp3": {
 "text": "adiós",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Adiós."
+"tries": 1
 },
 "narrator/00b2070df8820150ea15c63a525ab885fc83e1c4.mp3": {
 "text": "volver",
@@ -2011,7 +2011,7 @@
 "text": "zapato",
 "status": "fallback",
 "score": 0.83,
-"heard": " sapato."
+"heard": " Sapato."
 },
 "narrator/58360de75013b7304585f0110c0c7262f506d040.mp3": {
 "text": "el sol",
@@ -2119,7 +2119,7 @@
 "text": "llueve",
 "status": "fallback",
 "score": 0.73,
-"heard": " ¡Yueve!"
+"heard": " jueve."
 },
 "narrator/84717796bf964730efca5eb600ab273fbcacaffe.mp3": {
 "text": "puente",
@@ -2256,8 +2256,8 @@
 "narrator/c64d74145fe5f9c00e361fb20404128ac2a1dbf4.mp3": {
 "text": "llegué",
 "status": "fallback",
-"score": 0.73,
-"heard": " ¡Jegue!"
+"score": 0.22,
+"heard": " J.G."
 },
 "narrator/c70b89e80adf016af7687022f6ca877ba518dd44.mp3": {
 "text": "abuela",
@@ -2431,9 +2431,9 @@
 },
 "narrator/f9df9ff1d4262bc5012c6d8bf01fd091c015c876.mp3": {
 "text": "jueves",
-"status": "fallback",
-"score": 0.55,
-"heard": " webes."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/faeffe8759add71d2ed7bd3ad6ae401fe1093fe7.mp3": {
 "text": "servir",
@@ -2540,27 +2540,27 @@
 },
 "villagerM/4fd8f5d5f031ac21260f224e735abb0d4b4a4b45.mp3": {
 "text": "¡maíz!",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Maíz."
+"tries": 1
 },
 "villagerM/8518160e08319da0894d7616064f9d975fbc1d3f.mp3": {
 "text": "¡agua!",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Agua"
+"tries": 1
 },
 "villagerM/cf6799c4fe412eaddb435a6e3d062f56a48c07ae.mp3": {
 "text": "¡miel!",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Miel."
+"tries": 1
 },
 "villagerM/db963ea7551f4d7495d5b80f1f7f985cd4d220ff.mp3": {
 "text": "hombre",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " HOMBRE"
+"tries": 1
 },
 "narrator/013cea73ff1e60497f16683b9907332d2d1758b9.mp3": {
 "text": "la luna",
@@ -3242,63 +3242,63 @@
 },
 "villagerM/42675ada7cf77591b155d75c1e24876e5c53b7cf.mp3": {
 "text": "¡leche!",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Leche"
+"tries": 1
 },
 "villagerM/437c44cf5095f3e3729e50ce7090d092b24db86b.mp3": {
 "text": "gracias",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Gracias."
+"tries": 1
 },
 "villagerM/68852f49cf92cf4e318428e820671f732489ccad.mp3": {
 "text": "¡queso!",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " queso."
+"tries": 1
 },
 "villagerM/880df4cdf504a88183189584433e816691ac2f0e.mp3": {
 "text": "¡trigo!",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Trigo."
+"tries": 1
 },
 "villagerM/aa5a816ed5f7a72a8363143ca447b39bb57db5ad.mp3": {
 "text": "¡fruta!",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Fruta."
+"tries": 1
 },
 "villagerM/ba56cf9ba6bb298a136ef6a26476f319c6564053.mp3": {
 "text": "¡madre!",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " ¡Madre!"
+"tries": 1
 },
 "villagerM/bf45a703b1ef67816e218ad48d996d242cff17ab.mp3": {
 "text": "¡padre!",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Padre."
+"tries": 1
 },
 "villagerM/dc2beaac23a8e1858009906a55ab44827325eab0.mp3": {
 "text": "¡plato!",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " plato."
+"tries": 1
 },
 "villagerM/e7b83ff8bfd3c91eb2a4f1c80c4a93524e9d2498.mp3": {
 "text": "¡huevo!",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Huevo."
+"tries": 2
 },
 "villagerM/ee363a6519fc3c98688b1f6e198c3967e305e337.mp3": {
 "text": "de nada",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " De nada."
+"tries": 1
 },
 "narrator/051969606d6bd0ac87765445cd3e97c1835f0765.mp3": {
 "text": "soportar",
@@ -3974,15 +3974,15 @@
 },
 "villagerM/a318b99b288b114ad05f2346e4ba3b4f29d0e853.mp3": {
 "text": "¡Exacto!",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Exacto."
+"tries": 1
 },
 "villain/3ee92e71b96f7cc072b308008ba0e2054ce1f056.mp3": {
 "text": "Apollyon",
-"status": "fallback",
+"status": "f5",
 "score": 0.86,
-"heard": " Apoyon."
+"tries": 1
 },
 "narrator/00b390e882dd42849acad2c0cd264c9151e05c25.mp3": {
 "text": "el rencor",
@@ -4100,9 +4100,9 @@
 },
 "narrator/1ec930b2d412a998508a9012cf85d8bd53ad71b4.mp3": {
 "text": "Repaso A1",
-"status": "fallback",
-"score": 0.78,
-"heard": " Repaso a WEN."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/1f8ceefddbe053baf3ed76fe7b62b129099fc174.mp3": {
 "text": "santuario",
@@ -4221,8 +4221,8 @@
 "narrator/494dc7fcb5b7503822557bfecbd973f21b0aadc8.mp3": {
 "text": "Repaso C1",
 "status": "fallback",
-"score": 0.72,
-"heard": " Repaso se buen."
+"score": 0.88,
+"heard": " Repasos y uno."
 },
 "narrator/4a4522a2499925aa78b5487087fdc07a09f4f2e6.mp3": {
 "text": "descansar",
@@ -4299,8 +4299,8 @@
 "narrator/66b9011d918be1b28cb117d785b9a582150a5b6c.mp3": {
 "text": "Repaso B1",
 "status": "fallback",
-"score": 0.83,
-"heard": " Repaso beguén."
+"score": 0.91,
+"heard": " Repaso 1"
 },
 "narrator/6b1a70d4e0a174dca5374e33fc3b02ff39c2f3ff.mp3": {
 "text": "peregrino",
@@ -4430,9 +4430,9 @@
 },
 "narrator/96ebf87c299e9a43761eedcfe7665051089b1d2a.mp3": {
 "text": "Repaso A0",
-"status": "fallback",
-"score": 0.8,
-"heard": " repaso a."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/9744a2ba082f1e44a64775bd4fb5deb98a88a57a.mp3": {
 "text": "noviembre",
@@ -4472,9 +4472,9 @@
 },
 "narrator/a037819b1287af7e59d19db05525bfbfc35b20ff.mp3": {
 "text": "Repaso C2",
-"status": "fallback",
-"score": 0.73,
-"heard": " Repaso situ."
+"status": "f5",
+"score": 0.96,
+"tries": 1
 },
 "narrator/a1353f46706639c63e6657ecc35335134a0ef905.mp3": {
 "text": "los celos",
@@ -4484,9 +4484,9 @@
 },
 "narrator/a46dca8e775fa55eb1d321ae02472f9102cff7af.mp3": {
 "text": "Repaso A2",
-"status": "fallback",
-"score": 0.7,
-"heard": " Repaso ay tú."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/a5b567da8bd0e58b9b9f36c665ce4a296551081c.mp3": {
 "text": "la verdad",
@@ -4694,9 +4694,9 @@
 },
 "villagerM/70379921639dfe42b43d4e3f34220d5efcdf6854.mp3": {
 "text": "principio",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " principio."
+"tries": 1
 },
 "narrator/00aa838fa2dd2fc55d40e0a92dd793c8dc4209ba.mp3": {
 "text": "el sosiego",
@@ -4961,7 +4961,7 @@
 "text": "Música: SÍ",
 "status": "fallback",
 "score": 0.89,
-"heard": " ¿MÚSICA SÁ?"
+"heard": " ¡MÚSICA SA!"
 },
 "narrator/99f3ccd673f2254b995f0b72f0f514579a14642d.mp3": {
 "text": "la pobreza",
@@ -5169,27 +5169,27 @@
 },
 "villagerM/65b3f99561f50f3316e541952b44d855f5b89761.mp3": {
 "text": "sal: ¡sal!",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Sal Sal"
+"tries": 1
 },
 "villagerM/bcd4afda2db723c047cb44fc1c24406c6ffa1a25.mp3": {
 "text": "¡Perfecto!",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Perfecto."
+"tries": 1
 },
 "villagerM/e1793cdc2d7d3bb65afa222aff8de52957cd3ecf.mp3": {
 "text": "¡Muy bien!",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Muy bien."
+"tries": 1
 },
 "villain/4fe6e37abebad88236bf884a899fc676a4c3699d.mp3": {
 "text": "la Codicia",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " La codicia."
+"tries": 1
 },
 "narrator/0585639ea337e1c8574d014b0740021d31d21565.mp3": {
 "text": "se levantan",
@@ -5599,19 +5599,19 @@
 "text": "la entereza",
 "status": "fallback",
 "score": 0.82,
-"heard": " La Interesa."
+"heard": " la interesa."
 },
 "villagerM/8f1b99ad52f1effdf1399c03837bb4c2ddf3740f.mp3": {
 "text": "buenos días",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Buenos días."
+"tries": 1
 },
 "villagerM/d11a67abe00e119dd8d896503301da83f13bc3d5.mp3": {
 "text": "hasta luego",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Hasta luego."
+"tries": 1
 },
 "narrator/00b5887159290e1b205e1eb2de1d6b2f337d36fb.mp3": {
 "text": "hasta mañana",
@@ -5647,7 +5647,7 @@
 "text": "Arco de caza",
 "status": "fallback",
 "score": 0.92,
-"heard": " Arco de Casa"
+"heard": " Arco de casa."
 },
 "narrator/1d246061fc48d212dfea00ebce97e7e3fba1433f.mp3": {
 "text": "la tentación",
@@ -5903,15 +5903,15 @@
 },
 "villagerM/dee95b7440192441d85941665f1011781c58797d.mp3": {
 "text": "hasta mañana",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Hasta mañana."
+"tries": 1
 },
 "villain/59084b76c44359c21ae9fbd25918617b705b65f5.mp3": {
 "text": "el Obstinado",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " el obstinado."
+"tries": 1
 },
 "narrator/17efac3de7d7cf96216aec0bea69074da14531ef.mp3": {
 "text": "Arma la Frase",
@@ -6132,27 +6132,27 @@
 },
 "villagerM/798b9b117a58ea103249ef1d9a960ad350536f15.mp3": {
 "text": "buenas tardes",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Buenas tardes."
+"tries": 1
 },
 "villagerM/96fb164702ee8142c4a332cb3bb2a107dd946ea5.mp3": {
 "text": "¡Cruce listo!",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Cruce listo."
+"tries": 1
 },
 "villagerM/a46ae07d762e6759114fdf7e7c2b788cb3b10b12.mp3": {
 "text": "buenas noches",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Buenas noches."
+"tries": 1
 },
 "villagerM/a7258407b96d3864b7ad8e2db0a8d1d6fb93ca71.mp3": {
 "text": "¡Ronda lista!",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Ronda lista."
+"tries": 1
 },
 "narrator/1094266b0e6b65b23d2f8cab503cba1506dac679.mp3": {
 "text": "Sube la Colina",
@@ -6627,7 +6627,7 @@
 "text": "La Posada de Gayo",
 "status": "fallback",
 "score": 0.91,
-"heard": " La Posada de Gallo"
+"heard": " La posada de gallo."
 },
 "narrator/33e0059ae29d41ac6ef76d4f46e1239704be658b.mp3": {
 "text": "La Honda de David",
@@ -6704,8 +6704,8 @@
 "narrator/d07575e143f87498dd6e85746ecec977cdd08e4d.mp3": {
 "text": "José va … pueblo.",
 "status": "fallback",
-"score": 0.89,
-"heard": " Josepa, Pueblo."
+"score": 0.76,
+"heard": " Yoseba o Pueblo."
 },
 "narrator/d1984f7adf2397ce2d46df92745aa1e83c159635.mp3": {
 "text": "Pesca de Palabras",
@@ -6733,9 +6733,9 @@
 },
 "narrator/f35b96e956acf07f6eb10b1a36c61d2e43a20da0.mp3": {
 "text": "Examen oficial A1",
-"status": "fallback",
-"score": 0.89,
-"heard": " Examen oficial eUEN."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/f512057981d78f5b158d7842a2e52da717cc451f.mp3": {
 "text": "El camino a Belén",
@@ -6758,8 +6758,8 @@
 "villagerM/89b8b2038ba0972e358f70ade42a3d2b4e03200e.mp3": {
 "text": "uva: u… va. ¡uva!",
 "status": "fallback",
-"score": 0.7,
-"heard": " Uba, uba, uba."
+"score": 0.61,
+"heard": " uva, uva, uva."
 },
 "narrator/094fd2efe2860d2e86611aeca7ca7aa2d1247f42.mp3": {
 "text": "Precisión y estilo",
@@ -6807,7 +6807,7 @@
 "text": "José va al pueblo.",
 "status": "fallback",
 "score": 0.91,
-"heard": " ¡Yo se va al pueblo!"
+"heard": " Yo se va al pueblo."
 },
 "narrator/4cb8146d5cf0039f2c0ff99348359326d7126961.mp3": {
 "text": "el arrepentimiento",
@@ -6853,9 +6853,9 @@
 },
 "narrator/6c1331fed3825e1852758c6a2ac1c1da17cff8a5.mp3": {
 "text": "¡Logro: Maratón 5!",
-"status": "fallback",
-"score": 0.8,
-"heard": " Logro Maratón. ¡Ay!"
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/7c8e99c30a174b04582c3882c80f31bdeb2017a5.mp3": {
 "text": "El Prado del Atajo",
@@ -6925,15 +6925,15 @@
 },
 "narrator/db68f327cdb1be9bc4dc7d4302cca5940b4c7c8a.mp3": {
 "text": "Examen de nivel A0",
-"status": "fallback",
-"score": 0.83,
-"heard": " Examen de nivel."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/e6274ddb97a4b801bb630356ddc7044135a9eb41.mp3": {
 "text": "Examen de nivel A1",
-"status": "fallback",
-"score": 0.85,
-"heard": " Examen de nivel EWEN."
+"status": "f5",
+"score": 0.98,
+"tries": 1
 },
 "narrator/058303aecb90224f58b935c07e785c24a11ea6e9.mp3": {
 "text": "La Ciudad Celestial",
@@ -7021,9 +7021,9 @@
 },
 "narrator/8b4c3283dfa016583cd41e99eb496c1a38ce75f1.mp3": {
 "text": "¡Logro: Maratón 25!",
-"status": "fallback",
-"score": 0.78,
-"heard": " Logro. Marathon 2.5."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/8baa4090a1b14eba93d978db8289c0c8626db6c0.mp3": {
 "text": "La comida y la mesa",
@@ -7075,9 +7075,9 @@
 },
 "narrator/d25d6a234f8ec93052dda69a50fe94badc7380a6.mp3": {
 "text": "Mundo 3-1 · El Lago",
-"status": "fallback",
-"score": 0.86,
-"heard": " mundo es fue el lago."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/d9941da76c3e7977871d3536c439ce94cd3954a8.mp3": {
 "text": "la semana que viene",
@@ -7099,9 +7099,9 @@
 },
 "narrator/e7ebb61190b8b394124bd47ec029e82eab2a58c6.mp3": {
 "text": "Mundo 3-4 · El Lago",
-"status": "fallback",
-"score": 0.77,
-"heard": " Mundo Crefó el Lago."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/e97c261672cd652ba6ff7d54f7d3513c247b316d.mp3": {
 "text": "… camisa es blanca.",
@@ -7129,15 +7129,15 @@
 },
 "villain/6182f284ea0107047d43bbe507e8f62e0aadf649.mp3": {
 "text": "Apollyon, el Dragón",
-"status": "fallback",
-"score": 0.91,
-"heard": " Apoyo el dragón."
+"status": "f5",
+"score": 0.94,
+"tries": 1
 },
 "narrator/21c82344c43dfbf937f1ea74ef5a53934e898c0d.mp3": {
 "text": "Mundo 6-4 · La Noche",
-"status": "fallback",
-"score": 0.81,
-"heard": " Mundo se fue la noche."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/41e23e34917e775021456790f3c30bdf533b7625.mp3": {
 "text": "La corona es de oro.",
@@ -7147,9 +7147,9 @@
 },
 "narrator/47863ea181751caa0591b78677b251fc44a5060b.mp3": {
 "text": "Mundo 6-3 · La Noche",
-"status": "fallback",
-"score": 0.91,
-"heard": " Mundo se trela noche."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/4877806d1ed810432b5d597204c0737cfee5bb79.mp3": {
 "text": "Todavía no la tienes",
@@ -7189,15 +7189,15 @@
 },
 "narrator/77d182ed5422b3543241725103ea094e09151e5d.mp3": {
 "text": "Mundo 7-1 · La Nieve",
-"status": "fallback",
-"score": 0.79,
-"heard": " MUNDO SAME LA NIEVE."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/7b8973319d9639801bb3fc449de8c783b6e0dcfb.mp3": {
 "text": "Mundo 7-3 · La Nieve",
-"status": "fallback",
-"score": 0.83,
-"heard": " Mundo salt tri la nieve."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/7c4e620778c0c8fce3a8a2a79f9a69d62393293e.mp3": {
 "text": "La casa de Obed-Edom",
@@ -7213,9 +7213,9 @@
 },
 "narrator/8a67f7550e8aed4e7e2ea280d41d6c4d1ff85d57.mp3": {
 "text": "Mundo 7-2 · La Nieve",
-"status": "fallback",
-"score": 0.77,
-"heard": " Mundo Sactu la nieve."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/9135b2e6156c34acb596f24b926ac424cd06a141.mp3": {
 "text": "Ayer David … a Dios.",
@@ -7249,9 +7249,9 @@
 },
 "narrator/9d2b64431270a4a14cfd4c6be497df8bb8efb4b1.mp3": {
 "text": "Mundo 7-4 · La Nieve",
-"status": "fallback",
-"score": 0.77,
-"heard": " Mundo, se forla nieve."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/a03180191499cccb78e843ccf49c0c1dc15980ec.mp3": {
 "text": "Me levanto temprano.",
@@ -7273,27 +7273,27 @@
 },
 "narrator/b22e21e621e4cd6fc19076b58a7e4072b4a8b4cd.mp3": {
 "text": "Mundo 8-4 · La Cueva",
-"status": "fallback",
-"score": 0.76,
-"heard": " Mundo E fo la cueva."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/c0925632c616f11df255ffe6782d0505edc4decc.mp3": {
 "text": "Mundo 8-2 · La Cueva",
-"status": "fallback",
-"score": 0.77,
-"heard": " Mundo ahí tú la cueva."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/c45efc1ea525aad70baf2b31b5267432cfc4c3a8.mp3": {
 "text": "Mundo 6-2 · La Noche",
-"status": "fallback",
-"score": 0.78,
-"heard": " Mundo sec tú a la noche."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/ca405f5759fb8e414c49f01ed9d7bbe633cc377b.mp3": {
 "text": "Mundo 8-3 · La Cueva",
-"status": "fallback",
-"score": 0.84,
-"heard": " Mundo etre la cueva."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/cffb6fa0963e4c39e8476de4bdca231667743d09.mp3": {
 "text": "Matices y conectores",
@@ -7315,9 +7315,9 @@
 },
 "narrator/ddd10c5455eabb1496302dc68671c11f0766bae9.mp3": {
 "text": "Mundo 8-1 · La Cueva",
-"status": "fallback",
-"score": 0.79,
-"heard": " Mundo Equen, La Cueva."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/ddf4caf47f173c2ddf7b82fe6de083b06540b42a.mp3": {
 "text": "… amigos están aquí.",
@@ -7351,9 +7351,9 @@
 },
 "narrator/f4fdaa3022e6896e80b15091713154fe758906d4.mp3": {
 "text": "Mundo 6-1 · La Noche",
-"status": "fallback",
-"score": 0.86,
-"heard": " Mundo se hue la noche."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/f9dcf75af52e4331de042eb85d32f9ca3d84b18b.mp3": {
 "text": "en resumidas cuentas",
@@ -7377,19 +7377,19 @@
 "text": "agua: a… gua. ¡agua!",
 "status": "fallback",
 "score": 0.75,
-"heard": " Agua Agua"
+"heard": " Agua. Agua."
 },
 "villagerM/54d17b1d767818411c1536d3d8a0c42fdee115a9.mp3": {
 "text": "maíz: ma… íz. ¡maíz!",
-"status": "fallback",
+"status": "f5",
 "score": 0.97,
-"heard": " Maíz, maíz, maíz."
+"tries": 2
 },
 "villagerM/e1ac07ebf9d007aa1074248f6a65d5d0cb30faa4.mp3": {
 "text": "—Gracias. —¡De nada!",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " ¡Gracias! ¡De nada!"
+"tries": 1
 },
 "narrator/023238195387daddd1d9eb0598262035a65bd645.mp3": {
 "text": "El Fuego tras el Muro",
@@ -7550,8 +7550,8 @@
 "narrator/e2c8a97a339ff77a7d8d67eba6fb95c899166981.mp3": {
 "text": "FORTALEZA DE APOLLYON",
 "status": "fallback",
-"score": 0.65,
-"heard": " Farteloesa, Díapolo, Yón."
+"score": 0.67,
+"heard": " Farteloesa, Diapoloyón."
 },
 "narrator/ee2dbc68427f2d8784594ce795e680531908c631.mp3": {
 "text": "Encuentra las parejas",
@@ -7585,9 +7585,9 @@
 },
 "narrator/209683c5e6b2700ed2c676f8177c47dafcc6049b.mp3": {
 "text": "Mundo 1-4 · La Pradera",
-"status": "fallback",
-"score": 0.86,
-"heard": " Mundo 1 fue la pradera."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/2399e0b40a0272a51489f99b378d29ea3f3761c5.mp3": {
 "text": "¡Logro: Coleccionista!",
@@ -7615,9 +7615,9 @@
 },
 "narrator/601bc01fb7032bcbe0553c1ba70b1eb8a3f334bc.mp3": {
 "text": "Mundo 1-2 · La Pradera",
-"status": "fallback",
-"score": 0.81,
-"heard": " Mundo van tú la pradera."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/62f48ffda9ee4437b5051c8476881041adc43326.mp3": {
 "text": "Monedas y Cestas: todo",
@@ -7682,8 +7682,8 @@
 "narrator/a1832c37552028c1df9b5a0a1a1e916d44161fcf.mp3": {
 "text": "Mundo 1-1 · La Pradera",
 "status": "fallback",
-"score": 0.86,
-"heard": " Mundo huangüén la pradera."
+"score": 1.0,
+"heard": " Mundo 1-1 La Pradera"
 },
 "narrator/a23b0d080b4b48dbe4f1af68b3846c25700a3098.mp3": {
 "text": "Ayer David oró a Dios.",
@@ -7694,8 +7694,8 @@
 "narrator/b7399f338f6029bf4c32be0efce9519d79c64871.mp3": {
 "text": "Mundo 1-3 · La Pradera",
 "status": "fallback",
-"score": 0.85,
-"heard": " Mundo anzré, la pradera."
+"score": 1.0,
+"heard": " Mundo 1-3 La pradera."
 },
 "narrator/b7c5c3f4e8d1585d15d43a436253c98dc1e841c6.mp3": {
 "text": "Aventura del Peregrino",
@@ -7768,19 +7768,19 @@
 "text": "pan: pe… a… ene. ¡pan!",
 "status": "fallback",
 "score": 0.9,
-"heard": " Pan, P-A-N, Pan."
+"heard": " PAN, P-A-N PAN."
 },
 "villagerM/f47261185ad7c69cd8a2216b5ec1b89cf7f0488f.mp3": {
 "text": "Vuelve cuando quieras.",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Vuelve cuando quieras."
+"tries": 1
 },
 "narrator/030afcc6bcdb4953c989e0abcaf29d5f70729c33.mp3": {
 "text": "Mundo 5-3 · El Castillo",
-"status": "fallback",
-"score": 0.79,
-"heard": " Mundo Fatriel, El Castillo"
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/038789fed71801eee902739b360aa147df689d03.mp3": {
 "text": "Mi carga es muy pesada.",
@@ -7814,9 +7814,9 @@
 },
 "narrator/2f7c147c4a9e2881e63bedc8d21818a4f1983111.mp3": {
 "text": "Mundo 5-2 · El Castillo",
-"status": "fallback",
-"score": 0.76,
-"heard": " mundo fatuo el castillo."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/3304248f38d0bfe514d1b082cde9e6cce6799e0c.mp3": {
 "text": "Sube la Colina: la casa",
@@ -7856,9 +7856,9 @@
 },
 "narrator/6020c424961af5179e27bc1eba5552d3c3ac5076.mp3": {
 "text": "Mundo 2-1 · El Desierto",
-"status": "fallback",
-"score": 0.85,
-"heard": " Mundo tuon el desierto."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/655df92304ff5bc2fcb30e686c681fd37a766b03.mp3": {
 "text": "La nube cubre el valle.",
@@ -7874,9 +7874,9 @@
 },
 "narrator/716c84b466cd218441ea9c329da5c35e74c9e36e.mp3": {
 "text": "Mundo 5-4 · El Castillo",
-"status": "fallback",
-"score": 0.78,
-"heard": " Mundo favoro, El Castillo."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/74d8d01952d263e0578e0ecfa99d873dee43b2bf.mp3": {
 "text": "El globo sube al cielo.",
@@ -7886,9 +7886,9 @@
 },
 "narrator/77fbbeda4c93a75b9ab35d9b38140a9684aee09d.mp3": {
 "text": "Mundo 2-3 · El Desierto",
-"status": "fallback",
-"score": 0.82,
-"heard": " mundo tucró el desierto."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/8227b315614eaa875acce6a25086dfeec20a3dd1.mp3": {
 "text": "El Pantano del Desánimo",
@@ -7934,9 +7934,9 @@
 },
 "narrator/9ac1e600029efafafb62a3cea21ffd477e352835.mp3": {
 "text": "Mundo 2-2 · El Desierto",
-"status": "fallback",
-"score": 0.79,
-"heard": " Mundo tu tu el desierto."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/9d2e81d8ee0e6a6f92d1bdba57282194ac0fb6c0.mp3": {
 "text": "Empuja la Palabra: todo",
@@ -7994,9 +7994,9 @@
 },
 "narrator/e1f74a6de6d9cf21ce9169e8b3e3452ef1a9a9ab.mp3": {
 "text": "Mundo 5-1 · El Castillo",
-"status": "fallback",
-"score": 0.8,
-"heard": " Mundo Javón, El Castillo."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/e7c90439fcaed82e0d9f705d7e702693093616bb.mp3": {
 "text": "Sentimientos y carácter",
@@ -8006,9 +8006,9 @@
 },
 "narrator/f2a7c9c90cca09430c9e307315b2a4e7fc956472.mp3": {
 "text": "Mundo 2-4 · El Desierto",
-"status": "fallback",
-"score": 0.8,
-"heard": " Mundo tufo el desierto."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/f6ce5b7ef54cac3665daa703ed97b890127ba055.mp3": {
 "text": "Pesca de Palabras: todo",
@@ -8038,43 +8038,43 @@
 "text": "madre: ma… dre. ¡madre!",
 "status": "fallback",
 "score": 0.63,
-"heard": " madre madre madre"
+"heard": " Madre madre madre"
 },
 "villagerM/63aa547a822e4b335a6bac1310db0380b06c2b06.mp3": {
 "text": "trigo: tri… go. ¡trigo!",
-"status": "fallback",
+"status": "f5",
 "score": 0.97,
-"heard": " trigo, trigo, trigo"
+"tries": 2
 },
 "villagerM/64e4e0485fbda8226e047ddc147762a1d161753c.mp3": {
 "text": "huevo: hue… vo. ¡huevo!",
-"status": "fallback",
+"status": "f5",
 "score": 0.97,
-"heard": " huevo, huevo, huevo."
+"tries": 2
 },
 "villagerM/6f3e27f68ab831377988b275e868bc78fa58c9a0.mp3": {
 "text": "queso: que… so. ¡queso!",
-"status": "fallback",
+"status": "f5",
 "score": 0.97,
-"heard": " queso queso queso"
+"tries": 1
 },
 "villagerM/9d0e680f4def150c9f9f60cae908fe507ad84398.mp3": {
 "text": "plato: pla… to. ¡plato!",
-"status": "fallback",
+"status": "f5",
 "score": 0.97,
-"heard": " plato, plato, plato."
+"tries": 2
 },
 "villagerM/9db642e777a25b8b36c172afc50db6e2b74192d0.mp3": {
 "text": "Casi. Escucha otra vez.",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Casi. Escucha otra vez."
+"tries": 1
 },
 "villagerM/a8c3bc6d4994c092a9d617bc3fa472285734f552.mp3": {
 "text": "sal: ese… a… ele. ¡sal!",
 "status": "fallback",
-"score": 0.88,
-"heard": " Sal, ese es el sal."
+"score": 0.87,
+"heard": " Sal, S-A-L, sal."
 },
 "villagerM/c6efc70caf5135f7fe80c2d8936d904046a36d1b.mp3": {
 "text": "padre: pa… dre. ¡padre!",
@@ -8086,7 +8086,7 @@
 "text": "leche: le… che. ¡leche!",
 "status": "fallback",
 "score": 0.63,
-"heard": " Leche, leche, leche."
+"heard": " leche leche leche"
 },
 "villagerM/f5837610b16faa5f3c0cd3f916b6c9ff0026ebb4.mp3": {
 "text": "fruta: fru… ta. ¡fruta!",
@@ -8096,15 +8096,15 @@
 },
 "narrator/1148ccd2a4a8364a010d9648a658c321c10f1be1.mp3": {
 "text": "Mundo 4-2 · El Atardecer",
-"status": "fallback",
-"score": 0.77,
-"heard": " Mundo Jotú el atardecer"
+"status": "f5",
+"score": 0.97,
+"tries": 1
 },
 "narrator/17b591b96660fbde7c85fde38089e4d9da0e2f1c.mp3": {
 "text": "Mundo 4-4 · El Atardecer",
-"status": "fallback",
-"score": 0.74,
-"heard": " Mundo jor el etardecer"
+"status": "f5",
+"score": 0.97,
+"tries": 1
 },
 "narrator/2d5e9327b58e5504aea3f667aa82bfe9dd4e7f82.mp3": {
 "text": "El dragón respira fuego.",
@@ -8168,9 +8168,9 @@
 },
 "narrator/87b18da3c8246f7835a75503a982aa8eceef1328.mp3": {
 "text": "Mundo 4-3 · El Atardecer",
-"status": "fallback",
-"score": 0.8,
-"heard": " Mundo Fotreo, El Etardecer."
+"status": "f5",
+"score": 0.98,
+"tries": 1
 },
 "narrator/9b1ac10156bb1699703f5a542bb2c7a286da6350.mp3": {
 "text": "Globos de Palabras: todo",
@@ -8216,9 +8216,9 @@
 },
 "narrator/bdbb3b60470c3b249df54125c3c6e91cdd01dbd8.mp3": {
 "text": "Mundo 4-1 · El Atardecer",
-"status": "fallback",
-"score": 0.82,
-"heard": " Mundo joo ando el atardecer."
+"status": "f5",
+"score": 0.97,
+"tries": 1
 },
 "narrator/c0666a3fbe45a048ce0dd711993cbdaee49cb950.mp3": {
 "text": "La naturaleza y el mundo",
@@ -8276,9 +8276,9 @@
 },
 "villagerM/0ef2c36a5e6c8ca9391fa0a37849fd7dcbe8b182.mp3": {
 "text": "¡Onda superada! ¡Onda 2!",
-"status": "fallback",
-"score": 0.9,
-"heard": " Onda superada, onda."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "villagerM/1029a8d4667fc8aa4f0e2f4d14bb87fa4ec7b9c7.mp3": {
 "text": "¡Onda superada! ¡Onda 4!",
@@ -8288,9 +8288,9 @@
 },
 "villagerM/15822bb3927b90ca6fa50f093b432920b5426c35.mp3": {
 "text": "¡Onda superada! ¡Onda 5!",
-"status": "fallback",
-"score": 0.84,
-"heard": " Onda superada, Onda FA."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "villagerM/334caa63a3fdb0ed63c1bba5fc0b43fe8b7e0b21.mp3": {
 "text": "¡Cruza por el SUR!… sur.",
@@ -8300,21 +8300,21 @@
 },
 "villagerM/77ac156ac7200e0dc2358c7f5967b8e9a5fbe72b.mp3": {
 "text": "¡Cruza por el RÍO!… río.",
-"status": "fallback",
+"status": "f5",
 "score": 0.92,
-"heard": " cruza por el Rodrio."
+"tries": 2
 },
 "villagerM/b5984566b5e481fe59f361d056907276aac21f1d.mp3": {
 "text": "¡Onda superada! ¡Onda 3!",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Onda superada, Onda 3."
+"tries": 2
 },
 "villain/63fafb60451aa3b3a21d7bd33aad8aa056462ae7.mp3": {
 "text": "el Gigante Desesperación",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " El gigante desesperación."
+"tries": 1
 },
 "narrator/14839f5f523a9acda8533faad11fb01ed2b30454.mp3": {
 "text": "El Pantano del Desaliento",
@@ -8426,21 +8426,21 @@
 },
 "villagerM/18188b7805d6026c1a6b6fa29f107c98759bf949.mp3": {
 "text": "agua: a… ge… u… a. ¡agua!",
-"status": "fallback",
-"score": 0.88,
-"heard": " Agua A.G.U.A.A."
+"status": "f5",
+"score": 0.97,
+"tries": 3
 },
 "villagerM/4478e39bedb6afbbb40223e6f4cc5d891c1083c9.mp3": {
 "text": "Y Dios dijo: sea la… luz.",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Y Dios dijo, sea la luz."
+"tries": 1
 },
 "villagerM/d25975be8489433e102c0b69132eede841063dd7.mp3": {
 "text": "¡Ánimo! Escucha de nuevo.",
-"status": "fallback",
+"status": "f5",
 "score": 0.95,
-"heard": " Enimo, escucha de nuevo."
+"tries": 1
 },
 "hero/6ffa63d348edabe0e5e13cb1954ebcb74db88b93.mp3": {
 "text": "¡Vamos! ¡Otra vez, piloto!",
@@ -8546,9 +8546,9 @@
 },
 "narrator/fcce58e6a4270b8986ca5e39c995c5f896a9bc0b.mp3": {
 "text": "Casilla 2. Nueva aventura.",
-"status": "fallback",
-"score": 0.9,
-"heard": " Casilla tu, nueva aventura."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "villagerF/f0c72d34a8ed1867775b14341fc7bd01f49bdd42.mp3": {
 "text": "¡Tres seguidas! ¡Muy bien!",
@@ -8564,9 +8564,9 @@
 },
 "villagerM/b6bffe6cd9f75d56fb071c63fddfdd99b0f5a230.mp3": {
 "text": "¡Cruza por el ESTE!… este.",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " cruza por el este, este,"
+"tries": 1
 },
 "elder/65600d99864262546009a09cf73fc9dc7d7ecf9c.mp3": {
 "text": "¡Habla con ellos y aprende!",
@@ -8738,9 +8738,9 @@
 },
 "villagerM/4d6f899eac2ddfe97a6e7dcc76bfdbcc0f0493b0.mp3": {
 "text": "Cuando me voy, digo… adiós.",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Cuando me voy, digo adiós."
+"tries": 1
 },
 "narrator/09ac431a9aaa9fea91d12de83ceeb409e2f7555f.mp3": {
 "text": "La fuente tiene agua fresca.",
@@ -8884,13 +8884,13 @@
 "text": "¡Cruza por el CAMPO!… campo.",
 "status": "fallback",
 "score": 0.92,
-"heard": " cruza por el Sempo Campo."
+"heard": " Cruza por el sempo campo."
 },
 "villagerM/316f3a5971e20e7c99d883a0694f9c32da435452.mp3": {
 "text": "¡Cruza por el ÁRBOL!… árbol.",
 "status": "fallback",
-"score": 0.81,
-"heard": " Cruza por el errobeueo. Árbol."
+"score": 0.88,
+"heard": " Cruza por el robeo. Árbol."
 },
 "villagerM/3d1be101874f3d41d293198065ccefeaf5e578f6.mp3": {
 "text": "¡Cruza por el NORTE!… norte.",
@@ -8906,33 +8906,33 @@
 },
 "villagerM/6fc24fdfa7e36d27f57aec056f80f737da5f8284.mp3": {
 "text": "¡Hola! Yo saludo así: ¡hola!",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " ¡Hola! Yo saludo así, ¡Hola!"
+"tries": 1
 },
 "villagerM/85a87d1d7631845c52d216e9d2d9b2da980b71f8.mp3": {
 "text": "miel: eme… i… e… ele. ¡miel!",
 "status": "fallback",
 "score": 0.84,
-"heard": " Miel M-N-E-L. Miel."
+"heard": " Miel, M-N-E-L. Miel."
 },
 "villagerM/9f47f7285ec67dd75757de9085bf95847cd67771.mp3": {
 "text": "¡Cruza por el HIELO!… hielo.",
-"status": "fallback",
-"score": 0.9,
-"heard": " cruza por el gelo y hielo."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "villagerM/b7a59999f225f764b90e4e2f941e132b3d3f22bb.mp3": {
 "text": "De mañana digo… buenos días.",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " De mañana digo buenos días."
+"tries": 1
 },
 "villagerM/da12c1848e3f0ddb1bac9199021f71a5fe16b089.mp3": {
 "text": "¡Cruza por el OESTE!… oeste.",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " cruza por el oeste, oeste."
+"tries": 2
 },
 "narrator/057157ad0af4d2db4a57c624ee9a7ae26efa20bc.mp3": {
 "text": "Coraza de Justicia, de acero.",
@@ -8942,15 +8942,15 @@
 },
 "narrator/138528acefa5c42000d7335ffb5643b9d69bfb34.mp3": {
 "text": "¡Muy bien! Ganaste 0 monedas.",
-"status": "fallback",
-"score": 0.89,
-"heard": " Muy bien, ganaste un monedas."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/1841a1948a885474088e4464bc2ffbf8151f2c0e.mp3": {
 "text": "¡Muy bien! Ganaste 2 monedas.",
-"status": "fallback",
-"score": 0.91,
-"heard": " Muy bien. Ganaste tu monedas."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/2100cfa5947132bed4f3aa8fc2a92f0ba34cf2c0.mp3": {
 "text": "la abeja. La abeja hace miel.",
@@ -9020,9 +9020,9 @@
 },
 "narrator/6c530b296e1d019485ef5191e23bd176074cd699.mp3": {
 "text": "Casilla 2. Aventura guardada.",
-"status": "fallback",
-"score": 0.91,
-"heard": " Casilla tu. Aventura guardada."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/78e055c71e596c0106167ef40a9cf255ec03c90f.mp3": {
 "text": "La celda es pequeña y oscura.",
@@ -9074,21 +9074,21 @@
 },
 "narrator/8997bc40944ee4667f81043352a64ceef56e3ba1.mp3": {
 "text": "¡Muy bien! Ganaste 5 monedas.",
-"status": "fallback",
-"score": 0.88,
-"heard": " Muy bien. Ganaste fe monedas."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/90c5283c64d88466c6634e27e490a40e16d621fc.mp3": {
 "text": "¡Muy bien! Ganaste 4 monedas.",
-"status": "fallback",
-"score": 0.9,
-"heard": " Muy bien. Ganaste jo monedas."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/a1c6eed69ec6958474126dac6a17db7838ba7bae.mp3": {
 "text": "¡Muy bien! Ganaste 9 monedas.",
-"status": "fallback",
-"score": 0.91,
-"heard": " Muy bien. Ganaste na monedas."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/b41ac945f432d1102a7cdf47c1125552c1b6eb6d.mp3": {
 "text": "el pan. El pan es para todos.",
@@ -9098,9 +9098,9 @@
 },
 "narrator/b8118a9616cfa602189e2430d835c3225f280ce0.mp3": {
 "text": "¡Muy bien! Ganaste 8 monedas.",
-"status": "fallback",
-"score": 0.91,
-"heard": " Muy bien. Ganaste monedas."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/b9c42153ae6a5ceeb4878c30f81e2f141d60f874.mp3": {
 "text": "¡Muy bien! Ganaste 1 monedas.",
@@ -9159,20 +9159,20 @@
 "villagerM/1370964784377b61b67250f288dfe77d4862514d.mp3": {
 "text": "maíz: eme… a… i… zeta. ¡maíz!",
 "status": "fallback",
-"score": 0.87,
-"heard": " maíz, m, a, i, z, maíz."
+"score": 0.72,
+"heard": " Mais M-A-Y-Z. Mais."
 },
 "villagerM/b9790cabeeacc2054ab701f5c2dc313029b574c1.mp3": {
 "text": "Vuelvo mañana: ¡hasta mañana!",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Vuelvo mañana hasta mañana."
+"tries": 1
 },
 "narrator/04a25e221d493880ac7c44e3c9f639be1180e4cf.mp3": {
 "text": "¡Muy bien! Ganaste 59 monedas.",
-"status": "fallback",
-"score": 0.77,
-"heard": " Muy bien, ganaste fenamonedas."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/0de31a299e1a1cfa2c967692c6d41d58f4abb118.mp3": {
 "text": "Coraza de Justicia, de madera.",
@@ -9182,33 +9182,33 @@
 },
 "narrator/0e0618bba6b75cd8b433875198297b399d8d8d70.mp3": {
 "text": "¡Muy bien! Ganaste 19 monedas.",
-"status": "fallback",
-"score": 0.82,
-"heard": " Muy bien. Ganaste en antimonedas."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/1012de3713ec3e82a5635ddbf2aa7f9394c0e8ab.mp3": {
 "text": "¡Muy bien! Ganaste 23 monedas.",
-"status": "fallback",
-"score": 0.86,
-"heard": " Muy bien. Ganaste tu tremonedas."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/14e56b3dbe4779653b8aa8411740bff2d1f8153c.mp3": {
 "text": "¡Muy bien! Ganaste 56 monedas.",
-"status": "fallback",
-"score": 0.77,
-"heard": " Muy bien, ganaste fece monedas."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/172f3befdcb868c20d1daaacdac70cc7bab11540.mp3": {
 "text": "¡Muy bien! Ganaste 26 monedas.",
-"status": "fallback",
-"score": 0.83,
-"heard": " Muy bien. Ganaste tus semonedas."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/1a1f6a8774da9ea24ac51790cffc73a445d73e8c.mp3": {
 "text": "¡Muy bien! Ganaste 45 monedas.",
-"status": "fallback",
-"score": 0.76,
-"heard": " Muy bien. Ganaste fo monedas."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/21dfb6f85022a2d9873fcdf48bb2b93e46517708.mp3": {
 "text": "La Cueva a la Salida del Valle",
@@ -9218,27 +9218,27 @@
 },
 "narrator/2319e4d071ea8e5b716d1d4f74e3054d30a79ac1.mp3": {
 "text": "¡Muy bien! Ganaste 52 monedas.",
-"status": "fallback",
-"score": 0.77,
-"heard": " Muy bien. Ganaste fe tu monedas."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/2d6de15afbe14d06c3d134f5df81573e2f5ae18f.mp3": {
 "text": "¡Muy bien! Ganaste 20 monedas.",
-"status": "fallback",
-"score": 0.9,
-"heard": " Muy bien. Ganaste tu monedas."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/315f8a5a17bfe3adfddbc01532768b3ba6b3f936.mp3": {
 "text": "¡Muy bien! Ganaste 31 monedas.",
-"status": "fallback",
-"score": 0.84,
-"heard": " Muy bien. Ganaste 3 monedas."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/354586922acbd0e1166499163b8ddf0c09e9f174.mp3": {
 "text": "¡Muy bien! Ganaste 35 monedas.",
-"status": "fallback",
-"score": 0.77,
-"heard": " Muy bien. Ganaste de fe monedas."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/39a8fcece338ac118acd00ca69b436ef8b109cfb.mp3": {
 "text": "Yelmo de la Salvación, de oro.",
@@ -9248,15 +9248,15 @@
 },
 "narrator/3dc9c7935f95326981c082dabee7d9c778a4003f.mp3": {
 "text": "¡Muy bien! Ganaste 22 monedas.",
-"status": "fallback",
-"score": 0.85,
-"heard": " Muy bien. Ganaste tu monedas."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/3ed0cb88147c342244a973408f14897adfabdaaa.mp3": {
 "text": "¡Muy bien! Ganaste 37 monedas.",
-"status": "fallback",
-"score": 0.81,
-"heard": " Muy bien. Ganaste se monedas."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/469edd698763ead40727b094d1119e296b2a4642.mp3": {
 "text": "¡Muy bien! Ganaste 11 monedas.",
@@ -9266,15 +9266,15 @@
 },
 "narrator/46c28c8e4f443d81be0b71d53fee8362f3123a89.mp3": {
 "text": "¡Muy bien! Ganaste 40 monedas.",
-"status": "fallback",
-"score": 0.91,
-"heard": " Muy bien. Ganaste 4 monedas."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/4c5ba1abf60cd269ec14e1deeddfb6ab6061c466.mp3": {
 "text": "¡Muy bien! Ganaste 34 monedas.",
-"status": "fallback",
-"score": 0.75,
-"heard": " Muy bien. Ganaste FOMONEDAS."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/4d39fb30e11e507bbc2048c896052f70ea3ce20d.mp3": {
 "text": "Espada del Espíritu, de acero.",
@@ -9296,15 +9296,15 @@
 },
 "narrator/585bd6d48fa45201451d95fa99cf2f16d98220b4.mp3": {
 "text": "¡Muy bien! Ganaste 36 monedas.",
-"status": "fallback",
-"score": 0.84,
-"heard": " Muy bien. Ganaste 13 monedas."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/58babe991175b9d9143baf7fed3736b325595520.mp3": {
 "text": "¡Muy bien! Ganaste 44 monedas.",
-"status": "fallback",
-"score": 0.85,
-"heard": " Muy bien, ganaste 4 monedas."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/58d2112f1e8fe9b83da44eea7d33a389ea35393e.mp3": {
 "text": "Cinturón de la Verdad, de oro.",
@@ -9314,51 +9314,51 @@
 },
 "narrator/5d2e05a3b250876189c0be47c62c94b6625d75cc.mp3": {
 "text": "¡Muy bien! Ganaste 24 monedas.",
-"status": "fallback",
-"score": 0.84,
-"heard": " Muy bien. Ganaste tu monedas."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/5e7b104a55cb28ae2bf1c86d4eb039ec5f265f0e.mp3": {
 "text": "¡Muy bien! Ganaste 57 monedas.",
-"status": "fallback",
-"score": 0.76,
-"heard": " Muy bien, ganaste fece monedas."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/63c05ce16a2f55800feeaf330c527039fcbe4947.mp3": {
 "text": "¡Muy bien! Ganaste 48 monedas.",
-"status": "fallback",
-"score": 0.79,
-"heard": " Muy bien, ganaste fue Monedas."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/65f164afbea3072349dde2c6ae80f2fed008e99f.mp3": {
 "text": "¡Muy bien! Ganaste 41 monedas.",
-"status": "fallback",
-"score": 0.86,
-"heard": " Muy bien. Ganaste 4 monedas."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/6d5f47e22a04f578b8e1acf4c99534073b35c9df.mp3": {
 "text": "¡Muy bien! Ganaste 14 monedas.",
-"status": "fallback",
-"score": 0.84,
-"heard": " Muy bien. Ganaste fotín monedas."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/76c581ce62fad657a254d3cdf7fb285fff7ddfcf.mp3": {
 "text": "¡Muy bien! Ganaste 17 monedas.",
-"status": "fallback",
-"score": 0.86,
-"heard": " Muy bien. Ganaste satén monedas."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/778a609a69f34b7701c16036d5b9f61163abe7c6.mp3": {
 "text": "¡Muy bien! Ganaste 39 monedas.",
-"status": "fallback",
-"score": 0.76,
-"heard": " Muy bien, ganaste Zoramonedas."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/7ab92e4da12f2c33c9f0511f03b796f6734611cc.mp3": {
 "text": "¡Muy bien! Ganaste 33 monedas.",
-"status": "fallback",
-"score": 0.76,
-"heard": " Muy bien. Ganaste cerrimonedas."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/85438e25bfd2e93ab0fefcb21dd59c3907874f1b.mp3": {
 "text": "Coraza de Justicia, de bronce.",
@@ -9368,9 +9368,9 @@
 },
 "narrator/871aee6194456ce4b8a535e84a719819740c4602.mp3": {
 "text": "¡Muy bien! Ganaste 30 monedas.",
-"status": "fallback",
-"score": 0.87,
-"heard": " Muy bien. Ganaste cerimonedas."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/8afb427f6358456b3dc98cbacb4f984f6266c09c.mp3": {
 "text": "El cuadro cuenta una historia.",
@@ -9380,21 +9380,21 @@
 },
 "narrator/8bb8081ca1f3c47f439a682be4742f401986d6ad.mp3": {
 "text": "¡Muy bien! Ganaste 46 monedas.",
-"status": "fallback",
-"score": 0.8,
-"heard": " Muy bien. Ganaste focis monedas."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/911d2c35579bfee32880c7d11dce3a1e746beac9.mp3": {
 "text": "Etapa 5: Vanguardia de hierro.",
-"status": "fallback",
-"score": 0.89,
-"heard": " etapa fe, vanguardia de hierro."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/942d0e22a998092fe44a5104c4517d6bcd4241ee.mp3": {
 "text": "¡Muy bien! Ganaste 38 monedas.",
-"status": "fallback",
-"score": 0.81,
-"heard": " Muy bien. Ganaste throw monedas."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/952b3204da1766367e357a97fc5be11d4a6a9769.mp3": {
 "text": "la hierba. La hierba es suave.",
@@ -9404,63 +9404,63 @@
 },
 "narrator/95ae5047ce6f588a4d7e28415d8aed4a88b78274.mp3": {
 "text": "¡Muy bien! Ganaste 54 monedas.",
-"status": "fallback",
-"score": 0.75,
-"heard": " Muy bien, ganaste Fefo Monedas."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/9a588e083de07e9a1278247659ae8ba74feda009.mp3": {
 "text": "¡Muy bien! Ganaste 53 monedas.",
-"status": "fallback",
-"score": 0.79,
-"heard": " Muy bien. Ganaste FETRI MONEDAS."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/9d2650599152105dce50c9968bfade4f0ce90700.mp3": {
 "text": "¡Muy bien! Ganaste 50 monedas.",
-"status": "fallback",
-"score": 0.86,
-"heard": " Muy bien. Ganaste FETI monedas."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/9d69ef3c3f028da093d1f15a886c6008546136de.mp3": {
 "text": "¡Muy bien! Ganaste 49 monedas.",
-"status": "fallback",
-"score": 0.77,
-"heard": " Muy bien. Ganaste Fona Monedas."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/9e79e0e4ff2a81c2ac4d3f60ed03e6aa7dcc39fd.mp3": {
 "text": "¡Muy bien! Ganaste 55 monedas.",
-"status": "fallback",
-"score": 0.74,
-"heard": " Muy bien. Ganaste fe moneda."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/a663d3a269e795d39cfca3b4d5a93a6084e3bc5e.mp3": {
 "text": "¡Muy bien! Ganaste 27 monedas.",
-"status": "fallback",
-"score": 0.82,
-"heard": " Muy bien. Ganaste tus semonedas."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/a6ada956bc768b7f9888cd9bdbc39bc232925635.mp3": {
 "text": "¡Muy bien! Ganaste 18 monedas.",
-"status": "fallback",
-"score": 0.85,
-"heard": " Muy bien, ganaste en monedas."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/ab558db8c0c28e176a4447ada2b607a2c4f55b6a.mp3": {
 "text": "¡Muy bien! Ganaste 16 monedas.",
-"status": "fallback",
-"score": 0.87,
-"heard": " Muy bien. Ganaste seximonedas."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/acc89fd1147e2e4f130194002bcd3f5b986da849.mp3": {
 "text": "¡Muy bien! Ganaste 42 monedas.",
-"status": "fallback",
-"score": 0.77,
-"heard": " Muy bien. Ganaste furmoneda."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/aec0acde41a8d51db5773332efcb5cc78d4b2834.mp3": {
 "text": "¡Muy bien! Ganaste 58 monedas.",
 "status": "fallback",
-"score": 0.76,
-"heard": " Muy bien. Ganaste fe monedas."
+"score": 1.0,
+"heard": " Muy bien, ganaste 58 monedas."
 },
 "narrator/af103928970cdcecea35668ce3a108fd31103a98.mp3": {
 "text": "La silla está junto a la mesa.",
@@ -9471,14 +9471,14 @@
 "narrator/b66f0c09239147097654e7098034e3b859206b46.mp3": {
 "text": "¡Muy bien! Ganaste 32 monedas.",
 "status": "fallback",
-"score": 0.78,
-"heard": " Muy bien. Ganaste zrotumonedas."
+"score": 1.0,
+"heard": " Muy bien, ganaste 32 monedas."
 },
 "narrator/bc7ba99d6ac52eaaedef4acd95d85288308bedaf.mp3": {
 "text": "¡Muy bien! Ganaste 15 monedas.",
 "status": "fallback",
-"score": 0.92,
-"heard": " Muy bien. Ganaste fin monedas."
+"score": 1.0,
+"heard": " Muy bien, ganaste 15 monedas."
 },
 "narrator/bf80a6f7c869dbd114374e0389943a8e15d09882.mp3": {
 "text": "El tiempo y cómo son las cosas",
@@ -9489,8 +9489,8 @@
 "narrator/c1960bc96f92d9e1ffac0522e20c3f8fb2f9c844.mp3": {
 "text": "¡Muy bien! Ganaste 25 monedas.",
 "status": "fallback",
-"score": 0.83,
-"heard": " Muy bien. Ganaste Tofe Monedas."
+"score": 1.0,
+"heard": " Muy bien. Ganaste 25 monedas."
 },
 "narrator/c41c240c849678d996c2de41501b0a18fa6f21c7.mp3": {
 "text": "¡Muy bien! Ganaste 10 monedas.",
@@ -9507,14 +9507,14 @@
 "narrator/cf8ae10ca3223667dbabc839e4a8993a3bbe32d6.mp3": {
 "text": "¡Muy bien! Ganaste 12 monedas.",
 "status": "fallback",
-"score": 0.91,
-"heard": " Muy bien. Ganaste tué monedas."
+"score": 1.0,
+"heard": " Muy bien. Ganaste 12 monedas."
 },
 "narrator/d0a71316cf5c672d11871a9b6e2674f1e075d352.mp3": {
 "text": "¡Muy bien! Ganaste 21 monedas.",
 "status": "fallback",
-"score": 0.89,
-"heard": " Muy bien. Ganaste tu monedas."
+"score": 1.0,
+"heard": " Muy bien, ganaste 21 monedas."
 },
 "narrator/d1d582594824e5cf0bdfbe3f8575ffcef6247461.mp3": {
 "text": "¡Muy bien! Ganaste 60 monedas.",
@@ -9531,32 +9531,32 @@
 "narrator/e024f4c9c5de75125885839f08c3fd9b7b15e2f4.mp3": {
 "text": "¡Muy bien! Ganaste 28 monedas.",
 "status": "fallback",
-"score": 0.86,
-"heard": " Muy bien. Ganaste toe monedas."
+"score": 1.0,
+"heard": " Muy bien. Ganaste 28 monedas."
 },
 "narrator/ee5fd4b5dec44688e06f19559b921282ab36d17b.mp3": {
 "text": "¡Muy bien! Ganaste 47 monedas.",
 "status": "fallback",
-"score": 0.79,
-"heard": " Muy bien, ganaste forse monedas."
+"score": 1.0,
+"heard": " Muy bien, ganaste 47 monedas."
 },
 "narrator/ef796ad974330ec774e6227e8a73da3806b94677.mp3": {
 "text": "¡Muy bien! Ganaste 29 monedas.",
 "status": "fallback",
-"score": 0.83,
-"heard": " Muy bien. Ganaste tuna monedas."
+"score": 1.0,
+"heard": " Muy bien, ganaste 29 monedas."
 },
 "narrator/f0a8a21d6b3b080e27d489131435305b003a171c.mp3": {
 "text": "¡Muy bien! Ganaste 51 monedas.",
 "status": "fallback",
-"score": 0.78,
-"heard": " Muy bien. Ganaste fe monedas."
+"score": 1.0,
+"heard": " Muy bien. Ganaste 51 monedas."
 },
 "narrator/f787541127dabb7cf1f63586be946e18bf30d881.mp3": {
 "text": "¡Muy bien! Ganaste 43 monedas.",
 "status": "fallback",
-"score": 0.85,
-"heard": " Muy bien. Ganaste 4 tri monedas."
+"score": 1.0,
+"heard": " Muy bien. Ganaste 43 monedas."
 },
 "narrator/fcc1159198fc602c843e48d54c03d65c41e2c188.mp3": {
 "text": "¡Muy bien! Ganaste 13 monedas.",
@@ -9578,15 +9578,15 @@
 },
 "villagerM/6946c6e4d8b67462b794faa39d37344ec453d36f.mp3": {
 "text": "Todo empieza en el… principio.",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Todo empieza en el principio."
+"tries": 1
 },
 "villagerM/d39c775d227e0f830fda86743b8b431000d82002.mp3": {
 "text": "¡Cruza por la PIEDRA!… piedra.",
-"status": "fallback",
+"status": "f5",
 "score": 0.92,
-"heard": " cruza por la Peiria Piedra."
+"tries": 1
 },
 "narrator/194f2ffb18956a1d1b74f50f3cd43de29fe08d36.mp3": {
 "text": "¡Hola, peregrino! Sigue la luz.",
@@ -9812,9 +9812,9 @@
 },
 "villagerM/607e070fe6d7c758985c1f80a5b0e7bf3b436ae7.mp3": {
 "text": "En la noche digo… buenas noches.",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " En la noche digo buenas noches."
+"tries": 1
 },
 "narrator/07a1bfc60f5052409c9eaa272d0e30e9cbd55897.mp3": {
 "text": "Adelante: El Pantano del Desánimo",
@@ -9854,15 +9854,15 @@
 },
 "narrator/265ec614fffdf39be3acbe0daeee68bd4c6a8e00.mp3": {
 "text": "Etapa 9: Armadura de oro de Dios.",
-"status": "fallback",
-"score": 0.91,
-"heard": " Etapa na Armadura de Eoro de Dios"
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/32f42709ce17ad5f0821856274c18092f319e463.mp3": {
 "text": "Etapa 7: Caballero de la Palabra.",
-"status": "fallback",
-"score": 0.9,
-"heard": " Eta pasa, caballero de la palabra."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/40a067b0f9e9257b17bb33c3ccfc489866401481.mp3": {
 "text": "la puerta. La puerta es estrecha.",
@@ -9968,9 +9968,9 @@
 },
 "villagerM/feaea96f7f4cd9979ecd9dbbfad988f76dfe685b.mp3": {
 "text": "Antes de la luz había… tinieblas.",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Antes de la luz había tinieblas."
+"tries": 1
 },
 "narrator/153613e67bba363a1214a12f861dd45aa515c034.mp3": {
 "text": "la llave. La llave abre la puerta.",
@@ -10077,20 +10077,20 @@
 "villagerM/3a0edbf134d5fd96764bf3bd2a41df224c21f310.mp3": {
 "text": "padre: pe… a… de… erre… e. ¡padre!",
 "status": "fallback",
-"score": 0.85,
-"heard": " Padre, P-A-D-R, y Padre."
+"score": 0.89,
+"heard": " Padre, P.A.D.R. e Padre."
 },
 "villagerM/406a6651970a4eeda46c382729055abd905860b9.mp3": {
 "text": "¡Cruza por el CASTILLO!… castillo.",
 "status": "fallback",
-"score": 0.88,
-"heard": " cruza por el Sestelo, Castillo."
+"score": 0.92,
+"heard": " cruza por el Cestelo, Castillo."
 },
 "villagerM/83065ca50718fe6ece1e78a08db3f209c325ff82.mp3": {
 "text": "Dios hizo los cielos y la… tierra.",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Dios hizo los cielos y la tierra."
+"tries": 1
 },
 "narrator/03490319e178b1dcb4a4c46f6c2696fde40771aa.mp3": {
 "text": "Prudencia vende ropa en el mercado.",
@@ -10209,8 +10209,8 @@
 "villagerM/77f0690ec66e2c4ba282bdb083ee175224ee6bb5.mp3": {
 "text": "madre: eme… a… de… erre… e. ¡madre!",
 "status": "fallback",
-"score": 0.83,
-"heard": " Madre, M-A-D-R, y Madre."
+"score": 0.88,
+"heard": " Madre, M-A-D-R, E-Madre."
 },
 "narrator/1f9f838985b01ed139fa857c12841cfe13e7144e.mp3": {
 "text": "el candado. El candado está cerrado.",
@@ -10275,8 +10275,8 @@
 "narrator/62a2501240e20f672f30911d2b5b958b459a2e5e.mp3": {
 "text": "FIN DEL JUEGO. ¡No te rindas, héroe!",
 "status": "fallback",
-"score": 0.83,
-"heard": " Efendé yo. No te rindas, héroe."
+"score": 0.84,
+"heard": " ¡Efende ello! ¡No te rindas héroe!"
 },
 "narrator/63c7d392f966c834883764f06472df28b2fd9c55.mp3": {
 "text": "Sube la Colina: Matices y conectores",
@@ -10346,15 +10346,15 @@
 },
 "villagerM/4c4c4fd4271802a866099d0ec928443fd46a8591.mp3": {
 "text": "¡Buen trabajo, piloto! ¡Hasta luego!",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Buen trabajo piloto, hasta luego."
+"tries": 1
 },
 "villagerM/524c7952ca58a0abfecf753d80b14bad98b4c52f.mp3": {
 "text": "¡Cruza por el SERPIENTE!… serpiente.",
-"status": "fallback",
+"status": "f5",
 "score": 0.94,
-"heard": " cruza por el cepiénite, serpiente."
+"tries": 1
 },
 "narrator/0c8368421d86869195d868857f4a0105048a081a.mp3": {
 "text": "la vela. Una vela da luz en la noche.",
@@ -10484,15 +10484,15 @@
 },
 "villagerM/44d3e0698268ddfc8eeb6ea7cd014067cc251ae5.mp3": {
 "text": "¡Hola! Soy el Capitán Rico. ¡A volar!",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Hola, soy el Capitán Rico. ¿A volar?"
+"tries": 2
 },
 "villagerM/929958bc0aa1a8ed8d45e131cb781450b1bbd520.mp3": {
 "text": "Mmm, no era esa. Otra vez, despacito.",
-"status": "fallback",
+"status": "f5",
 "score": 0.94,
-"heard": " No era esa, otra vez despacito."
+"tries": 1
 },
 "heroine/31becbf43b2bf1138be71ca41f3781d89a52c6bf.mp3": {
 "text": "La luz volvió. Descansa, héroe amable.",
@@ -10562,9 +10562,9 @@
 },
 "narrator/b0d3b19343f02ad88f95859c4fbb791210a3fbb0.mp3": {
 "text": "¡Logro: Maratón 5! ¡Logro: Maratón 25!",
-"status": "fallback",
-"score": 0.77,
-"heard": " Logro. Maratón fa. Logro. Maratón to fa."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/b910c06054095e30c0bc4de4726d471b061fbd07.mp3": {
 "text": "Arma la Frase: Sentimientos y carácter",
@@ -10598,9 +10598,9 @@
 },
 "narrator/dfa01c410034044e54a48d9e3b20dcc43c4603f7.mp3": {
 "text": "¡Logro: Sin fallos! ¡Logro: Maratón 5!",
-"status": "fallback",
-"score": 0.9,
-"heard": " logro sin fallos logro maratón fe"
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/e1c32fbde6ea7703fbe8626f748975d22c59f3f4.mp3": {
 "text": "El Ahorcado Amable: Precisión y estilo",
@@ -10640,9 +10640,9 @@
 },
 "villagerM/d77f11ffe596a40dea6e205cae7a900251ad89d0.mp3": {
 "text": "Mamá recibe un regalo y dice… gracias.",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Mamá recibe un regalo y dice gracias."
+"tries": 1
 },
 "narrator/08ede3c12cb9a72e9e14d93e15a141b10ac0cd2a.mp3": {
 "text": "¡La llave de la promesa abre la puerta!",
@@ -10718,9 +10718,9 @@
 },
 "narrator/8eb5830d913bee50f450acc9835558ffdc7342e2.mp3": {
 "text": "¡Logro: Sin fallos! ¡Logro: Maratón 25!",
-"status": "fallback",
-"score": 0.86,
-"heard": " Logro sin fallos. Logro maratón tofa."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/98c9f28e9cf321cf96179d9a9a0425fa66e5f0ac.mp3": {
 "text": "¡Mejora! Coraza de Justicia, de bronce.",
@@ -10910,21 +10910,21 @@
 },
 "villagerM/481d5428b8326cb15dea3246e2b4b18c54e7406a.mp3": {
 "text": "El pan. El agua. La sal. La miel. ¡Mira!",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " el pan, el agua, la sal, la miel. ¡Mira!"
+"tries": 3
 },
 "villagerM/ebe3bd2388c62336ddf3697180fcbce035647df5.mp3": {
 "text": "Si alguien está triste, digo… lo siento.",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Si alguien está triste, digo lo siento."
+"tries": 1
 },
 "villain/4b532c29ea9606cf887e93b57d7adeaba44c9955.mp3": {
 "text": "Je, je. ¿Perdido? ¿O buscas algo... más?",
 "status": "fallback",
 "score": 0.9,
-"heard": " Ya he perdido. O buscas algo. Más."
+"heard": " ¿Ya he perdido? ¿O buscas algo, más?"
 },
 "narrator/076a57c8a174b40d6085d2d779316f3f38ac6834.mp3": {
 "text": "Yo soy Fiel. Empuja cada caja a su lugar.",
@@ -10934,9 +10934,9 @@
 },
 "narrator/11869219ee9b7914720fd59c1860b300d27d6d96.mp3": {
 "text": "¡Logro: Maratón 25! ¡Logro: Nivel Adulto!",
-"status": "fallback",
-"score": 0.84,
-"heard": " Logro. Maratón tufa. Logro. Nivel adulto."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/195d67bfda63893ec2861e2842484845e3c6d22e.mp3": {
 "text": "Bellota dorada. Nutwick las colecciona...",
@@ -10958,21 +10958,21 @@
 },
 "narrator/31c6b423c14ee0fd2b1fe493f95adae88a0fcab2.mp3": {
 "text": "¡Logro: Tres seguidas! ¡Logro: Maratón 5!",
-"status": "fallback",
-"score": 0.91,
-"heard": " Logro tres seguidas. Logro Maratón FA."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/3747208ee0c48b32364af8b45ae50ba6486558d0.mp3": {
 "text": "¡Logro: Primer nivel! ¡Logro: Maratón 25!",
-"status": "fallback",
-"score": 0.83,
-"heard": " logro primer nivel logro maratonto fue"
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/4921f015fdb89b03cfdc07db863bad4c1e4c7910.mp3": {
 "text": "¡Logro: Maratón 5! ¡Logro: Coleccionista!",
-"status": "fallback",
-"score": 0.91,
-"heard": " Logro. Maratón Fe Logro, coleccionista."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/59fa19228ea84f8903c24c1003e8628808d89df8.mp3": {
 "text": "¡Mejora! Escudo de la Fe, de plata santa.",
@@ -11108,9 +11108,9 @@
 },
 "narrator/6df0a748a1c3923a7288a65c5df7196bbc1424bb.mp3": {
 "text": "¡Logro: Maratón 25! ¡Logro: Coleccionista!",
-"status": "fallback",
-"score": 0.85,
-"heard": " Logro. Maratonto Felogro. Coleccionista."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/7ba8336efb9f82369560325adc2cb4267d702664.mp3": {
 "text": "Estás en mi castillo oscuro. Usa tu honda.",
@@ -11168,9 +11168,9 @@
 },
 "narrator/e977ee27d86976a8163511976727a020ec501b59.mp3": {
 "text": "¡Logro: Tres seguidas! ¡Logro: Maratón 25!",
-"status": "fallback",
-"score": 0.87,
-"heard": " ¡Logro! ¡Tres seguidas! ¡Logro Maratón Tofa!"
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/f68ad9958c4658784b7a38223d674ca0b0c2b435.mp3": {
 "text": "¡Mejora! Yelmo de la Salvación, de madera.",
@@ -11186,9 +11186,9 @@
 },
 "narrator/fbea542537ce191d181a5ba3f177222873ad8a84.mp3": {
 "text": "¡Logro: Repaso limpio! ¡Logro: Maratón 25!",
-"status": "fallback",
-"score": 0.9,
-"heard": " Logro repaso limpio. Logro Marathon Top 5."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/fff43d848a9816467046aa051e1f1243e3721d48.mp3": {
 "text": "¡Mejora! Cinturón de la Verdad, de madera.",
@@ -11198,15 +11198,15 @@
 },
 "villagerM/5e376df0b9a2df65a24c3dcd9ef3746578016909.mp3": {
 "text": "Rompe el muro en orden. ¡Deletrea conmigo!",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Rompe el muro en orden. Deletrea conmigo."
+"tries": 1
 },
 "villagerM/fffeb22d0ad941fc93a5c3ce3f0b7045e56852fe.mp3": {
 "text": "¡Hola, peregrino! Mi muro enseña palabras.",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Hola peregrino, mi muro enseña palabras."
+"tries": 1
 },
 "elder/c3a09e2f16a3b540156676f3659c396ebb1a5eba.mp3": {
 "text": "Faltan cuatro por ahí. ¡Olfatea más fuerte!",
@@ -11282,9 +11282,9 @@
 },
 "villagerM/596becb5a53912a733919e40122471e38a750fb1.mp3": {
 "text": "Sin corazones. Respira, escucha y otra vez.",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Sin corazones. Respira, escucha y otra vez."
+"tries": 1
 },
 "narrator/1298f3133df1082b50f6f9e01cdb723ba1154d66.mp3": {
 "text": "¿Dónde Está?: El tiempo y cómo son las cosas",
@@ -11438,9 +11438,9 @@
 },
 "villagerM/cbc246e4ae35a2498f317392af9e322b86f2b73c.mp3": {
 "text": "Cruza por la palabra. ¡Tú puedes, peregrino!",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " cruza por la palabra. Tú puedes peregrino."
+"tries": 1
 },
 "elder/1b85bbbada7225b13b8ccc4f6be5b4d017ca36e2.mp3": {
 "text": "¡El sello de rubí! ¡Muy bien! Y bombas. ¡Bum!",
@@ -11504,9 +11504,9 @@
 },
 "narrator/6939bf8357c7e661290aa7d508dd07043f9114eb.mp3": {
 "text": "¡Misión cumplida!. puntos guardado en Palabra",
-"status": "fallback",
-"score": 0.53,
-"heard": " Misión cumplida."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/7c10015d2458dc7e806acd25570dde75e07d12d1.mp3": {
 "text": "¡Mejora! Espada del Espíritu, de plata santa.",
@@ -11576,15 +11576,15 @@
 },
 "villagerM/573eda5c7b8099a065596ac53e6c5a2e66a66489.mp3": {
 "text": "El campo. La planta. El árbol. El río. ¡Mira!",
-"status": "fallback",
+"status": "f5",
 "score": 0.95,
-"heard": " El campo. La plana árbol. El río mira."
+"tries": 1
 },
 "villagerM/79dbb55a2f4967367b40c314bde55eb412e08034.mp3": {
 "text": "¡Deletreaste el muro! La cosecha está segura.",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Deletreaste el muro, la cosecha está segura."
+"tries": 1
 },
 "hero/7f085a03297b3ef98063a2dc5c58ec6c118964f5.mp3": {
 "text": "¿Vamos? ¡Vamos a la plaza! ¡Tú puedes, piloto!",
@@ -11672,27 +11672,27 @@
 },
 "villagerM/884bdf9781d18139e345477286e037177f4c6b56.mp3": {
 "text": "Casi: esta calle es el sur. ¡Cruza por el SUR!",
-"status": "fallback",
+"status": "f5",
 "score": 0.96,
-"heard": " Casi esta calle es el sur. Cruza por el Ceur."
+"tries": 1
 },
 "villagerM/968c50d287d9d79229c29114a3da2c0622a792f4.mp3": {
 "text": "Casi: esta calle es el río. ¡Cruza por el SUR!",
-"status": "fallback",
+"status": "f5",
 "score": 0.95,
-"heard": " Casi esta calle es el río. Cruza por el Ceu."
+"tries": 1
 },
 "villagerM/d4150dadf3677a38ab53550bcf4525ea177e5572.mp3": {
 "text": "Casi: esta calle es el sur. ¡Cruza por el RÍO!",
-"status": "fallback",
+"status": "f5",
 "score": 0.98,
-"heard": " Casi, esta calle es el sur. Cruza por el roo."
+"tries": 1
 },
 "villagerM/fa1adee1244287fe929ddd621d6050ff88bbd119.mp3": {
 "text": "Casi: esta calle es el río. ¡Cruza por el RÍO!",
-"status": "fallback",
+"status": "f5",
 "score": 0.96,
-"heard": " Casi, esta calle es el río. Cruza por el robo."
+"tries": 1
 },
 "elder/a18eafe500cb3deba363907b3cc84bb249942a75.mp3": {
 "text": "Falta uno: la Mina de Demas, al sureste, lejos.",
@@ -11816,39 +11816,39 @@
 },
 "villagerM/542a6b7093cdeb86f6ff4d07767aed62f1ca4dd7.mp3": {
 "text": "Casi: esta calle es el sur. ¡Cruza por la ROCA!",
-"status": "fallback",
+"status": "f5",
 "score": 0.95,
-"heard": " Casi esta calle es el sur. Cruza por la Rosé."
+"tries": 1
 },
 "villagerM/5bc52b0e5aa46a749c2c5f8be015307615afc053.mp3": {
 "text": "Casi: esta calle es el este. ¡Cruza por el RÍO!",
-"status": "fallback",
+"status": "f5",
 "score": 0.95,
-"heard": " Casi, esta calle es celeste. Cruza por el roo."
+"tries": 1
 },
 "villagerM/6a9a3b8658177cc6fe9aeca31cd4e83e709d5da1.mp3": {
 "text": "Casi: esta calle es el río. ¡Cruza por el ESTE!",
-"status": "fallback",
+"status": "f5",
 "score": 0.95,
-"heard": " Casi esta calle es el río. Cruza por el STAY."
+"tries": 1
 },
 "villagerM/93d7ca6e42f1215654f9315be9f32ebfb9f9db32.mp3": {
 "text": "Casi: esta calle es el río. ¡Cruza por la ROCA!",
-"status": "fallback",
+"status": "f5",
 "score": 0.95,
-"heard": " Casi esta calle es el río. Cruza por la Rosé."
+"tries": 1
 },
 "villagerM/9936064e35a02909199b4d9f0b0960a7b5d1aafe.mp3": {
 "text": "Casi: esta calle es el este. ¡Cruza por el SUR!",
-"status": "fallback",
+"status": "f5",
 "score": 0.98,
-"heard": " Casi esta calle es el este. Cruza por el Siú."
+"tries": 1
 },
 "villagerM/d09fa256830a5beea68ec80bd25a316e45117826.mp3": {
 "text": "Casi: esta calle es la roca. ¡Cruza por el SUR!",
-"status": "fallback",
+"status": "f5",
 "score": 0.98,
-"heard": " Casi, esta calle es la roca. Cruza por el Siú."
+"tries": 1
 },
 "hero/d69d5a3f96f74d3649c8c28e8c2c2e21649848ab.mp3": {
 "text": "¿Otra vez? ¡Sí, otra vez! Toca el jet y jugamos.",
@@ -11996,111 +11996,111 @@
 },
 "villagerM/5285fc7ad430e3dfdc4ab34b3736e9b9ba3323e8.mp3": {
 "text": "Casi: esta calle es el barro. ¡Cruza por el SUR!",
-"status": "fallback",
+"status": "f5",
 "score": 0.98,
-"heard": " Casi esta calle es el barro. Cruza por el Siú."
+"tries": 1
 },
 "villagerM/552458c06d873ca91ebd8bfe8e4b404d7502f42e.mp3": {
 "text": "Casi: esta calle es el río. ¡Cruza por el NORTE!",
-"status": "fallback",
+"status": "f5",
 "score": 0.98,
-"heard": " Casi esta calle es el río. Cruza por el Noe."
+"tries": 2
 },
 "villagerM/66137cdd3be1464759808aa0d92e883114290d7e.mp3": {
 "text": "Casi: esta calle es la roca. ¡Cruza por la ROCA!",
-"status": "fallback",
+"status": "f5",
 "score": 0.95,
-"heard": " Casi esta calle es la roca. Cruza por la rofe."
+"tries": 1
 },
 "villagerM/70297a90f12318c929738526b3c7cdc4a8f1feec.mp3": {
 "text": "Casi: esta calle es el norte. ¡Cruza por el RÍO!",
-"status": "fallback",
+"status": "f5",
 "score": 0.97,
-"heard": " Casi, esta calle es el norte. Cruza por el robo."
+"tries": 1
 },
 "villagerM/70e68fd0dbfdcce084a747e8477683ca0bf0e36b.mp3": {
 "text": "Casi: esta calle es el hielo. ¡Cruza por el SUR!",
-"status": "fallback",
+"status": "f5",
 "score": 0.95,
-"heard": " Casi esta calle es el hielo. Cruza por el Ceu."
+"tries": 1
 },
 "villagerM/a57e4bfca89ddc253b33fd2ee7a1a1ad02d0dfbc.mp3": {
 "text": "Casi: esta calle es el campo. ¡Cruza por el SUR!",
-"status": "fallback",
+"status": "f5",
 "score": 0.96,
-"heard": " Casi, esta calle es el campo. Cruza por el Siguo."
+"tries": 1
 },
 "villagerM/a6bba6b581f5724a240c12b6e59615de3fe574e4.mp3": {
 "text": "Casi: esta calle es el árbol. ¡Cruza por el SUR!",
-"status": "fallback",
+"status": "f5",
 "score": 0.98,
-"heard": " Casi, esta calle es el árbol. Cruza por el Siú."
+"tries": 1
 },
 "villagerM/acfead88a75def652b9a290d93ce53ac6e875c24.mp3": {
 "text": "Casi: esta calle es el oeste. ¡Cruza por el SUR!",
-"status": "fallback",
+"status": "f5",
 "score": 0.98,
-"heard": " Casi esta calle es el oeste. Cruza por el Siú."
+"tries": 1
 },
 "villagerM/adb66c0091af62ef225ac129201c42a6b11a8c6c.mp3": {
 "text": "¡Botas de poder! Mírate. El paso ya no te frena.",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Botas de poder, mírate. El paso ya no te frena."
+"tries": 1
 },
 "villagerM/ae381fb410cd8ebeaaa498be56b0e10fba015ab9.mp3": {
 "text": "Casi: esta calle es el oeste. ¡Cruza por el RÍO!",
-"status": "fallback",
+"status": "f5",
 "score": 0.98,
-"heard": " Casi, esta calle es el oeste. Cruza por el roo."
+"tries": 1
 },
 "villagerM/c232b984feb116eb1e6f91384fa944da70afc812.mp3": {
 "text": "Casi: esta calle es el este. ¡Cruza por el ESTE!",
-"status": "fallback",
+"status": "f5",
 "score": 0.95,
-"heard": " Casi esta calle es el Este. Cruza por el Stay."
+"tries": 1
 },
 "villagerM/c6081447048f8c84616445230dd1411a83f3ee69.mp3": {
 "text": "Casi: esta calle es el sur. ¡Cruza por el ÁRBOL!",
-"status": "fallback",
+"status": "f5",
 "score": 0.93,
-"heard": " Casi esta calle es el sur, cruza por el robeo."
+"tries": 1
 },
 "villagerM/c729baaa728648463c3b9dd21054ed3cb12727a2.mp3": {
 "text": "Casi: esta calle es el río. ¡Cruza por el CAMPO!",
-"status": "fallback",
+"status": "f5",
 "score": 0.95,
-"heard": " Casi esta calle es el río. Cruza por el Sempo."
+"tries": 2
 },
 "villagerM/cf3149ff8a18d0b1e6e89b71d42834bfc96ef1d8.mp3": {
 "text": "Casi: esta calle es el campo. ¡Cruza por el RÍO!",
-"status": "fallback",
+"status": "f5",
 "score": 0.97,
-"heard": " Casi, esta calle es el campo. Cruza por el roeo."
+"tries": 1
 },
 "villagerM/d2dc02798ea729ea9cbdfbf20d01d45360ced0ed.mp3": {
 "text": "Casi: esta calle es el sur. ¡Cruza por el BARRO!",
-"status": "fallback",
+"status": "f5",
 "score": 0.94,
-"heard": " Casi esta calle es el sur, cruza por el Vero."
+"tries": 1
 },
 "villagerM/e274e994cd68c6eabba0b3d827e89611263d0b14.mp3": {
 "text": "Casi: esta calle es el sur. ¡Cruza por el OESTE!",
-"status": "fallback",
+"status": "f5",
 "score": 0.95,
-"heard": " Casi esta calle es el sur. Cruza por Eloistei."
+"tries": 1
 },
 "villagerM/f862dafa2cbbd90af8588c7a9a8d8c879f87f177.mp3": {
 "text": "Casi: esta calle es el sur. ¡Cruza por el CAMPO!",
-"status": "fallback",
+"status": "f5",
 "score": 0.92,
-"heard": " Casi esta calle es el sur, cruza por el Semeno."
+"tries": 1
 },
 "villagerM/fda4e3606fa17963dc3cb34806f46a95c293b495.mp3": {
 "text": "Casi: esta calle es el norte. ¡Cruza por el SUR!",
-"status": "fallback",
+"status": "f5",
 "score": 0.98,
-"heard": " Casi esta calle es el norte. Cruza por el Siú."
+"tries": 1
 },
 "elder/e7e146fe473d5bdc420650906b77087eec257993.mp3": {
 "text": "¡DOCE BELLOTAS DORADAS! ¡La docena real completa!",
@@ -12302,207 +12302,207 @@
 },
 "villagerM/4ac8d9cea6b421b9c9c5ff46e9523e4c68f8af72.mp3": {
 "text": "Casi: esta calle es el este. ¡Cruza por el HIELO!",
-"status": "fallback",
+"status": "f5",
 "score": 0.99,
-"heard": " Casi esta calle es el este. Cruza por el Helo."
+"tries": 2
 },
 "villagerM/550cd88a3501a43c783cdf62260108688243734b.mp3": {
 "text": "Casi: esta calle es la roca. ¡Cruza por el ÁRBOL!",
-"status": "fallback",
+"status": "f5",
 "score": 0.93,
-"heard": " Casi esta calle es la roca. Cruza por el robeo."
+"tries": 1
 },
 "villagerM/5745148b7813ca6e6e96292dad78bbc33dc00e0a.mp3": {
 "text": "Casi: esta calle es la roca. ¡Cruza por el NORTE!",
-"status": "fallback",
+"status": "f5",
 "score": 0.94,
-"heard": " Casi esta calle es la roca. Cruza por el Nodí."
+"tries": 1
 },
 "villagerM/5d7d7794d055f30c6eed1d60dc4483659caff600.mp3": {
 "text": "Casi: esta calle es el este. ¡Cruza por el CAMPO!",
-"status": "fallback",
+"status": "f5",
 "score": 0.95,
-"heard": " Casi esta calle es el este. Cruza por el femepo."
+"tries": 1
 },
 "villagerM/6263d4933706d33e084baebba48c69c0ead5b759.mp3": {
 "text": "Casi: esta calle es el campo. ¡Cruza por la ROCA!",
-"status": "fallback",
+"status": "f5",
 "score": 0.96,
-"heard": " Casi esta calle es el campo. Cruza por la Rosé."
+"tries": 1
 },
 "villagerM/62f63035fd6c9bfdfa0ff8c14ce452f8949840ca.mp3": {
 "text": "Casi: esta calle es la planta. ¡Cruza por el RÍO!",
-"status": "fallback",
+"status": "f5",
 "score": 0.98,
-"heard": " Casi, esta calle es la planta. Cruza por el roo."
+"tries": 1
 },
 "villagerM/6551bf83c62837e836b2b3eecc5248cee286e194.mp3": {
 "text": "Casi: esta calle es el campo. ¡Cruza por el ESTE!",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Casi esta calle es el campo. Cruza por el este."
+"tries": 1
 },
 "villagerM/7daa00aea04aec77f6922f696309a7b417965684.mp3": {
 "text": "Casi: esta calle es el este. ¡Cruza por el OESTE!",
-"status": "fallback",
+"status": "f5",
 "score": 0.96,
-"heard": " Casi esta calle es el este. Cruza por Eloistei."
+"tries": 1
 },
 "villagerM/7fa885c16e91be67268415dd0c217b5b081e5f0e.mp3": {
 "text": "Casi: esta calle es el norte. ¡Cruza por el ESTE!",
-"status": "fallback",
+"status": "f5",
 "score": 0.99,
-"heard": " Casi esta calle es el norte. Cruza por el estei."
+"tries": 1
 },
 "villagerM/80f683d583df5c4694ffde5f3feb68a0ea050d53.mp3": {
 "text": "Casi: esta calle es la roca. ¡Cruza por el HIELO!",
-"status": "fallback",
+"status": "f5",
 "score": 0.97,
-"heard": " Casi esta calle es la roca. Cruza por el gelo."
+"tries": 1
 },
 "villagerM/83bcd5ef40a8bc2a3a544d9b9a51959738cb2929.mp3": {
 "text": "Casi: esta calle es el hielo. ¡Cruza por el ESTE!",
-"status": "fallback",
+"status": "f5",
 "score": 0.99,
-"heard": " Casi esta calle es el hielo. Cruza por el estei."
+"tries": 1
 },
 "villagerM/88ebbde7852640a685685a9f0fff899c2c32a6a6.mp3": {
 "text": "Casi: esta calle es el este. ¡Cruza por el ÁRBOL!",
-"status": "fallback",
+"status": "f5",
 "score": 0.93,
-"heard": " Casi esta calle es el este. Cruza por el Robeo."
+"tries": 2
 },
 "villagerM/8a69fcac0e009758e21626d9c54f58a18f0c8c5f.mp3": {
 "text": "Casi: esta calle es el camino. ¡Cruza por el RÍO!",
-"status": "fallback",
+"status": "f5",
 "score": 0.97,
-"heard": " Casi, esta calle es el camino. Cruza por el robo."
+"tries": 1
 },
 "villagerM/8d86fba1cc02d289a746374769d0fa12f47f879d.mp3": {
 "text": "Casi: esta calle es el este. ¡Cruza por el BARRO!",
-"status": "fallback",
+"status": "f5",
 "score": 0.94,
-"heard": " Casi esta calle es el este. Cruza por el vero."
+"tries": 1
 },
 "villagerM/8f73a5caf97fad5fe17b8ce4a355f4e32d380f0a.mp3": {
 "text": "Casi: esta calle es el árbol. ¡Cruza por la ROCA!",
-"status": "fallback",
+"status": "f5",
 "score": 0.96,
-"heard": " Casi esta calle es el árbol. Cruza por la rofe."
+"tries": 1
 },
 "villagerM/97cc3d6bb9413a6e3f6c015ecaff36f8dfddf78e.mp3": {
 "text": "Casi: esta calle es el río. ¡Cruza por el CAMINO!",
-"status": "fallback",
+"status": "f5",
 "score": 0.96,
-"heard": " Casi esta calle es el río. Cruza por el geminó."
+"tries": 1
 },
 "villagerM/9fc97fbd2bf8ee21ba19594efe693fbc58d0e7de.mp3": {
 "text": "Casi: esta calle es el hielo. ¡Cruza por la ROCA!",
-"status": "fallback",
+"status": "f5",
 "score": 0.96,
-"heard": " Casi esta calle es el hielo. Cruza por la rofe."
+"tries": 1
 },
 "villagerM/a6f4ec21217694476ccd02c110603a5776fc5078.mp3": {
 "text": "Casi: esta calle es el este. ¡Cruza por el NORTE!",
-"status": "fallback",
+"status": "f5",
 "score": 0.95,
-"heard": " Casi esta calle es el este. Cruza por el Noí."
+"tries": 1
 },
 "villagerM/aba97861dd0dd913086c5aa3ddb7424085e5fd99.mp3": {
 "text": "¡Alto! Es broma. ¡Hola! La calle enseña palabras.",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " alto, es broma. ¡Hola! La calle enseña palabras."
+"tries": 2
 },
 "villagerM/afbf266a4198d76eeb1f013c247ff3f57c75ccd2.mp3": {
 "text": "Casi: esta calle es el sur. ¡Cruza por el CAMINO!",
-"status": "fallback",
+"status": "f5",
 "score": 0.96,
-"heard": " Casi esta calle es el sur, cruza por el geminó."
+"tries": 1
 },
 "villagerM/ba600805b432c419f77b3bcb4f1814b4ef6f4bcf.mp3": {
 "text": "Casi: esta calle es la roca. ¡Cruza por el OESTE!",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Casi esta calle es la roca. Cruza por el oeste."
+"tries": 1
 },
 "villagerM/bcde2551ea5575d021ed316d52112391f1f5e0ac.mp3": {
 "text": "Casi: esta calle es el sur. ¡Cruza por la PIEDRA!",
-"status": "fallback",
+"status": "f5",
 "score": 0.98,
-"heard": " Casi esta calle es el sur, cruza por la piedía."
+"tries": 1
 },
 "villagerM/bd809f8f1cc591a8eefb7fbafb7d1bedafde34e1.mp3": {
 "text": "Casi: esta calle es la roca. ¡Cruza por el BARRO!",
-"status": "fallback",
+"status": "f5",
 "score": 0.94,
-"heard": " Casi esta calle es la roca. Cruza por el veró."
+"tries": 1
 },
 "villagerM/c05db2920a7b9f7ec88d821f84f4ccefda7f93bd.mp3": {
 "text": "Casi: esta calle es la piedra. ¡Cruza por el SUR!",
-"status": "fallback",
+"status": "f5",
 "score": 0.96,
-"heard": " Casi esta calle es la piedra. Cruza por el Ceú."
+"tries": 1
 },
 "villagerM/c0aa950a24d48f9253a8f4297274d45c71a39885.mp3": {
 "text": "Casi: esta calle es la planta. ¡Cruza por el SUR!",
-"status": "fallback",
+"status": "f5",
 "score": 0.98,
-"heard": " Casi esta calle es la planta. Cruza por el Siú."
+"tries": 1
 },
 "villagerM/c45337e4d8617fbe887f65ac824712cbf540b067.mp3": {
 "text": "Casi: esta calle es el barro. ¡Cruza por la ROCA!",
-"status": "fallback",
+"status": "f5",
 "score": 0.96,
-"heard": " Casi esta calle es el barro. Cruza por la Rojé."
+"tries": 1
 },
 "villagerM/c5b795eaaa0552b12eaea54d34291d9e74b61d58.mp3": {
 "text": "Casi: esta calle es el camino. ¡Cruza por el SUR!",
-"status": "fallback",
+"status": "f5",
 "score": 0.98,
-"heard": " Casi, esta calle es el camino. Cruza por el Siú."
+"tries": 1
 },
 "villagerM/ce09b642681778e4d9d1886f442c4efa683f4723.mp3": {
 "text": "¡Hola! Soy Joss, el granjero. ¡Vamos a deletrear!",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Hola, soy Joss, el granjero. Vamos a deletrear."
+"tries": 1
 },
 "villagerM/d9195f8cc72af0c1afaec4f553eae7de4bb044f1.mp3": {
 "text": "Arriba está el… cielo. ¡Mi jet vuela en el cielo!",
-"status": "fallback",
+"status": "f5",
 "score": 0.99,
-"heard": " Arriba está el cielo. Mijet vuela en el cielo."
+"tries": 1
 },
 "villagerM/e3d8627df68915379a798243412942b86971981c.mp3": {
 "text": "Casi: esta calle es el río. ¡Cruza por la PIEDRA!",
-"status": "fallback",
+"status": "f5",
 "score": 0.97,
-"heard": " Casi esta calle es el río. Cruza por la PEA."
+"tries": 1
 },
 "villagerM/f0035d5cf1b81a87b7fac72c1165e6c54d74e804.mp3": {
 "text": "Casi: esta calle es la roca. ¡Cruza por el CAMPO!",
-"status": "fallback",
+"status": "f5",
 "score": 0.95,
-"heard": " Casi esta calle es la roca. Cruza por el semepo."
+"tries": 1
 },
 "villagerM/f35f9268767404bd7efae1395d1fc457a48cda1b.mp3": {
 "text": "Casi: esta calle es el sur. ¡Cruza por la PLANTA!",
-"status": "fallback",
+"status": "f5",
 "score": 0.93,
-"heard": " Casi esta calle es el sur. Cruza por la Ploini."
+"tries": 1
 },
 "villagerM/f66e8b1aa9e3c29d1203c570a541f02a8d7795df.mp3": {
 "text": "Casi: esta calle es el barro. ¡Cruza por el ESTE!",
-"status": "fallback",
+"status": "f5",
 "score": 0.99,
-"heard": " Casi esta calle es el barro. Cruza por el estei."
+"tries": 1
 },
 "villain/ae5d700e95585c46ed466367d7589ab3a1e0a821.mp3": {
 "text": "Úsala con orgullo, pequeño. Ahora corta el doble.",
-"status": "fallback",
+"status": "f5",
 "score": 0.97,
-"heard": " Josala con orgullo, pequeño. Ahora corta el doble."
+"tries": 1
 },
 "elder/0d188eed2749a9faae9818d443338518c827827c.mp3": {
 "text": "Pon una bomba y apártate. ¡Bum! Ya hay una puerta.",
@@ -12686,183 +12686,183 @@
 },
 "villagerM/4429c992e478694f1ba9c5985862599085cdd1bc.mp3": {
 "text": "Casi: esta calle es la planta. ¡Cruza por la ROCA!",
-"status": "fallback",
+"status": "f5",
 "score": 0.98,
-"heard": " Casi esta calle es la planta. Cruza por la roce."
+"tries": 1
 },
 "villagerM/46f9b8f39d3a5aeb304e6ef8ae624bb5211b12f4.mp3": {
 "text": "Casi: esta calle es el barro. ¡Cruza por el CAMPO!",
-"status": "fallback",
+"status": "f5",
 "score": 0.96,
-"heard": " Casi esta calle es el barro. Cruza por el Fempo."
+"tries": 1
 },
 "villagerM/48f3409627e53dfd22eefa881f31c8f54c8dbd90.mp3": {
 "text": "Casi: esta calle es el campo. ¡Cruza por el NORTE!",
-"status": "fallback",
+"status": "f5",
 "score": 0.97,
-"heard": " Casi esta calle es el campo. Cruza por el nori."
+"tries": 1
 },
 "villagerM/505c05a01579b5e408d7c2462010deb8626fa912.mp3": {
 "text": "Casi: esta calle es el árbol. ¡Cruza por el OESTE!",
-"status": "fallback",
+"status": "f5",
 "score": 0.93,
-"heard": " Casi esta calle es el árbol. Cruza por el IEI."
+"tries": 1
 },
 "villagerM/56bdc77436ddc75ade80808d93db9a93694f55ea.mp3": {
 "text": "Casi: esta calle es el hielo. ¡Cruza por el CAMPO!",
-"status": "fallback",
+"status": "f5",
 "score": 0.95,
-"heard": " Casi esta calle es el hielo. Cruza por el femepo."
+"tries": 1
 },
 "villagerM/6e159ab7b4b5e8b526d9f25f22d201aa5702eade.mp3": {
 "text": "Casi: esta calle es el árbol. ¡Cruza por el HIELO!",
-"status": "fallback",
+"status": "f5",
 "score": 0.97,
-"heard": " Casi esta calle es el árbol. Cruza por el halo."
+"tries": 1
 },
 "villagerM/743865a4697afcdfdecd44d56e773e2d11190efc.mp3": {
 "text": "Casi: esta calle es el barro. ¡Cruza por el HIELO!",
-"status": "fallback",
+"status": "f5",
 "score": 0.97,
-"heard": " Casi esta calle es el barro. Cruza por el gelo."
+"tries": 1
 },
 "villagerM/7607b7faa76168548df1aab075200ad7096281de.mp3": {
 "text": "Casi: esta calle es el norte. ¡Cruza por el NORTE!",
-"status": "fallback",
+"status": "f5",
 "score": 0.96,
-"heard": " Casi esta calle es el norte. Cruza por el Noí."
+"tries": 1
 },
 "villagerM/7626b46b1ee3d4fe3edccb3b90db6afb83e53628.mp3": {
 "text": "Casi: esta calle es el oeste. ¡Cruza por el BARRO!",
-"status": "fallback",
+"status": "f5",
 "score": 0.93,
-"heard": " Casi esta calle es el oeste. Cruza por el veo."
+"tries": 1
 },
 "villagerM/79e3b15e7858877d377ce372fd70fa82e88084e3.mp3": {
 "text": "Casi: esta calle es el árbol. ¡Cruza por el NORTE!",
-"status": "fallback",
+"status": "f5",
 "score": 0.96,
-"heard": " Casi esta calle es el árbol. Cruza por el noí."
+"tries": 1
 },
 "villagerM/7b58fc2c8df3cb6881492595df92172450df2268.mp3": {
 "text": "Casi: esta calle es el hielo. ¡Cruza por el BARRO!",
-"status": "fallback",
+"status": "f5",
 "score": 0.93,
-"heard": " Casi esta calle es el hielo. Cruza por el V.O."
+"tries": 1
 },
 "villagerM/7e18c36d520cb09185d38983e96f99639562ee03.mp3": {
 "text": "Casi: esta calle es el barro. ¡Cruza por el ÁRBOL!",
-"status": "fallback",
+"status": "f5",
 "score": 0.92,
-"heard": " Casi esta calle es el barro. Cruza por el irameo."
+"tries": 1
 },
 "villagerM/811fd03e4cf5ce73de24b45757eb4e2f49f3c4a4.mp3": {
 "text": "Casi: esta calle es el este. ¡Cruza por la PIEDRA!",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Casi esta calle es el este. Cruza por la piedra."
+"tries": 1
 },
 "villagerM/8d58462109a43e846d287e0e4ba3ab30cda9c333.mp3": {
 "text": "Casi: esta calle es el campo. ¡Cruza por el OESTE!",
-"status": "fallback",
+"status": "f5",
 "score": 0.92,
-"heard": " Casi esta calle es el campo. Cruza por el OIGI."
+"tries": 1
 },
 "villagerM/946a783fbaad94f586f96753e53c7edcaa6950ca.mp3": {
 "text": "Casi: esta calle es el oeste. ¡Cruza por el OESTE!",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Casi esta calle es el oeste. Cruza por el oeste."
+"tries": 1
 },
 "villagerM/94f18d994e8f4e7e9dc3ef5f2b02dfeb1a3e4580.mp3": {
 "text": "Casi: esta calle es el campo. ¡Cruza por el CAMPO!",
-"status": "fallback",
+"status": "f5",
 "score": 0.94,
-"heard": " Casi esta calle es el campo. Cruza por el semenpo."
+"tries": 1
 },
 "villagerM/9de812245c299b70f2ab86777ca5b296174487f5.mp3": {
 "text": "Casi: esta calle es el norte. ¡Cruza por el OESTE!",
-"status": "fallback",
+"status": "f5",
 "score": 0.93,
-"heard": " Casi esta calle es el norte. Cruza por el AEI."
+"tries": 1
 },
 "villagerM/a61d64594cbf22313e74dcfd1bfff66f953d955a.mp3": {
 "text": "Casi: esta calle es el barro. ¡Cruza por el NORTE!",
-"status": "fallback",
+"status": "f5",
 "score": 0.96,
-"heard": " Casi esta calle es el barro. Cruza por el Noí."
+"tries": 1
 },
 "villagerM/a6a3e37b43ea308c86aa029300c726843d16cf7b.mp3": {
 "text": "Casi: esta calle es el camino. ¡Cruza por la ROCA!",
-"status": "fallback",
+"status": "f5",
 "score": 0.96,
-"heard": " Casi esta calle es el camino. Cruza por la rofe."
+"tries": 1
 },
 "villagerM/aa97df4de2e4f19779067e7bc0c4c116ebbc2252.mp3": {
 "text": "Casi: esta calle es el oeste. ¡Cruza por el NORTE!",
-"status": "fallback",
+"status": "f5",
 "score": 0.96,
-"heard": " Casi esta calle es el oeste. Cruza por el Noí."
+"tries": 1
 },
 "villagerM/aaebc6e484f858030a01a54efdd7fb8af37988c8.mp3": {
 "text": "Casi: esta calle es el árbol. ¡Cruza por el ÁRBOL!",
-"status": "fallback",
+"status": "f5",
 "score": 0.92,
-"heard": " Casi esta calle es el árbol. Cruza por el eveo."
+"tries": 1
 },
 "villagerM/b57bc609c22c60577e5069ea41603db0654affc9.mp3": {
 "text": "Casi: esta calle es el norte. ¡Cruza por el BARRO!",
-"status": "fallback",
+"status": "f5",
 "score": 0.93,
-"heard": " Casi esta calle es el norte. Cruza por el veo."
+"tries": 1
 },
 "villagerM/b8a2dd452b6e2594534e0e6e728af2ee91b5d6b2.mp3": {
 "text": "Casi: esta calle es la piedra. ¡Cruza por el ESTE!",
-"status": "fallback",
+"status": "f5",
 "score": 0.99,
-"heard": " Casi esta calle es la piedra. Cruza por el estei."
+"tries": 1
 },
 "villagerM/bca295545804436b76099be9765098eb1bd2d41c.mp3": {
 "text": "Casi: esta calle es el hielo. ¡Cruza por el NORTE!",
-"status": "fallback",
+"status": "f5",
 "score": 0.96,
-"heard": " Casi esta calle es el hielo. Cruza por el Noí."
+"tries": 1
 },
 "villagerM/e09648d724074847b06d9f4e7e460a64f62e1f75.mp3": {
 "text": "Casi: esta calle es el norte. ¡Cruza por el ÁRBOL!",
-"status": "fallback",
+"status": "f5",
 "score": 0.92,
-"heard": " Casi esta calle es el norte. Cruza por el EVEO."
+"tries": 1
 },
 "villagerM/ea32bfbbc2a8ce56721f174d46f0b539993aca62.mp3": {
 "text": "Casi: esta calle es el oeste. ¡Cruza por el ÁRBOL!",
-"status": "fallback",
+"status": "f5",
 "score": 0.93,
-"heard": " Casi esta calle es el oeste. Cruza por el leo."
+"tries": 1
 },
 "villagerM/ea8604832b29fc1630e9a76f229bdc944e12b317.mp3": {
 "text": "Casi: esta calle es el hielo. ¡Cruza por el HIELO!",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Casi esta calle es el hielo. ¿Cruza por el hielo?"
+"tries": 1
 },
 "villagerM/f8185c0eeae0974f78d5ff669bd9935b35828d70.mp3": {
 "text": "Casi: esta calle es la roca. ¡Cruza por la PLANTA!",
-"status": "fallback",
+"status": "f5",
 "score": 0.93,
-"heard": " Casi esta calle es la roca. Cruza por la peento."
+"tries": 1
 },
 "villagerM/fd368ec19def49b4faba60d323230aab9f7b5060.mp3": {
 "text": "Casi: esta calle es el campo. ¡Cruza por el ÁRBOL!",
-"status": "fallback",
+"status": "f5",
 "score": 0.93,
-"heard": " Casi esta calle es el campo. Cruza por el robeo."
+"tries": 1
 },
 "villagerM/fd6f89d873d5daa885d291ddef65778a768472b9.mp3": {
 "text": "Casi: esta calle es el oeste. ¡Cruza por el CAMPO!",
-"status": "fallback",
+"status": "f5",
 "score": 0.95,
-"heard": " Casi esta calle es el oeste. Cruza por el Feempo."
+"tries": 1
 },
 "narrator/27caf3063986f10e89ff6dfcd69e98e2fc956f36.mp3": {
 "text": "La Casa del Intérprete Mucho que ver. Y que saltar.",
@@ -13040,165 +13040,165 @@
 },
 "villagerM/471c4fd5510c108f5c2ca79b405c73bb15d369a3.mp3": {
 "text": "Casi: esta calle es el sur. ¡Cruza por el CASTILLO!",
-"status": "fallback",
+"status": "f5",
 "score": 0.92,
-"heard": " Casi esta calle es el sur. Cruza por el Sestelo."
+"tries": 1
 },
 "villagerM/47fdcaadc4ef65547f82a50b254d26f83c66f37d.mp3": {
 "text": "Casi: esta calle es el camino. ¡Cruza por el NORTE!",
-"status": "fallback",
+"status": "f5",
 "score": 0.96,
-"heard": " Casi esta calle es el camino. Cruza por el Noí."
+"tries": 1
 },
 "villagerM/4bae62d0e8976a91856a574fd73deeda0d377534.mp3": {
 "text": "Casi: esta calle es la planta. ¡Cruza por el OESTE!",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Casi esta calle es la planta. Cruza por el oeste."
+"tries": 1
 },
 "villagerM/5b5b65d0dc10dfd06ff414889dc3f8ee53e429eb.mp3": {
 "text": "Casi: esta calle es el oeste. ¡Cruza por la PIEDRA!",
-"status": "fallback",
+"status": "f5",
 "score": 0.95,
-"heard": " Casi esta calle se lo este. Cruza por la piedra."
+"tries": 1
 },
 "villagerM/5ba2e0321d92f7bffa01d76dca535125a0701e29.mp3": {
 "text": "Casi: esta calle es la piedra. ¡Cruza por el OESTE!",
-"status": "fallback",
+"status": "f5",
 "score": 0.98,
-"heard": " Casi esta calle es la piedra. Cruza por el oeste y..."
+"tries": 1
 },
 "villagerM/5f19c27f181a968aebe988234480dc5bace1a4a7.mp3": {
 "text": "Casi: esta calle es el oeste. ¡Cruza por la PLANTA!",
-"status": "fallback",
+"status": "f5",
 "score": 0.95,
-"heard": " Casi esta calle es el oeste. Cruza por la Pluente."
+"tries": 1
 },
 "villagerM/6edc37348da9ff6226c2e12b751fbd3746cd1d08.mp3": {
 "text": "Casi: esta calle es el camino. ¡Cruza por el HIELO!",
-"status": "fallback",
+"status": "f5",
 "score": 0.97,
-"heard": " Casi esta calle es el camino. Cruza por el gelo."
+"tries": 1
 },
 "villagerM/7a9941a79318317bb5db9293516746bce044c882.mp3": {
 "text": "Casi: esta calle es el norte. ¡Cruza por la PLANTA!",
-"status": "fallback",
+"status": "f5",
 "score": 0.94,
-"heard": " Casi esta calle es el norte. Cruza por la peento."
+"tries": 1
 },
 "villagerM/7f1f243a7cf40afd95c90725be0022209e4a04d8.mp3": {
 "text": "Casi: esta calle es el barro. ¡Cruza por el CAMINO!",
-"status": "fallback",
+"status": "f5",
 "score": 0.96,
-"heard": " Casi esta calle es el barro. ¿Cruza por el gemino?"
+"tries": 1
 },
 "villagerM/8c6301ada0da0423d359d73596b90fb52d8a7a58.mp3": {
 "text": "Casi: esta calle es la piedra. ¡Cruza por el NORTE!",
-"status": "fallback",
+"status": "f5",
 "score": 0.96,
-"heard": " Casi esta calle es la piedra. Cruza por el Noi."
+"tries": 1
 },
 "villagerM/8e7e65141fa292d8413c6fd40cd9ddca1f61d492.mp3": {
 "text": "Casi: esta calle es el castillo. ¡Cruza por el SUR!",
-"status": "fallback",
+"status": "f5",
 "score": 0.98,
-"heard": " Casi esta calle es el Castillo. Cruza por el Siú."
+"tries": 1
 },
 "villagerM/90ee183d4af8d13fbea735f79b381e38753b72d1.mp3": {
 "text": "Casi: esta calle es el árbol. ¡Cruza por la PIEDRA!",
-"status": "fallback",
+"status": "f5",
 "score": 0.97,
-"heard": " Casi esta calle es el árbol. Cruza por la peeda."
+"tries": 1
 },
 "villagerM/91c9b93660ef54996be2def5e411df9437851cc3.mp3": {
 "text": "Casi: esta calle es el árbol. ¡Cruza por la PLANTA!",
-"status": "fallback",
+"status": "f5",
 "score": 0.94,
-"heard": " Casi esta calle es el árbol. Cruza por la peento."
+"tries": 1
 },
 "villagerM/ba9f3e44fb5753760eb28b07b4fdcc86b99937c0.mp3": {
 "text": "Casi: esta calle es el oeste. ¡Cruza por el CAMINO!",
-"status": "fallback",
+"status": "f5",
 "score": 0.96,
-"heard": " Casi esta calle es el oeste. ¿Cruza por el gemino?"
+"tries": 1
 },
 "villagerM/bc9ac9569fa3933426627ecd1e1b9107c708d86a.mp3": {
 "text": "Casi: esta calle es la planta. ¡Cruza por el CAMPO!",
-"status": "fallback",
+"status": "f5",
 "score": 0.96,
-"heard": " Casi esta calle es la planta. Cruza por el Fempo."
+"tries": 1
 },
 "villagerM/c1aaff60a3c6e1889a9e7227b03a6b74879c0252.mp3": {
 "text": "Casi: esta calle es el barro. ¡Cruza por la PIEDRA!",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Casi esta calle es el barro. Cruza por la piedra."
+"tries": 1
 },
 "villagerM/c680a686b17f0a75dca5e20de0df099fd0714e62.mp3": {
 "text": "Casi: esta calle es la planta. ¡Cruza por el NORTE!",
-"status": "fallback",
+"status": "f5",
 "score": 0.97,
-"heard": " Casi esta calle es la planta. Cruza por el nori."
+"tries": 1
 },
 "villagerM/c6d64d57e6b24ff65e02568adf9762e388025b07.mp3": {
 "text": "Casi: esta calle es el campo. ¡Cruza por el CAMINO!",
-"status": "fallback",
+"status": "f5",
 "score": 0.96,
-"heard": " Casi esta calle es el campo. ¿Cruza por el gemino?"
+"tries": 1
 },
 "villagerM/c949423fb2962fc3ef09d476db9f285f3c1fa2a9.mp3": {
 "text": "Casi: esta calle es la planta. ¡Cruza por el BARRO!",
-"status": "fallback",
+"status": "f5",
 "score": 0.93,
-"heard": " Casi esta calle es la planta. Cruza por el V.O."
+"tries": 1
 },
 "villagerM/ce51e415760ebbfd351666380ec09c5113658efe.mp3": {
 "text": "Casi: esta calle es la piedra. ¡Cruza por el CAMPO!",
-"status": "fallback",
+"status": "f5",
 "score": 0.94,
-"heard": " Casi esta calle es la piedra. Cruza por el Femempo."
+"tries": 1
 },
 "villagerM/d2afb56208b85cb42ddff85a00c0cbd990130c0d.mp3": {
 "text": "Casi: esta calle es el campo. ¡Cruza por la PIEDRA!",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Casi esta calle es el campo. ¿Cruza por la piedra?"
+"tries": 1
 },
 "villagerM/d5f3012504389d0e0d86be417ef20574f589b57c.mp3": {
 "text": "Casi: esta calle es la piedra. ¡Cruza por el HIELO!",
-"status": "fallback",
+"status": "f5",
 "score": 0.97,
-"heard": " Casi esta calle es la piedra. Cruza por el gelo."
+"tries": 1
 },
 "villagerM/dc1dad8b16acc8fd384759083081ebccdf0c264e.mp3": {
 "text": "Casi: esta calle es el campo. ¡Cruza por la PLANTA!",
-"status": "fallback",
+"status": "f5",
 "score": 0.95,
-"heard": " Casi esta calle es el campo. Cruza por la pelento."
+"tries": 1
 },
 "villagerM/e4478de3801756ec7373d8c27a97f149bfeacbcf.mp3": {
 "text": "Casi: esta calle es la piedra. ¡Cruza por el ÁRBOL!",
-"status": "fallback",
-"score": 0.91,
-"heard": " Casi esta calle es la piedra. Cruza por el lajado."
+"status": "f5",
+"score": 0.95,
+"tries": 1
 },
 "villagerM/e4b572674bfbb5b5f50b247708372572010f39ef.mp3": {
 "text": "Casi: esta calle es el camino. ¡Cruza por el ÁRBOL!",
-"status": "fallback",
+"status": "f5",
 "score": 0.94,
-"heard": " Casi esta calle es el camino. Cruza por el ebedo."
+"tries": 1
 },
 "villagerM/f16f905091bb0f37ca43a86f77e180dc73459cf9.mp3": {
 "text": "Casi: esta calle es el norte. ¡Cruza por el CAMINO!",
-"status": "fallback",
+"status": "f5",
 "score": 0.96,
-"heard": " Casi esta calle es el norte. Cruza por el gemino."
+"tries": 1
 },
 "villagerM/f6762b875fc6d941ae51e283d808e0539d8db40b.mp3": {
 "text": "En el principio creó… Dios… los cielos y la tierra.",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " En el principio creó Dios los cielos y la tierra."
+"tries": 1
 },
 "hero/1601587f031dd9c634cfa4c0f69158700e912378.mp3": {
 "text": "Tú dijiste \"hola\" y \"gracias\". ¡Muy bien! ¡Muy bien!",
@@ -13310,87 +13310,87 @@
 },
 "villagerM/464ce0903c27f9e58d5d68433323e1e0481769bc.mp3": {
 "text": "Casi: esta calle es el río. ¡Cruza por el SERPIENTE!",
-"status": "fallback",
+"status": "f5",
 "score": 0.96,
-"heard": " Casi esta calle es el río. Cruza por el sepieni."
+"tries": 1
 },
 "villagerM/474c23b4c3027991053c4c00b646fc7b78e6951f.mp3": {
 "text": "Casi: esta calle es el camino. ¡Cruza por la PLANTA!",
-"status": "fallback",
+"status": "f5",
 "score": 0.96,
-"heard": " Casi esta calle es el camino. Cruza por la plento."
+"tries": 1
 },
 "villagerM/6460baf1466d8ac1f12d8fc18bef35b03ef66e1d.mp3": {
 "text": "Casi: esta calle es el sur. ¡Cruza por el SERPIENTE!",
-"status": "fallback",
+"status": "f5",
 "score": 0.94,
-"heard": " Casi esta calle es el sur, cruza por el Cepieni."
+"tries": 1
 },
 "villagerM/656d789dc0f2b4739a4f8cfd67d1910803da41a0.mp3": {
 "text": "Casi: esta calle es el este. ¡Cruza por el CASTILLO!",
-"status": "fallback",
+"status": "f5",
 "score": 0.93,
-"heard": " Casi esta calle es el este. Cruza por el Sesteló."
+"tries": 1
 },
 "villagerM/6f86f8ab255d029bdb9e9daa86275f25db88f4d2.mp3": {
 "text": "¡Cruzar con cuidado es saber escuchar! ¡Hasta luego!",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Cruzar con cuidado es saber escuchar. Hasta luego."
+"tries": 1
 },
 "villagerM/822034a3364960ed58d7ad9f57efee35c5edcc73.mp3": {
 "text": "Casi: esta calle es la piedra. ¡Cruza por la PIEDRA!",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Casi esta calle es la piedra. Cruza por la piedra."
+"tries": 1
 },
 "villagerM/9a200895f54af38a6e1ac891e910d4337057665c.mp3": {
 "text": "Casi: esta calle es el castillo. ¡Cruza por el ESTE!",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Casi esta calle es el Castillo. Cruza por el esté."
+"tries": 1
 },
 "villagerM/9aece8f0cfd4e2583f37de91bfa0186a26d4d488.mp3": {
 "text": "Casi: esta calle es la roca. ¡Cruza por el CASTILLO!",
-"status": "fallback",
+"status": "f5",
 "score": 0.93,
-"heard": " Casi esta calle es la roca. Cruza por el Sestelo."
+"tries": 1
 },
 "villagerM/9ec62708b13df4bfac279e01db506afee5fb6d3e.mp3": {
 "text": "Casi: esta calle es el serpiente. ¡Cruza por el RÍO!",
-"status": "fallback",
+"status": "f5",
 "score": 0.98,
-"heard": " Casi, esta calle es el serpiente. Cruza por el roo."
+"tries": 1
 },
 "villagerM/a25b0b45962e513595a5c6ef927e4e6db8896fa8.mp3": {
 "text": "Casi: esta calle es el camino. ¡Cruza por el CAMINO!",
-"status": "fallback",
+"status": "f5",
 "score": 0.96,
-"heard": " Casi esta calle es el camino. ¿Cruza por el gemino?"
+"tries": 1
 },
 "villagerM/a39577fc1eec779cf117edebba6c5908db90949d.mp3": {
 "text": "Casi: esta calle es el camino. ¡Cruza por la PIEDRA!",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Casi esta calle es el camino. Cruza por la piedra."
+"tries": 1
 },
 "villagerM/b5abfad7ac278bafd3b106029de6749e318a40ac.mp3": {
 "text": "Casi: esta calle es la planta. ¡Cruza por la PIEDRA!",
-"status": "fallback",
+"status": "f5",
 "score": 0.97,
-"heard": " Casi esta calle es la planta. Cruza por la peera."
+"tries": 1
 },
 "villagerM/cd0b33c5fe44431730dd5ccf6cf580ddf1a3e159.mp3": {
 "text": "Casi: esta calle es la piedra. ¡Cruza por la PLANTA!",
-"status": "fallback",
+"status": "f5",
 "score": 0.95,
-"heard": " Casi esta calle es la piedra. Cruza por la pelente."
+"tries": 1
 },
 "villagerM/f7b30002e6df820bebf7f78b1e209da2601bd2fc.mp3": {
 "text": "Casi: esta calle es la planta. ¡Cruza por la PLANTA!",
-"status": "fallback",
+"status": "f5",
 "score": 0.96,
-"heard": " Casi esta calle es la planta. Cruza por la plento."
+"tries": 1
 },
 "elder/48f27c4bb2ca0e3104443775281ff1668747a71c.mp3": {
 "text": "Descansa. La Ciudad Celestial te espera. Tú llegaste.",
@@ -13514,87 +13514,87 @@
 },
 "villagerM/43c9f576e488693cf173542e9f45c7f9b7e78d38.mp3": {
 "text": "Casi: esta calle es la roca. ¡Cruza por el SERPIENTE!",
-"status": "fallback",
+"status": "f5",
 "score": 0.95,
-"heard": " Casi esta calle es la roca. Cruza por el serpiata."
+"tries": 2
 },
 "villagerM/4abd5707ca1b1247712d2cd2b0ba5ed32c138b7a.mp3": {
 "text": "Casi: esta calle es el castillo. ¡Cruza por el ÁRBOL!",
-"status": "fallback",
+"status": "f5",
 "score": 0.94,
-"heard": " Casi esta calle es el Castillo. Cruza por el Robeo."
+"tries": 2
 },
 "villagerM/530b7e246c2265fc65a4ce0b5340a61f0c0e51b1.mp3": {
 "text": "Casi: esta calle es el campo. ¡Cruza por el CASTILLO!",
-"status": "fallback",
+"status": "f5",
 "score": 0.93,
-"heard": " Casi esta calle es el campo. ¿Cruza por el Sestelo?"
+"tries": 1
 },
 "villagerM/533d8815752706ba3603c13c7324ae8bfb2807f4.mp3": {
 "text": "Casi: esta calle es el serpiente. ¡Cruza por el ESTE!",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Casi esta calle es el serpiente. Cruza por el esté."
+"tries": 1
 },
 "villagerM/59a6357bf918b9c559aa3f2740c34c1458c671e3.mp3": {
 "text": "Casi: esta calle no tiene palabra. ¡Cruza por el SUR!",
-"status": "fallback",
+"status": "f5",
 "score": 0.93,
-"heard": " Casi, esta calle no tiene palabra. Cruza por el Cebo."
+"tries": 1
 },
 "villagerM/68f9c85f934d99a24886bfce0f0b14d432597373.mp3": {
 "text": "Casi: esta calle es el castillo. ¡Cruza por el OESTE!",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Casi esta calle es el Castillo. Cruza por el Oeste."
+"tries": 1
 },
 "villagerM/82ebb031f4acfb44aec3e2425546862260d9bdaf.mp3": {
 "text": "Casi: esta calle es el hielo. ¡Cruza por el CASTILLO!",
-"status": "fallback",
+"status": "f5",
 "score": 0.93,
-"heard": " Casi esta calle es el hielo. Cruza por el sestelo."
+"tries": 1
 },
 "villagerM/936a341fe92d6fe9961eba58539f4e77f5603e11.mp3": {
 "text": "Casi: esta calle es el oeste. ¡Cruza por el CASTILLO!",
-"status": "fallback",
+"status": "f5",
 "score": 0.93,
-"heard": " Casi esta calle es el oeste. Cruza por el Sestelo."
+"tries": 2
 },
 "villagerM/943931499f98ffa8d5c37814ca4682af689f024a.mp3": {
 "text": "Casi: esta calle es el árbol. ¡Cruza por el CASTILLO!",
-"status": "fallback",
+"status": "f5",
 "score": 0.93,
-"heard": " Casi esta calle es el árbol. Cruza por el Sesteló."
+"tries": 3
 },
 "villagerM/d17c6eb9d81a9a664f09b4eb2852b7348c7a0867.mp3": {
 "text": "Casi: esta calle es el castillo. ¡Cruza por el NORTE!",
-"status": "fallback",
+"status": "f5",
 "score": 0.94,
-"heard": " Casi esta calle es el Castillo. Cruza por el enú."
+"tries": 1
 },
 "villagerM/d71b3ef040522457ab13a6a19553cbaf6cade4bb.mp3": {
 "text": "Casi: esta calle es el castillo. ¡Cruza por el BARRO!",
-"status": "fallback",
+"status": "f5",
 "score": 0.95,
-"heard": " Casi esta calle es el Castillo. Cruza por el veró."
+"tries": 1
 },
 "villagerM/dba3ce85e0f57dfe929a535fcf848472b0cd268e.mp3": {
 "text": "Casi: esta calle es el este. ¡Cruza por el SERPIENTE!",
-"status": "fallback",
+"status": "f5",
 "score": 0.93,
-"heard": " Casi esta calle es el este. Cruza por el sepianín."
+"tries": 1
 },
 "villagerM/e0c38c5a0f9ea36b100d3772bfebae18226337ce.mp3": {
 "text": "Casi: esta calle es el serpiente. ¡Cruza por la ROCA!",
-"status": "fallback",
+"status": "f5",
 "score": 0.96,
-"heard": " Casi esta calle es el serpiente. Cruza por la Roje."
+"tries": 1
 },
 "villagerM/fdee41ca6f0e156fd9bfe8c3fb7cf313e48511c3.mp3": {
 "text": "Casi: esta calle es el castillo. ¡Cruza por el CAMPO!",
-"status": "fallback",
+"status": "f5",
 "score": 0.96,
-"heard": " Casi esta calle es el Castillo. Cruza por el Vempo."
+"tries": 1
 },
 "elder/1dbf4898cda0468794c0162f36e3617c6ca6159f.mp3": {
 "text": "Una roca rota tapa la cueva. Eso pide una bomba. ¡Bum!",
@@ -13718,75 +13718,75 @@
 },
 "villagerM/43a17be97d07b521745601f3d5f3ef4cb07e1d97.mp3": {
 "text": "Casi: esta calle es el serpiente. ¡Cruza por el OESTE!",
-"status": "fallback",
+"status": "f5",
 "score": 0.97,
-"heard": " Casi esta calle es el serpiente. Cruza por el EE."
+"tries": 1
 },
 "villagerM/517a683f3155f35e3c27ca315dcf815fffe919ec.mp3": {
 "text": "Casi: esta calle es el serpiente. ¡Cruza por el ÁRBOL!",
-"status": "fallback",
+"status": "f5",
 "score": 0.95,
-"heard": " Casi esta calle es el serpiente. Cruza por el Noel."
+"tries": 1
 },
 "villagerM/67703673be8ad5928b4fafa2ddbe5f66775d68d2.mp3": {
 "text": "Casi: esta calle es el serpiente. ¡Cruza por el NORTE!",
-"status": "fallback",
+"status": "f5",
 "score": 0.95,
-"heard": " Casi esta calle es el serpiente. Cruza por el Nogo."
+"tries": 1
 },
 "villagerM/6a6abf051f0392476e89fc47dbc559a36dbb5e98.mp3": {
 "text": "Casi: esta calle es el hielo. ¡Cruza por el SERPIENTE!",
-"status": "fallback",
+"status": "f5",
 "score": 0.97,
-"heard": " Casi esta calle es el hielo. Cruza por el serpieño."
+"tries": 2
 },
 "villagerM/707d969139f36de8c482446ccd6a211dc470d3e8.mp3": {
 "text": "Casi: esta calle es el serpiente. ¡Cruza por el HIELO!",
-"status": "fallback",
+"status": "f5",
 "score": 0.96,
-"heard": " Casi esta calle es el serpiente. Cruza por el yeo."
+"tries": 1
 },
 "villagerM/7734c6e1358ca8cdbebd6d8eea0906c1e7c63e8b.mp3": {
 "text": "Casi: esta calle es el árbol. ¡Cruza por el SERPIENTE!",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Casi esta calle es el árbol. Cruza por el serpiente."
+"tries": 1
 },
 "villagerM/819ebfb417ea5f24a9c92d745e5be67a865aedf3.mp3": {
 "text": "Casi: esta calle no tiene palabra. ¡Cruza por el ESTE!",
-"status": "fallback",
+"status": "f5",
 "score": 0.96,
-"heard": " Casi esta calle no tiene palabra. Cruza por Elesa."
+"tries": 1
 },
 "villagerM/890d28e3f02df613a63b05a90ca260351abbaffe.mp3": {
 "text": "Casi: esta calle es la planta. ¡Cruza por el CASTILLO!",
-"status": "fallback",
+"status": "f5",
 "score": 0.93,
-"heard": " Casi esta calle es la planta. Cruza por el Sestelo."
+"tries": 1
 },
 "villagerM/9611a38d39c4b448302b2f6ddaaca8867c241aed.mp3": {
 "text": "Casi: esta calle es el castillo. ¡Cruza por la PLANTA!",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Casi, esta calle es el castillo. ¿Cruza por la planta?"
+"tries": 1
 },
 "villagerM/c7d3b0b8ff904ffd995a984727323cda0b9c6b26.mp3": {
 "text": "Casi: esta calle es la piedra. ¡Cruza por el CASTILLO!",
-"status": "fallback",
+"status": "f5",
 "score": 0.93,
-"heard": " Casi esta calle es la piedra. Cruza por el Sestelo."
+"tries": 1
 },
 "villagerM/d72249080a34ceb310c47316949e6181b5d62df7.mp3": {
 "text": "Casi: esta calle es el camino. ¡Cruza por el CASTILLO!",
-"status": "fallback",
+"status": "f5",
 "score": 0.96,
-"heard": " Casi esta calle es el camino. Cruza por el cestielo."
+"tries": 1
 },
 "villagerM/dda5933657cb15fe9db0f41c4c8ab6fd416966c5.mp3": {
 "text": "Casi: esta calle es el castillo. ¡Cruza por la PIEDRA!",
-"status": "fallback",
+"status": "f5",
 "score": 0.96,
-"heard": " Casi esta calle es el Castillo. Cruza por la Peidea."
+"tries": 1
 },
 "elder/779c574776ddde98ca13d78eb29d52928892ea8f.mp3": {
 "text": "En el hielo resbalas hasta chocar. Planea cada empujón.",
@@ -13910,63 +13910,63 @@
 },
 "villagerM/51e29622db0326ba7aa358cc64b04983a6b4e5b1.mp3": {
 "text": "Casi: esta calle es el serpiente. ¡Cruza por la PLANTA!",
-"status": "fallback",
+"status": "f5",
 "score": 0.94,
-"heard": " Casi esta calle es el serpiente. Cruza por la pelotaño."
+"tries": 1
 },
 "villagerM/54b84bde5b37bbb0f610e98d5778d7539dd369a4.mp3": {
 "text": "Casi: esta calle no tiene palabra. ¡Cruza por el BARRO!",
-"status": "fallback",
+"status": "f5",
 "score": 0.98,
-"heard": " Casi, esta calle no tiene palabra. ¿Cruza por el berró?"
+"tries": 1
 },
 "villagerM/587cd4bd1d42bd6af69f1458099990ed7c847d4c.mp3": {
 "text": "Casi: esta calle es el camino. ¡Cruza por el SERPIENTE!",
-"status": "fallback",
+"status": "f5",
 "score": 0.99,
-"heard": " Casi esta calle es el camino. Cruza por el serpiete."
+"tries": 1
 },
 "villagerM/682e71cc1bd9a91ae08c2f5c2404ec0c50672e7c.mp3": {
 "text": "Casi: esta calle no tiene palabra. ¡Cruza por el OESTE!",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Casi, esta calle no tiene palabra. ¡Cruza por el oeste!"
+"tries": 1
 },
 "villagerM/900ec5e95d1c48ddd870bcc0bd99e862773ab000.mp3": {
 "text": "Casi: esta calle es la planta. ¡Cruza por el SERPIENTE!",
-"status": "fallback",
+"status": "f5",
 "score": 0.93,
-"heard": " Casi esta calle es la planta. Cruza por el Semita."
+"tries": 1
 },
 "villagerM/acc4f0b74e69989974f6ed5d2bf6bb5fcaa35916.mp3": {
 "text": "Casi: esta calle es el serpiente. ¡Cruza por la PIEDRA!",
-"status": "fallback",
+"status": "f5",
 "score": 0.96,
-"heard": " Casi esta calle es el serpiente. Cruza por la peia."
+"tries": 1
 },
 "villagerM/c97dd90a12144bea178384ac447ddcd887c9a99c.mp3": {
 "text": "Casi: esta calle es la piedra. ¡Cruza por el SERPIENTE!",
-"status": "fallback",
+"status": "f5",
 "score": 0.95,
-"heard": " Casi esta calle es la piedra. Cruza por el Segviete."
+"tries": 1
 },
 "villagerM/d06ba42e1b7c2a819ccc9a1051bb584c4def60ff.mp3": {
 "text": "Casi: esta calle es el serpiente. ¡Cruza por el CAMINO!",
-"status": "fallback",
+"status": "f5",
 "score": 0.96,
-"heard": " Casi esta calle es el serpiente. ¿Cruza por el geminó?"
+"tries": 1
 },
 "villagerM/d4e26050b66a9f55c33fc15475f1ad52649e4bab.mp3": {
 "text": "Casi: esta calle no tiene palabra. ¡Cruza por el ÁRBOL!",
-"status": "fallback",
+"status": "f5",
 "score": 0.93,
-"heard": " Casi esta calle no tiene palabra. Cruza por el Evel."
+"tries": 1
 },
 "villagerM/ed09ae6d0d8281c1d846cd8fa874943a7e3ebbb0.mp3": {
 "text": "Casi: esta calle no tiene palabra. ¡Cruza por el HIELO!",
-"status": "fallback",
+"status": "f5",
 "score": 0.97,
-"heard": " Casi esta calle no tiene palabra. Cruza por el Lelo."
+"tries": 1
 },
 "elder/975af77648d8955544353b2c28da3ce7689a0996.mp3": {
 "text": "Pip vuela con palabras de casa. Ana tiene globos nuevos.",
@@ -14036,27 +14036,27 @@
 },
 "villagerM/5ae573c3bb38b0b4a75985f270580df0260107fb.mp3": {
 "text": "Casi: esta calle no tiene palabra. ¡Cruza por la PLANTA!",
-"status": "fallback",
+"status": "f5",
 "score": 0.99,
-"heard": " Casi esta calle no tiene palabra. Cruza por la plata."
+"tries": 2
 },
 "villagerM/a5bf9ddddf4ab726cec8298e44e799aa3dd76d66.mp3": {
 "text": "Casi: esta calle no tiene palabra. ¡Cruza por el CAMINO!",
-"status": "fallback",
+"status": "f5",
 "score": 0.94,
-"heard": " Casi, esta calle no tiene palabra. Cruza por el genó."
+"tries": 1
 },
 "villagerM/acf4326c7e6476cd5e5b6771ebea7f3c76d1fa1c.mp3": {
 "text": "Casi: esta calle es el castillo. ¡Cruza por el CASTILLO!",
-"status": "fallback",
+"status": "f5",
 "score": 0.92,
-"heard": " Casi esta calle es el Castillo. Cruza por el Sesteloo."
+"tries": 1
 },
 "villagerM/ed10ca345c42c47015552e1fb71ee65d5fb7d4f0.mp3": {
 "text": "¡Qué buen deletreo! La cosecha está lista. ¡Hasta luego!",
-"status": "fallback",
+"status": "f5",
 "score": 0.94,
-"heard": " Cuevo en deletreo. La cosecha está lista. Hasta luego."
+"tries": 1
 },
 "elder/9fc675c0021d80c4ac7d1f833afb5b067aa07dcf.mp3": {
 "text": "El Rollo del Rey tiene tres sellos. Ladrones los robaron.",
@@ -14138,21 +14138,21 @@
 },
 "villagerM/44bf04017d916e107ec9ced552782f6c4fc2c221.mp3": {
 "text": "Las rocas rotas guardan secretos. Vi una cerca del cruce.",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Las rocas rotas guardan secretos. Vi una cerca del cruce."
+"tries": 1
 },
 "villagerM/4e40a973a32eca6a397d31f03270c06556ecb9f5.mp3": {
 "text": "Casi: esta calle es el castillo. ¡Cruza por el SERPIENTE!",
-"status": "fallback",
+"status": "f5",
 "score": 0.97,
-"heard": " Casi esta calle es el Castillo. Cruza por el Serpiate."
+"tries": 2
 },
 "villain/6ffdcc44e00da63b4650a883e9a57d0c225c02ef.mp3": {
 "text": "Así que la espada te eligió. Mi rana me debe tres moscas.",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Así que la espada te eligió. Mi rana me debe tres moscas."
+"tries": 1
 },
 "elder/f8342075bf5c0fe80dd9b28abf0deaee378591bf.mp3": {
 "text": "Falta uno: el Castillo de la Duda, al norte, tras el paso.",
@@ -14168,15 +14168,15 @@
 },
 "narrator/090de05295c4e5d2cbc599b954f20b8eba30c861.mp3": {
 "text": "Examen A0: 41 preguntas. Escucha, lee y elige. Sin ayudas.",
-"status": "fallback",
-"score": 0.84,
-"heard": " Examen A fue en preguntas. Escucha ley y elige, sin ayudas."
+"status": "f5",
+"score": 0.96,
+"tries": 1
 },
 "narrator/25edcf9b261048291e2065dee827023bfd6beeca.mp3": {
 "text": "Examen A1: 50 preguntas. Escucha, lee y elige. Sin ayudas.",
-"status": "fallback",
-"score": 0.86,
-"heard": " Examenadunfe Preguntas. Escucha. Leí y elige. Sin ayuda."
+"status": "f5",
+"score": 0.98,
+"tries": 1
 },
 "narrator/33b2b0fcad6ca9c4bd744ba698d41beda460727d.mp3": {
 "text": "¡Un cofre del tesoro! Espada del Espíritu, de plata santa.",
@@ -14216,27 +14216,27 @@
 },
 "villagerM/57252d68a78c6afcc23e58d8d98de759d932caca.mp3": {
 "text": "Casi: esta calle no tiene palabra. ¡Cruza por el CASTILLO!",
-"status": "fallback",
+"status": "f5",
 "score": 0.93,
-"heard": " Casi esta calle no tiene palabra. Cruza por el Sestelo."
+"tries": 2
 },
 "villagerM/6f5218a967bd60df4cd0831626ce47aa6456b6c9.mp3": {
 "text": "Repaso: el campo, la planta, el árbol y el río. ¡Muy bien!",
-"status": "fallback",
+"status": "f5",
 "score": 0.95,
-"heard": " Repaso el campo, la planta, el árbol y el río. Muy río."
+"tries": 3
 },
 "villagerM/9b79174075b42b32c230ab14f25c5162635b0cea.mp3": {
 "text": "Hasta los peces están felices. Pero no pican. Nunca pican.",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Hasta los peces están felices. Pero no pican, nunca pican."
+"tries": 1
 },
 "villagerM/b31ca604fde8bfedd1b98f2eb01f0066deb74682.mp3": {
 "text": "Casi: esta calle es el serpiente. ¡Cruza por el SERPIENTE!",
-"status": "fallback",
+"status": "f5",
 "score": 0.95,
-"heard": " Casi esta calle es el serpiente. Cruza por el sepueñente."
+"tries": 1
 },
 "elder/4beb53bab45437179285edaf9e9d4725d84fd718.mp3": {
 "text": "¡Buen trabajo, peregrino! Hay palabras nuevas en el pueblo.",
@@ -14253,8 +14253,8 @@
 "elder/da06457a517fdadf0af8c888a350a0f8a3023b0f.mp3": {
 "text": "¡Oho! ¡Llevas bellotas doradas! ¡Tráeme CUATRO y te premio!",
 "status": "fallback",
-"score": 0.89,
-"heard": " O, levas bellotas doradas, traeme jetiao y te premio."
+"score": 0.91,
+"heard": " o levas bellotas doradas, traeme GTAO y te premio."
 },
 "hero/434880e80a421e32512941bfe0178cd15f650874.mp3": {
 "text": "Mira el árbol. Mira la casa. Este es mi pueblo. ¡Es bonito!",
@@ -14282,21 +14282,21 @@
 },
 "villagerM/52be78e472f36aad37bd3399a1d4adc062fdeceb.mp3": {
 "text": "Casi: esta calle no tiene palabra. ¡Cruza por el SERPIENTE!",
-"status": "fallback",
+"status": "f5",
 "score": 0.93,
-"heard": " Casi, esta calle no tiene palabra. Cruza por el Sepade."
+"tries": 1
 },
 "villagerM/84d83490e107a326d8be2185366ef831ce9add94.mp3": {
 "text": "Mira el cielo. Bajan palabras. Escucha y toca la que oíste.",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Mira el cielo. Bajan palabras. Escucha y toca la que oíste."
+"tries": 1
 },
 "elder/50ec7318ea615f124102ca97675548ca224393d0.mp3": {
 "text": "Apollyon espera en su fortaleza. ¡Cree en ti! ¡Ve, valiente!",
-"status": "fallback",
-"score": 0.89,
-"heard": " Apoyo en espera en su fortaleza. Cree en ti, valia en ti."
+"status": "f5",
+"score": 0.96,
+"tries": 1
 },
 "elder/644afb5f4683eb2774abadafdf15d20b10ab0fe1.mp3": {
 "text": "¡El sello de esmeralda! ¡Bien! Y un buen arco en tu espalda.",
@@ -14444,9 +14444,9 @@
 },
 "villagerM/fc2fc7529c859854ac93486def0e89198041ac40.mp3": {
 "text": "Los slimes saltan en mis plantas. Dales un golpe por mí, ¿sí?",
-"status": "fallback",
+"status": "f5",
 "score": 0.95,
-"heard": " Los slimes saltan en mis plantas. Dale un golpe mi si."
+"tries": 1
 },
 "narrator/00e86d87b175a26edbdc42d328a83e5143c70206.mp3": {
 "text": "¿Cómo se juega? Escucha la palabra. Toca el topo que la tiene.",
@@ -14642,9 +14642,9 @@
 },
 "villagerM/e121f7264198c7e7853b2e62ef9bd969a873090c.mp3": {
 "text": "Mis plantas crecen tranquilas. La mejor cosecha en años. ¡Gracias!",
-"status": "fallback",
+"status": "f5",
 "score": 0.93,
-"heard": " Mis plantas crecen tranquilas. ¿La mejor cosecha en años?"
+"tries": 1
 },
 "narrator/6fda80ada0b107e99e36956801638103b94738de.mp3": {
 "text": "Este es el palacio hermoso. ¡Toca el escudo, el piano y los libros!",
@@ -14666,9 +14666,9 @@
 },
 "villagerM/ece2833d5a475fe66277ea0336b6b0152af41a47.mp3": {
 "text": "Shhh. Los peces te oyen. Me oyen desde hace años. Cero peces. Cero.",
-"status": "fallback",
+"status": "f5",
 "score": 0.93,
-"heard": " Che. Los peces te oyen. Me oyen desde hace años. Cero P.C. Cero."
+"tries": 1
 },
 "elder/4499466439c3c251bc8e8173b941d3f2aa9ca1b8.mp3": {
 "text": "El sello abre la barrera. Ve al noreste: el Valle de la Humillación.",
@@ -14721,8 +14721,8 @@
 "elder/d83a38d94643fdef53c6f777e6c8e4f3d5717e02.mp3": {
 "text": "¡Soy NUTWICK, Rey de las Ardillas! ¡Inclínate! O saluda. Saludar vale.",
 "status": "fallback",
-"score": 0.9,
-"heard": " Soy Notyoyeke, rey de las ardillas, inclínate, o saluda. ¡Saludarle!"
+"score": 0.91,
+"heard": " Soy Notioyeke, rey de las ardillas. Inclínate o saluda. Saludarle."
 },
 "narrator/1f9e8600b2de320a1e01e53d972225d5022be8c5.mp3": {
 "text": "¿Cómo se juega? Guía a la serpiente. Come solo la palabra que escuchas.",
@@ -14756,9 +14756,9 @@
 },
 "villagerM/9960584896d0147b1305c444b50355bd095d1e22.mp3": {
 "text": "Escucha la palabra. Rompe las letras en orden. ¡No dejes caer la pelota!",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Escucha la palabra, rompe las letras en orden, no dejes caer la pelota."
+"tries": 1
 },
 "heroine/d71c1d9e1140d1d2aa60203633414e95bb2d84d9.mp3": {
 "text": "Los pedazos cantan en tu bolsa. Sé valiente un poco más. Estamos contigo.",
@@ -14816,15 +14816,15 @@
 },
 "narrator/546589dc38b9e917754009dc8f7a8ac60800ef76.mp3": {
 "text": "¿Cómo se juega? Examen A1: 50 preguntas. Escucha, lee y elige. Sin ayudas.",
-"status": "fallback",
-"score": 0.87,
-"heard": " ¿Cómo se juega? Examenadigo en FED Preguntas. Escucha, ley y elige, sin ayudas."
+"status": "f5",
+"score": 0.97,
+"tries": 1
 },
 "narrator/87704d1a9909017c7c0ac2b2394d95560eeaa2d4.mp3": {
 "text": "¿Cómo se juega? Examen A0: 41 preguntas. Escucha, lee y elige. Sin ayudas.",
-"status": "fallback",
-"score": 0.86,
-"heard": " ¿Cómo se juega? ¡Examenago! Fue en preguntas. Escúchale y elige, sin ayudas."
+"status": "f5",
+"score": 0.94,
+"tries": 1
 },
 "narrator/71f7ea3becf60faff5f1b323c1d5467a078130d1.mp3": {
 "text": "Servicial. Hay fantasmas en el laberinto. ¿Me ayudas a buscar las palabras?",
@@ -14908,7 +14908,7 @@
 "text": "Toma el Amuleto de Roble, héroe. Suaviza cada golpe. Magia de ardilla. Muy rara.",
 "status": "fallback",
 "score": 0.91,
-"heard": " Coma el emuleto de roble, héroe. Suaviza cada golpe. Madilla, muy rara."
+"heard": " Coma el emuleto de Roble, héroe. Suaviza cada golpe. Madilla muy rara."
 },
 "narrator/c39818122b447ae17f7a822e69784c45b249f573.mp3": {
 "text": "¿Cómo se juega? Toca o desliza para cambiar de carril. Cruza la puerta correcta.",
@@ -14966,9 +14966,9 @@
 },
 "villain/ad54761eca73cc162804f8f62b4d01299c44294d.mp3": {
 "text": "Solo la luz de una linterna despierta esas piedras. Trae valor. Y calcetines secos.",
-"status": "fallback",
+"status": "f5",
 "score": 0.97,
-"heard": " Sólo la luz de una linterna despierta esas piedras. Trae valor, cancetines, secos."
+"tries": 1
 },
 "narrator/151f1d15132a1c0fa29c550b1e91c913df9d31f3.mp3": {
 "text": "¿Cómo se juega? Toca para parar la ruleta. Que la flecha señale la palabra correcta.",
@@ -14990,9 +14990,9 @@
 },
 "villain/25434b0d2a9d767f39f825b7c817f77f87a44542.mp3": {
 "text": "Al suroeste, unas piedras viejas se hunden. Debajo hay una espada, y corta el doble.",
-"status": "fallback",
+"status": "f5",
 "score": 0.99,
-"heard": " Al suroeste unas piedras viejas se hunden. Debajo hay una espada y cor el doble."
+"tries": 1
 },
 "villagerM/0927e9937f310dc1b5105826ce195b3536491adf.mp3": {
 "text": "¿Bombas? Hay una roca rota junto al cruce de caminos. ¡Bum primero, preguntas después!",
@@ -15014,9 +15014,9 @@
 },
 "villagerM/82664be0f628b7467cc18d0a033e5a79ff2a28b1.mp3": {
 "text": "¿Vas al norte? El Hueco del Glaciar tiene una roca rota. ¡Qué suerte que llevas bombas!",
-"status": "fallback",
+"status": "f5",
 "score": 0.96,
-"heard": " Vas al norte. El Juego del Glaciar tiene una roca rota. Cues suerte que llevas bombas."
+"tries": 1
 },
 "narrator/45013cba3d0307ccea5069500d815ca3b407d156.mp3": {
 "text": "Responde rápido. Cada respuesta buena te hace correr. ¡No dejes que el rival te alcance!",
@@ -15032,9 +15032,9 @@
 },
 "villagerM/8da62fa581fd3999808ef87aca25ca4bc26a7df3.mp3": {
 "text": "El paso de montaña está al norte. Hay hielo y hay lobos. Lleva corazones antes de subir.",
-"status": "fallback",
+"status": "f5",
 "score": 0.97,
-"heard": " El paso de montaña está al norte. Hay hielo y lobos. Leva corazones antes de subir."
+"tries": 1
 },
 "elder/68efa36656470b19e29e45704b74c6c272ec399d.mp3": {
 "text": "Toma estas gemas para el viaje. La Puerta Angosta te espera. Ve al oeste. ¡Ve, peregrino!",
@@ -15069,9 +15069,9 @@
 },
 "villagerM/9c1b3cc8a5d4086e7de14ac30ef9c9e7dc75e5ee.mp3": {
 "text": "¡Buen arco! No es para pescar. Un estanque de hadas, al noreste. Las hadas te curan gratis.",
-"status": "fallback",
+"status": "f5",
 "score": 0.93,
-"heard": " Buen arco. No es para pescar. Un estanque de hadas. Las hadas te curan gratis."
+"tries": 1
 },
 "elder/ea080606e0cf1d373795f496b19dc1e5b993b2fa.mp3": {
 "text": "¡Bombas! Ahora hablas mi idioma. El Hueco del Glaciar está al oeste, tras una gran roca rota.",
@@ -15089,7 +15089,7 @@
 "text": "«Jesús le dice: Yo soy el camino, y la verdad, y la vida: nadie viene al Padre, sino por mí.»",
 "status": "fallback",
 "score": 0.92,
-"heard": " O Jesús le dice, Yo soy el camino, y la verdad, nadie viene a Padre, sino por mí."
+"heard": " O Jesús le dice, yo soy el camino, y la verdad, nadie viene a padre, sino por mí."
 },
 "narrator/3ad7576c3aaf8bf21aacb8aa9e28ae938ef5a90c.mp3": {
 "text": "¿Cómo se juega? Recorre el laberinto. Come solo la palabra correcta y escapa de los fantasmas.",
@@ -15154,8 +15154,8 @@
 "narrator/16e5d76107ea72e7a8ba8e8733f3f546d7366928.mp3": {
 "text": "«Porque este mi hijo muerto era, y ha revivido; habíase perdido, y es hallado. Y comenzaron á regocijarse.»",
 "status": "fallback",
-"score": 0.89,
-"heard": " que porque este mi hijo muerto era y ha revivido y es hallado y comenzaron a regocijarse."
+"score": 0.91,
+"heard": " porque este mi hijo muerto era y ha revivido y es hallado y comenzaron a regocijarse."
 },
 "narrator/d51041950cfbd283bb292954840a9f74dc332978.mp3": {
 "text": "«Y respondiendo Simón, le dijo: Maestro, habiendo trabajado toda la noche, nada hemos tomado; mas en tu palabra echaré la red.»",
@@ -15167,7 +15167,7 @@
 "text": "¡A CASA! Apollyon huye. ¡El paso es libre! Cruzas el río. La puerta se abre. El rollo está sellado. ¡Pasa! ¡ERES PEREGRINO DE LA CIUDAD!",
 "status": "fallback",
 "score": 0.8,
-"heard": " Ajaza, Apoillonuye. El paso es libre, cruzas el río, el rollo está sellado. Pasa, irés pero que no, Dulasiu dead."
+"heard": " A casa, apoyo no huye. El paso es libre, cruzas el río, el rollo está sellado. Pasa, es roguire no du la seud de di."
 },
 "narrator/8dbd7e97c528b0ab7bb87016e5f79234c95c369b.mp3": {
 "text": "Corre y salta por los niveles. Cada puerta de palabras se abre con la palabra correcta: golpea el bloque, entra por la puerta o pisa al bicho.",
