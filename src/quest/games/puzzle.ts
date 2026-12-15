@@ -617,6 +617,7 @@ function puzzle(v: Variant): GameDef {
       let inverted = false,
         reverseFor = 0;
       const boardRow = (r: number) => (inverted ? R - 1 - r : r);
+      let cycles=0, tide=0, saveJewel=true;
       let jam = 0;
       const rivalPace = () => 5 - rank * 0.5 - (enemy - 1) * 0.6;
       let special = false,
@@ -808,8 +809,14 @@ function puzzle(v: Variant): GameDef {
           ctx.sfx("flip");
           ctx.fx.popup(360, 470, inverted ? "↑ arriba" : "↓ abajo", "#cbffff");
         }
+        cycles=0;
         const p = take();
         piece = p;
+        if(v.id==="columnas"&&saveJewel&&!fits(grid,p.cells,p.c,p.r,C,R)){
+          saveJewel=false;slow=5;
+          for(let r=0;r<4;r++)grid[r].fill(null);
+          settle(v,grid);ctx.fx.popup(360,420,"¡rescate!","#95ffe1");ctx.fx.burst(360,355,"#59fff0",45)
+        }
         if (!fits(grid, p.cells, p.c, p.r, C, R)) {
           // the stack reached the top: sweep the board clean, cost a life
           ctx.hurt(360, BY + 40);
@@ -933,6 +940,9 @@ function puzzle(v: Variant): GameDef {
         const t = rotCells(piece);
         for (const k of [0, -1, 1, -2, 2])
           if (fits(grid, t.cells, t.c + k, t.r, C, R)) {
+            if(v.id==="columnas"&&++cycles===3){
+              slow=2;ctx.fx.popup(360,442,"¡giro triple!","#86ffea")
+            }
             spin = dropRow(piece) - piece.r <= 1;
             piece = { ...t, c: t.c + k };
             ctx.sfx("flip");
@@ -945,7 +955,17 @@ function puzzle(v: Variant): GameDef {
           for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) if (m[r][c] && grid[r][c]) grid[r][c]!.pop = true;
           const rows = m.filter((row) => row.some(Boolean)).length;
           rowsCleared += rows;
-          let bonus = 0;
+          let bonus = 0,diagonal=false;
+          if(v.id==="columnas"){
+            for(let y=1;y<R-1;y++)for(let x=1;x<C-1;x++)if(m[y][x]){
+              const k=grid[y][x]?.k;
+              if(k!=null&&((k===grid[y-1][x-1]?.k&&k===grid[y+1][x+1]?.k)||(k===grid[y-1][x+1]?.k&&k===grid[y+1][x-1]?.k))){
+                diagonal=true;ctx.fx.burst(BX+x*cs,BY+y*cs,"#cd67ff",28)
+              }
+            }
+            if(diagonal){slow=4;ctx.fx.popup(360,417,"diagonal ×3","#f1a8ff")}
+            if(chainDepth>=2){pending=true;tide=0}
+          }
           for (let r = 0; r < R; r++)
             if (m[r].some(Boolean)) {
               const families = new Map<string, number>();
@@ -992,7 +1012,7 @@ function puzzle(v: Variant): GameDef {
             ctx.fx.confetti(720);ctx.sfx("win");
           }
           if(v.rowShift&&combo>1){slow=3;ctx.fx.burst(360,640,"#ff7242",40)}
-          score += rows * 100 * combo * (spin ? 2 : 1) * (back && huge ? 2 : 1) * Math.min(16, 2 ** (chainDepth - 1));
+          score += (diagonal?3:1)*rows * 100 * combo * (spin ? 2 : 1) * (back && huge ? 2 : 1) * Math.min(16, 2 ** (chainDepth - 1));
           if (v.id === "gemas") {
             pressure = 0;
             attackMeter += chainDepth + (bonus >= 500 ? 1 : 0);
@@ -1091,6 +1111,7 @@ function puzzle(v: Variant): GameDef {
           slow -= dt;
           if (v.id === "columnas") {
             roundTime -= dt;
+            tide=(1+Math.sin(roundTime*.54))*.5;
             if (roundTime <= 0) {
               if (special) {
                 ctx.finish(score >= 2000);
@@ -1140,7 +1161,7 @@ function puzzle(v: Variant): GameDef {
               if (!dropping) lock();
               return;
             }
-            fallT += dt * (blaze>0?1.3:1) * (1.1 + rank * 0.25 + Math.min(1, clears * 0.08)) * (slow > 0 ? 0.55 : 1);
+            fallT += dt * (blaze>0?1.3:1)*(1+tide*.35) * (1.1 + rank * 0.25 + Math.min(1, clears * 0.08)) * (slow > 0 ? 0.55 : 1);
             while (fallT >= 1 && piece) {
               fallT -= 1;
               if (fits(grid, piece.cells, piece.c, piece.r + 1, C, R)) piece.r++;
@@ -1302,6 +1323,9 @@ function puzzle(v: Variant): GameDef {
           }
           if (v.rowShift && pid >= ctx.goal * 2 && !clears)
             txt(g, "¡una fila!", 95, 430, { size: 22, color: "#fff", stroke: "#112245", sw: 4 });
+          if(v.id==="columnas"){
+            g.fillStyle="#42d5ff3d";g.fillRect(BX,BY+R*cs-90*tide,C*cs,90*tide)
+          }
           if (v.id === "columnas") txt(g, "↺", 92, 447, { size: 58, color: "#fff", stroke: "#122341", sw: 5 });
           if (!charged && phase === "place")
             for (let i = 0; i < 2; i++) {
