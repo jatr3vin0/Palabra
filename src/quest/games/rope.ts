@@ -111,7 +111,7 @@ export function rescue(c: GameCtx, radio = false) {
     const left = alphabet[Math.floor(Math.random() * 25)];
     answer = left + "EBE " + alphabet[(done + 6) % 26] + "E" + alphabet[(level + done + 11) % 26] + "O";
     if (radio) {
-      const pool = c.pool().filter((w) => fold(w.es).match(/[A-ZÑ]/) && w.es.length <= 18 && !picked.has(w.id));
+      const pool = c.pool().filter((w) => fold(w.es).match(/[A-ZÑ]/) && w.es.length <= 18 && w.en.length <= 26 && !picked.has(w.id));
       const group = pool.filter((w) => family && fold(w.es).endsWith(family));
       const from = group.length ? group : pool;
       call = c.round(1, { mode: "e2w", speak: false, ...(from.length ? { from } : {}) });
