@@ -100,7 +100,7 @@ Any new spoken text (game `name`, `howto`, prompt strings) must go through the v
 
 ## 8. Status board (Builder B updates)
 
-[Level review](LEVEL-REVIEW.md) · 550 selections checked. Every browser and level combination has a winning run including retries. Physical acceptance is open.
+[Pilgrimage encounters](PILGRIMAGE-BOSSES.md) · 55 chapter finals and 150 regular opponents on games-b-review. See the verification section for browser results. Physical acceptance remains open.
 
 The [third pass](REVIEW-A-GAMES-V2.md) covers 15 game updates and shared streak and recovery changes across 55. Awaiting phone review.
 

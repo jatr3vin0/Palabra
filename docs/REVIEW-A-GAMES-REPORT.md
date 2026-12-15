@@ -1,6 +1,6 @@
 # Builder B review of the 15 transferred games
 
-**Level review** · Read the [550-stage audit](LEVEL-REVIEW.md) for guardian progression, verification and remaining limits.
+**Level review** · See the [current chapter guide and tests](PILGRIMAGE-BOSSES.md) for changes across all 55 games. The [earlier audit](LEVEL-REVIEW.md) records the original baseline.
 
 **Earlier gameplay pass** · See the [third pass](REVIEW-A-GAMES-V2.md) for playtest routes, limitations and QA.
 

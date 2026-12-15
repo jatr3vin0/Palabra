@@ -303,4 +303,4 @@ See the [playtest notes](REVIEW-A-GAMES-V2.md) for 15 game-specific updates, sha
 
 ### 9m. Ten-level review · 15 December
 
-The [550-stage review](LEVEL-REVIEW.md) records shared worlds, powers and guardians, stage-specific changes and owner checks. Review on games-b-review. No new voice batch for this pass.
+The [pilgrimage chapter guide](PILGRIMAGE-BOSSES.md) supersedes the shared crown finale. Each game has a route, relic, skyline, final opponent and bonus challenge. No new voice lines.

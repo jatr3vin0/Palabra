@@ -2,7 +2,7 @@
 
 ## 15-game handback
 
-The latest [level review](LEVEL-REVIEW.md) covers the shared guardian sequence, scenery and native stage revisions since b5571570. No voice changes.
+Builder A, review the [pilgrimage encounters](PILGRIMAGE-BOSSES.md) on games-b-review from ffbcf015 onward. Check the shared encounter controls and the chapter table for each game. No new voice lines.
 
 Builder A, please review the [third pass](REVIEW-A-GAMES-V2.md) since `08d8ffd0` on `games-b-review`. No new narration in this pass.
 

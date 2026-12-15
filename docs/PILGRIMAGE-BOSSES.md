@@ -1,0 +1,82 @@
+# Pilgrimage encounters
+
+This supersedes the crown finale described in [the previous audit](LEVEL-REVIEW.md). The existing Spanish missions lead into encounters in the same session. This change does not introduce new speech or modify scheduling, lesson data, rewards storage or engine code.
+
+## Play
+
+Move with a finger, pointer or arrow keys. Gold marks the current objective. Green is a delivery point. Blue lanterns travel along a route unique to the game and protect against a volley. Red warnings become hazards. Repeated missed targets cost health. A lesson streak charges the chapter relic. The last level combines three earlier actions and offers an optional movement challenge for an extra point of damage.
+
+## Scope
+
+- 55 regional skylines, heraldic marks and lantern tracks. Each chapter changes its terrain, lighting, attack and relic blessing across the first ten stages. Some foregrounds cover much of the sky.
+- 150 regular opponents across 495 encounters. Each combines one of 15 forms with one of ten animated limb sets. Each appears three or four times across the collection, once at most in any one game.
+- 55 exclusive opponents on level ten. Each has an authored profile, a three-phase action sequence, a final attack that traces its outline and a counterattack condition listed below.
+- 550 named relic combinations. Each game has a trait and a trigger in addition to the stage blessing. Abilities, terrain effects, controls and the encounter system are modular. The native missions remain distinct. Bosses share an arena after the native objective, so a change of level is not a replacement of every room or movement system. Stages beyond ten retain the native route and cycle the chapter sequence.
+
+## Verification
+
+The static build passed with the approved missing-voice setting. The source diagnostic filter returned no entries. The unfiltered project still reports 22 diagnostics outside src. The 15 transfer games finished fresh browser runs with full progress, lives remaining and no page errors in 35–57 seconds.
+
+The final fixed-step browser sweep recorded 1,094 wins and 6 losses across 550 levels in desktop Chromium and phone-sized WebKit. Additional runs covered the losses. Every combination had a win at the required goal. Winning finales reached all three phases. Losses are possible and the automated solver is not a human difficulty assessment. Physical device behavior, frame rate and subjective variety need owner playtesting.
+
+Run `node scripts/qa/check-pilgrimage.cjs` to check roster distribution, skill traces and stage coverage. The traces exercise the bonus rules separately from the game. The browser tests do not require the bonus to win.
+
+## Chapter guide
+
+Game | Pilgrimage setting | Final opponent | Phase objectives | Extra damage
+--- | --- | --- | --- | ---
+Ladrillos de Palabras | Muralla de Legalidad | Mazo de las Obras | Slide under the falling light → Change lanes to catch gold → Slide under the falling light |  Bank off a side wall
+¡Cruza la Calle! | Vado del Desaliento | Barquero del Pantano | Ferry gold to the green shore → Climb the gold steps → Deliver to the moving green dock |  Cross the middle from below
+La Serpiente Hambrienta | Huertos del Tentador | Serpiente del Engaño | Eat the chain from its head → Intercept the orbit → Eat the chain from its head |  Weave left and right twice
+Empuja la Palabra | Depósito de Cargas | Prensa del Agobio | Push the crate along its rail → Stay on the seal to charge → Push the crate along its rail |  Slide straight across
+El Laberinto | Pasajes de la Duda | Carcelero sin Rostro | Remember the fading light → Deliver to the moving green dock → Follow the right-angle path |  Visit two opposite corners
+Parejas de la Memoria | Espejos de Hipocresía | Gemelos de la Apariencia | Find gold, avoid its red reflection → Remember the fading light → Find gold, avoid its red reflection |  Stop twice between hits
+Conecta y Aprende | Red del Adulador | Araña del Lisonjero | Join the two live terminals → Follow the right-angle path → Join the two live terminals |  Draw a long L
+Deletrea la Palabra | Archivo del Intérprete | Escriba del Olvido | Trace the glyphs in order → Remember the fading light → Trace the glyphs in order |  Hit dead center after a climb
+Ordena el Mercado | Puestos de Vanidad | Mercader de Almas | Deliver to the moving green dock → Find gold, avoid its red reflection → Ferry gold to the green shore |  Go counter to counter
+Simón Dice | Órgano de la Vigilia | Director del Silencio | Hold the beat until the ring closes → Remember the fading light → Hold the beat until the ring closes |  Hit on the second beat (1–2s)
+Arma la Frase | Torre del Mensajero | Lengua de Confusión | Trace the glyphs in order → Join the two live terminals → Hold the beat until the ring closes |  Pass the middle then pause
+Las Piedras del Pantano | Islas del Cieno | Sapo de la Pereza | Stay on the seal to charge → Intercept the rebound → Climb the gold steps |  Land after a high arc
+Sube la Colina | Riscos de Dificultad | Cabra del Vértigo | Climb the gold steps → Break the shell, catch both halves → Get under the ledge to leap |  Climb two ledges without dropping
+Corre por el Carril | Calzada de los Atajos | Corredor de la Prisa | Change lanes to catch gold → Climb the gold steps → Change lanes to catch gold |  Change lanes and stay low
+Invasores de Palabras | Baluarte de la Fe | Ariete de Incredulidad | Line up below the shield to fire → Slide under the falling light → Line up below the shield to fire |  Fire from a stop
+La Honda de David | Cantera de Humillación | Coloso de Soberbia | Intercept the rebound → Stay on the seal to charge → Line up below the shield to fire |  Pull down then swing up
+Aventura del Peregrino | Sendero de la Cruz | Apolión del Valle | Get under the ledge to leap → Climb the gold steps → Break the shell, catch both halves |  Leap across the center
+Comecocos de Palabras | Claustro de las Sombras | Hambre de la Noche | Eat the chain from its head → Follow the right-angle path → Find gold, avoid its red reflection |  Turn twice through the center
+Vuelo del Ángel | Corrientes de Beula | Gavilán del Temor | Climb the gold steps → Intercept the orbit → Change lanes to catch gold |  Glide up at least 150
+El Ahorcado Amable | Puente de Esperanza | Nudo de Desesperación | Break the shell, catch both halves → Trace the glyphs in order → Join the two live terminals |  Cross the upper bridge
+La Gran Carrera | Circuito de la Feria | Auriga de Vanagloria | Change lanes to catch gold → Intercept the rebound → Deliver to the moving green dock |  Overtake on the outside
+Escuadrón de Palabras | Flota de Destrucción | Nave del Acusador | Line up below the shield to fire → Join the two live terminals → Intercept the orbit |  Hold the central firing lane
+Lluvia de Meteoros | Cinturón de la Ruina | Cometa del Juicio | Intercept the orbit → Break the shell, catch both halves → Line up below the shield to fire |  Reverse above the equator
+Enjambre de Neón | Enjambre de la Lisonja | Reina de Luz Falsa | Find gold, avoid its red reflection → Line up below the shield to fire → Intercept the orbit |  Find blue, then strike fast
+Bloques de Palabras | Torres de Moralidad | Arquitecto de Babel | Push the crate along its rail → Change lanes to catch gold → Stay on the seal to charge |  Drop straight down
+Columnas de Gemas | Pilares de Sal | Ídolo de la Codicia | Follow the right-angle path → Stay on the seal to charge → Trace the glyphs in order |  Climb the center column
+Pastillas y Virus | Hospital de Misericordia | Peste del Rencor | Break the shell, catch both halves → Find gold, avoid its red reflection → Push the crate along its rail |  Reverse vertically and land level
+Gemas Rompedoras | Minas de Demas | Demas el Avaro | Break the shell, catch both halves → Push the crate along its rail → Intercept the rebound |  Cut across on a diagonal
+Burbujas de Palabras | Pozos de Agua Viva | Leviatán de Espuma | Intercept the rebound → Intercept the orbit → Break the shell, catch both halves |  Bounce off the bottom
+Vigas y Barriles | Andamios del Castillo | Gigante Desesperación | Get under the ledge to leap → Intercept the rebound → Climb the gold steps |  Reach the top from the left
+Tuberías y Tortugas | Acueductos del Alivio | Guardián del Desagüe | Get under the ledge to leap → Follow the right-angle path → Intercept the rebound |  Rise, then drop onto gold
+Comando Palabra | Fortín de la Opresión | Capitán Tirano | Line up below the shield to fire → Get under the ledge to leap → Join the two live terminals |  Cover 320 without taking a hit
+Escuadrilla del Pacífico | Alas del Socorro | Albatros de la Tempestad | Intercept the orbit → Climb the gold steps → Line up below the shield to fire |  Loop up and back down
+Rayo Violeta | Grieta del Relámpago | Aguijón de la Ira | Join the two live terminals → Line up below the shield to fire → Break the shell, catch both halves |  Flash across in under 1s
+Las Campanas Voladoras | Campanario de Alerta | Búho del Sueño | Slide under the falling light → Hold the beat until the ring closes → Intercept the rebound |  Reach the top twice
+Nave con Módulo | Astillero del Pacto | Cerco de Hierro | Follow the right-angle path → Deliver to the moving green dock → Line up below the shield to fire |  Dock after using the blue light
+Cápsulas de Poder | Grutas de la Carga | Dragón del Fardo | Change lanes to catch gold → Line up below the shield to fire → Fly the core through the moving gate |  Boost from back to front
+Defensor del Valle | Valle de los Cautivos | Raptor de Peregrinos | Ferry gold to the green shore → Line up below the shield to fire → Deliver to the moving green dock |  Rescue low then fly high
+El Túnel de Palabras | Espiral de la Muerte | Gusano del Abismo | Intercept the orbit → Follow the right-angle path → Intercept the orbit |  Cross the axis twice
+El Ciempiés de Palabras | Setas del Engaño | Oruga de la Culpa | Eat the chain from its head → Line up below the shield to fire → Eat the chain from its head |  Weave through the lower half
+Justa del cielo | Nidos de la Discordia | Jinete de la Envidia | Get under the ledge to leap → Intercept the orbit → Ferry gold to the green shore |  Dive down from above
+Cumbres de jade | Terrazas de la Prueba | Esfinge del Mérito | Follow the right-angle path → Climb the gold steps → Stay on the seal to charge |  Reach the apex at center
+Galerías de ámbar | Galerías de la Promesa | Topo de la Incredulidad | Break the shell, catch both halves → Follow the right-angle path → Deliver to the moving green dock |  Dig down then return to center
+Cocina a contrarreloj | Hornos de Hospitalidad | Glotón del Banquete | Push the crate along its rail → Deliver to the moving green dock → Change lanes to catch gold |  Cross two layers without a hit
+Pompas de luna | Laguna del Consuelo | Carcelera de Nácar | Ferry gold to the green shore → Intercept the orbit → Intercept the rebound |  Rise through the blue light
+Puentes de luz | Arcos del Pacto | Diluvio de la Duda | Climb the gold steps → Join the two live terminals → Get under the ledge to leap |  Arch over the center line
+Alud de palabras | Neveros del Reposo | Oso de la Frialdad | Intercept the rebound → Push the crate along its rail → Break the shell, catch both halves |  Roll down a long slope
+Vigías de la selva | Selva del Extraviado | Jaguar de la Trampa | Remember the fading light → Get under the ledge to leap → Line up below the shield to fire |  Swing from the right bank
+Zona celeste | Observatorio de los Pastores | Ojo de la Jactancia | Stay on the seal to charge → Line up below the shield to fire → Find gold, avoid its red reflection |  Stop at the exact target height
+Escudo de la ciudad | Ciudad del Centinela | Lluvia de Azufre | Slide under the falling light → Line up below the shield to fire → Slide under the falling light |  Intercept on the left
+Galería de chispas | Catacumbas del Peligro | Mecha de Contienda | Deliver to the moving green dock → Remember the fading light → Push the crate along its rail |  Visit a wall then clear the center
+Campo de pistas | Campo de Precaución | Sembrador de Tropiezos | Remember the fading light → Find gold, avoid its red reflection → Stay on the seal to charge |  Reach gold safely after a pause
+Clave de colores | Cámara del Discernimiento | Camaleón de la Mentira | Find gold, avoid its red reflection → Hold the beat until the ring closes → Remember the fading light |  Hit from the right on the first try
+Letras cruzadas | Biblioteca de la Verdad | Censor del Testimonio | Trace the glyphs in order → Follow the right-angle path → Join the two live terminals |  Cross the middle in both directions
+Mesa de estrellas | Firmamento de la Promesa | Relojero de Vanidad | Slide under the falling light → Intercept the orbit → Intercept the rebound |  Bounce up from the left flipper
