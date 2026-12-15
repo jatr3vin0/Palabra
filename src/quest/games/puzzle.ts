@@ -6,6 +6,7 @@ import type { GameCtx, GameDef, Round } from "../engine";
 
 type Cell = {
   family?: string;
+  ice?: boolean;
   fuse?: number;
   armor?: number;
   k: number;
@@ -205,7 +206,7 @@ const VARIANTS: Variant[] = [
           [1, 1],
           [1, -1],
         ],
-        (a, b) => a.k === b.k,
+        (a, b) => !a.ice && !b.ice && a.k === b.k,
       ),
   },
   {
@@ -626,12 +627,14 @@ function puzzle(v: Variant): GameDef {
         if (v.id === "columnas") {
           for (let i = 0; i < 3; i++) for (let x = 0; x < C; x++) grid[R - 1 - i][x] = { k: (i + x * 3) % 5, kind: "gem" };
           grid[R - 3][2]!.fuse = 6;
+          for(let i=0;i<C;i+=2)grid[R-2][i]!.ice=true;
         }
       }
       const bag: number[] = [];
       function generate() {
         if (v.id === "columnas") {
           const p = v.make();
+          if(special && pid%7===5)p.cells[1].cell.ice=true;
           if (special && ri(5) === 0) p.cells[0].cell.fuse = pid + 7;
           if (rank > 0 && ri(7) === 0) p.cells.push({ dc: 0, dr: 2, cell: { k: ri(5), kind: "gem" } });
           return p;
@@ -1046,6 +1049,18 @@ function puzzle(v: Variant): GameDef {
             if (popT > 0) return;
             const m = Array.from({ length: R }, (_, r) => Array.from({ length: C }, (_, c) => !!grid[r][c]?.pop));
             if (m.some((row) => row.some(Boolean))) {
+              if (special && v.id==="columnas"){
+                let thaw=0;
+                for(let y=0;y<R;y++)for(let x=0;x<C;x++){
+                  const a=grid[y][x];
+                  if(a?.ice && (m[y]?.[x-1]||m[y]?.[x+1]||m[y-1]?.[x]||m[y+1]?.[x])){
+                    a.ice=false;
+                    thaw++;
+                    ctx.fx.burst(BX+(x+.5)*cs,BY+(y+.5)*cs,"#92ffff",14);
+                  }
+                }
+                if(thaw)ctx.fx.popup(360,430,"hielo → agua ×"+thaw,"#92ffff");
+              }
               if (special && v.linked)
                 for (let r = 0; r < R; r++)
                   for (let x = 0; x < C; x++) {
@@ -1107,6 +1122,10 @@ function puzzle(v: Variant): GameDef {
               if (a) {
                 const alpha = special && v.rowShift && rowsCleared >= 10 && a.pid && pid - a.pid > 5 ? 0.36 : 1;
                 drawCell(g, v, a, BX + c * cs, BY + r * cs, cs, a.pop ? 0.4 + 0.4 * Math.sin(ctx.t * 30) : alpha);
+                if(a.ice){
+                  g.fillStyle="#b8ffff99";g.fillRect(BX+c*cs,BY+r*cs,cs,cs);
+                  g.strokeStyle="#e3ffff";g.lineWidth=3;g.strokeRect(BX+c*cs+2,BY+r*cs+2,cs-4,cs-4);
+                }
                 if (a.fuse || a.armor || (a.kind === "junk" && a.pid))
                   txt(
                     g,
