@@ -29,3 +29,24 @@ Clean answers 3, 5, 8 and each subsequent multiple of eight add 1, 2, 4 and 4 bo
 **Voice** · Zero added or changed spoken lines across all 55 in this pass. Updated help and labels are visual. The [previous voice list](REVIEW-A-GAMES-UPGRADES.md) remains open. The local launcher includes draft clips. Do not treat preview audio as a completed production batch.
 
 **Scope** · No changes to learning data, scheduling, store, missions, kits or engine. The visual work uses the existing 2D canvas. The owner still needs to judge game feel and thumb reach on a physical phone.
+
+## Verification and follow-up
+
+The first interaction pass exposed inconsistent wrong-answer costs. Some older games only applied a local setback on a first encounter. The shared game wrapper now grades through answer and applies a single hit through hurt. An additional hurt during that same simulation tick cannot take another life. The existing shield and revive logic still applies.
+
+The final preview passed 110 control checks across phone-sized WebKit and desktop Chromium. These start each game, activate a Super, pause, resume, restart and return to the menu. Phone checks also rotate the viewport. The same checks call the session directly to verify hazard accounting, penalties, duplicate hits, credit, recharge and streak payouts. Deliberate in-scene misses and recovery passed on both browsers in Bloques, Columnas, Píldoras, Gemas, Burbujas and Bandejas. The phone preview uses a local launcher. No physical device measurements were made.
+
+The requested source-only TypeScript filter printed nothing. The full project check still reports 22 diagnostics outside src in QA, simulation and serving files. The static build succeeded with ALLOW_MISSING_VOICE=1. There were no new spoken lines. Twelve stale references to superseded instructions were excluded from the preview manifest.
+
+| Check | Result |
+|---|---|
+| Fresh browser bot during development | All 15 plus Invasores finished at goal with empty page-error lists. Columnas timed out during a server restart and passed its isolated rerun at 10/10. Earlier runs precede the final shared penalty change. |
+| Final solver run on WebKit and Chromium | 1,096 wins in 1,100 starts covering 55 games and ten levels. Four life-depletion losses in Hamburguesa 6, Ladrillos 7 and 8, and Laberinto 10. No exceptions or timeouts. |
+| Second random seed | 330/330 wins across the same games on levels 1, 5 and 10. This includes both previously crashing Ahorcado cases. |
+| Main 15 and shooter checks | All 390 runs of the 15 and all 286 runs of the 11 shooter exports won across both seeds. |
+| Extra modes and interactions | 48/48 runs won on levels 1 and 6. Optional modes can use a physical win condition. The bubble duel can end before completing all word opportunities. |
+| Instructions | 55/55 Spanish instruction buttons started playback with a valid clip duration in the local WebKit preview. This does not verify pronunciation or every possible word. |
+
+Normal first-level solver runs for the 15 took 32–54 simulated seconds in the ten-level sweep. In the other 40, Serpiente, Simón, Cápsulas, Hamburguesa and Comecocos exceeded 90 seconds in at least one browser. Optional long challenges intentionally exceed that target. The solver drives scene actions at a fixed step with occasional draws. It is useful for detecting stuck states, not for judging enjoyment, sustained frame rate or real finger accuracy.
+
+The four previously losing browser and level combinations all won on a third seed. That 24-run spot check had three other life-depletion losses. Ladrillos in particular is unforgiving when a falling supply conflicts with the ball. Short WebKit frame samples across 55 games averaged 59.9–60.1 fps per game. These samples do not prove zero allocations or performance under prolonged load.
