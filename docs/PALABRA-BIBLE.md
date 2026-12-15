@@ -276,3 +276,6 @@ The owner played the first build and said the voice "sounds Spaniard and weird" 
 ## 14. Docs index
 
 `docs/PLAN-5000.md` (word plan) · `docs/PLAN-STATIONS.md` (route, kits, build order) · `docs/DESIGN-LEARNING-ENGINE.md` · `docs/DESIGN-ROAD-AND-TEACHING.md` · `docs/ROAD-GAME-BRIEF.md` + `docs/road-game-pack/` · `docs/VOICE.md` · `docs/HERO-ART.md` · `docs/LAYERED-ART-PROMPTS.md` · `docs/DEPLOY-CLOUDFLARE.md` · `docs/CURRICULUM.md` · `docs/AUDIT-AND-PLAN.md` · `docs/PLAYTEST.md` · `colab/README.md`.
+
+### 9g. Meaning review (done)
+All 1,177 draft English meanings were revised by the builder (owner reviewed the first 50 and delegated the rest). Corrections live in `scripts/vocab/build5000/en/review1-3.txt`; 4 junk non-lemmas (verla, osear, llevada, frutar) were replaced by real words (rendirse→ no: see vocab5000.json; acontecer added). List is 5,000 again, no `draft` flags. Still no native-speaker review and band levels are frequency-based, not CEFR-verified. Full 40-game bot pass on the 5,000-word build: 38/38 listed finished; comecocos is flaky for the bot (lost once).
