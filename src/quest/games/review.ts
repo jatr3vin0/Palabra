@@ -5,7 +5,7 @@ import { guided, effect } from "./coach";
 import { lessons, type LessonId } from "./lessons";
 import { onSurge } from "./surge";
 export const tier = (ctx: GameCtx) => Math.min(3, Math.floor((((ctx as Partial<Session>).level ?? 1) - 1) / 3));
-export function mission(def: GameDef): GameDef {
+export function mission(def: GameDef, position?: () => number): GameDef {
   const id = def.id as LessonId;
   const pad = id === "aventura" || id === "barriles" || id === "comando" || id === "tuberias" ? id : null;
   return {
@@ -39,7 +39,7 @@ export function mission(def: GameDef): GameDef {
           effect(c, "guide", 0, 0, lessons[id][1]);
           return pad ? thumbs(c, pad, scene) : scene;
         },
-        true,
+        true, position?.(),
       );
     },
   };

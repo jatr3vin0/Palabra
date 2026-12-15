@@ -1,3 +1,4 @@
+import { expedition } from "./expedition";
 import { playHelp } from "./playHelp";
 import { onInterrupt } from "./interrupt";
 import { gameRadio } from "./radio";
@@ -240,7 +241,7 @@ function paint(g: G, s: Coach, reduced: boolean) {
 
 // Preserve the session's vocabulary selection, grading and life rules.
 // Game-specific powers live at each collision. The shared layer presents rewards and tracks consecutive matches.
-export function guided<S extends Scene>(c: GameCtx, id: LessonId, create: () => S, compact=false): S {
+export function guided<S extends Scene>(c: GameCtx, id: LessonId, create: () => S, compact=false, position=(c as Partial<Session>).level ?? 1): S {
   const s: Coach = { chain: 0, waves: [], pace: 0.8,standalone:typeof document!=="undefined"&&!document.getElementById("toolbar") };
   s.compact=compact;
   states.set(c, s);
@@ -265,6 +266,7 @@ export function guided<S extends Scene>(c: GameCtx, id: LessonId, create: () => 
     active = false;
   let prompt: Parameters<GameCtx["setPrompt"]>[0] | undefined;
   const reduced = typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const world=expedition(c,id,position,reduced,(win)=>finish.call(c,win));
   // Spellings, crossword batches and musical sequences manage their own timing.
   // For live moving targets, wait until we know the mode, then issue exactly one call.
   c.setPrompt = function (p) {
@@ -337,6 +339,7 @@ export function guided<S extends Scene>(c: GameCtx, id: LessonId, create: () => 
     }
     if (ok) {
       recharge(c);
+      world.gain();
       s.chain++;
       if (s.chain === 3 || s.chain === 5 || s.chain % 8 === 0) {
         const payout = s.chain === 3 ? 1 : s.chain === 5 ? 2 : 4;
@@ -352,7 +355,7 @@ export function guided<S extends Scene>(c: GameCtx, id: LessonId, create: () => 
       if (s.chain % 3 === 0 && !s.prize) c.sfx("win");
       s.prize = { name: rewards[id], age: 0, at: y < 465 ? 718 : 318 };
     }
-    if(!ok){milestone=0;if(!c.over)recovery=0.95}
+    if(!ok){world.reset();milestone=0;if(!c.over)recovery=0.95}
     const reveal = w ? w.es + " · " + w.en : "";
     effect(
       c,
@@ -373,7 +376,7 @@ export function guided<S extends Scene>(c: GameCtx, id: LessonId, create: () => 
       resolving = false;
     }
     const damage = before > c.lives;
-    if(damage){milestone=0;if(!c.over)recovery=0.95}
+    if(damage){world.reset();milestone=0;if(!c.over)recovery=0.95}
     if (s.card?.tone === "loss" && s.card.left >= 2.59 && s.card.message.startsWith("✕")) {
       s.card.message = (damage ? "−1 ♥   " : "Shield   ") + s.card.message.slice(1).trim();
       return;
@@ -397,6 +400,11 @@ export function guided<S extends Scene>(c: GameCtx, id: LessonId, create: () => 
   };
   const scene = create(),
     { update, draw, destroy } = scene;
+  // Respect the original physical win condition even in optional modes.
+  const atGoal=!c.manualEnd
+  c.manualEnd=true
+  c.finish=(won)=>{if(!c.over&&!world.active()){if(won)world.begin();else finish.call(c,false)}}
+  world.bind(scene)
   let surgeTime = 0;
   const unmount = mountPower(c, id, (name) => {
     s.prize = { name, age: 0, at: 320 };
@@ -427,11 +435,17 @@ export function guided<S extends Scene>(c: GameCtx, id: LessonId, create: () => 
     }
     recovery=Math.max(0,recovery-dt);
     milestone=Math.max(0,milestone-dt);
-    update(dt * s.pace * (1 - 0.48 * recovery));
+    if(!world.active()){
+      update(dt * s.pace * (1 - 0.48 * recovery));
+      if(atGoal&&c.progress>=c.goal&&!c.over)world.begin()
+    }
+    world.tick(dt*s.pace)
   };
   scene.draw = (g) => {
     const m = g.getTransform();
+    if(world.active()){world.paint(g);return}
     draw(g);
+    g.save();g.setTransform(m);world.paint(g);g.restore()
     if (s.waves.length || s.card || s.prize || surgeTime) {
       g.save();
       g.setTransform(m);

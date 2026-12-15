@@ -1550,5 +1550,5 @@ export const aventura: GameDef = mission({
       },
     };
   },
-});
+}, () => sel.world * LEVELS_PER_WORLD + sel.level + 1);
 void ({} as Word);
