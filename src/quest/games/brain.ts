@@ -255,8 +255,9 @@ export const bandejas: GameDef = mission({
     let bins:Bin[]=[],rd:Round,item={x:360,y:420,drag:false},belt=0,brake=0,delivery=0,port=0;
     function spawn(){
       rd=ctx.round(1,{from:eligible.length?eligible:pool});
-      const key=rd.target.cat;
-      const other=shuffle(cats.filter(k=>k!==key)).slice(0,2);
+      const key=CATS[rd.target.cat]?rd.target.cat:rd.target.es[0].toLocaleUpperCase();
+      const source=eligible.length?cats:"ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
+      const other=shuffle(source.filter(k=>k!==key)).slice(0,2);
       bins=shuffle([...other,key]).map((cat,i)=>({cat,x:130+230*i}));
       belt=0;item.x=92;item.y=420;item.drag=false
     }
@@ -265,7 +266,7 @@ export const bandejas: GameDef = mission({
     function choose(b:Bin){
       if(ctx.over||delivery>0)return;
       item.drag=false;
-      const ok=b.cat===rd.target.cat;
+      const ok=b.cat===(CATS[rd.target.cat]?rd.target.cat:rd.target.es[0].toLocaleUpperCase());
       ctx.answer(ok,b.x,800);
       if(ok){port=b.x;delivery=2.75}else belt=0;
     }
@@ -293,7 +294,7 @@ export const bandejas: GameDef = mission({
         g.fillStyle=brake>0?"#8defff":"#ffbf53";g.fillRect(32,601,656*(1-belt),10);
         for(const b of bins){
           const c=CATS[b.cat];
-          card(g,b.x-100,685,200,217,{fill:"#7d4a2d",fill2:"#392432",border:"#d9b173",r:18,glow:ctx.hintOn&&b.cat===rd.target.cat?"#ffe461":undefined});
+          card(g,b.x-100,685,200,217,{fill:"#7d4a2d",fill2:"#392432",border:"#d9b173",r:18,glow:ctx.hintOn&&b.cat===(CATS[rd.target.cat]?rd.target.cat:rd.target.es[0].toLocaleUpperCase())?"#ffe461":undefined});
           for(let k=0;k<3;k++){g.fillStyle="#af6e3c";g.fillRect(b.x-91,701+23*k,182,18)}
           txt(g,c?.es??b.cat,b.x,809,{size:27,color:"#fff"});
           if(glossOn()&&c)txt(g,c.en,b.x,856,{size:20,color:"#ffdb9c"});
@@ -313,7 +314,7 @@ export const bandejas: GameDef = mission({
       },
       move(p) { if (item.drag) { item.x = p.x; item.y = p.y - 40; } },
       up(p) { if (item.drag) { item.drag = false; const b = binAt(p); if (b) choose(b); } },
-      solve() { if(delivery>0)return;const b = bins.find((x) => x.cat === rd.target.cat); return b ? { x: item.x, y: item.y, to: { x: b.x, y: 800 } } : undefined; },
+      solve() { if(delivery>0)return;const b = bins.find((x) => x.cat === (CATS[rd.target.cat]?rd.target.cat:rd.target.es[0].toLocaleUpperCase())); return b ? { x: item.x, y: item.y, to: { x: b.x, y: 800 } } : undefined; },
     };
   },
 });
