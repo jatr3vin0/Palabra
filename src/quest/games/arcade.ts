@@ -132,6 +132,8 @@ export const ruleta: GameDef = {
 
 export { ahorcado } from "./rope";
 
+// Session-local replays stay independent of the learning save.
+const laps = new Map<number,{time:number;trail:Int16Array}>();
 export const carrera: GameDef = mission({
   id: "carrera",
   mechanic: "lane-race",
@@ -187,6 +189,10 @@ export const carrera: GameDef = mission({
       }
       g.restore();
     }
+    const best=laps.get(ctx.goal), trail=new Int16Array(3600)
+    const styles=["ágil","rápido","fuerte"]
+    const grounds=["#134c49", "#cd8449", "#366269", "#121735"]
+    let model=0,time=0,damaged=0,jump=0,shortcut=false,patrol=0,ram=0,sprint=0,won=false
     let fuel = 100,
       clock = 13,
       spin = 0,
@@ -200,7 +206,7 @@ export const carrera: GameDef = mission({
       route = 0,
       warning = false;
     const stages = ["ciudad", "arena", "montaña", "noche"];
-    const stage = () => Math.min(3, Math.floor(distance / 1600));
+    const stage = () => Math.min(3, Math.floor(distance / (ctx.goal*180)));
     const bend = (Y: number) => Math.sin(road / 480 - Y / 390) * 37;
     const vehicleX = () =>
       lane(block) +
@@ -215,9 +221,12 @@ export const carrera: GameDef = mission({
     return {
       update(dt) {
         if (finish > 0) {
-          if ((finish -= dt) <= 0) ctx.finish(true);
+          if ((finish -= dt) <= 0) ctx.finish(won);
           return;
         }
+        time+=dt
+        trail[Math.floor(time*15)]=Math.round(x)
+        jump-=dt;ram-=dt
         clock -= dt;
         spin -= dt;
         guard -= dt;
@@ -232,13 +241,13 @@ export const carrera: GameDef = mission({
         const d = lane(aim) + drift - x;
         x +=
           Math.sign(d) *
-          Math.min(Math.abs(d), dt * (spin > 0 ? 170 : wet ? 545 : 705));
-        const speed = spin > 0 ? 0.52 : boost > 0 ? 1.28 : 1;
+          Math.min(Math.abs(d), dt * (spin > 0 ? 170 : wet ? (model===0?620:505) : model===0?790:648));
+        const speed = (spin > 0 ? 0.52 : boost > 0 ? 1.28 : 1)*(model===1?1.12:1);
         road += dt * 420 * speed;
         distance += dt * 210 * speed;
         fuel -= dt * (boost > 0 ? 1.5 : 3.7);
-        behind += dt * (1 - speed + 0.006 * (distance / 210 - behind));
-        rival = Math.min(1, distance / 6400 + behind / 31);
+        behind += dt * (1.025-speed-.09*behind);
+        rival = Math.min(1, (split+Math.max(0,(y-195)/590)+behind/4)/ctx.goal);
         const step = dt * (170 + rank * 8) * speed;
         if (gap > 0) {
           gap -= dt;
@@ -248,6 +257,9 @@ export const carrera: GameDef = mission({
             barricades();
             split++;
             warning = false;
+            if(split%4===3)patrol=2
+            sprint=split%4===1?1:split%4===2?2:0
+            shortcut=false
             draft = 0;
           }
           return;
@@ -255,6 +267,14 @@ export const carrera: GameDef = mission({
         y += step;
         barY += step;
         const dx = Math.abs(x - vehicleX());
+        if(barY>=622&&barY-step<622){
+          if(sprint===1&&x<250){shortcut=true;clock+=1.8;boost=1.1;note("¡atajo!")}
+          if(sprint===2&&x>465){if(speed>=1){air=1.35;jump=1.35;note("¡salta!")}else {clock-=1.5;note("puente −1.5 s")}}
+        }
+        if(split%5===3&&barY>=670&&barY-step<670&&Math.abs(x-360)<58){spin=.32;note("aceite")}
+        if(patrol>0&&barY>=735&&barY-step<735){
+          if(dx>130){patrol--;ctx.extraCoins++}else{clock-=.6;note("¡alto!")}
+        }
         if (!warning && barY > 520 && split % 3 === 1 && second < 0) {
           warning = true;
           ctx.sfx("tick");
@@ -272,7 +292,8 @@ export const carrera: GameDef = mission({
           const gapX =
             second < 0 ? dx : Math.min(dx, Math.abs(x - lane(second)));
           if (gapX < 86) {
-            if (gapX < 58) {
+            if(model===2&&ram<=0){ram=7;guard=1;note("¡fuerte!")}
+            else if (gapX < 58) {damaged++;
               ctx.hurt(x, 790);
               spin = 0.67;
               near = 0;
@@ -308,22 +329,27 @@ export const carrera: GameDef = mission({
                 note("meta +8 s");
                 ctx.sfx("win");
               }
-              if (ctx.progress === ctx.goal) {
-                finish = 1;
-                ctx.fx.confetti(720);
-                note(Math.abs(behind) < 0.6 ? "¡foto!" : "¡meta!");
-              }
+
             } else {
               boost = 0;
               spin = 0.47;
               near = 0;
             }
           }
+          if(split+1>=ctx.goal){
+            finish=Math.abs(behind)<.6?1.6:1
+            won=behind<=0&&clock>0&&fuel>0
+            if(won){
+              if(!best||time<best.time)laps.set(ctx.goal,{time,trail})
+              ctx.fx.confetti(720)
+            }
+            note(Math.abs(behind)<.6?"¡foto!":won?"¡meta!":"segundo")
+          }
           gap = 0.8;
         }
       },
       draw(g) {
-        g.fillStyle = ["#134c49", "#cd8449", "#366269", "#121735"][stage()];
+        g.fillStyle=grounds[stage()];
         g.fillRect(0, 0, 720, 1000);
         for (let Y = 0; Y < 1000; Y += 8) {
           const B = bend(Y),
@@ -343,6 +369,21 @@ export const carrera: GameDef = mission({
           g.fillStyle = "#a9dfff90";
           for (let j = 0; j < 60; j++)
             g.fillRect((j * 41) % 716, (road * 2 + j * 139) % 1000, 2, 23);
+        }
+        if(stage()===3){
+          g.fillStyle="#fff9b54d";g.beginPath();g.moveTo(x-38,750);g.lineTo(x-150,380);g.lineTo(x+150,380);g.lineTo(x+38,750);g.fill()
+        }
+        if(best&&time<best.time){
+          g.save();g.globalAlpha=.28;car(g,best.trail[Math.floor(time*15)],695,"#caedff");g.restore()
+        }
+        if(gap<=0&&finish<=0&&barY<760){
+          if(sprint===1){
+            txt(g,shortcut?"¡atajo!":"← atajo",149,barY+138,{size:24,color:"#fff",stroke:"#0c422b",sw:6})
+            txt(g,"seguro →",558,barY+138,{size:24,color:"#fff",stroke:"#123",sw:6})
+          }else if(sprint===2){
+            slab(g,487,barY+98,156,64,"#ffad53",14);txt(g,"salta ↑",565,barY+130,{size:23,color:"#18243e"})
+          }
+          if(split%5===3)oval(g,360,barY+130,55,25,"#101221")
         }
         if (gap <= 0 && finish <= 0) {
           for (let i = 0; i < 3; i++) {
@@ -376,6 +417,11 @@ export const carrera: GameDef = mission({
             );
           if (second >= 0) car(g, lane(second) + bend(barY), barY, "#f33a46");
         }
+        if(patrol>0){
+          car(g,363+140*Math.sin(road/320),973,"#e5e9f3")
+          slab(g,328+140*Math.sin(road/320),911,70,15,Math.sin(road/20)>0?"#2972ff":"#ff2529",4)
+        }
+        if(finish>0)txt(g,(won?"¡primero!":"segundo")+"   "+time.toFixed(1)+" s",360,520,{size:42,color:"#fff",stroke:"#18223b",sw:9})
         slab(g, 51, 198, 618, 48, "#061731dd", 17);
         txt(
           g,
@@ -391,7 +437,7 @@ export const carrera: GameDef = mission({
           { size: 22, color: "#fff" },
         );
         g.save();
-        g.translate(bend(800), 0);
+        g.translate(bend(800),jump>0?-47*Math.sin(jump*2.32):0);
         if (spin > 0) {
           g.translate(x, 800);
           g.rotate(spin * 9.4);
@@ -407,12 +453,20 @@ export const carrera: GameDef = mission({
             oval(g, x + k * 23, 898, 12, 45 + 9 * Math.sin(road), "#7ef8ff");
         car(g, x, 800, guard > 0 ? "#51fae4" : "#ffc642");
         g.restore();
+        if(split===0){
+          for(let i=0;i<3;i++){
+            slab(g,23+i*232,900,214,85,model===i?"#007f78":"#101e34",18)
+            txt(g,styles[i],130+i*232,945,{size:24,color:"#fff"})
+          }
+          return
+        }
+        txt(g,"daño "+damaged+"    viento "+Math.floor(draft*160)+"%"+(patrol?"    ¡alto!":"")+(best?"   récord "+best.time.toFixed(1):""),360,280,{size:21,color:"#fff",stroke:"#17253b",sw:5})
         slab(g, 75, 914, 570, 65, "#0b163d", 17);
         line(
           g,
           108,
           934,
-          108 + (501 * ctx.progress) / ctx.goal,
+          108 + (501 * (split+Math.max(0,(y-195)/590))) / ctx.goal,
           934,
           "#ffcf64",
           11,
@@ -426,6 +480,7 @@ export const carrera: GameDef = mission({
         g.restore();
       },
       down(p) {
+        if(split===0&&p.y>=890){model=Math.min(2,Math.floor(p.x/240));return}
         aim = Math.min(2, Math.max(0, Math.floor(p.x / 240)));
       },
       move(p) {
