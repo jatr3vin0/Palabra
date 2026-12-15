@@ -207,7 +207,7 @@ Also wanted: research open-source games with many levels that can be reused (che
 
 ## 15. Inherited from the CTO handoff and the owner's early requests (recovered from the full transcript)
 
-**History.** Palabra was started with an outside "CTO" tool (cto.new) that "kept running in circles / too buggy". The owner handed over a long handoff doc and then said: *"CTO is no longer involved. You are now in charge."* The old code lives on branches (`feat/waveA-breakout` = superset of sokoban, road-cross, breakout, Eldoria, voice; `feat/exam-a1` = A1 exam data) and in `public/eldoria` (a ~12.5k-line Zelda-style Phaser world, no LICENSE file; judged fragile). **The new `/quest` Canvas engine replaces it as the real game.** Open decision: keep or retire Eldoria. `master` only has a README.
+**History.** Palabra was started with an outside "CTO" tool (cto.new) that "kept running in circles / too buggy"; the owner then said: *"CTO is no longer involved. You are now in charge."* **Eldoria (the old Phaser world) and the CTO's old plans and sourcing are retired and irrelevant — the owner confirmed on 2026-12-15 that the game has been completely redesigned.** The new `/quest` Canvas engine is the only game. (Old code still sits on old branches and in `public/eldoria`; ignore it, and it can be deleted when convenient.)
 
 **The owner's own description of the game:** a little game based on *The Pilgrim's Progress* that teaches Spanish *natively, instead of by lessons*. "Each NPC is a different type of game", all connected by one shared Spanish level so "when the kid gets bored they can go to another game". Everything on screen must be **both readable AND spoken**. Better than Duolingo/Speak, but "through really fun games", with progress tied to learning. "If a child gets stuck, the same words or phrases keep coming up in different games until he's fluent." Players: **7–8-year-olds up to 12–18 and adults** — the avatar and armor "need a complete overhaul" so adults stay engaged too. Players use any device (the whole family).
 
@@ -226,7 +226,7 @@ Also wanted: research open-source games with many levels that can be reused (che
 - **Quality bar:** rounds speak every word; instructions spoken + text *before* play; dialogue speaks every page; labels never block the sprite; a fun pass per game; **a parents' music mute (music only, persisted; voices stay)**; everything learner-facing is in Spanish AND heard; the English gloss is visual only; "readable-but-silent = defect".
 - **Merge gate:** nothing merges to the default branch until the owner has played it.
 
-**Open-source sourcing from the CTO (reference only — the new quest games were written from scratch, no code was ported):** `sausi-7/games` (MIT, code only, **never ship its assets**; pin `c97ef8b`; Mario `hero.png` is IP → own art), `prateek121/90s-games` (MIT, pin `96fdf68`), `noowxela/phaser-examples` (MIT in package.json only, pin `4b6ac7d`), `phaserjs/phaser-by-example` (no licence → architecture reference only). Clones were removed; pins are in `build/GAME-source-pins.md` on the old branches. Any future port must re-clone, re-verify the licence, and use original art/names.
+**Open-source games:** the owner still likes the idea of reusing open-source games that have many levels (message of the journey requirements, §17), but the CTO's old repo list is dropped. The new quest games were all written from scratch; any future port must check the licence, ship no third-party assets, and use original art and names.
 
 ## 16. The voice journey (so we don't redo it)
 
