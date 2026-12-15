@@ -935,7 +935,7 @@ export const comando: GameDef = mission({
     const rank = tier(ctx);
     type Rb = { w: Word; x: number; y: number; vx: number; fly: boolean; dead: number; delay: number };
     const P = { x: 160, y: GROUND, vy: 0, inv: 0 };
-    const bullets: Array<{ x: number; y: number; vx: number; vy: number; life: number }> = [];
+    const bullets: Array<{ x: number; y: number; vx: number; vy: number; life: number; lock?: Rb }> = [];
     let rd!: Round,
       rb: Rb[] = [],
       wait = 0,
@@ -972,11 +972,23 @@ export const comando: GameDef = mission({
       if (fin) return;
       const mx = P.x + 40,
         my = P.y - 52;
-      let dx = to.x - mx,
-        dy = to.y - my;
+      // A touch on either the machine or its placard selects that machine.
+      // Resolve by proximity only. The word never influences selection.
+      let lock: Rb | undefined,
+        best = Infinity;
+      for (const e of rb) {
+        if (e.dead || e.delay > 0 || Math.abs(to.x - e.x) > 60 || to.y < e.y - 164 || to.y > e.y + 8) continue;
+        const score = Math.abs(to.x - e.x) + Math.min(Math.abs(to.y - e.y + 40), Math.abs(to.y - e.y + 118));
+        if (score < best) {
+          best = score;
+          lock = e;
+        }
+      }
+      let dx = (lock ? lock.x : to.x) - mx,
+        dy = (lock ? lock.y - 40 : to.y) - my;
       if (dx < 40) dx = 40;
       const L = Math.hypot(dx, dy);
-      bullets.push({ x: mx, y: my, vx: (dx / L) * 1400, vy: (dy / L) * 1400, life: 1 });
+      bullets.push({ x: mx, y: my, vx: (dx / L) * 1400, vy: (dy / L) * 1400, life: 1, lock });
       shots++;
       if (ammo > 0 && --ammo === 0) gun = 0;
       cool = vehicle > 0 ? 0.09 : gun === 1 ? 0.08 : 0.18;
@@ -1067,7 +1079,11 @@ export const comando: GameDef = mission({
           }
           bolt -= dt * 308;
           if (botOn && crateType % 2 === 0 && crate > P.x && crate - P.x < 55 && !P.vy) jump();
-          if (botOn && P.vy === 0 && ((boltY > 850 && bolt > P.x && bolt - P.x < 130) || (sentry > P.x && sentry - P.x < 111)))
+          if (
+            botOn &&
+            P.vy === 0 &&
+            ((boltY > 850 && bolt > P.x && bolt - P.x < 130) || (sentry > P.x && sentry - P.x < 111))
+          )
             jump();
           if (Math.abs(bolt - P.x) < 28 && Math.abs(P.y - 40 - boltY) < 47) {
             damage();
@@ -1113,7 +1129,11 @@ export const comando: GameDef = mission({
         if (ctx.over) return;
         if (wait > 0 && (wait -= dt) <= 0) spawn();
         const ax = (ctx.held("right") ? 1 : 0) - (ctx.held("left") ? 1 : 0);
-        if (botOn && P.vy === 0 && rb.some((e) => !e.fly && e.dead <= 0 && e.delay <= 0 && e.x > P.x && e.x - P.x < 150))
+        if (
+          botOn &&
+          P.vy === 0 &&
+          rb.some((e) => !e.fly && e.dead <= 0 && e.delay <= 0 && e.x > P.x && e.x - P.x < 150)
+        )
           jump(); // bot: hop over the wrong robots
         P.x = clamp(P.x + ax * 250 * dt, 60, 380);
         if (P.vy !== 0 || P.y < GROUND) {
@@ -1125,12 +1145,24 @@ export const comando: GameDef = mission({
           }
         }
         for (const b of bullets) {
+          if (b.lock) {
+            if (b.lock.dead || b.lock.delay > 0) {
+              b.life = 0;
+              continue;
+            }
+            const dx = b.lock.x - b.x,
+              dy = b.lock.y - 40 - b.y,
+              speed = 1400 / Math.max(1, Math.hypot(dx, dy));
+            b.vx = dx * speed;
+            b.vy = dy * speed;
+          }
           b.x += b.vx * dt;
           b.y += b.vy * dt;
           b.life -= dt;
         }
         for (let i = bullets.length - 1; i >= 0; i--)
-          if (bullets[i].life <= 0 || bullets[i].x > 760 || bullets[i].y < 150 || bullets[i].y > 1000) bullets.splice(i, 1);
+          if (bullets[i].life <= 0 || bullets[i].x > 760 || bullets[i].y < 150 || bullets[i].y > 1000)
+            bullets.splice(i, 1);
         if (boss) {
           warning -= dt;
           laser -= dt;
@@ -1160,7 +1192,11 @@ export const comando: GameDef = mission({
           if (!modules[2]) {
             fin = 2;
             rankText =
-              rescues && precision > 0 && hit / Math.max(1, shots) > 0.45 ? "¡excelente!" : elapsed < 75 ? "muy bien" : "bien";
+              rescues && precision > 0 && hit / Math.max(1, shots) > 0.45
+                ? "¡excelente!"
+                : elapsed < 75
+                  ? "muy bien"
+                  : "bien";
             ctx.extraCoins += rescues * 2;
             ctx.fx.confetti(720);
             ctx.sfx("win");
@@ -1188,6 +1224,7 @@ export const comando: GameDef = mission({
           // shot?
           for (let i = bullets.length - 1; i >= 0; i--) {
             const b = bullets[i];
+            if (b.lock && b.lock !== e) continue;
             if (Math.abs(b.x - e.x) < (gun === 3 ? 66 : 48) && Math.abs(b.y - (e.y - 40)) < (gun === 2 ? 78 : 56)) {
               bullets.splice(i, 1);
               hit++;
@@ -1232,7 +1269,13 @@ export const comando: GameDef = mission({
       },
       draw(g) {
         const zone = Math.min(3, Math.floor(distance / 900));
-        backdrop(g, ctx.W, ctx.H, zone === 0 ? "meadow" : zone === 1 ? "sunset" : zone === 2 ? "water" : "castle", ctx.t);
+        backdrop(
+          g,
+          ctx.W,
+          ctx.H,
+          zone === 0 ? "meadow" : zone === 1 ? "sunset" : zone === 2 ? "water" : "castle",
+          ctx.t,
+        );
         for (let i = 0; i < 8; i++) {
           const x = i * 147 - ((scroll * 0.48) % 147) - 110,
             h = 180 + 80 * Math.sin(i * 2);
@@ -1253,7 +1296,12 @@ export const comando: GameDef = mission({
           if (!(crateType % 2)) runner(g, crate, y + 30, ctx.t, "#7dffca");
           else slab(g, crate - 45, y - 40, 90, 78, "#875031", 8);
           for (let i = -2; i <= 2; i++) line(g, crate + i * 20, y - 54, crate + i * 20, y + 37, "#37334e", 6);
-          txt(g, crateType % 2 ? "tesoro" : "¡ayúdame!", crate, y - 80, { size: 22, color: "#fff", stroke: "#123", sw: 6 });
+          txt(g, crateType % 2 ? "tesoro" : "¡ayúdame!", crate, y - 80, {
+            size: 22,
+            color: "#fff",
+            stroke: "#123",
+            sw: 6,
+          });
         }
         if (boss) {
           slab(g, 533, 373, 199, 566, "#21304b", 28);
@@ -1269,7 +1317,12 @@ export const comando: GameDef = mission({
           if (laser > 0) line(g, 0, aimY, 548, aimY, "#ff5834", 29);
         }
         if (intro > 0)
-          txt(g, boss ? "torres → núcleo" : "¡adelante!", 360, 318, { size: 32, color: "#fff", stroke: "#172340", sw: 6 });
+          txt(g, boss ? "torres → núcleo" : "¡adelante!", 360, 318, {
+            size: 32,
+            color: "#fff",
+            stroke: "#172340",
+            sw: 6,
+          });
         if (fin)
           txt(g, rankText + "  " + hit + "/" + shots + "   " + Math.floor(elapsed) + " s", 360, 445, {
             size: 34,
@@ -1336,6 +1389,7 @@ export const comando: GameDef = mission({
           g.restore();
         }
         for (const b of bullets) {
+          if (b.lock) ring(g, b.lock.x, b.lock.y - 40, 52, "#68ffef");
           g.fillStyle = "#fff59d";
           g.shadowColor = "#ffb300";
           g.shadowBlur = 14;
@@ -1346,7 +1400,8 @@ export const comando: GameDef = mission({
         }
         if (P.inv <= 0 || Math.floor(ctx.t * 12) % 2 === 0) runner(g, P.x, P.y, ctx.t, "#e69845");
         if (P.inv > 0) ring(g, P.x, P.y - 44, 58, "#8ffcff");
-        if (ctx.t < 6) txt(g, "Toca para disparar", 360, 270, { size: 30, color: "#fff", stroke: "rgba(60,30,0,.7)", sw: 7 });
+        if (ctx.t < 6)
+          txt(g, "Toca para disparar", 360, 270, { size: 30, color: "#fff", stroke: "rgba(60,30,0,.7)", sw: 7 });
         void aim;
       },
       down(p) {
