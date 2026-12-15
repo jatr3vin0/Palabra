@@ -196,7 +196,23 @@ function chain(v: Variant, g: Grid): number {
   return total;
 }
 
-function drawCell(g2: CanvasRenderingContext2D, v: Variant, a: Cell, x: number, y: number, s: number, alpha = 1): void {
+// One stamp per material, colour and size. Animation changes opacity, not the artwork.
+const tiles=new Map<Variant,Map<number,HTMLCanvasElement>>();
+function drawCell(g:CanvasRenderingContext2D,v:Variant,a:Cell,x:number,y:number,s:number,alpha=1){
+  let atlas=tiles.get(v);
+  if(!atlas){atlas=new Map();tiles.set(v,atlas)}
+  const kind=a.kind==="virus"?1:a.kind==="crash"?2:a.kind==="junk"?3:0;
+  const key=s*1024+kind*32+a.k;
+  let image=atlas.get(key);
+  if(!image){
+    image=document.createElement("canvas");image.width=image.height=2*s;
+    const brush=image.getContext("2d")!;brush.scale(2,2);stamp(brush,v,a,0,0,s);
+    atlas.set(key,image)
+  }
+  const prev=g.globalAlpha;g.globalAlpha=alpha;
+  g.drawImage(image,0,0,2*s,2*s,x,y,s,s);g.globalAlpha=prev;
+}
+function stamp(g2: CanvasRenderingContext2D, v: Variant, a: Cell, x: number, y: number, s: number, alpha = 1): void {
   g2.save();
   g2.globalAlpha = alpha;
   const col = a.kind === "junk" ? "#8b93a7" : v.colors[a.k % v.colors.length];

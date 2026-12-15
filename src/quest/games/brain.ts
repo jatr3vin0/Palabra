@@ -106,7 +106,7 @@ export const conecta: GameDef = mission({
       hintI = -1;
     };
     spawn();
-    
+
     const attempt = (i: number, p: { x: number; y: number }) => {
       const tj = rows.findIndex((r) => !r.done && dist(p.x, p.y, RX, r.py) < 80);
       if (tj < 0) return;
@@ -118,7 +118,7 @@ export const conecta: GameDef = mission({
         timer.bonus(5);
       }
     };
-    
+
     return {
       update(dt) {
         if(cooling>0){

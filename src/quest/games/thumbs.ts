@@ -46,6 +46,7 @@ export function thumbs<S extends Scene>(c: GameCtx, id: Id, scene: S): S {
     const box = document.createElement("div"),
       style = document.createElement("style");
     box.id = "pal-thumbs";
+    if(["aventura","barriles","tuberias","comando"].includes(id))box.classList.add("review-pad");
     const stick = document.createElement("div"),
       knob = document.createElement("i");
     stick.id = "pal-stick";
@@ -76,6 +77,7 @@ export function thumbs<S extends Scene>(c: GameCtx, id: Id, scene: S): S {
  #pal-thumbs.wide.platform #pal-stick,#pal-thumbs.wide.platform>div+div{bottom:max(10px,env(safe-area-inset-bottom))}
  #pal-thumbs.wide button{width:min(100%,90px);min-height:43px}
  #pal-thumbs.wide button:first-child{min-height:50px}
+ #pal-thumbs.review-pad #pal-stick,#pal-thumbs.review-pad>div+div{bottom:max(10px,env(safe-area-inset-bottom))}
   `;
     document.head.append(style);
     document.body.append(box);
@@ -115,7 +117,7 @@ export function thumbs<S extends Scene>(c: GameCtx, id: Id, scene: S): S {
       box.style.setProperty("--pad", size + "px");
 
       pad.wide = expand;
-      if (!wide && id !== "capsulas") box.style.display = "none";
+      if (!wide && !["aventura","barriles","tuberias","comando","capsulas","defensor","modulo"].includes(id)) box.style.display = "none";
       else box.style.display = "";
     }
     function steer(e: PointerEvent) {
