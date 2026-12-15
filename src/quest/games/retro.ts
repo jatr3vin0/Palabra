@@ -22,6 +22,7 @@ export const barriles: GameDef = mission({
     const scenery = setPiece("barriles");
     const rank = tier(ctx);
     ctx.manualEnd = true;
+    let ladderKit = true;
     let iron = false,
       collapsed = -1,
       spark = 0;
@@ -93,7 +94,7 @@ export const barriles: GameDef = mission({
         haste -= dt;
         angry -= dt;
         if (windowTime <= 0) closeChain = 0;
-        if (hammer > 0) hammer -= dt;
+        if (hammer > 0) hammer = Math.max(0,hammer-dt);
         if (ctx.progress >= ctx.goal && rank === 3 && P.L > collapsed + 1) {
           collapsed = P.L - 1;
           ctx.fx.burst(360, GY[collapsed], "#fa783c", 48);
@@ -295,6 +296,16 @@ export const barriles: GameDef = mission({
           215,
           { size: 24, color: "#ffda86" },
         );
+        if (P.L < 4 && !P.climbing) {
+          if (ladderKit) {
+            slab(g,110,267,110,54,"#19485e",14);
+            txt(g,"escalera",165,294,{size:21,color:"#adffef"});
+          }
+          if (hammer > 0) {
+            slab(g,232,267,152,54,"#55345c",14);
+            txt(g,"→ botas",308,294,{size:23,color:"#ffe49a"});
+          }
+        }
         runner(g, 623, 355, ctx.t, "#65fff0");
         if (!saved && ctx.progress < ctx.goal)
           for (let i = 0; i < 5; i++) line(g, 568 + i * 26, 265, 568 + i * 26, 360, "#405169", 7);
@@ -409,6 +420,21 @@ export const barriles: GameDef = mission({
       },
       down(p) {
         if (ctx.over || wait > 0) return;
+        if (P.L < 4 && !P.climbing && p.y >= 267 && p.y <= 321) {
+          if (ladderKit && p.x>=110 && p.x<=220) {
+            LAD[P.L]=Math.max(90,Math.min(630,P.x));
+            ladderKit=false;
+            ctx.fx.burst(LAD[P.L],GY[P.L]-55,"#70ffe1",28);
+            ctx.sfx("flip");
+            return;
+          }
+          if (hammer>0 && p.x>=232 && p.x<=384) {
+            haste+=hammer*1.5;
+            hammer=0;
+            ctx.sfx("jump");
+            return;
+          }
+        }
         if (!ctx.progress && P.L === 0 && p.y < 315 && Math.abs(p.x - 360) < 136) {
           iron = !iron;
           ctx.sfx("flip");
