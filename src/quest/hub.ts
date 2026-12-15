@@ -30,13 +30,13 @@ export const ZONES: Zone[] = [
 const L = (i: number, over: Partial<Look> = {}): Look => ({ ...NPC_LOOKS[i % NPC_LOOKS.length], ...over });
 // y positions: every NPC stands beside the road; sorted bottom→top.
 export const NPCS: Npc[] = [
-  { id: "evangelista", name: "Evangelista", game: "globos", y: 5350, side: 1, look: L(0), greet: { es: "¡Hola, peregrino! Sigue la luz.", en: "Hello, pilgrim! Follow the light." } },
-  { id: "obstinado", name: "Obstinado", game: "topos", y: 5100, side: -1, look: L(1), greet: { es: "¡No quiero ir! Atrápame si puedes.", en: "I don't want to go! Catch me if you can." } },
+  { id: "evangelista", name: "Evangelista", game: "aviones", y: 5350, side: 1, look: L(0), greet: { es: "¡Hola, peregrino! Sigue la luz.", en: "Hello, pilgrim! Follow the light." } },
+  { id: "obstinado", name: "Obstinado", game: "comecocos", y: 5100, side: -1, look: L(1), greet: { es: "¡No quiero ir! Atrápame si puedes.", en: "I don't want to go! Catch me if you can." } },
   { id: "flexible", name: "Flexible", game: "parejas", y: 4880, side: 1, look: L(2), greet: { es: "Yo voy contigo. ¿Jugamos un momento?", en: "I'll go with you. Shall we play a moment?" } },
   { id: "esperanza", name: "Esperanza", game: "aventura", y: 4150, side: 1, look: L(3), greet: { es: "¡Vamos juntos! El mundo es grande. ¡Corre y salta conmigo!", en: "Let's go together! The world is big. Run and jump with me!" } },
   { id: "servicial", name: "Servicial", game: "comecocos", y: 3250, side: -1, look: L(7), greet: { es: "Hay fantasmas en el laberinto. ¿Me ayudas a buscar las palabras?", en: "There are ghosts in the maze. Will you help me find the words?" } },
   { id: "resplandeciente", name: "Un Resplandeciente", game: "vuelo", y: 4720, side: -1, look: L(2), greet: { es: "Los ángeles vuelan alto. ¿Quieres volar conmigo?", en: "Angels fly high. Do you want to fly with me?" } },
-  { id: "hipocresia", name: "Hipocresía", game: "ruleta", y: 4540, side: 1, look: L(6), greet: { es: "Gira la ruleta y prueba tu suerte. ¡Pero cuidado!", en: "Spin the wheel and try your luck. But be careful!" } },
+  { id: "hipocresia", name: "Hipocresía", game: "bandejas", y: 4540, side: 1, look: L(6), greet: { es: "Gira la ruleta y prueba tu suerte. ¡Pero cuidado!", en: "Spin the wheel and try your luck. But be careful!" } },
   { id: "ignorancia", name: "Ignorancia", game: "ahorcado", y: 3550, side: 1, look: L(1), greet: { es: "Yo no sé muchas palabras. ¿Me ayudas a adivinar?", en: "I don't know many words. Will you help me guess?" } },
   { id: "caridad", name: "Caridad", game: "carrera", y: 2940, side: 1, look: L(4), greet: { es: "¡Vamos a correr juntos! Responde rápido.", en: "Let's run together! Answer quickly." } },
   { id: "ayuda", name: "Ayuda", game: "piedras", y: 4450, side: -1, look: L(4), greet: { es: "Cuidado con el pantano. Pisa las piedras en orden.", en: "Careful with the swamp. Step on the stones in order." } },
@@ -49,16 +49,16 @@ export const NPCS: Npc[] = [
   { id: "descuidado", name: "Descuidado", game: "serpiente", y: 1850, side: 1, look: L(1, { robe: "#d98c3f" }), greet: { es: "Yo no miro por dónde voy. ¡Ayúdame!", en: "I don't look where I'm going. Help me!" } },
   { id: "discrecion", name: "Discreción", game: "conecta", y: 1680, side: -1, look: L(7, { robe: "#e08aa8" }), greet: { es: "Bienvenido al palacio. Une cada palabra con su dibujo.", en: "Welcome to the palace. Match each word with its picture." } },
   { id: "prudencia", name: "Prudencia", game: "deletrea", y: 1520, side: 1, look: L(3, { robe: "#5aa6a0" }), greet: { es: "Escribe bien cada palabra.", en: "Spell every word well." } },
-  { id: "piedad", name: "Piedad", game: "cesta", y: 1360, side: -1, look: L(2, { robe: "#e0b04a" }), greet: { es: "Recoge lo bueno y deja lo malo.", en: "Gather the good and leave the bad." } },
+  { id: "piedad", name: "Piedad", game: "parejas", y: 1360, side: -1, look: L(2, { robe: "#e0b04a" }), greet: { es: "Recoge lo bueno y deja lo malo.", en: "Gather the good and leave the bad." } },
   { id: "apolion", name: "Apolión", game: "ladrillos", y: 1170, side: 1, look: L(6, { robe: "#a03030", hair: "#222" }), greet: { es: "¡Alto, peregrino! Rompe mis muros si puedes.", en: "Halt, pilgrim! Break my walls if you can." } },
   { id: "valiente", name: "Pastor Valiente", game: "carriles", y: 1000, side: -1, look: L(5, { robe: "#3a5f3a" }), greet: { es: "El valle es oscuro. Corre por el carril correcto.", en: "The valley is dark. Run in the right lane." } },
-  { id: "mercader", name: "Mercader", game: "plinko", y: 840, side: 1, look: L(4, { robe: "#c25b9a" }), greet: { es: "¡Monedas, monedas! Deja caer tu moneda.", en: "Coins, coins! Drop your coin." } },
+  { id: "mercader", name: "Mercader", game: "frases", y: 840, side: 1, look: L(4, { robe: "#c25b9a" }), greet: { es: "¡Monedas, monedas! Deja caer tu moneda.", en: "Coins, coins! Drop your coin." } },
   { id: "pregonero", name: "Pregonero", game: "invasores", y: 720, side: -1, look: L(1, { robe: "#d1a23a" }), greet: { es: "¡Vienen las palabras! Dispara a la correcta.", en: "The words are coming! Shoot the right one." } },
   { id: "fiel", name: "Fiel", game: "empuja", y: 610, side: 1, look: L(0, { robe: "#2f7d6e" }), greet: { es: "Yo soy Fiel. Empuja cada caja a su lugar.", en: "I am Faithful. Push each box to its place." } },
   { id: "gigante", name: "Gigante Desesperación", game: "honda", y: 500, side: -1, look: L(6, { robe: "#4b4b6a", hair: "#999" }), greet: { es: "Estás en mi castillo oscuro. Usa tu honda.", en: "You are in my dark castle. Use your sling." } },
-  { id: "conocimiento", name: "Pastor Conocimiento", game: "escondidas", y: 440, side: 1, look: L(3, { robe: "#7a8a3a" }), greet: { es: "Desde aquí se ve todo. Busca lo que digo.", en: "From here you can see everything. Find what I say." } },
-  { id: "vigilante", name: "Pastor Vigilante", game: "canon", y: 330, side: -1, look: L(5, { robe: "#4a7ab8" }), greet: { es: "Vigila bien y apunta.", en: "Watch well and aim." } },
-  { id: "sincero", name: "Pastor Sincero", game: "pesca", y: 250, side: 1, look: L(2, { robe: "#3a9a9a" }), greet: { es: "El lago está tranquilo. Pesca con calma.", en: "The lake is calm. Fish calmly." } },
+  { id: "conocimiento", name: "Pastor Conocimiento", game: "conecta", y: 440, side: 1, look: L(3, { robe: "#7a8a3a" }), greet: { es: "Desde aquí se ve todo. Busca lo que digo.", en: "From here you can see everything. Find what I say." } },
+  { id: "vigilante", name: "Pastor Vigilante", game: "invasores", y: 330, side: -1, look: L(5, { robe: "#4a7ab8" }), greet: { es: "Vigila bien y apunta.", en: "Watch well and aim." } },
+  { id: "sincero", name: "Pastor Sincero", game: "piedras", y: 250, side: 1, look: L(2, { robe: "#3a9a9a" }), greet: { es: "El lago está tranquilo. Pesca con calma.", en: "The lake is calm. Fish calmly." } },
 ];
 /** How many road stretches the pilgrim has cleared (0..10). Stretch k lets him pass from zone k into zone k+1. */
 export const ROAD_STRETCHES = ZONES.length - 1;

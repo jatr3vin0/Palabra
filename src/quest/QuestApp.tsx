@@ -18,7 +18,7 @@ import { person, pilgrimLook, SKINS, backdrop } from "./draw";
 import { hasClip, speakSpanish, stopSpeaking, setClipRate, warmVoice } from "~/lib/voice";
 import { annotateSpeakable, sayTarget } from "./speakable";
 
-const FRIENDLY = ["globos", "topos", "cesta", "pesca", "canon", "parejas", "conecta", "carriles"];
+const FRIENDLY = ["parejas", "conecta", "carriles", "piedras", "bandejas"];
 type Screen = "boot" | "title" | "hub" | "play" | "result" | "village";
 const say = (t: string) => speakSpanish(t);
 const Gloss = ({ en, className = "" }: { en?: string; className?: string }) =>

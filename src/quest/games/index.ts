@@ -1,21 +1,21 @@
 import type { GameDef } from "../engine";
-import { carriles, escalada, honda, invasores, plinko } from "./action";
+import { carriles, escalada, honda, invasores } from "./action";
 import { EXAM_GAMES } from "./exam";
-import { ahorcado, carrera, ruleta, vuelo } from "./arcade";
+import { ahorcado, carrera, vuelo } from "./arcade";
 import { comecocos } from "./classic";
 import { aventura } from "./platformer";
 import { bandejas, conecta, deletrea, frases, parejas, piedras, simon } from "./brain";
-import { cesta, calle, empuja, laberinto, ladrillos, serpiente } from "./move";
+import { calle, empuja, laberinto, ladrillos, serpiente } from "./move";
 import { escuadron, meteoros, neon } from "./shmup";
 import { aviones, campanas, capsulas, ciempies, defensor, modulo, rayo, tunel } from "./shmup2";
-import { canon, escondidas, globos, pesca, topos } from "./tap";
 
+/** The childish games (globos, topos, escondidas, pesca, canon, cesta, plinko, ruleta) were removed on purpose (owner: adults must enjoy every game). */
 export const GAMES: GameDef[] = [
-  globos, topos, escondidas, pesca, canon, cesta, ladrillos, calle, serpiente, empuja, laberinto,
+  ladrillos, calle, serpiente, empuja, laberinto,
   parejas, conecta, deletrea, bandejas, simon, frases, piedras,
-  escalada, carriles, plinko, invasores, honda,
+  escalada, carriles, invasores, honda,
   aventura, comecocos,
-  vuelo, ruleta, ahorcado, carrera,
+  vuelo, ahorcado, carrera,
   escuadron, meteoros, neon,
   aviones, rayo, campanas, modulo, capsulas, defensor, tunel, ciempies,
 ];

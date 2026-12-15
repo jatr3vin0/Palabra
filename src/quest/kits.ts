@@ -6,8 +6,8 @@ import type { Station } from "./stations";
 import stationGamesData from "./data/station-games.json";
 export const LEVELS = 10;
 export const KIT_GAMES: Record<string, string[]> = {
-  balloons: ["globos"], stepping: ["piedras"], match: ["parejas", "conecta"], lanes: ["carriles", "calle"], climb: ["escalada"], maze: ["laberinto"],
-  "memory-seq": ["simon"], memory: ["parejas", "simon"], catch: ["cesta"], platformer: ["aventura"], village: ["conecta"], boss: ["escuadron", "invasores"],
+  balloons: ["aviones"], stepping: ["piedras"], match: ["parejas", "conecta"], lanes: ["carriles", "calle"], climb: ["escalada"], maze: ["laberinto"],
+  "memory-seq": ["simon"], memory: ["parejas", "simon"], catch: ["ladrillos"], platformer: ["aventura"], village: ["conecta"], boss: ["escuadron", "invasores"],
   runner: ["carrera", "carriles"], sweep: ["conecta", "deletrea"], choice: ["bandejas", "frases"], match3: ["parejas", "conecta"], stealth: ["simon", "calle"],
   fog: ["laberinto", "simon"], court: ["frases", "deletrea"], mine: ["deletrea", "bandejas"], feast: ["bandejas", "parejas"], market: ["frases", "bandejas"],
   escape: ["laberinto", "empuja"], telescope: ["conecta", "frases"], "rest-review": ["parejas", "ahorcado"], story: ["parejas"], finale: ["frases", "parejas"],
