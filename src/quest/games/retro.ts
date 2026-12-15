@@ -11,14 +11,18 @@ export const barriles: GameDef = mission({
   goal: 7, theme: "sunset", dpad: true,
   make(ctx: GameCtx) {
     const rank=tier(ctx);
+    ctx.manualEnd=true
+    let clock=78+ctx.goal*3,hammer=0,points=0,smash=0,serial=0,saved=false,rescue=0,flawless=true
+    const stages=["vigas","cintas","muelles","remaches"]
     const GY = [930, 788, 646, 504, 362];
     const LAD = [500+rank*28, 220-rank*28, 500+rank*28, 220-rank*28];
     onSurge(ctx,()=>{for(const b of barrels)ctx.fx.burst(b.x,GY[b.L]-30,"#ff8a42",14);barrels.length=0;P.inv=4;bt=3});
     const P = { x: 236, y: GY[0], L: 0, vy: 0, climbing: false, lad: 0, inv: 0, face: 1 };
     let rd!: Round, prizes: Array<{ w: Word; x: number; L: number; got: boolean }> = [], wait = 0, bt = 1, botOn = false;
-    const barrels: Array<{ x: number; L: number; dir: number; ph: number }> = [];
+    const barrels: Array<{ x: number; L: number; dir: number; ph: number; style:number; scored:boolean }> = [];
     const spawn = () => {
       if (ctx.over) return;
+      if(ctx.progress>=ctx.goal)return
       rd = ctx.round(4);
       const lv = [1, 2, 3, 4].sort(() => Math.random() - 0.5);
       prizes = rd.options.map((w: Word, i: number) => ({ w, L: lv[i], x: 100 + Math.random() * 520, got: false }));
@@ -31,11 +35,17 @@ export const barriles: GameDef = mission({
       update(dt) {
         if (ctx.over) return;
         P.inv = Math.max(0, P.inv - dt);
+        if(saved){if((rescue+=dt)>1.4)ctx.finish(true);return}
+        if((clock-=dt)<=0){ctx.finish(false);return}
+        if(ctx.progress>=ctx.goal&&P.L===4&&!P.climbing&&P.x>=574){
+          saved=true;ctx.fx.confetti(720);ctx.extraCoins+=Math.floor(points/500)+(flawless?4:0);ctx.sfx("win")
+        }
+        if(hammer>0)hammer-=dt
         // barrels
         bt -= dt;
-        if (bt <= 0) { barrels.push({ x: 50, L: 4, dir: 1, ph: 0 }); bt = 5.2-rank*.4 + Math.random() * 1.5; }
+        if (bt <= 0) { barrels.push({ x: 50, L: 4, dir: 1, ph: 0,style:serial++%3,scored:false }); bt = 5.2-rank*.4 + Math.random() * 1.5; }
         for (const b of barrels) {
-          b.x += b.dir * (125+rank*10) * dt; b.ph += dt * 8;
+          b.x += b.dir * (125+rank*10+b.style*13) * dt; b.ph += dt * 8;
           if ((b.dir > 0 && b.x > 690) || (b.dir < 0 && b.x < 30)) { b.L--; b.dir = -b.dir; b.x = clamp(b.x, 31, 689); }
         }
         for (let i = barrels.length - 1; i >= 0; i--) if (barrels[i].L < 0) barrels.splice(i, 1);
@@ -45,14 +55,18 @@ export const barriles: GameDef = mission({
         if (botOn && wait <= 0) {
           ax = 0; up = false; down = false;
           const t = prizes.find((q) => q.w.id === rd.target.id && !q.got);
-          if (t) {
+          if(ctx.progress>=ctx.goal){
+            if(P.climbing)up=true
+            else if(P.L<4){if(nearUp())up=true;else ax=Math.sign(LAD[P.L]-P.x)}
+            else ax=1
+          }else if (t) {
             if (P.climbing) { if (P.lad < t.L) up = true; else down = true; }
             else if (P.L < t.L) { const lx = LAD[P.L]; if (Math.abs(P.x - lx) > 6) ax = Math.sign(lx - P.x); else up = true; }
             else if (P.L > t.L) { const lx = LAD[P.L - 1]; if (Math.abs(P.x - lx) > 6) ax = Math.sign(lx - P.x); else down = true; }
             else if (Math.abs(P.x - t.x) > 30) ax = Math.sign(t.x - P.x);
           }
           const danger = barrels.some(b=>{
-            const speed=b.dir*(125+rank*10)-ax*240;
+            const speed=b.dir*(125+rank*10+b.style*13)-ax*240;
             const contact=(P.x-b.x)/speed;
             return b.L===P.L&&contact>0&&contact<.38;
           });
@@ -70,7 +84,7 @@ export const barriles: GameDef = mission({
             else if (down && nearDown()) { P.climbing = true; P.lad = P.L - 1; P.x = LAD[P.L - 1]; P.y = GY[P.L] + 1; }
           }
           if (!P.climbing) {
-            P.x = clamp(P.x + ax * 240 * dt, 30, 690);
+            P.x = clamp(P.x + (ax*(hammer>0?200:240)+(rank===1&&P.vy===0?(P.L%2?30:-30):0))*dt, 30, 690);
             if (P.vy !== 0 || P.y < GY[P.L]) {
               P.vy += 1500 * dt; P.y += P.vy * dt;
               if (P.y >= GY[P.L]) { P.y = GY[P.L]; P.vy = 0; }
@@ -80,18 +94,32 @@ export const barriles: GameDef = mission({
         // collisions
         for (let i = barrels.length - 1; i >= 0; i--) {
           const b = barrels[i];
+          if(P.L===b.L&&!P.climbing&&Math.abs(P.x-b.x)<62){
+            if(hammer>0){smash++;points+=250;barrels.splice(i,1);ctx.fx.burst(b.x,P.y-30,"#ffbd56",45);ctx.sfx("pop");continue}
+            if(!b.scored&&P.y<GY[b.L]-32){points+=200;b.scored=true;clock+=1;ctx.fx.popup(P.x,P.y-80,"¡casi! +200","#fff")}
+          }
           if (P.inv > 0 || P.climbing) continue;
-          if (Math.abs(b.x - P.x) < 30 && P.y > GY[b.L] - 28 && P.y < GY[b.L] + 30 && b.L === P.L) { barrels.splice(i, 1); P.inv = 1.6; ctx.hurt(P.x, P.y - 40); }
+          if (Math.abs(b.x - P.x) < 30 && P.y > GY[b.L] - 28 && P.y < GY[b.L] + 30 && b.L === P.L) { barrels.splice(i, 1);flawless=false; P.inv = 1.6; ctx.hurt(P.x, P.y - 40); }
         }
             },
       draw(g) {
         backdrop(g, ctx.W, ctx.H, "sunset", ctx.t);
+        slab(g,20,188,680,57,"#172340",18)
+        txt(g,stages[rank]+"    "+Math.ceil(clock)+" s    "+points+"   "+(hammer>0?"martillo "+Math.ceil(hammer):smash?"×"+smash:""),360,215,{size:24,color:"#ffda86"})
+        runner(g,623,355,ctx.t,"#65fff0")
+        if(!saved&&ctx.progress<ctx.goal)for(let i=0;i<5;i++)line(g,568+i*26,265,568+i*26,360,"#405169",7)
+        else txt(g,saved?"¡rescate!":"→ rescate",488,287,{size:28,color:"#fff",stroke:"#192340",sw:5})
+        slab(g,14,271,91,85,"#41253c",20);slab(g,21,285,75,24,"#0c1325",10)
+        oval(g,44,299,9,6,"#ff833c");oval(g,78,299,9,6,"#ff833c")
+        if(bt<1.7)txt(g,serial%3===2?"¡rápido!":"¡barril!",159,257,{size:22,color:"#fff",stroke:"#152243",sw:5})
         GY.forEach((y, L) => {
           g.fillStyle = "#c2542d"; g.fillRect(0, y, 720, 22);
           g.fillStyle = "#e07a4c"; g.fillRect(0, y, 720, 6);
           g.strokeStyle = "rgba(60,20,10,.55)"; g.lineWidth = 3;
           for (let x = 20; x < 720; x += 60) { g.beginPath(); g.moveTo(x, y); g.lineTo(x + 30, y + 22); g.stroke(); }
-          void L;
+          if(rank===1)for(let x=0;x<760;x+=80)txt(g,L%2?"→":"←",x+(L%2?1:-1)*(ctx.t*60%80),y+11,{size:22,color:"#fff"})
+          if(rank===3)for(let x=30;x<720;x+=130)oval(g,x,y+10,8,8,P.L>L?"#3e2941":"#ffc371")
+          
         });
         LAD.forEach((x, L) => {
           g.strokeStyle = "#ffe08a"; g.lineWidth = 6;
@@ -108,13 +136,14 @@ export const barriles: GameDef = mission({
           g.save(); g.translate(b.x, y); g.rotate(b.ph * b.dir);
           oval(g,0,0,26,26,"#263957");
           ring(g,0,0,24,"#ffbc72");
-          g.fillStyle = "#b56330"; g.beginPath(); g.arc(0, 0, 22, 0, 6.283); g.fill();
+          g.fillStyle = b.style===2?"#ed4738":b.style===1?"#ac8351":"#b56330"; g.beginPath(); g.arc(0, 0, 22, 0, 6.283); g.fill();
           g.strokeStyle = "#3d2a14"; g.lineWidth = 4; g.stroke();
           g.beginPath(); g.moveTo(-22, 0); g.lineTo(22, 0); g.moveTo(0, -22); g.lineTo(0, 22); g.stroke();
           oval(g,0,0,7,7,"#eee2ca");line(g,-12,-12,11,-12,"#ffc474",3);
           g.restore();
         }
         if (P.inv <= 0 || Math.floor(ctx.t * 12) % 2 === 0) runner(g,P.x,P.y,ctx.t,.01<P.inv?"#58ffff":"#ee9748");
+        if(hammer>0){line(g,P.x,P.y-48,P.x+45,P.y-105,"#ffde79",11);slab(g,P.x+13,P.y-124,67,31,"#88eeff",7)}
         for(const q of prizes)if(!q.got&&q.L===P.L&&!P.climbing&&Math.abs(q.x-P.x)<120)ring(g,q.x,GY[q.L]-60,61,"#66ffd1");
       },
       down(p) {
@@ -124,7 +153,7 @@ export const barriles: GameDef = mission({
         q.got = true;
         const ok = q.w.id === rd.target.id;
         ctx.answer(ok, q.x, GY[q.L] - 50, rd.target);
-        if (ok) { P.inv=3;prizes.forEach((o) => { o.got = true; }); wait = 0.9; }
+        if (ok) { if(ctx.progress%2===0)hammer=4;points+=100;clock+=2;P.inv=3;prizes.forEach((o) => { o.got = true; }); wait = 0.9; }
       },
       dir(d) { if (d === "up" && !P.climbing && !nearUp()) jump(); },
       act: jump,
