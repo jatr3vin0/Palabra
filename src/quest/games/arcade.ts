@@ -586,7 +586,7 @@ export const carrera: GameDef = mission({
       hint() {
         ctx.sfx("flip");
       },
-      dbg: () => ({ aim, x, y, barY, rival, boost }),
+      dbg: () => ({ gapText: behind>0&&split+1>=ctx.goal?"Behind by "+behind.toFixed(2):Math.max(0,ctx.goal-split)+" sectors left", aim, x, y, barY, rival, boost }),
       solve() {
         if (gap > 0) return;
         let i = rd.options.indexOf(rd.target);

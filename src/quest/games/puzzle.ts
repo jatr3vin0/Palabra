@@ -1765,7 +1765,7 @@ function puzzle(v: Variant): GameDef {
           else if (d === "down") hardDrop();
         },
         act: turn,
-        dbg: () => ({
+        dbg: () => ({ gapText: v.linked?grid.flat().filter(cell=>cell?.kind==="virus").length+" germs left":v.id==="gemas"?Math.max(0,9-rivalHeight)+" rival rows left":Math.max(0,ctx.goal*2-pid)+" drops · "+clears+" clears",
           phase,
           target: rd.target.es,
           piece: piece && { c: piece.c, r: piece.r },

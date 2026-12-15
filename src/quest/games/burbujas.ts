@@ -649,7 +649,7 @@ export const burbujas: GameDef = mission({
       hint() {
         ctx.sfx("flip");
       },
-      dbg: () => ({ phase, shots, stage, reload, hits, rows: grid.length, target: rd.target.es }),
+      dbg: () => ({ gapText: Math.max(0,4-hits)+" groups · "+shots+" shots used", phase, shots, stage, reload, hits, rows: grid.length, target: rd.target.es }),
       solve() {
         if (phase === "aim" && !charge) return { x: cardX(rd.options.indexOf(rd.target)), y: CY };
         if (phase === "aim" && reload <= 0) {

@@ -1534,7 +1534,7 @@ export const aventura: GameDef = mission({
       hint() {
         ctx.sfx("flip");
       },
-      dbg: () => ({
+      dbg: () => ({ gapText: Math.max(0,Math.ceil((lev.flagX-P.x)/TS))+" tiles to flag",
         x: Math.round(P.x),
         y: Math.round(P.y),
         vy: Math.round(P.vy),
