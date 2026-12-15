@@ -2,9 +2,7 @@ import type { GameCtx } from "../engine";
 // A short additive core, two pressure rings and rotating beveled debris.
 // Reuse all trajectories across impacts. Do not obscure the next move.
 export function impact(c: GameCtx) {
-  const reduced =
-    typeof matchMedia !== "undefined" &&
-    matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const reduced = typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
   const rays = Array.from({ length: 32 }, (_, i) => ({
     x: Math.cos(i * 2.4),
     y: Math.sin(i * 2.4),
@@ -22,20 +20,61 @@ export function impact(c: GameCtx) {
     positive = ok;
     big = !ok || c.progress === c.goal || c.progress % 3 === 0;
   }
+  let verdict = "",
+    endAge = 0;
+  function showResult(win: boolean) {
+    if (verdict) return;
+    verdict = win ? "¡VICTORIA!" : "FIN DEL INTENTO";
+    fire(win, 360, 530);
+    big = true;
+  }
+  const finish = c.finish;
+  c.finish = (ok) => {
+    if (c.over) return;
+    finish.call(c, ok);
+    showResult(ok);
+  };
   const hit = c.hurt;
   c.hurt = (X, Y) => {
     if (!c.over) {
       const life = c.lives;
       hit.call(c, X, Y);
-      fire(c.lives === life, X, Y);
+      if (c.over) showResult(false);
+      else fire(c.lives === life, X, Y);
     }
   };
   return {
     fire,
     tick(dt: number) {
+      if (c.over && !verdict) showResult(c.lives > 0 && c.progress >= c.goal);
+      if (verdict) endAge += dt;
       age += dt;
     },
     draw(g: CanvasRenderingContext2D) {
+      if (verdict) {
+        const grow = reduced ? 1 : Math.min(1, endAge * 8);
+        g.save();
+        g.translate(360, 520);
+        g.scale(grow, grow);
+        g.fillStyle = positive ? "#06493ef5" : "#550e29f5";
+        g.beginPath();
+        g.moveTo(-313, -60);
+        g.lineTo(313, -60);
+        g.lineTo(282, 60);
+        g.lineTo(-282, 60);
+        g.closePath();
+        g.fill();
+        g.strokeStyle = positive ? "#78ffdb" : "#ff9875";
+        g.lineWidth = 6;
+        g.stroke();
+        g.textAlign = "center";
+        g.textBaseline = "middle";
+        g.font = "900 48px system-ui";
+        g.fillStyle = "#fff";
+        g.fillText(verdict, 0, 0, 525);
+        g.restore();
+        if (age >= 0.8) return;
+      }
       if (age >= 0.8) return;
       const u = age / 0.8,
         d = 1 - u,
@@ -66,6 +105,10 @@ export function impact(c: GameCtx) {
           g.fillRect(-4, -9, 3, 14);
           g.restore();
         }
+      }
+      if (verdict) {
+        g.restore();
+        return;
       }
       g.globalAlpha = d;
       g.beginPath();
