@@ -1,4 +1,4 @@
-import {mission,onSurge,tier} from "./review";
+import { mission, onSurge, tier } from "./review";
 /**
  * AVENTURA DEL PEREGRINO — a real side-scrolling platformer with worlds and levels.
  * Run, jump (hold for higher), bump bricks and "?" blocks, stomp bichos, dodge piranha plants, grab coins,
@@ -13,11 +13,14 @@ import type { GameDef, Round } from "../engine";
 import { S } from "../store";
 import type { Word } from "../words";
 
-const records=new Map<string,{time:number,x:Float32Array,y:Float32Array}>()
-const powers=["botas","chaqueta","antorcha"];
+const records = new Map<string, { time: number; x: Float32Array; y: Float32Array }>();
+const powers = ["botas", "chaqueta", "antorcha"];
 const look = () => pilgrimLook(S().gender, S().skin, S().stage, (S().gear ?? {}) as Record<string, number>);
 
-export const TS = 64, ROWS = 12, GR = 8, OY = 232;
+export const TS = 64,
+  ROWS = 12,
+  GR = 8,
+  OY = 232;
 const GROUND_Y = OY + GR * TS; // y of the ground's top surface
 export const WORLDS = [
   { id: "meadow", es: "La Pradera", en: "The Meadow", icon: "🌳" },
@@ -36,46 +39,112 @@ export const levelName = (w: number, n: number) => `Mundo ${w + 1}-${n + 1} · $
 export const sel = { world: 0, level: 0 };
 
 // tile ids
-const AIR = 0, GROUND = 1, BRICK = 2, QBLOCK = 3, WBLOCK = 4, PIPE_BL = 5, PIPE_TL = 6, STONE = 7, USED = 8, BARRIER = 10, PIPE_BR = 15, PIPE_TR = 16;
+const AIR = 0,
+  GROUND = 1,
+  BRICK = 2,
+  QBLOCK = 3,
+  WBLOCK = 4,
+  PIPE_BL = 5,
+  PIPE_TL = 6,
+  STONE = 7,
+  USED = 8,
+  BARRIER = 10,
+  PIPE_BR = 15,
+  PIPE_TR = 16;
 const solidTile = (t: number) => t !== AIR;
 
 type Coin = { x: number; y: number; got: boolean };
-type En = { kind: "walker" | "flyer" | "piranha" | "spiky" | "wbug"; x: number; y: number; dir: number; dead: number; x0: number; x1: number; ph: number; gate?: number; idx?: number };
-type Gate = { type: "bloques" | "puertas" | "bichos"; c0: number; barrierCol: number; solved: boolean; active: boolean; rd: Round | null; miss: number; shake: number[] };
-type Level = { W: number; tiles: Uint8Array; coins: Coin[]; ens: En[]; gates: Gate[]; checks: number[]; flagX: number; spawn: number; d: number };
+type En = {
+  kind: "walker" | "flyer" | "piranha" | "spiky" | "wbug";
+  x: number;
+  y: number;
+  dir: number;
+  dead: number;
+  x0: number;
+  x1: number;
+  ph: number;
+  gate?: number;
+  idx?: number;
+};
+type Gate = {
+  type: "bloques" | "puertas" | "bichos";
+  c0: number;
+  barrierCol: number;
+  solved: boolean;
+  active: boolean;
+  rd: Round | null;
+  miss: number;
+  shake: number[];
+};
+type Level = {
+  W: number;
+  tiles: Uint8Array;
+  coins: Coin[];
+  ens: En[];
+  gates: Gate[];
+  checks: number[];
+  flagX: number;
+  spawn: number;
+  d: number;
+};
 
-export function build(world: number, n: number,rank=0): Level {
-  const d = Math.max(world * LEVELS_PER_WORLD + n,rank*3);
+export function build(world: number, n: number, rank = 0): Level {
+  const d = Math.max(world * LEVELS_PER_WORLD + n, rank * 3);
   const rnd = rng(900 + d * 131);
   const cols: Uint8Array[] = [];
   const col = (c: number) => (cols[c] ??= new Uint8Array(ROWS));
-  const set = (c: number, r: number, t: number) => { if (r >= 0 && r < ROWS) col(c)[r] = t; };
-  const coins: Coin[] = [], ens: En[] = [], gates: Gate[] = [], checks: number[] = [];
+  const set = (c: number, r: number, t: number) => {
+    if (r >= 0 && r < ROWS) col(c)[r] = t;
+  };
+  const coins: Coin[] = [],
+    ens: En[] = [],
+    gates: Gate[] = [],
+    checks: number[] = [];
   let c = 0;
   const px = (cc: number) => cc * TS + TS / 2;
-  const floor = (len: number) => { for (let i = 0; i < len; i++) for (let r = GR; r < ROWS; r++) set(c + i, r, GROUND); c += len; };
-  const hole = (len: number) => { for (let i = 0; i < len; i++) col(c + i); c += len; };
+  const floor = (len: number) => {
+    for (let i = 0; i < len; i++) for (let r = GR; r < ROWS; r++) set(c + i, r, GROUND);
+    c += len;
+  };
+  const hole = (len: number) => {
+    for (let i = 0; i < len; i++) col(c + i);
+    c += len;
+  };
   const coin = (cc: number, r: number) => coins.push({ x: px(cc), y: OY + r * TS + TS / 2, got: false });
-  const walker = (cc: number, kind: En["kind"] = "walker") => ens.push({ kind, x: px(cc), y: GROUND_Y, dir: rnd() < 0.5 ? -1 : 1, dead: 0, x0: 0, x1: 0, ph: rnd() * 6 });
-  const pipe = (cc: number, h: number) => { for (let j = 0; j < h; j++) { const r = GR - 1 - j; set(cc, r, j === h - 1 ? PIPE_TL : PIPE_BL); set(cc + 1, r, j === h - 1 ? PIPE_TR : PIPE_BR); } };
+  const walker = (cc: number, kind: En["kind"] = "walker") =>
+    ens.push({ kind, x: px(cc), y: GROUND_Y, dir: rnd() < 0.5 ? -1 : 1, dead: 0, x0: 0, x1: 0, ph: rnd() * 6 });
+  const pipe = (cc: number, h: number) => {
+    for (let j = 0; j < h; j++) {
+      const r = GR - 1 - j;
+      set(cc, r, j === h - 1 ? PIPE_TL : PIPE_BL);
+      set(cc + 1, r, j === h - 1 ? PIPE_TR : PIPE_BR);
+    }
+  };
 
   floor(10);
   const K = Math.min(6, 3 + Math.floor(d / 8));
   const maxGap = d >= 16 ? 4 : 3;
   const kinds = ["flat", "blocks", "gap", "pipe", "stairs", "walkers"] as const;
-  type K2 = typeof kinds[number] | "flyers" | "piranha" | "spiky" | "platforms";
+  type K2 = (typeof kinds)[number] | "flyers" | "piranha" | "spiky" | "platforms";
   const chunk = (k: K2) => {
     const c0 = c;
-    if (k === "flat") { floor(8); for (let i = 0; i < 5; i++) coin(c0 + 2 + i, GR - 1 - (i === 2 ? 1 : 0)); }
-    else if (k === "blocks") {
+    if (k === "flat") {
+      floor(8);
+      for (let i = 0; i < 5; i++) coin(c0 + 2 + i, GR - 1 - (i === 2 ? 1 : 0));
+    } else if (k === "blocks") {
       floor(12);
       const row = GR - 4;
-      set(c0 + 3, row, BRICK); set(c0 + 4, row, QBLOCK); set(c0 + 5, row, BRICK); set(c0 + 6, row, QBLOCK); set(c0 + 7, row, BRICK);
+      set(c0 + 3, row, BRICK);
+      set(c0 + 4, row, QBLOCK);
+      set(c0 + 5, row, BRICK);
+      set(c0 + 6, row, QBLOCK);
+      set(c0 + 7, row, BRICK);
       for (let i = 0; i < 3; i++) coin(c0 + 4 + i * 1, row - 1 - (i === 1 ? 1 : 0));
       if (d >= 1) walker(c0 + 9);
     } else if (k === "gap") {
       floor(3);
-      const w = Math.min(maxGap, 2 + (rnd() < 0.5 ? 1 : 0) + (d >= 12 && rnd() < 0.4 ? 1 : 0)), g0 = c;
+      const w = Math.min(maxGap, 2 + (rnd() < 0.5 ? 1 : 0) + (d >= 12 && rnd() < 0.4 ? 1 : 0)),
+        g0 = c;
       hole(w);
       if (d >= 3 && rnd() < 0.55 && w >= 3) set(g0 + 1, GR - 3, BRICK);
       for (let i = 0; i < w; i++) coin(g0 + i, GR - 4 - (i % 2));
@@ -90,7 +159,16 @@ export function build(world: number, n: number,rank=0): Level {
       floor(7);
       const h = 2 + Math.floor(rnd() * 2);
       pipe(c0 + 3, h);
-      ens.push({ kind: "piranha", x: px(c0 + 3) + TS / 2, y: OY + (GR - h) * TS, dir: 1, dead: 0, x0: 0, x1: 0, ph: rnd() * 6 });
+      ens.push({
+        kind: "piranha",
+        x: px(c0 + 3) + TS / 2,
+        y: OY + (GR - h) * TS,
+        dir: 1,
+        dead: 0,
+        x0: 0,
+        x1: 0,
+        ph: rnd() * 6,
+      });
       floor(3);
     } else if (k === "stairs") {
       floor(3);
@@ -102,21 +180,47 @@ export function build(world: number, n: number,rank=0): Level {
       floor(h + 2);
     } else if (k === "walkers") {
       floor(11);
-      walker(c0 + 4); walker(c0 + 7); if (d >= 6) walker(c0 + 9);
+      walker(c0 + 4);
+      walker(c0 + 7);
+      if (d >= 6) walker(c0 + 9);
       for (let i = 0; i < 4; i++) coin(c0 + 3 + i * 2, GR - 3);
     } else if (k === "flyers") {
       floor(10);
-      ens.push({ kind: "flyer", x: px(c0 + 4), y: OY + (GR - 3) * TS, dir: -1, dead: 0, x0: px(c0 + 1), x1: px(c0 + 9), ph: rnd() * 6 });
-      if (d >= 10) ens.push({ kind: "flyer", x: px(c0 + 8), y: OY + (GR - 4) * TS, dir: 1, dead: 0, x0: px(c0 + 3), x1: px(c0 + 10), ph: rnd() * 6 });
+      ens.push({
+        kind: "flyer",
+        x: px(c0 + 4),
+        y: OY + (GR - 3) * TS,
+        dir: -1,
+        dead: 0,
+        x0: px(c0 + 1),
+        x1: px(c0 + 9),
+        ph: rnd() * 6,
+      });
+      if (d >= 10)
+        ens.push({
+          kind: "flyer",
+          x: px(c0 + 8),
+          y: OY + (GR - 4) * TS,
+          dir: 1,
+          dead: 0,
+          x0: px(c0 + 3),
+          x1: px(c0 + 10),
+          ph: rnd() * 6,
+        });
     } else if (k === "spiky") {
       floor(9);
       walker(c0 + 5, "spiky");
-      set(c0 + 3, GR - 3, BRICK); set(c0 + 4, GR - 3, QBLOCK);
+      set(c0 + 3, GR - 3, BRICK);
+      set(c0 + 4, GR - 3, QBLOCK);
     } else if (k === "platforms") {
       floor(3);
-      const w = 5, g0 = c;
+      const w = 5,
+        g0 = c;
       hole(w);
-      for (let i = 0; i < w; i++) { set(g0 + i, GR - 3, BRICK); if (i % 2) coin(g0 + i, GR - 5); } // a brick bridge: hop up, walk across
+      for (let i = 0; i < w; i++) {
+        set(g0 + i, GR - 3, BRICK);
+        if (i % 2) coin(g0 + i, GR - 5);
+      } // a brick bridge: hop up, walk across
       floor(4);
     }
   };
@@ -130,45 +234,110 @@ export function build(world: number, n: number,rank=0): Level {
   const gateTypes = ["bloques", "puertas", "bichos"] as const;
   for (let s = 0; s < K; s++) {
     const nObs = 2 + (d >= 8 ? 1 : 0) + (d >= 20 ? 1 : 0);
-    for (let o = 0; o < nObs; o++) { const p = pool(); chunk(p[Math.floor(rnd() * p.length)]); }
+    for (let o = 0; o < nObs; o++) {
+      const p = pool();
+      chunk(p[Math.floor(rnd() * p.length)]);
+    }
     // the Spanish gate: a flat arena closed by a barrier that opens when the word is right
     floor(3);
-    const type = gateTypes[(s + n + world) % 3], gs = c;
+    const type = gateTypes[(s + n + world) % 3],
+      gs = c;
     floor(17);
     const bc = gs + 15;
     // Supply stations are optional. The road remains open.
-    if (type === "bloques") for (const [i, off] of [4, 8, 12].entries()) { set(gs + off, GR - 4, WBLOCK); ens.push({ kind: "wbug", x: -1, y: 0, dir: 0, dead: -2, x0: 0, x1: 0, ph: 0, gate: s, idx: i }); ens.pop(); }
-    if (type === "bichos") for (let i = 0; i < 3; i++) ens.push({ kind: "wbug", x: px(gs + 3 + i * 4), y: GROUND_Y, dir: i % 2 ? 1 : -1, dead: 0, x0: px(gs + 2+i*4), x1: px(gs + 4+i*4), ph: i, gate: s, idx: i });
+    if (type === "bloques")
+      for (const [i, off] of [4, 8, 12].entries()) {
+        set(gs + off, GR - 4, WBLOCK);
+        ens.push({ kind: "wbug", x: -1, y: 0, dir: 0, dead: -2, x0: 0, x1: 0, ph: 0, gate: s, idx: i });
+        ens.pop();
+      }
+    if (type === "bichos")
+      for (let i = 0; i < 3; i++)
+        ens.push({
+          kind: "wbug",
+          x: px(gs + 3 + i * 4),
+          y: GROUND_Y,
+          dir: i % 2 ? 1 : -1,
+          dead: 0,
+          x0: px(gs + 2 + i * 4),
+          x1: px(gs + 4 + i * 4),
+          ph: i,
+          gate: s,
+          idx: i,
+        });
     gates.push({ type, c0: gs, barrierCol: bc, solved: false, active: false, rd: null, miss: 0, shake: [0, 0, 0] });
     floor(4);
     if (s === Math.floor(K / 2) - 1) checks.push(px(c - 3));
   }
   floor(5);
-  const flagC = c; floor(14);
+  const flagC = c;
+  floor(14);
   const W = c;
   const tiles = new Uint8Array(W * ROWS);
-  for (let cc = 0; cc < W; cc++) { const cl = cols[cc]; if (cl) for (let r = 0; r < ROWS; r++) tiles[cc * ROWS + r] = cl[r]; }
+  for (let cc = 0; cc < W; cc++) {
+    const cl = cols[cc];
+    if (cl) for (let r = 0; r < ROWS; r++) tiles[cc * ROWS + r] = cl[r];
+  }
   return { W, tiles, coins, ens, gates, checks, flagX: flagC * TS + 20, spawn: 3 * TS, d };
 }
 
 export const aventura: GameDef = mission({
-  id: "aventura", mechanic: "platformer", name: { es: "Aventura del Peregrino", en: "Pilgrim's Adventure" }, icon: "🍄",
-  howto: { es: "Corre hasta la bandera. Salta y consigue equipo con la palabra que oyes.", en: "Reach the flag. Jump and collect gear using the word you hear." },
-  goal: 4, theme: "meadow", dpad: true, repeat: false,
+  id: "aventura",
+  mechanic: "platformer",
+  name: { es: "Aventura del Peregrino", en: "Pilgrim's Adventure" },
+  icon: "🍄",
+  howto: {
+    es: "Corre hasta la bandera. Salta y consigue equipo con la palabra que oyes.",
+    en: "Reach the flag. Jump and collect gear using the word you hear.",
+  },
+  goal: 4,
+  theme: "meadow",
+  dpad: true,
+  repeat: false,
   make(ctx) {
-    const world = sel.world, n = sel.level;
-    const lev = build(world, n,tier(ctx));
+    const world = sel.world,
+      n = sel.level;
+    const lev = build(world, n, tier(ctx));
     const theme = WORLDS[world % WORLDS.length].id;
     const pal = PAL[theme];
     ctx.goal = lev.gates.length;
     ctx.manualEnd = true;
-    const HW = 18, PH = 82, RUN = 350, JV = 1150, GRAV = 2650;
-    const P = { x: lev.spawn, y: GROUND_Y, vx: 0, vy: 0, on: true, face: 1, inv: 0, coyote: 0, buf: 0, run: 0, win: 0, doorBuf: 0 };
-    let cam = 0, check = lev.spawn, coinsGot = 0, wait = 0, gi = 0, bump: Record<number, number> = {}, parts: Array<{ x: number; y: number; vx: number; vy: number; life: number; c: string }> = [];
-    onSurge(ctx,()=>{P.inv=Math.max(P.inv,6)});
-    let botOn = false, botHold = 0, banner = 3.2;
+    const HW = 18,
+      PH = 82,
+      RUN = 350,
+      JV = 1150,
+      GRAV = 2650;
+    const P = {
+      x: lev.spawn,
+      y: GROUND_Y,
+      vx: 0,
+      vy: 0,
+      on: true,
+      face: 1,
+      inv: 0,
+      coyote: 0,
+      buf: 0,
+      run: 0,
+      win: 0,
+      doorBuf: 0,
+    };
+    let cam = 0,
+      check = lev.spawn,
+      coinsGot = 0,
+      wait = 0,
+      gi = 0,
+      bump: Record<number, number> = {},
+      parts: Array<{ x: number; y: number; vx: number; vy: number; life: number; c: string }> = [];
+    onSurge(ctx, () => {
+      P.inv = Math.max(P.inv, 6);
+    });
+    let botOn = false,
+      botHold = 0,
+      banner = 3.2;
     const T = (c: number, r: number) => (c < 0 || c >= lev.W ? STONE : r < 0 ? AIR : r >= ROWS ? AIR : lev.tiles[c * ROWS + r]);
-    const setT = (c: number, r: number, t: number) => { if (c >= 0 && c < lev.W && r >= 0 && r < ROWS) lev.tiles[c * ROWS + r] = t; };
+    const setT = (c: number, r: number, t: number) => {
+      if (c >= 0 && c < lev.W && r >= 0 && r < ROWS) lev.tiles[c * ROWS + r] = t;
+    };
     const gateWords = (g: Gate) => g.rd?.options ?? [];
     const activate = (g: Gate) => {
       g.active = true;
@@ -181,73 +350,216 @@ export const aventura: GameDef = mission({
     const solve = (g: Gate, x: number, y: number) => {
       g.solved = true;
       for (let r = 0; r < ROWS; r++) setT(g.barrierCol, r, T(g.barrierCol, r) === BARRIER ? AIR : T(g.barrierCol, r));
-      for (let i = 0; i < 12; i++) parts.push({ x: g.barrierCol * TS + 32, y: GROUND_Y - 100 + i * 8, vx: (Math.random() - 0.3) * 260, vy: -Math.random() * 360, life: 1, c: "#b9a98a" });
-      lev.ens.filter((e) => e.gate === lev.gates.indexOf(g) && e.kind === "wbug").forEach((e) => { if (!e.dead) e.dead = 0.001; });
-      void x; void y;
+      for (let i = 0; i < 12; i++)
+        parts.push({
+          x: g.barrierCol * TS + 32,
+          y: GROUND_Y - 100 + i * 8,
+          vx: (Math.random() - 0.3) * 260,
+          vy: -Math.random() * 360,
+          life: 1,
+          c: "#b9a98a",
+        });
+      lev.ens
+        .filter((e) => e.gate === lev.gates.indexOf(g) && e.kind === "wbug")
+        .forEach((e) => {
+          if (!e.dead) e.dead = 0.001;
+        });
+      void x;
+      void y;
     };
-    const skin=look()
-    const key=levelKey(world,n),ghost=records.get(key),trail={time:0,x:new Float32Array(3600),y:new Float32Array(3600)}
-    const lifts=lev.gates.map((g,i)=>({x:(g.c0+16)*TS,y:605,base:(g.c0+16)*TS,kind:(world+n+i)%5,t:0}))
-    let pocket=0,vault=0,slide=0,secret=-1,found=0,chart=false
-    const stash=new Set<number>()
-    const offerings=["pan","mapa","escudo"]
-    function buy(i:number){
-      if(coinsGot<5||i<0||i>2)return
-      if(i===0&&ctx.lives>=3)return
-      if(i===1&&chart)return
-      if(i===2&&reserve)return
-      coinsGot-=5;ctx.extraCoins-=5
-      if(i===0)ctx.lives++
-      else if(i===1)chart=true
-      else reserve="escudo"
-      ctx.sfx("good");call(offerings[i])
+    const skin = look();
+    const key = levelKey(world, n),
+      ghost = records.get(key),
+      trail = { time: 0, x: new Float32Array(3600), y: new Float32Array(3600) };
+    const lifts = lev.gates.map((g, i) => ({
+      x: (g.c0 + 16) * TS,
+      y: 605,
+      base: (g.c0 + 16) * TS,
+      kind: (world + n + i) % 5,
+      t: 0,
+    }));
+    let pocket = 0,
+      vault = 0,
+      slide = 0,
+      secret = -1,
+      found = 0,
+      chart = false;
+    const stash = new Set<number>();
+    const offerings = ["pan", "mapa", "escudo"];
+    function buy(i: number) {
+      if (coinsGot < 5 || i < 0 || i > 2) return;
+      if (i === 0 && ctx.lives >= 3) return;
+      if (i === 1 && chart) return;
+      if (i === 2 && reserve) return;
+      coinsGot -= 5;
+      ctx.extraCoins -= 5;
+      if (i === 0) ctx.lives++;
+      else if (i === 1) chart = true;
+      else reserve = "escudo";
+      ctx.sfx("good");
+      call(offerings[i]);
     }
-    let pace=0,chain=0,points=0,elapsed=0,gear="",reserve="",air=7,wet=false,slam=false,throwX=0,throwY=0,throwV=0,held=false
-    let guardian=n===3,attack=0,dodges=0,rock=0,perfect=true
-    const lair=lev.flagX-380
-    const caches=lev.gates.map(g=>({x:g.c0*TS-80,taken:false}))
-    const call=(msg:string)=>ctx.fx.popup(P.x-cam,P.y-130,msg,"#fff295")
-    const use=()=>{
-      if(P.on&&T(Math.floor(P.x/TS),Math.round((P.y-OY)/TS))===STONE){slide=.9;pace=2;call("resbala");return}
-      if(held){held=false;throwX=P.x;throwY=P.y-54;throwV=P.face*810;ctx.sfx("pop");return}
-      if(guardian&&Math.abs(P.x-lair)<300){held=true;call("llave");return}
-      for(const box of caches)if(!box.taken&&Math.abs(P.x-box.x)<90){box.taken=held=true;call("ligero");return}
-      if(!P.on){slam=true;P.vy=1350;return}
-      if(reserve){P.inv=6;call(reserve);reserve="";return}
-      if(coinsGot>=5&&ctx.lives<3){coinsGot-=5;ctx.extraCoins-=5;ctx.lives++;call("pan +1");ctx.sfx("good")}
-    }
+    let pace = 0,
+      chain = 0,
+      points = 0,
+      elapsed = 0,
+      gear = "",
+      reserve = "",
+      air = 7,
+      wet = false,
+      slam = false,
+      throwX = 0,
+      throwY = 0,
+      throwV = 0,
+      held = false;
+    let guardian = n === 3,
+      attack = 0,
+      dodges = 0,
+      rock = 0,
+      perfect = true;
+    const lair = lev.flagX - 380;
+    const caches = lev.gates.map((g) => ({ x: g.c0 * TS - 80, taken: false }));
+    const call = (msg: string) => ctx.fx.popup(P.x - cam, P.y - 130, msg, "#fff295");
+    const use = () => {
+      if (P.on && T(Math.floor(P.x / TS), Math.round((P.y - OY) / TS)) === STONE) {
+        slide = 0.9;
+        pace = 2;
+        call("resbala");
+        return;
+      }
+      if (held) {
+        held = false;
+        throwX = P.x;
+        throwY = P.y - 54;
+        throwV = P.face * 810;
+        ctx.sfx("pop");
+        return;
+      }
+      if (guardian && Math.abs(P.x - lair) < 300) {
+        held = true;
+        call("llave");
+        return;
+      }
+      for (const box of caches)
+        if (!box.taken && Math.abs(P.x - box.x) < 90) {
+          box.taken = held = true;
+          call("ligero");
+          return;
+        }
+      if (!P.on) {
+        slam = true;
+        P.vy = 1350;
+        return;
+      }
+      if (reserve) {
+        P.inv = 6;
+        call(reserve);
+        reserve = "";
+        return;
+      }
+      if (coinsGot >= 5 && ctx.lives < 3) {
+        coinsGot -= 5;
+        ctx.extraCoins -= 5;
+        ctx.lives++;
+        call("pan +1");
+        ctx.sfx("good");
+      }
+    };
     const answerGate = (g: Gate, i: number, sx: number, sy: number): boolean => {
       const ok = gateWords(g)[i]?.id === g.rd?.target.id;
-      if (ok) { gear=powers[gi%3];reserve="escudo";call(gear);points+=250; P.inv=Math.max(P.inv,2.4);ctx.answer(true, sx - cam, sy); solve(g, sx, sy); wait = 0.3; gi = Math.min(gi + 1, lev.gates.length); }
-      else { perfect=false;gear="";ctx.answer(false, sx - cam, sy, undefined); g.miss++; P.inv=1.2; g.shake[i] = 0.5; }
+      if (ok) {
+        gear = powers[gi % 3];
+        reserve = "escudo";
+        call(gear);
+        points += 250;
+        P.inv = Math.max(P.inv, 2.4);
+        ctx.answer(true, sx - cam, sy);
+        solve(g, sx, sy);
+        wait = 0.3;
+        gi = Math.min(gi + 1, lev.gates.length);
+      } else {
+        perfect = false;
+        gear = "";
+        ctx.answer(false, sx - cam, sy, undefined);
+        g.miss++;
+        P.inv = 1.2;
+        g.shake[i] = 0.5;
+      }
       return ok;
     };
-    const hurt = () => { if (P.inv > 0 || P.win > 0) return; perfect=false;gear="";ctx.hurt(P.x - cam, P.y - 60); P.inv = 1.7; P.vy = -620; P.on = false; P.vx = -P.face * 240; };
-    const respawn = () => { P.x = check; P.y = GROUND_Y; P.vx = P.vy = 0; P.on = true; P.inv = 1.8; };
+    const hurt = () => {
+      if (P.inv > 0 || P.win > 0) return;
+      perfect = false;
+      gear = "";
+      ctx.hurt(P.x - cam, P.y - 60);
+      P.inv = 1.7;
+      P.vy = -620;
+      P.on = false;
+      P.vx = -P.face * 240;
+    };
+    const respawn = () => {
+      P.x = check;
+      P.y = GROUND_Y;
+      P.vx = P.vy = 0;
+      P.on = true;
+      P.inv = 1.8;
+    };
     const jumpPress = () => {
       if (ctx.over || P.win > 0) return;
-      if(wet&&!P.on){P.vy=-700;ctx.sfx("jump");return}
+      if (wet && !P.on) {
+        P.vy = -700;
+        ctx.sfx("jump");
+        return;
+      }
       // ↑ at a door enters it
       const g = lev.gates[gi];
       if (g && g.active && !g.solved && g.type === "puertas" && P.on) {
-        for (let i = 0; i < 3; i++) if (Math.abs(P.x - doorX(g, i)) < 46) { answerGate(g, i, doorX(g, i), GROUND_Y - 80); if (!g.solved) P.vx = -P.face * 200; return; }
+        for (let i = 0; i < 3; i++)
+          if (Math.abs(P.x - doorX(g, i)) < 46) {
+            answerGate(g, i, doorX(g, i), GROUND_Y - 80);
+            if (!g.solved) P.vx = -P.face * 200;
+            return;
+          }
       }
       P.buf = 0.13;
     };
     const solidAt = (x0: number, y0: number, x1: number, y1: number): boolean => {
-      for (let c = Math.floor(x0 / TS); c <= Math.floor((x1 - 0.01) / TS); c++) for (let r = Math.floor((y0 - OY) / TS); r <= Math.floor((y1 - OY - 0.01) / TS); r++) if (solidTile(T(c, r))) return true;
+      for (let c = Math.floor(x0 / TS); c <= Math.floor((x1 - 0.01) / TS); c++)
+        for (let r = Math.floor((y0 - OY) / TS); r <= Math.floor((y1 - OY - 0.01) / TS); r++)
+          if (solidTile(T(c, r))) return true;
       return false;
     };
     const bumpTile = (c: number, r: number) => {
       const t = T(c, r);
       bump[c * 100 + r] = 0.001;
-      if (t === QBLOCK) { setT(c, r, USED); coinsGot++; ctx.extraCoins++; ctx.sfx("good"); ctx.fx.burst(c * TS + 32 - cam, OY + r * TS, "#ffd93d", 8); ctx.fx.popup(c * TS + 32 - cam, OY + r * TS - 20, "+1", "#ffe27a"); }
-      else if (t === BRICK) { setT(c, r, AIR); ctx.sfx("pop"); for (let i = 0; i < 6; i++) parts.push({ x: c * TS + 32, y: OY + r * TS + 32, vx: (i - 2.5) * 70, vy: -300 - (i % 3) * 90, life: 1.2, c: "#c9702e" }); }
-      else if (t === WBLOCK) {
+      if (t === QBLOCK) {
+        setT(c, r, USED);
+        coinsGot++;
+        ctx.extraCoins++;
+        ctx.sfx("good");
+        ctx.fx.burst(c * TS + 32 - cam, OY + r * TS, "#ffd93d", 8);
+        ctx.fx.popup(c * TS + 32 - cam, OY + r * TS - 20, "+1", "#ffe27a");
+      } else if (t === BRICK) {
+        setT(c, r, AIR);
+        ctx.sfx("pop");
+        for (let i = 0; i < 6; i++)
+          parts.push({
+            x: c * TS + 32,
+            y: OY + r * TS + 32,
+            vx: (i - 2.5) * 70,
+            vy: -300 - (i % 3) * 90,
+            life: 1.2,
+            c: "#c9702e",
+          });
+      } else if (t === WBLOCK) {
         const g = lev.gates[gi];
         if (g && g.active && !g.solved && g.type === "bloques") {
           const idx = [0, 1, 2].find((i) => g.c0 + 4 + i * 4 === c);
-          if (idx !== undefined) { setT(c, r, USED); const ok = answerGate(g, idx, c * TS + 32, OY + r * TS); if (!ok) setT(c, r, WBLOCK); }
+          if (idx !== undefined) {
+            setT(c, r, USED);
+            const ok = answerGate(g, idx, c * TS + 32, OY + r * TS);
+            if (!ok) setT(c, r, WBLOCK);
+          }
         }
       }
     };
@@ -259,90 +571,197 @@ export const aventura: GameDef = mission({
         // ---- gates wake up when they come into view
         const g = lev.gates[gi];
         if (g && !g.active && cam + 720 > g.c0 * TS) activate(g);
-        for (const k in bump) { bump[k] += dt * 4; if (bump[k] > 1) delete bump[k]; }
-        for (const p of parts) { p.life -= dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 1400 * dt; }
-        for(let i=parts.length-1;i>=0;i--)if(parts[i].life<=0){parts[i]=parts[parts.length-1];parts.pop()}
-        for (const gg of lev.gates) for(let i=0;i<gg.shake.length;i++)gg.shake[i]=Math.max(0,gg.shake[i]-dt);
+        for (const k in bump) {
+          bump[k] += dt * 4;
+          if (bump[k] > 1) delete bump[k];
+        }
+        for (const p of parts) {
+          p.life -= dt;
+          p.x += p.vx * dt;
+          p.y += p.vy * dt;
+          p.vy += 1400 * dt;
+        }
+        for (let i = parts.length - 1; i >= 0; i--)
+          if (parts[i].life <= 0) {
+            parts[i] = parts[parts.length - 1];
+            parts.pop();
+          }
+        for (const gg of lev.gates) for (let i = 0; i < gg.shake.length; i++) gg.shake[i] = Math.max(0, gg.shake[i] - dt);
         if (wait > 0) wait -= dt;
         // ---- finish run
         if (P.win > 0) {
-          P.win += dt; P.vx = 120; P.x += P.vx * dt;
+          P.win += dt;
+          P.vx = 120;
+          P.x += P.vx * dt;
           if (P.win > 1.8) ctx.finish(true);
           return;
         }
         // ---- input
-        let ax = (ctx.held("right") ? 1 : 0) - (ctx.held("left") ? 1 : 0), jumpHeld = ctx.held("up");
+        let ax = (ctx.held("right") ? 1 : 0) - (ctx.held("left") ? 1 : 0),
+          jumpHeld = ctx.held("up");
         if (botOn) {
           const gg = lev.gates[gi];
-          ax = 1; jumpHeld = botHold > 0; botHold = Math.max(0, botHold - dt);
-          const wall = solidAt(P.x + HW + 70, P.y - 60, P.x + HW + 80, P.y - 8) || solidAt(P.x + HW + 12, P.y - 60, P.x + HW + 20, P.y - 8);
+          ax = 1;
+          jumpHeld = botHold > 0;
+          botHold = Math.max(0, botHold - dt);
+          const wall =
+            solidAt(P.x + HW + 70, P.y - 60, P.x + HW + 80, P.y - 8) ||
+            solidAt(P.x + HW + 12, P.y - 60, P.x + HW + 20, P.y - 8);
           const edge = P.on && !solidAt(P.x + HW + 40, P.y + 4, P.x + HW + 48, P.y + 30);
-          const foe = lev.ens.find((e) => !e.dead && e.kind !== "wbug" && e.x > P.x && e.x - P.x < 150 && Math.abs(e.y - P.y) < 100);
-          if ((wall || edge || foe) && P.on && P.buf <= 0) { P.buf = 0.13; botHold = 0.55; }
+          const foe = lev.ens.find(
+            (e) => !e.dead && e.kind !== "wbug" && e.x > P.x && e.x - P.x < 150 && Math.abs(e.y - P.y) < 100,
+          );
+          if ((wall || edge || foe) && P.on && P.buf <= 0) {
+            P.buf = 0.13;
+            botHold = 0.55;
+          }
           if (gg && gg.active && !gg.solved && wait <= 0) {
             const k = gateWords(gg).findIndex((w) => w.id === gg.rd?.target.id);
-            if (gg.type === "bloques") { const tx = blockX(gg, k); ax = Math.abs(P.x - tx) < 14 ? 0 : Math.sign(tx - P.x); if (Math.abs(P.x - tx) < 22 && P.on && P.buf <= 0) { P.buf = 0.13; botHold = 0.5; } }
-            else if (gg.type === "puertas") { const tx = doorX(gg, k); ax = Math.abs(P.x - tx) < 10 ? 0 : Math.sign(tx - P.x); if (Math.abs(P.x - tx) < 14 && P.on) { P.vx = 0; jumpPress(); } }
-            else { const bug = lev.ens.find((e) => e.kind === "wbug" && e.gate === gi && e.idx === k && !e.dead); if (bug) { const dx = bug.x - P.x; ax = Math.abs(dx) < 30 ? 0 : Math.sign(dx); if (Math.abs(dx) < 135 && P.on && P.buf <= 0) { P.buf = 0.13; botHold = 0.35; } } }
-          }
-        }
-        elapsed+=dt;slide-=dt
-        const frame=Math.floor(elapsed*15)
-        if(frame<trail.x.length){trail.x[frame]=P.x;trail.y[frame]=P.y}
-        if(vault>0){
-          vault-=dt
-          P.x=clamp(P.x+ax*RUN*dt,secret-240,secret+240)
-          for(let j=0;j<7;j++)if(!(pocket&(1<<j))&&Math.abs(P.x-(secret+60*(j-3)))<23){pocket|=1<<j;ctx.extraCoins++;coinsGot++;ctx.sfx("good")}
-          if(vault<=0||pocket===127){vault=0;P.x=secret;P.y=GROUND_Y;P.inv=2}
-          return
-        }
-        if(slide>0)ax=P.face
-        for(const lift of lifts){
-          const old=lift.x
-          lift.x=lift.base+Math.sin(elapsed*2)*95
-          lift.y=605+(lift.kind===1?lift.t*170:lift.kind===3?Math.cos(elapsed*2)*90:lift.kind===0?(lift.x-lift.base)*.4:0)
-          if(lift.t>0){lift.t+=dt;if(lift.t>2)lift.t=0}
-          if(P.on&&Math.abs(P.y-lift.y)<8&&Math.abs(P.x-old)<73)P.x+=lift.x-old+(lift.kind===2?dt*150:0)
-        }
-        if(g&&P.x>(g.barrierCol+1)*TS&&!g.solved){solve(g,P.x,P.y);gi++}
-        if(P.on)chain=0
-        pace=clamp(pace+(ax&&ax===P.face?dt:-3*dt),0,2)
-        wet=theme==="water"&&P.y>GROUND_Y-20&&pace<2
-        if(wet){air-=dt;if(air<=0){hurt();air=7}if(Math.abs(P.x%900-400)<32){air=7;ctx.fx.burst(P.x-cam,P.y-50,"#68f3ff",2)}}else air=7
-        if(throwV){
-          throwX+=throwV*dt
-          for(const e of lev.ens)if(!e.dead&&e.kind!=="wbug"&&Math.abs(e.x-throwX)<42&&Math.abs(e.y-throwY)<100){e.dead=.001;points+=200;ctx.fx.burst(e.x-cam,e.y-40,"#ffb735",36)}
-          if(Math.abs(throwX-P.x)>820)throwV=0
-        }
-        if(guardian&&P.x>lair-300){
-          P.x=Math.min(P.x,lair)
-          if(dodges<3){
-            if(!attack)rock=P.x
-            attack+=dt
-            if(botOn&&attack>.74&&P.on)P.buf=.12
-            if(attack>1.23){
-              if(P.on&&(dodges===1||Math.abs(P.x-rock)<54)&&!P.inv)hurt()
-              else dodges++
-              attack=0
+            if (gg.type === "bloques") {
+              const tx = blockX(gg, k);
+              ax = Math.abs(P.x - tx) < 14 ? 0 : Math.sign(tx - P.x);
+              if (Math.abs(P.x - tx) < 22 && P.on && P.buf <= 0) {
+                P.buf = 0.13;
+                botHold = 0.5;
+              }
+            } else if (gg.type === "puertas") {
+              const tx = doorX(gg, k);
+              ax = Math.abs(P.x - tx) < 10 ? 0 : Math.sign(tx - P.x);
+              if (Math.abs(P.x - tx) < 14 && P.on) {
+                P.vx = 0;
+                jumpPress();
+              }
+            } else {
+              const bug = lev.ens.find((e) => e.kind === "wbug" && e.gate === gi && e.idx === k && !e.dead);
+              if (bug) {
+                const dx = bug.x - P.x;
+                ax = Math.abs(dx) < 30 ? 0 : Math.sign(dx);
+                if (Math.abs(dx) < 135 && P.on && P.buf <= 0) {
+                  P.buf = 0.13;
+                  botHold = 0.35;
+                }
+              }
             }
-          }else{
-            if(botOn&&P.on&&!throwV&&P.x>=lair-60)use()
-            if(throwV>0&&throwX>=lair+105){guardian=false;throwV=0;points+=1500;ctx.fx.burst(lair+105-cam,630,"#ffad38",85);call("¡llave!");ctx.sfx("win")}
           }
         }
-        const tvx = ax * RUN*(slide>0?1.45:1)*(held?.88:pace===2?1.14:1)+(wet&&ax?24:0); // the shoes perk slows the enemies only: scaling the pilgrim's run would shorten his jump below the widest gaps
+        elapsed += dt;
+        slide -= dt;
+        const frame = Math.floor(elapsed * 15);
+        if (frame < trail.x.length) {
+          trail.x[frame] = P.x;
+          trail.y[frame] = P.y;
+        }
+        if (vault > 0) {
+          vault -= dt;
+          P.x = clamp(P.x + ax * RUN * dt, secret - 240, secret + 240);
+          for (let j = 0; j < 7; j++)
+            if (!(pocket & (1 << j)) && Math.abs(P.x - (secret + 60 * (j - 3))) < 23) {
+              pocket |= 1 << j;
+              ctx.extraCoins++;
+              coinsGot++;
+              ctx.sfx("good");
+            }
+          if (vault <= 0 || pocket === 127) {
+            vault = 0;
+            P.x = secret;
+            P.y = GROUND_Y;
+            P.inv = 2;
+          }
+          return;
+        }
+        if (slide > 0) ax = P.face;
+        for (const lift of lifts) {
+          const old = lift.x;
+          lift.x = lift.base + Math.sin(elapsed * 2) * 95;
+          lift.y =
+            605 +
+            (lift.kind === 1
+              ? lift.t * 170
+              : lift.kind === 3
+                ? Math.cos(elapsed * 2) * 90
+                : lift.kind === 0
+                  ? (lift.x - lift.base) * 0.4
+                  : 0);
+          if (lift.t > 0) {
+            lift.t += dt;
+            if (lift.t > 2) lift.t = 0;
+          }
+          if (P.on && Math.abs(P.y - lift.y) < 8 && Math.abs(P.x - old) < 73)
+            P.x += lift.x - old + (lift.kind === 2 ? dt * 150 : 0);
+        }
+        if (g && P.x > (g.barrierCol + 1) * TS && !g.solved) {
+          solve(g, P.x, P.y);
+          gi++;
+        }
+        if (P.on) chain = 0;
+        pace = clamp(pace + (ax && ax === P.face ? dt : -3 * dt), 0, 2);
+        wet = theme === "water" && P.y > GROUND_Y - 20 && pace < 2;
+        if (wet) {
+          air -= dt;
+          if (air <= 0) {
+            hurt();
+            air = 7;
+          }
+          if (Math.abs((P.x % 900) - 400) < 32) {
+            air = 7;
+            ctx.fx.burst(P.x - cam, P.y - 50, "#68f3ff", 2);
+          }
+        } else air = 7;
+        if (throwV) {
+          throwX += throwV * dt;
+          for (const e of lev.ens)
+            if (!e.dead && e.kind !== "wbug" && Math.abs(e.x - throwX) < 42 && Math.abs(e.y - throwY) < 100) {
+              e.dead = 0.001;
+              points += 200;
+              ctx.fx.burst(e.x - cam, e.y - 40, "#ffb735", 36);
+            }
+          if (Math.abs(throwX - P.x) > 820) throwV = 0;
+        }
+        if (guardian && P.x > lair - 300) {
+          P.x = Math.min(P.x, lair);
+          if (dodges < 3) {
+            if (!attack) rock = P.x;
+            attack += dt;
+            if (botOn && attack > 0.74 && P.on) P.buf = 0.12;
+            if (attack > 1.23) {
+              if (P.on && (dodges === 1 || Math.abs(P.x - rock) < 54) && !P.inv) hurt();
+              else dodges++;
+              attack = 0;
+            }
+          } else {
+            if (botOn && P.on && !throwV && P.x >= lair - 60) use();
+            if (throwV > 0 && throwX >= lair + 105) {
+              guardian = false;
+              throwV = 0;
+              points += 1500;
+              ctx.fx.burst(lair + 105 - cam, 630, "#ffad38", 85);
+              call("¡llave!");
+              ctx.sfx("win");
+            }
+          }
+        }
+        const tvx = ax * RUN * (slide > 0 ? 1.45 : 1) * (held ? 0.88 : pace === 2 ? 1.14 : 1) + (wet && ax ? 24 : 0); // the shoes perk slows the enemies only: scaling the pilgrim's run would shorten his jump below the widest gaps
         P.vx += clamp(tvx - P.vx, -(ax ? 2600 : 3200) * dt, (ax ? 2600 : 3200) * dt);
         if (ax) P.face = ax;
-        P.run += dt * Math.abs(P.vx) / 200;
+        P.run += (dt * Math.abs(P.vx)) / 200;
         P.buf = Math.max(0, P.buf - dt);
         P.coyote = P.on ? 0.1 : Math.max(0, P.coyote - dt);
-        if (P.buf > 0 && (P.on || P.coyote > 0)) { P.vy = -JV*(gear==="botas"?1.09:1); P.on = false; P.coyote = 0; P.buf = 0; ctx.sfx("jump"); }
+        if (P.buf > 0 && (P.on || P.coyote > 0)) {
+          P.vy = -JV * (gear === "botas" ? 1.09 : 1);
+          P.on = false;
+          P.coyote = 0;
+          P.buf = 0;
+          ctx.sfx("jump");
+        }
         P.vy += GRAV * (P.vy < 0 && !jumpHeld ? 2.3 : 1) * dt;
         P.vy = Math.min(P.vy, 1500);
         // ---- move X
         let nx = P.x + P.vx * dt;
         nx = Math.max(HW + 4, nx);
-        if (solidAt(nx - HW, P.y - PH + 4, nx + HW, P.y - 2)) { nx = P.x; P.vx = 0; }
+        if (solidAt(nx - HW, P.y - PH + 4, nx + HW, P.y - 2)) {
+          nx = P.x;
+          P.vx = 0;
+        }
         P.x = nx;
         // ---- move Y
         const py0 = P.y;
@@ -351,65 +770,153 @@ export const aventura: GameDef = mission({
           if (solidAt(P.x - HW + 2, ny - 2, P.x + HW - 2, ny + 1) && !solidAt(P.x - HW + 2, py0 - 8, P.x + HW - 2, py0 - 2)) {
             ny = Math.floor((ny - OY) / TS) * TS + OY; // land on the top of the tile
             if (ny < py0 - 1) ny = py0;
-            P.vy = 0; P.on = true;
-            if (P.x > check + 700 && T(Math.floor(P.x / TS), GR) === GROUND && T(Math.floor(P.x / TS), GR-1)===AIR)
-              check = Math.floor(P.x / TS)*TS+TS/2;
-          } else { P.on = false; }
+            P.vy = 0;
+            P.on = true;
+            if (P.x > check + 700 && T(Math.floor(P.x / TS), GR) === GROUND && T(Math.floor(P.x / TS), GR - 1) === AIR)
+              check = Math.floor(P.x / TS) * TS + TS / 2;
+          } else {
+            P.on = false;
+          }
         } else {
           P.on = false;
           if (solidAt(P.x - HW + 3, ny - PH, P.x + HW - 3, ny - PH + 4)) {
-            const r = Math.floor((ny - PH - OY) / TS), cc = Math.floor(P.x / TS);
+            const r = Math.floor((ny - PH - OY) / TS),
+              cc = Math.floor(P.x / TS);
             const cand = [cc, P.x % TS < 20 ? cc - 1 : P.x % TS > 44 ? cc + 1 : cc].find((c2) => solidTile(T(c2, r))) ?? cc;
             bumpTile(cand, r);
-            ny = OY + (r + 1) * TS + PH + 1; P.vy = 160;
+            ny = OY + (r + 1) * TS + PH + 1;
+            P.vy = 160;
           }
         }
-        for(const lift of lifts)if(P.vy>=0&&py0<=lift.y+6&&ny>=lift.y&&Math.abs(P.x-lift.x)<77&&lift.y<GROUND_Y){
-          P.on=true;P.vy=0;ny=lift.y;if(lift.kind===1&&!lift.t)lift.t=.01
+        for (const lift of lifts)
+          if (P.vy >= 0 && py0 <= lift.y + 6 && ny >= lift.y && Math.abs(P.x - lift.x) < 77 && lift.y < GROUND_Y) {
+            P.on = true;
+            P.vy = 0;
+            ny = lift.y;
+            if (lift.kind === 1 && !lift.t) lift.t = 0.01;
+          }
+        if (pace === 2 && theme === "water" && P.vy >= 0 && py0 <= GROUND_Y && ny >= GROUND_Y) {
+          P.on = true;
+          P.vy = 0;
+          ny = GROUND_Y;
         }
-        if(pace===2&&theme==="water"&&P.vy>=0&&py0<=GROUND_Y&&ny>=GROUND_Y){P.on=true;P.vy=0;ny=GROUND_Y}
         P.y = ny;
-        if(P.on&&slam)for(const box of caches)if(Math.abs(box.x-P.x)<88&&!stash.has(box.x)){
-          stash.add(box.x);found++;secret=box.x;vault=4;pocket=0;call("secreto")
+        if (P.on && slam)
+          for (const box of caches)
+            if (Math.abs(box.x - P.x) < 88 && !stash.has(box.x)) {
+              stash.add(box.x);
+              found++;
+              secret = box.x;
+              vault = 4;
+              pocket = 0;
+              call("secreto");
+            }
+        if (P.on && slam) {
+          slam = false;
+          ctx.fx.burst(P.x - cam, P.y, "#ffc53c", 27);
+          for (const e of lev.ens)
+            if (!e.dead && e.kind !== "wbug" && Math.abs(e.x - P.x) < (gear === "botas" ? 240 : 125)) {
+              e.dead = 0.001;
+              points += 150;
+            }
         }
-        if(P.on&&slam){slam=false;ctx.fx.burst(P.x-cam,P.y,"#ffc53c",27);for(const e of lev.ens)if(!e.dead&&e.kind!=="wbug"&&Math.abs(e.x-P.x)<(gear==="botas"?240:125)){e.dead=.001;points+=150}}
-        if(theme==="desert"&&gear!=="chaqueta"&&elapsed%9>8.9&&P.on&&pace<1)hurt()
-        if(guardian&&P.x>lair)P.x=lair
-        for (const cp of lev.checks) if(P.x>cp&&cp>check){check=cp;points+=500;call("¡llegaste!");ctx.sfx("good");reserve="escudo"}
+        if (theme === "desert" && gear !== "chaqueta" && elapsed % 9 > 8.9 && P.on && pace < 1) hurt();
+        if (guardian && P.x > lair) P.x = lair;
+        for (const cp of lev.checks)
+          if (P.x > cp && cp > check) {
+            check = cp;
+            points += 500;
+            call("¡llegaste!");
+            ctx.sfx("good");
+            reserve = "escudo";
+          }
         // ---- coins
-        for (const k of lev.coins) if (!k.got && Math.abs(k.x - P.x) < 34 && Math.abs(k.y - (P.y - 40)) < 54) { k.got = true; coinsGot++; ctx.extraCoins++; ctx.sfx("good"); ctx.fx.burst(k.x - cam, k.y, "#ffd93d", 6); }
+        for (const k of lev.coins)
+          if (!k.got && Math.abs(k.x - P.x) < 34 && Math.abs(k.y - (P.y - 40)) < 54) {
+            k.got = true;
+            coinsGot++;
+            ctx.extraCoins++;
+            ctx.sfx("good");
+            ctx.fx.burst(k.x - cam, k.y, "#ffd93d", 6);
+          }
         // ---- enemies
         P.inv = Math.max(0, P.inv - dt);
         for (const e of lev.ens) {
-          if (e.dead > 0) { e.dead += dt; continue; }
+          if (e.dead > 0) {
+            e.dead += dt;
+            continue;
+          }
           if (e.dead < 0) continue;
           if (e.kind === "walker" || e.kind === "spiky" || e.kind === "wbug") {
-            const chase=lev.d>=3&&e.kind==="walker"&&(P.x-e.x)*P.face>0&&Math.abs(P.x-e.x)<300;if(chase)e.dir=P.face;const sp = chase?168:e.kind === "wbug" ? 48 : e.kind === "spiky" ? 40 : 58;
+            const chase = lev.d >= 3 && e.kind === "walker" && (P.x - e.x) * P.face > 0 && Math.abs(P.x - e.x) < 300;
+            if (chase) e.dir = P.face;
+            const sp = chase ? 168 : e.kind === "wbug" ? 48 : e.kind === "spiky" ? 40 : 58;
             const nxe = e.x + e.dir * sp * dt;
-            const tc = Math.floor((nxe + e.dir * 26) / TS), hit = solidTile(T(tc, GR - 1)) || !solidTile(T(tc, GR));
-            if ((e.kind === "wbug" && (nxe < e.x0 || nxe > e.x1)) || (e.kind !== "wbug" && hit)) e.dir *= -1; else e.x = nxe;
-          } else if (e.kind === "flyer") { e.x += e.dir * 70 * dt; if (e.x < e.x0 || e.x > e.x1) e.dir *= -1; e.ph += dt * 3; }
-          else if (e.kind === "piranha") e.ph += dt;
-          const out = e.kind === "piranha" ? (Math.abs(P.x-e.x)<60?0:Math.max(0, Math.sin(e.ph * 1.6))) : 1;
+            const tc = Math.floor((nxe + e.dir * 26) / TS),
+              hit = solidTile(T(tc, GR - 1)) || !solidTile(T(tc, GR));
+            if ((e.kind === "wbug" && (nxe < e.x0 || nxe > e.x1)) || (e.kind !== "wbug" && hit)) e.dir *= -1;
+            else e.x = nxe;
+          } else if (e.kind === "flyer") {
+            e.x += e.dir * 70 * dt;
+            if (e.x < e.x0 || e.x > e.x1) e.dir *= -1;
+            e.ph += dt * 3;
+          } else if (e.kind === "piranha") e.ph += dt;
+          const out = e.kind === "piranha" ? (Math.abs(P.x - e.x) < 60 ? 0 : Math.max(0, Math.sin(e.ph * 1.6))) : 1;
           const ey = e.kind === "flyer" ? e.y + Math.sin(e.ph) * 34 : e.kind === "piranha" ? e.y - out * 78 : e.y;
           const eh = e.kind === "flyer" ? 44 : e.kind === "piranha" ? 70 * out : 52;
           if (e.kind === "piranha" && out < 0.2) continue;
-          const overlapX = Math.abs(P.x - e.x) < HW + 26, overlapY = P.y > ey - eh && P.y - PH < ey + (e.kind === "piranha" ? 70 : 0);
+          const overlapX = Math.abs(P.x - e.x) < HW + 26,
+            overlapY = P.y > ey - eh && P.y - PH < ey + (e.kind === "piranha" ? 70 : 0);
           if (overlapX && overlapY && P.win === 0) {
-            if(e.kind!=="wbug"&&(slide>0||e.kind==="piranha"&&gear==="antorcha")){e.dead=.001;points+=220;ctx.fx.burst(e.x-cam,ey,"#ff7734",32);continue}
+            if (e.kind !== "wbug" && (slide > 0 || (e.kind === "piranha" && gear === "antorcha"))) {
+              e.dead = 0.001;
+              points += 220;
+              ctx.fx.burst(e.x - cam, ey, "#ff7734", 32);
+              continue;
+            }
             const stompable = e.kind === "walker" || e.kind === "flyer" || e.kind === "wbug";
             if (stompable && P.vy > 80 && py0 <= ey - eh + 30) {
-              chain++;points+=100*chain;if(chain===8)ctx.lives++;P.vy = gear==="botas"?-880:-720; P.on = false; ctx.sfx("pop");
+              chain++;
+              points += 100 * chain;
+              if (chain === 8) ctx.lives++;
+              P.vy = gear === "botas" ? -880 : -720;
+              P.on = false;
+              ctx.sfx("pop");
               if (e.kind === "wbug") {
                 const gg = lev.gates[e.gate ?? -1];
-                if (gg && gg.active && !gg.solved && gg.type === "bichos") { if (answerGate(gg, e.idx ?? 0, e.x, ey - 30)) e.dead = 0.001; else { e.dir *= -1; } }
-              } else { e.dead = 0.001; ctx.fx.burst(e.x - cam, ey - 20, "#c9a46a", 10); ctx.fx.popup(e.x - cam, ey - 50, "×"+chain, "#fff"); }
-            } else if(e.kind!=="wbug") hurt();
+                if (gg && gg.active && !gg.solved && gg.type === "bichos") {
+                  if (answerGate(gg, e.idx ?? 0, e.x, ey - 30)) e.dead = 0.001;
+                  else {
+                    e.dir *= -1;
+                  }
+                }
+              } else {
+                e.dead = 0.001;
+                ctx.fx.burst(e.x - cam, ey - 20, "#c9a46a", 10);
+                ctx.fx.popup(e.x - cam, ey - 50, "×" + chain, "#fff");
+              }
+            } else if (e.kind !== "wbug") hurt();
           }
         }
         // ---- pits & flag
-        if (P.y > OY + ROWS * TS + 160) { gear="";perfect=false;ctx.hurt(P.x - cam, 900); respawn(); }
-        if (P.x > lev.flagX && P.win === 0) { if(!ghost||elapsed<ghost.time){trail.time=elapsed;records.set(key,trail)}points+=Math.max(0,90-Math.floor(elapsed))*10+(perfect?500:0);ctx.extraCoins+=Math.floor(points/1000);call("¡llegaste! +"+points);P.win = 0.001; ctx.sfx("win"); ctx.fx.confetti(720); }
+        if (P.y > OY + ROWS * TS + 160) {
+          gear = "";
+          perfect = false;
+          ctx.hurt(P.x - cam, 900);
+          respawn();
+        }
+        if (P.x > lev.flagX && P.win === 0) {
+          if (!ghost || elapsed < ghost.time) {
+            trail.time = elapsed;
+            records.set(key, trail);
+          }
+          points += Math.max(0, 90 - Math.floor(elapsed)) * 10 + (perfect ? 500 : 0);
+          ctx.extraCoins += Math.floor(points / 1000);
+          call("¡llegaste! +" + points);
+          P.win = 0.001;
+          ctx.sfx("win");
+          ctx.fx.confetti(720);
+        }
         const target = clamp(P.x - 300 + P.vx * 0.12, 0, Math.max(0, lev.W * TS - 720));
         cam += (target - cam) * Math.min(1, dt * 8);
         void t;
@@ -419,48 +926,146 @@ export const aventura: GameDef = mission({
         backdrop(g, ctx.W, ctx.H, theme, t);
         hills(g, 720, 560, 46, pal.h1, 4, cam * 0.12);
         hills(g, 720, 650, 56, pal.h2, 9, cam * 0.25);
-        for (let i = 0; i < 6; i++) cloud(g, ((i * 380 - cam * 0.18 + t * 6) % 2400 + 2400) % 2400 - 250, 270 + (i % 3) * 66, 0.9 + (i % 2) * 0.35, 0.85);
+        for (let i = 0; i < 6; i++)
+          cloud(
+            g,
+            ((((i * 380 - cam * 0.18 + t * 6) % 2400) + 2400) % 2400) - 250,
+            270 + (i % 3) * 66,
+            0.9 + (i % 2) * 0.35,
+            0.85,
+          );
         // bushes
-        for (let i = 0; i < 14; i++) { const bx = ((i * 330 - cam * 0.55) % 4600 + 4600) % 4600 - 200; if (bx > -150 && bx < 870) { g.fillStyle = "rgba(60,150,70,.85)"; g.beginPath(); g.ellipse(bx, GROUND_Y - 6, 70, 34, 0, Math.PI, 0); g.ellipse(bx + 44, GROUND_Y - 6, 52, 26, 0, Math.PI, 0); g.fill(); } }
-        const c0 = Math.max(0, Math.floor(cam / TS) - 1), c1 = Math.min(lev.W - 1, Math.ceil((cam + 720) / TS) + 1);
-        const word = (i: number, gt: Gate) => gt.rd?.options[i];
-        // tiles
-        for (let c = c0; c <= c1; c++) for (let r = 0; r < ROWS; r++) {
-          const tt = lev.tiles[c * ROWS + r];
-          if (!tt) continue;
-          const x = c * TS - cam, y = OY + r * TS - (bump[c * 100 + r] ? Math.sin(Math.min(1, bump[c * 100 + r]) * Math.PI) * 14 : 0);
-          if (tt === GROUND) {
-            const topExposed = T(c, r - 1) === AIR;
-            g.fillStyle = lin(g, 0, y, 0, y + TS, [[0, "#9a6a3a"], [1, "#6b4524"]]); g.fillRect(x, y, TS + 1, TS + 1);
-            g.fillStyle = "rgba(0,0,0,.14)"; g.fillRect(x + 10, y + 26, 10, 7); g.fillRect(x + 38, y + 44, 12, 7);
-            if (topExposed) { g.fillStyle = pal.ground; g.fillRect(x, y, TS + 1, 16); g.fillStyle = "rgba(255,255,255,.28)"; g.fillRect(x, y, TS + 1, 4); for (let k = 0; k < 4; k++) { g.fillStyle = pal.ground; g.beginPath(); g.moveTo(x + k * 16, y + 14); g.lineTo(x + k * 16 + 8, y + 24); g.lineTo(x + k * 16 + 16, y + 14); g.fill(); } }
-          } else if (tt === BRICK) {
-            g.fillStyle = "#c9702e"; g.fillRect(x, y, TS, TS); g.strokeStyle = "#7a3f12"; g.lineWidth = 3; g.strokeRect(x + 1.5, y + 1.5, TS - 3, TS - 3);
-            g.beginPath(); g.moveTo(x, y + 32); g.lineTo(x + TS, y + 32); g.moveTo(x + 32, y); g.lineTo(x + 32, y + 32); g.moveTo(x + 16, y + 32); g.lineTo(x + 16, y + TS); g.moveTo(x + 48, y + 32); g.lineTo(x + 48, y + TS); g.stroke();
-            g.fillStyle = "rgba(255,255,255,.22)"; g.fillRect(x + 3, y + 3, TS - 6, 5);
-          } else if (tt === QBLOCK || tt === WBLOCK || tt === USED) {
-            const used = tt === USED;
-            card(g, x + 2, y + 2, TS - 4, TS - 4, { fill: used ? "#b9a98a" : "#ffe27a", fill2: used ? "#8a7a5c" : "#f0a41c", border: used ? "#6b5a3a" : "#fff3b0", r: 10, shadow: 0 });
-            if (!used) txt(g, "?", x + 32, y + 35, { size: 44, color: "#fff7d6", stroke: "#a86d00", sw: 5 });
-            if (tt === WBLOCK) {
-              const gt = lev.gates[gi];
-              const idx = gt ? [0, 1, 2].find((i) => gt.c0 + 4 + i * 4 === c) : undefined;
-              const w = gt && gt.active && idx !== undefined ? word(idx, gt) : undefined;
-              if (w && gt && gt.rd) ctx.item(g, w, gt.rd.mode, x + 32, y - 58, 66, { hl: ctx.hintOn && w.id === gt.rd.target.id ? 1 : 0 });
-            }
-          } else if (tt === STONE) {
-            g.fillStyle = lin(g, x, y, x + TS, y + TS, [[0, "#b9bdc9"], [1, "#7c8296"]]); rr(g, x + 1, y + 1, TS - 2, TS - 2, 8); g.fill(); g.strokeStyle = "#5a6072"; g.lineWidth = 2.5; g.stroke();
-          } else if (tt === PIPE_TL || tt === PIPE_TR || tt === PIPE_BL || tt === PIPE_BR) {
-            const left = tt === PIPE_TL || tt === PIPE_BL, cap = tt === PIPE_TL || tt === PIPE_TR;
-            g.fillStyle = lin(g, x, 0, x + TS, 0, left ? [[0, "#3a9d3a"], [0.5, "#7be07b"], [1, "#2f8a2f"]] : [[0, "#2f8a2f"], [0.6, "#4cb84c"], [1, "#237023"]]);
-            if (cap) { g.fillRect(x - (left ? 4 : 0), y, TS + 4, TS * 0.55); g.strokeStyle = "#1f5a1f"; g.lineWidth = 3; g.strokeRect(x - (left ? 4 : 0) + 1.5, y + 1.5, TS + 1, TS * 0.55 - 3); g.fillRect(x + (left ? 2 : 0), y + TS * 0.55, TS - 2, TS * 0.45 + 1); }
-            else { g.fillRect(x + (left ? 2 : 0), y, TS - 2, TS + 1); }
-          } else if (tt === BARRIER) {
-            g.fillStyle = lin(g, x, y, x + TS, y, [[0, "#6a3a2a"], [1, "#4a2418"]]); g.fillRect(x + 6, y, TS - 12, TS + 1);
-            g.strokeStyle = "#2a120a"; g.lineWidth = 3; g.strokeRect(x + 7.5, y + 1.5, TS - 15, TS - 3);
-            if (r === GR - 3) emoji(g, "🔒", x + 32, y + 32, 34);
+        for (let i = 0; i < 14; i++) {
+          const bx = ((((i * 330 - cam * 0.55) % 4600) + 4600) % 4600) - 200;
+          if (bx > -150 && bx < 870) {
+            g.fillStyle = "rgba(60,150,70,.85)";
+            g.beginPath();
+            g.ellipse(bx, GROUND_Y - 6, 70, 34, 0, Math.PI, 0);
+            g.ellipse(bx + 44, GROUND_Y - 6, 52, 26, 0, Math.PI, 0);
+            g.fill();
           }
         }
+        const c0 = Math.max(0, Math.floor(cam / TS) - 1),
+          c1 = Math.min(lev.W - 1, Math.ceil((cam + 720) / TS) + 1);
+        const word = (i: number, gt: Gate) => gt.rd?.options[i];
+        // tiles
+        for (let c = c0; c <= c1; c++)
+          for (let r = 0; r < ROWS; r++) {
+            const tt = lev.tiles[c * ROWS + r];
+            if (!tt) continue;
+            const x = c * TS - cam,
+              y = OY + r * TS - (bump[c * 100 + r] ? Math.sin(Math.min(1, bump[c * 100 + r]) * Math.PI) * 14 : 0);
+            if (tt === GROUND) {
+              const topExposed = T(c, r - 1) === AIR;
+              g.fillStyle = lin(g, 0, y, 0, y + TS, [
+                [0, "#9a6a3a"],
+                [1, "#6b4524"],
+              ]);
+              g.fillRect(x, y, TS + 1, TS + 1);
+              g.fillStyle = "rgba(0,0,0,.14)";
+              g.fillRect(x + 10, y + 26, 10, 7);
+              g.fillRect(x + 38, y + 44, 12, 7);
+              if (topExposed) {
+                g.fillStyle = pal.ground;
+                g.fillRect(x, y, TS + 1, 16);
+                g.fillStyle = "rgba(255,255,255,.28)";
+                g.fillRect(x, y, TS + 1, 4);
+                for (let k = 0; k < 4; k++) {
+                  g.fillStyle = pal.ground;
+                  g.beginPath();
+                  g.moveTo(x + k * 16, y + 14);
+                  g.lineTo(x + k * 16 + 8, y + 24);
+                  g.lineTo(x + k * 16 + 16, y + 14);
+                  g.fill();
+                }
+              }
+            } else if (tt === BRICK) {
+              g.fillStyle = "#c9702e";
+              g.fillRect(x, y, TS, TS);
+              g.strokeStyle = "#7a3f12";
+              g.lineWidth = 3;
+              g.strokeRect(x + 1.5, y + 1.5, TS - 3, TS - 3);
+              g.beginPath();
+              g.moveTo(x, y + 32);
+              g.lineTo(x + TS, y + 32);
+              g.moveTo(x + 32, y);
+              g.lineTo(x + 32, y + 32);
+              g.moveTo(x + 16, y + 32);
+              g.lineTo(x + 16, y + TS);
+              g.moveTo(x + 48, y + 32);
+              g.lineTo(x + 48, y + TS);
+              g.stroke();
+              g.fillStyle = "rgba(255,255,255,.22)";
+              g.fillRect(x + 3, y + 3, TS - 6, 5);
+            } else if (tt === QBLOCK || tt === WBLOCK || tt === USED) {
+              const used = tt === USED;
+              card(g, x + 2, y + 2, TS - 4, TS - 4, {
+                fill: used ? "#b9a98a" : "#ffe27a",
+                fill2: used ? "#8a7a5c" : "#f0a41c",
+                border: used ? "#6b5a3a" : "#fff3b0",
+                r: 10,
+                shadow: 0,
+              });
+              if (!used) txt(g, "?", x + 32, y + 35, { size: 44, color: "#fff7d6", stroke: "#a86d00", sw: 5 });
+              if (tt === WBLOCK) {
+                const gt = lev.gates[gi];
+                const idx = gt ? [0, 1, 2].find((i) => gt.c0 + 4 + i * 4 === c) : undefined;
+                const w = gt && gt.active && idx !== undefined ? word(idx, gt) : undefined;
+                if (w && gt && gt.rd)
+                  ctx.item(g, w, gt.rd.mode, x + 32, y - 58, 66, { hl: ctx.hintOn && w.id === gt.rd.target.id ? 1 : 0 });
+              }
+            } else if (tt === STONE) {
+              g.fillStyle = lin(g, x, y, x + TS, y + TS, [
+                [0, "#b9bdc9"],
+                [1, "#7c8296"],
+              ]);
+              rr(g, x + 1, y + 1, TS - 2, TS - 2, 8);
+              g.fill();
+              g.strokeStyle = "#5a6072";
+              g.lineWidth = 2.5;
+              g.stroke();
+            } else if (tt === PIPE_TL || tt === PIPE_TR || tt === PIPE_BL || tt === PIPE_BR) {
+              const left = tt === PIPE_TL || tt === PIPE_BL,
+                cap = tt === PIPE_TL || tt === PIPE_TR;
+              g.fillStyle = lin(
+                g,
+                x,
+                0,
+                x + TS,
+                0,
+                left
+                  ? [
+                      [0, "#3a9d3a"],
+                      [0.5, "#7be07b"],
+                      [1, "#2f8a2f"],
+                    ]
+                  : [
+                      [0, "#2f8a2f"],
+                      [0.6, "#4cb84c"],
+                      [1, "#237023"],
+                    ],
+              );
+              if (cap) {
+                g.fillRect(x - (left ? 4 : 0), y, TS + 4, TS * 0.55);
+                g.strokeStyle = "#1f5a1f";
+                g.lineWidth = 3;
+                g.strokeRect(x - (left ? 4 : 0) + 1.5, y + 1.5, TS + 1, TS * 0.55 - 3);
+                g.fillRect(x + (left ? 2 : 0), y + TS * 0.55, TS - 2, TS * 0.45 + 1);
+              } else {
+                g.fillRect(x + (left ? 2 : 0), y, TS - 2, TS + 1);
+              }
+            } else if (tt === BARRIER) {
+              g.fillStyle = lin(g, x, y, x + TS, y, [
+                [0, "#6a3a2a"],
+                [1, "#4a2418"],
+              ]);
+              g.fillRect(x + 6, y, TS - 12, TS + 1);
+              g.strokeStyle = "#2a120a";
+              g.lineWidth = 3;
+              g.strokeRect(x + 7.5, y + 1.5, TS - 15, TS - 3);
+              if (r === GR - 3) emoji(g, "🔒", x + 32, y + 32, 34);
+            }
+          }
         // doors
         const gt = lev.gates[gi];
         for (const [k, gg] of lev.gates.entries()) {
@@ -468,20 +1073,53 @@ export const aventura: GameDef = mission({
           for (let i = 0; i < 3; i++) {
             const dx = doorX(gg, i) - cam;
             if (dx < -80 || dx > 800) continue;
-            const sh = gg.shake[i] > 0 ? Math.sin(gg.shake[i] * 60) * 4 : 0, open = gg.solved && gg.rd?.options[i].id === gg.rd?.target.id;
-            g.save(); g.translate(dx + sh, GROUND_Y);
-            g.fillStyle = "rgba(0,0,0,.2)"; g.beginPath(); g.ellipse(0, 2, 40, 7, 0, 0, 6.283); g.fill();
-            g.fillStyle = open ? "#2a1a10" : lin(g, -30, -100, 30, 0, [[0, "#b8743a"], [1, "#7a4a22"]]); rr(g, -30, -104, 60, 104, 14); g.fill();
-            g.strokeStyle = "#4a2a12"; g.lineWidth = 4; g.stroke();
-            if (!open) { g.fillStyle = "#ffd93d"; g.beginPath(); g.arc(18, -52, 5, 0, 6.283); g.fill(); }
+            const sh = gg.shake[i] > 0 ? Math.sin(gg.shake[i] * 60) * 4 : 0,
+              open = gg.solved && gg.rd?.options[i].id === gg.rd?.target.id;
+            g.save();
+            g.translate(dx + sh, GROUND_Y);
+            g.fillStyle = "rgba(0,0,0,.2)";
+            g.beginPath();
+            g.ellipse(0, 2, 40, 7, 0, 0, 6.283);
+            g.fill();
+            g.fillStyle = open
+              ? "#2a1a10"
+              : lin(g, -30, -100, 30, 0, [
+                  [0, "#b8743a"],
+                  [1, "#7a4a22"],
+                ]);
+            rr(g, -30, -104, 60, 104, 14);
+            g.fill();
+            g.strokeStyle = "#4a2a12";
+            g.lineWidth = 4;
+            g.stroke();
+            if (!open) {
+              g.fillStyle = "#ffd93d";
+              g.beginPath();
+              g.arc(18, -52, 5, 0, 6.283);
+              g.fill();
+            }
             g.restore();
             const w = k === gi ? word(i, gg) : undefined;
-            if (w && gg.rd && gg.active && !gg.solved) ctx.item(g, w, gg.rd.mode, dx, GROUND_Y - 150, 66, { hl: ctx.hintOn && w.id === gg.rd.target.id ? 1 : 0 });
-            if (k === gi && gg.active && !gg.solved && Math.abs(P.x - doorX(gg, i)) < 46) txt(g, "▲", dx, GROUND_Y - 118, { size: 30, color: "#fff", stroke: "rgba(0,0,0,.6)", sw: 6 });
+            if (w && gg.rd && gg.active && !gg.solved)
+              ctx.item(g, w, gg.rd.mode, dx, GROUND_Y - 150, 66, { hl: ctx.hintOn && w.id === gg.rd.target.id ? 1 : 0 });
+            if (k === gi && gg.active && !gg.solved && Math.abs(P.x - doorX(gg, i)) < 46)
+              txt(g, "▲", dx, GROUND_Y - 118, { size: 30, color: "#fff", stroke: "rgba(0,0,0,.6)", sw: 6 });
           }
         }
         // coins
-        for (const k of lev.coins) { if (k.got) continue; const x = k.x - cam; if (x < -30 || x > 750) continue; const sq = Math.abs(Math.cos(t * 4 + k.x * 0.01)); g.fillStyle = "#ffd93d"; g.strokeStyle = "#b07d00"; g.lineWidth = 3; g.beginPath(); g.ellipse(x, k.y, 14 * Math.max(0.2, sq), 18, 0, 0, 6.283); g.fill(); g.stroke(); }
+        for (const k of lev.coins) {
+          if (k.got) continue;
+          const x = k.x - cam;
+          if (x < -30 || x > 750) continue;
+          const sq = Math.abs(Math.cos(t * 4 + k.x * 0.01));
+          g.fillStyle = "#ffd93d";
+          g.strokeStyle = "#b07d00";
+          g.lineWidth = 3;
+          g.beginPath();
+          g.ellipse(x, k.y, 14 * Math.max(0.2, sq), 18, 0, 0, 6.283);
+          g.fill();
+          g.stroke();
+        }
         // enemies
         for (const e of lev.ens) {
           if (e.dead < 0 || e.dead > 0.5) continue;
@@ -489,123 +1127,349 @@ export const aventura: GameDef = mission({
           if (ex < -90 || ex > 810) continue;
           const sq = e.dead > 0 ? 0.25 : 1;
           if (e.kind === "piranha") {
-            const out = (Math.abs(P.x-e.x)<60?0:Math.max(0, Math.sin(e.ph * 1.6))), ey = e.y - out * 78;
-            g.save(); g.translate(ex, ey);
-            g.fillStyle = "#2f8a2f"; g.fillRect(-4, 0, 8, 80);
-            g.fillStyle = lin(g, 0, -40, 0, 8, [[0, "#ff5a6b"], [1, "#c8283a"]]); g.beginPath(); g.arc(0, -22, 30, 0, 6.283); g.fill();
-            g.fillStyle = "#fff"; for (const [px2, py2] of [[-14, -34], [10, -40], [16, -22], [-18, -16]] as const) { g.beginPath(); g.arc(px2, py2, 6, 0, 6.283); g.fill(); }
-            g.fillStyle = "#4a0a14"; g.beginPath(); g.ellipse(0, -14, 16, 8 + out * 6, 0, 0, Math.PI); g.fill();
-            g.fillStyle = "#fff"; for (let k = -2; k <= 2; k++) g.fillRect(k * 6 - 2, -16, 4, 5);
-            g.restore(); continue;
+            const out = Math.abs(P.x - e.x) < 60 ? 0 : Math.max(0, Math.sin(e.ph * 1.6)),
+              ey = e.y - out * 78;
+            g.save();
+            g.translate(ex, ey);
+            g.fillStyle = "#2f8a2f";
+            g.fillRect(-4, 0, 8, 80);
+            g.fillStyle = lin(g, 0, -40, 0, 8, [
+              [0, "#ff5a6b"],
+              [1, "#c8283a"],
+            ]);
+            g.beginPath();
+            g.arc(0, -22, 30, 0, 6.283);
+            g.fill();
+            g.fillStyle = "#fff";
+            for (const [px2, py2] of [
+              [-14, -34],
+              [10, -40],
+              [16, -22],
+              [-18, -16],
+            ] as const) {
+              g.beginPath();
+              g.arc(px2, py2, 6, 0, 6.283);
+              g.fill();
+            }
+            g.fillStyle = "#4a0a14";
+            g.beginPath();
+            g.ellipse(0, -14, 16, 8 + out * 6, 0, 0, Math.PI);
+            g.fill();
+            g.fillStyle = "#fff";
+            for (let k = -2; k <= 2; k++) g.fillRect(k * 6 - 2, -16, 4, 5);
+            g.restore();
+            continue;
           }
           g.save();
           const ey = e.kind === "flyer" ? e.y + Math.sin(e.ph) * 34 : e.y;
-          g.translate(ex, ey); g.scale(e.dir < 0 ? 1 : -1, sq);
-          g.fillStyle = "rgba(0,0,0,.2)"; if (e.kind !== "flyer") { g.beginPath(); g.ellipse(0, 2, 30, 7, 0, 0, 6.283); g.fill(); }
+          g.translate(ex, ey);
+          g.scale(e.dir < 0 ? 1 : -1, sq);
+          g.fillStyle = "rgba(0,0,0,.2)";
+          if (e.kind !== "flyer") {
+            g.beginPath();
+            g.ellipse(0, 2, 30, 7, 0, 0, 6.283);
+            g.fill();
+          }
           if (e.kind === "spiky") {
-            g.fillStyle = "#7a4ad6"; g.beginPath(); g.arc(0, -26, 26, 0, 6.283); g.fill(); g.fillStyle = "#ffd93d";
-            for (let k = 0; k < 7; k++) { const a = Math.PI + (k / 6) * Math.PI; g.beginPath(); g.moveTo(Math.cos(a) * 22, -26 + Math.sin(a) * 22); g.lineTo(Math.cos(a) * 38, -26 + Math.sin(a) * 38); g.lineTo(Math.cos(a + 0.25) * 22, -26 + Math.sin(a + 0.25) * 22); g.fill(); }
-          } else if (e.kind === "flyer") {
-            g.fillStyle = "#ff7a5a"; g.beginPath(); g.ellipse(0, -22, 24, 20, 0, 0, 6.283); g.fill();
-            g.fillStyle = "rgba(255,255,255,.9)"; const fl = Math.sin(t * 14) * 14; g.beginPath(); g.ellipse(-8, -42 - fl * 0.4, 14, 8, -0.5 + fl * 0.02, 0, 6.283); g.ellipse(14, -42 - fl * 0.4, 14, 8, 0.5 - fl * 0.02, 0, 6.283); g.fill();
-          } else {
-            g.fillStyle = lin(g, 0, -56, 0, 0, [[0, e.kind === "wbug" ? "#6aa6ff" : "#b6783a"], [1, e.kind === "wbug" ? "#2b5fd0" : "#7a4a1e"]]); g.beginPath(); g.ellipse(0, -26, 31, 28, 0, 0, 6.283); g.fill();
-          }
-          if(e.kind==="walker"||e.kind==="wbug"){
-            g.fillStyle="#17223c";
-            for(let j=-1;j<=1;j+=2){
-              g.beginPath();g.ellipse(j*18,-4+4*j*Math.sin(t*10),12,6,j*.18,0,6.284);g.fill()
+            g.fillStyle = "#7a4ad6";
+            g.beginPath();
+            g.arc(0, -26, 26, 0, 6.283);
+            g.fill();
+            g.fillStyle = "#ffd93d";
+            for (let k = 0; k < 7; k++) {
+              const a = Math.PI + (k / 6) * Math.PI;
+              g.beginPath();
+              g.moveTo(Math.cos(a) * 22, -26 + Math.sin(a) * 22);
+              g.lineTo(Math.cos(a) * 38, -26 + Math.sin(a) * 38);
+              g.lineTo(Math.cos(a + 0.25) * 22, -26 + Math.sin(a + 0.25) * 22);
+              g.fill();
             }
-            g.fillStyle=e.kind==="wbug"?"#72fff2":"#ffe6ad";
-            g.fillRect(-21,-18,42,4)
+          } else if (e.kind === "flyer") {
+            g.fillStyle = "#ff7a5a";
+            g.beginPath();
+            g.ellipse(0, -22, 24, 20, 0, 0, 6.283);
+            g.fill();
+            g.fillStyle = "rgba(255,255,255,.9)";
+            const fl = Math.sin(t * 14) * 14;
+            g.beginPath();
+            g.ellipse(-8, -42 - fl * 0.4, 14, 8, -0.5 + fl * 0.02, 0, 6.283);
+            g.ellipse(14, -42 - fl * 0.4, 14, 8, 0.5 - fl * 0.02, 0, 6.283);
+            g.fill();
+          } else {
+            g.fillStyle = lin(g, 0, -56, 0, 0, [
+              [0, e.kind === "wbug" ? "#6aa6ff" : "#b6783a"],
+              [1, e.kind === "wbug" ? "#2b5fd0" : "#7a4a1e"],
+            ]);
+            g.beginPath();
+            g.ellipse(0, -26, 31, 28, 0, 0, 6.283);
+            g.fill();
           }
-          if (e.kind !== "spiky") { g.fillStyle = "#fff"; g.beginPath(); g.arc(-11, -32, 8, 0, 6.283); g.arc(11, -32, 8, 0, 6.283); g.fill(); g.fillStyle = "#222"; g.beginPath(); g.arc(-9, -31, 4, 0, 6.283); g.arc(13, -31, 4, 0, 6.283); g.fill(); g.strokeStyle = "#3a200c"; g.lineWidth = 4; g.beginPath(); g.moveTo(-20, -46); g.lineTo(-4, -40); g.moveTo(20, -46); g.lineTo(4, -40); g.stroke(); }
+          if (e.kind === "walker" || e.kind === "wbug") {
+            g.fillStyle = "#17223c";
+            for (let j = -1; j <= 1; j += 2) {
+              g.beginPath();
+              g.ellipse(j * 18, -4 + 4 * j * Math.sin(t * 10), 12, 6, j * 0.18, 0, 6.284);
+              g.fill();
+            }
+            g.fillStyle = e.kind === "wbug" ? "#72fff2" : "#ffe6ad";
+            g.fillRect(-21, -18, 42, 4);
+          }
+          if (e.kind !== "spiky") {
+            g.fillStyle = "#fff";
+            g.beginPath();
+            g.arc(-11, -32, 8, 0, 6.283);
+            g.arc(11, -32, 8, 0, 6.283);
+            g.fill();
+            g.fillStyle = "#222";
+            g.beginPath();
+            g.arc(-9, -31, 4, 0, 6.283);
+            g.arc(13, -31, 4, 0, 6.283);
+            g.fill();
+            g.strokeStyle = "#3a200c";
+            g.lineWidth = 4;
+            g.beginPath();
+            g.moveTo(-20, -46);
+            g.lineTo(-4, -40);
+            g.moveTo(20, -46);
+            g.lineTo(4, -40);
+            g.stroke();
+          }
           g.restore();
-          if (e.kind === "wbug" && !e.dead && gt && e.gate === gi && gt.active && gt.rd) { const w = gt.rd.options[e.idx ?? 0]; if (w) ctx.item(g, w, gt.rd.mode, ex, ey - 96, 60, { hl: ctx.hintOn && w.id === gt.rd.target.id ? 1 : 0 }); }
+          if (e.kind === "wbug" && !e.dead && gt && e.gate === gi && gt.active && gt.rd) {
+            const w = gt.rd.options[e.idx ?? 0];
+            if (w) ctx.item(g, w, gt.rd.mode, ex, ey - 96, 60, { hl: ctx.hintOn && w.id === gt.rd.target.id ? 1 : 0 });
+          }
         }
         // checkpoint, flag, castle
-        for (const cp of lev.checks) { const x = cp - cam; if (x > -40 && x < 760) { g.fillStyle = "#e8e8f0"; g.fillRect(x, GROUND_Y - 150, 6, 150); g.fillStyle = check >= cp ? "#4ade80" : "#fbbf24"; g.beginPath(); g.moveTo(x + 6, GROUND_Y - 150); g.lineTo(x + 56, GROUND_Y - 130); g.lineTo(x + 6, GROUND_Y - 110); g.fill(); } }
+        for (const cp of lev.checks) {
+          const x = cp - cam;
+          if (x > -40 && x < 760) {
+            g.fillStyle = "#e8e8f0";
+            g.fillRect(x, GROUND_Y - 150, 6, 150);
+            g.fillStyle = check >= cp ? "#4ade80" : "#fbbf24";
+            g.beginPath();
+            g.moveTo(x + 6, GROUND_Y - 150);
+            g.lineTo(x + 56, GROUND_Y - 130);
+            g.lineTo(x + 6, GROUND_Y - 110);
+            g.fill();
+          }
+        }
         const fx = lev.flagX - cam;
         if (fx > -200 && fx < 900) {
-          g.fillStyle = "#e8e8f0"; g.fillRect(fx, GROUND_Y - 330, 8, 330); g.fillStyle = "#ffd93d"; g.beginPath(); g.arc(fx + 4, GROUND_Y - 336, 10, 0, 6.283); g.fill();
-          g.fillStyle = "#ff5a6b"; g.beginPath(); g.moveTo(fx + 8, GROUND_Y - 320); g.lineTo(fx + 90, GROUND_Y - 290 + Math.sin(t * 4) * 4); g.lineTo(fx + 8, GROUND_Y - 260); g.fill();
+          g.fillStyle = "#e8e8f0";
+          g.fillRect(fx, GROUND_Y - 330, 8, 330);
+          g.fillStyle = "#ffd93d";
+          g.beginPath();
+          g.arc(fx + 4, GROUND_Y - 336, 10, 0, 6.283);
+          g.fill();
+          g.fillStyle = "#ff5a6b";
+          g.beginPath();
+          g.moveTo(fx + 8, GROUND_Y - 320);
+          g.lineTo(fx + 90, GROUND_Y - 290 + Math.sin(t * 4) * 4);
+          g.lineTo(fx + 8, GROUND_Y - 260);
+          g.fill();
           txt(g, "✝", fx + 44, GROUND_Y - 292, { size: 28, color: "#fff" });
           const cxx = fx + 260;
-          g.fillStyle = lin(g, cxx, 0, cxx + 220, 0, [[0, "#b9bdc9"], [1, "#8a90a4"]]); g.fillRect(cxx, GROUND_Y - 200, 220, 200);
+          g.fillStyle = lin(g, cxx, 0, cxx + 220, 0, [
+            [0, "#b9bdc9"],
+            [1, "#8a90a4"],
+          ]);
+          g.fillRect(cxx, GROUND_Y - 200, 220, 200);
           for (let i = 0; i < 4; i++) g.fillRect(cxx + i * 62, GROUND_Y - 238, 40, 40);
-          g.fillStyle = "#3a2a1a"; rr(g, cxx + 78, GROUND_Y - 110, 64, 110, 30); g.fill();
+          g.fillStyle = "#3a2a1a";
+          rr(g, cxx + 78, GROUND_Y - 110, 64, 110, 30);
+          g.fill();
         }
-        if(ghost){
-          const i=Math.floor(elapsed*15)
-          if(ghost.x[i]){g.globalAlpha=.33;person(g,ghost.x[i]-cam,ghost.y[i],.8,skin,t,{walk:1});g.globalAlpha=1;txt(g,"récord",ghost.x[i]-cam,ghost.y[i]-100,{size:17,color:"#fff"})}
+        if (ghost) {
+          const i = Math.floor(elapsed * 15);
+          if (ghost.x[i]) {
+            g.globalAlpha = 0.33;
+            person(g, ghost.x[i] - cam, ghost.y[i], 0.8, skin, t, { walk: 1 });
+            g.globalAlpha = 1;
+            txt(g, "récord", ghost.x[i] - cam, ghost.y[i] - 100, { size: 17, color: "#fff" });
+          }
         }
-        for(const lift of lifts){
-          const x=lift.x-cam;if(x< -90||x>810||lift.y>=GROUND_Y)continue
-          if(lift.kind===4)cloud(g,x-55,lift.y-8,.55,.9)
-          g.fillStyle=lift.kind===1?"#cf6148":"#245378";rr(g,x-76,lift.y,152,22,10);g.fill()
-          g.fillStyle="#83e9ec";g.fillRect(x-67,lift.y,134,5)
-          if(lift.kind===2)txt(g,"empuja →",x,lift.y-22,{size:20,color:"#fff",stroke:"#203151",sw:4})
+        for (const lift of lifts) {
+          const x = lift.x - cam;
+          if (x < -90 || x > 810 || lift.y >= GROUND_Y) continue;
+          if (lift.kind === 4) cloud(g, x - 55, lift.y - 8, 0.55, 0.9);
+          g.fillStyle = lift.kind === 1 ? "#cf6148" : "#245378";
+          rr(g, x - 76, lift.y, 152, 22, 10);
+          g.fill();
+          g.fillStyle = "#83e9ec";
+          g.fillRect(x - 67, lift.y, 134, 5);
+          if (lift.kind === 2) txt(g, "empuja →", x, lift.y - 22, { size: 20, color: "#fff", stroke: "#203151", sw: 4 });
         }
-        if(coinsGot>=5){
-          for(let i=0;i<3;i++){const x=180+i*180;g.fillStyle="#182649ed";rr(g,x-83,840,166,77,18);g.fill();txt(g,offerings[i]+" · 5",x,877,{size:23,color:"#ffd578"})}
+        if (coinsGot >= 5) {
+          for (let i = 0; i < 3; i++) {
+            const x = 180 + i * 180;
+            g.fillStyle = "#182649ed";
+            rr(g, x - 83, 840, 166, 77, 18);
+            g.fill();
+            txt(g, offerings[i] + " · 5", x, 877, { size: 23, color: "#ffd578" });
+          }
         }
         // player
-        if(theme==="water"){
-          g.fillStyle="#21baff66";g.fillRect(0,GROUND_Y-100,720,400)
-          const bx=400+Math.ceil((cam-440)/900)*900-cam
-          txt(g,"aire",bx,675,{size:22,color:"#fff",stroke:"#185a94",sw:5})
-          g.fillStyle="#55eaff";g.fillRect(180,257,air*50,10)
+        if (theme === "water") {
+          g.fillStyle = "#21baff66";
+          g.fillRect(0, GROUND_Y - 100, 720, 400);
+          const bx = 400 + Math.ceil((cam - 440) / 900) * 900 - cam;
+          txt(g, "aire", bx, 675, { size: 22, color: "#fff", stroke: "#185a94", sw: 5 });
+          g.fillStyle = "#55eaff";
+          g.fillRect(180, 257, air * 50, 10);
         }
-        if(theme==="desert"&&elapsed%9>6){
-          txt(g,"¡lluvia! → rápido",360,360,{size:26,color:"#efff82",stroke:"#152940",sw:6})
-          g.fillStyle="#cbff8a";for(let i=0;i<42;i++)g.fillRect(i*18,(elapsed*550+i*151)%735,3,25)
+        if (theme === "desert" && elapsed % 9 > 6) {
+          txt(g, "¡lluvia! → rápido", 360, 360, { size: 26, color: "#efff82", stroke: "#152940", sw: 6 });
+          g.fillStyle = "#cbff8a";
+          for (let i = 0; i < 42; i++) g.fillRect(i * 18, (elapsed * 550 + i * 151) % 735, 3, 25);
         }
-        if(gear==="antorcha"){g.save();g.shadowBlur=40;g.shadowColor="#ff9f17";g.fillStyle="#ffcd43";g.beginPath();g.arc(P.x-cam+P.face*38,P.y-65,19,0,6.29);g.fill();g.restore()}
-        const label=(str:string,x:number,y:number)=>txt(g,str,x,y,{size:21,color:"#fff",stroke:"#142247",sw:5})
-        for(const box of caches)if(!box.taken&&Math.abs(box.x-cam-360)<420){g.fillStyle="#874322";g.fillRect(box.x-cam-22,696,44,48);label("×",box.x-cam,720);label("↓",box.x-cam,675)}
-        for(const box of caches)if(!stash.has(box.x)&&Math.abs(box.x-cam-360)<428){
-          const x=box.x-cam
-          g.strokeStyle="#593325";g.lineWidth=4;g.beginPath();g.moveTo(x-42,750);g.lineTo(x,773);g.lineTo(x-10,787);g.lineTo(x+36,812);g.stroke()
-          if(chart||found)label("secreto ↓",x,819)
+        if (gear === "antorcha") {
+          g.save();
+          g.shadowBlur = 40;
+          g.shadowColor = "#ff9f17";
+          g.fillStyle = "#ffcd43";
+          g.beginPath();
+          g.arc(P.x - cam + P.face * 38, P.y - 65, 19, 0, 6.29);
+          g.fill();
+          g.restore();
         }
-        if(held||throwV)label(guardian?"llave":"caja",(held?P.x:throwX)-cam,held?P.y-110:throwY)
-        if(guardian&&lair-cam<820){
-          const x=lair+125-cam
-          g.save();g.translate(x,650);g.rotate(.08*Math.sin(t*5))
-          g.fillStyle=dodges===3?"#37ffc5":"#842947";rr(g,-80,-95,160,190,36);g.fill()
-          g.fillStyle="#18132c";rr(g,-68,-65,136,55,20);g.fill()
-          g.fillStyle="#ffda58";g.fillRect(-49,-49,33,12);g.fillRect(16,-49,33,12);g.restore()
-          label(dodges===3?"↓ llave · ↓ lanzar":dodges===1?"¡salta!":"¡cuidado!",x,505)
-          if(attack){g.fillStyle="#ff5d25";g.fillRect(rock-cam-42,737,84,7);g.beginPath();g.arc(rock-cam,295+393*(attack/1.23)**3,34,0,6.29);g.fill()}
+        const label = (str: string, x: number, y: number) =>
+          txt(g, str, x, y, { size: 21, color: "#fff", stroke: "#142247", sw: 5 });
+        for (const box of caches)
+          if (!box.taken && Math.abs(box.x - cam - 360) < 420) {
+            g.fillStyle = "#874322";
+            g.fillRect(box.x - cam - 22, 696, 44, 48);
+            label("×", box.x - cam, 720);
+            label("↓", box.x - cam, 675);
+          }
+        for (const box of caches)
+          if (!stash.has(box.x) && Math.abs(box.x - cam - 360) < 428) {
+            const x = box.x - cam;
+            g.strokeStyle = "#593325";
+            g.lineWidth = 4;
+            g.beginPath();
+            g.moveTo(x - 42, 750);
+            g.lineTo(x, 773);
+            g.lineTo(x - 10, 787);
+            g.lineTo(x + 36, 812);
+            g.stroke();
+            if (chart || found) label("secreto ↓", x, 819);
+          }
+        if (held || throwV) label(guardian ? "llave" : "caja", (held ? P.x : throwX) - cam, held ? P.y - 110 : throwY);
+        if (guardian && lair - cam < 820) {
+          const x = lair + 125 - cam;
+          g.save();
+          g.translate(x, 650);
+          g.rotate(0.08 * Math.sin(t * 5));
+          g.fillStyle = dodges === 3 ? "#37ffc5" : "#842947";
+          rr(g, -80, -95, 160, 190, 36);
+          g.fill();
+          g.fillStyle = "#18132c";
+          rr(g, -68, -65, 136, 55, 20);
+          g.fill();
+          g.fillStyle = "#ffda58";
+          g.fillRect(-49, -49, 33, 12);
+          g.fillRect(16, -49, 33, 12);
+          g.restore();
+          label(dodges === 3 ? "↓ llave · ↓ lanzar" : dodges === 1 ? "¡salta!" : "¡cuidado!", x, 505);
+          if (attack) {
+            g.fillStyle = "#ff5d25";
+            g.fillRect(rock - cam - 42, 737, 84, 7);
+            g.beginPath();
+            g.arc(rock - cam, 295 + 393 * (attack / 1.23) ** 3, 34, 0, 6.29);
+            g.fill();
+          }
         }
-        g.fillStyle="#182943";g.fillRect(45,240,130,12);g.fillStyle="#39f4e6";g.fillRect(45,240,65*pace,12)
-        label(gear+"  "+(reserve?"↓ "+reserve:coinsGot>=5?"↓ pan":""),355,218)
-        label(points+" pts",615,251)
-        if(gear==="chaqueta"||gear==="botas"){g.fillStyle="#ffc145";g.fillRect(P.x-cam-23,P.y-(gear==="botas"?15:60),46,14)}
-        if(pace===2){g.fillStyle="#fff9";for(let i=0;i<4;i++)g.fillRect(P.x-cam-P.face*(50+i*9),P.y-20-i*13,-P.face*48,3)}
-        
-        if(P.inv>0){g.strokeStyle="#86fffa";g.lineWidth=4;g.beginPath();g.arc(P.x-cam,P.y-43,54+3*Math.sin(t*9),0,6.284);g.stroke()}
-        const blink = P.inv > 0 && P.inv < .65 && Math.floor(t * 16) % 2 === 0;
-        if (!blink) person(g, P.x - cam, P.y + 4, 0.8, skin, P.run, { walk: P.on && Math.abs(P.vx) > 20 ? 1 : 0, face: P.face });
-        for (const p of parts) { g.globalAlpha = clamp(p.life, 0, 1); g.fillStyle = p.c; g.fillRect(p.x - cam - 5, p.y - 5, 10, 10); }
+        g.fillStyle = "#182943";
+        g.fillRect(45, 240, 130, 12);
+        g.fillStyle = "#39f4e6";
+        g.fillRect(45, 240, 65 * pace, 12);
+        label(gear + "  " + (reserve ? "↓ " + reserve : coinsGot >= 5 ? "↓ pan" : ""), 355, 218);
+        label(points + " pts", 615, 251);
+        if (gear === "chaqueta" || gear === "botas") {
+          g.fillStyle = "#ffc145";
+          g.fillRect(P.x - cam - 23, P.y - (gear === "botas" ? 15 : 60), 46, 14);
+        }
+        if (pace === 2) {
+          g.fillStyle = "#fff9";
+          for (let i = 0; i < 4; i++) g.fillRect(P.x - cam - P.face * (50 + i * 9), P.y - 20 - i * 13, -P.face * 48, 3);
+        }
+
+        if (P.inv > 0) {
+          g.strokeStyle = "#86fffa";
+          g.lineWidth = 4;
+          g.beginPath();
+          g.arc(P.x - cam, P.y - 43, 54 + 3 * Math.sin(t * 9), 0, 6.284);
+          g.stroke();
+        }
+        const blink = P.inv > 0 && P.inv < 0.65 && Math.floor(t * 16) % 2 === 0;
+        if (!blink)
+          person(g, P.x - cam, P.y + 4, 0.8, skin, P.run, { walk: P.on && Math.abs(P.vx) > 20 ? 1 : 0, face: P.face });
+        for (const p of parts) {
+          g.globalAlpha = clamp(p.life, 0, 1);
+          g.fillStyle = p.c;
+          g.fillRect(p.x - cam - 5, p.y - 5, 10, 10);
+        }
         g.globalAlpha = 1;
-        if(vault>0){
-          g.fillStyle="#151330";g.fillRect(0,245,720,596)
-          label("secreto    "+Math.ceil(vault),360,325)
-          for(let i=0;i<7;i++)if(!(pocket&(1<<i))){g.fillStyle="#ffc642";g.beginPath();g.ellipse(360+60*(i-3),639,14,21,0,0,6.29);g.fill()}
-          person(g,360+P.x-secret,721,.88,skin,t,{walk:1})
+        if (vault > 0) {
+          g.fillStyle = "#151330";
+          g.fillRect(0, 245, 720, 596);
+          label("secreto    " + Math.ceil(vault), 360, 325);
+          for (let i = 0; i < 7; i++)
+            if (!(pocket & (1 << i))) {
+              g.fillStyle = "#ffc642";
+              g.beginPath();
+              g.ellipse(360 + 60 * (i - 3), 639, 14, 21, 0, 0, 6.29);
+              g.fill();
+            }
+          person(g, 360 + P.x - secret, 721, 0.88, skin, t, { walk: 1 });
         }
         // hud bits
         txt(g, `◉ ${coinsGot}`, 60, 214, { size: 28, color: "#fff", stroke: "rgba(20,30,70,.8)", sw: 6, align: "left" });
-        if (gt && !gt.solved) txt(g, `Equipo ${Math.min(gi + 1, lev.gates.length)} de ${lev.gates.length}`, 690, 214, { size: 22, color: "#fff", stroke: "rgba(20,30,70,.8)", sw: 5, align: "right" });
-        if (banner > 0) txt(g, levelName(world, n), 360, 330, { size: 36, color: "#fff", stroke: "rgba(20,30,70,.85)", sw: 8, alpha: clamp(banner, 0, 1) });
+        if (gt && !gt.solved)
+          txt(g, `Equipo ${Math.min(gi + 1, lev.gates.length)} de ${lev.gates.length}`, 690, 214, {
+            size: 22,
+            color: "#fff",
+            stroke: "rgba(20,30,70,.8)",
+            sw: 5,
+            align: "right",
+          });
+        if (banner > 0)
+          txt(g, levelName(world, n), 360, 330, {
+            size: 36,
+            color: "#fff",
+            stroke: "rgba(20,30,70,.85)",
+            sw: 8,
+            alpha: clamp(banner, 0, 1),
+          });
       },
-      down(p){if(p.y>=840&&p.y<=917)buy(Math.floor((p.x-90)/180))},
+      down(p) {
+        if (p.y >= 840 && p.y <= 917) buy(Math.floor((p.x - 90) / 180));
+      },
       act: jumpPress,
-      dir(d) { if (d === "up") jumpPress();else if(d==="down")use(); },
-      hint() {ctx.sfx("flip")},
-      dbg: () => ({ x: Math.round(P.x), y: Math.round(P.y), vy: Math.round(P.vy), on: P.on, inv: +P.inv.toFixed(2), gi, gates: lev.gates.length, coins: coinsGot, W: lev.W, level: levelName(world, n), win: P.win }),
-      solve() { botOn = true; },
+      dir(d) {
+        if (d === "up") jumpPress();
+        else if (d === "down") use();
+      },
+      hint() {
+        ctx.sfx("flip");
+      },
+      dbg: () => ({
+        x: Math.round(P.x),
+        y: Math.round(P.y),
+        vy: Math.round(P.vy),
+        on: P.on,
+        inv: +P.inv.toFixed(2),
+        gi,
+        gates: lev.gates.length,
+        coins: coinsGot,
+        W: lev.W,
+        level: levelName(world, n),
+        win: P.win,
+      }),
+      solve() {
+        botOn = true;
+      },
     };
   },
 });

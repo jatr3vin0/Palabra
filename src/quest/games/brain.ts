@@ -1,101 +1,204 @@
-import {mission,onSurge,tier} from "./review";
+import { mission, onSurge, tier } from "./review";
 import { T } from "../spoken";
-import { person,pilgrimLook,backdrop, card, clamp, rr, shuffle, txt } from "../draw";
+import { person, pilgrimLook, backdrop, card, clamp, rr, shuffle, txt } from "../draw";
 import type { GameDef, Round } from "../engine";
 import { S } from "../store";
 import { PHRASES, type Word } from "../words";
 
-const uniform=()=>pilgrimLook(S().gender,S().skin,S().stage,{})
+const uniform = () => pilgrimLook(S().gender, S().skin, S().stage, {});
 
 /* 12 ─ PAREJAS: flip cards and match each word with its picture ─────────── */
 export const parejas: GameDef = mission({
-  id: "parejas", mechanic: "memory-pairs", name: { es: "Parejas de la Memoria", en: "Memory Pairs" }, icon: "🃏",
-  howto: { es: "Voltea dos cartas. Une cada palabra con su pareja.", en: "Flip two cards. Match each word with its picture or meaning." },
-  goal: 12, theme: "sunset",
+  id: "parejas",
+  mechanic: "memory-pairs",
+  name: { es: "Parejas de la Memoria", en: "Memory Pairs" },
+  icon: "🃏",
+  howto: {
+    es: "Voltea dos cartas. Une cada palabra con su pareja.",
+    en: "Flip two cards. Match each word with its picture or meaning.",
+  },
+  goal: 12,
+  theme: "sunset",
   make(ctx) {
     type Cd = { w: Word; pic: boolean; x: number; y: number; open: number; done: boolean; flash: number };
-    const rank=tier(ctx);
-    let flips=0,run=0,loot=0,shuffleIn=30,rival=0,ice=0,eyes=1
-    const chest=new Set<string>()
-    let cards:Cd[]=[],preview=0,lock=0,first:Cd|null=null;
-    onSurge(ctx,()=>{preview=2});
-    function deal(){
-    preview=2.6-.48*rank;
-    const rd = ctx.round(Math.min(ctx.goal-ctx.progress,3+rank), { speak: false });
-    ctx.setPrompt({ say: T.pairs, es: T.pairs, en: "Find the pairs" });
-    ctx.say(T.pairs);
-    const raw = shuffle(rd.options.flatMap((w) => [{ w, pic: false }, { w, pic: true }]));
-    cards = raw.map((c, i) => ({ ...c, x: 40 + (i % 3) * 215, y: 244 + Math.floor(i / 3) * 179, open: 0, done: false, flash: 0 }));
-    } deal();
-    const W = 190, H = 165;
+    const rank = tier(ctx);
+    let flips = 0,
+      run = 0,
+      loot = 0,
+      shuffleIn = 30,
+      rival = 0,
+      ice = 0,
+      eyes = 1;
+    const chest = new Set<string>();
+    let cards: Cd[] = [],
+      preview = 0,
+      lock = 0,
+      first: Cd | null = null;
+    onSurge(ctx, () => {
+      preview = 2;
+    });
+    function deal() {
+      preview = 2.6 - 0.48 * rank;
+      const rd = ctx.round(Math.min(ctx.goal - ctx.progress, 3 + rank), { speak: false });
+      ctx.setPrompt({ say: T.pairs, es: T.pairs, en: "Find the pairs" });
+      ctx.say(T.pairs);
+      const raw = shuffle(
+        rd.options.flatMap((w) => [
+          { w, pic: false },
+          { w, pic: true },
+        ]),
+      );
+      cards = raw.map((c, i) => ({
+        ...c,
+        x: 40 + (i % 3) * 215,
+        y: 244 + Math.floor(i / 3) * 179,
+        open: 0,
+        done: false,
+        flash: 0,
+      }));
+    }
+    deal();
+    const W = 190,
+      H = 165;
     const flip = (c: Cd) => {
-      if (ctx.over || preview>0 || lock > 0 || c.done || c.open > 0.5 || c === first) return;
-      flips++;c.open = 0.5;
+      if (ctx.over || preview > 0 || lock > 0 || c.done || c.open > 0.5 || c === first) return;
+      flips++;
+      c.open = 0.5;
       ctx.sfx("flip");
       ctx.say(c.w.es);
-      if (!first) { lock=.42;first = c; return; }
+      if (!first) {
+        lock = 0.42;
+        first = c;
+        return;
+      }
       if (first.w.id === c.w.id) {
-        const a = first; first = null;
-        chest.add(c.w.id);run++;loot+=Math.min(5,run);rival=Math.max(0,rival-.05)
-        if(run%3===0){eyes++;ctx.extraCoins+=3;ctx.fx.popup(360,480,"¡racha! +3","#fff290")}
-        if(run%2===0)ice=5
-        a.done = c.done = true;lock=.94;
-        const scout=cards.find(q=>!q.done);if(scout)scout.flash=.9;
+        const a = first;
+        first = null;
+        chest.add(c.w.id);
+        run++;
+        loot += Math.min(5, run);
+        rival = Math.max(0, rival - 0.05);
+        if (run % 3 === 0) {
+          eyes++;
+          ctx.extraCoins += 3;
+          ctx.fx.popup(360, 480, "¡racha! +3", "#fff290");
+        }
+        if (run % 2 === 0) ice = 5;
+        a.done = c.done = true;
+        lock = 0.94;
+        const scout = cards.find((q) => !q.done);
+        if (scout) scout.flash = 0.9;
         ctx.answer(true, c.x + W / 2, c.y + H / 2, c.w);
       } else {
-        const a = first; first = null; lock = 1;run=0;rival+=.1;shuffleIn-=5;
-        ctx.answer(false,c.x+W/2,c.y+H/2,a.w);
+        const a = first;
+        first = null;
+        lock = 1;
+        run = 0;
+        rival += 0.1;
+        shuffleIn -= 5;
+        ctx.answer(false, c.x + W / 2, c.y + H / 2, a.w);
       }
     };
     return {
       update(dt) {
-        preview-=dt;ice-=dt
-        if(preview<=0&&ice<=0){
-          rival+=dt/(75-10*rank)
-          if(rival>=1){ctx.hurt(360,260);rival=.25}
-          if((shuffleIn-=dt)<=0&&!first&&lock<=0){
-            shuffleIn=30-rank*5;const active=cards.filter(c=>!c.done)
-            if(active.length>1){const a=active[0],b=active[active.length-1];[a.x,b.x]=[b.x,a.x];[a.y,b.y]=[b.y,a.y];a.flash=b.flash=1;ctx.sfx("tick")}
+        preview -= dt;
+        ice -= dt;
+        if (preview <= 0 && ice <= 0) {
+          rival += dt / (75 - 10 * rank);
+          if (rival >= 1) {
+            ctx.hurt(360, 260);
+            rival = 0.25;
+          }
+          if ((shuffleIn -= dt) <= 0 && !first && lock <= 0) {
+            shuffleIn = 30 - rank * 5;
+            const active = cards.filter((c) => !c.done);
+            if (active.length > 1) {
+              const a = active[0],
+                b = active[active.length - 1];
+              [a.x, b.x] = [b.x, a.x];
+              [a.y, b.y] = [b.y, a.y];
+              a.flash = b.flash = 1;
+              ctx.sfx("tick");
+            }
           }
         }
-        if(lock>0 && (lock-=dt)<=0&&!first){
-         for(const c of cards)if(!c.done)c.open=0;
-         if(cards.every(c=>c.done)&&!ctx.over&&ctx.progress<ctx.goal)deal()
+        if (lock > 0 && (lock -= dt) <= 0 && !first) {
+          for (const c of cards) if (!c.done) c.open = 0;
+          if (cards.every((c) => c.done) && !ctx.over && ctx.progress < ctx.goal) deal();
         }
-        for (const c of cards) { c.flash = Math.max(0, c.flash - dt); if (c.open > 0 && c.open < 1) c.open = Math.min(1, c.open + dt * 7); }
+        for (const c of cards) {
+          c.flash = Math.max(0, c.flash - dt);
+          if (c.open > 0 && c.open < 1) c.open = Math.min(1, c.open + dt * 7);
+        }
       },
       draw(g) {
         backdrop(g, ctx.W, ctx.H, "sunset", ctx.t);
-        g.fillStyle="#182346";g.fillRect(23,190,675,48)
-        txt(g,"tesoro "+chest.size+"    ×"+run+"   "+loot+" pts    "+(flips<=ctx.progress*2+1?"oro":flips<=ctx.progress*3+2?"plata":"bronce"),305,211,{size:23,color:"#ffe095"})
-        g.fillStyle=ice>0?"#64e6ff":"#f73f61";g.fillRect(29,231,650*rival,6)
-        txt(g,"ver "+eyes,623,211,{size:23,color:"#9bffed"})
+        g.fillStyle = "#182346";
+        g.fillRect(23, 190, 675, 48);
+        txt(
+          g,
+          "tesoro " +
+            chest.size +
+            "    ×" +
+            run +
+            "   " +
+            loot +
+            " pts    " +
+            (flips <= ctx.progress * 2 + 1 ? "oro" : flips <= ctx.progress * 3 + 2 ? "plata" : "bronce"),
+          305,
+          211,
+          { size: 23, color: "#ffe095" },
+        );
+        g.fillStyle = ice > 0 ? "#64e6ff" : "#f73f61";
+        g.fillRect(29, 231, 650 * rival, 6);
+        txt(g, "ver " + eyes, 623, 211, { size: 23, color: "#9bffed" });
         for (const c of cards) {
-          const up = preview>0||c.done || c.open > 0.5 || c.flash > 0;
+          const up = preview > 0 || c.done || c.open > 0.5 || c.flash > 0;
           g.save();
           g.translate(c.x + W / 2, c.y + H / 2);
           const k = c.done ? 1 : c.open > 0 && c.open < 1 ? Math.abs(Math.cos(c.open * Math.PI)) : 1;
           g.scale(Math.max(0.05, k), 1);
           if (up) {
-            card(g, -W / 2, -H / 2, W, H, { fill: "#ffffff", fill2: c.done ? "#c8f3d2" : "#e6efff", r: 24, glow: c.flash > 0 ? "#ffd93d" : undefined });
-            ctx.item(g,c.w,c.pic?(c.w.emoji?"w2p":"w2e"):"p2w",0,0,99);
+            card(g, -W / 2, -H / 2, W, H, {
+              fill: "#ffffff",
+              fill2: c.done ? "#c8f3d2" : "#e6efff",
+              r: 24,
+              glow: c.flash > 0 ? "#ffd93d" : undefined,
+            });
+            ctx.item(g, c.w, c.pic ? (c.w.emoji ? "w2p" : "w2e") : "p2w", 0, 0, 99);
           } else {
             card(g, -W / 2, -H / 2, W, H, { fill: "#8f7cff", fill2: "#5a45d6", r: 24 });
-            g.rotate(Math.PI/4);g.strokeStyle="#b6deff";g.lineWidth=4;g.strokeRect(-39,-39,78,78);g.fillStyle="#ffda7a";g.fillRect(-19,-19,38,38);
+            g.rotate(Math.PI / 4);
+            g.strokeStyle = "#b6deff";
+            g.lineWidth = 4;
+            g.strokeRect(-39, -39, 78, 78);
+            g.fillStyle = "#ffda7a";
+            g.fillRect(-19, -19, 38, 38);
           }
           g.restore();
         }
       },
-      down(p) { if(p.y<244&&p.x>534&&eyes>0){eyes--;preview=1.6;return}for (const c of cards) if (p.x > c.x && p.x < c.x + W && p.y > c.y && p.y < c.y + H) return flip(c); },
+      down(p) {
+        if (p.y < 244 && p.x > 534 && eyes > 0) {
+          eyes--;
+          preview = 1.6;
+          return;
+        }
+        for (const c of cards) if (p.x > c.x && p.x < c.x + W && p.y > c.y && p.y < c.y + H) return flip(c);
+      },
       hint() {
-        const c = first??cards.find((x) => !x.done && x.open === 0);
+        const c = first ?? cards.find((x) => !x.done && x.open === 0);
         if (!c) return;
         cards.filter((x) => x.w.id === c.w.id).forEach((x) => (x.flash = 1.4));
       },
       solve() {
         if (lock > 0) return;
-        if (first) { const m = cards.find((x) => x !== first && x.w.id === first!.w.id && !x.done); if (m) flip(m); return; }
-        const c = first??cards.find((x) => !x.done && x.open === 0);
+        if (first) {
+          const m = cards.find((x) => x !== first && x.w.id === first!.w.id && !x.done);
+          if (m) flip(m);
+          return;
+        }
+        const c = first ?? cards.find((x) => !x.done && x.open === 0);
         if (c) flip(c);
       },
     };
@@ -104,238 +207,543 @@ export const parejas: GameDef = mission({
 
 /* 13 ─ CONECTA: drag a line from each word to its picture ──────────────── */
 export const conecta: GameDef = mission({
-  id: "conecta", mechanic: "drag-match", name: { es: "Conecta y Aprende", en: "Connect & Learn" }, icon: "🔗",
-  howto: { es: "Conecta las palabras con sus dibujos. Ilumina todo el tablero sin cruzar los cables.", en: "Connect words to pictures. Light every tile without crossing wires." },
-  goal: 12, theme: "meadow",
+  id: "conecta",
+  mechanic: "drag-match",
+  name: { es: "Conecta y Aprende", en: "Connect & Learn" },
+  icon: "🔗",
+  howto: {
+    es: "Conecta las palabras con sus dibujos. Ilumina todo el tablero sin cruzar los cables.",
+    en: "Connect words to pictures. Light every tile without crossing wires.",
+  },
+  goal: 12,
+  theme: "meadow",
   make(ctx) {
-    const rank=tier(ctx),size=5+rank,unit=640/size,N=size*size
-    const X=(i:number)=>40+(i%size+.5)*unit,Y=(i:number)=>260+(Math.floor(i/size)+.5)*unit
-    const cell=(x:number,y:number)=>x<40||x>=680||y<260||y>=900?-1:Math.floor((x-40)/unit)+size*Math.floor((y-260)/unit)
-    const power=["#29e3c4","#ffae46","#87bcff","#fc86d5"]
-    let rd:Round,route:number[][]=[],paths:number[][]=[],live=-1,night=0,freeze=0,bonus=0,board=0,wait=0,cut=false
-    const barriers=new Set<number>(),valves=new Map<number,number>()
-    let surge=0,load=0,count=0
-    const ends=new Int16Array(N),owner=new Int16Array(N),paid=new Uint8Array(4)
-    const last=(a:number[])=>a[a.length-1]
-    function start(){
-      rd=ctx.round(4,{speak:false});ctx.setPrompt({say:T.match,es:T.match,en:"Light every tile"})
-      ends.fill(-1);owner.fill(-1);paid.fill(0);cut=false;night=0;live=-1;board++
-      const order=[]
-      for(let i=0;i<N;i++){
-        const row=Math.floor(i/size),col=row%2?size-1-i%size:i%size
-        order.push(board%2?row*size+col:col*size+row)
+    const rank = tier(ctx),
+      size = 5 + rank,
+      unit = 640 / size,
+      N = size * size;
+    const X = (i: number) => 40 + ((i % size) + 0.5) * unit,
+      Y = (i: number) => 260 + (Math.floor(i / size) + 0.5) * unit;
+    const cell = (x: number, y: number) =>
+      x < 40 || x >= 680 || y < 260 || y >= 900 ? -1 : Math.floor((x - 40) / unit) + size * Math.floor((y - 260) / unit);
+    const power = ["#29e3c4", "#ffae46", "#87bcff", "#fc86d5"];
+    let rd: Round,
+      route: number[][] = [],
+      paths: number[][] = [],
+      live = -1,
+      night = 0,
+      freeze = 0,
+      bonus = 0,
+      board = 0,
+      wait = 0,
+      cut = false;
+    const barriers = new Set<number>(),
+      valves = new Map<number, number>();
+    let surge = 0,
+      load = 0,
+      count = 0;
+    const ends = new Int16Array(N),
+      owner = new Int16Array(N),
+      paid = new Uint8Array(4);
+    const last = (a: number[]) => a[a.length - 1];
+    function start() {
+      rd = ctx.round(4, { speak: false });
+      ctx.setPrompt({ say: T.match, es: T.match, en: "Light every tile" });
+      ends.fill(-1);
+      owner.fill(-1);
+      paid.fill(0);
+      cut = false;
+      night = 0;
+      live = -1;
+      board++;
+      const order = [];
+      for (let i = 0; i < N; i++) {
+        const row = Math.floor(i / size),
+          col = row % 2 ? size - 1 - (i % size) : i % size;
+        order.push(board % 2 ? row * size + col : col * size + row);
       }
-      barriers.clear();valves.clear();load=count=surge=0
-      if(board%3===0)order.reverse()
-      if(board%3===2)for(let k=0;k<N;k++)order[k]=Math.floor(order[k]/size)*size+size-1-order[k]%size
-      if(board>1){
-        barriers.add(order.shift()!);barriers.add(order.pop()!)
-        for(const j of barriers)owner[j]=-2
+      barriers.clear();
+      valves.clear();
+      load = count = surge = 0;
+      if (board % 3 === 0) order.reverse();
+      if (board % 3 === 2)
+        for (let k = 0; k < N; k++) order[k] = Math.floor(order[k] / size) * size + size - 1 - (order[k] % size);
+      if (board > 1) {
+        barriers.add(order.shift()!);
+        barriers.add(order.pop()!);
+        for (const j of barriers) owner[j] = -2;
       }
-      paths=[];route=[]
-      for(let i=0;i<4;i++){
-        const a=order.slice(Math.floor(i*order.length/4),Math.floor((i+1)*order.length/4))
-        if(board>=3&&a.length>3)valves.set(a[2],a[1])
-        route.push(a);paths.push([]);ends[a[0]]=i;ends[last(a)]=i+4
+      paths = [];
+      route = [];
+      for (let i = 0; i < 4; i++) {
+        const a = order.slice(Math.floor((i * order.length) / 4), Math.floor(((i + 1) * order.length) / 4));
+        if (board >= 3 && a.length > 3) valves.set(a[2], a[1]);
+        route.push(a);
+        paths.push([]);
+        ends[a[0]] = i;
+        ends[last(a)] = i + 4;
       }
     }
-    ctx.goal=Math.max(28,Math.ceil(ctx.goal/4)*4);start();ctx.manualEnd=true
-    onSurge(ctx,()=>{freeze=12;night=0})
-    function clear(i:number){
-      for(const j of paths[i]){owner[j]=-1;count--}
-      paths[i].length=0
-    }
-    function trace(j:number){
-      if(j<0||live<0||owner[j]===-2)return
-      const i=live,p=paths[i],k=last(p)
-      if(j===k)return
-      if(owner[j]===i){while(last(p)!==j){owner[p.pop()!]=-1;count--}cut=true;return}
-      if(Math.abs(j%size-k%size)+Math.abs(Math.floor(j/size)-Math.floor(k/size))!==1)return
-      if(owner[j]>=0)return
-      if(valves.has(j)&&valves.get(j)!==k){ctx.fx.popup(X(j),Y(j),"entrada","#ffc444");return}
-      if(ends[j]>=0&&ends[j]!==i+4){
-        if(ends[j]>=4){ctx.answer(false,X(j),Y(j),rd.options[i]);clear(i);live=-1;cut=true}
-        return
+    ctx.goal = Math.max(28, Math.ceil(ctx.goal / 4) * 4);
+    start();
+    ctx.manualEnd = true;
+    onSurge(ctx, () => {
+      freeze = 12;
+      night = 0;
+    });
+    function clear(i: number) {
+      for (const j of paths[i]) {
+        owner[j] = -1;
+        count--;
       }
-      p.push(j);owner[j]=i;count++
-      if(ends[j]===i+4){
-        if(!paid[i]){
-          if(++load===3&&!cut){freeze=4;bonus++;ctx.extraCoins++;ctx.fx.popup(360,545,"¡cadena!","#fdc45c")}
-          if(load>=4&&surge>0&&cut)night+=.12
-          surge=2;ctx.answer(true,X(j),Y(j),rd.options[i]);paid[i]=1;night=Math.max(0,night-.12)}
-        live=-1
-        if(owner.indexOf(-1)<0&&paths.every((q,h)=>last(q)===last(route[h]))){
-          if(!cut){bonus+=3;ctx.extraCoins+=3;ctx.fx.popup(360,520,"¡cadena! +3","#fff")}
-          wait=1.25;ctx.fx.confetti(720)
+      paths[i].length = 0;
+    }
+    function trace(j: number) {
+      if (j < 0 || live < 0 || owner[j] === -2) return;
+      const i = live,
+        p = paths[i],
+        k = last(p);
+      if (j === k) return;
+      if (owner[j] === i) {
+        while (last(p) !== j) {
+          owner[p.pop()!] = -1;
+          count--;
+        }
+        cut = true;
+        return;
+      }
+      if (Math.abs((j % size) - (k % size)) + Math.abs(Math.floor(j / size) - Math.floor(k / size)) !== 1) return;
+      if (owner[j] >= 0) return;
+      if (valves.has(j) && valves.get(j) !== k) {
+        ctx.fx.popup(X(j), Y(j), "entrada", "#ffc444");
+        return;
+      }
+      if (ends[j] >= 0 && ends[j] !== i + 4) {
+        if (ends[j] >= 4) {
+          ctx.answer(false, X(j), Y(j), rd.options[i]);
+          clear(i);
+          live = -1;
+          cut = true;
+        }
+        return;
+      }
+      p.push(j);
+      owner[j] = i;
+      count++;
+      if (ends[j] === i + 4) {
+        if (!paid[i]) {
+          if (++load === 3 && !cut) {
+            freeze = 4;
+            bonus++;
+            ctx.extraCoins++;
+            ctx.fx.popup(360, 545, "¡cadena!", "#fdc45c");
+          }
+          if (load >= 4 && surge > 0 && cut) night += 0.12;
+          surge = 2;
+          ctx.answer(true, X(j), Y(j), rd.options[i]);
+          paid[i] = 1;
+          night = Math.max(0, night - 0.12);
+        }
+        live = -1;
+        if (owner.indexOf(-1) < 0 && paths.every((q, h) => last(q) === last(route[h]))) {
+          if (!cut) {
+            bonus += 3;
+            ctx.extraCoins += 3;
+            ctx.fx.popup(360, 520, "¡cadena! +3", "#fff");
+          }
+          wait = 1.25;
+          ctx.fx.confetti(720);
         }
       }
     }
-    function begin(j:number){
-      if(j<0||wait>0)return
-      const i=ends[j]
-      if(i>=0&&i<4){
-        if(live>=0&&live!==i)clear(live)
-        if(paths[i].length)cut=true
-        clear(i);live=i;paths[i].push(j);owner[j]=i;count++;ctx.say(rd.options[i].es)
-      }else trace(j)
+    function begin(j: number) {
+      if (j < 0 || wait > 0) return;
+      const i = ends[j];
+      if (i >= 0 && i < 4) {
+        if (live >= 0 && live !== i) clear(live);
+        if (paths[i].length) cut = true;
+        clear(i);
+        live = i;
+        paths[i].push(j);
+        owner[j] = i;
+        count++;
+        ctx.say(rd.options[i].es);
+      } else trace(j);
     }
     return {
-      update(dt){
-        if(wait>0){if((wait-=dt)<=0){if(ctx.progress>=ctx.goal)ctx.finish(true);else start()}return}
-        surge-=dt;if((freeze-=dt)<=0)night+=dt/(50+rank*5)
-        if(night>=1){night=0;ctx.hurt(360,490)}
+      update(dt) {
+        if (wait > 0) {
+          if ((wait -= dt) <= 0) {
+            if (ctx.progress >= ctx.goal) ctx.finish(true);
+            else start();
+          }
+          return;
+        }
+        surge -= dt;
+        if ((freeze -= dt) <= 0) night += dt / (50 + rank * 5);
+        if (night >= 1) {
+          night = 0;
+          ctx.hurt(360, 490);
+        }
       },
-      draw(g){
-        g.fillStyle="#0b162e";g.fillRect(0,0,720,1000)
-        txt(g,wait>0?"¡luz!":owner.includes(-1)?"Luz   "+count+" / "+(N-barriers.size)+"    +"+bonus:"conecta",360,221,{size:26,color:"#b2ffed"})
-        for(let j=0;j<N;j++){
-          const x=X(j),y=Y(j),e=ends[j]
-          g.fillStyle=owner[j]>=0?"#244960":night>j/N?"#101b31":"#203256"
-          rr(g,x-unit/2+2,y-unit/2+2,unit-4,unit-4,11);g.fill()
-          if(owner[j]===-2){g.fillStyle="#748392";g.fillRect(x-25,y-26,50,48);g.fillStyle="#0e2134";g.fillRect(x-11,y,22,22);continue}
-          if(valves.has(j)){const d=j-valves.get(j)!;txt(g,d===1?"→":d===-1?"←":d>0?"↓":"↑",x,y,{size:32,color:"#f4dd7b"})}
-          if(e>=0){g.fillStyle=e<4?"#ffdc8c":"#e2f4ff";rr(g,x-unit*.46,y-unit*.46,unit*.92,unit*.92,14);g.fill()
-            const w=rd.options[e%4];ctx.item(g,w,e<4?"p2w":w.emoji?"w2p":"w2e",x,y,unit*.59)}
+      draw(g) {
+        g.fillStyle = "#0b162e";
+        g.fillRect(0, 0, 720, 1000);
+        txt(
+          g,
+          wait > 0
+            ? "¡luz!"
+            : owner.includes(-1)
+              ? "Luz   " + count + " / " + (N - barriers.size) + "    +" + bonus
+              : "conecta",
+          360,
+          221,
+          { size: 26, color: "#b2ffed" },
+        );
+        for (let j = 0; j < N; j++) {
+          const x = X(j),
+            y = Y(j),
+            e = ends[j];
+          g.fillStyle = owner[j] >= 0 ? "#244960" : night > j / N ? "#101b31" : "#203256";
+          rr(g, x - unit / 2 + 2, y - unit / 2 + 2, unit - 4, unit - 4, 11);
+          g.fill();
+          if (owner[j] === -2) {
+            g.fillStyle = "#748392";
+            g.fillRect(x - 25, y - 26, 50, 48);
+            g.fillStyle = "#0e2134";
+            g.fillRect(x - 11, y, 22, 22);
+            continue;
+          }
+          if (valves.has(j)) {
+            const d = j - valves.get(j)!;
+            txt(g, d === 1 ? "→" : d === -1 ? "←" : d > 0 ? "↓" : "↑", x, y, { size: 32, color: "#f4dd7b" });
+          }
+          if (e >= 0) {
+            g.fillStyle = e < 4 ? "#ffdc8c" : "#e2f4ff";
+            rr(g, x - unit * 0.46, y - unit * 0.46, unit * 0.92, unit * 0.92, 14);
+            g.fill();
+            const w = rd.options[e % 4];
+            ctx.item(g, w, e < 4 ? "p2w" : w.emoji ? "w2p" : "w2e", x, y, unit * 0.59);
+          }
         }
-        for(let i=0;i<4;i++){
-          const a=ctx.hintOn||freeze>0?route[i]:paths[i]
-          g.strokeStyle=power[i];g.lineWidth=10;g.lineJoin="round";g.beginPath()
-          for(let h=0;h<a.length;h++){const j=a[h];g.lineTo(X(j),Y(j)+(ends[j]>=0?unit*.37:0))}
-          g.stroke()
+        for (let i = 0; i < 4; i++) {
+          const a = ctx.hintOn || freeze > 0 ? route[i] : paths[i];
+          g.strokeStyle = power[i];
+          g.lineWidth = 10;
+          g.lineJoin = "round";
+          g.beginPath();
+          for (let h = 0; h < a.length; h++) {
+            const j = a[h];
+            g.lineTo(X(j), Y(j) + (ends[j] >= 0 ? unit * 0.37 : 0));
+          }
+          g.stroke();
         }
-        if(load===3&&surge>0&&cut)txt(g,"¡sobrecarga!",360,914,{size:22,color:"#ff9e35"})
-        g.fillStyle="#fc784d";g.fillRect(40,928,night*640,10)
+        if (load === 3 && surge > 0 && cut) txt(g, "¡sobrecarga!", 360, 914, { size: 22, color: "#ff9e35" });
+        g.fillStyle = "#fc784d";
+        g.fillRect(40, 928, night * 640, 10);
       },
-      down(p){begin(cell(p.x,p.y))},
-      move(p){if(ctx.ptr.down&&live>=0){
-        const j=cell(p.x,p.y),k=last(paths[live])
-        if(j>=0&&j!==k&&(j%size===k%size||Math.floor(j/size)===Math.floor(k/size))){
-          const inc=(j%size===k%size?size:1)*Math.sign(j-k)
-          for(let h=k+inc;h!==j+inc&&live>=0;h+=inc){trace(h);if(live>=0&&last(paths[live])!==h)break}
+      down(p) {
+        begin(cell(p.x, p.y));
+      },
+      move(p) {
+        if (ctx.ptr.down && live >= 0) {
+          const j = cell(p.x, p.y),
+            k = last(paths[live]);
+          if (j >= 0 && j !== k && (j % size === k % size || Math.floor(j / size) === Math.floor(k / size))) {
+            const inc = (j % size === k % size ? size : 1) * Math.sign(j - k);
+            for (let h = k + inc; h !== j + inc && live >= 0; h += inc) {
+              trace(h);
+              if (live >= 0 && last(paths[live]) !== h) break;
+            }
+          }
         }
-      }},
-      up(p){trace(cell(p.x,p.y))},
-      hint(){freeze=6},
-      solve(){
-        if(wait>0)return
-        if(live<0){const i=paths.findIndex((a,k)=>last(a)!==last(route[k]));if(i>=0)begin(route[i][0]);else if(owner.includes(-1))for(let k=0;k<4;k++)clear(k)}
-        else trace(route[live][paths[live].length])
-      }
-    }
+      },
+      up(p) {
+        trace(cell(p.x, p.y));
+      },
+      hint() {
+        freeze = 6;
+      },
+      solve() {
+        if (wait > 0) return;
+        if (live < 0) {
+          const i = paths.findIndex((a, k) => last(a) !== last(route[k]));
+          if (i >= 0) begin(route[i][0]);
+          else if (owner.includes(-1)) for (let k = 0; k < 4; k++) clear(k);
+        } else trace(route[live][paths[live].length]);
+      },
+    };
   },
 });
 
 /* 14 ─ DELETREA: build the heard word from scrambled letters ────────────── */
 export const deletrea: GameDef = mission({
-  id: "deletrea", mechanic: "spell", name: { es: "Deletrea la Palabra", en: "Spell the Word" }, icon: "🔤",
+  id: "deletrea",
+  mechanic: "spell",
+  name: { es: "Deletrea la Palabra", en: "Spell the Word" },
+  icon: "🔤",
   howto: { es: "Escucha la palabra. Toca las letras en orden.", en: "Listen to the word. Tap the letters in order." },
-  goal: 8, theme: "castle",
+  goal: 8,
+  theme: "castle",
   make(ctx) {
     type Tile = { ch: string; x: number; y: number; used: boolean; shake: number };
-    let rd!: Round, word: string[] = [], filled = 0, tiles: Tile[] = [], wr = 0, wait = 0, reveal = false;
-    const rank=tier(ctx);
-    const suit=uniform()
-    let boostJump=0,leap=false,flame=0,trap=0,light=0;let runner=66,feet=852,target:Tile|undefined,cargo:Tile|undefined,travel=0,from=66,floor=852,stone=0,veil=0,boost=0,relics=0,guard=0
-    onSurge(ctx,()=>{boost=7;stone=0})
-    function move(x:Tile){target=x;travel=0;from=runner;floor=feet}
-    
-    const pool=ctx.pool(),short=pool.filter(w=>!w.es.includes(" ")&&w.es.length<=8&&w.es.length>=3);
-    const eligible=short.length?short:pool;
-    let cooling=0;
+    let rd!: Round,
+      word: string[] = [],
+      filled = 0,
+      tiles: Tile[] = [],
+      wr = 0,
+      wait = 0,
+      reveal = false;
+    const rank = tier(ctx);
+    const suit = uniform();
+    let boostJump = 0,
+      leap = false,
+      flame = 0,
+      trap = 0,
+      light = 0;
+    let runner = 66,
+      feet = 852,
+      target: Tile | undefined,
+      cargo: Tile | undefined,
+      travel = 0,
+      from = 66,
+      floor = 852,
+      stone = 0,
+      veil = 0,
+      boost = 0,
+      relics = 0,
+      guard = 0;
+    onSurge(ctx, () => {
+      boost = 7;
+      stone = 0;
+    });
+    function move(x: Tile) {
+      target = x;
+      travel = 0;
+      from = runner;
+      floor = feet;
+    }
+
+    const pool = ctx.pool(),
+      short = pool.filter((w) => !w.es.includes(" ") && w.es.length <= 8 && w.es.length >= 3);
+    const eligible = short.length ? short : pool;
+    let cooling = 0;
     const spawn = () => {
       rd = ctx.round(1, { mode: "p2w", from: eligible });
-      word = Array.from(rd.target.es.replace(/\s/g,""));
-      trap=0;flame=0;light=0;stone=0;runner=66;feet=852;guard=0;
-      const keys=word.slice();
-      for(let i=0;i<rank && keys.length<10;i++)keys.push("rst"[i]);
-      filled = 0; wr = 0; reveal = false;
-      const per = Math.min(keys.length,Math.max(5,Math.ceil(keys.length/3))), rows = Math.ceil(word.length / per);
+      word = Array.from(rd.target.es.replace(/\s/g, ""));
+      trap = 0;
+      flame = 0;
+      light = 0;
+      stone = 0;
+      runner = 66;
+      feet = 852;
+      guard = 0;
+      const keys = word.slice();
+      for (let i = 0; i < rank && keys.length < 10; i++) keys.push("rst"[i]);
+      filled = 0;
+      wr = 0;
+      reveal = false;
+      const per = Math.min(keys.length, Math.max(5, Math.ceil(keys.length / 3))),
+        rows = Math.ceil(word.length / per);
       tiles = shuffle(keys.map((ch, i) => ({ ch, i }))).map((o, k) => {
-        const row = Math.floor(k / per), inRow = Math.min(per, keys.length - row * per), col = k % per;
-        return { ch: o.ch, x: 360 + (col - (inRow - 1) / 2) * Math.min(112,676/per), y: 640 + row * 182, used: false, shake: 0 };
+        const row = Math.floor(k / per),
+          inRow = Math.min(per, keys.length - row * per),
+          col = k % per;
+        return {
+          ch: o.ch,
+          x: 360 + (col - (inRow - 1) / 2) * Math.min(112, 676 / per),
+          y: 640 + row * 182,
+          used: false,
+          shake: 0,
+        };
       });
       void rows;
     };
     spawn();
     const tap = (t: Tile) => {
-      if (ctx.over || cooling>0 || wait > 0 || t.used || reveal) return;
+      if (ctx.over || cooling > 0 || wait > 0 || t.used || reveal) return;
       if (t.ch === word[filled]) {
-        stone=Math.max(0,stone-.025);cooling=.1; t.used = true; filled++; ctx.sfx("pop");
-        if (filled >= word.length) { ctx.say(rd.target.es); ctx.answer(true, 360, 520); if(stone<.55){relics++;ctx.extraCoins++;ctx.fx.popup(360,445,"tesoro +1","#ffd03c")}wait = 1.1; }
+        stone = Math.max(0, stone - 0.025);
+        cooling = 0.1;
+        t.used = true;
+        filled++;
+        ctx.sfx("pop");
+        if (filled >= word.length) {
+          ctx.say(rd.target.es);
+          ctx.answer(true, 360, 520);
+          if (stone < 0.55) {
+            relics++;
+            ctx.extraCoins++;
+            ctx.fx.popup(360, 445, "tesoro +1", "#ffd03c");
+          }
+          wait = 1.1;
+        }
       } else {
-        guard=3;stone=.1;t.shake = 0.4; wr++; ctx.sfx("bad");
-        ctx.answer(false,t.x,t.y); cooling=.6;
+        guard = 3;
+        stone = 0.1;
+        t.shake = 0.4;
+        wr++;
+        ctx.sfx("bad");
+        ctx.answer(false, t.x, t.y);
+        cooling = 0.6;
       }
     };
     return {
       update(dt) {
-        cooling-=dt;guard-=dt;light-=dt;boostJump-=dt
-        if(wait<=0&&boost<=0){
-          trap+=dt
-          if(trap>=3.8){trap=0;flame=(flame+1)%tiles.length;ctx.sfx("tick")}
-        }veil-=dt;boost-=dt
-        if(wait<=0&&boost<=0){
-          stone+=dt*(guard>0?1.6:1)/(17-rank*2)
-          if(stone>=1){ctx.hurt(runner,feet-50);stone=0;guard=0}
-          if(rank>0&&veil<=0&&stone>.3&&stone<.34){veil=5;ctx.sfx("tick")}
+        cooling -= dt;
+        guard -= dt;
+        light -= dt;
+        boostJump -= dt;
+        if (wait <= 0 && boost <= 0) {
+          trap += dt;
+          if (trap >= 3.8) {
+            trap = 0;
+            flame = (flame + 1) % tiles.length;
+            ctx.sfx("tick");
+          }
         }
-        if(target){
-          const u=travel=Math.min(1,travel+dt*(boost>0?4:cargo?2.55:3.3))
-          runner=from+((cargo?360:target.x)-from)*u
-          feet=floor+((cargo?548:target.y+33)-floor)*u-Math.sin(u*Math.PI)*(cargo?70:leap?235:142)
-          if(u>=1){
-            if(!cargo&&tiles[flame]===target&&trap>=2.65&&trap<3.72&&!leap&&boost<=0){
-              ctx.hurt(runner,feet-40);target=undefined;trap=0;return
+        veil -= dt;
+        boost -= dt;
+        if (wait <= 0 && boost <= 0) {
+          stone += (dt * (guard > 0 ? 1.6 : 1)) / (17 - rank * 2);
+          if (stone >= 1) {
+            ctx.hurt(runner, feet - 50);
+            stone = 0;
+            guard = 0;
+          }
+          if (rank > 0 && veil <= 0 && stone > 0.3 && stone < 0.34) {
+            veil = 5;
+            ctx.sfx("tick");
+          }
+        }
+        if (target) {
+          const u = (travel = Math.min(1, travel + dt * (boost > 0 ? 4 : cargo ? 2.55 : 3.3)));
+          runner = from + ((cargo ? 360 : target.x) - from) * u;
+          feet = floor + ((cargo ? 548 : target.y + 33) - floor) * u - Math.sin(u * Math.PI) * (cargo ? 70 : leap ? 235 : 142);
+          if (u >= 1) {
+            if (!cargo && tiles[flame] === target && trap >= 2.65 && trap < 3.72 && !leap && boost <= 0) {
+              ctx.hurt(runner, feet - 40);
+              target = undefined;
+              trap = 0;
+              return;
             }
-            if(cargo){const tile=cargo;cargo=target=undefined;tap(tile)}
-            else{cargo=target;move(cargo);ctx.sfx("flip")}
+            if (cargo) {
+              const tile = cargo;
+              cargo = target = undefined;
+              tap(tile);
+            } else {
+              cargo = target;
+              move(cargo);
+              ctx.sfx("flip");
+            }
           }
         }
         for (const t of tiles) t.shake = Math.max(0, t.shake - dt);
-        if (wait > 0) { wait -= dt; if (wait <= 0 && !ctx.over) spawn(); }
+        if (wait > 0) {
+          wait -= dt;
+          if (wait <= 0 && !ctx.over) spawn();
+        }
       },
       draw(g) {
         backdrop(g, ctx.W, ctx.H, "castle", ctx.t);
         card(g, 210, 215, 300, 230, { fill: "#ffffff", fill2: "#e8efff", r: 40 });
-        ctx.item(g,rd.target,rd.target.emoji?"w2p":"w2e",360,330,142);
-        g.fillStyle="#291832";g.fillRect(0,898,720,102)
-        g.fillStyle=rd.target.es.includes("agua")?"#09bcde":"#ff6228"
-        for(let i=0;i<24;i++){const h=20+stone*49+14*Math.sin(i*3+ctx.t*6);g.fillRect(30*i,998-h,31,h)}
-        const bx=38+640*stone
-        g.fillStyle="#331d21";g.beginPath();g.arc(bx,924,35,0,6.29);g.fill()
-        g.save();g.translate(bx,924);g.rotate(stone*26);g.strokeStyle="#e1aa6d";g.lineWidth=7;g.strokeRect(-18,-18,36,36);g.restore()
-        txt(g,guard>0?"¡guardián!":"¡corre!  ×"+relics,360,470,{size:26,color:"#ffdb75",stroke:"#291832",sw:6})
-        for(let i=0;i<word.length;i++){g.fillStyle="#b88058";g.fillRect(222+i*266/word.length,209,12,166*(1-filled/word.length))}
-        
-        g.strokeStyle="#32d6c5";g.lineWidth=10;g.beginPath();g.arc(360,332,101,-1.57,6.28*filled/word.length-1.57);g.stroke();
-        const gap = 5, sw = Math.min(76,690/word.length-gap), tot = word.length * (sw + gap) - gap;
+        ctx.item(g, rd.target, rd.target.emoji ? "w2p" : "w2e", 360, 330, 142);
+        g.fillStyle = "#291832";
+        g.fillRect(0, 898, 720, 102);
+        g.fillStyle = rd.target.es.includes("agua") ? "#09bcde" : "#ff6228";
+        for (let i = 0; i < 24; i++) {
+          const h = 20 + stone * 49 + 14 * Math.sin(i * 3 + ctx.t * 6);
+          g.fillRect(30 * i, 998 - h, 31, h);
+        }
+        const bx = 38 + 640 * stone;
+        g.fillStyle = "#331d21";
+        g.beginPath();
+        g.arc(bx, 924, 35, 0, 6.29);
+        g.fill();
+        g.save();
+        g.translate(bx, 924);
+        g.rotate(stone * 26);
+        g.strokeStyle = "#e1aa6d";
+        g.lineWidth = 7;
+        g.strokeRect(-18, -18, 36, 36);
+        g.restore();
+        txt(g, guard > 0 ? "¡guardián!" : "¡corre!  ×" + relics, 360, 470, {
+          size: 26,
+          color: "#ffdb75",
+          stroke: "#291832",
+          sw: 6,
+        });
+        for (let i = 0; i < word.length; i++) {
+          g.fillStyle = "#b88058";
+          g.fillRect(222 + (i * 266) / word.length, 209, 12, 166 * (1 - filled / word.length));
+        }
+
+        g.strokeStyle = "#32d6c5";
+        g.lineWidth = 10;
+        g.beginPath();
+        g.arc(360, 332, 101, -1.57, (6.28 * filled) / word.length - 1.57);
+        g.stroke();
+        const gap = 5,
+          sw = Math.min(76, 690 / word.length - gap),
+          tot = word.length * (sw + gap) - gap;
         word.forEach((ch, i) => {
           const x = 360 - tot / 2 + i * (sw + gap);
-          card(g, x, 500, sw, 92, { fill: i < filled ? "#d6f5dc" : "#ffffff", fill2: i < filled ? "#8fdca0" : "#dbe5f7", r: 18, shadow: 4 });
-          if (i < filled) txt(g, ch, x + sw / 2, 548, { size: Math.min(58,sw), color: reveal ? "#c0392b" : "#1f6b3a" });
+          card(g, x, 500, sw, 92, {
+            fill: i < filled ? "#d6f5dc" : "#ffffff",
+            fill2: i < filled ? "#8fdca0" : "#dbe5f7",
+            r: 18,
+            shadow: 4,
+          });
+          if (i < filled) txt(g, ch, x + sw / 2, 548, { size: Math.min(58, sw), color: reveal ? "#c0392b" : "#1f6b3a" });
         });
         const next = tiles.find((t) => !t.used && t.ch === word[filled]);
         for (const t of tiles) {
-          g.fillStyle="#5b3631";g.fillRect(t.x-50,t.y+44,100,19);g.fillStyle="#ce8654";g.fillRect(t.x-50,t.y+44,100,6)
-          if (t.used||t===cargo) continue;
+          g.fillStyle = "#5b3631";
+          g.fillRect(t.x - 50, t.y + 44, 100, 19);
+          g.fillStyle = "#ce8654";
+          g.fillRect(t.x - 50, t.y + 44, 100, 6);
+          if (t.used || t === cargo) continue;
           const sx = t.shake > 0 ? Math.sin(t.shake * 60) * 8 : 0;
-          card(g, t.x - 46 + sx, t.y - 46, 92, 92, { fill: "#ffe9a8", fill2: "#ffc94d", r: 22, glow: ctx.hintOn && t === next ? "#ffd93d" : undefined });
-          if(tiles[flame]===t&&trap>1.8&&boost<=0){
-            g.fillStyle=trap<2.65?"#ffdc68":"#ff6325";g.fillRect(t.x-45,t.y+35,90,9)
-            txt(g,trap<2.65?"¡calor!":"¡fuego!",t.x,t.y-58,{size:21,color:"#fff",stroke:"#792321",sw:5})
+          card(g, t.x - 46 + sx, t.y - 46, 92, 92, {
+            fill: "#ffe9a8",
+            fill2: "#ffc94d",
+            r: 22,
+            glow: ctx.hintOn && t === next ? "#ffd93d" : undefined,
+          });
+          if (tiles[flame] === t && trap > 1.8 && boost <= 0) {
+            g.fillStyle = trap < 2.65 ? "#ffdc68" : "#ff6325";
+            g.fillRect(t.x - 45, t.y + 35, 90, 9);
+            txt(g, trap < 2.65 ? "¡calor!" : "¡fuego!", t.x, t.y - 58, { size: 21, color: "#fff", stroke: "#792321", sw: 5 });
           }
-          if(veil<4||ctx.hintOn||light>0)txt(g, t.ch, t.x + sx, t.y + 3, { size: 60, color: "#5a3a00" });
+          if (veil < 4 || ctx.hintOn || light > 0) txt(g, t.ch, t.x + sx, t.y + 3, { size: 60, color: "#5a3a00" });
         }
-        txt(g,boostJump<=0?"↑ salto":"↑ "+Math.ceil(boostJump),613,361,{size:26,color:"#fff",stroke:"#192342",sw:5})
-        if(guard>0)person(g,61+stone*508,875,.85,suit,ctx.t*6,{walk:1,face:1})
-        person(g,runner,feet,.65,suit,ctx.t*3,{walk:target?1:0,face:runner<from?-1:1})
-        if(cargo)txt(g,cargo.ch,runner,feet-96,{size:38,color:"#ffea8a",stroke:"#2d1520",sw:7})
+        txt(g, boostJump <= 0 ? "↑ salto" : "↑ " + Math.ceil(boostJump), 613, 361, {
+          size: 26,
+          color: "#fff",
+          stroke: "#192342",
+          sw: 5,
+        });
+        if (guard > 0) person(g, 61 + stone * 508, 875, 0.85, suit, ctx.t * 6, { walk: 1, face: 1 });
+        person(g, runner, feet, 0.65, suit, ctx.t * 3, { walk: target ? 1 : 0, face: runner < from ? -1 : 1 });
+        if (cargo) txt(g, cargo.ch, runner, feet - 96, { size: 38, color: "#ffea8a", stroke: "#2d1520", sw: 7 });
       },
-      down(p) { if(p.y<470&&p.x>507&&boostJump<=0){leap=true;light=3;boostJump=4;ctx.sfx("jump");return}
-        if(target||cooling>0||wait>0)return;leap=light>0;const t = tiles.find((q) => !q.used && Math.abs(p.x - q.x) < 46 && Math.abs(p.y - q.y) < 46); if(t)move(t); },
+      down(p) {
+        if (p.y < 470 && p.x > 507 && boostJump <= 0) {
+          leap = true;
+          light = 3;
+          boostJump = 4;
+          ctx.sfx("jump");
+          return;
+        }
+        if (target || cooling > 0 || wait > 0) return;
+        leap = light > 0;
+        const t = tiles.find((q) => !q.used && Math.abs(p.x - q.x) < 46 && Math.abs(p.y - q.y) < 46);
+        if (t) move(t);
+      },
       solve() {
         const t = tiles.find((x) => !x.used && x.ch === word[filled]);
-        if(!target&&t===tiles[flame]&&trap>2.15&&light<=0&&boost<=0)return;return !target&&t && cooling<=0 && !reveal && wait <= 0 ? { x: t.x, y: t.y } : undefined;
+        if (!target && t === tiles[flame] && trap > 2.15 && light <= 0 && boost <= 0) return;
+        return !target && t && cooling <= 0 && !reveal && wait <= 0 ? { x: t.x, y: t.y } : undefined;
       },
     };
   },
@@ -343,95 +751,239 @@ export const deletrea: GameDef = mission({
 
 /* 15 ─ BANDEJAS: sort each word into the right basket ───────────────────── */
 export const bandejas: GameDef = mission({
-  id: "bandejas", mechanic: "sort-bins", name: { es: "Ordena el Mercado", en: "Sort the Market" }, icon: "🧺",
-  howto: { es: "Lleva cada pedido al cliente antes de que se acabe su paciencia.", en: "Drag each order to its customer before patience runs out." },
-  goal: 10, theme: "sunset",
+  id: "bandejas",
+  mechanic: "sort-bins",
+  name: { es: "Ordena el Mercado", en: "Sort the Market" },
+  icon: "🧺",
+  howto: {
+    es: "Lleva cada pedido al cliente antes de que se acabe su paciencia.",
+    en: "Drag each order to its customer before patience runs out.",
+  },
+  goal: 10,
+  theme: "sunset",
   make(ctx) {
-    const rank=tier(ctx),timer=[0,0,0],suit=uniform()
-    ctx.goal=Math.max(ctx.goal,18)
-    let speed=1,counter=0,blocked=-1,day=0
-    let wave:Round,hot=0,chain=0,cash=0,freeze=0,held=-1,arm=0,served=-1,elapsed=0,receipt=0
-    const order=[0,1,2],qty=[1,1,1],x=[0,0,0],y=[0,0,0],age=[0,0,0]
-    function deal(){
-      day++;blocked=day%3===0?1:-1;wave=ctx.round(3,{speak:false})
-      order.splice(0,3,...shuffle([0,1,2]))
-      for(let i=0;i<3;i++){
-        qty[i]=i>=ctx.goal-ctx.progress?0:Math.min(4,1+(i===1?rank:0)+((i+day)%3))
-        timer[i]=1;age[i]=0
+    const rank = tier(ctx),
+      timer = [0, 0, 0],
+      suit = uniform();
+    ctx.goal = Math.max(ctx.goal, 18);
+    let speed = 1,
+      counter = 0,
+      blocked = -1,
+      day = 0;
+    let wave: Round,
+      hot = 0,
+      chain = 0,
+      cash = 0,
+      freeze = 0,
+      held = -1,
+      arm = 0,
+      served = -1,
+      elapsed = 0,
+      receipt = 0;
+    const order = [0, 1, 2],
+      qty = [1, 1, 1],
+      x = [0, 0, 0],
+      y = [0, 0, 0],
+      age = [0, 0, 0];
+    function deal() {
+      day++;
+      blocked = day % 3 === 0 ? 1 : -1;
+      wave = ctx.round(3, { speak: false });
+      order.splice(0, 3, ...shuffle([0, 1, 2]));
+      for (let i = 0; i < 3; i++) {
+        qty[i] = i >= ctx.goal - ctx.progress ? 0 : Math.min(4, 1 + (i === 1 ? rank : 0) + ((i + day) % 3));
+        timer[i] = 1;
+        age[i] = 0;
       }
-      ctx.say(wave.options[0].es)
+      ctx.say(wave.options[0].es);
     }
-    deal()
-    onSurge(ctx,()=>{freeze=9;timer.fill(1);age.fill(0)})
-    function serve(i:number){
-      const j=held;held=-1
-      if(j<0||i<0||i>2||!qty[i]||!qty[j])return
-      if(i===blocked){blocked=-1;ctx.fx.burst(360,380,"#ffb142",26);ctx.sfx("pop");return}
-      if(i!==j){chain=0;timer[i]=1;ctx.answer(false,120+i*240,355,wave.options[i]);arm=.5;return}
-      if(age[j]>1){ctx.hurt(x[j],y[j]);age[j]=0;chain=0;return}
-      age[j]=0;served=i;arm=.76/speed
-      receipt=(timer[i]>.5?3:1)*(hot>0?2:1)*(chain>=4?2:1)
-      timer[i]=1;cash+=receipt;counter+=receipt
-      if(--qty[i]===0){
-        chain++;ctx.answer(true,120+i*240,385,wave.options[i]);ctx.extraCoins+=Math.floor(receipt/3)
-        if(chain%4===0)freeze=4
-      }else ctx.sfx("good")
+    deal();
+    onSurge(ctx, () => {
+      freeze = 9;
+      timer.fill(1);
+      age.fill(0);
+    });
+    function serve(i: number) {
+      const j = held;
+      held = -1;
+      if (j < 0 || i < 0 || i > 2 || !qty[i] || !qty[j]) return;
+      if (i === blocked) {
+        blocked = -1;
+        ctx.fx.burst(360, 380, "#ffb142", 26);
+        ctx.sfx("pop");
+        return;
+      }
+      if (i !== j) {
+        chain = 0;
+        timer[i] = 1;
+        ctx.answer(false, 120 + i * 240, 355, wave.options[i]);
+        arm = 0.5;
+        return;
+      }
+      if (age[j] > 1) {
+        ctx.hurt(x[j], y[j]);
+        age[j] = 0;
+        chain = 0;
+        return;
+      }
+      age[j] = 0;
+      served = i;
+      arm = 0.76 / speed;
+      receipt = (timer[i] > 0.5 ? 3 : 1) * (hot > 0 ? 2 : 1) * (chain >= 4 ? 2 : 1);
+      timer[i] = 1;
+      cash += receipt;
+      counter += receipt;
+      if (--qty[i] === 0) {
+        chain++;
+        ctx.answer(true, 120 + i * 240, 385, wave.options[i]);
+        ctx.extraCoins += Math.floor(receipt / 3);
+        if (chain % 4 === 0) freeze = 4;
+      } else ctx.sfx("good");
     }
-    return{
-      update(dt){
-        if(arm>0){if((arm-=dt)<=0){served=-1;if(!qty.some(Boolean)&&ctx.progress<ctx.goal)deal()}return}
-        elapsed+=dt;hot=elapsed%35>20?1:0;freeze-=dt
-        for(let j=0;j<3;j++)if(qty[j]){
-          if(freeze<=0){
-            age[j]+=dt/(22-rank*3);if(age[j]>1.1)age[j]=0
-            timer[j]-=dt*(hot?1.5:1)/(27-rank*3)
-            if(timer[j]<=0){chain=0;timer.fill(1);age.fill(0);ctx.hurt(120+j*240,390);break}
+    return {
+      update(dt) {
+        if (arm > 0) {
+          if ((arm -= dt) <= 0) {
+            served = -1;
+            if (!qty.some(Boolean) && ctx.progress < ctx.goal) deal();
           }
-          if(j!==held&&(freeze<=0||!y[j])){
-            const k=order[j]
-            x[j]=k===1?360-223*Math.sin(elapsed*.65):k===0?175+77*Math.sin(elapsed):545+77*Math.sin(elapsed)
-            y[j]=k===1?820:606
+          return;
+        }
+        elapsed += dt;
+        hot = elapsed % 35 > 20 ? 1 : 0;
+        freeze -= dt;
+        for (let j = 0; j < 3; j++)
+          if (qty[j]) {
+            if (freeze <= 0) {
+              age[j] += dt / (22 - rank * 3);
+              if (age[j] > 1.1) age[j] = 0;
+              timer[j] -= (dt * (hot ? 1.5 : 1)) / (27 - rank * 3);
+              if (timer[j] <= 0) {
+                chain = 0;
+                timer.fill(1);
+                age.fill(0);
+                ctx.hurt(120 + j * 240, 390);
+                break;
+              }
+            }
+            if (j !== held && (freeze <= 0 || !y[j])) {
+              const k = order[j];
+              x[j] =
+                k === 1
+                  ? 360 - 223 * Math.sin(elapsed * 0.65)
+                  : k === 0
+                    ? 175 + 77 * Math.sin(elapsed)
+                    : 545 + 77 * Math.sin(elapsed);
+              y[j] = k === 1 ? 820 : 606;
+            }
           }
+      },
+      draw(g) {
+        backdrop(g, 720, 1000, "sunset", ctx.t);
+        for (let i = 0; i < 12; i++) {
+          g.fillStyle = i % 2 ? "#fff4d7" : "#d44a36";
+          g.fillRect(i * 60, 188, 60, 61);
+        }
+        txt(
+          g,
+          (hot ? "¡hora pico! ×2" : freeze > 0 ? "hielo" : "mercado") +
+            "   " +
+            cash +
+            "   " +
+            (cash >= 36 ? "★★★" : cash >= 20 ? "★★" : "★") +
+            "   ×" +
+            chain,
+          360,
+          219,
+          { size: 24, color: "#fff", stroke: "#452231", sw: 6 },
+        );
+        for (let i = 0; i < 3; i++) {
+          const X = 120 + i * 240;
+          if (qty[i]) {
+            person(g, X, 490, 0.86, suit, ctx.t, { walk: 0 });
+            card(g, X - 105, 260, 210, 125, { fill: "#fff", fill2: "#ffddae", r: 20 });
+            ctx.item(g, wave.options[i], "p2w", X, 310, 82);
+            txt(g, "×" + qty[i], X, 363, { size: 22, color: "#503321" });
+            g.fillStyle = timer[i] < 0.3 ? "#ff4f55" : "#21ce98";
+            g.fillRect(X - 95, 385, 190 * timer[i], 9);
+          }
+          if (served === i) txt(g, "+" + receipt, X, 414, { size: 42, color: "#ffdb62", stroke: "#34163d", sw: 6 });
+        }
+        if (blocked >= 0) {
+          card(g, 265, 319, 190, 130, { fill: "#8e533b", fill2: "#532735", r: 15 });
+          txt(g, "¡quita!", 360, 385, { size: 26, color: "#fff" });
+        }
+        txt(g, "$" + counter + "   " + (speed === 1 ? "brazo · 15" : "rápido") + "        hielo · 9", 360, 953, {
+          size: 25,
+          color: "#fff",
+          stroke: "#152541",
+          sw: 6,
+        });
+        for (let i = 0; i < 2; i++) {
+          card(g, 8, 510 + i * 215, 704, 190, { fill: "#384965", fill2: "#101825", r: 28 });
+          for (let j = 0; j < 10; j++) {
+            g.fillStyle = "#64859a";
+            g.fillRect(22 + j * 67 + ((elapsed * 105) % 42) * (1 - 2 * i) + 22 * i, 538 + i * 215, 5, 135);
+          }
+        }
+        for (let j = 0; j < 3; j++)
+          if (qty[j]) {
+            const w = wave.options[j];
+            card(g, x[j] - 87, y[j] - 79, 174, 158, { fill: "#fff", fill2: age[j] > 1 ? "#ff6758" : "#fac884", r: 22 });
+            ctx.item(g, w, w.emoji ? "w2p" : "w2e", x[j], y[j] - 12, 84, { hl: ctx.hintOn ? 1 : 0 });
+            txt(g, age[j] > 1 ? "podrido" : age[j] > 0.6 ? "maduro" : "fresco", x[j], y[j] + 56, {
+              size: 19,
+              color: "#351c2b",
+            });
+          }
+      },
+      down(p) {
+        if (arm > 0) return;
+        if (p.y >= 914) {
+          if (p.x < 360 && counter >= 15 && speed === 1) {
+            speed = 1.35;
+            counter -= 15;
+            ctx.sfx("good");
+          } else if (p.x >= 360 && counter >= 9) {
+            freeze = 8;
+            counter -= 9;
+            ctx.sfx("good");
+          }
+          return;
+        }
+        if (p.y < 505) {
+          const i = Math.floor(p.x / 240);
+          if (i === blocked) {
+            blocked = -1;
+            ctx.sfx("pop");
+          } else if (held >= 0) serve(i);
+          else if (qty[i]) ctx.say(wave.options[i].es);
+          return;
+        }
+        for (let i = 0; i < 3; i++)
+          if (qty[i] && Math.abs(x[i] - p.x) < 92 && Math.abs(y[i] - p.y) < 84) {
+            held = i;
+            ctx.sfx("flip");
+            break;
+          }
+      },
+      move(p) {
+        if (held >= 0) {
+          x[held] = p.x;
+          y[held] = p.y;
         }
       },
-      draw(g){
-        backdrop(g,720,1000,"sunset",ctx.t)
-        for(let i=0;i<12;i++){g.fillStyle=i%2?"#fff4d7":"#d44a36";g.fillRect(i*60,188,60,61)}
-        txt(g,(hot?"¡hora pico! ×2":freeze>0?"hielo":"mercado")+"   "+cash+"   "+(cash>=36?"★★★":cash>=20?"★★":"★")+"   ×"+chain,360,219,{size:24,color:"#fff",stroke:"#452231",sw:6})
-        for(let i=0;i<3;i++){
-          const X=120+i*240
-          if(qty[i]){
-            person(g,X,490,.86,suit,ctx.t,{walk:0})
-            card(g,X-105,260,210,125,{fill:"#fff",fill2:"#ffddae",r:20})
-            ctx.item(g,wave.options[i],"p2w",X,310,82)
-            txt(g,"×"+qty[i],X,363,{size:22,color:"#503321"})
-            g.fillStyle=timer[i]<.3?"#ff4f55":"#21ce98";g.fillRect(X-95,385,190*timer[i],9)
-          }
-          if(served===i)txt(g,"+"+receipt,X,414,{size:42,color:"#ffdb62",stroke:"#34163d",sw:6})
-        }
-        if(blocked>=0){card(g,265,319,190,130,{fill:"#8e533b",fill2:"#532735",r:15});txt(g,"¡quita!",360,385,{size:26,color:"#fff"})}
-        txt(g,"$"+counter+"   "+(speed===1?"brazo · 15":"rápido")+"        hielo · 9",360,953,{size:25,color:"#fff",stroke:"#152541",sw:6})
-        for(let i=0;i<2;i++){
-          card(g,8,510+i*215,704,190,{fill:"#384965",fill2:"#101825",r:28})
-          for(let j=0;j<10;j++){g.fillStyle="#64859a";g.fillRect(22+j*67+((elapsed*105)%42)*(1-2*i)+22*i,538+i*215,5,135)}
-        }
-        for(let j=0;j<3;j++)if(qty[j]){
-          const w=wave.options[j]
-          card(g,x[j]-87,y[j]-79,174,158,{fill:"#fff",fill2:age[j]>1?"#ff6758":"#fac884",r:22})
-          ctx.item(g,w,w.emoji?"w2p":"w2e",x[j],y[j]-12,84,{hl:ctx.hintOn?1:0})
-          txt(g,age[j]>1?"podrido":age[j]>.6?"maduro":"fresco",x[j],y[j]+56,{size:19,color:"#351c2b"})
-        }
+      up(p) {
+        if (p.y < 505) serve(Math.floor(p.x / 240));
+        else held = -1;
       },
-      down(p){
-        if(arm>0)return
-        if(p.y>=914){if(p.x<360&&counter>=15&&speed===1){speed=1.35;counter-=15;ctx.sfx("good")}else if(p.x>=360&&counter>=9){freeze=8;counter-=9;ctx.sfx("good")}return}
-        if(p.y<505){const i=Math.floor(p.x/240);if(i===blocked){blocked=-1;ctx.sfx("pop")}else if(held>=0)serve(i);else if(qty[i])ctx.say(wave.options[i].es);return}
-        for(let i=0;i<3;i++)if(qty[i]&&Math.abs(x[i]-p.x)<92&&Math.abs(y[i]-p.y)<84){held=i;ctx.sfx("flip");break}
+      solve() {
+        if (arm > 0) return;
+        if (blocked >= 0) return { x: 360, y: 380 };
+        const i = qty.findIndex((n) => n > 0);
+        if (i >= 0) return { x: x[i], y: y[i], to: { x: 120 + i * 240, y: 340 } };
       },
-      move(p){if(held>=0){x[held]=p.x;y[held]=p.y}},
-      up(p){if(p.y<505)serve(Math.floor(p.x/240));else held=-1},
-      solve(){if(arm>0)return;if(blocked>=0)return{x:360,y:380};const i=qty.findIndex(n=>n>0);if(i>=0)return{x:x[i],y:y[i],to:{x:120+i*240,y:340}}}
-    }
+    };
   },
 });
 
@@ -439,90 +991,191 @@ export { simon } from "./chimes";
 
 /* 17 ─ FRASES: put the words of a sentence in order ──────────────────────── */
 export const frases: GameDef = mission({
-  id: "frases", mechanic: "sentence-builder", name: { es: "Arma la Frase", en: "Build the Sentence" }, icon: "💬",
+  id: "frases",
+  mechanic: "sentence-builder",
+  name: { es: "Arma la Frase", en: "Build the Sentence" },
+  icon: "💬",
   howto: { es: "Escucha la frase. Toca las palabras en orden.", en: "Listen to the sentence. Tap the words in order." },
-  goal: 8, theme: "meadow",
+  goal: 8,
+  theme: "meadow",
   make(ctx) {
     type T = { s: string; x: number; y: number; used: boolean; shake: number };
-    const rank=tier(ctx);
-    let message="",intel=0,alarm=0,signal=0,cloak=0,chain=0,agents=0,step=0,swap=0
-    const suit=uniform()
-    onSurge(ctx,()=>{cloak=7;alarm=0;})
-    const phrases=PHRASES.map(p=>({...p,emoji:"",cat:"phrase"}));
-    let cooling=0;
-    let ph = phrases[0], words: string[] = [], filled = 0, tiles: T[] = [], wr = 0, wait = 0, reveal = false;
+    const rank = tier(ctx);
+    let message = "",
+      intel = 0,
+      alarm = 0,
+      signal = 0,
+      cloak = 0,
+      chain = 0,
+      agents = 0,
+      step = 0,
+      swap = 0;
+    const suit = uniform();
+    onSurge(ctx, () => {
+      cloak = 7;
+      alarm = 0;
+    });
+    const phrases = PHRASES.map((p) => ({ ...p, emoji: "", cat: "phrase" }));
+    let cooling = 0;
+    let ph = phrases[0],
+      words: string[] = [],
+      filled = 0,
+      tiles: T[] = [],
+      wr = 0,
+      wait = 0,
+      reveal = false;
     const spawn = () => {
-      const list=phrases.filter(p=>p.es.split(" ").length<=3+rank+Math.floor(ctx.progress/3));ph=ctx.round(1,{from:list.length?list:phrases,mode:"w2e",speak:false}).target;
-      message="";signal=0;swap=6;step=0;
+      const list = phrases.filter((p) => p.es.split(" ").length <= 3 + rank + Math.floor(ctx.progress / 3));
+      ph = ctx.round(1, { from: list.length ? list : phrases, mode: "w2e", speak: false }).target;
+      message = "";
+      signal = 0;
+      swap = 6;
+      step = 0;
       words = ph.es.split(" ");
-      filled = 0; wr = 0; reveal = false;
+      filled = 0;
+      wr = 0;
+      reveal = false;
       ctx.setPrompt({ say: ph.es, en: ph.en, es: undefined });
       ctx.say(ph.es);
       const order = shuffle(words.map((s, i) => ({ s, i })));
       const per = 3;
       tiles = order.map((o, k) => {
-        const row = Math.floor(k / per), inRow = Math.min(per, order.length - row * per), col = k % per;
+        const row = Math.floor(k / per),
+          inRow = Math.min(per, order.length - row * per),
+          col = k % per;
         return { s: o.s, x: 360 + (col - (inRow - 1) / 2) * 215, y: 700 + row * 110, used: false, shake: 0 };
       });
     };
     spawn();
     const done = (ok: boolean) => {
-      ctx.answer(ok,360,480,ph);
-      if(ok){ctx.say(ph.es);agents++;chain++;alarm=Math.max(0,alarm-.25);if(chain%2===0){cloak=6;ctx.extraCoins+=2;ctx.fx.popup(360,490,"+2 camuflaje","#adffba")}}
-      else{chain=0;alarm=.6;swap=2}
+      ctx.answer(ok, 360, 480, ph);
+      if (ok) {
+        ctx.say(ph.es);
+        agents++;
+        chain++;
+        alarm = Math.max(0, alarm - 0.25);
+        if (chain % 2 === 0) {
+          cloak = 6;
+          ctx.extraCoins += 2;
+          ctx.fx.popup(360, 490, "+2 camuflaje", "#adffba");
+        }
+      } else {
+        chain = 0;
+        alarm = 0.6;
+        swap = 2;
+      }
       wait = ok ? 2.45 : 0;
     };
     return {
       update(dt) {
-        cooling-=dt;cloak-=dt
-        step+=(filled-step)*Math.min(1,dt*9)
-        if(wait<=0&&cloak<=0){
-          signal+=dt;alarm+=dt*(.045+rank*.012+ctx.progress*.002)
-          if(alarm>=1){alarm=0;chain=0;ctx.hurt(360,420)}
-          if(rank>0&&(swap-=dt)<=0){swap=5;const rest=tiles.filter(t=>!t.used)
-            if(rest.length>1){const a=rest[0],b=rest[1];[a.x,b.x]=[b.x,a.x];[a.y,b.y]=[b.y,a.y];ctx.sfx("tick")}}
+        cooling -= dt;
+        cloak -= dt;
+        step += (filled - step) * Math.min(1, dt * 9);
+        if (wait <= 0 && cloak <= 0) {
+          signal += dt;
+          alarm += dt * (0.045 + rank * 0.012 + ctx.progress * 0.002);
+          if (alarm >= 1) {
+            alarm = 0;
+            chain = 0;
+            ctx.hurt(360, 420);
+          }
+          if (rank > 0 && (swap -= dt) <= 0) {
+            swap = 5;
+            const rest = tiles.filter((t) => !t.used);
+            if (rest.length > 1) {
+              const a = rest[0],
+                b = rest[1];
+              [a.x, b.x] = [b.x, a.x];
+              [a.y, b.y] = [b.y, a.y];
+              ctx.sfx("tick");
+            }
+          }
         }
         for (const t of tiles) t.shake = Math.max(0, t.shake - dt);
-        if (wait > 0) { wait -= dt; if (wait <= 0 && !ctx.over) spawn(); }
+        if (wait > 0) {
+          wait -= dt;
+          if (wait <= 0 && !ctx.over) spawn();
+        }
       },
       draw(g) {
-        backdrop(g,720,1000,"night",ctx.t)
-        g.fillStyle="#10223a";g.fillRect(0,200,720,800)
-        for(let i=0;i<15;i++){g.fillStyle="#213c54";g.fillRect(i*50,225,2,359);g.fillRect(0,225+25*i,720,1)}
-        const x=70+550*step/words.length,scan=360+290*Math.sin(signal*1.5)
-        g.fillStyle=cloak>0?"#49deba33":"#ff554d55";g.beginPath();g.moveTo(360,298);g.lineTo(scan-58,510);g.lineTo(scan+58,510);g.fill()
-        g.fillStyle="#508690";g.fillRect(42,498,636,14)
-        for(let i=0;i<words.length;i++){g.fillStyle=i<filled?"#33e8a5":"#b9c8d9";g.fillRect(69+(i+1)*550/words.length,493,8,i<filled?15:-76)}
-        person(g,x,498,.74,suit,ctx.t*4,{walk:filled-step>.05?1:0,glow:cloak>0})
-        txt(g,"RESCATE  "+agents+" / "+ctx.goal+"     ×"+chain,360,229,{size:26,color:"#83fadd"})
-        txt(g,ph.en,360,278,{size:20,color:"#fff"})
-        g.fillStyle="#f95d54";g.fillRect(40,532,640*alarm,10)
-        txt(g,message+" …",360,585,{size:24,color:"#fbd077"})
-        txt(g,cloak>0?"invisible":Math.abs(scan-x)<66?"¡alto!":"adelante",360,346,{size:24,color:"#fff"})
+        backdrop(g, 720, 1000, "night", ctx.t);
+        g.fillStyle = "#10223a";
+        g.fillRect(0, 200, 720, 800);
+        for (let i = 0; i < 15; i++) {
+          g.fillStyle = "#213c54";
+          g.fillRect(i * 50, 225, 2, 359);
+          g.fillRect(0, 225 + 25 * i, 720, 1);
+        }
+        const x = 70 + (550 * step) / words.length,
+          scan = 360 + 290 * Math.sin(signal * 1.5);
+        g.fillStyle = cloak > 0 ? "#49deba33" : "#ff554d55";
+        g.beginPath();
+        g.moveTo(360, 298);
+        g.lineTo(scan - 58, 510);
+        g.lineTo(scan + 58, 510);
+        g.fill();
+        g.fillStyle = "#508690";
+        g.fillRect(42, 498, 636, 14);
+        for (let i = 0; i < words.length; i++) {
+          g.fillStyle = i < filled ? "#33e8a5" : "#b9c8d9";
+          g.fillRect(69 + ((i + 1) * 550) / words.length, 493, 8, i < filled ? 15 : -76);
+        }
+        person(g, x, 498, 0.74, suit, ctx.t * 4, { walk: filled - step > 0.05 ? 1 : 0, glow: cloak > 0 });
+        txt(g, "RESCATE  " + agents + " / " + ctx.goal + "     ×" + chain, 360, 229, { size: 26, color: "#83fadd" });
+        txt(g, ph.en, 360, 278, { size: 20, color: "#fff" });
+        g.fillStyle = "#f95d54";
+        g.fillRect(40, 532, 640 * alarm, 10);
+        txt(g, message + " …", 360, 585, { size: 24, color: "#fbd077" });
+        txt(g, cloak > 0 ? "invisible" : Math.abs(scan - x) < 66 ? "¡alto!" : "adelante", 360, 346, {
+          size: 24,
+          color: "#fff",
+        });
         const next = tiles.find((t) => !t.used && t.s === words[filled]);
         for (const t of tiles) {
           if (t.used) continue;
           const sx = t.shake > 0 ? Math.sin(t.shake * 60) * 8 : 0;
-          card(g, t.x - 98 + sx, t.y - 40, 196, 80, { fill: "#ffe9a8", fill2: "#ffc94d", r: 22, glow: ctx.hintOn && t === next ? "#ffd93d" : undefined });
+          card(g, t.x - 98 + sx, t.y - 40, 196, 80, {
+            fill: "#ffe9a8",
+            fill2: "#ffc94d",
+            r: 22,
+            glow: ctx.hintOn && t === next ? "#ffd93d" : undefined,
+          });
           g.font = "800 40px sans-serif";
           const fs = Math.min(40, (170 / Math.max(1, g.measureText(t.s).width)) * 40);
           txt(g, t.s, t.x + sx, t.y + 2, { size: fs, color: "#5a3a00" });
         }
       },
       down(p) {
-        if (ctx.over || cooling>0 || wait > 0 || reveal) return;
+        if (ctx.over || cooling > 0 || wait > 0 || reveal) return;
         const t = tiles.find((q) => !q.used && Math.abs(p.x - q.x) < 98 && Math.abs(p.y - q.y) < 40);
         if (!t) return;
         if (t.s === words[filled]) {
-          if(cloak<=0&&Math.abs(360+290*Math.sin(signal*1.5)-(70+550*step/words.length))<66){alarm+=.23;ctx.sfx("tick")}else{alarm=Math.max(0,alarm-.08);intel++;if(intel%6===0)ctx.extraCoins++}
-          message+=(filled?" ":"")+t.s;cooling=.48; t.used = true; filled++; ctx.sfx("pop");
+          if (cloak <= 0 && Math.abs(360 + 290 * Math.sin(signal * 1.5) - (70 + (550 * step) / words.length)) < 66) {
+            alarm += 0.23;
+            ctx.sfx("tick");
+          } else {
+            alarm = Math.max(0, alarm - 0.08);
+            intel++;
+            if (intel % 6 === 0) ctx.extraCoins++;
+          }
+          message += (filled ? " " : "") + t.s;
+          cooling = 0.48;
+          t.used = true;
+          filled++;
+          ctx.sfx("pop");
           if (filled >= words.length) done(true);
         } else {
-          t.shake = 0.4; wr++; ctx.sfx("bad");
-          cooling=.65;done(false);
+          t.shake = 0.4;
+          wr++;
+          ctx.sfx("bad");
+          cooling = 0.65;
+          done(false);
         }
       },
-      solve() { const t = tiles.find((x) => !x.used && x.s === words[filled]); return t && cooling<=0 && wait <= 0 && !reveal ? { x: t.x, y: t.y } : undefined; },
+      solve() {
+        const t = tiles.find((x) => !x.used && x.s === words[filled]);
+        return t && cooling <= 0 && wait <= 0 && !reveal ? { x: t.x, y: t.y } : undefined;
+      },
     };
   },
 });

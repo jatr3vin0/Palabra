@@ -1,8 +1,7 @@
 // Continuous falling pieces. Matching a side battery grants power while gravity stays live.
-import {mission,tier,onSurge} from "./review";
+import { mission, tier, onSurge } from "./review";
 import { backdrop, card, lin, rr, txt } from "../draw";
 import type { GameCtx, GameDef, Round } from "../engine";
-
 
 type Cell = { k: number; kind?: "gem" | "crash" | "virus" | "junk"; pid?: number; pop?: boolean };
 type Grid = (Cell | null)[][];
@@ -10,8 +9,21 @@ type PCell = { dc: number; dr: number; cell: Cell };
 type Piece = { cells: PCell[]; c: number; r: number; cycle?: boolean; norot?: boolean };
 
 type Variant = {
-  id: string; mechanic: string; es: string; en: string; icon: string; howEs: string; howEn: string; theme: string; goal: number;
-  C: number; R: number; cs: number; colors: string[]; linked?: boolean; rowShift?: boolean;
+  id: string;
+  mechanic: string;
+  es: string;
+  en: string;
+  icon: string;
+  howEs: string;
+  howEn: string;
+  theme: string;
+  goal: number;
+  C: number;
+  R: number;
+  cs: number;
+  colors: string[];
+  linked?: boolean;
+  rowShift?: boolean;
   make(): Piece;
   find(g: Grid, C: number, R: number): boolean[][] | null;
   seed?(g: Grid, ctx: GameCtx): void;
@@ -24,43 +36,117 @@ const copyGrid = (g: Grid): Grid => g.map((row) => row.map((c) => (c ? { ...c } 
 const ri = (n: number) => Math.floor(Math.random() * n);
 
 /** Runs of ≥ `min` same-colour cells in a row, column or diagonal. */
-function runs(g: Grid, C: number, R: number, min: number, dirs: Array<[number, number]>, same: (a: Cell, b: Cell) => boolean): boolean[][] | null {
+function runs(
+  g: Grid,
+  C: number,
+  R: number,
+  min: number,
+  dirs: Array<[number, number]>,
+  same: (a: Cell, b: Cell) => boolean,
+): boolean[][] | null {
   const out = Array.from({ length: R }, () => Array<boolean>(C).fill(false));
   let any = false;
-  for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) {
-    const a = g[r][c];
-    if (!a) continue;
-    for (const [dc, dr] of dirs) {
-      const pr = r - dr, pc = c - dc;
-      if (pr >= 0 && pr < R && pc >= 0 && pc < C && g[pr][pc] && same(g[pr][pc]!, a)) continue; // not the start of a run
-      let n = 1;
-      while (true) {
-        const rr2 = r + dr * n, cc = c + dc * n;
-        if (rr2 < 0 || rr2 >= R || cc < 0 || cc >= C || !g[rr2][cc] || !same(a, g[rr2][cc]!)) break;
-        n++;
+  for (let r = 0; r < R; r++)
+    for (let c = 0; c < C; c++) {
+      const a = g[r][c];
+      if (!a) continue;
+      for (const [dc, dr] of dirs) {
+        const pr = r - dr,
+          pc = c - dc;
+        if (pr >= 0 && pr < R && pc >= 0 && pc < C && g[pr][pc] && same(g[pr][pc]!, a)) continue; // not the start of a run
+        let n = 1;
+        while (true) {
+          const rr2 = r + dr * n,
+            cc = c + dc * n;
+          if (rr2 < 0 || rr2 >= R || cc < 0 || cc >= C || !g[rr2][cc] || !same(a, g[rr2][cc]!)) break;
+          n++;
+        }
+        if (n >= min) {
+          any = true;
+          for (let i = 0; i < n; i++) out[r + dr * i][c + dc * i] = true;
+        }
       }
-      if (n >= min) { any = true; for (let i = 0; i < n; i++) out[r + dr * i][c + dc * i] = true; }
     }
-  }
   return any ? out : null;
 }
 
 const TETRO: Array<{ o: Array<[number, number]>; norot?: boolean }> = [
-  { o: [[-1, 0], [0, 0], [1, 0], [2, 0]] }, // I
-  { o: [[0, 0], [1, 0], [0, 1], [1, 1]], norot: true }, // O
-  { o: [[-1, 0], [0, 0], [1, 0], [0, 1]] }, // T
-  { o: [[-1, 1], [0, 1], [0, 0], [1, 0]] }, // S
-  { o: [[-1, 0], [0, 0], [0, 1], [1, 1]] }, // Z
-  { o: [[-1, 0], [0, 0], [1, 0], [1, 1]] }, // L
-  { o: [[-1, 0], [0, 0], [1, 0], [-1, 1]] }, // J
+  {
+    o: [
+      [-1, 0],
+      [0, 0],
+      [1, 0],
+      [2, 0],
+    ],
+  }, // I
+  {
+    o: [
+      [0, 0],
+      [1, 0],
+      [0, 1],
+      [1, 1],
+    ],
+    norot: true,
+  }, // O
+  {
+    o: [
+      [-1, 0],
+      [0, 0],
+      [1, 0],
+      [0, 1],
+    ],
+  }, // T
+  {
+    o: [
+      [-1, 1],
+      [0, 1],
+      [0, 0],
+      [1, 0],
+    ],
+  }, // S
+  {
+    o: [
+      [-1, 0],
+      [0, 0],
+      [0, 1],
+      [1, 1],
+    ],
+  }, // Z
+  {
+    o: [
+      [-1, 0],
+      [0, 0],
+      [1, 0],
+      [1, 1],
+    ],
+  }, // L
+  {
+    o: [
+      [-1, 0],
+      [0, 0],
+      [1, 0],
+      [-1, 1],
+    ],
+  }, // J
 ];
 const TCOL = ["#4dd0e1", "#ffd93d", "#b07cff", "#5bd66f", "#ff5d73", "#ff9f43", "#4f8cf0"];
 
 const VARIANTS: Variant[] = [
   {
-    id: "bloques", mechanic: "row-stack", es: "Bloques de Palabras", en: "Word Blocks", icon: "🧱",
-    howEs: "Completa líneas. Usa la palabra que oyes para frenar la caída.", howEn: "Clear lines. Use the named bonus to slow the fall.",
-    theme: "night", goal: 10, C: 8, R: 11, cs: 42, colors: TCOL, rowShift: true,
+    id: "bloques",
+    mechanic: "row-stack",
+    es: "Bloques de Palabras",
+    en: "Word Blocks",
+    icon: "🧱",
+    howEs: "Completa líneas. Usa la palabra que oyes para frenar la caída.",
+    howEn: "Clear lines. Use the named bonus to slow the fall.",
+    theme: "night",
+    goal: 10,
+    C: 8,
+    R: 11,
+    cs: 42,
+    colors: TCOL,
+    rowShift: true,
     make() {
       const i = ri(TETRO.length);
       return { cells: TETRO[i].o.map(([dc, dr]) => ({ dc, dr, cell: { k: i } })), c: 3, r: 0, norot: TETRO[i].norot };
@@ -68,82 +154,204 @@ const VARIANTS: Variant[] = [
     find(g, C, R) {
       const out = Array.from({ length: R }, () => Array<boolean>(C).fill(false));
       let any = false;
-      for (let r = 0; r < R; r++) if (g[r].every((x) => x)) { any = true; out[r].fill(true); }
+      for (let r = 0; r < R; r++)
+        if (g[r].every((x) => x)) {
+          any = true;
+          out[r].fill(true);
+        }
       return any ? out : null;
     },
   },
   {
-    id: "columnas", mechanic: "jewel-cycle", es: "Columnas de Gemas", en: "Gem Columns", icon: "💎",
-    howEs: "Junta tres gemas del mismo color. Usa la palabra que oyes para frenar la caída.", howEn: "Line up three gems of a color. Use the named bonus to slow the fall.",
-    theme: "cave", goal: 10, C: 6, R: 11, cs: 42, colors: GEM,
-    make() { return { cells: [-1, 0, 1].map((dr) => ({ dc: 0, dr, cell: { k: ri(5), kind: "gem" as const } })), c: 2, r: 1, cycle: true }; },
-    find: (g, C, R) => runs(g, C, R, 3, [[1, 0], [0, 1], [1, 1], [1, -1]], (a, b) => a.k === b.k),
+    id: "columnas",
+    mechanic: "jewel-cycle",
+    es: "Columnas de Gemas",
+    en: "Gem Columns",
+    icon: "💎",
+    howEs: "Junta tres gemas del mismo color. Usa la palabra que oyes para frenar la caída.",
+    howEn: "Line up three gems of a color. Use the named bonus to slow the fall.",
+    theme: "cave",
+    goal: 10,
+    C: 6,
+    R: 11,
+    cs: 42,
+    colors: GEM,
+    make() {
+      return {
+        cells: [-1, 0, 1].map((dr) => ({ dc: 0, dr, cell: { k: ri(5), kind: "gem" as const } })),
+        c: 2,
+        r: 1,
+        cycle: true,
+      };
+    },
+    find: (g, C, R) =>
+      runs(
+        g,
+        C,
+        R,
+        3,
+        [
+          [1, 0],
+          [0, 1],
+          [1, 1],
+          [1, -1],
+        ],
+        (a, b) => a.k === b.k,
+      ),
   },
   {
-    id: "pildoras", mechanic: "linked-capsules", es: "Pastillas y Virus", en: "Pills & Germs", icon: "💊",
-    howEs: "Junta cuatro del mismo color para eliminar los virus antes de que se acaben las dosis.", howEn: "Match four of a color to cure all viruses before doses run out.",
-    theme: "meadow", goal: 10, C: 8, R: 11, cs: 42, colors: ["#ff5d73", "#ffcf3f", "#3ec6ff"], linked: true,
-    make() { return { cells: [{ dc: 0, dr: 0, cell: { k: ri(3) } }, { dc: 1, dr: 0, cell: { k: ri(3) } }], c: 3, r: 1 }; },
-    find: (g, C, R) => runs(g, C, R, 4, [[1, 0], [0, 1]], (a, b) => a.k === b.k),
+    id: "pildoras",
+    mechanic: "linked-capsules",
+    es: "Pastillas y Virus",
+    en: "Pills & Germs",
+    icon: "💊",
+    howEs: "Junta cuatro del mismo color para eliminar los virus antes de que se acaben las dosis.",
+    howEn: "Match four of a color to cure all viruses before doses run out.",
+    theme: "meadow",
+    goal: 10,
+    C: 8,
+    R: 11,
+    cs: 42,
+    colors: ["#ff5d73", "#ffcf3f", "#3ec6ff"],
+    linked: true,
+    make() {
+      return {
+        cells: [
+          { dc: 0, dr: 0, cell: { k: ri(3) } },
+          { dc: 1, dr: 0, cell: { k: ri(3) } },
+        ],
+        c: 3,
+        r: 1,
+      };
+    },
+    find: (g, C, R) =>
+      runs(
+        g,
+        C,
+        R,
+        4,
+        [
+          [1, 0],
+          [0, 1],
+        ],
+        (a, b) => a.k === b.k,
+      ),
     seed(g, ctx) {
-      const n = 4 + tier(ctx)*3;
-      const C = g[0].length, R = g.length;
-      let tries = 0, placed = 0;
+      const n = 4 + tier(ctx) * 3;
+      const C = g[0].length,
+        R = g.length;
+      let tries = 0,
+        placed = 0;
       while (placed < n && tries++ < 400) {
-        const c = ri(C), r = R - 1 - ri(5);
+        const c = ri(C),
+          r = R - 1 - ri(5);
         if (g[r][c]) continue;
         g[r][c] = { k: ri(3), kind: "virus" };
-        if (runs(g, C, R, 3, [[1, 0], [0, 1]], (a, b) => a.k === b.k)) { g[r][c] = null; continue; }
+        if (
+          runs(
+            g,
+            C,
+            R,
+            3,
+            [
+              [1, 0],
+              [0, 1],
+            ],
+            (a, b) => a.k === b.k,
+          )
+        ) {
+          g[r][c] = null;
+          continue;
+        }
         placed++;
       }
     },
-    refill(g, ctx) { if (!g.some((row) => row.some((c) => c?.kind === "virus"))) this.seed!(g, ctx); },
+    refill(g, ctx) {
+      if (!g.some((row) => row.some((c) => c?.kind === "virus"))) this.seed!(g, ctx);
+    },
   },
   {
-    id: "gemas", mechanic: "crystal-chain", es: "Gemas Rompedoras", en: "Crash Gems", icon: "🔮",
-    howEs: "Revienta grupos con gemas brillantes para atacar al rival.", howEn: "Burst matching groups with bright gems to attack your rival.",
-    theme: "sunset", goal: 10, C: 6, R: 11, cs: 42, colors: GEM.slice(0, 4),
+    id: "gemas",
+    mechanic: "crystal-chain",
+    es: "Gemas Rompedoras",
+    en: "Crash Gems",
+    icon: "🔮",
+    howEs: "Revienta grupos con gemas brillantes para atacar al rival.",
+    howEn: "Burst matching groups with bright gems to attack your rival.",
+    theme: "sunset",
+    goal: 10,
+    C: 6,
+    R: 11,
+    cs: 42,
+    colors: GEM.slice(0, 4),
     make() {
       const crash = Math.random() < 0.4 ? ri(2) : -1;
-      return { cells: [0, 1].map((dr) => ({ dc: 0, dr, cell: { k: ri(4), kind: dr === crash ? ("crash" as const) : ("gem" as const) } })), c: 2, r: 0 };
+      return {
+        cells: [0, 1].map((dr) => ({
+          dc: 0,
+          dr,
+          cell: { k: ri(4), kind: dr === crash ? ("crash" as const) : ("gem" as const) },
+        })),
+        c: 2,
+        r: 0,
+      };
     },
     find(g, C, R) {
       const out = Array.from({ length: R }, () => Array<boolean>(C).fill(false));
       let any = false;
-      const N4 = [[1, 0], [-1, 0], [0, 1], [0, -1]];
-      for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) {
-        const a = g[r][c];
-        if (!a || a.kind !== "crash") continue;
-        const near = N4.some(([dc, dr]) => { const x = g[r + dr]?.[c + dc]; return x && x.kind === "gem" && x.k === a.k; });
-        if (!near) continue;
-        any = true;
-        const st: Array<[number, number]> = [[r, c]];
-        out[r][c] = true;
-        while (st.length) {
-          const [y, x] = st.pop()!;
-          for (const [dc, dr] of N4) {
-            const q = g[y + dr]?.[x + dc];
-            if (q && q.k === a.k && q.kind === "gem" && !out[y + dr][x + dc]) { out[y + dr][x + dc] = true; st.push([y + dr, x + dc]); }
+      const N4 = [
+        [1, 0],
+        [-1, 0],
+        [0, 1],
+        [0, -1],
+      ];
+      for (let r = 0; r < R; r++)
+        for (let c = 0; c < C; c++) {
+          const a = g[r][c];
+          if (!a || a.kind !== "crash") continue;
+          const near = N4.some(([dc, dr]) => {
+            const x = g[r + dr]?.[c + dc];
+            return x && x.kind === "gem" && x.k === a.k;
+          });
+          if (!near) continue;
+          any = true;
+          const st: Array<[number, number]> = [[r, c]];
+          out[r][c] = true;
+          while (st.length) {
+            const [y, x] = st.pop()!;
+            for (const [dc, dr] of N4) {
+              const q = g[y + dr]?.[x + dc];
+              if (q && q.k === a.k && q.kind === "gem" && !out[y + dr][x + dc]) {
+                out[y + dr][x + dc] = true;
+                st.push([y + dr, x + dc]);
+              }
+            }
           }
         }
-      }
       return any ? out : null;
     },
   },
 ];
 
 function fits(g: Grid, cells: PCell[], c: number, r: number, C: number, R: number): boolean {
-  for(const p of cells){const x=c+p.dc,y=r+p.dr;if(x<0||x>=C||y<0||y>=R||g[y][x])return false}
+  for (const p of cells) {
+    const x = c + p.dc,
+      y = r + p.dr;
+    if (x < 0 || x >= C || y < 0 || y >= R || g[y][x]) return false;
+  }
   return true;
 }
 const rotCells = (p: Piece): Piece =>
-  p.cycle ? { ...p, cells: p.cells.map((q, i, a) => ({ ...q, cell: a[(i + 1) % a.length].cell })) }
-    : p.norot ? p
+  p.cycle
+    ? { ...p, cells: p.cells.map((q, i, a) => ({ ...q, cell: a[(i + 1) % a.length].cell })) }
+    : p.norot
+      ? p
       : { ...p, cells: p.cells.map((q) => ({ dc: -q.dr, dr: q.dc, cell: q.cell })) };
 
 /** Gravity after a clear. Rows shift in Tetris; in the others cells (or linked pills) fall until nothing moves. */
 function settle(v: Variant, g: Grid): void {
-  const C = v.C, R = v.R;
+  const C = v.C,
+    R = v.R;
   if (v.rowShift) {
     const keep = g.filter((row) => row.some((x) => x));
     const empty = R - keep.length;
@@ -153,18 +361,41 @@ function settle(v: Variant, g: Grid): void {
   let moved = true;
   while (moved) {
     moved = false;
-    for (let r = R - 2; r >= 0; r--) for (let c = 0; c < C; c++) {
-      const a = g[r][c];
-      if (!a) continue;
-      const mate = v.linked && a.pid != null ? [[1, 0], [-1, 0], [0, 1], [0, -1]].map(([dc, dr]) => ({ x: c + dc, y: r + dr })).find((q) => g[q.y]?.[q.x]?.pid === a.pid) : undefined;
-      if (mate) {
-        const group = [{ x: c, y: r, cell: a }, { x: mate.x, y: mate.y, cell: g[mate.y][mate.x]! }];
-        const ok = group.every((q) => q.y + 1 < R && (!g[q.y + 1][q.x] || group.some((o) => o.x === q.x && o.y === q.y + 1)));
-        if (!ok) continue;
-        group.sort((p, q) => q.y - p.y).forEach((q) => { g[q.y + 1][q.x] = q.cell; g[q.y][q.x] = null; });
-        moved = true;
-      } else if (r + 1 < R && !g[r + 1][c]) { g[r + 1][c] = a; g[r][c] = null; moved = true; }
-    }
+    for (let r = R - 2; r >= 0; r--)
+      for (let c = 0; c < C; c++) {
+        const a = g[r][c];
+        if (!a) continue;
+        const mate =
+          v.linked && a.pid != null
+            ? [
+                [1, 0],
+                [-1, 0],
+                [0, 1],
+                [0, -1],
+              ]
+                .map(([dc, dr]) => ({ x: c + dc, y: r + dr }))
+                .find((q) => g[q.y]?.[q.x]?.pid === a.pid)
+            : undefined;
+        if (mate) {
+          const group = [
+            { x: c, y: r, cell: a },
+            { x: mate.x, y: mate.y, cell: g[mate.y][mate.x]! },
+          ];
+          const ok = group.every((q) => q.y + 1 < R && (!g[q.y + 1][q.x] || group.some((o) => o.x === q.x && o.y === q.y + 1)));
+          if (!ok) continue;
+          group
+            .sort((p, q) => q.y - p.y)
+            .forEach((q) => {
+              g[q.y + 1][q.x] = q.cell;
+              g[q.y][q.x] = null;
+            });
+          moved = true;
+        } else if (r + 1 < R && !g[r + 1][c]) {
+          g[r + 1][c] = a;
+          g[r][c] = null;
+          moved = true;
+        }
+      }
   }
 }
 
@@ -172,7 +403,13 @@ function settle(v: Variant, g: Grid): void {
 function removeMarked(v: Variant, g: Grid, m: boolean[][]): number {
   let n = 0;
   const gone = new Set<number>();
-  for (let r = 0; r < v.R; r++) for (let c = 0; c < v.C; c++) if (m[r][c] && g[r][c]) { if (g[r][c]!.pid != null) gone.add(g[r][c]!.pid!); g[r][c] = null; n++; }
+  for (let r = 0; r < v.R; r++)
+    for (let c = 0; c < v.C; c++)
+      if (m[r][c] && g[r][c]) {
+        if (g[r][c]!.pid != null) gone.add(g[r][c]!.pid!);
+        g[r][c] = null;
+        n++;
+      }
   if (v.linked) for (const row of g) for (const x of row) if (x && x.pid != null && gone.has(x.pid)) x.pid = undefined;
   return n;
 }
@@ -190,20 +427,28 @@ function chain(v: Variant, g: Grid): number {
 }
 
 // One stamp per material, colour and size. Animation changes opacity, not the artwork.
-const tiles=new Map<Variant,Map<number,HTMLCanvasElement>>();
-function drawCell(g:CanvasRenderingContext2D,v:Variant,a:Cell,x:number,y:number,s:number,alpha=1){
-  let atlas=tiles.get(v);
-  if(!atlas){atlas=new Map();tiles.set(v,atlas)}
-  const kind=a.kind==="virus"?1:a.kind==="crash"?2:a.kind==="junk"?3:0;
-  const key=s*1024+kind*32+a.k;
-  let image=atlas.get(key);
-  if(!image){
-    image=document.createElement("canvas");image.width=image.height=2*s;
-    const brush=image.getContext("2d")!;brush.scale(2,2);stamp(brush,v,a,0,0,s);
-    atlas.set(key,image)
+const tiles = new Map<Variant, Map<number, HTMLCanvasElement>>();
+function drawCell(g: CanvasRenderingContext2D, v: Variant, a: Cell, x: number, y: number, s: number, alpha = 1) {
+  let atlas = tiles.get(v);
+  if (!atlas) {
+    atlas = new Map();
+    tiles.set(v, atlas);
   }
-  const prev=g.globalAlpha;g.globalAlpha=alpha;
-  g.drawImage(image,0,0,2*s,2*s,x,y,s,s);g.globalAlpha=prev;
+  const kind = a.kind === "virus" ? 1 : a.kind === "crash" ? 2 : a.kind === "junk" ? 3 : 0;
+  const key = s * 1024 + kind * 32 + a.k;
+  let image = atlas.get(key);
+  if (!image) {
+    image = document.createElement("canvas");
+    image.width = image.height = 2 * s;
+    const brush = image.getContext("2d")!;
+    brush.scale(2, 2);
+    stamp(brush, v, a, 0, 0, s);
+    atlas.set(key, image);
+  }
+  const prev = g.globalAlpha;
+  g.globalAlpha = alpha;
+  g.drawImage(image, 0, 0, 2 * s, 2 * s, x, y, s, s);
+  g.globalAlpha = prev;
 }
 function stamp(g2: CanvasRenderingContext2D, v: Variant, a: Cell, x: number, y: number, s: number, alpha = 1): void {
   g2.save();
@@ -211,118 +456,253 @@ function stamp(g2: CanvasRenderingContext2D, v: Variant, a: Cell, x: number, y: 
   const col = a.kind === "junk" ? "#8b93a7" : v.colors[a.k % v.colors.length];
   const p = 2;
   if (a.kind === "virus") {
-    g2.strokeStyle=col;g2.lineWidth=5;
-    for(let j=0;j<8;j++){
-      const a=j*Math.PI/4;g2.beginPath();g2.moveTo(x+s/2,y+s/2);
-      g2.lineTo(x+s/2+s*.51*Math.cos(a),y+s/2+s*.51*Math.sin(a));g2.stroke()
+    g2.strokeStyle = col;
+    g2.lineWidth = 5;
+    for (let j = 0; j < 8; j++) {
+      const a = (j * Math.PI) / 4;
+      g2.beginPath();
+      g2.moveTo(x + s / 2, y + s / 2);
+      g2.lineTo(x + s / 2 + s * 0.51 * Math.cos(a), y + s / 2 + s * 0.51 * Math.sin(a));
+      g2.stroke();
     }
-    g2.fillStyle = col; g2.beginPath(); g2.arc(x + s / 2, y + s / 2, s / 2 - 3, 0, 6.283); g2.fill();
-    g2.fillStyle = "#fff"; g2.beginPath(); g2.arc(x + s * 0.36, y + s * 0.42, s * 0.11, 0, 6.283); g2.arc(x + s * 0.64, y + s * 0.42, s * 0.11, 0, 6.283); g2.fill();
-    g2.fillStyle = "#222"; g2.beginPath(); g2.arc(x + s * 0.37, y + s * 0.44, s * 0.05, 0, 6.283); g2.arc(x + s * 0.65, y + s * 0.44, s * 0.05, 0, 6.283); g2.fill();
-    g2.strokeStyle = "#222"; g2.lineWidth = 2.5; g2.beginPath(); g2.arc(x + s / 2, y + s * 0.66, s * 0.12, 0.2, 2.9); g2.stroke();
-  } else if (a.kind === "crash") {
-    g2.shadowColor = col; g2.shadowBlur = 14;
     g2.fillStyle = col;
-    g2.beginPath(); g2.moveTo(x + s / 2, y + p); g2.lineTo(x + s - p, y + s / 2); g2.lineTo(x + s / 2, y + s - p); g2.lineTo(x + p, y + s / 2); g2.closePath(); g2.fill();
+    g2.beginPath();
+    g2.arc(x + s / 2, y + s / 2, s / 2 - 3, 0, 6.283);
+    g2.fill();
+    g2.fillStyle = "#fff";
+    g2.beginPath();
+    g2.arc(x + s * 0.36, y + s * 0.42, s * 0.11, 0, 6.283);
+    g2.arc(x + s * 0.64, y + s * 0.42, s * 0.11, 0, 6.283);
+    g2.fill();
+    g2.fillStyle = "#222";
+    g2.beginPath();
+    g2.arc(x + s * 0.37, y + s * 0.44, s * 0.05, 0, 6.283);
+    g2.arc(x + s * 0.65, y + s * 0.44, s * 0.05, 0, 6.283);
+    g2.fill();
+    g2.strokeStyle = "#222";
+    g2.lineWidth = 2.5;
+    g2.beginPath();
+    g2.arc(x + s / 2, y + s * 0.66, s * 0.12, 0.2, 2.9);
+    g2.stroke();
+  } else if (a.kind === "crash") {
+    g2.shadowColor = col;
+    g2.shadowBlur = 14;
+    g2.fillStyle = col;
+    g2.beginPath();
+    g2.moveTo(x + s / 2, y + p);
+    g2.lineTo(x + s - p, y + s / 2);
+    g2.lineTo(x + s / 2, y + s - p);
+    g2.lineTo(x + p, y + s / 2);
+    g2.closePath();
+    g2.fill();
     g2.shadowBlur = 0;
-    g2.fillStyle = "rgba(255,255,255,.75)"; g2.beginPath(); g2.arc(x + s / 2, y + s / 2, s * 0.14, 0, 6.283); g2.fill();
+    g2.fillStyle = "rgba(255,255,255,.75)";
+    g2.beginPath();
+    g2.arc(x + s / 2, y + s / 2, s * 0.14, 0, 6.283);
+    g2.fill();
   } else if (v.id === "gemas" || v.id === "columnas") {
-    g2.fillStyle = lin(g2, x, y, x + s, y + s, [[0, "#ffffff"], [0.35, col], [1, col]]);
-    g2.beginPath(); g2.moveTo(x + s / 2, y + p); g2.lineTo(x + s - p - 3, y + s * 0.3); g2.lineTo(x + s - p - 3, y + s * 0.7); g2.lineTo(x + s / 2, y + s - p); g2.lineTo(x + p + 3, y + s * 0.7); g2.lineTo(x + p + 3, y + s * 0.3); g2.closePath(); g2.fill();
-    g2.strokeStyle = "rgba(0,0,0,.3)"; g2.lineWidth = 2; g2.stroke();
-    g2.fillStyle = "rgba(255,255,255,.55)"; g2.beginPath(); g2.ellipse(x + s * 0.38, y + s * 0.3, s * 0.12, s * 0.07, -0.5, 0, 6.283); g2.fill();
+    g2.fillStyle = lin(g2, x, y, x + s, y + s, [
+      [0, "#ffffff"],
+      [0.35, col],
+      [1, col],
+    ]);
+    g2.beginPath();
+    g2.moveTo(x + s / 2, y + p);
+    g2.lineTo(x + s - p - 3, y + s * 0.3);
+    g2.lineTo(x + s - p - 3, y + s * 0.7);
+    g2.lineTo(x + s / 2, y + s - p);
+    g2.lineTo(x + p + 3, y + s * 0.7);
+    g2.lineTo(x + p + 3, y + s * 0.3);
+    g2.closePath();
+    g2.fill();
+    g2.strokeStyle = "rgba(0,0,0,.3)";
+    g2.lineWidth = 2;
+    g2.stroke();
+    g2.fillStyle = "rgba(255,255,255,.55)";
+    g2.beginPath();
+    g2.ellipse(x + s * 0.38, y + s * 0.3, s * 0.12, s * 0.07, -0.5, 0, 6.283);
+    g2.fill();
   } else if (v.id === "pildoras") {
-    g2.fillStyle = lin(g2, x, y, x, y + s, [[0, "#fff"], [0.3, col], [1, col]]);
-    rr(g2, x + p, y + p, s - p * 2, s - p * 2, s * 0.32); g2.fill();
-    g2.strokeStyle = "rgba(0,0,0,.28)"; g2.lineWidth = 2; g2.stroke();
+    g2.fillStyle = lin(g2, x, y, x, y + s, [
+      [0, "#fff"],
+      [0.3, col],
+      [1, col],
+    ]);
+    rr(g2, x + p, y + p, s - p * 2, s - p * 2, s * 0.32);
+    g2.fill();
+    g2.strokeStyle = "rgba(0,0,0,.28)";
+    g2.lineWidth = 2;
+    g2.stroke();
   } else {
-    g2.fillStyle = lin(g2, x, y, x, y + s, [[0, "#fff"], [0.25, col], [1, col]]);
-    rr(g2, x + 1, y + 1, s - 2, s - 2, 6); g2.fill();
-    g2.strokeStyle = "rgba(0,0,0,.28)"; g2.lineWidth = 2; g2.stroke();
-    g2.fillStyle = "rgba(255,255,255,.3)"; g2.fillRect(x + 6, y + 5, s - 12, 4);
+    g2.fillStyle = lin(g2, x, y, x, y + s, [
+      [0, "#fff"],
+      [0.25, col],
+      [1, col],
+    ]);
+    rr(g2, x + 1, y + 1, s - 2, s - 2, 6);
+    g2.fill();
+    g2.strokeStyle = "rgba(0,0,0,.28)";
+    g2.lineWidth = 2;
+    g2.stroke();
+    g2.fillStyle = "rgba(255,255,255,.3)";
+    g2.fillRect(x + 6, y + 5, s - 12, 4);
   }
   g2.restore();
 }
 
 function puzzle(v: Variant): GameDef {
   return mission({
-    id: v.id, mechanic: v.mechanic, name: { es: v.es, en: v.en }, icon: v.icon, howto: { es: v.howEs, en: v.howEn }, goal: v.goal, theme: v.theme, dpad: false,
+    id: v.id,
+    mechanic: v.mechanic,
+    name: { es: v.es, en: v.en },
+    icon: v.icon,
+    howto: { es: v.howEs, en: v.howEn },
+    goal: v.goal,
+    theme: v.theme,
+    dpad: false,
     make(ctx: GameCtx) {
-      ctx.manualEnd=true;
-      const rank=tier(ctx);
+      ctx.manualEnd = true;
+      const rank = tier(ctx);
       const { C, R, cs } = v;
-      const BX = Math.round((720 - C * cs) / 2), BY = 238;
+      const BX = Math.round((720 - C * cs) / 2),
+        BY = 238;
       const grid = mkGrid(C, R);
-      const controls=["◀","↻","▶","▼"];
-      let pending=false, dropping=0, landing=0,origin=0;
-      let rd!: Round, phase: "place" | "pop" = "place", popT = 0, fallT = 0, pid = 0;
-      let piece: Piece | null = null, startX = -1, dragged = false, nextP: Piece = v.make();
-      let hold:Piece|null=null,swapped=false,charged=false,chainDepth=0,combo=0,score=0,clears=0,spin=false,back=false,slow=0,panic=false
-      const rival=mkGrid(5,9)
-      let pressure=0,rivalHeight=0,wind=true
-      const bag:number[]=[]
-      function generate(){
-        if(v.id==="columnas"){
-          const p=v.make()
-          if(rank>0&&ri(7)===0)p.cells.push({dc:0,dr:2,cell:{k:ri(5),kind:"gem"}})
-          return p
+      const controls = ["◀", "↻", "▶", "▼"];
+      let pending = false,
+        dropping = 0,
+        landing = 0,
+        origin = 0;
+      let rd!: Round,
+        phase: "place" | "pop" = "place",
+        popT = 0,
+        fallT = 0,
+        pid = 0;
+      let piece: Piece | null = null,
+        startX = -1,
+        dragged = false,
+        nextP: Piece = v.make();
+      let hold: Piece | null = null,
+        swapped = false,
+        charged = false,
+        chainDepth = 0,
+        combo = 0,
+        score = 0,
+        clears = 0,
+        spin = false,
+        back = false,
+        slow = 0,
+        panic = false;
+      const rival = mkGrid(5, 9);
+      let pressure = 0,
+        rivalHeight = 0,
+        wind = true;
+      const bag: number[] = [];
+      function generate() {
+        if (v.id === "columnas") {
+          const p = v.make();
+          if (rank > 0 && ri(7) === 0) p.cells.push({ dc: 0, dr: 2, cell: { k: ri(5), kind: "gem" } });
+          return p;
         }
-        if(!v.rowShift)return v.make()
-        if(!bag.length)for(let i=0;i<7;i++)bag.splice(ri(i+1),0,i)
-        const k=bag.pop()!
-        return {cells:TETRO[k].o.map(([dc,dr])=>({dc,dr,cell:{k}})),c:3,r:1,norot:TETRO[k].norot}
+        if (!v.rowShift) return v.make();
+        if (!bag.length) for (let i = 0; i < 7; i++) bag.splice(ri(i + 1), 0, i);
+        const k = bag.pop()!;
+        return { cells: TETRO[k].o.map(([dc, dr]) => ({ dc, dr, cell: { k } })), c: 3, r: 1, norot: TETRO[k].norot };
       }
-      nextP=generate()
-      const queue=[generate(),generate()]
-      const take=()=>{const p=nextP;nextP=queue.shift()!;queue.push(generate());return p}
-      const swap=()=>{
-        if(!piece||dropping||swapped)return
-        const p=hold??nextP
-        if(!fits(grid,p.cells,p.c,p.r,C,R))return
-        if(!hold)take()
-        hold={...piece,c:Math.floor(C/2)-1,r:Math.max(0,...piece.cells.map(a=>-a.dr))}
-        piece=p;swapped=true;fallT=0;ctx.sfx("flip")
-      }
-      const port=(i:number)=>i?626:94
+      nextP = generate();
+      const queue = [generate(), generate()];
+      const take = () => {
+        const p = nextP;
+        nextP = queue.shift()!;
+        queue.push(generate());
+        return p;
+      };
+      const swap = () => {
+        if (!piece || dropping || swapped) return;
+        const p = hold ?? nextP;
+        if (!fits(grid, p.cells, p.c, p.r, C, R)) return;
+        if (!hold) take();
+        hold = { ...piece, c: Math.floor(C / 2) - 1, r: Math.max(0, ...piece.cells.map((a) => -a.dr)) };
+        piece = p;
+        swapped = true;
+        fallT = 0;
+        ctx.sfx("flip");
+      };
+      const port = (i: number) => (i ? 626 : 94);
       const spawn = () => {
         if (ctx.over) return;
-        if(pid>=ctx.goal*2&&(v.linked?!grid.some(row=>row.some(c=>c?.kind==="virus")):v.id==="gemas"?rivalHeight===9:clears>0)){ctx.finish(true);return}
-        if(!pid||charged&&pid%2===0&&ctx.progress<ctx.goal){rd=ctx.round(2);charged=false}
-        swapped=false;spin=false;chainDepth=0;start()
+        if (
+          pid >= ctx.goal * 2 &&
+          (v.linked
+            ? !grid.some((row) => row.some((c) => c?.kind === "virus"))
+            : v.id === "gemas"
+              ? rivalHeight === 9
+              : clears > 0)
+        ) {
+          ctx.finish(true);
+          return;
+        }
+        if (!pid || (charged && pid % 2 === 0 && ctx.progress < ctx.goal)) {
+          rd = ctx.round(2);
+          charged = false;
+        }
+        swapped = false;
+        spin = false;
+        chainDepth = 0;
+        start();
       };
       v.seed?.(grid, ctx);
-      if(v.id==="bloques")for(let i=0;i<=rank;i++)for(let x=0;x<C;x++)
-        if((x+2*i)%C>1)grid[R-1-i][x]={k:(i+x)%v.colors.length};
-      if(v.id==="columnas")for(let x=0;x<C;x++)for(let i=0;i<1+(x*3+rank)%(rank+2);i++)
-        grid[R-i-1][x]={kind:"gem",k:(x*2+i)%5};
-      if(v.id==="gemas")for(let i=0;i<=rank;i++)for(let x=0;x<C;x++)
-        grid[R-i-1][x]={kind:"gem",k:(i+Math.floor(x/2))%4};
-      function sweep(){
-        pending=false;
-        if(v.id==="gemas"){
-          const counts=[0,0,0,0];
-          for(const row of grid)for(const a of row)if(a)counts[a.k]++;
-          const k=counts.indexOf(Math.max(...counts));
-          for(const row of grid)for(let x=0;x<C;x++)if(row[x]?.k===k)row[x]=null;
+      if (v.id === "bloques")
+        for (let i = 0; i <= rank; i++)
+          for (let x = 0; x < C; x++) if ((x + 2 * i) % C > 1) grid[R - 1 - i][x] = { k: (i + x) % v.colors.length };
+      if (v.id === "columnas")
+        for (let x = 0; x < C; x++)
+          for (let i = 0; i < 1 + ((x * 3 + rank) % (rank + 2)); i++) grid[R - i - 1][x] = { kind: "gem", k: (x * 2 + i) % 5 };
+      if (v.id === "gemas")
+        for (let i = 0; i <= rank; i++)
+          for (let x = 0; x < C; x++) grid[R - i - 1][x] = { kind: "gem", k: (i + Math.floor(x / 2)) % 4 };
+      function sweep() {
+        pending = false;
+        if (v.id === "gemas") {
+          const counts = [0, 0, 0, 0];
+          for (const row of grid) for (const a of row) if (a) counts[a.k]++;
+          const k = counts.indexOf(Math.max(...counts));
+          for (const row of grid) for (let x = 0; x < C; x++) if (row[x]?.k === k) row[x] = null;
         }
-        if(v.id==="pildoras"){
-          cure:for(const row of grid)for(let x=0;x<C;x++)if(row[x]?.kind==="virus"){row[x]=null;break cure}
+        if (v.id === "pildoras") {
+          cure: for (const row of grid)
+            for (let x = 0; x < C; x++)
+              if (row[x]?.kind === "virus") {
+                row[x] = null;
+                break cure;
+              }
         }
-        if(v.id==="bloques")grid[R-1].fill(null);
-        if(v.id==="columnas"){
-          let top=R,index=-1;
-          for(let x=0;x<C;x++)for(let y=0;y<top;y++)if(grid[y][x]){top=y;index=x;break}
-          if(index>=0)for(const row of grid)row[index]=null;
+        if (v.id === "bloques") grid[R - 1].fill(null);
+        if (v.id === "columnas") {
+          let top = R,
+            index = -1;
+          for (let x = 0; x < C; x++)
+            for (let y = 0; y < top; y++)
+              if (grid[y][x]) {
+                top = y;
+                index = x;
+                break;
+              }
+          if (index >= 0) for (const row of grid) row[index] = null;
         }
-        settle(v,grid);ctx.fx.burst(360,BY+cs*(R-1),"#ffb940",20);
+        settle(v, grid);
+        ctx.fx.burst(360, BY + cs * (R - 1), "#ffb940", 20);
       }
-      onSurge(ctx,()=>{
-        pending=true;
-        if(!piece&&phase!=="pop"&&grid.some(row=>row.some(Boolean)))sweep()
+      onSurge(ctx, () => {
+        pending = true;
+        if (!piece && phase !== "pop" && grid.some((row) => row.some(Boolean))) sweep();
       });
-      const dropRow = (p: Piece, c = p.c): number => { let r = p.r; while (fits(grid, p.cells, c, r + 1, C, R)) r++; return r; };
+      const dropRow = (p: Piece, c = p.c): number => {
+        let r = p.r;
+        while (fits(grid, p.cells, c, r + 1, C, R)) r++;
+        return r;
+      };
       const start = () => {
-        const p=take();
+        const p = take();
         piece = p;
         if (!fits(grid, p.cells, p.c, p.r, C, R)) {
           // the stack reached the top: sweep the board clean, cost a life
@@ -331,75 +711,133 @@ function puzzle(v: Variant): GameDef {
           settle(v, grid);
           if (!fits(grid, p.cells, p.c, p.r, C, R)) p.r = 0;
         }
-        phase = "place"; fallT = 0;
+        phase = "place";
+        fallT = 0;
       };
       const lock = () => {
         const p = piece!;
         pid++;
-        if(charged&&pid%2===0)slow=3
-        if(pid%6===0&&charged&&!v.rowShift)pending=true
-        for (const q of p.cells) { const y = p.r + q.dr, x = p.c + q.dc; if (y >= 0 && y < R && x >= 0 && x < C) grid[y][x] = { ...q.cell, pid }; }
-        if(v.id==="gemas"){
-          if(pid%3===0&&rivalHeight<9){
-            rival[8-rivalHeight++]=Array.from({length:5},()=>({kind:"gem",k:ri(4)}))
+        if (charged && pid % 2 === 0) slow = 3;
+        if (pid % 6 === 0 && charged && !v.rowShift) pending = true;
+        for (const q of p.cells) {
+          const y = p.r + q.dr,
+            x = p.c + q.dc;
+          if (y >= 0 && y < R && x >= 0 && x < C) grid[y][x] = { ...q.cell, pid };
+        }
+        if (v.id === "gemas") {
+          if (pid % 3 === 0 && rivalHeight < 9) {
+            rival[8 - rivalHeight++] = Array.from({ length: 5 }, () => ({ kind: "gem", k: ri(4) }));
           }
-          if(++pressure>=5-rank*.5&&rivalHeight<9){
-            pressure=0
-            for(let i=0;i<=rank;i++){
-              const col=(pid+i)%C
-              for(let r=R-1;r>=0;r--)if(!grid[r][col]){grid[r][col]={k:ri(4),kind:"junk",pid:pid+3};break}
+          if (++pressure >= 5 - rank * 0.5 && rivalHeight < 9) {
+            pressure = 0;
+            for (let i = 0; i <= rank; i++) {
+              const col = (pid + i) % C;
+              for (let r = R - 1; r >= 0; r--)
+                if (!grid[r][col]) {
+                  grid[r][col] = { k: ri(4), kind: "junk", pid: pid + 3 };
+                  break;
+                }
             }
           }
-          for(const row of grid)for(const a of row)if(a?.kind==="junk"&&a.pid!<=pid)a.kind="gem"
-          if(wind&&grid[2].some(Boolean)){wind=false;slow=7;pending=true;ctx.fx.popup(360,485,"¡ánimo!","#fc8")}
+          for (const row of grid) for (const a of row) if (a?.kind === "junk" && a.pid! <= pid) a.kind = "gem";
+          if (wind && grid[2].some(Boolean)) {
+            wind = false;
+            slow = 7;
+            pending = true;
+            ctx.fx.popup(360, 485, "¡ánimo!", "#fc8");
+          }
         }
-        if(v.id==="columnas"&&pid%5===0&&charged){
-          const k=p.cells[0].cell.k
-          for(const row of grid)for(let i=0;i<C;i++)if(row[i]?.k===k){row[i]=null;score+=100}
-          settle(v,grid);ctx.fx.popup(360,455,"¡prisma!","#ffccff");ctx.fx.burst(360,500,"#c08bff",48);clears++
+        if (v.id === "columnas" && pid % 5 === 0 && charged) {
+          const k = p.cells[0].cell.k;
+          for (const row of grid)
+            for (let i = 0; i < C; i++)
+              if (row[i]?.k === k) {
+                row[i] = null;
+                score += 100;
+              }
+          settle(v, grid);
+          ctx.fx.popup(360, 455, "¡prisma!", "#ffccff");
+          ctx.fx.burst(360, 500, "#c08bff", 48);
+          clears++;
         }
         piece = null;
-        if(pending)sweep();
-        ctx.fx.burst(BX+(p.c+.5)*cs,BY+(p.r+.5)*cs,"#ffad53",13);
-        phase = "pop"; popT = .55;
+        if (pending) sweep();
+        ctx.fx.burst(BX + (p.c + 0.5) * cs, BY + (p.r + 0.5) * cs, "#ffad53", 13);
+        phase = "pop";
+        popT = 0.55;
         ctx.sfx("tick");
       };
-      const hardDrop = () => { if (!piece || phase !== "place") return; if(dropping)return;
-        origin=piece.r;landing=dropRow(piece);dropping=1;startX=-1;ctx.sfx("pop"); };
-      const move = (dc: number) => { if (!dropping && piece && phase === "place" && fits(grid, piece.cells, piece.c + dc, piece.r, C, R)) piece.c += dc; };
+      const hardDrop = () => {
+        if (!piece || phase !== "place") return;
+        if (dropping) return;
+        origin = piece.r;
+        landing = dropRow(piece);
+        dropping = 1;
+        startX = -1;
+        ctx.sfx("pop");
+      };
+      const move = (dc: number) => {
+        if (!dropping && piece && phase === "place" && fits(grid, piece.cells, piece.c + dc, piece.r, C, R)) piece.c += dc;
+      };
       const turn = () => {
         if (!piece || dropping || phase !== "place") return;
         const t = rotCells(piece);
-        for (const k of [0, -1, 1, -2, 2]) if (fits(grid, t.cells, t.c + k, t.r, C, R)) { spin=dropRow(piece)-piece.r<=1;piece = { ...t, c: t.c + k }; ctx.sfx("flip"); return; }
+        for (const k of [0, -1, 1, -2, 2])
+          if (fits(grid, t.cells, t.c + k, t.r, C, R)) {
+            spin = dropRow(piece) - piece.r <= 1;
+            piece = { ...t, c: t.c + k };
+            ctx.sfx("flip");
+            return;
+          }
       };
       const afterPop = () => {
         const m = v.find(grid, C, R);
         if (m) {
           for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) if (m[r][c] && grid[r][c]) grid[r][c]!.pop = true;
-          const rows=m.filter(row=>row.some(Boolean)).length
-          chainDepth++;clears++;combo++
-          const huge=!!v.rowShift&&rows>=4
-          score+=rows*100*combo*(spin?2:1)*(back&&huge?2:1)*Math.min(16,2**(chainDepth-1))
-          if(v.id==="gemas"){
-            pressure=0
-            for(let i=0;i<chainDepth&&rivalHeight<9;i++)rival[8-rivalHeight++].fill({k:2,kind:"junk"})
-            if(rivalHeight===9&&wind){ctx.fx.confetti(720);wind=false;score+=1000}
+          const rows = m.filter((row) => row.some(Boolean)).length;
+          chainDepth++;
+          clears++;
+          combo++;
+          const huge = !!v.rowShift && rows >= 4;
+          score += rows * 100 * combo * (spin ? 2 : 1) * (back && huge ? 2 : 1) * Math.min(16, 2 ** (chainDepth - 1));
+          if (v.id === "gemas") {
+            pressure = 0;
+            for (let i = 0; i < chainDepth && rivalHeight < 9; i++) rival[8 - rivalHeight++].fill({ k: 2, kind: "junk" });
+            if (rivalHeight === 9 && wind) {
+              ctx.fx.confetti(720);
+              wind = false;
+              score += 1000;
+            }
           }
-          back=huge
-          ctx.fx.popup(360,490,spin?"¡giro!":huge?"¡cuatro!":"cadena ×"+combo,"#faff85")
-          ctx.fx.burst(360,530,"#55ffcf",32)
-          popT = 0.3; phase = "pop"; ctx.sfx("pop");
+          back = huge;
+          ctx.fx.popup(360, 490, spin ? "¡giro!" : huge ? "¡cuatro!" : "cadena ×" + combo, "#faff85");
+          ctx.fx.burst(360, 530, "#55ffcf", 32);
+          popT = 0.3;
+          phase = "pop";
+          ctx.sfx("pop");
           return;
         }
-        if(v.rowShift&&charged&&pid%5===0&&!chainDepth){
-          sweep();ctx.fx.popup(360,630,"−1 fila","#81ffe3")
+        if (v.rowShift && charged && pid % 5 === 0 && !chainDepth) {
+          sweep();
+          ctx.fx.popup(360, 630, "−1 fila", "#81ffe3");
         }
-        if(!chainDepth)combo=0
-        if(chainDepth&&!grid.some(row=>row.some(Boolean))){score+=2500;ctx.extraCoins+=5;ctx.fx.confetti(720)}
-        panic=grid[2].some(Boolean);if(panic){slow=3;ctx.sfx("tick")}
-        if(v.linked){
-          if(pid%4===0&&charged)sweep()
-          if(pid>=ctx.goal*3&&grid.some(row=>row.some(c=>c?.kind==="virus"))){ctx.finish(false);return}
+        if (!chainDepth) combo = 0;
+        if (chainDepth && !grid.some((row) => row.some(Boolean))) {
+          score += 2500;
+          ctx.extraCoins += 5;
+          ctx.fx.confetti(720);
+        }
+        panic = grid[2].some(Boolean);
+        if (panic) {
+          slow = 3;
+          ctx.sfx("tick");
+        }
+        if (v.linked) {
+          if (pid % 4 === 0 && charged) sweep();
+          if (pid >= ctx.goal * 3 && grid.some((row) => row.some((c) => c?.kind === "virus"))) {
+            ctx.finish(false);
+            return;
+          }
         }
         spawn();
       };
@@ -416,15 +854,26 @@ function puzzle(v: Variant): GameDef {
             const g2 = copyGrid(grid);
             for (const q of t.cells) g2[r + q.dr][c + q.dc] = { ...q.cell, pid: -1 };
             const n = chain(v, g2);
-            let holes = 0, height = 0;
-            for (let x = 0; x < C; x++) { let seen = false; for (let y = 0; y < R; y++) { if (g2[y][x]) { if (!seen) height += R - y; seen = true; } else if (seen) holes++; } }
-            let rough=0,previous=0
-            for(let x=0;x<C;x++){
-              let top=0;while(top<R&&!g2[top][x])top++
-              if(x)rough+=Math.abs(top-previous)
-              previous=top
+            let holes = 0,
+              height = 0;
+            for (let x = 0; x < C; x++) {
+              let seen = false;
+              for (let y = 0; y < R; y++) {
+                if (g2[y][x]) {
+                  if (!seen) height += R - y;
+                  seen = true;
+                } else if (seen) holes++;
+              }
             }
-            const s=n*100-holes*18-height*1.5-rough*2+(Math.random()-.5);
+            let rough = 0,
+              previous = 0;
+            for (let x = 0; x < C; x++) {
+              let top = 0;
+              while (top < R && !g2[top][x]) top++;
+              if (x) rough += Math.abs(top - previous);
+              previous = top;
+            }
+            const s = n * 100 - holes * 18 - height * 1.5 - rough * 2 + (Math.random() - 0.5);
             if (s > best.s) best = { rot, c, s };
           }
           t = rotCells(t);
@@ -432,105 +881,181 @@ function puzzle(v: Variant): GameDef {
         return best;
       };
 
-      spawn()
+      spawn();
       return {
         update(dt) {
           if (ctx.over) return;
-          slow-=dt;
+          slow -= dt;
           if (phase === "pop") {
             popT -= dt;
             if (popT > 0) return;
             const m = Array.from({ length: R }, (_, r) => Array.from({ length: C }, (_, c) => !!grid[r][c]?.pop));
-            if (m.some((row) => row.some(Boolean))) { removeMarked(v, grid, m); settle(v, grid); }
+            if (m.some((row) => row.some(Boolean))) {
+              removeMarked(v, grid, m);
+              settle(v, grid);
+            }
             afterPop();
             return;
           }
           if (phase === "place" && piece) {
-            if(dropping){
-              dropping=Math.max(0,dropping-dt);
-              piece.r=Math.round(origin+(landing-origin)*(1-dropping)**2);
-              if(!dropping)lock();
-              return
+            if (dropping) {
+              dropping = Math.max(0, dropping - dt);
+              piece.r = Math.round(origin + (landing - origin) * (1 - dropping) ** 2);
+              if (!dropping) lock();
+              return;
             }
-            fallT += dt * (1.1+rank*.25+Math.min(1,clears*.08))*(slow>0?.55:1);
+            fallT += dt * (1.1 + rank * 0.25 + Math.min(1, clears * 0.08)) * (slow > 0 ? 0.55 : 1);
             while (fallT >= 1 && piece) {
               fallT -= 1;
               if (fits(grid, piece.cells, piece.c, piece.r + 1, C, R)) piece.r++;
-              else { lock(); return; }
+              else {
+                lock();
+                return;
+              }
             }
           }
         },
         draw(g) {
           backdrop(g, ctx.W, ctx.H, v.theme, ctx.t);
           g.save();
-          g.fillStyle = "rgba(10,16,40,.72)"; rr(g, BX - 8, BY - 8, C * cs + 16, R * cs + 16, 14); g.fill();
-          g.strokeStyle = "rgba(255,255,255,.12)"; g.lineWidth = 1;
-          for (let r = 0; r <= R; r++) { g.beginPath(); g.moveTo(BX, BY + r * cs); g.lineTo(BX + C * cs, BY + r * cs); g.stroke(); }
-          for (let c = 0; c <= C; c++) { g.beginPath(); g.moveTo(BX + c * cs, BY); g.lineTo(BX + c * cs, BY + R * cs); g.stroke(); }
-          g.restore();
-          for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) {
-            const a = grid[r][c];
-            if (a) drawCell(g, v, a, BX + c * cs, BY + r * cs, cs, a.pop ? 0.4 + 0.4 * Math.sin(ctx.t * 30) : 1);
+          g.fillStyle = "rgba(10,16,40,.72)";
+          rr(g, BX - 8, BY - 8, C * cs + 16, R * cs + 16, 14);
+          g.fill();
+          g.strokeStyle = "rgba(255,255,255,.12)";
+          g.lineWidth = 1;
+          for (let r = 0; r <= R; r++) {
+            g.beginPath();
+            g.moveTo(BX, BY + r * cs);
+            g.lineTo(BX + C * cs, BY + r * cs);
+            g.stroke();
           }
+          for (let c = 0; c <= C; c++) {
+            g.beginPath();
+            g.moveTo(BX + c * cs, BY);
+            g.lineTo(BX + c * cs, BY + R * cs);
+            g.stroke();
+          }
+          g.restore();
+          for (let r = 0; r < R; r++)
+            for (let c = 0; c < C; c++) {
+              const a = grid[r][c];
+              if (a) drawCell(g, v, a, BX + c * cs, BY + r * cs, cs, a.pop ? 0.4 + 0.4 * Math.sin(ctx.t * 30) : 1);
+            }
           if (piece && phase === "place") {
             const gr = dropRow(piece);
             for (const q of piece.cells) drawCell(g, v, q.cell, BX + (piece.c + q.dc) * cs, BY + (gr + q.dr) * cs, cs, 0.22);
             for (const q of piece.cells) drawCell(g, v, q.cell, BX + (piece.c + q.dc) * cs, BY + (piece.r + q.dr) * cs, cs);
           }
-          txt(g,(panic?"¡cuidado!  ":"")+pid+"/"+(ctx.goal*2)+"    "+score+" pts    ×"+combo,360,205,{size:23,color:"#fff",stroke:"#172437",sw:5})
-          const nx=619
-          txt(g,"sigue",nx,245,{size:20,color:"#fff",stroke:"#192343",sw:4})
-          for(let i=0;i<3;i++){
-            const p=i===0?nextP:queue[i-1]
-            for(const q of p.cells)drawCell(g,v,q.cell,nx-15+q.dc*21,279+i*79+q.dr*21,21)
+          txt(g, (panic ? "¡cuidado!  " : "") + pid + "/" + ctx.goal * 2 + "    " + score + " pts    ×" + combo, 360, 205, {
+            size: 23,
+            color: "#fff",
+            stroke: "#172437",
+            sw: 5,
+          });
+          const nx = 619;
+          txt(g, "sigue", nx, 245, { size: 20, color: "#fff", stroke: "#192343", sw: 4 });
+          for (let i = 0; i < 3; i++) {
+            const p = i === 0 ? nextP : queue[i - 1];
+            for (const q of p.cells) drawCell(g, v, q.cell, nx - 15 + q.dc * 21, 279 + i * 79 + q.dr * 21, 21);
           }
-          card(g,30,252,126,112,{fill:swapped?"#465167":"#266993",fill2:"#15213e",r:17})
-          txt(g,"reserva",93,274,{size:18,color:"#fff"})
-          if(hold)for(const q of hold.cells)drawCell(g,v,q.cell,74+q.dc*21,310+q.dr*21,21)
-          if(v.id==="gemas"){
-            txt(g,"rival "+Math.ceil(5-rank*.5-pressure),95,383,{size:18,color:"#fff",stroke:"#122341",sw:4})
-            g.fillStyle="#10182c";g.fillRect(49,398,91,144)
-            for(let r=0;r<9;r++)for(let c=0;c<5;c++){const a=rival[r][c];if(a)drawCell(g,v,a,54+c*16,399+r*16,16)}
+          card(g, 30, 252, 126, 112, { fill: swapped ? "#465167" : "#266993", fill2: "#15213e", r: 17 });
+          txt(g, "reserva", 93, 274, { size: 18, color: "#fff" });
+          if (hold) for (const q of hold.cells) drawCell(g, v, q.cell, 74 + q.dc * 21, 310 + q.dr * 21, 21);
+          if (v.id === "gemas") {
+            txt(g, "rival " + Math.ceil(5 - rank * 0.5 - pressure), 95, 383, {
+              size: 18,
+              color: "#fff",
+              stroke: "#122341",
+              sw: 4,
+            });
+            g.fillStyle = "#10182c";
+            g.fillRect(49, 398, 91, 144);
+            for (let r = 0; r < 9; r++)
+              for (let c = 0; c < 5; c++) {
+                const a = rival[r][c];
+                if (a) drawCell(g, v, a, 54 + c * 16, 399 + r * 16, 16);
+              }
           }
-          if(v.linked){
-            txt(g,"dosis "+(ctx.goal*3-pid),95,430,{size:22,color:"#fff",stroke:"#112245",sw:4})
-            for(let r=0;r<R;r++)for(let c=0;c<C;c++){const a=grid[r][c];if(a)txt(g,"●▲■"[a.k],BX+(c+.5)*cs,BY+(r+.52)*cs,{size:14,color:"#fff",stroke:"#162038",sw:3})}
+          if (v.linked) {
+            txt(g, "dosis " + (ctx.goal * 3 - pid), 95, 430, { size: 22, color: "#fff", stroke: "#112245", sw: 4 });
+            for (let r = 0; r < R; r++)
+              for (let c = 0; c < C; c++) {
+                const a = grid[r][c];
+                if (a)
+                  txt(g, "●▲■"[a.k], BX + (c + 0.5) * cs, BY + (r + 0.52) * cs, {
+                    size: 14,
+                    color: "#fff",
+                    stroke: "#162038",
+                    sw: 3,
+                  });
+              }
           }
-          if(v.rowShift&&pid>=ctx.goal*2&&!clears)txt(g,"¡una fila!",95,430,{size:22,color:"#fff",stroke:"#112245",sw:4})
-          if(v.id==="columnas")txt(g,"↺",92,447,{size:58,color:"#fff",stroke:"#122341",sw:5})
-          if(!charged&&phase==="place")for(let i=0;i<2;i++){
-            const w=rd.options[i],x=port(i)
-            card(g,x-73,547,146,145,{fill:"#fff",fill2:"#9ef5ef",r:36,glow:ctx.hintOn&&w===rd.target?"#ffb11b":undefined})
-            ctx.item(g,w,rd.mode,x,615,79)
-          }
-          txt(g,charged?"⚡  energía":"⚡  "+(pid%2?"bonus":"extra"),360,733,{size:21,color:"#fff",stroke:"#122341",sw:5})
-          if(phase==="place"){
-            for(let i=0;i<4;i++){
-              const x=90+180*i;
-              card(g,x-79,776,158,158,{fill:i===3?"#da7733":"#255978",fill2:"#101e3d",r:25,border:"#80e4f8"});
-              txt(g,controls[i],x,853,{size:57,color:"#fff"})
+          if (v.rowShift && pid >= ctx.goal * 2 && !clears)
+            txt(g, "¡una fila!", 95, 430, { size: 22, color: "#fff", stroke: "#112245", sw: 4 });
+          if (v.id === "columnas") txt(g, "↺", 92, 447, { size: 58, color: "#fff", stroke: "#122341", sw: 5 });
+          if (!charged && phase === "place")
+            for (let i = 0; i < 2; i++) {
+              const w = rd.options[i],
+                x = port(i);
+              card(g, x - 73, 547, 146, 145, {
+                fill: "#fff",
+                fill2: "#9ef5ef",
+                r: 36,
+                glow: ctx.hintOn && w === rd.target ? "#ffb11b" : undefined,
+              });
+              ctx.item(g, w, rd.mode, x, 615, 79);
+            }
+          txt(g, charged ? "⚡  energía" : "⚡  " + (pid % 2 ? "bonus" : "extra"), 360, 733, {
+            size: 21,
+            color: "#fff",
+            stroke: "#122341",
+            sw: 5,
+          });
+          if (phase === "place") {
+            for (let i = 0; i < 4; i++) {
+              const x = 90 + 180 * i;
+              card(g, x - 79, 776, 158, 158, {
+                fill: i === 3 ? "#da7733" : "#255978",
+                fill2: "#101e3d",
+                r: 25,
+                border: "#80e4f8",
+              });
+              txt(g, controls[i], x, 853, { size: 57, color: "#fff" });
             }
           }
         },
         down(p) {
           if (ctx.over) return;
-          if(!piece||dropping)return
-          if(v.id==="columnas"&&p.x<160&&p.y>=380&&p.y<510){for(let j=1;j<piece.cells.length;j++)turn();return}
-          if(p.x<165&&p.y<373){swap();return}
-          if(!charged&&p.y>535&&p.y<706&&Math.abs(p.x-360)>187){
-            const i=p.x<360?0:1
-            charged=rd.options[i]===rd.target
-            ctx.answer(charged,port(i),615,rd.target)
-            if(charged){slow=3;score+=100}
-            return
+          if (!piece || dropping) return;
+          if (v.id === "columnas" && p.x < 160 && p.y >= 380 && p.y < 510) {
+            for (let j = 1; j < piece.cells.length; j++) turn();
+            return;
           }
-          if (phase === "place"&&!dropping) {
-            if(p.y>=765){
-             const index=Math.min(3,Math.floor(p.x/180));
-             if(index===0)move(-1);else if(index===1)turn();else if(index===2)move(1);else hardDrop();
-             return
+          if (p.x < 165 && p.y < 373) {
+            swap();
+            return;
+          }
+          if (!charged && p.y > 535 && p.y < 706 && Math.abs(p.x - 360) > 187) {
+            const i = p.x < 360 ? 0 : 1;
+            charged = rd.options[i] === rd.target;
+            ctx.answer(charged, port(i), 615, rd.target);
+            if (charged) {
+              slow = 3;
+              score += 100;
             }
-            startX=p.x;dragged=false;
+            return;
+          }
+          if (phase === "place" && !dropping) {
+            if (p.y >= 765) {
+              const index = Math.min(3, Math.floor(p.x / 180));
+              if (index === 0) move(-1);
+              else if (index === 1) turn();
+              else if (index === 2) move(1);
+              else hardDrop();
+              return;
+            }
+            startX = p.x;
+            dragged = false;
           }
         },
         move(p) {
@@ -546,14 +1071,25 @@ function puzzle(v: Variant): GameDef {
         up() {
           if (phase !== "place" || startX < 0) return;
           startX = -1;
-          if (dragged) hardDrop(); else turn();
+          if (dragged) hardDrop();
+          else turn();
           dragged = false;
         },
-        dir(d) { if (d === "left") move(-1); else if (d === "right") move(1); else if (d === "down") hardDrop(); },
+        dir(d) {
+          if (d === "left") move(-1);
+          else if (d === "right") move(1);
+          else if (d === "down") hardDrop();
+        },
         act: turn,
-        dbg: () => ({ phase, target: rd.target.es, piece: piece && { c: piece.c, r: piece.r }, filled: grid.flat().filter(Boolean).length }),
+        dbg: () => ({
+          phase,
+          target: rd.target.es,
+          piece: piece && { c: piece.c, r: piece.r },
+          filled: grid.flat().filter(Boolean).length,
+        }),
         solve() {
-          if(piece&&!dropping&&!charged&&ctx.progress<ctx.goal)return{x:port(rd.options.indexOf(rd.target)),y:615}
+          if (piece && !dropping && !charged && ctx.progress < ctx.goal)
+            return { x: port(rd.options.indexOf(rd.target)), y: 615 };
           if (phase === "place" && piece && !dropping) {
             const m = bestMove();
             for (let i = 0; i < m.rot; i++) piece = rotCells(piece!);
