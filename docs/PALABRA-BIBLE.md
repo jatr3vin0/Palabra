@@ -292,3 +292,7 @@ Builder B finished its 40 games. The owner is giving Builder A's 15 games to Bui
 ### 9j. Game review handback · 15 December
 
 Builder B prepared the [15-game review](REVIEW-A-GAMES-REPORT.md) on `games-b-review` from `games-integration` at `34a99248`. All 55 games return to Builder A for review. The restored 40-game pass requires [voice processing](REVIEW-A-GAMES-VOICE.md). Physical playtesting and owner approval remain open. This checkpoint records branch work only.
+
+### 9k. Second arcade pass · 15 December
+
+The [updated 15-game review](REVIEW-A-GAMES-UPGRADES.md) records new objectives, optional challenges, remaining work and twelve revised instructions. All changes stay on `games-b-review`. Keep final narration and owner playtesting open.

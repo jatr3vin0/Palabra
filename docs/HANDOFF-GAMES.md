@@ -100,6 +100,10 @@ Any new spoken text (game `name`, `howto`, prompt strings) must go through the v
 
 ## 8. Status board (Builder B updates)
 
+**Second pass · games-b-review · 15 December**
+
+The [mission and mode table](REVIEW-A-GAMES-UPGRADES.md) supersedes the first review for the fifteen transferred games. These are playable builds for review. Owner phone acceptance, the remaining feature requests and the twelve final narrator clips are open.
+
 **15-game review · games-b-review · 15 December**
 
 The transferred games aventura, carrera, deletrea, frases, parejas, conecta, bandejas, bloques, columnas, pildoras, gemas, burbujas, barriles, tuberias and comando have individual results in the [review report](REVIEW-A-GAMES-REPORT.md). This checkout retains all 55 registry positions. The prior integration snapshot lacked the later local arcade pass. Its restoration is a separate commit. Keep the browser results distinct from hands-on acceptance.

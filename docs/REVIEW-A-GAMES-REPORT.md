@@ -1,5 +1,9 @@
 # Builder B review of the 15 transferred games
 
+**Latest work** · Read the [second gameplay pass](REVIEW-A-GAMES-UPGRADES.md) for each mission, alternative modes, remaining differences and twelve new narration lines. The tests and controls below describe the earlier baseline.
+
+## First review
+
 Base `games-integration` at `34a99248`. Review branch `games-b-review`. No merge. All 55 IDs retain their positions. The integration snapshot predates the local 40-game overhaul. The first restoration commit (`d4d857e8`) isolates those missing game changes from the subsequent work on the 15. No engine, store, planner, mission, kit, word bank or recording files changed.
 
 All 15 use the shared speed settings (80%, 65%, 50%), in-play help, streaks, match feedback, recharging Supers and interruption handling. A wrong selection goes through the learning API and debits a single hit. Hazards affect lives independently. No new or changed spoken lines for any of the 15. The [voice appendix](REVIEW-A-GAMES-VOICE.md) lists 296 restored fields from the previous 40, including 40 existing instruction rewrites. They represent 289 distinct texts missing from the integration narrator manifest. The local preview uses draft clips. Builder A retains final voice production.
