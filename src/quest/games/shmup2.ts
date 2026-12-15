@@ -29,7 +29,7 @@ function scroller(o: {
       // along = the axis the enemies travel on (y when vertical, x when horizontal); across = the other axis
       const xy = (a: number, c: number) => (vertical ? { x: c, y: a } : { x: a, y: c });
       const ship = { a: vertical ? 900 : 120, c: vertical ? 360 : 600, face: 1 };
-      let rd!: Round, en: Sc[] = [], bu: Bu[] = [], cool = 0, wait = 0, inv = 0, power = 0, aim: { x: number; y: number } | null = null;
+      let rd!: Round, en: Sc[] = [], bu: Bu[] = [], cool = 0, wait = 0, inv = 0, power = 0, aim: { x: number; y: number } | null = null, botOn = false;
       const target = () => en.find((e) => !e.dead && e.w.id === rd.target.id);
       const alive = () => en.filter((e) => !e.dead);
       const lanes = () => (vertical ? [110, 270, 450, 610] : [330, 480, 630, 780]);
@@ -50,7 +50,12 @@ function scroller(o: {
           if (ctx.over) return;
           if (wait > 0) { wait -= dt; if (wait <= 0) spawn(); return; }
           inv = Math.max(0, inv - dt); cool -= dt;
-          const hx = (ctx.held("right") ? 1 : 0) - (ctx.held("left") ? 1 : 0), hy = (ctx.held("down") ? 1 : 0) - (ctx.held("up") ? 1 : 0);
+          let hx = (ctx.held("right") ? 1 : 0) - (ctx.held("left") ? 1 : 0);
+          if (botOn && o.dir === "d") { // QA bot only: back away from the nearest wrong lander
+            const near = alive().filter((e) => e.w.id !== rd.target.id && e.delay <= 0).sort((p, q) => Math.abs(p.a - ship.a) - Math.abs(q.a - ship.a))[0];
+            hx = near && Math.abs(near.a - ship.a) < 230 ? -Math.sign(near.a - ship.a || 1) : 0;
+          }
+          const hy = (ctx.held("down") ? 1 : 0) - (ctx.held("up") ? 1 : 0);
           const ptrC = vertical ? ctx.ptr.x : ctx.ptr.y;
           // --- the ship
           if (o.dir === "d") {
@@ -154,6 +159,7 @@ function scroller(o: {
         move(p) { if (aim) aim = { x: p.x, y: p.y }; },
         up() { aim = null; },
         solve() {
+          botOn = true;
           const t = target();
           if (!t || t.delay > 0 || wait > 0) return undefined;
           const p = xy(t.a, t.c);

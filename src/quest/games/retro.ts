@@ -38,7 +38,7 @@ export const barriles: GameDef = {
         P.inv = Math.max(0, P.inv - dt);
         // barrels
         bt -= dt;
-        if (bt <= 0) { barrels.push({ x: 50, L: 4, dir: 1, ph: 0 }); bt = 3.6 / ctx.speed + Math.random() * 1.2; }
+        if (bt <= 0) { barrels.push({ x: 50, L: 4, dir: 1, ph: 0 }); bt = 4.4 / ctx.speed + Math.random() * 1.5; }
         for (const b of barrels) {
           b.x += b.dir * 125 * ctx.speed * dt; b.ph += dt * 8;
           if ((b.dir > 0 && b.x > 690) || (b.dir < 0 && b.x < 30)) { b.L--; b.dir = -b.dir; b.x = clamp(b.x, 31, 689); }
@@ -267,7 +267,7 @@ export const comando: GameDef = {
     type Rb = { w: Word; x: number; y: number; vx: number; fly: boolean; dead: number; delay: number };
     const P = { x: 160, y: GROUND, vy: 0, inv: 0 };
     const bullets: Array<{ x: number; y: number; vx: number; vy: number; life: number }> = [];
-    let rd!: Round, rb: Rb[] = [], wait = 0, cool = 0, scroll = 0, aim = { x: 500, y: 800 };
+    let rd!: Round, rb: Rb[] = [], wait = 0, cool = 0, scroll = 0, aim = { x: 500, y: 800 }, botOn = false;
     const spawn = () => {
       if (ctx.over) return;
       rd = ctx.round(4);
@@ -292,6 +292,7 @@ export const comando: GameDef = {
         if (ctx.over) return;
         if (wait > 0) { wait -= dt; if (wait <= 0) spawn(); return; }
         const ax = (ctx.held("right") ? 1 : 0) - (ctx.held("left") ? 1 : 0);
+        if (botOn && P.vy === 0 && rb.some((e) => !e.fly && e.dead <= 0 && e.delay <= 0 && e.x > P.x && e.x - P.x < 150)) jump(); // bot: hop over the wrong robots
         P.x = clamp(P.x + ax * 250 * dt, 60, 380);
         if (P.vy !== 0 || P.y < GROUND) { P.vy += 1800 * dt; P.y += P.vy * dt; if (P.y >= GROUND) { P.y = GROUND; P.vy = 0; } }
         for (const b of bullets) { b.x += b.vx * dt; b.y += b.vy * dt; b.life -= dt; }
@@ -345,10 +346,15 @@ export const comando: GameDef = {
       act: jump,
       dbg: () => ({ target: rd.target.es, rb: rb.map((e) => [e.w.es, Math.round(e.x), e.dead > 0]) }),
       solve() {
+        botOn = true;
         const t = rb.find((e) => e.w.id === rd.target.id && e.dead <= 0 && e.delay <= 0 && e.x < 700 && e.x > P.x + 60);
         if (!t || cool > 0 || wait > 0) return undefined;
         const tt = Math.max(0, (t.x - P.x) / 1400);
-        return { x: t.x + t.vx * tt, y: t.y - 40 };
+        const tx = t.x + t.vx * tt, ty = t.y - 40, mx = P.x + 40, my = P.y - 52;
+        // bot: hold fire while another robot stands on the line of the shot
+        const L = Math.hypot(tx - mx, ty - my) || 1;
+        const blocked = rb.some((e) => e !== t && e.dead <= 0 && e.delay <= 0 && e.x > mx && e.x < tx + 20 && Math.abs((e.x - mx) * (ty - my) - (e.y - 40 - my) * (tx - mx)) / L < 70);
+        return blocked ? undefined : { x: tx, y: ty };
       },
     };
   },
