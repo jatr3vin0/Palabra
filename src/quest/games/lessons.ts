@@ -3,7 +3,7 @@ export const lessons = {
   aventura: ["Run right. Hold jump for height. Use throws crates or spends a shield.", "Collect gear or run past", "Hit the named block, door or creature for gear. At the guardian jump three attacks then use twice facing right."],
   carrera: ["Steer by tapping or dragging between lanes. Watch the turn signals.", "Collect named fuel for turbo", "Slip behind traffic then dodge. Reach checkpoints before time or fuel runs out."],
   deletrea: ["Tap a ledge to leap to its letter. The runner carries it to the lock.", "Spell before the boulder catches you", "Early escapes earn relics. Wrong letters wake the guardian."],
-  frases: ["Rebuild the message before the signal fades.", "Tap the words in spoken order", "Each restored message refills the signal."],
+  frases: ["Build the spoken message to move the agent. Wait for the searchlight to pass.", "Send orders while clear", "Red light raises the alarm. Chain rescues to go invisible."],
   parejas: ["Remember the positions as the shutters close.", "Pair Spanish with its meaning", "A match briefly reveals another card. Each mismatch costs a heart."],
   conecta: ["Drag between endpoints or tap each end.", "Link Spanish to its meaning", "Complete routes before the fuse expires. Each link buys time."],
   bandejas: ["Route parcels before they reach the end of the belt.", "Tap or drag to the right crate", "Correct deliveries restore belt space. Watch the category labels."],

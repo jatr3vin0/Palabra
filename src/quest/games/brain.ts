@@ -360,13 +360,15 @@ export const frases: GameDef = mission({
   make(ctx) {
     type T = { s: string; x: number; y: number; used: boolean; shake: number };
     const rank=tier(ctx),timer=fuse(ctx,19-2*rank);
-    onSurge(ctx,timer.stop);
+    let intel=0,alarm=0,signal=0,cloak=0,chain=0,agents=0,step=0,swap=0
+    const suit=uniform()
+    onSurge(ctx,()=>{cloak=7;alarm=0;timer.stop()})
     const phrases=PHRASES.map(p=>({...p,emoji:"",cat:"phrase"}));
     let cooling=0;
     let ph = phrases[0], words: string[] = [], filled = 0, tiles: T[] = [], wr = 0, wait = 0, reveal = false;
     const spawn = () => {
-      ph=ctx.round(1,{from:phrases,mode:"w2e",speak:false}).target;
-      timer.reset();
+      const list=phrases.filter(p=>p.es.split(" ").length<=3+rank+Math.floor(ctx.progress/3));ph=ctx.round(1,{from:list.length?list:phrases,mode:"w2e",speak:false}).target;
+      timer.reset();signal=0;swap=6;step=0;
       words = ph.es.split(" ");
       filled = 0; wr = 0; reveal = false;
       ctx.setPrompt({ say: ph.es, en: ph.en, es: undefined });
@@ -381,33 +383,37 @@ export const frases: GameDef = mission({
     spawn();
     const done = (ok: boolean) => {
       ctx.answer(ok,360,480,ph);
-      if (ok) ctx.say(ph.es);
+      if(ok){ctx.say(ph.es);agents++;chain++;alarm=Math.max(0,alarm-.25);if(chain%2===0){cloak=6;ctx.extraCoins+=2;ctx.fx.popup(360,490,"+2 camuflaje","#adffba")}}
+      else{chain=0;alarm=.6;swap=2}
       wait = ok ? 2.45 : 0;
     };
     return {
       update(dt) {
-        cooling-=dt;if(wait<=0)timer.tick(dt);
+        cooling-=dt;cloak-=dt
+        step+=(filled-step)*Math.min(1,dt*9)
+        if(wait<=0&&cloak<=0){
+          signal+=dt;alarm+=dt*(.045+rank*.012+ctx.progress*.002)
+          if(alarm>=1){alarm=0;chain=0;ctx.hurt(360,420)}
+          if(rank>0&&(swap-=dt)<=0){swap=5;const rest=tiles.filter(t=>!t.used)
+            if(rest.length>1){const a=rest[0],b=rest[1];[a.x,b.x]=[b.x,a.x];[a.y,b.y]=[b.y,a.y];ctx.sfx("tick")}}
+        }
         for (const t of tiles) t.shake = Math.max(0, t.shake - dt);
         if (wait > 0) { wait -= dt; if (wait <= 0 && !ctx.over) spawn(); }
       },
       draw(g) {
-        backdrop(g, ctx.W, ctx.H, "meadow", ctx.t);
-        card(g, 40, 250, 640, 330, { fill: "#fff", fill2: "#eef4ff", r: 36 });
-        timer.draw(g);
-        if(rank<2||ctx.hintOn||wait>0)ctx.item(g,ph,"w2e",360,298,72);
-        for(let i=0;i<words.length;i++){g.fillStyle=i<filled?"#47e6b2":"#385379";g.fillRect(55+i*610/words.length,591,600/words.length-6,12)}
-        let x = 70, y = 380;
-        g.font = "800 50px sans-serif";
-        words.forEach((w, i) => {
-          const ww = g.measureText(w).width + 36;
-          if (x + ww > 650) { x = 70; y += 90; }
-          rr(g, x, y - 36, ww, 72, 18);
-          g.fillStyle = i < filled ? (reveal ? "#ffd6d6" : "#d6f5dc") : "#eef1f8";
-          g.fill();
-          if (i >= filled) { g.strokeStyle = "#c5cee0"; g.lineWidth = 3; g.setLineDash([8, 6]); g.stroke(); g.setLineDash([]); }
-          if (i < filled) txt(g, w, x + ww / 2, y + 2, { size: 50, color: reveal ? "#c0392b" : "#1f6b3a" });
-          x += ww + 14;
-        });
+        backdrop(g,720,1000,"night",ctx.t)
+        g.fillStyle="#10223a";g.fillRect(0,200,720,800)
+        for(let i=0;i<15;i++){g.fillStyle="#213c54";g.fillRect(i*50,225,2,359);g.fillRect(0,225+25*i,720,1)}
+        const x=70+550*step/words.length,scan=360+290*Math.sin(signal*1.5)
+        g.fillStyle=cloak>0?"#49deba33":"#ff554d55";g.beginPath();g.moveTo(360,298);g.lineTo(scan-58,510);g.lineTo(scan+58,510);g.fill()
+        g.fillStyle="#508690";g.fillRect(42,498,636,14)
+        for(let i=0;i<words.length;i++){g.fillStyle=i<filled?"#33e8a5":"#b9c8d9";g.fillRect(69+(i+1)*550/words.length,493,8,i<filled?15:-76)}
+        person(g,x,498,.74,suit,ctx.t*4,{walk:filled-step>.05?1:0,glow:cloak>0})
+        txt(g,"RESCATE  "+agents+" / "+ctx.goal+"     ×"+chain,360,229,{size:26,color:"#83fadd"})
+        txt(g,ph.en,360,278,{size:20,color:"#fff"})
+        g.fillStyle="#f95d54";g.fillRect(40,532,640*alarm,10)
+        txt(g,words.slice(0,filled).join(" ")+" …",360,585,{size:24,color:"#fbd077"})
+        txt(g,cloak>0?"invisible":Math.abs(scan-x)<66?"¡alto!":"adelante",360,346,{size:24,color:"#fff"})
         const next = tiles.find((t) => !t.used && t.s === words[filled]);
         for (const t of tiles) {
           if (t.used) continue;
@@ -423,6 +429,7 @@ export const frases: GameDef = mission({
         const t = tiles.find((q) => !q.used && Math.abs(p.x - q.x) < 98 && Math.abs(p.y - q.y) < 40);
         if (!t) return;
         if (t.s === words[filled]) {
+          if(cloak<=0&&Math.abs(360+290*Math.sin(signal*1.5)-(70+550*step/words.length))<66){alarm+=.23;ctx.sfx("tick")}else{alarm=Math.max(0,alarm-.08);intel++;if(intel%6===0)ctx.extraCoins++}
           cooling=.48; t.used = true; filled++; ctx.sfx("pop");
           if (filled >= words.length) done(true);
         } else {
