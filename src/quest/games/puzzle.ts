@@ -67,7 +67,7 @@ const VARIANTS: Variant[] = [
   {
     id: "bloques", mechanic: "row-stack", es: "Bloques de Palabras", en: "Word Blocks", icon: "🧱",
     howEs: "Elige la palabra correcta para recibir una pieza. Colócala y completa líneas.", howEn: "Pick the right word to get a piece. Place it and complete lines.",
-    theme: "night", goal: 10, C: 8, R: 11, cs: 44, colors: TCOL, rowShift: true,
+    theme: "night", goal: 10, C: 8, R: 11, cs: 42, colors: TCOL, rowShift: true,
     make() {
       const i = ri(TETRO.length);
       return { cells: TETRO[i].o.map(([dc, dr]) => ({ dc, dr, cell: { k: i } })), c: 3, r: 0, norot: TETRO[i].norot };
@@ -82,14 +82,14 @@ const VARIANTS: Variant[] = [
   {
     id: "columnas", mechanic: "jewel-cycle", es: "Columnas de Gemas", en: "Gem Columns", icon: "💎",
     howEs: "Elige la palabra correcta para recibir una columna de gemas. Junta 3 del mismo color.", howEn: "Pick the right word to get a column of gems. Line up 3 of a colour.",
-    theme: "cave", goal: 10, C: 6, R: 11, cs: 50, colors: GEM,
+    theme: "cave", goal: 10, C: 6, R: 11, cs: 42, colors: GEM,
     make() { return { cells: [-1, 0, 1].map((dr) => ({ dc: 0, dr, cell: { k: ri(5), kind: "gem" as const } })), c: 2, r: 1, cycle: true }; },
     find: (g, C, R) => runs(g, C, R, 3, [[1, 0], [0, 1], [1, 1], [1, -1]], (a, b) => a.k === b.k),
   },
   {
     id: "pildoras", mechanic: "linked-capsules", es: "Pastillas y Virus", en: "Pills & Germs", icon: "💊",
     howEs: "Elige la palabra correcta para recibir una pastilla. Junta 4 del mismo color para borrar los virus.", howEn: "Pick the right word to get a pill. Line up 4 of a colour to clear the germs.",
-    theme: "meadow", goal: 10, C: 8, R: 11, cs: 44, colors: ["#ff5d73", "#ffcf3f", "#3ec6ff"], linked: true,
+    theme: "meadow", goal: 10, C: 8, R: 11, cs: 42, colors: ["#ff5d73", "#ffcf3f", "#3ec6ff"], linked: true,
     make() { return { cells: [{ dc: 0, dr: 0, cell: { k: ri(3) } }, { dc: 1, dr: 0, cell: { k: ri(3) } }], c: 3, r: 1 }; },
     find: (g, C, R) => runs(g, C, R, 4, [[1, 0], [0, 1]], (a, b) => a.k === b.k),
     seed(g, ctx) {
@@ -109,7 +109,7 @@ const VARIANTS: Variant[] = [
   {
     id: "gemas", mechanic: "crystal-chain", es: "Gemas Rompedoras", en: "Crash Gems", icon: "🔮",
     howEs: "Elige la palabra correcta para recibir gemas. Las gemas brillantes revientan las del mismo color.", howEn: "Pick the right word to get gems. Bright crash gems burst gems of their colour.",
-    theme: "sunset", goal: 10, C: 6, R: 11, cs: 50, colors: GEM.slice(0, 4),
+    theme: "sunset", goal: 10, C: 6, R: 11, cs: 42, colors: GEM.slice(0, 4),
     make() {
       const crash = Math.random() < 0.4 ? ri(2) : -1;
       return { cells: [0, 1].map((dr) => ({ dc: 0, dr, cell: { k: ri(4), kind: dr === crash ? ("crash" as const) : ("gem" as const) } })), c: 2, r: 0 };
@@ -258,7 +258,7 @@ function puzzle(v: Variant): GameDef {
       ctx.manualEnd=true;
       const rank=tier(ctx);
       const { C, R, cs } = v;
-      const BX = Math.round((720 - C * cs) / 2), BY = 200;
+      const BX = Math.round((720 - C * cs) / 2), BY = 238;
       const grid = mkGrid(C, R);
       const controls=["◀","↻","▶","▼"];
       let pending=false, dropping=0, landing=0,origin=0;
@@ -423,7 +423,7 @@ function puzzle(v: Variant): GameDef {
               card(g, x - 82, CY - 100, 164, 200, { fill: "#ffffff", fill2: "#dce8ff", r: 20, alpha: d ? 0.35 : 1, glow: ctx.hintOn && isT ? "#ffd93d" : undefined });
               if (!d) ctx.item(g, w, rd.mode, x, CY, 62);
             });
-            txt(g, "Elige la palabra para recibir tu pieza", 360, 714, { size: 24, color: "#fff", stroke: "rgba(20,30,70,.7)", sw: 6 });
+            txt(g, "Elige la palabra para recibir tu pieza", 360, 724, { size: 24, color: "#fff", stroke: "rgba(20,30,70,.7)", sw: 6 });
           } else if (phase === "place") {
             for(let i=0;i<4;i++){
               const x=90+180*i;

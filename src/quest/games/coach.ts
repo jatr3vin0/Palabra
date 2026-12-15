@@ -1,3 +1,4 @@
+import { playHelp } from "./playHelp";
 import { onInterrupt } from "./interrupt";
 import { gameRadio } from "./radio";
 import { mountPower, recharge, drawSurge } from "./surge";
@@ -18,6 +19,7 @@ type Coach = {
   card?: Card;
   instruction?: string;
   pace: number;
+  standalone:boolean;
 };
 const states = new WeakMap<GameCtx, Coach>();
 const colors = { gain: "#71ffbe", loss: "#ff9385", guard: "#ffce60", guide: "#8aeaff", blast: "#ffb742" };
@@ -219,10 +221,10 @@ function paint(g: G, s: Coach, reduced: boolean) {
   g.save();
   const m = g.getTransform(),
     ratio = m.d / m.a;
-  g.translate(360, 197);
+  g.translate(s.standalone?338:360, 197);
   g.scale(Math.min(1, ratio * 1.25), 1);
   g.globalAlpha = Math.min(1, card.left * 4);
-  const width = ratio < 0.75 ? 830 : 654;
+  const width = ratio < 0.75 ? 830 : s.standalone?435:654;
   slab(g, -width / 2, -30, width, 60, "#07152bf5", 18);
   g.strokeStyle = colors[card.tone];
   g.lineWidth = 3;
@@ -238,7 +240,7 @@ function paint(g: G, s: Coach, reduced: boolean) {
 // Preserve the session's vocabulary selection, grading and life rules.
 // Game-specific powers live at each collision. The shared layer presents rewards and tracks consecutive matches.
 export function guided<S extends Scene>(c: GameCtx, id: LessonId, create: () => S): S {
-  const s: Coach = { chain: 0, waves: [], pace: 0.8 };
+  const s: Coach = { chain: 0, waves: [], pace: 0.8,standalone:typeof document!=="undefined"&&!document.getElementById("toolbar") };
   states.set(c, s);
   const { round, answer, hurt, setPrompt, say, finish } = c;
   const resetInput = onInterrupt(() => {
@@ -378,9 +380,10 @@ export function guided<S extends Scene>(c: GameCtx, id: LessonId, create: () => 
     surgeTime = 0.88;
     if (!reduced) for (const x of [130, 590]) effect(c, "blast", x, 555);
   });
+  const removeHelp=playHelp(id);
   let mounted = true;
   function removePower() {
-    if (mounted) unmount();
+    if (mounted) {unmount();removeHelp?.()}
     mounted = false;
   }
   scene.update = (dt) => {

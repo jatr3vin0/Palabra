@@ -110,7 +110,7 @@ export const conecta: GameDef = mission({
     const attempt = (i: number, p: { x: number; y: number }) => {
       const tj = rows.findIndex((r) => !r.done && dist(p.x, p.y, RX, r.py) < 80);
       if (tj < 0) return;
-      const target=rows[tj];cooling=1.95;drag=-1;
+      const target=rows[tj];cooling=2.16;drag=-1;
       const ok = target.w.id === rows[i].w.id;
       ctx.answer(ok, RX, target.py, rows[i].w);
       if (ok) {
@@ -145,7 +145,7 @@ export const conecta: GameDef = mission({
           if (hl) { g.strokeStyle = "#ffd93d"; g.lineWidth = 6; g.beginPath(); g.moveTo(LX + 80, r.y); g.lineTo(RX - 60, r.py); g.stroke(); }
         }
         timer.draw(g);
-        if(cooling>0){g.fillStyle="#f5c265";g.fillRect(44,908,632*cooling/1.95,10)}
+        if(cooling>0){g.fillStyle="#f5c265";g.fillRect(44,908,632*cooling/2.16,10)}
         if (drag >= 0) {
           g.strokeStyle = "#ff8a3d"; g.lineWidth = 9; g.lineCap = "round";
           g.beginPath(); g.moveTo(LX + 80, rows[drag].y); g.lineTo(dp.x, dp.y); g.stroke();
@@ -251,11 +251,12 @@ export const bandejas: GameDef = mission({
   make(ctx) {
     type Bin = { cat: string; x: number };
     const rank=tier(ctx),pool=ctx.pool(),eligible=pool.filter(w=>CATS[w.cat]);
+    let destination="";
     const cats=Object.keys(CATS);
     let bins:Bin[]=[],rd:Round,item={x:360,y:420,drag:false},belt=0,brake=0,delivery=0,port=0;
     function spawn(){
       rd=ctx.round(1,{from:eligible.length?eligible:pool});
-      const key=CATS[rd.target.cat]?rd.target.cat:rd.target.es[0].toLocaleUpperCase();
+      const key=destination=CATS[rd.target.cat]?rd.target.cat:rd.target.es[0].toLocaleUpperCase();
       const source=eligible.length?cats:"ABCDEFGHIJKLMNOPQRSTUVWXYZ".split("");
       const other=shuffle(source.filter(k=>k!==key)).slice(0,2);
       bins=shuffle([...other,key]).map((cat,i)=>({cat,x:130+230*i}));
@@ -266,7 +267,7 @@ export const bandejas: GameDef = mission({
     function choose(b:Bin){
       if(ctx.over||delivery>0)return;
       item.drag=false;
-      const ok=b.cat===(CATS[rd.target.cat]?rd.target.cat:rd.target.es[0].toLocaleUpperCase());
+      const ok=b.cat===destination;
       ctx.answer(ok,b.x,800);
       if(ok){port=b.x;delivery=2.75}else belt=0;
     }
@@ -294,7 +295,7 @@ export const bandejas: GameDef = mission({
         g.fillStyle=brake>0?"#8defff":"#ffbf53";g.fillRect(32,601,656*(1-belt),10);
         for(const b of bins){
           const c=CATS[b.cat];
-          card(g,b.x-100,685,200,217,{fill:"#7d4a2d",fill2:"#392432",border:"#d9b173",r:18,glow:ctx.hintOn&&b.cat===(CATS[rd.target.cat]?rd.target.cat:rd.target.es[0].toLocaleUpperCase())?"#ffe461":undefined});
+          card(g,b.x-100,685,200,217,{fill:"#7d4a2d",fill2:"#392432",border:"#d9b173",r:18,glow:ctx.hintOn&&b.cat===destination?"#ffe461":undefined});
           for(let k=0;k<3;k++){g.fillStyle="#af6e3c";g.fillRect(b.x-91,701+23*k,182,18)}
           txt(g,c?.es??b.cat,b.x,809,{size:27,color:"#fff"});
           if(glossOn()&&c)txt(g,c.en,b.x,856,{size:20,color:"#ffdb9c"});
@@ -314,7 +315,7 @@ export const bandejas: GameDef = mission({
       },
       move(p) { if (item.drag) { item.x = p.x; item.y = p.y - 40; } },
       up(p) { if (item.drag) { item.drag = false; const b = binAt(p); if (b) choose(b); } },
-      solve() { if(delivery>0)return;const b = bins.find((x) => x.cat === (CATS[rd.target.cat]?rd.target.cat:rd.target.es[0].toLocaleUpperCase())); return b ? { x: item.x, y: item.y, to: { x: b.x, y: 800 } } : undefined; },
+      solve() { if(delivery>0)return;const b = bins.find((x) => x.cat === destination); return b ? { x: item.x, y: item.y, to: { x: b.x, y: 800 } } : undefined; },
     };
   },
 });
@@ -351,7 +352,7 @@ export const frases: GameDef = mission({
     const done = (ok: boolean) => {
       ctx.answer(ok,360,480,ph);
       if (ok) ctx.say(ph.es);
-      wait = ok ? 2.1 : 0;
+      wait = ok ? 2.45 : 0;
     };
     return {
       update(dt) {

@@ -11,10 +11,10 @@ export const barriles: GameDef = mission({
   goal: 7, theme: "sunset", dpad: true,
   make(ctx: GameCtx) {
     const rank=tier(ctx);
-    const GY = [930, 780, 630, 480, 330];
+    const GY = [930, 788, 646, 504, 362];
     const LAD = [500+rank*28, 220-rank*28, 500+rank*28, 220-rank*28];
     onSurge(ctx,()=>{for(const b of barrels)ctx.fx.burst(b.x,GY[b.L]-30,"#ff8a42",14);barrels.length=0;P.inv=4;bt=3});
-    const P = { x: 90, y: GY[0], L: 0, vy: 0, climbing: false, lad: 0, inv: 0, face: 1 };
+    const P = { x: 236, y: GY[0], L: 0, vy: 0, climbing: false, lad: 0, inv: 0, face: 1 };
     let rd!: Round, prizes: Array<{ w: Word; x: number; L: number; got: boolean }> = [], wait = 0, bt = 1, botOn = false;
     const barrels: Array<{ x: number; L: number; dir: number; ph: number }> = [];
     const spawn = () => {
@@ -227,7 +227,7 @@ export const tuberias: GameDef = mission({
           e.gone = 0.001;
           const ok = e.w.id === rd.target.id;
           ctx.answer(ok, e.x, e.y, rd.target);
-          if (ok) { P.inv=2.3;en.forEach((o) => { if (!o.gone) o.gone = 0.001; }); wait = 1; }
+          if (ok) { P.inv=2.3;en.forEach((o) => { if (!o.gone) o.gone = 0.001; }); wait = 1.55; }
           break;
         }
       },

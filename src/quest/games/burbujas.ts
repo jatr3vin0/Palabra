@@ -1,6 +1,6 @@
 import {mission,onSurge,tier} from "./review";
 /**
- * BURBUJAS (Puzzle Bobble style). A cluster of coloured bubbles hangs from the ceiling. The prompt names a word; the right card loads
+ * BURBUJAS (bank-shot board). A cluster of coloured bubbles hangs from the ceiling. The prompt names a word; the right card loads
  * your cannon with a bubble, aim and shoot to pop 3+ of a colour (anything left hanging loose falls). A WRONG card costs a life AND the
  * ceiling drops one row. If the cluster reaches the line, you lose a life (never a word) and the lowest rows are swept away.
  */
@@ -181,7 +181,7 @@ export const burbujas: GameDef = mission({
           const i = rd.options.findIndex((w: Word, k: number) => Math.abs(p.x - cardX(k)) < 82 && Math.abs(p.y - CY) < 96 && !dead.has(w.id));
           if (i < 0) return;
           const w = rd.options[i];
-          if (w.id === rd.target.id) { ctx.answer(true, cardX(i), CY, w); const cs = colorsLeft(); loaded = cs.length ? cs[Math.floor(Math.random() * cs.length)] : 0; phase = "wait"; wait = 1.42; }
+          if (w.id === rd.target.id) { ctx.answer(true, cardX(i), CY, w); const cs = colorsLeft(); loaded = cs.length ? cs[Math.floor(Math.random() * cs.length)] : 0; phase = "wait"; wait = 1.8; }
           else { dead.add(w.id); ctx.answer(false,cardX(i),CY,rd.target); if(!ctx.over && lowest()<MAXR-1){descend();check()} }
           return;
         }
