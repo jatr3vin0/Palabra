@@ -115,14 +115,14 @@ Any new spoken text (game `name`, `howto`, prompt strings) must go through the v
 | misiles | bot-pass | 8/8 in 34s, harmless decoys. |
 | bombas | bot-pass | 8/8 in 56s. |
 | buscaminas | bot-pass | 8/8 in 34s. |
-| adivina | built | Registered and under test. |
-| crucigrama | built | Registered and under test. |
-| flipper | built | Registered and under test. |
-| ladrillos | todo |  |
-| calle | todo |  |
-| serpiente | todo |  |
-| empuja | todo |  |
-| laberinto | todo |  |
+| adivina | bot-pass | 8/8 in 34s. |
+| crucigrama | bot-pass | 8/8 in 34s. |
+| flipper | bot-pass | 8/8 in 34s. |
+| ladrillos | bot-pass | 10/10, 34s. Keyboard launch and aiming guide. |
+| calle | bot-pass | 8/8, 56s. Traffic gaps and corrected miss recording. |
+| serpiente | bot-pass | 10/10, 36s. Spaced tiles and listening window. |
+| empuja | bot-pass | 8/8, 31s. Resettable crate with staged destinations. |
+| laberinto | bot-pass | 9/9, 51s. All modes and survey time. |
 | simon | todo |  |
 | piedras | todo |  |
 | escalada | todo |  |
