@@ -255,6 +255,8 @@ export function guided<S extends Scene>(c: GameCtx, id: LessonId, create: () => 
   c.finish = (win) => {
     if (!c.over) finish.call(c, win);
   };
+  // Keep speech, controls and the reward clock running during the short recovery.
+  let recovery = 0, milestone = 0;
   const radio = gameRadio((text) => say.call(c, text));
   let current: Round | undefined,
     calling = false,
@@ -329,10 +331,21 @@ export function guided<S extends Scene>(c: GameCtx, id: LessonId, create: () => 
     if (ok) {
       recharge(c);
       s.chain++;
+      if (s.chain === 3 || s.chain === 5 || s.chain % 8 === 0) {
+        const payout = s.chain === 3 ? 1 : s.chain === 5 ? 2 : 4;
+        c.extraCoins += payout;
+        milestone = 1.25;
+        if (!reduced) {
+          c.fx.burst(130,445,"#ffd858",18+payout*6);
+          c.fx.burst(590,445,"#8ffff1",18+payout*6);
+        }
+        c.fx.popup(360,405,payout===4?"¡increíble! +4":payout===2?"¡racha! +2":"¡tres! +1","#ffd858");
+      }
       // Let the spoken word lead. Accent the third consecutive match once.
       if (s.chain % 3 === 0 && !s.prize) c.sfx("win");
       s.prize = { name: rewards[id], age: 0, at: y < 465 ? 718 : 318 };
     }
+    if(!ok){milestone=0;if(!c.over)recovery=0.95}
     const reveal = w ? w.es + " · " + w.en : "";
     effect(
       c,
@@ -352,6 +365,7 @@ export function guided<S extends Scene>(c: GameCtx, id: LessonId, create: () => 
       resolving = false;
     }
     const damage = before > c.lives;
+    if(damage){milestone=0;if(!c.over)recovery=0.95}
     if (s.card?.tone === "loss" && s.card.left >= 2.59 && s.card.message.startsWith("✕")) {
       s.card.message = (damage ? "−1 ♥   " : "Shield   ") + s.card.message.slice(1).trim();
       return;
@@ -403,7 +417,9 @@ export function guided<S extends Scene>(c: GameCtx, id: LessonId, create: () => 
       if (!c.over) radio.send(deferred);
       deferred = "";
     }
-    update(dt * s.pace);
+    recovery=Math.max(0,recovery-dt);
+    milestone=Math.max(0,milestone-dt);
+    update(dt * s.pace * (1 - 0.48 * recovery));
   };
   scene.draw = (g) => {
     const m = g.getTransform();
@@ -412,6 +428,17 @@ export function guided<S extends Scene>(c: GameCtx, id: LessonId, create: () => 
       g.save();
       g.setTransform(m);
       if (surgeTime && !reduced) drawSurge(g, id, 1 - surgeTime / 0.88);
+      if(!reduced && (milestone||recovery)){
+        g.save();
+        g.globalAlpha=Math.min(0.85,milestone+recovery);
+        g.strokeStyle=milestone?"#ffc853":"#ff593c";
+        g.lineWidth=6;
+        for(let i=0;i<5;i++){
+          const y=200+((i*157+Math.floor((milestone||recovery)*410))%730);
+          g.beginPath();g.moveTo(6,y);g.lineTo(6,y+57);g.moveTo(714,y);g.lineTo(714,y+57);g.stroke();
+        }
+        g.restore();
+      }
       paint(g, s, reduced);
       g.restore();
     }
