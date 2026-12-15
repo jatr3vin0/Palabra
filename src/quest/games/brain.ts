@@ -3,11 +3,9 @@ import { T } from "../spoken";
 import { person,pilgrimLook,backdrop, card, clamp, rr, shuffle, txt } from "../draw";
 import type { GameDef, Round } from "../engine";
 import { S } from "../store";
-import { CATS, PHRASES, type Word } from "../words";
-import { dist } from "./kit";
+import { PHRASES, type Word } from "../words";
 
 const uniform=()=>pilgrimLook(S().gender,S().skin,S().stage,{})
-const glossOn = () => S().immersion < 2;
 
 /* 12 ─ PAREJAS: flip cards and match each word with its picture ─────────── */
 export const parejas: GameDef = mission({
@@ -131,7 +129,7 @@ export const conecta: GameDef = mission({
         route.push(a);paths.push([]);ends[a[0]]=i;ends[last(a)]=i+4
       }
     }
-    start();ctx.manualEnd=true
+    ctx.goal=Math.ceil(ctx.goal/4)*4;start();ctx.manualEnd=true
     onSurge(ctx,()=>{freeze=12;night=0})
     function clear(i:number){
       for(const j of paths[i])owner[j]=-1
