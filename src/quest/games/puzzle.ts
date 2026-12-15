@@ -258,6 +258,8 @@ function puzzle(v: Variant): GameDef {
       let rd!: Round, phase: "place" | "pop" = "place", popT = 0, fallT = 0, pid = 0;
       let piece: Piece | null = null, startX = -1, dragged = false, nextP: Piece = v.make();
       let hold:Piece|null=null,swapped=false,charged=false,chainDepth=0,combo=0,score=0,clears=0,spin=false,back=false,slow=0,panic=false
+      const rival=mkGrid(5,9)
+      let pressure=0,rivalHeight=0,wind=true
       const bag:number[]=[]
       function generate(){
         if(v.id==="columnas"){
@@ -337,6 +339,20 @@ function puzzle(v: Variant): GameDef {
         if(charged&&pid%2===0)slow=3
         if(pid%6===0&&charged)pending=true
         for (const q of p.cells) { const y = p.r + q.dr, x = p.c + q.dc; if (y >= 0 && y < R && x >= 0 && x < C) grid[y][x] = { ...q.cell, pid }; }
+        if(v.id==="gemas"){
+          if(pid%3===0&&rivalHeight<9){
+            rival[8-rivalHeight++]=Array.from({length:5},()=>({kind:"gem",k:ri(4)}))
+          }
+          if(++pressure>=5-rank*.5&&rivalHeight<9){
+            pressure=0
+            for(let i=0;i<=rank;i++){
+              const col=(pid+i)%C
+              for(let r=R-1;r>=0;r--)if(!grid[r][col]){grid[r][col]={k:ri(4),kind:"junk",pid:pid+3};break}
+            }
+          }
+          for(const row of grid)for(const a of row)if(a?.kind==="junk"&&a.pid!<=pid)a.kind="gem"
+          if(wind&&grid[2].some(Boolean)){wind=false;slow=7;pending=true;ctx.fx.popup(360,485,"¡ánimo!","#fc8")}
+        }
         if(v.id==="columnas"&&pid%5===0&&charged){
           const k=p.cells[0].cell.k
           for(const row of grid)for(let i=0;i<C;i++)if(row[i]?.k===k){row[i]=null;score+=100}
@@ -364,6 +380,11 @@ function puzzle(v: Variant): GameDef {
           chainDepth++;clears++;combo++
           const huge=v.rowShift&&rows>=4
           score+=rows*100*combo*(spin?2:1)*(back&&huge?2:1)*Math.min(16,2**(chainDepth-1))
+          if(v.id==="gemas"){
+            pressure=0
+            for(let i=0;i<chainDepth&&rivalHeight<9;i++)rival[8-rivalHeight++].fill({k:2,kind:"junk"})
+            if(rivalHeight===9&&wind){ctx.fx.confetti(720);wind=false;score+=1000}
+          }
           back=huge
           ctx.fx.popup(360,490,spin?"¡giro!":huge?"¡cuatro!":"cadena ×"+combo,"#faff85")
           ctx.fx.burst(360,530,"#55ffcf",32)
@@ -457,6 +478,11 @@ function puzzle(v: Variant): GameDef {
           card(g,30,252,126,112,{fill:swapped?"#465167":"#266993",fill2:"#15213e",r:17})
           txt(g,"reserva",93,274,{size:18,color:"#fff"})
           if(hold)for(const q of hold.cells)drawCell(g,v,q.cell,74+q.dc*21,310+q.dr*21,21)
+          if(v.id==="gemas"){
+            txt(g,"rival "+Math.ceil(5-rank*.5-pressure),95,383,{size:18,color:"#fff",stroke:"#122341",sw:4})
+            g.fillStyle="#10182c";g.fillRect(49,398,91,144)
+            for(let r=0;r<9;r++)for(let c=0;c<5;c++){const a=rival[r][c];if(a)drawCell(g,v,a,54+c*16,399+r*16,16)}
+          }
           if(v.linked){
             txt(g,"dosis "+(ctx.goal*3-pid),95,430,{size:22,color:"#fff",stroke:"#112245",sw:4})
             for(let r=0;r<R;r++)for(let c=0;c<C;c++){const a=grid[r][c];if(a)txt(g,"●▲■"[a.k],BX+(c+.5)*cs,BY+(r+.52)*cs,{size:14,color:"#fff",stroke:"#162038",sw:3})}
