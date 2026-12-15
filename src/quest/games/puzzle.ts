@@ -614,6 +614,7 @@ function puzzle(v: Variant): GameDef {
       const modeName = v.rowShift ? "40 filas" : v.linked ? "epidemia" : v.id === "columnas" ? "120 s" : "torneo";
       let dig = false;
       const noHold = () => special && v.rowShift && !dig && rowsCleared >= 20 && rowsCleared < 30;
+      let splitDose=false, strain=0, antibodies=0;
       let inverted = false,
         reverseFor = 0;
       const boardRow = (r: number) => (inverted ? R - 1 - r : r);
@@ -809,7 +810,7 @@ function puzzle(v: Variant): GameDef {
           ctx.sfx("flip");
           ctx.fx.popup(360, 470, inverted ? "↑ arriba" : "↓ abajo", "#cbffff");
         }
-        cycles=0;
+        splitDose=false;cycles=0;
         const p = take();
         piece = p;
         if(v.id==="columnas"&&saveJewel&&!fits(grid,p.cells,p.c,p.r,C,R)){
@@ -836,7 +837,27 @@ function puzzle(v: Variant): GameDef {
           const y = p.r + q.dr,
             x = p.c + q.dc;
           if (y >= 0 && y < R && x >= 0 && x < C)
-            grid[y][x] = { ...q.cell, pid, family: charged ? rd.target.cat : undefined };
+            grid[y][x] = { ...q.cell, pid:splitDose?undefined:pid, family: charged ? rd.target.cat : undefined };
+        }
+        if(v.linked){
+          if(impactRows>=5)for(const q of p.cells){
+            const y=p.r+q.dr+1,x=p.c+q.dc,virus=grid[y]?.[x];
+            if(virus?.kind==="virus"&&virus.k===q.cell.k&&!virus.armor){
+              grid[y][x]=null;score+=450;ctx.fx.burst(BX+x*cs,BY+boardRow(y)*cs,"#77fcff",28);
+              ctx.fx.popup(360,443,"¡aplastado!","#98fcff")
+            }
+          }
+          if(special&&pid%3===0){
+            moving:for(let y=R-1;y>3;y--)for(let x=0;x<C;x++){
+              const a=grid[y][x];
+              if(a?.kind!=="virus"||a.armor)continue;
+              const nx=(x+1)%C;
+              if(a.k===0&&!grid[y][nx]){grid[y][nx]=a;grid[y][x]=null;break moving}
+              if(a.k===1&&pid%6===0&&!grid[y][nx]){grid[y][nx]={...a};break moving}
+              if(a.k===2){a.armor=1;break moving}
+            }
+          }
+          settle(v,grid);
         }
         if(v.rowShift&&impactRows>=7){
           ctx.fx.burst(BX+(p.c+.5)*cs,BY+p.r*cs,"#ffab42",34);
@@ -993,6 +1014,14 @@ function puzzle(v: Variant): GameDef {
                 ctx.extraCoins++;
               }
             }
+          if(v.linked){
+            strain=Math.max(0,strain-.4);
+            let matched=0;
+            for(const row of m)for(const hit of row)if(hit)matched++;
+            if(matched>=5||chainDepth>0){
+              antibodies++;ctx.fx.popup(360,387,"anticuerpos +1","#a4ffde");
+            }
+          }
           if (fever >= 3) {
             fever = 0;
             slow = 8;
@@ -1053,6 +1082,8 @@ function puzzle(v: Variant): GameDef {
           ctx.sfx("tick");
         }
         if (v.linked) {
+          if(!chainDepth)strain=Math.min(.5,strain+.06);
+          if(antibodies>0){antibodies--;sweep()}
           if (pid % 4 === 0 && charged) sweep();
           if (!special && pid >= ctx.goal * 3 && grid.some((row) => row.some((c) => c?.kind === "virus"))) {
             ctx.finish(false);
@@ -1161,7 +1192,7 @@ function puzzle(v: Variant): GameDef {
               if (!dropping) lock();
               return;
             }
-            fallT += dt * (blaze>0?1.3:1)*(1+tide*.35) * (1.1 + rank * 0.25 + Math.min(1, clears * 0.08)) * (slow > 0 ? 0.55 : 1);
+            fallT += dt * (blaze>0?1.3:1)*(1+tide*.35+strain) * (1.1 + rank * 0.25 + Math.min(1, clears * 0.08)) * (slow > 0 ? 0.55 : 1);
             while (fallT >= 1 && piece) {
               fallT -= 1;
               if (fits(grid, piece.cells, piece.c, piece.r + 1, C, R)) piece.r++;
@@ -1298,6 +1329,8 @@ function puzzle(v: Variant): GameDef {
               }
           }
           if (v.linked) {
+            txt(g,splitDose?"separada":"separar",94,496,{size:24,color:splitDose?"#ff9092":"#86fff4",stroke:"#152341",sw:5});
+            g.fillStyle="#f66855";g.fillRect(35,465,230*strain,7);
             txt(
               g,
               special ? (inverted ? "↑ " + Math.ceil(reverseFor) : "dosis ∞") : "dosis " + (ctx.goal * 3 - pid),
@@ -1377,6 +1410,7 @@ function puzzle(v: Variant): GameDef {
         down(p) {
           if (ctx.over) return;
           if (!piece || dropping) return;
+          if(v.linked&&p.x<170&&p.y>=465&&p.y<537){splitDose=!splitDose;ctx.sfx("flip");return}
           if (v.rowShift && !pid && p.x < 170 && p.y >= 385 && p.y < 485) {
             mine();
             return;
