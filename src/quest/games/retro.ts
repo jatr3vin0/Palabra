@@ -1,24 +1,19 @@
-/**
- * RETRO ACTION — three arcade classics with the word rule on top. In all three the prompt names a word (spoken + shown by the session)
- * and every candidate is a creature/prize carrying its own word card. Choosing the right one is the point; the wrong one is a miss
- * (it comes back later). Hazards (barrels, shells, robots reaching you) cost a life through ctx.hurt and never mark a word wrong.
- *
- *   barriles (Donkey Kong)  — climb the girders, jump the barrels, tap the prize that is your word
- *   tuberias (Mario Bros.)  — bump the floor from below or stomp: the creature falls stunned, then kick the one that is your word
- *   comando  (Metal Slug)   — run-and-gun: tap to shoot, hit the robot that carries your word
- */
+import {mission,onSurge,tier} from "./review";
+import {runner,oval,line,slab,ring} from "./field";
 import { backdrop, card, clamp, emoji, txt } from "../draw";
 import type { GameCtx, GameDef, Round } from "../engine";
 import type { Word } from "../words";
 
 /* ───────────────────────────── BARRILES ───────────────────────────── */
-export const barriles: GameDef = {
+export const barriles: GameDef = mission({
   id: "barriles", mechanic: "girders", name: { es: "Vigas y Barriles", en: "Girders & Barrels" }, icon: "🛢️",
   howto: { es: "Sube por las escaleras, salta los barriles y toca el premio de la palabra correcta cuando estés cerca.", en: "Climb the ladders, jump the barrels and tap the prize of the right word when you are next to it." },
   goal: 6, theme: "sunset", dpad: true,
   make(ctx: GameCtx) {
+    const rank=tier(ctx);
     const GY = [930, 780, 630, 480, 330];
-    const LAD = [560, 160, 560, 160];
+    const LAD = [500+rank*28, 220-rank*28, 500+rank*28, 220-rank*28];
+    onSurge(ctx,()=>{for(const b of barrels)ctx.fx.burst(b.x,GY[b.L]-30,"#ff8a42",14);barrels.length=0;P.inv=4;bt=3});
     const P = { x: 90, y: GY[0], L: 0, vy: 0, climbing: false, lad: 0, inv: 0, face: 1 };
     let rd!: Round, prizes: Array<{ w: Word; x: number; L: number; got: boolean }> = [], wait = 0, bt = 1, botOn = false;
     const barrels: Array<{ x: number; L: number; dir: number; ph: number }> = [];
@@ -38,9 +33,9 @@ export const barriles: GameDef = {
         P.inv = Math.max(0, P.inv - dt);
         // barrels
         bt -= dt;
-        if (bt <= 0) { barrels.push({ x: 50, L: 4, dir: 1, ph: 0 }); bt = 4.4 / ctx.speed + Math.random() * 1.5; }
+        if (bt <= 0) { barrels.push({ x: 50, L: 4, dir: 1, ph: 0 }); bt = 5-rank*.55 + Math.random() * 1.5; }
         for (const b of barrels) {
-          b.x += b.dir * 125 * ctx.speed * dt; b.ph += dt * 8;
+          b.x += b.dir * (125+rank*10) * dt; b.ph += dt * 8;
           if ((b.dir > 0 && b.x > 690) || (b.dir < 0 && b.x < 30)) { b.L--; b.dir = -b.dir; b.x = clamp(b.x, 31, 689); }
         }
         for (let i = barrels.length - 1; i >= 0; i--) if (barrels[i].L < 0) barrels.splice(i, 1);
@@ -107,22 +102,25 @@ export const barriles: GameDef = {
         for (const b of barrels) {
           const y = GY[b.L] - 20;
           g.save(); g.translate(b.x, y); g.rotate(b.ph * b.dir);
-          g.fillStyle = "#8a5a2c"; g.beginPath(); g.arc(0, 0, 22, 0, 6.283); g.fill();
+          oval(g,0,0,26,26,"#263957");
+          ring(g,0,0,24,"#ffbc72");
+          g.fillStyle = "#b56330"; g.beginPath(); g.arc(0, 0, 22, 0, 6.283); g.fill();
           g.strokeStyle = "#3d2a14"; g.lineWidth = 4; g.stroke();
           g.beginPath(); g.moveTo(-22, 0); g.lineTo(22, 0); g.moveTo(0, -22); g.lineTo(0, 22); g.stroke();
+          oval(g,0,0,7,7,"#eee2ca");line(g,-12,-12,11,-12,"#ffc474",3);
           g.restore();
         }
-        if (P.inv <= 0 || Math.floor(ctx.t * 12) % 2 === 0) emoji(g, P.climbing ? "🧗" : "🏃", P.x, P.y - 34, 64);
-        if (ctx.t < 7) txt(g, "Toca el premio cuando estés cerca", 360, 250, { size: 28, color: "#fff", stroke: "rgba(60,20,10,.7)", sw: 7 });
+        if (P.inv <= 0 || Math.floor(ctx.t * 12) % 2 === 0) runner(g,P.x,P.y,ctx.t,.01<P.inv?"#58ffff":"#ee9748");
+        for(const q of prizes)if(!q.got&&q.L===P.L&&!P.climbing&&Math.abs(q.x-P.x)<120)ring(g,q.x,GY[q.L]-60,61,"#66ffd1");
       },
       down(p) {
         if (ctx.over || wait > 0) return;
-        const q = prizes.find((o) => !o.got && o.L === P.L && !P.climbing && Math.abs(o.x - P.x) < 120 && Math.abs(p.x - o.x) < 62 && Math.abs(p.y - (GY[o.L] - 60)) < 66);
+        const q = prizes.find((o) => !o.got && o.L === P.L && !P.climbing && Math.abs(o.x - P.x) < 120 && (p.y>940 || (Math.abs(p.x-o.x)<74 && Math.abs(p.y-(GY[o.L]-60))<72)));
         if (!q) return;
         q.got = true;
         const ok = q.w.id === rd.target.id;
-        ctx.answer(ok, q.x, GY[q.L] - 50, q.w);
-        if (ok) { prizes.forEach((o) => { o.got = true; }); wait = 0.9; }
+        ctx.answer(ok, q.x, GY[q.L] - 50, rd.target);
+        if (ok) { P.inv=2.5;prizes.forEach((o) => { o.got = true; }); wait = 0.9; }
       },
       dir(d) { if (d === "up" && !P.climbing && !nearUp()) jump(); },
       act: jump,
@@ -134,7 +132,7 @@ export const barriles: GameDef = {
       },
     };
   },
-};
+});
 
 /* ───────────────────────────── TUBERIAS ───────────────────────────── */
 export const tuberias: GameDef = {
