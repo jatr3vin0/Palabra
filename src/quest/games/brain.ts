@@ -639,6 +639,8 @@ export const deletrea: GameDef = mission({
       glow = false,
       finalRoom = false;
     const vowel = (ch: string) => "aeiouáéíóúü".includes(ch);
+    let falling=0, quake=0, wind=0, pure=0, traps=0;
+    const grades=["bronce","plata","oro"];
     let boostJump = 0,
       leap = false,
       flame = 0,
@@ -674,6 +676,7 @@ export const deletrea: GameDef = mission({
     const spawn = () => {
       rd = ctx.round(1, { mode: "p2w", from: eligible });
       mimic = undefined;
+      traps=0;falling=0;quake=0;
       finalRoom = ctx.progress === ctx.goal - 1;
       word = Array.from(rd.target.es.replace(/\s/g, ""));
       trap = 0;
@@ -714,6 +717,16 @@ export const deletrea: GameDef = mission({
         filled++;
         ctx.sfx("pop");
         if (filled >= word.length) {
+          const clean=wr===0&&traps===0;
+          pure=clean?pure+1:0;
+          const grade=clean?(stone<.6?2:1):0;
+          if(clean){
+            boost=3;ctx.extraCoins+=grade;ctx.fx.burst(360,394,"#ffd345",40);
+            ctx.fx.popup(360,405,"¡perfecto! "+grades[grade]+" ×"+pure,"#fdf78a");
+          }
+          wind=rd.target.es.includes("viento")?9:0;
+          if(rd.target.es.includes("fuego"))boost=9;
+          if(rd.target.es.includes("llave")){ctx.extraCoins+=4;ctx.fx.confetti(720)}
           flooded = rd.target.es.includes("agua");
           glow = rd.target.es.includes("luz");
           if (guard > 0) {
@@ -759,6 +772,14 @@ export const deletrea: GameDef = mission({
         }
         light -= dt;
         boostJump -= dt;
+        wind-=dt;
+        if(finalRoom&&wait<=0&&boost<=0){
+          falling+=dt;
+          if(falling>=2.5){
+            if(!target&&Math.abs(runner-quake)<62&&light<=0){traps++;ctx.hurt(runner,feet-55)}
+            ctx.fx.burst(quake,855,"#ff6b28",35);falling=0;
+          }else if(falling<.8)quake=runner;
+        }
         if (wait <= 0 && boost <= 0) {
           trap += dt;
           if (trap >= 3.8) {
@@ -772,7 +793,7 @@ export const deletrea: GameDef = mission({
         if (wait <= 0 && boost <= 0) {
           stone += (dt * (guard > 0 ? 1.6 : 1)) / (17 - rank * 2);
           if (stone >= 1) {
-            ctx.hurt(runner, feet - 50);
+            traps++;ctx.hurt(runner, feet - 50);
             stone = 0;
             guard = 0;
           }
@@ -782,7 +803,7 @@ export const deletrea: GameDef = mission({
           }
         }
         if (target) {
-          const u = (travel = Math.min(1, travel + dt * (boost > 0 ? 4 : flooded ? 2.1 : cargo ? 2.55 : 3.3)));
+          const u = (travel = Math.min(1, travel + dt * (boost > 0 || wind>0 ? 4 : flooded ? 2.1 : cargo ? 2.55 : 3.3)));
           runner = from + ((cargo ? 360 : target.x) - from) * u;
           feet =
             floor +
@@ -822,6 +843,12 @@ export const deletrea: GameDef = mission({
         for (let i = 0; i < 24; i++) {
           const h = 20 + stone * 49 + 14 * Math.sin(i * 3 + ctx.t * 6);
           g.fillRect(30 * i, 998 - h, 31, h);
+        }
+        if(finalRoom&&falling>.8&&wait<=0&&boost<=0){
+          const ty=232+Math.min(1,Math.max(0,(falling-1.65)/.85))*618;
+          g.fillStyle="#ff502233";g.fillRect(quake-45,235,90,645);
+          card(g,quake-38,ty,76,68,{fill:"#d98f50",fill2:"#683429",r:12});
+          txt(g,"¡roca!",quake,ty+32,{size:19,color:"#fff"});
         }
         if (relay || (!ctx.progress && !filled))
           txt(g, relay ? (vowel(word[filled] || "") ? "1 · vocal" : "2 · consonante") : "2P · relevo", 109, 310, {
