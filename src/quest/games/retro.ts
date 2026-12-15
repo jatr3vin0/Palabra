@@ -8,7 +8,7 @@ import type { Word } from "../words";
 export const barriles: GameDef = mission({
   id: "barriles", mechanic: "girders", name: { es: "Vigas y Barriles", en: "Girders & Barrels" }, icon: "🛢️",
   howto: { es: "Sube por las escaleras, salta los barriles y toca el premio de la palabra correcta cuando estés cerca.", en: "Climb the ladders, jump the barrels and tap the prize of the right word when you are next to it." },
-  goal: 6, theme: "sunset", dpad: true,
+  goal: 7, theme: "sunset", dpad: true,
   make(ctx: GameCtx) {
     const rank=tier(ctx);
     const GY = [930, 780, 630, 480, 330];
@@ -33,7 +33,7 @@ export const barriles: GameDef = mission({
         P.inv = Math.max(0, P.inv - dt);
         // barrels
         bt -= dt;
-        if (bt <= 0) { barrels.push({ x: 50, L: 4, dir: 1, ph: 0 }); bt = 5-rank*.55 + Math.random() * 1.5; }
+        if (bt <= 0) { barrels.push({ x: 50, L: 4, dir: 1, ph: 0 }); bt = 5.2-rank*.4 + Math.random() * 1.5; }
         for (const b of barrels) {
           b.x += b.dir * (125+rank*10) * dt; b.ph += dt * 8;
           if ((b.dir > 0 && b.x > 690) || (b.dir < 0 && b.x < 30)) { b.L--; b.dir = -b.dir; b.x = clamp(b.x, 31, 689); }
@@ -51,15 +51,19 @@ export const barriles: GameDef = mission({
             else if (P.L > t.L) { const lx = LAD[P.L - 1]; if (Math.abs(P.x - lx) > 6) ax = Math.sign(lx - P.x); else down = true; }
             else if (Math.abs(P.x - t.x) > 30) ax = Math.sign(t.x - P.x);
           }
-          const danger = barrels.some((b) => b.L === P.L && Math.abs(b.x - P.x) < 120 && Math.abs(b.x - P.x) > 16 && ((P.x - b.x) * b.dir > 0 || (b.x - P.x) * (ax || P.face) > 0));
+          const danger = barrels.some(b=>{
+            const speed=b.dir*(125+rank*10)-ax*240;
+            const contact=(P.x-b.x)/speed;
+            return b.L===P.L&&contact>0&&contact<.38;
+          });
           if (!P.climbing && P.vy === 0 && danger) jump();
         }
         if (ax) P.face = ax;
         if (P.climbing) {
           const dy = (down ? 1 : 0) - (up ? 1 : 0);
           P.y += dy * 170 * dt;
-          if (P.y <= GY[P.lad + 1]) { P.L = P.lad + 1; P.y = GY[P.L]; P.climbing = false; }
-          else if (P.y >= GY[P.lad]) { P.L = P.lad; P.y = GY[P.L]; P.climbing = false; }
+          if (P.y <= GY[P.lad + 1]) { P.L = P.lad + 1; P.y = GY[P.L]; P.climbing = false; P.inv=Math.max(.6,P.inv); }
+          else if (P.y >= GY[P.lad]) { P.L = P.lad; P.y = GY[P.L]; P.climbing = false; P.inv=Math.max(.6,P.inv); }
         } else {
           if (P.vy === 0 && P.y >= GY[P.L] - 0.5) {
             if (up && nearUp()) { P.climbing = true; P.lad = P.L; P.x = LAD[P.L]; }
@@ -120,7 +124,7 @@ export const barriles: GameDef = mission({
         q.got = true;
         const ok = q.w.id === rd.target.id;
         ctx.answer(ok, q.x, GY[q.L] - 50, rd.target);
-        if (ok) { P.inv=2.5;prizes.forEach((o) => { o.got = true; }); wait = 0.9; }
+        if (ok) { P.inv=3;prizes.forEach((o) => { o.got = true; }); wait = 0.9; }
       },
       dir(d) { if (d === "up" && !P.climbing && !nearUp()) jump(); },
       act: jump,
@@ -190,7 +194,7 @@ export const tuberias: GameDef = mission({
           const head = P.y - 62;
           if (P.vy < 0 && P.x > SX0 - 10 && P.x < SX1 + 10 && head < T1 + 28 && prevY - 62 >= T1 + 28 - 1) {
             P.vy = 120; P.y = T1 + 28 + 62;
-            for (const e of en) if (!e.gone && e.tier === 1 && e.stun <= 0 && Math.abs(e.x - P.x) < 80) { e.stun = 5-rank*.55; e.vy = 0; e.tier = 1; e.flip = 1; ctx.sfx("pop"); }
+            for (const e of en) if (!e.gone && e.tier === 1 && e.stun <= 0 && Math.abs(e.x - P.x) < 80) { e.stun = 5.2-rank*.4; e.vy = 0; e.tier = 1; e.flip = 1; ctx.sfx("pop"); }
           }
           if (P.y >= GROUND) { P.y = GROUND; P.vy = 0; }
         }
@@ -213,7 +217,7 @@ export const tuberias: GameDef = mission({
           if (e.tier === 0 && (e.x < 20 || e.x > 700)) { e.x = e.vx > 0 ? 190 : 530; e.y = T2 - 40; e.tier = 2; e.vx = Math.abs(e.vx) * (e.vx > 0 ? 1 : -1); }
           if (e.tier === 0 && Math.abs(e.x - P.x) < 46 && P.y > e.y - 30) {
             // stomp: the pilgrim comes down on top
-            if (P.vy > 0 && P.y - 62 < e.y - 10) { e.stun = 5-rank*.55; e.flip = 1; P.vy = -420; ctx.sfx("pop"); }
+            if (P.vy > 0 && P.y - 62 < e.y - 10) { e.stun = 5.2-rank*.4; e.flip = 1; P.vy = -420; ctx.sfx("pop"); }
             else if (P.inv <= 0) { P.inv = 1.6; ctx.hurt(P.x, P.y - 40); }
           }
         }
