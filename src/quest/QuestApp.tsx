@@ -2,7 +2,7 @@ import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNo
 import { DH, DW, Engine, Session, type Dir, type Hud, type Prompt, type Result } from "./engine";
 import { TitleScene } from "./hub";
 import { MapScene } from "./map";
-import { LEVELS, STATION_VILLAGE, reviewOnly, stationGames, stationLevelKey } from "./kits";
+import { LEVELS, STATION_VILLAGE, levelBoost, reviewOnly, stationGames, stationLevelKey } from "./kits";
 import { STATIONS, STATION_COUNT, roadLevelFor, stationWords } from "./stations";
 import { VillageScene } from "./village";
 import { LEVELS_PER_WORLD, WORLDS, levelKey, levelName, sel } from "./games/platformer";
@@ -63,7 +63,7 @@ export function QuestApp(): ReactNode {
   const [barrier, setBarrier] = useState<number | null>(null);
   const [daily, setDaily] = useState<{ streak: number; coins: number; chest: boolean } | null>(null);
   const dailyChecked = useRef(false);
-  const [teach, setTeach] = useState<{ words: Word[]; game: string } | null>(null);
+  const [teach, setTeach] = useState<{ words: Word[]; game: string; level?: number } | null>(null);
   const [taught, setTaught] = useState<number>(-1); // how many of the lesson cards have been revealed so far
   const missionRef = useRef<Mission | null>(null);
   const [vill, setVill] = useState<{ v: Village; last: VObj | null; found: number; total: number } | null>(null);
@@ -185,10 +185,10 @@ export function QuestApp(): ReactNode {
   }, []);
 
   /** Before a destination game: meet the next few new words as picture + sound, then the written word. */
-  const playWithLesson = useCallback((game: string) => {
+  const playWithLesson = useCallback((game: string, level = 1) => {
     const ws = teachSet(4);
-    if (ws.length >= 2) { setDialog(null); setPicker(false); setResult(null); setTeach({ words: ws, game }); setTaught(-1); return; }
-    startGame(game);
+    if (ws.length >= 2) { setDialog(null); setPicker(false); setResult(null); setTeach({ words: ws, game, level }); setTaught(-1); return; }
+    startGame(game, undefined, undefined, level);
   }, [startGame]);
 
   /** The road between two stations IS a level: a side-scrolling run through the pilgrim's platformer world. */
@@ -482,7 +482,7 @@ export function QuestApp(): ReactNode {
                   </div>
                   <div className="mt-3 text-[20px] font-semibold text-slate-500">Toca cada dibujo para oír la palabra.</div>
                   <div className="mt-3 flex justify-center gap-3">
-                    <button className={BTN1} onClick={() => { stopSpeaking(); teach.words.forEach((w) => markSeen(w.id)); const g = teach.game; setTeach(null); startGame(g); }}>¡A jugar! ▶</button>
+                    <button className={BTN1} onClick={() => { stopSpeaking(); teach.words.forEach((w) => markSeen(w.id)); const g = teach.game; setTeach(null); startGame(g, undefined, undefined, teach.level ?? 1); }}>¡A jugar! ▶</button>
                     <button className={BTN2} onClick={() => { stopSpeaking(); setTeach(null); hub.current?.setFrozen(false); }}>Después</button>
                   </div>
                 </div>
@@ -529,7 +529,7 @@ export function QuestApp(): ReactNode {
                 stopSpeaking(); setStation(null); levelRef.current = { station: i, game, level };
                 setNoNew(reviewOnly(st));
                 if (game === "aventura") { sel.world = Math.min(WORLDS.length - 1, Math.floor((level - 1) / LEVELS_PER_WORLD)); sel.level = (level - 1) % LEVELS_PER_WORLD; levelPicked.current = true; startGame(game, undefined, undefined, level); }
-                else if (level === 1) playWithLesson(game); else startGame(game, undefined, undefined, level);
+                else if (level === 1) playWithLesson(game, Math.min(LEVELS, 1 + levelBoost(st))); else startGame(game, undefined, undefined, Math.min(LEVELS, level + levelBoost(st)));
               };
               return (
                 <div className="absolute inset-x-3 bottom-3 max-h-[94%] overflow-y-auto rounded-[28px] bg-white/97 p-4 shadow-2xl">
