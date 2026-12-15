@@ -80,7 +80,7 @@ const VARIANTS: Variant[] = [
     },
   },
   {
-    id: "columnas", mechanic: "columns", es: "Columnas de Gemas", en: "Gem Columns", icon: "💎",
+    id: "columnas", mechanic: "jewel-cycle", es: "Columnas de Gemas", en: "Gem Columns", icon: "💎",
     howEs: "Elige la palabra correcta para recibir una columna de gemas. Junta 3 del mismo color.", howEn: "Pick the right word to get a column of gems. Line up 3 of a colour.",
     theme: "cave", goal: 10, C: 6, R: 11, cs: 50, colors: GEM,
     make() { return { cells: [-1, 0, 1].map((dr) => ({ dc: 0, dr, cell: { k: ri(5), kind: "gem" as const } })), c: 2, r: 1, cycle: true }; },
@@ -254,9 +254,16 @@ function puzzle(v: Variant): GameDef {
       v.seed?.(grid, ctx);
       if(v.id==="bloques")for(let i=0;i<=rank;i++)for(let x=0;x<C;x++)
         if((x+2*i)%C>1)grid[R-1-i][x]={k:(i+x)%v.colors.length};
+      if(v.id==="columnas")for(let x=0;x<C;x++)for(let i=0;i<1+(x*3+rank)%(rank+2);i++)
+        grid[R-i-1][x]={kind:"gem",k:(x*2+i)%5};
       function sweep(){
         pending=false;
         if(v.id==="bloques")grid[R-1].fill(null);
+        if(v.id==="columnas"){
+          let top=R,index=-1;
+          for(let x=0;x<C;x++)for(let y=0;y<top;y++)if(grid[y][x]){top=y;index=x;break}
+          if(index>=0)for(const row of grid)row[index]=null;
+        }
         settle(v,grid);ctx.fx.burst(360,BY+cs*(R-1),"#ffb940",20);
       }
       onSurge(ctx,()=>{
