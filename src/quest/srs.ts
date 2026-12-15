@@ -68,7 +68,7 @@ export const MIX = { new: 0.30, practice: 0.30, trouble: 0.25, recap: 0.15 } as 
 /**
  * Choose the ids for one round / one stretch of play — four explicit buckets (docs/PALABRA-BIBLE.md §9b):
  *   NEW      ~30%  words of the CURRENT station never met (picture + sound first); held back by the pacing guards below;
- *   PRACTICE ~30%  words being learned (boxes 1–3), the current station's first, due words most urgent first;
+ *   PRACTICE ~30%  words being learned (boxes 0–3), the current station's first, due words most urgent first;
  *   TROUBLE  ~25%  words that keep failing (lapses, more wrong than right, or just failed) — due ones first, then the stubbornest;
  *   RECAP    ~15%  mastered words (box ≥ 5), oldest first — due ones first — so learned words never disappear.
  * Only words that are DUE are asked in the practice/recap buckets (asking early would not strengthen memory); a failed word is due again within
@@ -93,8 +93,8 @@ export function plan(o: PlanOptions): string[] {
   const q = { new: Math.min(allowNew, Math.max(1, Math.round(o.n * MIX.new))), practice: Math.round(o.n * MIX.practice), trouble: Math.round(o.n * MIX.trouble), recap: 0 };
   q.recap = Math.max(0, o.n - q.new - q.practice - q.trouble);
   const stubborn = (x: { c: Card }) => x.c.lapses > 0 || x.c.wrong > x.c.right || (x.c.box === 0 && x.c.wrong > 0);
-  const trouble = scored.filter(stubborn).sort((a, b) => Number(isDue(b)) - Number(isDue(a)) || b.p - a.p);
-  const practice = scored.filter((x) => x.c.box >= 1 && x.c.box <= 3 && isDue(x)).sort((a, b) => Number(cur.has(b.id)) - Number(cur.has(a.id)) || b.p - a.p);
+  const trouble = scored.filter((x) => stubborn(x) && isDue(x));  // only when due: asking early does not promote and would block new words
+  const practice = scored.filter((x) => x.c.box <= 3 && isDue(x)).sort((a, b) => Number(cur.has(b.id)) - Number(cur.has(a.id)) || b.p - a.p);
   const recap = scored.filter((x) => isMastered(x.c)).sort((a, b) => Number(isDue(b)) - Number(isDue(a)) || a.c.last - b.c.last);
   take(news, q.new);                                     // 1. a guaranteed share of new words (never starved, unless the pacing guards say stop)
   take(trouble.map((x) => x.id), q.trouble);             // 2. the words that keep failing
