@@ -94,7 +94,7 @@ export const barriles: GameDef = mission({
         haste -= dt;
         angry -= dt;
         if (windowTime <= 0) closeChain = 0;
-        if (hammer > 0) hammer = Math.max(0,hammer-dt);
+        if (hammer > 0) hammer = Math.max(0, hammer - dt);
         if (ctx.progress >= ctx.goal && rank === 3 && P.L > collapsed + 1) {
           collapsed = P.L - 1;
           ctx.fx.burst(360, GY[collapsed], "#fa783c", 48);
@@ -298,12 +298,12 @@ export const barriles: GameDef = mission({
         );
         if (P.L < 4 && !P.climbing) {
           if (ladderKit) {
-            slab(g,110,267,110,54,"#19485e",14);
-            txt(g,"escalera",165,294,{size:21,color:"#adffef"});
+            slab(g, 110, 267, 110, 54, "#19485e", 14);
+            txt(g, "escalera", 165, 294, { size: 21, color: "#adffef" });
           }
           if (hammer > 0) {
-            slab(g,232,267,152,54,"#55345c",14);
-            txt(g,"→ botas",308,294,{size:23,color:"#ffe49a"});
+            slab(g, 232, 267, 152, 54, "#55345c", 14);
+            txt(g, "→ botas", 308, 294, { size: 23, color: "#ffe49a" });
           }
         }
         runner(g, 623, 355, ctx.t, "#65fff0");
@@ -421,16 +421,16 @@ export const barriles: GameDef = mission({
       down(p) {
         if (ctx.over || wait > 0) return;
         if (P.L < 4 && !P.climbing && p.y >= 267 && p.y <= 321) {
-          if (ladderKit && p.x>=110 && p.x<=220) {
-            LAD[P.L]=Math.max(90,Math.min(630,P.x));
-            ladderKit=false;
-            ctx.fx.burst(LAD[P.L],GY[P.L]-55,"#70ffe1",28);
+          if (ladderKit && p.x >= 110 && p.x <= 220) {
+            LAD[P.L] = Math.max(90, Math.min(630, P.x));
+            ladderKit = false;
+            ctx.fx.burst(LAD[P.L], GY[P.L] - 55, "#70ffe1", 28);
             ctx.sfx("flip");
             return;
           }
-          if (hammer>0 && p.x>=232 && p.x<=384) {
-            haste+=hammer*1.5;
-            hammer=0;
+          if (hammer > 0 && p.x >= 232 && p.x <= 384) {
+            haste += hammer * 1.5;
+            hammer = 0;
             ctx.sfx("jump");
             return;
           }
