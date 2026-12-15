@@ -300,7 +300,9 @@ export const conecta: GameDef = mission({
     const X = (i: number) => 40 + ((i % size) + 0.5) * unit,
       Y = (i: number) => 260 + (Math.floor(i / size) + 0.5) * unit;
     const cell = (x: number, y: number) =>
-      x < 40 || x >= 680 || y < 260 || y >= 900 ? -1 : Math.floor((x - 40) / unit) + size * Math.floor((y - 260) / unit);
+      x < 40 || x >= 680 || y < 260 || y >= 900
+        ? -1
+        : Math.floor((x - 40) / unit) + size * Math.floor((y - 260) / unit);
     const power = ["#29e3c4", "#ffae46", "#87bcff", "#fc86d5"];
     let rd: Round,
       route: number[][] = [],
@@ -572,6 +574,14 @@ export const deletrea: GameDef = mission({
       reveal = false;
     const rank = tier(ctx);
     const suit = uniform();
+    let relay = false,
+      mimic: Tile | undefined,
+      mx = 0,
+      my = 0,
+      flooded = false,
+      glow = false,
+      finalRoom = false;
+    const vowel = (ch: string) => "aeiouáéíóúü".includes(ch);
     let boostJump = 0,
       leap = false,
       flame = 0,
@@ -606,6 +616,8 @@ export const deletrea: GameDef = mission({
     let cooling = 0;
     const spawn = () => {
       rd = ctx.round(1, { mode: "p2w", from: eligible });
+      mimic = undefined;
+      finalRoom = ctx.progress === ctx.goal - 1;
       word = Array.from(rd.target.es.replace(/\s/g, ""));
       trap = 0;
       flame = 0;
@@ -645,6 +657,12 @@ export const deletrea: GameDef = mission({
         filled++;
         ctx.sfx("pop");
         if (filled >= word.length) {
+          flooded = rd.target.es.includes("agua");
+          glow = rd.target.es.includes("luz");
+          if (guard > 0) {
+            ctx.extraCoins += 2;
+            ctx.fx.burst(61 + stone * 508, 830, "#fff2a2", 24);
+          }
           ctx.say(rd.target.es);
           ctx.answer(true, 360, 520);
           if (stone < 0.55) {
@@ -656,6 +674,9 @@ export const deletrea: GameDef = mission({
         }
       } else {
         guard = 3;
+        mimic = t;
+        mx = 360;
+        my = 548;
         stone = 0.1;
         t.shake = 0.4;
         wr++;
@@ -668,6 +689,17 @@ export const deletrea: GameDef = mission({
       update(dt) {
         cooling -= dt;
         guard -= dt;
+        if (mimic) {
+          const u = 3 - guard;
+          if (u < 0.55) {
+            mx = 360 + ((mimic.x - 360) * u) / 0.55;
+            my = 548 + ((mimic.y - 548) * u) / 0.55 - 155 * Math.sin(u * 5.71);
+          } else {
+            mx += (runner - mx) * dt * 2;
+            my += (feet - my) * dt * 2;
+          }
+          if (guard <= 0) mimic = undefined;
+        }
         light -= dt;
         boostJump -= dt;
         if (wait <= 0 && boost <= 0) {
@@ -693,9 +725,12 @@ export const deletrea: GameDef = mission({
           }
         }
         if (target) {
-          const u = (travel = Math.min(1, travel + dt * (boost > 0 ? 4 : cargo ? 2.55 : 3.3)));
+          const u = (travel = Math.min(1, travel + dt * (boost > 0 ? 4 : flooded ? 2.1 : cargo ? 2.55 : 3.3)));
           runner = from + ((cargo ? 360 : target.x) - from) * u;
-          feet = floor + ((cargo ? 548 : target.y + 33) - floor) * u - Math.sin(u * Math.PI) * (cargo ? 70 : leap ? 235 : 142);
+          feet =
+            floor +
+            ((cargo ? 548 : target.y + 33) - floor) * u -
+            Math.sin(u * Math.PI) * (cargo ? 70 : leap ? 235 : 142);
           if (u >= 1) {
             if (!cargo && tiles[flame] === target && trap >= 2.65 && trap < 3.72 && !leap && boost <= 0) {
               ctx.hurt(runner, feet - 40);
@@ -726,10 +761,32 @@ export const deletrea: GameDef = mission({
         ctx.item(g, rd.target, rd.target.emoji ? "w2p" : "w2e", 360, 330, 142);
         g.fillStyle = "#291832";
         g.fillRect(0, 898, 720, 102);
-        g.fillStyle = rd.target.es.includes("agua") ? "#09bcde" : "#ff6228";
+        g.fillStyle = flooded ? "#09bcde" : "#ff6228";
         for (let i = 0; i < 24; i++) {
           const h = 20 + stone * 49 + 14 * Math.sin(i * 3 + ctx.t * 6);
           g.fillRect(30 * i, 998 - h, 31, h);
+        }
+        if (relay || (!ctx.progress && !filled))
+          txt(g, relay ? (vowel(word[filled] || "") ? "1 · vocal" : "2 · consonante") : "2P · relevo", 109, 310, {
+            size: 22,
+            color: "#fff",
+            stroke: "#182437",
+            sw: 4,
+          });
+        if (mimic) txt(g, "↓ basura", 108, 408, { size: 25, color: "#ffb974", stroke: "#331d21", sw: 5 });
+        if (finalRoom) {
+          for (let side = -1; side <= 1; side += 2) {
+            const x = 360 + 228 * side;
+            card(g, x - 54, 214, 108, 165, { fill: "#c89770", fill2: "#724533", r: 15 });
+            g.fillStyle = "#ff512d";
+            g.fillRect(x - 30, 248, 60, 18);
+            g.strokeStyle = "#422631";
+            g.lineWidth = 4;
+            g.beginPath();
+            g.moveTo(x, 265);
+            for (let j = 0; j < filled; j++) g.lineTo(x + (j % 2 ? 20 : -20), 272 + (95 * (j + 1)) / word.length);
+            g.stroke();
+          }
         }
         const bx = 38 + 640 * stone;
         g.fillStyle = "#331d21";
@@ -770,9 +827,16 @@ export const deletrea: GameDef = mission({
             r: 18,
             shadow: 4,
           });
-          if (i < filled) txt(g, ch, x + sw / 2, 548, { size: Math.min(58, sw), color: reveal ? "#c0392b" : "#1f6b3a" });
+          if (i < filled)
+            txt(g, ch, x + sw / 2, 548, { size: Math.min(58, sw), color: reveal ? "#c0392b" : "#1f6b3a" });
         });
         const next = tiles.find((t) => !t.used && t.ch === word[filled]);
+        g.strokeStyle = "#bc8746";
+        g.lineWidth = 7;
+        g.beginPath();
+        g.moveTo(0, 622);
+        g.quadraticCurveTo(360, cargo ? 777 : 702, 720, 622);
+        g.stroke();
         for (const t of tiles) {
           g.fillStyle = "#5b3631";
           g.fillRect(t.x - 50, t.y + 44, 100, 19);
@@ -789,9 +853,15 @@ export const deletrea: GameDef = mission({
           if (tiles[flame] === t && trap > 1.8 && boost <= 0) {
             g.fillStyle = trap < 2.65 ? "#ffdc68" : "#ff6325";
             g.fillRect(t.x - 45, t.y + 35, 90, 9);
-            txt(g, trap < 2.65 ? "¡calor!" : "¡fuego!", t.x, t.y - 58, { size: 21, color: "#fff", stroke: "#792321", sw: 5 });
+            txt(g, trap < 2.65 ? "¡calor!" : "¡fuego!", t.x, t.y - 58, {
+              size: 21,
+              color: "#fff",
+              stroke: "#792321",
+              sw: 5,
+            });
           }
-          if (veil < 4 || ctx.hintOn || light > 0) txt(g, t.ch, t.x + sx, t.y + 3, { size: 60, color: "#5a3a00" });
+          if (glow || Math.abs(runner - t.x) < 108 || veil < 4 || ctx.hintOn || light > 0)
+            txt(g, t.ch, t.x + sx, t.y + 3, { size: 60, color: "#5a3a00" });
         }
         txt(g, boostJump <= 0 ? "↑ salto" : "↑ " + Math.ceil(boostJump), 613, 361, {
           size: 26,
@@ -799,11 +869,32 @@ export const deletrea: GameDef = mission({
           stroke: "#192342",
           sw: 5,
         });
+        if (mimic) {
+          const hop = Math.abs(Math.sin(ctx.t * 15)) * 10;
+          card(g, mx - 28, my - 63 - hop, 56, 54, { fill: "#ff8760", fill2: "#bc3437", r: 9 });
+          txt(g, mimic.ch, mx, my - 35 - hop, { size: 33, color: "#fff" });
+          g.fillStyle = "#48242f";
+          g.fillRect(mx - 20, my - 11 - hop, 11, 10 + hop);
+          g.fillRect(mx + 10, my - 11 - hop, 11, 18 - hop);
+        }
         if (guard > 0) person(g, 61 + stone * 508, 875, 0.85, suit, ctx.t * 6, { walk: 1, face: 1 });
         person(g, runner, feet, 0.65, suit, ctx.t * 3, { walk: target ? 1 : 0, face: runner < from ? -1 : 1 });
         if (cargo) txt(g, cargo.ch, runner, feet - 96, { size: 38, color: "#ffea8a", stroke: "#2d1520", sw: 7 });
       },
       down(p) {
+        if (p.x < 190 && p.y < 360 && !ctx.progress && !filled && !target) {
+          relay = !relay;
+          ctx.sfx("flip");
+          return;
+        }
+        if (mimic && p.x < 190 && p.y > 365 && p.y < 460) {
+          mimic = undefined;
+          guard = 0;
+          ctx.extraCoins++;
+          ctx.fx.popup(108, 408, "+1", "#ffe790");
+          ctx.sfx("pop");
+          return;
+        }
         if (p.y < 470 && p.x > 507 && boostJump <= 0) {
           leap = true;
           light = 3;
