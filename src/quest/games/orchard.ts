@@ -223,6 +223,7 @@ export function orchard(c: GameCtx, radio = false) {
       if(next!==undefined){spots=[first,next];chase=0;c.fx.burst(X(first),Y(first),"#ffeb65",12)}
     }
     fresh++;
+    if(fresh>48&&!grow&&!call)spawn();
     if (body.slice(3).filter((b) => distance(b, n) === 1).length >= 2) {
       score += 125;
       if (radio) c.say(T.nearO);
