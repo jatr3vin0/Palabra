@@ -199,6 +199,7 @@ export function QuestApp(): ReactNode {
     sel.world = world; sel.level = level;
     levelPicked.current = true;
     roadRef.current = k;
+    setNoNew(false);
     setBarrier(null);
     startGame("aventura");
   }, [startGame]);
@@ -325,7 +326,7 @@ export function QuestApp(): ReactNode {
                     </>
                   )}
                   <div className="mt-2 flex justify-end">
-                    <button className={`${BTN1} !px-4 !py-2 !text-[22px]`} onClick={() => { const g = FRIENDLY[Math.floor(Math.random() * FRIENDLY.length)]; startGame(g, wordsForVillage(vill.v.id)); }}>🎮 Jugar con estas palabras</button>
+                    <button className={`${BTN1} !px-4 !py-2 !text-[22px]`} onClick={() => { setNoNew(false); const g = FRIENDLY[Math.floor(Math.random() * FRIENDLY.length)]; startGame(g, wordsForVillage(vill.v.id)); }}>🎮 Jugar con estas palabras</button>
                   </div>
                 </div>
               </>
@@ -435,7 +436,7 @@ export function QuestApp(): ReactNode {
                 <Gloss en="Another game?" className="!text-center !text-slate-300" />
                 <div className="mt-3 grid grid-cols-2 gap-3">
                   {suggestions.map((g) => (
-                    <button key={g.id} className="pointer-events-auto rounded-3xl bg-white p-4 text-center shadow-lg active:scale-95" onClick={() => { say(g.name.es); playWithLesson(g.id); }}>
+                    <button key={g.id} className="pointer-events-auto rounded-3xl bg-white p-4 text-center shadow-lg active:scale-95" onClick={() => { setNoNew(false); say(g.name.es); playWithLesson(g.id); }}>
                       <div className="text-[56px]">{g.icon}</div>
                       <div className="text-[24px] font-extrabold leading-tight text-slate-800">{g.name.es}</div>
                       <Gloss en={g.name.en} />
@@ -630,7 +631,7 @@ export function QuestApp(): ReactNode {
                               const st = S().lv?.[levelKey(wi, ni)] ?? 0;
                               const open = prevDone && (ni === 0 || (S().lv?.[levelKey(wi, ni - 1)] ?? 0) > 0);
                               return (
-                                <button key={ni} disabled={!open} className={`rounded-2xl py-2 text-center shadow ${open ? "bg-white active:scale-95" : "bg-slate-200 opacity-60"}`} onClick={() => { sel.world = wi; sel.level = ni; levelPicked.current = true; setWorldMap(false); say(levelName(wi, ni)); startGame("aventura"); }}>
+                                <button key={ni} disabled={!open} className={`rounded-2xl py-2 text-center shadow ${open ? "bg-white active:scale-95" : "bg-slate-200 opacity-60"}`} onClick={() => { sel.world = wi; sel.level = ni; levelPicked.current = true; setWorldMap(false); setNoNew(false); say(levelName(wi, ni)); startGame("aventura"); }}>
                                   <div className="text-[28px] font-extrabold text-slate-800">{wi + 1}-{ni + 1}</div>
                                   <div className="text-[18px] text-amber-400">{open ? "★".repeat(st) + "☆".repeat(3 - st) : "🔒"}</div>
                                 </button>
@@ -653,7 +654,7 @@ export function QuestApp(): ReactNode {
                   <div className="mt-3 text-[24px] font-extrabold text-slate-700">🎓 Exámenes oficiales</div>
                   <div className="mt-1 grid grid-cols-1 gap-2">
                     {OFFICIAL.map((m) => (
-                      <button key={m.id} className={`rounded-2xl p-3 text-left shadow ${(S().exams ?? []).includes(m.exam!) ? "bg-emerald-100" : "bg-amber-100"}`} onClick={() => { setMissionsOpen(false); say(m.es); startGame(m.game, [], m); focusRef.current = null; missionRef.current = m; }}>
+                      <button key={m.id} className={`rounded-2xl p-3 text-left shadow ${(S().exams ?? []).includes(m.exam!) ? "bg-emerald-100" : "bg-amber-100"}`} onClick={() => { setMissionsOpen(false); setNoNew(false); say(m.es); startGame(m.game, [], m); focusRef.current = null; missionRef.current = m; }}>
                         <div className="text-[28px] font-extrabold text-slate-800">{(S().exams ?? []).includes(m.exam!) ? "✅" : "🎓"} {m.es}</div>
                         <div className="text-[16px] font-semibold text-slate-600">{`${examInfo(m.exam!).n} preguntas · ${examInfo(m.exam!).pass} para aprobar`} · sin ayudas ni armadura</div>
                       </button>
@@ -662,7 +663,7 @@ export function QuestApp(): ReactNode {
                   <div className="mt-4 text-[22px] font-extrabold text-slate-700">📝 Repasos <span className="text-[15px] font-bold text-slate-500">(práctica, no dan insignia)</span></div>
                   <div className="mt-1 grid grid-cols-2 gap-2">
                     {EXAMS.map((m) => (
-                      <button key={m.id} className="rounded-2xl bg-amber-50 p-3 text-left shadow" onClick={() => { setMissionsOpen(false); say(m.es); startGame(m.game, m.pack!.words, m); }}>
+                      <button key={m.id} className="rounded-2xl bg-amber-50 p-3 text-left shadow" onClick={() => { setMissionsOpen(false); setNoNew(false); say(m.es); startGame(m.game, m.pack!.words, m); }}>
                         <div className="text-[26px] font-extrabold text-slate-800">📝 {m.es}</div>
                         <div className="text-[16px] font-semibold text-slate-500">{m.pack!.words.length} palabras · {S().mstars?.[m.id] ? "★".repeat(S().mstars![m.id]) : "sin jugar"}</div>
                       </button>
@@ -674,7 +675,7 @@ export function QuestApp(): ReactNode {
                       const g = GAME_BY_ID[m.game];
                       const st = S().mstars?.[m.id] ?? 0;
                       return (
-                        <button key={m.id} className="rounded-2xl bg-slate-50 p-2 text-left shadow active:scale-95" onClick={() => { setMissionsOpen(false); say(m.es); startGame(m.game, m.pack?.words ?? [], m); if (!m.pack) focusRef.current = null; missionRef.current = m; }}>
+                        <button key={m.id} className="rounded-2xl bg-slate-50 p-2 text-left shadow active:scale-95" onClick={() => { setMissionsOpen(false); setNoNew(false); say(m.es); startGame(m.game, m.pack?.words ?? [], m); if (!m.pack) focusRef.current = null; missionRef.current = m; }}>
                           <div className="flex items-center gap-2"><span className="text-[34px]">{g.icon}</span><span className="min-w-0 flex-1 text-[19px] font-extrabold leading-tight text-slate-800">{m.es}</span></div>
                           <div className="text-[18px] text-amber-400">{"★".repeat(st)}<span className="text-slate-300">{"★".repeat(3 - st)}</span></div>
                         </button>

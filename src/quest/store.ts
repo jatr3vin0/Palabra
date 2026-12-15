@@ -5,7 +5,7 @@
  * localStorage only; corrupt data falls back to fresh state, never a crash.
  */
 import { ALL_WORDS, MUNDO, UNIT_BY_ID, UNITS, type Unit, type Word } from "./words";
-import { GAP, MASTERED_BOX, newCard, plan as srsPlan, review, stageOf as cardStage, type Card } from "./srs";
+import { GAP, MASTERED_BOX, isNew, newCard, newPerTen, plan as srsPlan, review, stageOf as cardStage, type Card } from "./srs";
 import { STATION_COUNT, stationWords, unlockedWords } from "./stations";
 
 export type Rec = Card; // one card per word (src/quest/srs.ts) — shared by EVERY game; armor perks never touch it
@@ -106,6 +106,12 @@ export function introQueue(): Word[] {
 }
 /** The next few words the child has never met (picturable ones first), for the "palabras nuevas" lesson card before a game. */
 export function teachSet(n = 4): Word[] {
+  // same pacing guards as plan(): a pile of unlearned/overdue words, or a review-only stop, means practise instead of meeting more
+  if (noNew) return [];
+  const now = Date.now(), seenCards = pool().map((w) => rec(w.id)).filter((c) => !isNew(c));
+  const room = newPerTen(seenCards.filter((c) => c.box <= 1).length, seenCards.filter((c) => now >= c.due).length, 10);
+  if (room === 0) return [];
+  n = Math.min(n, room + 1);
   const fresh = introQueue().filter((w) => stageOf(w.id) === 0 && w.es.length <= 18);
   const pics = fresh.filter((w) => w.emoji);
   const out: Word[] = [];
