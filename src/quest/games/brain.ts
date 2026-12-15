@@ -1006,6 +1006,13 @@ export const frases: GameDef = mission({
     const scenery = setPiece("frases");
     type T = { s: string; x: number; y: number; used: boolean; shake: number };
     const rank = tier(ctx);
+    const codes = new Set<string>();
+    let channel = 0,
+      dial = 0,
+      tuned = false,
+      chasing = 0,
+      armor = 0,
+      trace = 0;
     let message = "",
       intel = 0,
       alarm = 0,
@@ -1031,7 +1038,12 @@ export const frases: GameDef = mission({
       reveal = false;
     const spawn = () => {
       const list = phrases.filter((p) => p.es.split(" ").length <= 3 + rank + Math.floor(ctx.progress / 3));
-      ph = ctx.round(1, { from: list.length ? list : phrases, mode: "w2e", speak: false }).target;
+      const rd = ctx.round(rank ? 2 : 1, { from: list.length >= 2 ? list : phrases, mode: "w2e", speak: false });
+      ph = rd.target;
+      channel = 100 + ((agents * 133 + ph.es.length * 21) % 520);
+      dial = 65;
+      tuned = false;
+      trace = 0;
       message = "";
       signal = 0;
       swap = 6;
@@ -1042,7 +1054,13 @@ export const frases: GameDef = mission({
       reveal = false;
       ctx.setPrompt({ say: ph.es, en: ph.en, es: undefined });
       ctx.say(ph.es);
-      const order = shuffle(words.map((s, i) => ({ s, i })));
+      const transmitted = words.slice();
+      const decoy = rd.options
+        .find((w) => w.id !== ph.id)
+        ?.es.split(" ")
+        .find((w) => !words.includes(w));
+      if (decoy) transmitted.push(decoy);
+      const order = shuffle(transmitted.map((s, i) => ({ s, i })));
       const per = 3;
       tiles = order.map((o, k) => {
         const row = Math.floor(k / per),
@@ -1057,6 +1075,23 @@ export const frases: GameDef = mission({
       if (ok) {
         ctx.say(ph.es);
         agents++;
+        if (!codes.has(ph.id)) {
+          codes.add(ph.id);
+          if (codes.size % 3 === 0) {
+            armor++;
+            ctx.extraCoins += 2;
+          }
+        }
+        // Dispatch the reward from the approved phrase ID only.
+        if (ph.id === "ph-tengo-agua") {
+          alarm = 0;
+          chasing = 0;
+        }
+        if (ph.id === "ph-tengo-pan") armor++;
+        if (ph.id === "ph-luz-buena") cloak = 8;
+        if (ph.id === "ph-casa-blanca") chasing = 0;
+        if (ph.id === "ph-camino-largo") ctx.extraCoins += 3;
+
         chain++;
         alarm = Math.max(0, alarm - 0.25);
         if (chain % 2 === 0) {
@@ -1071,10 +1106,26 @@ export const frases: GameDef = mission({
       }
       wait = ok ? 2.45 : 0;
     };
+    function tune(x: number) {
+      if (tuned || wait > 0) return;
+      dial = clamp(x, 60, 660);
+      if (Math.abs(dial - channel) <= 34) {
+        tuned = true;
+        cloak = Math.max(cloak, 2.3);
+        chasing = 0;
+        ctx.say(ph.es);
+        ctx.sfx("good");
+      }
+    }
     return {
+      move(p) {
+        if (ctx.ptr.down && p.y > 889) tune(p.x);
+      },
       update(dt) {
         cooling -= dt;
         cloak -= dt;
+        if (wait > 0) chasing = 0;
+        if (!tuned && rank) trace += dt;
         step += (filled - step) * Math.min(1, dt * 9);
         if (wait <= 0 && cloak <= 0) {
           signal += dt;
@@ -1082,7 +1133,15 @@ export const frases: GameDef = mission({
           if (alarm >= 1) {
             alarm = 0;
             chain = 0;
-            ctx.hurt(360, 420);
+            chasing = 5;
+            ctx.sfx("tick");
+          }
+          if (chasing > 0) {
+            chasing -= dt;
+            if (chasing <= 0) {
+              if (armor) armor--;
+              else ctx.hurt(360, 420);
+            }
           }
           if (rank > 0 && (swap -= dt) <= 0) {
             swap = 5;
@@ -1125,6 +1184,23 @@ export const frases: GameDef = mission({
           g.fillStyle = i < filled ? "#33e8a5" : "#b9c8d9";
           g.fillRect(69 + ((i + 1) * 550) / words.length, 493, 8, i < filled ? 15 : -76);
         }
+        if (chasing > 0) {
+          person(g, Math.max(25, x - chasing * 55), 498, 0.8, suit, ctx.t * 7, { walk: 1 });
+          txt(g, "¡corre! " + Math.ceil(chasing), 135, 378, { size: 24, color: "#ff9898" });
+        }
+        if (agents >= ctx.goal - 5) {
+          g.fillStyle = "#183756";
+          rr(g, x - 61, 459, 124, 39, 10);
+          g.fill();
+          for (let j = -1; j <= 1; j += 2) {
+            g.fillStyle = "#050b22";
+            g.beginPath();
+            g.arc(x + j * 38, 486, 14, 0, 6.29);
+            g.fill();
+            g.fillStyle = "#f8af4c";
+            g.fillRect(x + j * 38 - 5, 481, 10, 10);
+          }
+        }
         person(g, x, 498, 0.74, suit, ctx.t * 4, { walk: filled - step > 0.05 ? 1 : 0, glow: cloak > 0 });
         txt(g, "RESCATE  " + agents + " / " + ctx.goal + "     ×" + chain, 360, 229, { size: 26, color: "#83fadd" });
         txt(g, ph.en, 360, 278, { size: 20, color: "#fff" });
@@ -1135,6 +1211,19 @@ export const frases: GameDef = mission({
           size: 24,
           color: "#fff",
         });
+        txt(g, "códigos " + codes.size + "   ◈ " + armor, 360, 873, { size: 19, color: "#adffe5" });
+        g.fillStyle = "#111d39";
+        g.fillRect(40, 894, 640, 83);
+        for (let k = 0; k < 54; k++) {
+          const h = 5 + Math.abs(Math.sin(k * 77 + ctx.t * 5)) * 11;
+          g.fillStyle = "#6887b3";
+          g.fillRect(63 + k * 11, 932 - h, 3, h * 2);
+        }
+        g.fillStyle = "#59ffca";
+        g.fillRect(channel - 34, 913, 68, 39);
+        g.fillStyle = "#fff";
+        g.fillRect(dial - 4, 902, 8, 55);
+        txt(g, tuned ? "señal ✓" : "radio →", 360, 966, { size: 19, color: "#abddff" });
         const next = tiles.find((t) => !t.used && t.s === words[filled]);
         for (const t of tiles) {
           if (t.used) continue;
@@ -1147,11 +1236,18 @@ export const frases: GameDef = mission({
           });
           g.font = "800 40px sans-serif";
           const fs = Math.min(40, (170 / Math.max(1, g.measureText(t.s).width)) * 40);
-          txt(g, t.s, t.x + sx, t.y + 2, { size: fs, color: "#5a3a00" });
+          txt(g, trace % 7 > 5.6 && rank > 0 && !tuned && !ctx.hintOn ? "≋ ≋" : t.s, t.x + sx, t.y + 2, {
+            size: fs,
+            color: "#5a3a00",
+          });
         }
       },
       down(p) {
         if (ctx.over || cooling > 0 || wait > 0 || reveal) return;
+        if (p.y > 889) {
+          tune(p.x);
+          return;
+        }
         const t = tiles.find((q) => !q.used && Math.abs(p.x - q.x) < 98 && Math.abs(p.y - q.y) < 40);
         if (!t) return;
         if (t.s === words[filled]) {
