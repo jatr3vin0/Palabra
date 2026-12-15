@@ -264,6 +264,7 @@ export const T = {
   canopyLow: "¡Agáchate!",
   canopyJump: "¡Salta!",
   shootWord: "Escucha y dispara",
+  tapWord: "Escucha y toca",
   welcome: "Bienvenido, peregrino. Tu camino empieza aquí.",
   boy: "Soy un niño.",
   girl: "Soy una niña.",

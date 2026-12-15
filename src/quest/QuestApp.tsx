@@ -12,6 +12,7 @@ import { VILLAGES, VILLAGE_BY_ID, type VObj, type Village } from "./villageData"
 import { GAMES, GAME_BY_ID } from "./games";
 import { Pic } from "./PicView";
 import { ALL_WORDS, BANDS, sentenceOf, wordsForVillage, type Word } from "./words";
+const SHOOTERS = new Set(["invasores", "selva", "zona", "misiles", "escuadron", "meteoros", "neon", "aviones", "rayo", "campanas", "modulo", "capsulas", "defensor", "tunel", "ciempies"]);
 import { T, chestLine, pieceLine, touchLine, upgradeLine, winLine } from "./spoken";
 import { canTravelOn, claimDaily, commit, currentUnit, ladder, markSeen, masteredCount, record, resetAll, route, S, setNoNew, stationProgress, teachSet, unlockedCount, weakWords, type Gear } from "./store";
 import { HERO_STAGES, heroStageOf, stageLine } from "./herostage";
@@ -386,7 +387,7 @@ export function QuestApp(): ReactNode {
                     <div className="min-w-0 flex-1 leading-tight">
                       {prompt.es && <div className="truncate text-[38px] font-extrabold text-slate-800">{prompt.es}</div>}
                       {prompt.sub && <div className="truncate text-[34px] font-extrabold text-orange-700">{prompt.sub}</div>}
-                      {!prompt.es && !prompt.sub && <div className="text-[26px] font-bold text-slate-500">Escucha y toca</div>}
+                      {!prompt.es && !prompt.sub && <div className="text-[26px] font-bold text-slate-500">{SHOOTERS.has((eng.current?.session as Session | null)?.def.id ?? "") ? T.shootWord : T.tapWord}</div>}
                       <Gloss en={prompt.en} />
                     </div>
                     <button aria-label="Pista" disabled={!hud || hud.hints <= 0} className="h-[60px] shrink-0 rounded-2xl bg-amber-300 px-3 text-[26px] font-extrabold text-amber-900 shadow-[0_4px_0_#b7791f] active:translate-y-[2px] disabled:opacity-35" onClick={() => (eng.current?.session as Session | null)?.useHint()}>💡{hud ? hud.hints : 0}</button>
