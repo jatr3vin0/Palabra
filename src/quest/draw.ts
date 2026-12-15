@@ -3,6 +3,7 @@
  * parallax scenery and a layered paper-doll pilgrim. No bitmaps, no fetches.
  */
 import { heroStageOf } from "./herostage";
+import { drawPic, isPic } from "./pictos";
 import type { Word } from "./words";
 
 export const FONT = '"Baloo 2","Nunito","Trebuchet MS","Segoe UI",system-ui,sans-serif';
@@ -67,6 +68,7 @@ export function txt(g: CanvasRenderingContext2D, s: string, x: number, y: number
   g.restore();
 }
 export function emoji(g: CanvasRenderingContext2D, e: string, x: number, y: number, size: number, shadow = true): void {
+  if (isPic(e)) { drawPic(g, e, x, y, size * 1.05); return; }
   g.save();
   g.font = `${size}px ${EMOJI}`;
   g.textAlign = "center";

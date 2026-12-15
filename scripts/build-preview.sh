@@ -10,6 +10,7 @@ bunx vite build -c vite.quest.config.ts --base=./ --outDir "$OUT"
 mv "$OUT/quest.html" "$OUT/index.html"
 cp public/favicon.png "$OUT/"
 cp -r public/hero "$OUT/hero"
+cp -r public/pictos "$OUT/pictos"
 python3 - <<'PY'
 import json, os, subprocess, concurrent.futures as cf, tempfile, re
 OUT = "dist-preview"
@@ -29,7 +30,7 @@ json.dump(idx, open(os.path.join(OUT, "voices-index.json"), "w"), separators=(",
 json.dump(m, open(os.path.join(OUT, "manifest.json"), "w"), ensure_ascii=False, separators=(",", ":"))
 html = open(os.path.join(OUT, "index.html"), encoding="utf-8").read()
 boot = """<script>
-window.__HERO_BASE='hero/';
+window.__HERO_BASE='hero/';window.__PICTO_BASE='pictos/';
 window.__clipBoot=(async()=>{const[m,i,b]=await Promise.all([fetch('manifest.json').then(r=>r.json()),fetch('voices-index.json').then(r=>r.json()),fetch('voices.mp3').then(r=>r.arrayBuffer())]);const blob=new Blob([b]),c={};return{manifest:m,url:f=>c[f]??(c[f]=URL.createObjectURL(blob.slice(i[f][0],i[f][0]+i[f][1],'audio/mpeg')))};})();
 </script>"""
 html = html.replace('<script type="module"', boot + '\n    <script type="module"', 1)

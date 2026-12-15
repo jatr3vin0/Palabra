@@ -15,9 +15,16 @@ export const STATION_COUNT = STATIONS.length; // 41
 export const STRETCHES = STATION_COUNT - 1; // 40
 /** [from, to) indices into ALL_WORDS for station i. */
 export function stationRange(i: number): [number, number] {
-  const n = ALL_WORDS.length;
-  return [Math.floor((i * n) / STATION_COUNT), Math.floor(((i + 1) * n) / STATION_COUNT)];
+  return [STARTS[i], STARTS[i + 1]];
 }
+// Each word knows its station (`Word.st`, route number 1–41); the list is in station order. The review-only stops (17, 39) teach nothing: empty ranges.
+const STARTS: number[] = (() => {
+  const out: number[] = [];
+  let k = 0;
+  for (let i = 0; i <= STATION_COUNT; i++) { while (k < ALL_WORDS.length && (ALL_WORDS[k].st ?? 1) <= i) k++; out.push(k); }
+  // out[j] = number of words with station <= j  → station route r (1-based) occupies [out[r-1], out[r])
+  return out;
+})();
 export const stationWords = (i: number): Word[] => ALL_WORDS.slice(...stationRange(Math.max(0, Math.min(STATION_COUNT - 1, i))));
 /** Every word introduced up to and including station `route`. */
 export const unlockedWords = (route: number): Word[] => ALL_WORDS.slice(0, stationRange(Math.max(0, Math.min(STATION_COUNT - 1, route)))[1]);

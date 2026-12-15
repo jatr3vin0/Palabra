@@ -7,10 +7,12 @@
 import packs from "~/content/packs/a0-packs.json";
 import cur from "./data/curriculum.json";
 import picsJson from "./data/pics.json";
+import v5 from "./data/vocab5000.json";
+import atlas from "./data/pictos-atlas.json";
 import { VILLAGES } from "./villageData";
 
 /** `emoji` is "" for words with no honest picture: those are drilled with text-only questions. `u` = curriculum unit. */
-export type Word = { id: string; es: string; en: string; emoji: string; cat: string; say?: string; u?: string };
+export type Word = { id: string; es: string; en: string; emoji: string; cat: string; say?: string; u?: string; /** station (route number 1–41) that teaches it */ st?: number };
 export type Unit = { id: string; cefr: string; title: string; n: number; verse: { ref: string; text: string } | null; draft?: boolean };
 export const MUNDO = "a0-mundo";
 
@@ -124,14 +126,29 @@ for (const w of (cur as { words: Array<{ id: string; es: string; en: string; say
 /** Survival greetings come right after the first picture words, so a beginner meets "hola" in the first minutes. */
 const EARLY = ["hola", "buenos días", "buenas tardes", "buenas noches", "adiós", "hasta luego", "por favor", "gracias", "mucho gusto"];
 const early = EARLY.map((e) => ladder.find((w) => w.es === e)).filter((w): w is Word => !!w);
-export const ALL_WORDS: Word[] = [...mundo.slice(0, START.length), ...early, ...mundo.slice(START.length), ...aldeas, ...ladder.filter((w) => !early.includes(w))];
+const OLD_WORDS: Word[] = [...mundo.slice(0, START.length), ...early, ...mundo.slice(START.length), ...aldeas, ...ladder.filter((w) => !early.includes(w))];
 // Pictures for the ladder: only words with an honest picture get one (see data/pics.txt); the rest are taught with sound + meaning.
 const PIC_OF = picsJson as Record<string, string>;
-for (const w of ALL_WORDS) if (!w.emoji) w.emoji = PIC_OF[w.es.toLowerCase()] ?? "";
+for (const w of OLD_WORDS) if (!w.emoji) w.emoji = PIC_OF[w.es.toLowerCase()] ?? "";
+/**
+ * THE 5,000-WORD LIST (data/vocab5000.json, docs/VOCAB-5000.md) in teaching order, each word belonging to one station (`st`).
+ * The audited A0–A1 words keep their original id / spoken form / unit / emoji so nothing already saved or voiced changes; every other word
+ * gets an ARASAAC pictogram token (see pictos.ts) when one exists, else it is met as word + meaning.
+ */
+type V5 = { id: string; es: string; en: string; topic?: string; emoji?: string; u?: string; station: number; band: string };
+const OLD_BY_ES = new Map(OLD_WORDS.map((w) => [w.es.toLowerCase(), w]));
+const AT = atlas as unknown as Record<string, [number, number]>;
+export const BAND_UNIT: Record<string, string> = { A1: "v-A1", A2: "v-A2", B1: "v-B1", B2: "v-B2" };
+export const ALL_WORDS: Word[] = (v5 as V5[]).map((r) => {
+  const o = OLD_BY_ES.get(r.es.toLowerCase());
+  const a = AT[r.id];
+  return { id: o?.id ?? r.id, es: o?.es ?? r.es, en: o?.en ?? r.en, say: o?.say, emoji: o?.emoji || r.emoji || (a ? `pic:${a[0]}:${a[1]}` : ""), cat: o?.cat ?? r.topic ?? "", u: o?.u ?? r.u ?? BAND_UNIT[r.band], st: r.station };
+});
 export const UNITS: Unit[] = [
   { id: MUNDO, cefr: "A0", title: "Palabras de mi mundo", n: mundo.length, verse: null },
   { id: ALDEAS, cefr: "A0", title: "Aldeas del camino", n: aldeas.length, verse: null },
   ...(cur as { units: Unit[] }).units,
+  ...Object.entries(BAND_UNIT).map(([b, id]) => ({ id, cefr: b, title: `Vocabulario ${b}`, n: ALL_WORDS.filter((w) => w.u === id).length, verse: null }) as Unit),
 ];
 export const UNIT_BY_ID: Record<string, Unit> = Object.fromEntries(UNITS.map((u) => [u.id, u]));
 /** Bands the product promises; only the ones with authored units are playable today. */

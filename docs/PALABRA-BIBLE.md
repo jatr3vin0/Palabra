@@ -204,6 +204,13 @@ Per round of N prompts (example N = 35): **~30% NEW** (picture+sound first meeti
 * **Bot (`scripts/qa/game-bot.cjs`):** now clicks/drags (before, tap games only "moved"); `MOVE_ONLY` = shooters. Run it on an idle machine (CPU contention makes shooters fail).
 * **Known:** `defensor` (all landers chase you) still loses to the bot; it is B's upgrade list. New games need their name/how-to voiced (manifest regenerated: 2,712 clips, new ones are Kokoro drafts until the next Colab run).
 
+## 9f. The 5,000 words are now LIVE in the game (2026-12-15)
+
+* `src/quest/words.ts`: `ALL_WORDS` = `vocab5000.json` in teaching order; the audited A0–A1 words keep their original id/`say`/unit/emoji, new bands get units `v-A1…v-B2`. `Word.st` = station (route number); `stations.ts` `stationRange` uses it (stations 17 and 39 are empty review stops, 128–129 words elsewhere).
+* **Pictures:** 2,956 ARASAAC pictograms packed into 33 sprite sheets `public/pictos/s<station>.webp` (`scripts/vocab/build5000/build_atlas.py`; raw files in `data-src/pictos-raw`, not shipped). A word with one has `emoji = "pic:<station>:<index>"` so every `w.emoji` check still works; `src/quest/pictos.ts` + `PicView.tsx` draw the cell (canvas `emoji()` and DOM `<Pic>`). 3,973 words have a picture (emoji or pictogram); ~1,000 abstract ones are word + meaning. Credit in Settings; `public/pictos/LICENSE.txt`.
+* **check-words:** pictures are required only for stations 1–2; `ALLOW_MISSING_VOICE=1` lets a preview build without the new clips. **Never ship that way to production** — the voice batch for ~4,100 new words (+ sentences + exam lines) is still to be generated (`bun scripts/gen-voice-clips.ts` then Colab).
+* **Not wired yet:** example sentences (`sentences5000.json`), band exams (`exams-bands.json`), native review of 1,177 draft meanings (`docs/REVIEW-DRAFT-MEANINGS.csv` sent to the owner), levels are frequency estimates, not a verified CEFR list.
+
 ## 10. Voice pipeline (F5 clone of Alex)
 
 - `bun run voice` → `gen-voice-clips.ts` (Kokoro draft + manifest, espeak `es-419`) → `scripts/voice-f5/f5_clips.py` (F5-Spanish, 7 s reference `ref_alex.wav`, 32 steps; length prior from the Kokoro clip; strips ¡ ¿; **speaks digits and level codes as words** ("52"→"cincuenta y dos", "A1"→"a uno"); Whisper verification with thresholds 0.5 (≤3 chars) / 0.85 (≤8) / 0.92 (longer); 3 tries; **only verified lines count as done on a rerun**; `--asr` picks the Whisper model, Colab uses medium; `--skip-fallback`) → `f5_install.py` (installs verified clips + `f5-state.json`) → `voice-check.py --strict`.

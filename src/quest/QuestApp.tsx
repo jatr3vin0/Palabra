@@ -9,6 +9,7 @@ import { LEVELS_PER_WORLD, WORLDS, levelKey, levelName, sel } from "./games/plat
 import { EXAMS, MISSIONS, OFFICIAL, type Mission } from "./missions";
 import { VILLAGES, VILLAGE_BY_ID, type VObj, type Village } from "./villageData";
 import { GAMES, GAME_BY_ID } from "./games";
+import { Pic } from "./PicView";
 import { ALL_WORDS, BANDS, wordsForVillage, type Word } from "./words";
 import { T, chestLine, pieceLine, touchLine, upgradeLine, winLine } from "./spoken";
 import { canTravelOn, claimDaily, commit, currentUnit, ladder, markSeen, masteredCount, record, resetAll, route, S, setNoNew, stationProgress, teachSet, unlockedCount, weakWords, type Gear } from "./store";
@@ -379,7 +380,7 @@ export function QuestApp(): ReactNode {
                 {prompt && (
                   <div className="pointer-events-auto absolute left-3 right-3 top-[76px] flex items-center gap-3 rounded-3xl bg-white/92 px-4 py-2 shadow-lg">
                     <button aria-label="Escuchar" className="h-[60px] w-[60px] shrink-0 rounded-full bg-teal-500 text-[30px] text-white shadow-[0_4px_0_#0f766e] active:translate-y-[2px]" onClick={() => say(prompt.say)}>🔊</button>
-                    {prompt.emoji && <div className="text-[54px] leading-none">{prompt.emoji}</div>}
+                    {prompt.emoji && <div className="text-[54px] leading-none"><Pic e={prompt.emoji} px={54} /></div>}
                     <div className="min-w-0 flex-1 leading-tight">
                       {prompt.es && <div className="truncate text-[38px] font-extrabold text-slate-800">{prompt.es}</div>}
                       {prompt.sub && <div className="truncate text-[34px] font-extrabold text-orange-700">{prompt.sub}</div>}
@@ -413,7 +414,7 @@ export function QuestApp(): ReactNode {
                 <div className="mt-1 flex max-h-[200px] flex-wrap justify-center gap-2 overflow-y-auto">
                   {result.practiced.map((w) => (
                     <button key={w.id} onClick={() => say(w.es)} className={`pointer-events-auto rounded-2xl px-3 py-1 text-[22px] font-bold shadow ${w.wrong ? "bg-orange-100 text-orange-800" : "bg-emerald-100 text-emerald-800"}`}>
-                      {w.emoji} {w.es}{S().immersion < 2 ? <span data-en className="ml-1 text-[16px] font-medium opacity-70">{w.en}</span> : null}
+                      <Pic e={w.emoji} px={22} /> {w.es}{S().immersion < 2 ? <span data-en className="ml-1 text-[16px] font-medium opacity-70">{w.en}</span> : null}
                     </button>
                   ))}
                 </div>
@@ -471,7 +472,7 @@ export function QuestApp(): ReactNode {
                       const shown = i <= taught;
                       return (
                         <button key={w.id} className={`pointer-events-auto rounded-3xl p-3 shadow-lg transition active:scale-95 ${i === taught ? "bg-amber-100 ring-4 ring-amber-300" : "bg-white"}`} onClick={() => { setTaught((t) => Math.max(t, i)); say(w.es); }}>
-                          <div className="flex h-[112px] items-center justify-center text-[88px] leading-none">{w.emoji || "🔤"}</div>
+                          <div className="flex h-[112px] items-center justify-center text-[88px] leading-none">{w.emoji ? <Pic e={w.emoji} px={104} /> : "🔤"}</div>
                           <div className={`mt-1 min-h-[64px] transition-opacity ${shown ? "opacity-100" : "opacity-0"}`}>
                             <div className="truncate text-[34px] font-extrabold text-slate-800">{w.es}</div>
                             {S().immersion < 2 && <div data-en className="text-[19px] font-semibold text-slate-500">{w.en}</div>}
@@ -709,6 +710,7 @@ export function QuestApp(): ReactNode {
                   <button className={BTN2} onClick={() => { S().pad = S().pad === "arrows" ? "stick" : "arrows"; commit(); re(); }}>{S().pad === "arrows" ? "⬆️ Mando: flechas" : "🕹️ Mando: palanca"}</button>
                   <button className={BTN2} onClick={() => { S().slow = !S().slow; setClipRate(S().slow ? 0.8 : 1); commit(); re(); say("Hola"); }}>{S().slow ? "🐢 Voz lenta: sí" : "🐇 Voz lenta: no"}</button>
                 </div>
+                <div className="mt-4 text-center text-[14px] leading-tight text-slate-500">Pictogramas: ARASAAC (arasaac.org), autor Sergio Palao, propiedad del Gobierno de Aragón — licencia CC BY-NC-SA 4.0. Uso no comercial.</div>
                 <div className="mt-4 flex justify-center gap-3">
                   <button className={`${btn} bg-rose-100 text-rose-700 !text-[20px]`} onClick={() => { if (confirm("¿Borrar todo el progreso?")) { resetAll(); setSettings(false); window.location.reload(); } }}>Borrar progreso</button>
                   <button className={BTN1} onClick={() => { setSettings(false); hub.current?.setFrozen(false); }}>Listo</button>
@@ -804,7 +806,7 @@ function Camino({ onClose, say }: { onClose: () => void; say: (t: string) => voi
           {weak.length === 0 && <div className="text-[20px] text-slate-500">¡Ninguna todavía!<Gloss en="None yet" /></div>}
           {weak.map((w) => (
             <button key={w.id} className="rounded-full bg-rose-100 px-3 py-1 text-[22px] font-bold text-rose-800" onClick={() => say(w.es)}>
-              {w.emoji} {w.es} <span data-en className="text-[16px] font-medium opacity-70">{w.en}</span>
+              <Pic e={w.emoji} px={22} /> {w.es} <span data-en className="text-[16px] font-medium opacity-70">{w.en}</span>
             </button>
           ))}
         </div>
