@@ -278,17 +278,20 @@ export const bandejas: GameDef = {
 export { simon } from "./chimes";
 
 /* 17 ─ FRASES: put the words of a sentence in order ──────────────────────── */
-export const frases: GameDef = {
+export const frases: GameDef = mission({
   id: "frases", mechanic: "sentence-builder", name: { es: "Arma la Frase", en: "Build the Sentence" }, icon: "💬",
   howto: { es: "Escucha la frase. Toca las palabras en orden.", en: "Listen to the sentence. Tap the words in order." },
-  goal: 5, theme: "meadow",
+  goal: 8, theme: "meadow",
   make(ctx) {
     type T = { s: string; x: number; y: number; used: boolean; shake: number };
-    let ph = PHRASES[0], words: string[] = [], filled = 0, tiles: T[] = [], wr = 0, wait = 0, reveal = false, last = "";
+    const rank=tier(ctx),timer=fuse(ctx,19-2*rank);
+    onSurge(ctx,timer.stop);
+    const phrases=PHRASES.map(p=>({...p,emoji:"",cat:"phrase"}));
+    let cooling=0;
+    let ph = phrases[0], words: string[] = [], filled = 0, tiles: T[] = [], wr = 0, wait = 0, reveal = false;
     const spawn = () => {
-      const choices = PHRASES.filter((p) => p.id !== last);
-      ph = choices[Math.floor(Math.random() * choices.length)];
-      last = ph.id;
+      ph=ctx.round(1,{from:phrases,mode:"w2e",speak:false}).target;
+      timer.reset();
       words = ph.es.split(" ");
       filled = 0; wr = 0; reveal = false;
       ctx.setPrompt({ say: ph.es, en: ph.en, es: undefined });
@@ -302,19 +305,22 @@ export const frases: GameDef = {
     };
     spawn();
     const done = (ok: boolean) => {
-      ctx.answer(ok, 360, 480, { id: ph.id, es: ph.es, en: ph.en, emoji: "💬" });
+      ctx.answer(ok,360,480,ph);
       if (ok) ctx.say(ph.es);
-      wait = ok ? 1.4 : 2;
+      wait = ok ? 2.1 : 0;
     };
     return {
       update(dt) {
+        cooling-=dt;if(wait<=0)timer.tick(dt);
         for (const t of tiles) t.shake = Math.max(0, t.shake - dt);
         if (wait > 0) { wait -= dt; if (wait <= 0 && !ctx.over) spawn(); }
       },
       draw(g) {
         backdrop(g, ctx.W, ctx.H, "meadow", ctx.t);
         card(g, 40, 250, 640, 330, { fill: "#fff", fill2: "#eef4ff", r: 36 });
-        txt(g, ph.en, 360, 290, { size: 30, color: "#6b7a99" });
+        timer.draw(g);
+        if(rank<2||ctx.hintOn||wait>0)ctx.item(g,ph,"w2e",360,298,72);
+        for(let i=0;i<words.length;i++){g.fillStyle=i<filled?"#47e6b2":"#385379";g.fillRect(55+i*610/words.length,591,600/words.length-6,12)}
         let x = 70, y = 380;
         g.font = "800 50px sans-serif";
         words.forEach((w, i) => {
@@ -338,21 +344,21 @@ export const frases: GameDef = {
         }
       },
       down(p) {
-        if (ctx.over || wait > 0 || reveal) return;
+        if (ctx.over || cooling>0 || wait > 0 || reveal) return;
         const t = tiles.find((q) => !q.used && Math.abs(p.x - q.x) < 98 && Math.abs(p.y - q.y) < 40);
         if (!t) return;
         if (t.s === words[filled]) {
-          t.used = true; filled++; ctx.sfx("pop"); ctx.say(t.s);
+          cooling=.48; t.used = true; filled++; ctx.sfx("pop");
           if (filled >= words.length) done(true);
         } else {
           t.shake = 0.4; wr++; ctx.sfx("bad");
-          if (wr >= 3) { reveal = true; filled = words.length; done(false); }
+          cooling=.65;done(false);timer.reset();
         }
       },
-      solve() { const t = tiles.find((x) => !x.used && x.s === words[filled]); return t && wait <= 0 && !reveal ? { x: t.x, y: t.y } : undefined; },
+      solve() { const t = tiles.find((x) => !x.used && x.s === words[filled]); return t && cooling<=0 && wait <= 0 && !reveal ? { x: t.x, y: t.y } : undefined; },
     };
   },
-};
+});
 
 export { piedras } from "./rapids";
 
