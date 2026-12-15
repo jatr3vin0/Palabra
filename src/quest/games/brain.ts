@@ -1059,6 +1059,7 @@ export const bandejas: GameDef = mission({
       counter = 0,
       blocked = -1,
       day = 0;
+    let festival=0, sorter=0, satisfied=0, sale=0;
     let inspector = false,
       perfect = true,
       offer = -1,
@@ -1142,11 +1143,16 @@ export const bandejas: GameDef = mission({
         receipt += bargain || 3;
         offer = -1;
       }
+      if(sale>0)receipt*=3;
       cash += receipt;
       counter += receipt;
       if (--qty[i] === 0) {
         conveyor = -1;
-        chain++;
+        chain++;satisfied++;
+        if(chain%5===0){
+          sale=6;ctx.sfx("win");ctx.fx.burst(360,360,"#ffca37",48);
+          ctx.fx.popup(360,540,"¡oferta! ×3","#ffe47b")
+        }
         if (inspector && perfect && !qty.some(Boolean)) {
           ctx.extraCoins += 5;
           ctx.fx.confetti(720);
@@ -1171,6 +1177,12 @@ export const bandejas: GameDef = mission({
           serve(conveyor);
           return;
         }
+        sale-=dt;
+        if(sorter>0&&held<0&&(sorter-=dt)<=0){
+          const j=qty.findIndex((n,h)=>n>0&&age[h]<1);
+          if(j>=0){held=j;serve(j);sorter=3}
+        }
+        if(inspector)festival+=dt;
         elapsed += dt;
         hot = elapsed % 35 > 20 ? 1 : 0;
         freeze -= dt;
@@ -1232,6 +1244,11 @@ export const bandejas: GameDef = mission({
           }
           if (served === i) txt(g, "+" + receipt, X, 414, { size: 42, color: "#ffdb62", stroke: "#34163d", sw: 6 });
         }
+        if(inspector){
+          for(let i=0;i<Math.min(10,satisfied);i++){
+            person(g,37+71*i,508,.38,suit,festival*6+i,{walk:1,face:i%2?1:-1});
+          }
+        }
         if (offer >= 0 && blocked < 0) {
           card(g, 256, 412, 208, 76, { fill: "#154c54", fill2: "#14303f", r: 16 });
           txt(g, bargain ? "cinco +5" : "tres → cinco", 360, 450, { size: 25, color: "#ffe46b" });
@@ -1244,7 +1261,8 @@ export const bandejas: GameDef = mission({
           card(g, 265, 319, 190, 130, { fill: "#8e533b", fill2: "#532735", r: 15 });
           txt(g, "¡quita!", 360, 385, { size: 26, color: "#fff" });
         }
-        txt(g, "$" + counter + "   " + (speed === 1 ? "brazo · 15" : "rápido") + "        hielo · 9", 360, 953, {
+        if(sale>0)txt(g,"×3  "+Math.ceil(sale),360,502,{size:26,color:"#fff687",stroke:"#4b2930",sw:5});
+        txt(g, "$" + counter + "   " + (speed === 1 ? "brazo · 15" : sorter>0?"auto ✓":"auto · 18") + "        hielo · 9", 360, 953, {
           size: 25,
           color: "#fff",
           stroke: "#152541",
@@ -1271,6 +1289,7 @@ export const bandejas: GameDef = mission({
       down(p) {
         if (arm > 0) return;
         if (p.y >= 914) {
+          if(p.x<360&&speed>1&&!sorter&&counter>=18){sorter=3;counter-=18;ctx.sfx("win");return}
           if (p.x < 360 && counter >= 15 && speed === 1) {
             speed = 1.35;
             counter -= 15;
