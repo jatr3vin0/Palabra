@@ -1,11 +1,12 @@
 import {mission,onSurge,tier,fuse} from "./review";
 import { T } from "../spoken";
-import { backdrop, card, clamp, rr, shuffle, txt } from "../draw";
+import { person,pilgrimLook,backdrop, card, clamp, rr, shuffle, txt } from "../draw";
 import type { GameDef, Round } from "../engine";
 import { S } from "../store";
 import { CATS, PHRASES, type Word } from "../words";
 import { dist } from "./kit";
 
+const uniform=()=>pilgrimLook(S().gender,S().skin,S().stage,{})
 const glossOn = () => S().immersion < 2;
 
 /* 12 ─ PAREJAS: flip cards and match each word with its picture ─────────── */
@@ -179,21 +180,25 @@ export const deletrea: GameDef = mission({
     type Tile = { ch: string; x: number; y: number; used: boolean; shake: number };
     let rd!: Round, word: string[] = [], filled = 0, tiles: Tile[] = [], wr = 0, wait = 0, reveal = false;
     const rank=tier(ctx), timer=fuse(ctx,18-rank*2);
-    onSurge(ctx,timer.stop);
+    const suit=uniform()
+    let runner=66,feet=852,target:Tile|undefined,cargo:Tile|undefined,travel=0,from=66,floor=852,stone=0,veil=0,boost=0,relics=0,guard=0
+    onSurge(ctx,()=>{timer.stop();boost=7;stone=0})
+    function move(x:Tile){target=x;travel=0;from=runner;floor=feet}
+    
     const pool=ctx.pool(),short=pool.filter(w=>!w.es.includes(" ")&&w.es.length<=8&&w.es.length>=3);
     const eligible=short.length?short:pool;
     let cooling=0;
     const spawn = () => {
       rd = ctx.round(1, { mode: "p2w", from: eligible });
       word = Array.from(rd.target.es.replace(/\s/g,""));
-      timer.reset();
+      timer.reset();stone=0;runner=66;feet=852;guard=0;
       const keys=word.slice();
       for(let i=0;i<rank && keys.length<10;i++)keys.push("rst"[i]);
       filled = 0; wr = 0; reveal = false;
       const per = Math.min(keys.length,Math.max(5,Math.ceil(keys.length/3))), rows = Math.ceil(word.length / per);
       tiles = shuffle(keys.map((ch, i) => ({ ch, i }))).map((o, k) => {
         const row = Math.floor(k / per), inRow = Math.min(per, keys.length - row * per), col = k % per;
-        return { ch: o.ch, x: 360 + (col - (inRow - 1) / 2) * Math.min(112,676/per), y: 652 + row * 113, used: false, shake: 0 };
+        return { ch: o.ch, x: 360 + (col - (inRow - 1) / 2) * Math.min(112,676/per), y: 640 + row * 182, used: false, shake: 0 };
       });
       void rows;
     };
@@ -201,16 +206,30 @@ export const deletrea: GameDef = mission({
     const tap = (t: Tile) => {
       if (ctx.over || cooling>0 || wait > 0 || t.used || reveal) return;
       if (t.ch === word[filled]) {
-        cooling=.36; t.used = true; filled++; ctx.sfx("pop");
-        if (filled >= word.length) { ctx.say(rd.target.es); ctx.answer(true, 360, 520); wait = 1.8; }
+        stone=Math.max(0,stone-.025);cooling=.1; t.used = true; filled++; ctx.sfx("pop");
+        if (filled >= word.length) { ctx.say(rd.target.es); ctx.answer(true, 360, 520); if(stone<.55){relics++;ctx.extraCoins++;ctx.fx.popup(360,445,"tesoro +1","#ffd03c")}wait = 1.1; }
       } else {
-        t.shake = 0.4; wr++; ctx.sfx("bad");
+        guard=3;stone=.1;t.shake = 0.4; wr++; ctx.sfx("bad");
         ctx.answer(false,t.x,t.y); cooling=.6;timer.reset();
       }
     };
     return {
       update(dt) {
-        cooling-=dt;if(wait<=0)timer.tick(dt);
+        cooling-=dt;guard-=dt;veil-=dt;boost-=dt
+        if(wait<=0&&boost<=0){
+          stone+=dt*(guard>0?1.6:1)/(17-rank*2)
+          if(stone>=1){ctx.hurt(runner,feet-50);stone=0;guard=0}
+          if(rank>0&&veil<=0&&stone>.3&&stone<.34){veil=5;ctx.sfx("tick")}
+        }
+        if(target){
+          const u=travel=Math.min(1,travel+dt*(boost>0?4:cargo?2.55:3.3))
+          runner=from+((cargo?360:target.x)-from)*u
+          feet=floor+((cargo?548:target.y+33)-floor)*u-Math.sin(u*Math.PI)*(cargo?70:142)
+          if(u>=1){
+            if(cargo){const tile=cargo;cargo=target=undefined;tap(tile)}
+            else{cargo=target;move(cargo);ctx.sfx("flip")}
+          }
+        }
         for (const t of tiles) t.shake = Math.max(0, t.shake - dt);
         if (wait > 0) { wait -= dt; if (wait <= 0 && !ctx.over) spawn(); }
       },
@@ -218,7 +237,15 @@ export const deletrea: GameDef = mission({
         backdrop(g, ctx.W, ctx.H, "castle", ctx.t);
         card(g, 210, 215, 300, 230, { fill: "#ffffff", fill2: "#e8efff", r: 40 });
         ctx.item(g,rd.target,rd.target.emoji?"w2p":"w2e",360,330,142);
-        timer.draw(g);
+        g.fillStyle="#291832";g.fillRect(0,898,720,102)
+        g.fillStyle=rd.target.es.includes("agua")?"#09bcde":"#ff6228"
+        for(let i=0;i<24;i++){const h=20+stone*49+14*Math.sin(i*3+ctx.t*6);g.fillRect(30*i,998-h,31,h)}
+        const bx=38+640*stone
+        g.fillStyle="#331d21";g.beginPath();g.arc(bx,924,35,0,6.29);g.fill()
+        g.save();g.translate(bx,924);g.rotate(stone*26);g.strokeStyle="#e1aa6d";g.lineWidth=7;g.strokeRect(-18,-18,36,36);g.restore()
+        txt(g,guard>0?"¡guardián!":"¡corre!  ×"+relics,360,470,{size:26,color:"#ffdb75",stroke:"#291832",sw:6})
+        for(let i=0;i<word.length;i++){g.fillStyle="#b88058";g.fillRect(222+i*266/word.length,209,12,166*(1-filled/word.length))}
+        
         g.strokeStyle="#32d6c5";g.lineWidth=10;g.beginPath();g.arc(360,332,101,-1.57,6.28*filled/word.length-1.57);g.stroke();
         const gap = 5, sw = Math.min(76,690/word.length-gap), tot = word.length * (sw + gap) - gap;
         word.forEach((ch, i) => {
@@ -228,16 +255,19 @@ export const deletrea: GameDef = mission({
         });
         const next = tiles.find((t) => !t.used && t.ch === word[filled]);
         for (const t of tiles) {
-          if (t.used) continue;
+          g.fillStyle="#5b3631";g.fillRect(t.x-50,t.y+44,100,19);g.fillStyle="#ce8654";g.fillRect(t.x-50,t.y+44,100,6)
+          if (t.used||t===cargo) continue;
           const sx = t.shake > 0 ? Math.sin(t.shake * 60) * 8 : 0;
           card(g, t.x - 46 + sx, t.y - 46, 92, 92, { fill: "#ffe9a8", fill2: "#ffc94d", r: 22, glow: ctx.hintOn && t === next ? "#ffd93d" : undefined });
-          txt(g, t.ch, t.x + sx, t.y + 3, { size: 60, color: "#5a3a00" });
+          if(veil<4||ctx.hintOn)txt(g, t.ch, t.x + sx, t.y + 3, { size: 60, color: "#5a3a00" });
         }
+        person(g,runner,feet,.65,suit,ctx.t*3,{walk:target?1:0,face:runner<from?-1:1})
+        if(cargo)txt(g,cargo.ch,runner,feet-96,{size:38,color:"#ffea8a",stroke:"#2d1520",sw:7})
       },
-      down(p) { const t = tiles.find((q) => !q.used && Math.abs(p.x - q.x) < 46 && Math.abs(p.y - q.y) < 46); if (t) tap(t); },
+      down(p) { if(target||cooling>0||wait>0)return;const t = tiles.find((q) => !q.used && Math.abs(p.x - q.x) < 46 && Math.abs(p.y - q.y) < 46); if(t)move(t); },
       solve() {
         const t = tiles.find((x) => !x.used && x.ch === word[filled]);
-        return t && cooling<=0 && !reveal && wait <= 0 ? { x: t.x, y: t.y } : undefined;
+        return !target&&t && cooling<=0 && !reveal && wait <= 0 ? { x: t.x, y: t.y } : undefined;
       },
     };
   },
