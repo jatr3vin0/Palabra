@@ -1,6 +1,6 @@
 import {mission,onSurge,tier,fuse} from "./review";
 import { T } from "../spoken";
-import { backdrop, card, clamp, emoji, rr, shuffle, txt } from "../draw";
+import { backdrop, card, clamp, rr, shuffle, txt } from "../draw";
 import type { GameDef, Round } from "../engine";
 import { S } from "../store";
 import { CATS, PHRASES, type Word } from "../words";

@@ -1,11 +1,8 @@
 import { mission, tier, onSurge } from "./review";
 import { slab, line, oval, type G } from "./field";
-import { backdrop, card, emoji, person, pilgrimLook, rr, shuffle, txt } from "../draw";
+import { backdrop, txt } from "../draw";
 import type { GameDef, Round } from "../engine";
-import { S } from "../store";
-import type { Word } from "../words";
 
-const look = () => pilgrimLook(S().gender, S().skin, S().stage, (S().gear ?? {}) as Record<string, number>);
 
 export { vuelo } from "./glide";
 
