@@ -626,6 +626,7 @@ function puzzle(v: Variant): GameDef {
       let cycles = 0,
         tide = 0,
         saveJewel = true;
+      let declared=-1, rally=0, invasion=0;
       let jam = 0;
       const rivalPace = () => 5 - rank * 0.5 - (enemy - 1) * 0.6;
       let special = false,
@@ -761,6 +762,7 @@ function puzzle(v: Variant): GameDef {
           rd = ctx.round(2);
           charged = false;
         }
+        declared=-1;
         swapped = false;
         spin = false;
         chainDepth = 0;
@@ -949,7 +951,13 @@ function puzzle(v: Variant): GameDef {
         }
         if (v.id === "gemas") {
           if (special && p.cells[0].cell.armor) {
-            const color = p.cells[0].cell.k;
+            const color=declared>=0?declared:p.cells[0].cell.k;
+            if(declared>=0){
+              const total=[0,0,0,0];for(const row of rival)for(const a of row)if(a)total[a.k]++;
+              if(total[color]>0&&total[color]===Math.max(...total)){
+                pressure=0;invasion=4;attackMeter+=2;ctx.extraCoins+=3;ctx.sfx("win")
+              }
+            }
             for (const row of grid) for (let x = 0; x < C; x++) if (row[x]?.k === color) row[x] = null;
             settle(v, grid);
             ctx.fx.popup(360, 500, names[color], "#aaffff");
@@ -957,7 +965,7 @@ function puzzle(v: Variant): GameDef {
           if (pid % 3 === 0 && rivalHeight < 9) {
             rival[8 - rivalHeight++] = Array.from({ length: 5 }, () => ({ kind: "gem", k: ri(4) }));
           }
-          if (++pressure >= rivalPace() && rivalHeight < 9) {
+          if (invasion<=0&&++pressure >= rivalPace() && rivalHeight < 9) {
             pressure = 0;
             if (special && enemy === 3) {
               jam = 3;
@@ -967,15 +975,15 @@ function puzzle(v: Variant): GameDef {
               const col = special && enemy === 1 ? pid % C : (pid + i) % C;
               for (let r = R - 1; r >= 0; r--)
                 if (!grid[r][col]) {
-                  grid[r][col] = { k: enemy === 2 ? p.cells[0].cell.k : ri(4), kind: "junk", pid: pid + 3 };
+                  grid[r][col] = { k: enemy === 2 ? p.cells[0].cell.k : ri(4), kind: "junk", pid: pid + 3+(enemy===1&&special?2:0),armor:special&&i===0?1:0 };
                   break;
                 }
             }
           }
-          for (const row of grid) for (const a of row) if (a?.kind === "junk" && a.pid! <= pid) a.kind = "gem";
+          for (const row of grid) for (const a of row) if(a?.kind==="junk"&&a.pid!<=pid){a.kind="gem";a.armor=0}
           if (wind && grid[2].some(Boolean)) {
             wind = false;
-            slow = 7;
+            rally=10;slow = 10;
             pending = true;
             ctx.fx.popup(360, 485, "¡ánimo!", "#fc8");
           }
@@ -1036,6 +1044,17 @@ function puzzle(v: Variant): GameDef {
         const m = v.find(grid, C, R);
         if (m) {
           for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) if (m[r][c] && grid[r][c]) grid[r][c]!.pop = true;
+          if(v.id==="gemas"){
+            for(let y=0;y<R;y++)for(let x=0;x<C;x++){
+              const cell=grid[y][x];
+              if(!cell||cell.pop)continue;
+              if(grid[y-1]?.[x]?.pop||grid[y+1]?.[x]?.pop||grid[y][x-1]?.pop||grid[y][x+1]?.pop){
+                if(cell.kind==="junk"&&cell.armor){invasion=4;ctx.extraCoins++;ctx.fx.popup(360,500,"¡libre!","#89ffa4")}
+                if((cell.kind==="junk"&&cell.armor)||rally>0)m[y][x]=true;
+              }
+            }
+            for(let y=0;y<R;y++)for(let x=0;x<C;x++)if(m[y][x]&&grid[y][x])grid[y][x]!.pop=true;
+          }
           const rows = m.filter((row) => row.some(Boolean)).length;
           rowsCleared += rows;
           let bonus = 0,
@@ -1144,7 +1163,7 @@ function puzzle(v: Variant): GameDef {
             attackMeter += chainDepth + (bonus >= 500 ? 1 : 0);
             if (attackMeter >= 3) {
               pending = true;
-              attackMeter = 0;
+              attackMeter = 0;invasion=3;
               ctx.fx.popup(360, 437, "¡tormenta!", "#fff");
             }
             if (chainDepth >= 2 || bonus >= 500) {
@@ -1244,6 +1263,7 @@ function puzzle(v: Variant): GameDef {
           if (reverseFor > 0) reverseFor = Math.max(0, reverseFor - dt);
           if(v.rowShift&&special&&!dig&&!marathon&&(raceClock-=dt)<=0){ctx.finish(false);return}
           blaze -= dt;
+          invasion-=dt;rally-=dt;
           jam -= dt;
           slow -= dt;
           if (v.id === "columnas") {
@@ -1456,6 +1476,12 @@ function puzzle(v: Variant): GameDef {
           }
           if (hold) for (const q of hold.cells) drawCell(g, v, q.cell, 74 + q.dc * 21, 310 + q.dr * 21, 21);
           if (v.id === "gemas") {
+            if(invasion>0){
+              const x=91+24*Math.sin(ctx.t*7);g.fillStyle="#ffdf81";g.fillRect(x-14,338,28,27);g.fillStyle="#183858";g.fillRect(x-10,346,20,6)
+            }
+            if(piece?.cells[0].cell.armor){
+              for(let i=0;i<4;i++)txt(g,names[i],265+i*65,718,{size:16,color:declared===i?"#ffee83":"#fff",stroke:"#182243",sw:4})
+            }
             txt(g, "rival " + Math.ceil(rivalPace() - pressure), 95, 383, {
               size: 18,
               color: "#fff",
@@ -1538,7 +1564,7 @@ function puzzle(v: Variant): GameDef {
             : charged
               ? "energía"
               : "extra";
-          txt(g, objective, 360, 733, {
+          if(!(v.id==="gemas"&&piece?.cells[0].cell.armor))txt(g, objective, 360, 733, {
             size: 21,
             color: "#fff",
             stroke: "#122341",
@@ -1563,6 +1589,7 @@ function puzzle(v: Variant): GameDef {
         down(p) {
           if (ctx.over) return;
           if (!piece || dropping) return;
+          if(v.id==="gemas"&&piece.cells[0].cell.armor&&p.y>=683&&p.y<763&&p.x>=232&&p.x<492){declared=Math.floor((p.x-232)/65);ctx.sfx("flip");return}
           if (v.linked && p.x < 170 && p.y >= 465 && p.y < 537) {
             splitDose = !splitDose;
             ctx.sfx("flip");
