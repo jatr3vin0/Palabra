@@ -61,6 +61,16 @@ def speak(t):  # what F5 is asked to say: digits and level codes spelled out ("A
     t = re.sub(r"\b([ABC])([0-9])\b", lambda m: m.group(1).lower() + " " + _U[int(m.group(2))], t)
     t = re.sub(r"(?<=\d)-(?=\d)", " ", t).replace("·", ".")
     return re.sub(r"\d+", es_num, t)
+def chunks(t, mx):
+    """Split a long passage at sentence ends (then ; : ,) into pieces of at most mx characters."""
+    out = []
+    for sent in re.split(r"(?<=[.!?…»])\s+", t.strip()):
+        while len(sent) > mx:
+            cut = max(sent.rfind(c, 0, mx) for c in ";:,")
+            if cut < mx // 3: cut = sent.rfind(" ", 0, mx)
+            out.append(sent[: cut + 1].strip()); sent = sent[cut + 1:].strip()
+        if sent: out.append(sent)
+    return out
 def dur(p):
     return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p], capture_output=True, text=True).stdout or 0)
 def post(w, mp3):
@@ -70,6 +80,8 @@ def post(w, mp3):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", w, "-af", af, "-ac", "1", "-ar", "24000", "-b:a", "64k", mp3], check=True)
 def check(mp3, text):
     t = asr(mp3, generate_kwargs={"language": "spanish", "task": "transcribe", "max_new_tokens": 10 + 2 * len(text)})["text"]  # capped: Whisper loops on near-empty audio
+    m = re.match(r"^(\w+): .*….* ¡\1!$", text)  # spelling lines ("pan: pe… a… ene. ¡pan!"): Whisper writes the letters ("P-A-N"), so only the word itself is verified: said at least twice
+    if m: w = norm(m.group(1)); return (1.0 if norm(t).count(w) >= 2 else 0.5 * difflib.SequenceMatcher(None, norm(t), w * 2).ratio()), t
     return difflib.SequenceMatcher(None, norm(t), norm(speak(text))).ratio(), t
 
 man = json.load(open(a.manifest))["clips"]; voices = a.voices.split(",")
@@ -89,26 +101,45 @@ for idx, (v, text, f) in enumerate(jobs):
     if f in done: continue
     orig = os.path.join(a.orig, f); alex = dur(orig) if os.path.exists(orig) else max(0.6, 0.075 * len(text))
     outp = os.path.join(a.out, f); os.makedirs(os.path.dirname(outp), exist_ok=True)
-    best = (-1, ""); ok = False; tries = 0; tm = {"f5": 0.0, "post": 0.0, "asr": 0.0}
-    for att in range(3):
-        tries += 1
-        gen = max(0.7, alex * (1.10 + 0.18 * att))
-        w = outp + ".wav"
-        _t = time.time()
-        long_line = len(text) > a.max_chars
-        say_text = speak(text).replace("¡", "").replace("¿", "")  # the inverted marks get vocalised as a stray sound
-        with torch.autocast(a.device, dtype=torch.float16, enabled=(a.device != "cpu")):
-            f5.infer(ref_file=a.ref, ref_text=a.ref_text, gen_text=say_text, file_wave=w, remove_silence=False,
-                     seed=7 + att * 11, nfe_step=a.nfe,
-                     fix_duration=None if long_line else REF_DUR + gen, speed=(0.95 - 0.05 * att) if long_line else 1.0)
-        tm["f5"] += time.time() - _t; _t = time.time()
-        post(w, outp + ".try.mp3"); os.remove(w)
-        tm["post"] += time.time() - _t; _t = time.time()
-        score, heard = check(outp + ".try.mp3", text); tm["asr"] += time.time() - _t
-        if score > best[0]: best = (score, heard); os.replace(outp + ".try.mp3", outp)
-        else: os.remove(outp + ".try.mp3")
-        need = 0.5 if len(norm(text)) <= 3 else 0.85 if len(norm(text)) <= 8 else 0.92  # strict: a stray extra sound ("fro muy bien") must fail
-        if score >= need: ok = True; break
+    tm = {"f5": 0.0, "post": 0.0, "asr": 0.0}
+    def render(txt, alex_s, dest, long_line):
+        """One F5 take (up to 3 attempts, seeds differ), verified by Whisper. Returns (ok, best_score, heard, tries)."""
+        best = (-1, ""); ok = False; tries = 0
+        for att in range(3):
+            tries += 1
+            gen = max(0.7, alex_s * (1.10 + 0.18 * att))
+            w = dest + ".wav"
+            _t = time.time()
+            say_text = speak(txt).replace("¡", "").replace("¿", "")  # the inverted marks get vocalised as a stray sound
+            with torch.autocast(a.device, dtype=torch.float16, enabled=(a.device != "cpu")):
+                f5.infer(ref_file=a.ref, ref_text=a.ref_text, gen_text=say_text, file_wave=w, remove_silence=False,
+                         seed=7 + att * 11, nfe_step=a.nfe,
+                         fix_duration=None if long_line else REF_DUR + gen, speed=(0.95 - 0.05 * att) if long_line else 1.0)
+            tm["f5"] += time.time() - _t; _t = time.time()
+            post(w, dest + ".try.mp3"); os.remove(w)
+            tm["post"] += time.time() - _t; _t = time.time()
+            score, heard = check(dest + ".try.mp3", txt); tm["asr"] += time.time() - _t
+            if score > best[0]: best = (score, heard); os.replace(dest + ".try.mp3", dest)
+            else: os.remove(dest + ".try.mp3")
+            need = 0.5 if len(norm(txt)) <= 3 else 0.85 if len(norm(txt)) <= 8 else 0.92  # strict: a stray extra sound ("fro muy bien") must fail
+            if best[0] >= need: ok = True; break
+        return ok, best[0], best[1], tries
+    if len(text) > a.max_chars:  # long passage: speak it sentence by sentence (F5 drifts on long input), verify every piece, then join with short pauses
+        parts = chunks(text, a.max_chars); oks = []; scs = []; hs = []; tries = 0; pieces = []
+        for i, part in enumerate(parts):
+            pd = outp + f".part{i}.mp3"
+            r = render(part, max(0.6, 0.075 * len(part)), pd, False)
+            oks.append(r[0]); scs.append(r[1]); hs.append(r[2]); tries += r[3]; pieces.append(pd)
+        ok = all(oks); best = (min(scs), " | ".join(hs))
+        lst = outp + ".list.txt"
+        with open(lst, "w") as fh:
+            for pd in pieces: fh.write(f"file '{os.path.abspath(pd)}'\n")
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", lst, "-af", "apad=pad_dur=0.0", "-ac", "1", "-ar", "24000", "-b:a", "64k", outp], check=True)
+        for pd in pieces:
+            if os.path.exists(pd): os.remove(pd)
+        os.remove(lst)
+    else:
+        ok, sc, heard, tries = render(text, alex, outp, False); best = (sc, heard)
     if not ok:
         fails += 1
         if os.path.exists(outp) and best[0] < 0.6: os.remove(outp)  # too wrong to ship: keep the original clip
