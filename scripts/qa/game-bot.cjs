@@ -1,6 +1,7 @@
 // Bot test for a mini-game: serves nothing itself. 1) bash scripts/build-static.sh  2) (cd dist-quest && python3 -m http.server 8123)  3) NODE_PATH=$(npm root -g) node scripts/qa/game-bot.cjs <gameId…>
 // The game passes when it prints FINISHED (the scene solve() plays a full round). HOLD=ids  = games that need the mouse held down while steering. SHOTS=dir for screenshots.
 const { chromium } = require("playwright");
+const MOVE_ONLY = (process.env.MOVE_ONLY || "escuadron,meteoros,neon,aviones,rayo,campanas,modulo,capsulas,defensor,tunel,ciempies").split(","); // shooters steer by pointer and fire by themselves
 (async () => {
   const b = await chromium.launch();
   const ctx = await b.newContext({ viewport: { width: 430, height: 900 }, hasTouch: false });
@@ -24,7 +25,11 @@ const { chromium } = require("playwright");
       if (!st || st.over) { done = true; break; }
       if (pt) {
         const p = toS(pt);
-        if (![...(process.env.HOLD || "meteoros,neon,defensor,tunel").split(",")].includes(id)) { await page.mouse.move(p.x, p.y); }
+        if (![...(process.env.HOLD || "meteoros,neon,defensor,tunel").split(",")].includes(id)) {
+          await page.mouse.move(p.x, p.y);
+          if (pt.to) { const q = toS(pt.to); await page.mouse.down(); await page.mouse.move((p.x + q.x) / 2, (p.y + q.y) / 2, { steps: 4 }); await page.mouse.move(q.x, q.y, { steps: 4 }); await page.mouse.up(); }
+          else if (!MOVE_ONLY.includes(id)) await page.mouse.down(), await page.mouse.up();
+        }
         else { if (down) await page.mouse.up(); await page.mouse.move(p.x, p.y); await page.mouse.down(); down = true; }
       }
       await page.waitForTimeout(120);

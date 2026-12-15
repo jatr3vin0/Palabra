@@ -6,6 +6,7 @@ import { comecocos } from "./classic";
 import { aventura } from "./platformer";
 import { bandejas, conecta, deletrea, frases, parejas, piedras, simon } from "./brain";
 import { calle, empuja, laberinto, ladrillos, serpiente } from "./move";
+import { bloques, columnas, gemas, pildoras } from "./puzzle";
 import { escuadron, meteoros, neon } from "./shmup";
 import { aviones, campanas, capsulas, ciempies, defensor, modulo, rayo, tunel } from "./shmup2";
 
@@ -17,6 +18,7 @@ export const GAMES: GameDef[] = [
   aventura, comecocos,
   vuelo, ahorcado, carrera,
   escuadron, meteoros, neon,
+  bloques, columnas, pildoras, gemas,
   aviones, rayo, campanas, modulo, capsulas, defensor, tunel, ciempies,
 ];
 export const GAME_BY_ID: Record<string, GameDef> = Object.fromEntries([...GAMES, ...EXAM_GAMES].map((g) => [g.id, g]));
