@@ -20,8 +20,8 @@ type Coach = {
   card?: Card;
   instruction?: string;
   pace: number;
-  standalone:boolean;
-  compact?:boolean;
+  standalone: boolean;
+  compact?: boolean;
 };
 const states = new WeakMap<GameCtx, Coach>();
 const colors = { gain: "#71ffbe", loss: "#ff9385", guard: "#ffce60", guide: "#8aeaff", blast: "#ffb742" };
@@ -223,10 +223,10 @@ function paint(g: G, s: Coach, reduced: boolean) {
   g.save();
   const m = g.getTransform(),
     ratio = m.d / m.a;
-  g.translate(s.standalone?338:360, s.compact?170:197);
-  g.scale(Math.min(1, ratio * 1.25), s.compact?.76:1);
+  g.translate(s.standalone ? 338 : 360, s.compact ? 170 : 197);
+  g.scale(Math.min(1, ratio * 1.25), s.compact ? 0.76 : 1);
   g.globalAlpha = Math.min(1, card.left * 4);
-  const width = ratio < 0.75 ? 830 : s.standalone?435:654;
+  const width = ratio < 0.75 ? 830 : s.standalone ? 435 : 654;
   slab(g, -width / 2, -30, width, 60, "#07152bf5", 18);
   g.strokeStyle = colors[card.tone];
   g.lineWidth = 3;
@@ -241,9 +241,20 @@ function paint(g: G, s: Coach, reduced: boolean) {
 
 // Preserve the session's vocabulary selection, grading and life rules.
 // Game-specific powers live at each collision. The shared layer presents rewards and tracks consecutive matches.
-export function guided<S extends Scene>(c: GameCtx, id: LessonId, create: () => S, compact=false, position=(c as Partial<Session>).level ?? 1): S {
-  const s: Coach = { chain: 0, waves: [], pace: 0.8,standalone:typeof document!=="undefined"&&!document.getElementById("toolbar") };
-  s.compact=compact;
+export function guided<S extends Scene>(
+  c: GameCtx,
+  id: LessonId,
+  create: () => S,
+  compact = false,
+  position = (c as Partial<Session>).level ?? 1,
+): S {
+  const s: Coach = {
+    chain: 0,
+    waves: [],
+    pace: 0.8,
+    standalone: typeof document !== "undefined" && !document.getElementById("toolbar"),
+  };
+  s.compact = compact;
   states.set(c, s);
   const { round, answer, hurt, setPrompt, say, finish } = c;
   const resetInput = onInterrupt(() => {
@@ -257,7 +268,8 @@ export function guided<S extends Scene>(c: GameCtx, id: LessonId, create: () => 
     if (!c.over) finish.call(c, win);
   };
   // Keep speech, controls and the reward clock running during the short recovery.
-  let recovery = 0, milestone = 0;
+  let recovery = 0,
+    milestone = 0;
   const radio = gameRadio((text) => say.call(c, text));
   let current: Round | undefined,
     calling = false,
@@ -266,7 +278,7 @@ export function guided<S extends Scene>(c: GameCtx, id: LessonId, create: () => 
     active = false;
   let prompt: Parameters<GameCtx["setPrompt"]>[0] | undefined;
   const reduced = typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const world=expedition(c,id,position,reduced,(win)=>finish.call(c,win));
+  const world = expedition(c, id, position, reduced, (win) => finish.call(c, win));
   // Spellings, crossword batches and musical sequences manage their own timing.
   // For live moving targets, wait until we know the mode, then issue exactly one call.
   c.setPrompt = function (p) {
@@ -291,8 +303,8 @@ export function guided<S extends Scene>(c: GameCtx, id: LessonId, create: () => 
     try {
       // Focus packs may lack enough pictures for a complete formation or four musical pads.
       if (o?.mode === "w2p" || o?.mode === "p2w") {
-        const pictures = (o.from ?? c.pool()).filter(w => w.emoji && w.es.length <= 22 && w.en.length <= 26);
-        if (new Set(pictures.map(w => w.emoji)).size < n) o = { ...o, mode: "w2e" };
+        const pictures = (o.from ?? c.pool()).filter((w) => w.emoji && w.es.length <= 22 && w.en.length <= 26);
+        if (new Set(pictures.map((w) => w.emoji)).size < n) o = { ...o, mode: "w2e" };
       }
       current = round.call(c, n, calling ? { ...o, speak: false } : o);
       active = calling;
@@ -346,16 +358,20 @@ export function guided<S extends Scene>(c: GameCtx, id: LessonId, create: () => 
         c.extraCoins += payout;
         milestone = 1.25;
         if (!reduced) {
-          c.fx.burst(130,445,"#ffd858",18+payout*6);
-          c.fx.burst(590,445,"#8ffff1",18+payout*6);
+          c.fx.burst(130, 445, "#ffd858", 18 + payout * 6);
+          c.fx.burst(590, 445, "#8ffff1", 18 + payout * 6);
         }
-        c.fx.popup(360,405,payout===4?"¡increíble! +4":payout===2?"¡racha! +2":"¡tres! +1","#ffd858");
+        c.fx.popup(360, 405, payout === 4 ? "¡increíble! +4" : payout === 2 ? "¡racha! +2" : "¡tres! +1", "#ffd858");
       }
       // Let the spoken word lead. Accent the third consecutive match once.
       if (s.chain % 3 === 0 && !s.prize) c.sfx("win");
       s.prize = { name: rewards[id], age: 0, at: y < 465 ? 718 : 318 };
     }
-    if(!ok){world.reset();milestone=0;if(!c.over)recovery=0.95}
+    if (!ok) {
+      world.reset();
+      milestone = 0;
+      if (!c.over) recovery = 0.95;
+    }
     const reveal = w ? w.es + " · " + w.en : "";
     effect(
       c,
@@ -376,7 +392,11 @@ export function guided<S extends Scene>(c: GameCtx, id: LessonId, create: () => 
       resolving = false;
     }
     const damage = before > c.lives;
-    if(damage){world.reset();milestone=0;if(!c.over)recovery=0.95}
+    if (damage) {
+      world.reset();
+      milestone = 0;
+      if (!c.over) recovery = 0.95;
+    }
     if (s.card?.tone === "loss" && s.card.left >= 2.59 && s.card.message.startsWith("✕")) {
       s.card.message = (damage ? "−1 ♥   " : "Shield   ") + s.card.message.slice(1).trim();
       return;
@@ -401,10 +421,15 @@ export function guided<S extends Scene>(c: GameCtx, id: LessonId, create: () => 
   const scene = create(),
     { update, draw, destroy } = scene;
   // Respect the original physical win condition even in optional modes.
-  const atGoal=!c.manualEnd
-  c.manualEnd=true
-  c.finish=(won)=>{if(!c.over&&!world.active()){if(won)world.begin();else finish.call(c,false)}}
-  world.bind(scene)
+  const atGoal = !c.manualEnd;
+  c.manualEnd = true;
+  c.finish = (won) => {
+    if (!c.over && !world.active()) {
+      if (won) world.begin();
+      else finish.call(c, false);
+    }
+  };
+  world.bind(scene);
   let surgeTime = 0;
   const unmount = mountPower(c, id, (name) => {
     s.prize = { name, age: 0, at: 320 };
@@ -412,10 +437,13 @@ export function guided<S extends Scene>(c: GameCtx, id: LessonId, create: () => 
     surgeTime = 0.88;
     if (!reduced) for (const x of [130, 590]) effect(c, "blast", x, 555);
   });
-  const removeHelp=playHelp(id);
+  const removeHelp = playHelp(id);
   let mounted = true;
   function removePower() {
-    if (mounted) {unmount();removeHelp?.()}
+    if (mounted) {
+      unmount();
+      removeHelp?.();
+    }
     mounted = false;
   }
   scene.update = (dt) => {
@@ -433,31 +461,42 @@ export function guided<S extends Scene>(c: GameCtx, id: LessonId, create: () => 
       if (!c.over) radio.send(deferred);
       deferred = "";
     }
-    recovery=Math.max(0,recovery-dt);
-    milestone=Math.max(0,milestone-dt);
-    if(!world.active()){
-      update(dt * s.pace * (1 - 0.48 * recovery));
-      if(atGoal&&c.progress>=c.goal&&!c.over)world.begin()
+    recovery = Math.max(0, recovery - dt);
+    milestone = Math.max(0, milestone - dt);
+    if (!world.active()) {
+      update(dt * s.pace * (1 - 0.48 * recovery) * world.rate());
+      if (atGoal && c.progress >= c.goal && !c.over) world.begin();
     }
-    world.tick(dt*s.pace)
+    world.tick(dt * s.pace);
   };
   scene.draw = (g) => {
     const m = g.getTransform();
-    if(world.active()){world.paint(g);return}
+    if (world.active()) {
+      world.paint(g);
+      return;
+    }
     draw(g);
-    g.save();g.setTransform(m);world.paint(g);g.restore()
+    g.save();
+    g.setTransform(m);
+    world.paint(g);
+    g.restore();
     if (s.waves.length || s.card || s.prize || surgeTime) {
       g.save();
       g.setTransform(m);
       if (surgeTime && !reduced) drawSurge(g, id, 1 - surgeTime / 0.88);
-      if(!reduced && (milestone||recovery)){
+      if (!reduced && (milestone || recovery)) {
         g.save();
-        g.globalAlpha=Math.min(0.85,milestone+recovery);
-        g.strokeStyle=milestone?"#ffc853":"#ff593c";
-        g.lineWidth=6;
-        for(let i=0;i<5;i++){
-          const y=200+((i*157+Math.floor((milestone||recovery)*410))%730);
-          g.beginPath();g.moveTo(6,y);g.lineTo(6,y+57);g.moveTo(714,y);g.lineTo(714,y+57);g.stroke();
+        g.globalAlpha = Math.min(0.85, milestone + recovery);
+        g.strokeStyle = milestone ? "#ffc853" : "#ff593c";
+        g.lineWidth = 6;
+        for (let i = 0; i < 5; i++) {
+          const y = 200 + ((i * 157 + Math.floor((milestone || recovery) * 410)) % 730);
+          g.beginPath();
+          g.moveTo(6, y);
+          g.lineTo(6, y + 57);
+          g.moveTo(714, y);
+          g.lineTo(714, y + 57);
+          g.stroke();
         }
         g.restore();
       }
