@@ -6,6 +6,7 @@
  * Then you place the piece (drag sideways, tap = turn, let go = drop) and the board clears as in the real game. Board hazards (stack too
  * high) cost a life through ctx.hurt and never mark a word wrong.
  */
+import {mission,tier,onSurge} from "./review";
 import { backdrop, card, lin, rr, txt } from "../draw";
 import type { GameCtx, GameDef, Round } from "../engine";
 import type { Word } from "../words";
@@ -64,9 +65,9 @@ const TCOL = ["#4dd0e1", "#ffd93d", "#b07cff", "#5bd66f", "#ff5d73", "#ff9f43", 
 
 const VARIANTS: Variant[] = [
   {
-    id: "bloques", mechanic: "tetris", es: "Bloques de Palabras", en: "Word Blocks", icon: "🧱",
+    id: "bloques", mechanic: "row-stack", es: "Bloques de Palabras", en: "Word Blocks", icon: "🧱",
     howEs: "Elige la palabra correcta para recibir una pieza. Colócala y completa líneas.", howEn: "Pick the right word to get a piece. Place it and complete lines.",
-    theme: "night", goal: 7, C: 8, R: 11, cs: 44, colors: TCOL, rowShift: true,
+    theme: "night", goal: 10, C: 8, R: 11, cs: 44, colors: TCOL, rowShift: true,
     make() {
       const i = ri(TETRO.length);
       return { cells: TETRO[i].o.map(([dc, dr]) => ({ dc, dr, cell: { k: i } })), c: 3, r: 0, norot: TETRO[i].norot };
@@ -81,14 +82,14 @@ const VARIANTS: Variant[] = [
   {
     id: "columnas", mechanic: "columns", es: "Columnas de Gemas", en: "Gem Columns", icon: "💎",
     howEs: "Elige la palabra correcta para recibir una columna de gemas. Junta 3 del mismo color.", howEn: "Pick the right word to get a column of gems. Line up 3 of a colour.",
-    theme: "cave", goal: 7, C: 6, R: 11, cs: 50, colors: GEM,
+    theme: "cave", goal: 10, C: 6, R: 11, cs: 50, colors: GEM,
     make() { return { cells: [-1, 0, 1].map((dr) => ({ dc: 0, dr, cell: { k: ri(5), kind: "gem" as const } })), c: 2, r: 1, cycle: true }; },
     find: (g, C, R) => runs(g, C, R, 3, [[1, 0], [0, 1], [1, 1], [1, -1]], (a, b) => a.k === b.k),
   },
   {
     id: "pildoras", mechanic: "dr-mario", es: "Pastillas y Virus", en: "Pills & Germs", icon: "💊",
     howEs: "Elige la palabra correcta para recibir una pastilla. Junta 4 del mismo color para borrar los virus.", howEn: "Pick the right word to get a pill. Line up 4 of a colour to clear the germs.",
-    theme: "meadow", goal: 7, C: 8, R: 11, cs: 44, colors: ["#ff5d73", "#ffcf3f", "#3ec6ff"], linked: true,
+    theme: "meadow", goal: 10, C: 8, R: 11, cs: 44, colors: ["#ff5d73", "#ffcf3f", "#3ec6ff"], linked: true,
     make() { return { cells: [{ dc: 0, dr: 0, cell: { k: ri(3) } }, { dc: 1, dr: 0, cell: { k: ri(3) } }], c: 3, r: 1 }; },
     find: (g, C, R) => runs(g, C, R, 4, [[1, 0], [0, 1]], (a, b) => a.k === b.k),
     seed(g, ctx) {
@@ -108,7 +109,7 @@ const VARIANTS: Variant[] = [
   {
     id: "gemas", mechanic: "puzzle-fighter", es: "Gemas Rompedoras", en: "Crash Gems", icon: "🔮",
     howEs: "Elige la palabra correcta para recibir gemas. Las gemas brillantes revientan las del mismo color.", howEn: "Pick the right word to get gems. Bright crash gems burst gems of their colour.",
-    theme: "sunset", goal: 7, C: 6, R: 11, cs: 50, colors: GEM.slice(0, 4),
+    theme: "sunset", goal: 10, C: 6, R: 11, cs: 50, colors: GEM.slice(0, 4),
     make() {
       const crash = Math.random() < 0.4 ? ri(2) : -1;
       return { cells: [0, 1].map((dr) => ({ dc: 0, dr, cell: { k: ri(4), kind: dr === crash ? ("crash" as const) : ("gem" as const) } })), c: 2, r: 0 };
@@ -139,7 +140,8 @@ const VARIANTS: Variant[] = [
 ];
 
 function fits(g: Grid, cells: PCell[], c: number, r: number, C: number, R: number): boolean {
-  return cells.every((p) => { const x = c + p.dc, y = r + p.dr; return x >= 0 && x < C && y >= 0 && y < R && !g[y][x]; });
+  for(const p of cells){const x=c+p.dc,y=r+p.dr;if(x<0||x>=C||y<0||y>=R||g[y][x])return false}
+  return true;
 }
 const rotCells = (p: Piece): Piece =>
   p.cycle ? { ...p, cells: p.cells.map((q, i, a) => ({ ...q, cell: a[(i + 1) % a.length].cell })) }
@@ -229,22 +231,38 @@ function drawCell(g2: CanvasRenderingContext2D, v: Variant, a: Cell, x: number, 
 }
 
 function puzzle(v: Variant): GameDef {
-  return {
+  return mission({
     id: v.id, mechanic: v.mechanic, name: { es: v.es, en: v.en }, icon: v.icon, howto: { es: v.howEs, en: v.howEn }, goal: v.goal, theme: v.theme, dpad: false,
     make(ctx: GameCtx) {
+      ctx.manualEnd=true;
+      const rank=tier(ctx);
       const { C, R, cs } = v;
       const BX = Math.round((720 - C * cs) / 2), BY = 200;
       const grid = mkGrid(C, R);
+      const controls=["◀","↻","▶","▼"];
+      let pending=false, dropping=0, landing=0,origin=0;
       let rd!: Round, phase: "ask" | "wait" | "place" | "pop" = "ask", waitT = 0, popT = 0, fallT = 0, pid = 0;
       let piece: Piece | null = null, startX = -1, dragged = false, dead = new Set<string>(), nextP: Piece = v.make();
       const cardX = (i: number) => 99 + i * 174, CY = 845;
       const spawn = () => {
         if (ctx.over) return;
+        if(ctx.progress>=ctx.goal){ctx.finish(true);return}
         rd = ctx.round(4);
         dead = new Set();
         phase = "ask";
       };
       v.seed?.(grid, ctx);
+      if(v.id==="bloques")for(let i=0;i<=rank;i++)for(let x=0;x<C;x++)
+        if((x+2*i)%C>1)grid[R-1-i][x]={k:(i+x)%v.colors.length};
+      function sweep(){
+        pending=false;
+        if(v.id==="bloques")grid[R-1].fill(null);
+        settle(v,grid);ctx.fx.burst(360,BY+cs*(R-1),"#ffb940",20);
+      }
+      onSurge(ctx,()=>{
+        pending=true;
+        if(!piece&&phase!=="pop"&&grid.some(row=>row.some(Boolean)))sweep()
+      });
       spawn();
 
       const dropRow = (p: Piece, c = p.c): number => { let r = p.r; while (fits(grid, p.cells, c, r + 1, C, R)) r++; return r; };
@@ -265,13 +283,16 @@ function puzzle(v: Variant): GameDef {
         pid++;
         for (const q of p.cells) { const y = p.r + q.dr, x = p.c + q.dc; if (y >= 0 && y < R && x >= 0 && x < C) grid[y][x] = { ...q.cell, pid }; }
         piece = null;
-        phase = "pop"; popT = 0.12;
+        if(pending)sweep();
+        ctx.fx.burst(BX+(p.c+.5)*cs,BY+(p.r+.5)*cs,"#ffad53",13);
+        phase = "pop"; popT = .55;
         ctx.sfx("tick");
       };
-      const hardDrop = () => { if (!piece || phase !== "place") return; piece.r = dropRow(piece); lock(); };
-      const move = (dc: number) => { if (piece && phase === "place" && fits(grid, piece.cells, piece.c + dc, piece.r, C, R)) piece.c += dc; };
+      const hardDrop = () => { if (!piece || phase !== "place") return; if(dropping)return;
+        origin=piece.r;landing=dropRow(piece);dropping=1;startX=-1;ctx.sfx("pop"); };
+      const move = (dc: number) => { if (!dropping && piece && phase === "place" && fits(grid, piece.cells, piece.c + dc, piece.r, C, R)) piece.c += dc; };
       const turn = () => {
-        if (!piece || phase !== "place") return;
+        if (!piece || dropping || phase !== "place") return;
         const t = rotCells(piece);
         for (const k of [0, -1, 1, -2, 2]) if (fits(grid, t.cells, t.c + k, t.r, C, R)) { piece = { ...t, c: t.c + k }; ctx.sfx("flip"); return; }
       };
@@ -321,7 +342,13 @@ function puzzle(v: Variant): GameDef {
             return;
           }
           if (phase === "place" && piece) {
-            fallT += dt * (1.1 * ctx.speed);
+            if(dropping){
+              dropping=Math.max(0,dropping-dt);
+              piece.r=Math.round(origin+(landing-origin)*(1-dropping)**2);
+              if(!dropping)lock();
+              return
+            }
+            fallT += dt * (1.1+rank*.25);
             while (fallT >= 1 && piece) {
               fallT -= 1;
               if (fits(grid, piece.cells, piece.c, piece.r + 1, C, R)) piece.r++;
@@ -359,9 +386,11 @@ function puzzle(v: Variant): GameDef {
             });
             txt(g, "Elige la palabra para recibir tu pieza", 360, 714, { size: 24, color: "#fff", stroke: "rgba(20,30,70,.7)", sw: 6 });
           } else if (phase === "place") {
-            card(g, 60, 790, 600, 130, { fill: "rgba(255,255,255,.22)", fill2: "rgba(255,255,255,.1)", r: 24 });
-            txt(g, "◀  arrastra  ▶", 360, 836, { size: 34, color: "#fff", stroke: "rgba(20,30,70,.6)", sw: 5 });
-            txt(g, "toca = girar  ·  suelta = caer", 360, 884, { size: 22, color: "#fff", alpha: 0.95 });
+            for(let i=0;i<4;i++){
+              const x=90+180*i;
+              card(g,x-79,776,158,158,{fill:i===3?"#da7733":"#255978",fill2:"#101e3d",r:25,border:"#80e4f8"});
+              txt(g,controls[i],x,853,{size:57,color:"#fff"})
+            }
           }
         },
         down(p) {
@@ -370,11 +399,18 @@ function puzzle(v: Variant): GameDef {
             const i = rd.options.findIndex((w: Word, k: number) => Math.abs(p.x - cardX(k)) < 82 && Math.abs(p.y - CY) < 100 && !dead.has(w.id));
             if (i < 0) return;
             const w = rd.options[i];
-            if (w.id === rd.target.id) { ctx.answer(true, cardX(i), CY, w); phase = "wait"; waitT = 0.5; }
-            else { dead.add(w.id); ctx.answer(false, cardX(i), CY, w); }
+            if (w.id === rd.target.id) { ctx.answer(true, cardX(i), CY, w); phase = "wait"; waitT = .86; }
+            else { dead.add(w.id); ctx.answer(false, cardX(i), CY, rd.target); }
             return;
           }
-          if (phase === "place") { startX = p.x; dragged = false; }
+          if (phase === "place"&&!dropping) {
+            if(p.y>=765){
+             const index=Math.min(3,Math.floor(p.x/180));
+             if(index===0)move(-1);else if(index===1)turn();else if(index===2)move(1);else hardDrop();
+             return
+            }
+            startX=p.x;dragged=false;
+          }
         },
         move(p) {
           if (phase !== "place" || !piece || startX < 0) return;
@@ -400,7 +436,7 @@ function puzzle(v: Variant): GameDef {
             const i = rd.options.findIndex((w: Word) => w.id === rd.target.id);
             return i >= 0 ? { x: cardX(i), y: CY } : undefined;
           }
-          if (phase === "place" && piece) {
+          if (phase === "place" && piece && !dropping) {
             const m = bestMove();
             for (let i = 0; i < m.rot; i++) piece = rotCells(piece!);
             piece!.c = m.c;
@@ -410,7 +446,7 @@ function puzzle(v: Variant): GameDef {
         },
       };
     },
-  };
+  });
 }
 
 const [bloques, columnas, pildoras, gemas] = VARIANTS.map(puzzle);
