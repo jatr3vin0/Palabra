@@ -79,6 +79,7 @@ export function orchard(c: GameCtx, radio = false) {
   function target() {
     return call ? spots[call.options.indexOf(call.target)] : food;
   }
+  let chase=0;
   function drop() {
     if (!radio || call || c.progress >= Math.floor((zone * c.goal) / 3) || eaten < 2 || rest > 0 || eaten >= quota())
       return;
@@ -97,6 +98,7 @@ export function orchard(c: GameCtx, radio = false) {
     const far = free.filter((i) => distance(i, a) > 5);
     if (!far.length) return;
     spots = [a, far[Math.floor(Math.random() * far.length)]];
+    chase=0;
     call = c.round(2);
   }
   function take(n: number) {
@@ -171,10 +173,26 @@ export function orchard(c: GameCtx, radio = false) {
     for (const a of patterns[zone - 1]) rocks.add(level % 2 ? a : row(a) * 12 + 11 - (a % 12));
     if (level > 4) for (const a of [18, 125, 61, 70]) rocks.add(a);
     if(level>1){
+      // Keep two exits around the new rocks. A one-cell corridor can strand
+      // a supply behind a growing tail or a decoy.
       const gate=2+((level*3+zone)%8);
+      function plant(a:number){
+        if(rocks.has(a)||body.includes(a))return;
+        for(let d=0;d<4;d++){
+          const b=step(a,d);
+          if(b<0||rocks.has(b))continue
+          let exits=0
+          for(let j=0;j<4;j++){
+            const q=step(b,j);
+            if(q>=0&&q!==a&&!rocks.has(q))exits++
+          }
+          if(exits<2)return
+        }
+        rocks.add(a)
+      }
       for(let i=1;i<=Math.min(3,Math.ceil(level/3));i++){
-        rocks.add(12*i+gate);
-        rocks.add(143-12*i-gate);
+        plant(12*i+gate);
+        plant(143-12*i-gate);
       }
     }
     spawn();
@@ -197,6 +215,13 @@ export function orchard(c: GameCtx, radio = false) {
       return;
     }
     moves++;
+    // Move a stale pair to open ground without changing the requested word.
+    if(call&&++chase>40&&!spots.includes(n)){
+      const clearTiles=Array.from({length:144},(_,i)=>i).filter(i=>!rocks.has(i)&&!body.includes(i)&&i!==egg&&i!==chili&&distance(n,i)>4&&distance(food,i)>2&&!rival.includes(i))
+      const first=clearTiles[Math.floor(Math.random()*clearTiles.length)]
+      const next=clearTiles.find(i=>distance(i,first)>5)
+      if(next!==undefined){spots=[first,next];chase=0;c.fx.burst(X(first),Y(first),"#ffeb65",12)}
+    }
     fresh++;
     if (body.slice(3).filter((b) => distance(b, n) === 1).length >= 2) {
       score += 125;
