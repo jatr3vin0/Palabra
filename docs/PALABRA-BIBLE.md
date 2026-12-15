@@ -181,6 +181,13 @@ Per round of N prompts (example N = 35): **~30% NEW** (picture+sound first meeti
 
 **Word lists, honest status:** the 5,000-word list does NOT exist yet — only `scripts/vocab/candidates.json` (6,500 raw frequency candidates, uncurated, no English meanings). The road-game practice list is `docs/road-game-pack/words-1000.json|csv` (976 words, 10 tiers). The 858 real game words live in the word data files.
 
+## 9c. The system: words belong to STATIONS, games are just ways to play (decided 2026-12-15)
+
+- **Words are assigned to the 41 stations (≈122 new each at 5,000), never to games.** A game never owns words; it asks `plan()` for the round's words. So 40 or 55 games makes no difference to the word count, and no extra paths are needed.
+- **Each station has a kit:** 3 main games + 2 alternates (`kits.ts`). Games rotate within a station so it never repeats; the 40 stretches between stations are the road game.
+- **Levels = difficulty, not vocabulary.** 10 levels per game change speed, enemies, lives, goal. New words arrive through the round mix (§9b): ≈10 new per 35-prompt round → a station's 122 words ≈ 12 rounds ≈ 3 games × 4 levels. Old, trouble and recap words fill the rest of every round automatically.
+- **Build order:** (1) finish voice · (2) implement the §9b mix in `plan()` + simulate · (3) curate the 5,000 (A1 first, picturable words) · (4) write the per-station table (frequency order, themed where possible) · (5) kits/levels per station · (6) pictures + sentences + English · (7) exams per band · (8) voice for the new words on GPU · (9) finish remaining games, remove childish ones, road-game adapter · (10) armor art, play-test, deploy.
+
 ## 10. Voice pipeline (F5 clone of Alex)
 
 - `bun run voice` → `gen-voice-clips.ts` (Kokoro draft + manifest, espeak `es-419`) → `scripts/voice-f5/f5_clips.py` (F5-Spanish, 7 s reference `ref_alex.wav`, 32 steps; length prior from the Kokoro clip; strips ¡ ¿; **speaks digits and level codes as words** ("52"→"cincuenta y dos", "A1"→"a uno"); Whisper verification with thresholds 0.5 (≤3 chars) / 0.85 (≤8) / 0.92 (longer); 3 tries; **only verified lines count as done on a rerun**; `--asr` picks the Whisper model, Colab uses medium; `--skip-fallback`) → `f5_install.py` (installs verified clips + `f5-state.json`) → `voice-check.py --strict`.
