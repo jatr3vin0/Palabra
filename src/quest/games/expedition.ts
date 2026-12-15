@@ -147,6 +147,7 @@ export function expedition(
     oy = v,
     bx = 360,
     by = 380;
+  let warning=0;
   let hit = 0,
     shock = 0,
     phase = 0,
@@ -242,6 +243,7 @@ export function expedition(
     choose();
   }
   function choose() {
+    warning=.55;
     index++;
     chain = 0;
     carrying = false;
@@ -386,6 +388,7 @@ export function expedition(
     if (kind === 11 && carrying) y = ty = oy;
     flash = Math.max(0, flash - dt);
     if (flash > 0) return;
+    warning=Math.max(0,warning-dt/Math.min(1.28,c.speed));
     age += dt;
     retreat = Math.max(0, retreat - dt);
     clock += dt * (earned && gift === 3 ? 0.73 : 1) * (trait(2) ? 0.85 : 1);
@@ -538,7 +541,7 @@ export function expedition(
         c.sfx("pop");
         c.fx.burst(u, v, "#aefaff", 15);
       }
-      if (!fragment && hold >= delay()) {
+      if (!warning&&!fragment && hold >= delay()) {
         impact();
         return;
       }
@@ -699,6 +702,7 @@ export function expedition(
         43 + 3 * sin(7 * elapsed),
         fragment ? "#7ffaff" : "#fff8bd",
       );
+      if(warning)ring(g,u,v,48+warning*28,"#ffe985",1-warning/.55);
       if (fragment) line(g, u - 18, v - 18, u + 18, v + 18, "#bfffff", 10);
       if (hold > 0) ring(g, u, v, 55, "#6bffce", Math.min(1, hold / delay()));
     }
@@ -866,6 +870,8 @@ export function expedition(
     gain,
     reset,
     active: () => active,
+    fraction:()=>!active?0:(phase+1-life/Math.max(1,max))/(final?3:1),
+    gap:()=>active?boss+" · "+life+" HP"+(final?" · "+(phase+1)+"/3":""):"",
     rate: () => (drift > 0 ? 0.72 : 1),
   };
 }

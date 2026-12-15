@@ -194,3 +194,8 @@ export function drawSurge(g: CanvasRenderingContext2D, id: LessonId, t: number) 
   }
   g.restore();
 }
+
+// A festival triggers the actual scene ability without spending a banked charge.
+export function festival(c: GameCtx) {
+  powers.get(c)?.activate();
+}

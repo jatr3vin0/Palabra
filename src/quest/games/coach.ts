@@ -1,3 +1,4 @@
+import {startRun} from "./caravan";
 import { expedition } from "./expedition";
 import { playHelp } from "./playHelp";
 import { onInterrupt } from "./interrupt";
@@ -279,6 +280,9 @@ export function guided<S extends Scene>(
   let prompt: Parameters<GameCtx["setPrompt"]>[0] | undefined;
   const reduced = typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
   const world = expedition(c, id, position, reduced, (win) => finish.call(c, win));
+  const run = startRun(c,id,position,reduced);
+  const guidedPath=["parejas","conecta","deletrea","frases","bandejas","adivina","crucigrama","ahorcado","barriles","comando","tuberias","aventura","carrera"].includes(id);
+  let nextGuide=12;
   // Spellings, crossword batches and musical sequences manage their own timing.
   // For live moving targets, wait until we know the mode, then issue exactly one call.
   c.setPrompt = function (p) {
@@ -332,11 +336,21 @@ export function guided<S extends Scene>(
       s.instruction = undefined;
     }
   };
+  // The optional light trail works on native item sprites as well as word
+  // games with custom lettering. No synthetic answer or selection.
+  const item=c.item;
+  const goldHighlight={hl:1};
+  c.item=function(g,w,mode,x,y,size,options){
+    if(c.hintOn&&w.id===current?.target.id&&!options?.hl){
+      item.call(c,g,w,mode,x,y,size,goldHighlight);
+    }else item.call(c,g,w,mode,x,y,size,options)
+  };
   let penaltyTick = -1;
   c.answer = function (ok, x, y, word, soft) {
     if (c.over) return;
     const before = c.lives,
       w = word ?? current?.target;
+    const assisted=c.assisted;
     resolving = true;
     try {
       // Grade once, including first encounters. Keep the physical consequence
@@ -349,7 +363,10 @@ export function guided<S extends Scene>(
     } finally {
       resolving = false;
     }
-    if (ok) {
+    run.match(ok,w?.es??"",assisted);
+    nextGuide=12;
+    if(ok&&assisted){c.hintOn=false;s.chain=0;world.reset()}
+    if (ok&&!assisted) {
       recharge(c);
       world.gain();
       s.chain++;
@@ -393,6 +410,7 @@ export function guided<S extends Scene>(
     }
     const damage = before > c.lives;
     if (damage) {
+      run.match(false,"",false);
       world.reset();
       milestone = 0;
       if (!c.over) recovery = 0.95;
@@ -426,10 +444,17 @@ export function guided<S extends Scene>(
   c.finish = (won) => {
     if (!c.over && !world.active()) {
       if (won) world.begin();
-      else finish.call(c, false);
+      else {run.failed=true;finish.call(c, false);}
     }
   };
   world.bind(scene);
+  Object.assign(scene,{caravan:run.stats});
+  run.guide=()=>{
+    if(c.over||world.active())return;
+    c.hintOn=true;c.assisted=true;
+    if(id==="parejas")scene.hint?.();
+  };
+  run.gap=()=>world.gap()||(scene.dbg?.() as {gapText?:string}|undefined)?.gapText||c.progress+" / "+c.goal+" collected";
   let surgeTime = 0;
   const unmount = mountPower(c, id, (name) => {
     s.prize = { name, age: 0, at: 320 };
@@ -447,7 +472,7 @@ export function guided<S extends Scene>(
     mounted = false;
   }
   scene.update = (dt) => {
-    if (c.over) removePower();
+    if (c.over) { removePower();run.stop();return; }
     const prefs = typeof document !== "undefined" ? document.body?.dataset : undefined;
     if (prefs?.palHelp) return;
     const selected = prefs?.palSpeed;
@@ -463,16 +488,24 @@ export function guided<S extends Scene>(
     }
     recovery = Math.max(0, recovery - dt);
     milestone = Math.max(0, milestone - dt);
+    run.tick(dt,world.active());
     if (!world.active()) {
-      update(dt * s.pace * (1 - 0.48 * recovery) * world.rate());
+      // Carry an unscored visual route for players who need more time.
+      // Never drive solve() or record a correct answer on their behalf.
+      if((guidedPath||atGoal)&&run.since()>=nextGuide){
+        run.guide();
+        nextGuide+=2;
+      }
+      update(dt * run.rate() * s.pace * (1 - 0.48 * recovery) * world.rate());
       if (atGoal && c.progress >= c.goal && !c.over) world.begin();
     }
-    world.tick(dt * s.pace);
+    world.tick(dt * s.pace * (run.remix?1.14:1));
   };
   scene.draw = (g) => {
     const m = g.getTransform();
     if (world.active()) {
       world.paint(g);
+      run.draw(g,true,.8+.2*world.fraction());
       return;
     }
     draw(g);
@@ -503,11 +536,16 @@ export function guided<S extends Scene>(
       paint(g, s, reduced);
       g.restore();
     }
+    g.save();
+    g.setTransform(m);
+    run.draw(g,false,.8*Math.min(1,c.progress/c.goal));
+    g.restore();
   };
   scene.destroy = () => {
     c.fx.burst = burst;
     c.fx.popup = popup;
     c.fx.draw = drawFx;
+    run.save();
     radio.close();
     removePower();
     resetInput();
@@ -515,6 +553,7 @@ export function guided<S extends Scene>(
     c.say = () => {};
     c.finish = finish;
     c.round = round;
+    c.item=item;
     c.answer = answer;
     c.hurt = hurt;
     c.setPrompt = setPrompt;
