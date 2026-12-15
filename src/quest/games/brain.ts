@@ -287,7 +287,7 @@ export const conecta: GameDef = mission({
   name: { es: "Conecta y Aprende", en: "Connect & Learn" },
   icon: "🔗",
   howto: {
-    es: "Conecta las palabras con sus dibujos. Ilumina todo el tablero sin cruzar los cables.",
+    es: "Conecta palabras y dibujos. Ilumina el tablero sin cruzar cables.",
     en: "Connect words to pictures. Light every tile without crossing wires.",
   },
   goal: 12,
