@@ -69,3 +69,10 @@ paleta|palette; popsicle|food
 gamba|shrimp|food
 ave|bird|ani
 resto|rest, remainder|abs
+diamante|diamond|art
+alarma|alarm|tech
+camarero|waiter|work
+mesero|waiter|work
+enano|dwarf|faith
+manzano|apple tree|nat
+ventanal|large window|home

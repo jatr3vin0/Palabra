@@ -4,7 +4,7 @@ def slug(s):
     s=unicodedata.normalize('NFD',s.lower()); s=''.join(c for c in s if unicodedata.category(c)!='Mn')
     return re.sub(r'[^a-z0-9]+','_',s).strip('_')
 rows=[l.split('\t') for l in open('mt.tsv',encoding='utf-8').read().split('\n')]
-deny=set(open('deny1.txt').read().split())|set(open('deny2.txt').read().split())
+deny=set(open('deny1.txt').read().split())|set(open('deny2.txt').read().split())|set(open('deny3.txt').read().split())|set(open('deny4.txt').read().split())
 picks=set(open('picks3.txt').read().split())
 fix={}
 for f in ['fix1.txt','over2.txt','fix3.txt']:
