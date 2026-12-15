@@ -1,4 +1,4 @@
-import { mission, tier, onSurge } from "./review";
+import { stageIndex, mission, tier, onSurge } from "./review";
 import { slab, line, oval, type G } from "./field";
 import { backdrop, txt } from "../draw";
 import type { GameDef, Round } from "../engine";
@@ -139,7 +139,7 @@ export const carrera: GameDef = mission({
   goal: 8,
   theme: "meadow",
   make(ctx) {
-    const rank = tier(ctx),
+    const course = stageIndex(ctx), rank = tier(ctx),
       lane = (i: number) => 150 + 210 * i;
     let rd = ctx.round(3),
       x = 360,
@@ -155,7 +155,7 @@ export const carrera: GameDef = mission({
       barY = 550;
     function barricades() {
       block = Math.floor(Math.random() * 3);
-      second = rank >= 2 ? (block + 1 + Math.floor(Math.random() * 2)) % 3 : -1;
+      second = rank >= 2 || (course === 2 && block === 1) ? (block + 1 + Math.floor(Math.random() * 2)) % 3 : -1;
       barY = 400 + rank * 20;
     }
     barricades();
@@ -208,8 +208,8 @@ export const carrera: GameDef = mission({
       route = 0,
       warning = false;
     const stages = ["ciudad", "arena", "montaña", "noche"];
-    const stage = () => Math.min(3, Math.floor(distance / (ctx.goal * 180)));
-    const bend = (Y: number) => Math.sin(road / 480 - Y / 390) * 37;
+    const stage = () => (course + Math.min(3, Math.floor(distance / (ctx.goal * 180)))) % 4;
+    const bend = (Y: number) => Math.sin(road / (480 - 13 * course) - Y / (390 - 15 * course)) * (26 + course * 1.8);
     const vehicleX = () =>
       lane(block) +
       (second < 0 && split % 3 === 1 ? Math.min(1, Math.max(0, (barY - 540) / 130)) * 210 * (block === 2 ? -1 : 1) : 0);
@@ -253,7 +253,7 @@ export const carrera: GameDef = mission({
           ctx.finish(false);
           return;
         }
-        wet = stage() === 2 || split % 5 === 3;
+        wet = stage() === 2 || (split + course) % 5 === 3;
         const drift = Math.cos(road / 480 - 2) * (wet ? 24 : 12);
         const d = lane(aim) + drift + (bends > 0 ? Math.sin(road / 55) * 23 : 0) - x;
         x +=
