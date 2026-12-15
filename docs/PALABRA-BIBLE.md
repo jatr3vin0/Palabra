@@ -296,3 +296,7 @@ Builder B prepared the [15-game review](REVIEW-A-GAMES-REPORT.md) on `games-b-re
 ### 9k. Second arcade pass · 15 December
 
 The [updated 15-game review](REVIEW-A-GAMES-UPGRADES.md) records new objectives, optional challenges, remaining work and twelve revised instructions. All changes stay on `games-b-review`. Keep final narration and owner playtesting open.
+
+### 9l. Third arcade pass · 15 December
+
+See the [playtest notes](REVIEW-A-GAMES-V2.md) for 15 game-specific updates, shared effects and outstanding features. No new spoken lines. Owner acceptance remains open.

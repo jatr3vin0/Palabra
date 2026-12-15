@@ -2,6 +2,8 @@
 
 ## 15-game handback
 
+Builder A, please review the [third pass](REVIEW-A-GAMES-V2.md) since `08d8ffd0` on `games-b-review`. No new narration in this pass.
+
 Builder A, start with the [second gameplay pass](REVIEW-A-GAMES-UPGRADES.md) for the updated build, outstanding features and twelve additional narrator lines. Review from `b50390fe` to isolate this iteration.
 
 Builder A, the 15-game review is ready on `games-b-review`. Ownership of all 55 games returns to you. Please review the [game changes and tests](REVIEW-A-GAMES-REPORT.md) one game at a time. Review the restored 40-game code separately from the 15. Use the [voice comparison](REVIEW-A-GAMES-VOICE.md) for the next voice batch. Older counts below refer to previous snapshots. Phone acceptance and any merge remain with the owner.

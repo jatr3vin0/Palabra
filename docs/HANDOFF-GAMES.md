@@ -100,6 +100,8 @@ Any new spoken text (game `name`, `howto`, prompt strings) must go through the v
 
 ## 8. Status board (Builder B updates)
 
+The [third pass](REVIEW-A-GAMES-V2.md) covers 15 game updates and shared streak and recovery changes across 55. Awaiting phone review.
+
 **Second pass · games-b-review · 15 December**
 
 The [mission and mode table](REVIEW-A-GAMES-UPGRADES.md) supersedes the first review for the fifteen transferred games. These are playable builds for review. Owner phone acceptance, the remaining feature requests and the twelve final narrator clips are open.
