@@ -287,7 +287,7 @@ export const aventura: GameDef = mission({
   name: { es: "Aventura del Peregrino", en: "Pilgrim's Adventure" },
   icon: "🍄",
   howto: {
-    es: "Corre hasta la bandera. Salta y consigue equipo con la palabra que oyes.",
+    es: "Corre hasta la bandera. Consigue equipo con la palabra que oyes.",
     en: "Reach the flag. Jump and collect gear using the word you hear.",
   },
   goal: 4,
