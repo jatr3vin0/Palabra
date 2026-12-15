@@ -35,7 +35,11 @@ export class MapScene implements Scene {
   route = 0;
   at = 0;
   private drag: { y: number; cam: number; moved: boolean } | null = null;
-  private stick = 0; // joystick scroll, -1 (up the road) … 1 (back down)
+  private stick = 0; // joystick: -1 walks the pilgrim up the road … 1 back down
+  /** the pilgrim's free position along the road, in stations (float) while the joystick walks him */
+  private u = 0;
+  private walking = false;
+  private snapTo = -1;
   private prog: Array<[number, number]> = [];
   private progT = -9;
   private travel: { from: number; to: number; t: number; done: () => void } | null = null;
@@ -43,20 +47,22 @@ export class MapScene implements Scene {
   look = () => pilgrimLook(S().gender, S().skin, S().stage, (S().gear ?? {}) as Record<string, number>);
   constructor(public hooks: MapHooks, route: number, at?: number) {
     this.setRoute(route, at ?? route);
+    this.u = this.at;
     this.cam = clamp(nodeY(this.at) - 620, 0, MAP_H - DH);
   }
-  setFrozen(f: boolean): void { this.frozen = f; this.drag = null; this.stick = 0; }
+  setFrozen(f: boolean): void { this.frozen = f; this.drag = null; this.stick = 0; this.walking = false; this.snapTo = -1; }
   /** The on-screen joystick scrolls the road (vertical axis, analog). */
   setStick(vy: number): void { this.stick = Math.abs(vy) < 0.15 ? 0 : vy; }
   setRoute(r: number, at?: number): void {
     this.route = clamp(r, 0, STATION_COUNT - 1);
     this.at = clamp(at ?? this.route, 0, this.route);
+    this.u = this.at;
     this.refresh();
   }
   refresh(): void { this.prog = STATIONS.map((_, i) => { const p = stationProgress(i); return [p.learned, p.total] as [number, number]; }); this.progT = this.t; }
   centerOn(i: number): void { this.cam = clamp(nodeY(i) - 620, 0, MAP_H - DH); }
   /** Walk the pilgrim along the road from station `from` to `to`, then call done. */
-  travelTo(to: number, done: () => void): void { this.travel = { from: this.at, to, t: 0, done }; }
+  travelTo(to: number, done: () => void): void { this.walking = false; this.snapTo = -1; this.travel = { from: Math.round(this.u), to, t: 0, done }; }
   stationAt(p: Pt): number {
     const wy = p.y + this.cam;
     for (let i = 0; i < STATION_COUNT; i++) if (Math.hypot(nodeX(i) - p.x, nodeY(i) - wy) < 78) return i;
@@ -79,23 +85,37 @@ export class MapScene implements Scene {
     const g = this.gateAt(p); if (g >= 0) { if (g <= this.route) this.hooks.road(g); else this.hooks.locked(g + 1); return; }
     const i = this.stationAt(p);
     if (i < 0) return;
-    if (i <= this.route) this.hooks.station(i); else { this.shake = { i, t: 0 }; this.hooks.locked(i); }
+    if (i > this.route) { this.shake = { i, t: 0 }; this.hooks.locked(i); return; }
+    // the pilgrim walks to the station you tapped, then it opens
+    if (Math.abs(this.u - i) < 0.05) { this.at = i; this.hooks.station(i); }
+    else this.travelTo(i, () => { this.at = i; this.u = i; this.hooks.station(i); });
   }
   update(dt: number): void {
     this.t += dt;
     if (this.t - this.progT > 1) this.refresh();
-    if (this.stick && !this.frozen && !this.travel) this.cam = clamp(this.cam + this.stick * 900 * dt, 0, MAP_H - DH);
+    if (!this.frozen && !this.travel) {
+      if (this.stick) { // joystick: the pilgrim himself walks up / down the road, the camera follows
+        this.u = clamp(this.u - this.stick * 1.5 * dt, 0, this.route); this.walking = true; this.snapTo = -1;
+        this.cam += (clamp(nodeY(this.u) - 620, 0, MAP_H - DH) - this.cam) * Math.min(1, dt * 6);
+      } else if (this.walking) { // let go: settle on the nearest station, then open it
+        if (this.snapTo < 0) this.snapTo = clamp(Math.round(this.u), 0, this.route);
+        const d = this.snapTo - this.u, st = Math.sign(d) * Math.min(Math.abs(d), 2.2 * dt);
+        this.u += st; this.cam += (clamp(nodeY(this.u) - 620, 0, MAP_H - DH) - this.cam) * Math.min(1, dt * 6);
+        if (Math.abs(this.snapTo - this.u) < 0.01) { const i = this.snapTo; this.u = i; this.at = i; this.walking = false; this.snapTo = -1; this.hooks.station(i); }
+      }
+    }
     if (this.shake) { this.shake.t += dt; if (this.shake.t > 0.5) this.shake = null; }
     const tr = this.travel;
     if (tr) {
-      tr.t += dt / 2.2;
+      tr.t += dt / Math.min(3, 0.7 + 0.45 * Math.abs(tr.to - tr.from));
       this.cam += (clamp(lerp(nodeY(tr.from), nodeY(tr.to), clamp(tr.t, 0, 1)) - 620, 0, MAP_H - DH) - this.cam) * Math.min(1, dt * 4);
-      if (tr.t >= 1) { this.at = tr.to; this.travel = null; tr.done(); }
+      if (tr.t >= 1) { this.at = tr.to; this.u = tr.to; this.travel = null; tr.done(); }
     }
   }
   private pilgrimPos(): { x: number; y: number; walk: number } {
     const tr = this.travel;
     if (tr) { const u = clamp(tr.t, 0, 1), y = lerp(nodeY(tr.from) + 40, nodeY(tr.to) + 40, u); const beside = -120 * Math.max(0, 1 - Math.min(u, 1 - u) * 6); return { x: pathX(y) + beside, y, walk: 1 }; }
+    if (this.walking) { const f = Math.floor(this.u), c = Math.min(STATION_COUNT - 1, f + 1), w = this.u - f; const y = lerp(nodeY(f), nodeY(c), w) + 40; return { x: lerp(nodeX(f), nodeX(c), w) - 120, y, walk: this.snapTo < 0 ? 1 : 1 }; }
     const y = nodeY(this.at) + 40; return { x: nodeX(this.at) - 120, y, walk: 0 }; // beside the station, not on it
   }
   draw(g: CanvasRenderingContext2D): void {
