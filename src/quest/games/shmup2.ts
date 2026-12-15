@@ -1,3 +1,4 @@
+import {line,oval} from "./field";
 /**
  * SCROLLER SHOOTERS — the second shooter family. Same learning rule as shmup.ts (the prompt names a word; every enemy carries one candidate;
  * shoot the match; a wrong shot is a miss for that word; ramming or letting the right word escape costs a life but never marks a word wrong).
@@ -8,7 +9,7 @@
  *   tube       — Tempest-style: eight lanes down a tube, enemies climb up, swap lanes and shoot down your lane
  *   centipede  — a chain of words winds down through mushrooms; shots chip the mushrooms
  */
-import { backdrop, clamp, lin, rr, txt } from "../draw";
+import { backdrop, clamp, lin, rr } from "../draw";
 import type { GameCtx, GameDef, Round } from "../engine";
 import type { Word } from "../words";
 import { rand } from "./kit";
@@ -32,7 +33,7 @@ function scroller(o: {
       let rd!: Round, en: Sc[] = [], bu: Bu[] = [], cool = 0, wait = 0, inv = 0, power = 0, aim: { x: number; y: number } | null = null;
       let clock = 0, keyboard = false, armed = false, steady = 0;
       const target = () => en.find((e) => !e.dead && e.w.id === rd.target.id);
-      const alive = () => en.filter((e) => !e.dead);
+
       const lanes = () => (vertical ? [110, 270, 450, 610] : [330, 480, 630, 780]);
       const spawn = () => {
         rd = ctx.round(4);
@@ -75,7 +76,7 @@ function scroller(o: {
             cool = rate;
             const f = o.dir === "d" ? ship.face : vertical ? -1 : 1;
             if (o.dir === "d") shoot(f, 0);
-            else if (vertical) { shoot(f, 0); if (o.spread) { bu.push({ a: ship.a, c: ship.c, va: -1100, vc: -300, life: 1.3 }, { a: ship.a, c: ship.c, va: -1100, vc: 300, life: 1.3 }); } }
+            else if (vertical) { shoot(f, 0); if (o.spread) { bu.push({ a: ship.a, c: ship.c, va: -1100, vc: -108, life: 1.3 }, { a: ship.a, c: ship.c, va: -1100, vc: 108, life: 1.3 }); } }
             else { shoot(f, 0); if (o.pod) bu.push({ a: ship.a + 60, c: ship.c, va: 1250, vc: 0, life: 1.3 }); if (o.power && power >= 3) bu.push({ a: ship.a, c: ship.c - 26, va: 1250, vc: 0, life: 1.3 }, { a: ship.a, c: ship.c + 26, va: 1250, vc: 0, life: 1.3 }); }
             ctx.sfx("pop");
           }
@@ -116,7 +117,7 @@ function scroller(o: {
               break;
             }
           }
-          if (wait <= 0 && !ctx.over && !target() && alive().length) clear(0.5);
+
         },
         draw(g) {
           backdrop(g, ctx.W, ctx.H, o.theme, ctx.t * (vertical ? 1 : 1));
@@ -146,10 +147,12 @@ function scroller(o: {
           g.shadowBlur = 0;
           if (inv <= 0 || Math.floor(ctx.t * 14) % 2) {
             const s = xy(ship.a, ship.c);
+            if(armed)line(g,s.x,s.y,vertical?s.x:ship.face>0?700:20,vertical?230:s.y,"#fff5",3);
             g.save(); g.translate(s.x, s.y);
             if (!vertical) g.rotate(o.dir === "d" && ship.face < 0 ? -Math.PI / 2 : Math.PI / 2);
             g.fillStyle = lin(g, 0, -44, 0, 30, [[0, "#ffffff"], [1, "#8ea4d8"]]);
             g.beginPath(); g.moveTo(0, -48); g.lineTo(32, 26); g.lineTo(0, 10); g.lineTo(-32, 26); g.closePath(); g.fill();
+            oval(g,0,-9,10,17,"#23538c");oval(g,-3,-13,4,8,"#b8f4ff");
             g.fillStyle = "#ff6b6b"; const fl = Math.sin(ctx.t * 30) * 4; g.beginPath(); g.moveTo(0, 14); g.lineTo(9, 36 + fl); g.lineTo(-9, 36 + fl); g.fill();
             g.restore();
             if (o.pod && !vertical) { g.fillStyle = "#ffb347"; g.shadowColor = "#ffb347"; g.shadowBlur = 16; g.beginPath(); g.arc(s.x + 62, s.y, 16, 0, 6.283); g.fill(); g.shadowBlur = 0; }
@@ -177,23 +180,23 @@ function scroller(o: {
 
 export const aviones = scroller({
   id: "aviones", mechanic: "vertical-shooter-planes", es: "Escuadrilla del Pacífico", en: "Pacific Squadron", icon: "✈️",
-  howEs: "Arrastra tu avión. Derriba el avión con la palabra correcta cuando baje.", howEn: "Drag your plane. Shoot down the plane with the right word as it dives.",
-  theme: "water", goal: 7, dir: "v", look: "plane", hue: "#ff7a6b", pattern: "sine",
+  howEs: "Arrastra tu avión y dispara al avión correcto.", howEn: "Drag your plane to shoot the matching plane.",
+  theme: "water", goal: 8, dir: "v", look: "plane", hue: "#ff7a6b", pattern: "sine",
 });
 export const rayo = scroller({
   id: "rayo", mechanic: "vertical-shooter-spread", es: "Rayo Violeta", en: "Violet Lightning", icon: "⚡",
-  howEs: "Arrastra el caza. Tus disparos se abren en abanico: apunta al enemigo con la palabra correcta.", howEn: "Drag the fighter. Your shots fan out: aim at the enemy with the right word.",
-  theme: "night", goal: 7, dir: "v", look: "jet", hue: "#b88cff", spread: true, pattern: "zig",
+  howEs: "Apunta al objetivo correcto con el disparo en abanico.", howEn: "Aim the spread at the matching target.",
+  theme: "night", goal: 8, dir: "v", look: "jet", hue: "#b88cff", spread: true, pattern: "zig",
 });
 export const campanas = scroller({
   id: "campanas", mechanic: "vertical-shooter-bells", es: "Las Campanas Voladoras", en: "Flying Bells", icon: "🔔",
-  howEs: "Arrastra tu nave y dispara a la campana con la palabra correcta.", howEn: "Drag your ship and shoot the bell with the right word.",
-  theme: "meadow", goal: 7, dir: "v", look: "bell", hue: "#ffd84a", pattern: "sine",
+  howEs: "Arrastra tu nave y dispara a la campana correcta.", howEn: "Drag your ship and shoot the matching bell.",
+  theme: "meadow", goal: 8, dir: "v", look: "bell", hue: "#ffd84a", pattern: "sine",
 });
 export const modulo = scroller({
   id: "modulo", mechanic: "horizontal-shooter-pod", es: "Nave con Módulo", en: "Pod Fighter", icon: "🚀",
-  howEs: "Sube y baja con el dedo. El módulo naranja aleja las palabras equivocadas. Dispara a la correcta.", howEn: "Slide your finger up and down. The orange pod swats away wrong words. Shoot the right one.",
-  theme: "night", goal: 7, dir: "h", look: "orb", hue: "#7cf7c8", pod: true, pattern: "sine",
+  howEs: "Sube o baja. El módulo protege tu nave. Dispara al objetivo.", howEn: "Move vertically. Your pod protects you. Shoot the matching target.",
+  theme: "night", goal: 8, dir: "h", look: "orb", hue: "#7cf7c8", pod: true, pattern: "sine",
 });
 export const capsulas = scroller({
   id: "capsulas", mechanic: "horizontal-shooter-power", es: "Cápsulas de Poder", en: "Power Capsules", icon: "💊",
@@ -209,29 +212,31 @@ export const defensor = scroller({
 /* TEMPEST ─ eight lanes down a tube; enemies climb up your lane ------------------------------ */
 export const tunel: GameDef = {
   id: "tunel", mechanic: "tube-shooter", name: { es: "El Túnel de Palabras", en: "Word Tunnel" }, icon: "🕳️",
-  howto: { es: "Desliza el dedo para cambiar de carril. La nave dispara por tu carril. Derriba la palabra correcta.", en: "Slide your finger to change lane. Your ship fires down your lane. Shoot the right word." },
-  goal: 7, theme: "night", dpad: false,
+  howto: {es:"Desliza hasta el carril correcto para disparar.",en:"Slide to the matching lane to fire."},
+  goal: 8, theme: "night", dpad: false,
   make(ctx) {
     const N = 8, CX = 360, CY = 600, R0 = 70, R1 = 360;
     type E = { w: Word; lane: number; d: number; spd: number; dead: number; delay: number };
+    let age=0, armed=false;
     let rd!: Round, en: E[] = [], me = 0, cool = 0, wait = 0, inv = 0, bu: Array<{ lane: number; d: number }> = [];
     const ang = (l: number) => ((l + 0.5) / N) * 6.283 - 1.5708;
     const at = (l: number, d: number) => { const r = R0 + (R1 - R0) * d; return { x: CX + Math.cos(ang(l)) * r, y: CY + Math.sin(ang(l)) * r * 0.82 }; };
     const target = () => en.find((e) => !e.dead && e.w.id === rd.target.id);
     const spawn = () => {
-      rd = ctx.round(4);
+      rd = ctx.round(4); age=0;armed=false;bu.length=0;
       const lanes = [0, 1, 2, 3, 4, 5, 6, 7].sort(() => Math.random() - 0.5).slice(0, 4);
-      en = rd.options.map((w, i) => ({ w, lane: lanes[i], d: 0, spd: (0.11 + i * 0.012) * ctx.speed, dead: 0, delay: i * 0.5 }));
+      en = rd.options.map((w, i) => ({ w, lane: lanes[i], d: .22, spd: 0.092 + i * 0.008, dead: 0, delay: i * .23 }));
     };
     const clear = (t: number) => { en.forEach((e) => { if (!e.dead) e.dead = 0.001; }); wait = t; };
     spawn();
     return {
       update(dt) {
         if (ctx.over) return;
+        dt*=ctx.speed;age+=dt;
         if (wait > 0) { wait -= dt; if (wait <= 0) spawn(); return; }
         inv = Math.max(0, inv - dt); cool -= dt;
-        if (ctx.held("left") || ctx.held("right")) { /* held keys step one lane at a time */ }
-        if (cool <= 0) { cool = 0.3; bu.push({ lane: me, d: 1 }); ctx.sfx("pop"); }
+
+        if (armed && age>=2.95 && cool <= 0) { cool = 0.3; bu.push({ lane: me, d: 1 }); ctx.sfx("pop"); }
         for (const b of bu) b.d -= dt * 1.5;
         bu = bu.filter((b) => b.d > 0);
         for (const e of en) {
@@ -244,7 +249,7 @@ export const tunel: GameDef = {
           b.d = -1; e.dead = 0.001;
           const p = at(e.lane, e.d), ok = e.w.id === rd.target.id;
           ctx.answer(ok, p.x, p.y);
-          if (ok) clear(0.9);
+          if (ok) {clear(1.05);return;}
           break;
         }
         bu = bu.filter((b) => b.d > 0);
@@ -270,12 +275,14 @@ export const tunel: GameDef = {
         }
         g.fillStyle = "#ffe27a"; for (const b of bu) { const p = at(b.lane, b.d); g.beginPath(); g.arc(p.x, p.y, 8, 0, 6.283); g.fill(); }
         if (inv <= 0 || Math.floor(ctx.t * 14) % 2) { const p = at(me, 1.04); g.save(); g.translate(p.x, p.y); g.rotate(ang(me) + 1.5708 + Math.PI); g.fillStyle = "#ffd84a"; g.beginPath(); g.moveTo(0, -34); g.lineTo(32, 20); g.lineTo(0, 6); g.lineTo(-32, 20); g.closePath(); g.fill(); g.restore(); }
-        txt(g, "Desliza para cambiar de carril", 360, 988, { size: 22, color: "rgba(255,255,255,.75)" });
+        line(g,210,975,210+300*Math.min(age/2.95,1),975,"#7bf6de",8);
       },
-      down(p) { const a = Math.atan2((p.y - CY) / 0.82, p.x - CX) + 1.5708; me = ((Math.floor(((a + 6.283 * 2) % 6.283) / 6.283 * N) % N) + N) % N; },
+      down(p) { armed=true;const a = Math.atan2((p.y - CY) / 0.82, p.x - CX) + 1.5708; me = ((Math.floor(((a + 6.283 * 2) % 6.283) / 6.283 * N) % N) + N) % N; },
       move(p) { if (ctx.ptr.down) { const a = Math.atan2((p.y - CY) / 0.82, p.x - CX) + 1.5708; me = ((Math.floor(((a + 6.283 * 2) % 6.283) / 6.283 * N) % N) + N) % N; } },
-      dir(d) { if (d === "left") me = (me + N - 1) % N; if (d === "right") me = (me + 1) % N; },
-      solve() { const t = target(); if (!t || t.delay > 0 || wait > 0) return undefined; return at(t.lane, 0.5); },
+      dir(d) { armed=true;cool=.24;if (d === "left") me = (me + N - 1) % N; if (d === "right") me = (me + 1) % N; },
+      hint(){ctx.sfx("tick");},
+      dbg:()=>({me,en,age}),
+      solve() { const t = target(); if (!t || t.delay > 0 || wait > 0) return undefined; if(age>.9)this.down?.(at(t.lane, 0.65)); },
     };
   },
 };
@@ -283,19 +290,20 @@ export const tunel: GameDef = {
 /* CENTIPEDE ─ a chain of words winds down through mushrooms ------------------------------------ */
 export const ciempies: GameDef = {
   id: "ciempies", mechanic: "centipede", name: { es: "El Ciempiés de Palabras", en: "Word Centipede" }, icon: "🐛",
-  howto: { es: "Arrastra la nave abajo. Dispara al pedazo del ciempiés que lleva la palabra correcta.", en: "Drag the ship along the bottom. Shoot the centipede piece that carries the right word." },
-  goal: 7, theme: "meadow",
+  howto: {es:"Arrastra la nave y dispara al segmento correcto del ciempiés.",en:"Drag the ship to shoot the matching segment."},
+  goal: 8, theme: "meadow",
   make(ctx) {
-    const COLS = 12, CW = 60, GY = 250, ROW = 62, ROWS = 11;
+    const COLS = 8, CW = 87, GY = 250, ROW = 62, ROWS = 11;
     type Seg = { w: Word; col: number; row: number; dir: number; dead: number; sub: number };
+    let keyboard=false, age=0, armed=false;
     let rd!: Round, seg: Seg[] = [], mush = new Map<number, number>(), x = 360, cool = 0, wait = 0, inv = 0, bu: Array<{ x: number; y: number }> = [], tick = 0;
     const key = (c: number, r: number) => r * 100 + c;
     const px = (c: number) => 12 + c * CW + CW / 2, py = (r: number) => GY + r * ROW + ROW / 2;
     const target = () => seg.find((s) => !s.dead && s.w.id === rd.target.id);
     const spawn = () => {
-      rd = ctx.round(4);
-      mush = new Map();
-      for (let k = 0; k < 14; k++) mush.set(key(Math.floor(Math.random() * COLS), 1 + Math.floor(Math.random() * (ROWS - 4))), 2);
+      rd = ctx.round(4); age=0;armed=false;bu.length=0;
+      mush = new Map();tick=0;
+      for (let k = 0; k < 6+(ctx.goal-8); k++) mush.set(key(Math.floor(Math.random() * COLS), 1 + Math.floor(Math.random() * (ROWS - 4))), 2);
       seg = rd.options.map((w, i) => ({ w, col: 3 - i, row: 0, dir: 1, dead: 0, sub: 0 }));
     };
     const clear = (t: number) => { seg.forEach((s) => { if (!s.dead) s.dead = 0.001; }); wait = t; };
@@ -303,19 +311,22 @@ export const ciempies: GameDef = {
     return {
       update(dt) {
         if (ctx.over) return;
+        dt*=ctx.speed;age+=dt;
         if (wait > 0) { wait -= dt; if (wait <= 0) spawn(); return; }
         inv = Math.max(0, inv - dt); cool -= dt;
         const hx = (ctx.held("right") ? 1 : 0) - (ctx.held("left") ? 1 : 0);
-        x = clamp(hx ? x + hx * 760 * dt : x + clamp(ctx.ptr.x - x, -1700 * dt, 1700 * dt), 40, 680);
-        if (cool <= 0) { cool = 0.3; bu.push({ x, y: 930 }); ctx.sfx("pop"); }
-        for (const b of bu) b.y -= 1300 * dt;
-        tick += dt * ctx.speed * 2.2;
+        x = clamp(hx ? x + hx * 760 * dt : x + clamp((keyboard?x:ctx.ptr.x) - x, -1700 * dt, 1700 * dt), 40, 680);
+        if (armed && age>=2.95 && !hx && tick>=.32 && tick<.51 && cool <= 0) { cool = 0.3; bu.push({ x, y: 930 }); ctx.sfx("pop"); }
+        for (const b of bu) b.y -= 2450 * dt;
+        tick += dt * 1.05;
         if (tick >= 1) {
           tick = 0;
-          for (const s of seg) {
-            if (s.dead) continue;
-            const nc = s.col + s.dir;
-            if (nc < 0 || nc >= COLS || mush.has(key(nc, s.row))) { s.row++; s.dir = -s.dir; } else s.col = nc;
+          // Keep the train together on a bend so a second label never
+          // shields the selected segment in the same firing lane.
+          const bend=seg.some(s=>!s.dead && (s.col+s.dir<0 || s.col+s.dir>=COLS || mush.has(key(s.col+s.dir,s.row))));
+          for(const s of seg) if(!s.dead){
+            if(bend){s.row++;s.dir=-s.dir;mush.delete(key(s.col,s.row));}
+            else s.col+=s.dir;
           }
         }
         for (const s of seg) if (s.dead) s.dead += dt;
@@ -325,7 +336,7 @@ export const ciempies: GameDef = {
           if (m && b.y < py(r) + 28) { b.y = -999; if (m <= 1) mush.delete(key(c, r)); else mush.set(key(c, r), m - 1); continue; }
           for (const s of seg) if (!s.dead && Math.abs(b.x - px(s.col)) < 40 && Math.abs(b.y - py(s.row)) < 40) {
             b.y = -999; s.dead = 0.001;
-            const ok = s.w.id === rd.target.id; ctx.answer(ok, px(s.col), py(s.row)); if (ok) clear(0.9);
+            const ok = s.w.id === rd.target.id; ctx.answer(ok, px(s.col), py(s.row)); if (ok) {clear(1.05);return;}
             break;
           }
         }
@@ -347,12 +358,16 @@ export const ciempies: GameDef = {
           if (s.dead > 0.5) continue;
           const a = s.dead > 0 ? 1 - s.dead * 2 : 1;
           g.save(); g.globalAlpha = a; g.fillStyle = "#58c94b"; g.strokeStyle = "#2b7a2b"; g.lineWidth = 4; g.beginPath(); g.arc(px(s.col), py(s.row), 36, 0, 6.283); g.fill(); g.stroke(); g.restore();
-          ctx.item(g, s.w, rd.mode, px(s.col), py(s.row), 56, { hl: ctx.hintOn && s.w.id === rd.target.id ? 1 : 0, alpha: a });
+          ctx.item(g, s.w, rd.mode, px(s.col), py(s.row), rd.mode==="w2p"?65:37, { hl: ctx.hintOn && s.w.id === rd.target.id ? 1 : 0, alpha: a });
         }
         g.fillStyle = "#ffe27a"; for (const b of bu) g.fillRect(b.x - 4, b.y - 14, 8, 28);
         if (inv <= 0 || Math.floor(ctx.t * 14) % 2) { g.save(); g.translate(x, 930); g.fillStyle = "#e8eefc"; g.beginPath(); g.moveTo(0, -42); g.lineTo(32, 24); g.lineTo(0, 10); g.lineTo(-32, 24); g.closePath(); g.fill(); g.restore(); }
-        txt(g, "Arrastra la nave", 360, 988, { size: 22, color: "rgba(255,255,255,.8)" });
+        line(g,210,975,210+300*Math.min(age/2.95,1),975,"#7bf6de",8);
       },
+      hint(){ctx.sfx("tick");},
+      dir(){armed=keyboard=true;},
+      down(){armed=true;keyboard=false;},move(){armed=true;keyboard=false;},
+      dbg:()=>({seg,tick,x,age}),
       solve() { const t = target(); return t && wait <= 0 ? { x: px(t.col), y: 800 } : undefined; },
     };
   },

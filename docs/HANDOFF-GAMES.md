@@ -129,15 +129,15 @@ Any new spoken text (game `name`, `howto`, prompt strings) must go through the v
 | carriles | bot-pass | 8/8, 34s. Speed-scaled gates. |
 | invasores | bot-pass | 9/9, 31s. Marching ranks and keyboard aim. |
 | honda | bot-pass | 9/9, 32s. One prompt per layout. |
-| comecocos | built | Testing movement, new sprites and letter staging. |
-| vuelo | built | Testing movement, new sprites and letter staging. |
-| ahorcado | built | Testing movement, new sprites and letter staging. |
-| escuadron | todo |  |
-| meteoros | todo |  |
-| neon | todo |  |
-| aviones | todo |  |
-| rayo | todo |  |
-| campanas | todo |  |
-| modulo | todo |  |
-| tunel | todo |  |
-| ciempies | todo |  |
+| comecocos | bot-pass | 8/8 in 49s. Safer entries and buffered turns. |
+| vuelo | bot-pass | 9/9 in 34s. Drawn bird and scaled flight. |
+| ahorcado | bot-pass | 8/8 in 33s. Staged picture and large letter rack. |
+| escuadron | bot-pass | 8/8 each, 31–33s. Fresh aim and keyboard selection. |
+| meteoros | bot-pass | 8/8 each, 31–33s. Fresh aim and keyboard selection. |
+| neon | bot-pass | 8/8 each, 31–33s. Fresh aim and keyboard selection. |
+| aviones | bot-pass | 8/8 each, 32–33s. Separated flight paths and sights. |
+| rayo | bot-pass | 8/8 each, 32–33s. Separated flight paths and sights. |
+| campanas | bot-pass | 8/8 each, 32–33s. Separated flight paths and sights. |
+| modulo | bot-pass | 8/8 each, 32–33s. Separated flight paths and sights. |
+| tunel | bot-pass | 8/8, 32s. Lane selection and charge meter. |
+| ciempies | bot-pass | 8/8 in 45s. Chain turns together. |

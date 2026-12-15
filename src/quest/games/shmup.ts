@@ -1,3 +1,4 @@
+import {ring,line} from "./field";
 /**
  * SHOOTER KIT — one engine, several arcade shooters. The learning rule is the same in all of them: the prompt names a word (spoken,
  * and shown as a picture by the session), every enemy carries one candidate, and you shoot the one that matches. A wrong shot counts
@@ -7,7 +8,7 @@
  *   drift     — floating rocks wrap around the screen; your ship drifts with real momentum: stick to thrust, tap to fire  (Asteroids-style)
  *   swarm     — shapes chase you from every side; stick to move, tap anywhere to fire that way                            (twin-stick style)
  */
-import { backdrop, clamp, lin, txt } from "../draw";
+import { backdrop, clamp, lin } from "../draw";
 import type { GameCtx, GameDef, Round } from "../engine";
 import type { Word } from "../words";
 import { rand } from "./kit";
@@ -26,22 +27,23 @@ function shooter(o: {
     dpad: o.style !== "formation",
     make(ctx: GameCtx) {
       const ship = { x: 360, y: o.style === "formation" ? 900 : 760, vx: 0, vy: 0, ang: -Math.PI / 2 };
+      let age=0, armed=false, keyboard=false, focus=-1, trigger=false;
       let rd!: Round, en: En[] = [], bu: Bu[] = [], cool = 0, wait = 0, inv = 0, diveCd = 1.6, aiming = false;
       const alive = () => en.filter((e) => !e.dead);
       const targetEn = () => en.find((e) => !e.dead && e.w.id === rd.target.id);
       const spawn = () => {
-        rd = ctx.round(4);
+        rd = ctx.round(4); age=0; bu.length=0; armed=aiming=trigger=false; focus=-1;
         en = rd.options.map((w, i) => {
           const base = { w, vx: 0, vy: 0, ph: i * 0.9, dead: 0, t: 0, sx: 0, dir: i % 2 ? 1 : -1, rot: rand(0, 6.28), sides: 5 + (i % 3) };
           if (o.style === "formation") return { ...base, x: 110 + i * 167, y: -80 - i * 30, hx: 110 + i * 167, hy: 290 + (i % 2) * 90, mode: "form" as const };
           if (o.style === "drift") {
-            const a = rand(0, 6.28), sp = rand(35, 70) * ctx.speed;
-            return { ...base, x: rand(80, 640), y: rand(TOP + 40, 560), hx: 0, hy: 0, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, mode: "free" as const };
+            const a = rand(0, 6.28), sp = rand(25, 42);
+            return { ...base, x: 102 + 171*i, y: 332 + (i%2)*130, hx: 102+171*i, hy: 0, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, mode: "free" as const };
           }
-          const side = i % 4, x = side === 0 ? 40 : side === 1 ? 680 : rand(100, 620), y = side === 2 ? TOP + 20 : side === 3 ? BOT - 20 : rand(TOP + 60, 800);
+          const x=100+i*173,y=i===0||i===3?540:305;
           return { ...base, x, y, hx: 0, hy: 0, mode: "free" as const };
         });
-        diveCd = 1.6 / ctx.speed;
+        diveCd = 4.2;
       };
       const fire = (vx: number, vy: number) => { bu.push({ x: ship.x, y: ship.y - 30, vx, vy, life: 1.4 }); ctx.sfx("pop"); };
       const clear = (t: number) => { en.forEach((e) => { if (!e.dead) e.dead = 0.001; }); wait = t; };
@@ -50,15 +52,16 @@ function shooter(o: {
       return {
         update(dt) {
           if (ctx.over) return;
-          if (wait > 0) { wait -= dt; if (wait <= 0) spawn(); return; }
+          dt*=ctx.speed;age+=dt;
+          if (wait > 0) { for(const e of en)e.dead+=dt;wait -= dt; if (wait <= 0) spawn(); return; }
           inv = Math.max(0, inv - dt);
           const hx = (ctx.held("right") ? 1 : 0) - (ctx.held("left") ? 1 : 0), hy = (ctx.held("down") ? 1 : 0) - (ctx.held("up") ? 1 : 0);
           cool -= dt;
 
           // --- the ship
           if (o.style === "formation") {
-            ship.x = hx ? clamp(ship.x + hx * 760 * dt, 40, 680) : clamp(ship.x + clamp(ctx.ptr.x - ship.x, -1700 * dt, 1700 * dt), 40, 680);
-            if (cool <= 0) { cool = 0.26; fire(0, -1300); }
+            ship.x = hx ? clamp(ship.x + hx * 760 * dt, 40, 680) : clamp(ship.x + clamp((keyboard?ship.x:ctx.ptr.x) - ship.x, -1700 * dt, 1700 * dt), 40, 680);
+            if (armed && age>=2.8 && !hx && cool<=0) { cool = 0.26; fire(0, -1300); }
           } else if (o.style === "drift") {
             ship.vx += hx * 700 * dt; ship.vy += hy * 700 * dt;
             const damp = Math.pow(0.55, dt); ship.vx *= damp; ship.vy *= damp;
@@ -71,8 +74,9 @@ function shooter(o: {
             const l = Math.hypot(hx, hy) || 1, mv = hx || hy ? 470 : 0;
             ship.x = clamp(ship.x + (hx / l) * mv * dt, 40, 680); ship.y = clamp(ship.y + (hy / l) * mv * dt, TOP + 30, BOT - 30);
           }
-          if (o.style !== "formation" && aiming && cool <= 0) {
-            const a = Math.atan2(ctx.ptr.y - ship.y, ctx.ptr.x - ship.x);
+          if (o.style !== "formation" && (aiming||trigger) && age>=2.9 && cool <= 0) {
+            const q = focus>=0 ? en[focus] : ctx.ptr;
+            const a = Math.atan2(q.y - ship.y, q.x - ship.x);trigger=false;
             ship.ang = a; cool = o.style === "swarm" ? 0.16 : 0.24;
             bu.push({ x: ship.x + Math.cos(a) * 34, y: ship.y + Math.sin(a) * 34, vx: Math.cos(a) * 1250, vy: Math.sin(a) * 1250, life: 1.1 }); ctx.sfx("pop");
           }
@@ -87,16 +91,16 @@ function shooter(o: {
             if (diveCd <= 0) {
               const cand = alive().filter((e) => e.mode === "form");
               if (cand.length) { const e = cand[Math.floor(Math.random() * cand.length)]; e.mode = "dive"; e.t = 0; e.sx = e.x; e.dir = Math.random() < 0.5 ? -1 : 1; }
-              diveCd = rand(1.2, 2.3) / ctx.speed;
+              diveCd = rand(1.2, 2.3);
             }
           }
           for (const e of en) {
             if (e.dead) { e.dead += dt; continue; }
             e.rot += dt;
             if (o.style === "formation") {
-              if (e.mode === "form") { e.x = e.hx + Math.sin(ctx.t * 1.2 + e.ph) * 38; e.y += (e.hy - e.y) * Math.min(1, dt * 3); }
+              if (e.mode === "form") { e.x = e.hx + Math.sin(age * 1.2 + e.ph) * 38; e.y += (e.hy - e.y) * Math.min(1, dt * 3); }
               else {
-                e.t += dt * 0.42 * ctx.speed;
+                e.t += dt * 0.42;
                 const p = e.t;
                 e.x = clamp(e.sx + Math.sin(p * 7) * 150 * e.dir + (ship.x - e.sx) * p * 0.55, 50, 670); e.y = 300 + p * 720;
                 if (p >= 1) { e.mode = "form"; e.y = -60; e.x = e.hx; }
@@ -107,9 +111,10 @@ function shooter(o: {
               if (e.x > 750) e.x = -30;
               if (e.y < TOP - 20) e.y = BOT + 20;
               if (e.y > BOT + 20) e.y = TOP - 20;
+              if (Math.abs(e.x-e.hx)>62) e.vx=-Math.sign(e.x-e.hx)*Math.abs(e.vx);
             } else {
-              const dx = ship.x - e.x, dy = ship.y - e.y, l = Math.hypot(dx, dy) || 1, sp = (58 + e.ph * 9) * ctx.speed;
-              e.x += (dx / l) * sp * dt + Math.sin(ctx.t * 2 + e.ph) * 18 * dt; e.y += (dy / l) * sp * dt;
+              const dx = ship.x - e.x, dy = ship.y - e.y, l = Math.hypot(dx, dy) || 1, sp = (40 + e.ph * 4);
+              e.x += (dx / l) * sp * dt + Math.sin(age * 2 + e.ph) * 18 * dt; e.y += (dy / l) * sp * dt;
             }
           }
 
@@ -120,7 +125,7 @@ function shooter(o: {
               b.life = 0; e.dead = 0.001;
               const ok = e.w.id === rd.target.id;
               ctx.answer(ok, e.x, e.y);
-              if (ok) clear(0.9);
+              if (ok) {clear(1.1); return;}
               break;
             }
           }
@@ -137,7 +142,7 @@ function shooter(o: {
               break;
             }
           }
-          if (wait <= 0 && !ctx.over && !targetEn() && alive().length) clear(0.5);
+
         },
 
         draw(g) {
@@ -188,15 +193,21 @@ function shooter(o: {
             g.beginPath(); g.moveTo(0, 14); g.lineTo(9, 36 + fl); g.lineTo(-9, 36 + fl); g.fill();
             g.restore();
           }
-          txt(g, o.style === "formation" ? "Arrastra la nave" : "Palanca: mover · Toca: disparar", 360, 988, { size: 22, color: "rgba(255,255,255,.75)" });
+          line(g,210,965,210+300*Math.min(1,age/2.9),965,"#6bf8eb",7);
+          if(focus>=0)ring(g,en[focus].x,en[focus].y,73,"#68f6ff");
         },
-
-        down(p) { if (o.style !== "formation") { aiming = true; ctx.ptr.x = p.x; ctx.ptr.y = p.y; } },
-        move(p) { if (aiming) { ctx.ptr.x = p.x; ctx.ptr.y = p.y; } },
-        up() { aiming = false; },
+        hint(){ctx.sfx("tick");},
+        dir(d){
+          keyboard=armed=true;
+          if(o.style!=="formation"){focus=(focus+(d==="left"||d==="up"?3:1)+4)%4;ctx.sfx("tick");}
+        },
+        act(){trigger=armed=true;},
+        down(){keyboard=false;focus=-1;armed=aiming=trigger=true;},
+        move(){if(!keyboard||ctx.ptr.down)armed=true;},
+        up(){aiming=false;},
         solve() {
           const t = targetEn();
-          return t && wait <= 0 ? { x: t.x, y: o.style === "formation" ? 800 : t.y } : undefined;
+          return t && age>.55 && wait <= 0 ? { x: t.x, y: o.style === "formation" ? 800 : t.y } : undefined;
         },
         dbg() { const t = targetEn(); return { target: t && { x: t.x, y: t.y }, ship: { ...ship }, n: alive().length }; },
       };
@@ -206,16 +217,16 @@ function shooter(o: {
 
 export const escuadron = shooter({
   id: "escuadron", mechanic: "formation-shooter", es: "Escuadrón de Palabras", en: "Word Squadron", icon: "🛸",
-  howEs: "Arrastra la nave. Dispara al insecto con la palabra correcta cuando baje o cuando esté en fila.", howEn: "Drag your ship. Shoot the bug that carries the right word, in formation or while it dives.",
-  style: "formation", theme: "night", goal: 7, hue: "#7ee0ff",
+  howEs: "Arrastra la nave y dispara al insecto correcto.", howEn: "Drag your ship and shoot the matching beetle.",
+  style: "formation", theme: "night", goal: 8, hue: "#7ee0ff",
 });
 export const meteoros = shooter({
   id: "meteoros", mechanic: "drift-shooter", es: "Lluvia de Meteoros", en: "Meteor Drift", icon: "☄️",
-  howEs: "La palanca empuja tu nave, que sigue flotando. Toca para disparar a la roca con la palabra correcta.", howEn: "The stick pushes your ship and it keeps drifting. Tap to fire at the rock with the right word.",
-  style: "drift", theme: "night", goal: 7, hue: "#ffb86b",
+  howEs: "Toca la roca correcta. Usa la palanca para esquivar.", howEn: "Tap the matching rock. Steer to dodge.",
+  style: "drift", theme: "night", goal: 8, hue: "#ffb86b",
 });
 export const neon = shooter({
   id: "neon", mechanic: "twin-stick", es: "Enjambre de Neón", en: "Neon Swarm", icon: "💠",
-  howEs: "Mueve con la palanca y toca donde quieras disparar. Derriba la forma con la palabra correcta.", howEn: "Move with the stick and tap where you want to shoot. Take down the shape with the right word.",
-  style: "swarm", theme: "night", goal: 7, hue: "#5cf0ff",
+  howEs: "Esquiva el enjambre y dispara a la figura correcta.", howEn: "Dodge the swarm and fire at the matching shape.",
+  style: "swarm", theme: "night", goal: 8, hue: "#5cf0ff",
 });
