@@ -82,13 +82,15 @@ export function thumbs<S extends Scene>(c: GameCtx, id: Id, scene: S): S {
     let finger = -1,
       vertical = 0,
       charge = -1;
+    let jumpFinger = -1;
     const held = new Set<Dir>();
     // Local held directions keep diagonal steering independent of the keyboard.
     const original = c.held;
     c.held = function (d) {
-      return held.has(d) || original.call(c, d);
+      return (d==="up" && jumpFinger>=0) || held.has(d) || original.call(c, d);
     };
     function reset() {
+      jumpFinger=-1;
       finger = -1;
       vertical = 0;
       pad.x = pad.y = 0;
@@ -179,6 +181,7 @@ export function thumbs<S extends Scene>(c: GameCtx, id: Id, scene: S): S {
         e.preventDefault();
         btn.setPointerCapture(e.pointerId);
         btn.classList.add("pressed");
+        if(id==="aventura")jumpFinger=e.pointerId;
         if (id === "aventura" || id === "comando" || id === "tuberias") scene.dir?.("up");
         else if (id === "barriles" && i) scene.down?.({x:360,y:955});
         else if (jump && i === 0) scene.dir?.("up");
@@ -194,6 +197,7 @@ export function thumbs<S extends Scene>(c: GameCtx, id: Id, scene: S): S {
         btn.onpointerup =
           (e) => {
             btn.classList.remove("pressed");
+            if(jumpFinger===e.pointerId)jumpFinger=-1;
             if (charge === e.pointerId) {
               scene.up?.({ x: 610, y: 925 });
               charge = -1;
