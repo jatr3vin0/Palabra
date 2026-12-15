@@ -54,6 +54,8 @@ export function reportWordUse(wordId: string, correct: boolean, o: WordUseOpts, 
       const g = maybeDrop(wordId); if (g) grants.push(g);
       const w = earn("correct", 1, t); ctx.pts += w;
       grants.push(...addMiles(CFG.miles.perCorrect * (ctx.featured ? CFG.miles.featuredMult : 1), "answer").filter((x) => x.type !== "miles"));
+      const vis = E().visitor;
+      if (vis?.id === "dorada" && vis.tgt === wordId) { grants.push(collect(wordId, "golden-word"), ...addMiles(20, "golden-word")); E().visitor = null; track("dorada", wordId); }
       const wd = E().wod;
       if (wd.id === wordId && wd.day === dayKey(t) && !wd.got) {
         const done = wordOfDayDone();
@@ -135,7 +137,7 @@ export function endSession(o: { stationGo: number | null; setStation: number | n
     else if (o.stationGo && o.stationGo > 0) hook = { type: "next_stop", n: o.stationGo };
   } else if (v.rival?.ahead && v.rival.gap <= 40) hook = { type: "rival_close", n: v.rival.gap + 1 };
   else if (o.stationGo && o.stationGo > 0) hook = { type: "next_stop", n: o.stationGo };
-  const titles = checkTitles({ known: countAtLeast(3), cards: Object.values(e.words).filter((x) => x.col).length, storm: false, days: e.days });
+  const titles = checkTitles({ known: countAtLeast(3), cards: Object.values(e.words).filter((x) => x.col).length, storm: !!e.flags.storm, days: e.days });
   void titles;
   const rankChange = ctx.rank0 != null && v.rank != null ? ctx.rank0 - v.rank : null;
   track("session-end", ctx.game, ctx.grants.length, Math.round((t - ctx.start) / 1000));

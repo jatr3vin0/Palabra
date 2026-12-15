@@ -7,7 +7,7 @@
 import { CFG } from "./config";
 import { E, dayKey, now, saveEngage, seeded, track, weekKey, type Ghost, type League } from "./state";
 
-const NAMES = ["Tomás", "Lucía", "Mateo", "Inés", "Diego", "Clara", "Pablo", "Rosa", "Andrés", "Elena", "Jorge", "Marta", "Samuel", "Julia", "Gabriel", "Ana", "David", "Sara", "Isaac", "Noemí", "Simón", "Lidia", "Rubén", "Esther", "Daniel", "Abigail", "Marcos", "Rebeca", "Felipe", "Débora"];
+export const NAMES = ["Tomás", "Lucía", "Mateo", "Inés", "Diego", "Clara", "Pablo", "Rosa", "Andrés", "Elena", "Jorge", "Marta", "Samuel", "Julia", "Gabriel", "Ana", "David", "Sara", "Isaac", "Noemí", "Simón", "Lidia", "Rubén", "Esther", "Daniel", "Abigail", "Marcos", "Rebeca", "Felipe", "Débora"];
 
 /** Fraction of the league week that has passed (0 on Monday 00:00 → 1 on Sunday night). */
 export function weekFraction(t = now()): number {

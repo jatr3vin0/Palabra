@@ -42,7 +42,7 @@ const known = fs.existsSync(jsonPath) ? JSON.parse(fs.readFileSync(jsonPath, "ut
     await p.evaluate(() => window.__quest.learn(0)); await p.evaluate(() => window.__quest.openStation(0)); await wait(400);
     await p.getByText("Camino").first().click().catch(() => {}); await wait(500); await grab("road dialog (ready)");
     await back();
-    await p.evaluate(() => window.__quest.lesson("globos")); await wait(1000); await grab("new-words lesson"); await wait(9000); await grab("new-words lesson (revealed)");
+    await p.evaluate(() => window.__quest.lesson("parejas")); await wait(1000); await grab("new-words lesson"); await wait(9000); await grab("new-words lesson (revealed)");
     await back();
     for (const [label, screen] of [["Ajustes", "settings"], ["Armadura", "armory"], ["Misiones", "missions"], ["Mi camino", "my path"]]) { if (await clickLabel(label)) { await grab(screen); await back(); } }
     await p.evaluate(() => window.__quest.setRoute(13)); await p.evaluate(() => window.__quest.arrive(13)); await wait(500); await grab("cross story"); await back();
@@ -50,9 +50,15 @@ const known = fs.existsSync(jsonPath) ? JSON.parse(fs.readFileSync(jsonPath, "ut
     await p.evaluate(() => window.__quest.setRoute(8)); await p.evaluate(() => window.__quest.openStation(2)); await wait(400);
     await p.getByText("Explorar").first().click().catch(() => {}); await wait(900); await grab("village");
     await back();
-    await p.evaluate(() => window.__quest.play("globos")); await wait(1500); await grab("game: prompt + hud");
+    await p.evaluate(() => window.__quest.play("parejas")); await wait(1500); await grab("game: prompt + hud");
     await p.evaluate(() => window.__quest.solve()); for (let i = 0; i < 60; i++) { await wait(1500); if (await p.evaluate(() => !!window.__quest.session()?.over)) break; } await wait(2500); await grab("results");
     await p.getByText("Otro juego").click().catch(() => {}); await wait(500); await grab("game picker"); await back();
+    // engagement layer screens (docs/DESIGN-ENGAGEMENT.md)
+    for (const [k, v, screen] of [["album"], ["league"], ["letter"], ["rest"], ["daily"], ["chest"], ["chest", "camp"], ["visitor", "mercader"], ["visitor", "tormenta"], ["visitor", "perdido"], ["visitor", "dorada"], ["visitor", "mensajero"]].map((x) => [x[0], x[1], x.join(" ")])) {
+      await back(); await p.evaluate(([k, v]) => window.__quest.engage(k, v), [k, v]); await wait(500); await grab("engage: " + screen);
+    }
+    await back(); await p.evaluate(() => window.__quest.engage("parent")); await wait(400); await grab("engage: parent PIN");
+    for (const d of ["1", "2", "3", "4"]) await p.locator("button", { hasText: new RegExp("^" + d + "$") }).first().click(); await wait(400); await grab("engage: parent panel");
     await p.evaluate(() => window.__quest.play("aventura")); await wait(1200); await grab("platformer world map");
   } catch (e) { console.error("audit crashed:", e.message); }
   await b.close(); srv.kill();

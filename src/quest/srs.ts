@@ -62,7 +62,7 @@ export function priority(c: Card, now: number, rnd = Math.random()): number {
   return 4 * overdue + learning + stubborn + notDue + rnd * 0.6;
 }
 
-export type PlanOptions = { n: number; now: number; cards: (id: string) => Card; pool: string[]; current: string[]; maxNew?: number; exclude?: string[]; rnd?: () => number };
+export type PlanOptions = { n: number; now: number; cards: (id: string) => Card; pool: string[]; current: string[]; maxNew?: number; exclude?: string[]; rnd?: () => number; /** first minute of a session: confidence + new words only, no overdue/trouble ambush */ warm?: boolean };
 /** The four-bucket mix of one round (they sum to 1). A short bucket hands its slots on in the order trouble → practice → recap → new. */
 export const MIX = { new: 0.30, practice: 0.30, trouble: 0.25, recap: 0.15 } as const;
 /**
@@ -73,6 +73,7 @@ export const MIX = { new: 0.30, practice: 0.30, trouble: 0.25, recap: 0.15 } as 
  *   RECAP    ~15%  mastered words (box ≥ 5), oldest first — due ones first — so learned words never disappear.
  * Only words that are DUE are asked in the practice/recap buckets (asking early would not strengthen memory); a failed word is due again within
  * a minute, so it keeps coming back until it passes. Pacing guards: ≥14 words still in box ≤1 or a backlog > 3n pauses NEW words.
+ * `warm` (first minute of a session): new + confident words fill the round first; trouble/overdue words wait their turn.
  * Leftover slots (a bucket was short) go to trouble, practice, recap, then new, then exposure on the weakest not-yet-due words.
  * `pool` = every word unlocked so far, `current` = the words to introduce next (the station being played, then any earlier words not yet shown).
  */
@@ -99,6 +100,12 @@ export function plan(o: PlanOptions): string[] {
   const trouble = scored.filter((x) => stubborn(x) && isDue(x));  // only when due: asking early does not promote and would block new words
   const practice = scored.filter((x) => x.c.box < MASTERED_BOX && isDue(x)).sort((a, b) => Number(cur.has(b.id)) - Number(cur.has(a.id)) || b.p - a.p);
   const recap = scored.filter((x) => isMastered(x.c)).sort((a, b) => Number(isDue(b)) - Number(isDue(a)) || a.c.last - b.c.last);
+  if (o.warm) {
+    // WARM-UP (first minute of a session): new words + words the player already knows well — guaranteed wins before any overdue/trouble word
+    take(news, q.new);
+    const confident = scored.filter((x) => x.c.box >= 2 && !stubborn(x)).sort((a, b) => Number(isDue(b)) - Number(isDue(a)) || b.p - a.p);
+    take(confident.map((x) => x.id), left());
+  }
   take(news, q.new);                                     // 1. a guaranteed share of new words (never starved, unless the pacing guards say stop)
   take(trouble.map((x) => x.id), q.trouble);             // 2. the words that keep failing
   take(practice.map((x) => x.id), q.practice);           // 3. words in progress and due

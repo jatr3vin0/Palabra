@@ -31,6 +31,12 @@ export const T = {
   stationLocked: "Todavía no llegaste aquí. Sigue el camino.",
   daily: "¡Qué bueno verte otra vez! Aquí tienes un regalo.",
   roadFail: "Casi llegas. ¡Inténtalo otra vez!",
+  goldenHour: "¡Hora dorada!",
+  chestFound: "¡Ganaste un cofre!",
+  restTime: "Es hora de descansar.",
+  chestOpen: "¡Mira lo que hay dentro!",
+  album: "Mi álbum.",
+  league: "Liga.",
 } as const;
 
 export const npcLine = (name: string, greet: string) => `${name}. ${greet}`;

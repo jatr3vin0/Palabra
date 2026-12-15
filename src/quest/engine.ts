@@ -13,6 +13,7 @@ import { drawItem } from "./draw";
 import { perks } from "./armor";
 import { markSeen, pickWords, pool, record, S, stageOf } from "./store";
 import type { Word } from "./words";
+import { onAnswer } from "./engage/bridge";
 import { notifyUserGesture, speakSpanish, stopSpeaking } from "~/lib/voice";
 
 export const DW = 720;
@@ -27,7 +28,7 @@ export type Round = { target: Word; options: Word[]; mode: Mode };
 export type Prompt = { say: string; es?: string; emoji?: string; en?: string; sub?: string };
 export type Hud = { lives: number; maxLives: number; progress: number; goal: number; score: number; hints: number; combo: number };
 export type Practiced = { id: string; es: string; en: string; emoji: string; right: number; wrong: number };
-export type Result = { win: boolean; correct: number; wrong: number; score: number; stars: number; coins: number; practiced: Practiced[] };
+export type Result = { goal?: number; progress?: number; win: boolean; correct: number; wrong: number; score: number; stars: number; coins: number; practiced: Practiced[] };
 export type Hooks = { prompt(p: Prompt | null): void; hud(h: Hud): void; finish(r: Result): void };
 
 export interface Scene {
@@ -385,6 +386,7 @@ export class Session implements GameCtx {
     if (w) {
       if (meet) markSeen(w.id);
       else record(w.id, correct, this.assisted);
+      onAnswer(w.id, correct, { game: this.def.id, assisted: this.assisted, exam: !!this.def.exam, meet });   // engagement layer: ladder, drops, miles, league
       const pr = this.practiced.get(w.id) ?? { id: w.id, es: w.es, en: w.en, emoji: w.emoji, right: 0, wrong: 0 };
       if (correct) pr.right++;
       else pr.wrong++;
@@ -476,7 +478,7 @@ export class Session implements GameCtx {
       const stars = !this.endWin ? 0 : acc >= 0.9 ? 3 : acc >= 0.7 ? 2 : 1;
       const base = this.endWin ? 6 + stars * 3 : Math.min(4, this.correct);
       this.hooks.finish({
-        win: this.endWin, correct: this.correct, wrong: this.wrong, score: this.score, stars,
+        goal: this.goal, progress: this.progress, win: this.endWin, correct: this.correct, wrong: this.wrong, score: this.score, stars,
         coins: Math.round(base * this.coinBonus) + Math.min(40, this.extraCoins), practiced: [...this.practiced.values()],
       });
     }

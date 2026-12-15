@@ -9,6 +9,8 @@ import { STATIONS } from "./stations";
 import { ALL_MISSIONS } from "./missions";
 import { LEVELS_PER_WORLD, WORLDS, levelName } from "./games/platformer";
 import uiLines from "./data/ui-lines.json";
+import { HOOK, VIS, RAR_ES, STATE_ES } from "./engage/lines";
+import { NAMES, TITLES } from "./engage/league";
 import { T, chestLine, howLine, npcLine, pieceLine, touchLine, upgradeLine, winLine } from "./spoken";
 
 /** Every distinct line the quest can speak (coins 0–60 covers any win). */
@@ -16,6 +18,12 @@ export function questLines(): string[] {
   const out = new Set<string>(Object.values(T));
   for (const l of uiLines as string[]) out.add(l); // every visible UI text (collected by scripts/ui-audit.cjs)
   for (const w of [...ALL_WORDS, ...NUMBERS]) out.add(w.es);
+  // engagement layer: visitors, hooks, ghost pilgrims, titles, states (docs/DESIGN-ENGAGEMENT.md)
+  for (const v of Object.values(VIS)) { out.add(v.es); out.add(v.line); out.add(`${v.es}. ${v.line}`); out.add(v.go); }
+  for (const h of Object.values(HOOK)) out.add(h[1]);
+  for (const n of NAMES) out.add(`Peregrino ${n}`);
+  for (const t of TITLES) out.add(t.es);
+  for (const x of [...Object.values(RAR_ES), ...STATE_ES]) out.add(x);
   for (const x of allSentences()) out.add(x); // the example sentence shown with each word
   for (const p of PHRASES) {
     out.add(p.es);

@@ -13,12 +13,20 @@ import { GAMES, GAME_BY_ID } from "./games";
 import { Pic } from "./PicView";
 import { ALL_WORDS, BANDS, sentenceOf, wordsForVillage, type Word } from "./words";
 import { T, chestLine, pieceLine, touchLine, upgradeLine, winLine } from "./spoken";
-import { canTravelOn, claimDaily, commit, currentUnit, ladder, markSeen, masteredCount, record, resetAll, route, S, setNoNew, stationProgress, teachSet, unlockedCount, weakWords, type Gear } from "./store";
+import { canTravelOn, commit, currentUnit, ladder, markSeen, masteredCount, record, resetAll, route, S, setNoNew, stationProgress, teachSet, unlockedCount, weakWords, type Gear } from "./store";
 import { HERO_STAGES, heroStageOf, stageLine } from "./herostage";
 import { MATERIALS, MAX_TIER, PIECES, PIECE_BY_ID, check, costOf, gift, goalNeed, perks, setBonus, tierOf, upgradable, upgrade } from "./armor";
 import { person, pilgrimLook, SKINS, backdrop } from "./draw";
 import { hasClip, speakSpanish, stopSpeaking, setClipRate, warmVoice } from "~/lib/voice";
 import { annotateSpeakable, sayTarget } from "./speakable";
+import { AlbumPanel, ChestReveal, ExitHook, GoldenRibbon, Letter, LeaguePanel, ParentPanel, RestPanel, Toasts, VisitorPanel, limitReached, themedWords, useToasts } from "./EngageUI";
+import { beginGame, finishGame, setGames } from "./engage/bridge";
+import { VIS } from "./engage/lines";
+import { visit as dailyVisit } from "./engage/daily";
+import { openGrantedChest, type Summary } from "./engage/director";
+import { E as engageState, resetEngage, saveEngage } from "./engage/state";
+import type { Grant } from "./engage/rewards";
+import type { VisitorId } from "./engage/surprise";
 
 const FRIENDLY = ["parejas", "conecta", "carriles", "piedras", "bandejas"];
 type Screen = "boot" | "title" | "hub" | "play" | "result" | "village";
@@ -63,7 +71,19 @@ export function QuestApp(): ReactNode {
   const levelPicked = useRef(false);
   const roadRef = useRef<number | null>(null);
   const [barrier, setBarrier] = useState<number | null>(null);
-  const [daily, setDaily] = useState<{ streak: number; coins: number; chest: boolean } | null>(null);
+  const [daily, setDaily] = useState<{ days: number; coins: number; chest: boolean; rested: boolean } | null>(null);
+  // engagement layer (docs/DESIGN-ENGAGEMENT.md)
+  const [chestQ, setChestQ] = useState<Extract<Grant, { type: "chest" }>[]>([]);
+  const [summary, setSummary] = useState<Summary | null>(null);
+  const [album, setAlbum] = useState(false);
+  const [league, setLeague] = useState(false);
+  const [parent, setParent] = useState(false);
+  const [rest, setRest] = useState(false);
+  const [visitor, setVisitor] = useState<VisitorId | null>(null);
+  const [visitorOpen, setVisitorOpen] = useState(false);
+  const [letter, setLetter] = useState(false);
+  const [featuredNow, setFeaturedNow] = useState(false);
+  const toasts = useToasts(say);
   const dailyChecked = useRef(false);
   const [teach, setTeach] = useState<{ words: Word[]; game: string; level?: number } | null>(null);
   const [taught, setTaught] = useState<number>(-1); // how many of the lesson cards have been revealed so far
@@ -93,7 +113,7 @@ export function QuestApp(): ReactNode {
     roadRef.current = null;
     setBarrier(null);
     setTeach(null);
-    if (!dailyChecked.current) { dailyChecked.current = true; const d = claimDaily(); if (d) { setDaily(d); window.setTimeout(() => say(T.daily), 400); } }
+    if (!dailyChecked.current) { dailyChecked.current = true; const d = dailyVisit(); if (d) { S().coins += d.coins; commit(); setDaily({ days: d.days, coins: d.coins, chest: d.chest.length > 0, rested: d.returned }); window.setTimeout(() => say(T.daily), 400); } if (limitReached()) setRest(true); }
     returnVillage.current = null;
     setVill(null);
     setMissionsOpen(false);
@@ -137,14 +157,16 @@ export function QuestApp(): ReactNode {
     setDpadOn(!!def.dpad);
     setScreen("play");
     setHud(null);
+    setGames(GAMES.map((g) => g.id));
+    const info = beginGame(id, !!def.exam);                // engagement layer: golden hour, featured game, surprise visitor, warm-up window
+    setFeaturedNow(info.featured); setSummary(null); setChestQ([]); setVisitor(info.visitor); setVisitorOpen(false);
+    if (info.golden) window.setTimeout(() => say(T.goldenHour), 500);
     new Session(e, def, {
       prompt: (p) => setPrompt(p),
       hud: (h) => setHud(h),
       finish: (r) => {
         const s = S();
         const first = !(s.plays[id] > 0);
-        const first3 = r.stars >= 3 && (s.stars[id] ?? 0) < 3;
-        const had3 = (s.stars[id] ?? 0) >= 3;
         s.coins += r.coins;
         s.stars[id] = Math.max(s.stars[id] ?? 0, r.stars);
         s.plays[id] = (s.plays[id] ?? 0) + 1;
@@ -153,19 +175,14 @@ export function QuestApp(): ReactNode {
         const lr = levelRef.current;
         if (lr && r.win) { const sid = STATIONS[lr.station].id, key = stationLevelKey(sid, lr.game, lr.level), cl = (s.cleared ??= {}); cl[key] = Math.max(cl[key] ?? 0, r.stars); cl[sid] = Math.max(cl[sid] ?? 0, r.stars); }
         if (id === "aventura" && r.win) { const lk = levelKey(sel.world, sel.level), lv = (s.lv ??= {}); lv[lk] = Math.max(lv[lk] ?? 0, Math.max(1, r.stars)); }
-        // 🎁 a treasure chest for a perfect game: always the first perfect in each game, later now and then
+        // 🎁 the engagement layer decides every reward: miles, the first-clear / personal-best chest, the exit hook (docs/DESIGN-ENGAGEMENT.md)
         let chest: { es: string; en: string } | undefined;
         let pendingSay = "";
-        if (!def.exam && r.win && r.stars >= 3 && (first3 || (had3 && Math.random() < 0.1))) {
-          s.chests = (s.chests ?? 0) + 1;
-          const can = PIECES.filter((p) => tierOf(p.id) < MAX_TIER);
-          if (s.stage >= 1 && can.length && Math.random() < 0.55) {
-            const p = can[Math.floor(Math.random() * can.length)], tier = gift(p.id);
-            chest = { es: `¡Cofre del tesoro! ${p.es} sube a ${MATERIALS[tier - 1].name}`, en: `Treasure chest! ${p.en} rises to ${MATERIALS[tier - 1].name}` };
-            setForge({ piece: p.id, tier, chest: true });
-            pendingSay = chestLine(p.es, MATERIALS[tier - 1].es);
-          } else { s.coins += 15; chest = { es: "¡Cofre del tesoro! +15 monedas", en: "Treasure chest! +15 coins" }; pendingSay = T.chestCoins; }
-        }
+        const lvl = id === "aventura" ? sel.world * LEVELS_PER_WORLD + sel.level + 1 : lr?.level ?? 1;
+        const fin = finishGame({ game: id, level: lvl, win: r.win, stars: r.stars, score: r.score, goal: r.goal, progress: r.progress });
+        setSummary(fin.summary);
+        const chests = fin.summary.rewards.filter((g): g is Extract<Grant, { type: "chest" }> => g.type === "chest");   // first-clear / personal-best / full camp bar (each opened with the cue-then-reveal screen)
+        if (chests.length) { setChestQ(chests); pendingSay = T.chestFound; }
         commit();
         setResult({ ...r, gameId: id, first, chest });
         setScreen("result");
@@ -245,7 +262,13 @@ export function QuestApp(): ReactNode {
       arrive: (i: number) => arrive(i), learn: (i: number) => { for (const w of stationWords(i)) { record(w.id, true); record(w.id, true); } hub.current?.refresh(); }, villages: VILLAGES, stations: STATIONS, route: () => route(), openStation: (i: number) => { hub.current?.setFrozen(true); setStation(i); atRef.current = i; }, travel: (k: number) => { startRoad(k); },
       pickLevel: (w: number, n: number) => { sel.world = w; sel.level = n; levelPicked.current = true; startGame("aventura"); },
       unlockAll: () => { ALL_WORDS.forEach((w) => { for (let i = 0; i < 3; i++) record(w.id, true); }); S().route = 40; hub.current?.setRoute(40); },
-      road: (k: number) => startRoad(k), closeAll: () => { setSettings(false); setShop(false); setPath(false); setMissionsOpen(false); setForge(null); setDaily(null); setTeach(null); setBarrier(null); setCross(null); setCeleste(false); setDialog(null); setWorldMap(false); setResult(null); setPicker(false); hub.current?.setFrozen(false); }, uiLines: () => (box.current ? [...new Set(annotateSpeakable(box.current))] : []), hasClip, lesson: (g: string) => playWithLesson(g), setRoute: (r: number) => { S().route = r; hub.current?.setRoute(r); },
+      engage: (k: string, v?: string) => {   // QA hook (scripts/ui-audit.cjs): open each engagement screen
+        if (k === "album") setAlbum(true); else if (k === "league") setLeague(true); else if (k === "parent") setParent(true); else if (k === "rest") setRest(true);
+        else if (k === "letter") setLetter(true); else if (k === "daily") setDaily({ days: 3, coins: 20, chest: true, rested: true });
+        else if (k === "chest") { setScreen("result"); setChestQ([{ type: "chest", kind: v === "camp" ? "camp" : "milestone", reason: "qa" }]); }
+        else if (k === "visitor") { setScreen("result"); setVisitor((v ?? "mercader") as VisitorId); setVisitorOpen(true); }
+      },
+      road: (k: number) => startRoad(k), closeAll: () => { setSettings(false); setShop(false); setPath(false); setMissionsOpen(false); setForge(null); setDaily(null); setTeach(null); setBarrier(null); setCross(null); setCeleste(false); setDialog(null); setWorldMap(false); setResult(null); setPicker(false); setAlbum(false); setLeague(false); setParent(false); setRest(false); setChestQ([]); setVisitorOpen(false); setLetter(false); hub.current?.setFrozen(false); }, uiLines: () => (box.current ? [...new Set(annotateSpeakable(box.current))] : []), hasClip, lesson: (g: string) => playWithLesson(g), setRoute: (r: number) => { S().route = r; hub.current?.setRoute(r); },
     };
     return () => { e.stop(); eng.current = null; };
   }, [goHub, startGame]);
@@ -285,6 +308,26 @@ export function QuestApp(): ReactNode {
 
   // ---------------------------------------------------------------- helpers
   const s = S();
+  /** A chest's armor piece goes through the existing forge (armor only helps PLAY, never learning). */
+  const giveGear = () => {
+    const s = S(), can = PIECES.filter((p) => tierOf(p.id) < MAX_TIER);
+    s.chests = (s.chests ?? 0) + 1;
+    if (s.stage >= 1 && can.length) { const p = can[Math.floor(Math.random() * can.length)], tier = gift(p.id); setForge({ piece: p.id, tier, chest: true }); say(chestLine(p.es, MATERIALS[tier - 1].es)); }
+    else { s.coins += 15; say(T.chestCoins); }
+    commit();
+  };
+  /** A visitor's button: themed visitors start a gentle game with their word set; the others open their screen. */
+  const visitorGo = (id: VisitorId) => {
+    setVisitorOpen(false);
+    if (id === "mercader") { setVisitor(null); goHub(); window.setTimeout(() => setAlbum(true), 300); return; }
+    if (id === "mensajero") { setVisitor(null); setLetter(true); return; }
+    if (id === "dorada") { setVisitor(null); setPicker(true); return; }
+    const ids = themedWords(id, ALL_WORDS);
+    const ws = ALL_WORDS.filter((w) => ids.includes(w.id));
+    engageState().flags[id === "tormenta" ? "storm" : "lost"] = 1; saveEngage();
+    setVisitor(null);
+    startGame(FRIENDLY[Math.floor(Math.random() * FRIENDLY.length)], ws.length >= 4 ? ws : undefined);
+  };
   const suggestions = GAMES.filter((g) => g.id !== curGame)
     .sort((a, b) => (s.last[a.id] ?? 0) - (s.last[b.id] ?? 0))
     .slice(0, 4);
@@ -348,6 +391,11 @@ export function QuestApp(): ReactNode {
                   <button aria-label="Armadura" className={`${BTN2} relative !rounded-full !p-1 !text-[30px] ${upgradable().length ? "animate-pulse ring-4 ring-amber-300" : "ring-2 ring-amber-300"}`} onClick={() => { setShop(true); hub.current?.setFrozen(true); say(T.armor); }}><HeroPic face className="h-[48px] w-[48px] rounded-full" />{upgradable().length ? <span className="absolute -right-1 -top-2 rounded-full bg-amber-400 px-1.5 text-[16px] font-extrabold text-amber-950">⬆</span> : null}</button>
                   <button aria-label="Ajustes" className={`${BTN2} !px-4 !py-2 !text-[30px]`} onClick={() => { setSettings(true); hub.current?.setFrozen(true); }}>⚙️</button>
                 </div>
+                <div className="absolute right-3 top-[88px] flex flex-col gap-2">
+                  <button aria-label="Álbum" className={`${BTN2} !rounded-full !p-2 !text-[28px]`} onClick={() => { setAlbum(true); hub.current?.setFrozen(true); say(T.album); }}>📖</button>
+                  {engageState().parent.competition && <button aria-label="Liga" className={`${BTN2} !rounded-full !p-2 !text-[28px]`} onClick={() => { setLeague(true); hub.current?.setFrozen(true); say(T.league); }}>🏆</button>}
+                  <div className="rounded-full bg-white/85 px-2 py-1 text-center text-[16px] font-extrabold text-amber-700 shadow" title="millas">🥾 {Math.round(engageState().miles)}</div>
+                </div>
                 {PIECES.some((d) => tierOf(d.id) > 0) && (
                   <div aria-label="Mi armadura" className="pointer-events-none absolute left-2 top-[88px] flex flex-col gap-1 rounded-2xl bg-slate-900/45 p-1">
                     {PIECES.map((d) => { const t = tierOf(d.id); return (
@@ -397,6 +445,21 @@ export function QuestApp(): ReactNode {
             )}
 
             {/* ------------------------------------------------ RESULT */}
+            {screen === "play" && <Toasts items={toasts} />}
+            {screen === "play" && <GoldenRibbon />}
+            {screen === "play" && featuredNow && <div className="pointer-events-none absolute right-3 top-[150px] z-20 rounded-full bg-fuchsia-500 px-3 py-1 text-[20px] font-extrabold text-white shadow">⭐ ×2</div>}
+            {album && <AlbumPanel route={route()} say={say} onClose={() => { setAlbum(false); hub.current?.setFrozen(false); }} />}
+            {league && <LeaguePanel say={say} onClose={() => { setLeague(false); hub.current?.setFrozen(false); }} />}
+            {parent && <ParentPanel onClose={() => { setParent(false); hub.current?.setFrozen(false); }} />}
+            {rest && <RestPanel onParent={() => { setRest(false); setParent(true); }} onClose={() => setRest(false)} />}
+            {screen === "result" && chestQ.length > 0 && (
+              <ChestReveal key={chestQ.length} grant={chestQ[0]} onOpen={() => { const c = openGrantedChest(chestQ[0]); say(T.chestOpen); return c; }}
+                onClose={(contents) => { if (contents.some((g) => g.type === "gear")) giveGear(); setChestQ((q) => q.slice(1)); }} />
+            )}
+            {screen === "result" && chestQ.length === 0 && visitorOpen && visitor && (
+              <VisitorPanel id={visitor} say={say} onClose={() => setVisitorOpen(false)} onGo={() => visitorGo(visitor)} />
+            )}
+            {letter && <Letter onClose={() => setLetter(false)} />}
             {screen === "result" && result && (
               <Panel>
                 <div className="text-center">
@@ -411,6 +474,8 @@ export function QuestApp(): ReactNode {
                     {s.stage < 1 ? "Con las monedas comprarás armadura. Primero llega a la Cruz." : "Con las monedas compras armadura en 🛡️."}
                   </div>
                   <Gloss en={s.stage < 1 ? "Coins buy armor. First reach the Cross." : "Coins buy armor at 🛡️."} />
+                  {summary && <ExitHook summary={summary} />}
+                  {visitor && !visitorOpen && chestQ.length === 0 && <button className={`${btn} mt-2 animate-bounce bg-indigo-500 text-white`} onClick={() => setVisitorOpen(true)}>{VIS[visitor].icon} {VIS[visitor].es}</button>}
                 </div>
                 <div className="mt-3 text-[22px] font-bold text-slate-500">Palabras que practicaste:</div>
                 <div className="mt-1 flex max-h-[200px] flex-wrap justify-center gap-2 overflow-y-auto">
@@ -454,10 +519,11 @@ export function QuestApp(): ReactNode {
                   <div className="text-[76px]">🎁</div>
                   <div className="text-[40px] font-extrabold text-slate-800">¡Regalo del día!</div>
                   <Gloss en="Daily gift!" />
-                  <div className="mt-2 text-[34px] font-extrabold text-orange-600">🔥 {daily.streak} {daily.streak === 1 ? "día" : "días"} seguidos</div>
+                  <div className="mt-2 text-[34px] font-extrabold text-orange-600">📅 Día <span className="tabular-nums">{daily.days}</span></div>
+                  {daily.rested && <div className="text-[24px] font-bold text-indigo-700">🏕️ Descansaste bien. ¡Bienvenido de vuelta!<Gloss en="You rested well. Welcome back!" /></div>}
                   <div className="mx-auto mt-2 w-fit rounded-2xl bg-amber-100 px-6 py-2 text-[32px] font-extrabold text-amber-700">+{daily.coins} 🪙</div>
-                  {daily.chest && <div className="mx-auto mt-2 w-fit rounded-2xl bg-fuchsia-100 px-4 py-2 text-[24px] font-extrabold text-fuchsia-700">🎁 ¡Cofre del tesoro de la semana!</div>}
-                  <div className="mt-2 text-[20px] font-semibold text-slate-500">Vuelve mañana para mantener tu racha.</div>
+                  {daily.chest && <div className="mx-auto mt-2 w-fit rounded-2xl bg-fuchsia-100 px-4 py-2 text-[24px] font-extrabold text-fuchsia-700">🎁 ¡Una carta nueva en tu álbum!<Gloss en="A new card in your album!" /></div>}
+                  <div className="mt-2 text-[20px] font-semibold text-slate-500">Cada día que vienes suma. Nunca se pierde nada.<Gloss en="Every day you come adds up. Nothing is ever lost." /></div>
                   <div className="mt-4"><button className={BTN1} onClick={() => { setDaily(null); re(); }}>¡Gracias! ▶</button></div>
                 </div>
               </Panel>
@@ -719,7 +785,8 @@ export function QuestApp(): ReactNode {
                 </div>
                 <div className="mt-4 text-center text-[14px] leading-tight text-slate-500">Pictogramas: ARASAAC (arasaac.org), autor Sergio Palao, propiedad del Gobierno de Aragón — licencia CC BY-NC-SA 4.0. Uso no comercial.</div>
                 <div className="mt-4 flex justify-center gap-3">
-                  <button className={`${btn} bg-rose-100 text-rose-700 !text-[20px]`} onClick={() => { if (confirm("¿Borrar todo el progreso?")) { resetAll(); setSettings(false); window.location.reload(); } }}>Borrar progreso</button>
+                  <button className={`${btn} bg-rose-100 text-rose-700 !text-[20px]`} onClick={() => { if (confirm("¿Borrar todo el progreso?")) { resetAll(); resetEngage(); setSettings(false); window.location.reload(); } }}>Borrar progreso</button>
+                  <button className={`${BTN2} !text-[22px]`} onClick={() => { setSettings(false); setParent(true); }}>👪 Padres</button>
                   <button className={BTN1} onClick={() => { setSettings(false); hub.current?.setFrozen(false); }}>Listo</button>
                 </div>
               </Panel>

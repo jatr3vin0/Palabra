@@ -7,6 +7,7 @@
 import { ALL_WORDS, BY_ID, MUNDO, UNIT_BY_ID, UNITS, type Unit, type Word } from "./words";
 import { GAP, MASTERED_BOX, isNew, newCard, newPerTen, plan as srsPlan, review, stageOf as cardStage, type Card } from "./srs";
 import { STATION_COUNT, stationWords, unlockedWords } from "./stations";
+import { warm as warmUp } from "./engage/director";
 
 export type Rec = Card; // one card per word (src/quest/srs.ts) — shared by EVERY game; armor perks never touch it
 export type Gear = "belt" | "breastplate" | "shoes" | "shield" | "helmet" | "sword";
@@ -208,7 +209,7 @@ export function pickWords(n: number, from: Word[] = pool(), exclude: string[] = 
   const cand = from.filter((w) => !exclude.includes(w.id) && w.es.length <= 22 && w.en.length <= 26);
   const byId = new Map(cand.map((w) => [w.id, w]));
   const clash = (a: Word, b: Word) => a.es.toLowerCase() === b.es.toLowerCase() || a.en.toLowerCase() === b.en.toLowerCase() || (!!a.emoji && a.emoji === b.emoji);
-  const ids = srsPlan({ n: Math.min(cand.length, n * 3), now: Date.now(), cards: rec, pool: cand.map((w) => w.id), current: introQueue().map((w) => w.id).filter((id) => byId.has(id)), maxNew: noNew ? 0 : 3 });
+  const ids = srsPlan({ n: Math.min(cand.length, n * 3), now: Date.now(), cards: rec, pool: cand.map((w) => w.id), current: introQueue().map((w) => w.id).filter((id) => byId.has(id)), maxNew: noNew ? 0 : 3, warm: warmUp() });
   const out: Word[] = [];
   for (const id of ids) { const w = byId.get(id)!; if (out.length < n && !out.some((o) => clash(o, w))) out.push(w); }
   // top up with random distinct words (distractors) if the plan did not yield enough

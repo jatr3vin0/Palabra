@@ -17,7 +17,7 @@ export type WordX = {
   resc?: 1;         // rescued: conquered after ≥ rescueMisses misses → a personal golden
   col?: 1;          // card collected into the album
 };
-export type Visitor = { id: string; seed: number; at: number } | null;
+export type Visitor = { id: string; seed: number; at: number; tgt?: string } | null;
 export type Engage = {
   v: 1;
   words: Record<string, WordX>;
@@ -49,6 +49,7 @@ export type Engage = {
   hist: Record<string, number>; // points earned per day (cap), "day" → n
   weekPts: { week: string; pts: number; last: number };    // this week's league points; last week's for the improvement stat
   prevWeekPts: number;
+  flags: Record<string, 1>;  // one-off achievements (e.g. storm explored)
 };
 export type Ghost = { name: string; look: number; pace: number; pts: number; id: string };
 export type League = { week: string; tier: number; ghosts: Ghost[]; rival: string | null; podium: string[]; lastResult?: { week: string; rank: number; promoted: boolean | null; tier: number } };
@@ -58,7 +59,7 @@ const fresh = (): Engage => ({
   v: 1, words: {}, sinceDrop: 0, ink: 0, miles: 0, milesTotal: 0, chestsOpened: 0, days: 0, sessions: 0, sessionsToday: { day: "", n: 0 },
   goldenUntil: 0, gh: { day: "", given: false }, wod: { day: "", id: "", got: false }, wodWeek: { week: "", days: [] }, badges: [], setsDone: [], titles: [], shelf: [],
   pb: {}, cleared: [], nextSurprise: 2, visitor: null, weekMastered: { week: "", ids: [] }, league: null,
-  parent: { competition: true, ghosts: true, limitMin: CFG.parent.defaultSessionLimitMinutes }, hist: {}, weekPts: { week: "", pts: 0, last: 0 }, prevWeekPts: 0,
+  parent: { competition: true, ghosts: true, limitMin: CFG.parent.defaultSessionLimitMinutes }, hist: {}, weekPts: { week: "", pts: 0, last: 0 }, prevWeekPts: 0, flags: {},
 });
 let st: Engage | null = null;
 let clock: () => number = () => Date.now();
