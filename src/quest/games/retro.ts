@@ -1,5 +1,5 @@
 import { setPiece } from "./scenery";
-import { mission, onSurge, tier } from "./review";
+import { stageIndex, mission, onSurge, tier } from "./review";
 import { runner, oval, line, slab, ring } from "./field";
 import { backdrop, card, clamp, txt } from "../draw";
 import type { GameCtx, GameDef, Round } from "../engine";
@@ -20,7 +20,7 @@ export const barriles: GameDef = mission({
   dpad: true,
   make(ctx: GameCtx) {
     const scenery = setPiece("barriles");
-    const rank = tier(ctx);
+    const course=stageIndex(ctx), rank = tier(ctx);
     ctx.manualEnd = true;
     let ladderKit = true;
     let iron = false,
@@ -42,7 +42,7 @@ export const barriles: GameDef = mission({
       flawless = true;
     const stages = ["vigas", "cintas", "muelles", "remaches"];
     const GY = [930, 788, 646, 504, 362];
-    const LAD = [500 + rank * 28, 220 - rank * 28, 500 + rank * 28, 220 - rank * 28];
+    const LAD = [500 + rank * 28, 220 - rank * 28, 500 + rank * 28, 220 - rank * 28].map((x,i)=>x+Math.round(53*Math.sin(course*(1+i*.6))));
     onSurge(ctx, () => {
       for (const b of barrels) ctx.fx.burst(b.x, GY[b.L] - 30, "#ff8a42", 14);
       barrels.length = 0;
@@ -513,7 +513,7 @@ export const tuberias: GameDef = mission({
       T2 = 610,
       SX0 = 70,
       SX1 = 650;
-    const rank = tier(ctx);
+    const course=stageIndex(ctx), rank = tier(ctx);
     let restoreAt = 10000,
       charges = 3,
       phase = 0,
@@ -604,8 +604,8 @@ export const tuberias: GameDef = mission({
         }
     }
     let rewardPick = false;
-    const floodPhase = () => phase % 6 === 3;
-    const blackout = () => phase % 6 === 5;
+    const floodPhase = () => (phase + course) % 6 === 3;
+    const blackout = () => (phase + course) % 6 === 5;
     let rebounds = 0,
       comboKicks = 0;
     let bonusTime = 0,
@@ -726,7 +726,7 @@ export const tuberias: GameDef = mission({
         }
         const prevY = P.y;
         if (P.vy !== 0 || P.y < GROUND) {
-          P.vy += (phase % 4 === 0 ? 1640 : 1900) * dt;
+          P.vy += ((phase + course) % 4 === 0 ? 1640 : 1900) * dt;
           P.y += P.vy * dt;
           // head bump under a floor slab
           const head = P.y - 62;
@@ -884,7 +884,7 @@ export const tuberias: GameDef = mission({
         scenery(g, ctx.t);
         txt(
           g,
-          (phase % 4 === 0 ? "gravedad baja " : "fase ") +
+          ((phase + course) % 4 === 0 ? "gravedad baja " : "fase ") +
             phase +
             "    " +
             score +
@@ -1073,7 +1073,7 @@ export const comando: GameDef = mission({
     const modules = [3, 3, 5];
     const names = ["pulso", "ráfaga", "onda", "plasma"];
     const GROUND = 930;
-    const rank = tier(ctx);
+    const course=stageIndex(ctx), rank = tier(ctx);
     type Rb = { w: Word; x: number; y: number; vx: number; fly: boolean; dead: number; delay: number };
     const P = { x: 160, y: GROUND, vy: 0, inv: 0 };
     const bullets: Array<{ x: number; y: number; vx: number; vy: number; life: number; lock?: Rb }> = [];
@@ -1090,9 +1090,9 @@ export const comando: GameDef = mission({
       rb = rd.options.map((w: Word, i: number) => ({
         w,
         x: 760,
-        y: i % 2 ? 690 : GROUND,
+        y: (i+course) % 2 ? 690 : GROUND,
         vx: -(70 + (i % 3) * 14 + rank * 9),
-        fly: i % 2 === 1,
+        fly: (i+course) % 2 === 1,
         dead: 0,
         delay: i * (1.9 - 0.2 * rank),
       }));
@@ -1394,7 +1394,7 @@ export const comando: GameDef = mission({
             continue;
           }
           e.x += e.vx * dt;
-          if (e.fly) e.y = 690 + Math.sin(scroll / 40 + e.x * 0.01) * (22 + rank * 12);
+          if (e.fly) e.y = 690 + Math.sin(scroll / (40+course*2) + e.x * (0.01+course*.0008)) * (22 + rank * 12);
           // shot?
           for (let i = bullets.length - 1; i >= 0; i--) {
             const b = bullets[i];
