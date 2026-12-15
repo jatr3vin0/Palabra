@@ -98,10 +98,10 @@ export const selva = game(
           const p = f.spots[f.selected];
           line(g, 115, y - 40, 115 + shot * (p.x - 115), y - 40 + shot * (p.y - y + 40), "#ffec91", 9);
         }
-        for (const k of [-1, 1]) {
+        for (let k = -1; k <= 1; k += 2) {
           const b = 715 + k * 122;
           line(g, 210, b - k * 28, 210, b + k * 28, "white");
-          for (const h of [-1, 1]) line(g, 210, b + k * 28, 210 + h * 21, b, "white");
+          for (let h = -1; h <= 1; h += 2) line(g, 210, b + k * 28, 210 + h * 21, b, "white");
         }
       },
       auto: fire,

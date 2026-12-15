@@ -92,7 +92,11 @@ export class Field {
   answer(i: number) {
     if (i < 0 || this.pause || this.ctx.over) return;
     const p = this.spots[i];
-    this.ctx.answer(i === this.correct, p.x, p.y);
+    this.grade(i === this.correct, p.x, p.y);
+  }
+  grade(correct: boolean, x: number, y: number) {
+    if (this.pause || this.ctx.over) return;
+    this.ctx.answer(correct, x, y);
     this.pause = 1.05;
   }
   hurt(x: number, y: number) {
@@ -196,4 +200,11 @@ export function game(
       return f.scene(theme, build(f, c));
     },
   };
+}
+
+/** Compact live projectiles in place, without allocating an array every frame. */
+export function retain<T>(list: T[], keep: (item: T) => boolean) {
+  let count = 0;
+  for (let i = 0; i < list.length; i++) if (keep(list[i])) list[count++] = list[i];
+  list.length = count;
 }

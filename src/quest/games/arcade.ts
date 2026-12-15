@@ -165,7 +165,7 @@ export const ahorcado = game(
       if (!word.includes(ch)) {
         c.sfx("bad");
         c.fx.burst(360, 532, "#aaeaff", 7);
-        if (++miss === 5) f.answer((f.correct + 1) % f.spots.length);
+        if (++miss === 5) f.grade(false,360,525);
       } else {
         c.sfx("tick");
         for (let j = 0; j < word.length; j++) if (word[j] === ch) revealed[j] = ch;

@@ -228,7 +228,8 @@ export const excava = game(
           pump = Math.max(0, pump - dt);
           return;
         }
-        if (q.x !== x) x += clamp(q.x - x, -620 * dt, 620 * dt);
+        if (q.x !== x && y > 315) y = Math.max(315, y - dt * 500);
+        else if (q.x !== x) x += clamp(q.x - x, -620 * dt, 620 * dt);
         else if (y < q.y - 135) y = Math.min(q.y - 135, y + 450 * dt);
         else {
           pump += dt;
@@ -325,9 +326,9 @@ export const hamburguesa = game(
         }
       },
       paint(g) {
-        for (const a of [90, 630]) {
+        for (let a = 90; a <= 630; a += 540) {
           for (let j = 0; j < 15; j++) line(g, a - 23, 400 + j * 35, a + 23, 400 + j * 35, "#d29255");
-          for (const k of [-23, 23]) line(g, a + k, 395, a + k, 900, "#ffce78", 9);
+          for (let k = -23; k <= 23; k += 46) line(g, a + k, 395, a + k, 900, "#ffce78", 9);
         }
         for (let i = 0; i < f.spots.length; i++) {
           const p = f.spots[i],

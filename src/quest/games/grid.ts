@@ -90,7 +90,8 @@ export const bombas = game(
           if (open[i]) f.item(g, i, 70);
           else {
             slab(g, p.x - 60, p.y - 58, 120, 116, "#b96c33");
-            for (const k of [-1, 1]) line(g, p.x - k * 48, p.y - 48, p.x + k * 48, p.y + 48, "#f5bd74", 14);
+            for (let k = -1; k <= 1; k += 2)
+              line(g, p.x - k * 48, p.y - 48, p.x + k * 48, p.y + 48, "#f5bd74", 14);
             if (f.cursor === i || (c.hintOn && f.correct === i)) ring(g, p.x, p.y, 68, "#ffd755");
             if (fuse && f.selected === i) {
               oval(g, p.x, p.y, 37, 37, "#192139");

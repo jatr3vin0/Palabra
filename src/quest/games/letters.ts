@@ -64,7 +64,7 @@ function spelling(f: Field, c: GameCtx, cross: boolean): Stage {
     if (!ch) return;
     if (cross && ch !== answer[entry.length]) {
       c.sfx("bad");
-      if (++tries >= 3) f.answer((f.correct + 1) % f.spots.length);
+      if (++tries >= 3) f.grade(false, 360, 525);
       return;
     }
     entry += ch;
@@ -79,7 +79,7 @@ function spelling(f: Field, c: GameCtx, cross: boolean): Stage {
       return;
     }
     if (++tries >= 3) {
-      f.answer((f.correct + 1) % f.spots.length);
+      f.grade(false, 360, 525);
       return;
     }
     feedback = 1.45;
@@ -96,7 +96,7 @@ function spelling(f: Field, c: GameCtx, cross: boolean): Stage {
       // Picture/listening rounds begin with the staged choice before showing letters.
       choice = rd.mode === "w2p" || rd.mode === "w2e";
       for (let i = 0; i < f.spots.length; i++) {
-        f.at(i, 125 + 235 * i, 555);
+        f.at(i, 125 + 235 * i, 523);
         if (cross && i !== f.correct && jx < 0) {
           const candidate = text(rd.options[i].es);
           for (let j = 0; j < answer.length; j++) {
@@ -145,6 +145,16 @@ function spelling(f: Field, c: GameCtx, cross: boolean): Stage {
     paint(g) {
       slab(g, 23, 221, 674, 416, "#152743", 24);
       if (choice) {
+        // Preview the shape of the puzzle without exposing written answers.
+        if (cross) {
+          for (let k = -1; k <= 1; k++) {
+            cell(g, 360 + 57 * k, 321, 53, "", "#a7c8e8");
+            cell(g, 360, 321 + 57 * k, 53, "", k === 0 ? "#ffdf79" : "#75dfc7");
+          }
+        } else {
+          for (let k = -2; k <= 2; k++)
+            cell(g, 360 + 67 * k, 321, 61, "", k < 0 ? "#74dbac" : k === 0 ? "#ffce63" : "#617993");
+        }
         for (let i = 0; i < f.spots.length; i++) {
           slab(g, 39 + 235 * i, 424, 173, 194, "#366589");
           f.item(g, i);
