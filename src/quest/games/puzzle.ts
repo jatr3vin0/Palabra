@@ -260,6 +260,11 @@ function puzzle(v: Variant): GameDef {
       let hold:Piece|null=null,swapped=false,charged=false,chainDepth=0,combo=0,score=0,clears=0,spin=false,back=false,slow=0,panic=false
       const bag:number[]=[]
       function generate(){
+        if(v.id==="columnas"){
+          const p=v.make()
+          if(rank>0&&ri(7)===0)p.cells.push({dc:0,dr:2,cell:{k:ri(5),kind:"gem"}})
+          return p
+        }
         if(!v.rowShift)return v.make()
         if(!bag.length)for(let i=0;i<7;i++)bag.splice(ri(i+1),0,i)
         const k=bag.pop()!
@@ -332,6 +337,11 @@ function puzzle(v: Variant): GameDef {
         if(charged&&pid%2===0)slow=3
         if(pid%6===0&&charged)pending=true
         for (const q of p.cells) { const y = p.r + q.dr, x = p.c + q.dc; if (y >= 0 && y < R && x >= 0 && x < C) grid[y][x] = { ...q.cell, pid }; }
+        if(v.id==="columnas"&&pid%5===0&&charged){
+          const k=p.cells[0].cell.k
+          for(const row of grid)for(let i=0;i<C;i++)if(row[i]?.k===k){row[i]=null;score+=100}
+          settle(v,grid);ctx.fx.popup(360,455,"¡prisma!","#ffccff");ctx.fx.burst(360,500,"#c08bff",48);clears++
+        }
         piece = null;
         if(pending)sweep();
         ctx.fx.burst(BX+(p.c+.5)*cs,BY+(p.r+.5)*cs,"#ffad53",13);
@@ -444,6 +454,7 @@ function puzzle(v: Variant): GameDef {
           card(g,30,252,126,112,{fill:swapped?"#465167":"#266993",fill2:"#15213e",r:17})
           txt(g,"reserva",93,274,{size:18,color:"#fff"})
           if(hold)for(const q of hold.cells)drawCell(g,v,q.cell,74+q.dc*21,310+q.dr*21,21)
+          if(v.id==="columnas")txt(g,"↺",92,447,{size:58,color:"#fff",stroke:"#122341",sw:5})
           if(!charged&&phase==="place")for(let i=0;i<2;i++){
             const w=rd.options[i],x=port(i)
             card(g,x-73,547,146,145,{fill:"#fff",fill2:"#9ef5ef",r:36,glow:ctx.hintOn&&w===rd.target?"#ffb11b":undefined})
@@ -461,6 +472,7 @@ function puzzle(v: Variant): GameDef {
         down(p) {
           if (ctx.over) return;
           if(!piece||dropping)return
+          if(v.id==="columnas"&&p.x<160&&p.y>=380&&p.y<510){for(let j=1;j<piece.cells.length;j++)turn();return}
           if(p.x<165&&p.y<373){swap();return}
           if(!charged&&p.y>535&&p.y<706&&Math.abs(p.x-360)>187){
             const i=p.x<360?0:1
