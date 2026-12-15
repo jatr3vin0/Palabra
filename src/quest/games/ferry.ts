@@ -178,7 +178,9 @@ export function ferry(c: GameCtx, radio = false) {
       c.fx.burst(p.x, Y(0), "#ffe793", 16);
     } else if (!safe(p, t)) die(p.r < 4 ? "≈" : "✹");
   }
+  let stepSeconds=1/60;
   function update(dt: number) {
+    if(dt>0)stepSeconds=dt;
     if (c.over) return;
     dt *= c.speed;
     t += dt;
@@ -237,7 +239,8 @@ export function ferry(c: GameCtx, radio = false) {
   // Search reachable landing positions over time, including waits on moving supports.
   function solve() {
     if (delay || cool > 0 || c.over) return;
-    const period = (Math.ceil(0.23 / ((8 * c.speed) / 60)) * 8 * c.speed) / 60;
+    const stride=8*stepSeconds*c.speed;
+    const period=Math.ceil(.23/stride)*stride;
     let layer = [{ ...p, first: "" as Dir | "" }];
     for (let step = 0; step < 38; step++) {
       const next: typeof layer = [],
