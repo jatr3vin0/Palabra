@@ -1,3 +1,4 @@
+import { line, oval } from "./field";
 import { backdrop, card, clamp, emoji, lin, person, pilgrimLook, rr, shuffle, txt } from "../draw";
 import type { GameDef, Round } from "../engine";
 import { S } from "../store";
@@ -9,16 +10,21 @@ const look = () => pilgrimLook(S().gender, S().skin, S().stage, (S().gear ?? {})
 /* 19 ─ ESCALADA: bounce up the hill — land on the platform with your word ── */
 export const escalada: GameDef = {
   id: "escalada", mechanic: "doodle-climb", name: { es: "Sube la Colina", en: "Climb the Hill" }, icon: "⛰️",
-  howto: { es: "Mueve el dedo para guiar al peregrino. Salta a la piedra con la palabra correcta.", en: "Move your finger to steer the pilgrim. Jump onto the stone with the right word." },
-  goal: 6, theme: "desert",
+  howto: { es: "Guía al peregrino hasta la piedra correcta.", en: "Guide the pilgrim onto the matching stone." },
+  goal: 10, theme: "desert",
   make(ctx) {
     type Pl = { x: number; y: number; w?: Word; row: number; gone: number; done: boolean; wide?: boolean };
     const plats: Pl[] = [{ x: 360, y: 900, row: 0, gone: 0, done: true, wide: true }];
     const P = { x: 360, y: 880, vy: -1000, face: 1 };
-    let cam = 0, row = 0, rd!: Round, safe = { x: 360, y: 900 }, softMiss = 0;
+    let ready=0, keyboard=false, cam = 0, row = 0, rd!: Round, safe = { x: 360, y: 900 }, softMiss = 0;
     const rowY = (k: number) => 900 - k * 210;
     const genRow = () => {
-      row++;
+      row++; ready=2.65;
+      // Retire labels as soon as their round ends. Keep only the landing ledge.
+      for (let j=plats.length-1;j>=0;j--) {
+        if(plats[j].row<row-1||!plats[j].done) plats.splice(j,1);
+        else plats[j].w=undefined;
+      }
       softMiss = 0; // the first stray bounce on a wrong word in each row is free
       rd = ctx.round(3);
       const xs = shuffle([120, 360, 600]);
@@ -28,14 +34,16 @@ export const escalada: GameDef = {
     return {
       update(dt) {
         if (ctx.over) return;
-        let tx = ctx.ptr.x;
+        dt *= ctx.speed; ready-=dt;
+        let tx = keyboard ? P.x : ctx.ptr.x;
         if (ctx.held("left")) tx = P.x - 300;
         if (ctx.held("right")) tx = P.x + 300;
         const dx = clamp(tx - P.x, -950 * dt, 950 * dt);
         P.x = clamp(P.x + dx, 40, 680);
         if (Math.abs(dx) > 1) P.face = dx > 0 ? 1 : -1;
+        if(ready>0)return;
         const prev = P.y;
-        P.vy += 2200 * dt;
+        P.vy += 2010 * dt;
         P.y += P.vy * dt;
         if (P.vy > 0) {
           for (const pl of plats) {
@@ -43,8 +51,8 @@ export const escalada: GameDef = {
             if (prev <= pl.y + 2 && P.y >= pl.y && Math.abs(P.x - pl.x) < (pl.wide ? 400 : 82)) {
               P.y = pl.y; P.vy = -1050; ctx.sfx("jump");
               if (pl.w && !pl.done) {
-                if (pl.w.id === rd.target.id) { pl.done = true; safe = { x: pl.x, y: pl.y }; ctx.answer(true, pl.x, pl.y - 80); if (!ctx.over) genRow(); }
-                else { pl.gone = 1; ctx.answer(false, pl.x, pl.y - 80, undefined, softMiss++ === 0); }
+                if (pl.w.id === rd.target.id) { pl.done = true; safe = { x: pl.x, y: pl.y }; ctx.answer(true, pl.x, pl.y - cam - 80); if (!ctx.over) genRow(); }
+                else { pl.gone = .001; ctx.answer(false, pl.x, pl.y - cam - 80, undefined, softMiss++ === 0); }
               } else if (pl.done) safe = { x: pl.x, y: pl.y };
               break;
             }
@@ -68,8 +76,12 @@ export const escalada: GameDef = {
           }
           g.restore();
         }
+        if(ready>0) line(g,220,950,220+280*ready/2.65,950,"#ffd45e",8);
         person(g, P.x, P.y - cam + 4, 0.55, look(), ctx.t, { face: P.face, walk: 0.3 });
       },
+      dir(){keyboard=true;}, down(){keyboard=false;},move(){keyboard=false;},
+      dbg:()=>({P,cam,row,ready}),
+      hint(){ctx.sfx("flip");},
       solve() {
         const t = plats.find((p) => p.w && !p.done && p.gone === 0 && p.row === row && p.w.id === rd.target.id);
         return t ? { x: t.x, y: 700 } : undefined;
@@ -89,11 +101,11 @@ export const carriles: GameDef = {
     let gate: { y: number; rd: Round; done: boolean } | null = null;
     return {
       update(dt) {
-        px += (LX[lane] - px) * Math.min(1, dt * 14);
-        scroll += 330 * ctx.speed * dt;
+        dt *= ctx.speed; px += (LX[lane] - px) * Math.min(1, dt * 14);
+        scroll += 330 * dt;
         if (ctx.over) return;
         if (!gate) { wait -= dt; if (wait <= 0) gate = { y: 210, rd: ctx.round(3), done: false }; return; }
-        gate.y += 255 * ctx.speed * dt;
+        gate.y += 194 * dt;
         if (!gate.done && gate.y >= PY - 30) {
           gate.done = true;
           const ok = gate.rd.options[lane].id === gate.rd.target.id;
@@ -120,14 +132,17 @@ export const carriles: GameDef = {
             ctx.item(g, w, gate!.rd.mode, x, gy - 14 * big, 78 * big);
           });
         }
+        oval(g,px,PY+32,72,16,"#7cffff88");
         person(g, px, PY + 30, 0.9, look(), ctx.t, { walk: 1, face: 1 });
       },
-      down(p) { if (!ctx.over) lane = LX.reduce((b, x, i) => (Math.abs(x - p.x) < Math.abs(LX[b] - p.x) ? i : b), 0); },
-      dir(d) { if (d === "left") lane = Math.max(0, lane - 1); if (d === "right") lane = Math.min(2, lane + 1); },
+      down(p) { if (!ctx.over) ctx.sfx("tick"); if (!ctx.over) lane = LX.reduce((b, x, i) => (Math.abs(x - p.x) < Math.abs(LX[b] - p.x) ? i : b), 0); },
+      dir(d) { ctx.sfx("tick"); if (d === "left") lane = Math.max(0, lane - 1); if (d === "right") lane = Math.min(2, lane + 1); },
+      dbg:()=>({gate,lane}),
+      hint(){ctx.sfx("flip");},
       solve() {
         if (!gate || gate.done) return;
         const t = gate.rd.options.findIndex((w) => w.id === gate!.rd.target.id);
-        return { x: LX[t], y: 600 };
+        if(lane!==t)this.down?.({ x: LX[t], y: 600 });
       },
     };
   },
@@ -200,24 +215,25 @@ export const plinko: GameDef = {
 export const invasores: GameDef = {
   id: "invasores", mechanic: "invaders", name: { es: "Invasores de Palabras", en: "Word Invaders" }, icon: "👾",
   howto: { es: "Toca debajo del invasor con la palabra correcta. La nave dispara.", en: "Tap under the invader with the right word. Your ship fires." },
-  goal: 7, theme: "night",
+  goal: 9, theme: "night",
   make(ctx) {
     type Al = { w: Word; x0: number; y: number; dead: number; ph: number };
+    let elapsed=0, cursor=-1;
     let rd!: Round, al: Al[] = [], ship = 360, want: number | null = null, bullet: { x: number; y: number } | null = null, wait = 0;
-    const ax = (a: Al) => a.x0 + Math.sin(ctx.t * 0.9 + a.ph) * 46;
+    const ax = (a: Al) => a.x0 + (Math.abs(Math.floor(elapsed*3)%8-4)-2)*17;
     const spawn = () => {
-      rd = ctx.round(4);
-      al = rd.options.map((w, i) => ({ w, x0: 110 + i * 167, y: 285 + (i % 2) * 70, dead: 0, ph: i * 0.8 }));
+      rd = ctx.round(4); elapsed=0; cursor=-1; want=null; bullet=null;
+      al = rd.options.map((w, i) => ({ w, x0: 110 + i * 167, y: 290 + (i % 2) * 123, dead: 0, ph: i * 0.8 }));
     };
     spawn();
     return {
       update(dt) {
-        if (ctx.over) return;
+        if (ctx.over) return; dt*=ctx.speed; elapsed+=dt;
         if (wait > 0) { wait -= dt; if (wait <= 0) spawn(); return; }
         const tx = want ?? clamp(ctx.ptr.x, 50, 670);
         ship += clamp(tx - ship, -1900 * dt, 1900 * dt);
         if (want != null && Math.abs(ship - want) < 18 && !bullet) { bullet = { x: ship, y: 880 }; want = null; ctx.sfx("pop"); }
-        for (const a of al) { if (a.dead > 0) a.dead += dt; else a.y += 20 * ctx.speed * dt; }
+        for (const a of al) { if (a.dead > 0) a.dead += dt; else a.y += 27 * dt; }
         if (bullet) {
           bullet.y -= 1500 * dt;
           for (const a of al) if (!a.dead && Math.abs(bullet.x - ax(a)) < 62 && Math.abs(bullet.y - a.y) < 52) {
@@ -251,12 +267,16 @@ export const invasores: GameDef = {
         g.beginPath(); g.moveTo(0, -50); g.lineTo(34, 24); g.lineTo(0, 10); g.lineTo(-34, 24); g.closePath(); g.fill();
         g.fillStyle = "#ff6b6b"; g.beginPath(); g.moveTo(0, 14); g.lineTo(10, 38 + Math.sin(ctx.t * 30) * 4); g.lineTo(-10, 38 + Math.sin(ctx.t * 30) * 4); g.fill();
         g.restore();
-        txt(g, "Toca bajo el invasor", 360, 985, { size: 22, color: "rgba(255,255,255,.75)" });
+        if(cursor>=0) line(g,ax(al[cursor]),al[cursor].y+52,ax(al[cursor]),848,"#69eafc88",5);
       },
       down(p) { if (!ctx.over && wait <= 0 && !bullet) want = clamp(p.x, 50, 670); },
+      dir(d){cursor=(cursor+(d==="left"?3:1)+4)%4;ctx.sfx("tick");},
+      act(){if(cursor>=0)this.down?.({x:ax(al[cursor]),y:800});},
+      dbg:()=>({al,ship,bullet}),
+      hint(){ctx.sfx("flip");},
       solve() {
         const t = al.find((a) => a.w.id === rd.target.id && !a.dead);
-        return t && !bullet && wait <= 0 ? { x: ax(t), y: 700 } : undefined;
+        if (t && elapsed>2.3 && !bullet && wait<=0 && want===null)this.down?.({x:ax(t),y:700});
       },
     };
   },
@@ -266,10 +286,11 @@ export const invasores: GameDef = {
 export const honda: GameDef = {
   id: "honda", mechanic: "slingshot", name: { es: "La Honda de David", en: "David's Sling" }, icon: "🪨",
   howto: { es: "Jala la honda hacia atrás y suelta. Golpea la caja correcta.", en: "Pull the sling back and let go. Hit the right crate." },
-  goal: 6, theme: "meadow",
+  goal: 9, theme: "meadow",
   make(ctx) {
     type Cr = { w: Word; x: number; y: number; dead: number };
     const A = { x: 130, y: 790 }, G = 1300, K = 6.2, MAXP = 170;
+    let elapsed=0, index=0;
     let rd!: Round, crates: Cr[] = [], pull: { x: number; y: number } | null = null, rock: { x: number; y: number; vx: number; vy: number } | null = null, wait = 0;
     const sim = (vx: number, vy: number): Cr | null => {
       let x = A.x, y = A.y;
@@ -292,8 +313,8 @@ export const honda: GameDef = {
       return undefined;
     };
     const spawn = () => {
+      rd=ctx.round(3);elapsed=0;index=0;
       for (let attempt = 0; attempt < 40; attempt++) {
-        rd = ctx.round(3, { speak: attempt === 0 });
         crates = [];
         let t = 0;
         while (crates.length < 3 && t++ < 400) {
@@ -302,11 +323,15 @@ export const honda: GameDef = {
         }
         if (crates.length === 3 && findShot(crates.find((c) => c.w.id === rd.target.id))) break; // always a hittable target
       }
+      if(crates.length!==3||!findShot(crates.find(c=>c.w.id===rd.target.id))) {
+        crates=rd.options.map((w,i)=>({w,x:460+(i%2)*155,y:490+145*i,dead:0}));
+      }
       rock = null; pull = null;
     };
     spawn();
     return {
       update(dt) {
+        dt*=ctx.speed; elapsed+=dt;
         for (const c of crates) if (c.dead > 0) c.dead += dt;
         if (ctx.over) return;
         if (wait > 0) { wait -= dt; if (wait <= 0) spawn(); return; }
@@ -347,7 +372,7 @@ export const honda: GameDef = {
           }
         }
         if (rock) { g.fillStyle = "#8a8f9c"; g.beginPath(); g.arc(rock.x, rock.y, 20, 0, 6.283); g.fill(); }
-        txt(g, "Jala hacia atrás y suelta", 360, 985, { size: 22, color: "rgba(255,255,255,.9)", stroke: "rgba(30,60,30,.5)", sw: 5 });
+        if(rock)oval(g,rock.x-5,rock.y-6,7,5,"#fff9");
         person(g, A.x - 80, 928, 0.55, look(), ctx.t);
       },
       down(p) { if (!ctx.over && !rock && wait <= 0 && dist(p.x, p.y, A.x, A.y) < 150) pull = { x: p.x, y: p.y }; },
@@ -362,10 +387,13 @@ export const honda: GameDef = {
         if (d > 25) { const { vx, vy } = vel(pull); rock = { x: A.x, y: A.y, vx, vy }; ctx.sfx("pop"); }
         pull = null;
       },
+      dir(d){if(rock||wait>0)return;index=(index+(d==="left"||d==="up"?2:1))%3;pull=findShot(crates[index])??null;ctx.sfx("tick");},
+      act(){this.up?.(A);},dbg:()=>({rock,pull,crates}),
+      hint(){ctx.sfx("flip");},
       solve() {
-        if (rock || wait > 0) return;
+        if (rock || wait > 0 || elapsed<2.15) return;
         const p = findShot(crates.find((c) => c.w.id === rd.target.id && !c.dead));
-        return p ? { x: A.x, y: A.y, to: p } : undefined;
+        if(p){this.down?.(A);this.move?.(p);this.up?.(p);}
       },
     };
   },

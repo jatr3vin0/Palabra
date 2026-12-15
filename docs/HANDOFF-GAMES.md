@@ -123,15 +123,15 @@ Any new spoken text (game `name`, `howto`, prompt strings) must go through the v
 | serpiente | bot-pass | 10/10, 36s. Spaced tiles and listening window. |
 | empuja | bot-pass | 8/8, 31s. Resettable crate with staged destinations. |
 | laberinto | bot-pass | 9/9, 51s. All modes and survey time. |
-| simon | todo |  |
-| piedras | todo |  |
-| escalada | todo |  |
-| carriles | todo |  |
-| invasores | todo |  |
-| honda | todo |  |
-| comecocos | todo |  |
-| vuelo | todo |  |
-| ahorcado | todo |  |
+| simon | bot-pass | 8/8, 38s. Recall the pattern then answer. |
+| piedras | bot-pass | 8/8, 36s. Station vocabulary on moving stones. |
+| escalada | bot-pass | 10/10, 33s. Retire old labels between jumps. |
+| carriles | bot-pass | 8/8, 34s. Speed-scaled gates. |
+| invasores | bot-pass | 9/9, 31s. Marching ranks and keyboard aim. |
+| honda | bot-pass | 9/9, 32s. One prompt per layout. |
+| comecocos | built | Testing movement, new sprites and letter staging. |
+| vuelo | built | Testing movement, new sprites and letter staging. |
+| ahorcado | built | Testing movement, new sprites and letter staging. |
 | escuadron | todo |  |
 | meteoros | todo |  |
 | neon | todo |  |
