@@ -113,6 +113,8 @@ export const conecta: GameDef = mission({
     const cell=(x:number,y:number)=>x<40||x>=680||y<260||y>=900?-1:Math.floor((x-40)/unit)+size*Math.floor((y-260)/unit)
     const power=["#29e3c4","#ffae46","#87bcff","#fc86d5"]
     let rd:Round,route:number[][]=[],paths:number[][]=[],live=-1,night=0,freeze=0,bonus=0,board=0,wait=0,cut=false
+    const barriers=new Set<number>(),valves=new Map<number,number>()
+    let surge=0,load=0,count=0
     const ends=new Int16Array(N),owner=new Int16Array(N),paid=new Uint8Array(4)
     const last=(a:number[])=>a[a.length-1]
     function start(){
@@ -123,32 +125,44 @@ export const conecta: GameDef = mission({
         const row=Math.floor(i/size),col=row%2?size-1-i%size:i%size
         order.push(board%2?row*size+col:col*size+row)
       }
+      barriers.clear();valves.clear();load=count=surge=0
+      if(board%3===0)order.reverse()
+      if(board%3===2)for(let k=0;k<N;k++)order[k]=Math.floor(order[k]/size)*size+size-1-order[k]%size
+      if(board>1){
+        barriers.add(order.shift()!);barriers.add(order.pop()!)
+        for(const j of barriers)owner[j]=-2
+      }
       paths=[];route=[]
       for(let i=0;i<4;i++){
-        const a=order.slice(Math.floor(i*N/4),Math.floor((i+1)*N/4))
+        const a=order.slice(Math.floor(i*order.length/4),Math.floor((i+1)*order.length/4))
+        if(board>=3&&a.length>3)valves.set(a[2],a[1])
         route.push(a);paths.push([]);ends[a[0]]=i;ends[last(a)]=i+4
       }
     }
-    ctx.goal=Math.ceil(ctx.goal/4)*4;start();ctx.manualEnd=true
+    ctx.goal=Math.max(24,Math.ceil(ctx.goal/4)*4);start();ctx.manualEnd=true
     onSurge(ctx,()=>{freeze=12;night=0})
     function clear(i:number){
-      for(const j of paths[i])owner[j]=-1
+      for(const j of paths[i]){owner[j]=-1;count--}
       paths[i].length=0
     }
     function trace(j:number){
-      if(j<0||live<0)return
+      if(j<0||live<0||owner[j]===-2)return
       const i=live,p=paths[i],k=last(p)
       if(j===k)return
-      if(owner[j]===i){while(last(p)!==j)owner[p.pop()!]=-1;cut=true;return}
+      if(owner[j]===i){while(last(p)!==j){owner[p.pop()!]=-1;count--}cut=true;return}
       if(Math.abs(j%size-k%size)+Math.abs(Math.floor(j/size)-Math.floor(k/size))!==1)return
       if(owner[j]>=0)return
+      if(valves.has(j)&&valves.get(j)!==k){ctx.fx.popup(X(j),Y(j),"entrada","#ffc444");return}
       if(ends[j]>=0&&ends[j]!==i+4){
         if(ends[j]>=4){ctx.answer(false,X(j),Y(j),rd.options[i]);clear(i);live=-1;cut=true}
         return
       }
-      p.push(j);owner[j]=i
+      p.push(j);owner[j]=i;count++
       if(ends[j]===i+4){
-        if(!paid[i]){ctx.answer(true,X(j),Y(j),rd.options[i]);paid[i]=1;night=Math.max(0,night-.12)}
+        if(!paid[i]){
+          if(++load===3&&!cut){freeze=4;bonus++;ctx.extraCoins++;ctx.fx.popup(360,545,"¡cadena!","#fdc45c")}
+          if(load>=4&&surge>0&&cut)night+=.12
+          surge=2;ctx.answer(true,X(j),Y(j),rd.options[i]);paid[i]=1;night=Math.max(0,night-.12)}
         live=-1
         if(owner.indexOf(-1)<0&&paths.every((q,h)=>last(q)===last(route[h]))){
           if(!cut){bonus+=3;ctx.extraCoins+=3;ctx.fx.popup(360,520,"¡cadena! +3","#fff")}
@@ -162,22 +176,24 @@ export const conecta: GameDef = mission({
       if(i>=0&&i<4){
         if(live>=0&&live!==i)clear(live)
         if(paths[i].length)cut=true
-        clear(i);live=i;paths[i].push(j);owner[j]=i;ctx.say(rd.options[i].es)
+        clear(i);live=i;paths[i].push(j);owner[j]=i;count++;ctx.say(rd.options[i].es)
       }else trace(j)
     }
     return {
       update(dt){
         if(wait>0){if((wait-=dt)<=0){if(ctx.progress>=ctx.goal)ctx.finish(true);else start()}return}
-        if((freeze-=dt)<=0)night+=dt/(50+rank*5)
+        surge-=dt;if((freeze-=dt)<=0)night+=dt/(50+rank*5)
         if(night>=1){night=0;ctx.hurt(360,490)}
       },
       draw(g){
         g.fillStyle="#0b162e";g.fillRect(0,0,720,1000)
-        txt(g,wait>0?"¡luz!":owner.includes(-1)?"Luz   "+(N-owner.reduce((n,k)=>n+Number(k<0),0))+" / "+N+"    +"+bonus:"conecta",360,221,{size:26,color:"#b2ffed"})
+        txt(g,wait>0?"¡luz!":owner.includes(-1)?"Luz   "+count+" / "+(N-barriers.size)+"    +"+bonus:"conecta",360,221,{size:26,color:"#b2ffed"})
         for(let j=0;j<N;j++){
           const x=X(j),y=Y(j),e=ends[j]
           g.fillStyle=owner[j]>=0?"#244960":night>j/N?"#101b31":"#203256"
           rr(g,x-unit/2+2,y-unit/2+2,unit-4,unit-4,11);g.fill()
+          if(owner[j]===-2){g.fillStyle="#748392";g.fillRect(x-25,y-26,50,48);g.fillStyle="#0e2134";g.fillRect(x-11,y,22,22);continue}
+          if(valves.has(j)){const d=j-valves.get(j)!;txt(g,d===1?"→":d===-1?"←":d>0?"↓":"↑",x,y,{size:32,color:"#f4dd7b"})}
           if(e>=0){g.fillStyle=e<4?"#ffdc8c":"#e2f4ff";rr(g,x-unit*.46,y-unit*.46,unit*.92,unit*.92,14);g.fill()
             const w=rd.options[e%4];ctx.item(g,w,e<4?"p2w":w.emoji?"w2p":"w2e",x,y,unit*.59)}
         }
@@ -187,10 +203,17 @@ export const conecta: GameDef = mission({
           for(let h=0;h<a.length;h++){const j=a[h];g.lineTo(X(j),Y(j)+(ends[j]>=0?unit*.37:0))}
           g.stroke()
         }
+        if(load===3&&surge>0&&cut)txt(g,"¡sobrecarga!",360,914,{size:22,color:"#ff9e35"})
         g.fillStyle="#fc784d";g.fillRect(40,928,night*640,10)
       },
       down(p){begin(cell(p.x,p.y))},
-      move(p){if(ctx.ptr.down)trace(cell(p.x,p.y))},
+      move(p){if(ctx.ptr.down&&live>=0){
+        const j=cell(p.x,p.y),k=last(paths[live])
+        if(j>=0&&j!==k&&(j%size===k%size||Math.floor(j/size)===Math.floor(k/size))){
+          const inc=(j%size===k%size?size:1)*Math.sign(j-k)
+          for(let h=k+inc;h!==j+inc&&live>=0;h+=inc){trace(h);if(live>=0&&last(paths[live])!==h)break}
+        }
+      }},
       up(p){trace(cell(p.x,p.y))},
       hint(){freeze=6},
       solve(){
@@ -311,13 +334,15 @@ export const bandejas: GameDef = mission({
   goal: 10, theme: "sunset",
   make(ctx) {
     const rank=tier(ctx),timer=[0,0,0],suit=uniform()
+    ctx.goal=Math.max(ctx.goal,18)
+    let speed=1,counter=0,blocked=-1,day=0
     let wave:Round,hot=0,chain=0,cash=0,freeze=0,held=-1,arm=0,served=-1,elapsed=0,receipt=0
     const order=[0,1,2],qty=[1,1,1],x=[0,0,0],y=[0,0,0],age=[0,0,0]
     function deal(){
-      wave=ctx.round(3,{speak:false})
+      day++;blocked=day%3===0?1:-1;wave=ctx.round(3,{speak:false})
       order.splice(0,3,...shuffle([0,1,2]))
       for(let i=0;i<3;i++){
-        qty[i]=i>=ctx.goal-ctx.progress?0:1+(i===1?rank:0)
+        qty[i]=i>=ctx.goal-ctx.progress?0:Math.min(4,1+(i===1?rank:0)+((i+day)%3))
         timer[i]=1;age[i]=0
       }
       ctx.say(wave.options[0].es)
@@ -327,11 +352,12 @@ export const bandejas: GameDef = mission({
     function serve(i:number){
       const j=held;held=-1
       if(j<0||i<0||i>2||!qty[i]||!qty[j])return
+      if(i===blocked){blocked=-1;ctx.fx.burst(360,380,"#ffb142",26);ctx.sfx("pop");return}
       if(i!==j){chain=0;timer[i]=1;ctx.answer(false,120+i*240,355,wave.options[i]);arm=.5;return}
       if(age[j]>1){ctx.hurt(x[j],y[j]);age[j]=0;chain=0;return}
-      age[j]=0;served=i;arm=.65
+      age[j]=0;served=i;arm=.76/speed
       receipt=(timer[i]>.5?3:1)*(hot>0?2:1)*(chain>=4?2:1)
-      timer[i]=1;cash+=receipt
+      timer[i]=1;cash+=receipt;counter+=receipt
       if(--qty[i]===0){
         chain++;ctx.answer(true,120+i*240,385,wave.options[i]);ctx.extraCoins+=Math.floor(receipt/3)
         if(chain%4===0)freeze=4
@@ -347,7 +373,7 @@ export const bandejas: GameDef = mission({
             timer[j]-=dt*(hot?1.5:1)/(27-rank*3)
             if(timer[j]<=0){chain=0;timer.fill(1);age.fill(0);ctx.hurt(120+j*240,390);break}
           }
-          if(j!==held){
+          if(j!==held&&(freeze<=0||!y[j])){
             const k=order[j]
             x[j]=k===1?360-223*Math.sin(elapsed*.65):k===0?175+77*Math.sin(elapsed):545+77*Math.sin(elapsed)
             y[j]=k===1?820:606
@@ -369,6 +395,8 @@ export const bandejas: GameDef = mission({
           }
           if(served===i)txt(g,"+"+receipt,X,414,{size:42,color:"#ffdb62",stroke:"#34163d",sw:6})
         }
+        if(blocked>=0){card(g,265,319,190,130,{fill:"#8e533b",fill2:"#532735",r:15});txt(g,"¡quita!",360,385,{size:26,color:"#fff"})}
+        txt(g,"$"+counter+"   "+(speed===1?"brazo · 15":"rápido")+"        hielo · 9",360,953,{size:25,color:"#fff",stroke:"#152541",sw:6})
         for(let i=0;i<2;i++){
           card(g,8,510+i*215,704,190,{fill:"#384965",fill2:"#101825",r:28})
           for(let j=0;j<10;j++){g.fillStyle="#64859a";g.fillRect(22+j*67+((elapsed*105)%42)*(1-2*i)+22*i,538+i*215,5,135)}
@@ -382,12 +410,13 @@ export const bandejas: GameDef = mission({
       },
       down(p){
         if(arm>0)return
-        if(p.y<505){const i=Math.floor(p.x/240);if(held>=0)serve(i);else if(qty[i])ctx.say(wave.options[i].es);return}
+        if(p.y>=914){if(p.x<360&&counter>=15&&speed===1){speed=1.35;counter-=15;ctx.sfx("good")}else if(p.x>=360&&counter>=9){freeze=8;counter-=9;ctx.sfx("good")}return}
+        if(p.y<505){const i=Math.floor(p.x/240);if(i===blocked){blocked=-1;ctx.sfx("pop")}else if(held>=0)serve(i);else if(qty[i])ctx.say(wave.options[i].es);return}
         for(let i=0;i<3;i++)if(qty[i]&&Math.abs(x[i]-p.x)<92&&Math.abs(y[i]-p.y)<84){held=i;ctx.sfx("flip");break}
       },
       move(p){if(held>=0){x[held]=p.x;y[held]=p.y}},
       up(p){if(p.y<505)serve(Math.floor(p.x/240));else held=-1},
-      solve(){if(arm>0)return;const i=qty.findIndex(n=>n>0);if(i>=0)return{x:x[i],y:y[i],to:{x:120+i*240,y:340}}}
+      solve(){if(arm>0)return;if(blocked>=0)return{x:360,y:380};const i=qty.findIndex(n=>n>0);if(i>=0)return{x:x[i],y:y[i],to:{x:120+i*240,y:340}}}
     }
   },
 });
