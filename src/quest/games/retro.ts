@@ -135,12 +135,13 @@ export const barriles: GameDef = mission({
 });
 
 /* ───────────────────────────── TUBERIAS ───────────────────────────── */
-export const tuberias: GameDef = {
+export const tuberias: GameDef = mission({
   id: "tuberias", mechanic: "bump-floor", name: { es: "Tuberías y Tortugas", en: "Pipes & Turtles" }, icon: "🐢",
   howto: { es: "Salta bajo el piso o pisa a la tortuga para aturdirla. Luego patea la de la palabra correcta.", en: "Jump up under the floor or stomp a turtle to stun it. Then kick the one with the right word." },
   goal: 6, theme: "cave", dpad: true,
   make(ctx: GameCtx) {
     const GROUND = 930, T1 = 770, T2 = 610, SX0 = 70, SX1 = 650;
+    const rank=tier(ctx);
     type En = { w: Word; x: number; y: number; vx: number; vy: number; tier: number; stun: number; gone: number; flip: number; delay: number };
     const P = { x: 360, y: GROUND, vy: 0, inv: 0, face: 1 };
     let rd!: Round, en: En[] = [], wait = 0, botOn = false;
@@ -149,12 +150,13 @@ export const tuberias: GameDef = {
       rd = ctx.round(4);
       en = rd.options.map((w: Word, i: number) => {
         const left = i % 2 === 0, low = w.id === rd.target.id || i === 1;
-        const tier = low ? 1 : 2, sp = 120 * ctx.speed;
-        return { w, x: tier === 1 ? (left ? 110 : 610) : (left ? 190 : 530), y: (tier === 1 ? T1 : T2) - 40, vx: (left ? 1 : -1) * sp, vy: 0, tier, stun: 0, gone: 0, flip: 0, delay: i * 1.6 };
+        const tier = low ? 1 : 2, sp = (120+rank*9);
+        return { w, x: tier === 1 ? (left ? 110 : 610) : (left ? 190 : 530), y: (tier === 1 ? T1 : T2) - 40, vx: (left ? 1 : -1) * sp, vy: 0, tier, stun: 0, gone: 0, flip: 0, delay: i * (1.6-rank*.23) };
       });
     };
     spawn();
     const jump = () => { if (P.y >= GROUND - 0.5 && P.vy === 0) { P.vy = -760; ctx.sfx("jump"); } };
+    onSurge(ctx,()=>{for(const e of en)if(!e.gone){e.delay=0;e.flip=1;e.stun=5;e.vy=0;e.tier=1}P.inv=1.2});
     const surface = (e: En) => (e.tier === 2 ? T2 : e.tier === 1 ? T1 : GROUND);
     return {
       update(dt) {
@@ -188,7 +190,7 @@ export const tuberias: GameDef = {
           const head = P.y - 62;
           if (P.vy < 0 && P.x > SX0 - 10 && P.x < SX1 + 10 && head < T1 + 28 && prevY - 62 >= T1 + 28 - 1) {
             P.vy = 120; P.y = T1 + 28 + 62;
-            for (const e of en) if (!e.gone && e.tier === 1 && e.stun <= 0 && Math.abs(e.x - P.x) < 80) { e.stun = 5; e.vy = 0; e.tier = 1; e.flip = 1; ctx.sfx("pop"); }
+            for (const e of en) if (!e.gone && e.tier === 1 && e.stun <= 0 && Math.abs(e.x - P.x) < 80) { e.stun = 5-rank*.55; e.vy = 0; e.tier = 1; e.flip = 1; ctx.sfx("pop"); }
           }
           if (P.y >= GROUND) { P.y = GROUND; P.vy = 0; }
         }
@@ -200,7 +202,7 @@ export const tuberias: GameDef = {
             // a bumped turtle drops through the floor hatch to the ground, then lies still
             if (e.tier === 1) { e.vy += 1800 * dt; e.y += e.vy * dt; if (e.y >= GROUND - 40) { e.y = GROUND - 40; e.tier = 0; e.vy = 0; } }
             else { e.y = GROUND - 40; }
-            if (e.stun <= 0) { e.flip = 0; e.vx = (Math.random() < 0.5 ? -1 : 1) * 120 * ctx.speed; }
+            if (e.stun <= 0) { e.flip = 0; e.vx = (Math.random() < 0.5 ? -1 : 1) * (120+rank*9); }
             continue;
           }
           e.x += e.vx * dt;
@@ -211,7 +213,7 @@ export const tuberias: GameDef = {
           if (e.tier === 0 && (e.x < 20 || e.x > 700)) { e.x = e.vx > 0 ? 190 : 530; e.y = T2 - 40; e.tier = 2; e.vx = Math.abs(e.vx) * (e.vx > 0 ? 1 : -1); }
           if (e.tier === 0 && Math.abs(e.x - P.x) < 46 && P.y > e.y - 30) {
             // stomp: the pilgrim comes down on top
-            if (P.vy > 0 && P.y - 62 < e.y - 10) { e.stun = 5; e.flip = 1; P.vy = -420; ctx.sfx("pop"); }
+            if (P.vy > 0 && P.y - 62 < e.y - 10) { e.stun = 5-rank*.55; e.flip = 1; P.vy = -420; ctx.sfx("pop"); }
             else if (P.inv <= 0) { P.inv = 1.6; ctx.hurt(P.x, P.y - 40); }
           }
         }
@@ -220,8 +222,9 @@ export const tuberias: GameDef = {
           if (e.gone || e.delay > 0 || e.stun <= 0 || e.tier !== 0 || Math.abs(e.x - P.x) > 52 || Math.abs(e.y - (P.y - 40)) > 50) continue;
           e.gone = 0.001;
           const ok = e.w.id === rd.target.id;
-          ctx.answer(ok, e.x, e.y, e.w);
-          if (ok) { en.forEach((o) => { if (!o.gone) o.gone = 0.001; }); wait = 1; }
+          ctx.answer(ok, e.x, e.y, rd.target);
+          if (ok) { P.inv=2.3;en.forEach((o) => { if (!o.gone) o.gone = 0.001; }); wait = 1; }
+          break;
         }
       },
       draw(g) {
@@ -240,12 +243,17 @@ export const tuberias: GameDef = {
           g.globalAlpha = e.gone > 0 ? 1 - e.gone / 0.6 : 1;
           g.translate(e.x, e.y);
           if (e.stun > 0) { g.rotate(Math.PI); g.translate(0, -8); }
-          emoji(g, "🐢", 0, 0, 62);
+          g.scale(e.vx<0?-1:1,1);
+          oval(g,28,3,14,14,"#acd372");oval(g,33,0,4,5,"#152d39");
+          for(let j=-1;j<=1;j+=2)oval(g,j*18,18+Math.sin(ctx.t*11)*j*4,10,7,"#a4c56a");
+          oval(g,0,-2,32,22,"#173844");oval(g,0,-6,29,19,"#1e987b");
+          line(g,-23,-4,22,-4,"#a3daa5",3);line(g,-9,-19,5,9,"#a3daa5",3);
+          if(e.stun>0)ring(g,0,0,40,"#ffce51",Math.min(1,e.stun/5));
           g.restore();
           card(g, e.x - 48, e.y - 140, 96, 84, { fill: "#fff", fill2: "#e6f0ff", r: 14, alpha: e.gone > 0 ? 0.5 : 1, glow: ctx.hintOn && e.w.id === rd.target.id ? "#ffd93d" : undefined });
           ctx.item(g, e.w, rd.mode, e.x, e.y - 98, 38);
         }
-        if (P.inv <= 0 || Math.floor(ctx.t * 12) % 2 === 0) emoji(g, "🏃", P.x, P.y - 34, 64);
+        if (P.inv <= 0 || Math.floor(ctx.t * 12) % 2 === 0) runner(g,P.x,P.y,ctx.t);
       },
       dir(d) { if (d === "up") jump(); },
       act: jump,
@@ -253,7 +261,7 @@ export const tuberias: GameDef = {
       solve() { botOn = true; return undefined; },
     };
   },
-};
+});
 
 /* ───────────────────────────── COMANDO ───────────────────────────── */
 export const comando: GameDef = {
