@@ -1,0 +1,71 @@
+clínica|clinic|health
+caza|hunting|sport
+alegrar|to cheer up|feel
+ancho|wide|qual
+pasaje|passage; fare|trav
+huella|footprint, fingerprint|body
+soltar|to let go|act
+quinto|fifth|num
+quinta|fifth (feminine); country house|num
+cruel|cruel|faith
+malvado|wicked|faith
+maligno|evil|faith
+diabólico|devilish|faith
+soledad|loneliness|feel
+orilla|shore, bank|nat
+tristeza|sadness|feel
+cordero|lamb|ani
+anular|to cancel|act
+complicado|complicated|qual
+sincero|sincere|qual
+alegre|cheerful, happy|feel
+tumba|tomb, grave|faith
+oficio|trade, occupation|work
+acostar|to put to bed|act
+asco|disgust|feel
+colar|to strain|food
+giro|turn, spin|abs
+buque|ship|trav
+parado|stopped; unemployed|qual
+océano|ocean|nat
+enterrar|to bury|faith
+divertir|to entertain|feel
+cancha|court, field|sport
+informativo|news bulletin|tech
+pila|battery; pile|home
+vidrio|glass (material)|home
+ascender|to climb, to be promoted|act
+marino|sailor; marine|work
+helado|ice cream; frozen|food
+circulación|traffic, circulation|trav
+ficha|token, card, file|abs
+patente|license plate; patent|trav
+caña|cane; fishing rod|nat
+muñeca|doll; wrist|body
+aspirar|to inhale; to aspire|act
+micro|microphone; small bus|tech
+vago|lazy|qual
+celo|zeal; heat (animals)|abs
+funda|cover, case|home
+rastro|trail|nat
+muelle|dock; spring|trav
+simpático|nice, likeable|feel
+plaga|plague, pest|faith
+cría|young (animal)|ani
+bote|jar; small boat|trav
+solitario|lonely|feel
+dependiente|shop assistant|work
+pluma|feather, pen|ani
+criado|servant|work
+foco|spotlight; focus|home
+taco|taco; heel; plug|food
+zapatilla|slipper; sneaker|cloth
+vestuario|wardrobe; locker room|cloth
+portátil|laptop; portable|tech
+magdalena|muffin, cupcake|food
+quejarse|to complain|act
+carpa|tent; carp|trav
+paleta|palette; popsicle|food
+gamba|shrimp|food
+ave|bird|ani
+resto|rest, remainder|abs

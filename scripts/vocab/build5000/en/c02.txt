@@ -1,0 +1,413 @@
+informar|to inform|sch
+estilo|style|art
+entrada|entrance, ticket|place
+cuarto|room; quarter; fourth|home
+cuestión|question, matter|sch
+texto|text|sch
+histórico|historic|qual
+imaginar|to imagine|feel
+metro|meter; subway|trav
+posibilidad|possibility|abs
+época|era, period|time
+señalar|to point out|act
+acá|here (Latin America)|func
+encima|on top, above|func
+supuesto|supposed, assumption|func
+vía|way, road, track|trav
+extranjero|foreign; foreigner|trav
+actuar|to act|act
+motivo|reason, motive|abs
+directo|direct|qual
+soler|to usually do|act
+canal|channel, canal|tech
+sufrir|to suffer|feel
+propuesta|proposal|abs
+especialmente|especially|func
+preocupar|to worry|feel
+construcción|construction|home
+opción|option|abs
+perdido|lost|qual
+capacidad|ability, capacity|abs
+banda|band, gang, strip|art
+defensa|defense|faith
+propiedad|property|home
+personaje|character (in a story)|art
+colegio|school|sch
+descubrir|to discover|act
+conocimiento|knowledge|sch
+durar|to last|act
+robar|to steal|act
+energía|energy|nat
+adelante|forward, ahead|func
+mandar|to send, to command|act
+acceso|access|trav
+mejorar|to improve|act
+interesante|interesting|qual
+preferir|to prefer|feel
+versión|version|abs
+evento|event|time
+tecnología|technology|tech
+visita|visit|trav
+venta|sale|money
+escrito|written; writing|sch
+reducir|to reduce|act
+normal|normal|qual
+aplicar|to apply|act
+curso|course|sch
+original|original|qual
+especie|species, kind|ani
+legal|legal|law
+solución|solution|abs
+acompañar|to accompany|act
+encuentro|meeting, encounter|fam
+anunciar|to announce|act
+familiar|family (adj.); relative|fam
+comercial|commercial|money
+club|club|sport
+expresar|to express|act
+quitar|to remove, to take away|act
+simple|simple|qual
+mitad|half|num
+daño|damage, harm|abs
+proponer|to propose|act
+raro|strange, rare|qual
+esfuerzo|effort|abs
+gusto|taste, pleasure|feel
+disfrutar|to enjoy|feel
+particular|particular|qual
+cuánto|how much|func
+reunir|to gather|act
+culpa|guilt, blame|faith
+preparar|to prepare|act
+líder|leader|work
+deseo|wish, desire|feel
+pareja|couple, partner|fam
+elemento|element|nat
+depender|to depend|act
+ocasión|occasion|time
+reunión|meeting|work
+ciento|hundred|num
+sonar|to sound, to ring|act
+iniciar|to start|act
+origen|origin|abs
+merecer|to deserve|act
+marca|brand, mark|money
+crisis|crisis|abs
+artista|artist|art
+enfermedad|illness|health
+pago|payment|money
+activo|active|qual
+mente|mind|abs
+juez|judge|law
+aspecto|appearance, aspect|abs
+imposible|impossible|qual
+violencia|violence|abs
+abandonar|to abandon|act
+conjunto|group, set; outfit|abs
+alma|soul|faith
+elegir|to choose|act
+sentar|to seat, to sit|act
+sangre|blood|body
+riesgo|risk|abs
+consecuencia|consequence|abs
+territorio|territory|place
+don|gift; Mr. (title)|faith
+vino|wine|food
+exterior|outside, exterior|place
+victoria|victory|faith
+completar|to complete|act
+solamente|only, solely|func
+detalle|detail|abs
+marcha|march, walk|trav
+religioso|religious|faith
+controlar|to control|act
+género|gender, genre|abs
+respeto|respect|feel
+formación|training, formation|sch
+contrario|opposite|qual
+compra|purchase|money
+lleno|full|qual
+querido|dear, beloved|feel
+grado|degree, grade|sch
+objeto|object|home
+responsabilidad|responsibility|work
+repetir|to repeat|sch
+crítica|criticism, review|abs
+atacar|to attack|act
+lanzar|to throw, to launch|act
+responsable|responsible|qual
+atrás|behind, back|func
+costar|to cost|money
+víctima|victim|abs
+odio|hate|feel
+empleado|employee|work
+limitar|to limit|act
+presencia|presence|abs
+requerir|to require|act
+impuesto|tax|money
+científico|scientist; scientific|sch
+famoso|famous|qual
+enseñar|to teach, to show|sch
+contacto|contact|tech
+visitar|to visit|trav
+confirmar|to confirm|act
+apenas|barely, hardly|func
+materia|subject, matter|sch
+contener|to contain|act
+transporte|transport|trav
+causar|to cause|act
+figura|figure|art
+registro|register, record|work
+determinar|to determine|act
+falso|false|qual
+beneficio|benefit|abs
+correcto|correct|sch
+tirar|to throw, to pull|act
+importancia|importance|abs
+superar|to overcome|act
+destino|destiny, destination|trav
+esperanza|hope|faith
+periodista|journalist|work
+sentimiento|feeling|feel
+ambiente|environment, atmosphere|nat
+abogado|lawyer|work
+prensa|press|art
+pertenecer|to belong|act
+estación|station, season|trav
+independiente|independent|qual
+completo|complete, full|qual
+hogar|home|home
+estructura|structure|abs
+golpe|blow, hit|body
+provocar|to provoke, to cause|act
+jamás|never, ever|func
+exigir|to demand|act
+mínimo|minimum|num
+concepto|concept|abs
+parar|to stop|act
+enemigo|enemy|faith
+comprender|to understand|sch
+firmar|to sign|work
+salida|exit, departure|trav
+comentar|to comment|act
+cliente|customer|money
+amplio|wide, broad|qual
+temporada|season, period|time
+escena|scene|art
+saludo|greeting|sch
+distancia|distance|trav
+entrevista|interview|work
+básico|basic|qual
+doble|double|num
+excelente|excellent|qual
+reino|kingdom|faith
+tarea|task, homework|sch
+aprovechar|to take advantage of|act
+moderno|modern|qual
+describir|to describe|sch
+aumento|increase, raise|money
+protección|protection|faith
+recuperar|to recover|act
+generación|generation|fam
+positivo|positive|qual
+separar|to separate|act
+creación|creation|faith
+despertar|to wake up|act
+destruir|to destroy|act
+naturaleza|nature|nat
+copa|cup, glass; treetop|home
+detener|to stop, to arrest|act
+misión|mission|faith
+señora|lady, Mrs.|fam
+discurso|speech|sch
+herramienta|tool|work
+cercano|near, close|qual
+expresión|expression|sch
+grave|serious, grave|qual
+eliminar|to eliminate|act
+puro|pure|faith
+empleo|job, employment|work
+plazo|deadline, term|time
+característica|characteristic|abs
+pensamiento|thought|abs
+soldado|soldier|faith
+proteger|to protect|faith
+extraño|strange; stranger|qual
+doctor|doctor|health
+identificar|to identify|act
+diseño|design|art
+intento|attempt|abs
+enorme|enormous|qual
+escritor|writer|art
+agente|agent|work
+interno|internal|qual
+sección|section|abs
+sorprender|to surprise|feel
+pretender|to intend, to claim|act
+tradicional|traditional|qual
+conflicto|conflict|abs
+silencio|silence|feel
+confianza|trust, confidence|feel
+hambre|hunger|food
+método|method|sch
+duro|hard, tough|qual
+moral|moral; morale|faith
+habitante|inhabitant|fam
+agradecer|to thank, to be grateful|feel
+interesar|to interest|feel
+marcar|to mark, to dial|act
+faltar|to be missing, to lack|act
+cubrir|to cover|act
+ejercicio|exercise|sport
+década|decade|time
+frontera|border|trav
+inicio|start|time
+equivocar|to make a mistake|sch
+increíble|incredible|qual
+pelo|hair|body
+cuidar|to take care of|act
+bello|beautiful|qual
+carácter|character, personality|feel
+rato|a while, moment|time
+ordenar|to order, to tidy|act
+asumir|to assume|act
+surgir|to arise|act
+intención|intention|feel
+norma|rule, norm|law
+alemán|German|sch
+presión|pressure|abs
+batalla|battle|faith
+cita|appointment, quote|time
+gasto|expense|money
+peligro|danger|faith
+gratis|free (no cost)|money
+crédito|credit|money
+costo|cost|money
+extremo|extreme; end|qual
+cadena|chain|home
+prestar|to lend|money
+clave|key, code|tech
+listo|ready, smart|qual
+conducir|to drive, to lead|trav
+límite|limit|abs
+sencillo|simple, easy|qual
+colocar|to place|act
+molestar|to bother|feel
+archivo|file|tech
+crecimiento|growth|nat
+invitar|to invite|fam
+altura|height|nat
+mando|command, control|tech
+carne|meat, flesh|food
+capítulo|chapter|sch
+categoría|category|abs
+profundo|deep|qual
+discutir|to argue, to discuss|act
+matrimonio|marriage|fam
+acordar|to agree|act
+permanecer|to remain|act
+pieza|piece, room|home
+dueño|owner|work
+efectivo|effective; cash|money
+cruz|cross|faith
+amar|to love|faith
+desaparecer|to disappear|act
+señal|sign, signal|trav
+droga|drug|health
+período|period|time
+actitud|attitude|feel
+alcalde|mayor|work
+terreno|land, ground|nat
+honor|honor|faith
+manejar|to handle, to drive|trav
+carga|load, burden|faith
+cristiano|Christian|faith
+recoger|to pick up, to collect|act
+festival|festival|art
+vivienda|housing|home
+añadir|to add|sch
+definir|to define|sch
+pérdida|loss|abs
+guardar|to keep, to save|act
+corresponder|to correspond|act
+mentira|lie|faith
+distrito|district|place
+móvil|mobile; cell phone|tech
+cuento|story, tale|art
+sostener|to hold, to support|act
+avanzar|to advance|act
+rosa|rose; pink|nat
+bastar|to be enough|act
+piel|skin|body
+corriente|current; ordinary|nat
+ángel|angel|faith
+agregar|to add|act
+alumno|student, pupil|sch
+accidente|accident|trav
+urbano|urban|place
+villa|town, villa|place
+clásico|classic|art
+novela|novel|art
+salvar|to save|faith
+tamaño|size|abs
+florar|to bloom|nat
+complejo|complex|qual
+comienzo|beginning|time
+crimen|crime|law
+tratamiento|treatment|health
+genial|brilliant, great|qual
+conversación|conversation|sch
+extender|to extend, to spread|act
+velocidad|speed|trav
+menudo|small; a menudo: often|func
+respetar|to respect|feel
+revelar|to reveal|act
+revisar|to check, to review|act
+conectar|to connect|tech
+favorito|favorite|feel
+contestar|to answer|sch
+disco|record, disc|art
+sesión|session|time
+actor|actor|art
+absoluto|absolute|qual
+secundario|secondary|qual
+previo|previous|qual
+firma|signature|work
+numeroso|numerous|qual
+conferencia|lecture, conference|sch
+propósito|purpose|abs
+influencia|influence|abs
+cortar|to cut|act
+fundamental|fundamental|qual
+fijar|to fix, to set|act
+obligar|to force, to oblige|act
+atender|to attend to, to serve|work
+etapa|stage, phase|time
+factor|factor|abs
+asistir|to attend|sch
+contexto|context|sch
+ganador|winner|sport
+inteligente|intelligent|qual
+plantear|to raise (a question)|sch
+cárcel|jail, prison|law
+prohibir|to forbid|law
+perfil|profile|tech
+gas|gas|home
+elegido|chosen|faith
+inmediato|immediate|qual
+alimento|food|food
+celular|cell phone|tech
+pedido|order, request|money
+investigar|to investigate|sch
+espíritu|spirit|faith
+planeta|planet|nat
+tradición|tradition|fam
+comparar|to compare|sch
+poseer|to own, to possess|act
+bandera|flag|place
+recomendar|to recommend|act
+adquirir|to acquire|money
+máximo|maximum|num
+exactamente|exactly|func
+principalmente|mainly|func
+fotografía|photograph|art

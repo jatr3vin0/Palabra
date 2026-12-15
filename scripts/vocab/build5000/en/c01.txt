@@ -1,0 +1,355 @@
+el|the (masculine)|func
+que|that, which|func
+él|he|func
+ser|to be (permanent)|act
+por|for, by, through|func
+con|with|func
+yo|I|func
+para|for, in order to|func
+haber|to have (auxiliary)|func
+estar|to be (location, state)|act
+tener|to have|act
+todo|all, everything|func
+poder|to be able to, can|act
+más|more|func
+si|if|func
+pero|but|func
+mucho|a lot, much|qual
+ir|to go|act
+decir|to say, to tell|act
+otro|other, another|func
+ver|to see|act
+ya|already, now|func
+año|year|time
+querer|to want, to love|act
+cuando|when|func
+dar|to give|act
+sin|without|func
+saber|to know (a fact), to know how|act
+vez|time, occasion|time
+deber|must, to owe|act
+así|like this, so|func
+mismo|same|qual
+alguno|some, any|func
+bien|well, good|qual
+desde|since, from|func
+hasta|until, up to|func
+solo|alone, only|qual
+parte|part|abs
+buen|good (before a noun)|qual
+mejor|better, best|qual
+persona|person|fam
+cosa|thing|abs
+pasar|to pass, to happen|act
+donde|where|func
+dejar|to leave, to let|act
+seguir|to follow, to continue|act
+algo|something|func
+vida|life|abs
+tan|so, as|func
+poco|little, few|qual
+tanto|so much|func
+país|country|place
+poner|to put|act
+llevar|to carry, to take, to wear|act
+hablar|to speak, to talk|act
+cada|each, every|func
+mundo|world|nat
+parecer|to seem, to look like|act
+gracia|grace, charm, joke|faith
+lugar|place|place
+mas|but (old style)|func
+trabajo|work, job|work
+hecho|fact, done|abs
+cuenta|bill, account|money
+quien|who|func
+forma|shape, form, way|abs
+gran|great, big|qual
+menos|less, minus|func
+caso|case|abs
+mujer|woman|fam
+antes|before|time
+hombre|man|fam
+volver|to return, to come back|act
+durante|during|time
+tomar|to take, to drink|act
+contra|against|func
+gustar|to like, to be pleasing|feel
+momento|moment|time
+medio|half, middle|qual
+cual|which|func
+problema|problem|abs
+mal|bad, badly|qual
+último|last|qual
+santo|holy, saint|faith
+necesitar|to need|act
+conocer|to know (a person), to meet|act
+alguien|someone|func
+grupo|group|fam
+tipo|type, kind, guy|abs
+mayor|older, bigger, greater|qual
+historia|story, history|abs
+quedar|to stay, to remain, to be left|act
+vivir|to live|act
+cualquiera|anyone, any|func
+verdad|truth|faith
+venir|to come|act
+tratar|to try, to treat|act
+nombre|name|abs
+derecho|right, straight; law|abs
+pues|well, then|func
+mientras|while|func
+punto|point, dot|abs
+mes|month|time
+propio|own|qual
+unir|to join, to unite|act
+manera|way, manner|abs
+acuerdo|agreement|abs
+entender|to understand|act
+varios|several|func
+bajo|low, under|qual
+fin|end|time
+importante|important|qual
+semana|week|time
+según|according to|func
+alto|tall, high|qual
+pedir|to ask for, to order|act
+niño|boy, child|fam
+pasado|past|time
+único|only, unique|qual
+servicio|service|work
+leer|to read|sch
+hacia|toward|func
+sino|but rather|func
+lado|side|place
+claro|clear, light, of course|qual
+existir|to exist|act
+presentar|to present, to introduce|act
+final|final, end|time
+cierto|certain, true|qual
+cambio|change, exchange|money
+pequeño|small, little|qual
+casi|almost|func
+ahí|there|func
+junto|together, next to|func
+guerra|war|abs
+centro|center|place
+aún|still, yet|func
+ejemplo|example|sch
+señor|sir, mister, lord|fam
+millón|million|num
+permitir|to allow|act
+igual|equal, same|qual
+obra|work (of art), building site|art
+aquel|that (over there)|func
+razón|reason|abs
+incluir|to include|act
+considerar|to consider|act
+mantener|to maintain, to keep|act
+siguiente|next, following|qual
+favor|favor|abs
+real|real, royal|qual
+mil|thousand|num
+embargo|embargo (sin embargo: however)|func
+nivel|level|abs
+ante|before, in front of|func
+diferente|different|qual
+acabar|to finish, to end|act
+clase|class, kind|sch
+dicho|said; saying|abs
+relación|relationship|fam
+vestir|to dress|cloth
+comenzar|to begin|act
+fuerza|strength, force|body
+muerte|death|faith
+estado|state; been|abs
+falta|lack, mistake|abs
+paso|step, pass|trav
+posible|possible|qual
+estudio|study, studio|sch
+conseguir|to get, to achieve|act
+principal|main|qual
+humano|human|fam
+realidad|reality|abs
+resultado|result|abs
+recordar|to remember, to remind|act
+utilizar|to use|act
+frente|front, forehead|body
+situación|situation|abs
+uso|use|abs
+incluso|even|func
+desarrollo|development|abs
+proceso|process|abs
+puesto|post, stall, position|work
+personal|personal|qual
+acción|action|abs
+orden|order, command|abs
+especial|special|qual
+línea|line|abs
+ayuda|help|abs
+base|base|abs
+sitio|place, site|place
+importar|to matter, to import|act
+sacar|to take out, to get|act
+todavía|still, yet|func
+mayoría|majority|abs
+convertir|to turn into, to convert|act
+dato|fact, data|abs
+seguridad|safety, security|abs
+actividad|activity|abs
+aparecer|to appear|act
+ofrecer|to offer|act
+sentido|sense, meaning|abs
+ambos|both|func
+libre|free|qual
+necesario|necessary|qual
+ocurrir|to happen, to occur|act
+medida|measure|abs
+pesar|to weigh; sorrow|act
+miembro|member, limb|fam
+plan|plan|abs
+producir|to produce|act
+aprender|to learn|sch
+explicar|to explain|sch
+valor|value, courage|abs
+educación|education, manners|sch
+conocido|known, acquaintance|qual
+prueba|test, proof|sch
+local|local; premises|place
+demasiado|too much|func
+obtener|to obtain|act
+olvidar|to forget|act
+futuro|future|time
+inglés|English|sch
+comunidad|community|fam
+interés|interest|abs
+realmente|really|func
+matar|to kill|act
+movimiento|movement|abs
+mostrar|to show|act
+voz|voice|body
+significar|to mean|sch
+capital|capital|place
+continuar|to continue|act
+cargo|charge, position|work
+fuente|fountain, source|nat
+producto|product|money
+participar|to take part|act
+duda|doubt|feel
+traer|to bring|act
+modo|mode, way|abs
+bastante|enough, quite|func
+atención|attention|abs
+consejo|advice, council|abs
+oportunidad|opportunity|abs
+condición|condition|abs
+común|common|qual
+establecer|to establish|act
+allí|there|func
+autor|author|art
+anterior|previous|qual
+control|control|abs
+acercar|to bring near|act
+experiencia|experience|abs
+cantidad|amount, quantity|num
+suerte|luck|abs
+aceptar|to accept|act
+espacio|space|abs
+opinión|opinion|abs
+responder|to answer, to respond|sch
+distinto|different|qual
+apoyo|support|abs
+objetivo|goal, aim|abs
+partir|to leave, to split|act
+libertad|freedom|faith
+jefe|boss, chief|work
+vuelta|return, turn, lap|trav
+resto|rest, remainder|abs
+menor|younger, smaller, minor|qual
+vista|sight, view|body
+andar|to walk|act
+próximo|next, near|qual
+arte|art|art
+edad|age|time
+tercero|third|num
+iglesia|church|faith
+director|director, principal|work
+fondo|bottom, background|abs
+llamado|called; call|abs
+nota|note, grade|sch
+causa|cause|abs
+funcionar|to work, to function|act
+evitar|to avoid|act
+peso|weight; peso (coin)|money
+llama|flame; llama|nat
+popular|popular|qual
+muerto|dead|faith
+negocio|business|work
+antiguo|ancient, old|qual
+efecto|effect|abs
+dirección|direction, address|place
+resultar|to turn out|act
+natural|natural|qual
+privado|private|qual
+justicia|justice|faith
+área|area|place
+diario|daily; diary|time
+diferencia|difference|abs
+pena|sorrow, pity, penalty|feel
+necesidad|need|abs
+allá|over there|func
+decisión|decision|abs
+ocupar|to occupy, to fill|act
+compañía|company|fam
+verdadero|true, real|qual
+celebrar|to celebrate|act
+carrera|race, career|sport
+trabajador|worker; hardworking|work
+pobre|poor|qual
+recuerdo|memory, souvenir|feel
+alcanzar|to reach|act
+modelo|model|abs
+error|mistake|sch
+dedicar|to dedicate|act
+echar|to throw, to cast|act
+justo|fair, just|faith
+baja|low (fem.); drop|qual
+simplemente|simply|func
+nación|nation|place
+corte|court; cut|law
+oficina|office|work
+presente|present|time
+meter|to put in|act
+término|term, end|abs
+aun|even|func
+compañero|companion, classmate|fam
+alrededor|around|func
+título|title|sch
+acto|act|art
+lucha|fight, struggle|faith
+llamada|call|tech
+profesional|professional|work
+aumentar|to increase|act
+superior|superior, upper|qual
+éxito|success|abs
+ciencia|science|sch
+mar|sea|nat
+encantar|to delight, to love|feel
+contenido|content|abs
+suceder|to happen, to follow|act
+unidad|unit, unity|abs
+calidad|quality|abs
+serio|serious|qual
+desear|to wish, to desire|feel
+asegurar|to assure, to secure|act
+interior|inside, interior|place
+posición|position|abs
+suficiente|enough|qual
+organizar|to organize|act
+perfecto|perfect|qual
+capaz|able, capable|qual
+par|pair, couple|num
+departamento|department; apartment|home
+material|material|abs
+tocar|to touch, to play (instrument)|act
+función|function|abs

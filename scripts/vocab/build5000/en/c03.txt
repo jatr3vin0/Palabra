@@ -1,0 +1,263 @@
+americano|American|sch
+dedo|finger|body
+regular|regular; to regulate|qual
+experto|expert|work
+lenguaje|language|sch
+presentación|presentation|sch
+mirada|look, gaze|body
+hallar|to find|act
+oferta|offer, sale|money
+quizá|maybe, perhaps|func
+recién|recently, just|func
+visión|vision|body
+impedir|to prevent|act
+argumento|argument, plot|sch
+dividir|to divide|sch
+extrañar|to miss (someone)|feel
+biblioteca|library|place
+cobrar|to charge, to collect|money
+notar|to notice|act
+pantalla|screen|tech
+consumo|consumption|food
+examen|exam|sch
+eléctrico|electric|tech
+lluvia|rain|nat
+plano|plan, map; flat|place
+taller|workshop|work
+vehículo|vehicle|trav
+búsqueda|search|act
+capitán|captain|work
+permiso|permission|abs
+viento|wind|nat
+máquina|machine|tech
+cansar|to tire|health
+sonido|sound|art
+japonés|Japanese|sch
+gritar|to shout|act
+cargar|to load, to carry|act
+reserva|reservation|trav
+deportivo|sports (adj.)|sport
+cruzar|to cross|trav
+vuelo|flight|trav
+físico|physical; physicist|body
+esconder|to hide|act
+devolver|to give back, to return|act
+concurso|contest|sport
+agencia|agency|work
+compromiso|commitment|fam
+religión|religion|faith
+escapar|to escape|act
+poderoso|powerful|faith
+identidad|identity|abs
+junta|meeting, board|work
+apuntar|to point, to note down|act
+reciente|recent|time
+basura|trash, garbage|home
+amenaza|threat|faith
+existencia|existence|abs
+espalda|back (body)|body
+anual|yearly|time
+literatura|literature|art
+escenario|stage, scenery|art
+contribuir|to contribute|act
+concierto|concert|art
+motor|engine, motor|tech
+alternativa|alternative|abs
+belleza|beauty|feel
+discusión|argument, discussion|abs
+caballero|gentleman, knight|faith
+mapa|map|trav
+cometer|to commit|act
+evidencia|evidence|abs
+kilómetro|kilometer|trav
+rural|rural|place
+instalar|to install|tech
+invitado|guest|fam
+ponerse|to put on; to become|cloth
+entrega|delivery|money
+pobreza|poverty|faith
+vacaciones|vacation|trav
+felicidad|happiness|feel
+terrible|terrible|qual
+ventaja|advantage|abs
+resistencia|resistance, endurance|abs
+citar|to quote, to make an appointment|act
+constante|constant|qual
+global|global|qual
+placer|pleasure|feel
+testigo|witness|faith
+euro|euro|money
+prisión|prison|law
+voluntad|will, willpower|faith
+útil|useful|qual
+sumar|to add up|sch
+dudar|to doubt|feel
+labor|task, labor|work
+cifra|figure, number|num
+meta|goal, finish line|sport
+individuo|individual|fam
+trato|deal, treatment|work
+coger|to take, to catch|act
+ojalá|I hope, if only|feel
+onda|wave|nat
+quedarse|to stay|act
+practicar|to practice|sch
+ignorar|to ignore|act
+inteligencia|intelligence|abs
+consistir|to consist of|act
+sentencia|sentence (legal), ruling|law
+sorpresa|surprise|feel
+salario|salary|money
+agarrar|to grab|act
+ideal|ideal|qual
+italiano|Italian|sch
+habilidad|skill|abs
+humanidad|humanity|faith
+patria|homeland|place
+breve|brief, short|qual
+socio|partner, member|work
+comunicar|to communicate|sch
+entero|whole, entire|qual
+escuchar|to listen|sch
+conservar|to keep, to preserve|act
+bomba|bomb; pump|tech
+grabar|to record, to engrave|tech
+superficie|surface|nat
+regreso|return|trav
+musical|musical|art
+cuadro|picture, painting, square|art
+lectura|reading|sch
+exacto|exact|qual
+raíz|root|nat
+disparar|to shoot|act
+ilegal|illegal|law
+dificultad|difficulty|abs
+caber|to fit|act
+retirar|to withdraw, to remove|act
+diseñar|to design|art
+conexión|connection|tech
+instrumento|instrument|art
+comportamiento|behavior|feel
+sensación|sensation, feeling|feel
+pelea|fight|abs
+fundar|to found, to establish|act
+infantil|children's; childish|fam
+llenar|to fill|act
+claramente|clearly|func
+explicación|explanation|sch
+novio|boyfriend, fiancé, groom|fam
+licencia|license|law
+anuncio|advertisement, announcement|money
+traducir|to translate|sch
+pista|clue, track, trail|trav
+montón|pile, heap|abs
+huir|to flee|faith
+odiar|to hate|feel
+bola|ball|sport
+solar|solar; plot of land|nat
+publicidad|advertising|money
+actualidad|present day, news|time
+llegada|arrival|trav
+navidad|Christmas|faith
+divertido|fun, amusing|feel
+típico|typical|qual
+poeta|poet|art
+golpear|to hit|act
+amistad|friendship|fam
+juventud|youth|fam
+transformar|to transform|act
+inferior|lower, inferior|qual
+temperatura|temperature|nat
+parecido|similar|qual
+precioso|beautiful, precious|qual
+raza|race, breed|ani
+moda|fashion|cloth
+vacío|empty|qual
+cáncer|cancer|health
+cola|tail, line (queue)|ani
+pelear|to fight|act
+pintura|paint, painting|art
+judío|Jewish|faith
+universo|universe|nat
+protesta|protest|abs
+pecho|chest|body
+volumen|volume|abs
+héroe|hero|faith
+maravilloso|wonderful|qual
+medir|to measure|sch
+punta|tip, point|abs
+humor|humor, mood|feel
+armar|to assemble, to arm|act
+príncipe|prince|faith
+muchacho|boy, lad|fam
+perseguir|to chase|act
+restaurante|restaurant|food
+ingeniero|engineer|work
+lector|reader|sch
+casado|married|fam
+gordo|fat|body
+quemar|to burn|act
+maduro|ripe, mature|food
+cumpleaños|birthday|time
+copia|copy|sch
+costumbre|custom, habit|fam
+risa|laughter|feel
+jurar|to swear|faith
+insistir|to insist|act
+brindar|to toast, to offer|food
+desconocido|unknown, stranger|fam
+resumen|summary|sch
+dibujo|drawing|art
+rostro|face|body
+feo|ugly|qual
+colección|collection|art
+horario|schedule, timetable|time
+vergüenza|shame, embarrassment|feel
+marido|husband|fam
+contento|happy, glad|feel
+fumar|to smoke|health
+salón|living room, hall|home
+bar|bar|food
+guía|guide|trav
+robo|theft|law
+desastre|disaster|abs
+ruido|noise|abs
+herida|wound|health
+herido|wounded|health
+emoción|emotion|feel
+escoger|to choose|act
+turismo|tourism|trav
+cuello|neck|body
+círculo|circle|abs
+alegría|joy|feel
+rueda|wheel|trav
+violento|violent|qual
+sombra|shadow, shade|nat
+virgen|virgin|faith
+oído|ear (inner), hearing|body
+arena|sand|nat
+paga|pay, wages|money
+monte|mountain, hill|nat
+atraer|to attract|act
+inspirar|to inspire|act
+obligación|obligation|faith
+ala|wing|ani
+lento|slow|qual
+mezcla|mixture|food
+tardar|to take (time), to be late|time
+griego|Greek|sch
+talento|talent|abs
+diálogo|dialogue|sch
+significado|meaning|sch
+beso|kiss|feel
+concreto|concrete, specific|qual
+ánimo|spirit, courage|feel
+soñar|to dream|feel
+confundir|to confuse|act
+combate|combat, fight|faith
+aéreo|air (adj.), aerial|trav
+engañar|to deceive|faith
+nacimiento|birth|fam
+ritmo|rhythm|art
+fábrica|factory|work
+acusar|to accuse|law

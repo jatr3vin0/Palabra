@@ -1,0 +1,263 @@
+estadio|stadium|sport
+cariño|affection, dear|feel
+grito|shout, cry|abs
+pendiente|pending; slope; earring|abs
+impulsar|to promote, to drive forward|act
+cierre|closing; zipper|home
+encargar|to order, to put in charge|act
+arrancar|to start (an engine), to pull out|act
+acudir|to come, to go to|act
+inventar|to invent|act
+índice|index; forefinger|body
+ingresar|to enter, to join|act
+aclarar|to clarify, to rinse|act
+liberar|to free, to release|faith
+celebración|celebration|fam
+solicitud|application, request|work
+experimentar|to experience, to experiment|act
+tráfico|traffic|trav
+patrón|boss; pattern; patron saint|work
+coronel|colonel|work
+asesino|murderer, killer|law
+excepción|exception|abs
+enseñanza|teaching|sch
+irse|to go away, to leave|act
+abierto|open|qual
+partida|departure; game (match); entry|trav
+horrible|horrible|qual
+castellano|Spanish (Castilian)|sch
+dirigente|leader|work
+aviso|notice, warning|abs
+garantía|guarantee|money
+localidad|town; seat (theater)|place
+potencia|power|abs
+adolescente|teenager|fam
+abrazo|hug|feel
+disculpa|apology, excuse|feel
+locura|madness|feel
+aguantar|to put up with, to hold|act
+asiento|seat|home
+amenazar|to threaten|act
+nave|ship, spacecraft|trav
+apertura|opening|time
+temporal|temporary; storm|nat
+brillante|bright, brilliant|qual
+sonrisa|smile|feel
+turno|turn|time
+granada|pomegranate; grenade|food
+voluntario|volunteer; voluntary|work
+boda|wedding|fam
+despedir|to say goodbye to; to fire|act
+entorno|surroundings|nat
+incendio|fire (blaze)|nat
+marchar|to march, to walk|act
+colgar|to hang|act
+pasajero|passenger|trav
+palo|stick, pole|home
+cartel|poster|art
+tender|to hang out (clothes); to tend|act
+obispo|bishop|faith
+pacífico|peaceful|faith
+poquito|a little bit|func
+riqueza|wealth, richness|money
+fila|row, line|place
+pintar|to paint|art
+piloto|pilot|work
+recorrer|to travel through|trav
+emplear|to use, to employ|work
+agricultura|agriculture|work
+orgullo|pride|feel
+oriente|east, orient|place
+esclavo|slave|faith
+templo|temple|faith
+fresco|fresh, cool|qual
+tormenta|storm|nat
+reto|challenge|sport
+enamorado|in love|feel
+laboratorio|laboratory|sch
+gracioso|funny|feel
+esposo|husband|fam
+fallar|to fail|act
+suspender|to fail (a test); to suspend|sch
+juntar|to put together, to gather|act
+fruto|fruit (result)|food
+curioso|curious|qual
+establecimiento|establishment, shop|money
+nene|baby, little boy|fam
+tensión|tension; blood pressure|health
+rama|branch|nat
+lanzamiento|launch; throw|sport
+fracaso|failure|abs
+sierra|saw; mountain range|nat
+defensor|defender|faith
+inocente|innocent|faith
+esquina|corner|place
+cultivo|crop, cultivation|nat
+paro|stop; unemployment|work
+lección|lesson|sch
+princesa|princess|faith
+marina|navy; seascape|nat
+consciente|aware, conscious|qual
+conde|count (noble)|faith
+regalar|to give (a gift)|fam
+sagrado|sacred|faith
+batería|battery; drums|art
+cura|cure; priest|health
+fabricar|to make, to manufacture|work
+leyenda|legend|art
+petróleo|oil (petroleum)|nat
+intercambio|exchange|money
+postura|posture, position|body
+obrero|worker|work
+paseo|walk, stroll|trav
+minero|miner|work
+feria|fair|place
+cubierta|cover; deck|abs
+medalla|medal|sport
+traje|suit|cloth
+lucir|to show off, to look good|act
+aniversario|anniversary|time
+chiste|joke|feel
+atravesar|to cross, to go through|trav
+oración|prayer; sentence|faith
+aceite|oil (cooking)|food
+diablo|devil|faith
+sabor|flavor|food
+solucionar|to solve|act
+ligero|light (weight)|qual
+atrapar|to catch|act
+anoche|last night|time
+cien|one hundred|num
+muchísimo|very much|func
+nieto|grandson, grandchild|fam
+aparato|device, appliance|home
+competir|to compete|sport
+moreno|dark-haired, tanned|body
+excusa|excuse|abs
+negativa|refusal; negative|abs
+recorrido|route, journey|trav
+escritura|writing|sch
+palma|palm|nat
+pensión|guesthouse; pension|trav
+asustar|to scare|feel
+mentir|to lie, to tell a lie|faith
+entrenar|to train|sport
+consultar|to consult, to look up|sch
+labio|lip|body
+besar|to kiss|feel
+charla|chat, talk|sch
+camión|truck|trav
+hueso|bone|body
+ave|bird|ani
+toro|bull|ani
+gira|tour|trav
+escaso|scarce|qual
+ladrón|thief|faith
+prisionero|prisoner|faith
+guapo|good-looking|qual
+secretaría|secretary's office|work
+servidor|servant; server|work
+infancia|childhood|fam
+bolsillo|pocket|cloth
+hierro|iron|nat
+cómodo|comfortable|home
+sonreír|to smile|feel
+eterno|eternal|faith
+atractivo|attractive|qual
+agradable|pleasant|qual
+callar|to be quiet|act
+entrenador|coach, trainer|sport
+azúcar|sugar|food
+sacerdote|priest|faith
+cuota|fee, quota|money
+barra|bar, rod|home
+ramo|bouquet|nat
+pico|peak; beak; pick|nat
+polvo|dust, powder|home
+apellido|surname|fam
+reloj|clock, watch|home
+descanso|rest, break|time
+avenida|avenue|place
+paisaje|landscape|nat
+lujo|luxury|money
+pata|leg (of an animal or table), paw|ani
+asistente|assistant|work
+charlar|to chat|act
+bebida|drink|food
+ceremonia|ceremony|faith
+camiseta|T-shirt|cloth
+arco|arch, bow|sport
+préstamo|loan|money
+mezclar|to mix|food
+hilo|thread|home
+anciano|elderly man|fam
+temor|fear|feel
+chocolate|chocolate|food
+ahorro|savings|money
+ganancia|profit|money
+vaso|glass (drinking)|home
+visitante|visitor|trav
+milagro|miracle|faith
+repente|(de repente) suddenly|time
+súper|super; supermarket|money
+vaya|well!, wow!|func
+borrar|to erase|act
+pollo|chicken|food
+canto|singing, song|art
+apagar|to turn off, to put out|act
+cinta|ribbon, tape|home
+salto|jump|sport
+parada|stop (bus stop)|trav
+inútil|useless|qual
+multa|fine, ticket|law
+taxi|taxi|trav
+moto|motorcycle|trav
+derrota|defeat|sport
+anotar|to note down, to score|sch
+suave|soft, smooth|qual
+castigar|to punish|faith
+canario|canary|ani
+rebelde|rebel|faith
+manual|manual|qual
+uniforme|uniform|cloth
+rival|rival|sport
+novedad|novelty, news|abs
+nube|cloud|nat
+alerta|alert|abs
+instante|instant|time
+genio|genius; genie; temper|abs
+manga|sleeve|cloth
+bendecir|to bless|faith
+desgracia|misfortune|faith
+pecado|sin|faith
+castigo|punishment|faith
+dieta|diet|health
+repartir|to hand out, to distribute|act
+espiritual|spiritual|faith
+fijo|fixed, steady|qual
+hombro|shoulder|body
+bicicleta|bicycle|trav
+campesino|farmer, peasant|work
+profesión|profession|work
+agenda|diary, agenda|time
+arquitectura|architecture|art
+gris|gray|qual
+humo|smoke|nat
+mancha|stain|home
+kilo|kilo|food
+aldea|village|place
+vela|candle; sail|home
+bala|bullet|abs
+galería|gallery|art
+álbum|album|art
+etiqueta|label|home
+cuadrado|square|abs
+billete|ticket; bill (money)|money
+tarifa|fare, rate|money
+químico|chemical|sch
+cerro|hill|nat
+descargar|to download; to unload|tech
+tesoro|treasure|faith
+lobo|wolf|ani
+salvaje|wild|ani
+lágrima|tear|body
