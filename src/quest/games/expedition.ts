@@ -6,6 +6,7 @@ import { line, oval, ring, tau, type G } from "./field";
 import { journey, actions, relicRule } from "./pilgrimage";
 import { effigy } from "./effigy";
 import { insignia } from "./insignia";
+import { trial } from "./trials";
 import { lantern } from "./trails";
 import { assault } from "./assault";
 // The order changes by route. Each row visits all nine outer regions once.
@@ -119,10 +120,14 @@ export function expedition(
   const banner = power + "  ·  " + bonus;
   const relic = relicRule(route);
   const emblem = insignia(id);
-  const art = landscape(biome, seed, route, visit.profile, colors, emblem);
+  const art = landscape(biome, seed, route, visit.profile, colors, id, emblem);
   const drawBoss = effigy(visit, sky, ink, nightColor);
   const attack = assault(visit);
   const light = lantern(id, level);
+  const mastery = final ? trial(id) : null;
+  const skill = mastery ? "+1 damage  ·  " + mastery.tip : "";
+  let critical = 0,
+    criticalHits = 0;
   if (art) setHorizon(c, art, colors);
   let chain = 0,
     saved = false;
@@ -214,10 +219,12 @@ export function expedition(
       c.sfx("win");
       c.fx.burst(360, 330, ink, 26);
       if (trait(4)) armor++;
+      if (trait(9) && gift !== 8 && c.lives >= (c as Session).maxLives) armor++;
       if ((gift === 8 || trait(9)) && c.lives < (c as Session).maxLives) {
         c.lives++;
         (c as Session).pushHud?.();
-      } else if (gift === 6 || gift === 8 || gift === 9) armor++;
+      } else if (gift === 8) armor++;
+      if (gift === 6 || gift === 9) armor++;
     }
   }
   function reset() {
@@ -227,6 +234,7 @@ export function expedition(
     kind = moves[phase];
     attack.reset();
     light.reset();
+    mastery?.reset(x, y);
     max = life = final ? (phase === 2 ? 5 : 3) : 2 + Math.floor(level / 4);
     age = clock = hold = 0;
     miss = 0;
@@ -275,6 +283,7 @@ export function expedition(
   function damage() {
     if (shock > 0 || done || c.over) return;
     shock = 1.05;
+    mastery?.hurt();
     combo = 0;
     if (earned && relic.trigger === 2) retreat = 1.75;
     if (trait(7) && c.lives === 1 && armor === 0 && !saved) {
@@ -305,17 +314,25 @@ export function expedition(
             ? Math.hypot(x - u, y - v) < 43
             : relic.trigger === 4 && clock < 1)
     )
-      retreat = 1.2;
+      retreat = Math.max(1.2, retreat);
+    const perfect = mastery?.ready();
+    if (perfect) {
+      critical = 0.8;
+      criticalHits++;
+      c.fx.burst(bx, by, "#b4fff9", 45);
+      c.sfx("win");
+    }
+    mastery?.reset(x, y);
     const multi =
       (trait(5) && combo % 3 === 0) ||
       (trait(10) && life === max) ||
       (earned &&
         ((gift === 1 && combo === 1) || (gift === 4 && combo % 2 === 0)));
-    life = Math.max(0, life - (multi ? 2 : 1));
+    life = Math.max(0, life - (multi ? 2 : 1) - (perfect ? 1 : 0));
     c.sfx("good");
     c.fx.burst(u, v, "#ffec73", 24);
     c.fx.burst(bx, by, ink, 36);
-    if (earned && gift === 2) retreat = 1.45;
+    if (earned && gift === 2) retreat = Math.max(retreat, 1.45);
     if (!life) {
       c.fx.burst(bx, by, "#ff963d", 64);
       c.sfx("win");
@@ -336,6 +353,7 @@ export function expedition(
     notice = Math.max(0, notice - dt);
     if (!active || c.over) return;
     dt *= Math.min(1.28, c.speed);
+    critical = Math.max(0, critical - dt);
     hit = Math.max(0, hit - dt);
     travel = Math.max(0, travel - dt);
     shock = Math.max(0, shock - dt);
@@ -373,7 +391,8 @@ export function expedition(
     clock += dt * (earned && gift === 3 ? 0.73 : 1) * (trait(2) ? 0.85 : 1);
     attack.update(dt * (trait(2) ? 0.8 : 1), x, y, phase);
     if (light.advance(age, x, y)) {
-      retreat = 1.7;
+      mastery?.blue();
+      retreat = Math.max(1.7, retreat);
       c.sfx("flip");
       c.fx.burst(x, y, "#70fafa", 22);
     }
@@ -484,6 +503,7 @@ export function expedition(
       x += (u - x) * dt * 3;
       y += (v - y) * dt * 3;
     }
+    mastery?.step(x, y, u, v, dt);
     const near =
       (trait(8) && Math.abs(x - u) < radius + 19 && Math.abs(y - v) < radius) ||
       Math.hypot(x - u, y - v) < radius ||
@@ -494,7 +514,7 @@ export function expedition(
         hold = 0;
         clock = 0;
 
-        retreat = 0.52;
+        retreat = Math.max(retreat, 0.52);
         c.sfx("jump");
         c.fx.burst(x, y, "#ffde57", 20);
         return;
@@ -531,6 +551,7 @@ export function expedition(
     )
       damage();
     if (clock > (kind === 0 ? 3 : kind === 12 ? 3.4 : 4.25)) {
+      mastery?.miss();
       if (++miss >= 2) {
         damage();
         miss = 0;
@@ -744,6 +765,20 @@ export function expedition(
     }
     if (final && phase === 2 && life < 3)
       ring(g, bx, by, 108 + sin(age * 7) * 10, "#ffd66d");
+    if (mastery) {
+      if (mastery.ready()) ring(g, x, y, 49, "#ffdf68");
+      g.fillStyle = "#051436ed";
+      g.fillRect(60, 431, 600, 49);
+      label(
+        g,
+        critical > 0 ? "¡Impacto!   +1" : skill,
+        360,
+        456,
+        critical > 0 ? 33 : 24,
+        critical || mastery.ready() ? "#ffdf68" : "#d5eafe",
+        575,
+      );
+    }
     g.fillStyle = "#030d24ea";
     g.fillRect(0, 907, 720, 93);
     label(
@@ -810,6 +845,8 @@ export function expedition(
         level,
         life,
         earned,
+        skill,
+        criticalHits,
         slot: visit.slot,
         boss,
         place,

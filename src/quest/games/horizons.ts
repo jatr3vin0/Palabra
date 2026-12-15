@@ -1,3 +1,5 @@
+import { vista } from "./skylines";
+import type { LessonId } from "./lessons";
 import type { GameCtx } from "../engine";
 import { line, oval, ring, type G } from "./field";
 
@@ -41,6 +43,7 @@ export function landscape(
   route: number,
   profile: number[],
   colors: string[],
+  id: LessonId,
   emblem: ReturnType<typeof import("./insignia").insignia>,
 ) {
   if (typeof document === "undefined") return;
@@ -143,6 +146,7 @@ export function landscape(
       }
     }
   }
+  vista(g, id, k, night, sky, sun);
   // Carved local gate, road or crest. Draw the route in perspective so
   // backgrounds still identify the campaign when actors cover the centre.
   const van = 198 + ((route * 113) % 331),
@@ -166,7 +170,7 @@ export function landscape(
     g.translate(side < 0 ? 0 : 720, 0);
     g.scale(-side, 1);
     for (let j = 0; j < 4; j++) {
-      const scale = 1.48 - j * 0.3,
+      const scale = (1.48 - j * 0.3) * (0.52 + 0.08 * (k % 5)),
         y = 758 - j * 109,
         off = 25 + 47 * j;
       g.save();
