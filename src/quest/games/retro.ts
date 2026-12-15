@@ -22,6 +22,8 @@ export const barriles: GameDef = mission({
     const scenery = setPiece("barriles");
     const rank = tier(ctx);
     ctx.manualEnd = true;
+    let iron=false,collapsed=-1,spark=0
+    const spring=(b:{style:number;ph:number})=>rank===2&&b.style===1?Math.abs(Math.sin(b.ph*.65))*63:0
     let clock = 78 + ctx.goal * 3,
       hammer = 0,
       points = 0,
@@ -77,10 +79,21 @@ export const barriles: GameDef = mission({
         if (ctx.progress >= ctx.goal && P.L === 4 && !P.climbing && P.x >= 574) {
           saved = true;
           ctx.fx.confetti(720);
-          ctx.extraCoins += Math.floor(points / 500) + (flawless ? 4 : 0);
+          ctx.extraCoins += (iron?8:0)+Math.floor(points / 500) + (flawless ? 4 : 0);
           ctx.sfx("win");
         }
         if (hammer > 0) hammer -= dt;
+        if(ctx.progress>=ctx.goal&&rank===3&&P.L>collapsed+1){
+          collapsed=P.L-1
+          ctx.fx.burst(360,GY[collapsed],"#fa783c",48);ctx.sfx("pop")
+        }
+        if(rank>=2&&ctx.progress<ctx.goal){
+          spark=(spark+dt*.46)%6
+          const wall=LAD[Math.floor(spark)]
+          if(wall&&Math.abs(P.x-wall)<33&&Math.abs(P.y-(930-spark*142))<40&&!P.inv&&!hammer&&!P.climbing){
+            P.inv=2.2;flawless=false;ctx.hurt(P.x,P.y-30)
+          }
+        }
         // barrels
         bt -= dt;
         if (bt <= 0) {
@@ -90,6 +103,7 @@ export const barriles: GameDef = mission({
         for (const b of barrels) {
           b.x += b.dir * (125 + rank * 10 + b.style * 13) * dt;
           b.ph += dt * 8;
+          if(rank>0&&b.style===1&&b.L>0&&Math.abs(b.x-LAD[b.L-1])<2){b.L--;b.dir*=-1}
           if ((b.dir > 0 && b.x > 690) || (b.dir < 0 && b.x < 30)) {
             b.L--;
             b.dir = -b.dir;
@@ -158,7 +172,7 @@ export const barriles: GameDef = mission({
               P.climbing = true;
               P.lad = P.L;
               P.x = LAD[P.L];
-            } else if (down && nearDown()) {
+            } else if (down && nearDown()&&P.L>collapsed+1) {
               P.climbing = true;
               P.lad = P.L - 1;
               P.x = LAD[P.L - 1];
@@ -201,7 +215,7 @@ export const barriles: GameDef = mission({
             }
           }
           if (P.inv > 0 || P.climbing) continue;
-          if (Math.abs(b.x - P.x) < 30 && P.y > GY[b.L] - 28 && P.y < GY[b.L] + 30 && b.L === P.L) {
+          if (Math.abs(b.x - P.x) < 30 && P.y > GY[b.L] - 28 -spring(b)&& P.y < GY[b.L] + 30-spring(b) && b.L === P.L) {
             barrels.splice(i, 1);
             flawless = false;
             P.inv = 1.6;
@@ -236,7 +250,7 @@ export const barriles: GameDef = mission({
         if (bt < 1.7)
           txt(g, serial % 3 === 2 ? "¡rápido!" : "¡barril!", 159, 257, { size: 22, color: "#fff", stroke: "#152243", sw: 5 });
         GY.forEach((y, L) => {
-          g.fillStyle = "#c2542d";
+          if(L<=collapsed)return;g.fillStyle = "#c2542d";
           g.fillRect(0, y, 720, 22);
           g.fillStyle = "#e07a4c";
           g.fillRect(0, y, 720, 6);
@@ -254,7 +268,7 @@ export const barriles: GameDef = mission({
           if (rank === 3) for (let x = 30; x < 720; x += 130) oval(g, x, y + 10, 8, 8, P.L > L ? "#3e2941" : "#ffc371");
         });
         LAD.forEach((x, L) => {
-          g.strokeStyle = "#ffe08a";
+          if(L<=collapsed)return;g.strokeStyle = "#ffe08a";
           g.lineWidth = 6;
           g.beginPath();
           g.moveTo(x - 20, GY[L]);
@@ -269,6 +283,11 @@ export const barriles: GameDef = mission({
             g.stroke();
           }
         });
+        if(rank>=2&&spark<4&&ctx.progress<ctx.goal){
+          const X=LAD[Math.floor(spark)],Y=930-spark*142-26
+          oval(g,X,Y,23,29,"#ff5c27");oval(g,X,Y+2,12,18,"#ffda54")
+        }
+        if(!ctx.progress)txt(g,iron?"sin martillo ×2":"reto · sin martillo",364,294,{size:20,color:"#ffe791",stroke:"#13223f",sw:4})
         for (const q of prizes) {
           if (q.got) continue;
           card(g, q.x - 52, GY[q.L] - 112, 104, 104, {
@@ -280,7 +299,7 @@ export const barriles: GameDef = mission({
           ctx.item(g, q.w, rd.mode, q.x, GY[q.L] - 60, 46);
         }
         for (const b of barrels) {
-          const y = GY[b.L] - 20;
+          if(b.L<=collapsed)continue;const y = GY[b.L] - 20-spring(b);
           g.save();
           g.translate(b.x, y);
           g.rotate(b.ph * b.dir);
@@ -313,6 +332,7 @@ export const barriles: GameDef = mission({
       },
       down(p) {
         if (ctx.over || wait > 0) return;
+        if(!ctx.progress&&p.y<315&&Math.abs(p.x-360)<136){iron=!iron;ctx.sfx("flip");return}
         const q = prizes.find(
           (o) =>
             !o.got &&
@@ -326,7 +346,7 @@ export const barriles: GameDef = mission({
         const ok = q.w.id === rd.target.id;
         ctx.answer(ok, q.x, GY[q.L] - 50, rd.target);
         if (ok) {
-          if (ctx.progress % 2 === 0 || ctx.progress === ctx.goal) hammer = 4;
+          if(!iron&&(ctx.progress%2===0||ctx.progress===ctx.goal))hammer=ctx.progress===ctx.goal?8:4;
           points += 100;
           clock += 2;
           P.inv = 3;
