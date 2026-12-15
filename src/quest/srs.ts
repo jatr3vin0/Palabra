@@ -94,7 +94,7 @@ export function plan(o: PlanOptions): string[] {
   q.recap = Math.max(0, o.n - q.new - q.practice - q.trouble);
   const stubborn = (x: { c: Card }) => x.c.lapses > 0 || x.c.wrong > x.c.right || (x.c.box === 0 && x.c.wrong > 0);
   const trouble = scored.filter((x) => stubborn(x) && isDue(x));  // only when due: asking early does not promote and would block new words
-  const practice = scored.filter((x) => x.c.box <= 3 && isDue(x)).sort((a, b) => Number(cur.has(b.id)) - Number(cur.has(a.id)) || b.p - a.p);
+  const practice = scored.filter((x) => x.c.box < MASTERED_BOX && isDue(x)).sort((a, b) => Number(cur.has(b.id)) - Number(cur.has(a.id)) || b.p - a.p);
   const recap = scored.filter((x) => isMastered(x.c)).sort((a, b) => Number(isDue(b)) - Number(isDue(a)) || a.c.last - b.c.last);
   take(news, q.new);                                     // 1. a guaranteed share of new words (never starved, unless the pacing guards say stop)
   take(trouble.map((x) => x.id), q.trouble);             // 2. the words that keep failing

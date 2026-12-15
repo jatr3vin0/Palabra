@@ -29,3 +29,9 @@ Found and fixed by the simulation: new words starved by failing words; new words
 
 ## Rule for all games
 A game must never choose words itself: it asks `plan()` (through the store) and reports every answer with `review()`.
+
+## Stress scenarios (`bun scripts/sim-scenarios.ts [steady|heavy|weak|casual|break|flood]`)
+Real `plan()`/`review()` at 5,000-word scale. Findings and fixes:
+- **Box-4 words were in no bucket** (practice stopped at box 3, recap started at box 5): ~17 words sat a full gap overdue forever and counted toward the backlog guard. Practice now covers every non-mastered box (`box < MASTERED_BOX`). Result: overdue pile gone, true recall of met words 85% → 92–93% over a year.
+- Pacing is correct under stress: a weak learner or a 60-day break pauses NEW words (new-word rounds fall to 6–14%) until the due pile clears, then resumes; a "flood" of 1,500 unlocked-but-unlearned words introduces at most 3 new per round and never more than the backlog allows.
+- A harness artefact (memory strength collapsing to 0 after repeated misses) looked like a deadlock; the model now floors relearned strength, since a miss shows the answer.
