@@ -1,3 +1,4 @@
+import {mission,onSurge,tier} from "./review";
 /**
  * AVENTURA DEL PEREGRINO — a real side-scrolling platformer with worlds and levels.
  * Run, jump (hold for higher), bump bricks and "?" blocks, stomp bichos, dodge piranha plants, grab coins,
@@ -41,8 +42,8 @@ type En = { kind: "walker" | "flyer" | "piranha" | "spiky" | "wbug"; x: number; 
 type Gate = { type: "bloques" | "puertas" | "bichos"; c0: number; barrierCol: number; solved: boolean; active: boolean; rd: Round | null; miss: number; shake: number[] };
 type Level = { W: number; tiles: Uint8Array; coins: Coin[]; ens: En[]; gates: Gate[]; checks: number[]; flagX: number; spawn: number; d: number };
 
-export function build(world: number, n: number): Level {
-  const d = world * LEVELS_PER_WORLD + n;
+export function build(world: number, n: number,rank=0): Level {
+  const d = Math.max(world * LEVELS_PER_WORLD + n,rank*3);
   const rnd = rng(900 + d * 131);
   const cols: Uint8Array[] = [];
   const col = (c: number) => (cols[c] ??= new Uint8Array(ROWS));
@@ -148,13 +149,13 @@ export function build(world: number, n: number): Level {
   return { W, tiles, coins, ens, gates, checks, flagX: flagC * TS + 20, spawn: 3 * TS, d };
 }
 
-export const aventura: GameDef = {
+export const aventura: GameDef = mission({
   id: "aventura", mechanic: "platformer", name: { es: "Aventura del Peregrino", en: "Pilgrim's Adventure" }, icon: "🍄",
   howto: { es: "Corre y salta por los niveles. Cada puerta de palabras se abre con la palabra correcta: golpea el bloque, entra por la puerta o pisa al bicho.", en: "Run and jump through the levels. Each word gate opens with the right word: bump the block, enter the door or stomp the bug." },
   goal: 4, theme: "meadow", dpad: true, repeat: false,
   make(ctx) {
     const world = sel.world, n = sel.level;
-    const lev = build(world, n);
+    const lev = build(world, n,tier(ctx));
     const theme = WORLDS[world % WORLDS.length].id;
     const pal = PAL[theme];
     ctx.goal = lev.gates.length;
@@ -162,6 +163,7 @@ export const aventura: GameDef = {
     const HW = 18, PH = 82, RUN = 350, JV = 1150, GRAV = 2650;
     const P = { x: lev.spawn, y: GROUND_Y, vx: 0, vy: 0, on: true, face: 1, inv: 0, coyote: 0, buf: 0, run: 0, win: 0, doorBuf: 0 };
     let cam = 0, check = lev.spawn, coinsGot = 0, wait = 0, gi = 0, bump: Record<number, number> = {}, parts: Array<{ x: number; y: number; vx: number; vy: number; life: number; c: string }> = [];
+    onSurge(ctx,()=>{P.inv=Math.max(P.inv,6)});
     let botOn = false, botHold = 0, banner = 3.2;
     const T = (c: number, r: number) => (c < 0 || c >= lev.W ? STONE : r < 0 ? AIR : r >= ROWS ? AIR : lev.tiles[c * ROWS + r]);
     const setT = (c: number, r: number, t: number) => { if (c >= 0 && c < lev.W && r >= 0 && r < ROWS) lev.tiles[c * ROWS + r] = t; };
@@ -183,8 +185,8 @@ export const aventura: GameDef = {
     };
     const answerGate = (g: Gate, i: number, sx: number, sy: number): boolean => {
       const ok = gateWords(g)[i]?.id === g.rd?.target.id;
-      if (ok) { ctx.answer(true, sx - cam, sy); solve(g, sx, sy); wait = 0.3; gi = Math.min(gi + 1, lev.gates.length); }
-      else { ctx.answer(false, sx - cam, sy, undefined, g.miss++ === 0); g.shake[i] = 0.5; }
+      if (ok) { P.inv=Math.max(P.inv,2.4);ctx.answer(true, sx - cam, sy); solve(g, sx, sy); wait = 0.3; gi = Math.min(gi + 1, lev.gates.length); }
+      else { ctx.answer(false, sx - cam, sy, undefined); g.miss++; P.inv=1.2; g.shake[i] = 0.5; }
       return ok;
     };
     const hurt = () => { if (P.inv > 0 || P.win > 0) return; ctx.hurt(P.x - cam, P.y - 60); P.inv = 1.7; P.vy = -620; P.on = false; P.vx = -P.face * 240; };
@@ -225,8 +227,8 @@ export const aventura: GameDef = {
         if (g && !g.active && cam + 720 > g.c0 * TS) activate(g);
         for (const k in bump) { bump[k] += dt * 4; if (bump[k] > 1) delete bump[k]; }
         for (const p of parts) { p.life -= dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vy += 1400 * dt; }
-        parts = parts.filter((p) => p.life > 0);
-        for (const gg of lev.gates) gg.shake = gg.shake.map((v) => Math.max(0, v - dt));
+        for(let i=parts.length-1;i>=0;i--)if(parts[i].life<=0){parts[i]=parts[parts.length-1];parts.pop()}
+        for (const gg of lev.gates) for(let i=0;i<gg.shake.length;i++)gg.shake[i]=Math.max(0,gg.shake[i]-dt);
         if (wait > 0) wait -= dt;
         // ---- finish run
         if (P.win > 0) {
@@ -294,7 +296,7 @@ export const aventura: GameDef = {
           if (e.dead < 0) continue;
           if (e.kind === "walker" || e.kind === "spiky" || e.kind === "wbug") {
             const sp = e.kind === "wbug" ? 48 : e.kind === "spiky" ? 40 : 58;
-            const nxe = e.x + e.dir * sp * ctx.speed * dt;
+            const nxe = e.x + e.dir * sp * dt;
             const tc = Math.floor((nxe + e.dir * 26) / TS), hit = solidTile(T(tc, GR - 1)) || !solidTile(T(tc, GR));
             if ((e.kind === "wbug" && (nxe < e.x0 || nxe > e.x1)) || (e.kind !== "wbug" && hit)) e.dir *= -1; else e.x = nxe;
           } else if (e.kind === "flyer") { e.x += e.dir * 70 * dt; if (e.x < e.x0 || e.x > e.x1) e.dir *= -1; e.ph += dt * 3; }
@@ -419,6 +421,14 @@ export const aventura: GameDef = {
           } else {
             g.fillStyle = lin(g, 0, -56, 0, 0, [[0, e.kind === "wbug" ? "#6aa6ff" : "#b6783a"], [1, e.kind === "wbug" ? "#2b5fd0" : "#7a4a1e"]]); g.beginPath(); g.ellipse(0, -26, 31, 28, 0, 0, 6.283); g.fill();
           }
+          if(e.kind==="walker"||e.kind==="wbug"){
+            g.fillStyle="#17223c";
+            for(let j=-1;j<=1;j+=2){
+              g.beginPath();g.ellipse(j*18,-4+4*j*Math.sin(t*10),12,6,j*.18,0,6.284);g.fill()
+            }
+            g.fillStyle=e.kind==="wbug"?"#72fff2":"#ffe6ad";
+            g.fillRect(-21,-18,42,4)
+          }
           if (e.kind !== "spiky") { g.fillStyle = "#fff"; g.beginPath(); g.arc(-11, -32, 8, 0, 6.283); g.arc(11, -32, 8, 0, 6.283); g.fill(); g.fillStyle = "#222"; g.beginPath(); g.arc(-9, -31, 4, 0, 6.283); g.arc(13, -31, 4, 0, 6.283); g.fill(); g.strokeStyle = "#3a200c"; g.lineWidth = 4; g.beginPath(); g.moveTo(-20, -46); g.lineTo(-4, -40); g.moveTo(20, -46); g.lineTo(4, -40); g.stroke(); }
           g.restore();
           if (e.kind === "wbug" && !e.dead && gt && e.gate === gi && gt.active && gt.rd) { const w = gt.rd.options[e.idx ?? 0]; if (w) ctx.item(g, w, gt.rd.mode, ex, ey - 96, 60, { hl: ctx.hintOn && w.id === gt.rd.target.id ? 1 : 0 }); }
@@ -436,21 +446,22 @@ export const aventura: GameDef = {
           g.fillStyle = "#3a2a1a"; rr(g, cxx + 78, GROUND_Y - 110, 64, 110, 30); g.fill();
         }
         // player
-        const blink = P.inv > 0 && Math.floor(t * 16) % 2 === 0;
+        if(P.inv>0){g.strokeStyle="#86fffa";g.lineWidth=4;g.beginPath();g.arc(P.x-cam,P.y-43,54+3*Math.sin(t*9),0,6.284);g.stroke()}
+        const blink = P.inv > 0 && P.inv < .65 && Math.floor(t * 16) % 2 === 0;
         if (!blink) person(g, P.x - cam, P.y + 4, 0.8, look(), P.run, { walk: P.on && Math.abs(P.vx) > 20 ? 1 : 0, face: P.face });
         for (const p of parts) { g.globalAlpha = clamp(p.life, 0, 1); g.fillStyle = p.c; g.fillRect(p.x - cam - 5, p.y - 5, 10, 10); }
         g.globalAlpha = 1;
         // hud bits
-        txt(g, `🪙 ${coinsGot}`, 60, 214, { size: 28, color: "#fff", stroke: "rgba(20,30,70,.8)", sw: 6, align: "left" });
+        txt(g, `◉ ${coinsGot}`, 60, 214, { size: 28, color: "#fff", stroke: "rgba(20,30,70,.8)", sw: 6, align: "left" });
         if (gt && !gt.solved) txt(g, `Puerta ${Math.min(gi + 1, lev.gates.length)} de ${lev.gates.length}`, 690, 214, { size: 22, color: "#fff", stroke: "rgba(20,30,70,.8)", sw: 5, align: "right" });
         if (banner > 0) txt(g, levelName(world, n), 360, 330, { size: 36, color: "#fff", stroke: "rgba(20,30,70,.85)", sw: 8, alpha: clamp(banner, 0, 1) });
       },
       act: jumpPress,
       dir(d) { if (d === "up") jumpPress(); },
-      hint() {},
+      hint() {ctx.sfx("flip")},
       dbg: () => ({ x: Math.round(P.x), y: Math.round(P.y), vy: Math.round(P.vy), on: P.on, inv: +P.inv.toFixed(2), gi, gates: lev.gates.length, coins: coinsGot, W: lev.W, level: levelName(world, n), win: P.win }),
       solve() { botOn = true; },
     };
   },
-};
+});
 void ({} as Word);
