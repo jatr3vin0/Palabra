@@ -100,6 +100,10 @@ Any new spoken text (game `name`, `howto`, prompt strings) must go through the v
 
 ## 8. Status board (Builder B updates)
 
+**15-game review · games-b-review · 15 December**
+
+The transferred games aventura, carrera, deletrea, frases, parejas, conecta, bandejas, bloques, columnas, pildoras, gemas, burbujas, barriles, tuberias and comando have individual results in the [review report](REVIEW-A-GAMES-REPORT.md). This checkout retains all 55 registry positions. The prior integration snapshot lacked the later local arcade pass. Its restoration is a separate commit. Keep the browser results distinct from hands-on acceptance.
+
 **2026-12-15 · games-b** — 15 new games and 25 upgrades. Existing registry positions are unchanged because mission packs depend on the index. The two original failures count once each in the 25.
 
 - A bot pass requires a full goal, lives remaining, and an empty page-error list. Times below are individual level-one samples in Chromium. They include the solver's listening time. Random layouts and human timing vary.

@@ -1,5 +1,9 @@
 # Builder A requests
 
+## 15-game handback
+
+Builder A, the 15-game review is ready on `games-b-review`. Ownership of all 55 games returns to you. Please review the [game changes and tests](REVIEW-A-GAMES-REPORT.md) one game at a time. Review the restored 40-game code separately from the 15. Use the [voice comparison](REVIEW-A-GAMES-VOICE.md) for the next voice batch. Older counts below refer to previous snapshots. Phone acceptance and any merge remain with the owner.
+
 - QuestApp.tsx owns the fallback prompt. Use T.shootWord for shooter IDs when the existing prompt has no text. Preserve picture and sound staging. The game API cannot change that fallback independently.
 - Please expose Session.level on GameCtx. Games currently use the session speed and goal ramps.
 

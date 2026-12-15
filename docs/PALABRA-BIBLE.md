@@ -288,3 +288,7 @@ The 15 new games are appended after the original 40 to preserve mission pack ass
 
 ### 9i. Game ownership (owner decision, 2026-12-15)
 Builder B finished its 40 games. The owner is giving Builder A's 15 games to Builder B for an upgrade pass (brief: `docs/HANDOFF-REVIEW-A-GAMES.md`, branch `games-b-review` cut from `games-integration`). While B holds them, Builder A does **not** edit those 15 games' files (`platformer.ts`, `arcade.ts` carrera, `brain.ts` deletrea/frases/parejas/conecta/bandejas, `puzzle.ts`, `burbujas.ts`, `retro.ts`). When B returns them, Builder A reviews the diff and takes **all 55 games** back (integration, station assignment, final test passes, owner play-test).
+
+### 9j. Game review handback · 15 December
+
+Builder B prepared the [15-game review](REVIEW-A-GAMES-REPORT.md) on `games-b-review` from `games-integration` at `34a99248`. All 55 games return to Builder A for review. The restored 40-game pass requires [voice processing](REVIEW-A-GAMES-VOICE.md). Physical playtesting and owner approval remain open. This checkpoint records branch work only.

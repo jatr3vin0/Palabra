@@ -1,0 +1,35 @@
+# Builder B review of the 15 transferred games
+
+Base `games-integration` at `34a99248`. Review branch `games-b-review`. No merge. All 55 IDs retain their positions. The integration snapshot predates the local 40-game overhaul. The first restoration commit (`d4d857e8`) isolates those missing game changes from the subsequent work on the 15. No engine, store, planner, mission, kit, word bank or recording files changed.
+
+All 15 use the shared speed settings (80%, 65%, 50%), in-play help, streaks, match feedback, recharging Supers and interruption handling. A wrong selection goes through the learning API and debits a single hit. Hazards affect lives independently. No new or changed spoken lines for any of the 15. The [voice appendix](REVIEW-A-GAMES-VOICE.md) lists 296 restored fields from the previous 40, including 40 existing instruction rewrites. They represent 289 distinct texts missing from the integration narrator manifest. The local preview uses draft clips. Builder A retains final voice production.
+
+| Game | Changes | Retained and why | Fresh bot |
+|---|---|---|---|
+| aventura | Added full-height thumb jumps, safe respawns, separated word patrols and a timed contact shield. | World maps and flag exits still drive progression. Use Jump under blocks, Up at doors and land on creatures. | 3/3 · 39 s |
+| carrera | Replaced the answer grid with lane steering, barriers, a moving rival, boost trails and a road sweep. | Kept the race goal and spoken introduction to preserve race continuity and audio. | 8/8 · 37 s |
+| deletrea | Added a timed lock, spare letters, time recovery and a freeze. A missed key leaves the sequence playable. | Kept accented spelling and short words when available for thumb reach. | 8/8 · 36 s |
+| frases | Sent existing sentence cards through round selection. Added a signal timer, recovery, order feedback and fewer visual clues later. | Kept the recorded sentence bank so sequences remain grammatical. | 8/8 · 35 s |
+| parejas | Added timed previews, scout reveals, flips and repeat deals at larger goals. Every mismatch costs one hit. | Kept a fixed card position during each deal so spatial memory matters. | 12/12 · 34 s |
+| conecta | Added tap-to-link, a recoverable fuse, moving endpoints and a stabilizer. Replaced delayed callbacks with scene time. | Kept dragging for players using a pointer. | 12/12 · 31 s |
+| bandejas | Added a moving delivery belt, a brake, animated drop-offs and initial-letter routing for uncategorized packs. | Kept the category bins when available so sorting tests meaning. | 10/10 · 32 s |
+| bloques | Added stepped terrain, four thumb controls, a row sweep and animated hard drops. The final placement must resolve. | Kept full-row gravity and the word gate that issues the next piece. | 10/10 · 31 s |
+| columnas | Added uneven shafts, a tallest-column clear and landing feedback. | Kept cyclic color order and diagonal matches to preserve planning. | 10/10 · 34 s |
+| pildoras | Added tiered infection density, germ details and a targeted cure. | Kept linked halves and four-in-line clears for tactical placement. | 10/10 · 32 s |
+| gemas | Added buried color pairs, a dominant-color blast and shared cached tile art. | Kept breaker chains and gravity because they reward setup. | 10/10 · 33 s |
+| burbujas | Added bank prediction, drag-release aiming, cached bubbles, tiered formations and a bottom-row clear. Resolve the last shot before winning. | Kept tap aiming and ceiling connectivity to reward bank shots and detachments. | 12/12 · 33 s |
+| barriles | Added thumb collection, range rings, ladder protection, animated runner, metal hoops and a drum sweep. | Kept intentional collection so passing a prize cannot grade it. | 7/7 · 44 s |
+| tuberias | Added moving shell artwork, stun countdowns, altered patrol spacing, guarded recovery and a stun wave. | Kept the bump then kick sequence to separate stuns from choices. | 6/6 · 37 s |
+| comando | Added drawn flyers and walkers, changing patrol heights, shields and offscreen recycling. | Kept direct aiming and interception so timing still matters. | 7/7 · 56 s |
+
+## Review evidence and open checks
+
+- Every listed bot printed FINISHED with full progress, at least one life and an empty error list. The required Aventura harness selects world index 1, stage index 1. Frases initially took 29 seconds. The revised pacing took 35 seconds.
+- A separate sweep on desktop Chromium and phone-size WebKit reached both goals in 299/300 first attempts across levels 1–10. A second sweep with Super activation at levels 1, 4, 7 and 10 passed 119/120. Desktop Burbujas 9 and Barriles 10 respectively lost lives and passed on different seeds. No timeouts. Aventura uses the first ten world stages in those sweeps.
+- All 30 recovery checks debited one life, awarded no progress for the mistake and then advanced on success. Nine games per browser received scene input and six received a simulated grading call. All 40 restored games cleared a first mission in each browser in accelerated play.
+- Short 90-interval WebKit samples measured 59.9–60.0 fps on the development machine. Cached puzzle tile and bubble artwork avoids recurring gradient creation. Remaining allocations include existing canvas helpers, effect particles and board resolution. This is not a zero-allocation certification.
+
+- The unmodified integration build passed the fresh-page bot with full progress and no page errors for escuadron, meteoros, neon, aviones, rayo, campanas, modulo, capsulas, defensor, tunel, ciempies, invasores, selva, zona and misiles.
+- The static build passed with missing voice allowed. The source diagnostic filter was empty. The full type check still reports 22 diagnostics in QA, scripts and server files outside src, also present before edits.
+- Physical iPhone frame rate, thumb comfort, speaker output, long-label readability, beginner difficulty and final voice processing remain open. Browser automation verifies paths through play. It does not establish enjoyment or guarantee zero allocations in shared drawing, browser or effects code.
+- All 30 local preview checks across the 15 games passed for launch, Super use, pause, restart and menu cleanup. Mobile checks also rotated the viewport. The separate local review package includes portrait before and after captures for all 55 and the run logs.
