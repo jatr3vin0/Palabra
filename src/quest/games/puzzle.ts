@@ -661,6 +661,9 @@ function puzzle(v: Variant): GameDef {
         }
         if (!v.rowShift) {
           const p = v.make();
+          if(special&&v.id==="gemas"&&pid%9===4){
+            p.cells.push({dc:-1,dr:0,cell:{kind:"gem",k:p.cells[0].cell.k}});
+          }
           if (special && v.id === "gemas" && pid % 7 === 5) {
             p.cells[0].cell.kind = "crash";
             p.cells[0].cell.armor = 1;
@@ -1050,7 +1053,12 @@ function puzzle(v: Variant): GameDef {
               attackMeter = 0;
               ctx.fx.popup(360, 437, "¡tormenta!", "#fff");
             }
-            for (let i = 0; i < chainDepth && rivalHeight < 9; i++)
+            if(chainDepth>=2||bonus>=500){
+              ctx.fx.popup(360,400,bonus>=500?"¡gigante!":"¡contraataque!","#ffed91");
+              ctx.fx.burst(98,465,"#ff8042",50);
+              for(const row of grid)for(const a of row)if(a?.kind==="junk")a.pid=pid;
+            }
+            for (let i = 0; i < chainDepth+Number(bonus>=500) && rivalHeight < 9; i++)
               rival[8 - rivalHeight++].fill({ k: 2, kind: "junk" });
             if (rivalHeight === 9 && wind) {
               ctx.fx.confetti(720);
@@ -1238,6 +1246,9 @@ function puzzle(v: Variant): GameDef {
                   cs,
                   a.pop ? 0.4 + 0.4 * Math.sin(ctx.t * 30) : alpha,
                 );
+                if(v.id==="gemas"&&a.kind==="gem"&&grid[r+1]?.[c]?.k===a.k&&grid[r][c+1]?.k===a.k&&grid[r+1]?.[c+1]?.k===a.k){
+                  g.strokeStyle="#ffed85";g.lineWidth=4;g.strokeRect(BX+c*cs+1,BY+r*cs+1,cs*2-2,cs*2-2)
+                }
                 if (a.ice) {
                   g.fillStyle = "#b8ffff99";
                   g.fillRect(BX + c * cs, BY + r * cs, cs, cs);
