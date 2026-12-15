@@ -318,13 +318,20 @@ export function guided<S extends Scene>(c: GameCtx, id: LessonId, create: () => 
       s.instruction = undefined;
     }
   };
+  let penaltyTick = -1;
   c.answer = function (ok, x, y, word, soft) {
     if (c.over) return;
     const before = c.lives,
       w = word ?? current?.target;
     resolving = true;
     try {
-      answer.call(c, ok, x, y, word, soft);
+      // Grade once, including first encounters. Keep the physical consequence
+      // separate so a scene-specific setback and a hit cannot debit two lives.
+      answer.call(c, ok, x, y, word, ok ? soft : true);
+      if (!ok && !c.over) {
+        penaltyTick = c.t;
+        hurt.call(c, x, y);
+      }
     } finally {
       resolving = false;
     }
@@ -356,7 +363,8 @@ export function guided<S extends Scene>(c: GameCtx, id: LessonId, create: () => 
     );
   };
   c.hurt = function (x, y) {
-    if (c.over) return;
+    // Some collisions also call hurt after grading in the same simulation tick.
+    if (c.over || penaltyTick === c.t) return;
     const before = c.lives;
     resolving = true;
     try {

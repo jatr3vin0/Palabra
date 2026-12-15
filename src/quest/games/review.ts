@@ -18,12 +18,11 @@ export function mission(def: GameDef): GameDef {
         () => {
           const grade = c.answer,
             blast = impact(c);
-          // markSeen can waive an introductory penalty. Debit the hit exactly once via hurt.
+          // The shared coach handles grading and the single hit for a miss.
           c.answer = (ok, x, y, w) => {
             if (c.over) return;
-            grade.call(c, ok, x, y, w, !ok);
-            if (!ok) c.hurt(x, y);
-            else blast.fire(true, x, y);
+            grade.call(c, ok, x, y, w);
+            if (ok) blast.fire(true, x, y);
           };
           const scene = def.make(c);
           const tick = scene.update,
