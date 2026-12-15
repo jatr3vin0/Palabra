@@ -3986,27 +3986,27 @@
 },
 "narrator/00b390e882dd42849acad2c0cd264c9151e05c25.mp3": {
 "text": "el rencor",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " el rencor."
+"tries": 1
 },
 "narrator/00ffab48a100183e4b03581002900f08e3143912.mp3": {
 "text": "la escoba",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " La Escoba."
+"tries": 1
 },
 "narrator/02f6ef9e56e8c653ccc6bf369bbb984c2dbef5ab.mp3": {
 "text": "el médico",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " El médico."
+"tries": 1
 },
 "narrator/04edd8642778105ed118485849c3615035153290.mp3": {
 "text": "el bastón",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " el bastón."
+"tries": 1
 },
 "narrator/050ab21309074317978a5cc58b0ba2d19e068385.mp3": {
 "text": "la tierra",
@@ -6757,9 +6757,9 @@
 },
 "villagerM/89b8b2038ba0972e358f70ade42a3d2b4e03200e.mp3": {
 "text": "uva: u… va. ¡uva!",
-"status": "fallback",
-"score": 0.61,
-"heard": " uva, uva, uva."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/094fd2efe2860d2e86611aeca7ca7aa2d1247f42.mp3": {
 "text": "Precisión y estilo",
@@ -7375,9 +7375,9 @@
 },
 "villagerM/0e3d662b430cc5ccef7696430121ed9f524d8e1b.mp3": {
 "text": "agua: a… gua. ¡agua!",
-"status": "fallback",
-"score": 0.75,
-"heard": " Agua. Agua."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "villagerM/54d17b1d767818411c1536d3d8a0c42fdee115a9.mp3": {
 "text": "maíz: ma… íz. ¡maíz!",
@@ -7567,9 +7567,9 @@
 },
 "villagerM/42b29eae70fd1c9d4d6d918073051a1ce40e73d5.mp3": {
 "text": "uva: u… uve… a. ¡uva!",
-"status": "fallback",
-"score": 0.85,
-"heard": " uva uve uva"
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/126773bb794ad4d3938905b7d45bcd1bfd55c473.mp3": {
 "text": "La Feria de la Vanidad",
@@ -7767,7 +7767,7 @@
 "villagerM/1c888f3595b507b6b29c441eddf4362417b6ed7b.mp3": {
 "text": "pan: pe… a… ene. ¡pan!",
 "status": "fallback",
-"score": 0.9,
+"score": 1.0,
 "heard": " PAN, P-A-N PAN."
 },
 "villagerM/f47261185ad7c69cd8a2216b5ec1b89cf7f0488f.mp3": {
@@ -8036,9 +8036,9 @@
 },
 "villagerM/60253a6f6851ec89135d30db63edb85f794b916e.mp3": {
 "text": "madre: ma… dre. ¡madre!",
-"status": "fallback",
-"score": 0.63,
-"heard": " Madre madre madre"
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "villagerM/63aa547a822e4b335a6bac1310db0380b06c2b06.mp3": {
 "text": "trigo: tri… go. ¡trigo!",
@@ -8072,27 +8072,27 @@
 },
 "villagerM/a8c3bc6d4994c092a9d617bc3fa472285734f552.mp3": {
 "text": "sal: ese… a… ele. ¡sal!",
-"status": "fallback",
-"score": 0.87,
-"heard": " Sal, S-A-L, sal."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "villagerM/c6efc70caf5135f7fe80c2d8936d904046a36d1b.mp3": {
 "text": "padre: pa… dre. ¡padre!",
-"status": "fallback",
-"score": 0.63,
-"heard": " Padre Padre Padre"
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "villagerM/ebeb2a1665b5ac64c94db8a5ced98cdf211f3599.mp3": {
 "text": "leche: le… che. ¡leche!",
-"status": "fallback",
-"score": 0.63,
-"heard": " leche leche leche"
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "villagerM/f5837610b16faa5f3c0cd3f916b6c9ff0026ebb4.mp3": {
 "text": "fruta: fru… ta. ¡fruta!",
-"status": "fallback",
-"score": 0.91,
-"heard": " Fruta, fru, fruta."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/1148ccd2a4a8364a010d9648a658c321c10f1be1.mp3": {
 "text": "Mundo 4-2 · El Atardecer",
@@ -8894,9 +8894,9 @@
 },
 "villagerM/3d1be101874f3d41d293198065ccefeaf5e578f6.mp3": {
 "text": "¡Cruza por el NORTE!… norte.",
-"status": "fallback",
-"score": 0.94,
-"heard": " cruza por el no e norte."
+"status": "f5",
+"score": 0.96,
+"tries": 2
 },
 "villagerM/410384e28cf0dd265f566febff65ef987941dfb4.mp3": {
 "text": "¡Cruza por el BARRO!… barro.",
@@ -8912,9 +8912,9 @@
 },
 "villagerM/85a87d1d7631845c52d216e9d2d9b2da980b71f8.mp3": {
 "text": "miel: eme… i… e… ele. ¡miel!",
-"status": "fallback",
-"score": 0.84,
-"heard": " Miel, M-N-E-L. Miel."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "villagerM/9f47f7285ec67dd75757de9085bf95847cd67771.mp3": {
 "text": "¡Cruza por el HIELO!… hielo.",
@@ -9159,7 +9159,7 @@
 "villagerM/1370964784377b61b67250f288dfe77d4862514d.mp3": {
 "text": "maíz: eme… a… i… zeta. ¡maíz!",
 "status": "fallback",
-"score": 0.72,
+"score": 0.28,
 "heard": " Mais M-A-Y-Z. Mais."
 },
 "villagerM/b9790cabeeacc2054ab701f5c2dc313029b574c1.mp3": {
@@ -10076,9 +10076,9 @@
 },
 "villagerM/3a0edbf134d5fd96764bf3bd2a41df224c21f310.mp3": {
 "text": "padre: pe… a… de… erre… e. ¡padre!",
-"status": "fallback",
-"score": 0.89,
-"heard": " Padre, P.A.D.R. e Padre."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "villagerM/406a6651970a4eeda46c382729055abd905860b9.mp3": {
 "text": "¡Cruza por el CASTILLO!… castillo.",
@@ -10208,9 +10208,9 @@
 },
 "villagerM/77f0690ec66e2c4ba282bdb083ee175224ee6bb5.mp3": {
 "text": "madre: eme… a… de… erre… e. ¡madre!",
-"status": "fallback",
-"score": 0.88,
-"heard": " Madre, M-A-D-R, E-Madre."
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/1f9f838985b01ed139fa857c12841cfe13e7144e.mp3": {
 "text": "el candado. El candado está cerrado.",
@@ -15216,6 +15216,510 @@
 "status": "f5",
 "score": 0.99,
 "tries": 1
+},
+"narrator/bdaa1c418e43e245438980b3d63298f957d039a8.mp3": {
+"text": "Rayo Violeta",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/f892f20c477f1805f206ce04ce95aed644edce4d.mp3": {
+"text": "Nave con Módulo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/1253ca4674416d4d6b47c84ee9203083104ba414.mp3": {
+"text": "Enjambre de Neón",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/71283e3c2010a5fb857b07238b15e8ff307f7595.mp3": {
+"text": "Cápsulas de Poder",
+"status": "f5",
+"score": 0.94,
+"tries": 1
+},
+"narrator/1aab4da335de3fa54744bfef89f6f2c17d65cdd7.mp3": {
+"text": "Rayo Violeta: todo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/91dc222354be9c722f47e2917362ca07b0c9bc91.mp3": {
+"text": "Lluvia de Meteoros",
+"status": "f5",
+"score": 0.97,
+"tries": 1
+},
+"narrator/a1758ab91b51977dd2a1ee4b55d3dded0b11a13e.mp3": {
+"text": "Defensor del Valle",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/f858b1c2386f1cfbc2039628269c71718044a330.mp3": {
+"text": "El Túnel de Palabras",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/29aab2f4c3a270039ed04fa996dd73f1e2c5c2ab.mp3": {
+"text": "Nave con Módulo: todo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/fb79cd8bab436d64265fe706ea895fe9b87dbf6d.mp3": {
+"text": "Escuadrón de Palabras",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/30e7042e6142d2c937d93295105095e1d1798cfa.mp3": {
+"text": "Enjambre de Neón: todo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/87b3dae196873dbca6d3a24c6f916187fd448bdb.mp3": {
+"text": "Las Campanas Voladoras",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/433341af55e58e0a491f38af42eea2fff1e04722.mp3": {
+"text": "Cápsulas de Poder: todo",
+"status": "f5",
+"score": 0.95,
+"tries": 1
+},
+"narrator/b777d0aeae1064125376be872712ef6cfa6593ee.mp3": {
+"text": "El Ciempiés de Palabras",
+"status": "f5",
+"score": 0.94,
+"tries": 1
+},
+"narrator/35b4e2a5ede6306014326989126fefdb8c27ffa9.mp3": {
+"text": "Escuadrilla del Pacífico",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/99d6c6483ae9f77533c82a815f4bffcc5ab663be.mp3": {
+"text": "Lluvia de Meteoros: todo",
+"status": "f5",
+"score": 0.98,
+"tries": 1
+},
+"narrator/a4db3164840028473370e6c7d766f4b7f83c85df.mp3": {
+"text": "Defensor del Valle: todo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/ef7a33a31d8266f1c57fa60474c0d567f25b8c6f.mp3": {
+"text": "El Túnel de Palabras: todo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/b1db8e0c7f29f44ae8ca9c0b4353488fb386906a.mp3": {
+"text": "Escuadrón de Palabras: todo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/19c5d5ef7cae9681d0cae12d95b1b0cac832bc3d.mp3": {
+"text": "Las Campanas Voladoras: todo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/76f48d071a8e4bbaffce2a8499524d759ef4f1de.mp3": {
+"text": "Defensor del Valle: la comida",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/f41f04094e5147320685b44a980e73802ac3619f.mp3": {
+"text": "El Ciempiés de Palabras: todo",
+"status": "f5",
+"score": 0.95,
+"tries": 1
+},
+"narrator/58348cc69578400e46230110ae86f2405c1560db.mp3": {
+"text": "Escuadrón de Palabras: la casa",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/8e156d57dd836d7aec6ae946e4be26390a41d9fe.mp3": {
+"text": "Escuadrilla del Pacífico: todo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/c088c284028c6b7c316838c263cca369bd0ff9c2.mp3": {
+"text": "Enjambre de Neón: El pretérito",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/2d4e29df83b8e15cb41daa27f72f0ee2df5ffea7.mp3": {
+"text": "Rayo Violeta: El camino a Belén",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/c58ca0f1d1842988e7d9ec1093bdb2a605aa1e5e.mp3": {
+"text": "Cápsulas de Poder: la naturaleza",
+"status": "f5",
+"score": 0.97,
+"tries": 1
+},
+"narrator/32501a8308c1fa1d9561249cd533ba070235e547.mp3": {
+"text": "El Túnel de Palabras: los colores",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/9bccea20b1013743fd5dabbb7ecd522e1a2dea1b.mp3": {
+"text": "Rayo Violeta: La salud y el cuerpo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/e9c463af6ac637e0ab8f7558d40df49e3fb546bc.mp3": {
+"text": "Cápsulas de Poder: Ideas abstractas",
+"status": "f5",
+"score": 0.97,
+"tries": 1
+},
+"narrator/659b1d63ef8a8e1565efe38462294aa2260d0bc9.mp3": {
+"text": "Enjambre de Neón: Acciones y órdenes",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/e179335517cd21e3d2ce819ea9fcfd09c827031c.mp3": {
+"text": "Nave con Módulo: Argumentos y debate",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/d792374046b1b8ed345c0103f3625163ad273247.mp3": {
+"text": "El Ciempiés de Palabras: los animales",
+"status": "f5",
+"score": 0.96,
+"tries": 1
+},
+"narrator/c2445eaf642e634566bf0b8d3db8e851952f3d1e.mp3": {
+"text": "Defensor del Valle: La Puerta Estrecha",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/0203d81eb2103ea6bc6f28363907ee887487c6b5.mp3": {
+"text": "Nave con Módulo: El tiempo y los planes",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/acfc846e5b29abcb75b59d9bbcdc477b2c09d010.mp3": {
+"text": "Rayo Violeta: La comunidad y la iglesia",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/9e6a139380b061b23199496d656b95df0202a3f9.mp3": {
+"text": "Lluvia de Meteoros: La casa de Obed-Edom",
+"status": "f5",
+"score": 0.97,
+"tries": 1
+},
+"narrator/d472434b9eae55e90092adbb924bb0dc8fe8b75a.mp3": {
+"text": "El Túnel de Palabras: Precisión y estilo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/79fe7bb5610f58d9d387f855f3b389cdb91d5dff.mp3": {
+"text": "Defensor del Valle: Emociones y relaciones",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/f85727e39970142652dd42e05c13e25000ce9ba0.mp3": {
+"text": "Lluvia de Meteoros: El Castillo de la Duda",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/321dd2ea7e174438ff5e452c456bd9db0a76a24f.mp3": {
+"text": "Cápsulas de Poder: La naturaleza y el mundo",
+"status": "f5",
+"score": 0.98,
+"tries": 1
+},
+"narrator/4492176c3f7499a4a9952524c823738347e76527.mp3": {
+"text": "Nave con Módulo: Lengua literaria y bíblica",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/c6532296114f241765f28742a35151c8284f0f34.mp3": {
+"text": "Las Campanas Voladoras: Sociedad y justicia",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/c77e60a804bb40685590d0f042f968c91c5f6386.mp3": {
+"text": "El Ciempiés de Palabras: El Palacio Hermoso",
+"status": "f5",
+"score": 0.96,
+"tries": 1
+},
+"narrator/e20205e2d3cf33d94af591699e25f3ff732f34b7.mp3": {
+"text": "Lluvia de Meteoros: El Pantano del Desánimo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/d20d88e998771564df673275703d73cadf257dc9.mp3": {
+"text": "El Túnel de Palabras: La Feria de la Vanidad",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/d494df2d7918cd420a3a25042454d766d83bea3d.mp3": {
+"text": "Enjambre de Neón: El Valle de la Humillación",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/ff01b476b9e842cd3c1dc243ec9452b0eb30b552.mp3": {
+"text": "Las Campanas Voladoras: Opiniones y acuerdos",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/21ca5e32744ea1e279946cf17f81cb421d46645d.mp3": {
+"text": "Escuadrón de Palabras: La Casa del Intérprete",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/983047ef09cbcf903143944107367e6292b33c7a.mp3": {
+"text": "Escuadrilla del Pacífico: La ropa y las compras",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/f3c6539e9545d17083a19e6ebcab2d4eace88a68.mp3": {
+"text": "Escuadrón de Palabras: ¡Hola! — Primeros saludos",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/b58540b92b1cea5961fc6e3f9a9a358c4413b4f9.mp3": {
+"text": "Escuadrilla del Pacífico: Los números y el tiempo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/230b3ccf43ebba6eba55195f25de07208f9fce13.mp3": {
+"text": "Las Campanas Voladoras: La llamada de los discípulos",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/635e2adbae3a833b2a8042728a22cbaa2faaa9e9.mp3": {
+"text": "El Ciempiés de Palabras: El tiempo y cómo son las cosas",
+"status": "f5",
+"score": 0.97,
+"tries": 1
+},
+"narrator/d11d3701e262f3fbb766575f0ec2153fa95ff4c4.mp3": {
+"text": "Escuadrilla del Pacífico: La rutina del día y el cuerpo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/a46284efb9cad28b05e6e45a406a7de50c84c363.mp3": {
+"text": "Arrastra tu nave y dispara a la campana con la palabra correcta.",
+"status": "f5",
+"score": 0.98,
+"tries": 1
+},
+"narrator/60377d2c7405ca963f90d0771e30146e4bdc3fdf.mp3": {
+"text": "Arrastra tu avión. Derriba el avión con la palabra correcta cuando baje.",
+"status": "f5",
+"score": 0.98,
+"tries": 1
+},
+"narrator/4d01b5bba6fa53bd6d91e04f7aea4759baf39586.mp3": {
+"text": "¿Cómo se juega? Arrastra tu nave y dispara a la campana con la palabra correcta.",
+"status": "f5",
+"score": 0.95,
+"tries": 1
+},
+"narrator/a113a5f89f33b459fe5bf4103e79ab68b536a71d.mp3": {
+"text": "Sube y baja con el dedo. Cada acierto mejora tu nave. Dispara a la cápsula correcta.",
+"status": "f5",
+"score": 0.99,
+"tries": 1
+},
+"narrator/2a9b3a5082fbb50a3be2f9450e817acee6267a3c.mp3": {
+"text": "Arrastra la nave abajo. Dispara al pedazo del ciempiés que lleva la palabra correcta.",
+"status": "f5",
+"score": 0.97,
+"tries": 1
+},
+"narrator/e0c1ac5db9128c138ef9aa3509b896288317d175.mp3": {
+"text": "¿Cómo se juega? Arrastra tu avión. Derriba el avión con la palabra correcta cuando baje.",
+"status": "f5",
+"score": 0.99,
+"tries": 1
+},
+"narrator/16b68537ab995038c0163ffcbc4301b766e34c45.mp3": {
+"text": "Mueve con la palanca y toca donde quieras disparar. Derriba la forma con la palabra correcta.",
+"status": "f5",
+"score": 0.99,
+"tries": 1
+},
+"narrator/c26e849fbe04d65bf761f5e609f83e68344edac4.mp3": {
+"text": "Arrastra el caza. Tus disparos se abren en abanico: apunta al enemigo con la palabra correcta.",
+"status": "f5",
+"score": 0.92,
+"tries": 1
+},
+"narrator/830bf1e910fc9f10913349f4640099e248768e23.mp3": {
+"text": "Arrastra la nave. Dispara al insecto con la palabra correcta cuando baje o cuando esté en fila.",
+"status": "f5",
+"score": 0.96,
+"tries": 1
+},
+"narrator/f21faa305107535a18d4ba4a3d9285c7f35fde48.mp3": {
+"text": "La palanca vuela la nave y dispara hacia donde miras. Derriba a quien lleva la palabra correcta.",
+"status": "f5",
+"score": 0.99,
+"tries": 1
+},
+"narrator/02ea783392f07c6d635ccf295b03e6bcd29b12b7.mp3": {
+"text": "Sube y baja con el dedo. El módulo naranja aleja las palabras equivocadas. Dispara a la correcta.",
+"status": "f5",
+"score": 0.99,
+"tries": 1
+},
+"narrator/695beccc3f4d0b3d56dd64624ff33f551abe7c0b.mp3": {
+"text": "Desliza el dedo para cambiar de carril. La nave dispara por tu carril. Derriba la palabra correcta.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/4f3bf690264b15b14be721f9ef542699ec3ab9e5.mp3": {
+"text": "¿Cómo se juega? Sube y baja con el dedo. Cada acierto mejora tu nave. Dispara a la cápsula correcta.",
+"status": "f5",
+"score": 0.98,
+"tries": 2
+},
+"narrator/c173fd3e6872f7f8a22056f0645a4c725e8ac3e7.mp3": {
+"text": "La palanca empuja tu nave, que sigue flotando. Toca para disparar a la roca con la palabra correcta.",
+"status": "f5",
+"score": 0.99,
+"tries": 1
+},
+"narrator/63c029e88ea08b14b65616542a2c1a23566e1724.mp3": {
+"text": "¿Cómo se juega? Arrastra la nave abajo. Dispara al pedazo del ciempiés que lleva la palabra correcta.",
+"status": "f5",
+"score": 0.97,
+"tries": 1
+},
+"narrator/b30d0a0b003918afad34f545fdacc6435fd39cb0.mp3": {
+"text": "¿Cómo se juega? Mueve con la palanca y toca donde quieras disparar. Derriba la forma con la palabra correcta.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/4b02834b651e356a980c071fb2ab0195fc061eb2.mp3": {
+"text": "¿Cómo se juega? Arrastra el caza. Tus disparos se abren en abanico: apunta al enemigo con la palabra correcta.",
+"status": "f5",
+"score": 0.95,
+"tries": 1
+},
+"narrator/dad75cc88a4cb00f1c2c4f57579c9c18a1cac958.mp3": {
+"text": "¿Cómo se juega? Arrastra la nave. Dispara al insecto con la palabra correcta cuando baje o cuando esté en fila.",
+"status": "f5",
+"score": 0.96,
+"tries": 1
+},
+"narrator/794fcd52594b94787fe510cd0844e9bf45adc9dc.mp3": {
+"text": "¿Cómo se juega? La palanca vuela la nave y dispara hacia donde miras. Derriba a quien lleva la palabra correcta.",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/0e96ef44d7d4eefacbeb9f62ecf6a1e8866ba941.mp3": {
+"text": "¿Cómo se juega? Sube y baja con el dedo. El módulo naranja aleja las palabras equivocadas. Dispara a la correcta.",
+"status": "f5",
+"score": 0.97,
+"tries": 1
+},
+"narrator/d26f6de264dc47bb5c16b01a1a76df71089642a3.mp3": {
+"text": "¿Cómo se juega? Desliza el dedo para cambiar de carril. La nave dispara por tu carril. Derriba la palabra correcta.",
+"status": "f5",
+"score": 0.94,
+"tries": 1
+},
+"narrator/7b47bb44862ba0cbef1679e59bd7edcceb8a4cdb.mp3": {
+"text": "¿Cómo se juega? La palanca empuja tu nave, que sigue flotando. Toca para disparar a la roca con la palabra correcta.",
+"status": "f5",
+"score": 0.96,
+"tries": 1
+},
+"narrator/bd119032debf4594cc87a63b8a015f5dbc3cc264.mp3": {
+"text": "Y Jehová respondió á Samuel: No mires á su parecer, ni á lo grande de su estatura, porque yo lo desecho; porque [Jehová mira] no lo que el hombre mira; pues que el hombre mira [lo que está] delante de sus ojos, mas Jehová mira el corazón.",
+"status": "fallback",
+"score": 0.9,
+"heard": " Y Jehová respondió a Samuel, no mires a su parecer, ni a lo grande de su estatura, porque yo lo desecho. |  pero Dios es bueno. Porque el Jehová mira, no lo que el hombre mira, pues que el hombre lo que está delante de sus ojos, mas Jehová mira el corazón."
+},
+"narrator/8039c2d0d9ce5c778762dd133ba6a12cd95debf8.mp3": {
+"text": "Entrad por la puerta estrecha: porque ancha es la puerta, y espacioso el camino que lleva á perdición, y muchos son los que entran por ella. Porque estrecha es la puerta, y angosto el camino que lleva á la vida, y pocos son los que la hallan.",
+"status": "fallback",
+"score": 0.88,
+"heard": " Entrad por la puerta estrecha, porque ancha y espacioso el camino que lleva a perdición, y muchos son los que entran por ella. |  porque estrechatechenches y la puerta y angosto el camino a la vida. Pocos son los que la hallan."
+},
+"narrator/2c80f471647d3ff7824d6d4ec5d410f84ed3fbdb.mp3": {
+"text": "«Entrad por la puerta estrecha: porque ancha es la puerta, y espacioso el camino que lleva á perdición, y muchos son los que entran por ella. Porque estrecha es la puerta, y angosto el camino que lleva á la vida, y pocos son los que la hallan.»",
+"status": "f5",
+"score": 0.95,
+"tries": 3
+},
+"villagerM/cc88f7a8f265d78d114fb915afa49ebb1295d976.mp3": {
+"text": "¡Ladrillos del Alfabeto! Escucha la palabra. Rompe los ladrillos en orden: pe… a… ene… ¡pan! Mueve la paleta con el dedo, con las flechas o con A y D. No dejes caer la pelota. El ladrillo dorado es el que sigue. ¡Un ladrillo equivocado cuesta un corazón!",
+"status": "f5",
+"score": 0.67,
+"tries": 10
+},
+"villagerM/a230add2e082acbecf725a20c44021b12f04a035.mp3": {
+"text": "¡La calle de la Palabra! Escucha el comando: cruza por una palabra. Camina libre entre las calles con el tablero, las flechas o deslizando el dedo: pasar por otras calles no cuesta nada. Cuando estés en la calle del dibujo correcto, salta al pasto con el botón dorado, la barra espaciadora o tocando la calle. ¡Saltar desde otra calle cuesta un corazón! ¡Cuida el tráfico! Los carros no enseñan, solo estorban.",
+"status": "f5",
+"score": 0.99,
+"tries": 7
+},
+"narrator/1225c090f5e7643689576a890ceab4d74a6c9dcb.mp3": {
+"text": "Y ACONTECIÓ en aquellos días que salió edicto de parte de Augusto César, que toda la tierra fuese empadronada. Este empadronamiento primero fué hecho siendo Cirenio gobernador de la Siria. E iban todos para ser empadronados, cada uno á su ciudad. Y subió José de Galilea, de la ciudad de Nazaret, á Judea, á la ciudad de David, que se llama Bethlehem, por cuanto era de la casa y familia de David; Para ser empadronado con María su mujer, desposada con él, la cual estaba en cinta. Y aconteció que estando ellos allí, se cumplieron los días en que ella había de parir. Y parió á su hijo primogénito, y le envolvió en pañales, y acostóle en un pesebre, porque no había lugar para ellos en el mesón.",
+"status": "fallback",
+"score": 0.92,
+"heard": " Ejiie en aquellos días que salió Edicto Dete de Augusto César, que toda la tierra fuese empadronada. |  pero dio este empadronamiento primero. Fue hecho siendo sireño gobernador de la Siria. |  y iban todos para ser empadronados, cada uno a su ciudad. |  y subió José de Galilea de la ciudad de Nazaret, a Chudé, a Cosé, David, que se llama Bethlehem. |  por cuanto era de la casa y familia de David, para ser empadrado con María su mujer, desposada con él, la cual estaba en cinta. |  Y aconteció que estando ellos allí, se cumplieron los días en que bebía de parir. |  He parió a su hijo primogénito y le envolvió en pañales, en un pesebre, porque no había lugar para ellos en el mesón."
+},
+"narrator/2b3507698087a397390cf60267f69b1008ca2089.mp3": {
+"text": "«Y ACONTECIÓ en aquellos días que salió edicto de parte de Augusto César, que toda la tierra fuese empadronada. Este empadronamiento primero fué hecho siendo Cirenio gobernador de la Siria. E iban todos para ser empadronados, cada uno á su ciudad. Y subió José de Galilea, de la ciudad de Nazaret, á Judea, á la ciudad de David, que se llama Bethlehem, por cuanto era de la casa y familia de David; Para ser empadronado con María su mujer, desposada con él, la cual estaba en cinta. Y aconteció que estando ellos allí, se cumplieron los días en que ella había de parir. Y parió á su hijo primogénito, y le envolvió en pañales, y acostóle en un pesebre, porque no había lugar para ellos en el mesón.»",
+"status": "fallback",
+"score": 0.91,
+"heard": " En Ejie dije, en aquellos días que salió Edicto de parte de Augusto César, que toda la tierra fuese empadronada. |  pero dio este empadronamiento primero. Fue hecho siendo sireño gobernador de la Siria. |  y iban todos para ser empadronados, cada uno a su ciudad. |  y subió José de Galilea de la ciudad de Nazaret, a Chudé, a Cosé, David, que se llama Bethlehem. |  por cuanto era de la casa y familia de David, para ser empadrado con María su mujer, desposada con él, la cual estaba en cinta. |  Y aconteció que estando ellos allí, se cumplieron los días en que bebía de parir. |  E parió a su hijo primogénito y le le envolvió en pañales, en un pesebre, porque no había lugar para ellos en el mesón."
 }
 }
 }

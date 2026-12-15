@@ -57,10 +57,19 @@ def norm(s):
     s = re.sub(r"\d+", es_num, s)
     s = unicodedata.normalize("NFD", s.lower()); s = "".join(c for c in s if unicodedata.category(c) != "Mn")
     return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9ñ ]", " ", s)).strip()
-def speak(t):  # what F5 is asked to say: digits and level codes spelled out ("A1" -> "a uno", "Mundo 1-1" -> "Mundo uno uno")
-    t = re.sub(r"\b([ABC])([0-9])\b", lambda m: m.group(1).lower() + " " + _U[int(m.group(2))], t)
+_LET = {"A": "a", "B": "be", "C": "ce"}
+def speak(t):  # what F5 is asked to say: digits and level codes spelled out ("A1" -> "a uno", "C1" -> "ce uno"), SHOUTED words in lower case (F5 spells CAPITALS letter by letter)
+    t = re.sub(r"\b([ABC])([0-9])\b", lambda m: _LET[m.group(1)] + " " + _U[int(m.group(2))], t)
     t = re.sub(r"(?<=\d)-(?=\d)", " ", t).replace("·", ".")
+    t = re.sub(r"\b[A-ZÁÉÍÓÚÑÜ]{2,}\b", lambda m: m.group(0).lower(), t)
     return re.sub(r"\d+", es_num, t)
+def say(t):  # what is actually fed to F5: a lone word with "ll" is respelled with "y" (Latin-American yeísmo; F5 otherwise says "dy")
+    t = speak(t)
+    return re.sub(r"ll", "y", t) if len(t.split()) == 1 else t
+def fold(s):  # sounds-alike folding for the check only (Latin-American Spanish: b/v, s/z/c, ll/y, silent h, qu/c/k are homophones, Whisper cannot tell them apart)
+    s = norm(s).replace("ll", "y").replace("qu", "k").replace("h", "")
+    s = re.sub(r"c(?=[ei])", "s", s).replace("z", "s").replace("c", "k").replace("v", "b").replace("w", "u")
+    return re.sub(r"(.)\1+", r"\1", s)
 def chunks(t, mx):
     """Split a long passage at sentence ends (then ; : ,) into pieces of at most mx characters."""
     out = []
@@ -81,8 +90,8 @@ def post(w, mp3):
 def check(mp3, text):
     t = asr(mp3, generate_kwargs={"language": "spanish", "task": "transcribe", "max_new_tokens": 10 + 2 * len(text)})["text"]  # capped: Whisper loops on near-empty audio
     m = re.match(r"^(\w+): .*….* ¡\1!$", text)  # spelling lines ("pan: pe… a… ene. ¡pan!"): Whisper writes the letters ("P-A-N"), so only the word itself is verified: said at least twice
-    if m: w = norm(m.group(1)); return (1.0 if norm(t).count(w) >= 2 else 0.5 * difflib.SequenceMatcher(None, norm(t), w * 2).ratio()), t
-    return difflib.SequenceMatcher(None, norm(t), norm(speak(text))).ratio(), t
+    if m: w = fold(m.group(1)); return (1.0 if fold(t).count(w) >= 2 else 0.5 * difflib.SequenceMatcher(None, fold(t), w * 2).ratio()), t
+    return max(difflib.SequenceMatcher(None, norm(t), norm(speak(text))).ratio(), difflib.SequenceMatcher(None, fold(t), fold(speak(text))).ratio()), t
 
 man = json.load(open(a.manifest))["clips"]; voices = a.voices.split(",")
 jobs = sorted([(v, t, f) for v in voices for t, f in man.get(v, {}).items()], key=lambda j: (len(j[1]), j[2]))  # short lines (the vocabulary) first
@@ -110,7 +119,7 @@ for idx, (v, text, f) in enumerate(jobs):
             gen = max(0.7, alex_s * (1.10 + 0.18 * att))
             w = dest + ".wav"
             _t = time.time()
-            say_text = speak(txt).replace("¡", "").replace("¿", "")  # the inverted marks get vocalised as a stray sound
+            say_text = say(txt).replace("¡", "").replace("¿", "")  # the inverted marks get vocalised as a stray sound
             with torch.autocast(a.device, dtype=torch.float16, enabled=(a.device != "cpu")):
                 f5.infer(ref_file=a.ref, ref_text=a.ref_text, gen_text=say_text, file_wave=w, remove_silence=False,
                          seed=7 + att * 11, nfe_step=a.nfe,

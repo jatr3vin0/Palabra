@@ -63,33 +63,49 @@ export function priority(c: Card, now: number, rnd = Math.random()): number {
 }
 
 export type PlanOptions = { n: number; now: number; cards: (id: string) => Card; pool: string[]; current: string[]; maxNew?: number; exclude?: string[]; rnd?: () => number };
+/** The four-bucket mix of one round (they sum to 1). A short bucket hands its slots on in the order trouble → practice → recap → new. */
+export const MIX = { new: 0.30, practice: 0.30, trouble: 0.25, recap: 0.15 } as const;
 /**
- * Choose the ids for one round / one stretch of play. Only words that are DUE are reviewed (asking early would not strengthen memory),
- * most urgent first — so a failed word, which is due again within a minute, keeps coming back until it passes. Composition:
- *   ~35% learning slots: words of the CURRENT station that are in progress (due), then NEW words (capped per round);
- *   the rest: review of anything due, failed and stubborn words first;
- *   any slot left over: more new words, then extra practice on the weakest not-yet-due words (no promotion, just exposure).
+ * Choose the ids for one round / one stretch of play — four explicit buckets (docs/PALABRA-BIBLE.md §9b):
+ *   NEW      ~30%  words of the CURRENT station never met (picture + sound first); held back by the pacing guards below;
+ *   PRACTICE ~30%  words being learned (boxes 1–3), the current station's first, due words most urgent first;
+ *   TROUBLE  ~25%  words that keep failing (lapses, more wrong than right, or just failed) — due ones first, then the stubbornest;
+ *   RECAP    ~15%  mastered words (box ≥ 5), oldest first — due ones first — so learned words never disappear.
+ * Only words that are DUE are asked in the practice/recap buckets (asking early would not strengthen memory); a failed word is due again within
+ * a minute, so it keeps coming back until it passes. Pacing guards: ≥14 words still in box ≤1 or a backlog > 3n pauses NEW words.
+ * Leftover slots (a bucket was short) go to trouble, practice, recap, then new, then exposure on the weakest not-yet-due words.
  * `pool` = every word unlocked so far, `current` = the words to introduce next (the station being played, then any earlier words not yet shown).
  */
 export function plan(o: PlanOptions): string[] {
   const rnd = o.rnd ?? Math.random, ex = new Set(o.exclude ?? []), cur = new Set(o.current);
   const seen = o.pool.filter((id) => !ex.has(id) && !isNew(o.cards(id)));
   const scored = seen.map((id) => ({ id, c: o.cards(id), p: priority(o.cards(id), o.now, rnd()) })).sort((a, b) => b.p - a.p);
-  const due = scored.filter((x) => o.now >= x.c.due);
+  const isDue = (x: { c: Card }) => o.now >= x.c.due;
+  const due = scored.filter(isDue);
   const news = o.current.filter((id) => !ex.has(id) && isNew(o.cards(id)));
   const out: string[] = [];
   const take = (ids: string[], k: number) => { for (const id of ids) { if (k <= 0) break; if (!out.includes(id)) { out.push(id); k--; } } };
-  const nLearn = Math.max(1, Math.round(o.n * 0.35));
-  // PACING: new words keep flowing unless too many words are still being learned (then the child is overloaded: consolidate first).
-  const active = scored.filter((x) => x.c.box <= 1).length;
-  // BACKLOG CONTROL: a pile of overdue reviews pauses new words (finish what was learned before adding more — this is what keeps retention high).
-  const backlog = due.length;
-  const allowNew = active >= 14 || backlog > o.n * 3 ? 0 : backlog > o.n * 1.5 ? 1 : Math.max(1, (o.maxNew ?? 3) - Math.floor(active / 5));
-  take(news, Math.min(allowNew, Math.max(1, Math.round(nLearn / 2))));                         // 1. a guaranteed share of new words (never starved)
-  take(due.filter((x) => cur.has(x.id) && x.c.box <= 2).map((x) => x.id), nLearn - out.length); // 2. station words in progress and due
-  take(due.map((x) => x.id), o.n - out.length);                                               // 3. everything else that is due, most urgent first
-  take(news, Math.min(allowNew, o.n - out.length));                                           // 4. more new words if there was room
+  const left = () => o.n - out.length;
+  // PACING: new words keep flowing unless too many are still being learned (consolidate first) or a pile of reviews is overdue.
+  const active = scored.filter((x) => x.c.box <= 1).length, backlog = due.length;
+  const perTen = backlog > o.n * 3 || active >= 14 ? 0 : backlog > o.n * 1.5 ? 1 : Math.max(1, (o.maxNew ?? 3) - Math.floor(active / 5));
+  const allowNew = perTen === 0 ? 0 : Math.min(news.length, perTen * Math.ceil(o.n / 10));
+  const q = { new: Math.min(allowNew, Math.max(1, Math.round(o.n * MIX.new))), practice: Math.round(o.n * MIX.practice), trouble: Math.round(o.n * MIX.trouble), recap: 0 };
+  q.recap = Math.max(0, o.n - q.new - q.practice - q.trouble);
+  const stubborn = (x: { c: Card }) => x.c.lapses > 0 || x.c.wrong > x.c.right || (x.c.box === 0 && x.c.wrong > 0);
+  const trouble = scored.filter(stubborn).sort((a, b) => Number(isDue(b)) - Number(isDue(a)) || b.p - a.p);
+  const practice = scored.filter((x) => x.c.box >= 1 && x.c.box <= 3 && isDue(x)).sort((a, b) => Number(cur.has(b.id)) - Number(cur.has(a.id)) || b.p - a.p);
+  const recap = scored.filter((x) => isMastered(x.c)).sort((a, b) => Number(isDue(b)) - Number(isDue(a)) || a.c.last - b.c.last);
+  take(news, q.new);                                     // 1. a guaranteed share of new words (never starved, unless the pacing guards say stop)
+  take(trouble.map((x) => x.id), q.trouble);             // 2. the words that keep failing
+  take(practice.map((x) => x.id), q.practice);           // 3. words in progress and due
+  take(recap.map((x) => x.id), q.recap);                 // 4. old mastered words
+  take(trouble.map((x) => x.id), left());                // leftovers: trouble → practice → anything due → recap → new → weakest
+  take(practice.map((x) => x.id), left());
+  take(due.map((x) => x.id), left());
+  take(recap.map((x) => x.id), left());
+  take(news, Math.min(allowNew, left()));
   const weak = scored.filter((x) => !out.includes(x.id)).sort((a, b) => a.c.box - b.c.box || b.c.lapses - a.c.lapses);
-  take(weak.map((x) => x.id), o.n - out.length);                                              // 5. exposure on the weakest not-yet-due words
+  take(weak.map((x) => x.id), left());                   // exposure on the weakest not-yet-due words
   return out.slice(0, o.n);
 }
