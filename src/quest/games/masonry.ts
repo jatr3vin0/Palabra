@@ -119,6 +119,12 @@ export function masonry(c: GameCtx, radio = false) {
     for (let j = 0; j < rows; j++)
       for (let i = 0; i < 7; i++) {
         if (wall === 2 && ((i === 3 && j > 0) || (j === rows - 1 && i % 2))) continue;
+        const d = Math.abs(i - 3);
+        if (level===2 && d===3 && j===0 || level===3 && d===0 && j!==0 ||
+          level===4 && j===1 && d===2 || level===5 && j===2 && d<2 ||
+          level===6 && j===0 && d===1 || level===7 && j>0 && d===1 ||
+          level===8 && d+j<2 || level===9 && j===2 && d!==1 ||
+          level===10 && j%2 && d%2) continue;
         const offset = level % 3 === 1 ? 0 : (i % 2) * 12;
         bricks.push({
           x: 75 + i * 95,
