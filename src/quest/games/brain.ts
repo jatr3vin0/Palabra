@@ -1,6 +1,7 @@
+import { setPiece } from "./scenery";
 import { mission, onSurge, tier } from "./review";
 import { T } from "../spoken";
-import { person, pilgrimLook, backdrop, card, clamp, rr, shuffle, txt } from "../draw";
+import { person, pilgrimLook, card, clamp, rr, shuffle, txt } from "../draw";
 import type { GameDef, Round } from "../engine";
 import { S } from "../store";
 import { PHRASES, type Word } from "../words";
@@ -20,6 +21,7 @@ export const parejas: GameDef = mission({
   goal: 12,
   theme: "sunset",
   make(ctx) {
+    const scenery = setPiece("parejas");
     type Cd = { w: Word; pic: boolean; x: number; y: number; open: number; done: boolean; flash: number };
     const rank = tier(ctx);
     let flips = 0,
@@ -132,7 +134,7 @@ export const parejas: GameDef = mission({
         }
       },
       draw(g) {
-        backdrop(g, ctx.W, ctx.H, "sunset", ctx.t);
+        scenery(g, ctx.t);
         g.fillStyle = "#182346";
         g.fillRect(23, 190, 675, 48);
         txt(
@@ -145,13 +147,13 @@ export const parejas: GameDef = mission({
             loot +
             " pts    " +
             (flips <= ctx.progress * 2 + 1 ? "oro" : flips <= ctx.progress * 3 + 2 ? "plata" : "bronce"),
-          305,
+          293,
           211,
           { size: 23, color: "#ffe095" },
         );
         g.fillStyle = ice > 0 ? "#64e6ff" : "#f73f61";
         g.fillRect(29, 231, 650 * rival, 6);
-        txt(g, "ver " + eyes, 623, 211, { size: 23, color: "#9bffed" });
+        txt(g, "ver " + eyes, 540, 211, { size: 23, color: "#9bffed" });
         for (const c of cards) {
           const up = preview > 0 || c.done || c.open > 0.5 || c.flash > 0;
           g.save();
@@ -179,7 +181,7 @@ export const parejas: GameDef = mission({
         }
       },
       down(p) {
-        if (p.y < 244 && p.x > 534 && eyes > 0) {
+        if (p.y < 244 && p.y > 180 && p.x > 476 && eyes > 0) {
           eyes--;
           preview = 1.6;
           return;
@@ -486,6 +488,7 @@ export const deletrea: GameDef = mission({
   goal: 8,
   theme: "castle",
   make(ctx) {
+    const scenery = setPiece("deletrea");
     type Tile = { ch: string; x: number; y: number; used: boolean; shake: number };
     let rd!: Round,
       word: string[] = [],
@@ -645,7 +648,7 @@ export const deletrea: GameDef = mission({
         }
       },
       draw(g) {
-        backdrop(g, ctx.W, ctx.H, "castle", ctx.t);
+        scenery(g, ctx.t);
         card(g, 210, 215, 300, 230, { fill: "#ffffff", fill2: "#e8efff", r: 40 });
         ctx.item(g, rd.target, rd.target.emoji ? "w2p" : "w2e", 360, 330, 142);
         g.fillStyle = "#291832";
@@ -762,6 +765,7 @@ export const bandejas: GameDef = mission({
   goal: 10,
   theme: "sunset",
   make(ctx) {
+    const scenery = setPiece("bandejas");
     const rank = tier(ctx),
       timer = [0, 0, 0],
       suit = uniform();
@@ -879,7 +883,7 @@ export const bandejas: GameDef = mission({
           }
       },
       draw(g) {
-        backdrop(g, 720, 1000, "sunset", ctx.t);
+        scenery(g, ctx.t);
         for (let i = 0; i < 12; i++) {
           g.fillStyle = i % 2 ? "#fff4d7" : "#d44a36";
           g.fillRect(i * 60, 188, 60, 61);
@@ -999,6 +1003,7 @@ export const frases: GameDef = mission({
   goal: 8,
   theme: "meadow",
   make(ctx) {
+    const scenery = setPiece("frases");
     type T = { s: string; x: number; y: number; used: boolean; shake: number };
     const rank = tier(ctx);
     let message = "",
@@ -1098,11 +1103,11 @@ export const frases: GameDef = mission({
         }
       },
       draw(g) {
-        backdrop(g, 720, 1000, "night", ctx.t);
-        g.fillStyle = "#10223a";
+        scenery(g, ctx.t);
+        g.fillStyle = "#10223a50";
         g.fillRect(0, 200, 720, 800);
         for (let i = 0; i < 15; i++) {
-          g.fillStyle = "#213c54";
+          g.fillStyle = "#74cdff14";
           g.fillRect(i * 50, 225, 2, 359);
           g.fillRect(0, 225 + 25 * i, 720, 1);
         }

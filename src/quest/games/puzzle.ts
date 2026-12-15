@@ -1,6 +1,7 @@
+import { setPiece } from "./scenery";
 // Continuous falling pieces. Matching a side battery grants power while gravity stays live.
 import { mission, tier, onSurge } from "./review";
-import { backdrop, card, lin, rr, txt } from "../draw";
+import { card, lin, rr, txt } from "../draw";
 import type { GameCtx, GameDef, Round } from "../engine";
 
 type Cell = { k: number; kind?: "gem" | "crash" | "virus" | "junk"; pid?: number; pop?: boolean };
@@ -561,6 +562,7 @@ function puzzle(v: Variant): GameDef {
     theme: v.theme,
     dpad: false,
     make(ctx: GameCtx) {
+      const scenery = setPiece(v.id as "bloques" | "columnas" | "pildoras" | "gemas");
       ctx.manualEnd = true;
       const rank = tier(ctx);
       const { C, R, cs } = v;
@@ -916,7 +918,7 @@ function puzzle(v: Variant): GameDef {
           }
         },
         draw(g) {
-          backdrop(g, ctx.W, ctx.H, v.theme, ctx.t);
+          scenery(g, ctx.t);
           g.save();
           g.fillStyle = "rgba(10,16,40,.72)";
           rr(g, BX - 8, BY - 8, C * cs + 16, R * cs + 16, 14);

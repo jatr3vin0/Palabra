@@ -1,3 +1,4 @@
+import { setPiece } from "./scenery";
 import { mission, onSurge, tier } from "./review";
 import { runner, oval, line, slab, ring } from "./field";
 import { backdrop, card, clamp, txt } from "../draw";
@@ -18,6 +19,7 @@ export const barriles: GameDef = mission({
   theme: "sunset",
   dpad: true,
   make(ctx: GameCtx) {
+    const scenery = setPiece("barriles");
     const rank = tier(ctx);
     ctx.manualEnd = true;
     let clock = 78 + ctx.goal * 3,
@@ -208,7 +210,7 @@ export const barriles: GameDef = mission({
         }
       },
       draw(g) {
-        backdrop(g, ctx.W, ctx.H, "sunset", ctx.t);
+        scenery(g, ctx.t);
         slab(g, 20, 188, 680, 57, "#172340", 18);
         txt(
           g,
@@ -372,6 +374,7 @@ export const tuberias: GameDef = mission({
   theme: "cave",
   dpad: true,
   make(ctx: GameCtx) {
+    const scenery = setPiece("tuberias");
     const GROUND = 930,
       T1 = 770,
       T2 = 610,
@@ -684,7 +687,7 @@ export const tuberias: GameDef = mission({
         }
       },
       draw(g) {
-        backdrop(g, ctx.W, ctx.H, "cave", ctx.t);
+        scenery(g, ctx.t);
         txt(
           g,
           "fase " + phase + "    " + score + "   " + (heat > 0 ? "fuerza " + Math.ceil(heat) : rank >= 2 ? "hielo" : ""),

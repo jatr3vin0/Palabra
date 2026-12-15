@@ -1,5 +1,6 @@
+import { setPiece } from "./scenery";
 import { mission, onSurge, tier } from "./review";
-import { backdrop, card, rr, txt } from "../draw";
+import { card, rr, txt } from "../draw";
 import type { GameCtx, GameDef, Round } from "../engine";
 
 const COL = ["#ff5d73", "#ffcf3f", "#3ec6ff", "#5bd66f", "#b07cff"];
@@ -35,6 +36,7 @@ export const burbujas: GameDef = mission({
   goal: 12,
   theme: "water",
   make(ctx: GameCtx) {
+    const scenery = setPiece("burbujas");
     ctx.manualEnd = true;
     const rank = tier(ctx);
     let aiming = false,
@@ -327,7 +329,7 @@ export const burbujas: GameDef = mission({
         }
       },
       draw(g) {
-        backdrop(g, ctx.W, ctx.H, "water", ctx.t);
+        scenery(g, ctx.t);
         g.fillStyle = "rgba(10,40,90,.35)";
         rr(g, 0, TOP - 6, 720, LINE - TOP + 56, 0);
         g.fill();
