@@ -2,12 +2,12 @@ import type { GameCtx } from "../engine";
 import type { LessonId } from "./lessons";
 export const specials: Record<LessonId, [string, string]> = {
   aventura: ["Safe passage", "Block contact damage for six seconds."],
-  carrera: ["Clear road", "Sweep away barriers and start a speed boost."],
-  deletrea: ["Cold lock", "Freeze the fuse for seven seconds."],
+  carrera: ["Clear road", "Sweep away traffic and start a speed boost."],
+  deletrea: ["Cold lock", "Hold the boulder back and speed up your jumps."],
   frases: ["Relay", "Restore the signal and pause decay."],
   parejas: ["Panorama", "Reveal the remaining cards briefly."],
-  conecta: ["Stabilizer", "Stop the clock and steady the endpoints."],
-  bandejas: ["Brake", "Hold the belt for six seconds."],
+  conecta: ["Stabilizer", "Show every route and delay nightfall."],
+  bandejas: ["Brake", "Freeze both belts and patience for nine seconds."],
   bloques: ["Excavator", "Cut away the bottom row."],
   columnas: ["Shaft", "Clear the tallest column."],
   pildoras: ["Remedy", "Remove a germ and settle loose halves."],

@@ -139,10 +139,7 @@ export const carrera: GameDef = mission({
   mechanic: "lane-race",
   name: { es: "La Gran Carrera", en: "The Great Race" },
   icon: "🏁",
-  howto: {
-    es: "Responde rápido. Cada respuesta buena te hace correr. ¡No dejes que el rival te alcance!",
-    en: "Answer fast. Each right answer makes you run. Don't let the rival catch you!",
-  },
+  howto: { es: "Esquiva el tráfico. Recoge la gasolina correcta y llega primero.", en: "Dodge traffic. Pick up the named fuel and finish first." },
   goal: 8,
   theme: "meadow",
   make(ctx) {

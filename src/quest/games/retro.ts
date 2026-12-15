@@ -7,7 +7,7 @@ import type { Word } from "../words";
 /* ───────────────────────────── BARRILES ───────────────────────────── */
 export const barriles: GameDef = mission({
   id: "barriles", mechanic: "girders", name: { es: "Vigas y Barriles", en: "Girders & Barrels" }, icon: "🛢️",
-  howto: { es: "Sube por las escaleras, salta los barriles y toca el premio de la palabra correcta cuando estés cerca.", en: "Climb the ladders, jump the barrels and tap the prize of the right word when you are next to it." },
+  howto: { es: "Recoge los premios que oyes y sube al rescate. Salta los barriles.", en: "Grab the named prizes and climb to the rescue. Jump the barrels." },
   goal: 7, theme: "sunset", dpad: true,
   make(ctx: GameCtx) {
     const rank=tier(ctx);
@@ -339,7 +339,7 @@ export const tuberias: GameDef = mission({
 /* ───────────────────────────── COMANDO ───────────────────────────── */
 export const comando: GameDef = mission({
   id: "comando", mechanic: "run-and-gun", name: { es: "Comando Palabra", en: "Word Commando" }, icon: "🚀",
-  howto: { es: "Los robots traen palabras. Toca para disparar al de la palabra correcta. Salta con ↑.", en: "Robots carry words. Tap to shoot the one with the right word. Jump with ↑." },
+  howto: { es: "Dispara al robot correcto. Rescata a los viajeros y destruye las torres y el núcleo.", en: "Shoot the named robot. Rescue travelers and destroy the towers and core." },
   goal: 7, theme: "desert", dpad: true,
   make(ctx: GameCtx) {
     ctx.manualEnd=true

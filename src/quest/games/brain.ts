@@ -105,7 +105,7 @@ export const parejas: GameDef = mission({
 /* 13 ─ CONECTA: drag a line from each word to its picture ──────────────── */
 export const conecta: GameDef = mission({
   id: "conecta", mechanic: "drag-match", name: { es: "Conecta y Aprende", en: "Connect & Learn" }, icon: "🔗",
-  howto: { es: "Arrastra cada palabra hasta su dibujo.", en: "Drag each word to its picture." },
+  howto: { es: "Conecta las palabras con sus dibujos. Ilumina todo el tablero sin cruzar los cables.", en: "Connect words to pictures. Light every tile without crossing wires." },
   goal: 12, theme: "meadow",
   make(ctx) {
     const rank=tier(ctx),size=5+rank,unit=640/size,N=size*size
@@ -330,7 +330,7 @@ export const deletrea: GameDef = mission({
 /* 15 ─ BANDEJAS: sort each word into the right basket ───────────────────── */
 export const bandejas: GameDef = mission({
   id: "bandejas", mechanic: "sort-bins", name: { es: "Ordena el Mercado", en: "Sort the Market" }, icon: "🧺",
-  howto: { es: "Arrastra cada cosa a su cesta, o toca la cesta.", en: "Drag each thing to its basket, or tap the basket." },
+  howto: { es: "Lleva cada pedido al cliente antes de que se acabe su paciencia.", en: "Drag each order to its customer before patience runs out." },
   goal: 10, theme: "sunset",
   make(ctx) {
     const rank=tier(ctx),timer=[0,0,0],suit=uniform()

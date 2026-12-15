@@ -15,7 +15,7 @@ const nbrs = (r: number, c: number): Array<[number, number]> => {
 
 export const burbujas: GameDef = mission({
   id: "burbujas", mechanic: "bubble-shooter", name: { es: "Burbujas de Palabras", en: "Word Bubbles" }, icon: "🫧",
-  howto: { es: "Elige la palabra correcta para cargar el cañón. Apunta y dispara: junta 3 burbujas del mismo color.", en: "Pick the right word to load the cannon. Aim and shoot: match 3 bubbles of a colour." },
+  howto: { es: "Apunta y dispara. Junta tres burbujas del mismo color. La palabra correcta potencia el tiro.", en: "Aim and fire. Match three bubbles of one color. The named bonus powers up your shot." },
   goal: 12, theme: "water",
   make(ctx: GameCtx) {
     ctx.manualEnd=true;

@@ -153,7 +153,7 @@ export function build(world: number, n: number,rank=0): Level {
 
 export const aventura: GameDef = mission({
   id: "aventura", mechanic: "platformer", name: { es: "Aventura del Peregrino", en: "Pilgrim's Adventure" }, icon: "🍄",
-  howto: { es: "Corre y salta por los niveles. Cada puerta de palabras se abre con la palabra correcta: golpea el bloque, entra por la puerta o pisa al bicho.", en: "Run and jump through the levels. Each word gate opens with the right word: bump the block, enter the door or stomp the bug." },
+  howto: { es: "Corre hasta la bandera. Salta y consigue equipo con la palabra que oyes.", en: "Reach the flag. Jump and collect gear using the word you hear." },
   goal: 4, theme: "meadow", dpad: true, repeat: false,
   make(ctx) {
     const world = sel.world, n = sel.level;
