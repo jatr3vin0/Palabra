@@ -614,7 +614,11 @@ function puzzle(v: Variant): GameDef {
         wind = true;
       const names = ["rojo", "amarillo", "azul", "verde", "morado"];
       const modeName = v.rowShift ? "40 filas" : v.linked ? "epidemia" : v.id === "columnas" ? "120 s" : "torneo";
-      let dig = false, marathon=false, raceClock=360, rotations=0, tunnel=false;
+      let dig = false,
+        marathon = false,
+        raceClock = 360,
+        rotations = 0,
+        tunnel = false;
       const noHold = () => special && v.rowShift && !dig && rowsCleared >= 20 && rowsCleared < 30;
       let splitDose = false,
         strain = 0,
@@ -622,11 +626,14 @@ function puzzle(v: Variant): GameDef {
       let inverted = false,
         reverseFor = 0;
       const boardRow = (r: number) => (inverted ? R - 1 - r : r);
-      let rainbow=-1, blastColumn=false;
+      let rainbow = -1,
+        blastColumn = false;
       let cycles = 0,
         tide = 0,
         saveJewel = true;
-      let declared=-1, rally=0, invasion=0;
+      let declared = -1,
+        rally = 0,
+        invasion = 0;
       let jam = 0;
       const rivalPace = () => 5 - rank * 0.5 - (enemy - 1) * 0.6;
       let special = false,
@@ -639,10 +646,11 @@ function puzzle(v: Variant): GameDef {
       function mine() {
         if (pid || special || !v.rowShift) return;
         dig = special = true;
-        for(const row of grid)row.fill(null);
+        for (const row of grid) row.fill(null);
         for (let r = R - 4; r < R; r++)
-          for (let x = 0; x < C; x++) if (x !== (rank ? (C+2*r)%C:C-2)) grid[r][x] = { k: rank===1?1:6, kind: "junk" };
-        if(rank>=2)for(let x=0;x<C;x+=2)grid[R-5][x]={k:5,kind:"junk"};
+          for (let x = 0; x < C; x++)
+            if (x !== (rank ? (C + 2 * r) % C : C - 2)) grid[r][x] = { k: rank === 1 ? 1 : 6, kind: "junk" };
+        if (rank >= 2) for (let x = 0; x < C; x += 2) grid[R - 5][x] = { k: 5, kind: "junk" };
         ctx.sfx("tick");
       }
       function challenge() {
@@ -727,7 +735,11 @@ function puzzle(v: Variant): GameDef {
           return;
         }
         if (special) {
-          if (v.rowShift && !marathon && (dig ? !grid.some((row) => row.some((a) => a?.kind === "junk")) : rowsCleared >= 40)) {
+          if (
+            v.rowShift &&
+            !marathon &&
+            (dig ? !grid.some((row) => row.some((a) => a?.kind === "junk")) : rowsCleared >= 40)
+          ) {
             ctx.finish(true);
             return;
           }
@@ -762,7 +774,7 @@ function puzzle(v: Variant): GameDef {
           rd = ctx.round(2);
           charged = false;
         }
-        declared=-1;
+        declared = -1;
         swapped = false;
         spin = false;
         chainDepth = 0;
@@ -829,10 +841,14 @@ function puzzle(v: Variant): GameDef {
           ctx.fx.popup(360, 470, inverted ? "↑ arriba" : "↓ abajo", "#cbffff");
         }
         splitDose = false;
-        blastColumn=false;
-        cycles = rotations = 0; tunnel=false;
+        blastColumn = false;
+        cycles = rotations = 0;
+        tunnel = false;
         const p = take();
-        if(rainbow>=0){p.cells[p.cells.length-1].cell.k=rainbow;rainbow=-1}
+        if (rainbow >= 0) {
+          p.cells[p.cells.length - 1].cell.k = rainbow;
+          rainbow = -1;
+        }
         piece = p;
         if (v.id === "columnas" && saveJewel && !fits(grid, p.cells, p.c, p.r, C, R)) {
           saveJewel = false;
@@ -904,26 +920,38 @@ function puzzle(v: Variant): GameDef {
           score += impactRows * 10;
           if (charged && dig) pending = true;
         }
-        if(v.rowShift&&tunnel){
-          for(let y=R-1;y>=0;y--)if(grid[y].some(a=>a?.kind==="junk")){
-            grid[y].fill(null);settle(v,grid);ctx.fx.popup(360,460,"¡vuelta!","#ffdf72");break
+        if (v.rowShift && tunnel) {
+          for (let y = R - 1; y >= 0; y--)
+            if (grid[y].some((a) => a?.kind === "junk")) {
+              grid[y].fill(null);
+              settle(v, grid);
+              ctx.fx.popup(360, 460, "¡vuelta!", "#ffdf72");
+              break;
+            }
+        }
+        if (dig && rank === 1 && grid[R - 1].some((a) => a?.kind === "junk")) {
+          const row = grid[R - 1];
+          row.unshift(row.pop()!);
+        }
+        if (marathon && pid % 8 === 0) {
+          if (!charged && !grid[0].some(Boolean)) {
+            grid.shift();
+            grid.push(Array.from({ length: C }, (_, i) => (i === pid % C ? null : { kind: "junk" as const, k: 6 })));
+            ctx.fx.popup(360, 544, "¡muro!", "#ff9a58");
+          } else if (charged) {
+            score += 500;
+            ctx.fx.popup(360, 507, "¡bloqueado!", "#62fafa");
           }
-        }
-        if(dig&&rank===1&&grid[R-1].some(a=>a?.kind==="junk")){
-          const row=grid[R-1];row.unshift(row.pop()!);
-        }
-        if(marathon&&pid%8===0){
-          if(!charged&&!grid[0].some(Boolean)){
-            grid.shift();grid.push(Array.from({length:C},(_,i)=>i===(pid% C)?null:{kind:"junk" as const,k:6}));
-            ctx.fx.popup(360,544,"¡muro!","#ff9a58")
-          }else if(charged){score+=500;ctx.fx.popup(360,507,"¡bloqueado!","#62fafa")}
         }
         impactRows = 0;
-        if(v.id==="columnas"&&blastColumn){
-          for(let y=0;y<R;y++)if(grid[y][p.c]){
-            grid[y][p.c]=null;ctx.fx.burst(BX+(p.c+.5)*cs,BY+(y+.5)*cs,"#ff9a32",12)
-          }
-          score+=250;ctx.sfx("pop");
+        if (v.id === "columnas" && blastColumn) {
+          for (let y = 0; y < R; y++)
+            if (grid[y][p.c]) {
+              grid[y][p.c] = null;
+              ctx.fx.burst(BX + (p.c + 0.5) * cs, BY + (y + 0.5) * cs, "#ff9a32", 12);
+            }
+          score += 250;
+          ctx.sfx("pop");
         }
         if (special && v.id === "columnas") {
           for (let r = 0; r < R; r++)
@@ -951,11 +979,16 @@ function puzzle(v: Variant): GameDef {
         }
         if (v.id === "gemas") {
           if (special && p.cells[0].cell.armor) {
-            const color=declared>=0?declared:p.cells[0].cell.k;
-            if(declared>=0){
-              const total=[0,0,0,0];for(const row of rival)for(const a of row)if(a)total[a.k]++;
-              if(total[color]>0&&total[color]===Math.max(...total)){
-                pressure=0;invasion=4;attackMeter+=2;ctx.extraCoins+=3;ctx.sfx("win")
+            const color = declared >= 0 ? declared : p.cells[0].cell.k;
+            if (declared >= 0) {
+              const total = [0, 0, 0, 0];
+              for (const row of rival) for (const a of row) if (a) total[a.k]++;
+              if (total[color] > 0 && total[color] === Math.max(...total)) {
+                pressure = 0;
+                invasion = 4;
+                attackMeter += 2;
+                ctx.extraCoins += 3;
+                ctx.sfx("win");
               }
             }
             for (const row of grid) for (let x = 0; x < C; x++) if (row[x]?.k === color) row[x] = null;
@@ -965,7 +998,7 @@ function puzzle(v: Variant): GameDef {
           if (pid % 3 === 0 && rivalHeight < 9) {
             rival[8 - rivalHeight++] = Array.from({ length: 5 }, () => ({ kind: "gem", k: ri(4) }));
           }
-          if (invasion<=0&&++pressure >= rivalPace() && rivalHeight < 9) {
+          if (invasion <= 0 && ++pressure >= rivalPace() && rivalHeight < 9) {
             pressure = 0;
             if (special && enemy === 3) {
               jam = 3;
@@ -975,15 +1008,26 @@ function puzzle(v: Variant): GameDef {
               const col = special && enemy === 1 ? pid % C : (pid + i) % C;
               for (let r = R - 1; r >= 0; r--)
                 if (!grid[r][col]) {
-                  grid[r][col] = { k: enemy === 2 ? p.cells[0].cell.k : ri(4), kind: "junk", pid: pid + 3+(enemy===1&&special?2:0),armor:special&&i===0?1:0 };
+                  grid[r][col] = {
+                    k: enemy === 2 ? p.cells[0].cell.k : ri(4),
+                    kind: "junk",
+                    pid: pid + 3 + (enemy === 1 && special ? 2 : 0),
+                    armor: special && i === 0 ? 1 : 0,
+                  };
                   break;
                 }
             }
           }
-          for (const row of grid) for (const a of row) if(a?.kind==="junk"&&a.pid!<=pid){a.kind="gem";a.armor=0}
+          for (const row of grid)
+            for (const a of row)
+              if (a?.kind === "junk" && a.pid! <= pid) {
+                a.kind = "gem";
+                a.armor = 0;
+              }
           if (wind && grid[2].some(Boolean)) {
             wind = false;
-            rally=10;slow = 10;
+            rally = 10;
+            slow = 10;
             pending = true;
             ctx.fx.popup(360, 485, "¡ánimo!", "#fc8");
           }
@@ -1028,11 +1072,14 @@ function puzzle(v: Variant): GameDef {
         for (const k of [0, -1, 1, -2, 2])
           if (fits(grid, t.cells, t.c + k, t.r, C, R)) {
             if (v.id === "columnas" && ++cycles === 3) {
-              blastColumn=true;slow = 2;
+              blastColumn = true;
+              slow = 2;
               ctx.fx.popup(360, 442, "¡giro triple!", "#86ffea");
             }
-            if(v.rowShift&&!piece.norot&&++rotations===4){
-              tunnel=true;ctx.sfx("win");ctx.fx.burst(BX+piece.c*cs,BY+piece.r*cs,"#ffcd3d",18)
+            if (v.rowShift && !piece.norot && ++rotations === 4) {
+              tunnel = true;
+              ctx.sfx("win");
+              ctx.fx.burst(BX + piece.c * cs, BY + piece.r * cs, "#ffcd3d", 18);
             }
             spin = dropRow(piece) - piece.r <= 1;
             piece = { ...t, c: t.c + k };
@@ -1044,16 +1091,21 @@ function puzzle(v: Variant): GameDef {
         const m = v.find(grid, C, R);
         if (m) {
           for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) if (m[r][c] && grid[r][c]) grid[r][c]!.pop = true;
-          if(v.id==="gemas"){
-            for(let y=0;y<R;y++)for(let x=0;x<C;x++){
-              const cell=grid[y][x];
-              if(!cell||cell.pop)continue;
-              if(grid[y-1]?.[x]?.pop||grid[y+1]?.[x]?.pop||grid[y][x-1]?.pop||grid[y][x+1]?.pop){
-                if(cell.kind==="junk"&&cell.armor){invasion=4;ctx.extraCoins++;ctx.fx.popup(360,500,"¡libre!","#89ffa4")}
-                if((cell.kind==="junk"&&cell.armor)||rally>0)m[y][x]=true;
+          if (v.id === "gemas") {
+            for (let y = 0; y < R; y++)
+              for (let x = 0; x < C; x++) {
+                const cell = grid[y][x];
+                if (!cell || cell.pop) continue;
+                if (grid[y - 1]?.[x]?.pop || grid[y + 1]?.[x]?.pop || grid[y][x - 1]?.pop || grid[y][x + 1]?.pop) {
+                  if (cell.kind === "junk" && cell.armor) {
+                    invasion = 4;
+                    ctx.extraCoins++;
+                    ctx.fx.popup(360, 500, "¡libre!", "#89ffa4");
+                  }
+                  if ((cell.kind === "junk" && cell.armor) || rally > 0) m[y][x] = true;
+                }
               }
-            }
-            for(let y=0;y<R;y++)for(let x=0;x<C;x++)if(m[y][x]&&grid[y][x])grid[y][x]!.pop=true;
+            for (let y = 0; y < R; y++) for (let x = 0; x < C; x++) if (m[y][x] && grid[y][x]) grid[y][x]!.pop = true;
           }
           const rows = m.filter((row) => row.some(Boolean)).length;
           rowsCleared += rows;
@@ -1070,7 +1122,7 @@ function puzzle(v: Variant): GameDef {
                       (k === grid[y - 1][x + 1]?.k && k === grid[y + 1][x - 1]?.k))
                   ) {
                     diagonal = true;
-                    rainbow=k;
+                    rainbow = k;
                     ctx.fx.burst(BX + x * cs, BY + y * cs, "#cd67ff", 28);
                   }
                 }
@@ -1078,13 +1130,14 @@ function puzzle(v: Variant): GameDef {
               slow = 4;
               ctx.fx.popup(360, 417, "diagonal ×3", "#f1a8ff");
             }
-            if(chainDepth===1&&special){
-              const x=ri(C);if(!grid[0][x])grid[0][x]={k:ri(5),kind:"gem"};
-              ctx.fx.popup(360,350,"¡lluvia!","#8ffaff")
+            if (chainDepth === 1 && special) {
+              const x = ri(C);
+              if (!grid[0][x]) grid[0][x] = { k: ri(5), kind: "gem" };
+              ctx.fx.popup(360, 350, "¡lluvia!", "#8ffaff");
             }
             if (chainDepth >= 2) {
-              for(const row of grid)row.unshift(row.pop()!);
-              ctx.fx.popup(360,351,"¡derecha!","#eff87a");
+              for (const row of grid) row.unshift(row.pop()!);
+              ctx.fx.popup(360, 351, "¡derecha!", "#eff87a");
               pending = true;
               tide = 0;
             }
@@ -1140,8 +1193,8 @@ function puzzle(v: Variant): GameDef {
           const huge = !!v.rowShift && rows >= 4;
           if (huge) {
             blaze = back ? 12 : 5;
-            slow=back?0:5;
-            ctx.fx.popup(360,371,back?"¡en llamas!":"¡cuatro filas!","#ffd159");
+            slow = back ? 0 : 5;
+            ctx.fx.popup(360, 371, back ? "¡en llamas!" : "¡cuatro filas!", "#ffd159");
             ctx.extraCoins += back ? 8 : 4;
             ctx.fx.confetti(720);
             ctx.sfx("win");
@@ -1163,7 +1216,8 @@ function puzzle(v: Variant): GameDef {
             attackMeter += chainDepth + (bonus >= 500 ? 1 : 0);
             if (attackMeter >= 3) {
               pending = true;
-              attackMeter = 0;invasion=3;
+              attackMeter = 0;
+              invasion = 3;
               ctx.fx.popup(360, 437, "¡tormenta!", "#fff");
             }
             if (chainDepth >= 2 || bonus >= 500) {
@@ -1261,9 +1315,13 @@ function puzzle(v: Variant): GameDef {
         update(dt) {
           if (ctx.over) return;
           if (reverseFor > 0) reverseFor = Math.max(0, reverseFor - dt);
-          if(v.rowShift&&special&&!dig&&!marathon&&(raceClock-=dt)<=0){ctx.finish(false);return}
+          if (v.rowShift && special && !dig && !marathon && (raceClock -= dt) <= 0) {
+            ctx.finish(false);
+            return;
+          }
           blaze -= dt;
-          invasion-=dt;rally-=dt;
+          invasion -= dt;
+          rally -= dt;
           jam -= dt;
           slow -= dt;
           if (v.id === "columnas") {
@@ -1399,16 +1457,24 @@ function puzzle(v: Variant): GameDef {
             }
           if (piece && phase === "place") {
             const gr = dropRow(piece);
-            if(v.id==="columnas"){
-              for(const q of piece.cells){
-                const y=gr+q.dr,k=q.cell.k;
-                if(grid[y]?.[piece.c-1]?.k===k||grid[y]?.[piece.c+1]?.k===k||grid[y+1]?.[piece.c]?.k===k){
-                  g.strokeStyle="#7effda";g.lineWidth=2;g.strokeRect(BX+piece.c*cs,BY+y*cs,cs,cs)
+            if (v.id === "columnas") {
+              for (const q of piece.cells) {
+                const y = gr + q.dr,
+                  k = q.cell.k;
+                if (
+                  grid[y]?.[piece.c - 1]?.k === k ||
+                  grid[y]?.[piece.c + 1]?.k === k ||
+                  grid[y + 1]?.[piece.c]?.k === k
+                ) {
+                  g.strokeStyle = "#7effda";
+                  g.lineWidth = 2;
+                  g.strokeRect(BX + piece.c * cs, BY + y * cs, cs, cs);
                 }
               }
-              if(blastColumn){
-                g.fillStyle="#ff924550";g.fillRect(BX+piece.c*cs,BY,cs,cs*R);
-                txt(g,"¡bomba!",360,700,{size:26,color:"#ffd664",stroke:"#523029",sw:5})
+              if (blastColumn) {
+                g.fillStyle = "#ff924550";
+                g.fillRect(BX + piece.c * cs, BY, cs, cs * R);
+                txt(g, "¡bomba!", 360, 700, { size: 26, color: "#ffd664", stroke: "#523029", sw: 5 });
               }
             }
             for (const q of piece.cells)
@@ -1476,11 +1542,21 @@ function puzzle(v: Variant): GameDef {
           }
           if (hold) for (const q of hold.cells) drawCell(g, v, q.cell, 74 + q.dc * 21, 310 + q.dr * 21, 21);
           if (v.id === "gemas") {
-            if(invasion>0){
-              const x=91+24*Math.sin(ctx.t*7);g.fillStyle="#ffdf81";g.fillRect(x-14,338,28,27);g.fillStyle="#183858";g.fillRect(x-10,346,20,6)
+            if (invasion > 0) {
+              const x = 91 + 24 * Math.sin(ctx.t * 7);
+              g.fillStyle = "#ffdf81";
+              g.fillRect(x - 14, 338, 28, 27);
+              g.fillStyle = "#183858";
+              g.fillRect(x - 10, 346, 20, 6);
             }
-            if(piece?.cells[0].cell.armor){
-              for(let i=0;i<4;i++)txt(g,names[i],265+i*65,718,{size:16,color:declared===i?"#ffee83":"#fff",stroke:"#182243",sw:4})
+            if (piece?.cells[0].cell.armor) {
+              for (let i = 0; i < 4; i++)
+                txt(g, names[i], 265 + i * 65, 718, {
+                  size: 16,
+                  color: declared === i ? "#ffee83" : "#fff",
+                  stroke: "#182243",
+                  sw: 4,
+                });
             }
             txt(g, "rival " + Math.ceil(rivalPace() - pressure), 95, 383, {
               size: 18,
@@ -1524,9 +1600,12 @@ function puzzle(v: Variant): GameDef {
                   });
               }
           }
-          if(v.rowShift&&(!pid&&!special||marathon)){
-            card(g,538,693,170,67,{fill:"#356685",fill2:"#183154",r:18});
-            txt(g,marathon?(rowsCleared>=5?"salir ✓":"5 filas"):"maratón",622,727,{size:23,color:"#fff"})
+          if (v.rowShift && ((!pid && !special) || marathon)) {
+            card(g, 538, 693, 170, 67, { fill: "#356685", fill2: "#183154", r: 18 });
+            txt(g, marathon ? (rowsCleared >= 5 ? "salir ✓" : "5 filas") : "maratón", 622, 727, {
+              size: 23,
+              color: "#fff",
+            });
           }
           if (v.rowShift && !pid && !special) {
             card(g, 26, 398, 130, 79, { fill: "#af692f", fill2: "#40284b", r: 21 });
@@ -1555,7 +1634,9 @@ function puzzle(v: Variant): GameDef {
             ? v.rowShift
               ? dig
                 ? "excava ↓"
-                : marathon?rowsCleared+" filas ∞":rowsCleared+" / 40   "+Math.ceil(raceClock)+" s"
+                : marathon
+                  ? rowsCleared + " filas ∞"
+                  : rowsCleared + " / 40   " + Math.ceil(raceClock) + " s"
               : v.linked
                 ? "sala " + patient + " / 3"
                 : v.id === "gemas"
@@ -1564,12 +1645,13 @@ function puzzle(v: Variant): GameDef {
             : charged
               ? "energía"
               : "extra";
-          if(!(v.id==="gemas"&&piece?.cells[0].cell.armor))txt(g, objective, 360, 733, {
-            size: 21,
-            color: "#fff",
-            stroke: "#122341",
-            sw: 5,
-          });
+          if (!(v.id === "gemas" && piece?.cells[0].cell.armor))
+            txt(g, objective, 360, 733, {
+              size: 21,
+              color: "#fff",
+              stroke: "#122341",
+              sw: 5,
+            });
           if (phase === "place") {
             for (let i = 0; i < 4; i++) {
               const x = 90 + 180 * i;
@@ -1589,16 +1671,22 @@ function puzzle(v: Variant): GameDef {
         down(p) {
           if (ctx.over) return;
           if (!piece || dropping) return;
-          if(v.id==="gemas"&&piece.cells[0].cell.armor&&p.y>=683&&p.y<763&&p.x>=232&&p.x<492){declared=Math.floor((p.x-232)/65);ctx.sfx("flip");return}
+          if (v.id === "gemas" && piece.cells[0].cell.armor && p.y >= 683 && p.y < 763 && p.x >= 232 && p.x < 492) {
+            declared = Math.floor((p.x - 232) / 65);
+            ctx.sfx("flip");
+            return;
+          }
           if (v.linked && p.x < 170 && p.y >= 465 && p.y < 537) {
             splitDose = !splitDose;
             ctx.sfx("flip");
             return;
           }
-          if(v.rowShift&&p.y>=706&&p.y<765&&p.x>535){
-            if(!pid&&!special){marathon=special=true;ctx.sfx("win")}
-            else if(marathon&&rowsCleared>=5)ctx.finish(true);
-            return
+          if (v.rowShift && p.y >= 706 && p.y < 765 && p.x > 535) {
+            if (!pid && !special) {
+              marathon = special = true;
+              ctx.sfx("win");
+            } else if (marathon && rowsCleared >= 5) ctx.finish(true);
+            return;
           }
           if (v.rowShift && !pid && p.x < 170 && p.y >= 385 && p.y < 485) {
             mine();
