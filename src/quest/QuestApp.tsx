@@ -1,3 +1,5 @@
+import {RunBoard} from "./games/RunBoard";
+import {runOf,launchRemix,type Summary} from "./games/caravan";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { DH, DW, Engine, Session, type Dir, type Hud, type Prompt, type Result } from "./engine";
 import { TitleScene } from "./hub";
@@ -55,6 +57,10 @@ export function QuestApp(): ReactNode {
   const [prompt, setPrompt] = useState<Prompt | null>(null);
   const [hud, setHud] = useState<Hud | null>(null);
   const [result, setResult] = useState<(Result & { gameId: string; first: boolean; chest?: { es: string; en: string } }) | null>(null);
+  const [runSummary,setRunSummary]=useState<Summary|null>(null);
+  const [retryGap,setRetryGap]=useState("");
+  const [leaving,setLeaving]=useState("");
+  const queuedRetry=useRef(false);
   const [forge, setForge] = useState<{ piece: Gear; tier: number; chest?: boolean } | null>(null);
   const [curGame, setCurGame] = useState<string>("");
   const [dpadOn, setDpadOn] = useState(false);
@@ -127,6 +133,10 @@ export function QuestApp(): ReactNode {
   const startGame = useCallback((id: string, focus?: Word[], mission?: Mission, level = 1) => {
     const e = eng.current, def = GAME_BY_ID[id];
     if (!e || !def) return;
+    setRunSummary(null);
+    setLeaving("");delete document.body.dataset.palHelp
+    setRetryGap("");
+    queuedRetry.current=false;
     if (focus) { focusRef.current = focus; missionRef.current = mission ?? null; }
     if (id === "aventura" && !levelPicked.current) { setDialog(null); setPicker(false); setResult(null); setWorldMap(true); return; } // the platformer starts from its world map
     commit();
@@ -137,7 +147,7 @@ export function QuestApp(): ReactNode {
     setDpadOn(!!def.dpad);
     setScreen("play");
     setHud(null);
-    new Session(e, def, {
+    const launched=new Session(e, def, {
       prompt: (p) => setPrompt(p),
       hud: (h) => setHud(h),
       finish: (r) => {
@@ -162,11 +172,19 @@ export function QuestApp(): ReactNode {
           if (s.stage >= 1 && can.length && Math.random() < 0.55) {
             const p = can[Math.floor(Math.random() * can.length)], tier = gift(p.id);
             chest = { es: `¡Cofre del tesoro! ${p.es} sube a ${MATERIALS[tier - 1].name}`, en: `Treasure chest! ${p.en} rises to ${MATERIALS[tier - 1].name}` };
-            setForge({ piece: p.id, tier, chest: true });
+            if(!runOf(e.session))setForge({ piece: p.id, tier, chest: true });
             pendingSay = chestLine(p.es, MATERIALS[tier - 1].es);
           } else { s.coins += 15; chest = { es: "¡Cofre del tesoro! +15 monedas", en: "Treasure chest! +15 coins" }; pendingSay = T.chestCoins; }
         }
         commit();
+        const run=runOf(e.session);
+        setRetryGap("");
+        if(run&&!r.win&&queuedRetry.current){
+          const again=()=>startGame(id,undefined,undefined,level);
+          if(run.remix)launchRemix(again);else again();
+          return;
+        }
+        setRunSummary(run?.finish(r)??null);
         setResult({ ...r, gameId: id, first, chest });
         setScreen("result");
         setPrompt(null);
@@ -184,6 +202,10 @@ export function QuestApp(): ReactNode {
         say(pendingSay || (r.win ? winLine(r.coins) : T.lose));
       },
     }, focusRef.current, level);
+    const run=runOf(launched);
+    if(run)run.onStop=()=>{
+      if(launched.lives<=0||run.failed)setRetryGap(run.gap());
+    };
   }, []);
 
   /** Before a destination game: meet the next few new words as picture + sound, then the written word. */
@@ -287,7 +309,15 @@ export function QuestApp(): ReactNode {
   const suggestions = GAMES.filter((g) => g.id !== curGame)
     .sort((a, b) => (s.last[a.id] ?? 0) - (s.last[b.id] ?? 0))
     .slice(0, 4);
-  const exitGame = () => { stopSpeaking(); goHub(); };
+  const exitGame = () => {
+    stopSpeaking();
+    const run=runOf(eng.current?.session);
+    if(!run||eng.current?.session?.over){goHub();return}
+    document.body.dataset.palHelp="1";
+    window.dispatchEvent(new Event("palabra:pause"));
+    setLeaving(run.gap());
+  };
+  const resumeRun=()=>{delete document.body.dataset.palHelp;setLeaving("")};
 
   return (
     <div ref={box} onClick={(e) => { const t = sayTarget(e.target); if (t) say(t); }} className="fixed inset-0 flex items-center justify-center overflow-hidden bg-gradient-to-b from-sky-900 via-indigo-900 to-slate-900 select-none touch-none">
@@ -373,10 +403,11 @@ export function QuestApp(): ReactNode {
                   <div className="flex gap-1 text-[30px]">
                     {hud && !curGame.startsWith("examen") && Array.from({ length: hud.maxLives }).map((_, i) => <span key={i} className={i < hud.lives ? "" : "opacity-25 grayscale"}>❤️</span>)}
                   </div>
+                  {runOf(eng.current?.session)?<button data-en="" aria-label="Light the trail without a word bonus" onClick={()=>runOf(eng.current?.session)?.guide()} style={{minWidth:0,height:56,flex:1,pointerEvents:"auto",padding:0}}><canvas id="pal-race" width={960} height={116} aria-label="Stage pace and points" style={{width:"100%",height:56,borderRadius:14}}/></button>:<>
                   <div className="relative h-5 flex-1 overflow-hidden rounded-full bg-white/60 shadow-inner">
                     <div className="h-full rounded-full bg-gradient-to-r from-amber-300 to-emerald-400 transition-all duration-300" style={{ width: `${hud ? (hud.progress / hud.goal) * 100 : 0}%` }} />
                   </div>
-                  <div className="rounded-full bg-white/80 px-4 py-1 text-[26px] font-extrabold text-amber-700">⭐ {hud?.score ?? 0}</div>
+                  <div className="rounded-full bg-white/80 px-4 py-1 text-[26px] font-extrabold text-amber-700">⭐ {hud?.score ?? 0}</div></>}
                 </div>
                 {prompt && (
                   <div className="pointer-events-auto absolute left-3 right-3 top-[76px] flex items-center gap-3 rounded-3xl bg-white/92 px-4 py-2 shadow-lg">
@@ -395,9 +426,21 @@ export function QuestApp(): ReactNode {
               </>
             )}
 
+            {screen==="play"&&retryGap&&<button data-en="" data-quick-retry="" style={{position:"absolute",left:84,right:84,bottom:130,padding:28,background:"#ffda7e",color:"#162141",fontSize:30,fontWeight:900,borderRadius:28,pointerEvents:"auto",zIndex:300}} onPointerDown={()=>{queuedRetry.current=true}} onClick={()=>{queuedRetry.current=true}}>¡Casi! {retryGap} · Retry</button>}
+            {screen==="play"&&leaving&&<Panel><div data-en="" className="text-center text-[32px] font-bold text-slate-800">{leaving}<div className="mt-4"><button className={BTN1} onClick={resumeRun}>Continue level</button> <button className={BTN2} onClick={()=>{resumeRun();goHub()}}>Exit</button></div></div></Panel>}
             {/* ------------------------------------------------ RESULT */}
             {screen === "result" && result && (
-              <Panel>
+              <Panel scroll={!!runSummary}>
+                {runSummary&&<RunBoard summary={runSummary} gap={runOf(eng.current?.session)?.gap()??""} win={result.win}
+                  replay={remix=>{
+                    const play=()=>startGame(result.gameId,undefined,undefined,eng.current?.session?.level??1);
+                    if(remix)launchRemix(play);else play()
+                  }}
+                  leave={()=>{
+                    const menu=document.getElementById("menu");
+                    if(document.body.classList.contains("testing")&&menu)menu.click();
+                    else if(returnVillage.current)enterVillage(returnVillage.current);else goHub()
+                  }}/>}
                 <div className="text-center">
                   <div className="text-[64px]">{result.win ? "🎉" : "💪"}</div>
                   <div className="text-[44px] font-extrabold text-slate-800">{result.win ? "¡Misión cumplida!" : "¡Casi lo logras!"}</div>
@@ -423,7 +466,7 @@ export function QuestApp(): ReactNode {
                   {result.gameId === "aventura" && roadRef.current == null && result.win && sel.level + 1 < LEVELS_PER_WORLD && <button className={`${btn} bg-amber-400 text-amber-950`} onClick={() => { sel.level++; startGame("aventura"); }}>⏭ Siguiente nivel</button>}
                   {result.gameId === "aventura" && roadRef.current == null && result.win && sel.level + 1 >= LEVELS_PER_WORLD && sel.world + 1 < WORLDS.length && <button className={`${btn} bg-amber-400 text-amber-950`} onClick={() => { sel.world++; sel.level = 0; startGame("aventura"); }}>🌍 Mundo siguiente</button>}
                   {result.gameId === "aventura" && roadRef.current == null && <button className={BTN2} onClick={() => { levelPicked.current = false; setWorldMap(true); setResult(null); }}>🗺️ Niveles</button>}
-                  <button className={BTN1} onClick={() => startGame(result.gameId)}>▶ Otra vez</button>
+                  {!runSummary&&<button className={BTN1} onClick={() => startGame(result.gameId)}>▶ Otra vez</button>}
                   {roadRef.current == null && <button className={`${btn} bg-sky-500 text-white`} onClick={() => setPicker(true)}>🎮 Otro juego</button>}
                   <button className={BTN2} onClick={() => (returnVillage.current ? enterVillage(returnVillage.current) : goHub())}>{returnVillage.current ? "🏘️ A la aldea" : roadRef.current != null && result.win ? "🛤️ ¡Seguir el camino!" : "🛤️ Al camino"}</button>
                 </div>
@@ -753,10 +796,10 @@ function HeroPic({ n, who, className, face }: { n?: number; who?: "boy" | "girl"
 function Pill({ children }: { children: ReactNode }) {
   return <div className="rounded-full bg-white/85 px-4 py-1 text-[26px] font-extrabold text-slate-700 shadow">{children}</div>;
 }
-function Panel({ children, dark }: { children: ReactNode; dark?: boolean }) {
+function Panel({ children, dark,scroll }: { children: ReactNode; dark?: boolean;scroll?:boolean }) {
   return (
     <div className="pointer-events-auto absolute inset-0 flex items-center justify-center bg-slate-900/45 p-5">
-      <div className={`w-full rounded-[32px] p-6 shadow-2xl ${dark ? "bg-indigo-900/95" : "bg-white/96"}`}>{children}</div>
+      <div style={scroll?{maxHeight:"100%",overflowY:"auto",touchAction:"pan-y"}:undefined} className={`w-full rounded-[32px] p-6 shadow-2xl ${dark ? "bg-indigo-900/95" : "bg-white/96"}`}>{children}</div>
     </div>
   );
 }

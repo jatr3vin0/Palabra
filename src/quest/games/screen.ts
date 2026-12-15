@@ -102,6 +102,7 @@ export function screen<S extends Scene>(scene: S): S {
  .pal-display>canvas+div>div:has(button[aria-label="Escuchar"]){transform:scale(1.08,1.12);transform-origin:top center}
  }
  @media(orientation:portrait){
+ .pal-display>canvas+div:has([data-run-board]){transform:none!important}
  body.testing:has(.pal-display) #root>div:first-child{top:calc(42px + env(safe-area-inset-top))!important;bottom:env(safe-area-inset-bottom)!important}
  body.testing:has(.pal-display) #toolbar{min-height:42px;background:#111c34}
  body.testing:has(.pal-display) #playing{visibility:visible}
