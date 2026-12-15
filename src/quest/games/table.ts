@@ -49,10 +49,11 @@ export function table(c: GameCtx, radio = false) {
   c.manualEnd = true;
   const level = (c as GameCtx & { level?: number }).level ?? 1;
   let b = { x: 647, y: 657, vx: 0, vy: 0, spin: 0, angle: 0 };
+  const tilt = Math.sin((level-1)*Math.PI/5), gap = Math.cos((level-1)*Math.PI/5);
   const bumpers = [
-    { x: 202, y: 377 },
-    { x: 518, y: 377 },
-    { x: 360, y: 519 },
+    { x: 225-23*gap, y: 377+tilt*48 },
+    { x: 495+23*gap, y: 377-tilt*48 },
+    { x: 360+tilt*41, y: 550-31*gap },
   ];
   const bats = [0, 1].map((i) => ({ side: i, angle: 0.38, omega: 0, hold: false, tap: 0 }));
   const lamps = [0, 0, 0];
