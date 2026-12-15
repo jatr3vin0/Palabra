@@ -110,81 +110,97 @@ export const conecta: GameDef = mission({
   howto: { es: "Arrastra cada palabra hasta su dibujo.", en: "Drag each word to its picture." },
   goal: 12, theme: "meadow",
   make(ctx) {
-    type Row = { w: Word; y: number; base:number; py: number; done: boolean };
-    let rows: Row[] = [], drag = -1, dp = { x: 0, y: 0 }, hintI = -1;
-    const rank=tier(ctx),timer=fuse(ctx,22-rank*2);
-    let freeze=0,cooling=0,clock=0;
-    onSurge(ctx,()=>{timer.stop();freeze=7});
-    const LX = 150, RX = 570;
-    const spawn = () => {
-      const rd = ctx.round(4, { speak: false });
-      ctx.setPrompt({ say: T.match, es: T.match, en: "Match each word with its pair" });
-      const pys = shuffle([0, 1, 2, 3]);
-      rows = rd.options.map((w, i) => ({ w, y: 300 + i * 165, base:300+pys[i]*165,py: 300 + pys[i] * 165, done: false }));
-      hintI = -1;
-    };
-    spawn();
-
-    const attempt = (i: number, p: { x: number; y: number }) => {
-      const tj = rows.findIndex((r) => !r.done && dist(p.x, p.y, RX, r.py) < 80);
-      if (tj < 0) return;
-      const target=rows[tj];cooling=2.16;drag=-1;
-      const ok = target.w.id === rows[i].w.id;
-      ctx.answer(ok, RX, target.py, rows[i].w);
-      if (ok) {
-        rows[i].done = true; hintI = -1;
-        timer.bonus(5);
+    const rank=tier(ctx),size=5+rank,unit=640/size,N=size*size
+    const X=(i:number)=>40+(i%size+.5)*unit,Y=(i:number)=>260+(Math.floor(i/size)+.5)*unit
+    const cell=(x:number,y:number)=>x<40||x>=680||y<260||y>=900?-1:Math.floor((x-40)/unit)+size*Math.floor((y-260)/unit)
+    const power=["#29e3c4","#ffae46","#87bcff","#fc86d5"]
+    let rd:Round,route:number[][]=[],paths:number[][]=[],live=-1,night=0,freeze=0,bonus=0,board=0,wait=0,cut=false
+    const ends=new Int16Array(N),owner=new Int16Array(N),paid=new Uint8Array(4)
+    const last=(a:number[])=>a[a.length-1]
+    function start(){
+      rd=ctx.round(4,{speak:false});ctx.setPrompt({say:T.match,es:T.match,en:"Light every tile"})
+      ends.fill(-1);owner.fill(-1);paid.fill(0);cut=false;night=0;live=-1;board++
+      const order=[]
+      for(let i=0;i<N;i++){
+        const row=Math.floor(i/size),col=row%2?size-1-i%size:i%size
+        order.push(board%2?row*size+col:col*size+row)
       }
-    };
-
+      paths=[];route=[]
+      for(let i=0;i<4;i++){
+        const a=order.slice(Math.floor(i*N/4),Math.floor((i+1)*N/4))
+        route.push(a);paths.push([]);ends[a[0]]=i;ends[last(a)]=i+4
+      }
+    }
+    start();ctx.manualEnd=true
+    onSurge(ctx,()=>{freeze=12;night=0})
+    function clear(i:number){
+      for(const j of paths[i])owner[j]=-1
+      paths[i].length=0
+    }
+    function trace(j:number){
+      if(j<0||live<0)return
+      const i=live,p=paths[i],k=last(p)
+      if(j===k)return
+      if(owner[j]===i){while(last(p)!==j)owner[p.pop()!]=-1;cut=true;return}
+      if(Math.abs(j%size-k%size)+Math.abs(Math.floor(j/size)-Math.floor(k/size))!==1)return
+      if(owner[j]>=0)return
+      if(ends[j]>=0&&ends[j]!==i+4){
+        if(ends[j]>=4){ctx.answer(false,X(j),Y(j),rd.options[i]);clear(i);live=-1;cut=true}
+        return
+      }
+      p.push(j);owner[j]=i
+      if(ends[j]===i+4){
+        if(!paid[i]){ctx.answer(true,X(j),Y(j),rd.options[i]);paid[i]=1;night=Math.max(0,night-.12)}
+        live=-1
+        if(owner.indexOf(-1)<0&&paths.every((q,h)=>last(q)===last(route[h]))){
+          if(!cut){bonus+=3;ctx.extraCoins+=3;ctx.fx.popup(360,520,"¡cadena! +3","#fff")}
+          wait=1.25;ctx.fx.confetti(720)
+        }
+      }
+    }
+    function begin(j:number){
+      if(j<0||wait>0)return
+      const i=ends[j]
+      if(i>=0&&i<4){
+        if(live>=0&&live!==i)clear(live)
+        if(paths[i].length)cut=true
+        clear(i);live=i;paths[i].push(j);owner[j]=i;ctx.say(rd.options[i].es)
+      }else trace(j)
+    }
     return {
-      update(dt) {
-        if(cooling>0){
-          if((cooling-=dt)<=0&&rows.every(r=>r.done)){timer.reset();spawn()}
-          return
-        }
-        timer.tick(dt);
-        if((freeze-=dt)<=0)clock+=dt;
-        for(const r of rows)if(!r.done)r.py=r.base+rank*10*Math.sin(clock*1.6+r.base)
+      update(dt){
+        if(wait>0){if((wait-=dt)<=0){if(ctx.progress>=ctx.goal)ctx.finish(true);else start()}return}
+        if((freeze-=dt)<=0)night+=dt/(50+rank*5)
+        if(night>=1){night=0;ctx.hurt(360,490)}
       },
-      draw(g) {
-        backdrop(g, ctx.W, ctx.H, "meadow", ctx.t);
-        for (const r of rows) {
-          // right picture (the thing at row's own py belongs to row whose word matches)
-          ctx.item(g, r.w, r.w.emoji ? "w2p" : "w2e", RX, r.py, 96, { alpha: r.done ? 0.5 : 1 });
+      draw(g){
+        g.fillStyle="#0b162e";g.fillRect(0,0,720,1000)
+        txt(g,wait>0?"¡luz!":owner.includes(-1)?"Luz   "+(N-owner.reduce((n,k)=>n+Number(k<0),0))+" / "+N+"    +"+bonus:"conecta",360,221,{size:26,color:"#b2ffed"})
+        for(let j=0;j<N;j++){
+          const x=X(j),y=Y(j),e=ends[j]
+          g.fillStyle=owner[j]>=0?"#244960":night>j/N?"#101b31":"#203256"
+          rr(g,x-unit/2+2,y-unit/2+2,unit-4,unit-4,11);g.fill()
+          if(e>=0){g.fillStyle=e<4?"#ffdc8c":"#e2f4ff";rr(g,x-unit*.46,y-unit*.46,unit*.92,unit*.92,14);g.fill()
+            const w=rd.options[e%4];ctx.item(g,w,e<4?"p2w":w.emoji?"w2p":"w2e",x,y,unit*.59)}
         }
-        for(let i=0;i<rows.length;i++){const r=rows[i];
-          if (r.done) {
-            g.strokeStyle = "#2fa04a"; g.lineWidth = 8; g.lineCap = "round";
-            g.beginPath(); g.moveTo(LX + 80, r.y); g.bezierCurveTo(300, r.y, 420, r.py, RX - 60, r.py); g.stroke();
-          }
-          const hl = (ctx.hintOn && hintI === i) ? 1 : 0;
-          ctx.item(g, r.w, "p2w", LX, r.y, 94, { hl, alpha: r.done ? 0.55 : 1 });
-          if (hl) { g.strokeStyle = "#ffd93d"; g.lineWidth = 6; g.beginPath(); g.moveTo(LX + 80, r.y); g.lineTo(RX - 60, r.py); g.stroke(); }
+        for(let i=0;i<4;i++){
+          const a=ctx.hintOn||freeze>0?route[i]:paths[i]
+          g.strokeStyle=power[i];g.lineWidth=10;g.lineJoin="round";g.beginPath()
+          for(let h=0;h<a.length;h++){const j=a[h];g.lineTo(X(j),Y(j)+(ends[j]>=0?unit*.37:0))}
+          g.stroke()
         }
-        timer.draw(g);
-        if(cooling>0){g.fillStyle="#f5c265";g.fillRect(44,908,632*cooling/2.16,10)}
-        if (drag >= 0) {
-          g.strokeStyle = "#ff8a3d"; g.lineWidth = 9; g.lineCap = "round";
-          g.beginPath(); g.moveTo(LX + 80, rows[drag].y); g.lineTo(dp.x, dp.y); g.stroke();
-          g.fillStyle = "#ff8a3d"; g.beginPath(); g.arc(dp.x, dp.y, 16, 0, 6.283); g.fill();
-        }
+        g.fillStyle="#fc784d";g.fillRect(40,928,night*640,10)
       },
-      down(p) {
-        if (ctx.over||cooling>0) return;
-        if(drag>=0&&p.x>360){attempt(drag,p);return}
-        const i = rows.findIndex((r) => !r.done && Math.abs(p.x - LX) < 120 && Math.abs(p.y - r.y) < 52);
-        if (i >= 0) { drag = i; dp = p; ctx.say(rows[i].w.es); ctx.sfx("pop"); }
-      },
-      move(p) { if (drag >= 0) dp = p; },
-      up(p) {if(drag>=0&&p.x>360)attempt(drag,p)},
-      hint() { hintI = rows.findIndex((r) => !r.done); },
-      solve() {
-        const i = rows.findIndex((r) => !r.done);
-        if(i<0||cooling>0)return;
-        return { x: LX, y: rows[i].y, to: { x: RX, y: rows[i].py } };
-      },
-    };
+      down(p){begin(cell(p.x,p.y))},
+      move(p){if(ctx.ptr.down)trace(cell(p.x,p.y))},
+      up(p){trace(cell(p.x,p.y))},
+      hint(){freeze=6},
+      solve(){
+        if(wait>0)return
+        if(live<0){const i=paths.findIndex((a,k)=>last(a)!==last(route[k]));if(i>=0)begin(route[i][0]);else if(owner.includes(-1))for(let k=0;k<4;k++)clear(k)}
+        else trace(route[live][paths[live].length])
+      }
+    }
   },
 });
 

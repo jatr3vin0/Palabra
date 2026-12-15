@@ -5,7 +5,7 @@ export const lessons = {
   deletrea: ["Tap a ledge to leap to its letter. The runner carries it to the lock.", "Spell before the boulder catches you", "Early escapes earn relics. Wrong letters wake the guardian."],
   frases: ["Build the spoken message to move the agent. Wait for the searchlight to pass.", "Send orders while clear", "Red light raises the alarm. Chain rescues to go invisible."],
   parejas: ["Memorize the board before it turns over. Tap ver for a second look.", "Pair Spanish with its meaning", "Streaks freeze the rival and earn extra peeks. Watch for cards switching places."],
-  conecta: ["Drag between endpoints or tap each end.", "Link Spanish to its meaning", "Complete routes before the fuse expires. Each link buys time."],
+  conecta: ["Start at a gold word. Trace through adjacent tiles to its picture.", "Light every tile without crossing", "Tap a gold terminal again to reroute. Super shows a complete layout."],
   bandejas: ["Route parcels before they reach the end of the belt.", "Tap or drag to the right crate", "Correct deliveries restore belt space. Watch the category labels."],
   bloques: ["Complete rows. Use the arrows to move, rotate and drop.", "Match to unlock your drop", "Land every piece before the stack fills the well."],
   columnas: ["Line up three gems horizontally, vertically or diagonally.", "Match then cycle the colors", "Arrange falling jewels to trigger cascades."],
