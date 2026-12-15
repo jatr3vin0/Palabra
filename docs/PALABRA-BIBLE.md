@@ -174,6 +174,13 @@ Also wanted: research open-source games with many levels that can be reused (che
 - **NOT DONE (needs an owner decision to start):** curate the list (drop proper nouns/abbreviations/jargon/adult words; keep Pilgrim's Progress vocabulary), write English meanings (draft + native review), pictures, units, sentences (Tatoeba, i+1), assign words to stations (a written per-station table), voice for words + sentences on a GPU, exams per band, graduation at the Celestial City + an after-the-end review mode. Start with the everyday, picturable words (A1 first).
 - Pages' ~20,000-file limit means clips must be packed before deploy.
 
+## 9b. Word-mix formula for one round (spec, owner request 2026-12-15)
+
+Per round of N prompts (example N = 35): **~30% NEW** (picture+sound first meeting, max 3 at a time) · **~30% PRACTICE** (seen, box 1–3, due) · **~25% TROUBLE** (lapses/wrong>right, any box, due first) · **~15% RECAP** (mastered box ≥5, oldest-due first, so old words never die). If a bucket is short, its slots go to TROUBLE, then PRACTICE. Guards stay: backlog > 3N pauses NEW; ≥14 active words pauses NEW; a wrong answer returns within ~1 min in the same game. Example N=35: 10 new, 10 practice, 9 trouble, 5 recap-ish.
+**Status:** today `plan()` (srs.ts) does this implicitly (new quota → station words due → everything due by `priority()` → weakest); the four buckets above are NOT yet explicit in code. Next step: implement as `plan()` buckets + re-run `bun scripts/sim-srs.ts`.
+
+**Word lists, honest status:** the 5,000-word list does NOT exist yet — only `scripts/vocab/candidates.json` (6,500 raw frequency candidates, uncurated, no English meanings). The road-game practice list is `docs/road-game-pack/words-1000.json|csv` (976 words, 10 tiers). The 858 real game words live in the word data files.
+
 ## 10. Voice pipeline (F5 clone of Alex)
 
 - `bun run voice` → `gen-voice-clips.ts` (Kokoro draft + manifest, espeak `es-419`) → `scripts/voice-f5/f5_clips.py` (F5-Spanish, 7 s reference `ref_alex.wav`, 32 steps; length prior from the Kokoro clip; strips ¡ ¿; **speaks digits and level codes as words** ("52"→"cincuenta y dos", "A1"→"a uno"); Whisper verification with thresholds 0.5 (≤3 chars) / 0.85 (≤8) / 0.92 (longer); 3 tries; **only verified lines count as done on a rerun**; `--asr` picks the Whisper model, Colab uses medium; `--skip-fallback`) → `f5_install.py` (installs verified clips + `f5-state.json`) → `voice-check.py --strict`.
