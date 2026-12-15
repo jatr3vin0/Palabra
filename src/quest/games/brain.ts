@@ -938,6 +938,7 @@ export const bandejas: GameDef = mission({
       counter = 0,
       blocked = -1,
       day = 0;
+    let inspector=false, perfect=true, offer=-1, bargain=0, conveyor=-1;
     let wave: Round,
       hot = 0,
       chain = 0,
@@ -955,11 +956,16 @@ export const bandejas: GameDef = mission({
       age = [0, 0, 0];
     function deal() {
       day++;
-      blocked = day % 3 === 0 ? 1 : -1;
+      inspector=ctx.goal-ctx.progress<=3;
+      if(inspector){blocked=-1;perfect=true;}
+      offer=inspector||day%2? -1 : 1;
+      bargain=0;
+      conveyor=-1;
+      blocked = !inspector && day % 3 === 0 ? 1 : -1;
       wave = ctx.round(3, { speak: false });
       order.splice(0, 3, ...shuffle([0, 1, 2]));
       for (let i = 0; i < 3; i++) {
-        qty[i] = i >= ctx.goal - ctx.progress ? 0 : Math.min(4, 1 + (i === 1 ? rank : 0) + ((i + day) % 3));
+        qty[i] = i >= ctx.goal - ctx.progress ? 0 : inspector ? 1 : Math.min(4, 1 + (i === 1 ? rank : 0) + ((i + day) % 3));
         timer[i] = 1;
         age[i] = 0;
       }
@@ -982,6 +988,8 @@ export const bandejas: GameDef = mission({
         return;
       }
       if (i !== j) {
+        perfect=false;
+        conveyor=-1;
         chain = 0;
         timer[i] = 1;
         ctx.answer(false, 120 + i * 240, 355, wave.options[i]);
@@ -989,6 +997,8 @@ export const bandejas: GameDef = mission({
         return;
       }
       if (age[j] > 1) {
+        perfect=false;
+        conveyor=-1;
         ctx.hurt(x[j], y[j]);
         age[j] = 0;
         chain = 0;
@@ -999,10 +1009,15 @@ export const bandejas: GameDef = mission({
       arm = 0.76 / speed;
       receipt = (timer[i] > 0.5 ? 3 : 1) * (hot > 0 ? 2 : 1) * (chain >= 4 ? 2 : 1);
       timer[i] = 1;
+      if(i===offer){receipt+=bargain||3;offer=-1;}
       cash += receipt;
       counter += receipt;
       if (--qty[i] === 0) {
+        conveyor=-1;
         chain++;
+        if(inspector&&perfect&&!qty.some(Boolean)){
+          ctx.extraCoins+=5;ctx.fx.confetti(720);ctx.fx.popup(360,515,"¡perfecto! +5","#ffdc57");
+        }
         ctx.answer(true, 120 + i * 240, 385, wave.options[i]);
         ctx.extraCoins += Math.floor(receipt / 3);
         if (chain % 4 === 0) freeze = 4;
@@ -1017,6 +1032,11 @@ export const bandejas: GameDef = mission({
           }
           return;
         }
+        if(conveyor>=0&&qty[conveyor]){
+          held=conveyor;
+          serve(conveyor);
+          return;
+        }
         elapsed += dt;
         hot = elapsed % 35 > 20 ? 1 : 0;
         freeze -= dt;
@@ -1025,8 +1045,9 @@ export const bandejas: GameDef = mission({
             if (freeze <= 0) {
               age[j] += dt / (22 - rank * 3);
               if (age[j] > 1.1) age[j] = 0;
-              timer[j] -= (dt * (hot ? 1.5 : 1)) / (27 - rank * 3);
+              timer[j] -= (dt * (inspector ? 2 : hot ? 1.5 : 1)) / (27 - rank * 3);
               if (timer[j] <= 0) {
+                perfect=false;
                 chain = 0;
                 timer.fill(1);
                 age.fill(0);
@@ -1054,7 +1075,7 @@ export const bandejas: GameDef = mission({
         }
         txt(
           g,
-          (hot ? "¡hora pico! ×2" : freeze > 0 ? "hielo" : "mercado") +
+          (inspector?"inspección":hot ? "¡hora pico! ×2" : freeze > 0 ? "hielo" : "mercado") +
             "   " +
             cash +
             "   " +
@@ -1076,6 +1097,14 @@ export const bandejas: GameDef = mission({
             g.fillRect(X - 95, 385, 190 * timer[i], 9);
           }
           if (served === i) txt(g, "+" + receipt, X, 414, { size: 42, color: "#ffdb62", stroke: "#34163d", sw: 6 });
+        }
+        if(offer>=0&&blocked<0){
+          card(g,256,412,208,76,{fill:"#154c54",fill2:"#14303f",r:16});
+          txt(g,bargain?"cinco +5":"tres → cinco",360,450,{size:25,color:"#ffe46b"});
+        }
+        if(held>=0&&qty[held]>1){
+          txt(g,"↖ izquierda",118,460,{size:27,color:"#fff",stroke:"#1c3341",sw:6});
+          txt(g,"derecha ↗",600,460,{size:27,color:"#fff",stroke:"#1c3341",sw:6});
         }
         if (blocked >= 0) {
           card(g, 265, 319, 190, 130, { fill: "#8e533b", fill2: "#532735", r: 15 });
@@ -1119,6 +1148,9 @@ export const bandejas: GameDef = mission({
           }
           return;
         }
+        if (offer>=0&&!bargain&&p.x>256&&p.x<464&&p.y>412&&p.y<488&&blocked<0){
+          bargain=5;timer[offer]*=.55;ctx.sfx("tick");return;
+        }
         if (p.y < 505) {
           const i = Math.floor(p.x / 240);
           if (i === blocked) {
@@ -1142,7 +1174,11 @@ export const bandejas: GameDef = mission({
         }
       },
       up(p) {
-        if (p.y < 505) serve(Math.floor(p.x / 240));
+        if(p.y<505){
+          const lane=Math.floor(p.x/240);
+          if(held===lane&&lane!==1&&p.y>=405&&qty[lane]>1)conveyor=lane;
+          serve(lane);
+        }
         else held = -1;
       },
       solve() {
