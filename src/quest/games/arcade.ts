@@ -315,7 +315,7 @@ export const carrera: GameDef = mission({
             note("¡alto!");
           }
         }
-        if (!warning && barY > 520 && split % 3 === 1 && second < 0) {
+        if (!warning && barY > 457 && split % 3 === 1 && second < 0) {
           warning = true;
           ctx.sfx("tick");
           note(turnName[block === 2 ? 0 : 1]);
@@ -468,6 +468,9 @@ export const carrera: GameDef = mission({
           const vx = vehicleX() + bend(barY);
           car(g, vx, barY, split % 3 === 2 ? "#fa4933" : "#8295ae");
           if (split % 3 === 0) slab(g, vx - 42, barY - 27, 84, 107, "#d0dbe6", 8);
+          if(warning&&barY<650){
+            txt(g,turnName[block===2?0:1],vx,barY-87,{size:22,color:"#ffe986",stroke:"#141b26",sw:6})
+          }
           if (split % 3 === 1 && second < 0 && Math.sin(road / 20) > 0)
             oval(g, vx + (block === 2 ? -39 : 39), barY + 53, 11, 11, "#ffb21b");
           if (second >= 0) car(g, lane(second) + bend(barY), barY, "#f33a46");
@@ -585,9 +588,9 @@ export const carrera: GameDef = mission({
       solve() {
         if (gap > 0) return;
         let i = rd.options.indexOf(rd.target);
-        if (barY < 750) {
+        if (barY < 745) {
           if (second >= 0) i = 3 - block - second;
-          else if (split % 3 === 1) i = block === 2 ? 0 : 2;
+          else if (split % 3 === 1) i = block === 0 ? 2 : 0;
           else if (i === block) i = (block + 1) % 3;
         }
         return { x: lane(i), y: 800 };
