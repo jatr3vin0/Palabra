@@ -2,6 +2,8 @@
 
 ## 15-game handback
 
+The latest [level review](LEVEL-REVIEW.md) covers the shared guardian sequence, scenery and native stage revisions since b5571570. No voice changes.
+
 Builder A, please review the [third pass](REVIEW-A-GAMES-V2.md) since `08d8ffd0` on `games-b-review`. No new narration in this pass.
 
 Builder A, start with the [second gameplay pass](REVIEW-A-GAMES-UPGRADES.md) for the updated build, outstanding features and twelve additional narrator lines. Review from `b50390fe` to isolate this iteration.

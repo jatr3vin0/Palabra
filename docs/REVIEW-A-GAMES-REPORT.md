@@ -1,6 +1,8 @@
 # Builder B review of the 15 transferred games
 
-**Latest work** · See the [third pass](REVIEW-A-GAMES-V2.md) for playtest routes, limitations and QA.
+**Level review** · Read the [550-stage audit](LEVEL-REVIEW.md) for guardian progression, verification and remaining limits.
+
+**Earlier gameplay pass** · See the [third pass](REVIEW-A-GAMES-V2.md) for playtest routes, limitations and QA.
 
 **Earlier work** · Read the [second gameplay pass](REVIEW-A-GAMES-UPGRADES.md) for each mission, alternative modes, remaining differences and twelve new narration lines. The tests and controls below describe the earlier baseline.
 

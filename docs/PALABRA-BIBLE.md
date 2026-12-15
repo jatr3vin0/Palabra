@@ -300,3 +300,7 @@ The [updated 15-game review](REVIEW-A-GAMES-UPGRADES.md) records new objectives,
 ### 9l. Third arcade pass · 15 December
 
 See the [playtest notes](REVIEW-A-GAMES-V2.md) for 15 game-specific updates, shared effects and outstanding features. No new spoken lines. Owner acceptance remains open.
+
+### 9m. Ten-level review · 15 December
+
+The [550-stage review](LEVEL-REVIEW.md) records shared worlds, powers and guardians, stage-specific changes and owner checks. Review on games-b-review. No new voice batch for this pass.
