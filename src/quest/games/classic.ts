@@ -12,8 +12,8 @@ const look = () => pilgrimLook(S().gender, S().skin, S().stage, (S().gear ?? {})
 /* 25 ─ COMECOCOS: Pac-Man-style maze chase — eat the right word, dodge the ghosts ── */
 export const comecocos: GameDef = {
   id: "comecocos", mechanic: "maze-chase", name: { es: "Comecocos de Palabras", en: "Word Chomp" }, icon: "👻",
-  howto: { es: "Recorre el laberinto. Come solo la palabra correcta y escapa de los fantasmas.", en: "Run the maze. Eat only the right word and escape the ghosts." },
-  goal: 6, theme: "night", dpad: true, swipe: true, repeat: false,
+  howto: { es: "Come la palabra correcta y escapa de los fantasmas.", en: "Run the maze. Eat only the right word and escape the ghosts." },
+  goal: 8, theme: "night", dpad: true, swipe: true, repeat: false,
   make(ctx) {
     const N = 11, CS = 50, X0 = 85, Y0 = 215;
     type Dir4 = [number, number];
@@ -40,11 +40,11 @@ export const comecocos: GameDef = {
     const mk = (c: number, r: number): Ent => ({ c, r, nc: c, nr: r, t: 0, dir: [0, 0] });
     const home = { c: 1, r: N - 2 };
     const P = mk(home.c, home.r);
-    let want: Dir4 = [0, 0], inv = 0;
+    let want: Dir4 = [0, 0], inv = 0, reverse = false;
     const ghostHomes: Array<[number, number]> = [[N - 2, 1], [N - 2, N - 2], [1, 1]];
     const cols = ["#ff6b6b", "#ff9ff3", "#48dbfb"];
     let ghosts: Ent[] = [];
-    let rd!: Round, items: Array<{ w: Word; c: number; r: number; gone: boolean }> = [], pellets = new Set<string>(), wait = 0, freeze = 2.5, ghostFree = true;
+    let rd!: Round, items: Array<{ w: Word; c: number; r: number; gone: boolean }> = [], pellets = new Set<number>(), wait = 0, freeze = 2.5, ghostFree = true;
     const bfs = (sc: number, sr: number, avoid: (c: number, r: number) => boolean = () => false) => {
       const d: number[][] = Array.from({ length: N }, () => Array(N).fill(-1)), from = new Map<string, [number, number]>();
       d[sr][sc] = 0; const q: Array<[number, number]> = [[sc, sr]];
@@ -74,10 +74,11 @@ export const comecocos: GameDef = {
         break;
       }
       pellets = new Set();
-      for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) if (open[r][c] && !(c === P.c && r === P.r) && !items.some((i) => i.c === c && i.r === r) && Math.random() < 0.7) pellets.add(`${c},${r}`);
-      const n = ctx.progress >= 4 ? 3 : ctx.progress >= 2 ? 2 : 1;
-      freeze = 2.5; ghostFree = true;
-      ghosts = ghostHomes.slice(0, n).map(([c, r]) => mk(c, r));
+      for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) if (open[r][c] && !(c === P.c && r === P.r) && !items.some((i) => i.c === c && i.r === r) && Math.random() < 0.7) pellets.add(r*N+c);
+      // Keep the entry and every word clear at spawn, even after a corner finish.
+      const n = Math.min(3, 1+Math.floor((ctx.progress+ctx.goal-8)/5));
+      freeze = 3.1 - .07*(ctx.goal-8); ghostFree = true;
+      ghosts = ghostHomes.filter(([c,r])=>d[r][c]>5 && items.every(it=>Math.abs(it.c-c)+Math.abs(it.r-r)>2)).slice(0,n).map(([c,r])=>mk(c,r));
     };
     spawn();
     const pos = (e: Ent) => ({ x: X0 + (e.c + (e.nc - e.c) * e.t) * CS + CS / 2, y: Y0 + (e.r + (e.nr - e.r) * e.t) * CS + CS / 2 });
@@ -96,38 +97,41 @@ export const comecocos: GameDef = {
     };
     return {
       update(dt) {
-        if (ctx.over) return;
+        if (ctx.over) return; dt*=ctx.speed;
         const hx = (ctx.held("right") ? 1 : 0) - (ctx.held("left") ? 1 : 0), hy = (ctx.held("down") ? 1 : 0) - (ctx.held("up") ? 1 : 0);
         if (hx || hy) want = hx ? [hx, 0] : [0, hy];
         if (wait > 0) { wait -= dt; if (wait <= 0) spawn(); return; }
         inv = Math.max(0, inv - dt);
         // reversing mid-corridor is allowed (like the arcade original)
-        if ((P.nc !== P.c || P.nr !== P.r) && want[0] === -P.dir[0] && want[1] === -P.dir[1] && (want[0] || want[1])) { [P.c, P.nc] = [P.nc, P.c]; [P.r, P.nr] = [P.nr, P.r]; P.t = 1 - P.t; P.dir = want; }
-        stepEnt(P, 4.2 * ctx.speed * dt, (e) => (ok(e.c + want[0], e.r + want[1]) && (want[0] || want[1]) ? want : ok(e.c + e.dir[0], e.r + e.dir[1]) ? e.dir : [0, 0]));
+        if ((reverse || hx || hy) && (P.nc !== P.c || P.nr !== P.r) && want[0] === -P.dir[0] && want[1] === -P.dir[1] && (want[0] || want[1])) { [P.c, P.nc] = [P.nc, P.c]; [P.r, P.nr] = [P.nr, P.r]; P.t = 1 - P.t; P.dir = want; }
+        reverse=false;
+        stepEnt(P, 4.2 * dt, (e) => (ok(e.c + want[0], e.r + want[1]) && (want[0] || want[1]) ? want : ok(e.c + e.dir[0], e.r + e.dir[1]) ? e.dir : [0, 0]));
         const pp = pos(P);
-        pellets.delete(`${Math.round((pp.x - X0 - CS / 2) / CS)},${Math.round((pp.y - Y0 - CS / 2) / CS)}`);
+        if(pellets.delete(Math.round((pp.y-Y0-CS/2)/CS)*N+Math.round((pp.x-X0-CS/2)/CS))) {
+          ctx.sfx("tick"); ctx.fx.burst(pp.x,pp.y,"#92f4ff",3);
+        }
         for (const it of items) {
           const ix = X0 + it.c * CS + CS / 2, iy = Y0 + it.r * CS + CS / 2;
           if (it.gone || Math.hypot(pp.x - ix, pp.y - iy) > CS * 0.55) continue;
           it.gone = true;
           const good = it.w.id === rd.target.id;
           ctx.answer(good, ix, iy);
-          if (good && !ctx.over) { items.forEach((o) => (o.gone = true)); wait = 0.9; }
+          if (good && !ctx.over) { items.forEach((o) => (o.gone = true)); wait = 1.78; return; }
         }
         freeze = Math.max(0, freeze - dt);
         for (const gh of ghosts) {
-          if (freeze <= 0) stepEnt(gh, 1.7 * ctx.speed * dt, (e) => {
+          if (freeze <= 0) stepEnt(gh, 1.52 * dt, (e) => {
             const opts = DIRS.filter(([dx, dy]) => ok(e.c + dx, e.r + dy) && !(dx === -e.dir[0] && dy === -e.dir[1] && DIRS.filter(([x, y]) => ok(e.c + x, e.r + y)).length > 1));
             if (!opts.length) return [-e.dir[0], -e.dir[1]] as Dir4;
-            if (Math.random() < 0.35) { const { d } = bfs(e.c, e.r); return opts.reduce((a, b) => (d[P.r][P.c] >= 0 && Math.hypot(e.c + b[0] - P.c, e.r + b[1] - P.r) < Math.hypot(e.c + a[0] - P.c, e.r + a[1] - P.r) ? b : a)); }
+            if (Math.random() < 0.35) { return opts.reduce((a, b) => ( Math.hypot(e.c + b[0] - P.c, e.r + b[1] - P.r) < Math.hypot(e.c + a[0] - P.c, e.r + a[1] - P.r) ? b : a)); }
             return opts[Math.floor(Math.random() * opts.length)];
           });
           const gp = pos(gh);
-          if (inv <= 0 && Math.hypot(gp.x - pp.x, gp.y - pp.y) < CS * 0.62) {
-            if (ghostFree) { ghostFree = false; ctx.fx.popup(pp.x, pp.y - 30, "¡Cuidado!", "#ffd1a1"); ctx.sfx("bad"); } // the first catch in a round is a warning
+          if (freeze<=0 && inv <= 0 && Math.hypot(gp.x - pp.x, gp.y - pp.y) < CS * 0.62) {
+            if (ghostFree) { ghostFree = false; ctx.fx.burst(pp.x,pp.y,"#ffb55e",16); ctx.sfx("bad"); } // the first catch in a round is a warning
             else ctx.hurt(pp.x, pp.y);
-            Object.assign(P, mk(home.c, home.r)); want = [0, 0]; inv = 3; freeze = 2.2;
-            ghosts.forEach((q, i) => Object.assign(q, mk(ghostHomes[i][0], ghostHomes[i][1])));
+            inv = 3; freeze = 1.8;
+            ghosts.splice(ghosts.indexOf(gh),1);
             break;
           }
         }
@@ -140,7 +144,7 @@ export const comecocos: GameDef = {
           if (!open[r][c]) { g.fillStyle = lin(g, x, y, x, y + CS, [[0, "#3b3a8c"], [1, "#24235f"]]); g.beginPath(); g.roundRect(x + 2, y + 2, CS - 4, CS - 4, 10); g.fill(); }
         }
         g.fillStyle = "#ffe9a8";
-        for (const k of pellets) { const [c, r] = k.split(",").map(Number); g.beginPath(); g.arc(X0 + c * CS + CS / 2, Y0 + r * CS + CS / 2, 4.5, 0, 6.283); g.fill(); }
+        for (const k of pellets) { const c=k%N,r=Math.floor(k/N); g.beginPath(); g.arc(X0 + c * CS + CS / 2, Y0 + r * CS + CS / 2, 4.5, 0, 6.283); g.fill(); }
         for (const gh of ghosts) {
           const { x, y } = pos(gh), col = cols[ghosts.indexOf(gh) % 3];
           g.save(); g.translate(x, y + 2);
@@ -155,12 +159,15 @@ export const comecocos: GameDef = {
         const pp = pos(P);
         if (inv <= 0 || Math.floor(ctx.t * 12) % 2 === 0) person(g, pp.x, pp.y + 24, 0.4, look(), ctx.t, { walk: P.nc !== P.c || P.nr !== P.r ? 1 : 0, face: P.dir[0] || 1 });
       },
-      dir(d) { want = d === "up" ? [0, -1] : d === "down" ? [0, 1] : d === "left" ? [-1, 0] : [1, 0]; },
+      hint(){ctx.sfx("flip");},
+      dir(d) { reverse=true; want = d === "up" ? [0, -1] : d === "down" ? [0, 1] : d === "left" ? [-1, 0] : [1, 0]; },
       dbg: () => ({ c: P.c, r: P.r, nc: P.nc, nr: P.nr, t: +P.t.toFixed(2), want, target: rd.target.es, items: items.filter((i) => !i.gone).map((i) => [i.c, i.r, i.w.es]), ghosts: ghosts.map((q) => [q.c, q.r]) }),
       solve() {
         if (wait > 0) return;
         const t = items.find((i) => i.w.id === rd.target.id && !i.gone);
         if (!t) return;
+        // Commit to a junction once a turn has been queued. Reversing each
+        // frame when danger moves can leave the runner bouncing in one cell.
         const danger = (c: number, r: number) => ghosts.some((gh) => Math.abs(gh.c - c) + Math.abs(gh.r - r) <= 2 || Math.abs(gh.nc - c) + Math.abs(gh.nr - r) <= 1);
         const wrong = (c: number, r: number) => items.some((i) => !i.gone && i.w.id !== rd.target.id && i.c === c && i.r === r);
         let { d, from } = bfs(P.nc, P.nr, (c, r) => danger(c, r) || wrong(c, r));
@@ -169,6 +176,10 @@ export const comecocos: GameDef = {
         if (d[t.r][t.c] <= 0) return;
         let cur: [number, number] = [t.c, t.r];
         for (;;) { const f = from.get(`${cur[0]},${cur[1]}`); if (!f) break; if (f[0] === P.nc && f[1] === P.nr) break; cur = f; }
+        if(cur[0]===P.c && cur[1]===P.r && P.t>0) {
+          const back=bfs(P.c,P.r,wrong).d[t.r][t.c];
+          if(back<0 || back>=d[t.r][t.c])return;
+        }
         want = [Math.sign(cur[0] - P.nc), Math.sign(cur[1] - P.nr)] as Dir4;
       },
     };

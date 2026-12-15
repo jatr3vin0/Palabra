@@ -17,12 +17,6 @@ import { aviones, campanas, capsulas, ciempies, defensor, modulo, rayo, tunel } 
 import { canon, escondidas, globos, pesca, topos } from "./tap";
 
 export const GAMES: GameDef[] = [
-  flipper,
-  adivina, crucigrama,
-  bombas, buscaminas,
-  selva, zona, misiles,
-  pompas, arcoiris, nieve,
-  justa, piramide, excava, hamburguesa,
   globos, topos, escondidas, pesca, canon, cesta, ladrillos, calle, serpiente, empuja, laberinto,
   parejas, conecta, deletrea, bandejas, simon, frases, piedras,
   escalada, carriles, plinko, invasores, honda,
@@ -30,6 +24,9 @@ export const GAMES: GameDef[] = [
   vuelo, ruleta, ahorcado, carrera,
   escuadron, meteoros, neon,
   aviones, rayo, campanas, modulo, capsulas, defensor, tunel, ciempies,
+  // Mission packs depend on array position. Append to preserve existing assignments.
+  justa, piramide, excava, hamburguesa, pompas, arcoiris, nieve,
+  selva, zona, misiles, bombas, buscaminas, adivina, crucigrama, flipper,
 ];
 export const GAME_BY_ID: Record<string, GameDef> = Object.fromEntries([...GAMES, ...EXAM_GAMES].map((g) => [g.id, g]));
 export { EXAM_GAMES };

@@ -290,7 +290,7 @@ export const honda: GameDef = {
   make(ctx) {
     type Cr = { w: Word; x: number; y: number; dead: number };
     const A = { x: 130, y: 790 }, G = 1300, K = 6.2, MAXP = 170;
-    let elapsed=0, index=0;
+    let remainder=0, elapsed=0, index=0;
     let rd!: Round, crates: Cr[] = [], pull: { x: number; y: number } | null = null, rock: { x: number; y: number; vx: number; vy: number } | null = null, wait = 0;
     const sim = (vx: number, vy: number): Cr | null => {
       let x = A.x, y = A.y;
@@ -306,7 +306,7 @@ export const honda: GameDef = {
       if (!t) return undefined;
       for (let L = 90; L <= MAXP; L += 10) for (let th = 0.15; th < 1.3; th += 0.025) {
         const p = { x: A.x - L * Math.cos(th), y: A.y + L * Math.sin(th) };
-        if (p.y > 955) continue;
+        if (p.y > 955 || p.x<2) continue;
         const { vx, vy } = vel(p);
         if (sim(vx, vy) === t) return p;
       }
@@ -336,15 +336,20 @@ export const honda: GameDef = {
         if (ctx.over) return;
         if (wait > 0) { wait -= dt; if (wait <= 0) spawn(); return; }
         if (!rock) return;
-        rock.vy += G * dt; rock.x += rock.vx * dt; rock.y += rock.vy * dt;
-        for (const c of crates) if (!c.dead && Math.abs(rock.x - c.x) < 74 && Math.abs(rock.y - c.y) < 74) {
-          c.dead = 0.001; rock = null; ctx.sfx("pop");
-          const ok = c.w.id === rd.target.id;
-          ctx.answer(ok, c.x, c.y);
-          if (ok) { crates.forEach((o) => { if (!o.dead) o.dead = 0.001; }); wait = 0.9; }
-          return;
+        // Match the preview integrator at every armor speed and refresh rate.
+        remainder+=dt;
+        while(rock && remainder>=1/60){
+          remainder-=1/60;
+          rock.vy += G / 60; rock.x += rock.vx / 60; rock.y += rock.vy / 60;
+          for (const c of crates) if (!c.dead && Math.abs(rock.x - c.x) < 74 && Math.abs(rock.y - c.y) < 74) {
+            c.dead = 0.001; rock = null; ctx.sfx("pop");
+            const ok = c.w.id === rd.target.id;
+            ctx.answer(ok, c.x, c.y);
+            if (ok) { crates.forEach((o) => { if (!o.dead) o.dead = 0.001; }); wait = 0.9; }
+            return;
+          }
+          if (rock.y > 935 || rock.x > 760 || rock.x < -40) rock = null;
         }
-        if (rock.y > 935 || rock.x > 760 || rock.x < -40) rock = null;
       },
       draw(g) {
         backdrop(g, ctx.W, ctx.H, "meadow", ctx.t);
@@ -384,7 +389,7 @@ export const honda: GameDef = {
       up() {
         if (!pull) return;
         const d = dist(pull.x, pull.y, A.x, A.y);
-        if (d > 25) { const { vx, vy } = vel(pull); rock = { x: A.x, y: A.y, vx, vy }; ctx.sfx("pop"); }
+        if (d > 25) { const { vx, vy } = vel(pull); remainder=0; rock = { x: A.x, y: A.y, vx, vy }; ctx.sfx("pop"); }
         pull = null;
       },
       dir(d){if(rock||wait>0)return;index=(index+(d==="left"||d==="up"?2:1))%3;pull=findShot(crates[index])??null;ctx.sfx("tick");},
