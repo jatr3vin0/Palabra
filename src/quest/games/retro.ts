@@ -889,7 +889,7 @@ export const comando: GameDef = mission({
   name: { es: "Comando Palabra", en: "Word Commando" },
   icon: "🚀",
   howto: {
-    es: "Dispara al robot correcto. Rescata a los viajeros y destruye las torres y el núcleo.",
+    es: "Dispara al robot correcto. Rescata viajeros y destruye torres y núcleo.",
     en: "Shoot the named robot. Rescue travelers and destroy the towers and core.",
   },
   goal: 7,
