@@ -378,7 +378,7 @@ function puzzle(v: Variant): GameDef {
           for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) if (m[r][c] && grid[r][c]) grid[r][c]!.pop = true;
           const rows=m.filter(row=>row.some(Boolean)).length
           chainDepth++;clears++;combo++
-          const huge=v.rowShift&&rows>=4
+          const huge=!!v.rowShift&&rows>=4
           score+=rows*100*combo*(spin?2:1)*(back&&huge?2:1)*Math.min(16,2**(chainDepth-1))
           if(v.id==="gemas"){
             pressure=0
