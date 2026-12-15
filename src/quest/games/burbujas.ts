@@ -46,7 +46,12 @@ export const burbujas: GameDef = mission({
       qy = 0,
       streak = 0,
       stage = 1;
-    let spare=-1, swapped=false, wild=false, core=3, drift=0, cage=0;
+    let spare = -1,
+      swapped = false,
+      wild = false,
+      core = 3,
+      drift = 0,
+      cage = 0;
     let tower = false,
       freeze = 0,
       lock = 0,
@@ -102,7 +107,8 @@ export const burbujas: GameDef = mission({
     }
     const nColors = () => (rank > 1 ? 5 : rank ? 4 : 3);
     const fillRows = (n: number) => {
-      for (let r = 0; r < n; r++) grid.push(Array.from({ length: colsOf(r) }, () => Math.floor(Math.random() * nColors())));
+      for (let r = 0; r < n; r++)
+        grid.push(Array.from({ length: colsOf(r) }, () => Math.floor(Math.random() * nColors())));
     };
     const reindex = () => {
       grid = grid.map((row, r) => {
@@ -121,8 +127,8 @@ export const burbujas: GameDef = mission({
         charge = 0;
       }
       target = (shots * 3 + stage) % 10;
-      swapped=false;
-      if(spare<0)spare=left[(shots+1)%left.length]??loaded;
+      swapped = false;
+      if (spare < 0) spare = left[(shots + 1) % left.length] ?? loaded;
       bank = 0;
       phase = "aim";
       aiming = false;
@@ -197,7 +203,7 @@ export const burbujas: GameDef = mission({
       const [r, c] = best;
       while (grid.length <= r) grid.push(Array.from({ length: colsOf(grid.length) }, () => null));
       const power = charge ? Math.floor((shots - 1) / 2) % 3 : -1;
-      if (power === 2||wild||bank>=2) {
+      if (power === 2 || wild || bank >= 2) {
         for (const [a, b] of nbrs(r, c)) {
           const color = grid[a]?.[b];
           if (color != null) {
@@ -206,7 +212,7 @@ export const burbujas: GameDef = mission({
           }
         }
       }
-      wild=false;
+      wild = false;
       if (power === 1) freeze = 3;
       grid[r][c] = shot.k;
       if (c === target) {
@@ -231,11 +237,20 @@ export const burbujas: GameDef = mission({
         for (const [a, b] of nbrs(r, c)) if (grid[a]?.[b] != null) seen.add(a + "," + b);
       if (seen.size >= (charge ? 2 : 3)) {
         hits++;
-        if(tower&&core>0&&(shot.k===stage%COL.length||bank)){
-          core--;ctx.fx.burst(360+207*Math.sin(drift),272,"#ffa031",40);
-          if(!core){ctx.extraCoins+=8;freeze=6;ctx.fx.confetti(720);ctx.sfx("win")}
+        if (tower && core > 0 && (shot.k === stage % COL.length || bank)) {
+          core--;
+          ctx.fx.burst(360 + 207 * Math.sin(drift), 272, "#ffa031", 40);
+          if (!core) {
+            ctx.extraCoins += 8;
+            freeze = 6;
+            ctx.fx.confetti(720);
+            ctx.sfx("win");
+          }
         }
-        if(bank>=2){freeze=4;ctx.fx.popup(360,430,"¡doble rebote!","#81f5fd")}
+        if (bank >= 2) {
+          freeze = 4;
+          ctx.fx.popup(360, 430, "¡doble rebote!", "#81f5fd");
+        }
         streak++;
         if (streak % 4 === 0) {
           rescue = true;
@@ -286,9 +301,15 @@ export const burbujas: GameDef = mission({
           }),
         );
         if (falling.length >= 3) {
-          cage+=falling.length;
-          ceiling=Math.min(22,ceiling+2);
-          if(cage>=8){cage-=8;wild=true;ctx.extraCoins+=3;ctx.fx.popup(360,380,"¡libre! +3","#ffff7c");ctx.fx.confetti(720)}
+          cage += falling.length;
+          ceiling = Math.min(22, ceiling + 2);
+          if (cage >= 8) {
+            cage -= 8;
+            wild = true;
+            ctx.extraCoins += 3;
+            ctx.fx.popup(360, 380, "¡libre! +3", "#ffff7c");
+            ctx.fx.confetti(720);
+          }
           score += falling.length * 250;
           ctx.fx.popup(360, 540, "lluvia ×" + falling.length, "#fff");
           ctx.extraCoins++;
@@ -330,12 +351,12 @@ export const burbujas: GameDef = mission({
         while (falling.length && falling[0].y > 1100) falling.shift();
         if (ctx.over) return;
         if (reload > 0 && (reload -= dt) <= 0 && queued) fire({ x: qx, y: qy });
-        drift+=dt;
-        if(tower&&core>0&&phase==="aim"&&freeze<=0)wind=Math.sin(drift)*135;
+        drift += dt;
+        if (tower && core > 0 && phase === "aim" && freeze <= 0) wind = Math.sin(drift) * 135;
         freeze -= dt;
         if (freeze <= 0) {
           if (ceiling < 4 && Math.ceil(ceiling) !== Math.ceil(ceiling - dt)) ctx.sfx("tick");
-          ceiling -= dt*(1+.34*Math.sin(drift*1.8));
+          ceiling -= dt * (1 + 0.34 * Math.sin(drift * 1.8));
         }
         if (ceiling <= 0) {
           ceiling = tower ? Math.max(5, 13 - stage) : 17 - rank * 2;
@@ -402,10 +423,16 @@ export const burbujas: GameDef = mission({
             const k = grid[r][c];
             if (k != null) bub(g, cx(r, c), cy(r), k);
           }
-        if(tower&&core>0){
-          const bx=360+207*Math.sin(drift);
-          g.beginPath();g.arc(bx,272,44,0,6.29);g.fillStyle="#221445";g.fill();g.lineWidth=9;g.strokeStyle=COL[stage%COL.length];g.stroke();
-          txt(g,String(core),bx,274,{size:38,color:"#fff"})
+        if (tower && core > 0) {
+          const bx = 360 + 207 * Math.sin(drift);
+          g.beginPath();
+          g.arc(bx, 272, 44, 0, 6.29);
+          g.fillStyle = "#221445";
+          g.fill();
+          g.lineWidth = 9;
+          g.strokeStyle = COL[stage % COL.length];
+          g.stroke();
+          txt(g, String(core), bx, 274, { size: 38, color: "#fff" });
         }
         if (lock > 0 && grid[0]?.[4] != null) {
           g.beginPath();
@@ -463,9 +490,14 @@ export const burbujas: GameDef = mission({
           g.stroke();
           g.setLineDash(solid);
           bub(g, 360, 700, loaded);
-          bub(g,78,700,spare,swapped?.64:.92);
-          txt(g,swapped?"✓":"cambia",78,750,{size:20,color:"#fff",stroke:"#123",sw:4});
-          txt(g,wild?"comodín":"libera "+Math.min(cage,8)+"/8",620,720,{size:21,color:"#fff",stroke:"#123",sw:4});
+          bub(g, 78, 700, spare, swapped ? 0.64 : 0.92);
+          txt(g, swapped ? "✓" : "cambia", 78, 750, { size: 20, color: "#fff", stroke: "#123", sw: 4 });
+          txt(g, wild ? "comodín" : "libera " + Math.min(cage, 8) + "/8", 620, 720, {
+            size: 21,
+            color: "#fff",
+            stroke: "#123",
+            sw: 4,
+          });
         }
         if (reload > 0) {
           g.strokeStyle = queued ? "#fff" : "#62ffc9";
@@ -520,9 +552,15 @@ export const burbujas: GameDef = mission({
       },
       down(p) {
         if (ctx.over) return;
-        if(phase==="aim"&&p.y>=656&&p.y<=764&&p.x<144){
-          if(!swapped){const prior=loaded;loaded=spare;spare=prior;swapped=true;ctx.sfx("flip")}
-          return
+        if (phase === "aim" && p.y >= 656 && p.y <= 764 && p.x < 144) {
+          if (!swapped) {
+            const prior = loaded;
+            loaded = spare;
+            spare = prior;
+            swapped = true;
+            ctx.sfx("flip");
+          }
+          return;
         }
         if (p.y > 908 && Math.abs(p.x - 360) < 110) {
           if (!shots && !tower) {

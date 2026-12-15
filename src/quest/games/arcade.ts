@@ -215,23 +215,31 @@ export const carrera: GameDef = mission({
       (second < 0 && split % 3 === 1 ? Math.min(1, Math.max(0, (barY - 540) / 130)) * 210 * (block === 2 ? -1 : 1) : 0);
     const note = (s: string) => ctx.fx.popup(x, 699, s, "#ffef98");
     ctx.manualEnd = true;
-    let finish = 0, focus=0, nitro=0, flood=0, repair=0, bends=0;
-    const turnName=["← izquierda","derecha →"];
+    let finish = 0,
+      focus = 0,
+      nitro = 0,
+      flood = 0,
+      repair = 0,
+      bends = 0;
+    const turnName = ["← izquierda", "derecha →"];
     return {
       update(dt) {
         if (finish > 0) {
           if ((finish -= dt) <= 0) ctx.finish(won);
           return;
         }
-        focus=Math.max(0,focus-dt);
-        if(focus>0)dt*=.57;
+        focus = Math.max(0, focus - dt);
+        if (focus > 0) dt *= 0.57;
         time += dt;
-        repair-=dt;
-        bends-=dt;
-        if(split>=ctx.goal-2&&!finish) {
-          flood=Math.min(1,flood+dt*(boost>0?-.09:.13));
-          flood=Math.max(0,flood);
-          if(flood>=1){ctx.finish(false);return}
+        repair -= dt;
+        bends -= dt;
+        if (split >= ctx.goal - 2 && !finish) {
+          flood = Math.min(1, flood + dt * (boost > 0 ? -0.09 : 0.13));
+          flood = Math.max(0, flood);
+          if (flood >= 1) {
+            ctx.finish(false);
+            return;
+          }
         }
         trail[Math.floor(time * 15)] = Math.round(x);
         jump -= dt;
@@ -247,7 +255,7 @@ export const carrera: GameDef = mission({
         }
         wet = stage() === 2 || split % 5 === 3;
         const drift = Math.cos(road / 480 - 2) * (wet ? 24 : 12);
-        const d = lane(aim) + drift + (bends>0?Math.sin(road/55)*23:0) - x;
+        const d = lane(aim) + drift + (bends > 0 ? Math.sin(road / 55) * 23 : 0) - x;
         x +=
           Math.sign(d) *
           Math.min(Math.abs(d), dt * (spin > 0 ? 170 : wet ? (model === 0 ? 620 : 505) : model === 0 ? 790 : 648));
@@ -264,7 +272,7 @@ export const carrera: GameDef = mission({
             if (route === 1) rd = ctx.round(3);
             y = 195;
             barricades();
-            if(route)split++;
+            if (route) split++;
             warning = false;
             if (split % 4 === 3) patrol = 2;
             sprint = split % 4 === 1 ? 1 : split % 4 === 2 ? 2 : 0;
@@ -310,7 +318,7 @@ export const carrera: GameDef = mission({
         if (!warning && barY > 520 && split % 3 === 1 && second < 0) {
           warning = true;
           ctx.sfx("tick");
-          note(turnName[block===2?0:1]);
+          note(turnName[block === 2 ? 0 : 1]);
         }
         if (barY < 708 && dx < 75) {
           draft += dt;
@@ -328,21 +336,27 @@ export const carrera: GameDef = mission({
               guard = 1;
               note("¡fuerte!");
             } else if (gapX < 58) {
-              damaged++;bends=3.2;nitro=0;
+              damaged++;
+              bends = 3.2;
+              nitro = 0;
               ctx.hurt(x, 790);
               spin = 0.67;
               near = 0;
               boost = 0;
               guard = 1.4;
             } else {
-              bends=2;spin = 0.3;
+              bends = 2;
+              spin = 0.3;
               note("roce");
             }
             ctx.fx.burst(x, 757, "#ff682e", 36);
           } else if (gapX < 165) {
             near++;
-            nitro=Math.min(1,nitro+(gapX<110?.6:.33));
-            if(gapX<110){focus=1;ctx.fx.burst(x,790,"#5eeaff",25)}
+            nitro = Math.min(1, nitro + (gapX < 110 ? 0.6 : 0.33));
+            if (gapX < 110) {
+              focus = 1;
+              ctx.fx.burst(x, 790, "#5eeaff", 25);
+            }
             boost = 1.4;
             clock += 1;
             note("¡casi! ×" + near);
@@ -357,7 +371,12 @@ export const carrera: GameDef = mission({
             ctx.answer(ok, x, 800);
             if (ok) {
               route = 1;
-              if(split%2&&damaged>0){repair=1.5;bends=0;damaged--;ctx.fx.popup(360,466,"¡taller!","#81ffce")}
+              if (split % 2 && damaged > 0) {
+                repair = 1.5;
+                bends = 0;
+                damaged--;
+                ctx.fx.popup(360, 466, "¡taller!", "#81ffce");
+              }
               boost = 2;
               guard = 0.85;
               fuel = Math.min(100, fuel + 16);
@@ -423,7 +442,12 @@ export const carrera: GameDef = mission({
         }
         if (gap <= 0 && finish <= 0 && barY < 760) {
           if (sprint === 1) {
-            txt(g, shortcut ? "¡atajo!" : "← atajo", 149, barY + 138, { size: 24, color: "#fff", stroke: "#0c422b", sw: 6 });
+            txt(g, shortcut ? "¡atajo!" : "← atajo", 149, barY + 138, {
+              size: 24,
+              color: "#fff",
+              stroke: "#0c422b",
+              sw: 6,
+            });
             txt(g, "seguro →", 558, barY + 138, { size: 24, color: "#fff", stroke: "#123", sw: 6 });
           } else if (sprint === 2) {
             slab(g, 487, barY + 98, 156, 64, "#ffad53", 14);
@@ -485,7 +509,8 @@ export const carrera: GameDef = mission({
           g.scale(1.16, 1.16);
           g.translate(-x, -800);
         }
-        if (boost > 0) for (let k = -1; k <= 1; k += 2) oval(g, x + k * 23, 898, 12, 45 + 9 * Math.sin(road), "#7ef8ff");
+        if (boost > 0)
+          for (let k = -1; k <= 1; k += 2) oval(g, x + k * 23, 898, 12, 45 + 9 * Math.sin(road), "#7ef8ff");
         car(g, x, 800, guard > 0 ? "#51fae4" : "#ffc642");
         g.restore();
         if (split === 0) {
@@ -508,15 +533,17 @@ export const carrera: GameDef = mission({
           280,
           { size: 21, color: "#fff", stroke: "#17253b", sw: 5 },
         );
-        if(flood>0){
-          g.fillStyle="#0875bdb0";g.fillRect(0,918-flood*155,720,220);
-          for(let w=0;w<16;w++) oval(g,w*48,918-flood*155+Math.sin(w+time*6)*7,30,10,"#79edff");
-          txt(g,"¡inundación!",360,891,{size:24,color:"#fff",stroke:"#154674",sw:4});
+        if (flood > 0) {
+          g.fillStyle = "#0875bdb0";
+          g.fillRect(0, 918 - flood * 155, 720, 220);
+          for (let w = 0; w < 16; w++)
+            oval(g, w * 48, 918 - flood * 155 + Math.sin(w + time * 6) * 7, 30, 10, "#79edff");
+          txt(g, "¡inundación!", 360, 891, { size: 24, color: "#fff", stroke: "#154674", sw: 4 });
         }
-        if(split&&finish<=0){
-          slab(g,209,853,302,52,"#0b183e",20);
-          if(nitro>.02)slab(g,213,857,294*nitro,44,"#00acbb",19);
-          txt(g,repair>0?"taller ✓":nitro>=1?"¡turbo!":"nitro",360,881,{size:24,color:"#fff"});
+        if (split && finish <= 0) {
+          slab(g, 209, 853, 302, 52, "#0b183e", 20);
+          if (nitro > 0.02) slab(g, 213, 857, 294 * nitro, 44, "#00acbb", 19);
+          txt(g, repair > 0 ? "taller ✓" : nitro >= 1 ? "¡turbo!" : "nitro", 360, 881, { size: 24, color: "#fff" });
         }
         slab(g, 75, 914, 570, 65, "#0b163d", 17);
         line(g, 108, 934, 108 + (501 * (split + Math.max(0, (y - 195) / 590))) / ctx.goal, 934, "#ffcf64", 11);
@@ -529,8 +556,14 @@ export const carrera: GameDef = mission({
         g.restore();
       },
       down(p) {
-        if(split&&nitro>=1&&p.y>=840&&p.x>195&&p.x<525){
-          boost=3.5;nitro=0;air=1.6;guard=2;ctx.sfx("win");ctx.fx.burst(x,835,"#3cffff",38);return;
+        if (split && nitro >= 1 && p.y >= 840 && p.x > 195 && p.x < 525) {
+          boost = 3.5;
+          nitro = 0;
+          air = 1.6;
+          guard = 2;
+          ctx.sfx("win");
+          ctx.fx.burst(x, 835, "#3cffff", 38);
+          return;
         }
         if (split === 0 && p.y >= 890) {
           model = Math.min(2, Math.floor(p.x / 240));

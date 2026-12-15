@@ -334,7 +334,8 @@ export const aventura: GameDef = mission({
     let botOn = false,
       botHold = 0,
       banner = 3.2;
-    const T = (c: number, r: number) => (c < 0 || c >= lev.W ? STONE : r < 0 ? AIR : r >= ROWS ? AIR : lev.tiles[c * ROWS + r]);
+    const T = (c: number, r: number) =>
+      c < 0 || c >= lev.W ? STONE : r < 0 ? AIR : r >= ROWS ? AIR : lev.tiles[c * ROWS + r];
     const setT = (c: number, r: number, t: number) => {
       if (c >= 0 && c < lev.W && r >= 0 && r < ROWS) lev.tiles[c * ROWS + r] = t;
     };
@@ -412,8 +413,11 @@ export const aventura: GameDef = mission({
       throwY = 0,
       throwV = 0,
       held = false;
-    let coinTime=0, coinRun=0, gust=0, windReady=true;
-    const counts=["","uno","dos","¡tres!","cuatro","¡cinco!"];
+    let coinTime = 0,
+      coinRun = 0,
+      gust = 0,
+      windReady = true;
+    const counts = ["", "uno", "dos", "¡tres!", "cuatro", "¡cinco!"];
     let guardian = n === 3,
       attack = 0,
       dodges = 0,
@@ -531,21 +535,24 @@ export const aventura: GameDef = mission({
           if (solidTile(T(c, r))) return true;
       return false;
     };
-    const chestNames=["oro","salto","viento"];
-    let springTime=0;
+    const chestNames = ["oro", "salto", "viento"];
+    let springTime = 0;
     const bumpTile = (c: number, r: number) => {
       const t = T(c, r);
       bump[c * 100 + r] = 0.001;
       if (t === QBLOCK) {
         setT(c, r, USED);
-        const prize=c%3;
-        if(prize===1)springTime=6;
-        if(prize===2){gust=4;P.inv=Math.max(P.inv,2)}
-        coinsGot+=prize?1:5;
-        ctx.extraCoins+=prize?1:5;
+        const prize = c % 3;
+        if (prize === 1) springTime = 6;
+        if (prize === 2) {
+          gust = 4;
+          P.inv = Math.max(P.inv, 2);
+        }
+        coinsGot += prize ? 1 : 5;
+        ctx.extraCoins += prize ? 1 : 5;
         ctx.sfx("good");
         ctx.fx.burst(c * TS + 32 - cam, OY + r * TS, "#ffd93d", 8);
-        ctx.fx.popup(c * TS + 32 - cam, OY + r * TS - 20, prize?chestNames[prize]:"+5", "#ffe27a");
+        ctx.fx.popup(c * TS + 32 - cam, OY + r * TS - 20, prize ? chestNames[prize] : "+5", "#ffe27a");
       } else if (t === BRICK) {
         setT(c, r, AIR);
         ctx.sfx("pop");
@@ -593,7 +600,8 @@ export const aventura: GameDef = mission({
             parts[i] = parts[parts.length - 1];
             parts.pop();
           }
-        for (const gg of lev.gates) for (let i = 0; i < gg.shake.length; i++) gg.shake[i] = Math.max(0, gg.shake[i] - dt);
+        for (const gg of lev.gates)
+          for (let i = 0; i < gg.shake.length; i++) gg.shake[i] = Math.max(0, gg.shake[i] - dt);
         if (wait > 0) wait -= dt;
         // ---- finish run
         if (P.win > 0) {
@@ -702,14 +710,23 @@ export const aventura: GameDef = mission({
         }
         if (P.on) chain = 0;
         pace = clamp(pace + (ax && ax === P.face ? dt : -3 * dt), 0, 2);
-        springTime-=dt;coinTime-=dt;
-        gust-=dt;
-        if(pace<0.5)windReady=true;
-        if(pace===2&&windReady){gust=3;windReady=false;call("¡corre!");ctx.fx.burst(P.x-cam,P.y-28,"#6befff",28)}
-        if(gust>0){
-          for(const e of lev.ens)if(!e.dead&&e.kind==="walker"&&Math.abs(e.x-P.x)<95&&Math.abs(e.y-P.y)<72){
-            e.dead=.001;points+=120;ctx.fx.burst(e.x-cam,e.y,"#ffb045",24)
-          }
+        springTime -= dt;
+        coinTime -= dt;
+        gust -= dt;
+        if (pace < 0.5) windReady = true;
+        if (pace === 2 && windReady) {
+          gust = 3;
+          windReady = false;
+          call("¡corre!");
+          ctx.fx.burst(P.x - cam, P.y - 28, "#6befff", 28);
+        }
+        if (gust > 0) {
+          for (const e of lev.ens)
+            if (!e.dead && e.kind === "walker" && Math.abs(e.x - P.x) < 95 && Math.abs(e.y - P.y) < 72) {
+              e.dead = 0.001;
+              points += 120;
+              ctx.fx.burst(e.x - cam, e.y, "#ffb045", 24);
+            }
         }
         wet = theme === "water" && P.y > GROUND_Y - 20 && pace < 2;
         if (wet) {
@@ -737,7 +754,7 @@ export const aventura: GameDef = mission({
           P.x = Math.min(P.x, lair);
           if (dodges < 3) {
             if (!attack) rock = P.x;
-            if(dodges===2&&attack<.6)rock=P.x;
+            if (dodges === 2 && attack < 0.6) rock = P.x;
             attack += dt;
             if (botOn && attack > 0.74 && P.on) P.buf = 0.12;
             if (attack > 1.23) {
@@ -764,7 +781,7 @@ export const aventura: GameDef = mission({
         P.buf = Math.max(0, P.buf - dt);
         P.coyote = P.on ? 0.1 : Math.max(0, P.coyote - dt);
         if (P.buf > 0 && (P.on || P.coyote > 0)) {
-          P.vy = -JV * (springTime>0?1.19:slide>0?1.15:1) * (gear === "botas" ? 1.09 : 1);
+          P.vy = -JV * (springTime > 0 ? 1.19 : slide > 0 ? 1.15 : 1) * (gear === "botas" ? 1.09 : 1);
           P.on = false;
           P.coyote = 0;
           P.buf = 0;
@@ -776,7 +793,7 @@ export const aventura: GameDef = mission({
         let nx = P.x + P.vx * dt;
         nx = Math.max(HW + 4, nx);
         if (solidAt(nx - HW, P.y - PH + 4, nx + HW, P.y - 2)) {
-          if(gust>0&&ax&&P.y>350)P.vy=Math.min(P.vy,-510);
+          if (gust > 0 && ax && P.y > 350) P.vy = Math.min(P.vy, -510);
           nx = P.x;
           P.vx = 0;
         }
@@ -785,7 +802,10 @@ export const aventura: GameDef = mission({
         const py0 = P.y;
         let ny = P.y + P.vy * dt;
         if (P.vy >= 0) {
-          if (solidAt(P.x - HW + 2, ny - 2, P.x + HW - 2, ny + 1) && !solidAt(P.x - HW + 2, py0 - 8, P.x + HW - 2, py0 - 2)) {
+          if (
+            solidAt(P.x - HW + 2, ny - 2, P.x + HW - 2, ny + 1) &&
+            !solidAt(P.x - HW + 2, py0 - 8, P.x + HW - 2, py0 - 2)
+          ) {
             ny = Math.floor((ny - OY) / TS) * TS + OY; // land on the top of the tile
             if (ny < py0 - 1) ny = py0;
             P.vy = 0;
@@ -800,7 +820,8 @@ export const aventura: GameDef = mission({
           if (solidAt(P.x - HW + 3, ny - PH, P.x + HW - 3, ny - PH + 4)) {
             const r = Math.floor((ny - PH - OY) / TS),
               cc = Math.floor(P.x / TS);
-            const cand = [cc, P.x % TS < 20 ? cc - 1 : P.x % TS > 44 ? cc + 1 : cc].find((c2) => solidTile(T(c2, r))) ?? cc;
+            const cand =
+              [cc, P.x % TS < 20 ? cc - 1 : P.x % TS > 44 ? cc + 1 : cc].find((c2) => solidTile(T(c2, r))) ?? cc;
             bumpTile(cand, r);
             ny = OY + (r + 1) * TS + PH + 1;
             P.vy = 160;
@@ -852,8 +873,14 @@ export const aventura: GameDef = mission({
         for (const k of lev.coins)
           if (!k.got && Math.abs(k.x - P.x) < 34 && Math.abs(k.y - (P.y - 40)) < 54) {
             k.got = true;
-            coinRun=coinTime>0?coinRun+1:1;coinTime=1.25;
-            if(coinRun%5===0){ctx.extraCoins+=3;P.inv=Math.max(P.inv,2);call("¡cinco! +3");ctx.fx.burst(P.x-cam,P.y-50,"#ffdb54",40)}
+            coinRun = coinTime > 0 ? coinRun + 1 : 1;
+            coinTime = 1.25;
+            if (coinRun % 5 === 0) {
+              ctx.extraCoins += 3;
+              P.inv = Math.max(P.inv, 2);
+              call("¡cinco! +3");
+              ctx.fx.burst(P.x - cam, P.y - 50, "#ffdb54", 40);
+            }
             coinsGot++;
             ctx.extraCoins++;
             ctx.sfx("good");
@@ -899,9 +926,12 @@ export const aventura: GameDef = mission({
               chain++;
               points += 100 * chain;
               if (chain === 8) ctx.lives++;
-              if(chain<=5)call(counts[chain]);
-              if(chain===5){ctx.extraCoins+=5;ctx.fx.confetti(720)}
-              P.vy = chain>=5?-1240:chain>=3?-1020:gear==="botas"||jumpHeld?-880:-720;
+              if (chain <= 5) call(counts[chain]);
+              if (chain === 5) {
+                ctx.extraCoins += 5;
+                ctx.fx.confetti(720);
+              }
+              P.vy = chain >= 5 ? -1240 : chain >= 3 ? -1020 : gear === "botas" || jumpHeld ? -880 : -720;
               P.on = false;
               ctx.sfx("pop");
               if (e.kind === "wbug") {
@@ -1029,13 +1059,16 @@ export const aventura: GameDef = mission({
                 shadow: 0,
               });
               if (!used) txt(g, "?", x + 32, y + 35, { size: 44, color: "#fff7d6", stroke: "#a86d00", sw: 5 });
-              if(tt===QBLOCK)txt(g,chestNames[c%3],x+32,y-13,{size:19,color:"#fff",stroke:"#342734",sw:5});
+              if (tt === QBLOCK)
+                txt(g, chestNames[c % 3], x + 32, y - 13, { size: 19, color: "#fff", stroke: "#342734", sw: 5 });
               if (tt === WBLOCK) {
                 const gt = lev.gates[gi];
                 const idx = gt ? [0, 1, 2].find((i) => gt.c0 + 4 + i * 4 === c) : undefined;
                 const w = gt && gt.active && idx !== undefined ? word(idx, gt) : undefined;
                 if (w && gt && gt.rd)
-                  ctx.item(g, w, gt.rd.mode, x + 32, y - 58, 66, { hl: ctx.hintOn && w.id === gt.rd.target.id ? 1 : 0 });
+                  ctx.item(g, w, gt.rd.mode, x + 32, y - 58, 66, {
+                    hl: ctx.hintOn && w.id === gt.rd.target.id ? 1 : 0,
+                  });
               }
             } else if (tt === STONE) {
               g.fillStyle = lin(g, x, y, x + TS, y + TS, [
@@ -1124,7 +1157,9 @@ export const aventura: GameDef = mission({
             g.restore();
             const w = k === gi ? word(i, gg) : undefined;
             if (w && gg.rd && gg.active && !gg.solved)
-              ctx.item(g, w, gg.rd.mode, dx, GROUND_Y - 150, 66, { hl: ctx.hintOn && w.id === gg.rd.target.id ? 1 : 0 });
+              ctx.item(g, w, gg.rd.mode, dx, GROUND_Y - 150, 66, {
+                hl: ctx.hintOn && w.id === gg.rd.target.id ? 1 : 0,
+              });
             if (k === gi && gg.active && !gg.solved && Math.abs(P.x - doorX(gg, i)) < 46)
               txt(g, "▲", dx, GROUND_Y - 118, { size: 30, color: "#fff", stroke: "rgba(0,0,0,.6)", sw: 6 });
           }
@@ -1321,7 +1356,8 @@ export const aventura: GameDef = mission({
           g.fill();
           g.fillStyle = "#83e9ec";
           g.fillRect(x - 67, lift.y, 134, 5);
-          if (lift.kind === 2) txt(g, "empuja →", x, lift.y - 22, { size: 20, color: "#fff", stroke: "#203151", sw: 4 });
+          if (lift.kind === 2)
+            txt(g, "empuja →", x, lift.y - 22, { size: 20, color: "#fff", stroke: "#203151", sw: 4 });
         }
         if (coinsGot >= 5) {
           for (let i = 0; i < 3; i++) {
@@ -1394,12 +1430,21 @@ export const aventura: GameDef = mission({
           g.fillRect(-49, -49, 33, 12);
           g.fillRect(16, -49, 33, 12);
           g.restore();
-          label(dodges === 3 ? "↓ llave · ↓ lanzar" : dodges === 1 ? "¡agua! ↑" : dodges===2?"¡rocas!":"¡cuidado!", x, 505);
-          if(attack&&dodges===1){
-            const y=GROUND_Y+62-116*Math.min(1,attack/1.2);
-            g.fillStyle="#1e95ddd0";g.fillRect(0,y,720,1000-y);
-            for(let i=0;i<18;i++){g.beginPath();g.arc(i*44,y+5*Math.sin(i+t*8),24,0,6.29);g.fill()}
-          }else if (attack) {
+          label(
+            dodges === 3 ? "↓ llave · ↓ lanzar" : dodges === 1 ? "¡agua! ↑" : dodges === 2 ? "¡rocas!" : "¡cuidado!",
+            x,
+            505,
+          );
+          if (attack && dodges === 1) {
+            const y = GROUND_Y + 62 - 116 * Math.min(1, attack / 1.2);
+            g.fillStyle = "#1e95ddd0";
+            g.fillRect(0, y, 720, 1000 - y);
+            for (let i = 0; i < 18; i++) {
+              g.beginPath();
+              g.arc(i * 44, y + 5 * Math.sin(i + t * 8), 24, 0, 6.29);
+              g.fill();
+            }
+          } else if (attack) {
             g.fillStyle = "#ff5d25";
             g.fillRect(rock - cam - 42, 737, 84, 7);
             g.beginPath();
@@ -1452,7 +1497,13 @@ export const aventura: GameDef = mission({
           person(g, 360 + P.x - secret, 721, 0.88, skin, t, { walk: 1 });
         }
         // hud bits
-        txt(g, `◉ ${coinsGot}`, 60, 214, { size: 28, color: "#fff", stroke: "rgba(20,30,70,.8)", sw: 6, align: "left" });
+        txt(g, `◉ ${coinsGot}`, 60, 214, {
+          size: 28,
+          color: "#fff",
+          stroke: "rgba(20,30,70,.8)",
+          sw: 6,
+          align: "left",
+        });
         if (gt && !gt.solved)
           txt(g, `Equipo ${Math.min(gi + 1, lev.gates.length)} de ${lev.gates.length}`, 690, 214, {
             size: 22,

@@ -27,7 +27,10 @@ export const barriles: GameDef = mission({
       spark = 0;
     const spring = (b: { style: number; ph: number }) =>
       rank === 2 && b.style === 1 ? Math.abs(Math.sin(b.ph * 0.65)) * 63 : 0;
-    let closeChain=0,windowTime=0,haste=0,angry=0;
+    let closeChain = 0,
+      windowTime = 0,
+      haste = 0,
+      angry = 0;
     let clock = 78 + ctx.goal * 3,
       hammer = 0,
       points = 0,
@@ -86,8 +89,10 @@ export const barriles: GameDef = mission({
           ctx.extraCoins += (iron ? 8 : 0) + Math.floor(points / 500) + (flawless ? 4 : 0);
           ctx.sfx("win");
         }
-        windowTime-=dt;haste-=dt;angry-=dt;
-        if(windowTime<=0)closeChain=0;
+        windowTime -= dt;
+        haste -= dt;
+        angry -= dt;
+        if (windowTime <= 0) closeChain = 0;
         if (hammer > 0) hammer -= dt;
         if (ctx.progress >= ctx.goal && rank === 3 && P.L > collapsed + 1) {
           collapsed = P.L - 1;
@@ -114,13 +119,17 @@ export const barriles: GameDef = mission({
         bt -= dt;
         if (bt <= 0) {
           barrels.push({ x: 50, L: 4, dir: 1, ph: 0, style: serial++ % 3, scored: false });
-          if(serial%4===0){angry=4;ctx.fx.popup(245,340,"¡furia!","#ff915a");ctx.sfx("tick")}
-          bt = (angry>0?3.8:5.2) - rank * 0.4 + Math.random() * 1.5;
+          if (serial % 4 === 0) {
+            angry = 4;
+            ctx.fx.popup(245, 340, "¡furia!", "#ff915a");
+            ctx.sfx("tick");
+          }
+          bt = (angry > 0 ? 3.8 : 5.2) - rank * 0.4 + Math.random() * 1.5;
         }
         for (const b of barrels) {
           b.x += b.dir * (125 + rank * 10 + b.style * 13) * dt;
-          b.ph += dt * (b.style===2?12:8);
-          if(b.style===2&&angry>0)b.x+=b.dir*36*dt;
+          b.ph += dt * (b.style === 2 ? 12 : 8);
+          if (b.style === 2 && angry > 0) b.x += b.dir * 36 * dt;
           if (rank > 0 && b.style === 1 && b.L > 0 && Math.abs(b.x - LAD[b.L - 1]) < 2) {
             b.L--;
             b.dir *= -1;
@@ -166,7 +175,9 @@ export const barriles: GameDef = mission({
             } else if (Math.abs(P.x - t.x) > 30) ax = Math.sign(t.x - P.x);
           }
           const danger = barrels.some((b) => {
-            const speed = b.dir * (125 + rank * 10 + b.style * 13 + (angry>0&&b.style===2?36:0)) - ax * (hammer>0?200:haste>0?295:240);
+            const speed =
+              b.dir * (125 + rank * 10 + b.style * 13 + (angry > 0 && b.style === 2 ? 36 : 0)) -
+              ax * (hammer > 0 ? 200 : haste > 0 ? 295 : 240);
             const contact = (P.x - b.x) / speed;
             return b.L === P.L && contact > 0 && contact < 0.38;
           });
@@ -202,7 +213,10 @@ export const barriles: GameDef = mission({
           }
           if (!P.climbing) {
             P.x = clamp(
-              P.x + (ax * (hammer > 0 ? 200 : haste>0?295:240) + (rank === 1 && P.vy === 0 ? (P.L % 2 ? 30 : -30) : 0)) * dt,
+              P.x +
+                (ax * (hammer > 0 ? 200 : haste > 0 ? 295 : 240) +
+                  (rank === 1 && P.vy === 0 ? (P.L % 2 ? 30 : -30) : 0)) *
+                  dt,
               30,
               690,
             );
@@ -229,16 +243,27 @@ export const barriles: GameDef = mission({
               continue;
             }
             if (!b.scored && P.y < GY[b.L] - 32) {
-              closeChain++;windowTime=9;
-              points += 200*closeChain;
-              if(closeChain>=2){haste=5;clock+=2;ctx.extraCoins++;ctx.fx.burst(P.x,P.y-30,"#56eaff",30)}
+              closeChain++;
+              windowTime = 9;
+              points += 200 * closeChain;
+              if (closeChain >= 2) {
+                haste = 5;
+                clock += 2;
+                ctx.extraCoins++;
+                ctx.fx.burst(P.x, P.y - 30, "#56eaff", 30);
+              }
               b.scored = true;
               clock += 1;
-              ctx.fx.popup(P.x, P.y - 80, "¡casi! ×"+closeChain, "#fff");
+              ctx.fx.popup(P.x, P.y - 80, "¡casi! ×" + closeChain, "#fff");
             }
           }
           if (P.inv > 0 || P.climbing) continue;
-          if (Math.abs(b.x - P.x) < 30 && P.y > GY[b.L] - 28 - spring(b) && P.y < GY[b.L] + 30 - spring(b) && b.L === P.L) {
+          if (
+            Math.abs(b.x - P.x) < 30 &&
+            P.y > GY[b.L] - 28 - spring(b) &&
+            P.y < GY[b.L] + 30 - spring(b) &&
+            b.L === P.L
+          ) {
             barrels.splice(i, 1);
             flawless = false;
             P.inv = 1.6;
@@ -257,7 +282,15 @@ export const barriles: GameDef = mission({
             " s    " +
             points +
             "   " +
-            (haste>0?"¡rápido!":angry>0?"¡furia!":hammer > 0 ? "martillo " + Math.ceil(hammer) : smash ? "×" + smash : ""),
+            (haste > 0
+              ? "¡rápido!"
+              : angry > 0
+                ? "¡furia!"
+                : hammer > 0
+                  ? "martillo " + Math.ceil(hammer)
+                  : smash
+                    ? "×" + smash
+                    : ""),
           360,
           215,
           { size: 24, color: "#ffda86" },
@@ -271,7 +304,12 @@ export const barriles: GameDef = mission({
         oval(g, 44, 299, 9, 6, "#ff833c");
         oval(g, 78, 299, 9, 6, "#ff833c");
         if (bt < 1.7)
-          txt(g, serial % 3 === 2 ? "¡rápido!" : "¡barril!", 159, 257, { size: 22, color: "#fff", stroke: "#152243", sw: 5 });
+          txt(g, serial % 3 === 2 ? "¡rápido!" : "¡barril!", 159, 257, {
+            size: 22,
+            color: "#fff",
+            stroke: "#152243",
+            sw: 5,
+          });
         GY.forEach((y, L) => {
           if (L <= collapsed) return;
           g.fillStyle = "#c2542d";
@@ -288,7 +326,10 @@ export const barriles: GameDef = mission({
           }
           if (rank === 1)
             for (let x = 0; x < 760; x += 80)
-              txt(g, L % 2 ? "→" : "←", x + (L % 2 ? 1 : -1) * ((ctx.t * 60) % 80), y + 11, { size: 22, color: "#fff" });
+              txt(g, L % 2 ? "→" : "←", x + (L % 2 ? 1 : -1) * ((ctx.t * 60) % 80), y + 11, {
+                size: 22,
+                color: "#fff",
+              });
           if (rank === 3) for (let x = 30; x < 720; x += 130) oval(g, x, y + 10, 8, 8, P.L > L ? "#3e2941" : "#ffc371");
         });
         LAD.forEach((x, L) => {
@@ -356,13 +397,15 @@ export const barriles: GameDef = mission({
           line(g, -12, -12, 11, -12, "#ffc474", 3);
           g.restore();
         }
-        if (P.inv <= 0 || Math.floor(ctx.t * 12) % 2 === 0) runner(g, P.x, P.y, ctx.t, 0.01 < P.inv ? "#58ffff" : "#ee9748");
+        if (P.inv <= 0 || Math.floor(ctx.t * 12) % 2 === 0)
+          runner(g, P.x, P.y, ctx.t, 0.01 < P.inv ? "#58ffff" : "#ee9748");
         if (hammer > 0) {
           line(g, P.x, P.y - 48, P.x + 45, P.y - 105, "#ffde79", 11);
           slab(g, P.x + 13, P.y - 124, 67, 31, "#88eeff", 7);
         }
         for (const q of prizes)
-          if (!q.got && q.L === P.L && !P.climbing && Math.abs(q.x - P.x) < 120) ring(g, q.x, GY[q.L] - 60, 61, "#66ffd1");
+          if (!q.got && q.L === P.L && !P.climbing && Math.abs(q.x - P.x) < 120)
+            ring(g, q.x, GY[q.L] - 60, 61, "#66ffd1");
       },
       down(p) {
         if (ctx.over || wait > 0) return;
@@ -382,10 +425,15 @@ export const barriles: GameDef = mission({
         if (!q) return;
         q.got = true;
         const ok = q.w.id === rd.target.id;
-        if(!ok){flawless=false;closeChain=0;P.inv=2}
+        if (!ok) {
+          flawless = false;
+          closeChain = 0;
+          P.inv = 2;
+        }
         ctx.answer(ok, q.x, GY[q.L] - 50, rd.target);
         if (ok) {
-          if (!iron && (ctx.progress % 2 === 0 || ctx.progress === ctx.goal)) hammer = ctx.progress === ctx.goal ? 8 : 4;
+          if (!iron && (ctx.progress % 2 === 0 || ctx.progress === ctx.goal))
+            hammer = ctx.progress === ctx.goal ? 8 : 4;
           points += 100;
           clock += 2;
           P.inv = 3.6;
@@ -529,7 +577,8 @@ export const tuberias: GameDef = mission({
           e.tier = 1;
         }
     }
-    let rebounds=0, comboKicks=0;
+    let rebounds = 0,
+      comboKicks = 0;
     let bonusTime = 0,
       coins = 0,
       companion = false,
@@ -566,14 +615,21 @@ export const tuberias: GameDef = mission({
         }
         if (wait > 0) {
           kick += roll * dt;
-          if(rebounds>0&&(kick<25||kick>695)){
-            kick=clamp(kick,25,695);roll*=-.9;rebounds--;ctx.sfx("tick");ctx.fx.burst(kick,GROUND-30,"#ffd057",18)
+          if (rebounds > 0 && (kick < 25 || kick > 695)) {
+            kick = clamp(kick, 25, 695);
+            roll *= -0.9;
+            rebounds--;
+            ctx.sfx("tick");
+            ctx.fx.burst(kick, GROUND - 30, "#ffd057", 18);
           }
           for (const o of en)
             if (!o.gone && o.delay <= 0 && Math.abs(o.x - kick) < 43 && o.tier === 0) {
               o.gone = 1;
-              score += 500*++comboKicks;
-              if(comboKicks===2){charges=Math.min(3,charges+1);ctx.fx.popup(360,400,"+1 POW","#fc6")}
+              score += 500 * ++comboKicks;
+              if (comboKicks === 2) {
+                charges = Math.min(3, charges + 1);
+                ctx.fx.popup(360, 400, "+1 POW", "#fc6");
+              }
               ctx.fx.burst(o.x, o.y, "#ff9d46", 31);
               ctx.fx.popup(o.x, o.y, "¡cadena!", "#fff");
             }
@@ -641,7 +697,7 @@ export const tuberias: GameDef = mission({
         }
         const prevY = P.y;
         if (P.vy !== 0 || P.y < GROUND) {
-          P.vy += (phase%4===0?1640:1900) * dt;
+          P.vy += (phase % 4 === 0 ? 1640 : 1900) * dt;
           P.y += P.vy * dt;
           // head bump under a floor slab
           const head = P.y - 62;
@@ -693,7 +749,7 @@ export const tuberias: GameDef = mission({
           }
           if (e.stun > 0) {
             if (Math.ceil(e.stun) !== Math.ceil(e.stun - dt) && e.stun < 3.1) ctx.sfx("tick");
-            if(e.stun<2.01&&Math.ceil(e.stun)!==Math.ceil(e.stun-dt))ctx.sfx("tick");
+            if (e.stun < 2.01 && Math.ceil(e.stun) !== Math.ceil(e.stun - dt)) ctx.sfx("tick");
             e.stun -= dt;
             // a bumped turtle drops through the floor hatch to the ground, then lies still
             if (e.tier === 1) {
@@ -778,7 +834,9 @@ export const tuberias: GameDef = mission({
           )
             continue;
           kick = e.x;
-          rebounds=2;comboKicks=0;roll = P.face * 675;
+          rebounds = 2;
+          comboKicks = 0;
+          roll = P.face * 675;
           e.gone = 0.001;
           const ok = e.w.id === rd.target.id;
           ctx.answer(ok, e.x, e.y, rd.target);
@@ -796,7 +854,12 @@ export const tuberias: GameDef = mission({
         scenery(g, ctx.t);
         txt(
           g,
-          (phase%4===0?"gravedad baja ":"fase ") + phase + "    " + score + "   " + (heat > 0 ? "fuerza " + Math.ceil(heat) : rank >= 2 ? "hielo" : ""),
+          (phase % 4 === 0 ? "gravedad baja " : "fase ") +
+            phase +
+            "    " +
+            score +
+            "   " +
+            (heat > 0 ? "fuerza " + Math.ceil(heat) : rank >= 2 ? "hielo" : ""),
           360,
           236,
           { size: 26, color: "#fff", stroke: "#162548", sw: 6 },
@@ -804,7 +867,12 @@ export const tuberias: GameDef = mission({
         slab(g, 285, 297, 150, 81, charges ? "#ff9144" : "#455274", 19);
         txt(g, "POW " + charges, 360, 339, { size: 27, color: "#fff", stroke: "#492a28", sw: 5 });
         if (bonusTime > 0) {
-          txt(g, "monedas · " + Math.ceil(bonusTime), 360, 475, { size: 36, color: "#ffdb64", stroke: "#0b1425", sw: 6 });
+          txt(g, "monedas · " + Math.ceil(bonusTime), 360, 475, {
+            size: 36,
+            color: "#ffdb64",
+            stroke: "#0b1425",
+            sw: 6,
+          });
           for (let j = 0; j < 8; j++) if (!(coins & (1 << j))) oval(g, 65 + j * 84, 873, 17, 24, "#ffce32");
           runner(g, P.x, GROUND, ctx.t);
           return;
@@ -864,8 +932,9 @@ export const tuberias: GameDef = mission({
             glow: ctx.hintOn && e.w.id === rd.target.id ? "#ffd93d" : undefined,
           });
           ctx.item(g, e.w, rd.mode, e.x, e.y - 98, 38);
-          if(e.stun>0&&e.stun<1.2)ring(g,e.x,e.y,46,"#ff6943");
-          if (e.stun > 0) txt(g, String(Math.ceil(e.stun)), e.x, e.y, { size: 22, color: "#fff", stroke: "#173844", sw: 5 });
+          if (e.stun > 0 && e.stun < 1.2) ring(g, e.x, e.y, 46, "#ff6943");
+          if (e.stun > 0)
+            txt(g, String(Math.ceil(e.stun)), e.x, e.y, { size: 22, color: "#fff", stroke: "#173844", sw: 5 });
           if (e.w === rd.target) ring(g, e.x, e.y, 46, "#9cffe1", 0.55);
         }
         if (P.inv <= 0 || Math.floor(ctx.t * 12) % 2 === 0) runner(g, P.x, P.y, ctx.t);
@@ -913,7 +982,10 @@ export const comando: GameDef = mission({
   make(ctx: GameCtx) {
     ctx.manualEnd = true;
     const zones = ["selva", "pueblo", "río", "fortaleza"];
-    let escort=0, rescueWave=0, escapeJump=false, bridge=0;
+    let escort = 0,
+      rescueWave = 0,
+      escapeJump = false,
+      bridge = 0;
     let sentry = 960,
       drone = 0,
       windup = 0,
@@ -1032,7 +1104,9 @@ export const comando: GameDef = mission({
     }
     function reward() {
       if (crateType % 2 === 0) {
-        rescues++;escort=5;rescueWave=1.2;
+        rescues++;
+        escort = 5;
+        rescueWave = 1.2;
         gun = 1 + (rescues % 3);
         ammo = 14;
         shield = 2;
@@ -1063,13 +1137,20 @@ export const comando: GameDef = mission({
     return {
       update(dt) {
         if (fin > 0) {
-          if((botOn||ctx.held("up"))&&fin<1.55&&fin>.65)jump();
-          if(P.vy!==0||P.y<GROUND){
-            P.vy+=1800*dt;P.y+=P.vy*dt;
-            if(P.y>=GROUND){P.y=GROUND;P.vy=0}
+          if ((botOn || ctx.held("up")) && fin < 1.55 && fin > 0.65) jump();
+          if (P.vy !== 0 || P.y < GROUND) {
+            P.vy += 1800 * dt;
+            P.y += P.vy * dt;
+            if (P.y >= GROUND) {
+              P.y = GROUND;
+              P.vy = 0;
+            }
           }
-          if(fin<1.25&&fin>.55&&P.y<GROUND-42&&!escapeJump){
-            escapeJump=true;ctx.extraCoins+=4;ctx.fx.burst(P.x,P.y,"#5dffdc",48);ctx.sfx("win");
+          if (fin < 1.25 && fin > 0.55 && P.y < GROUND - 42 && !escapeJump) {
+            escapeJump = true;
+            ctx.extraCoins += 4;
+            ctx.fx.burst(P.x, P.y, "#5dffdc", 48);
+            ctx.sfx("win");
           }
           if ((fin -= dt) <= 0) ctx.finish(true);
           return;
@@ -1086,14 +1167,22 @@ export const comando: GameDef = mission({
             if (checkpoint === 1800) vehicle = 3;
           }
           scroll = distance;
-          escort-=dt;rescueWave-=dt;bridge-=dt;
-          if(escort>0&&rescueWave<=0&&sentry>240&&sentry<630){
-            ctx.fx.burst(sentry,868,"#77f9ff",48);sentry=-60;bolt=-120;ctx.sfx("good");rescueWave=3;
+          escort -= dt;
+          rescueWave -= dt;
+          bridge -= dt;
+          if (escort > 0 && rescueWave <= 0 && sentry > 240 && sentry < 630) {
+            ctx.fx.burst(sentry, 868, "#77f9ff", 48);
+            sentry = -60;
+            bolt = -120;
+            ctx.sfx("good");
+            rescueWave = 3;
           }
-          if(checkpoint===900&&bridge<=0&&distance>1200){
-            bridge=9;ctx.fx.popup(360,507,"¡puente!","#ffea61");ctx.sfx("tick")
+          if (checkpoint === 900 && bridge <= 0 && distance > 1200) {
+            bridge = 9;
+            ctx.fx.popup(360, 507, "¡puente!", "#ffea61");
+            ctx.sfx("tick");
           }
-          if(bridge>6&&P.y===GROUND&&P.x<260)P.x+=dt*28;
+          if (bridge > 6 && P.y === GROUND && P.x < 260) P.x += dt * 28;
           sentry -= dt * (drone === 2 && sentry < 405 ? 360 : 142);
           if (sentry < -50) {
             sentry = 1050;
@@ -1355,12 +1444,19 @@ export const comando: GameDef = mission({
             stroke: "#172340",
             sw: 6,
           });
-        if(escort>0&&!boss)runner(g,Math.min(655,P.x+110+(5-escort)*74),GROUND,ctx.t,"#6feaff");
-        if(bridge>6&&!boss)for(let j=0;j<9;j++)slab(g,j*90-scroll%90,GROUND-6+Math.sin(j+ctx.t*6)*6,86,21,"#a76f3e",4);
-        if(fin){
-          const wallX=P.x+(fin-.95)*420;
-          slab(g,wallX-44,GROUND-53,88,59,"#ce5027",8);
-          txt(g,escapeJump?"¡escape! +4":"¡salta!",360,518,{size:39,color:"#ffdb69",stroke:"#26193c",sw:5});
+        if (escort > 0 && !boss) runner(g, Math.min(655, P.x + 110 + (5 - escort) * 74), GROUND, ctx.t, "#6feaff");
+        if (bridge > 6 && !boss)
+          for (let j = 0; j < 9; j++)
+            slab(g, j * 90 - (scroll % 90), GROUND - 6 + Math.sin(j + ctx.t * 6) * 6, 86, 21, "#a76f3e", 4);
+        if (fin) {
+          const wallX = P.x + (fin - 0.95) * 420;
+          slab(g, wallX - 44, GROUND - 53, 88, 59, "#ce5027", 8);
+          txt(g, escapeJump ? "¡escape! +4" : "¡salta!", 360, 518, {
+            size: 39,
+            color: "#ffdb69",
+            stroke: "#26193c",
+            sw: 5,
+          });
         }
         if (fin)
           txt(g, rankText + "  " + hit + "/" + shots + "   " + Math.floor(elapsed) + " s", 360, 445, {
