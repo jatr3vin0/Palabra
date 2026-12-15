@@ -1,0 +1,107 @@
+# HANDOFF — Builder B: the games (40 of the final 55)
+
+Read first: `docs/PALABRA-BIBLE.md` (vision, rules), then this file. Repo `jatr3vin0/Palabra`, work on a branch **`games-b`** cut from `palabra-rebuild`. **Never merge to `master`. Do not open PRs to master.** The owner play-tests and approves.
+
+## 0. What Palabra is (30 seconds)
+A free, family-friendly Spanish-acquisition **game** (not lessons) built on *The Pilgrim's Progress*. The player walks a route of 41 stations; each station has a kit of mini-games. Every mini-game is an arcade game whose **actions are answers**: a word is spoken (and/or shown as a picture) and the player must hit/choose/collect the right one. Correct = progress, wrong = a miss. **Adults must enjoy these** — no childish games.
+
+## 1. The final roster = 55 games (32 exist, 23 new)
+Words belong to **stations**, never to games (Bible §9c). A game only asks the engine for the words of each round; so a game never picks, stores or counts words itself.
+
+### 1a. REMOVE (childish) — done by Builder A (me), do not touch
+`globos, topos, escondidas, pesca, canon, cesta, plinko, ruleta`. I remap `missions.ts` / `kits.ts` myself.
+
+### 1b. Builder A (me) — 15 flagship games, perfect them
+Existing, teaching-core (7): `aventura` (platformer), `carrera`, `deletrea`, `frases`, `parejas`, `conecta`, `bandejas`.
+New (8): `bloques` (Tetris), `columnas` (Columns), `pildoras` (Dr. Mario), `burbujas` (Puzzle Bobble), `gemas` (Puzzle Fighter), `barriles` (Donkey Kong), `tuberias` (Mario Bros.), `comando` (Metal Slug).
+→ **Do not edit these files.** 
+
+### 1c. Builder B (you) — 40 games
+**(i) 15 NEW games** (file per group in `src/quest/games/`; original names, original art, no trademarks):
+
+| id | inspired by | how the Spanish is the game |
+|---|---|---|
+| `justa` | Joust | Flap-ride a bird; knights carry words; ram the one matching the spoken word from above |
+| `piramide` | Q*bert | Hop a pyramid of cubes; each cube shows a word; hop onto the cubes matching the spoken word in order; enemies roll down |
+| `excava` | Dig Dug | Tunnel through earth; buried creatures show words; inflate (hold) only the one named; rocks fall |
+| `hamburguesa` | BurgerTime | Walk platforms, step over the layers named in the spoken recipe (Spanish food words); chefs chase |
+| `pompas` | Bubble Bobble | Blow bubbles to trap enemies carrying words; pop the bubble with the word you heard |
+| `arcoiris` | Rainbow Islands | Climb a rising island building rainbow bridges; collect the gems whose word matches; flood rises |
+| `nieve` | Snow Bros. | Snow-cover enemies carrying words, roll away the matching one into the others |
+| `selva` | Contra | Side-scroller run-and-gun; targets carry words; shoot the one matching the callout; cover/jump/prone |
+| `zona` | Xevious | Vertical scroller with ground + air targets: bomb the ground target named, shoot air targets of others |
+| `misiles` | Missile Command | Defend cities: incoming missiles carry words; tap to intercept only the named one; wrong ones you let hit the ground harmlessly |
+| `bombas` | Bomberman | Grid maze; blow up crates revealing words; collect the named word; enemies |
+| `buscaminas` | Minesweeper | Reveal tiles; numbers/words clue the hidden word; spoken clue → flag the right tile |
+| `adivina` | Wordle | Guess the spoken word letter by letter; green/yellow feedback; picture + sound hint |
+| `crucigrama` | Crossword | Picture clues, spoken clues → fill a small grid; words from the round |
+| `flipper` | Pinball | Flippers hit bumpers labelled with words; target lane named by the voice scores, others do not |
+
+**(ii) 25 EXISTING games to UPGRADE** (they already pass the bot; make them *great*): `ladrillos, calle, serpiente, empuja, laberinto, simon, piedras, escalada, carriles, invasores, honda, comecocos, vuelo, ahorcado, escuadron, meteoros, neon, aviones, rayo, campanas, modulo, capsulas, defensor, tunel, ciempies`.
+Upgrade list per game: real 10-level ramp (see §4), polished art/FX (no emoji-only sprites where a drawn one is feasible), sound cues (`ctx.sfx`), wrong-prompt wording (the prompt bar of the shooters still says "Escucha y toca" — change to shoot wording), tuned difficulty (`capsulas` and `defensor` currently FAIL the bot: progress 5/8 and 1/7 — make them winnable), and a bot `solve()` that wins a full round.
+
+## 2. The contract (read `src/quest/engine.ts` lines 1–100; it is short)
+A game is a `GameDef` object `{ id, mechanic, name{es,en}, icon, howto{es,en}, goal, theme, dpad?, swipe?, repeat?, make(ctx) → Scene }`. `make` returns a `Scene { update(dt), draw(g), down/move/up, dir, act, hint, solve, destroy, dbg }`. Canvas logical size **720×1000 portrait**; the playfield is `ctx.PLAY` (y 175–1000); the prompt bar (top) and HUD are React overlays — do not draw them.
+
+Use only the `ctx`:
+* `ctx.round(n, {mode, speak, from})` → `{target, options[], mode}`: gets the words (the engine chooses them; **never pick words yourself, never import `words.ts` lists directly**). `ctx.setPrompt/say` shows+speaks the prompt. `ctx.item(...)` draws a word as picture or text per `mode` (w2p / p2w / w2e / e2w) — **always draw words through `ctx.item`** so the picture/sound/text staging rule (picture+sound first, then sound only, then picture→word, then word⇄English) is respected.
+* `ctx.answer(correct, x, y, word?, soft?)` — the ONLY way to record a learning answer. `ctx.hurt(x,y)` — lose a life to a hazard (never marks a word wrong). `ctx.finish(win)` for custom ends; `ctx.manualEnd` for level games.
+* `ctx.speed` — the level+armor speed multiplier. **Every speed/spawn rate/timer you write must be multiplied/divided by `ctx.speed`.** `ctx.lives`, `ctx.goal`, `ctx.progress`, `ctx.hintOn`/`hint()` (hint = highlight the right target), `ctx.held(dir)`, `ctx.ptr`.
+* Everything spoken comes from `ctx` / `~/lib/voice`. **No inline Spanish strings in game code except `name`/`howto`/prompt text that goes through the voice pipeline (see §6).**
+
+## 2b. HOW THE GAME PLUGS INTO THE WHOLE APP (read this — it is what makes a finished game "plug and play")
+
+**The chain, top to bottom (nothing below the line needs your game to know about it):**
+
+1. **Words → stations.** `src/quest/data/stations.json` lists the 41 stations on ONE route (`route` 0…40, e.g. Pantano, Puerta Estrecha, Intérprete, Valle de la Humillación, Feria de la Vanidad, Castillo de la Desesperación, Montes Deleitables, … Ciudad Celestial). The vocabulary (858 words today, 5,000 target) is split **evenly across the stations by position in the list (~21 each now, ~122 each at 5,000)**. A station's words = its "current" set. Players meet them in order, only at their station (plus review everywhere).
+2. **Station → kit → games.** Each station names a `game` kit (`balloons, match, lanes, platformer, boss, runner, sweep, choice, match3, stealth, fog, court, mine, feast, market, escape, telescope, rest-review, finale, …`). `kits.ts` maps kit → game ids (`KIT_GAMES`) and `stationGames(station)` returns the 3 games offered at that station: its own kit first, then rotating alternatives from `ALT` (a list of adult-friendly game ids). **Registering a game id in `games/index.ts` is all the game needs; Builder A decides which kit/station uses it** (so you do not edit `kits.ts`). Any game must therefore be able to teach *any* vocabulary.
+3. **Station → missions → levels.** `missions.ts` builds ~122 missions (word packs × games); each run = (station, game, level 1…10). Level key = `stationId|gameId|level`; stars (1–3) per level, coins per win, chests on the first 3-star.
+4. **Round → words (the learning engine).** When your scene calls `ctx.round(n)`, the session asks `store.pickWords(n)` → `srs.plan()` (src/quest/srs.ts). `plan()` returns the ids for this round using the **word-mix formula**: roughly 30% NEW (the station's words, picture+sound first), 30% PRACTICE (seen, due), 25% TROUBLE (words the player keeps missing — they come back until passed), 15% RECAP (old mastered words, so they are never forgotten). A wrong answer returns within ~1 minute in the same game. **Your game does nothing special for this — it just calls `ctx.round(n)` for every question and `ctx.answer(...)` with the result.** Never cache words across rounds, never reuse the same target twice in a row, never decide difficulty by word.
+5. **Answer → learning record.** `ctx.answer(correct, …)` → `store.record()` updates the word's card (box, due, lapses, streak). A hinted/assisted answer is not scored. `ctx.hurt()` (hazard hits) costs a life but never marks a word wrong.
+6. **Finish → rewards.** The session returns `Result {win, correct, wrong, score, stars, coins, practiced[]}` → stars, coins, chests, armor goals (belt = words learned, breastplate = 3-star games, …), and the station map unlock. **The game does not compute stars or coins**: it only reports progress through `ctx.answer/hurt/finish`; stars come from lives lost and speed.
+
+**The five things that make a game drop straight in (checklist):**
+* a `GameDef` with unique lowercase `id`, `mechanic`, `name`, `howto`, `icon`, `goal`, `make`; exported from its file; added to the array in `games/index.ts`;
+* every question through `ctx.round` + `ctx.item` (words, pictures and sound handled for you, incl. the 4 teaching modes);
+* every answer through `ctx.answer`, every hazard through `ctx.hurt`;
+* pace multiplied by `ctx.speed`, `hint()` implemented, `solve()` implemented;
+* bot test prints `FINISHED` (§5) and `tsc` is clean.
+
+If those five hold, the game appears automatically in station rotations once Builder A lists it in `ALT`/a kit; the learning engine, armor perks, levels, stars, coins, chests, review mixing and the map need **zero** changes.
+
+**Pacing guard to respect:** a round asks for `n` words (usually 5–10) and the engine mixes new/practice/trouble/recap inside those `n`. Design rounds so one round = one run of 8–12 questions (the goal) and **never show more than 3 brand-new words at once** (the engine already limits that; do not request more via `from:`).
+
+**Future 5,000-word scale (design for it now):** words per station will grow from ~21 to ~122, so a game must never hard-code a vocabulary size, never assume the same words every visit, and must keep working when `ctx.pool()` is large (use `ctx.round`, never iterate the whole pool per frame).
+
+## 3. Armor (play help only) — you get it automatically
+`Session` (engine.ts) applies armor `perks()` for every game: extra **lives** (breastplate), **hints** (belt, sword), **slower play** (shoes → `ctx.speed`), **forgiven mistakes** (shield), **revives** (helmet), **bonus coins** (sword). Armor never changes the learning score and exams ignore it. **To support it, a game must:** (1) scale all pace by `ctx.speed`; (2) implement `hint()` (flash/arrow the correct target); (3) use `ctx.answer`/`ctx.hurt` so lives/forgive/revive work; (4) never end the game itself on a mistake except through `ctx.lives`. Optional game-specific armor flavour (nice to have, not required): e.g. show the shield forgive as a bubble effect via `ctx.fx`.
+
+## 4. Levels
+Each game has **10 levels**, set by `ctx.speed` (+6%/level, cap 1.8) and `ctx.goal` (+2 every 2 levels). A game may add its own ramp *beyond* that (more enemies, smaller gaps, new hazard at level 4/7/10) using `ctx.level` if exposed — if it is not, read `Session.level` through the def (ask Builder A to expose it; do not fork the engine).
+
+## 5. Definition of Done — for EVERY game
+1. File compiles: `npx tsc --noEmit 2>&1 | grep "^src/"` is empty.
+2. Registered in `src/quest/games/index.ts` (one line; I own `kits.ts`/`missions.ts`).
+3. **Bot passes:** `bash scripts/build-static.sh`, `cd dist-quest && python3 -m http.server 8123 &`, `NODE_PATH=$(npm root -g) node scripts/qa/game-bot.cjs <id>` prints **FINISHED** with no page errors. Implement `Scene.solve()` (returns the point to click/steer toward) and `Scene.dbg()`.
+4. Playable on a **phone in portrait** with a thumb: ≥44 px targets, works with touch + keyboard, optional on-screen d-pad (`dpad: true`).
+5. A wrong word never softlocks; a round ends in 30–90 s at level 1.
+6. Adult-friendly look and tone; no violence beyond cartoon arcade "poof"; no blood; no real trademarks, characters or music; original sprites drawn on canvas (see `draw.ts`).
+7. `howto` text ≤ 12 words in each language, written so it is also speakable.
+8. 60 fps on a mid phone: no per-frame allocations in hot loops.
+
+## 6. Voice rule (mandatory, from CLAUDE.md)
+Any new spoken text (game `name`, `howto`, prompt strings) must go through the voice pipeline: add it where the corpus collects it (`src/quest/spoken.ts` / `corpus.ts`), then run `bun scripts/gen-voice-clips.ts` (adds a draft + manifest line). **Final clips are generated by Builder A on the GPU** — do not hand-record anything. Do not run the full `bun run voice` (it starts a slow CPU pass).
+
+## 7. Working agreement
+* Branch `games-b`; commit small; push often: `git push origin games-b`. Commit trailers per the project's attribution rule. No model/tool identifiers in repo files.
+* **File ownership:** you own the new game files you create and the 25 existing ones listed above. You do **not** edit: `engine.ts`, `srs.ts`, `store.ts`, `armor.ts`, `kits.ts`, `missions.ts`, `stations.*`, `map.ts`, `spoken.ts` (except adding your own lines), voice scripts, or Builder A's games. If you need an engine change, write it as a request in `docs/REQUESTS-B.md` and carry on.
+* Order of work: first make `capsulas` and `defensor` winnable; then the 15 new games in table order; then upgrades. Report progress by updating `docs/HANDOFF-GAMES.md` §8.
+* Keep a short log in §8 below: id · status (`todo / built / bot-pass / polished`) · notes.
+
+## 8. Status board (Builder B updates)
+| id | status | notes |
+|---|---|---|
+| capsulas | todo | bot fails (5/8) |
+| defensor | todo | bot fails (1/7) |
+| justa … flipper | todo | |
+| (25 upgrades) | todo | |
