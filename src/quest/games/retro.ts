@@ -27,6 +27,7 @@ export const barriles: GameDef = mission({
       spark = 0;
     const spring = (b: { style: number; ph: number }) =>
       rank === 2 && b.style === 1 ? Math.abs(Math.sin(b.ph * 0.65)) * 63 : 0;
+    let closeChain=0,windowTime=0,haste=0,angry=0;
     let clock = 78 + ctx.goal * 3,
       hammer = 0,
       points = 0,
@@ -85,6 +86,8 @@ export const barriles: GameDef = mission({
           ctx.extraCoins += (iron ? 8 : 0) + Math.floor(points / 500) + (flawless ? 4 : 0);
           ctx.sfx("win");
         }
+        windowTime-=dt;haste-=dt;angry-=dt;
+        if(windowTime<=0)closeChain=0;
         if (hammer > 0) hammer -= dt;
         if (ctx.progress >= ctx.goal && rank === 3 && P.L > collapsed + 1) {
           collapsed = P.L - 1;
@@ -111,11 +114,13 @@ export const barriles: GameDef = mission({
         bt -= dt;
         if (bt <= 0) {
           barrels.push({ x: 50, L: 4, dir: 1, ph: 0, style: serial++ % 3, scored: false });
-          bt = 5.2 - rank * 0.4 + Math.random() * 1.5;
+          if(serial%4===0){angry=4;ctx.fx.popup(245,340,"¡furia!","#ff915a");ctx.sfx("tick")}
+          bt = (angry>0?3.8:5.2) - rank * 0.4 + Math.random() * 1.5;
         }
         for (const b of barrels) {
           b.x += b.dir * (125 + rank * 10 + b.style * 13) * dt;
-          b.ph += dt * 8;
+          b.ph += dt * (b.style===2?12:8);
+          if(b.style===2&&angry>0)b.x+=b.dir*36*dt;
           if (rank > 0 && b.style === 1 && b.L > 0 && Math.abs(b.x - LAD[b.L - 1]) < 2) {
             b.L--;
             b.dir *= -1;
@@ -197,7 +202,7 @@ export const barriles: GameDef = mission({
           }
           if (!P.climbing) {
             P.x = clamp(
-              P.x + (ax * (hammer > 0 ? 200 : 240) + (rank === 1 && P.vy === 0 ? (P.L % 2 ? 30 : -30) : 0)) * dt,
+              P.x + (ax * (hammer > 0 ? 200 : haste>0?295:240) + (rank === 1 && P.vy === 0 ? (P.L % 2 ? 30 : -30) : 0)) * dt,
               30,
               690,
             );
@@ -224,10 +229,12 @@ export const barriles: GameDef = mission({
               continue;
             }
             if (!b.scored && P.y < GY[b.L] - 32) {
-              points += 200;
+              closeChain++;windowTime=9;
+              points += 200*closeChain;
+              if(closeChain>=2){haste=5;clock+=2;ctx.extraCoins++;ctx.fx.burst(P.x,P.y-30,"#56eaff",30)}
               b.scored = true;
               clock += 1;
-              ctx.fx.popup(P.x, P.y - 80, "¡casi! +200", "#fff");
+              ctx.fx.popup(P.x, P.y - 80, "¡casi! ×"+closeChain, "#fff");
             }
           }
           if (P.inv > 0 || P.climbing) continue;
@@ -250,7 +257,7 @@ export const barriles: GameDef = mission({
             " s    " +
             points +
             "   " +
-            (hammer > 0 ? "martillo " + Math.ceil(hammer) : smash ? "×" + smash : ""),
+            (haste>0?"¡rápido!":angry>0?"¡furia!":hammer > 0 ? "martillo " + Math.ceil(hammer) : smash ? "×" + smash : ""),
           360,
           215,
           { size: 24, color: "#ffda86" },
