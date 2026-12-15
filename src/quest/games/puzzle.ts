@@ -594,6 +594,7 @@ function puzzle(v: Variant): GameDef {
         startX = -1,
         dragged = false,
         nextP: Piece = v.make();
+      let spare:Piece|null=null, blaze=0, impactRows=0;
       let hold: Piece | null = null,
         swapped = false,
         charged = false,
@@ -671,19 +672,21 @@ function puzzle(v: Variant): GameDef {
         return { cells, c: 3, r: 1, norot: TETRO[k].norot };
       }
       nextP = generate();
-      const queue = [generate(), generate()];
+      const queue = v.rowShift?[generate(),generate(),generate(),generate()]:[generate(),generate()];
       const take = () => {
         const p = nextP;
         nextP = queue.shift()!;
         queue.push(generate());
         return p;
       };
-      const swap = () => {
+      const swap = (secondary=false) => {
         if (noHold() || !piece || dropping || swapped) return;
-        const p = hold ?? nextP;
+        const stored=secondary?spare:hold;
+        const p = stored ?? nextP;
         if (!fits(grid, p.cells, p.c, p.r, C, R)) return;
-        if (!hold) take();
-        hold = { ...piece, c: Math.floor(C / 2) - 1, r: Math.max(0, ...piece.cells.map((a) => -a.dr)) };
+        if (!stored) take();
+        const carried = { ...piece, c: Math.floor(C / 2) - 1, r: Math.max(0, ...piece.cells.map((a) => -a.dr)) };
+        if(secondary){spare=carried;slow=0;ctx.fx.popup(360,490,"mochila","#ffcd39")}else hold=carried;
         piece = p;
         swapped = true;
         fallT = 0;
@@ -828,6 +831,12 @@ function puzzle(v: Variant): GameDef {
           if (y >= 0 && y < R && x >= 0 && x < C)
             grid[y][x] = { ...q.cell, pid, family: charged ? rd.target.cat : undefined };
         }
+        if(v.rowShift&&impactRows>=7){
+          ctx.fx.burst(BX+(p.c+.5)*cs,BY+p.r*cs,"#ffab42",34);
+          score+=impactRows*10;
+          if(charged&&dig)pending=true;
+        }
+        impactRows=0;
         if (special && v.id === "columnas") {
           for (let r = 0; r < R; r++)
             for (let x = 0; x < C; x++) {
@@ -910,6 +919,7 @@ function puzzle(v: Variant): GameDef {
         if (dropping) return;
         origin = piece.r;
         landing = dropRow(piece);
+        impactRows=landing-origin;
         dropping = 1;
         startX = -1;
         ctx.sfx("pop");
@@ -976,6 +986,12 @@ function puzzle(v: Variant): GameDef {
           clears++;
           combo++;
           const huge = !!v.rowShift && rows >= 4;
+          if(huge){
+            blaze=back?12:5;
+            ctx.extraCoins+=back?8:4;
+            ctx.fx.confetti(720);ctx.sfx("win");
+          }
+          if(v.rowShift&&combo>1){slow=3;ctx.fx.burst(360,640,"#ff7242",40)}
           score += rows * 100 * combo * (spin ? 2 : 1) * (back && huge ? 2 : 1) * Math.min(16, 2 ** (chainDepth - 1));
           if (v.id === "gemas") {
             pressure = 0;
@@ -1070,6 +1086,7 @@ function puzzle(v: Variant): GameDef {
         update(dt) {
           if (ctx.over) return;
           if (reverseFor > 0) reverseFor = Math.max(0, reverseFor - dt);
+          blaze-=dt;
           jam -= dt;
           slow -= dt;
           if (v.id === "columnas") {
@@ -1123,7 +1140,7 @@ function puzzle(v: Variant): GameDef {
               if (!dropping) lock();
               return;
             }
-            fallT += dt * (1.1 + rank * 0.25 + Math.min(1, clears * 0.08)) * (slow > 0 ? 0.55 : 1);
+            fallT += dt * (blaze>0?1.3:1) * (1.1 + rank * 0.25 + Math.min(1, clears * 0.08)) * (slow > 0 ? 0.55 : 1);
             while (fallT >= 1 && piece) {
               fallT -= 1;
               if (fits(grid, piece.cells, piece.c, piece.r + 1, C, R)) piece.r++;
@@ -1226,12 +1243,23 @@ function puzzle(v: Variant): GameDef {
             txt(g, status, 625, 508, { size: 20, color: "#ffde9a", stroke: "#152341", sw: 4 });
           }
           txt(g, "sigue", nx, 245, { size: 20, color: "#fff", stroke: "#192343", sw: 4 });
-          for (let i = 0; i < 3; i++) {
+          if(blaze>0){g.lineWidth=7;g.strokeStyle="#ff862d";g.strokeRect(BX-4,BY-4,C*cs+8,R*cs+8);txt(g,"¡fuego!",360,724,{size:22,color:"#ffe479"})}
+          for (let i = 0; i < (v.rowShift?5:3); i++) {
             const p = i === 0 ? nextP : queue[i - 1];
-            for (const q of p.cells) drawCell(g, v, q.cell, nx - 15 + q.dc * 21, 279 + i * 79 + q.dr * 21, 21);
+            const scale=v.rowShift?14:21;
+            for(const q of p.cells){
+              const x=nx-12+q.dc*scale,y=276+i*(v.rowShift?40:79)+q.dr*scale;
+              if(i===4&&!charged){g.fillStyle="#7787a0";g.fillRect(x,y,13,13)}
+              else drawCell(g,v,q.cell,x,y,scale)
+            }
           }
           card(g, 30, 252, 126, 112, { fill: swapped ? "#465167" : "#266993", fill2: "#15213e", r: 17 });
           txt(g, noHold() ? "cerrado" : "reserva", 93, 274, { size: 18, color: "#fff" });
+          if(v.rowShift&&pid){
+            card(g,30,383,126,107,{fill:"#45588e",fill2:"#15213e",r:18});
+            txt(g,"mochila",93,403,{size:18,color:"#fff"});
+            if(spare)for(const q of spare.cells)drawCell(g,v,q.cell,74+q.dc*19,438+q.dr*19,19)
+          }
           if (hold) for (const q of hold.cells) drawCell(g, v, q.cell, 74 + q.dc * 21, 310 + q.dr * 21, 21);
           if (v.id === "gemas") {
             txt(g, "rival " + Math.ceil(rivalPace() - pressure), 95, 383, {
@@ -1337,6 +1365,7 @@ function puzzle(v: Variant): GameDef {
             for (let j = 1; j < piece.cells.length; j++) turn();
             return;
           }
+          if(v.rowShift&&pid&&p.x<165&&p.y>=373&&p.y<505){swap(true);return}
           if (p.x < 165 && p.y < 373) {
             swap();
             return;
