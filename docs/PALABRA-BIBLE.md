@@ -282,3 +282,6 @@ All 1,177 draft English meanings were revised by the builder (owner reviewed the
 
 ### 9h. Picture audit (done by the builder)
 Owner found "pared" showed bricks (an old emoji). All 2,965 pictogram words were reviewed on labelled contact sheets. Wrong or misleading pictures were removed (`scripts/vocab/build5000/pic_deny.txt`, 53 words → no picture rather than a wrong one) and 9 words got hand-picked ARASAAC replacements (`pic_overrides.json`: pared, lago, falda, mesa, cabeza, saco, pantano, celda). Re-run `python3 scripts/vocab/build5000/build_atlas.py` after editing either file. Emoji-pictured words (1,017) were read through; only the clear mismatches were overridden. Not native-reviewed.
+## Builder B checkpoint · 2026-12-15 · games-b only
+
+The 15 new games are appended after the original 40 to preserve mission pack assignments. Builder B upgraded 25 existing games, including capsulas and defensor. See [the status board](HANDOFF-GAMES.md#8-status-board-builder-b-updates) for individual browser results and [integration requests](REQUESTS-B.md) for the shared shooter prompt and remaining audio checks. This branch still includes the eight games assigned to Builder A for removal. Builder A owns kits, missions, final voice generation and integration. Physical phone testing and owner approval remain open. No merge or deployment.

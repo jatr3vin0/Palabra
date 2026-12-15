@@ -1,3 +1,9 @@
+import { flipper } from "./table";
+import { adivina, crucigrama } from "./letters";
+import { bombas, buscaminas } from "./grid";
+import { selva, zona, misiles } from "./patrol";
+import { pompas, arcoiris, nieve } from "./islands";
+import { justa, piramide, excava, hamburguesa } from "./heights";
 import type { GameDef } from "../engine";
 import { carriles, escalada, honda, invasores } from "./action";
 import { EXAM_GAMES } from "./exam";
@@ -23,6 +29,9 @@ export const GAMES: GameDef[] = [
   bloques, columnas, pildoras, gemas, burbujas,
   barriles, tuberias, comando,
   aviones, rayo, campanas, modulo, capsulas, defensor, tunel, ciempies,
+  // Mission packs depend on array position. Append to preserve existing assignments.
+  justa, piramide, excava, hamburguesa, pompas, arcoiris, nieve,
+  selva, zona, misiles, bombas, buscaminas, adivina, crucigrama, flipper,
 ];
 export const GAME_BY_ID: Record<string, GameDef> = Object.fromEntries([...GAMES, ...EXAM_GAMES].map((g) => [g.id, g]));
 export { EXAM_GAMES };

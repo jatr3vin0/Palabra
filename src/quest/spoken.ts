@@ -5,6 +5,7 @@
  * Add a new spoken string here, never inline, or it will be silent on such devices.
  */
 export const T = {
+  shootWord: "Escucha y dispara",
   welcome: "Bienvenido, peregrino. Tu camino empieza aquí.",
   boy: "Soy un niño.",
   girl: "Soy una niña.",

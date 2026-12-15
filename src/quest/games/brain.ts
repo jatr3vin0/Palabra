@@ -1,9 +1,10 @@
+import { game, oval, ring, runner, slab } from "./field";
 import { T } from "../spoken";
-import { backdrop, card, clamp, emoji, lin, rr, shuffle, txt } from "../draw";
+import { backdrop, card, clamp, emoji, rr, shuffle, txt } from "../draw";
 import type { GameDef, Round } from "../engine";
 import { S } from "../store";
-import { CATS, NUMBERS, PHRASES, type Word } from "../words";
-import { dist, rand } from "./kit";
+import { CATS, PHRASES, type Word } from "../words";
+import { dist } from "./kit";
 
 const glossOn = () => S().immersion < 2;
 
@@ -265,70 +266,89 @@ export const bandejas: GameDef = {
 };
 
 /* 16 ─ SIMÓN: watch the sequence of pictures, then repeat it ─────────────── */
-export const simon: GameDef = {
-  id: "simon", mechanic: "sequence-memory", name: { es: "Simón Dice", en: "Simon Says" }, icon: "🧠",
-  howto: { es: "Mira y escucha. Luego toca los dibujos en el mismo orden.", en: "Watch and listen. Then tap the pictures in the same order." },
-  goal: 8, theme: "night",
-  make(ctx) {
-    let opts: Word[] = [], seq: Word[] = [], idx = 0, phase: "show" | "play" = "show", showI = 0, showT = 0.8, lit = -1, litT = 0;
-    const pos = (i: number) => ({ x: 130 + (i % 3) * 230, y: 560 + Math.floor(i / 3) * 230 });
-    const start = (fresh: boolean) => {
-      if (fresh) {
-        const rd = ctx.round(6, { speak: false, from: ctx.picPool() });
-        opts = rd.options;
-        const L = Math.min(4, 2 + Math.floor(ctx.progress / 3));
-        seq = shuffle(opts).slice(0, L);
+export const simon = game(
+  "simon",
+  "sequence-memory",
+  "Simón Dice",
+  "Simon Says",
+  "🧠",
+  "Repite los destellos y termina con la palabra que escuchaste.",
+  "Repeat the flashes and finish with the word you heard.",
+  "night",
+  4,
+  (f, c) => {
+    let index = 0,
+      playAt = 0,
+      last = -1,
+      light = 0,
+      replay = 0;
+    let pattern: number[] = [];
+    function show() {
+      index = 0;
+      last = -1;
+      light = 0;
+      replay = f.age;
+      playAt = f.age + 1.2 + pattern.length * 0.8;
+    }
+    function press(i: number) {
+      if (i < 0 || f.age < playAt || light > 0) return;
+      if (index === pattern.length) {
+        f.answer(i);
+        return;
       }
-      idx = 0; phase = "show"; showI = 0; showT = 0.9; lit = -1;
-      ctx.setPrompt({ say: T.watch, es: T.watch, en: "Watch and listen" });
-    };
-    start(true);
+      if (pattern[index] !== i) {
+        c.sfx("bad");
+        show();
+        return;
+      }
+      last = i;
+      light = 0.22;
+      index++;
+      c.sfx("pop");
+    }
     return {
-      update(dt) {
-        litT = Math.max(0, litT - dt);
-        if (phase === "show" && !ctx.over) {
-          showT -= dt;
-          if (showT <= 0) {
-            if (showI < seq.length) { lit = opts.indexOf(seq[showI]); litT = 0.8; ctx.say(seq[showI].es); ctx.sfx("pop"); showI++; showT = 1.2; }
-            else { phase = "play"; lit = -1; ctx.setPrompt({ say: T.yourTurn, es: "Tu turno: toca en orden", en: "Your turn: tap in order" }); ctx.say(T.yourTurn); }
+      reset() {
+        const n = Math.min(5, 2 + Math.floor(c.progress / 4) + Math.floor((c.goal - 8) / 4));
+        pattern = Array.from({ length: n }, () => Math.floor(Math.random() * f.spots.length));
+        for (let i = 0; i < f.spots.length; i++) f.at(i, 198 + 324 * (i % 2), 482 + 281 * Math.floor(i / 2));
+        show();
+      },
+      step(dt) {
+        light = Math.max(0, light - dt);
+        if (f.age >= playAt) { if (f.age-dt<playAt) {index=0;light=0;} return; }
+        const j = Math.floor((f.age - replay - 0.9) / 0.8);
+        if (j >= 0 && j < pattern.length && j !== index - 1) {
+          last = pattern[j];
+          index = j + 1;
+          light = 0.57;
+          c.sfx("tick");
+        }
+      },
+      paint(g) {
+        for (let j = 0; j <= pattern.length; j++)
+          oval(g, 360 + 52 * (j - pattern.length / 2), 268, 16, 16, j < index ? "#6af8ce" : "#7586ac");
+        for (let i = 0; i < f.spots.length; i++) {
+          const p = f.spots[i],
+            lit = last === i && light > 0;
+          slab(g, p.x - 132, p.y - 116, 264, 232, lit ? "#ffdb73" : "#354d75", 42);
+          if (index === pattern.length && f.age >= playAt) f.item(g, i, 106);
+          else {
+            ring(g, p.x, p.y, 65, lit ? "white" : "#9abbe4");
+            if (f.cursor === i || (c.hintOn && f.age >= playAt && pattern[index] === i))
+              ring(g, p.x, p.y, 88, "#ffdf70");
           }
         }
       },
-      draw(g) {
-        backdrop(g, ctx.W, ctx.H, "night", ctx.t);
-        card(g, 120, 250, 480, 230, { fill: "rgba(255,255,255,.14)", fill2: "rgba(255,255,255,.06)", border: "rgba(255,255,255,.4)", r: 36 });
-        seq.forEach((w, i) => {
-          const x = 360 + (i - (seq.length - 1) / 2) * 112;
-          const done = phase === "play" && i < idx;
-          ctx.item(g, w, "w2p", x, 365, 84, { alpha: phase === "show" ? (i < showI ? 1 : 0.15) : done ? 1 : 0.2, hl: phase === "show" && lit === opts.indexOf(w) && litT > 0 ? 1 : 0 });
-        });
-        opts.forEach((w, i) => {
-          const p = pos(i), on = (lit === i && litT > 0) ? 1 : 0;
-          g.save(); g.translate(p.x, p.y); g.scale(1 + on * 0.18, 1 + on * 0.18);
-          ctx.item(g, w, "w2p", 0, 0, 120, { hl: on || (ctx.hintOn && phase === "play" && seq[idx] === w) ? 1 : 0 });
-          g.restore();
-        });
+      tap(p) {
+        press(f.near(p, 132));
       },
-      down(p) {
-        if (phase !== "play" || ctx.over) return;
-        const i = opts.findIndex((_, k) => dist(p.x, p.y, pos(k).x, pos(k).y) < 80);
-        if (i < 0) return;
-        const w = opts[i], need = seq[idx];
-        lit = i; litT = 0.3; ctx.say(w.es);
-        if (w.id === need.id) {
-          ctx.answer(true, pos(i).x, pos(i).y, w);
-          if (++idx >= seq.length && !ctx.over) { ctx.progress < ctx.goal && window.setTimeout(() => !ctx.over && start(true), 700); }
-        } else {
-          ctx.answer(false, pos(i).x, pos(i).y, need);
-          if (!ctx.over) window.setTimeout(() => !ctx.over && start(false), 900);
-          phase = "show"; showI = 99; showT = 99;
-        }
+      auto(i) {
+        press(pattern[index] ?? i);
       },
-      hint() { start(false); },
-      solve() { if (phase !== "play" || ctx.over || idx >= seq.length) return; return pos(opts.indexOf(seq[idx])); },
+      debug: () => ({ pattern, index, playAt }),
     };
   },
-};
+);
 
 /* 17 ─ FRASES: put the words of a sentence in order ──────────────────────── */
 export const frases: GameDef = {
@@ -408,65 +428,66 @@ export const frases: GameDef = {
 };
 
 /* 18 ─ PIEDRAS: hop across the swamp by tapping the numbers in order ─────── */
-export const piedras: GameDef = {
-  id: "piedras", mechanic: "ordered-stepping", name: { es: "Las Piedras del Pantano", en: "Swamp Stepping Stones" }, icon: "🪨",
-  howto: { es: "Toca los números en orden: uno, dos, tres…", en: "Tap the numbers in order: one, two, three…" },
-  goal: 12, theme: "water",
-  make(ctx) {
-    type St = { w: Word; x: number; y: number; ok: boolean; sink: number };
-    let stones: St[] = [], next = 0, me = { x: 360, y: 930 }, wait = 0;
-    const spawn = () => {
-      const n = Math.min(8, 4 + Math.floor(ctx.progress / 3));
-      stones = []; next = 0; me = { x: 360, y: 940 };
-      let tries = 0;
-      const ws = NUMBERS.slice(0, n);
-      const shuf = shuffle(ws);
-      while (stones.length < n && tries++ < 4000) {
-        const x = rand(100, 620), y = rand(260, 850);
-        if (stones.every((s) => dist(s.x, s.y, x, y) > 150)) stones.push({ w: shuf[stones.length], x, y, ok: false, sink: 0 });
-      }
-      ctx.setPrompt({ say: T.numbersInOrder, es: T.numbersInOrder, en: "Tap the numbers in order" });
-      ctx.say(T.numbersInOrder);
-    };
-    spawn();
-    const tapStone = (s: St) => {
-      if (ctx.over || wait > 0 || s.ok) return;
-      const need = NUMBERS[next];
-      ctx.say(s.w.es);
-      if (s.w.id === need.id) {
-        s.ok = true; next++; me = { x: s.x, y: s.y + 20 };
-        ctx.answer(true, s.x, s.y, need);
-        if (next >= stones.length && !ctx.over) wait = 0.9;
-      } else { s.sink = 0.5; ctx.answer(false, s.x, s.y, need); }
-    };
+export const piedras = game(
+  "piedras",
+  "ordered-stepping",
+  "Las Piedras del Pantano",
+  "Swamp Stepping Stones",
+  "🪨",
+  "Escucha y salta a la piedra correcta antes de que desaparezca.",
+  "Listen and jump to the matching stone before it sinks.",
+  "water",
+  3,
+  (f, c) => {
+    let jump = 0,
+      x = 360,
+      y = 893;
+    function leap(i: number) {
+      if (i < 0 || jump) return;
+      f.selected = i;
+      jump = 0.001;
+      c.sfx("jump");
+    }
     return {
-      update(dt) {
-        for (const s of stones) s.sink = Math.max(0, s.sink - dt);
-        if (wait > 0) { wait -= dt; if (wait <= 0 && !ctx.over) spawn(); }
+      reset() {
+        jump = 0;
+        x = 360;
+        y = 893;
+        for (let i = 0; i < f.spots.length; i++) f.at(i, 123 + 237 * i, 400 + (i % 2) * 195);
       },
-      draw(g) {
-        backdrop(g, ctx.W, ctx.H, "water", ctx.t);
-        g.fillStyle = lin(g, 0, 220, 0, 1000, [[0, "rgba(60,150,120,.7)"], [1, "rgba(30,100,90,.9)"]]);
-        g.fillRect(0, 220, 720, 780);
-        for (let i = 0; i < 14; i++) { g.fillStyle = "rgba(255,255,255,.1)"; g.beginPath(); g.ellipse((i * 97 + ctx.t * 12) % 760, 260 + ((i * 131) % 700), 50, 8, 0, 0, 6.283); g.fill(); }
-        g.fillStyle = "#8a6a3a"; g.beginPath(); g.ellipse(360, 985, 340, 50, 0, 0, 6.283); g.fill();
-        for (const s of stones) {
-          const dy = s.sink > 0 ? Math.sin(s.sink * 30) * 4 : 0;
-          const hl = ctx.hintOn && NUMBERS[next]?.id === s.w.id;
-          g.save(); g.translate(s.x, s.y + dy);
-          g.fillStyle = "rgba(0,0,0,.25)"; g.beginPath(); g.ellipse(0, 14, 78, 30, 0, 0, 6.283); g.fill();
-          g.fillStyle = lin(g, 0, -34, 0, 34, [[0, s.ok ? "#9be8a4" : "#e2e6ee"], [1, s.ok ? "#4fae5e" : "#98a3b8"]]);
-          g.shadowColor = hl ? "#ffd93d" : "transparent"; g.shadowBlur = hl ? 28 : 0;
-          g.beginPath(); g.ellipse(0, 0, 76, 38, 0, 0, 6.283); g.fill();
-          g.shadowBlur = 0;
-          txt(g, s.w.es, 0, 2, { size: 38, color: "#1f2a44" });
-          g.restore();
+      step(dt) {
+        for (let i = 0; i < f.spots.length; i++) {
+          const p = f.spots[i];
+          p.x = 123 + 237 * i + 28 * Math.sin(f.age * 1.7 + i);
+          p.y = 395 + (i % 2) * 170 + 24 * Math.cos(i + f.age * 2) + Math.max(0, f.age - 6) * 95;
         }
-        emoji(g, "🚶", me.x, me.y - 36, 74);
+        if (jump) {
+          jump = Math.min(1, jump + dt * 1.48);
+          const p = f.spots[f.selected];
+          x = 360 + (p.x - 360) * jump;
+          y = 893 + (p.y - 825) * jump - 160 * Math.sin(Math.PI * jump);
+          if (jump === 1) f.answer(f.selected);
+        } else if (f.age > 8.5) f.hurt(x, y);
       },
-      down(p) { const s = stones.find((q) => Math.abs(p.x - q.x) < 80 && Math.abs(p.y - q.y) < 42); if (s) tapStone(s); },
-      solve() { const s = stones.find((q) => q.w.id === NUMBERS[next]?.id && !q.ok); return s && wait <= 0 ? { x: s.x, y: s.y } : undefined; },
+      paint(g) {
+        for (let i = 0; i < f.spots.length; i++) {
+          const p = f.spots[i];
+          oval(g, p.x, p.y + 79, 117, 42, "#c2ffff77");
+          oval(g, p.x, p.y + 66, 106, 52, "#45627a");
+          oval(g, p.x, p.y + 44, 105, 47, "#c5e1d4");
+          ring(g, p.x, p.y, 79, "#79ffdc", Math.max(0, 1 - f.age / 8.5));
+          f.item(g, i);
+        }
+        oval(g, 360, 930, 168, 59, "#337763");
+        runner(g, x, y, f.age);
+      },
+      tap(p) {
+        leap(f.near(p, 121));
+      },
+      auto: leap,
+      debug: () => ({ x, y, jump }),
     };
   },
-};
+);
+
 void clamp;

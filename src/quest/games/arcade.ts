@@ -1,3 +1,4 @@
+import {game,oval,slab,runner,ring,line} from "./field";
 import { backdrop, card, clamp, emoji, lin, person, pilgrimLook, rr, shuffle, txt } from "../draw";
 import type { GameDef, Round } from "../engine";
 import { S } from "../store";
@@ -9,24 +10,24 @@ const look = () => pilgrimLook(S().gender, S().skin, S().stage, (S().gear ?? {})
 export const vuelo: GameDef = {
   id: "vuelo", mechanic: "flappy", name: { es: "Vuelo del Ángel", en: "Angel Flight" }, icon: "🕊️",
   howto: { es: "Toca para aletear. Vuela por el hueco con la palabra correcta.", en: "Tap to flap. Fly through the gap with the right word." },
-  goal: 6, theme: "sunset",
+  goal: 9, theme: "sunset",
   make(ctx) {
-    const PX = 190, GH = 170;
+    const PX = 190, GH = 208 - Math.min(22, (ctx.goal-9)*2.5);
     const lanes = [330, 560, 790];
     let y = 560, vy = 0, rd!: Round, wx = 0, wait = 0.8, flash = 0, started = false;
     const newWall = () => { rd = ctx.round(3); wx = 860; };
-    const flap = () => { if (ctx.over) return; started = true; vy = -640; ctx.sfx("jump"); };
+    const flap = () => { if (ctx.over) return; started = true; vy = -485; ctx.sfx("jump"); };
     newWall();
     return {
       update(dt) {
-        if (ctx.over) return;
+        if (ctx.over) return; dt *= ctx.speed;
         if (wait > 0) { wait -= dt; return; }
         if (!started) return;
-        vy += 1900 * dt; y += vy * dt;
+        vy += 1450 * dt; y += vy * dt;
         if (y < 215) { y = 215; vy = 0; }
         if (y > 960) { y = 960; vy = -300; }
         const before = wx;
-        wx -= 230 * ctx.speed * dt;
+        wx -= 184 * dt;
         flash = Math.max(0, flash - dt);
         if (before >= PX && wx < PX) {
           const k = lanes.findIndex((c) => Math.abs(y - c) < GH / 2 - 18);
@@ -49,18 +50,21 @@ export const vuelo: GameDef = {
         });
         const tilt = clamp(vy / 900, -0.5, 0.6);
         g.save(); g.translate(PX, y); g.rotate(tilt);
-        if (flash <= 0 || Math.floor(ctx.t * 14) % 2) { emoji(g, "🕊️", 0, 0, 92); }
+        if (flash <= 0 || Math.floor(ctx.t * 14) % 2) { oval(g,0,0,41,23,"#fff6d6");oval(g,29,-14,20,20,"white");
+          line(g,44,-11,62,-6,"#ffac51",10);oval(g,33,-18,4,5,"#233451");
+          g.rotate(.7*Math.sin(ctx.t*17*ctx.speed));oval(g,-26,-9,36,14,"#99c6ff");oval(g,-32,-14,28,8,"white"); }
         g.restore();
         if (!started && wait <= 0) txt(g, "Toca para volar", 360, 330, { size: 36, color: "#fff", stroke: "rgba(60,30,90,.7)", sw: 8 });
       },
       down() { flap(); },
       act: flap,
       dir(d) { if (d === "up") flap(); },
+      hint(){ctx.sfx("flip");},dbg:()=>({wx,y,vy,lanes}),
       solve() {
         if (wait > 0) return;
         const k = rd.options.findIndex((w) => w.id === rd.target.id);
         if (!started) { flap(); return; }
-        if (y > lanes[k] + 28 && vy > -120) flap();
+        if (y + Math.max(vy,0)*.075 > lanes[k]+24 && vy > -120) flap();
       },
     };
   },
@@ -118,62 +122,115 @@ export const ruleta: GameDef = {
 };
 
 /* 28 ─ AHORCADO: guess the letters of the word (the fall is a gentle splash) ── */
-export const ahorcado: GameDef = {
-  id: "ahorcado", mechanic: "hangman", name: { es: "El Ahorcado Amable", en: "Friendly Hangman" }, icon: "🔤",
-  howto: { es: "Adivina la palabra letra por letra. Cinco errores y el peregrino se moja.", en: "Guess the word letter by letter. Five mistakes and the pilgrim gets wet." },
-  goal: 5, theme: "water",
-  make(ctx) {
-    const strip = (s: string) => s.replace(/\u00f1/g, "\u0001").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\u0001/g, "\u00f1"); // accents fold away; ñ stays its own letter
-    const keysRows = ["abcdefghi", "jklmnñopq", "rstuvwxyz"];
-    const eligible = () => ctx.pool().filter((w) => !w.es.includes(" ") && w.es.length >= 3 && w.es.length <= 9 && /^[a-záéíóúñü]+$/i.test(w.es));
-    let rd!: Round, word = "", got = new Set<string>(), used = new Set<string>(), miss = 0, wait = 0;
-    const spawn = () => { rd = ctx.round(1, { mode: "p2w", from: eligible(), speak: false }); word = rd.target.es.toLowerCase(); got = new Set(); used = new Set(); miss = 0; };
-    spawn();
-    const KW = 70, KH = 78, KX = 21, KY = 690;
-    const keyAt = (ch: string) => { const r = keysRows.findIndex((row) => row.includes(ch)); return { x: KX + keysRows[r].indexOf(ch) * (KW + 6), y: KY + r * (KH + 8), r }; };
-    const guess = (ch: string) => {
-      if (ctx.over || wait > 0 || used.has(ch)) return;
-      used.add(ch); ctx.sfx("tick");
-      const hits = [...word].filter((c) => strip(c) === ch);
-      if (hits.length) { hits.forEach((c) => got.add(c)); if ([...word].every((c) => got.has(c))) { ctx.say(rd.target.es); ctx.answer(true, 360, 470); wait = 1.1; } }
-      else if (++miss >= 5) { got = new Set([...word]); ctx.answer(false, 360, 470); wait = 1.6; }
-    };
+export const ahorcado = game(
+  "ahorcado",
+  "hangman",
+  "El Ahorcado Amable",
+  "Gentle Hangman",
+  "🔤",
+  "Elige la imagen. Descubre las letras antes de caer al agua.",
+  "Choose a picture. Uncover letters before falling into the water.",
+  "water",
+  3,
+  (f, c) => {
+    let word = "",
+      revealed: string[] = [],
+      letters: string[] = [],
+      miss = 0,
+      cursor = 0,
+      matching = true;
+    const font = { size: 43, color: "#1f3453" };
+    function rack() {
+      const choices = new Set<string>();
+      for (let j = 0; j < word.length && choices.size < 4; j++) if (!revealed[j]) choices.add(word[j]);
+      for (const ch of shuffle("ABCDEFGHIJKLMNÑOPQRSTUVWXYZ".split("")))
+        if (choices.size < 10 && !word.includes(ch)) choices.add(ch);
+      letters = shuffle([...choices]);
+      cursor = 0;
+    }
+    function choose(i: number) {
+      if (i < 0) return;
+      if (matching) {
+        if (i !== f.correct || !word) {
+          f.answer(i);
+          return;
+        }
+        matching = false;
+        cursor = 0;
+        c.say(f.rd.target.es);
+        return;
+      }
+      const ch = letters[i];
+      if (!ch) return;
+      if (!word.includes(ch)) {
+        c.sfx("bad");
+        c.fx.burst(360, 532, "#aaeaff", 7);
+        if (++miss === 5) f.grade(false,360,525);
+      } else {
+        c.sfx("tick");
+        for (let j = 0; j < word.length; j++) if (word[j] === ch) revealed[j] = ch;
+        if (revealed.join("") === word) {
+          f.answer(f.correct);
+          return;
+        }
+      }
+      rack();
+    }
     return {
-      update(dt) { if (wait > 0) { wait -= dt; if (wait <= 0 && !ctx.over) spawn(); } },
-      draw(g) {
-        backdrop(g, ctx.W, ctx.H, "water", ctx.t);
-        card(g, 160, 205, 400, 190, { fill: "#ffffff", fill2: "#e8efff", r: 36 });
-        if (rd.target.emoji) emoji(g, rd.target.emoji, 360, 300, 130); else txt(g, rd.target.en, 360, 300, { size: 44, color: "#b45309" });
-        // the pilgrim on a plank over the water: every miss the plank sinks a little
-        const sink = miss * 9;
-        g.fillStyle = "#8a5a2b"; rr(g, 120, 430 + sink, 480, 26, 10); g.fill();
-        person(g, 360, 430 + sink, 0.5, look(), ctx.t);
-        g.fillStyle = "rgba(80,170,230,.55)"; g.fillRect(0, 470 + miss * 14, 720, 120);
-        for (let i = 0; i < 5; i++) txt(g, i < 5 - miss ? "💙" : "💧", 190 + i * 85, 625, { size: 38 });
-        const sw = 62, gap = 8, tot = word.length * (sw + gap) - gap;
-        [...word].forEach((c, i) => {
-          const x = 360 - tot / 2 + i * (sw + gap);
-          const shown = got.has(c);
-          card(g, x, 500 - 38, sw, 76, { fill: shown ? "#d6f5dc" : "#ffffff", fill2: shown ? "#8fdca0" : "#dbe5f7", r: 14, shadow: 3 });
-          if (shown) txt(g, c.toUpperCase(), x + sw / 2, 502, { size: 48, color: miss >= 5 ? "#c0392b" : "#1f6b3a" });
-        });
-        for (const row of keysRows) for (const ch of row) {
-          const { x, y } = keyAt(ch), usedK = used.has(ch), isHit = [...word].some((c) => strip(c) === ch);
-          card(g, x, y, KW, KH, { fill: usedK ? (isHit ? "#bff0c8" : "#f3c4c4") : "#ffffff", fill2: usedK ? (isHit ? "#7fd18f" : "#e59a9a") : "#dfe7ff", r: 16, shadow: usedK ? 0 : 4, alpha: usedK ? 0.75 : 1, glow: ctx.hintOn && !used.has(ch) && [...word].some((c) => !got.has(c) && strip(c) === ch) ? "#ffd93d" : undefined });
-          txt(g, ch.toUpperCase(), x + KW / 2, y + KH / 2 + 2, { size: 40, color: "#1f2a44" });
+      reset() {
+        word = f.rd.target.es.toUpperCase().replace(/[^A-ZÑÁÉÍÓÚÜ]/g, "");
+        revealed = new Array(word.length).fill("");
+        miss = 0;
+        matching = !word || f.rd.mode === "w2p" || f.rd.mode === "w2e";
+        for (let i = 0; i < f.spots.length; i++) f.at(i, 125 + 235 * i, 761);
+        rack();
+      },
+      step() {},
+      tap(p) {
+        if (matching) choose(f.near(p, 115));
+        else if (p.y >= 660 && p.y < 960) choose(Math.floor(p.x / 144) + 5 * Math.floor((p.y - 660) / 150));
+      },
+      key(d) {
+        const n = matching ? f.spots.length : 10;
+        cursor = (cursor + (d === "left" ? -1 : d === "right" ? 1 : 5) + n) % n;
+        f.cursor = cursor;
+        c.sfx("tick");
+      },
+      act() {
+        choose(cursor);
+      },
+      paint(g) {
+        const y = 395 + miss * 29;
+        slab(g, 190, y, 340, 24, "#884529");
+        runner(g, 360, y, f.age);
+        for (let j = 0; j < 13; j++) oval(g, j * 60, 542 + Math.sin(j + f.age * 3) * 8, 52, 20, "#78daff");
+        if (matching) {
+          for (let i = 0; i < f.spots.length; i++) f.item(g, i, 94);
+          return;
+        }
+        const w = Math.min(70, 650 / word.length);
+        for (let i = 0; i < word.length; i++) {
+          const x = 360 + w * (i - (word.length - 1) / 2);
+          slab(g, x - w * 0.46, 567, w * 0.92, 76, "#fff6d6");
+          font.size = w * 0.68;
+          txt(g, revealed[i], x, 605, font);
+        }
+        for (let i = 0; i < letters.length; i++) {
+          const x = 72 + (i % 5) * 144,
+            y = 735 + Math.floor(i / 5) * 150;
+          slab(g, x - 61, y - 61, 122, 122, c.hintOn && word.includes(letters[i]) ? "#ffce55" : "#f1faff");
+          font.size = 52;
+          txt(g, letters[i], x, y, font);
+          if (i === cursor) ring(g, x, y, 65, "#164e75");
         }
       },
-      down(p) { for (const row of keysRows) for (const ch of row) { const { x, y } = keyAt(ch); if (p.x >= x && p.x <= x + KW && p.y >= y && p.y <= y + KH) return guess(ch); } },
-      solve() {
-        if (wait > 0) return;
-        const c = [...word].find((x) => !got.has(x));
-        if (!c) return;
-        const { x, y } = keyAt(strip(c));
-        return { x: x + KW / 2, y: y + KH / 2 };
+      auto(i) {
+        choose(matching ? i : letters.findIndex((ch) => word.includes(ch)));
       },
+      debug: () => ({ miss, revealed, letters }),
     };
   },
-};
+);
 
 /* 29 ─ CARRERA: a quiz race — answer faster than the rival runs ──────────── */
 export const carrera: GameDef = {
