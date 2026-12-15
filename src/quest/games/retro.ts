@@ -166,7 +166,7 @@ export const barriles: GameDef = mission({
             } else if (Math.abs(P.x - t.x) > 30) ax = Math.sign(t.x - P.x);
           }
           const danger = barrels.some((b) => {
-            const speed = b.dir * (125 + rank * 10 + b.style * 13) - ax * 240;
+            const speed = b.dir * (125 + rank * 10 + b.style * 13 + (angry>0&&b.style===2?36:0)) - ax * (hammer>0?200:haste>0?295:240);
             const contact = (P.x - b.x) / speed;
             return b.L === P.L && contact > 0 && contact < 0.38;
           });
@@ -180,12 +180,12 @@ export const barriles: GameDef = mission({
             P.L = P.lad + 1;
             P.y = GY[P.L];
             P.climbing = false;
-            P.inv = Math.max(0.6, P.inv);
+            P.inv = Math.max(1.05, P.inv);
           } else if (P.y >= GY[P.lad]) {
             P.L = P.lad;
             P.y = GY[P.L];
             P.climbing = false;
-            P.inv = Math.max(0.6, P.inv);
+            P.inv = Math.max(1.05, P.inv);
           }
         } else {
           if (P.vy === 0 && P.y >= GY[P.L] - 0.5) {
@@ -382,12 +382,13 @@ export const barriles: GameDef = mission({
         if (!q) return;
         q.got = true;
         const ok = q.w.id === rd.target.id;
+        if(!ok){flawless=false;closeChain=0;P.inv=2}
         ctx.answer(ok, q.x, GY[q.L] - 50, rd.target);
         if (ok) {
           if (!iron && (ctx.progress % 2 === 0 || ctx.progress === ctx.goal)) hammer = ctx.progress === ctx.goal ? 8 : 4;
           points += 100;
           clock += 2;
-          P.inv = 3;
+          P.inv = 3.6;
           prizes.forEach((o) => {
             o.got = true;
           });
