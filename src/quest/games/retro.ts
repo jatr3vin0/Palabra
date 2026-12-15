@@ -528,6 +528,7 @@ export const tuberias: GameDef = mission({
           e.tier = 1;
         }
     }
+    let rebounds=0, comboKicks=0;
     let bonusTime = 0,
       coins = 0,
       companion = false,
@@ -564,10 +565,14 @@ export const tuberias: GameDef = mission({
         }
         if (wait > 0) {
           kick += roll * dt;
+          if(rebounds>0&&(kick<25||kick>695)){
+            kick=clamp(kick,25,695);roll*=-.9;rebounds--;ctx.sfx("tick");ctx.fx.burst(kick,GROUND-30,"#ffd057",18)
+          }
           for (const o of en)
             if (!o.gone && o.delay <= 0 && Math.abs(o.x - kick) < 43 && o.tier === 0) {
               o.gone = 1;
-              score += 500;
+              score += 500*++comboKicks;
+              if(comboKicks===2){charges=Math.min(3,charges+1);ctx.fx.popup(360,400,"+1 POW","#fc6")}
               ctx.fx.burst(o.x, o.y, "#ff9d46", 31);
               ctx.fx.popup(o.x, o.y, "¡cadena!", "#fff");
             }
@@ -635,7 +640,7 @@ export const tuberias: GameDef = mission({
         }
         const prevY = P.y;
         if (P.vy !== 0 || P.y < GROUND) {
-          P.vy += 1900 * dt;
+          P.vy += (phase%4===0?1640:1900) * dt;
           P.y += P.vy * dt;
           // head bump under a floor slab
           const head = P.y - 62;
@@ -687,6 +692,7 @@ export const tuberias: GameDef = mission({
           }
           if (e.stun > 0) {
             if (Math.ceil(e.stun) !== Math.ceil(e.stun - dt) && e.stun < 3.1) ctx.sfx("tick");
+            if(e.stun<2.01&&Math.ceil(e.stun)!==Math.ceil(e.stun-dt))ctx.sfx("tick");
             e.stun -= dt;
             // a bumped turtle drops through the floor hatch to the ground, then lies still
             if (e.tier === 1) {
@@ -771,7 +777,7 @@ export const tuberias: GameDef = mission({
           )
             continue;
           kick = e.x;
-          roll = P.face * 615;
+          rebounds=2;comboKicks=0;roll = P.face * 675;
           e.gone = 0.001;
           const ok = e.w.id === rd.target.id;
           ctx.answer(ok, e.x, e.y, rd.target);
@@ -789,7 +795,7 @@ export const tuberias: GameDef = mission({
         scenery(g, ctx.t);
         txt(
           g,
-          "fase " + phase + "    " + score + "   " + (heat > 0 ? "fuerza " + Math.ceil(heat) : rank >= 2 ? "hielo" : ""),
+          (phase%4===0?"gravedad baja ":"fase ") + phase + "    " + score + "   " + (heat > 0 ? "fuerza " + Math.ceil(heat) : rank >= 2 ? "hielo" : ""),
           360,
           236,
           { size: 26, color: "#fff", stroke: "#162548", sw: 6 },
@@ -857,6 +863,7 @@ export const tuberias: GameDef = mission({
             glow: ctx.hintOn && e.w.id === rd.target.id ? "#ffd93d" : undefined,
           });
           ctx.item(g, e.w, rd.mode, e.x, e.y - 98, 38);
+          if(e.stun>0&&e.stun<1.2)ring(g,e.x,e.y,46,"#ff6943");
           if (e.stun > 0) txt(g, String(Math.ceil(e.stun)), e.x, e.y, { size: 22, color: "#fff", stroke: "#173844", sw: 5 });
           if (e.w === rd.target) ring(g, e.x, e.y, 46, "#9cffe1", 0.55);
         }
