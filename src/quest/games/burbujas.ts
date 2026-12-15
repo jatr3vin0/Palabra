@@ -412,7 +412,11 @@ export const burbujas: GameDef = mission({
             reload = 0.79;
             attach();
             if (!ctx.over) {
-              if(duel&&rivalRows>=20)ctx.finish(true);
+              if(duel){
+                if(rivalRows>=20)ctx.finish(true);
+                else if(shots>=ctx.goal*3)ctx.finish(false);
+                else spawn()
+              }
               else if (tower) {
                 if (shots % 6 === 0) {
                   descend();
