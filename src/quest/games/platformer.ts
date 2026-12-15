@@ -412,6 +412,8 @@ export const aventura: GameDef = mission({
       throwY = 0,
       throwV = 0,
       held = false;
+    let coinTime=0, coinRun=0, gust=0, windReady=true;
+    const counts=["","uno","dos","¡tres!","cuatro","¡cinco!"];
     let guardian = n === 3,
       attack = 0,
       dodges = 0,
@@ -695,6 +697,15 @@ export const aventura: GameDef = mission({
         }
         if (P.on) chain = 0;
         pace = clamp(pace + (ax && ax === P.face ? dt : -3 * dt), 0, 2);
+        coinTime-=dt;
+        gust-=dt;
+        if(pace<0.5)windReady=true;
+        if(pace===2&&windReady){gust=3;windReady=false;call("¡corre!");ctx.fx.burst(P.x-cam,P.y-28,"#6befff",28)}
+        if(gust>0){
+          for(const e of lev.ens)if(!e.dead&&e.kind==="walker"&&Math.abs(e.x-P.x)<95&&Math.abs(e.y-P.y)<72){
+            e.dead=.001;points+=120;ctx.fx.burst(e.x-cam,e.y,"#ffb045",24)
+          }
+        }
         wet = theme === "water" && P.y > GROUND_Y - 20 && pace < 2;
         if (wet) {
           air -= dt;
@@ -747,7 +758,7 @@ export const aventura: GameDef = mission({
         P.buf = Math.max(0, P.buf - dt);
         P.coyote = P.on ? 0.1 : Math.max(0, P.coyote - dt);
         if (P.buf > 0 && (P.on || P.coyote > 0)) {
-          P.vy = -JV * (gear === "botas" ? 1.09 : 1);
+          P.vy = -JV * (slide>0?1.15:1) * (gear === "botas" ? 1.09 : 1);
           P.on = false;
           P.coyote = 0;
           P.buf = 0;
@@ -759,6 +770,7 @@ export const aventura: GameDef = mission({
         let nx = P.x + P.vx * dt;
         nx = Math.max(HW + 4, nx);
         if (solidAt(nx - HW, P.y - PH + 4, nx + HW, P.y - 2)) {
+          if(gust>0&&ax&&P.y>350)P.vy=Math.min(P.vy,-510);
           nx = P.x;
           P.vx = 0;
         }
@@ -834,6 +846,8 @@ export const aventura: GameDef = mission({
         for (const k of lev.coins)
           if (!k.got && Math.abs(k.x - P.x) < 34 && Math.abs(k.y - (P.y - 40)) < 54) {
             k.got = true;
+            coinRun=coinTime>0?coinRun+1:1;coinTime=1.25;
+            if(coinRun%5===0){ctx.extraCoins+=3;P.inv=Math.max(P.inv,2);call("¡cinco! +3");ctx.fx.burst(P.x-cam,P.y-50,"#ffdb54",40)}
             coinsGot++;
             ctx.extraCoins++;
             ctx.sfx("good");
@@ -879,7 +893,9 @@ export const aventura: GameDef = mission({
               chain++;
               points += 100 * chain;
               if (chain === 8) ctx.lives++;
-              P.vy = gear === "botas" ? -880 : -720;
+              if(chain<=5)call(counts[chain]);
+              if(chain===5){ctx.extraCoins+=5;ctx.fx.confetti(720)}
+              P.vy = chain>=5?-1240:chain>=3?-1020:gear==="botas"||jumpHeld?-880:-720;
               P.on = false;
               ctx.sfx("pop");
               if (e.kind === "wbug") {
