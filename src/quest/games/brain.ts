@@ -1,3 +1,4 @@
+import {mission,onSurge,tier,fuse} from "./review";
 import { T } from "../spoken";
 import { backdrop, card, clamp, emoji, rr, shuffle, txt } from "../draw";
 import type { GameDef, Round } from "../engine";
@@ -147,50 +148,60 @@ export const conecta: GameDef = {
 };
 
 /* 14 ─ DELETREA: build the heard word from scrambled letters ────────────── */
-export const deletrea: GameDef = {
+export const deletrea: GameDef = mission({
   id: "deletrea", mechanic: "spell", name: { es: "Deletrea la Palabra", en: "Spell the Word" }, icon: "🔤",
   howto: { es: "Escucha la palabra. Toca las letras en orden.", en: "Listen to the word. Tap the letters in order." },
-  goal: 6, theme: "castle",
+  goal: 8, theme: "castle",
   make(ctx) {
     type Tile = { ch: string; x: number; y: number; used: boolean; shake: number };
     let rd!: Round, word: string[] = [], filled = 0, tiles: Tile[] = [], wr = 0, wait = 0, reveal = false;
-    const eligible = () => ctx.pool().filter((w) => !w.es.includes(" ") && w.es.length <= 8 && w.es.length >= 3);
+    const rank=tier(ctx), timer=fuse(ctx,18-rank*2);
+    onSurge(ctx,timer.stop);
+    const pool=ctx.pool(),short=pool.filter(w=>!w.es.includes(" ")&&w.es.length<=8&&w.es.length>=3);
+    const eligible=short.length?short:pool;
+    let cooling=0;
     const spawn = () => {
-      rd = ctx.round(1, { mode: "p2w", from: eligible() });
-      word = Array.from(rd.target.es);
+      rd = ctx.round(1, { mode: "p2w", from: eligible });
+      word = Array.from(rd.target.es.replace(/\s/g,""));
+      timer.reset();
+      const keys=word.slice();
+      for(let i=0;i<rank && keys.length<10;i++)keys.push("rst"[i]);
       filled = 0; wr = 0; reveal = false;
-      const per = Math.min(5, word.length), rows = Math.ceil(word.length / per);
-      tiles = shuffle(word.map((ch, i) => ({ ch, i }))).map((o, k) => {
-        const row = Math.floor(k / per), inRow = Math.min(per, word.length - row * per), col = k % per;
-        return { ch: o.ch, x: 360 + (col - (inRow - 1) / 2) * 112, y: 690 + row * 120, used: false, shake: 0 };
+      const per = Math.min(keys.length,Math.max(5,Math.ceil(keys.length/3))), rows = Math.ceil(word.length / per);
+      tiles = shuffle(keys.map((ch, i) => ({ ch, i }))).map((o, k) => {
+        const row = Math.floor(k / per), inRow = Math.min(per, keys.length - row * per), col = k % per;
+        return { ch: o.ch, x: 360 + (col - (inRow - 1) / 2) * Math.min(112,676/per), y: 652 + row * 113, used: false, shake: 0 };
       });
       void rows;
     };
     spawn();
     const tap = (t: Tile) => {
-      if (ctx.over || wait > 0 || t.used || reveal) return;
+      if (ctx.over || cooling>0 || wait > 0 || t.used || reveal) return;
       if (t.ch === word[filled]) {
-        t.used = true; filled++; ctx.sfx("pop");
-        if (filled >= word.length) { ctx.say(rd.target.es); ctx.answer(true, 360, 520); wait = 1; }
+        cooling=.36; t.used = true; filled++; ctx.sfx("pop");
+        if (filled >= word.length) { ctx.say(rd.target.es); ctx.answer(true, 360, 520); wait = 1.8; }
       } else {
         t.shake = 0.4; wr++; ctx.sfx("bad");
-        if (wr >= 3) { reveal = true; filled = word.length; ctx.answer(false, 360, 520); wait = 1.6; }
+        ctx.answer(false,t.x,t.y); cooling=.6;timer.reset();
       }
     };
     return {
       update(dt) {
+        cooling-=dt;if(wait<=0)timer.tick(dt);
         for (const t of tiles) t.shake = Math.max(0, t.shake - dt);
         if (wait > 0) { wait -= dt; if (wait <= 0 && !ctx.over) spawn(); }
       },
       draw(g) {
         backdrop(g, ctx.W, ctx.H, "castle", ctx.t);
         card(g, 210, 215, 300, 230, { fill: "#ffffff", fill2: "#e8efff", r: 40 });
-        if (rd.target.emoji) emoji(g, rd.target.emoji, 360, 330, 150); else txt(g, rd.target.en, 360, 335, { size: 46, color: "#b45309" });
-        const sw = 76, gap = 10, tot = word.length * (sw + gap) - gap;
+        ctx.item(g,rd.target,rd.target.emoji?"w2p":"w2e",360,330,142);
+        timer.draw(g);
+        g.strokeStyle="#32d6c5";g.lineWidth=10;g.beginPath();g.arc(360,332,101,-1.57,6.28*filled/word.length-1.57);g.stroke();
+        const gap = 5, sw = Math.min(76,690/word.length-gap), tot = word.length * (sw + gap) - gap;
         word.forEach((ch, i) => {
           const x = 360 - tot / 2 + i * (sw + gap);
           card(g, x, 500, sw, 92, { fill: i < filled ? "#d6f5dc" : "#ffffff", fill2: i < filled ? "#8fdca0" : "#dbe5f7", r: 18, shadow: 4 });
-          if (i < filled) txt(g, ch, x + sw / 2, 548, { size: 58, color: reveal ? "#c0392b" : "#1f6b3a" });
+          if (i < filled) txt(g, ch, x + sw / 2, 548, { size: Math.min(58,sw), color: reveal ? "#c0392b" : "#1f6b3a" });
         });
         const next = tiles.find((t) => !t.used && t.ch === word[filled]);
         for (const t of tiles) {
@@ -203,11 +214,11 @@ export const deletrea: GameDef = {
       down(p) { const t = tiles.find((q) => !q.used && Math.abs(p.x - q.x) < 46 && Math.abs(p.y - q.y) < 46); if (t) tap(t); },
       solve() {
         const t = tiles.find((x) => !x.used && x.ch === word[filled]);
-        return t && !reveal && wait <= 0 ? { x: t.x, y: t.y } : undefined;
+        return t && cooling<=0 && !reveal && wait <= 0 ? { x: t.x, y: t.y } : undefined;
       },
     };
   },
-};
+});
 
 /* 15 ─ BANDEJAS: sort each word into the right basket ───────────────────── */
 export const bandejas: GameDef = {
