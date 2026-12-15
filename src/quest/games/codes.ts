@@ -363,6 +363,7 @@ export function codes(c: GameCtx, radio = false) {
           active = j === rows.length && !wait;
         const k = r ? r.probe[i] : active ? entry[i] : "";
         slab(g, x - w / 2 + 3, y - 22, w - 6, 44, r ? fill[r.result[i]] : active ? tone(c,4) : "#11163394", 10);
+        if(active&&!k&&c.hintOn)label(g,secret[i],x,y,27,"#77efdc");
         if (k) label(g, k, x, y, 34, r && r.result[i] ? "#172442" : "#fff");
         if (i === cursor && active) line(g, x - w * 0.3, y + 21, x + w * 0.3, y + 21, "#68ffe2", 4);
       }

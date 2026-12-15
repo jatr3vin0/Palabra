@@ -374,6 +374,7 @@ export function crossings(c: GameCtx, radio = false) {
         p.bad ? "#ac445a" : paved(p) ? "#2db18d" : active ? "#ffdc85" : "#425980",
         8,
       );
+      if(c.hintOn&&!p.letter&&active)label(g,p.k,x,y,w*.45,"#705727");
       if (p.letter) label(g, p.letter, x, y, w * 0.55, active && !p.bad ? "#241d3a" : "white");
       if (p.bad) line(g, x - w * 0.36, y - w * 0.39, x + w * 0.21, y + w * 0.32, "#ffbb84", 3);
       const id = entries.findIndex((e) => e.slots[0] === p);
@@ -460,6 +461,6 @@ export function crossings(c: GameCtx, radio = false) {
     destroy() {
       if (typeof window !== "undefined") window.removeEventListener("keydown", key, true);
     },
-    dbg: () => ({ entries, board, current, index, cells, left, open, failed, wait }),
+    dbg: () => ({ gapText: cells.filter(p=>p.letter!==p.k).length+" letters left", entries, board, current, index, cells, left, open, failed, wait }),
   };
 }

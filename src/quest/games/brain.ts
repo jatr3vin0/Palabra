@@ -148,7 +148,7 @@ export const parejas: GameDef = mission({
         }
         if (run % 2 === 0) ice = 5;
         a.done = c.done = true;
-        lock = 0.94;
+        lock = 0.56;
         const scout = cards.find((q) => !q.done);
         if (scout) scout.flash = 0.9;
         ctx.answer(true, c.x + W / 2, c.y + H / 2, c.w);
@@ -159,7 +159,7 @@ export const parejas: GameDef = mission({
           a.seenBy = c.seenBy = player;
           player = 3 - player;
         }
-        lock = 1;
+        lock = .68;
         run = 0;
         if (!duel) {
           const known = remembered.has(a.w.id) || remembered.has(c.w.id);
@@ -1316,6 +1316,7 @@ export const bandejas: GameDef = mission({
             person(g, X, 490, 0.86, suit, ctx.t, { walk: 0 });
             card(g, X - 105, 260, 210, 125, { fill: "#fff", fill2: "#ffddae", r: 20 });
             ctx.item(g, wave.options[i], "p2w", X, 310, 82);
+            if(ctx.hintOn&&held===i) {g.strokeStyle="#72ffae";g.lineWidth=9;g.strokeRect(X-104,259,208,128)}
             txt(g, "×" + qty[i], X, 363, { size: 22, color: "#503321" });
             g.fillStyle = timer[i] < 0.3 ? "#ff4f55" : "#21ce98";
             g.fillRect(X - 95, 385, 190 * timer[i], 9);
@@ -1572,7 +1573,7 @@ export const frases: GameDef = mission({
         alarm = 0.6;
         swap = 2;
       }
-      wait = ok ? 2.45 : 0;
+      wait = ok ? 1.1 : 0;
     };
     function tune(x: number) {
       if (tuned || wait > 0) return;
