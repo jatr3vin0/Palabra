@@ -731,8 +731,9 @@ export const tuberias: GameDef = mission({
               P.vy = -420;
               ctx.sfx("pop");
             } else if (P.inv <= 0) {
-              P.inv = 1.6;
+              P.inv = 2.5;
               ctx.hurt(P.x, P.y - 40);
+              P.vy = -485;
             }
           }
         }
@@ -767,9 +768,10 @@ export const tuberias: GameDef = mission({
           e.gone = 0.001;
           const ok = e.w.id === rd.target.id;
           ctx.answer(ok, e.x, e.y, rd.target);
+          if (!ok) P.inv = 2.5;
           if (ok) {
             score += 1000;
-            P.inv = 4.1;
+            P.inv = 4.8;
             if (phase % 3 === 0) heat = 15;
             wait = 1.55;
           }
