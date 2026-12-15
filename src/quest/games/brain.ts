@@ -1331,8 +1331,8 @@ export const bandejas: GameDef = mission({
           txt(g, "derecha ↗", 600, 460, { size: 27, color: "#fff", stroke: "#1c3341", sw: 6 });
         }
         if (blocked >= 0) {
-          card(g, 265, 319, 190, 130, { fill: "#8e533b", fill2: "#532735", r: 15 });
-          txt(g, "¡quita!", 360, 385, { size: 26, color: "#fff" });
+          card(g, 25+blocked*240, 319, 190, 130, { fill: "#8e533b", fill2: "#532735", r: 15 });
+          txt(g, "¡quita!", 120+blocked*240, 385, { size: 26, color: "#fff" });
         }
         if (sale > 0)
           txt(g, "×3  " + Math.ceil(sale), 360, 502, { size: 26, color: "#fff687", stroke: "#4b2930", sw: 5 });
@@ -1427,7 +1427,7 @@ export const bandejas: GameDef = mission({
       },
       solve() {
         if (arm > 0) return;
-        if (blocked >= 0) return { x: 360, y: 380 };
+        if (blocked >= 0) return { x: 120+blocked*240, y: 380 };
         const i = qty.findIndex((n) => n > 0);
         if (i >= 0) return { x: x[i], y: y[i], to: { x: 120 + i * 240, y: 340 } };
       },
