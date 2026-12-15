@@ -153,7 +153,7 @@ export const barriles: GameDef = mission({
         q.got = true;
         const ok = q.w.id === rd.target.id;
         ctx.answer(ok, q.x, GY[q.L] - 50, rd.target);
-        if (ok) { if(ctx.progress%2===0)hammer=4;points+=100;clock+=2;P.inv=3;prizes.forEach((o) => { o.got = true; }); wait = 0.9; }
+        if (ok) { if(ctx.progress%2===0||ctx.progress===ctx.goal)hammer=4;points+=100;clock+=2;P.inv=3;prizes.forEach((o) => { o.got = true; }); wait = 0.9; }
       },
       dir(d) { if (d === "up" && !P.climbing && !nearUp()) jump(); },
       act: jump,
@@ -175,7 +175,7 @@ export const tuberias: GameDef = mission({
   make(ctx: GameCtx) {
     const GROUND = 930, T1 = 770, T2 = 610, SX0 = 70, SX1 = 650;
     const rank=tier(ctx);
-    let charges=3,phase=0,kick=-100,roll=0,score=0,heat=0,v=0,flame=-200,nextFire=8
+    let restoreAt=10000,charges=3,phase=0,kick=-100,roll=0,score=0,heat=0,v=0,flame=-200,nextFire=8
     const kinds=["tortuga","cangrejo","mosca"]
     type En = { w: Word; x: number; y: number; vx: number; vy: number; tier: number; stun: number; gone: number; flip: number; delay: number;species:number;armor:number };
     const P = { x: 360, y: GROUND, vy: 0, inv: 0, face: 1 };
@@ -204,6 +204,7 @@ export const tuberias: GameDef = mission({
       update(dt) {
         if (ctx.over) return;
         P.inv = Math.max(0, P.inv - dt);
+        if(score>=restoreAt){restoreAt+=10000;charges=Math.min(3,charges+1);ctx.sfx("win");ctx.fx.popup(360,395,"+1 POW","#ffc644")}
         if(wait>0){
           kick+=roll*dt
           for(const o of en)if(!o.gone&&o.delay<=0&&Math.abs(o.x-kick)<43&&o.tier===0){
@@ -217,6 +218,7 @@ export const tuberias: GameDef = mission({
           ax = 0;
           const t = en.find((e) => e.w.id === rd.target.id && !e.gone && e.delay <= 0);
           if (t) {
+            if(charges&&t.stun<=0&&(t.armor>0||t.tier===0||t.species===2)&&Math.abs(t.x-P.x)<145)shock()
             let gx = t.x;
             if (t.stun > 0) gx = t.x;
             else if (t.tier === 1) gx = t.x - t.vx * 0.38;
@@ -236,9 +238,9 @@ export const tuberias: GameDef = mission({
         heat-=dt;kick+=roll*dt
         if(rank>0){
           nextFire-=dt
-          if(nextFire<=0){nextFire=9;flame=720}
-          flame-=dt*245
-          if(botOn&&flame>P.x&&flame-P.x<94)jump()
+          if(nextFire<=0){nextFire=12;flame=720}
+          flame-=dt*198
+          if(botOn&&flame>P.x&&flame-P.x<Math.max(56,(198+v)*.31))jump()
           if(Math.abs(flame-P.x)<33&&P.inv<=0&&P.y>GROUND-40){ctx.hurt(P.x,GROUND-25);P.inv=2}
         }
         const prevY = P.y;
@@ -246,7 +248,7 @@ export const tuberias: GameDef = mission({
           P.vy += 1900 * dt; P.y += P.vy * dt;
           // head bump under a floor slab
           const head = P.y - 62;
-          if (P.vy < 0 && P.x > SX0 - 10 && P.x < SX1 + 10 && head < T1 + 28 && prevY - 62 >= T1 + 28 - 1) {
+          if (P.vy < 0 && !(flame>0&&Math.abs(flame-P.x)<165)&&P.x > SX0 - 10 && P.x < SX1 + 10 && head < T1 + 28 && prevY - 62 >= T1 + 28 - 1) {
             P.vy = 120; P.y = T1 + 28 + 62;
             for (const e of en) if (!e.gone&&e.delay<=0&&(e.tier===1||heat>0&&e.tier===2)&&e.stun<=0&&Math.abs(e.x-P.x)<(heat>0?260:80)){
               if(e.armor>0){e.armor--;e.vx*=-1;ctx.sfx("tick");continue}
@@ -281,12 +283,13 @@ export const tuberias: GameDef = mission({
         }
         // kick a stunned one that is on the floor
         for (const e of en) {
+          if(!e.gone&&e.stun>0&&e.w!==rd.target&&en.some(t=>t.w===rd.target&&t.stun>0&&t.tier===0&&Math.abs(t.x-P.x)<54))continue
           if (e.gone || e.delay > 0 || e.stun <= 0 || e.tier !== 0 || Math.abs(e.x - P.x) > 52 || Math.abs(e.y - (P.y - 40)) > 50) continue;
           kick=e.x;roll=P.face*615
           e.gone = 0.001;
           const ok = e.w.id === rd.target.id;
           ctx.answer(ok, e.x, e.y, rd.target);
-          if (ok) {score+=1000;P.inv=2.3;if(phase%3===0)heat=15;wait=1.55}
+          if (ok) {score+=1000;P.inv=4.1;if(phase%3===0)heat=15;wait=1.55}
           break;
         }
       },
