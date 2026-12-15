@@ -609,6 +609,8 @@ function puzzle(v: Variant): GameDef {
         wind = true;
       const names = ["rojo", "amarillo", "azul", "verde", "morado"];
       const modeName = v.rowShift ? "40 filas" : v.linked ? "epidemia" : v.id === "columnas" ? "120 s" : "torneo";
+      let inverted = false, reverseFor=0;
+      const boardRow=(r:number)=>inverted?R-1-r:r;
       let jam = 0;
       const rivalPace=()=>5-rank*.5-(enemy-1)*.6;
       let special = false,
@@ -700,6 +702,10 @@ function puzzle(v: Variant): GameDef {
               return;
             }
             for (const row of grid) row.fill(null);
+            if(patient===3){
+              reverseFor=17;
+              ctx.fx.popup(360,410,"¡al revés! ↑","#b3ffff");
+            }
             v.seed?.(grid, ctx);
             const chief = grid.flat().find((c) => c?.kind === "virus");
             if (chief) chief.armor = patient;
@@ -778,6 +784,13 @@ function puzzle(v: Variant): GameDef {
         return r;
       };
       const start = () => {
+        if(v.linked && inverted!==(reverseFor>0&&reverseFor<=15)){
+          inverted=!inverted;
+          grid.reverse();
+          settle(v,grid);
+          ctx.sfx("flip");
+          ctx.fx.popup(360,470,inverted?"↑ arriba":"↓ abajo","#cbffff");
+        }
         const p = take();
         piece = p;
         if (!fits(grid, p.cells, p.c, p.r, C, R)) {
@@ -1039,6 +1052,7 @@ function puzzle(v: Variant): GameDef {
       return {
         update(dt) {
           if (ctx.over) return;
+          if(reverseFor>0)reverseFor=Math.max(0,reverseFor-dt);
           jam-=dt;
           slow -= dt;
           if (v.id === "columnas") {
@@ -1128,7 +1142,7 @@ function puzzle(v: Variant): GameDef {
               const a = grid[r][c];
               if (a) {
                 const alpha = special && v.rowShift && rowsCleared >= 10 && a.pid && pid - a.pid > 5 ? 0.36 : 1;
-                drawCell(g, v, a, BX + c * cs, BY + r * cs, cs, a.pop ? 0.4 + 0.4 * Math.sin(ctx.t * 30) : alpha);
+                drawCell(g, v, a, BX + c * cs, BY + boardRow(r) * cs, cs, a.pop ? 0.4 + 0.4 * Math.sin(ctx.t * 30) : alpha);
                 if(a.ice){
                   g.fillStyle="#b8ffff99";g.fillRect(BX+c*cs,BY+r*cs,cs,cs);
                   g.strokeStyle="#e3ffff";g.lineWidth=3;g.strokeRect(BX+c*cs+2,BY+r*cs+2,cs-4,cs-4);
@@ -1138,17 +1152,17 @@ function puzzle(v: Variant): GameDef {
                     g,
                     a.armor ? "◆" + a.armor : String((a.fuse ?? a.pid ?? pid) - pid),
                     BX + (c + 0.5) * cs,
-                    BY + (r + 0.5) * cs,
+                    BY + (boardRow(r) + 0.5) * cs,
                     { size: 17, color: "#fff", stroke: "#152341", sw: 4 },
                   );
               }
             }
           if (piece && phase === "place") {
             const gr = dropRow(piece);
-            for (const q of piece.cells) drawCell(g, v, q.cell, BX + (piece.c + q.dc) * cs, BY + (gr + q.dr) * cs, cs, 0.22);
-            for (const q of piece.cells) drawCell(g, v, q.cell, BX + (piece.c + q.dc) * cs, BY + (piece.r + q.dr) * cs, cs);
+            for (const q of piece.cells) drawCell(g, v, q.cell, BX + (piece.c + q.dc) * cs, BY + boardRow(gr + q.dr) * cs, cs, 0.22);
+            for (const q of piece.cells) drawCell(g, v, q.cell, BX + (piece.c + q.dc) * cs, BY + boardRow(piece.r + q.dr) * cs, cs);
           }
-          txt(g, (panic ? "¡cuidado!  " : "") + pid + "/" + ctx.goal * 2 + "    " + score + " pts    ×" + combo, 360, 205, {
+          txt(g, (panic ? "¡cuidado!  " : "") + pid + (special?"":"/"+ctx.goal*2) + "    " + score + " pts    ×" + combo, 360, 205, {
             size: 23,
             color: "#fff",
             stroke: "#172437",
@@ -1192,12 +1206,12 @@ function puzzle(v: Variant): GameDef {
               }
           }
           if (v.linked) {
-            txt(g, "dosis " + (ctx.goal * 3 - pid), 95, 430, { size: 22, color: "#fff", stroke: "#112245", sw: 4 });
+            txt(g, special?(inverted?"↑ "+Math.ceil(reverseFor):"dosis ∞"):"dosis " + (ctx.goal * 3 - pid), 95, 430, { size: 22, color: "#fff", stroke: "#112245", sw: 4 });
             for (let r = 0; r < R; r++)
               for (let c = 0; c < C; c++) {
                 const a = grid[r][c];
                 if (a)
-                  txt(g, "●▲■"[a.k], BX + (c + 0.5) * cs, BY + (r + 0.52) * cs, {
+                  txt(g, "●▲■"[a.k], BX + (c + 0.5) * cs, BY + (boardRow(r) + 0.52) * cs, {
                     size: 14,
                     color: "#fff",
                     stroke: "#162038",
@@ -1246,7 +1260,7 @@ function puzzle(v: Variant): GameDef {
                 r: 25,
                 border: "#80e4f8",
               });
-              txt(g, jam>0&&i===1?String(Math.ceil(jam)):controls[i], x, 853, { size: 57, color: "#fff" });
+              txt(g, inverted&&i===3?"▲":jam>0&&i===1?String(Math.ceil(jam)):controls[i], x, 853, { size: 57, color: "#fff" });
             }
           }
         },
