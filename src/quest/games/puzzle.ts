@@ -107,7 +107,7 @@ const VARIANTS: Variant[] = [
     refill(g, ctx) { if (!g.some((row) => row.some((c) => c?.kind === "virus"))) this.seed!(g, ctx); },
   },
   {
-    id: "gemas", mechanic: "puzzle-fighter", es: "Gemas Rompedoras", en: "Crash Gems", icon: "🔮",
+    id: "gemas", mechanic: "crystal-chain", es: "Gemas Rompedoras", en: "Crash Gems", icon: "🔮",
     howEs: "Elige la palabra correcta para recibir gemas. Las gemas brillantes revientan las del mismo color.", howEn: "Pick the right word to get gems. Bright crash gems burst gems of their colour.",
     theme: "sunset", goal: 10, C: 6, R: 11, cs: 50, colors: GEM.slice(0, 4),
     make() {
@@ -261,8 +261,16 @@ function puzzle(v: Variant): GameDef {
         if((x+2*i)%C>1)grid[R-1-i][x]={k:(i+x)%v.colors.length};
       if(v.id==="columnas")for(let x=0;x<C;x++)for(let i=0;i<1+(x*3+rank)%(rank+2);i++)
         grid[R-i-1][x]={kind:"gem",k:(x*2+i)%5};
+      if(v.id==="gemas")for(let i=0;i<=rank;i++)for(let x=0;x<C;x++)
+        grid[R-i-1][x]={kind:"gem",k:(i+Math.floor(x/2))%4};
       function sweep(){
         pending=false;
+        if(v.id==="gemas"){
+          const counts=[0,0,0,0];
+          for(const row of grid)for(const a of row)if(a)counts[a.k]++;
+          const k=counts.indexOf(Math.max(...counts));
+          for(const row of grid)for(let x=0;x<C;x++)if(row[x]?.k===k)row[x]=null;
+        }
         if(v.id==="pildoras"){
           cure:for(const row of grid)for(let x=0;x<C;x++)if(row[x]?.kind==="virus"){row[x]=null;break cure}
         }
