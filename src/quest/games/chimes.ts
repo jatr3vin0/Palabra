@@ -39,8 +39,7 @@ export const simon: GameDef = {
 const tones = ["flip", "jump", "tick", "pop"] as const;
 const dirs: Dir[] = ["up", "left", "right", "down"],
   colors = ["#ff8269", "#6cafff", "#ffc65b", "#54dfba"];
-const x = [360, 164, 556, 360],
-  y = [364, 574, 574, 784];
+
 function text(g: G, t: string, u: number, v: number, size = 28, col = "#fff5de") {
   g.font = "900 " + size + "px system-ui";
   g.textAlign = "center";
@@ -53,6 +52,9 @@ export function chimes(c: GameCtx, radio = false) {
   c.manualEnd = true;
   const level = (c as GameCtx & { level?: number }).level ?? 1;
   const limit = 9;
+  const angle = (level - 1) * Math.PI / 5;
+  const x = [0,-1,1,0].map((d,i)=>360+207*(d*Math.cos(angle)-(i===0?-1:i===3?1:0)*Math.sin(angle)));
+  const y = [0,-1,1,0].map((d,i)=>574+207*(d*Math.sin(angle)+(i===0?-1:i===3?1:0)*Math.cos(angle)));
   let perfect = 0,
     shield = false,
     clean = true,
@@ -200,9 +202,9 @@ export function chimes(c: GameCtx, radio = false) {
           for (let j = 0; j < 4; j++) append();
         }
         append();
-        reverse = rounds === 3 || rounds === 8;
+        reverse = rounds === 3 || rounds === 8 || (level >= 4 && rounds===5+level%2);
         boss = rounds === 11;
-        duet = rounds === 4 || rounds === 7;
+        duet = rounds === 4 || rounds === 7 || (level>=7 && rounds===8+level%3);
         if (boss) seq.length = 5;
       }
       spoken = "";
