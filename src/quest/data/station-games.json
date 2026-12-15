@@ -40,7 +40,7 @@
   ],
   "alt": [
    "parejas",
-   "bandejas"
+   "crucigrama"
   ]
  },
  "monte-sinai": {
@@ -58,17 +58,17 @@
   "main": [
    "carriles",
    "burbujas",
-   "parejas"
+   "adivina"
   ],
   "alt": [
-   "conecta",
-   "bandejas"
+   "parejas",
+   "conecta"
   ]
  },
  "interprete": {
   "main": [
    "simon",
-   "bandejas",
+   "buscaminas",
    "calle"
   ],
   "alt": [
@@ -79,7 +79,7 @@
  "sala-polvo": {
   "main": [
    "deletrea",
-   "simon",
+   "piramide",
    "carriles"
   ],
   "alt": [
@@ -90,18 +90,18 @@
  "cuarto-pasion": {
   "main": [
    "bandejas",
-   "frases",
+   "pompas",
    "vuelo"
   ],
   "alt": [
    "parejas",
-   "conecta"
+   "hamburguesa"
   ]
  },
  "fuego-muro": {
   "main": [
    "laberinto",
-   "carrera",
+   "bombas",
    "defensor"
   ],
   "alt": [
@@ -112,19 +112,19 @@
  "bano-jardin": {
   "main": [
    "parejas",
-   "empuja",
-   "barriles"
+   "conecta",
+   "justa"
   ],
   "alt": [
-   "conecta",
-   "bandejas"
+   "bandejas",
+   "piedras"
   ]
  },
  "hombre-rastrillo": {
   "main": [
    "ladrillos",
-   "columnas",
-   "invasores"
+   "piedras",
+   "zona"
   ],
   "alt": [
    "parejas",
@@ -134,8 +134,8 @@
  "muro-salvacion": {
   "main": [
    "aventura",
-   "gemas",
-   "neon"
+   "deletrea",
+   "barriles"
   ],
   "alt": [
    "parejas",
@@ -145,19 +145,19 @@
  "cruz": {
   "main": [
    "parejas",
-   "conecta",
-   "campanas"
+   "ahorcado",
+   "invasores"
   ],
   "alt": [
    "barriles",
-   "tuberias"
+   "excava"
   ]
  },
  "tres-durmientes": {
   "main": [
    "calle",
-   "bandejas",
-   "serpiente"
+   "laberinto",
+   "neon"
   ],
   "alt": [
    "barriles",
@@ -167,8 +167,8 @@
  "colina": {
   "main": [
    "escalada",
-   "simon",
-   "carriles"
+   "bloques",
+   "campanas"
   ],
   "alt": [
    "barriles",
@@ -178,8 +178,8 @@
  "cenador-colina": {
   "main": [
    "parejas",
-   "frases",
-   "ahorcado"
+   "pildoras",
+   "gemas"
   ],
   "alt": [
    "barriles",
@@ -189,19 +189,19 @@
  "paso-maul": {
   "main": [
    "escuadron",
-   "laberinto",
-   "tunel"
+   "adivina",
+   "escalada"
   ],
   "alt": [
    "barriles",
-   "tuberias"
+   "crucigrama"
   ]
  },
  "leones": {
   "main": [
    "calle",
-   "bloques",
-   "aventura"
+   "buscaminas",
+   "comecocos"
   ],
   "alt": [
    "barriles",
@@ -211,8 +211,8 @@
  "palacio": {
   "main": [
    "conecta",
-   "pildoras",
-   "comando"
+   "piramide",
+   "tunel"
   ],
   "alt": [
    "barriles",
@@ -222,8 +222,8 @@
  "humillacion": {
   "main": [
    "escuadron",
-   "burbujas",
-   "meteoros"
+   "pompas",
+   "aventura"
   ],
   "alt": [
    "barriles",
@@ -233,8 +233,8 @@
  "sombra-muerte": {
   "main": [
    "laberinto",
-   "conecta",
-   "rayo"
+   "bombas",
+   "selva"
   ],
   "alt": [
    "barriles",
@@ -244,19 +244,19 @@
  "cueva-valle": {
   "main": [
    "laberinto",
-   "piedras",
-   "ladrillos"
+   "conecta",
+   "flipper"
   ],
   "alt": [
    "barriles",
-   "tuberias"
+   "hamburguesa"
   ]
  },
  "posada-gayo": {
   "main": [
    "bandejas",
-   "deletrea",
-   "escalada"
+   "piedras",
+   "comando"
   ],
   "alt": [
    "barriles",
@@ -266,8 +266,8 @@
  "feria": {
   "main": [
    "frases",
-   "ahorcado",
-   "comecocos"
+   "deletrea",
+   "meteoros"
   ],
   "alt": [
    "barriles",
@@ -277,8 +277,8 @@
  "tribunal-feria": {
   "main": [
    "frases",
-   "tunel",
-   "defensor"
+   "rayo",
+   "campanas"
   ],
   "alt": [
    "barriles",
@@ -288,30 +288,30 @@
  "casa-mnason": {
   "main": [
    "conecta",
-   "barriles",
-   "tuberias"
+   "calle",
+   "serpiente"
   ],
   "alt": [
-   "comando",
-   "invasores"
+   "barriles",
+   "tuberias"
   ]
  },
  "mina-demas": {
   "main": [
    "deletrea",
-   "escuadron",
-   "meteoros"
+   "honda",
+   "comecocos"
   ],
   "alt": [
    "barriles",
-   "tuberias"
+   "excava"
   ]
  },
  "pilar-sal": {
   "main": [
    "parejas",
-   "rayo",
-   "campanas"
+   "tunel",
+   "defensor"
   ],
   "alt": [
    "barriles",
@@ -321,19 +321,19 @@
  "rio-dios": {
   "main": [
    "piedras",
-   "calle",
-   "serpiente"
+   "justa",
+   "arcoiris"
   ],
   "alt": [
    "barriles",
-   "tuberias"
+   "crucigrama"
   ]
  },
  "prado-atajo": {
   "main": [
    "carrera",
-   "honda",
-   "comecocos"
+   "misiles",
+   "flipper"
   ],
   "alt": [
    "barriles",
@@ -343,8 +343,8 @@
  "castillo-desesperacion": {
   "main": [
    "empuja",
-   "tunel",
-   "defensor"
+   "comando",
+   "invasores"
   ],
   "alt": [
    "barriles",
@@ -354,19 +354,19 @@
  "montes": {
   "main": [
    "frases",
-   "barriles",
-   "tuberias"
+   "neon",
+   "aviones"
   ],
   "alt": [
-   "comando",
-   "invasores"
+   "barriles",
+   "tuberias"
   ]
  },
  "precipicio-error": {
   "main": [
    "escalada",
-   "escuadron",
-   "meteoros"
+   "modulo",
+   "ladrillos"
   ],
   "alt": [
    "barriles",
@@ -376,19 +376,19 @@
  "tumbas-cautela": {
   "main": [
    "laberinto",
-   "rayo",
-   "campanas"
+   "escalada",
+   "carriles"
   ],
   "alt": [
    "barriles",
-   "tuberias"
+   "hamburguesa"
   ]
  },
  "encrucijada-adulador": {
   "main": [
    "bandejas",
-   "calle",
-   "serpiente"
+   "vuelo",
+   "ciempies"
   ],
   "alt": [
    "barriles",
@@ -398,8 +398,8 @@
  "tierra-encantada": {
   "main": [
    "carrera",
-   "honda",
-   "comecocos"
+   "capsulas",
+   "aventura"
   ],
   "alt": [
    "barriles",
@@ -409,8 +409,8 @@
  "cenador-perezoso": {
   "main": [
    "calle",
-   "tunel",
-   "defensor"
+   "selva",
+   "zona"
   ],
   "alt": [
    "barriles",
@@ -420,8 +420,8 @@
  "beulah": {
   "main": [
    "parejas",
-   "frases",
-   "ahorcado"
+   "piramide",
+   "nieve"
   ],
   "alt": [
    "barriles",
@@ -436,7 +436,7 @@
   ],
   "alt": [
    "barriles",
-   "tuberias"
+   "excava"
   ]
  },
  "celeste": {
