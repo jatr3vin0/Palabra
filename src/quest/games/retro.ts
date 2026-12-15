@@ -418,8 +418,8 @@ export const tuberias: GameDef = mission({
   name: { es: "Tuberías y Tortugas", en: "Pipes & Turtles" },
   icon: "🐢",
   howto: {
-    es: "Salta bajo el piso o pisa a la tortuga para aturdirla. Luego patea la de la palabra correcta.",
-    en: "Jump up under the floor or stomp a turtle to stun it. Then kick the one with the right word.",
+    es: "Golpea la plataforma por debajo. Patea la tortuga que oyes.",
+    en: "Bump the platform from below. Kick the named turtle.",
   },
   goal: 6,
   theme: "cave",
