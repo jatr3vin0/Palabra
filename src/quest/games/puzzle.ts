@@ -609,6 +609,8 @@ function puzzle(v: Variant): GameDef {
         wind = true;
       const names = ["rojo", "amarillo", "azul", "verde", "morado"];
       const modeName = v.rowShift ? "40 filas" : v.linked ? "epidemia" : v.id === "columnas" ? "120 s" : "torneo";
+      let jam = 0;
+      const rivalPace=()=>5-rank*.5-(enemy-1)*.6;
       let special = false,
         roundTime = 120,
         rowsCleared = 0,
@@ -832,13 +834,17 @@ function puzzle(v: Variant): GameDef {
           if (pid % 3 === 0 && rivalHeight < 9) {
             rival[8 - rivalHeight++] = Array.from({ length: 5 }, () => ({ kind: "gem", k: ri(4) }));
           }
-          if (++pressure >= 5 - rank * 0.5 - (enemy - 1) * 0.6 && rivalHeight < 9) {
+          if (++pressure >= rivalPace() && rivalHeight < 9) {
             pressure = 0;
-            for (let i = 0; i <= rank; i++) {
-              const col = (pid + i) % C;
+            if(special&&enemy===3){
+              jam=3;
+              ctx.fx.popup(360,420,"¡quieto!","#ffba85");
+            }
+            for (let i = 0; i <= rank + Number(special&&enemy===1); i++) {
+              const col = special&&enemy===1 ? pid%C : (pid + i) % C;
               for (let r = R - 1; r >= 0; r--)
                 if (!grid[r][col]) {
-                  grid[r][col] = { k: ri(4), kind: "junk", pid: pid + 3 };
+                  grid[r][col] = { k: enemy===2?p.cells[0].cell.k:ri(4), kind: "junk", pid: pid + 3 };
                   break;
                 }
             }
@@ -884,7 +890,7 @@ function puzzle(v: Variant): GameDef {
         if (!dropping && piece && phase === "place" && fits(grid, piece.cells, piece.c + dc, piece.r, C, R)) piece.c += dc;
       };
       const turn = () => {
-        if (!piece || dropping || phase !== "place") return;
+        if (jam>0 || !piece || dropping || phase !== "place") return;
         const t = rotCells(piece);
         for (const k of [0, -1, 1, -2, 2])
           if (fits(grid, t.cells, t.c + k, t.r, C, R)) {
@@ -1033,6 +1039,7 @@ function puzzle(v: Variant): GameDef {
       return {
         update(dt) {
           if (ctx.over) return;
+          jam-=dt;
           slow -= dt;
           if (v.id === "columnas") {
             roundTime -= dt;
@@ -1170,7 +1177,7 @@ function puzzle(v: Variant): GameDef {
           txt(g, "reserva", 93, 274, { size: 18, color: "#fff" });
           if (hold) for (const q of hold.cells) drawCell(g, v, q.cell, 74 + q.dc * 21, 310 + q.dr * 21, 21);
           if (v.id === "gemas") {
-            txt(g, "rival " + Math.ceil(5 - rank * 0.5 - pressure), 95, 383, {
+            txt(g, "rival " + Math.ceil(rivalPace() - pressure), 95, 383, {
               size: 18,
               color: "#fff",
               stroke: "#122341",
@@ -1239,7 +1246,7 @@ function puzzle(v: Variant): GameDef {
                 r: 25,
                 border: "#80e4f8",
               });
-              txt(g, controls[i], x, 853, { size: 57, color: "#fff" });
+              txt(g, jam>0&&i===1?String(Math.ceil(jam)):controls[i], x, 853, { size: 57, color: "#fff" });
             }
           }
         },
@@ -1314,6 +1321,7 @@ function puzzle(v: Variant): GameDef {
           if (piece && !dropping && !charged && ctx.progress < ctx.goal)
             return { x: port(rd.options.indexOf(rd.target)), y: 615 };
           if (phase === "place" && piece && !dropping) {
+            if(jam>0)return;
             const m = bestMove();
             for (let i = 0; i < m.rot; i++) piece = rotCells(piece!);
             piece!.c = m.c;
