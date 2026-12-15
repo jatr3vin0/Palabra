@@ -9,73 +9,82 @@ import { dist } from "./kit";
 const glossOn = () => S().immersion < 2;
 
 /* 12 ─ PAREJAS: flip cards and match each word with its picture ─────────── */
-export const parejas: GameDef = {
+export const parejas: GameDef = mission({
   id: "parejas", mechanic: "memory-pairs", name: { es: "Parejas de la Memoria", en: "Memory Pairs" }, icon: "🃏",
   howto: { es: "Voltea dos cartas. Une cada palabra con su pareja.", en: "Flip two cards. Match each word with its picture or meaning." },
-  goal: 6, theme: "sunset",
+  goal: 12, theme: "sunset",
   make(ctx) {
     type Cd = { w: Word; pic: boolean; x: number; y: number; open: number; done: boolean; flash: number };
-    const rd = ctx.round(6, { speak: false });
+    const rank=tier(ctx);
+    let cards:Cd[]=[],preview=0,lock=0,first:Cd|null=null;
+    onSurge(ctx,()=>{preview=2});
+    function deal(){
+    preview=2.6-.48*rank;
+    const rd = ctx.round(Math.min(ctx.goal-ctx.progress,3+rank), { speak: false });
     ctx.setPrompt({ say: T.pairs, es: T.pairs, en: "Find the pairs" });
     ctx.say(T.pairs);
     const raw = shuffle(rd.options.flatMap((w) => [{ w, pic: false }, { w, pic: true }]));
-    const cards: Cd[] = raw.map((c, i) => ({ ...c, x: 40 + (i % 3) * 215, y: 205 + Math.floor(i / 3) * 185, open: 0, done: false, flash: 0 }));
-    let first: Cd | null = null, lock = 0, mism = 0;
+    cards = raw.map((c, i) => ({ ...c, x: 40 + (i % 3) * 215, y: 244 + Math.floor(i / 3) * 179, open: 0, done: false, flash: 0 }));
+    } deal();
     const W = 190, H = 165;
     const flip = (c: Cd) => {
-      if (ctx.over || lock > 0 || c.done || c.open > 0.5 || c === first) return;
+      if (ctx.over || preview>0 || lock > 0 || c.done || c.open > 0.5 || c === first) return;
       c.open = 0.5;
       ctx.sfx("flip");
       ctx.say(c.w.es);
-      if (!first) { first = c; return; }
+      if (!first) { lock=.42;first = c; return; }
       if (first.w.id === c.w.id) {
         const a = first; first = null;
-        a.done = c.done = true;
+        a.done = c.done = true;lock=.94;
+        const scout=cards.find(q=>!q.done);if(scout)scout.flash=.9;
         ctx.answer(true, c.x + W / 2, c.y + H / 2, c.w);
       } else {
         const a = first; first = null; lock = 1;
-        window.setTimeout(() => { a.open = 0; c.open = 0; lock = 0; }, 900);
-        if (++mism % 4 === 0) ctx.hurt(c.x + W / 2, c.y + H / 2);
+        ctx.answer(false,c.x+W/2,c.y+H/2,a.w);
       }
     };
     return {
       update(dt) {
+        preview-=dt;
+        if(lock>0 && (lock-=dt)<=0&&!first){
+         for(const c of cards)if(!c.done)c.open=0;
+         if(cards.every(c=>c.done)&&!ctx.over)deal()
+        }
         for (const c of cards) { c.flash = Math.max(0, c.flash - dt); if (c.open > 0 && c.open < 1) c.open = Math.min(1, c.open + dt * 7); }
       },
       draw(g) {
         backdrop(g, ctx.W, ctx.H, "sunset", ctx.t);
         for (const c of cards) {
-          const up = c.done || c.open > 0.5 || c.flash > 0;
+          const up = preview>0||c.done || c.open > 0.5 || c.flash > 0;
           g.save();
           g.translate(c.x + W / 2, c.y + H / 2);
           const k = c.done ? 1 : c.open > 0 && c.open < 1 ? Math.abs(Math.cos(c.open * Math.PI)) : 1;
           g.scale(Math.max(0.05, k), 1);
           if (up) {
             card(g, -W / 2, -H / 2, W, H, { fill: "#ffffff", fill2: c.done ? "#c8f3d2" : "#e6efff", r: 24, glow: c.flash > 0 ? "#ffd93d" : undefined });
-            if (c.pic && c.w.emoji) emoji(g, c.w.emoji, 0, 0, 92);
-            else { const label = c.pic ? c.w.en : c.w.es; g.font = "800 40px sans-serif"; const fs = Math.min(42, (W - 30) / Math.max(1, g.measureText(label).width) * 40); txt(g, label, 0, 2, { size: fs, color: c.pic ? "#b45309" : "#1f2a44" }); }
+            ctx.item(g,c.w,c.pic?(c.w.emoji?"w2p":"w2e"):"p2w",0,0,99);
           } else {
             card(g, -W / 2, -H / 2, W, H, { fill: "#8f7cff", fill2: "#5a45d6", r: 24 });
-            txt(g, "?", 0, 4, { size: 76, color: "rgba(255,255,255,.85)" });
+            g.rotate(Math.PI/4);g.strokeStyle="#b6deff";g.lineWidth=4;g.strokeRect(-39,-39,78,78);g.fillStyle="#ffda7a";g.fillRect(-19,-19,38,38);
           }
           g.restore();
         }
       },
       down(p) { for (const c of cards) if (p.x > c.x && p.x < c.x + W && p.y > c.y && p.y < c.y + H) return flip(c); },
       hint() {
-        const c = cards.find((x) => !x.done && x.open === 0);
+        const c = first??cards.find((x) => !x.done && x.open === 0);
         if (!c) return;
         cards.filter((x) => x.w.id === c.w.id).forEach((x) => (x.flash = 1.4));
       },
       solve() {
         if (lock > 0) return;
         if (first) { const m = cards.find((x) => x !== first && x.w.id === first!.w.id && !x.done); if (m) flip(m); return; }
-        const c = cards.find((x) => !x.done && x.open === 0);
+        const c = first??cards.find((x) => !x.done && x.open === 0);
         if (c) flip(c);
       },
     };
   },
-};
+});
 
 /* 13 ─ CONECTA: drag a line from each word to its picture ──────────────── */
 export const conecta: GameDef = {
