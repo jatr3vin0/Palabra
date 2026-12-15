@@ -1,5 +1,6 @@
 # Palabra — rules for any agent or developer working here
 
+* **Read `docs/PALABRA-BIBLE.md` first (the single source of truth) and update it at the end of every work session.**
 * **Voice standard (mandatory):** every spoken line must be an F5-verified clip. After adding/changing ANY spoken text, run `bun run voice`, then
   `bun run voice:check` must pass before you commit or publish. Details: `docs/VOICE.md`. Never ship a draft Kokoro clip or a missing clip.
 * Spoken text lives only in `src/quest/spoken.ts` / `corpus.ts` / the word + dialogue data — never inline in components.
