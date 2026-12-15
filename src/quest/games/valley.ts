@@ -1,0 +1,726 @@
+import { onSurge } from "./surge";
+import { guided } from "./coach";
+import { thumbs, axes } from "./thumbs";
+import type { GameCtx, GameDef, Pt, Round } from "../engine";
+import { T } from "../spoken";
+import { clamp } from "../draw";
+import { glass, line, oval, ring, slab, retain, runner, type G } from "./field";
+import { sprite } from "./squadron";
+
+export const defensor: GameDef = {
+  id: "defensor",
+  mechanic: "defender",
+  icon: "🛡️",
+  theme: "sunset",
+  goal: 3,
+  name: { es: "Defensor del Valle", en: "Valley Defender" },
+  howto: {
+    es: "Vuela bajo y lleva viajeros al refugio indicado.",
+    en: "Fly low and deliver travelers to the named shelter.",
+  },
+  make: (c) => guided(c,"defensor",()=>thumbs(c, "defensor", patrol(c, true))),
+};
+type Traveller = {
+  x: number;
+  y: number;
+  v: number;
+  status: "waiting" | "ground" | "lifted" | "fall" | "aboard" | "safe" | "lost";
+};
+type Raider = {
+  x: number;
+  y: number;
+  phase: number;
+  cool: number;
+  hp?: number;
+  tag?: Round["target"];
+  pod?: boolean;
+  hunter?: boolean;
+  swarm?: boolean;
+  mode: "seeking" | "lifting" | "rogue" | "scout";
+  passenger: Traveller;
+  dead: boolean;
+};
+type Ray = { x: number; y: number; dx: number; dy: number; enemy: boolean; life: number };
+function text(g: G, str: string, x: number, y: number, size = 25, ink = "#fff", width = 645) {
+  g.fillStyle = ink;
+  g.font = "800 " + size + "px system-ui";
+  g.textBaseline = "middle";
+  g.textAlign = "center";
+  g.fillText(str, x, y, width);
+}
+export function patrol(c: GameCtx, radio = false) {
+  c.manualEnd = true;
+  const level = (c as GameCtx & { level?: number }).level ?? 1;
+  const width = 2100 + level * 110,
+    total = 5 + Math.floor(level / 3) + Number(level >= 5),
+    needed = Math.ceil(total * 0.6);
+  const wrap = (v: number) => ((v % width) + width) % width;
+  const diff = (a: number, b: number) => wrap(a - b + width / 2) - width / 2;
+  const base = width / 2;
+  const hubs = radio ? [base - 383, base + 383] : [base];
+  let dispatch: Round | undefined,
+    lastPort = -1,
+    bonus = 0,
+    landing = 0;
+  const nearest = () => (Math.abs(diff(hubs[0], x)) <= Math.abs(diff(hubs[1] ?? hubs[0], x)) ? 0 : 1);
+  const destination = () => (dispatch ? dispatch.options.indexOf(dispatch.target) : nearest());
+  const land = (X: number) =>
+    791 + 50 * Math.cos((6 * Math.PI * X) / width) + 12 * Math.cos(((level + 4) * Math.PI * 2 * X) / width);
+  const people: Traveller[] = [],
+    raiders: Raider[] = [],
+    rays: Ray[] = [];
+  let x = base,
+    y = 535,
+    vx = 0,
+    vy = 0,
+    face = 1,
+    aimX = 0,
+    aimY = 0,
+    fire = 0,
+    time = 0,
+    inv = 1.6,
+    shield = 2,
+    burst = radio ? 0 : 2,
+    burstFX = 0,
+    respawn = 0;
+  let wave = 1,
+    spawn = 1.6,
+    sent = 0,
+    pause = 0,
+    score = 0,
+    saved = 0,
+    lost = 0,
+    win = 0,
+    flash = 0;
+  let ship: HTMLCanvasElement | undefined;
+  const sx = (X: number) => 360 + diff(X, x);
+  for (let i = 0; i < total; i++) {
+    const X = wrap(base + (i % 2 ? -1 : 1) * (210 + ((Math.floor(i / 2) * width) / (total + 1)) * 0.84));
+    people.push({ x: X, y: land(X) - 26, v: 0, status: i < 2 ? "ground" : "waiting" });
+  }
+  const carried = () => people.filter((p) => p.status === "aboard");
+  const waveSize = () => 2 + wave + Math.floor(level / 5);
+  const waves = 3 + Number(level >= 6);
+  let jump = 0,
+    recharge = 0,
+    alarm = 0,
+    intercepts = 0,
+    chain = 0,
+    catches = 0,
+    last: Round | undefined,
+    signal: Round | undefined,
+    lock = 0;
+  let deadline = 52;
+  function warp() {
+    if (respawn > 0 || jump > 0 || recharge > 0 || win || c.over || !radio) return;
+    signal = dispatch ?? c.round(2);
+    jump = 2.1;
+    aimX = 0;
+    vx = 0;
+    lock = 0;
+    if (!dispatch) last = signal;
+  }
+  function travel(dt: number) {
+    recharge -= dt;
+    if (jump <= 0 || !signal) return;
+    jump -= dt;
+    if (Math.abs(vx) > 20) lock = Math.sign(vx);
+    if (jump > 0) return;
+    const safe = lock !== 0 && signal.target === signal.options[lock > 0 ? 1 : 0];
+    x = safe ? hubs[lock > 0 ? 1 : 0] : Math.random() * width;
+    y = 516;
+    vx = vy = 0;
+    if (safe) {
+      inv = 2;
+      score += 250;
+      c.sfx("good");
+    } else if (Math.random() < 0.45) {
+      shield = 0;
+      inv = 0;
+      damage();
+    }
+    recharge = 8;
+    signal = undefined;
+  }
+  function deploy() {
+    if (!last && radio && sent > 0) last = c.round(2);
+    const p = people.find(
+      (p) => p.status === "ground" && !raiders.some((a) => !a.dead && a.passenger === p && a.mode === "seeking"),
+    );
+    const hunt = p && sent % 3 !== 2;
+    const target = p ?? people[0];
+    raiders.push({
+      x: wrap((hunt ? target.x : x) + (sent % 2 ? -1 : 1) * (hunt ? 151 : 430)),
+      y: 342,
+      phase: 0,
+      cool: 1.8,
+      mode: hunt ? "seeking" : "scout",
+      passenger: target,
+      pod: !hunt && radio,
+      tag: (dispatch ?? last)?.options[sent % 2],
+      dead: false,
+    });
+    sent++;
+    spawn = Math.max(2.6, 5.3 - level * 0.12 - wave * 0.26);
+  }
+  function fall(p: Traveller) {
+    p.status = "fall";
+    p.v = 5;
+  }
+  function intercept(a: Raider) {
+    if (a.dead) return;
+    a.dead = true;
+    if (a.pod) {
+      const good = a.tag && a.tag === (dispatch ?? last)?.target;
+      if (good) {
+        score += 450;
+        c.fx.burst(sx(a.x), a.y, "#90ffcc", 28);
+      } else
+        for (let i = 0; i < 5; i++)
+          raiders.push({
+            mode: "scout",
+            swarm: true,
+            x: wrap(a.x + 89 * Math.cos(i * 1.257)),
+            y: a.y + 84 * Math.sin(i * 1.257),
+            phase: i * 1.26,
+            cool: 3.1,
+            dead: false,
+            passenger: a.passenger,
+          });
+    }
+    score += 120;
+    c.sfx("pop");
+    c.fx.burst(sx(a.x), a.y, "#ffb03e", 12);
+    if (a.mode === "lifting") fall(a.passenger);
+  }
+  function pulse() {
+    if (!burst || respawn > 0 || win || c.over) return;
+    burst--;
+    burstFX = 0.54;
+    c.sfx("jump");
+    for (const a of raiders)
+      if (Math.abs(diff(a.x, x)) < 398) {
+        a.pod = false;
+        intercept(a);
+      }
+    rays.length = 0;
+  }
+  function damage() {
+    if (inv > 0 || respawn > 0 || c.over) return;
+    chain = 0;
+    inv = 2;
+    flash = 0.23;
+    c.sfx("bad");
+    if (shield) {
+      shield--;
+      return;
+    }
+    dispatch = undefined;
+    for (const p of carried()) {
+      p.x = x;
+      p.y = y;
+      fall(p);
+    }
+    c.hurt(360, y);
+    respawn = 1.2;
+    c.fx.burst(360, y, "#ff8953", 22);
+  }
+  function fly(dx: number, dy: number) {
+    aimX = clamp(dx, -1, 1);
+    aimY = clamp(dy, -1, 1);
+    if (Math.abs(aimX) > 0.09) face = Math.sign(aimX);
+  }
+  let pointer: Pt | undefined,
+    releaseAt = 0;
+  function stick(p: Pt) {
+    fly(((p.x - 360) * axes(c).wide) / 128, (p.y - 52 - y) / 106);
+  }
+  function route(dt: number) {
+    const dx = axes(c).x || +c.held("right") - +c.held("left"),
+      dy = axes(c).y || +c.held("down") - +c.held("up");
+    if (pointer) stick(pointer);
+    if (releaseAt && time >= releaseAt) {
+      releaseAt = 0;
+      fly(0, 0);
+    }
+    if (dx || dy) {
+      fly(dx, dy);
+    }
+    vx += (aimX * 392 - vx) * Math.min(1, dt * 8);
+    vy += (aimY * 342 - vy) * Math.min(1, dt * 12);
+    if (dx || dy) aimX = aimY = 0;
+    x = wrap(x + vx * dt);
+    y = clamp(y + vy * dt, 332, land(x) - 24);
+    if (fire <= 0) {
+      fire = 0.18;
+      rays.push({ x: wrap(x + 34 * face), y, dx: face * 836, dy: 0, enemy: false, life: 0.59 });
+    }
+  }
+  function attack(a: Raider, dt: number) {
+    a.phase += dt;
+    a.cool -= dt;
+    const p = a.passenger;
+    if (a.mode === "seeking" && p.status !== "ground") a.mode = "scout";
+    if (a.mode === "seeking") {
+      a.x = wrap(a.x + clamp(diff(p.x, a.x), -dt * 102, dt * 102));
+      a.y += (69 + level * 3) * dt;
+      if (a.y >= p.y - 55) {
+        a.mode = "lifting";
+        p.status = "lifted";
+        c.sfx("tick");
+      }
+    } else if (a.mode === "lifting") {
+      a.y -= dt * (50 + level * 2);
+      p.y = a.y + 53;
+      p.x = a.x;
+      if (a.y <= 308) {
+        p.status = "lost";
+        lost++;
+        a.mode = "rogue";
+        a.hp = 4;
+        a.tag = (dispatch ?? last)?.target;
+        a.phase = 0;
+        c.sfx("bad");
+      }
+    } else {
+      const gap = diff(x, a.x),
+        speed = a.hunter ? 311 : a.swarm ? 221 : a.mode === "rogue" ? 221 : 136;
+      a.x = wrap(a.x + clamp(gap, -speed * dt, speed * dt));
+      a.y += clamp(y - a.y, -dt * 87, dt * 87) + Math.sin(a.phase * 3) * dt * 71;
+      if (a.hunter) a.y += Math.sin(a.phase * 8) * dt * 236;
+      if (a.swarm && a.phase > 11) {
+        a.dead = true;
+        return;
+      }
+      a.y = clamp(a.y, 326, land(a.x) - 60);
+    }
+    const gap = diff(x, a.x);
+    if (a.cool <= 0 && Math.abs(gap) < 342) {
+      const angle = Math.atan2(y - a.y, gap);
+      a.cool = a.hunter ? 1.4 : 3.8 - level * 0.13;
+      rays.push({ x: a.x, y: a.y, dx: Math.cos(angle) * 168, dy: Math.sin(angle) * 168, enemy: true, life: 3.5 });
+    }
+    if (Math.hypot(gap, y - a.y) < 48 && respawn <= 0) {
+      intercept(a);
+      damage();
+    }
+  }
+  function tick(dt: number) {
+    if (c.over) return;
+    dt *= c.speed;
+    time += dt;
+    inv -= dt;
+    burstFX -= dt;
+    fire -= dt;
+    flash -= dt;
+    if (win) {
+      win += dt;
+      if (win >= 1.5) c.finish(true);
+      return;
+    }
+    if (respawn > 0) {
+      respawn -= dt;
+      if (respawn <= 0) {
+        x = base;
+        y = 535;
+        vx = vy = 0;
+        shield = 2;
+        inv = 3;
+        fly(0, 0);
+      }
+    } else route(dt);
+    if (respawn <= 0) travel(dt);
+    if (saved < needed && respawn <= 0) {
+      deadline -= dt;
+      if (deadline <= 0) {
+        deadline = 26;
+        shield = 0;
+        inv = 0;
+        damage();
+        if (c.over) return;
+      }
+    }
+    alarm += dt;
+    if (alarm > 23 && (sent < waveSize() || (wave === waves && saved < needed)) && !raiders.some((a) => a.hunter)) {
+      raiders.push({
+        mode: "scout",
+        hunter: true,
+        x: wrap(x + 421),
+        y: 360,
+        phase: 0,
+        cool: 0.95,
+        hp: 3,
+        dead: false,
+        passenger: people[0],
+      });
+      alarm = 0;
+    }
+    spawn -= dt;
+    if (sent < waveSize() && spawn <= 0) deploy();
+    for (const a of raiders) if (!a.dead) attack(a, dt);
+    for (const b of rays) {
+      b.x = wrap(b.x + b.dx * dt);
+      b.y += b.dy * dt;
+      b.life -= dt;
+      if (b.enemy) {
+        const counter = rays.find((r) => !r.enemy && r.life > 0 && Math.hypot(diff(r.x, b.x), b.y - r.y) < 17);
+        if (counter) {
+          counter.life = b.life = 0;
+          intercepts++;
+          score += 45;
+          c.fx.burst(sx(b.x), b.y, "#9aeaff", 6);
+          continue;
+        }
+        if (Math.hypot(diff(x, b.x), y - b.y) < 26) {
+          damage();
+          b.life = 0;
+        }
+      } else if (b.life > 0)
+        for (const a of raiders)
+          if (!a.dead && Math.hypot(diff(a.x, b.x), a.y - b.y) < 37) {
+            if (!a.hp || --a.hp <= 0) intercept(a);
+            else c.fx.burst(sx(a.x), a.y, "#ff9964", 5);
+            b.life = 0;
+            break;
+          }
+    }
+    retain(rays, (b) => b.life > 0 && b.y > 292 && b.y < 853);
+    retain(raiders, (a) => !a.dead);
+    for (const p of people) {
+      if (p.status === "fall") {
+        p.v += dt * 99;
+        p.y += p.v * dt;
+        if (p.y >= land(p.x) - 24) {
+          if (p.v > 216) {
+            p.status = "lost";
+            lost++;
+            c.sfx("bad");
+          } else {
+            p.status = "ground";
+            p.y = land(p.x) - 26;
+          }
+        }
+      }
+      if (respawn <= 0 && (p.status === "fall" || p.status === "ground") && Math.hypot(diff(p.x, x), p.y - y) < 67) {
+        if (p.status === "fall") {
+          catches++;
+          chain++;
+          inv = 1.6;
+          score += 300 * chain;
+          c.fx.popup(360, y - 73, "×" + chain, "#ffee97");
+        }
+        p.status = "aboard";
+        score += 80;
+        c.sfx("flip");
+        c.fx.burst(360, y, "#68ffc5", 9);
+      }
+    }
+    bonus -= dt;
+    landing -= dt;
+    if (people.some((p) => p.status === "aboard")) {
+      if (radio && !dispatch && jump <= 0) {
+        dispatch = last = c.round(2);
+        for (const a of raiders) if (a.pod && !a.tag) a.tag = dispatch.options[sent % 2];
+        landing = 1.15;
+      }
+      const i = nearest(),
+        pad = hubs[i];
+      if (jump <= 0 && landing <= 0 && Math.abs(diff(pad, x)) < 85 && y > land(pad) - 105 && Math.abs(vx) < 215) {
+        const ok = !dispatch || i === destination();
+        if (dispatch) {
+          const w = dispatch.target;
+          // The passenger is always safe. A detour consumes the recharge.
+          if (c.progress < c.goal) c.answer(ok, 360, y, undefined, true);
+          c.setPrompt({ say: w.es, emoji: w.emoji, es: w.es, en: w.en });
+          lastPort = destination();
+          dispatch = undefined;
+          bonus = 1.6;
+        }
+        for (const p of people)
+          if (p.status === "aboard") {
+            p.status = "safe";
+            saved++;
+            score += ok ? 500 : 150;
+            c.extraCoins++;
+          }
+        if (ok) {
+          shield = 2;
+          deadline = 52;
+          recharge = 0;
+          alarm = 0;
+          if (radio) c.say(T.valleyPulse);
+          burst = Math.min(3, burst + 1);
+          c.sfx("good");
+        } else {
+          burst = Math.max(0, burst - 1);
+          c.sfx("bad");
+        }
+      }
+    }
+    if (total - lost < needed) {
+      c.finish(false);
+      return;
+    }
+    if (sent >= waveSize() && !raiders.length) {
+      if (wave === waves) {
+        if (saved >= needed) win = 0.01;
+      } else if ((pause += dt) >= 3.8) {
+        pause = 0;
+        wave++;
+        for (let i = 0; i < people.length; i++) {
+          const p = people[i];
+          if (p.status === "waiting" && (i < wave * 2 || wave === waves)) p.status = "ground";
+        }
+        sent = 0;
+        spawn = 0.5;
+      }
+    }
+  }
+  function paint(g: G) {
+    if (!ship) ship = sprite(0);
+    const sky = g.createLinearGradient(0, 225, 0, 880);
+    sky.addColorStop(0, "#14163a");
+    sky.addColorStop(0.52, "#744578");
+    sky.addColorStop(1, "#ffac69");
+    g.fillStyle = sky;
+    g.fillRect(0, 0, 720, 1000);
+    for (let i = 0; i < 70; i++)
+      oval(g, (i * 89 + 720 - ((x * 0.1) % 720)) % 720, 300 + ((i * 57) % 288), 1.6, 1.6, "#fff8e1ab");
+    const view = axes(c).wide,
+      margin = 360 * (view - 1);
+    g.save();
+    g.scale(1 / view, 1);
+    g.translate(margin, 0);
+    oval(g, 498, 576, 93, 93, "#ffc284");
+    for (let i = 0; i < 6; i++) slab(g, 399, 580 + i * 16, 205, 3 + i, "#df7962", 1);
+    for (let j = 0; j < 3; j++) {
+      g.beginPath();
+      g.moveTo(-margin, 1000);
+      for (let i = -margin; i <= 732 + margin; i += 12) {
+        const w = (wrap(x + (i - 360) * (4 - j)) / width) * Math.PI * 2;
+        g.lineTo(i, 649 + j * 68 + Math.sin(w * 3 + j) * 64 + Math.sin(13 * w + j) * 27);
+      }
+      g.lineTo(720 + margin, 1000);
+      g.fillStyle = ["#6d3963", "#432853", "#241e45"][j];
+      g.fill();
+    }
+    for (let i = -margin; i < 720 + margin; i += 10) {
+      const Y = land(x + i - 360);
+      slab(g, i, Y, 11, 1000 - Y, "#15192e", 0);
+      line(g, i, Y, i + 10, land(x + i - 350), "#ef9a76", 4);
+    }
+    for (let i = 0; i < hubs.length; i++) {
+      const X = sx(hubs[i]),
+        Y = land(hubs[i]);
+      slab(g, X - 85, Y - 73, 170, 90, "#106369");
+      slab(g, X - 53, Y - 59, 106, 72, "#12293a");
+      line(g, X - 88, Y - 72, X + 88, Y - 72, "#72ffbc", 10);
+      text(g, "✚", X, Y - 27, 37, "#81ffb6");
+      if (dispatch && dispatch.options[i]) {
+        line(g, X, Y - 72, X, Y - 137, "#b7fff7", 4);
+        if (wave >= 3) {
+          slab(g, X - 83, Y - 172, 166, 55, "#182142", 9);
+          text(g, dispatch.options[i].es, X, Y - 145, 25, "white", 160);
+        } else
+          c.item(g, dispatch.options[i], dispatch.mode, X, Y - 144, 83, { hl: +(c.hintOn && i === destination()) });
+      } else if (bonus > 0 && i === lastPort) ring(g, X, Y - 30, 53, "#8affe8");
+    }
+    for (const p of people)
+      if (p.status === "ground" || p.status === "lifted" || p.status === "fall") {
+        const X = sx(p.x);
+        g.save();
+        g.translate(X, p.y);
+        g.scale(0.56, 0.56);
+        runner(g, 0, 23, time, p.status === "ground" ? "#ffee63" : "#ff975a");
+        g.restore();
+        if (p.status === "fall") ring(g, X, p.y, 38, "#ffea66");
+      }
+    for (const a of raiders) {
+      const X = sx(a.x),
+        Y = a.y;
+      if (a.mode === "lifting") line(g, X, Y, X, Y + 48, "#ff80bc99", 31);
+      if (a.swarm) {
+        line(g, X - 18, Y - 12, X, Y + 10, "#ffae55", 8);
+        line(g, X + 18, Y - 12, X, Y + 10, "#ffae55", 8);
+        continue;
+      }
+      if (a.hunter) ring(g, X, Y, 48, "#ff3046");
+      if (a.tag && (a.pod || a.mode === "rogue")) c.item(g, a.tag, a.mode === "rogue" ? "p2w" : a.tag.emoji ? "w2p" : "w2e", X, Y - 57, 67);
+      if (a.pod) ring(g, X, Y, 43, "#e4a2ff");
+      oval(g, X, Y - 8, 23, 22, "#ed647e");
+      oval(g, X, Y - 11, 16, 14, "#361c4e");
+      oval(g, X, Y + 4, 46, 14, a.mode === "rogue" ? "#ff6043" : "#bb477a");
+      for (let j = -1; j <= 1; j++) oval(g, X + 24 * j, Y + 4, 6, 4, "#ffea78");
+    }
+    for (const b of rays) {
+      const X = sx(b.x);
+      if (b.enemy) {
+        oval(g, X, b.y, 15, 15, "#f6214c");
+        oval(g, X, b.y, 7, 7, "#fff579");
+      } else line(g, X, b.y, X - Math.sign(b.dx) * 45, b.y, "#7ffcff", 6);
+    }
+    if (respawn <= 0) {
+      g.save();
+      g.translate(360, y);
+      g.rotate((face * Math.PI) / 2 + vy * 0.0007 * face);
+      g.drawImage(ship, -49, -49, 98, 98);
+      if (inv > 0) ring(g, 0, 0, 52, "#aafffb");
+      g.restore();
+    }
+    if (dispatch && wave < 3) c.item(g, dispatch.target, dispatch.target.emoji ? "w2p" : "w2e", 360, y - 66, 61);
+    if (jump > 0 && signal)
+      signal.options.forEach((w, i) => {
+        const a = 140 + i * 440;
+        c.item(g, w, signal!.mode, a, 521, 95);
+        ring(g, a, 521, 67, lock === (i ? 1 : -1) ? "#88ffe4" : "#ffbf65", jump / 2.1);
+      });
+    if (burstFX > 0) ring(g, 360, y, (0.55 - burstFX) * 825, "#bcfaff");
+    if (flash > 0) {
+      g.fillStyle = "#ff435233";
+      g.fillRect(-margin, 297, 720 * view, 592);
+    }
+    g.restore();
+    slab(g, 0, 171, 720, 128, "#0b112d");
+    text(g, "◆ " + wave + " / " + waves, 99, 202, 25, "#fbda9c");
+    text(g, "✚ " + saved + " / " + needed, 352, 202, 25, "#70ffbd");
+    text(g, "⬡ " + shield + "    " + score, 594, 202, 24, "#a2ecff");
+    const radar = (X: number) => 360 + (diff(X, x) * 660) / width;
+    slab(g, 30, 231, 660, 54, "#263052", 9);
+    for (const pad of hubs) slab(g, radar(pad) - 6, 250, 12, 32, "#6effbc", 1);
+    if (dispatch) ring(g, radar(hubs[destination()]), 262, 16 + 7 * Math.sin(time * 8), "#89ffe2");
+    for (const p of people)
+      if (["ground", "fall", "lifted"].includes(p.status)) oval(g, radar(p.x), 273, 6, 6, "#ffe46b");
+    for (const a of raiders) oval(g, radar(a.x), 245, 7, 7, "#ff4e75");
+    line(g, 360, 232, 360, 283, "#fff", 4);
+    slab(g, 0, 888, 720, 112, "#111732");
+    if (dispatch) {
+      for (let i = 0; i < dispatch.options.length; i++) {
+        const gap = diff(hubs[i], x);
+        if (Math.abs(gap) < 340) continue;
+        const X = gap > 0 ? 626 : 94,
+          Y = 365 + i * 87;
+        if (wave >= 3) text(g, dispatch.options[i].es, X, Y, 25, "#fff", 138);
+        else c.item(g, dispatch.options[i], dispatch.mode, X, Y, 60, { hl: +(c.hintOn && i === destination()) });
+        text(g, gap > 0 ? "▶" : "◀", gap > 0 ? 699 : 21, Y, 23, "#8cffff");
+      }
+    }
+    if (deadline < 18 && saved < needed) text(g, "⏱ " + Math.ceil(deadline), 356, 323, 24, "#ff994a");
+    const passengers = carried().length;
+    glass(g, 12, 897, 189, 94, "#315279", 16);
+    text(g, recharge > 0 ? Math.ceil(recharge) + "" : "SALTO", 104, 943, 28);
+    text(
+      g,
+      dispatch
+        ? "✚  ×" + passengers + "  •  RADIO"
+        : passengers
+          ? (diff(hubs[nearest()], x) < 0 ? "◀  " : "") +
+            "✚  ×" +
+            passengers +
+            (diff(hubs[nearest()], x) >= 0 ? "  ▶" : "")
+          : "◀    RADAR    ▶",
+      300,
+      940,
+      22,
+      "#a7ffde",
+      178,
+    );
+    glass(g, 400, 897, 306, 93, burst ? "#5241aa" : "#353754", 19);
+    text(g, "◉  PULSO  ×" + burst, 553, 944, 29);
+    if ((time < 2.7 && !dispatch) || win || respawn > 0 || (pause > 0 && wave < waves)) {
+      slab(g, 85, 418, 550, 80, "#0f1234dd", 22);
+      text(
+        g,
+        win ? "VALLEY SECURED" : respawn > 0 ? "↺" : time < 2.7 ? "PICK UP • RETURN TO ✚" : "WAVE " + (wave + 1),
+        360,
+        458,
+        31,
+        "#ffe19a",
+      );
+    }
+  }
+  function pilot() {
+    if (respawn > 0 || win) return;
+    let X = hubs[destination()],
+      Y = land(X) - 60;
+    const faller = people.find((p) => p.status === "fall");
+    const a = raiders.find((a) => a.mode === "lifting") ?? raiders[0];
+    const person = people.find((p) => p.status === "ground");
+    if (faller) {
+      X = faller.x;
+      Y = faller.y + 26;
+    } else if (a && (!carried().length || a.mode === "lifting" || Math.abs(diff(a.x, x)) < 164)) {
+      const side = diff(a.x, x) > 0 ? 1 : -1;
+      X = wrap(a.x - side * 185);
+      Y = a.y;
+      face = side;
+      if (Math.abs(diff(X, x)) < 58) {
+        fly(0, (Y - y) / 60);
+        return;
+      }
+      if (burst && Math.abs(diff(a.x, x)) < 130) {
+        pulse();
+        return;
+      }
+    } else if (!carried().length && person) {
+      X = person.x;
+      Y = person.y;
+    } else if (!carried().length && a) {
+      X = a.x;
+      Y = a.y;
+    }
+    if (dispatch && Math.abs(diff(hubs[1 - destination()], x)) < 163 && Math.abs(diff(X, x)) > 190)
+      Y = Math.min(Y, 577);
+    fly(diff(X, x) / 85, (Y - y) / 62);
+  }
+  onSurge(c, () => { burst++; pulse(); recharge=0; });
+  return {
+    update: tick,
+    draw: paint,
+    solve: pilot,
+    act: pulse,
+    down(p: Pt) {
+      if (p.y >= 887 && p.x < 215) warp();
+      else if (p.y >= 887 && p.x > 397) pulse();
+      else {
+        releaseAt = 0;
+        pointer = p;
+        stick(p);
+      }
+    },
+    move(p: Pt) {
+      if (pointer && c.ptr.down) pointer = p;
+    },
+    up() {
+      if (pointer) {
+        pointer = undefined;
+        releaseAt = time + 0.1;
+      }
+    },
+    dbg: () => ({
+      x,
+      y,
+      vx,
+      jump,
+      recharge,
+      intercepts,
+      catches,
+      chain,
+      alarm,
+      base,
+      hubs,
+      target: dispatch ? destination() : -1,
+      width,
+      saved,
+      lost,
+      needed,
+      wave,
+      score,
+      burst,
+      shield,
+      sent,
+      people,
+      raiders,
+      win,
+    }),
+  };
+}

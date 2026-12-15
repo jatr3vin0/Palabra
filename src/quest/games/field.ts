@@ -12,6 +12,38 @@ export function slab(g: G, x: number, y: number, w: number, h: number, color: st
   g.fillStyle = color;
   rr(g, x, y, w, h, r);
   g.fill();
+  // Catch light along the top of raised controls and tiles. Leave translucent overlays flat.
+  if (r >= 6 && w >= 44 && h >= 28 && h < 175 && /^#[0-9a-f]{6}$/i.test(color)) {
+    const shine = g.createLinearGradient(0, y, 0, y + h);
+    shine.addColorStop(0, "#ffffff38");
+    shine.addColorStop(0.09, "#ffffff15");
+    shine.addColorStop(0.54, "#ffffff00");
+    shine.addColorStop(1, "#03092545");
+    g.fillStyle = shine;
+    g.fill();
+    g.fillStyle = color;
+  }
+}
+// Keep labels at full contrast while the player can still see under the pad.
+export function glass(g: G, x: number, y: number, w: number, h: number, color: string, r = 16) {
+  if (!g.canvas?.parentElement?.classList.contains("pal-display")) return slab(g, x, y, w, h, color, r);
+  g.save();
+  g.globalAlpha *= 0.68;
+  slab(g, x, y, w, h, color, r);
+  g.strokeStyle = "#e2fcff70";
+  g.lineWidth = 2;
+  g.stroke();
+  g.restore();
+}
+// Anchor a small actor to its board position without changing its proportions.
+export function actor(g: G, x: number) {
+  g.save();
+  const m = g.getTransform?.();
+  if (!m || !g.canvas?.parentElement?.classList.contains("pal-display")) return;
+  const q = Math.hypot(m.a, m.c) / Math.max(0.001, Math.hypot(m.b, m.d));
+  g.translate(x, 0);
+  g.scale(Math.min(1.18, 1 / q), 1);
+  g.translate(-x, 0);
 }
 export function line(g: G, x: number, y: number, X: number, Y: number, color: string, width = 6) {
   g.strokeStyle = color;
@@ -29,15 +61,35 @@ export function ring(g: G, x: number, y: number, r: number, c: string, frac = 1)
   g.stroke();
 }
 export function runner(g: G, x: number, y: number, t: number, c = "#18bbb6") {
-  oval(g, x, y + 3, 31, 7, "#10213b55");
-  const stride = 12 * Math.sin(13 * t);
-  for (let k = -1; k <= 1; k += 2) line(g, x + k * 8, y - 28, x + k * (12 + stride), y, "#202743", 10);
-  slab(g, x - 19, y - 62, 38, 41, c, 14);
-  line(g, x - 14, y - 51, x + 13, y - 33, "#ffe091", 5);
-  oval(g, x, y - 75, 21, 22, "#202743");
-  oval(g, x + 3, y - 71, 17, 14, "#ffd09a");
-  oval(g, x + 10, y - 73, 3, 4, "#202743");
-  slab(g, x - 23, y - 89, 47, 10, c);
+  actor(g, x);
+  g.translate(x, y);
+  const stride = Math.sin(13 * t),
+    bob = 3 * Math.abs(stride);
+  oval(g, 0, 3, 31, 7, "#0b102a70");
+  g.translate(0, -bob);
+  for (const side of [-1, 1]) {
+    const foot = side * (10 + stride * 13),
+      base = bob - Math.max(0, side * stride) * 9;
+    line(g, side * 8, -29, foot, base - 6, "#12162f", 13);
+    slab(g, foot - 7, base - 10, 20, 11, "#172447", 5);
+    line(g, foot - 5, base, foot + 11, base, "#c5deff", 3);
+    line(g, side * 13, -51, side * (19 - stride * 9), -31 - side * stride * 7, "#172447", 12);
+    oval(g, side * (19 - stride * 9), -31 - side * stride * 7, 6, 7, "#ffcc98");
+  }
+  slab(g, -21, -63, 42, 43, "#111936", 14);
+  slab(g, -18, -61, 36, 35, c, 12);
+  slab(g, -18, -39, 36, 6, "#182646", 3);
+  slab(g, -3, -40, 11, 8, "#ffdc6c", 2);
+  line(g, -15, -58, -31 - 6 * stride, -52 + bob, "#ed6034", 9);
+  line(g, -15, -58, 13, -56, "#ffcb50", 8);
+  oval(g, 0, -75, 23, 22, "#101733");
+  oval(g, 3, -71, 17, 13, "#ffcb93");
+  for (const k of [-3, 11]) oval(g, k, -71, 2.6, 4, "#202743");
+  slab(g, -22, -94, 44, 17, c, 8);
+  line(g, -18, -80, 23, -80, "#0a1530", 5);
+  oval(g, 4, -88, 8, 8, "#ffd559");
+  oval(g, 5, -89, 4, 4, "#fff7d2");
+  g.restore();
 }
 export interface Stage {
   reset(): void;

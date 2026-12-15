@@ -1,0 +1,596 @@
+import { onSurge } from "./surge";
+import { guided } from "./coach";
+import { thumbs } from "./thumbs";
+import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
+import { T } from "../spoken";
+import { clamp } from "../draw";
+import { glass, slab, oval, line, runner, ring, retain, type G } from "./field";
+export const arcoiris: GameDef = {
+  id: "arcoiris",
+  mechanic: "bridge-climb",
+  name: { es: "Puentes de luz", en: "Bridges of Light" },
+  theme: "water",
+  icon: "🌈",
+  goal: 3,
+  howto: {
+    es: "Sube por los arcos. La gema indicada detiene la inundación.",
+    en: "Climb arcs and jump. The named gem pauses the flood.",
+  },
+  make: (c) => guided(c,"arcoiris",()=>thumbs(c, "arcoiris", prism(c, true))),
+};
+type Island = { left: number; right: number; h: number };
+type Arc = { x: number; h: number; span: number; life: number; sink: number; ink: number; paid?: boolean };
+type Crab = { x: number; bar: Island; d: number; dead: boolean; guard: boolean };
+const colors = ["#fd5378", "#ff9946", "#ffe873", "#47dbab", "#3cb0ff", "#7476ef", "#bd8dff"];
+function surface(a: Arc, x: number) {
+  const f = (x - a.x) / a.span;
+  return f < 0 || f > 1 ? -Infinity : a.h + Math.sin(Math.PI * f) * 108;
+}
+function text(g: G, t: string, x: number, y: number, size = 26, color = "#fff") {
+  g.fillStyle = color;
+  g.textAlign = "center";
+  g.textBaseline = "middle";
+  g.font = "900 " + size + "px system-ui";
+  g.fillText(t, x, y);
+}
+const routes = [
+  [0, -1, 1, -1, 0, 1, -1, 1, 0],
+  [0, 1, 0, -1, 1, -1, 0, 1, -1],
+  [0, -1, 1, 0, -1, 1, 0, -1, 1],
+  [0, 1, -1, 1, -1, 0, 1, -1, 0],
+];
+export function prism(c: GameCtx, radio = false) {
+  c.manualEnd = true;
+  const level = (c as GameCtx & { level?: number }).level ?? 1,
+    tiers = 6 + Number(level >= 4) + Number(level >= 8),
+    peaks = 4;
+  const hero = { x: 360, h: 0, v: 0, face: 1 };
+  const land: Island[] = [],
+    arcs: Arc[] = [],
+    crabs: Crab[] = [];
+  let arc: Arc | undefined,
+    stone = -1,
+    peak = 0,
+    high = 0,
+    time = 0,
+    camera = 0,
+    sea = 0,
+    held = 0,
+    tap = 0,
+    step = 0,
+    cool = 0,
+    jump = 0,
+    blink = 0,
+    retry = 0,
+    clear = 0,
+    broken = 0,
+    casts = 0,
+    stomp = 0;
+  const y = (h: number) => 756 + camera - h;
+  let cache: Round | undefined,
+    shelf = 0,
+    frost = 0,
+    warned = false,
+    boosts = 0;
+  const gemX = (i: number) => {
+    const b = land[shelf];
+    return (b.left + b.right) / 2 + (i ? 1 : -1) * (shelf ? 87 : 145);
+  };
+  const words = [T.powerRed, T.orangeP, T.goldBell, T.pigmentGreen, T.powerBlue, T.indigoP, T.violetP],
+    names = [T.insectP, T.combatP, T.monsterP, T.toyP];
+  let order = 0,
+    streak = 0,
+    lastCast = -10,
+    dwell = 0,
+    hazard = 0,
+    rockX = 0,
+    rockH = 0,
+    secret = false,
+    bonus = 0,
+    shortcut = false,
+    flawless = true;
+  const weak = (a: Crab) => a.x + (Math.floor(time) % 2 ? 1 : -1) * 22;
+  function gems(i: number) {
+    if (!radio || c.progress >= c.goal) return;
+    shelf = i;
+    cache = c.round(2);
+  }
+  function claim(i: number) {
+    if (!cache || !cache.options[i]) return;
+    const x = gemX(i),
+      v = y(land[shelf].h + 102);
+    const w = cache.target,
+      ok = w === cache.options[i];
+    c.answer(ok, x, v, undefined, true);
+    c.setPrompt({ es: w.es, en: w.en, emoji: w.emoji, say: w.es });
+    if (ok) {
+      frost = 6; sea -= 65;
+      boosts++;
+      c.fx.burst(x, v, "#a6ffff", 15);
+    } else sea += 48;
+    cache = undefined;
+  }
+  function spawn() {
+    const b = land[high];
+    hero.x = (b.left + b.right) / 2;
+    hero.h = b.h;
+    hero.v = 0;
+    hero.face = hero.x > 360 ? -1 : 1;
+    camera = b.h;
+    sea = b.h - 190;
+    blink = 2.5;
+    arc = undefined;
+    stone = high;
+    arcs.length = 0;
+    held = step = tap = jump = cool = 0;
+  }
+  function setup() {
+    high = 0;
+    peak++;
+    hazard = 4;
+    secret = shortcut = false;
+    flawless = true;
+    dwell = 0;
+    if (radio) c.say(names[peak - 1]);
+    land.length = crabs.length = 0;
+    const plan = routes[(level + peak) % routes.length];
+    let h = 0;
+    for (let i = 0; i <= tiers; i++) {
+      const side = plan[i],
+        w = 330 - ((level + peak + i) % 3) * 22;
+      const x = 360 + side * 159;
+      const bar = { left: i ? x - w / 2 : 45, right: i ? x + w / 2 : 675, h };
+      land.push(bar);
+      if (i && (i === 2 || (i + peak) % 3 !== 0 || i === tiers))
+        crabs.push({ bar, x: bar.left + 48, d: 1, dead: false, guard: i === tiers });
+      h += 194 + ((i * 3 + level + peak) % 5) * 6;
+    }
+    frost = 0;
+    warned = false;
+    cache = undefined;
+    spawn();
+    gems(0);
+  }
+  setup();
+  function cast() {
+    if (retry || clear || cool > 0 || (stone < 0 && (!arc || arc.sink || hero.h < arc.h + 70)) || c.over) return;
+    if (cache && stone === shelf) {
+      for (let i = 0; i < 2; i++) {
+        const dx = (gemX(i) - hero.x) * hero.face;
+        if (dx > 42 && dx < 221) {
+          claim(i);
+          break;
+        }
+      }
+    }
+    const span = hero.face * (frost > 0 ? 336 : 282);
+    for (const a of arcs) if (a.h === hero.h && !a.sink) a.sink = 1;
+    blink = Math.max(blink, 0.44);
+    streak = time - lastCast < 1.75 ? streak + 1 : 1;
+    lastCast = time;
+    if (streak > 2 && radio) c.say(streak > 4 ? T.fasterP : T.flyFast);
+    arc = { ink: casts % 7, x: hero.x, h: hero.h, span, life: 5.7, sink: 0 };
+    arcs.push(arc);
+    stone = -1;
+    casts++;
+    cool = 0.34;
+    c.sfx("pop");
+  }
+  function input(d: Dir) {
+    if (d === "up") jump = 0.22;
+    else if (d === "down") {
+      for (const a of arcs) if (!a.sink) a.sink = 1;
+    } else {
+      hero.face = tap = d === "left" ? -1 : 1;
+      step = 0.16;
+    }
+  }
+  function hurt() {
+    flawless = false;
+    if (retry || clear || c.over) return;
+    c.hurt(hero.x, y(hero.h) - 33);
+    retry = 0.8;
+  }
+  function tick(dt: number) {
+    if (c.over) return;
+    dt *= c.speed;
+    time += dt;
+    blink -= dt;
+    cool -= dt;
+    step -= dt;
+    jump -= dt;
+    if (clear) {
+      clear -= dt;
+      if (clear <= 0) {
+        clear = 0;
+        if (peak === peaks) c.finish(true);
+        else setup();
+      }
+      return;
+    }
+    if (retry) {
+      retry -= dt;
+      if (retry <= 0) {
+        retry = 0;
+        spawn();
+      }
+      return;
+    }
+    frost -= dt;
+    dwell += dt;
+    hazard -= dt;
+    if (hazard < 0) {
+      hazard = 5;
+      rockX = peak === 2 ? 15 : hero.x;
+      rockH = hero.h + (peak === 2 ? 35 : 460);
+    }
+    if (rockH && hazard > 3) {
+      if (peak === 2) rockX += dt * 365;
+      else rockH -= dt * (peak === 4 ? 245 : 315);
+      if (peak === 3) rockX += Math.sin(time * 7) * dt * 199;
+      if (Math.hypot(hero.x - rockX, hero.h + 32 - rockH) < 33 && blink <= 0) {
+        rockH = 0;
+        if (frost > 0) frost = 0;
+        else if (streak > 1) {
+          streak = 0;
+          blink = 1;
+        } else hurt();
+        return;
+      }
+    }
+    if (bonus > 0) {
+      bonus -= dt;
+      hero.x = clamp(hero.x + dt * 315 * (+c.held("right") - +c.held("left") || held || tap), 25, 695);
+      if (Math.abs(hero.x - 360) < 54) {
+        c.extraCoins += 6;
+        bonus = 0;
+        frost = 6;
+      }
+      if (bonus <= 0) {
+        spawn();
+        frost = 5;
+      }
+      return;
+    }
+    if (radio && hero.h - sea < 110 && !warned) {
+      warned = true;
+      c.say(T.prismFlood);
+    }
+    if (hero.h - sea > 190) warned = false;
+    if (frost <= 0) sea += dt * (52 + level * 2.3 + peak * 4 + Math.min(38, Math.max(0, dwell - 3) * 7));
+    for (const a of arcs) {
+      a.life -= dt;
+      if (a.life <= 0 && !a.sink) a.sink = 1;
+      if (a.sink) {
+        if (!a.paid) {
+          a.paid = true;
+          if (a.life > 0 && a.ink === order % 7) {
+            order++;
+            c.extraCoins++;
+            frost = Math.max(1.25, frost);
+            if (radio) c.say(words[order % 7]);
+            if (order === 7) c.extraCoins += 10;
+          }
+          if (a.life > 0 && !secret && Math.abs(a.h - land[2].h) < 55 && Math.abs(a.x + a.span - land[2].left) < 162) {
+            secret = true;
+            bonus = 4;
+            hero.x = 90;
+          }
+        }
+        a.sink += dt * 1050;
+        a.h -= a.sink * dt;
+      }
+    }
+    retain(arcs, (a) => a.h > camera - 400);
+    const d = Number(c.held("right")) - Number(c.held("left")) || held || (step > 0 ? tap : 0);
+    if (d) hero.face = d;
+    if (jump > 0 && (stone >= 0 || (arc && !arc.sink))) {
+      hero.v = shortcut ? 805 : 664;
+      shortcut = false;
+      arc = undefined;
+      stone = -1;
+      jump = 0;
+      c.sfx("tick");
+    }
+    const old = hero.h;
+    hero.x = clamp(hero.x + d * 261 * dt, 25, 695);
+    if (arc) {
+      const h = surface(arc, hero.x);
+      if (!arc.sink && Number.isFinite(h)) hero.h = h;
+      else arc = undefined;
+    }
+    if (!arc) {
+      hero.v -= 1450 * dt;
+      hero.h += dt * hero.v;
+      stone = -1;
+      if (hero.v <= 0) {
+        for (const a of arcs) {
+          const h = surface(a, hero.x);
+          if (!a.sink && old >= h - 5 && hero.h <= h) {
+            hero.h = h;
+            hero.v = 0;
+            arc = a;
+          }
+        }
+        for (let i = 0; i < land.length; i++) {
+          const b = land[i];
+          if (hero.x >= b.left && hero.x <= b.right && old >= b.h && hero.h <= b.h) {
+            hero.h = b.h;
+            hero.v = 0;
+            stone = i;
+            arc = undefined;
+            if (i > high) {
+              high = i;
+              dwell = 0;
+              blink = Math.max(blink, 1.22);
+              if (i === 3 && peak <= c.goal - peaks) gems(i);
+              c.sfx("good");
+            }
+          }
+        }
+      }
+    }
+    camera += clamp(hero.h - camera, -500 * dt, 500 * dt);
+    for (const a of crabs) {
+      if (a.dead) continue;
+      a.x += a.d * dt * (a.guard ? 132 : 84);
+      if (a.x > a.bar.right - 32) a.d = -1;
+      if (a.x < a.bar.left + 32) a.d = 1;
+      for (const b of arcs)
+        if (
+          (b.sink || !a.guard) &&
+          Math.abs(surface(b, a.guard ? weak(a) : a.x) - a.bar.h - 28) < (a.guard ? 49 : 36)
+        ) {
+          a.dead = true;
+          broken++;
+          if (a.bar === land[2]) {
+            shortcut = true;
+            c.fx.popup(a.x, y(a.bar.h), "↑↑", "#fff");
+          }
+          c.fx.burst(a.x, y(a.bar.h) - 28, "#ffe99b", 14);
+          break;
+        }
+      if (!a.dead && Math.abs(hero.x - a.x) < 42) {
+        if ((hero.v < 0 || old > hero.h) && old >= a.bar.h && hero.h <= a.bar.h + 27) {
+          hero.v = 315;
+          stone = -1;
+          arc = undefined;
+          if (!a.guard) a.dead = true;
+          else blink = 1.2;
+          stomp++;
+          c.sfx("pop");
+        } else if (blink <= 0 && hero.v === 0 && Math.abs(hero.h - a.bar.h) < 24) {
+          if (frost > 0) {
+            frost = 0;
+            blink = 1.5;
+            c.fx.burst(hero.x, y(hero.h), "#b0fcff", 16);
+            continue;
+          }
+          hurt();
+          return;
+        }
+      }
+    }
+    if (hero.h < sea - 14 || hero.h < land[high].h - 390) {
+      hurt();
+      return;
+    }
+    if (high === tiers && !crabs.some((a) => a.guard && !a.dead)) {
+      if (flawless) c.extraCoins += 2;
+      clear = 1.45;
+      c.sfx("good");
+    }
+  }
+  function pilot() {
+    if (clear || retry) return;
+    if (bonus > 0) {
+      input("right");
+      return;
+    }
+    const target = land[Math.min(tiers, high + 1)];
+    const middle = (target.left + target.right) / 2;
+    if (stone >= 0) {
+      if (cache && stone === shelf) {
+        const dx = gemX(cache.options.indexOf(cache.target)) - hero.x;
+        if (Math.abs(dx) < 45) {
+          input(dx >= 0 ? "left" : "right");
+          return;
+        }
+        hero.face = dx > 0 ? 1 : -1;
+        step = 0;
+        cast();
+        return;
+      }
+      const next = land[Math.min(tiers, stone + 1)];
+      const guard = crabs.find((a) => !a.dead && a.bar === land[stone]);
+      if (stone === tiers && guard) {
+        hero.face = weak(guard) > hero.x ? 1 : -1;
+        cast();
+        return;
+      }
+      const center = (next.left + next.right) / 2;
+      hero.face = center >= hero.x ? 1 : -1;
+      tap = step = 0;
+      cast();
+      return;
+    }
+    if (arc) {
+      if (high === tiers) {
+        input("down");
+        step = 0;
+        return;
+      }
+      if ((middle - arc.x) * Math.sign(arc.span) < -120) {
+        input("down");
+        step = 0;
+        return;
+      }
+      const f = (hero.x - arc.x) / arc.span;
+      if (f > 0.32) {
+        input("up");
+        if (Math.abs(middle - hero.x) < 55) {
+          step = 0;
+          return;
+        }
+      }
+      input(arc.span > 0 ? "right" : "left");
+    } else if (Math.abs(middle - hero.x) > 28) input(middle > hero.x ? "right" : "left");
+    else step = 0;
+  }
+  function draw(g: G) {
+    g.fillStyle = ["#152e59", "#452b55", "#183f51", "#413668"][peak - 1];
+    g.fillRect(0, 0, 720, 1000);
+    oval(g, 565, 315, 82, 82, "#ffce8a");
+    for (let i = 0; i < 18; i++) {
+      const x = (i * 277) % 720,
+        v = 158 + ((i * 137 + camera * 0.26) % 770);
+      oval(g, x, v, 79, 16, "#a6e5ff36");
+      oval(g, x + 17, v - 8, 38, 23, "#9de5ff26");
+    }
+    for (let i = 0; i < land.length; i++) {
+      const a = land[i],
+        v = y(a.h),
+        w = a.right - a.left;
+      if (v < 80 || v > 940) continue;
+      for (let j = 0; j < 6; j++)
+        oval(g, a.left + (w * (j + 0.5)) / 6, v + 23, w / 10, 25 + ((j * 27) % 34), "#433965");
+      slab(g, a.left, v, w, 31, "#826088", 13);
+      slab(g, a.left, v - 5, w, 16, "#63ddb8", 8);
+      text(g, "◆ " + i, a.left + 48, v + 16, 18);
+      if (i === 2 && !secret) text(g, "secreto", a.left + 52, v - 28, 18, "#bfd9ff");
+      if (i === tiers) {
+        line(g, a.left + w / 2, v, a.left + w / 2, v - 85, "#fff");
+        slab(g, a.left + w / 2, v - 85, 74, 44, "#ffa549");
+      }
+    }
+    if (cache)
+      for (let i = 0; i < cache.options.length; i++) {
+        const x = gemX(i),
+          v = y(land[shelf].h + 102),
+          w = cache.options[i];
+        g.save();
+        g.translate(x, v);
+        g.rotate(Math.PI / 4);
+        slab(g, -35, -35, 70, 70, "#327abf", 10);
+        g.restore();
+        c.item(g, w, cache.mode, x, v, 68, { hl: +(c.hintOn && w === cache.target) });
+      }
+    for (const a of arcs) {
+      if (a.sink && a.h < camera - 160) continue;
+      g.save();
+      if (a.life < 1.5) g.globalAlpha = 0.65 + 0.28 * Math.cos(time * 18);
+      for (let j = 0; j < 6; j++) {
+        g.beginPath();
+        for (let i = 0; i <= 30; i++) {
+          const x = a.x + (a.span * i) / 30;
+          g.lineTo(x, y(a.h + 108 * Math.sin((i * Math.PI) / 30)) + j * 5);
+        }
+        g.strokeStyle = colors[(j + a.ink) % 7];
+        g.lineWidth = 6;
+        g.stroke();
+      }
+      g.restore();
+    }
+    for (const a of crabs)
+      if (!a.dead) {
+        const x = a.x,
+          v = y(a.bar.h) - 26;
+        oval(g, x, v, 29, 21, a.guard ? "#ec9959" : "#de4e77");
+        for (const k of [-1, 1]) {
+          line(g, x + 15 * k, v + 7, x + 31 * k, v + 17 + 5 * Math.sin(time * 12), "#ff9565");
+          oval(g, x + 12 * k, v - 15, 10, 11, "#fff");
+          oval(g, x + 12 * k + a.d * 3, v - 14, 5, 6, "#132239");
+        }
+        if (a.guard) {
+          ring(g, weak(a), v, 17, "#fff");
+          text(g, Math.floor(time) % 2 ? "cabeza" : "cola", x, v - 46, 22);
+        } else if (a.bar === land[2]) text(g, "🕷️", x, v - 42, 26);
+      }
+    if (!retry) {
+      g.save();
+      g.translate(hero.x, y(hero.h));
+      g.scale(hero.face * 0.84, 0.84);
+      runner(g, 0, 0, step > 0 || held ? time : 0, "#ffe090");
+      g.restore();
+      if (blink > 0) ring(g, hero.x, y(hero.h) - 38, 43, "#fef4a987");
+    }
+    if (rockH && hazard > 3) text(g, ["🐝", "🔥", "👁", "🧸"][peak - 1], rockX, y(rockH), 39);
+    text(g, names[peak - 1] + "  ·  ◆ " + words[order % 7] + "  ×" + streak, 360, 231, 21, colors[order % 7]);
+    for (const a of arcs) if (!a.sink) text(g, words[a.ink], a.x + a.span * 0.5, y(a.h) - 125, 20);
+    if (bonus > 0) {
+      slab(g, 0, 280, 720, 510, "#152141");
+      text(g, "SECRETO   " + Math.ceil(bonus), 360, 360);
+      text(g, "💎", 360, 590, 50);
+      runner(g, hero.x, 630, time, "#4af");
+    }
+    if (frost > 0) text(g, "❄ " + Math.ceil(frost), 620, 255, 28, "#8dfffc");
+    else if (radio && warned) text(g, T.prismFlood, 360, 257, 29, "#ffde74");
+    const tide = Math.min(886, y(sea));
+    g.fillStyle = "#158dcddd";
+    g.fillRect(0, tide, 720, 1000 - tide);
+    for (let x = 0; x <= 740; x += 38) oval(g, x, tide + 4 * Math.sin(time * 5 + x), 22, 9, "#82e7ff");
+    slab(g, 0, 162, 720, 52, "#112744", 0);
+    text(g, "▲ " + peak + " / " + peaks, 103, 189);
+    text(g, high + " / " + tiers, 354, 189);
+    text(
+      g,
+      "≈ " + Math.max(0, Math.floor((hero.h - sea) / 10)) + " m",
+      596,
+      189,
+      24,
+      hero.h - sea < 120 ? "#ff9770" : "#a1fffc",
+    );
+    const keys = ["←", "→", "↓", "↑", "🌈"];
+    for (let i = 0; i < 5; i++) {
+      glass(g, 7 + 142 * i, 885, 135, 108, i === 4 && stone >= 0 ? "#ddae62" : i === 3 ? "#227779" : "#294670");
+      text(g, keys[i], 74 + i * 142, 936, 48);
+    }
+    if (clear || retry) {
+      slab(g, 120, 390, 480, 85, "#14203b");
+      text(g, clear ? (order >= 7 ? "🌈  SUMMIT  🌈" : "SUMMIT") : "TRY AGAIN", 360, 432, 30);
+    }
+  }
+  onSurge(c, () => { sea-=125; frost=8; });
+  return {
+    update: tick,
+    draw,
+    solve: pilot,
+    act: cast,
+    dir: input,
+    down(p: Pt) {
+      if (p.y < 875) {
+        hero.face = p.x > hero.x ? 1 : -1;
+        cast();
+        return;
+      }
+      const i = Math.min(4, Math.floor(p.x / 142));
+      if (i === 4) cast();
+      else {
+        input((["left", "right", "down", "up"] as Dir[])[i]);
+        if (i < 2) held = tap;
+      }
+    },
+    up() {
+      held = 0;
+    },
+    dbg: () => ({
+      hero,
+      land,
+      arcs,
+      crabs,
+      arc,
+      high,
+      peak,
+      stone,
+      casts,
+      stomp,
+      broken,
+      sea,
+      camera,
+      boosts,
+      cache,
+      frost,
+      shelf,
+    }),
+  };
+}

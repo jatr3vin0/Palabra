@@ -1,0 +1,362 @@
+import { onSurge } from "./surge";
+import { guided } from "./coach";
+import { T } from "../spoken";
+import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
+import { glass, slab, oval, line, type G } from "./field";
+import { clamp } from "../draw";
+export const calle: GameDef = {
+  id: "calle",
+  mechanic: "lane-crossing",
+  name: { es: "¡Cruza la Calle!", en: "Cross the Road!" },
+  icon: "🚗",
+  goal: 4,
+  theme: "meadow",
+  howto: {
+    es: "Esquiva coches, monta troncos y lleva pasajeros al destino nombrado.",
+    en: "Dodge traffic, ride logs and ferry passengers to their named docks.",
+  },
+  make: (c) => guided(c,"calle",()=>ferry(c, true)),
+};
+const dirs: Dir[] = ["left", "up", "down", "right"];
+const Y = (r: number) => 231 + r * 67,
+  X = (i: number) => 72 + i * 144;
+const mod = (x: number, w: number) => x - Math.floor(x / w) * w;
+type Rider = { x: number; r: number };
+const colors = ["#f67d58", "#ffcd53", "#8dabff", "#58cec6"];
+function text(g: G, t: string, x: number, y: number, size = 26, col = "#fff") {
+  g.fillStyle = col;
+  g.font = "900 " + size + "px system-ui";
+  g.textAlign = "center";
+  g.textBaseline = "middle";
+  g.fillText(t, x, y);
+}
+export function ferry(c: GameCtx, radio = false) {
+  c.manualEnd = true;
+  const level = (c as GameCtx & { level?: number }).level ?? 1;
+  let t = 0,
+    bank = 1,
+    delay = 0,
+    clock = 0,
+    hops = 0,
+    rides = 0,
+    loss = "",
+    from = { x: 360, r: 9 },
+    p = { ...from },
+    cool = 0,
+    queued: Dir | undefined;
+  const full = new Set<number>();
+  const budget = () => 26 - level * 0.55 - bank;
+  const lanes = [0, 83, -101, 61, 0, -165, 118, -201, 98];
+  const positions = [T.firstEgg, T.secondEgg, T.middleF, T.fourthF, T.lastF];
+  let fly = 0,
+    guest = false,
+    otter = -1,
+    otime = 0,
+    streak = 0,
+    heard = false;
+  const snake = (at: number) => mod(at * (85 + full.size * 7) + 350, 964) - 120;
+  const croc = (at: number) => (mod(at, 6) < 1.7 ? Math.floor(at / 6) % 5 : -1);
+  function lane(r: number, at: number) {
+    const v = lanes[r] * (bank === 2 ? -1.1 : 1);
+    const gap = [0, 325, 305, 343, 0, 386, 344, 412, 307][r];
+    const half = [0, 104, 98, 118, 0, 63, 49, 49, 44][r];
+    const phase = mod((at + (r === 5 ? 0.28 * Math.sin(at * 1.4) : 0)) * v + level * 101 + r * 87 + bank * 47, 3 * gap);
+    const cycle = mod(at + level, 6);
+    return { v, gap, half, phase, cycle };
+  }
+  function sinks(r: number, i: number) {
+    return r === 2 && mod(i, 3) === 1;
+  }
+  function safe(a: Rider, at: number) {
+    if (a.x < 19 || a.x > 701) return false;
+    if (a.r === 4 && Math.abs(a.x - snake(at)) < 30) return false;
+    if (!lanes[a.r]) return true;
+    const { phase, half, gap, cycle } = lane(a.r, at);
+    const i = Math.round((a.x - phase) / gap),
+      d = Math.abs(a.x - phase - i * gap);
+    if (a.r === 1 && mod(i, 3) === 1 && Math.abs(a.x - phase - i * gap - 60) < 27) return false;
+    return a.r > 4 ? d > half + 15 : d < half - 6 && !(sinks(a.r, i) && cycle > 4.94);
+  }
+  function ride(a: Rider, dt: number) {
+    if (a.r < 1 || a.r > 3) return a;
+    return { x: a.x + lane(a.r, 0).v * dt, r: a.r };
+  }
+  function dest(a: Rider, d: Dir): Rider {
+    const r = clamp(a.r + (d === "up" ? -1 : d === "down" ? 1 : 0), 0, 9);
+    return { x: clamp(a.x + (d === "left" ? -72 : d === "right" ? 72 : 0), 28, 692), r };
+  }
+  function dock(a: Rider, when = t) {
+    const i = Math.round((a.x - 72) / 144);
+    return i >= 0 && i < 5 && (!full.has(i) || otter === i) && croc(when) !== i && Math.abs(a.x - X(i)) <= 53 ? i : -1;
+  }
+  let call: Round | undefined,
+    stops: number[] = [],
+    bonus = 0,
+    detour = false;
+  function requested() {
+    return call ? stops[call.options.indexOf(call.target)] : -1;
+  }
+  function launch() {
+    p = from = { x: 360, r: 9 };
+    clock = budget() + bonus;
+    guest = heard = false;
+    otter = -1;
+    otime = 0;
+    bonus = 0;
+    stops = [0, 1, 2, 3, 4].filter((i) => !full.has(i));
+    call = radio && stops.length > 1 && c.progress < (bank * c.goal) / 2 ? c.round(stops.length) : undefined;
+    fly = stops[Math.floor(Math.random() * stops.length)];
+    if (radio && !call) c.say(positions[fly]);
+    if (!call && radio) c.setPrompt({ say: "", sub: "⚑ " + (5 - full.size) });
+
+    cool = 0;
+    queued = undefined;
+    loss = "";
+  }
+  launch();
+  function die(reason: string) {
+    streak = 0;
+    loss = reason;
+    delay = 1.1;
+    c.fx.burst(p.x, Y(p.r), "#fb7e64", 19);
+    c.hurt(p.x, Y(p.r));
+  }
+  function hop(d: Dir) {
+    if (delay || c.over) return;
+    if (cool > 0) {
+      queued = d;
+      return;
+    }
+    from = p;
+    p = dest(p, d);
+    cool = 0.23;
+    hops++;
+    c.sfx("tick");
+    if (!p.r) {
+      const bay = Math.round((p.x - 72) / 144);
+      if (bay === croc(t) && bay >= 0) {
+        die(T.takenF);
+        return;
+      }
+      const i = dock(p);
+      if (i >= 0 && i === otter) {
+        otter = -1;
+        bonus = 4;
+        p = from;
+        c.extraCoins += 2;
+        return;
+      }
+      if (i < 0) {
+        p = from;
+        c.sfx("bad");
+        return;
+      }
+      if (call) {
+        const w = call.target,
+          ok = requested() === i;
+        c.answer(ok, p.x, Y(0), undefined, true);
+        c.setPrompt({ say: w.es, es: w.es, en: w.en, emoji: w.emoji });
+        if (!ok) {
+          delay = 1.15;
+          detour = true;
+          queued = undefined;
+          return;
+        }
+        bonus = 7;
+      }
+      if (guest) c.extraCoins += 3;
+      if (i === fly && clock > budget() - 10) c.extraCoins += 4;
+      if (++streak === 3) {
+        bonus += 4;
+        c.fx.popup(p.x, Y(0) + 40, "+4 s", "#fff");
+      }
+      if (clock > budget() - 5) c.extraCoins++;
+      full.add(i);
+      p.x = X(i);
+      delay = 0.85;
+      c.sfx("good");
+      c.fx.burst(p.x, Y(0), "#ffe793", 16);
+    } else if (!safe(p, t)) die(p.r < 4 ? "≈" : "✹");
+  }
+  function update(dt: number) {
+    if (c.over) return;
+    dt *= c.speed;
+    t += dt;
+    if (delay) {
+      delay = Math.max(0, delay - dt);
+      if (!delay) {
+        if (detour) {
+          p = from = { x: p.x, r: 4 };
+          detour = false;
+          cool = 0;
+          clock -= 2;
+          return;
+        }
+        if (full.size === 5) {
+          if (bank === 2) {
+            c.finish(true);
+            return;
+          }
+          bank++;
+          full.clear();
+        }
+        launch();
+      }
+      return;
+    }
+    clock -= dt;
+    if (Math.floor((t + 0.6) / 4.488) !== Math.floor((t + 0.6 - dt) / 4.488)) {
+      c.sfx("tick");
+      if (radio) c.say(guest ? T.watchBird : T.flyFast);
+    }
+    if (!heard && p.r === 4 && Math.abs(p.x - snake(t)) < 172) {
+      heard = true;
+      if (radio) c.say(T.boltSnake);
+    }
+    if (p.r === 3 && Math.abs(mod(p.x - lane(3, t).phase + 171.5, 343) - 171.5) < 41) guest = true;
+    if (clock < 8 && clock + dt >= 8 && full.size) {
+      otter = [...full][0];
+      otime = 5;
+      if (radio) c.say(positions[otter]);
+    }
+    if (otter >= 0 && (otime -= dt) <= 0) {
+      full.delete(otter);
+      otter = -1;
+    }
+    cool = Math.max(0, cool - dt);
+    if (clock <= 0) return die("◷");
+    if (p.r <= 3) rides += dt;
+    p = ride(p, dt);
+    if (!safe(p, t)) return die(p.r < 4 ? "≈" : "✹");
+    if (!cool && queued) {
+      const d = queued;
+      queued = undefined;
+      hop(d);
+    }
+  }
+  // Search reachable landing positions over time, including waits on moving supports.
+  function solve() {
+    if (delay || cool > 0 || c.over) return;
+    const period = (Math.ceil(0.23 / ((8 * c.speed) / 60)) * 8 * c.speed) / 60;
+    let layer = [{ ...p, first: "" as Dir | "" }];
+    for (let step = 0; step < 38; step++) {
+      const next: typeof layer = [],
+        seen = new Set<string>();
+      for (const a of layer)
+        for (const d of ["up", "left", "right", "", "down"] as const) {
+          const b = d ? dest(a, d) : a,
+            first = step ? a.first : d;
+          if (!b.r) {
+            if (dock(b, t + step * period) >= 0 && (!call || dock(b, t + step * period) === requested())) {
+              if (first) hop(first);
+              return;
+            }
+            continue;
+          }
+          const now = t + step * period;
+          if (!safe(b, now) || !safe(ride(b, period / 2), now + period / 2)) continue;
+          const end = ride(b, period);
+          if (!safe(end, now + period) || !safe(ride(b, period + 0.03), now + period + 0.03)) continue;
+          const id = end.r + ":" + Math.round(end.x / 25);
+          if (seen.has(id)) continue;
+          seen.add(id);
+          next.push({ ...end, first });
+        }
+      layer = next;
+    }
+  }
+  function draw(g: G) {
+    g.fillStyle = "#102b39";
+    g.fillRect(0, 0, 720, 1000);
+    text(g, bank + " / 2", 64, 177, 23);
+    text(g, "⚑ " + full.size + "/5", 640, 177, 23);
+    slab(g, 140, 167, 440, 18, "#36525f");
+    slab(g, 140, 167, 440 * Math.max(0.01, Math.min(1, clock / budget())), 18, clock < 6 ? "#fd856d" : "#ffd975");
+    for (let r = 0; r < 10; r++) {
+      const y = Y(r),
+        wet = r < 4;
+      g.fillStyle = !lanes[r] ? "#408760" : wet ? (r % 2 ? "#10799b" : "#126888") : r % 2 ? "#394056" : "#30394d";
+      g.fillRect(0, y - 34, 720, 68);
+      if (!lanes[r]) {
+        for (let x = 0; x < 720; x += 60) line(g, x, y + 18, x + 6, y + 8, "#6bba77", 5);
+        continue;
+      }
+      const { v, gap, phase, cycle, half: h } = lane(r, t);
+      if (!wet) for (let x = 0; x < 720; x += 80) line(g, x, y - 31, x + 38, y - 31, "#ffedab99", 3);
+      for (let i = -3; i <= 3; i++) {
+        const x = phase + gap * i;
+        if (wet) {
+          const dive = sinks(r, i);
+          if (dive && cycle > 4.94) {
+            for (let j = -2; j <= 2; j++) oval(g, x + j * 33, y + Math.sin(t + j) * 9, 6, 5, "#99d8df");
+            continue;
+          }
+          slab(g, x - h, y - 25, 2 * h, 53, "#603d35", 18);
+          slab(g, x - h, y - 26, 2 * h, 44, dive && cycle > 3.55 ? "#f35d52" : dive ? "#dfac52" : "#bb7848", 18);
+          for (let j of [-1, 1]) line(g, x + j * (h - 22), y - 26, x + j * (h - 22), y + 18, "#ffe2a5", 6);
+          if (dive && cycle > 3.55) {
+            slab(g, x - 80, y + 12, (160 * (4.94 - cycle)) / 1.39, 6, "#fff");
+            text(g, T.sinkF, x, y - 4, 20);
+          } else text(g, dive ? "🐢" : r === 3 && !guest ? "🐸" : v > 0 ? "»" : "«", x, y - 3);
+          if (r === 1 && mod(i, 3) === 1) text(g, "🐍", x + 60, y, 29);
+        } else {
+          for (const j of [-1, 1])
+            for (const k of [-1, 1]) slab(g, x + j * (h - 19) - 11, y + k * 21 - 6, 22, 12, "#0e1529", 4);
+          if (bank === 2) {
+            g.fillStyle = "#ffef9e70";
+            g.beginPath();
+            g.moveTo(x + Math.sign(v) * h, y);
+            for (const j of [-1, 1]) g.lineTo(x + Math.sign(v) * (h + 87), y + j * 30);
+            g.fill();
+          }
+          slab(g, x - h, y - 22, h * 2, 44, bank === 2 ? "#1c2137" : colors[r - 5], 12);
+          slab(g, x - 24, y - 19, 48, 38, "#1a3046", 8);
+          slab(g, x - 14, y - 20, 25, 40, colors[r - 5], 5);
+          for (const j of [-1, 1]) oval(g, x + Math.sign(v) * (h - 6), y + j * 12, 5, 6, "#fff5b0");
+        }
+      }
+    }
+    for (let i = 0; i < 5; i++) {
+      slab(g, X(i) - 58, 199, 116, 65, full.has(i) ? "#1f604b" : "#f5d787", 13);
+      const w = call?.options[stops.indexOf(i)];
+      if (call && w) c.item(g, w, call.mode, X(i), 232, 68, { hl: +((c.hintOn || detour) && w === call.target) });
+      else text(g, full.has(i) ? "✓" : String(i + 1), X(i), 232, 33, full.has(i) ? "#fff" : "#69473a");
+    }
+    if (clock > budget() - 10) text(g, "🪰 " + positions[fly], X(fly), 270, 17);
+    if (otter >= 0) text(g, "🦦 " + Math.ceil(otime), X(otter), 231);
+    if (croc(t) >= 0) text(g, "🐊 ocupado", X(croc(t)), 223, 19);
+    text(g, "🐍", snake(t), Y(4), 39);
+    text(g, Math.cos(t * 1.4) > 0.24 ? "rápido" : "lento", 65, Y(5), 19);
+    if (bank === 2)
+      for (const [i, w] of ["casa", "río", "calle"].entries()) text(g, w, 40, Y([0, 3, 8][i]) + 22, 17, "#fff693");
+    const k = Math.min(1, cool / 0.16),
+      x = p.x + (from.x - p.x) * k,
+      y = Y(p.r) + (Y(from.r) - Y(p.r)) * k - 18 * Math.sin(Math.PI * k);
+    if (!loss) {
+      oval(g, x, y + 13, 30, 15, "#13274366");
+      oval(g, x, y, 26, 24, "#b5f570");
+      for (const j of [-1, 1]) {
+        oval(g, x + j * 15, y - 15, 13, 13, "white");
+        oval(g, x + j * 15, y - 18, 7, 8, "#142441");
+        oval(g, x + j * 23, y + 14, 10, 7, "#74cf65");
+      }
+      if (guest) text(g, "🐸", x, y + 13, 23);
+      line(g, x - 8, y + 6, x + 8, y + 6, "#287356", 4);
+    } else text(g, loss, x, y, 56);
+    for (let i = 0; i < 4; i++) {
+      glass(g, 7 + i * 180, 876, 166, 116, "#26556a", 24);
+      text(g, "←↑↓→"[i], 90 + i * 180, 931, 62);
+    }
+  }
+  onSurge(c, () => { if(delay>0) bonus+=8; else clock+=8; });
+  return {
+    draw,
+    update,
+    dir: hop,
+    down(a: Pt) {
+      if (a.y >= 866) hop(dirs[clamp(Math.floor(a.x / 180), 0, 3)]);
+    },
+    solve,
+    dbg: () => ({ p, detour, requested: requested(), hops, rides, clock, t, bank, full: [...full], loss, delay }),
+  };
+}

@@ -1,0 +1,1001 @@
+import { onSurge } from "./surge";
+import { guided, cue, effect, powerName, showRoute } from "./coach";
+import { thumbs, axes } from "./thumbs";
+// The cavern, checkpoint and guardian have no dependency on words or lesson progress.
+import { T } from "../spoken";
+import { clamp } from "../draw";
+import type { GameCtx, GameDef, Pt, Round } from "../engine";
+import { glass, line, oval, ring, slab, retain, type G } from "./field";
+import { sprite, galaxy } from "./squadron";
+
+export const capsulas: GameDef = {
+  id: "capsulas",
+  mechanic: "horizontal-shooter-power",
+  icon: "💊",
+  theme: "night",
+  goal: 5,
+  name: { es: "Cápsulas de Poder", en: "Power Capsules" },
+  howto: {
+    es: "Recoge la carga indicada, equípate y ataca el núcleo abierto.",
+    en: "Collect named cargo, equip upgrades and strike the open core.",
+  },
+  make: (c) => guided(c, "capsulas", () => thumbs(c, "capsulas", flight(c, true))),
+};
+const routes = [
+  [0, -1, -1, 1, 1, 0, -1, 1, 0],
+  [0, 1, 0, -1, -1, 1, 0, 1, 0],
+  [0, 1, 1, -1, 0, 1, -1, -1, 0],
+  [0, -1, 1, 0, -1, 1, 1, -1, 0],
+  [0, -1, 0, 1, -1, -1, 1, 1, 0],
+  [0, 1, -1, 1, 0, 0, -1, 1, 0],
+  [0, 1, 0, 1, -1, 0, 1, -1, 0],
+  [0, -1, -1, 1, -1, 1, 0, -1, 0],
+  [0, 1, -1, -1, 1, -1, 1, 0, 0],
+  [0, -1, 1, -1, 1, -1, -1, 1, 0],
+];
+const SPAN = 2880,
+  MAX = 6;
+type Enemy = {
+  x: number;
+  y: number;
+  origin: number;
+  mark?: number;
+  hp: number;
+  kind: number;
+  phase: number;
+  fire: number;
+  flash: number;
+};
+type Bolt = { x: number; y: number; dx: number; dy: number; bad: boolean; ring?: boolean; echo?: Round; wall?: number };
+type Cell = { x: number; y: number; vy: number };
+function label(g: G, s: string, x: number, y: number, size = 24, color = "#effaff", width = 665) {
+  g.fillStyle = color;
+  g.font = "800 " + size + "px system-ui";
+  g.textAlign = "center";
+  g.textBaseline = "middle";
+  g.fillText(s, x, y, width);
+}
+export function flight(c: GameCtx, radio = false) {
+  c.manualEnd = true;
+  const level = clamp((c as GameCtx & { level?: number }).level ?? 1, 1, 10);
+  const sections = level >= 8 ? 5 : level >= 4 ? 4 : 3,
+    END = SPAN * sections;
+  const speed = 123,
+    coreMax = 40 + level * 3;
+  const enemies: Enemy[] = [],
+    bolts: Bolt[] = [],
+    cells: Cell[] = [];
+  let x = 146,
+    y = 565,
+    tx = x,
+    ty = y,
+    distance = 0,
+    checkpoint = 0,
+    t = 0,
+    age = 0,
+    respawn = 0,
+    immune = 2.5,
+    armor = 2;
+  // Couriers weave through the canyon. The cargo call is optional. Flying
+  // straight past both couriers never stops the world or counts as an answer.
+  let repeatCargo = 0,
+    delivery: Round | undefined,
+    dispatch = 3.25,
+    wingTime = 0,
+    lastVolley = 0,
+    tier = 1,
+    boost = 0,
+    wrong = 0;
+  const couriers = [
+    { x: 0, y: 0 },
+    { x: 0, y: 0 },
+  ];
+  let signal: Round | undefined,
+    echo: Round | undefined,
+    recovery = 0,
+    saved = 0,
+    velocity = 0,
+    missile = false,
+    beam = false,
+    launch = 0,
+    called = 1,
+    slow = 0,
+    locked = false,
+    shutter = 0,
+    reform = 0,
+    cracks = 0,
+    ringKills = 0,
+    warning = -1,
+    lastCall = 0,
+    clean = true;
+  const slots = [T.slotSpeed, T.slotRocket, T.slotDouble, T.slotLaser, T.slotOption, T.slotShield];
+  const boiling = (j: number) =>
+    centre(j * SPAN + 1110) + (j % 2 ? -1 : 1) * (half(j * SPAN + 1110) - 54 - 55 * Math.sin(t * 3));
+  function manifest(dt: number) {
+    wingTime -= dt;
+    boost -= dt;
+    wrong -= dt;
+    if (!radio) return;
+    if (distance >= END) {
+      delivery = undefined;
+      return;
+    }
+    if (!delivery) {
+      dispatch -= dt;
+      if (dispatch > 0 || distance > END - 590 || (c.progress >= c.goal && recovery <= 0)) return;
+      signal = delivery = c.round(2);
+      repeatCargo = 2.1;
+      couriers[0].x = Math.max(765, x + 365);
+      couriers[1].x = couriers[0].x + 200;
+    }
+    // Call once at launch, then repeat only if the cargo is still approaching.
+    if (repeatCargo > 0 && (repeatCargo -= dt) <= 0) {
+      const target = couriers[delivery.options.indexOf(delivery.target)];
+      if (target.x > x + 80) c.say(delivery.target.es);
+    }
+    for (let i = 0; i < delivery.options.length; i++) {
+      const p = couriers[i];
+      p.x -= dt * 153;
+      const wx = distance + p.x;
+      p.y = centre(wx) + (i ? 1 : -1) * Math.min(113, half(wx) - 47);
+      if (Math.hypot((x - p.x) * axes(c).wide, y - p.y) >= 74) continue;
+      const w = delivery.target,
+        ok = delivery.options[i] === w;
+      c.answer(ok, x, y, undefined, !ok);
+      c.setPrompt({ say: w.es, es: w.es, en: w.en, emoji: w.emoji });
+      if (ok) {
+        bank = (bank % MAX) + 1;
+        tier = Math.min(4, tier + 1);
+        boost = 5.8;
+        // The shock front clears incoming fire, including the red hoops.
+        retain(bolts, (b) => !b.bad);
+        powerName(c, ["", "", "Twin fire", "Triple fire", "Quad fire"][Math.max(tier, spread ? 3 : 1)]);
+        echo = delivery;
+        if (recovery > 0) {
+          escort = Math.max(escort, saved);
+          recovery = 0;
+        }
+        if (slow > 0) {
+          velocity = Math.max(0, velocity - 1);
+          engine = velocity > 0;
+          slow = 0;
+        }
+        immune = 1.9;
+        armor = 2;
+        c.fx.burst(x, y, "#a0ffe9", 14);
+      } else {
+        wrong = 2.5;
+        tier = 1;
+        boost = 0;
+        immune = 2.65;
+        streak = 0;
+        if (respawn <= 0) c.hurt(x, y);
+        c.fx.burst(x, y, "#ff8a39", 22);
+      }
+      delivery = undefined;
+      dispatch = 3.6;
+      return;
+    }
+    if (couriers[delivery.options.length - 1].x < -92) {
+      effect(c, "guide", 0, 0, "Missed   ·   " + delivery.target.es + " · " + delivery.target.en);
+      c.setPrompt({
+        say: delivery.target.es,
+        es: delivery.target.es,
+        en: delivery.target.en,
+        emoji: delivery.target.emoji,
+      });
+      delivery = undefined;
+      dispatch = 1.7;
+    }
+  }
+  let heat = 0,
+    bank = 0,
+    escort = 0,
+    spread = false,
+    engine = false,
+    barrier = false,
+    kills = 0,
+    streak = 0;
+  let nextPack = 270,
+    nextCell = 355,
+    pack = 0,
+    core = coreMax,
+    cycle = 0,
+    storm = 0,
+    victory = 0,
+    flash = 0,
+    roll = 0;
+  let art: HTMLCanvasElement[] | undefined, sky: HTMLCanvasElement | undefined;
+  const trail = Array.from({ length: 90 }, () => ({ x, y }));
+  let tail = 0,
+    trailClock = 0;
+  const gear = ["»", "➤", "⋗", "ϟ", "✦", "⬡"];
+  const route = (section: number) => routes[(level - 1 + section * 3) % 10];
+  function centre(wx: number) {
+    if (wx <= 0 || wx >= END) return 561;
+    const s = Math.floor(wx / SPAN),
+      a = (wx % SPAN) / 360,
+      i = Math.floor(a),
+      f = (1 - Math.cos((a - i) * Math.PI)) / 2,
+      points = route(s);
+    return 561 + (points[i] + (points[i + 1] - points[i]) * f) * (100 + Math.min(2, s) * 15);
+  }
+  function half(wx: number) {
+    if (wx <= 0 || wx >= END) return 271;
+    const section = Math.floor(wx / SPAN),
+      a = wx % SPAN;
+    return (
+      222 -
+      level * 3 -
+      Math.min(2, section) * 12 +
+      30 * Math.cos(wx / 128) +
+      36 * Math.cos(a / 302) +
+      Math.max(0, 1 - Math.min(a, SPAN - a) / 240) * 40
+    );
+  }
+  function rock(wx: number, Y: number, r: number) {
+    return Math.abs(Y - centre(wx)) + r >= half(wx);
+  }
+  const gateX = (n: number) => (n + 1) * SPAN - 1040;
+  function gateY(n: number) {
+    return centre(gateX(n)) + Math.sin(t * (1 + n * 0.26) + n) * 47;
+  }
+  const bossY = () => 562 + Math.sin(cycle * 0.96) * 136;
+  const exposed = () => cycle % 5.2 > 1.45 && cycle > 2;
+  function steer(X: number, Y: number) {
+    // The hull, not the old portrait camera, sets the left and right limits.
+    const edge = 42 / axes(c).wide;
+    tx = clamp(X, edge, distance >= END ? 412 : 720 - edge);
+    ty = clamp(Y, 275, 856);
+  }
+  function equip() {
+    if (!bank || respawn > 0 || victory || c.over) return;
+    if (bank === 1) {
+      engine = true;
+      velocity = Math.min(3, velocity + 1);
+    }
+    if (bank === 2) missile = true;
+    if (bank === 3) spread = true;
+    if (bank === 4) beam = true;
+    if (bank === 5) escort = Math.min(2, escort + 1);
+    if (bank === 6) barrier = true;
+    if (bank === called && radio) {
+      barrier = true;
+      immune = Math.max(immune, 2);
+      c.extraCoins += 2;
+      called = 0;
+    }
+    armor = 2;
+    c.sfx("good");
+    effect(c, "gain", x, y, "✓  Equipped   ·   " + slots[bank - 1]);
+    c.fx.popup(x, y - 59, gear[bank - 1], "#7dffdd");
+    bank = 0;
+  }
+  function harm() {
+    if (immune > 0 || respawn > 0 || victory || c.over) return;
+    clean = false;
+    streak = 0;
+    immune = level < 4 ? 2.25 : 1.75;
+    if (barrier || armor > 0) {
+      effect(c, "guard", x, y, barrier ? "Shield blocked the hit" : "Armor absorbed the hit");
+      if (barrier) barrier = false;
+      else armor--;
+      c.fx.burst(x, y, "#68ebff", 12);
+      c.sfx("bad");
+      return;
+    }
+    c.fx.burst(x, y, "#ff8d52", 24);
+    c.hurt(x, y);
+    tier = 1;
+    boost = 0;
+    respawn = 1.05;
+  }
+  function resume() {
+    delivery = undefined;
+    dispatch = 0.22;
+    recovery = 6.9;
+    saved = escort;
+    velocity = 0;
+    beam = missile = locked = false;
+    reform = 0;
+    boost = 0;
+    distance = checkpoint;
+    tx = x = 140;
+    ty = y = centre(distance + x);
+    age = 0;
+    armor = 2;
+    immune = 3;
+    spread = barrier = engine = false;
+    escort = bank = 0;
+    nextCell = distance + 215;
+    nextPack = distance + 200;
+    pack = Math.floor(distance / SPAN) * 8;
+    enemies.length = bolts.length = cells.length = 0;
+    for (let i = 0; i < 4; i++) cells.push({ x: 259 + 73 * i, y: 561, vy: 0 });
+    for (const p of trail) {
+      p.x = x;
+      p.y = y;
+    }
+    if (distance === END) {
+      core = coreMax;
+      cycle = storm = 0;
+    }
+  }
+  function fire(X: number, Y: number, dx: number, dy: number, bad = false) {
+    bolts.push({ x: X, y: Y, dx, dy, bad });
+  }
+  function spawn() {
+    const section = Math.floor(distance / SPAN),
+      kind = (pack + level + section) % 4;
+    const n = kind === 2 ? 1 : 3 + (pack % 2);
+    for (let j = 0; j < n; j++) {
+      const X = 760 + 73 * j,
+        origin = kind === 2 ? (pack % 2 ? -1 : 1) * 0.78 : (j - (n - 1) / 2) * 0.38;
+      enemies.push({
+        x: X,
+        y: centre(distance + X),
+        origin,
+        mark: kind === 2 ? Math.floor(pack / 4) % 2 : undefined,
+        hp: kind === 2 ? 5 : 1 + (kind === 3 ? 1 : 0),
+        kind,
+        phase: j * 0.74,
+        fire: j === 0 ? 1.35 : 4.3,
+        flash: 0,
+      });
+    }
+    pack++;
+  }
+  function attack(dt: number) {
+    cycle += dt;
+    storm -= dt;
+    if (cycle < 1.5 || storm > 0) return;
+    const fan = core < coreMax * 0.5 ? 2 : 1;
+    const angle = Math.atan2(y - bossY(), 565 - x);
+    for (let k = -fan; k <= fan; k++)
+      fire(555, bossY(), -230 * Math.cos(angle + k * 0.36), 230 * Math.sin(angle + k * 0.36), true);
+    storm = exposed() ? 1.53 : 1.18;
+  }
+  function tick(dt: number) {
+    if (c.over) return;
+    dt *= c.speed;
+    t += dt;
+    age += dt;
+    immune -= dt;
+    heat -= dt;
+    flash -= dt;
+    if (victory) {
+      victory += dt;
+      x += dt * 525;
+      if (victory > 1.55) c.finish(true);
+      return;
+    }
+    if (respawn > 0) {
+      respawn -= dt;
+      if (respawn <= 0) resume();
+      return;
+    }
+    launch -= dt;
+    reform -= dt;
+    recovery -= dt;
+    slow -= dt;
+    const j = Math.floor(distance / SPAN),
+      local = distance % SPAN;
+    if (j < sections && local + x > 880 && local + x < 1110 && warning !== j) {
+      warning = j;
+      if (radio && !delivery) {
+        c.say(j % 2 ? T.jetDown : T.jetUp);
+        effect(c, "guide", 0, 0, j % 2 ? "⚠  Dive below the vent" : "⚠  Climb above the vent");
+      }
+    }
+    if (radio && !delivery && distance < END && distance > 500 && Math.floor(t / 10) !== lastCall && dispatch > 1.4) {
+      lastCall = Math.floor(t / 10);
+      called = 1 + ((lastCall + level - 1) % 6);
+      c.say(slots[called - 1]);
+      effect(c, "guide", 0, 0, "★  Equip for a shield   ·   " + slots[called - 1]);
+    }
+    if (velocity >= 2 && slow <= 0 && radio && !delivery && dispatch < 1.6) {
+      slow = 8;
+      c.say(T.slotSlow);
+      effect(c, "guide", 0, 0, "Match cargo to slow your ship");
+    }
+    const step = (505 + velocity * 88) * dt;
+    const rim = 42 / axes(c).wide;
+    x = clamp(x, rim, 720 - rim);
+    tx = clamp(tx, rim, 720 - rim);
+    const ax = axes(c).x || +c.held("right") - +c.held("left"),
+      ay = axes(c).y || +c.held("down") - +c.held("up");
+    if (ax || ay) {
+      const stride = step / Math.max(1, Math.hypot(ax, ay));
+      steer(x + (ax * stride) / Math.sqrt(axes(c).wide), y + ay * stride);
+    }
+    roll += (clamp((ty - y) * 0.009, -0.34, 0.34) - roll) * Math.min(dt * 12, 1);
+    x += clamp(tx - x, -step, step);
+    y += clamp(ty - y, -step, step);
+    trailClock += dt;
+    while (trailClock >= 1 / 60) {
+      trailClock -= 1 / 60;
+      tail = (tail + 1) % trail.length;
+      trail[tail].x = x;
+      trail[tail].y = y;
+    }
+    const shift = Math.min(dt * speed, END - distance);
+    distance += shift;
+    if (distance >= checkpoint + SPAN) {
+      checkpoint += SPAN;
+      if (clean) {
+        c.extraCoins += 4;
+        barrier = true;
+        c.sfx("good");
+      }
+      clean = true;
+      c.sfx("flip");
+      armor = 2;
+      c.fx.popup(360, 418, "◆ " + (checkpoint / SPAN + 1), "#76ffda");
+      if (checkpoint === END) {
+        if (radio) {
+          cue(c, "Shoot the matching gate");
+          signal = c.round(2);
+        }
+        shutter = 0;
+        locked = false;
+        enemies.length = bolts.length = 0;
+        steer(x, y);
+      }
+    }
+    if (distance < END) {
+      if (distance >= nextPack) {
+        spawn();
+        nextPack += Math.max(305, 461 - level * 12 - Math.floor(distance / SPAN) * 24);
+      }
+      if (distance >= nextCell) {
+        cells.push({ x: 750, y: centre(distance + 750), vy: 0 });
+        nextCell += 546;
+      }
+    } else attack(dt);
+    const wx = distance + x,
+      mid = centre(wx),
+      limit = half(wx) - 24;
+    if (j < sections && Math.hypot(local + x - 1110, boiling(j) - y) < 61) harm();
+    if (rock(wx, y, 20)) {
+      harm();
+      ty = y = clamp(y, mid - limit, mid + limit);
+    }
+    for (let n = 0; n < sections; n++) {
+      if (Math.hypot((wx - gateX(n)) * axes(c).wide, y - gateY(n)) < 57) harm();
+    }
+    if (respawn <= 0) manifest(dt);
+    if (distance === END && signal && !locked && reform <= 0 && cycle > 1) shutter = Math.floor((cycle - 1) / 2);
+    if (c.over) return;
+    const hold =
+      distance === END &&
+      signal &&
+      !locked &&
+      signal.options[shutter % signal.options.length] !== signal.target &&
+      Math.abs(y - bossY()) > 90;
+    if (heat <= 0 && !hold) {
+      heat = boost > 0 ? 0.078 : beam ? 0.102 : 0.168;
+      if (missile && launch <= 0 && distance < END) {
+        launch = 0.82;
+        for (const wall of [-1, 1]) bolts.push({ x: x + 26, y, wall, dx: 343, dy: 0, bad: false });
+      }
+      const guns = Math.max(tier, spread ? 3 : 1);
+      lastVolley = guns;
+      if (guns % 2) fire(x + 29, y, 735, 0);
+      else for (const sign of [-1, 1]) fire(x + 26, y + sign * 11, 735, 0);
+      if (guns >= 3) for (const sign of [-1, 1]) fire(x + 16, y + sign * 24, 695, sign * 142);
+      for (let k = 1; k <= (wingTime > 0 ? 2 : escort); k++) {
+        const p = trail[(tail + 90 - k * 19) % 90];
+        const X = p.x - 18 * k,
+          Y = p.y + k * 27 * (k === 1 ? 1 : -1);
+        for (const dir of spread || boost > 0 ? [-1, 0, 1] : [0]) {
+          fire(X, Y, 745, dir * 169);
+          if (boost > 0) bolts[bolts.length - 1].echo = echo;
+        }
+      }
+    }
+    for (const a of cells) {
+      a.x -= shift;
+      a.y = centre(distance + a.x) + Math.sin((distance + a.x) / 66) * 59;
+      if (Math.hypot((x - a.x) * axes(c).wide, y - a.y) < 53) {
+        bank = (bank % MAX) + 1;
+        armor = Math.min(2, armor + 1);
+        immune = Math.max(immune, 1.1);
+        a.x = -100;
+        c.sfx("tick");
+        c.fx.burst(x, y, "#f7c362", 9);
+        effect(c, "gain", x, y, "+  Capsule   ·   Equip " + slots[bank - 1]);
+      }
+    }
+    retain(cells, (a) => a.x > -40);
+    for (const e of enemies) {
+      e.flash -= dt;
+      e.phase += dt;
+      e.fire -= dt;
+      e.x -= shift + dt * (e.kind === 2 ? 0 : e.kind === 1 ? 131 : 64);
+      const local = distance + e.x;
+      e.y = centre(local) + e.origin * half(local) + (e.kind === 2 ? 0 : Math.sin(e.phase * 2.35) * 47);
+      if (e.kind === 3) e.y += (y - e.y) * clamp((410 - e.x) / 360, 0, 0.9);
+      if (e.x < 660 && e.x > 115 && e.fire <= 0) {
+        const angle = Math.atan2(y - e.y, x - e.x);
+        fire(e.x, e.y, Math.cos(angle) * 189, Math.sin(angle) * 189, true);
+        if (e.kind === 2) bolts[bolts.length - 1].ring = true;
+        e.fire = e.kind === 2 ? 1.9 : 4;
+      }
+      if (Math.hypot((x - e.x) * axes(c).wide, y - e.y) < 48) {
+        e.hp = 0;
+        harm();
+      }
+    }
+    for (const b of bolts) {
+      b.x += b.dx * dt;
+      b.y += b.dy * dt;
+      if (b.wall) {
+        const a = distance + b.x;
+        b.y = centre(a) + b.wall * half(a) * 0.78;
+      }
+      if (rock(distance + b.x, b.y, 3)) {
+        b.x = -200;
+        continue;
+      }
+      if (b.bad) {
+        if (Math.hypot((x - b.x) * axes(c).wide, y - b.y) < 27) {
+          b.x = -200;
+          harm();
+        }
+        continue;
+      }
+      const hoop = bolts.find((a) => a.ring && a.x > 0 && Math.hypot(b.x - a.x, b.y - a.y) < 25);
+      if (hoop) {
+        ringKills++;
+        c.fx.burst(hoop.x, hoop.y, "#fff", 4);
+        hoop.x = b.x = -200;
+        if (ringKills % 3 === 0) {
+          bank = (bank % MAX) + 1;
+          c.sfx("good");
+        }
+        continue;
+      }
+      if (
+        distance === END &&
+        signal &&
+        !locked &&
+        b.x >= 491 &&
+        b.x < 528 &&
+        Math.abs(b.y - bossY()) < 98 &&
+        reform <= 0
+      ) {
+        const index = shutter % signal.options.length;
+        if (signal.options[index] === signal.target) {
+          locked = true;
+          effect(c, "gain", 502, bossY(), "✓  Gate open   ·   Aim at the core");
+          cracks++;
+          c.sfx("good");
+        } else {
+          effect(c, "guard", 502, bossY(), "Wait for the matching gate");
+          reform = 0.24;
+          c.sfx("tick");
+        }
+        b.x = -200;
+        continue;
+      }
+      if (distance === END && b.x > 549 && Math.abs(b.y - bossY()) < 109) {
+        if ((!radio || locked) && exposed() && Math.abs(b.y - bossY()) < 46) {
+          core--;
+          flash = 0.1;
+          if (core <= 0) {
+            effect(c, "blast", 608, bossY());
+            effect(c, "gain", x, y, "✓  Core destroyed");
+            c.fx.burst(608, bossY(), "#ff9a42", 54);
+            victory = 0.01;
+            c.sfx("good");
+            break;
+          }
+        }
+        b.x = -200;
+        continue;
+      }
+      for (const e of enemies)
+        if (e.hp > 0 && Math.hypot(b.x - e.x, b.y - e.y) < 32) {
+          if (e.kind === 2 && signal && signal.options[e.mark! % signal.options.length] !== signal.target) {
+            if (!b.wall) b.x = -200;
+            continue;
+          }
+          if (b.wall && e.kind !== 2) continue;
+          if (e.kind === 3 && (escort || wingTime > 0) && boost > 0 && e.hp > 1 && b.echo?.target !== echo?.target) {
+            b.x = -200;
+            break;
+          }
+          e.flash = 0.12;
+          b.x = -200;
+          if (--e.hp === 0) {
+            kills++;
+            streak++;
+            c.sfx("pop");
+            effect(c, "blast", e.x, e.y);
+            c.fx.burst(e.x, e.y, "#ffcf56", 10);
+            if (streak % 9 === 0) {
+              armor = Math.min(2, armor + 1);
+              c.extraCoins++;
+            }
+          }
+          break;
+        }
+    }
+    retain(enemies, (e) => e.hp > 0 && e.x > -55);
+    retain(bolts, (b) => b.x >= -12 && b.x < 750 && b.y > 205 && b.y < 900);
+  }
+  function draw(g: G) {
+    if (!art) {
+      art = [0, 1, 2, 3, 4].map(sprite);
+      sky = galaxy(184 + level * 27);
+    }
+    // The full span now shares one projection for terrain, hazards and touch.
+    axes(c).showGear?.(bank ? slots[bank - 1] : "");
+    const view = axes(c).wide;
+    g.drawImage(sky!, 0, 0, 720, 1100);
+    for (let i = 0; i < 73; i++) {
+      const X = 746 - ((i * 229 + t * (22 + (i % 6) * 20)) % 746),
+        Y = 251 + ((i * 433) % 619);
+      line(g, X, Y, X + 3 + (i % 12), Y, "#b1e9ff88", 1.4);
+    }
+    // Basalt columns follow the same boundary function used by collisions.
+    for (let sign = -1; sign <= 1; sign += 2) {
+      for (let i = 0; i < 24; i++) {
+        const index = Math.floor(distance / 34) + i,
+          X = index * 34 - distance,
+          wx = index * 34;
+        const Y = centre(wx) + half(wx) * sign,
+          X2 = X + 34,
+          Y2 = centre(wx + 34) + half(wx + 34) * sign;
+        const edge = sign === 1 ? 905 : 178;
+        g.fillStyle = ["#191b38", "#292448", "#171933", "#33224a"][((index % 4) + 4) % 4];
+        g.beginPath();
+        g.moveTo(X, edge);
+        g.lineTo(X, Y);
+        g.lineTo(X2 + 1, Y2);
+        g.lineTo(X2 + 1, edge);
+        g.fill();
+        line(g, X, Y + sign * 13, X2, Y2 + sign * 13, "#433865", 22);
+        line(g, X, Y, X2, Y2, sign > 0 ? "#61dfd7" : "#c688ff", 3);
+        const cut = 37 + (index % 6) * 11;
+        g.beginPath();
+        g.moveTo(X, Y + sign * 20);
+        g.lineTo(X2, Y2 + sign * 20);
+        g.lineTo(X + 9, Y + sign * cut);
+        g.closePath();
+        g.fillStyle = index % 2 ? "#564a8859" : "#6957954f";
+        g.fill();
+        line(g, X + 10, Y + sign * cut, X2, Y2 + sign * 19, "#b59aff33", 2);
+        if (index % 4 === 1) {
+          for (let k = 0; k < 3; k++)
+            line(
+              g,
+              X + 9 + k * 6,
+              Y + sign * (cut + 7),
+              X + 13 + k * 6,
+              Y + sign * (cut + 15),
+              sign > 0 ? "#47eed894" : "#c494ffbb",
+              3,
+            );
+        }
+        if (index % 7 === 1) oval(g, X + 15, Y + sign * 13, 5, 5, "#ffe5ab");
+      }
+    }
+    for (let n = 0; n < sections; n++) {
+      const X = gateX(n) - distance,
+        Y = gateY(n);
+      if (X < -72 || X > 790) continue;
+      g.save();
+      g.translate(X, Y);
+      g.scale(1 / view, 1);
+      g.rotate(t * 2.1);
+      for (let j = 0; j < 6; j++) {
+        g.rotate(Math.PI / 3);
+        slab(g, -8, -47, 16, 42, "#fa794b", 4);
+      }
+      oval(g, 0, 0, 33, 33, "#561c4c");
+      ring(g, 0, 0, 26, "#ffb149");
+      ring(g, 0, 0, 13, "#fff2b5");
+      g.restore();
+    }
+    const sector = Math.floor(distance / SPAN);
+    if (sector < sections) {
+      const a = sector * SPAN + 1110 - distance,
+        b = boiling(sector),
+        side = sector % 2 ? -1 : 1;
+      if (a > -60 && a < 740) {
+        line(g, a, b, a, b + side * 148, "#ec5137", 54);
+        line(g, a, b, a, b + side * 148, "#ffbb42", 24);
+        oval(g, a, b, 35, 36, "#ff9233");
+        oval(g, a, b, 21, 22, "#ffefa8");
+        label(g, sector % 2 ? T.jetDown : T.jetUp, clamp(a, 90, 630), b - side * 72, 27, "#ffdb72");
+      }
+    }
+    for (const a of cells) {
+      g.save();
+      g.translate(a.x, 0);
+      g.scale(1 / view, 1);
+      g.translate(-a.x, 0);
+      oval(g, a.x, a.y, 32, 32, "#ffae4044");
+      ring(g, a.x, a.y, 25, "#ffbd4f");
+      slab(g, a.x - 11, a.y - 17, 22, 34, "#ff9031", 10);
+      slab(g, a.x - 11, a.y - 17, 22, 17, "#fff5cd", 9);
+      g.restore();
+    }
+    for (const e of enemies) {
+      g.save();
+      g.translate(e.x, e.y);
+      g.scale(1 / view, 1);
+      g.rotate(Math.PI / 2);
+      g.drawImage(art[1 + e.kind], -52, -52, 104, 104);
+      if (e.flash > 0) oval(g, 0, 0, 23, 23, "#fff6beaa");
+      g.restore();
+    }
+    if (signal && !delivery)
+      for (const e of enemies)
+        if (e.kind === 2) {
+          const w = signal.options[e.mark! % signal.options.length];
+          // Square sights belong to hostile ships. Only round pods can be collected.
+          g.save();
+          g.translate(e.x, e.y);
+          g.scale(1 / view, 1);
+          const ink = w === signal.target ? "#ffbd61" : "#ff607d";
+          for (const side of [-1, 1])
+            for (const dir of [-1, 1]) {
+              line(g, side * 48, dir * 24, side * 48, dir * 48, ink, 5);
+              line(g, side * 48, dir * 48, side * 24, dir * 48, ink, 5);
+            }
+          label(g, w === signal.target ? "FIRE" : "DODGE", 0, 68, 23, ink);
+          g.restore();
+        }
+    if (distance === END && !victory) {
+      const Y = bossY(),
+        X = 607 + Math.max(0, 1 - cycle) * 275;
+      g.save();
+      g.translate(X, Y);
+      g.scale(1 / view, 1);
+      g.rotate(Math.PI / 2);
+      g.drawImage(art[4], -145, -145, 290, 290);
+      g.restore();
+      oval(g, X - 22, Y, 43, 43, flash > 0 ? "white" : exposed() ? "#ffc94b" : "#331e4f");
+      ring(g, X - 22, Y, 43, exposed() ? "#fff6cb" : "#ee5285");
+      if (!exposed()) for (let j = -2; j <= 2; j++) line(g, X - 68, Y + j * 17, X + 16, Y + j * 17, "#9f87c6", 11);
+      if (signal && !locked && reform <= 0) {
+        const w = signal.options[shutter % signal.options.length];
+        slab(g, 484, Y - 97, 39, 194, "#6b50a4", 12);
+        c.item(g, w, signal.mode, 502, Y, 85, { hl: +(c.hintOn && w === signal.target) });
+      }
+      slab(g, 132, 259, 456, 16, "#261e49");
+      slab(g, 132, 259, (456 * core) / coreMax, 16, "#ff6477");
+    }
+    if (delivery) {
+      for (let i = 0; i < delivery.options.length; i++) {
+        const p = couriers[i],
+          hint = +(showRoute(c, delivery) && delivery.options[i] === delivery.target);
+        line(g, p.x + 18, p.y, p.x + 92, p.y, "#8cfae987", 8);
+        g.save();
+        g.translate(p.x, p.y);
+        g.scale(1 / view, 1);
+        oval(g, 0, 0, 60, 60, "#071b37");
+        if (hint) {
+          const dy = -92 + Math.sin(t * 7) * 6;
+          line(g, -16, dy, 0, dy + 14, "#ffda60", 10);
+          line(g, 0, dy + 14, 16, dy, "#ffda60", 10);
+        }
+        g.restore();
+        ring(g, p.x, p.y, 55, hint ? "#ffcd57" : "#43e9d3");
+        ring(g, p.x, p.y, 62 + 5 * Math.sin(6 * t), "#8bfff0aa", 0.75);
+        c.item(g, delivery.options[i], delivery.mode, p.x, p.y, 84, { hl: hint });
+      }
+    }
+    const ink = ["", "", "#49ebff", "#c997ff", "#ffc44b"][tier];
+    if (wrong > 0) ring(g, x, y, 63 + 9 * Math.sin(t * 9), "#ff765d", Math.min(1, wrong));
+    for (const b of bolts) {
+      if (b.ring) ring(g, b.x, b.y, 24, "#ffca84");
+      if (b.echo && b.dy === 0) line(g, b.x - 22, b.y, b.x, b.y, "#ffdc73", 16);
+      if (b.wall) oval(g, b.x, b.y, 17, 7, "#ffac32");
+      if (b.bad) {
+        g.save();
+        g.translate(b.x, b.y);
+        g.scale(1 / view, 1);
+        g.translate(-b.x, -b.y);
+        oval(g, b.x, b.y, 15, 15, "#ff424c88");
+        oval(g, b.x, b.y, 10, 10, "#ff395b");
+        ring(g, b.x, b.y, 16, "#ff8855cc");
+        oval(g, b.x, b.y, 6, 6, "#fff0b8");
+        g.restore();
+      } else {
+        const tailX = b.x - (beam ? 54 : boost > 0 ? 33 : 22),
+          tailY = b.y - b.dy * 0.04;
+        line(g, tailX, tailY, b.x, b.y, (ink || "#19caff") + "52", boost > 0 ? 21 : 13);
+        line(g, tailX, tailY, b.x, b.y, ink || "#19caff", 9);
+        line(g, tailX, tailY, b.x, b.y, "#faffff", 4);
+      }
+    }
+    if (respawn <= 0) {
+      for (let k = 1; k <= (wingTime > 0 ? 2 : escort); k++) {
+        const p = trail[(tail + 90 - k * 19) % 90],
+          X = p.x - 18 * k,
+          Y = p.y + k * 27 * (k === 1 ? 1 : -1);
+        oval(g, X, Y, 13, 13, "#ff9b38");
+        oval(g, X, Y, 7, 7, "#fff7bb");
+      }
+      g.save();
+      g.translate(x, y);
+      g.scale(1 / view, 1);
+      g.rotate(Math.PI / 2 + roll);
+      if (tier > 1)
+        for (const side of [-1, 1]) {
+          g.save();
+          g.scale(side, 1);
+          const reach = 21 + tier * 10;
+          g.beginPath();
+          g.moveTo(8, -27);
+          g.lineTo(reach, 12);
+          g.lineTo(reach + 2, 36);
+          g.lineTo(8, 22);
+          g.closePath();
+          g.fillStyle = "#172856";
+          g.fill();
+          g.strokeStyle = ink;
+          g.lineWidth = 3;
+          g.stroke();
+          line(g, reach - 6, -12, reach - 6, 30, ink, 9);
+          line(g, reach - 6, 23, reach - 6, boost > 0 ? 83 + 12 * Math.sin(t * 39) : 46, ink + "88", 12);
+          line(g, reach - 6, 23, reach - 6, boost > 0 ? 67 : 42, "white", 4);
+          if (tier >= 3) line(g, reach - 20, -13, reach - 20, 21, "white", 5);
+          g.restore();
+        }
+      oval(g, 0, 39, 8, 13 + Math.sin(t * 48) * 5, "#52eeff");
+      g.drawImage(art[0], -55, -55, 110, 110);
+      if (immune > 0 || barrier) ring(g, 0, 0, 48, barrier ? "#61f8d7" : "#f8ffffaa");
+      g.restore();
+    }
+    slab(g, 0, 171, 720, 69, "#0b0e26");
+    label(g, distance >= END ? "◈  CORE" : "◆  " + (checkpoint / SPAN + 1) + " / " + sections, 102, 201, 25, "#a3ecff");
+    slab(g, 197, 198, 310, 8, "#434461");
+    slab(g, 197, 198, Math.max(3, (310 * distance) / END), 8, "#4de2d9");
+    for (let i = 0; i < 3; i++) slab(g, 560 + i * 38, 193, 31, 17, i <= armor ? "#68e5ff" : "#3d3457");
+    if (tier > 1) {
+      label(g, "×" + Math.max(tier, spread ? 3 : 1), 524, 202, 24, ink);
+      if (boost > 0) slab(g, 197, 218, (310 * boost) / 5.8, 10, ink, 5);
+    }
+    if (recovery > 0 || slow > 0)
+      label(g, recovery > 0 ? "↺ " + saved + " · " + recovery.toFixed(1) : T.slotSlow, 350, 277, 29, "#ffdb72");
+    glass(g, 0, 887, 720, 113, "#080d25");
+    for (let i = 0; i < MAX; i++) {
+      const X = 4 + i * 119,
+        lit = bank === i + 1,
+        installed = [engine, missile, spread, beam, escort > 0, barrier][i];
+      glass(g, X, 898, 115, 90, lit ? "#ffc96a" : installed ? "#135661" : "#202748", 15);
+      const ink = lit ? "#321731" : installed ? "#88ffe6" : "#a5b1ca";
+      g.save();
+      g.translate(X + 58, 0);
+      g.scale(1 / view, 1);
+      g.translate(-X - 58, 0);
+      label(g, gear[i] + (i === 0 && velocity ? velocity : i === 4 && escort ? escort : ""), X + 58, 925, 32, ink);
+
+      label(g, slots[i], X + 58, 962, view > 1 ? 29 : 21, ink, 108 * view);
+      g.restore();
+      if (i === called - 1) line(g, X + 12, 893, X + 99, 893, "#6dfff1", 6);
+    }
+    if (respawn > 0 || victory || age < 2.9 || (distance === END && cycle < 1.55)) {
+      g.save();
+      g.translate(360, 0);
+      g.scale(1 / view, 1);
+      g.translate(-360, 0);
+      slab(g, 90, 355, 540, 68, "#101634ed", 20);
+      label(
+        g,
+        victory
+          ? "✦  SECTOR CLEAR  ✦"
+          : respawn > 0
+            ? "↺  CHECKPOINT"
+            : distance === END
+              ? "◈  HIT THE OPEN CORE"
+              : (axes(c).wide > 1 ? "✥  STEER  •  " : "↕  DRAG TO FLY  •  ") + level,
+        360,
+        389,
+        30,
+        "#ffdc93",
+      );
+      g.restore();
+    }
+  }
+  function pilot() {
+    if (respawn > 0 || victory) return;
+    let Y = centre(distance + 178);
+    if (distance >= END) {
+      Y = bossY() + Math.cos(cycle * 0.96) * 58;
+    } else {
+      for (let n = 0; n < sections; n++)
+        if (Math.abs(gateX(n) - (distance + 148)) < 127)
+          Y = centre(gateX(n)) + (gateY(n) > centre(gateX(n)) ? -106 : 106);
+      const cell = cells.find((a) => a.x > 105 && a.x < 350);
+      if (cell && Math.abs(cell.y - Y) < 75) Y = cell.y;
+    }
+    for (const b of bolts)
+      if (b.bad && b.x > x && b.x < x + 106 && Math.abs(b.y - Y) < 41) Y += Y < centre(distance + x) ? 72 : -72;
+    if (delivery) {
+      const p = couriers[delivery.options.indexOf(delivery.target)];
+      if (p.x < 328 && p.x > 65) Y = p.y;
+      else
+        for (const other of couriers)
+          if (other !== p && other.x < 440 && other.x > 61)
+            Y = centre(distance + 140) + (other === couriers[0] ? 58 : -58);
+    }
+    steer(140, Y);
+    if (
+      (bank === 2 && !missile) ||
+      (bank === 3 && !spread) ||
+      (bank === 4 && !beam) ||
+      (bank === 5 && escort < 2) ||
+      bank === 6
+    )
+      equip();
+  }
+  let drag: Pt | undefined;
+  onSurge(c, () => {
+    retain(bolts, (b) => !b.bad);
+    wingTime = 8;
+    boost = 5.8;
+    armor = 2;
+  });
+  return {
+    update: tick,
+    draw,
+    solve: pilot,
+    down(p: Pt) {
+      if (p.y >= 887) {
+        equip();
+        return;
+      }
+      drag = p;
+      steer(p.x, p.y - 55);
+    },
+    move(p: Pt) {
+      if (drag) {
+        steer(tx + p.x - drag.x, ty + p.y - drag.y);
+        drag = p;
+      }
+    },
+    up() {
+      drag = undefined;
+    },
+    act: equip,
+    dbg: () => ({
+      x,
+      y,
+      checkpoint,
+      beam,
+      velocity,
+      missile,
+      recovery,
+      locked,
+      ringKills,
+      cracks,
+      called,
+      distance,
+      armor,
+      respawn,
+      core,
+      cycle,
+      kills,
+      bank,
+      engine,
+      escort,
+      spread,
+      barrier,
+      victory,
+      units: enemies.length,
+      cells: cells.length,
+      wingTime,
+      tier,
+      lastVolley,
+      boost,
+      wrong,
+      couriers: delivery ? couriers : [],
+      target: delivery ? delivery.options.indexOf(delivery.target) : -1,
+    }),
+  };
+}

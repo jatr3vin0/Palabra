@@ -1,401 +1,409 @@
-/**
- * 90s-classic mechanics, rebuilt for Spanish: a Mario-style platformer (a new "world" every time you play)
- * and a Pac-Man-style maze chase. Vector art only; every question is still a word the child must find.
- */
-import { backdrop, lin, person, pilgrimLook, rr, shuffle } from "../draw";
-import type { GameDef, Round } from "../engine";
-import { S } from "../store";
-import type { Word } from "../words";
-
-const look = () => pilgrimLook(S().gender, S().skin, S().stage, (S().gear ?? {}) as Record<string, number>);
-
-/* 25 ─ COMECOCOS: Pac-Man-style maze chase — eat the right word, dodge the ghosts ── */
+import { onSurge } from "./surge";
+import { guided } from "./coach";
+import { T } from "../spoken";
+import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
+import { glass, slab, line, oval, ring, type G } from "./field";
 export const comecocos: GameDef = {
   id: "comecocos",
   mechanic: "maze-chase",
   name: { es: "Comecocos de Palabras", en: "Word Chomp" },
   icon: "👻",
-  howto: {
-    es: "Come la palabra correcta y escapa de los fantasmas.",
-    en: "Run the maze. Eat only the right word and escape the ghosts.",
-  },
-  goal: 8,
   theme: "night",
-  dpad: true,
-  swipe: true,
-  repeat: false,
-  make(ctx) {
-    const N = 11,
-      CS = 50,
-      X0 = 85,
-      Y0 = 215;
-    type Dir4 = [number, number];
-    const DIRS: Dir4[] = [
-      [0, -1],
-      [1, 0],
-      [0, 1],
-      [-1, 0],
-    ];
-    const open: boolean[][] = [];
-    const gen = () => {
-      for (let r = 0; r < N; r++) open[r] = Array(N).fill(false);
-      const seen = new Set<string>();
-      const stack: Array<[number, number]> = [[1, 1]];
-      open[1][1] = true;
-      seen.add("1,1");
-      while (stack.length) {
-        const [c, r] = stack[stack.length - 1];
-        const nb = DIRS.map(([dx, dy]) => [c + dx * 2, r + dy * 2, dx, dy] as const).filter(
-          ([x, y]) => x > 0 && y > 0 && x < N - 1 && y < N - 1 && !seen.has(`${x},${y}`),
-        );
-        if (!nb.length) {
-          stack.pop();
-          continue;
-        }
-        const [x, y, dx, dy] = nb[Math.floor(Math.random() * nb.length)];
-        open[r + dy][c + dx] = true;
-        open[y][x] = true;
-        seen.add(`${x},${y}`);
-        stack.push([x, y]);
-      }
-      // knock out walls so the maze has loops to run around
-      for (let k = 0; k < 14; k++) {
-        const c = 1 + Math.floor(Math.random() * (N - 2)),
-          r = 1 + Math.floor(Math.random() * (N - 2));
-        if (!open[r][c] && ((open[r][c - 1] && open[r][c + 1]) || (open[r - 1][c] && open[r + 1][c])))
-          open[r][c] = true;
-      }
-    };
-    gen();
-    type Ent = { c: number; r: number; nc: number; nr: number; t: number; dir: Dir4 };
-    const ok = (c: number, r: number) => r >= 0 && r < N && c >= 0 && c < N && open[r][c];
-    const mk = (c: number, r: number): Ent => ({ c, r, nc: c, nr: r, t: 0, dir: [0, 0] });
-    const home = { c: 1, r: N - 2 };
-    const P = mk(home.c, home.r);
-    let want: Dir4 = [0, 0],
-      inv = 0,
-      reverse = false;
-    const ghostHomes: Array<[number, number]> = [
-      [N - 2, 1],
-      [N - 2, N - 2],
-      [1, 1],
-    ];
-    const cols = ["#ff6b6b", "#ff9ff3", "#48dbfb"];
-    let ghosts: Ent[] = [];
-    let rd!: Round,
-      items: Array<{ w: Word; c: number; r: number; gone: boolean }> = [],
-      pellets = new Set<number>(),
-      wait = 0,
-      freeze = 2.5,
-      ghostFree = true;
-    const bfs = (sc: number, sr: number, avoid: (c: number, r: number) => boolean = () => false) => {
-      const d: number[][] = Array.from({ length: N }, () => Array(N).fill(-1)),
-        from = new Map<string, [number, number]>();
-      d[sr][sc] = 0;
-      const q: Array<[number, number]> = [[sc, sr]];
-      for (let i = 0; i < q.length; i++) {
-        const [c, r] = q[i];
-        for (const [dx, dy] of DIRS) {
-          const x = c + dx,
-            y = r + dy;
-          if (ok(x, y) && d[y][x] < 0 && !avoid(x, y)) {
-            d[y][x] = d[r][c] + 1;
-            from.set(`${x},${y}`, [c, r]);
-            q.push([x, y]);
-          }
-        }
-      }
-      return { d, from };
-    };
-    const spawn = () => {
-      rd = ctx.round(3);
-      // Resume at a cell centre. Carrying the previous heading into a
-      // fresh prompt could force an unwanted turn before the next input.
-      Object.assign(P, mk(P.c, P.r));
-      want = [0, 0];
-      const { d } = bfs(P.c, P.r);
-      const deg = (c: number, r: number) => DIRS.filter(([dx, dy]) => ok(c + dx, r + dy)).length;
-      const far: Array<[number, number]> = [];
-      for (let r = 0; r < N; r++) for (let c = 0; c < N; c++) if (d[r][c] >= 6) far.push([c, r]);
-      items = [];
-      // junctions and dead ends first; and EVERY word must stay reachable without stepping on another word
-      for (let attempt = 0; attempt < 60; attempt++) {
-        const preferred = far.filter(([c, r]) => deg(c, r) !== 2);
-        const src = shuffle(attempt < 40 && preferred.length >= 4 ? preferred : far);
-        const pick: Array<[number, number]> = [];
-        for (const [c, r] of src) {
-          if (pick.every(([a, b]) => Math.abs(a - c) + Math.abs(b - r) > 3)) pick.push([c, r]);
-          if (pick.length === rd.options.length) break;
-        }
-        if (pick.length < rd.options.length) continue;
-        const blocked = (c: number, r: number) => pick.some(([a, b]) => a === c && b === r);
-        const good = pick.every(([c, r]) => {
-          const dd = bfs(P.c, P.r, (x, y) => blocked(x, y) && !(x === c && y === r)).d;
-          return dd[r][c] >= 0;
-        });
-        if (!good) continue;
-        items = rd.options.map((w, i) => ({ w, c: pick[i][0], r: pick[i][1], gone: false }));
-        break;
-      }
-      if (!items.length) {
-        // In a long corridor, leave the named tile nearest the entrance.
-        far.sort(([x, y], [u, v]) => d[y][x] - d[v][u]);
-        let j = 1;
-        items = rd.options.map((w) => {
-          const [c, r] = far[w.id === rd.target.id ? 0 : Math.min(far.length - 1, 3 * j++)];
-          return { w, c, r, gone: false };
-        });
-      }
-      pellets = new Set();
-      for (let r = 0; r < N; r++)
-        for (let c = 0; c < N; c++)
-          if (
-            open[r][c] &&
-            !(c === P.c && r === P.r) &&
-            !items.some((i) => i.c === c && i.r === r) &&
-            Math.random() < 0.7
-          )
-            pellets.add(r * N + c);
-      // Keep the entry and every word clear at spawn, even after a corner finish.
-      const n = Math.min(3, 1 + Math.floor((ctx.progress + ctx.goal - 8) / 5));
-      freeze = 3.1 - 0.07 * (ctx.goal - 8);
-      ghostFree = true;
-      ghosts = ghostHomes
-        .filter(([c, r]) => d[r][c] > 5 && items.every((it) => Math.abs(it.c - c) + Math.abs(it.r - r) > 2))
-        .slice(0, n)
-        .map(([c, r]) => mk(c, r));
-    };
-    spawn();
-    const pos = (e: Ent) => ({
-      x: X0 + (e.c + (e.nc - e.c) * e.t) * CS + CS / 2,
-      y: Y0 + (e.r + (e.nr - e.r) * e.t) * CS + CS / 2,
-    });
-    const stepEnt = (e: Ent, dist: number, pick: (e: Ent) => Dir4) => {
-      let left = dist;
-      while (left > 0) {
-        if (e.nc === e.c && e.nr === e.r) {
-          const d = pick(e);
-          if (!ok(e.c + d[0], e.r + d[1]) || (d[0] === 0 && d[1] === 0)) return;
-          e.nc = e.c + d[0];
-          e.nr = e.r + d[1];
-          e.t = 0;
-          e.dir = d;
-        }
-        const adv = Math.min(left, 1 - e.t);
-        e.t += adv;
-        left -= adv;
-        if (e.t >= 1 - 1e-9) {
-          e.c = e.nc;
-          e.r = e.nr;
-          e.t = 0;
-          if (left <= 0) return;
-        }
-      }
-    };
-    return {
-      update(dt) {
-        if (ctx.over) return;
-        dt *= ctx.speed;
-        const hx = (ctx.held("right") ? 1 : 0) - (ctx.held("left") ? 1 : 0),
-          hy = (ctx.held("down") ? 1 : 0) - (ctx.held("up") ? 1 : 0);
-        if (hx || hy) want = hx ? [hx, 0] : [0, hy];
-        if (wait > 0) {
-          wait -= dt;
-          if (wait <= 0) spawn();
-          return;
-        }
-        inv = Math.max(0, inv - dt);
-        // reversing mid-corridor is allowed (like the arcade original)
-        if (
-          (reverse || hx || hy) &&
-          (P.nc !== P.c || P.nr !== P.r) &&
-          want[0] === -P.dir[0] &&
-          want[1] === -P.dir[1] &&
-          (want[0] || want[1])
-        ) {
-          [P.c, P.nc] = [P.nc, P.c];
-          [P.r, P.nr] = [P.nr, P.r];
-          P.t = 1 - P.t;
-          P.dir = want;
-        }
-        reverse = false;
-        stepEnt(P, 4.2 * dt, (e) =>
-          ok(e.c + want[0], e.r + want[1]) && (want[0] || want[1])
-            ? want
-            : ok(e.c + e.dir[0], e.r + e.dir[1])
-              ? e.dir
-              : [0, 0],
-        );
-        const pp = pos(P);
-        if (pellets.delete(Math.round((pp.y - Y0 - CS / 2) / CS) * N + Math.round((pp.x - X0 - CS / 2) / CS))) {
-          ctx.sfx("tick");
-          ctx.fx.burst(pp.x, pp.y, "#92f4ff", 3);
-        }
-        for (const it of items) {
-          const ix = X0 + it.c * CS + CS / 2,
-            iy = Y0 + it.r * CS + CS / 2;
-          if (it.gone || Math.hypot(pp.x - ix, pp.y - iy) > CS * 0.55) continue;
-          it.gone = true;
-          const good = it.w.id === rd.target.id;
-          ctx.answer(good, ix, iy);
-          if (good && !ctx.over) {
-            items.forEach((o) => (o.gone = true));
-            wait = 1.78;
-            return;
-          }
-        }
-        freeze = Math.max(0, freeze - dt);
-        for (const gh of ghosts) {
-          if (freeze <= 0)
-            stepEnt(gh, 1.52 * dt, (e) => {
-              const opts = DIRS.filter(
-                ([dx, dy]) =>
-                  ok(e.c + dx, e.r + dy) &&
-                  !(
-                    dx === -e.dir[0] &&
-                    dy === -e.dir[1] &&
-                    DIRS.filter(([x, y]) => ok(e.c + x, e.r + y)).length > 1
-                  ),
-              );
-              if (!opts.length) return [-e.dir[0], -e.dir[1]] as Dir4;
-              if (Math.random() < 0.35) {
-                return opts.reduce((a, b) =>
-                  Math.hypot(e.c + b[0] - P.c, e.r + b[1] - P.r) < Math.hypot(e.c + a[0] - P.c, e.r + a[1] - P.r)
-                    ? b
-                    : a,
-                );
-              }
-              return opts[Math.floor(Math.random() * opts.length)];
-            });
-          const gp = pos(gh);
-          if (freeze <= 0 && inv <= 0 && Math.hypot(gp.x - pp.x, gp.y - pp.y) < CS * 0.62) {
-            if (ghostFree) {
-              ghostFree = false;
-              ctx.fx.burst(pp.x, pp.y, "#ffb55e", 16);
-              ctx.sfx("bad");
-            } // the first catch in a round is a warning
-            else ctx.hurt(pp.x, pp.y);
-            inv = 3;
-            freeze = 1.8;
-            ghosts.splice(ghosts.indexOf(gh), 1);
-            break;
-          }
-        }
-      },
-      draw(g) {
-        backdrop(g, ctx.W, ctx.H, "night", ctx.t);
-        rr(g, X0 - 14, Y0 - 14, N * CS + 28, N * CS + 28, 26);
-        g.fillStyle = "#100e30";
-        g.fill();
-        g.strokeStyle = "#6a5acd";
-        g.lineWidth = 4;
-        g.stroke();
-        for (let r = 0; r < N; r++)
-          for (let c = 0; c < N; c++) {
-            const x = X0 + c * CS,
-              y = Y0 + r * CS;
-            if (!open[r][c]) {
-              g.fillStyle = lin(g, x, y, x, y + CS, [
-                [0, "#3b3a8c"],
-                [1, "#24235f"],
-              ]);
-              g.beginPath();
-              g.roundRect(x + 2, y + 2, CS - 4, CS - 4, 10);
-              g.fill();
-            }
-          }
-        g.fillStyle = "#ffe9a8";
-        for (const k of pellets) {
-          const c = k % N,
-            r = Math.floor(k / N);
-          g.beginPath();
-          g.arc(X0 + c * CS + CS / 2, Y0 + r * CS + CS / 2, 4.5, 0, 6.283);
-          g.fill();
-        }
-        for (const gh of ghosts) {
-          const { x, y } = pos(gh),
-            col = cols[ghosts.indexOf(gh) % 3];
-          g.save();
-          g.translate(x, y + 2);
-          g.fillStyle = col;
-          g.beginPath();
-          g.arc(0, -4, 19, Math.PI, 0);
-          g.lineTo(19, 18);
-          for (let i = 0; i < 4; i++)
-            (g.lineTo(19 - (i + 0.5) * 9.5, 12 + (i % 2 ? 0 : 7)), g.lineTo(19 - (i + 1) * 9.5, 18));
-          g.closePath();
-          g.fill();
-          g.fillStyle = "#fff";
-          g.beginPath();
-          g.arc(-7, -5, 6, 0, 6.283);
-          g.arc(7, -5, 6, 0, 6.283);
-          g.fill();
-          g.fillStyle = "#1d2a6b";
-          g.beginPath();
-          g.arc(-6 + gh.dir[0] * 2, -4 + gh.dir[1] * 2, 3, 0, 6.283);
-          g.arc(8 + gh.dir[0] * 2, -4 + gh.dir[1] * 2, 3, 0, 6.283);
-          g.fill();
-          g.restore();
-        }
-        for (const it of items)
-          if (!it.gone)
-            ctx.item(g, it.w, rd.mode, X0 + it.c * CS + CS / 2, Y0 + it.r * CS + CS / 2, 58, {
-              hl: ctx.hintOn && it.w.id === rd.target.id ? 1 : 0,
-            });
-        const pp = pos(P);
-        if (inv <= 0 || Math.floor(ctx.t * 12) % 2 === 0)
-          person(g, pp.x, pp.y + 24, 0.4, look(), ctx.t, {
-            walk: P.nc !== P.c || P.nr !== P.r ? 1 : 0,
-            face: P.dir[0] || 1,
-          });
-      },
-      hint() {
-        ctx.sfx("flip");
-      },
-      dir(d) {
-        reverse = true;
-        want = d === "up" ? [0, -1] : d === "down" ? [0, 1] : d === "left" ? [-1, 0] : [1, 0];
-      },
-      dbg: () => ({
-        c: P.c,
-        r: P.r,
-        nc: P.nc,
-        nr: P.nr,
-        t: +P.t.toFixed(2),
-        want,
-        target: rd.target.es,
-        items: items.filter((i) => !i.gone).map((i) => [i.c, i.r, i.w.es]),
-        ghosts: ghosts.map((q) => [q.c, q.r]),
-      }),
-      solve() {
-        if (wait > 0) return;
-        const t = items.find((i) => i.w.id === rd.target.id && !i.gone);
-        if (!t) return;
-        // Commit to a junction once a turn has been queued. Reversing each
-        // frame when danger moves can leave the runner bouncing in one cell.
-        const danger = (c: number, r: number) =>
-          ghosts.some(
-            (gh) => Math.abs(gh.c - c) + Math.abs(gh.r - r) <= 2 || Math.abs(gh.nc - c) + Math.abs(gh.nr - r) <= 1,
-          );
-        const wrong = (c: number, r: number) =>
-          items.some((i) => !i.gone && i.w.id !== rd.target.id && i.c === c && i.r === r);
-        let { d, from } = bfs(P.nc, P.nr, (c, r) => danger(c, r) || wrong(c, r));
-        if (d[t.r][t.c] < 0) ({ d, from } = bfs(P.nc, P.nr, wrong));
-        if (d[t.r][t.c] < 0) ({ d, from } = bfs(P.nc, P.nr));
-        if (d[t.r][t.c] <= 0) return;
-        let cur: [number, number] = [t.c, t.r];
-        for (;;) {
-          const f = from.get(`${cur[0]},${cur[1]}`);
-          if (!f) break;
-          if (f[0] === P.nc && f[1] === P.nr) break;
-          cur = f;
-        }
-        if (cur[0] === P.c && cur[1] === P.r && P.t > 0) {
-          const back = bfs(P.c, P.r, wrong).d[t.r][t.c];
-          if (back < 0 || back >= d[t.r][t.c]) return;
-        }
-        want = [Math.sign(cur[0] - P.nc), Math.sign(cur[1] - P.nr)] as Dir4;
-      },
-    };
+  goal: 3,
+  howto: {
+    es: "Recoge todos los puntos. La fruta nombrada invierte la persecución.",
+    en: "Eat every dot. Named fruit turns hunters into prey.",
   },
+  make: (c) => guided(c,"comecocos",()=>chase(c, true)),
 };
+const N = 13,
+  dirs: Dir[] = ["left", "up", "down", "right"],
+  delta = [-1, -N, N, 1],
+  start = 162;
+const X = (a: number) => 60 + 50 * (a % N),
+  Y = (a: number) => 220 + 50 * Math.floor(a / N);
+function label(g: G, t: string, x: number, y: number, size = 26, col = "#fff5d6") {
+  g.font = "900 " + size + "px system-ui";
+  g.textAlign = "center";
+  g.textBaseline = "middle";
+  g.fillStyle = col;
+  g.fillText(t, x, y);
+}
+type Hunter = { a: number; from: number; retreat: number; eye?: number; pause?: boolean };
+export function chase(c: GameCtx, radio = false) {
+  c.manualEnd = true;
+  const level = (c as GameCtx & { level?: number }).level ?? 1;
+  const dots = new Set<number>(),
+    stars = new Set<number>(),
+    roads: number[][] = [],
+    dist: number[][] = [];
+  const hunters: Hunter[] = [];
+  let map = 1,
+    t = 0,
+    a = start,
+    from = start,
+    d = -1,
+    want = -1,
+    elapsed = 0,
+    enemyT = 0,
+    fright = 0,
+    grace = 0,
+    wait = 0,
+    dead = false,
+    streak = 0,
+    points = 0,
+    steps = 0,
+    tunnels = 0,
+    chain = 0,
+    eaten = 0;
+  const rate = 0.205,
+    slow = () => (fright ? 0.4 : 0.36 - level * 0.008);
+  const traits = ["te persigue", "te espera", "te rodea", "se aleja"],
+    palette = ["#ff7856", "#fe84ba", "#8deaff", "#ffce59"];
+  const quadrant = (i: number) => +(i % 13 >= 6) + 2 * +(i >= 84);
+  let bonus = 0,
+    appear = 0,
+    perfect = true,
+    runner = 0,
+    mode = false;
+  function reset() {
+    a = from = start;
+    want = d = -1;
+    elapsed = enemyT = fright = 0;
+    grace = 2;
+    dead = false;
+    hunters.splice(0, hunters.length, ...[6, 84, 0, 12].map((a) => ({ a, from: a, retreat: 0 })));
+  }
+  function open(n: number) {
+    if (n < 0 || n >= N * N) return false;
+    const x = n % N,
+      r = Math.floor(n / N);
+    if (r % 2 === 0 || x === 0 || x === 12) return true;
+    if (x === 6) return r !== 3 && r !== 9;
+    return x % 2 === 0 && (x + r + map + level) % 3 !== 0;
+  }
+  let call: Round | undefined,
+    fruit: number[] = [],
+    delay = 2;
+  function drop(dt: number) {
+    if (!radio || call || c.progress >= Math.ceil((c.goal * map) / 2)) return;
+    delay -= dt;
+    if (delay > 0) return;
+    const options = [30, 34, 54, 62, 108, 112, 132, 140, 80, 88, 4, 8, 158, 166];
+    fruit = options.filter((b) => dist[a][b] >= 4 && dist[a][b] <= 8).sort((m, n) => dist[a][m] - dist[a][n]);
+    const u = fruit[0],
+      v = fruit.find((b) => dist[u][b] >= 5);
+    if (u === undefined || v === undefined) return;
+    fruit = [u, v];
+    call = c.round(2);
+  }
+  function collect() {
+    if (!call || !fruit.includes(a)) return;
+    const w = call.target,
+      ok = call.options[fruit.indexOf(a)] === w;
+    c.answer(ok, X(a), Y(a), undefined, true);
+    c.setPrompt({ say: w.es, es: w.es, en: w.en, emoji: w.emoji });
+    if (ok) {
+      fright = 8;
+      chain = 0;
+      points += 500;
+      streak++;
+    } else {
+      points += 25;
+      streak = 0;
+    }
+    call = undefined;
+    delay = 3;
+  }
+  function setup() {
+    call = undefined;
+    delay = 2;
+    reset();
+    bonus = appear = 0;
+    perfect = true;
+    runner = 0;
+    mode = false;
+    if (map === 2 && radio) c.say(T.bigMaze);
+    dots.clear();
+    stars.clear();
+    t = 0;
+    for (let n = 0; n < N * N; n++) {
+      roads[n] = [];
+      if (!open(n)) continue;
+      if (n !== start) dots.add(n);
+      for (let i = 0; i < 4; i++) {
+        let b = n + delta[i];
+        if (Math.abs((b % N) - (n % N)) > 1) b = n === 78 ? 90 : n === 90 ? 78 : -1;
+        roads[n][i] = open(b) ? b : -1;
+      }
+    }
+    for (const n of map === 1 ? [0, 12, 156, 168, 78, 90] : [0, 12, 156, 168]) stars.add(n);
+    for (let n = 0; n < 169; n++) {
+      const row = (dist[n] = Array(169).fill(999));
+      row[n] = 0;
+      const q = [n];
+      for (const u of q)
+        for (const b of roads[u])
+          if (b >= 0 && row[b] === 999) {
+            row[b] = row[u] + 1;
+            q.push(b);
+          }
+    }
+  }
+  setup();
+  function catchUp() {
+    if (wait || grace > 0) return;
+    for (const h of hunters) {
+      if (h.retreat || h.a !== a) continue;
+      if (fright) {
+        const k = Math.min(chain++, 3);
+        points += 200 * 2 ** k;
+        h.eye = a;
+        if (radio) c.say([T.twoHundredA, T.fourMaze, T.eightMaze, T.sixteenMaze][k]);
+        h.retreat = 3.4;
+        h.a = h.from = 84;
+        c.sfx("good");
+      } else {
+        perfect = false;
+        runner = 0;
+        dead = true;
+        wait = 1.15;
+        c.hurt(X(a), Y(a));
+        return;
+      }
+    }
+  }
+  function move() {
+    if (want >= 0 && roads[a][want] >= 0) {
+      d = want;
+      want = -1;
+    }
+    if (d < 0 || roads[a][d] < 0) {
+      from = a;
+      d = -1;
+      return;
+    }
+    from = a;
+    a = roads[a][d];
+    steps++;
+    if (Math.abs(a - from) === 12) tunnels++;
+    if (dots.delete(a)) {
+      eaten++;
+      points += 10;
+      if (++runner % 24 === 0) {
+        points += 120;
+        grace = Math.max(grace, 1.5);
+        c.fx.popup(X(a), Y(a), "+120", "#fff");
+      }
+      c.sfx("tick");
+    }
+    if (bonus > 0 && a === 110) {
+      bonus = 0;
+      points += 600;
+      fright = Math.max(fright, 3);
+      c.sfx("good");
+    }
+    collect();
+    if (stars.delete(a)) {
+      fright = Math.max(3.7, 6.5 - 0.18 * level - map * 0.35);
+      chain = 0;
+      c.sfx("jump");
+    }
+    if (!dots.size) {
+      if (perfect) c.extraCoins += 3;
+      wait = 1.5;
+      c.sfx("good");
+      return;
+    }
+    catchUp();
+  }
+  function hunt() {
+    for (let i = 0; i < hunters.length; i++) {
+      const h = hunters[i];
+      if (h.retreat) continue;
+      if ((h.a === 78 || h.a === 90) && !h.pause) {
+        h.pause = true;
+        h.from = h.a;
+        continue;
+      }
+      h.pause = false;
+      let target = a;
+      if (i === 1 && d >= 0) for (let j = 0; j < 4 && roads[target][d] >= 0; j++) target = roads[target][d];
+      if (i === 2) {
+        const flank = a % 13 < 6 ? 12 : 0;
+        target = flank + 13 * (Math.floor(a / 26) * 2);
+      }
+      if (i === 3 && dist[h.a][a] < 5) target = 168;
+      if (t % 15 > 10) target = [156, 12, 168, 0][i];
+      let best = Infinity,
+        to = h.from;
+      for (const b of roads[h.a]) {
+        if (b < 0 || b === h.from) continue;
+        const cost = fright ? -dist[b][a] : dist[b][target];
+        if (cost < best) {
+          best = cost;
+          to = b;
+        }
+      }
+      h.from = h.a;
+      h.a = to;
+    }
+    catchUp();
+  }
+  function input(i: number) {
+    if (!wait && i >= 0 && i < 4) want = i;
+  }
+  function update(dt: number) {
+    if (c.over) return;
+    dt *= c.speed;
+    if (wait) {
+      wait = Math.max(0, wait - dt);
+      if (!wait) {
+        if (dead) reset();
+        else if (map === 2) c.finish(true);
+        else {
+          map++;
+          setup();
+        }
+      }
+      return;
+    }
+    t += dt;
+    drop(dt);
+    bonus -= dt;
+    if (mode !== t % 15 > 10) {
+      mode = !mode;
+      if (radio && !call) c.say(mode ? T.scatterMaze : T.huntMaze);
+    }
+    if (appear < 2 && t > 8 + appear * 14) {
+      bonus = 6;
+      appear++;
+      if (radio) c.say(appear === 1 ? T.cherryMaze : T.berryMaze);
+    }
+    grace = Math.max(0, grace - dt);
+    fright = Math.max(0, fright - dt);
+    for (const h of hunters) h.retreat = Math.max(0, h.retreat - dt);
+    elapsed += dt;
+    enemyT += dt;
+    if (elapsed >= rate) {
+      elapsed -= rate;
+      move();
+    }
+    if (!wait && enemyT >= slow()) {
+      enemyT -= slow();
+      hunt();
+    }
+    catchUp();
+  }
+  function solve() {
+    if (wait || c.over) return;
+    let best = Infinity,
+      turn = -1;
+    for (let i = 0; i < 4; i++) {
+      const b = roads[a][i];
+      if (b < 0) continue;
+      let cost = 999;
+      for (const n of dots) cost = Math.min(cost, dist[b][n] * 4);
+      if (call) {
+        const goal = fruit[call.options.indexOf(call.target)];
+        cost = dist[b][goal] * 4;
+        if (b !== goal && fruit.includes(b)) cost += 15;
+      }
+      if (b === from) cost += 2;
+      if (stars.has(b)) cost -= 12;
+      if (fright < 0.65 && grace < 0.5 && !stars.has(b))
+        for (const h of hunters)
+          if (!h.retreat) {
+            const away = dist[b][h.a];
+            cost += away === 0 ? 1000 : away === 1 ? 90 : away === 2 ? 9 : 0;
+          }
+      if (cost < best) {
+        turn = i;
+        best = cost;
+      }
+    }
+    input(turn);
+  }
+  function draw(g: G) {
+    g.fillStyle = "#0d132c";
+    g.fillRect(0, 0, 720, 1000);
+    label(g, "⚑ " + map + " / 2", 96, 172, 23);
+    label(g, String(points).padStart(6, "0"), 360, 172, 24, "#ffd271");
+    label(g, "● " + dots.size, 618, 172, 24);
+    const counts = [0, 0, 0, 0];
+    for (const h of hunters) counts[quadrant(h.a)]++;
+    const safe = counts.indexOf(Math.min(...counts));
+    for (let n = 0; n < 169; n++) {
+      if (!roads[n].length) {
+        slab(g, X(n) - 24, Y(n) - 24, 48, 48, map === 1 ? "#496cb7" : "#8562bd", 10);
+        slab(g, X(n) - 19, Y(n) - 19, 38, 38, "#192555", 8);
+      } else if (stars.has(n)) label(g, "★", X(n), Y(n), 42, "#ffde61");
+      else if (dots.has(n))
+        oval(g, X(n), Y(n), quadrant(n) === safe ? 7 : 5, 5, quadrant(n) === safe ? "#6fffff" : "#ffeaba");
+    }
+    if (call)
+      call.options.forEach((w, i) =>
+        c.item(g, w, call!.mode, X(fruit[i]), Y(fruit[i]), 57, { hl: +(c.hintOn && w === call!.target) }),
+      );
+    for (const u of [18, 702]) label(g, "↔", u, 520, 28, "#75ebd8");
+    label(g, "la casa", X(84), Y(84) + 23, 15);
+    if (bonus > 0) label(g, appear === 1 ? "🍒" : "🍓", X(110), Y(110), 37);
+    for (const u of [48, 672]) label(g, "túnel", u, 548, 15);
+    label(g, "por aquí", safe % 2 ? 540 : 180, safe < 2 ? 348 : 695, 17, "#75ffea");
+    label(g, mode ? T.scatterMaze : T.huntMaze, 360, 845, 17);
+    function render(n: number, prev: number, f: number) {
+      g.save();
+      const k = Math.abs(n - prev) === 12 ? 1 : Math.min(1, f);
+      g.translate(X(prev) + (X(n) - X(prev)) * k, Y(prev) + (Y(n) - Y(prev)) * k);
+    }
+    for (let i = 0; i < hunters.length; i++) {
+      const h = hunters[i];
+      if (h.retreat) {
+        const k = Math.min(1, (3.4 - h.retreat) / 1.9),
+          q = h.eye ?? 84;
+        label(g, "👀", X(q) + (X(84) - X(q)) * k, Y(q) + (Y(84) - Y(q)) * k, 19);
+        continue;
+      }
+      if (t < 3) label(g, traits[i], Math.max(71, Math.min(649, X(h.a))), Y(h.a) - 26, 17, palette[i]);
+      render(h.a, h.from, enemyT / slow());
+      const color = fright ? (fright < 1 && Math.sin(t * 24) > 0 ? "white" : "#5195ef") : palette[i];
+      for (let j = 0; j < 6; j++) {
+        g.rotate(Math.PI / 3);
+        line(g, 0, -10, 0, -24, color, 7);
+      }
+      oval(g, 0, 0, 19, 19, color);
+      oval(g, 0, 0, 12, 12, "#202346");
+      oval(g, i ? 4 : -4, -2, 6, 6, "#fff9d4");
+      g.restore();
+    }
+    render(a, from, elapsed / rate);
+    if (grace) ring(g, 0, 0, 23, "#78ffda");
+    if (dead) label(g, "✹", 0, 0, 53);
+    else {
+      if (d >= 0) g.rotate([Math.PI, -Math.PI / 2, Math.PI / 2, 0][d]);
+      oval(g, 0, 0, 20, 18, "#86f6b2");
+      oval(g, -11, -13, 10, 9, "#2fc2a0");
+      oval(g, 5, -6, 6, 6, "#193052");
+      line(g, 10, 7, 22, 6 + Math.sin(t * 33) * 4, "#144444", 4);
+    }
+    g.restore();
+    if (fright) line(g, 48, 854, 48 + fright * 78, 854, "#6cdbff", 6);
+    for (let i = 0; i < 4; i++) {
+      glass(g, 6 + i * 180, 868, 168, 121, want === i ? "#396e89" : "#26345d", 19);
+      label(g, "←↑↓→"[i], 90 + i * 180, 925, 54);
+    }
+  }
+  onSurge(c, () => { fright=8; });
+  return {
+    draw,
+    update,
+    solve,
+    dir(k: Dir) {
+      input(dirs.indexOf(k));
+    },
+    down(p: Pt) {
+      if (p.y >= 861) input(Math.floor(p.x / 180));
+    },
+    dbg: () => ({ a, d, from, want, steps, eaten, tunnels, dead, map, left: dots.size, fright, wait, points, streak }),
+  };
+}

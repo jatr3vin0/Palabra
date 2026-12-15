@@ -1,0 +1,204 @@
+// English play instructions for the arcade. No answers, audio or fixed lesson vocabulary.
+export const lessons = {
+  capsulas: [
+    "Fly through the canyon. Your ship fires on its own.",
+    "Fly into matching cargo",
+    "Chain matches for twin, triple and quad fire. A miss costs a heart and resets your wings. Dodge red shots and saws, then hit the open core.",
+  ],
+  defensor: [
+    "Fly low to lift a traveler, then slow down over a shelter.",
+    "Find the matching shelter",
+    "Deliver travelers before raiders take them. A delivery charges your pulse.",
+  ],
+  modulo: [
+    "Steer through gaps and use your pod to open narrow gates.",
+    "Swap to the matching side",
+    "Switch the pod to the called side. Launch it at the gate, then hit the exposed eye.",
+  ],
+  escuadron: [
+    "Weave through the diving ships and defeat their mothership.",
+    "Catch the matching pod",
+    "Fly into the right cargo for a laser. Shoot the matching captor to rescue your wingmate.",
+  ],
+  invasores: [
+    "Move beneath the fleet. Shoot through gaps in your cover.",
+    "Target the matching symbol",
+    "Stay by a called bunker to repair it. Clear the invaders before they reach you.",
+  ],
+  meteoros: [
+    "Turn and thrust to dodge drifting rocks. Shoot to split them.",
+    "Break the matching rock",
+    "Finish the fragments and avoid the saucer. Watch for rocks coming back from the opposite edge.",
+  ],
+  neon: [
+    "Move with the left stick and aim with the right. Stay away from the swarm.",
+    "Shoot the matching well",
+    "Collect gems and charge a pulse. Follow the final call to open the exit.",
+  ],
+  aviones: [
+    "Fly past enemy fire. Stop shooting around parachutists.",
+    "Fly into matching supplies",
+    "Center the sight on the matching target. Land on the marked section of the carrier.",
+  ],
+  rayo: [
+    "Dodge the streams of fire and power up your plane.",
+    "Catch the matching cargo",
+    "Red gives spread fire. Blue gives a beam. Follow the order on the boss cores.",
+  ],
+  campanas: [
+    "Fly underneath a cloud and bounce its bell to change the reward.",
+    "Catch the matching item",
+    "The right catch stuns the owl. Steer clear of hostile clouds.",
+  ],
+  tunel: [
+    "Slide along the rim to stop enemies climbing toward you.",
+    "Guard the matching lane",
+    "Park over the named channel for spread fire. Let hearts through and dive when the path turns green.",
+  ],
+  ciempies: [
+    "Dodge the crawling segments and clear a route through the garden.",
+    "Shoot the matching cap",
+    "Hit it twice, follow the key and look for the opening at the head.",
+  ],
+  excava: [
+    "Dig tunnels to the trapped miner. Face a pursuer and pump to stop it.",
+    "Dig to the matching supply",
+    "The right supply gives you a helmet. Take the miner to the top lift, clear enemies and return.",
+  ],
+  justa: [
+    "Flap to gain height. Be above your rival when you collide.",
+    "Dive onto the matching egg",
+    "Collect eggs before they hatch. Win each wave to reach the next arena.",
+  ],
+  piramide: [
+    "Hop between stones until the whole pyramid has changed color.",
+    "Use the matching rune",
+    "Activate it under your feet to freeze enemies. Escape on a disc if cornered.",
+  ],
+  hamburguesa: [
+    "Walk across each ingredient to drop it onto the stack below.",
+    "Finish the matching stack",
+    "The right order refills pepper. Stun pursuers and complete every stack.",
+  ],
+  pompas: [
+    "Blow bubbles around enemies and touch them before they escape.",
+    "Pop the matching bubble",
+    "Bounce on empty bubbles to reach high ledges. Watch the guardian’s color.",
+  ],
+  arcoiris: [
+    "Cast a rainbow, climb it and jump onto the next ledge.",
+    "Collect the matching gem",
+    "The right gem slows the danger. Climb above the tide and drop arcs on the guardian.",
+  ],
+  nieve: [
+    "Fire until an enemy turns into a snowball, then push it into the others.",
+    "Reach the matching crate",
+    "The right crate grants a shield. Avoid thawing enemies and clear the floor.",
+  ],
+  selva: [
+    "Run and jump across the ledges. Duck under beams.",
+    "Collect the matching pack",
+    "Follow the calls through the base. Line up with the right core and fire when it opens.",
+  ],
+  zona: [
+    "Steer your crosshair onto the ground targets. Release to strike.",
+    "Aim for the named station",
+    "Hit at least two stations and return to center. Strike the last core when it opens.",
+  ],
+  bombas: [
+    "Plant a spark, move out of its cross and trap the guards.",
+    "Collect the matching cargo",
+    "The right cargo lets you kick sparks. Clear the guards and reach the exit.",
+  ],
+  calle: [
+    "Hop one step at a time. Dodge traffic and ride the logs across.",
+    "Reach the matching bay",
+    "Avoid occupied bays and sinking turtles. Fill all five bays twice.",
+  ],
+  piedras: [
+    "Hold to aim your jump. Release to land on the next stone.",
+    "Land on the named stone",
+    "A match saves your checkpoint. Cross the river without falling in.",
+  ],
+  escalada: [
+    "You bounce automatically. Steer onto the next platform.",
+    "Land on the matching ledge",
+    "A wrong landing brings a gust. Avoid cracked platforms and reach the summit.",
+  ],
+  carriles: [
+    "Switch lanes, jump over pits and duck under branches.",
+    "Move to the matching lane",
+    "Follow the calls through the obstacles and stay on the path to the finish.",
+  ],
+  vuelo: [
+    "Tap to flap. Let go to descend between the gates.",
+    "Fly through the right feather",
+    "Stay near the middle of gold rings and fly past the flags to the final perch.",
+  ],
+  serpiente: [
+    "Turn before the wall and avoid your growing tail.",
+    "Eat the matching fruit",
+    "Reach the fruit goal, then follow the exit arrow.",
+  ],
+  comecocos: [
+    "Clear the dots while avoiding the four hunters.",
+    "Eat the matching fruit",
+    "Stars let you chase the hunters. Use the side tunnels to escape.",
+  ],
+  ladrillos: [
+    "Serve the ball and keep it bouncing off your paddle.",
+    "Catch the matching drop",
+    "A good catch powers up your paddle. Break the wall without losing the ball.",
+  ],
+  flipper: [
+    "Launch, then flip just before the ball rolls off either paddle.",
+    "Hit the matching bumper",
+    "Claim a lit match with the middle button. Keep the ball above the drain.",
+  ],
+  honda: [
+    "Pull the orb back, aim at a weak point and release.",
+    "Hit the named tower first",
+    "A first hit refunds your shot. Break all cyan crystals before you run out.",
+  ],
+  misiles: [
+    "Tap ahead of a falling comet so it enters the expanding blast.",
+    "Select the matching base",
+    "Chain blasts together. Keep a district standing through the last wave.",
+  ],
+  empuja: [
+    "Push crates onto both pads. Undo if a crate gets stuck.",
+    "Push the named crate to ★",
+    "The right crate opens a shortcut. Leave room to get behind the next box.",
+  ],
+  laberinto: [
+    "Find the keys, cross the gates and reach the top flag.",
+    "Pick up the matching key",
+    "The right key gives a shield. Avoid guards and rising water.",
+  ],
+  buscaminas: [
+    "Open safe tiles. Each number counts neighboring hazards.",
+    "Open the named beacon",
+    "The beacon gives time and clues. Flag mines, then tap a satisfied number to open its neighbors.",
+  ],
+  simon: [
+    "Watch the lights. Wait for the hand before repeating the pattern.",
+    "Remember the matching pad",
+    "A word replaces a flash. For a duet, play light then word. Reverse means play backwards.",
+  ],
+  adivina: [
+    "Spell the hidden Spanish word before the wolf reaches the gate.",
+    "Use the clue to spell it",
+    "Green letters are in place. Yellow letters belong elsewhere. Spend coins for clues.",
+  ],
+  crucigrama: [
+    "Pick a street and type the Spanish name of its picture.",
+    "Spell the street name",
+    "Crossing letters help the next street. Complete the grid and press Check.",
+  ],
+  ahorcado: [
+    "Pick letters to build a bridge before the water rises.",
+    "Spell the missing word",
+    "Correct consonants earn coins for vowels. Wrong guesses cost rope. Cross to rescue the traveler.",
+  ],
+} as const;
+export type LessonId = keyof typeof lessons;

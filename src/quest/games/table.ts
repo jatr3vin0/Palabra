@@ -1,129 +1,538 @@
-import { game, line, oval, ring, slab } from "./field";
+import { onSurge } from "./surge";
+import { guided } from "./coach";
+import { T } from "../spoken";
+import type { GameCtx, GameDef, Pt, Dir, Round } from "../engine";
 import { clamp } from "../draw";
-// Two return lanes feed the paddles. Compute the outgoing arc from the
-// chosen point; only an actual bumper contact counts.
-export const flipper = game(
-  "flipper",
-  "bumper-table",
-  "Mesa de estrellas",
-  "Star Table",
-  "🎱",
-  "Apunta al parachoques correcto y toca para activar las paletas.",
-  "Aim at the matching bumper and tap to flip.",
-  "night",
-  3,
-  (f, c) => {
-    let x = 285,
-      y = 540,
-      vx = 0,
-      vy = 0,
-      side = -1,
-      lift = 0,
-      aim = 360,
-      queued = false,
-      bounces = 0;
-    function flip(a: number) {
-      aim = clamp(a, 95, 625);
-      queued = true;
-    }
-    return {
-      reset() {
-        side = c.progress % 2 ? 1 : -1;
-        x = 360 + side * 85;
-        y = 525;
-        vx = vy = lift = bounces = 0;
-        queued = false;
-        aim = 360;
-        for (let i = 0; i < f.spots.length; i++) f.at(i, 133 + 227 * i, 345 + (i % 2) * 72);
-      },
-      tap(p) {
-        flip(p.x);
-      },
-      step(dt) {
-        lift = Math.max(0, lift - dt * 4);
-        for (let j = 0; j < 4; j++) {
-          const h = dt / 4;
-          vy += 1150 * h;
-          x += vx * h;
-          y += vy * h;
-          if (x < 69 || x > 651) {
-            x = clamp(x, 69, 651);
-            vx = -vx * 0.93;
-            c.sfx("tick");
-          }
-          if (y < 254) {
-            y = 254;
-            vy = Math.abs(vy) * 0.88;
-          }
-          if (y >= 808 && vy >= 0) {
-            if (Math.abs(x - 360) < 38) {
-              f.hurt(x, 865);
-              return;
-            }
-            side = x < 360 ? -1 : 1;
-            y = 808;
-            vy = vx = 0;
-            if (queued) {
-              const time = 0.62;
-              vx = (aim - x) / time;
-              vy = (342 - y) / time - 575 * time;
-              lift = 1;
-              queued = false;
-              c.sfx("jump");
-            }
-          }
-          for (let i = 0; i < f.spots.length; i++) {
-            const q = f.spots[i];
-            if (Math.hypot(x - q.x, y - q.y) < 84) {
-              f.answer(i);
-              return;
-            }
-          }
-          for (let k = -1; k <= 1; k += 2) {
-            const dx = x - 360 - k * 224,
-              dy = y - 596,
-              r = Math.hypot(dx, dy);
-            if (r >= 49 || !r) continue;
-            const v = (dx * vx + dy * vy) / r;
-            if (v < 0) {
-              vx -= (2 * dx * v) / r;
-              vy -= (2 * dy * v) / r;
-              bounces++;
-              c.sfx("pop");
-            }
-          }
-        }
-      },
-      paint(g) {
-        slab(g, 29, 210, 662, 758, "#35508a", 80);
-        slab(g, 46, 227, 628, 722, "#10213b", 65);
-        for (let k = -1; k <= 1; k += 2) {
-          const a = 360 + k * 224;
-          oval(g, a, 596, 36, 36, "#ac66d6");
-          ring(g, a, 596, 27, "#ffc8ff");
-          line(g, 360 + k * 295, 670, 360 + k * 195, 779, "#6dfde1", 12);
-          const b = 360 + k * 184,
-            z = 360 + k * 45,
-            H = 844 - (k === side ? lift : 0) * 111;
-          line(g, b, 803, z, H, "#ffaf4c", 35);
-          line(g, b, 796, z, H - 7, "#ffed92", 10);
-          oval(g, b, 804, 12, 12, "#413354");
-        }
-        for (let i = 0; i < f.spots.length; i++) {
-          const p = f.spots[i];
-          oval(g, p.x, p.y, 79, 79, "#255685");
-          ring(g, p.x, p.y, 74, "#51ebdc");
-          ring(g, p.x, p.y, 63, "#fdce63");
-          f.item(g, i, 78);
-        }
-        if (queued) line(g, x, y, aim, 342, "#ffed9280", 4);
-        oval(g, x, y, 19, 19, "#98afc9");
-        oval(g, x - 5, y - 6, 9, 9, "white");
-      },
-      auto(i) {
-        flip(f.spots[i].x);
-      },
-      debug: () => ({ x, y, vx, vy, bounces }),
-    };
+import { glass, actor, line, slab, ring, oval, type G } from "./field";
+export const flipper: GameDef = {
+  id: "flipper",
+  mechanic: "bumper-table",
+  name: { es: "Mesa de estrellas", en: "Star Table" },
+  icon: "🎱",
+  theme: "night",
+  goal: 3,
+  howto: {
+    es: "Usa las paletas. Asegura la bola al iluminarse el parachoques indicado.",
+    en: "Flip to light stars. Claim protection when the named bumper flashes.",
   },
-);
+  make: (c) => guided(c,"flipper",()=>table(c, true)),
+};
+type Rail = [number, number, number, number];
+const rails: Rail[] = [
+  [38, 337, 38, 692],
+  [38, 337, 147, 226],
+  [147, 226, 573, 226],
+  [573, 226, 682, 337],
+  [682, 337, 682, 692],
+  [38, 692, 153, 761],
+  [682, 692, 567, 761],
+  [105, 547, 105, 637],
+  [105, 637, 179, 680],
+  [179, 680, 105, 547],
+  [615, 547, 615, 637],
+  [615, 637, 541, 680],
+  [541, 680, 615, 547],
+];
+const slings = ["#f0689d", "#ffba64", "#65d6f2"];
+const pivots = [152, 568],
+  py = 768,
+  arm = 174,
+  R = 17;
+function label(g: G, t: string, x: number, y: number, size = 26, col = "#fff") {
+  g.font = "900 " + size + "px system-ui";
+  g.textAlign = "center";
+  g.textBaseline = "middle";
+  g.fillStyle = col;
+  g.fillText(t, x, y);
+}
+export function table(c: GameCtx, radio = false) {
+  c.manualEnd = true;
+  const level = (c as GameCtx & { level?: number }).level ?? 1;
+  let b = { x: 647, y: 657, vx: 0, vy: 0, spin: 0, angle: 0 };
+  const bumpers = [
+    { x: 202, y: 377 },
+    { x: 518, y: 377 },
+    { x: 360, y: 519 },
+  ];
+  const bats = [0, 1].map((i) => ({ side: i, angle: 0.38, omega: 0, hold: false, tap: 0 }));
+  const lamps = [0, 0, 0];
+  let parked = true,
+    time = 0,
+    delay = 0,
+    save = 0,
+    drains = 0,
+    bank = 0,
+    hits = 0,
+    last = -1,
+    flips = 0,
+    score = 0,
+    bonus = 0,
+    shake = 0,
+    tilt = 0,
+    clear = 0,
+    chain = 0,
+    launches = 0;
+  const quota = 5 + Math.floor(level / 4),
+    banks = 8;
+  let rescued = false;
+  let call: Round | undefined,
+    lit = -1,
+    charge = 0,
+    radioDelay = 0;
+  const multi: (typeof b)[] = [],
+    words: Round["target"][] = [],
+    letters = "LUNAS",
+    phrase = [T.firstEgg, T.thenT, T.finalT],
+    steps = ["puente", "puerta", "ciudad"];
+  let locks = 0,
+    mode = 0,
+    spell = 0,
+    mult = 1,
+    spin = 0,
+    kick = false,
+    magnet = true,
+    skill = false,
+    orbit = 0,
+    extra = false,
+    wordTick = 0,
+    slot = -1,
+    shieldHit = false;
+  const strength = () => Math.min(2, Math.floor(time * 1.9) % 3);
+  function grab() {
+    if (!parked && magnet && !tilt && b.y > 590) {
+      b.vy = -665;
+      b.vx = (360 - b.x) * 1.8;
+      magnet = false;
+      c.sfx("jump");
+    }
+  }
+  function tune() {
+    if (!radio || c.progress >= c.goal) return;
+    call = c.round(3);
+    lit = -1;
+    charge = 0;
+  }
+  tune();
+  function claim() {
+    if (!call || lit < 0 || charge <= 0) return;
+    const w = call.target,
+      ok = call.options[lit] === w,
+      p = bumpers[lit];
+    c.answer(ok, p.x, p.y, undefined, true);
+    c.setPrompt({ say: w.es, es: w.es, en: w.en, emoji: w.emoji });
+    if (ok) {
+      words.push(w);
+      score += 750;
+      save = Math.max(save, 10);
+      c.fx.burst(p.x, p.y, "#fff8bc", 15);
+    } else chain = 0;
+    call = undefined;
+    lit = -1;
+    charge = 0;
+    radioDelay = 0.6;
+  }
+  function launch() {
+    if (!parked || delay || clear || c.over) return;
+    b.x = 647;
+    b.y = 662;
+    b.vx = -16 - (launches % 5) * 7;
+    b.vy = -1150 - (launches % 3) * 19;
+    slot = strength();
+    skill = !!call && call.options[slot] === call.target;
+    if (skill) {
+      score += 300;
+      bonus = 1.1;
+      magnet = true;
+    }
+    b.vy -= slot * 12;
+    parked = false;
+    save = 4.6;
+    launches++;
+    c.sfx("jump");
+  }
+  function flip(i: number) {
+    if (parked) {
+      launch();
+      return;
+    }
+    if (tilt > 0) return;
+    bats[i].tap = 0.192;
+  }
+  function nudge() {
+    if (parked || delay || tilt > 0 || clear) return;
+    shake += 1;
+    if (radio) c.say(shake > 1.7 ? T.dangerT : T.watchBird);
+    if (shake > 2.55) {
+      tilt = 2.4;
+      shake = 0;
+      return;
+    }
+    b.vx += b.x < 360 ? 128 : -128;
+    b.vy -= 135;
+    c.sfx("tick");
+  }
+  // Resolve relative normal speed at a moving contact, then transfer a little spin.
+  function reflect(nx: number, ny: number, ux: number, uy: number, e: number, boost = 0) {
+    const vx = b.vx - ux,
+      vy = b.vy - uy,
+      vn = vx * nx + vy * ny;
+    if (vn >= 0) return false;
+    const rub = (vy * nx - vx * ny - b.spin * R) * 0.045;
+    b.vx += (-(1 + e) * vn + boost) * nx + rub * ny;
+    b.vy += (-(1 + e) * vn + boost) * ny - rub * nx;
+    b.spin += rub / R;
+    return true;
+  }
+  function segment(x: number, y: number, u: number, v: number, r: number, omega = 0, elasticity = 0.81) {
+    const dx = u - x,
+      dy = v - y;
+    const t = clamp(((b.x - x) * dx + (b.y - y) * dy) / (dx * dx + dy * dy), 0, 1);
+    const ax = x + dx * t,
+      ay = y + dy * t;
+    const d = Math.hypot(b.x - ax, b.y - ay);
+    if (d >= r + R || !d) return;
+    const nx = (b.x - ax) / d,
+      ny = (b.y - ay) / d;
+    b.x = ax + nx * (r + R + 0.02);
+    b.y = ay + ny * (r + R + 0.02);
+    if (reflect(nx, ny, -omega * (ay - y), omega * (ax - x), elasticity) && omega !== 0) {
+      flips++;
+      c.sfx("tick");
+    }
+  }
+  function light(i: number) {
+    lamps[i] = 0.32;
+    if (call && call.options[i] && !(charge > 0 && call.target === call.options[lit])) {
+      charge = 1.75;
+      lit = i;
+    }
+    if (i === 2 && flips) kick = true;
+    if (i === mode && flips) {
+      if (radio) c.say(phrase[mode]);
+      if (++mode === 3) {
+        score += 1500;
+        mode = 0;
+        magnet = true;
+        mult++;
+      }
+    }
+    if (i < 2 && flips && !multi.length) {
+      locks |= 1 << i;
+      if (locks === 3) {
+        locks = 0;
+        for (const side of [-1, 1])
+          multi.push({ x: 360 + side * 140, y: 295, vx: side * 236, vy: 326, angle: 0, spin: 1 });
+      }
+    }
+    if (multi.length && call?.options[i] === call?.target && call) score += 2200;
+    score += (100 + chain * 20) * mult;
+    c.fx.burst(b.x, b.y, slings[i], 7);
+    c.sfx("pop");
+    if (last === i) return;
+    last = i;
+    hits++;
+    chain++;
+    if (hits === quota) {
+      bank++;
+      hits = 0;
+      last = -1;
+      bonus = 1.8;
+      score += 500;
+      c.extraCoins += 2;
+      c.sfx("good");
+      if (bank === banks) clear = 1.5;
+    }
+  }
+  function physics(dt: number, other = false) {
+    if (!other)
+      for (const p of bats) {
+        p.tap -= dt;
+        const active = tilt <= 0 && (p.tap > 0 || p.hold || c.held(p.side ? "right" : "left"));
+        const next = clamp(p.angle + (active ? -9.4 : 5.5) * dt, -0.44, 0.38);
+        p.omega = (next - p.angle) / dt;
+        p.angle = next;
+      }
+    if (parked || delay || clear) return;
+    b.vy += dt * 974;
+    b.angle += dt * b.spin;
+    b.spin *= 1 - dt * 0.21;
+    const magnitude = Math.hypot(b.vx, b.vy);
+    if (magnitude > 1320) {
+      b.vx *= 1320 / magnitude;
+      b.vy *= 1320 / magnitude;
+    }
+    b.x += b.vx * dt;
+    b.y += b.vy * dt;
+    for (const row of rails) segment(row[0], row[1], row[2], row[3], 8);
+    for (const p of bats) {
+      const x = pivots[p.side],
+        sign = p.side === 0 ? 1 : -1;
+      segment(x, py, x + sign * arm * Math.cos(p.angle), py + arm * Math.sin(p.angle), 16, p.omega * sign, 0.61);
+    }
+    for (let i = 0; i < bumpers.length; i++) {
+      const a = bumpers[i],
+        dx = b.x - a.x,
+        dy = b.y - a.y,
+        d = Math.hypot(dx, dy);
+      if (d < 63 && d > 0) {
+        const nx = dx / d,
+          ny = dy / d;
+        b.x = a.x + 63 * nx;
+        b.y = a.y + 63 * ny;
+        if (reflect(nx, ny, 0, 0, 0.88, lamps[i] > 0 ? 0 : 255) && lamps[i] <= 0) light(i);
+      }
+    }
+    if (!other && flips) {
+      if (b.y < 323 && orbit <= 0) {
+        orbit = 1;
+        spin = (spin + 1) % 3;
+        if (!spin) extra = true;
+        score += 140;
+      }
+      const j = Math.round((b.x - 216) / 72);
+      if (Math.abs(b.y - 651) < 15 && j >= 0 && j < 5 && Math.abs(b.x - 216 - 72 * j) < 22 && !shieldHit) {
+        shieldHit = true;
+        spell = j === spell ? spell + 1 : 0;
+        if (spell === 5) {
+          mult++;
+          spell = 0;
+          c.sfx("good");
+        }
+      }
+      if (Math.abs(b.y - 651) > 26) shieldHit = false;
+      if (b.y > 813 && b.x < 330 && kick) {
+        b.vy = -810;
+        b.vx = 292;
+        kick = false;
+      }
+    }
+    if (b.y > 896 || b.x < 0 || b.x > 720) {
+      if (other) {
+        b.y = 1100;
+        return;
+      }
+      if (multi.length) {
+        Object.assign(b, multi.pop()!);
+        return;
+      }
+      if (extra && save <= 0) {
+        save = 0.5;
+        extra = false;
+      }
+      rescued = save > 0;
+      if (!rescued) {
+        c.hurt(360, 828);
+        drains++;
+        chain = 0;
+      } else c.sfx("flip");
+      wordTick = 0;
+      delay = 0.95 + Math.min(words.length, 6) * 0.7;
+      b.vx = b.vy = 0;
+    }
+  }
+  function tick(dt: number) {
+    if (c.over) return;
+    dt *= c.speed;
+    time += dt;
+    orbit -= dt;
+    charge -= dt;
+    radioDelay -= dt;
+    if (radio && !call && radioDelay <= 0 && !clear && c.progress < c.goal) tune();
+    save -= dt;
+    bonus -= dt;
+    tilt -= dt;
+    shake = Math.max(0, shake - dt * 0.61);
+    for (let i = 0; i < 3; i++) lamps[i] -= dt;
+    if (clear) {
+      clear -= dt;
+      if (clear <= 0) c.finish(true);
+      return;
+    }
+    if (delay) {
+      delay -= dt;
+      if (words.length && (wordTick -= dt) <= 0) {
+        const w = words.shift()!;
+        wordTick = 0.7;
+        score += 200 * mult;
+        c.fx.popup(360, 559, (w.emoji ?? "") + " " + w.es + " +" + 200 * mult, "#fff");
+        if (radio) c.say(w.es);
+      }
+      if (delay <= 0) {
+        delay = 0;
+        parked = true;
+        b.x = 647;
+        b.y = 662;
+        if (rescued) {
+          launch();
+          save = 0;
+          rescued = false;
+        }
+      }
+      return;
+    }
+    const steps = Math.ceil(dt * 300);
+    for (let k = 0; k < steps; k++) {
+      physics(dt / steps);
+      const main = b;
+      for (let i = multi.length - 1; i >= 0; i--) {
+        b = multi[i];
+        physics(dt / steps, true);
+        if (b.y > 999) multi.splice(i, 1);
+      }
+      b = main;
+    }
+  }
+  function pilot() {
+    if (clear || delay) return;
+    if (parked) {
+      launch();
+      return;
+    }
+    if (call && charge > 0 && call.target === call.options[lit]) claim();
+    const soon = b.y + Math.max(0, b.vy) * 0.098;
+    if (soon > 709 && b.y < 832 && b.vy > 0) {
+      flip(b.x < 360 ? 0 : 1);
+      if (Math.abs(b.x - 360) < 49) nudge();
+    } else if (b.y > 640 && Math.hypot(b.vx, b.vy) < 85 && shake < 1) nudge();
+  }
+  function draw(g: G) {
+    g.fillStyle = "#14142c";
+    g.fillRect(0, 0, 720, 1000);
+    for (let i = 0; i < 90; i++)
+      oval(g, 64 + ((i * 163) % 590), 233 + ((i * 137) % 535), 2 + (i % 2), 2 + (i % 2), "#a984f155");
+    for (let i = 0; i < 3; i++) ring(g, 360, 475, 137 + i * 39, "#7961c42c");
+    for (let i = 0; i < rails.length; i++) {
+      const r = rails[i];
+      line(g, r[0], r[1], r[2], r[3], "#323360", 24);
+      line(g, r[0], r[1], r[2], r[3], i < 7 ? "#68dcd6" : "#d576dc", 8);
+    }
+    slab(g, 0, 162, 720, 56, "#242141", 0);
+    label(g, "★ " + bank + " / " + banks, 102, 190);
+    label(g, String(score).padStart(6, "0"), 333, 190, 29, "#ffe59a");
+    label(g, "× " + chain, 599, 190);
+    for (let i = 0; i < quota; i++)
+      label(g, "★", 360 + (i - (quota - 1) / 2) * 47, 271, 35, i < hits ? "#ffe46d" : "#554980");
+    for (let i = 0; i < 3; i++) {
+      const a = bumpers[i],
+        x = a.x,
+        y = a.y;
+      oval(g, x, y, 53, 53, "#131937");
+      ring(g, x, y, 47 + (lamps[i] > 0 ? 6 : 0), slings[i]);
+      oval(g, x, y, 37, 37, lamps[i] > 0 ? "#fff7cf" : "#33375d");
+      const w = call?.options[i];
+      if (call && w) c.item(g, w, call.mode, x, y, 72, { hl: +(c.hintOn && w === call.target) });
+      else label(g, "✦", x, y, 42, slings[i]);
+      if (charge > 0 && lit === i) ring(g, x, y, 64, "#ffdf78", charge / 1.75);
+    }
+    if (parked && call)
+      call.options.forEach((w, i) => {
+        label(g, w.es, 180 * i + 180, 310, 16, i === strength() ? "#ffdc62" : "#a6b8d6");
+      });
+    for (let j = 0; j < 5; j++) label(g, letters[j], 216 + j * 72, 651, 22, j < spell ? "#5cfbbc" : "#d8a2ff");
+    for (let i = 0; i < 2; i++)
+      label(g, i ? T.moonL : T.sunT, 202 + i * 316, 455, 17, locks & (1 << i) ? "#f7e768" : "#fff");
+    label(g, phrase[mode] + " · " + steps[mode] + " ×" + mult, 360, 593, 19);
+    label(g, kick ? "escudo" : "fuera", 171, 818, 20);
+    label(g, magnet ? T.grabT : "—", 555, 816, 20);
+    label(g, ["🍎 manzana", "🍐 pera", "🌙 luna"][spin], 360, 351, 18);
+    for (const a of multi) oval(g, a.x, a.y, 17, 17, "#ffd979");
+    if (save > 0 || tilt > 0 || bonus > 0)
+      label(
+        g,
+        tilt > 0 ? "TILT" : bonus > 0 ? (skill ? "★ +300" : "BANK +500") : "SAVE " + Math.ceil(save),
+        360,
+        629,
+        26,
+        "#ffd560",
+      );
+    for (const p of bats) {
+      const x = pivots[p.side],
+        u = x + (p.side ? -1 : 1) * arm * Math.cos(p.angle),
+        v = py + arm * Math.sin(p.angle);
+      line(g, x, py, u, v, p.side ? "#dd65ae" : "#4c96ea", 32);
+      line(g, x, py - 5, u, v - 5, "#e8fdff", 8);
+      oval(g, x, py, 12, 12, "#fff3b8");
+    }
+    if (!delay) {
+      actor(g, b.x);
+      oval(g, b.x, b.y + 6, 19, 17, "#07091d");
+      oval(g, b.x, b.y, 17, 17, "#b7c5ff");
+      oval(g, b.x - 4, b.y - 5, 11, 10, "#fdfcff");
+      oval(g, b.x + 10 * Math.cos(b.angle), b.y + 10 * Math.sin(b.angle), 3, 3, "#8791ce");
+      g.restore();
+    }
+    for (let i = 0; i < 3; i++) {
+      const x = i * 240 + 120;
+      glass(g, x - 114, 877, 228, 114, i === 1 ? "#774869" : i ? "#983e77" : "#285793", 18);
+      label(g, i === 1 ? (parked ? "LAUNCH" : charge > 0 ? "CLAIM" : "NUDGE") : i ? "RIGHT" : "LEFT", x, 930, 29);
+    }
+    if (clear || delay) {
+      slab(g, 145, 403, 430, 80, "#1e2144");
+      label(g, clear ? "TABLE CLEAR" : rescued ? "BALL SAVED" : "DRAIN", 360, 443, 32);
+    }
+  }
+  function control(d: Dir) {
+    if (d === "up") {
+      if (parked) launch();
+      else grab();
+    } else if (d === "down") nudge();
+    else flip(d === "left" ? 0 : 1);
+  }
+  onSurge(c, () => { save=12; tilt=0; shake=0; });
+  return {
+    update: tick,
+    draw,
+    solve: pilot,
+    act() {
+      if (parked) launch();
+      else if (charge > 0) claim();
+      else nudge();
+    },
+    dir: control,
+    down(p: Pt) {
+      if (parked) {
+        launch();
+        return;
+      }
+      if (p.y > 770 && p.y < 862 && p.x > 460) {
+        grab();
+        return;
+      }
+      if (p.y > 865 && p.x >= 240 && p.x < 480) {
+        if (charge > 0) claim();
+        else nudge();
+        return;
+      }
+      const i = p.x < 360 ? 0 : 1;
+      flip(i);
+      bats[i].hold = true;
+    },
+    up() {
+      for (const p of bats) p.hold = false;
+    },
+    dbg: () => ({
+      b,
+      slot,
+      mode,
+      locks,
+      multi,
+      magnet,
+      bats,
+      bank,
+      hits,
+      last,
+      flips,
+      score,
+      drains,
+      parked,
+      save,
+      chain,
+      launches,
+      tilt,
+      time,
+      call,
+      charge,
+      lit,
+    }),
+  };
+}

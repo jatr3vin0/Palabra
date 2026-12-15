@@ -1,4 +1,3 @@
-import { game, oval, ring, runner, slab } from "./field";
 import { T } from "../spoken";
 import { backdrop, card, clamp, emoji, rr, shuffle, txt } from "../draw";
 import type { GameDef, Round } from "../engine";
@@ -265,90 +264,7 @@ export const bandejas: GameDef = {
   },
 };
 
-/* 16 ─ SIMÓN: watch the sequence of pictures, then repeat it ─────────────── */
-export const simon = game(
-  "simon",
-  "sequence-memory",
-  "Simón Dice",
-  "Simon Says",
-  "🧠",
-  "Repite los destellos y termina con la palabra que escuchaste.",
-  "Repeat the flashes and finish with the word you heard.",
-  "night",
-  4,
-  (f, c) => {
-    let index = 0,
-      playAt = 0,
-      last = -1,
-      light = 0,
-      replay = 0;
-    let pattern: number[] = [];
-    function show() {
-      index = 0;
-      last = -1;
-      light = 0;
-      replay = f.age;
-      playAt = f.age + 1.2 + pattern.length * 0.8;
-    }
-    function press(i: number) {
-      if (i < 0 || f.age < playAt || light > 0) return;
-      if (index === pattern.length) {
-        f.answer(i);
-        return;
-      }
-      if (pattern[index] !== i) {
-        c.sfx("bad");
-        show();
-        return;
-      }
-      last = i;
-      light = 0.22;
-      index++;
-      c.sfx("pop");
-    }
-    return {
-      reset() {
-        const n = Math.min(5, 2 + Math.floor(c.progress / 4) + Math.floor((c.goal - 8) / 4));
-        pattern = Array.from({ length: n }, () => Math.floor(Math.random() * f.spots.length));
-        for (let i = 0; i < f.spots.length; i++) f.at(i, 198 + 324 * (i % 2), 482 + 281 * Math.floor(i / 2));
-        show();
-      },
-      step(dt) {
-        light = Math.max(0, light - dt);
-        if (f.age >= playAt) { if (f.age-dt<playAt) {index=0;light=0;} return; }
-        const j = Math.floor((f.age - replay - 0.9) / 0.8);
-        if (j >= 0 && j < pattern.length && j !== index - 1) {
-          last = pattern[j];
-          index = j + 1;
-          light = 0.57;
-          c.sfx("tick");
-        }
-      },
-      paint(g) {
-        for (let j = 0; j <= pattern.length; j++)
-          oval(g, 360 + 52 * (j - pattern.length / 2), 268, 16, 16, j < index ? "#6af8ce" : "#7586ac");
-        for (let i = 0; i < f.spots.length; i++) {
-          const p = f.spots[i],
-            lit = last === i && light > 0;
-          slab(g, p.x - 132, p.y - 116, 264, 232, lit ? "#ffdb73" : "#354d75", 42);
-          if (index === pattern.length && f.age >= playAt) f.item(g, i, 106);
-          else {
-            ring(g, p.x, p.y, 65, lit ? "white" : "#9abbe4");
-            if (f.cursor === i || (c.hintOn && f.age >= playAt && pattern[index] === i))
-              ring(g, p.x, p.y, 88, "#ffdf70");
-          }
-        }
-      },
-      tap(p) {
-        press(f.near(p, 132));
-      },
-      auto(i) {
-        press(pattern[index] ?? i);
-      },
-      debug: () => ({ pattern, index, playAt }),
-    };
-  },
-);
+export { simon } from "./chimes";
 
 /* 17 ─ FRASES: put the words of a sentence in order ──────────────────────── */
 export const frases: GameDef = {
@@ -427,67 +343,6 @@ export const frases: GameDef = {
   },
 };
 
-/* 18 ─ PIEDRAS: hop across the swamp by tapping the numbers in order ─────── */
-export const piedras = game(
-  "piedras",
-  "ordered-stepping",
-  "Las Piedras del Pantano",
-  "Swamp Stepping Stones",
-  "🪨",
-  "Escucha y salta a la piedra correcta antes de que desaparezca.",
-  "Listen and jump to the matching stone before it sinks.",
-  "water",
-  3,
-  (f, c) => {
-    let jump = 0,
-      x = 360,
-      y = 893;
-    function leap(i: number) {
-      if (i < 0 || jump) return;
-      f.selected = i;
-      jump = 0.001;
-      c.sfx("jump");
-    }
-    return {
-      reset() {
-        jump = 0;
-        x = 360;
-        y = 893;
-        for (let i = 0; i < f.spots.length; i++) f.at(i, 123 + 237 * i, 400 + (i % 2) * 195);
-      },
-      step(dt) {
-        for (let i = 0; i < f.spots.length; i++) {
-          const p = f.spots[i];
-          p.x = 123 + 237 * i + 28 * Math.sin(f.age * 1.7 + i);
-          p.y = 395 + (i % 2) * 170 + 24 * Math.cos(i + f.age * 2) + Math.max(0, f.age - 6) * 95;
-        }
-        if (jump) {
-          jump = Math.min(1, jump + dt * 1.48);
-          const p = f.spots[f.selected];
-          x = 360 + (p.x - 360) * jump;
-          y = 893 + (p.y - 825) * jump - 160 * Math.sin(Math.PI * jump);
-          if (jump === 1) f.answer(f.selected);
-        } else if (f.age > 8.5) f.hurt(x, y);
-      },
-      paint(g) {
-        for (let i = 0; i < f.spots.length; i++) {
-          const p = f.spots[i];
-          oval(g, p.x, p.y + 79, 117, 42, "#c2ffff77");
-          oval(g, p.x, p.y + 66, 106, 52, "#45627a");
-          oval(g, p.x, p.y + 44, 105, 47, "#c5e1d4");
-          ring(g, p.x, p.y, 79, "#79ffdc", Math.max(0, 1 - f.age / 8.5));
-          f.item(g, i);
-        }
-        oval(g, 360, 930, 168, 59, "#337763");
-        runner(g, x, y, f.age);
-      },
-      tap(p) {
-        leap(f.near(p, 121));
-      },
-      auto: leap,
-      debug: () => ({ x, y, jump }),
-    };
-  },
-);
+export { piedras } from "./rapids";
 
 void clamp;
