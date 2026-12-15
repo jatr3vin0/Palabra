@@ -1,6 +1,6 @@
 import {mission,onSurge,tier} from "./review";
 import {runner,oval,line,slab,ring} from "./field";
-import { backdrop, card, clamp, emoji, txt } from "../draw";
+import { backdrop, card, clamp, txt } from "../draw";
 import type { GameCtx, GameDef, Round } from "../engine";
 import type { Word } from "../words";
 
@@ -264,12 +264,13 @@ export const tuberias: GameDef = mission({
 });
 
 /* ───────────────────────────── COMANDO ───────────────────────────── */
-export const comando: GameDef = {
+export const comando: GameDef = mission({
   id: "comando", mechanic: "run-and-gun", name: { es: "Comando Palabra", en: "Word Commando" }, icon: "🚀",
   howto: { es: "Los robots traen palabras. Toca para disparar al de la palabra correcta. Salta con ↑.", en: "Robots carry words. Tap to shoot the one with the right word. Jump with ↑." },
   goal: 7, theme: "desert", dpad: true,
   make(ctx: GameCtx) {
     const GROUND = 930;
+    const rank=tier(ctx);
     type Rb = { w: Word; x: number; y: number; vx: number; fly: boolean; dead: number; delay: number };
     const P = { x: 160, y: GROUND, vy: 0, inv: 0 };
     const bullets: Array<{ x: number; y: number; vx: number; vy: number; life: number }> = [];
@@ -277,10 +278,11 @@ export const comando: GameDef = {
     const spawn = () => {
       if (ctx.over) return;
       rd = ctx.round(4);
-      rb = rd.options.map((w: Word, i: number) => ({ w, x: 760, y: i % 2 ? 690 : GROUND, vx: -(70 + (i % 3) * 14) * ctx.speed, fly: i % 2 === 1, dead: 0, delay: i * 1.9 }));
+      rb = rd.options.map((w: Word, i: number) => ({ w, x: 760, y: i % 2 ? 690 : GROUND, vx: -(70 + (i % 3) * 14+rank*9), fly: i % 2 === 1, dead: 0, delay: i*(1.9-.2*rank) }));
     };
     spawn();
     const jump = () => { if (P.y >= GROUND - 0.5 && P.vy === 0) { P.vy = -700; ctx.sfx("jump"); } };
+    onSurge(ctx,()=>{P.inv=6;cool=0});
     const shoot = (to: { x: number; y: number }) => {
       if (ctx.over || wait > 0 || cool > 0) return;
       const mx = P.x + 40, my = P.y - 52;
@@ -307,7 +309,7 @@ export const comando: GameDef = {
           if (e.dead > 0) continue;
           if (e.delay > 0) { e.delay -= dt; continue; }
           e.x += e.vx * dt;
-          if (e.fly) e.y = 690 + Math.sin(ctx.t * 2 + e.x * 0.01) * 22;
+          if (e.fly) e.y = 690 + Math.sin(scroll/40 + e.x * 0.01) * (22+rank*12);
           // shot?
           for (let i = bullets.length - 1; i >= 0; i--) {
             const b = bullets[i];
@@ -315,14 +317,15 @@ export const comando: GameDef = {
               bullets.splice(i, 1);
               e.dead = 0.001;
               const ok = e.w.id === rd.target.id;
-              ctx.answer(ok, e.x, e.y - 40, e.w);
-              if (ok) { rb.forEach((o) => { if (!o.dead) o.dead = 0.001; }); wait = 1; }
+              ctx.answer(ok, e.x, e.y - 40, rd.target);
+              if (ok) { bullets.length=0;P.inv=2.8;rb.forEach((o) => { if (!o.dead) o.dead = 0.001; }); wait = 1; }
               break;
             }
           }
           if (e.dead > 0) continue;
           // reached the pilgrim
-          if (e.x < P.x + 46 && (e.fly ? P.y < 800 : P.y > GROUND - 60)) {
+          if(e.x< -50){e.x=780;e.delay=.8;continue}
+          if (Math.abs(e.x-P.x)<46 && (e.fly ? P.y < 800 : P.y > GROUND - 60)) {
             if (P.inv <= 0) { P.inv = 1.6; ctx.hurt(P.x, P.y - 50); }
             e.x = 780; e.delay = 0.8; // it walks back in again; never marked wrong
           }
@@ -337,13 +340,24 @@ export const comando: GameDef = {
         for (const e of rb) {
           if (e.delay > 0 || e.dead > 0.5) continue;
           g.save(); g.globalAlpha = e.dead > 0 ? 1 - e.dead * 2 : 1;
-          emoji(g, e.fly ? "🛸" : "🤖", e.x, e.y - 34, 74);
+          const X=e.x,Y=e.y-39;
+          if(e.fly){
+            oval(g,X,Y+14,51,12,"#102640");
+            oval(g,X,Y+25,32,5+4*Math.sin(scroll*.15),"#6de9ff");
+          }else{
+            for(let j=-1;j<=1;j+=2)slab(g,X+j*19-10,Y+10+j*4*Math.sin(scroll*.17),21,28,"#273354",7);
+          }
+          slab(g,X-34,Y-30,68,55,"#1b3047",13);
+          slab(g,X-29,Y-26,58,43,e.fly?"#519ebd":"#b57645",10);
+          slab(g,X-30,Y-16,50,17,"#081e38",7);oval(g,X-16,Y-8,8,6,"#ff754d");
+          line(g,X-17,Y+9,X+12,Y+9,"#d2f2ff",3);
           card(g, e.x - 48, e.y - 160, 96, 84, { fill: "#fff", fill2: "#e6f0ff", r: 14, glow: ctx.hintOn && e.w.id === rd.target.id ? "#ffd93d" : undefined });
           ctx.item(g, e.w, rd.mode, e.x, e.y - 118, 38);
           g.restore();
         }
         for (const b of bullets) { g.fillStyle = "#fff59d"; g.shadowColor = "#ffb300"; g.shadowBlur = 14; g.beginPath(); g.arc(b.x, b.y, 9, 0, 6.283); g.fill(); g.shadowBlur = 0; }
-        if (P.inv <= 0 || Math.floor(ctx.t * 12) % 2 === 0) emoji(g, "🧑‍🚀", P.x, P.y - 40, 72);
+        if (P.inv <= 0 || Math.floor(ctx.t * 12) % 2 === 0) runner(g,P.x,P.y,ctx.t,"#e69845");
+        if(P.inv>0)ring(g,P.x,P.y-44,58,"#8ffcff");
         if (ctx.t < 6) txt(g, "Toca para disparar", 360, 270, { size: 30, color: "#fff", stroke: "rgba(60,30,0,.7)", sw: 7 });
         void aim;
       },
@@ -364,4 +378,4 @@ export const comando: GameDef = {
       },
     };
   },
-};
+});
