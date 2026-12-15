@@ -1196,9 +1196,18 @@ export const comando: GameDef = mission({
               e.dead = 0.001;
               const ok = e.w.id === rd.target.id;
               ctx.answer(ok, e.x, e.y - 40, rd.target);
+              if (!ok) {
+                P.inv = 2.5;
+                bullets.length = 0;
+              }
               if (ok) {
                 bullets.length = 0;
                 P.inv = 2.8;
+                if (ctx.progress % 3 === 0 && shield < 2) {
+                  shield++;
+                  ctx.fx.popup(P.x, P.y - 145, "escudo +1", "#68ffef");
+                  ctx.fx.burst(P.x, P.y - 55, "#68ffef", 32);
+                }
                 rb.forEach((o) => {
                   if (!o.dead) o.dead = 0.001;
                 });
