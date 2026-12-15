@@ -5,8 +5,8 @@ about equally and no game repeats at neighbouring stations. Only adult-friendly 
 import json, os, collections
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../.."))
 ST = json.load(open(f"{ROOT}/src/quest/data/stations.json"))["stations"]
-GENTLE = ["parejas", "conecta", "bandejas", "piedras", "simon", "deletrea", "frases", "ahorcado", "carrera", "laberinto", "empuja"]
-ACTION = ["invasores", "escuadron", "meteoros", "neon", "aviones", "rayo", "campanas", "modulo", "ladrillos", "calle", "serpiente", "escalada", "carriles", "honda", "comecocos", "vuelo", "ciempies", "tunel", "defensor", "capsulas", "aventura"]
+GENTLE = ["parejas", "conecta", "bandejas", "piedras", "simon", "deletrea", "frases", "ahorcado", "carrera", "laberinto", "empuja", "bloques", "columnas", "pildoras", "gemas", "burbujas"]
+ACTION = ["barriles", "tuberias", "comando", "invasores", "escuadron", "meteoros", "neon", "aviones", "rayo", "campanas", "modulo", "ladrillos", "calle", "serpiente", "escalada", "carriles", "honda", "comecocos", "vuelo", "ciempies", "tunel", "defensor", "capsulas", "aventura"]
 ANCHOR = {"match": "conecta", "balloons": "aviones", "stepping": "piedras", "village": "conecta", "climb": "escalada", "lanes": "carriles", "memory-seq": "simon", "sweep": "deletrea",
           "choice": "bandejas", "maze": "laberinto", "match3": "parejas", "catch": "ladrillos", "platformer": "aventura", "story": "parejas", "stealth": "calle", "boss": "escuadron",
           "fog": "laberinto", "court": "frases", "mine": "deletrea", "memory": "parejas", "runner": "carrera", "escape": "empuja", "feast": "bandejas", "market": "frases",

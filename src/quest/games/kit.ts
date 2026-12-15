@@ -31,3 +31,10 @@ export const wood = (g: CanvasRenderingContext2D, x: number, y: number, w: numbe
   g.fillStyle = lin(g, x, y, x, y + h, [[0, "#c8884a"], [1, "#8a5a2c"]]);
   g.fillRect(x, y, w, h);
 };
+/** QA bot only: the lane to stand in so a shot at `target` is not intercepted. Returns `target` when its lane is clear, else the emptiest lane. */
+export function freeLane(target: number, blockers: number[], lo: number, hi: number, gap = 72): number {
+  if (blockers.every((b) => Math.abs(b - target) >= gap)) return target;
+  let best = lo, bd = -1;
+  for (let x = lo; x <= hi; x += 12) { const d = Math.min(...blockers.map((b) => Math.abs(b - x)), 999); if (d > bd) { bd = d; best = x; } }
+  return best;
+}

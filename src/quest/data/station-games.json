@@ -46,30 +46,30 @@
  "monte-sinai": {
   "main": [
    "escalada",
-   "conecta",
-   "bandejas"
-  ],
-  "alt": [
-   "parejas",
-   "piedras"
-  ]
- },
- "puerta": {
-  "main": [
-   "carriles",
-   "simon",
-   "deletrea"
+   "columnas",
+   "pildoras"
   ],
   "alt": [
    "parejas",
    "conecta"
   ]
  },
+ "puerta": {
+  "main": [
+   "carriles",
+   "burbujas",
+   "parejas"
+  ],
+  "alt": [
+   "conecta",
+   "bandejas"
+  ]
+ },
  "interprete": {
   "main": [
    "simon",
-   "ahorcado",
-   "carriles"
+   "bandejas",
+   "calle"
   ],
   "alt": [
    "parejas",
@@ -79,8 +79,8 @@
  "sala-polvo": {
   "main": [
    "deletrea",
-   "laberinto",
-   "vuelo"
+   "simon",
+   "carriles"
   ],
   "alt": [
    "parejas",
@@ -90,19 +90,19 @@
  "cuarto-pasion": {
   "main": [
    "bandejas",
-   "parejas",
-   "defensor"
+   "frases",
+   "vuelo"
   ],
   "alt": [
-   "conecta",
-   "piedras"
+   "parejas",
+   "conecta"
   ]
  },
  "fuego-muro": {
   "main": [
    "laberinto",
-   "bandejas",
-   "invasores"
+   "carrera",
+   "defensor"
   ],
   "alt": [
    "parejas",
@@ -112,8 +112,8 @@
  "bano-jardin": {
   "main": [
    "parejas",
-   "simon",
-   "neon"
+   "empuja",
+   "barriles"
   ],
   "alt": [
    "conecta",
@@ -123,8 +123,8 @@
  "hombre-rastrillo": {
   "main": [
    "ladrillos",
-   "frases",
-   "campanas"
+   "columnas",
+   "invasores"
   ],
   "alt": [
    "parejas",
@@ -134,8 +134,8 @@
  "muro-salvacion": {
   "main": [
    "aventura",
-   "carrera",
-   "calle"
+   "gemas",
+   "neon"
   ],
   "alt": [
    "parejas",
@@ -145,309 +145,309 @@
  "cruz": {
   "main": [
    "parejas",
-   "empuja",
-   "carriles"
+   "conecta",
+   "campanas"
   ],
   "alt": [
-   "invasores",
-   "escuadron"
+   "barriles",
+   "tuberias"
   ]
  },
  "tres-durmientes": {
   "main": [
    "calle",
-   "conecta",
-   "vuelo"
+   "bandejas",
+   "serpiente"
   ],
   "alt": [
-   "invasores",
-   "escuadron"
+   "barriles",
+   "tuberias"
   ]
  },
  "colina": {
   "main": [
    "escalada",
-   "piedras",
-   "defensor"
+   "simon",
+   "carriles"
   ],
   "alt": [
-   "invasores",
-   "escuadron"
+   "barriles",
+   "tuberias"
   ]
  },
  "cenador-colina": {
   "main": [
    "parejas",
-   "deletrea",
-   "frases"
+   "frases",
+   "ahorcado"
   ],
   "alt": [
-   "invasores",
-   "escuadron"
+   "barriles",
+   "tuberias"
   ]
  },
  "paso-maul": {
   "main": [
    "escuadron",
-   "carrera",
-   "meteoros"
+   "laberinto",
+   "tunel"
   ],
   "alt": [
-   "invasores",
-   "neon"
+   "barriles",
+   "tuberias"
   ]
  },
  "leones": {
   "main": [
    "calle",
-   "empuja",
-   "rayo"
+   "bloques",
+   "aventura"
   ],
   "alt": [
-   "invasores",
-   "escuadron"
+   "barriles",
+   "tuberias"
   ]
  },
  "palacio": {
   "main": [
    "conecta",
-   "bandejas",
-   "ladrillos"
+   "pildoras",
+   "comando"
   ],
   "alt": [
-   "invasores",
-   "escuadron"
+   "barriles",
+   "tuberias"
   ]
  },
  "humillacion": {
   "main": [
    "escuadron",
-   "piedras",
-   "escalada"
+   "burbujas",
+   "meteoros"
   ],
   "alt": [
-   "invasores",
-   "meteoros"
+   "barriles",
+   "tuberias"
   ]
  },
  "sombra-muerte": {
   "main": [
    "laberinto",
-   "deletrea",
-   "comecocos"
+   "conecta",
+   "rayo"
   ],
   "alt": [
-   "invasores",
-   "escuadron"
+   "barriles",
+   "tuberias"
   ]
  },
  "cueva-valle": {
   "main": [
    "laberinto",
-   "ahorcado",
-   "tunel"
+   "piedras",
+   "ladrillos"
   ],
   "alt": [
-   "invasores",
-   "escuadron"
+   "barriles",
+   "tuberias"
   ]
  },
  "posada-gayo": {
   "main": [
    "bandejas",
-   "laberinto",
-   "aventura"
+   "deletrea",
+   "escalada"
   ],
   "alt": [
-   "invasores",
-   "escuadron"
+   "barriles",
+   "tuberias"
   ]
  },
  "feria": {
   "main": [
    "frases",
-   "parejas",
-   "meteoros"
+   "ahorcado",
+   "comecocos"
   ],
   "alt": [
-   "invasores",
-   "escuadron"
+   "barriles",
+   "tuberias"
   ]
  },
  "tribunal-feria": {
   "main": [
    "frases",
-   "rayo",
-   "campanas"
+   "tunel",
+   "defensor"
   ],
   "alt": [
-   "invasores",
-   "escuadron"
+   "barriles",
+   "tuberias"
   ]
  },
  "casa-mnason": {
   "main": [
    "conecta",
-   "calle",
-   "serpiente"
+   "barriles",
+   "tuberias"
   ],
   "alt": [
-   "invasores",
-   "escuadron"
+   "comando",
+   "invasores"
   ]
  },
  "mina-demas": {
   "main": [
    "deletrea",
-   "honda",
-   "comecocos"
+   "escuadron",
+   "meteoros"
   ],
   "alt": [
-   "invasores",
-   "escuadron"
+   "barriles",
+   "tuberias"
   ]
  },
  "pilar-sal": {
   "main": [
    "parejas",
-   "tunel",
-   "defensor"
+   "rayo",
+   "campanas"
   ],
   "alt": [
-   "invasores",
-   "escuadron"
+   "barriles",
+   "tuberias"
   ]
  },
  "rio-dios": {
   "main": [
    "piedras",
-   "invasores",
-   "escuadron"
+   "calle",
+   "serpiente"
   ],
   "alt": [
-   "meteoros",
-   "neon"
+   "barriles",
+   "tuberias"
   ]
  },
  "prado-atajo": {
   "main": [
    "carrera",
-   "aviones",
-   "rayo"
+   "honda",
+   "comecocos"
   ],
   "alt": [
-   "invasores",
-   "escuadron"
+   "barriles",
+   "tuberias"
   ]
  },
  "castillo-desesperacion": {
   "main": [
    "empuja",
-   "ladrillos",
-   "calle"
+   "tunel",
+   "defensor"
   ],
   "alt": [
-   "invasores",
-   "escuadron"
+   "barriles",
+   "tuberias"
   ]
  },
  "montes": {
   "main": [
    "frases",
-   "carriles",
-   "honda"
+   "barriles",
+   "tuberias"
   ],
   "alt": [
-   "invasores",
-   "escuadron"
+   "comando",
+   "invasores"
   ]
  },
  "precipicio-error": {
   "main": [
    "escalada",
-   "ciempies",
-   "tunel"
+   "escuadron",
+   "meteoros"
   ],
   "alt": [
-   "invasores",
-   "escuadron"
+   "barriles",
+   "tuberias"
   ]
  },
  "tumbas-cautela": {
   "main": [
    "laberinto",
-   "aventura",
-   "invasores"
+   "rayo",
+   "campanas"
   ],
   "alt": [
-   "escuadron",
-   "meteoros"
+   "barriles",
+   "tuberias"
   ]
  },
  "encrucijada-adulador": {
   "main": [
    "bandejas",
-   "neon",
-   "aviones"
+   "calle",
+   "serpiente"
   ],
   "alt": [
-   "invasores",
-   "escuadron"
+   "barriles",
+   "tuberias"
   ]
  },
  "tierra-encantada": {
   "main": [
    "carrera",
-   "modulo",
-   "ladrillos"
+   "honda",
+   "comecocos"
   ],
   "alt": [
-   "invasores",
-   "escuadron"
+   "barriles",
+   "tuberias"
   ]
  },
  "cenador-perezoso": {
   "main": [
    "calle",
-   "escalada",
-   "carriles"
+   "tunel",
+   "defensor"
   ],
   "alt": [
-   "invasores",
-   "escuadron"
+   "barriles",
+   "tuberias"
   ]
  },
  "beulah": {
   "main": [
    "parejas",
-   "simon",
-   "deletrea"
+   "frases",
+   "ahorcado"
   ],
   "alt": [
-   "invasores",
-   "escuadron"
+   "barriles",
+   "tuberias"
   ]
  },
  "rio-muerte": {
   "main": [
    "piedras",
-   "tunel",
-   "defensor"
+   "comando",
+   "invasores"
   ],
   "alt": [
-   "invasores",
-   "escuadron"
+   "barriles",
+   "tuberias"
   ]
  },
  "celeste": {
   "main": [
    "frases",
-   "invasores",
-   "escuadron"
+   "neon",
+   "aviones"
   ],
   "alt": [
-   "meteoros",
-   "neon"
+   "barriles",
+   "tuberias"
   ]
  }
 }

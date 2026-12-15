@@ -10,7 +10,7 @@
 import { backdrop, clamp, lin, txt } from "../draw";
 import type { GameCtx, GameDef, Round } from "../engine";
 import type { Word } from "../words";
-import { rand } from "./kit";
+import { freeLane, rand } from "./kit";
 
 type Style = "formation" | "drift" | "swarm";
 type En = { w: Word; x: number; y: number; vx: number; vy: number; hx: number; hy: number; ph: number; dead: number; mode: "form" | "dive" | "free"; t: number; sx: number; dir: number; rot: number; sides: number };
@@ -58,7 +58,7 @@ function shooter(o: {
           // --- the ship
           if (o.style === "formation") {
             ship.x = hx ? clamp(ship.x + hx * 760 * dt, 40, 680) : clamp(ship.x + clamp(ctx.ptr.x - ship.x, -1700 * dt, 1700 * dt), 40, 680);
-            if (cool <= 0) { cool = 0.26; fire(0, -1300); }
+            if (cool <= 0 && (hx !== 0 || Math.abs(ctx.ptr.x - ship.x) < 40)) { cool = 0.26; fire(0, -1300); } // fires only while lined up with your finger
           } else if (o.style === "drift") {
             ship.vx += hx * 700 * dt; ship.vy += hy * 700 * dt;
             const damp = Math.pow(0.55, dt); ship.vx *= damp; ship.vy *= damp;
@@ -196,7 +196,9 @@ function shooter(o: {
         up() { aiming = false; },
         solve() {
           const t = targetEn();
-          return t && wait <= 0 ? { x: t.x, y: o.style === "formation" ? 800 : t.y } : undefined;
+          if (!t || wait > 0) return undefined;
+          if (o.style !== "formation") return { x: t.x, y: t.y };
+          return { x: freeLane(t.x, alive().filter((e) => e !== t && e.y > t.y - 30).map((e) => e.x), 60, 660), y: 800 };
         },
         dbg() { const t = targetEn(); return { target: t && { x: t.x, y: t.y }, ship: { ...ship }, n: alive().length }; },
       };

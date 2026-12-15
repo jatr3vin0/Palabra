@@ -4,18 +4,27 @@ const { chromium } = require("playwright");
 const MOVE_ONLY = (process.env.MOVE_ONLY || "escuadron,meteoros,neon,aviones,rayo,campanas,modulo,capsulas,defensor,tunel,ciempies").split(","); // shooters steer by pointer and fire by themselves
 (async () => {
   const b = await chromium.launch();
-  const ctx = await b.newContext({ viewport: { width: 430, height: 900 }, hasTouch: false });
-  const page = await ctx.newPage();
   const errs = [];
-  page.on("pageerror", (e) => errs.push(String(e)));
-  page.on("console", (m) => { if (m.type() === "error" && !/404|voice|mp3/.test(m.text())) errs.push(m.text()); });
-  await page.goto("http://localhost:8123/index.html");
-  await page.waitForFunction(() => window.__quest);
-  await page.evaluate(() => { const s = window.__quest.save(); s.gender = "boy"; s.stage = 2; });
+  let ctx = null, page = null;
+  // a FRESH page for every game keeps one game's leftovers (timers, overlays, slowdown) from failing the next; FRESH=0 reuses one page.
+  const open = async () => {
+    if (ctx) await ctx.close();
+    ctx = await b.newContext({ viewport: { width: 430, height: 900 }, hasTouch: false });
+    page = await ctx.newPage();
+    page.on("pageerror", (e) => errs.push(String(e)));
+    page.on("console", (m) => { if (m.type() === "error" && !/404|voice|mp3/.test(m.text())) errs.push(m.text()); });
+    await page.goto("http://localhost:8123/index.html");
+    await page.waitForFunction(() => window.__quest);
+    await page.evaluate(() => { const s = window.__quest.save(); s.gender = "boy"; s.stage = 2; });
+  };
+  await open();
   for (const id of process.argv.slice(2)) {
-    await page.evaluate((id) => { window.__quest.closeAll(); window.__quest.play(id); }, id);
+    if (process.env.FRESH !== "0") await open();
+    await page.evaluate((id) => { window.__quest.closeAll(); if (id === "aventura") window.__quest.pickLevel(1, 1); else window.__quest.play(id); }, id);
     await page.waitForTimeout(800);
     const box = await page.evaluate(() => { const r = document.querySelector("canvas").getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height }; });
+    const top = await page.evaluate((b) => { const e = document.elementFromPoint(b.x + b.w / 2, b.y + b.h * 0.8); return e ? e.tagName + "." + String(e.className).slice(0, 60) + " " + (e.textContent || "").slice(0, 40) : null; }, box);
+    if (!/^CANVAS/.test(top || "")) console.log(id, "CANVAS COVERED BY", top);
     const toS = (p) => ({ x: box.x + (p.x / 720) * box.w, y: box.y + (p.y / 1000) * box.h });
     let t0 = Date.now(), done = false, last = null, down = false;
     while (Date.now() - t0 < 120000) {

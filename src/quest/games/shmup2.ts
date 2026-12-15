@@ -11,7 +11,7 @@
 import { backdrop, clamp, lin, rr, txt } from "../draw";
 import type { GameCtx, GameDef, Round } from "../engine";
 import type { Word } from "../words";
-import { rand } from "./kit";
+import { freeLane, rand } from "./kit";
 
 const TOP = 215, BOT = 985, R = 54;
 type Look = "plane" | "jet" | "bell" | "orb" | "capsule" | "lander";
@@ -63,7 +63,8 @@ function scroller(o: {
             ship.c = clamp(ship.c + (hy ? hy * 760 * dt : clamp(ptrC - ship.c, -1700 * dt, 1700 * dt)), TOP + 40, BOT - 50);
           }
           const rate = o.power ? Math.max(0.12, 0.3 - power * 0.03) : 0.26;
-          if (cool <= 0) {
+          // the ship only fires while it is lined up with your finger: sweeping across the lanes never sprays wrong words
+          if (cool <= 0 && (o.dir === "d" || hx !== 0 || hy !== 0 || Math.abs(ptrC - ship.c) < 40)) {
             cool = rate;
             const f = o.dir === "d" ? ship.face : vertical ? -1 : 1;
             if (o.dir === "d") shoot(f, 0);
@@ -84,7 +85,7 @@ function scroller(o: {
           }
           // --- shots meet words
           for (const b of bu) for (const e of en) {
-            if (e.dead || e.delay > 0 || b.life <= 0) continue;
+            if (e.dead || e.delay > 0 || b.life <= 0 || (vertical ? e.a < TOP + 20 : e.a > 660)) continue; // not hittable until fully on screen
             const p = xy(e.a, e.c), q = xy(b.a, b.c);
             if (Math.hypot(p.x - q.x, p.y - q.y) > R) continue;
             b.life = 0; e.dead = 0.001;
@@ -156,7 +157,15 @@ function scroller(o: {
           const t = target();
           if (!t || t.delay > 0 || wait > 0) return undefined;
           const p = xy(t.a, t.c);
-          return o.dir === "d" ? { x: ship.a + Math.sign(t.a - ship.a || 1) * 200, y: p.y } : p;
+          if (o.dir === "d") {
+            const side = Math.sign(t.a - ship.a || 1);
+            const inWay = alive().filter((e) => e !== t && e.delay <= 0 && Math.sign(e.a - ship.a || 1) === side && Math.abs(e.a - ship.a) < Math.abs(t.a - ship.a) + 70).map((e) => e.c);
+            return { x: ship.a + side * 200, y: freeLane(t.c, inWay, TOP + 60, BOT - 70, 110) };
+          }
+          // bot: stand where nothing else is in the way of the shot
+          const others = alive().filter((e) => e !== t && e.delay <= 0 && (vertical ? e.a > t.a - 40 : e.a < t.a + 40)).map((e) => e.c);
+          const lane = freeLane(t.c, others, vertical ? 60 : TOP + 40, vertical ? 660 : BOT - 50, (o.pattern === "straight" ? 80 : 135) + power * 14);
+          return vertical ? { x: lane, y: p.y } : { x: p.x, y: lane };
         },
         dbg() { const t = target(); return { target: t && xy(t.a, t.c), ship: { ...ship }, power }; },
       };

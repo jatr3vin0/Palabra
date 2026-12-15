@@ -1,0 +1,355 @@
+/**
+ * RETRO ACTION — three arcade classics with the word rule on top. In all three the prompt names a word (spoken + shown by the session)
+ * and every candidate is a creature/prize carrying its own word card. Choosing the right one is the point; the wrong one is a miss
+ * (it comes back later). Hazards (barrels, shells, robots reaching you) cost a life through ctx.hurt and never mark a word wrong.
+ *
+ *   barriles (Donkey Kong)  — climb the girders, jump the barrels, tap the prize that is your word
+ *   tuberias (Mario Bros.)  — bump the floor from below or stomp: the creature falls stunned, then kick the one that is your word
+ *   comando  (Metal Slug)   — run-and-gun: tap to shoot, hit the robot that carries your word
+ */
+import { backdrop, card, clamp, emoji, txt } from "../draw";
+import type { GameCtx, GameDef, Round } from "../engine";
+import type { Word } from "../words";
+
+/* ───────────────────────────── BARRILES ───────────────────────────── */
+export const barriles: GameDef = {
+  id: "barriles", mechanic: "girders", name: { es: "Vigas y Barriles", en: "Girders & Barrels" }, icon: "🛢️",
+  howto: { es: "Sube por las escaleras, salta los barriles y toca el premio de la palabra correcta cuando estés cerca.", en: "Climb the ladders, jump the barrels and tap the prize of the right word when you are next to it." },
+  goal: 6, theme: "sunset", dpad: true,
+  make(ctx: GameCtx) {
+    const GY = [930, 780, 630, 480, 330];
+    const LAD = [560, 160, 560, 160];
+    const P = { x: 90, y: GY[0], L: 0, vy: 0, climbing: false, lad: 0, inv: 0, face: 1 };
+    let rd!: Round, prizes: Array<{ w: Word; x: number; L: number; got: boolean }> = [], wait = 0, bt = 1, botOn = false;
+    const barrels: Array<{ x: number; L: number; dir: number; ph: number }> = [];
+    const spawn = () => {
+      if (ctx.over) return;
+      rd = ctx.round(4);
+      const lv = [1, 2, 3, 4].sort(() => Math.random() - 0.5);
+      prizes = rd.options.map((w: Word, i: number) => ({ w, L: lv[i], x: 100 + Math.random() * 520, got: false }));
+    };
+    spawn();
+    const jump = () => { if (!P.climbing && P.y >= GY[P.L] - 0.5 && P.vy === 0) { P.vy = -560; ctx.sfx("jump"); } };
+    const nearUp = () => P.L < 4 && Math.abs(P.x - LAD[P.L]) < 30;
+    const nearDown = () => P.L > 0 && Math.abs(P.x - LAD[P.L - 1]) < 30;
+    return {
+      update(dt) {
+        if (ctx.over) return;
+        P.inv = Math.max(0, P.inv - dt);
+        // barrels
+        bt -= dt;
+        if (bt <= 0) { barrels.push({ x: 50, L: 4, dir: 1, ph: 0 }); bt = 3.6 / ctx.speed + Math.random() * 1.2; }
+        for (const b of barrels) {
+          b.x += b.dir * 125 * ctx.speed * dt; b.ph += dt * 8;
+          if ((b.dir > 0 && b.x > 690) || (b.dir < 0 && b.x < 30)) { b.L--; b.dir = -b.dir; b.x = clamp(b.x, 31, 689); }
+        }
+        for (let i = barrels.length - 1; i >= 0; i--) if (barrels[i].L < 0) barrels.splice(i, 1);
+        if (wait > 0) { wait -= dt; if (wait <= 0) spawn(); }
+        // input (human or bot)
+        let ax = (ctx.held("right") ? 1 : 0) - (ctx.held("left") ? 1 : 0), up = ctx.held("up"), down = ctx.held("down");
+        if (botOn && wait <= 0) {
+          ax = 0; up = false; down = false;
+          const t = prizes.find((q) => q.w.id === rd.target.id && !q.got);
+          if (t) {
+            if (P.climbing) { if (P.lad < t.L) up = true; else down = true; }
+            else if (P.L < t.L) { const lx = LAD[P.L]; if (Math.abs(P.x - lx) > 6) ax = Math.sign(lx - P.x); else up = true; }
+            else if (P.L > t.L) { const lx = LAD[P.L - 1]; if (Math.abs(P.x - lx) > 6) ax = Math.sign(lx - P.x); else down = true; }
+            else if (Math.abs(P.x - t.x) > 30) ax = Math.sign(t.x - P.x);
+          }
+          const danger = barrels.some((b) => b.L === P.L && Math.abs(b.x - P.x) < 120 && Math.abs(b.x - P.x) > 16 && ((P.x - b.x) * b.dir > 0 || (b.x - P.x) * (ax || P.face) > 0));
+          if (!P.climbing && P.vy === 0 && danger) jump();
+        }
+        if (ax) P.face = ax;
+        if (P.climbing) {
+          const dy = (down ? 1 : 0) - (up ? 1 : 0);
+          P.y += dy * 170 * dt;
+          if (P.y <= GY[P.lad + 1]) { P.L = P.lad + 1; P.y = GY[P.L]; P.climbing = false; }
+          else if (P.y >= GY[P.lad]) { P.L = P.lad; P.y = GY[P.L]; P.climbing = false; }
+        } else {
+          if (P.vy === 0 && P.y >= GY[P.L] - 0.5) {
+            if (up && nearUp()) { P.climbing = true; P.lad = P.L; P.x = LAD[P.L]; }
+            else if (down && nearDown()) { P.climbing = true; P.lad = P.L - 1; P.x = LAD[P.L - 1]; P.y = GY[P.L] + 1; }
+          }
+          if (!P.climbing) {
+            P.x = clamp(P.x + ax * 240 * dt, 30, 690);
+            if (P.vy !== 0 || P.y < GY[P.L]) {
+              P.vy += 1500 * dt; P.y += P.vy * dt;
+              if (P.y >= GY[P.L]) { P.y = GY[P.L]; P.vy = 0; }
+            }
+          }
+        }
+        // collisions
+        for (let i = barrels.length - 1; i >= 0; i--) {
+          const b = barrels[i];
+          if (P.inv > 0 || P.climbing) continue;
+          if (Math.abs(b.x - P.x) < 30 && P.y > GY[b.L] - 28 && P.y < GY[b.L] + 30 && b.L === P.L) { barrels.splice(i, 1); P.inv = 1.6; ctx.hurt(P.x, P.y - 40); }
+        }
+            },
+      draw(g) {
+        backdrop(g, ctx.W, ctx.H, "sunset", ctx.t);
+        GY.forEach((y, L) => {
+          g.fillStyle = "#c2542d"; g.fillRect(0, y, 720, 22);
+          g.fillStyle = "#e07a4c"; g.fillRect(0, y, 720, 6);
+          g.strokeStyle = "rgba(60,20,10,.55)"; g.lineWidth = 3;
+          for (let x = 20; x < 720; x += 60) { g.beginPath(); g.moveTo(x, y); g.lineTo(x + 30, y + 22); g.stroke(); }
+          void L;
+        });
+        LAD.forEach((x, L) => {
+          g.strokeStyle = "#ffe08a"; g.lineWidth = 6;
+          g.beginPath(); g.moveTo(x - 20, GY[L]); g.lineTo(x - 20, GY[L + 1] + 22); g.moveTo(x + 20, GY[L]); g.lineTo(x + 20, GY[L + 1] + 22); g.stroke();
+          for (let y = GY[L] - 18; y > GY[L + 1] + 22; y -= 24) { g.beginPath(); g.moveTo(x - 20, y); g.lineTo(x + 20, y); g.stroke(); }
+        });
+        for (const q of prizes) {
+          if (q.got) continue;
+          card(g, q.x - 52, GY[q.L] - 112, 104, 104, { fill: "#fff", fill2: "#ffe9b0", r: 16, glow: ctx.hintOn && q.w.id === rd.target.id ? "#ffd93d" : undefined });
+          ctx.item(g, q.w, rd.mode, q.x, GY[q.L] - 60, 46);
+        }
+        for (const b of barrels) {
+          const y = GY[b.L] - 20;
+          g.save(); g.translate(b.x, y); g.rotate(b.ph * b.dir);
+          g.fillStyle = "#8a5a2c"; g.beginPath(); g.arc(0, 0, 22, 0, 6.283); g.fill();
+          g.strokeStyle = "#3d2a14"; g.lineWidth = 4; g.stroke();
+          g.beginPath(); g.moveTo(-22, 0); g.lineTo(22, 0); g.moveTo(0, -22); g.lineTo(0, 22); g.stroke();
+          g.restore();
+        }
+        if (P.inv <= 0 || Math.floor(ctx.t * 12) % 2 === 0) emoji(g, P.climbing ? "🧗" : "🏃", P.x, P.y - 34, 64);
+        if (ctx.t < 7) txt(g, "Toca el premio cuando estés cerca", 360, 250, { size: 28, color: "#fff", stroke: "rgba(60,20,10,.7)", sw: 7 });
+      },
+      down(p) {
+        if (ctx.over || wait > 0) return;
+        const q = prizes.find((o) => !o.got && o.L === P.L && !P.climbing && Math.abs(o.x - P.x) < 120 && Math.abs(p.x - o.x) < 62 && Math.abs(p.y - (GY[o.L] - 60)) < 66);
+        if (!q) return;
+        q.got = true;
+        const ok = q.w.id === rd.target.id;
+        ctx.answer(ok, q.x, GY[q.L] - 50, q.w);
+        if (ok) { prizes.forEach((o) => { o.got = true; }); wait = 0.9; }
+      },
+      dir(d) { if (d === "up" && !P.climbing && !nearUp()) jump(); },
+      act: jump,
+      dbg: () => ({ L: P.L, x: Math.round(P.x), y: Math.round(P.y), vy: Math.round(P.vy), clim: P.climbing, target: rd.target.es, b: barrels.filter((b) => Math.abs(b.x - P.x) < 200).map((b) => [b.L, Math.round(b.x), b.dir]) }),
+      solve() {
+        botOn = true;
+        const t = prizes.find((q) => q.w.id === rd.target.id && !q.got);
+        return t && wait <= 0 && t.L === P.L && !P.climbing && Math.abs(t.x - P.x) < 60 ? { x: t.x, y: GY[t.L] - 60 } : undefined;
+      },
+    };
+  },
+};
+
+/* ───────────────────────────── TUBERIAS ───────────────────────────── */
+export const tuberias: GameDef = {
+  id: "tuberias", mechanic: "bump-floor", name: { es: "Tuberías y Tortugas", en: "Pipes & Turtles" }, icon: "🐢",
+  howto: { es: "Salta bajo el piso o pisa a la tortuga para aturdirla. Luego patea la de la palabra correcta.", en: "Jump up under the floor or stomp a turtle to stun it. Then kick the one with the right word." },
+  goal: 6, theme: "cave", dpad: true,
+  make(ctx: GameCtx) {
+    const GROUND = 930, T1 = 770, T2 = 610, SX0 = 70, SX1 = 650;
+    type En = { w: Word; x: number; y: number; vx: number; vy: number; tier: number; stun: number; gone: number; flip: number; delay: number };
+    const P = { x: 360, y: GROUND, vy: 0, inv: 0, face: 1 };
+    let rd!: Round, en: En[] = [], wait = 0, botOn = false;
+    const spawn = () => {
+      if (ctx.over) return;
+      rd = ctx.round(4);
+      en = rd.options.map((w: Word, i: number) => {
+        const left = i % 2 === 0, low = w.id === rd.target.id || i === 1;
+        const tier = low ? 1 : 2, sp = 120 * ctx.speed;
+        return { w, x: tier === 1 ? (left ? 110 : 610) : (left ? 190 : 530), y: (tier === 1 ? T1 : T2) - 40, vx: (left ? 1 : -1) * sp, vy: 0, tier, stun: 0, gone: 0, flip: 0, delay: i * 1.6 };
+      });
+    };
+    spawn();
+    const jump = () => { if (P.y >= GROUND - 0.5 && P.vy === 0) { P.vy = -760; ctx.sfx("jump"); } };
+    const surface = (e: En) => (e.tier === 2 ? T2 : e.tier === 1 ? T1 : GROUND);
+    return {
+      update(dt) {
+        if (ctx.over) return;
+        P.inv = Math.max(0, P.inv - dt);
+        if (wait > 0) { wait -= dt; if (wait <= 0) spawn(); return; }
+        let ax = (ctx.held("right") ? 1 : 0) - (ctx.held("left") ? 1 : 0);
+        if (botOn) {
+          ax = 0;
+          const t = en.find((e) => e.w.id === rd.target.id && !e.gone && e.delay <= 0);
+          if (t) {
+            let gx = t.x;
+            if (t.stun > 0) gx = t.x;
+            else if (t.tier === 1) gx = t.x - t.vx * 0.38;
+            else if (t.tier === 0) gx = t.x + t.vx * 0.3;
+            else gx = 360;
+            const d = gx - P.x;
+            if (Math.abs(d) > 12) ax = Math.sign(d);
+            if (t.stun <= 0 && t.tier === 1 && Math.abs(t.x - P.x) < 70 && t.x > SX0 && t.x < SX1) jump();
+            if (t.stun <= 0 && t.tier === 0 && Math.abs(t.x - P.x) < 60 && P.vy === 0) jump();
+          }
+          // hop over unstunned pests on the floor
+          if (P.vy === 0 && en.some((e) => !e.gone && e.delay <= 0 && e.tier === 0 && e.stun <= 0 && e.w.id !== rd.target.id && Math.abs(e.x - P.x) < 80 && Math.sign(P.x - e.x) === Math.sign(e.vx))) jump();
+        }
+        if (ax) P.face = ax;
+        P.x = clamp(P.x + ax * 260 * dt, 30, 690);
+        const prevY = P.y;
+        if (P.vy !== 0 || P.y < GROUND) {
+          P.vy += 1900 * dt; P.y += P.vy * dt;
+          // head bump under a floor slab
+          const head = P.y - 62;
+          if (P.vy < 0 && P.x > SX0 - 10 && P.x < SX1 + 10 && head < T1 + 28 && prevY - 62 >= T1 + 28 - 1) {
+            P.vy = 120; P.y = T1 + 28 + 62;
+            for (const e of en) if (!e.gone && e.tier === 1 && e.stun <= 0 && Math.abs(e.x - P.x) < 80) { e.stun = 5; e.vy = 0; e.tier = 1; e.flip = 1; ctx.sfx("pop"); }
+          }
+          if (P.y >= GROUND) { P.y = GROUND; P.vy = 0; }
+        }
+        for (const e of en) {
+          if (e.gone > 0) { e.gone += dt; continue; }
+          if (e.delay > 0) { e.delay -= dt; continue; }
+          if (e.stun > 0) {
+            e.stun -= dt;
+            // a bumped turtle drops through the floor hatch to the ground, then lies still
+            if (e.tier === 1) { e.vy += 1800 * dt; e.y += e.vy * dt; if (e.y >= GROUND - 40) { e.y = GROUND - 40; e.tier = 0; e.vy = 0; } }
+            else { e.y = GROUND - 40; }
+            if (e.stun <= 0) { e.flip = 0; e.vx = (Math.random() < 0.5 ? -1 : 1) * 120 * ctx.speed; }
+            continue;
+          }
+          e.x += e.vx * dt;
+          const s = surface(e);
+          { const lo = e.tier === 2 ? 150 : SX0, hi = e.tier === 2 ? 570 : SX1; if (e.tier > 0 && (e.x < lo - 20 || e.x > hi + 20)) { e.tier--; e.vy = 0; } }
+          if (e.y < s - 40) { e.vy += 1800 * dt; e.y += e.vy * dt; if (e.y >= surface(e) - 40) { e.y = surface(e) - 40; e.vy = 0; } }
+          else e.y = Math.max(e.y, s - 40);
+          if (e.tier === 0 && (e.x < 20 || e.x > 700)) { e.x = e.vx > 0 ? 190 : 530; e.y = T2 - 40; e.tier = 2; e.vx = Math.abs(e.vx) * (e.vx > 0 ? 1 : -1); }
+          if (e.tier === 0 && Math.abs(e.x - P.x) < 46 && P.y > e.y - 30) {
+            // stomp: the pilgrim comes down on top
+            if (P.vy > 0 && P.y - 62 < e.y - 10) { e.stun = 5; e.flip = 1; P.vy = -420; ctx.sfx("pop"); }
+            else if (P.inv <= 0) { P.inv = 1.6; ctx.hurt(P.x, P.y - 40); }
+          }
+        }
+        // kick a stunned one that is on the floor
+        for (const e of en) {
+          if (e.gone || e.delay > 0 || e.stun <= 0 || e.tier !== 0 || Math.abs(e.x - P.x) > 52 || Math.abs(e.y - (P.y - 40)) > 50) continue;
+          e.gone = 0.001;
+          const ok = e.w.id === rd.target.id;
+          ctx.answer(ok, e.x, e.y, e.w);
+          if (ok) { en.forEach((o) => { if (!o.gone) o.gone = 0.001; }); wait = 1; }
+        }
+      },
+      draw(g) {
+        backdrop(g, ctx.W, ctx.H, "cave", ctx.t);
+        for (const [y, x0, x1] of [[T2, 150, 570], [T1, SX0, SX1]]) {
+          g.fillStyle = "#5a76c9"; g.fillRect(x0, y, x1 - x0, 28);
+          g.fillStyle = "#86a1ee"; g.fillRect(x0, y, x1 - x0, 7);
+          g.fillStyle = "rgba(0,0,40,.25)"; for (let x = x0; x < x1; x += 58) g.fillRect(x, y + 10, 4, 18);
+        }
+        g.fillStyle = "#3d4f8e"; g.fillRect(0, GROUND, 720, 70);
+        g.fillStyle = "#4fb866"; g.fillRect(0, GROUND, 720, 8);
+        for (const x of [90, 570]) { g.fillStyle = "#3fa05a"; g.fillRect(x, T2 - 120, 60, 40); g.fillStyle = "#5fd07a"; g.fillRect(x - 6, T2 - 90, 72, 14); }
+        for (const e of en) {
+          if (e.delay > 0 || e.gone > 0.6) continue;
+          g.save();
+          g.globalAlpha = e.gone > 0 ? 1 - e.gone / 0.6 : 1;
+          g.translate(e.x, e.y);
+          if (e.stun > 0) { g.rotate(Math.PI); g.translate(0, -8); }
+          emoji(g, "🐢", 0, 0, 62);
+          g.restore();
+          card(g, e.x - 48, e.y - 140, 96, 84, { fill: "#fff", fill2: "#e6f0ff", r: 14, alpha: e.gone > 0 ? 0.5 : 1, glow: ctx.hintOn && e.w.id === rd.target.id ? "#ffd93d" : undefined });
+          ctx.item(g, e.w, rd.mode, e.x, e.y - 98, 38);
+        }
+        if (P.inv <= 0 || Math.floor(ctx.t * 12) % 2 === 0) emoji(g, "🏃", P.x, P.y - 34, 64);
+      },
+      dir(d) { if (d === "up") jump(); },
+      act: jump,
+      dbg: () => ({ x: P.x, y: P.y, target: rd.target.es, en: en.map((e) => [e.w.es, e.tier, Math.round(e.x), Math.round(e.y), e.delay > 0 ? "d" : "", e.gone]) }),
+      solve() { botOn = true; return undefined; },
+    };
+  },
+};
+
+/* ───────────────────────────── COMANDO ───────────────────────────── */
+export const comando: GameDef = {
+  id: "comando", mechanic: "run-and-gun", name: { es: "Comando Palabra", en: "Word Commando" }, icon: "🚀",
+  howto: { es: "Los robots traen palabras. Toca para disparar al de la palabra correcta. Salta con ↑.", en: "Robots carry words. Tap to shoot the one with the right word. Jump with ↑." },
+  goal: 7, theme: "desert", dpad: true,
+  make(ctx: GameCtx) {
+    const GROUND = 930;
+    type Rb = { w: Word; x: number; y: number; vx: number; fly: boolean; dead: number; delay: number };
+    const P = { x: 160, y: GROUND, vy: 0, inv: 0 };
+    const bullets: Array<{ x: number; y: number; vx: number; vy: number; life: number }> = [];
+    let rd!: Round, rb: Rb[] = [], wait = 0, cool = 0, scroll = 0, aim = { x: 500, y: 800 };
+    const spawn = () => {
+      if (ctx.over) return;
+      rd = ctx.round(4);
+      rb = rd.options.map((w: Word, i: number) => ({ w, x: 760, y: i % 2 ? 690 : GROUND, vx: -(70 + (i % 3) * 14) * ctx.speed, fly: i % 2 === 1, dead: 0, delay: i * 1.9 }));
+    };
+    spawn();
+    const jump = () => { if (P.y >= GROUND - 0.5 && P.vy === 0) { P.vy = -700; ctx.sfx("jump"); } };
+    const shoot = (to: { x: number; y: number }) => {
+      if (ctx.over || wait > 0 || cool > 0) return;
+      const mx = P.x + 40, my = P.y - 52;
+      let dx = to.x - mx, dy = to.y - my;
+      if (dx < 40) dx = 40;
+      const L = Math.hypot(dx, dy);
+      bullets.push({ x: mx, y: my, vx: (dx / L) * 1400, vy: (dy / L) * 1400, life: 1 });
+      cool = 0.18; aim = to; ctx.sfx("pop");
+    };
+    return {
+      update(dt) {
+        scroll += dt * 80;
+        cool -= dt; P.inv = Math.max(0, P.inv - dt);
+        for (const e of rb) if (e.dead > 0) e.dead += dt;
+        if (ctx.over) return;
+        if (wait > 0) { wait -= dt; if (wait <= 0) spawn(); return; }
+        const ax = (ctx.held("right") ? 1 : 0) - (ctx.held("left") ? 1 : 0);
+        P.x = clamp(P.x + ax * 250 * dt, 60, 380);
+        if (P.vy !== 0 || P.y < GROUND) { P.vy += 1800 * dt; P.y += P.vy * dt; if (P.y >= GROUND) { P.y = GROUND; P.vy = 0; } }
+        for (const b of bullets) { b.x += b.vx * dt; b.y += b.vy * dt; b.life -= dt; }
+        for (let i = bullets.length - 1; i >= 0; i--) if (bullets[i].life <= 0 || bullets[i].x > 760 || bullets[i].y < 150 || bullets[i].y > 1000) bullets.splice(i, 1);
+        for (const e of rb) {
+          if (e.dead > 0) continue;
+          if (e.delay > 0) { e.delay -= dt; continue; }
+          e.x += e.vx * dt;
+          if (e.fly) e.y = 690 + Math.sin(ctx.t * 2 + e.x * 0.01) * 22;
+          // shot?
+          for (let i = bullets.length - 1; i >= 0; i--) {
+            const b = bullets[i];
+            if (Math.abs(b.x - e.x) < 48 && Math.abs(b.y - (e.y - 40)) < 56) {
+              bullets.splice(i, 1);
+              e.dead = 0.001;
+              const ok = e.w.id === rd.target.id;
+              ctx.answer(ok, e.x, e.y - 40, e.w);
+              if (ok) { rb.forEach((o) => { if (!o.dead) o.dead = 0.001; }); wait = 1; }
+              break;
+            }
+          }
+          if (e.dead > 0) continue;
+          // reached the pilgrim
+          if (e.x < P.x + 46 && (e.fly ? P.y < 800 : P.y > GROUND - 60)) {
+            if (P.inv <= 0) { P.inv = 1.6; ctx.hurt(P.x, P.y - 50); }
+            e.x = 780; e.delay = 0.8; // it walks back in again; never marked wrong
+          }
+        }
+      },
+      draw(g) {
+        backdrop(g, ctx.W, ctx.H, "desert", ctx.t);
+        g.fillStyle = "#cf9144"; g.fillRect(0, GROUND, 720, 80);
+        g.fillStyle = "#e3b062"; g.fillRect(0, GROUND, 720, 8);
+        g.fillStyle = "rgba(90,50,10,.35)";
+        for (let x = -((scroll * 3) % 120); x < 720; x += 120) g.fillRect(x, GROUND + 30, 60, 6);
+        for (const e of rb) {
+          if (e.delay > 0 || e.dead > 0.5) continue;
+          g.save(); g.globalAlpha = e.dead > 0 ? 1 - e.dead * 2 : 1;
+          emoji(g, e.fly ? "🛸" : "🤖", e.x, e.y - 34, 74);
+          card(g, e.x - 48, e.y - 160, 96, 84, { fill: "#fff", fill2: "#e6f0ff", r: 14, glow: ctx.hintOn && e.w.id === rd.target.id ? "#ffd93d" : undefined });
+          ctx.item(g, e.w, rd.mode, e.x, e.y - 118, 38);
+          g.restore();
+        }
+        for (const b of bullets) { g.fillStyle = "#fff59d"; g.shadowColor = "#ffb300"; g.shadowBlur = 14; g.beginPath(); g.arc(b.x, b.y, 9, 0, 6.283); g.fill(); g.shadowBlur = 0; }
+        if (P.inv <= 0 || Math.floor(ctx.t * 12) % 2 === 0) emoji(g, "🧑‍🚀", P.x, P.y - 40, 72);
+        if (ctx.t < 6) txt(g, "Toca para disparar", 360, 270, { size: 30, color: "#fff", stroke: "rgba(60,30,0,.7)", sw: 7 });
+        void aim;
+      },
+      down(p) { shoot(p); },
+      dir(d) { if (d === "up") jump(); },
+      act: jump,
+      dbg: () => ({ target: rd.target.es, rb: rb.map((e) => [e.w.es, Math.round(e.x), e.dead > 0]) }),
+      solve() {
+        const t = rb.find((e) => e.w.id === rd.target.id && e.dead <= 0 && e.delay <= 0 && e.x < 700 && e.x > P.x + 60);
+        if (!t || cool > 0 || wait > 0) return undefined;
+        const tt = Math.max(0, (t.x - P.x) / 1400);
+        return { x: t.x + t.vx * tt, y: t.y - 40 };
+      },
+    };
+  },
+};
