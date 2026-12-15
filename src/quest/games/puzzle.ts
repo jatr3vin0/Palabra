@@ -1,15 +1,8 @@
-/**
- * FALLING-PIECE PUZZLE KIT — four arcade puzzlers on one engine (bloques/Tetris, columnas/Columns, pildoras/Dr. Mario, gemas/Puzzle Fighter).
- *
- * LEARNING RULE (same in all four): a piece is never free. The prompt names a word (spoken, plus the picture/word the session decides),
- * four cards show the candidates, and only the RIGHT card hands you the next piece. A wrong card costs a life and the word comes back later.
- * Then you place the piece (drag sideways, tap = turn, let go = drop) and the board clears as in the real game. Board hazards (stack too
- * high) cost a life through ctx.hurt and never mark a word wrong.
- */
+// Continuous falling pieces. Matching a side battery grants power while gravity stays live.
 import {mission,tier,onSurge} from "./review";
 import { backdrop, card, lin, rr, txt } from "../draw";
 import type { GameCtx, GameDef, Round } from "../engine";
-import type { Word } from "../words";
+
 
 type Cell = { k: number; kind?: "gem" | "crash" | "virus" | "junk"; pid?: number; pop?: boolean };
 type Grid = (Cell | null)[][];
@@ -262,15 +255,33 @@ function puzzle(v: Variant): GameDef {
       const grid = mkGrid(C, R);
       const controls=["◀","↻","▶","▼"];
       let pending=false, dropping=0, landing=0,origin=0;
-      let rd!: Round, phase: "ask" | "wait" | "place" | "pop" = "ask", waitT = 0, popT = 0, fallT = 0, pid = 0;
-      let piece: Piece | null = null, startX = -1, dragged = false, dead = new Set<string>(), nextP: Piece = v.make();
-      const cardX = (i: number) => 99 + i * 174, CY = 845;
+      let rd!: Round, phase: "place" | "pop" = "place", popT = 0, fallT = 0, pid = 0;
+      let piece: Piece | null = null, startX = -1, dragged = false, nextP: Piece = v.make();
+      let hold:Piece|null=null,swapped=false,charged=false,chainDepth=0,combo=0,score=0,clears=0,spin=false,back=false,slow=0,panic=false
+      const bag:number[]=[]
+      function generate(){
+        if(!v.rowShift)return v.make()
+        if(!bag.length)for(let i=0;i<7;i++)bag.splice(ri(i+1),0,i)
+        const k=bag.pop()!
+        return {cells:TETRO[k].o.map(([dc,dr])=>({dc,dr,cell:{k}})),c:3,r:0,norot:TETRO[k].norot}
+      }
+      nextP=generate()
+      const queue=[generate(),generate()]
+      const take=()=>{const p=nextP;nextP=queue.shift()!;queue.push(generate());return p}
+      const swap=()=>{
+        if(!piece||dropping||swapped)return
+        const p=hold??nextP
+        if(!fits(grid,p.cells,p.c,p.r,C,R))return
+        if(!hold)take()
+        hold={...piece,c:Math.floor(C/2)-1,r:Math.max(0,...piece.cells.map(a=>-a.dr))}
+        piece=p;swapped=true;fallT=0;ctx.sfx("flip")
+      }
+      const port=(i:number)=>i?626:94
       const spawn = () => {
         if (ctx.over) return;
-        if(ctx.progress>=ctx.goal){ctx.finish(true);return}
-        rd = ctx.round(4);
-        dead = new Set();
-        phase = "ask";
+        if(pid>=ctx.goal*2&&clears>0){ctx.finish(true);return}
+        if(!pid||charged&&pid%2===0&&ctx.progress<ctx.goal){rd=ctx.round(2);charged=false}
+        swapped=false;spin=false;chainDepth=0;start()
       };
       v.seed?.(grid, ctx);
       if(v.id==="bloques")for(let i=0;i<=rank;i++)for(let x=0;x<C;x++)
@@ -302,11 +313,9 @@ function puzzle(v: Variant): GameDef {
         pending=true;
         if(!piece&&phase!=="pop"&&grid.some(row=>row.some(Boolean)))sweep()
       });
-      spawn();
-
       const dropRow = (p: Piece, c = p.c): number => { let r = p.r; while (fits(grid, p.cells, c, r + 1, C, R)) r++; return r; };
       const start = () => {
-        const p = nextP; nextP = v.make();
+        const p=take();
         piece = p;
         if (!fits(grid, p.cells, p.c, p.r, C, R)) {
           // the stack reached the top: sweep the board clean, cost a life
@@ -320,6 +329,8 @@ function puzzle(v: Variant): GameDef {
       const lock = () => {
         const p = piece!;
         pid++;
+        if(charged&&pid%2===0)slow=3
+        if(pid%6===0&&charged)pending=true
         for (const q of p.cells) { const y = p.r + q.dr, x = p.c + q.dc; if (y >= 0 && y < R && x >= 0 && x < C) grid[y][x] = { ...q.cell, pid }; }
         piece = null;
         if(pending)sweep();
@@ -333,15 +344,25 @@ function puzzle(v: Variant): GameDef {
       const turn = () => {
         if (!piece || dropping || phase !== "place") return;
         const t = rotCells(piece);
-        for (const k of [0, -1, 1, -2, 2]) if (fits(grid, t.cells, t.c + k, t.r, C, R)) { piece = { ...t, c: t.c + k }; ctx.sfx("flip"); return; }
+        for (const k of [0, -1, 1, -2, 2]) if (fits(grid, t.cells, t.c + k, t.r, C, R)) { spin=dropRow(piece)-piece.r<=1;piece = { ...t, c: t.c + k }; ctx.sfx("flip"); return; }
       };
       const afterPop = () => {
         const m = v.find(grid, C, R);
         if (m) {
           for (let r = 0; r < R; r++) for (let c = 0; c < C; c++) if (m[r][c] && grid[r][c]) grid[r][c]!.pop = true;
+          const rows=m.filter(row=>row.some(Boolean)).length
+          chainDepth++;clears++;combo++
+          const huge=v.rowShift&&rows>=4
+          score+=rows*100*combo*(spin?2:1)*(back&&huge?2:1)*Math.min(16,2**(chainDepth-1))
+          back=huge
+          ctx.fx.popup(360,490,spin?"¡giro!":huge?"¡cuatro!":"cadena ×"+combo,"#faff85")
+          ctx.fx.burst(360,530,"#55ffcf",32)
           popT = 0.3; phase = "pop"; ctx.sfx("pop");
           return;
         }
+        if(!chainDepth)combo=0
+        if(chainDepth&&!grid.some(row=>row.some(Boolean))){score+=2500;ctx.extraCoins+=5;ctx.fx.confetti(720)}
+        panic=grid[2].some(Boolean);if(panic){slow=3;ctx.sfx("tick")}
         v.refill?.(grid, ctx);
         spawn();
       };
@@ -368,10 +389,11 @@ function puzzle(v: Variant): GameDef {
         return best;
       };
 
+      spawn()
       return {
         update(dt) {
           if (ctx.over) return;
-          if (phase === "wait") { waitT -= dt; if (waitT <= 0) start(); return; }
+          slow-=dt;
           if (phase === "pop") {
             popT -= dt;
             if (popT > 0) return;
@@ -387,7 +409,7 @@ function puzzle(v: Variant): GameDef {
               if(!dropping)lock();
               return
             }
-            fallT += dt * (1.1+rank*.25);
+            fallT += dt * (1.1+rank*.25+Math.min(1,clears*.08))*(slow>0?.55:1);
             while (fallT >= 1 && piece) {
               fallT -= 1;
               if (fits(grid, piece.cells, piece.c, piece.r + 1, C, R)) piece.r++;
@@ -412,19 +434,23 @@ function puzzle(v: Variant): GameDef {
             for (const q of piece.cells) drawCell(g, v, q.cell, BX + (piece.c + q.dc) * cs, BY + (gr + q.dr) * cs, cs, 0.22);
             for (const q of piece.cells) drawCell(g, v, q.cell, BX + (piece.c + q.dc) * cs, BY + (piece.r + q.dr) * cs, cs);
           }
-          const nx = BX + C * cs + 24;
-          if (nx + 110 < 720) {
-            txt(g, "sigue", nx + 40, BY + 12, { size: 22, color: "#fff" });
-            for (const q of nextP.cells) drawCell(g, v, q.cell, nx + 26 + q.dc * 26, BY + 60 + q.dr * 26, 26, 0.9);
+          txt(g,(panic?"¡cuidado!  ":"")+pid+"/"+(ctx.goal*2)+"    "+score+" pts    ×"+combo,360,205,{size:23,color:"#fff",stroke:"#172437",sw:5})
+          const nx=619
+          txt(g,"sigue",nx,245,{size:20,color:"#fff",stroke:"#192343",sw:4})
+          for(let i=0;i<3;i++){
+            const p=i===0?nextP:queue[i-1]
+            for(const q of p.cells)drawCell(g,v,q.cell,nx-15+q.dc*21,279+i*79+q.dr*21,21)
           }
-          if (phase === "ask") {
-            rd.options.forEach((w: Word, i: number) => {
-              const x = cardX(i), isT = w.id === rd.target.id, d = dead.has(w.id);
-              card(g, x - 82, CY - 100, 164, 200, { fill: "#ffffff", fill2: "#dce8ff", r: 20, alpha: d ? 0.35 : 1, glow: ctx.hintOn && isT ? "#ffd93d" : undefined });
-              if (!d) ctx.item(g, w, rd.mode, x, CY, 62);
-            });
-            txt(g, "Elige la palabra para recibir tu pieza", 360, 724, { size: 24, color: "#fff", stroke: "rgba(20,30,70,.7)", sw: 6 });
-          } else if (phase === "place") {
+          card(g,30,252,126,112,{fill:swapped?"#465167":"#266993",fill2:"#15213e",r:17})
+          txt(g,"reserva",93,274,{size:18,color:"#fff"})
+          if(hold)for(const q of hold.cells)drawCell(g,v,q.cell,74+q.dc*21,310+q.dr*21,21)
+          if(!charged&&phase==="place")for(let i=0;i<2;i++){
+            const w=rd.options[i],x=port(i)
+            card(g,x-73,547,146,145,{fill:"#fff",fill2:"#9ef5ef",r:36,glow:ctx.hintOn&&w===rd.target?"#ffb11b":undefined})
+            ctx.item(g,w,rd.mode,x,615,79)
+          }
+          txt(g,charged?"⚡  energía":"⚡  "+(pid%2?"bonus":"extra"),360,733,{size:21,color:"#fff",stroke:"#122341",sw:5})
+          if(phase==="place"){
             for(let i=0;i<4;i++){
               const x=90+180*i;
               card(g,x-79,776,158,158,{fill:i===3?"#da7733":"#255978",fill2:"#101e3d",r:25,border:"#80e4f8"});
@@ -434,13 +460,14 @@ function puzzle(v: Variant): GameDef {
         },
         down(p) {
           if (ctx.over) return;
-          if (phase === "ask") {
-            const i = rd.options.findIndex((w: Word, k: number) => Math.abs(p.x - cardX(k)) < 82 && Math.abs(p.y - CY) < 100 && !dead.has(w.id));
-            if (i < 0) return;
-            const w = rd.options[i];
-            if (w.id === rd.target.id) { ctx.answer(true, cardX(i), CY, w); phase = "wait"; waitT = .86; }
-            else { dead.add(w.id); ctx.answer(false, cardX(i), CY, rd.target); }
-            return;
+          if(!piece||dropping)return
+          if(p.x<165&&p.y<373){swap();return}
+          if(!charged&&p.y>535&&p.y<706&&Math.abs(p.x-360)>187){
+            const i=p.x<360?0:1
+            charged=rd.options[i]===rd.target
+            ctx.answer(charged,port(i),615,rd.target)
+            if(charged){slow=3;score+=100}
+            return
           }
           if (phase === "place"&&!dropping) {
             if(p.y>=765){
@@ -471,10 +498,7 @@ function puzzle(v: Variant): GameDef {
         act: turn,
         dbg: () => ({ phase, target: rd.target.es, piece: piece && { c: piece.c, r: piece.r }, filled: grid.flat().filter(Boolean).length }),
         solve() {
-          if (phase === "ask") {
-            const i = rd.options.findIndex((w: Word) => w.id === rd.target.id);
-            return i >= 0 ? { x: cardX(i), y: CY } : undefined;
-          }
+          if(piece&&!dropping&&!charged&&ctx.progress<ctx.goal)return{x:port(rd.options.indexOf(rd.target)),y:615}
           if (phase === "place" && piece && !dropping) {
             const m = bestMove();
             for (let i = 0; i < m.rot; i++) piece = rotCells(piece!);
