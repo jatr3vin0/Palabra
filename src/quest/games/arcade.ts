@@ -3,7 +3,6 @@ import { slab, line, oval, type G } from "./field";
 import { backdrop, txt } from "../draw";
 import type { GameDef, Round } from "../engine";
 
-
 export { vuelo } from "./glide";
 
 /* 27 ─ RULETA: stop the wheel on the sector with your word ──────────────── */
@@ -81,7 +80,9 @@ export const ruleta: GameDef = {
           const a = ang + (i + 0.5) * seg,
             x = CX + Math.cos(a) * R * 0.62,
             y = CY + Math.sin(a) * R * 0.62;
-          ctx.item(g, w, rd.mode, x, y, 66, { hl: ctx.hintOn && w.id === rd.target.id ? 1 : 0 });
+          ctx.item(g, w, rd.mode, x, y, 66, {
+            hl: ctx.hintOn && w.id === rd.target.id ? 1 : 0,
+          });
         });
         g.fillStyle = "#fff";
         g.beginPath();
@@ -98,7 +99,12 @@ export const ruleta: GameDef = {
         g.lineWidth = 5;
         g.stroke();
         if (state === "spin")
-          txt(g, "¡Toca para parar!", 360, 940, { size: 34, color: "#fff", stroke: "rgba(20,20,60,.8)", sw: 8 });
+          txt(g, "¡Toca para parar!", 360, 940, {
+            size: 34,
+            color: "#fff",
+            stroke: "rgba(20,20,60,.8)",
+            sw: 8,
+          });
       },
       down() {
         if (state === "spin" && !ctx.over) state = "stop";
@@ -110,8 +116,15 @@ export const ruleta: GameDef = {
         if (state !== "spin") return;
         const k = rd.options.findIndex((w) => w.id === rd.target.id);
         const mid = (k + 0.5) * (6.2832 / N),
-          want = (((-Math.PI / 2 - mid - spin * 0.55 * 0.5) % 6.2832) + 6.2832) % 6.2832; // aim a little ahead: the wheel keeps sliding while it brakes
-        if (Math.abs(((((ang - want + 3.1416) % 6.2832) + 6.2832) % 6.2832) - 3.1416) < 0.1) return { x: 360, y: 700 };
+          want =
+            (((-Math.PI / 2 - mid - spin * 0.55 * 0.5) % 6.2832) + 6.2832) %
+            6.2832; // aim a little ahead: the wheel keeps sliding while it brakes
+        if (
+          Math.abs(
+            ((((ang - want + 3.1416) % 6.2832) + 6.2832) % 6.2832) - 3.1416,
+          ) < 0.1
+        )
+          return { x: 360, y: 700 };
       },
     };
   },
@@ -148,7 +161,7 @@ export const carrera: GameDef = mission({
     function barricades() {
       block = Math.floor(Math.random() * 3);
       second = rank >= 2 ? (block + 1 + Math.floor(Math.random() * 2)) % 3 : -1;
-      barY = 505 + rank * 20;
+      barY = 400 + rank * 20;
     }
     barricades();
     onSurge(ctx, () => {
@@ -174,88 +187,236 @@ export const carrera: GameDef = mission({
       }
       g.restore();
     }
+    let fuel = 100,
+      clock = 13,
+      spin = 0,
+      near = 0,
+      draft = 0,
+      distance = 0,
+      behind = 0,
+      wet = false,
+      air = 0,
+      split = 0,
+      route = 0,
+      warning = false;
+    const stages = ["ciudad", "arena", "montaña", "noche"];
+    const stage = () => Math.min(3, Math.floor(distance / 1600));
+    const bend = (Y: number) => Math.sin(road / 480 - Y / 390) * 37;
+    const vehicleX = () =>
+      lane(block) +
+      (second < 0 && split % 3 === 1
+        ? Math.min(1, Math.max(0, (barY - 540) / 130)) *
+          210 *
+          (block === 2 ? -1 : 1)
+        : 0);
+    const note = (s: string) => ctx.fx.popup(x, 699, s, "#ffef98");
+    ctx.manualEnd = true;
+    let finish = 0;
     return {
       update(dt) {
-        const d = aim * 210 + 150 - x;
-        x += Math.sign(d) * Math.min(Math.abs(d), dt * 665);
-        boost -= dt;
+        if (finish > 0) {
+          if ((finish -= dt) <= 0) ctx.finish(true);
+          return;
+        }
+        clock -= dt;
+        spin -= dt;
         guard -= dt;
-        road += dt * (boost > 0 ? 610 : 370);
-        rival += dt / (ctx.goal * (5.9 - rank * 0.25));
-        if (rival >= 1) {
+        boost -= dt;
+        air -= dt;
+        if (clock <= 0 || fuel <= 0) {
           ctx.finish(false);
           return;
         }
+        wet = stage() === 2 || split % 5 === 3;
+        const drift = Math.cos(road / 480 - 2) * (wet ? 24 : 12);
+        const d = lane(aim) + drift - x;
+        x +=
+          Math.sign(d) *
+          Math.min(Math.abs(d), dt * (spin > 0 ? 170 : wet ? 545 : 705));
+        const speed = spin > 0 ? 0.52 : boost > 0 ? 1.28 : 1;
+        road += dt * 420 * speed;
+        distance += dt * 210 * speed;
+        fuel -= dt * (boost > 0 ? 1.5 : 3.7);
+        behind += dt * (1 - speed + 0.006 * (distance / 210 - behind));
+        rival = Math.min(1, distance / 6400 + behind / 31);
+        const step = dt * (170 + rank * 8) * speed;
         if (gap > 0) {
           gap -= dt;
           if (gap <= 0) {
-            rd = ctx.round(3);
-            y = 210;
+            if (route === 1) rd = ctx.round(3);
+            y = 195;
             barricades();
+            split++;
+            warning = false;
+            draft = 0;
           }
           return;
         }
-        const step = dt * (180 + rank * 9);
         y += step;
         barY += step;
-        if (
-          barY >= 744 &&
-          barY - step < 744 &&
-          guard <= 0 &&
-          (Math.abs(x - lane(block)) < 95 || (second >= 0 && Math.abs(x - lane(second)) < 95))
-        ) {
-          ctx.hurt(x, 790);
-          boost = 0;
-          guard = 1.1;
-          rival += 0.03;
-          ctx.fx.burst(x, 757, "#ff682e", 20);
+        const dx = Math.abs(x - vehicleX());
+        if (!warning && barY > 520 && split % 3 === 1 && second < 0) {
+          warning = true;
+          ctx.sfx("tick");
+          note("¡cuidado!");
+        }
+        if (barY < 708 && dx < 75) {
+          draft += dt;
+          if (draft > 0.62 && boost <= 0) {
+            boost = 1.3;
+            note("viento");
+            draft = 0;
+          }
+        } else if (barY < 708) draft = 0;
+        if (barY >= 740 && barY - step < 740 && guard <= 0 && air <= 0) {
+          const gapX =
+            second < 0 ? dx : Math.min(dx, Math.abs(x - lane(second)));
+          if (gapX < 86) {
+            if (gapX < 58) {
+              ctx.hurt(x, 790);
+              spin = 0.67;
+              near = 0;
+              boost = 0;
+              guard = 1.4;
+            } else {
+              spin = 0.3;
+              note("roce");
+            }
+            ctx.fx.burst(x, 757, "#ff682e", 36);
+          } else if (gapX < 165) {
+            near++;
+            boost = 1.4;
+            clock += 1;
+            note("¡casi! ×" + near);
+            ctx.extraCoins++;
+          }
         }
         if (y >= 785) {
-          const i = Math.round((x - 150) / 210),
-            ok = rd.options[i] === rd.target;
-          ctx.answer(ok, x, 800);
-          gap = 0.65;
-          if (ok) {
-            boost = 2;
-            guard = 0.65;
-            rival = Math.max(0, rival - 0.012);
-          } else boost = 0;
+          const i = Math.round((x - 150) / 210);
+          route = 0;
+          if (Math.abs(x - lane(i)) < 75) {
+            const ok = rd.options[i] === rd.target;
+            ctx.answer(ok, x, 800);
+            if (ok) {
+              route = 1;
+              boost = 2;
+              guard = 0.85;
+              fuel = Math.min(100, fuel + 16);
+              air = 0.45;
+              if (ctx.progress % 2 === 0) {
+                clock += 8;
+                note("meta +8 s");
+                ctx.sfx("win");
+              }
+              if (ctx.progress === ctx.goal) {
+                finish = 1;
+                ctx.fx.confetti(720);
+                note(Math.abs(behind) < 0.6 ? "¡foto!" : "¡meta!");
+              }
+            } else {
+              boost = 0;
+              spin = 0.47;
+              near = 0;
+            }
+          }
+          gap = 0.8;
         }
       },
       draw(g) {
-        g.fillStyle = "#134c49";
+        g.fillStyle = ["#134c49", "#cd8449", "#366269", "#121735"][stage()];
         g.fillRect(0, 0, 720, 1000);
-        g.fillStyle = "#273548";
-        g.fillRect(45, 0, 630, 1000);
-        for (let j = -1; j < 10; j++) {
-          const Y = j * 115 + (road % 115);
-          for (let i = 0; i < 2; i++) {
-            g.fillStyle = "#e6ecf3";
-            g.fillRect(251 + 210 * i, Y, 8, 61);
-            g.fillRect(26 + 648 * i, Y, 20, 115);
-            g.fillStyle = "#f67845";
-            g.fillRect(26 + 648 * i, Y, 20, 55);
+        for (let Y = 0; Y < 1000; Y += 8) {
+          const B = bend(Y),
+            stripe = (road - Y + 1100) % 110;
+          g.fillStyle = wet ? "#344c63" : "#242e43";
+          g.fillRect(B + 45, Y, 630, 9);
+          g.fillStyle = stripe < 55 ? "#fa6037" : "#fff5c9";
+          g.fillRect(B + 29, Y, 16, 9);
+          g.fillRect(B + 675, Y, 16, 9);
+          if (stripe < 52) {
+            g.fillStyle = "#dee6ef";
+            g.fillRect(B + 252, Y, 7, 9);
+            g.fillRect(B + 462, Y, 7, 9);
           }
         }
-        if (gap <= 0) {
+        if (wet) {
+          g.fillStyle = "#a9dfff90";
+          for (let j = 0; j < 60; j++)
+            g.fillRect((j * 41) % 716, (road * 2 + j * 139) % 1000, 2, 23);
+        }
+        if (gap <= 0 && finish <= 0) {
           for (let i = 0; i < 3; i++) {
-            const X = lane(i),
+            const X = lane(i) + bend(y),
               w = rd.options[i];
             if (!w) continue;
-            slab(g, X - 91, y - 75, 182, 150, ctx.hintOn && w === rd.target ? "#ffdc67" : "#197771", 22);
-            slab(g, X - 84, y - 68, 168, 136, "#f8fffe", 17);
-            ctx.item(g, w, rd.mode, X, y, 95);
-            if (i === block || i === second) {
-              slab(g, X - 80, barY - 22, 160, 44, "#ff6637", 7);
-              for (let k = -2; k <= 2; k++) line(g, X + 29 * k - 8, barY + 15, X + 29 * k + 8, barY - 15, "white", 10);
-            }
+            oval(g, X + 5, y + 11, 71, 68, "#0006");
+            oval(
+              g,
+              X,
+              y,
+              68,
+              68,
+              ctx.hintOn && w === rd.target ? "#ffdc67" : "#22baba",
+            );
+            oval(g, X, y, 60, 60, "#fff");
+            ctx.item(g, w, rd.mode, X, y, 86);
           }
+          const vx = vehicleX() + bend(barY);
+          car(g, vx, barY, split % 3 === 2 ? "#fa4933" : "#8295ae");
+          if (split % 3 === 0)
+            slab(g, vx - 42, barY - 27, 84, 107, "#d0dbe6", 8);
+          if (split % 3 === 1 && second < 0 && Math.sin(road / 20) > 0)
+            oval(
+              g,
+              vx + (block === 2 ? -39 : 39),
+              barY + 53,
+              11,
+              11,
+              "#ffb21b",
+            );
+          if (second >= 0) car(g, lane(second) + bend(barY), barY, "#f33a46");
+        }
+        slab(g, 51, 198, 618, 48, "#061731dd", 17);
+        txt(
+          g,
+          (wet ? "lluvia" : stages[stage()]) +
+            "   " +
+            (behind < 0 ? "primero" : "segundo") +
+            "   " +
+            Math.ceil(clock) +
+            " s    gasolina " +
+            Math.ceil(fuel),
+          360,
+          222,
+          { size: 22, color: "#fff" },
+        );
+        g.save();
+        g.translate(bend(800), 0);
+        if (spin > 0) {
+          g.translate(x, 800);
+          g.rotate(spin * 9.4);
+          g.translate(-x, -800);
+        }
+        if (air > 0) {
+          g.translate(x, 800);
+          g.scale(1.16, 1.16);
+          g.translate(-x, -800);
         }
         if (boost > 0)
-          for (let k = -1; k <= 1; k += 2) oval(g, x + k * 23, 898, 12, 45 + 9 * Math.sin(road), "#7ef8ff");
+          for (let k = -1; k <= 1; k += 2)
+            oval(g, x + k * 23, 898, 12, 45 + 9 * Math.sin(road), "#7ef8ff");
         car(g, x, 800, guard > 0 ? "#51fae4" : "#ffc642");
+        g.restore();
         slab(g, 75, 914, 570, 65, "#0b163d", 17);
-        line(g, 108, 934, 108 + (501 * ctx.progress) / ctx.goal, 934, "#ffcf64", 11);
+        line(
+          g,
+          108,
+          934,
+          108 + (501 * ctx.progress) / ctx.goal,
+          934,
+          "#ffcf64",
+          11,
+        );
         line(g, 108, 960, 108 + 501 * rival, 960, "#fb5859", 11);
         g.save();
         g.translate(108 + 501 * rival, 960);
@@ -281,7 +442,11 @@ export const carrera: GameDef = mission({
       solve() {
         if (gap > 0) return;
         let i = rd.options.indexOf(rd.target);
-        if (barY < 750 && (i === block || i === second)) i = second < 0 ? (block + 1) % 3 : 3 - block - second;
+        if (barY < 750) {
+          if (second >= 0) i = 3 - block - second;
+          else if (split % 3 === 1) i = block === 2 ? 0 : 2;
+          else if (i === block) i = (block + 1) % 3;
+        }
         return { x: lane(i), y: 800 };
       },
     };

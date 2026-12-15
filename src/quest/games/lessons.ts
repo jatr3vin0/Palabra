@@ -1,7 +1,7 @@
 // English play instructions for the arcade. No answers, audio or fixed lesson vocabulary.
 export const lessons = {
   aventura: ["Run right. Hold jump for height. Use throws crates or spends a shield.", "Collect gear or run past", "Hit the named block, door or creature for gear. At the guardian jump three attacks then use twice facing right."],
-  carrera: ["Steer between lanes by dragging or tapping the road.", "Drive through the matching sign", "Dodge striped barriers. Use boosts to outrun the rival."],
+  carrera: ["Steer by tapping or dragging between lanes. Watch the turn signals.", "Collect named fuel for turbo", "Slip behind traffic then dodge. Reach checkpoints before time or fuel runs out."],
   deletrea: ["Fit the letters into the lock before the fuse runs out.", "Tap letters in spoken order", "A completed lock restores your fuse. Ignore spare keys."],
   frases: ["Rebuild the message before the signal fades.", "Tap the words in spoken order", "Each restored message refills the signal."],
   parejas: ["Remember the positions as the shutters close.", "Pair Spanish with its meaning", "A match briefly reveals another card. Each mismatch costs a heart."],
