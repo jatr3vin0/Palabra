@@ -577,6 +577,9 @@ export const tuberias: GameDef = mission({
           e.tier = 1;
         }
     }
+    let rewardPick=false;
+    const floodPhase=()=>phase%6===3;
+    const blackout=()=>phase%6===5;
     let rebounds = 0,
       comboKicks = 0;
     let bonusTime = 0,
@@ -678,7 +681,7 @@ export const tuberias: GameDef = mission({
             jump();
         }
         if (ax) P.face = ax;
-        v += (ax * 260 - v) * Math.min(1, dt * (rank >= 2 ? 11 : 42));
+        v += (ax * (floodPhase()?230:260) - v) * Math.min(1, dt * (rank >= 2 ? 11 : 42));
         P.x = clamp(P.x + v * dt, 30, 690);
         heat -= dt;
         kick += roll * dt;
@@ -688,7 +691,7 @@ export const tuberias: GameDef = mission({
             nextFire = 12;
             flame = 720;
           }
-          flame -= dt * 198;
+          flame -= dt * (floodPhase()?125:198);
           if (botOn && flame > P.x && flame - P.x < Math.max(56, (198 + v) * 0.31)) jump();
           if (Math.abs(flame - P.x) < 33 && P.inv <= 0 && P.y > GROUND - 40) {
             ctx.hurt(P.x, GROUND - 25);
@@ -842,6 +845,7 @@ export const tuberias: GameDef = mission({
           ctx.answer(ok, e.x, e.y, rd.target);
           if (!ok) P.inv = 2.5;
           if (ok) {
+            rewardPick=phase%3===0;
             score += 1000;
             P.inv = 4.8;
             if (phase % 3 === 0) heat = 15;
@@ -878,6 +882,19 @@ export const tuberias: GameDef = mission({
           return;
         }
         txt(g, companion ? "tú + yo" : "+ aliado", 535, 335, { size: 23, color: "#fff", stroke: "#124", sw: 5 });
+        if(rewardPick&&wait>0){
+          slab(g,186,394,348,62,"#11294e",14);
+          txt(g,"+1 POW     |     +3 monedas",360,426,{size:22,color:"#ffe069"})
+        }
+        if(blackout()){
+          g.fillStyle="#03091ac9";g.fillRect(0,456,720,480);
+          txt(g,"noche",355,472,{size:23,color:"#c8fcff"});
+        }
+        if(floodPhase()){
+          g.fillStyle="#34c4ff77";g.fillRect(0,875,720,70);
+          for(let x=0;x<720;x+=38)oval(g,x,878+Math.sin(ctx.t*6+x)*6,23,12,"#65efff");
+          txt(g,"agua",360,858,{size:22,color:"#fff",stroke:"#215276",sw:5});
+        }
         if (companion) runner(g, partner, GROUND, ctx.t, "#61ffcc");
         if (lonely) txt(g, "¡el último!", 360, 415, { size: 23, color: "#fff" });
         if (nextFire < 1.5 && rank > 0) txt(g, "¡fuego!", 596, 694, { size: 27, color: "#fff", stroke: "#f42", sw: 5 });
@@ -940,6 +957,10 @@ export const tuberias: GameDef = mission({
         if (P.inv <= 0 || Math.floor(ctx.t * 12) % 2 === 0) runner(g, P.x, P.y, ctx.t);
       },
       down(p) {
+        if(rewardPick&&wait>0&&p.y>=395&&p.y<460&&p.x>180&&p.x<540){
+          rewardPick=false;if(p.x<360&&charges<3)charges++;else ctx.extraCoins+=3;
+          ctx.fx.burst(p.x,420,"#ffbb43",24);ctx.sfx("good");return
+        }
         if (p.y > 270 && p.y < 399 && p.x > 455) {
           companion = !companion;
           ctx.sfx("flip");
