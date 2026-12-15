@@ -333,7 +333,10 @@ export function masonry(c: GameCtx, radio = false) {
       serve();
       return;
     }
-    if (kit && ky > 633 && (b.vy <= 0 || (py - 28 - b.y) / b.vy > 0.36)) {
+    // Prioritize the earlier collision. Give the paddle time to reach the
+    // requested supply before returning to the predicted ball intercept.
+    const untilBall=b.vy<=0?Infinity:(py-28-b.y)/b.vy;
+    if (kit && ky > 615 && (untilBall > .42 || ((py-37-ky)/195 < untilBall && untilBall > .21))) {
       target = cx(kit.options.indexOf(kit.target));
       return;
     }
