@@ -63,6 +63,20 @@ function write(k: string, v: unknown): void {
 }
 
 // ---------------- mastery ----------------
+/** Cards are written to storage at most once per 600 ms (and when the page is hidden/closed): with 5,000 words the whole map is ~0.5 MB, too heavy to re-serialise on every answer. */
+let flushTimer: ReturnType<typeof setTimeout> | null = null;
+function saveMastery(): void {
+  if (flushTimer) return;
+  flushTimer = setTimeout(flushMastery, 600);
+}
+export function flushMastery(): void {
+  if (flushTimer) { clearTimeout(flushTimer); flushTimer = null; }
+  if (mastery) write(MK, mastery);
+}
+if (typeof window !== "undefined") {
+  window.addEventListener("pagehide", flushMastery);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flushMastery(); });
+}
 let mastery: Record<string, Rec> | null = null;
 function M(): Record<string, Rec> {
   return (mastery ??= read<Record<string, Rec>>(MK, () => ({})));
@@ -82,14 +96,14 @@ export function record(id: string, correct: boolean, assisted = false): void {
   if (assisted) return;
   const m = M();
   m[id] = review(rec(id), correct, Date.now());
-  write(MK, m);
+  saveMastery();
 }
 /** A word that has been shown (picture + sound) but not yet asked: it graduates from stage 0 without moving up a box. */
 export function markSeen(id: string): void {
   const m = M();
   if (m[id]) return;
   m[id] = { ...newCard(), s: 1, last: Date.now() };
-  write(MK, m);
+  saveMastery();
 }
 /**
  * Where a word is in the picture-first ladder (0 new · 1 sound→picture · 2 picture→word · 3 word⇄English),

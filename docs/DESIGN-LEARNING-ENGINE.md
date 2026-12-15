@@ -41,3 +41,4 @@ Real `plan()`/`review()` at 5,000-word scale. Findings and fixes:
 - The review-only flag (`setNoNew`) stayed on after a review-only stop and leaked into roads, missions, village games and the game picker. It is now reset at every non-station entry point.
 - Voice: clips are matched by exact text per cast key; a line with no clip falls to the device voice by design, and `voice:check --strict` is the gate that no shipped line does so.
 - Open at merge time (games-integration): shooter prompt `T.shootWord` for the 15 shooter ids, and replace the hardcoded tap instruction at the overlay.
+- Storage: with 5,000 words the mastery map is ~0.5 MB, so cards are now saved at most every 600 ms and on page hide/close (`flushMastery`) instead of re-serialising on every answer.
