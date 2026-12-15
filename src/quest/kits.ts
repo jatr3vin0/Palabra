@@ -12,7 +12,7 @@ export const KIT_GAMES: Record<string, string[]> = {
   escape: ["laberinto", "empuja"], telescope: ["conecta", "frases"], "rest-review": ["parejas", "ahorcado"], story: ["parejas"], finale: ["frases", "parejas"],
 };
 /** Adult-friendly games offered as alternatives at every station (the player can always switch to one they enjoy). */
-const ALT = ["parejas", "conecta", "deletrea", "frases", "piedras", "escalada", "carriles", "laberinto", "empuja", "comecocos", "invasores", "aventura", "serpiente", "ladrillos", "bandejas", "simon", "escuadron", "meteoros", "neon"];
+const ALT = ["parejas", "conecta", "deletrea", "frases", "piedras", "escalada", "carriles", "laberinto", "empuja", "comecocos", "invasores", "aventura", "serpiente", "ladrillos", "bandejas", "simon", "escuadron", "meteoros", "neon", "aviones", "rayo", "campanas", "modulo", "capsulas", "defensor", "tunel", "ciempies"];
 /** Up to 3 games for a station: its own kit first, then rotating alternatives. */
 export function stationGames(st: Station): string[] {
   const out = [...(KIT_GAMES[st.game] ?? [])];

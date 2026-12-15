@@ -7,6 +7,7 @@ import { aventura } from "./platformer";
 import { bandejas, conecta, deletrea, frases, parejas, piedras, simon } from "./brain";
 import { cesta, calle, empuja, laberinto, ladrillos, serpiente } from "./move";
 import { escuadron, meteoros, neon } from "./shmup";
+import { aviones, campanas, capsulas, ciempies, defensor, modulo, rayo, tunel } from "./shmup2";
 import { canon, escondidas, globos, pesca, topos } from "./tap";
 
 export const GAMES: GameDef[] = [
@@ -16,6 +17,7 @@ export const GAMES: GameDef[] = [
   aventura, comecocos,
   vuelo, ruleta, ahorcado, carrera,
   escuadron, meteoros, neon,
+  aviones, rayo, campanas, modulo, capsulas, defensor, tunel, ciempies,
 ];
 export const GAME_BY_ID: Record<string, GameDef> = Object.fromEntries([...GAMES, ...EXAM_GAMES].map((g) => [g.id, g]));
 export { EXAM_GAMES };
