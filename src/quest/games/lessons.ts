@@ -2,10 +2,10 @@
 export const lessons = {
   aventura: ["Run right. Hold jump for height. Use throws crates or spends a shield.", "Collect gear or run past", "Hit the named block, door or creature for gear. At the guardian jump three attacks then use twice facing right."],
   carrera: ["Steer by tapping or dragging between lanes. Watch the turn signals.", "Collect named fuel for turbo", "Slip behind traffic then dodge. Reach checkpoints before time or fuel runs out."],
-  deletrea: ["Tap a ledge to leap to its letter. The runner carries it to the lock.", "Spell before the boulder catches you", "Early escapes earn relics. Wrong letters wake the guardian."],
+  deletrea: ["Tap a ledge to leap to its letter. The runner carries it to the lock.", "Spell before the boulder catches you", "Wait out fire or tap salto to leap over it. Early escapes earn relics."],
   frases: ["Build the spoken message to move the agent. Wait for the searchlight to pass.", "Send orders while clear", "Red light raises the alarm. Chain rescues to go invisible."],
   parejas: ["Memorize the board before it turns over. Tap ver for a second look.", "Pair Spanish with its meaning", "Streaks freeze the rival and earn extra peeks. Watch for cards switching places."],
-  conecta: ["Start at a gold word. Trace through adjacent tiles to its picture.", "Light every tile without crossing", "Tap a gold terminal again to reroute. Super shows a complete layout."],
+  conecta: ["Start at a gold word. Trace through adjacent tiles to its picture.", "Light every tile without crossing", "Follow arrow tiles. Tap a gold terminal again to reroute. Super shows a complete layout."],
   bandejas: ["Drag goods from both belts to the customer asking for them.", "Serve orders before patience runs out", "Tap an order to hear it. Four in a row freezes spoilage. Rush deliveries pay double."],
   bloques: ["Complete rows. Use the arrows to move, rotate and drop.", "Tap named bonus for slow fall", "Clear rows and survive the drop count. Tap reserva to hold."],
   columnas: ["Line up three gems horizontally, vertically or diagonally.", "Tap named bonus for slow fall", "Arrange falling jewels to trigger cascades."],

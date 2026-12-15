@@ -47,40 +47,4 @@ export function mission(def: GameDef): GameDef {
     },
   };
 }
-// Shared pressure gauge for games in which the board itself has no natural clock.
-export function fuse(c: GameCtx, seconds: number) {
-  let left = seconds,
-    freeze = 0;
-  return {
-    tick(dt: number) {
-      if (freeze > 0) {
-        freeze -= dt;
-        return;
-      }
-      const before = left;
-      left -= dt;
-      if (before > 3 && left <= 3) c.sfx("tick");
-      if (left <= 0) {
-        left = seconds;
-        c.hurt(360, 965);
-      }
-    },
-    reset() {
-      left = seconds;
-    },
-    bonus(n: number) {
-      left = Math.min(seconds, left + n);
-    },
-    stop() {
-      freeze = 7;
-      left = seconds;
-    },
-    draw(g: CanvasRenderingContext2D) {
-      g.fillStyle = "#102037";
-      g.fillRect(40, 961, 640, 14);
-      g.fillStyle = freeze > 0 ? "#9cdeff" : left < 3 ? "#ff684e" : "#55efc4";
-      g.fillRect(40, 961, (640 * left) / seconds, 14);
-    },
-  };
-}
 export { onSurge };

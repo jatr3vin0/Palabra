@@ -1,4 +1,4 @@
-import {mission,onSurge,tier,fuse} from "./review";
+import {mission,onSurge,tier} from "./review";
 import { T } from "../spoken";
 import { person,pilgrimLook,backdrop, card, clamp, rr, shuffle, txt } from "../draw";
 import type { GameDef, Round } from "../engine";
@@ -38,7 +38,7 @@ export const parejas: GameDef = mission({
         const a = first; first = null;
         chest.add(c.w.id);run++;loot+=Math.min(5,run);rival=Math.max(0,rival-.05)
         if(run%3===0){eyes++;ctx.extraCoins+=3;ctx.fx.popup(360,480,"¡racha! +3","#fff290")}
-        if(c.w.cat===a.w.cat&&run%2===0)ice=5
+        if(run%2===0)ice=5
         a.done = c.done = true;lock=.94;
         const scout=cards.find(q=>!q.done);if(scout)scout.flash=.9;
         ctx.answer(true, c.x + W / 2, c.y + H / 2, c.w);
@@ -139,7 +139,7 @@ export const conecta: GameDef = mission({
         route.push(a);paths.push([]);ends[a[0]]=i;ends[last(a)]=i+4
       }
     }
-    ctx.goal=Math.max(24,Math.ceil(ctx.goal/4)*4);start();ctx.manualEnd=true
+    ctx.goal=Math.max(28,Math.ceil(ctx.goal/4)*4);start();ctx.manualEnd=true
     onSurge(ctx,()=>{freeze=12;night=0})
     function clear(i:number){
       for(const j of paths[i]){owner[j]=-1;count--}
@@ -233,10 +233,10 @@ export const deletrea: GameDef = mission({
   make(ctx) {
     type Tile = { ch: string; x: number; y: number; used: boolean; shake: number };
     let rd!: Round, word: string[] = [], filled = 0, tiles: Tile[] = [], wr = 0, wait = 0, reveal = false;
-    const rank=tier(ctx), timer=fuse(ctx,18-rank*2);
+    const rank=tier(ctx);
     const suit=uniform()
-    let runner=66,feet=852,target:Tile|undefined,cargo:Tile|undefined,travel=0,from=66,floor=852,stone=0,veil=0,boost=0,relics=0,guard=0
-    onSurge(ctx,()=>{timer.stop();boost=7;stone=0})
+    let boostJump=0,leap=false,flame=0,trap=0,light=0;let runner=66,feet=852,target:Tile|undefined,cargo:Tile|undefined,travel=0,from=66,floor=852,stone=0,veil=0,boost=0,relics=0,guard=0
+    onSurge(ctx,()=>{boost=7;stone=0})
     function move(x:Tile){target=x;travel=0;from=runner;floor=feet}
     
     const pool=ctx.pool(),short=pool.filter(w=>!w.es.includes(" ")&&w.es.length<=8&&w.es.length>=3);
@@ -245,7 +245,7 @@ export const deletrea: GameDef = mission({
     const spawn = () => {
       rd = ctx.round(1, { mode: "p2w", from: eligible });
       word = Array.from(rd.target.es.replace(/\s/g,""));
-      timer.reset();stone=0;runner=66;feet=852;guard=0;
+      trap=0;flame=0;light=0;stone=0;runner=66;feet=852;guard=0;
       const keys=word.slice();
       for(let i=0;i<rank && keys.length<10;i++)keys.push("rst"[i]);
       filled = 0; wr = 0; reveal = false;
@@ -264,12 +264,16 @@ export const deletrea: GameDef = mission({
         if (filled >= word.length) { ctx.say(rd.target.es); ctx.answer(true, 360, 520); if(stone<.55){relics++;ctx.extraCoins++;ctx.fx.popup(360,445,"tesoro +1","#ffd03c")}wait = 1.1; }
       } else {
         guard=3;stone=.1;t.shake = 0.4; wr++; ctx.sfx("bad");
-        ctx.answer(false,t.x,t.y); cooling=.6;timer.reset();
+        ctx.answer(false,t.x,t.y); cooling=.6;
       }
     };
     return {
       update(dt) {
-        cooling-=dt;guard-=dt;veil-=dt;boost-=dt
+        cooling-=dt;guard-=dt;light-=dt;boostJump-=dt
+        if(wait<=0&&boost<=0){
+          trap+=dt
+          if(trap>=3.8){trap=0;flame=(flame+1)%tiles.length;ctx.sfx("tick")}
+        }veil-=dt;boost-=dt
         if(wait<=0&&boost<=0){
           stone+=dt*(guard>0?1.6:1)/(17-rank*2)
           if(stone>=1){ctx.hurt(runner,feet-50);stone=0;guard=0}
@@ -278,8 +282,11 @@ export const deletrea: GameDef = mission({
         if(target){
           const u=travel=Math.min(1,travel+dt*(boost>0?4:cargo?2.55:3.3))
           runner=from+((cargo?360:target.x)-from)*u
-          feet=floor+((cargo?548:target.y+33)-floor)*u-Math.sin(u*Math.PI)*(cargo?70:142)
+          feet=floor+((cargo?548:target.y+33)-floor)*u-Math.sin(u*Math.PI)*(cargo?70:leap?235:142)
           if(u>=1){
+            if(!cargo&&tiles[flame]===target&&trap>=2.65&&trap<3.72&&!leap&&boost<=0){
+              ctx.hurt(runner,feet-40);target=undefined;trap=0;return
+            }
             if(cargo){const tile=cargo;cargo=target=undefined;tap(tile)}
             else{cargo=target;move(cargo);ctx.sfx("flip")}
           }
@@ -313,15 +320,22 @@ export const deletrea: GameDef = mission({
           if (t.used||t===cargo) continue;
           const sx = t.shake > 0 ? Math.sin(t.shake * 60) * 8 : 0;
           card(g, t.x - 46 + sx, t.y - 46, 92, 92, { fill: "#ffe9a8", fill2: "#ffc94d", r: 22, glow: ctx.hintOn && t === next ? "#ffd93d" : undefined });
-          if(veil<4||ctx.hintOn)txt(g, t.ch, t.x + sx, t.y + 3, { size: 60, color: "#5a3a00" });
+          if(tiles[flame]===t&&trap>1.8&&boost<=0){
+            g.fillStyle=trap<2.65?"#ffdc68":"#ff6325";g.fillRect(t.x-45,t.y+35,90,9)
+            txt(g,trap<2.65?"¡calor!":"¡fuego!",t.x,t.y-58,{size:21,color:"#fff",stroke:"#792321",sw:5})
+          }
+          if(veil<4||ctx.hintOn||light>0)txt(g, t.ch, t.x + sx, t.y + 3, { size: 60, color: "#5a3a00" });
         }
+        txt(g,boostJump<=0?"↑ salto":"↑ "+Math.ceil(boostJump),613,361,{size:26,color:"#fff",stroke:"#192342",sw:5})
+        if(guard>0)person(g,61+stone*508,875,.85,suit,ctx.t*6,{walk:1,face:1})
         person(g,runner,feet,.65,suit,ctx.t*3,{walk:target?1:0,face:runner<from?-1:1})
         if(cargo)txt(g,cargo.ch,runner,feet-96,{size:38,color:"#ffea8a",stroke:"#2d1520",sw:7})
       },
-      down(p) { if(target||cooling>0||wait>0)return;const t = tiles.find((q) => !q.used && Math.abs(p.x - q.x) < 46 && Math.abs(p.y - q.y) < 46); if(t)move(t); },
+      down(p) { if(p.y<470&&p.x>507&&boostJump<=0){leap=true;light=3;boostJump=4;ctx.sfx("jump");return}
+        if(target||cooling>0||wait>0)return;leap=light>0;const t = tiles.find((q) => !q.used && Math.abs(p.x - q.x) < 46 && Math.abs(p.y - q.y) < 46); if(t)move(t); },
       solve() {
         const t = tiles.find((x) => !x.used && x.ch === word[filled]);
-        return !target&&t && cooling<=0 && !reveal && wait <= 0 ? { x: t.x, y: t.y } : undefined;
+        if(!target&&t===tiles[flame]&&trap>2.15&&light<=0&&boost<=0)return;return !target&&t && cooling<=0 && !reveal && wait <= 0 ? { x: t.x, y: t.y } : undefined;
       },
     };
   },
@@ -430,16 +444,16 @@ export const frases: GameDef = mission({
   goal: 8, theme: "meadow",
   make(ctx) {
     type T = { s: string; x: number; y: number; used: boolean; shake: number };
-    const rank=tier(ctx),timer=fuse(ctx,19-2*rank);
-    let intel=0,alarm=0,signal=0,cloak=0,chain=0,agents=0,step=0,swap=0
+    const rank=tier(ctx);
+    let message="",intel=0,alarm=0,signal=0,cloak=0,chain=0,agents=0,step=0,swap=0
     const suit=uniform()
-    onSurge(ctx,()=>{cloak=7;alarm=0;timer.stop()})
+    onSurge(ctx,()=>{cloak=7;alarm=0;})
     const phrases=PHRASES.map(p=>({...p,emoji:"",cat:"phrase"}));
     let cooling=0;
     let ph = phrases[0], words: string[] = [], filled = 0, tiles: T[] = [], wr = 0, wait = 0, reveal = false;
     const spawn = () => {
       const list=phrases.filter(p=>p.es.split(" ").length<=3+rank+Math.floor(ctx.progress/3));ph=ctx.round(1,{from:list.length?list:phrases,mode:"w2e",speak:false}).target;
-      timer.reset();signal=0;swap=6;step=0;
+      message="";signal=0;swap=6;step=0;
       words = ph.es.split(" ");
       filled = 0; wr = 0; reveal = false;
       ctx.setPrompt({ say: ph.es, en: ph.en, es: undefined });
@@ -483,7 +497,7 @@ export const frases: GameDef = mission({
         txt(g,"RESCATE  "+agents+" / "+ctx.goal+"     ×"+chain,360,229,{size:26,color:"#83fadd"})
         txt(g,ph.en,360,278,{size:20,color:"#fff"})
         g.fillStyle="#f95d54";g.fillRect(40,532,640*alarm,10)
-        txt(g,words.slice(0,filled).join(" ")+" …",360,585,{size:24,color:"#fbd077"})
+        txt(g,message+" …",360,585,{size:24,color:"#fbd077"})
         txt(g,cloak>0?"invisible":Math.abs(scan-x)<66?"¡alto!":"adelante",360,346,{size:24,color:"#fff"})
         const next = tiles.find((t) => !t.used && t.s === words[filled]);
         for (const t of tiles) {
@@ -501,11 +515,11 @@ export const frases: GameDef = mission({
         if (!t) return;
         if (t.s === words[filled]) {
           if(cloak<=0&&Math.abs(360+290*Math.sin(signal*1.5)-(70+550*step/words.length))<66){alarm+=.23;ctx.sfx("tick")}else{alarm=Math.max(0,alarm-.08);intel++;if(intel%6===0)ctx.extraCoins++}
-          cooling=.48; t.used = true; filled++; ctx.sfx("pop");
+          message+=(filled?" ":"")+t.s;cooling=.48; t.used = true; filled++; ctx.sfx("pop");
           if (filled >= words.length) done(true);
         } else {
           t.shake = 0.4; wr++; ctx.sfx("bad");
-          cooling=.65;done(false);timer.reset();
+          cooling=.65;done(false);
         }
       },
       solve() { const t = tiles.find((x) => !x.used && x.s === words[filled]); return t && cooling<=0 && wait <= 0 && !reveal ? { x: t.x, y: t.y } : undefined; },
