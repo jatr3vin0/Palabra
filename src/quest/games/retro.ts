@@ -490,11 +490,22 @@ export const tuberias: GameDef = mission({
           e.tier = 1;
         }
     }
+    let bonusTime=0,coins=0,companion=false,partner=30,lonely=false
     const surface = (e: En) => (e.tier === 2 ? T2 : e.tier === 1 ? T1 : GROUND);
     return {
       update(dt) {
         if (ctx.over) return;
         P.inv = Math.max(0, P.inv - dt);
+        if(bonusTime>0){
+          bonusTime-=dt
+          const dx=botOn?(coins&1?1:-1):Number(ctx.held("right"))-Number(ctx.held("left"))
+          P.x=clamp(P.x+dx*310*dt,30,690)
+          for(let j=0;j<8;j++)if(!(coins&(1<<j))&&Math.abs(P.x-(65+j*84))<26){
+            coins|=1<<j;score+=250;ctx.extraCoins++;ctx.sfx("good")
+          }
+          if(bonusTime<=0||coins===255){bonusTime=0;P.inv=2;spawn()}
+          return
+        }
         if (score >= restoreAt) {
           restoreAt += 10000;
           charges = Math.min(3, charges + 1);
@@ -510,7 +521,10 @@ export const tuberias: GameDef = mission({
               ctx.fx.burst(o.x, o.y, "#ff9d46", 31);
               ctx.fx.popup(o.x, o.y, "¡cadena!", "#fff");
             }
-          if ((wait -= dt) <= 0 && ctx.progress < ctx.goal) spawn();
+          if((wait-=dt)<=0&&ctx.progress<ctx.goal){
+            if(phase%5===0){bonusTime=20;coins=0;P.y=GROUND;P.vy=0;ctx.sfx("win")}
+            else spawn()
+          }
           return;
         }
         let ax = (ctx.held("right") ? 1 : 0) - (ctx.held("left") ? 1 : 0);
@@ -522,7 +536,7 @@ export const tuberias: GameDef = mission({
               shock();
             let gx = t.x;
             if (t.stun > 0) gx = t.x;
-            else if (t.tier === 1) gx = t.x - t.vx * 0.38;
+            else if (t.tier === 1) gx = t.x + t.vx * 0.09;
             else if (t.tier === 0) gx = t.x + t.vx * 0.3;
             else gx = 360;
             const d = gx - P.x;
@@ -674,6 +688,13 @@ export const tuberias: GameDef = mission({
             }
           }
         }
+        let remaining=0
+        for(const o of en)if(!o.gone)remaining++
+        lonely=remaining===1
+        for(const o of en)if(!o.gone&&o.w===rd.target){
+          if(lonely&&Math.abs(o.vx)<200)o.vx*=2
+          if(companion&&o.stun>0&&o.tier===0)partner+=clamp(o.x-partner,-dt*185,dt*185)
+        }
         // kick a stunned one that is on the floor
         for (const e of en) {
           if (
@@ -688,8 +709,8 @@ export const tuberias: GameDef = mission({
             e.delay > 0 ||
             e.stun <= 0 ||
             e.tier !== 0 ||
-            Math.abs(e.x - P.x) > 52 ||
-            Math.abs(e.y - (P.y - 40)) > 50
+            (!(companion&&e.w===rd.target&&Math.abs(partner-e.x)<36)&&(Math.abs(e.x - P.x) > 52 ||
+            Math.abs(e.y - (P.y - 40)) > 50))
           )
             continue;
           kick = e.x;
@@ -717,6 +738,14 @@ export const tuberias: GameDef = mission({
         );
         slab(g, 285, 297, 150, 81, charges ? "#ff9144" : "#455274", 19);
         txt(g, "POW " + charges, 360, 339, { size: 27, color: "#fff", stroke: "#492a28", sw: 5 });
+        if(bonusTime>0){
+          txt(g,"monedas · "+Math.ceil(bonusTime),360,475,{size:36,color:"#ffdb64",stroke:"#0b1425",sw:6})
+          for(let j=0;j<8;j++)if(!(coins&(1<<j)))oval(g,65+j*84,873,17,24,"#ffce32")
+          runner(g,P.x,GROUND,ctx.t);return
+        }
+        txt(g,companion?"tú + yo":"+ aliado",535,335,{size:23,color:"#fff",stroke:"#124",sw:5})
+        if(companion)runner(g,partner,GROUND,ctx.t,"#61ffcc")
+        if(lonely)txt(g,"¡el último!",360,415,{size:23,color:"#fff"})
         if (nextFire < 1.5 && rank > 0) txt(g, "¡fuego!", 596, 694, { size: 27, color: "#fff", stroke: "#f42", sw: 5 });
         if (flame > 0) oval(g, flame, GROUND - 28, 29, 18, "#ff6024");
         if (kick > 0 && kick < 720) oval(g, kick, GROUND - 30, 32, 24, "#79ffb6");
@@ -775,6 +804,7 @@ export const tuberias: GameDef = mission({
         if (P.inv <= 0 || Math.floor(ctx.t * 12) % 2 === 0) runner(g, P.x, P.y, ctx.t);
       },
       down(p) {
+        if(p.y>270&&p.y<399&&p.x>455){companion=!companion;ctx.sfx("flip");return}
         if (p.y > 270 && p.y < 399 && Math.abs(p.x - 360) < 96) shock();
       },
       dir(d) {
