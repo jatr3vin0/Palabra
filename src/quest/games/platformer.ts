@@ -136,7 +136,7 @@ export function build(world: number, n: number,rank=0): Level {
     const bc = gs + 15;
     for (let r = GR - 6; r < GR; r++) set(bc, r, BARRIER);
     if (type === "bloques") for (const [i, off] of [4, 8, 12].entries()) { set(gs + off, GR - 4, WBLOCK); ens.push({ kind: "wbug", x: -1, y: 0, dir: 0, dead: -2, x0: 0, x1: 0, ph: 0, gate: s, idx: i }); ens.pop(); }
-    if (type === "bichos") for (let i = 0; i < 3; i++) ens.push({ kind: "wbug", x: px(gs + 3 + i * 4), y: GROUND_Y, dir: i % 2 ? 1 : -1, dead: 0, x0: px(gs + 1), x1: px(gs + 14), ph: i, gate: s, idx: i });
+    if (type === "bichos") for (let i = 0; i < 3; i++) ens.push({ kind: "wbug", x: px(gs + 3 + i * 4), y: GROUND_Y, dir: i % 2 ? 1 : -1, dead: 0, x0: px(gs + 2+i*4), x1: px(gs + 4+i*4), ph: i, gate: s, idx: i });
     gates.push({ type, c0: gs, barrierCol: bc, solved: false, active: false, rd: null, miss: 0, shake: [0, 0, 0] });
     floor(4);
     if (s === Math.floor(K / 2) - 1) checks.push(px(c - 3));
@@ -244,12 +244,12 @@ export const aventura: GameDef = mission({
           const wall = solidAt(P.x + HW + 70, P.y - 60, P.x + HW + 80, P.y - 8) || solidAt(P.x + HW + 12, P.y - 60, P.x + HW + 20, P.y - 8);
           const edge = P.on && !solidAt(P.x + HW + 40, P.y + 4, P.x + HW + 48, P.y + 30);
           const foe = lev.ens.find((e) => !e.dead && e.kind !== "wbug" && e.x > P.x && e.x - P.x < 150 && Math.abs(e.y - P.y) < 100);
-          if ((wall || edge || (foe && (!gg || !gg.active || gg.type !== "bichos"))) && P.on && P.buf <= 0) { P.buf = 0.13; botHold = 0.55; }
+          if ((wall || edge || foe) && P.on && P.buf <= 0) { P.buf = 0.13; botHold = 0.55; }
           if (gg && gg.active && !gg.solved && wait <= 0) {
             const k = gateWords(gg).findIndex((w) => w.id === gg.rd?.target.id);
             if (gg.type === "bloques") { const tx = blockX(gg, k); ax = Math.abs(P.x - tx) < 14 ? 0 : Math.sign(tx - P.x); if (Math.abs(P.x - tx) < 22 && P.on && P.buf <= 0) { P.buf = 0.13; botHold = 0.5; } }
             else if (gg.type === "puertas") { const tx = doorX(gg, k); ax = Math.abs(P.x - tx) < 10 ? 0 : Math.sign(tx - P.x); if (Math.abs(P.x - tx) < 14 && P.on) { P.vx = 0; jumpPress(); } }
-            else { const bug = lev.ens.find((e) => e.kind === "wbug" && e.gate === gi && e.idx === k && !e.dead); if (bug) { const dx = bug.x - P.x; ax = Math.abs(dx) < 30 ? 0 : Math.sign(dx); if (Math.abs(dx) < 70 && P.on && P.buf <= 0) { P.buf = 0.13; botHold = 0.2; } } }
+            else { const bug = lev.ens.find((e) => e.kind === "wbug" && e.gate === gi && e.idx === k && !e.dead); if (bug) { const dx = bug.x - P.x; ax = Math.abs(dx) < 30 ? 0 : Math.sign(dx); if (Math.abs(dx) < 135 && P.on && P.buf <= 0) { P.buf = 0.13; botHold = 0.35; } } }
           }
         }
         const tvx = ax * RUN; // the shoes perk slows the enemies only: scaling the pilgrim's run would shorten his jump below the widest gaps
@@ -274,7 +274,8 @@ export const aventura: GameDef = mission({
             ny = Math.floor((ny - OY) / TS) * TS + OY; // land on the top of the tile
             if (ny < py0 - 1) ny = py0;
             P.vy = 0; P.on = true;
-            if (P.x > check + 700 && T(Math.floor(P.x / TS), GR) === GROUND) check = Math.max(check, P.x - 120);
+            if (P.x > check + 700 && T(Math.floor(P.x / TS), GR) === GROUND && T(Math.floor(P.x / TS), GR-1)===AIR)
+              check = Math.floor(P.x / TS)*TS+TS/2;
           } else { P.on = false; }
         } else {
           P.on = false;
@@ -314,7 +315,7 @@ export const aventura: GameDef = mission({
                 const gg = lev.gates[e.gate ?? -1];
                 if (gg && gg.active && !gg.solved && gg.type === "bichos") { if (answerGate(gg, e.idx ?? 0, e.x, ey - 30)) e.dead = 0.001; else { e.dir *= -1; } }
               } else { e.dead = 0.001; ctx.fx.burst(e.x - cam, ey - 20, "#c9a46a", 10); ctx.fx.popup(e.x - cam, ey - 50, "+", "#fff"); }
-            } else hurt();
+            } else if(e.kind!=="wbug") hurt();
           }
         }
         // ---- pits & flag
