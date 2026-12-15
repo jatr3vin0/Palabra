@@ -4,6 +4,7 @@ import type { GameCtx, GameDef, Session } from "../engine";
 import { guided, effect } from "./coach";
 import { lessons, type LessonId } from "./lessons";
 import { onSurge } from "./surge";
+export const stageIndex = (ctx: GameCtx) => Math.min(9, Math.max(0, ((ctx as Partial<Session>).level ?? 1) - 1));
 export const tier = (ctx: GameCtx) => Math.min(3, Math.floor((((ctx as Partial<Session>).level ?? 1) - 1) / 3));
 export function mission(def: GameDef, position?: () => number): GameDef {
   const id = def.id as LessonId;
