@@ -253,3 +253,7 @@ The owner played the first build and said the voice "sounds Spaniard and weird" 
 ## 14. Docs index
 
 `docs/PLAN-5000.md` (word plan) · `docs/PLAN-STATIONS.md` (route, kits, build order) · `docs/DESIGN-LEARNING-ENGINE.md` · `docs/DESIGN-ROAD-AND-TEACHING.md` · `docs/ROAD-GAME-BRIEF.md` + `docs/road-game-pack/` · `docs/VOICE.md` · `docs/HERO-ART.md` · `docs/LAYERED-ART-PROMPTS.md` · `docs/DEPLOY-CLOUDFLARE.md` · `docs/CURRICULUM.md` · `docs/AUDIT-AND-PLAN.md` · `docs/PLAYTEST.md` · `colab/README.md`.
+
+## Builder B checkpoint · 2026-12-15 · games-b only
+
+The 15 new games are appended after the original 40 to preserve mission pack assignments. Builder B upgraded 25 existing games, including capsulas and defensor. See [the status board](HANDOFF-GAMES.md#8-status-board-builder-b-updates) for individual browser results and [integration requests](REQUESTS-B.md) for the shared shooter prompt and remaining audio checks. This branch still includes the eight games assigned to Builder A for removal. Builder A owns kits, missions, final voice generation and integration. Physical phone testing and owner approval remain open. No merge or deployment.

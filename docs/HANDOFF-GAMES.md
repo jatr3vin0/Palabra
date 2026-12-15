@@ -99,45 +99,54 @@ Any new spoken text (game `name`, `howto`, prompt strings) must go through the v
 * Keep a short log in §8 below: id · status (`todo / built / bot-pass / polished`) · notes.
 
 ## 8. Status board (Builder B updates)
+
+**2026-12-15 · games-b** — 15 new games and 25 upgrades. Existing registry positions are unchanged because mission packs depend on the index. The two original failures count once each in the 25.
+
+- A bot pass requires a full goal, lives remaining, and an empty page-error list. Times below are individual level-one samples in Chromium. They include the solver's listening time. Random layouts and human timing vary.
+- The static build passed for all 858 vocabulary entries. No TypeScript diagnostics under `src/`. The 22 diagnostics elsewhere matched the base checkout.
+- All 40 scenes opened at level 10 in 375 × 667 portrait emulation with hints available. A separate simulation used four seeds, ten speeds and goals, and all four display modes. It exercised 1,600 rounds with synthetic words. That check does not measure rendering or real-device performance.
+- Touch input reached one correct answer in each new game. A full touch run of `misiles` saved one play, three stars, 15 coins and a chest across reload. A separate run recovered after a wrong tap and accepted keyboard input.
+- Draft narration is staged for Builder A. See `docs/REQUESTS-B.md` for the shared prompt and voice checks. Physical phone performance, target-size audit, final audio and owner play-testing remain open. Keep these rows at `bot-pass` pending those checks.
+
 | id | status | notes |
 |---|---|---|
-| capsulas | bot-pass | 8/8, 3 lives. Fresh aim and separate flight lanes. |
-| defensor | bot-pass | 8/8, 3 lives. Fresh aim and separate flight lanes. |
-| justa | bot-pass | Flap and descend, 8/8 in 44s. |
-| piramide | bot-pass | Rolling hazards, 8/8 in 42s. |
-| excava | bot-pass | Hold to tunnel and inflate, 8/8 in 50s. |
-| hamburguesa | bot-pass | 8/8 in 75s with three lives after tuning. |
-| pompas | bot-pass | 8/8 in 35s. |
-| arcoiris | bot-pass | 8/8 in 45s, flood and bridge traversal. |
-| nieve | bot-pass | 8/8 in 41s. |
-| selva | bot-pass | 8/8 in 33s, jump and duck. |
-| zona | bot-pass | 8/8 in 36s after fixing impact radius. |
-| misiles | bot-pass | 8/8 in 34s, harmless decoys. |
-| bombas | bot-pass | 8/8 in 56s. |
-| buscaminas | bot-pass | 8/8 in 34s. |
-| adivina | bot-pass | 8/8 in 34s. |
-| crucigrama | bot-pass | 8/8 in 34s. |
-| flipper | bot-pass | 8/8 in 34s. |
-| ladrillos | bot-pass | 10/10, 34s. Keyboard launch and aiming guide. |
-| calle | bot-pass | 8/8, 56s. Traffic gaps and corrected miss recording. |
-| serpiente | bot-pass | 10/10, 36s. Spaced tiles and listening window. |
-| empuja | bot-pass | 8/8, 31s. Resettable crate with staged destinations. |
-| laberinto | bot-pass | 9/9, 51s. All modes and survey time. |
-| simon | bot-pass | 8/8, 38s. Recall the pattern then answer. |
-| piedras | bot-pass | 8/8, 36s. Station vocabulary on moving stones. |
-| escalada | bot-pass | 10/10, 33s. Retire old labels between jumps. |
-| carriles | bot-pass | 8/8, 34s. Speed-scaled gates. |
-| invasores | bot-pass | 9/9, 31s. Marching ranks and keyboard aim. |
-| honda | bot-pass | 9/9, 32s. One prompt per layout. |
-| comecocos | bot-pass | 8/8 in 49s. Safer entries and buffered turns. |
-| vuelo | bot-pass | 9/9 in 34s. Drawn bird and scaled flight. |
-| ahorcado | bot-pass | 8/8 in 33s. Staged picture and large letter rack. |
-| escuadron | bot-pass | 8/8 each, 31–33s. Fresh aim and keyboard selection. |
-| meteoros | bot-pass | 8/8 each, 31–33s. Fresh aim and keyboard selection. |
-| neon | bot-pass | 8/8 each, 31–33s. Fresh aim and keyboard selection. |
-| aviones | bot-pass | 8/8 each, 32–33s. Separated flight paths and sights. |
-| rayo | bot-pass | 8/8 each, 32–33s. Separated flight paths and sights. |
-| campanas | bot-pass | 8/8 each, 32–33s. Separated flight paths and sights. |
-| modulo | bot-pass | 8/8 each, 32–33s. Separated flight paths and sights. |
-| tunel | bot-pass | 8/8, 32s. Lane selection and charge meter. |
-| ciempies | bot-pass | 8/8 in 45s. Chain turns together. |
+| capsulas | bot-pass | 8/8 in 33s · Separated lanes and power charge |
+| defensor | bot-pass | 8/8 in 32s · Two-sided aiming and centered start |
+| justa | bot-pass | 8/8 in 44s · Flap and land above a rider |
+| piramide | bot-pass | 8/8 in 42s · Choose a path past rolling rocks |
+| excava | bot-pass | 8/8 in 51s · Hold to tunnel and inflate |
+| hamburguesa | bot-pass | 8/8 in 53s · Tap the layer again to jump the chef |
+| pompas | bot-pass | 8/8 in 35s · Trap then pop a moving bubble |
+| arcoiris | bot-pass | 8/8 in 45s · Bridge rising water |
+| nieve | bot-pass | 8/8 in 40s · Snow cover and chain rolls |
+| selva | bot-pass | 8/8 in 33s · Jump or duck while aiming |
+| zona | bot-pass | 8/8 in 36s · Clear a drone then hit the ground target |
+| misiles | bot-pass | 8/8 in 34s · Harmless decoys and timing |
+| bombas | bot-pass | 8/8 in 58s · Reveal crates and dodge the patrol |
+| buscaminas | bot-pass | 8/8 in 34s · Distance clues and flags |
+| adivina | bot-pass | 8/8 in 34s · Letter grading handles repeats |
+| crucigrama | bot-pass | 8/8 in 34s · Crossing from round options when available |
+| flipper | bot-pass | 8/8 in 33s · Paddle arcs and bumper contacts |
+| ladrillos | bot-pass | 10/10 in 34s · Keyboard launch and aiming guide |
+| calle | bot-pass | 8/8 in 41s · Traffic gaps and corrected miss recording |
+| serpiente | bot-pass | 10/10 in 39s · Spaced tiles and listening time |
+| empuja | bot-pass | 8/8 in 33s · One resettable crate and staged destinations |
+| laberinto | bot-pass | 9/9 in 48s · All modes and survey time |
+| simon | bot-pass | 8/8 in 38s · Recall flashes then match the word |
+| piedras | bot-pass | 8/8 in 36s · Station vocabulary on moving stones |
+| escalada | bot-pass | 10/10 in 33s · Retire labels between jumps |
+| carriles | bot-pass | 8/8 in 34s · Speed-scaled gates |
+| invasores | bot-pass | 9/9 in 31s · Marching ranks and keyboard aim |
+| honda | bot-pass | 9/9 in 32s · Fixed-step arc and one prompt per layout |
+| comecocos | bot-pass | 8/8 in 38s · Clear entries and buffered turns |
+| vuelo | bot-pass | 9/9 in 35s · Drawn bird and scaled flight |
+| ahorcado | bot-pass | 8/8 in 33s · Large letter rack and staged pictures |
+| escuadron | bot-pass | 8/8 in 32s · Formation charge and aim |
+| meteoros | bot-pass | 8/8 in 33s · Drift separation and keyboard lock |
+| neon | bot-pass | 8/8 in 32s · Swarms and fresh aim |
+| aviones | bot-pass | 8/8 in 33s · Flight paths and sights |
+| rayo | bot-pass | 8/8 in 33s · Controlled spread |
+| campanas | bot-pass | 8/8 in 33s · Flight paths and sights |
+| modulo | bot-pass | 8/8 in 32s · Pod and targeting line |
+| tunel | bot-pass | 8/8 in 32s · Lane selection and charge meter |
+| ciempies | bot-pass | 8/8 in 50s · Chain bends without stacked words |
