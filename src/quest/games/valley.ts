@@ -288,7 +288,9 @@ export function patrol(c: GameCtx, radio = false) {
       a.x = wrap(a.x + clamp(gap, -speed * dt, speed * dt));
       a.y += clamp(y - a.y, -dt * 87, dt * 87) + Math.sin(a.phase * 3) * dt * 71;
       if (a.hunter) a.y += Math.sin(a.phase * 8) * dt * 236;
-      if (a.swarm && a.phase > 11) {
+      // A hunter can match the escort speed forever. Outlasting its pursuit
+      // also clears the wave once the evacuation quota has been met.
+      if ((a.swarm && a.phase > 11) || (a.hunter && a.phase > 15 && saved >= needed)) {
         a.dead = true;
         return;
       }
