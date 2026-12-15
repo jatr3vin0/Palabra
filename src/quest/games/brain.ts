@@ -304,6 +304,11 @@ export const conecta: GameDef = mission({
         ? -1
         : Math.floor((x - 40) / unit) + size * Math.floor((y - 260) / unit);
     const power = ["#29e3c4", "#ffae46", "#87bcff", "#fc86d5"];
+    let rail = 0,
+      decoy = -1,
+      repair = false;
+    const tint = power.slice();
+    const widths = [10, 10, 10, 10];
     let rd: Round,
       route: number[][] = [],
       paths: number[][] = [],
@@ -324,7 +329,7 @@ export const conecta: GameDef = mission({
       paid = new Uint8Array(4);
     const last = (a: number[]) => a[a.length - 1];
     function start() {
-      rd = ctx.round(4, { speak: false });
+      rd = ctx.round(board >= 2 ? 5 : 4, { speak: false });
       ctx.setPrompt({ say: T.match, es: T.match, en: "Light every tile" });
       ends.fill(-1);
       owner.fill(-1);
@@ -350,11 +355,17 @@ export const conecta: GameDef = mission({
         barriers.add(order.pop()!);
         for (const j of barriers) owner[j] = -2;
       }
+      repair = board % 3 === 1 && board > 1;
+      decoy = rd.options.length > 4 ? (barriers.values().next().value ?? -1) : -1;
+      rail = 3;
       paths = [];
       route = [];
       for (let i = 0; i < 4; i++) {
         const a = order.slice(Math.floor((i * order.length) / 4), Math.floor(((i + 1) * order.length) / 4));
         if (board >= 3 && a.length > 3) valves.set(a[2], a[1]);
+        const w = rd.options[i];
+        tint[i] = w.cat ? power[w.cat.charCodeAt(0) % 4] : power[i];
+        widths[i] = Math.min(20, 6 + w.es.length * 1.4);
         route.push(a);
         paths.push([]);
         ends[a[0]] = i;
@@ -376,6 +387,16 @@ export const conecta: GameDef = mission({
       paths[i].length = 0;
     }
     function trace(j: number) {
+      if (j >= 0 && live >= 0 && j === decoy) {
+        const k = last(paths[live]);
+        if (Math.abs((j % size) - (k % size)) + Math.abs(Math.floor(j / size) - Math.floor(k / size)) === 1) {
+          ctx.answer(false, X(j), Y(j), rd.options[live]);
+          night += 0.08;
+          clear(live);
+          live = -1;
+        }
+        return;
+      }
       if (j < 0 || live < 0 || owner[j] === -2) return;
       const i = live,
         p = paths[i],
@@ -456,6 +477,22 @@ export const conecta: GameDef = mission({
           }
           return;
         }
+        if (rank > 0 && !count && !repair && freeze <= 0 && (rail -= dt) <= 0) {
+          // Shift the shared boundary by a cell while preserving a complete solution.
+          rail = 3;
+          const left = route[0],
+            right = route[1];
+          ends[last(left)] = ends[right[0]] = -1;
+          if (left.length <= right.length) left.push(right.shift()!);
+          else right.unshift(left.pop()!);
+          ends[last(left)] = 4;
+          ends[right[0]] = 1;
+          if (board >= 3) {
+            valves.clear();
+            for (const a of route) valves.set(a[2], a[1]);
+          }
+          ctx.sfx("tick");
+        }
         surge -= dt;
         if ((freeze -= dt) <= 0) night += dt / (50 + rank * 5);
         if (night >= 1) {
@@ -484,6 +521,14 @@ export const conecta: GameDef = mission({
           g.fillStyle = owner[j] >= 0 ? "#244960" : night > j / N ? "#101b31" : "#203256";
           rr(g, x - unit / 2 + 2, y - unit / 2 + 2, unit - 4, unit - 4, 11);
           g.fill();
+          if (j === decoy) {
+            g.fillStyle = "#b3c2d7";
+            rr(g, x - unit * 0.46, y - unit * 0.46, unit * 0.92, unit * 0.92, 14);
+            g.fill();
+            const w = rd.options[4];
+            ctx.item(g, w, w.emoji ? "w2p" : "w2e", x, y, unit * 0.59);
+            continue;
+          }
           if (owner[j] === -2) {
             g.fillStyle = "#748392";
             g.fillRect(x - 25, y - 26, 50, 48);
@@ -505,8 +550,19 @@ export const conecta: GameDef = mission({
         }
         for (let i = 0; i < 4; i++) {
           const a = ctx.hintOn || freeze > 0 ? route[i] : paths[i];
-          g.strokeStyle = power[i];
-          g.lineWidth = 10;
+          if (repair && !paths[i].length && !ctx.hintOn && freeze <= 0) {
+            const wire = route[i];
+            g.strokeStyle = i < 2 ? "#fc754d" : "#466c84";
+            g.lineWidth = 6;
+            g.beginPath();
+            for (let h = 1; h < wire.length - 1; h++) {
+              if (i < 2 && h === Math.floor(wire.length / 2)) g.moveTo(X(wire[h]), Y(wire[h]));
+              else g.lineTo(X(wire[h]), Y(wire[h]));
+            }
+            g.stroke();
+          }
+          g.strokeStyle = tint[i];
+          g.lineWidth = widths[i];
           g.lineJoin = "round";
           g.beginPath();
           for (let h = 0; h < a.length; h++) {
@@ -515,6 +571,7 @@ export const conecta: GameDef = mission({
           }
           g.stroke();
         }
+        if (repair && wait <= 0) txt(g, "repara", 360, 965, { size: 24, color: "#ffde97" });
         if (load === 3 && surge > 0 && cut) txt(g, "¡sobrecarga!", 360, 914, { size: 22, color: "#ff9e35" });
         g.fillStyle = "#fc784d";
         g.fillRect(40, 928, night * 640, 10);
@@ -938,7 +995,11 @@ export const bandejas: GameDef = mission({
       counter = 0,
       blocked = -1,
       day = 0;
-    let inspector=false, perfect=true, offer=-1, bargain=0, conveyor=-1;
+    let inspector = false,
+      perfect = true,
+      offer = -1,
+      bargain = 0,
+      conveyor = -1;
     let wave: Round,
       hot = 0,
       chain = 0,
@@ -956,16 +1017,20 @@ export const bandejas: GameDef = mission({
       age = [0, 0, 0];
     function deal() {
       day++;
-      inspector=ctx.goal-ctx.progress<=3;
-      if(inspector){blocked=-1;perfect=true;}
-      offer=inspector||day%2? -1 : 1;
-      bargain=0;
-      conveyor=-1;
+      inspector = ctx.goal - ctx.progress <= 3;
+      if (inspector) {
+        blocked = -1;
+        perfect = true;
+      }
+      offer = inspector || day % 2 ? -1 : 1;
+      bargain = 0;
+      conveyor = -1;
       blocked = !inspector && day % 3 === 0 ? 1 : -1;
       wave = ctx.round(3, { speak: false });
       order.splice(0, 3, ...shuffle([0, 1, 2]));
       for (let i = 0; i < 3; i++) {
-        qty[i] = i >= ctx.goal - ctx.progress ? 0 : inspector ? 1 : Math.min(4, 1 + (i === 1 ? rank : 0) + ((i + day) % 3));
+        qty[i] =
+          i >= ctx.goal - ctx.progress ? 0 : inspector ? 1 : Math.min(4, 1 + (i === 1 ? rank : 0) + ((i + day) % 3));
         timer[i] = 1;
         age[i] = 0;
       }
@@ -988,8 +1053,8 @@ export const bandejas: GameDef = mission({
         return;
       }
       if (i !== j) {
-        perfect=false;
-        conveyor=-1;
+        perfect = false;
+        conveyor = -1;
         chain = 0;
         timer[i] = 1;
         ctx.answer(false, 120 + i * 240, 355, wave.options[i]);
@@ -997,8 +1062,8 @@ export const bandejas: GameDef = mission({
         return;
       }
       if (age[j] > 1) {
-        perfect=false;
-        conveyor=-1;
+        perfect = false;
+        conveyor = -1;
         ctx.hurt(x[j], y[j]);
         age[j] = 0;
         chain = 0;
@@ -1009,14 +1074,19 @@ export const bandejas: GameDef = mission({
       arm = 0.76 / speed;
       receipt = (timer[i] > 0.5 ? 3 : 1) * (hot > 0 ? 2 : 1) * (chain >= 4 ? 2 : 1);
       timer[i] = 1;
-      if(i===offer){receipt+=bargain||3;offer=-1;}
+      if (i === offer) {
+        receipt += bargain || 3;
+        offer = -1;
+      }
       cash += receipt;
       counter += receipt;
       if (--qty[i] === 0) {
-        conveyor=-1;
+        conveyor = -1;
         chain++;
-        if(inspector&&perfect&&!qty.some(Boolean)){
-          ctx.extraCoins+=5;ctx.fx.confetti(720);ctx.fx.popup(360,515,"¡perfecto! +5","#ffdc57");
+        if (inspector && perfect && !qty.some(Boolean)) {
+          ctx.extraCoins += 5;
+          ctx.fx.confetti(720);
+          ctx.fx.popup(360, 515, "¡perfecto! +5", "#ffdc57");
         }
         ctx.answer(true, 120 + i * 240, 385, wave.options[i]);
         ctx.extraCoins += Math.floor(receipt / 3);
@@ -1032,8 +1102,8 @@ export const bandejas: GameDef = mission({
           }
           return;
         }
-        if(conveyor>=0&&qty[conveyor]){
-          held=conveyor;
+        if (conveyor >= 0 && qty[conveyor]) {
+          held = conveyor;
           serve(conveyor);
           return;
         }
@@ -1047,7 +1117,7 @@ export const bandejas: GameDef = mission({
               if (age[j] > 1.1) age[j] = 0;
               timer[j] -= (dt * (inspector ? 2 : hot ? 1.5 : 1)) / (27 - rank * 3);
               if (timer[j] <= 0) {
-                perfect=false;
+                perfect = false;
                 chain = 0;
                 timer.fill(1);
                 age.fill(0);
@@ -1075,7 +1145,7 @@ export const bandejas: GameDef = mission({
         }
         txt(
           g,
-          (inspector?"inspección":hot ? "¡hora pico! ×2" : freeze > 0 ? "hielo" : "mercado") +
+          (inspector ? "inspección" : hot ? "¡hora pico! ×2" : freeze > 0 ? "hielo" : "mercado") +
             "   " +
             cash +
             "   " +
@@ -1098,13 +1168,13 @@ export const bandejas: GameDef = mission({
           }
           if (served === i) txt(g, "+" + receipt, X, 414, { size: 42, color: "#ffdb62", stroke: "#34163d", sw: 6 });
         }
-        if(offer>=0&&blocked<0){
-          card(g,256,412,208,76,{fill:"#154c54",fill2:"#14303f",r:16});
-          txt(g,bargain?"cinco +5":"tres → cinco",360,450,{size:25,color:"#ffe46b"});
+        if (offer >= 0 && blocked < 0) {
+          card(g, 256, 412, 208, 76, { fill: "#154c54", fill2: "#14303f", r: 16 });
+          txt(g, bargain ? "cinco +5" : "tres → cinco", 360, 450, { size: 25, color: "#ffe46b" });
         }
-        if(held>=0&&qty[held]>1){
-          txt(g,"↖ izquierda",118,460,{size:27,color:"#fff",stroke:"#1c3341",sw:6});
-          txt(g,"derecha ↗",600,460,{size:27,color:"#fff",stroke:"#1c3341",sw:6});
+        if (held >= 0 && qty[held] > 1) {
+          txt(g, "↖ izquierda", 118, 460, { size: 27, color: "#fff", stroke: "#1c3341", sw: 6 });
+          txt(g, "derecha ↗", 600, 460, { size: 27, color: "#fff", stroke: "#1c3341", sw: 6 });
         }
         if (blocked >= 0) {
           card(g, 265, 319, 190, 130, { fill: "#8e533b", fill2: "#532735", r: 15 });
@@ -1148,8 +1218,11 @@ export const bandejas: GameDef = mission({
           }
           return;
         }
-        if (offer>=0&&!bargain&&p.x>256&&p.x<464&&p.y>412&&p.y<488&&blocked<0){
-          bargain=5;timer[offer]*=.55;ctx.sfx("tick");return;
+        if (offer >= 0 && !bargain && p.x > 256 && p.x < 464 && p.y > 412 && p.y < 488 && blocked < 0) {
+          bargain = 5;
+          timer[offer] *= 0.55;
+          ctx.sfx("tick");
+          return;
         }
         if (p.y < 505) {
           const i = Math.floor(p.x / 240);
@@ -1174,12 +1247,11 @@ export const bandejas: GameDef = mission({
         }
       },
       up(p) {
-        if(p.y<505){
-          const lane=Math.floor(p.x/240);
-          if(held===lane&&lane!==1&&p.y>=405&&qty[lane]>1)conveyor=lane;
+        if (p.y < 505) {
+          const lane = Math.floor(p.x / 240);
+          if (held === lane && lane !== 1 && p.y >= 405 && qty[lane] > 1) conveyor = lane;
           serve(lane);
-        }
-        else held = -1;
+        } else held = -1;
       },
       solve() {
         if (arm > 0) return;
