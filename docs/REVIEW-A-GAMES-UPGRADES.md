@@ -42,3 +42,13 @@ The twelve Spanish instructions below replace earlier introductions. The other t
 | barriles | Recoge los premios que oyes y sube al rescate. Salta los barriles. |
 | tuberias | Golpea la plataforma por debajo. Patea la tortuga que oyes. |
 | comando | Dispara al robot correcto. Rescata viajeros y destruye torres y núcleo. |
+
+## Validation and handback
+
+- The static build with the missing-voice override passed the 5,000-word check. The requested TypeScript filter returned no source diagnostics. The unfiltered check still lists 22 outside the source tree.
+- Fresh Chromium pages reached every standard goal with lives left and empty error lists. The stock script starts aventura through world selection. An intermediate Tuberías run logged a refused request during server restart. A clean repeat finished 6/6. Its 22-second sample fell below the desired 30 seconds. Other level-one simulations took 36 and 42 seconds.
+- An earlier sweep lost two Comando rounds. Direct selection now tracks the indicated robot through traffic. A second seed replayed levels 5 and 7 on both browser engines with three lives remaining. The separate stock run repeated 7/7.
+- The final fixed-step sweep completed 300/300 runs across ten levels and two browser engines. An additional 32 challenge-path runs completed. Four excavation checks cleared their physical objective before filling the lesson bar. Physical completion and vocabulary credit are tracked separately.
+- All 30 browser checks for game entry, Super, pause, resume, hazard, wrong answer, recovery, restart and exit passed. The phone-sized WebKit checks included rotation. Deliberate incorrect selections in the four stack games, bubbles and market cost one life each with no credit. All twelve browser cases recovered.
+- Short WebKit frame samples measured about 60 frames per second. These are desktop-hosted samples. A zero-allocation frame loop is unverified and some draw paths still allocate. Solver wins cannot establish enjoyment, sustained phone performance, voice quality or human difficulty.
+- Draft generation used a separate preview directory. The resulting catalog passed round-trip and file checks. Before release, verify final audio, campaign progression and controls on hardware. No merge or deployment to production.
