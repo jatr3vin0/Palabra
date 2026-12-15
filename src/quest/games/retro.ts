@@ -342,6 +342,12 @@ export const comando: GameDef = mission({
   howto: { es: "Los robots traen palabras. Toca para disparar al de la palabra correcta. Salta con ↑.", en: "Robots carry words. Tap to shoot the one with the right word. Jump with ↑." },
   goal: 7, theme: "desert", dpad: true,
   make(ctx: GameCtx) {
+    ctx.manualEnd=true
+    const zones=["selva","pueblo","río","fortaleza"]
+    let distance=0,elapsed=0,rescues=0,shield=0,vehicle=0,ammo=0,gun=0,food=0,grenades=3,used=0,shots=0,hit=0,checkpoint=0,burst=0
+    let crate=490,crateType=0,boss=0,warning=0,laser=0,aimY=0,fin=0,rankText="",intro=0
+    const modules=[3,3,5]
+    const names=["pulso","ráfaga","onda","plasma"]
     const GROUND = 930;
     const rank=tier(ctx);
     type Rb = { w: Word; x: number; y: number; vx: number; fly: boolean; dead: number; delay: number };
@@ -349,7 +355,7 @@ export const comando: GameDef = mission({
     const bullets: Array<{ x: number; y: number; vx: number; vy: number; life: number }> = [];
     let rd!: Round, rb: Rb[] = [], wait = 0, cool = 0, scroll = 0, aim = { x: 500, y: 800 }, botOn = false;
     const spawn = () => {
-      if (ctx.over) return;
+      if (ctx.over||ctx.progress>=ctx.goal) return;
       rd = ctx.round(4);
       rb = rd.options.map((w: Word, i: number) => ({ w, x: 760, y: i % 2 ? 690 : GROUND, vx: -(70 + (i % 3) * 14+rank*9), fly: i % 2 === 1, dead: 0, delay: i*(1.9-.2*rank) }));
     };
@@ -358,26 +364,83 @@ export const comando: GameDef = mission({
     onSurge(ctx,()=>{P.inv=6;cool=0});
     const shoot = (to: { x: number; y: number }) => {
       if (ctx.over || wait > 0 || cool > 0) return;
+      if(fin)return
       const mx = P.x + 40, my = P.y - 52;
       let dx = to.x - mx, dy = to.y - my;
       if (dx < 40) dx = 40;
       const L = Math.hypot(dx, dy);
       bullets.push({ x: mx, y: my, vx: (dx / L) * 1400, vy: (dy / L) * 1400, life: 1 });
-      cool = 0.18; aim = to; ctx.sfx("pop");
+      shots++
+      if(ammo>0&&--ammo===0)gun=0
+      cool = vehicle>0?.09:gun===1?.08:.18; aim = to; ctx.sfx("pop");
     };
+    function damage(){
+      if(P.inv>0)return
+      P.inv=1.75
+      if(vehicle>0){vehicle--;ctx.fx.popup(P.x,735,vehicle?"dañado":"¡salta!","#ffad74");ctx.fx.burst(P.x,P.y-50,"#ff7525",40);return}
+      if(shield>0){shield--;ctx.fx.popup(P.x,740,shield?"dañado":"roto","#fff");return}
+      ctx.hurt(P.x,P.y-50);ammo=gun=food=0;P.x=108;distance=checkpoint
+    }
+    function reward(){
+      if(crateType%2===0){rescues++;gun=1+rescues%3;ammo=14;shield=2}
+      else{food++;ctx.extraCoins+=food;grenades++}
+      ctx.fx.popup(crate,673,crateType%2?["pan","queso","pastel"][Math.min(2,food-1)]:names[gun],"#fff")
+      ctx.sfx("good");ctx.fx.burst(crate,790,"#ffa24f",48);crate=1080;crateType++
+    }
+    function pulse(){
+      if(!grenades||fin||burst>0)return
+      grenades--;used++;burst=.6
+      ctx.fx.burst(480,697,"#ff9138",68);ctx.sfx("pop")
+      if(boss&&modules[0]+modules[1]>0){const k=modules[0]>0?0:1;modules[k]=Math.max(0,modules[k]-2)}
+      else if(crate<710)reward()
+      P.inv=1.4
+    }
     return {
       update(dt) {
-        scroll += dt * 80;
+        if(fin>0){if((fin-=dt)<=0)ctx.finish(true);return}
+        elapsed+=dt;burst-=dt;intro-=dt
+        if(!boss){
+          distance+=dt*(ctx.held("right")?146:100)
+          if(distance>=checkpoint+900){checkpoint+=900;intro=1.2;ctx.sfx("tick");if(checkpoint===1800)vehicle=3}
+          scroll=distance
+          crate-=dt*135
+          if(crate<0){crate=990;crateType++}
+          if(Math.abs(P.x-crate)<60&&(crateType%2?P.y>870:P.y<857))reward()
+          if(ctx.progress>=ctx.goal&&distance>=3100){
+            boss=1;rb=[];wait=0;bullets.length=0;warning=2;laser=0;intro=2;ctx.sfx("tick")
+          }
+        }
         cool -= dt; P.inv = Math.max(0, P.inv - dt);
         for (const e of rb) if (e.dead > 0) e.dead += dt;
         if (ctx.over) return;
-        if (wait > 0) { wait -= dt; if (wait <= 0) spawn(); return; }
+        if(wait>0&&(wait-=dt)<=0)spawn()
         const ax = (ctx.held("right") ? 1 : 0) - (ctx.held("left") ? 1 : 0);
         if (botOn && P.vy === 0 && rb.some((e) => !e.fly && e.dead <= 0 && e.delay <= 0 && e.x > P.x && e.x - P.x < 150)) jump(); // bot: hop over the wrong robots
         P.x = clamp(P.x + ax * 250 * dt, 60, 380);
         if (P.vy !== 0 || P.y < GROUND) { P.vy += 1800 * dt; P.y += P.vy * dt; if (P.y >= GROUND) { P.y = GROUND; P.vy = 0; } }
         for (const b of bullets) { b.x += b.vx * dt; b.y += b.vy * dt; b.life -= dt; }
         for (let i = bullets.length - 1; i >= 0; i--) if (bullets[i].life <= 0 || bullets[i].x > 760 || bullets[i].y < 150 || bullets[i].y > 1000) bullets.splice(i, 1);
+        if(boss){
+          warning-=dt;laser-=dt
+          if(warning<=0){warning=2.65;laser=.23;aimY=GROUND-39;ctx.sfx("pop")}
+          if(botOn&&warning<.42&&P.y===GROUND)jump()
+          if(laser>0&&P.y>GROUND-51)damage()
+          for(let i=bullets.length-1;i>=0;i--){
+            const b=bullets[i]
+            if(b.x<514)continue
+            for(let k=0;k<3;k++)if(modules[k]&&Math.abs(b.y-(k===0?520:k===1?818:662))<74){
+              if(k<2||!modules[0]&&!modules[1]&&warning>1){
+                modules[k]--;hit++;ctx.fx.burst(557,b.y,"#ff953c",modules[k]?20:65);ctx.sfx("pop")
+              }
+              bullets.splice(i,1);break
+            }
+          }
+          if(!modules[2]){
+            fin=2;rankText=rescues&&hit/Math.max(1,shots)>.45?"¡excelente!":elapsed<75?"muy bien":"bien"
+            ctx.extraCoins+=rescues*2;ctx.fx.confetti(720);ctx.sfx("win")
+          }
+          return
+        }
         for (const e of rb) {
           if (e.dead > 0) continue;
           if (e.delay > 0) { e.delay -= dt; continue; }
@@ -386,9 +449,9 @@ export const comando: GameDef = mission({
           // shot?
           for (let i = bullets.length - 1; i >= 0; i--) {
             const b = bullets[i];
-            if (Math.abs(b.x - e.x) < 48 && Math.abs(b.y - (e.y - 40)) < 56) {
+            if (Math.abs(b.x - e.x) < (gun===3?66:48) && Math.abs(b.y - (e.y - 40)) < (gun===2?78:56)) {
               bullets.splice(i, 1);
-              e.dead = 0.001;
+              hit++;ctx.fx.burst(e.x,e.y-40,"#ff8d40",44);e.dead = 0.001;
               const ok = e.w.id === rd.target.id;
               ctx.answer(ok, e.x, e.y - 40, rd.target);
               if (ok) { bullets.length=0;P.inv=2.8;rb.forEach((o) => { if (!o.dead) o.dead = 0.001; }); wait = 1; }
@@ -399,13 +462,44 @@ export const comando: GameDef = mission({
           // reached the pilgrim
           if(e.x< -50){e.x=780;e.delay=.8;continue}
           if (Math.abs(e.x-P.x)<46 && (e.fly ? P.y < 800 : P.y > GROUND - 60)) {
-            if (P.inv <= 0) { P.inv = 1.6; ctx.hurt(P.x, P.y - 50); }
+            damage()
             e.x = 780; e.delay = 0.8; // it walks back in again; never marked wrong
           }
         }
       },
       draw(g) {
-        backdrop(g, ctx.W, ctx.H, "desert", ctx.t);
+        const zone=Math.min(3,Math.floor(distance/900))
+        backdrop(g,ctx.W,ctx.H,zone===0?"meadow":zone===1?"sunset":zone===2?"water":"castle",ctx.t)
+        for(let i=0;i<8;i++){
+          const x=(i*147-(scroll*.48)%147)-110,h=180+80*Math.sin(i*2)
+          slab(g,x,GROUND-h,130,h,"#15283f77",13)
+          if(!zone)oval(g,x+55,GROUND-h,90,60,"#317058")
+          else for(let j=0;j<4;j++)slab(g,x+17+j*26,GROUND-h+22,13,27,"#ffc35b",5)
+        }
+        slab(g,29,191,662,54,"#102341",18)
+        txt(g,zones[zone]+"   "+names[gun]+" "+(ammo||"∞")+"    ◈ "+shield+"    rescate "+rescues,360,217,{size:24,color:"#fff"})
+        if(!boss&&crate<795){
+          const y=crateType%2?890:784
+          if(!(crateType%2))runner(g,crate,y+30,ctx.t,"#7dffca")
+          else slab(g,crate-45,y-40,90,78,"#875031",8)
+          for(let i=-2;i<=2;i++)line(g,crate+i*20,y-54,crate+i*20,y+37,"#37334e",6)
+          txt(g,crateType%2?"tesoro":"¡ayúdame!",crate,y-80,{size:22,color:"#fff",stroke:"#123",sw:6})
+        }
+        if(boss){
+          slab(g,533,373,199,566,"#21304b",28)
+          for(let k=0;k<3;k++)if(modules[k]){
+            const y=k===0?520:k===1?818:662
+            oval(g,573,y,83,73,"#384e6a");oval(g,573,y,59,54,k===2&&(modules[0]||modules[1]||warning<=1)?"#101a34":"#ff6337")
+            oval(g,561,y-18,28,18,"#ffffff76")
+            txt(g,String(modules[k]),573,y,{size:35,color:"#fff"})
+          }
+          if(warning<1)txt(g,"¡salta!",360,395,{size:35,color:"#fff",stroke:"#ad3045",sw:7})
+          if(laser>0)line(g,0,aimY,548,aimY,"#ff5834",29)
+        }
+        if(intro>0)txt(g,boss?"torres → núcleo":"¡adelante!",360,318,{size:32,color:"#fff",stroke:"#172340",sw:6})
+        if(fin)txt(g,rankText+"  "+hit+"/"+shots+"   "+Math.floor(elapsed)+" s",360,445,{size:34,color:"#fff",stroke:"#162543",sw:7})
+        slab(g,32,353,147,74,"#16253c",18);txt(g,"pulso "+grenades,105,389,{size:24,color:"#8ef4ff"})
+        if(vehicle>0){slab(g,P.x-78,P.y-60,169,53,"#35768d",15);for(let j=-1;j<=1;j++)oval(g,P.x+j*53,P.y-15,24,24,"#21314a");txt(g,"carro "+vehicle,P.x,P.y-133,{size:22,color:"#fff",stroke:"#192343",sw:5})}
         g.fillStyle = "#cf9144"; g.fillRect(0, GROUND, 720, 80);
         g.fillStyle = "#e3b062"; g.fillRect(0, GROUND, 720, 8);
         g.fillStyle = "rgba(90,50,10,.35)";
@@ -434,12 +528,13 @@ export const comando: GameDef = mission({
         if (ctx.t < 6) txt(g, "Toca para disparar", 360, 270, { size: 30, color: "#fff", stroke: "rgba(60,30,0,.7)", sw: 7 });
         void aim;
       },
-      down(p) { shoot(p); },
+      down(p) {if(p.x<190&&p.y>336&&p.y<443)pulse();else shoot(p); },
       dir(d) { if (d === "up") jump(); },
       act: jump,
-      dbg: () => ({ target: rd.target.es, rb: rb.map((e) => [e.w.es, Math.round(e.x), e.dead > 0]) }),
+      dbg: () => ({ used,modules,distance,target: rd.target.es, rb: rb.map((e) => [e.w.es, Math.round(e.x), e.dead > 0]) }),
       solve() {
         botOn = true;
+        if(boss){if(cool>0||fin)return;const y=modules[0]?520:modules[1]?818:662;return{x:531,y}}
         const t = rb.find((e) => e.w.id === rd.target.id && e.dead <= 0 && e.delay <= 0 && e.x < 700 && e.x > P.x + 60);
         if (!t || cool > 0 || wait > 0) return undefined;
         const tt = Math.max(0, (t.x - P.x) / 1400);

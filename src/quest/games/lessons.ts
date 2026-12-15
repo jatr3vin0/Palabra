@@ -12,9 +12,9 @@ export const lessons = {
   pildoras: ["Connect four of one color to remove infections.", "Tap named bonus for slow fall", "Clear every virus within your dose limit. Match a bonus to charge a cure."],
   gemas: ["Group colors then land a matching breaker.", "Tap named bonus for slow fall", "Break large clusters to keep the well open."],
   burbujas: ["Drag to aim. Release to launch off a wall or straight up.", "Aim freely. Match for blast shots", "Connect three of one color to detach clusters. Stay above the line."],
-  barriles: ["Climb ladders and jump over rolling drums.", "Tap the matching prize nearby", "Get close and tap the prize or use the grab button."],
-  tuberias: ["Stomp a shell or bump the floor under it.", "Kick the stunned matching shell", "Run into the correct stunned shell. Watch for recovery."],
-  comando: ["Move and jump to dodge the patrol.", "Tap the matching machine", "Line up a clear shot. Avoid contact with machines."],
+  barriles: ["Climb ladders and jump the drums. Grab named prizes nearby.", "Rescue the traveler at top right", "Jump close to drums for time. Every other prize grants a hammer."],
+  tuberias: ["Jump under the ledge to flip shells. Kick before they recover.", "Kick the named shell", "Tap POW to flip active enemies. Armored shells take two bumps."],
+  comando: ["Tap the named robot to shoot. Jump into cages to rescue travelers.", "Cross four zones and break the fortress", "Tap pulso for a blast. Destroy both outer towers then hit the orange core. Jump when warned."],
   capsulas: [
     "Fly through the canyon. Your ship fires on its own.",
     "Fly into matching cargo",
