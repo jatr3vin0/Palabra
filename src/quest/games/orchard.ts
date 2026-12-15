@@ -170,6 +170,13 @@ export function orchard(c: GameCtx, radio = false) {
     ];
     for (const a of patterns[zone - 1]) rocks.add(level % 2 ? a : row(a) * 12 + 11 - (a % 12));
     if (level > 4) for (const a of [18, 125, 61, 70]) rocks.add(a);
+    if(level>1){
+      const gate=2+((level*3+zone)%8);
+      for(let i=1;i<=Math.min(3,Math.ceil(level/3));i++){
+        rocks.add(12*i+gate);
+        rocks.add(143-12*i-gate);
+      }
+    }
     spawn();
   }
   start();
