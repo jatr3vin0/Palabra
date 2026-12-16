@@ -282,7 +282,8 @@ export function guided<S extends Scene>(
   const world = expedition(c, id, position, reduced, (win) => finish.call(c, win));
   const run = startRun(c,id,position,reduced);
   const guidedPath=["parejas","conecta","deletrea","frases","bandejas","adivina","crucigrama","ahorcado","barriles","comando","tuberias","aventura","carrera"].includes(id);
-  let nextGuide=12;
+  let retry: Round | undefined;
+  let offered = false;
   // Spellings, crossword batches and musical sequences manage their own timing.
   // For live moving targets, wait until we know the mode, then issue exactly one call.
   c.setPrompt = function (p) {
@@ -310,7 +311,19 @@ export function guided<S extends Scene>(
         const pictures = (o.from ?? c.pool()).filter((w) => w.emoji && w.es.length <= 22 && w.en.length <= 26);
         if (new Set(pictures.map((w) => w.emoji)).size < n) o = { ...o, mode: "w2e" };
       }
-      current = round.call(c, n, calling ? { ...o, speak: false } : o);
+      // If a moving pickup is removed after a miss, give its word another
+      // pass. Keep the session target and grade intact. Never substitute a
+      // board, an explicit vocabulary pool or a different presentation mode.
+      const previous = retry;
+      retry = undefined;
+      if (previous && previous === current && calling && !o?.from && !o?.mode &&
+          previous.options.length === n && (c as Session).cur === previous.target) {
+        current = { ...previous, options: [...previous.options.slice(1), previous.options[0]] };
+        c.hintOn = c.assisted = false;
+        prompt = { say: previous.target.es, es: previous.target.es, en: previous.target.en };
+      } else {
+        current = round.call(c, n, calling ? { ...o, speak: false } : o);
+      }
       active = calling;
       if (!calling) return current;
       const w = current.target;
@@ -364,7 +377,8 @@ export function guided<S extends Scene>(
       resolving = false;
     }
     run.match(ok,w?.es??"",assisted,w?.en??"");
-    nextGuide=12;
+    offered = false;
+    retry = !ok && active && current && current.target === w ? current : undefined;
     if(ok&&assisted){c.hintOn=false;s.chain=0;world.reset()}
     if (ok&&!assisted) {
       recharge(c);
@@ -490,11 +504,11 @@ export function guided<S extends Scene>(
     milestone = Math.max(0, milestone - dt);
     run.tick(dt,world.active());
     if (!world.active()) {
-      // Carry an unscored visual route for players who need more time.
-      // Never drive solve() or record a correct answer on their behalf.
-      if((guidedPath||atGoal)&&run.since()>=nextGuide){
-        run.guide();
-        nextGuide+=2;
+      // Deliberating is not requesting assistance. Only the explicit
+      // trail or hint control may mark a player's answer as assisted.
+      if (!offered && !c.hintOn && (guidedPath || atGoal) && run.since() >= 12) {
+        offered = true;
+        effect(c, "guide", 360, 280, "Need a clue? Tap the trail above");
       }
       update(dt * run.rate() * s.pace * (1 - 0.48 * recovery) * world.rate());
       if (atGoal && c.progress >= c.goal && !c.over) world.begin();
