@@ -100,6 +100,8 @@ Any new spoken text (game `name`, `howto`, prompt strings) must go through the v
 
 ## 8. Status board (Builder B updates)
 
+[A2 passport](ENGAGEMENT-A1.md#a2-follow-up--shared-passport) · All 55 games contribute to shared cards and miles. Checked all 550 stages on two browser layouts.
+
 [Engagement playtest](ENGAGEMENT-A1.md) · 55 games × 10 stages on games-b-review. Browser progression verified on two layouts. Human timing, readability and fun review open.
 
 [Pilgrimage encounters](PILGRIMAGE-BOSSES.md) · 55 chapter finals and 150 regular opponents on games-b-review. See the verification section for browser results. Physical acceptance remains open.

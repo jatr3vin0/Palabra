@@ -97,3 +97,13 @@ The second pulse needs an active mission. Reaching the encounter or ending the r
 | bombas | Spark festival | 5s | Blast suit | Carry two bombs and protect yourself from a hit. |
 | tunel | Corkscrew of fire | 3s | Tunnel flare | Reload a clear and turn on triple fire. |
 | modulo | Orbital wings | 3s | Orb sweep | Clear incoming orbs and refill the shield. |
+
+## A2 follow-up · Shared passport
+
+After a game, tap the card count to see the active runner’s Spanish words, meanings, game of origin, uses and bridges. Earn a card with an unaided correct action, then use the same Spanish and English pair in another game. The first crossing awards five extra miles and five seconds of pace relief during active play. The slowdown can end early at a mission boundary. Cards and miles survive defeat. Hints and misses leave them untouched.
+
+Each qualifying action earns one mile. Three games rotate by device calendar day for double base miles. A cache every sixth qualifying action across games adds two, four, six or ten miles with respective probabilities of 60%, 25%, 10% and 5%. Every 120 miles reaches another landmark. Nine landmarks repeat. No reward expires. This tracker is separate from campaign unlocks. Local standings show nearby runners and omit the total and bottom rank.
+
+Runner slots keep separate local albums in this browser. Learning schedules still belong to the existing save. A card records successful use, without certifying mastery. No new speech. No data leaves the device for this feature.
+
+Checks covered 55 games × 10 levels in desktop Chromium and touch WebKit. Of 1,100 simulated runs, 1,098 cleared with full progress on the first pass. Tuberías 6 on desktop lost a life too many and Escuadrón 3 on touch finished one word short. Both cleared on replay. All 55 first-stage remixes launched. Two runners opened separate albums in Parejas on both layouts. The isolated caravan test covers cache cadence, crossings, rotation, guided actions, defeat and storage isolation.

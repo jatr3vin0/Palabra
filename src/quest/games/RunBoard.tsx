@@ -7,14 +7,24 @@ export function RunBoard({
   gap,
   replay,
   leave,
+  gameName,
 }: {
   summary: Summary;
   win: boolean;
   gap: string;
   replay: (remix: boolean) => void;
   leave: () => void;
+  gameName: (id: string) => string;
 }) {
   const [slot, setSlot] = useState(player);
+  const road = s.road;
+  const visible = s.board.filter(
+    (b, i) =>
+      b.slot === s.slot ||
+      (i < s.board.length - 1 &&
+        i >= Math.max(0, s.rank - 2) &&
+        i <= Math.max(0, s.rank + 1)),
+  );
   const next = s.above,
     personal = s.personal;
   return (
@@ -44,7 +54,9 @@ export function RunBoard({
         </span>
         <span>
           {personal
-            ? "#" + (s.rank + 1) + " / " + s.board.length
+            ? s.rank === s.board.length - 1
+              ? "Personal best"
+              : "#" + (s.rank + 1)
             : "First clear ahead"}
         </span>
       </div>
@@ -103,10 +115,98 @@ export function RunBoard({
           Exit
         </button>
       </div>
+      <details
+        data-passport=""
+        style={{
+          background: "#173553",
+          padding: 14,
+          borderRadius: 18,
+          marginTop: 12,
+        }}
+      >
+        <summary
+          style={{ cursor: "pointer", color: "#ffdd89", fontWeight: 800 }}
+        >
+          {road.cards.length} cards · +{road.earned} mi · {road.remaining} mi to{" "}
+          {road.next}
+          <div
+            style={{
+              height: 9,
+              marginTop: 9,
+              background: "#39526b",
+              borderRadius: 8,
+            }}
+          >
+            <div
+              style={{
+                height: "100%",
+                borderRadius: 8,
+                background: "#64e5c5",
+                width: (120 - road.remaining) / 1.2 + "%",
+              }}
+            />
+          </div>
+          <div style={{ fontSize: 20, color: "#b0eede", marginTop: 7 }}>
+            Open {family[s.slot]}’s album · {road.untilCache} clean plays to a
+            cache
+          </div>
+        </summary>
+        <div style={{ marginTop: 14 }}>
+          {road.miles} miles · {road.stage} stops · {road.bridges} bridges
+          <div>Today ×2 miles · {road.today.map(gameName).join(" · ")}</div>
+          <p style={{ margin: "10px 0", color: "#a5fff0" }}>
+            Use a card without help in a different game for the first time to
+            earn 5 miles and slow the action for 5 seconds.
+          </p>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "repeat(2,minmax(0,1fr))",
+              gap: 8,
+              maxHeight: 340,
+              overflowY: "auto",
+              touchAction: "pan-y",
+            }}
+          >
+            {road.cards
+              .slice()
+              .reverse()
+              .map((card, i) => (
+                <div
+                  key={i}
+                  style={{
+                    padding: 12,
+                    borderRadius: 12,
+                    background: card.travelled ? "#79501e" : "#10213a",
+                    overflowWrap: "anywhere",
+                  }}
+                >
+                  <strong>{card.es}</strong>
+                  <div>{card.en}</div>
+                  <small style={{ color: "#b7ffed" }}>
+                    {card.travelled
+                      ? "★ Bridge"
+                      : "From " + gameName(card.first)}{" "}
+                    · ×{card.visits}
+                  </small>
+                </div>
+              ))}
+            <div
+              style={{
+                border: "2px dashed #7794ab",
+                padding: 12,
+                borderRadius: 12,
+              }}
+            >
+              Next card · ?
+            </div>
+          </div>
+        </div>
+      </details>
       <div style={{ margin: "12px 0 4px", color: "#a4c7df", fontSize: 20 }}>
-        This device · Guides are computer targets
+        Nearby runners · Guides are computer targets
       </div>
-      {s.board.map((b) => (
+      {visible.map((b) => (
         <div
           key={b.slot}
           style={{

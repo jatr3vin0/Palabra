@@ -1,3 +1,4 @@
+import { passport } from "./passport";
 import type { GameCtx, Result } from "../engine";
 import { S } from "../store";
 import { line, oval, tau, type G } from "./field";
@@ -138,6 +139,7 @@ function makeRun(c: GameCtx, id: LessonId, level: number, reduced: boolean) {
   const slot = player(),
     name = family[slot],
     remix = nextRemix;
+  const road = passport(slot, id, read, write, roll);
   const game = id + "." + slot,
     stamp = game + ".event",
     key = id + "." + level + (remix ? ".remix" : "");
@@ -177,8 +179,13 @@ function makeRun(c: GameCtx, id: LessonId, level: number, reduced: boolean) {
     relief = 0,
     hitAt = 0,
     helped = 0;
-  const queue: { due: number; tier: number; word: string; streak: number }[] =
-    [];
+  const queue: {
+    due: number;
+    tier: number;
+    word: string;
+    streak: number;
+    award: string;
+  }[] = [];
   const bagKey = game + ".deck";
   let bag = read(bagKey) || "";
   function drawTier() {
@@ -195,7 +202,7 @@ function makeRun(c: GameCtx, id: LessonId, level: number, reduced: boolean) {
     write(bagKey, bag);
     return tier;
   }
-  function match(ok: boolean, es: string, assisted: boolean) {
+  function match(ok: boolean, es: string, assisted: boolean, en = "") {
     hitAt = elapsed;
     if (!ok || assisted) {
       pulse = 0;
@@ -207,6 +214,7 @@ function makeRun(c: GameCtx, id: LessonId, level: number, reduced: boolean) {
     last = es || last;
     queue.push({
       due: elapsed + 0.68,
+      award: road.collect(es, en),
       tier: drawTier(),
       word: es,
       streak: chain,
@@ -231,12 +239,18 @@ function makeRun(c: GameCtx, id: LessonId, level: number, reduced: boolean) {
         relief,
         (tier === 2 ? 4 : 1.6) * (variant === 2 ? 1.5 : 1),
       );
+    if (item.award === "Bridge") relief = Math.max(relief, 5);
     note(streak);
     status =
       (tier === 2 ? "ORO" : tier ? "RARA" : "+" + bonus) +
       (tier ? " +" + bonus : "") +
       "  ×" +
       streak;
+    if (item.award)
+      status =
+        (item.award === "Bridge" ? "Bridge · 5s slow" : item.award) +
+        " · " +
+        status;
     pulse = 1.15;
     glow = Math.min(5, streak) + tier * 2;
     if (!reduced)
@@ -282,7 +296,12 @@ function makeRun(c: GameCtx, id: LessonId, level: number, reduced: boolean) {
     const second = Math.floor(elapsed);
     if (second !== prev) {
       prev = second;
-      ticker = second + "s   " + ghost + " " + Math.floor(ghostTime) + "s";
+      ticker =
+        second +
+        "s   " +
+        (second % 6 < 3
+          ? road.gap() + " mi left" + (road.factor === 2 ? " ×2" : "")
+          : ghost + " " + Math.floor(ghostTime) + "s");
     }
   }
   function rate() {
@@ -478,6 +497,7 @@ function makeRun(c: GameCtx, id: LessonId, level: number, reduced: boolean) {
     const above = display[rank - 1],
       personal = display[rank];
     return {
+      road: road.summary(),
       board: display,
       rank,
       personal,

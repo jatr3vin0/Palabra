@@ -1,5 +1,9 @@
 # Builder A requests
 
+## Shared passport handback
+
+Builder A, see [the A2 follow-up](ENGAGEMENT-A1.md#a2-follow-up--shared-passport). Keep runner albums distinct from graded mastery. The remaining engine decisions include profile isolation, missed-word scheduling, parent controls and family sync. Reuse the road totals when connecting the main campaign to avoid awarding duplicate progress.
+
 ## Engagement handback
 
 Builder A, review [the playtest checklist](ENGAGEMENT-A1.md) and the changes after `851a5b65` on `games-b-review`. Check real thumb retries, rival visibility, reward anticipation and assisted routes before release. No new narration.

@@ -26,7 +26,9 @@ function compile(name, dependencies = {}) {
 }
 const events = compile("pilgrimageEvents");
 const surge = compile("surge");
+const road = compile("passport");
 const lib = compile("caravan", {
+  "./passport": road,
   "../store": { S: () => ({ muted: true }) },
   "./field": {},
   "./insignia": { insignia: () => () => {} },
@@ -120,3 +122,60 @@ for (const id of ids) {
     "waves",
   );
 }
+
+// Cards persist across scenes, including losses. No simulated clock or network needed.
+const rotated = new Set();
+for (let day = 1; day <= 40; day++) {
+  const picks = road.featured(new Date(2026, 0, day));
+  assert.equal(new Set(picks).size, 3);
+  for (const pick of picks) rotated.add(pick);
+}
+assert.deepEqual([...rotated].sort(), ids);
+const vault = new Map();
+const openBook = (slot, id) =>
+  road.passport(
+    slot,
+    id,
+    (k) => vault.get(k),
+    (k, v) => vault.set(k, v),
+    () => 0,
+  );
+const firstBook = openBook(0, "carrera");
+assert.equal(firstBook.collect("", ""), "");
+assert.equal(firstBook.collect("luz", "light"), "New card");
+assert.equal(firstBook.collect("luz", "light"), "");
+const visit = openBook(0, "parejas");
+assert.equal(visit.collect("luz", "light"), "Bridge");
+assert.equal(visit.collect("luz", "light"), "");
+assert.equal(visit.collect("luz", "light"), "");
+assert.equal(visit.summary().untilCache, 1);
+const third = openBook(0, "capsulas");
+assert.equal(third.collect("luz", "light"), "Cache");
+const summary = third.summary();
+assert.equal(
+  summary.miles,
+  2 * firstBook.factor + 3 * visit.factor + third.factor + 5 + 2,
+);
+assert.equal(summary.cards.length, 1);
+assert.equal(summary.cards[0].visits, 6);
+assert.equal(summary.bridges, 1);
+assert.equal(openBook(1, "capsulas").summary().miles, 0);
+for (let i = 0; i < 120; i++) third.collect("luz", "light");
+assert.ok(third.summary().stage >= 1);
+assert.equal(third.summary().caches, 21);
+const sample = { goal: 3, progress: 0, lives: 1, sfx: () => {}, fx: {} };
+lib.selectPlayer(4);
+const origin = lib.startRun(sample, "carrera", 1, true);
+origin.match(false, "casa", false, "house");
+origin.match(true, "casa", true, "house");
+origin.match(true, "luz", false, "light");
+const lost = origin.finish({ win: false, stars: 0 });
+assert.equal(lost.road.cards.length, 1);
+assert.equal(lost.road.uses, 1);
+const destination = lib.startRun(sample, "parejas", 1, true);
+destination.match(true, "luz", false, "light");
+destination.tick(0.7, false);
+assert.equal(destination.finish(win).road.crossed, 1);
+console.log(
+  "PASS shared album, unassisted matches, route, cache, profile isolation and rotation",
+);

@@ -431,7 +431,7 @@ export function QuestApp(): ReactNode {
             {/* ------------------------------------------------ RESULT */}
             {screen === "result" && result && (
               <Panel scroll={!!runSummary}>
-                {runSummary&&<RunBoard summary={runSummary} gap={runOf(eng.current?.session)?.gap()??""} win={result.win}
+                {runSummary&&<RunBoard gameName={id=>GAME_BY_ID[id]?.name.es??id} summary={runSummary} gap={runOf(eng.current?.session)?.gap()??""} win={result.win}
                   replay={remix=>{
                     const play=()=>startGame(result.gameId,undefined,undefined,eng.current?.session?.level??1);
                     if(remix)launchRemix(play);else play()

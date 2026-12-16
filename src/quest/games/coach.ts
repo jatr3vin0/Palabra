@@ -363,7 +363,7 @@ export function guided<S extends Scene>(
     } finally {
       resolving = false;
     }
-    run.match(ok,w?.es??"",assisted);
+    run.match(ok,w?.es??"",assisted,w?.en??"");
     nextGuide=12;
     if(ok&&assisted){c.hintOn=false;s.chain=0;world.reset()}
     if (ok&&!assisted) {
