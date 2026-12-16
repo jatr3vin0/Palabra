@@ -106,6 +106,15 @@ export function chase(c: GameCtx, radio = false) {
     c.setPrompt({ say: w.es, es: w.es, en: w.en, emoji: w.emoji });
     if (ok) {
       fright = 8;
+      // A correct fruit sends a collection wave through connected corridors.
+      const reach = level === 1 ? 5 : level === 2 ? 3 : 1;
+      for (const n of dots) {
+        if (dist[a][n] > reach) continue;
+        dots.delete(n);
+        points += 10;
+        eaten++;
+        c.fx.burst(X(n), Y(n), "#62f5db", 3);
+      }
       chain = 0;
       points += 500;
       streak++;
