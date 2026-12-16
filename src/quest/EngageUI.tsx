@@ -84,7 +84,7 @@ export function GoldenRibbon() {
   if (!goldenActive()) return null;
   const left = Math.max(0, Math.ceil((E().goldenUntil - now()) / 1000));
   return (
-    <div className="pointer-events-none absolute left-1/2 top-[150px] z-20 -translate-x-1/2 animate-pulse rounded-full bg-amber-300 px-5 py-1 text-[26px] font-extrabold text-amber-900 shadow-xl ring-2 ring-white">
+    <div className="pointer-events-none absolute bottom-[26px] left-1/2 z-20 -translate-x-1/2 animate-pulse rounded-full bg-amber-300 px-5 py-1 text-[26px] font-extrabold text-amber-900 shadow-xl ring-2 ring-white">
       ✨ ¡Hora dorada! <span className="tabular-nums">{left}</span>
     </div>
   );
@@ -319,7 +319,7 @@ export function ParentPanel({ onClose }: { onClose: () => void }) {
     <Panel>
       <div className="text-center"><div className="text-[40px] font-extrabold text-slate-800">👪 Para padres</div><Gl en="For parents" className="!text-center" /></div>
       <div className="mt-3 rounded-2xl bg-slate-50 p-3"><div className="text-[24px] font-extrabold text-slate-800">Esta semana<Gl en="This week" /></div>
-        <div className="text-[22px] font-semibold text-slate-700">🕒 <span className="tabular-nums">{Math.round(sec / 60)}</span> min · 🥾 <span className="tabular-nums">{Math.round(e.milesTotal)}</span> · 🎴 <span className="tabular-nums">{Object.values(e.words).filter((x) => x.col).length}</span> · 📅 <span className="tabular-nums">{e.days}</span></div>
+        <div className="text-[22px] font-semibold text-slate-700">🕒 <span className="tabular-nums">{Math.round(sec / 60)}</span> min · 🥾 <span className="tabular-nums">{Math.round(e.milesTotal)}</span> · 🎴 <span className="tabular-nums">{Object.values(e.words).filter((x) => x.col).length}</span> · 📅 <span className="tabular-nums">{e.days}</span> · 🔥 <span className="tabular-nums">{e.ws.n}</span></div>
         <div className="mt-1 text-[20px] font-bold text-slate-600">Palabras nuevas que ya conoce<Gl en="New words now known" /></div>
         <div className="mt-1 flex max-h-[150px] flex-wrap gap-1 overflow-y-auto">{learned.length ? learned.map((id) => { const w = BY_ID[id]; return w ? <span key={id} className="rounded-full bg-emerald-100 px-3 py-0.5 text-[20px] font-bold text-emerald-800">{w.es}{S().immersion < 2 ? <span data-en className="ml-1 text-[14px] opacity-70">{w.en}</span> : null}</span> : null; }) : <span className="text-[20px] text-slate-400">—</span>}</div>
         <div className="mt-2 text-[20px] font-bold text-indigo-700">Usen estas palabras hoy en casa.<Gl en="Use these words at home today." /></div></div>

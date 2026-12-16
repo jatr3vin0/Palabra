@@ -59,7 +59,7 @@ export function noteLearned(id: string, t = now()): void {
   if (!e.weekMastered.ids.includes(id)) e.weekMastered.ids.push(id);
 }
 
-export type Visit = { days: number; coins: number; chest: Grant[]; returned: boolean; restedDays: number } | null;
+export type Visit = { days: number; coins: number; chest: Grant[]; returned: boolean; restedDays: number; weeks: number; weekUp: boolean; weekReset: boolean } | null;
 /**
  * Call once per visit. The very first visit is silent. Coming back after any gap is "rest", never loss: days played only grows, and the
  * gift is the same whether you came yesterday or a month later (it scales with this week's learning, not with consecutive days).
@@ -71,9 +71,18 @@ export function visit(t = now()): Visit {
   const rested = last ? Math.max(0, Math.round((new Date(today).getTime() - new Date(last).getTime()) / 864e5) - 1) : 0;
   e.lastDay = today; e.days++;
   track("day", today, e.days);
+  // WEEKS IN A ROW (owner's request): any day played in a calendar week keeps it alive; a whole week missed resets it to 1.
+  const wk = weekKey(t), ws = e.ws;
+  let weekUp = false, weekReset = false;
+  if (ws.last !== wk) {
+    if (ws.last && ws.last === weekKey(t - 7 * 864e5)) { ws.n++; weekUp = true; }
+    else { weekReset = ws.n > 1; ws.n = 1; }
+    ws.last = wk; ws.best = Math.max(ws.best, ws.n);
+    track("week", wk, ws.n);
+  }
   if (first) { saveEngage(); return null; }
   const coins = 10 + Math.min(20, weekLearned(t) * 2);
-  const chest = e.days % 7 === 0 ? openChest("daily", t) : [];
+  const chest = e.days % 7 === 0 || (weekUp && ws.n % 4 === 0) ? openChest("daily", t) : [];   // a chest every 7th day played, and on every 4th week in a row
   saveEngage();
-  return { days: e.days, coins, chest, returned: rested >= 2, restedDays: rested };
+  return { days: e.days, coins, chest, returned: rested >= 2, restedDays: rested, weeks: ws.n, weekUp, weekReset };
 }

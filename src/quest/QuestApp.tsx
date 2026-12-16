@@ -71,7 +71,7 @@ export function QuestApp(): ReactNode {
   const levelPicked = useRef(false);
   const roadRef = useRef<number | null>(null);
   const [barrier, setBarrier] = useState<number | null>(null);
-  const [daily, setDaily] = useState<{ days: number; coins: number; chest: boolean; rested: boolean } | null>(null);
+  const [daily, setDaily] = useState<{ days: number; coins: number; chest: boolean; rested: boolean; weeks: number; weekReset: boolean } | null>(null);
   // engagement layer (docs/DESIGN-ENGAGEMENT.md)
   const [chestQ, setChestQ] = useState<Extract<Grant, { type: "chest" }>[]>([]);
   const [summary, setSummary] = useState<Summary | null>(null);
@@ -113,7 +113,7 @@ export function QuestApp(): ReactNode {
     roadRef.current = null;
     setBarrier(null);
     setTeach(null);
-    if (!dailyChecked.current) { dailyChecked.current = true; const d = dailyVisit(); if (d) { S().coins += d.coins; commit(); setDaily({ days: d.days, coins: d.coins, chest: d.chest.length > 0, rested: d.returned }); window.setTimeout(() => say(T.daily), 400); } if (limitReached()) setRest(true); }
+    if (!dailyChecked.current) { dailyChecked.current = true; const d = dailyVisit(); if (d) { S().coins += d.coins; commit(); setDaily({ days: d.days, coins: d.coins, chest: d.chest.length > 0, rested: d.returned, weeks: d.weeks, weekReset: d.weekReset }); window.setTimeout(() => say(T.daily), 400); } if (limitReached()) setRest(true); }
     returnVillage.current = null;
     setVill(null);
     setMissionsOpen(false);
@@ -264,7 +264,7 @@ export function QuestApp(): ReactNode {
       unlockAll: () => { ALL_WORDS.forEach((w) => { for (let i = 0; i < 3; i++) record(w.id, true); }); S().route = 40; hub.current?.setRoute(40); },
       engage: (k: string, v?: string) => {   // QA hook (scripts/ui-audit.cjs): open each engagement screen
         if (k === "album") setAlbum(true); else if (k === "league") setLeague(true); else if (k === "parent") setParent(true); else if (k === "rest") setRest(true);
-        else if (k === "letter") setLetter(true); else if (k === "daily") setDaily({ days: 3, coins: 20, chest: true, rested: true });
+        else if (k === "letter") setLetter(true); else if (k === "daily") setDaily({ days: 3, coins: 20, chest: true, rested: true, weeks: 3, weekReset: false });
         else if (k === "chest") { setScreen("result"); setChestQ([{ type: "chest", kind: v === "camp" ? "camp" : "milestone", reason: "qa" }]); }
         else if (k === "visitor") { setScreen("result"); setVisitor((v ?? "mercader") as VisitorId); setVisitorOpen(true); }
       },
@@ -395,6 +395,7 @@ export function QuestApp(): ReactNode {
                   <button aria-label="Álbum" className={`${BTN2} !rounded-full !p-2 !text-[28px]`} onClick={() => { setAlbum(true); hub.current?.setFrozen(true); say(T.album); }}>📖</button>
                   {engageState().parent.competition && <button aria-label="Liga" className={`${BTN2} !rounded-full !p-2 !text-[28px]`} onClick={() => { setLeague(true); hub.current?.setFrozen(true); say(T.league); }}>🏆</button>}
                   <div className="rounded-full bg-white/85 px-2 py-1 text-center text-[16px] font-extrabold text-amber-700 shadow" title="millas">🥾 {Math.round(engageState().miles)}</div>
+                  {engageState().ws.n > 0 && <div className="rounded-full bg-white/85 px-2 py-1 text-center text-[16px] font-extrabold text-red-600 shadow" title="semanas">🔥 {engageState().ws.n}</div>}
                 </div>
                 {PIECES.some((d) => tierOf(d.id) > 0) && (
                   <div aria-label="Mi armadura" className="pointer-events-none absolute left-2 top-[88px] flex flex-col gap-1 rounded-2xl bg-slate-900/45 p-1">
@@ -447,7 +448,7 @@ export function QuestApp(): ReactNode {
             {/* ------------------------------------------------ RESULT */}
             {screen === "play" && <Toasts items={toasts} />}
             {screen === "play" && <GoldenRibbon />}
-            {screen === "play" && featuredNow && <div className="pointer-events-none absolute right-3 top-[150px] z-20 rounded-full bg-fuchsia-500 px-3 py-1 text-[20px] font-extrabold text-white shadow">⭐ ×2</div>}
+            {screen === "play" && featuredNow && <div className="pointer-events-none absolute bottom-[26px] right-3 z-20 rounded-full bg-fuchsia-500 px-3 py-1 text-[20px] font-extrabold text-white shadow">⭐ ×2</div>}
             {album && <AlbumPanel route={route()} say={say} onClose={() => { setAlbum(false); hub.current?.setFrozen(false); }} />}
             {league && <LeaguePanel say={say} onClose={() => { setLeague(false); hub.current?.setFrozen(false); }} />}
             {parent && <ParentPanel onClose={() => { setParent(false); hub.current?.setFrozen(false); }} />}
@@ -520,6 +521,8 @@ export function QuestApp(): ReactNode {
                   <div className="text-[40px] font-extrabold text-slate-800">¡Regalo del día!</div>
                   <Gloss en="Daily gift!" />
                   <div className="mt-2 text-[34px] font-extrabold text-orange-600">📅 Día <span className="tabular-nums">{daily.days}</span></div>
+                  <div className="text-[30px] font-extrabold text-red-600">🔥 <span className="tabular-nums">{daily.weeks}</span> {daily.weeks === 1 ? "semana seguida" : "semanas seguidas"}<Gloss en={daily.weeks === 1 ? "week in a row" : "weeks in a row"} /></div>
+                  {daily.weekReset && <div className="text-[20px] font-semibold text-slate-500">Empezamos una racha nueva. ¡Tus cartas y millas siguen contigo!<Gloss en="A new streak starts. Your cards and miles stay with you!" /></div>}
                   {daily.rested && <div className="text-[24px] font-bold text-indigo-700">🏕️ Descansaste bien. ¡Bienvenido de vuelta!<Gloss en="You rested well. Welcome back!" /></div>}
                   <div className="mx-auto mt-2 w-fit rounded-2xl bg-amber-100 px-6 py-2 text-[32px] font-extrabold text-amber-700">+{daily.coins} 🪙</div>
                   {daily.chest && <div className="mx-auto mt-2 w-fit rounded-2xl bg-fuchsia-100 px-4 py-2 text-[24px] font-extrabold text-fuchsia-700">🎁 ¡Una carta nueva en tu álbum!<Gloss en="A new card in your album!" /></div>}

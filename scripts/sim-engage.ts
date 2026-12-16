@@ -52,6 +52,11 @@ const fresh = () => { resetEngage(); setRng(rngSeed(1)); t = new Date(2026, 11, 
   ok(!!v && v.returned && E().days === before.days + 1, "30 days away: days played still only grows (no streak to break)", `days ${before.days}→${E().days}`);
   ok(E().miles === 40 + before.miles && E().ink === before.ink + 3 && E().words[ids[1]].col === 1 && stateIndex(ids[1]) === 4 && E().badges.includes("x"), "30 days away: miles, ink, cards, states and badges all intact");
   ok(!!v && v.coins === 10, "the welcome-back gift is the same as any day (scales with this week's learning, not consecutive days)", `coins ${v?.coins}`); }
+// 7b — weeks in a row (owner's rule): grows week after week, resets after a missed week, chest on every 4th
+{ fresh(); visit(); let chests = 0; for (let w = 1; w <= 4; w++) { t += 7 * DAY; const v = visit(); if (v) chests += v.chest.length; }
+  ok(E().ws.n === 5, "5 consecutive weeks → streak 5", String(E().ws.n)); ok(chests >= 1, "a chest comes with the 4th week in a row", String(chests));
+  t += 15 * DAY; const v = visit(); ok(E().ws.n === 1 && !!v && v.weekReset, "missing a whole week resets the weeks-in-a-row streak to 1 (owner's rule)", String(E().ws.n));
+  ok(E().days > 5, "…but days played, cards and miles still never go down", String(E().days)); }
 // 8 — mastery never decreases
 { fresh(); setRng(rngSeed(3)); let bad = 0; for (const id of ids.slice(0, 40)) { let prev = 0; for (let i = 0; i < 80; i++) { t += (i % 9 === 0 ? 9 : 0.1) * DAY; use(id, Math.random() < 0.6, ["a", "b", "c", "d"][i % 4]); const s = stateIndex(id); if (s < prev) bad++; prev = s; } }
   ok(bad === 0, "word states never go backward, whatever the answers", `violations ${bad}`); }
