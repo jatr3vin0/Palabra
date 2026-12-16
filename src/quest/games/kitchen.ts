@@ -203,8 +203,11 @@ export function kitchen(c: GameCtx, radio = false) {
           player.riding = l;
           shield = Math.max(0.65, shield);
         }
+        const express = level === 1 && call && l.stack === requested;
         serve(l);
-        drop(l);
+        // Correct opening orders carry the cascade through one extra floor.
+        drop(l, express ? 2 : 1);
+        if (express) c.fx.popup(X(center(l)), l.y - 60, "↓ ×2", "#ffcd65");
       }
     }
   }
