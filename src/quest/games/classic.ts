@@ -107,7 +107,7 @@ export function chase(c: GameCtx, radio = false) {
     if (ok) {
       fright = 8;
       // A correct fruit sends a collection wave through connected corridors.
-      const reach = level === 1 ? 5 : level === 2 ? 3 : 1;
+      const reach = level === 1 ? 7 : level === 2 ? 3 : 1;
       for (const n of dots) {
         if (dist[a][n] > reach) continue;
         dots.delete(n);
@@ -215,7 +215,7 @@ export function chase(c: GameCtx, radio = false) {
     }
     collect();
     if (stars.delete(a)) {
-      fright = Math.max(3.7, 6.5 - 0.18 * level - map * 0.35);
+      fright = Math.max(fright, 3.7, 6.5 - 0.18 * level - map * 0.35);
       chain = 0;
       c.sfx("jump");
     }
