@@ -53,6 +53,7 @@ export function chimes(c: GameCtx, radio = false) {
   c.manualEnd = true;
   const level = (c as GameCtx & { level?: number }).level ?? 1;
   const limit = 9;
+  const movements = level === 1 ? 8 : level === 2 ? 10 : 12;
   const angle = (level - 1) * Math.PI / 5;
   const x = [0,-1,1,0].map((d,i)=>360+207*(d*Math.cos(angle)-(i===0?-1:i===3?1:0)*Math.sin(angle)));
   const y = [0,-1,1,0].map((d,i)=>574+207*(d*Math.sin(angle)+(i===0?-1:i===3?1:0)*Math.cos(angle)));
@@ -204,7 +205,7 @@ export function chimes(c: GameCtx, radio = false) {
         }
         append();
         reverse = rounds === 3 || rounds === 8 || (level >= 4 && rounds===5+level%2);
-        boss = rounds === 11;
+        boss = rounds === movements - 1;
         duet = rounds === 4 || rounds === 7 || (level>=7 && rounds===8+level%3);
         if (boss) seq.length = 5;
       }
@@ -275,8 +276,8 @@ export function chimes(c: GameCtx, radio = false) {
       g,
       (shield ? "🛡 " : "") +
         "♫ " +
-        Math.min(rounds + 1, 12) +
-        "/12   " +
+        Math.min(rounds + 1, movements) +
+        "/" + movements + "   " +
         (boss
           ? "🎤  AL COMPÁS"
           : reverse
