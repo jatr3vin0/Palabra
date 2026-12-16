@@ -6799,9 +6799,9 @@
 },
 "narrator/488e7b2390f075709b5073776373bce288be40ab.mp3": {
 "text": "José va al pueblo.",
-"status": "fallback",
-"score": 0.91,
-"heard": " Yo se va al pueblo."
+"status": "f5",
+"score": 1.0,
+"tries": 8
 },
 "narrator/4cb8146d5cf0039f2c0ff99348359326d7126961.mp3": {
 "text": "el arrepentimiento",

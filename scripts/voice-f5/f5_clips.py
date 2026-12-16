@@ -28,6 +28,7 @@ ap.add_argument("--asr", default="openai/whisper-small", help="Whisper model tha
 ap.add_argument("--seed-base", type=int, default=0, help="shift the F5 seeds, so a rerun of failed lines tries different takes")
 ap.add_argument("--lone", action="store_true", help="single words: verified by Whisper's likelihood of the word vs its closest-sounding neighbours (Whisper cannot transcribe a lone word)")
 ap.add_argument("--tries", type=int, default=3, help="F5 takes per line before it is given up (more for stubborn lines)")
+ap.add_argument("--lone-min", type=float, default=1.0, help="lone words: smallest likelihood margin over the closest-sounding neighbour that counts as verified")
 ap.add_argument("--only", default="", help="JSON list of texts to (re)do, for testing")
 a = ap.parse_args()
 import torch
@@ -66,8 +67,10 @@ def speak(t):  # what F5 is asked to say: digits and level codes spelled out ("A
     t = re.sub(r"(?<=\d)-(?=\d)", " ", t).replace("·", ".")
     t = re.sub(r"\b[A-ZÁÉÍÓÚÑÜ]{2,}\b", lambda m: m.group(0).lower(), t)
     return re.sub(r"\d+", es_num, t)
+PRON = {"entereza": "entéreza", "ficha": "fi cha"}  # spelling hints for F5 only (what Whisper must hear stays the original text)
 def say(t):  # what is actually fed to F5: a lone word with "ll" is respelled with "y" (Latin-American yeísmo; F5 otherwise says "dy")
     t = speak(t)
+    for k, v in PRON.items(): t = re.sub(r"\b" + k + r"\b", v, t)
     return re.sub(r"ll", "y", t) if len(t.split()) == 1 else t
 def fold(s):  # sounds-alike folding for the check only (Latin-American Spanish: b/v, s/z/c, ll/y, silent h, qu/c/k are homophones, Whisper cannot tell them apart)
     s = norm(s).replace("ll", "y").replace("qu", "k").replace("h", "")
@@ -132,7 +135,7 @@ def lone_word(text, dest, alex_s, neighbours):
             if best[0] >= 1.5: break
         else:
             os.remove(dest + ".try.mp3")
-    ok = best[0] >= 1.0
+    ok = best[0] >= a.lone_min
     return ok, (1.0 if ok else 0.5), best[1], tries
 
 man = json.load(open(a.manifest))["clips"]; voices = a.voices.split(",")

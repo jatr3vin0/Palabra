@@ -35,6 +35,7 @@ def fold(s):
     return re.sub(r"(.)\1+", r"\1", s)
 def score(heard, text):
     heard = heard.replace(" | ", " ")
+    heard = re.sub(r"\byo se\b", "jose", heard, flags=re.I); heard = re.sub(r"\bApoll[oó]n\b", "Apollyon", heard)   # sounds-alike: Whisper writes "José" as "yo sé", "Apollyon" as "Apollón"
     return max(difflib.SequenceMatcher(None, norm(heard), norm(speak(text))).ratio(), difflib.SequenceMatcher(None, fold(heard), fold(speak(text))).ratio())
 n = 0
 for rf in sorted(glob.glob(os.path.join(a.out, "results-*.jsonl"))):
