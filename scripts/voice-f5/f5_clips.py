@@ -106,14 +106,17 @@ def carrier_word(text, dest):
         r = asr(w, return_timestamps="word", generate_kwargs={"language": "spanish", "task": "transcribe"})
         ch = [c for c in r.get("chunks", []) if c.get("timestamp") and c["timestamp"][0] is not None]
         heard = r["text"].strip()
-        if len(ch) >= 2 and fold(ch[0]["text"]).startswith("escuch"):
+        if not best[1]: best = (best[0], heard)  # always keep what Whisper heard, for the report
+        if len(ch) >= 2 and "escuch" in fold(ch[0]["text"]):
             tail = ch[1:]; said = " ".join(c["text"] for c in tail)
             sc = difflib.SequenceMatcher(None, fold(speak(said)), fold(speak(text))).ratio()
-            st = ch[0]["timestamp"][1]; en = tail[-1]["timestamp"][1] or tail[0]["timestamp"][1] + 1.0
-            if sc > best[0] and 0.25 <= en - st <= 1.8:
+            st = ch[0]["timestamp"][1] or 0.4; en = tail[-1]["timestamp"][1] or (tail[0]["timestamp"][0] + 1.0)
+            if sc > best[0] and 0.2 <= en - st <= 3.0:   # post() trims the silence around the word afterwards
                 best = (sc, heard)
                 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{max(0, st - 0.04):.2f}", "-t", f"{en - st + 0.12:.2f}", "-i", w, dest + ".cut.wav"], check=True)
                 post(dest + ".cut.wav", dest); os.remove(dest + ".cut.wav")
+            elif sc > best[0]: best = (-0.5, heard + " [cut %.1fs]" % (en - st))
+        elif not ch: best = (max(best[0], -0.9), "[no words] " + heard)
         os.remove(w)
         if best[0] >= 0.99: break
     return best[0] >= 0.95, best[0], best[1], tries
