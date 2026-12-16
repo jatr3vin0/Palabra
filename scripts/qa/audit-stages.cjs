@@ -2,7 +2,7 @@
 // and a fixed-step clock. Input selection uses the game's own solver.
 const { chromium, webkit } = require("playwright"),
   fs = require("node:fs");
-async function attempt({ id, level, touch, seed, power }) {
+async function attempt({ id, level, touch, seed, power, pack }) {
   const q = window.__quest,
     e = q.engine,
     canvas = e.canvas;
@@ -19,7 +19,7 @@ async function attempt({ id, level, touch, seed, power }) {
   try {
     if (id === "aventura")
       q.pickLevel(Math.floor((level - 1) / 4), (level - 1) % 4);
-    else q.play(id, undefined, undefined, level);
+    else q.play(id, pack, undefined, level);
     const c = q.session(),
       s = c.scene,
       g = e.g,
@@ -216,11 +216,14 @@ async function attempt({ id, level, touch, seed, power }) {
       });
       pages.push([p, touch]);
     }
-    const ids =
-      process.argv.length > 2
-        ? process.argv.slice(2)
-        : await pages[0][0].evaluate(() => __quest.games);
+    const registry = await pages[0][0].evaluate(() => __quest.games);
+    const ids = process.argv.length > 2 ? process.argv.slice(2) : registry;
     if (process.env.SHOTS) fs.mkdirSync(process.env.SHOTS, { recursive: true });
+    // Optional stress run. Export ALL_WORDS from the same checkout and
+    // rotate the focus pack so an early-game profile cannot mask text bugs.
+    const bank = process.env.WORD_POOL
+      ? JSON.parse(fs.readFileSync(process.env.WORD_POOL, "utf8"))
+      : null;
     for (const id of ids)
       for (const level of (process.env.LEVELS || "1,2,3,4,5,6,7,8,9,10")
         .split(",")
@@ -235,7 +238,18 @@ async function attempt({ id, level, touch, seed, power }) {
             wide: touch && !!process.env.WIDE,
           };
           try {
-            const [result, image] = await page.evaluate(attempt, key);
+            let pack;
+            if (bank && id !== "aventura") {
+              const offset = (registry.indexOf(id) * 10 + level) * 83;
+              pack = Array.from(
+                { length: 80 },
+                (_, i) => bank[(offset + i) % bank.length],
+              );
+            }
+            const [result, image] = await page.evaluate(attempt, {
+              ...key,
+              pack,
+            });
             if (process.env.SHOTS)
               for (const [kind, jpeg] of Object.entries(image))
                 fs.writeFileSync(
