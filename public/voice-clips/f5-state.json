@@ -6703,9 +6703,9 @@
 },
 "narrator/d07575e143f87498dd6e85746ecec977cdd08e4d.mp3": {
 "text": "José va … pueblo.",
-"status": "fallback",
-"score": 0.89,
-"heard": " Yoceba Pueblo."
+"status": "f5",
+"score": 0.96,
+"tries": 1
 },
 "narrator/d1984f7adf2397ce2d46df92745aa1e83c159635.mp3": {
 "text": "Pesca de Palabras",
@@ -7681,9 +7681,9 @@
 },
 "narrator/a1832c37552028c1df9b5a0a1a1e916d44161fcf.mp3": {
 "text": "Mundo 1-1 · La Pradera",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Mundo 1-1 La Pradera"
+"tries": 1
 },
 "narrator/a23b0d080b4b48dbe4f1af68b3846c25700a3098.mp3": {
 "text": "Ayer David oró a Dios.",
@@ -7693,9 +7693,9 @@
 },
 "narrator/b7399f338f6029bf4c32be0efce9519d79c64871.mp3": {
 "text": "Mundo 1-3 · La Pradera",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Mundo 1-3 La pradera."
+"tries": 1
 },
 "narrator/b7c5c3f4e8d1585d15d43a436253c98dc1e841c6.mp3": {
 "text": "Aventura del Peregrino",
@@ -7766,9 +7766,9 @@
 },
 "villagerM/1c888f3595b507b6b29c441eddf4362417b6ed7b.mp3": {
 "text": "pan: pe… a… ene. ¡pan!",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " PAN, P-A-N PAN."
+"tries": 2
 },
 "villagerM/f47261185ad7c69cd8a2216b5ec1b89cf7f0488f.mp3": {
 "text": "Vuelve cuando quieras.",
@@ -9458,9 +9458,9 @@
 },
 "narrator/aec0acde41a8d51db5773332efcb5cc78d4b2834.mp3": {
 "text": "¡Muy bien! Ganaste 58 monedas.",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Muy bien, ganaste 58 monedas."
+"tries": 1
 },
 "narrator/af103928970cdcecea35668ce3a108fd31103a98.mp3": {
 "text": "La silla está junto a la mesa.",
@@ -9470,15 +9470,15 @@
 },
 "narrator/b66f0c09239147097654e7098034e3b859206b46.mp3": {
 "text": "¡Muy bien! Ganaste 32 monedas.",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Muy bien, ganaste 32 monedas."
+"tries": 1
 },
 "narrator/bc7ba99d6ac52eaaedef4acd95d85288308bedaf.mp3": {
 "text": "¡Muy bien! Ganaste 15 monedas.",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Muy bien, ganaste 15 monedas."
+"tries": 1
 },
 "narrator/bf80a6f7c869dbd114374e0389943a8e15d09882.mp3": {
 "text": "El tiempo y cómo son las cosas",
@@ -9488,9 +9488,9 @@
 },
 "narrator/c1960bc96f92d9e1ffac0522e20c3f8fb2f9c844.mp3": {
 "text": "¡Muy bien! Ganaste 25 monedas.",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Muy bien. Ganaste 25 monedas."
+"tries": 1
 },
 "narrator/c41c240c849678d996c2de41501b0a18fa6f21c7.mp3": {
 "text": "¡Muy bien! Ganaste 10 monedas.",
@@ -9506,15 +9506,15 @@
 },
 "narrator/cf8ae10ca3223667dbabc839e4a8993a3bbe32d6.mp3": {
 "text": "¡Muy bien! Ganaste 12 monedas.",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Muy bien. Ganaste 12 monedas."
+"tries": 1
 },
 "narrator/d0a71316cf5c672d11871a9b6e2674f1e075d352.mp3": {
 "text": "¡Muy bien! Ganaste 21 monedas.",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Muy bien, ganaste 21 monedas."
+"tries": 1
 },
 "narrator/d1d582594824e5cf0bdfbe3f8575ffcef6247461.mp3": {
 "text": "¡Muy bien! Ganaste 60 monedas.",
@@ -9530,33 +9530,33 @@
 },
 "narrator/e024f4c9c5de75125885839f08c3fd9b7b15e2f4.mp3": {
 "text": "¡Muy bien! Ganaste 28 monedas.",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Muy bien. Ganaste 28 monedas."
+"tries": 1
 },
 "narrator/ee5fd4b5dec44688e06f19559b921282ab36d17b.mp3": {
 "text": "¡Muy bien! Ganaste 47 monedas.",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Muy bien, ganaste 47 monedas."
+"tries": 1
 },
 "narrator/ef796ad974330ec774e6227e8a73da3806b94677.mp3": {
 "text": "¡Muy bien! Ganaste 29 monedas.",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Muy bien, ganaste 29 monedas."
+"tries": 1
 },
 "narrator/f0a8a21d6b3b080e27d489131435305b003a171c.mp3": {
 "text": "¡Muy bien! Ganaste 51 monedas.",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Muy bien. Ganaste 51 monedas."
+"tries": 1
 },
 "narrator/f787541127dabb7cf1f63586be946e18bf30d881.mp3": {
 "text": "¡Muy bien! Ganaste 43 monedas.",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
-"heard": " Muy bien. Ganaste 43 monedas."
+"tries": 1
 },
 "narrator/fcc1159198fc602c843e48d54c03d65c41e2c188.mp3": {
 "text": "¡Muy bien! Ganaste 13 monedas.",
@@ -14906,9 +14906,9 @@
 },
 "elder/a0d2cde2545a8e484b70142ecd4af27d0bbc74b2.mp3": {
 "text": "Toma el Amuleto de Roble, héroe. Suaviza cada golpe. Magia de ardilla. Muy rara.",
-"status": "fallback",
-"score": 0.91,
-"heard": " Coma el emuleto de Roble, héroe. Suaviza cada golpe. Madilla muy rara."
+"status": "f5",
+"score": 0.96,
+"tries": 2
 },
 "narrator/c39818122b447ae17f7a822e69784c45b249f573.mp3": {
 "text": "¿Cómo se juega? Toca o desliza para cambiar de carril. Cruza la puerta correcta.",
@@ -15026,9 +15026,9 @@
 },
 "narrator/d5642ee4529654253e8cb1eb56d5d898f9150ba9.mp3": {
 "text": "Estos son los montes deleitables. ¡Qué paz! Toca las flores, las ovejas y el telescopio.",
-"status": "fallback",
-"score": 0.92,
-"heard": " Estos son los montes deleitables. Cuepas, toca las flojas y ebeas y el telescopio."
+"status": "f5",
+"score": 0.93,
+"tries": 2
 },
 "villagerM/8da62fa581fd3999808ef87aca25ca4bc26a7df3.mp3": {
 "text": "El paso de montaña está al norte. Hay hielo y hay lobos. Lleva corazones antes de subir.",
@@ -15087,9 +15087,9 @@
 },
 "scripture/2fb7e5219bc4cb6817399adaef11d9f92a2eb342.mp3": {
 "text": "«Jesús le dice: Yo soy el camino, y la verdad, y la vida: nadie viene al Padre, sino por mí.»",
-"status": "fallback",
-"score": 0.92,
-"heard": " O Jesús le dice, yo soy el camino, y la verdad, nadie viene a padre, sino por mí."
+"status": "f5",
+"score": 0.94,
+"tries": 2
 },
 "narrator/3ad7576c3aaf8bf21aacb8aa9e28ae938ef5a90c.mp3": {
 "text": "¿Cómo se juega? Recorre el laberinto. Come solo la palabra correcta y escapa de los fantasmas.",
@@ -15153,9 +15153,9 @@
 },
 "narrator/16e5d76107ea72e7a8ba8e8733f3f546d7366928.mp3": {
 "text": "«Porque este mi hijo muerto era, y ha revivido; habíase perdido, y es hallado. Y comenzaron á regocijarse.»",
-"status": "fallback",
-"score": 0.91,
-"heard": " porque este mi hijo muerto era y ha revivido y es hallado y comenzaron a regocijarse."
+"status": "f5",
+"score": 0.97,
+"tries": 2
 },
 "narrator/d51041950cfbd283bb292954840a9f74dc332978.mp3": {
 "text": "«Y respondiendo Simón, le dijo: Maestro, habiendo trabajado toda la noche, nada hemos tomado; mas en tu palabra echaré la red.»",
@@ -15681,15 +15681,15 @@
 },
 "narrator/bd119032debf4594cc87a63b8a015f5dbc3cc264.mp3": {
 "text": "Y Jehová respondió á Samuel: No mires á su parecer, ni á lo grande de su estatura, porque yo lo desecho; porque [Jehová mira] no lo que el hombre mira; pues que el hombre mira [lo que está] delante de sus ojos, mas Jehová mira el corazón.",
-"status": "fallback",
-"score": 0.9,
-"heard": " Y Jehová respondió a Samuel, no mires a su parecer, ni a lo grande de su estatura, porque yo lo desecho. |  pero Dios es bueno. Porque el Jehová mira, no lo que el hombre mira, pues que el hombre lo que está delante de sus ojos, mas Jehová mira el corazón."
+"status": "f5",
+"score": 0.93,
+"tries": 2
 },
 "narrator/8039c2d0d9ce5c778762dd133ba6a12cd95debf8.mp3": {
 "text": "Entrad por la puerta estrecha: porque ancha es la puerta, y espacioso el camino que lleva á perdición, y muchos son los que entran por ella. Porque estrecha es la puerta, y angosto el camino que lleva á la vida, y pocos son los que la hallan.",
-"status": "fallback",
-"score": 0.89,
-"heard": " Entrad por la puerta estrecha, porque ancha y espacioso el camino que lleva a perdición, y muchos son los que entran por ella. |  porque estrechatechenches y la puerta y angosto el camino a la vida. Pocos son los que la hallan."
+"status": "f5",
+"score": 0.92,
+"tries": 2
 },
 "narrator/2c80f471647d3ff7824d6d4ec5d410f84ed3fbdb.mp3": {
 "text": "«Entrad por la puerta estrecha: porque ancha es la puerta, y espacioso el camino que lleva á perdición, y muchos son los que entran por ella. Porque estrecha es la puerta, y angosto el camino que lleva á la vida, y pocos son los que la hallan.»",
