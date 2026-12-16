@@ -67,7 +67,8 @@ def speak(t):  # what F5 is asked to say: digits and level codes spelled out ("A
     t = re.sub(r"(?<=\d)-(?=\d)", " ", t).replace("·", ".")
     t = re.sub(r"\b[A-ZÁÉÍÓÚÑÜ]{2,}\b", lambda m: m.group(0).lower(), t)
     return re.sub(r"\d+", es_num, t)
-PRON = {"entereza": "entéreza", "ficha": "fi cha"}  # spelling hints for F5 only (what Whisper must hear stays the original text)
+PRON = {"entereza": "entéreza", "Apollyon": "Apolión"}
+LONE_VARIANTS = {"ficha": ["ficha", "fi cha", "fichá", "ficha."], "harina": ["harina", "arina", "harína", "ha rina"]}  # spellings tried in turn for lone words Whisper keeps mistaking for a neighbour  # spelling hints for F5 only (what Whisper must hear stays the original text)
 def say(t):  # what is actually fed to F5: a lone word with "ll" is respelled with "y" (Latin-American yeísmo; F5 otherwise says "dy")
     t = speak(t)
     for k, v in PRON.items(): t = re.sub(r"\b" + k + r"\b", v, t)
@@ -119,11 +120,11 @@ def lone_word(text, dest, alex_s, neighbours):
     """A lone word: up to 8 F5 takes (different seeds and lengths); a take passes when the target word is the most likely of its ~12 closest-sounding neighbours plus random words, by a clear margin (calibrated: 79/80 verified words pass, confusions like silla/villa fail)."""
     best = (-99.0, ""); tries = 0
     cands = [text] + neighbours
-    for att in range(8):
+    for att in range(max(8, a.tries)):
         tries += 1; w = dest + ".w.wav"
         gen = max(0.7, alex_s * (1.0 + 0.12 * (att % 4)))
         with torch.autocast(a.device, dtype=torch.float16, enabled=(a.device != "cpu")):
-            f5.infer(ref_file=a.ref, ref_text=a.ref_text, gen_text=say(text).replace("¡", "").replace("¿", ""), file_wave=w, remove_silence=False,
+            f5.infer(ref_file=a.ref, ref_text=a.ref_text, gen_text=(lambda v: say(v[att % len(v)]) if v else say(text))(LONE_VARIANTS.get(text)).replace("¡", "").replace("¿", ""), file_wave=w, remove_silence=False,
                      seed=7 + a.seed_base + att * 13, nfe_step=a.nfe, fix_duration=REF_DUR + gen)
         post(w, dest + ".try.mp3"); os.remove(w)
         d = dur(dest + ".try.mp3")
