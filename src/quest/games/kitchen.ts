@@ -128,9 +128,12 @@ export function kitchen(c: GameCtx, radio = false) {
     if (radio) c.say(items[shift]);
     ladders.length = layers.length = foes.length = 0;
     for (let i = 0; i < 4; i++) ladders.push(designs[(i * 3 + level + shift * 4) % designs.length]);
+    // Bank a head start per named order. Each stack still has all its layers.
+    const prepared = level === 1 && shift === 2 ? Math.min(3, earned) : 0;
+    if (prepared) c.fx.popup(360, 365, "★ ×" + prepared + "  ↓↓", "#ffcd65");
     for (let stack = 0; stack < 3; stack++)
       for (let kind = 0; kind < orders; kind++) {
-        const row = kind + (kind >= 1 + ((stack + level + shift) % orders) ? 1 : 0);
+        const row = kind + (stack < prepared ? 2 : kind >= 1 + ((stack + level + shift) % orders) ? 1 : 0);
         layers.push({ stack, kind, row, mask: 0, y: 298 + row * 120, fall: 0 });
       }
     Object.assign(player, walker(0));
