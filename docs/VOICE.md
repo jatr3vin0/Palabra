@@ -25,5 +25,5 @@ This is enforced by `scripts/voice-check.py --strict` (also `bun run voice:check
 * All characters (hero, heroine, villagers…) use the same F5 voice for now; per-gender voices need a female reference clip (add a second `--ref` run per cast key).
 * Playback speed: Settings → "Voz lenta" plays clips at 0.8×.
 
-## Second batch (the last ~70 lines)
-Lone short words ("silla", "ya", "tan", …) cannot be checked by Whisper on their own. `f5_clips.py --carrier` speaks them inside "Escucha: <word>.", verifies the whole phrase with word timestamps and cuts the word out. `--seed-base N` shifts the seeds so a rerun of failed lines tries different takes. The Colab notebook runs with both; only lines not yet F5-verified in `f5-state.json` are processed (about 70, a few minutes).
+## Second batch (the last ~50 lines)
+Lone short words ("silla", "ya", "tan", …) cannot be checked by Whisper on their own. `f5_clips.py --lone` verifies a lone word by Whisper's likelihood of the word against its ~12 closest-sounding neighbours (Whisper cannot transcribe a lone word: it invents text). Calibrated on verified words: 79/80 pass, confusions such as silla/villa fail. `--seed-base N` shifts the seeds so a rerun of failed lines tries different takes. The Colab notebook runs with both; only lines not yet F5-verified in `f5-state.json` are processed (about 70, a few minutes).
