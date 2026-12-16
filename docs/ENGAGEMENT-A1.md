@@ -2,6 +2,8 @@
 
 Use the [chapter guide](PILGRIMAGE-BOSSES.md) for each stage's route and opponent. This pass covers levels 1–10 in each game. No new spoken lines. Chimes use synthesized notes. Local points do not spend or grant currency or modify word scheduling.
 
+The [regression review](ARCADE-REGRESSION.md) updates retry and assistance behavior. Waiting for twelve seconds now offers a hint without activating it or suppressing credit.
+
 ## How to play together
 
 Finish a level as Sol. Switch to another runner on the same device and try to beat Sol on that level. Six preset names share one learning save. Only scores, run history and surprise timing use the runner slot. Guide opponents are computer targets. No public leaderboard, account, chat or purchase is involved.

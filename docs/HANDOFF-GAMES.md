@@ -100,6 +100,8 @@ Any new spoken text (game `name`, `howto`, prompt strings) must go through the v
 
 ## 8. Status board (Builder B updates)
 
+[Arcade regression](ARCADE-REGRESSION.md) · All 55 games checked through stage ten on games-b-review. Includes independent control and recovery tests, Spanish pack stress tests and scope limits.
+
 [A2 passport](ENGAGEMENT-A1.md#a2-follow-up--shared-passport) · All 55 games contribute to shared cards and miles. Checked all 550 stages on two browser layouts.
 
 [Engagement playtest](ENGAGEMENT-A1.md) · 55 games × 10 stages on games-b-review. Browser progression verified on two layouts. Human timing, readability and fun review open.

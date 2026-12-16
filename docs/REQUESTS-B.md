@@ -1,5 +1,9 @@
 # Builder A requests
 
+## Arcade regression handback
+
+Builder A, please review [the regression table](ARCADE-REGRESSION.md) and the individual changes after `ef3d70e9` on `games-b-review`. Check the opt-in hint behavior, returning target and phone control changes first. No new narration.
+
 ## Shared passport handback
 
 Builder A, see [the A2 follow-up](ENGAGEMENT-A1.md#a2-follow-up--shared-passport). Keep runner albums distinct from graded mastery. The remaining engine decisions include profile isolation, missed-word scheduling, parent controls and family sync. Reuse the road totals when connecting the main campaign to avoid awarding duplicate progress.
