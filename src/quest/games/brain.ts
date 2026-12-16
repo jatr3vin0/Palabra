@@ -1150,6 +1150,12 @@ export const bandejas: GameDef = mission({
       x = [0, 0, 0],
       y = [0, 0, 0],
       age = [0, 0, 0];
+    function placeTray(j: number) {
+      const k = order[j];
+      x[j] = k === 1 ? 360 - 223 * Math.sin(elapsed * 0.65)
+        : (k === 0 ? 175 : 545) + 77 * Math.sin(elapsed);
+      y[j] = k === 1 ? 820 : 606;
+    }
     function deal() {
       day++;
       inspector = ctx.goal - ctx.progress <= 3;
@@ -1164,6 +1170,7 @@ export const bandejas: GameDef = mission({
       wave = ctx.round(3, { speak: false });
       order.splice(0, 3, ...shuffle([0, 1, 2]));
       for (let i = 0; i < 3; i++) {
+        placeTray(i);
         qty[i] =
           i >= ctx.goal - ctx.progress ? 0 : inspector ? 1 : Math.min(4, 1 + (i === (1+chapter)%3 ? rank : 0) + ((i + day + chapter) % 3));
         timer[i] = 1;
@@ -1279,14 +1286,7 @@ export const bandejas: GameDef = mission({
               }
             }
             if (j !== held && (freeze <= 0 || !y[j])) {
-              const k = order[j];
-              x[j] =
-                k === 1
-                  ? 360 - 223 * Math.sin(elapsed * 0.65)
-                  : k === 0
-                    ? 175 + 77 * Math.sin(elapsed)
-                    : 545 + 77 * Math.sin(elapsed);
-              y[j] = k === 1 ? 820 : 606;
+              placeTray(j);
             }
           }
       },
