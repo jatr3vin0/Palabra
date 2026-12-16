@@ -67,6 +67,6 @@ const known = fs.existsSync(jsonPath) ? JSON.parse(fs.readFileSync(jsonPath, "ut
   const dynamic = [...seen.keys()].filter((t) => digits.test(t));
   console.log(`${seen.size} visible texts · ${seen.size - missing.length - dynamic.length} with a clip · ${missing.length} WITHOUT a clip · ${dynamic.length} contain digits (not covered)`);
   for (const t of missing) console.log(`  ✗ [${seen.get(t)}] ${t}`);
-  if (WRITE) { const all = [...new Set([...known, ...[...seen.keys()].filter((t) => !digits.test(t))])].sort(); fs.writeFileSync(jsonPath, JSON.stringify(all, null, 1)); console.log(`wrote ${all.length} lines to src/quest/data/ui-lines.json — now run: bun run voice`); }
+  if (WRITE) { const all = [...new Set([...known, ...[...seen.keys()].filter((t) => !digits.test(t) && !/^house$/.test(t))])].sort(); fs.writeFileSync(jsonPath, JSON.stringify(all, null, 1)); console.log(`wrote ${all.length} lines to src/quest/data/ui-lines.json — now run: bun run voice`); }
   process.exit(missing.length && !WRITE ? 1 : 0);
 })();

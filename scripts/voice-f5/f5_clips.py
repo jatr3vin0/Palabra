@@ -25,6 +25,8 @@ ap.add_argument("--state", default="", help="f5-state.json: lines already verifi
 ap.add_argument("--device", default="cpu", help="cpu | cuda (a GPU, e.g. Colab T4: ~1–2 s per clip)")
 ap.add_argument("--skip-fallback", action="store_true", help="do not retry lines already recorded as fallback")
 ap.add_argument("--asr", default="openai/whisper-small", help="Whisper model that verifies each clip (medium is more reliable on a GPU)")
+ap.add_argument("--seed-base", type=int, default=0, help="shift the F5 seeds, so a rerun of failed lines tries different takes")
+ap.add_argument("--carrier", action="store_true", help="single short words: speak them inside 'Escucha: <word>.' (Whisper cannot verify a lone word), verify the whole phrase with word timestamps, then cut the word out")
 ap.add_argument("--only", default="", help="JSON list of texts to (re)do, for testing")
 a = ap.parse_args()
 import torch
@@ -93,6 +95,29 @@ def check(mp3, text):
     if m: w = fold(m.group(1)); return (1.0 if fold(t).count(w) >= 2 else 0.5 * difflib.SequenceMatcher(None, fold(t), w * 2).ratio()), t
     return max(difflib.SequenceMatcher(None, norm(t), norm(speak(text))).ratio(), difflib.SequenceMatcher(None, fold(t), fold(speak(text))).ratio()), t
 
+def carrier_word(text, dest):
+    """A lone word: F5 says 'Escucha: <word>.'; Whisper (with word timestamps) must hear the carrier and then the word; the word is cut out between those timestamps. Returns (ok, score, heard, tries)."""
+    best = (-1.0, ""); tries = 0
+    for att in range(4):
+        tries += 1; w = dest + ".car.wav"
+        with torch.autocast(a.device, dtype=torch.float16, enabled=(a.device != "cpu")):
+            f5.infer(ref_file=a.ref, ref_text=a.ref_text, gen_text="Escucha: " + say(text) + ".", file_wave=w, remove_silence=False,
+                     seed=7 + a.seed_base + att * 11, nfe_step=a.nfe, speed=1.0 - 0.05 * att)
+        r = asr(w, return_timestamps="word", generate_kwargs={"language": "spanish", "task": "transcribe"})
+        ch = [c for c in r.get("chunks", []) if c.get("timestamp") and c["timestamp"][0] is not None]
+        heard = r["text"].strip()
+        if len(ch) >= 2 and fold(ch[0]["text"]).startswith("escuch"):
+            tail = ch[1:]; said = " ".join(c["text"] for c in tail)
+            sc = difflib.SequenceMatcher(None, fold(speak(said)), fold(speak(text))).ratio()
+            st = ch[0]["timestamp"][1]; en = tail[-1]["timestamp"][1] or tail[0]["timestamp"][1] + 1.0
+            if sc > best[0] and 0.25 <= en - st <= 1.8:
+                best = (sc, heard)
+                subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-ss", f"{max(0, st - 0.04):.2f}", "-t", f"{en - st + 0.12:.2f}", "-i", w, dest + ".cut.wav"], check=True)
+                post(dest + ".cut.wav", dest); os.remove(dest + ".cut.wav")
+        os.remove(w)
+        if best[0] >= 0.99: break
+    return best[0] >= 0.95, best[0], best[1], tries
+
 man = json.load(open(a.manifest))["clips"]; voices = a.voices.split(",")
 jobs = sorted([(v, t, f) for v in voices for t, f in man.get(v, {}).items()], key=lambda j: (len(j[1]), j[2]))  # short lines (the vocabulary) first
 if a.only:  # test mode: arbitrary texts; the length prior is <orig>/x/<index>.mp3
@@ -122,7 +147,7 @@ for idx, (v, text, f) in enumerate(jobs):
             say_text = say(txt).replace("¡", "").replace("¿", "")  # the inverted marks get vocalised as a stray sound
             with torch.autocast(a.device, dtype=torch.float16, enabled=(a.device != "cpu")):
                 f5.infer(ref_file=a.ref, ref_text=a.ref_text, gen_text=say_text, file_wave=w, remove_silence=False,
-                         seed=7 + att * 11, nfe_step=a.nfe,
+                         seed=7 + a.seed_base + att * 11, nfe_step=a.nfe,
                          fix_duration=None if long_line else REF_DUR + gen, speed=(0.95 - 0.05 * att) if long_line else 1.0)
             tm["f5"] += time.time() - _t; _t = time.time()
             post(w, dest + ".try.mp3"); os.remove(w)
@@ -147,6 +172,8 @@ for idx, (v, text, f) in enumerate(jobs):
         for pd in pieces:
             if os.path.exists(pd): os.remove(pd)
         os.remove(lst)
+    elif a.carrier and " " not in text.strip() and len(text) <= 14:
+        ok, sc, heard, tries = carrier_word(text, outp); best = (sc, heard)
     else:
         ok, sc, heard, tries = render(text, alex, outp, False); best = (sc, heard)
     if not ok:
