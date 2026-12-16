@@ -22761,9 +22761,9 @@
 },
 "narrator/419f0386727711d590b65d32c4310710731f9746.mp3": {
 "text": "harina",
-"status": "fallback",
-"score": 0.5,
-"heard": "arena (-0.2)"
+"status": "f5",
+"score": 1.0,
+"tries": 25
 },
 "narrator/41a6fc725e661babe1bcd22f4c014413d51a34f0.mp3": {
 "text": "madera",
