@@ -102,7 +102,8 @@ def carrier_word(text, dest):
         tries += 1; w = dest + ".car.wav"
         with torch.autocast(a.device, dtype=torch.float16, enabled=(a.device != "cpu")):
             f5.infer(ref_file=a.ref, ref_text=a.ref_text, gen_text="Escucha: " + say(text) + ".", file_wave=w, remove_silence=False,
-                     seed=7 + a.seed_base + att * 11, nfe_step=a.nfe, speed=1.0 - 0.05 * att)
+                     seed=7 + a.seed_base + att * 11, nfe_step=a.nfe,
+                     fix_duration=REF_DUR + 1.3 + 0.07 * len(text) + 0.25 * att)  # a fixed length, like every other short line (letting F5 guess it gave silence)
         r = asr(w, return_timestamps="word", generate_kwargs={"language": "spanish", "task": "transcribe"})
         ch = [c for c in r.get("chunks", []) if c.get("timestamp") and c["timestamp"][0] is not None]
         heard = r["text"].strip()
