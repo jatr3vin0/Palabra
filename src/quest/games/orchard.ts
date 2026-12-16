@@ -118,7 +118,7 @@ export function orchard(c: GameCtx, radio = false) {
     spots = [];
     rest = 10;
   }
-  const quota = () => 6 + zone + Math.floor(level / 4);
+  const quota = () => (level === 1 ? 3 : level === 2 ? 5 : 6) + zone + Math.floor(level / 4);
   const tempo = () =>
     0.278 +
     (slow > 0 ? 0.068 : 0) -
@@ -136,10 +136,16 @@ export function orchard(c: GameCtx, radio = false) {
         !spots.some((a) => distance(a, n) < 2) &&
         !rocks.has(n) &&
         !body.includes(n) &&
-        distance(body[0], n) >= 5
+        distance(body[0], n) >= (level === 1 ? 3 : 5)
       )
         open.push(n);
-    food = open[Math.floor(Math.random() * open.length)] ?? open[0];
+    // A long tail can exhaust the preferred five-tile separation.
+    if (!open.length) for (let n = 0; n < 144; n++) {
+      if (n !== egg && n !== chili && !rocks.has(n) && !body.includes(n) &&
+          !rival.includes(n) && !spots.includes(n)) open.push(n);
+    }
+    if (!open.length) { clear = 1.15; return; }
+    food = open[Math.floor(Math.random() * open.length)];
     fresh = 0;
     mobile = eaten % 4 === 1 && eaten < quota();
     if (mobile && radio) c.say(T.fastO);
