@@ -15159,9 +15159,9 @@
 },
 "narrator/3c2ade58bd155dabbc10f186701f76e5930379b6.mp3": {
 "text": "¡A CASA! Apollyon huye. ¡El paso es libre! Cruzas el río. La puerta se abre. El rollo está sellado. ¡Pasa! ¡ERES PEREGRINO DE LA CIUDAD!",
-"status": "fallback",
-"score": 0.91,
-"heard": " a casa. |  apoyo en huye. |  El paso es libre. |  Cruzas el río. |  La puerta se abre. |  El rollo está sellado. |  pasa. |  Eres peregrino de la ciudad."
+"status": "f5",
+"score": 0.99,
+"tries": 23
 },
 "narrator/8dbd7e97c528b0ab7bb87016e5f79234c95c369b.mp3": {
 "text": "Corre y salta por los niveles. Cada puerta de palabras se abre con la palabra correcta: golpea el bloque, entra por la puerta o pisa al bicho.",
@@ -20319,9 +20319,9 @@
 },
 "narrator/a1daf69381a23300dc715a35140c82d5b2dbc9fb.mp3": {
 "text": "ficha",
-"status": "fallback",
-"score": 0.5,
-"heard": "fecha (-1.5)"
+"status": "f5",
+"score": 1.0,
+"tries": 16
 },
 "narrator/a2ebb7463a71023a71e611c02ab0d10fa56e9561.mp3": {
 "text": "frase",
@@ -22763,7 +22763,7 @@
 "text": "harina",
 "status": "fallback",
 "score": 0.5,
-"heard": "arena (-3.0)"
+"heard": "arena (-0.2)"
 },
 "narrator/41a6fc725e661babe1bcd22f4c014413d51a34f0.mp3": {
 "text": "madera",
