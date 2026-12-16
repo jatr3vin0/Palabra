@@ -114,6 +114,8 @@ export function kitchen(c: GameCtx, radio = false) {
     requested = -1;
     wait = 2.5;
     earned++;
+    // A correct order accelerates the next delivery, including ladders.
+    rush = Math.max(rush, level === 1 ? 10 : 4);
     pepper = Math.min(5, pepper + 3);
     shield = Math.max(shield,4);
     burst = 0.6;
@@ -317,7 +319,7 @@ export function kitchen(c: GameCtx, radio = false) {
     if (player.phase) {
       player.phase = Math.max(
         0,
-        player.phase - dt * (Math.abs(player.at - player.old) > 1 ? 3.75 : rush > 0 ? 9 : 6.3),
+        player.phase - dt * (Math.abs(player.at - player.old) > 1 ? (rush > 0 ? 5 : 3.75) : rush > 0 ? 9 : 6.3),
       );
       if (!player.phase) press();
     }
