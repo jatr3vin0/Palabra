@@ -313,7 +313,7 @@ export function kitchen(c: GameCtx, radio = false) {
       if (wait < 0) ticket();
     }
     if (layers.every((l) => l.row === base)) {
-      win = 1.6;
+      win = 0.85;
       return;
     }
     if (player.phase) {
