@@ -46,6 +46,7 @@ export function thumbs<S extends Scene>(c: GameCtx, id: Id, scene: S): S {
     const box = document.createElement("div"),
       style = document.createElement("style");
     box.id = "pal-thumbs";
+    if (id === "comando") box.classList.add("clear-aim");
     if(["aventura","barriles","tuberias","comando"].includes(id))box.classList.add("review-pad");
     const stick = document.createElement("div"),
       knob = document.createElement("i");
@@ -78,6 +79,7 @@ export function thumbs<S extends Scene>(c: GameCtx, id: Id, scene: S): S {
  #pal-thumbs.wide.platform #pal-stick,#pal-thumbs.wide.platform>div+div{bottom:max(10px,env(safe-area-inset-bottom))}
  #pal-thumbs.wide button{width:min(100%,90px);min-height:43px}
  #pal-thumbs.wide button:first-child{min-height:50px}
+ #pal-thumbs.wide.clear-aim>div+div{right:auto;left:calc(var(--edge) + var(--pad) + 14px)}
  #pal-thumbs.review-pad #pal-stick,#pal-thumbs.review-pad>div+div{bottom:max(10px,env(safe-area-inset-bottom))}
   `;
     document.head.append(style);
