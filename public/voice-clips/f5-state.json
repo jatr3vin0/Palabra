@@ -4292,9 +4292,9 @@
 },
 "narrator/66b9011d918be1b28cb117d785b9a582150a5b6c.mp3": {
 "text": "Repaso B1",
-"status": "fallback",
+"status": "f5",
 "score": 0.92,
-"heard": " Repaso B1"
+"tries": 3
 },
 "narrator/6b1a70d4e0a174dca5374e33fc3b02ff39c2f3ff.mp3": {
 "text": "peregrino",
@@ -5593,7 +5593,7 @@
 "text": "la entereza",
 "status": "fallback",
 "score": 0.91,
-"heard": " la interesa."
+"heard": " La interesa."
 },
 "villagerM/8f1b99ad52f1effdf1399c03837bb4c2ddf3740f.mp3": {
 "text": "buenos días",
@@ -15142,8 +15142,8 @@
 "narrator/160213fb97720f0f817ec43c25ecb114d516ba99.mp3": {
 "text": "¡Muy bien! Puntos, gemas y monedas. Puntos de aprender. Gemas del mundo. Monedas de Palabra. Todo guardado.",
 "status": "fallback",
-"score": 0.92,
-"heard": " Muy bien. Puntos, shemas y monedas. Puntos de AprendMundo. Monedas de palabra. Todo guardado."
+"score": 0.9,
+"heard": " Muy bien. Puntos shemas y monedas. Puntos de aprendo. Monedas de palabra. Todo guardado."
 },
 "narrator/16e5d76107ea72e7a8ba8e8733f3f546d7366928.mp3": {
 "text": "«Porque este mi hijo muerto era, y ha revivido; habíase perdido, y es hallado. Y comenzaron á regocijarse.»",
@@ -15161,7 +15161,7 @@
 "text": "¡A CASA! Apollyon huye. ¡El paso es libre! Cruzas el río. La puerta se abre. El rollo está sellado. ¡Pasa! ¡ERES PEREGRINO DE LA CIUDAD!",
 "status": "fallback",
 "score": 0.91,
-"heard": " a casa, apoyo en huye. El paso es libre, cruzas el río, el rollo está sellado. Pasa, eres peregrino de la ciudad,"
+"heard": " A casa, apoyo nuye. El paso es libre. Cruzas el río. El rollo está sellado. ¿Pasa? Eres peregrino de la ciudad."
 },
 "narrator/8dbd7e97c528b0ab7bb87016e5f79234c95c369b.mp3": {
 "text": "Corre y salta por los niveles. Cada puerta de palabras se abre con la palabra correcta: golpea el bloque, entra por la puerta o pisa al bicho.",
@@ -16289,7 +16289,7 @@
 "text": "pera",
 "status": "fallback",
 "score": 0.5,
-"heard": "espera (-2.2)"
+"heard": "espera (-2.1)"
 },
 "narrator/1f9c72e0910a5f8c20b395f8d6c2ff0aec7b82d4.mp3": {
 "text": "risa",
@@ -20321,7 +20321,7 @@
 "text": "ficha",
 "status": "fallback",
 "score": 0.5,
-"heard": "fecha (-0.5)"
+"heard": "fecha (-0.0)"
 },
 "narrator/a2ebb7463a71023a71e611c02ab0d10fa56e9561.mp3": {
 "text": "frase",
@@ -20679,9 +20679,9 @@
 },
 "narrator/bcd02bcf2e67d3485d5e93480e082087563e2bfc.mp3": {
 "text": "hiena",
-"status": "fallback",
-"score": 0.5,
-"heard": "hiena (+0.6)"
+"status": "f5",
+"score": 1.0,
+"tries": 2
 },
 "narrator/bcd2924eb57c7eb69ebb988994bf24e8fe07d6f3.mp3": {
 "text": "jugar",
@@ -22763,7 +22763,7 @@
 "text": "harina",
 "status": "fallback",
 "score": 0.5,
-"heard": "arena (-3.8)"
+"heard": "arena (-2.3)"
 },
 "narrator/41a6fc725e661babe1bcd22f4c014413d51a34f0.mp3": {
 "text": "madera",

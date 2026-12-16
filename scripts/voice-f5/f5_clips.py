@@ -27,6 +27,7 @@ ap.add_argument("--skip-fallback", action="store_true", help="do not retry lines
 ap.add_argument("--asr", default="openai/whisper-small", help="Whisper model that verifies each clip (medium is more reliable on a GPU)")
 ap.add_argument("--seed-base", type=int, default=0, help="shift the F5 seeds, so a rerun of failed lines tries different takes")
 ap.add_argument("--lone", action="store_true", help="single words: verified by Whisper's likelihood of the word vs its closest-sounding neighbours (Whisper cannot transcribe a lone word)")
+ap.add_argument("--tries", type=int, default=3, help="F5 takes per line before it is given up (more for stubborn lines)")
 ap.add_argument("--only", default="", help="JSON list of texts to (re)do, for testing")
 a = ap.parse_args()
 import torch
@@ -156,9 +157,9 @@ for idx, (v, text, f) in enumerate(jobs):
     def render(txt, alex_s, dest, long_line):
         """One F5 take (up to 3 attempts, seeds differ), verified by Whisper. Returns (ok, best_score, heard, tries)."""
         best = (-1, ""); ok = False; tries = 0
-        for att in range(3):
+        for att in range(a.tries):
             tries += 1
-            gen = max(0.7, alex_s * (1.10 + 0.18 * att))
+            gen = max(0.7, alex_s * (1.10 + 0.18 * (att % 3)))
             w = dest + ".wav"
             _t = time.time()
             say_text = say(txt).replace("¡", "").replace("¿", "")  # the inverted marks get vocalised as a stray sound

@@ -5,7 +5,7 @@ transcript, once numbers are spelled out, matches the line at the same threshold
 
   python f5_rescore.py --out <dataset>/out        # rewrites the rows it rescues (ok=true, "rescored": true) in place
 """
-import argparse, difflib, glob, json, os, re, unicodedata
+import re, unicodedata, argparse, difflib, glob, json, os, re, unicodedata
 ap = argparse.ArgumentParser(); ap.add_argument("--out", required=True); a = ap.parse_args()
 _U = "cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciseis diecisiete dieciocho diecinueve veinte".split()
 _T = {3: "treinta", 4: "cuarenta", 5: "cincuenta", 6: "sesenta", 7: "setenta", 8: "ochenta", 9: "noventa"}
@@ -43,7 +43,8 @@ for rf in sorted(glob.glob(os.path.join(a.out, "results-*.jsonl"))):
         if r.get("ok") or not os.path.exists(os.path.join(a.out, r["file"])): continue
         t = r["text"]; need = 0.5 if len(norm(t)) <= 3 else 0.85 if len(norm(t)) <= 8 else 0.92
         sc = score(r["heard"], t)
-        if sc >= 0.99 and len(norm(t)) > 3:      # only an exact transcript (modulo number format); short single words are never rescued
+        same = re.sub(r"[^a-z0-9ñ]", "", unicodedata.normalize("NFC", r["heard"]).lower()) == re.sub(r"[^a-z0-9ñ]", "", t.lower())   # the transcript IS the line (level codes like B1 stay as written)
+        if (sc >= 0.99 or same) and len(norm(t)) > 3:      # only an exact transcript (modulo number format); short single words are never rescued
             r["ok"] = True; r["score"] = round(sc, 2); r["rescored"] = True; n += 1; print("rescued", repr(t[:60]), "|", r["heard"][:50], round(sc, 2))
     with open(rf, "w") as fh:
         for r in rows: fh.write(json.dumps(r, ensure_ascii=False) + "\n")
