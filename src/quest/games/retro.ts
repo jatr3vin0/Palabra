@@ -589,12 +589,13 @@ export const tuberias: GameDef = mission({
           e.vy = 0;
           e.tier = 1;
         }
-      P.inv = 1.2;
+      // A rescue cannot shorten protection from the previous correct kick.
+      P.inv = Math.max(P.inv, 1.2);
     });
     function shock() {
       if (!charges || wait > 0) return;
       charges--;
-      P.inv = 1;
+      P.inv = Math.max(P.inv, 1);
       ctx.sfx("pop");
       ctx.fx.burst(360, 350, "#fff260", 50);
       for (const e of en)
@@ -780,7 +781,6 @@ export const tuberias: GameDef = mission({
           }
           if (e.stun > 0) {
             if (Math.ceil(e.stun) !== Math.ceil(e.stun - dt) && e.stun < 3.1) ctx.sfx("tick");
-            if (e.stun < 2.01 && Math.ceil(e.stun) !== Math.ceil(e.stun - dt)) ctx.sfx("tick");
             e.stun -= dt;
             // a bumped turtle drops through the floor hatch to the ground, then lies still
             if (e.tier === 1) {
@@ -871,7 +871,7 @@ export const tuberias: GameDef = mission({
           e.gone = 0.001;
           const ok = e.w.id === rd.target.id;
           ctx.answer(ok, e.x, e.y, rd.target);
-          if (!ok) P.inv = 2.5;
+          if (!ok) P.inv = Math.max(P.inv, 2.5);
           if (ok) {
             rewardPick = phase % 3 === 0;
             score += 1000;
