@@ -115,7 +115,7 @@ export function kitchen(c: GameCtx, radio = false) {
     wait = 2.5;
     earned++;
     // A correct order accelerates the next delivery, including ladders.
-    rush = Math.max(rush, level === 1 ? 10 : 4);
+    rush = Math.max(rush, level === 1 ? 16 : 4);
     pepper = Math.min(5, pepper + 3);
     shield = Math.max(shield,4);
     burst = 0.6;
@@ -218,14 +218,14 @@ export function kitchen(c: GameCtx, radio = false) {
       }
       const row = l.row + 1;
       const dest = row === base ? 850 - 18 * (orders - 1 - l.kind) : 298 + row * 120;
-      l.y = Math.min(dest, l.y + dt * (player.riding === l ? 850 : 525));
+      l.y = Math.min(dest, l.y + dt * (player.riding === l ? 850 : rush > 0 ? 745 : 525));
       for (const a of foes)
         if (!a.rest && Math.abs(px(a) - X(center(l))) < 78 && Math.abs(py(a) - l.y) < 30) {
           crush++;
           a.at = a.old = 52 + center(l);
           a.phase = 0;
           c.extraCoins += l.kind === shift ? 4 : 2;
-          if (crush % 3 === 0) rush = 5;
+          if (crush % 3 === 0) rush = Math.max(rush, 5);
           a.stun = 3.4;
           a.rest = 1.1;
           c.fx.burst(px(a), py(a) - 30, "#ffea86", 8);
@@ -319,7 +319,7 @@ export function kitchen(c: GameCtx, radio = false) {
     if (player.phase) {
       player.phase = Math.max(
         0,
-        player.phase - dt * (Math.abs(player.at - player.old) > 1 ? (rush > 0 ? 5 : 3.75) : rush > 0 ? 9 : 6.3),
+        player.phase - dt * (Math.abs(player.at - player.old) > 1 ? (rush > 0 ? 5.8 : 3.75) : rush > 0 ? 9 : 6.3),
       );
       if (!player.phase) press();
     }
