@@ -266,6 +266,7 @@ export function survey(c: GameCtx, radio = false) {
       if (marked === clue[i]) for (const j of near[i]) if (!visible[j]) reveal(j);
       return;
     }
+    const scan = report && markers.includes(i) && clue[i] >= 0;
     surveyTile(i);
     if (clue[i] < 0) {
       if (i === smoke) {
@@ -281,6 +282,14 @@ export function survey(c: GameCtx, radio = false) {
     const before = visible.slice(),
       opened = spread(clue, visible, i);
     safe += opened;
+    // On the opening survey a correct signal uncovers nearby safe ground.
+    // Never expand onto a flagged cell or a mine.
+    if (level === 1 && scan) {
+      for (const j of near[i]) if (!visible[j] && clue[j] >= 0) {
+        safe += spread(clue, visible, j);
+        c.fx.burst(X(j), Y(j), "#74ffd1", 5);
+      }
+    }
     if (opened >= 20 && radio) c.say(T.floodS);
     for (let j = 0; j < N; j++)
       if (!before[j] && visible[j]) {
