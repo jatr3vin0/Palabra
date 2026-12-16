@@ -1454,6 +1454,8 @@ export const frases: GameDef = mission({
   theme: "meadow",
   make(ctx) {
     const scenery = setPiece("frases");
+    // Add two relay rescues to the short opening transmission.
+    ctx.goal = Math.max(ctx.goal, 11);
     type T = { s: string; x: number; y: number; used: boolean; shake: number };
     const chapter = stageIndex(ctx), rank = tier(ctx);
     const codes = new Set<string>();
