@@ -34,8 +34,7 @@ const routes = [
   [0, 1, -1, -1, 1, -1, 1, 0, 0],
   [0, -1, 1, -1, 1, -1, -1, 1, 0],
 ];
-const SPAN = 2880,
-  MAX = 6;
+const MAX = 6;
 type Enemy = {
   x: number;
   y: number;
@@ -59,6 +58,9 @@ function label(g: G, s: string, x: number, y: number, size = 24, color = "#effaf
 export function flight(c: GameCtx, radio = false) {
   c.manualEnd = true;
   const level = clamp((c as GameCtx & { level?: number }).level ?? 1, 1, 10);
+  // Keep the three opening routes and all eight bends in each.
+  const SPAN = level === 1 ? 2112 : level === 2 ? 2496 : 2880;
+  const vent = SPAN * (1110 / 2880);
   const sections = level >= 8 ? 5 : level >= 4 ? 4 : 3,
     END = SPAN * sections;
   const speed = 123,
@@ -111,7 +113,7 @@ export function flight(c: GameCtx, radio = false) {
     clean = true;
   const slots = [T.slotSpeed, T.slotRocket, T.slotDouble, T.slotLaser, T.slotOption, T.slotShield];
   const boiling = (j: number) =>
-    centre(j * SPAN + 1110) + (j % 2 ? -1 : 1) * (half(j * SPAN + 1110) - 54 - 55 * Math.sin(t * 3));
+    centre(j * SPAN + vent) + (j % 2 ? -1 : 1) * (half(j * SPAN + vent) - 54 - 55 * Math.sin(t * 3));
   function manifest(dt: number) {
     wingTime -= dt;
     boost -= dt;
@@ -174,7 +176,7 @@ export function flight(c: GameCtx, radio = false) {
         c.fx.burst(x, y, "#ff8a39", 22);
       }
       delivery = undefined;
-      dispatch = 3.6;
+      dispatch = level === 1 ? 2.1 : 3.6;
       return;
     }
     if (couriers[delivery.options.length - 1].x < -92) {
@@ -215,7 +217,7 @@ export function flight(c: GameCtx, radio = false) {
   function centre(wx: number) {
     if (wx <= 0 || wx >= END) return 561;
     const s = Math.floor(wx / SPAN),
-      a = (wx % SPAN) / 360,
+      a = (wx % SPAN) / (SPAN / 8),
       i = Math.floor(a),
       f = (1 - Math.cos((a - i) * Math.PI)) / 2,
       points = route(s);
@@ -237,7 +239,7 @@ export function flight(c: GameCtx, radio = false) {
   function rock(wx: number, Y: number, r: number) {
     return Math.abs(Y - centre(wx)) + r >= half(wx);
   }
-  const gateX = (n: number) => (n + 1) * SPAN - 1040;
+  const gateX = (n: number) => (n + 1) * SPAN - SPAN * (1040 / 2880);
   function gateY(n: number) {
     return centre(gateX(n)) + Math.sin(t * (1 + n * 0.26) + n) * 47;
   }
@@ -381,7 +383,7 @@ export function flight(c: GameCtx, radio = false) {
     slow -= dt;
     const j = Math.floor(distance / SPAN),
       local = distance % SPAN;
-    if (j < sections && local + x > 880 && local + x < 1110 && warning !== j) {
+    if (j < sections && local + x > vent - 230 && local + x < vent && warning !== j) {
       warning = j;
       if (radio && !delivery) {
         c.say(j % 2 ? T.jetDown : T.jetUp);
@@ -431,7 +433,7 @@ export function flight(c: GameCtx, radio = false) {
       clean = true;
       c.sfx("flip");
       armor = 2;
-      c.fx.popup(360, 418, "◆ " + (checkpoint / SPAN + 1), "#76ffda");
+      if (checkpoint < END) c.fx.popup(360, 418, "◆ " + (checkpoint / SPAN + 1), "#76ffda");
       if (checkpoint === END) {
         if (radio) {
           cue(c, "Shoot the matching gate");
@@ -456,7 +458,7 @@ export function flight(c: GameCtx, radio = false) {
     const wx = distance + x,
       mid = centre(wx),
       limit = half(wx) - 24;
-    if (j < sections && Math.hypot(local + x - 1110, boiling(j) - y) < 61) harm();
+    if (j < sections && Math.hypot(local + x - vent, boiling(j) - y) < 61) harm();
     if (rock(wx, y, 20)) {
       harm();
       ty = y = clamp(y, mid - limit, mid + limit);
@@ -702,7 +704,7 @@ export function flight(c: GameCtx, radio = false) {
     }
     const sector = Math.floor(distance / SPAN);
     if (sector < sections) {
-      const a = sector * SPAN + 1110 - distance,
+      const a = sector * SPAN + vent - distance,
         b = boiling(sector),
         side = sector % 2 ? -1 : 1;
       if (a > -60 && a < 740) {
