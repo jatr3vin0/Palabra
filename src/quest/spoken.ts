@@ -5,6 +5,7 @@
  * Add a new spoken string here, never inline, or it will be silent on such devices.
  */
 export const T = {
+  pairKitchen: "cocina", pairGarden: "jardín", pairBath: "baño", pairWorkshop: "taller",
   // Intercepted transmissions in Frases.
   rescueDoor: "Abre la puerta",
   rescueThen: "Luego enciende la luz",
