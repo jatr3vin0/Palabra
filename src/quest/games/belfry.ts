@@ -111,6 +111,14 @@ export function chime(c: GameCtx, radio = false) {
   }
   const events = ["pointerdown", "pointermove", "pointerup", "pointercancel"] as const;
   const detach = onInterrupt(() => { keys.clear(); fingers.clear(); });
+  function releasePlayers() {
+    fingers.clear();
+    keys.clear();
+    if (typeof window === "undefined") return;
+    for (const k of events) window.removeEventListener(k, partner, true);
+    window.removeEventListener("keydown", key);
+    window.removeEventListener("keyup", key);
+  }
   function key(e: KeyboardEvent) {
     if (!duo || c.over) return;
     if (e.type === "keyup") {
@@ -357,6 +365,8 @@ export function chime(c: GameCtx, radio = false) {
         s.y = -99;
         c.fx.burst(ox(), 303, "white", 3);
         if (!--owl) {
+          // The guardian takes over this same canvas before the scene is destroyed.
+          releasePlayers();
           c.finish(true);
           return;
         }
@@ -489,12 +499,8 @@ export function chime(c: GameCtx, radio = false) {
     solve,
     act: () => flip(),
     destroy() {
-      if (typeof window !== "undefined") {
-        for (const k of events) window.removeEventListener(k, partner, true);
-        detach();
-      window.removeEventListener("keydown", key);
-        window.removeEventListener("keyup", key);
-      }
+      releasePlayers();
+      detach();
     },
     down(p: Pt) {
       if (p.x >= join.x && p.x <= join.x + join.w && p.y >= join.y && p.y <= join.y + join.h) {

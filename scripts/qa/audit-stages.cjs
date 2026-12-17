@@ -2,7 +2,7 @@
 // and a fixed-step clock. Input selection uses the game's own solver.
 const { chromium, webkit } = require("playwright"),
   fs = require("node:fs");
-async function attempt({ id, level, touch, seed, power, pack }) {
+async function attempt({ id, level, touch, seed, power, pack, coop }) {
   const q = window.__quest,
     e = q.engine,
     canvas = e.canvas;
@@ -63,7 +63,7 @@ async function attempt({ id, level, touch, seed, power, pack }) {
       "capsulas",
       "ciempies",
     ].includes(id);
-    function fire(type, a) {
+    function fire(type, a, finger = 1) {
       const clientX = box.x + (box.width * a.x) / 720,
         clientY = box.y + (box.height * a.y) / 1000;
       if (!Number.isFinite(clientX + clientY)) throw Error("coordinate");
@@ -88,7 +88,7 @@ async function attempt({ id, level, touch, seed, power, pack }) {
       }
       canvas.dispatchEvent(
         new PointerEvent("pointer" + type, {
-          pointerId: 1,
+          pointerId: finger,
           bubbles: true,
           cancelable: true,
           clientX,
@@ -98,14 +98,42 @@ async function attempt({ id, level, touch, seed, power, pack }) {
         }),
       );
     }
+    // COOP=1 SEED=12345 node scripts/qa/audit-stages.cjs campanas
+    // Steer both ships by the spoken color, then let the guardian receive its own inputs.
+    let pink = true;
+    if (coop) {
+      const say = c.say;
+      c.say = function (word, ...args) {
+        if (word === "Rosa" || word === "Azul") pink = word === "Rosa";
+        return say.call(this, word, ...args);
+      };
+      fire("down", { x: 88, y: 920 });
+      fire("up", { x: 88, y: 920 });
+      fire("down", { x: 112, y: 700 }, 2);
+      fire("down", { x: 569, y: 730 }, 3);
+      for (let i = 0; i < 60; i++) {
+        c.tick(1 / 60);
+        s.update(1 / 60);
+      }
+      const u = s.dbg();
+      if (!u.duo || Math.abs(u.x2 - 569) > 1 || Math.abs(u.x - 112) > 15)
+        throw Error("Independent steering failed");
+    }
     for (; k < 12600 && !c.over; k++) {
       if (power && k === 50) {
         btn.click();
         if (!btn.disabled) throw Error("unspent");
       }
-      if (k % 8 === 0) {
+      if (k % (coop ? 6 : 8) === 0) {
+        if (coop && k === 120) s.hint();
         const a = s.solve();
-        if (a) {
+        if (coop && !s.encounter()) {
+          const u = s.dbg();
+          const away = u.bx > 360 ? 65 : 655;
+          if (u.bell || u.cloud)
+            fire("move", { x: pink ? away : u.bx, y: 600 }, 2);
+          fire("move", { x: u.bell || u.cloud ? (pink ? u.bx : away) : u.x, y: 565 }, 3);
+        } else if (a) {
           if (held) {
             if (e.ptr.down) fire("up", a);
             fire("down", a);
@@ -233,6 +261,7 @@ async function attempt({ id, level, touch, seed, power, pack }) {
             id,
             level,
             touch,
+            coop: id === "campanas" && !!process.env.COOP,
             seed: Number(process.env.SEED || 713),
             power: !!process.env.POWER,
             wide: touch && !!process.env.WIDE,
