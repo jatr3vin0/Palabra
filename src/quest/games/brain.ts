@@ -29,6 +29,9 @@ export const parejas: GameDef = mission({
       seenBy: number;
       w: Word;
       pic: boolean;
+      sound: boolean;
+      slideX: number;
+      slideY: number;
       x: number;
       y: number;
       open: number;
@@ -36,6 +39,8 @@ export const parejas: GameDef = mission({
       flash: number;
     };
     const chapter = stageIndex(ctx), rank = tier(ctx);
+    const triple = chapter >= 6, size = triple ? 3 : 2;
+    let listening: Cd | null = null, second: Cd | null = null, slide = 0, reveal = 0;
     let duel = false,
       player = 1,
       mist = 0,
@@ -64,28 +69,31 @@ export const parejas: GameDef = mission({
     });
     function deal() {
       board++;
+      slide = reveal = 0;
+      first = second = listening = null;
       clock = 0;
       mist = 0;
       remembered.clear();
       treasureTime = [8,12,7,9,6,10,5,8,6,4][chapter];
       preview = Math.max(0.7, 2.6 - 0.48 * rank - 0.12 * (board - 1)) + (lantern ? 1.1 : 0);
       lantern = 0;
-      const rd = ctx.round(Math.min(ctx.goal - ctx.progress, [3,4,3,4,5,4,5,6,5,6][chapter]), { speak: false });
-      ctx.setPrompt({ say: T.pairs, es: T.pairs, en: "Find the pairs" });
+      const rd = ctx.round(Math.min(ctx.goal - ctx.progress, [3,4,3,4,5,4,3,4,3,4][chapter]), { speak: false });
+      ctx.setPrompt({ say: T.pairs, es: T.pairs, en: triple ? "Match sound + word + meaning" : "Find the pairs" });
       ctx.say(T.pairs);
       treasure = rd.target.id;
       const raw = shuffle(
         rd.options.flatMap((w) => [
-          { w, pic: false },
-          { w, pic: true },
+          { w, pic: false, sound: false },
+          { w, pic: true, sound: false },
+          ...(triple ? [{ w, pic: false, sound: true }] : []),
         ]),
       );
       cards = raw.map((c, i) => ({
         ...c,
-        seenBy: 0,
+        seenBy: 0, slideX: 0, slideY: 0,
         hazard: i === (chapter + board) % raw.length && chapter >= 2 ? 1 : i === (chapter + 4) % raw.length ? 2 : i === (chapter + 5) % raw.length ? 3 : 0,
         x: 40 + (i % 3) * 215,
-        y: 244 + Math.floor(i / 3) * 179,
+        y: 292 + Math.floor(i / 3) * 164,
         open: 0,
         done: false,
         flash: 0,
@@ -93,23 +101,37 @@ export const parejas: GameDef = mission({
     }
     deal();
     const W = 190,
-      H = 165;
+      H = 150;
     const flip = (c: Cd) => {
-      if (ctx.over || preview > 0 || lock > 0 || c.done || c.open > 0.5 || c === first) return;
+      if (ctx.over || slide > 0 || c.done) return;
+      if (c.sound && (preview > 0 || c === first || c === second)) {
+        ctx.say(c.w.es);
+        return;
+      }
+      if (preview > 0 || lock > 0 || c.open > 0 || c === first || c === second) return;
       if (c.hazard === 1) {
         c.hazard = 0;
-        ctx.fx.burst(c.x + 94, c.y + 85, "#91eafd", 22);
+        ctx.fx.burst(c.x + 94, c.y + 75, "#91eafd", 22);
         ctx.sfx("tick");
         return;
       }
+      if (c.sound && c !== listening) {
+        listening = c;
+        c.flash = 3;
+        ctx.say(c.w.es);
+        lock = .48;
+        return;
+      }
+      listening = null;
       if (c.hazard === 2) {
         for (const a of cards) if (a !== c && !a.done && Math.abs(a.x - c.x) + Math.abs(a.y - c.y) < 225) a.flash = 1.3;
-        ctx.fx.burst(c.x + 94, c.y + 85, "#ff8222", 25);
+        ctx.fx.burst(c.x + 94, c.y + 75, "#ff8222", 25);
       }
       if (c.hazard === 3) ice = 7;
       c.hazard = 0;
       flips++;
       c.open = 0.5;
+      if (rank && flips % 3 === 0) shuffleIn = Math.min(shuffleIn, 1.6);
       ctx.sfx("flip");
       ctx.say(c.w.es);
       if (!first) {
@@ -118,8 +140,14 @@ export const parejas: GameDef = mission({
         return;
       }
       if (first.w.id === c.w.id) {
+        if (triple && !second) {
+          second = c;
+          lock = 0.42;
+          return;
+        }
         const a = first;
-        first = null;
+        if (second) second.done = true;
+        first = second = listening = null;
         if (duel) {
           const steal = c.seenBy === 3 - player || a.seenBy === 3 - player;
           scores[player] += steal ? 2 : 1;
@@ -137,10 +165,15 @@ export const parejas: GameDef = mission({
           ice = 10;
         }
         if (c.w.es === "luz" || run >= 1) lantern = 1;
-        if (rank > 0 && run % 2 === 1) shuffleIn = 0;
+        if (rank > 0 && run % 2 === 1) shuffleIn = Math.min(shuffleIn, 1.6);
         chest.add(c.w.id);
         run++;
-        loot += Math.min(5, run);
+        loot += Math.min(5, run) * (triple ? 3 : 1);
+        if (triple) {
+          ctx.extraCoins += 2;
+          ctx.fx.burst(c.x+95,c.y+82,"#6cfff1",36);
+          ctx.fx.popup(360,405,"×3  +2","#61ffcd");
+        }
         rival = Math.max(0, rival - 0.05);
         if (run % 3 === 0) {
           eyes++;
@@ -150,12 +183,26 @@ export const parejas: GameDef = mission({
         if (run % 2 === 0) ice = 5;
         a.done = c.done = true;
         lock = 0.56;
-        const scout = cards.find((q) => !q.done);
-        if (scout) scout.flash = 0.9;
+        let adjacent = false;
+        for (const q of cards) {
+          if (q === a || q === c || (q.open > 0 && !q.done)) continue;
+          if (Math.abs(q.x-c.x) + Math.abs(q.y-c.y) <= 215 ||
+              Math.abs(q.x-a.x) + Math.abs(q.y-a.y) <= 215) {
+            if (q.done) adjacent = true;
+            else q.flash = 2;
+          }
+        }
+        if (adjacent) {
+          const scout = cards.find(q => !q.done && !q.flash);
+          if (scout) scout.flash = 2;
+          ctx.extraCoins++;
+          ctx.fx.burst(a.x+95,a.y+82,"#ffd267",22);
+        }
+        reveal = 2;
         ctx.answer(true, c.x + W / 2, c.y + H / 2, c.w);
       } else {
         const a = first;
-        first = null;
+        first = second = listening = null;
         if (duel) {
           a.seenBy = c.seenBy = player;
           player = 3 - player;
@@ -175,7 +222,10 @@ export const parejas: GameDef = mission({
     };
     return {
       update(dt) {
-        clock += dt;
+        slide = Math.max(0,slide-dt*2);
+        reveal = Math.max(0,reveal-dt);
+        if (listening && listening.flash <= 0) listening = null;
+        clock += dt * ctx.speed;
         mist -= dt;
         if (rank === 3 && board > 1 && clock > 12) {
           mist = 3;
@@ -185,21 +235,24 @@ export const parejas: GameDef = mission({
         preview -= dt;
         ice -= dt;
         if (preview <= 0 && ice <= 0) {
-          treasureTime -= dt;
-          if (!duel) rival += dt / (75 - 10 * rank);
+          treasureTime -= dt * ctx.speed;
+          if (!duel) rival += dt * ctx.speed / (75 - 10 * rank);
           if (rival >= 1) {
             ctx.hurt(360, 260);
             rival = 0.25;
           }
-          if ((shuffleIn -= dt) <= 0 && !first && lock <= 0) {
+          if ((shuffleIn -= dt * ctx.speed) <= 0 && !first && !listening && lock <= 0 && !reveal) {
             shuffleIn = 30 - rank * 5 - (chapter % 3) * 4;
             const active = cards.filter((c) => !c.done);
             if (active.length > 1) {
-              const a = active[0],
-                b = active[active.length - 1];
-              [a.x, b.x] = [b.x, a.x];
-              [a.y, b.y] = [b.y, a.y];
-              a.flash = b.flash = 1;
+              slide = 1;
+              const x = active[0].x, y = active[0].y;
+              for (let i=0; i<active.length; i++) {
+                const a = active[i], b = active[i+1];
+                a.slideX = a.x; a.slideY = a.y;
+                a.x = b ? b.x : x; a.y = b ? b.y : y;
+                a.flash = 1.2;
+              }
               ctx.sfx("tick");
             }
           }
@@ -216,14 +269,14 @@ export const parejas: GameDef = mission({
       draw(g) {
         scenery(g, ctx.t);
         horizon(g, ctx);
-        if (rank < 2) {
+        if (rank < 2 && cards.length <= 9) {
           card(g, 182, 802, 356, 96, { fill: "#184258", fill2: "#08182d", r: 22 });
           txt(
             g,
             duel
               ? "P1  " + scores[1] + "   ·   P2  " + scores[2] + "    → P" + player
               : flips
-                ? "meta   " + flips + " / " + ctx.goal * 2
+                ? "meta   " + flips + " / " + ctx.goal * size
                 : "2P   ·   turnos",
             360,
             849,
@@ -241,7 +294,7 @@ export const parejas: GameDef = mission({
             "   " +
             loot +
             " pts    " +
-            (flips <= ctx.progress * 2 + 1 ? "oro" : flips <= ctx.progress * 3 + 2 ? "plata" : "bronce"),
+            (flips <= ctx.progress * size + size - 1 ? "oro" : flips <= ctx.progress * (size+1) + size ? "plata" : "bronce"),
           293,
           211,
           { size: 23, color: "#ffe095" },
@@ -249,13 +302,19 @@ export const parejas: GameDef = mission({
         g.fillStyle = ice > 0 ? "#64e6ff" : "#f73f61";
         g.fillRect(29, 231, 650 * rival, 6);
         txt(g, "ver " + eyes, 540, 211, { size: 23, color: "#9bffed" });
+        if (shuffleIn < 1.5 || slide) {
+          g.fillStyle="#301a49";
+          g.fillRect(26,191,435,39);
+          txt(g,first ? "¡Se mueve!  •  Finish your set" : "¡Se mueve!",242,211,{size:23,color:"#ffe561"});
+        }
         for (const c of cards) {
           const up = preview > 0 || c.done || c.open > 0.5 || c.flash > 0;
           g.save();
-          g.translate(c.x + W / 2, c.y + H / 2);
+          const t = c.done ? 0 : slide * slide * (3 - 2 * slide);
+          g.translate(c.x + W / 2 + t*(c.slideX-c.x), c.y + H / 2 + t*(c.slideY-c.y));
           const k = c.done ? 1 : c.open > 0 && c.open < 1 ? Math.abs(Math.cos(c.open * Math.PI)) : 1;
           g.scale(Math.max(0.05, k), 1);
-          if (mist > 0 && c.y === 423 && !c.done && !ctx.hintOn) {
+          if (mist > 0 && c.y === 456 && !c.done && !ctx.hintOn && !c.open && preview <= 0 && !c.flash) {
             card(g, -W / 2, -H / 2, W, H, { fill: "#91a2b7", fill2: "#546d90", r: 23 });
             txt(g, signs[4], 0, 0, { size: 23, color: "#fff" });
           } else if (up) {
@@ -265,9 +324,23 @@ export const parejas: GameDef = mission({
               r: 24,
               glow: c.flash > 0 ? "#ffd93d" : undefined,
             });
-            ctx.item(g, c.w, c.pic ? (c.w.emoji ? "w2p" : "w2e") : "p2w", 0, 0, 99);
+            if (c.sound && !c.done && !ctx.hintOn) {
+              g.fillStyle="#12345c";
+              g.beginPath();g.arc(0,-9,48,0,Math.PI*2);g.fill();
+              for(let i=-4;i<=4;i++){
+                const h=6+(5-Math.abs(i))*(4+2*Math.sin(ctx.t*9+i*2));
+                g.fillStyle=i%2?"#48f7d9":"#87dfff";
+                g.fillRect(i*8-2,-9-h,5,2*h);
+              }
+              txt(g,c === listening ? "Tap to keep" : "Escucha",0,54,{size:22,color:"#18435d"});
+            } else ctx.item(g, c.w, c.pic ? (c.w.emoji ? "w2p" : "w2e") : "p2w", 0, 0, 99);
           } else {
             card(g, -W / 2, -H / 2, W, H, { fill: "#8f7cff", fill2: "#5a45d6", r: 24 });
+            if (c.sound) {
+              txt(g,"Escucha",0,-43,{size:24,color:"#fff"});
+              g.translate(0,16);
+              g.scale(.62,.62);
+            }
             g.rotate(Math.PI / 4);
             g.strokeStyle = "#b6deff";
             g.lineWidth = 4;
@@ -278,11 +351,11 @@ export const parejas: GameDef = mission({
           g.restore();
           if (!c.done && c.w.id === treasure && treasureTime > 0)
             txt(g, "◆", c.x + 23, c.y + 23, { size: 28, color: "#ffd541", stroke: "#502510", sw: 5 });
-          if (c.hazard > 0 && !up) txt(g, signs[c.hazard], c.x + 95, c.y + 144, { size: 19, color: "#fff" });
+          if (c.hazard > 0 && !up) txt(g, signs[c.hazard], c.x + 95, c.y + 133, { size: 19, color: "#fff" });
         }
       },
       down(p) {
-        if (rank < 2 && p.y >= 790 && !flips) {
+        if (rank < 2 && cards.length <= 9 && p.y >= 802 && p.y <= 898 && p.x >= 182 && p.x <= 538 && !flips) {
           duel = !duel;
           ctx.sfx("flip");
           return;
@@ -299,10 +372,12 @@ export const parejas: GameDef = mission({
         if (!c) return;
         cards.filter((x) => x.w.id === c.w.id).forEach((x) => (x.flash = 1.4));
       },
+      dbg: () => ({ triple, listening: listening?.w.id, board, run, loot, preview, slide, lock, flips, duel,
+        cards: cards.map(a=>({x:a.x+95,y:a.y+75,id:a.w.id,kind:a.sound?"sound":a.pic?"picture":"word",es:a.w.es,done:a.done,hazard:a.hazard,open:a.open})) }),
       solve() {
         if (lock > 0) return;
         if (first) {
-          const m = cards.find((x) => x !== first && x.w.id === first!.w.id && !x.done);
+          const m = cards.find((x) => x !== first && x !== second && x.w.id === first!.w.id && !x.done);
           if (m) flip(m);
           return;
         }

@@ -95,3 +95,13 @@ New narrator lines in the draft voice batch
 - Gira a la izquierda
 
 New villain clips are “No”, “Toca” and “Abre”. All 34 clips decoded with nonzero audio.
+
+## Parejas • sound sets and moving cards
+
+Levels 1–6 preserve picture or meaning pairs and local two-player play. Levels 7–10 require the matching voice too. Tap Escucha to audition a card, then tap again to keep it. A player can compare sounds freely before committing. Triplets earn triple loot and two coins. No new spoken lines. Existing first-encounter and shield rules still apply.
+
+- Batch 225 item 6 and batch 150 item 4 now have three-way matching. The permanent album remains open.
+- Batch 225 items 2 and 10 and batch 150 items 2 and 6 have moving cards, a visual warning, neighbor reveals and chaining. Movement waits for the current set. Spoken warnings, the wanderer and dedicated lantern hunt remain open.
+- The board fits below the level banner. Hazard pacing follows game speed. The duel button uses its displayed bounds. Keep the existing life penalty for wrong sets per the newer learning contract.
+
+All ten levels passed two browser stage runs apiece in each of two configurations. scripts/qa/check-parejas.cjs exercised a wrong set and full recovery on each level in both engines. It checks that listening is free, two cards alone cannot complete a triplet, and a matched set counts once. The standard bot finished 12/12. Browser hit tests on level 8 covered mouse and emulated touch in both phone orientations. Device play, the memory palace, rival turns, collection and remaining historical suggestions still need work.
