@@ -67,6 +67,8 @@ export function chime(c: GameCtx, radio = false) {
     fan = 0,
     score = 0;
   const ox = () => 360 + 213 * Math.sin((t - end) * 1.4);
+  // Keep the co-op switch clear of the floating Super and help controls.
+  const join = { x: 15, y: 853, w: 145, h: 130 };
   function steer(p: Pt) {
     tx = clamp(p.x, 46, 674);
     ty = clamp(p.y, 424, 802);
@@ -469,10 +471,11 @@ export function chime(c: GameCtx, radio = false) {
     label(g, "♥ ".repeat(armor), 112, 186, 24, "#ff9580");
     label(g, "×" + chain + "   " + score, 355, 186);
     label(g, "◇ " + shield, 503, 186);
-    slab(g, 569, 159, 140, 95, "#233351", 19);
-    label(g, duo ? (owner ? "ROSA" : "AZUL") : "2P +", 640, 206, 28, duo && owner ? "#ff9ab4" : "#92ecff");
-    for (const i of [0, 1]) slab(g, 15 + i * 355, 853, 335, 130, i && cool > 0 ? "#283852" : "#203759", 28);
-    label(g, "🔔  ↑", 180, 920, 43);
+    slab(g, join.x, join.y, join.w, join.h, duo ? "#623763" : "#233351", 19);
+    label(g, duo ? (owner ? "ROSA" : "AZUL") : "2P +", join.x + join.w / 2, 920, 28, duo && owner ? "#ff9ab4" : "#92ecff");
+    slab(g, 170, 853, 180, 130, "#203759", 28);
+    slab(g, 370, 853, 335, 130, cool > 0 ? "#283852" : "#203759", 28);
+    label(g, "🔔  ↑", 260, 920, 43);
     if (duo) {
       label(g, "↑", 612, 920, 43, "#ff97bd");
       line(g, 530, 865, 530, 971, "#fff", 4);
@@ -494,7 +497,8 @@ export function chime(c: GameCtx, radio = false) {
       }
     },
     down(p: Pt) {
-      if (p.x > 568 && p.y < 255) {
+      if (p.x >= join.x && p.x <= join.x + join.w && p.y >= join.y && p.y <= join.y + join.h) {
+        fingers.clear();
         duo = !duo;
         return;
       }

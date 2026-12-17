@@ -164,7 +164,7 @@ The transferred games aventura, carrera, deletrea, frases, parejas, conecta, ban
 | neon | bot-pass | 8/8 in 32s · Swarms and fresh aim |
 | aviones | bot-pass | 8/8 in 33s · Flight paths and sights |
 | rayo | bot-pass | 8/8 in 33s · Controlled spread |
-| campanas | bot-pass | 8/8 in 33s · Flight paths and sights |
+| campanas | bot-pass | 2P moved clear of Super · browser clicks and taps at four viewport sizes |
 | modulo | bot-pass | 8/8 in 32s · Pod and targeting line |
 | tunel | bot-pass | 8/8 in 32s · Lane selection and charge meter |
 | ciempies | bot-pass | 8/8 in 50s · Chain bends without stacked words |
