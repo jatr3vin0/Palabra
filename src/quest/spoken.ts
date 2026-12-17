@@ -5,6 +5,38 @@
  * Add a new spoken string here, never inline, or it will be silent on such devices.
  */
 export const T = {
+  // Intercepted transmissions in Frases.
+  rescueDoor: "Abre la puerta",
+  rescueThen: "Luego enciende la luz",
+  rescueBoat: "Llama al barco",
+  rescueBlue: "Toca el botón azul",
+  rescueRed: "Toca la palanca roja",
+  rescueAvoid: "No toques el botón azul",
+  rescueLeave: "No toques la palanca roja",
+  rescueWait: "Ella espera aquí",
+  rescueJump: "Él salta el muro",
+  rescueLeft: "Tú ve a la izquierda",
+  rescueFind: "¿Dónde está la llave?",
+  rescueKey: "Está bajo el árbol",
+  rescueCache: "El tesoro está bajo el árbol",
+  rescueRain: "Si llueve, espera bajo el puente de piedra",
+  rescueStart: "Arranca el motor",
+  rescueTurn: "Gira a la derecha",
+  rescueFly: "Salta el río",
+  rescueGo: "Acelera a fondo",
+  rescuePull: "Tira de la cuerda",
+  rescuePush: "Empuja la caja",
+  rescueClose: "Cierra la puerta",
+  rescuePast: "El guardia cerró la puerta",
+  rescueIdiom: "El camino está al rojo vivo",
+  rescueAfter: "Luego cruza el puente",
+  rescueWhen: "¿Cuándo sale el barco?",
+  rescueNight: "Sale por la noche",
+  rescueWho: "¿Quién lleva la llave?",
+  rescueAgent: "Ella lleva la llave",
+  rescueEvade: "No lo sé",
+  rescueGate: "Abre la puerta roja",
+  rescueDrive: "Gira a la izquierda",
   parkR: "En el parque",
   portR: "En el puerto",
   marketR: "En el mercado",
@@ -301,3 +333,6 @@ export const chestLine = (es: string, mat: string) => `¡Un cofre del tesoro! ${
 export const missionLine = (title: string) => title;
 export const touchLine = (es: string, say: string) => `${es}. ${say}`;
 
+
+// Short hostile radio inserts, recorded under the villain cast key.
+export const interceptDecoys = ["No", "Toca", "Abre"] as const;

@@ -45,3 +45,53 @@ All 15 use the shared speed settings (80%, 65%, 50%), in-play help, streaks, mat
 - The static build passed with missing voice allowed. The source diagnostic filter was empty. The full type check still reports 22 diagnostics in QA, scripts and server files outside src, also present before edits.
 - Physical iPhone frame rate, thumb comfort, speaker output, long-label readability, beginner difficulty and final voice processing remain open. Browser automation verifies paths through play. It does not establish enjoyment or guarantee zero allocations in shared drawing, browser or effects code.
 - All 30 local preview checks across the 15 games passed for launch, Super use, pause, restart and menu cleanup. Mobile checks also rotated the viewport. The separate local review package includes portrait before and after captures for all 55 and the run logs.
+
+## Frases • rescue missions
+
+The original short phrase bank stays in the supply rotation for review. Ten dispatches now lead into five driving orders each. Wrong cargo and forbidden switches retry the same transmission. Patrol contact costs protection or health through hurt. Rescue orders come from spoken.ts. No changes to the engine, dictionary or SRS.
+
+Historical batch 225 covers the following work.
+
+- 1–5. Order execution, tuning and static, a three-person team, timed patrols and hostile cargo.
+- 6–10. Longer conditional orders, harbor navigation, forbidden switches, conversations and Luego chains.
+- 11–15. Optional speech input, swap repairs, convoy escapes, verb unlocks and a daily scramble.
+
+Batch 150 adds rescue sequences and negation (1–2), static and physical changes to the route (3–4), stacked crates (5), guard dialogue (6), swaps and a rival transmission (7–8), the convoy and local ranks (9–10).
+
+Verification covered 40 stage runs, 20 scene-input runs across all ten levels, one 11/11 bot finish, and the first order in three browser layouts with audio. The extra patrol check uses a fresh session to isolate unarmored damage from festival grants. Run scripts/qa/check-frases.cjs on port 8123. Scene probes read debugging coordinates and use simulated speech callbacks. Actual recognition, physical phone controls and final voice quality still need review. Daily scores are device local. The rival is timed. These checks do not establish full historical acceptance, difficulty or sustained frame rate.
+
+New narrator lines in the draft voice batch
+
+- Abre la puerta
+- Luego enciende la luz
+- Llama al barco
+- Toca el botón azul
+- Toca la palanca roja
+- No toques el botón azul
+- No toques la palanca roja
+- Ella espera aquí
+- Él salta el muro
+- Tú ve a la izquierda
+- ¿Dónde está la llave?
+- Está bajo el árbol
+- El tesoro está bajo el árbol
+- Si llueve, espera bajo el puente de piedra
+- Arranca el motor
+- Gira a la derecha
+- Salta el río
+- Acelera a fondo
+- Tira de la cuerda
+- Empuja la caja
+- Cierra la puerta
+- El guardia cerró la puerta
+- El camino está al rojo vivo
+- Luego cruza el puente
+- ¿Cuándo sale el barco?
+- Sale por la noche
+- ¿Quién lleva la llave?
+- Ella lleva la llave
+- No lo sé
+- Abre la puerta roja
+- Gira a la izquierda
+
+New villain clips are “No”, “Toca” and “Abre”. All 34 clips decoded with nonzero audio.
