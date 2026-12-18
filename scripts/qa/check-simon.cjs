@@ -105,7 +105,40 @@ async function scenario({ level, mode }) {
     hit(a.seq[a.reverse ? a.seq.length - 1 - a.index : a.index]);
     tick(2);
   };
-  if (mode === "first") {
+  if (mode === "duet") {
+    for (
+      let n = 0;
+      n < 80 && !(d().duet && ready() && d().index === d().voiceIndex);
+      n++
+    ) {
+      until(ready, 1300);
+      if (d().duet && d().index === d().voiceIndex) break;
+      play();
+    }
+    const a = d(),
+      n = heard.length,
+      credit = c.progress;
+    check(
+      a.duet && !a.reverse && a.shield && a.index === a.voiceIndex,
+      "duet before miss",
+    );
+    hit((a.seq[a.index] + 1) % 4);
+    tick(1);
+    check(
+      c.wrong === 1 && c.lives === 2 && c.progress === credit,
+      "spoken miss",
+    );
+    until(ready, 1400);
+    check(
+      heard.length > n && d().seq[a.index] === a.seq[a.index],
+      "same duet retry",
+    );
+    snap("reprise");
+    for (let i = 0; i < 130 && d().phase !== "coda"; i++) play();
+    until(() => d().remix === 3, 520);
+    snap("chord");
+    check(c.progress === c.goal && c.wrong === 1 && c.lives === 2, "coda");
+  } else if (mode === "first") {
     play();
     check(d().index === 1, "first pad");
   } else if (mode === "early") {
@@ -181,7 +214,7 @@ async function scenario({ level, mode }) {
         Object.assign(__quest.save(), { stage: 2, gender: "boy" });
       });
       for (const mode of (
-        process.env.MODES || "first,wrong,early,tempo,boss"
+        process.env.MODES || "first,wrong,early,tempo,boss,duet"
       ).split(",")) {
         for (let level = 1; level <= 10; level++) {
           const { shots, ...result } = await p.evaluate(scenario, {

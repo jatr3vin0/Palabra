@@ -897,9 +897,9 @@ Each row refers to the batch size and original item number in the owner’s thre
 | 320 | 1 | Core found | Spoken solos use picture pads. The fifth phrase rotates the assignments and the fixture checks the change. |
 | 320 | 2 | Core found | Slow and fast playback cues precede tempo changes. Listening quality still needs human review. |
 | 320 | 3 | Core found | Reverse phrases traverse the sequence from the end and pay extra on a clean return. |
-| 320 | 4 | Core found | The duet pairs a flash with a spoken pad in order. This uses the existing Spanish voice, without a second recorded narrator. |
+| 320 | 4 | Core found | Follow the flash, then the spoken pad. A second timbre comes from the existing voice shifted down three semitones and panned right. A missed word costs one life through a shield and repeats. No second human recording. |
 | 320 | 5 | Core found | Three perfect phrases grant protection. Solos and surge can also grant it. Breaking protection saves a physical error. Wrong Spanish still costs a life. |
-| 320 | 6 | Core found | The harmonized coda replays notes with spoken words. Literal singing would require a vocal recording. |
+| 320 | 6 | Core found | The final melody replays the pad sequence with synthesized vocal harmony from the Spanish clips. A lower fourth follows each note, including on slow playback. This is processed speech with musical pitch, without a recorded singer. |
 | 320 | 7 | Partial | From phrase ten, faster steps, tightening ticks and the urgency cue drive the final return. |
 | 320 | 8 | Partial | A conductor calls each pad. Early or expired responses trigger a physical miss. A wrong pad during the beat is a vocabulary miss. The same note returns. |
 

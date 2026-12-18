@@ -1,3 +1,4 @@
+import { parts } from "./choir";
 import {startRun} from "./caravan";
 import { expedition } from "./expedition";
 import { playHelp } from "./playHelp";
@@ -305,7 +306,7 @@ export function guided<S extends Scene>(
       return;
     }
     if (resolving && active && text === current?.target.es) return;
-    radio.send(text, active && current?.target.es === text, side);
+    radio.send(text, active && current?.target.es === text, side, id === "simon" ? parts.get(c) : undefined);
   };
   c.round = function (n, o) {
     calling = n > 1 && o?.speak !== false;

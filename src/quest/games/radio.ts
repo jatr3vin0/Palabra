@@ -2,6 +2,7 @@
 // Resume one game bus on Play and keep using it for the whole run.
 import { getVoiceVolume } from "~/lib/voice";
 import { S } from "../store";
+import { harmonize } from "./choir";
 import { T } from "../spoken";
 type Library = { manifest: { clips: { narrator: Record<string, string> } }; url: (file: string) => string };
 let bus: AudioContext | undefined;
@@ -52,7 +53,7 @@ async function clip(ctx: AudioContext, text: string) {
 // Direction belongs to a single cue. Other prompts remain centered, even
 // when a corridor closes before the next vocabulary clip has decoded.
 export type Direction = -1 | 1;
-type Request = { text: string; target: boolean; side?: Direction };
+type Request = { text: string; target: boolean; part?: number; side?: Direction };
 export function gameRadio(fallback: (text: string) => void, crystalChains = false) {
   let live = true,
     playing: Request | undefined,
@@ -88,17 +89,19 @@ export function gameRadio(fallback: (text: string) => void, crystalChains = fals
       if (ctx.state !== "running") throw Error();
       const node = ctx.createBufferSource(),
         gain = ctx.createGain();
-      node.buffer = buffer;
+      const speed = S().slow ? 0.8 : 1;
+      // Keep the choir in tune with the instrument even in slow speech mode.
+      node.buffer = r.part && r.part > 0 ? harmonize(ctx, buffer, r.part / speed) : buffer;
       // Raise only the three earned chain calls by one, two and three
       // semitones. Lesson words and the learner's slow setting stay intact.
-      const semitones = !crystalChains || r.target ? 0
+      const semitones = r.part === -1 ? -3 : !crystalChains || r.target ? 0
         : r.text===T.duelDouble ? 1 : r.text===T.duelTriple ? 2 : r.text===T.duelAmazing ? 3 : 0;
-      node.playbackRate.value = S().slow ? 0.8 : 1;
+      node.playbackRate.value = speed;
       if(semitones){
         if(node.detune) node.detune.value=100*semitones;
         else node.playbackRate.value*=2**(semitones/12);
       }
-      gain.gain.value = getVoiceVolume();
+      gain.gain.value = r.part && S().muted ? 0 : getVoiceVolume();
       const pan = r.side && ctx.createStereoPanner ? ctx.createStereoPanner() : undefined;
       node.connect(gain);
       if (pan && r.side) {
@@ -121,9 +124,9 @@ export function gameRadio(fallback: (text: string) => void, crystalChains = fals
       clearTimeout(timeout);
     }
   }
-  function send(text: string, target = false, side?: Direction) {
+  function send(text: string, target = false, side?: Direction, part?: number) {
     if (!live || !text) return;
-    const r = { text, target, side };
+    const r: Request = { text, target, side: part === -1 ? 1 : side, part };
     if (!playing) void start(r);
     else if (target || !next?.target) next = r;
   }
@@ -233,4 +236,11 @@ export function pressureMusic() {
     if(!(i%2))note(bass,lower,i%8<4?146.83:116.54,.055,1.25*span);
   }
   return {pulse,quiet,stop};
+}
+
+
+// Reuse the unlocked game bus. A new context made during playback can
+// remain suspended on a phone even though narration is already playing.
+export function chimeBus(){
+  return bus?.state==="running" ? bus : undefined;
 }

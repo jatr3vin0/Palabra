@@ -1,26 +1,50 @@
+import { pitches, vocal } from "./choir";
 import { horizon } from "./horizons";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import { T } from "../spoken";
 import { S } from "../store";
-let audio: AudioContext | undefined;
-function note(i: number, chord = false) {
-  if (typeof window === "undefined" || S().muted) return;
-  try {
-    audio ??= new AudioContext();
+import { chimeBus } from "./radio";
+function instrument() {
+  const voices: OscillatorNode[] = [];
+  const levels: GainNode[] = [];
+  const ratios = [1, 1.5, 2];
+  function note(i: number, chord: boolean) {
+    if (typeof window === "undefined" || S().muted) return;
+    const audio = chimeBus();
+    if (!audio) return;
     const t = audio.currentTime;
-    for (const ratio of chord ? [1, 1.5, 2] : [1]) {
-      const o = audio.createOscillator(),
-        v = audio.createGain();
-      o.type = "triangle";
-      o.frequency.value = [392, 262, 330, 440][i] * ratio;
-      v.gain.setValueAtTime(0.065 / ratio, t);
-      v.gain.exponentialRampToValueAtTime(0.001, t + 0.55);
-      o.connect(v).connect(audio.destination);
-      o.start(t);
-      o.stop(t + 0.6);
+    for (let j = 0; j < (chord ? 3 : 1); j++) {
+      if (!voices[j]) {
+        const osc = audio.createOscillator(),
+          level = audio.createGain();
+        osc.type = "triangle";
+        level.gain.value = 0;
+        osc.connect(level).connect(audio.destination);
+        osc.start();
+        voices.push(osc);
+        levels.push(level);
+      }
+      const amp = levels[j].gain;
+      voices[j].frequency.setValueAtTime(pitches[i] * ratios[j], t);
+      amp.cancelScheduledValues(t);
+      amp.setValueAtTime(0.0001, t);
+      amp.linearRampToValueAtTime(
+        (chord ? 0.034 : 0.065) / ratios[j],
+        t + 0.009,
+      );
+      amp.exponentialRampToValueAtTime(0.0001, t + 0.56);
     }
-  } catch {}
+  }
+  function stop() {
+    for (const v of voices) {
+      v.stop();
+      v.disconnect();
+    }
+    for (const level of levels) level.disconnect();
+    voices.length = levels.length = 0;
+  }
+  return { note, stop };
 }
 import type { GameCtx, GameDef, Dir, Pt } from "../engine";
 import { line, slab, oval, ring, type G } from "./field";
@@ -58,6 +82,7 @@ function text(
 type Phase = "listen" | "echo" | "retry" | "extend" | "coda";
 export function chimes(c: GameCtx, radio = false) {
   c.manualEnd = true;
+  const keys = instrument();
   const level = (c as GameCtx & { level?: number }).level ?? 1;
   const limit = 9;
   const movements = level === 1 ? 8 : level === 2 ? 10 : 12;
@@ -151,20 +176,26 @@ export function chimes(c: GameCtx, radio = false) {
   }
   for (let i = 0; i < 3; i++) append();
   cue();
-  function signal(i: number) {
+  function signal(i: number, chord = false) {
     flash = i;
     lit = 0.35;
-    if (radio) note(i);
+    if (radio) keys.note(i, chord);
     else c.sfx(tones[i]);
   }
+  // Never cover a spoken solo with the visual half of a duet.
+  const voiceIndex = () => (solo === 1 ? 3 : 2);
   function fail(timing = false) {
     clean = false;
     perfect = 0;
     const language =
-      !timing && !!set && (boss || (score() === solo && !credited.has(rounds)));
+      !timing &&
+      !!set &&
+      (boss ||
+        (duet && score() === voiceIndex()) ||
+        (score() === solo && !credited.has(rounds)));
     const expected = seq[score()];
     if (language && set) {
-      if (boss)
+      if (boss || (duet && score() === voiceIndex()))
         c.answer(false, x[expected], y[expected], set.options[expected], true);
       else mark(false);
     }
@@ -259,13 +290,14 @@ export function chimes(c: GameCtx, radio = false) {
     if (phase === "coda") {
       if (remix < seq.length) {
         const p = seq[remix++];
-        signal(p);
+        signal(p, true);
         if (radio && set) {
-          note(p, true);
           spoken = set.options[p].es;
-          c.say(spoken);
+          vocal(c, spoken, pitches[p]);
         }
-        timer = 1.02 * c.speed;
+        timer =
+          (radio && typeof window !== "undefined" && S().slow ? 1.34 : 1.09) *
+          c.speed;
         return;
       }
       c.finish(true);
@@ -287,7 +319,7 @@ export function chimes(c: GameCtx, radio = false) {
         duet =
           rounds === 4 ||
           rounds === 7 ||
-          (level >= 7 && rounds === 8 + (level % 3));
+          (level >= 7 && rounds === 9 + (level % 2));
         if (boss) {
           seq.length = 5;
           index = 0;
@@ -331,10 +363,10 @@ export function chimes(c: GameCtx, radio = false) {
       timer = 4.4;
       return;
     }
-    if (duet && set && index === 1) {
+    if (duet && set && index === voiceIndex() - 1) {
       signal(seq[index++]);
       spoken = set.options[seq[index++]].es;
-      c.say(spoken);
+      vocal(c, spoken, -1);
       timer = 1.45 * c.speed;
       return;
     }
@@ -405,6 +437,9 @@ export function chimes(c: GameCtx, radio = false) {
     for (let i = 0; i < 4; i++) {
       const on = flash === i && lit > 0;
       oval(g, x[i], y[i] + 12, 126, 126, "#090e25");
+      g.save();
+      if (on) g.translate(0, 5);
+      oval(g, x[i], y[i] + 6, 124, 124, "#374360");
       oval(g, x[i], y[i], 123, 123, colors[i]);
       oval(
         g,
@@ -414,7 +449,21 @@ export function chimes(c: GameCtx, radio = false) {
         111,
         on ? (phase === "retry" ? "#f55b61" : "#fffbe8") : "#20274c",
       );
-      if (on) ring(g, x[i], y[i], 130 + 8 * lit, "#fff");
+      g.lineCap = "round";
+      g.beginPath();
+      g.arc(x[i], y[i], 117, 3.61, 4.98);
+      g.lineWidth = 5;
+      g.strokeStyle = "#ffffffa1";
+      g.stroke();
+      if (on) {
+        const halo = 1 - Math.min(lit / 0.35, 1);
+        ring(g, x[i], y[i], 126, "#ffffff");
+        g.globalAlpha = 1 - halo;
+        ring(g, x[i], y[i], 131 + halo * 42, colors[i]);
+        g.globalAlpha = 1;
+      }
+      if (!on) oval(g, x[i], y[i] - 61, 76, 31, "#ffffff0d");
+
       if (set)
         c.item(g, set.options[i], set.mode, x[i], y[i] - 10, 120, {
           hl: +(c.hintOn && live && seq[score()] === i),
@@ -427,6 +476,7 @@ export function chimes(c: GameCtx, radio = false) {
         set ? 39 : 72,
         on ? "#182344" : colors[i],
       );
+      g.restore();
     }
     if (spoken) {
       slab(g, 48, 155, 624, 85, "#243351");
@@ -466,6 +516,16 @@ export function chimes(c: GameCtx, radio = false) {
       );
       ring(g, 360, 574, 64 + thump * 39, hue, live ? timer / windowLength : 1);
       text(g, ready ? "●  TAP" : "♫  LISTEN", 360, 646, 18, hue);
+    } else if (phase === "coda") {
+      for (let j = 0; j < seq.length; j++) {
+        const pad = seq[j],
+          beat = j === remix - 1;
+        const yy = 604 - (pitches[pad] - 260) * 0.29;
+        const xx = 302 + j * 29;
+        if (beat) ring(g, xx, yy, 14 + lit * 23, colors[pad]);
+        oval(g, xx, yy, 10, 8, j < remix ? colors[pad] : "#495279");
+        line(g, xx + 8, yy, xx + 8, yy - 29, colors[pad], 3);
+      }
     } else {
       if (live)
         ring(g, 360, 574, 56 + thump * 42, "#70ffdd", Math.min(1, timer / 4.4));
@@ -492,11 +552,19 @@ export function chimes(c: GameCtx, radio = false) {
   }
   onSurge(c, () => {
     shield = true;
-    if (phase === "echo") timer += 3;
+    if (phase === "echo") {
+      timer += 3;
+      // Preserve the cue's start and add all three seconds to playable time.
+      if (boss) {
+        opening += 3;
+        windowLength += 3;
+      }
+    }
   });
   return {
     draw,
     update,
+    destroy: keys.stop,
     solve() {
       if (live() && timer <= (boss ? opening * 0.6 : 4.28))
         strike(seq[score()]);
@@ -521,6 +589,8 @@ export function chimes(c: GameCtx, radio = false) {
       shield,
       boss,
       duet,
+      remix,
+      voiceIndex: voiceIndex(),
       solo,
       spoken,
       phase,

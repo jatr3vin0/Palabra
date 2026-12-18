@@ -40,6 +40,7 @@ function load(path) {
   )(out, (k) => mods[k]);
   return out;
 }
+mods["./choir"] = load("games/choir");
 const { T } = (mods["../spoken"] = load("spoken"));
 const { chimes } = load("games/chimes");
 function setup(level = 1, radio = true) {
@@ -182,5 +183,62 @@ test("hundred mixed melodies finish their coda", () => {
       }
   } finally {
     Math.random = orig;
+  }
+});
+test("duet: the spoken beat costs a life even through a shield and repeats the same word", () => {
+  for (let l = 1; l <= 10; l++) {
+    const { c, d, f, s, tick, heard } = setup(l);
+    for (
+      let i = 0;
+      i < 6500 &&
+      !(
+        d().duet &&
+        d().phase === "echo" &&
+        d().index === (d().solo === 1 ? 3 : 2) &&
+        !d().lock
+      );
+      i++
+    ) {
+      s.solve();
+      tick(1);
+    }
+    const a = d(),
+      pos = a.solo === 1 ? 3 : 2,
+      word = f.set.options[a.seq[pos]].es,
+      credit = c.progress;
+    assert(a.duet && a.shield && !a.reverse && a.index === pos);
+    const before = heard.length;
+    f.strike((a.seq[pos] + 1) % 4);
+    assert.equal(c.wrong, 1);
+    assert.equal(c.lives, 2);
+    assert.equal(c.progress, credit);
+    for (let i = 0; i < 1800 && d().phase !== "echo"; i++) tick(1);
+    assert(heard.slice(before).includes(word));
+    assert.equal(f.set.options[d().seq[pos]].es, word);
+    for (let i = 0; i < 1600 && d().rounds === 4; i++) {
+      s.solve();
+      tick(1);
+    }
+    assert.equal(c.progress, c.goal);
+    assert.equal(c.wrong, 1);
+    assert.equal(c.lives, 2);
+  }
+});
+
+test("surge extends the response without delaying or closing a boss beat", () => {
+  for (const before of [true, false]) {
+    const { d, c, tick, f } = setup(10);
+    c.speed = 1;
+    f.bossAt(11);
+    tick(2);
+    if (before) c.power();
+    tick(62);
+    assert.ok(d().live);
+    if (!before) c.power();
+    assert.ok(d().live);
+    tick(145);
+    assert.ok(d().live);
+    f.strike(d().seq[0]);
+    assert.equal(d().index, 1);
   }
 });

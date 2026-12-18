@@ -10,6 +10,12 @@ After the Nieve adjustment the full run reached all Spanish goals and completed 
 
 The text of every entry in the review matched the corresponding uploaded list. The package includes a source check with a hash of each list and each request. The static build passed with the missing-voice override. The requested TypeScript filter returned no source errors. Unfiltered TypeScript reported 22 diagnostics in qa-tmp, scripts/sim-srs.ts and the server entry files.
 
+### Simón · duet and melody
+
+Items 320/4 and 320/6. The duet gives a flash and a spatially distinct lower voice. Missing the spoken pad costs a life even with a shield and repeats the same word. The coda uses the original clips with pitched harmony on the pad notes and a lower fourth. Slow playback keeps those pitches. The sound shares the unlocked audio context with the narrator. The new score and pad lighting track the playback. No new spoken text. These are processed recordings, with ordinary voice fallback when the audio buffer is unavailable. Review the source pronunciation of *silla* before voice signoff.
+
+A failed level-one touch test exposed a separate issue. Extra time delayed the boss beat, even closing an active window. A focused test reproduced it. The power now leaves the opening unchanged and extends the playable part. All nine model checks, 60 campaigns, 120 browser touch checks and three exported-preview checks passed after the change. Browser audio probes checked duet pitch shift and five coda clips per engine, including slow WebKit playback. Hardware speaker quality is open.
+
 ### Aventura world finales
 
 The eight chases now have authored obstacle sequences and distinct moving threats. A direction steers, ↑ jumps and ↓ ducks. Read the paired arrows in order on springs and cave collapses. Touch players can use the pad and buttons or tap a lane, then tap high or low. An early steering tap cannot spend a jump. The night route hides its direction after the warning. A torch keeps it visible and burns vines. A jacket cuts drift, boots help braking, and a cape extends air time. The flag at halfway accepts a tap or B. Ducking is free. A failed run restores the saved position and key state. A previously paid hurdle cannot award coins twice.
