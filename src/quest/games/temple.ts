@@ -224,6 +224,9 @@ export function temple(c: TempleContext, look: Look): Scene {
   let hazard = 0,
     trapIndex = 0,
     chaser = -1,
+    slam = 0,
+    caught = -1,
+    captures = 0,
     mimic = -1,
     mx = 0,
     my = 0,
@@ -633,7 +636,10 @@ export function temple(c: TempleContext, look: Look): Scene {
         : -1;
     gem = false;
     slack = 0;
-    mimic = chaser = -1;
+    mimic = -1;
+    // The guardian follows the player through the syllables of one word.
+    if (!part) chaser = -1;
+    else if (chaser >= 0) chaser = chaser < 360 ? 24 : 696;
     wrong = "";
     eject = 0;
     clue = 0;
@@ -667,6 +673,8 @@ export function temple(c: TempleContext, look: Look): Scene {
   const canRun = () => !relay && !deck.daily() && !boss && stage + 2 < c.goal;
   function spawn(hard = false, run = false) {
     chase = undefined;
+    slam = 0;
+    caught = -1;
     stage = c.progress;
     vault = hard;
     started = stage > 0 || deck.daily();
@@ -791,7 +799,8 @@ export function temple(c: TempleContext, look: Look): Scene {
     c.fx.burst(x, y, fire, 32);
     pressure = Math.max(0, pressure - 0.32);
     stoneX = -60;
-    chaser = -1;
+    // A hit gives breathing room but the gate still has a pursuer to catch.
+    if (chaser >= 0) chaser = p.x > 360 ? 24 : 696;
     tell("−1   •   ¡Cuidado!", 1.3);
   }
   function award() {
@@ -821,8 +830,10 @@ export function temple(c: TempleContext, look: Look): Scene {
     }
     if (spell === "viento" || spell === "fuego") boost = Math.max(boost, 4);
     if (chaser >= 0) {
-      c.extraCoins += 2;
-      c.fx.burst(chaser, 760, gold, 45);
+      caught = clamp(chaser, 88, 632);
+      chaser = -1;
+      mimic = -1;
+      slam = 0.78;
     }
     if (boss) {
       c.fx.burst(360, 388, fire, 54);
@@ -1053,7 +1064,7 @@ export function temple(c: TempleContext, look: Look): Scene {
     else hop(1);
   }
   function pickExit(hard: boolean) {
-    if (exit <= 0 || boss) return;
+    if (exit <= 0 || boss || slam > 0) return;
     if (hard && vaultOpen) c.say(T.templeTreasure);
     spawn(hard && vaultOpen);
   }
@@ -1108,6 +1119,7 @@ export function temple(c: TempleContext, look: Look): Scene {
       return;
     }
     if (exit > 0) {
+      if (slam > 0) return;
       if (
         exit < 2.5 &&
         canRun() &&
@@ -1412,7 +1424,9 @@ export function temple(c: TempleContext, look: Look): Scene {
       chaser += Math.sign(p.x - chaser) * dt * (45 + chapter * 4);
       if (Math.abs(chaser - p.x) < 25 && p.y > 755) lose(p.x, p.y);
     }
-    if (mimic >= 0 && eject <= 0) {
+    // A carried decoy starts on the player's shoulder. Only a loose
+    // mimic can chase and bite. Rejecting it already grades the word.
+    if (mimic >= 0 && mimic !== cargo && eject <= 0) {
       mx += (p.x - mx) * dt * 0.87;
       my += (p.y - 24 - my) * dt * 0.95;
       if (Math.hypot(p.x - mx, p.y - 24 - my) < 19) {
@@ -1472,7 +1486,8 @@ export function temple(c: TempleContext, look: Look): Scene {
         }
       }
       if (breathe >= 2.7) {
-        if (Math.abs(p.x - aim) < 53) lose(p.x, p.y);
+        // Ground impact cannot hit a runner above its shockwave.
+        if (Math.abs(p.x - aim) < 53 && p.y > 751) lose(p.x, p.y);
         c.fx.burst(aim, 801, fire, 30);
         breathe = 0;
         volley = -1;
@@ -1496,6 +1511,20 @@ export function temple(c: TempleContext, look: Look): Scene {
     if (call && (callIn -= dt) <= 0) {
       c.say(call);
       call = "";
+    }
+    if (slam > 0) {
+      const before = slam;
+      slam = Math.max(0, slam - dt);
+      if (before > 0.45 && slam <= 0.45) {
+        captures++;
+        c.extraCoins += 2;
+        shake = 0.44;
+        c.sfx("win");
+        c.fx.burst(caught, 798, fire, 52);
+        c.fx.burst(caught, 774, gold, 47);
+        c.fx.popup(caught, 640, "◆ +2", gold);
+      }
+      return;
     }
     if (exit > 0) {
       if (exit > 0.91 && exit - dt <= 0.91) c.say(gradeNames[rank]);
@@ -2034,25 +2063,44 @@ export function temple(c: TempleContext, look: Look): Scene {
         label(g, "↑ salto", 360, 802, 28, white);
       }
     }
-    if (chaser >= 0) {
-      person(g, chaser, 817, 0.85, look, c.t * 4, {
-        face: p.x > chaser ? 1 : -1,
-        walk: 1,
+    if (chaser >= 0 || slam > 0) {
+      const cx = slam > 0 ? caught : clamp(chaser, 88, 632);
+      const fall = clamp((0.78 - slam) / 0.33, 0, 1);
+      const progress =
+        slam > 0 ? 1 - (1 - fall * fall) / word.length : filled / word.length;
+      const bottom =
+        slam > 0
+          ? 548 + 140 * progress + 128 * fall * fall
+          : 548 + 140 * progress;
+      const hit = slam > 0 && slam <= 0.45;
+      g.save();
+      g.translate(cx, 817);
+      if (hit) g.scale(1.12, 0.5 + slam);
+      person(g, 0, 0, 0.85, look, c.t * 4, {
+        face: p.x > cx ? 1 : -1,
+        walk: hit ? 0 : 1,
       });
-      label(g, "¡guardián!", chaser, 708, 21, fire);
-      const bars = filled / word.length;
-      for (let k = 0; k < 6; k++)
-        slab(
-          g,
-          clamp(chaser, 65, 655) - 56 + k * 20,
-          510,
-          9,
-          40 + bars * 260,
-          "#aa807a",
-          4,
-        );
+      g.restore();
+      slab(g, cx - 81, 533, 162, 17, bronze, 6);
+      for (let k = -3; k <= 3; k++) {
+        const x = cx + k * 22;
+        slab(g, x - 6, 539, 12, bottom - 539, hit ? bronze : "#777e93", 4);
+        line(g, x - 3, 542, x - 3, bottom - 6, shine, 2);
+        oval(g, x, bottom - 9, 4, 4, hit ? gold : fire);
+      }
+      slab(g, cx - 79, bottom - 26, 158, 12, hit ? gold : bronze, 4);
+      slab(g, cx - 81, 556, 162, 32, ink, 8);
+      label(
+        g,
+        hit ? "◆ +2" : "¡guardián!",
+        cx,
+        573,
+        22,
+        hit ? gold : fire,
+        150,
+      );
     }
-    if (mimic >= 0) {
+    if (mimic >= 0 && mimic !== cargo) {
       const hop = 8 * Math.sin(c.t * 16);
       line(g, mx - 13, my, mx - 23, my + 16 + hop, fire, 7);
       line(g, mx + 13, my, mx + 23, my + 16 - hop, fire, 7);
@@ -2120,6 +2168,11 @@ export function temple(c: TempleContext, look: Look): Scene {
         block(g, p.x, p.y - 166, tiles[packed].ch, 48, gold);
         label(g, "×2", p.x + 38, p.y - 140, 19, gold);
       }
+      if (mimic === cargo && !launch) {
+        const kick = 7 * Math.sin(c.t * 17);
+        line(g, p.x - 10, p.y - 92, p.x - 31, p.y - 76 + kick, fire, 6);
+        line(g, p.x + 10, p.y - 92, p.x + 31, p.y - 76 - kick, fire, 6);
+      }
       const f = launch ? 1 - launch / (boss ? 0.32 : 0.19) : 0;
       block(
         g,
@@ -2127,7 +2180,7 @@ export function temple(c: TempleContext, look: Look): Scene {
         launch ? ty + (423 - ty) * f - 90 * Math.sin(f * Math.PI) : p.y - 110,
         tiles[cargo].ch,
         51,
-        mint,
+        mimic === cargo ? fire : mint,
       );
     }
     if (echo >= 0) {
@@ -2320,7 +2373,7 @@ export function temple(c: TempleContext, look: Look): Scene {
       chase.draw(g);
       if (exit <= 0) return;
     } else drawRoom(g);
-    if (exit > 0) {
+    if (exit > 0 && slam <= 0) {
       slab(g, 41, 402, 638, 397, ink, 31);
       g.strokeStyle = rank === 2 ? gold : mint;
       g.lineWidth = 4;
@@ -2399,6 +2452,9 @@ export function temple(c: TempleContext, look: Look): Scene {
     dbg: () => ({
       chase: chase?.stats(),
       fuse,
+      slam,
+      caught,
+      captures,
       rune,
       sprung,
       seals,

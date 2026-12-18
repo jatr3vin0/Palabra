@@ -31,6 +31,24 @@ async function scenario({ level, mode, names }) {
       save.route = route;
     }
   }
+  if (mode === "sound") {
+    q.play("deletrea", undefined, undefined, level);
+    pack = q
+      .session()
+      .pool()
+      .filter((w) => w.es === "camino");
+    // Five distinct focus items are required. Other entries are phrases
+    // which don't qualify for the single-word temple deck.
+    pack.push(
+      ...q
+        .session()
+        .pool()
+        .filter((w) => w.es.includes(" "))
+        .slice(0, 4),
+    );
+    q.closeAll();
+    if (pack.length < 5) throw Error("missing camino");
+  }
   if (mode === "small") {
     q.play("deletrea", undefined, undefined, level);
     pack = q.session().pool().slice(0, 5);
@@ -75,6 +93,8 @@ async function scenario({ level, mode, names }) {
         "spell",
         "fork",
         "elements",
+        "bars",
+        "sound",
         "escape",
         "seal",
         "rupture",
@@ -209,6 +229,63 @@ async function scenario({ level, mode, names }) {
   for (let f = 0; f < 10000; f++) {
     const a = d();
     if (c.over) break;
+    if (mode === "sound") {
+      if (a.exit > 0) {
+        check(
+          calls.join("-") === "ca-mi-no" && !c.wrong && c.progress === 1,
+          "missing cue",
+        );
+        return { shots, calls };
+      }
+      if (a.echo < 0 && a.wait <= 0 && a.part === calls.length) {
+        const count = heard.length;
+        tap(360, 301);
+        check(
+          heard.length > count && heard.at(-1) === a.parts[a.part],
+          "replay",
+        );
+        calls.push(heard.at(-1));
+        snap("cue" + a.part);
+      }
+    }
+    if (mode === "bars" && a.cargo >= 0 && a.cargo === a.mimic) {
+      check(!c.wrong && c.lives === lifeBeforeMistake, "carried mimic bit");
+      snap("decoy");
+    }
+    if (mode === "bars" && a.exit > 0) {
+      check(
+        miss &&
+          a.slam > 0.45 &&
+          a.caught >= 0 &&
+          a.chaser < 0 &&
+          a.captures === 0,
+        "no closing gate",
+      );
+      const coins = c.extraCoins;
+      snap("drop");
+      tap(268, 688);
+      until(() => d().captures === 1, 100);
+      check(c.extraCoins === coins + 2 && d().slam > 0, "payout");
+      snap("capture");
+      tap(380, 680);
+      until(() => d().slam <= 0, 100);
+      tick(7);
+      check(
+        c.extraCoins === coins + 2 &&
+          d().captures === 1 &&
+          d().exit > 0 &&
+          c.progress === 1 &&
+          c.wrong === 1 &&
+          c.correct === 1,
+        "duplicate gate",
+      );
+      return {
+        shots,
+        word: a.word,
+        reward: c.extraCoins - coins,
+        wrong: c.wrong,
+      };
+    }
     if (seal && a.vault) {
       check(
         a.parts.length >= 2 && a.parts.join("") === a.word,
@@ -772,6 +849,7 @@ async function scenario({ level, mode, names }) {
         }
       } else if (a.target < 0) {
         const bad =
+          (mode === "bars" && !miss && a.filled === a.word.length - 1) ||
           (mode === "risk" && !miss && a.stage === 0) ||
           (mode === "heal" && !miss && a.boss && a.filled > a.start);
         const ch = a.word[a.filled];
@@ -783,8 +861,11 @@ async function scenario({ level, mode, names }) {
           if (mode === "heal") check(a.filled === a.start, "healing");
           miss = true;
           snap("reject");
-          tap(96, 438);
-          check(d().mimic < 0, "trash");
+          if (mode === "bars") check(a.chaser >= 0, "guardian");
+          else {
+            tap(96, 438);
+            check(d().mimic < 0, "trash");
+          }
         } else if (
           a.relay &&
           Number(!"aeiouáéíóúü".includes(ch)) !== a.active
@@ -837,6 +918,7 @@ async function scenario({ level, mode, names }) {
     }
     tick(6);
   }
+  check(!["bars", "sound"].includes(mode), "missing gate or replay");
   check(!seal, "missing vault");
   check(!run, "missing escape");
   check(

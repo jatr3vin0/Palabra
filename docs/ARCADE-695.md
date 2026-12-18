@@ -461,12 +461,12 @@ Each row refers to the batch size and original item number in the owner’s thre
 | 225 | 1 | Partial | Carry one block, with reduced horizontal speed and jump height. A separate gate input commits it. |
 | 225 | 2 | Partial | Edges give way, platforms drop, pressure shakes the temple and calls out ¡Corre! The hazard probe waits for damage without grading. |
 | 225 | 3 | Partial | Agua changes gravity and flotation. Fuego adds a timed jet. The final throw is protected. |
-| 225 | 4 | Core found | Tap basura to dispose of the pursuing mimic for coins. A wrong delivery still costs a life. |
+| 225 | 4 | Core found | A decoy kicks while carried. Drop it in basura for two coins or deliver it and lose a life. Only loose mimics can chase and bite. A rejected block spawns a guardian. |
 | 225 | 5 | Partial | Fuga adds a scrolling boulder run between ordinary solo rooms. Read the word ahead, jump or slide past traps and choose the high or low letter path. Each seal repels the stone. A collision retries the section. A wrong letter keeps the same word and prefix. The final gate pays saved coins. |
 | 225 | 6 | Partial | Wrong throws eject a block and release a guard. Correct ones raise the bars with a chime. Risk test checks the same word is retained. |
 | 225 | 7 | Partial | Staggered high ledges require a charged jump. Tapping a ledge handles the charge automatically. The rising tide damages the player. |
 | 225 | 8 | Not located | Gold exit takes the next word into a faster collapsing vault. It counts toward the same goal. |
-| 225 | 9 | Partial | Correct blocks lower the pursuer's bars. Word completion bursts the guard and grants coins. The pit can remove it earlier. |
+| 225 | 9 | Partial | Each letter lowers the bars. On completion the gate drops, traps the guardian, pays two coins at impact and reveals the results. Ordinary damage knocks the guardian back. Armor, surges and disposing of the mimic can end the pursuit early. |
 | 225 | 10 | Partial | Tap a second light letter to stack it. The bridge sags twice as far as under a single light letter. A pesado block travels alone. Deliver each letter separately in order. |
 | 225 | 11 | Core found | Nearby tiles remain readable in darkness. Luz persists through the rest of this run. |
 | 225 | 12 | Not located | Stereo clues and rings mark the safe fork. A wrong corridor now triggers the hazard even with temporary room immunity. Rapid repeat taps cost only once. The same word and choices remain until recovery. |
