@@ -17,17 +17,47 @@ export const arcoiris: GameDef = {
     es: "Sube por los arcos. La gema indicada detiene la inundación.",
     en: "Climb arcs and jump. The named gem pauses the flood.",
   },
-  make: (c) => guided(c,"arcoiris",()=>thumbs(c, "arcoiris", prism(c, true))),
+  make: (c) =>
+    guided(c, "arcoiris", () => thumbs(c, "arcoiris", prism(c, true))),
 };
 type Island = { left: number; right: number; h: number };
-type Arc = { x: number; h: number; span: number; life: number; sink: number; ink: number; paid?: boolean };
-type Crab = { x: number; bar: Island; d: number; dead: boolean; guard: boolean };
-const colors = ["#fd5378", "#ff9946", "#ffe873", "#47dbab", "#3cb0ff", "#7476ef", "#bd8dff"];
+type Arc = {
+  x: number;
+  h: number;
+  span: number;
+  life: number;
+  sink: number;
+  ink: number;
+  paid?: boolean;
+};
+type Crab = {
+  x: number;
+  bar: Island;
+  d: number;
+  dead: boolean;
+  guard: boolean;
+};
+const colors = [
+  "#fd5378",
+  "#ff9946",
+  "#ffe873",
+  "#47dbab",
+  "#3cb0ff",
+  "#7476ef",
+  "#bd8dff",
+];
 function surface(a: Arc, x: number) {
   const f = (x - a.x) / a.span;
   return f < 0 || f > 1 ? -Infinity : a.h + Math.sin(Math.PI * f) * 108;
 }
-function text(g: G, t: string, x: number, y: number, size = 26, color = "#fff") {
+function text(
+  g: G,
+  t: string,
+  x: number,
+  y: number,
+  size = 26,
+  color = "#fff",
+) {
   g.fillStyle = color;
   g.textAlign = "center";
   g.textBaseline = "middle";
@@ -77,7 +107,15 @@ export function prism(c: GameCtx, radio = false) {
     const b = land[shelf];
     return (b.left + b.right) / 2 + (i ? 1 : -1) * (shelf ? 87 : 145);
   };
-  const words = [T.powerRed, T.orangeP, T.goldBell, T.pigmentGreen, T.powerBlue, T.indigoP, T.violetP],
+  const words = [
+      T.powerRed,
+      T.orangeP,
+      T.goldBell,
+      T.pigmentGreen,
+      T.powerBlue,
+      T.indigoP,
+      T.violetP,
+    ],
     names = [T.insectP, T.combatP, T.monsterP, T.toyP];
   let order = 0,
     streak = 0,
@@ -90,6 +128,53 @@ export function prism(c: GameCtx, radio = false) {
     bonus = 0,
     shortcut = false,
     flawless = true;
+  let door = false,
+    treasure = 0,
+    roomColor = 0,
+    doorTime = 0,
+    missed = false;
+  const entrance = () => land[2].left + 56;
+  const jewel = (i: number) => 180 + 180 * i;
+  function cave() {
+    if (secret || !door || stone !== 2 || bonus || retry || clear) return;
+    secret = true;
+    bonus = 7;
+    treasure = 0;
+    roomColor = peak % 3;
+    hero.x = 58;
+    held = step = tap = 0;
+    if (radio) c.say(words[roomColor]);
+    c.sfx("flip");
+  }
+  function explore(dt: number) {
+    bonus -= dt;
+    const d =
+      +c.held("right") - +c.held("left") || held || (step > 0 ? tap : 0);
+    hero.x = clamp(hero.x + dt * 326 * d, 39, 681);
+    if (Math.abs(hero.x - jewel(roomColor)) < 38) {
+      c.fx.burst(hero.x, 558, colors[roomColor], 22);
+      treasure++;
+      c.extraCoins += treasure;
+      c.sfx("good");
+      roomColor = (roomColor + 1) % 3;
+      if (treasure === 3) bonus = 0;
+      else if (radio) c.say(words[roomColor]);
+    }
+    if (bonus <= 0) {
+      bonus = 0;
+      spawn();
+      frost = treasure === 3 ? 8 : 2;
+      hazard = 4;
+      rockH = 0;
+      if (treasure === 3) shortcut = true;
+      c.fx.popup(
+        hero.x,
+        y(hero.h) - 96,
+        "+" + (treasure * (treasure + 1)) / 2,
+        "#ffdf65",
+      );
+    }
+  }
   const weak = (a: Crab) => a.x + (Math.floor(time) % 2 ? 1 : -1) * 22;
   function gems(i: number) {
     if (!radio || c.progress >= c.goal) return;
@@ -105,10 +190,19 @@ export function prism(c: GameCtx, radio = false) {
     c.answer(ok, x, v, undefined, true);
     c.setPrompt({ es: w.es, en: w.en, emoji: w.emoji, say: w.es });
     if (ok) {
-      frost = 6; sea -= 65;
+      frost = 6;
+      sea -= 65;
       boosts++;
       c.fx.burst(x, v, "#a6ffff", 15);
-    } else sea += 48;
+    } else {
+      sea += 48;
+      missed = true;
+      flawless = false;
+      cache = c.round(2);
+      blink = 2;
+      return;
+    }
+    missed = false;
     cache = undefined;
   }
   function spawn() {
@@ -129,7 +223,8 @@ export function prism(c: GameCtx, radio = false) {
     high = 0;
     peak++;
     hazard = 4;
-    secret = shortcut = false;
+    secret = shortcut = door = missed = false;
+    doorTime = bonus = 0;
     flawless = true;
     dwell = 0;
     if (radio) c.say(names[peak - 1]);
@@ -143,7 +238,13 @@ export function prism(c: GameCtx, radio = false) {
       const bar = { left: i ? x - w / 2 : 45, right: i ? x + w / 2 : 675, h };
       land.push(bar);
       if (i && (i === 2 || (i + peak) % 3 !== 0 || i === tiers))
-        crabs.push({ bar, x: bar.left + 48, d: 1, dead: false, guard: i === tiers });
+        crabs.push({
+          bar,
+          x: bar.left + 48,
+          d: 1,
+          dead: false,
+          guard: i === tiers,
+        });
       h += 194 + ((i * 3 + level + peak) % 5) * 6;
     }
     frost = 0;
@@ -154,12 +255,21 @@ export function prism(c: GameCtx, radio = false) {
   }
   setup();
   function cast() {
-    if (retry || clear || cool > 0 || (stone < 0 && (!arc || arc.sink || hero.h < arc.h + 70)) || c.over) return;
+    if (bonus) return;
+    if (
+      retry ||
+      clear ||
+      cool > 0 ||
+      (stone < 0 && (!arc || arc.sink || hero.h < arc.h + 70)) ||
+      c.over
+    )
+      return;
     if (cache && stone === shelf) {
       for (let i = 0; i < 2; i++) {
         const dx = (gemX(i) - hero.x) * hero.face;
         if (dx > 42 && dx < 221) {
           claim(i);
+          if (missed) return;
           break;
         }
       }
@@ -180,6 +290,10 @@ export function prism(c: GameCtx, radio = false) {
   function input(d: Dir) {
     if (d === "up") jump = 0.22;
     else if (d === "down") {
+      if (door && !secret && stone === 2) {
+        cave();
+        return;
+      }
       for (const a of arcs) if (!a.sink) a.sink = 1;
     } else {
       hero.face = tap = d === "left" ? -1 : 1;
@@ -217,9 +331,21 @@ export function prism(c: GameCtx, radio = false) {
       }
       return;
     }
+    if (bonus > 0) {
+      explore(dt);
+      return;
+    }
+    if (door && !secret) {
+      doorTime += dt;
+      if (stone === 2 && Math.abs(hero.x - entrance()) < 44) {
+        cave();
+        return;
+      }
+    }
     frost -= dt;
     dwell += dt;
     hazard -= dt;
+    if (radio && hazard <= 1 && hazard + dt > 1 && !cache) c.say(T.blCaution);
     if (hazard < 0) {
       hazard = 5;
       rockX = peak === 2 ? 15 : hero.x;
@@ -239,26 +365,18 @@ export function prism(c: GameCtx, radio = false) {
         return;
       }
     }
-    if (bonus > 0) {
-      bonus -= dt;
-      hero.x = clamp(hero.x + dt * 315 * (+c.held("right") - +c.held("left") || held || tap), 25, 695);
-      if (Math.abs(hero.x - 360) < 54) {
-        c.extraCoins += 6;
-        bonus = 0;
-        frost = 6;
-      }
-      if (bonus <= 0) {
-        spawn();
-        frost = 5;
-      }
-      return;
-    }
     if (radio && hero.h - sea < 110 && !warned) {
       warned = true;
       c.say(T.prismFlood);
     }
     if (hero.h - sea > 190) warned = false;
-    if (frost <= 0) sea += dt * (52 + level * 2.3 + peak * 4 + Math.min(38, Math.max(0, dwell - 3) * 7));
+    if (frost <= 0)
+      sea +=
+        dt *
+        (52 +
+          level * 2.3 +
+          peak * 4 +
+          Math.min(38, Math.max(0, dwell - 3) * 7));
     for (const a of arcs) {
       a.life -= dt;
       if (a.life <= 0 && !a.sink) a.sink = 1;
@@ -272,10 +390,19 @@ export function prism(c: GameCtx, radio = false) {
             if (radio) c.say(words[order % 7]);
             if (order === 7) c.extraCoins += 10;
           }
-          if (a.life > 0 && !secret && Math.abs(a.h - land[2].h) < 55 && Math.abs(a.x + a.span - land[2].left) < 162) {
-            secret = true;
-            bonus = 4;
-            hero.x = 90;
+          if (
+            a.life > 0 &&
+            !door &&
+            Math.abs(a.h - land[2].h) < 55 &&
+            Math.min(
+              Math.abs(a.x - entrance()),
+              Math.abs(a.x + a.span - entrance()),
+            ) < 152
+          ) {
+            door = true;
+            doorTime = 0;
+            c.fx.burst(entrance(), y(land[2].h) - 58, "#9ef9ff", 30);
+            c.sfx("flip");
           }
         }
         a.sink += dt * 1050;
@@ -283,7 +410,10 @@ export function prism(c: GameCtx, radio = false) {
       }
     }
     retain(arcs, (a) => a.h > camera - 400);
-    const d = Number(c.held("right")) - Number(c.held("left")) || held || (step > 0 ? tap : 0);
+    const d =
+      Number(c.held("right")) - Number(c.held("left")) ||
+      held ||
+      (step > 0 ? tap : 0);
     if (d) hero.face = d;
     if (jump > 0 && (stone >= 0 || (arc && !arc.sink))) {
       hero.v = shortcut ? 805 : 664;
@@ -315,16 +445,25 @@ export function prism(c: GameCtx, radio = false) {
         }
         for (let i = 0; i < land.length; i++) {
           const b = land[i];
-          if (hero.x >= b.left && hero.x <= b.right && old >= b.h && hero.h <= b.h) {
+          if (
+            hero.x >= b.left &&
+            hero.x <= b.right &&
+            old >= b.h &&
+            hero.h <= b.h
+          ) {
             hero.h = b.h;
             hero.v = 0;
             stone = i;
             arc = undefined;
             if (i > high) {
               high = i;
+              if (i === 1 && !cache && radio) c.say(T.crabM);
               dwell = 0;
               blink = Math.max(blink, 1.22);
-              if (i === 3 && peak <= c.goal - peaks) gems(i);
+              if (cache && shelf < i) {
+                shelf = i;
+                c.say(cache.target.es);
+              } else if (i === 3 && peak <= c.goal - peaks) gems(i);
               c.sfx("good");
             }
           }
@@ -340,7 +479,8 @@ export function prism(c: GameCtx, radio = false) {
       for (const b of arcs)
         if (
           (b.sink || !a.guard) &&
-          Math.abs(surface(b, a.guard ? weak(a) : a.x) - a.bar.h - 28) < (a.guard ? 49 : 36)
+          Math.abs(surface(b, a.guard ? weak(a) : a.x) - a.bar.h - 28) <
+            (a.guard ? 49 : 36)
         ) {
           a.dead = true;
           broken++;
@@ -352,7 +492,11 @@ export function prism(c: GameCtx, radio = false) {
           break;
         }
       if (!a.dead && Math.abs(hero.x - a.x) < 42) {
-        if ((hero.v < 0 || old > hero.h) && old >= a.bar.h && hero.h <= a.bar.h + 27) {
+        if (
+          (hero.v < 0 || old > hero.h) &&
+          old >= a.bar.h &&
+          hero.h <= a.bar.h + 27
+        ) {
           hero.v = 315;
           stone = -1;
           arc = undefined;
@@ -360,7 +504,11 @@ export function prism(c: GameCtx, radio = false) {
           else blink = 1.2;
           stomp++;
           c.sfx("pop");
-        } else if (blink <= 0 && hero.v === 0 && Math.abs(hero.h - a.bar.h) < 24) {
+        } else if (
+          blink <= 0 &&
+          hero.v === 0 &&
+          Math.abs(hero.h - a.bar.h) < 24
+        ) {
           if (frost > 0) {
             frost = 0;
             blink = 1.5;
@@ -377,6 +525,10 @@ export function prism(c: GameCtx, radio = false) {
       return;
     }
     if (high === tiers && !crabs.some((a) => a.guard && !a.dead)) {
+      if (radio && peak === peaks && c.progress < c.goal) {
+        if (!cache) gems(tiers);
+        return;
+      }
       if (flawless) c.extraCoins += 2;
       clear = 1.45;
       c.sfx("good");
@@ -385,7 +537,7 @@ export function prism(c: GameCtx, radio = false) {
   function pilot() {
     if (clear || retry) return;
     if (bonus > 0) {
-      input("right");
+      input(hero.x < jewel(roomColor) ? "right" : "left");
       return;
     }
     const target = land[Math.min(tiers, high + 1)];
@@ -435,7 +587,8 @@ export function prism(c: GameCtx, radio = false) {
         }
       }
       input(arc.span > 0 ? "right" : "left");
-    } else if (Math.abs(middle - hero.x) > 28) input(middle > hero.x ? "right" : "left");
+    } else if (Math.abs(middle - hero.x) > 28)
+      input(middle > hero.x ? "right" : "left");
     else step = 0;
   }
   function draw(g: G) {
@@ -455,11 +608,40 @@ export function prism(c: GameCtx, radio = false) {
         w = a.right - a.left;
       if (v < 80 || v > 940) continue;
       for (let j = 0; j < 6; j++)
-        oval(g, a.left + (w * (j + 0.5)) / 6, v + 23, w / 10, 25 + ((j * 27) % 34), "#433965");
+        oval(
+          g,
+          a.left + (w * (j + 0.5)) / 6,
+          v + 23,
+          w / 10,
+          25 + ((j * 27) % 34),
+          "#433965",
+        );
       slab(g, a.left, v, w, 31, "#826088", 13);
       slab(g, a.left, v - 5, w, 16, "#63ddb8", 8);
       text(g, "◆ " + i, a.left + 48, v + 16, 18);
-      if (i === 2 && !secret) text(g, "secreto", a.left + 52, v - 28, 18, "#bfd9ff");
+      if (i === 2 && !secret) {
+        const u = entrance();
+        slab(g, u - 47, v - 125, 94, 125, "#112d52", 33);
+        if (door) slab(g, u - 37, v - 112, 74, 110, "#2db9ad", 26);
+        for (let j = -3; j <= 3; j++) {
+          const x =
+            u +
+            j * 12 +
+            (door ? Math.sign(j) * Math.min(36, doorTime * 80) : 0);
+          if (j === 0 && door) continue;
+          line(g, x, v - 170, x, v - 4, "#78daff99", 10);
+          line(
+            g,
+            x,
+            v - 170 + ((time * 205 + (j + 3) * 19) % 130),
+            x,
+            v - 138 + ((time * 205 + (j + 3) * 19) % 130),
+            "#ccf9ff",
+            4,
+          );
+        }
+        text(g, door ? "↓" : "secreto", u, v - 47, door ? 41 : 21, "#fff6ca");
+      }
       if (i === tiers) {
         line(g, a.left + w / 2, v, a.left + w / 2, v - 85, "#fff");
         slab(g, a.left + w / 2, v - 85, 74, 44, "#ffa549");
@@ -475,7 +657,9 @@ export function prism(c: GameCtx, radio = false) {
         g.rotate(Math.PI / 4);
         slab(g, -35, -35, 70, 70, "#327abf", 10);
         g.restore();
-        c.item(g, w, cache.mode, x, v, 68, { hl: +(c.hintOn && w === cache.target) });
+        c.item(g, w, cache.mode, x, v, 68, {
+          hl: +(c.hintOn && w === cache.target),
+        });
       }
     for (const a of arcs) {
       if (a.sink && a.h < camera - 160) continue;
@@ -499,14 +683,21 @@ export function prism(c: GameCtx, radio = false) {
           v = y(a.bar.h) - 26;
         oval(g, x, v, 29, 21, a.guard ? "#ec9959" : "#de4e77");
         for (const k of [-1, 1]) {
-          line(g, x + 15 * k, v + 7, x + 31 * k, v + 17 + 5 * Math.sin(time * 12), "#ff9565");
+          line(
+            g,
+            x + 15 * k,
+            v + 7,
+            x + 31 * k,
+            v + 17 + 5 * Math.sin(time * 12),
+            "#ff9565",
+          );
           oval(g, x + 12 * k, v - 15, 10, 11, "#fff");
           oval(g, x + 12 * k + a.d * 3, v - 14, 5, 6, "#132239");
         }
         if (a.guard) {
           ring(g, weak(a), v, 17, "#fff");
           text(g, Math.floor(time) % 2 ? "cabeza" : "cola", x, v - 46, 22);
-        } else if (a.bar === land[2]) text(g, "🕷️", x, v - 42, 26);
+        } else if (a.bar === land[2]) text(g, T.crabM, x, v - 46, 19);
       }
     if (!retry) {
       g.save();
@@ -516,21 +707,73 @@ export function prism(c: GameCtx, radio = false) {
       g.restore();
       if (blink > 0) ring(g, hero.x, y(hero.h) - 38, 43, "#fef4a987");
     }
-    if (rockH && hazard > 3) text(g, ["🐝", "🔥", "👁", "🧸"][peak - 1], rockX, y(rockH), 39);
-    text(g, names[peak - 1] + "  ·  ◆ " + words[order % 7] + "  ×" + streak, 360, 231, 21, colors[order % 7]);
-    for (const a of arcs) if (!a.sink) text(g, words[a.ink], a.x + a.span * 0.5, y(a.h) - 125, 20);
-    if (bonus > 0) {
-      slab(g, 0, 280, 720, 510, "#152141");
-      text(g, "SECRETO   " + Math.ceil(bonus), 360, 360);
-      text(g, "💎", 360, 590, 50);
-      runner(g, hero.x, 630, time, "#4af");
+    if (hazard <= 1 || (hazard > 3 && rockH)) {
+      const u = hazard <= 1 ? clamp(hero.x, 83, 637) : rockX,
+        v = hazard <= 1 ? 330 : y(rockH);
+      if (hazard <= 1) slab(g, u - 79, v - 35, 158, 70, "#882941", 18);
+      else {
+        if (peak === 1)
+          for (const j of [-1, 1])
+            oval(
+              g,
+              u + j * 17,
+              v - 14 + Math.sin(time * 30) * 4,
+              13,
+              10,
+              "#c1f9ff",
+            );
+        if (peak === 2) line(g, u - 64, v, u, v, "#ed6a2f", 17);
+        if (peak === 4)
+          for (const j of [-1, 1])
+            oval(g, u + j * 15, v - 16, 11, 11, "#bf7856");
+        oval(
+          g,
+          u,
+          v,
+          23,
+          21,
+          peak === 1
+            ? "#ffcb52"
+            : peak === 2
+              ? "#ff8a36"
+              : peak === 3
+                ? "#eee7fe"
+                : "#d59765",
+        );
+        oval(
+          g,
+          u,
+          v,
+          peak === 3 ? 12 : 7,
+          9,
+          peak === 2 ? "#fff296" : "#372846",
+        );
+      }
+      text(
+        g,
+        ["abeja", "fuego", "ojo", "oso"][peak - 1],
+        u,
+        v - (hazard <= 1 ? 0 : 38),
+        22,
+      );
     }
+    text(
+      g,
+      names[peak - 1] + "  ·  ◆ " + words[order % 7] + "  ×" + streak,
+      360,
+      231,
+      21,
+      colors[order % 7],
+    );
+    for (const a of arcs)
+      if (!a.sink) text(g, words[a.ink], a.x + a.span * 0.5, y(a.h) - 125, 20);
     if (frost > 0) text(g, "❄ " + Math.ceil(frost), 620, 255, 28, "#8dfffc");
     else if (radio && warned) text(g, T.prismFlood, 360, 257, 29, "#ffde74");
     const tide = Math.min(886, y(sea));
     g.fillStyle = "#158dcddd";
     g.fillRect(0, tide, 720, 1000 - tide);
-    for (let x = 0; x <= 740; x += 38) oval(g, x, tide + 4 * Math.sin(time * 5 + x), 22, 9, "#82e7ff");
+    for (let x = 0; x <= 740; x += 38)
+      oval(g, x, tide + 4 * Math.sin(time * 5 + x), 22, 9, "#82e7ff");
     slab(g, 0, 162, 720, 52, "#112744", 0);
     text(g, "▲ " + peak + " / " + peaks, 103, 189);
     text(g, high + " / " + tiers, 354, 189);
@@ -542,24 +785,92 @@ export function prism(c: GameCtx, radio = false) {
       24,
       hero.h - sea < 120 ? "#ff9770" : "#a1fffc",
     );
+    if (bonus > 0) {
+      slab(g, 0, 226, 720, 640, "#0f1939", 28);
+      for (let j = 0; j < 9; j++) {
+        const x = 40 + 80 * j;
+        slab(g, x - 35, 235, 70, 555, "#192d51", 26);
+        line(g, x, 323, x, 716, "#2b7393", 14);
+        oval(g, x, 380 + ((time * 223 + j * 76) % 310), 6, 31, "#78dfee");
+      }
+      slab(g, 12, 654, 696, 117, "#285a77", 21);
+      line(g, 26, 655, 692, 655, "#a7ffe0", 10);
+      text(g, "SECRETO   " + Math.ceil(bonus) + " s", 360, 320, 32);
+      slab(g, 160, 363, 400, 64, "#12203b", 18);
+      text(
+        g,
+        words[roomColor] + "  ·  " + treasure + "/3",
+        360,
+        395,
+        34,
+        colors[roomColor],
+      );
+      for (let i = 0; i < 3; i++) {
+        const x = jewel(i),
+          v = 554 + 7 * Math.sin(time * 4 + i);
+        g.save();
+        g.translate(x, v);
+        g.rotate(Math.PI / 4);
+        slab(g, -27, -27, 54, 54, colors[i], 8);
+        slab(g, -21, -21, 26, 14, "#ffffff99", 4);
+        g.restore();
+        text(g, words[i], x, 486, 22);
+      }
+      runner(g, hero.x, 652, time, "#ffe37e");
+    }
     const keys = ["←", "→", "↓", "↑", "🌈"];
     for (let i = 0; i < 5; i++) {
-      glass(g, 7 + 142 * i, 885, 135, 108, i === 4 && stone >= 0 ? "#ddae62" : i === 3 ? "#227779" : "#294670");
+      glass(
+        g,
+        7 + 142 * i,
+        885,
+        135,
+        108,
+        i === 4 && stone >= 0 ? "#ddae62" : i === 3 ? "#227779" : "#294670",
+      );
       text(g, keys[i], 74 + i * 142, 936, 48);
     }
     if (clear || retry) {
       slab(g, 120, 390, 480, 85, "#14203b");
-      text(g, clear ? (order >= 7 ? "🌈  SUMMIT  🌈" : "SUMMIT") : "TRY AGAIN", 360, 432, 30);
+      text(
+        g,
+        clear ? (order >= 7 ? "🌈  SUMMIT  🌈" : "SUMMIT") : "TRY AGAIN",
+        360,
+        432,
+        30,
+      );
     }
   }
-  onSurge(c, () => { sea-=125; frost=8; });
+  onSurge(c, () => {
+    sea -= 125;
+    frost = 8;
+  });
   return {
     update: tick,
     draw,
     solve: pilot,
+    hint() {
+      c.hintOn = true;
+      c.assisted = true;
+    },
     act: cast,
     dir: input,
     down(p: Pt) {
+      if (p.y < 875 && bonus > 0) {
+        held = p.x > hero.x ? 1 : -1;
+        return;
+      }
+      if (
+        p.y < 875 &&
+        door &&
+        !secret &&
+        stone === 2 &&
+        Math.abs(p.x - entrance()) < 60 &&
+        Math.abs(p.y - y(land[2].h) + 60) < 80
+      ) {
+        cave();
+        return;
+      }
       if (p.y < 875) {
         hero.face = p.x > hero.x ? 1 : -1;
         cast();
@@ -576,6 +887,13 @@ export function prism(c: GameCtx, radio = false) {
       held = 0;
     },
     dbg: () => ({
+      secret,
+      bonus,
+      door,
+      roomColor,
+      treasure,
+      order,
+      shortcut,
       hero,
       land,
       arcs,

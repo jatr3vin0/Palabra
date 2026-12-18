@@ -774,3 +774,13 @@ The three-tile walk, cascades, pepper and two kitchens exist. Ladders sit two co
 Ladder tops flash before release. Climbers below are crushed, climbers above ride and stepping clear works. Collision now uses the rider’s actual height. A loss releases the spawn route. Three-layer chains grant brief protection. Correct orders bank up to two emergency pepper charges and a short final ticket reopens the pass. Kept the tile crossing, snacks and two shifts.
 
 The first two builds each lost a level-three campaign after five correct deliveries. Both attempts are preserved. The final build passed 60 campaigns, 100 pointer cases, nine fixture groups including 100 mixed kitchens, three preview sizes and a fresh 3/3 bot in 52 seconds. No new spoken lines. The warning is visual. Cascade pitch and finger comfort remain human checks.
+
+### Puentes de luz pre-change audit
+
+Four islands combine climbing, patrols, rising water and a moving weak point. The secret currently teleports to a flat screen with one center pickup. There is no waterfall door and the main hazard continues during the detour. A wrong gem can be left behind and a summit can be cleared below quota. Check a deliberate entrance, movement and color rewards in the room, timeout, return to the checkpoint and word recovery.
+
+### Puentes de luz results
+
+A collapsed arc reveals a waterfall door. Enter to chase three called colors for escalating coins and a spring. Island hazards pause in the vault. A missed gem now repeats, carries up the route and must be cleared before the final summit. Kept the timed tide, climbing arcs and moving weak point. Added visible hazard names and a call for the shortcut crab.
+
+Reused El cangrejo and ¡Cuidado! with no new spoken lines. Four additional level-one and level-ten routes entered the room, reached all three colors, exited and won. The checks also include seven fixtures with 100 mixed climbs, 60 campaigns, 100 pointer cases, three preview sizes and the fresh 3/3 bot in 60 seconds. Timing and discoverability still need human play.

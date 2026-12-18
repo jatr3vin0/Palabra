@@ -103,7 +103,7 @@ export const lessons = {
   arcoiris: [
     "Cast a rainbow, climb it and jump onto the next ledge.",
     "Collect the matching gem",
-    "The right gem slows the danger. Climb above the tide and drop arcs on the guardian.",
+    "Collapse an arc at secreto, enter the falls and chase the called colors. Drop arcs on the guardian.",
   ],
   nieve: [
     "Fire until an enemy turns into a snowball, then push it into the others.",
