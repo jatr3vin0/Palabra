@@ -81,7 +81,7 @@ export function table(c: GameCtx, radio = false) {
     clear = 0,
     chain = 0,
     launches = 0;
-  const quota = 5 + Math.floor(level / 4),
+  const quota = level === 1 ? 4 : 5 + Math.floor(level / 4),
     banks = 8;
   let rescued = false;
   let call: Round | undefined,
