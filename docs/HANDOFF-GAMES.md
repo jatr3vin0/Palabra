@@ -155,7 +155,7 @@ The transferred games aventura, carrera, deletrea, frases, parejas, conecta, ban
 | escalada | bot-pass | 3/3 in 46s · Altitude calls, steering, flight gear, gravity and retry net across ten levels |
 | carriles | bot-pass | 8/8 in 34s · Speed-scaled gates |
 | invasores | bot-pass | 9/9 in 31s · Marching ranks and keyboard aim |
-| honda | bot-pass | 9/9 in 32s · Fixed-step arc and one prompt per layout |
+| honda | bot-pass | 2/2 in 42s · Material goals, trajectory banners and clean-shot stars |
 | comecocos | bot-pass | 8/8 in 38s · Clear entries and buffered turns |
 | vuelo | bot-pass | 3/3 in 72s · Beat timing, collision materials, feather retries and night transitions across ten levels |
 | ahorcado | bot-pass | 8/8 in 33s · Large letter rack and staged pictures |

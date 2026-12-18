@@ -16,7 +16,7 @@ export const honda: GameDef = {
     es: "Arrastra y suelta. La torre nombrada devuelve tu tiro.",
     en: "Pull back and release. The named tower refunds your shot.",
   },
-  make: (c) => guided(c,"honda",()=>cascade(c, true)),
+  make: (c) => guided(c, "honda", () => cascade(c, true)),
 };
 const ax = 163,
   ay = 727,
@@ -31,7 +31,14 @@ type Piece = Pt & {
   hp: number;
 };
 type Orb = Pt & { vx: number; vy: number };
-function label(g: G, t: string, x: number, y: number, size = 27, col = "#fff8da") {
+function label(
+  g: G,
+  t: string,
+  x: number,
+  y: number,
+  size = 27,
+  col = "#fff8da",
+) {
   g.fillStyle = col;
   g.font = "900 " + size + "px system-ui";
   g.textAlign = "center";
@@ -70,17 +77,62 @@ export function cascade(c: GameCtx, radio = false) {
     unlock = false,
     first = -1,
     medal = 0,
-    cross = false;
+    cross = false,
+    penalized = false,
+    blocked = false,
+    called = false,
+    activated = false;
+  const banners = [
+    { x: 252, y: 430, name: "arriba" },
+    { x: 235, y: 687, name: "abajo" },
+    { x: 417, y: 366, name: "lejos" },
+  ];
+  let sign = -1,
+    goalKind = 0,
+    goalVerb = 0,
+    prior = false;
+  const material = (p: Piece) =>
+    p.kind === "wood" ? 0 : p.kind === "cap" ? 1 : p.kind === "stone" ? 2 : -1;
+  function earn(bit: number, x: number, y: number) {
+    if (medal & bit) return;
+    medal |= bit;
+    c.fx.burst(x, y, "#ffde68", 19);
+    c.fx.popup(x, y - 45, "★", "#ffe080");
+  }
+  function collect(a: Orb) {
+    if (unlock) return;
+    for (let i = 0; i < banners.length; i++) {
+      const b = banners[i];
+      if (Math.abs(a.x - b.x) > 43 || Math.abs(a.y - b.y) > 21) continue;
+      sign = i;
+      unlock = true;
+      reveal = 8;
+      c.sfx("good");
+      c.fx.burst(b.x, b.y, "#6affef", 20);
+      c.fx.popup(b.x, b.y - 37, b.name + " +8", "#9fffea");
+      break;
+    }
+  }
   const split: Orb[] = [];
   const open = () => clock % 3 < 2.12;
   function make() {
-    call = radio && c.progress < Math.ceil((stage * c.goal) / 5) ? c.round(2) : undefined;
+    called = blocked = prior = false;
+    goalKind = (level + stage) % (stage === 1 ? 2 : 3);
+    goalVerb = (level + stage - 2) % 4;
+    if (!retry || !call)
+      call =
+        radio && c.progress < Math.ceil((stage * c.goal) / 5)
+          ? c.round(2)
+          : undefined;
     pieces.length = bits.length = split.length = 0;
     gold = false;
     medal = 0;
     clock = 0;
     wind = stage < 3 ? 0 : stage % 2 ? 44 : -55;
-    if (radio && wind) c.say(wind > 0 ? T.windRightH : T.windLeftH);
+    if (radio) {
+      if (retry && call) c.say(call.target.es);
+      if (wind) c.say(wind > 0 ? T.windRightH : T.windLeftH);
+    }
     orb = handle = undefined;
     cool = clear = 0;
     stock = level >= 7 ? 5 : 6;
@@ -89,7 +141,17 @@ export function cascade(c: GameCtx, radio = false) {
       const x = 357 + 130 * col;
       let y = ground;
       function add(kind: Piece["kind"], w: number, h: number) {
-        pieces.push({ x, y: y - h / 2, w, h, kind, hp: kind === "stone" ? 2 : 1, col, vy: 0, vx: 0 });
+        pieces.push({
+          x,
+          y: y - h / 2,
+          w,
+          h,
+          kind,
+          hp: kind === "stone" ? 2 : 1,
+          col,
+          vy: 0,
+          vx: 0,
+        });
         y -= h;
       }
       const count = [
@@ -100,7 +162,12 @@ export function cascade(c: GameCtx, radio = false) {
         [2, 4, 4],
       ][stage - 1][(col + level + 1) % 3];
       if (stage > 2 && col === 0) add("stone", 112, 42);
-      for (let j = 0; j < count; j++) add(j === 0 && stage > 1 && col === level % 3 ? "stone" : "wood", 78, 79);
+      for (let j = 0; j < count; j++)
+        add(
+          j === 0 && stage > 1 && col === level % 3 ? "stone" : "wood",
+          78,
+          79,
+        );
       add("cap", 111, 29);
       add("gem", 58, 58);
       if (stage >= 3 && col === (level + stage) % 3) add("stone", 95, 52);
@@ -120,45 +187,80 @@ export function cascade(c: GameCtx, radio = false) {
     a.vy += dt * 1122;
   }
   function hit(a: Orb) {
-    return pieces.find((p) => p.hp > 0 && Math.abs(p.x - a.x) < p.w / 2 + 15 && Math.abs(p.y - a.y) < p.h / 2 + 15);
+    return pieces.find(
+      (p) =>
+        p.hp > 0 &&
+        Math.abs(p.x - a.x) < p.w / 2 + 15 &&
+        Math.abs(p.y - a.y) < p.h / 2 + 15,
+    );
   }
   function breakPiece(p: Piece, force = 1) {
-    if (!p.hp) return;
+    if (!p.hp || (call && p.col < 2)) return;
     p.hp = Math.max(0, p.hp - force);
     if (!p.hp) {
+      if (material(p) === goalKind) earn(1, p.x, p.y);
+      if (verb === goalVerb && (activated || verb === 0)) earn(2, p.x, p.y);
       c.fx.burst(p.x, p.y, p.kind === "gem" ? "#53fff7" : "#ffdd86", 12);
-      for (let j = -2; j <= 2; j++) bits.push({ x: p.x, y: p.y, vx: j * 81, vy: -88 - j * j * 29 });
+      for (let j = -2; j <= 2; j++)
+        bits.push({ x: p.x, y: p.y, vx: j * 81, vy: -88 - j * j * 29 });
     }
   }
   function collide(p: Piece) {
-    if (call && p.kind === "gem" && !open() && !wild) {
+    if (blocked || p.hp <= 0) return;
+    if (call && p.col < 2 && p.kind === "gem" && !open() && !wild) {
+      blocked = true;
       c.sfx("bad");
+      c.fx.burst(p.x, p.y, "#b39bff", 9);
       return;
     }
-    if (first === -1) first = p.col;
-    if (p.kind === (stage < 3 ? "wood" : "stone")) medal |= 1;
-    if (verb === 2) medal |= 2;
+    const clean = first === -1;
+    if (clean) first = p.col;
     if (call && p.col < 2) {
       const w = call.target,
         ok = call.options[p.col] === w;
-      c.answer(ok, p.x, p.y, undefined, true);
+      c.answer(ok, p.x, p.y, w, true);
       c.setPrompt({ say: w.es, es: w.es, en: w.en, emoji: w.emoji });
-      if (ok) {
+      if (!ok) {
+        penalized = blocked = true;
+        c.fx.burst(p.x, p.y, "#ff4559", 26);
+        return;
+      }
+      call = undefined;
+      if (clean) {
         stock++;
         refunds++;
         gold = p.kind === "gem";
-        if (gold) medal |= 4;
-        boost = true;
+        if (gold) earn(4, p.x, p.y);
       }
-      call = undefined;
+      boost = true;
+    } else if (!call && clean && p.kind === "gem") {
+      gold = true;
+      earn(4, p.x, p.y);
+    }
+    if (!prior && material(p) >= 0) {
+      prior = true;
+      if (material(p) === goalKind) {
+        c.extraCoins += 2;
+        c.fx.popup(p.x, p.y - 79, materials[goalKind] + " +2", "#b0fff7");
+      }
     }
     if (p.kind === "gem") direct++;
     breakPiece(p, boost || wild || (verb === 0 && p.kind === "stone") ? 2 : 1);
     if (verb === 2 || wild) {
-      for (const q of pieces) if (q.hp && Math.hypot(q.x - p.x, q.y - p.y) < 137 && q.kind !== "gem") breakPiece(q, 2);
+      c.fx.burst(p.x, p.y, "#ff733a", 35);
+      for (const q of pieces)
+        if (
+          q.hp &&
+          Math.hypot(q.x - p.x, q.y - p.y) < (q.kind === "wood" ? 184 : 132) &&
+          q.kind !== "gem"
+        )
+          breakPiece(q, q.kind === "stone" && !wild ? 1 : 2);
     }
     if (verb === 0 && p.kind === "cap") c.extraCoins++;
-    if (boost) for (const b of pieces) if (b.kind !== "gem" && Math.hypot(b.x - p.x, b.y - p.y) < 145) breakPiece(b);
+    if (boost)
+      for (const b of pieces)
+        if (b.kind !== "gem" && Math.hypot(b.x - p.x, b.y - p.y) < 145)
+          breakPiece(b);
     c.sfx("pop");
   }
   function settle(dt: number) {
@@ -169,7 +271,12 @@ export function cascade(c: GameCtx, radio = false) {
       let floor = ground,
         base: Piece | undefined;
       for (const a of pieces)
-        if (a.hp && a.y > p.y && Math.abs(p.x - a.x) < (p.w + a.w) / 2 && a.y - a.h / 2 < floor) {
+        if (
+          a.hp &&
+          a.y > p.y &&
+          Math.abs(p.x - a.x) < (p.w + a.w) / 2 &&
+          a.y - a.h / 2 < floor
+        ) {
           floor = a.y - a.h / 2;
           base = a;
         }
@@ -183,7 +290,13 @@ export function cascade(c: GameCtx, radio = false) {
             if (radio) c.say(T.chainH);
           }
           if (!cross && p.col < 2) {
-            const q = pieces.find((z) => z.col === p.col + 1 && z.kind === "wood" && z.hp && Math.abs(z.y - p.y) < 98);
+            const q = pieces.find(
+              (z) =>
+                z.col === p.col + 1 &&
+                z.kind === "wood" &&
+                z.hp &&
+                Math.abs(z.y - p.y) < 98,
+            );
             if (q) {
               breakPiece(q);
               cross = true;
@@ -193,7 +306,13 @@ export function cascade(c: GameCtx, radio = false) {
           }
           breakPiece(p);
           c.sfx("jump");
-        } else if (p.vy > 340 && base && base.kind === "wood" && p.kind === "cap") breakPiece(base);
+        } else if (
+          p.vy > 340 &&
+          base &&
+          base.kind === "wood" &&
+          p.kind === "cap"
+        )
+          breakPiece(base);
         p.vy = 0;
       }
     }
@@ -202,7 +321,7 @@ export function cascade(c: GameCtx, radio = false) {
     if (c.over || clear || cool || orb || !stock) return;
     verb = chosen;
     wild = gold;
-    gold = cross = false;
+    gold = cross = penalized = blocked = activated = false;
     first = -1;
     unlock = false;
     orb = ball(p);
@@ -215,10 +334,13 @@ export function cascade(c: GameCtx, radio = false) {
   }
   function act() {
     if (orb && !boost) {
+      activated = true;
       boost = true;
-      if (verb === 3 || wild) for (const d of [-1, 1]) split.push({ ...orb, vy: orb.vy + d * 217 });
+      if (verb === 3 || wild)
+        for (const d of [-1, 1]) split.push({ ...orb, vy: orb.vy + d * 217 });
       if (verb === 2 || wild)
-        for (const p of pieces) if (p.hp && Math.hypot(orb.x - p.x, orb.y - p.y) < 117) collide(p);
+        for (const p of pieces)
+          if (p.hp && Math.hypot(orb.x - p.x, orb.y - p.y) < 117) collide(p);
       if (verb === 1 || verb === 0) orb.vy += 380;
       c.sfx("jump");
     } else shoot(aim);
@@ -228,6 +350,10 @@ export function cascade(c: GameCtx, radio = false) {
     dt *= c.speed;
     clock += dt;
     reveal -= dt;
+    if (!called && radio && clock >= (wind ? 3.6 : 1.85)) {
+      called = true;
+      c.say(materials[goalKind]);
+    }
     if (clear) {
       clear = Math.max(0, clear - dt);
       if (!clear) {
@@ -256,11 +382,7 @@ export function cascade(c: GameCtx, radio = false) {
       if (orb) {
         age += d;
         project(orb, d);
-        if (!unlock && Math.abs(orb.x - 269) < 19 && Math.abs(orb.y - 501) < 122) {
-          unlock = true;
-          reveal = 8;
-          c.sfx("good");
-        }
+        collect(orb);
         const p = hit(orb);
         if (p) collide(p);
         if (p || orb.y > ground || orb.x > 752 || age > 2.25) {
@@ -273,14 +395,18 @@ export function cascade(c: GameCtx, radio = false) {
     if (cool) {
       cool = Math.max(0, cool - dt);
       if (!cool) {
-        if (!pieces.some((p) => p.hp && p.kind === "gem")) {
+        if (!call && !pieces.some((p) => p.hp && p.kind === "gem")) {
           clear = 1.45;
-          c.extraCoins += stock + Number(!!(medal & 1)) + Number(!!(medal & 2)) + Number(!!(medal & 4));
+          c.extraCoins +=
+            stock +
+            Number(!!(medal & 1)) +
+            Number(!!(medal & 2)) +
+            Number(!!(medal & 4));
           c.sfx("good");
         } else if (!stock) {
           retry = true;
           clear = 1.4;
-          c.hurt(ax, ay);
+          if (!penalized) c.hurt(ax, ay);
         }
       }
     }
@@ -291,25 +417,42 @@ export function cascade(c: GameCtx, radio = false) {
       chosen = (chosen + 1) % 4;
       return;
     }
-    if (d === "left" || d === "right") aim.x = clamp(aim.x + (d === "left" ? -5 : 5), 15, 152);
+    if (d === "left" || d === "right")
+      aim.x = clamp(aim.x + (d === "left" ? -5 : 5), 15, 152);
     else aim.y = clamp(aim.y + (d === "up" ? 5 : -5), ay - 30, ay + 155);
   }
   function solve() {
     if (clear || cool || orb || c.over) return;
     let best = -Infinity,
       choice: Pt | undefined;
-    const remaining = new Set(pieces.filter((p) => p.hp && p.kind === "gem").map((p) => p.col));
+    const remaining = new Set(
+      pieces.filter((p) => p.hp && p.kind === "gem").map((p) => p.col),
+    );
     for (let x = 20; x < 151; x += 5)
       for (let y = 712; y < 884; y += 5) {
         const a = ball({ x, y });
-        for (let i = 0; i < 175 && a.x < 742 && a.y < ground; i++) {
-          project(a, 1 / 94);
+        for (let i = 0; i < 330 && a.x < 742 && a.y < ground; i++) {
+          project(a, 1 / 155);
           const p = hit(a);
           if (!p) continue;
+          if (call && p.col < 2 && call.options[p.col] !== call.target) break;
+          if (
+            call &&
+            p.kind === "gem" &&
+            (clock + (i + 1) / 155) % 3 >= 2.02 &&
+            !gold
+          )
+            break;
           const value =
             (call && call.options[p.col] === call.target ? 400 : 0) +
             (remaining.has(p.col) ? 200 : 0) +
-            (p.kind === "wood" ? 55 : p.kind === "cap" ? 33 : p.kind === "gem" ? 22 : 0) -
+            (p.kind === "wood"
+              ? 55
+              : p.kind === "cap"
+                ? 33
+                : p.kind === "gem"
+                  ? 22
+                  : 0) -
             Math.abs(p.y - a.y) * 0.2 -
             Math.abs(i - 63) * 0.09;
           if (value > best) {
@@ -319,7 +462,7 @@ export function cascade(c: GameCtx, radio = false) {
           break;
         }
       }
-    shoot(choice ?? aim);
+    if (choice) shoot(choice);
   }
   function draw(g: G) {
     const grad = g.createLinearGradient(0, 0, 0, ground);
@@ -330,7 +473,8 @@ export function cascade(c: GameCtx, radio = false) {
     g.fillRect(0, 0, 720, 1000);
     horizon(g, c);
     oval(g, 548, 388, 95, 95, "#ffdc8d");
-    for (let i = 0; i < 8; i++) oval(g, i * 126 - 65, 929, 174, 205 + 118 * Math.sin(i * 4), "#9c595f");
+    for (let i = 0; i < 8; i++)
+      oval(g, i * 126 - 65, 929, 174, 205 + 118 * Math.sin(i * 4), "#9c595f");
     g.fillStyle = "#402b49";
     g.fillRect(0, ground, 720, 120);
     line(g, 0, ground, 720, ground, "#f4c876", 10);
@@ -340,12 +484,56 @@ export function cascade(c: GameCtx, radio = false) {
       if (kind === "gem") {
         oval(g, x, y, 28, 28, "#134462");
         ring(g, x, y, 25, "#59ffef");
-        label(g, call && !open() && p.col < 2 ? "🔒" : "◆", x, y, 29, "#9affff");
+        if (call && p.col < 2) {
+          const phase = (clock * Math.PI * 2) / 3;
+          line(
+            g,
+            x + 34 * Math.cos(phase),
+            y + 34 * Math.sin(phase),
+            x + 34 * Math.cos(phase + 0.6),
+            y + 34 * Math.sin(phase + 0.6),
+            open() ? "#61ffcf" : "#ff708f",
+            7,
+          );
+        }
+        label(
+          g,
+          call && !open() && p.col < 2 ? "🔒" : "◆",
+          x,
+          y,
+          29,
+          "#9affff",
+        );
       } else {
-        slab(g, x - w / 2, y - h / 2, w, h, kind === "stone" ? "#516079" : "#843f31", 6);
-        slab(g, x - w / 2 + 5, y - h / 2 + 5, w - 10, h - 11, kind === "stone" ? "#8893ae" : "#e79752", 4);
-        if (kind === "wood") for (const j of [-1, 1]) line(g, x - 28, y + j * 29, x + 28, y - j * 29, "#ffbe74", 8);
-        label(g, materials[kind === "wood" ? 0 : kind === "cap" ? 1 : 2], x, y, 15, "#201a38");
+        slab(
+          g,
+          x - w / 2,
+          y - h / 2,
+          w,
+          h,
+          kind === "stone" ? "#516079" : "#843f31",
+          6,
+        );
+        slab(
+          g,
+          x - w / 2 + 5,
+          y - h / 2 + 5,
+          w - 10,
+          h - 11,
+          kind === "stone" ? "#8893ae" : kind === "cap" ? "#83ebff" : "#e79752",
+          4,
+        );
+        if (kind === "wood")
+          for (const j of [-1, 1])
+            line(g, x - 28, y + j * 29, x + 28, y - j * 29, "#ffbe74", 8);
+        label(
+          g,
+          materials[kind === "wood" ? 0 : kind === "cap" ? 1 : 2],
+          x,
+          y,
+          15,
+          "#201a38",
+        );
       }
     }
     if (call)
@@ -353,11 +541,15 @@ export function cascade(c: GameCtx, radio = false) {
         const gem = pieces.find((p) => p.col === i && p.kind === "gem")!;
         const y = gem.y - 147;
         line(g, gem.x, y + 42, gem.x, gem.y - 32, "#fff5cd", 4);
-        c.item(g, w, call!.mode, gem.x, y, 100, { hl: +(c.hintOn && w === call!.target) });
+        c.item(g, w, call!.mode, gem.x, y, 100, {
+          hl: +(c.hintOn && w === call!.target),
+        });
       });
-    for (const a of bits) if (a.y < ground) slab(g, a.x, a.y, 12, 11, "#ffbf79", 3);
+    for (const a of bits)
+      if (a.y < ground) slab(g, a.x, a.y, 12, 11, "#ffbf79", 3);
     line(g, ax, ground, ax, ay + 63, "#4d2931", 28);
-    for (const j of [-1, 1]) line(g, ax, ay + 70, ax + j * 36, ay, "#633630", 21);
+    for (const j of [-1, 1])
+      line(g, ax, ay + 70, ax + j * 36, ay, "#633630", 21);
     if (!orb && !cool && !clear) {
       const p = handle ?? aim;
       for (const j of [-1, 1]) line(g, ax + j * 36, ay, p.x, p.y, "#4b2458", 9);
@@ -381,27 +573,57 @@ export function cascade(c: GameCtx, radio = false) {
       label(g, verbs[i], 91 + i * 177, 945, 21);
     }
     for (const s of split) oval(g, s.x, s.y, 16, 16, "#ff8647");
-    label(g, "arriba", 269, 501, 19);
-    label(
-      g,
-      (wind ? (wind > 0 ? T.windRightH : T.windLeftH) : "") +
-        " " +
-        (gold ? "🟡" : "") +
-        " " +
-        [1, 2, 4].map((i) => (medal & i ? "★" : "☆")).join(""),
-      360,
-      249,
-      20,
-    );
+    for (let i = 0; i < banners.length; i++) {
+      const b = banners[i];
+      slab(
+        g,
+        b.x - 42,
+        b.y - 17,
+        84,
+        34,
+        sign === i && reveal > 0 ? "#147264" : "#572851",
+        9,
+      );
+      label(g, b.name, b.x, b.y, 19);
+    }
+    slab(g, 27, 229, 666, 44, "#20243e", 13);
+    for (let i = 0; i < 3; i++) {
+      const text =
+        i === 0 ? materials[goalKind] : i === 1 ? verbs[goalVerb] : "◆";
+      label(
+        g,
+        (medal & (1 << i) ? "★ " : "☆ ") + text,
+        146 + 214 * i,
+        251,
+        22,
+        medal & (1 << i) ? "#ffdd61" : "#ffffff",
+      );
+    }
+    if (wind) label(g, wind > 0 ? T.windRightH : T.windLeftH, 362, 292, 19);
+    if (gold) ring(g, ax, ay, 36, "#ffdb49");
+    if (reveal > 0) label(g, "⋯ " + Math.ceil(reveal), 99, 369, 24, "#b8fffc");
     if (wind)
-      for (let i = 0; i < 5; i++) label(g, "🍃", (720 + ((120 * i + clock * wind) % 720)) % 720, 300 + i * 45, 17);
+      for (let i = 0; i < 5; i++)
+        label(
+          g,
+          "🍃",
+          (720 + ((120 * i + clock * wind) % 720)) % 720,
+          300 + i * 45,
+          17,
+        );
     if (call) label(g, open() ? call.target.es : "🔒", 150, 320, 20);
   }
-  onSurge(c, () => { wind=0; stock+=2; });
+  onSurge(c, () => {
+    wind = 0;
+    stock += 2;
+  });
   return {
     draw,
     update,
     solve,
+    hint() {
+      c.say(call?.target.es ?? materials[goalKind]);
+    },
     act,
     dir,
     down(p: Pt) {
@@ -425,6 +647,30 @@ export function cascade(c: GameCtx, radio = false) {
         handle = undefined;
       }
     },
-    dbg: () => ({ stock, refunds, stage, spent, chain, direct, orb, aim, cool, clear, retry, pieces }),
+    dbg: () => ({
+      word: call?.target.es,
+      target: call ? call.options.indexOf(call.target) : -1,
+      medal,
+      chosen,
+      wind,
+      goalKind,
+      goalVerb,
+      sign,
+      reveal,
+      gold,
+      blocked,
+      stock,
+      refunds,
+      stage,
+      spent,
+      chain,
+      direct,
+      orb,
+      aim,
+      cool,
+      clear,
+      retry,
+      pieces,
+    }),
   };
 }
