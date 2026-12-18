@@ -15,7 +15,7 @@ export const bombas: GameDef = {
     es: "Atrae guardianes con chispas. Busca la herramienta indicada y escapa.",
     en: "Lure guards with sparks. Retrieve the named tool and escape.",
   },
-  make: (c) => guided(c,"bombas",()=>vault(c, true)),
+  make: (c) => guided(c, "bombas", () => vault(c, true)),
 };
 const N = 81,
   X = (p: number) => 72 + 72 * (p % 9),
@@ -33,8 +33,22 @@ function adj(p: number, d: number) {
     return -1;
   return p + [-1, -9, 9, 1][d];
 }
-type Seed = { pos: number; wait: number; size: number; dir?: number; kicked?: boolean; delay?: number };
-type Mask = { pos: number; prev: number; delay: number; slide: number; kind: number; gone: boolean };
+type Seed = {
+  pos: number;
+  wait: number;
+  size: number;
+  dir?: number;
+  kicked?: boolean;
+  delay?: number;
+};
+type Mask = {
+  pos: number;
+  prev: number;
+  delay: number;
+  slide: number;
+  kind: number;
+  gone: boolean;
+};
 function label(g: G, t: string, x: number, y: number, size = 26, col = "#fff") {
   g.textAlign = "center";
   g.textBaseline = "middle";
@@ -95,15 +109,21 @@ export function vault(c: GameCtx, radio = false) {
     ringStep = 10,
     trap = false,
     perfect = true;
+  const need = () => radio && c.progress < Math.ceil((c.goal * stage) / stages);
+  const color = () => (stage === 1 ? T.powerRed : T.powerBlue);
   function deliver() {
     if (
       !radio ||
       c.progress >= c.goal ||
-      (tool >= Math.ceil((c.goal - c.progress + tool) / (stages - stage + 1)) && stage < stages)
+      (tool >= Math.ceil((c.goal - c.progress + tool) / (stages - stage + 1)) &&
+        stage < stages)
     )
       return;
     slots = tool === 0 ? [2, 18] : tool === 1 ? [24, 56] : [58, 22];
-    if (slots.some((i) => Math.abs(X(pos) - X(i)) + Math.abs(Y(pos) - Y(i)) < 130)) return;
+    if (
+      slots.some((i) => Math.abs(X(pos) - X(i)) + Math.abs(Y(pos) - Y(i)) < 130)
+    )
+      return;
     call = c.round(2);
   }
   function collect() {
@@ -115,14 +135,14 @@ export function vault(c: GameCtx, radio = false) {
     c.answer(ok, X(pos), Y(pos), undefined, true);
     c.setPrompt({ es: w.es, en: w.en, emoji: w.emoji, say: w.es });
     protect = ok;
-    if(ok) capacity=2;
+    if (ok) capacity = Math.min(4, capacity + 1);
     if (ok) {
       kick = true;
       left += 9;
       c.fx.burst(X(pos), Y(pos), "#8af8fb", 12);
     }
     call = undefined;
-    tool++;
+    if (ok) tool++;
     wait = 3;
   }
   function setup() {
@@ -135,8 +155,8 @@ export function vault(c: GameCtx, radio = false) {
     tool = 0;
     wait = 0;
     protect = false;
-    deliver();
     pos = prev = 0;
+    deliver();
     walk = 0;
     hold = tap = -1;
     blink = 1.4;
@@ -152,10 +172,20 @@ export function vault(c: GameCtx, radio = false) {
       const x = p % 9,
         r = Math.floor(p / 9);
       if (x % 2 && r % 2) wall[p] = 1;
-      else if (p > 10 && x > 0 && x < 8 && (p * 31 + stage * 13 + level * 7 + r * 5) % 11 < 3) wall[p] = 2;
+      else if (
+        p > 10 &&
+        x > 0 &&
+        x < 8 &&
+        (p * 31 + stage * 13 + level * 7 + r * 5) % 11 < 3
+      )
+        wall[p] = 2;
     }
     for (const p of [3, 27, exit, 42]) wall[p] = 2;
-    for (const p of [11, 19, 20, 21, 22, 23, 24, 25, 55, 56, 57, 58, 59, 60, 61, 29, 38, 47, 33, 51]) wall[p] = 0;
+    for (const p of [
+      11, 19, 20, 21, 22, 23, 24, 25, 55, 56, 57, 58, 59, 60, 61, 29, 38, 47,
+      33, 51,
+    ])
+      wall[p] = 0;
     prize[3] = 1;
     wall[42] = 2;
     prize[42] = 3;
@@ -167,7 +197,14 @@ export function vault(c: GameCtx, radio = false) {
     for (let i = 0; i < 2 + Number(stage === 2) + Number(level >= 6); i++) {
       const p = start[i];
       wall[p] = 0;
-      masks.push({ pos: p, prev: p, delay: 1 + i * 0.5, slide: 0, kind: i % 3, gone: false });
+      masks.push({
+        pos: p,
+        prev: p,
+        delay: 1 + i * 0.5,
+        slide: 0,
+        kind: i % 3,
+        gone: false,
+      });
     }
   }
   setup();
@@ -207,7 +244,14 @@ export function vault(c: GameCtx, radio = false) {
         return;
       }
     }
-    if (retry || clear || c.over || seeds.length >= capacity || seeds.some((s) => s.pos === pos)) return;
+    if (
+      retry ||
+      clear ||
+      c.over ||
+      seeds.length >= capacity ||
+      seeds.some((s) => s.pos === pos)
+    )
+      return;
     seeds.push({ pos, wait: 1.85, size: range });
     c.sfx("tick");
   }
@@ -226,11 +270,18 @@ export function vault(c: GameCtx, radio = false) {
         if (i === 42) remote = true;
         if (a.kicked && i === (stage === 1 ? 3 : 27)) {
           protect = true;
-          capacity = 2;
+          capacity = Math.min(4, capacity + 1);
         }
         if (!masks.length && i === 36 && !trap) {
           trap = true;
-          masks.push({ pos: i, prev: i, kind: 2, gone: false, slide: 0, delay: 1.6 });
+          masks.push({
+            pos: i,
+            prev: i,
+            kind: 2,
+            gone: false,
+            slide: 0,
+            delay: 1.6,
+          });
           glow[i] = 0;
         }
         c.fx.burst(X(i), Y(i), "#e19c5a", 7);
@@ -243,7 +294,8 @@ export function vault(c: GameCtx, radio = false) {
     });
     c.sfx("pop");
   }
-  const blocked = (p: number) => p < 0 || wall[p] || seeds.some((a) => a.pos === p);
+  const blocked = (p: number) =>
+    p < 0 || wall[p] || seeds.some((a) => a.pos === p);
   function hit(force = false) {
     if (retry || clear || (!force && blink > 0) || c.over) return;
     if (protect && !force) {
@@ -271,7 +323,9 @@ export function vault(c: GameCtx, radio = false) {
           (avoid ? blocked(t) : t < 0 || wall[t]) ||
           step[t] !== -1 ||
           (avoid &&
-            ((call && slots.includes(t) && call.options[slots.indexOf(t)] !== call.target) ||
+            ((call &&
+              slots.includes(t) &&
+              call.options[slots.indexOf(t)] !== call.target) ||
               glow[t] ||
               masks.some((a) => a.pos === t)))
         )
@@ -330,9 +384,30 @@ export function vault(c: GameCtx, radio = false) {
     left -= dt;
     if (left <= ringStep && ringStep > 0) {
       if (radio) c.say(numbers[ringStep]);
-      for (const i of [9 - ringStep + 1, 72 + ringStep - 2])
-        if (i !== exit && i > 0 && i < 80 && i !== pos && !masks.some((a) => a.pos === i) && !wall[i])
+      // Sweep the perimeter from opposite corners, keeping the door, spawn and orders reachable.
+      for (let k = 0; k < 3; k++) {
+        const n = (10 - ringStep) * 3 + k;
+        const i =
+          n < 8
+            ? n + 1
+            : n < 16
+              ? 8 + 9 * (n - 7)
+              : n < 24
+                ? 80 - (n - 15)
+                : 72 - 9 * (n - 23);
+        if (
+          i !== exit &&
+          i !== 1 &&
+          i !== 9 &&
+          i !== pos &&
+          !masks.some((a) => a.pos === i) &&
+          !slots.includes(i) &&
+          !wall[i]
+        ) {
           glow[i] = Math.max(left, 1);
+          c.fx.burst(X(i), Y(i), "#ff8147", 8);
+        }
+      }
       ringStep--;
     }
     for (const s of seeds)
@@ -353,7 +428,7 @@ export function vault(c: GameCtx, radio = false) {
     }
     walk = Math.max(0, walk - dt);
     if (!walk) {
-      if (!call && wait <= 0 && tool < 3) deliver();
+      if (!call && wait <= 0 && need()) deliver();
       collect();
       if (prize[pos]) {
         if (prize[pos] === 3) {
@@ -366,13 +441,14 @@ export function vault(c: GameCtx, radio = false) {
             if (wait < 1) c.say(T.vaultRange);
           }
         } else {
-          capacity = 2;
+          capacity = Math.min(4, capacity + 1);
           glove = true;
+          if (radio) c.say(color());
         }
         prize[pos] = 0;
         c.sfx("good");
       }
-      if (pos === exit && !masks.length && !glow[pos]) {
+      if (pos === exit && !masks.length && !glow[pos] && !need()) {
         if (perfect) c.extraCoins += 3;
         if (left >= 40) c.extraCoins++;
         clear = 1.4;
@@ -399,13 +475,24 @@ export function vault(c: GameCtx, radio = false) {
       if (a.delay <= 0) {
         paths(a.pos);
         const lure = seeds.find(
-          (s) => Math.abs(X(s.pos) - X(a.pos)) + Math.abs(Y(s.pos) - Y(a.pos)) <= 72 * (a.kind ? 3 : 5),
+          (s) =>
+            Math.abs(X(s.pos) - X(a.pos)) + Math.abs(Y(s.pos) - Y(a.pos)) <=
+            72 * (a.kind ? 3 : 5),
         );
         let d = step[lure?.pos ?? (a.kind === 2 ? (trail[2] ?? pos) : pos)];
-        if (!lure && a.kind === 1 && a.prev !== a.pos && Math.floor(time * 2) % 3 === 1) {
+        if (
+          !lure &&
+          a.kind === 1 &&
+          a.prev !== a.pos &&
+          Math.floor(time * 2) % 3 === 1
+        ) {
           const k = [0, 1, 2, 3].find((i) => {
             const j = adj(a.pos, i);
-            return j !== a.prev && !blocked(j) && [0, 1, 2, 3].some((v) => wall[adj(j, v)] === 1);
+            return (
+              j !== a.prev &&
+              !blocked(j) &&
+              [0, 1, 2, 3].some((v) => wall[adj(j, v)] === 1)
+            );
           });
           if (k !== undefined) d = k;
         }
@@ -444,7 +531,7 @@ export function vault(c: GameCtx, radio = false) {
         return;
       }
     }
-    if (!masks.length && !wall[exit] && step[exit] >= 0) {
+    if (!masks.length && !wall[exit] && step[exit] >= 0 && !need()) {
       tap = step[exit];
       return;
     }
@@ -459,7 +546,10 @@ export function vault(c: GameCtx, radio = false) {
         else if (wall[i] === 2) score = Math.min(score, i === exit ? -70 : 6);
       });
       if (score === Infinity) continue;
-      score += j * 0.44 + Math.abs(X(t) - X(exit)) / 174 + Math.abs(Y(t) - Y(exit)) / 174;
+      score +=
+        j * 0.44 +
+        Math.abs(X(t) - X(exit)) / 174 +
+        Math.abs(Y(t) - Y(exit)) / 174;
       if (score < best) {
         best = score;
         target = t;
@@ -475,7 +565,7 @@ export function vault(c: GameCtx, radio = false) {
     for (let i = 0; i < N; i++) {
       const x = X(i),
         y = Y(i);
-      slab(g, x - 35, y - 35, 70, 70, i % 2 ? tone(c,3) : "#10102a80", 8);
+      slab(g, x - 35, y - 35, 70, 70, i % 2 ? tone(c, 3) : "#10102a80", 8);
       if (wall[i] === 1) {
         slab(g, x - 33, y - 34, 66, 69, "#555b89");
         slab(g, x - 30, y - 32, 60, 51, "#8491bf");
@@ -483,19 +573,53 @@ export function vault(c: GameCtx, radio = false) {
       } else if (wall[i] === 2) {
         slab(g, x - 33, y - 33, 66, 66, "#bc7347");
         slab(g, x - 26, y - 26, 52, 52, "#763947");
-        for (const k of [-1, 1]) line(g, x - 23, y + k * 23, x + 23, y - k * 23, "#eea955", 9);
+        for (const k of [-1, 1])
+          line(g, x - 23, y + k * 23, x + 23, y - k * 23, "#eea955", 9);
         if (i === exit) {
           ring(g, x, y, 30, "#ffea87");
           slab(g, x - 26, y - 15, 52, 30, "#50234c");
           label(g, "salida", x, y, 19, "#fff8b2");
-        } else if (prize[i]) label(g, prize[i] === 3 ? "aquí" : prize[i] === 1 ? "📦" : "🛢️", x, y, 21);
+        } else if (prize[i])
+          label(
+            g,
+            prize[i] === 3 ? "aquí" : prize[i] === 1 ? "📦" : "🛢️",
+            x,
+            y,
+            21,
+          );
       } else if (i === exit) {
-        slab(g, x - 28, y - 31, 56, 62, masks.length ? "#82455b" : "#16b997");
-        label(g, masks.length ? "▥" : "➜", x, y, 36);
+        slab(
+          g,
+          x - 28,
+          y - 31,
+          56,
+          62,
+          masks.length || need() ? "#82455b" : "#16b997",
+        );
+        label(
+          g,
+          masks.length
+            ? "▥"
+            : need()
+              ? c.progress + "/" + Math.ceil((c.goal * stage) / stages)
+              : "➜",
+          x,
+          y,
+          36,
+        );
       } else if (prize[i])
-        label(g, prize[i] === 3 ? "📡" : prize[i] === 1 ? "🔥 fuego" : "💣 bomba", x, y, 14, "#ffdd73");
+        label(
+          g,
+          prize[i] === 3 ? "📡" : prize[i] === 1 ? "🔥 fuego" : "💣 bomba",
+          x,
+          y,
+          14,
+          "#ffdd73",
+        );
+      if (i === (stage === 1 ? 3 : 27) && wall[i])
+        label(g, stage === 1 ? T.boxV : T.barrelV, x, y - 21, 13);
       if (i === 36 && wall[i]) label(g, "⚠", x, y, 21);
-      if (i === (stage === 1 ? 22 : 58)) label(g, stage === 1 ? "rojo" : "azul", x, y, 18);
+      if (i === (stage === 1 ? 22 : 58)) label(g, color(), x, y, 18);
       if (glow[i]) {
         oval(g, x, y, 36, 36, "#ffd66c");
         label(g, "✦", x, y, 46);
@@ -507,7 +631,9 @@ export function vault(c: GameCtx, radio = false) {
           y = Y(slots[i]),
           w = call.options[i];
         slab(g, x - 34, y - 34, 68, 68, "#1b7277");
-        c.item(g, w, call.mode, x, y, 63, { hl: +(c.hintOn && call.target === w) });
+        c.item(g, w, call.mode, x, y, 63, {
+          hl: +(c.hintOn && call.target === w),
+        });
       }
     for (const a of seeds) {
       const x = X(a.pos),
@@ -532,13 +658,38 @@ export function vault(c: GameCtx, radio = false) {
       g.scale(0.68, 0.68);
       runner(g, 0, 0, walk ? time : 0, "#20c6bd");
       g.restore();
-      if (blink > 0 || protect) ring(g, x, y, 33, protect ? "#fff17e" : "#acfaff");
+      if (blink > 0 || protect)
+        ring(g, x, y, 33, protect ? "#fff17e" : "#acfaff");
     }
     slab(g, 0, 159, 720, 58, "#171734", 0);
     label(g, "◆ " + stage + " / " + stages, 89, 191);
-    label(g, (remote ? "📡" : "") + (glove ? "🧤" : "") + (kick ? "👟" : "") + "◉ " + masks.length, 269, 191);
-    label(g, flash > 0 ? T.vaultRange : "✦ " + range, 435, 191, flash > 0 ? 21 : 26);
-    label(g, Math.ceil(left) + " s", 621, 191, 26, left < 10 ? "#ff8051" : "#ffdd92");
+    label(
+      g,
+      (remote ? "📡" : "") +
+        (glove ? "🧤" : "") +
+        (kick ? "👟" : "") +
+        "◉ " +
+        masks.length,
+      269,
+      191,
+    );
+    if (seeds.length || capacity > 1)
+      label(g, seeds.length + "/" + capacity, 345, 192, 18, "#99ffeb");
+    label(
+      g,
+      flash > 0 ? T.vaultRange : "✦ " + range,
+      435,
+      191,
+      flash > 0 ? 21 : 26,
+    );
+    label(
+      g,
+      Math.ceil(left) + " s",
+      621,
+      191,
+      26,
+      left < 10 ? "#ff8051" : "#ffdd92",
+    );
     for (let i = 0; i < 5; i++) {
       glass(g, 7 + i * 142, 883, 134, 109, i === 4 ? "#b94679" : "#424471");
       label(g, ["←", "↑", "↓", "→", "✦"][i], 74 + i * 142, 937, 44);
@@ -548,11 +699,18 @@ export function vault(c: GameCtx, radio = false) {
       label(g, clear ? "VAULT OPEN" : "TRY AGAIN", 360, 487, 32);
     }
   }
-  onSurge(c, () => { capacity=2; protect=true; });
+  onSurge(c, () => {
+    capacity = Math.max(2, capacity);
+    protect = true;
+  });
   return {
     draw,
     update,
     solve: pilot,
+    hint() {
+      c.hintOn = true;
+      c.assisted = true;
+    },
     act: plant,
     dir(d: Dir) {
       tap = dirs.indexOf(d);
@@ -565,7 +723,9 @@ export function vault(c: GameCtx, radio = false) {
         const dx = p.x - X(pos),
           dy = p.y - Y(pos);
         if (Math.hypot(dx, dy) < 48) plant();
-        else tap = hold = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 0 : 3) : dy < 0 ? 1 : 2;
+        else
+          tap = hold =
+            Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 0 : 3) : dy < 0 ? 1 : 2;
       }
     },
     up() {
@@ -585,6 +745,13 @@ export function vault(c: GameCtx, radio = false) {
       slots,
       protect,
       linked,
+      kick,
+      remote,
+      glove,
+      trap,
+      ringStep,
+      clear,
+      tool,
       range,
       capacity,
       blink,

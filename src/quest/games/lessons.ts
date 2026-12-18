@@ -123,7 +123,7 @@ export const lessons = {
   bombas: [
     "Plant a spark, move out of its cross and trap the guards.",
     "Collect the matching cargo",
-    "The right cargo lets you kick sparks. Clear the guards and reach the exit.",
+    "Each tool adds a spark slot. Clear the guards and tools to open salida.",
   ],
   calle: [
     "Hop one step at a time. Dodge traffic and ride the logs across.",

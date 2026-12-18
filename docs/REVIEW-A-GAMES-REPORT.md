@@ -843,3 +843,13 @@ Wingmen appear after just one catch, the cloud has a static preview and the help
 The first co-op pass lost 16 of 40 campaigns. The wing bell could land before the owner cue. Held bells above the ships until after the call, prioritized the named pilot on overlap and restricted long grabs to the receiver. A wrong catch after quota still costs one life. The second consecutive catch unlocks wingmen and arms. Preserved the ground bomb and the owl stun. No new speech.
 
 Seven fixture groups including 100 mixed missions, 60 solo and 40 co-op campaigns, 100 controls, three real-time steering and audio checks and a fresh 3/3 bot in 50 seconds passed. Two people sharing a physical screen still need to judge reach.
+
+### Galería de chispas pre-change audit
+
+Wrong pickups use one of only three tool slots. The exit has no word gate. Repeated pickups can be exhausted before completion. Chain numbering exists but capacity never exceeds two. The color tile is printed without a spoken call. The final countdown lights only some edge cells. Test the kick, chain rewards, remote, glove, countdown, trap, last exit and retry.
+
+### Galería de chispas results
+
+A wrong pickup no longer spends the tool slot. Both doors wait for the guards and the stage quota. Additional tools unlock up to four sparks, making longer chain rewards reachable. The final countdown now sweeps the perimeter. The glove calls the shortcut color. Reused Rojo and Azul. Kept the two galleries and guard roles. No new speech.
+
+Seven fixture groups including 100 mixed escapes, 60 campaigns, 100 control cases, three real-time walking and audio checks and a fresh 3/3 bot in 69 seconds passed. Physical device play remains open.
