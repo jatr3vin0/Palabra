@@ -129,3 +129,22 @@ All ten levels passed two browser stage runs apiece in each of two configuration
 - The seals are attached to current mission words. The engine chooses all practice words. A small pack can repeat vocabulary across slots and equivalent answers within a section are interchangeable. A seal label never creates a separate SRS record. The regular campaign encounter still follows the board.
 - New draft narrator clips are “bomba” and “¡Se mueve!”. Existing narrator clips used for tools and attacks are “llave”, “puente”, “antorcha”, “ojo”, “reloj”, “ladrón” and “niebla”. Check voice quality on a device.
 - Run KEEP=1 node scripts/qa/check-parejas.cjs for direct inputs and KEEP=1 node scripts/qa/audit-stages.cjs parejas for full clears. Repeat the latter with SMALL=1 WIDE=1 POWER=1 to restrict the pool to five words. The direct probe covers a wrong answer, a blocked gate, scanning, fog, theft, recovery and all seven seal effects. Automated stage runs check guardian completion. Actual device difficulty, sustained performance and the broader historical audit remain open.
+
+### Parejas • Reto diario
+
+Batch 225 item 12. Open Modos → Reto diario. The same UTC date gives players the same positions and three row shifts after matches three, six and nine. Each match plays the completed Spanish phrase. The challenge uses all ten existing phrases, with different breaks for the two “Yo tengo” sentences. The daily score rewards faster play and fewer flips. Scans and hints reduce the score. The local record keeps the best score for the day, credits the streak once and offers a copy button on returning to the daily menu. A screenshot is the fallback if the browser cannot write to the clipboard. Five bonus coins are awarded on the first daily board completion. The daily board record is separate from the subsequent campaign guardian. No new spoken lines.
+
+Run node scripts/qa/check-pair-day.cjs and DAILY=1 node scripts/qa/audit-stages.cjs parejas. The calendar probe uses isolated browser storage, simulated dates and a clipboard stub. It checks the two browser layouts against each other across levels, repeat attempts, consecutive days and a skipped day. The clipboard stub tests the text requested by the game. Device clipboard permissions and storage persistence after browser cleanup remain outside this test.
+
+### Parejas • remaining historical review
+
+The two historical lists overlap. The baseline remains unchanged so a source match cannot be mistaken for a tested mechanic. The following work still needs attention or further verification.
+
+| List | Items | Remaining work |
+| --- | --- | --- |
+| 225 | 2, 5, 7, 10 | Verify the alternate movement timing, visible combo reset, individual ice and fire actions and the adjacent bonus reveal. Keep the newer life rule on an incorrect match. |
+| 225 | 9 | Add the market, recipe and city map mechanics. |
+| 150 | 2, 5, 6 | Lantern hunt, spoken streak counts and wandering card. |
+| 150 | 10 | Timed gauntlet with expanding grids, thieves and spoken ranks. |
+
+The browser checks cover specific replay, input and completion paths. Audio intelligibility, frame pacing and enjoyment still require hands-on review.

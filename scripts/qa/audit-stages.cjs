@@ -2,7 +2,7 @@
 // and a fixed-step clock. Input selection uses the game's own solver.
 const { chromium, webkit } = require("playwright"),
   fs = require("node:fs");
-async function attempt({ id, level, touch, seed, power, pack, coop, keep, small }) {
+async function attempt({ id, level, touch, seed, power, pack, coop, keep, small, daily }) {
   const q = window.__quest,
     e = q.engine,
     canvas = e.canvas;
@@ -37,7 +37,12 @@ async function attempt({ id, level, touch, seed, power, pack, coop, keep, small 
       document.querySelectorAll("#pal-power").length !== 1
     )
       throw Error("power");
-    if(keep){
+    if(daily){
+      s.down({x:290,y:210});
+      s.down({x:210,y:959});
+      s.down({x:330,y:610});
+      if(c.goal!==10 || !s.dbg().daily)throw Error("daily mode");
+    }else if(keep){
       s.down({x:290,y:210});
       s.down({x:350,y:852});
       if(c.goal!==32 || !s.dbg().keep || (small&&c.pool().length!==5))throw Error("fortress mode");
@@ -271,7 +276,7 @@ async function attempt({ id, level, touch, seed, power, pack, coop, keep, small 
         for (const [page, touch] of pages) {
           const key = {
             id,
-            ...(id==="parejas"&&process.env.KEEP?{keep:true,small:!!process.env.SMALL}:{}),
+            ...(id==="parejas"&&process.env.DAILY?{daily:true}:id==="parejas"&&process.env.KEEP?{keep:true,small:!!process.env.SMALL}:{}),
             level,
             touch,
             coop: id === "campanas" && !!process.env.COOP,

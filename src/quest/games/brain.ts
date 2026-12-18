@@ -1,3 +1,4 @@
+import {pairDay,dailyLobby} from "./pairDay";
 import {pairKeep} from "./pairKeep";
 import {pairRival,pairMenu} from "./pairRival";
 import {pairAlbum} from "./pairAlbum";
@@ -52,6 +53,7 @@ export const parejas: GameDef = mission({
     const house=memoryHouse<Cd>(ctx,chapter,uniform());
     let palace=false;
     const race=pairRival<Cd>(ctx,size);
+    let daily:ReturnType<typeof pairDay>|undefined,lobby:ReturnType<typeof dailyLobby>|undefined;
     let keep:ReturnType<typeof pairKeep>|undefined;
     let menu=false,sentences=false;
     let duel = false,
@@ -84,7 +86,8 @@ export const parejas: GameDef = mission({
       lock = 0,
       first: Cd | null = null;
     onSurge(ctx, () => {
-      if(keep)return keep.surge();
+      if(daily)return daily.surge();
+        if(keep)return keep.surge();
       // Festival and Super can arrive after a cabinet tap. Flash the cards
       // without canceling the action already in flight.
       for(const a of cards)if(!a.done)a.flash=Math.max(a.flash,2);
@@ -258,6 +261,7 @@ export const parejas: GameDef = mission({
     };
     return {
       update(dt) {
+        if(daily)return daily.update(dt);
         if(keep)return keep.update(dt);
         if(menu||album.open())return;
         if(race.auto() && lock<=0 && preview<=0){
@@ -318,6 +322,8 @@ export const parejas: GameDef = mission({
       draw(g) {
         scenery(g, ctx.t);
         horizon(g, ctx);
+        if(lobby)return lobby.draw(g);
+        if(daily)return daily.draw(g);
         if(keep)return keep.draw(g);
         if(menu)return pairMenu(g);
         if(album.open())return album.draw(g);
@@ -411,9 +417,20 @@ export const parejas: GameDef = mission({
         if(duel)race.hud(g,cards);
       },
       down(p) {
+        if(lobby){
+          if(p.y>=888){lobby=undefined;return}
+          if(p.x<58||p.x>662)return;
+          if(p.y>=565&&p.y<=664){
+            daily=pairDay(ctx,phrases,album,lobby.day);
+            lobby=undefined;menu=false;
+          }else if(p.y>=684&&p.y<769)lobby.copy();
+          return
+        }
+        if(daily)return daily.down(p);
         if(keep)return keep.down(p);
         if(race.auto())return;
         if(menu){
+          if(p.y>=926&&p.x<470){lobby=dailyLobby();return}
           if(p.y<304||p.y>=929||p.x<36||p.x>684){if(p.y>=930||p.y<250)menu=false;return;}
           const choice=Math.floor((p.y-304)/125);
           menu=false;
@@ -472,15 +489,18 @@ export const parejas: GameDef = mission({
         }
       },
       hint() {
+        if(daily)return daily.hint();
         if(keep)return keep.hint();
         if(menu||race.auto()||album.open())return;
         const c = first ?? cards.find((x) => !x.done && x.open === 0);
         if (!c) return;
         cards.filter((x) => x.w.id === c.w.id).forEach((x) => (x.flash = 1.4));
       },
-      dbg: () => ({keep:keep?.dbg(),menu,sentences,race:race.dbg(),album:album.dbg(),palace,house:house.dbg(),triple, listening: listening?.w.id, board, run, loot, preview, slide, lock, flips, duel,
+      dbg: () => ({lobby:lobby&&{streak:lobby.streak,result:lobby.result},daily:daily?.dbg(),keep:keep?.dbg(),menu,sentences,race:race.dbg(),album:album.dbg(),palace,house:house.dbg(),triple, listening: listening?.w.id, board, run, loot, preview, slide, lock, flips, duel,
         cards: cards.map(a=>({stolen:a.stolen,retry:a.retry,face:a.face.es,room:a.room,x:a.x+95,y:a.y+75,id:a.w.id,kind:a.sound?"sound":a.pic?"picture":"word",es:a.w.es,done:a.done,hazard:a.hazard,open:a.open})) }),
       solve() {
+        if(lobby)lobby=undefined;
+        if(daily)return daily.solve();
         if(keep)return keep.solve();
         menu=false;album.close();
         if (lock > 0 || preview>0 || house.busy()) return;
