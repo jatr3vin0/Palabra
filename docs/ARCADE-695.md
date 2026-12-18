@@ -665,12 +665,12 @@ Each row refers to the batch size and original item number in the owner’s thre
 
 | Batch | Item | Initial finding | Current behavior and limits |
 | --- | --- | --- | --- |
-| 320 | 1 | Partial | A moving patrol, a middle corridor guard that follows your column and a stationary sentry with a warning beam. Alarm increases patrol and pursuit speed. |
+| 320 | 1 | Partial | Patrulla follows a fixed track, Vigila warns with a beam and Persigue follows the player through junctions into both side rows. Moss breaks the chase. A wrong chest gives two seconds to escape after the single penalty. |
 | 320 | 2 | Core found | Torch widens the light radius. Wind reduces visibility at the announced gust outside side niches and moss. |
-| 320 | 3 | Partial | Spoken color pickups and colored gate labels. Bring a spare key from below spawn on floors two and three to choose either passage. The gate seals behind you and the remaining color changes the route. A pending vocabulary requirement still applies. |
+| 320 | 3 | Partial | Spoken red and blue keys. Both open passages keep their Spanish color labels. A spare on floors two and three lets you choose which gate to seal behind you. The remaining key changes the second gate. An outstanding word still applies. |
 | 320 | 4 | Core found | Audible pulse near the wall. Hammer can break the two center barriers after the matching key is earned. All 60 approaches from below are clear. |
-| 320 | 5 | Core found | Ruido gravel alerts the guards for ten seconds. Silencio moss cancels the alert and gives two seconds of protection. |
-| 320 | 6 | Partial | Each chest reveals its half of the map once. The announced gold chest also gives a six-second shield and two coins. |
+| 320 | 5 | Core found | Ruido alerts the guards for ten seconds. Silencio cancels the alarm. Middle moss conceals the player while occupied and for 2.5 seconds after departure. Breaking a close pursuit there pays one coin per floor. |
+| 320 | 6 | Partial | Each chest reveals its half once. A moving scroll marks the discovery. El cofre de oro adds two coins and six seconds of protection on top of remaining shield time, shown as a second gold ring. |
 | 320 | 7 | Partial | The second floor floods after movement begins. Water and collision share a line. Arriba is safe and rewards two coins. Respawning pauses the flood until movement. |
 | 320 | 8 | Core found | Three moving destinations drawn from previously earned words. The guardian marks the player's tile before lunging. Step onto the named pad to advance without duplicate grading. Word display follows the active round mode. |
 

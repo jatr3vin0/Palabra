@@ -155,7 +155,7 @@ The transferred games aventura, carrera, deletrea, frases, parejas, conecta, ban
 | calle | bot-pass | 4/4 in 72s · Truck horn, night crossings and safe order retries |
 | serpiente | bot-pass | 3/3 in 75s · Length gates, swipe steering and exit orders |
 | empuja | bot-pass | 2/2 in 67s · Weighted gates, one-way freight and two-worker workshop |
-| laberinto | bot-pass | 3/3 in 44s · 30 maze layouts, key order, guard, flood and exit duel tests |
+| laberinto | bot-pass | 3/3 in 48s · 30 layouts, pursuit around corners, moss escape, stacked gold shields and single-penalty recovery |
 | simon | bot-pass | 2/2 in 86s · Conductor timing, shield recovery and pulse finale |
 | piedras | bot-pass | 3/3 in 54s · Gust forecast, curved landing and checkpoint retry |
 | escalada | bot-pass | 3/3 in 46s · Altitude calls, steering, flight gear, gravity and retry net across ten levels |

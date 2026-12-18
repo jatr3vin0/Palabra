@@ -134,6 +134,67 @@ async function scenario({ level, mode }) {
         "key",
       );
   }
+  if (["gold", "capture", "hide"].includes(mode)) {
+    const gate = d().gates[0];
+    const across = (x) => {
+      for (let i = 0; i < 12 && d().me % 11 !== x; i++)
+        go(d().me % 11 > x ? 0 : 3);
+      check(d().me % 11 === x, "corridor");
+    };
+    go(2);
+    across(gate % 11);
+    go(1);
+    go(1);
+    go(1);
+    check(
+      d().me === gate - 11 && heard.includes("El cofre de oro"),
+      "gate and clue",
+    );
+    snap("entry");
+    if (mode === "capture") {
+      const progress = c.progress;
+      until(() => d().chaseRow > 5.3);
+      snap("hunt");
+      until(() => d().dead, 1200);
+      check(
+        c.progress === progress && c.lives === 2 && !c.wrong,
+        "caught without grade",
+      );
+      until(() => !d().dead);
+      check(d().me === 104 && d().keys === 1, "resume");
+    } else {
+      go(1);
+      if (mode === "gold") {
+        const coins = c.extraCoins;
+        across(d().gold % 11);
+        check(
+          d().shield > 6 && c.extraCoins >= coins + 2 && c.progress === 1,
+          "shield stacks",
+        );
+        snap("gold");
+        across(10 - (d().gold % 11));
+        check(d().fragments === 3, "map complete");
+      } else {
+        across(gate % 11 === 9 ? 8 : 6);
+        until(() => d().chased);
+        const coins = c.extraCoins;
+        go(gate % 11 === 9 ? 0 : 3);
+        check(
+          d().evaded &&
+            d().hiddenFor > 0 &&
+            c.extraCoins === coins + 1 &&
+            !d().alarm,
+          "escaped",
+        );
+        tick(240);
+        check(!d().dead && d().hiddenFor === 2.5, "refuge");
+        snap("shelter");
+        go(0);
+        go(3);
+        check(c.extraCoins === coins + 1, "no farming");
+      }
+    }
+  }
   tick(16);
   snap("result");
 
@@ -144,6 +205,8 @@ async function scenario({ level, mode }) {
     progress: c.progress,
     wrong: c.wrong,
     lives: c.lives,
+    fragments: d().fragments,
+    evaded: d().evaded,
   };
 }
 (async () => {
@@ -165,7 +228,7 @@ async function scenario({ level, mode }) {
         Object.assign(__quest.save(), { stage: 2, gender: "boy" });
       });
       for (const mode of (
-        process.env.MODES || "idle,moss,alarm,key,wrong"
+        process.env.MODES || "idle,moss,alarm,key,wrong,gold,capture,hide"
       ).split(",")) {
         for (let level = 1; level <= 10; level++) {
           const { shots, ...result } = await p.evaluate(scenario, {

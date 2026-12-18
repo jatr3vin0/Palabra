@@ -88,6 +88,11 @@ export function garden(c: GameCtx, radio = false) {
     second = 1,
     firstDoor = -1,
     chaser = 5,
+    chaseRow = 5,
+    hiddenFor = 0,
+    chased = false,
+    evaded = false,
+    lootCell = -1,
     watch = 0,
     wind = false,
     active = false,
@@ -143,13 +148,14 @@ export function garden(c: GameCtx, radio = false) {
     const bit = n % 11 <= 5 ? 1 : 2;
     if (fragments & bit) return;
     fragments |= bit;
+    lootCell = n;
     shard = 1.2;
     if (n === gold) {
-      shield = Math.max(shield, 6);
+      shield += 6;
       c.extraCoins += 2;
     }
     c.fx.burst(X(n), Y(n), n === gold ? "#ffce53" : "#85ede4", 28);
-    c.fx.popup(X(n), Y(n) - 24, n === gold ? "◈ +2" : "▤", "#fff3ab");
+    c.fx.popup(X(n), Y(n) - 24, n === gold ? "◈ +2   +6 s" : "▤", "#fff3ab");
     c.sfx("good");
   }
   function reveal() {
@@ -180,7 +186,9 @@ export function garden(c: GameCtx, radio = false) {
       quiet = false;
       c.say(w.es);
       c.fx.burst(X(a), Y(a), "#ff515a", 30);
-      shield = 0;
+      // The wrong word already cost a life. Leave time to hear the
+      // correction and escape a guard on the same tile.
+      shield = 2;
     }
   }
   function home() {
@@ -213,6 +221,10 @@ export function garden(c: GameCtx, radio = false) {
     firstDoor = -1;
     gold = primary ? 63 : 57;
     chaser = primary ? 2 : 8;
+    chaseRow = 5;
+    hiddenFor = 0;
+    chased = evaded = false;
+    lootCell = -1;
     quiet = true;
     duel = lunging = age = water = 0;
     seen.clear();
@@ -247,12 +259,33 @@ export function garden(c: GameCtx, radio = false) {
   }
   setup();
   const chaseRate = () => 1.65 + 0.065 * level;
+  // Row five is the only uninterrupted spine. Return to the junction
+  // before turning so the tracker never cuts diagonally through a wall.
+  const tracking = () =>
+    row(me) >= 4 && row(me) <= 6 && me !== 62 && !hiddenFor;
+  const chaseColumn = () => (tracking() ? me % 11 : chaser);
+  function pursue(distance: number) {
+    const col = chaseColumn();
+    const target = tracking() ? row(me) : 5;
+    if (chaseRow !== 5 && col !== chaser) {
+      const turn = Math.min(distance, Math.abs(5 - chaseRow));
+      chaseRow += Math.sign(5 - chaseRow) * turn;
+      distance -= turn;
+    }
+    const run = Math.min(distance, Math.abs(col - chaser));
+    chaser += Math.sign(col - chaser) * run;
+    if (chaser === col)
+      chaseRow +=
+        Math.sign(target - chaseRow) *
+        Math.min(distance - run, Math.abs(target - chaseRow));
+    if (tracking() && Math.abs(chaser - col) < 3) chased = true;
+  }
   const watchActive = (at: number) => at % 5 >= 3.3;
   function guard(r: number, at: number) {
     if (r === 1) return 0;
     if (r === 5) {
-      const step = Math.max(0, at - t) * chaseRate();
-      return chaser + Math.max(-step, Math.min(step, (me % 11) - chaser));
+      const step = Math.max(0, (at - t) * chaseRate() - Math.abs(5 - chaseRow));
+      return chaser + Math.max(-step, Math.min(step, chaseColumn() - chaser));
     }
     return (
       10 -
@@ -266,7 +299,21 @@ export function garden(c: GameCtx, radio = false) {
   function danger(a: number, at: number) {
     const r = row(a);
     if (r === 1) return a % 11 === 0 || (watchActive(at) && a % 11 <= 5);
-    return (r === 9 || r === 5) && Math.abs((a % 11) - guard(r, at)) < 0.69;
+    if (r === 9) return Math.abs((a % 11) - guard(r, at)) < 0.69;
+    if (r < 4 || r > 6 || a === 62 || hiddenFor > 0) return false;
+    const col = guard(5, at),
+      dx = (a % 11) - col;
+    if (Math.abs(dx) >= 0.69) return false;
+    const travel = Math.max(0, at - t) * chaseRate(),
+      run = Math.abs(chaseColumn() - chaser);
+    let y = chaseRow;
+    if (run > 0) y += Math.sign(5 - y) * Math.min(Math.abs(5 - y), travel);
+    const turn = run > 0 ? Math.abs(5 - chaseRow) : 0;
+    if (travel > turn + run) {
+      const dy = (tracking() ? row(me) : 5) - y;
+      y += Math.sign(dy) * Math.min(Math.abs(dy), travel - turn - run);
+    }
+    return dx * dx + (r - y) * (r - y) < 0.69 * 0.69;
   }
   function unlockFirst() {
     walls.delete(gates[0]);
@@ -357,6 +404,16 @@ export function garden(c: GameCtx, radio = false) {
       c.sfx("tick");
       if (radio) c.say(T.bellG);
     }
+    if (n === 62) {
+      hiddenFor = 2.5;
+      if (chased && !evaded) {
+        evaded = true;
+        c.extraCoins++;
+        c.fx.popup(X(n), Y(n) - 35, "Silencio +1", "#84ffce");
+        c.fx.burst(X(n), Y(n), "#7affc5", 30);
+        c.sfx("good");
+      }
+    }
     if (n === 107 || n === 62) {
       alarm = 0;
       shelterTime = 1;
@@ -382,7 +439,7 @@ export function garden(c: GameCtx, radio = false) {
     }
     if (dueling() && n === goal()) {
       duel++;
-      shield = 3.5;
+      shield = Math.max(shield, 3.5);
       lunging = 0;
       attack = -1;
       c.sfx("good");
@@ -396,7 +453,7 @@ export function garden(c: GameCtx, radio = false) {
     c.sfx("tick");
     open(n);
     if (n === tools[keys]) {
-      shield = 7.5;
+      shield = Math.max(shield, 7.5);
       const color = keys ? second : primary;
       inventory |= 1 << color;
       if (!keys) unlockFirst();
@@ -425,11 +482,8 @@ export function garden(c: GameCtx, radio = false) {
     dt *= c.speed;
     const pace = alarm > 0 ? 1.4 : 1;
     t += dt * pace;
-    if (row(me) >= 4 && row(me) <= 6) {
-      const dx = (me % 11) - chaser,
-        s = dt * pace * chaseRate();
-      chaser += Math.max(-s, Math.min(s, dx));
-    }
+    if (me !== 62) hiddenFor = Math.max(0, hiddenFor - dt);
+    if (!wait) pursue(dt * pace * chaseRate());
     watch = t % 5;
     drop = Math.max(0, drop - dt);
     impact = Math.max(0, impact - dt);
@@ -658,16 +712,35 @@ export function garden(c: GameCtx, radio = false) {
         oval(g, 45 + i * 30, y + Math.sin(i + age * 4) * 3, 15, 3, "#a5f0ff");
       label(g, "↑ arriba", 360, 378, 17, "#a3fff8");
     }
+    if (shard > 0 && lootCell >= 0) {
+      const u = 1 - shard / 1.2,
+        ax = X(lootCell),
+        ay = Y(lootCell);
+      const px = ax + (355 - ax) * u,
+        py = ay + (212 - ay) * u - 105 * Math.sin(u * Math.PI);
+      ring(
+        g,
+        ax,
+        ay,
+        27 + u * 125,
+        lootCell === gold ? "#ffdf64" : "#72fff1",
+        1 - u,
+      );
+      actor(g, px);
+      g.translate(px, py);
+      g.rotate(0.22 * Math.sin(u * 9));
+      slab(g, -22, -16, 44, 32, "#f8dc95", 4);
+      for (let i = -1; i < 2; i++)
+        line(g, i * 13, -13, i * 13, 13, "#b08754", 2);
+      line(g, -17, 10, 0, -7, "#bc4829", 4);
+      line(g, 0, -7, 14, 4, "#bc4829", 4);
+      oval(g, 14, 4, 4, 4, "#773921");
+      g.restore();
+    }
     if (floor > 1 && firstDoor < 0) {
       const col = 1 - primary;
-      label(
-        g,
-        walls.has(alt) ? colors[col] : "↑",
-        X(alt),
-        Y(alt),
-        walls.has(alt) ? 18 : 33,
-        ink[col],
-      );
+      label(g, colors[col], X(alt), Y(alt) + 16, 16, ink[col]);
+      if (!walls.has(alt)) label(g, "↑", X(alt), Y(alt) - 9, 29, "#72ebaf");
       if (!(inventory & (1 << col)))
         label(g, "◆ " + colors[col], 360, Y(115), 16, ink[col]);
     }
@@ -756,25 +829,140 @@ export function garden(c: GameCtx, radio = false) {
       label(g, "⚑", X(exit), Y(exit), 46, "#89f8e4");
     for (const r of patrols) {
       const x = 60 + 60 * guard(r, t),
-        y = Y(11 * r);
+        y = r === 5 ? 268 + 55 * chaseRow : Y(11 * r);
+      if (r === 5 && tracking()) {
+        const dx = chaseColumn() - chaser;
+        const vx = chaseRow !== 5 && dx ? 0 : Math.sign(dx);
+        const vy = vx ? 0 : Math.sign((dx ? 5 : row(me)) - chaseRow);
+        const tip = 36 + 6 * Math.sin(age * 10);
+        line(
+          g,
+          x + vx * tip - vy * 8,
+          y + vy * tip + vx * 8,
+          x + vx * (tip + 10),
+          y + vy * (tip + 10),
+          "#ffbe54",
+          5,
+        );
+        line(
+          g,
+          x + vx * tip + vy * 8,
+          y + vy * tip - vx * 8,
+          x + vx * (tip + 10),
+          y + vy * (tip + 10),
+          "#ffbe54",
+          5,
+        );
+      }
+      slab(g, x - 42, y - 43, 84, 21, "#0c182bed", 7);
       label(
         g,
-        r === 1 ? "vigila" : r === 5 ? "persigue" : "patrulla",
+        r === 1
+          ? "vigila"
+          : r === 5
+            ? hiddenFor
+              ? "…"
+              : "persigue"
+            : "patrulla",
         x,
-        y - 27,
-        15,
+        y - 33,
+        16,
       );
       actor(g, x);
-      oval(g, x, y, 27, 24, alarm ? "#ff3128" : "#b44855");
-      oval(g, x, y - 6, 23, 18, "#ff755e");
+      if (r === 1) {
+        for (const side of sides)
+          line(g, x + side * 21, y + 18, x + side * 26, y + 24, "#6381a5", 10);
+        slab(g, x - 30, y + 20, 60, 8, "#98b2c1", 4);
+        line(
+          g,
+          x,
+          y - 5,
+          x + 30,
+          y - 5,
+          watchActive(t) ? "#ff5938" : "#97b1cf",
+          12,
+        );
+      }
+      if (r === 9) {
+        const stride = Math.sin(11 * t) * 6;
+        for (const side of sides)
+          line(
+            g,
+            x + side * 11,
+            y + 14,
+            x + side * (16 + stride),
+            y + 24,
+            "#c48532",
+            11,
+          );
+        slab(g, x - 29, y - 4, 58, 8, "#ffbd47", 3);
+      }
+      if (r === 5) {
+        for (const side of sides) {
+          line(g, x + side * 13, y - 7, x + side * 24, y - 21, "#ffce68", 8);
+          line(
+            g,
+            x + side * 14,
+            y + 9,
+            x + side * 22,
+            y + 18 + side * Math.sin(t * 15) * 6,
+            "#8d4c79",
+            10,
+          );
+        }
+      }
+      oval(
+        g,
+        x,
+        y,
+        27,
+        24,
+        hiddenFor && r === 5
+          ? "#276878"
+          : alarm
+            ? "#ff3128"
+            : r === 5
+              ? "#902466"
+              : "#b44855",
+      );
+      oval(
+        g,
+        x,
+        y - 6,
+        23,
+        18,
+        r === 1
+          ? "#7298bc"
+          : r === 9
+            ? "#fa9139"
+            : hiddenFor
+              ? "#57aaa1"
+              : "#de608e",
+      );
       oval(g, x, y - 4, 14, 12, "#fff4d7");
-      oval(g, x, y - 4, 6, 10, "#362239");
+      oval(
+        g,
+        x +
+          (r === 5
+            ? Math.sign(chaseColumn() - chaser) * 6
+            : r === 1
+              ? 7
+              : Math.sign(guard(9, t + 0.01) - guard(9, t)) * 6),
+        y - 4,
+        6,
+        hiddenFor && r === 5 ? 2 : 10,
+        "#362239",
+      );
       g.restore();
     }
     const k = cool / 0.205,
       x = X(me) * (1 - k) + X(from) * k,
       y = Y(me) * (1 - k) + Y(from) * k;
-    if (shield) ring(g, x, y, 28, "#89effe", Math.min(1, shield / 7.5));
+    if (shield) {
+      ring(g, x, y, 28, "#89effe", Math.min(1, shield / 7.5));
+      if (shield > 7.5)
+        ring(g, x, y, 35, "#ffcf55", Math.min(1, (shield - 7.5) / 6));
+    }
     if (dead) label(g, "✹", x, y, 49);
     else {
       actor(g, x);
@@ -800,7 +988,7 @@ export function garden(c: GameCtx, radio = false) {
   }
   onSurge(c, () => {
     alarm = 0;
-    shield = 6;
+    shield = Math.max(shield, 6);
   });
   return {
     update,
@@ -848,6 +1036,10 @@ export function garden(c: GameCtx, radio = false) {
       fragments,
       shield,
       chaser,
+      chaseRow,
+      hiddenFor,
+      chased,
+      evaded,
       watch,
       hold,
       queued,

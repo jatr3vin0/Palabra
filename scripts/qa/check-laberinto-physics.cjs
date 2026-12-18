@@ -202,7 +202,8 @@ test("torch, gust shelter and two map halves, only gold pays", () => {
   f.place(99);
   f.step(3);
   assert.equal(d().reach, 290);
-  f.place(45);
+  // Test the gust in an exposed corridor outside the new pursuit route.
+  f.place(89);
   tick(430);
   assert.equal(d().reach, 144);
   assert(heard.includes(T.windF));
@@ -264,6 +265,101 @@ test("exit guardian locks on, hits, then accepts three movements without new gra
   assert.equal(c.wrong, 0);
 });
 
+test("Side corridors capture without grading and the tracker respects junctions", () => {
+  for (let l = 1; l <= 10; l++)
+    for (let floor = 1; floor <= 3; floor++)
+      for (const cell of [45, 75]) {
+        const { f, c, d, tick } = setup(l);
+        f.floor(floor);
+        f.place(cell);
+        assert(!d().walls.includes(cell));
+        for (let i = 0; i < 480 && !d().dead; i++) {
+          tick(1);
+          if (d().chaseRow !== 5) assert.equal(d().chaser, cell % 11);
+        }
+        assert(d().dead);
+        assert.equal(c.lives, 2);
+        assert.equal(c.wrong, 0);
+        assert.equal(c.progress, 0);
+        tick(80);
+        assert(!d().dead);
+        assert.equal(d().me, 104);
+      }
+});
+test("Chase turns, silent refuge, reacquisition and once-only evasion payout", () => {
+  for (let l = 1; l <= 10; l++) {
+    const { f, c, d, tick } = setup(l);
+    f.place(75);
+    c.power();
+    for (let i = 0; i < 330 && d().chaseRow < 5.5; i++) tick(1);
+    assert(d().chaseRow >= 5.5);
+    f.place(63);
+    f.step(0);
+    assert(d().evaded && d().hiddenFor === 2.5);
+    assert.equal(c.extraCoins, 1);
+    tick(240);
+    assert.equal(d().chaseRow, 5);
+    assert.equal(d().hiddenFor, 2.5);
+    f.step(0);
+    tick(16);
+    f.step(3);
+    assert.equal(c.extraCoins, 1);
+    tick(16);
+    f.step(0);
+    tick(120);
+    assert(d().hiddenFor > 0 && !d().dead);
+    tick(75);
+    assert(!d().hiddenFor);
+    assert(d().chaser < 9);
+  }
+});
+test("Gold adds six real seconds to an existing shield, never pays twice", () => {
+  for (let l = 1; l <= 10; l++)
+    for (let floor = 1; floor <= 3; floor++) {
+      const { f, c, d, tick } = setup(l);
+      f.floor(floor);
+      const n = d().gold;
+      f.place(n - 1);
+      c.power();
+      f.step(3);
+      assert.equal(d().shield, 12);
+      assert.equal(c.extraCoins, 2);
+      c.power();
+      assert.equal(d().shield, 12);
+      tick(16);
+      f.step(0);
+      tick(16);
+      const prev = d().shield;
+      f.step(3);
+      assert.equal(d().shield, prev);
+      assert.equal(c.extraCoins, 2);
+      assert.equal(c.progress, 0);
+    }
+});
+test("A wrong chest under pursuit costs one life with time to escape", () => {
+  for (let level = 1; level <= 10; level++) {
+    const { f, c, d, tick } = setup(level);
+    c.goal = 6;
+    f.floor(1);
+    f.place(99);
+    f.step(1);
+    const word = d().word;
+    f.place(65);
+    c.power();
+    tick(290);
+    assert.equal(d().chaser, 10);
+    f.step(1);
+    tick(42);
+    assert.equal(c.wrong, 1);
+    assert.equal(c.lives, 2);
+    assert.equal(d().word, word);
+    assert(!d().dead);
+    assert.equal(c.progress, 1);
+    f.place(55);
+    f.step(1);
+    assert.equal(c.progress, 2);
+  }
+});
 let failed = 0;
 for (let l = 1; l <= 10; l++)
   for (let i = 0; i < 10; i++) {
