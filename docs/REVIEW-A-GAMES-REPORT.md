@@ -622,3 +622,13 @@ Dig from the top lift to a named supply and a trapped miner. Bait pursuers under
 Tap a supply, miner or lift to tunnel toward it. Direction input takes over immediately. Kept the pump, rock combos and escape with the miner. Each rescue now needs its share of orders from named strata. Deeper deliveries earn longer drills and larger awards. Dig down at Rompe to cut off pursuit. Nine of 100 mixed routes exposed automatic collection underfoot. Moving the new pair within its stratum fixed all nine.
 
 No new spoken lines. Reused Arriba, En medio, Abajo and Rompe. All 60 campaign runs passed. Seven fixture checks include 100 mixed routes. Chromium and WebKit ran 100 directional, pump, supply and wrong-answer retry cases. The exported preview played the first order and accepted input at three viewport sizes. Fresh bot 3/3 in 50 seconds with no page errors. Overlapping warnings can be suppressed. Physical phone play and pronunciation need human review.
+
+### Pompas de luna pre-change audit
+
+Single-screen platform capture game. Move, jump, drop and blow, chase prisoners through wind and ledges, burst a cargo chain, dodge angry escapees, gather fruit and survive six rooms. Getting hit burns protection or a life. Preserve elemental reach and rising moon lifts. Ordinary empty bubbles all show the next letter, so choosing letters is impossible. Matching prisoners decrement the guardian anywhere with no contact or visible opponent. An unresolved order can vanish on room clear. Require actual letter choices, visible colored prisoner impacts, fresh ammunition, and a retry before advancing.
+
+### Pompas de luna results
+
+Kept the six-room climb, elemental captures and angry escapes. Empty bubbles now carry fixed letters. Bounce on L, U, N and A in order for a life or armor at full health. Popping a prisoner launches it toward a moving guardian. The color at impact determines damage. The fight replenishes ammunition and a missed order gets replacement carriers before the room can clear.
+
+Early level-five runs lost three lives in combat. Added a visible fruit objective, floor pickup window, protection during the wave and solver routing via intermediate ledges. Prior losses remain in the evidence. The final checks covered 60 campaign runs, 100 pointer scenarios, seven fixtures including 100 mixed runs and three exported preview sizes. Fresh bot 3/3 in 59 seconds. No new spoken lines. Homing ammunition is intentional. Real phone precision and pronunciation remain open.

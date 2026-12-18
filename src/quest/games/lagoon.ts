@@ -17,7 +17,7 @@ export const pompas: GameDef = {
     es: "Atrapa criaturas. Revienta la burbuja indicada para crear una reacción en cadena.",
     en: "Trap creatures. Burst the named bubble to trigger a chain reaction.",
   },
-  make: (c) => guided(c,"pompas",()=>thumbs(c, "pompas", lagoon(c, true))),
+  make: (c) => guided(c, "pompas", () => thumbs(c, "pompas", lagoon(c, true))),
 };
 type Bar = { left: number; right: number; y: number };
 type Critter = Pt & {
@@ -32,6 +32,7 @@ type Critter = Pt & {
 type Bubble = Pt & {
   vx: number;
   age: number;
+  rune?: number;
   moon?: boolean;
   element?: number;
   color?: number;
@@ -39,7 +40,14 @@ type Bubble = Pt & {
   gone: boolean;
 };
 type Spark = Pt & { fruit?: number; vx: number; vy: number };
-function text(g: G, t: string, x: number, y: number, size = 26, color = "#e2fbff") {
+function text(
+  g: G,
+  t: string,
+  x: number,
+  y: number,
+  size = 26,
+  color = "#e2fbff",
+) {
   g.textAlign = "center";
   g.textBaseline = "middle";
   g.fillStyle = color;
@@ -92,6 +100,54 @@ export function lagoon(c: GameCtx, radio = false) {
     ay = 0,
     kind = 0,
     clean = true;
+  // A burst launches its prisoner. Only contact with the exposed core counts.
+  const volleys: (Pt & { color: number })[] = [];
+  const tones = ["#ff5961", "#54c8ff"];
+  let coreX = 360,
+    recoil = 0,
+    call = 0,
+    runes = 0,
+    awarded = 0,
+    pending = false;
+  function flight(dt: number) {
+    recoil = Math.max(0, recoil - dt);
+    coreX = 360 + 133 * Math.sin(age * 1.35);
+    call -= dt;
+    if (call <= 0) {
+      if (radio) c.say(colors[color]);
+      call = 5;
+    }
+    for (let i = volleys.length - 1; i >= 0; i--) {
+      const v = volleys[i],
+        dx = coreX - v.x,
+        dy = 266 - v.y,
+        r = Math.hypot(dx, dy);
+      if (r > 46) {
+        v.x += (dt * 780 * dx) / r;
+        v.y += (dt * 780 * dy) / r;
+        continue;
+      }
+      volleys.splice(i, 1);
+      if (!hp) continue;
+      if (v.color !== color) {
+        c.fx.burst(v.x, v.y, tones[color], 10);
+        c.fx.popup(coreX, 325, colors[color], tones[color]);
+        continue;
+      }
+      hp--;
+      recoil = 0.42;
+      c.fx.burst(coreX, 266, tones[color], hp ? 28 : 54);
+      c.fx.popup(coreX, 318, hp ? "−1" : "★ +5", "#fff4aa");
+      c.sfx(hp ? "pop" : "win");
+      if (!hp) {
+        c.extraCoins += 5;
+        volleys.length = 0;
+        break;
+      }
+      color = 1 - color;
+      call = 0;
+    }
+  }
   function reset() {
     Object.assign(hero, { x: 360, y: floor, vx: 0, vy: 0, face: 1 });
     blink = 2.95;
@@ -118,6 +174,7 @@ export function lagoon(c: GameCtx, radio = false) {
       sparks.length = 0;
       armor = true;
     }
+    pending = !ok;
     signal = source = undefined;
   }
   function cargo(g: G, a: Critter, x: number, y: number) {
@@ -125,31 +182,57 @@ export function lagoon(c: GameCtx, radio = false) {
     const i = carriers.indexOf(a);
     if (i < 0 || !signal.options[i]) return;
     const w = signal.options[i];
-    c.item(g, w, signal.mode, clamp(x, 76, 644), y, 64, { hl: +(c.hintOn && a === source) });
+    c.item(g, w, signal.mode, clamp(x, 76, 644), y, 64, {
+      hl: +(c.hintOn && a === source),
+    });
   }
   function setup() {
     room++;
     hp = room === rooms ? 3 : 0;
+    pending = false;
+    volleys.length = 0;
+    call = 1.9;
+    color = level % 2;
+    recoil = 0;
     clean = true;
     ghost = { x: 10, y: 300 };
     if (radio) c.say(T.moonL);
     age = 0;
     reset();
-    bars.length = beasts.length = bubbles.length = sparks.length = pearls.length = 0;
+    bars.length =
+      beasts.length =
+      bubbles.length =
+      sparks.length =
+      pearls.length =
+        0;
     const plan = (room + level) % 6;
     wind = plan % 2 ? 1 : -1;
     bars.push({ left: 16, right: 704, y: floor });
     for (let r = 1; r <= 3; r++) {
       const gap = [151, 226, 85, 183, 278, 119][(r + plan) % 6];
       const left = (r + plan) % 2 === 0;
-      bars.push({ left: left ? 16 : gap, right: left ? 720 - gap : 704, y: floor - r * 134 });
+      bars.push({
+        left: left ? 16 : gap,
+        right: left ? 720 - gap : 704,
+        y: floor - r * 134,
+      });
     }
-    bars.push({ left: wind < 0 ? 44 : 482, right: wind < 0 ? 238 : 676, y: 260 });
+    bars.push({
+      left: wind < 0 ? 44 : 482,
+      right: wind < 0 ? 238 : 676,
+      y: 260,
+    });
     for (let i = 0; i < 5 + Number(level >= 5) + Number(level >= 9); i++) {
       const bar = bars[i % 4],
         dir = i % 2 ? 1 : -1;
       const x =
-        i === 0 ? 650 : i === 4 ? 75 : bar.left + 40 + ((bar.right - bar.left - 80) * ((i * 7 + plan * 5) % 13)) / 13;
+        i === 0
+          ? 650
+          : i === 4
+            ? 75
+            : bar.left +
+              40 +
+              ((bar.right - bar.left - 80) * ((i * 7 + plan * 5) % 13)) / 13;
       beasts.push({
         x,
         y: bar.y - 31,
@@ -174,6 +257,7 @@ export function lagoon(c: GameCtx, radio = false) {
     if (cool > 0 || retry || clear || c.over) return;
     serial++;
     bubbles.push({
+      rune: serial % 4 === 1 ? undefined : runes++ % 4,
       moon: serial % 4 === 1,
       element: serial % 3 === 0 ? (serial / 3) % 3 : undefined,
       color: Math.floor(serial / 2) % 2,
@@ -190,16 +274,12 @@ export function lagoon(c: GameCtx, radio = false) {
     if (b.gone || !b.caught) return;
     b.gone = b.caught.gone = true;
     popped++;
-    if (hp && color === b.color) {
-      hp--;
-      color = 1 - color;
-      c.fx.popup(360, 270, "−1", "#fff");
-      if (radio && hp) c.say(colors[color]);
-    }
+    if (hp) volleys.push({ x: b.x, y: b.y, color: b.color ?? 0 });
     if (n > 1) {
       c.extraCoins += star ? 2 * n : n;
       if (star) fast = 5;
-      if (radio) c.say(n >= 4 ? T.bubbleFour : n === 3 ? T.chargeThree : T.chargeTwo);
+      if (radio)
+        c.say(n >= 4 ? T.bubbleFour : n === 3 ? T.chargeThree : T.chargeTwo);
     }
     if (b.element !== undefined) {
       kind = b.element;
@@ -209,6 +289,7 @@ export function lagoon(c: GameCtx, radio = false) {
       if (radio) c.say(elements[kind]);
       for (const a of beasts)
         if (
+          !a.gone &&
           !a.trapped &&
           a !== source &&
           (kind === 0
@@ -218,21 +299,33 @@ export function lagoon(c: GameCtx, radio = false) {
               : Math.abs(a.y - ay) < 64)
         ) {
           a.trapped = true;
-          bubbles.push({ x: a.x, y: a.y, age: 0, vx: 0, caught: a, gone: false, color });
+          bubbles.push({
+            x: a.x,
+            y: a.y,
+            age: 0,
+            vx: 0,
+            caught: a,
+            gone: false,
+            color,
+          });
         }
     }
-    resolve(b.caught, true, b.x, b.y);
+    if (n === 1 || b.caught === source) resolve(b.caught, true, b.x, b.y);
     c.fx.burst(b.x, b.y, "#82ffff", 15);
     c.sfx("good");
     pearls.push({ x: b.x, y: b.y, vx: 0, vy: 40 });
     for (const a of bubbles)
-      if (a.caught && !a.gone && Math.hypot(a.x - b.x, a.y - b.y) < (wave > 0 ? 420 : 142)) {
+      if (
+        a.caught &&
+        !a.gone &&
+        Math.hypot(a.x - b.x, a.y - b.y) < (wave > 0 ? 420 : 142)
+      ) {
         chain++;
         pop(a, n + 1, star || a.caught === source);
       }
   }
   function hit() {
-    if (blink > 0 || retry || clear || c.over) return;
+    if (wave > 0 || blink > 0 || retry || clear || c.over) return;
     clean = false;
     blink = 2;
     if (armor) {
@@ -291,11 +384,23 @@ export function lagoon(c: GameCtx, radio = false) {
           }
           ground = 0;
           bounces++;
-          if (!b.moon && ++letters === 4) {
-            letters = 0;
-            const max = (c as GameCtx & { maxLives?: number }).maxLives ?? 3;
-            if (c.lives < max) c.lives++;
-            else armor = true;
+          if (b.rune === letters) {
+            c.fx.popup(b.x, b.y, "LUNA"[letters], "#ffe784");
+            if (++letters === 4) {
+              awarded++;
+              c.fx.burst(hero.x, hero.y, "#fbd460", 36);
+              c.sfx("win");
+              letters = 0;
+              const max = (c as GameCtx & { maxLives?: number }).maxLives ?? 3;
+              if (c.lives < max) {
+                c.lives++;
+                c.fx.popup(360, 380, "LUNA +1 ♥", "#fff18a");
+              } else {
+                armor = true;
+                c.fx.popup(360, 380, "LUNA ◆", "#fff18a");
+              }
+              if (radio) c.say(T.moonL);
+            }
           }
           c.sfx("pop");
           break;
@@ -357,8 +462,10 @@ export function lagoon(c: GameCtx, radio = false) {
       move(dt);
       for (const a of pearls)
         if (a.fruit !== undefined) {
-          a.y += a.vy * dt;
+          if (a.y > floor) continue;
+          a.y = Math.min(floor - 31, a.y + a.vy * dt);
           if (Math.hypot(hero.x - a.x, hero.y - a.y - 30) < 54) {
+            c.fx.popup(a.x, a.y, a.fruit === room % 2 ? "◆" : "+1", "#ffef86");
             if (a.fruit === room % 2) armor = true;
             else c.extraCoins++;
             a.y = 2000;
@@ -429,12 +536,13 @@ export function lagoon(c: GameCtx, radio = false) {
       }
     }
     retain(pearls, (a) => a.y > 170);
-    if (!beasts.length && hp) {
-      for (const x of [100, 620])
+    if (hp) flight(dt);
+    if (!beasts.length && !volleys.length && (hp || pending)) {
+      for (const x of pending ? [80, 360, 640] : [100, 620])
         beasts.push({
           x,
-          y: floor - 31,
-          bar: bars[0],
+          y: bars[pending ? beasts.length + 1 : 0].y - 31,
+          bar: bars[pending ? beasts.length + 1 : 0],
           dir: x < 360 ? 1 : -1,
           speed: 90,
           angry: false,
@@ -442,13 +550,28 @@ export function lagoon(c: GameCtx, radio = false) {
           gone: false,
           charge: 3,
         });
-      if (radio) c.say(colors[color]);
+      if (pending) {
+        signal = c.round(3);
+        carriers = beasts.slice();
+        source = carriers[signal.options.indexOf(signal.target)];
+        pending = false;
+        for (const a of beasts)
+          a.x = clamp(a.x, a.bar.left + 35, a.bar.right - 35);
+        blink = Math.max(blink, 1.3);
+      } else if (radio) c.say(colors[color]);
     }
-    if (!beasts.length) {
+    if (!beasts.length && !hp && !pending && !signal) {
       clear = 2.4;
       if (clean) c.extraCoins += 2;
       if (radio) c.say(fruit[room % 2]);
-      for (let i = 0; i < 7; i++) pearls.push({ x: 60 + i * 100, y: 300 + i * 33, vx: 0, vy: 342, fruit: i % 2 });
+      for (let i = 0; i < 7; i++)
+        pearls.push({
+          x: 60 + i * 100,
+          y: 300 + i * 33,
+          vx: 0,
+          vy: 342,
+          fruit: i % 2,
+        });
     }
   }
   function command(d: Dir) {
@@ -463,7 +586,22 @@ export function lagoon(c: GameCtx, radio = false) {
     }
   }
   function pilot() {
-    if (retry || clear) return;
+    if (retry) return;
+    if (clear) {
+      if (armor) return;
+      let dist = Infinity;
+      for (const a of pearls)
+        if (
+          a.fruit === room % 2 &&
+          a.y <= floor &&
+          Math.abs(a.x - hero.x) < Math.abs(dist)
+        )
+          dist = a.x - hero.x;
+      if (Number.isFinite(dist) && Math.abs(dist) > 20)
+        command(dist < 0 ? "left" : "right");
+      if (ground > 0 && hero.y < floor) command("down");
+      return;
+    }
     let best = Infinity,
       tx = 0,
       ty = 0,
@@ -471,7 +609,10 @@ export function lagoon(c: GameCtx, radio = false) {
     for (const b of bubbles)
       if (b.caught) {
         const score =
-          Math.abs(b.x - hero.x) + Math.abs(b.y - hero.y + 35) * 1.4 - 235 - (b.caught === source ? 2000 : 0);
+          Math.abs(b.x - hero.x) +
+          Math.abs(b.y - hero.y + 35) * 1.4 -
+          235 -
+          (b.caught === source ? 2000 : 0);
         if (score < best) {
           best = score;
           tx = b.x;
@@ -481,7 +622,10 @@ export function lagoon(c: GameCtx, radio = false) {
       }
     for (const a of beasts)
       if (!a.trapped) {
-        const score = Math.abs(a.x - hero.x) + Math.abs(a.y - hero.y + 35) * 1.4 - (a === source ? 2000 : 0);
+        const score =
+          Math.abs(a.x - hero.x) +
+          Math.abs(a.y - hero.y + 35) * 1.4 -
+          (a === source ? 2000 : 0);
         if (score < best) {
           best = score;
           tx = a.x;
@@ -489,8 +633,13 @@ export function lagoon(c: GameCtx, radio = false) {
           prison = false;
         }
       }
-    const dx = tx - hero.x,
-      dy = ty - hero.y + 35;
+    // Approach intermediate ledges before chasing a high target across a gap.
+    const dy = ty - hero.y + 35;
+    if (dy < -165 && hero.y > floor - 268) {
+      const next = bars[hero.y > floor - 134 ? 1 : 2];
+      tx = clamp(tx, next.left + 38, next.right - 38);
+    }
+    const dx = tx - hero.x;
     if (Math.abs(dx) > 17) command(dx < 0 ? "left" : "right");
     else step = 0;
     if (dy < -45 && ground > 0) command("up");
@@ -518,7 +667,8 @@ export function lagoon(c: GameCtx, radio = false) {
     for (const a of bars) {
       slab(g, a.left, a.y, a.right - a.left, 23, "#36488f");
       slab(g, a.left, a.y, a.right - a.left, 8, "#77eee7");
-      for (let x = a.left + 19; x < a.right - 12; x += 35) line(g, x, a.y + 13, x + 6, a.y + 13, "#8495f7", 4);
+      for (let x = a.left + 19; x < a.right - 12; x += 35)
+        line(g, x, a.y + 13, x + 6, a.y + 13, "#8495f7", 4);
     }
     for (const a of pearls) {
       oval(g, a.x, a.y, 15, 15, "#f4a046");
@@ -534,7 +684,15 @@ export function lagoon(c: GameCtx, radio = false) {
         g.scale(Math.min(1.12, (1.16 * m.d) / m.a), 1);
         g.translate(-x, 0);
         oval(g, x, y + 18, 21, 8, "#090e29");
-        for (const k of [-1, 1]) oval(g, x + k * 24, y - 9, 9, 13 + 6 * Math.sin(clock * 14), "#d5d6ff");
+        for (const k of [-1, 1])
+          oval(
+            g,
+            x + k * 24,
+            y - 9,
+            9,
+            13 + 6 * Math.sin(clock * 14),
+            "#d5d6ff",
+          );
         oval(g, x, y, 26, 24, a.angry ? "#ff633d" : "#d9459a");
         for (const k of [-1, 1]) {
           oval(g, x + k * 9, y - 4, 8, 10, "#ffeef1");
@@ -542,18 +700,39 @@ export function lagoon(c: GameCtx, radio = false) {
         }
         g.restore();
         cargo(g, a, x, y - 53);
-        if (a.charge < 0.8 && (a.angry || a.bar === bars[3] || age > 19)) ring(g, x, y, 33, "#ff9253");
+        if (a.charge < 0.8 && (a.angry || a.bar === bars[3] || age > 19))
+          ring(g, x, y, 33, "#ff9253");
       }
     for (const b of bubbles) {
       const r = b.caught ? 39 : 29;
       if (b.caught && b.age > 5) text(g, T.flyFast, b.x, b.y - 52, 18);
-      else if (b.element !== undefined) text(g, elements[b.element], b.x, b.y - 41, 18);
+      else if (b.element !== undefined)
+        text(g, elements[b.element], b.x, b.y - 41, 18);
       if (hp) ring(g, b.x, b.y, r + 4, b.color ? "#42aaff" : "#ff4e5c");
-      if (!b.caught && !b.moon) text(g, "LUNA"[letters], b.x, b.y, 28);
-      if (!b.caught && b.moon) text(g, "🌙", b.x, b.y, 25);
+
       oval(g, b.x, b.y, r, r, b.caught ? "#7154b7" : "#378cb590");
-      ring(g, b.x, b.y, r, b.caught && b.age > 5 ? "#ff7d46" : "#87f9ff", b.caught ? 1 - b.age / 6.5 : 1);
+      ring(
+        g,
+        b.x,
+        b.y,
+        r,
+        b.caught && b.age > 5 ? "#ff7d46" : "#87f9ff",
+        b.caught ? 1 - b.age / 6.5 : 1,
+      );
       oval(g, b.x - 13, b.y - 16, 9, 5, "#fff");
+      if (!b.caught && b.rune !== undefined)
+        text(
+          g,
+          "LUNA"[b.rune],
+          b.x,
+          b.y,
+          28,
+          b.rune === letters ? "#ffef69" : "#fff",
+        );
+      if (!b.caught && b.moon) {
+        oval(g, b.x, b.y, 15, 15, "#ffe984");
+        oval(g, b.x + 6, b.y - 5, 13, 13, "#325fa2");
+      }
       if (b.caught) {
         if (signal && carriers.includes(b.caught)) cargo(g, b.caught, b.x, b.y);
         else text(g, "••", b.x, b.y + 4, 34);
@@ -564,13 +743,58 @@ export function lagoon(c: GameCtx, radio = false) {
       oval(g, a.x, a.y, 7, 7, "#ffe7ad");
     }
     if (wave > 0) ring(g, wx, wy, 420 * (1 - wave / 1.35), "#fef691");
-    if (age > 22) text(g, "👻", ghost.x, ghost.y, 47);
+    if (age > 22) {
+      oval(g, ghost.x, ghost.y, 28, 33, "#f6f6ffbd");
+      for (const k of [-1, 1])
+        oval(g, ghost.x + k * 10, ghost.y - 3, 5, 10, "#33215a");
+    }
     if (light > 0) {
       if (kind === 1) line(g, ax, ay, ax, 853, "#44dcffaa", 110);
       else line(g, 0, ay, 720, ay, kind === 0 ? "#ff842599" : "#ffff99", 22);
     }
-    if (hp) text(g, "👹 " + colors[color] + " ×" + hp, 360, 233, 26);
-    for (const a of pearls) if (a.fruit !== undefined) text(g, a.fruit ? "🍐" : "🍎", a.x, a.y, 32);
+    if (hp) {
+      const x = coreX,
+        y = 266 + recoil * 22,
+        hue = tones[color];
+      for (const k of [-1, 1]) {
+        for (let j = 0; j < 3; j++)
+          oval(
+            g,
+            x + k * (49 + j * 17),
+            y + Math.sin(clock * 6 + j) * 12,
+            14,
+            31 - 5 * j,
+            j % 2 ? hue : "#945ecc",
+          );
+        oval(g, x + k * 25, y - 27, 11, 20, "#fff4ae");
+      }
+      oval(g, x, y, 50, 41, "#322166");
+      oval(g, x, y, 42, 35, recoil ? "#fff" : hue);
+      oval(g, x, y, 27, 20, "#201644");
+      oval(g, x, y, 10, 17, "#fff");
+      slab(g, x - 75, 311, 150, 32, "#171339");
+      text(g, colors[color] + " ×" + hp, x, 327, 22, hue);
+      for (const v of volleys) {
+        line(
+          g,
+          v.x,
+          v.y,
+          v.x + (v.x - x) * 0.11,
+          v.y + (v.y - y) * 0.11,
+          tones[v.color],
+          10,
+        );
+        oval(g, v.x, v.y, 21, 21, tones[v.color]);
+        oval(g, v.x - 4, v.y - 5, 10, 10, "#fff");
+      }
+    }
+    for (const a of pearls)
+      if (a.fruit !== undefined) {
+        oval(g, a.x, a.y, 18, 17, a.fruit ? "#c1da42" : "#f24c64");
+        if (a.fruit) oval(g, a.x, a.y - 11, 11, 15, "#c1da42");
+        oval(g, a.x + 7, a.y - 21, 9, 4, "#69f485");
+        oval(g, a.x - 7, a.y - 6, 4, 5, "#ffffcc");
+      }
     if (!retry) {
       g.save();
       g.translate(hero.x, hero.y);
@@ -578,25 +802,52 @@ export function lagoon(c: GameCtx, radio = false) {
       runner(g, 0, 0, hero.vx ? clock : 0, "#24d2ce");
       ring(g, 31, -47, 10, "#fbbe5f");
       g.restore();
-      if (blink > 0 || armor) ring(g, hero.x, hero.y - 36, 43, armor ? "#ffeb84" : "#bafaff77");
+      if (blink > 0 || armor)
+        ring(g, hero.x, hero.y - 36, 43, armor ? "#ffeb84" : "#bafaff77");
     }
     slab(g, 0, 161, 720, 44, "#181538", 0);
     text(g, "☾ " + room + " / " + rooms, 95, 183);
     text(g, wind < 0 ? "‹ ‹ ‹" : "› › ›", 266, 182);
     text(g, "◉ " + beasts.length, 441, 183);
-    text(g, "LUNA".slice(0, letters) + "·".repeat(4 - letters), 610, 183, 25, "#ffdf77");
+    text(
+      g,
+      "LUNA".slice(0, letters) + "·".repeat(4 - letters),
+      610,
+      183,
+      25,
+      "#ffdf77",
+    );
     const keys = ["←", "→", "↓", "↑", "○"];
     for (let i = 0; i < 5; i++) {
-      glass(g, 7 + 142 * i, 885, 135, 108, i === 4 ? "#75eedc" : i === 3 ? "#956dcc" : "#343f77");
+      glass(
+        g,
+        7 + 142 * i,
+        885,
+        135,
+        108,
+        i === 4 ? "#75eedc" : i === 3 ? "#956dcc" : "#343f77",
+      );
       text(g, keys[i], 74 + i * 142, 936, 53, i === 4 ? "#124660" : "#ffffff");
     }
     if (clear || retry) {
-      slab(g, 120, 438, 480, 77, "#172351");
-      text(g, clear ? "LAGOON CLEAR" : "TRY AGAIN", 360, 476, 32);
+      slab(g, 120, 221, 480, 68, "#172351");
+      text(
+        g,
+        clear ? "✓  " + fruit[room % 2] + "  ◆" : "TRY AGAIN",
+        360,
+        254,
+        32,
+      );
     }
   }
   let anchor: Pt | undefined;
-  onSurge(c, () => { wave=1.35; wx=hero.x; wy=hero.y; sparks.length=0; armor=true; });
+  onSurge(c, () => {
+    wave = 1.35;
+    wx = hero.x;
+    wy = hero.y;
+    sparks.length = 0;
+    armor = true;
+  });
   return {
     draw,
     update: tick,
@@ -643,6 +894,14 @@ export function lagoon(c: GameCtx, radio = false) {
       step = Math.min(step, 0.16);
     },
     dbg: () => ({
+      hp,
+      color,
+      coreX,
+      volleys,
+      letters,
+      awarded,
+      pending,
+      clear,
       hero,
       bars,
       beasts,
