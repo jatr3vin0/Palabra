@@ -1,0 +1,1703 @@
+import type { GameCtx, Scene, Pt } from "../engine";
+import type { Word } from "../words";
+import { clamp, person, type Look } from "../draw";
+import { T } from "../spoken";
+import { stageIndex, onSurge } from "./review";
+import { onInterrupt } from "./interrupt";
+import { setPiece } from "./scenery";
+import { horizon } from "./horizons";
+import { glass, line, oval, slab, type G } from "./field";
+import {
+  templeDeck,
+  chambers,
+  chamberCall,
+  letters,
+  letterName,
+  countNames,
+  vowel,
+} from "./templeDeck";
+
+const gold = "#ffda72",
+  white = "#fff4dc",
+  mint = "#76ffdc",
+  fire = "#ff7957",
+  ink = "#171931";
+const rooms = [
+  "Pórtico",
+  "Cisterna",
+  "Cantera",
+  "Campanario",
+  "Espejos",
+  "Catacumbas",
+  "Puentes",
+  "Glaciar",
+  "Torre",
+  "Santuario",
+];
+const palette = [
+  "#985735",
+  "#27738e",
+  "#85586e",
+  "#847136",
+  "#515ba1",
+  "#3f406c",
+  "#9d512b",
+  "#267f99",
+  "#932f37",
+  "#60409b",
+];
+const accents = [
+  "#ffbc55",
+  "#92e2ff",
+  "#f9a78b",
+  "#ffe688",
+  "#8cf4ff",
+  "#c9a4ff",
+  "#ff9966",
+  "#86f3ff",
+  "#ff715b",
+  "#ffbaf2",
+];
+const floor = 820,
+  door = 360;
+function label(
+  g: G,
+  s: string,
+  x: number,
+  y: number,
+  size = 24,
+  color = white,
+  max = 650,
+) {
+  g.textAlign = "center";
+  g.textBaseline = "middle";
+  g.fillStyle = color;
+  g.font = "800 " + size + "px system-ui";
+  g.fillText(s, x, y, max);
+}
+type Stone = {
+  x: number;
+  y: number;
+  base: number;
+  ch: string;
+  used: boolean;
+  heavy: boolean;
+  spawn: number;
+  drop: number;
+  track: number;
+  slide: number;
+};
+function runner() {
+  return { x: 360, y: floor, vy: 0, vx: 0, ground: true, stand: -1, face: 1 };
+}
+const available = [
+  "agua",
+  "fuego",
+  "puente",
+  "luz",
+  "llave",
+  "hielo",
+  "viento",
+];
+export function temple(c: GameCtx, look: Look): Scene {
+  const chapter = stageIndex(c),
+    level = chapter + 1,
+    deck = templeDeck(c, level),
+    back = setPiece("deletrea");
+  const players = [runner(), runner()];
+  let active = 0,
+    p = players[0],
+    relay = false,
+    lobby = false,
+    started = false,
+    finished = false;
+  let w: Word,
+    word = "",
+    parts: string[] = [],
+    part = 0,
+    filled = 0,
+    start = 0,
+    end = 0;
+  let stage = 0,
+    time = 0,
+    roomTime = 0,
+    spent = 0,
+    par = 0,
+    pressure = 0,
+    boost = 0,
+    grace = 0,
+    invincible = 0,
+    rest = 0;
+  let mistakes = 0,
+    hits = 0,
+    streak = 0,
+    relics = 0,
+    gems = 0,
+    rank = 0,
+    perfect = false;
+  let spell = "",
+    vault = false,
+    vaultOpen = false,
+    shortcut = false,
+    gem = false,
+    lit = false;
+  let boss = false,
+    statues = false,
+    ice = false,
+    shaft = false,
+    water = false,
+    night = false,
+    bridge = false;
+  let echo = -1,
+    echoTime = 0,
+    breathe = 0,
+    aim = 0,
+    breath = 0,
+    cracks = 0;
+  let hazard = 0,
+    trapIndex = 0,
+    chaser = -1,
+    mimic = -1,
+    mx = 0,
+    my = 0,
+    eject = 0,
+    wrong = "",
+    shake = 0,
+    tide = 884;
+  let wait = 0,
+    exit = 0,
+    scroll = 0,
+    call = "",
+    callIn = 0,
+    warning = 0,
+    bonusTime = 0;
+  let target = -1,
+    cargo = -1,
+    home = false,
+    launch = 0,
+    tx = 0,
+    ty = 0,
+    drop = 0,
+    charge = 0,
+    charging = false,
+    walking = 0,
+    go = -1;
+  let status = "",
+    notice = 0;
+  let stoneX = -60,
+    stoneY = floor,
+    slack = 0,
+    patrol = 0,
+    guardDir = 1;
+  let speech = 0,
+    clue = 0,
+    stationary = 0;
+  const tiles: Stone[] = [];
+  const role = (ch: string) => (vowel(ch) ? 0 : 1);
+  const expected = () => word[filled] || "";
+  const over = () => c.over || finished;
+  function saySoon(text: string, delay: number) {
+    call = text;
+    callIn = delay;
+  }
+  function tell(s: string, t = 1.35) {
+    status = s;
+    notice = t;
+  }
+  function resetMotion() {
+    charging = false;
+    charge = walking = 0;
+    go = -1;
+  }
+  const off = onInterrupt(resetMotion);
+  function resetPosition() {
+    for (const a of players) Object.assign(a, runner());
+    if (relay) {
+      players[0].x = 315;
+      players[1].x = 405;
+    }
+    p = players[active];
+    resetMotion();
+    target = cargo = -1;
+    home = false;
+    drop = launch = 0;
+  }
+  function arrange() {
+    tiles.length = 0;
+    const chars = word.slice(start, end).split("");
+    const extra = Math.min(6 - chars.length, 1 + Math.floor(chapter / 4));
+    for (let i = 0; i < extra; i++) {
+      let fake = "rnsalt"[deck.random(6)];
+      if (chars.includes(fake))
+        fake = "zqxkp".split("").find((ch) => !chars.includes(ch)) ?? "ñ";
+      chars.push(fake);
+    }
+    for (let i = chars.length - 1; i > 0; i--) {
+      const j = deck.random(i + 1);
+      const a = chars[i];
+      chars[i] = chars[j];
+      chars[j] = a;
+    }
+    const high = deck.random(2);
+    for (let i = 0; i < chars.length; i++) {
+      const x = 74 + (i * 572) / (chars.length - 1);
+      const y = statues
+        ? 567 + (i * 251) / (chars.length - 1)
+        : shaft
+          ? i % 2 === high
+            ? 585
+            : 706
+          : boss
+            ? 714
+            : 670 + (i % 2 === high ? -38 : 54);
+      tiles.push({
+        x: statues ? 193 : x,
+        y,
+        base: y,
+        ch: chars[i],
+        used: false,
+        heavy: bridge && (i === high || "mñwqr".includes(chars[i])),
+        spawn: boss ? 0.16 + i * 0.077 : 0,
+        drop: 0,
+        track: 0,
+        slide: 0,
+      });
+    }
+    trapIndex = deck.random(tiles.length);
+  }
+  function chamber() {
+    roomTime = 0;
+    hazard = 0;
+    shake = 0;
+    trapIndex = 0;
+    echoTime = 0;
+    patrol = 620;
+    guardDir = -1;
+    start = filled;
+    end = filled + parts[part].length;
+    const kind = (stage + chapter + part) % 7;
+    statues = !boss && chapter >= 2 && stage % 4 === 3;
+    ice = spell === "hielo" || (statues && (part + chapter + stage) % 2 === 0);
+    shaft = !boss && !statues && (kind === 3 || chapter === 3 || chapter === 8);
+    water = spell === "agua" || (!boss && !statues && kind === 1);
+    night = !lit && !boss && (kind === 5 || chapter === 5);
+    bridge =
+      spell === "puente" ||
+      (!boss && !statues && (kind === 2 || chapter === 6));
+    echo =
+      !boss &&
+      !statues &&
+      chapter >= 1 &&
+      (kind === 4 || chapter === 4) &&
+      part === 0
+        ? deck.random(2)
+        : -1;
+    gem = false;
+    slack = 0;
+    mimic = chaser = -1;
+    wrong = "";
+    eject = 0;
+    clue = 0;
+    call = "";
+    speech = 0;
+    resetPosition();
+    arrange();
+    if (statues) {
+      p.x = 93;
+      p.y = tiles[0].y;
+    }
+    roomTime = 0;
+    if (part > 0) {
+      scroll = 0.32;
+      // A new ledge layout must provide the full attack telegraph.
+      invincible = Math.max(invincible, 1.15);
+      breathe = 0;
+      aim = p.x;
+    }
+    const chunk = chamberCall(word, part);
+    if (chunk) saySoon(chunk, part === 0 ? 1.27 : 0.24);
+    if (echo >= 0) {
+      c.say(T.templeEcho);
+      echoTime = 1;
+      call = "";
+    } else if (statues) saySoon(letterName(expected()), 1);
+    if (shaft) tell("↑ arriba    •    ↓ abajo");
+  }
+  function spawn(hard = false) {
+    stage = c.progress;
+    vault = hard;
+    started = stage > 0 || deck.daily();
+    boss = stage === c.goal - 1;
+    w = deck.select(stage, hard);
+    word = letters(w);
+    parts = chambers(word);
+    part = 0;
+    filled = 0;
+    tide = 884;
+    time =
+      spent =
+      pressure =
+      warning =
+      mistakes =
+      hits =
+      cracks =
+      exit =
+      wait =
+        0;
+    breathe = 0;
+    breath = 0;
+    rest = 0;
+    aim = 360;
+    stoneX = -60;
+    stoneY = floor;
+    vaultOpen = false;
+    invincible = 1.4;
+    grace = 1.2;
+    perfect = false;
+    rank = 0;
+    chamber();
+    par = 3.3 + word.length * (statues ? 2.6 : 2.05) + (hard ? 1 : 0);
+    c.setPrompt({
+      say: w.es,
+      es: level <= 2 || stage === 0 ? w.es : w.en,
+      en: boss
+        ? "Throw the letters at the stone face"
+        : statues
+          ? "Push the next statue into its socket"
+          : "Jump to a letter • return to the gate",
+    });
+    c.say(w.es);
+  }
+  c.manualEnd = true;
+  spawn();
+  onSurge(c, () => {
+    boost = 7;
+    pressure = 0;
+    stoneX = -60;
+    invincible = 3;
+    clue = 3;
+    chaser = -1;
+    lightUp();
+  });
+  function lightUp() {
+    bonusTime = 3;
+  }
+  function lose(x: number, y: number) {
+    if (invincible > 0 || boost > 0 || exit > 0 || over()) return;
+    hits++;
+    c.hurt(x, y);
+    invincible = 2.6;
+    shake = 0.45;
+    c.fx.burst(x, y, fire, 32);
+    pressure = Math.max(0, pressure - 0.32);
+    stoneX = -60;
+    chaser = -1;
+    tell("−1   •   ¡Cuidado!", 1.3);
+  }
+  function award() {
+    perfect = !mistakes && !hits;
+    streak = perfect ? streak + 1 : 0;
+    const fast = spent <= par;
+    rank = perfect && (fast || gem) ? 2 : mistakes + hits < 2 ? 1 : 0;
+    const reward = 1 + rank + (vault ? 5 : 0) + (fast ? 1 : 0) + (gem ? 2 : 0);
+    if (fast) relics++;
+    c.extraCoins += reward;
+    if (vault) gems += 3;
+    vaultOpen = !boss && !deck.daily() && (rank === 2 || relics >= 2);
+    shortcut = perfect;
+    if (perfect) {
+      boost = Math.max(boost, 3);
+      c.say(T.templePerfect);
+      saySoon(countNames[streak - 1] || T.pairExcellent, 0.82);
+    } else c.say(w.es);
+    spell =
+      available.find(
+        (k) => word === k || word === "la" + k || word === "el" + k,
+      ) || "";
+    if (spell === "luz" || spell === "fuego") lit = true;
+    if (spell === "llave") {
+      c.extraCoins += 4;
+      vaultOpen = !deck.daily() && !boss;
+    }
+    if (spell === "viento" || spell === "fuego") boost = Math.max(boost, 4);
+    if (chaser >= 0) {
+      c.extraCoins += 2;
+      c.fx.burst(chaser, 760, gold, 45);
+    }
+    if (boss) {
+      c.fx.burst(360, 388, fire, 54);
+      c.fx.burst(320, 417, gold, 50);
+    }
+    c.fx.confetti(720);
+    c.sfx("win");
+    c.answer(true, door, 441, w);
+    if (boss) deck.finish();
+    exit = boss ? 2.4 : 2.8;
+    tell("+" + reward, 1.5);
+  }
+  function reject(t: Stone) {
+    mistakes++;
+    streak = 0;
+    wrong = t.ch;
+    eject = 0.7;
+    guardDir = 1;
+    chaser = p.x > 360 ? 22 : 698;
+    mimic = tiles.indexOf(t);
+    mx = door;
+    my = 428;
+    shake = 0.4;
+    c.answer(false, t.x, t.y, w);
+    invincible = 2.4;
+    pressure = Math.min(0.82, pressure + 0.085);
+    if (boss && filled > start) {
+      filled--;
+      cracks = Math.max(0, cracks - 1);
+      const previous = tiles.find((a) => a.used && a.ch === expected());
+      if (previous) previous.used = false;
+    }
+    c.fx.burst(360, 425, fire, 42);
+    c.sfx("bad");
+    tell("↩   " + w.es + "   •   " + w.en, 2);
+    saySoon(letterName(expected()), 1.05);
+  }
+  function deposit(t: Stone) {
+    cargo = target = -1;
+    home = false;
+    launch = 0;
+    rest = 0.1;
+    if (t.ch !== expected()) {
+      reject(t);
+      return;
+    }
+    t.used = true;
+    filled++;
+    // Leave time to move out of the gate jet after a successful throw.
+    invincible = Math.max(invincible, 0.82);
+    cracks++;
+    pressure = Math.max(0, pressure - 0.047);
+    stoneX = Math.max(-60, stoneX - 57);
+    c.fx.burst(360, 431, boss ? fire : mint, boss ? 42 : 19);
+    c.sfx("good");
+    if (filled === word.length) {
+      award();
+      return;
+    }
+    if (filled === end) {
+      part++;
+      wait = 0.31;
+      return;
+    }
+    if (statues) saySoon(letterName(expected()), 0.35);
+  }
+  function lift(i: number) {
+    const t = tiles[i];
+    if (!t || t.used || t.spawn > 0 || t.drop > 0 || cargo >= 0) return;
+    if (relay && role(t.ch) !== active) {
+      tell(
+        "P" +
+          (role(t.ch) + 1) +
+          "   •   " +
+          (role(t.ch) ? T.templeConsonant : T.templeVowel),
+      );
+      return;
+    }
+    target = -1;
+    cargo = i;
+    home = false;
+    go = -1;
+    c.say(letterName(t.ch));
+    c.sfx("flip");
+    c.fx.burst(t.x, t.y - 45, gold, 13);
+    if (t.heavy) {
+      tell(T.templeHeavy + "   ↓");
+      saySoon(T.templeHeavy, 0.65);
+    }
+    if (
+      !tiles.some((a) => !a.used && a.ch === t.ch && a !== t) &&
+      !word.slice(filled, end).includes(t.ch)
+    ) {
+      saySoon(T.templeTrap, 0.55);
+      mimic = i;
+      mx = p.x;
+      my = p.y - 25;
+    }
+  }
+  function hop(power: number) {
+    if (!p.ground || statues) return;
+    p.vy =
+      -(940 + power * 305) * (cargo < 0 ? 1 : tiles[cargo].heavy ? 0.74 : 0.88);
+    p.ground = false;
+    p.stand = -1;
+    c.sfx("jump");
+  }
+  function travel(i: number) {
+    const t = tiles[i];
+    if (t.used || t.spawn > 0 || t.drop > 0) return;
+    if (relay && role(t.ch) !== active) {
+      tell(
+        "P" +
+          (role(t.ch) + 1) +
+          "   •   " +
+          (role(t.ch) ? T.templeConsonant : T.templeVowel),
+      );
+      return;
+    }
+    if (statues) {
+      if (tiles.some((a) => a.slide > 0)) return;
+      p.y = t.y;
+      p.x = t.x - 65;
+
+      t.slide = ice ? 0.33 : 0.22;
+      t.track = Math.min(3, t.track + (ice ? 3 : 1));
+      c.sfx("tick");
+      return;
+    }
+    target = i;
+    home = false;
+    go = -1;
+    if (p.ground) hop(t.base < 600 ? 1 : 0.12);
+  }
+  function deliver() {
+    if (cargo < 0 || launch > 0 || statues) return;
+    target = -1;
+    home = true;
+    go = -1;
+    if (boss || Math.abs(p.x - door) < 38) throwStone();
+    else if (p.ground) {
+      drop = 0.38;
+      p.ground = false;
+      p.stand = -1;
+      p.vy = 0;
+    }
+  }
+  function throwStone() {
+    tx = p.x;
+    ty = p.y - 85;
+    launch = boss ? 0.32 : 0.19;
+    home = false;
+    p.vx = 0;
+    c.sfx("pop");
+  }
+  function activity() {
+    if (cargo >= 0) {
+      deliver();
+      return;
+    }
+    if (statues) {
+      const t = tiles.findIndex((t) => Math.abs(t.y - p.y) < 25 && !t.used);
+      if (t >= 0) travel(t);
+      return;
+    }
+    if (p.stand >= 0) lift(p.stand);
+    else if (!p.ground && water) p.vy = -620;
+    else hop(1);
+  }
+  function pickExit(hard: boolean) {
+    if (exit <= 0 || boss) return;
+    if (hard && vaultOpen) c.say(T.templeTreasure);
+    spawn(hard && vaultOpen);
+  }
+  function selectEcho(side: number) {
+    if (side !== echo) {
+      lose(side ? 582 : 136, 610);
+      pressure += 0.055;
+      shake = 0.45;
+      echoTime = 1.35;
+      return;
+    }
+    echo = -1;
+    c.fx.burst(side ? 582 : 136, 610, mint, 30);
+    c.extraCoins++;
+    invincible = 1.3;
+  }
+  function swap() {
+    if (!relay || cargo >= 0 || launch > 0 || tiles.some((a) => a.slide > 0))
+      return;
+    active = 1 - active;
+    p = players[active];
+    target = -1;
+    go = -1;
+    c.say(active ? T.templeConsonant : T.templeVowel);
+  }
+  function down(a: Pt) {
+    if (over() || wait > 0 || launch > 0) return;
+    const { x, y } = a;
+    if (lobby) {
+      if (y > 715) {
+        lobby = false;
+        if (x >= 210) {
+          deck.enable();
+          relay = false;
+          spawn();
+        }
+      }
+      return;
+    }
+    if (exit > 0) {
+      if (y > 505 && exit < 2.5) pickExit(x > 462);
+      return;
+    }
+    if (!started && y < 279) {
+      if (x < 209) {
+        relay = true;
+        started = true;
+        active = 0;
+        resetPosition();
+        c.say(relay ? T.templeVowel : w.es);
+        return;
+      }
+      if (x > 219 && x < 520) {
+        lobby = true;
+        return;
+      }
+    }
+    if (relay && x < 201 && y < 290) {
+      swap();
+      return;
+    }
+    started = true;
+    if (echo >= 0) {
+      selectEcho(x < 360 ? 0 : 1);
+      return;
+    }
+    if (mimic >= 0 && x < 153 && y > 359 && y < 503) {
+      if (cargo === mimic) {
+        tiles[cargo].used = true;
+        cargo = -1;
+        home = false;
+        target = -1;
+      } else if (!word.slice(filled, end).includes(tiles[mimic].ch))
+        tiles[mimic].used = true;
+      mimic = -1;
+      chaser = -1;
+      c.extraCoins += 2;
+      c.fx.burst(74, 460, gold, 30);
+      c.say(T.templeTrash);
+      tell("basura   +2");
+      return;
+    }
+    if (
+      shortcut &&
+      !gem &&
+      !boss &&
+      !statues &&
+      x > 548 &&
+      y > 315 &&
+      y < 500
+    ) {
+      if (statues || boss || cargo < 0) {
+        tell("Carry a letter to the rope");
+        return;
+      }
+      gem = true;
+      throwStone();
+      gems++;
+      c.extraCoins += 2;
+      boost = Math.max(boost, 2);
+      c.fx.burst(613, 420, gold, 30);
+      return;
+    }
+    if (y >= 865) {
+      if (x < 294) {
+        walking = x < 146 ? -1 : 1;
+        go = target = -1;
+        home = false;
+      } else if (x < 498) {
+        charging = true;
+        charge = 0;
+      } else activity();
+      return;
+    }
+    if (y < 482 && x > 191 && x < 529) {
+      if (cargo >= 0) deliver();
+      else c.say(w.es);
+      return;
+    }
+    if (cargo >= 0) {
+      if (Math.abs(x - door) < 110) deliver();
+      else go = x;
+      return;
+    }
+    let nearest = -1,
+      d = 90;
+    for (let i = 0; i < tiles.length; i++) {
+      const t = tiles[i];
+      if (t.used) continue;
+      const distance = statues
+        ? Math.abs(y - t.y + 22)
+        : Math.hypot(t.x - x, t.y - 40 - y);
+      if (distance < d) {
+        nearest = i;
+        d = distance;
+      }
+    }
+    if (nearest >= 0) travel(nearest);
+    else {
+      go = x;
+      target = -1;
+    }
+  }
+  function move(dt: number) {
+    if (charging) {
+      charge = Math.min(1, charge + dt * 2);
+      if (!c.held("up") && !c.ptr.down) {
+        charging = false;
+        hop(charge);
+        charge = 0;
+      }
+    }
+    const axis = walking || Number(c.held("right")) - Number(c.held("left"));
+    if (axis) {
+      target = go = -1;
+      home = false;
+      started = true;
+    }
+    const dest = target >= 0 ? tiles[target].x : home ? door : go;
+    const step = dest >= 0 ? Math.sign(dest - p.x) : axis;
+    const pace =
+      (boost > 0 || spell === "viento" ? 820 : water ? 590 : 700) *
+      (cargo < 0 ? 1 : tiles[cargo].heavy ? 0.61 : 0.82);
+    const speed = pace * step;
+    p.vx =
+      ice && dest < 0 ? p.vx + (speed - p.vx) * Math.min(1, dt * 6) : speed;
+    if (step) p.face = step;
+    if (dest >= 0 && Math.abs(dest - p.x) < pace * dt + 1) {
+      p.x = dest;
+      p.vx = 0;
+      go = -1;
+    } else p.x = clamp(p.x + p.vx * dt, 30, 690);
+    if (home && Math.abs(p.x - door) < 26) {
+      throwStone();
+      return;
+    }
+    if (
+      p.stand >= 0 &&
+      (Math.abs(tiles[p.stand].x - p.x) > 51 || tiles[p.stand].drop > 0)
+    ) {
+      p.stand = -1;
+      p.ground = false;
+    }
+    if (p.ground && target >= 0 && tiles[target].spawn <= 0)
+      hop(tiles[target].y < 600 ? 1 : 0.12);
+    const old = p.y;
+    const gravity = water ? 2100 : 2350;
+    if (!p.ground) {
+      p.vy += dt * gravity;
+      p.y += dt * p.vy;
+      if (p.vy > 0 && drop <= 0 && !home) {
+        for (let i = 0; i < tiles.length; i++) {
+          const t = tiles[i];
+          if (
+            t.drop > 0 ||
+            t.spawn > 0 ||
+            (target >= 0 && i !== target) ||
+            Math.abs(t.x - p.x) > 52 ||
+            old > t.y ||
+            p.y < t.y
+          )
+            continue;
+          p.y = t.y;
+          p.vy = 0;
+          p.ground = true;
+          p.stand = i;
+          if (i === target) {
+            if (
+              trapIndex === i &&
+              hazard > 2.9 &&
+              hazard < 3.55 &&
+              boost <= 0 &&
+              invincible <= 0
+            ) {
+              lose(t.x, t.y);
+              target = -1;
+              hazard = 0;
+              return;
+            }
+            lift(i);
+          }
+          break;
+        }
+      }
+    }
+    const ground = water
+      ? floor - 40 - 17 * Math.sin(time * 2)
+      : floor + slack * Math.sin((p.x * Math.PI) / 720);
+    if (p.stand < 0 && (p.ground || (p.y >= ground && p.vy >= 0))) {
+      p.y = ground;
+      p.vy = 0;
+      p.ground = true;
+    }
+    if (
+      p.ground &&
+      p.stand < 0 &&
+      pressure > 0.24 &&
+      (p.x < 33 + Math.max(0, pressure - 0.24) * 218 ||
+        p.x > 687 - Math.max(0, pressure - 0.24) * 195)
+    ) {
+      lose(p.x, p.y);
+      p.x = 360;
+      hop(0.4);
+    }
+    if (target >= 0 && tiles[target].drop > 0) target = -1;
+  }
+  function pushes(dt: number) {
+    patrol += dt * guardDir * (70 + 5 * chapter);
+    if (patrol <= 287 || patrol >= 640) {
+      guardDir *= -1;
+      patrol = clamp(patrol, 288, 639);
+    }
+    for (const t of tiles) {
+      if (t.used) continue;
+      if (t.slide > 0) {
+        t.slide = Math.max(0, t.slide - dt);
+        const nx = 193 + t.track * 122;
+        t.x += (nx - t.x) * Math.min(1, dt / (dt + t.slide));
+        p.x = t.x - 64;
+        p.y = t.y;
+        if (!t.slide && t.track === 3) {
+          t.x = 193;
+          t.track = 0;
+          deposit(t);
+          return;
+        }
+      } else if (t.track && Math.abs(t.x - patrol) < 8 && boost <= 0) {
+        t.track = 0;
+        t.x = 193;
+        pressure += 0.03;
+        c.sfx("bad");
+        c.say(letterName(expected()));
+        tell("¡Guardián!");
+      } else if (!ice && t.track && hazard < dt * 1.1) {
+        t.track--;
+        t.x = 193 + t.track * 122;
+      }
+    }
+  }
+  function dangers(dt: number) {
+    if (boost > 0 || grace > 0) return;
+    const rate =
+      (mimic >= 0 || (cargo >= 0 && tiles[cargo].ch !== expected())
+        ? 1.75
+        : 1) * (vault ? 1.32 : 1);
+    pressure += (dt * rate) / (15 + 2.45 * word.length - chapter * 0.46);
+    if (pressure > 0.27 && !warning) {
+      warning = -1;
+      c.say(T.templeRun);
+    }
+    if (pressure > 0.45 && warning < 1) {
+      warning = 1;
+      c.say(T.templeHurry);
+      shake = 0.42;
+    }
+    if (pressure > 0.76 && warning === 1) {
+      warning = 2;
+      c.say(T.templeFast);
+      shake = 0.5;
+    }
+    tide = 884 - pressure * (shaft || water ? 294 : 87);
+    if (pressure >= 1 || (!statues && p.y > tide && pressure > 0.56 && !home)) {
+      lose(p.x, p.y);
+      pressure = 0.18;
+      warning = 0;
+      tide = 880;
+    }
+    hazard += dt * (spell === "fuego" ? 1.38 : 1);
+    if (hazard >= 3.8) {
+      hazard = 0;
+      trapIndex = (trapIndex + 1) % tiles.length;
+      if (pressure > 0.45 && !statues) {
+        const t = tiles[trapIndex];
+        t.drop = 1.15;
+        c.fx.burst(t.x, t.y, fire, 16);
+        shake = 0.16;
+      }
+    }
+    if (statues) return;
+    if ((roomTime > 3 && stage % 2 === 1) || chapter === 2 || vault) {
+      stoneX += dt * (59 + 4 * chapter) * rate;
+      stoneY = floor - 35 - Math.abs(Math.sin(stoneX / 64)) * 18;
+      if (stoneX >= 0 && Math.abs(stoneX - p.x) < 48 && p.y > stoneY - 30)
+        lose(p.x, p.y);
+      if (stoneX > 770) stoneX = -160;
+    }
+    if (chaser >= 0) {
+      chaser += Math.sign(p.x - chaser) * dt * (45 + chapter * 4);
+      if (Math.abs(chaser - p.x) < 25 && p.y > 755) lose(p.x, p.y);
+    }
+    if (mimic >= 0 && eject <= 0) {
+      mx += (p.x - mx) * dt * 0.87;
+      my += (p.y - 24 - my) * dt * 0.95;
+      if (Math.hypot(p.x - mx, p.y - 24 - my) < 19) {
+        lose(p.x, p.y);
+        mimic = -1;
+      }
+    }
+    if (
+      !home &&
+      spell === "fuego" &&
+      hazard > 2.65 &&
+      hazard < 3.35 &&
+      p.y > 751 &&
+      Math.abs(p.x - 360) < 54
+    )
+      lose(p.x, p.y);
+    if (boss && roomTime > 0.56) {
+      breathe += dt;
+      if (breathe < 0.76) aim = p.x;
+      if (breathe >= 2.7) {
+        if (Math.abs(p.x - aim) < 53) lose(p.x, p.y);
+        c.fx.burst(aim, 801, fire, 30);
+        breathe = 0;
+        shake = 0.18;
+        breath = breath ? 0 : 1;
+      }
+      if (breath && breathe > 1.75 && breathe < 2.22 && p.y > 786)
+        lose(p.x, p.y);
+    }
+  }
+  function update(dt: number) {
+    if (lobby || over()) return;
+    notice -= dt;
+    invincible -= dt;
+    shake -= dt;
+    drop -= dt;
+    clue -= dt;
+    rest -= dt;
+    scroll -= dt;
+    if (call && (callIn -= dt) <= 0) {
+      c.say(call);
+      call = "";
+    }
+    if (exit > 0) {
+      if (exit > 0.91 && exit - dt <= 0.91) c.say(gradeNames[rank]);
+      exit -= dt;
+      if (exit <= 0) {
+        if (boss) {
+          finished = true;
+          c.finish(true);
+        } else spawn();
+      }
+      return;
+    }
+    if (!started) {
+      if (echo >= 0 && (echoTime -= dt) <= 0) {
+        echoTime = 2.7;
+        c.say(w.es);
+      }
+      return;
+    }
+    time += dt;
+    roomTime += dt;
+    spent += dt;
+    grace -= dt;
+    bonusTime -= dt;
+    boost -= dt;
+    deck.record(stage * 100 + part, p.x, p.y, dt);
+    if (wait > 0) {
+      if ((wait -= dt) <= 0) chamber();
+      return;
+    }
+    stationary = p.ground && !p.vx && target < 0 ? stationary + dt : 0;
+    speech += dt;
+    if (speech > 6.5 && stationary > 1.2) {
+      speech = 0;
+      c.say(w.es);
+      clue = 1.35;
+    }
+    if (echo >= 0) {
+      if ((echoTime -= dt) <= 0) {
+        echoTime = 2.7;
+        c.say(w.es);
+      }
+      return;
+    }
+    for (const t of tiles) {
+      t.drop = Math.max(0, t.drop - dt);
+      t.spawn = Math.max(0, t.spawn - dt);
+    }
+    if (eject > 0) {
+      eject = Math.max(0, eject - dt);
+      const k = 1 - eject / 0.7;
+      mx = 360 + (139 - 360) * k;
+      my = 428 + 326 * k - Math.sin(k * Math.PI) * 130;
+    }
+    slack +=
+      ((bridge && cargo >= 0 ? (tiles[cargo].heavy ? 48 : 22) : 0) - slack) *
+      Math.min(1, dt * 8);
+    if (launch > 0) {
+      launch = Math.max(0, launch - dt);
+      if (!launch) deposit(tiles[cargo]);
+      return;
+    }
+    if (statues) pushes(dt);
+    else move(dt);
+    if (wait <= 0 && exit <= 0 && launch <= 0) dangers(dt);
+  }
+  function direction(d: string) {
+    if (over() || lobby || wait > 0 || launch > 0) return;
+    started = true;
+    if (exit > 0) {
+      if (d === "right" || d === "left") pickExit(d === "right");
+      return;
+    }
+    if (echo >= 0) {
+      if (d === "right" || d === "left") selectEcho(d === "right" ? 1 : 0);
+      return;
+    }
+    if (statues) {
+      if (d === "right") activity();
+      if (d === "up" || d === "down") {
+        const i = tiles.findIndex((t) => t.y === p.y);
+        p.y = tiles[clamp(i + (d === "up" ? -1 : 1), 0, tiles.length - 1)].y;
+        p.x = 100;
+      }
+      return;
+    }
+    if (d === "up") {
+      charging = true;
+      charge = 0;
+    }
+    if (d === "down") {
+      if (relay && cargo < 0) swap();
+      else {
+        drop = 0.35;
+        p.ground = false;
+        p.stand = -1;
+      }
+    }
+  }
+  function solve(): Pt | undefined {
+    if (over() || wait > 0 || launch > 0 || rest > 0) return;
+    if (lobby) return { x: 360, y: 803 };
+    if (exit > 0) return boss || exit > 2.4 ? undefined : { x: 310, y: 694 };
+    if (echo >= 0) return { x: echo ? 535 : 150, y: 625 };
+    if (cargo >= 0) return home ? undefined : { x: 361, y: 407 };
+    if (relay && role(expected()) !== active) return { x: 99, y: 222 };
+    if (target >= 0) return;
+    const i = tiles.findIndex((t) => !t.used && t.ch === expected());
+    if (i < 0) return;
+    const t = tiles[i];
+    if (t.spawn > 0 || t.drop > 0 || t.slide > 0) return;
+    if (
+      !statues &&
+      i === trapIndex &&
+      hazard > 1.7 &&
+      hazard < 3.5 &&
+      boost <= 0
+    )
+      return;
+    return { x: t.x, y: statues ? t.y - 22 : t.y - 39 };
+  }
+  const bronze = palette[chapter],
+    shine = accents[chapter];
+  const gradeNames = [T.pairGood, T.pairGreat, T.pairExcellent];
+  function block(
+    g: G,
+    x: number,
+    y: number,
+    ch: string,
+    size: number,
+    color: string,
+  ) {
+    const h = size / 2;
+    slab(g, x - h, y - h + 7, size, size, "#341b31", 10);
+    slab(g, x - h, y - h, size, size, color, 10);
+    slab(g, x - h + 4, y - h + 3, size - 8, 5, "#fff4ca90", 2);
+    slab(g, x - h + 3, y + h - 7, size - 6, 6, "#36152f45", 2);
+    label(g, ch, x, y, size * 0.7, ink, size - 5);
+  }
+  function brazier(g: G, x: number, y: number, s: number) {
+    const h = 3 * Math.sin(c.t * 16 + x);
+    oval(g, x, y - 18 * s, 36 * s, 43 * s, "#ffb22e27");
+    oval(g, x, y - 9 * s, 13 * s, (26 + h) * s, fire);
+    oval(g, x, y - 4 * s, 7 * s, (19 - h) * s, gold);
+    slab(g, x - 19 * s, y + 6 * s, 38 * s, 13 * s, "#693829", 4);
+  }
+  function gate(g: G) {
+    const color = boss ? "#9d5051" : bronze;
+    slab(g, 211, 357, 298, 126, "#120e24", 23);
+    slab(g, 221, 347, 278, 121, color, 21);
+    for (let k = -1; k <= 1; k += 2) {
+      const x = door + 121 * k;
+      slab(g, x - 19, 356, 38, 121, shine, 8);
+      slab(g, x - 12, 361, 19, 110, color, 5);
+      slab(g, x - 27, 450, 54, 22, bronze, 5);
+      if (!boss) brazier(g, x, 363, 0.69);
+    }
+    if (boss) {
+      for (let k = -1; k <= 1; k += 2) {
+        const x = door + 53 * k;
+        g.save();
+        g.translate(x, 378);
+        g.rotate(-k * 0.29);
+        slab(g, -41, -14, 82, 29, ink, 8);
+        oval(g, 0, 0, 28, 7, breathe > 1.75 ? gold : fire);
+        oval(g, 0, 0, 6, 9, "#fff6bb");
+        g.restore();
+      }
+      slab(g, 284, 409, 152, 38, ink, 11);
+      for (let i = 0; i < 7; i++) slab(g, 293 + i * 20, 410, 13, 8, white, 2);
+      for (let i = 0; i < cracks; i++) {
+        const x = 265 + ((37 * i) % 188);
+        line(g, x, 350, x + 14, 383, "#42142c", 6);
+        line(g, x + 14, 383, x - 6, 415, fire, 4);
+      }
+      label(g, "↑  " + cracks + "/" + word.length, 360, 434, 23, gold);
+    } else {
+      slab(g, 263, 361, 194, 92, "#132037", 13);
+      const open = filled / word.length;
+      for (let i = 0; i < 6; i++)
+        slab(g, 275 + 31 * i, 360, 8, 84 * (1 - open) + 1, "#efb765", 3);
+      if (cargo >= 0) {
+        slab(g, 272, 385, 176, 45, "#147965", 9);
+        label(g, "↑ puerta", 360, 406, 29, white);
+      } else c.item(g, w, w.emoji ? "w2p" : "w2e", 360, 406, 75);
+    }
+  }
+  function dailyPage(g: G) {
+    slab(g, 23, 186, 674, 794, ink, 28);
+    label(g, "Templo diario", 360, 248, 39, gold);
+    label(
+      g,
+      deck.old
+        ? "Ghost   •   " + deck.old.score.toFixed(1) + " s"
+        : "Scout the route before you run",
+      360,
+      310,
+      26,
+      mint,
+    );
+    for (let i = 0; i < deck.list.length; i++) {
+      const x = 197 + 324 * (i % 2),
+        y = 378 + 43 * Math.floor(i / 2);
+      label(g, i + 1 + "   " + deck.list[i].es, x, y, 24, white, 296);
+    }
+    glass(g, 53, 740, 147, 88, "#533a65", 18);
+    label(g, "‹", 126, 784, 45);
+    glass(g, 216, 740, 446, 88, "#19725c", 18);
+    label(g, "Jugar   ›", 439, 784, 32, white);
+    label(g, "Beat your ghost to earn a blue torch", 360, 894, 24, gold);
+  }
+  function draw(g: G) {
+    back(g, c.t);
+    horizon(g, c, 0.4);
+    if (lobby) return dailyPage(g);
+    const bob = Math.sin(c.t * 3);
+    g.save();
+    if (shake > 0)
+      g.translate(
+        8 * shake * Math.sin(c.t * 62),
+        9 * shake * Math.cos(c.t * 48),
+      );
+    if (scroll > 0) g.translate(scroll * 380, 0);
+    slab(g, 0, 265, 720, 615, "#0b0a2270", 0);
+    for (let i = 0; i < 5; i++) {
+      const x = 15 + 173 * i;
+      slab(g, x - 26, 325, 52, 505, bronze + "67", 9);
+      for (let k = 0; k < 6; k++)
+        slab(g, x - 35, 349 + 83 * k, 70, 12, shine + "30", 3);
+    }
+    const size = Math.min(71, 648 / word.length);
+    for (let i = 0; i < word.length; i++) {
+      const x = 360 + (i + 0.5 - word.length / 2) * size;
+      slab(
+        g,
+        x - size * 0.46,
+        268,
+        size * 0.92,
+        62,
+        i < filled ? mint : i === filled ? gold : ink,
+        8,
+      );
+      if (i < filled || c.hintOn || clue > 0 || level === 1)
+        label(
+          g,
+          word[i],
+          x,
+          299,
+          Math.min(42, size * 0.81),
+          i <= filled ? ink : paperColor(i),
+          size * 0.84,
+        );
+      else if (i === filled) label(g, "↓", x, 298, 31, ink);
+    }
+    gate(g);
+    if (mimic >= 0) {
+      slab(g, 9, 379, 139, 94, "#42223c", 14);
+      label(g, "basura", 77, 410, 25, gold);
+      for (let i = 0; i < 4; i++)
+        line(g, 30 + 30 * i, 437, 37 + 28 * i, 458, fire, 7);
+    }
+    if (shortcut && !gem && !boss && !statues) {
+      line(g, 619, 296, 619, 640, gold, 5);
+      oval(g, 619, 414, 48, 45, "#53334f");
+      label(g, cargo >= 0 ? "↑ +2" : "◆ +2", 619, 414, 28, gold);
+    }
+    const edge = pressure > 0.24 ? Math.max(0, pressure - 0.24) * 209 : 0;
+    for (let i = 0; i < 12; i++) {
+      const x = i * 60;
+
+      const y =
+        floor + (bridge ? slack * Math.sin(((i + 0.5) * Math.PI) / 12) : 0);
+      const fall = clamp((edge - Math.min(x, 660 - x)) * 2.3, 0, 106);
+      const build =
+        spell === "puente"
+          ? Math.max(0, 1 - roomTime * 3 + i * 0.061) * 100
+          : 0;
+      slab(g, x + 1, y + fall + build, 58, 48, bridge ? "#855132" : bronze, 6);
+      slab(g, x + 2, y + fall + build, 56, 8, shine, 3);
+      if (bridge)
+        line(g, x + 16, y + build, x + 16, y + build + 31, "#452133", 3);
+    }
+    if (bridge) {
+      g.beginPath();
+      g.moveTo(0, 816);
+      g.quadraticCurveTo(360, 816 + slack * 2, 720, 816);
+      g.lineWidth = 5;
+      g.strokeStyle = "#f1bd63";
+      g.stroke();
+    }
+    if (spell === "fuego") {
+      for (const x of [178, 550]) brazier(g, x, 425, 0.7);
+      if (hazard > 2.1)
+        brazier(g, 360, 803, hazard > 2.65 && hazard < 3.35 ? 2.25 : 0.65);
+    }
+    if (water || shaft || pressure > 0.28) {
+      const y = water ? Math.min(tide, floor - 29) : tide;
+      for (let i = 0; i < 24; i++) {
+        const wave = y + Math.sin(i * 1.7 + time * 4) * 7;
+        g.fillStyle = water ? "#24b8f79c" : "#ff573d88";
+        g.fillRect(30 * i, wave, 31, Math.max(0, 876 - wave));
+        g.fillStyle = water ? "#95ffff" : "#ffdb73";
+        g.fillRect(30 * i, wave, 31, 5);
+      }
+    }
+    for (let i = 0; i < tiles.length; i++) {
+      const t = tiles[i];
+      if (statues) {
+        slab(g, 74, t.y + 5, 570, 13, ice ? "#92e8ff" : "#a16b55", 6);
+        for (let k = 0; k < 4; k++)
+          label(
+            g,
+            ice ? "❄" : "‹",
+            250 + k * 90,
+            t.y - 22,
+            25,
+            ice ? "#87f4ff" : "#d5ac80",
+          );
+        slab(g, 533, t.y - 52, 65, 59, t.used ? "#37c695" : bronze, 9);
+        label(g, t.used ? "✓" : "›", 565, t.y - 22, 34);
+        if (!t.used) block(g, t.x, t.y - 23, t.ch, 52, gold);
+        continue;
+      }
+      const y =
+        t.y + (t.drop > 0 ? Math.sin((t.drop / 1.15) * Math.PI) * 156 : 0);
+      const col =
+        t.drop > 0 ? fire : trapIndex === i && hazard > 2.1 ? gold : bronze;
+      slab(g, t.x - 49, y, 98, 26, col, 7);
+      slab(g, t.x - 50, y - 2, 100, 8, shine, 4);
+      if (t.used || i === cargo) continue;
+      if (t.spawn > 0) {
+        const u = clamp(1 - t.spawn / 0.56, 0, 1);
+        block(
+          g,
+          door + (t.x - door) * u,
+          427 + (y - 468) * u - 60 * Math.sin(u * Math.PI),
+          t.ch,
+          45,
+          gold,
+        );
+        continue;
+      }
+      const glow =
+        (c.hintOn && t.ch === expected()) ||
+        (clue > 0 && t.ch === expected()) ||
+        (stationary > 1.2 && word.slice(filled, end).includes(t.ch));
+      const hidden =
+        night && Math.abs(t.x - p.x) > 182 && !glow && bonusTime <= 0;
+      if (glow) oval(g, t.x, y - 40, 48 + 3 * bob, 47, "#afffec66");
+      block(
+        g,
+        t.x,
+        y - 41,
+        hidden ? "?" : t.ch,
+        67,
+        glow ? mint : hidden ? "#69557d" : gold,
+      );
+      if (t.heavy) label(g, T.templeHeavy, t.x, y + 16, 17, white, 91);
+      if (hazard > 2.1 && trapIndex === i && boost <= 0) {
+        label(
+          g,
+          hazard > 2.9 ? "¡fuego!" : "¡calor!",
+          t.x,
+          y - 92,
+          20,
+          fire,
+          96,
+        );
+        if (hazard > 2.9 && hazard < 3.55) brazier(g, t.x, y - 4, 1.25);
+      }
+    }
+    if (statues) {
+      slab(g, patrol - 19, 444, 38, 381, "#f34b5929", 7);
+      person(g, patrol, 533, 0.55, look, c.t, { face: guardDir, walk: 1 });
+    }
+    if (night) {
+      oval(g, p.x, p.y - 40, 105, 109, "#ffe09324");
+      brazier(g, p.x + 25, p.y - 78, 0.66);
+    }
+    if (stoneX >= 0) {
+      g.save();
+      g.translate(stoneX, stoneY);
+      g.rotate(stoneX / 38);
+      oval(g, 0, 0, 44, 44, "#361e34");
+      oval(g, -3, -4, 39, 38, "#a27554");
+      for (let i = 0; i < 5; i++) {
+        g.rotate(Math.PI * 0.4);
+        slab(g, -9, 19, 19, 11, "#603744", 4);
+      }
+      oval(g, -6, -7, 12, 11, "#e5a966");
+      g.restore();
+    }
+    if (boss && boost <= 0) {
+      if (breathe > 0.78) {
+        slab(g, aim - 47, 408, 94, 421, "#ff392844", 7);
+        block(
+          g,
+          aim,
+          425 + Math.max(0, breathe - 1.8) * 431,
+          expected(),
+          66,
+          fire,
+        );
+      }
+      if (breath && breathe > 1.15) {
+        g.fillStyle = breathe > 1.75 ? "#ff703cbe" : "#ffda7540";
+        g.fillRect(0, 773, 720, 46);
+        label(g, "↑ salto", 360, 802, 28, white);
+      }
+    }
+    if (chaser >= 0) {
+      person(g, chaser, 817, 0.85, look, c.t * 4, {
+        face: p.x > chaser ? 1 : -1,
+        walk: 1,
+      });
+      label(g, "¡guardián!", chaser, 708, 21, fire);
+      const bars = filled / word.length;
+      for (let k = 0; k < 6; k++)
+        slab(
+          g,
+          clamp(chaser, 65, 655) - 56 + k * 20,
+          510,
+          9,
+          40 + bars * 260,
+          "#aa807a",
+          4,
+        );
+    }
+    if (mimic >= 0) {
+      const hop = 8 * Math.sin(c.t * 16);
+      line(g, mx - 13, my, mx - 23, my + 16 + hop, fire, 7);
+      line(g, mx + 13, my, mx + 23, my + 16 - hop, fire, 7);
+      block(g, mx, my - 28, wrong || tiles[mimic].ch, 54, fire);
+      slab(g, mx - 16, my - 47, 32, 8, ink, 4);
+    }
+    if (deck.daily() && deck.old) {
+      const i = Math.floor(deck.time() * 5) * 3,
+        a = deck.old.points;
+      if (a[i] === stage * 100 + part) {
+        g.save();
+        g.globalAlpha = 0.46;
+        person(g, a[i + 1], a[i + 2], 0.71, look, c.t * 3, { walk: 1 });
+        g.restore();
+      }
+    }
+    if (relay) {
+      const other = players[1 - active];
+      g.save();
+      g.globalAlpha = 0.53;
+      person(g, other.x, other.y, 0.61, look, c.t);
+      g.restore();
+    }
+    if (invincible <= 0 || Math.sin(c.t * 26) > -0.5) {
+      person(
+        g,
+        p.x,
+        p.y - (charging ? 0 : 2),
+        charging ? 0.53 : 0.72,
+        look,
+        c.t * 3,
+        { walk: p.vx ? 1 : 0, face: p.face, glow: boost > 0 },
+      );
+      if (deck.blue()) oval(g, p.x + 21, p.y - 85, 11, 21, "#40dafa");
+    }
+    if (cargo >= 0) {
+      const f = launch ? 1 - launch / (boss ? 0.32 : 0.19) : 0;
+      block(
+        g,
+        launch ? tx + (door - tx) * f : p.x,
+        launch ? ty + (423 - ty) * f - 90 * Math.sin(f * Math.PI) : p.y - 110,
+        tiles[cargo].ch,
+        51,
+        mint,
+      );
+    }
+    if (echo >= 0) {
+      slab(g, 13, 484, 694, 340, ink, 23);
+      label(g, T.templeEcho, 360, 528, 28, gold);
+      for (let i = 0; i < 2; i++) {
+        const x = i ? 531 : 189;
+        slab(g, x - 107, 577, 214, 189, bronze, 55);
+        slab(g, x - 79, 591, 158, 177, "#050d22", 50);
+        label(g, i ? "→" : "←", x, 683, 51, white);
+        if (echo === i && echoTime > 1.22)
+          for (let k = 0; k < 3; k++) {
+            g.strokeStyle = mint;
+            g.lineWidth = 4;
+            g.beginPath();
+            g.arc(x, 683, 25 + k * 14 + bob * 6, 0, 6.29);
+            g.stroke();
+          }
+      }
+      label(g, "Follow the ringing passage", 360, 797, 24, mint);
+    }
+    g.restore();
+    if (pressure > 0.44) label(g, "¡Corre!", 114, 343, 27, fire);
+    if (shaft) label(g, "↑ arriba", 611, 348, 22, mint);
+    slab(g, 16, 181, 688, 73, ink, 15);
+    label(
+      g,
+      relay
+        ? "P" + (active + 1) + " · " + (active ? "consonante" : "vocal")
+        : !started
+          ? "2P · relevo"
+          : "◆ " + gems + "    ×" + streak,
+      105,
+      217,
+      21,
+      gold,
+      172,
+    );
+    label(
+      g,
+      (!started ? "Diario  ›" : rooms[chapter]) +
+        "   " +
+        (part + 1) +
+        "/" +
+        parts.length,
+      360,
+      207,
+      23,
+      white,
+      293,
+    );
+    label(
+      g,
+      deck.daily()
+        ? "tiempo  " + deck.time().toFixed(1) + " s"
+        : "tiempo  " + Math.ceil(spent) + " / " + Math.ceil(par),
+      360,
+      237,
+      18,
+      mint,
+    );
+    label(
+      g,
+      !started ? rooms[chapter] : "reliquias  " + relics,
+      610,
+      216,
+      21,
+      gold,
+      173,
+    );
+    slab(g, 19, 849, 682, 13, ink, 6);
+    slab(
+      g,
+      21,
+      851,
+      Math.max(1, 678 * pressure),
+      9,
+      pressure > 0.7 ? fire : gold,
+      4,
+    );
+    glass(g, 12, 882, 125, 99, ink);
+    glass(g, 148, 882, 125, 99, ink);
+    glass(g, 287, 882, 197, 99, charging ? "#e39f36" : ink);
+    glass(g, 496, 882, 211, 99, "#137a70");
+    label(g, "←", 76, 931, 39);
+    label(g, "→", 211, 931, 39);
+    label(
+      g,
+      statues ? "↑ ↓" : charging ? Math.ceil(charge * 100) + "%" : "↑ salto",
+      385,
+      931,
+      28,
+    );
+    label(
+      g,
+      statues
+        ? "Empuja"
+        : cargo >= 0
+          ? boss
+            ? "¡Lanza!"
+            : "Puerta"
+          : "Cargar",
+      601,
+      931,
+      28,
+    );
+    const tip =
+      notice > 0
+        ? status
+        : statues
+          ? ice
+            ? "Hielo   •   Slide a statue"
+            : "Push before the belt rolls back"
+          : cargo >= 0
+            ? boss
+              ? "Throw at the face"
+              : "Tap the gate to deliver"
+            : relay
+              ? "P" +
+                (role(expected()) + 1) +
+                "   •   " +
+                (role(expected()) ? "consonante" : "vocal")
+              : shaft
+                ? "Hold jump or tap a high ledge"
+                : "Tap a letter   •   " + w.en;
+    if (echo < 0) {
+      slab(g, 90, 487, 540, 39, ink, 12);
+      label(g, tip, 360, 506, 21, mint, 519);
+    }
+    if (exit > 0) {
+      slab(g, 41, 402, 638, 397, ink, 31);
+      label(g, gradeNames[rank], 360, 463, 47, gold);
+      label(g, w.es + "   •   " + w.en, 360, 528, 29, white, 564);
+      label(
+        g,
+        perfect
+          ? "¡Perfecto!   ×" + streak
+          : "◆ " + gems + "   •   " + mistakes + " errors",
+        360,
+        581,
+        27,
+        mint,
+      );
+      if (!boss) {
+        slab(g, 85, 634, 336, 102, "#227168", 17);
+        label(g, "Salir   ›", 253, 685, 31);
+        slab(g, 447, 634, 190, 102, vaultOpen ? "#fbb950" : "#483946", 17);
+        label(g, "tesoro", 542, 685, 27, vaultOpen ? ink : "#bfafa1");
+      } else
+        label(
+          g,
+          deck.best()
+            ? "New best   •   Blue torch unlocked"
+            : "★   " + relics + "   ◆   " + gems,
+          360,
+          687,
+          37,
+          gold,
+        );
+    }
+  }
+  function paperColor(i: number) {
+    return i < end ? "#f5edc3" : "#afa6cf";
+  }
+  return {
+    update,
+    draw,
+    down,
+    up() {
+      walking = 0;
+      if (charging) {
+        charging = false;
+        hop(charge);
+        charge = 0;
+      }
+    },
+    dir: direction,
+    act() {
+      if (over() || lobby || echo >= 0 || wait > 0 || exit > 0 || launch > 0)
+        return;
+      started = true;
+      activity();
+    },
+    destroy: off,
+    hint() {
+      clue = 4;
+      c.say(w.es);
+    },
+    solve,
+    dbg: () => ({
+      word,
+      part,
+      parts,
+      start,
+      end,
+      stage,
+      level,
+      filled,
+      started,
+      statues,
+      ice,
+      echo,
+      echoTime,
+      shaft,
+      water,
+      night,
+      bridge,
+      lit,
+      vault,
+      vaultOpen,
+      spell,
+      pressure,
+      stoneX,
+      shake,
+      mistakes,
+      hits,
+      streak,
+      relics,
+      gems,
+      par,
+      rank,
+      perfect,
+      exit,
+      wait,
+      slack,
+      clue,
+      boost,
+      invincible,
+      rest,
+      relay,
+      active,
+      target,
+      cargo,
+      home,
+      launch,
+      drop,
+      charge,
+      charging,
+      p: { ...p },
+      players: players.map((a) => ({ ...a })),
+      mimic,
+      chaser,
+      eject,
+      boss,
+      cracks,
+      breathe,
+      aim,
+      breath,
+      hazard,
+      trapIndex,
+      daily: deck.daily(),
+      lobby,
+      time: deck.time(),
+      blue: deck.blue(),
+      best: deck.best(),
+      ghost: deck.old?.score,
+      signature: deck.signature,
+      tiles: tiles.map((t) => ({ ...t })),
+    }),
+  };
+}
