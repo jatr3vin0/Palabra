@@ -205,7 +205,177 @@ export function prism(c: GameCtx, radio = false) {
     missed = false;
     cache = undefined;
   }
+  // A color jewel is a physical bonus. Picture gems alone award lesson
+  // credit. Keep one pending jewel so simultaneous arches cannot skip hues.
+  const jewelDrop = { ink: -1, x: 0, h: 0, v: 0, age: 0, bounces: 0 };
+  let points = 0,
+    glory = 0,
+    announce = 0,
+    lastCall = -1,
+    lastAt = -10,
+    nextInk = 0;
+  function nameColor(ink: number) {
+    if (!radio || cache) return;
+    announce = 0;
+    if (ink === lastCall && time - lastAt < 3) return;
+    lastCall = ink;
+    lastAt = time;
+    c.say(words[ink]);
+  }
+  function releaseJewel(a: Arc) {
+    if (a.ink !== order % 7 || jewelDrop.ink >= 0) {
+      points += 25;
+      c.fx.popup(
+        clamp(a.x + a.span / 2, 48, 672),
+        y(a.h) - 92,
+        "+25",
+        colors[a.ink],
+      );
+      return;
+    }
+    const m = jewelDrop;
+    m.ink = a.ink;
+    m.x = clamp(a.x + a.span / 2, 52, 668);
+    m.h = a.h + 118;
+    m.v = 120;
+    m.age = m.bounces = 0;
+    c.fx.burst(m.x, y(m.h), colors[m.ink], 24);
+    c.sfx("flip");
+    nameColor(m.ink);
+  }
+  function fallJewel(dt: number) {
+    glory -= dt;
+    if (announce > 0 && !cache) {
+      announce -= dt;
+      if (announce <= 0) nameColor(order % 7);
+    }
+    const m = jewelDrop;
+    if (m.ink < 0) return;
+    m.age += dt;
+    const old = m.h;
+    m.v -= 850 * dt;
+    m.h += m.v * dt;
+    if (m.v < 0)
+      for (let i = land.length - 1; i >= 0; i--) {
+        const b = land[i],
+          surface = b.h + 38;
+        if (m.x < b.left || m.x > b.right || old < surface || m.h > surface)
+          continue;
+        m.h = surface;
+        if (m.bounces < 2) {
+          m.v = -0.46 * m.v;
+          m.bounces++;
+        } else m.v = 0;
+        break;
+      }
+    if (m.h < sea || m.age >= 6 || m.h < camera - 162) {
+      c.fx.burst(m.x, y(m.h), colors[m.ink], 14);
+      c.fx.popup(
+        clamp(m.x, 80, 640),
+        clamp(y(m.h), 340, 755),
+        "↻  " + words[m.ink],
+        colors[m.ink],
+      );
+      nextInk = m.ink;
+      m.ink = -1;
+      announce = 0.4;
+      return;
+    }
+    if (
+      m.age < 0.18 ||
+      Math.abs(hero.x - m.x) > 41 ||
+      Math.abs(hero.h + 44 - m.h) > 61
+    )
+      return;
+    const hue = m.ink;
+    m.ink = -1;
+    order++;
+    const rainbow = order % 7 === 0,
+      coins = rainbow ? 11 : 1;
+    c.extraCoins += coins;
+    points += rainbow ? 1000 : 100;
+    frost = Math.max(frost, rainbow ? 6 : 1.25);
+    if (rainbow) {
+      glory = 1.8;
+      sea -= 128;
+      shortcut = true;
+      for (let i = 0; i < 7; i++)
+        c.fx.burst(90 + 90 * i, 430 + 55 * Math.sin(i), colors[i], 18);
+    }
+    c.fx.burst(m.x, y(m.h), colors[hue], rainbow ? 52 : 30);
+    c.fx.popup(m.x, y(m.h) - 74, words[hue] + "  +" + coins, colors[hue]);
+    c.sfx(rainbow ? "win" : "good");
+    if (cache) announce = 0.48;
+    else nameColor(order % 7);
+  }
+  function drawJewel(g: G) {
+    const m = jewelDrop;
+    for (let i = 0; i < 7; i++) {
+      const x = 252 + i * 36;
+      oval(g, x, 264, 13, 13, "#071732");
+      oval(
+        g,
+        x,
+        264,
+        10,
+        10,
+        i < order % 7 || glory > 0 ? colors[i] : "#3a4865",
+      );
+      if (i === order % 7)
+        ring(g, x, 264, 12 + Math.sin(time * 7) * 2, colors[i]);
+    }
+    if (points) text(g, "+" + points, 105, 259, 21, "#ffeb8b");
+    if (glory > 0) {
+      for (let i = 0; i < 7; i++) {
+        g.strokeStyle = colors[i];
+        g.lineWidth = 8;
+        g.beginPath();
+        g.arc(360, 571, 219 + i * 8, Math.PI, 2 * Math.PI);
+        g.stroke();
+      }
+      text(g, "7 / 7    +11", 360, 447, 39, "#fff8b5");
+    }
+    if (m.ink < 0) return;
+    const u = m.x,
+      v = y(m.h);
+    g.save();
+    g.translate(u, v);
+    const r = 31 + 4 * Math.sin(time * 8);
+    ring(g, 0, 0, r, colors[m.ink]);
+    g.rotate(0.15 * Math.sin(time * 4));
+    g.fillStyle = colors[m.ink];
+    g.beginPath();
+    g.moveTo(-26, -7);
+    g.lineTo(-14, -23);
+    g.lineTo(14, -23);
+    g.lineTo(26, -7);
+    g.lineTo(0, 27);
+    g.closePath();
+    g.fill();
+    g.fillStyle = "#ffffffa0";
+    g.beginPath();
+    g.moveTo(-24, -7);
+    g.lineTo(-13, -21);
+    g.lineTo(1, -21);
+    g.lineTo(-8, -7);
+    g.lineTo(0, 24);
+    g.fill();
+    g.fillStyle = "#17094c6b";
+    g.beginPath();
+    g.moveTo(24, -7);
+    g.lineTo(8, -7);
+    g.lineTo(0, 24);
+    g.fill();
+    line(g, -24, -7, 24, -7, "#fff9d9", 2);
+    g.restore();
+    text(g, words[m.ink], u, v - 49, 20, colors[m.ink]);
+  }
+
   function spawn() {
+    lastCall = -1;
+    jewelDrop.ink = -1;
+    nextInk = order % 7;
+    announce = 1;
     const b = land[high];
     hero.x = (b.left + b.right) / 2;
     hero.h = b.h;
@@ -280,7 +450,14 @@ export function prism(c: GameCtx, radio = false) {
     streak = time - lastCast < 1.75 ? streak + 1 : 1;
     lastCast = time;
     if (streak > 2 && radio) c.say(streak > 4 ? T.fasterP : T.flyFast);
-    arc = { ink: casts % 7, x: hero.x, h: hero.h, span, life: 5.7, sink: 0 };
+    arc = {
+      ink: nextInk++ % 7,
+      x: hero.x,
+      h: hero.h,
+      span,
+      life: 5.7,
+      sink: 0,
+    };
     arcs.push(arc);
     stone = -1;
     casts++;
@@ -383,13 +560,7 @@ export function prism(c: GameCtx, radio = false) {
       if (a.sink) {
         if (!a.paid) {
           a.paid = true;
-          if (a.life > 0 && a.ink === order % 7) {
-            order++;
-            c.extraCoins++;
-            frost = Math.max(1.25, frost);
-            if (radio) c.say(words[order % 7]);
-            if (order === 7) c.extraCoins += 10;
-          }
+          if (a.life > 0) releaseJewel(a);
           if (
             a.life > 0 &&
             !door &&
@@ -470,6 +641,7 @@ export function prism(c: GameCtx, radio = false) {
         }
       }
     }
+    fallJewel(dt);
     camera += clamp(hero.h - camera, -500 * dt, 500 * dt);
     for (const a of crabs) {
       if (a.dead) continue;
@@ -767,8 +939,9 @@ export function prism(c: GameCtx, radio = false) {
     );
     for (const a of arcs)
       if (!a.sink) text(g, words[a.ink], a.x + a.span * 0.5, y(a.h) - 125, 20);
+    drawJewel(g);
     if (frost > 0) text(g, "❄ " + Math.ceil(frost), 620, 255, 28, "#8dfffc");
-    else if (radio && warned) text(g, T.prismFlood, 360, 257, 29, "#ffde74");
+    else if (radio && warned) text(g, T.prismFlood, 360, 298, 25, "#ffde74");
     const tide = Math.min(886, y(sea));
     g.fillStyle = "#158dcddd";
     g.fillRect(0, tide, 720, 1000 - tide);
@@ -892,6 +1065,9 @@ export function prism(c: GameCtx, radio = false) {
       door,
       roomColor,
       treasure,
+      jewelDrop,
+      points,
+      glory,
       order,
       shortcut,
       hero,

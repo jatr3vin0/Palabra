@@ -22,9 +22,15 @@ All 32 stages passed three paired sets of guided runs, 192 total, plus 256 openi
 
 - Gemas. A level-ten loss after all 18 deliveries prompted 100 more campaigns. Four awarded a win after only 16 or 17 deliveries. A forced second rival overflow reproduced it even with no deliveries. A knockout in the last match now stops attacks and keeps the player’s board active. Charge the remaining pieces with the requested words. Land the last charged piece to win. A wrong selection costs a heart and keeps the same word. The 100 repeats finished with 18 correct answers and all seven guardian phases. `MODES=finish node scripts/qa/check-gemas.cjs` also exercised an early knockout and a wrong selection in both browsers at all ten levels. These runs include a forced board state. Normal play can still end in defeat after a failed defense. The new on-screen labels are “Charge with the word” and “Drop to strike”. Existing target audio is repeated.
 - Buscaminas. A 94-second opening led to 100 extra runs. Two exceeded 90 seconds. The first three level-one fields now prefer shorter paths of logical deductions. All mine counts, the hidden-area minimum, the letter finale and the fallback for hard starting cells remain. All 100 repeats took 56–84 simulated seconds, with the median down from 82 to 74. Checked 3,240 introductory boards and 7,560 standard boards plus 26 daily letters and 120 browser interactions.
-- Arcoíris. Across ten levels, expired or mismatched arcs paid nothing. Repeated collapse input paid once. The seventh correct color paid the full bonus and the next color was called. No lesson credit was created. This verifies the immediate reward. A loose collectible remains a difference from the request.
+- Arcoíris. Across ten levels, expired or mismatched arcs paid nothing. Repeated collapse input paid once. The seventh correct color paid the full bonus and the next color was called. No lesson credit was created. This earlier immediate reward was replaced by the physical jewel described below.
 
 No new spoken lines in these changes.
+
+### Arcoíris collectible rewards
+
+A matching arc now drops a jewel with gravity, two bounces and a six-second lifetime. It can fall into the water. The player must move to catch it. A missed color becomes available again. Wrong-color arcs only pay local points. Seven catches pay 17 coins in total, freeze and lower the tide and grant a spring jump. They never award a word. Reused the seven color clips. Suppressed an immediate echo between the name of the next color and a rapid drop of that same color.
+
+The 120 touch cases include all seven catches in order in both browsers on every level. They check the physical gap between collapse and collection, payout, color call order and unchanged learning credit. The separate rule suite checks expiry, rejected colors and repeated inputs. No new spoken lines.
 
 ### Serpiente opening routes
 

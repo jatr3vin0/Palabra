@@ -132,21 +132,40 @@ test("timeout exits without full prize", () => {
   assert(!d().bonus && !d().treasure && d().stone === 2);
   assert.equal(c.lives, 3);
 });
-test("ordered arc colors unlock the seventh reward", () => {
-  const { f, d, tick, c } = setup();
+test("only a matching live arc drops a physical gem, and a missed pickup pays nothing", () => {
+  const { f, d, tick, c, s } = setup();
   f.colors();
+  tick(2);
+  assert.equal(d().jewelDrop.ink, 0);
+  assert.equal(d().points, 150);
+  assert.equal(c.extraCoins, 0);
+  assert.equal(d().order, 0);
+  const start = d().jewelDrop.h;
+  tick(24);
+  assert(d().jewelDrop.h < start);
+  d().jewelDrop.age = 6;
   tick(1);
-  assert.equal(d().order, 7);
-  assert.equal(c.extraCoins, 17);
+  assert.equal(d().jewelDrop.ink, -1);
+  assert.equal(c.extraCoins, 0);
+  assert.equal(d().order, 0);
+  assert.equal(c.progress, 0);
+  assert.equal(c.wrong, 0);
 });
 test("ten levels reject expired and mismatched arcs and announce each earned color once", () => {
   const words = [
-    T.powerRed, T.orangeP, T.goldBell, T.pigmentGreen,
-    T.powerBlue, T.indigoP, T.violetP,
+    T.powerRed,
+    T.orangeP,
+    T.goldBell,
+    T.pigmentGreen,
+    T.powerBlue,
+    T.indigoP,
+    T.violetP,
   ];
   assert.equal(new Set(words).size, 7);
   for (let level = 1; level <= 10; level++) {
     const { s, d, tick, c, heard } = setup(level);
+    s.fixture.claim(d().cache.options.indexOf(d().cache.target));
+    const credits = c.progress;
     const place = (ink, life) =>
       d().arcs.push({ x: 100, h: 0, sink: 0, life, ink, span: 270 });
     place(0, 0);
@@ -157,19 +176,24 @@ test("ten levels reject expired and mismatched arcs and announce each earned col
     assert.equal(d().order, 0);
     assert.equal(c.extraCoins, 0);
     for (let i = 0; i < 7; i++) {
-      const start = heard.length;
       place(i, 2);
       s.dir("down");
       tick(2);
+      assert.equal(d().order, i);
+      assert.equal(d().jewelDrop.ink, i);
+      assert.equal(c.extraCoins, i);
+      d().hero.x = d().jewelDrop.x;
+      const start = heard.length;
       s.dir("down");
-      tick(2);
+      tick(36);
       assert.equal(d().order, i + 1);
       assert.equal(c.extraCoins, i === 6 ? 17 : i + 1);
-      assert.deepEqual(heard.slice(start).filter(w => words.includes(w)), [
-        words[(i + 1) % 7],
-      ]);
+      assert.deepEqual(
+        heard.slice(start).filter((w) => words.includes(w)),
+        [words[(i + 1) % 7]],
+      );
     }
-    assert.equal(c.progress, 0);
+    assert.equal(c.progress, credits);
     assert.equal(c.wrong, 0);
     assert.equal(c.lives, 3);
   }

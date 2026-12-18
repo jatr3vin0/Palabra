@@ -32,9 +32,9 @@ Each row refers to the batch size and original item number in the owner’s thre
 
 | Batch | Item | Initial finding | Current behavior and limits |
 | --- | --- | --- | --- |
-| 320 | 1 | Core found | Cross an arc, then collapse it to attack. An ordered color match pays a coin and a freeze. This award is immediate instead of a loose pickup. |
+| 320 | 1 | Core found | Collapsing a live bridge of the requested color drops a bouncing jewel. Move under it before it sinks or expires. Catching the jewel pays a coin and freezes the tide. Wrong-color arcs pay 25 points without creating a jewel. |
 | 320 | 2 | Core found | The flood accelerates with idle time. A correct picture gem freezes it and pushes water back. A wrong prize costs one life and repeats the word. |
-| 320 | 3 | Core found | Matching arc colors advance a seven-color collection with a ten-coin completion bonus. The cave adds three physical colored jewels. The ordered payout has an isolated test. |
+| 320 | 3 | Core found | Catching all seven colors in order triggers a rainbow, ten extra coins, a six-second freeze, receding water and a boosted jump. Missed jewels requeue the color. The three cave jewels remain separate. |
 | 320 | 4 | Core found | Successive casts reset the streak timer and play the speed calls. Breaking the streak removes its protection. Touch checks test climbing from a new arc. |
 | 320 | 5 | Core found | The second ledge has a named crab patrol and an El cangrejo call. Clearing it with an arc activates the spring shortcut. |
 | 320 | 6 | Core found | Four island introductions lead into named bee, fire, eye and bear hazards with different paths. The hazard word appears before contact and Cuidado plays when no picture target is pending. |

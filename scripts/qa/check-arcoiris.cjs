@@ -117,6 +117,50 @@ async function scenario({ level, mode }) {
     }
     cast(true);
     check(c.progress === 1 && d().boosts === 1, "freeze");
+    if (mode === "jewels") {
+      const start = c.extraCoins;
+      for (let ink = 0; ink < 7; ink++) {
+        if (ink) {
+          // Alternate facing on the starting shelf, using real touch events.
+          tap(d().hero.x > 360 ? 180 : 540, 550);
+          tick(1);
+        }
+        tap(360, 932);
+        tick(5);
+        check(
+          d().order === ink && d().jewelDrop.ink === ink,
+          "physical drop " + ink,
+        );
+        const x = d().jewelDrop.x > d().hero.x ? 211 : 65;
+        if (!ink) snap("fall");
+        fire("down", x, 930);
+        until(() => d().order === ink + 1, 135);
+        fire("up", x, 930);
+        tick(5);
+        check(
+          c.extraCoins === start + ink + 1 + (ink === 6 ? 10 : 0) &&
+            d().jewelDrop.ink < 0,
+          "one payout " + ink,
+        );
+        check(!c.wrong && c.progress === 1, "no free word");
+      }
+      const cycle = [
+        "Rojo",
+        "Naranja",
+        "Amarillo",
+        "Verde",
+        "Azul",
+        "Añil",
+        "Violeta",
+        "Rojo",
+      ];
+      check(
+        heard.filter((t) => cycle.includes(t)).join("|") === cycle.join("|"),
+        "ordered color calls",
+      );
+      snap("rainbow");
+      check(d().glory > 0 && d().frost > 5 && d().shortcut, "full set");
+    }
     if (mode === "collapse") {
       tap(360, 932);
       tick(6);
@@ -162,7 +206,7 @@ async function scenario({ level, mode }) {
         Object.assign(__quest.save(), { stage: 2, gender: "boy" });
       });
       for (const mode of (
-        process.env.MODES || "jump,gem,collapse,climb,retry"
+        process.env.MODES || "jump,gem,collapse,climb,retry,jewels"
       ).split(",")) {
         for (let level = 1; level <= 10; level++) {
           const { shots, ...result } = await p.evaluate(scenario, {
