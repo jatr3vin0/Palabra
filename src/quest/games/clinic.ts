@@ -399,7 +399,138 @@ export function clinic(c: GameCtx): Scene {
     rot = 0;
     c.sfx("flip");
   }
+  // A fast physical cure (or an early bank in Epidemia) can leave
+  // prescriptions outstanding. Keep the cure, then deliver those doses.
+  let dispatch = 0,
+    rail = 0,
+    flight = 0,
+    recovery = 0,
+    receipt = 0;
+  const nozzle = () => 360 + 242 * Math.sin(rail);
+  const bay = () => (nozzle() < 280 ? 0 : nozzle() > 440 ? 1 : -1);
+  function discharge(grade: number) {
+    if (c.progress >= c.goal) {
+      won = grade;
+      delay = mode === "endless" ? 1 : 3.1;
+      return;
+    }
+    dispatch = grade;
+    aim = -1;
+    drag = false;
+    voice.length = 0;
+    if (armed) read();
+    else c.say(rd.target.es);
+  }
+  function delivery(dt: number) {
+    if (recovery > 0) {
+      recovery = Math.max(0, recovery - dt);
+      if (!recovery) {
+        if (receipt === 1) read();
+        else c.say(rd.target.es);
+        receipt = 0;
+      }
+      return;
+    }
+    if (!flight) {
+      rail += dt * (slow > 0 ? 0.85 : 1.24 + stage * 0.046);
+      return;
+    }
+    flight = Math.max(0, flight - dt);
+    if (flight) return;
+    const i = bay(),
+      x = nozzle();
+    const correct = i >= 0 && rd.options[i] === rd.target;
+    if (i < 0) {
+      c.hurt(x, 703);
+    } else c.answer(correct, x, 703, rd.target);
+    receipt = correct ? 1 : -1;
+    c.fx.burst(x, 703, correct ? mint : colors[0], 42);
+    if (correct) {
+      score += 75;
+      c.extraCoins++;
+      if (c.progress >= c.goal) {
+        won = dispatch;
+        dispatch = 0;
+        delay = 2;
+        c.fx.confetti(720);
+        return;
+      }
+    }
+    recovery = correct ? 0.85 : 1.65;
+  }
+  function drawDelivery(g: G) {
+    const x = nozzle(),
+      y = 394 + 302 * (1 - flight / 0.5) ** 2;
+    slab(g, 24, 192, 672, 777, ink, 30);
+    label(g, "Deliver the last doses", 360, 238, 34, mint);
+    label(
+      g,
+      "Drop over the matching bin  •  " + c.progress + " / " + c.goal,
+      360,
+      286,
+      25,
+    );
+    label(g, rd.target.es, 360, 332, 33, gold, 605);
+    for (let i = 0; i < 2; i++) {
+      const cx = i ? 566 : 154;
+      const selected = bay() === i;
+      slab(g, cx - 126, 430, 252, 371, "#122d48", 22);
+      slab(g, cx - 126, 665, 252, 136, selected ? "#157c82" : "#345579", 22);
+      slab(g, cx - 126, 661, 252, 11, selected ? mint : "#66a7d0", 5);
+      c.item(
+        g,
+        rd.options[i],
+        rd.options[0].emoji && rd.options[1].emoji ? "w2p" : "w2e",
+        cx,
+        565,
+        115,
+        {
+          hl: c.hintOn && rd.options[i] === rd.target ? 1 : 0,
+        },
+      );
+    }
+    slab(g, 293, 660, 134, 144, "#872e43", 15);
+    label(g, "×", 360, 728, 75, white);
+    line(g, 75, 377, 645, 377, "#718dab", 12);
+    line(g, x, 402, x, 655, bay() < 0 ? "#ff7346" : "#76e4ff", 3);
+    slab(g, x - 47, 363, 94, 29, gold, 10);
+    if (!recovery) {
+      const cy = flight ? y : 408;
+      oval(g, x, cy, 33, 19, "#f9f4f0");
+      oval(g, x - 15, cy, 19, 19, "#fa505d");
+      oval(g, x - 17, cy - 7, 9, 4, "#ffbec6");
+    }
+    slab(
+      g,
+      67,
+      835,
+      586,
+      104,
+      recovery ? (receipt > 0 ? "#11865c" : "#923246") : "#23658c",
+      24,
+    );
+    label(
+      g,
+      recovery
+        ? receipt > 0
+          ? "✓   +75   ◆ +1"
+          : rd.target.es + " · " + rd.target.en
+        : "▼   Soltar",
+      360,
+      886,
+      33,
+      white,
+      555,
+    );
+  }
   function fire() {
+    if (dispatch) {
+      if (!flight && !recovery && !c.over) {
+        flight = 0.5;
+        c.sfx("tick");
+      }
+      return;
+    }
     if (dropTime || delay || won || ended) return;
     dropY = bottom();
     dropTime = 0.27;
@@ -441,8 +572,7 @@ export function clinic(c: GameCtx): Scene {
       select(rooms.findIndex((a) => !a.sealed));
       return;
     }
-    won = grade;
-    delay = 3.1;
+    discharge(grade);
   }
   function select(i: number) {
     if (!rooms[i] || rooms[i].sealed) return;
@@ -566,7 +696,7 @@ export function clinic(c: GameCtx): Scene {
       if (mode === "endless") b.add(turn % 3);
       else {
         cure(w);
-        if (!won) {
+        if (!won && !dispatch) {
           next();
           delay = 0.45;
         }
@@ -607,7 +737,7 @@ export function clinic(c: GameCtx): Scene {
     serum = Math.min(4, serum + 1);
     if (mode !== "endless" && !b.remaining()) {
       cure(w);
-      if (won) return;
+      if (won || dispatch) return;
     }
     if (mode === "endless" && (!b.remaining() || turn % 2 === 0)) {
       b.add(turn % 3, "germ", turn % b.width);
@@ -676,6 +806,11 @@ export function clinic(c: GameCtx): Scene {
   }
   function tick(dt: number) {
     if (c.over || ended) return;
+    if (dispatch) {
+      slow -= dt;
+      delivery(dt);
+      return;
+    }
     shotTime -= dt;
     pulse -= dt;
     note -= dt;
@@ -739,6 +874,10 @@ export function clinic(c: GameCtx): Scene {
   }
   function down(p: Pt) {
     if (ended || c.over || dropTime || delay) return;
+    if (dispatch) {
+      fire();
+      return;
+    }
     first = false;
     const a = p.x,
       h = p.y;
@@ -767,8 +906,7 @@ export function clinic(c: GameCtx): Scene {
       ) {
         start(a < 184 ? "duel" : a < 368 ? "ward" : "endless");
       } else if (mode === "endless" && turn >= c.goal) {
-        won = 1;
-        delay = 1;
+        discharge(1);
       }
       return;
     }
@@ -848,6 +986,10 @@ export function clinic(c: GameCtx): Scene {
   }
   function direction(d: string) {
     if (delay > 0 || dropTime || ended) return;
+    if (dispatch) {
+      if (d === "down") fire();
+      return;
+    }
     if (d === "left" || d === "right") move(x + (d === "left" ? -1 : 1));
     else if (d === "up") rotate();
     else fire();
@@ -858,6 +1000,7 @@ export function clinic(c: GameCtx): Scene {
   });
   onSurge(c, () => {
     slow = 9;
+    if (dispatch) return;
     shield = true;
     const id = b.a.findIndex((u) => u?.kind === "germ");
     if (id >= 0 && !split && !dropTime && !delay && !won) {
@@ -874,6 +1017,12 @@ export function clinic(c: GameCtx): Scene {
   start(mode);
   function solve(): Pt | undefined {
     if (ended || delay > 0 || dropTime > 0 || c.over) return;
+    if (dispatch) {
+      const i = bay();
+      if (!flight && !recovery && i >= 0 && rd.options[i] === rd.target)
+        return { x: 360, y: 887 };
+      return;
+    }
     if (!armed && c.progress < c.goal)
       return { x: rd.options[0] === rd.target ? 82 : 638, y: 615 };
     if (serum >= 2 && !split) {
@@ -952,6 +1101,7 @@ export function clinic(c: GameCtx): Scene {
   function draw(g: G) {
     back(g, c.t);
     horizon(g, c, 0.81);
+    if (dispatch) return drawDelivery(g);
     const skin = [
       "#23b8ae",
       "#849dfb",
@@ -1323,6 +1473,9 @@ export function clinic(c: GameCtx): Scene {
       turn,
       score,
       won,
+      dispatch,
+      bay: bay(),
+      ready: !!dispatch && !flight && !recovery,
       room,
       rooms,
       enemy,

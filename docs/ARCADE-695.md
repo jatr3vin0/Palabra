@@ -376,7 +376,7 @@ Each row refers to the batch size and original item number in the owner’s thre
 | 225 | 15 | Partial | Rank uses rescue count, destruction, accuracy, time and escape misses. The report includes the quickest reaction to a call or a target. |
 | 150 | 1 | Partial | Terrain changes are distance based. Warnings precede the bridge, river, climb and train. The hanging route is optional and the player may fly past. |
 | 150 | 2 | Partial | Scouts disarm traps, carriers deliver launchers and mounted gunners intercept patrols and can lose protection. Three uninterrupted opening rescues unlock an aircraft. |
-| 150 | 3 | Partial | Recoil can lift the runner, flame melts the crossing and ignites fuel, rockets require lock time. Gunfire or grenades cancel the stealth bonus. |
+| 150 | 3 | Partial | Recoil can lift the runner and flame melts the crossing or ignites fuel. Rocket lock stops at 0.34 seconds and clears on a weapon change, boarding or a broken boss module. Gunfire and grenades cancel stealth. |
 | 150 | 4 | Partial | Tank, aircraft and sub have different handling, armor limits and repair pickups. Torpedoes travel on an arc. Escape from a burning vehicle before the timer expires. |
 | 150 | 5 | Partial | Fuel forces a lower route while clearing the immediate threat. Dynamite creates a ramp and a broken dam floods ground enemies. Reading hazards guides optional shots. |
 | 150 | 6 | Partial | Shield and grenadier share a formation. Mortars aim at the player or decoy. A retreating courier gives a key that reduces leg armor if intercepted. |
@@ -799,7 +799,7 @@ Each row refers to the batch size and original item number in the owner’s thre
 
 | Batch | Item | Initial finding | Current behavior and limits |
 | --- | --- | --- | --- |
-| 225 | 1 | Core found | The last germ seals the patient. No minimum drop count or automatic reseed. The expedition guardian still follows a campaign win. |
+| 225 | 1 | Core found | The last germ seals the patient and pays cure stars immediately. If any prescriptions remain, time each dose over the matching bin on the delivery rail before facing the guardian. No automatic reseeding or minimum drop count. |
 | 225 | 2 | Partial | Hopping, division beside a cure, ice and two-hit armor. Behavior depends on color, level and position. |
 | 225 | 3 | Core found | Linked halves settle in waves. Multipliers and spoken counts reward cascades. Model probe constructs a double. |
 | 225 | 4 | Not located | The chart pairs a Spanish symptom with a color. Clearing that color first grants a wild dose. Selecting word batteries costs a life on error. |
@@ -811,7 +811,7 @@ Each row refers to the batch size and original item number in the owner’s thre
 | 225 | 10 | Core found | Later levels and the ward invert together. Inlet changes ends, loose segments reverse and settle. Return at a safe landing after 15 active seconds. |
 | 225 | 11 | Partial | Level 5 and the final ward contain a two-by-two, three-hit king. Core changes, spawns, shake and forced rotations. |
 | 225 | 12 | Not located | Finishing within par adds a second clinic star and a spoken efficiency call. Chain finish within par adds a third. |
-| 225 | 13 | Partial | Epidemia continues spawning until loss or an optional exit after the lesson dose target. Direct probe exercises cash-out. |
+| 225 | 13 | Partial | Epidemia keeps spawning until a loss or an optional exit after the dose target. Early banking keeps the score and routes outstanding words to the moving dispenser. A barrier hit costs a life without a grading error. A wrong bin costs one life and repeats the prescription. |
 | 225 | 14 | Partial | Distinct shapes accompany colors. Tap settled or falling pieces for Spanish color tags and speech. With an antibody charged, tap Inspect before tapping a germ to examine it without using the treatment. |
 | 225 | 15 | Partial | Three simultaneous ward bottles, shared flips, spreading infections and outbreak deadline. One full board plus three live miniatures. |
 | 150 | 1 | Partial | Clinic stars reward a physical cure, efficiency and a chain finish. High levels add rubble. Shared campaign accuracy stars are separate. |

@@ -20,11 +20,17 @@ A third seed extended the focused sample to 960 campaigns across 16 games, inclu
 
 All 550 random-input checks and 550 recovery checks passed. The preview opened all stages in WebKit and Chromium, passed 32 launch shortcuts and 65 rotation checks, including one delayed layout reading in Cápsulas that settled before assertion. The stage data has 550 location and power names, 150 regular guardians and 55 final guardians with distinct final move sequences. The games share 20 action types and ten base bonuses. Those counts do not establish 550 distinct mechanics or animations.
 
+### Píldoras · outstanding prescriptions
+
+The first sweep after the flood changes let a level eight player clear the guardian with 15/16 credits. Separate pre-change probes also reproduced an early win by curing a patient and by banking Epidemia. Physical cures still pay stars immediately. When prescriptions remain, the moving dispenser carries each remaining dose. Time a drop over the matching bin to deliver it. A wrong bin repeats the same prescription for one life. A barrier collision repeats it without grading the word. Only the final successful delivery releases the guardian. Full-credit cures follow the existing direct path. The new instructions are written. No new spoken lines.
+
+Verified 254 scenarios, including 38 early finishes with two deliveries outstanding, in both browsers. The 18 Epidemia cases also hit the barrier before testing a wrong bin and both correct drops. All 60 campaigns, 40 focused level eight replays and a 36-second real-time 10/10 run with three lives passed. Comando and Píldoras produced no page errors in the real-time checks.
+
 ### Comando · rocket lock
 
 The first combined run after the flood changes produced an IndexSizeError on level three in WebKit. Painting every fifth simulation step reproduced a negative arc radius in Chromium. A shot could destroy the legs while the next rocket was charging. During the lift, the timer continued to grow even though firing was disabled. The fixture measured 0.984 seconds on a 0.34-second charge.
 
-The charge is now bounded. Changing weapons, boarding and destroying a module drop the pending lock. The lift never spends the rocket. Existing Spanish ammunition cues and recoil remain. No new spoken lines. The 21 physics checks include all ten lift transitions, an obstructed launch, boarding, replacement and fast taps. Both browsers ran 140 scenarios across ten levels. The real-time run finished 7/7 with three lives in 72 seconds.
+The charge is now bounded. Changing weapons, boarding and destroying a module drop the pending lock. The lift never spends the rocket. Existing Spanish ammunition cues and recoil remain. No new spoken lines. The 21 physics checks include all ten lift transitions, an obstructed launch, boarding, replacement and fast taps. Both browsers ran 140 scenarios across ten levels. The real-time run finished 7/7 with three lives in 72 seconds. Eight level three replays drew 7,331 frames at five-step intervals with no rendering error.
 
 ### Conecta · flood and voltage
 

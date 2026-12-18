@@ -230,6 +230,69 @@ async function scenario({ level, mode }) {
     check(d().turn === 1 && !c.progress && !c.wrong, "physical credit");
     return { shots, columns: [a, z] };
   }
+  const early = mode === "dispatch" || mode === "bank";
+  const quota = c.goal - (early ? 2 : 0);
+  function deliver() {
+    const before = c.progress,
+      lives = c.lives,
+      wrong = c.wrong;
+    check(
+      d().dispatch && !d().won && !s.encounter() && before === quota,
+      "early guardian",
+    );
+    snap("delivery");
+    const order = heard.at(-1);
+    const barrier = mode === "bank";
+    if (barrier) {
+      until(() => d().ready && d().bay === -1);
+      s.act();
+      check(!d().ready, "keyboard launch");
+      until(() => d().ready || c.over);
+      check(
+        c.lives === lives - 1 &&
+          c.wrong === wrong &&
+          c.progress === before &&
+          heard.at(-1) === order,
+        "physical miss replays prescription",
+      );
+    }
+    function release(right) {
+      until(() => d().ready && d().bay === (right ? d().side : 1 - d().side));
+      tap(360, 882);
+      check(!d().ready, "in flight");
+      tick(12);
+      snap("air");
+      until(() => d().ready || d().won || c.over);
+    }
+    release(false);
+    check(
+      c.lives === lives - 1 - Number(barrier) &&
+        c.wrong === wrong + 1 &&
+        c.progress === before &&
+        heard.at(-1) === order,
+      "wrong delivery",
+    );
+    release(true);
+    check(
+      c.progress === before + 1 && !d().won && !s.encounter(),
+      "one delivery",
+    );
+    release(true);
+    check(
+      c.progress === c.goal && d().won && c.wrong === wrong + 1,
+      "deliveries complete",
+    );
+    until(() => s.encounter());
+    return {
+      shots,
+      progress: c.progress,
+      wrong: c.wrong,
+      goal: c.goal,
+      deliveries: 2,
+      barrier,
+    };
+  }
+  if (mode === "bank") tap(507, 219);
   if (mode === "duel" || mode === "endless" || mode === "ward") {
     if (level !== 10)
       tap(mode === "duel" ? 104 : mode === "ward" ? 313 : 507, 219);
@@ -255,14 +318,15 @@ async function scenario({ level, mode }) {
     );
     return { shots, attack: true };
   }
-  if (mode === "endless") {
+  if (mode === "endless" || mode === "bank") {
     for (let m = 0; m < c.goal && !c.over; m++) {
-      read();
+      if (c.progress < quota) read();
       place(1 + (m % (d().b.width - 2)));
       drop();
     }
-    check(!c.over && c.progress === c.goal && d().turn === c.goal, "endless");
+    check(!c.over && c.progress === quota && d().turn === c.goal, "endless");
     tap(346, 222);
+    if (early) return deliver();
     until(() => s.encounter());
     return { shots, progress: c.progress };
   }
@@ -285,9 +349,9 @@ async function scenario({ level, mode }) {
     up = false,
     spot = false,
     king = false;
-  for (let m = 0; m < 95 && !d().won && !c.over; m++) {
+  for (let m = 0; m < 95 && !d().won && !d().dispatch && !c.over; m++) {
     const a = d();
-    if (!a.armed && c.progress < c.goal) read();
+    if (!a.armed && c.progress < quota) read();
     if (a.dose.spot) spot = true;
     if (a.b.up) {
       up = true;
@@ -296,12 +360,12 @@ async function scenario({ level, mode }) {
     if (a.b.hp) king = true;
     if (
       a.serum >= 2 &&
-      (c.progress === c.goal ||
+      (c.progress === quota ||
         a.rooms.reduce(
           (n, r) => n + r.a.filter((t) => t?.kind === "germ").length + r.hp,
           0,
         ) >
-          2 * (c.goal - c.progress) + 1)
+          2 * (quota - c.progress) + 1)
     ) {
       const i = a.b.a.findLastIndex((t) => t?.kind === "germ");
       if (i >= 0) {
@@ -313,7 +377,7 @@ async function scenario({ level, mode }) {
         );
         check(d().serum === a.serum - 2, "antibody");
         used++;
-        if (d().won) break;
+        if (d().won || d().dispatch) break;
         if (d().delay > 0) {
           until(() => d().delay <= 0);
           continue;
@@ -363,12 +427,13 @@ async function scenario({ level, mode }) {
       tap(82, 456);
       steer();
       drop();
-      if (c.over || d().won) break;
+      if (c.over || d().won || d().dispatch) break;
       if (!d().split) continue;
     }
     steer();
     drop();
   }
+  if (early) return deliver();
   check(
     d().won > 0 && !c.over && d().rooms.every((a) => a.sealed),
     "physical win",
@@ -410,10 +475,11 @@ async function scenario({ level, mode }) {
       });
       for (const mode of (
         process.env.MODES ||
-        "risk,split,keys,duel,endless,clean,ward,small,sprint,wait,inlet"
+        "dispatch,bank,risk,split,keys,duel,endless,clean,ward,small,sprint,wait,inlet"
       ).split(",")) {
         for (let level = 1; level <= 10; level++) {
-          if (level === 10 && ["duel", "endless"].includes(mode)) continue;
+          if (level === 10 && ["duel", "endless", "bank"].includes(mode))
+            continue;
           const { shots, ...result } = await p.evaluate(scenario, {
             level,
             mode,
