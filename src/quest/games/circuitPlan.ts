@@ -73,11 +73,26 @@ export function circuitPlan(
         .slice(0, lines)
         .sort((a, b) => b.es.length - a.es.length);
       for (let i = 0; i < lines; i++) words[i] = sorted[i];
-      while (
-        band < lines &&
-        n >= lines + band + 1 &&
-        (band === 0 || sorted[band].es.length >= 7)
-      ) {
+      const heavy = sorted.filter((w) => w.es.length >= 7).length;
+      // Small blocks cannot stack every wide line as parallel rows. Turn
+      // a two-lane road around each corner. Narrow leads fold back along
+      // the inside lane, so every cell remains reachable on a 5x5 board.
+      if (heavy > n - lines) {
+        const rotate = (x: number, y: number, side: number) => {
+          for (let turn = 0; turn < side; turn++) [x, y] = [n - 1 - y, x];
+          return map(y * n + x);
+        };
+        for (let side = 0; side < 4; side++) {
+          const lane: number[] = [];
+          for (let x = 0; x < n - 2; x++) lane.push(rotate(x, 0, side));
+          if (side < heavy) offsets[side] = rotate(0, 1, side) - lane[0];
+          else for (let x = n - 3; x >= 0; x--) lane.push(rotate(x, 1, side));
+          route.push(lane);
+        }
+        walls.push(...stripe(2, 2, n - 4, n - 4));
+        return { route, walls, offsets, crossing };
+      }
+      while (band < heavy) {
         const row = band * 2;
         route.push(stripe(0, row, n, 1));
         offsets[band] = map((row + 1) * n) - map(row * n);

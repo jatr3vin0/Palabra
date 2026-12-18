@@ -129,6 +129,11 @@ export function townGrid(c: GameCtx, look: Look): Scene {
     notice = "",
     noticeTime = 0,
     parade = -1;
+  let crew = -1,
+    remoteJob = false,
+    vanFrom = -1,
+    vanTo = -1,
+    travel = 0;
   let banner = "",
     guide = "",
     opened = -1;
@@ -175,12 +180,29 @@ export function townGrid(c: GameCtx, look: Look): Scene {
     pace = 0,
     won = 0,
     lost = 0,
+    jam = -1,
     claimed = false;
   // The rival races from the same word along a legal route. Its occupied
   // cells block other cables, but never answer a lesson for the player.
   const stolen = new Uint8Array(N);
+  // The rival keeps the street. A flyover travels above two neighboring
+  // cells so a full-cover plan remains solvable even on a packed final grid.
+  const rivalOwns = new Uint8Array(8);
+  const deck = new Int16Array(8);
+  const climb = new Uint8Array(8);
+  function rising(i: number) {
+    return i >= 0 && rivalOwns[i] && paths[i].length === 1;
+  }
+  function nextDeck(i: number) {
+    return climb[i] === 2 ? route[i][1] : route[i][climb[i]] + deck[i];
+  }
+  function tip(i: number) {
+    return rising(i) && climb[i]
+      ? route[i][climb[i] - 1] + deck[i]
+      : last(paths[i]);
+  }
   function challenge() {
-    racer = -1;
+    racer = jam = -1;
     stolen.fill(0);
     rivalStep = 0;
     claimed = false;
@@ -199,15 +221,27 @@ export function townGrid(c: GameCtx, look: Look): Scene {
     const a = route[racer],
       j = a[rivalStep];
     pace = 1.25 - rank * 0.17;
-    if (owner[j] >= 0 && owner[j] !== racer && j !== bridge) return;
+    if (owner[j] >= 0 && owner[j] !== racer && j !== bridge) {
+      if (jam !== j) {
+        jam = j;
+        c.fx.burst(X(j), Y(j), "#59fff5", 18);
+        c.sfx("tick");
+        message("Rival blocked · " + words[owner[j]].es);
+      }
+      return;
+    }
+    jam = -1;
     stolen[j] = 1;
     if (++rivalStep === a.length) {
       lost++;
       claimed = true;
+      rivalOwns[racer] = 1;
+      const step = Math.abs(a[0] - a[1]) === 1 ? n : 1;
+      deck[racer] = adjacent(a[0] + step, a[0]) ? step : -step;
       night += 0.11;
       c.fx.burst(X(j), Y(j), "#ff6542", 35);
       c.sfx("bad");
-      message("Rival +1   ·   Reclaim " + words[racer].es);
+      message("Rival +1 · Start at " + words[racer].es);
       if (live === racer) live = -1;
       clear(racer);
     }
@@ -239,6 +273,10 @@ export function townGrid(c: GameCtx, look: Look): Scene {
     previousStop = -1,
     slide = 0;
   function start() {
+    crew = -1;
+    travel = 0;
+    rivalOwns.fill(0);
+    climb.fill(0);
     transfers = slide = 0;
     train = previousStop = -1;
     reveal = 0;
@@ -349,6 +387,7 @@ export function townGrid(c: GameCtx, look: Look): Scene {
   onSurge(c, () => {
     freeze = reveal = 12;
     night = 0;
+    crew = -1;
     scars.fill(-1);
   });
   function release(i: number, j: number) {
@@ -368,7 +407,7 @@ export function townGrid(c: GameCtx, look: Look): Scene {
   function clear(i: number) {
     if (i < 0) return;
     if (live === i) live = -1;
-    installed[i] = 0;
+    installed[i] = climb[i] = 0;
     if (span >= 0 && owner[span] === i && top >= 0) clear(top);
     for (const [key, h] of held) if (h === i) held.delete(key);
     const a = paths[i];
@@ -379,18 +418,46 @@ export function townGrid(c: GameCtx, look: Look): Scene {
     cut = true;
     chain = 0;
     night = Math.min(0.94, night + 0.055);
-    if (j >= 0 && ends[j] < 0 && j !== bridge && j !== span && board >= 3) {
+    if (
+      j >= 0 &&
+      ends[j] < 0 &&
+      owner[j] === -1 &&
+      j !== bridge &&
+      j !== span &&
+      board >= 3
+    ) {
+      crew = i;
       scars[j] = i;
       message("Repara   ·   " + words[i].es);
       c.say(words[i].es);
     }
   }
-  function mend(i: number) {
-    for (let j = 0; j < N; j++)
-      if (scars[j] === i) {
-        scars[j] = -1;
-        c.fx.burst(X(j), Y(j), "#82ffcb", 12);
+  // A crew call identifies one of the damaged streets. Dispatching the van
+  // never pays for the circuit itself. Only connecting the far house can.
+  function dispatch(j: number) {
+    if (crew < 0 || scars[j] < 0) return;
+    if (scars[j] !== crew) {
+      c.answer(false, X(j), Y(j), words[crew]);
+      c.fx.burst(X(j), Y(j), "#ff5848", 28);
+      if (!c.over) c.say(words[crew].es);
+      return;
+    }
+    vanFrom = route[crew][0];
+    vanTo = j;
+    travel = 0.68;
+    scars[j] = -1;
+    c.fx.burst(X(j), Y(j), "#82ffcb", 24);
+    c.sfx("good");
+    crew = -1;
+    for (let k = 0; k < N; k++)
+      if (scars[k] >= 0) {
+        crew = scars[k];
+        c.say(words[crew].es);
+        break;
       }
+    message(crew < 0 ? "Street repaired" : "Repara · " + words[crew].es);
+  }
+  function mend(i: number) {
     if (opened !== i) {
       opened = i;
       safe = 0.6;
@@ -557,10 +624,26 @@ export function townGrid(c: GameCtx, look: Look): Scene {
     const i = live,
       p = paths[i],
       k = last(p);
+    if (rising(i)) {
+      if (j === tip(i)) return;
+      if (j !== nextDeck(i)) {
+        if (climb[i] && j === route[i][0]) climb[i] = 0;
+        else if (climb[i] === 2 && j === route[i][0] + deck[i]) climb[i] = 1;
+        else message("Rival · Follow 1 → 2 → 3");
+        return;
+      }
+      if (climb[i] < 2) {
+        climb[i]++;
+        c.sfx("tick");
+        c.fx.burst(X(j), Y(j), "#83faff", 8);
+        return;
+      }
+    }
     if (!adjacent(j, k)) return;
     if (p.includes(j)) {
       const old = last(p);
       while (last(p) !== j) release(i, p.pop()!);
+      if (p.length === 1) climb[i] = 0;
       breakWire(i, old);
       return;
     }
@@ -605,8 +688,12 @@ export function townGrid(c: GameCtx, look: Look): Scene {
       Math.abs(j - k) !== (i === top ? spanAxis : spanAxis === 1 ? n : 1)
     )
       return;
-    if (scars[j] >= 0 || locked(j)) {
-      const h = scars[j] >= 0 ? scars[j] : zone[j];
+    if (scars[j] >= 0 || (offsets[i] && scars[j + offsets[i]] >= 0)) {
+      message("Tap the damaged street · " + words[crew].es);
+      return;
+    }
+    if (locked(j)) {
+      const h = zone[j];
       if (i === h) mend(i);
       else {
         message("Repara   ·   " + words[h].es);
@@ -621,11 +708,8 @@ export function townGrid(c: GameCtx, look: Look): Scene {
       return;
     }
     if (!fits(i, j)) {
-      if (offsets[i] && scars[j + offsets[i]] === i) mend(i);
-      if (!fits(i, j)) {
-        message("×2   Lane blocked");
-        return;
-      }
+      message("×2   Lane blocked");
+      return;
     }
     if (owner[j] >= 0 && !upperCell(i, j)) {
       const h = owner[j];
@@ -655,11 +739,29 @@ export function townGrid(c: GameCtx, look: Look): Scene {
         return;
       }
     }
+    if (rising(i)) {
+      climb[i] = 0;
+      c.fx.burst(X(j), Y(j), "#4cffe2", 32);
+      c.sfx("good");
+      message(words[i].es + " · Follow the cable", 1.5);
+    }
     place(i, j);
     if (ends[j] === i + lines) energize(i, j);
   }
   function begin(j: number) {
     if (j < 0 || wait > 0 || c.over) return;
+    if (
+      rising(live) &&
+      (j === nextDeck(live) || j === route[live][1] || j === tip(live))
+    ) {
+      trace(j);
+      return;
+    }
+    if (scars[j] >= 0) {
+      remoteJob = live !== scars[j] || crew !== scars[j];
+      dispatch(j);
+      return;
+    }
     if (charged >= 0 && owner[j] === charged && lightning <= 3) {
       shielded = true;
       c.sfx("pop");
@@ -673,16 +775,17 @@ export function townGrid(c: GameCtx, look: Look): Scene {
         snapBridge(i, j);
         return;
       }
-      if (i === racer && claimed) stolen.fill(0);
+
       if (live === i && paths[i].length === 1) {
         c.say(words[i].es);
         return;
       }
       if (live >= 0 && live !== i) {
-        const a = paths[live];
-        if (a.length > 1) breakWire(live, last(a));
-        clear(live);
-        live = -1;
+        const cancelledLine = live,
+          a = paths[live],
+          damage = a.length > 1 ? last(a) : -1;
+        clear(cancelledLine);
+        if (damage >= 0) breakWire(cancelledLine, damage);
       }
       if (installed[i]) {
         const fault = feeds[i] !== i;
@@ -704,8 +807,8 @@ export function townGrid(c: GameCtx, look: Look): Scene {
           return;
         }
         if (scars[q] >= 0) {
-          message("Repara   ·   " + words[scars[q]].es);
-          c.say(words[scars[q]].es);
+          message("Repara   ·   " + words[crew].es);
+          c.say(words[crew].es);
           return;
         }
       }
@@ -715,21 +818,21 @@ export function townGrid(c: GameCtx, look: Look): Scene {
         secondCall = i;
         callDelay = 0.85;
       } else c.say(words[i].es);
-    } else if (live < 0 && (locked(j) || scars[j] >= 0)) {
-      const h = scars[j] >= 0 ? scars[j] : zone[j];
+    } else if (live < 0 && locked(j)) {
+      const h = zone[j];
       c.say(words[h].es);
       message("Repara   ·   " + words[h].es);
     } else trace(j);
   }
   function drag(j: number) {
     if (j < 0 || live < 0) return;
-    const k = last(paths[live]);
+    const k = tip(live);
     if (j === k || (j % n !== k % n && Math.floor(j / n) !== Math.floor(k / n)))
       return;
     const inc = (j % n === k % n ? n : 1) * Math.sign(j - k);
     for (let h = k + inc; h !== j + inc && live >= 0; h += inc) {
       trace(h);
-      if (live >= 0 && last(paths[live]) !== h) break;
+      if (live >= 0 && tip(live) !== h) break;
     }
   }
 
@@ -769,6 +872,7 @@ export function townGrid(c: GameCtx, look: Look): Scene {
     }
   }
   function update(dt: number) {
+    if (travel > 0) travel = Math.max(0, travel - dt);
     if (collapse > 0) collapse -= dt;
     if (wait > 0) {
       if (!cut || lines === 8) {
@@ -864,7 +968,6 @@ export function townGrid(c: GameCtx, look: Look): Scene {
       night = 0;
       flood = 0;
       safe = 4;
-      scars.fill(-1);
       c.fx.burst(360, 490, "#52cfff", 48);
       c.hurt(360, 490);
     }
@@ -907,7 +1010,7 @@ export function townGrid(c: GameCtx, look: Look): Scene {
     const blink = Math.sin(c.t * 9) > 0,
       hot = charged >= 0;
     plate(g, 360, 216, 684, 71, ink, 18);
-    const offer = board === 1 && !count && !cut;
+    const offer = board === 1 && !count && !cut && !claimed;
     if (offer) plate(g, 133, 207, 180, 41, duel ? "#863449" : "#215e83");
     text(
       g,
@@ -1131,8 +1234,12 @@ export function townGrid(c: GameCtx, look: Look): Scene {
           );
       } else if (scar || dark) {
         const i = scar ? scars[j] : zone[j];
-        if (scar) c.item(g, words[i], "w2e", x, y, u * 0.36);
-        else {
+        if (scar) {
+          const w = words[i];
+          plate(g, x, y, u * 0.84, u * 0.76, "#ffe7c3", 10);
+          c.item(g, w, w.emoji ? "w2p" : "w2e", x, y, u * 0.45);
+          text(g, "⚡", x + u * 0.29, y - u * 0.31, u * 0.21, "#ea5228");
+        } else {
           plate(g, x, y + 5, u * 0.33, u * 0.27, "#58617d", 4);
           g.lineWidth = 4;
           g.strokeStyle = "#7282a2";
@@ -1193,7 +1300,7 @@ export function townGrid(c: GameCtx, look: Look): Scene {
             x += (X(near) - x) * 0.46;
             y += (Y(near) - y) * 0.46;
           }
-          if (!k) g.moveTo(x, y);
+          if (!k || (k === 1 && rivalOwns[i] && !lane)) g.moveTo(x, y);
           else g.lineTo(x, y);
         }
         g.lineWidth = width + 6;
@@ -1213,12 +1320,14 @@ export function townGrid(c: GameCtx, look: Look): Scene {
           f = t - k;
         const j = a[k],
           q = a[k + 1];
-        const fraction =
-          f + 0.46 * ((ends[j] >= 0 ? 1 - f : 0) - (ends[q] >= 0 ? f : 0));
-        const x = X(j) + (X(q) - X(j)) * fraction;
-        const y = Y(j) + (Y(q) - Y(j)) * fraction;
-        plate(g, x, y, 13, 13, "#ffffff69", 6);
-        plate(g, x, y, 7, 7, "#ffffff", 3);
+        if (k || !rivalOwns[i]) {
+          const fraction =
+            f + 0.46 * ((ends[j] >= 0 ? 1 - f : 0) - (ends[q] >= 0 ? f : 0));
+          const x = X(j) + (X(q) - X(j)) * fraction;
+          const y = Y(j) + (Y(q) - Y(j)) * fraction;
+          plate(g, x, y, 13, 13, "#ffffff69", 6);
+          plate(g, x, y, 7, 7, "#ffffff", 3);
+        }
       }
       if (offsets[i])
         for (const j of a) {
@@ -1286,6 +1395,11 @@ export function townGrid(c: GameCtx, look: Look): Scene {
         if (stolen[j]) g.lineTo(X(j), Y(j) + u * 0.22);
       }
       g.stroke();
+      if (jam >= 0) {
+        const size = 36 + 5 * Math.sin(c.t * 7);
+        plate(g, X(jam), Y(jam), size, size, "#115364", 10);
+        text(g, "Ⅱ", X(jam), Y(jam), 24, "#acffef");
+      }
       const tip = a[Math.max(0, rivalStep - 1)];
       plate(g, X(tip), Y(tip) + u * 0.25, 46, 19, "#872152", 6);
       text(g, "Rival", X(tip), Y(tip) + u * 0.25, 14, paper);
@@ -1389,6 +1503,61 @@ export function townGrid(c: GameCtx, look: Look): Scene {
       }
       text(g, waterRows + "/" + n, 20, surface, 16, foam, 38);
     }
+    if (travel > 0) {
+      const t = 1 - travel / 0.68,
+        x = X(vanFrom) + (X(vanTo) - X(vanFrom)) * t,
+        y =
+          Y(vanFrom) + (Y(vanTo) - Y(vanFrom)) * t - 32 * Math.sin(t * Math.PI);
+      plate(g, x, y + 11, 66, 13, "#080e30aa", 7);
+      plate(g, x, y, 56, 26, "#ff9f40", 5);
+      plate(g, x + 16, y - 5, 16, 12, "#163d69", 3);
+      plate(g, x - 5, y - 16, 14, 7, blink ? "#fff" : "#50e6f7", 3);
+      for (let a = -17; a <= 17; a += 34) {
+        plate(g, x + a, y + 12, 15, 15, "#081730", 8);
+        plate(g, x + a, y + 12, 7, 7, "#9fb5d4", 4);
+      }
+      text(g, "+", x - 11, y, 22, ink);
+    }
+    if (duel)
+      for (let i = 0; i < lines; i++) {
+        if (!rivalOwns[i]) continue;
+        const a = route[i][0],
+          b = route[i][1],
+          k = deck[i],
+          x = (X(a) + X(b)) / 2,
+          y = (Y(a) + Y(b)) / 2;
+        const active = rising(i),
+          done = paths[i].length > 1;
+        // Retain the red ownership mark even after a later storm disconnects the lead.
+        plate(g, x, y, 30, 30, "#8b133e", 8);
+        text(g, "×", x, y, 25, "#ffe7dc");
+        if (!active && !done) continue;
+        const dx = X(a + k) - X(a),
+          dy = Y(a + k) - Y(a);
+        let x1 = X(a) + dx * 0.43,
+          y1 = Y(a) + dy * 0.43;
+        for (let z = 0; z < 3; z++) {
+          const j = z === 2 ? b : route[i][z] + k;
+          const color = done || z < climb[i] ? "#5dffda" : "#ffd14b";
+          const offset = done && z < 2 ? 0.44 : 0;
+          const x2 = X(j) - offset * dx,
+            y2 = Y(j) - offset * dy;
+          line(g, x1, y1 + 3, x2, y2 + 3, "#00162c", done ? 7 : 14);
+          line(g, x1, y1, x2, y2, color, done ? 3 : 8);
+          x1 = x2;
+          y1 = y2;
+        }
+        if (active)
+          for (let z = 0; z < 3; z++) {
+            const j = z === 2 ? b : route[i][z] + k;
+            const x2 = X(j),
+              y2 = Y(j),
+              color = z < climb[i] ? "#5dffda" : "#ffd14b";
+            const size = z === climb[i] ? 44 + 4 * Math.sin(8 * c.t) : 34;
+            plate(g, x2, y2, size, size, color, size / 2);
+            text(g, String(z + 1), x2, y2, 25, "#00162c");
+          }
+      }
     plate(g, 360, 950, 688, 88, ink, 17);
     const button = wait <= 0 && (bridge >= 0 || !spent);
     if (button) {
@@ -1429,9 +1598,15 @@ export function townGrid(c: GameCtx, look: Look): Scene {
             "   ·   " +
             words[charged].es +
             "   •   Tap to shield"
-          : noticeTime > 0
-            ? notice
-            : guide,
+          : rising(live)
+            ? "Overpass · Follow 1 → 2 → 3"
+            : crew >= 0
+              ? "Tap damaged street · " + words[crew].es
+              : claimed && live < 0
+                ? "Rival owns street · Start at " + words[racer].es
+                : noticeTime > 0
+                  ? notice
+                  : guide,
       button ? 256 : 360,
       932,
       24,
@@ -1469,6 +1644,7 @@ export function townGrid(c: GameCtx, look: Look): Scene {
     update,
     draw,
     down(p) {
+      remoteJob = false;
       if (
         p.y >= 905 &&
         p.y < 997 &&
@@ -1486,6 +1662,7 @@ export function townGrid(c: GameCtx, look: Look): Scene {
       }
       if (
         board === 1 &&
+        !claimed &&
         !count &&
         !cut &&
         p.x < 232 &&
@@ -1503,6 +1680,7 @@ export function townGrid(c: GameCtx, look: Look): Scene {
         live = -1;
       }
       begin(j);
+      if (remoteJob) return;
       if (pointer >= 0 && live >= 0) {
         held.set(pointer, live);
         if (held.size === 2)
@@ -1510,6 +1688,7 @@ export function townGrid(c: GameCtx, look: Look): Scene {
       }
     },
     move(p) {
+      if (remoteJob) return;
       if (held.size) {
         const id = held.get(pointer);
         if (id === undefined || connected(id) || !paths[id].length) return;
@@ -1518,6 +1697,10 @@ export function townGrid(c: GameCtx, look: Look): Scene {
       } else if (c.ptr.down) drag(cell(p));
     },
     up(p) {
+      if (remoteJob) {
+        remoteJob = false;
+        return;
+      }
       if (held.size) {
         const id = held.get(pointer);
         if (id === undefined) return;
@@ -1541,17 +1724,28 @@ export function townGrid(c: GameCtx, look: Look): Scene {
     },
     solve() {
       if (wait > 0) return;
+      if (crew >= 0) {
+        dispatch(scars.indexOf(crew));
+        return;
+      }
       if (live < 0) {
         const i = paths.findIndex((_, h) => !connected(h));
         if (i >= 0) begin(route[i][0]);
         else if (count !== needed) for (let k = 0; k < lines; k++) clear(k);
-      } else trace(route[live][paths[live].length]);
+      } else
+        trace(rising(live) ? nextDeck(live) : route[live][paths[live].length]);
     },
     dbg: () => ({
       n,
       duel,
       racer,
       rivalStep,
+      jam,
+      bypass: claimed
+        ? [route[racer][0] + deck[racer], route[racer][1] + deck[racer]]
+        : [],
+      bypassStep: climb[racer],
+      rivalOwns: [...rivalOwns],
       claimed,
       won,
       lost,
@@ -1601,6 +1795,8 @@ export function townGrid(c: GameCtx, look: Look): Scene {
       overload: trips(live),
       parade,
       locked: edge.filter(locked),
+      crew,
+      travel,
       scars: [...scars],
       wait,
       live,

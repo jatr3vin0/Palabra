@@ -406,7 +406,7 @@ Each row refers to the batch size and original item number in the owner’s thre
 | 225 | 2 | Core found | Tested · Retract to a previous cell and re-route. Fault tests check both paths after a short. |
 | 225 | 3 | Core found | Tested · Tree and building obstacles occupy blocked streets. A named bridge and blue underpass cross the river. |
 | 225 | 4 | Not located | Tested · Every town offers a fixed or portable bridge. Tap Puente to hear the lamp word. Its wire can cross an existing cable or cool a route. A different wire consumes the deck and forces a reroute. Three clean connections still award a spare. |
-| 225 | 5 | Partial | Adapted · Heavy districts 3 and 6 allocate the longest words first, limited by space. Tests check both lanes physically, including release on undo. |
+| 225 | 5 | Partial | Adapted · In towns 3 and 6 every Spanish label with at least seven characters needs two lanes. Shorter labels always use one. Compact grids use four roads that turn around the town square. The eight-wire finale uses the river plan. |
 | 225 | 6 | Core found | Tested · Forced an overload and checked cable release without duplicate credit. Family-specific thresholds still need human balancing. |
 | 225 | 7 | Core found | Tested · Live moving houses from level 4. Two rails move on a partly wired board. Rail probe catches the moving target and finishes all four. |
 | 225 | 8 | Core found | Tested · Decoy in the repair town cost one life. A correct repair recovered the word. |
@@ -421,12 +421,12 @@ Each row refers to the batch size and original item number in the owner’s thre
 | 150 | 2 | Not located | Tested · Water climbs one row at a time with three spoken warnings. At half height, open cells on the active route show its picture or a translation for words without art. Completing the grid drains the board. Overflow takes one life through hazard damage and preserves Spanish credit. |
 | 150 | 3 | Partial | Tested · Named moving endpoints and a travelling cart. Rail probes preserve an active wire and catch the house. |
 | 150 | 4 | Not located | Tested · The portable deck breaks on a wrong cable. The river deck rejects a wrong approach with falling planks. Its named upper cable or the blue underpass can repair it, keeping the town solvable. |
-| 150 | 5 | Partial | Adapted · Two-lane runs are enforced on heavy boards according to length and available space. |
-| 150 | 6 | Partial | Adapted · Time penalty and scorch on retraction from town 3 onward. Repair the named connection to release the square. Early boards are forgiving. |
+| 150 | 5 | Partial | Adapted · Long leads reserve two squares at each step on heavy boards. Compared one-lane and two-lane packs across all levels and checked releasing and repairing both lanes. |
+| 150 | 6 | Partial | Adapted · Undo costs time. From town three onward tap the damaged picture or translation the crew calls. A wrong address costs one life and repeats the word. The van clears one mark at a time. Super still clears the district. |
 | 150 | 7 | Partial | Tested · A clean town plays its words in circuit order while the pilgrim travels the lit lines. Test checks ordered speech requests, not human comprehension. |
 | 150 | 8 | Partial | Tested · Directional gates, buildings and blue river. Fault test verifies wrong-way refusal and spoken cue. |
 | 150 | 9 | Core found | Tested · Lightning announces its color. Tap a threatened line to shield it. Tested missed strikes, repeated storms and recovery without duplicated credit. |
-| 150 | 10 | Not located | Adapted · Rival on the first board enables a computer electrician on the same grid. Enemy claims obstruct other routes. Reclaim a circuit to continue. Race probe tests a loss and a win. |
+| 150 | 10 | Not located | Tested · Select Rival at the first board to race a computer electrician for a shared Spanish call. Occupying its route stalls it. If it wins, the street stays claimed and you must take a three-step overpass around the blocked segment. The rival cannot earn lesson credit. |
 
 ## Letras cruzadas · `crucigrama`
 

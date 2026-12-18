@@ -28,7 +28,12 @@ for (const [chapter, n] of [5, 6, 5, 6, 7, 6, 7, 8, 7, 9].entries()) {
       for (const j of walls) occupied[j]++;
       for (const [i, a] of route.entries()) {
         assert.ok(a.length >= 3);
-        if (offsets[i]) assert.ok(words[i].es.length >= words[0].es.length);
+        const heavy = !finale && (board === 3 || board === 6);
+        assert.equal(
+          Boolean(offsets[i]),
+          heavy && words[i].es === "mariposa",
+          `chapter ${chapter + 1} town ${board} mask ${mask} wire ${i} ${words[i].es}`,
+        );
         for (const [k, j] of a.entries()) {
           assert.ok(j >= 0 && j < n * n);
           if (k) assert.equal(step(j, a[k - 1]), 1);

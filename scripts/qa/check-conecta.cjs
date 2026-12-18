@@ -21,6 +21,19 @@ async function scenario({ level, mode }) {
       throw Error("missing category fixture: " + pack.map((w) => w.es));
     q.closeAll();
   }
+  if (["narrow", "thick", "faults", "crew"].includes(mode)) {
+    q.play("conecta", [], undefined, level);
+    const words = q.session().pool();
+    const long = words.filter((w) => w.es.length >= 7);
+    const short = words.filter((w) => w.es.length < 7);
+    pack =
+      mode === "faults"
+        ? [...long.slice(0, 2), ...short.slice(0, 3)]
+        : (mode === "thick" ? long : short).slice(0, 5);
+    if (pack.length !== 5)
+      throw Error("width fixture " + long.length + " / " + short.length);
+    q.closeAll();
+  }
   if (mode === "small") {
     q.play("conecta", [], undefined, level);
     pack = q.session().pool().slice(0, 5);
@@ -417,6 +430,61 @@ async function scenario({ level, mode }) {
     }
     throw Error("No legal second crossing on level " + level);
   }
+  if (mode === "crew") {
+    for (let board = 1; board <= 2; board++) {
+      for (let i = 0; i < 4; i++) wire(i);
+      until(() => d().board === board + 1);
+    }
+    const v = d(),
+      [a, b] = v.route;
+    drag([a[0], a[1], a[0]]);
+    drag([b[0], b[1], b[0]]);
+    check(
+      d().scars[a[1]] === 0 && d().scars[b[1]] === 1,
+      "separate scorch marks",
+    );
+    tap(a[0]);
+    check(
+      d().scars[a[1]] === 0 && d().scars[b[1]] === 1,
+      "starting a lead must not repair a street",
+    );
+    check(d().crew === 1, "crew targets newest damage");
+    snap("crew");
+    tap(a[1]);
+    check(
+      c.wrong === 1 &&
+        c.lives === 2 &&
+        c.progress === 8 &&
+        d().crew === 1 &&
+        heard.at(-1) === v.words[1],
+      "wrong address",
+    );
+    tap(b[1]);
+    check(
+      d().scars[b[1]] < 0 &&
+        d().scars[a[1]] === 0 &&
+        d().crew === 0 &&
+        heard.at(-1) === v.words[0],
+      "one job only",
+    );
+    tick(16);
+    snap("travelling");
+    tap(a[1]);
+    check(
+      d().scars[a[1]] < 0 &&
+        d().crew === -1 &&
+        d().paths[0][1] === a[1] &&
+        c.progress === 8,
+      "recover without duplicate credit",
+    );
+    for (const j of a.slice(2)) tap(j);
+    for (let i = 1; i < 4; i++) wire(i);
+    check(
+      c.progress === 12 && c.wrong === 1 && c.lives === 2 && d().wait > 0,
+      "resume",
+    );
+    return { shots, progress: c.progress, wrong: c.wrong, lives: c.lives };
+  }
   if (mode === "faults") {
     const flags = [];
     // Deliberately join two separate wires on an ordinary street.
@@ -470,18 +538,22 @@ async function scenario({ level, mode }) {
     until(() => d().board === 3);
     const w = d(),
       trunk = w.route[0];
-    drag(trunk.slice(0, 3));
-    tap(trunk[1]);
+    const k = trunk.length === 3 ? 1 : 2;
+    check(w.offsets[0] !== 0, "double-width repair");
+    drag([...trunk.slice(0, k + 1), trunk[k - 1]]);
     check(
-      d().scars[trunk[2]] === 0 &&
-        d().owners[trunk[2] + w.offsets[0]] === -1 &&
+      d().scars[trunk[k]] === 0 &&
+        d().owners[trunk[k] + w.offsets[0]] === -1 &&
         !c.wrong,
       "scorch and undo",
     );
     snap("scorch");
-    tap(trunk[2]);
-    check(d().scars[trunk[2]] === -1 && d().count === 6, "repair both lanes");
-    drag(trunk.slice(3));
+    tap(trunk[k]);
+    check(
+      d().scars[trunk[k]] === -1 && d().count === 2 * (k + 1),
+      "repair both lanes",
+    );
+    drag(trunk.slice(k + 1));
     check(c.correct === 9, "repair credit");
     flags.push("scorch");
     const sample = d();
@@ -534,6 +606,94 @@ async function scenario({ level, mode }) {
     check(d().wait > 0 && c.progress === 4, "rail full grid");
     return { shots, transfers: d().transfers, progress: c.progress };
   }
+  if (mode === "block") {
+    tap(-1);
+    const v = d();
+    let path;
+    for (const j of v.route[0].slice(1, -1)) {
+      for (let i = 1; i < 4; i++) {
+        path = approach(v, v.route[i][0], j, () => true);
+        if (path) break;
+      }
+      if (path) break;
+    }
+    check(path, "reachable junction");
+    for (const j of path) tap(j);
+    until(() => d().jam >= 0);
+    const jam = d().jam,
+      step = d().rivalStep;
+    tick(240);
+    check(
+      d().jam === jam && d().rivalStep === step && !c.progress && !c.wrong,
+      "rival waits",
+    );
+    snap("block");
+    tap(path[0]);
+    until(() => d().rivalStep > step);
+    check(d().jam < 0, "rival resumes");
+    wire(0);
+    check(d().won === 1 && !d().lost && c.progress === 1, "steal");
+    return { shots, jam, step, progress: c.progress };
+  }
+  if (mode === "detour" || mode === "late") {
+    tap(-1);
+    let districts = 0;
+    while (c.progress < c.goal) {
+      const v = d();
+      const target =
+        mode === "late" ? (v.lines === 8 ? 7 : 1 + (districts % 3)) : 0;
+      for (let i = 0; i < target; i++) wire(i);
+      const start = c.progress;
+      check(
+        v.duel && d().racer === target && heard.includes(v.words[target]),
+        "shared call",
+      );
+      until(() => {
+        const r = d();
+        if (r.charged >= 0 && !r.shielded) tap(r.route[r.charged][0]);
+        return r.claimed;
+      });
+      const [from, to] = v.route[target];
+      drag([from, to]);
+      check(
+        d().paths[target].length === 1 && d().claimed && c.progress === start,
+        "claimed edge must stay closed",
+      );
+      const [a, b] = d().bypass;
+      tick(90);
+      snap("blocked" + v.board);
+      tap(a);
+      check(d().bypassStep === 1 && !c.wrong, "bridge ascent");
+      tap(b);
+      check(d().bypassStep === 2 && c.progress === start, "bridge traverse");
+      tap(to);
+      check(d().paths[target][1] === to && !c.wrong, "bridge descent");
+      for (const j of v.route[target].slice(2)) tap(j);
+      check(
+        c.progress === start + 1 &&
+          d().lost === districts + 1 &&
+          d().racer === (target + 1 === v.lines ? -1 : target + 1),
+        "detour credit",
+      );
+      snap("bypass" + v.board);
+      for (let i = target + 1; i < v.lines; i++) wire(i);
+      check(d().count === v.needed && d().wait > 0, "coverage");
+      districts++;
+      if (c.progress < c.goal) until(() => d().board !== v.board);
+    }
+    until(() => s.encounter());
+    check(
+      c.correct === 28 && !c.wrong && d().won + districts === 28,
+      "race to guardian",
+    );
+    return {
+      shots,
+      districts,
+      progress: c.progress,
+      won: d().won,
+      lost: d().lost,
+    };
+  }
   if (mode === "race") {
     tap(-1);
     check(d().duel && d().racer === 0, "duel");
@@ -544,7 +704,8 @@ async function scenario({ level, mode }) {
       d().lost === 1 && !c.wrong && !c.progress && !c.correct,
       "rival cannot grade",
     );
-    wire(0);
+    const v = d();
+    drag([v.route[0][0], ...v.bypass, ...v.route[0].slice(1)]);
     wire(1);
     check(c.progress === 2 && d().won === 1 && d().lost === 1, "reclaim");
     return { shots, progress: c.progress, won: d().won, lost: d().lost };
@@ -709,6 +870,9 @@ async function scenario({ level, mode }) {
           );
         }
       }
+      const thick =
+        (towns === 3 || towns === 6) && v.lines === 4 && v.words[i].length >= 7;
+      check(!!v.offsets[i] === thick, "width follows spelling");
       if (v.offsets[i]) {
         wide++;
         for (const j of v.route[i])
@@ -739,7 +903,8 @@ async function scenario({ level, mode }) {
       c.correct === c.goal &&
       c.wrong === Number(hazards) &&
       decks >= 2 &&
-      wide >= 1,
+      (mode !== "narrow" || wide === 0) &&
+      (mode !== "thick" || wide === (level === 10 ? 4 : 8)),
     "clear",
   );
   until(() => s.encounter());
@@ -762,7 +927,7 @@ async function scenario({ level, mode }) {
     try {
       for (const mode of (
         process.env.MODES ||
-        "festival,tide,voltage,cool,risk,clean,duo,race,small,faults,rail,load,portable,lamp,snap,cross"
+        "festival,tide,voltage,cool,risk,clean,duo,race,detour,late,block,narrow,thick,crew,small,faults,rail,load,portable,lamp,snap,cross"
       ).split(",")) {
         for (
           let level =
