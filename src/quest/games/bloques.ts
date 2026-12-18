@@ -1,0 +1,713 @@
+import type { GameCtx, Scene } from "../engine";
+import { T } from "../spoken";
+import {
+  Well,
+  depth,
+  shapes,
+  names,
+  numbers,
+  terrain,
+  type Shape,
+  type Rule,
+} from "./well";
+import { stageIndex, onSurge } from "./review";
+import { recharge } from "./surge";
+import { onInterrupt } from "./interrupt";
+import { slab, oval, line, ring, type G } from "./field";
+import { horizon } from "./horizons";
+import { setPiece } from "./scenery";
+const palette = [
+  "#21cbea",
+  "#ffbf32",
+  "#af74fc",
+  "#13d39c",
+  "#ff4d7b",
+  "#ff8542",
+  "#577ef9",
+  "#f753ce",
+  "#557292",
+  "#f03449",
+];
+const modes: Rule[] = ["dig", "race", "duel", "endless"];
+const modeLabels = ["Excava", "40 filas", "Duelo", "Maratón"];
+const X = 184,
+  Y = 212,
+  W = 44,
+  H = 34,
+  B = Y + depth * H;
+function label(
+  g: G,
+  s: string,
+  x: number,
+  y: number,
+  size = 20,
+  col = "#f2faff",
+  width = 156,
+) {
+  g.fillStyle = col;
+  g.font = "900 " + size + "px system-ui";
+  g.textAlign = "center";
+  g.textBaseline = "middle";
+  g.fillText(s, x, y, width);
+}
+function tile(g: G, x: number, y: number, k: number, w = W, h = H) {
+  const c = palette[k];
+  slab(g, x + 1, y + 1, w - 2, h - 2, "#06112c", 4);
+  slab(g, x + 2, y + 2, w - 4, h - 5, c, 4);
+  g.fillStyle = "#06143966";
+  g.fillRect(x + 3, y + h * 0.61, w - 6, h * 0.28);
+  g.fillStyle = "#ffffff82";
+  g.fillRect(x + 4, y + 3, w - 8, Math.max(2, h * 0.1));
+  if (w > 24) {
+    g.fillStyle = "#ffffff36";
+    g.fillRect(x + 4, y + 6, 4, h - 13);
+  }
+}
+export function tower(c: GameCtx): Scene {
+  c.manualEnd = true;
+  const a = new Well(stageIndex(c)),
+    sky = setPiece("bloques");
+  let rd = c.round(2),
+    live = true,
+    retry = false,
+    wait = 0,
+    radio = 0,
+    flash = 0,
+    bank = false;
+  let start = -1,
+    drag = false,
+    ended = false,
+    free = 0,
+    guide = -1,
+    auto = 0;
+  a.seed("tower", rd.target);
+  a.spawn(a.take(rd.options));
+  const reset = () => {
+    start = -1;
+    drag = false;
+  };
+  const destroy = onInterrupt(reset);
+  const finesse = a.level % 2 === 1;
+  const hits = () => (finesse ? a.softHits : a.hardHits);
+  let medal = false;
+  let banner = "",
+    bannerTime = 0,
+    idle = false,
+    charge = 0,
+    touched = false;
+  const side = () => rd.options.indexOf(rd.target);
+  const fitSide = () => !live || Math.floor(a.x / 4) === side();
+  const ready = () => !ended && !c.over && wait <= 0;
+  function excavated() {
+    return !a.board.some((row) => row.some((b) => b?.wall));
+  }
+  function objective() {
+    switch (a.rule) {
+      case "race":
+        return a.rows >= 40;
+      case "dig":
+        return excavated();
+      case "duel":
+        return a.defeated;
+      case "endless":
+        return bank && a.rows >= 5;
+      default:
+        return (
+          a.drops >= c.goal * 2 &&
+          a.rows >= 1 + Math.floor(a.level / 3) &&
+          (!a.versus || a.defeated)
+        );
+    }
+  }
+  function finish(win: boolean) {
+    if (!ended && !c.over) {
+      ended = true;
+      c.finish(win);
+    }
+  }
+  function check() {
+    if (c.progress >= c.goal && objective()) finish(true);
+  }
+  function recover() {
+    if (!a.overflow) return;
+    if (a.shield) a.shield = false;
+    else c.hurt(360, 260);
+    a.overflow = false;
+    a.dig(5);
+    while (!a.fits() && a.board.some((r) => r.some(Boolean))) a.dig(1);
+    c.fx.burst(360, 290, "#ff4c44", 42);
+  }
+  function startPiece() {
+    if (c.progress < c.goal && !live) {
+      if (idle) {
+        c.say(rd.target.es);
+        idle = false;
+      } else rd = c.round(2);
+      live = true;
+      if (!retry && c.progress % 4 === 2 && a.rule === "tower")
+        a.offer(rd.target, side() ? 5 : 2);
+    } else live = false;
+    if (retry && !idle) a.slow = Math.max(a.slow, 1.8);
+    retry = false;
+    touched = false;
+    guide = -1;
+    a.spawn(a.take(rd.options));
+    if (a.paint > 0) a.active.word = rd.target;
+    recover();
+  }
+  function land(hard: boolean) {
+    if (!ready()) return;
+    reset();
+    const distance = hard ? a.bottom() - a.y : 0;
+    a.y += distance;
+    const x = X + (a.x + 0.5) * W,
+      y = Y + (a.y + 0.5) * H;
+    if (live && !hard && !touched) {
+      idle = true;
+      live = false;
+      retry = true;
+    }
+    const ok = live && fitSide();
+    if (live) {
+      c.answer(ok, x, y, rd.target);
+      if (!ok) charge = 0;
+      if (!ok) {
+        live = false;
+        retry = true;
+      }
+    }
+    const prev = a.gold;
+    let { spin, cleared } = a.lock(distance, ok ? rd.target : undefined);
+    if (ok && ++charge === 3) {
+      charge = 0;
+      cleared += a.compact();
+      if (a.versus && !a.defeated) {
+        a.attack(1);
+        a.calls.unshift(T.blStrike);
+        c.fx.burst(630, 627, "#ff7241", 28);
+      }
+      c.fx.popup(360, 420, "¡Compacta!", "#61faff");
+      c.fx.burst(360, 530, "#62fff3", 48);
+    }
+    // Preserve the fifth-drop sweep. Use the charge on the next free placement too.
+    if (
+      a.rule !== "dig" &&
+      a.drops % 5 === 0 &&
+      !retry &&
+      !cleared &&
+      c.progress > 0
+    ) {
+      a.dig(1);
+      c.fx.popup(360, 550, "−1 fila", "#73fff1");
+    }
+    if (!medal && hits() >= 5) {
+      medal = true;
+      a.shield = true;
+      a.gold += 5;
+      a.calls.unshift(T.blShield);
+      c.fx.burst(360, 515, "#ffdb54", 56);
+    }
+    if (spin) recharge(c);
+    banner =
+      cleared >= 4
+        ? a.fire
+          ? T.blFire
+          : T.blQuad
+        : a.combo === 10
+          ? T.blRescue
+          : spin
+            ? a.master
+              ? T.blMaster
+              : T.blSpin
+            : cleared
+              ? numbers[Math.min(9, cleared - 1)] + " ×" + Math.max(1, a.combo)
+              : "";
+    bannerTime = banner ? 1.25 : 0;
+    if (cleared && a.combo > 1)
+      c.sfx(a.combo > 4 ? "win" : a.combo > 2 ? "good" : "jump");
+    if (cleared || spin || distance >= 6) {
+      c.fx.burst(x, y, cleared ? "#ffdb71" : "#84eeff", cleared ? 42 : 16);
+      c.sfx(cleared >= 4 ? "win" : cleared ? "pop" : "tick");
+    }
+    if (a.gold > prev) {
+      c.extraCoins += a.gold - prev;
+      c.fx.popup(360, 445, "+" + (a.gold - prev), "#ffe56d");
+    }
+    if (cleared >= 4 || a.combo === 10) c.fx.confetti(720);
+    a.rival(rd.target);
+    flash = a.flashes.length ? 0.53 : 0;
+    wait = retry ? 1.45 : live ? 1.05 : cleared ? 0.8 : 0.52;
+    if (!live && !retry) free++;
+    if (a.overflow) recover();
+    check();
+  }
+  function move(dx: number) {
+    if (ready()) touched = true;
+    if (ready() && a.shift(a.reverse > 0 ? -dx : dx)) c.sfx("tick");
+  }
+  function rotate() {
+    if (ready()) touched = true;
+    if (ready() && a.rotate()) c.sfx("flip");
+  }
+  function soft() {
+    if (!ready()) return;
+    touched = true;
+    if (a.fits(a.x, a.y + 1)) {
+      a.y++;
+      a.soft++;
+      a.lastTurn = false;
+    } else land(false);
+  }
+  function select(i: number) {
+    if (a.drops || a.rule !== "tower" || i < 0 || i >= 4) return;
+    // Re-seat the opening piece when a new terrain replaces the one under it.
+    // It may have already touched down before the mode button was tapped.
+    a.seed(modes[i], rd.target);
+    a.reverse = 0;
+    a.spawn(a.active);
+    reset();
+    touched = false;
+    a.calls.push([T.blDig, T.blRace, T.blStrike, T.blEndless][i]);
+    c.sfx("flip");
+  }
+  onSurge(c, () => {
+    const gold = a.gold;
+    a.dig(1);
+    c.extraCoins += a.gold - gold;
+    flash = 0.53;
+    c.fx.burst(360, B - 16, "#ffbf42", 36);
+    check();
+  });
+  function status() {
+    switch (a.rule) {
+      case "race":
+        return a.rows + "/40 · " + Math.ceil(a.clock) + " s";
+      case "dig":
+        return excavated() ? "Entrega" : "Excava ↓";
+      case "endless":
+        return "∞ · " + a.rows;
+      case "duel":
+        return a.sent + "/10";
+      default:
+        return (
+          a.rows +
+          "/" +
+          (1 + Math.floor(a.level / 3)) +
+          " filas · " +
+          a.drops +
+          "/" +
+          c.goal * 2
+        );
+    }
+  }
+  function step(dt: number) {
+    if (c.over || ended) return;
+    bannerTime -= dt;
+    radio -= dt;
+    if (radio <= 0 && a.calls.length && !(a.rule === "race" && a.clock <= 10)) {
+      c.say(a.calls.shift()!);
+      radio = 0.86;
+    }
+    if (flash > 0 && (flash -= dt) <= 0) a.flashes.length = 0;
+    auto += dt;
+    if (wait > 0) {
+      wait -= dt;
+      if (wait <= 0) startPiece();
+      return;
+    }
+    const before = Math.ceil(a.clock);
+    const locked = a.tick(dt, rd.options);
+    if (
+      a.rule === "race" &&
+      before <= 11 &&
+      before > 1 &&
+      Math.ceil(a.clock) < before
+    ) {
+      c.say(numbers[before - 2]);
+      a.calls.length = 0;
+    }
+    if (locked) land(false);
+    if (a.rule === "race" && a.clock <= 0) finish(false);
+  }
+  function preview(
+    g: G,
+    p: Shape | null,
+    x: number,
+    y: number,
+    hidden = false,
+  ) {
+    if (!p) return;
+    for (const [dx, dy] of shapes[p.kind][0]) {
+      const px = x + dx * 14 - (p.kind <= 1 ? 7 : 0),
+        py = y + dy * 14 - (p.kind === 1 ? 7 : 0);
+      if (hidden) slab(g, px - 6, py - 6, 12, 12, "#05081a", 3);
+      else tile(g, px - 7, py - 7, p.kind, 15, 15);
+    }
+    label(
+      g,
+      hidden ? names[p.kind] : p.word.es,
+      x,
+      y + 32,
+      18,
+      hidden ? "#a4c3ed" : "#fff",
+      144,
+    );
+  }
+
+  function draw(g: G) {
+    sky(g, c.t);
+    horizon(g, c);
+    const sideX = a.x < 4 ? 272 : 448;
+    slab(g, 8, 175, 704, 37, "#0a1834eb", 12);
+    label(g, terrain[a.level], 91, 194, 21, "#8deaff");
+    label(g, status(), 362, 194, 20, "#fff", 330);
+    label(g, a.score + " pts", 630, 194, 20, "#ffd773");
+    slab(
+      g,
+      X - 5,
+      Y - 4,
+      W * 8 + 10,
+      H * depth + 9,
+      a.fire ? "#ff6832" : "#3b75a3",
+      8,
+    );
+    slab(g, X, Y, W * 8, H * depth, "#08132a", 3);
+    if (live && ready()) {
+      g.fillStyle = "#44dfff1c";
+      g.fillRect(sideX - 88, Y, 176, B - Y);
+      g.fillStyle = "#ffda4a24";
+      g.fillRect(X + a.x * W, Y, W, B - Y);
+    }
+    for (let j = 0; j < 8; j++)
+      line(
+        g,
+        X + j * W,
+        Y,
+        X + j * W,
+        B,
+        j === 4 ? "#8aa8d4" : "#23304d",
+        j === 4 ? 2 : 1,
+      );
+    for (let i = 0; i < depth; i++) {
+      const y = Y + i * H;
+      line(g, X, y, X + 8 * W, y, "#23304d", 1);
+      for (let j = 0; j < 8; j++) {
+        const x = X + j * W,
+          b = a.board[i][j];
+        if (b) {
+          const fade =
+            (a.level >= 6 || a.rows >= 10) && !b.wall && a.now - b.age > 5;
+          if (fade) g.globalAlpha = 0.23;
+          tile(g, x, y, b.ice ? 0 : b.kind);
+          g.globalAlpha = 1;
+          if (b.lock)
+            c.item(g, b.lock, b.lock.emoji ? "w2p" : "w2e", x + 22, y + 17, 30);
+          else if (b.word)
+            label(g, b.word.es, x + 22, y + 18, 13, "#ffffff", 36);
+          else if (b.armor || b.treasure || b.river)
+            label(
+              g,
+              b.ice ? "❄" : b.treasure ? "★" : b.river ? "→" : "◆",
+              x + 22,
+              y + 17,
+              21,
+              "#fff0a7",
+            );
+        }
+        if (a.coins[i][j]) {
+          const cy = y + 16 - Math.max(0, a.slow - 4) * 280;
+          oval(g, x + 22, cy, 10, 12, "#ffcf38");
+          label(g, "$", x + 22, cy, 14, "#905321");
+        }
+      }
+      if (a.socket?.row === a.board[i]) {
+        const w = a.socket.word;
+        c.item(
+          g,
+          w,
+          w.emoji ? "w2p" : "w2e",
+          X + (a.socket.x + 0.5) * W,
+          y + 17,
+          31,
+          { alpha: 0.6 },
+        );
+      }
+    }
+    if (flash > 0) {
+      g.globalAlpha = Math.min(1, flash * 2);
+      for (let i = 0; i < a.flashes.length; i++)
+        slab(g, X, Y + a.flashes[i] * H, W * 8, H, "#fff1af", 6);
+      g.globalAlpha = 1;
+    }
+    if (bannerTime > 0) {
+      const y = 439 - 45 * (1.25 - bannerTime);
+      g.globalAlpha = Math.min(1, bannerTime * 3);
+      slab(g, 203, y - 34, 314, 68, "#ffbe38", 18);
+      slab(g, 206, y - 31, 308, 62, "#45260f", 16);
+      label(g, banner, 360, y, 33, "#ffdf70", 295);
+      g.globalAlpha = 1;
+    }
+    if (ready()) {
+      const bottom = a.bottom(),
+        p = shapes[a.active.kind][a.angle];
+      for (let i = 0; i < p.length; i++) {
+        const px = X + (a.x + p[i][0]) * W,
+          py = Y + (a.y + p[i][1]) * H;
+        g.strokeStyle = i ? "#a4caff" : "#ffe460";
+        g.lineWidth = 3;
+        g.strokeRect(px + 3, Y + (bottom + p[i][1]) * H + 3, W - 6, H - 6);
+        if (a.fire)
+          for (let j = 1; j < 6; j++)
+            oval(
+              g,
+              px + 22,
+              py - j * 7,
+              12 - j,
+              10,
+              j % 2 ? "#ff9d24" : "#ff4328",
+            );
+        tile(g, px, py, a.active.kind);
+        if (!i) {
+          oval(g, px + 22, py + 17, 12, 12, live ? "#ffcf38" : "#84edff");
+          ring(g, px + 22, py + 17, 14, "#fff");
+        }
+      }
+    }
+    for (let i = 0; i < 2; i++) {
+      const y = 222 + 110 * i;
+      slab(g, 9, y, 163, 102, a.fire ? "#942e29" : "#10294c", 12);
+      label(
+        g,
+        a.fire || a.noHold > 0
+          ? "×"
+          : a.swap === i
+            ? Math.ceil(a.delay * 10) / 10 + " s"
+            : i
+              ? "Mochila"
+              : "Reserva",
+        90,
+        y + 18,
+        20,
+        a.used ? "#8795ad" : "#88f5fa",
+      );
+      preview(g, a.pockets[i], 90, y + 53);
+    }
+    for (let i = 0; i < 5; i++) {
+      const y = 220 + 75 * i;
+      slab(g, 548, y, 163, 72, "#112747", 10);
+      preview(g, a.queue[i], 630, y + 22, !a.reveals.has(a.queue[i]));
+    }
+    slab(g, 10, 448, 162, 228, "#101d39ed", 14);
+    label(g, "×" + a.combo, 91, 472, 24, "#ffe679");
+    const by = 613 - 10 * Math.min(a.combo, 10);
+    oval(g, 90, by, 31, 34, "#eb525f");
+    oval(g, 90, by, 13, 34, "#ffb441");
+    line(g, 68, by + 24, 79, by + 46, "#ecd187", 2);
+    line(g, 112, by + 24, 101, by + 46, "#ecd187", 2);
+    slab(g, 74, by + 41, 32, 17, "#ac653f", 3);
+    label(
+      g,
+      a.combo ? numbers[(a.combo - 1) % 10] : "0",
+      90,
+      by,
+      19,
+      "#132342",
+    );
+    if (a.versus) {
+      for (let j = 0; j < 5; j++)
+        tile(g, 558 + j * 29, 665, j < a.enemy ? 4 : 8, 28, 14);
+      label(g, "Apolión " + a.enemy + "/5", 630, 621, 20, "#ff8974");
+      label(g, a.sent + " / 10", 630, 654);
+    } else {
+      label(
+        g,
+        a.reverse > 0
+          ? "Al revés"
+          : a.shield
+            ? "Escudo"
+            : a.master
+              ? "Maestro"
+              : a.rescue
+                ? "Rescate"
+                : a.slow > 0
+                  ? "Suave"
+                  : "",
+        630,
+        621,
+        20,
+        "#8fefff",
+      );
+      label(g, a.active.word.es, 630, 657, 20, "#ffdc74");
+    }
+    for (let i = 0; i < 3; i++)
+      slab(g, 552 + i * 53, 680, 48, 8, i < charge ? "#72ffeb" : "#375581", 4);
+    if (live || retry) {
+      for (let i = 0; i < 2; i++) {
+        const x = i ? 448 : 272;
+        slab(
+          g,
+          x - 85,
+          B + 5,
+          170,
+          80,
+          (retry || c.hintOn) && i === side()
+            ? "#108b65"
+            : x === sideX
+              ? "#44658f"
+              : "#0c2244",
+          11,
+        );
+        c.item(g, rd.options[i], rd.mode, x, B + 44, 66);
+        if (guide >= 0 && i === side())
+          label(g, "↓", X + (guide + 0.5) * W, B - 12, 28, "#ffff9a");
+      }
+      label(g, rd.target.es, 91, B + 46, 23, "#ffdf71");
+      label(g, retry ? "↻" : "◆ ↓", 630, B + 46, 27, "#ffdf71");
+    } else {
+      slab(g, X, B + 6, 352, 74, "#122a45", 12);
+      label(g, "Libre · Build anywhere", 360, B + 42, 22, "#8bfff1", 336);
+    }
+    for (let i = 0; i < 5; i++) {
+      const x = 8 + 142 * i;
+      slab(g, x, 784, 135, 82, i === 4 ? "#a45319" : "#245482", 16);
+      label(g, controls[i], x + 68, 824, i === 4 ? 22 : 39, "#fff", 122);
+    }
+    if (!a.drops && a.rule === "tower")
+      for (let i = 0; i < 4; i++) {
+        slab(g, 8 + 177 * i, 875, 170, 55, "#162c4e", 12);
+        label(g, modeLabels[i], 93 + 177 * i, 903);
+      }
+    else if (a.rule === "endless")
+      label(
+        g,
+        "Cobrar · 5 filas + " + c.goal + " palabras",
+        360,
+        905,
+        24,
+        "#ffdb82",
+        540,
+      );
+    else
+      label(
+        g,
+        a.rule === "dig"
+          ? "Excava ↓"
+          : a.level === 3
+            ? T.blTreasure
+            : a.rule === "race"
+              ? Math.ceil(a.clock) + " s"
+              : live
+                ? "◆  Drop on the named side"
+                : medal
+                  ? "Escudo +5"
+                  : (finesse ? "Suave" : "Golpe") +
+                    " · " +
+                    hits() +
+                    "/5  →  Escudo",
+        360,
+        904,
+        22,
+        "#ecfaff",
+        620,
+      );
+  }
+  const controls = ["←", "↻", "→", "↓", "GOLPE"];
+  return {
+    destroy,
+    update: step,
+    draw,
+    down(p) {
+      if (c.over || ended) return;
+      if (p.y >= 871 && a.rule === "endless") {
+        bank = true;
+        check();
+        bank = false;
+        return;
+      }
+      if (!ready()) return;
+      if (p.y >= 871) {
+        select(Math.floor(p.x / 180));
+        return;
+      }
+      if (p.y >= 780) {
+        const key = Math.floor(p.x / 144);
+        if (key === 0) move(-1);
+        else if (key === 1) rotate();
+        else if (key === 2) move(1);
+        else if (key === 3) soft();
+        else land(true);
+        return;
+      }
+      if (p.x < X && p.y >= 222 && p.y < 442) {
+        if (a.request(p.y > 330 ? 1 : 0)) c.sfx("flip");
+        return;
+      }
+      if (p.x >= X && p.x < X + W * 8 && p.y >= Y && p.y < B) {
+        start = p.x;
+        drag = false;
+      }
+    },
+    move(p) {
+      if (start < 0 || !ready()) return;
+      if (Math.abs(p.x - start) > 12) drag = true;
+      if (!drag) return;
+      let col = Math.max(0, Math.min(7, Math.floor((p.x - X) / W)));
+      if (a.reverse > 0) col = 7 - col;
+      while (a.x !== col && a.shift(Math.sign(col - a.x))) {}
+    },
+    up() {
+      if (start < 0 || !ready()) return;
+      if (drag) land(true);
+      else rotate();
+      reset();
+    },
+    dir(d) {
+      if (d === "left" || d === "right") move(d === "left" ? -1 : 1);
+      else if (d === "up") rotate();
+      else land(true);
+    },
+    act: rotate,
+    hint() {
+      if (!ready()) return;
+      c.hintOn = c.assisted = true;
+      guide = a.plan(live ? side() : -1).column;
+    },
+    solve() {
+      if (!ready() || auto < (live ? 1.35 : 0.53)) return;
+      const plan = a.plan(live ? side() : -1);
+      if (plan.column < 0) {
+        if (!a.used && a.swap < 0) a.request(0);
+        return;
+      }
+      for (const key of plan.path)
+        if (key === "T") rotate();
+        else move((key === "R" ? 1 : -1) * (a.reverse > 0 ? -1 : 1));
+      auto = 0;
+      land(true);
+    },
+    dbg: () => ({
+      gapText: status(),
+      target: rd.target.es,
+      side: side(),
+      live,
+      retry,
+      free,
+      wait,
+      over: ended,
+      x: a.x,
+      y: a.y,
+      kind: a.active.kind,
+      angle: a.angle,
+      rows: a.rows,
+      drops: a.drops,
+      rule: a.rule,
+      swap: a.swap,
+      used: a.used,
+      ground: a.ground,
+      reverse: a.reverse,
+      slow: a.slow,
+      held: a.pockets.map((s) => s?.kind),
+      board: a.board.map((r) => r.map((b) => b?.kind ?? -1)),
+    }),
+  };
+}

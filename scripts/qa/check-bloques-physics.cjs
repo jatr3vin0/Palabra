@@ -1,0 +1,376 @@
+// Real well physics and scene, fixed clock. Isolate rendering, grading, the guardian and voice playback.
+const fs = require("node:fs"),
+  ts = require("typescript"),
+  assert = require("node:assert/strict");
+const noop = () => {};
+const modules = {
+  "./review": {
+    stageIndex: (c) => c.level - 1,
+    onSurge: (c, f) => (c.super = f),
+  },
+  "./surge": { recharge: (c) => c.charges++ },
+  "./scenery": { setPiece: () => noop },
+  "./interrupt": { onInterrupt: () => noop },
+  "./field": {},
+  "./horizons": {},
+};
+function load(file) {
+  const js = ts.transpileModule(
+    fs.readFileSync("src/quest/" + file + ".ts", "utf8"),
+    {
+      compilerOptions: {
+        module: ts.ModuleKind.CommonJS,
+        target: ts.ScriptTarget.ES2022,
+      },
+    },
+  ).outputText;
+  const out = {};
+  new Function("exports", "require", js)(out, (k) => modules[k]);
+  return out;
+}
+const { T } = (modules["../spoken"] = load("spoken"));
+const { Well, shapes, depth, empty, numbers } = (modules["./well"] =
+  load("games/well"));
+const { tower } = load("games/bloques");
+const words = ["pan", "sal", "elefante", "azul"].map((es, i) => ({
+  id: es,
+  es,
+  cat: ["comida", "comida", "animales", "colores"][i],
+}));
+function test(msg, fn) {
+  fn();
+  console.log("PASS", msg);
+}
+function fixture(k = 2, level = 0) {
+  const a = new Well(level, () => 0.3);
+  a.take(words);
+  a.spawn({ kind: k, word: words[0] });
+  return a;
+}
+function run(level, seed, mode = -1) {
+  const random = Math.random;
+  let n = seed + level * 417;
+  Math.random = () =>
+    (n = (Math.imul(n, 1664525) + 1013904223) >>> 0) / 4294967296;
+  try {
+    let current = 0;
+    const c = {
+      level,
+      goal: 10 + Math.floor((level - 1) / 2) * 2,
+      progress: 0,
+      lives: 3,
+      wrong: 0,
+      extraCoins: 0,
+      charges: 0,
+      fx: { burst: noop, popup: noop, confetti: noop },
+      say: noop,
+      sfx: noop,
+      round() {
+        const target = words[current++ % 4],
+          alt = words[current % 4];
+        return {
+          target,
+          options: Math.random() < 0.5 ? [target, alt] : [alt, target],
+        };
+      },
+      answer(ok) {
+        if (ok) this.progress++;
+        else {
+          this.wrong++;
+          this.hurt();
+        }
+      },
+      hurt() {
+        if (--this.lives === 0) this.finish(false);
+      },
+      finish(win) {
+        this.over = true;
+        this.win = win;
+      },
+    };
+    const s = tower(c);
+    if (mode >= 0) s.down({ x: 90 + 180 * mode, y: 903 });
+    let tick = 0;
+    while (!c.over && tick++ < 30000) {
+      if (tick % 8 === 0) {
+        s.solve();
+        if (mode === 3) s.down({ x: 345, y: 910 });
+      }
+      s.update((0.8 * (1 + 0.06 * (level - 1))) / 60);
+    }
+    const q = s.dbg();
+    return {
+      level,
+      seed,
+      mode,
+      win: !!c.win,
+      wrong: c.wrong,
+      lives: c.lives,
+      progress: c.progress,
+      goal: c.goal,
+      rows: q.rows,
+      drops: q.drops,
+      tick,
+    };
+  } finally {
+    Math.random = random;
+  }
+}
+if (process.env.TRIALS) {
+  for (let level = 1; level <= 10; level++)
+    for (let i = 1; i <= Number(process.env.TRIALS); i++)
+      console.log(
+        JSON.stringify(run(level, i, Number(process.env.MODE ?? -1))),
+      );
+  process.exit();
+}
+
+const full = (word = words[0]) =>
+  empty().map(() => ({ kind: 1, age: 0, word }));
+test("Seven-bag distribution and single nonoverlapping five-cell insertion", () => {
+  const a = new Well(0);
+  const bag = Array.from({ length: 15 }, () => a.generate(words));
+  assert.equal(bag[8].kind, 7);
+  assert.equal(bag[8].word.es, "elefante");
+  bag.splice(8, 1);
+  for (let i = 0; i < 2; i++)
+    assert.equal(
+      new Set(bag.slice(i * 7, i * 7 + 7).map((s) => s.kind)).size,
+      7,
+    );
+  for (const rotations of shapes)
+    for (const cells of rotations)
+      assert.equal(new Set(cells.map((p) => p.join())).size, cells.length);
+});
+test("Pocket delay keeps gravity running and swaps the same word back", () => {
+  const a = fixture(),
+    p = a.active;
+  assert(a.request(1));
+  a.tick(0.8, words);
+  assert.equal(a.active, p);
+  a.tick(0.25, words);
+  assert(a.y > 1);
+  assert.equal(a.pockets[1], p);
+  assert(!a.request(0));
+  a.spawn(a.take(words));
+  assert(a.request(1));
+  a.tick(1.01, words);
+  assert.equal(a.active, p);
+});
+test("Without a tight slot a floor turn is worth zero spin points", () => {
+  const a = fixture();
+  a.y = depth - 1;
+  a.lastTurn = true;
+  assert(!a.spin());
+  for (const j of [2, 4]) a.board[depth - 2][j] = full()[0];
+  assert(a.spin());
+  assert(a.lock(0).spin);
+  assert(a.calls.includes(T.blSpin));
+});
+test("Four real long-bar rotations drill masonry", () => {
+  const a = fixture(0);
+  a.push(a.wall([0]));
+  a.y = 4;
+  for (let i = 0; i < 4; i++) assert(a.rotate());
+  a.y = a.bottom();
+  a.lock(0);
+  assert(!a.board.flat().some((b) => b?.wall));
+  assert(a.calls.includes(T.blFull));
+});
+test("Three different trapped spins activate the persistent multiplier", () => {
+  const a = fixture();
+  for (const kind of [3, 4, 6]) {
+    a.board = Array.from({ length: depth }, empty);
+    a.spawn({ kind, word: words[0] });
+    a.y = depth - 1;
+    for (const [x, y] of shapes[kind][0])
+      for (const d of [-1, 1]) {
+        if (!shapes[kind][0].some(([dx, dy]) => dx === x + d && dy === y))
+          a.board[a.y + y][a.x + x + d] = full()[0];
+      }
+    a.lastTurn = true;
+    assert(a.fits());
+    assert(a.lock(0).spin);
+  }
+  assert(a.master);
+  assert(a.calls.includes(T.blMaster));
+});
+test("Picture socket requires an exact word to excavate two extra rows", () => {
+  for (const [word, count] of [
+    [words[0], 0],
+    [words[1], 2],
+  ]) {
+    const a = fixture();
+    a.push(a.wall([0]));
+    a.push(a.wall([1]));
+    a.offer(words[0], 2);
+    a.socket.row[2] = full(word)[0];
+    a.resolve();
+    assert.equal(a.board.filter((r) => r.some(Boolean)).length, count);
+  }
+});
+test("Family unlock and exact-word double return against the builder", () => {
+  for (const [word, count] of [
+    [words[0], 1],
+    [words[1], 0],
+  ]) {
+    const a = fixture();
+    a.rule = "duel";
+    for (let i = 0; i < 5; i++) a.rival(words[0]);
+    assert.equal(a.incoming, 1);
+    assert(a.calls.includes("pan"));
+    a.push(full(word));
+    a.resolve();
+    assert.equal(a.counter, count);
+    assert.equal(a.sent, 1 + count * 2);
+    assert(!a.board.flat().some((b) => b?.lock));
+    assert(a.shield);
+  }
+});
+test("Animal attack, color flood and danger slow motion", () => {
+  const a = fixture();
+  a.push(a.wall([1]));
+  a.push(full(words[2]));
+  a.resolve();
+  assert.equal(a.sent, 3);
+  a.board[depth - 1][1] = full()[0];
+  a.board[depth - 1][2] = null;
+  a.push(full(words[3]));
+  a.resolve();
+  assert.equal(a.board[depth - 1][1].word, words[3]);
+  a.board[3][1] = full()[0];
+  a.y = a.bottom();
+  a.lock(0);
+  assert(a.spent && !a.rescue && a.slow === 9);
+  assert(a.calls.includes(T.blCaution));
+});
+test("Four rows reveal the shadow, ignite on repeat, close holds and pay rain on a later clear", () => {
+  const a = fixture();
+  for (let i = 0; i < 4; i++) a.push(full());
+  a.resolve();
+  assert(a.reveals.has(a.queue[4]));
+  assert(a.calls.includes(T.blPerfect));
+  assert(a.slow >= 5 && a.coins.flat().some(Boolean));
+  for (let i = 0; i < 4; i++) a.push(full());
+  a.resolve();
+  assert(a.fire);
+  assert(!a.request(0));
+  assert(a.calls.includes(T.blAgain));
+  a.push(full());
+  a.resolve();
+  assert(!a.fire);
+  assert(a.request(0));
+});
+test("Ten consecutive clears rescue two rows, a dry drop ends the combo", () => {
+  const a = fixture();
+  for (let i = 0; i < 2; i++) a.push(a.wall([1]));
+  for (let i = 0; i < 10; i++) {
+    a.push(full());
+    a.resolve();
+  }
+  assert(a.calls.includes(T.blRescue));
+  assert(a.calls.includes(T.blTen));
+  assert(!a.board.flat().some(Boolean));
+  a.resolve();
+  assert.equal(a.combo, 0);
+});
+test("Hard impact breaks ice and armor while soft cells score finesse", () => {
+  const a = fixture(1);
+  a.seed("tower", words[0]);
+  a.push(a.wall([0]));
+  a.board[depth - 1][3].ice = true;
+  a.board[depth - 1][4].armor = true;
+  a.y = a.bottom();
+  a.lock(9);
+  assert(!a.board[depth - 1][3]);
+  assert(!a.board[depth - 1][4].armor);
+  a.spawn(a.take(words));
+  a.soft = 4;
+  a.y = a.bottom();
+  a.lock(0);
+  assert(a.calls.includes(T.blSoft));
+  assert.equal(a.softHits, 1);
+});
+test("Sprint countdown from ten to one, mode milestones and marathon mutations", () => {
+  const a = fixture();
+  a.rule = "race";
+  a.clock = 10.1;
+  for (let i = 0; i < 100; i++) a.tick(0.1, words);
+  assert.deepEqual(a.calls, numbers.slice().reverse());
+  for (let i = 0; i < 40; i++) a.celebrate(1);
+  assert(a.calls.includes(T.blForty));
+  a.rule = "endless";
+  a.rows = 9;
+  a.celebrate(1);
+  assert(a.reverse > 0);
+  a.rows = 19;
+  a.celebrate(1);
+  assert(!a.request(1));
+  a.rows = 29;
+  a.celebrate(1);
+  assert(a.paint > 0);
+});
+test("Final instant gravity leaves time for a real slide", () => {
+  const a = fixture(2, 9);
+  assert(!a.tick(1 / 60, words));
+  assert.equal(a.y, depth - 1);
+  assert(a.shift(1));
+  assert(a.tick(3, words));
+});
+test("Across ten stages all five modes finish with both goals, no wrong words", () => {
+  for (let level = 1; level <= 10; level++)
+    for (let mode = -1; mode <= 3; mode++) {
+      const r = run(level, 1, mode);
+      assert(r.win && !r.wrong && r.progress === r.goal, JSON.stringify(r));
+      if (mode === 1) assert(r.rows >= 40);
+      if (mode === 3) assert(r.rows >= 5);
+    }
+});
+test("Instant-gravity step passes a low lip but respects an overhead brick", () => {
+  const a = fixture(4, 9);
+  a.y = 9;
+  a.board[9][5] = full()[0];
+  a.board[10][3] = full()[0];
+  a.board[7][3] = full()[0];
+  assert(!a.shift(1));
+  a.board[7][3] = null;
+  assert(a.shift(1));
+  assert.equal(a.y, 8);
+});
+test("A concealed fifth piece stays concealed through a dry drop", () => {
+  const a = fixture();
+  const p = a.queue[4];
+  assert(!a.reveals.has(p));
+  a.take(words);
+  assert(!a.reveals.has(p));
+  a.push(full());
+  a.resolve();
+  assert(a.reveals.has(p));
+});
+test("Burning clears destroy adjacent masonry without reaching distant rows", () => {
+  const a = fixture();
+  a.push(a.wall([0]));
+  a.push(a.wall([1]));
+  a.push(full());
+  a.fire = true;
+  a.resolve();
+  assert.equal(a.board.flat().filter((b) => b?.wall).length, 7);
+});
+test("Delivery core preserves the held word on its other three cells", () => {
+  const a = fixture(2);
+  a.y = a.bottom();
+  a.lock(0, words[2]);
+  const bricks = a.board.flat().filter(Boolean);
+  assert.equal(bricks.filter((b) => b.word === words[0]).length, 3);
+  assert.equal(bricks.filter((b) => b.word === words[2]).length, 1);
+});
+test("An exact word placed into the rival row itself returns two extra hits", () => {
+  const a = fixture();
+  a.rule = "duel";
+  const r = a.wall([1, 2], words[0]);
+  a.push(r);
+  r[2] = full(words[0])[0];
+  assert.equal(a.resolve(), 1);
+  assert.equal(a.counter, 1);
+  assert(a.calls.includes(T.blStrike));
+});

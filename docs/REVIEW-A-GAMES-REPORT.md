@@ -404,3 +404,29 @@ New draft narrator clips (48) — ¡No pasarás! · ¡Freno! · ¡Rueda! · ¡Ta
 Reused narrator clips (28) — ¡Alto! · ¡Cuidado! · Izquierda · Derecha · ¡Adelante! · Gasolina · Seguro · Atajo · ¡Salta! · Rápido · Fuerte · ¡Primero! · ¡Casi! · ¡Hielo! · Lluvia · Uno · Dos · Tres · Cuatro · Cinco · Seis · Siete · Ocho · Nueve · Diez · Cuesta diez monedas · Cuesta veinte monedas · Cuesta treinta monedas
 
 The desktop bot finished 8/8 with no page errors.
+
+### Bloques audit before replacement
+
+All 20 baseline solver runs passed (52–75 simulated seconds). The solver taps an answer port, then places pieces independently. A port can earn credit without moving a block. The ordinary physical exit checks drop count and one clear, and optional modes use their own goals. Neither requires all targets before requesting the guardian. A stored shape has no permanent vocabulary. A family bonus requires five cells and only grants points and a coin. An ordinary near-floor rotation gets spin credit. An extra cell can duplicate an existing offset.
+
+Preserve the seven-shape bag, five previews, ghost landing, independent pockets, drag and button controls, hard drops, row compression, combos, fading stack, Dig, Sprint, Marathon, surge and expedition guardian. The fun comes from recovering holes under pressure, planning a chain and choosing whether to spend the right shape now or bank it. Grading should occur when the core of a delivery actually locks over a named receiver. Alternate with free construction so awkward placements can be repaired. Keep prior rows and repeat missed deliveries. Require both physical and language objectives.
+
+Test picture sockets, a responding rival, family locks and effects, recovery, giant shapes, coin rain, timed swaps, true slot rotations and the long drill, balloon rescue, ignition, terrain, armor and ice, alternate rules and level ten slide time separately. A passing automatic placement run cannot prove these.
+
+
+### Bloques results
+
+The glowing core delivers when it lands above the named receiver. An incorrect landing costs a heart and brings the same word back. Unattended gravity gives no credit and repeats the target. Alternate free builds, a slow fall on delivery, a three-delivery compactor and a fifth-drop sweep let players fix holes. The guardian requires both the mode objective and full credit. Retained names, instructions, controls, Super and sibling registration order. Replaced the old shared puzzle implementation after confirming its three siblings already had separate scene factories.
+
+Ten layouts include masonry, flowing tiles, a buried prize, ice, fading blocks, mirror controls and instant gravity. The queue now preserves shape and word, including through timed pocket exchanges. Mechanics include exact sockets, family bonuses, shape-specific spins, a mastery multiplier, adjacent burns, ten-clear balloon rescue and collectible coins. Drop challenges alternate between five hard impacts and five finesse placements for a shield. They are bonus missions so a player with one input style can still finish. Apolión uses a five-step construction meter and incoming rows. Exact picture counters send back two units. Combo audio uses stepped effects. Calls use the existing narrator and can be preempted by new target speech. The longest available round word accompanies the giant. Sprint measures active falling time.
+
+Earlier runs exposed losses from crowded wells, unattended target changes, a blocked instant-gravity retry, an opening piece buried by selecting Dig, a missed Marathon bank tap between drops and a late guardian loss after a long duel. Fixed them with physical recovery, repeat handling, a short ledge climb and retry grace, reseating the opening shape on new terrain, bank input during clears and counterattacks earned from deliveries.
+
+Across three seeds and two input profiles all 60 stage runs beat the guardian with 840 correct credits and no wrong words. Level one took 39–40 simulated seconds. Chromium and WebKit passed 160 canvas input checks spanning all ten levels, wrong retries, drag, hold, idle and four optional modes. Nineteen isolated checks passed. A separate 200 standard and 160 optional runs using mock grading finished with both objectives and no wrongs. The exported preview passed Chromium desktop and both phone orientations in WebKit with first-word playback fingerprinted. The static build used ALLOW_MISSING_VOICE=1. No src/ diagnostics, 22 lines of separate qa-tmp diagnostics. Physical phone play, listening quality, sustained frame rate and allocations remain unverified.
+
+New draft narrator clips — Una · Cuarenta · ¡Cuatro filas! · ¡Otra vez! · ¡En llamas! · ¡Giro! · ¡Voltea! · ¡Vuelta completa! · ¡Maestro! · ¡Perfecto! · ¡Cambia! · La mochila · Al revés · ¡Golpe! · El tesoro está abajo · Excava · Carrera · Maratón · ¡Contraataque! · ¡Monedas!
+
+Reused clips — Dos · Tres · Cuatro · Cinco · Seis · Siete · Ocho · Nueve · Diez · Uno · Veinte · Treinta · ¡Gira! · ¡Cuidado! · Suave · Izquierda · Derecha · Abajo · Escudo · ¡Hielo! · ¡Gigante! · ¡Rescate!
+
+Columnas, Píldoras and Gemas passed all 60 sibling regression runs.
+The desktop bot finished 10/10 with no page errors.
