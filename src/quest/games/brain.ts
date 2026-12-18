@@ -1,3 +1,4 @@
+import {pairKeep} from "./pairKeep";
 import {pairRival,pairMenu} from "./pairRival";
 import {pairAlbum} from "./pairAlbum";
 import {memoryHouse} from "./palace";
@@ -51,6 +52,7 @@ export const parejas: GameDef = mission({
     const house=memoryHouse<Cd>(ctx,chapter,uniform());
     let palace=false;
     const race=pairRival<Cd>(ctx,size);
+    let keep:ReturnType<typeof pairKeep>|undefined;
     let menu=false,sentences=false;
     let duel = false,
       mist = 0,
@@ -82,6 +84,7 @@ export const parejas: GameDef = mission({
       lock = 0,
       first: Cd | null = null;
     onSurge(ctx, () => {
+      if(keep)return keep.surge();
       // Festival and Super can arrive after a cabinet tap. Flash the cards
       // without canceling the action already in flight.
       for(const a of cards)if(!a.done)a.flash=Math.max(a.flash,2);
@@ -255,6 +258,7 @@ export const parejas: GameDef = mission({
     };
     return {
       update(dt) {
+        if(keep)return keep.update(dt);
         if(menu||album.open())return;
         if(race.auto() && lock<=0 && preview<=0){
           if(race.update(dt,cards)){
@@ -314,6 +318,7 @@ export const parejas: GameDef = mission({
       draw(g) {
         scenery(g, ctx.t);
         horizon(g, ctx);
+        if(keep)return keep.draw(g);
         if(menu)return pairMenu(g);
         if(album.open())return album.draw(g);
         if(palace)house.paint(g,cards,first,preview);
@@ -406,12 +411,13 @@ export const parejas: GameDef = mission({
         if(duel)race.hud(g,cards);
       },
       down(p) {
+        if(keep)return keep.down(p);
         if(race.auto())return;
         if(menu){
-          if(p.y<304||p.y>=929||p.x<36||p.x>684)return;
+          if(p.y<304||p.y>=929||p.x<36||p.x>684){if(p.y>=930||p.y<250)menu=false;return;}
           const choice=Math.floor((p.y-304)/125);
           menu=false;
-          if(choice===4)return;
+          if(choice===4){keep=pairKeep(ctx,chapter+1,album);return;}
           if(choice===3){
             sentences=true; triple=false; size=2; board=0;deal();
           }else{
@@ -466,14 +472,16 @@ export const parejas: GameDef = mission({
         }
       },
       hint() {
+        if(keep)return keep.hint();
         if(menu||race.auto()||album.open())return;
         const c = first ?? cards.find((x) => !x.done && x.open === 0);
         if (!c) return;
         cards.filter((x) => x.w.id === c.w.id).forEach((x) => (x.flash = 1.4));
       },
-      dbg: () => ({menu,sentences,race:race.dbg(),album:album.dbg(),palace,house:house.dbg(),triple, listening: listening?.w.id, board, run, loot, preview, slide, lock, flips, duel,
+      dbg: () => ({keep:keep?.dbg(),menu,sentences,race:race.dbg(),album:album.dbg(),palace,house:house.dbg(),triple, listening: listening?.w.id, board, run, loot, preview, slide, lock, flips, duel,
         cards: cards.map(a=>({stolen:a.stolen,retry:a.retry,face:a.face.es,room:a.room,x:a.x+95,y:a.y+75,id:a.w.id,kind:a.sound?"sound":a.pic?"picture":"word",es:a.w.es,done:a.done,hazard:a.hazard,open:a.open})) }),
       solve() {
+        if(keep)return keep.solve();
         menu=false;album.close();
         if (lock > 0 || preview>0 || house.busy()) return;
         if (first) {

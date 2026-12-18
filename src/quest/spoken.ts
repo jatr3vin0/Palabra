@@ -5,6 +5,15 @@
  * Add a new spoken string here, never inline, or it will be silent on such devices.
  */
 export const T = {
+  pairBomb: "bomba",
+  pairEye: "ojo",
+  pairClock: "reloj",
+  pairThief: "ladrón",
+  pairKey: "llave",
+  pairBridge: "puente",
+  pairTorch: "antorcha",
+  pairFog: "niebla",
+  pairShift: "¡Se mueve!",
   pairMine: "mío",
   pairKitchen: "cocina", pairGarden: "jardín", pairBath: "baño", pairWorkshop: "taller",
   // Intercepted transmissions in Frases.

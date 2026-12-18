@@ -59,6 +59,152 @@ async function mission({ level, palace, mode }) {
     heard.push(text);
     say(text);
   };
+  if (mode === 5) {
+    tap(292, 210);
+    tap(332, 854);
+    const d = () => debug().keep;
+    const ready = () =>
+      until(() => d().preview <= 0 && d().shift <= 0 && d().wait <= 0, 1800);
+    const open = (i) => {
+      ready();
+      tap(72 + 144 * i, 952);
+    };
+    const pair = (wing, seal, extra = () => true) => {
+      ready();
+      const a = d().tiles.find(
+        (t) =>
+          t.wing === wing && t.seal === seal && !t.done && !t.face && extra(t),
+      );
+      check(a, "available seal " + seal);
+      if (d().focus !== wing) {
+        open(wing);
+        ready();
+      }
+      const hit = (face) => {
+        const get = () =>
+          d().tiles.find(
+            (t) =>
+              t.wing === wing &&
+              t.seal === seal &&
+              !t.done &&
+              t.face === face &&
+              t.banked === a.banked &&
+              t.id === a.id,
+          );
+        until(() => !get().covered && d().shift <= 0 && d().wait <= 0, 1800);
+        const cell = get();
+        tap(cell.x, cell.y);
+      };
+      const before = c.progress;
+      hit(false);
+      check(d().first !== undefined, "first flip");
+      hit(true);
+      check(c.progress === before + Number(!a.banked), "credit");
+    };
+    check(
+      d().tiles.length === 64 &&
+        new Set(d().tiles.map((t) => t.slot)).size === 64 &&
+        c.goal === 32,
+      "full board",
+    );
+    snap("fortress");
+    ready();
+    tap(633, 210);
+    check(
+      d().look === 1 &&
+        d().tiles.filter((t) => t.flash > 0).length === 16 &&
+        c.progress === 0,
+      "sector scan",
+    );
+    open(4);
+    check(d().focus === -1, "map");
+    snap("overview");
+    open(2);
+    check(d().focus === -1 && heard.at(-1) === "llave", "locked");
+    open(0);
+    ready();
+    const word = d().tiles.find(
+      (t) => t.wing === 0 && !t.face && t.id !== c.cur?.id,
+    );
+    const miss = d().tiles.find(
+      (t) => t.wing === 0 && t.face && t.id !== word.id,
+    );
+    tap(word.x, word.y);
+    ready();
+    tap(miss.x, miss.y);
+    check(!c.progress && c.lives === 2 && c.wrong === 1, "single penalty");
+    ready();
+    until(() => d().veil > 0, 1800);
+    const hidden = d().tiles.find((t) => t.wing === 0 && t.covered);
+    const before = d().flips;
+    tap(hidden.x, hidden.y);
+    check(before === d().flips && d().veil > 9.9, "fog protects input");
+    snap("fog");
+    until(() => !d().veil, 1800);
+    open(4);
+    const key = d().tiles.filter((t) => t.seal === 1);
+    tap(key[0].x, key[0].y);
+    ready();
+    tap(key[1].x, key[1].y);
+    check(c.progress === 1 && d().focus === -1, "play full grid");
+    open(0);
+    check(d().access === 1 && d().look === 2, "key and scan recharge");
+    pair(0, 0);
+    pair(1, 2);
+    check(d().access === 2, "bridge");
+    open(2);
+    ready();
+    until(() => d().veil > 0, 2400);
+    pair(2, 3);
+    check(!d().veil && d().torch > 15 && d().access === 3, "torch");
+    open(3);
+    ready();
+    until(() => d().stolen === 1, 3900);
+    check(
+      c.progress === 4 && c.correct === 4 && c.wrong === 1,
+      "theft ungraded",
+    );
+    pair(0, 0, (t) => t.banked);
+    check(!d().stolen && c.progress === 4, "no duplicate credit");
+    pair(3, 7);
+    check(d().thief, "thief stopped");
+    pair(0, 4);
+    check(
+      d().tiles.filter((t) => t.wing === 0 && !t.done && t.flash > 0).length >=
+        3,
+      "eye",
+    );
+    const storm = d().storm;
+    pair(0, 5);
+    check(d().storm > storm, "clock");
+    const slots = d().tiles.map((t) => t.slot);
+    pair(0, 6);
+    until(() => d().shift > 0, 600);
+    check(
+      d().tiles.some((a, i) => a.slot !== slots[i]),
+      "shuffle",
+    );
+    snap("bomb");
+    ready();
+    while (c.progress < c.goal && !c.over) {
+      const a = d().tiles.find((t) => !t.done);
+      pair(a.wing, a.seal);
+    }
+    check(
+      c.progress === 32 &&
+        c.correct === 32 &&
+        d().tiles.every((a) => a.done) &&
+        !d().left.some(Boolean),
+      "cleared",
+    );
+    return {
+      snaps,
+      goal: c.goal,
+      progress: c.progress,
+      effects: d().effects,
+      wrong: c.wrong,
+    };
+  }
   if (mode) {
     tap(287, 210);
     check(debug().menu, "mode menu");
@@ -383,7 +529,11 @@ async function mission({ level, palace, mode }) {
       await p.waitForFunction(() => window.__quest);
       await p.evaluate(() => cancelAnimationFrame(__quest.engine.raf));
 
-      for (const mode of process.env.RACE ? [1, 2, 3, 4] : [0])
+      for (const mode of process.env.KEEP
+        ? [5]
+        : process.env.RACE
+          ? [1, 2, 3, 4]
+          : [0])
         for (const level of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) {
           const { snaps, ...r } = await p.evaluate(mission, {
             level,

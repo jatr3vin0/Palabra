@@ -320,6 +320,7 @@ function makeRun(c: GameCtx, id: LessonId, level: number, reduced: boolean) {
   }
   let strip: G | null = null,
     cachedProgress = -1,
+    cachedGoal = -1,
     goalLabel = "",
     scoreLabel = "",
     lastChain = -1,
@@ -335,7 +336,8 @@ function makeRun(c: GameCtx, id: LessonId, level: number, reduced: boolean) {
         )?.getContext("2d") ?? null;
     if (strip) {
       const h = strip;
-      if (cachedProgress !== c.progress) {
+      if (cachedProgress !== c.progress || cachedGoal !== c.goal) {
+        cachedGoal = c.goal;
         cachedProgress = c.progress;
         goalLabel = c.progress + "/" + c.goal;
       }

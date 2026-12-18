@@ -53,12 +53,13 @@ const entries = [
   ["Difícil", "Rival remembers every revealed card"],
   ["2P   •   Turnos", "Pass the phone on a miss. Steal for double."],
   ["Frases", "Join two halves to hear the sentence"],
-  ["Volver", "Return to the original board"],
+  ["Fortaleza  •  8 × 8", "Match tool seals to open four gates"],
 ];
 export function pairMenu(g: G) {
   g.fillStyle = "#0d172d";
   g.fillRect(0, 180, 720, 820);
   txt(g, "Modos", 360, 214, { size: 32, color: "#a5e9ff" });
+  txt(g,"Volver",360,959,{size:26,color:"#ffeece"});
   for (let i = 0; i < entries.length; i++) {
     const y = 304 + i * 125;
     card(g, 36, y, 648, 111, {

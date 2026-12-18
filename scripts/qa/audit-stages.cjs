@@ -2,7 +2,7 @@
 // and a fixed-step clock. Input selection uses the game's own solver.
 const { chromium, webkit } = require("playwright"),
   fs = require("node:fs");
-async function attempt({ id, level, touch, seed, power, pack, coop }) {
+async function attempt({ id, level, touch, seed, power, pack, coop, keep, small }) {
   const q = window.__quest,
     e = q.engine,
     canvas = e.canvas;
@@ -19,7 +19,14 @@ async function attempt({ id, level, touch, seed, power, pack, coop }) {
   try {
     if (id === "aventura")
       q.pickLevel(Math.floor((level - 1) / 4), (level - 1) % 4);
-    else q.play(id, pack, undefined, level);
+    else {
+      if(keep && small) {
+        q.play(id,undefined,undefined,level);
+        pack=q.session().pool().slice(0,5);
+        q.closeAll();
+      }
+      q.play(id, pack, undefined, level);
+    }
     const c = q.session(),
       s = c.scene,
       g = e.g,
@@ -30,6 +37,11 @@ async function attempt({ id, level, touch, seed, power, pack, coop }) {
       document.querySelectorAll("#pal-power").length !== 1
     )
       throw Error("power");
+    if(keep){
+      s.down({x:290,y:210});
+      s.down({x:350,y:852});
+      if(c.goal!==32 || !s.dbg().keep || (small&&c.pool().length!==5))throw Error("fortress mode");
+    }
     if (!s.hint || !s.solve || s.realm().level !== level)
       throw Error("controls or level");
     function paint() {
@@ -259,6 +271,7 @@ async function attempt({ id, level, touch, seed, power, pack, coop }) {
         for (const [page, touch] of pages) {
           const key = {
             id,
+            ...(id==="parejas"&&process.env.KEEP?{keep:true,small:!!process.env.SMALL}:{}),
             level,
             touch,
             coop: id === "campanas" && !!process.env.COOP,
