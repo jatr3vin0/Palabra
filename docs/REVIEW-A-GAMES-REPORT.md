@@ -378,3 +378,29 @@ Seven of the first 20 runs lost. Reverse arrivals now rise out of the lower valv
 
 The final static build passed 60 of 60 expedition runs across three seeds including wide layouts. The runs cleared all guardians with 576 correct answers and zero wrong answers. Level one took 84–85 simulated seconds. Chromium and WebKit passed 80 joystick, ally, weather, cleanup and retry scenarios without solve. Twenty isolated checks include ten full simulated campaigns plus 100 campaigns with shuffled answer placements and movement through every coin route. All 53 named narrator files matched their expected paths and decoded above the signal threshold. The portable preview passed real-time desktop and two phone-sized checks for launch, shock, audio output, level selection and retry. No source diagnostics. Unrelated TypeScript diagnostics remain outside src. No physical phone, human listening test, sustained frame-rate or allocation profile.
 The desktop bot finished 6/6 with no page errors.
+
+### Carrera • audit before changes
+
+Reviewed both lists and all 25 requests. Eleven were flagged. In an overhead arcade road race the driver should look ahead, read a bend, find a gap, choose when to draft or spend a boost and compete for position. A checkpoint should be a physical part of the route. Voiced warnings should change the racing line before a collision. Reaching the finish needs both good driving and correct pickups.
+
+The existing rival is a scalar time offset on a progress line. Three models are freely selectable during sector one. The lateral ghost is kept in memory by goal, so levels sharing a goal can share the wrong trace. Only one traffic row is active, with an optional second block. No bus stops, oncoming traffic or rival interception. A right-lane jump grants airtime or a time penalty without testing a real gap or rolling back to a checkpoint. Forks award time without a distinct route. The patrol is a single proximity check. Pickup grading also drives refueling, repairs and time bonuses. Several items marked core deserve another pass, especially distinct roadside pickups, weather, sustained steering damage, vehicle unlocks and garage pricing. No dedicated traffic, turn, split or position calls.
+
+Keep direct drag and keyboard steering, bends, boost, guard, close passes, road spray, oil, clock, flood pressure, repair, ghost and photo finish. Grade only actual marked pickups. Traffic, gaps, faults and timeouts must never mark a word wrong. A checkpoint return must not re-credit previous words. Leave ruleta isolated.
+
+The baseline solver completed all 20 runs in 45–65 simulated seconds. The baseline does not establish whether real rivals, garage purchases, physical bridge landings or traffic speech exist.
+
+### Carrera results
+
+Race two drafting and blocking rivals. Dodge oncoming vehicles, follow bend calls, choose a fork, stop for repairs, manage fuel and wheel damage, outrun the flood and land the last jump. Eight rotating road events lead to the final chase. Take first place with full Spanish credit to meet the expedition guardian. A wrong pickup costs a life and repeats the target. Missing the last jump returns the car to the approach with earned credit intact.
+
+The four vehicles unlock at zero through three race wins. The three parts cost 10, 20 and 30 local credits. Race rewards post before the guardian. Best ghosts stay local per course and goal. Kept direct steering and the original game name and instructions. Split calls use rounded times or ghost comparisons. Urgent calls can interrupt radio chatter. A double tick signals the horn. No changes to the other arcade game.
+
+Fourteen early losses prompted changes to passing lanes and the final crossing. Adjusted the starting clock for long courses, reserved the five countdown calls and moved the balance below the garage options to clear the opening banner.
+
+All 60 solver runs beat the guardians across ten levels, three seeds and two input profiles with 720 correct credits and zero wrong. Level one took 76 simulated seconds. All 100 Chromium and WebKit input cases passed including retry, bridge recovery and full races. All 21 isolated checks passed including 400 vehicle and equipment trials. The exported preview passed desktop Chromium and portrait and landscape WebKit probes including the first target audio fingerprint. The static build used ALLOW_MISSING_VOICE=1. No src/ diagnostics. Separate qa-tmp diagnostics remain. Physical phone feel, listening quality and sustained frame and allocation performance remain unverified.
+
+New draft narrator clips (48) — ¡No pasarás! · ¡Freno! · ¡Rueda! · ¡Taller! · Agua · ¡Puente roto! · Izquierda, atajo. Derecha, seguro. · ¡Tráfico en contra! · ¡Autobús! · Camión · Moto · Carro de carreras · Coche · Ágil · Curva suave a la izquierda · Curva suave a la derecha · Curva fuerte a la izquierda · Curva fuerte a la derecha · Viento · ¡Turbo! · Segundo · Tercero · ¡Meta! · ¡Foto! · Niebla · Noche · Arena · Aceite · ¡Cuidado con el sol! · ¡Inundación! · ¡Cinco segundos! · ¡Ocho segundos! · ¡Diez segundos! · ¡Vas ganando! · ¡Vas perdiendo! · Motor · Llantas · Depósito · Tramo, tres segundos · Tramo, cuatro segundos · Tramo, cinco segundos · Tramo, seis segundos · Tramo, siete segundos · Tramo, ocho segundos · Tramo, nueve segundos · Tramo, diez segundos · ¡Se acabó el tiempo! · ¡Sin gasolina!
+
+Reused narrator clips (28) — ¡Alto! · ¡Cuidado! · Izquierda · Derecha · ¡Adelante! · Gasolina · Seguro · Atajo · ¡Salta! · Rápido · Fuerte · ¡Primero! · ¡Casi! · ¡Hielo! · Lluvia · Uno · Dos · Tres · Cuatro · Cinco · Seis · Siete · Ocho · Nueve · Diez · Cuesta diez monedas · Cuesta veinte monedas · Cuesta treinta monedas
+
+The desktop bot finished 8/8 with no page errors.

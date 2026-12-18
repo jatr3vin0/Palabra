@@ -1,7 +1,7 @@
 // English play instructions for the arcade. No answers, audio or fixed lesson vocabulary.
 export const lessons = {
   aventura: ["Run right. Hold jump for height. Tap Use to throw crates or spend a shield.", "Collect gear or run past", "Sprint to run up walls. Hit the named block, door or creature for gear. At the guardian jump three attacks then use twice facing right."],
-  carrera: ["Steer by tapping or dragging between lanes. Watch the turn signals.", "Collect named fuel for turbo", "Draft behind traffic. Near misses charge nitro. Tap it when full to outrun the flood."],
+  carrera: ["Steer by tapping or dragging between lanes. Watch the turn signals.", "Collect named fuel for turbo", "Steer into the named tank. Follow a car, then pull out when you hear Adelante. Pass through the +10 gate. Stay centered on the final jump. Open Garaje during the countdown."],
   deletrea: ["Tap a letter to jump. Tap the gate to return it.", "Carry the letters to the gate", "Move with the arrows. Hold jump to reach high shelves. Space picks up or delivers. Take the gold exit for a harder word. Follow the echo at forks. In statue rooms push the right block to its socket."],
   frases: ["Tap word crates in order or drag them onto the belt. Send the team to the location you hear.", "Build the rescue order", "Slide the dial to green for armor. Tap a reversed pair to fix a jam. Avoid forbidden switches and drive the last five legs."],
   parejas: ["Memorize the board before it turns over. Tap ver for a second look.", "Pair Spanish with its meaning", "Before flipping, tap Casa for rooms or Modos for a rival, two players or sentences. From level 7 match three cards. Tap a sound wave to listen again. Gold sets earn treasure."],
