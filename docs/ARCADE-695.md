@@ -950,13 +950,13 @@ Each row refers to the batch size and original item number in the owner’s thre
 
 | Batch | Item | Initial finding | Current behavior and limits |
 | --- | --- | --- | --- |
-| 320 | 1 | Partial | Breathing gates visibly change aperture and display abre or cierra above the pipe. The same phase drives motion and sign. A minimum gap keeps feather approaches reachable. |
+| 320 | 1 | Partial | One oscillator drives each aperture, the abre or cierra sign and the edge arrows. A raised baseline avoids clipped motion at minimum width. Breathing gates in the drum section open widest at the crossing. |
 | 320 | 2 | Core found | Feathers drawn inside translucent columns travel in the same direction as the sube or baja force. |
 | 320 | 3 | Core found | A centrally threaded gold ring pays two coins once. En el centro introduces the precision challenge. The drum section prioritizes the count. |
-| 320 | 4 | Partial | After every ten gates a timed banner and recorded cue mark the change. The sky darkens, stars appear, the sun becomes a crescent and both pipe edges glow. |
+| 320 | 4 | Partial | Every ten gates the sky changes with a recorded call and a banner. The sun sets before the crescent rises. Glowing edges, stars and moving meteors appear at night. Dawn reverses the change. |
 | 320 | 5 | Core found | A feather grants a shield and a wider opening. A translucent companion uses interpolated flight history one actual gate spacing behind the bird and stays for the next five gaps. |
-| 320 | 6 | Partial | Cracks mark fragile pipes. One light brush breaks the edge and recenters the bird. Deeper impacts or a second brush cause damage. A stone impact consumes a shield or a life. |
-| 320 | 7 | Partial | The middle section aligns the gates to two beats per opening. The first four beats call Uno through Cuatro. The drum has its own sound and visual pulse. On-beat flaps widen the next approaching gap by 19 on each side. |
+| 320 | 6 | Partial | One light brush shatters a fragile rim. A second or deep hit and stone impacts use a shield or life. Recentered passes cannot earn precision rewards. An unsteered shield rescue keeps a feather in circulation without answering it. |
+| 320 | 7 | Partial | A slower four-beat count leaves space for Uno through Cuatro before the faster drum section. The timing strip marks the actual flap window. On-beat flaps widen the next gap by 19 per side and trigger a pulse. |
 | 320 | 8 | Core found | Bronce, Plata and Oro at ten, twenty and thirty appear with the best gate count. Medal calls play on ranked crashes and on the final approach. Best is per running app session. |
 
 ## Zona celeste · `zona`

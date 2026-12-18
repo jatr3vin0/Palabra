@@ -90,6 +90,9 @@ export function glide(c: GameCtx, radio = false) {
   for (let i = 0; i < total; i++) {
     const part = Math.floor(i / 12);
     if (featherSlot(i) && part !== 1) dist += 56;
+    // The finish can rise more than 200 units immediately after a low
+    // feather. Allow a second wing stroke to clear that climb.
+    if (i === total - 1) dist += 98;
     gates.push({
       x: dist,
       y:
@@ -123,12 +126,16 @@ export function glide(c: GameCtx, radio = false) {
     perfect = 0,
     combo = 0,
     air = 0;
-  const speed = () => (rhythm() ? 210 : 184 + z * 0.004);
+  // Give the four recorded counts room before the faster instrumental bars.
+  const speed = () =>
+    rhythm() ? (beatPosition() < 4 ? 107 : 210) : 184 + z * 0.004;
   const drum = percussion();
   const widened = new Uint8Array(total);
   const centerPaid = new Uint8Array(total),
     cleanPaid = new Uint8Array(total);
   let missed: Round | undefined,
+    assistedGate = -1,
+    unsteered = -1,
     cracks = 0,
     flash = 0,
     flashGate = -1,
@@ -145,7 +152,10 @@ export function glide(c: GameCtx, radio = false) {
   const beatPosition = () => (z - gates[12].x + 252) / 126;
   const breathing = (i: number) => i % 4 === 1;
   const fragile = (i: number) => i % 7 === 4;
-  const breathAngle = (i: number) => air * (1.95 + 0.04 * level) + i;
+  const breathAngle = (i: number) =>
+    i >= 12 && i < 24
+      ? Math.PI * (beatPosition() + 0.5)
+      : air * (1.95 + 0.04 * level) + i;
   const opening = (i: number) => Math.cos(breathAngle(i)) >= 0;
   const wind = (i: number) => (i % 5 === 3 ? (i % 2 ? 1 : -1) : 0);
   const night = () => Math.floor(passed / 10) % 2 === 1;
@@ -191,14 +201,17 @@ export function glide(c: GameCtx, radio = false) {
   const remainingFlight = () => Math.max(0, Math.min(5, friend - passed + 1));
   const rhythm = () => passed >= 12 && passed < 24;
   function radius(i: number) {
-    const pulse =
-      i >= 12 && i < 24 ? 7 * Math.cos(beatPosition() * Math.PI * 2) : 0;
-    const width =
-      gates[i].r +
-      (breathing(i) ? (22 + level * 0.55) * Math.sin(breathAngle(i)) : 0) +
-      pulse;
+    // A breathing gate uses a single oscillator, peaking as the bird crosses
+    // the drum gate. Lift its baseline instead of clamping motion mid-cycle.
+    const min = featherSlot(i) ? 132 : 96;
+    const breath = breathing(i);
+    const amplitude = breath ? 22 + level * 0.55 : i >= 12 && i < 24 ? 7 : 0;
+    const wave = breath
+      ? Math.sin(breathAngle(i))
+      : Math.cos(beatPosition() * Math.PI * 2);
     return (
-      Math.max(featherSlot(i) ? 132 : 96, width) +
+      Math.max(min + amplitude, gates[i].r) +
+      amplitude * wave +
       (widened[i] ? 19 : 0) +
       (bonusGate === i ? 19 : 0)
     );
@@ -233,7 +246,11 @@ export function glide(c: GameCtx, radio = false) {
       offset = y - gate.y;
     call = undefined;
     // A center line miss keeps the feather in circulation without a grade.
-    if (Math.abs(offset) < 8 || Math.abs(offset) > 106) {
+    if (
+      unsteered === passed ||
+      Math.abs(offset) < 8 ||
+      Math.abs(offset) > 106
+    ) {
       missed = r;
       c.fx.popup(X, y - 52, "↻ " + w.es, "#ffe4a5");
       return;
@@ -259,6 +276,7 @@ export function glide(c: GameCtx, radio = false) {
   }
   function flap() {
     if (dead || c.over || lock > 0) return;
+    unsteered = -1;
     drum.arm();
     if (
       rhythm() &&
@@ -279,12 +297,18 @@ export function glide(c: GameCtx, radio = false) {
     flaps++;
     c.sfx("flip");
   }
+  function rescue() {
+    assistedGate = unsteered = passed;
+    combo = 0;
+    perfectRow = false;
+    y = gates[passed]?.y ?? 540;
+    v = 0;
+  }
   function crash() {
     if (shield) {
       shield = false;
       saves++;
-      v = 0;
-      y = gates[passed]?.y ?? 540;
+      rescue();
       c.fx.burst(X, y, "#9cfcff", 32);
       return;
     }
@@ -312,7 +336,8 @@ export function glide(c: GameCtx, radio = false) {
         z = home ? gates[home - 1].x + 55 : 0;
         transition = 0;
         evening = night() ? 1 : 0;
-        brushed = announced = -1;
+        brushed = announced = assistedGate = unsteered = flashGate = -1;
+        flash = clap = streakTime = 0;
         failedQuota = false;
         ready = true;
         v = lock = 0;
@@ -355,6 +380,7 @@ export function glide(c: GameCtx, radio = false) {
         passed % 4 === 0 &&
         Math.abs(dx) < 5 &&
         Math.abs(y - a.y) < 22 &&
+        assistedGate !== passed &&
         ringed !== passed &&
         !centerPaid[passed]
       ) {
@@ -379,8 +405,7 @@ export function glide(c: GameCtx, radio = false) {
           cracks++;
           shatterSide = y < a.y ? -1 : 1;
           c.fx.burst(X, y, "#ffc383", 23);
-          y = a.y;
-          v = 0;
+          rescue();
           c.sfx("pop");
           return;
         }
@@ -411,7 +436,7 @@ export function glide(c: GameCtx, radio = false) {
           if (radio) c.say(night() ? T.nightG : T.dayG);
         }
         if (passed === 12) beat = -1;
-        if (Math.abs(y - a.y) < 44) {
+        if (assistedGate !== passed - 1 && Math.abs(y - a.y) < 44) {
           combo++;
           if (combo % 5 === 0) shield = true;
           if (!cleanPaid[passed - 1]) {
@@ -526,17 +551,32 @@ export function glide(c: GameCtx, radio = false) {
     g.translate(508, 0);
     g.scale(1 / view, 1);
     g.translate(-508, 0);
-    const skyY = 345 + Math.sin(evening * Math.PI) * 420;
+    // Set the sun below the horizon before the moon rises, and reverse at dawn.
+    const moon = evening >= 0.5;
+    const skyY = 345 + Math.sin(evening * Math.PI) * 780;
     oval(
       g,
       508,
       skyY,
-      100 - evening * 41,
-      100 - evening * 41,
-      night() ? "#d7eaf9" : "#ffe0a2",
+      moon ? 59 : 100,
+      moon ? 59 : 100,
+      moon ? "#d7eaf9" : "#ffe0a2",
     );
-    if (night()) oval(g, 529, skyY - 16, 51, 51, "#242554");
+    if (moon) oval(g, 529, skyY - 16, 51, 51, "#242554");
     g.restore();
+    if (evening > 0) {
+      g.save();
+      g.globalAlpha = evening;
+      for (let j = 0; j < 3; j++) {
+        const u = (air * 0.47 + j * 0.36) % 2.6;
+        if (u > 1) continue;
+        const x = 780 - u * 900,
+          h = 220 + j * 115 + u * 240;
+        line(g, x, h, x + 88, h - 24, "#acf6ff52", 4);
+        oval(g, x, h, 4, 4, "#ffefb9");
+      }
+      g.restore();
+    }
     for (let i = 0; i < 13; i++) {
       const x = 903 - ((z * 0.19 + i * 391) % 1120),
         v = 297 + i * 57;
@@ -638,7 +678,14 @@ export function glide(c: GameCtx, radio = false) {
         if (j === -1 && breathing(i)) {
           const yy = Math.max(270, v - 57);
           slab(g, x - 57, yy - 17, 114, 34, "#261c45", 9);
-          text(g, opening(i) ? "↑ abre" : "↓ cierra", x, yy, 21, "#ebddff");
+          const expanding = opening(i);
+          text(g, expanding ? "↑ abre" : "↓ cierra", x, yy, 21, "#ebddff");
+          for (const side of sides) {
+            const tip = a.y + side * (radius(i) - 18);
+            const tail = tip - side * (expanding ? 11 : -11);
+            line(g, x - 51, tail, x - 43, tip, "#fff0a3", 4);
+            line(g, x - 35, tail, x - 43, tip, "#fff0a3", 4);
+          }
         }
         if (widened[i] || i === bonusGate)
           line(g, x - 32, v + j * 10, x + 32, v + j * 10, "#fff474", 5);
@@ -703,21 +750,41 @@ export function glide(c: GameCtx, radio = false) {
     }
     if (rhythm()) {
       const pos = beatPosition();
+      const nearest = Math.round(pos);
+      const windowOpen = Math.abs(pos - nearest) < 0.17;
       slab(g, 175, 888, 370, 62, "#101635ec", 22);
       for (let i = 0; i < 4; i++) {
         const cx = 235 + 82 * i,
-          on = Math.floor(pos) % 4 === i;
+          on = nearest % 4 === i;
         oval(
           g,
           cx,
           920,
           on ? 27 : 21,
           on ? 27 : 21,
-          on ? (clap ? "#7effda" : "#ffe06d") : "#435074",
+          on
+            ? clap
+              ? "#7effda"
+              : windowOpen
+                ? "#ffe06d"
+                : "#b3bef5"
+            : "#435074",
         );
         text(g, String(i + 1), cx, 920, 22, on ? "#132342" : "#fff");
       }
-      line(g, 205, 888, 205 + 310 * (pos % 1), 888, "#72fff3", 5);
+      const marker = 360 + (pos - nearest) * 310;
+      line(g, 207, 888, 513, 888, "#4b6488", 6);
+      line(g, 307, 888, 413, 888, "#ffce60", 7);
+      oval(g, marker, 888, 9, 9, windowOpen ? "#78ffcf" : "#fff");
+      if (clap > 0)
+        ring(
+          g,
+          235 + 82 * (nearest % 4),
+          920,
+          27 + (1 - clap / 0.4) * 28,
+          "#7effda",
+          clap / 0.4,
+        );
     }
     if (ready || dead) {
       slab(g, 122, 718, 476, 112, "#111c3be8", 23);

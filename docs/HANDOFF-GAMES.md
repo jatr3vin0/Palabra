@@ -163,7 +163,7 @@ The transferred games aventura, carrera, deletrea, frases, parejas, conecta, ban
 | invasores | bot-pass | 3/3 in 78s · Captain stalls, seventh shot and bunker holds |
 | honda | bot-pass | 2/2 in 42s · Material goals, trajectory banners and clean-shot stars |
 | comecocos | bot-pass | 3/3 in 59s · Hunter tactics, live route hints and streak shield |
-| vuelo | bot-pass | 3/3 in 72s · Beat timing, collision materials, feather retries and night transitions across ten levels |
+| vuelo | bot-pass | 3/3 in 75s · Breathing arrows, timed count, dawn and dusk, unassisted precision and final climb |
 | ahorcado | bot-pass | 5/5 in 60s · Word families, retreat, rescue and flood retries |
 | escuadron | bot-pass | 3/3 in 52s · Looping couriers, live flashes and mothership shield |
 | meteoros | bot-pass | 3/3 in 63s · Manual aim override, predictive sniper sight, wrapped pulses and live cargo orders |

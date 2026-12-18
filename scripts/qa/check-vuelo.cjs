@@ -144,7 +144,13 @@ async function scenario({ level, mode }) {
         snap("power");
         break;
       }
-      if (mode === "rhythm" && a.passed >= 17) break;
+      if (mode === "rhythm") {
+        if (a.passed === 21 && a.evening < 0.1) snap("dawn");
+        if (a.passed >= 31 && a.evening > 0.9) {
+          snap("gold");
+          break;
+        }
+      }
       const up = a.choice === 0,
         wrong = mode === "retry" && !failed;
       const center = g.y + (a.word ? (up !== wrong ? -56 : 56) : 0);
@@ -154,7 +160,13 @@ async function scenario({ level, mode }) {
     check(c.progress > 0 && c.wrong === Number(mode === "retry"), "credit");
     if (mode === "rhythm")
       check(
-        d().passed >= 17 && d().beatsWon > 0 && d().evening > 0.9,
+        d().passed >= 31 &&
+          d().beatsWon > 0 &&
+          d().evening > 0.9 &&
+          heard.filter((t) => t === "La noche").length === 2 &&
+          heard.includes("El día") &&
+          heard.join("|").includes("Uno|Dos|Tres|Cuatro") &&
+          d().medal === "Oro",
         "night flight",
       );
   }

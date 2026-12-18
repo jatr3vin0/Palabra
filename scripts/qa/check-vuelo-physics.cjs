@@ -277,3 +277,58 @@ test("companion leaves after exactly five following openings", () => {
     assert.equal(d().remainingFlight, 7 - n);
   }
 });
+test("every breathing sign matches the gap through the full cycle", () => {
+  for (let level = 1; level <= 10; level++) {
+    const { f } = setup(level);
+    for (let i = 1; i < 36; i += 4) {
+      const drum = i >= 12 && i < 24;
+      const phase = (k) => {
+        f.airTime(k / (1.95 + 0.04 * level));
+        f.place(i, 252 - (126 * k) / Math.PI);
+      };
+      for (let j = 0; j < 120; j++) {
+        const k = ((j + 0.25) * Math.PI) / 60;
+        phase(k);
+        const r = f.radius(i),
+          opens = f.opening(i);
+        phase(k + 0.0001);
+        assert.equal(
+          f.radius(i) > r,
+          opens,
+          level + " gate " + i + " step " + j,
+        );
+        assert(r >= 96);
+      }
+      if (drum) {
+        f.place(i, 0);
+        const crossing = f.radius(i);
+        f.place(i, 126);
+        assert(crossing - f.radius(i) > 40);
+      }
+    }
+  }
+});
+test("a cracked pipe or shield cannot farm center rings and streaks", () => {
+  for (const i of [4, 0]) {
+    const { f, c, tick, d } = setup();
+    if (i === 0) f.guard();
+    f.place(i, 30, f.radius(i) - 12);
+    tick(1);
+    assert(d().cracks + d().saves === 1);
+    f.place(i, 2);
+    tick(1);
+    f.place(i, -54);
+    tick(1);
+    assert.equal(c.extraCoins, 0);
+    assert.equal(d().perfect, 0);
+    assert.equal(d().combo, 0);
+  }
+});
+test("shield recentering cannot pick a feather by gravity", () => {
+  const { f, c, tick, d } = setup();
+  f.guard();
+  f.place(2, 52, f.radius(2) - 5);
+  tick(15);
+  assert.equal(d().pending, "casa");
+  assert(!c.wrong && !c.progress && c.lives === 3);
+});
