@@ -50,10 +50,21 @@ async function scenario({ level, mode }) {
     s.draw(g);
     shots[id] = canvas.toDataURL("image/jpeg", 0.87).split(",")[1];
   }
+  // Replay the collision where both falling jewels selected the lane
+  // of the pending cascade, with the same color as its fourth layer.
+  let collisionRoll = 0;
   function tick(frames) {
     for (let f = 0; f < frames && !c.over; f++) {
       c.tick(1 / 60);
-      s.update(1 / 60);
+      if (mode === "collision" && d().phase === "burst" && d().chain === 2) {
+        const original = Math.random;
+        try {
+          Math.random = () => (collisionRoll++ % 2 === 0 ? 0.38 : 0.64);
+          s.update(1 / 60);
+        } finally {
+          Math.random = original;
+        }
+      } else s.update(1 / 60);
       c.fx.update(1 / 60);
     }
   }
@@ -245,7 +256,7 @@ async function scenario({ level, mode }) {
     d().piece[0].k = 0;
     drop();
     check(!d().flood, "drain");
-  } else if (mode === "triple" || mode === "quad") {
+  } else if (mode === "triple" || mode === "quad" || mode === "collision") {
     tap(270, 949);
     empty();
     const n = mode === "triple" ? 3 : 4;

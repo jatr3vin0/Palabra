@@ -1,3 +1,4 @@
+import { pressureMusic } from "./radio";
 import { type Scene, type GameCtx } from "../engine";
 import { T } from "../spoken";
 import { stageIndex, onSurge } from "./review";
@@ -143,6 +144,7 @@ export function prism(c: GameCtx): Scene {
     nextFloor = 14,
     steps = 0,
     found = 0;
+  const scorePulse = pressureMusic();
   let beat = 0,
     rivalAt = 2.7,
     opponent: Jewel[] = [],
@@ -181,6 +183,7 @@ export function prism(c: GameCtx): Scene {
   }
   function end(win: boolean) {
     if (phase === "done" || c.over) return;
+    scorePulse.stop();
     phase = "done";
     c.finish(win);
   }
@@ -583,8 +586,10 @@ export function prism(c: GameCtx): Scene {
   }
   function breakWave() {
     if (!wave) return;
+    let protectedLanes = 0;
     for (let i = 0; i < W; i++)
       for (let j = 0; j < b[i].length; j++) {
+        if (wave.removed.has(b[i][j])) protectedLanes |= 1 << i;
         b[i][j].fromRow = j;
         b[i][j].fromLane = i;
       }
@@ -597,10 +602,35 @@ export function prism(c: GameCtx): Scene {
       say(w.es, true);
     }
     if (chain === 2 && mode !== "exact" && !rescuing) {
+      // A shake must not swallow the next planned layer by adding a
+      // horizontal match or a second vertical match to the same wave.
       for (let n = 0; n < 2; n++) {
-        const i = rand(W);
-        if (b[i].length < H - 2 && !b[i].some((j) => j.buried !== undefined))
-          b[i].push({ k: rand(), arrival: time });
+        const lane = rand(W),
+          color = rand();
+        for (let offset = 0; offset < W; offset++) {
+          const i = (lane + offset) % W,
+            col = b[i];
+          if (
+            protectedLanes & (1 << i) ||
+            col.length >= H - 2 ||
+            col.some((j) => j.buried !== undefined)
+          )
+            continue;
+          let adjacent = 0;
+          for (let at = i - 1; at <= i + 1; at++) {
+            if (at < 0 || at >= W) continue;
+            for (let y = col.length - 1; y <= col.length + 1; y++) {
+              const gem = b[at][y];
+              if (gem) adjacent |= 1 << gem.k;
+            }
+          }
+          let k = color;
+          while ((adjacent & 31) !== 31 && adjacent & (1 << k)) k = (k + 1) % 5;
+          if ((adjacent & 31) === 31) continue;
+          col.push({ k, arrival: time });
+          protectedLanes |= 1 << i;
+          break;
+        }
       }
     }
     if (chain === 3 && tilt) {
@@ -783,8 +813,17 @@ export function prism(c: GameCtx): Scene {
     }
     // Opponent and pressure clocks run through a player's drop and cascade.
     if (mode === "rival") rivalAt -= dt;
-    if (top()) highTime += dt;
-    else highTime = 0;
+    if (top()) {
+      highTime += dt;
+      if ((throb -= dt) <= 0) {
+        throb = Math.max(0.28, 0.59 - highTime * 0.031);
+        scorePulse.pulse(beat, throb);
+        if (beat++ % 4 === 0) c.sfx("flip");
+      }
+    } else if (beat) {
+      highTime = beat = throb = 0;
+      scorePulse.quiet();
+    }
     if (phase !== "place") return;
     if (mode === "rival" && rivalAt <= 0) {
       rival();
@@ -802,10 +841,6 @@ export function prism(c: GameCtx): Scene {
       return;
     }
     if (top()) {
-      if ((throb -= dt) <= 0) {
-        throb = Math.max(0.22, 0.6 - highTime * 0.03);
-        c.sfx(beat++ % 4 === 0 ? "flip" : "tick");
-      }
       if (highTime >= 10) {
         highTime = 0;
         penalty();
@@ -1258,6 +1293,7 @@ export function prism(c: GameCtx): Scene {
   const reset = () => {
     drag = -1;
     moved = false;
+    scorePulse.quiet();
   };
   const destroy = onInterrupt(reset);
   onSurge(c, () => {
@@ -1270,7 +1306,10 @@ export function prism(c: GameCtx): Scene {
   return {
     draw,
     update,
-    destroy,
+    destroy() {
+      scorePulse.stop();
+      destroy();
+    },
     down(p) {
       if (phase !== "place" || c.over) return;
       if (p.y > 910) {
@@ -1399,6 +1438,8 @@ export function prism(c: GameCtx): Scene {
       armed,
       flood,
       forced,
+      beat,
+      highTime,
       rain,
       magic,
       rescuing,

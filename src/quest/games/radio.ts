@@ -2,6 +2,7 @@
 // Resume one game bus on Play and keep using it for the whole run.
 import { getVoiceVolume } from "~/lib/voice";
 import { S } from "../store";
+import { T } from "../spoken";
 type Library = { manifest: { clips: { narrator: Record<string, string> } }; url: (file: string) => string };
 let bus: AudioContext | undefined;
 let library: Promise<Library> | undefined;
@@ -52,7 +53,7 @@ async function clip(ctx: AudioContext, text: string) {
 // when a corridor closes before the next vocabulary clip has decoded.
 export type Direction = -1 | 1;
 type Request = { text: string; target: boolean; side?: Direction };
-export function gameRadio(fallback: (text: string) => void) {
+export function gameRadio(fallback: (text: string) => void, crystalChains = false) {
   let live = true,
     playing: Request | undefined,
     next: Request | undefined;
@@ -88,7 +89,15 @@ export function gameRadio(fallback: (text: string) => void) {
       const node = ctx.createBufferSource(),
         gain = ctx.createGain();
       node.buffer = buffer;
+      // Raise only the three earned chain calls by one, two and three
+      // semitones. Lesson words and the learner's slow setting stay intact.
+      const semitones = !crystalChains || r.target ? 0
+        : r.text===T.duelDouble ? 1 : r.text===T.duelTriple ? 2 : r.text===T.duelAmazing ? 3 : 0;
       node.playbackRate.value = S().slow ? 0.8 : 1;
+      if(semitones){
+        if(node.detune) node.detune.value=100*semitones;
+        else node.playbackRate.value*=2**(semitones/12);
+      }
       gain.gain.value = getVoiceVolume();
       const pan = r.side && ctx.createStereoPanner ? ctx.createStereoPanner() : undefined;
       node.connect(gain);
@@ -174,4 +183,54 @@ export function marketHarmony() {
       singing.clear();
     },
   };
+}
+
+// Short, clocked notes rather than a timer that can outlive a paused game.
+// Keep both voices on the same unlocked audio bus as the Spanish calls.
+const dangerNotes = [293.66, 349.23, 440, 329.63, 293.66, 349.23, 466.16, 440];
+export function pressureMusic() {
+  let lead: OscillatorNode | undefined, bass: OscillatorNode | undefined;
+  let upper: GainNode | undefined, lower: GainNode | undefined;
+  function quiet(){
+    for(const gain of [upper,lower]){
+      if(!gain)continue;
+      const now=gain.context.currentTime;
+      gain.gain.cancelScheduledValues(now);
+      gain.gain.setTargetAtTime(0,now,.012);
+    }
+  }
+  function stop(){
+    quiet();
+    if(lead)lead.stop(lead.context.currentTime+.06);
+    if(bass)bass.stop(bass.context.currentTime+.06);
+    lead=bass=undefined;
+    upper=lower=undefined;
+  }
+  function note(o:OscillatorNode,g:GainNode,hz:number,volume:number,span:number){
+    const now=o.context.currentTime;
+    o.frequency.setValueAtTime(hz,now);
+    g.gain.cancelScheduledValues(now);
+    g.gain.setValueAtTime(.0001,now);
+    g.gain.linearRampToValueAtTime(volume,now+.012);
+    g.gain.exponentialRampToValueAtTime(.0001,now+span);
+  }
+  function pulse(i:number,span:number){
+    if(S().muted){quiet();return}
+    if(!bus||bus.state!=="running")return;
+    if(!lead||!bass||!upper||!lower){
+      lead=bus.createOscillator();
+      bass=bus.createOscillator();
+      upper=bus.createGain();
+      lower=bus.createGain();
+      lead.type="triangle";
+      upper.gain.value=lower.gain.value=0;
+      lead.connect(upper).connect(bus.destination);
+      bass.connect(lower).connect(bus.destination);
+      lead.start();
+      bass.start();
+    }
+    note(lead,upper,dangerNotes[i%8],i%4===0?.047:.033,.72*span);
+    if(!(i%2))note(bass,lower,i%8<4?146.83:116.54,.055,1.25*span);
+  }
+  return {pulse,quiet,stop};
 }
