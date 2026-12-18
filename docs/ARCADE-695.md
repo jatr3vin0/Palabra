@@ -626,14 +626,14 @@ Each row refers to the batch size and original item number in the owner’s thre
 
 | Batch | Item | Initial finding | Current behavior and limits |
 | --- | --- | --- | --- |
-| 320 | 1 | Core found | Rompe breaks stone, Vuela dives, Explota blasts and Divide splits. All four verbs remain selectable in the sling. The activation test checks the explosive star separately from the shot. |
-| 320 | 2 | Partial | A material call marks the priority. Breaking it earns a star. Hitting that material first adds two coins. Explosive fire spreads farther through wood, stone resists splash and glass has one hit point. Tested a glancing strike against stone. |
-| 320 | 3 | Core found | The rotating crystal lock blocks a premature shot. A wrong tower keeps both structure and word intact, debits a life and rejects additional hits from that shot. Tested lock, wrong and correct paths. |
-| 320 | 4 | Partial | Three distinct flight paths pass through arriba, abajo and lejos. The touched banner flashes and extends the trajectory for eight seconds. Tested reachability and expiration for all three. |
-| 320 | 5 | Core found | Retained falling crystal shock and adjacent support collapse with the Cadena call. The pending target is protected against collateral damage. Reviewed the cascade logic in source. |
-| 320 | 6 | Core found | A first hit on the called tower refunds the shot. A clean crystal adds a golden wildcard and a precision star. Tested direct and mistimed impacts. |
-| 320 | 7 | Core found | Later layouts retain the wind vector, spoken forecast and drifting leaves. The pilot now integrates smaller trajectory steps. Campaign tests include both wind directions. |
-| 320 | 8 | Partial | The HUD identifies the material, verb and precision star separately. Destruction earns the material star. Triggering the featured ability and destroying a piece earns the verb star. Rompe is passive. Tested activation, glancing impact and precision. |
+| 320 | 1 | Core found | Rompe cracks stone in one impact. Vuela now dives immediately even while rising. Explota spreads farther through wood and Divide sends two fragments beside the main shot. Browser tests cover all buttons plus active dives and splits. |
+| 320 | 2 | Partial | The material call queues at the start of the layout. First contact with the requested material earns two coins once. The star requires destruction. Regular hits can crack stone without breaking it. Isolated tests compare timber, stone and glass at different blast distances. |
+| 320 | 3 | Core found | A rotating shield blocks early crystal contact. The active word stays visible beside a timing bar. A wrong tower debits one life and keeps the same order. Twenty deliberate browser mistakes and isolated closed-shield hits tested. |
+| 320 | 4 | Partial | Arriba, abajo and lejos earn eight seconds of aim time. The clock pauses during flight, collapse and transitions. Dots use the same wind equation as a live shot and mark the first predicted impact. Checked all three paths, expiry and twenty touch pickups of abajo. |
+| 320 | 5 | Core found | Heavy crystal shards fly toward neighboring supports. A second fallen crystal following a debris break multiplies the whole shot score and calls ¡Cadena! Unanswered towers remain protected. One physical cascade tested at every level, including triple collapse. |
+| 320 | 6 | Core found | A correct first hit refunds a stone. Clean crystal contact earns a precision star and one golden wildcard that survives a layout change. Select another verb in flight for the golden shot. All ten levels tested with a touch change to Divide. |
+| 320 | 7 | Core found | Wind calls queue before the material on later layouts. Drawn leaves and the word indicate direction. Tested drift and trajectory agreement between preview and flight steps for layouts three through five. |
+| 320 | 8 | Partial | One star each for destroying the requested material, destroying a piece with the featured verb and hitting a crystal cleanly. Rompe is passive. All three pay an extra three coins. Earlier layouts remain visible as groups of three lights for this run. A timed three-star opening launch was verified on every level. |
 
 ## Invasores de Palabras · `invasores`
 

@@ -22,7 +22,7 @@ const mods = {
 function load(path) {
   const src = fs.readFileSync("src/quest/" + path + ".ts", "utf8").replace(
     "dbg: () => ({",
-    `fixture:{collide,pieces,breakPiece,make,act,shoot,
+    `fixture:{ball,project,collide,pieces,breakPiece,make,act,shoot,
   reset:()=>{blocked=false;first=-1;boost=wild=false;},
   init:(n)=>{stage=n;make()},
   lock:()=>clock=2.3,
@@ -161,7 +161,13 @@ test("three different banner arcs grant a timed preview and it expires", () => {
       if (d().sign >= 0) {
         hit.add(d().sign);
         assert(d().reveal > 0);
-        tick(510);
+        for (let j = 0; j < 240 && (d().cool || d().orb || d().clear); j++)
+          tick(1);
+        assert(!d().orb && !d().cool && !d().clear);
+        const remaining = d().reveal;
+        tick(60);
+        assert(Math.abs(d().reveal - (remaining - 1)) < 1e-6);
+        tick(Math.ceil((remaining - 1) * 60) + 1);
         assert(d().reveal <= 0);
       }
     }
@@ -203,4 +209,153 @@ test("hundred mixed tower routes clear the order and all five layouts", () => {
     }
   console.log(failures.length, failures.slice(0, 10));
   assert.equal(failures.length, 0);
+});
+test("physical shard impacts topple adjacent towers and multiply the settled score", () => {
+  const paths = [
+    [94, 715],
+    [22, 715],
+    [82, 715],
+    [112, 715],
+    [22, 715],
+    [106, 871],
+    [106, 715],
+    [22, 715],
+    [64, 733],
+    [106, 853],
+  ];
+  paths.forEach(([x, y], i) => {
+    const { d, f, c, tick, heard } = setup(i + 1);
+    f.pick(d().goalVerb);
+    f.shoot({ x, y });
+    if (d().goalVerb) {
+      tick(i === 5 ? 8 : 4);
+      f.act();
+    }
+    let travel = false;
+    for (let j = 0; j < 195 && d().impactScore === 0; j++) {
+      tick(1);
+      if (d().shards.some((s) => Math.abs(s.x - (357 + 130 * s.source)) > 45))
+        travel = true;
+    }
+    const a = d();
+    assert(travel && a.multiplier >= 2, "cascade " + (i + 1));
+    assert.equal(a.impactScore, a.shotScore * a.multiplier);
+    assert.equal(heard.filter((w) => w === T.chainH).length, a.multiplier - 1);
+    assert.equal(c.progress, 1);
+    assert(!c.wrong);
+  });
+});
+test("one aimed launch can earn all three opening stars at every level", () => {
+  const paths = [
+    [112, 805],
+    [22, 775],
+    [88, 775],
+    [100, 835],
+    [22, 715],
+    [22, 811],
+    [112, 805],
+    [76, 757],
+    [34, 775],
+    [46, 841],
+  ];
+  paths.forEach(([x, y], i) => {
+    const { s, d, c, tick } = setup(i + 1);
+    const button = { x: 90 + 180 * d().goalVerb, y: 936 };
+    s.down(button);
+    s.up(button);
+    s.down({ x: 163, y: 727 });
+    s.up({ x, y });
+    if (d().goalVerb) {
+      tick(i === 5 ? 8 : i === 9 ? 12 : 4);
+      s.act();
+    }
+    tick(199);
+    assert.equal(d().medal, 7, "stars " + (i + 1));
+    assert.equal(c.progress, 1);
+    assert(!c.wrong);
+  });
+});
+test("a golden stone carries between layouts and the next shot consumes it", () => {
+  const { s, d, f } = setup();
+  f.collide(f.pieces.find((p) => p.kind === "gem"));
+  assert(d().gold);
+  f.init(2);
+  assert(d().gold);
+  f.shoot({ x: 70, y: 830 });
+  assert(d().wild && !d().gold);
+  s.down({ x: 630, y: 927 });
+  assert(d().verb === 3 && d().split.length === 2);
+});
+test("unanswered towers remain intact when debris comes from the free column", () => {
+  const { f, d, tick, c } = setup();
+  const word = d().word;
+  const pending = f.pieces.filter((a) => a.col !== 2);
+  const health = pending.map((p) => p.hp);
+  f.breakPiece(f.pieces.find((a) => a.col === 2 && a.kind === "gem"));
+  tick(90);
+  assert.deepEqual(
+    pending.map((p) => p.hp),
+    health,
+  );
+  assert.equal(d().word, word);
+  assert.equal(c.progress + c.wrong, 0);
+  assert.equal(d().multiplier, 1);
+});
+test("the called material pays only when selected first, once per layout", () => {
+  for (const correct of [true, false]) {
+    const { f, d, c } = setup();
+    const wood = f.pieces.find((p) => p.kind === "wood" && p.col === 2);
+    const glass = f.pieces.find((p) => p.kind === "cap" && p.col === 2);
+    f.pick(1);
+    f.collide(correct ? wood : glass);
+    f.collide(correct ? glass : wood);
+    assert.equal(c.extraCoins, correct ? 2 : 0);
+    assert(d().medal & 1);
+    assert(!glass.hp && !wood.hp);
+  }
+});
+test("explosions ignite distant timber, crack nearby stone once and leave distant glass intact", () => {
+  const { f } = setup(2);
+  f.init(3);
+  f.pieces.length = 0;
+  const block = (kind, x) => ({
+    kind,
+    col: 2,
+    hp: kind === "stone" ? 2 : 1,
+    x,
+    y: 730,
+    w: 70,
+    h: 50,
+    vx: 0,
+    vy: 0,
+  });
+  const wood = block("wood", 590),
+    stone = block("stone", 536),
+    glass = block("cap", 590),
+    origin = block("cap", 430);
+  f.pieces.push(wood, stone, glass, origin);
+  f.pick(2);
+  f.collide(origin);
+  assert.equal(wood.hp, 0);
+  assert.equal(stone.hp, 1);
+  assert.equal(glass.hp, 1);
+  f.pick(0);
+  f.collide(stone);
+  assert.equal(stone.hp, 0);
+});
+test("Spanish wind direction agrees with drift and the preview is step-independent", () => {
+  for (const layout of [3, 4, 5]) {
+    const { f, d, heard } = setup();
+    f.init(layout);
+    const right = layout !== 4;
+    assert(heard.includes(right ? T.windRightH : T.windLeftH));
+    assert.equal(d().wind > 0, right);
+    const a = f.ball({ x: 92, y: 840 }),
+      b = { ...a },
+      still = a.x + a.vx;
+    for (let i = 0; i < 155; i++) f.project(a, 1 / 155);
+    for (let i = 0; i < 60; i++) f.project(b, 1 / 60);
+    assert(Math.abs(a.x - b.x) < 1e-6 && Math.abs(a.y - b.y) < 1e-6);
+    assert.equal(a.x > still, right);
+  }
 });

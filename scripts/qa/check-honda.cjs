@@ -23,9 +23,9 @@ async function scenario({ level, mode }) {
     calls.push(r.target.es);
     return r;
   };
-  c.say = (t) => {
+  c.say = (t, ...args) => {
     heard.push(t);
-    say(t);
+    say(t, ...args);
   };
   const check = (b, msg) => {
     if (!b)
@@ -96,7 +96,46 @@ async function scenario({ level, mode }) {
 
   tick(9);
   snap("start");
-  const choice = ["wood", "flight", "blast", "split", "wrong"].indexOf(mode);
+  if (mode === "dive" || mode === "fan" || mode === "ghost") {
+    tap(mode === "dive" ? 270 : mode === "fan" ? 630 : 90, 941);
+    fire("down", 163, 727);
+    fire("move", 141, 774);
+    fire("up", 141, 774);
+    tick(6);
+    check(d().orb, "launched");
+    if (mode === "ghost") {
+      until(() => d().reveal > 0, 80);
+      check(d().sign === 1, "abajo");
+      snap("banner");
+      until(() => !d().orb && !d().cool);
+      check(d().reveal > 7.8, "aim clock");
+      check(!c.wrong && !c.progress, "banner graded");
+      fire("down", 163, 727);
+      fire("move", 95, 853);
+      snap("ghost");
+      until(() => d().reveal <= 0);
+      fire("up", 163, 727);
+    } else {
+      tap(270, 555);
+      check(d().activated, "activation");
+      if (mode === "fan") check(d().split.length === 2, "split");
+      else check(d().orb.vy >= 440, "dive");
+      tick(6);
+      snap("ability");
+    }
+    return {
+      shots,
+      heard,
+      calls,
+      progress: c.progress,
+      wrong: c.wrong,
+      lives: c.lives,
+    };
+  }
+  const choice =
+    mode === "gold"
+      ? 0
+      : ["wood", "flight", "blast", "split", "wrong"].indexOf(mode);
   tap(90 + 180 * (choice % 4), 941);
   check(d().chosen === choice % 4, "verb");
   const first = d().word;
@@ -121,7 +160,11 @@ async function scenario({ level, mode }) {
         if (!p) continue;
         const quality =
           p.w / 2 + 15 - Math.abs(p.x - X) + (p.h / 2 + 15 - Math.abs(p.y - Y));
-        if (p.col === col && quality > best) {
+        if (
+          p.col === col &&
+          (mode !== "gold" || p.kind === "gem") &&
+          quality > best
+        ) {
           best = quality;
           found = { x, y };
         }
@@ -146,6 +189,20 @@ async function scenario({ level, mode }) {
       "wrong",
     );
   else check(!c.wrong && c.progress === 1 && d().refunds === 1, "refund");
+  if (mode === "gold") {
+    check(d().gold && d().medal & 4, "gold reward");
+    until(() => !d().cool && !d().clear);
+    snap("gold");
+    fire("down", 163, 727);
+    fire("move", 95, 853);
+    fire("up", 95, 853);
+    tick(5);
+    tap(630, 941);
+    check(
+      d().wild && d().verb === 3 && d().activated && d().split.length === 2,
+      "wild choice",
+    );
+  }
   snap("result");
   return {
     shots,
@@ -175,7 +232,7 @@ async function scenario({ level, mode }) {
         Object.assign(__quest.save(), { stage: 2, gender: "boy" });
       });
       for (const mode of (
-        process.env.MODES || "wood,flight,blast,split,wrong"
+        process.env.MODES || "wood,flight,blast,split,wrong,dive,fan,ghost,gold"
       ).split(",")) {
         for (let level = 1; level <= 10; level++) {
           const { shots, ...result } = await p.evaluate(scenario, {
