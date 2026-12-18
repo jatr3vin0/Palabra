@@ -58,7 +58,7 @@ export const lessons = {
   rayo: [
     "Dodge the streams of fire and power up your plane.",
     "Catch the matching cargo",
-    "Red gives spread fire. Blue gives a beam. Follow the order on the boss cores.",
+    "Collect each call to reach the fortress. Red spreads, blue beams. Save Bomba for the barrage. Hit the named turret or core.",
   ],
   campanas: [
     "Fly underneath a cloud and bounce its bell to change the reward.",
