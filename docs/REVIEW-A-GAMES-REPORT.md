@@ -803,3 +803,13 @@ A fixed edge wrap at length eight is represented by lock icons. No threshold or 
 ### La Serpiente Hambrienta results
 
 Added swipe turns alongside the buttons, length counters and visible portals. The exit cannot cut off a fruit order. Preserved the orchard seasons, lane rules, peppers and rival. Reused La puerta. No new speech. Seven checks including 100 mixed orchards, 60 campaigns, 100 pointer cases, three real-time opening checks and a fresh 3/3 bot in 75 seconds. Physical swipe feel remains open.
+
+### Ladrillos de Palabras pre-change audit
+
+Center returns get artificial sideways drift. A filled rectangular opening gives no reason to learn angles. The catcher can finish both walls without the word quota. The speed warning repeats beyond its cap and the crab has an icon. Check angled serves, gated wall completion, multiball, laser, sticky aim, material strength, crab, speed and warp.
+
+### Ladrillos de Palabras results
+
+The baseline had a short finish at level seven and a loss at nine. Replaced minimum sideways drift with center returns, opened a practice channel under gold, drew the moving crab and added direction guides. Supplies wait during a close return so saving the ball need not cost a wrong word. Finishing now requires both walls and the Spanish quota. Kept powers and warp. Reused Apunta. No new speech.
+
+Seven fixture groups including 100 mixed rallies, 60 campaigns, 100 input cases, three real-time serve and audio checks and a fresh 3/3 bot in 51 seconds. Touch feel needs device play.

@@ -161,7 +161,7 @@ export const lessons = {
     "Follow the glowing trail toward quieter dots. Stars reverse the hunt. Use the side tunnels to escape.",
   ],
   ladrillos: [
-    "Serve the ball and keep it bouncing off your paddle.",
+    "Aim past gold. Center hits go straight. Edge hits bank left or right.",
     "Catch the matching drop",
     "A good catch powers up your paddle. Break the wall without losing the ball.",
   ],

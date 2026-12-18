@@ -16,7 +16,7 @@ export const ladrillos: GameDef = {
     es: "Rompe ambas paredes. Atrapa el objeto nombrado para ensanchar tu pala.",
     en: "Clear both walls. Catch the named supply to widen your paddle.",
   },
-  make: (c) => guided(c,"ladrillos",()=>masonry(c, true)),
+  make: (c) => guided(c, "ladrillos", () => masonry(c, true)),
 };
 type Brick = Pt & { hp: number; row: number };
 const py = 903,
@@ -73,14 +73,24 @@ export function masonry(c: GameCtx, radio = false) {
     bank = 0;
   const names = [T.chargeThree, T.laserM, T.aimM];
   const cx = (i: number) => 152 + 416 * i;
+  let announce = 0,
+    cue = 0,
+    delay = 0;
+  const intercept = () => (b.vy > 0 ? (py - 28 - b.y) / b.vy : Infinity);
+  const priority = () => intercept() < 0.54 && b.y < py;
   function supply(dt: number) {
     boost -= Math.sign(boost) * Math.min(Math.abs(boost), dt);
     cool -= dt;
     if (!kit) return;
-    ky += dt * 195;
+    // Keep a call from forcing a wrong catch while the player returns the ball.
+    if (ky >= 695 && priority()) delay = 0.44;
+    if (delay > 0) delay -= dt;
+    else ky += dt * 183;
     if (ky < py - 37) return;
     const w = kit.target,
-      hit = kit.options.findIndex((_, i) => Math.abs(x - cx(i)) < width() / 2 + 19);
+      hit = kit.options.findIndex(
+        (_, i) => Math.abs(x - cx(i)) < width() / 2 + 19,
+      );
     if (hit >= 0) {
       const ok = kit.options[hit] === w;
       c.answer(ok, x, py, undefined, true);
@@ -92,12 +102,21 @@ export function masonry(c: GameCtx, radio = false) {
     kit = undefined;
     cool = 0.35;
   }
-  const width = () => Math.max(138, 216 - level * 4 - wall * 13) + (boost > 0 ? 124 : boost < 0 ? -42 : 0);
-  const speed = () => Math.min(1010, 672 + level * 12 + wall * 24 + damage * 4 + Math.min(tier, 2) * 20);
+  const width = () =>
+    Math.max(138, 216 - level * 4 - wall * 13) +
+    (boost > 0 ? 124 : boost < 0 ? -42 : 0);
+  const speed = () =>
+    Math.min(
+      1010,
+      672 + level * 12 + wall * 24 + damage * 4 + Math.min(tier, 2) * 20,
+    );
   function reset() {
     extras.length = caps.length = shots.length = 0;
     laser = sticky = warp = false;
     angle = 0.34;
+    delay = 0;
+    announce = 0.12;
+    speedWarn = 0;
     kit = undefined;
     boost = 0;
     ready = true;
@@ -119,18 +138,32 @@ export function masonry(c: GameCtx, radio = false) {
     const rows = 3 + Number(wall === 2) + Number(level >= 8);
     for (let j = 0; j < rows; j++)
       for (let i = 0; i < 7; i++) {
-        if (wall === 2 && ((i === 3 && j > 0) || (j === rows - 1 && i % 2))) continue;
+        if (wall === 2 && ((i === 3 && j > 0) || (j === rows - 1 && i % 2)))
+          continue;
         const d = Math.abs(i - 3);
-        if (level===2 && d===3 && j===0 || level===3 && d===0 && j!==0 ||
-          level===4 && j===1 && d===2 || level===5 && j===2 && d<2 ||
-          level===6 && j===0 && d===1 || level===7 && j>0 && d===1 ||
-          level===8 && d+j<2 || level===9 && j===2 && d!==1 ||
-          level===10 && j%2 && d%2) continue;
+        if (level === 1 && wall === 1 && !d && j > 0) continue;
+        if (
+          (level === 2 && d === 3 && j === 0) ||
+          (level === 3 && d === 0 && j !== 0) ||
+          (level === 4 && j === 1 && d === 2) ||
+          (level === 5 && j === 2 && d < 2) ||
+          (level === 6 && j === 0 && d === 1) ||
+          (level === 7 && j > 0 && d === 1) ||
+          (level === 8 && d + j < 2) ||
+          (level === 9 && j === 2 && d !== 1) ||
+          (level === 10 && j % 2 && d % 2)
+        )
+          continue;
         const offset = level % 3 === 1 ? 0 : (i % 2) * 12;
         bricks.push({
           x: 75 + i * 95,
           y: 341 + offset + j * 62,
-          hp: j === 0 && i === 1 ? Infinity : j === 0 && (level + wall + i) % 4 === 0 ? 2 : 1,
+          hp:
+            j === 0 && (i === 1 || (level === 1 && wall === 1 && i === 3))
+              ? Infinity
+              : j === 0 && (level + wall + i) % 4 === 0
+                ? 2
+                : 1,
           row: j,
         });
       }
@@ -159,7 +192,8 @@ export function masonry(c: GameCtx, radio = false) {
     if (!Number.isFinite(p.hp)) return true;
     p.hp--;
     damage++;
-    if (damage % 4 === 2) caps.push({ x: p.x, y: p.y, k: Math.floor(damage / 4) % 3 });
+    if (damage % 4 === 2)
+      caps.push({ x: p.x, y: p.y, k: Math.floor(damage / 4) % 3 });
     if (radio && !kit && cool <= 0 && c.progress < c.goal) {
       kit = c.round(2);
       ky = 535;
@@ -181,6 +215,8 @@ export function masonry(c: GameCtx, radio = false) {
   function tick(dt: number) {
     if (c.over) return;
     dt *= c.speed;
+    cue -= dt;
+    if (announce > 0 && (announce -= dt) <= 0 && radio && ready) c.say(T.aimM);
     if (clear) {
       clear -= dt;
       if (clear <= 0) {
@@ -219,11 +255,14 @@ export function masonry(c: GameCtx, radio = false) {
     }
     if (laser && gun <= 0) {
       gun = 0.43;
-      for (const j of [-1, 1]) shots.push({ x: x + j * (half - 15), y: py - 20 });
+      for (const j of [-1, 1])
+        shots.push({ x: x + j * (half - 15), y: py - 20 });
     }
     for (const s of shots) {
       s.y -= dt * 690;
-      const brick = bricks.find((p) => p.hp > 0 && Math.abs(s.x - p.x) < 45 && Math.abs(s.y - p.y) < 31);
+      const brick = bricks.find(
+        (p) => p.hp > 0 && Math.abs(s.x - p.x) < 45 && Math.abs(s.y - p.y) < 31,
+      );
       if (brick) {
         brick.hp--;
         points += 35;
@@ -251,7 +290,12 @@ export function masonry(c: GameCtx, radio = false) {
         p.x = mirror(p.x);
       }
       if (p.y < top) p.vy = Math.abs(p.vy);
-      if (p.vy > 0 && Math.abs(p.y - py + 21) < 21 && Math.abs(p.x - x) < half + r) p.vy *= -1;
+      if (
+        p.vy > 0 &&
+        Math.abs(p.y - py + 21) < 21 &&
+        Math.abs(p.x - x) < half + r
+      )
+        p.vy *= -1;
       for (const brick of bricks) if (brick.hp && collide(brick, p)) break;
     }
     retain(extras, (p) => p.y < 1000);
@@ -259,7 +303,11 @@ export function masonry(c: GameCtx, radio = false) {
       crab = 0;
       if (radio) c.say(T.crabM);
     }
-    if (crab <= 0 && damage > 3 && Math.hypot(b.x - 360 - 239 * Math.sin(time), b.y - 583) < 41) {
+    if (
+      crab <= 0 &&
+      damage > 3 &&
+      Math.hypot(b.x - 360 - 239 * Math.sin(time), b.y - 583) < 41
+    ) {
       caps.push({ x: b.x, y: 583, k: 1 });
       crab = 8;
       b.vx *= -1;
@@ -285,14 +333,19 @@ export function masonry(c: GameCtx, radio = false) {
         behind++;
         warp = true;
       }
-      if (b.vy > 0 && b.y >= py - r - 13 && b.y <= py && Math.abs(b.x - x) < half + r) {
+      if (
+        b.vy > 0 &&
+        b.y >= py - r - 13 &&
+        b.y <= py &&
+        Math.abs(b.x - x) < half + r
+      ) {
         const a = clamp(((b.x - x) / half) * 1.14, -1.15, 1.15);
         b.vx = Math.sin(a) * speed();
-        if (Math.abs(b.vx) < 38) b.vx = b.vx < 0 ? -38 : 38;
+        cue = 0.65;
         b.vy = -Math.sqrt(speed() ** 2 - b.vx ** 2);
         b.y = py - r - 13;
         returns++;
-        if (returns % 4 === 0) {
+        if (returns % 4 === 0 && tier < 2) {
           speedWarn = 1;
           if (radio) c.say(T.fasterP);
         }
@@ -302,6 +355,7 @@ export function masonry(c: GameCtx, radio = false) {
         }
         if (sticky) {
           angle = a;
+          announce = 0.12;
           sticky = false;
           ready = true;
           return;
@@ -322,7 +376,10 @@ export function masonry(c: GameCtx, radio = false) {
       }
     }
     retain(bricks, (p) => p.hp > 0);
-    if (!bricks.some((p) => Number.isFinite(p.hp))) {
+    if (
+      !bricks.some((p) => Number.isFinite(p.hp)) &&
+      (wall === 1 || !radio || c.progress >= c.goal)
+    ) {
       clear = 1.5;
       c.extraCoins += Math.min(5, longest);
       c.sfx("good");
@@ -336,8 +393,8 @@ export function masonry(c: GameCtx, radio = false) {
     }
     // Prioritize the earlier collision. Give the paddle time to reach the
     // requested supply before returning to the predicted ball intercept.
-    const untilBall=b.vy<=0?Infinity:(py-28-b.y)/b.vy;
-    if (kit && ky > 615 && (untilBall > .42 || ((py-37-ky)/195 < untilBall && untilBall > .21))) {
+
+    if (kit && !priority()) {
       target = cx(kit.options.indexOf(kit.target));
       return;
     }
@@ -353,14 +410,17 @@ export function masonry(c: GameCtx, radio = false) {
         aim = tx - (Math.atan2(p.x - tx, py - p.y - 69) * width()) / 2.28;
       }
     }
+    if (Math.abs(aim - tx) < 2 && returns % 3 === 2) aim += tx > 360 ? 28 : -28;
     target = aim;
   }
   function draw(g: G) {
     g.fillStyle = "#141c35";
     g.fillRect(0, 0, 720, 1000);
     horizon(g, c);
-    for (let i = 0; i < 12; i++) line(g, 36 + i * 59, 216, 36 + i * 59, 976, "#242e4d", 2);
-    for (let i = 0; i < 14; i++) line(g, 20, 219 + i * 58, 700, 219 + i * 58, "#242e4d", 2);
+    for (let i = 0; i < 12; i++)
+      line(g, 36 + i * 59, 216, 36 + i * 59, 976, "#242e4d", 2);
+    for (let i = 0; i < 14; i++)
+      line(g, 20, 219 + i * 58, 700, 219 + i * 58, "#242e4d", 2);
     for (const u of [10, 710]) line(g, u, 212, u, 933, "#6385a1", 11);
     line(g, 10, 210, 710, 210, "#6385a1", 10);
     label(g, "▤ " + wall + " / 2", 99, 184);
@@ -379,15 +439,55 @@ export function masonry(c: GameCtx, radio = false) {
         label(g, T.silverG, p.x, p.y, 19);
       }
     }
-    for (let i = 0; i < trail.length && !ready; i++) oval(g, trail[i].x, trail[i].y, 11 - i, 11 - i, "#7effe444");
+    for (let i = 0; i < trail.length && !ready; i++)
+      oval(g, trail[i].x, trail[i].y, 11 - i, 11 - i, "#7effe444");
     if (kit)
-      kit.options.forEach((w, i) => c.item(g, w, kit!.mode, cx(i), ky, 88, { hl: +(c.hintOn && w === kit!.target) }));
+      kit.options.forEach((w, i) =>
+        c.item(g, w, kit!.mode, cx(i), ky, 88, {
+          hl: +(c.hintOn && w === kit!.target),
+        }),
+      );
     if (boost)
-      label(g, (boost > 0 ? "↔ " : "→← ") + Math.ceil(Math.abs(boost)), x, 950, 24, boost > 0 ? "#7effe4" : "#ff7788");
+      label(
+        g,
+        (boost > 0 ? "↔ " : "→← ") + Math.ceil(Math.abs(boost)),
+        x,
+        950,
+        24,
+        boost > 0 ? "#7effe4" : "#ff7788",
+      );
     if (ready) {
-      for (let i = 1; i < 9; i++) oval(g, x + Math.sin(angle) * i * 28, b.y - Math.cos(angle) * i * 28, 4, 4, "#fff");
+      for (let i = 1; i < 9; i++)
+        oval(
+          g,
+          x + Math.sin(angle) * i * 28,
+          b.y - Math.cos(angle) * i * 28,
+          4,
+          4,
+          "#fff",
+        );
     }
-    if (crab <= 0 && damage > 3) label(g, "🦀", 360 + 239 * Math.sin(time), 583, 41);
+    if (crab <= 0 && damage > 3) {
+      const u = 360 + 239 * Math.sin(time),
+        v = 583;
+      for (const side of [-1, 1]) {
+        for (let i = 0; i < 3; i++)
+          line(
+            g,
+            u + side * 12,
+            v + i * 4,
+            u + side * (25 - i * 2),
+            v + 7 + i * 4 + Math.sin(i + time * 12) * 4,
+            "#ff9672",
+            4,
+          );
+        oval(g, u + side * 24, v - 10, 9, 8, "#ed5143");
+        oval(g, u + side * 29, v - 15, 4, 6, "#ffbf87");
+      }
+      oval(g, u, v, 19, 14, "#d93932");
+      oval(g, u, v - 4, 18, 10, "#ff8661");
+      for (const side of [-1, 1]) oval(g, u + side * 7, v - 7, 3, 4, "#222335");
+    }
     for (const p of extras) oval(g, p.x, p.y, r, r, "#a9edff");
     for (const s of shots) line(g, s.x, s.y, s.x, s.y + 22, "#fc8", 6);
     for (const p of caps) {
@@ -395,7 +495,8 @@ export function masonry(c: GameCtx, radio = false) {
       label(g, names[p.k], p.x, p.y, 16);
     }
     if (speedWarn > 0) label(g, T.fasterP, 360, 628, 22);
-    if (warp && wall === 1) for (const i of [58, 662]) label(g, T.exitM, i, 245, 21);
+    if (warp && wall === 1)
+      for (const i of [58, 662]) label(g, T.exitM, i, 245, 21);
     if (ready) label(g, T.aimM, 360, 697, 31, "#82ffe1");
     if (!drain) {
       oval(g, b.x, b.y, r, r, "#c4fffa");
@@ -404,19 +505,42 @@ export function masonry(c: GameCtx, radio = false) {
     const w = width();
     slab(g, x - w / 2, py - 13, w, 30, "#22cbb1", 14);
     slab(g, x - w / 2 + 17, py - 10, w - 34, 13, "#b3fafa", 5);
-    for (const j of [-1, 1]) oval(g, x + j * (w / 2 - 15), py + 1, 16, 16, "#ffa752");
-    for (const j of [-1, 1]) label(g, j === 1 ? "derecha" : "izquierda", x + j * w * 0.24, py, 14, "#134148");
+    for (const j of [-1, 1])
+      oval(g, x + j * (w / 2 - 15), py + 1, 16, 16, "#ffa752");
+    for (const j of [-1, 1])
+      label(
+        g,
+        j === 1 ? "derecha" : "izquierda",
+        x + j * w * 0.24,
+        py,
+        14,
+        "#134148",
+      );
+    if (ready || cue > 0) {
+      for (const j of [-1, 0, 1]) {
+        const u = x + j * w * 0.36;
+        line(g, u, py - 20, u + j * 34, py - 55, "#91fbea", 3);
+        oval(g, u + j * 34, py - 55, 4, 4, "#fff");
+      }
+    }
+    if (kit && delay > 0) label(g, "Ⅱ", 360, ky, 25);
     if (!boost) label(g, "× " + streak, 360, 960, 28, "#a7bce0");
     if (clear || drain) {
       slab(g, 126, 605, 468, 79, "#182240");
       label(g, clear ? "WALL CLEAR" : "BALL LOST", 360, 646, 30);
     }
   }
-  onSurge(c, () => { boost=14; });
+  onSurge(c, () => {
+    boost = 14;
+  });
   return {
     update: tick,
     draw,
     solve: pilot,
+    hint() {
+      c.hintOn = true;
+      c.assisted = true;
+    },
     dir(d: Dir) {
       if (d === "down" && warp && wall === 1) {
         clear = 1.2;
@@ -437,7 +561,8 @@ export function masonry(c: GameCtx, radio = false) {
         warp = false;
         return;
       }
-      if (ready) serve(p.y < 820 ? clamp(Math.atan2(p.x - x, py - p.y), -1, 1) : 0.34);
+      if (ready)
+        serve(p.y < 820 ? clamp(Math.atan2(p.x - x, py - p.y), -1, 1) : 0.34);
       target = p.x;
     },
     move(p: Pt) {
@@ -448,6 +573,14 @@ export function masonry(c: GameCtx, radio = false) {
       x,
       b,
       bank,
+      extras,
+      caps,
+      sticky,
+      tier,
+      speedWarn,
+      clear,
+      points,
+      angle,
       laser,
       warp,
       bricks,
