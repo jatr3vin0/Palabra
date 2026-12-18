@@ -684,3 +684,13 @@ Two top-down mazes with buffered turns, alternating pursuit and scatter, reversi
 Kept buffered turns, tunnel escapes, two mazes and reversal combos. Introduced four named tactics and distinct silhouettes. The flanker cuts across the corridor and the shy hunter retreats to a far corner. A pulsing trail avoids current threats, empty regions and the decoy. Wrong pickups give no bonus. Clearing dots cannot skip the remaining orders.
 
 After a level-nine combat loss with six correct answers, three consecutive correct orders now earn a single shield. The first preview driver steered left blindly. It now reads the requested location and checks the credit. Final checks covered 60 campaign runs, 100 pointer cases, eight fixture checks including 100 mixed attempts, three exported preview sizes and a fresh 3/3 bot in 59 seconds. No new spoken lines. The route reflects current threats, not future movement. Physical phone precision remains open.
+
+### Empuja la Palabra pre-change audit
+
+Top-down crate puzzle. Move one tile, push from behind, undo or reset a blocked route and aim to finish below par. Four warehouse rooms lead to a two-worker workshop. The one-way restriction applies only to walking. Switch logic ignores workers, the dark overlay is optional, and the portal and lamp are not required for completion. A wrong star can clear a room when both pads are covered. Require the named delivery, enforce directional movement for crates and workers, and verify that both worker positions, gate states, lamp and portal are respected by play and search.
+
+### Empuja la Palabra results
+
+The workshop now requires the blue worker on enciende, a portal crossing and both deliveries. Arrow rules apply to walking and moving cargo. Switches read both workers and crates. Preserved ice, heavy limits, feather pulls, undo and par medals. Wrong star pushes cost a life and roll back without advancing. Cached checked paths for undo and repeated solving.
+
+No new spoken lines. All 80 crate assignments had named solutions and the grading test rejected both wrong identities in every layout. The independent touch driver initially reached a dead end. It now tests reset and searches for another route. Of 20 attempted decoys, 15 reached the star and lost a life. Five encountered dead ends first and verified ungraded reset. All 20 recovered with the correct delivery. Final results include 100 pointer cases, 60 campaign runs, eight fixture checks including 100 mixed routes, three preview sizes and a fresh 2/2 bot in 67 seconds. Physical phone legibility remains open.

@@ -148,7 +148,7 @@ The transferred games aventura, carrera, deletrea, frases, parejas, conecta, ban
 | ladrillos | bot-pass | 10/10 in 34s · Keyboard launch and aiming guide |
 | calle | bot-pass | 4/4 in 72s · Truck horn, night crossings and safe order retries |
 | serpiente | bot-pass | 10/10 in 39s · Spaced tiles and listening time |
-| empuja | bot-pass | 8/8 in 33s · One resettable crate and staged destinations |
+| empuja | bot-pass | 2/2 in 67s · Weighted gates, one-way freight and two-worker workshop |
 | laberinto | bot-pass | 3/3 in 44s · 30 maze layouts, key order, guard, flood and exit duel tests |
 | simon | bot-pass | 8/8 in 38s · Recall flashes then match the word |
 | piedras | bot-pass | 8/8 in 36s · Station vocabulary on moving stones |

@@ -15,7 +15,7 @@ export const empuja: GameDef = {
     es: "Cubre ambas bases. La caja nombrada abre el atajo desde la estrella.",
     en: "Cover both pads. The named crate on the star opens a shortcut.",
   },
-  make: (c) => guided(c,"empuja",()=>depot(c, true)),
+  make: (c) => guided(c, "empuja", () => depot(c, true)),
 };
 // Player, crates, pads, shutter and walls. Every third room tests temporary storage.
 const levels: number[][] = [
@@ -70,12 +70,20 @@ type State = {
   heavy?: boolean;
   crack?: boolean;
   lit?: boolean;
+  transit?: boolean;
   open: boolean;
   m: number;
   b: number[];
   pushes: number;
 };
-function msg(g: G, t: string, x: number, y: number, size = 24, col = "#fff5d8") {
+function msg(
+  g: G,
+  t: string,
+  x: number,
+  y: number,
+  size = 24,
+  col = "#fff5d8",
+) {
   g.font = "900 " + size + "px system-ui";
   g.textAlign = "center";
   g.textBaseline = "middle";
@@ -101,11 +109,18 @@ export function depot(c: GameCtx, radio = false) {
     paid = false,
     miss = false;
   const wanted = () => (call ? call.options.indexOf(call.target) : -1);
-  const blocked = (a: number, open = s.open) => walls.has(a) || (!open && a === gate);
+  const blocked = (a: number, open = s.open) =>
+    walls.has(a) || (!open && a === gate);
   let par = 0,
     medals: string[] = [],
     undos = 0;
   const names = ["mapa", "puente", "carga", "torre", "plumas"];
+  const weight = (v: State, n: number) =>
+    v.m === n || v.other === n || v.b.includes(n);
+  const arrow = (a: number, b: number) =>
+    !(a === 9 || b === 9 || a === 31 || b === 31) || b === a + 1;
+  const complete = (v: State) =>
+    filled(v.b) && v.lit && v.transit && (v.helper ? v.m : v.other) === 36;
   function lab(v: State, d: number): State | null {
     if (d === 6) return { ...v, helper: !v.helper, m: v.other!, other: v.m };
     const dest = v.m + delta[d],
@@ -114,39 +129,66 @@ export function depot(c: GameCtx, radio = false) {
     const stop = (n: number) =>
       walls.has(n) ||
       n === v.other ||
-      (n === 18 && !v.b.includes(11)) ||
-      (n === 37 && v.b.includes(32)) ||
+      (n === 18 && !weight(v, 11)) ||
+      (n === 37 && weight(v, 32)) ||
       (n === 15 && v.crack);
-    if (stop(dest) || (v.m === 9 && d === 0) || (dest === 9 && d !== 3)) return null;
+    if (stop(dest) || !arrow(v.m, dest)) return null;
     const u = { ...v, b: v.b.slice(), m: dest };
     if (j >= 0) {
       let n = dest + delta[d];
-      if (stop(n) || v.b.includes(n) || (j === 0 && v.heavy)) return null;
+      const canSlide = (x: number, y: number) =>
+        !stop(y) && y !== 19 && !v.b.includes(y) && arrow(x, y);
+      if (!canSlide(dest, n) || (j === 0 && v.heavy)) return null;
       if (j === 0) u.heavy = true;
-      else if (!stop(n + delta[d]) && !v.b.includes(n + delta[d])) n += delta[d];
-      while ([31, 38].includes(n) && !stop(n + delta[d]) && !v.b.includes(n + delta[d])) n += delta[d];
+      else if (canSlide(n, n + delta[d])) n += delta[d];
+      while ([31, 38].includes(n) && canSlide(n, n + delta[d])) n += delta[d];
       u.b[j] = n;
       u.pushes++;
     } else if (v.helper && pull === 1) {
+      if (!arrow(v.b[pull], v.m)) return null;
       u.b[pull] = v.m;
       u.pushes++;
     }
     if (v.m === 15 || (j >= 0 && dest === 15)) u.crack = true;
     if (dest === 19) {
-      if (!v.b.includes(11) || v.other === 29 || u.b.includes(29)) return null;
+      if (!weight(u, 11) || v.other === 29 || u.b.includes(29)) return null;
+      u.transit = true;
       u.m = 29;
     }
     u.lit = u.m === 36 || u.other === 36 || u.b.includes(36);
-    u.open = u.b.includes(11);
+    u.open = weight(u, 11);
+    if ((!u.open && weight(u, 18)) || (weight(u, 32) && weight(u, 37)))
+      return null;
     return u;
   }
+  // Reuse checked suffixes when following a route or undoing a move.
+  const solutions = new Map<string, number[]>();
+  const keyOf = (v: State) =>
+    [
+      v.m,
+      v.other,
+      ...v.b,
+      +!!v.helper,
+      +!!v.crack,
+      +!!v.heavy,
+      +!!v.transit,
+    ].join("/");
   function labPlan() {
+    const known = solutions.get(keyOf(s));
+    if (known) return known;
     const queue = [{ v: s, path: [] as number[] }],
       seen = new Set<string>();
     for (let i = 0; i < queue.length && i < 8000; i++) {
       const { v, path } = queue[i];
-      if (filled(v.b)) return path;
-      const key = [v.m, v.other, ...v.b, +!!v.helper, +!!v.crack, +!!v.heavy].join("/");
+      if (complete(v)) {
+        let state = s;
+        for (let j = 0; j < path.length; j++) {
+          solutions.set(keyOf(state), path.slice(j));
+          state = lab(state, path[j])!;
+        }
+        return path;
+      }
+      const key = keyOf(v);
       if (seen.has(key)) continue;
       seen.add(key);
       if (v.heavy && v.b[0] !== 11) continue;
@@ -162,11 +204,15 @@ export function depot(c: GameCtx, radio = false) {
     const ok = j === wanted(),
       w = call.target;
     s.open = ok;
-    if (paid || (!ok && miss)) return;
+    if (paid) return;
     if (ok) paid = true;
     else miss = true;
     c.answer(ok, X(gate), Y(gate), undefined, true);
     c.setPrompt({ say: w.es, es: w.es, en: w.en, emoji: w.emoji });
+    if (!ok) {
+      c.fx.burst(X(pads[0]), Y(pads[0]), "#ff5837", 19);
+      c.say(w.es);
+    }
     if (ok) par += 3;
     if (ok) c.fx.burst(X(gate), Y(gate), "#82ffd2", 14);
   }
@@ -180,7 +226,7 @@ export function depot(c: GameCtx, radio = false) {
       seen = new Set<string>();
     for (let i = 0; i < q.length; i++) {
       const { m, b, path, pushes, open } = q[i];
-      if (filled(b)) return path;
+      if (filled(b) && (!call || open)) return path;
       const cells = [m],
         walk = new Map<number, number[]>([[m, []]]);
       let low = m;
@@ -202,7 +248,14 @@ export function depot(c: GameCtx, radio = false) {
             n = a + delta[d],
             steps = walk.get(a - delta[d]);
           if (!steps || blocked(n, open) || b.includes(n)) continue;
-          if (priority && call && !open && n === pads[0] && j !== wanted()) continue;
+          if (
+            (priority || !paid) &&
+            call &&
+            !open &&
+            n === pads[0] &&
+            j !== wanted()
+          )
+            continue;
           const next = b.slice();
           next[j] = n;
           q.push({
@@ -219,18 +272,25 @@ export function depot(c: GameCtx, radio = false) {
   function load(retry = false) {
     if (!retry) {
       miss = paid = false;
-      call = radio && room < 4 && (c.goal === 4 || room % 2 === 0) ? c.round(2) : undefined;
+      call =
+        radio && room < 4 && (c.goal === 4 || room % 2 === 0)
+          ? c.round(2)
+          : undefined;
       if (!call && radio) c.setPrompt({ say: "", sub: "▣ + ▣" });
     }
     if (room === 4 && radio) c.say(T.plumeD);
+    else if (retry && call && !paid) c.say(call.target.es);
     const [m, a, b, f, l, key, ...w] =
-      room === 4 ? [8, 10, 30, 11, 32, 18, 22, 23, 24, 25, 26] : levels[4 * (level - 1) + room];
+      room === 4
+        ? [8, 10, 30, 11, 32, 18, 22, 23, 24, 25, 26]
+        : levels[4 * (level - 1) + room];
     s = { open: false, other: 40, m, b: [a, b], pushes: 0 };
     pads = [f, l];
     gate = key;
     walls.clear();
     for (const i of w) walls.add(i);
-    for (let i = 0; i < 49; i++) if (i < 7 || i > 41 || i % 7 === 0 || i % 7 === 6) walls.add(i);
+    for (let i = 0; i < 49; i++)
+      if (i < 7 || i > 41 || i % 7 === 0 || i % 7 === 6) walls.add(i);
     history.length = 0;
     stuck = false;
     clear = 0;
@@ -271,7 +331,7 @@ export function depot(c: GameCtx, radio = false) {
       s = u;
       clock = 0.12;
       if (d === 6 && radio) c.say(T.switchD);
-      if (filled(s.b)) {
+      if (complete(s)) {
         clear = 1.3;
         c.sfx("good");
       } else stuck = !plan();
@@ -290,9 +350,18 @@ export function depot(c: GameCtx, radio = false) {
       if (pads.includes(n)) off++;
       s.b[j] = end;
       s.pushes++;
-      if (end === pads[0]) deliver(j);
+      if (end === pads[0]) {
+        deliver(j);
+        if (call && !s.open && !paid) {
+          // Reject the wrong push. Leave both pads and the named order playable.
+          s = history.pop()!;
+          last = s.m;
+          clock = 0;
+          return;
+        }
+      }
       c.sfx("pop");
-      if (filled(s.b)) {
+      if (filled(s.b) && (!call || paid)) {
         clear = 1.3;
         c.sfx("good");
         c.fx.burst(X(end), Y(end), "#fcd65c", 16);
@@ -345,13 +414,22 @@ export function depot(c: GameCtx, radio = false) {
         slab(g, x - 45, y - 44, 90, 90, "#1d3046", 8);
         slab(g, x - 45, y - 45, 90, 78, "#536579", 8);
         line(g, x - 34, y - 36, x + 31, y - 36, "#748499", 6);
-        if (i === gate) for (let dx = -29; dx <= 30; dx += 19) line(g, x + dx, y - 31, x + dx, y + 26, "#152c3e", 10);
+        if (i === gate)
+          for (let dx = -29; dx <= 30; dx += 19)
+            line(g, x + dx, y - 31, x + dx, y + 26, "#152c3e", 10);
       } else {
         slab(g, x - 46, y - 46, 92, 92, "#be9d77", 2);
         slab(g, x - 44, y - 44, 88, 88, "#e5c59a", 3);
         if (pads.includes(i)) {
           ring(g, x, y, 37, "#147f7b");
-          msg(g, call && pads[0] === i ? "★" : "●", x, y, 49, call && pads[0] === i ? "#ae5417" : "#147f7b");
+          msg(
+            g,
+            call && pads[0] === i ? "★" : "●",
+            x,
+            y,
+            49,
+            call && pads[0] === i ? "#ae5417" : "#147f7b",
+          );
         }
       }
     }
@@ -361,19 +439,48 @@ export function depot(c: GameCtx, radio = false) {
         9: "solo ida →",
         11: "abre",
         15: s.crack ? "✕" : "frágil",
-        18: s.open ? "✓" : "🔒",
+        18: s.open ? "✓" : "×",
         19: "entrada",
         29: "salida",
-        31: "hielo",
+        31: "hielo →",
         32: "cierra",
         36: "enciende",
-        37: s.b.includes(32) ? "🔒" : "↑",
+        37: weight(s, 32) ? "×" : "↑",
         38: "hielo",
       }))
         msg(g, w, X(+i), Y(+i) + 20, 16, "#122538");
-      msg(g, s.helper ? "👷" : "🧑‍🔧", X(s.other!), Y(s.other!), 34);
+      const ox = X(s.other!),
+        oy = Y(s.other!);
+      oval(g, ox, oy, 21, 24, "#edb583");
+      slab(g, ox - 26, oy - 25, 52, 15, s.helper ? "#ffbb49" : "#41d8cf");
+      for (const j of [-1, 1]) oval(g, ox + j * 8, oy, 4, 4, "#182446");
+      for (const i of [11, 32, 36])
+        ring(g, X(i), Y(i), 39, weight(s, i) ? "#99ff90" : "#e3972e");
+      if (weight(s, 32))
+        for (let j = -1; j <= 1; j++)
+          line(
+            g,
+            X(37) + j * 21,
+            Y(37) - 29,
+            X(37) + j * 21,
+            Y(37) + 29,
+            "#d94835",
+            9,
+          );
+      if (!s.lit) msg(g, "enciende", X(36), Y(36) - 7, 18, "#fff799");
+      msg(g, "→", X(31), Y(31) - 8, 32, "#1e4360");
       slab(g, 245, 753, 230, 72, "#216775");
       msg(g, "cambia ↔", 360, 789, 23);
+      msg(
+        g,
+        (s.helper ? s.m : s.other) === 36
+          ? "✓ enciende"
+          : "Blue worker → enciende",
+        360,
+        842,
+        19,
+        "#9dffef",
+      );
     }
     s.b.forEach((a, j) => {
       const x = X(a),
@@ -381,10 +488,21 @@ export function depot(c: GameCtx, radio = false) {
         on = pads.includes(a);
       slab(g, x - 43, y - 42, 86, 86, on ? "#156855" : "#875235", 10);
       slab(g, x - 39, y - 39, 78, 74, on ? "#50cc97" : "#ef9548", 8);
-      for (const k of [-1, 1]) line(g, x - 31, y - 30 * k, x + 31, y + 30 * k, on ? "#72edb6" : "#ffc06b", 11);
+      for (const k of [-1, 1])
+        line(
+          g,
+          x - 31,
+          y - 30 * k,
+          x + 31,
+          y + 30 * k,
+          on ? "#72edb6" : "#ffc06b",
+          11,
+        );
       if (call && !s.open) {
         const w = call.options[j];
-        c.item(g, w, call.mode, x, y, 67, { hl: +((c.hintOn || miss) && w === call.target) });
+        c.item(g, w, call.mode, x, y, 67, {
+          hl: +((c.hintOn || miss) && w === call.target),
+        });
       } else
         msg(
           g,
@@ -402,18 +520,38 @@ export function depot(c: GameCtx, radio = false) {
     slab(g, x - 25, y - 3, 50, 36, "#315076", 14);
     oval(g, x, y - 9, 24, 23, "#f7b781");
     for (const j of [-1, 1]) oval(g, x + j * 9, y - 7, 4, 5, "#302740");
-    oval(g, x, y - 25, 27, 15, "#ffcb51");
+    oval(g, x, y - 25, 27, 15, s.helper ? "#3ee1dd" : "#ffcb51");
     slab(g, x - 32, y - 23, 64, 9, "#da8136", 5);
     for (let i = 0; i < 6; i++) {
-      glass(g, 3 + 120 * i, 865, 114, 124, stuck && i >= 4 ? "#bc503a" : i >= 4 ? "#88503e" : "#315269", 16);
+      glass(
+        g,
+        3 + 120 * i,
+        865,
+        114,
+        124,
+        stuck && i >= 4 ? "#bc503a" : i >= 4 ? "#88503e" : "#315269",
+        16,
+      );
       msg(g, ["←", "↑", "↓", "→", "↶", "⟲"][i], 60 + i * 120, 920, 48);
     }
     if (stuck || clear) {
       slab(g, 136, 760, 448, 76, "#122136");
-      msg(g, stuck ? "LOCKED  ·  ↶  UNDO" : history.length <= par ? "★ " + names[room] : "✓", 360, 798, 32);
+      msg(
+        g,
+        stuck
+          ? "LOCKED  ·  ↶  UNDO"
+          : history.length <= par
+            ? "★ " + names[room]
+            : "✓",
+        360,
+        798,
+        32,
+      );
     }
   }
-  onSurge(c, () => { par+=5; });
+  onSurge(c, () => {
+    par += 5;
+  });
   return {
     update,
     draw,
@@ -430,6 +568,8 @@ export function depot(c: GameCtx, radio = false) {
     },
     dbg: () => ({
       ...s,
+      call,
+      walls: [...walls],
       room,
       par,
       medals,

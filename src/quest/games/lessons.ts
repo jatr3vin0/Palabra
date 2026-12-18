@@ -183,7 +183,7 @@ export const lessons = {
   empuja: [
     "Push crates onto both pads. Undo if a crate gets stuck.",
     "Push the named crate to ★",
-    "The right crate opens a shortcut. Leave room to get behind the next box.",
+    "Only the named crate opens the star gate. In the workshop, leave the blue worker on enciende and use entrada.",
   ],
   laberinto: [
     "Use the arrows to reach the named chest. Cross matching gates and climb to the flag.",
