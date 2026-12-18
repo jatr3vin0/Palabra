@@ -9902,7 +9902,16 @@
    "Carrera": "narrator/57bf003261a1883da8169d8699b6dab707d5c55c.mp3",
    "Maratón": "narrator/d6d57b1bf6a3c47c24a1dc947e503140a8118a9a.mp3",
    "¡Contraataque!": "narrator/cf770efb782630b886861799dbc700a522599ec6.mp3",
-   "¡Monedas!": "narrator/17291e55af3d7b43df301cf5f7671007fc9b00fa.mp3"
+   "¡Monedas!": "narrator/17291e55af3d7b43df301cf5f7671007fc9b00fa.mp3",
+   "El lazo": "narrator/dba7149a986333f251c0dca3052c11be535efc9c.mp3",
+   "El triángulo": "narrator/2f9f352f139797c986a8b9635ea3cd0892bce404.mp3",
+   "El cuadrado": "narrator/87f2c1875f3012b42f4b2dfde1178bc28601049c.mp3",
+   "La uve": "narrator/9ed8dce430ded65ed81b3fcef55d46c7b9c4d1d8.mp3",
+   "El círculo": "narrator/c2ebad84f8f0b3534531ee03248eb4d6cc3aabaf.mp3",
+   "¡Púas!": "narrator/c16910276c1ab7194bcccd2305e8c3f7d2c5dcc4.mp3",
+   "¡Rayo!": "narrator/44b2011281760218273cafe90625ab9b94f337b1.mp3",
+   "¡Derecha!": "narrator/3fe2ae95971b98a71fb19f0538850065f13ad319.mp3",
+   "¡Izquierda!": "narrator/a3e74975e65282008824237d616bb3a7a8cd159a.mp3"
   },
   "scripture": {
    "Escucha la Palabra de Dios.": "scripture/c89cf365f04238f3b0c7cdc7c407dac3663a7d21.mp3",

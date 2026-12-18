@@ -55,7 +55,7 @@ export const specials: Record<LessonId, [string, string]> = {
   flipper: ["Safety net", "Recharge the ball saver and reset tilt."],
   defensor: ["Rescue pulse", "Sweep nearby raiders, clear shots and reset your jump."],
   bombas: ["Blast suit", "Carry two bombs and protect yourself from a hit."],
-  tunel: ["Tunnel flare", "Reload a clear and turn on triple fire."],
+  tunel: ["Tunnel flare", "Shield the ship and fire three beams. Shoot named fuel to reload the clear."],
 };
 
 type Power = { activate: () => void; refill?: () => void };

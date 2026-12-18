@@ -430,3 +430,23 @@ Reused clips — Dos · Tres · Cuatro · Cinco · Seis · Siete · Ocho · Nuev
 
 Columnas, Píldoras and Gemas passed all 60 sibling regression runs.
 The desktop bot finished 10/10 with no page errors.
+
+### Túnel audit before changes
+
+The original tube shooter rewards reading perspective, intercepting split enemies before they crowd the rim, saving the emergency clear, cutting a safe dive route and risking a harder well. Keep the five geometries, growing waves, depth markers, automatic fire, shield combos, cargo and separate guardian. All 20 baseline solver attempts passed in 49–65 simulated seconds.
+
+The baseline lets the final enemy start a dive with incomplete Spanish credit. An expired vent can discard the word. Any sustained steering can spend the clear and both a vent and the unrelated flare recharge it. Cargo has a single unopposed picture and friendly hits can come from an adjacent automatic shot. Rim collisions have no reaction window. A full lap is impossible on the open V. Its outside spread projectiles duplicate the edge lane. The number gate changes geometry without another language task. The dive timer ends visually before collision detection ends.
+
+Check each enemy, the delayed lane attack, cargo recognition and protection, holding fire separately from steering, wrong and unattended retries, adjacent coverage at both rails, pursuit and point-blank defense, the dive clock and the optional harder-well route.
+
+### Túnel results
+
+Steer independently of the charge control. Hold the lower control or down arrow for 0.85 simulation seconds to spend the clear. A centered shot into named fuel restores it. The separate flare grants triple fire and a shield. Keep the existing longer 14-second spread, with three distinct lanes even on the open V. Shooting friendly hearts costs points and releases a Pulsar. Side shots cannot clip the cargo. Once required deliveries are complete, optional fuel repeats a previously earned word without additional credit.
+
+Each enemy has a distinct silhouette and attack. Lightning and spikes flash their Spanish warnings 1.55 simulation seconds ahead. The rim chase has a grace period, direction changes and a point-blank defense. Escape with a full lap or an end-to-end run on the V. Kept five geometries with different campaign scenery, colors and wave pressure. The gate after a clean run skips ahead two wells inside the current run and adds two graded deliveries. It leaves campaign saves and the selected expedition guardian unchanged. The dive waits for both objectives and uses the actual collision clock.
+
+Earlier probes caught a skipped chase reversal during the audio cooldown and an obscured starting ship. Adjusted the rail height, direction cue retry and collision ordering. The spread test observes surviving shots over several frames because a shot can hit a target before a single snapshot.
+
+All 60 guardian runs finished with 312 correct credits, no wrong words and no blocked input. Level one took 58–59 simulated seconds. All 100 touch scenarios passed across Chromium and WebKit, as did 13 isolated checks including every eligible warp. The exported file played the first word and both tested well names in desktop Chromium and portrait and landscape WebKit. Static build passed with ALLOW_MISSING_VOICE=1 and no src/ type diagnostics. Independent physical phone feel, human pronunciation review and sustained frame and allocation profiling remain open.
+
+No new wording. Restored nine missing narrator recordings for El círculo, La uve, El cuadrado, El triángulo, El lazo, ¡Izquierda!, ¡Derecha!, ¡Púas! and ¡Rayo! Reused Tres, Cuatro, Cinco, Seis, Siete, Ocho, Nueve and Diez. The desktop bot finished 3/3 in 57 seconds without page errors.

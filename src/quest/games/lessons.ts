@@ -67,8 +67,8 @@ export const lessons = {
   ],
   tunel: [
     "Slide along the rim to stop enemies climbing toward you.",
-    "Guard the matching lane",
-    "Park over the named channel for spread fire. Let hearts through and dive when the path turns green.",
+    "Steer to the named lane",
+    "Drag to steer. Park on the named vent for triple fire. Hold the bottom control or ↓ to clear. Shoot named fuel to reload. Let hearts pass. Dive in green or take a numbered warp.",
   ],
   ciempies: [
     "Dodge the crawling segments and clear a route through the garden.",

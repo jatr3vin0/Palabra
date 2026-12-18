@@ -54,5 +54,5 @@ export const rewards: Record<LessonId, string> = {
   flipper: "Ball saver",
   defensor: "Pulse + jump reset",
   bombas: "Twin bombs + guard",
-  tunel: "Triple fire + clear",
+  tunel: "Triple fire or reload",
 };
