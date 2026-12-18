@@ -148,7 +148,7 @@ export const lessons = {
   vuelo: [
     "Tap to flap. Let go to descend between the gates.",
     "Fly through the right feather",
-    "Stay near the middle of gold rings and fly past the flags to the final perch.",
+    "Collect feathers before each flag. Flap on the drumbeat to widen the next gap. Cracked stone forgives a light brush.",
   ],
   serpiente: [
     "Turn before the wall and avoid your growing tail.",

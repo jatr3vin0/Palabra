@@ -157,7 +157,7 @@ The transferred games aventura, carrera, deletrea, frases, parejas, conecta, ban
 | invasores | bot-pass | 9/9 in 31s · Marching ranks and keyboard aim |
 | honda | bot-pass | 9/9 in 32s · Fixed-step arc and one prompt per layout |
 | comecocos | bot-pass | 8/8 in 38s · Clear entries and buffered turns |
-| vuelo | bot-pass | 9/9 in 35s · Drawn bird and scaled flight |
+| vuelo | bot-pass | 3/3 in 72s · Beat timing, collision materials, feather retries and night transitions across ten levels |
 | ahorcado | bot-pass | 8/8 in 33s · Large letter rack and staged pictures |
 | escuadron | bot-pass | 8/8 in 32s · Formation charge and aim |
 | meteoros | bot-pass | 3/3 in 66s · Moving ore, tow rescue, pursuit and beacon tests across ten levels |
