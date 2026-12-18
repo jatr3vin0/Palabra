@@ -10,6 +10,14 @@ After the Nieve adjustment the full run reached all Spanish goals and completed 
 
 The text of every entry in the review matched the corresponding uploaded list. The package includes a source check with a hash of each list and each request. The static build passed with the missing-voice override. The requested TypeScript filter returned no source errors. Unfiltered TypeScript reported 22 diagnostics in qa-tmp, scripts/sim-srs.ts and the server entry files.
 
+### Early victory and timing checks
+
+- Gemas. A level-ten loss after all 18 deliveries prompted 100 more campaigns. Four awarded a win after only 16 or 17 deliveries. A forced second rival overflow reproduced it even with no deliveries. A knockout in the last match now stops attacks and keeps the player’s board active. Charge the remaining pieces with the requested words. Land the last charged piece to win. A wrong selection costs a heart and keeps the same word. The 100 repeats finished with 18 correct answers and all seven guardian phases. `MODES=finish node scripts/qa/check-gemas.cjs` also exercised an early knockout and a wrong selection in both browsers at all ten levels. These runs include a forced board state. Normal play can still end in defeat after a failed defense. The new on-screen labels are “Charge with the word” and “Drop to strike”. Existing target audio is repeated.
+- Buscaminas. A 94-second opening led to 100 extra runs. Two exceeded 90 seconds. The first three level-one fields now prefer shorter paths of logical deductions. All mine counts, the hidden-area minimum, the letter finale and the fallback for hard starting cells remain. All 100 repeats took 56–84 simulated seconds, with the median down from 82 to 74. Checked 3,240 introductory boards and 7,560 standard boards plus 26 daily letters and 120 browser interactions.
+- Arcoíris. Across ten levels, expired or mismatched arcs paid nothing. Repeated collapse input paid once. The seventh correct color paid the full bonus and the next color was called. No lesson credit was created. This verifies the immediate reward. A loose collectible remains a difference from the request.
+
+No new spoken lines in these changes.
+
 ### Serpiente opening routes
 
 One landscape campaign took 91 simulated seconds at level one. Two of 100 additional openings exceeded 90 seconds, with a maximum of 102. Ordinary apple spawns now prefer three to seven cells of Manhattan distance in the first level, falling back to any safe cell if necessary. Named fruit, the movement clock, all three orchards, eggs and later levels retain their rules. Across the same 50 seed values in Chromium and WebKit, the median fell from 79 to 68 seconds and the maximum to 78. Seed values do not guarantee identical routes. All 100 new runs finished with three correct orders and no wrong answers. Another 100 browser control checks covered all ten levels. No new spoken lines.

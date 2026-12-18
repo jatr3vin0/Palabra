@@ -143,7 +143,8 @@ export function crystalDuel(c: GameCtx) {
     heartbeat = 0,
     save = true,
     deadline = 0;
-  let rivalSave = true,
+  let closing = false,
+    rivalSave = true,
     danger = false,
     shout = 0,
     swirl = 0,
@@ -316,6 +317,7 @@ export function crystalDuel(c: GameCtx) {
     held = -1;
     copy = [];
     hold = undefined;
+    closing = false;
     rivalSave = wind = save = true;
     recalled = false;
     danger = false;
@@ -734,6 +736,16 @@ export function crystalDuel(c: GameCtx) {
     }
     turn++;
     placed++;
+    if (closing && phase === "play" && armed) {
+      // Each charged landing breaks one seal. No automatic word credit.
+      heroHit = foePain = 0.65;
+      c.fx.burst(592, 469, css[called >= 0 ? called : 1], 38);
+      c.sfx("good");
+      if (c.progress >= c.goal) {
+        victory();
+        return;
+      }
+    }
     if (phase === "sprint") {
       sprintPiece();
       return;
@@ -899,7 +911,7 @@ export function crystalDuel(c: GameCtx) {
     }
   }
   function matchStarted() {
-    return !!(armed || tournament || flight || spent || turn);
+    return !!(closing || armed || tournament || flight || spent || turn);
   }
   function up() {
     if (held >= 0 && !drag && flight <= 0) rotate();
@@ -930,6 +942,13 @@ export function crystalDuel(c: GameCtx) {
         return;
       }
     } else {
+      // A knockout can precede the final Spanish delivery. Bank the duel,
+      // keep the player's well live and finish on a charged landing.
+      if (closing) {
+        shots.length = 0;
+        if (self.overflow || self.height() >= H) emergency();
+        return;
+      }
       foeTime += dt;
       if (foeTime >= foeRate && stun <= 0) cpuDrop();
       for (let i = shots.length - 1; i >= 0; i--) {
@@ -949,6 +968,15 @@ export function crystalDuel(c: GameCtx) {
           alert(T.duelBreathe);
           c.fx.burst(606, 435, css[1], 43);
           enemyNext();
+        } else if ((!tournament || match === 3) && c.progress < c.goal) {
+          closing = true;
+          cpu.trim(H - 2);
+          shots.length = 0;
+          enemyMarch = march = 0;
+          foePain = 1.5;
+          c.fx.burst(592, 469, css[1], 52);
+          c.sfx("pop");
+          c.say(rd.target.es);
         } else {
           victory();
           return;
@@ -1209,6 +1237,9 @@ export function crystalDuel(c: GameCtx) {
     get turn() {
       return turn;
     },
+    get closing() {
+      return closing;
+    },
     get rivalSave() {
       return rivalSave;
     },
@@ -1455,7 +1486,9 @@ export function crystalDuel(c: GameCtx) {
     dbg: () => ({
       ...state,
       sideWord: rd.options[0] === rd.target ? 0 : 1,
-      gapText: H - cpu.height() + " rival rows left",
+      gapText: closing
+        ? c.goal - c.progress + " seals"
+        : H - cpu.height() + " rival rows left",
     }),
   } satisfies Scene;
 }

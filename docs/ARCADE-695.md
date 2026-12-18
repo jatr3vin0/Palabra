@@ -583,7 +583,7 @@ Each row refers to the batch size and original item number in the owner’s thre
 
 | Batch | Item | Initial finding | Current behavior and limits |
 | --- | --- | --- | --- |
-| 225 | 1 | Partial | Visible CPU picks a reachable rotation and lane, settles pairs and counters with the same physics. Its first overflow consumes a recovery. Near the top it triggers ¡Casi! and the next breaker glows. |
+| 225 | 1 | Partial | Visible CPU picks a reachable rotation and lane, settles pairs and counters with the same physics. Its first overflow consumes a recovery. Near the top it triggers ¡Casi! and the next breaker glows. An early final knockout stops rival attacks. Charge each remaining drop with the called word and land the last one to win. |
 | 225 | 2 | Partial | Frozen counters reject blasts and diamond clears. Exposed counters count down with Spanish labels, then a spoken unlock. Model tests verify each unbreakable interval. |
 | 225 | 3 | Partial | Greedy disjoint 2×2 through 4×4 squares lock into one slab. Extra attack doubles by size. The model checks all three sizes. |
 | 225 | 4 | Partial | Star color and placement cues are requested on arrival. A hard drop schedules the color with a 0.56 simulation-second flight. Actual device speech timing can vary. |

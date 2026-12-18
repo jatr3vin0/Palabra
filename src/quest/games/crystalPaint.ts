@@ -384,7 +384,19 @@ export function duelPainter(look: Look) {
     }
     g.restore();
     slab(g, 10, 180, 700, 65, dark, 16);
-    if (!v.turn && !v.tournament && phase === "play" && !v.armed) {
+    if (v.closing && phase === "play") {
+      const left = c.goal - c.progress;
+      text(g, v.armed ? "⚡  ↓" : "◆  " + left, 76, 214, 27, gold, 118);
+      text(
+        g,
+        v.armed ? "Drop to strike" : "Charge with the word",
+        263,
+        214,
+        22,
+        mint,
+        232,
+      );
+    } else if (!v.turn && !v.tournament && phase === "play" && !v.armed) {
       text(g, "Torneo", 201, 214, 23, gold, 120);
       text(g, "Rayo 30 s", 329, 214, 20, mint, 118);
     } else {

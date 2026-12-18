@@ -1,4 +1,4 @@
-// Use browser pointer events against the actual canvas. Drive the controls directly. Only ladder and replay use solve() to play complete tournaments.
+// Use browser pointer events against the actual canvas. Drive the controls directly. Finish, ladder and replay use solve() to play complete tournaments.
 const { chromium, webkit } = require("playwright"),
   assert = require("node:assert/strict"),
   fs = require("node:fs");
@@ -118,6 +118,30 @@ async function scenario({ level, mode }) {
     );
   };
   const top = (j) => d().self.surface(j);
+  if (mode === "finish") {
+    const target = d().rd.target;
+    d().cpu.overflow = true;
+    tick(2);
+    check(!d().rivalSave, "spent rival rescue");
+    d().cpu.overflow = true;
+    tick(2);
+    snap("lock");
+    check(d().phase === "play" && d().closing && !c.progress, "early knockout");
+    read(false);
+    tick(18);
+    check(
+      c.lives === 2 && c.wrong === 1 && d().rd.target === target && !c.progress,
+      "retain order",
+    );
+    for (let i = 0; i < 2500 && !c.over && !s.encounter(); i++) {
+      if (d().phase === "won") check(c.progress === c.goal, "short win");
+      const pt = s.solve();
+      if (pt) tap(pt.x, pt.y);
+      tick(8);
+    }
+    check(s.encounter() && c.progress === c.goal && c.wrong === 1, "finish");
+    return { shots, goal: c.goal, progress: c.progress, wrong: c.wrong };
+  }
   if (mode === "risk") {
     const t = d().rd.target.es;
     read(false);
@@ -338,7 +362,7 @@ async function scenario({ level, mode }) {
       });
       for (const mode of (
         process.env.MODES ||
-        "risk,keys,hold,charge,split,sprint,rescue,fail,ladder,replay"
+        "risk,keys,hold,charge,split,sprint,rescue,fail,ladder,replay,finish"
       ).split(",")) {
         for (let level = 1; level <= 10; level++) {
           const { shots, ...result } = await p.evaluate(scenario, {
