@@ -12,9 +12,9 @@ const code = ts.transpileModule(
     `
 return {
  fixed(){board=[];depth=0;rain=0;gold=false;special=-1;shot.k=0;shot.event="board";charge=0;shot.x=360;shot.y=264;shot.impact=null;shot.bank=0;drops=[];fuse=0;freeze=0},
- add,attach,resolve,shot,detach,awardDrop,gate,form,scaffold,update,pressure,overflow,spawn,trace,launch,advance,sendWall,send,
+ position,burn,add,attach,resolve,shot,detach,awardDrop,gate,form,scaffold,update,pressure,overflow,spawn,trace,launch,advance,sendWall,send,
  setStage(n){stage=n},versus(){mode="duelo"},protect(){prisoner=true},align(k){shot.k=k},ice(){special=1},
- read(){return {board,drops,score,speech,freeze,depth,gold,bonus,damage,wildEarned,prisoner,free,core,guard,won,rival,wall,canceled,returned,fuse,joint}}
+ read(){return {board,drops,score,speech,freeze,depth,gold,bonus,damage,wildEarned,prisoner,free,core,guard,won,rival,wall,canceled,returned,fuse,spark,joint}}
 }`,
   { compilerOptions: { target: ts.ScriptTarget.ES2022 } },
 ).outputText;
@@ -129,17 +129,32 @@ test("ceiling match restores a row", (f) => {
   f.attach();
   assert.equal(f.read().depth, 0);
 });
-test("ordered fuse releases anchors", (f) => {
+test("ordered fuse releases anchors only after the last spark", (f, c) => {
   pair(f).chain = 1;
   const b = f.add(0, 7, 2);
   b.chain = 2;
   f.add(0, 8, 2);
   f.add(0, 0, 1);
   f.attach();
+  assert.equal(f.read().fuse, 0);
+  assert.equal(f.read().spark.path.length, 3);
+  const before = f.read().board.length;
+  assert.equal(f.burn(0.08), false);
+  assert.equal(f.read().board.length, before);
+  assert.equal(f.burn(0.09), false);
+  assert.equal(f.read().board.length, before - 1);
+  assert.equal(f.burn(1), true);
   assert.equal(f.read().fuse, 1);
   f.align(2);
   f.shot.x = 480;
   f.attach();
+  const coins = c.extraCoins;
+  assert.equal(f.read().fuse, 1);
+  assert.equal(f.burn(0.18), false);
+  assert(f.read().board.some((b) => b.c === 0));
+  assert.equal(c.extraCoins, coins);
+  assert.equal(f.burn(1), true);
+  assert.equal(c.extraCoins, coins + 3);
   assert.equal(f.read().fuse, 2);
   assert.equal(f.read().board.length, 0);
 });
@@ -149,6 +164,7 @@ test("wrong order keeps the anchor", (f) => {
   f.attach();
   assert.equal(f.read().fuse, 0);
   assert.equal(f.read().board.length, 1);
+  assert(!f.read().spark);
 });
 test("cage falls by support", (f, c) => {
   f.protect();
@@ -269,4 +285,35 @@ for (const sign of [-1, 1])
     assert(f.attach());
     assert(f.read().won);
   });
+for (const level of [3, 8, 9])
+  test(
+    "moving impact agrees with future drawn cell " + level,
+    (f) => {
+      const cage = f.add(2, 3, 0);
+      if (level !== 8) cage.prison = true;
+      let changed = 0;
+      for (let x = 155; x <= 550; x += 5) {
+        f.position(cage, 0);
+        f.trace(f.shot, { x, y: 370 });
+        let hit = false,
+          staticHit = false;
+        for (let n = 1; n <= 480; n++) {
+          const dx = x - 360,
+            dy = 370 - 712,
+            length = Math.hypot(dx, dy);
+          const t = n / 240,
+            px = 360 + (dx * 1450 * t) / length,
+            py = 712 + (dy * 1450 * t) / length;
+          f.position(cage, t);
+          if (Math.hypot(px - cage.x, py - cage.y) <= 55) hit = true;
+          if (Math.hypot(px - 300, py - 370) <= 55) staticHit = true;
+          if (py <= 264) break;
+        }
+        assert.equal(f.shot.impact === cage, hit);
+        if (hit !== staticHit) changed++;
+      }
+      assert(changed > 0);
+    },
+    level,
+  );
 console.log(total, "checks");

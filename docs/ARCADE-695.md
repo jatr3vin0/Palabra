@@ -194,9 +194,9 @@ Each row refers to the batch size and original item number in the owner’s thre
 | 225 | 1 | Core found | The wall count multiplies score by 1 + banks, with coin bonuses and counted calls. Controlled single-bank score and live bank tests. |
 | 225 | 2 | Not located | The initial hint removes each candidate in a connectivity search and marks the largest real cut. It fades faster by stage and disappears in later levels. The ring need not have a single cut. |
 | 225 | 3 | Partial | The two-shot Spanish charge rotates blast, ten-second ice, magnet, recolor and weight. Catches can load a blast or magnet. Board verbs require a matching group. |
-| 225 | 4 | Partial | A pendulum, rotating ring and lateral snake use transformed cell centers for both drawing and collisions. The guide uses current positions so moving targets need lead. |
+| 225 | 4 | Partial | The guide and live ball use the pendulum or rotating ring position at each predicted contact time. Wind shortens the dots but a cage danger mark still appears. Tested 240 approach angles against independent contact calculations. |
 | 225 | 5 | Partial | Shot budget and time pressure share a one-row descent. A countdown and ticks signal pressure, with temporary relief through charge, ice and direct top matches. Uses the existing tick sound for the creak. |
-| 225 | 6 | Partial | Color calls use the game radio alongside the Spanish item. Current, spare and next are visible. The engine protects the vocabulary target. Fast firing can supersede a pending color. |
+| 225 | 6 | Partial | Current, spare and next colors stay visible. An early launch sends the ordered fuse instruction before the reload. The active wildcard gets its own color call. Tests observe the radio requests, not pronunciation. |
 | 225 | 7 | Partial | The model verifies 10 and 20 drop thresholds, including a structural avalanche. Counts are local to the shot. Shake and celebration accompany the calls. |
 | 225 | 8 | Partial | Armored anchors survive a matched hit and carry a crack. The next hit breaks them. Dropping a cracked bubble creates a dangerous catch. |
 | 225 | 9 | Core found | One golden rescue loads a low color. Matching saves the lowest three rows. A failed shot costs a life and resets pressure. Tests cover both outcomes and the former double penalty. |
@@ -204,14 +204,14 @@ Each row refers to the batch size and original item number in the owner’s thre
 | 225 | 11 | Core found | Gust warnings, pennant and directional acceleration start on stage five. Both flight and guide use the same fixed step. Wind holds during a shot. |
 | 225 | 12 | Core found | The stage ten portal and recurring tower gate have flanking pillars, a destructible barrier, regenerating rows, changing core and shield layers. The shared expedition boss follows the mission. |
 | 225 | 13 | Partial | Cinco offers five pairs and a five-shot limit. The star needs a clear on the fifth shot. Direct tests check all five spoken requests and no free Spanish credit. |
-| 225 | 14 | Not located | Red then blue triggers anchor removal and a cascading fall. Reversed order does not trigger it. The chain effect resolves as a group rather than a timed travelling spark. |
+| 225 | 14 | Not located | A spark moves from a marked bubble across touching same-color cells, one hop at a time. Complete red then blue to release anchors and earn three coins. The reverse order fails. Touch tests record both travelling fronts and the fall. |
 | 225 | 15 | Partial | Tower adds continuous pressure and a faster interval. Four new colors enter at one-minute intervals up to seven. It continues at the cap with repeated gates and a voluntary exit. |
 | 150 | 1 | Core found | One rebound extends the match neighborhood. Two pass through the first connected color cluster. Three or more detonate. Controlled probes verify all three. |
 | 150 | 2 | Partial | Slide along the rail to catch unsupported drops. Five or more in the falling group grant a blast. A cracked catch deals hazard damage. The left slot is reserved for swap. |
 | 150 | 3 | Partial | A ceiling match can undo one row. Separate tests exercise retreat and pressure. The tower also has continuous movement. |
-| 150 | 4 | Partial | Matched marks explode nearby bubbles, freeze for ten game seconds, bring the matching color closer or release the heavy group. Text on the bubble identifies the verb. No separate icon set. |
+| 150 | 4 | Partial | The four marks carry both their verb and a drawn burst, snowflake, magnet or weight. Matching triggers a blast, ten seconds of ice, color attraction or heavy drops. |
 | 150 | 5 | Partial | The ring rotates around its center. Pendulums arc across the board. The snake steps sideways after a shot. The direction cue and the movement use the selected stage. |
-| 150 | 6 | Core found | One swap per shot and a stored spare. The largest connected group selects the wild call. A wrong or expired call makes a gray blocker. The normal word charge remains independent. |
+| 150 | 6 | Core found | One swap per shot. Rescue or mass drops can award a timed wildcard. Tap the spoken color to claim the strongest cluster. Its spelling appears on hint or in the last two seconds. Wrong and expired choices make a gray blocker. |
 | 150 | 7 | Partial | Free the barred captive below red by cutting support. Directly breaking the guards forfeits the rescue and costs a life. Splash alone is safe. This is a bonus objective. |
 | 150 | 8 | Partial | The rival intercepts outgoing drops, sends catchable waves and can return an avalanche wall. A matching center seam counters it. This is a CPU duel. Local two-human play is absent. |
 | 150 | 9 | Partial | A short bent trace uses the same integrator as live shots. Direction and strength are requested through speech. The pennant also helps players with muted devices. |

@@ -64,6 +64,80 @@ export const burbujas: GameDef = mission({
       g.drawImage(stamps[k], x - R, y - R, R * 2, R * 2);
       g.globalAlpha = 1;
     }
+    // Build the badges once, keeping their silhouettes legible above the verb.
+    const badges = [0, 1, 2, 3].map((_, i) => {
+      const canvas = document.createElement("canvas");
+      canvas.width = canvas.height = 64;
+      const g = canvas.getContext("2d")!;
+      g.translate(32, 32);
+      g.lineJoin = g.lineCap = "round";
+      g.fillStyle = "#0c1741";
+      g.beginPath();
+      g.arc(0, 0, 30, 0, Math.PI * 2);
+      g.fill();
+      g.lineWidth = 3;
+      g.strokeStyle = "#fff7c9";
+      g.stroke();
+      g.beginPath();
+      if (i === 0) {
+        for (let j = 0; j < 16; j++) {
+          const r = j % 2 ? 11 : 24;
+          g.lineTo(
+            Math.cos((j * Math.PI) / 8) * r,
+            Math.sin((j * Math.PI) / 8) * r,
+          );
+        }
+        g.fillStyle = "#ffbd41";
+        g.fill();
+        g.beginPath();
+        g.arc(0, 0, 7, 0, Math.PI * 2);
+        g.fillStyle = "#fff";
+        g.fill();
+      } else if (i === 1) {
+        for (let j = 0; j < 6; j++) {
+          g.rotate(Math.PI / 3);
+          g.moveTo(0, 0);
+          g.lineTo(0, -22);
+          g.moveTo(-7, -16);
+          g.lineTo(0, -10);
+          g.lineTo(7, -16);
+        }
+        g.strokeStyle = "#a2faff";
+        g.lineWidth = 4;
+        g.stroke();
+      } else if (i === 2) {
+        g.moveTo(-13, -13);
+        g.lineTo(-13, 3);
+        g.arc(0, 3, 13, Math.PI, 0, true);
+        g.lineTo(13, -13);
+        g.lineWidth = 11;
+        g.lineCap = "butt";
+        g.strokeStyle = "#ff5467";
+        g.stroke();
+        g.fillStyle = "#e4faff";
+        g.fillRect(-18.5, -16, 11, 10);
+        g.fillRect(7.5, -16, 11, 10);
+      } else {
+        g.arc(0, -10, 7, 0, Math.PI * 2);
+        g.lineWidth = 5;
+        g.stroke();
+        g.beginPath();
+        g.moveTo(-12, -5);
+        g.lineTo(12, -5);
+        g.lineTo(18, 15);
+        g.lineTo(-18, 15);
+        g.fillStyle = "#f3da96";
+        g.fill();
+        g.fillStyle = "#17274d";
+        g.fillRect(-3, -1, 6, 10);
+        g.beginPath();
+        g.moveTo(-8, 6);
+        g.lineTo(0, 13);
+        g.lineTo(8, 6);
+        g.fill();
+      }
+      return canvas;
+    });
     const R = 30,
       Y = 712,
       line = 617,
@@ -167,7 +241,7 @@ export const burbujas: GameDef = mission({
       reload = 0,
       queued: Point | undefined,
       shake = 0,
-      phase: "aim" | "fly" = "aim";
+      phase: "aim" | "fly" | "fuse" = "aim";
     // The rival can intercept one ball at a time. Uncaught attacks fill its well.
     const outbound: (Point & { wall: boolean; k: number })[] = [];
     let cpu = 360,
@@ -501,6 +575,7 @@ export const burbujas: GameDef = mission({
     form();
     next = pattern === 1 ? 0 : pick();
     spawn();
+    if (pattern === 1) next = 2;
     function drop(b: Cell, mass: number) {
       drops.push({
         x: b.x,
@@ -585,7 +660,13 @@ export const burbujas: GameDef = mission({
       }
       overflow();
     }
-    onSurge(ctx, () => {
+    let surgePending = false;
+    function clearLowest() {
+      if (spark) {
+        surgePending = true;
+        return;
+      }
+      surgePending = false;
       if (!board.length || boss || mode === "cinco") return;
       const r = Math.max(...board.map((b) => b.r));
       remove(
@@ -594,7 +675,8 @@ export const burbujas: GameDef = mission({
       );
       detach();
       refresh();
-    });
+    }
+    onSurge(ctx, clearLowest);
     const fresh = () => ({
       x: 360,
       y: Y,
@@ -608,6 +690,7 @@ export const burbujas: GameDef = mission({
       roof: false,
       impact: null as Cell | null,
       event: "",
+      launched: 0,
       age: 0,
     });
     type Flight = ReturnType<typeof fresh>;
@@ -628,6 +711,7 @@ export const burbujas: GameDef = mission({
       s.through = s.thread = s.roof = false;
       s.event = "";
       s.impact = null;
+      s.launched = time;
       s.age = 0;
       s.ignore.length = 0;
     }
@@ -670,11 +754,29 @@ export const burbujas: GameDef = mission({
         }
         if (s.y > Y || s.age > 2) s.event = "miss";
       }
+      // Test contact in formation coordinates at the exact flight substep.
+      // The dotted guide and a live ball therefore see the same moving cage.
+      const swing = moves() && (pattern === 2 || pattern === 8),
+        spinBoard = rotate();
+      const t = s.launched + s.age;
+      let px = s.x,
+        py = s.y;
+      if (swing) {
+        const a = Math.sin(t * 1.55) * 0.415;
+        px -= 142 * Math.sin(a);
+        py -= 142 * (Math.cos(a) - 1);
+      } else if (spinBoard) {
+        const dx = px - 360,
+          dy = py - rowY(2),
+          a = t * 0.53;
+        px = 360 + dx * Math.cos(a) + dy * Math.sin(a);
+        py = rowY(2) - dx * Math.sin(a) + dy * Math.cos(a);
+      }
       for (const b of board) {
-        if (
-          (s.x - b.x) ** 2 + (s.y - b.y) ** 2 > 55 ** 2 ||
-          s.ignore.includes(b)
-        )
+        const bx =
+          swing || spinBoard ? 360 + 60 * (b.c - 4) + 30 * (b.r & 1) : b.x;
+        const by = swing || spinBoard ? rowY(b.r) : b.y;
+        if ((px - bx) ** 2 + (py - by) ** 2 > 55 ** 2 || s.ignore.includes(b))
           continue;
         if (s.bank === 2 && !s.through) {
           s.through = true;
@@ -701,8 +803,7 @@ export const burbujas: GameDef = mission({
       for (let i = 0; i < 500 && !s.event; i++) {
         advance(s);
         if (g) {
-          if (!(i % 2) || s.event) g.lineTo(s.x, s.y);
-          if (wind && i >= 40) break;
+          if ((!wind || i < 40) && (!(i % 2) || s.event)) g.lineTo(s.x, s.y);
         }
       }
     }
@@ -797,6 +898,121 @@ export const burbujas: GameDef = mission({
         }
       }
     }
+    // Breadth-first fronts follow real hex edges. A bank can add a remote
+    // match to the score, but it cannot carry a spark across an empty cell.
+    type Hop = { cell: Cell; from: Cell; step: number };
+    let spark:
+      | {
+          path: Hop[];
+          elapsed: number;
+          beat: number;
+          next: number;
+          remaining: Cell[];
+          mass: Cell[];
+          stage: number;
+        }
+      | undefined;
+    function ignite(start: Cell, group: Cell[], cells: Cell[], mass: Cell[]) {
+      const path: Hop[] = [{ cell: start, from: start, step: 0 }];
+      for (const a of path)
+        for (const b of group)
+          if (
+            b.k === start.k &&
+            cells.includes(b) &&
+            adjacent(a.cell, b) &&
+            !path.some((h) => h.cell === b)
+          )
+            path.push({ cell: b, from: a.cell, step: a.step + 1 });
+      spark = {
+        path,
+        elapsed: 0,
+        beat: Math.min(0.16, 1.1 / (path[path.length - 1].step + 1)),
+        next: 0,
+        remaining: cells.filter((b) => !path.some((h) => h.cell === b)),
+        mass,
+        stage: start.chain,
+      };
+      phase = "fuse";
+    }
+    function burn(dt: number) {
+      const f = spark!;
+      f.elapsed += dt;
+      let popped = false;
+      while (
+        f.next < f.path.length &&
+        f.elapsed >= (f.path[f.next].step + 1) * f.beat
+      ) {
+        const b = f.path[f.next++].cell;
+        board.splice(board.indexOf(b), 1);
+        if (f.mass.includes(b)) drop(b, f.mass.length);
+        else bursts.push({ x: b.x, y: b.y, k: b.k, t: 0.37 });
+        ctx.fx.burst(b.x, b.y, "#ffdb6b", 12);
+        popped = true;
+      }
+      if (popped) ctx.sfx("pop");
+      if (f.next < f.path.length) return false;
+      if (f.stage === 2) {
+        fuse = 2;
+        ctx.extraCoins += 3;
+        celebrate("¡mecha! +3");
+      } else {
+        fuse = 1;
+        flash("2 azul");
+      }
+      for (const b of f.remaining) {
+        if (f.mass.includes(b)) drop(b, f.mass.length);
+        else bursts.push({ x: b.x, y: b.y, k: b.k, t: 0.37 });
+      }
+      board = board.filter((b) => !f.remaining.includes(b));
+      if (
+        f.path.some((h) => h.cell.r === 0) ||
+        f.remaining.some((b) => b.r === 0)
+      )
+        retreat();
+      awardDrop(f.mass.length + detach());
+      // Never leave a blue objective when its supports fell with the red group.
+      if (fuse === 1 && !board.some((b) => b.chain === 2)) {
+        fuse = 0;
+        flash("× mecha");
+      }
+      spark = undefined;
+      return true;
+    }
+    function drawFuse(g: CanvasRenderingContext2D) {
+      if (!spark) return;
+      const at = spark.elapsed / spark.beat;
+      g.save();
+      g.lineCap = "round";
+      g.globalCompositeOperation = "lighter";
+      for (let j = spark.next; j < spark.path.length; j++) {
+        const h = spark.path[j],
+          u = at - h.step;
+        if (u < 0) break;
+        const x = h.from.x + (h.cell.x - h.from.x) * u,
+          y = h.from.y + (h.cell.y - h.from.y) * u;
+        g.beginPath();
+        g.moveTo(h.from.x, h.from.y);
+        g.lineTo(x, y);
+        g.strokeStyle = "#ff7829";
+        g.lineWidth = 9;
+        g.stroke();
+        g.strokeStyle = "#fff3b2";
+        g.lineWidth = 3;
+        g.stroke();
+        g.beginPath();
+        g.arc(x, y, 10 + 5 * Math.sin(Math.PI * u), 0, Math.PI * 2);
+        g.fillStyle = "#fff8cd";
+        g.fill();
+        for (let n = 0; n < 8; n++) {
+          const a = (n * Math.PI) / 4 + at * 1.7;
+          g.beginPath();
+          g.moveTo(x, y);
+          g.lineTo(x + Math.cos(a) * 28, y + Math.sin(a) * 28);
+          g.stroke();
+        }
+      }
+      g.restore();
+    }
     function attach() {
       if (shot.event === "wall") {
         if (shot.k === wall && Math.abs(shot.x - 360) < 43) {
@@ -851,6 +1067,13 @@ export const burbujas: GameDef = mission({
       if (special === 4 && shot.impact) center.k = shot.impact.k;
       if (special === 2) attract(center);
       const group = flood([center], center.k);
+      const trigger = group.find(
+        (b) =>
+          b.chain === fuse + 1 &&
+          b.k === (fuse === 0 ? 0 : 2) &&
+          b.armor !== 2 &&
+          !b.prison,
+      );
       if (shot.bank === 1)
         for (const b of board)
           if (
@@ -874,17 +1097,6 @@ export const burbujas: GameDef = mission({
       const heavy = new Set<Cell>();
       if (match)
         for (const b of group) {
-          if (b.chain === 1) {
-            fuse = 1;
-            flash("2 azul");
-            call(T.gridBlue);
-          }
-          if (b.chain === 2 && fuse === 1) {
-            fuse = 2;
-            celebrate("¡mecha!");
-            ctx.extraCoins += 3;
-            for (const a of board) if (a.r === 0) popped.add(a);
-          }
           if (b.v < 0) continue;
           flash(verbs[b.v]);
           if (b.v === 0)
@@ -908,6 +1120,8 @@ export const burbujas: GameDef = mission({
           for (const a of board) a.prison = false;
         } else for (const b of popped) if (b.prison) popped.delete(b);
       }
+      if (match && trigger?.chain === 2)
+        for (const a of board) if (a.r === 0 && !a.prison) popped.add(a);
       for (const b of popped)
         if (b.armor === 2) {
           b.armor = 1;
@@ -925,11 +1139,15 @@ export const burbujas: GameDef = mission({
           score += 150;
         }
       }
-      if ([...popped].some((b) => b.r === 0)) retreat();
       const mass = [...popped].filter((b) => heavy.has(b));
-      remove(mass, true);
-      remove([...popped].filter((b) => !heavy.has(b)));
-      awardDrop(mass.length + detach());
+      if (match && trigger && popped.has(trigger))
+        ignite(trigger, group, [...popped], mass);
+      else {
+        if ([...popped].some((b) => b.r === 0)) retreat();
+        remove(mass, true);
+        remove([...popped].filter((b) => !heavy.has(b)));
+        awardDrop(mass.length + detach());
+      }
       if (!popped.size) return false;
       if (shot.thread) {
         combo++;
@@ -977,6 +1195,9 @@ export const burbujas: GameDef = mission({
       const wasGold = gold,
         wasBoss = boss,
         success = attach();
+      if (!spark) finishShot(wasGold, wasBoss, success);
+    }
+    function finishShot(wasGold: boolean, wasBoss: boolean, success: boolean) {
       phase = "aim";
       reload = 0.79;
       if (charge) charge--;
@@ -1032,6 +1253,7 @@ export const burbujas: GameDef = mission({
           detach();
         }
         refresh();
+        if (fuse === 1 && !board.some((b) => b.chain === 2)) fuse = 0;
       }
       if (ctx.over) return;
       if (mode === "torre" && !wasBoss && shots % 18 === 0) gate();
@@ -1059,15 +1281,27 @@ export const burbujas: GameDef = mission({
       spawn();
     }
     let accumulator = 0;
+    function chooseWild(color: number) {
+      const ok = color === wild;
+      loaded = ok ? wild : gray;
+      ctx.fx.burst(x, Y, COL[loaded], ok ? 32 : 12);
+      flash((ok ? "✓ " : "× ") + names[wild]);
+      wild = -1;
+      ctx.sfx(ok ? "good" : "bad");
+    }
     function fire(to: Point) {
       if (phase !== "aim" || ctx.over) return;
       if (reload > 0) {
         queued = { ...to };
         return;
       }
-      if (wild >= 0) {
-        loaded = gray;
-        wild = -1;
+      if (wild >= 0) chooseWild(-1);
+      // Dispatch a pending order on launch, before the next ammo arrives.
+      // Keeping the ammo in the optional queue would drop it on rapid shots.
+      const instruction = speech.indexOf(T.bubFuse);
+      if (instruction >= 0) {
+        speech.splice(instruction, 1);
+        announce(T.bubFuse);
       }
       launch(shot, to);
       accumulator = 0;
@@ -1088,14 +1322,20 @@ export const burbujas: GameDef = mission({
       time += dt;
       if (delay > 0) delay -= dt;
       else if (speech.length) {
-        ctx.say(speech.shift()!);
-        delay = 0.95;
+        const cue = speech.shift()!;
+        ctx.say(cue);
+        delay = cue === T.bubFuse ? 1.9 * ctx.speed : 0.95;
       }
       if (bannerTime > 0) bannerTime -= dt;
       if (guideTime > 0) guideTime -= dt;
       if (shake > 0) shake -= dt;
       for (let i = bursts.length - 1; i >= 0; i--)
         if ((bursts[i].t -= dt) <= 0) bursts.splice(i, 1);
+      if (surgePending && !spark) clearLowest();
+      if (spark) {
+        if (burn(dt)) finishShot(gold, boss, true);
+        return;
+      }
       for (let i = drops.length - 1; i >= 0; i--) {
         const f = drops[i];
         f.vy += 480 * dt;
@@ -1140,10 +1380,7 @@ export const burbujas: GameDef = mission({
           return;
         }
       }
-      if (wild >= 0 && (wildTime -= dt) <= 0) {
-        loaded = gray;
-        wild = -1;
-      }
+      if (wild >= 0 && (wildTime -= dt) <= 0) chooseWild(-1);
       if (reload > 0 && (reload -= dt) <= 0 && queued) fire(queued);
       if (mode === "torre" && time >= (minute + 1) * 60) {
         minute++;
@@ -1336,7 +1573,10 @@ export const burbujas: GameDef = mission({
         } else if (b.chain && fuse < 2) {
           circle(g, b.x, b.y, 29, "#ffd867", 4);
           txt(g, String(b.chain), b.x, b.y, bold);
-        } else if (b.v >= 0) txt(g, verbs[b.v], b.x, b.y, tiny);
+        } else if (b.v >= 0) {
+          g.drawImage(badges[b.v], b.x - 14, b.y - 27, 28, 28);
+          txt(g, verbs[b.v], b.x, b.y + 11, tiny);
+        }
       }
       if (joint && guideTime > 0 && board.includes(joint)) {
         g.globalAlpha = Math.min(1, guideTime);
@@ -1372,6 +1612,7 @@ export const burbujas: GameDef = mission({
         bub(g, p.x, p.y, p.k, p.t * 2.5);
         circle(g, p.x, p.y, 30 + (0.37 - p.t) * 70, COL[p.k]);
       }
+      drawFuse(g);
       for (const f of drops) {
         bub(g, f.x, f.y, f.k);
         if (f.bad || f.attack) txt(g, f.bad ? "ϟ" : "↓", f.x, f.y, bold);
@@ -1386,8 +1627,12 @@ export const burbujas: GameDef = mission({
         trace(guide, ctx.ptr, g);
         g.stroke();
         g.setLineDash(solid);
-        circle(g, guide.x, guide.y, 24, COL[loaded]);
-      } else {
+        if (guide.impact?.prison && !gold) {
+          circle(g, guide.x, guide.y, 31, "#ff462b", 6);
+          txt(g, "×", guide.x, guide.y, bold);
+        } else if (!wind || guide.age <= 40 * stepTime)
+          circle(g, guide.x, guide.y, 24, COL[loaded]);
+      } else if (phase === "fly") {
         bub(g, shot.x, shot.y, shot.k);
         if (shot.bank)
           txt(g, banks[Math.min(3, shot.bank)], shot.x, shot.y, small);
@@ -1439,9 +1684,14 @@ export const burbujas: GameDef = mission({
           small,
         );
       if (wild >= 0) {
+        // Picture fallback for muted devices. Reveal the spelling only on help
+        // or during the last two seconds, then show the correct word on a miss.
+        bub(g, 175, 808, wild);
         txt(
           g,
-          "comodín · " + names[wild] + " · " + Math.ceil(wildTime),
+          "comodín · " +
+            (ctx.hintOn || wildTime < 2 ? names[wild] + " · " : "") +
+            Math.ceil(wildTime),
           360,
           806,
           goldText,
@@ -1551,7 +1801,7 @@ export const burbujas: GameDef = mission({
       draw,
       update,
       down(p) {
-        if (ctx.over) return;
+        if (ctx.over || spark) return;
         if (p.y > 929) {
           if (!shots) {
             drops.length = outbound.length = 0;
@@ -1588,11 +1838,15 @@ export const burbujas: GameDef = mission({
         }
         if (phase === "aim" && p.y >= 774) {
           if (wild >= 0) {
-            if (p.y >= 838) {
-              const ok = Math.floor((p.x * palette()) / 720) === wild;
-              loaded = ok ? wild : gray;
-              wild = -1;
-              ctx.sfx(ok ? "good" : "bad");
+            if (p.y >= 831 && p.y <= 929) {
+              const option = Math.floor((p.x * palette()) / 720);
+              if (
+                option >= 0 &&
+                option < palette() &&
+                Math.abs(p.x - ((option + 0.5) * 720) / palette()) <
+                  Math.min(60, 360 / palette())
+              )
+                chooseWild(option);
             }
           } else if (
             !charge &&
@@ -1674,6 +1928,7 @@ export const burbujas: GameDef = mission({
         gold,
         wild,
         fuse,
+        burning: spark?.next,
         prisoner,
         caught,
         damage,

@@ -265,7 +265,7 @@ Verification on the static build with the missing voice override
 - The two browsers performed 180 canvas scenarios with direct inputs across the ten levels and two portal scenarios using solve. Counters and calls are measured at the speech handler. The physical probes include independent shots from the left and right, a direct rejection, collision, crack, catch, rescue, avalanche and wall checks. Run node scripts/qa/check-bubble-physics.cjs and node scripts/qa/check-burbujas.cjs with the local server on port 8123.
 - Real-time result burbujas FINISHED {"over":true,"progress":12,"goal":12,"lives":3} 43s. No browser errors. The offline preview passed charge, swap, rail, launch and Cinco entry on desktop Chromium and phone-size WebKit in both orientations. The source diagnostic filter was empty. The wider check retains 22 diagnostics outside src.
 
-Limits include CPU opposition, an optional cage and a group cascade in place of a travelling spark. The tower palette caps at seven colors. Shared tick audio signals pressure. Vocabulary speech has priority and fast consecutive sounds can still supersede one another. Decoding and playback checks cannot certify pronunciation, hearing every call, physical phone feel, frame rate or enjoyment.
+CPU opposition and an optional cage remain. The timed fuse follow-up below supersedes the original instant cascade. The tower palette caps at seven colors. Shared tick audio signals pressure. Vocabulary speech has priority and fast consecutive sounds can still supersede one another. Decoding and playback checks cannot certify pronunciation, hearing every call, physical phone feel, frame rate or enjoyment.
 
 Narrator inventory for this change, including three phrases with existing recordings and 33 new draft recordings
 
@@ -906,3 +906,16 @@ The combined check after Nieve finished all goals but one level-one Flipper tabl
 After tuning, all 100 full campaign attempts and 20 extra level-one attempts passed. The 30 level-one samples in those runs ranged from 44 to 69 simulation seconds. Three fresh-page bots with normal mouse events finished 3/3 in 91, 48 and 58 seconds of wall time with no page errors. The 30–90 second target remains a range to aim for. At least one real-time bot ran over it. I kept the eight banks so the player still has to work the flippers after earning the word goals. All 100 two-browser control probes and three launch and audio checks passed. No changes to spoken lines.
 
 The exported preview opened ten levels per game in each browser. All 65 WebKit rotation sequences kept the session and returned to bounds, including ten additional Cápsulas runs. In the last run Cápsulas took 93 ms beyond the first sample on one rotation. Both browsers displayed the 695 entries, 322 flags and 51 previously missing items in the review tool.
+
+
+### Shared recovery display and Burbujas follow-up
+
+The phone capture showed the red life deduction and the new power at the same time. A controlled retry reproduced the stale message in all ten Burbujas levels. A successful retry now dismisses the warning for that word. The updated WebKit recovery test inspects actual canvas text before and after the retry. All 550 levels passed the new check and the previous damage, hint and restart checks.
+
+For list 225 item 14 each lit bubble sends sparks along touching equal colors. A banked match across a gap scores but cannot conduct the fuse. The second front releases the anchors and the three-coin reward only after its final hop. Reversing the order cannot release them. The first shot in level two shows the upcoming blue ball. A quick launch dispatches the pending order before reloading. There are no added lines.
+
+For list 150 items 4 and 6, four cached badges identify the verb bubbles. The wildcard shows a color sample, delays the spelling until help or the last two seconds and shows the answer on failure. The first color test incorrectly expected the inactive round under a wildcard. It now checks the active call and tests choice, timeout, wrong selection and taps outside the cards. A rapid-fire run exposed delayed color requests. The original minimum of 39 requests in the portal test remains in force.
+
+One level-nine campaign lost three lives at the swinging cage after 19 correct deliveries. A separate ten-run trace also lost once. The aiming dots now use the future formation position at contact, including rotation, with a cross over a predicted cage hit. The actual shot uses the same substep clock. The original shorter guide remains in wind. The three physics tests compared 240 trajectories against separately computed drawn positions. The ten traced repeats cleared without damage. All 60 campaigns, 190 browser scenarios, 26 physics checks and three offline checks passed. One earlier fresh bot lost its server during a rebuild. The clean retest below ran in isolation.
+
+The fresh bot finished 12/12 in 42 seconds with three lives and no page errors. The corrected timing and directional tests use the existing vocabulary and session speed.

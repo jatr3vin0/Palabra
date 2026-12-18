@@ -16,6 +16,13 @@ async function scenario({ level, mode }) {
     q.closeAll();
   }
   q.play("burbujas", pack, undefined, level);
+  // Use a fresh yellow opening for the left support cut, before any input.
+  if (mode.startsWith("wild")) {
+    for (let i = 0; i < 80 && q.session().scene.dbg().loaded !== 1; i++) {
+      q.closeAll();
+      q.play("burbujas", pack, undefined, level);
+    }
+  }
   const c = q.session(),
     s = c.scene,
     d = () => s.dbg(),
@@ -45,7 +52,13 @@ async function scenario({ level, mode }) {
   const box = canvas.getBoundingClientRect();
   canvas.setPointerCapture = () => {};
   function snap(id) {
-    if (![1, 6, 10].includes(level) || shots[id]) return;
+    if (
+      (mode !== "fuse" &&
+        !mode.startsWith("wild") &&
+        ![1, 6, 10].includes(level)) ||
+      shots[id]
+    )
+      return;
     g.setTransform(e.scale * e.dpr, 0, 0, e.scale * e.dpr, 0, 0);
     s.draw(g);
     shots[id] = canvas.toDataURL("image/jpeg", 0.87).split(",")[1];
@@ -100,7 +113,43 @@ async function scenario({ level, mode }) {
   };
   const a = d(),
     l = c.lives;
-  if (mode === "charge") {
+  if (mode === "fuse") {
+    check(a.loaded === 0 && a.next === 2, "initial pair");
+    const ignite = (i) => {
+      const target = d().board.find(
+        (b) => b.chain === i && b.c === (i === 1 ? 1 : 7),
+      );
+      check(target, "marked target");
+      until(() => d().reload <= 0);
+      tap(target.x, target.y);
+      until(() => d().phase === "fuse" || d().phase === "aim", 240);
+      check(d().phase === "fuse", "start spark");
+      const size = d().rows;
+      tick(4);
+      check(d().rows === size, "no instant pop");
+      snap("lit" + i);
+      until(() => d().burning > 0 || d().phase === "aim");
+      check(d().phase === "fuse" && d().rows < size, "travelling front");
+      snap("hop" + i);
+      until(() => d().phase === "aim");
+    };
+    ignite(1);
+    until(() => heard.includes("azul"));
+    check(
+      heard.indexOf("Primero rojo, después azul") >= 0 &&
+        heard.indexOf("Primero rojo, después azul") < heard.indexOf("azul"),
+      "order before blue",
+    );
+    check(
+      d().fuse === 1 && d().loaded === 2 && heard.includes("azul"),
+      "blue cue",
+    );
+    const coins = c.extraCoins;
+    ignite(2);
+    check(c.extraCoins >= coins + 3 && d().stage > a.stage, "detonate");
+    check(!c.progress && c.lives === l, "ungraded");
+    snap("cascade");
+  } else if (mode === "charge" || mode.startsWith("wild")) {
     tap(a.answer ? 150 : 570, 851);
     check(
       c.lives === l - 1 &&
@@ -112,14 +161,26 @@ async function scenario({ level, mode }) {
     tick(95);
     tap(a.answer ? 570 : 150, 851);
     check(c.progress === 1 && d().charge === 2, "word");
+    const after = heard.length;
     shoot(360, 510);
     check(d().charge === 1, "shot");
-    check(
-      heard.includes(
-        ["rojo", "amarillo", "azul", "verde", "morado"][d().loaded],
-      ),
-      "load color",
-    );
+    const active = d().wild >= 0 ? d().wild : d().loaded;
+    const expected = ["rojo", "amarillo", "azul", "verde", "morado"][active];
+    until(() => heard.slice(after).includes(expected), 360);
+    if (mode.startsWith("wild")) {
+      check(d().wild >= 0, "wild active");
+      const color = d().wild;
+      snap("choice");
+      tap(360, 789);
+      check(d().wild === color, "ignore tap outside cards");
+      if (mode === "wildTimeout") until(() => d().wild < 0);
+      else tap((((color + Number(mode === "wildMiss")) % 4) + 0.5) * 180, 875);
+      check(
+        d().loaded === (mode === "wildHit" ? color : 7) && d().wild < 0,
+        "wild shot",
+      );
+      check(c.progress === 1 && d().charge === 1, "wild credit");
+    }
     snap("charged");
   } else if (mode === "swap") {
     tap(62, 710);
@@ -236,10 +297,12 @@ async function scenario({ level, mode }) {
       });
       for (const mode of (
         process.env.MODES ||
-        "charge,guide,swap,five,tower,duel,rescue,miss,bank,portal"
+        "charge,guide,swap,five,tower,duel,rescue,miss,bank,portal,fuse,wildHit,wildMiss,wildTimeout"
       ).split(",")) {
         for (let level = 1; level <= 10; level++) {
           if (mode === "portal" && level !== 10) continue;
+          if (mode.startsWith("wild") && level !== 4) continue;
+          if (mode === "fuse" && level !== 2) continue;
           const { shots, ...result } = await p.evaluate(scenario, {
             level,
             mode,
