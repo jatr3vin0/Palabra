@@ -41,7 +41,7 @@ export function harbor() {
   }
   function advance(dt: number, shield: boolean) {
     clock += dt;
-    protection -= dt;
+    if (entered) protection -= dt;
     const speed = dt * 340;
     // Route vertical movement through the nearest open bridge to the destination.
     let dock = 0;
@@ -71,6 +71,11 @@ export function harbor() {
     }
     if (y <= 666 && Math.abs(x - tx) < 10 && ty < 740) {
       if (Math.abs(x - xs[goal]) < 55) return "win";
+      if (
+        (op === "danger" && Math.abs(x - xs[0]) < 55) ||
+        (op === "past" && Math.abs(x - xs[2]) < 55)
+      )
+        return "trap";
       if ((op === "avoid" || op === "leave") && Math.abs(x - xs[1]) < 55)
         return "trap";
       if ((op === "button" || op === "lever") && Math.abs(x - xs[2]) < 55)
@@ -112,7 +117,27 @@ export function harbor() {
       }
       const cache = op === "ask" || op === "clue" || op === "treasure";
       const target = cache && i === goal;
-      if (target) {
+      if (op === "past" || op === "danger") {
+        if (i === 0) {
+          slab(g, xx - 74, 590, 148, 44, "#394e67", 6);
+          for (let j = -2; j <= 2; j++)
+            line(g, xx + j * 28 - 8, 611, xx + j * 28 + 8, 611, "#fff4b4", 4);
+        } else if (i === 2) {
+          slab(g, xx - 45, 581, 90, 65, "#97603f", 6);
+          slab(g, xx - 25, 588, 50, 58, "#151b33", 2);
+          oval(g, xx + 17, 615, 4, 4, "#ffde79");
+        } else {
+          line(g, xx - 33, 605, xx + 33, 605, "#899ab7", 6);
+          line(g, xx - 33, 626, xx + 33, 626, "#899ab7", 6);
+        }
+        if (i !== 1) {
+          g.fillStyle = "#fff";
+          g.textAlign = "center";
+          g.textBaseline = "middle";
+          g.font = "800 22px system-ui";
+          g.fillText(i === 0 ? "camino" : "puerta", xx, 654);
+        }
+      } else if (target) {
         line(g, xx, 596, xx, 640, "#bb8863", 10);
         oval(g, xx, 604, 35, 23, "#44be8c");
         oval(g, xx - 12, 597, 15, 10, "#82e2ae");

@@ -79,12 +79,23 @@ export function intercept(
   unlocks: string[],
   daily = -1,
   earnedRank = 0,
+  advancedReplay = false,
 ) {
   const final = n - (c.goal - 5);
   let objective: Objective =
     final >= 0 ? fleet[final] : (sectors[chapter][n] ?? extra[n - 6]);
   if (final === 1 && chapter % 2) objective = "left";
-  if (final < 0 && n >= 6 && n === c.goal - 6 && unlocks.length) {
+  // The first four chapters have no extra slot before the convoy. The
+  // optional command replay trades one supply order for a route warning.
+  if (
+    earnedRank === 3 &&
+    advancedReplay &&
+    chapter < 4 &&
+    objective === "supply" &&
+    sectors[chapter].indexOf("supply") === n
+  )
+    objective = chapter % 2 ? "past" : "danger";
+  if (final === -1 && n >= 6 && (unlocks.length || earnedRank === 3)) {
     const advanced: Op[] = [];
     if (unlocks.includes("gate")) advanced.push("redGate");
     if (unlocks.includes("winch")) advanced.push("ferry");

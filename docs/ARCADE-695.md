@@ -566,7 +566,7 @@ Each row refers to the batch size and original item number in the owner’s thre
 | 225 | 11 | Not located | Optional speech uses browser recognition. Tests simulated callbacks. Live microphone accuracy remains open. |
 | 225 | 12 | Partial | Before the last crate on selected ranked orders, two placed crates reverse. A seven-second countdown leads to the alarm if ignored. Touch tests repair the pair on level ten. |
 | 225 | 13 | Partial | Five assembled orders transfer control to a moving van. Start the engine, steer through the fork, jump the river, time a boost and cross three or four bridge gates. A clean leg earns two extra coins. |
-| 225 | 14 | Partial | The journal stores verbs for gate, seal, freight and winch orders. |
+| 225 | 14 | Partial | Gate, seal, freight and winch orders record verbs in the journal. They add red gate, past tense, idiom and ferry orders to the pool before the convoy when a chapter has an extra slot. Comandante guarantees the advanced warning. |
 | 225 | 15 | Not located | The daily first transmission tracks a local streak and top three. |
 | 150 | 1 | Partial | Orders dispatch the team or transfer control to the player. On a failed delivery the team heads toward the wrong destination, an alarm appears and the same order returns. The first-level test checks one life and one wrong response. |
 | 150 | 2 | Not located | Omitting No fails assembly. After a correct negative order, activating the forbidden switch still triggers the trap. The level two scenario deliberately hits the trap and checks the replay. |
@@ -577,7 +577,7 @@ Each row refers to the batch size and original item number in the owner’s thre
 | 150 | 7 | Core found | A jammer swaps the last placed pair before dispatch. Tapping the reversed slots restores the order and grants a short cloak. Voice input bypasses this swap. |
 | 150 | 8 | Partial | A timed rival builds a competing transmission. Clean orders can steal the next verb. |
 | 150 | 9 | Partial | A pursuing patrol closes during the escape. A missed maneuver consumes armor or a life and repeats the same spoken order at that gate. The driver retains the sentence and earns credit once on completion. |
-| 150 | 10 | Partial | Daily top three and streak are device local. No online leaderboard. |
+| 150 | 10 | Partial | Clean transmissions earn Agente, Capitán or Comandante. A flawless session unlocks optional routes in the first four chapters and advanced orders in later ones. The past-tense guard report closes the door. The idiom warns of a burning road. A wrong route raises an alarm and replays the order. |
 
 ## Gemas · `gemas`
 

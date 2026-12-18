@@ -118,6 +118,14 @@ The upper ledge becomes solid on a moon bounce and pays five extra coins once pe
 
 Checked the shelf at ten levels, repeated landings, the guarded voice cue, spent bubbles, distant armor and a hundred mixed runs. The focused batches completed 60 campaigns and 100 pointer scenarios. The real-time bot reached 3/3 in 55 seconds with three lives and no page errors. The bot now checks the victory flag, exact goal and page errors. Its verdict tests include the Frases 6/11 loss.
 
+### Frases · promotion routes
+
+Batch 150 item 10 and batch 225 item 14. The previous audit described a daily leaderboard under the rank request. The game already awarded ranks, but the advanced order required an extra mission slot and a stored verb. The first four levels had no such slot. A perfect run now unlocks the optional Comandante button in those levels. It trades one supply order for a route warning. Later missions honor the earned rank even without a stored verb. The daily route and ordinary verb unlocks remain available.
+
+The agent now physically crosses the harbor on hearing *El guardia cerró la puerta* or *El camino está al rojo vivo*. Take the road when the guard closed the door and use the door when the road is dangerous. An incorrect crossing triggers an alarm and repeats the same sentence. A clean crossing awards armor. The closing gate and rising flames show why the route matters. No new spoken lines.
+
+In the first level-ten trial the dock patrol and chase both hit on the correct retry within half a second. A first adjustment removed the duplicate hit but left too little reading time. The corrected order now grants four seconds of pursuit time, and docking protection begins on movement. The final tests earned all three ranks in both browsers. RANK=1 runs a perfect first mission, then replays levels 1–10 with an intentional failed route and correction. Both these 22 missions and 20 standard missions passed. The separate 60 campaigns all finished, and the real-time bot earned 11/11 credits in 66 seconds with three lives. The focused tests used game controls and synthetic clocks. Live microphone recognition and physical phone play remain unverified.
+
 ### Frases · drive the escape
 
 Items 225/13 and 150/9. The last five orders used to run as a skippable animation. The player now starts the van, steers through a fork, jumps the river, boosts away from the patrol and crosses a changing bridge. Longer routes add a return lane and a fourth bridge gate. A missed maneuver takes armor or physical damage and replays the assembled order at the failed checkpoint. Clean legs pay two bonus coins. The existing interception, field controls and speech lines remain. No new spoken text.

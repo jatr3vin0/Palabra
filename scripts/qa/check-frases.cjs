@@ -3,7 +3,10 @@
 const { chromium, webkit } = require("playwright"),
   assert = require("node:assert/strict"),
   fs = require("node:fs");
-async function mission(level) {
+async function mission(input) {
+  const rankTest = input < 0,
+    earn = input === -11,
+    level = earn ? 1 : Math.abs(input);
   const q = window.__quest;
   q.closeAll();
   Object.assign(q.save(), { gender: "boy", stage: 2 });
@@ -15,8 +18,24 @@ async function mission(level) {
     debug = () => s.dbg(),
     snaps = {},
     seen = [];
+  const hits = [],
+    hurt = c.hurt.bind(c);
+  c.hurt = (x, y) => {
+    hits.push([x, y, debug().stage, debug().hunt, c.lives]);
+    hurt(x, y);
+  };
   const check = (v, name) => {
-    if (!v) throw Error(name + " " + JSON.stringify(debug()));
+    if (!v)
+      throw Error(
+        name +
+          " " +
+          JSON.stringify({
+            hits,
+            over: c.over,
+            lives: c.lives,
+            debug: debug(),
+          }),
+      );
   };
   function snap(k) {
     if (snaps[k] || !level) return;
@@ -69,7 +88,19 @@ async function mission(level) {
   }
   delay(30);
   snap("intro");
-  if (level === 1) {
+  if (rankTest) {
+    check(
+      earn ? debug().rankBest < 3 : debug().rankBest === 3,
+      "stored command rank",
+    );
+    if (level <= 4 && !earn) {
+      tap(542, 344);
+      check(debug().advancedReplay, "replay gating");
+      snap("briefing");
+    }
+  }
+  let routeMiss = false;
+  if (level === 1 && !rankTest) {
     tap(debug().radio, 922);
     check(debug().tuned, "tune");
     const bad = debug().crates.find((a) => a[2] !== "Abre");
@@ -84,6 +115,11 @@ async function mission(level) {
   for (let n = 0; n < 50 && c.progress < c.goal; n++) {
     const { order, op } = debug();
     seen.push(op);
+    if (!rankTest && level === 1 && op === "lamp" && !routeMiss) {
+      const wrong = debug().crates.find((a) => a[2] !== order.split(" ")[0]);
+      error(() => tap(wrong[0], wrong[1]));
+      routeMiss = true;
+    }
     if (op === "clue") {
       tap(95, 406);
       check(debug().evaded, "answer diversion");
@@ -140,7 +176,7 @@ async function mission(level) {
         debug().chase.command === op && progress === c.goal - 5 + legs,
         "driving credit held",
       );
-      if (op === "jump") {
+      if (op === "jump" && !rankTest) {
         const before = c.lives + debug().armor;
         until(() => debug().chase.impact > 0);
         check(
@@ -223,7 +259,19 @@ async function mission(level) {
       legs++;
     } else if (debug().stage === 1) {
       snap(op);
-      if (op === "avoid" && !trap) {
+      if (
+        rankTest &&
+        !earn &&
+        !routeMiss &&
+        (op === "past" || op === "danger")
+      ) {
+        const before = c.progress;
+        error(() => tap(op === "past" ? 594 : 124, 651));
+        check(before === c.progress, "route held");
+        routeMiss = true;
+        continue;
+      }
+      if (op === "avoid" && !trap && !rankTest) {
         error(() => tap(354, 653));
         trap = true;
         continue;
@@ -231,13 +279,15 @@ async function mission(level) {
       // The tree moves, while switches, exits and shelter have physical locations.
       const k = ["ask", "treasure", "clue"].includes(op)
         ? (level - 1 + c.progress) % 3
-        : op === "shelter"
+        : op === "shelter" || op === "past"
           ? 0
-          : ["avoid", "leave"].includes(op)
+          : ["avoid", "leave", "danger"].includes(op)
             ? 2
             : 1;
       tap([124, 354, 594][k], 651);
       until(() => debug().stage === 2);
+      if (op === "past" || op === "danger")
+        check(!hits.some((h) => h[2] === 1), "direct route took damage");
     }
     check(debug().stage === 2, "execution");
     if (op === "lamp") check(debug().light, "lamp");
@@ -248,13 +298,36 @@ async function mission(level) {
     c.progress === c.goal && debug().escaped === 5 && debug().bridge,
     "escape",
   );
-  if (level === 2) check(trap, "negation");
+  if (level === 1 && !rankTest)
+    check(
+      debug().rankText === "Agente" && debug().cleanRuns === c.goal - 3,
+      "entry rank",
+    );
+  if (level === 2 && !rankTest) check(trap, "negation");
   if (level === 5) check(evaded, "interrogation");
   if (level === 10) check(sabotage, "sabotage");
-  check(legs === 5 && crashes === 1, "all five driving orders");
+  check(legs === 5 && crashes === Number(!rankTest), "all five driving orders");
+  if (rankTest) {
+    check(debug().rankBest === 3, "promotion saved");
+    if (earn)
+      check(
+        debug().rankText === "Comandante" && debug().cleanRuns === c.goal,
+        "flawless",
+      );
+    else
+      check(
+        routeMiss &&
+          seen.includes(level % 2 ? "danger" : "past") &&
+          debug().rankText === "Capitán",
+        "advanced retry",
+      );
+    snap("grade");
+  }
   return {
     snaps,
     seen,
+    rankText: debug().rankText,
+    routeMiss,
     sabotage,
     trap,
     legs,
@@ -414,7 +487,9 @@ async function interactions() {
       await p.evaluate(() => cancelAnimationFrame(__quest.engine.raf));
       // Check unarmored damage on fresh storage before the shared festival can award armor.
       console.log(lib.name(), await p.evaluate(interactions));
-      for (const level of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) {
+      for (const level of process.env.RANK
+        ? [-11, -1, -2, -3, -4, -5, -6, -7, -8, -9, -10]
+        : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) {
         const { snaps, ...r } = await p.evaluate(mission, level);
         if (process.env.SHOTS)
           for (const [key, data] of Object.entries(snaps)) {

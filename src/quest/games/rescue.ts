@@ -180,6 +180,7 @@ export function rescue(c: GameCtx, legacy: Word[]): Scene {
     hacked = false,
     light = false,
     bridge = false;
+  let advancedReplay = false;
   let daily = false,
     dailyScore = 0,
     jammed = false,
@@ -350,6 +351,7 @@ export function rescue(c: GameCtx, legacy: Word[]): Scene {
       journal.verbs,
       daily && agents === 0 ? day : -1,
       journal.best,
+      advancedReplay,
     ));
     words = ph.es.split(" ");
     placed = [];
@@ -494,6 +496,10 @@ export function rescue(c: GameCtx, legacy: Word[]): Scene {
       cloak = 8;
     }
     if (op === "bridge" || op === "winch") bridge = true;
+    if ((op === "danger" || op === "past") && !miss) {
+      armor++;
+      c.fx.popup(360, 415, "Ruta segura  +1", teal);
+    }
     if (op === "treasure") {
       armor++;
       c.extraCoins += 5;
@@ -563,6 +569,10 @@ export function rescue(c: GameCtx, legacy: Word[]): Scene {
       case "ask":
         objective = (level + agents) % 3;
         break;
+      case "danger":
+        objective = 2;
+        break;
+      case "past":
       case "shelter":
         objective = 0;
         break;
@@ -570,6 +580,9 @@ export function rescue(c: GameCtx, legacy: Word[]): Scene {
         complete();
         return;
     }
+    // Allow a corrected warning to be read before the two-second crossing.
+    // The patrol resumes if the player lingers or takes the long way round.
+    if (miss && hunt > 0) hunt = Math.max(4, hunt);
     port.start(op, objective, level);
     stage = 1;
     dest = hero;
@@ -786,6 +799,9 @@ export function rescue(c: GameCtx, legacy: Word[]): Scene {
           return;
         }
         if (event === "patrol") {
+          // A dock collision resolves the current pursuit too. Do not bill
+          // the same approach twice through the independent hunt timer.
+          hunt = 0;
           if (armor) armor--;
           else c.hurt(hero, 436);
           if (c.over) return;
@@ -798,7 +814,7 @@ export function rescue(c: GameCtx, legacy: Word[]): Scene {
         if (event === "search") {
           alarm += 0.21;
           c.sfx("tick");
-          announce(script("clue"));
+          announce(op === "past" || op === "danger" ? ph.es : script("clue"));
         }
       }
       if (cloak <= 0) {
@@ -884,12 +900,35 @@ export function rescue(c: GameCtx, legacy: Word[]): Scene {
       slab(g, x - 8, 389, 41, 25, "#215977", 3);
       line(g, x - 43, 371, x - 43, 425, gold, 5);
     }
-    if (op === "gate" || op === "redGate" || op === "seal" || op === "past") {
+    if (op === "past" || op === "danger") {
+      // Both roads are present. Reveal the consequence as the agent moves.
+      const closing =
+        stage === 3
+          ? 1
+          : stage === 1
+            ? clamp((port.position().y - 828) / -177, 0, 1)
+            : stage === 2
+              ? 1
+              : 0;
+      gate(g, 594, 466, op === "past" ? 1 - closing : 1, "#a9394c");
+      slab(g, 36, 407, 176, 59, "#33405b", 8);
+      for (let i = 0; i < 5; i++)
+        line(g, 44 + i * 33, 438, 64 + i * 33, 438, "#ffe8b0", 4);
+      if (op === "danger" && closing > 0) {
+        for (let i = 0; i < 8; i++) {
+          const x = 50 + i * 21,
+            h = closing * (22 + 14 * Math.sin(time * 10 + i));
+          oval(g, x, 456 - h, 14, h + 1, "#fc5237");
+          oval(g, x, 457 - h * 0.6, 7, h * 0.65 + 1, "#ffcf55");
+        }
+      }
+    }
+    if (op === "gate" || op === "redGate" || op === "seal") {
       gate(
         g,
         520,
         466,
-        op === "seal" || op === "past" ? 1 - t : t,
+        op === "seal" ? 1 - t : t,
         op === "gate" ? "#28719c" : "#a9394c",
       );
     }
@@ -1103,7 +1142,7 @@ export function rescue(c: GameCtx, legacy: Word[]): Scene {
     if (hunt > 0) label(g, "! " + Math.ceil(hunt), 72, 323, 25, coral);
     const info =
       stage === 3
-        ? "Alarm • " + ph.es
+        ? "Alarma • " + ph.es
         : stage === 1
           ? op === "ask"
             ? script("clue")
@@ -1193,6 +1232,26 @@ export function rescue(c: GameCtx, legacy: Word[]): Scene {
       }
       if (stage === 2) {
         label(g, rankText || ph.es, 360, 714, 38, teal, 641);
+        if (rankText) {
+          const stars =
+            cleanRuns === agents ? 3 : cleanRuns >= agents - 2 ? 2 : 1;
+          for (let i = 0; i < stars; i++) {
+            const x = 360 + (i - (stars - 1) / 2) * 70;
+            const y = 650 + 5 * Math.sin(success * 7 + i);
+            ring(g, x, y, 23, gold);
+            label(g, "★", x, y, 30, gold);
+          }
+          label(
+            g,
+            stars === 3
+              ? "Nuevas órdenes · rutas secretas"
+              : "Mensajes perfectos  " + cleanRuns + " / " + agents,
+            360,
+            837,
+            25,
+            gold,
+          );
+        }
         label(
           g,
           rankText
@@ -1256,20 +1315,41 @@ export function rescue(c: GameCtx, legacy: Word[]): Scene {
     slab(g, 610, 889, 95, 85, "#265571", 11);
     label(g, "↻", 657, 930, 42, gold);
     if (!agents && !placed.length && stage === 0) {
-      slab(g, 124, 320, 473, 48, "#101c32ea", 10);
+      const command = journal.best === 3 && level < 4;
+      if (command) {
+        slab(g, 401, 318, 289, 54, advancedReplay ? "#11695e" : "#5b4524", 10);
+        label(
+          g,
+          advancedReplay ? "✓ Ruta secreta" : "★ Comandante",
+          546,
+          345,
+          22,
+          gold,
+          265,
+        );
+      }
+      slab(
+        g,
+        command ? 30 : 124,
+        320,
+        command ? 356 : 473,
+        48,
+        "#101c32ea",
+        10,
+      );
       label(
         g,
         daily
           ? "Racha " + journal.streak + "  •  " + journal.top.join("   ")
-          : "Daily  ◆   " +
+          : "Diaria  ◆   " +
               journal.streak +
               "   •   " +
               (journal.top[0] || "—"),
-        360,
+        command ? 208 : 360,
         343,
         22,
         gold,
-        440,
+        command ? 335 : 440,
       );
     }
   }
@@ -1313,9 +1393,23 @@ export function rescue(c: GameCtx, legacy: Word[]): Scene {
       if (
         !agents &&
         !placed.length &&
+        journal.best === 3 &&
+        level < 4 &&
         p.y >= 314 &&
         p.y < 375 &&
-        p.x > 122 &&
+        p.x >= 396 &&
+        p.x <= 695
+      ) {
+        advancedReplay = !advancedReplay;
+        c.sfx("flip");
+        return;
+      }
+      if (
+        !agents &&
+        !placed.length &&
+        p.y >= 314 &&
+        p.y < 375 &&
+        p.x > (journal.best === 3 && level < 4 ? 29 : 122) &&
         p.x < 599 &&
         !daily
       ) {
@@ -1476,6 +1570,8 @@ export function rescue(c: GameCtx, legacy: Word[]): Scene {
       evaded,
       rankText,
       rankBest: journal.best,
+      advancedReplay,
+      cleanRuns,
       streak: journal.streak,
       light,
       bridge,
