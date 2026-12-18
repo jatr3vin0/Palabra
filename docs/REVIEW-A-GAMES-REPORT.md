@@ -10,6 +10,10 @@ After the Nieve adjustment the full run reached all Spanish goals and completed 
 
 The text of every entry in the review matched the corresponding uploaded list. The package includes a source check with a hash of each list and each request. The static build passed with the missing-voice override. The requested TypeScript filter returned no source errors. Unfiltered TypeScript reported 22 diagnostics in qa-tmp, scripts/sim-srs.ts and the server entry files.
 
+### Serpiente opening routes
+
+One landscape campaign took 91 simulated seconds at level one. Two of 100 additional openings exceeded 90 seconds, with a maximum of 102. Ordinary apple spawns now prefer three to seven cells of Manhattan distance in the first level, falling back to any safe cell if necessary. Named fruit, the movement clock, all three orchards, eggs and later levels retain their rules. Across the same 50 seed values in Chromium and WebKit, the median fell from 79 to 68 seconds and the maximum to 78. Seed values do not guarantee identical routes. All 100 new runs finished with three correct orders and no wrong answers. Another 100 browser control checks covered all ten levels. No new spoken lines.
+
 ### Cascade and audio follow-up
 
 - Columnas (225/8, 150/3). The danger music builds over ten seconds until the floor rises. A double drop into one lane could combine the last two waves of a four-chain and suppress rain. Falling bonus jewels now use distinct lanes away from the active clear and buried words, avoiding immediate matches. Reproduced before the change and retested on all ten levels in Chromium and WebKit with `MODES=collision node scripts/qa/check-columnas.cjs`. All 20 forced cases and 480 existing interactions passed.

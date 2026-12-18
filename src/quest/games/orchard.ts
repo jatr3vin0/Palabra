@@ -170,7 +170,10 @@ export function orchard(c: GameCtx, radio = false) {
         !spots.some((a) => distance(a, n) < 2) &&
         !rocks.has(n) &&
         !body.includes(n) &&
-        distance(body[0], n) >= (level === 1 ? 3 : 5)
+        // Shorter opening routes keep the three orchards within reach
+        // without speeding up the snake or skipping a spoken order.
+        distance(body[0], n) >= (level === 1 ? 3 : 5) &&
+        (level !== 1 || distance(body[0], n) <= 7)
       )
         open.push(n);
     // A long tail can exhaust the preferred five-tile separation.
