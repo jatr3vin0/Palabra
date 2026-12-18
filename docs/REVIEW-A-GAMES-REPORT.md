@@ -744,3 +744,13 @@ The moving gate has constant clearance and a changing direction label. Espera do
 Striped shutters close in front of the ship. Espera marks a safe rear lane and countdown before the moving gap opens. Rendered clearance and collision use one width. A failed side call repeats the same word at the checkpoint and spends one life. Kept counted charging, orbiting word protection and rear core launches.
 
 No new spoken lines. Seven fixture groups including 100 mixed flights, 100 pointer cases, 60 campaigns and three preview sizes passed. Fresh bot 3/3 in 58 seconds without page errors. The campaigns took physical damage, which did not affect word grades. Human review of cue timing on device is pending.
+
+### El Ciempiés de Palabras pre-change audit
+
+The shooter already has varied layouts, diver poison, splitting, a flashing head and a key bunker. Wave completion instantly sets damaged caps to three before the first restoration frame. Shots keep firing during the pause and the final kill can finish before the word target. Check counted regrowth and scoring, final word recovery, split logic, named drops, head windows and clearing pests between waves.
+
+### El Ciempiés de Palabras results
+
+Replaced instant repair with three protected beats. A surviving cap earns three points once. Shooting and spiders pause, and any active picture order resumes on the next layout. The last chain alone cannot finish a run with words outstanding. Preserved the poison dive, split key, bunker, flashing head and color targeting. The flea still plants by color, separate from the picture order.
+
+Reused existing Uno, Dos and Tres audio when no word is pending. No new lines. Seven fixture groups including 100 mixed gardens, 60 campaigns, 100 pointer cases, three preview sizes and a fresh bot at 3/3 in 59 seconds passed without page errors. The first recovery screenshots exposed an obscured total, so the count now appears in the center. The preview driver originally steered blindly left and hit a decoy. The corrected test requires an actual pickup of the indicated cap. Saved recovery frames at levels one and ten. Human listening and crowded-field readability remain open.

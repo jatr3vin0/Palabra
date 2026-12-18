@@ -167,4 +167,4 @@ The transferred games aventura, carrera, deletrea, frases, parejas, conecta, ban
 | campanas | bot-pass | 2P moved clear of Super · browser clicks and taps at four viewport sizes |
 | modulo | bot-pass | 3/3 in 58s · Timed shutters, rear lane, surge retry and core |
 | tunel | bot-pass | 3/3 in 57s · Fuel reloads, pursuit, clean warp, 60 guardian finishes |
-| ciempies | bot-pass | 8/8 in 50s · Chain bends without stacked words |
+| ciempies | bot-pass | 3/3 in 59s · Counted regrowth, bunker splits and final word gate |

@@ -24,9 +24,15 @@ export const ciempies: GameDef = {
     es: "Destruye el hongo indicado, esquiva arañas y elimina cada segmento.",
     en: "Clear the named mushroom, dodge spiders and destroy every segment.",
   },
-  make: (c) => guided(c,"ciempies",()=>garden(c, true)),
+  make: (c) => guided(c, "ciempies", () => garden(c, true)),
 };
-type Chain = { body: number[]; dir: number; up: boolean; fall: number; blue?: boolean };
+type Chain = {
+  body: number[];
+  dir: number;
+  up: boolean;
+  fall: number;
+  blue?: boolean;
+};
 type Pest = Pt & { vx: number; base: number; word: string; match: boolean };
 export function garden(c: GameCtx, radio = false) {
   c.manualEnd = true;
@@ -57,7 +63,65 @@ export function garden(c: GameCtx, radio = false) {
     acc = 0,
     web = 0;
   const layouts = [T.sporeWall, T.sporeHall, T.sporeFunnel],
-    numbers = ["", "uno", "dos", "tres"];
+    numbers = ["", T.chargeOne, T.chargeTwo, T.chargeThree];
+  const patches: number[] = [];
+  let beat = 0,
+    healed = 0,
+    bonus = 0,
+    roundStart = 0;
+  function regrow() {
+    rest = 2.1;
+    beat = 1;
+    bonus = 0;
+    patches.length = 0;
+    shots.length = spiders.length = 0;
+    poison.clear();
+    flea = -1;
+    for (let j = 0; j < caps.length; j++)
+      if (caps[j] && caps[j] < 3) patches.push(j);
+    if (clean) {
+      rapid = 6;
+      c.extraCoins++;
+    }
+    barrier = 3;
+    if (patches.length && radio && !call) c.say(numbers[1]);
+    c.sfx("good");
+  }
+  function heal(dt: number) {
+    rest = Math.max(0, rest - dt);
+    if (beat < 3 && rest <= 2.1 - beat * 0.68) {
+      beat++;
+      for (const j of patches) {
+        if (caps[j] >= beat) continue;
+        caps[j] = beat;
+        if (beat === 3) {
+          score(3);
+          bonus += 3;
+          healed++;
+          if (bonus <= 18) c.fx.burst(col(j), row(j), "#9bff9a", 8);
+        }
+      }
+      if (patches.length) {
+        if (radio && !call) c.say(numbers[beat]);
+        c.sfx(beat === 3 ? "good" : "tick");
+      }
+    }
+    if (!rest) {
+      if (wave === total) {
+        c.finish(true);
+        return;
+      }
+      emerge();
+      acc = 0;
+      spawn = 2.7;
+      if (call) {
+        warn = 0;
+        hits.fill(0);
+        for (const j of marked) caps[j] = 3;
+        c.say(call.target.es);
+      }
+    }
+  }
   let layout = 0,
     blue = false,
     scorp = -50,
@@ -73,9 +137,11 @@ export function garden(c: GameCtx, radio = false) {
     solo = false,
     keyed = false;
   const gardenStats = c as GameCtx & { score?: number; maxLives?: number };
-  const score = (n: number) => (gardenStats.score = (gardenStats.score ?? 0) + n);
+  const score = (n: number) =>
+    (gardenStats.score = (gardenStats.score ?? 0) + n);
   function emerge() {
     wave++;
+    roundStart = t;
     solo = false;
     keyed = false;
     clean = true;
@@ -93,12 +159,23 @@ export function garden(c: GameCtx, radio = false) {
               : Math.abs(i - 6) === Math.max(1, 6 - Math.floor(j / 2))
         )
           caps[j * 13 + i] = 3;
-    if (radio) c.say(layouts[layout]);
-    chains.push({ body: Array.from({ length: 11 }, (_, i) => 11 - i), dir: 1, up: false, fall: 0 });
-    if (wave % 2 === 0 || l >= 6) chains.push({ body: [13, 14, 15, 16, 17], blue: true, dir: -1, up: false, fall: 0 });
+    if (radio && !call) c.say(layouts[layout]);
+    chains.push({
+      body: Array.from({ length: 11 }, (_, i) => 11 - i),
+      dir: 1,
+      up: false,
+      fall: 0,
+    });
+    if (wave % 2 === 0 || l >= 6)
+      chains.push({
+        body: [13, 14, 15, 16, 17],
+        blue: true,
+        dir: -1,
+        up: false,
+        fall: 0,
+      });
     c.sfx("flip");
   }
-  emerge();
   function steer(p: Pt) {
     tx = clamp(p.x, 36, 684);
     ty = clamp(p.y, 749, 942);
@@ -123,7 +200,8 @@ export function garden(c: GameCtx, radio = false) {
         a.fall = 5;
       }
       if (h < 105) a.up = false;
-      const turn = b < 0 || Math.floor(b / 13) !== Math.floor(h / 13) || caps[b] > 0;
+      const turn =
+        b < 0 || Math.floor(b / 13) !== Math.floor(h / 13) || caps[b] > 0;
       if (poison.has(b) && !a.up) a.fall = 13 - Math.floor(h / 13);
       let dest = b;
       if (turn || a.fall) {
@@ -155,7 +233,13 @@ export function garden(c: GameCtx, radio = false) {
         splits++;
         a.fall = 2;
       }
-      chains.push({ body: tail, dir: -a.dir, up: a.up, blue: a.blue, fall: a.body.length ? 2 : 0 });
+      chains.push({
+        body: tail,
+        dir: -a.dir,
+        up: a.up,
+        blue: a.blue,
+        fall: a.body.length ? 2 : 0,
+      });
     }
     if (cell >= 13) caps[cell] = 2;
     c.fx.burst(col(cell), row(cell), "#ffd376", 10);
@@ -166,6 +250,7 @@ export function garden(c: GameCtx, radio = false) {
     warn = 0;
   const marked = [132, 140],
     hits = [0, 0];
+  emerge();
   function bloom(dt: number) {
     if (!radio) return;
     if (!call && t >= next && c.progress < c.goal) {
@@ -207,9 +292,19 @@ export function garden(c: GameCtx, radio = false) {
     call = undefined;
     next = t + 1.92;
   }
+  function sparse() {
+    let n = 0;
+    for (let j = 117; j < caps.length; j++)
+      if (caps[j] && ++n >= 4) return false;
+    return true;
+  }
   function update(dt: number) {
     if (c.over) return;
     dt *= c.speed;
+    if (rest > 0) {
+      heal(dt);
+      return;
+    }
     t += dt;
     gun -= dt;
     rapid -= dt;
@@ -236,7 +331,7 @@ export function garden(c: GameCtx, radio = false) {
     }
     const venom = 13 * sy + Math.round((scorp - 48) / 52);
     if (scorp >= 30 && scorp <= 690 && caps[venom]) poison.add(venom);
-    if (flea < 0 && caps.slice(117).filter(Boolean).length < 4 && t > drop) {
+    if (flea < 0 && t > drop && sparse()) {
       flea = 215;
       drop = t + 9;
       if (radio) c.say(T.mushroom);
@@ -244,7 +339,8 @@ export function garden(c: GameCtx, radio = false) {
     if (flea > 0) {
       flea += dt * 225;
       const j = ((wave * 3) % 12) + 13 * Math.round((flea - 223) / 52);
-      if (j >= 117 && j < 169 && !marked.includes(j)) caps[j] = j % 3 === 0 ? 4 : 3;
+      if (j >= 117 && j < 169 && !marked.includes(j))
+        caps[j] = j % 3 === 0 ? 4 : 3;
       if (flea > 933) flea = -1;
     }
     if (!solo && chains.reduce((n, a) => n + a.body.length, 0) === 1) {
@@ -257,7 +353,10 @@ export function garden(c: GameCtx, radio = false) {
     const u = +c.held("right") - +c.held("left"),
       v = +c.held("down") - +c.held("up");
     if (u || v) steer({ x: x + u * 655 * dt, y: y + v * 655 * dt });
-    const r = Math.min(1, (dt * 1060) / Math.max(1, Math.hypot(tx - x, ty - y)));
+    const r = Math.min(
+      1,
+      (dt * 1060) / Math.max(1, Math.hypot(tx - x, ty - y)),
+    );
     x += (tx - x) * r;
     y += (ty - y) * r;
     if (chains.length) {
@@ -267,9 +366,6 @@ export function garden(c: GameCtx, radio = false) {
         step++;
         crawl();
       }
-    } else if ((rest -= dt) <= 0) {
-      emerge();
-      acc = 0;
     }
     bloom(dt);
     if (spawn <= 0) {
@@ -341,29 +437,16 @@ export function garden(c: GameCtx, radio = false) {
         }
       }
     }
-    for (const a of chains) for (const h of a.body) if (Math.hypot(col(h) - x, row(h) - y) < 41) hurt();
+    for (const a of chains)
+      for (const h of a.body)
+        if (Math.hypot(col(h) - x, row(h) - y) < 41) hurt();
     retain(shots, (s) => s.y > 180);
     retain(spiders, (s) => s.x > -50 && s.x < 770);
     retain(chains, (a) => a.body.length > 0);
-    if (!chains.length && !rest) {
-      for (let j = 0; j < caps.length; j++)
-        if (caps[j] && caps[j] < 3) {
-          caps[j] = 3;
-          score(3);
-        }
-      if (clean) {
-        rapid = 6;
-        c.extraCoins++;
-      }
-      if (wave === total) {
-        c.finish(true);
-        return;
-      }
-      rest = 1.75;
-      barrier = 3;
-      c.sfx("good");
+    if (!chains.length && (wave < total || !radio || c.progress >= c.goal)) {
+      regrow();
+      return;
     }
-    if (chains.length) rest = 0;
     if (step > 0 && step % 13 === 0 && web <= 0) {
       const i = caps.findIndex((h, j) => h > 0 && j > step % 95);
       if (i >= 0) poison.add(i);
@@ -388,7 +471,9 @@ export function garden(c: GameCtx, radio = false) {
         dest = x + (a.vx > 0 ? -35 : 35);
       }
     for (const a of chains)
-      for (const i of a.body) if (row(i) > 700 && Math.abs(col(i) - x) < 81) h = row(i) > 841 ? 749 : 940;
+      for (const i of a.body)
+        if (row(i) > 700 && Math.abs(col(i) - x) < 81)
+          h = row(i) > 841 ? 749 : 940;
     if (call) {
       dest = col(marked[call.options.indexOf(call.target)]);
       h = 844;
@@ -405,8 +490,12 @@ export function garden(c: GameCtx, radio = false) {
         b = row(i);
       oval(g, a, b, 2.5, 2.5, "#568481");
       if (!caps[i]) continue;
-      if (rest) label(g, numbers[Math.min(caps[i], 3)], a, b - 20, 16);
-      if (poison.has(i)) label(g, "veneno", a, b - 23, 15 + 2 * Math.sin(t * 6), "#ff9bfc");
+      if (rest && patches.includes(i)) {
+        ring(g, a, b, 20 + beat * 2, beat === 3 ? "#77ffb4" : "#ffd464");
+        label(g, numbers[caps[i]], a, b - 27, 18, "#d6ffbe");
+      }
+      if (poison.has(i))
+        label(g, "veneno", a, b - 23, 15 + 2 * Math.sin(t * 6), "#ff9bfc");
       slab(g, a - 8, b, 16, 21, "#ffe1b3", 6);
       oval(
         g,
@@ -416,7 +505,8 @@ export function garden(c: GameCtx, radio = false) {
         6 + caps[i] * 3,
         poison.has(i) ? "#d672fc" : caps[i] === 4 ? "#ff0033" : "#d48649",
       );
-      for (let j = 0; j < caps[i]; j++) oval(g, a - 10 + j * 10, b - 6, 3, 3, "#ffe6bd");
+      for (let j = 0; j < caps[i]; j++)
+        oval(g, a - 10 + j * 10, b - 6, 3, 3, "#ffe6bd");
     }
     for (const a of chains) {
       for (let i = a.body.length - 1; i >= 0; i--) {
@@ -427,7 +517,8 @@ export function garden(c: GameCtx, radio = false) {
           line(g, u, v, col(a.body[i - 1]), row(a.body[i - 1]), "#50987b", 21);
         oval(g, u, v, 23, 22, "#163544");
         oval(g, u, v, 20, 19, i ? (a.blue ? "#5cb4ff" : "#fb6456") : "#ffca49");
-        if (!keyed && !!a.blue === blue && i === Math.min(3, a.body.length - 1)) label(g, "🔑", u, v, 25);
+        if (!keyed && !!a.blue === blue && i === Math.min(3, a.body.length - 1))
+          label(g, "🔑", u, v, 25);
         if (solo && t % 1.2 <= 0.85) label(g, T.faceBug, u, v - 35, 18);
         if (i) oval(g, u - 5, v - 6, 8, 6, "#e1f996");
         else
@@ -437,39 +528,99 @@ export function garden(c: GameCtx, radio = false) {
           }
       }
     }
-    label(g, "🦂", scorp, row(13 * sy), 38);
-    if (flea > 0) label(g, "🪲", col((wave * 3) % 12), flea, 36);
+    const b = row(13 * sy);
+    for (let i = -1; i <= 1; i++) {
+      line(g, scorp + i * 9, b - 8, scorp + i * 12, b - 21, "#c188ff", 4);
+      line(g, scorp + i * 9, b + 8, scorp + i * 12, b + 21, "#c188ff", 4);
+    }
+    oval(g, scorp, b, 23, 13, "#9c43d9");
+    oval(g, scorp + 11, b - 4, 4, 4, "#fff");
+    line(g, scorp - 15, b, scorp - 34, b - 19, "#b27cde", 6);
+    oval(g, scorp - 30, b - 21, 8, 5, "#ffe99d");
+    if (flea > 0) {
+      const fx = col((wave * 3) % 12);
+      oval(g, fx, flea, 17, 21, "#df4c40");
+      line(g, fx, flea - 18, fx, flea + 18, "#502937", 4);
+      for (const j of [-1, 1]) oval(g, fx + 8 * j, flea, 4, 6, "#ffdf94");
+    }
     if (loot) label(g, "🔑", loot.x, loot.y, 40);
     if (bunker > 0) label(g, "♥ " + Math.ceil(bunker), 57, 876, 30);
     if (call)
       call.options.forEach((w, i) => {
         const a = col(marked[i]),
           b = row(marked[i]);
-        c.item(g, w, call!.mode, a, b, 94, { hl: +(c.hintOn && w === call!.target) });
-        ring(g, a, b, 55, warn < 1.05 ? "#acbdc6" : hits[i] ? "#ff765e" : "#ffda6b", 1 - warn / 5.6);
+        c.item(g, w, call!.mode, a, b, 94, {
+          hl: +(c.hintOn && w === call!.target),
+        });
+        ring(
+          g,
+          a,
+          b,
+          55,
+          warn < 1.05 ? "#acbdc6" : hits[i] ? "#ff765e" : "#ffda6b",
+          1 - warn / 5.6,
+        );
       });
     for (const a of spiders) {
       for (let j = -1; j <= 1; j++)
-        for (const i of [-1, 1]) line(g, a.x, a.y, a.x + 32 * i, a.y + j * 22 + 7 * Math.sin(t * 23), "#ff91ab", 6);
+        for (const i of [-1, 1])
+          line(
+            g,
+            a.x,
+            a.y,
+            a.x + 32 * i,
+            a.y + j * 22 + 7 * Math.sin(t * 23),
+            "#ff91ab",
+            6,
+          );
       oval(g, a.x, a.y, 20, 18, "#b13668");
       label(g, a.word, a.x, a.y - 33, 19);
       oval(g, a.x + 4, a.y - 4, 7, 7, "#fee086");
     }
     for (const s of shots) line(g, s.x, s.y, s.x, s.y + 19, "#82fff4", 7);
-    for (const j of [-1, 1]) line(g, x, y - 21, x + j * 35, y + 23, "#7bddd4", 14);
+    for (const j of [-1, 1])
+      line(g, x, y - 21, x + j * 35, y + 23, "#7bddd4", 14);
     oval(g, x, y, 17, 29, "#fff8bb");
     oval(g, x, y, 10, 14, "#215978");
     if (immune > 0) ring(g, x, y, 44, "#bafff8");
+    if (rest > 0 && patches.length) {
+      slab(g, 212, 512, 296, 75, "#082635ee", 20);
+      label(
+        g,
+        numbers[beat] + "   +" + bonus,
+        360,
+        549,
+        37,
+        beat === 3 ? "#7bffb3" : "#ffe589",
+      );
+    }
     slab(g, 8, 149, 704, 49, "#11212b", 12);
     label(g, "⚑ " + wave + " / " + total, 125, 174);
-    label(g, t < 2 || rest ? layouts[layout] : (blue ? T.bugBlue : T.bugRed) + " 🔑 " + kills, 360, 174);
+    label(
+      g,
+      rest && patches.length
+        ? numbers[beat] + "  +" + bonus
+        : t - roundStart < 2 || rest
+          ? layouts[layout]
+          : (blue ? T.bugBlue : T.bugRed) + " 🔑 " + kills,
+      360,
+      174,
+    );
     label(g, "♥ ".repeat(barrier), 585, 174, 23, "#ff998e");
   }
-  onSurge(c, () => { poison.clear(); barrier=3; rapid=10; });
+  onSurge(c, () => {
+    poison.clear();
+    barrier = 3;
+    rapid = 10;
+  });
   return {
     draw,
     update,
     solve,
+    hint() {
+      c.hintOn = true;
+      c.assisted = true;
+    },
     down: steer,
     move(p: Pt) {
       if (c.ptr.down) steer(p);
@@ -477,6 +628,17 @@ export function garden(c: GameCtx, radio = false) {
     dbg: () => ({
       t,
       layout,
+      call,
+      marked,
+      hits,
+      rest,
+      beat,
+      healed,
+      bonus,
+      patches,
+      warn,
+      blue,
+      loot,
       solo,
       bunker,
       rapid,

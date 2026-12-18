@@ -73,7 +73,7 @@ export const lessons = {
   ciempies: [
     "Dodge the crawling segments and clear a route through the garden.",
     "Shoot the matching cap",
-    "Hit it twice, follow the key and look for the opening at the head.",
+    "Hit it twice. Chase the key, strike the flashing head and save damaged caps for regrowth.",
   ],
   excava: [
     "Dig tunnels to the trapped miner. Face a pursuer and pump to stop it.",
