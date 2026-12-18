@@ -469,7 +469,7 @@ Each row refers to the batch size and original item number in the owner’s thre
 | 225 | 9 | Partial | Correct blocks lower the pursuer's bars. Word completion bursts the guard and grants coins. The pit can remove it earlier. |
 | 225 | 10 | Partial | Pesado reduces speed and jump height. The bridge sags under one carried block. No stacking. |
 | 225 | 11 | Core found | Nearby tiles remain readable in darkness. Luz persists through the rest of this run. |
-| 225 | 12 | Not located | Directional rings accompany repeated speech. Wrong forks damage health. The sound is not stereo-panned. |
+| 225 | 12 | Not located | The repeated word and hint favor the correct corridor. Measured left and right channel energy on both browsers. Direction rings remain for mono speakers. A wrong fork costs health and retains the choice. |
 | 225 | 13 | Partial | Falling blocks target the player. The stone face cracks per letter and changes its attack between cycles. |
 | 225 | 14 | Core found | Time target per word, relics and treasure access for performance. Unlocks last for this run. |
 | 225 | 15 | Partial | Two players share one device, switching between vowels and consonants. Relay checks complete runs with switches. |

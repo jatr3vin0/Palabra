@@ -2,7 +2,7 @@ import {startRun} from "./caravan";
 import { expedition } from "./expedition";
 import { playHelp } from "./playHelp";
 import { onInterrupt } from "./interrupt";
-import { gameRadio } from "./radio";
+import { gameRadio, type Direction } from "./radio";
 import { mountPower, recharge, drawSurge } from "./surge";
 import { rewards } from "./rewards";
 import type { GameCtx, Round, Scene, Session } from "../engine";
@@ -294,14 +294,18 @@ export function guided<S extends Scene>(
     }
     setPrompt.call(c, p);
   };
-  c.say = function (text) {
+  let deferredSide: Direction | undefined;
+  c.say = function (text: string, side?: Direction) {
     // A radio message must not replace a queued target on the voice player's single pending slot.
     if (protectedFor > 0) {
-      if (text !== current?.target.es) deferred = text;
+      if (side || text !== current?.target.es) {
+        deferred = text;
+        deferredSide = side;
+      }
       return;
     }
     if (resolving && active && text === current?.target.es) return;
-    radio.send(text, active && current?.target.es === text);
+    radio.send(text, active && current?.target.es === text, side);
   };
   c.round = function (n, o) {
     calling = n > 1 && o?.speak !== false;
@@ -342,6 +346,7 @@ export function guided<S extends Scene>(
       );
       protectedFor = 1.65;
       deferred = "";
+      deferredSide = undefined;
       radio.send(w.es, true);
       effect(c, "guide", 0, 0, "♫  " + action);
       return current;
@@ -506,8 +511,9 @@ export function guided<S extends Scene>(
     while (s.waves.length && s.waves[0].age >= 0.75) s.waves.shift();
     if (s.card && (s.card.left -= dt) <= 0) s.card = undefined;
     if (protectedFor > 0 && (protectedFor -= dt) <= 0 && deferred) {
-      if (!c.over) radio.send(deferred);
+      if (!c.over) radio.send(deferred, false, deferredSide);
       deferred = "";
+      deferredSide = undefined;
     }
     recovery = Math.max(0, recovery - dt);
     milestone = Math.max(0, milestone - dt);

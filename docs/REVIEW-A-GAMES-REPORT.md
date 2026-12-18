@@ -23,7 +23,7 @@ There are 550 location names and 550 power names. The expedition layer uses ten 
 
 The mobile preview opened all 550 levels on both browser engines. The 55 rotation checks kept their sessions. In rapid repeated WebKit rotations, Cápsulas sometimes needed another 68–101 ms after the initial 110 ms sample to finish resizing. This needs real-device confirmation. There was no physical iPhone session or instrumentation to certify sustained 60 fps or zero allocation. Some draw paths still create temporary arrays.
 
-Adaptations include visual direction rings paired with repeated speech in Deletrea, a single narrator and spoken melody in Simón, and board-specific bridge placement in Conecta. See [voice requests](REQUESTS-B.md). Human review of fun, thumb reach and spoken clarity remains open. Builder A can review each game separately on games-b-review.
+Adaptations include a single narrator and spoken melody in Simón, and board-specific bridge placement in Conecta. See [voice requests](REQUESTS-B.md). Human review of fun, thumb reach and spoken clarity remains open. Builder A can review each game separately on games-b-review.
 
 ## Earlier checks
 
@@ -199,7 +199,7 @@ A wrong deposit uses the current word and costs a life. The player repairs the s
 
 Checked 20 baseline and 40 final stage runs including guardians across levels 1–10. In Chromium and WebKit, check-deletrea.cjs ran 160 accelerated pointer clears to guardian entry and 40 hazard or keyboard probes. The separate real-time bot finished 8/8 in 71 seconds without page errors. Offline opening word played with mouse at 1280×840 and emulated touches at 390×844 and 844×390. No source diagnostics. The full compiler still reports 22 diagnostics outside src. Static build used the missing voice override.
 
-Limits include single-device relay, fixed statue tracks, visual direction rings with mono speech, and a treasure wing within the same level. Curated longer words use spoken syllables. Other longer words split into unvoiced spelling groups. A fast exit can interrupt praise. Voice checks covered decoding, content addressing, signal and opening playback. Pronunciation, sustained frame rate and physical phone play still require review.
+Limits include single-device relay, fixed statue tracks, visual direction rings for mono devices, and a treasure wing within the same level. Curated longer words use spoken syllables. Other longer words split into unvoiced spelling groups. A fast exit can interrupt praise. Voice checks covered decoding, content addressing, signal and opening playback. Pronunciation, sustained frame rate and physical phone play still require review.
 
 Narrator inventory for this change, including reused audio and the how-to variant
 
@@ -919,3 +919,9 @@ For list 150 items 4 and 6, four cached badges identify the verb bubbles. The wi
 One level-nine campaign lost three lives at the swinging cage after 19 correct deliveries. A separate ten-run trace also lost once. The aiming dots now use the future formation position at contact, including rotation, with a cross over a predicted cage hit. The actual shot uses the same substep clock. The original shorter guide remains in wind. The three physics tests compared 240 trajectories against separately computed drawn positions. The ten traced repeats cleared without damage. All 60 campaigns, 190 browser scenarios, 26 physics checks and three offline checks passed. One earlier fresh bot lost its server during a rebuild. The clean retest below ran in isolation.
 
 The fresh bot finished 12/12 in 42 seconds with three lives and no page errors. The corrected timing and directional tests use the existing vocabulary and session speed.
+
+### Deletrea · corridor audio
+
+List 225 item 12 now routes the word echo and the repeat hint toward the exit. A directional cue stays attached to its own request through the game radio. Ordinary speech stays centered. The rings still identify a safe path on mono devices and the existing speech fallback remains available. No new recordings or engine changes.
+
+The level-five probe in scripts/qa/check-echo-audio.cjs split the panner output into left and right analysers during playback of “hielo”. Chromium and WebKit both measured about seven times the amplitude on the correct side, in both directions. That measures browser playback before any device downmix. All 60 campaigns, 200 direct browser scenarios and three offline checks passed. The fresh bot finished 8/8 in 74 seconds with three lives and no page errors.

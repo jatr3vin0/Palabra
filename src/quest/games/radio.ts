@@ -48,7 +48,10 @@ async function clip(ctx: AudioContext, text: string) {
   }
   return ready;
 }
-type Request = { text: string; target: boolean };
+// Direction belongs to a single cue. Other prompts remain centered, even
+// when a corridor closes before the next vocabulary clip has decoded.
+export type Direction = -1 | 1;
+type Request = { text: string; target: boolean; side?: Direction };
 export function gameRadio(fallback: (text: string) => void) {
   let live = true,
     playing: Request | undefined,
@@ -87,9 +90,15 @@ export function gameRadio(fallback: (text: string) => void) {
       node.buffer = buffer;
       node.playbackRate.value = S().slow ? 0.8 : 1;
       gain.gain.value = getVoiceVolume();
-      node.connect(gain).connect(ctx.destination);
+      const pan = r.side && ctx.createStereoPanner ? ctx.createStereoPanner() : undefined;
+      node.connect(gain);
+      if (pan && r.side) {
+        pan.pan.value = r.side * 0.82;
+        gain.connect(pan).connect(ctx.destination);
+      } else gain.connect(ctx.destination);
       node.onended = () => {
         gain.disconnect();
+        pan?.disconnect();
         done(r);
       };
       source = node;
@@ -103,9 +112,9 @@ export function gameRadio(fallback: (text: string) => void) {
       clearTimeout(timeout);
     }
   }
-  function send(text: string, target = false) {
+  function send(text: string, target = false, side?: Direction) {
     if (!live || !text) return;
-    const r = { text, target };
+    const r = { text, target, side };
     if (!playing) void start(r);
     else if (target || !next?.target) next = r;
   }

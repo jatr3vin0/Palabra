@@ -99,7 +99,8 @@ const available = [
   "hielo",
   "viento",
 ];
-export function temple(c: GameCtx, look: Look): Scene {
+type TempleContext = GameCtx & { say(text: string, side?: -1 | 1): void };
+export function temple(c: TempleContext, look: Look): Scene {
   const chapter = stageIndex(c),
     level = chapter + 1,
     deck = templeDeck(c, level),
@@ -982,7 +983,7 @@ export function temple(c: GameCtx, look: Look): Scene {
     if (!started) {
       if (echo >= 0 && (echoTime -= dt) <= 0) {
         echoTime = 2.7;
-        c.say(w.es);
+        c.say(w.es, echo ? 1 : -1);
       }
       return;
     }
@@ -999,7 +1000,7 @@ export function temple(c: GameCtx, look: Look): Scene {
     }
     stationary = p.ground && !p.vx && target < 0 ? stationary + dt : 0;
     speech += dt;
-    if (speech > 6.5 && stationary > 1.2) {
+    if (echo < 0 && speech > 6.5 && stationary > 1.2) {
       speech = 0;
       c.say(w.es);
       clue = 1.35;
@@ -1007,7 +1008,7 @@ export function temple(c: GameCtx, look: Look): Scene {
     if (echo >= 0) {
       if ((echoTime -= dt) <= 0) {
         echoTime = 2.7;
-        c.say(w.es);
+        c.say(w.es, echo ? 1 : -1);
       }
       return;
     }
@@ -1626,7 +1627,7 @@ export function temple(c: GameCtx, look: Look): Scene {
     destroy: off,
     hint() {
       clue = 4;
-      c.say(w.es);
+      c.say(w.es, echo < 0 ? undefined : echo ? 1 : -1);
     },
     solve,
     dbg: () => ({

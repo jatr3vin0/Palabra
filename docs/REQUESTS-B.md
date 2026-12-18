@@ -38,4 +38,4 @@ Please include the spoken.ts interceptDecoys array under villain in future voice
 
 ## Review of the three historical upgrade lists
 
-The game-side review uses the existing speech path. For the exact audio variants, the voice owner would need to support temporary left/right placement on Deletrea echoes and a second narrator and sung endings for Simón. Keep normal playback and the visible direction cues on phones with a single speaker. Curated syllable clips in Deletrea do not cover arbitrary long words. No new dialogue was introduced by the final regression fixes. The detailed inventory and draft clip notes are in REVIEW-A-GAMES-REPORT.md.
+The game-side review uses the existing speech path. Deletrea routes echoes to the appropriate channel inside the game. Simón still needs a second narrator and sung endings for the requested audio variants. Keep normal playback and the visible direction cues on phones with a single speaker. Curated syllable clips in Deletrea do not cover arbitrary long words. No new dialogue was introduced by the final regression fixes. The detailed inventory and draft clip notes are in REVIEW-A-GAMES-REPORT.md.
