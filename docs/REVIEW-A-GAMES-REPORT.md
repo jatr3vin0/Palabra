@@ -813,3 +813,13 @@ Center returns get artificial sideways drift. A filled rectangular opening gives
 The baseline had a short finish at level seven and a loss at nine. Replaced minimum sideways drift with center returns, opened a practice channel under gold, drew the moving crab and added direction guides. Supplies wait during a close return so saving the ball need not cost a wrong word. Finishing now requires both walls and the Spanish quota. Kept powers and warp. Reused Apunta. No new speech.
 
 Seven fixture groups including 100 mixed rallies, 60 campaigns, 100 input cases, three real-time serve and audio checks and a fresh 3/3 bot in 51 seconds. Touch feel needs device play.
+
+### Mesa de estrellas pre-change audit
+
+The drain consumes a list with small popups at 0.7 seconds per word and the last bank discards any remaining words. It can clear with unfinished Spanish. Plunger strength hardly changes the trajectory. The orbit awards a spare automatically on every third visit. Check actual launch lanes, ramp order, spell bank, locks, warnings, saves, a picture-linked spinner and audible per-ball count-up.
+
+### Mesa de estrellas results
+
+Added the spoken count-up for both drain and victory with dedicated space for the picture and total. Tuned the plunger rail to send the ball through the selected lane. A matching launch lights a ramp. Fixed the magnet timer, matched the orbit word to a rotating goal and protected the final word quota. Retained the existing letter bank, shot sequence and locks. No new speech.
+
+Seven fixture groups including 100 mixed tables, 60 campaigns, 100 control tests, three real-time opening audio and launch tests and a fresh 3/3 bot in 81 seconds passed. The count-up test checks speech dispatch. Human listening remains open.

@@ -166,7 +166,7 @@ export const lessons = {
     "A good catch powers up your paddle. Break the wall without losing the ball.",
   ],
   flipper: [
-    "Launch, then flip just before the ball rolls off either paddle.",
+    "Launch when the named lane shines. Flip on the left or right.",
     "Hit the matching bumper",
     "Claim a lit match with the middle button. Keep the ball above the drain.",
   ],

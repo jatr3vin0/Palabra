@@ -144,7 +144,7 @@ The transferred games aventura, carrera, deletrea, frases, parejas, conecta, ban
 | buscaminas | bot-pass | 3/3 in 81s · 7560 logic boards, 26 daily shapes, 20 full pointer routes |
 | adivina | bot-pass | 3/3 in 45s · Tower races, key routes, retries and daily medal tests |
 | crucigrama | bot-pass | 3/3 in 60s · Spoken landmarks, painted streets and opening gates |
-| flipper | bot-pass | 8/8 in 33s · Paddle arcs and bumper contacts |
+| flipper | bot-pass | 3/3 in 81s · Lane shots, live saves and voiced bank tally |
 | ladrillos | bot-pass | 3/3 in 51s · Wing returns, protected catches and wall quota |
 | calle | bot-pass | 4/4 in 72s · Truck horn, night crossings and safe order retries |
 | serpiente | bot-pass | 3/3 in 75s · Length gates, swipe steering and exit orders |
