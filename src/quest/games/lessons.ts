@@ -203,7 +203,7 @@ export const lessons = {
   adivina: [
     "Spell the hidden Spanish word before the wolf reaches the gate.",
     "Use the clue to spell it",
-    "Green letters are in place. Yellow letters belong elsewhere. Spend coins for clues.",
+    "Green fixes a letter. Yellow means move it. Tap a letter door for coins. Fewer tries earn a better daily medal.",
   ],
   crucigrama: [
     "Pick a street and type the Spanish name of its picture.",
