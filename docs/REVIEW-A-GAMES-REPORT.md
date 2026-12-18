@@ -10,6 +10,12 @@ After the Nieve adjustment the full run reached all Spanish goals and completed 
 
 The text of every entry in the review matched the corresponding uploaded list. The package includes a source check with a hash of each list and each request. The static build passed with the missing-voice override. The requested TypeScript filter returned no source errors. Unfiltered TypeScript reported 22 diagnostics in qa-tmp, scripts/sim-srs.ts and the server entry files.
 
+### Latest historical recheck
+
+Gameplay commit `59515ee0`. Matched all 695 entries verbatim to the uploads and checked that each review note is present in the index. All 322 initially flagged requests have an implementation or an adaptation documented. The package separates the historical finding from current behavior. It does not assign 695 test passes.
+
+The two-seed run completed 2,200 campaigns with 17,360 correct responses. First levels took 32–88 simulated seconds. The additional seed covered 14 games, bringing the focused subtotal to 840 campaigns across their first ten levels. The same 140 levels have 2,504 browser scenario records including controlled states. Aventura stages 11–32 passed 44 separate campaigns. All 550 random-input and 550 recovery checks passed. The preview opened every stage in Chromium and WebKit. The 65 rotation checks included two delayed layout readings in Cápsulas that settled before the assertion. Physical iPhone play, subjective feel and pronunciation still need review. No changes to the learning engine, shared save schema or word data.
+
 ### Conecta · crossed feeds
 
 Item 225/12. Four installed connections now conceal two randomized swaps. Colored signal panels with one to four dots let players compare a word to its house even when multiple words have the same category. Correct the two faults first for three extra coins. Tracing either healthy wire first keeps the board playable and forfeits that bonus. All four connections still require manual routing. A screenshot revealed wire ends covering labels. Cables and their current now stop at the tile edge. No new spoken text.
@@ -73,7 +79,7 @@ One landscape campaign took 91 simulated seconds at level one. Two of 100 additi
 - Run `npx tsc --noEmit 2>&1 | grep '^src/'` and build with `ALLOW_MISSING_VOICE=1 bash scripts/build-static.sh`. Restart a local server on port 8123 from dist-quest after the build. The source filter was clear. There are still 22 diagnostics in qa-tmp, scripts/sim-srs.ts, serve.ts and vercel-entry.ts.
 - Run `scripts/qa/audit-stages.cjs` under Node with SEED=18129, then WIDE=1 and SEED=34691. Both runs include desktop Chromium. The first uses portrait WebKit, the second landscape WebKit. Each uses a fixed simulation clock. Level ten requires all three guardian phases. First attempts are retained. The same seed may produce a different playthrough because the browser and narration also change timing.
 - Run `scripts/qa/audit-freeplay.cjs` for short random keyboard and pointer input and `scripts/qa/audit-recovery.cjs` for WebKit taps, controlled hazard damage, a wrong answer on the same tick as another hit, word return, assisted play, loss and retry. The controlled checks use a disposable profile.
-- Run `scripts/qa/check-pilgrimage.cjs`, the game-specific checks and `BROWSER_AUDIO=1 node scripts/qa/check-game-cues.cjs`. The two engines decoded all 938 fixed cues. This excludes unrecorded vocabulary, sound quality and overlap judgments. The inventory in the individual notes includes earlier draft lines.
+- Run `scripts/qa/check-pilgrimage.cjs`, the game-specific checks and `BROWSER_AUDIO=1 node scripts/qa/check-game-cues.cjs`. The two engines decoded all 944 fixed cues. The latest scan additionally found the existing recordings for “¡Enredaderas!”, “Muelle”, “Corriente”, “Las botas”, “La chaqueta” and “La capa”. This excludes unrecorded vocabulary, sound quality and overlap judgments. The inventory in the individual notes includes earlier draft lines.
 
 ### Handback limits
 
