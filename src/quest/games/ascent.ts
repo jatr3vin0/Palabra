@@ -4,7 +4,7 @@ import { guided } from "./coach";
 import { T } from "../spoken";
 import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
 import { clamp } from "../draw";
-import { line, oval, slab, ring, runner, type G } from "./field";
+import { actor, line, oval, slab, ring, runner, type G } from "./field";
 export const escalada: GameDef = {
   id: "escalada",
   mechanic: "doodle-climb",
@@ -117,7 +117,12 @@ export function ascent(c: GameCtx, radio = false) {
   const wells = [7, 22, 37],
     bats = [10, 25, 40],
     sides = [-1, 1],
-    numbers = [T.hundredA, T.twoHundredA, T.threeHundredA, T.fourMaze],
+    numbers: readonly string[] = [
+      T.hundredA,
+      T.twoHundredA,
+      T.threeHundredA,
+      T.fourMaze,
+    ],
     places = ["hierba", T.skyA, T.spaceA],
     gear = new Set<number>(),
     glows = [{ hl: 0 }, { hl: 1 }];
@@ -126,6 +131,15 @@ export function ascent(c: GameCtx, radio = false) {
     engine = 0,
     thrust = 0,
     flights = 0,
+    flightStart = 0,
+    flightRow = 0,
+    haloHeight = 0,
+    haloBase = 0,
+    haloSide = 0,
+    haloLive = false,
+    haloFlash = 0,
+    halos = 0,
+    savedHaloX = 0,
     portal = 0,
     edge = 0,
     heldSide = 0,
@@ -145,6 +159,10 @@ export function ascent(c: GameCtx, radio = false) {
   // A large jump can cross more than one cue in the same frame.
   const calls: string[] = [];
   let radioWait = 0;
+  const haloX = () =>
+    haloBase +
+    (12 + level * 3) *
+      Math.sin((t - flightStart) * (1.6 + 0.16 * level) + flightRow);
   function cue(line: string) {
     if (radio && !calls.includes(line)) calls.push(line);
   }
@@ -171,10 +189,16 @@ export function ascent(c: GameCtx, radio = false) {
     death = 1.24;
     heldSide = 0;
     thrust = 0;
+    haloLive = false;
+    haloFlash = 0;
     gust = 0;
     portal = 0;
     zone = -1;
-    calls.length = 0;
+    // A fall cancels transient hazards, but earned altitude calls must
+    // still play after respawn because the tier will not trigger twice.
+    for (let i = calls.length - 1; i >= 0; i--)
+      if (!numbers.includes(calls[i]) && !places.includes(calls[i]))
+        calls.splice(i, 1);
     c.hurt(x, Math.min(900, screen(h)));
     c.fx.burst(x, Math.min(900, screen(h)), "#ffd67b", 16);
   }
@@ -231,6 +255,30 @@ export function ascent(c: GameCtx, radio = false) {
       cue(places[band / 15]);
     }
   }
+  function launch(a: Pad) {
+    gear.add(a.n);
+    flights++;
+    engine = a.n < 15 ? 1 : 2;
+    thrust = engine === 1 ? 1.8 : 1.55;
+    // Brake for the summit so both the crest and the landing stay in view.
+    const ceiling = rows[summit][0].h - h + 365;
+    v = engine === 1 ? 1320 : Math.min(1780, Math.sqrt(2 * gravity * ceiling));
+    flightRow = a.n;
+    flightStart = t;
+    haloHeight =
+      h + (v * v) / (2 * (engine === 1 ? gravity - 400 : gravity)) - 80;
+    haloSide = (level + Math.floor(a.n / 15)) % 2 ? 1 : -1;
+    haloBase = 360 + haloSide * (142 + ((level * 31 + a.n * 11) % 107));
+    haloLive = true;
+    haloFlash = 0;
+    // Announce the launch ahead of sightseeing cues. The coach protects
+    // any active vocabulary recording.
+    if (radio) {
+      c.say(engine === 1 ? T.hatA : T.rocketName);
+      radioWait = 1.3;
+    }
+    c.fx.burst(x, screen(h), engine === 1 ? "#83fff9" : "#ffdc5a", 45);
+  }
   function bounce(a: Pad) {
     if (a.crack) {
       a.gone = true;
@@ -238,6 +286,7 @@ export function ascent(c: GameCtx, radio = false) {
       c.fx.burst(x, screen(h), "#ffa977", 11);
       return;
     }
+    haloLive = false;
     if (a.n > top && Math.abs(x - pos(a, t)) < 32) {
       if (++perfect % 4 === 0) armor = true;
     } else perfect = 0;
@@ -256,16 +305,7 @@ export function ascent(c: GameCtx, radio = false) {
     const boost = kitBoost || lift || a.spring || trampoline;
     v = trampoline ? 1350 : a.spring ? 1170 : kitBoost ? 1090 : leap;
     if (retry && a.n === next) v = 722;
-    if (lift) {
-      gear.add(a.n);
-      flights++;
-      engine = a.n < 15 ? 1 : 2;
-      // The propeller floats above the next camp, the jetpack vaults a band of ledges.
-      thrust = engine === 1 ? 1.8 : 1.55;
-      v = engine === 1 ? 1320 : 1780;
-      cue(engine === 1 ? T.hatA : T.rocketName);
-      c.fx.burst(x, screen(h), engine === 1 ? "#83fff9" : "#ffdc5a", 35);
-    }
+    if (lift) launch(a);
     if (boost) {
       phase = Math.max(phase, kitBoost ? 3.6 : lift ? 2.4 : 1.5);
       boosts++;
@@ -291,6 +331,7 @@ export function ascent(c: GameCtx, radio = false) {
     bandTime = Math.max(0, bandTime - dt);
     metres = Math.max(0, metres - dt);
     thrust = Math.max(0, thrust - dt);
+    haloFlash = Math.max(0, haloFlash - dt);
     danger = Math.max(0, danger - dt);
     netFlash = Math.max(0, netFlash - dt);
     if (death) {
@@ -340,12 +381,20 @@ export function ascent(c: GameCtx, radio = false) {
     for (const n of wells) {
       const dx = 360 - x,
         r = Math.hypot(dx, rows[n][0].h - h);
+      if (
+        n <= next &&
+        h >= rows[n][0].h - 545 &&
+        h < rows[n][0].h + 168 &&
+        zone !== n
+      ) {
+        zone = n;
+        if (radio) {
+          c.say(T.awayA);
+          radioWait = 1.15;
+        }
+      }
       if (r < 268) {
         danger = 0.5;
-        if (zone !== n) {
-          zone = n;
-          cue(T.awayA);
-        }
       }
       if (r < 174) {
         // Move the steering anchor too so gravity keeps acting between thumb events.
@@ -379,6 +428,20 @@ export function ascent(c: GameCtx, radio = false) {
     v -= gravity * dt;
     if (thrust > 0 && engine === 1 && v > 0) v += dt * 400;
     cam = Math.max(cam, h - 371);
+    if (haloLive) {
+      const u = haloX();
+      if (Math.hypot(x - u, h - haloHeight) < 66) {
+        savedHaloX = u;
+        haloLive = false;
+        haloFlash = 0.68;
+        halos++;
+        armor = true;
+        c.extraCoins += 2;
+        c.fx.burst(x, screen(h) - 36, "#ffda4a", 55);
+        c.fx.popup(x, screen(h) - 112, "+2  ·  ◈", "#fff18f");
+        c.sfx("win");
+      } else if (v < 0 && h < haloHeight - 70) haloLive = false;
+    }
     // Catch only a missed retry. Never issue a grade, shield or altitude for a rebound.
     if (retry && kit && v < 0) {
       const net = rows[next][0].h - 55;
@@ -391,10 +454,6 @@ export function ascent(c: GameCtx, radio = false) {
         c.fx.burst(x, screen(h), "#61e1ff", 12);
         return;
       }
-    }
-    if (screen(h) > 1050) {
-      lose();
-      return;
     }
     for (let n = 0; n <= summit; n++) {
       const pair = rows[n],
@@ -429,6 +488,23 @@ export function ascent(c: GameCtx, radio = false) {
           return;
         }
       }
+      // A boosted leap can skip the entire landing surface. Let the
+      // player catch visible gear in flight without bypassing a word gate.
+      if (
+        n % 15 === 13 &&
+        n <= next &&
+        !gear.has(n) &&
+        v > 0 &&
+        before < y &&
+        h >= y &&
+        Math.abs(x - pos(pair[0], t)) < 53
+      ) {
+        launch(pair[0]);
+        phase = Math.max(phase, 2.4);
+        boosts++;
+        c.sfx("jump");
+        return;
+      }
       if (n > next || v >= 0 || before < y || h > y) continue;
       for (const a of pair)
         if (!a.gone && Math.abs(x - pos(a, t)) <= a.w * 0.5 + 13) {
@@ -436,6 +512,7 @@ export function ascent(c: GameCtx, radio = false) {
           return;
         }
     }
+    if (screen(h) > 1050) lose();
   }
   function update(dt: number) {
     const count = Math.ceil(c.speed * dt * 100);
@@ -699,6 +776,63 @@ export function ascent(c: GameCtx, radio = false) {
         86 * (1.2 - portal) + 26,
         "#80ffff",
       );
+    if (haloLive || haloFlash > 0) {
+      const u = haloLive ? haloX() : savedHaloX,
+        y = screen(haloHeight) - 37;
+      actor(g, u);
+      if (haloLive) {
+        const coin = engine === 1 ? "#91fff0" : "#ffdd50";
+        ring(g, u, y, 58, "#492541");
+        ring(g, u, y, 53, coin);
+        for (let i = 0; i < 12; i++) {
+          const a = t * 2 + (i * Math.PI) / 6;
+          oval(g, u + 56 * Math.cos(a), y + 56 * Math.sin(a), 4, 4, "#fff8cd");
+        }
+        const w = 7 + 14 * Math.abs(Math.cos(t * 6));
+        oval(g, u, y, w + 3, 27, "#c6781c");
+        oval(g, u, y - 2, w, 24, "#ffdf41");
+        oval(g, u - 3, y - 8, w * 0.42, 11, "#fff7be");
+      } else {
+        const burst = 1 - haloFlash / 0.68;
+        ring(g, u, y, 57 + burst * 105, "#ffe556", 1 - burst);
+        for (let i = 0; i < 12; i++) {
+          const a = (i * Math.PI) / 6,
+            r = 67 + burst * 175;
+          line(
+            g,
+            u + Math.cos(a) * r,
+            y + Math.sin(a) * r,
+            u + Math.cos(a) * (r + 25),
+            y + Math.sin(a) * (r + 25),
+            "#fff391",
+            6,
+          );
+        }
+      }
+      g.restore();
+      // The upper third may already be showing the word reward.
+      const signX = clamp(u, 136, 584),
+        signY = clamp(screen(h) + 125, 650, 888);
+      const ink = haloLive ? "#8fffee" : "#ffdc57";
+      slab(g, signX - 112, signY - 26, 224, 52, "#0a1835f5", 17);
+      txt(
+        g,
+        haloLive ? (haloSide < 0 ? T.escapeLeft : T.escapeRight) : "+2   ◈",
+        signX,
+        signY,
+        27,
+        ink,
+      );
+      if (haloLive) {
+        const a = signX + 94 * haloSide;
+        for (const k of sides)
+          line(g, a - 11 * haloSide, signY + 12 * k, a, signY, ink, 5);
+        for (let j = 0; j < 4; j++) {
+          const q = (t * 1.7 + j / 4) % 1;
+          oval(g, u, signY - 35 - q * 145, 6 - q * 4, 6 - q * 4, ink);
+        }
+      }
+    }
     if (armor) ring(g, x, screen(h) - 37, 46, "#fc6");
     if (pulse > 1.47)
       ring(g, x, screen(h) - 37, (1.9 - pulse) * 810 + 40, "#c6fbff");
@@ -765,6 +899,13 @@ export function ascent(c: GameCtx, radio = false) {
       engine,
       thrust,
       flights,
+      flightRow,
+      haloX: haloX(),
+      haloHeight,
+      haloSide,
+      haloLive,
+      halos,
+      haloFlash,
       zone,
       danger,
       armor,

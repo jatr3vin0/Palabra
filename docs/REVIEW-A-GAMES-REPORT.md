@@ -1269,3 +1269,13 @@ An isolated test reproduced a double penalty when a wrong chest and a pursuing g
 The updated input suite passed 160 Chromium and WebKit scenarios, including 20 captures, 20 escapes and 20 two-fragment recoveries. All 60 campaign runs passed with 312 correct credits and zero wrong. Level one took 40–47 simulated seconds. The exported preview played the recorded El cofre de oro and added six seconds and two coins without a second grade at widths 390, 844 and 1280. The static build passed with ALLOW_MISSING_VOICE=1. No src diagnostics appeared. Type errors elsewhere, physical phone feel and narration quality remain outside these checks.
 
 The live bot finished 3/3 in 48 seconds with all three lives and no page errors.
+
+### Escalada · summit recovery and flight rewards
+
+The baseline centered rocket test at ledge 43 lost the player before summit contact on levels four and five. The launch now limits its apex to keep the summit visible. Landings resolve before the fall check. Steering into gear on the way up can catch it even if a boost skips its platform. A pending Spanish split still blocks the pickup. Flight names play at launch, queued altitude calls survive falls and the vortex warns on approach. No new spoken lines.
+
+Each launch offers an optional moving ring. A direction sign appears below the climber so the prior word reward leaves it readable. A catch pays two coins and armor without grading a word. A miss or a landing expires the ring. An early test caught a missed ring lingering after a high landing. The updated tests cover all 30 pickups with catches and misses, all 10 summit landings at three speeds, blocked interceptions and 100 mixed ascents.
+
+All 120 input tests and 60 campaign runs passed, with 312 correct campaign credits. Level one took 45 simulated seconds. The exported level-one preview verified playback of ¡Aléjate!, Cien and sombrero and a successful ring catch at widths 390, 844 and 1280. The rocket recording was checked at its game call site. Physical phone feel and pronunciation still need human review. The static build passed with ALLOW_MISSING_VOICE=1. No src diagnostics appeared. The full type check still has diagnostics outside src.
+
+The fresh bot finished 3/3 in 45 seconds with three lives and no page errors.

@@ -97,7 +97,47 @@ async function scenario({ level, mode }) {
   tick(9);
   snap("start");
 
-  if (mode === "left" || mode === "right") {
+  if (mode === "flight") {
+    let last = 0,
+      earned = 0;
+    tap(360, 720);
+    for (let i = 0; i < 1400 && !c.over; i++) {
+      const a = d();
+      if (a.haloLive) {
+        if (a.flightRow !== last) {
+          last = a.flightRow;
+          earned = c.progress;
+          check(
+            heard.includes(a.engine === 1 ? "sombrero" : "Cohete"),
+            "launch cue",
+          );
+          snap("flight" + last);
+        }
+        tap(a.haloX, 720);
+      } else {
+        if (a.haloFlash) {
+          check(c.progress === earned && a.armor, "catch is not a grade");
+          snap("reward" + last);
+        }
+        const high = a.h + Math.max(0, a.v) ** 2 / 3480;
+        let n = a.next || 5;
+        while (n > 0 && a.rows[n][0].h > high) n--;
+        if (n % 15 === 14 && !a.flights) n--;
+        const pad = a.rows[n][n === a.next && a.word ? a.choice : 0];
+        tap(pad.x + pad.amp * Math.sin(a.drift + n), 720);
+      }
+      tick(5);
+      if (d().halos && !d().haloFlash) break;
+    }
+    check(
+      d().halos === 1 &&
+        d().flights === 1 &&
+        d().flightRow === 13 &&
+        c.wrong === 0 &&
+        c.lives === 3,
+      "first flight reward",
+    );
+  } else if (mode === "left" || mode === "right") {
     const side = mode === "left" ? -1 : 1;
     fire("down", side === 1 ? 702 : 18, 480);
     until(() => d().wraps, 90);
@@ -182,6 +222,8 @@ async function scenario({ level, mode }) {
     progress: c.progress,
     wrong: c.wrong,
     lives: c.lives,
+    flights: d().flights,
+    halos: d().halos,
   };
 }
 (async () => {
@@ -203,7 +245,7 @@ async function scenario({ level, mode }) {
         Object.assign(__quest.save(), { stage: 2, gender: "boy" });
       });
       for (const mode of (
-        process.env.MODES || "left,right,hit,retry,idle"
+        process.env.MODES || "left,right,hit,retry,idle,flight"
       ).split(",")) {
         for (let level = 1; level <= 10; level++) {
           const { shots, ...result } = await p.evaluate(scenario, {

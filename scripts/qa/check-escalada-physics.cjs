@@ -120,7 +120,7 @@ test("gear calls, charge limits, trampoline and spring", () => {
     speeds.push(d().v);
     if (n === 13 || n === 28) {
       for (let i = 0; i < 6; i++) f.broadcast(2);
-      assert.equal(heard.at(-1), n === 13 ? T.hatA : T.rocketName);
+      assert.equal(heard[0], n === 13 ? T.hatA : T.rocketName);
       assert(d().thrust > 1);
       f.bounce(p);
       assert.equal(d().flights, 1);
@@ -233,4 +233,84 @@ test("the recovery net keeps the same word until a controlled landing", () => {
   s.down({ x: 170, y: 720 });
   tick(62);
   assert(c.progress === 1 && c.lives === 2 && !d().word);
+});
+test("30 summit flights land at all three speeds without a phantom fall", () => {
+  for (let level = 1; level <= 10; level++)
+    for (const speed of [0.5, 0.8, 1.54]) {
+      const { f, c, d, tick } = setup(level, false);
+      c.speed = speed;
+      f.place(43, 360);
+      f.bounce(d().rows[43][0]);
+      tick(300);
+      assert(c.win && d().top === 45 && c.lives === 3 && !c.wrong);
+      assert(d().cam <= d().rows[45][0].h);
+    }
+});
+test("All 30 flights announce immediately, allow a clean miss or pay a single airborne catch", () => {
+  for (let level = 1; level <= 10; level++)
+    for (const n of [13, 28, 43])
+      for (const take of [true, false]) {
+        const { f, c, d, s, tick, heard } = setup(level);
+        c.progress = c.goal;
+        f.place(n, 360);
+        f.bounce(d().rows[n][0]);
+        assert.equal(heard[0], n === 13 ? T.hatA : T.rocketName);
+        const side = d().haloSide;
+        for (let i = 0; i < 115 && d().haloLive; i++) {
+          const x = take ? d().haloX : 360 - side * 140;
+          s.down({ x, y: 720 });
+          tick(1);
+        }
+        assert(
+          !d().haloLive,
+          JSON.stringify([
+            level,
+            n,
+            take,
+            d().h,
+            d().haloHeight,
+            d().death,
+            d().flights,
+            d().v,
+            c.over,
+          ]),
+        );
+        assert.equal(d().halos, +take);
+        assert.equal(d().armor, take);
+        assert.equal(c.extraCoins, take ? 2 : 0);
+        assert(!c.wrong && c.progress === c.goal);
+        tick(6);
+        assert.equal(c.extraCoins, take ? 2 : 0);
+      }
+});
+test("An upward gear interception cannot skip a pending word", () => {
+  for (let level = 1; level <= 10; level++) {
+    for (const pending of [true, false]) {
+      const { f, c, d, tick } = setup(level);
+      c.goal = 6;
+      c.progress = pending ? 1 : 2;
+      const p = d().rows[13][0];
+      f.place(13, f.pos(p, 0), -3, 750);
+      tick(2);
+      assert.equal(d().flights, +!pending);
+      assert.equal(c.progress, pending ? 1 : 2);
+      if (pending) assert(d().word);
+    }
+  }
+});
+test("Earned numbers survive a fall and an approaching well warns before gravity", () => {
+  const { f, c, d, tick, heard } = setup();
+  f.milestone(22);
+  f.lose();
+  tick(90);
+  f.broadcast(2);
+  f.broadcast(2);
+  f.broadcast(2);
+  assert.deepEqual(heard, [T.hundredA, T.twoHundredA, T.skyA]);
+  c.progress = 1;
+  f.place(7, 330, -485, 850);
+  tick(1);
+  assert.equal(heard.at(-1), T.awayA);
+  assert.equal(d().x, 330);
+  assert.equal(d().danger, 0);
 });

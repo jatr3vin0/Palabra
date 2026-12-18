@@ -158,7 +158,7 @@ The transferred games aventura, carrera, deletrea, frases, parejas, conecta, ban
 | laberinto | bot-pass | 3/3 in 48s · 30 layouts, pursuit around corners, moss escape, stacked gold shields and single-penalty recovery |
 | simon | bot-pass | 2/2 in 86s · Conductor timing, shield recovery and pulse finale |
 | piedras | bot-pass | 3/3 in 54s · Gust forecast, curved landing and checkpoint retry |
-| escalada | bot-pass | 3/3 in 46s · Altitude calls, steering, flight gear, gravity and retry net across ten levels |
+| escalada | bot-pass | 3/3 in 45s · Summit braking, moving flight rings, early vortex warning and recovery across ten levels |
 | carriles | bot-pass | 3/3 in 73s · Beam balance, close calls and same-fork retries |
 | invasores | bot-pass | 3/3 in 78s · Captain stalls, seventh shot and bunker holds |
 | honda | bot-pass | 2/2 in 42s · Material goals, trajectory banners and clean-shot stars |

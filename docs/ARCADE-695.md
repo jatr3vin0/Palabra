@@ -503,11 +503,11 @@ Each row refers to the batch size and original item number in the owner’s thre
 | --- | --- | --- | --- |
 | 320 | 1 | Partial | Visible edge strips show the direction and entry flash. Crossing left brings you back right and vice versa. Early crossings call the direction. Three crossings at increasing heights earn a coin. |
 | 320 | 2 | Core found | Brown ledges marked roto break without changing downward velocity. The first camp teaches the warning and respawns restore broken ledges. |
-| 320 | 3 | Partial | A drawn propeller hat adds upward lift. The twin jetpack vaults multiple ledges with stronger thrust. Each pad powers one flight. The matching sombrero or Cohete recording plays. |
+| 320 | 3 | Partial | Catch a propeller hat or rocket on ascent or landing. Flight calls precede queued altitude cues. A moving ring to the indicated side pays two coins and armor. The final rocket brakes to keep the summit in view. |
 | 320 | 4 | Core found | Springs give a medium jump and marked trampolines a higher one. Both launch pads have separate artwork and Spanish signs. |
 | 320 | 5 | Core found | A bat call precedes the flapping obstacle. Stomping the head earns a shield. A tap sends a pulse that clears the bat. Unprotected body contact costs physical health without a word penalty. |
-| 320 | 6 | Partial | Each 100 m milestone through 400 m speeds up the moving ledges continuously. A multi-ledge leap still queues crossed numbers in order. |
-| 320 | 7 | Partial | Vortices show the pull radius, inward spiral, danger glow and ¡Aléjate! call. Gravity moves the steering point until corrected. A shield can absorb contact with the center. |
+| 320 | 6 | Partial | Each 100 m milestone through 400 m accelerates the moving ledges without jumping their position. Earned numbers remain queued in order across a fall. |
+| 320 | 7 | Partial | Vortices show a spiral and an active pull radius. The approach calls ¡Aléjate! up to 545 units below the center after the preceding word gate. Gravity moves the steering anchor until corrected. A shield absorbs center contact. |
 | 320 | 8 | Core found | Mountains, cloud cover and an orbital sky change by altitude with Spanish banners and sky and space calls. A checkpoint protects progress after a fall. |
 
 ## Escuadrón de Palabras · `escuadron`
