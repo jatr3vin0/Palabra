@@ -113,7 +113,7 @@ export const lessons = {
   selva: [
     "Run and jump across the ledges. Duck under beams.",
     "Collect the matching pack",
-    "Follow the calls through the base. Line up with the right core and fire when it opens.",
+    "Sprint on ¡Explota! Match the core in the base. Hit 10,000 for one rescue and finish without dying for +2,500.",
   ],
   zona: [
     "Steer your crosshair onto the ground targets. Release to strike.",

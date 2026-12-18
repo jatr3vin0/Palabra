@@ -632,3 +632,13 @@ Single-screen platform capture game. Move, jump, drop and blow, chase prisoners 
 Kept the six-room climb, elemental captures and angry escapes. Empty bubbles now carry fixed letters. Bounce on L, U, N and A in order for a life or armor at full health. Popping a prisoner launches it toward a moving guardian. The color at impact determines damage. The fight replenishes ammunition and a missed order gets replacement carriers before the room can clear.
 
 Early level-five runs lost three lives in combat. Added a visible fruit objective, floor pickup window, protection during the wave and solver routing via intermediate ledges. Prior losses remain in the evidence. The final checks covered 60 campaign runs, 100 pointer scenarios, seven fixtures including 100 mixed runs and three exported preview sizes. Fresh bot 3/3 in 59 seconds. No new spoken lines. Homing ammunition is intentional. Real phone precision and pronunciation remain open.
+
+### Vigías de la selva pre-change audit
+
+Side-scrolling run and gun with eight-way shooting, jumping, prone dodges, a waterfall ascent, three depth corridors and a plated tower. Keep the checkpoint rhythm and gun swaps. A single timer removes the whole bridge and there is no tracking burst. The apparent ten-thousand-point reward is checked only after damage and a fall can immediately consume it again. The score bonus ignores ordinary deaths. Missing or taking a wrong pack exhausts that cache, allowing a short order count. Decoy cores only inflict periodic damage. Test the actual collision surface, supply recovery, records and tower gate.
+
+### Vigías de la selva results
+
+Kept the weapon swaps, climb, core lanes and plated tower. Bridges now explode panel by panel with matching collision and a spoken warning. Turrets track the runner and fire a fan. Decoys send guards down the lane. Corrected the waterfall projectile’s vertical collision. Missed packs return players to the approach, wrong packs cost one life and repeat, and the tower requires all orders. A 10,000-point rescue returns a falling player to safety once. The 2,500-point bonus requires a deathless finish. Records remain local to this tab.
+
+No new spoken lines. Reused ¡Explota!, ¡Diez mil!, Abierto and Cerrado. All 60 campaign runs, 100 pointer scenarios including 20 wrong-answer recoveries, seven fixture checks including 100 mixed runs, and three exported preview sizes passed. Fresh bot 3/3 in 75 seconds. Physical device controls and warning clarity during overlapping calls need human review.
