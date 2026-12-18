@@ -124,3 +124,45 @@ export function gameRadio(fallback: (text: string) => void) {
   }
   return { send, close };
 }
+
+// Bandejas keeps the main Spanish recording at its normal pace. Add quiet
+// harmony underneath the returning customers, never over live orders.
+export function marketHarmony() {
+  const singing = new Set<AudioBufferSourceNode>();
+  let generation = 0;
+  async function sing(word: string, beat: number) {
+    const audio = bus;
+    if (!audio || audio.state !== "running" || S().muted) return;
+    const turn = ++generation;
+    try {
+      const buffer = await clip(audio, word);
+      if (turn !== generation || S().muted || audio.state !== "running") return;
+      const shift = [0, 2, 4, 2, 0, -1, 0][beat % 7];
+      for (const step of [-3, 4]) {
+        const voice = audio.createBufferSource();
+        const gain = audio.createGain();
+        voice.buffer = buffer;
+        voice.playbackRate.value = (S().slow ? 0.8 : 1) * Math.pow(2, (step + shift) / 12);
+        gain.gain.value = getVoiceVolume() * 0.115;
+        voice.connect(gain).connect(audio.destination);
+        singing.add(voice);
+        voice.onended = () => {
+          singing.delete(voice);
+          gain.disconnect();
+          voice.disconnect();
+        };
+        voice.start(audio.currentTime + (step < 0 ? 0.042 : 0.075));
+      }
+    } catch {
+      // The main call still goes through the game's normal speech fallback.
+    }
+  }
+  return {
+    sing,
+    stop() {
+      generation++;
+      for (const source of singing) source.stop();
+      singing.clear();
+    },
+  };
+}

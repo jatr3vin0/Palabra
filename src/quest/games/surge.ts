@@ -7,7 +7,7 @@ export const specials: Record<LessonId, [string, string]> = {
   frases: ["Relay", "Restore the signal and pause decay."],
   parejas: ["Panorama", "Reveal the remaining cards briefly."],
   conecta: ["Stabilizer", "Show every route and delay nightfall."],
-  bandejas: ["Brake", "Freeze both belts and patience for nine seconds."],
+  bandejas: ["Brake", "Freeze all three belts and patience for nine seconds."],
   bloques: ["Excavator", "Cut away the bottom row."],
   columnas: ["Shaft", "Clear the tallest column."],
   pildoras: ["Remedy", "Remove a germ and settle loose halves."],
