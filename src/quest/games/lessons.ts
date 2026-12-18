@@ -41,9 +41,9 @@ export const lessons = {
     "Stay by a called bunker to repair it. Clear the invaders before they reach you.",
   ],
   meteoros: [
-    "Turn and thrust to dodge drifting rocks. Shoot to split them.",
+    "Tap a moving mineral to track and fire. Thrust to dodge, then coast.",
     "Break the matching rock",
-    "Finish the fragments and avoid the saucer. Watch for rocks coming back from the opposite edge.",
+    "Shoot the named ore to jam enemy aim. Clear every shard before it wraps for a jump. Tap the cable ring, then fly into matching salvage. Use Salto to escape.",
   ],
   neon: [
     "Move with the left stick and aim with the right. Stay away from the swarm.",

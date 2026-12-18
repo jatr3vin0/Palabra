@@ -1,3 +1,4 @@
+import { onInterrupt } from "./interrupt";
 import { horizon } from "./horizons";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
@@ -15,24 +16,45 @@ export const meteoros: GameDef = {
     es: "Rompe las rocas. Apunta al mineral nombrado para recuperar un salto.",
     en: "Break the rocks. Face named minerals to restore an emergency jump.",
   },
-  make: (c) => guided(c,"meteoros",()=>orbit(c, true)),
+  make: (c) => guided(c, "meteoros", () => orbit(c, true)),
 };
 const W = 720,
   H = 644,
   top = 208,
   pi = Math.PI;
 type Body = Pt & { vx: number; vy: number };
-type Rock = Body & { family?: Round; beamed?: boolean; size: number; phase: number };
-type Bolt = Body & { life: number; hostile: boolean; wrapped: boolean };
+type Rock = Body & {
+  safeUntil?: number;
+  family?: Round;
+  ore?: number;
+  size: number;
+  phase: number;
+};
+type Bolt = Body & {
+  life: number;
+  hostile: boolean;
+  wrapped: boolean;
+  marked?: Rock;
+  order?: Round;
+};
 const wrap = (x: number, w: number) => x - w * Math.floor(x / w);
 const gap = (x: number, w: number) => wrap(x + w / 2, w) - w / 2;
 const near = (a: Pt, b: Pt) => Math.hypot(gap(b.x - a.x, W), gap(b.y - a.y, H));
-const radius = (r: Rock) => [19, 35, 57][r.size];
+const sizes = [19, 35, 57],
+  stone = ["#af664a", "#965246", "#79505b"];
+const radius = (r: Rock) => sizes[r.size];
 function move(a: Body, dt: number) {
   a.x = wrap(a.x + a.vx * dt, W);
   a.y = wrap(a.y + a.vy * dt, H);
 }
-function text(g: G, t: string, x: number, y: number, size = 26, col = "#fff7ce") {
+function text(
+  g: G,
+  t: string,
+  x: number,
+  y: number,
+  size = 26,
+  col = "#fff7ce",
+) {
   g.fillStyle = col;
   g.font = "900 " + size + "px system-ui";
   g.textAlign = "center";
@@ -67,8 +89,44 @@ export function orbit(c: GameCtx, radio = false) {
     delay = 2.25,
     lock = 0,
     selected = -1;
-  const crystals: Pt[] = [];
-  type Salvage = Body & { word: Round["target"]; ttl: number };
+  const rewarded = new WeakSet<Round>();
+  const escaped = new WeakSet<Round>();
+  const ore: Rock[] = [];
+  let tracking: Rock | undefined,
+    manual = false,
+    beacon = false,
+    pulses = 0,
+    severed = 0,
+    snipes = 0,
+    scatter = 0,
+    announced = 0,
+    burstTime = 0,
+    fired = 0,
+    cutTime = 0,
+    aimingCable = false;
+  const cable: Body = { x: 0, y: 107, vx: 160, vy: 0 };
+  const saucerPos = { x: 0, y: 96 };
+  const approx = { x: 0, y: 0 };
+  const stars = [-1, 1],
+    hl = [{ hl: 0 }, { hl: 1 }];
+  function resetInput() {
+    button = -1;
+    shooting = false;
+    aimingCable = false;
+    manual = false;
+    tracking = undefined;
+    push = 0;
+    desired = angle;
+  }
+  const destroy = onInterrupt(resetInput);
+  const quota = () => (radio ? Math.ceil((wave * c.goal) / 3) : 0);
+
+  type Salvage = Body & {
+    order?: Round;
+    word: Round["target"];
+    match: boolean;
+    ttl: number;
+  };
   let active: Round | undefined,
     wreck: Salvage | undefined,
     tow: Salvage | undefined,
@@ -95,56 +153,160 @@ export function orbit(c: GameCtx, radio = false) {
     move(a, dt);
     a.ttl -= dt;
     if (near(ship, a) < 44) {
-      if (a.word === active?.target) {
+      if (a.match) {
         warp++;
         immune = 3;
         saves++;
         c.sfx("good");
-      } else c.sfx("bad");
+        c.fx.burst(ship.x, top + ship.y, "#71ffd8", 28);
+        c.fx.popup(ship.x, top + ship.y, "+1 salto", "#74ffd8");
+      } else {
+        c.sfx("bad");
+        c.fx.popup(ship.x, top + ship.y, "×", "#ff7893");
+        if (call && call === a.order)
+          deliver(ore[call.options.indexOf(a.word)]);
+        else {
+          immune = 0;
+          hurt();
+        }
+      }
       return;
     }
     if (a.ttl > 0) return a;
   }
-  function bearing(p: Pt) {
-    return Math.atan2(p.y - ship.y, p.x - ship.x);
+  // Lead the moving target in the ship's frame. Choose the fastest intercept
+  // from all nine screen images so an edge shot takes the short way around.
+  function intercept(p: Body) {
+    const u = p.vx - ship.vx,
+      v = p.vy - ship.vy,
+      a = 531 * 531 - u * u - v * v;
+    let best = Infinity,
+      theta = angle;
+    for (let ax = -1; ax <= 1; ax++)
+      for (let ay = -1; ay <= 1; ay++) {
+        const x = p.x + ax * W - ship.x,
+          y = p.y + ay * H - ship.y;
+        const dot = x * u + y * v,
+          dist = x * x + y * y;
+        const lead = (dot + Math.sqrt(dot * dot + a * dist)) / a;
+        if (lead < best) {
+          best = lead;
+          theta = Math.atan2(y + lead * v, x + lead * u);
+        }
+      }
+    return theta;
+  }
+  function selectOre() {
+    ore.length = 0;
+    // Reserve two visible, separated targets without consuming unrelated fragments.
+    for (let k = 0; k < 2; k++) {
+      let pick: Rock | undefined,
+        best = -Infinity;
+      for (const r of rocks) {
+        if (r.ore !== undefined || r.family || near(ship, r) < 110) continue;
+        const distance = k ? near(ore[0], r) : near(ship, r);
+        if (distance < 135) continue;
+        const rank = r.size * 200 + distance;
+        if (rank > best) {
+          pick = r;
+          best = rank;
+        }
+      }
+      if (!pick) {
+        let theta = 0,
+          safe = -1;
+        for (let j = 0; j < 10; j++) {
+          const h = (j * pi) / 5;
+          approx.x = wrap(ship.x + 253 * Math.cos(h), W);
+          approx.y = wrap(ship.y + 253 * Math.sin(h), H);
+          let space = k ? near(ore[0], approx) : 500;
+          for (const r of rocks)
+            space = Math.min(space, near(r, approx) - radius(r));
+          if (space > safe) {
+            theta = h;
+            safe = space;
+          }
+        }
+        pick = {
+          x: wrap(ship.x + 253 * Math.cos(theta), W),
+          y: wrap(ship.y + 253 * Math.sin(theta), H),
+          vx: -46 * Math.sin(theta),
+          vy: 46 * Math.cos(theta),
+          size: 1,
+          phase: t,
+        };
+        rocks.push(pick);
+      }
+      pick.ore = k;
+      ore.push(pick);
+    }
   }
   function salvage(dt: number) {
-    if (!radio || c.progress >= Math.ceil((wave * c.goal) / 3)) return;
+    if (!radio || c.progress >= quota()) return;
     if (!call) {
       delay -= dt;
       if (delay > 0) return;
-      crystals.length = 0;
-      const axis = ship.y < 320 ? 488 : 144;
-      crystals.push({ x: 118, y: axis }, { x: 602, y: axis });
-      active = call = c.round(2);
-      const r = rocks.find((v) => !v.family && v.size === 2) ?? rocks.find((v) => !v.family);
-      if (r) r.family = call;
+      if (!active || active !== retry) active = c.round(2);
+      else c.say(active.target.es);
+      retry = undefined;
+      call = active;
+      selectOre();
+      beacon = wave >= 2 || level >= 7;
       lock = 0;
       selected = -1;
+      manual = false;
+      tracking = undefined;
+      announced = t;
     }
-    const i = crystals.findIndex((p) => Math.abs(gap(bearing(p) - angle, 2 * pi)) < 0.19);
+    if (!call) return;
+    if (tracking && tracking.ore !== undefined) desired = intercept(tracking);
+    let i = -1,
+      best = 0.16;
+    if (manual && shooting)
+      for (let j = 0; j < ore.length; j++) {
+        const err = Math.abs(gap(intercept(ore[j]) - angle, 2 * pi));
+        if (err < best && (!tracking || tracking === ore[j])) {
+          i = j;
+          best = err;
+        }
+      }
     if (selected !== i) {
       lock = 0;
       selected = i;
     }
-    if (i < 0 || !shooting) return;
-    lock += dt;
-    if (lock < 0.68) return;
-    const w = call.target,
-      ok = call.options[i] === w;
-    c.answer(ok, ship.x, ship.y + top, undefined, true);
-    c.setPrompt({ say: w.es, es: w.es, en: w.en, emoji: w.emoji });
-    call = undefined;
-    delay = 3.1;
-    if (ok) {
-      warp+=2;
-      immune = 5;
-      jam = 5;
-      if (wave >= 2) repel(crystals[i]);
-    } else {
+    if (i >= 0) lock += dt;
+  }
+  let retry: Round | undefined;
+  function deliver(r: Rock) {
+    const rd = call!;
+    const ok = rd.options[r.ore!] === rd.target;
+    c.answer(ok, r.x, r.y + top, rd.target);
+    for (const rock of ore) rock.ore = undefined;
+    ore.length = 0;
+    call = tracking = undefined;
+    manual = false;
+    lock = 0;
+    selected = -1;
+    delay = 2.1;
+    if (!ok) {
+      retry = rd;
       immune = 0;
-      hurt();
+      hurt(true);
+      return false;
     }
+    r.family = rd;
+    warp += 2;
+    immune = 5;
+    jam = 6;
+    c.fx.burst(r.x, top + r.y, "#7affda", 42);
+    c.fx.popup(r.x, top + r.y, "+2 saltos · 6 s", "#78ffea");
+    if (beacon) {
+      r.safeUntil = t + 0.8;
+      repel(r);
+      pulses++;
+      return false;
+    }
+    return true;
   }
   function restart() {
     let best = -1;
@@ -152,7 +314,8 @@ export function orbit(c: GameCtx, radio = false) {
       for (let j = 1; j <= 5; j++) {
         const p = { x: i * 120, y: j * 107 };
         let closest = 400 - Math.hypot(p.x - 360, p.y - 322);
-        for (const r of rocks) closest = Math.min(closest, near(r, p) - radius(r));
+        for (const r of rocks)
+          closest = Math.min(closest, near(r, p) - radius(r));
         if (closest > best) {
           best = closest;
           ship.x = p.x;
@@ -165,12 +328,22 @@ export function orbit(c: GameCtx, radio = false) {
   }
   function spawn() {
     wave++;
+    call = retry = tracking = undefined;
+    delay = 1.55;
+    jam = shock = 0;
+    lock = 0;
+    selected = -1;
+    beacon = false;
+    manual = false;
+    aimingCable = false;
+    loose = false;
+    ore.length = 0;
     rocks.length = shots.length = 0;
     tow = wreck = active = undefined;
     saucer = 0;
     hostile = 5;
     warp = 3;
-    const count = 3 + wave + Number(level >= 6);
+    const count = 3 + wave + Number(level >= 6) + Number(level >= 9);
     for (let i = 0; i < count; i++) {
       const a = (i * 2 * pi) / count + wave * 0.32 + level * 0.28,
         b = a + pi + 0.35 * Math.sin(i * 7 + wave);
@@ -189,13 +362,16 @@ export function orbit(c: GameCtx, radio = false) {
   function jump() {
     if (warp && !dead && !clear) {
       warp--;
-      const beacon = rocks.find((r) => r.family && r.family === active);
+      const beacon = call
+        ? ore[call.options.indexOf(call.target)]
+        : rocks.find((r) => r.family && r.family === active);
+      c.fx.burst(ship.x, ship.y + top, "#a8cdff", 18);
       restart();
       if (beacon) {
         ship.x = wrap(beacon.x + 96, W);
         ship.y = beacon.y;
         immune = 3.2;
-      } else if (radio && active) {
+      } else if (radio) {
         ship.x = Math.random() * W;
         ship.y = Math.random() * H;
         if (Math.random() < 0.06) {
@@ -203,18 +379,27 @@ export function orbit(c: GameCtx, radio = false) {
           hurt();
         }
       }
+      c.fx.burst(ship.x, top + ship.y, "#a6d6ff", 22);
       c.sfx("flip");
     }
   }
-  function hurt() {
+  function hurt(graded = false) {
     if (immune || dead || clear) return;
     dead = 1.2;
+    resetInput();
     if (active) {
-      wreck = { ...ship, vx: ship.vx * 0.2 + 12, vy: ship.vy * 0.2, ttl: 12, word: active.target };
+      wreck = {
+        ...ship,
+        vx: ship.vx * 0.2 + 12,
+        vy: ship.vy * 0.2,
+        ttl: 12,
+        word: active.target,
+        match: true,
+      };
       c.say(active.target.es);
     }
     c.fx.burst(ship.x, top + ship.y, "#ffb879", 19);
-    c.hurt(ship.x, top + ship.y);
+    if (!graded) c.hurt(ship.x, top + ship.y);
   }
   function crack(i: number, s: Bolt) {
     const r = rocks[i];
@@ -223,9 +408,21 @@ export function orbit(c: GameCtx, radio = false) {
     c.sfx("pop");
     c.fx.burst(r.x, top + r.y, "#eecc98", 9);
     if (r.family) {
-      if (active === r.family) jam = 5;
-      if (!r.size && !rocks.some((o) => o.family === r.family) && !r.beamed) {
+      if (active === r.family) {
+        jam = 6;
+        if (saucer && raids % 2 === 0)
+          c.fx.popup(r.x, top + r.y, "JAM · 6 s", "#69fff1");
+      }
+      if (
+        !r.size &&
+        !rocks.some((o) => o.family === r.family) &&
+        !escaped.has(r.family) &&
+        !rewarded.has(r.family)
+      ) {
+        rewarded.add(r.family);
         families++;
+        c.fx.burst(r.x, top + r.y, "#ffea96", 26);
+        c.fx.popup(r.x, top + r.y, "+1 salto", "#ffdc80");
         warp++;
         c.sfx("good");
       }
@@ -238,7 +435,7 @@ export function orbit(c: GameCtx, radio = false) {
     splits++;
     if (s.wrapped) cross++;
     const a = Math.atan2(s.vy, s.vx) + pi / 2;
-    for (const side of [-1, 1]) {
+    for (const side of stars) {
       const dx = side * Math.cos(a),
         dy = side * Math.sin(a);
       rocks.push({
@@ -248,7 +445,7 @@ export function orbit(c: GameCtx, radio = false) {
         vy: r.vy * 0.68 + dy * 93,
         phase: t + side,
         family: r.family,
-        beamed: r.beamed,
+
         size: r.size - 1,
       });
     }
@@ -264,10 +461,90 @@ export function orbit(c: GameCtx, radio = false) {
       vy: dy * 531 + ship.vy,
       life: 1.06,
       hostile: false,
+      marked: selected >= 0 && lock >= 0.12 ? ore[selected] : undefined,
+      order: call,
       wrapped: false,
     });
     cool = 0.238;
     c.sfx("tick");
+  }
+  function raid(dt: number) {
+    hostile -= dt;
+    if (hostile <= 0) {
+      hostile = 7.1;
+      saucer = 4.4;
+      raids++;
+      burstTime = 1.45;
+      fired = 0;
+      if (active) {
+        if (t - announced > 1.7) {
+          c.say(active.target.es);
+          announced = t;
+        }
+        if (raids % 2 === 1 && !tow) {
+          loose = false;
+          const word =
+            raids % 4 === 1
+              ? active.target
+              : (active.options.find((w) => w !== active!.target) ??
+                active.target);
+          tow = {
+            order: active,
+            x: -124,
+            y: 118,
+            vx: 32,
+            vy: 14,
+            ttl: 10,
+            word,
+            match: word === active.target,
+          };
+        } else if (
+          raids % 2 === 0 &&
+          !call &&
+          !rocks.some((r) => r.family === active)
+        ) {
+          const r = rocks.find((v) => !v.family) ?? rocks[0];
+          if (r && !r.family) r.family = active;
+        }
+      }
+    }
+    if (saucer <= 0) return;
+    saucer = Math.max(0, saucer - dt);
+    if (!saucer) {
+      if (!loose) tow = undefined;
+      return;
+    }
+    if (tow && !loose) {
+      tow.x = W - saucer * 160 - 140;
+      tow.y = 118;
+    }
+    burstTime -= dt;
+    const sniper = raids % 2 === 0;
+    if (burstTime > 0 || fired >= (sniper ? 3 : 2)) return;
+    fired++;
+    burstTime = 1.18;
+    const x = W - saucer * 160,
+      y = 96;
+    const dx = gap(ship.x - x, W),
+      dy = gap(ship.y - y, H);
+    const flight = Math.min(1.4, Math.hypot(dx, dy) / 210);
+    const heading = Math.atan2(dy + ship.vy * flight, dx + ship.vx * flight);
+    const miss = jam > 0 ? (fired % 2 ? 1.28 : -1.28) : 0;
+    if (sniper) {
+      snipes++;
+      if (miss) scatter++;
+    }
+    const theta = sniper ? heading + miss : Math.random() * pi;
+    const speed = sniper ? 191 + level * 3 : 157;
+    shots.push({
+      x,
+      y,
+      vx: speed * Math.cos(theta),
+      vy: speed * Math.sin(theta),
+      life: 3.2,
+      hostile: true,
+      wrapped: false,
+    });
   }
   function tick(dt: number) {
     t += dt;
@@ -286,8 +563,14 @@ export function orbit(c: GameCtx, radio = false) {
     }
     cool = Math.max(0, cool - dt);
     immune = Math.max(0, immune - dt);
-    const key = +(button === 2 || c.held("right")) - +(button === 0 || c.held("left"));
-    if (key && gap(desired - angle, 2 * pi) * key < dt * 4.7) desired = angle + key * dt * 4.7;
+    const key =
+      +(button === 2 || c.held("right")) - +(button === 0 || c.held("left"));
+    if (key) {
+      manual = true;
+      tracking = undefined;
+      aimingCable = false;
+      desired = angle + key * dt * 4.7;
+    }
     angle += clamp(gap(desired - angle, 2 * pi), -dt * 6, dt * 6);
     if (c.held("up") || button === 1) push = 0.12;
     if (push > 0) {
@@ -300,16 +583,26 @@ export function orbit(c: GameCtx, radio = false) {
     }
     move(ship, dt);
     shock -= dt;
+    cutTime -= dt;
     jam -= dt;
     wreck = drift(wreck, dt);
     if (loose) tow = drift(tow, dt);
-    else if (tow) {
-      tow.x = 720 - saucer * 160 - 102;
-      tow.y = 118;
-    }
+
+    if (dead || c.over) return;
     for (const r of rocks)
-      if (r.family && (r.x + r.vx * dt < 0 || r.x + r.vx * dt >= W || r.y + r.vy * dt < 0 || r.y + r.vy * dt >= H))
-        r.beamed = true;
+      if (
+        r.family &&
+        (r.x + r.vx * dt < 0 ||
+          r.x + r.vx * dt >= W ||
+          r.y + r.vy * dt < 0 ||
+          r.y + r.vy * dt >= H)
+      )
+        escaped.add(r.family);
+    if (aimingCable && tow && !loose) {
+      cable.x = tow.x + 70;
+      cable.y = 107;
+      desired = intercept(cable);
+    } else aimingCable = false;
     salvage(dt);
     if (dead) return;
     if (shooting) fire();
@@ -318,57 +611,52 @@ export function orbit(c: GameCtx, radio = false) {
       if (near(ship, r) < radius(r) + 12) hurt();
     }
     if (dead) return;
-    hostile -= dt;
-    if (hostile <= 0) {
-      hostile = 6.8;
-      saucer = 4.4;
-      raids++;
-      if (active) {
-        c.say(active.target.es);
-        if (raids % 2 === 1) {
-          loose = false;
-          tow = { x: -80, y: 118, vx: 32, vy: 14, ttl: 9, word: active.options[(wave + raids) % 2] };
-        }
-      }
-    }
-    if (saucer > 0) {
-      saucer -= dt;
-      if (saucer <= 0 && !loose) tow = undefined;
-      if (saucer <= 3.45 && saucer + dt > 3.45) {
-        const x = 720 - saucer * 160,
-          y = 96,
-          theta = raids % 2 ? Math.random() * pi : Math.atan2(ship.y - y, ship.x - x) + (jam > 0 ? 1.2 : 0);
-        shots.push({
-          x,
-          y,
-          vx: 183 * Math.cos(theta),
-          vy: 183 * Math.sin(theta),
-          life: 3.1,
-          hostile: true,
-          wrapped: false,
-        });
-      }
-    }
+    raid(dt);
+    saucerPos.x = W - saucer * 160;
     for (const s of shots) {
       s.life -= dt;
       const ox = s.x,
         oy = s.y;
       move(s, dt);
-      if (Math.abs(ox - s.x) > 300 || Math.abs(oy - s.y) > 300) s.wrapped = true;
+      if (Math.abs(ox - s.x) > 300 || Math.abs(oy - s.y) > 300)
+        s.wrapped = true;
       if (s.hostile) {
         if (near(ship, s) < 24) {
           hurt();
           s.life = 0;
+          if (dead) break;
         }
         continue;
       }
-      if (tow && !loose && saucer > 0 && s.x > tow.x + 12 && s.x < tow.x + 83 && Math.abs(s.y - 108) < 18) {
-        loose = true;
-        s.life = 0;
-        c.sfx("flip");
-        continue;
+      if (tow && !loose && saucer > 0) {
+        const dx = s.x - tow.x;
+        if (
+          dx >= 32 &&
+          dx <= 105 &&
+          Math.abs(s.y - (118 - (22 * dx) / 140)) <= 10
+        ) {
+          loose = true;
+          aimingCable = false;
+          severed++;
+          cutTime = 0.68;
+          s.life = 0;
+          tow.vx = tow.match ? 18 : 52;
+          tow.vy = tow.match ? 26 : 70;
+          c.fx.burst(s.x, s.y + top, "#56eaff", 26);
+          c.sfx("flip");
+          continue;
+        }
+        if (tow.x >= 0 && near(tow, s) < 25) {
+          c.fx.burst(tow.x, tow.y + top, "#ff8b59", 24);
+          tow = undefined;
+          s.life = 0;
+          aimingCable = false;
+          c.sfx("bad");
+          continue;
+        }
       }
-      if (saucer > 0 && near(s, { x: 720 - saucer * 160, y: 96 }) < 36) {
+      if (saucer > 0 && near(s, saucerPos) < (raids % 2 ? 36 : 24)) {
+        c.fx.burst(saucerPos.x, 96 + top, "#ff8043", 46);
         saucer = 0;
         if (!loose) tow = undefined;
         s.life = 0;
@@ -378,13 +666,22 @@ export function orbit(c: GameCtx, radio = false) {
       }
       for (let i = rocks.length - 1; i >= 0; i--)
         if (near(s, rocks[i]) <= radius(rocks[i]) + 5) {
+          const r = rocks[i];
+          // Unaimed fire can break ordinary stone, never answer a radio call.
+          if ((r.safeUntil ?? 0) > t) continue;
+          if (r.ore !== undefined) {
+            if (!call || s.order !== call || s.marked !== r) continue;
+            s.life = 0;
+            if (!deliver(r)) break;
+          }
           crack(i, s);
           s.life = 0;
           break;
         }
+      if (dead || c.over) break;
     }
     retain(shots, (s) => s.life > 0);
-    if (!rocks.length) {
+    if (!rocks.length && c.progress >= quota() && !call && !dead) {
       clear = 1.5;
       c.sfx("good");
     }
@@ -394,7 +691,32 @@ export function orbit(c: GameCtx, radio = false) {
     for (let i = 0; i < n && !c.over; i++) tick((c.speed * dt) / n);
   }
   function point(p: Pt) {
-    desired = Math.atan2(p.y - top - ship.y, p.x - ship.x);
+    manual = false;
+    tracking = undefined;
+    approx.x = p.x;
+    approx.y = p.y - top;
+    aimingCable =
+      !!tow &&
+      !loose &&
+      Math.abs(approx.x - tow.x - 70) < 38 &&
+      Math.abs(approx.y - 107) < 35;
+    if (aimingCable) return;
+    let best = 72;
+    for (const r of ore) {
+      const rad = Math.max(41, radius(r));
+      const d = Math.hypot(
+        approx.x - clamp(r.x, rad, W - rad),
+        approx.y - clamp(r.y, rad, H - rad),
+      );
+      if (d < best) {
+        tracking = r;
+        best = d;
+      }
+    }
+    manual = !!tracking;
+    desired = tracking
+      ? intercept(tracking)
+      : Math.atan2(approx.y - ship.y, approx.x - ship.x);
   }
   function solve() {
     if (dead || clear || c.over) return;
@@ -406,7 +728,10 @@ export function orbit(c: GameCtx, radio = false) {
         dy = gap(r.y - ship.y, H),
         dist = Math.hypot(dx, dy),
         lead = dist / 531;
-      const a = Math.atan2(dy + (r.vy - ship.vy) * lead, dx + (r.vx - ship.vx) * lead);
+      const a = Math.atan2(
+        dy + (r.vy - ship.vy) * lead,
+        dx + (r.vx - ship.vx) * lead,
+      );
       const cost = dist - radius(r) + Math.abs(gap(a - angle, 2 * pi)) * 28;
       if (cost < best) {
         best = cost;
@@ -414,51 +739,55 @@ export function orbit(c: GameCtx, radio = false) {
       }
       if (dist - radius(r) < 58) threat = true;
     }
-    if (immune < 0.32 && (threat || shots.some((s) => s.hostile && near(s, ship) < 75)) && warp) {
+    if (
+      immune < 0.32 &&
+      (threat || shots.some((s) => s.hostile && near(s, ship) < 75)) &&
+      warp
+    ) {
       jump();
       return;
     }
-    desired = call ? bearing(crystals[call.options.indexOf(call.target)]) : turn;
+    if (call) {
+      tracking = ore[call.options.indexOf(call.target)];
+      manual = true;
+      desired = intercept(tracking);
+    } else desired = turn;
     shooting = true;
   }
   function down(p: Pt) {
     if (p.y >= 858) {
       button = Math.floor(p.x / 144);
-      if (button === 3) shooting = !shooting;
+      if (button === 3) {
+        manual = true;
+        shooting = !shooting;
+      }
       if (button === 4) jump();
       if (button === 1) push = 0.28;
-      if (button === 0 || button === 2) desired = angle + (button === 0 ? -0.32 : 0.32);
+      if (button === 0 || button === 2)
+        desired = angle + (button === 0 ? -0.32 : 0.32);
     } else {
       point(p);
       shooting = true;
     }
   }
+  const controls = ["↶", "▲", "↷", "◎", "✧"],
+    captions = ["Izquierda", "Impulso", "Derecha", "Fuego"];
   function draw(g: G) {
     g.fillStyle = "#0c1831";
     g.fillRect(0, 0, 720, 1000);
     horizon(g, c);
-    text(g, "◆ " + wave + " / 3", 101, 175);
-    text(g, "● " + rocks.length, 358, 175);
-    text(g, "✦ " + hits, 610, 175);
-    text(
-      g,
-      "Velocidad " +
-        Math.round(Math.hypot(ship.vx, ship.vy)) +
-        "     Escudo " +
-        Math.ceil(immune) +
-        "     Saltos " +
-        warp,
-      360,
-      202,
-      19,
-      "#88ebed",
-    );
+    // Correct the cockpit and word badges independently of the wrapping physics.
+    const view = g.getTransform(),
+      ratio = view.d / view.a,
+      scaleY = Math.min(1.48, 1 / Math.sqrt(ratio)),
+      scaleX = scaleY * ratio;
     g.save();
     g.translate(0, top);
     g.beginPath();
     g.rect(0, 0, W, H);
     g.clip();
-    for (let i = 0; i < 76; i++) oval(g, (i * 149) % 719, (i * 321 + t * 4) % 644, 2, 2, "#a3ceff88");
+    for (let i = 0; i < 76; i++)
+      oval(g, (i * 149) % 719, (i * 321 + t * 4) % 644, 2, 2, "#a3ceff88");
     for (const r of rocks) {
       const rad = radius(r);
       for (let k = -1; k <= 1; k++)
@@ -476,7 +805,7 @@ export function orbit(c: GameCtx, radio = false) {
             g.lineTo(Math.cos(a) * len, Math.sin(a) * len);
           }
           g.closePath();
-          g.fillStyle = ["#af664a", "#965246", "#79505b"][r.size];
+          g.fillStyle = stone[r.size];
           g.fill();
           g.strokeStyle = "#ffbc82";
           g.lineWidth = 3;
@@ -484,57 +813,210 @@ export function orbit(c: GameCtx, radio = false) {
           oval(g, -rad * 0.33, rad * 0.25, rad * 0.31, rad * 0.25, "#44293d88");
           oval(g, rad * 0.29, -rad * 0.27, rad * 0.21, rad * 0.18, "#44293d88");
           g.restore();
-          if (r.family) c.item(g, r.family.target, r.family.mode, x, y, rad * 1.34);
+          if (r.family) {
+            g.save();
+            g.translate(x, y);
+            g.scale(scaleX, scaleY);
+            c.item(g, r.family.target, r.family.mode, 0, 0, rad * 1.34);
+            g.restore();
+          }
         }
     }
     if (saucer > 0) {
-      oval(g, 720 - saucer * 160, 89, 17, 17, "#ffcd77");
-      oval(g, 720 - saucer * 160, 99, raids % 2 ? 37 : 24, 10, "#dc62ac");
-    }
-    for (const s of shots) oval(g, s.x, s.y, s.hostile ? 10 : 5, s.hostile ? 10 : 5, s.hostile ? "#ff6691" : "#99fef6");
-    if (tow && !loose) line(g, tow.x, tow.y, tow.x + 102, 96, "#90fff7", 4);
-    if (shock > 0) ring(g, sx, sy, (0.84 - shock) * 316, "#7dfde7");
-    for (const a of [wreck, tow])
-      if (a) {
-        ring(g, a.x, a.y, 37, a === wreck ? "#fc9e66" : "#9ff0fa");
-        c.item(g, a.word, a.word.emoji ? "w2p" : "p2w", a.x, a.y, 56);
+      const x = W - saucer * 160,
+        w = raids % 2 ? 39 : 24;
+      const ink = raids % 2 ? "#e788ff" : jam > 0 ? "#62e5de" : "#ff6957";
+      oval(g, x, 108, w, 12, "#231532");
+      oval(g, x, 88, w * 0.55, 18, ink);
+      oval(g, x - w * 0.2, 81, w * 0.16, 5, "#ffeab6");
+      oval(g, x, 99, w, 11, "#644484");
+      for (let j = -2; j <= 2; j++)
+        oval(
+          g,
+          x + w * j * 0.34,
+          98,
+          4,
+          4,
+          (j + Math.floor(t * 6)) % 3 ? ink : "#fff",
+        );
+      if (raids % 2 === 0 && fired < 3) {
+        const h =
+          Math.atan2(gap(ship.y - 96, H), gap(ship.x - x, W)) +
+          (jam > 0 ? (fired % 2 ? -1.28 : 1.28) : 0);
+        line(g, x, 102, x + Math.cos(h) * 100, 102 + Math.sin(h) * 100, ink, 3);
+        ring(g, x, 97, 36, ink, Math.max(0, burstTime / 1.45));
       }
+    }
+    for (const s of shots)
+      oval(
+        g,
+        s.x,
+        s.y,
+        s.hostile ? 10 : 5,
+        s.hostile ? 10 : 5,
+        s.hostile ? "#ff6691" : "#99fef6",
+      );
+    if (tow && !loose) {
+      line(g, tow.x, tow.y, tow.x + 140, 96, "#90fff7", 4);
+      ring(
+        g,
+        tow.x + 70,
+        107,
+        15 + 3 * Math.sin(t * 8),
+        aimingCable ? "#fff756" : "#90fff7",
+      );
+    }
+    if (tow && loose && cutTime > 0)
+      ring(g, tow.x, tow.y, 82 - cutTime * 50, "#bffff4");
+    if (shock > 0) ring(g, sx, sy, (0.84 - shock) * 316, "#7dfde7");
+    for (let i = 0; i < 2; i++) {
+      const a = i ? tow : wreck;
+      if (a) {
+        ring(
+          g,
+          a.x,
+          a.y,
+          37,
+          a === wreck ? "#fc9e66" : loose && !a.match ? "#ff445a" : "#9ff0fa",
+        );
+        c.item(g, a.word, a.word.emoji ? "w2p" : "w2e", a.x, a.y, 56);
+        if (a === wreck || loose) text(g, a.word.es, a.x, a.y + 51, 18);
+      }
+    }
     if (!dead) {
       const travel = Math.hypot(ship.vx, ship.vy);
-      if (travel > 22) line(g, ship.x, ship.y, ship.x + ship.vx * 0.35, ship.y + ship.vy * 0.35, "#64f0ef82", 3);
-      for (const s of shots) if (!s.hostile && s.wrapped) ring(g, s.x, s.y, 10, "#ffe086");
+      if (travel > 22)
+        line(
+          g,
+          ship.x,
+          ship.y,
+          ship.x + ship.vx * 0.35,
+          ship.y + ship.vy * 0.35,
+          "#64f0ef82",
+          3,
+        );
+      for (const s of shots)
+        if (!s.hostile && s.wrapped) ring(g, s.x, s.y, 10, "#ffe086");
     }
-    if (call)
-      call.options.forEach((w, i) => {
-        const p = crystals[i];
-        if (i === selected) {
-          line(g, ship.x, ship.y, p.x, p.y, "#7affe677", 6);
-          ring(g, p.x, p.y, 52, "#ffdf67", lock / 0.68);
-        }
-        c.item(g, w, call!.mode, p.x, p.y, 84, { hl: +(c.hintOn && w === call!.target) });
-      });
+    if (call) {
+      for (let i = 0; i < ore.length; i++) {
+        const r = ore[i],
+          w = call.options[i],
+          rad = Math.max(41, radius(r));
+        const x = clamp(r.x, rad, W - rad),
+          y = clamp(r.y, rad, H - rad);
+        if (x !== r.x || y !== r.y) line(g, x, y, r.x, r.y, "#fff8ba", 3);
+        if (beacon) ring(g, x, y, rad + 10 + 5 * Math.sin(t * 6), "#98fff9");
+        ring(g, x, y, rad + 4, i === selected ? "#fff366" : "#e784ff");
+        g.save();
+        g.translate(x, y);
+        g.scale(scaleX, scaleY);
+        c.item(
+          g,
+          w,
+          call.mode,
+          0,
+          0,
+          rad * 1.49,
+          hl[+(c.hintOn && w === call.target)],
+        );
+        g.restore();
+        if (i === selected)
+          ring(g, x, y, rad + 9, "#fff486", Math.min(1, lock / 0.12));
+      }
+    }
     if (!dead) {
       g.save();
       g.translate(ship.x, ship.y);
-      g.rotate(angle);
+      g.scale(scaleX, scaleY);
+      g.rotate(Math.atan2(ratio * Math.sin(angle), Math.cos(angle)));
       if (immune) ring(g, 0, 0, 37, "#5dffd6", Math.min(1, immune / 5));
-      if (push > 0) line(g, -17, 0, -42, 0, "#ff985f", 11);
-      for (const side of [-1, 1]) line(g, 23, 0, -19, side * 17, "#9cf7ff", 8);
+      if (push > 0) {
+        const tail = -42 - 9 * Math.sin(t * 47);
+        line(g, -15, 0, tail, 0, "#ff7837", 13);
+        line(g, -16, 0, tail + 8, 0, "#fff5af", 6);
+      }
+      g.beginPath();
+      g.moveTo(28, 0);
+      g.lineTo(-23, 20);
+      g.lineTo(-13, 0);
+      g.lineTo(-23, -20);
+      g.closePath();
+      g.fillStyle = "#20579b";
+      g.fill();
+
+      for (const side of stars) line(g, 23, 0, -19, side * 17, "#9cf7ff", 8);
       line(g, -15, 0, 14, 0, "#48b4ff", 12);
+      oval(g, 2, 0, 11, 7, "#14245b");
+      oval(g, 5, -2, 6, 3, "#d5feff");
       g.restore();
     }
+    if (jam > 0)
+      text(g, "Interferencia · " + Math.ceil(jam), 360, H - 21, 20, "#7affef");
     if (clear || dead) text(g, clear ? "✓" : "✹", 360, 320, 74);
     g.restore();
+    g.save();
+    g.translate(360, 868);
+    g.scale(scaleX, Math.min(scaleY, 1.25));
+    text(
+      g,
+      "◆ " +
+        wave +
+        "/3   ● " +
+        rocks.length +
+        "   ✦ " +
+        hits +
+        "    Velocidad " +
+        Math.round(Math.hypot(ship.vx, ship.vy)) +
+        "    Escudo " +
+        Math.ceil(immune) +
+        "    Saltos " +
+        warp,
+      0,
+      0,
+      20,
+      "#88ebed",
+    );
+    g.restore();
     for (let i = 0; i < 5; i++) {
-      glass(g, i * 144 + 5, 867, 134, 123, i === 3 && shooting ? "#217f78" : "#273c58", 18);
-      text(g, ["↶", "▲", "↷", "◎", "✧ " + warp][i], 72 + i * 144, 925, 40);
+      glass(
+        g,
+        i * 144 + 5,
+        886,
+        134,
+        107,
+        i === 3 && shooting ? "#217f78" : "#273c58",
+        18,
+      );
+      g.save();
+      g.translate(72 + i * 144, 939);
+      g.scale(scaleX, Math.min(1.27, scaleY));
+      text(g, controls[i], 0, -16, 32);
+      text(
+        g,
+        i === 4 ? "Salto " + warp : captions[i],
+        0,
+        21,
+        19,
+        i === 3 && shooting ? "#78fff0" : "#fff",
+      );
+      g.restore();
     }
   }
-  onSurge(c, () => { warp++; jam=8; immune=5; });
+  onSurge(c, () => {
+    warp++;
+    jam = 8;
+    immune = 5;
+  });
   return {
     draw,
     update,
     solve,
+    destroy,
+    hint() {
+      c.assisted = c.hintOn = true;
+      if (call) c.say(call.target.es);
+    },
     down,
     move(p: Pt) {
       if (button < 0 && c.ptr.down) point(p);
@@ -545,14 +1027,42 @@ export function orbit(c: GameCtx, radio = false) {
     dir(d: Dir) {
       if (d === "down") jump();
       else if (d === "up") push = 0.28;
-      else desired = angle + (d === "left" ? -0.31 : 0.31);
+      else {
+        manual = true;
+        tracking = undefined;
+        aimingCable = false;
+        desired = angle + (d === "left" ? -0.31 : 0.31);
+      }
     },
     act() {
+      manual = true;
       shooting = !shooting;
     },
     dbg: () => ({
       ship,
       angle,
+      quota: quota(),
+      call: call?.target.es,
+      choice: call?.options.indexOf(call.target),
+      selected,
+      lock,
+      ore,
+      immune,
+      beacon,
+      pulses,
+      tracking: tracking?.ore,
+      saucer,
+      tow,
+      wreck,
+      severed,
+      snipes,
+      scatter,
+      hostile,
+      announced,
+      burstTime,
+      bolts: shots,
+      button,
+      desired,
       shooting,
       wave,
       hits,

@@ -160,7 +160,7 @@ The transferred games aventura, carrera, deletrea, frases, parejas, conecta, ban
 | vuelo | bot-pass | 9/9 in 35s · Drawn bird and scaled flight |
 | ahorcado | bot-pass | 8/8 in 33s · Large letter rack and staged pictures |
 | escuadron | bot-pass | 8/8 in 32s · Formation charge and aim |
-| meteoros | bot-pass | 8/8 in 33s · Drift separation and keyboard lock |
+| meteoros | bot-pass | 3/3 in 66s · Moving ore, tow rescue, pursuit and beacon tests across ten levels |
 | neon | bot-pass | 8/8 in 32s · Swarms and fresh aim |
 | aviones | bot-pass | 8/8 in 33s · Flight paths and sights |
 | rayo | bot-pass | 8/8 in 33s · Controlled spread |
