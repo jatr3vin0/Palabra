@@ -1,3 +1,4 @@
+import { crystalDuel } from "./crystalDuel";
 import { clinic } from "./clinic";
 import { horizon } from "./horizons";
 import { setPiece } from "./scenery";
@@ -576,6 +577,7 @@ function puzzle(v: Variant): GameDef {
     dpad: false,
     make(ctx: GameCtx) {
       if (v.id === "pildoras") return clinic(ctx);
+      if (v.id === "gemas") return crystalDuel(ctx);
       const scenery = setPiece(v.id as "bloques" | "columnas" | "pildoras" | "gemas");
       ctx.manualEnd = true;
       const stage = stageIndex(ctx), rank = tier(ctx);
