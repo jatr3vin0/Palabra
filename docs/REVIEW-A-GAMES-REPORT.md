@@ -199,7 +199,7 @@ A wrong deposit uses the current word and costs a life. The player repairs the s
 
 Checked 20 baseline and 40 final stage runs including guardians across levels 1–10. In Chromium and WebKit, check-deletrea.cjs ran 160 accelerated pointer clears to guardian entry and 40 hazard or keyboard probes. The separate real-time bot finished 8/8 in 71 seconds without page errors. Offline opening word played with mouse at 1280×840 and emulated touches at 390×844 and 844×390. No source diagnostics. The full compiler still reports 22 diagnostics outside src. Static build used the missing voice override.
 
-Limits include single-device relay, fixed statue tracks, visual direction rings for mono devices, and a treasure wing within the same level. Curated longer words use spoken syllables. Other longer words split into unvoiced spelling groups. A fast exit can interrupt praise. Voice checks covered decoding, content addressing, signal and opening playback. Pronunciation, sustained frame rate and physical phone play still require review.
+The later floor update replaces the original fixed statue tracks. Limits include single-device relay, visual direction rings for mono devices, and a treasure wing within the same level. Curated longer words use spoken syllables. Other longer words split into unvoiced spelling groups. A fast exit can interrupt praise. Voice checks covered decoding, content addressing, signal and opening playback. Pronunciation, sustained frame rate and physical phone play still require review.
 
 Narrator inventory for this change, including reused audio and the how-to variant
 
@@ -942,3 +942,13 @@ Batch 150 item 5. Drag Abre onto la in the opening order. Follow the two hanging
 - Chromium and WebKit each cleared all ten missions with the first pair hoisted. The checks capture the suspended pair, ignore extra taps, tune during travel, verify one coin on landing and check that the right word dropped into the last slot costs one life and retries the same sentence. Patrol damage leaves grading alone.
 - The old daily test assumed speech would always finish the order. On a switch mission it now checks for zero premature credit and walks to the target. Recognition callbacks are simulated. Microphone accuracy still needs device testing.
 - All 60 campaign runs finished with 768 total Spanish credits, no incorrect submissions and guardian completion. Level one took 41–42 simulated seconds. The fresh real-time bot finished 11/11 in 44 seconds with three lives and no page errors. Offline desktop, portrait and landscape checks each finished the opening sentence and opened level ten.
+
+## Deletrea · two-axis statue rooms
+
+Batch 150 item 6. From level three, the fourth order introduces the statue room. The player swipes or selects a letter and uses an arrow. The pilgrim must walk to the pushing side through empty squares. Ice slides stop at the alignment strip. Conveyors warn before pulling back. A patrolling armored guard can send a displaced statue back without a Spanish penalty. A wrong gate delivery costs one life and the current word returns. Reset keeps delivered letters. A clean chamber pays two coins. The next-letter cue uses existing recordings. No new spoken lines.
+
+The first level seven belt test exposed a stone pinned behind a decoy. The return belt now ends one square earlier. The daily replay initially finished 0.12 seconds slower than its ghost. The reference runner now deliberately spends longer in the first room. The replay must still use the same words, beat that actual time and win the torch.
+
+- The route test traversed all 6,984 possible starting orders for one to six letters, four gate rows and both surfaces, using a clear staging column. It verified 40,312 deliveries. The model excludes patrol timing and arbitrary player mistakes.
+- In Chromium and WebKit, MODES=floor and MODES=bonus in check-deletrea.cjs cover 32 cases across levels 3–10. They check the spoken letter request, blocked pushes, catches or belt rollback, wrong delivery, preserved word, recovery and a clean reward with the on-screen arrows. No physical phone was used.
+- The 200 standard browser scenarios and 60 campaigns passed. Level one took 72–74 simulated seconds. The real-time bot finished 8/8 in 76 seconds with three lives and no page errors. Three offline viewports completed the opening word and opened level ten.

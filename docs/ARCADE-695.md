@@ -478,7 +478,7 @@ Each row refers to the batch size and original item number in the owner’s thre
 | 150 | 3 | Core found | A mimic grows legs. Waiting prompts a word repeat and a clue. Narrator playback is at normal speed. |
 | 150 | 4 | Not located | Matching vocabulary powers affect subsequent chambers, including light, flotation and assembling planks. Other words open the gate. |
 | 150 | 5 | Partial | Nine-letter words span three chambers. Recorded syllables apply to curated words. Other long words use unvoiced chunks. Hazards rotate by chamber. |
-| 150 | 6 | Not located | Ice, rollback belts and a patrol govern pushes along fixed tracks. This is a lane puzzle with no free two-axis block pushing. |
+| 150 | 6 | Not located | The player must reach the pushing side on an 8 by 8 floor. Swipe or use four arrows. Ice slides to a stop strip. Belts roll stones back. The armored patrol can return a displaced letter. The gate calls the next Spanish letter. Wrong delivery costs a life. Reset keeps completed letters. An unbroken chamber pays two coins. |
 | 150 | 7 | Core found | Perfect runs pause pressure, grant acceleration and unlock a single rope delivery in eligible rooms. Streak speech may be cut short by fast exits. |
 | 150 | 8 | Partial | Boss spits blocks that land on ledges. Return throws crack it. Mistakes heal within the current syllable. No mid-air interception required. |
 | 150 | 9 | Core found | Ranks use speed, accuracy, damage and gems. Gold exit changes the next room. Ranks are spoken if the player stays on the result. |

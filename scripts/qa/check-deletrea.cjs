@@ -3,7 +3,14 @@
 const { chromium, webkit } = require("playwright"),
   assert = require("node:assert/strict"),
   fs = require("node:fs");
-async function scenario({ level, mode }) {
+const names = Array.from(
+  require("node:fs")
+    .readFileSync("src/quest/spoken.ts", "utf8")
+    .matchAll(/temple(\d+): "([^"]+)"/g),
+  (m) => m[2],
+);
+assert.equal(names.length, 33);
+async function scenario({ level, mode, names }) {
   const q = window.__quest,
     e = q.engine,
     canvas = e.canvas,
@@ -23,9 +30,9 @@ async function scenario({ level, mode }) {
     shots = {},
     heard = [],
     say = c.say.bind(c);
-  c.say = (t,side) => {
+  c.say = (t, side) => {
     heard.push(t);
-    say(t,side);
+    say(t, side);
   };
   const check = (b, msg) => {
     if (!b)
@@ -46,7 +53,7 @@ async function scenario({ level, mode }) {
   const box = canvas.getBoundingClientRect();
   canvas.setPointerCapture = () => {};
   function snap(id) {
-    if (![1, 6, 10].includes(level) || shots[id]) return;
+    if ((mode !== "floor" && ![1, 6, 10].includes(level)) || shots[id]) return;
     g.setTransform(e.scale * e.dpr, 0, 0, e.scale * e.dpr, 0, 0);
     s.draw(g);
     shots[id] = canvas.toDataURL("image/jpeg", 0.87).split(",")[1];
@@ -173,6 +180,18 @@ async function scenario({ level, mode }) {
       if (a.exit < 2.4) tap(hard ? 550 : 260, 684);
     } else if (a.wait <= 0 && a.rest <= 0 && a.launch <= 0) {
       check(c.progress === a.stage, "premature credit");
+      // Pace the reference run deliberately, then race it with the same words.
+      if (
+        mode === "day" &&
+        a.stage === 0 &&
+        !a.filled &&
+        !a.part &&
+        a.target < 0 &&
+        a.cargo < 0 &&
+        !a.launch &&
+        a.time < 3.3
+      )
+        tick(170);
       if (a.vault) vault = true;
       for (const k of [
         "boss",
@@ -188,6 +207,164 @@ async function scenario({ level, mode }) {
           kinds.add(k);
           snap(k);
         }
+      if (
+        ["floor", "bonus"].includes(mode) &&
+        a.statues &&
+        !a.wait &&
+        a.echo < 0
+      ) {
+        const row = (t) => Math.round((t.y - 559) / 41);
+        function press(name) {
+          for (const type of ["keydown", "keyup"])
+            window.dispatchEvent(
+              new KeyboardEvent(type, {
+                key: "Arrow" + name,
+                bubbles: true,
+                cancelable: true,
+              }),
+            );
+        }
+        function moveStone(index, key) {
+          const tile = d().tiles[index];
+          tap(tile.x, tile.y - 22);
+          if (mode === "bonus")
+            tap(key === "Up" ? 360 : key === "Down" ? 505 : 215, 928);
+          else press(key);
+          check(d().busy, "walk to the pushing face");
+          tick(3);
+          until(() => !d().busy, 220);
+        }
+        function deliver(i) {
+          let vertical = false;
+          for (let n = 0; n < 17; n++) {
+            const state = d(),
+              t = state.tiles[i],
+              dr = state.gateRow - row(t);
+            if (t.used || state.mistakes || state.wait || state.exit) break;
+            const v = t.x >= 390 && dr !== 0;
+            if (v) vertical = true;
+            moveStone(i, v ? (dr > 0 ? "Down" : "Up") : "Right");
+          }
+          return vertical;
+        }
+        const word = a.word,
+          begin = c.progress,
+          startLives = c.lives;
+        if (mode === "bonus") {
+          let turns = 0;
+          // Complete the first chamber using only on-screen controls. No
+          // word reward can mask the +2 in a room before the final syllable.
+          const coins = c.extraCoins;
+          for (let k = a.filled; k < a.end; k++) {
+            const n = d().tiles.findIndex((t) => !t.used && t.ch === word[k]);
+            if (deliver(n)) turns++;
+            check(d().filled === k + 1 && d().cleanFloor, "clean chamber");
+            if (k + 1 < word.length)
+              check(c.progress === begin, "wait for full word");
+          }
+          check(c.extraCoins >= coins + 2, "unbroken room payout");
+          check(!c.wrong && c.lives === startLives, "clean transport");
+          snap("bonus");
+          return {
+            shots,
+            word,
+            ice: a.ice,
+            turns,
+            coins: c.extraCoins - coins,
+            partial: a.end < word.length,
+          };
+        }
+        const i = a.tiles.findIndex(
+          (t) => row(t) !== a.gateRow && t.ch !== word[a.filled],
+        );
+        check(i >= 0, "off-axis decoy");
+        const old = heard.length;
+        tap(360, 412);
+        check(
+          heard.length > old &&
+            heard.at(-1) ===
+              names[
+                "abcdefghijklmnñopqrstuvwxyzáéíóúü".indexOf(word[a.filled])
+              ],
+          "spoken next letter",
+        );
+        tick(150);
+        snap("court");
+        // Try to push into the neighboring block.
+        const t = d().tiles[i];
+        tap(t.x, t.y - 22);
+        press(i === 0 ? "Down" : "Up");
+        check(
+          !d().busy && d().tiles[i].track === t.track && !c.wrong,
+          "obstruction",
+        );
+        moveStone(i, "Right");
+        check(d().tiles[i].x === (a.ice ? 568 : 310), "surface travel");
+        if (!a.ice) {
+          moveStone(i, "Right");
+          moveStone(i, "Right");
+          check(d().tiles[i].x === 482, "belt entry");
+          // Move away from conveyor so return square is free.
+          tap(52, 537);
+          until(() => !d().busy);
+          until(() => d().tiles[i].x === 396, 750);
+          check(!c.wrong, "belt not graded");
+        }
+        tap(648, 934);
+        check(d().tiles[i].track === t.track && c.progress === begin, "reset");
+        if (a.ice) {
+          moveStone(i, "Right");
+          const current = d();
+          // Leave selection by walking diagonally to the patrol.
+          tap(482, row(t) === 2 ? 660 : 619);
+          until(() => !d().busy);
+          until(() => d().resets > current.resets, 1400);
+          check(
+            d().tiles[i].track === t.track &&
+              !c.wrong &&
+              c.lives === startLives,
+            "patrol returns one stone",
+          );
+          snap("catch");
+          tap(648, 934);
+        }
+        check(deliver(i), "vertical before rejection");
+        check(
+          c.wrong === 1 &&
+            c.lives === startLives - 1 &&
+            c.progress === begin &&
+            d().word === word,
+          "one wrong delivery",
+        );
+        snap("court-reject");
+        tick(130);
+        const good = d().tiles.findIndex((t) => t.ch === word[a.filled]);
+        const first = d().filled;
+        // A previous rejection does not prevent subsequent delivery.
+        for (let n = 0; n < 17 && d().filled === first; n++) {
+          const st = d(),
+            t = st.tiles[good],
+            dr = st.gateRow - row(t);
+          moveStone(
+            good,
+            t.x >= 390 && dr !== 0 ? (dr > 0 ? "Down" : "Up") : "Right",
+          );
+        }
+        check(
+          d().filled === first + 1 && c.wrong === 1 && c.progress === begin,
+          "recover letter without free word",
+        );
+        snap("court-recover");
+        return {
+          shots,
+          word,
+          ice: a.ice,
+          wrong: c.wrong,
+          resets: d().resets,
+          gate: a.gateRow,
+          passed: true,
+        };
+      }
       if (a.echo >= 0) tap(a.echo ? 535 : 150, 630);
       else if (a.cargo >= 0) {
         if (!a.home) {
@@ -245,7 +422,19 @@ async function scenario({ level, mode }) {
               a.hazard < 3.55 &&
               a.boost <= 0)
           ))
-            tap(t.x, t.y - (a.statues ? 22 : 39));
+            if (a.statues) {
+              if (!a.busy) {
+                const x = t.x,
+                  y = t.y - 22,
+                  delta = a.gateRow - Math.round((y - 537) / 41);
+                const vertical = x > 350 && delta !== 0;
+                const tx = vertical ? x : x + 58,
+                  ty = vertical ? y + Math.sign(delta) * 45 : y;
+                fire("down", x, y);
+                fire("move", tx, ty);
+                fire("up", tx, ty);
+              }
+            } else tap(t.x, t.y - 39);
         }
       }
     }
@@ -296,9 +485,14 @@ async function scenario({ level, mode }) {
         process.env.MODES ||
         "clean,risk,duo,vault,day,dayReplay,heal,small,hazard,keys"
       ).split(",")) {
-        for (let level = 1; level <= 10; level++) {
+        for (
+          let level = ["floor", "bonus"].includes(mode) ? 3 : 1;
+          level <= 10;
+          level++
+        ) {
           const { shots, ...result } = await p.evaluate(scenario, {
             level,
+            names,
             mode,
           });
           if (process.env.SHOTS)

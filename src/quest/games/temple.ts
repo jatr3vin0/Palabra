@@ -1,3 +1,4 @@
+import { statueFloor, neighbor, floorX, floorY } from "./statueFloor";
 import type { GameCtx, Scene, Pt } from "../engine";
 import type { Word } from "../words";
 import { clamp, person, type Look } from "../draw";
@@ -206,6 +207,7 @@ export function temple(c: TempleContext, look: Look): Scene {
     notice = t;
   }
   function resetMotion() {
+    holding = -1;
     charging = false;
     charge = walking = 0;
     go = -1;
@@ -222,6 +224,248 @@ export function temple(c: TempleContext, look: Look): Scene {
     target = cargo = -1;
     home = false;
     drop = launch = 0;
+  }
+  const court = statueFloor();
+  let pilgrim = 0,
+    selected = -1,
+    holding = -1,
+    originX = 0,
+    originY = 0,
+    stepTo = -1,
+    loaded = -1,
+    landing = -1,
+    pushStep = 1,
+    alarm = 0,
+    roll = 0,
+    resets = 0,
+    cleanFloor = true,
+    grip = 0;
+  function placeStone(i: number, cell: number) {
+    const t = tiles[i];
+    t.track = cell;
+    t.x = floorX(cell);
+    t.y = floorY(cell) + 22;
+    t.slide = 0;
+    if (!t.used) court.put(cell, i);
+  }
+  function resetFloor() {
+    court.reset(2 + ((chapter + part + stage + (stage >> 2)) % 4));
+    for (let i = 0; i < tiles.length; i++) placeStone(i, 10 + i * 8);
+    pilgrim = 9;
+    for (let j = 0; j < players.length; j++) {
+      players[j].x = floorX(pilgrim);
+      players[j].y = floorY(pilgrim) + 22;
+    }
+    selected = holding = loaded = stepTo = -1;
+    alarm = 0;
+    roll = 4.8;
+    grip = 0;
+  }
+  function busy() {
+    return loaded >= 0 || stepTo >= 0 || court.length > 0;
+  }
+  function request(i: number, step: number) {
+    if (busy() || i < 0 || tiles[i].used) return;
+    const t = tiles[i];
+    if (relay && role(t.ch) !== active) {
+      tell(
+        "P" +
+          (role(t.ch) + 1) +
+          " • " +
+          (role(t.ch) ? T.templeConsonant : T.templeVowel),
+      );
+      return;
+    }
+    selected = i;
+    const end = court.end(t.track, step, ice);
+    if (end === t.track || !court.walk(pilgrim, neighbor(t.track, -step))) {
+      tell("Blocked • push from another side", 0.8);
+      c.sfx("tick");
+      return;
+    }
+    loaded = i;
+    landing = end;
+    pushStep = step;
+    holding = -1;
+    t.slide = 0.17 + 0.039 * Math.abs((end - t.track) / step);
+    c.sfx("flip");
+  }
+  function stepOnFloor(step: number) {
+    if (busy()) return;
+    if (selected >= 0) {
+      request(selected, step);
+      return;
+    }
+    const n = neighbor(pilgrim, step),
+      i = court.at(n);
+    if (i >= 0) {
+      request(i, step);
+      return;
+    }
+    court.walk(pilgrim, n);
+  }
+  function boardDown(x: number, y: number) {
+    if (y >= 866) {
+      if (x >= 580) {
+        if (busy()) return;
+        resetFloor();
+        cleanFloor = false;
+        pressure = Math.min(0.95, pressure + 0.04);
+        tell("↺  •  " + w.es);
+        c.sfx("tick");
+        return;
+      }
+      stepOnFloor(x < 145 ? -1 : x < 290 ? 1 : x < 435 ? -8 : 8);
+      return;
+    }
+    if (busy() || y < 515) return;
+    const col = clamp(Math.round((x - 52) / 86), 0, 7),
+      row = clamp(Math.round((y - 537) / 41), 0, 7);
+    const cell = col + 8 * row;
+    holding = court.at(cell);
+    originX = x;
+    originY = y;
+    if (holding >= 0) {
+      selected = holding;
+      return;
+    }
+    if (selected >= 0) {
+      const from = tiles[selected].track;
+      if (from >> 3 === row || from % 8 === col) {
+        request(
+          selected,
+          from % 8 === col ? (cell > from ? 8 : -8) : cell > from ? 1 : -1,
+        );
+        return;
+      }
+    }
+    selected = -1;
+    court.walk(pilgrim, cell);
+  }
+  function boardUp(a: Pt) {
+    const i = holding;
+    holding = -1;
+    if (i < 0 || busy() || over() || exit > 0 || wait > 0) return;
+    const dx = a.x - originX,
+      dy = a.y - originY;
+    if (Math.max(Math.abs(dx), Math.abs(dy)) > 17) {
+      request(
+        i,
+        Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 1 : -1) : dy > 0 ? 8 : -8,
+      );
+    } else c.sfx("tick");
+  }
+  function pushes(dt: number) {
+    patrol += dt * guardDir * (61 + 4 * chapter);
+    if (patrol < 531 || patrol > 831) {
+      guardDir *= -1;
+      patrol = clamp(patrol, 532, 830);
+    }
+    grip -= dt;
+    if (stepTo < 0 && court.length) stepTo = court.next();
+    if (stepTo >= 0) {
+      const x = floorX(stepTo),
+        y = floorY(stepTo) + 22;
+      p.face = x >= p.x ? 1 : -1;
+      p.x += clamp(x - p.x, -960 * dt, 960 * dt);
+      p.y += clamp(y - p.y, -610 * dt, 610 * dt);
+      if (p.x === x && p.y === y) {
+        pilgrim = stepTo;
+        stepTo = -1;
+      }
+    } else if (loaded >= 0) {
+      const i = loaded,
+        t = tiles[i],
+        r = Math.min(1, dt / t.slide);
+      t.slide = Math.max(0, t.slide - dt);
+      t.x += (floorX(landing) - t.x) * r;
+      t.y += (floorY(landing) + 22 - t.y) * r;
+      p.face = pushStep === -1 ? -1 : 1;
+      p.x += (floorX(t.track) - p.x) * r;
+      p.y += (floorY(t.track) + 22 - p.y) * r;
+      if (!t.slide) {
+        pilgrim = t.track;
+        court.put(pilgrim, -1);
+        loaded = -1;
+        if (landing === court.gate) {
+          selected = -1;
+          c.fx.burst(t.x, t.y - 20, t.ch === expected() ? mint : fire, 32);
+          if (t.ch !== expected()) {
+            // Preserve the accepted letters even on a failed delivery.
+            deposit(t);
+            resetFloor();
+            cleanFloor = false;
+          } else {
+            t.track = landing;
+            if (cleanFloor && filled + 1 === end) {
+              c.extraCoins += 2;
+              c.fx.popup(540, 600, "★  +2", gold);
+              c.fx.burst(480, 580, gold, 42);
+              boost = Math.max(boost, 2.4);
+            }
+            deposit(t);
+          }
+          return;
+        }
+        placeStone(i, landing);
+        c.fx.burst(t.x, t.y, ice ? "#97faff" : gold, 5);
+        c.sfx("tick");
+      }
+    }
+    // A red warning precedes a catch. Return just the last moved stone
+    // to a free starting square, never erase the completed letters.
+    if (
+      grip <= 0 &&
+      boost <= 0 &&
+      Math.abs(p.x - floorX(5)) < 52 &&
+      Math.abs(p.y - 22 - patrol) < 59
+    ) {
+      alarm += dt;
+      if (alarm > 0.55 && !busy()) {
+        let i = selected;
+        if (i < 0 || tiles[i].used || tiles[i].track % 8 === 2) {
+          i = -1;
+          for (let j = 0; j < tiles.length; j++)
+            if (!tiles[j].used && tiles[j].track % 8 !== 2) {
+              i = j;
+              break;
+            }
+        }
+        if (i >= 0) {
+          for (let k = 0; k < 6; k++) {
+            const n = 10 + ((i + k) % 6) * 8;
+            if (court.at(n) >= 0 || n === pilgrim) continue;
+            const t = tiles[i];
+            court.put(t.track, -1);
+            c.fx.burst(t.x, t.y, fire, 27);
+            placeStone(i, n);
+            pressure += 0.03;
+            grip = 3;
+            resets++;
+            cleanFloor = false;
+            holding = -1;
+            c.sfx("bad");
+            c.say(letterName(expected()));
+            tell("¡Guardián!  ↺");
+            break;
+          }
+        }
+        alarm = 0;
+      }
+    } else alarm = 0;
+    if (!ice && (roll -= dt) <= 0 && !busy() && holding < 0) {
+      roll = 4.8;
+      for (let j = 0; j < tiles.length; j++) {
+        const t = tiles[j],
+          n = t.track - 1;
+        // Stop at the staging strip. One open column is required behind a turned stone.
+        if (t.used || t.track % 8 < 5 || court.at(n) >= 0 || n === pilgrim)
+          continue;
+        court.put(t.track, -1);
+        placeStone(j, n);
+        c.sfx("tick");
+      }
+    }
   }
   function arrange() {
     tiles.length = 0;
@@ -278,7 +522,9 @@ export function temple(c: TempleContext, look: Look): Scene {
     end = filled + parts[part].length;
     const kind = (stage + chapter + part) % 7;
     statues = !boss && chapter >= 2 && stage % 4 === 3;
-    ice = spell === "hielo" || (statues && (part + chapter + stage) % 2 === 0);
+    ice =
+      spell === "hielo" ||
+      (statues && (part + chapter + stage + (stage >> 2)) % 2 === 0);
     shaft = !boss && !statues && (kind === 3 || chapter === 3 || chapter === 8);
     water = spell === "agua" || (!boss && !statues && kind === 1);
     night = !lit && !boss && (kind === 5 || chapter === 5);
@@ -304,8 +550,8 @@ export function temple(c: TempleContext, look: Look): Scene {
     resetPosition();
     arrange();
     if (statues) {
-      p.x = 93;
-      p.y = tiles[0].y;
+      resetFloor();
+      cleanFloor = true;
     }
     roomTime = 0;
     if (part > 0) {
@@ -357,14 +603,15 @@ export function temple(c: TempleContext, look: Look): Scene {
     perfect = false;
     rank = 0;
     chamber();
-    par = 3.3 + word.length * (statues ? 2.6 : 2.05) + (hard ? 1 : 0);
+    par =
+      3.3 + word.length * (statues ? (ice ? 3.3 : 5) : 2.05) + (hard ? 1 : 0);
     c.setPrompt({
       say: w.es,
       es: level <= 2 || stage === 0 ? w.es : w.en,
       en: boss
         ? "Throw the letters at the stone face"
         : statues
-          ? "Push the next statue into its socket"
+          ? "Swipe a letter to the green gate • ↺ resets"
           : "Jump to a letter • return to the gate",
     });
     c.say(w.es);
@@ -543,16 +790,6 @@ export function temple(c: TempleContext, look: Look): Scene {
       );
       return;
     }
-    if (statues) {
-      if (tiles.some((a) => a.slide > 0)) return;
-      p.y = t.y;
-      p.x = t.x - 65;
-
-      t.slide = ice ? 0.33 : 0.22;
-      t.track = Math.min(3, t.track + (ice ? 3 : 1));
-      c.sfx("tick");
-      return;
-    }
     target = i;
     home = false;
     go = -1;
@@ -585,8 +822,8 @@ export function temple(c: TempleContext, look: Look): Scene {
       return;
     }
     if (statues) {
-      const t = tiles.findIndex((t) => Math.abs(t.y - p.y) < 25 && !t.used);
-      if (t >= 0) travel(t);
+      selected = -1;
+      c.say(letterName(expected()));
       return;
     }
     if (p.stand >= 0) lift(p.stand);
@@ -612,10 +849,21 @@ export function temple(c: TempleContext, look: Look): Scene {
     invincible = 1.3;
   }
   function swap() {
-    if (!relay || cargo >= 0 || launch > 0 || tiles.some((a) => a.slide > 0))
+    if (
+      !relay ||
+      (statues && busy()) ||
+      cargo >= 0 ||
+      launch > 0 ||
+      tiles.some((a) => a.slide > 0)
+    )
       return;
     active = 1 - active;
     p = players[active];
+    if (statues) {
+      p.x = floorX(pilgrim);
+      p.y = floorY(pilgrim) + 22;
+      selected = holding = -1;
+    }
     target = -1;
     go = -1;
     c.say(active ? T.templeConsonant : T.templeVowel);
@@ -698,6 +946,11 @@ export function temple(c: TempleContext, look: Look): Scene {
       c.fx.burst(613, 420, gold, 30);
       return;
     }
+    if (statues) {
+      if (y < 485) c.say(letterName(expected()));
+      else boardDown(x, y);
+      return;
+    }
     if (y >= 865) {
       if (x < 294) {
         walking = x < 146 ? -1 : 1;
@@ -724,9 +977,7 @@ export function temple(c: TempleContext, look: Look): Scene {
     for (let i = 0; i < tiles.length; i++) {
       const t = tiles[i];
       if (t.used) continue;
-      const distance = statues
-        ? Math.abs(y - t.y + 22)
-        : Math.hypot(t.x - x, t.y - 40 - y);
+      const distance = Math.hypot(t.x - x, t.y - 40 - y);
       if (distance < d) {
         nearest = i;
         d = distance;
@@ -841,46 +1092,14 @@ export function temple(c: TempleContext, look: Look): Scene {
     }
     if (target >= 0 && tiles[target].drop > 0) target = -1;
   }
-  function pushes(dt: number) {
-    patrol += dt * guardDir * (70 + 5 * chapter);
-    if (patrol <= 287 || patrol >= 640) {
-      guardDir *= -1;
-      patrol = clamp(patrol, 288, 639);
-    }
-    for (const t of tiles) {
-      if (t.used) continue;
-      if (t.slide > 0) {
-        t.slide = Math.max(0, t.slide - dt);
-        const nx = 193 + t.track * 122;
-        t.x += (nx - t.x) * Math.min(1, dt / (dt + t.slide));
-        p.x = t.x - 64;
-        p.y = t.y;
-        if (!t.slide && t.track === 3) {
-          t.x = 193;
-          t.track = 0;
-          deposit(t);
-          return;
-        }
-      } else if (t.track && Math.abs(t.x - patrol) < 8 && boost <= 0) {
-        t.track = 0;
-        t.x = 193;
-        pressure += 0.03;
-        c.sfx("bad");
-        c.say(letterName(expected()));
-        tell("¡Guardián!");
-      } else if (!ice && t.track && hazard < dt * 1.1) {
-        t.track--;
-        t.x = 193 + t.track * 122;
-      }
-    }
-  }
   function dangers(dt: number) {
     if (boost > 0 || grace > 0) return;
     const rate =
       (mimic >= 0 || (cargo >= 0 && tiles[cargo].ch !== expected())
         ? 1.75
         : 1) * (vault ? 1.32 : 1);
-    pressure += (dt * rate) / (15 + 2.45 * word.length - chapter * 0.46);
+    pressure +=
+      (dt * rate) / ((statues ? 23 : 15) + 2.45 * word.length - chapter * 0.46);
     if (pressure > 0.27 && !warning) {
       warning = -1;
       c.say(T.templeRun);
@@ -1002,7 +1221,7 @@ export function temple(c: TempleContext, look: Look): Scene {
     speech += dt;
     if (echo < 0 && speech > 6.5 && stationary > 1.2) {
       speech = 0;
-      c.say(w.es);
+      c.say(statues ? letterName(expected()) : w.es);
       clue = 1.35;
     }
     if (echo >= 0) {
@@ -1046,12 +1265,7 @@ export function temple(c: TempleContext, look: Look): Scene {
       return;
     }
     if (statues) {
-      if (d === "right") activity();
-      if (d === "up" || d === "down") {
-        const i = tiles.findIndex((t) => t.y === p.y);
-        p.y = tiles[clamp(i + (d === "up" ? -1 : 1), 0, tiles.length - 1)].y;
-        p.x = 100;
-      }
+      stepOnFloor(d === "up" ? -8 : d === "down" ? 8 : d === "left" ? -1 : 1);
       return;
     }
     if (d === "up") {
@@ -1067,7 +1281,7 @@ export function temple(c: TempleContext, look: Look): Scene {
       }
     }
   }
-  function solve(): Pt | undefined {
+  function solve(): (Pt & { to?: Pt }) | undefined {
     if (over() || wait > 0 || launch > 0 || rest > 0) return;
     if (lobby) return { x: 360, y: 803 };
     if (exit > 0) return boss || exit > 2.4 ? undefined : { x: 310, y: 694 };
@@ -1087,7 +1301,16 @@ export function temple(c: TempleContext, look: Look): Scene {
       boost <= 0
     )
       return;
-    return { x: t.x, y: statues ? t.y - 22 : t.y - 39 };
+    if (statues) {
+      if (busy()) return;
+      const delta = (court.gate >> 3) - (t.track >> 3),
+        x = t.x,
+        y = t.y - 22;
+      if (t.track % 8 >= 4 && delta)
+        return { x, y, to: { x, y: y + Math.sign(delta) * 50 } };
+      return { x, y, to: { x: x + 62, y } };
+    }
+    return { x: t.x, y: t.y - 39 };
   }
   const bronze = palette[chapter],
     shine = accents[chapter];
@@ -1275,22 +1498,7 @@ export function temple(c: TempleContext, look: Look): Scene {
     }
     for (let i = 0; i < tiles.length; i++) {
       const t = tiles[i];
-      if (statues) {
-        slab(g, 74, t.y + 5, 570, 13, ice ? "#92e8ff" : "#a16b55", 6);
-        for (let k = 0; k < 4; k++)
-          label(
-            g,
-            ice ? "❄" : "‹",
-            250 + k * 90,
-            t.y - 22,
-            25,
-            ice ? "#87f4ff" : "#d5ac80",
-          );
-        slab(g, 533, t.y - 52, 65, 59, t.used ? "#37c695" : bronze, 9);
-        label(g, t.used ? "✓" : "›", 565, t.y - 22, 34);
-        if (!t.used) block(g, t.x, t.y - 23, t.ch, 52, gold);
-        continue;
-      }
+      if (statues) break;
       const y =
         t.y + (t.drop > 0 ? Math.sin((t.drop / 1.15) * Math.PI) * 156 : 0);
       const col =
@@ -1340,8 +1548,116 @@ export function temple(c: TempleContext, look: Look): Scene {
       }
     }
     if (statues) {
-      slab(g, patrol - 19, 444, 38, 381, "#f34b5929", 7);
-      person(g, patrol, 533, 0.55, look, c.t, { face: guardDir, walk: 1 });
+      slab(g, 7, 514, 706, 334, "#13172e", 15);
+      for (let cell = 0; cell < 64; cell++) {
+        const x = floorX(cell),
+          y = floorY(cell),
+          col = cell % 8,
+          row = cell >> 3;
+        const curb = col === 0 || col === 7 || row === 0 || row === 7;
+        const stripe = row === court.gate >> 3;
+        const tint = curb
+          ? "#2e2b47"
+          : stripe
+            ? "#166c6d"
+            : ice
+              ? "#26618a"
+              : "#59384b";
+        g.fillStyle = tint;
+        g.fillRect(x - 41, y - 19, 82, 39);
+        g.fillStyle = "#ffffff1c";
+        g.fillRect(x - 40, y - 18, 80, 3);
+        g.fillStyle = "#110b294a";
+        g.fillRect(x - 40, y + 17, 80, 3);
+        if (cell === court.gate) {
+          slab(g, x - 39, y - 18, 78, 36, mint, 7);
+          label(g, "➜", x + 6 * Math.sin(time * 6), y, 31, ink);
+        } else if (!curb && col >= 3) {
+          if (ice) {
+            line(g, x - 27, y + 12, x - 1, y - 13, "#77e2ff70", 4);
+            line(g, x - 13, y + 11, x + 1, y - 3, "#77e2ff70", 2);
+          } else if (col >= 5) {
+            const u = x + 12 - 24 * ((time * 1.3) % 1);
+            const color = roll < 1 ? fire : "#d9a787";
+            line(g, u + 6, y - 9, u - 4, y, color, 3);
+            line(g, u + 6, y + 9, u - 4, y, color, 3);
+          }
+          if (stripe) line(g, x - 39, y + 16, x + 39, y + 16, mint, 2);
+        }
+      }
+      const gx = floorX(5),
+        gy = patrol + 2 * Math.sin(time * 13);
+      g.save();
+      g.beginPath();
+      g.rect(8, 514, 704, 332);
+      g.clip();
+      g.globalAlpha = boost > 0 || grip > 0 ? 0.32 : 1;
+      slab(
+        g,
+        gx - 52,
+        patrol - 59,
+        104,
+        118,
+        alarm > 0 ? "#fa372961" : "#ff50402d",
+        9,
+      );
+      line(
+        g,
+        gx - 50,
+        patrol + guardDir * 56,
+        gx + 50,
+        patrol + guardDir * 56,
+        fire,
+        3,
+      );
+      oval(g, gx, gy + 20, 25, 6, "#190829ad");
+      slab(g, gx - 14, gy - 5, 28, 23, "#b33349", 4);
+      oval(g, gx, gy - 9, 16, 16, "#401530");
+      oval(g, gx, gy - 10, 13, 13, "#ea8644");
+      slab(g, gx - 13, gy - 14, 26, 10, ink, 3);
+      for (let j = -1; j <= 1; j += 2) {
+        line(g, gx + j * 5, gy - 8, gx + j * 10, gy - 11, white, 3);
+        line(g, gx + j * 12, gy - 16, gx + j * 19, gy - 25, gold, 4);
+        oval(g, gx + j * 14, gy + 6, 7, 8, "#ffc076");
+      }
+      line(g, gx + 23, gy + 20, gx + 23, gy - 16, "#ffd07b", 3);
+      oval(g, gx + 23, gy - 17, 5, 8, fire);
+      if (alarm > 0) {
+        label(g, "!", gx - 30, gy, 30, white);
+        line(
+          g,
+          gx - 36,
+          gy + 29,
+          gx - 36 + 72 * Math.min(1, alarm / 0.55),
+          gy + 29,
+          gold,
+          5,
+        );
+      }
+      g.restore();
+      for (let i = 0; i < tiles.length; i++) {
+        const t = tiles[i];
+        if (t.used) continue;
+        const rim = selected === i ? white : "#70422b";
+        slab(g, t.x - 34, t.y - 41, 68, 40, rim, 5);
+        for (let j = -1; j <= 1; j += 2) {
+          slab(g, t.x + j * 25 - 3, t.y - 36, 6, 28, "#d4a664", 2);
+          slab(g, t.x + j * 25 - 6, t.y - 38, 12, 5, gold, 2);
+          slab(g, t.x + j * 25 - 6, t.y - 10, 12, 5, gold, 2);
+        }
+        block(
+          g,
+          t.x,
+          t.y - 24,
+          t.ch,
+          35,
+          (clue > 0 || c.hintOn) && t.ch === expected()
+            ? mint
+            : selected === i
+              ? "#ff935b"
+              : gold,
+        );
+      }
     }
     if (night) {
       oval(g, p.x, p.y - 40, 105, 109, "#ffe09324");
@@ -1413,7 +1729,7 @@ export function temple(c: TempleContext, look: Look): Scene {
         g.restore();
       }
     }
-    if (relay) {
+    if (relay && !statues) {
       const other = players[1 - active];
       g.save();
       g.globalAlpha = 0.53;
@@ -1425,12 +1741,17 @@ export function temple(c: TempleContext, look: Look): Scene {
         g,
         p.x,
         p.y - (charging ? 0 : 2),
-        charging ? 0.53 : 0.72,
+        statues ? 0.38 : charging ? 0.53 : 0.72,
         look,
         c.t * 3,
-        { walk: p.vx ? 1 : 0, face: p.face, glow: boost > 0 },
+        {
+          walk: (statues ? busy() : p.vx) ? 1 : 0,
+          face: p.face,
+          glow: boost > 0,
+        },
       );
-      if (deck.blue()) oval(g, p.x + 21, p.y - 85, 11, 21, "#40dafa");
+      if (deck.blue())
+        oval(g, p.x + 21, p.y - (statues ? 36 : 85), 11, 21, "#40dafa");
     }
     if (cargo >= 0) {
       const f = launch ? 1 - launch / (boss ? 0.32 : 0.19) : 0;
@@ -1521,39 +1842,46 @@ export function temple(c: TempleContext, look: Look): Scene {
       pressure > 0.7 ? fire : gold,
       4,
     );
-    glass(g, 12, 882, 125, 99, ink);
-    glass(g, 148, 882, 125, 99, ink);
-    glass(g, 287, 882, 197, 99, charging ? "#e39f36" : ink);
-    glass(g, 496, 882, 211, 99, "#137a70");
-    label(g, "←", 76, 931, 39);
-    label(g, "→", 211, 931, 39);
-    label(
-      g,
-      statues ? "↑ ↓" : charging ? Math.ceil(charge * 100) + "%" : "↑ salto",
-      385,
-      931,
-      28,
-    );
-    label(
-      g,
-      statues
-        ? "Empuja"
-        : cargo >= 0
-          ? boss
-            ? "¡Lanza!"
-            : "Puerta"
-          : "Cargar",
-      601,
-      931,
-      28,
-    );
+    if (statues) {
+      for (let i = 0; i < 5; i++) {
+        glass(g, 8 + i * 145, 882, 125, 99, i === 4 ? "#633340" : ink);
+        label(
+          g,
+          i === 0 ? "←" : i === 1 ? "→" : i === 2 ? "↑" : i === 3 ? "↓" : "↺",
+          71 + i * 145,
+          931,
+          40,
+        );
+      }
+    } else {
+      glass(g, 12, 882, 125, 99, ink);
+      glass(g, 148, 882, 125, 99, ink);
+      glass(g, 287, 882, 197, 99, charging ? "#e39f36" : ink);
+      glass(g, 496, 882, 211, 99, "#137a70");
+      label(g, "←", 76, 931, 39);
+      label(g, "→", 211, 931, 39);
+      label(
+        g,
+        charging ? Math.ceil(charge * 100) + "%" : "↑ salto",
+        385,
+        931,
+        28,
+      );
+      label(
+        g,
+        cargo >= 0 ? (boss ? "¡Lanza!" : "Puerta") : "Cargar",
+        601,
+        931,
+        28,
+      );
+    }
     const tip =
       notice > 0
         ? status
         : statues
           ? ice
-            ? "Hielo   •   Slide a statue"
-            : "Push before the belt rolls back"
+            ? "Hielo • swipe to slide into the green gate"
+            : "Swipe to push • red belts roll back"
           : cargo >= 0
             ? boss
               ? "Throw at the face"
@@ -1609,7 +1937,8 @@ export function temple(c: TempleContext, look: Look): Scene {
     update,
     draw,
     down,
-    up() {
+    up(a) {
+      if (statues && holding >= 0) boardUp(a);
       walking = 0;
       if (charging) {
         charging = false;
@@ -1641,6 +1970,15 @@ export function temple(c: TempleContext, look: Look): Scene {
       filled,
       started,
       statues,
+      gateRow: court.gate >> 3,
+      busy: busy(),
+      selected,
+      pilgrim,
+      roll,
+      resets,
+      cleanFloor,
+      alarm,
+      patrol,
       ice,
       echo,
       echoTime,
