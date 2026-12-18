@@ -139,6 +139,41 @@ test("ordered arc colors unlock the seventh reward", () => {
   assert.equal(d().order, 7);
   assert.equal(c.extraCoins, 17);
 });
+test("ten levels reject expired and mismatched arcs and announce each earned color once", () => {
+  const words = [
+    T.powerRed, T.orangeP, T.goldBell, T.pigmentGreen,
+    T.powerBlue, T.indigoP, T.violetP,
+  ];
+  assert.equal(new Set(words).size, 7);
+  for (let level = 1; level <= 10; level++) {
+    const { s, d, tick, c, heard } = setup(level);
+    const place = (ink, life) =>
+      d().arcs.push({ x: 100, h: 0, sink: 0, life, ink, span: 270 });
+    place(0, 0);
+    tick(1);
+    place(1, 2);
+    s.dir("down");
+    tick(1);
+    assert.equal(d().order, 0);
+    assert.equal(c.extraCoins, 0);
+    for (let i = 0; i < 7; i++) {
+      const start = heard.length;
+      place(i, 2);
+      s.dir("down");
+      tick(2);
+      s.dir("down");
+      tick(2);
+      assert.equal(d().order, i + 1);
+      assert.equal(c.extraCoins, i === 6 ? 17 : i + 1);
+      assert.deepEqual(heard.slice(start).filter(w => words.includes(w)), [
+        words[(i + 1) % 7],
+      ]);
+    }
+    assert.equal(c.progress, 0);
+    assert.equal(c.wrong, 0);
+    assert.equal(c.lives, 3);
+  }
+});
 test("a missed gem returns and the right one stops the water", () => {
   const { f, d, c } = setup();
   const w = d().cache.target;
