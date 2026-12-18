@@ -25,7 +25,13 @@ async function scenario({ level, mode }) {
     calls.push(r.target.es);
     return r;
   };
+  let framesElapsed = 0;
+  const merges = [],
+    clearedBeforeMerge = new Set(),
+    directions = [];
   c.say = (t) => {
+    if (t === "Izquierda" || t === "Derecha")
+      directions.push({ split: d().split, frame: framesElapsed, word: t });
     heard.push(t);
     say(t);
   };
@@ -55,9 +61,31 @@ async function scenario({ level, mode }) {
   }
   function tick(frames) {
     for (let f = 0; f < frames && !c.over; f++) {
+      framesElapsed++;
       c.tick(1 / 60);
       s.update(1 / 60);
       c.fx.update(1 / 60);
+      if (mode === "run") {
+        const a = d();
+        // A festival can sweep a signaling car away before it moves.
+        if (a.traffic.some((t) => t.kind === 2 && t.cleared && t.x === t.start))
+          clearedBeforeMerge.add(a.split);
+        const v = a.traffic.find(
+          (t) => t.kind === 2 && t.signal && t.x !== t.start,
+        );
+        if (v && merges.at(-1)?.split !== a.split) {
+          const word = v.to < v.start ? "Izquierda" : "Derecha";
+          const cue = directions.find(
+            (t) => t.split === a.split && t.word === word,
+          );
+          merges.push({
+            split: a.split,
+            word,
+            lead: cue ? framesElapsed - cue.frame : -1,
+          });
+          snap("merge" + a.split);
+        }
+      }
     }
   }
   function until(fn, k = 7200) {
@@ -190,6 +218,20 @@ async function scenario({ level, mode }) {
     if (mode === "run") {
       snap("finish");
       check(
+        d().cleanPasses > 0 && d().cleanPasses <= merges.length,
+        "clean pass reward",
+      );
+      const count =
+        1 +
+        Array.from({ length: c.goal }, (_, i) => (i + level - 1) % 8).filter(
+          (s) => s === 1 || s === 5,
+        ).length;
+      check(
+        merges.length + clearedBeforeMerge.size === count &&
+          merges.every((m) => m.lead >= 60),
+        "early indicators " + JSON.stringify(merges),
+      );
+      check(
         c.progress === c.goal &&
           !c.wrong &&
           d().won &&
@@ -213,12 +255,16 @@ async function scenario({ level, mode }) {
   }
   return {
     shots,
+    merges,
+    clearedBeforeMerge: [...clearedBeforeMerge],
+    directions,
     heard,
     calls,
     progress: c.progress,
     goal: c.goal,
     lives: c.lives,
     wrong: c.wrong,
+    cleanPasses: d().cleanPasses,
     won: d().won,
     time: d().time,
     place: d().place,

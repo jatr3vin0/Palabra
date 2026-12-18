@@ -1,3 +1,5 @@
+import { chimeBus } from "./radio";
+import { S } from "../store";
 import { horizon } from "./horizons";
 import { stageIndex, mission, tier, onSurge } from "./review";
 import { slab, line, oval, ring, type G } from "./field";
@@ -138,7 +140,9 @@ export const carrera: GameDef = mission({
       nextVoice = "",
       nextWeight = 0,
       expiry = 0,
-      beep = 0,
+      cleanPasses = 0,
+      mergeIndex = -1,
+      mergeTime = 0,
       boostFlash = 0;
     let section = 0,
       weather = theme[6] as number,
@@ -308,6 +312,7 @@ export const carrera: GameDef = mission({
       o.start = lane(l);
       o.x = o.start;
       o.kind = kind;
+      if (kind === 2) mergeIndex = slots - 1;
       o.to = lane(to);
       o.at = at;
       o.dir = to > l ? 1 : -1;
@@ -323,6 +328,8 @@ export const carrera: GameDef = mission({
       upcoming = (theme[6] + Math.floor(split / 2) * 3) % 8;
       if (course === 9) upcoming = [4, 5, 6, 3][split % 4];
       slots = 0;
+      mergeIndex = -1;
+      mergeTime = 0;
       route = 0;
       shortcut =
         barrier =
@@ -393,9 +400,65 @@ export const carrera: GameDef = mission({
       nextVoice = "";
       voiceTime = 0;
     }
+    // A pair of detuned reeds on the same unlocked audio bus as the radio.
+    let low: OscillatorNode | undefined,
+      high: OscillatorNode | undefined,
+      gain: GainNode | undefined;
     function horn() {
-      ctx.sfx("tick");
-      beep = 0.18;
+      if (S().muted) return;
+      const ac = chimeBus();
+      if (!ac) {
+        ctx.sfx("tick");
+        return;
+      }
+      if (!gain) {
+        gain = ac.createGain();
+        gain.gain.value = 0;
+        gain.connect(ac.destination);
+        low = ac.createOscillator();
+        high = ac.createOscillator();
+        low.type = high.type = "triangle";
+        low.frequency.value = 395;
+        high.frequency.value = 493;
+        low.connect(gain);
+        high.connect(gain);
+        low.start();
+        high.start();
+      }
+      const a = gain.gain,
+        t = ac.currentTime;
+      a.cancelScheduledValues(t);
+      for (let i = 0; i < 2; i++) {
+        const start = t + i * 0.16;
+        a.setValueAtTime(0, start);
+        a.linearRampToValueAtTime(0.055, start + 0.014);
+        a.linearRampToValueAtTime(0.044, start + 0.073);
+        a.linearRampToValueAtTime(0, start + 0.127);
+      }
+    }
+    function signal(dt: number) {
+      const o = traffic[mergeIndex];
+      if (!o || o.cleared || o.passed) return dt;
+      if (!o.alert && quiet <= 0) {
+        o.alert = true;
+        o.signal = o.dir;
+        horn();
+        say(o.dir < 0 ? T.crLeft : T.crRight, 4);
+        pop(T.crLook);
+      }
+      // Run the whole simulation on one clock. Even with nitro, preserve
+      // reaction time between the radio cue and the first lateral movement.
+      if (o.alert) mergeTime += dt;
+      const remaining =
+        1.14 * Math.max(1, ctx.speed) -
+        mergeTime +
+        (o.alert ? 0 : Math.max(0, quiet));
+      if (remaining <= 0) return dt;
+      const budget = Math.max(1, o.dy - 190);
+      return (
+        dt *
+        Math.min(1, budget / (Math.max(1, speed + dt * 195 - 46) * remaining))
+      );
     }
     function hit(gap: number, y: number) {
       if (inv > 0 || air > 0) return;
@@ -502,14 +565,8 @@ export const carrera: GameDef = mission({
           o.stop = clamp((229 - o.dy) / 112, 0, 1);
           o.doors = o.stop * 92;
         }
-        if (!o.alert && o.dy < 404 && o.dy > 0) {
+        if (o.kind !== 2 && !o.alert && o.dy < 404 && o.dy > 0) {
           o.alert = true;
-          if (o.kind === 2) {
-            o.signal = o.dir;
-            horn();
-            say(o.dir < 0 ? T.crLeft : T.crRight, 4);
-            pop(T.crLook);
-          }
           if (o.kind === 3) {
             horn();
             say(T.crRoad, 3);
@@ -537,7 +594,16 @@ export const carrera: GameDef = mission({
           if (edge < 6) {
             hit(edge + 23, py);
             if (garage.model === 2 && ram > 0) o.cleared = true;
-          } else if (edge < 75 && air <= 0) near(edge);
+          } else if (air <= 0) {
+            if (o.kind === 2 && spin <= 0) {
+              cleanPasses++;
+              clock += 2;
+              pop(T.crSafe + "  +2 s", "#8bfff3");
+              ctx.fx.burst(roadX(x, py), py, "#33e4da", 26);
+              ctx.sfx("good");
+            }
+            if (edge < 75) near(edge);
+          }
         }
       }
       return drafting;
@@ -924,13 +990,14 @@ export const carrera: GameDef = mission({
       expiry -= dt;
       voiceTime -= dt;
       garageTime -= dt;
-      beep -= dt;
+      if (mergeIndex >= 0 && !ended && fall <= 0 && !garageOpen)
+        dt = signal(dt);
       if (quiet <= 0 && nextVoice && expiry > 0) {
         ctx.say(nextVoice);
         quiet = 1.02;
         nextVoice = "";
       }
-      if (beep <= 0 && beep + dt > 0) ctx.sfx("tick");
+
       if (closed) return;
       if (ended) {
         if (photo) {
@@ -1391,14 +1458,33 @@ export const carrera: GameDef = mission({
           0,
           light,
         );
-        if (o.signal)
-          label(
-            o.signal < 0 ? "← " + T.crLeft : T.crRight + " →",
-            px,
-            y - 84,
-            21,
-            "#ffe564",
-          );
+        if (o.signal) {
+          const dir = o.signal,
+            span = Math.abs(o.to - o.x);
+          for (let j = 0; j < 4; j++) {
+            const off = 56 + 32 * j;
+            if (off > span) break;
+            const tip = px + dir * off,
+              color =
+                Math.floor(mergeTime * 8) % 4 === j ? "#fffbd9" : "#ffb42c";
+            line(g, tip - dir * 12, y - 14, tip, y, "#472004", 13);
+            line(g, tip - dir * 12, y + 14, tip, y, "#472004", 13);
+            line(g, tip - dir * 12, y - 14, tip, y, color, 7);
+            line(g, tip - dir * 12, y + 14, tip, y, color, 7);
+          }
+          if (y > 450) {
+            const cx = clamp(px, 96, 624),
+              cy = y - 84;
+            panel(cx, cy, 168, 39, "#311f0cf0");
+            label(
+              dir < 0 ? "← " + T.crLeft : T.crRight + " →",
+              cx,
+              cy,
+              25,
+              "#ffe564",
+            );
+          }
+        }
         if (o.kind === 3) label("↓", px, y - 87, 36, "#ffad79");
         if (o.kind === 4 && o.doors > 0) label(T.crBus, px, y - 106, 19);
       }
@@ -1556,21 +1642,44 @@ export const carrera: GameDef = mission({
         268,
         19,
       );
-      if (voiceTime > 0 && roadVoice) {
-        panel(360, 317, 405, 41);
-        label(roadVoice, 360, 317, 21, "#ffdb84");
+      const merging = traffic[mergeIndex];
+      const approach =
+        merging &&
+        !merging.cleared &&
+        !merging.passed &&
+        py - merging.dy <= 450;
+      if (approach && merging.signal) {
+        panel(315, 315, 222, 42, "#311f0cf0");
+        label(
+          merging.dir < 0 ? "← " + T.crLeft : T.crRight + " →",
+          315,
+          315,
+          25,
+          "#ffe564",
+        );
+      } else if (
+        voiceTime > 0 &&
+        roadVoice &&
+        !(
+          merging?.signal &&
+          (roadVoice === T.crLeft || roadVoice === T.crRight)
+        )
+      ) {
+        const radioX = merging && !final && local() < 372 ? 229 : 360;
+        panel(radioX, 317, 405, 41);
+        label(roadVoice, radioX, 317, 21, "#ffdb84");
       }
       if (countdown <= 0 && !final && local() < 372) {
         const side = turn ? 1 : -1;
         sign(
           (turn ? "↗ " : "↖ ") + "Curva " + (sharp ? "fuerte" : "suave"),
-          360 + side * 152,
-          387,
+          merging ? 564 : 360 + side * 152,
+          merging ? 315 : 387,
           sharp ? 216 : 186,
           sharp ? "#a55027" : "#126557",
         );
       }
-      if (best && split > 0 && !final)
+      if (best && split > 0 && !final && !(merging && local() < 372))
         label(
           "Δ " + (splitDelta > 0 ? "+" : "") + splitDelta.toFixed(1) + " s",
           115,
@@ -1658,6 +1767,13 @@ export const carrera: GameDef = mission({
     }
     return {
       update: step,
+      destroy() {
+        low?.stop();
+        high?.stop();
+        low?.disconnect();
+        high?.disconnect();
+        gain?.disconnect();
+      },
       draw(surface) {
         g = surface;
         if (garageOpen) {
@@ -1800,6 +1916,7 @@ export const carrera: GameDef = mission({
         best: best?.time,
         splitDelta,
         roadVoice,
+        cleanPasses,
         countdown,
         rivals: rivals.map((r) => ({ ...r })),
         traffic: traffic.slice(0, slots).map((o) => ({ ...o })),

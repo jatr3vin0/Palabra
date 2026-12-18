@@ -273,7 +273,7 @@ Each row refers to the batch size and original item number in the owner’s thre
 
 | Batch | Item | Initial finding | Current behavior and limits |
 | --- | --- | --- | --- |
-| 225 | 1 | Partial | Slower vehicles, heavy freight, signaling lane changers and oncoming vehicles close at different rates. A paired tick serves as the horn. The warning appears before a turn and the direction is voiced. |
+| 225 | 1 | Partial | Trucks, signaling cars and oncoming cars close at different rates. A two-tone double horn and Cuidado warn before lane changes. The direction takes the next radio slot. The silent fallback retains text and moving chevrons. Pass the merging car cleanly on the road to earn two seconds without grading a word. |
 | 225 | 2 | Core found | Curved asphalt, painted edges and centrifugal drift change with course and speed. A signed arrow labels direction and strength. Sharp bends use a larger sign. |
 | 225 | 3 | Core found | Passing close to traffic rewards time, boost and a graded nitro gain. Mirror-distance passes slow the action and count toward a spoken streak. |
 | 225 | 4 | Core found | Every second sector has a physical arch. The ordinary line earns eight seconds and the highlighted lane ten. Exhausting time ends the race without a wrong answer. |
@@ -288,7 +288,7 @@ Each row refers to the batch size and original item number in the owner’s thre
 | 225 | 13 | Core found | A patrol tracks the player's lateral position, pushes toward traffic and reduces speed. Crossing from side to side twice earns a getaway. A failed escape costs time. |
 | 225 | 14 | Core found | Ten named courses vary their starting biome, events, bend frequency, weather schedules and rivals. Districts bring city blocks, sand, slopes, wet asphalt, ice, glare, fog and headlights. |
 | 225 | 15 | Partial | Local best distance and steering replays are keyed to course and goal. Splits show the delta and selected sector times are called in Spanish. A gap under 0.56 s triggers the slow-motion photo finish. |
-| 150 | 1 | Partial | Freight blocks two lanes. Buses brake, stop and extend doors. Oncoming cars restrict approaches to the bridge. A changing car signals and calls its direction. |
+| 150 | 1 | Partial | Freight occupies two lanes. Stopped buses extend their doors. Oncoming cars restrict the bridge approach. Each merging car signals its destination with a spoken direction and animated arrows. A timing check compares the call with the first steering movement on all ten courses. |
 | 150 | 2 | Core found | Close shaves add proportionally more nitro. A perfect pass slows the action for one game second. Crashing breaks the chain. Counts use one through ten, capped at ten. |
 | 150 | 3 | Partial | Roadside cans encourage steering near the slower shoulder. Arch positions rotate. The extra two seconds and half a nitro charge require taking the marked racing line. |
 | 150 | 4 | Partial | Speed feeds outward drift and launches over crests. Wet spots briefly remove most steering authority. Signs and speech indicate turn direction and severity. |
