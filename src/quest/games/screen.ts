@@ -10,19 +10,19 @@ export function drawingSurface(g: G) {
     const m = g.getTransform();
     return Math.hypot(m.a, m.c) / Math.max(0.0001, Math.hypot(m.b, m.d));
   }
-  function text(t: string, x: number, y: number, max?: number) {
+  function text(method: "strokeText" | "fillText", t: string, x: number, y: number, max?: number) {
     const q = proportion();
     if (q > 0.92 && q < 1.1) {
-      if (max === undefined) g.fillText(t, x, y);
-      else g.fillText(t, x, y, max);
+      if (max === undefined) g[method](t, x, y);
+      else g[method](t, x, y, max);
       return;
     }
     const fit = q > 1 ? Math.min(1.25, Math.sqrt(q)) : Math.max(0.8, q);
     g.save();
     g.translate(x, y);
     g.scale(fit / q, fit);
-    if (max === undefined) g.fillText(t, 0, 0);
-    else g.fillText(t, 0, 0, (max * q) / fit);
+    if (max === undefined) g[method](t, 0, 0);
+    else g[method](t, 0, 0, (max * q) / fit);
     g.restore();
   }
   function image(...args: Parameters<G["drawImage"]>) {
@@ -51,12 +51,16 @@ export function drawingSurface(g: G) {
     if (r <= 95 && q > 1.3) g.ellipse(x, y, (r * 1.25) / q, r * 1.25, 0, a, b, ccw);
     else g.arc(x, y, r, a, b, ccw);
   }
+  // Both passes of an outlined label must have exactly the same anchor and scale.
+  const fill = text.bind(null, "fillText");
+  const stroke = text.bind(null, "strokeText");
   // Correct labels and sprite stamps. Paths, platforms and hit regions
   // share the same projection, including when a game has its own scrolling camera.
   return new Proxy(g, {
     get(target, k) {
       if (k === "arc") return arc;
-      if (k === "fillText") return text;
+      if (k === "fillText") return fill;
+      if (k === "strokeText") return stroke;
       if (k === "drawImage") return image;
       if (bound.has(k)) return bound.get(k);
       const v = Reflect.get(target, k, target);
