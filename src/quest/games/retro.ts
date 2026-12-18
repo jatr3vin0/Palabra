@@ -83,6 +83,8 @@ export const tuberias: GameDef = mission({
     let rd: Round,
       en: Pest[] = [],
       phase = 0,
+      chapter = 0,
+      waveLabel = "",
       rule = 0,
       age = 0,
       clock = 0,
@@ -183,8 +185,19 @@ export const tuberias: GameDef = mission({
         speak(T.tbBig, 4);
       }
     }
+    // Spread the six spoken chapters over the actual mission length.
+    // Bonus runs stay between waves and never move the chapter on their own.
+    const chapterAt = (wave: number) =>
+      Math.min(
+        titles.length - 1,
+        Math.floor(
+          ((wave - 1) * titles.length) / Math.max(ctx.goal, titles.length),
+        ),
+      );
     function spawn() {
       phase++;
+      chapter = chapterAt(phase);
+      waveLabel = titles[chapter] + "   ·   " + phase + "/" + ctx.goal;
       age = 0;
       answered = false;
       first = true;
@@ -199,6 +212,11 @@ export const tuberias: GameDef = mission({
       const lead = phase === 1 ? 4.8 : 3.05;
       next = lead + (rank ? 3.1 : 5.9);
       hazard = (phase + course - 1) % 3;
+      if (chapter === 5) {
+        // The storm opens with a gust, then an ice front, then fire.
+        hazard = 2;
+        next = lead + 1.85;
+      }
       fire = -1;
       fall = gust = 0;
       warning = false;
@@ -208,7 +226,7 @@ export const tuberias: GameDef = mission({
       queued = "";
       caption = 1.7;
       priority = 1;
-      call = titles[(phase - 1) % 6];
+      call = titles[chapter];
       const mix = Math.min(5, phase + rank);
       en = rd.options.map((w, i) => {
         const sign = i % 2 ? -1 : 1,
@@ -248,6 +266,14 @@ export const tuberias: GameDef = mission({
           sign: -1,
           delay: lead + 1.2,
         });
+      // Never turn a marked word into an unkickable spike. Its chapter
+      // already sends a physical spike down a separate valve.
+      if (chapter < 5 && chapter !== 3 && !en.some((e) => e.kind === chapter)) {
+        const leadEnemy =
+          en.find((e) => e.marked && e.w.id !== rd.target.id) ?? en[0];
+        leadEnemy.kind = chapter;
+        leadEnemy.armor = chapter === 1;
+      }
       for (const e of en) {
         if (rule === 5) {
           // The lower valve lifts the arrival to its lane before contact is enabled.
@@ -461,8 +487,8 @@ export const tuberias: GameDef = mission({
         }
         if (hazard === 1) fall = 0.77;
         if (hazard === 2) gust = 2.35;
-        hazard = (hazard + 1) % 3;
-        next = 8 - rank * 0.75;
+        hazard = chapter === 5 ? (hazard + 2) % 3 : (hazard + 1) % 3;
+        next = chapter === 5 ? 5.6 - rank * 0.45 : 8 - rank * 0.75;
         warning = false;
       }
       if (fall > 0 && (fall -= dt) <= 0) {
@@ -767,7 +793,7 @@ export const tuberias: GameDef = mission({
         awaiting = true;
         rest = 1.45;
         anticipate = true;
-        speak(titles[phase % 6], 4);
+        speak(titles[chapterAt(phase + 1)], 4);
       }
     }
     function steer() {
@@ -962,7 +988,7 @@ export const tuberias: GameDef = mission({
         if (remaining === 0 && answered) {
           cleared++;
           if (ctx.progress < ctx.goal && phase % 5 !== 0)
-            speak(titles[phase % 6], 3);
+            speak(titles[chapterAt(phase + 1)], 3);
           rest = phase % 3 === 0 ? 1.7 : 1.08;
           prize = phase % 3 === 0;
           anticipate = true;
@@ -1013,6 +1039,9 @@ export const tuberias: GameDef = mission({
         x: P.x,
         y: P.y,
         phase,
+        chapter,
+        waveLabel,
+        storm: chapter === 5,
         rule,
         age,
         target: rd.target.es,
@@ -1047,6 +1076,22 @@ export const tuberias: GameDef = mission({
         horizon(g, ctx);
         const night = rule === 3 && !bonus && age % 5 < 3.7;
         slab(g, 0, 350, 720, 650, night ? "#02071af2" : "#071633a8", 0);
+        if (chapter === 5 && !bonus) {
+          const draft = gust > 0 ? wind * 19 : 6;
+          for (let i = 0; i < 44; i++) {
+            const x = ((i * 211 + clock * 64 + 720) % 760) - 20;
+            const y = 374 + ((i * 67 + clock * (460 + (i % 5) * 40)) % 552);
+            line(
+              g,
+              x,
+              y,
+              x + draft,
+              y + 21,
+              night ? "#7fa6ca36" : "#a5dfff64",
+              2,
+            );
+          }
+        }
         surface = g;
         for (let i = 0; i <= 2; i++) {
           const y = deck(i),
@@ -1080,13 +1125,7 @@ export const tuberias: GameDef = mission({
           }
           g.restore();
         }
-        label(
-          titles[(phase - 1) % 6] + "   ·   " + score,
-          360,
-          232,
-          25,
-          "#ffda89",
-        );
+        label(waveLabel + "   ·   " + score, 360, 232, 25, "#ffda89");
         if (bonus) {
           label(T.tbCoins + "   " + Math.ceil(bonus), 360, 309, 33);
           label(

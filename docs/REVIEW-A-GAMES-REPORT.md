@@ -36,6 +36,10 @@ Items 225/7 and 225/14. A rapid second kill fills the fever meter. A slower pair
 
 One early level-five run lost with six germs left. Inspection revealed a separate inlet problem that reproduced on a seeded board. A blocked center could cost a heart even when a whole capsule fit beside it. The closest viable lane now takes the dose. A full jam still costs a shield or a heart. After the changes all 216 scenarios passed, including fast and slow pairs and the blocked inlet, plus two more sets of 60 full routes. The focused tests seed the landing cells and use canvas taps.
 
+### Tuberías · ordered waves
+
+Item 225/15. Late missions could rewind from Fase seis to Fase uno. The species could be missing because the old title ignored the spawn mix. The six chapter names now cover the full mission, including after coin breaks. A wave counter distinguishes subwaves. The storm opens with a wind warning and changes the hazard sequence and timing. All voice lines already existed. The original chapter test failed. Twenty chapter runs observed every title and the arrival of wind. The 80 independent control runs, 60 campaigns, 21 model checks and three preview checks passed.
+
 ### Simón · duet and melody
 
 Items 320/4 and 320/6. The duet gives a flash and a spatially distinct lower voice. Missing the spoken pad costs a life even with a shield and repeats the same word. The coda uses the original clips with pitched harmony on the pad notes and a lower fourth. Slow playback keeps those pitches. The sound shares the unlocked audio context with the narrator. The new score and pad lighting track the playback. No new spoken text. These are processed recordings, with ordinary voice fallback when the audio buffer is unavailable. Review the source pronunciation of *silla* before voice signoff.

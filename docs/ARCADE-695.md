@@ -921,7 +921,7 @@ Each row refers to the batch size and original item number in the owner’s thre
 | 225 | 12 | Core found | A strength star appears on every third successful wave. Walk to it for 15 action seconds of wider bumps that reach the upper floor. |
 | 225 | 13 | Core found | The last remaining opponent accelerates and glows red with a spoken warning. Last-shell juggling and the pipe exit are available once marked answers are settled. |
 | 225 | 14 | Core found | Every 10,000 points earns a shock charge and a Spanish milestone call. A separate bank holds up to three surplus charges. |
-| 225 | 15 | Partial | Six named phases introduce the animals and storm. Titles repeat for the second set at higher levels. They identify a theme, not a promise that the wave contains only one species. |
+| 225 | 15 | Partial | Six ordered chapters span six to twelve waves. The banner counts waves across coin breaks. Each promised species appears, spikes stay physical hazards, and the final storm brings driving rain, gusts, ice and fire. |
 | 150 | 1 | Core found | Sliding shells bounce, briefly carry a rider and send a shock up after ricocheting. A third chained hit restores charge. Fast multi-hits queue numbers. Later events may interrupt speech. |
 | 150 | 2 | Partial | Spikes shatter on a lower surface, including the waterline. Laughing ghosts become solid, flies feint and crabs shed armor and accelerate. Enemy labels indicate state. Barefoot contact with spikes is hazardous. |
 | 150 | 3 | Partial | A late kick at less than 0.8 game seconds pays double. Three, two and stand-up have priority over chatter. Standing enemies hit on contact. |

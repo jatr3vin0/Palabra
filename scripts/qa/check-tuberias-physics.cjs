@@ -482,3 +482,31 @@ test("Shuffled answer slots in 100 seeded campaigns do not accidentally grade co
       assert.equal(d().cleared, c.goal);
     }
 });
+
+test("six chapters advance without rewinding and deliver the promised species or storm", () => {
+  const names = [T.tbP1, T.tbP2, T.tbP3, T.tbP4, T.tbP5, T.tbP6];
+  for (let level = 1; level <= 10; level++) {
+    const { stepWave, enemies, c, d, step, scene, heard } = start(level, true);
+    const seen = new Set();
+    for (let wave = 1; wave <= c.goal; wave++) {
+      stepWave(wave);
+      const expected = Math.floor(((wave - 1) * 6) / c.goal);
+      assert.equal(d().call, names[expected]);
+      if (expected < 5) assert.ok(enemies().some((e) => e.kind === expected));
+      else assert.equal(d().storm, true);
+      assert.ok(enemies().every((e) => e.kind !== 3 || !e.marked));
+      seen.add(d().waveLabel);
+    }
+    assert.equal(seen.size, c.goal);
+    const run = start(level, true);
+    run.scene.solve();
+    for (let n = 0; n < 22000 && !run.c.over; n++) run.step();
+    assert.deepEqual(
+      run.heard.filter((t) => names.includes(t)),
+      Array.from(
+        { length: c.goal },
+        (_, i) => names[Math.floor((i * 6) / c.goal)],
+      ),
+    );
+  }
+});

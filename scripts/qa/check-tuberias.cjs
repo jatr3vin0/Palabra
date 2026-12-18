@@ -1,4 +1,4 @@
-// Phone input tests for the pipe arena. No solve calls.
+// Phone inputs never use solve. The separate chapters probe follows the solver through all waves.
 const { chromium, webkit } = require("playwright"),
   assert = require("node:assert/strict"),
   fs = require("node:fs");
@@ -133,7 +133,52 @@ async function scenario({ level, mode }) {
   }
   tick(15);
   snap("pipes");
-  if (mode === "partner") {
+  if (mode === "chapters") {
+    const labels = [],
+      seen = new Set();
+    let windy = false;
+    for (
+      let frame = 0;
+      frame < 14500 && !c.over && !s.encounter();
+      frame += 4
+    ) {
+      s.solve();
+      tick(4);
+      const a = d();
+      if (a.phase > labels.length) {
+        const ch = Math.floor(((a.phase - 1) * 6) / c.goal);
+        check(a.chapter === ch, "chapter order");
+        check(
+          ch === 5 ? a.storm : a.en.some((e) => e.kind === ch),
+          "featured creature",
+        );
+        check(!a.en.some((e) => e.marked && e.kind === 3), "unsafe choice");
+        labels.push(a.waveLabel);
+        seen.add(ch);
+      }
+      if (a.storm && a.gust > 0 && !windy) {
+        check(heard.includes("¡Viento!"), "no warning before gust");
+        windy = true;
+        snap("storm");
+      }
+    }
+    check(
+      seen.size === 6 &&
+        new Set(labels).size === c.goal &&
+        c.progress === c.goal &&
+        !c.wrong,
+      "campaign",
+    );
+    check(windy, "missing storm");
+    return {
+      shots,
+      heard,
+      labels,
+      windy,
+      progress: c.progress,
+      wrong: c.wrong,
+    };
+  } else if (mode === "partner") {
     tap(607, 315);
     check(d().pal.on && d().pal.hold, "ally on");
     jump();
