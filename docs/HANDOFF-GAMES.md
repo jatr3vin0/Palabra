@@ -136,7 +136,7 @@ The transferred games aventura, carrera, deletrea, frases, parejas, conecta, ban
 | hamburguesa | bot-pass | 3/3 in 52s · Ladder traps, moving contact and banked pepper |
 | pompas | bot-pass | 3/3 in 71s · Ordered moon jumps, ascent shield and color impacts |
 | arcoiris | bot-pass | 3/3 in 60s · Waterfall door, three-color vault and summit recovery |
-| nieve | bot-pass | 3/3 in 83s · Ride gate, weather boss and named ice cover |
+| nieve | bot-pass | 3/3 in 77s · Faster stage banners, named ice cover and ride gate |
 | selva | bot-pass | 3/3 in 75s · Panel blasts, tracking turrets and a checkpoint rescue |
 | zona | bot-pass | 3/3 in 87s · Separate bomb sight, canyon warnings and station retries |
 | misiles | bot-pass | 3/3 in 72s · Marked siege, cargo repair and mobile launchers |

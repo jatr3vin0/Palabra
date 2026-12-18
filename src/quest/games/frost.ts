@@ -592,7 +592,8 @@ export function frost(c: GameCtx, radio = false) {
         !radio ||
         (!missed && !supply && (round !== stages || c.progress >= c.goal))
       ) {
-        if (vault <= 0 && (!rolls.length || gate || empty > 3.1)) clear = 1.45;
+        if (vault <= 0 && (!rolls.length || gate || empty > 3.1))
+          clear = level === 1 && round < stages ? 0.68 : 1.45;
       }
     }
   }

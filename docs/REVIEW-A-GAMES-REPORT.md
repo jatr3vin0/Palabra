@@ -865,3 +865,9 @@ Recovering the named cargo now grants a visible shield on ascent for the room. F
 The initial campaign sample lost level ten with five floors cleared except one buried prism. Forty extra tower runs revealed two more losses on the final buried piece and a premature victory at 17/18 following a rescue drop. Check the word gate on the normal campaign and the availability of a legal two-step cascade on an exposed final prism. Preserve the six-step tower limit and separate alternate modes.
 
 The route now waits for all word charges even after rescue. An exposed fifth prism with zero or one matching cover receives a stack that can clear in two waves. The player still has to line up the drop. All five colors passed the new two-wave test with both cover states. The ten-level checks passed 60 campaigns, 40 targeted tower replays, 480 browser cases and three real-time preview checks. The fresh bot finished 10/10 in 34 seconds. No new speech.
+
+### Nieve timing audit
+
+One of four level-one runs in the combined check took 92 seconds. The other three took 83–87. Five static victory banners each held the game for 1.45 simulation seconds. Trim only the four intermediate banners at level one, preserving the weather, the full optional vault window, five fights, listening time and final celebration.
+
+Reduced the intermediate banner to 0.68 simulation seconds at level one. Twenty-six level-one measurements ranged from 77 to 83 seconds. All 60 campaign runs, 20 additional timing runs, 100 control cases, the seven fixture groups and three real-time audio probes passed. The fresh bot finished 3/3 in 77 seconds. No new speech.
