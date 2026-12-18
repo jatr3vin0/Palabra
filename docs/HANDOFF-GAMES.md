@@ -102,6 +102,8 @@ Any new spoken text (game `name`, `howto`, prompt strings) must go through the v
 
 [Arcade regression](ARCADE-REGRESSION.md) · All 55 games checked through stage ten on games-b-review. Includes independent control and recovery tests, Spanish pack stress tests and scope limits.
 
+[Historical upgrade review](ARCADE-695.md) · All 695 items indexed across 55 games. [Checks, adaptations and outstanding physical phone review](REVIEW-A-GAMES-REPORT.md).
+
 [A2 passport](ENGAGEMENT-A1.md#a2-follow-up--shared-passport) · All 55 games contribute to shared cards and miles. Checked all 550 stages on two browser layouts.
 
 [Engagement playtest](ENGAGEMENT-A1.md) · 55 games × 10 stages on games-b-review. Browser progression verified on two layouts. Human timing, readability and fun review open.
@@ -144,7 +146,7 @@ The transferred games aventura, carrera, deletrea, frases, parejas, conecta, ban
 | buscaminas | bot-pass | 3/3 in 81s · 7560 logic boards, 26 daily shapes, 20 full pointer routes |
 | adivina | bot-pass | 3/3 in 45s · Tower races, key routes, retries and daily medal tests |
 | crucigrama | bot-pass | 3/3 in 60s · Spoken landmarks, painted streets and opening gates |
-| flipper | bot-pass | 3/3 in 81s · Lane shots, live saves and voiced bank tally |
+| flipper | bot-pass | 3/3 in 91, 48 and 58 seconds · Four-light opening, live saves and voiced bank tally |
 | ladrillos | bot-pass | 3/3 in 51s · Wing returns, protected catches and wall quota |
 | calle | bot-pass | 4/4 in 72s · Truck horn, night crossings and safe order retries |
 | serpiente | bot-pass | 3/3 in 75s · Length gates, swipe steering and exit orders |

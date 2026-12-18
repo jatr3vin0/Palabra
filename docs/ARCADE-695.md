@@ -1,0 +1,973 @@
+# Arcade review of 695 historical suggestions
+
+Each row refers to the batch size and original item number in the owner’s three lists. The initial review identified 271 partial items and 51 without a located implementation. This index records the current behavior, including adaptations. A campaign win checks progression. It cannot establish that every detail of an item has a separate interaction test. See [the review log](REVIEW-A-GAMES-REPORT.md) for tested paths and limitations.
+
+## Clave de colores · `adivina`
+
+| Batch | Item | Initial finding | Current behavior and limits |
+| --- | --- | --- | --- |
+| 320 | 1 | Core found | The runner advances with green feedback and changes lanes with yellow. The final lock needs a complete spelling before the wolf wins the turn race. |
+| 320 | 2 | Core found | Tap an earned position on the two-lane path or use the key control to route to it. It pays once on arrival. The path is a small two-lane grid. |
+| 320 | 3 | Partial | The wolf advances on its own turn track. Reusing the trap can cost an extra step. An early finish with at least two spare turns gives an extra coin. |
+| 320 | 4 | Core found | A green position pays once. A picture and pronunciation cost one coin each. A revealed letter costs two. Early pictures are free. |
+| 320 | 5 | Partial | The tower rises with wins and drops after a loss. The same word returns. Four through seven letters are preferred where the current vocabulary allows. Three-word sessions jump from five to seven. The turn budget drops from six to five to four. |
+| 320 | 6 | Partial | The first two levels prioritize picture-backed words and show the clue via the game renderer. Small vocabulary pools may fall back to a translation. |
+| 320 | 7 | Core found | A spoken warning and a visible marked letter precede a penalty for reuse. A previous win grants protection against one trap. |
+| 320 | 8 | Partial | The longest supported daily word in the active pool guards a chest. One or two attempts earn gold, up to four silver, otherwise bronze. The device keeps the best tier per UTC day with a seven-day display. Storage-disabled browsers keep the in-session result. |
+
+## El Ahorcado Amable · `ahorcado`
+
+| Batch | Item | Initial finding | Current behavior and limits |
+| --- | --- | --- | --- |
+| 320 | 1 | Core found | Correct guesses build planks, mistakes snap the rail and move the traveler back. Finishing a span lights a checkpoint. |
+| 320 | 2 | Core found | Tapping or using arrow keys sends the runner jumping to a tile. Water rises on the game clock. A flood that exhausts the rope is physical damage only. |
+| 320 | 3 | Core found | The place cue and location icon narrow the search. The final crossing hides both category and ending. The icon remains a compact location marker. |
+| 320 | 4 | Core found | Correct consonants pay for vowels. The star can refund the cost. Shop balance and hearing costs were tested separately. |
+| 320 | 5 | Core found | Writing a whole word builds a double checkpoint. A bad wager burns two ropes and the risk bars turn red at two or fewer. |
+| 320 | 6 | Core found | A replay costs one rope and shows the picture briefly when available. All three preview sizes played the target clip. |
+| 320 | 7 | Partial | Traveler jumps forward on letters, loses persistent steps on errors, falls at zero and retries the same word. Solved spans remain across crossings. |
+| 320 | 8 | Partial | The selected ending persists to the blind final word. Tested a five-word ATO family. When the pool is small the shared ending can shrink to one letter or be unavailable. |
+
+## Puentes de luz · `arcoiris`
+
+| Batch | Item | Initial finding | Current behavior and limits |
+| --- | --- | --- | --- |
+| 320 | 1 | Core found | Cross an arc, then collapse it to attack. An ordered color match pays a coin and a freeze. This award is immediate instead of a loose pickup. |
+| 320 | 2 | Core found | The flood accelerates with idle time. A correct picture gem freezes it and pushes water back. A wrong prize costs one life and repeats the word. |
+| 320 | 3 | Core found | Matching arc colors advance a seven-color collection with a ten-coin completion bonus. The cave adds three physical colored jewels. The ordered payout has an isolated test. |
+| 320 | 4 | Core found | Successive casts reset the streak timer and play the speed calls. Breaking the streak removes its protection. Touch checks test climbing from a new arc. |
+| 320 | 5 | Core found | The second ledge has a named crab patrol and an El cangrejo call. Clearing it with an arc activates the spring shortcut. |
+| 320 | 6 | Core found | Four island introductions lead into named bee, fire, eye and bear hazards with different paths. The hazard word appears before contact and Cuidado plays when no picture target is pending. |
+| 320 | 7 | Partial | A falling arc reveals a door behind animated water. Entering the secret room pauses hazards. Chase three called colors, earn up to six coins and a spring, then return. Tests include timeout. |
+| 320 | 8 | Core found | Only falling arcs hit the moving summit weak point. The label alternates cabeza and cola with its position. Reaching the last summit without enough words now requires completing the gem orders. |
+
+## Aventura del Peregrino · `aventura`
+
+| Batch | Item | Initial finding | Current behavior and limits |
+| --- | --- | --- | --- |
+| 225 | 1 | Not located | Walk or tap a longer safe road or patrolled shortcut. Either route grants a key near the gate. Contact starts a three-hurdle ambush. |
+| 225 | 2 | Partial | Shift or Run fills the meter faster. Three seconds of wind lift the player to the water surface and increase horizontal reach. |
+| 225 | 3 | Core found | Stomps count aloud and multiply points. The optional alternating spring targets give an eight-bounce route to an extra life. |
+| 225 | 4 | Core found | Stations and floating pickups grant wearable equipment. Damage removes the worn piece. Boots give a second jump and a larger slam radius. |
+| 225 | 5 | Core found | Use lifts a crate, turnip or stunned creature. Heavy cargo slows travel. Light objects fly farther. |
+| 225 | 6 | Core found | Slams and charged throws enter timed vaults. The first visit reveals the word and a persistent hammer. |
+| 225 | 7 | Core found | Walkers, flyers, plants, armored enemies and pursuers have different reactions. The armored enemy falls from an underside block hit. Pursuers replace ordinary walkers on harder courses. |
+| 225 | 8 | Core found | Five lift paths include tilt, collapse, conveyor, orbit and cloud. Tilt follows the lift position instead of the weight of the player. |
+| 225 | 9 | Partial | Midway and finish flags, bonus points for spare time and a spoken ten-second countdown. Only the timed remix enforces the clock. |
+| 225 | 10 | Core found | Eight guardian sequences culminate in a moving weak point and thrown key crate. The last two demand four and six dodges. The gate key is credited on impact. |
+| 225 | 11 | Core found | One reserve slot for a shield, potion or key. Open the bag and use it while moving. |
+| 225 | 12 | Partial | Use on the ridge triggers a sweeping slide, vertical loop and launch. The routed loop is scripted after entry. |
+| 225 | 13 | Core found | Lake stages add buoyancy, strokes, current, an air gauge and refill pockets. The current augments forward travel rather than dragging an idle player. |
+| 225 | 14 | Partial | The casa menu travels with the player. Bread, map, key and shield have spoken prices. The house is a shop overlay rather than a mandatory stop. |
+| 225 | 15 | Partial | Clearing a world unlocks three remixes. Each tracks a personal best and ghost locally. There is no online ranking. |
+| 150 | 1 | Partial | Full pace adds wind, wall ascent and a three-second surface run. Spanish signs mark pits and collapsing lifts. |
+| 150 | 2 | Partial | Chained rebounds increase height, open an airborne coin line at five and pay a life at eight. The high cue follows the fifth bounce. |
+| 150 | 3 | Partial | Four carved chests give coin spray, spring boost, carrier flight or a hostile swarm. Each chest pays once. |
+| 150 | 4 | Partial | Instant radial swaps, jacket protection, boot traction, burning vines, cave light and cape glide. Only collected items are wearable. |
+| 150 | 5 | Not located | The map adds a patrol, danger signs and a breakable rock. The hammer persists locally after secret discovery. |
+| 150 | 6 | Partial | Charge and release five cargo types. Only the requested object opens each bell shortcut. Wrong cargo leaves the optional route locked. |
+| 150 | 7 | Partial | Slide into a loop or board a lift with Use. Face the indicated direction and use the lever again before the split. Failure routes through a danger loop. |
+| 150 | 8 | Partial | Guardians telegraph fire, rising flood and falling stone. A summoned creature can be stunned and thrown. The key crate homes vertically after the dodges. |
+| 150 | 9 | Partial | Coins mark routes, multiply aerial score and trigger spoken milestones. One hundred pays a life with a celebration and vida extra banner. |
+| 150 | 10 | Partial | Eight world finales end with a forward-facing escape. Obstacles vary in sequence and pace. They share three actions and two pursuit backdrops. Use buys a midway restart for three coins. |
+
+## Escuadrilla del Pacífico · `aviones`
+
+| Batch | Item | Initial finding | Current behavior and limits |
+| --- | --- | --- | --- |
+| 320 | 1 | Core found | All five enemy ships in the named formation must fall to grant the escort. Formation clears and consecutive wipes keep the coin and repair rewards. |
+| 320 | 2 | Core found | Giro cues the sweep before contact. Loop spends stock and blocks damage. Pointer checks verify launch and stock reduction. |
+| 320 | 3 | Core found | Matching side and sustained moving alignment decide landing. A fixture checks armor loss and a precise landing after the error. |
+| 320 | 4 | Partial | A countdown precedes a drifting pilot alongside the named supply. Hold Fire toggles all guns. Rescue gives six coins and invulnerability. A shot destroys the parachute and awards nothing. Both paths tested. |
+| 320 | 5 | Core found | Wingmen intercept a hit and leave a recoverable tag. The announced tag uses a single matching picture, without a second distractor. The fixture checks escort loss and tag creation. |
+| 320 | 6 | Core found | Named islands appear under the bomb sight. A fixture verifies that bombing the requested island skips a wave. |
+| 320 | 7 | Core found | The moving bomber requires the Spanish quota and accepts hits on the matching turret. At each third a fresh pair is requested. Tested complete flights and a missed quota. |
+| 320 | 8 | Core found | Matching supplies grant armor, loops and a wingman. Wrong supplies cost one life and return the same word, following the owner’s wrong-prize rule. Twenty touch retries recovered. |
+
+## Ordena el Mercado · `bandejas`
+
+| Batch | Item | Initial finding | Current behavior and limits |
+| --- | --- | --- | --- |
+| 225 | 1 | Core found | Three active customers with Spanish orders and different patience windows share a waiting queue. Sales serviced below half patience earn half the base pay. Missing a deadline breaks the chain and costs a heart without grading a word. |
+| 225 | 2 | Core found | A recipe takes multiple distinct goods and up to four units on regular tickets. Drag a ticket into a side slot to save its current progress and retrieve it later. The wedding takes twelve. |
+| 225 | 3 | Partial | Three belts include a reverse lane. Fragile parcels break at the edge and lose takings. The dock offers a protected alternative. |
+| 225 | 4 | Core found | The arrow under each belt cycles a diverter through three moving crates. Subsequent matching goods stage automatically at the junction. The final handoff stays with the player. |
+| 225 | 5 | Core found | A 30-second rush adds to the queue and doubles pay. Prevent walkouts to earn the extra star and cash. Finishing service can end a shift early. |
+| 225 | 6 | Core found | Freshness moves from fresco to maduro to podrido. Selling spoiled food costs a heart as a hazard. Compost rewards early disposal. |
+| 225 | 7 | Not located | A chef accepts matching categories. A younger customer uses the stripe color and the grandmother orders three units with extra patience and a tip. Red fruit alternatives require a compatible unlocked vocabulary pack. |
+| 225 | 8 | Core found | Four consecutive sales double the reward. A wrong delivery breaks the chain. Serving the complete order earns a single credit even on the twelve-item ticket. |
+| 225 | 9 | Partial | Earn local machine credit. Buy arm speed, a second shelf, a freezer, an automatic arm or a catapult. Purchases and best stars persist per browser when storage is available. |
+| 225 | 10 | Partial | A delivery truck blocks one customer. Three taps unload its pile. The announcement depends on the goods currently in play. |
+| 225 | 11 | Core found | Listen to a price and match the number or counter higher at a patience cost. Sales and timers continue during negotiation. |
+| 225 | 12 | Not located | Wrong staging returns goods at double speed and costs time, without grading. A wrong customer delivery still costs one heart and keeps the ticket open under the owner's learning rule. |
+| 225 | 13 | Not located | Orders include breakfast, omelet and salad when the ingredients exist in the available pack. Any ingredient order works. A nonfood pack uses mixed baskets. |
+| 225 | 14 | Partial | A day has a 120-second service limit, two cash thresholds beyond the first star and ten market variations. The festival has a separate 60-second limit. Clearing early is allowed. |
+| 225 | 15 | Core found | The inspector takes every current supply. A clean inspection grants a seal that changes the following town's menu rotation. Direct level selection remains available and never unlocks unlearned words. |
+| 150 | 1 | Partial | Three belt speeds, reversals of three game seconds, cross-lane transfers and surge signs. The fast lane changes with the bell. Speech can yield to an active order. |
+| 150 | 2 | Core found | Tap tickets to hear their requests. A chef resets a bad recipe. Levels six and ten include a wedding. The voice uses recorded quantity phrases when available and otherwise counts before the base word. |
+| 150 | 3 | Partial | Moving crates display the Spanish category. Movement accelerates with sales and successful sorting. Topic and initial-letter labels support other packs. |
+| 150 | 4 | Partial | Rotting fish advances nearby spoilage. Melting ice slicks the belt. A freezer protects one lane. Abono converts aging food into extra takings. |
+| 150 | 5 | Core found | A five-sale combo launches coins and doubles belt motion for ten game seconds. It retains triple sale pay from the earlier build. The crowd counts as the streak builds. |
+| 150 | 6 | Partial | Prices are spoken at the equipment shop. A good streak supports negotiating one step down. The round-item arm, freezer and catapult change routing and delivery. |
+| 150 | 7 | Partial | Ayuda calls a companion to handle the middle belt and slow patience loss. Missed drops produce slips. Serve a called ingredient first for extra patience. |
+| 150 | 8 | Not located | A rejected parcel carries a Spanish complaint and returns faster with a higher spoilage rate. Correct the inventory without a life loss at the sorting stage. Wrong customer handoffs retain the explicit penalty. |
+| 150 | 9 | Partial | Muelle sends cargo into the next lane, while Mercado loops stock. Change destinations during a shipment. Later bells toggle the route automatically. |
+| 150 | 10 | Core found | Every completed customer returns for their actual purchase. Best stars add guests. Service is shown three at a time. Correct festival sales add voices to a closing refrain that replays the distinct purchased words with two soft pitch-shifted backing parts. These are processed narrator clips. |
+
+## Vigas y Barriles · `barriles`
+
+| Batch | Item | Initial finding | Current behavior and limits |
+| --- | --- | --- | --- |
+| 225 | 1 | Partial | Every level has four timed sections. Climb, remove eight bolts, ride the paired lifts, then combine those skills and escape with the traveler. Each section uses its Spanish action and requires its share of the same goal. |
+| 225 | 2 | Partial | Apolión winds his arm back before rolling a drum. A false wind-up shows a question mark. Spoken warnings and the visible drum identify the threat. Vocabulary takes priority on the shared voice channel. |
+| 225 | 3 | Partial | Ten throw cues distinguish speeds, ladder drops, bounce, bombs, flames and terrain changes. The sign appears on the throw. Fire starts a hunter and can leave more on the way down. |
+| 225 | 4 | Core found | Choose Golpea for a timed hammer that destroys nearby threats. Climbing and jumping are blocked. Trading it for bouncing boots uses up the hammer. The bar shows remaining time. |
+| 225 | 5 | Core found | A late clearance earns a close call. Clearing two in a single leap triggers the double bonus. Repeated risks stack points and add time and coins. |
+| 225 | 6 | Partial | One main route always remains. A second ladder is either broken or marked solo subir. The player can back down a partially climbed ladder but cannot enter a one-way ladder from above. |
+| 225 | 7 | Partial | Hunters follow the player between levels. A nearby ascent triggers a warning. Hammer and surge can clear a path and alcoves offer shelter. |
+| 225 | 8 | Core found | The traveler calls for help and escalates if the rescue drags on. The final report cashes remaining seconds into points. The level clock continues between objectives and pauses during intermissions. |
+| 225 | 9 | Core found | Both lift sections include a metronome and a bouncing spring. After entering the machinery, count cues begin with Uno, Dos and Cruza. A competing target word can delay a cue. |
+| 225 | 10 | Core found | Each escaped floor breaks into falling pieces. The red deadline advances across it and missing the window costs a heart. Cleared floors are gone for the rest of the run. |
+| 225 | 11 | Core found | An umbrella near the throwing hand pays 500 and calls out its value. Each first floor has a different supply at one edge. |
+| 225 | 12 | Partial | Spoken low-time warnings at 28 and 12 seconds. Draining the clock loses the run even with hearts left. |
+| 225 | 13 | Partial | Recesses at alternating edges protect a grounded player. The first level names a safe recess on each opening floor. Later levels retain its visual outline. |
+| 225 | 14 | Core found | Apolión rises and the tower shakes during intermissions. Each new section adds tilt, throw speed and pressure. |
+| 225 | 15 | Core found | Three badges at section start and finish track hammer use, lives and speed. Fulfilled conditions pay coins and score. They are per run and do not require new save fields. |
+| 150 | 1 | Partial | Sube, Quita, Cruza and Rescata appear in all ten levels. Conveyor drift moves ladder approaches in Rescata. That section requires bolts and a lift before the escape. |
+| 150 | 2 | Partial | Delayed play speeds the next throw and selects a targeted drop. Approaching the top triggers a wilder attack rotation. A bomb splits into two rollers. |
+| 150 | 3 | Core found | Choose either Golpea or Salta. Boots repeatedly launch the runner, moving faster but forcing the player to time pickups and ladder entry on landing. |
+| 150 | 4 | Partial | Heavy drums break a gap you can jump or drop through. Oil pushes grounded feet along the floor. Bouncing drums reach the height of the next girder. |
+| 150 | 5 | Partial | Tap Escalera to carry a section, then again near a marked site to build. Walking slows, jumping stops, the original ladder stays and the called spot pays extra. |
+| 150 | 6 | Partial | Rope, lantern, key and map slow the runner. Tap to discard before the finale or use the small cross in the finale. Supply locks open in order. The full kit skips two landings. |
+| 150 | 7 | Partial | Hunters seek the player, guard ladders or steal equipment. The thief announces its direction. Intercept it after the theft to recover the equipment. |
+| 150 | 8 | Core found | Close calls over, under and on a ladder build a timed multiplier. The multiplier expires after five game seconds without a qualifying move. |
+| 150 | 9 | Not located | The lower lift carries the player up when they hold Up. Releasing lets weight pull it back down. A drum on either plate shifts both cars. A timed jump transfers cables for a one-time bonus. |
+| 150 | 10 | Partial | Each bolt tilts a girder and reverses its drums. Once the word quota, crossing and bolts are complete, touching the traveler starts the collapse. Jump at the marked exits and run left at ground level. The expedition guardian follows. |
+
+## Bloques · `bloques`
+
+| Batch | Item | Initial finding | Current behavior and limits |
+| --- | --- | --- | --- |
+| 225 | 1 | Core found | Two timed pockets keep the shape and word. A swap is allowed once per falling piece. Tapping either picture earns nothing. Land the core to deliver. |
+| 225 | 2 | Core found | Seven different ordinary shapes per bag plus a bonus giant. Five previews keep their word tags. The last silhouette conceals its tag until a clear. |
+| 225 | 3 | Core found | Three cells in a family activate food shielding, animal attacks, color repainting or extra slow time. The core carries the delivery and the other cells retain the preview word. |
+| 225 | 4 | Not located | A matching socket earns two extra excavated rows and three coins. It appears above a low stack on periodic deliveries. Text replaces unavailable pictures. |
+| 225 | 5 | Partial | Three occupied corners qualify a T rotation. Other ordinary spins need a confined landing. Real spins recharge the Super, score points and trigger named calls. |
+| 225 | 6 | Core found | Consecutive clears raise the multiplier and balloon. Spanish numbers and stepped arcade sounds mark streaks. Sound tiers use the existing effects. |
+| 225 | 7 | Core found | Another four-line clear before a smaller clear multiplies points and ignites the well. Dry drops preserve the four-line streak. |
+| 225 | 8 | Partial | Family clears release matching wall plugs. Exact tags also send back two attack units. Hazards never grade words. |
+| 225 | 9 | Partial | Three family cells bank a slow-motion recovery. Entering the danger band spends it once and cues ¡Cuidado! |
+| 225 | 10 | Core found | Excava starts four to seven rows deep with word locks. Remove all masonry and deliver all words. The Super excavates a row. |
+| 225 | 11 | Core found | 40 filas requires 40 real rows and full word credit. The clock counts active placement time and calls each ten-row milestone. |
+| 225 | 12 | Core found | After five active seconds upper levels fade older tiles but keep the Spanish tag legible. |
+| 225 | 13 | Partial | The extra cross has five distinct cells and carries the longest word from the current round. Its insertion leaves seven-bag fairness intact. |
+| 225 | 14 | Core found | An empty board earns five coins, a large score, six attack units and the perfecto call. |
+| 225 | 15 | Core found | Maratón raises speed by row count and rotates 30-second mirror, hold lock and shared-word effects at ten-row boundaries. Cash out after five rows plus all deliveries. |
+| 150 | 1 | Partial | Four-row clears show a gold banner, slow gravity for five active seconds and seed collectible coin positions. Smaller clears use Spanish counts. Uses cuatro filas for the full call. |
+| 150 | 2 | Partial | Reserva and Mochila keep gravity live through a one-second transfer. Landing early cancels it. Uses the narrator channel for mochila and cambia. |
+| 150 | 3 | Core found | The fifth preview stays hidden even as it moves forward. A clear reveals the existing queue. A Spanish shape name remains visible. |
+| 150 | 4 | Partial | Full bar rotation drills masonry. Trapped rotations use shape-specific calls. Three distinct shapes unlock triple scoring. Squares retain their fixed orientation. |
+| 150 | 5 | Not located | Duelo and level six use Apolión’s five-step building race. Player attacks delay the next row. A completed enemy row pushes a called picture plug into the well. Exact matching clears counter for two. This is a simulated builder with a visible row meter. |
+| 150 | 6 | Partial | The balloon rises on consecutive clears and excavates two rows on every tenth. Its number banner cycles through ten. |
+| 150 | 7 | Core found | Ignition trails the falling piece, seals pockets and burns masonry next to clearing rows until a smaller clear ends the fire. |
+| 150 | 8 | Partial | Castle, shifting river, treasure mountain, ice and armored layouts use different opening terrain. Treasure rewards eight coins. Directional guidance uses the receiver and excavation arrows. |
+| 150 | 9 | Core found | A six-row impact cracks armor and shatters ice. Two or more soft steps earn finesse points when settling. Alternating side missions pay a shield and five coins. |
+| 150 | 10 | Core found | Sprint, Dig and Marathon coexist with Duelo and the standard run. Level ten starts with instant gravity, a timed slide and a short ledge climb. Correct deliveries earn slow gravity. Sprint requests a spoken countdown. |
+
+## Galería de chispas · `bombas`
+
+| Batch | Item | Initial finding | Current behavior and limits |
+| --- | --- | --- | --- |
+| 320 | 1 | Core found | Kicked a spark into the marked crate and verified protection, capacity and range on collection. |
+| 320 | 2 | Core found | New tool capacity goes to four. A chain of three tested instant links, spoken numbers and extra coins. |
+| 320 | 3 | Core found | Blowing the aquí block gives remote control. Verified an early burst. |
+| 320 | 4 | Core found | Reviewed distinct pursuit, periodic wall following and scent trail logic. Trap guard uses the chaser. |
+| 320 | 5 | Core found | Fuego increases range. Bomba and each matching tool increase capacity, capped at four. |
+| 320 | 6 | Core found | Ten spoken steps activate perimeter blast hazards. Countdown tested through a one-life timeout. Door and spawn access are protected. |
+| 320 | 7 | Core found | The glove calls Rojo or Azul. Tested the throw across a hard block and shortcut opening. |
+| 320 | 8 | Core found | A cleared field exposes the door only after the tool quota. Tested trap respawn, a wrong pickup and a successful final escape. |
+
+## Burbujas de Palabras · `burbujas`
+
+| Batch | Item | Initial finding | Current behavior and limits |
+| --- | --- | --- | --- |
+| 225 | 1 | Core found | The wall count multiplies score by 1 + banks, with coin bonuses and counted calls. Controlled single-bank score and live bank tests. |
+| 225 | 2 | Not located | The initial hint removes each candidate in a connectivity search and marks the largest real cut. It fades faster by stage and disappears in later levels. The ring need not have a single cut. |
+| 225 | 3 | Partial | The two-shot Spanish charge rotates blast, ten-second ice, magnet, recolor and weight. Catches can load a blast or magnet. Board verbs require a matching group. |
+| 225 | 4 | Partial | A pendulum, rotating ring and lateral snake use transformed cell centers for both drawing and collisions. The guide uses current positions so moving targets need lead. |
+| 225 | 5 | Partial | Shot budget and time pressure share a one-row descent. A countdown and ticks signal pressure, with temporary relief through charge, ice and direct top matches. Uses the existing tick sound for the creak. |
+| 225 | 6 | Partial | Color calls use the game radio alongside the Spanish item. Current, spare and next are visible. The engine protects the vocabulary target. Fast firing can supersede a pending color. |
+| 225 | 7 | Partial | The model verifies 10 and 20 drop thresholds, including a structural avalanche. Counts are local to the shot. Shake and celebration accompany the calls. |
+| 225 | 8 | Partial | Armored anchors survive a matched hit and carry a crack. The next hit breaks them. Dropping a cracked bubble creates a dangerous catch. |
+| 225 | 9 | Core found | One golden rescue loads a low color. Matching saves the lowest three rows. A failed shot costs a life and resets pressure. Tests cover both outcomes and the former double penalty. |
+| 225 | 10 | Core found | The projectile must pass through the center of a real floating ring before scoring. The multiplier applies to drop points, with a separate streak bonus. |
+| 225 | 11 | Core found | Gust warnings, pennant and directional acceleration start on stage five. Both flight and guide use the same fixed step. Wind holds during a shot. |
+| 225 | 12 | Core found | The stage ten portal and recurring tower gate have flanking pillars, a destructible barrier, regenerating rows, changing core and shield layers. The shared expedition boss follows the mission. |
+| 225 | 13 | Partial | Cinco offers five pairs and a five-shot limit. The star needs a clear on the fifth shot. Direct tests check all five spoken requests and no free Spanish credit. |
+| 225 | 14 | Not located | Red then blue triggers anchor removal and a cascading fall. Reversed order does not trigger it. The chain effect resolves as a group rather than a timed travelling spark. |
+| 225 | 15 | Partial | Tower adds continuous pressure and a faster interval. Four new colors enter at one-minute intervals up to seven. It continues at the cap with repeated gates and a voluntary exit. |
+| 150 | 1 | Core found | One rebound extends the match neighborhood. Two pass through the first connected color cluster. Three or more detonate. Controlled probes verify all three. |
+| 150 | 2 | Partial | Slide along the rail to catch unsupported drops. Five or more in the falling group grant a blast. A cracked catch deals hazard damage. The left slot is reserved for swap. |
+| 150 | 3 | Partial | A ceiling match can undo one row. Separate tests exercise retreat and pressure. The tower also has continuous movement. |
+| 150 | 4 | Partial | Matched marks explode nearby bubbles, freeze for ten game seconds, bring the matching color closer or release the heavy group. Text on the bubble identifies the verb. No separate icon set. |
+| 150 | 5 | Partial | The ring rotates around its center. Pendulums arc across the board. The snake steps sideways after a shot. The direction cue and the movement use the selected stage. |
+| 150 | 6 | Core found | One swap per shot and a stored spare. The largest connected group selects the wild call. A wrong or expired call makes a gray blocker. The normal word charge remains independent. |
+| 150 | 7 | Partial | Free the barred captive below red by cutting support. Directly breaking the guards forfeits the rescue and costs a life. Splash alone is safe. This is a bonus objective. |
+| 150 | 8 | Partial | The rival intercepts outgoing drops, sends catchable waves and can return an avalanche wall. A matching center seam counters it. This is a CPU duel. Local two-human play is absent. |
+| 150 | 9 | Partial | A short bent trace uses the same integrator as live shots. Direction and strength are requested through speech. The pennant also helps players with muted devices. |
+| 150 | 10 | Partial | The colored shield accelerates and the ceiling drops on each successful ring hit. The last strike must descend off the roof behind the core. Controlled tests reject wrong colors and direct hits. Both browser solvers reach the rear strike. |
+
+## Campo de pistas · `buscaminas`
+
+| Batch | Item | Initial finding | Current behavior and limits |
+| --- | --- | --- | --- |
+| 320 | 1 | Core found | Rings and Abre todo identify a satisfied number. Tap to open its perimeter and earn time. A chord cannot silently answer a word. |
+| 320 | 2 | Core found | Hold for a certain flag, hold again for quizás, then remove it. Completing every certain flag banks twenty seconds on the next field. |
+| 320 | 3 | Partial | A physical bomb restarts the field. Smoke obscures its neighborhood for five seconds. Unflagged treasure costs five seconds. Mark it then dig for three coins and fifteen seconds. Only ordinary bombs are radio decoys. |
+| 320 | 4 | Core found | A correct signal uncovers neighboring safe cells across all levels. A reserved tile keeps each pending word available. A missed signal stays in play and costs one life. |
+| 320 | 5 | Partial | Bounded generation uses an independently checked fallback seed without lowering mine counts. Checked 7560 boards from all 36 starts plus every daily shape using visible clues alone. |
+| 320 | 6 | Partial | The clock begins on opening. Later levels start with less time. A named beacon adds eighteen seconds with a visible payout. Timeouts cost a life without grading a word. |
+| 320 | 7 | Core found | Ripple rings and exact spoken counts on direct flood openings of five to twenty-five tiles. Word audio takes priority on a beacon. |
+| 320 | 8 | Partial | Daily fields use one of 26 letter masks, a highlighted safe start and any necessary extra clues. The word comes from the current vocabulary pool by UTC day. The mine path spells a short word and the full Spanish and English reveal remains beneath it. Accented initials use the base shape. |
+
+## ¡Cruza la Calle! · `calle`
+
+| Batch | Item | Initial finding | Current behavior and limits |
+| --- | --- | --- | --- |
+| 320 | 1 | Core found | Verified diving supports become unsafe on schedule. Inspected the se hunde warning and shrinking bar. |
+| 320 | 2 | Core found | First ten seconds plus earned time. A fly flaps at a random free bay, and its position is now called after the passenger cue too. Tested four-coin delivery. |
+| 320 | 3 | Core found | Drawn companion rides a log then perches on the player. Tested three extra coins on safe delivery. Guest warns as trucks accelerate. |
+| 320 | 4 | Core found | Tested occupied dock death without an answer error. Inspected Ocupado and libre transitions near the water and visible blocked bay. |
+| 320 | 5 | Core found | Inspected the moving median snake, increasing speed and log snake. Tested safe median return after a wrong dock. |
+| 320 | 6 | Partial | Two-tone horn and shrinking bar lead the truck surge by 0.8 game seconds. Tested the timing and continuous position through both speed changes. The Web Audio tone has a silent visual fallback. |
+| 320 | 7 | Core found | Tested otter timeout removing a saved bay and a timely visit saving it. Position cue marks the affected bay. |
+| 320 | 8 | Partial | Second bank reverses traffic with an increased pace. Inspected layered twin cones, dim vehicles, tail lamps, lit landmarks and night river colors. Campaigns cross both banks. |
+
+## Las Campanas Voladoras · `campanas`
+
+| Batch | Item | Initial finding | Current behavior and limits |
+| --- | --- | --- | --- |
+| 320 | 1 | Core found | Juggling rotates the picture and changes the bell color. Checked reversal and the new picture. |
+| 320 | 2 | Core found | Two timely catches earn wingmen and arms. A miss breaks the chain. Checked both awards. |
+| 320 | 3 | Core found | Bombing a matching sign earns a shield. Separate control tested. |
+| 320 | 4 | Core found | Arms extend for matching pictures only. Tested wrong item beyond contact range. |
+| 320 | 5 | Core found | Wingmen mirror flight and stop firing when the picture matches. Tested shot counts. |
+| 320 | 6 | Core found | A moving sparkle surrounds the picture on the safe cloud. Rival clouds launch enemies. |
+| 320 | 7 | Core found | A caught wing bell stuns the owl. The last hit now waits for the quota. |
+| 320 | 8 | Fixed and retested | Verified both overlap colors, independent crossed drags, wrong catches, and protection on passing. A hover gives the receiving pilot time after the color call. |
+
+## Cápsulas de Poder · `capsulas`
+
+| Batch | Item | Initial finding | Current behavior and limits |
+| --- | --- | --- | --- |
+| 320 | 1 | Core found | Kept the six meter slots, spoken equipment bonus and armor. |
+| 320 | 2 | Core found | Option volleys echo the fire pattern. Periodic center shots now carry the collected picture or word. Under boost, only matching echoes open the armor. |
+| 320 | 3 | Partial | At speed two or three, a correct delivery can release an announced Lento pod. Catch it to trim one speed tier or dodge it. The ship still reaches its rear limit. |
+| 320 | 4 | Core found | Kept the rotating obstacles, warning calls, vent timing and ten canyon routes. Tested the tight bend where the projected heights of two couriers can converge. |
+| 320 | 5 | Partial | Paired stone mouths fire destructible rings. Only the mouth showing the announced cargo is vulnerable. Decoy hits prime a counterattack. Steer the automatic guns out of line to avoid it. |
+| 320 | 6 | Core found | Checkpoint rescue restores the saved option count after a successful timed delivery. |
+| 320 | 7 | Partial | Misil locks only onto the matching labeled installation and traces its floor or ceiling. A changed call cancels the old lock. Two hits destroy a site for two coins. |
+| 320 | 8 | Core found | The named boss gate stays open. A mismatched gate reforms. The exposed core and subsequent campaign encounter remain in place. |
+
+## La Gran Carrera · `carrera`
+
+| Batch | Item | Initial finding | Current behavior and limits |
+| --- | --- | --- | --- |
+| 225 | 1 | Partial | Slower vehicles, heavy freight, signaling lane changers and oncoming vehicles close at different rates. A paired tick serves as the horn. The warning appears before a turn and the direction is voiced. |
+| 225 | 2 | Core found | Curved asphalt, painted edges and centrifugal drift change with course and speed. A signed arrow labels direction and strength. Sharp bends use a larger sign. |
+| 225 | 3 | Core found | Passing close to traffic rewards time, boost and a graded nitro gain. Mirror-distance passes slow the action and count toward a spoken streak. |
+| 225 | 4 | Core found | Every second sector has a physical arch. The ordinary line earns eight seconds and the highlighted lane ten. Exhausting time ends the race without a wrong answer. |
+| 225 | 5 | Partial | Two named racers use longitudinal position and steering. They accelerate from behind, block, draft and compete for first, second or third. The lower strip tracks all three. |
+| 225 | 6 | Core found | Following a rival or traffic builds Viento. Pull out during the brief Adelante window to slingshot. A premature exit discards the partial charge. |
+| 225 | 7 | Core found | Left enters a narrow shortcut with barriers, boost and extra time. The other path restores fuel and repairs. Both return to the same marked pickup. |
+| 225 | 8 | Core found | Scrapes spark and slow steering. Heavy collisions spin, drain nitro, damage a wheel and cost a hazard heart. Three outstanding damage points wreck a car even with spare hearts. |
+| 225 | 9 | Core found | Race wins unlock the narrow motorcycle, heavy truck and faster, more fragile racer. Garage shows Spanish vehicle names, speed, steering bars and win thresholds. |
+| 225 | 10 | Core found | Road weather is previewed. Rain, ice, water patches and oil change grip. The verge slows the vehicle. Warning priority can defer noncritical chatter. |
+| 225 | 11 | Core found | Green roadside fuel extends range. Blue water splashes. Separate word tanks use only the active round. Missing all tanks keeps the word available and wrong marked pickups cost a life. |
+| 225 | 12 | Partial | Optional lane jumps and a mandatory final broken bridge require sufficient entry speed, alignment and controlled landing. A fall rewinds physical distance to the last marked checkpoint with a time penalty. |
+| 225 | 13 | Core found | A patrol tracks the player's lateral position, pushes toward traffic and reduces speed. Crossing from side to side twice earns a getaway. A failed escape costs time. |
+| 225 | 14 | Core found | Ten named courses vary their starting biome, events, bend frequency, weather schedules and rivals. Districts bring city blocks, sand, slopes, wet asphalt, ice, glare, fog and headlights. |
+| 225 | 15 | Partial | Local best distance and steering replays are keyed to course and goal. Splits show the delta and selected sector times are called in Spanish. A gap under 0.56 s triggers the slow-motion photo finish. |
+| 150 | 1 | Partial | Freight blocks two lanes. Buses brake, stop and extend doors. Oncoming cars restrict approaches to the bridge. A changing car signals and calls its direction. |
+| 150 | 2 | Core found | Close shaves add proportionally more nitro. A perfect pass slows the action for one game second. Crashing breaks the chain. Counts use one through ten, capped at ten. |
+| 150 | 3 | Partial | Roadside cans encourage steering near the slower shoulder. Arch positions rotate. The extra two seconds and half a nitro charge require taking the marked racing line. |
+| 150 | 4 | Partial | Speed feeds outward drift and launches over crests. Wet spots briefly remove most steering authority. Signs and speech indicate turn direction and severity. |
+| 150 | 5 | Partial | Named rivals pursue and block, one taunts, and the second can steal position. Pulling out of the wake at full charge releases the slingshot. |
+| 150 | 6 | Partial | Scrapes cause temporary steering wobble. A hard impact leaves persistent leftward pull until a wrench or safe route. A regular service can remove a damage point without restoring full steering. |
+| 150 | 7 | Core found | Two forks alternate with traffic. The shortcut pays for staying inside a bending corridor. The safe branch supplies fuel and repairs. The roads rejoin on the same course. |
+| 150 | 8 | Partial | Rain and glare, changing visibility, night headlights and readable signs overlap the racing line. Weather and turn calls compete with high-priority word and hazard speech. |
+| 150 | 9 | Core found | Four distinct chassis, upgrades to motor, tires and tank and persistent race winnings. Upgrades spend local garage credits only. Names and prices are Spanish. Vehicle access requires race wins. |
+| 150 | 10 | Partial | The downhill sprint adds rising water, closing barriers and a center jump before the finish. Countdown calls run Cinco through Uno. Finishing place uses rival crossings. A loss never awards the garage prize. |
+
+## Corre por el Carril · `carriles`
+
+| Batch | Item | Initial finding | Current behavior and limits |
+| --- | --- | --- | --- |
+| 320 | 1 | Core found | Inspected pressure, flood advance, armor and recovery. Tested that a second hit consumes the stored revive without a word error. |
+| 320 | 2 | Core found | Forks keep early direction text and late visual turns. Browser checks intentionally miss the first order and confirm that one debit leads to a same-word retry. No bend or clean bonus for a wrong turn. |
+| 320 | 3 | Core found | Inspected early action calls, low obstacles, exaggerated gaps and overhead bars. Tested both jump and slide on touch. |
+| 320 | 4 | Core found | Successful trail segments reveal CAMINO and grant seven seconds of magnet. Tested the six-segment threshold. The word tracks cleared segments, not the raw coin count. |
+| 320 | 5 | Partial | Despacio marks five beams. Enter at center, use small corrections and watch the balance bar. Tested safe leaning and overcorrection causing a physical fall. |
+| 320 | 6 | Partial | Tested boundary slides triggering ¡Casi!, three meter segments and an armored 14% sprint. Clean passes do not fill it. The sprint is automatic. |
+| 320 | 7 | Core found | Inspected jungle logs, temple boulders and reduced river steering response. The banners and zone calls follow two turns per environment. |
+| 320 | 8 | Core found | Drawn statues on coin paths show sigue. Tested banking one revive and consuming it on a pursuit hit with a burst. |
+
+## El Ciempiés de Palabras · `ciempies`
+
+| Batch | Item | Initial finding | Current behavior and limits |
+| --- | --- | --- | --- |
+| 320 | 1 | Core found | Scorpions poison remaining caps and veneno pulses above them. A fixture checks that a poisoned neighbor sends the head down. |
+| 320 | 2 | Core found | A low garden triggers flea planting. The named red cap restores shields. The flea uses the color cue and the live picture pair runs separately. |
+| 320 | 3 | Core found | The spider changes its word across passes. A match pays 60 at close range and 10 farther away. Mismatches give no bonus. Source review for these values. |
+| 320 | 4 | Core found | A split creates two falling heads. A key at the designated segment of the called color opens a timed bunker. A fixture checks key creation and both heads. |
+| 320 | 5 | Core found | The three named field layouts rotate by wave and level. The banner time resets every wave. |
+| 320 | 6 | Core found | The last head accelerates and only takes aligned hits during its vulnerable flash. The closed-head fixture checks the blocking cap. |
+| 320 | 7 | Partial | A protected three-beat pause repairs damaged caps with Uno, Dos and Tres. Each surviving damaged cap pays three points once. An active target takes audio priority. |
+| 320 | 8 | Core found | Later waves start with two chains. The blue chain skips every fifth advance and only the called color drops a key. The colors alternate on the HUD. |
+
+## Columnas · `columnas`
+
+| Batch | Item | Initial finding | Current behavior and limits |
+| --- | --- | --- | --- |
+| 225 | 1 | Core found | Placement always stays live. Chains double wave value up to ×32. Separate combo, diagonal, long and double-match bonuses stack. Spoken chain calls cover two through five. |
+| 225 | 2 | Partial | Flashing magic pieces erase the color beneath the stack. A charged fifth placement retains the old prism bonus outside protected tower setup. Surviving rain can supply another wild piece. |
+| 225 | 3 | Partial | Every matched hue is sent to the game radio. Fast or simultaneous events can interrupt a call. Vocabulary speech has priority. |
+| 225 | 4 | Not located | Jewels use items from the session round. Matching lines containing a dog dig vertically. Apples and other pictures clear their row. Buried words use a separate cascade rule. |
+| 225 | 5 | Partial | A Spanish-only target takes over scoring for 20 game seconds. Other colors still disappear. The word charge earns its own small bonus separately. Timed mode starts the first flash early. |
+| 225 | 6 | Not located | A CPU cycles and lands in a second well. Both players send gray stones. Only a matching adjacent line cracks the labeled stone through ordinary play. A lane blast can demolish it. |
+| 225 | 7 | Partial | The two buttons apply opposite rotations with one input each. A three-chain earns Salto to cross a high barrier once. Drag, keyboard and hold remain. |
+| 225 | 8 | Partial | A high stack starts an accelerating rhythm using the existing sound effects. Ten seconds of danger push a row from below. No separate looping music track was added. |
+| 225 | 9 | Partial | A projected board runs the same scan as a landing. The guide outlines complete runs and blast cells. The warned trickster adds a fake forecast once. |
+| 225 | 10 | Core found | Ice rejects lines until a neighboring clear thaws it. Ice can also shatter under a blast. The next gravity scan can immediately use thawed pieces. |
+| 225 | 11 | Partial | Fuses count down in active game time, speak three through one and hit a 3 by 3 area. Clearing the bomb by a match first prevents its detonation. |
+| 225 | 12 | Core found | Four- and five-jewel pieces carry the longest available round word and double a matched wave. Piece length is marked on the stack. The focus pack determines available word lengths. |
+| 225 | 13 | Core found | 120 s uses an escalating speed and a 2000-point threshold. Exacto has three prepared stacks and requires an empty well on exactly the third placement. |
+| 225 | 14 | Partial | Ten-second rain events deposit single jewels across other lanes. Surviving the storm grants a wild piece. A four-chain can call a storm early. |
+| 225 | 15 | Not located | Torre and campaign level ten bury five session items under colored pairs. A second or later wave must match the buried jewel itself. Six floor advances end an unfinished excavation. |
+| 150 | 1 | Core found | Both rotation directions count toward three. The third input starts slowdown and charges the bottom color for a board-wide clear. The old lane blast is retained. |
+| 150 | 2 | Core found | Diagonals pay triple and draw a spectrum trail. The first eligible jewel along each extension changes hue. A clear with no eligible destination colors the next stack. Direction lines go to the radio. |
+| 150 | 3 | Core found | Wave two shakes loose new jewels away from protected tower lanes. Three tilts and shifts the well one lane after a warning and earns a jump. Four starts rain. Exacto excludes random rain. |
+| 150 | 4 | Partial | Magic also seeds pictures and prepares the next piece using the weakest hue from this run. Weakness uses recent misses associated with the active hue and prior successful matches. It is not a persistent SRS color ranking. |
+| 150 | 5 | Not located | Matching IDs on a line can clear three pictures even across different colors. Matching the picture and hue together doubles the score. Word audio is requested on the clear. |
+| 150 | 6 | Not located | Versus stones are announced by count. Third-wave attacks contain a five-second gold stone. An on-time adjacent counter returns six. The rival can return a gold counter as well. |
+| 150 | 7 | Partial | The fourth piece projects extra ghost marks with a spoken warning. Fake marks never change real match detection. Exacto is exempt to keep its solution consistent. |
+| 150 | 8 | Core found | A stepped Spanish gauge tracks flooded rows. Wave speed increases with depth. Submerged clears drain the well. Flooding the whole board invokes rescue. |
+| 150 | 9 | Partial | The changing 30-second target is called and printed in Spanish without a color swatch. It doubles eligible jewels and fills the three-unit Super meter. Solo intervals restrict eligible colors. |
+| 150 | 10 | Partial | A single slow rescue stack carries missed words ordered by frequency and fills missing slots from the current pack. A two-wave recovery removes half of each remaining stack. A failed recovery ends the run. |
+
+## Comando Palabra · `comando`
+
+| Batch | Item | Initial finding | Current behavior and limits |
+| --- | --- | --- | --- |
+| 225 | 1 | Core found | Forward travel and banner checkpoints cross jungle, bridge, raft, waterfall, train and fortress. Horizontal movement is local. The old village backdrop is folded into the crossing. |
+| 225 | 2 | Core found | Free a traveler with a cage shot or an upper jump. They move forward as a scout, crate carrier or gunner. Rescue grants ammunition, armor, points and a grenade type. |
+| 225 | 3 | Core found | Four Spanish weapon and ammo calls. Empty weapons return to the infinite pistol. Cage labels preview the weapon. A carrier also drops a separate launcher crate. |
+| 225 | 4 | Partial | An armored tank enters on the crossing. It blocks frontal hits. Health bars, sparks and smoke lead to a timed jump to eject or an explosion. |
+| 225 | 5 | Core found | Four scenery targets include fuel, demolition, ice and supply crates. The crates alternate between food and a rear ambush. The supply stall has a striped awning. |
+| 225 | 6 | Core found | Cover troops, arcing shots, charging guards, laser marksmen, turret volleys, air support and spotters have distinct tells. Tap the threat or dodge its fire. |
+| 225 | 7 | Partial | A walking war machine exposes its leg, gun deck and heart. Spanish phase and attack calls accompany the elevator, opening windows and deck shake. |
+| 225 | 8 | Not located | Move close to sweep a short blade automatically. The cerca call, arc, score and coins mark a melee kill. Facing away from a charger is risky. |
+| 225 | 9 | Core found | Thrown grenades arc over cover. Treasure adds two, the last gets a warning, and one rescue unlocks each additional type. |
+| 225 | 10 | Partial | High cages give equipment and allies. Lower chests give food, protection and grenades. These are vertical forks on the same scrolling path. |
+| 225 | 11 | Core found | The bridge falls behind you, the raft oscillates independently, the wall has a shooting ledge and the train needs alternating jumps and ducks. |
+| 225 | 12 | Core found | Unprotected defeat removes weapons, food chain and momentum. The last zone checkpoint persists. Damage to armor does not consume a life. |
+| 225 | 13 | Core found | Food drops from rescues, crates and the low path award escalating points and coins until death. Three food calls mark the chain. |
+| 225 | 14 | Partial | Rescues restore two armor segments. A successful Spanish streak repairs armor. Damage changes the displayed condition and call. |
+| 225 | 15 | Partial | Rank uses rescue count, destruction, accuracy, time and escape misses. The report includes the quickest reaction to a call or a target. |
+| 150 | 1 | Partial | Terrain changes are distance based. Warnings precede the bridge, river, climb and train. The hanging route is optional and the player may fly past. |
+| 150 | 2 | Partial | Scouts disarm traps, carriers deliver launchers and mounted gunners intercept patrols and can lose protection. Three uninterrupted opening rescues unlock an aircraft. |
+| 150 | 3 | Partial | Recoil can lift the runner, flame melts the crossing and ignites fuel, rockets require lock time. Gunfire or grenades cancel the stealth bonus. |
+| 150 | 4 | Partial | Tank, aircraft and sub have different handling, armor limits and repair pickups. Torpedoes travel on an arc. Escape from a burning vehicle before the timer expires. |
+| 150 | 5 | Partial | Fuel forces a lower route while clearing the immediate threat. Dynamite creates a ramp and a broken dam floods ground enemies. Reading hazards guides optional shots. |
+| 150 | 6 | Partial | Shield and grenadier share a formation. Mortars aim at the player or decoy. A retreating courier gives a key that reduces leg armor if intercepted. |
+| 150 | 7 | Partial | Disable the leg and jump to start the lift. Hit the cannon and time shots against the swaying fortress heart. Open and closed states have different colors. |
+| 150 | 8 | Partial | Cycle normal, adhesive, smoke and decoy grenades by Spanish name. The rank panel displays all four categories and gives a four-tier spoken result. |
+| 150 | 9 | Not located | Fijar mira fixes the horizontal position for free aiming. Tap or drag above, below or behind the runner, including from a waterfall ledge. Shoot through the steel grate from the high platform. |
+| 150 | 10 | Partial | Ten escape routes mix sled steering, drone defense, cable timing, bridge running, jumps and ducking. Missed obstacles repeat at the cost of a heart. The tenth combines nine actions. |
+
+## Comecocos de Palabras · `comecocos`
+
+| Batch | Item | Initial finding | Current behavior and limits |
+| --- | --- | --- | --- |
+| 320 | 1 | Partial | Intro cards pair four names and distinct shapes with Spanish tactics. Tested direct pursuit, four-step interception, a side intercept and choosing a corner far from the player. |
+| 320 | 2 | Core found | Tested all four captures in a reversal and number cues from 200 to 1,600. Combo points total 3,000. |
+| 320 | 3 | Core found | Tested defeated hunters returning to cell 84. Inspected drawn eyes flying home during the revival timer. |
+| 320 | 4 | Core found | Verified a tunnel crossing and a hunter's pause at the same mouth. Inspected tunnel labels. |
+| 320 | 5 | Core found | Inspected two timed bonus appearances and separate drawn cherry and strawberry under the home cell. A bonus grants 600 points and reversal time. |
+| 320 | 6 | Partial | Connected trail prioritizes a quadrant with fewer active threats. Tested a blocked last dot, a returning hunter and adjacency of every suggested step. A future pursuer can still cross the route. |
+| 320 | 7 | Core found | Tested four distinct scatter corners. Inspected the alternating mode banner and voice priority during an order. |
+| 320 | 8 | Core found | Verified changed walls and a drop from six to four stars. Clearing the final dot now waits for the board's full order count. |
+
+## Conecta y Aprende · `conecta`
+
+| Batch | Item | Initial finding | Current behavior and limits |
+| --- | --- | --- | --- |
+| 225 | 1 | Core found | Tested · Every wire and lane must fill its street before the board can advance. Clean and risk scenarios check coverage. |
+| 225 | 2 | Core found | Tested · Retract to a previous cell and re-route. Fault tests check both paths after a short. |
+| 225 | 3 | Core found | Adapted · Buildings block corners. A blue underpass crosses the river at a named bridge. No separate tree obstacles. |
+| 225 | 4 | Not located | Adapted · Overpasses on towns 2 and 5 and the finale. A clean chain can earn a portable bridge elsewhere. Tested wrong decks and portable bridge creation and removal. |
+| 225 | 5 | Partial | Adapted · Heavy districts 3 and 6 allocate the longest words first, limited by space. Tests check both lanes physically, including release on undo. |
+| 225 | 6 | Core found | Tested · Forced an overload and checked cable release without duplicate credit. Family-specific thresholds still need human balancing. |
+| 225 | 7 | Core found | Tested · Live moving houses from level 4. Two rails move on a partly wired board. Rail probe catches the moving target and finishes all four. |
+| 225 | 8 | Core found | Tested · Decoy in the repair town cost one life. A correct repair recovered the word. |
+| 225 | 9 | Core found | Tested · Fault tests approach a valve against its arrow and verify the spoken direction. |
+| 225 | 10 | Partial | Tested · Edge-first locks, recovery voice and a full flood. Risk tests check life and grade independently. |
+| 225 | 11 | Partial | Adapted · Three new connections without a cut flash the houses and earn a bridge. A test uses the earned crossing in each level and removes it without losing the other cable. |
+| 225 | 12 | Core found | Adapted · Town 4 has four installations with two red faulty feeds. Cut and rewire the feeds, then test the others. No free lesson credit. The faults are signaled rather than hidden. |
+| 225 | 13 | Not located | Tested · Two touch IDs move distinct paths on levels 6–10. Both must finish before release for the combo. Physical thumb test pending. |
+| 225 | 14 | Partial | Adapted · Food, animal and home metadata select wire colors. Blue river overrides family color. Generic categories use gold. Heat limits need further balancing. |
+| 225 | 15 | Partial | Tested · Level 10 final town requires eight circuits on 81 tiles with two decks, a lamp sequence and a guardian. Also tested with five words. |
+| 150 | 1 | Partial | Tested · Illegal crossings break both circuits without marking a word wrong. The short probe repairs the damage. |
+| 150 | 2 | Not located | Adapted · Rising water and a spoken warning precede flood damage. Near the flood, empty streets show the active translation. Grading stays separate. |
+| 150 | 3 | Partial | Tested · Named moving endpoints and a travelling cart. Rail probes preserve an active wire and catch the house. |
+| 150 | 4 | Not located | Adapted · A named wire uses the upper deck and a blue wire passes underneath. Fault tests check rejection of a third wire. Correct routes can be repaired. |
+| 150 | 5 | Partial | Adapted · Two-lane runs are enforced on heavy boards according to length and available space. |
+| 150 | 6 | Partial | Adapted · Time penalty and scorch on retraction from town 3 onward. Repair the named connection to release the square. Early boards are forgiving. |
+| 150 | 7 | Partial | Tested · A clean town plays its words in circuit order while the pilgrim travels the lit lines. Test checks ordered speech requests, not human comprehension. |
+| 150 | 8 | Partial | Tested · Directional gates, buildings and blue river. Fault test verifies wrong-way refusal and spoken cue. |
+| 150 | 9 | Core found | Tested · Lightning announces its color. Tap a threatened line to shield it. Tested missed strikes, repeated storms and recovery without duplicated credit. |
+| 150 | 10 | Not located | Adapted · Rival on the first board enables a computer electrician on the same grid. Enemy claims obstruct other routes. Reclaim a circuit to continue. Race probe tests a loss and a win. |
+
+## Letras cruzadas · `crucigrama`
+
+| Batch | Item | Initial finding | Current behavior and limits |
+| --- | --- | --- | --- |
+| 320 | 1 | Core found | Each solved entry paves a street. The walker traverses it and the gate opens after the connected grid passes Check. |
+| 320 | 2 | Partial | Tap a stall, barn or tower to move there, select its word and hear its original Spanish recording. Picture clues use the game renderer. Non-picture words use a meaning sign. |
+| 320 | 3 | Core found | A shared letter completing two streets earns 20 seconds and two bonus coins. A fixture constructs the crossing. |
+| 320 | 4 | Core found | Buying a letter spends two local coins initially, then prices rise. Solving streets funds later purchases. |
+| 320 | 5 | Core found | Dry ink requires the next correct letter of the clue to recover. This keeps the player in the grid. A fixture checks a rejected refill and recovery. |
+| 320 | 6 | Partial | Market, farm and fortress buildings gain color and display their actual solved Spanish words. World objects follow the learning pool, without restricting vocabulary to one theme. |
+| 320 | 7 | Core found | Cracks remove incorrect letters on the paced timer. Pointer checks cover the break and disappearance. |
+| 320 | 8 | Core found | The final central street stays protected until its branches are solved. Its word is graded first when checking the grid. A fixture attempts early access and then unlocks it. |
+
+## Defensor del Valle · `defensor`
+
+| Batch | Item | Initial finding | Current behavior and limits |
+| --- | --- | --- | --- |
+| 320 | 1 | Partial | The lost rider retains the route assigned at capture through subsequent calls. The rogue shows that word, survives a ram and takes four hits. Tested with two orders and repeated shots. |
+| 320 | 2 | Core found | An airborne catch after shooting a lifter grants protection and chain points. The rider keeps the route. The picture becomes text on wave three. Isolated catch and browser deliveries exercised separately. |
+| 320 | 3 | Core found | Colored pads and the active pulse track the ship as the valley wraps. Late waves also show the written names. Visual cue accuracy inspected in source. |
+| 320 | 4 | Partial | A correct delivery announces Pulso and releases a timed charge. Fly through it after it lights up and spend one sweep. The independent surge remains available. Tested charge, collection and use in isolation. |
+| 320 | 5 | Core found | Salto offers two destinations. Steer with the announced side to avoid an unsafe landing. Browser steering exercised across all ten levels. The random damage chance applies to an unsafe jump. |
+| 320 | 6 | Core found | The current matching pod pays a bonus with a green burst. Other pods release five swarmers. Reviewed in source. A pulse disarms pods. |
+| 320 | 7 | Core found | A hunter starts after 23 seconds of pressure. A correct delivery resets this timer. After quota, outlasting the hunter clears it. Reviewed in source. |
+| 320 | 8 | Partial | Low flight stalls against steep slopes until the pilot climbs. The first two waves show pictures, then written Spanish replaces them. Ridge tests cover ten levels and campaign runs cross the wave boundary. |
+
+## Deletrea la Palabra · `deletrea`
+
+| Batch | Item | Initial finding | Current behavior and limits |
+| --- | --- | --- | --- |
+| 225 | 1 | Partial | Carry one block, with reduced horizontal speed and jump height. A separate gate input commits it. |
+| 225 | 2 | Partial | Edges give way, platforms drop, pressure shakes the temple and calls out ¡Corre! The hazard probe waits for damage without grading. |
+| 225 | 3 | Partial | Agua changes gravity and flotation. Fuego adds a timed jet. The final throw is protected. |
+| 225 | 4 | Core found | Tap basura to dispose of the pursuing mimic for coins. A wrong delivery still costs a life. |
+| 225 | 5 | Partial | Rolling stone tests the runner's position. Correct letters knock it back. Compact rooms replace a long scrolling escape path. |
+| 225 | 6 | Partial | Wrong throws eject a block and release a guard. Correct ones raise the bars with a chime. Risk test checks the same word is retained. |
+| 225 | 7 | Partial | Staggered high ledges require a charged jump. Tapping a ledge handles the charge automatically. The rising tide damages the player. |
+| 225 | 8 | Not located | Gold exit takes the next word into a faster collapsing vault. It counts toward the same goal. |
+| 225 | 9 | Partial | Correct blocks lower the pursuer's bars. Word completion bursts the guard and grants coins. The pit can remove it earlier. |
+| 225 | 10 | Partial | Pesado reduces speed and jump height. The bridge sags under one carried block. No stacking. |
+| 225 | 11 | Core found | Nearby tiles remain readable in darkness. Luz persists through the rest of this run. |
+| 225 | 12 | Not located | Directional rings accompany repeated speech. Wrong forks damage health. The sound is not stereo-panned. |
+| 225 | 13 | Partial | Falling blocks target the player. The stone face cracks per letter and changes its attack between cycles. |
+| 225 | 14 | Core found | Time target per word, relics and treasure access for performance. Unlocks last for this run. |
+| 225 | 15 | Partial | Two players share one device, switching between vowels and consonants. Relay checks complete runs with switches. |
+| 150 | 1 | Partial | Tap or jump onto a stone and return it. Letter names are requested on pickup. Preview checks actual audio output on the opening word. |
+| 150 | 2 | Partial | Rising hazards speed up with decoys. The chamber issues spoken urgency warnings. |
+| 150 | 3 | Core found | A mimic grows legs. Waiting prompts a word repeat and a clue. Narrator playback is at normal speed. |
+| 150 | 4 | Not located | Matching vocabulary powers affect subsequent chambers, including light, flotation and assembling planks. Other words open the gate. |
+| 150 | 5 | Partial | Nine-letter words span three chambers. Recorded syllables apply to curated words. Other long words use unvoiced chunks. Hazards rotate by chamber. |
+| 150 | 6 | Not located | Ice, rollback belts and a patrol govern pushes along fixed tracks. This is a lane puzzle with no free two-axis block pushing. |
+| 150 | 7 | Core found | Perfect runs pause pressure, grant acceleration and unlock a single rope delivery in eligible rooms. Streak speech may be cut short by fast exits. |
+| 150 | 8 | Partial | Boss spits blocks that land on ledges. Return throws crack it. Mistakes heal within the current syllable. No mid-air interception required. |
+| 150 | 9 | Core found | Ranks use speed, accuracy, damage and gems. Gold exit changes the next room. Ranks are spoken if the player stays on the result. |
+| 150 | 10 | Not located | Daily word preview and seeded layout. Replay checks a saved ghost and the blue torch reward for beating it on the same browser. |
+
+## Empuja la Palabra · `empuja`
+
+| Batch | Item | Initial finding | Current behavior and limits |
+| --- | --- | --- | --- |
+| 320 | 1 | Partial | One-way rules now apply to workers, pushed and pulled crates and the slide path. Tested forbidden reverse and side entry plus permitted travel. |
+| 320 | 2 | Core found | Inspected ice continuation at cells 31 and 38 until blocking terrain. Exercised the paired slide in the workshop solution. |
+| 320 | 3 | Core found | Tested the single heavy shove and extra tile on the light crate. The heavy push must reach abre to finish. |
+| 320 | 4 | Partial | Tested occupancy by either worker or a crate, dynamic opening, reverse shutter and a lamp that switches off when abandoned. Completion requires the blue worker on enciende. |
+| 320 | 5 | Core found | Tested a fragile floor closing behind the worker. The lab also tracks the crack when a crate leaves. |
+| 320 | 6 | Core found | Tested that only the helper pulls plumas. A solution must switch characters, travel through the portal and return light to the dark section. |
+| 320 | 7 | Core found | Inspected the word medal awarded within par, separate undo and storage bonuses. Tested both crate assignments in all forty regular rooms. |
+| 320 | 8 | Core found | Verified that a crate cannot enter the player portal. A successful lab solution must include the transfer. The exit must be free. |
+
+## Sube la Colina · `escalada`
+
+| Batch | Item | Initial finding | Current behavior and limits |
+| --- | --- | --- | --- |
+| 320 | 1 | Partial | Visible edge strips show the direction and entry flash. Crossing left brings you back right and vice versa. Early crossings call the direction. Three crossings at increasing heights earn a coin. |
+| 320 | 2 | Core found | Brown ledges marked roto break without changing downward velocity. The first camp teaches the warning and respawns restore broken ledges. |
+| 320 | 3 | Partial | A drawn propeller hat adds upward lift. The twin jetpack vaults multiple ledges with stronger thrust. Each pad powers one flight. The matching sombrero or Cohete recording plays. |
+| 320 | 4 | Core found | Springs give a medium jump and marked trampolines a higher one. Both launch pads have separate artwork and Spanish signs. |
+| 320 | 5 | Core found | A bat call precedes the flapping obstacle. Stomping the head earns a shield. A tap sends a pulse that clears the bat. Unprotected body contact costs physical health without a word penalty. |
+| 320 | 6 | Partial | Each 100 m milestone through 400 m speeds up the moving ledges continuously. A multi-ledge leap still queues crossed numbers in order. |
+| 320 | 7 | Partial | Vortices show the pull radius, inward spiral, danger glow and ¡Aléjate! call. Gravity moves the steering point until corrected. A shield can absorb contact with the center. |
+| 320 | 8 | Core found | Mountains, cloud cover and an orbital sky change by altitude with Spanish banners and sky and space calls. A checkpoint protects progress after a fall. |
+
+## Escuadrón de Palabras · `escuadron`
+
+| Batch | Item | Initial finding | Current behavior and limits |
+| --- | --- | --- | --- |
+| 320 | 1 | Partial | The marked courier now flies a centered figure eight or contracting spiral into a rotating slot. It cannot be eliminated before the first visible turn. Destroying it on entry adds two focus. Isolated checks cover both halves and all six slots. |
+| 320 | 2 | Core found | The beam capture, diving banner window and rescued wing ship remain. Reviewed the capture window and rescue conditions in source. |
+| 320 | 3 | Core found | Matched leaders carry the tag. Removing the leader stops its partner. The isolated pair test verifies the breakoff. The opposite kill order triggers the blitz branch. |
+| 320 | 4 | Core found | Every third regular wave remains a precision challenge. Checked the absence of hostile bullets. Reviewed the tagged bonus and accuracy scoring. |
+| 320 | 5 | Core found | An escaped carrier rejoins a later regular formation. Reviewed the escape, respawn and banner windows in source. |
+| 320 | 6 | Core found | Primero, Segundo and Tercero still advance rank in order. Checked the fixed clip files and reviewed multiplier logic. |
+| 320 | 7 | Core found | A wrong cargo collision now grades once, costs one heart and repeats the actual cargo even across a wave change. Correct cargo supplies the laser. Finishing requires all deliveries. Touch and isolated checks exercise both paths. |
+| 320 | 8 | Partial | Late flashes cycle across surviving ships. A match freezes sway and lifts a visible timer. A decoy cannot stop the formation. Verified drift during and after the freeze separately. |
+
+## Galerías de ámbar · `excava`
+
+| Batch | Item | Initial finding | Current behavior and limits |
+| --- | --- | --- | --- |
+| 320 | 1 | Core found | Inspected wobble, gravity, multi-crush scoring and the marked stone's gem drop. A stone crush can also grant armor. |
+| 320 | 2 | Core found | Inspected phase changes through soil and fantasma label. Radio cooldown can suppress simultaneous warnings. |
+| 320 | 3 | Core found | Four fill beats with release decay. Inspected tagged full capture extending the hose and exercised the pump on both browsers. |
+| 320 | 4 | Partial | Supplies rotate through named strata. Increasing rewards, drill duration and digging scores. Depth accelerates pursuit. Tested all three and 100 mixed rescues. |
+| 320 | 5 | Core found | Inspected the second falling rock's eight-second center food and alternating carrot or tomato cue. |
+| 320 | 6 | Core found | Inspected straight-line range and fuego telegraph before the damaging fire window. |
+| 320 | 7 | Partial | Tested downward cut at Rompe, closing the passage and delaying pursuit. Five-second seal can be reopened by digging. |
+| 320 | 8 | Core found | Tested pump lock and slower carry to the lift. Direction cues depend on enemy approach and radio availability. |
+
+## Mesa de estrellas · `flipper`
+
+| Batch | Item | Initial finding | Current behavior and limits |
+| --- | --- | --- | --- |
+| 320 | 1 | Core found | Timed strength drives a physical curved rail to three tested lanes. Match lights a 600 point ramp. |
+| 320 | 2 | Core found | Three ordered bumper shots advance the bridge, gate and city. Tested multiplier increase after the sequence. |
+| 320 | 3 | Core found | Two locks release two more balls. Verified the 2200 jackpot on the named bumper. |
+| 320 | 4 | Core found | Five LUNAS targets. Checked a wrong order resets the bank and completion doubles points. |
+| 320 | 5 | Core found | Two Spanish warnings then tilt. Verified both warning events. |
+| 320 | 6 | Core found | Orbit spinner cycles through words until a matching image lights a spare. Tested spare activation. Uses automatic stops on crossings. |
+| 320 | 7 | Core found | Escudo kickback and Agarra magnet checked. Fixed a negative tilt timer that disabled the magnet. |
+| 320 | 8 | Partial | Drain and table finish show each earned word and image, speak it and add 200 times the multiplier. Checked a drain, final pair and zero duplicate credit. |
+
+## Arma la Frase · `frases`
+
+| Batch | Item | Initial finding | Current behavior and limits |
+| --- | --- | --- | --- |
+| 225 | 1 | Partial | Dispatch the assembled order to change the rescue scene. See rescue.ts dispatch and complete. |
+| 225 | 2 | Core found | Tune the dial under interference. A clean tuned order grants armor. |
+| 225 | 3 | Partial | Scout, hold and vault use different crew members. All three earn protection and coins. |
+| 225 | 4 | Core found | Patrol timing affects the convoy. Damage and Spanish errors use separate paths. |
+| 225 | 5 | Core found | Hostile crates break the sequence and retry the order. |
+| 225 | 6 | Core found | Later missions include longer conditional transmissions. The authored bank is finite. |
+| 225 | 7 | Not located | Harbor navigation uses a marked destination. |
+| 225 | 8 | Not located | Forbidden switches make a negative instruction change the safe action. |
+| 225 | 9 | Not located | Guard questions and replies form a paired interaction. |
+| 225 | 10 | Partial | Linked orders include Luego and a follow-up action. |
+| 225 | 11 | Not located | Optional speech uses browser recognition. Tests simulated callbacks. Live microphone accuracy remains open. |
+| 225 | 12 | Partial | Repair swaps restore the intercepted order. |
+| 225 | 13 | Partial | Five driving instructions close the rescue sequence. |
+| 225 | 14 | Partial | The journal stores verbs for gate, seal, freight and winch orders. |
+| 225 | 15 | Not located | The daily first transmission tracks a local streak and top three. |
+| 150 | 1 | Partial | Rescue orders direct physical actions after assembly. |
+| 150 | 2 | Not located | Negation makes the forbidden switch hazardous. |
+| 150 | 3 | Partial | Static and tuning affect dispatch. Tuning can restore armor. |
+| 150 | 4 | Not located | The lamp grants cloak and the bridge order changes the crossing. |
+| 150 | 5 | Not located | Stacked crates constrain selection and loading. |
+| 150 | 6 | Not located | The guard asks a question before the reply. |
+| 150 | 7 | Core found | Sabotage creates an order repair. |
+| 150 | 8 | Partial | A timed rival builds a competing transmission. Clean orders can steal the next verb. |
+| 150 | 9 | Partial | The final convoy requires driving orders and dodging hazards. |
+| 150 | 10 | Partial | Daily top three and streak are device local. No online leaderboard. |
+
+## Gemas · `gemas`
+
+| Batch | Item | Initial finding | Current behavior and limits |
+| --- | --- | --- | --- |
+| 225 | 1 | Partial | Visible CPU picks a reachable rotation and lane, settles pairs and counters with the same physics. Its first overflow consumes a recovery. Near the top it triggers ¡Casi! and the next breaker glows. |
+| 225 | 2 | Partial | Frozen counters reject blasts and diamond clears. Exposed counters count down with Spanish labels, then a spoken unlock. Model tests verify each unbreakable interval. |
+| 225 | 3 | Partial | Greedy disjoint 2×2 through 4×4 squares lock into one slab. Extra attack doubles by size. The model checks all three sizes. |
+| 225 | 4 | Partial | Star color and placement cues are requested on arrival. A hard drop schedules the color with a 0.56 simulation-second flight. Actual device speech timing can vary. |
+| 225 | 5 | Core found | Declare a color during descent. Landing a correct declaration on its color steals stored charge and can take half of the largest matching rival square. |
+| 225 | 6 | Partial | Spend at 2, 5 or 9 charge for three attack sizes. Timed counters add a shield. Direct charge probes check that meter value is consumed. |
+| 225 | 7 | Partial | Each level has a rival attack driven by drops or meter. A flame row burns columns until the fire crystals are gone. |
+| 225 | 8 | Core found | Once per match, crossing row ten slows fall, enables a blast radius and starts a heartbeat. Uses the longer ten-second version. There is no global soundtrack mute. |
+| 225 | 9 | Partial | Chain count, ordinal and praise calls accompany escalating visual impact and distinct sound effects. No separate pitch-shifted narrator tracks. |
+| 225 | 10 | Partial | Incoming stairs, wall, checkerboard, tower and ring use different collision footprints and warnings. Model coverage checks shapes. |
+| 225 | 11 | Core found | Hold consumes one counter even through a shield. Holding twice before landing is rejected. The direct hold test watches thaw begin. |
+| 225 | 12 | Not located | Rayo is a 30-second rising-stack intermission between tournament matches and can also be selected before a normal duel. Overflow ends it early with reduced reward. |
+| 225 | 13 | Core found | Ten opponent rules include mirrored colors, tower attacks, smoke, timed rotation locks, recoloring and invasions. The final rival combines threats. |
+| 225 | 14 | Partial | Once per match a slow final shot revives the well at half height on the called color. Deliberate success and failure probes check lives and Spanish credit. |
+| 225 | 15 | Partial | The three matches advance from color to direction to timing commands. Correctly placed or delayed hits earn shielding. CPU pace rises with the language burden. |
+| 150 | 1 | Partial | Fused squares are rigid, 3×3 formations fracture and slide neighbors and 4×4 formations periodically recolor a column. Size words accompany growth. |
+| 150 | 2 | Partial | Counter slabs retain their shape until the outer shell opens. Interior cells have two extra turns. The model tests shell and core timing. |
+| 150 | 3 | Partial | Two, three and four-wave chains map to a wall, checker and hollow ring. A complete ring locks the next breaker. The banner names the hazard. |
+| 150 | 4 | Core found | Four named declaration strips appear during a diamond drop. Without a declaration the diamond settles as a normal crystal. |
+| 150 | 5 | Partial | Strong attacks move a fighter into the other well. Clearing interrupts an invasion. Successful theft can fill reserve or replace an ordinary pair, protecting rare previews. |
+| 150 | 6 | Core found | The ice rival sends slow counters and forms smaller squares. The gambler recolors temporarily. Calls signal the rule change. |
+| 150 | 7 | Core found | The ten-second recovery trades multiplier for time. Timed heartbeat taps extend the effect, accompanied by uno and dos. |
+| 150 | 8 | Partial | Three- and four-cell pieces resist rotation. Double drop detaches a single crystal for independent placement. A late split resets the multiplier. |
+| 150 | 9 | Partial | Adjacent clears on the called side free a trapped ally for a column clear. Missed rescues add two counters. Model probes exercise both outcomes. |
+| 150 | 10 | Partial | Won matches persist each rival call locally. The most recently available highest-tier call is reusable once per match. Commands, pacing and rival actions vary across levels. |
+
+## Cocina a contrarreloj · `hamburguesa`
+
+| Batch | Item | Initial finding | Current behavior and limits |
+| --- | --- | --- | --- |
+| 320 | 1 | Core found | Crushing an enemy with the announced layer doubles the coins. The ladder fixture checks four coins. Riding increases drop speed. |
+| 320 | 2 | Core found | Falling layers start chains. The kitchen calls layer counts and a third layer grants a short shield. The test triggers a cascade. Pitch contour still needs listening review. |
+| 320 | 3 | Core found | Pimienta shows remaining doses and a burst radius. Serving the target restores three charges. Timed snacks also refill one. Correct orders also bank up to two automatic defenses. A fixture checks that another stack cannot bank a charge. |
+| 320 | 4 | Core found | Food enemies pursue, intercept or flank through the ladder network and identify themselves by name. The existing route logic is retained. |
+| 320 | 5 | Partial | A red warning at each connected ladder precedes release. A climber below is crushed, one above rides and a climber who escaped is safe. All three outcomes tested. Player contact follows the moving layer. |
+| 320 | 6 | Core found | Three separate tile steps are required. A partial mask wobbles and shows casi. Touch tests stop after one step and again at release. |
+| 320 | 7 | Core found | Named rotating snacks expire after six game seconds. Picking one up pays three coins and one pepper. Timing and reward reviewed in source. |
+| 320 | 8 | Core found | Second shift changes the ladder layout and rides the middle stack. A short final ticket reopens the pass without resetting the kitchen. The zone labels are visual. |
+
+## La Honda de David · `honda`
+
+| Batch | Item | Initial finding | Current behavior and limits |
+| --- | --- | --- | --- |
+| 320 | 1 | Core found | Rompe breaks stone, Vuela dives, Explota blasts and Divide splits. All four verbs remain selectable in the sling. The activation test checks the explosive star separately from the shot. |
+| 320 | 2 | Partial | A material call marks the priority. Breaking it earns a star. Hitting that material first adds two coins. Explosive fire spreads farther through wood, stone resists splash and glass has one hit point. Tested a glancing strike against stone. |
+| 320 | 3 | Core found | The rotating crystal lock blocks a premature shot. A wrong tower keeps both structure and word intact, debits a life and rejects additional hits from that shot. Tested lock, wrong and correct paths. |
+| 320 | 4 | Partial | Three distinct flight paths pass through arriba, abajo and lejos. The touched banner flashes and extends the trajectory for eight seconds. Tested reachability and expiration for all three. |
+| 320 | 5 | Core found | Retained falling crystal shock and adjacent support collapse with the Cadena call. The pending target is protected against collateral damage. Reviewed the cascade logic in source. |
+| 320 | 6 | Core found | A first hit on the called tower refunds the shot. A clean crystal adds a golden wildcard and a precision star. Tested direct and mistimed impacts. |
+| 320 | 7 | Core found | Later layouts retain the wind vector, spoken forecast and drifting leaves. The pilot now integrates smaller trajectory steps. Campaign tests include both wind directions. |
+| 320 | 8 | Partial | The HUD identifies the material, verb and precision star separately. Destruction earns the material star. Triggering the featured ability and destroying a piece earns the verb star. Rompe is passive. Tested activation, glancing impact and precision. |
+
+## Invasores de Palabras · `invasores`
+
+| Batch | Item | Initial finding | Current behavior and limits |
+| --- | --- | --- | --- |
+| 320 | 1 | Core found | The steps and thumps accelerate as the fleet thins. The reminder interval shortens as the fleet drops. The recording itself keeps its original playback rate. |
+| 320 | 2 | Core found | Firing from under a bunker erodes it from below. The touch probe checks the first chipped cover block on every level. |
+| 320 | 3 | Partial | The crossing ship now spells out the word used to score the collision. The seven-shot meter pays a matched jackpot and an extra bonus on shot seven. Tested matched and unmatched shots and the next cycle. |
+| 320 | 4 | Partial | Picture captains are present from the start. A destroyed captain holds both coordinates for two beats, then rejoins smoothly. Matching the target also clears incoming fire from its lane. Checked the pause through a descent. |
+| 320 | 5 | Core found | Straight, snake and rolling projectiles retain their calls, motion and counterfire. Reviewed branches and fixed cue recordings. |
+| 320 | 6 | Core found | The final survivor keeps changing pictures on each turn. It requires a matching pass plus the repair quota. Tested the incomplete-order lock. |
+| 320 | 7 | Core found | A three-second uninterrupted hold rebuilds the matching bunker. A wrong stop keeps the same call and costs one life per visit. Tested interruption, a long wrong hold and an intentional retry. |
+| 320 | 8 | Core found | A danger-line matching shot reverses one descent step once per wave. The red eyes and edge warning remain. Tested two marked hits at the danger line. |
+
+## Justa del cielo · `justa`
+
+| Batch | Item | Initial finding | Current behavior and limits |
+| --- | --- | --- | --- |
+| 320 | 1 | Core found | Defeated riders leave hatching eggs. Diving at a matching marked egg grants shield and safety. The fixture checks wrong and correct dives separately. |
+| 320 | 2 | Core found | The higher lance wins and a narrow tie bounces. The height cue follows the duel. Horizontal flight and flaps tested on both phone browsers. |
+| 320 | 3 | Core found | A late dragon warns with Cuidado. A head-on lance at mouth height defeats it. Reviewed the timing, facing and vertical tolerance in source. |
+| 320 | 4 | Core found | The hot zone targets the rider before a timed grab. Losing defense and the spare rescue are distinct from vocabulary credit. |
+| 320 | 5 | Core found | Timed ledges flash material names and disappear by wood and stone lifetime. Their positions move in later waves. |
+| 320 | 6 | Core found | Three rider types pursue at different elevations and speeds. The first rider color is verified against the live recording at three preview sizes. |
+| 320 | 7 | Partial | Every third wave carries staggered ordinal eggs. Perfect catches earn triple and a rescue. An early catch changes the multiplier and replay never calls an already collected egg. Ignored eggs hatch. |
+| 320 | 8 | Core found | Fast wooden landings skid. Countersteering with a flap arrests it, verified with an isolated momentum fixture. |
+
+## El Laberinto · `laberinto`
+
+| Batch | Item | Initial finding | Current behavior and limits |
+| --- | --- | --- | --- |
+| 320 | 1 | Partial | A moving patrol, a middle corridor guard that follows your column and a stationary sentry with a warning beam. Alarm increases patrol and pursuit speed. |
+| 320 | 2 | Core found | Torch widens the light radius. Wind reduces visibility at the announced gust outside side niches and moss. |
+| 320 | 3 | Partial | Spoken color pickups and colored gate labels. Bring a spare key from below spawn on floors two and three to choose either passage. The gate seals behind you and the remaining color changes the route. A pending vocabulary requirement still applies. |
+| 320 | 4 | Core found | Audible pulse near the wall. Hammer can break the two center barriers after the matching key is earned. All 60 approaches from below are clear. |
+| 320 | 5 | Core found | Ruido gravel alerts the guards for ten seconds. Silencio moss cancels the alert and gives two seconds of protection. |
+| 320 | 6 | Partial | Each chest reveals its half of the map once. The announced gold chest also gives a six-second shield and two coins. |
+| 320 | 7 | Partial | The second floor floods after movement begins. Water and collision share a line. Arriba is safe and rewards two coins. Respawning pauses the flood until movement. |
+| 320 | 8 | Core found | Three moving destinations drawn from previously earned words. The guardian marks the player's tile before lunging. Step onto the named pad to advance without duplicate grading. Word display follows the active round mode. |
+
+## Ladrillos de Palabras · `ladrillos`
+
+| Batch | Item | Initial finding | Current behavior and limits |
+| --- | --- | --- | --- |
+| 320 | 1 | Partial | True vertical center return, both wing angles tested. Gold cap covers the opening channel. The paddle shows both directions and the three shot paths. |
+| 320 | 2 | Core found | Caught Tres produces two additional live balls. Brick streak scoring uses live ball count. |
+| 320 | 3 | Core found | A captured laser starts a twin volley. Loss cuts power. Checked the mounted state. |
+| 320 | 4 | Core found | Silver was struck twice and gold twice. Silver broke and gold held. |
+| 320 | 5 | Core found | Moving drawn crab reverses horizontal velocity and drops a gun. Checked contact. |
+| 320 | 6 | Core found | Tested the warning, then the delayed speed change. Removed warnings after the cap. |
+| 320 | 7 | Core found | Reached the roof and took the first wall escape for coins. A second wall still requires the Spanish quota. |
+| 320 | 8 | Core found | Tested the catch, held state and angled release. Apunta and the dotted guide are reused. |
+
+## Lluvia de Meteoros · `meteoros`
+
+| Batch | Item | Initial finding | Current behavior and limits |
+| --- | --- | --- | --- |
+| 320 | 1 | Partial | Rotate, thrust, coast and wrap. Velocidad, Escudo and Saltos stay visible under the flight area. Touch and keyboard are supported. |
+| 320 | 2 | Core found | Splits inherit the mineral picture and identity. The final sibling earns one jump only if none crossed an edge. An edge crossing still permits play. |
+| 320 | 3 | Partial | Small saucers lead the moving ship with a three-shot burst. An ore hit or a matching family hit scatters aim for six seconds. Repeated broadcasts are spaced. |
+| 320 | 4 | Core found | A named jump lands 96 units beside the rock with temporary shields. An unmarked jump can cost a life at 6% risk. No word grade for jumps. |
+| 320 | 5 | Core found | Lead calculation checks nine wrapped positions. A shot that crosses the seam and cracks marked ore grants coins and protection. Seam opportunities emerge from movement instead of a scripted lane. |
+| 320 | 6 | Partial | Wave two onward and level seven onward use local pulses. A correct pulse pushes rocks within 260 units and protects its source for 0.8 seconds. |
+| 320 | 7 | Core found | Death during a transmission leaves tagged wreckage drifting for twelve seconds. Recovery restores one jump without duplicating word credit. |
+| 320 | 8 | Partial | Large saucers fire randomly. Sever the cable to free cargo, then fly through matching cargo for a jump. A mismatch costs a life and retries a still-active call. Expired orders can only cause physical damage. |
+
+## Escudo de la ciudad · `misiles`
+
+| Batch | Item | Initial finding | Current behavior and limits |
+| --- | --- | --- | --- |
+| 320 | 1 | Core found | Checked the red warning at the approach and the delayed three-way split. |
+| 320 | 2 | Core found | The drawn convoy reloads a passing station. Tested a reload and interception. |
+| 320 | 3 | Core found | Tested evasion on the blast rim followed by a central hit. |
+| 320 | 4 | Core found | Gold marks the priority district. Losing that district at the end now fails the mission. |
+| 320 | 5 | Core found | A three-comet cloud announces the chain and refunds a round. Verified both. |
+| 320 | 6 | Core found | The plane displays the last correctly activated supply. Tested that cargo can revive a district. |
+| 320 | 7 | Core found | Surviving districts trigger the tally. Checked score, transition and district speech dispatch. |
+| 320 | 8 | Partial | The final wave adds four attacks, tighter clusters, flanking attacks and a marked objective. Tested failure on loss and reinforcements for unfinished orders. |
+
+## Nave con Módulo · `modulo`
+
+| Batch | Item | Initial finding | Current behavior and limits |
+| --- | --- | --- | --- |
+| 320 | 1 | Core found | Front and rear docking absorb shots. Catching the named side recharges defenses. A wrong side repeats the checkpoint and the same word for one life. |
+| 320 | 2 | Core found | The narrow lock tests the launched pod against the symbol at launch. The touch driver aligns and opens the first gate in both browsers. |
+| 320 | 3 | Core found | A held shot announces count levels. Releasing at the required count yields a stronger piercing blast. The first tier was checked with a held touch and power fixture. |
+| 320 | 4 | Partial | Striped moving walls close during Espera. The safe rear lane and countdown lead into a narrowing passage with Arriba or Abajo cues. Tests cover both crushing and waiting. |
+| 320 | 5 | Core found | Orbiting words intercept a projectile and disappear. The isolated fixture checks interception and removal. |
+| 320 | 6 | Core found | A crush strips equipment and respawns at the checkpoint. A single recovery pickup restores the last missile. Tested separately from Spanish loss. |
+| 320 | 7 | Core found | The moving core requires a matching rear pod launch. An isolated fixture tests both blocked and successful launches and the campaigns finish the fight. |
+| 320 | 8 | Core found | Guiado tracks the core and Terrestre follows the terrain and charges vents. Equipment changes behavior. This uses guided shots rather than a separate missile inventory. |
+
+## Enjambre de Neón · `neon`
+
+| Batch | Item | Initial finding | Current behavior and limits |
+| --- | --- | --- | --- |
+| 320 | 1 | Partial | A live marked foe doubles multiplier growth and gem scoring. Queued foes no longer count. Eight-point tiers replay the current word and highlight the multiplier even during an active core. Checked both states and the tier call. |
+| 320 | 2 | Core found | Retained different pursuit, weaving and drifting behavior. First available calls share the voice channel with core orders. Reviewed movement and fixed clip files. |
+| 320 | 3 | Core found | Core gravity still bends projectiles, enemies and the ship. The correct core triggers a free emergency clear. The wrong well grows and adds enemies. Both core outcomes exercised on touch. |
+| 320 | 4 | Partial | Every gate now warns with a picture for a second. Gold gates guarantee three gems even when the call changes before the kill. Tested the warning interval and retained reward. |
+| 320 | 5 | Core found | A death zeros the multiplier. Collecting the current word's gem restores half for six seconds. Checked loss and restoration in isolation. |
+| 320 | 6 | Core found | Kept the grid ripples and target-dependent well colors. Reviewed drawing code. |
+| 320 | 7 | Core found | Three named kills supply a charge. Correct wells and the independent expedition bonus still have their own rewards. Checked the kill threshold and spending. |
+| 320 | 8 | Core found | The exit requires the final-phase marked kill and the full core quota. Orders remain playable after 45 seconds until the survival deadline. Tested the late portal gate and 100 mixed routes. |
+
+## Alud de palabras · `nieve`
+
+| Batch | Item | Initial finding | Current behavior and limits |
+| --- | --- | --- | --- |
+| 320 | 1 | Core found | Marked rolls produce flight. Three consecutive impacts increase coins, announce the chain and call the potion color. Tested a three-enemy chain. Cue calls and actual first-crate playback were checked separately. |
+| 320 | 2 | Core found | Full snow expires into angry pursuit. A late crack warns ¡Se derrite! and the ring shrinks. The shield test waits through the thaw. |
+| 320 | 3 | Core found | The slowed walk and the fully frozen state still use lento and congelado. Reviewed the partial and full thresholds. |
+| 320 | 4 | Core found | Red speeds movement, blue adds snow, yellow lengthens range and green allows airborne jumps. Checked the marked green drop and reviewed all four branches. |
+| 320 | 5 | Partial | Press Jump immediately after a kick or land on a rolling ball. Riding through La puerta opens the lower vault for nine seconds. The player must reach the star for the five coins. Checked all ten levels. |
+| 320 | 6 | Partial | Bury a boss three times. Escape windows shrink on each burial. Viento predicts an arcing leap, Granizo a three-shot fan and Tormenta reinforcements or a rush at capacity. Tested the three attacks and the thaw windows separately. |
+| 320 | 7 | Core found | Gravity and horizontal momentum carry rolls to lower shelves. The edge signs remain. Reviewed fall and landing calculations. |
+| 320 | 8 | Partial | Freezing the penguin calls Detrás del pingüino. Its wider barrier earns protection on the first block and extends its freeze. Other ice still blocks direct impacts. Checked the named shield and subsequent thaw. |
+
+## Parejas de la Memoria · `parejas`
+
+| Batch | Item | Initial finding | Current behavior and limits |
+| --- | --- | --- | --- |
+| 225 | 1 | Partial | Álbum · Finds count toward album tiers at one, two and five. Six different finds unlock Sol. The album and unlocks use local browser storage. |
+| 225 | 2 | Core found | Solo • moving cards · Marked cards can change rows with a movement warning. Shifts wait until a selection is resolved. |
+| 225 | 3 | Core found | Fortaleza · Fortaleza uses a shuffle bomb, three-card eye, clock delay and a thief. Scans are replenished by opening gates. |
+| 225 | 4 | Core found | Modos • Fácil and Difícil · Easy CPU recalls three slots. Hard CPU remembers all live reveals. Its steals cannot grant learner credit. |
+| 225 | 5 | Core found | Solo • streak · Consecutive matches multiply loot up to five, alternating freezes with a three-match scan bonus. A miss resets the streak and costs a life. |
+| 225 | 6 | Not located | Solo • 7–10 · Levels seven to ten require a spoken card in addition to the pair. An audition is free. The triplet is credited once. |
+| 225 | 7 | Core found | Solo • hazards · Ice takes an extra tap. Fire briefly reveals neighboring cards instead of destroying vocabulary. Both cases have input checks. |
+| 225 | 8 | Partial | Álbum · Efficient clears earn stars and unlock Noche with shorter previews and double board payout. |
+| 225 | 9 | Partial | Modos • Travesía · Travesía ties price order to kitchen time, cooking to map time and a matched city landmark to a stamp. |
+| 225 | 10 | Partial | Solo • adjacent match · Matching adjacent sets reveals another hidden card when available. |
+| 225 | 11 | Partial | Fortaleza · The 64-card board supports zoom. The guardian obscures a row and the torch holds the fog off for 16 game seconds. |
+| 225 | 12 | Not located | Reto diario · A UTC daily deal uses ten phrases. Best score, streak and first daily reward persist locally. The copy action was checked with a stub. |
+| 225 | 13 | Core found | Pass and play · A miss hands off play. Stealing doubles value and the Mío action adds one. |
+| 225 | 14 | Not located | Modos • Frases · Frases uses authored beginnings and endings. A completed pair plays the full phrase. Plausible alternatives outside the phrase bank are excluded. |
+| 225 | 15 | Not located | Casa · The walking character travels between rooms and carries selections. Matching cards occupy distinct rooms. |
+| 150 | 1 | Not located | Casa · In Casa cabinets remain in place. Matched objects persist on the shelf during a deal and the album carries across deals. |
+| 150 | 2 | Core found | Solo • la luz · In darkness the lamp exposes neighbors. Matching its set gives an extra look. An initial preview remains. |
+| 150 | 3 | Core found | Fortaleza · Ojo, Reloj and Bomba affect the fortress. The thief appears in the final section. |
+| 150 | 4 | Not located | Solo • 7–10 · Triplets include audio, pay triple loot and two bonus coins. The album allows replay. |
+| 150 | 5 | Core found | Solo • streak · Streaks add loot and scans. Spoken counts wait for idle audio. The current one-life rule applies on a miss. |
+| 150 | 6 | Core found | Solo • moving cards · A marked wanderer changes rows on alternate shifts when available. A set being played stays fixed. |
+| 150 | 7 | Core found | Modos • Fácil and Difícil · CPU turns use visible reveals and remember the exposed halves. A stolen card can still return for the learner. |
+| 150 | 8 | Partial | Fortaleza · Llave, Puente and Antorcha open routes in Fortaleza. Seals use the current mission vocabulary. |
+| 150 | 9 | Core found | Álbum · Time-limited treasure earns extra coins. Album rewards are separate from campaign spending. |
+| 150 | 10 | Partial | Modos • Travesía · Three timed challenges link market purchases, a recipe and landmark stamps. Correct order buys time in the next challenge. |
+
+## Las Piedras del Pantano · `piedras`
+
+| Batch | Item | Initial finding | Current behavior and limits |
+| --- | --- | --- | --- |
+| 320 | 1 | Core found | The green justo band indicates height. A precise release softens stone aging. Tests cover timed landings and charge updates. |
+| 320 | 2 | Core found | Resbala stones have a moving wet streak and lateral slide. A tilt and life expiration now share one splash path. |
+| 320 | 3 | Partial | Bent reeds, a directional warning and countdown precede a gust. The flight uses increasing sideways displacement, matching the dotted prediction. An isolated fixture verifies the half-flight offset. |
+| 320 | 4 | Core found | The frog increases sink speed. Jumping to the leaf side earns a shield. The fixture checks both effects. |
+| 320 | 5 | Core found | Centered jumps chain capped bonus coins, Otra vez and every fourth a rescue. Reviewed award thresholds in source. |
+| 320 | 6 | Core found | Fragile caps branch and split as the three Spanish number words count down. The wet timer hazard now shares one loss path with late tilt. |
+| 320 | 7 | Core found | The dragonfly carries a centered jump across two rows. It is suppressed during named landings. The fixture verifies the crossing and prevents the gas from overriding its destination. |
+| 320 | 8 | Core found | Green gas alters range and purple gas mirrors input. The fixture checks poison separately from the dragonfly ride. |
+
+## Pildoras · `pildoras`
+
+| Batch | Item | Initial finding | Current behavior and limits |
+| --- | --- | --- | --- |
+| 225 | 1 | Core found | The last germ seals the patient. No minimum drop count or automatic reseed. The expedition guardian still follows a campaign win. |
+| 225 | 2 | Partial | Hopping, division beside a cure, ice and two-hit armor. Behavior depends on color, level and position. |
+| 225 | 3 | Core found | Linked halves settle in waves. Multipliers and spoken counts reward cascades. Model probe constructs a double. |
+| 225 | 4 | Not located | The chart pairs a Spanish symptom with a color. Clearing that color first grants a wild dose. Selecting word batteries costs a life on error. |
+| 225 | 5 | Not located | Local clinic stars unlock a three-dose preview, wild doses and a recurring tricolor. Stored per browser. |
+| 225 | 6 | Not located | Rival uses a separate miniature bottle with its own surface and timer. A double cure or cascade sends junk. Accelerated check covers incoming attacks. |
+| 225 | 7 | Core found | Three germ kills charge a same-color row burst on the next dose. Charge persists between placements rather than expiring on a short timer. |
+| 225 | 8 | Not located | Spotted halves show a countdown. An unmatched half converts to a germ after five more landings. Model test covers expiry. |
+| 225 | 9 | Not located | Five bottle profiles include narrow entrances, wide chambers and shelves. Antibodies can reach isolated corners. |
+| 225 | 10 | Core found | Later levels and the ward invert together. Inlet changes ends, loose segments reverse and settle. Return at a safe landing after 15 active seconds. |
+| 225 | 11 | Partial | Level 5 and the final ward contain a two-by-two, three-hit king. Core changes, spawns, shake and forced rotations. |
+| 225 | 12 | Not located | Finishing within par adds a second clinic star and a spoken efficiency call. Chain finish within par adds a third. |
+| 225 | 13 | Partial | Epidemia continues spawning until loss or an optional exit after the lesson dose target. Direct probe exercises cash-out. |
+| 225 | 14 | Partial | Circle, triangle and square distinguish colors. Tap a piece to inspect. With a charged antibody, tapping a germ treats it instead. |
+| 225 | 15 | Partial | Three simultaneous ward bottles, shared flips, spreading infections and outbreak deadline. One full board plus three live miniatures. |
+| 150 | 1 | Partial | Clinic stars reward a physical cure, efficiency and a chain finish. High levels add rubble. Shared campaign accuracy stars are separate. |
+| 150 | 2 | Core found | Parte releases independently steered halves in succession. Direct checks land them in different columns. They share a dose count. |
+| 150 | 3 | Partial | Long falls crush and very long falls powder matching germs in the column. Also applies to freed halves. Height cue depends on speech availability. |
+| 150 | 4 | Core found | A cascade hunts a nearest same-color germ, with an animated antibody and Spanish color call. A separate earned manual antibody reaches buried targets. |
+| 150 | 5 | Partial | Color behaviors are previewed over the board and triggered by placements. Red moves, blue freezes and yellow spreads. |
+| 150 | 6 | Partial | The three ward charts name body parts. Untreated rooms worsen on an active timer. Switch at the inlet to avoid overlapping a new dose. |
+| 150 | 7 | Not located | Chains send junk. Removing a color can send a two-hit king if the rival bottle has room. The rival plays timed drops. |
+| 150 | 8 | Core found | Temperature affects fall rate. Thresholds call normal, caliente or fiebre alta. Successful cures cool the patient. |
+| 150 | 9 | Partial | Five or more in a run earn horizontal space up to ten columns for that bottle. Model checks the new column. |
+| 150 | 10 | Partial | The king prescribes red, blue, yellow. A wrong direct core strike can restore health. The model verifies healing and finishing all three cores. |
+
+## Cumbres de jade · `piramide`
+
+| Batch | Item | Initial finding | Current behavior and limits |
+| --- | --- | --- | --- |
+| 320 | 1 | Core found | Fragile stones marked Otra vez flip back on a return hop until all gold. Completed gold locks while collecting the last runes to avoid trapping the player. |
+| 320 | 2 | Partial | The violet ball hatches at the base. The serpent takes one hop for each move, including rapid inputs. A marked landing and directional sign preview its route. Spoken cues are spaced so the vocabulary broadcast can finish. |
+| 320 | 3 | Core found | Side discs fly to the top. The announced side grants armor. Luring an adjacent pursuer off the board earns six coins and a falling animation. Unrelated threats survive the trip. |
+| 320 | 4 | Partial | Limpio and Sucio undo completed stones. Catch the announced one first for three coins and four seconds of ice on its partner. The other first costs a life and the pair returns. Enemy contact does not mark a vocabulary item wrong. |
+| 320 | 5 | Partial | Wall climbers under Al revés signs traverse cube faces in alternating directions. Their claws, arrows, path indicators and row placement distinguish them from falling balls. |
+| 320 | 6 | Core found | Every third red ball carries a drawn star and calls La estrella. Catch it for a shield and two coins. Ordinary balls damage armor or health. |
+| 320 | 7 | Core found | Advanced boards require the green layer before gold. Premature second hops reset that stone. Completing the first phase locks the sequence so toggles cannot restart the entire phase. |
+| 320 | 8 | Partial | The peak tally speaks the remaining disc count, pays one per disc, four for saving both and two for a clean run. The tally shows each component and pays once after both gold and Spanish requirements. |
+
+## Pompas de luna · `pompas`
+
+| Batch | Item | Initial finding | Current behavior and limits |
+| --- | --- | --- | --- |
+| 320 | 1 | Core found | Inspected faster moon ascent, higher bounce and bonus ledge. Verified moon launch on touch. Moon armor is available on the bounce too. |
+| 320 | 2 | Core found | Fixture verified escaped prisoner becomes angry. Inspected visible rápido countdown and increased movement speed. |
+| 320 | 3 | Core found | Tested two-prisoner cargo chain and extra reward. Inspected escalating coins, accelerated fire and Spanish count cues. |
+| 320 | 4 | Core found | Inspected fire along the same ledge, water below and lightning across the row. The element traps reachable enemies and protects the active cargo from automatic selection. |
+| 320 | 5 | Partial | Distinct letter bubbles cycle independently of progress. Bounce on L then U then N then A. Tested incorrect order, repeats and a life refill. At full lives the prize is armor. |
+| 320 | 6 | Core found | Inspected 22-second pursuit, hurry cue, contact damage and reset on room change. |
+| 320 | 7 | Core found | Drawn apples and pears settle until the room changes. Shield fruit appears in the clear banner and the solver now pursues it. Other fruit grants coins. |
+| 320 | 8 | Partial | Burst a prisoner to launch it toward the moving guardian. Tested travel delay, color rejection, three matching hits and reinforcement spawning. Aim is assisted. |
+
+## Rayo Violeta · `rayo`
+
+| Batch | Item | Initial finding | Current behavior and limits |
+| --- | --- | --- | --- |
+| 320 | 1 | Core found | Catch alternating red spread and blue beam crates. The correct color restores full rank and hull. The wrong color changes family at minimum power and repeats the order. Touch tests cover wrong and correct grabs. |
+| 320 | 2 | Core found | Medals retain their original image. Matching the active radio doubles their value and extends the chain to nine seconds. Isolated scoring checks exercise both paths. |
+| 320 | 3 | Partial | ¡Bombas! now precedes two offset curtains with different safe lanes. Collect Bomba and use the right pad to erase fire. Tested timing, collection, bolt removal and charge consumption. |
+| 320 | 4 | Partial | A rotating gun keeps its Spanish tag through radio changes. Only a live match admits bullets or bomb damage. Mismatches flash an armor ring. Isolated checks cover pre-call and wrong calls. |
+| 320 | 5 | Core found | The spoken town sign still identifies the building hiding the fairy. The call waits for space between cargo cues. The fairy protects against projectiles. Reviewed in source. |
+| 320 | 6 | Partial | A fatal hull hit drops a visible rotating recovery pickup even at maximum altitude. The active radio word restores full power, the alternative gives partial power. Tested both catches. |
+| 320 | 7 | Core found | The named side core alone accepts fire. The second call replaces the first in the HUD and recovery logic. The center opens last. Each of 100 fixture flights checked both named phases. |
+| 320 | 8 | Core found | Rotation windows decrease from 1.535 seconds to 0.95 seconds. A missed crate repeats the same word and delays the fortress. Tested missed orders and flight beyond the original deadline. |
+
+## Vigías de la selva · `selva`
+
+| Batch | Item | Initial finding | Current behavior and limits |
+| --- | --- | --- | --- |
+| 320 | 1 | Core found | Inspected four openable moving weapon pods. Touch replaces the active gun. A match to the section call grants protection. |
+| 320 | 2 | Core found | Inspected the initial coat, barrier, timed blink and Spanish countdown. A pending vocabulary call takes priority. Tested the reserve after armor is spent. |
+| 320 | 3 | Core found | Fixed waterfall collision using the visible vertical position. Six landings, overhead fire and a crumbling foothold with an upward warning. |
+| 320 | 4 | Core found | Tested four hits advancing one corridor and decoy guards rushing the lane. A decoy attack is a physical hazard. |
+| 320 | 5 | Core found | Tested jump, prone and aim on both browsers. Inspected horizontal, diagonal and vertical vectors, prone fire and early signs. |
+| 320 | 6 | Partial | Explota starts a four-panel blast sequence with synchronized collision. Tracking turrets telegraph and fire a fan. Tested timed panel loss and three projectile vectors. |
+| 320 | 7 | Core found | Inspected tower opening and closing call transitions, cooldown on blocked fire and alternating spread and soldier attacks. All order slots now required for a clear. |
+| 320 | 8 | Partial | Tested the one-use ten-thousand-point checkpoint rescue and protection against a fall. Wrong vocabulary still costs a life. Deathless finishes get 2,500 points. Top three are for the current tab. |
+
+## La Serpiente Hambrienta · `serpiente`
+
+| Batch | Item | Initial finding | Current behavior and limits |
+| --- | --- | --- | --- |
+| 320 | 1 | Core found | Each fruit accelerates the clock. Verified the additional fifth-fruit step and Más rápido. |
+| 320 | 2 | Partial | La puerta shows length against the seasonal limit of six to eight. Verified transit and relocking on shedding. Drawing follows each rim separately. |
+| 320 | 3 | Core found | Moving fruit uses the chase cue and hops in the grid. Source inspection. |
+| 320 | 4 | Core found | Chili trades tail length for heat and speed. Tested a shed. |
+| 320 | 5 | Core found | Egg shows the timer. Verified the rival spawns when it expires. |
+| 320 | 6 | Core found | Checked both prohibited lane approaches and one legal entry. Signs mark the direction. |
+| 320 | 7 | Core found | Threading the tail pays points with the near-miss cue. Source inspection. |
+| 320 | 8 | Core found | Three orchards change spoilage and leaf cover. Verified spring audio and complete crossings through autumn. |
+
+## Simón Dice · `simon`
+
+| Batch | Item | Initial finding | Current behavior and limits |
+| --- | --- | --- | --- |
+| 320 | 1 | Core found | Spoken solos use picture pads. The fifth phrase rotates the assignments and the fixture checks the change. |
+| 320 | 2 | Core found | Slow and fast playback cues precede tempo changes. Listening quality still needs human review. |
+| 320 | 3 | Core found | Reverse phrases traverse the sequence from the end and pay extra on a clean return. |
+| 320 | 4 | Core found | The duet pairs a flash with a spoken pad in order. This uses the existing Spanish voice, without a second recorded narrator. |
+| 320 | 5 | Core found | Three perfect phrases grant protection. Solos and surge can also grant it. Breaking protection saves a physical error. Wrong Spanish still costs a life. |
+| 320 | 6 | Core found | The harmonized coda replays notes with spoken words. Literal singing would require a vocal recording. |
+| 320 | 7 | Partial | From phrase ten, faster steps, tightening ticks and the urgency cue drive the final return. |
+| 320 | 8 | Partial | A conductor calls each pad. Early or expired responses trigger a physical miss. A wrong pad during the beat is a vocabulary miss. The same note returns. |
+
+## Tuberías y Tortugas · `tuberias`
+
+| Batch | Item | Initial finding | Current behavior and limits |
+| --- | --- | --- | --- |
+| 225 | 1 | Core found | Turtles flip on a bump, crabs accelerate and reverse before the second hit, and a fly has intermittent safe landing windows. Each has its own sprite and warning. A shockwave bypasses the ordinary bump rules. |
+| 225 | 2 | Partial | Rocking accelerates as the timer runs out. A tick and spoken three, two and stand-up warnings are reserved for the target or final opponent to keep simultaneous timers intelligible. |
+| 225 | 3 | Core found | The player’s facing directs the kick. A sliding shell can clear unmarked enemies. A bank shot sends a visible impulse into the ledge above. |
+| 225 | 4 | Core found | The three panels show Uno, Dos and Tres. One or two charges buy a local shock, three flip the full active arena. Natural refill after five waves plus skill-based recharges. |
+| 225 | 5 | Partial | A rattling valve and translucent preview mark each arrival. A Spanish arrival call is requested before it emerges. Simultaneous events can compete for the audio channel. |
+| 225 | 6 | Core found | Alternating orange and green fireballs accelerate and bounce. A warning, sound effect and ¡Fuego! precede the hazard. Duck under a high bounce or jump over a low one. |
+| 225 | 7 | Core found | After five cleared waves, if another wave remains, a 20-second interlude puts eight ordered coins across three floors. Each lights up on its Spanish count. Finish early to bank charges. |
+| 225 | 8 | Partial | Frost spikes and an icy glaze signal longer braking. An ice wave and falling ice can both change the controls. Hielo and Resbala warn of the change. |
+| 225 | 9 | Core found | Later waves mix species, overlap pipe arrivals, add higher traffic and raise the speed. Rule and creature cues take priority over the general group announcement. |
+| 225 | 10 | Core found | The named creature has a faint ring. Its first clean kick grants a shield. Kicking an unmarked hazard never grades a word. A wrong marked choice costs one life and stays in play under the owner's learning rule, overriding the older free-miss request. |
+| 225 | 11 | Core found | Tap aliado for a second pilgrim. Throw the partner with jump. The partner can kick unmarked enemies and call Tú and Yo. It cannot complete a Spanish answer on the player’s behalf. |
+| 225 | 12 | Core found | A strength star appears on every third successful wave. Walk to it for 15 action seconds of wider bumps that reach the upper floor. |
+| 225 | 13 | Core found | The last remaining opponent accelerates and glows red with a spoken warning. Last-shell juggling and the pipe exit are available once marked answers are settled. |
+| 225 | 14 | Core found | Every 10,000 points earns a shock charge and a Spanish milestone call. A separate bank holds up to three surplus charges. |
+| 225 | 15 | Partial | Six named phases introduce the animals and storm. Titles repeat for the second set at higher levels. They identify a theme, not a promise that the wave contains only one species. |
+| 150 | 1 | Core found | Sliding shells bounce, briefly carry a rider and send a shock up after ricocheting. A third chained hit restores charge. Fast multi-hits queue numbers. Later events may interrupt speech. |
+| 150 | 2 | Partial | Spikes shatter on a lower surface, including the waterline. Laughing ghosts become solid, flies feint and crabs shed armor and accelerate. Enemy labels indicate state. Barefoot contact with spikes is hazardous. |
+| 150 | 3 | Partial | A late kick at less than 0.8 game seconds pays double. Three, two and stand-up have priority over chatter. Standing enemies hit on contact. |
+| 150 | 4 | Partial | Local, medium and arena shocks have separate costs. Three charges buy a time slowdown. Hit a side valve with a kicked shell to restore a charge. |
+| 150 | 5 | Partial | Lower valves lift incoming creatures during reverse flow. Edge exits route them to upper lanes. Warnings travel from the valve with a shadow before the arrival becomes dangerous. |
+| 150 | 6 | Partial | Accelerating fire, falling ice and directional gusts affect movement. Wind also slides stunned enemies. Element speech and signs foretell the change. |
+| 150 | 7 | Partial | Phasing ledges change the coin route. Only the glowing number counts. Extra time becomes reserve energy. The eight-step route is tested using only movement and jump at all ten speeds. |
+| 150 | 8 | Partial | Launch the ally from the player’s shoulders to strike the upper deck. Two nearby stunned enemies can trap a companion. Reach the indicated high or low rescue point for 1,350 points. |
+| 150 | 9 | Partial | Low gravity slows falls, darkness leaves eyes and essential word cards visible, and water lifts the kick line. Timed darkness breaks allow periodic visibility. |
+| 150 | 10 | Partial | A final kick can feed the side valve immediately. Hold up beneath the ledge to juggle up to three times while pipes rattle. Praise and points rise before the closing kick. |
+
+## El Túnel de Palabras · `tunel`
+
+| Batch | Item | Initial finding | Current behavior and limits |
+| --- | --- | --- | --- |
+| 320 | 1 | Partial | Flippers change lanes and reflect at open ends. Tankers release two children in different lanes. Lightning electrifies the full rail after a 1.55-second warning and spikers lay destructible thorns. Radio gives priority to learning calls. |
+| 320 | 2 | Partial | Hold the bottom button or down arrow for 0.85 simulation seconds. The flare grants triple fire and protection without refunding a clear. Only the named center-beam fuel hit reloads it. While goals remain two fuel pictures compete. After the goal a single bonus fuel pickup repeats an earned word. |
+| 320 | 3 | Core found | The falling ship collides earlier with long spikes. A collision breaks the spike and restarts the dive with hazard damage. Hondo and corto show the difference. The clock follows the actual 3.2-second descent. |
+| 320 | 4 | Partial | Rim chasers allow a reaction window and call pursuit direction. A full lap, an end-to-end run on the open V, or a point-blank hit escapes the chase. Crossing another threat may still hurt. |
+| 320 | 5 | Core found | Five named geometries alter lane count, sightlines and edge behavior. The later five reuse these outlines with different campaign backgrounds, wave size, timing and color. The opening call and tenth well audio were checked. |
+| 320 | 6 | Core found | Let the green heart reach the rim for health or a shield. Direct fire loses points and releases a Pulsar. Side fire cannot accidentally destroy the cargo. |
+| 320 | 7 | Partial | Stay centered on the named overheating rail for triple fire. Retained the existing longer 14-second power. Both ends of the open well now cover three distinct rails. |
+| 320 | 8 | Partial | A clean well with no clear opens a numbered gate for a harder well two positions ahead. It adds two graded deliveries, a fresh formation and further bonus coins in the same run. It does not unlock unrelated campaign progress. |
+
+## Vuelo del Ángel · `vuelo`
+
+| Batch | Item | Initial finding | Current behavior and limits |
+| --- | --- | --- | --- |
+| 320 | 1 | Partial | Breathing gates visibly change aperture and display abre or cierra above the pipe. The same phase drives motion and sign. A minimum gap keeps feather approaches reachable. |
+| 320 | 2 | Core found | Feathers drawn inside translucent columns travel in the same direction as the sube or baja force. |
+| 320 | 3 | Core found | A centrally threaded gold ring pays two coins once. En el centro introduces the precision challenge. The drum section prioritizes the count. |
+| 320 | 4 | Partial | After every ten gates a timed banner and recorded cue mark the change. The sky darkens, stars appear, the sun becomes a crescent and both pipe edges glow. |
+| 320 | 5 | Core found | A feather grants a shield and a wider opening. A translucent companion uses interpolated flight history one actual gate spacing behind the bird and stays for the next five gaps. |
+| 320 | 6 | Partial | Cracks mark fragile pipes. One light brush breaks the edge and recenters the bird. Deeper impacts or a second brush cause damage. A stone impact consumes a shield or a life. |
+| 320 | 7 | Partial | The middle section aligns the gates to two beats per opening. The first four beats call Uno through Cuatro. The drum has its own sound and visual pulse. On-beat flaps widen the next approaching gap by 19 on each side. |
+| 320 | 8 | Core found | Bronce, Plata and Oro at ten, twenty and thirty appear with the best gate count. Medal calls play on ranked crashes and on the final approach. Best is per running app session. |
+
+## Zona celeste · `zona`
+
+| Batch | Item | Initial finding | Current behavior and limits |
+| --- | --- | --- | --- |
+| 320 | 1 | Partial | Separate gold bomb button keeps the aircraft on course. Drag-release and Space remain. The radio names one of four drawn types for double base points. Verified stationary double and 100 touch cases including steering and order recovery. |
+| 320 | 2 | Core found | Tested a hidden ruin restoring a life. The debajo call has a supplementary visual hint. Voice volume is shared with all radio cues. |
+| 320 | 3 | Core found | Tested a blocked strike and the three-second opening on ahora. The exit no longer covers a living core. |
+| 320 | 4 | Core found | Inspected rotating gun tracking and tested matching strikes cancelling fire. Wrong orders no longer give points, clearance or a shield. |
+| 320 | 5 | Core found | Inspected current displacement applied to both bomb and sight with direction labels. Compensated by solver in the second sector. |
+| 320 | 6 | Core found | Inspected rotating plates, collision and the five-point, one-coin gap. The entre sign precedes the crossing and audio plays on success. |
+| 320 | 7 | Core found | Verified the wingman selects the matching installation type and inspected the visible attack trail. Wingman cannot take a pending word. |
+| 320 | 8 | Partial | Tested estrecho and ancho before contraction and reopening. Depth markers show incoming limits. Maximum inset increases with level. |

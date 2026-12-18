@@ -1,6 +1,33 @@
 # Builder B review of the 15 transferred games
 
-**Latest checks** · See [all ten levels and the changes by game](ARCADE-REGRESSION.md). No new voice lines.
+## All 55 games · historical review
+
+[The game-by-game index](ARCADE-695.md) covers all 320 + 225 + 150 suggestions, each keyed to its original list and number. The baseline marked 271 partial and 51 missing. The index records an implementation or adaptation for each of those 322, and a review of the other 373. This is a mapping of behavior. One successful campaign cannot verify every feature, optional mode or requested artistic detail.
+
+The first combined sweep after individual reviews produced 2,197 wins in 2,200 attempts. Two Pompas runs lost in combat. Columnas lost a tower run. Targeted repeats also exposed the early Columnas finish after rescue. The next combined sweep won all 2,200 attempts. One Nieve run took 92 seconds. The final timing adjustment and focused results appear at the end of this report. Original failures remain in the evidence package.
+
+After the Nieve adjustment the full run reached all Spanish goals and completed the guardian in 2,200 of 2,200 campaigns. All 550 random input checks and 550 recovery checks passed. The 550-row results sheet preserves that build, including the 98-second Flipper run. Only Flipper changed afterward. Its follow-up covers every level again with both seeds, plus all ten input and ten recovery checks. The verification package keeps the original runs and the follow-up in separate files.
+
+The text of every entry in the review matched the corresponding uploaded list. The package includes a source check with a hash of each list and each request. The static build passed with the missing-voice override. The requested TypeScript filter returned no source errors. Unfiltered TypeScript reported 22 diagnostics in qa-tmp, scripts/sim-srs.ts and the server entry files.
+
+### How to reproduce
+
+- Run `npx tsc --noEmit 2>&1 | grep '^src/'` and build with `ALLOW_MISSING_VOICE=1 bash scripts/build-static.sh`. Restart a local server on port 8123 from dist-quest after the build. The source filter was clear. There are still 22 diagnostics in qa-tmp, scripts/sim-srs.ts, serve.ts and vercel-entry.ts.
+- Run `scripts/qa/audit-stages.cjs` under Node with SEED=18129, then WIDE=1 and SEED=34691. Both runs include desktop Chromium. The first uses portrait WebKit, the second landscape WebKit. Each uses a fixed simulation clock. Level ten requires all three guardian phases. First attempts are retained. The same seed may produce a different playthrough because the browser and narration also change timing.
+- Run `scripts/qa/audit-freeplay.cjs` for short random keyboard and pointer input and `scripts/qa/audit-recovery.cjs` for WebKit taps, controlled hazard damage, a wrong answer on the same tick as another hit, word return, assisted play, loss and retry. The controlled checks use a disposable profile.
+- Run `scripts/qa/check-pilgrimage.cjs`, the game-specific checks and `BROWSER_AUDIO=1 node scripts/qa/check-game-cues.cjs`. The two engines decoded all 938 fixed cues. This excludes unrecorded vocabulary, sound quality and overlap judgments. The inventory in the individual notes includes earlier draft lines.
+
+### Handback limits
+
+There are 550 location names and 550 power names. The expedition layer uses ten biome families, ten bonus effects and twenty action types. The 150 regular guardians recur across campaigns. The 55 final guardians have distinct names, move sequences and profiles. Individual games also have their own mechanics. Unique names alone do not establish visual variety.
+
+The mobile preview opened all 550 levels on both browser engines. The 55 rotation checks kept their sessions. In rapid repeated WebKit rotations, Cápsulas sometimes needed another 68–101 ms after the initial 110 ms sample to finish resizing. This needs real-device confirmation. There was no physical iPhone session or instrumentation to certify sustained 60 fps or zero allocation. Some draw paths still create temporary arrays.
+
+Adaptations include visual direction rings paired with repeated speech in Deletrea, a single narrator and spoken melody in Simón, and board-specific bridge placement in Conecta. See [voice requests](REQUESTS-B.md). Human review of fun, thumb reach and spoken clarity remains open. Builder A can review each game separately on games-b-review.
+
+## Earlier checks
+
+**Previous checks** · See [all ten levels and the changes by game](ARCADE-REGRESSION.md). No new voice lines.
 
 **Engagement review** · All fifteen are included in the [55-game playtest](ENGAGEMENT-A1.md). That report distinguishes simulated wins from open player checks.
 
@@ -871,3 +898,11 @@ The route now waits for all word charges even after rescue. An exposed fifth pri
 One of four level-one runs in the combined check took 92 seconds. The other three took 83–87. Five static victory banners each held the game for 1.45 simulation seconds. Trim only the four intermediate banners at level one, preserving the weather, the full optional vault window, five fights, listening time and final celebration.
 
 Reduced the intermediate banner to 0.68 simulation seconds at level one. Twenty-six level-one measurements ranged from 77 to 83 seconds. All 60 campaign runs, 20 additional timing runs, 100 control cases, the seven fixture groups and three real-time audio probes passed. The fresh bot finished 3/3 in 77 seconds. No new speech.
+
+### Flipper timing audit
+
+The combined check after Nieve finished all goals but one level-one Flipper table ran to 98 seconds. Earlier samples ranged from 48 to 86 seconds. The long run spent 96 seconds on the table before the guardian. I kept all eight banks and spoken orders and reduced only the first level from five to four lights per bank.
+
+After tuning, all 100 full campaign attempts and 20 extra level-one attempts passed. The 30 level-one samples in those runs ranged from 44 to 69 simulation seconds. Three fresh-page bots with normal mouse events finished 3/3 in 91, 48 and 58 seconds of wall time with no page errors. The 30–90 second target remains a range to aim for. At least one real-time bot ran over it. I kept the eight banks so the player still has to work the flippers after earning the word goals. All 100 two-browser control probes and three launch and audio checks passed. No changes to spoken lines.
+
+The exported preview opened ten levels per game in each browser. All 65 WebKit rotation sequences kept the session and returned to bounds, including ten additional Cápsulas runs. In the last run Cápsulas took 93 ms beyond the first sample on one rotation. Both browsers displayed the 695 entries, 322 flags and 51 previously missing items in the review tool.
