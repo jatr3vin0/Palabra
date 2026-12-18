@@ -23,9 +23,9 @@ async function scenario({ level, mode }) {
     calls.push(r.target.es);
     return r;
   };
-  c.say = (t) => {
+  c.say = (t, ...args) => {
     heard.push(t);
-    say(t);
+    say(t, ...args);
   };
   const check = (b, msg) => {
     if (!b)
@@ -98,7 +98,37 @@ async function scenario({ level, mode }) {
   snap("start");
   const first = d().supply.target.es;
   check(first, "call");
-  if (mode === "jump") {
+  if (mode === "ride" || mode === "thaw") {
+    fire("down", 651, 925);
+    const rival = d().foes[1];
+    until(() => rival.snow === rival.max, 250);
+    fire("up", 651, 925);
+    snap("frozen");
+    if (mode === "thaw") {
+      until(() => rival.thaw < 1.1);
+      snap("crack");
+      until(() => rival.angry);
+      check(rival.snow < rival.max, "thaw");
+    } else {
+      fire("down", 210, 925);
+      until(() => rival.x - d().hero.x < 61, 100);
+      fire("up", 210, 925);
+      tick(16);
+      tap(651, 925);
+      check(d().mount > 0, "kick");
+      tap(531, 925);
+      tick(4);
+      check(d().riding, "mount");
+      snap("ride");
+      until(() => d().gate, 200);
+      check(d().vault > 0 && d().shield && heard.includes("La puerta"), "gate");
+      snap("gate");
+      tap(531, 925);
+      tick(3);
+      check(!d().riding && d().hero.vy < 0, "jump off");
+    }
+    check(!c.progress && !c.wrong, "physical interaction graded");
+  } else if (mode === "jump") {
     tap(531, 925);
     tick(23);
     check(d().hero.y < 800, "jump");
@@ -114,7 +144,7 @@ async function scenario({ level, mode }) {
     check(mode === "left" ? d().hero.x < 330 : d().hero.x > 390, "walk");
   } else {
     const idx = d().supply.options.indexOf(d().supply.target);
-    const b = d().boxes[idx];
+    const b = d().boxes[mode === "retry" ? 1 - idx : idx];
     for (let i = 0; i < 240 && c.progress === 0 && !c.wrong; i++) {
       const h = d().hero,
         dx = (h.y > 537 ? 360 : b.x) - h.x;
@@ -122,7 +152,20 @@ async function scenario({ level, mode }) {
       if (h.y > 405 && Math.abs(h.vy) < 5) tap(531, 925);
       tick(4);
     }
-    check(c.progress === 1 && !c.wrong && d().boost > 0, "crate");
+    if (mode === "retry") {
+      check(
+        c.wrong === 1 && !c.progress && c.lives === 2 && d().boost <= 0,
+        "wrong crate",
+      );
+      snap("wrong");
+      until(() => d().supply, 300);
+      check(d().supply.target.es === first, "lost order");
+      check(
+        c.lives === 2 && c.wrong === 1 && !c.progress,
+        "damage before retry",
+      );
+      snap("repeat");
+    } else check(c.progress === 1 && !c.wrong && d().boost > 0, "crate");
   }
   snap("result");
   return {
@@ -153,7 +196,7 @@ async function scenario({ level, mode }) {
         Object.assign(__quest.save(), { stage: 2, gender: "boy" });
       });
       for (const mode of (
-        process.env.MODES || "jump,fire,left,right,crate"
+        process.env.MODES || "jump,fire,left,right,crate,ride,thaw,retry"
       ).split(",")) {
         for (let level = 1; level <= 10; level++) {
           const { shots, ...result } = await p.evaluate(scenario, {

@@ -743,14 +743,14 @@ Each row refers to the batch size and original item number in the owner’s thre
 
 | Batch | Item | Initial finding | Current behavior and limits |
 | --- | --- | --- | --- |
-| 320 | 1 | Core found | Marked rolls produce flight. Three consecutive impacts increase coins, announce the chain and call the potion color. Tested a three-enemy chain. Cue calls and actual first-crate playback were checked separately. |
-| 320 | 2 | Core found | Full snow expires into angry pursuit. A late crack warns ¡Se derrite! and the ring shrinks. The shield test waits through the thaw. |
+| 320 | 1 | Core found | Each impact pays increasing coins and leaves its own potion. A marked roll drops green flight. A three-enemy chain calls the color once, Dos on the second hit and ¡Tres seguidos! on the third. Checked three drops and repeat collection. |
+| 320 | 2 | Core found | A frozen enemy visibly cracks as ¡Se derrite! warns of the thaw. The countdown then ends in angry pursuit. All ten levels tested for thaw. Level one audio checked against the clip started before the thaw. |
 | 320 | 3 | Core found | The slowed walk and the fully frozen state still use lento and congelado. Reviewed the partial and full thresholds. |
-| 320 | 4 | Core found | Red speeds movement, blue adds snow, yellow lengthens range and green allows airborne jumps. Checked the marked green drop and reviewed all four branches. |
-| 320 | 5 | Partial | Press Jump immediately after a kick or land on a rolling ball. Riding through La puerta opens the lower vault for nine seconds. The player must reach the star for the five coins. Checked all ten levels. |
-| 320 | 6 | Partial | Bury a boss three times. Escape windows shrink on each burial. Viento predicts an arcing leap, Granizo a three-shot fan and Tormenta reinforcements or a rush at capacity. Tested the three attacks and the thaw windows separately. |
-| 320 | 7 | Core found | Gravity and horizontal momentum carry rolls to lower shelves. The edge signs remain. Reviewed fall and landing calculations. |
-| 320 | 8 | Partial | Freezing the penguin calls Detrás del pingüino. Its wider barrier earns protection on the first block and extends its freeze. Other ice still blocks direct impacts. Checked the named shield and subsequent thaw. |
+| 320 | 4 | Core found | Red speed, blue strength, yellow range and green airborne jumps now work together. Each color has its own timer and a drawing of a flask. A duplicate adds three seconds up to twelve. All four effects and expiry tested together. |
+| 320 | 5 | Partial | Kick and press Jump to mount, ride through La puerta and jump off or drop to reach the star in nine seconds. The five coins require a dismount. Browser checks cover the kick, ride, gate and jump on ten levels. Isolated tests cover payment once. |
+| 320 | 6 | Partial | Three burials shorten escape time. A radio countdown precedes Viento leaps, Granizo volleys and Tormenta reinforcements. Attack order changes by level and room. Wounded final bosses on levels seven to ten fire five hailstones. Delayed calls, a silent timeout and interrupted forecasts tested. |
+| 320 | 7 | Core found | Borde marks the actual open side of each shelf. An isolated roll carried its speed off each of thirty edges and landed below. The floor has no false drop sign. |
+| 320 | 8 | Partial | The penguin now has a distinct silhouette before freezing. Detrás del pingüino marks a wider barrier. A hit flashes the shield, extends the freeze and grants protection. After thaw the same trajectory passes through. Both outcomes tested. |
 
 ## Parejas de la Memoria · `parejas`
 
