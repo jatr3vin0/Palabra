@@ -211,7 +211,7 @@ export const lessons = {
     "Crossing letters help the next street. Complete the grid and press Check.",
   ],
   ahorcado: [
-    "Pick letters to build a bridge before the water rises.",
+    "Jump to letters. Look for words with the same ending.",
     "Spell the missing word",
     "Correct consonants earn coins for vowels. Wrong guesses cost rope. Cross to rescue the traveler.",
   ],

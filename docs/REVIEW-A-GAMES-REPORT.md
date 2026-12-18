@@ -714,3 +714,13 @@ Three grids share cells and pay for crossing cascades, with ink, shop prices and
 The market, farm and fortress now have picture landmarks. Tap one to walk there and hear the clue. Solving a street colors its building, and the completed district stays visible while the gate opens. Text-only vocabulary gets a meaning sign. Kept the rising shop price, ink recovery, crossing bonus and locked final center. Checking an unfinished locked grid now redirects to the branch.
 
 No new spoken lines. Seven fixtures including 100 mixed grids, 60 campaign runs, 100 pointer cases, three preview sizes and the fresh bot at 3/3 in 60 seconds passed. The scene follows the learner’s available words, which may span several categories. Very long entries still need physical phone legibility checks.
+
+### El Ahorcado Amable pre-change audit
+
+Letter jumps, timed water, vowel purchases and a two-rope gamble are present. The traveler slides to a fraction of letters shown and automatically recovers after a miss. The word ending can switch unpredictably and failed words are excluded from the next draw. A flood can grade a word wrong. Test a continuous rescue across spans, intentional family selection, the hidden final clue, pricing, replay, failure costs and water separately.
+
+### El Ahorcado Amable results
+
+A completed crossing leaves a span, doubled for an early whole-word solve. The traveler loses ground until the next good jump. Kept the rope price for audio and the consonant economy. Family selection now looks for a shared ending across the whole route and hides the clue at the last crossing. Small pools may only support a one-letter ending. Water loss is physical. Either loss repeats the word.
+
+No new spoken lines. Seven fixtures including 100 mixed bridges, 60 campaigns, 100 pointer cases and three preview sizes passed. All 20 forced spelling losses cost a single life, then the same word could be solved. Fresh bot 5/5 in 60 seconds with no page errors. Physical thumb comfort and narration quality still need human review.
