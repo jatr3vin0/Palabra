@@ -446,9 +446,15 @@ export function crystalDuel(c: GameCtx) {
       foeHit = 0.45;
       ouch = 0.5;
     }
-    if (chain > 1) {
+    if (dst && chain > 1) {
+      // Put the earned call ahead of the shape commentary. Opposing
+      // cascades still attack but cannot claim the player's praise.
+      const praise = chains[Math.min(chain, 4)];
+      if (!calls.includes(praise)) {
+        if (calls.length >= 5) calls.pop();
+        calls.unshift(praise);
+      }
       speak(moves[Math.min(chain, 4) - 1]);
-      speak(chains[Math.min(chain, 4)]);
       banner(chains[Math.min(chain, 4)]);
       c.sfx(chain > 2 ? "win" : "good");
     }

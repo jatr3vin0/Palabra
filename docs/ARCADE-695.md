@@ -336,7 +336,7 @@ Each row refers to the batch size and original item number in the owner’s thre
 | 225 | 5 | Partial | A Spanish-only target takes over scoring for 20 game seconds. Other colors still disappear. The word charge earns its own small bonus separately. Timed mode starts the first flash early. |
 | 225 | 6 | Not located | A CPU cycles and lands in a second well. Both players send gray stones. Only a matching adjacent line cracks the labeled stone through ordinary play. A lane blast can demolish it. |
 | 225 | 7 | Partial | The two buttons apply opposite rotations with one input each. A three-chain earns Salto to cross a high barrier once. Drag, keyboard and hold remain. |
-| 225 | 8 | Partial | A high stack starts an accelerating rhythm using the existing sound effects. Ten seconds of danger push a row from below. No separate looping music track was added. |
+| 225 | 8 | Partial | High stacks start an accelerating eight-note lead over alternating bass notes. Ten seconds in danger trigger ¡Sube! and a rising row. Dropping below the line silences the music. |
 | 225 | 9 | Partial | A projected board runs the same scan as a landing. The guide outlines complete runs and blast cells. The warned trickster adds a fake forecast once. |
 | 225 | 10 | Core found | Ice rejects lines until a neighboring clear thaws it. Ice can also shatter under a blast. The next gravity scan can immediately use thawed pieces. |
 | 225 | 11 | Partial | Fuses count down in active game time, speak three through one and hit a 3 by 3 area. Clearing the bomb by a match first prevents its detonation. |
@@ -346,7 +346,7 @@ Each row refers to the batch size and original item number in the owner’s thre
 | 225 | 15 | Not located | Torre and campaign level ten bury five session items under colored pairs. A second or later wave must match the buried jewel itself. Six floor advances end an unfinished excavation. |
 | 150 | 1 | Core found | Both rotation directions count toward three. The third input starts slowdown and charges the bottom color for a board-wide clear. The old lane blast is retained. |
 | 150 | 2 | Core found | Diagonals pay triple and draw a spectrum trail. The first eligible jewel along each extension changes hue. A clear with no eligible destination colors the next stack. Direction lines go to the radio. |
-| 150 | 3 | Core found | Wave two shakes loose new jewels away from protected tower lanes. Three tilts and shifts the well one lane after a warning and earns a jump. Four starts rain. Exacto excludes random rain. |
+| 150 | 3 | Core found | Wave two drops jewels in distinct safe lanes outside the cascade and protected towers. Three warns before shifting the well sideways and earns a jump. Four starts rain. Exacto excludes random rain. |
 | 150 | 4 | Partial | Magic also seeds pictures and prepares the next piece using the weakest hue from this run. Weakness uses recent misses associated with the active hue and prior successful matches. It is not a persistent SRS color ranking. |
 | 150 | 5 | Not located | Matching IDs on a line can clear three pictures even across different colors. Matching the picture and hue together doubles the score. Word audio is requested on the clear. |
 | 150 | 6 | Not located | Versus stones are announced by count. Third-wave attacks contain a five-second gold stone. An on-time adjacent counter returns six. The rival can return a gold counter as well. |
@@ -591,7 +591,7 @@ Each row refers to the batch size and original item number in the owner’s thre
 | 225 | 6 | Partial | Spend at 2, 5 or 9 charge for three attack sizes. Timed counters add a shield. Direct charge probes check that meter value is consumed. |
 | 225 | 7 | Partial | Each level has a rival attack driven by drops or meter. A flame row burns columns until the fire crystals are gone. |
 | 225 | 8 | Core found | Once per match, crossing row ten slows fall, enables a blast radius and starts a heartbeat. Uses the longer ten-second version. There is no global soundtrack mute. |
-| 225 | 9 | Partial | Chain count, ordinal and praise calls accompany escalating visual impact and distinct sound effects. No separate pitch-shifted narrator tracks. |
+| 225 | 9 | Partial | Player chains raise ¡Doble!, ¡Triple! and ¡Increíble! by one, two and three semitones through Web Audio. Slow playback is preserved. Rival chains cannot trigger player praise. Fallback speech retains its default pitch. |
 | 225 | 10 | Partial | Incoming stairs, wall, checkerboard, tower and ring use different collision footprints and warnings. Model coverage checks shapes. |
 | 225 | 11 | Core found | Hold consumes one counter even through a shield. Holding twice before landing is rejected. The direct hold test watches thaw begin. |
 | 225 | 12 | Not located | Rayo is a 30-second rising-stack intermission between tournament matches and can also be selected before a normal duel. Overflow ends it early with reduced reward. |

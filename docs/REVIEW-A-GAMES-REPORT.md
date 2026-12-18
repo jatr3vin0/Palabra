@@ -10,6 +10,12 @@ After the Nieve adjustment the full run reached all Spanish goals and completed 
 
 The text of every entry in the review matched the corresponding uploaded list. The package includes a source check with a hash of each list and each request. The static build passed with the missing-voice override. The requested TypeScript filter returned no source errors. Unfiltered TypeScript reported 22 diagnostics in qa-tmp, scripts/sim-srs.ts and the server entry files.
 
+### Cascade and audio follow-up
+
+- Columnas (225/8, 150/3). The danger music builds over ten seconds until the floor rises. A double drop into one lane could combine the last two waves of a four-chain and suppress rain. Falling bonus jewels now use distinct lanes away from the active clear and buried words, avoiding immediate matches. Reproduced before the change and retested on all ten levels in Chromium and WebKit with `MODES=collision node scripts/qa/check-columnas.cjs`. All 20 forced cases and 480 existing interactions passed.
+- Gemas (225/9). Only a player cascade earns the rising chain call. The rival still attacks. Existing recordings gain one, two and three semitones through Web Audio. Fallback speech uses ordinary pitch. All 200 interaction checks passed.
+- Each game passed 60 guided campaigns across levels 1–10. `node scripts/qa/check-puzzle-sound.cjs` checks browser audio events for high stacks, mute, relief, floor warnings, reward pitches and slow playback with seeded positions. This measures playback parameters, leaving perceived clarity on a phone for listening tests. No new spoken text.
+
 ### How to reproduce
 
 - Run `npx tsc --noEmit 2>&1 | grep '^src/'` and build with `ALLOW_MISSING_VOICE=1 bash scripts/build-static.sh`. Restart a local server on port 8123 from dist-quest after the build. The source filter was clear. There are still 22 diagnostics in qa-tmp, scripts/sim-srs.ts, serve.ts and vercel-entry.ts.

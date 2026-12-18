@@ -272,7 +272,7 @@ export function guided<S extends Scene>(
   // Keep speech, controls and the reward clock running during the short recovery.
   let recovery = 0,
     milestone = 0;
-  const radio = gameRadio((text) => say.call(c, text));
+  const radio = gameRadio((text) => say.call(c, text), id === "gemas");
   let current: Round | undefined,
     calling = false,
     protectedFor = 0,
