@@ -134,7 +134,7 @@ The transferred games aventura, carrera, deletrea, frases, parejas, conecta, ban
 
 | id | status | notes |
 |---|---|---|
-| capsulas | bot-pass | 5/5 in 84s · Brake, mouth, missile lock and 50 high-speed routes |
+| capsulas | bot-pass | 5/5 in 81s · Returning cargo, fire control, twin gates and 110 arena entries |
 | defensor | bot-pass | 3/3 in 82s · Rescue retry, ridge flight, mutant words and Pulso drops |
 | justa | bot-pass | 3/3 in 75s · Ordered egg flights, triple payout and rescue |
 | piramide | bot-pass | 3/3 in 55s · Serpent warnings, corner jumps, frozen partner catches and disc rewards |

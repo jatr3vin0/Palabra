@@ -2,7 +2,7 @@ import { horizon } from "./horizons";
 import { onSurge } from "./surge";
 import { guided, cue, effect, powerName, showRoute } from "./coach";
 import { thumbs, axes } from "./thumbs";
-// The cavern, checkpoint and guardian have no dependency on words or lesson progress.
+// Movement continues through cargo calls, checkpoints and the guardian.
 import { T } from "../spoken";
 import { clamp } from "../draw";
 import type { GameCtx, GameDef, Pt, Round } from "../engine";
@@ -36,6 +36,12 @@ const routes = [
   [0, -1, 1, -1, 1, -1, -1, 1, 0],
 ];
 const MAX = 6;
+const sides = [-1, 1],
+  spreadDirs = [-1, 0, 1],
+  forward = [0];
+const basalt = ["#191b38", "#292448", "#171933", "#33224a"];
+const tiers = ["", "", "#49ebff", "#c997ff", "#ffc44b"];
+const markers = [{ hl: 0 }, { hl: 1 }];
 type Enemy = {
   x: number;
   y: number;
@@ -58,6 +64,7 @@ type Bolt = {
   wall?: number;
   lock?: Enemy;
   tag?: boolean;
+  nose?: boolean;
 };
 type Cell = { x: number; y: number; vy: number };
 function label(
@@ -99,9 +106,15 @@ export function flight(c: GameCtx, radio = false) {
     respawn = 0,
     immune = 2.5,
     armor = 2;
-  // Couriers weave through the canyon. The cargo call is optional. Flying
-  // straight past both couriers never stops the world or counts as an answer.
-  let repeatCargo = 0,
+  // Flying past both couriers recirculates their order without grading it.
+  let resupply = false,
+    gateDelay = 0,
+    gateRadio = 0,
+    gunsOn = true,
+    returning: Round | undefined,
+    bonusRescue = false,
+    replayed = false,
+    repeatCargo = 0,
     delivery: Round | undefined,
     dispatch = 3.25,
     wingTime = 0,
@@ -124,7 +137,7 @@ export function flight(c: GameCtx, radio = false) {
     called = 1,
     slow = 0,
     locked = false,
-    shutter = 0,
+    rebounds = 0,
     reform = 0,
     cracks = 0,
     ringKills = 0,
@@ -155,19 +168,35 @@ export function flight(c: GameCtx, radio = false) {
     boost -= dt;
     wrong -= dt;
     if (!radio) return;
-    if (distance >= END) {
-      delivery = undefined;
+    if (distance >= END && !resupply) return;
+    if (resupply && c.progress >= c.goal) {
+      gateDelay -= dt;
+      if (gateDelay <= 0) startGate();
       return;
     }
     if (!delivery) {
       dispatch -= dt;
       if (
         dispatch > 0 ||
-        distance > END - 590 ||
+        (!resupply && distance > END - 590) ||
         (c.progress >= c.goal && recovery <= 0)
       )
         return;
-      signal = delivery = c.round(2);
+      // A checkpoint rescue after quota reuses the last earned order.
+      // It restores equipment without generating an extra word grade.
+      bonusRescue = c.progress >= c.goal && !!echo;
+      const back = bonusRescue ? echo : returning;
+      returning = undefined;
+      if (back) {
+        signal = delivery = back;
+        c.setPrompt({
+          say: back.target.es,
+          es: back.target.es,
+          emoji: back.target.emoji,
+        });
+        c.say(back.target.es);
+      } else signal = delivery = c.round(2);
+      replayed = false;
       repeatCargo = 2.1;
       couriers[0].x = Math.max(765, x + 365);
       couriers[1].x = couriers[0].x + 200;
@@ -175,7 +204,10 @@ export function flight(c: GameCtx, radio = false) {
     // Call once at launch, then repeat only if the cargo is still approaching.
     if (repeatCargo > 0 && (repeatCargo -= dt) <= 0) {
       const target = couriers[delivery.options.indexOf(delivery.target)];
-      if (target.x > x + 80) c.say(delivery.target.es);
+      if (target.x > x + 80) {
+        replayed = true;
+        c.say(delivery.target.es);
+      }
     }
     for (let i = 0; i < delivery.options.length; i++) {
       const p = couriers[i];
@@ -185,7 +217,8 @@ export function flight(c: GameCtx, radio = false) {
       if (Math.hypot((x - p.x) * axes(c).wide, y - p.y) >= 74) continue;
       const w = delivery.target,
         ok = delivery.options[i] === w;
-      c.answer(ok, x, y, undefined, !ok);
+      if (!bonusRescue) c.answer(ok, x, y, w, !ok);
+      else if (!ok) c.hurt(x, y);
       c.setPrompt({ say: w.es, es: w.es, en: w.en, emoji: w.emoji });
       if (ok) {
         bank = (bank % MAX) + 1;
@@ -218,20 +251,21 @@ export function flight(c: GameCtx, radio = false) {
             "Lento   ·   Catch to trim speed, dodge to keep it",
           );
         }
-        immune = 1.9;
+        immune = Math.max(immune, 1.9);
         armor = 2;
         c.fx.burst(x, y, "#a0ffe9", 14);
       } else {
         wrong = 2.5;
         tier = 1;
         boost = 0;
-        immune = 2.65;
+        immune = Math.max(immune, 2.65);
         streak = 0;
         // The guided answer already debits the missed cargo once.
         c.fx.burst(x, y, "#ff8a39", 22);
       }
       delivery = undefined;
-      dispatch = level === 1 ? 2.1 : 3.6;
+      dispatch = resupply || level === 1 ? 2.1 : 3.6;
+      if (resupply && c.progress >= c.goal) gateDelay = 1.8;
       return;
     }
     if (couriers[delivery.options.length - 1].x < -92) {
@@ -248,6 +282,7 @@ export function flight(c: GameCtx, radio = false) {
         en: delivery.target.en,
         emoji: delivery.target.emoji,
       });
+      if (!bonusRescue) returning = delivery;
       delivery = undefined;
       dispatch = 1.7;
     }
@@ -273,6 +308,7 @@ export function flight(c: GameCtx, radio = false) {
   const trail = Array.from({ length: 90 }, () => ({ x, y }));
   let tail = 0,
     trailClock = 0;
+  const installedGear = [false, false, false, false, false, false];
   const gear = ["»", "➤", "⋗", "ϟ", "✦", "⬡"];
   const route = (section: number) => routes[(level - 1 + section * 3) % 10];
   function centre(wx: number) {
@@ -309,6 +345,8 @@ export function flight(c: GameCtx, radio = false) {
     return centre(gateX(n)) + Math.sin(t * (1 + n * 0.26) + n) * 47;
   }
   const bossY = () => 562 + Math.sin(cycle * 0.96) * 136;
+  const portY = (index: number) =>
+    562 + (index ? 1 : -1) * (128 + 25 * Math.sin(1.9 * cycle));
   const exposed = () => cycle % 5.2 > 1.45 && cycle > 2;
   function steer(X: number, Y: number) {
     // The hull, not the old portrait camera, sets the left and right limits.
@@ -364,8 +402,22 @@ export function flight(c: GameCtx, radio = false) {
     boost = 0;
     respawn = 1.05;
   }
+  function startGate() {
+    resupply = false;
+    gateRadio = 3.2;
+    gunsOn = true;
+    cycle = storm = reform = 0;
+    bolts.length = 0;
+    locked = false;
+    if (radio) {
+      cue(c, "Shoot the matching gate");
+      signal = c.round(2);
+    }
+  }
   function resume() {
+    if (delivery && !bonusRescue) returning = delivery;
     delivery = undefined;
+    gunsOn = true;
     dispatch = 0.22;
     recovery = 6.9;
     saved = escort;
@@ -393,10 +445,19 @@ export function flight(c: GameCtx, radio = false) {
     if (distance === END) {
       core = coreMax;
       cycle = storm = 0;
+      if (resupply && c.progress >= c.goal) startGate();
+      else if (!resupply && signal) c.say(signal.target.es);
     }
   }
-  function fire(X: number, Y: number, dx: number, dy: number, bad = false) {
-    bolts.push({ x: X, y: Y, dx, dy, bad });
+  function fire(
+    X: number,
+    Y: number,
+    dx: number,
+    dy: number,
+    bad = false,
+    nose = false,
+  ) {
+    bolts.push({ x: X, y: Y, dx, dy, bad, nose });
   }
   function spawn() {
     const section = Math.floor(distance / SPAN),
@@ -495,7 +556,7 @@ export function flight(c: GameCtx, radio = false) {
         230 * Math.sin(angle + k * 0.36),
         true,
       );
-    storm = exposed() ? 1.53 : 1.18;
+    storm = resupply ? 2.9 : exposed() ? 1.53 : 1.18;
   }
   function tick(dt: number) {
     if (c.over) return;
@@ -595,12 +656,16 @@ export function flight(c: GameCtx, radio = false) {
       if (checkpoint < END)
         c.fx.popup(360, 418, "◆ " + (checkpoint / SPAN + 1), "#76ffda");
       if (checkpoint === END) {
-        if (radio) {
-          cue(c, "Shoot the matching gate");
-          signal = c.round(2);
+        resupply = radio && c.progress < c.goal;
+        if (resupply) {
+          dispatch = 0.45;
+          recovery = 0;
+          gunsOn = true;
+          effect(c, "guide", 0, 0, "Shields up · Catch the remaining cargo");
+        } else {
+          delivery = returning = undefined;
+          startGate();
         }
-        shutter = 0;
-        locked = false;
         enemies.length = bolts.length = 0;
         steer(x, y);
       }
@@ -646,31 +711,36 @@ export function flight(c: GameCtx, radio = false) {
         effect(c, "gain", x, y, T.slotSlow + "  ·  −1 " + T.slotSpeed);
       }
     }
-    if (distance === END && signal && !locked && reform <= 0 && cycle > 1)
-      shutter = Math.floor((cycle - 1) / 2);
     if (c.over) return;
-    const hold =
+    if (
       distance === END &&
+      !resupply &&
       signal &&
       !locked &&
-      signal.options[shutter % signal.options.length] !== signal.target &&
-      Math.abs(y - bossY()) > 90;
-    if (heat <= 0 && !hold) {
+      (gateRadio -= dt) <= 0
+    ) {
+      c.say(signal.target.es);
+      gateRadio = 5.2;
+    }
+    const hold =
+      distance === END && radio && !resupply && !locked && cycle < 1.45;
+    if (heat <= 0 && !hold && gunsOn) {
       heat = boost > 0 ? 0.078 : beam ? 0.102 : 0.168;
       if (missile && launch <= 0 && distance < END) crawl();
       salvo++;
       const guns = Math.max(tier, spread ? 3 : 1);
       lastVolley = guns;
-      if (guns % 2) fire(x + 29, y, 735, 0);
-      else for (const sign of [-1, 1]) fire(x + 26, y + sign * 11, 735, 0);
+      if (guns % 2) fire(x + 29, y, 735, 0, false, true);
+      else
+        for (const sign of sides)
+          fire(x + 26, y + sign * 11, 735, 0, false, true);
       if (guns >= 3)
-        for (const sign of [-1, 1])
-          fire(x + 16, y + sign * 24, 695, sign * 142);
+        for (const sign of sides) fire(x + 16, y + sign * 24, 695, sign * 142);
       for (let k = 1; k <= (wingTime > 0 ? 2 : escort); k++) {
         const p = trail[(tail + 90 - k * 19) % 90];
         const X = p.x - 18 * k,
           Y = p.y + k * 27 * (k === 1 ? 1 : -1);
-        for (const dir of spread || boost > 0 ? [-1, 0, 1] : [0]) {
+        for (const dir of spread || boost > 0 ? spreadDirs : forward) {
           fire(X, Y, 745, dir * 169);
           if (boost > 0) {
             const shot = bolts[bolts.length - 1];
@@ -767,29 +837,51 @@ export function flight(c: GameCtx, radio = false) {
       }
       if (
         distance === END &&
+        !resupply &&
         signal &&
         !locked &&
-        b.x >= 491 &&
-        b.x < 528 &&
-        Math.abs(b.y - bossY()) < 98 &&
-        reform <= 0
+        b.x >= 483 &&
+        b.x < 535
       ) {
-        const index = shutter % signal.options.length;
-        if (signal.options[index] === signal.target) {
-          locked = true;
-          effect(c, "gain", 502, bossY(), "✓  Gate open   ·   Aim at the core");
-          cracks++;
-          c.sfx("good");
-        } else {
-          effect(c, "guard", 502, bossY(), "Wait for the matching gate");
-          reform = 0.24;
-          c.sfx("tick");
+        const index = b.y > 562 ? 1 : 0;
+        if (Math.abs(b.y - portY(index)) < 61) {
+          b.x = -200;
+          if (!b.nose || cycle < 1.45) continue;
+          if (signal.options[index] === signal.target) {
+            locked = true;
+            effect(
+              c,
+              "gain",
+              502,
+              portY(index),
+              "✓  Gate open   ·   Aim at the core",
+            );
+            cracks++;
+            c.fx.burst(502, portY(index), "#70ffdc", 54);
+            c.sfx("good");
+          } else if (reform <= 0) {
+            rebounds++;
+            reform = 0.82;
+            c.fx.burst(502, portY(index), "#ff8560", 23);
+            effect(
+              c,
+              "guard",
+              502,
+              portY(index),
+              "Switch lanes · " + signal.target.es,
+            );
+            c.sfx("bad");
+          }
+          continue;
         }
-        b.x = -200;
-        continue;
       }
       if (distance === END && b.x > 549 && Math.abs(b.y - bossY()) < 109) {
-        if ((!radio || locked) && exposed() && Math.abs(b.y - bossY()) < 46) {
+        if (
+          !resupply &&
+          (!radio || locked) &&
+          exposed() &&
+          Math.abs(b.y - bossY()) < 46
+        ) {
           core--;
           flash = 0.1;
           if (core <= 0) {
@@ -879,9 +971,7 @@ export function flight(c: GameCtx, radio = false) {
           X2 = X + 34,
           Y2 = centre(wx + 34) + half(wx + 34) * sign;
         const edge = sign === 1 ? 905 : 178;
-        g.fillStyle = ["#191b38", "#292448", "#171933", "#33224a"][
-          ((index % 4) + 4) % 4
-        ];
+        g.fillStyle = basalt[((index % 4) + 4) % 4];
         g.beginPath();
         g.moveTo(X, edge);
         g.lineTo(X, Y);
@@ -997,9 +1087,9 @@ export function flight(c: GameCtx, radio = false) {
           }
         }
         if (e.flash > 0) oval(g, 0, 0, 44, 34, "#ffe3a956");
-        g.restore();
         if (e.kind === 2 && signal && w)
-          c.item(g, w, signal.mode, e.x, e.y + 5, 54, { hl: +lit });
+          c.item(g, w, signal.mode, 0, 5, 54, markers[+lit]);
+        g.restore();
       } else {
         g.rotate(Math.PI / 2);
         g.drawImage(art[1 + e.kind], -52, -52, 104, 104);
@@ -1042,12 +1132,37 @@ export function flight(c: GameCtx, radio = false) {
       if (!exposed())
         for (let j = -2; j <= 2; j++)
           line(g, X - 68, Y + j * 17, X + 16, Y + j * 17, "#9f87c6", 11);
-      if (signal && !locked && reform <= 0) {
-        const w = signal.options[shutter % signal.options.length];
-        slab(g, 484, Y - 97, 39, 194, "#6b50a4", 12);
-        c.item(g, w, signal.mode, 502, Y, 85, {
-          hl: +(c.hintOn && w === signal.target),
-        });
+      if (resupply) {
+        ring(g, X, Y, 130 + 6 * Math.sin(t * 5), "#83e9ff", 0.7);
+        slab(g, X - 90, Y - 36, 180, 72, "#152750ed", 22);
+        label(g, "◆ " + c.progress + " / " + c.goal, X, Y, 34, "#a2f5ff", 166);
+      } else if (signal && !locked) {
+        for (let i = 0; i < signal.options.length; i++) {
+          const w = signal.options[i],
+            h = portY(i),
+            wrongPort = w !== signal.target && reform > 0;
+          const tint = wrongPort
+            ? "#ff835b"
+            : cycle < 1.45
+              ? "#abb3df"
+              : "#63efff";
+          line(g, 502, h, X - 22, Y, tint + "77", 8);
+          g.save();
+          g.translate(502, h);
+          g.scale(1 / view, 1);
+          const offset = wrongPort ? reform * 59 : 0;
+          for (let side = -1; side <= 1; side += 2) {
+            const dx = side * (53 + offset);
+            glass(g, dx - 14, -60, 28, 120, "#513f91", 10);
+            line(g, dx, -43, dx, 43, tint, 7);
+          }
+          if (!wrongPort || reform < 0.46)
+            c.item(g, w, signal.mode, 0, 0, 84, {
+              hl: +(showRoute(c, signal) && w === signal.target),
+            });
+          ring(g, 0, 0, 63 + offset, tint, 0.75);
+          g.restore();
+        }
       }
       slab(g, 132, 259, 456, 16, "#261e49");
       slab(g, 132, 259, (456 * core) / coreMax, 16, "#ff6477");
@@ -1068,21 +1183,36 @@ export function flight(c: GameCtx, radio = false) {
           line(g, -16, dy, 0, dy + 14, "#ffda60", 10);
           line(g, 0, dy + 14, 16, dy, "#ffda60", 10);
         }
+        ring(g, 0, 0, 55, hint ? "#ffcd57" : "#43e9d3");
+        ring(g, 0, 0, 62 + 5 * Math.sin(6 * t), "#8bfff0aa", 0.75);
+        c.item(g, delivery.options[i], delivery.mode, 0, 0, 84, markers[hint]);
+        if (replayed && level <= 2 && delivery.mode === "w2p") {
+          slab(g, -77, 65, 154, 38, "#091938e8", 13);
+          label(
+            g,
+            delivery.options[i].es,
+            0,
+            84,
+            view > 1 ? 32 : 25,
+            "#fff",
+            144,
+          );
+        }
         g.restore();
-        ring(g, p.x, p.y, 55, hint ? "#ffcd57" : "#43e9d3");
-        ring(g, p.x, p.y, 62 + 5 * Math.sin(6 * t), "#8bfff0aa", 0.75);
-        c.item(g, delivery.options[i], delivery.mode, p.x, p.y, 84, {
-          hl: hint,
-        });
       }
     }
-    const ink = ["", "", "#49ebff", "#c997ff", "#ffc44b"][tier];
+    const ink = tiers[tier];
     if (wrong > 0)
       ring(g, x, y, 63 + 9 * Math.sin(t * 9), "#ff765d", Math.min(1, wrong));
     for (const b of bolts) {
       if (b.ring) ring(g, b.x, b.y, 24, "#ffca84");
-      if (b.tag && b.echo)
-        c.item(g, b.echo.target, b.echo.mode, b.x - 23, b.y - 16, 33);
+      if (b.tag && b.echo) {
+        g.save();
+        g.translate(b.x - 23 / view, b.y - 16);
+        g.scale(1 / view, 1);
+        c.item(g, b.echo.target, b.echo.mode, 0, 0, 33);
+        g.restore();
+      }
       if (b.echo && !b.wall && b.dy === 0)
         line(g, b.x - 22, b.y, b.x, b.y, "#ffdc73", 16);
       if (b.wall) {
@@ -1130,7 +1260,7 @@ export function flight(c: GameCtx, radio = false) {
       g.scale(1 / view, 1);
       g.rotate(Math.PI / 2 + roll);
       if (tier > 1)
-        for (const side of [-1, 1]) {
+        for (const side of sides) {
           g.save();
           g.scale(side, 1);
           const reach = 21 + tier * 10;
@@ -1180,7 +1310,23 @@ export function flight(c: GameCtx, radio = false) {
     slab(g, 197, 198, Math.max(3, (310 * distance) / END), 8, "#4de2d9");
     for (let i = 0; i < 3; i++)
       slab(g, 560 + i * 38, 193, 31, 17, i <= armor ? "#68e5ff" : "#3d3457");
-    if (velocity)
+    if (
+      delivery ||
+      (distance === END && !resupply && !locked && signal && cycle >= 1.55)
+    ) {
+      const target = (delivery ?? signal!).target;
+      g.save();
+      g.translate(360, delivery ? 273 : 315);
+      g.scale(1 / view, 1);
+      glass(g, -153, -26, 306, 52, "#0c254cef", 20);
+      label(g, target.es, 0, 0, 31, "#cbffed", 231);
+      for (let j = 0; j < 3; j++) {
+        const h = 6 + 10 * Math.abs(Math.sin(t * 6 + j));
+        line(g, -132 + j * 7, -h, -132 + j * 7, h, "#7fffd7", 4);
+      }
+      g.restore();
+    }
+    if (velocity && !delivery)
       label(
         g,
         T.slotSpeed + " ×" + velocity,
@@ -1197,16 +1343,38 @@ export function flight(c: GameCtx, radio = false) {
       label(
         g,
         recovery > 0 ? "↺ " + saved + " · " + recovery.toFixed(1) : T.slotSlow,
-        350,
+        delivery ? 575 : 350,
         277,
         29,
         "#ffdb72",
       );
+    if (!respawn && !victory && distance < END) {
+      g.save();
+      g.translate(66 / view, 306);
+      g.scale(1 / view, 1);
+      glass(g, -59, -38, 118, 76, gunsOn ? "#15395ad9" : "#8b3f29ed", 22);
+      label(
+        g,
+        gunsOn ? "▶ AUTO" : "Ⅱ OFF",
+        0,
+        0,
+        24,
+        gunsOn ? "#92eaff" : "#ffe489",
+        105,
+      );
+      g.restore();
+    }
     glass(g, 0, 887, 720, 113, "#080d25");
+    installedGear[0] = engine;
+    installedGear[1] = missile;
+    installedGear[2] = spread;
+    installedGear[3] = beam;
+    installedGear[4] = escort > 0;
+    installedGear[5] = barrier;
     for (let i = 0; i < MAX; i++) {
       const X = 4 + i * 119,
         lit = bank === i + 1,
-        installed = [engine, missile, spread, beam, escort > 0, barrier][i];
+        installed = installedGear[i];
       glass(
         g,
         X,
@@ -1245,7 +1413,9 @@ export function flight(c: GameCtx, radio = false) {
       g.translate(360, 0);
       g.scale(1 / view, 1);
       g.translate(-360, 0);
-      slab(g, 90, 355, 540, 68, "#101634ed", 20);
+      const gateBanner = distance === END && !respawn && !victory;
+      const bannerY = gateBanner ? 317 : 389;
+      slab(g, 90, bannerY - 33, 540, 66, "#101634ed", 20);
       label(
         g,
         victory
@@ -1253,11 +1423,15 @@ export function flight(c: GameCtx, radio = false) {
           : respawn > 0
             ? "↺  CHECKPOINT"
             : distance === END
-              ? "◈  HIT THE OPEN CORE"
+              ? resupply
+                ? "◆  COLLECT CARGO"
+                : radio && !locked
+                  ? "◈  AIM AT THE NAMED GATE"
+                  : "◈  HIT THE OPEN CORE"
               : (axes(c).wide > 1 ? "✥  STEER  •  " : "↕  DRAG TO FLY  •  ") +
                 level,
         360,
-        389,
+        bannerY,
         30,
         "#ffdc93",
       );
@@ -1268,7 +1442,10 @@ export function flight(c: GameCtx, radio = false) {
     if (respawn > 0 || victory) return;
     let Y = centre(distance + 178);
     if (distance >= END) {
-      Y = bossY() + Math.cos(cycle * 0.96) * 58;
+      Y =
+        signal && !locked && !resupply
+          ? portY(signal.options.indexOf(signal.target))
+          : bossY() + Math.cos(cycle * 0.96) * 58;
     } else {
       for (let n = 0; n < sections; n++)
         if (Math.abs(gateX(n) - (distance + 148)) < 127)
@@ -1320,6 +1497,25 @@ export function flight(c: GameCtx, radio = false) {
       if (r) c.say(r.target.es);
     },
     down(p: Pt) {
+      if (
+        !respawn &&
+        !victory &&
+        distance < END &&
+        p.x * axes(c).wide <= 125 &&
+        Math.abs(p.y - 306) <= 38
+      ) {
+        gunsOn = !gunsOn;
+        drag = undefined;
+        c.sfx("tick");
+        effect(
+          c,
+          "guide",
+          0,
+          0,
+          gunsOn ? "Auto fire" : "Guns held · Dodge the rings",
+        );
+        return;
+      }
       if (p.y >= 887) {
         equip();
         return;
@@ -1338,6 +1534,11 @@ export function flight(c: GameCtx, radio = false) {
     },
     act: equip,
     dbg: () => ({
+      gunsOn,
+      resupply,
+      replayed,
+      bonusRescue,
+      salvo,
       brakeX,
       brakeY,
       slow,
@@ -1361,7 +1562,9 @@ export function flight(c: GameCtx, radio = false) {
       gapText:
         distance < END
           ? Math.ceil(END - distance) + " m to core"
-          : core + " core HP",
+          : resupply
+            ? c.progress + " / " + c.goal + " cargo"
+            : core + " core HP",
       x,
       y,
       checkpoint,
@@ -1372,6 +1575,12 @@ export function flight(c: GameCtx, radio = false) {
       locked,
       ringKills,
       cracks,
+      rebounds,
+      reform,
+      gateTarget:
+        signal && distance === END && !resupply && !locked
+          ? signal.options.indexOf(signal.target)
+          : -1,
       called,
       distance,
       armor,

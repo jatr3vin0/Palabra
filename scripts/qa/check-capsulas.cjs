@@ -1,4 +1,4 @@
-// Touch inputs on an isolated page. No scene.solve or session writes during play.
+// Touch inputs on an isolated page. Only the gate test uses scene.solve to reach the arena.
 const { chromium, webkit } = require("playwright"),
   assert = require("node:assert/strict"),
   fs = require("node:fs");
@@ -125,6 +125,55 @@ async function scenario({ level, mode }) {
     tick(16);
     turn("up", 0.9);
     check(d().x > 98, "right");
+  } else if (mode === "gate") {
+    // The pilot flies the approach. Only canvas touch inputs aim the two gate shots.
+    for (let n = 0; n < 1800 && !c.over && d().gateTarget < 0; n++) {
+      s.solve();
+      tick(8);
+    }
+    const right = d().gateTarget,
+      score = c.progress;
+    check(right >= 0 && score === c.goal, "arrival");
+    steer(262, right ? 434 : 690);
+    tick(44);
+    snap("ports");
+    until(() => d().rebounds > 0, 540);
+    check(
+      !d().locked && d().reform > 0 && c.progress === score,
+      "returning decoy",
+    );
+    snap("reform");
+    steer(262, right ? 690 : 434);
+    until(() => d().locked, 480);
+    snap("breach");
+    check(d().cracks === 1 && c.progress === score, "gate and score");
+  } else if (mode === "guns") {
+    const before = d().salvo;
+    tap(66, 306);
+    tick(42);
+    check(!d().gunsOn && d().salvo === before, "hold fire");
+    snap("silent");
+    tap(66, 306);
+    tick(24);
+    check(d().gunsOn && d().salvo > before, "resume fire");
+  } else if (mode === "return") {
+    until(() => d().target >= 0, 820);
+    const name = d().signal,
+      first = calls.length;
+    while (d().target >= 0 && !c.over) {
+      const a = d(),
+        p = a.couriers;
+      if (p[0].x > 166) steer(255, Math.min(764, p[0].y + 129));
+      else steer(255, Math.max(300, p[1].y - 129));
+      if (a.replayed) snap("repeat");
+      tick(4);
+    }
+    check(!c.wrong && !c.progress, "pass without collision");
+    until(() => d().target >= 0, 750);
+    check(
+      d().signal === name && calls.length === first && heard.includes(name),
+      "same call",
+    );
   } else if (mode === "sites") {
     const seen = new Set();
     for (let i = 0; i < 680 && !c.over; i++) {
@@ -215,7 +264,7 @@ async function scenario({ level, mode }) {
         Object.assign(__quest.save(), { stage: 2, gender: "boy" });
       });
       for (const mode of (
-        process.env.MODES || "stick,sites,hit,miss,equip"
+        process.env.MODES || "stick,sites,hit,miss,equip,guns,return,gate"
       ).split(",")) {
         for (let level = 1; level <= 10; level++) {
           const { shots, ...result } = await p.evaluate(scenario, {

@@ -260,14 +260,14 @@ Each row refers to the batch size and original item number in the owner’s thre
 
 | Batch | Item | Initial finding | Current behavior and limits |
 | --- | --- | --- | --- |
-| 320 | 1 | Core found | Kept the six meter slots, spoken equipment bonus and armor. |
-| 320 | 2 | Core found | Option volleys echo the fire pattern. Periodic center shots now carry the collected picture or word. Under boost, only matching echoes open the armor. |
-| 320 | 3 | Partial | At speed two or three, a correct delivery can release an announced Lento pod. Catch it to trim one speed tier or dodge it. The ship still reaches its rear limit. |
+| 320 | 1 | Core found | The six Spanish meter slots retain their matching shield bonus. A separate radio panel shows the live target. First levels add Spanish labels to approaching picture cargo on the repeat. The landscape projection now keeps the pickup and ring concentric. |
+| 320 | 2 | Core found | Option volleys echo the fire pattern. Periodic center shots carry the earned picture or word in the corrected projection. Under boost only matching echoes open armored ships. Side fire cannot select a boss gate. |
+| 320 | 3 | Partial | At speed two or three a correct delivery can release an announced Lento pod. Catch it to trim one tier or fly past to keep speed. Keeping the boost does not shorten an existing longer immunity window. The joystick still reaches the rear limit. |
 | 320 | 4 | Core found | Kept the rotating obstacles, warning calls, vent timing and ten canyon routes. Tested the tight bend where the projected heights of two couriers can converge. |
-| 320 | 5 | Partial | Paired stone mouths fire destructible rings. Only the mouth showing the announced cargo is vulnerable. Decoy hits prime a counterattack. Steer the automatic guns out of line to avoid it. |
-| 320 | 6 | Core found | Checkpoint rescue restores the saved option count after a successful timed delivery. |
-| 320 | 7 | Partial | Misil locks only onto the matching labeled installation and traces its floor or ceiling. A changed call cancels the old lock. Two hits destroy a site for two coins. |
-| 320 | 8 | Core found | The named boss gate stays open. A mismatched gate reforms. The exposed core and subsequent campaign encounter remain in place. |
+| 320 | 5 | Partial | Steer to the mouth carrying the target. A decoy deflects shots and primes a destructible ring. Tap AUTO to hold fire and tap OFF to resume. The checkpoint and boss restore automatic fire. Mouth pictures stay inside the moving face in landscape. |
+| 320 | 6 | Core found | A timed pickup restores lost options. A missed or interrupted delivery returns with its original word. After the quota an option rescue uses the last successful order and cannot earn extra Spanish credit. |
+| 320 | 7 | Partial | Misil follows the floor or ceiling toward a matching named site. Switching orders invalidates the old lock. Two hits earn two coins. The gun toggle also holds new missile launches while existing crawlers keep moving. |
+| 320 | 8 | Core found | Missing orders return under fire in the shielded arena. Two moving gates appear together after the last pickup. Only the forward ship guns can open a gate. The decoy reforms after 0.82 seconds. The named gate stays open for the core fight. Gate shots grant no Spanish credit. |
 
 ## La Gran Carrera · `carrera`
 

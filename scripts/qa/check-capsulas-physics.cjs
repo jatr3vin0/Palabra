@@ -22,14 +22,14 @@ const mods = {
 function load(path) {
   const src = fs.readFileSync("src/quest/" + path + ".ts", "utf8").replace(
     "dbg: () => ({",
-    `fixture:{enemies,bolts,fire,steer,harm,centre,half,resume,crawl,spawn,rock,goal:END,
+    `fixture:{live:()=>{immune=heat=0},portY,approach:()=>{distance=END-1;checkpoint=END-SPAN;immune=60;heat=120;nextCell=nextPack=END;},skip:()=>{couriers[0].x=couriers[1].x=-110},enemies,bolts,fire,steer,harm,centre,half,resume,crawl,spawn,rock,goal:END,
   mount:(kind,mark,side,at=540)=>{const e={kind,mark,origin:side*(kind===2?.7:.84),x:at,y:0,hp:2,fire:2,flash:0,phase:0};enemies.push(e);return e},
   order:(r)=>{signal=r;dispatch=120;nextPack=nextCell=END;immune=120;heat=120},
   aim:(a,b)=>{x=tx=a;y=ty=b},
   brake:()=>{brakeX=x;ty=y=centre(distance+x)+brakeLane*Math.min(96,half(distance+x)-44)},
   begin:()=>{dispatch=0;nextPack=nextCell=END;immune=20},
   deliver:i=>{couriers[i].x=x;ty=y=centre(distance+x)+(i?1:-1)*Math.min(113,half(distance+x)-47)},
-  gear:n=>{bank=n;equip()}, core:()=>{distance=checkpoint=END;cycle=3;heat=120;signal=c.round(2);shutter=0},
+  gear:n=>{bank=n;equip()}, core:()=>{distance=checkpoint=END;cycle=3;heat=120;signal=c.round(2)},
   bossY,edge:(n)=>centre(distance+n),pulse:()=>{heat=0},
   },dbg:()=>({`,
   );
@@ -235,11 +235,15 @@ test("recovery restores options and tags the echoed volley", () => {
 test("matching gate remains open and the wrong gate reforms", () => {
   const { f, d, tick } = setup();
   f.core();
-  f.fire(502, f.bossY(), 0, 0);
+  f.fire(502, f.portY(1), 0, 0, false, true);
   tick(1);
-  assert(!d().locked);
+  assert(!d().locked && d().reform > 0 && d().rebounds === 1);
   tick(121);
-  f.fire(502, f.bossY(), 0, 0);
+  assert(d().reform <= 0);
+  f.fire(502, f.portY(0), 0, 0);
+  tick(1);
+  assert(!d().locked, "side fire must not choose a lane");
+  f.fire(502, f.portY(0), 0, 0, false, true);
   tick(1);
   assert(d().locked);
   assert.equal(d().cracks, 1);
@@ -279,5 +283,105 @@ test("50 high-speed level ten cargo orders on sharp bends", () => {
     }
     assert.equal(c.wrong, 0, "cargo order " + n);
     assert(c.win && c.progress === 10, "incomplete order " + n);
+  }
+});
+test("bypassing cargo keeps the core shielded until the actual last pickup", () => {
+  for (let i = 1; i <= 10; i++) {
+    const { c, d, f, tick, heard } = setup(i);
+    c.progress = 1;
+    f.approach();
+    tick(43);
+    assert(d().resupply && d().target === 0);
+    const initial = d().signal,
+      hp = d().core;
+    f.skip();
+    tick(1);
+    assert(!c.wrong && c.progress === 1);
+    tick(131);
+    assert.equal(initial, d().signal);
+    assert(heard.includes(initial));
+    f.fire(502, f.portY(0), 0, 0, false, true);
+    f.fire(565, f.bossY(), 0, 0);
+    tick(1);
+    assert(!d().locked && d().core === hp && !c.over);
+    f.deliver(0);
+    tick(1);
+    assert.equal(c.progress, 2);
+    tick(132);
+    assert(d().target >= 0 && d().signal !== initial);
+    f.deliver(0);
+    tick(1);
+    assert.equal(c.progress, 3);
+    assert(d().resupply);
+    tick(112);
+    assert(!d().resupply && !d().locked);
+    assert.equal(d().target, -1);
+    tick(200);
+    assert(heard.includes(d().signal));
+  }
+});
+test("post-quota rescue restores options without duplicating grades", () => {
+  const { c, d, f, tick } = setup();
+  c.goal = 1;
+  f.begin();
+  tick(1);
+  f.deliver(0);
+  tick(1);
+  const word = d().signal;
+  f.gear(5);
+  f.resume();
+  tick(18);
+  assert(d().bonusRescue && d().signal === word);
+  f.deliver(0);
+  tick(1);
+  assert.equal(c.progress, 1);
+  assert.equal(d().escort, 1);
+  assert(!c.wrong);
+});
+test("an interrupted approach returns the same word after checkpoint reset", () => {
+  const { d, f, tick } = setup();
+  f.begin();
+  tick(1);
+  const word = d().signal;
+  f.resume();
+  tick(25);
+  assert.equal(d().signal, word);
+  assert(d().target >= 0);
+});
+test("110 live arena recoveries from zero to full cargo deficits", () => {
+  for (let seed = 0; seed < 110; seed++) {
+    const level = 1 + (seed % 10);
+    const { c, s, d, tick, f } = setup(level);
+    c.goal = Math.min(10, 5 + 2 * Math.floor((level - 1) / 2));
+    const remaining = Math.floor(seed / 10) % (c.goal + 1);
+    c.progress = c.goal - remaining;
+    c.speed = 0.8 * (1 + 0.06 * (level - 1));
+    c.pad.wide = seed % 3 === 0 ? 3 : 1;
+    const deal = c.round.bind(c);
+    let n = seed;
+    c.round = () => {
+      const r = deal();
+      if (n++ % 3 !== 0) r.options.reverse();
+      return r;
+    };
+    f.approach();
+    // Remove fixture protection. Retain normal weapon cadence and collision rules.
+    f.live();
+    for (let k = 0; k < 1300 && !c.over; k++) {
+      s.solve();
+      tick(7 + ((k + seed) % 3));
+      if (d().cracks) assert.equal(c.progress, c.goal);
+    }
+    assert(
+      c.win && c.progress === c.goal && !c.wrong && d().cracks === 1,
+      JSON.stringify({
+        seed,
+        remaining,
+        progress: c.progress,
+        wrong: c.wrong,
+        lives: c.lives,
+        info: d(),
+      }),
+    );
   }
 });
