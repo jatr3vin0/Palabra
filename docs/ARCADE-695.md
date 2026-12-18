@@ -553,7 +553,7 @@ Each row refers to the batch size and original item number in the owner’s thre
 
 | Batch | Item | Initial finding | Current behavior and limits |
 | --- | --- | --- | --- |
-| 225 | 1 | Partial | Dispatch the assembled order to change the rescue scene. See rescue.ts dispatch and complete. |
+| 225 | 1 | Partial | After building Abre la puerta roja, steer through the harbor to the red door. Both views show the same three doors. A bad transmission opens a wrong door. Choosing the wrong route triggers an alarm and repeats that order. The boat order requires reaching the boat and boarding it before credit. |
 | 225 | 2 | Core found | Tune the dial under interference. A clean tuned order grants armor. |
 | 225 | 3 | Partial | Scout, hold and vault use different crew members. All three earn protection and coins. |
 | 225 | 4 | Core found | Patrol timing affects the convoy. Damage and Spanish errors use separate paths. |
@@ -566,7 +566,7 @@ Each row refers to the batch size and original item number in the owner’s thre
 | 225 | 11 | Not located | Optional speech uses browser recognition. Tests simulated callbacks. Live microphone accuracy remains open. |
 | 225 | 12 | Partial | Before the last crate on selected ranked orders, two placed crates reverse. A seven-second countdown leads to the alarm if ignored. Touch tests repair the pair on level ten. |
 | 225 | 13 | Partial | Five assembled orders transfer control to a moving van. Start the engine, steer through the fork, jump the river, time a boost and cross three or four bridge gates. A clean leg earns two extra coins. |
-| 225 | 14 | Partial | Gate, seal, freight and winch orders record verbs in the journal. They add red gate, past tense, idiom and ferry orders to the pool before the convoy when a chapter has an extra slot. Comandante guarantees the advanced warning. |
+| 225 | 14 | Partial | Four collectible verb cards persist in Verbos. Select Abre, Cierra, Empuja or Tira to assign a red door, closed-door warning, dangerous road or boat mission. It replaces a supply or flexible order. A clean assignment gives three coins and armor once. The convoy remains five legs. |
 | 225 | 15 | Not located | The daily first transmission tracks a local streak and top three. |
 | 150 | 1 | Partial | Orders dispatch the team or transfer control to the player. On a failed delivery the team heads toward the wrong destination, an alarm appears and the same order returns. The first-level test checks one life and one wrong response. |
 | 150 | 2 | Not located | Omitting No fails assembly. After a correct negative order, activating the forbidden switch still triggers the trap. The level two scenario deliberately hits the trap and checks the replay. |

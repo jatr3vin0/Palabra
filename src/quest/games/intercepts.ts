@@ -71,6 +71,22 @@ export const dailyOps: Op[] = [
   "winch",
 ];
 export const script = (op: Exclude<Op, "supply">) => signals[op][0];
+// Only a supply slot or the last flexible order can become a card mission.
+// Keep linked conversations and all five vehicle legs intact.
+export const verbCards = [
+  { earn: "gate", mission: "redGate", level: 1 },
+  { earn: "seal", mission: "past", level: 5 },
+  { earn: "freight", mission: "danger", level: 5 },
+  { earn: "winch", mission: "ferry", level: 4 },
+] as const;
+export function assignmentSlot(chapter: number, goal: number) {
+  const supply = sectors[chapter].indexOf("supply");
+  return supply > 0 && supply < goal - 5
+    ? supply
+    : goal - 6 >= 6
+      ? goal - 6
+      : -1;
+}
 export function intercept(
   c: GameCtx,
   chapter: number,
@@ -80,6 +96,7 @@ export function intercept(
   daily = -1,
   earnedRank = 0,
   advancedReplay = false,
+  card = -1,
 ) {
   const final = n - (c.goal - 5);
   let objective: Objective =
@@ -105,6 +122,13 @@ export function intercept(
       objective = chapter % 2 ? "past" : "danger";
     } else if (advanced.length) objective = advanced;
   }
+  const choice = verbCards[card];
+  if (
+    choice &&
+    unlocks.includes(choice.earn) &&
+    n === assignmentSlot(chapter, c.goal)
+  )
+    objective = choice.mission;
   if (daily >= 0) objective = dailyOps[daily % dailyOps.length];
   const supply = objective === "supply";
   const pool: Word[] = supply

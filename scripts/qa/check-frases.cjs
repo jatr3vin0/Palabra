@@ -4,9 +4,11 @@ const { chromium, webkit } = require("playwright"),
   assert = require("node:assert/strict"),
   fs = require("node:fs");
 async function mission(input) {
+  const pick = input >= 100 ? Math.floor(input / 100) - 1 : -1;
+  const cardTest = pick >= 0;
   const rankTest = input < 0,
     earn = input === -11,
-    level = earn ? 1 : Math.abs(input);
+    level = earn ? 1 : Math.abs(input) % 100;
   const q = window.__quest;
   q.closeAll();
   Object.assign(q.save(), { gender: "boy", stage: 2 });
@@ -81,6 +83,14 @@ async function mission(input) {
       c.progress === progress && c.lives === lives - 1 && c.wrong === wrong + 1,
       "single penalty",
     );
+    if (debug().op === "redGate") {
+      check(
+        debug().alarmGate === [124, 354, 594][debug().marker],
+        "wrong gate location",
+      );
+      delay(48);
+      snap("door-alarm");
+    }
     snap("alarm");
     until(() => debug().stage === 0);
     delay(36);
@@ -88,6 +98,51 @@ async function mission(input) {
   }
   delay(30);
   snap("intro");
+  const dirty = pick === 0 && level % 2 === 1;
+  let queued = 0;
+  let bonusCount = 0,
+    keyboard = false;
+  const awardBanner = c.fx.popup.bind(c.fx);
+  c.fx.popup = (...args) => {
+    if (args[2] === "+3   ◈ +1") bonusCount++;
+    awardBanner(...args);
+  };
+  const assigned = ["redGate", "past", "danger", "ferry"][pick];
+  if (cardTest) {
+    const { order, alarm, verbs, armor } = debug();
+    check(verbs.length === 4, "all four earned");
+    tap(595, 221);
+    check(debug().ledger, "codebook opens");
+    snap("cards");
+    delay(185);
+    check(
+      debug().alarm === alarm && debug().order === order && !c.progress,
+      "briefing time",
+    );
+    const x = pick % 2 ? 522 : 190,
+      y = pick < 2 ? 418 : 670;
+    tap(x, y);
+    check(debug().chosen === pick, "selection");
+    snap("select");
+    tap(x, y);
+    check(debug().chosen === -1, "deselect");
+    tap(x, y);
+    const held = debug().reserve;
+    queued = held;
+    check(debug().armor === armor, "shield entered paused mission");
+    tap(360, 914);
+    check(
+      debug().reserve === 0 && debug().armor === armor + held,
+      "shield lost on resume",
+    );
+    check(
+      !debug().ledger &&
+        !debug().advancedReplay &&
+        !c.progress &&
+        debug().order === order,
+      "back to order",
+    );
+  }
   if (rankTest) {
     check(
       earn ? debug().rankBest < 3 : debug().rankBest === 3,
@@ -100,7 +155,7 @@ async function mission(input) {
     }
   }
   let routeMiss = false;
-  if (level === 1 && !rankTest) {
+  if (level === 1 && !rankTest && !cardTest) {
     tap(debug().radio, 922);
     check(debug().tuned, "tune");
     const bad = debug().crates.find((a) => a[2] !== "Abre");
@@ -110,12 +165,15 @@ async function mission(input) {
     crashes = 0,
     bridgeReward = [];
   let sabotage = 0,
+    wrongDoor = false,
     trap = false,
     evaded = false;
   for (let n = 0; n < 50 && c.progress < c.goal; n++) {
     const { order, op } = debug();
+    if (cardTest && c.progress === debug().assignment)
+      check(op === assigned, "selected order");
     seen.push(op);
-    if (!rankTest && level === 1 && op === "lamp" && !routeMiss) {
+    if (!rankTest && !cardTest && level === 1 && op === "lamp" && !routeMiss) {
       const wrong = debug().crates.find((a) => a[2] !== order.split(" ")[0]);
       error(() => tap(wrong[0], wrong[1]));
       routeMiss = true;
@@ -177,13 +235,16 @@ async function mission(input) {
         "driving credit held",
       );
       if (op === "jump" && !rankTest) {
-        const before = c.lives + debug().armor;
+        // Count independent festival shield awards between takeoff and landing.
+        const before = c.lives + debug().armor,
+          grants = debug().relayAwards;
         until(() => debug().chase.impact > 0);
+        const awarded = debug().relayAwards - grants;
         check(
-          c.lives + debug().armor === before - 1 &&
+          c.lives + debug().armor === before + awarded - 1 &&
             c.progress === progress &&
             c.wrong === wrong,
-          "crash costs protection only",
+          "crash costs exactly one shield or life",
         );
         snap("collision");
         crashes++;
@@ -276,20 +337,73 @@ async function mission(input) {
         trap = true;
         continue;
       }
+      if (
+        cardTest &&
+        op === "redGate" &&
+        c.progress === debug().assignment &&
+        dirty &&
+        !wrongDoor
+      ) {
+        const wrong = (debug().objective + 1) % 3;
+        error(() => tap([124, 354, 594][wrong], 651));
+        wrongDoor = true;
+        continue;
+      }
       // The tree moves, while switches, exits and shelter have physical locations.
-      const k = ["ask", "treasure", "clue"].includes(op)
-        ? (level - 1 + c.progress) % 3
-        : op === "shelter" || op === "past"
-          ? 0
-          : ["avoid", "leave", "danger"].includes(op)
-            ? 2
-            : 1;
-      tap([124, 354, 594][k], 651);
+      const dock = op === "redGate" || op === "ferry";
+      const k = dock
+        ? (2 * (level - 1) + c.progress + Number(op === "redGate")) % 3
+        : ["ask", "treasure", "clue"].includes(op)
+          ? (level - 1 + c.progress) % 3
+          : op === "shelter" || op === "past"
+            ? 0
+            : ["avoid", "leave", "danger"].includes(op)
+              ? 2
+              : 1;
+      const credit = c.progress;
+      const selected = cardTest && credit === debug().assignment;
+      const coins = c.extraCoins,
+        shields = debug().armor;
+      if (selected && level % 2 === 0) {
+        function press(key) {
+          for (const type of ["keydown", "keyup"])
+            window.dispatchEvent(
+              new KeyboardEvent(type, { key, bubbles: true, cancelable: true }),
+            );
+        }
+        press("ArrowLeft");
+        press("ArrowLeft");
+        for (let i = 0; i < k; i++) press("ArrowRight");
+        press(level % 4 === 0 ? "Enter" : "ArrowUp");
+        check(debug().marker === k, "keyboard target");
+        keyboard = true;
+      } else tap([124, 354, 594][k], 651);
+      if (dock) {
+        until(() => debug().port.arrival > 0);
+        check(
+          c.progress === credit && debug().stage === 1,
+          "early dock credit",
+        );
+        delay(19);
+        snap(op + "-arrival");
+      }
       until(() => debug().stage === 2);
+      check(c.progress === credit + 1, "dock reward");
+      if (cardTest && credit === debug().assignment) {
+        check(debug().paid === !dirty, "assignment payout");
+        check(bonusCount === Number(!dirty), "bonus count");
+        if (!dirty)
+          check(
+            c.extraCoins >= coins + 3 && debug().armor >= shields + 1,
+            "missing credit or armor",
+          );
+        snap("return");
+      }
       if (op === "past" || op === "danger")
         check(!hits.some((h) => h[2] === 1), "direct route took damage");
     }
     check(debug().stage === 2, "execution");
+    if (debug().newVerb >= 0) snap("earn" + debug().newVerb);
     if (op === "lamp") check(debug().light, "lamp");
     if (op === "jump" || op === "ferry" || op === "vault") snap(op);
     if (c.progress !== c.goal) until(() => debug().stage === 0);
@@ -298,11 +412,13 @@ async function mission(input) {
     c.progress === c.goal && debug().escaped === 5 && debug().bridge,
     "escape",
   );
-  if (level === 1 && !rankTest)
+  if (level === 1 && !rankTest && !cardTest)
     check(
       debug().rankText === "Agente" && debug().cleanRuns === c.goal - 3,
       "entry rank",
     );
+  if (cardTest)
+    check(seen.includes(assigned) && debug().paid === !dirty, "card finish");
   if (level === 2 && !rankTest) check(trap, "negation");
   if (level === 5) check(evaded, "interrogation");
   if (level === 10) check(sabotage, "sabotage");
@@ -326,6 +442,13 @@ async function mission(input) {
   return {
     snaps,
     seen,
+    assigned,
+    queued,
+    bonusCount,
+    keyboard,
+    wrongDoor,
+    paid: debug().paid,
+    verbs: debug().verbs,
     rankText: debug().rankText,
     routeMiss,
     sabotage,
@@ -339,15 +462,15 @@ async function mission(input) {
 }
 async function interactions() {
   const q = __quest;
-  const start = () => {
+  const start = (level = 1) => {
     q.closeAll();
     Object.assign(q.save(), { gender: "boy", stage: 2 });
-    q.play("frases", undefined, undefined, 1);
+    q.play("frases", undefined, undefined, level);
     return q.session();
   };
   let c, s, rx;
-  function load() {
-    c = start();
+  function load(level = 1) {
+    c = start(level);
     s = c.scene;
   }
   function drag(x, y, tx = x, ty = y) {
@@ -370,6 +493,12 @@ async function interactions() {
     if (!ok) throw Error(tag + " " + JSON.stringify(s.dbg()));
   };
   load();
+  drag(593, 219);
+  check(s.dbg().ledger, "locked book");
+  drag(158, 411);
+  check(s.dbg().chosen === -1 && !c.progress, "locked card");
+  drag(360, 912);
+  check(!s.dbg().ledger, "close book");
   const [a, b] = s
     .dbg()
     .order.split(" ")
@@ -399,6 +528,38 @@ async function interactions() {
   check(
     c.wrong === w && c.lives === 2 && c.progress === 0,
     "patrol damage without grading",
+  );
+  load(2);
+  const gateOrder = s.dbg().order;
+  check(s.dbg().op === "redGate", "gate briefing");
+  drag(590, 224);
+  const armor = s.dbg().armor;
+  for (let i = 0; i < 2; i++)
+    window.dispatchEvent(
+      new KeyboardEvent("keydown", { key: "Shift", bubbles: true }),
+    );
+  check(s.dbg().reserve === 1 && s.dbg().armor === armor, "queued shield once");
+  drag(350, 906);
+  check(
+    !s.dbg().reserve &&
+      s.dbg().armor === armor + 1 &&
+      s.dbg().relayAwards === 1,
+    "resume grants once",
+  );
+  const badGate = s.dbg().crates.find((a) => a[2] !== gateOrder.split(" ")[0]);
+  drag(badGate[0], badGate[1]);
+  tick(38);
+  check(
+    s.dbg().alarmGate === 354 && c.wrong === 1 && c.lives === 2 && !c.progress,
+    "bad assembly opens wrong gate",
+  );
+  tick(250);
+  check(
+    s.dbg().order === gateOrder &&
+      !s.dbg().placed &&
+      s.dbg().stage === 0 &&
+      c.wrong === 1,
+    "wrong door retry",
   );
   load();
   const sentence = s.dbg().order;
@@ -487,9 +648,19 @@ async function interactions() {
       await p.evaluate(() => cancelAnimationFrame(__quest.engine.raf));
       // Check unarmored damage on fresh storage before the shared festival can award armor.
       console.log(lib.name(), await p.evaluate(interactions));
-      for (const level of process.env.RANK
-        ? [-11, -1, -2, -3, -4, -5, -6, -7, -8, -9, -10]
-        : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) {
+      for (const level of process.env.CARDS
+        ? [
+            1,
+            4,
+            5,
+            ...Array.from(
+              { length: 40 },
+              (_, i) => 100 * (1 + Math.floor(i / 10)) + 1 + (i % 10),
+            ),
+          ]
+        : process.env.RANK
+          ? [-11, -1, -2, -3, -4, -5, -6, -7, -8, -9, -10]
+          : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) {
         const { snaps, ...r } = await p.evaluate(mission, level);
         if (process.env.SHOTS)
           for (const [key, data] of Object.entries(snaps)) {

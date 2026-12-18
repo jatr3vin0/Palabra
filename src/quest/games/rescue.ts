@@ -1,7 +1,7 @@
 import { speakSpanish } from "~/lib/voice";
 import { interceptDecoys } from "../spoken";
 import { convoy } from "./convoy";
-import { harbor } from "./harbor";
+import { harbor, doorColors } from "./harbor";
 import type { GameCtx, Scene } from "../engine";
 import type { Word } from "../words";
 import { clamp, person, pilgrimLook } from "../draw";
@@ -10,7 +10,15 @@ import { stageIndex, tier, onSurge } from "./review";
 import { setPiece } from "./scenery";
 import { horizon } from "./horizons";
 import { type G, slab, line, oval, ring } from "./field";
-import { book, saveBook, intercept, script, type Op } from "./intercepts";
+import {
+  assignmentSlot,
+  verbCards,
+  book,
+  saveBook,
+  intercept,
+  script,
+  type Op,
+} from "./intercepts";
 import { onInterrupt } from "./interrupt";
 
 type Crate = { word: Word; x: number; y: number; slot: number; shake: number };
@@ -124,7 +132,10 @@ const profiles = [
   "#622c53",
 ];
 const targetX = [124, 354, 594];
-export function rescue(c: GameCtx, legacy: Word[]): Scene {
+export function rescue(
+  c: GameCtx,
+  legacy: Word[],
+): Scene & { panelOpen: () => boolean } {
   const scenery = setPiece("frases"),
     level = stageIndex(c),
     rank = tier(c),
@@ -181,6 +192,43 @@ export function rescue(c: GameCtx, legacy: Word[]): Scene {
     light = false,
     bridge = false;
   let advancedReplay = false;
+  let reserve = 0,
+    relayAwards = 0;
+  let ledger = false,
+    chosen = -1,
+    newVerb = -1,
+    paid = false;
+  const assignment = assignmentSlot(level, c.goal);
+  const cardNames = verbCards.map((card) => script(card.earn).split(" ")[0]);
+  const opening = () =>
+    !agents && !placed.length && !upper && !drop && stage === 0 && !miss;
+  function closeBook() {
+    ledger = false;
+    if (reserve) {
+      signalShield(reserve);
+      reserve = 0;
+    }
+    c.sfx("flip");
+    c.say(ph.es);
+  }
+  function choose(x: number, y: number) {
+    if (y > 837 || y < 270) {
+      closeBook();
+      return;
+    }
+    if (y < 334 || y > 807) return;
+    const i = (y >= 574 ? 2 : 0) + (x >= 360 ? 1 : 0);
+    const card = verbCards[i];
+    if (!journal.verbs.includes(card.earn)) {
+      c.sfx("tick");
+      c.say(script(card.earn));
+      return;
+    }
+    chosen = chosen === i ? -1 : i;
+    if (chosen >= 0) advancedReplay = false;
+    c.sfx("flip");
+    c.say(script(chosen < 0 ? card.earn : card.mission));
+  }
   let daily = false,
     dailyScore = 0,
     jammed = false,
@@ -255,6 +303,15 @@ export function rescue(c: GameCtx, legacy: Word[]): Scene {
     if (chase.press(dir)) c.sfx(dir ? "flip" : "jump");
   }
   function dodge() {
+    if (ledger) {
+      closeBook();
+      return;
+    }
+    if (stage === 1 && !onRoad() && !c.over) {
+      if (marker < 0) marker = Math.floor(port.agentX() / 240);
+      port.steer({ x: targetX[marker], y: 651 });
+      return;
+    }
     if (onRoad()) {
       drive(0);
       return;
@@ -263,7 +320,7 @@ export function rescue(c: GameCtx, legacy: Word[]): Scene {
     dodgeTime = 0.82;
     c.sfx("jump");
   }
-  const port = harbor();
+  const port = harbor(suit, guard);
   const plan = new Set<string>();
   // stage 0 is a live intercept, 1 is field movement, 2 is execution, 3 is a botched transmission.
   const road = () => agents >= c.goal - 5;
@@ -333,11 +390,17 @@ export function rescue(c: GameCtx, legacy: Word[]): Scene {
     stopMic();
     drop = undefined;
   });
-  onSurge(c, () => {
-    cloak = 7;
+  function signalShield(n: number) {
+    cloak = Math.max(cloak, 7);
     alarm = hunt = 0;
-    armor++;
-    announce("Signal shield +1");
+    armor += n;
+    relayAwards += n;
+    announce("Signal shield +" + n);
+  }
+  onSurge(c, () => {
+    // Festival rewards can arrive even while the dispatch book is open.
+    if (ledger) reserve++;
+    else signalShield(1);
   });
   let ordered: Crate[] = [];
   function spawn() {
@@ -352,7 +415,9 @@ export function rescue(c: GameCtx, legacy: Word[]): Scene {
       daily && agents === 0 ? day : -1,
       journal.best,
       advancedReplay,
+      chosen,
     ));
+    newVerb = -1;
     words = ph.es.split(" ");
     placed = [];
     message = "";
@@ -438,7 +503,12 @@ export function rescue(c: GameCtx, legacy: Word[]): Scene {
     inFlight = 0;
     jammed = !!box;
     decoy = !!box && !ordered.includes(box);
-    dest = hero < 360 ? 580 : 125;
+    if (op === "redGate") {
+      // A malformed order opens the wrong door. A misrouted runner trips
+      // the alarm at the door they actually reached.
+      if (marker < 0 || marker === dockIndex()) marker = (dockIndex() + 1) % 3;
+      dest = targetX[marker];
+    } else dest = hero < 360 ? 580 : 125;
     failed = true;
     c.answer(false, hero, 432, ph);
     c.fx.burst(dest, 435, coral, 42);
@@ -483,9 +553,24 @@ export function rescue(c: GameCtx, legacy: Word[]): Scene {
       (op === "gate" || op === "seal" || op === "freight" || op === "winch") &&
       !journal.verbs.includes(op)
     ) {
+      newVerb = verbCards.findIndex((card) => card.earn === op);
       journal.verbs.push(op);
+      c.fx.burst(560, 350, gold, 35);
       saveBook(journal);
       c.fx.popup(360, 316, "+ " + words[0], gold);
+    }
+    if (
+      !paid &&
+      chosen >= 0 &&
+      agents === assignment + 1 &&
+      op === verbCards[chosen].mission &&
+      !miss
+    ) {
+      paid = true;
+      c.extraCoins += 3;
+      armor++;
+      c.fx.burst(360, 420, teal, 48);
+      c.fx.popup(360, 385, "+3   ◈ +1", gold);
     }
     if (newCode && plan.size % 3 === 0) {
       armor++;
@@ -545,6 +630,19 @@ export function rescue(c: GameCtx, legacy: Word[]): Scene {
       2,
     );
   }
+  const dockOrder = () => op === "ferry" || op === "redGate";
+  const dockIndex = () =>
+    objective < 0
+      ? (level * 2 + agents + Number(op === "redGate")) % 3
+      : objective;
+  const boatX = () =>
+    targetX[dockIndex()] +
+    (dockIndex() === 2 ? -1 : 1) *
+      (stage === 2
+        ? 81 + Math.min(1, success * 0.85) * 155
+        : stage === 1
+          ? port.arrival() * 108
+          : 0);
   function dispatch() {
     stopMic();
     if (road()) {
@@ -556,6 +654,10 @@ export function rescue(c: GameCtx, legacy: Word[]): Scene {
     }
     // Field orders require physically approaching the marked part of the level.
     switch (op) {
+      case "redGate":
+      case "ferry":
+        objective = dockIndex();
+        break;
       case "avoid":
       case "leave":
         objective = 2;
@@ -582,7 +684,8 @@ export function rescue(c: GameCtx, legacy: Word[]): Scene {
     }
     // Allow a corrected warning to be read before the two-second crossing.
     // The patrol resumes if the player lingers or takes the long way round.
-    if (miss && hunt > 0) hunt = Math.max(4, hunt);
+    if ((miss || op === "redGate" || op === "ferry") && hunt > 0)
+      hunt = Math.max(4, hunt);
     port.start(op, objective, level);
     stage = 1;
     dest = hero;
@@ -647,6 +750,7 @@ export function rescue(c: GameCtx, legacy: Word[]): Scene {
   }
   spawn();
   function advance(dt: number) {
+    if (ledger) return;
     if (upper && lower && !c.over) {
       lift += dt / 0.94;
       if (lift >= 1) {
@@ -740,7 +844,16 @@ export function rescue(c: GameCtx, legacy: Word[]): Scene {
       const t = Math.min(1, success / duration);
       travel += dt * (op === "turbo" ? 710 : road() ? 409 : 214);
       const left = op === "left" || op === "scout";
-      dest = op === "hold" || op === "shelter" ? hero : left ? 85 : 595;
+      dest =
+        op === "ferry"
+          ? boatX()
+          : op === "redGate"
+            ? targetX[dockIndex()]
+            : op === "hold" || op === "shelter"
+              ? hero
+              : left
+                ? 85
+                : 595;
       hero += clamp(dest - hero, -dt * 325, dt * 325);
       bob = op === "jump" || op === "vault" ? Math.sin(t * Math.PI) * 125 : 0;
       if (t >= 1) {
@@ -790,6 +903,14 @@ export function rescue(c: GameCtx, legacy: Word[]): Scene {
       }
       if (stage === 1) {
         const event = port.advance(dt, cloak > 0);
+        if (dockOrder()) {
+          hero = op === "ferry" && port.arrival() ? boatX() : port.agentX();
+          dest = hero;
+        }
+        if (event === "dock") {
+          c.sfx("flip");
+          c.fx.burst(targetX[objective], 637, teal, 26);
+        }
         if (event === "win") {
           complete();
           return;
@@ -814,7 +935,14 @@ export function rescue(c: GameCtx, legacy: Word[]): Scene {
         if (event === "search") {
           alarm += 0.21;
           c.sfx("tick");
-          announce(op === "past" || op === "danger" ? ph.es : script("clue"));
+          announce(
+            op === "past" ||
+              op === "danger" ||
+              op === "ferry" ||
+              op === "redGate"
+              ? ph.es
+              : script("clue"),
+          );
         }
       }
       if (cloak <= 0) {
@@ -894,7 +1022,7 @@ export function rescue(c: GameCtx, legacy: Word[]): Scene {
       }
     }
     if (op === "ferry") {
-      const x = 754 - t * 252;
+      const x = boatX();
       slab(g, x - 79, 421, 170, 44, "#ce7444", 15);
       slab(g, x - 16, 382, 60, 42, "#f6dfbf", 7);
       slab(g, x - 8, 389, 41, 25, "#215977", 3);
@@ -903,13 +1031,7 @@ export function rescue(c: GameCtx, legacy: Word[]): Scene {
     if (op === "past" || op === "danger") {
       // Both roads are present. Reveal the consequence as the agent moves.
       const closing =
-        stage === 3
-          ? 1
-          : stage === 1
-            ? clamp((port.position().y - 828) / -177, 0, 1)
-            : stage === 2
-              ? 1
-              : 0;
+        stage === 3 ? 1 : stage === 1 ? port.progress() : stage === 2 ? 1 : 0;
       gate(g, 594, 466, op === "past" ? 1 - closing : 1, "#a9394c");
       slab(g, 36, 407, 176, 59, "#33405b", 8);
       for (let i = 0; i < 5; i++)
@@ -923,7 +1045,23 @@ export function rescue(c: GameCtx, legacy: Word[]): Scene {
         }
       }
     }
-    if (op === "gate" || op === "redGate" || op === "seal") {
+    if (op === "redGate") {
+      const red = dockIndex();
+      for (let i = 0; i < 3; i++) {
+        const open =
+          stage === 3 && i === marker
+            ? clamp((1.7 - boom) * 1.8, 0, 1)
+            : i !== red
+              ? 0
+              : stage === 2
+                ? 1
+                : stage === 1
+                  ? Math.min(1, port.arrival() * 1.7)
+                  : 0;
+        gate(g, targetX[i], 466, open, doorColors[(i + 3 - red) % 3]);
+      }
+    }
+    if (op === "gate" || op === "seal") {
       gate(
         g,
         520,
@@ -1056,13 +1194,25 @@ export function rescue(c: GameCtx, legacy: Word[]): Scene {
             5,
           );
     } else {
-      walk.walk = Math.abs(dest - hero) > 3 ? 1 : 0;
+      walk.walk =
+        Math.abs(dest - hero) > 3 ||
+        (stage === 1 && dockOrder() && marker >= 0 && !port.arrival())
+          ? 1
+          : 0;
       walk.face = dest < hero ? -1 : 1;
       walk.glow = cloak > 0;
       person(
         g,
         hero,
-        474 - bob,
+        474 -
+          bob -
+          (op === "ferry"
+            ? stage === 2
+              ? 58
+              : stage === 1
+                ? Math.min(1, port.arrival() * 3) * 58
+                : 0
+            : 0),
         0.84,
         runner === 1 ? partner : runner === 2 ? guard : suit,
         ambient * 0.025,
@@ -1070,7 +1220,7 @@ export function rescue(c: GameCtx, legacy: Word[]): Scene {
       );
     }
     if (stage === 3) {
-      gate(g, dest, 466, 1, "#a84036");
+      if (op !== "redGate") gate(g, dest, 466, 1, "#a84036");
       for (let i = 0; i < 3; i++)
         ring(g, dest, 416, (1.71 - boom) * 75 + i * 17, coral);
       g.fillStyle = "#ff392537";
@@ -1103,7 +1253,70 @@ export function rescue(c: GameCtx, legacy: Word[]): Scene {
       label(g, "≋ ≋", x, y, 33, gold);
     else c.item(g, a.word, "p2w", x, y, 84);
   }
+  function codebook(g: G) {
+    slab(g, 18, 176, 684, 808, ink, 25);
+    label(g, "Código de misión", 360, 219, 40, gold);
+    label(g, "Choose a verb for order " + (assignment + 1), 360, 280, 25, sky);
+    for (let i = 0; i < 4; i++) {
+      const card = verbCards[i],
+        open = journal.verbs.includes(card.earn),
+        selected = i === chosen;
+      const x = i % 2 ? 370 : 40,
+        y = i < 2 ? 333 : 578;
+      slab(g, x, y + 9, 310, 216, selected ? "#167c6a" : "#0b101f", 17);
+      slab(
+        g,
+        x,
+        y,
+        310,
+        216,
+        selected ? "#104d4c" : open ? "#264467" : "#212f47",
+        17,
+      );
+      line(
+        g,
+        x + 20,
+        y + 15,
+        x + 290,
+        y + 15,
+        selected ? teal : open ? gold : "#546783",
+        4,
+      );
+      label(g, cardNames[i], x + 155, y + 57, 35, open ? gold : sky);
+      label(g, script(card.earn), x + 155, y + 97, 21, "#fff", 280);
+      label(
+        g,
+        open ? script(card.mission) : "Nivel " + card.level,
+        x + 155,
+        y + 147,
+        23,
+        open ? teal : sky,
+        284,
+      );
+      label(
+        g,
+        selected ? "✓   Selected" : open ? "Select   ›" : "Complete this order",
+        x + 155,
+        y + 187,
+        20,
+        open ? "#fff" : sky,
+      );
+    }
+    label(g, "Clean delivery   •   +3 coins and armor", 360, 831, 22, gold);
+    slab(g, 69, 865, 582, 89, "#177367", 16);
+    label(
+      g,
+      chosen < 0 ? "Back to mission" : "Use   " + cardNames[chosen] + "   ›",
+      360,
+      909,
+      30,
+    );
+  }
   function show(g: G) {
+    if (ledger) {
+      codebook(g);
+      return;
+    }
     scenery(g, c.t);
     horizon(g, c);
     slab(g, 0, 190, 720, 810, "#081628ed", 1);
@@ -1122,16 +1335,42 @@ export function rescue(c: GameCtx, legacy: Word[]): Scene {
       teal,
       282,
     );
-    label(
-      g,
-      "×" + chain + "   ◈ " + armor + "   " + journal.verbs.length + "/4",
-      478,
-      217,
-      22,
-      sky,
-      209,
-    );
-    if (time > 3) label(g, ph.en, 360, 260, 22, "#fff", 630);
+    label(g, "×" + chain + "   ◈ " + armor, 389, 217, 22, sky, 209);
+    if (opening() && assignment >= 0) {
+      slab(g, 493, 194, 198, 67, "#29577d", 12);
+      label(
+        g,
+        chosen >= 0
+          ? cardNames[chosen] + " ✓"
+          : "Verbos " + journal.verbs.length + "/4",
+        592,
+        226,
+        25,
+        gold,
+        184,
+      );
+    } else
+      label(
+        g,
+        chosen === -1
+          ? "Verbos " + journal.verbs.length + "/4"
+          : cardNames[chosen] + (paid ? " ✓" : " · " + (assignment + 1)),
+        594,
+        218,
+        21,
+        gold,
+        169,
+      );
+    if (time > 3)
+      label(
+        g,
+        ph.en,
+        opening() ? 255 : 360,
+        260,
+        22,
+        "#fff",
+        opening() ? 445 : 630,
+      );
     if (onRoad()) {
       chase.draw(g, c.hintOn);
       return;
@@ -1314,6 +1553,14 @@ export function rescue(c: GameCtx, legacy: Word[]): Scene {
     }
     slab(g, 610, 889, 95, 85, "#265571", 11);
     label(g, "↻", 657, 930, 42, gold);
+    if (stage === 2 && newVerb >= 0) {
+      const size = Math.min(1, success * 5),
+        cy = 411 - 50 * size;
+      slab(g, 150, cy - 41, 420, 82, "#0b2438", 15);
+      line(g, 169, cy + 36, 551, cy + 36, gold, 4);
+      label(g, "★   " + cardNames[newVerb], 360, cy - 13, 28, gold);
+      label(g, script(verbCards[newVerb].mission), 360, cy + 17, 22, teal, 390);
+    }
     if (!agents && !placed.length && stage === 0) {
       const command = journal.best === 3 && level < 4;
       if (command) {
@@ -1354,13 +1601,42 @@ export function rescue(c: GameCtx, legacy: Word[]): Scene {
     }
   }
   return {
+    panelOpen: () => ledger,
     update: advance,
     draw: show,
     hint,
     dir(d) {
       if (onRoad()) drive(d === "left" ? -1 : d === "right" ? 1 : 0);
+      else if (stage === 1 && !port.arrival() && !c.over) {
+        if (marker < 0)
+          marker = port.agentX() < 240 ? 0 : port.agentX() > 480 ? 2 : 1;
+        marker = clamp(
+          marker + (d === "left" ? -1 : d === "right" ? 1 : 0),
+          0,
+          2,
+        );
+        dest = targetX[marker];
+        port.steer({ x: dest, y: d === "up" ? 651 : 828 });
+      }
     },
     down(p) {
+      if (c.over) return;
+      if (ledger) {
+        choose(p.x, p.y);
+        return;
+      }
+      if (
+        opening() &&
+        assignment >= 0 &&
+        p.x >= 490 &&
+        p.y >= 190 &&
+        p.y <= 268
+      ) {
+        stopMic();
+        ledger = true;
+        c.sfx("flip");
+        return;
+      }
       if (onRoad() && !c.over) {
         drive(chase.action() ? 0 : p.x < 240 ? -1 : p.x > 480 ? 1 : 0);
         return;
@@ -1379,10 +1655,11 @@ export function rescue(c: GameCtx, legacy: Word[]): Scene {
         return;
       }
       if (stage === 1) {
+        if (port.arrival()) return;
         if (p.y >= 575 && p.y < 884) {
           port.steer(p);
           dest = clamp(p.x, 55, 665);
-          marker = Math.floor(p.x / 240);
+          marker = clamp(Math.floor(p.x / 240), 0, 2);
         } else if (p.y >= 318 && p.y < 507) {
           marker = clamp(Math.floor(p.x / 240), 0, 2);
           dest = targetX[marker];
@@ -1401,6 +1678,7 @@ export function rescue(c: GameCtx, legacy: Word[]): Scene {
         p.x <= 695
       ) {
         advancedReplay = !advancedReplay;
+        if (advancedReplay) chosen = -1;
         c.sfx("flip");
         return;
       }
@@ -1466,7 +1744,7 @@ export function rescue(c: GameCtx, legacy: Word[]): Scene {
     },
     move(p) {
       if (onRoad() || !c.ptr.down) return;
-      if (stage === 1 && p.y >= 575 && p.y < 884) {
+      if (stage === 1 && !port.arrival() && p.y >= 575 && p.y < 884) {
         port.steer(p);
         dest = clamp(p.x, 55, 665);
         return;
@@ -1524,6 +1802,7 @@ export function rescue(c: GameCtx, legacy: Word[]): Scene {
     },
     act: dodge,
     solve() {
+      if (ledger) return { x: 360, y: 910 };
       if (stage > 1 || cool > 0 || upper) return;
       if (onRoad()) return chase.solve();
       if (stage === 1) return port.solve();
@@ -1540,7 +1819,16 @@ export function rescue(c: GameCtx, legacy: Word[]): Scene {
       detach();
     },
     dbg: () => ({
+      ledger,
+      reserve,
+      relayAwards,
+      chosen,
+      assignment,
+      paid,
+      newVerb,
+      verbs: journal.verbs.slice(),
       op,
+      alarmGate: stage === 3 && op === "redGate" ? dest : -1,
       agents,
       stage,
       repair,
