@@ -1,7 +1,7 @@
 import { impact } from "./impact";
 import { thumbs } from "./thumbs";
 import type { GameCtx, GameDef, Session } from "../engine";
-import { guided, effect } from "./coach";
+import { guided, effect, type PanelScene } from "./coach";
 import { lessons, type LessonId } from "./lessons";
 import { onSurge } from "./surge";
 export const stageIndex = (ctx: GameCtx) => Math.min(9, Math.max(0, ((ctx as Partial<Session>).level ?? 1) - 1));
@@ -25,12 +25,12 @@ export function mission(def: GameDef, position?: () => number): GameDef {
             grade.call(c, ok, x, y, w);
             if (ok) blast.fire(true, x, y);
           };
-          const scene = def.make(c);
+          const scene: PanelScene = def.make(c);
           const tick = scene.update,
             paint = scene.draw;
           scene.draw = (g) => {
             paint(g);
-            blast.draw(g);
+            if (!scene.panelOpen?.()) blast.draw(g);
           };
           scene.update = (dt) => {
             blast.tick(dt);

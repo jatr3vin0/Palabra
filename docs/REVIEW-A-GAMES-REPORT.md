@@ -20,6 +20,14 @@ A third seed extended the focused sample to 960 campaigns across 16 games, inclu
 
 All 550 random-input checks and 550 recovery checks passed. The preview opened all stages in WebKit and Chromium, passed 32 launch shortcuts and 65 rotation checks, including one delayed layout reading in Cápsulas that settled before assertion. The stage data has 550 location and power names, 150 regular guardians and 55 final guardians with distinct final move sequences. The games share 20 action types and ten base bonuses. Those counts do not establish 550 distinct mechanics or animations.
 
+### Parejas · album and payouts
+
+A match reward could obscure the album when it opened immediately after a successful set. Parejas now signals when the menu, daily lobby or album owns the screen. The game skips the extra impact, coach and particle layers while those panels are open. Timers still advance. No changes to the shared engine, Spanish credit or spoken lines.
+
+The original build failed an image comparison when a live payout was drawn over the collection. The browser test now checks that the album pixels stay unchanged and that effects draw again after closing. It runs on every level in both Solo and Casa. On levels seven through ten, the picture and word alone earned no credit, listening was free and completing the triplet earned one credit. Final loot equaled three times the accumulated streak points. Matched objects stay on shelves during the deal. The album carries them between deals.
+
+The focused suite has 200 mode scenarios and 28 daily plays across Chromium and WebKit. It exercises rival memory, sentence halves, the castle board, the timed route, room selection, audio and a daily streak including a skipped day. Copying the daily result uses a test clipboard. Device sharing and physical audio quality remain open.
+
 ### Invasores · final countershot
 
 On level five with seed 18129, the last wave disappeared while a countershot was due. The session remained active for the guardian. A remaining physics step tried to fire from a missing enemy and crashed. The new regression recreates that timing on all ten levels at five speeds. Empty formations can no longer shoot or receive fire during the handoff.

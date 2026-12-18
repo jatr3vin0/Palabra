@@ -244,7 +244,10 @@ function paint(g: G, s: Coach, reduced: boolean) {
 
 // Preserve the session's vocabulary selection, grading and life rules.
 // Game-specific powers live at each collision. The shared layer presents rewards and tracks consecutive matches.
-export function guided<S extends Scene>(
+// A full-screen menu owns the canvas until play resumes.
+export type PanelScene = Scene & { panelOpen?: () => boolean };
+
+export function guided<S extends PanelScene>(
   c: GameCtx,
   id: LessonId,
   create: () => S,
@@ -469,6 +472,13 @@ export function guided<S extends Scene>(
   };
   const scene = create(),
     { update, draw, destroy } = scene;
+  const panelOpen = scene.panelOpen;
+  if (panelOpen) {
+    const drawEffects = c.fx.draw;
+    c.fx.draw = (g) => {
+      if (world.active() || !panelOpen()) drawEffects.call(c.fx, g);
+    };
+  }
   // Respect the original physical win condition even in optional modes.
   const atGoal = !c.manualEnd;
   c.manualEnd = true;
@@ -541,6 +551,7 @@ export function guided<S extends Scene>(
       return;
     }
     draw(g);
+    if (panelOpen?.()) return;
     g.save();
     g.setTransform(m);
     world.paint(g);

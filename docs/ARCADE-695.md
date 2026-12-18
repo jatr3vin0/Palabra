@@ -771,7 +771,7 @@ Each row refers to the batch size and original item number in the owner’s thre
 | 225 | 13 | Core found | Pass and play · A miss hands off play. Stealing doubles value and the Mío action adds one. |
 | 225 | 14 | Not located | Modos • Frases · Frases uses authored beginnings and endings. A completed pair plays the full phrase. Plausible alternatives outside the phrase bank are excluded. |
 | 225 | 15 | Not located | Casa · The walking character travels between rooms and carries selections. Matching cards occupy distinct rooms. |
-| 150 | 1 | Not located | Casa · In Casa cabinets remain in place. Matched objects persist on the shelf during a deal and the album carries across deals. |
+| 150 | 1 | Not located | Casa · In Casa cabinets remain in place. Matched objects persist on the shelf during a deal and the album carries across deals. Payout effects stay behind the album. The browser test checks the canvas again after returning to play. |
 | 150 | 2 | Core found | Solo • la luz · In darkness the lamp exposes neighbors. Matching its set gives an extra look. An initial preview remains. |
 | 150 | 3 | Core found | Fortaleza · Ojo, Reloj and Bomba affect the fortress. The thief appears in the final section. |
 | 150 | 4 | Not located | Solo • 7–10 · Triplets include audio, pay triple loot and two bonus coins. The album allows replay. |

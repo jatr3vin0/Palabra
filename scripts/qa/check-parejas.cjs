@@ -29,6 +29,15 @@ async function mission({ level, palace, mode }) {
       0,
     );
     s.draw(g);
+    if (k === "album" || k === "resumed") {
+      // Engine draws session effects after the scene. Reproduce a live payout.
+      c.fx.popup(360, 540, "+2", "#ffffff");
+      c.fx.update(0.12);
+      const panel = canvas.toDataURL();
+      c.fx.draw(g);
+      const changed = canvas.toDataURL() !== panel;
+      check(changed === (k === "resumed"), "effect visibility at " + k);
+    }
     snaps[k] = canvas.toDataURL("image/jpeg", 0.86).split(",")[1];
   }
   const tick = () => {
@@ -655,6 +664,7 @@ async function mission({ level, palace, mode }) {
       }
       tap(352, 940);
       check(!debug().album.open && c.progress === 1, "resume");
+      snap("resumed");
       check(
         debug()
           .cards.filter((a) => a.id === id)

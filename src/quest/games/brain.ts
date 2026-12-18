@@ -283,6 +283,7 @@ export const parejas: GameDef = mission({
       }
     };
     return {
+      panelOpen: () => menu || !!lobby || album.open(),
       update(dt) {
         if(trial)return trial.update(dt);
         if(daily)return daily.update(dt);
