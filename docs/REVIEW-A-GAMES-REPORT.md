@@ -795,3 +795,11 @@ The reeds bend ahead of strong wind. A countdown, spoken direction when the radi
 
 Reused Viento a la derecha and Viento a la izquierda. No new lines. Seven fixture groups including 100 mixed crossings, 60 campaigns, 100 pointer cases, three real-clock pointer simulations and a fresh 3/3 bot in 54 seconds passed. Touch timing still needs a physical device.
 One first pass flagged an unidentified DIV covering three sampled inputs in portrait at level 1. The identical seed cleared on replay with element diagnostics. Retain as an intermittent startup risk.
+
+### La Serpiente Hambrienta pre-change audit
+
+A fixed edge wrap at length eight is represented by lock icons. No threshold or door name is explained, and the body draws through the entire orchard after a wrap. Fruit spawns stop at the apple quota even if a Spanish target remains. Check a growing and shrinking route, wrap rendering, fruit recovery, the rival, five-apple tiers, one-way gates and final exit.
+
+### La Serpiente Hambrienta results
+
+Added swipe turns alongside the buttons, length counters and visible portals. The exit cannot cut off a fruit order. Preserved the orchard seasons, lane rules, peppers and rival. Reused La puerta. No new speech. Seven checks including 100 mixed orchards, 60 campaigns, 100 pointer cases, three real-time opening checks and a fresh 3/3 bot in 75 seconds. Physical swipe feel remains open.

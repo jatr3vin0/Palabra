@@ -151,7 +151,7 @@ export const lessons = {
     "Collect feathers before each flag. Flap on the drumbeat to widen the next gap. Cracked stone forgives a light brush.",
   ],
   serpiente: [
-    "Turn before the wall and avoid your growing tail.",
+    "Swipe to turn. La puerta opens at the marked length.",
     "Eat the matching fruit",
     "Reach the fruit goal, then follow the exit arrow.",
   ],
