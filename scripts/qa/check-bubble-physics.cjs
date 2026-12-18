@@ -1,0 +1,272 @@
+// White-box probes against the production closure with deterministic starting positions.
+// No test interface is compiled into the game. Browser checks cover the actual controls.
+const fs = require("node:fs"),
+  assert = require("node:assert/strict"),
+  ts = require("typescript");
+const file = fs.readFileSync("src/quest/games/burbujas.ts", "utf8");
+const start = file.indexOf("const R = 30"),
+  end = file.indexOf("return {\n      draw,");
+assert(start > 0 && end > start);
+const code = ts.transpileModule(
+  file.slice(start, end) +
+    `
+return {
+ fixed(){board=[];depth=0;rain=0;gold=false;special=-1;shot.k=0;shot.event="board";charge=0;shot.x=360;shot.y=264;shot.impact=null;shot.bank=0;drops=[];fuse=0;freeze=0},
+ add,attach,resolve,shot,detach,awardDrop,gate,form,scaffold,update,pressure,overflow,spawn,trace,launch,advance,sendWall,send,
+ setStage(n){stage=n},versus(){mode="duelo"},protect(){prisoner=true},align(k){shot.k=k},ice(){special=1},
+ read(){return {board,drops,score,speech,freeze,depth,gold,bonus,damage,wildEarned,prisoner,free,core,guard,won,rival,wall,canceled,returned,fuse,joint}}
+}`,
+  { compilerOptions: { target: ts.ScriptTarget.ES2022 } },
+).outputText;
+const fixture = new Function(
+  "ctx",
+  "pattern",
+  "rank",
+  "T",
+  "onSurge",
+  "const COL=[];" + code,
+);
+let total = 0;
+function test(name, fn, level = 1) {
+  const nop = () => {},
+    ctx = {
+      goal: 12,
+      progress: 0,
+      hits: 0,
+      extraCoins: 0,
+      round: () => ({}),
+      sfx: nop,
+      say: nop,
+      hurt() {
+        this.hits++;
+      },
+      fx: { burst: nop, popup: nop, confetti: nop },
+    };
+  const f = fixture(
+    ctx,
+    level - 1,
+    Math.floor((level - 1) / 3),
+    new Proxy({}, { get: (_, k) => k }),
+    nop,
+  );
+  f.fixed();
+  fn(f, ctx);
+  console.log("PASS", name);
+  total++;
+}
+function pair(f, v = -1) {
+  const b = f.add(0, 3, 0, v);
+  f.add(0, 2, 0);
+  return b;
+}
+test("single mark cannot freeze", (f) => {
+  f.add(0, 3, 0, 1);
+  assert(!f.attach());
+  assert.equal(f.read().freeze, 0);
+});
+test("three activates ten seconds of ice", (f) => {
+  pair(f, 1);
+  assert(f.attach());
+  assert.equal(f.read().freeze, 10);
+});
+test("blast includes a different color", (f) => {
+  pair(f, 0);
+  f.add(0, 5, 1);
+  f.attach();
+  assert.equal(f.read().board.length, 0);
+});
+test("magnet crosses a gap", (f) => {
+  pair(f, 2);
+  f.add(0, 8, 0);
+  f.attach();
+  assert.equal(f.read().board.length, 0);
+});
+test("heavy matched cluster falls intact", (f) => {
+  pair(f, 3);
+  f.attach();
+  assert.equal(f.read().drops.length, 3);
+});
+test("armor cracks then breaks", (f) => {
+  const a = pair(f);
+  a.armor = 2;
+  f.attach();
+  assert.equal(a.armor, 1);
+  assert(f.read().speech.includes("jumpAgain"));
+  f.add(0, 2, 0);
+  f.attach();
+  assert(!f.read().board.includes(a));
+});
+test("one bank reaches the offset diagonal", (f) => {
+  f.add(0, 3, 0);
+  f.add(0, 6, 1);
+  f.add(1, 5, 0);
+  f.shot.bank = 1;
+  assert(f.attach());
+  assert.equal(f.read().score, 600);
+});
+test("two banks pierce the entire first cluster", (f) => {
+  const a = f.add(2, 4, 1);
+  f.add(2, 5, 1);
+  const b = f.add(0, 4, 0);
+  const s = f.shot;
+  f.launch(s, { x: 360, y: 300 });
+  s.bank = 2;
+  for (let i = 0; i < 200 && !s.event; i++) f.advance(s);
+  assert(s.ignore.includes(a));
+  assert.equal(s.ignore.length, 2);
+  assert.equal(s.impact, b);
+});
+test("triple bank bursts without a match", (f) => {
+  f.add(0, 3, 1);
+  f.shot.bank = 3;
+  f.attach();
+  assert(!f.read().board.length);
+});
+test("ceiling match restores a row", (f) => {
+  pair(f);
+  f.pressure();
+  f.shot.y += 53;
+  f.attach();
+  assert.equal(f.read().depth, 0);
+});
+test("ordered fuse releases anchors", (f) => {
+  pair(f).chain = 1;
+  const b = f.add(0, 7, 2);
+  b.chain = 2;
+  f.add(0, 8, 2);
+  f.add(0, 0, 1);
+  f.attach();
+  assert.equal(f.read().fuse, 1);
+  f.align(2);
+  f.shot.x = 480;
+  f.attach();
+  assert.equal(f.read().fuse, 2);
+  assert.equal(f.read().board.length, 0);
+});
+test("wrong order keeps the anchor", (f) => {
+  pair(f).chain = 2;
+  f.add(0, 8, 1);
+  f.attach();
+  assert.equal(f.read().fuse, 0);
+  assert.equal(f.read().board.length, 1);
+});
+test("cage falls by support", (f, c) => {
+  f.protect();
+  pair(f);
+  f.add(1, 2, 1).prison = true;
+  f.attach();
+  assert(!f.read().prisoner && f.read().wildEarned);
+  assert.equal(c.hits, 0);
+});
+test("direct cage damage forfeits the rescue", (f, c) => {
+  f.protect();
+  const a = pair(f);
+  a.prison = true;
+  f.shot.impact = a;
+  f.attach();
+  assert.equal(c.hits, 1);
+  assert(!f.read().wildEarned);
+});
+function danger(f) {
+  for (let i = 0; i < 7; i++) f.add(i, 4, 1);
+  f.add(6, 5, 1);
+  f.pressure();
+  f.overflow();
+  assert(f.read().gold);
+  assert.equal(f.read().board.length, 8);
+  f.shot.y = 688;
+  f.shot.x = 390;
+}
+test("golden miss takes one life", (f, c) => {
+  danger(f);
+  f.resolve();
+  assert.equal(c.hits, 1);
+  assert(!f.read().gold);
+});
+test("golden match saves the line", (f, c) => {
+  danger(f);
+  f.align(1);
+  f.resolve();
+  assert.equal(c.hits, 0);
+  assert(!f.read().gold);
+});
+test("avalanche layout has a real support", (f) => {
+  f.setStage(2);
+  f.form();
+  const a = f.read();
+  assert(a.joint);
+  a.board.splice(a.board.indexOf(a.joint), 1);
+  const n = f.detach();
+  assert(n >= 20);
+  f.awardDrop(n);
+  assert(a.speech.includes("bubSlide"));
+  assert(f.read().wildEarned);
+}, 7);
+test("ring doubles drop points", (f) => {
+  f.shot.thread = true;
+  f.awardDrop(10);
+  assert.equal(f.read().score, 5000);
+  assert(f.read().speech.includes("bubRain"));
+});
+test("catch 5 and avoid a cracked drop", (f, c) => {
+  const a = f.read();
+  a.drops.push({ x: 360, y: 700, vy: 0, k: 0, mass: 5, bad: false });
+  f.update(0.01);
+  assert.equal(f.read().bonus, 0);
+  a.drops.push({ x: 360, y: 700, vy: 0, k: 0, mass: 1, bad: true });
+  f.update(0.01);
+  assert.equal(c.hits, 1);
+});
+test("rival intercept and return seam", (f) => {
+  f.versus();
+  f.send(6);
+  for (let i = 0; i < 80; i++) f.update(0.02);
+  assert.equal(f.read().canceled, 1);
+  assert.equal(f.read().rival, 5);
+  f.sendWall();
+  f.shot.event = "wall";
+  f.align(f.read().wall);
+  f.shot.x = 220;
+  assert(!f.attach());
+  f.shot.x = 360;
+  assert(f.attach());
+  assert.equal(f.read().returned, 1);
+});
+test("guardian rejects wrong color and front core hits", (f) => {
+  f.gate();
+  f.shot.event = "core";
+  f.align((f.read().guard + 1) % 3);
+  assert(!f.attach());
+  for (let i = 0; i < 2; i++) {
+    f.align(f.read().guard);
+    assert(f.attach());
+  }
+  assert.equal(f.read().depth, 2);
+  f.align(f.read().guard);
+  assert(!f.attach());
+  f.shot.roof = true;
+  f.shot.vy = 150;
+  assert(f.attach());
+  assert(f.read().won);
+});
+for (const sign of [-1, 1])
+  test("real rear path " + sign, (f) => {
+    f.gate();
+    f.shot.event = "core";
+    for (let i = 0; i < 2; i++) {
+      f.align(f.read().guard);
+      assert(f.attach());
+    }
+    assert.equal(f.read().board.length, 0);
+    f.trace(f.shot, { x: 360 + sign * 330, y: 712 - 607 / 2 });
+    assert(
+      f.shot.roof &&
+        f.shot.bank === 1 &&
+        f.shot.event === "core" &&
+        f.shot.y < 375,
+    );
+    f.align(f.read().guard);
+    assert(f.attach());
+    assert(f.read().won);
+  });
+console.log(total, "checks");

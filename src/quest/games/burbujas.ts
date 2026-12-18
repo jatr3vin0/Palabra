@@ -4,27 +4,17 @@ import { stageIndex, mission, onSurge, tier } from "./review";
 import { card, rr, txt } from "../draw";
 import type { GameCtx, GameDef, Round } from "../engine";
 
-const COL = ["#ff5d73", "#ffcf3f", "#3ec6ff", "#5bd66f", "#b07cff"];
-const RAD = 36,
-  TOP = 205,
-  ROWH = 62,
-  LINE = 640,
-  MAXR = 7;
-const colsOf = (r: number) => (r % 2 ? 9 : 10);
-const cx = (r: number, c: number) => RAD + c * 72 + (r % 2) * RAD;
-const cy = (r: number) => TOP + RAD + r * ROWH;
-const nbrs = (r: number, c: number): Array<[number, number]> => {
-  const o = r % 2 ? 1 : 0; // odd rows are shifted right by half a bubble
-  return [
-    [r, c - 1],
-    [r, c + 1],
-    [r - 1, c - 1 + o],
-    [r - 1, c + o],
-    [r + 1, c - 1 + o],
-    [r + 1, c + o],
-  ];
-};
-
+import { T } from "../spoken";
+const COL = [
+  "#ff5d73",
+  "#ffcf3f",
+  "#3ec6ff",
+  "#5bd66f",
+  "#b07cff",
+  "#ff8536",
+  "#f7ffff",
+  "#647085",
+];
 export const burbujas: GameDef = mission({
   id: "burbujas",
   mechanic: "bubble-shooter",
@@ -39,51 +29,8 @@ export const burbujas: GameDef = mission({
   make(ctx: GameCtx) {
     const scenery = setPiece("burbujas");
     ctx.manualEnd = true;
-    const pattern=stageIndex(ctx), rank = tier(ctx);
-    let aiming = false,
-      reload = 0,
-      queued = false,
-      qx = 0,
-      qy = 0,
-      streak = 0,
-      stage = 1;
-    let spare = -1,
-      swapped = false,
-      wild = false,
-      core = 3,
-      drift = 0,
-      cage = 0;
-    let duel = false,
-      rivalRows = 0,
-      rivalTimer = 8,
-      guardColor = 0,
-      orbit = 0;
-    let tower = false,
-      freeze = 0,
-      lock = 0,
-      target = 2,
-      combo = 0;
-    const actions = ["explota", "congela", "cambia"];
-    const dots = [4, 18],
-      solid: number[] = [],
-      warning = [14, 10];
-    let grid: Array<Array<number | null>> = [];
-    let rd!: Round,
-      phase: "aim" | "fly" = "aim",
-      shot = { x: 360, y: 700, vx: 0, vy: 0, k: 0 },
-      loaded = 0,
-      bank = 0,
-      charge = 0,
-      shots = 0,
-      score = 0,
-      hits = 0,
-      rescue = true,
-      ceiling = 17,
-      wind = 0;
-    const falling: Array<{ x: number; y: number; vy: number; k: number }> = [];
-    const popping: Array<{ x: number; y: number; k: number; t: number }> = [];
-    const cardX = (i: number) => 150 + i * 420,
-      CY = 860;
+    const pattern = stageIndex(ctx),
+      rank = tier(ctx);
     const stamps = COL.map((col) => {
       const canvas = document.createElement("canvas");
       canvas.width = canvas.height = 144;
@@ -106,569 +53,1653 @@ export const burbujas: GameDef = mission({
       g.stroke();
       return canvas;
     });
-    function bub(g: CanvasRenderingContext2D, x: number, y: number, k: number, a = 1) {
+    function bub(
+      g: CanvasRenderingContext2D,
+      x: number,
+      y: number,
+      k: number,
+      a = 1,
+    ) {
       g.globalAlpha = a;
-      g.drawImage(stamps[k], x - RAD, y - RAD, 72, 72);
+      g.drawImage(stamps[k], x - R, y - R, R * 2, R * 2);
       g.globalAlpha = 1;
     }
-    const nColors = () => (rank > 1 ? 5 : rank ? 4 : 3);
-    const fillRows = (n: number) => {
-      for (let r = 0; r < n; r++)
-        grid.push(Array.from({ length: colsOf(r) }, (_,x) => {
-          const gap=pattern>0 && r>0 && (x + pattern*r + stage) % (3+pattern%4)===0
-          return gap ? null : Math.floor(Math.random()*nColors())
-        }));
+    const R = 30,
+      Y = 712,
+      line = 617,
+      gray = 7;
+    const names = [
+      T.gridRed,
+      T.gridGold,
+      T.gridBlue,
+      T.gridGreen,
+      T.bubPurple,
+      T.bubOrange,
+      T.bubWhite,
+      "gris",
+    ];
+    const now = [
+      T.bubNow0,
+      T.bubNow1,
+      T.bubNow2,
+      T.bubNow3,
+      T.bubNow4,
+      T.bubNow5,
+      T.bubNow6,
+    ];
+    const additions = [T.bubNew3, T.bubNew4, T.bubNew5, T.bubNew6];
+    const counts = ["", T.bubOne, T.bubTwo, T.bubRemain, T.bubFour, T.bubFive];
+    const verbs = ["explota", "hielo", "imán", "peso", "cambia"];
+    const banks = ["", "pega", "atraviesa", "explota"],
+      calls = ["", T.bubBank, T.bubDouble, T.bubBomb];
+    const room = [
+      "aquí",
+      "mecha",
+      "va y viene",
+      "jaula",
+      "viento",
+      "serpiente",
+      "coraza",
+      "gira",
+      "vendaval",
+      "portal",
+    ][pattern];
+    type Cell = {
+      r: number;
+      c: number;
+      k: number;
+      v: number;
+      armor: number;
+      prison: boolean;
+      chain: number;
+      x: number;
+      y: number;
     };
-    const reindex = () => {
-      grid = grid.map((row, r) => {
-        const want = colsOf(r);
-        const out = row.slice(0, want);
-        while (out.length < want) out.push(null);
-        return out;
-      });
+    type Point = { x: number; y: number };
+    type Drop = Point & {
+      vy: number;
+      k: number;
+      bad: boolean;
+      mass: number;
+      attack: boolean;
     };
-    fillRows(3 + Math.min(2, rank));
-    function spawn() {
-      const left = colorsLeft();
-      loaded = left.length ? left[Math.floor(Math.random() * left.length)] : 0;
-      if (!shots || (charge && shots % 2 === 0 && ctx.progress < ctx.goal)) {
-        rd = ctx.round(2);
-        charge = 0;
+    let board: Cell[] = [],
+      drops: Drop[] = [],
+      bursts: (Point & { k: number; t: number })[] = [];
+    let mode: "ruta" | "torre" | "cinco" | "duelo" = "ruta",
+      stage = 1,
+      shots = 0,
+      hits = 0,
+      score = 0,
+      streak = 0,
+      combo = 0;
+    let time = 0,
+      minute = 0,
+      step = 0,
+      clock = 17,
+      budget = 8 - rank,
+      depth = 0,
+      freeze = 0,
+      rescue = true,
+      gold = false;
+    let aiming = false,
+      sliding = false,
+      x = 360,
+      loaded = 0,
+      next = 0,
+      spare = -1,
+      swapped = false,
+      charge = 0,
+      bonus = -1,
+      special = -1,
+      rd: Round;
+    let wild = -1,
+      wildTime = 0,
+      wildEarned = false,
+      fuse = 0,
+      prisoner = false,
+      free = 0;
+    let gustSide = 1,
+      wind = 0,
+      gust = 0,
+      turn = 0,
+      ring = 360,
+      reload = 0,
+      queued: Point | undefined,
+      shake = 0,
+      phase: "aim" | "fly" = "aim";
+    // The rival can intercept one ball at a time. Uncaught attacks fill its well.
+    const outbound: (Point & { wall: boolean; k: number })[] = [];
+    let cpu = 360,
+      parry = 0,
+      canceled = 0,
+      returned = 0;
+    function send(n: number, wall = false) {
+      for (let i = 0; i < n; i++)
+        outbound.push({
+          x: wall ? 360 : 90 + ((i * 157 + shots * 89) % 540),
+          y: 496 + i * 17,
+          k: shot.k,
+          wall,
+        });
+    }
+    function defend(dt: number) {
+      parry -= dt;
+      if (outbound.length)
+        cpu += Math.max(-dt * 185, Math.min(dt * 185, outbound[0].x - cpu));
+      for (let i = outbound.length - 1; i >= 0; i--) {
+        const b = outbound[i];
+        b.y -= dt * 320;
+        if (b.y > 242) continue;
+        if (b.wall) {
+          if (Math.abs(cpu - 360) < 40 && parry <= 0 && !returning) {
+            sendWall();
+            parry = 3;
+          } else rival += 5;
+        } else if (parry <= 0 && Math.abs(cpu - b.x) < 36) {
+          parry = 2.5;
+          canceled++;
+          ctx.sfx("tick");
+        } else rival++;
+        outbound.splice(i, 1);
       }
-      target = (shots * 3 + stage) % 10;
+    }
+    let rain = 0,
+      missed = 0,
+      rival = 0,
+      incoming = 0,
+      wall = -1,
+      returning = false,
+      caught = 0,
+      damage = 0,
+      attackIn = 8;
+    let boss = false,
+      core = 3,
+      guard = 0,
+      spin = 0,
+      won = false,
+      gateTime = 0;
+    let banner = "",
+      bannerTime = 0,
+      guideTime = 0,
+      delay = 1.75;
+    const speech: string[] = [];
+    function call(value: string, urgent = false) {
+      if (!value) return;
+      if (urgent) speech.unshift(value);
+      else speech.push(value);
+      if (speech.length > 4) speech.splice(urgent ? 4 : 0, 1);
+    }
+    // Use the coach's protected pending slot for ammunition. Dispatching it behind
+    // optional effects could let the next shot replace the call before it was sent.
+    function announce(text: string) {
+      ctx.say(text);
+      delay = Math.max(delay, 0.64 * ctx.speed);
+    }
+    function flash(s: string) {
+      banner = s;
+      bannerTime = 1.7;
+    }
+    function celebrate(s: string) {
+      flash(s);
+      shake = 0.32;
+      ctx.fx.confetti(720);
+      ctx.sfx("win");
+    }
+    const palette = () =>
+      mode === "torre" ? Math.min(7, 3 + minute) : Math.min(5, 3 + rank);
+    const rand = () => Math.floor(Math.random() * palette());
+    const rowY = (r: number) => 264 + 53 * (r + depth + rain);
+    const moves = () => !boss && mode !== "cinco";
+    const rotate = () => moves() && pattern === 7;
+    function position(b: Cell, t: number) {
+      const u = 60 * (b.c - 4) + 30 * (b.r & 1),
+        v = 53 * (b.r - 2);
+      b.x = 360 + u;
+      b.y = rowY(b.r);
+      if (!moves()) return;
+      if (pattern === 2 || pattern === 8) {
+        const a = Math.sin(t * 1.55) * 0.415;
+        b.x += 142 * Math.sin(a);
+        b.y += 142 * (Math.cos(a) - 1);
+      }
+      if (pattern === 5)
+        b.x +=
+          60 *
+          Math.round(
+            Math.sin(((shots - Number(phase === "fly")) * Math.PI) / 2),
+          );
+      if (rotate()) {
+        const a = t * 0.53;
+        b.x = 360 + u * Math.cos(a) - v * Math.sin(a);
+        b.y = rowY(2) + u * Math.sin(a) + v * Math.cos(a);
+      }
+    }
+    function add(r: number, c: number, k: number, v = -1) {
+      const b = { r, c, k, v, armor: 0, prison: false, chain: 0, x: 0, y: 0 };
+      position(b, time);
+      board.push(b);
+      return b;
+    }
+    const adjacent = (a: Cell, b: Cell) =>
+      Math.abs(a.r - b.r) <= 1 &&
+      Math.abs(2 * (a.c - b.c) + (a.r & 1) - (b.r & 1)) <=
+        (a.r === b.r ? 2 : 1) &&
+      a !== b;
+    function flood(seed: Cell[], color = -1, except?: Cell) {
+      const list = seed.slice();
+      for (const a of list)
+        for (const b of board)
+          if (
+            b !== except &&
+            (color < 0 || b.k === color) &&
+            !list.includes(b) &&
+            adjacent(a, b)
+          )
+            list.push(b);
+      return list;
+    }
+    function supports(except?: Cell) {
+      return flood(
+        board.filter((b) => b.r === 0 && b !== except),
+        -1,
+        except,
+      );
+    }
+    let joint: Cell | undefined;
+    function scaffold() {
+      joint = undefined;
+      let most = 0;
+      for (const b of board) {
+        const n = board.length - 1 - supports(b).length;
+        if (n > most) {
+          most = n;
+          joint = b;
+        }
+      }
+      guideTime = Math.max(0, 5 - pattern * 0.62);
+    }
+    function form() {
+      board = [];
+      depth = 0;
+      rain = 0;
+      fuse = 0;
+      prisoner = false;
+      if (mode === "cinco") {
+        joint = undefined;
+        wind = 0;
+        for (let i = 0; i < 5; i++) {
+          add(0, i * 2, i % 3);
+          add(1, i === 4 ? 7 : i * 2, i % 3);
+        }
+        ctx.say(counts[5]);
+        delay = 1;
+        return;
+      }
+      if ((pattern === 6 || mode === "duelo") && stage % 2 === 0) {
+        // A single narrow strut carries enough weight for an avalanche.
+        for (let c = 0; c < 9; c++) add(0, c, c === 3 || c === 4 ? 0 : 1);
+        add(1, 3, 0);
+        for (let r = 2; r <= 4; r++)
+          for (let c = 0; c < 9 - (r & 1); c++) {
+            const b = add(r, c, 1 + ((c + r) % (palette() - 1)));
+            if (c === 1 && r === 4) b.armor = 2;
+          }
+      } else if (rotate()) {
+        for (let r = 0; r <= 4; r++)
+          for (let c = 2; c <= 6; c++) {
+            const d = Math.hypot(60 * (c - 4) + 30 * (r & 1), 53 * (r - 2));
+            if (d >= 86 && d < 130)
+              add(
+                r,
+                c,
+                Math.floor(
+                  (Math.atan2(r - 2, c - 4 + 0.5 * (r & 1)) + 3.15) * 0.95,
+                ) % palette(),
+              );
+          }
+        call(T.bubSpin);
+        flash(room);
+      } else {
+        const cage = pattern === 3 || pattern === 8;
+        for (let r = 0; r < 3 + Number(rank > 0); r++) {
+          for (let c = 0; c < 9 - (r & 1); c++) {
+            if (r === 1 && c !== 1 && c !== 6) continue;
+            if (pattern === 5 && r === 0 && c >= 3 && c <= 5) continue;
+            if (
+              r > 1 &&
+              ((c >= 3 && c <= 5) || (r === 3 && (c === 2 || c === 5)))
+            )
+              continue;
+            const b = add(
+              r,
+              c,
+              (Math.floor(c / 2) + stage + r + pattern) % palette(),
+            );
+            if (r === 2 && (c === 1 || c === 7))
+              b.v = (stage + pattern + (c === 1 ? 0 : 1)) % 4;
+            if (
+              (pattern === 6 || pattern === 9) &&
+              r === 2 &&
+              (c === 0 || c === 8)
+            )
+              b.armor = 2;
+          }
+        }
+        if (cage) {
+          prisoner = true;
+          for (const b of board)
+            if (b.c < 3 && b.r >= 2) {
+              b.prison = true;
+              b.k = b.r === 2 ? 0 : 1;
+              b.v = -1;
+            }
+          call(T.bubCage);
+          flash("jaula ↓ rojo");
+        }
+        if (pattern === 1 || pattern === 4 || pattern === 6 || pattern === 9) {
+          for (const b of board)
+            if (b.r === 2 && (b.c <= 1 || b.c >= 7)) {
+              b.v = -1;
+              b.chain = b.c <= 1 ? 1 : 2;
+              b.k = b.chain === 1 ? 0 : 2;
+            }
+          call(T.bubFuse);
+          flash("1 rojo → 2 azul");
+        }
+        if (pattern === 2 || pattern === 8) call(T.bubSwing);
+        if (pattern === 2) {
+          add(3, 0, 0);
+          add(3, 1, 0);
+          add(4, 1, 1, 3);
+        }
+        if (pattern === 4) {
+          add(2, 3, 0, 2);
+          add(3, 2, 2);
+          add(4, 2, 2);
+        }
+        if (pattern === 5) {
+          add(2, 3, 1);
+          add(3, 3, 1);
+          add(4, 4, 2, 0);
+        }
+        if (pattern === 9) {
+          for (let i = 3; i <= 5; i++) add(1, i, 1);
+          add(2, 4, 4, 0);
+        }
+        if (pattern === 5) call(T.wardMove);
+      }
+      scaffold();
+    }
+    function left() {
+      return [...new Set(board.map((b) => b.k).filter((k) => k !== gray))];
+    }
+    function pick() {
+      const pool = left();
+      return pool.length
+        ? pool[Math.floor(Math.random() * pool.length)]
+        : rand();
+    }
+    function largest() {
+      let size = -1,
+        k = 0;
+      for (const b of board)
+        if (b.k !== gray) {
+          const n = flood([b], b.k).length;
+          if (n > size) {
+            size = n;
+            k = b.k;
+          }
+        }
+      return k;
+    }
+    function emergency() {
+      let low: Cell | undefined;
+      for (const b of board)
+        if (b.k !== gray && !b.prison && (!low || b.y > low.y)) low = b;
+      return low?.k ?? pick();
+    }
+    function spawn() {
+      const colors = left();
+      loaded = boss
+        ? guard
+        : mode === "cinco"
+          ? shots % 3
+          : gold
+            ? emergency()
+            : colors.includes(next)
+              ? next
+              : pick();
+      next = boss ? guard : mode === "cinco" ? (shots + 1) % 3 : pick();
+      if (wall >= 0) spare = wall;
+      else if (spare < 0) spare = pick();
+      if (
+        !shots ||
+        (mode !== "cinco" &&
+          !charge &&
+          ctx.progress < ctx.goal &&
+          shots % 2 === 0)
+      ) {
+        rd = ctx.round(2);
+        delay = Math.max(0.72, 1.68 * ctx.speed);
+      }
+      for (let i = speech.length - 1; i >= 0; i--)
+        if (names.includes(speech[i])) speech.splice(i, 1);
+      if (wildEarned && !boss && !gold && mode !== "cinco") {
+        wild = largest();
+        wildTime = 6;
+        wildEarned = false;
+        announce(names[wild]);
+      } else if (mode === "cinco") call(names[loaded]);
+      else if (!boss) announce(names[loaded]);
+      if (boss) announce(now[guard]);
       swapped = false;
-      if (spare < 0) spare = left[(shots + 1) % left.length] ?? loaded;
-      bank = 0;
       phase = "aim";
       aiming = false;
-      wind = pattern >= 4 ? ((shots+pattern) % 2 ? -1 : 1)*(45+9*pattern) : 0;
+      ring = 120 + ((shots * 5 + stage) % 9) * 60;
     }
-    const colorsLeft = () => {
-      const s = new Set<number>();
-      grid.forEach((row) =>
-        row.forEach((k) => {
-          if (k != null) s.add(k);
-        }),
-      );
-      return [...s];
-    };
+    form();
+    next = pattern === 1 ? 0 : pick();
     spawn();
-    const descend = () => {
-      // one new row appears at the top, everything else moves down a row
-      grid.unshift(Array.from({ length: 10 }, () => Math.floor(Math.random() * nColors())));
-      reindex();
-    };
-    const lowest = () => {
-      for (let r = grid.length - 1; r >= 0; r--) if (grid[r].some((k) => k != null)) return r;
-      return -1;
-    };
-    const check = () => {
-      if (lowest() >= MAXR) {
-        if (rescue) {
-          rescue = false;
-          ctx.fx.popup(360, 590, "¡rescate!", "#fff");
-          ctx.sfx("good");
-        } else ctx.hurt(360, LINE);
-        grid.splice(Math.max(0, MAXR - 3), grid.length);
+    function drop(b: Cell, mass: number) {
+      drops.push({
+        x: b.x,
+        y: b.y,
+        k: b.k,
+        bad: b.armor === 1,
+        mass,
+        vy: 0,
+        attack: false,
+      });
+    }
+    function remove(cells: Cell[], fall = false) {
+      for (const b of cells) {
+        if (fall) drop(b, cells.length);
+        else bursts.push({ x: b.x, y: b.y, k: b.k, t: 0.37 });
       }
-      if (lowest() < 0) {
-        grid.length = 0;
+      board = board.filter((b) => !cells.includes(b));
+    }
+    function detach() {
+      const keep = supports(),
+        lost = board.filter((b) => !keep.includes(b));
+      if (!lost.length) return 0;
+      if (lost.some((b) => b.prison) && prisoner) {
+        prisoner = false;
+        ctx.extraCoins += 4;
+        celebrate("¡libre! +4");
+        wildEarned = true;
+      }
+      remove(lost, true);
+      return lost.length;
+    }
+    function retreat() {
+      if (depth < 1) return;
+      depth--;
+      call(T.bubUp);
+      flash("↑ sube");
+      for (const b of board) position(b, time);
+    }
+    function pressure() {
+      rain = 0;
+      depth++;
+      step = 0;
+      clock = mode === "torre" ? Math.max(4, 13 - minute * 1.3) : 17 - 2 * rank;
+      for (const b of board) position(b, time);
+      ctx.sfx("tick");
+      call(T.bubDown);
+      flash("↓ baja");
+    }
+    function overflow() {
+      if (
+        boss ||
+        gold ||
+        mode === "cinco" ||
+        !board.some((b) => b.y + R >= line)
+      )
+        return;
+      if (rescue) {
+        gold = true;
+        rescue = false;
+        call(T.bubHelp, true);
+        flash("oro · junta 3");
+        if (phase === "aim") {
+          loaded = emergency();
+          announce(names[loaded]);
+          wild = -1;
+        }
+      } else {
+        ctx.hurt(x, line);
+        remove(
+          board.filter((b) => b.r >= Math.max(...board.map((a) => a.r)) - 2),
+          true,
+        );
+        depth = 0;
+      }
+    }
+    function refresh() {
+      if (!board.length && !boss && mode !== "cinco") {
         stage++;
         ctx.extraCoins += 2;
-        ctx.fx.confetti(720);
-        ctx.sfx("win");
-        fillRows(3 + Math.min(2, rank));
+        celebrate("T" + stage + "  +2");
+        form();
       }
-      while (grid.length && grid[grid.length - 1].every((k) => k == null) && grid.length > 3) grid.pop();
-    };
+      overflow();
+    }
     onSurge(ctx, () => {
-      const r = lowest();
-      if (r < 0) return;
-      for (let i = 0; i < grid[r].length; i++) {
-        const k = grid[r][i];
-        if (k == null) continue;
-        falling.push({ x: cx(r, i), y: cy(r), vy: 0, k });
-        grid[r][i] = null;
-      }
-      check();
+      if (!board.length || boss || mode === "cinco") return;
+      const r = Math.max(...board.map((b) => b.r));
+      remove(
+        board.filter((b) => b.r === r && !b.prison),
+        true,
+      );
+      detach();
+      refresh();
     });
-    const attach = () => {
-      // nearest empty cell to where the bubble stopped
-      let best: [number, number] | null = null,
-        bd = 1e9;
-      for (let r = 0; r <= Math.min(MAXR + 1, grid.length); r++) {
-        for (let c = 0; c < colsOf(r); c++) {
-          if (grid[r]?.[c] != null) continue;
-          const ok = r === 0 || nbrs(r, c).some(([a, b]) => grid[a]?.[b] != null);
-          if (!ok) continue;
-          const d = Math.hypot(cx(r, c) - shot.x, cy(r) - shot.y);
-          if (d < bd) {
-            bd = d;
-            best = [r, c];
-          }
+    const fresh = () => ({
+      x: 360,
+      y: Y,
+      vx: 0,
+      vy: 0,
+      k: 0,
+      bank: 0,
+      through: false,
+      ignore: [] as Cell[],
+      thread: false,
+      roof: false,
+      impact: null as Cell | null,
+      event: "",
+      age: 0,
+    });
+    type Flight = ReturnType<typeof fresh>;
+    const shot = fresh(),
+      guide = fresh(),
+      probe = fresh();
+    function launch(s: Flight, to: Point) {
+      const a = Math.max(
+        -3.028,
+        Math.min(-0.114, Math.atan2(Math.min(-22, to.y - Y), to.x - x)),
+      );
+      s.x = x;
+      s.y = Y;
+      s.vx = Math.cos(a) * 1450;
+      s.vy = Math.sin(a) * 1450;
+      s.bank = 0;
+      s.k = loaded;
+      s.through = s.thread = s.roof = false;
+      s.event = "";
+      s.impact = null;
+      s.age = 0;
+      s.ignore.length = 0;
+    }
+    const stepTime = 1 / 240;
+    function advance(s: Flight, real = false) {
+      s.age += stepTime;
+      s.vx += wind * stepTime;
+      s.x += s.vx * stepTime;
+      s.y += s.vy * stepTime;
+      if (s.x < 30 || s.x > 690) {
+        s.x = s.x < 30 ? 60 - s.x : 1380 - s.x;
+        s.vx = -s.vx;
+        s.bank++;
+        if (real && s.bank <= 3) {
+          call(calls[s.bank]);
+          ctx.sfx("flip");
+          ctx.fx.popup(s.x < 360 ? 90 : 630, s.y, banks[s.bank], "#fff");
+          ctx.fx.burst(s.x, s.y, COL[s.k], 12);
         }
       }
-      if (!best) return;
-      const [r, c] = best;
-      while (grid.length <= r) grid.push(Array.from({ length: colsOf(grid.length) }, () => null));
-      const power = charge ? Math.floor((shots - 1) / 2) % 3 : -1;
-      if (power === 2 || wild || bank >= 2) {
-        for (const [a, b] of nbrs(r, c)) {
-          const color = grid[a]?.[b];
-          if (color != null) {
-            shot.k = color;
-            break;
+      if ((s.x - ring) ** 2 + (s.y - 603) ** 2 < 22 ** 2) s.thread = true;
+      if (wall >= 0 && s.y <= 561) {
+        s.event = "wall";
+        return;
+      }
+      if (boss) {
+        const dx = s.x - 360,
+          dy = s.y - 375;
+        if (dx * dx + dy * dy < (core > 1 ? 110 : 66) ** 2) {
+          s.event = "core";
+          return;
+        }
+        if (s.y <= 240) {
+          s.vy = -s.vy;
+          s.roof = true;
+          if (real) {
+            ctx.sfx("flip");
+            ctx.fx.burst(s.x, 240, "#ffe4aa", 18);
           }
         }
+        if (s.y > Y || s.age > 2) s.event = "miss";
       }
-      wild = false;
-      if (power === 1) freeze = 3;
-      grid[r][c] = shot.k;
-      if (c === target) {
-        combo++;
-        ctx.extraCoins++;
-        score += combo * 300;
-        ctx.fx.popup(360, 539, "¡precisión! ×" + combo, "#fff");
-      } else combo = 0;
-      // pop a same-colour cluster of 3+
-      const seen = new Set<string>(),
-        st: Array<[number, number]> = [[r, c]];
-      seen.add(r + "," + c);
-      while (st.length) {
-        const [y, x] = st.pop()!;
-        for (const [a, b] of nbrs(y, x))
-          if (grid[a]?.[b] === shot.k && !seen.has(a + "," + b)) {
-            seen.add(a + "," + b);
-            st.push([a, b]);
+      for (const b of board) {
+        if (
+          (s.x - b.x) ** 2 + (s.y - b.y) ** 2 > 55 ** 2 ||
+          s.ignore.includes(b)
+        )
+          continue;
+        if (s.bank === 2 && !s.through) {
+          s.through = true;
+          s.ignore.push(b);
+          for (let i = 0; i < s.ignore.length; i++)
+            for (const a of board)
+              if (
+                a.k === b.k &&
+                !s.ignore.includes(a) &&
+                adjacent(a, s.ignore[i])
+              )
+                s.ignore.push(a);
+          continue;
+        }
+        s.impact = b;
+        s.event = "board";
+        return;
+      }
+      if (!boss && (s.y <= Math.min(line - 50, rowY(0)) || s.age > 2))
+        s.event = "board";
+    }
+    function trace(s: Flight, to: Point, g?: CanvasRenderingContext2D) {
+      launch(s, to);
+      for (let i = 0; i < 500 && !s.event; i++) {
+        advance(s);
+        if (g) {
+          if (!(i % 2) || s.event) g.lineTo(s.x, s.y);
+          if (wind && i >= 40) break;
+        }
+      }
+    }
+    function nearest() {
+      let row = 0,
+        col = 4,
+        min = Infinity;
+      const p = {
+        x: 0,
+        y: 0,
+        c: 0,
+        r: 0,
+        k: shot.k,
+        v: -1,
+        chain: 0,
+        prison: false,
+        armor: 0,
+      };
+      for (let r = 0; r <= 8; r++)
+        for (let c = 0; c < 9 - (r & 1); c++) {
+          p.r = r;
+          p.c = c;
+          if (
+            board.some((b) => b.r === r && b.c === c) ||
+            (r && !board.some((b) => adjacent(p, b)))
+          )
+            continue;
+          position(p, time);
+          if (p.x < R || p.x > 720 - R) continue;
+          const d = (p.x - shot.x) ** 2 + (p.y - shot.y) ** 2;
+          if (d < min) {
+            min = d;
+            row = r;
+            col = c;
           }
-      }
-      if (power === 0 || (charge === 1 && shots % 2 === 0))
-        for (const [a, b] of nbrs(r, c)) if (grid[a]?.[b] != null) seen.add(a + "," + b);
-      // A detached ball that crosses a matching bubble seeds a second pop.
-      if (seen.size >= 3) {
-        for (const key of [...seen]) {
-          const row = Number(key.split(",")[0]),
-            col = Number(key.split(",")[1]);
-          const color = grid[row]?.[col];
-          for (let y = row + 2; y < grid.length; y++) {
-            if (grid[y]?.[col] == null) continue;
-            if (grid[y][col] === color) {
-              seen.add(y + "," + col);
-              score += 150;
+        }
+      return add(row, col, shot.k);
+    }
+    function attract(origin: Cell) {
+      const targets = board.filter(
+        (b) => b.k === origin.k && b !== origin && !b.prison,
+      );
+      for (const b of targets) {
+        const oldR = b.r,
+          oldC = b.c;
+        let best = (b.x - origin.x) ** 2 + (b.y - origin.y) ** 2;
+        for (let r = 0; r <= 6; r++)
+          for (let c = 0; c < 9 - (r & 1); c++) {
+            if (board.some((a) => a.r === r && a.c === c)) continue;
+            const p = { ...b, r, c };
+            position(p, time);
+            const d = (p.x - origin.x) ** 2 + (p.y - origin.y) ** 2;
+            if (d < best && board.some((a) => a !== b && adjacent(a, p))) {
+              best = d;
+              b.r = r;
+              b.c = c;
+              position(b, time);
             }
-            break;
           }
+        if (b.r !== oldR || b.c !== oldC) ctx.fx.burst(b.x, b.y, COL[b.k], 9);
+      }
+    }
+    function sendWall() {
+      wall = rand();
+      returning = true;
+      call(T.bubWall, true);
+      flash("pared · " + names[wall]);
+      spare = wall;
+      swapped = false;
+    }
+    function awardDrop(n: number) {
+      if (n < 1) return;
+      score += n * 250 * (shot.thread ? 2 : 1);
+      if (n >= 3) {
+        free += n;
+        clock = Math.min(22, clock + 2);
+        ctx.extraCoins++;
+        if (free >= 8) {
+          free %= 8;
+          wildEarned = true;
+          ctx.extraCoins += 3;
+          celebrate("comodín +3");
         }
       }
-      if (seen.size >= (charge ? 2 : 3)) {
-        hits++;
-        if (duel) rivalRows += 1 + Math.floor(seen.size / 5) + bank;
-        if (tower && core > 0 && (shot.k === guardColor || bank >= 2)) {
+      if (n >= 10) {
+        const label = n >= 20 ? T.bubSlide : T.bubRain;
+        call(label, true);
+        celebrate(label + " ×" + n);
+        if (n >= 20) {
+          shake = 0.65;
+          if (mode === "duelo") send(1, true);
+        }
+      }
+    }
+    function attach() {
+      if (shot.event === "wall") {
+        if (shot.k === wall && Math.abs(shot.x - 360) < 43) {
+          wall = -1;
+          returned++;
+          rival += 5;
+          returning = false;
+          celebrate("↗ pared");
+          hits++;
+          return true;
+        }
+        pressure();
+        spare = wall;
+        return false;
+      }
+      if (boss && shot.event !== "board") {
+        if (
+          shot.event === "core" &&
+          shot.k === guard &&
+          (core > 1 || (shot.roof && shot.vy > 0 && shot.y < 375))
+        ) {
           core--;
-          ceiling = Math.min(ceiling, 3.5);
-          guardColor = (guardColor + 1) % Math.max(1, Math.min(COL.length, 3 + rank));
-          ctx.fx.burst(360 + 207 * Math.sin(drift), 272, "#ffa031", 40);
+          spin = 0;
+          hits++;
+          ctx.fx.burst(360, 375, COL[guard], 46);
+          celebrate("✦ " + core);
           if (!core) {
             ctx.extraCoins += 8;
             freeze = 6;
-            ctx.fx.confetti(720);
-            ctx.sfx("win");
-          }
-        }
-        if (bank >= 2) {
-          freeze = 4;
-          ctx.fx.popup(360, 430, "¡doble rebote!", "#81f5fd");
-        }
-        streak++;
-        if (streak % 4 === 0) {
-          rescue = true;
-          ceiling += 2;
-          ctx.extraCoins++;
-        }
-        score += seen.size * (bank + 1) * 100;
-        ctx.fx.burst(shot.x, shot.y, "#6effcb", 32);
-        if (bank) {
-          ctx.extraCoins += bank;
-          ctx.fx.popup(360, 474, "rebote ×" + (bank + 1), "#fff");
-        }
-        for (const key of seen) {
-          const [y, x] = key.split(",").map(Number);
-          if (y === 0 && x === 4 && lock > 0) {
-            lock--;
-            score += 400;
-            ctx.fx.burst(cx(y, x), cy(y), "#ffaf36", 31);
-            continue;
-          }
-          popping.push({ x: cx(y, x), y: cy(y), k: grid[y][x]!, t: 0.35 });
-          grid[y][x] = null;
-        }
-        ctx.sfx("pop");
-        // whatever is no longer connected to the ceiling falls
-        const keep = new Set<string>(),
-          q: Array<[number, number]> = [];
-        grid[0]?.forEach((k, x) => {
-          if (k != null) {
-            keep.add("0," + x);
-            q.push([0, x]);
-          }
-        });
-        while (q.length) {
-          const [y, x] = q.pop()!;
-          for (const [a, b] of nbrs(y, x))
-            if (grid[a]?.[b] != null && !keep.has(a + "," + b)) {
-              keep.add(a + "," + b);
-              q.push([a, b]);
+            boss = false;
+            won = true;
+            board = [];
+          } else {
+            pressure();
+            guard = (guard + 1) % palette();
+            if (core === 1) {
+              // A descending strike needs both a side bank and the roof. Open the two return lanes.
+              remove(board, true);
+              gateTime = 0;
+              call(T.bubRear);
+              flash("↑ techo ↘");
             }
-        }
-        grid.forEach((row, y) =>
-          row.forEach((k, x) => {
-            if (k != null && !keep.has(y + "," + x)) {
-              falling.push({ x: cx(y, x), y: cy(y), vy: 0, k });
-              row[x] = null;
-            }
-          }),
-        );
-        if (falling.length >= 3) {
-          cage += falling.length;
-          ceiling = Math.min(22, ceiling + 2);
-          if (cage >= 8) {
-            cage -= 8;
-            wild = true;
-            ctx.extraCoins += 3;
-            ctx.fx.popup(360, 380, "¡libre! +3", "#ffff7c");
-            ctx.fx.confetti(720);
           }
-          score += falling.length * 250;
-          ctx.fx.popup(360, 540, "lluvia ×" + falling.length, "#fff");
-          ctx.extraCoins++;
+          return true;
         }
-      } else {
+        flash(core === 1 ? "↑ techo ↘" : names[guard]);
+        ctx.sfx("bad");
+        return false;
+      }
+      const center = nearest();
+      if (center.k === gray) return false;
+      if (special === 4 && shot.impact) center.k = shot.impact.k;
+      if (special === 2) attract(center);
+      const group = flood([center], center.k);
+      if (shot.bank === 1)
+        for (const b of board)
+          if (
+            b.k === center.k &&
+            !group.includes(b) &&
+            Math.hypot(b.x - center.x, b.y - center.y) < 112
+          )
+            for (const a of flood([b], b.k))
+              if (!group.includes(a)) group.push(a);
+      const match = group.length >= (charge ? 2 : 3);
+      const bomb = shot.bank >= 3 || special === 0;
+      if (!match && !bomb) {
         streak = 0;
         ctx.sfx("tick");
+        return false;
       }
-      check();
-    };
-    const fire = (to: { x: number; y: number }) => {
-      if (phase !== "aim" || ctx.over) return;
-      if (reload > 0) {
-        queued = true;
-        qx = to.x;
-        qy = to.y;
+      const popped = new Set(group);
+      if (bomb)
+        for (const b of board)
+          if (Math.hypot(center.x - b.x, center.y - b.y) < 118) popped.add(b);
+      const heavy = new Set<Cell>();
+      if (match)
+        for (const b of group) {
+          if (b.chain === 1) {
+            fuse = 1;
+            flash("2 azul");
+            call(T.gridBlue);
+          }
+          if (b.chain === 2 && fuse === 1) {
+            fuse = 2;
+            celebrate("¡mecha!");
+            ctx.extraCoins += 3;
+            for (const a of board) if (a.r === 0) popped.add(a);
+          }
+          if (b.v < 0) continue;
+          flash(verbs[b.v]);
+          if (b.v === 0)
+            for (const a of board) {
+              if (Math.hypot(a.x - b.x, a.y - b.y) < 123) popped.add(a);
+            }
+          if (b.v === 1) freeze = 10;
+          if (b.v === 2) {
+            attract(b);
+            for (const a of flood([b], b.k)) popped.add(a);
+          }
+          if (b.v === 3) for (const a of group) heavy.add(a);
+        }
+      if (match && special === 3) for (const a of group) heavy.add(a);
+      if (shot.bank >= 2) freeze = Math.max(freeze, 4);
+      if ([...popped].some((b) => b.prison) && prisoner) {
+        if (shot.impact?.prison && !gold) {
+          ctx.hurt(shot.x, shot.y);
+          flash("¡jaula! ×");
+          prisoner = false;
+          for (const a of board) a.prison = false;
+        } else for (const b of popped) if (b.prison) popped.delete(b);
+      }
+      for (const b of popped)
+        if (b.armor === 2) {
+          b.armor = 1;
+          popped.delete(b);
+          call(T.jumpAgain);
+          flash("otra vez");
+          score += 400;
+          ctx.fx.burst(b.x, b.y, "#ffd273", 20);
+        }
+      // Crossing a second matching bubble in the same column seeds a cascade.
+      for (const b of [...popped]) {
+        const lower = board.find((a) => a.r >= b.r + 2 && a.c === b.c);
+        if (lower && lower.k === b.k && !lower.prison && !lower.armor) {
+          popped.add(lower);
+          score += 150;
+        }
+      }
+      if ([...popped].some((b) => b.r === 0)) retreat();
+      const mass = [...popped].filter((b) => heavy.has(b));
+      remove(mass, true);
+      remove([...popped].filter((b) => !heavy.has(b)));
+      awardDrop(mass.length + detach());
+      if (!popped.size) return false;
+      if (shot.thread) {
+        combo++;
+        ctx.extraCoins++;
+        score += combo * 300;
+        flash("en el centro ×2");
+      } else combo = 0;
+      if (mode === "duelo")
+        send(1 + Math.floor(popped.size / 4) + Math.min(3, shot.bank));
+      if (++streak % 4 === 0) {
+        rescue = true;
+        clock += 2;
+        ctx.extraCoins++;
+      }
+      hits++;
+      score += 100 * popped.size * (1 + shot.bank);
+      ctx.extraCoins += shot.bank;
+      ctx.fx.burst(shot.x, shot.y, "#6effcb", 32);
+      ctx.sfx("pop");
+      if (shot.bank)
+        ctx.fx.popup(360, 470, "rebote ×" + (1 + shot.bank), "#fff");
+      return match;
+    }
+    function gate() {
+      rain = 0;
+      boss = true;
+      core = 3;
+      spin = 0;
+      gateTime = 0;
+      guard = rand();
+      depth = 0;
+      gold = false;
+      wild = -1;
+      board = [];
+      drops = [];
+      wall = -1;
+      for (let r = 0; r < 5; r++)
+        for (const c of [0, 1, 7, 8])
+          if (c < 9 - (r & 1)) add(r, c, (c + r) % palette());
+      for (let c = 2; c <= 6; c++) add(4, c, guard);
+      speech.length = 0;
+      flash("portal · " + names[guard]);
+    }
+    function resolve() {
+      const wasGold = gold,
+        wasBoss = boss,
+        success = attach();
+      phase = "aim";
+      reload = 0.79;
+      if (charge) charge--;
+      if (wasGold) {
+        gold = false;
+        step = 0;
+        clock = 17 - rank * 2;
+        if (success) {
+          const last = Math.max(...board.map((b) => b.r));
+          remove(
+            board.filter((b) => b.r > last - 3),
+            true,
+          );
+          celebrate("¡rescate!");
+        } else ctx.hurt(x, line);
+        depth = 0;
+        if (!success && board.some((b) => b.y >= line - 30))
+          remove(
+            board.filter((b) => b.r >= 6),
+            true,
+          );
+      }
+      if (ctx.over) return;
+      if (mode === "cinco") {
+        if (!board.length || shots >= 5) {
+          const star = shots === 5 && !board.length;
+          if (star) {
+            ctx.extraCoins += 5;
+            celebrate("★ +5");
+          }
+          ctx.finish(star);
+          return;
+        }
+        ctx.say(counts[5 - shots]);
+        delay = 0.92;
+        flash(counts[5 - shots]);
+      } else if (!wasBoss && !wasGold && freeze <= 0) {
+        step++;
+        if (step >= budget) pressure();
+        else if (budget - step <= 3)
+          call(
+            [T.bubDown, T.pairCount1, T.pairCount2, T.bubThree][budget - step],
+          );
+      }
+      for (const b of board) position(b, time);
+      if (!wasBoss) {
+        // Remove a spent rescue safely, even if the shot itself reached the line.
+        if (wasGold && board.some((b) => b.y >= line - 30)) {
+          remove(
+            board.filter((b) => b.y >= line - 30),
+            true,
+          );
+          detach();
+        }
+        refresh();
+      }
+      if (ctx.over) return;
+      if (mode === "torre" && !wasBoss && shots % 18 === 0) gate();
+      if (mode === "torre" && wasBoss && won) {
+        won = false;
+        stage++;
+        depth = 0;
+        form();
+      }
+      if (mode === "duelo" && rival >= 20) {
+        ctx.finish(true);
         return;
       }
-      let dx = to.x - 360,
-        dy = to.y - 700;
-      if (dy > -60) dy = -60; // always up
-      const a = Math.atan2(dy, dx),
-        cl = Math.max(-2.95, Math.min(-0.19, a));
-      shot = { x: 360, y: 700, vx: Math.cos(cl) * 1500, vy: Math.sin(cl) * 1500, k: loaded };
-      queued = false;
+      if (mode === "ruta" && shots >= ctx.goal * 2 && hits >= 4 && !boss) {
+        if (pattern === 9 && !won) gate();
+        else {
+          ctx.finish(true);
+          return;
+        }
+      }
+      if (mode !== "torre" && shots >= ctx.goal * 3 && !boss) {
+        ctx.finish(false);
+        return;
+      }
+      spawn();
+    }
+    let accumulator = 0;
+    function fire(to: Point) {
+      if (phase !== "aim" || ctx.over) return;
+      if (reload > 0) {
+        queued = { ...to };
+        return;
+      }
+      if (wild >= 0) {
+        loaded = gray;
+        wild = -1;
+      }
+      launch(shot, to);
+      accumulator = 0;
+      queued = undefined;
       shots++;
       phase = "fly";
+      special =
+        bonus >= 0
+          ? bonus
+          : charge
+            ? [0, 1, 2, 4, 3][Math.floor((shots - 1) / 2) % 5]
+            : -1;
+      bonus = -1;
+      if (special === 1 && loaded !== gray) freeze = 10;
       ctx.sfx("pop");
-    };
-
-    return {
-      update(dt) {
-        for (const p of popping) p.t -= dt;
-        while (popping.length && popping[0].t <= 0) popping.shift();
-        for (const f of falling) {
-          f.vy += 1800 * dt;
-          f.y += f.vy * dt;
-        }
-        while (falling.length && falling[0].y > 1100) falling.shift();
-        if (ctx.over) return;
-        if (reload > 0 && (reload -= dt) <= 0 && queued) fire({ x: qx, y: qy });
-        drift += dt;
-        orbit += dt * (4 - core);
-        if (duel && freeze <= 0 && (rivalTimer -= dt) <= 0) {
-          rivalTimer = 9 - rank;
-          ceiling = Math.min(ceiling, 2.4);
-          ctx.fx.popup(360, 380, "¡ataque!", "#ff9975");
-        }
-        if (tower && core > 0 && phase === "aim" && freeze <= 0) wind = Math.sin(drift) * 135;
-        freeze -= dt;
-        if (freeze <= 0) {
-          if (ceiling < 4 && Math.ceil(ceiling) !== Math.ceil(ceiling - dt)) ctx.sfx("tick");
-          ceiling -= dt * (1 + 0.34 * Math.sin(drift * 1.8));
-        }
-        if (ceiling <= 0) {
-          ceiling = tower ? Math.max(5, 13 - stage) : 17 - rank * 2;
-          descend();
-          check();
-          ctx.sfx("tick");
-        }
-        if (phase !== "fly") return;
-        const steps = 6;
-        for (let i = 0; i < steps && phase === "fly"; i++) {
-          shot.vx += (wind * dt) / steps;
-          shot.x += (shot.vx * dt) / steps;
-          shot.y += (shot.vy * dt) / steps;
-          if (shot.x < RAD) {
-            bank++;
-            shot.x = RAD;
-            shot.vx = Math.abs(shot.vx);
+    }
+    function update(dt: number) {
+      time += dt;
+      if (delay > 0) delay -= dt;
+      else if (speech.length) {
+        ctx.say(speech.shift()!);
+        delay = 0.95;
+      }
+      if (bannerTime > 0) bannerTime -= dt;
+      if (guideTime > 0) guideTime -= dt;
+      if (shake > 0) shake -= dt;
+      for (let i = bursts.length - 1; i >= 0; i--)
+        if ((bursts[i].t -= dt) <= 0) bursts.splice(i, 1);
+      for (let i = drops.length - 1; i >= 0; i--) {
+        const f = drops[i];
+        f.vy += 480 * dt;
+        f.y += dt * f.vy;
+        if (f.y < Y - 26) continue;
+        if (f.y <= Y + 22 && Math.abs(f.x - x) < 54) {
+          if (f.bad) {
+            ctx.hurt(f.x, Y);
+            damage++;
+            shake = 0.18;
+          } else {
+            caught++;
+            bonus = f.mass >= 5 ? 0 : 2;
+            score += 120;
+            if (f.attack) {
+              incoming--;
+              rival++;
+              if (!incoming && missed && !gold) {
+                pressure();
+                overflow();
+              }
+            }
+            ctx.fx.burst(f.x, Y, "#92faff", 15);
+            flash(verbs[bonus] + " +1");
           }
-          if (shot.x > 720 - RAD) {
-            bank++;
-            shot.x = 720 - RAD;
-            shot.vx = -Math.abs(shot.vx);
+        } else if (f.y < Y + 22) continue;
+        else if (f.attack) {
+          incoming--;
+          missed++;
+          if (!incoming && missed && !gold) {
+            pressure();
+            overflow();
           }
-          let hit = shot.y <= TOP + RAD;
-          if (!hit)
-            for (let r = 0; r < grid.length && !hit; r++)
-              for (let c = 0; c < grid[r].length; c++)
-                if (grid[r][c] != null && Math.hypot(cx(r, c) - shot.x, cy(r) - shot.y) < RAD * 1.75) {
-                  hit = true;
-                  break;
-                }
-          if (hit) {
-            reload = 0.79;
-            attach();
-            if (!ctx.over) {
-              if (duel) {
-                if (rivalRows >= 20) ctx.finish(true);
-                else if (shots >= ctx.goal * 3) ctx.finish(false);
-                else spawn();
-              } else if (tower) {
-                if (shots % 6 === 0) {
-                  descend();
-                  check();
-                }
-                if (!ctx.over) spawn();
-              } else if (shots >= ctx.goal * 2 && hits >= 4) ctx.finish(true);
-              else if (shots >= ctx.goal * 3) ctx.finish(false);
-              else spawn();
+        }
+        drops.splice(i, 1);
+      }
+      if (ctx.over) return;
+      if (mode === "duelo") {
+        defend(dt);
+        if (rival >= 20 && phase === "aim") {
+          ctx.finish(true);
+          return;
+        }
+      }
+      if (wild >= 0 && (wildTime -= dt) <= 0) {
+        loaded = gray;
+        wild = -1;
+      }
+      if (reload > 0 && (reload -= dt) <= 0 && queued) fire(queued);
+      if (mode === "torre" && time >= (minute + 1) * 60) {
+        minute++;
+        if (minute <= 4) {
+          call(additions[minute - 1], true);
+          next = minute + 2;
+          flash(additions[minute - 1]);
+          if (!boss) {
+            const b = board.find((b) => b.r === 0 && !b.prison);
+            if (b) b.k = minute + 2;
+          }
+        }
+      }
+      if (freeze > 0) freeze -= dt;
+      if (!gold && freeze <= 0 && mode !== "cinco") {
+        if (mode === "duelo" && wall < 0 && (attackIn -= dt) <= 0) {
+          attackIn = 9 - rank;
+          if (++turn % 3 === 0) sendWall();
+          else {
+            missed = 0;
+            incoming = 3;
+            for (let i = 0; i < 3; i++)
+              drops.push({
+                x: 180 + 180 * i,
+                y: 265 - i * 33,
+                k: rand(),
+                bad: false,
+                attack: true,
+                mass: 3,
+                vy: 0,
+              });
+            flash("↓ atrapa");
+          }
+        }
+        if (boss) {
+          spin += dt * (1.18 + (3 - core) * 0.52);
+          gateTime += dt;
+          if (spin >= Math.PI * 2) {
+            spin -= Math.PI * 2;
+            guard = (guard + 1) % palette();
+            announce(now[guard]);
+            if (phase === "aim") {
+              spare = guard;
+              swapped = false;
+              flash("cambia · " + names[guard]);
             }
           }
-        }
-      },
-      draw(g) {
-        scenery(g, ctx.t);
-        horizon(g, ctx);
-        g.fillStyle = "rgba(10,40,90,.35)";
-        rr(g, 0, TOP - 6, 720, LINE - TOP + 56, 0);
-        g.fill();
-        g.strokeStyle = "rgba(255,90,90,.8)";
-        g.lineWidth = 4;
-        g.setLineDash(warning);
-        g.beginPath();
-        g.moveTo(0, LINE);
-        g.lineTo(720, LINE);
-        g.stroke();
-        g.setLineDash(solid);
-        for (let r = 0; r < grid.length; r++)
-          for (let c = 0; c < grid[r].length; c++) {
-            const k = grid[r][c];
-            if (k != null) bub(g, cx(r, c), cy(r), k);
+          if (gateTime >= 13 && phase === "aim") {
+            gateTime = 0;
+            ctx.hurt(360, line);
+            depth = 0;
+            if (core > 1)
+              for (let i = 2; i <= 6; i++)
+                if (!board.some((b) => b.r === 4 && b.c === i))
+                  add(4, i, guard);
           }
-        if (tower && core > 0) {
-          const bx = 360 + 207 * Math.sin(drift);
-          g.beginPath();
-          g.arc(bx, 272, 44, 0, 6.29);
-          g.fillStyle = "#221445";
-          g.fill();
-          g.lineWidth = 9;
-          g.strokeStyle = COL[guardColor];
-          g.stroke();
-          for (let i = 0; i < core + 2; i++) {
-            const a = orbit + (i * Math.PI * 2) / (core + 2);
-            bub(g, bx + 58 * Math.cos(a), 272 + 58 * Math.sin(a), guardColor, 0.33);
+        } else {
+          const old = Math.ceil(clock);
+          clock -= dt;
+          if (mode === "torre") {
+            rain = Math.min(1, rain + dt / Math.max(4, 13 - 1.3 * minute));
+            if (rain >= 1) clock = 0;
           }
-          txt(g, String(core), bx, 274, { size: 38, color: "#fff" });
-        }
-        if (lock > 0 && grid[0]?.[4] != null) {
-          g.beginPath();
-          g.arc(cx(0, 4), cy(0), 34, 0, 6.29);
-          g.strokeStyle = "#ffe362";
-          g.lineWidth = 5;
-          g.stroke();
-          txt(g, String(lock), cx(0, 4), cy(0), { size: 23, color: "#fff", stroke: "#121939", sw: 5 });
-        }
-        g.beginPath();
-        g.arc(cx(0, target), LINE - 22, 19, 0, 6.29);
-        g.strokeStyle = "#fff8ac";
-        g.lineWidth = 4;
-        g.stroke();
-        popping.forEach((p) => bub(g, p.x, p.y, p.k, Math.max(0, p.t / 0.35)));
-        falling.forEach((f) => bub(g, f.x, f.y, f.k, 0.9));
-        // cannon
-        g.fillStyle = "#37425e";
-        g.beginPath();
-        g.arc(360, 720, 46, 0, 6.283);
-        g.fill();
-        if (phase === "aim") {
-          const a = Math.max(-2.95, Math.min(-0.19, Math.atan2(Math.min(-60, ctx.ptr.y - 700), ctx.ptr.x - 360)));
-          g.strokeStyle = "rgba(255,255,255,.75)";
-          g.lineWidth = 5;
-          g.setLineDash(dots);
-          g.lineCap = "round";
-          g.beginPath();
-          g.moveTo(360, 700);
-          let x = 360,
-            y = 700,
-            vx = Math.cos(a) * 14,
-            vy = Math.sin(a) * 14;
-          path: for (let i = 0; i < 185; i++) {
-            vx += wind * (14 / 1500) ** 2;
-            x += vx;
-            y += vy;
-            if (x < RAD || x > 720 - RAD) {
-              x = Math.max(RAD, Math.min(720 - RAD, x));
-              g.lineTo(x, y);
-              vx = -vx;
-            }
-            if (y <= TOP + RAD) break;
-            for (let r = 0; r < grid.length; r++) {
-              if (Math.abs(cy(r) - y) > RAD * 2) continue;
-              for (let c = 0; c < grid[r].length; c++)
-                if (grid[r][c] != null && Math.hypot(cx(r, c) - x, cy(r) - y) < RAD * 1.75) break path;
-            }
+          if (clock <= 0 && phase === "aim") {
+            pressure();
+            overflow();
+          } else if (old !== Math.ceil(clock) && old <= 4 && old >= 2) {
+            call([T.bubDown, T.pairCount1, T.pairCount2, T.bubThree][old - 1]);
+            ctx.sfx("tick");
           }
-          g.lineTo(x, y);
-          g.stroke();
-          g.beginPath();
-          g.arc(x, y, RAD - 3, 0, 6.284);
-          g.strokeStyle = COL[loaded];
-          g.stroke();
-          g.setLineDash(solid);
-          bub(g, 360, 700, loaded);
-          bub(g, 78, 700, spare, swapped ? 0.64 : 0.92);
-          txt(g, swapped ? "✓" : "cambia", 78, 750, { size: 20, color: "#fff", stroke: "#123", sw: 4 });
-          txt(g, wild ? "comodín" : "libera " + Math.min(cage, 8) + "/8", 620, 720, {
-            size: 21,
-            color: "#fff",
-            stroke: "#123",
-            sw: 4,
-          });
         }
-        if (reload > 0) {
-          g.strokeStyle = queued ? "#fff" : "#62ffc9";
-          g.lineWidth = 7;
-          g.beginPath();
-          g.arc(360, 700, 58, -1.57, -1.57 + 6.28 * (1 - reload / 0.79));
-          g.stroke();
+      }
+      if (pattern >= 4 && mode !== "cinco" && !boss && phase === "aim") {
+        if ((gust -= dt) <= 0) {
+          gust = 6;
+          wind = 0;
+          gustSide *= -1;
+          const left = gustSide < 0;
+          call(
+            pattern >= 8
+              ? left
+                ? T.bubLeft
+                : T.bubRight
+              : left
+                ? T.windLeftH
+                : T.windRightH,
+          );
+          flash(left ? "← viento" : "viento →");
         }
-        if ((!shots && !tower) || duel) {
-          txt(g, duel ? "VS  " + Math.min(20, rivalRows) + "/20" : "duelo", 104, 959, {
-            size: 25,
-            color: "#fff",
-            stroke: "#142249",
-            sw: 6,
-          });
+        if (gust < 4) wind = gustSide * (pattern >= 8 ? 630 : 340);
+      } else if (boss) wind = 0;
+      for (const b of board) position(b, time);
+      if (phase === "fly") {
+        accumulator += dt;
+        while (accumulator >= stepTime && !shot.event) {
+          advance(shot, true);
+          accumulator -= stepTime;
         }
-        if (phase === "fly") bub(g, shot.x, shot.y, shot.k);
+        if (shot.event) resolve();
+      }
+    }
+    const dots = [3, 15],
+      solid: number[] = [];
+    const tiny = { size: 15, color: "#fff", stroke: "#08162d", sw: 4 };
+    const bold = { size: 22, color: "#fff", stroke: "#08162d", sw: 5 },
+      small = { ...bold, size: 18 },
+      goldText = { ...bold, color: "#ffe995" };
+    function circle(
+      g: CanvasRenderingContext2D,
+      x: number,
+      y: number,
+      r: number,
+      col: string,
+      w = 3,
+    ) {
+      g.strokeStyle = col;
+      g.lineWidth = w;
+      g.beginPath();
+      g.arc(x, y, r, 0, 6.284);
+      g.stroke();
+    }
+    function draw(g: CanvasRenderingContext2D) {
+      scenery(g, ctx.t);
+      horizon(g, ctx);
+      g.save();
+      if (shake > 0)
+        g.translate(5 * Math.sin(85 * time), 4 * Math.cos(54 * time));
+      g.fillStyle = "#071a39a6";
+      g.fillRect(0, 233, 720, 530);
+      g.fillStyle = freeze > 0 ? "#7ce5ff" : "#b49062";
+      g.fillRect(0, rowY(0) - 31, 720, 5);
+      txt(
+        g,
+        score +
+          " pts   " +
+          (freeze > 0
+            ? "❄ " + Math.ceil(freeze)
+            : "↓ " +
+              Math.max(0, Math.ceil(clock)) +
+              " s · " +
+              (budget - step) +
+              " tiros"),
+        360,
+        208,
+        bold,
+      );
+      if (boss) {
+        if (core === 1) {
+          // Unfold the wall and roof reflections so these beacons follow a moved cannon.
+          const dy = Y + 375 - 2 * 240;
+          const leftY = Y - ((x - 30) * dy) / (x + 300),
+            rightY = Y - ((690 - x) * dy) / (1020 - x);
+          circle(g, 31, leftY, 20, "#fff297", 5);
+          circle(g, 689, rightY, 20, "#fff297", 5);
+          txt(g, "↗", 31, leftY, goldText);
+          txt(g, "↖", 689, rightY, goldText);
+        }
+        g.fillStyle = "#ffdb76";
+        g.fillRect(145, 233, 430, 7);
+        for (let n = 0; n < core; n++) {
+          const r = 38 + n * 23;
+          circle(g, 360, 375, r, COL[guard], 8);
+          for (let i = 0; i < 6; i++) {
+            const a = i * 1.047 + spin * (n % 2 ? -1 : 1);
+            bub(g, 360 + r * Math.cos(a), 375 + r * Math.sin(a), guard, 0.83);
+          }
+        }
+        bub(g, 360, 375, guard);
+        txt(g, String(core), 360, 375, bold);
         txt(
           g,
-          "T" +
-            stage +
-            "   " +
-            shots +
-            "/" +
-            ctx.goal * 2 +
-            "   " +
-            score +
-            " pts   ↓" +
-            Math.ceil(ceiling) +
-            (wind ? (wind > 0 ? "   viento →" : "   ← viento") : ""),
+          core === 1 ? "↑ techo ↘  " + names[guard] : names[guard],
           360,
-          200,
-          { size: 22, color: "#fff", stroke: "#10142a", sw: 5 },
+          258,
+          goldText,
         );
-        if (!shots || tower)
-          txt(g, tower ? (shots >= ctx.goal * 2 && hits >= 4 ? "salir ✓" : "torre ∞") : "torre ∞", 360, 939, {
-            size: 26,
-            color: "#ffdf7b",
-            stroke: "#141f32",
-            sw: 4,
-          });
-        if (!charge && phase === "aim")
+      }
+      for (const b of board) {
+        bub(g, b.x, b.y, b.k);
+        if (b.armor) {
+          circle(g, b.x, b.y, 29, b.armor === 2 ? "#cdedff" : "#ff7041", 6);
+          txt(g, b.armor === 2 ? "II" : "ϟ", b.x, b.y, bold);
+        } else if (b.prison) {
+          g.fillStyle = "#1a173fbb";
+          g.fillRect(b.x - 20, b.y - 17, 40, 34);
+          for (let i = -1; i < 2; i++) {
+            g.fillStyle = "#ffdf87";
+            g.fillRect(b.x + i * 13 - 2, b.y - 19, 4, 38);
+          }
+        } else if (b.chain && fuse < 2) {
+          circle(g, b.x, b.y, 29, "#ffd867", 4);
+          txt(g, String(b.chain), b.x, b.y, bold);
+        } else if (b.v >= 0) txt(g, verbs[b.v], b.x, b.y, tiny);
+      }
+      if (joint && guideTime > 0 && board.includes(joint)) {
+        g.globalAlpha = Math.min(1, guideTime);
+        circle(g, joint.x, joint.y, 32, "#fff", 4);
+        txt(g, "aquí", joint.x, joint.y, goldText);
+        g.globalAlpha = 1;
+      }
+      if (mode === "duelo") {
+        g.fillStyle = parry > 0 ? "#866591" : "#ffcd60";
+        rr(g, cpu - 37, 231, 74, 14, 7);
+        g.fill();
+        for (const b of outbound) {
+          if (b.wall) {
+            g.fillStyle = "#ffcb62";
+            g.fillRect(0, b.y, 720, 14);
+          } else {
+            circle(g, b.x, b.y, 14, COL[b.k], 7);
+            txt(g, "↑", b.x, b.y, small);
+          }
+        }
+      }
+      if (wall >= 0) {
+        g.fillStyle = "#1d2a4f";
+        g.fillRect(0, 502, 720, 40);
+        for (let i = 0; i < 13; i++) bub(g, i * 60, 525, i === 6 ? wall : gray);
+        txt(g, "↓", 360, 480, goldText);
+      }
+      g.fillStyle = "#ff776e";
+      for (let i = 0; i < 720; i += 26) g.fillRect(i, line, 14, 3);
+      circle(g, ring, 603, 22, "#fff197");
+      txt(g, "en el centro", ring, 640, small);
+      for (const p of bursts) {
+        bub(g, p.x, p.y, p.k, p.t * 2.5);
+        circle(g, p.x, p.y, 30 + (0.37 - p.t) * 70, COL[p.k]);
+      }
+      for (const f of drops) {
+        bub(g, f.x, f.y, f.k);
+        if (f.bad || f.attack) txt(g, f.bad ? "ϟ" : "↓", f.x, f.y, bold);
+      }
+      if (phase === "aim") {
+        g.strokeStyle = "#fff";
+        g.lineWidth = 4;
+        g.lineCap = "round";
+        g.setLineDash(dots);
+        g.beginPath();
+        g.moveTo(x, Y);
+        trace(guide, ctx.ptr, g);
+        g.stroke();
+        g.setLineDash(solid);
+        circle(g, guide.x, guide.y, 24, COL[loaded]);
+      } else {
+        bub(g, shot.x, shot.y, shot.k);
+        if (shot.bank)
+          txt(g, banks[Math.min(3, shot.bank)], shot.x, shot.y, small);
+      }
+      g.restore();
+      g.fillStyle = "#203966";
+      rr(g, 133, 700, 542, 21, 10);
+      g.fill();
+      circle(g, x, Y, 41, gold ? "#ffd536" : queued ? "#fff" : "#90f8ef", 6);
+      if (phase === "aim") bub(g, x, Y, wild >= 0 ? gray : loaded);
+      txt(g, gold ? "oro" : wild >= 0 ? "?" : names[loaded], x, Y, small);
+      if (reload > 0) {
+        g.beginPath();
+        g.arc(x, Y, 47, -1.57, -1.57 + 6.28 * (1 - reload / 0.79));
+        g.strokeStyle = "#fff";
+        g.lineWidth = 4;
+        g.stroke();
+      }
+      bub(g, 62, Y, spare, swapped ? 0.4 : 1);
+      txt(g, swapped ? "✓" : "cambia", 62, 756, small);
+      const info =
+        mode === "duelo"
+          ? "VS " + rival + "/20"
+          : mode === "cinco"
+            ? "★ " + (5 - shots)
+            : boss
+              ? "portal " + core
+              : mode === "torre"
+                ? "∞ " + minute + " m"
+                : Math.min(4, hits) + "/4 · " + shots + "/" + ctx.goal * 2;
+      txt(g, info, 360, 753, bold);
+      if (bannerTime > 0) txt(g, banner, 360, 569, goldText);
+      else if (!shots) txt(g, "Junta 3  ·  " + room, 360, 555, bold);
+      if (wind) {
+        const u = wind < 0 ? 108 : 612;
+        g.fillStyle = "#ffbe48";
+        g.beginPath();
+        g.moveTo(u, 568);
+        g.lineTo(u + Math.sign(wind) * 52, 557 + Math.sin(time * 11) * 5);
+        g.lineTo(u, 543);
+        g.fill();
+      }
+      if (wind)
+        txt(
+          g,
+          (wind < 0 ? "◀ " : "") + "viento" + (wind > 0 ? " ▶" : ""),
+          wind < 0 ? 76 : 644,
+          585,
+          small,
+        );
+      if (wild >= 0) {
+        txt(
+          g,
+          "comodín · " + names[wild] + " · " + Math.ceil(wildTime),
+          360,
+          806,
+          goldText,
+        );
+        for (let i = 0; i < palette(); i++) {
+          const xx = ((i + 0.5) * 720) / palette();
+          card(g, xx - 46, 842, 92, 70, { r: 20, fill: "#163454" });
+          txt(g, names[i], xx, 877, small);
+        }
+      } else {
+        if (!charge && ctx.progress < ctx.goal)
           for (let i = 0; i < 2; i++) {
             const w = rd.options[i],
-              x = cardX(i);
-            card(g, x - 80, CY - 77, 160, 154, {
-              r: 64,
+              xx = i ? 570 : 150;
+            card(g, xx - 80, 780, 160, 142, {
+              r: 48,
               fill: "#fff",
               fill2: "#8cecfa",
               glow: w === rd.target && ctx.hintOn ? "#fb3" : undefined,
             });
-            ctx.item(g, w, rd.mode, x, CY, 83);
+            ctx.item(g, w, rd.mode, xx, 851, 81);
           }
-        txt(g, charge ? actions[Math.floor(shots / 2) % 3] : "extra", 360, CY, {
-          size: 25,
-          color: "#fff",
-          stroke: "#10142a",
-          sw: 5,
-        });
-      },
+        bub(g, 360, 843, next);
+        txt(g, "sigue", 360, 793, small);
+        txt(
+          g,
+          bonus >= 0
+            ? verbs[bonus]
+            : charge
+              ? verbs[[0, 1, 2, 4, 3][Math.floor(shots / 2) % 5]] +
+                " ×" +
+                charge
+              : "extra",
+          360,
+          902,
+          goldText,
+        );
+      }
+      if (!shots) {
+        txt(g, "duelo", 120, 956, bold);
+        txt(g, "torre ∞", 360, 956, bold);
+        txt(g, "cinco ★", 600, 956, bold);
+      } else if (
+        mode === "torre" &&
+        shots >= ctx.goal * 2 &&
+        hits >= 4 &&
+        !boss
+      )
+        txt(g, "salir ✓", 360, 956, bold);
+      else
+        txt(
+          g,
+          boss
+            ? "↑ " + names[guard]
+            : prisoner
+              ? "libera · bajo rojo"
+              : fuse === 1
+                ? "2 azul"
+                : room + " · " + free + "/8",
+          360,
+          956,
+          small,
+        );
+    }
+    function slide(p: Point) {
+      x = Math.min(662, Math.max(151, p.x));
+    }
+    function choose() {
+      let best = { x: 360, y: 340 },
+        max = -Infinity;
+      for (let i = 0; i < 161; i++) {
+        const a = -3.02 + (i * 2.9) / 160,
+          dist = Math.min(
+            310,
+            (Math.cos(a) < 0 ? x - 16 : 704 - x) /
+              Math.max(0.01, Math.abs(Math.cos(a))),
+          );
+        const p = { x: x + dist * Math.cos(a), y: Y + dist * Math.sin(a) };
+        if (p.y > 655 && p.x < 130) continue;
+        trace(probe, p);
+        const b = probe.impact;
+        const value =
+          prisoner && probe.x < 330
+            ? -2000
+            : probe.event === "core"
+              ? core > 1 || probe.roof
+                ? 10000
+                : -100
+              : probe.event === "wall"
+                ? -Math.abs(probe.x - 360)
+                : b
+                  ? (b.prison ? -800 : 0) +
+                    (b.k === loaded ? 300 : 0) +
+                    (b.chain === fuse + 1 ? 50 : 0) +
+                    b.y / 4 -
+                    probe.bank * 10 -
+                    (boss ? Math.abs(b.x - 360) : 0)
+                  : 0;
+        if (value > max) {
+          max = value;
+          best = p;
+        }
+      }
+      return best;
+    }
+    return {
+      draw,
+      update,
       down(p) {
         if (ctx.over) return;
-        if (phase === "aim" && p.y >= 656 && p.y <= 764 && p.x < 144) {
-          queued = false;
-          if (!swapped) {
-            const prior = loaded;
-            loaded = spare;
-            spare = prior;
+        if (p.y > 929) {
+          if (!shots) {
+            drops.length = outbound.length = 0;
+            incoming = turn = missed = rival = 0;
+            attackIn = 8;
+            minute = 0;
+            wall = -1;
+            returning = false;
+            gold = false;
+            step = 0;
+            clock = 17;
+            rescue = true;
+            time = 0;
+            gust = 0;
+            mode = p.x < 240 ? "duelo" : p.x < 480 ? "torre" : "cinco";
+            speech.length = 0;
+            form();
+            loaded = mode === "cinco" ? 0 : pick();
+            next = mode === "cinco" ? 1 : pick();
+            spare = pick();
+            if (mode === "cinco") call(names[loaded]);
+            else announce(names[loaded]);
+            flash(mode);
+            ctx.sfx("flip");
+          } else if (
+            mode === "torre" &&
+            shots >= ctx.goal * 2 &&
+            hits >= 4 &&
+            !boss &&
+            Math.abs(p.x - 360) < 110
+          )
+            ctx.finish(true);
+          return;
+        }
+        if (phase === "aim" && p.y >= 774) {
+          if (wild >= 0) {
+            if (p.y >= 838) {
+              const ok = Math.floor((p.x * palette()) / 720) === wild;
+              loaded = ok ? wild : gray;
+              wild = -1;
+              ctx.sfx(ok ? "good" : "bad");
+            }
+          } else if (
+            !charge &&
+            ctx.progress < ctx.goal &&
+            Math.abs(p.x - 360) > 110
+          ) {
+            const i = p.x < 360 ? 0 : 1,
+              ok = rd.options[i] === rd.target;
+            ctx.answer(ok, i ? 570 : 150, 851, rd.target);
+            if (ok) {
+              charge = 2;
+              clock = Math.min(22, clock + 3);
+            }
+          }
+          return;
+        }
+        if (p.y > 655 && p.y < 774 && p.x < 130) {
+          if (phase === "aim" && !swapped && wild < 0) {
+            queued = undefined;
+            [loaded, spare] = [spare, loaded];
             swapped = true;
+            announce(names[loaded]);
             ctx.sfx("flip");
           }
           return;
         }
-        if (!shots && !tower && p.y > 927 && p.x < 212) {
-          duel = !duel;
-          ctx.sfx("flip");
+        if (p.y >= 687 && p.y < 774 && p.x >= 130) {
+          sliding = true;
+          slide(p);
           return;
         }
-        if (p.y > 908 && Math.abs(p.x - 360) < 110) {
-          if (!shots && !tower) {
-            duel = false;
-            tower = true;
-            guardColor = loaded;
-            lock = 3;
-            ctx.sfx("win");
-          } else if (tower && shots >= ctx.goal * 2 && hits >= 4) ctx.finish(true);
-          return;
-        }
-        if (p.y > 764) {
-          if (phase === "aim" && !charge && Math.abs(p.x - 360) > 110) {
-            const i = p.x < 360 ? 0 : 1;
-            charge = Number(rd.options[i] === rd.target);
-            ctx.answer(!!charge, cardX(i), CY, rd.target);
-            if (charge) ceiling = Math.min(22, ceiling + 3);
-          }
-          return;
-        }
-        if (phase === "aim") aiming = true;
+        if (phase === "aim" && p.y < 687) aiming = true;
+      },
+      move(p) {
+        if (sliding) slide(p);
       },
       up(p) {
+        if (sliding) {
+          sliding = false;
+          return;
+        }
         if (aiming) {
           aiming = false;
           fire(p);
         }
       },
       hint() {
+        guideTime = 4;
         ctx.sfx("flip");
       },
-      dbg: () => ({ gapText: Math.max(0,4-hits)+" groups · "+shots+" shots used", phase, shots, stage, reload, hits, rows: grid.length, target: rd.target.es }),
+      dbg: () => ({
+        gapText: boss
+          ? "portal ×" + core
+          : Math.max(0, 4 - hits) + " groups · " + shots + " shots used",
+        phase,
+        mode,
+        shots,
+        stage,
+        reload,
+        hits,
+        rows: board.length,
+        target: rd.target.es,
+        answer: rd.options.indexOf(rd.target),
+        x,
+        loaded,
+        next,
+        spare,
+        charge,
+        score,
+        bank: shot.bank,
+        thread: shot.thread,
+        through: shot.through,
+        roof: shot.roof,
+        wind,
+        clock,
+        step,
+        depth,
+        freeze,
+        gold,
+        wild,
+        fuse,
+        prisoner,
+        caught,
+        damage,
+        drops: drops.length,
+        wall,
+        rival,
+        canceled,
+        returned,
+        boss,
+        core,
+        guard,
+        minute,
+        won,
+        board,
+        joint,
+        guide: { x: guide.x, y: guide.y, bank: guide.bank },
+        impact: { x: shot.x, y: shot.y },
+      }),
       solve() {
-        if (phase === "aim" && !charge) return { x: cardX(rd.options.indexOf(rd.target)), y: CY };
-        if (phase === "aim" && reload <= 0) {
-          // aim at the lowest bubble of the loaded colour (else the lowest bubble)
-          let best: { x: number; y: number } | null = null;
-          grid.forEach((row, r) =>
-            row.forEach((k, c) => {
-              if (k === loaded && (!best || cy(r) > best.y)) best = { x: cx(r, c), y: cy(r) };
-            }),
-          );
-          if (!best)
-            grid.forEach((row, r) =>
-              row.forEach((k, c) => {
-                if (k != null && (!best || cy(r) > best.y)) best = { x: cx(r, c), y: cy(r) };
-              }),
-            );
-          return best ?? { x: 360, y: 300 };
-        }
-        return undefined;
+        if (phase !== "aim") return;
+        if (boss && loaded !== guard && spare === guard && !swapped)
+          return { x: 62, y: Y };
+        if (wild >= 0) return { x: ((wild + 0.5) * 720) / palette(), y: 875 };
+        if (!charge && ctx.progress < ctx.goal)
+          return { x: rd.options[0] === rd.target ? 150 : 570, y: 850 };
+        if (reload <= 0) return choose();
       },
     };
   },
