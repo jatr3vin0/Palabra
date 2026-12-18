@@ -704,3 +704,13 @@ Four rotating pads combine visual patterns, spoken substitutions, reversed phras
 Kept the picture rotation, reverse phrases, bonus shields and melodic replay. The new conductor cues a shrinking green response window, a pulse and a center-hit reward. Each failed beat now repeats the note without a vocabulary debit. An incorrect picture during the window costs a life even with protection.
 
 The first browser run caught a missing drawing import. The pointer test also played a beat before its assertion and was corrected to wait for the conductor. After correction the checks cover 60 campaigns, 100 pointer cases, seven fixtures including 100 mixed melodies, three preview sizes and a fresh 2/2 bot in 86 seconds. No new spoken lines. The duet uses the existing narrator and the coda uses speech over chords. Separate vocalists and sung clips remain audio-production work. Physical phone timing remains open.
+
+### Letras cruzadas pre-change audit
+
+Three grids share cells and pay for crossing cascades, with ink, shop prices and a center lock. The clue picker is a strip of text and emoji, the town is a single glyph and victory covers the walk. Check physical discovery, picture rendering, the completed scene, route and gate, shop and ink recovery, and final center protection including hint and check paths.
+
+### Letras cruzadas results
+
+The market, farm and fortress now have picture landmarks. Tap one to walk there and hear the clue. Solving a street colors its building, and the completed district stays visible while the gate opens. Text-only vocabulary gets a meaning sign. Kept the rising shop price, ink recovery, crossing bonus and locked final center. Checking an unfinished locked grid now redirects to the branch.
+
+No new spoken lines. Seven fixtures including 100 mixed grids, 60 campaign runs, 100 pointer cases, three preview sizes and the fresh bot at 3/3 in 60 seconds passed. The scene follows the learner’s available words, which may span several categories. Very long entries still need physical phone legibility checks.

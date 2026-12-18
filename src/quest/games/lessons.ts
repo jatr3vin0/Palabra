@@ -206,7 +206,7 @@ export const lessons = {
     "Green fixes a letter. Yellow means move it. Tap a letter door for coins. Fewer tries earn a better daily medal.",
   ],
   crucigrama: [
-    "Pick a street and type the Spanish name of its picture.",
+    "Tap a building to hear its clue. Tap the street to spell it.",
     "Spell the street name",
     "Crossing letters help the next street. Complete the grid and press Check.",
   ],
