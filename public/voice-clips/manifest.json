@@ -9404,7 +9404,19 @@
    "Abre la puerta roja": "narrator/3066d1d251713c0fb55527782a809a0f39adf253.mp3",
    "Gira a la izquierda": "narrator/662529d45e880467e2914da5a01a7d12344f980e.mp3",
    "bomba": "narrator/40cea0cedd3bf5b62dc2d7c3b3420eb67a2d5af3.mp3",
-   "¡Se mueve!": "narrator/43fd6cc7fe39641d0e6f34e521ccb230809a4dc2.mp3"
+   "¡Se mueve!": "narrator/43fd6cc7fe39641d0e6f34e521ccb230809a4dc2.mp3",
+   "la luz": "narrator/fca7c1b55bf4f9f7d1abb2e0a23a26c3bf011803.mp3",
+   "muy bien": "narrator/69a6646cf29fa152a9ae073e51e44e83d37f261c.mp3",
+   "A Coruña": "narrator/6cf82077e2de9a7d9f3778426a0ca1fae1041e6a.mp3",
+   "Madrid": "narrator/09ff57541a3c0898313f0b94c024a1687cc57a5e.mp3",
+   "Sevilla": "narrator/f1efea42f551855ff2a765425ea9274ac311c436.mp3",
+   "Granada": "narrator/36c7db23bb4df7f64b39635cb676ae3cbc1f1207.mp3",
+   "Barcelona": "narrator/a52df8c587d947075185e88a4a93b627e51485d6.mp3",
+   "Torre de Hércules": "narrator/9e273e9320700b58b939ee0d2b5e7ab0353e9b0e.mp3",
+   "Palacio Real": "narrator/12abf87c3f30f08b173214fe63f7a3d8387305d8.mp3",
+   "Giralda": "narrator/65d1645ce0d56ba28c7409b16a85e4239ac630ed.mp3",
+   "Alhambra": "narrator/d8ac06f5e847eb027e87b2d139fc94e9bf60d1ac.mp3",
+   "Sagrada Familia": "narrator/022ee1b0ae1076c964f6ff85754b8f09db0a3fcd.mp3"
   },
   "scripture": {
    "Escucha la Palabra de Dios.": "scripture/c89cf365f04238f3b0c7cdc7c407dac3663a7d21.mp3",

@@ -59,9 +59,11 @@ export function pairMenu(g: G) {
   g.fillStyle = "#0d172d";
   g.fillRect(0, 180, 720, 820);
   txt(g, "Modos", 360, 214, { size: 32, color: "#a5e9ff" });
-  card(g,36,923,408,70,{fill:"#177769",r:18});
-  txt(g,"Reto diario",240,957,{size:27,color:"#fff"});
-  txt(g,"Volver",566,957,{size:26,color:"#ffeece"});
+  card(g,15,920,289,75,{fill:"#177769",r:18});
+  txt(g,"Reto diario",159,957,{size:27,color:"#fff"});
+  card(g,318,920,237,75,{fill:"#783967",r:18});
+  txt(g,"Travesía",435,957,{size:27,color:"#fff"});
+  txt(g,"Volver",635,957,{size:26,color:"#ffeece"});
   for (let i = 0; i < entries.length; i++) {
     const y = 304 + i * 125;
     card(g, 36, y, 648, 111, {

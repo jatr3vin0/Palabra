@@ -136,15 +136,13 @@ Batch 225 item 12. Open Modos → Reto diario. The same UTC date gives players t
 
 Run node scripts/qa/check-pair-day.cjs and DAILY=1 node scripts/qa/audit-stages.cjs parejas. The calendar probe uses isolated browser storage, simulated dates and a clipboard stub. It checks the two browser layouts against each other across levels, repeat attempts, consecutive days and a skipped day. The clipboard stub tests the text requested by the game. Device clipboard permissions and storage persistence after browser cleanup remain outside this test.
 
-### Parejas • remaining historical review
+### Parejas • Travesía and lanterns
 
-The two historical lists overlap. The baseline remains unchanged so a source match cannot be mistaken for a tested mechanic. The following work still needs attention or further verification.
+Batch 225 item 9 and batch 150 item 10. Choose Modos → Travesía. Memorize the vocabulary seals, then turn a card to see its translation targets. Each match pays for goods, cooks a dish or finishes a journey. Pay the cheapest price first for kitchen time, cook in recipe order to extend the map clock, then find the landmark for the named city first to earn a stamp and coin. The ten levels use ten different destination orders on a schematic map of Spain. The three rounds grow from six to ten cards and one to three thieves. Preview time shrinks. Stop a thief for a coin and up to two seconds. An escape takes four seconds. Timeouts use hazard damage. A wrong match highlights its partner and leaves the word in play. The lesson seal and the place or price appear separately to avoid presenting them as translations.
 
-| List | Items | Remaining work |
-| --- | --- | --- |
-| 225 | 2, 5, 7, 10 | Verify the alternate movement timing, visible combo reset, individual ice and fire actions and the adjacent bonus reveal. Keep the newer life rule on an incorrect match. |
-| 225 | 9 | Add the market, recipe and city map mechanics. |
-| 150 | 2, 5, 6 | Lantern hunt, spoken streak counts and wandering card. |
-| 150 | 10 | Timed gauntlet with expanding grids, thieves and spoken ranks. |
+Batch 225 items 2, 5, 7 and 10 and batch 150 items 2, 5 and 6. In solo play, find la luz in the dark to reveal nearby cards. Matching its set earns another look. A marked card changes rows on alternate shifts when still available. A selected set stays still. First and later consecutive matches trigger spoken counts when idle. A miss clears the streak and follows the current life rule. Water and clock freezes retain the longer duration. Adjacent sets reveal an extra card when a hidden one remains.
 
-The browser checks cover specific replay, input and completion paths. Audio intelligibility, frame pacing and enjoyment still require hands-on review.
+- New draft narrator audio for la luz, muy bien, A Coruña, Madrid, Sevilla, Granada, Barcelona, Torre de Hércules, Palacio Real, Giralda, Alhambra, Sagrada Familia.
+- Existing narrator audio for bien, excelente, mercado, mapa, huevo, patata, cebolla, aceite, tomate, pan, uno, dos, tres, cuatro, cinco, seis, siete, ocho, nueve, diez, once, doce, trece, catorce, quince, dieciséis, diecisiete, dieciocho, diecinueve, veinte, cocina, ladrón and ¡Se mueve!. All 42 added text entries decoded with measurable sound. Clarity and overlapping narration still need listening on the target phone.
+- Run scripts/qa/check-parejas.cjs with TRIAL=1, LIGHT=1, HOUSE=1, KEEP=1, RACE=1 and no flags separately. The 200 Chromium and WebKit cases include forced timeouts, a mismatched pair, rank calls, stamp bonuses, lamp and movement, streak resets, solo, room, fortress and rival play. Some probes intentionally stop at an interaction. The daily check also passed 14 cases per browser.
+- Run scripts/qa/audit-stages.cjs parejas with TRIAL=1, with TRIAL=1 SMALL=1 WIDE=1 POWER=1 SEED=933 and without flags. All 60 runs through the guardian completed with full correct credit. The solver knows the card positions. It cannot judge difficulty or enjoyment.

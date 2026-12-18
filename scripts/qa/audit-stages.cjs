@@ -2,7 +2,7 @@
 // and a fixed-step clock. Input selection uses the game's own solver.
 const { chromium, webkit } = require("playwright"),
   fs = require("node:fs");
-async function attempt({ id, level, touch, seed, power, pack, coop, keep, small, daily }) {
+async function attempt({ id, level, touch, seed, power, pack, coop, keep, small, daily, trial }) {
   const q = window.__quest,
     e = q.engine,
     canvas = e.canvas;
@@ -20,7 +20,7 @@ async function attempt({ id, level, touch, seed, power, pack, coop, keep, small,
     if (id === "aventura")
       q.pickLevel(Math.floor((level - 1) / 4), (level - 1) % 4);
     else {
-      if(keep && small) {
+      if((keep || trial) && small) {
         q.play(id,undefined,undefined,level);
         pack=q.session().pool().slice(0,5);
         q.closeAll();
@@ -37,7 +37,10 @@ async function attempt({ id, level, touch, seed, power, pack, coop, keep, small,
       document.querySelectorAll("#pal-power").length !== 1
     )
       throw Error("power");
-    if(daily){
+    if(trial){
+      s.down({x:290,y:210});s.down({x:430,y:950});
+      if(!s.dbg().trial||c.goal!==12||(small&&c.pool().length!==5))throw Error("trial");
+    }else if(daily){
       s.down({x:290,y:210});
       s.down({x:210,y:959});
       s.down({x:330,y:610});
@@ -276,7 +279,7 @@ async function attempt({ id, level, touch, seed, power, pack, coop, keep, small,
         for (const [page, touch] of pages) {
           const key = {
             id,
-            ...(id==="parejas"&&process.env.DAILY?{daily:true}:id==="parejas"&&process.env.KEEP?{keep:true,small:!!process.env.SMALL}:{}),
+            ...(id==="parejas"&&process.env.TRIAL?{trial:true,small:!!process.env.SMALL}:id==="parejas"&&process.env.DAILY?{daily:true}:id==="parejas"&&process.env.KEEP?{keep:true,small:!!process.env.SMALL}:{}),
             level,
             touch,
             coop: id === "campanas" && !!process.env.COOP,

@@ -59,6 +59,141 @@ async function mission({ level, palace, mode }) {
     heard.push(text);
     say(text);
   };
+  if (mode === 8) {
+    const d = debug;
+    function pick(a) {
+      until(() => d().preview <= 0 && d().lock <= 0 && !d().slide);
+      const tile = () =>
+        d().cards.find((b) => a.id === b.id && a.kind === b.kind);
+      if (tile().hazard === 1) tap(tile().x, tile().y);
+      tap(tile().x, tile().y);
+      if (a.kind === "sound") {
+        until(() => d().lock <= 0);
+        tap(tile().x, tile().y);
+      }
+    }
+    const id = c.cur.id;
+    for (const a of d().cards.filter((a) => a.id === id)) pick(a);
+    until(() => d().lock <= 0);
+    check(d().run === 1 && heard.includes("uno"), "count");
+    const a = d().cards.find((a) => !a.done && a.kind === "word");
+    pick(a);
+    pick(
+      d().cards.find((b) => !b.done && b.kind === "picture" && b.id !== a.id),
+    );
+    check(
+      !d().run && c.progress === 1 && c.lives === 2 && c.wrong === 1,
+      "streak reset",
+    );
+    snap("reset");
+    return { snaps, mode, reset: true };
+  }
+  if (mode === 7) {
+    const d = debug,
+      current = (a) =>
+        d().cards.find((b) => b.id === a.id && b.kind === a.kind);
+    const ready = () =>
+      until(() => d().lock <= 0 && !d().slide && d().preview <= 0);
+    ready();
+    until(() => d().dark, 2000);
+    check(heard.includes("la luz"), "lantern announcement");
+    snap("night");
+    const walk = d().cards.find((a) => a.walker);
+    until(() => d().shifts === 1, 4800);
+    check(
+      heard.includes("¡Se mueve!") && walk.y !== current(walk).y,
+      "migration",
+    );
+    snap("shift");
+    ready();
+    const lamp = d().cards.find((a) => a.lamp);
+    tap(lamp.x, lamp.y);
+    check(
+      !d().dark &&
+        d().light > 0 &&
+        d().cards.some((a) => a.flash > 0 && !a.lamp),
+      "light",
+    );
+    snap("lamp");
+    q.closeAll();
+    return { snaps, mode, lit: true };
+  }
+  if (mode === 6) {
+    tap(292, 210);
+    tap(430, 950);
+    const d = () => debug().trial;
+    const ready = () =>
+      until(() => d().wait <= 0 && d().transition <= 0 && d().peek <= 0);
+    const pick = (a) => {
+      ready();
+      tap(a.x, a.y);
+    };
+    let previous = Infinity,
+      bonus = 0;
+    for (let stage = 0; stage < 3; stage++) {
+      until(() => d().stage === stage);
+      const v = d();
+      check(
+        v.cards.length === 6 + 2 * stage &&
+          v.thieves.length === 1 + stage &&
+          v.peek < previous &&
+          v.peek > 0,
+        "ramp",
+      );
+      check(new Set(v.cards.map((a) => a.id)).size === 3 + stage, "unique");
+      check(
+        Math.abs(v.limit - (25 + stage * 7 - level * 0.58 + bonus)) < 0.01,
+        "carry",
+      );
+      previous = v.peek;
+      snap("study" + stage);
+      ready();
+      snap("play" + stage);
+      if (!stage) {
+        until(() => d().raids > 0, 4000);
+        check(c.lives === 3 && !c.wrong, "theft");
+        until(() => c.lives === 2, 4000);
+        check(!c.wrong && !c.progress, "hazard");
+        ready();
+        const thief = d().thieves[0];
+        tap(thief.x, thief.y);
+        check(d().hits === 1, "stop thief");
+        const a = v.cards.find((q) => q.id !== c.cur.id && !q.back);
+        pick(a);
+        pick(v.cards.find((q) => q.back && q.id !== a.id));
+        check(c.lives === 1 && c.wrong === 1 && !c.progress, "miss");
+        snap("miss");
+      }
+      for (let i = 0; i < 3 + stage; i++) {
+        const index = stage === 2 ? d().route : i;
+        const pair = v.cards.filter((a) => a.i === index);
+        const side = stage === 2 ? 1 : i % 2;
+        pick(pair[side]);
+        if (!i) snap("flipped" + stage);
+        pick(pair[1 - side]);
+        if (stage === 2) check(d().stamps === i + 1, "landmark");
+        check(d().next === i + 1 && d().freeze > 0 && c.wrong === 1, "bank");
+      }
+      check(d().rank === stage && d().transition > 0, "rank");
+      snap("rank" + stage);
+      bonus = stage === 0 ? d().coins : d().ordered * 2;
+      if (stage === 1) check(bonus === 8, "recipe");
+    }
+    check(
+      heard.includes("bien") &&
+        heard.includes("muy bien") &&
+        heard.includes("excelente"),
+      "spoken ranks",
+    );
+    check(c.progress === 12 && c.goal === 12 && c.correct === 12, "credit");
+    return {
+      snaps,
+      progress: c.progress,
+      goal: c.goal,
+      wrong: c.wrong,
+      points: d().points,
+    };
+  }
   if (mode === 5) {
     tap(292, 210);
     tap(332, 854);
@@ -421,12 +556,30 @@ async function mission({ level, palace, mode }) {
         "accepted walk",
       );
     if (card.hazard === 1) {
+      check(
+        debug().cards.some(
+          (a) => a.id === id && a.kind === kind && !a.hazard && !a.open,
+        ),
+        "ice thaw",
+      );
       tap(card.x, card.y);
       until(() => !debug().house.walking);
     }
     if (kind === "sound") {
       check(debug().listening === id && heard.at(-1) === card.es, "audition");
       snap("listen");
+    }
+    if (!palace && card.hazard === 2 && kind !== "sound") {
+      const neighbors = debug().cards.filter(
+        (a) =>
+          !a.done &&
+          Math.abs(a.x - card.x) + Math.abs(a.y - card.y) < 225 &&
+          (a.x !== card.x || a.y !== card.y),
+      );
+      check(
+        neighbors.every((a) => a.flash > 0),
+        "fire ring",
+      );
     }
     return card;
   };
@@ -470,6 +623,10 @@ async function mission({ level, palace, mode }) {
       c.progress === i + 1 && c.lives >= health && c.wrong === 1,
       "one credit",
     );
+    if (!palace) {
+      check(debug().run === i + 1, "run increments");
+      if (i % 2 === 1) check(debug().ice >= 5, "streak freeze");
+    }
     if (!i) {
       snap("banked");
       tap(470, 211);
@@ -512,6 +669,8 @@ async function mission({ level, palace, mode }) {
     progress: c.progress,
     triples: triple,
     loot: debug().loot,
+    scouts: debug().scouts,
+    counts: heard.filter((x) => ["uno", "dos", "tres"].includes(x)),
   };
 }
 (async () => {
@@ -529,11 +688,15 @@ async function mission({ level, palace, mode }) {
       await p.waitForFunction(() => window.__quest);
       await p.evaluate(() => cancelAnimationFrame(__quest.engine.raf));
 
-      for (const mode of process.env.KEEP
-        ? [5]
-        : process.env.RACE
-          ? [1, 2, 3, 4]
-          : [0])
+      for (const mode of process.env.LIGHT
+        ? [7, 8]
+        : process.env.TRIAL
+          ? [6]
+          : process.env.KEEP
+            ? [5]
+            : process.env.RACE
+              ? [1, 2, 3, 4]
+              : [0])
         for (const level of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) {
           const { snaps, ...r } = await p.evaluate(mission, {
             level,
