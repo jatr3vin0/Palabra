@@ -61,7 +61,7 @@ export const lessons = {
     "Collect each call to reach the fortress. Red spreads, blue beams. Save Bomba for the barrage. Hit the named turret or core.",
   ],
   campanas: [
-    "Fly underneath a cloud and bounce its bell to change the reward.",
+    "Juggle until the bell matches. Two catches earn wingmen and grabbing arms.",
     "Catch the matching item",
     "The right catch stuns the owl. Steer clear of hostile clouds.",
   ],

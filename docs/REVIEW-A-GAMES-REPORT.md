@@ -833,3 +833,13 @@ The fourth wave uses the same cadence and count formula as earlier waves. Every 
 Added a concentrated fourth-wave siege, warning ring, secondary attacks and defeat if the marked district falls without repair. The truck and aircraft are now drawn. Carrying the last named supply enables a repair. A portable shot keeps each called station selectable. Wrong words return and the final objective stays active until quota. Reused district names. No new speech.
 
 Seven checks including 100 mixed defenses, 60 campaigns, 100 station tests, three real-time opening audio tests and a fresh 3/3 bot in 72 seconds. Physical phone play remains open.
+
+### Las Campanas Voladoras pre-change audit
+
+Wingmen appear after just one catch, the cloud has a static preview and the helper arms can reach into the partner's area. The wrong pilot gets priority on overlapping ships. A defeated owl can end play below quota. Verify the owner color after a pass, separate pointers, wing vulnerability, chain, arms, fire discipline and ground signs.
+
+### Las Campanas Voladoras results
+
+The first co-op pass lost 16 of 40 campaigns. The wing bell could land before the owner cue. Held bells above the ships until after the call, prioritized the named pilot on overlap and restricted long grabs to the receiver. A wrong catch after quota still costs one life. The second consecutive catch unlocks wingmen and arms. Preserved the ground bomb and the owl stun. No new speech.
+
+Seven fixture groups including 100 mixed missions, 60 solo and 40 co-op campaigns, 100 controls, three real-time steering and audio checks and a fresh 3/3 bot in 50 seconds passed. Two people sharing a physical screen still need to judge reach.
