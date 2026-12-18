@@ -116,9 +116,9 @@ export const lessons = {
     "Sprint on ¡Explota! Match the core in the base. Hit 10,000 for one rescue and finish without dying for +2,500.",
   ],
   zona: [
-    "Steer your crosshair onto the ground targets. Release to strike.",
+    "Drag to fly. Release or use the gold sight to bomb. Air guns fire automatically.",
     "Aim for the named station",
-    "Hit at least two stations and return to center. Strike the last core when it opens.",
+    "Clear two stations, then center up. Estrecho means narrow. Ancho means wide. Bomb the core on ¡Ahora!",
   ],
   bombas: [
     "Plant a spark, move out of its cross and trap the guards.",

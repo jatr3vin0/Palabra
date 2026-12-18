@@ -642,3 +642,15 @@ Side-scrolling run and gun with eight-way shooting, jumping, prone dodges, a wat
 Kept the weapon swaps, climb, core lanes and plated tower. Bridges now explode panel by panel with matching collision and a spoken warning. Turrets track the runner and fire a fan. Decoys send guards down the lane. Corrected the waterfall projectile’s vertical collision. Missed packs return players to the approach, wrong packs cost one life and repeat, and the tower requires all orders. A 10,000-point rescue returns a falling player to safety once. The 2,500-point bonus requires a deathless finish. Records remain local to this tab.
 
 No new spoken lines. Reused ¡Explota!, ¡Diez mil!, Abierto and Cerrado. All 60 campaign runs, 100 pointer scenarios including 20 wrong-answer recoveries, seven fixture checks including 100 mixed runs, and three exported preview sizes passed. Fresh bot 3/3 in 75 seconds. Physical device controls and warning clarity during overlapping calls need human review.
+
+### Zona celeste pre-change audit
+
+Top-down flight over three scrolling sectors. Steer the ship, fire automatically at drones and drop a bomb through the forward sight. Track the current, pass between plates, uncover towers and time a core strike. A missed exit costs a life. Releasing any drag bombs immediately, with no dedicated thumb control. Installations use nearly identical silhouettes, the double call is silent and the escort chooses index parity. The canyon warning lacks a spoken cue. A wrong station grants clearance and a missed order can disappear at the next scan. Keep the distinct air and ground systems, give each installation a recognizable shape, require the order and preview the canyon change.
+
+### Zona celeste results
+
+Added an independent gold bomb control alongside release and Space, four installation silhouettes, a rotating double-points call, type-matched wingman strikes and advance warnings for the canyon walls. Preserved the river drift, hidden life towers and timed core. A wrong station now gives zero clearance and reissues the same word. A missed pass circles back. The first retry run exposed a lost steering destination on re-entry. Held steering now survives a hit and replacement ships get their normal hull.
+
+No new spoken lines. Reused Estrecho, Ancho and four installation calls. Final checks covered 60 campaign runs, 100 pointer cases, seven fixture checks including 100 mixed flights and three preview sizes. Fresh bot 3/3 in 87 seconds with no page errors. The hidden-tower cue uses normal radio volume. Physical phone reach and audio clarity remain open.
+
+A second check originally expected two lives even after a correct recovery. Level two grants a healing reward. Both browsers confirmed two lives immediately before the correct strike and three afterward with gift 8 earned.

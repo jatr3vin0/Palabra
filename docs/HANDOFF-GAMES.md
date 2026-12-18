@@ -138,7 +138,7 @@ The transferred games aventura, carrera, deletrea, frases, parejas, conecta, ban
 | arcoiris | bot-pass | 8/8 in 45s · Bridge rising water |
 | nieve | bot-pass | 3/3 in 83s · Ride gate, weather boss and named ice cover |
 | selva | bot-pass | 3/3 in 75s · Panel blasts, tracking turrets and a checkpoint rescue |
-| zona | bot-pass | 8/8 in 36s · Clear a drone then hit the ground target |
+| zona | bot-pass | 3/3 in 87s · Separate bomb sight, canyon warnings and station retries |
 | misiles | bot-pass | 8/8 in 34s · Harmless decoys and timing |
 | bombas | bot-pass | 8/8 in 58s · Reveal crates and dodge the patrol |
 | buscaminas | bot-pass | 3/3 in 81s · 7560 logic boards, 26 daily shapes, 20 full pointer routes |
