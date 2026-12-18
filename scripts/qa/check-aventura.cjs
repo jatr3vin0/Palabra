@@ -1,0 +1,217 @@
+// Exercise the opening and challenge paths without solve. Run against a fresh static build.
+const { chromium, webkit } = require("playwright"),
+  assert = require("node:assert/strict"),
+  fs = require("node:fs");
+async function scenario({ level, mode }) {
+  const q = window.__quest,
+    e = q.engine,
+    canvas = e.canvas,
+    g = e.g;
+  q.closeAll();
+  Object.assign(q.save(), { gender: "boy", stage: 2 });
+  const w = Math.floor((level - 1) / 4),
+    n = (level - 1) % 4;
+  q.save().lv = { [w + "-3"]: 1 };
+  localStorage.removeItem("pal.road.hammer");
+  q.pickLevel(w, n);
+  const c = q.session(),
+    s = c.scene,
+    d = () => s.dbg(),
+    shots = {},
+    heard = [],
+    say = c.say.bind(c);
+  c.say = (t) => {
+    heard.push(t);
+    say(t);
+  };
+  const check = (b, msg) => {
+    if (!b)
+      throw Error(level + " " + mode + " " + msg + " " + JSON.stringify(d()));
+  };
+  g.setTransform(e.scale * e.dpr, 0, 0, e.scale * e.dpr, 0, 0);
+  s.draw(g);
+  await new Promise((r) =>
+    requestAnimationFrame(() => requestAnimationFrame(r)),
+  );
+  for (
+    let t = 0;
+    t < 60 &&
+    document.elementFromPoint(innerWidth / 2, innerHeight / 2) !== canvas;
+    t++
+  )
+    await new Promise((r) => requestAnimationFrame(r));
+  const box = canvas.getBoundingClientRect();
+  canvas.setPointerCapture = () => {};
+  function snap(id) {
+    if (![1, 6, 10].includes(level) || shots[id]) return;
+    g.setTransform(e.scale * e.dpr, 0, 0, e.scale * e.dpr, 0, 0);
+    s.draw(g);
+    shots[id] = canvas.toDataURL("image/jpeg", 0.87).split(",")[1];
+  }
+  function tick(frames) {
+    for (let f = 0; f < frames && !c.over; f++) {
+      c.tick(1 / 60);
+      s.update(1 / 60);
+      c.fx.update(1 / 60);
+    }
+  }
+  function until(fn, k = 7200) {
+    for (let i = 0; i < k; i += 3) {
+      if (fn()) return;
+      tick(3);
+    }
+    check(fn(), "timeout");
+  }
+  function fire(type, x, y, id = 1) {
+    const clientX = box.x + (x * box.width) / 720,
+      clientY = box.y + (y * box.height) / 1000;
+    check(
+      document.elementFromPoint(clientX, clientY) === canvas,
+      "obstructed " +
+        x +
+        "," +
+        y +
+        " by " +
+        document.elementFromPoint(clientX, clientY)?.outerHTML.slice(0, 80),
+    );
+    canvas.dispatchEvent(
+      new PointerEvent("pointer" + type, {
+        clientX,
+        clientY,
+        pointerId: id,
+        pointerType: "touch",
+        buttons: type === "up" ? 0 : 1,
+        bubbles: true,
+        cancelable: true,
+      }),
+    );
+  }
+  function tap(x, y) {
+    fire("down", x, y);
+    fire("up", x, y);
+  }
+
+  const key = (key, on) =>
+    window.dispatchEvent(
+      new KeyboardEvent(on ? "keydown" : "keyup", {
+        key,
+        bubbles: true,
+        cancelable: true,
+      }),
+    );
+  check(
+    d().level.startsWith("Mundo " + (w + 1) + "-" + (n + 1) + " "),
+    "physical stage",
+  );
+  const road = d().road;
+  check(road.unlocked, "remixes");
+  const i =
+    mode === "timeout" ? 1 : mode === "patrol" ? 2 : mode === "coins" ? 3 : 0;
+  if (i) tap(i % 2 ? 445 : 275, i < 2 ? 808 : 898);
+  check(d().road.mode === i, "mode");
+  snap("map");
+  tap(360 + (mode === "patrol" ? 1 : -1) * road.short * 192, 493);
+  if (mode === "patrol") {
+    until(() => d().road.patrol);
+    snap("ambush");
+    until(() => d().road.hits > 0);
+    check(!c.wrong && c.lives < 3, "hazard graded");
+  } else {
+    until(() => !d().navigating);
+    check(d().road.key && d().remix === i, "key");
+    if (mode === "timeout") {
+      until(() => c.over, 18000);
+      check(!c.progress && !c.wrong, "timeout graded");
+    } else if (mode === "coins") {
+      key("ArrowRight", true);
+      key("Shift", true);
+      until(() => d().x > 925);
+      key("Shift", false);
+      key("ArrowRight", false);
+      check(d().total > 0 && d().gust > 0, "wind or coins");
+      snap("wind");
+      tick(30);
+      tap(235, 868);
+      check(d().shop, "shop");
+      snap("shop");
+      const total = d().coins;
+      tap(451, 514);
+      check(
+        total < 5 ? d().coins === total : d().coins === total - 5,
+        "map cost",
+      );
+    } else {
+      key("ArrowRight", true);
+      until(() => d().x >= 440);
+      key("ArrowDown", true);
+      key("ArrowDown", false);
+      until(() => d().loop > 0);
+      snap("loop");
+      key("ArrowRight", false);
+      until(() => d().loop === 0);
+      check(d().vy < 0, "launch");
+    }
+  }
+  check(!c.wrong && !c.progress, "unearned credit");
+  return {
+    shots,
+    heard,
+    x: d().x,
+    hits: d().road.hits,
+    remix: d().remix,
+    total: d().total,
+    stage: d().level,
+    lives: c.lives,
+  };
+}
+(async () => {
+  for (const lib of [chromium, webkit]) {
+    const b = await lib.launch();
+    try {
+      const p = await b.newPage({
+          viewport: { width: 390, height: 844 },
+          isMobile: true,
+          hasTouch: true,
+        }),
+        errors = [];
+      p.on("pageerror", (e) => errors.push(e.message));
+      await p.goto("http://127.0.0.1:8123/");
+      await p.waitForFunction(() => window.__quest);
+      await p.evaluate(() => {
+        __quest.closeAll();
+        cancelAnimationFrame(__quest.engine.raf);
+        Object.assign(__quest.save(), { stage: 2, gender: "boy" });
+      });
+      for (const mode of (
+        process.env.MODES || "loop,coins,patrol,timeout"
+      ).split(",")) {
+        for (let level = 1; level <= 32; level++) {
+          const { shots, ...result } = await p.evaluate(scenario, {
+            level,
+            mode,
+          });
+          if (process.env.SHOTS)
+            for (const [id, data] of Object.entries(shots)) {
+              fs.mkdirSync(process.env.SHOTS, { recursive: true });
+              fs.writeFileSync(
+                process.env.SHOTS +
+                  "/" +
+                  [lib.name(), mode, level, id].join("-") +
+                  ".jpg",
+                Buffer.from(data, "base64"),
+              );
+            }
+          assert.deepEqual(errors, []);
+          console.log(
+            JSON.stringify({ browser: lib.name(), level, mode, ...result }),
+          );
+        }
+      }
+    } finally {
+      await b.close();
+    }
+  }
+})().catch((e) => {
+  console.error(e);
+  process.exitCode = 1;
+});

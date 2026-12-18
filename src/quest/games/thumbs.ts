@@ -3,12 +3,12 @@ import { mobile } from "./screen";
 import type { GameCtx, Scene, Dir } from "../engine";
 
 // This belongs to the scene. No synthetic keys, persistent preferences or global engine changes.
-type Pad = { x: number; y: number; wide: number; showGear?: (slot: string) => void };
+type Pad = { run?:boolean; x: number; y: number; wide: number; showGear?: (slot: string) => void };
 const pads = new WeakMap<GameCtx, Pad>();
 const neutral: Pad = { x: 0, y: 0, wide: 1 };
 export const axes = (c: GameCtx) => pads.get(c) ?? neutral;
 const actions = {
-  aventura: ["Jump","Use"],
+  aventura: ["Jump","Use","Run"],
   barriles: ["Jump","Grab"],
   tuberias: ["Jump"],
   comando: ["Jump"],
@@ -87,15 +87,16 @@ export function thumbs<S extends Scene>(c: GameCtx, id: Id, scene: S): S {
     let finger = -1,
       vertical = 0,
       charge = -1;
-    let jumpFinger = -1;
+    let jumpFinger = -1, runFinger = -1, useFinger = -1;
     const held = new Set<Dir>();
     // Local held directions keep diagonal steering independent of the keyboard.
     const original = c.held;
     c.held = function (d) {
-      return (d==="up" && jumpFinger>=0) || held.has(d) || original.call(c, d);
+      return (d==="down" && useFinger>=0) || (d==="up" && jumpFinger>=0) || held.has(d) || original.call(c, d);
     };
     function reset() {
-      jumpFinger=-1;
+      jumpFinger=runFinger=useFinger=-1;
+      pad.run=false;
       finger = -1;
       vertical = 0;
       pad.x = pad.y = 0;
@@ -186,7 +187,11 @@ export function thumbs<S extends Scene>(c: GameCtx, id: Id, scene: S): S {
         e.preventDefault();
         btn.setPointerCapture(e.pointerId);
         btn.classList.add("pressed");
-        if(id==="aventura"&&i){scene.dir?.("down");return}if(id==="aventura")jumpFinger=e.pointerId;
+        if(id==="aventura"){
+          if(i===2){runFinger=e.pointerId;pad.run=true;return}
+          if(i===1){useFinger=e.pointerId;scene.dir?.("down");return}
+          jumpFinger=e.pointerId;
+        }
         if (id === "aventura" || id === "comando" || id === "tuberias") scene.dir?.("up");
         else if (id === "barriles" && i) scene.down?.({x:360,y:955});
         else if (jump && i === 0) scene.dir?.("up");
@@ -203,6 +208,8 @@ export function thumbs<S extends Scene>(c: GameCtx, id: Id, scene: S): S {
           (e) => {
             btn.classList.remove("pressed");
             if(jumpFinger===e.pointerId)jumpFinger=-1;
+            if(runFinger===e.pointerId){pad.run=false;runFinger=-1}
+            if(useFinger===e.pointerId)useFinger=-1;
             if (charge === e.pointerId) {
               scene.up?.({ x: 610, y: 925 });
               charge = -1;

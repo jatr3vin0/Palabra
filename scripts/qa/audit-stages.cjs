@@ -50,7 +50,9 @@ async function attempt({ id, level, touch, seed, power, pack, coop, keep, small,
       s.down({x:350,y:852});
       if(c.goal!==32 || !s.dbg().keep || (small&&c.pool().length!==5))throw Error("fortress mode");
     }
-    if (!s.hint || !s.solve || s.realm().level !== level)
+    // Aventura selects one of 32 physical stages. The separate expedition cycles every ten.
+    const realmLevel = id === "aventura" ? (level - 1) % 10 + 1 : level;
+    if (!s.hint || !s.solve || s.realm().level !== realmLevel)
       throw Error("controls or level");
     function paint() {
       g.setTransform(e.scale * e.dpr, 0, 0, e.scale * e.dpr, 0, 0);
@@ -200,7 +202,7 @@ async function attempt({ id, level, touch, seed, power, pack, coop, keep, small,
           ? "NO_WORDS"
           : c.progress !== c.goal
             ? "SHORT"
-            : phases !== (level === 10 ? 7 : 1)
+            : phases !== (realmLevel === 10 ? 7 : 1)
               ? "PHASE"
               : "PASS";
     return [
