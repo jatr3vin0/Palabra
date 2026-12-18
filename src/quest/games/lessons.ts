@@ -48,7 +48,7 @@ export const lessons = {
   neon: [
     "Move with the left stick and aim with the right. Stay away from the swarm.",
     "Shoot the matching well",
-    "Collect gems and charge a pulse. Follow the final call to open the exit.",
+    "Gold gates drop three gems. A live match doubles gem value. Finish the cores and defeat a marked enemy in the final phase to exit.",
   ],
   aviones: [
     "Fly past enemy fire. Stop shooting around parachutists.",
