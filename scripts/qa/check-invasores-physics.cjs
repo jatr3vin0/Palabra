@@ -27,6 +27,7 @@ function load(path) {
   strike:(a)=>{bolt={x:X(a),y:Y(a)+5}},
   last:()=>{fleet.splice(1);},
   danger:()=>{drop=389;},
+  handoff:()=>{wave=2;fleet.length=0;wait=0.001;fire=0.001;},
   },dbg:()=>({`,
   );
   const out = {};
@@ -227,4 +228,25 @@ test("hundred mixed patrols repair bunkers and clear both fleets", () => {
   }
   console.log(failures.length, failures.slice(0, 10));
   assert.equal(failures.length, 0);
+});
+
+test("final wave hands off once with a countershot due in the same frame", () => {
+  for (let level = 1; level <= 10; level++) {
+    for (const speed of [0.4, 0.6, 0.8, 1, 1.44]) {
+      const { c, f, tick, d } = setup(level);
+      let guardians = 0;
+      c.speed = speed;
+      // The expedition takes over without closing the session.
+      c.finish = (won) => {
+        assert.equal(won, true);
+        guardians++;
+      };
+      f.handoff();
+      tick(8);
+      assert.equal(guardians, 1);
+      assert.equal(d().live, 0);
+      assert.equal(c.lives, 3);
+      assert.equal(c.wrong, 0);
+    }
+  }
 });

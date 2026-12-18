@@ -193,7 +193,7 @@ export function outpost(c: GameCtx, radio = false) {
   }
   setup();
   function shoot() {
-    if (wait || heat || bolt || c.over) return;
+    if (!fleet.length || wait || heat || bolt || c.over) return;
     bolt = { x, y: 852 };
     heat = 0.32;
     shots++;
@@ -234,6 +234,9 @@ export function outpost(c: GameCtx, radio = false) {
       }
       return;
     }
+    // The guardian takes over before the session ends. Remaining physics
+    // steps in that frame must not fire from a fleet that no longer exists.
+    if (!fleet.length) return;
     repair(dt);
     clock += dt;
     heat = Math.max(0, heat - dt);

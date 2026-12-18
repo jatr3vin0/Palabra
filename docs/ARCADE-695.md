@@ -644,7 +644,7 @@ Each row refers to the batch size and original item number in the owner’s thre
 | 320 | 3 | Partial | The crossing ship now spells out the word used to score the collision. The seven-shot meter pays a matched jackpot and an extra bonus on shot seven. Tested matched and unmatched shots and the next cycle. |
 | 320 | 4 | Partial | Picture captains are present from the start. A destroyed captain holds both coordinates for two beats, then rejoins smoothly. Matching the target also clears incoming fire from its lane. Checked the pause through a descent. |
 | 320 | 5 | Core found | Straight, snake and rolling projectiles retain their calls, motion and counterfire. Reviewed branches and fixed cue recordings. |
-| 320 | 6 | Core found | The final survivor keeps changing pictures on each turn. It requires a matching pass plus the repair quota. Tested the incomplete-order lock. |
+| 320 | 6 | Core found | The final survivor keeps changing pictures on each turn. It requires a matching pass plus the repair quota. Tested the incomplete-order lock. After the last hit, enemy fire stops before the guardian takes over. The handoff is tested at five speeds on every level. |
 | 320 | 7 | Core found | A three-second uninterrupted hold rebuilds the matching bunker. A wrong stop keeps the same call and costs one life per visit. Tested interruption, a long wrong hold and an intentional retry. |
 | 320 | 8 | Core found | A danger-line matching shot reverses one descent step once per wave. The red eyes and edge warning remain. Tested two marked hits at the danger line. |
 

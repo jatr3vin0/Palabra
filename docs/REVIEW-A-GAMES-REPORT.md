@@ -20,6 +20,12 @@ A third seed extended the focused sample to 960 campaigns across 16 games, inclu
 
 All 550 random-input checks and 550 recovery checks passed. The preview opened all stages in WebKit and Chromium, passed 32 launch shortcuts and 65 rotation checks, including one delayed layout reading in Cápsulas that settled before assertion. The stage data has 550 location and power names, 150 regular guardians and 55 final guardians with distinct final move sequences. The games share 20 action types and ten base bonuses. Those counts do not establish 550 distinct mechanics or animations.
 
+### Invasores · final countershot
+
+On level five with seed 18129, the last wave disappeared while a countershot was due. The session remained active for the guardian. A remaining physics step tried to fire from a missing enemy and crashed. The new regression recreates that timing on all ten levels at five speeds. Empty formations can no longer shoot or receive fire during the handoff.
+
+All 60 campaigns, 40 level five replays and 100 browser scenarios passed after the fix. The wrong-bunker check requires exactly two lives and no credit immediately after the mistake, then the same word and a successful repair. Enemy fire can still damage the player during the repair. No new spoken lines.
+
 ### Píldoras · outstanding prescriptions
 
 The first sweep after the flood changes let a level eight player clear the guardian with 15/16 credits. Separate pre-change probes also reproduced an early win by curing a patient and by banking Epidemia. Physical cures still pay stars immediately. When prescriptions remain, the moving dispenser carries each remaining dose. Time a drop over the matching bin to deliver it. A wrong bin repeats the same prescription for one life. A barrier collision repeats it without grading the word. Only the final successful delivery releases the guardian. Full-credit cures follow the existing direct path. The new instructions are written. No new spoken lines.
