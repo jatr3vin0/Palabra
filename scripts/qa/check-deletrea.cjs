@@ -76,6 +76,8 @@ async function scenario({ level, mode, names }) {
         "fork",
         "elements",
         "escape",
+        "seal",
+        "rupture",
         "wheel",
         "decoy",
       ].includes(mode) &&
@@ -193,6 +195,9 @@ async function scenario({ level, mode, names }) {
     vault = false,
     rope = false,
     swaps = 0;
+  const seal = mode === "seal" || mode === "rupture";
+  let broken = -1;
+  const calls = [];
   const run = ["escape", "wheel", "decoy"].includes(mode);
   let lives = 0,
     prior = "",
@@ -204,6 +209,61 @@ async function scenario({ level, mode, names }) {
   for (let f = 0; f < 10000; f++) {
     const a = d();
     if (c.over) break;
+    if (seal && a.vault) {
+      check(
+        a.parts.length >= 2 && a.parts.join("") === a.word,
+        "vault segmentation",
+      );
+      if (a.exit > 0) {
+        check(
+          c.progress === a.stage + 1 && c.correct === c.progress && !c.wrong,
+          "whole-word credit",
+        );
+        check(
+          calls.length === a.parts.length &&
+            a.seals === a.parts.length - Number(mode === "rupture"),
+          "sealed rooms",
+        );
+        snap("reward");
+        return { shots, word: a.word, calls, seals: a.seals, broken };
+      }
+      if (a.echo < 0 && a.wait <= 0 && a.part === calls.length) {
+        check(!a.fuse && a.start === a.filled, "premature fuse");
+        tap(360, 298);
+        check(heard.at(-1) === a.parts[a.part], "syllable replay");
+        calls.push(heard.at(-1));
+        snap("part" + a.part);
+      }
+      if (a.cargo >= 0 && !a.home && !a.launch && a.fuse > 0) {
+        snap("armed");
+        if (
+          mode === "rupture" &&
+          broken < 0 &&
+          a.part === level % a.parts.length
+        ) {
+          const old = c.progress;
+          until(() => d().sprung, 500);
+          const now = d();
+          check(
+            now.cargo === a.cargo &&
+              !now.fuse &&
+              old === c.progress &&
+              !c.wrong,
+            "trap grading",
+          );
+          broken = a.rune;
+          check(
+            broken === 0
+              ? now.tiles.some((t) => t.drop > 0)
+              : broken === 1
+                ? now.pressure > a.pressure + 0.2
+                : now.chaser >= 0,
+            "trap effect",
+          );
+          snap("trigger");
+        }
+      }
+    }
     if (run) {
       if (a.stage === 0 && a.exit > 0 && a.exit < 2.4) {
         lives = c.lives;
@@ -414,7 +474,7 @@ async function scenario({ level, mode, names }) {
         break;
       }
       const hard =
-        (mode === "vault" || (mode === "elements" && level === 7)) &&
+        (seal || mode === "vault" || (mode === "elements" && level === 7)) &&
         a.vaultOpen &&
         !vault;
       if (a.exit < 2.4) tap(hard ? 550 : 260, 684);
@@ -777,6 +837,7 @@ async function scenario({ level, mode, names }) {
     }
     tick(6);
   }
+  check(!seal, "missing vault");
   check(!run, "missing escape");
   check(
     mode !== "spell" && mode !== "fork" && mode !== "elements",

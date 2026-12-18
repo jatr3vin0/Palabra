@@ -374,6 +374,12 @@ All 20 baseline browser clears passed, yet the player only selected a tile. The 
 
 The reference is an original side-view temple escape built around the existing spelling game. The essential decisions are which ledge to jump to, when to carry a block across a hazardous floor and when to leave a safe route for treasure. A wrong delivery must physically rebound and reopen the same slot. A fall should cost health without grading spelling. The last door should fight back. Timing, room geometry, collecting and competing against a previous run should remain engaging even when the spelling is already known.
 
+### Deletrea syllable chambers
+
+Longer words now use vowel groups, accents, digraphs and consonant onsets instead of fixed three-letter cuts. The underline follows the current chamber. Tap the slots to replay its sound. The vault prefers recorded words. Other rooms reuse matching clips and fall back to the complete Spanish word. No new spoken lines. In carrying rooms, lifting a block arms a collapse, a rising tide or a pursuit. Delivering a section intact earns a coin. The statue puzzle retains its conveyor hazards.
+
+The old splitter broke guitarra across the double r. Forty spelling fixtures passed with the new splitter. A separate structural check rebuilt 4,649 single-word entries without loss or oversize rooms. Of 12,587 sections in multi-room entries, 3,357 had matching isolated clips. The other sections still lack standalone audio. The structural check cannot certify every linguistic boundary. Chromium and WebKit completed 40 vault tests across all ten levels, including deliberate expiry of all three traps, replay requests and full-word scoring. A screenshot check exposed the tip covering the fuse. Both now share the same strip. The 364 existing scenarios and 60 standard and wide campaigns passed again.
+
 ### Deletrea boulder escape
 
 Choose Fuga after an ordinary solo word or press down at the exit. The next word becomes a scrolling run. Jump over spikes and pits, slide below gates, then take the high or low trail to spell the word. A seal pushes the wheel away. A missed obstacle lets it catch up. A wrong letter reveals the next letter and retries that section without erasing the prefix. Clean traps pay once at the closing gate. The regular route, relay, daily race and final guardian remain available. No new spoken lines.

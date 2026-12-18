@@ -30,15 +30,64 @@ const syllables: Record<string, string[]> = {
   mariposa: [T.templeSylMa, T.templeSylRi, T.templeSylPo, T.templeSylSa],
   puente: [T.templeSylPuen, T.templeSylTe],
 };
+// Compute boundaries once on entering the word, never on the frame path.
+// Keep digraphs and consonant onsets together. Silent u in que/gui is
+// part of the onset, but ü in pingüino belongs to the vowel group.
+const onsets = new Set(
+  "ch ll rr bl br cl cr dr fl fr gl gr pl pr tr tl".split(" "),
+);
+const strong = (ch: string) => "aáeéoó".includes(ch);
+const weak = (ch: string) => "iuüy".includes(ch);
+const recordings = new Set([...Object.values(syllables).flat(), ...names]);
 export function chambers(word: string) {
   if (word.length <= 4) return [word];
   if (syllables[word]) return syllables[word];
-  const result: string[] = [];
-  for (let i = 0; i < word.length; i += 3) result.push(word.slice(i, i + 3));
-  return result;
+  const parts: string[] = [];
+  let start = 0,
+    last = -1,
+    nucleus = "";
+  for (let i = 0; i < word.length; i++) {
+    const ch = word[i];
+    if (!vowel(ch) && !(ch === "y" && i === word.length - 1)) continue;
+    if (
+      ch === "u" &&
+      i > 0 &&
+      "qg".includes(word[i - 1]) &&
+      i + 1 < word.length &&
+      "eéií".includes(word[i + 1])
+    )
+      continue;
+    if (last >= 0) {
+      const gap = word.slice(last + 1, i),
+        prev = word[last];
+      const pair =
+        (weak(prev) && strong(ch)) ||
+        (strong(prev) && weak(ch)) ||
+        (!strong(prev) && !strong(ch) && prev !== ch);
+      const triple =
+        nucleus.length === 2 && weak(nucleus[0]) && strong(prev) && weak(ch);
+      if (
+        (gap === "" || gap === "h") &&
+        ((nucleus.length === 1 && pair) || triple)
+      ) {
+        nucleus += ch;
+        last = i;
+        continue;
+      }
+      const cut = i - (onsets.has(gap.slice(-2)) ? 2 : gap.length ? 1 : 0);
+      parts.push(word.slice(start, cut));
+      start = cut;
+    }
+    last = i;
+    nucleus = ch;
+  }
+  parts.push(word.slice(start));
+  // Imported abbreviations and borrowed clusters can exceed six platforms.
+  // Break those at capacity and never announce an artificial cut.
+  return parts.flatMap((p) => (p.length <= 6 ? [p] : p.match(/.{1,6}/g) || []));
 }
-export function chamberCall(word: string, i: number) {
-  return syllables[word]?.[i];
+export function chamberCall(part: string) {
+  return recordings.has(part) ? part : undefined;
 }
 export const countNames = Array.from(
   { length: 20 },

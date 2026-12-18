@@ -168,6 +168,59 @@ export function temple(c: TempleContext, look: Look): Scene {
     aim = 0,
     breath = 0,
     cracks = 0;
+  // Picking up the first block arms the trap. A second block shares
+  // the timer, so packing two makes a faster but riskier crossing.
+  let fuse = 0,
+    fuseMax = 0,
+    rune = 0,
+    sprung = false,
+    seals = 0,
+    flashSeal = 0;
+  const runes = ["↓  caída", "↑  marea", "●  roca"];
+  function armSeal() {
+    if (parts.length < 2 || statues || fuse > 0) return;
+    fuseMax = 3.85 - chapter * 0.12 + (tiles[cargo].heavy ? 0.7 : 0);
+    fuse = fuseMax;
+    c.sfx("tick");
+  }
+  function tickSeal(dt: number) {
+    flashSeal = Math.max(0, flashSeal - dt);
+    if (cargo < 0) {
+      fuse = 0;
+      return;
+    }
+    if (fuse <= 0) return;
+    const before = fuse;
+    fuse = Math.max(
+      0,
+      fuse -
+        dt * (tiles[cargo].ch !== expected() ? 1.7 : packed >= 0 ? 1.24 : 1),
+    );
+    if (before > 1.15 && fuse <= 1.15) c.say(T.templeHurry);
+    if (fuse > 0) return;
+    sprung = true;
+    flashSeal = 0.72;
+    shake = 0.4;
+    c.sfx("bad");
+    c.fx.burst(p.x, p.y - 60, fire, 42);
+    if (rune === 0) {
+      for (const t of tiles)
+        if (!t.used) {
+          t.drop = 1.35;
+          c.fx.burst(t.x, t.y, bronze, 10);
+        }
+      p.stand = -1;
+      p.ground = false;
+      p.vy = 215;
+    } else if (rune === 1) {
+      pressure = Math.min(1, pressure + 0.25);
+      tide -= 62;
+    } else {
+      stoneX = Math.max(0, p.x - 145);
+      stoneY = floor - 45;
+      chaser = p.x > 360 ? 665 : 55;
+    }
+  }
   let hazard = 0,
     trapIndex = 0,
     chaser = -1,
@@ -557,6 +610,9 @@ export function temple(c: TempleContext, look: Look): Scene {
     guardDir = -1;
     start = filled;
     end = filled + parts[part].length;
+    fuse = flashSeal = 0;
+    sprung = false;
+    rune = (parts[part].charCodeAt(0) + parts[part].length + part) % 3;
     const kind = (stage + chapter + part) % 7;
     statues = !boss && chapter >= 2 && stage % 4 === 3;
     ice =
@@ -597,8 +653,9 @@ export function temple(c: TempleContext, look: Look): Scene {
       breathe = 0;
       aim = p.x;
     }
-    const chunk = chamberCall(word, part);
+    const chunk = parts.length > 1 ? chamberCall(parts[part]) : undefined;
     if (chunk) saySoon(chunk, part === 0 ? 1.27 : 0.24);
+    else if (part > 0) saySoon(w.es, 0.24);
     if (echo >= 0) {
       c.say(T.templeEcho);
       echoTime = 1;
@@ -617,6 +674,7 @@ export function temple(c: TempleContext, look: Look): Scene {
     w = deck.select(stage, hard);
     word = letters(w);
     parts = chambers(word);
+    seals = 0;
     part = 0;
     filled = 0;
     tide = 884;
@@ -804,12 +862,15 @@ export function temple(c: TempleContext, look: Look): Scene {
     saySoon(letterName(expected()), 1.05);
   }
   function deposit(t: Stone) {
+    const intact = fuse > 0 && !sprung;
+    fuse = 0;
     const second = packed;
     cargo = target = packed = -1;
     home = false;
     launch = 0;
     rest = 0.1;
     if (t.ch !== expected()) {
+      sprung = true;
       reject(t);
       return;
     }
@@ -833,6 +894,12 @@ export function temple(c: TempleContext, look: Look): Scene {
     stoneX = Math.max(-60, stoneX - 57);
     c.fx.burst(360, 431, boss ? fire : mint, boss ? 42 : 19);
     c.sfx("good");
+    if (filled === end && intact) {
+      seals++;
+      c.extraCoins++;
+      c.fx.burst(360, 390, gold, 40);
+      c.fx.popup(360, 385, "◆ +1", gold);
+    }
     if (filled === word.length) {
       award();
       return;
@@ -844,6 +911,7 @@ export function temple(c: TempleContext, look: Look): Scene {
     }
     if (second >= 0) {
       cargo = second;
+      armSeal();
       c.say(letterName(tiles[second].ch));
       c.fx.burst(p.x, p.y - 90, mint, 14);
       tell("2 / 2  •  Puerta");
@@ -889,7 +957,10 @@ export function temple(c: TempleContext, look: Look): Scene {
     if (cargo >= 0) {
       packed = i;
       tell("×2   •   Return both in order");
-    } else cargo = i;
+    } else {
+      cargo = i;
+      armSeal();
+    }
     home = false;
     go = -1;
     c.say(letterName(t.ch));
@@ -997,6 +1068,7 @@ export function temple(c: TempleContext, look: Look): Scene {
       return;
     }
     echo = -1;
+    if (parts.length > 1) saySoon(chamberCall(parts[part]) || w.es, 0.35);
     c.fx.burst(side ? 582 : 136, 610, mint, 30);
     c.extraCoins++;
     invincible = 1.3;
@@ -1070,6 +1142,11 @@ export function temple(c: TempleContext, look: Look): Scene {
     started = true;
     if (echo >= 0) {
       selectEcho(x < 360 ? 0 : 1);
+      return;
+    }
+    if (parts.length > 1 && y >= 260 && y <= 341) {
+      c.say(chamberCall(parts[part]) || w.es);
+      clue = 1.15;
       return;
     }
     if (mimic >= 0 && x < 153 && y > 359 && y < 503) {
@@ -1319,7 +1396,12 @@ export function temple(c: TempleContext, look: Look): Scene {
       }
     }
     if (statues) return;
-    if ((roomTime > 3 && stage % 2 === 1) || chapter === 2 || vault) {
+    if (
+      (roomTime > 3 && stage % 2 === 1) ||
+      chapter === 2 ||
+      vault ||
+      (sprung && rune === 2)
+    ) {
       stoneX += dt * (59 + 4 * chapter) * rate;
       stoneY = floor - 35 - Math.abs(Math.sin(stoneX / 64)) * 18;
       if (stoneX >= 0 && Math.abs(stoneX - p.x) < 48 && p.y > stoneY - 30)
@@ -1485,6 +1567,7 @@ export function temple(c: TempleContext, look: Look): Scene {
       if (!launch) deposit(tiles[cargo]);
       return;
     }
+    tickSeal(dt);
     if (statues) pushes(dt);
     else move(dt);
     if (wait <= 0 && exit <= 0 && launch <= 0) dangers(dt);
@@ -1681,7 +1764,18 @@ export function temple(c: TempleContext, look: Look): Scene {
         );
       else if (i === filled) label(g, "↓", x, 298, 31, ink);
     }
+    if (parts.length > 1) {
+      const left = 360 + (start - word.length / 2) * size;
+      line(g, left + 3, 334, left + (end - start) * size - 3, 334, mint, 5);
+    }
     gate(g);
+    if (flashSeal > 0) {
+      g.strokeStyle = fire;
+      g.lineWidth = 8 * flashSeal;
+      g.beginPath();
+      g.arc(p.x, p.y - 40, 42 + (0.72 - flashSeal) * 235, 0, 6.29);
+      g.stroke();
+    }
     if (mimic >= 0) {
       slab(g, 9, 379, 139, 94, "#42223c", 14);
       label(g, "basura", 77, 410, 25, gold);
@@ -2205,8 +2299,17 @@ export function temple(c: TempleContext, look: Look): Scene {
                   ? "Hold jump or tap a high ledge"
                   : "Tap a letter   •   " + w.en;
     if (echo < 0) {
-      slab(g, 90, 487, 540, 39, ink, 12);
-      label(g, tip, 360, 506, 21, mint, 519);
+      if (parts.length > 1 && !statues && wait <= 0) {
+        const hue = flashSeal > 0 || (fuse > 0 && fuse < 1.15) ? fire : gold;
+        slab(g, 24, 484, 672, 48, ink, 12);
+        label(g, runes[rune], 114, 505, 23, hue, 159);
+        label(g, tip, 449, 505, 21, mint, 466);
+        if (fuse > 0)
+          line(g, 36, 526, 36 + (648 * fuse) / fuseMax, 526, hue, 6);
+      } else {
+        slab(g, 90, 487, 540, 39, ink, 12);
+        label(g, tip, 360, 506, 21, mint, 519);
+      }
     }
   }
   function draw(g: G) {
@@ -2295,6 +2398,10 @@ export function temple(c: TempleContext, look: Look): Scene {
     solve,
     dbg: () => ({
       chase: chase?.stats(),
+      fuse,
+      rune,
+      sprung,
+      seals,
       word,
       part,
       parts,
