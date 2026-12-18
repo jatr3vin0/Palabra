@@ -20,6 +20,16 @@ A third seed extended the focused sample to 960 campaigns across 16 games, inclu
 
 All 550 random-input checks and 550 recovery checks passed. The preview opened all stages in WebKit and Chromium, passed 32 launch shortcuts and 65 rotation checks, including one delayed layout reading in Cápsulas that settled before assertion. The stage data has 550 location and power names, 150 regular guardians and 55 final guardians with distinct final move sequences. The games share 20 action types and ten base bonuses. Those counts do not establish 550 distinct mechanics or animations.
 
+### Conecta · flood and voltage
+
+Items 150/2 and 225/14. Water now rises through open squares a row at a time. The existing warning plays at first ingress, halfway up and one row before overflow. Picture clues appear on the active route from halfway up, with translations for words without art. A full board drains. Overflow takes a life without grading a word. Dark locks, directional gates and the river keep their own symbols.
+
+Switching word families while hot reduces capacity from four bars to three. The striped segment shows the unavailable capacity and the marker previews the next load. Players can wait on the wire, insulate it or finish a clean three-wire chain. The blue river keeps its special routing requirement. The written tutorial covers cooling and flood clues. No new speech.
+
+The initial mixed-load tuning tripped a line during a repair exercise. Reduced the extra load and increased cooling. A level seven reward restored the lost heart on the fourth connection. Separate checks observe the flood hit and any life awarded during grading. A festival also appeared during a test that required an unaided board. Each scenario now starts in a fresh context and the festival scenario preserves its own countdown through actual losses.
+
+The focused run completed all 60 campaigns and a 71-second real-time game at 28/28 with three lives and no page errors. The 268 browser cases cover both engines, including 60 flood, overload and cooling cases plus two festival replays. A WebKit page navigation timed out after 203 cases. The five affected groups were repeated in both engines using DOM readiness and the game startup check. All 100 repeat cases passed. The evidence retains the initial timeout and counts overlapping cases only once.
+
 ### Conecta · crossed feeds
 
 Item 225/12. Four installed connections now conceal two randomized swaps. Colored signal panels with one to four dots let players compare a word to its house even when multiple words have the same category. Correct the two faults first for three extra coins. Tracing either healthy wire first keeps the board playable and forfeits that bonus. All four connections still require manual routing. A screenshot revealed wire ends covering labels. Cables and their current now stop at the tile edge. No new spoken text.

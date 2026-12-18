@@ -415,10 +415,10 @@ Each row refers to the batch size and original item number in the owner’s thre
 | 225 | 11 | Partial | Adapted · Three new connections without a cut flash the houses and earn a bridge. A test uses the earned crossing in each level and removes it without losing the other cable. |
 | 225 | 12 | Core found | Town 4 swaps two feeds. Compare the colors and dot counts to find them. Rewire those two first for three extra coins, then trace the healthy lines. Only physical connections earn lesson credit. |
 | 225 | 13 | Not located | Tested · Two touch IDs move distinct paths on levels 6–10. Both must finish before release for the combo. Physical thumb test pending. |
-| 225 | 14 | Partial | Adapted · Food, animal and home metadata select wire colors. Blue river overrides family color. Generic categories use gold. Heat limits need further balancing. |
+| 225 | 14 | Partial | Tested · Food, animals and home use red, green and blue. The river lead stays blue and other topics use gold. Changing families while hot drops the limit from four bars to three. The meter shows the projected load. Wait to cool or repair a tripped cable without duplicate credit. |
 | 225 | 15 | Partial | Tested · Level 10 final town requires eight circuits on 81 tiles with two decks, a lamp sequence and a guardian. Also tested with five words. |
 | 150 | 1 | Partial | Tested · Illegal crossings break both circuits without marking a word wrong. The short probe repairs the damage. |
-| 150 | 2 | Not located | Adapted · Rising water and a spoken warning precede flood damage. Near the flood, empty streets show the active translation. Grading stays separate. |
+| 150 | 2 | Not located | Tested · Water climbs one row at a time with three spoken warnings. At half height, open cells on the active route show its picture or a translation for words without art. Completing the grid drains the board. Overflow takes one life through hazard damage and preserves Spanish credit. |
 | 150 | 3 | Partial | Tested · Named moving endpoints and a travelling cart. Rail probes preserve an active wire and catch the house. |
 | 150 | 4 | Not located | Tested · The portable deck breaks on a wrong cable. The river deck rejects a wrong approach with falling planks. Its named upper cable or the blue underpass can repair it, keeping the town solvable. |
 | 150 | 5 | Partial | Adapted · Two-lane runs are enforced on heavy boards according to length and available space. |

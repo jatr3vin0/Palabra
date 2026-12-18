@@ -1,3 +1,4 @@
+import { line } from "./field";
 import type { GameCtx, Scene, Session, Pt } from "../engine";
 import type { Word } from "../words";
 import { T } from "../spoken";
@@ -456,6 +457,18 @@ export function townGrid(c: GameCtx, look: Look): Scene {
     cut = true;
     chain = 0;
   }
+  // The selected lead previews the same load the transformer will apply.
+  const mixed = (i: number) =>
+    i >= 0 && heat > 0 && previous >= 0 && previous !== groups[i];
+  const limit = (i: number) => (mixed(i) ? 3 : 4);
+  const load = (i: number) => heat + (mixed(i) ? 1.2 : 1);
+  const trips = (i: number) =>
+    i >= 0 &&
+    freeze <= 0 &&
+    !(armed && i === lamp) &&
+    !(!paid[i] && chain === 2) &&
+    load(i) >= limit(i);
+  const rows = () => Math.min(n, Math.floor(night * n));
   function energize(i: number, j: number) {
     live = -1;
     const protectedLine = armed && i === lamp;
@@ -505,19 +518,16 @@ export function townGrid(c: GameCtx, look: Look): Scene {
       c.answer(true, X(j), Y(j), words[i]);
       night = Math.max(0, night - 0.17);
     }
-    heat = protectedLine
-      ? 0
-      : Math.min(
-          4,
-          heat + (previous === -1 || previous === groups[i] ? 1 : 1.6),
-        );
+    const trip = trips(i);
+    heat = protectedLine ? 0 : Math.min(4, load(i));
     previous = groups[i];
-    if (heat >= 4 && freeze <= 0) {
+    if (trip) {
       heat = 0;
       clear(i);
       cut = true;
       chain = 0;
       c.fx.burst(X(j), Y(j), "#ff753b", 45);
+      c.sfx("bad");
       message("¡Sobrecarga!   ·   " + words[i].es);
       return;
     }
@@ -538,7 +548,8 @@ export function townGrid(c: GameCtx, look: Look): Scene {
     }
     wait = !cut || lines === 8 ? lines * 1.18 : 1.25;
     parade = -1;
-    night = 0;
+    if (night > 0) c.fx.burst(360, 855, "#5affef", 32);
+    night = flood = 0;
     c.fx.confetti(720);
   }
   function trace(j: number) {
@@ -780,7 +791,7 @@ export function townGrid(c: GameCtx, look: Look): Scene {
     reveal = Math.max(0, reveal - dt);
     flash = Math.max(0, flash - dt);
     safe = Math.max(0, safe - dt);
-    heat = Math.max(0, heat - dt * 0.78);
+    heat = Math.max(0, heat - dt * 1.15);
     noticeTime -= dt;
     if (secondCall >= 0 && (callDelay -= dt) <= 0) {
       c.say(words[secondCall].es);
@@ -839,8 +850,13 @@ export function townGrid(c: GameCtx, look: Look): Scene {
       }
     }
     night += dt / (50 + rank * 5);
-    if (night > 0.45 && flood === 0) {
-      flood = 1;
+    // Warn on first ingress, halfway up and just before overflow.
+    // Prevent repeated warnings when a delivery lowers the waterline.
+    const depth = rows();
+    const warning =
+      depth >= n - 1 ? 3 : depth >= Math.ceil(n / 2) ? 2 : depth ? 1 : 0;
+    if (warning > flood) {
+      flood = warning;
       c.say(T.ropeWater);
       message(T.ropeWater);
     }
@@ -849,6 +865,7 @@ export function townGrid(c: GameCtx, look: Look): Scene {
       flood = 0;
       safe = 4;
       scars.fill(-1);
+      c.fx.burst(360, 490, "#52cfff", 48);
       c.hurt(360, 490);
     }
   }
@@ -917,10 +934,25 @@ export function townGrid(c: GameCtx, look: Look): Scene {
       glow,
       114,
     );
-    g.fillStyle = "#354460";
-    g.fillRect(43, 229, 630, 7);
-    g.fillStyle = heat >= 2.4 ? "#ff7544" : "#67e6c4";
-    g.fillRect(43, 229, 157 * heat, 7);
+    const cap = limit(live),
+      danger = trips(live);
+    for (let k = 0; k < 4; k++) {
+      const x = 43 + 158 * k;
+      g.fillStyle = k >= cap ? "#6c3044" : "#354460";
+      g.fillRect(x, 228, 151, 10);
+      if (k >= cap) {
+        for (let h = 0; h < 145; h += 16)
+          line(g, x + h, 238, x + h + 8, 228, "#ff9275", 3);
+      } else if (heat > k) {
+        g.fillStyle = danger ? "#ff7544" : (power[previous] ?? "#67e6c4");
+        g.fillRect(x, 228, 151 * Math.min(1, heat - k), 10);
+      }
+    }
+    if (live >= 0 && heat > 0 && freeze <= 0 && !(armed && live === lamp)) {
+      const at = 43 + Math.min(cap, load(live)) * 158 - 6;
+      g.fillStyle = danger ? "#ff7152" : "#ffffff";
+      g.fillRect(at, 222, 6, 21);
+    }
     for (let j = 0; j < N; j++) {
       const x = X(j),
         y = Y(j),
@@ -1122,8 +1154,18 @@ export function townGrid(c: GameCtx, look: Look): Scene {
       } else if (j === river) text(g, "≈ azul", x, y, u * 0.23, paper);
       else if (h < 0) {
         plate(g, x, y, u * 0.09, u * 0.09, "#486681", 3);
-        if (live >= 0 && zone[j] === live && night > 0.65)
-          c.item(g, words[live], "w2e", x, y, u * 0.32);
+        if (live >= 0 && zone[j] === live && rows() >= Math.ceil(n / 2)) {
+          const word = words[live];
+          plate(g, x, y, u * 0.68, u * 0.68, "#effcff", 9);
+          c.item(
+            g,
+            word,
+            word.emoji ? "w2p" : "w2e",
+            x,
+            y,
+            u * (word.emoji ? 0.55 : 0.34),
+          );
+        }
       }
     }
     g.lineJoin = g.lineCap = "round";
@@ -1324,10 +1366,29 @@ export function townGrid(c: GameCtx, look: Look): Scene {
       person(g, X(j), Y(j) + 12, 0.55, look, c.t, { walk: 1, glow: true });
       text(g, "★", X(j), Y(j) - u * 0.42, 32, glow);
     }
-    const water = night * 640;
-    g.fillStyle = "#53baff34";
-    for (let b = 0; b < n; b++)
-      g.fillRect(40 + b * u, 900 - water + Math.sin(c.t * 3 + b) * 3, u, water);
+    const waterRows = rows();
+    if (waterRows > 0) {
+      const surface = 900 - waterRows * u;
+      g.fillStyle = "#299bd859";
+      for (let j = N - n * waterRows; j < N; j++) {
+        if (owner[j] === -1 && ends[j] < 0)
+          g.fillRect(X(j) - u / 2, Y(j) - u / 2, u, u);
+      }
+      const foam = waterRows === n - 1 ? "#ff9566" : "#7aeaff";
+      for (let x = 40; x < 680; x += 16) {
+        const t = c.t * 3 + x * 0.04;
+        line(
+          g,
+          x,
+          surface + Math.sin(t) * 4,
+          x + 16,
+          surface + Math.sin(t + 0.64) * 4,
+          foam,
+          4,
+        );
+      }
+      text(g, waterRows + "/" + n, 20, surface, 16, foam, 38);
+    }
     plate(g, 360, 950, 688, 88, ink, 17);
     const button = wait <= 0 && (bridge >= 0 || !spent);
     if (button) {
@@ -1381,20 +1442,22 @@ export function townGrid(c: GameCtx, look: Look): Scene {
       g,
       wait > 0
         ? "+" + bonus
-        : racer >= 0
-          ? "Rival   ·   " + words[racer].es + "   " + won + " / " + lost
-          : freeze > 0
-            ? "❄   " + Math.ceil(freeze)
-            : count < needed && paths.every((_, k) => connected(k))
-              ? "Rewire to fill gaps"
-              : night > 0.45
-                ? "¡Sube el agua!   •   Tap locks for clues"
-                : (backup ? "Escudo   •   " : "") +
-                  (board > 1
-                    ? "Tormenta   " + Math.max(0, Math.ceil(lightning)) + " s"
-                    : "") +
-                  "   " +
-                  (live >= 0 ? words[live].es : ""),
+        : danger
+          ? "⚡ " + cap + "/4   ·   Wait for cooling"
+          : racer >= 0
+            ? "Rival   ·   " + words[racer].es + "   " + won + " / " + lost
+            : freeze > 0
+              ? "❄   " + Math.ceil(freeze)
+              : count < needed && paths.every((_, k) => connected(k))
+                ? "Rewire to fill gaps"
+                : night > 0.45
+                  ? "¡Sube el agua!   •   Tap locks for clues"
+                  : (backup ? "Escudo   •   " : "") +
+                    (board > 1
+                      ? "Tormenta   " + Math.max(0, Math.ceil(lightning)) + " s"
+                      : "") +
+                    "   " +
+                    (live >= 0 ? words[live].es : ""),
       button ? 256 : 360,
       968,
       21,
@@ -1533,6 +1596,9 @@ export function townGrid(c: GameCtx, look: Look): Scene {
       stormWins,
       strikes,
       night,
+      rows: rows(),
+      limit: limit(live),
+      overload: trips(live),
       parade,
       locked: edge.filter(locked),
       scars: [...scars],

@@ -11,12 +11,22 @@ async function scenario({ level, mode }) {
   q.closeAll();
   Object.assign(q.save(), { gender: "boy", stage: 2 });
   let pack;
+  if (mode === "tide" || mode === "voltage" || mode === "cool") {
+    q.play("conecta", [], undefined, level);
+    pack = q
+      .session()
+      .pool()
+      .filter((w) => ["pan", "casa", "agua", "gato", "oveja"].includes(w.es));
+    if (pack.length !== 5)
+      throw Error("missing category fixture: " + pack.map((w) => w.es));
+    q.closeAll();
+  }
   if (mode === "small") {
-    q.play("conecta", undefined, undefined, level);
+    q.play("conecta", [], undefined, level);
     pack = q.session().pool().slice(0, 5);
     q.closeAll();
   }
-  q.play("conecta", pack, undefined, level);
+  q.play("conecta", pack ?? [], undefined, level);
   const c = q.session(),
     s = c.scene,
     d = () => s.dbg(),
@@ -157,6 +167,154 @@ async function scenario({ level, mode }) {
         seen.add(j);
       }
     }
+  }
+  if (mode === "festival") {
+    // Let the real countdown persist across losses, without seeding storage.
+    for (let run = 1; run <= 8; run++) {
+      const session = q.session(),
+        scene = session.scene;
+      for (let frame = 0; frame < 60 * 270 && !session.over; frame++) {
+        session.tick(1 / 60);
+        scene.update(1 / 60);
+        session.fx.update(1 / 60);
+        if (scene.dbg().reveal > 0) {
+          const v = scene.dbg();
+          check(
+            v.reveal > 11.9 && v.freeze === v.reveal && v.night === 0,
+            "festival stabilizer",
+          );
+          check(!session.wrong && !session.progress, "festival credit");
+          return { shots, run, reveal: v.reveal };
+        }
+      }
+      check(
+        session.over && !session.lives && !session.wrong,
+        "natural flood loss",
+      );
+      q.closeAll();
+      q.play("conecta", [], undefined, level);
+    }
+    throw Error("festival never arrived");
+  }
+  if (mode === "cool") {
+    // Repeat one line to build load without triggering the three-line prize.
+    const v = d(),
+      food = v.groups.indexOf(0),
+      animal = v.groups.indexOf(1);
+    for (let k = 0; k < 2; k++) for (const j of v.route[food]) tap(j);
+    const a = v.route[animal];
+    tap(a[0]);
+    check(d().overload, "hot");
+    until(() => !d().overload);
+    check(d().live === animal && d().heat > 0, "cool in place");
+    for (const j of a.slice(1)) tap(j);
+    check(
+      d().paths[animal].length === a.length && c.correct === 2 && !c.wrong,
+      "cooled before connection",
+    );
+    return { shots, progress: c.progress, cooled: true };
+  }
+  if (mode === "voltage") {
+    const v = d();
+    const expected = { pan: 0, agua: 0, gato: 1, oveja: 1, casa: 2 };
+    const food = v.groups.indexOf(0),
+      animal = v.groups.indexOf(1);
+    check(
+      food >= 0 &&
+        animal >= 0 &&
+        v.words.every((w, i) => expected[w] === v.groups[i]),
+      "category colors",
+    );
+    for (let k = 0; k < 2; k++) for (const j of v.route[food]) tap(j);
+    check(d().heat === 2 && d().limit === 4, "same family keeps full load");
+    const a = v.route[animal];
+    tap(a[0]);
+    check(d().limit === 3 && d().overload, "mixed preview");
+    snap("preview");
+    for (const j of a.slice(1)) tap(j);
+    check(
+      !d().paths[animal].length &&
+        d().heat === 0 &&
+        c.progress === 2 &&
+        !c.wrong &&
+        c.lives === 3,
+      "mixed overload",
+    );
+    snap("trip");
+    wire(animal);
+    check(c.correct === 2 && c.progress === 2, "no repeat credit");
+    return { shots, progress: c.progress, colors: v.groups, recovered: true };
+  }
+  if (mode === "tide") {
+    let hits = 0,
+      restored = 0;
+    const hurt = c.hurt.bind(c),
+      grade = c.answer.bind(c);
+    c.hurt = (...args) => {
+      hits++;
+      return hurt(...args);
+    };
+    c.answer = (...args) => {
+      const before = c.lives;
+      const result = grade(...args);
+      restored += c.lives - before;
+      return result;
+    };
+    const marks = [];
+    for (let row = 1; row < n; row++) {
+      until(() => d().night >= row / n);
+      check(d().rows === row, "row " + row);
+      marks.push(d().rows);
+    }
+    check(
+      heard.filter((t) => t === "¡Sube el agua!").length === 3,
+      "three warnings",
+    );
+    const v = d(),
+      i = v.route.findIndex((a) => a.length >= 4);
+    tap(v.route[i][0]);
+    const item = c.item.bind(c),
+      marksDrawn = [];
+    c.item = (...args) => {
+      if (
+        args[2] === "w2p" &&
+        args[1].es === v.words[i] &&
+        v.route[i]
+          .slice(1, -1)
+          .includes(
+            Math.floor((args[4] - 260) / u) * n +
+              Math.floor((args[3] - 40) / u),
+          )
+      )
+        marksDrawn.push(args[1].es);
+      return item(...args);
+    };
+    s.draw(g);
+    c.item = item;
+    check(marksDrawn.length > 0, "picture on active route");
+    snap("high");
+    until(() => c.lives === 2);
+    check(
+      d().rows === 0 && c.wrong === 0 && c.progress === 0,
+      "flood is physical",
+    );
+    for (let k = 0; k < 4; k++) wire(k);
+    check(
+      d().night === 0 &&
+        c.progress === 4 &&
+        hits === 1 &&
+        c.lives === 2 + restored &&
+        !c.wrong,
+      "drained",
+    );
+    return {
+      shots,
+      marks,
+      pictures: marksDrawn.length,
+      hits,
+      restored,
+      progress: c.progress,
+    };
   }
   if (mode === "load") {
     const a = d().route[0];
@@ -602,23 +760,9 @@ async function scenario({ level, mode }) {
   for (const lib of [chromium, webkit]) {
     const b = await lib.launch();
     try {
-      const p = await b.newPage({
-          viewport: { width: 390, height: 844 },
-          isMobile: true,
-          hasTouch: true,
-        }),
-        errors = [];
-      p.on("pageerror", (e) => errors.push(e.message));
-      await p.goto("http://127.0.0.1:8123/");
-      await p.waitForFunction(() => window.__quest);
-      await p.evaluate(() => {
-        __quest.closeAll();
-        cancelAnimationFrame(__quest.engine.raf);
-        Object.assign(__quest.save(), { stage: 2, gender: "boy" });
-      });
       for (const mode of (
         process.env.MODES ||
-        "risk,clean,duo,race,small,faults,rail,load,portable,lamp,snap,cross"
+        "festival,tide,voltage,cool,risk,clean,duo,race,small,faults,rail,load,portable,lamp,snap,cross"
       ).split(",")) {
         for (
           let level =
@@ -629,9 +773,28 @@ async function scenario({ level, mode }) {
                 : mode === "duo"
                   ? 6
                   : 1;
-          level <= 10;
+          level <= (mode === "festival" ? 1 : 10);
           level++
         ) {
+          // The caravan festival persists its countdown across sessions. A new
+          // context isolates the unassisted cases while keeping power tests real.
+          const p = await b.newPage({
+              viewport: { width: 390, height: 844 },
+              isMobile: true,
+              hasTouch: true,
+            }),
+            errors = [];
+          p.on("pageerror", (e) => errors.push(e.message));
+          await p.goto("http://127.0.0.1:8123/", {
+            waitUntil: "domcontentloaded",
+            timeout: 60000,
+          });
+          await p.waitForFunction(() => window.__quest);
+          await p.evaluate(() => {
+            __quest.closeAll();
+            cancelAnimationFrame(__quest.engine.raf);
+            Object.assign(__quest.save(), { stage: 2, gender: "boy" });
+          });
           const { shots, ...result } = await p.evaluate(scenario, {
             level,
             mode,
@@ -647,6 +810,7 @@ async function scenario({ level, mode }) {
                 Buffer.from(data, "base64"),
               );
             }
+          await p.context().close();
           assert.deepEqual(errors, []);
           console.log(
             JSON.stringify({ browser: lib.name(), level, mode, ...result }),
