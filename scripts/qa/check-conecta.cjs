@@ -149,6 +149,80 @@ async function scenario({ level, mode }) {
       }
     }
   }
+  if (mode === "load") {
+    const a = d().route[0];
+    for (let k = 1; k <= 4; k++) {
+      for (const j of a) tap(j);
+      check(
+        d().heat === k % 4 && c.progress === 1 && c.correct === 1,
+        "load without duplicate credit",
+      );
+    }
+    check(!d().count && !c.wrong && c.lives === 3, "overload releases cable");
+    snap("overload");
+    for (let i = 0; i < 4; i++) wire(i);
+    until(() => d().board === 2);
+    for (let i = 0; i < 4; i++) wire(i);
+    until(() => d().board === 3);
+    for (let i = 0; i < 4; i++) wire(i);
+    until(() => d().board === 4);
+    const v = d();
+    check(v.decoy >= 0, "decoy");
+    tap(v.route[0][0]);
+    tap(v.decoy);
+    check(
+      c.wrong === 1 && c.lives === 2 && c.progress === 12 && !d().paid[0],
+      "decoy penalty",
+    );
+    snap("decoy");
+    wire(0);
+    check(c.correct === 13 && c.progress === 13 && d().paid[0], "recover");
+    return { shots, progress: c.progress, wrong: c.wrong, overload: true };
+  }
+  if (mode === "portable") {
+    for (let i = 0; i < 4; i++) wire(i);
+    until(() => d().board === 2);
+    const v = d();
+    check(v.spare === 1, "spare earned");
+    for (let i = 0; i < 4; i++) {
+      const a = v.route[i],
+        fake = { ...v, owners: v.owners.slice() };
+      for (const tile of a) fake.owners[tile] = i;
+      for (let h = 0; h < 4; h++)
+        if (h !== i) {
+          for (let k = 1; k + 1 < a.length; k++) {
+            const j = a[k],
+              step = j - a[k - 1];
+            if (a[k + 1] - j !== step || j === v.bridge || j === v.river)
+              continue;
+            const path = approach(
+              fake,
+              v.route[h][0],
+              j,
+              (prev) => Math.abs(j - prev) !== Math.abs(step),
+            );
+            if (!path) continue;
+            wire(i);
+            drag(path);
+            check(
+              d().span === j &&
+                d().owners[j] === i &&
+                d().paths[h].includes(j) &&
+                !d().spare,
+              "second crossing",
+            );
+            snap("spare");
+            tap(path.at(-2));
+            check(
+              d().span === -1 && d().needed === v.needed && d().owners[j] === i,
+              "spare release",
+            );
+            return { shots, portable: true, progress: c.progress };
+          }
+        }
+    }
+    throw Error("No legal second crossing on level " + level);
+  }
   if (mode === "faults") {
     const flags = [];
     // Deliberately join two separate wires on an ordinary street.
@@ -233,6 +307,34 @@ async function scenario({ level, mode }) {
       "faults are not lesson errors",
     );
     return { shots, progress: c.progress, flags };
+  }
+  if (mode === "rail") {
+    const before = d(),
+      a = before.route[0].slice();
+    drag(a.slice(0, 2));
+    until(() => d().transfers === 1);
+    const shifted = d();
+    check(
+      shifted.train === 0 &&
+        shifted.route[0].at(-1) !== a.at(-1) &&
+        heard.at(-1) === before.words[0],
+      "moving house",
+    );
+    check(
+      shifted.paths[0].join() === a.slice(0, 2).join() && !c.wrong,
+      "protected wire",
+    );
+    snap("moving");
+    for (const j of shifted.route[0].slice(2)) tap(j);
+    check(c.progress === 1, "catch house");
+    until(() => d().transfers === 2);
+    check(
+      d().train === 2 && d().paths[0].length === shifted.route[0].length,
+      "second rail",
+    );
+    for (let i = 1; i < 4; i++) wire(i);
+    check(d().wait > 0 && c.progress === 4, "rail full grid");
+    return { shots, transfers: d().transfers, progress: c.progress };
   }
   if (mode === "race") {
     tap(-1);
@@ -427,10 +529,18 @@ async function scenario({ level, mode }) {
         Object.assign(__quest.save(), { stage: 2, gender: "boy" });
       });
       for (const mode of (
-        process.env.MODES || "risk,clean,duo,race,small,faults"
+        process.env.MODES ||
+        "risk,clean,duo,race,small,faults,rail,load,portable"
       ).split(",")) {
         for (
-          let level = mode === "small" ? 10 : mode === "duo" ? 6 : 1;
+          let level =
+            mode === "small"
+              ? 10
+              : mode === "rail"
+                ? 4
+                : mode === "duo"
+                  ? 6
+                  : 1;
           level <= 10;
           level++
         ) {

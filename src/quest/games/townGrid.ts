@@ -217,7 +217,13 @@ export function townGrid(c: GameCtx, look: Look): Scene {
   ] as const;
   if (chapter >= 5)
     for (const event of events) canvas?.addEventListener(event, identify, true);
+  let transfers = 0,
+    train = -1,
+    previousStop = -1,
+    slide = 0;
   function start() {
+    transfers = slide = 0;
+    train = previousStop = -1;
     reveal = 0;
     held.clear();
     paired = false;
@@ -626,6 +632,42 @@ export function townGrid(c: GameCtx, look: Look): Scene {
       if (live >= 0 && last(paths[live]) !== h) break;
     }
   }
+
+  function moveHouse() {
+    // Adjacent segments share a rail. Transfer one empty boundary square,
+    // keeping the route solved even when the player is partway along it.
+    for (let k = 0; k < 2; k++) {
+      const i = 2 * ((transfers + k) % 2);
+      const left = route[i],
+        right = route[i + 1];
+      if (paid[i] || paths[i + 1].length || paths[i].length + 3 >= left.length)
+        continue;
+      const grows = left.length <= right.length;
+      const next = grows ? right[1] : left[left.length - 2];
+      if (
+        owner[next] !== -1 ||
+        scars[next] >= 0 ||
+        next === span ||
+        !adjacent(last(left), right[0])
+      )
+        continue;
+      previousStop = last(left);
+      ends[previousStop] = ends[right[0]] = -1;
+      if (grows) left.push(right.shift()!);
+      else right.unshift(left.pop()!);
+      ends[last(left)] = i + lines;
+      ends[right[0]] = i + 1;
+      gatesForTown();
+      transfers++;
+      train = i;
+      slide = 0.6;
+      c.sfx("tick");
+      c.say(words[i].es);
+      message("→   " + words[i].es, 1.2);
+      c.fx.burst(X(last(left)), Y(last(left)), "#83eaff", 13);
+      return;
+    }
+  }
   function update(dt: number) {
     if (wait > 0) {
       if (!cut || lines === 8) {
@@ -643,6 +685,7 @@ export function townGrid(c: GameCtx, look: Look): Scene {
       }
       return;
     }
+    slide = Math.max(0, slide - dt);
     reveal = Math.max(0, reveal - dt);
     flash = Math.max(0, flash - dt);
     safe = Math.max(0, safe - dt);
@@ -657,24 +700,13 @@ export function townGrid(c: GameCtx, look: Look): Scene {
     if (
       !duel &&
       rank > 0 &&
-      !count &&
       !repair &&
       bridge < 0 &&
       !offsets[0] &&
       (rail -= dt) <= 0
     ) {
       rail = 3;
-      const left = route[0],
-        right = route[1];
-      ends[last(left)] = ends[right[0]] = -1;
-      if (left.length <= right.length) left.push(right.shift()!);
-      else right.unshift(left.pop()!);
-      ends[last(left)] = lines;
-      ends[right[0]] = 1;
-      gatesForTown();
-      c.sfx("tick");
-      c.say(words[0].es);
-      c.fx.burst(X(last(left)), Y(last(left)), "#83eaff", 13);
+      moveHouse();
     }
     if (board > 1) {
       lightning -= dt;
@@ -999,6 +1031,16 @@ export function townGrid(c: GameCtx, look: Look): Scene {
           g.stroke();
         }
     }
+    if (slide > 0 && train >= 0) {
+      const stop = last(route[train]),
+        k = slide / 0.6;
+      const sx = X(previousStop) * k + X(stop) * (1 - k),
+        sy = Y(previousStop) * k + Y(stop) * (1 - k);
+      plate(g, sx, sy, u * 0.95, u * 0.7, glow);
+      text(g, words[train].es, sx, sy, u * 0.24, ink, u * 0.9);
+      plate(g, sx - u * 0.26, sy + u * 0.34, 10, 10, ink, 5);
+      plate(g, sx + u * 0.26, sy + u * 0.34, 10, 10, ink, 5);
+    }
     if (installed[0] && installed[1]) {
       // The two faulty relays have been connected to opposite houses.
       for (let i = 0; i < 2; i++) {
@@ -1220,6 +1262,9 @@ export function townGrid(c: GameCtx, look: Look): Scene {
       paths,
       bridge,
       upper,
+      transfers,
+      train,
+      slide,
       span,
       spare,
       river,
