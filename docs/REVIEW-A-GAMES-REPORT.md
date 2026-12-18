@@ -734,3 +734,13 @@ The scrolling fighter already has formation marks, two wing positions, loop swee
 The rescue pilot now drifts alongside supplies after a visible warning. Hold Fire pauses all guns. F toggles fire and B bombs on desktop. A rescue earns protection and coins. A direct hit destroys the pilot chute. A missed delivery circles back and the bomber waits for the Spanish goal. Kept the moving carrier, island strikes and loop defense. Tag recovery still shows one matching item.
 
 No new spoken lines. Seven fixture groups including 100 mixed flights, 60 campaigns, 100 pointer cases and three preview sizes passed. All 20 deliberate supply errors lost one life and repeated the target. Fresh bot 3/3 in 58 seconds without page errors. Human review of overlapping radio cues remains open.
+
+### Nave con Módulo pre-change audit
+
+The moving gate has constant clearance and a changing direction label. Espera does not control a timed obstruction. A wrong energy side grades an answer and can also deplete the physical shield, advancing past an unanswered word. Verify a narrowing opening with readable safe time, striped warnings, checkpoint recovery, repeated side calls, charge tiers and the rear core before accepting this stage.
+
+### Nave con Módulo results
+
+Striped shutters close in front of the ship. Espera marks a safe rear lane and countdown before the moving gap opens. Rendered clearance and collision use one width. A failed side call repeats the same word at the checkpoint and spends one life. Kept counted charging, orbiting word protection and rear core launches.
+
+No new spoken lines. Seven fixture groups including 100 mixed flights, 100 pointer cases, 60 campaigns and three preview sizes passed. Fresh bot 3/3 in 58 seconds without page errors. The campaigns took physical damage, which did not affect word grades. Human review of cue timing on device is pending.

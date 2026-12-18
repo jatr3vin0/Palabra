@@ -26,7 +26,7 @@ export const lessons = {
     "Climb over ridges. Rescue a traveler, then collect the glowing Pulso charge. Shelter signs switch to Spanish text on wave three.",
   ],
   modulo: [
-    "Steer through gaps and use your pod to open narrow gates.",
+    "Wait on the left at amber shutters. Launch the pod into matching slots.",
     "Swap to the matching side",
     "Switch the pod to the called side. Launch it at the gate, then hit the exposed eye.",
   ],

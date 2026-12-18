@@ -165,6 +165,6 @@ The transferred games aventura, carrera, deletrea, frases, parejas, conecta, ban
 | aviones | bot-pass | 3/3 in 58s · Pilot rescue, supply retry and carrier landing |
 | rayo | bot-pass | 3/3 in 54s · Battery locks, radio barrage, recovery and cargo gate |
 | campanas | bot-pass | 2P moved clear of Super · browser clicks and taps at four viewport sizes |
-| modulo | bot-pass | 8/8 in 32s · Pod and targeting line |
+| modulo | bot-pass | 3/3 in 58s · Timed shutters, rear lane, surge retry and core |
 | tunel | bot-pass | 3/3 in 57s · Fuel reloads, pursuit, clean warp, 60 guardian finishes |
 | ciempies | bot-pass | 8/8 in 50s · Chain bends without stacked words |
