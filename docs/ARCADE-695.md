@@ -467,7 +467,7 @@ Each row refers to the batch size and original item number in the owner’s thre
 | 225 | 7 | Partial | Staggered high ledges require a charged jump. Tapping a ledge handles the charge automatically. The rising tide damages the player. |
 | 225 | 8 | Not located | Gold exit takes the next word into a faster collapsing vault. It counts toward the same goal. |
 | 225 | 9 | Partial | Correct blocks lower the pursuer's bars. Word completion bursts the guard and grants coins. The pit can remove it earlier. |
-| 225 | 10 | Partial | Pesado reduces speed and jump height. The bridge sags under one carried block. No stacking. |
+| 225 | 10 | Partial | Tap a second light letter to stack it. The bridge sags twice as far as under a single light letter. A pesado block travels alone. Deliver each letter separately in order. |
 | 225 | 11 | Core found | Nearby tiles remain readable in darkness. Luz persists through the rest of this run. |
 | 225 | 12 | Not located | The repeated word and hint favor the correct corridor. Measured left and right channel energy on both browsers. Direction rings remain for mono speakers. A wrong fork costs health and retains the choice. |
 | 225 | 13 | Partial | Falling blocks target the player. The stone face cracks per letter and changes its attack between cycles. |
@@ -480,7 +480,7 @@ Each row refers to the batch size and original item number in the owner’s thre
 | 150 | 5 | Partial | Nine-letter words span three chambers. Recorded syllables apply to curated words. Other long words use unvoiced chunks. Hazards rotate by chamber. |
 | 150 | 6 | Not located | The player must reach the pushing side on an 8 by 8 floor. Swipe or use four arrows. Ice slides to a stop strip. Belts roll stones back. The armored patrol can return a displaced letter. The gate calls the next Spanish letter. Wrong delivery costs a life. Reset keeps completed letters. An unbroken chamber pays two coins. |
 | 150 | 7 | Core found | Perfect runs pause pressure, grant acceleration and unlock a single rope delivery in eligible rooms. Streak speech may be cut short by fast exits. |
-| 150 | 8 | Partial | Boss spits blocks that land on ledges. Return throws crack it. Mistakes heal within the current syllable. No mid-air interception required. |
+| 150 | 8 | Partial | Jump into a falling gold letter called by the face. Throw it back to crack the face. An incorrect throw repairs a crack within the current syllable. Ledge pickups remain available. |
 | 150 | 9 | Core found | Ranks use speed, accuracy, damage and gems. Gold exit changes the next room. Ranks are spoken if the player stays on the result. |
 | 150 | 10 | Not located | Daily word preview and seeded layout. Replay checks a saved ghost and the blue torch reward for beating it on the same browser. |
 

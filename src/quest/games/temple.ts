@@ -175,6 +175,10 @@ export function temple(c: TempleContext, look: Look): Scene {
     bonusTime = 0;
   let target = -1,
     cargo = -1,
+    packed = -1,
+    pairIntroduced = false,
+    intercepted = 0,
+    volley = -1,
     home = false,
     launch = 0,
     tx = 0,
@@ -221,7 +225,7 @@ export function temple(c: TempleContext, look: Look): Scene {
     }
     p = players[active];
     resetMotion();
-    target = cargo = -1;
+    target = cargo = packed = volley = -1;
     home = false;
     drop = launch = 0;
   }
@@ -508,6 +512,27 @@ export function temple(c: TempleContext, look: Look): Scene {
         slide: 0,
       });
     }
+    // The first bridge offers a legal double load and a contrasting
+    // heavy carving even when the deck shuffles all the light tiles away.
+    if (
+      bridge &&
+      !statues &&
+      !boss &&
+      !pairIntroduced &&
+      end - start >= 2 &&
+      tiles.length >= 3
+    ) {
+      const first = tiles.findIndex((t) => t.ch === word[start]);
+      const second = tiles.findIndex(
+        (t, i) => i !== first && t.ch === word[start + 1],
+      );
+      if (first >= 0 && second >= 0) {
+        pairIntroduced = true;
+        tiles[first].heavy = tiles[second].heavy = false;
+        const other = tiles.findIndex((_, i) => i !== first && i !== second);
+        tiles[other].heavy = true;
+      }
+    }
     trapIndex = deck.random(tiles.length);
   }
   function chamber() {
@@ -529,8 +554,7 @@ export function temple(c: TempleContext, look: Look): Scene {
     water = spell === "agua" || (!boss && !statues && kind === 1);
     night = !lit && !boss && (kind === 5 || chapter === 5);
     bridge =
-      spell === "puente" ||
-      (!boss && !statues && (kind === 2 || chapter === 6));
+      !boss && !statues && (spell === "puente" || kind === 2 || chapter === 6);
     echo =
       !boss &&
       !statues &&
@@ -709,7 +733,8 @@ export function temple(c: TempleContext, look: Look): Scene {
     saySoon(letterName(expected()), 1.05);
   }
   function deposit(t: Stone) {
-    cargo = target = -1;
+    const second = packed;
+    cargo = target = packed = -1;
     home = false;
     launch = 0;
     rest = 0.1;
@@ -735,11 +760,40 @@ export function temple(c: TempleContext, look: Look): Scene {
       wait = 0.31;
       return;
     }
+    if (second >= 0) {
+      cargo = second;
+      c.say(letterName(tiles[second].ch));
+      c.fx.burst(p.x, p.y - 90, mint, 14);
+      tell("2 / 2  •  Puerta");
+    }
     if (statues) saySoon(letterName(expected()), 0.35);
+  }
+  // Keep the delivery order. A heavy carving needs both hands, and a
+  // paired load may not cross a syllable boundary or a relay handoff.
+  function canPack(i: number) {
+    return (
+      bridge &&
+      !statues &&
+      !boss &&
+      cargo >= 0 &&
+      i !== cargo &&
+      packed < 0 &&
+      filled + 1 < end &&
+      mimic !== cargo &&
+      !tiles[cargo].heavy &&
+      !tiles[i].heavy
+    );
   }
   function lift(i: number) {
     const t = tiles[i];
-    if (!t || t.used || t.spawn > 0 || t.drop > 0 || cargo >= 0) return;
+    if (
+      !t ||
+      t.used ||
+      t.spawn > 0 ||
+      t.drop > 0 ||
+      (cargo >= 0 && !canPack(i))
+    )
+      return;
     if (relay && role(t.ch) !== active) {
       tell(
         "P" +
@@ -750,7 +804,10 @@ export function temple(c: TempleContext, look: Look): Scene {
       return;
     }
     target = -1;
-    cargo = i;
+    if (cargo >= 0) {
+      packed = i;
+      tell("×2   •   Return both in order");
+    } else cargo = i;
     home = false;
     go = -1;
     c.say(letterName(t.ch));
@@ -761,6 +818,7 @@ export function temple(c: TempleContext, look: Look): Scene {
       saySoon(T.templeHeavy, 0.65);
     }
     if (
+      packed < 0 &&
       !tiles.some((a) => !a.used && a.ch === t.ch && a !== t) &&
       !word.slice(filled, end).includes(t.ch)
     ) {
@@ -773,7 +831,8 @@ export function temple(c: TempleContext, look: Look): Scene {
   function hop(power: number) {
     if (!p.ground || statues) return;
     p.vy =
-      -(940 + power * 305) * (cargo < 0 ? 1 : tiles[cargo].heavy ? 0.74 : 0.88);
+      -(940 + power * 305) *
+      (cargo < 0 ? 1 : tiles[cargo].heavy ? 0.74 : packed >= 0 ? 0.79 : 0.92);
     p.ground = false;
     p.stand = -1;
     c.sfx("jump");
@@ -793,7 +852,7 @@ export function temple(c: TempleContext, look: Look): Scene {
     target = i;
     home = false;
     go = -1;
-    if (p.ground) hop(t.base < 600 ? 1 : 0.12);
+    if (p.ground) hop(cargo >= 0 || t.base < 600 ? 1 : 0.12);
   }
   function deliver() {
     if (cargo < 0 || launch > 0 || statues) return;
@@ -817,6 +876,16 @@ export function temple(c: TempleContext, look: Look): Scene {
     c.sfx("pop");
   }
   function activity() {
+    if (
+      p.stand >= 0 &&
+      target < 0 &&
+      canPack(p.stand) &&
+      !tiles[p.stand].used &&
+      (!relay || role(tiles[p.stand].ch) === active)
+    ) {
+      lift(p.stand);
+      return;
+    }
     if (cargo >= 0) {
       deliver();
       return;
@@ -968,6 +1037,25 @@ export function temple(c: TempleContext, look: Look): Scene {
       return;
     }
     if (cargo >= 0) {
+      if (bridge && !boss && !home && packed < 0 && y > 512) {
+        for (let i = 0; i < tiles.length; i++) {
+          const t = tiles[i];
+          if (
+            i === cargo ||
+            t.used ||
+            Math.abs(t.x - x) > 50 ||
+            Math.abs(t.y - 41 - y) > 49
+          )
+            continue;
+          if (canPack(i)) travel(i);
+          else if (t.heavy || tiles[cargo].heavy) {
+            tell(T.templeHeavy + "   •   1");
+            c.say(T.templeHeavy);
+            c.sfx("tick");
+          } else tell("Puerta   •   finish this load");
+          return;
+        }
+      }
       if (Math.abs(x - door) < 110) deliver();
       else go = x;
       return;
@@ -1008,7 +1096,7 @@ export function temple(c: TempleContext, look: Look): Scene {
     const step = dest >= 0 ? Math.sign(dest - p.x) : axis;
     const pace =
       (boost > 0 || spell === "viento" ? 820 : water ? 590 : 700) *
-      (cargo < 0 ? 1 : tiles[cargo].heavy ? 0.61 : 0.82);
+      (cargo < 0 ? 1 : tiles[cargo].heavy ? 0.61 : packed >= 0 ? 0.69 : 0.82);
     const speed = pace * step;
     p.vx =
       ice && dest < 0 ? p.vx + (speed - p.vx) * Math.min(1, dt * 6) : speed;
@@ -1030,7 +1118,7 @@ export function temple(c: TempleContext, look: Look): Scene {
       p.ground = false;
     }
     if (p.ground && target >= 0 && tiles[target].spawn <= 0)
-      hop(tiles[target].y < 600 ? 1 : 0.12);
+      hop(cargo >= 0 || tiles[target].y < 600 ? 1 : 0.12);
     const old = p.y;
     const gravity = water ? 2100 : 2350;
     if (!p.ground) {
@@ -1071,9 +1159,10 @@ export function temple(c: TempleContext, look: Look): Scene {
         }
       }
     }
-    const ground = water
-      ? floor - 40 - 17 * Math.sin(time * 2)
-      : floor + slack * Math.sin((p.x * Math.PI) / 720);
+    const ground =
+      water && !bridge
+        ? floor - 40 - 17 * Math.sin(time * 2)
+        : (bridge ? 786 : floor) + slack * Math.sin((p.x * Math.PI) / 720);
     if (p.stand < 0 && (p.ground || (p.y >= ground && p.vy >= 0))) {
       p.y = ground;
       p.vy = 0;
@@ -1164,10 +1253,50 @@ export function temple(c: TempleContext, look: Look): Scene {
     if (boss && roomTime > 0.56) {
       breathe += dt;
       if (breathe < 0.76) aim = p.x;
+      if (breathe >= 0.78 && breathe - dt < 0.78) {
+        volley = -1;
+        for (let j = 0; j < tiles.length; j++) {
+          if (!tiles[j].used && tiles[j].ch === expected()) {
+            volley = j;
+            break;
+          }
+        }
+        if (volley >= 0 && cargo < 0) c.say(letterName(tiles[volley].ch));
+      }
+      // Jump through the falling block to intercept the same physical
+      // letter as on the ledge. Holding it earns no spelling credit.
+      if (
+        volley >= 0 &&
+        breathe >= 1.8 &&
+        !p.ground &&
+        target < 0 &&
+        cargo < 0 &&
+        Math.abs(aim - p.x) < 50 &&
+        Math.abs(425 + (breathe - 1.8) * 431 - (p.y - 61)) < 49
+      ) {
+        const t = tiles[volley];
+        if (
+          !t.used &&
+          t.spawn <= 0 &&
+          t.drop <= 0 &&
+          (!relay || role(t.ch) === active)
+        ) {
+          lift(volley);
+          intercepted++;
+          volley = -1;
+          breathe = 0;
+          breath = breath ? 0 : 1;
+          c.fx.burst(p.x, p.y - 57, mint, 37);
+          c.sfx("good");
+          tell("↑   ¡Lanza!", 1);
+          return;
+        }
+      }
       if (breathe >= 2.7) {
         if (Math.abs(p.x - aim) < 53) lose(p.x, p.y);
         c.fx.burst(aim, 801, fire, 30);
         breathe = 0;
+        volley = -1;
         shake = 0.18;
         breath = breath ? 0 : 1;
       }
@@ -1242,7 +1371,14 @@ export function temple(c: TempleContext, look: Look): Scene {
       my = 428 + 326 * k - Math.sin(k * Math.PI) * 130;
     }
     slack +=
-      ((bridge && cargo >= 0 ? (tiles[cargo].heavy ? 48 : 22) : 0) - slack) *
+      ((bridge && cargo >= 0
+        ? tiles[cargo].heavy
+          ? 48
+          : packed >= 0
+            ? 44
+            : 22
+        : 0) -
+        slack) *
       Math.min(1, dt * 8);
     if (launch > 0) {
       launch = Math.max(0, launch - dt);
@@ -1461,8 +1597,9 @@ export function temple(c: TempleContext, look: Look): Scene {
     for (let i = 0; i < 12; i++) {
       const x = i * 60;
 
-      const y =
-        floor + (bridge ? slack * Math.sin(((i + 0.5) * Math.PI) / 12) : 0);
+      const y = bridge
+        ? 786 + slack * Math.sin(((i + 0.5) * Math.PI) / 12)
+        : floor;
       const fall = clamp((edge - Math.min(x, 660 - x)) * 2.3, 0, 106);
       const build =
         spell === "puente"
@@ -1475,8 +1612,8 @@ export function temple(c: TempleContext, look: Look): Scene {
     }
     if (bridge) {
       g.beginPath();
-      g.moveTo(0, 816);
-      g.quadraticCurveTo(360, 816 + slack * 2, 720, 816);
+      g.moveTo(0, 782);
+      g.quadraticCurveTo(360, 782 + slack * 2, 720, 782);
       g.lineWidth = 5;
       g.strokeStyle = "#f1bd63";
       g.stroke();
@@ -1505,7 +1642,7 @@ export function temple(c: TempleContext, look: Look): Scene {
         t.drop > 0 ? fire : trapIndex === i && hazard > 2.1 ? gold : bronze;
       slab(g, t.x - 49, y, 98, 26, col, 7);
       slab(g, t.x - 50, y - 2, 100, 8, shine, 4);
-      if (t.used || i === cargo) continue;
+      if (t.used || i === cargo || i === packed) continue;
       if (t.spawn > 0) {
         const u = clamp(1 - t.spawn / 0.56, 0, 1);
         block(
@@ -1683,9 +1820,9 @@ export function temple(c: TempleContext, look: Look): Scene {
           g,
           aim,
           425 + Math.max(0, breathe - 1.8) * 431,
-          expected(),
+          volley >= 0 ? tiles[volley].ch : expected(),
           66,
-          fire,
+          volley >= 0 && !tiles[volley].used && cargo < 0 ? gold : fire,
         );
       }
       if (breath && breathe > 1.15) {
@@ -1754,6 +1891,10 @@ export function temple(c: TempleContext, look: Look): Scene {
         oval(g, p.x + 21, p.y - (statues ? 36 : 85), 11, 21, "#40dafa");
     }
     if (cargo >= 0) {
+      if (packed >= 0) {
+        block(g, p.x, p.y - 166, tiles[packed].ch, 48, gold);
+        label(g, "×2", p.x + 38, p.y - 140, 19, gold);
+      }
       const f = launch ? 1 - launch / (boss ? 0.32 : 0.19) : 0;
       block(
         g,
@@ -1885,15 +2026,21 @@ export function temple(c: TempleContext, look: Look): Scene {
           : cargo >= 0
             ? boss
               ? "Throw at the face"
-              : "Tap the gate to deliver"
-            : relay
-              ? "P" +
-                (role(expected()) + 1) +
-                "   •   " +
-                (role(expected()) ? "consonante" : "vocal")
-              : shaft
-                ? "Hold jump or tap a high ledge"
-                : "Tap a letter   •   " + w.en;
+              : packed >= 0
+                ? "×2  •  Tap gate for each letter"
+                : bridge && !tiles[cargo].heavy && filled + 1 < end
+                  ? "Tap a second light letter or return"
+                  : "Tap the gate to deliver"
+            : boss
+              ? "Jump to catch gold • throw at the face"
+              : relay
+                ? "P" +
+                  (role(expected()) + 1) +
+                  "   •   " +
+                  (role(expected()) ? "consonante" : "vocal")
+                : shaft
+                  ? "Hold jump or tap a high ledge"
+                  : "Tap a letter   •   " + w.en;
     if (echo < 0) {
       slab(g, 90, 487, 540, 39, ink, 12);
       label(g, tip, 360, 506, 21, mint, 519);
@@ -2012,6 +2159,9 @@ export function temple(c: TempleContext, look: Look): Scene {
       active,
       target,
       cargo,
+      packed,
+      intercepted,
+      volley,
       home,
       launch,
       drop,

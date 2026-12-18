@@ -53,7 +53,12 @@ async function scenario({ level, mode, names }) {
   const box = canvas.getBoundingClientRect();
   canvas.setPointerCapture = () => {};
   function snap(id) {
-    if ((mode !== "floor" && ![1, 6, 10].includes(level)) || shots[id]) return;
+    if (
+      (!["floor", "carry", "catch", "bonus"].includes(mode) &&
+        ![1, 6, 10].includes(level)) ||
+      shots[id]
+    )
+      return;
     g.setTransform(e.scale * e.dpr, 0, 0, e.scale * e.dpr, 0, 0);
     s.draw(g);
     shots[id] = canvas.toDataURL("image/jpeg", 0.87).split(",")[1];
@@ -365,6 +370,103 @@ async function scenario({ level, mode, names }) {
           passed: true,
         };
       }
+      if (mode === "catch" && a.boss) {
+        const prior = c.progress;
+        until(() => d().breathe >= 1.8 && d().breathe < 1.92 && d().p.ground);
+        const shot = d().volley;
+        check(
+          shot >= 0 && d().tiles[shot].ch === d().word[d().filled],
+          "called block",
+        );
+        snap("aim");
+        tap(385, 934);
+        until(() => d().intercepted || d().breathe >= 2.63, 220);
+        check(
+          d().intercepted === 1 &&
+            d().cargo === shot &&
+            !d().p.ground &&
+            d().cracks === 0 &&
+            c.progress === prior,
+          "airborne catch before credit",
+        );
+        snap("intercept");
+        tap(603, 932);
+        check(d().launch > 0, "return shot");
+        until(() => d().cracks > 0, 130);
+        check(
+          d().filled === 1 && !c.wrong && c.progress === prior,
+          "one crack",
+        );
+        snap("return");
+        return {
+          shots,
+          word: a.word,
+          shot,
+          cracks: d().cracks,
+          intercepted: d().intercepted,
+        };
+      }
+      if (
+        mode === "carry" &&
+        a.bridge &&
+        !a.statues &&
+        !a.boss &&
+        a.echo < 0 &&
+        a.cargo < 0 &&
+        a.target < 0 &&
+        a.end - a.filled >= 2
+      ) {
+        const first = a.tiles.findIndex(
+          (t) => !t.used && !t.heavy && t.ch === a.word[a.filled],
+        );
+        const second = a.tiles.findIndex(
+          (t, j) =>
+            j !== first && !t.used && !t.heavy && t.ch === a.word[a.filled + 1],
+        );
+        const heavy = a.tiles.findIndex((t) => !t.used && t.heavy);
+        if (first >= 0 && second >= 0 && heavy >= 0) {
+          const touch = (i) => tap(a.tiles[i].x, a.tiles[i].y - 40);
+          touch(first);
+          until(() => d().cargo === first, 350);
+          tick(40);
+          const single = d().slack;
+          check(single > 16 && single <= 22, "one letter");
+          touch(heavy);
+          check(
+            d().packed < 0 && d().target < 0 && d().cargo === first && !c.wrong,
+            "heavy conflict",
+          );
+          snap("heavy");
+          touch(second);
+          until(() => d().packed === second, 350);
+          tick(40);
+          const pair = d().slack;
+          check(
+            pair > single + 16 &&
+              pair <= 44 &&
+              d().cargo === first &&
+              c.progress === a.stage,
+            "sag",
+          );
+          snap("packed");
+          tap(361, 405);
+          until(() => d().cargo === second, 300);
+          check(
+            d().filled === a.filled + 1 &&
+              d().packed < 0 &&
+              c.progress === a.stage,
+            "carry order",
+          );
+          tap(361, 405);
+          until(() => d().filled === a.filled + 2, 300);
+          check(
+            !c.wrong &&
+              c.progress === a.stage + Number(a.filled + 2 === a.word.length),
+            "only whole words",
+          );
+          return { shots, word: a.word, first, second, heavy, single, pair };
+        }
+      }
       if (a.echo >= 0) tap(a.echo ? 535 : 150, 630);
       else if (a.cargo >= 0) {
         if (!a.home) {
@@ -440,6 +542,7 @@ async function scenario({ level, mode, names }) {
     }
     tick(6);
   }
+  check(mode !== "carry" && mode !== "catch", "required interaction missing");
   check(c.progress === c.goal && d().exit > 0 && d().boss, "completion");
   check(c.wrong === Number(miss), "wrong count");
   if (mode === "risk" || mode === "heal")
