@@ -195,7 +195,7 @@ Each row refers to the batch size and original item number in the owner’s thre
 | 225 | 2 | Not located | The initial hint removes each candidate in a connectivity search and marks the largest real cut. It fades faster by stage and disappears in later levels. The ring need not have a single cut. |
 | 225 | 3 | Partial | The two-shot Spanish charge rotates blast, ten-second ice, magnet, recolor and weight. Catches can load a blast or magnet. Board verbs require a matching group. |
 | 225 | 4 | Partial | The guide and live ball use the pendulum or rotating ring position at each predicted contact time. Wind shortens the dots but a cage danger mark still appears. Tested 240 approach angles against independent contact calculations. |
-| 225 | 5 | Partial | Shot budget and time pressure share a one-row descent. A countdown and ticks signal pressure, with temporary relief through charge, ice and direct top matches. Uses the existing tick sound for the creak. |
+| 225 | 5 | Partial | Both shot budget and time pressure can lower the ceiling. Spanish countdown cues and ticks precede the drop. A wooden winch creaks as the ceiling descends, with a tick fallback when Web Audio is unavailable. |
 | 225 | 6 | Partial | Current, spare and next colors stay visible. An early launch sends the ordered fuse instruction before the reload. The active wildcard gets its own color call. Tests observe the radio requests, not pronunciation. |
 | 225 | 7 | Partial | The model verifies 10 and 20 drop thresholds, including a structural avalanche. Counts are local to the shot. Shake and celebration accompany the calls. |
 | 225 | 8 | Partial | Armored anchors survive a matched hit and carry a crack. The next hit breaks them. Dropping a cracked bubble creates a dangerous catch. |
@@ -213,7 +213,7 @@ Each row refers to the batch size and original item number in the owner’s thre
 | 150 | 5 | Partial | The ring rotates around its center. Pendulums arc across the board. The snake steps sideways after a shot. The direction cue and the movement use the selected stage. |
 | 150 | 6 | Core found | One swap per shot. Rescue or mass drops can award a timed wildcard. Tap the spoken color to claim the strongest cluster. Its spelling appears on hint or in the last two seconds. Wrong and expired choices make a gray blocker. |
 | 150 | 7 | Partial | Free the barred captive below red by cutting support. Directly breaking the guards forfeits the rescue and costs a life. Splash alone is safe. This is a bonus objective. |
-| 150 | 8 | Partial | The rival intercepts outgoing drops, sends catchable waves and can return an avalanche wall. A matching center seam counters it. This is a CPU duel. Local two-human play is absent. |
+| 150 | 8 | Partial | Duelo retains CPU defense. In 1 vs 1, players pass one device with independent boards, reserves and charges. Catches cancel attacks, misses score and push the ceiling, and a matching center shot sends an avalanche wall back. Hearts and Spanish progress are shared. |
 | 150 | 9 | Partial | A short bent trace uses the same integrator as live shots. Direction and strength are requested through speech. The pennant also helps players with muted devices. |
 | 150 | 10 | Partial | The colored shield accelerates and the ceiling drops on each successful ring hit. The last strike must descend off the roof behind the core. Controlled tests reject wrong colors and direct hits. Both browser solvers reach the rear strike. |
 

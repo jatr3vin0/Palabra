@@ -24,7 +24,7 @@ const fixture = new Function(
   "rank",
   "T",
   "onSurge",
-  "const COL=[];" + code,
+  "const COL=[], winch={lower:()=>false};" + code,
 );
 let total = 0;
 function test(name, fn, level = 1) {

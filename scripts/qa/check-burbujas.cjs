@@ -1,8 +1,8 @@
-// Drive the canvas with pointer events. Only the portal run consults solve().
+// Drive the canvas with pointer events. Portal and full local games consult solve().
 const { chromium, webkit } = require("playwright"),
   assert = require("node:assert/strict"),
   fs = require("node:fs");
-async function scenario({ level, mode }) {
+async function scenario({ level, mode, desktop }) {
   const q = window.__quest,
     e = q.engine,
     canvas = e.canvas,
@@ -94,7 +94,7 @@ async function scenario({ level, mode }) {
         clientX,
         clientY,
         pointerId: id,
-        pointerType: "touch",
+        pointerType: desktop ? "mouse" : "touch",
         buttons: type === "up" ? 0 : 1,
         bubbles: true,
         cancelable: true,
@@ -113,7 +113,143 @@ async function scenario({ level, mode }) {
   };
   const a = d(),
     l = c.lives;
-  if (mode === "fuse") {
+  if (mode === "seam" || mode === "offCenter") {
+    tap(656, 956);
+    // One horizontal match supports a slab of twenty cells on its right.
+    const { board, loaded } = d(),
+      base = { ...board[0], prison: false, v: -1, chain: 0, armor: 0 };
+    board.length = 0;
+    for (let col = 0; col < 9; col++)
+      board.push({ ...base, r: 0, c: col, k: loaded });
+    for (let row = 1; row <= 4; row++)
+      for (let col = 3; col < 8; col++)
+        board.push({ ...base, r: row, c: col, k: (loaded + 1) % 3 });
+    tick(2);
+    tap(154, 710);
+    shoot(154, 270);
+    until(() => d().passing);
+    check(d().challenge, "avalanche wall");
+    tap(360, 601);
+    until(() => !d().defending);
+    check(d().wall >= 0 && heard.includes("¡Viene la pared!"), "named wall");
+    snap("seam");
+    const depth = d().depth;
+    if (d().loaded !== d().wall) tap(62, 710);
+    check(d().loaded === d().wall, "reserve color");
+    shoot(mode === "seam" ? 360 : 92, 560);
+    check(d().wall < 0 && d().reflect === (mode === "seam"), "seam result");
+    if (mode === "offCenter")
+      check(d().depth === depth + 1, "failed wall pressure");
+    until(() => d().passing);
+    const before = d().depth;
+    tap(360, 601);
+    check(
+      d().depth === before + Number(mode === "seam") && c.progress === 0,
+      "return pressure without credit",
+    );
+    return { shots, returned: d().returned, progress: c.progress };
+  } else if (mode === "local" || mode === "versus") {
+    tap(656, 956);
+    check(d().mode === "local" && !d().player, "two participants");
+    if (mode === "local") {
+      const initial = d(),
+        k = initial.loaded;
+      const original = initial.board.map((b) => [b.r, b.c, b.k]);
+      snap("opening");
+      tap(d().answer ? 150 : 570, 851);
+      tick(60);
+      check(
+        c.lives === l - 1 && c.progress === 0 && d().target === initial.target,
+        "one life, retry",
+      );
+      tap(d().answer ? 570 : 150, 851);
+      check(c.progress === 1 && d().charge === 2, "charge");
+      // Prepare a full-width group. Player two must retain the untouched layout.
+      for (const b of d().board) {
+        b.k = k;
+        b.armor = b.chain = 0;
+        b.v = -1;
+        b.prison = false;
+      }
+      shoot(360, 270);
+      const saved = d().board;
+      until(() => d().passing);
+      check(
+        d().player === 1 && d().volley > 0 && d().charge === 0,
+        "attacker and reserve",
+      );
+      check(
+        JSON.stringify(original) ===
+          JSON.stringify(d().board.map((b) => [b.r, b.c, b.k])),
+        "other formation",
+      );
+      snap("pass");
+      const paused = d().clock;
+      tick(300);
+      tap(150, 850);
+      check(
+        d().clock === paused && c.progress === 1 && d().passing,
+        "handoff freeze",
+      );
+      const n = d().volley;
+      tap(360, 601);
+      check(d().defending && d().incoming === n, "defend");
+      tap(180, 710);
+      tick(22);
+      snap("rain");
+      until(() => !d().defending);
+      check(
+        d().canceled >= 1 && d().points[0] === 1 + n - d().canceled,
+        "catch scoring",
+      );
+      check(
+        d().depth === Number(n > d().canceled) && c.progress === 1,
+        "miss pressure",
+      );
+      shoot(362, 265);
+      until(() => d().passing);
+      check(
+        !d().player && d().board === saved && d().charge === 1,
+        "charge and board preserved",
+      );
+      return {
+        shots,
+        n,
+        blocked: d().canceled,
+        points: d().points,
+        progress: c.progress,
+      };
+    }
+    let turns = 0;
+    while (d().winner < 0 && turns < 28 && !c.over) {
+      if (d().passing) tap(360, 601);
+      until(() => !d().defending);
+      if (d().winner >= 0) break;
+      const prior = d().shots;
+      for (let j = 0; j < 10 && d().shots === prior; j++) {
+        const p = s.solve();
+        if (p) tap(p.x, p.y);
+        tick(3);
+      }
+      check(d().shots === prior + 1, "one turn");
+      until(() => d().passing || c.over);
+      turns++;
+    }
+    check(
+      d().winner >= 0 && turns % 2 === 0 && d().player === 0,
+      "balanced result",
+    );
+    snap("result");
+    until(() => s.encounter() || c.over);
+    check(s.encounter() && c.progress > 0, "shared guardian");
+    return {
+      shots,
+      turns,
+      points: d().points,
+      winner: d().winner,
+      progress: c.progress,
+    };
+  } else if (mode === "fuse") {
     check(a.loaded === 0 && a.next === 2, "initial pair");
     const ignite = (i) => {
       const target = d().board.find(
@@ -281,10 +417,15 @@ async function scenario({ level, mode }) {
   for (const lib of [chromium, webkit]) {
     const b = await lib.launch();
     try {
+      const desktop = !!process.env.DESKTOP;
       const p = await b.newPage({
-          viewport: { width: 390, height: 844 },
-          isMobile: true,
-          hasTouch: true,
+          viewport: desktop
+            ? { width: 1280, height: 800 }
+            : process.env.WIDE
+              ? { width: 844, height: 390 }
+              : { width: 390, height: 844 },
+          isMobile: !desktop,
+          hasTouch: !desktop,
         }),
         errors = [];
       p.on("pageerror", (e) => errors.push(e.message));
@@ -297,15 +438,17 @@ async function scenario({ level, mode }) {
       });
       for (const mode of (
         process.env.MODES ||
-        "charge,guide,swap,five,tower,duel,rescue,miss,bank,portal,fuse,wildHit,wildMiss,wildTimeout"
+        "seam,offCenter,local,versus,charge,guide,swap,five,tower,duel,rescue,miss,bank,portal,fuse,wildHit,wildMiss,wildTimeout"
       ).split(",")) {
         for (let level = 1; level <= 10; level++) {
+          if (["seam", "offCenter"].includes(mode) && level !== 1) continue;
           if (mode === "portal" && level !== 10) continue;
           if (mode.startsWith("wild") && level !== 4) continue;
           if (mode === "fuse" && level !== 2) continue;
           const { shots, ...result } = await p.evaluate(scenario, {
             level,
             mode,
+            desktop,
           });
           if (process.env.SHOTS)
             for (const [id, data] of Object.entries(shots)) {

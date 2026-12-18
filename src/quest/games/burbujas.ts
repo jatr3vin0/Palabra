@@ -1,3 +1,4 @@
+import { bubbleWinch } from "./bubbleWinch";
 import { horizon } from "./horizons";
 import { setPiece } from "./scenery";
 import { stageIndex, mission, onSurge, tier } from "./review";
@@ -27,6 +28,7 @@ export const burbujas: GameDef = mission({
   goal: 12,
   theme: "water",
   make(ctx: GameCtx) {
+    const winch = bubbleWinch();
     const scenery = setPiece("burbujas");
     ctx.manualEnd = true;
     const pattern = stageIndex(ctx),
@@ -200,7 +202,7 @@ export const burbujas: GameDef = mission({
     let board: Cell[] = [],
       drops: Drop[] = [],
       bursts: (Point & { k: number; t: number })[] = [];
-    let mode: "ruta" | "torre" | "cinco" | "duelo" = "ruta",
+    let mode: "ruta" | "torre" | "cinco" | "duelo" | "local" = "ruta",
       stage = 1,
       shots = 0,
       hits = 0,
@@ -249,6 +251,11 @@ export const burbujas: GameDef = mission({
       canceled = 0,
       returned = 0;
     function send(n: number, wall = false) {
+      if (mode === "local") {
+        if (wall) challenge = true;
+        else volley = Math.min(7, volley + n);
+        return;
+      }
       for (let i = 0; i < n; i++)
         outbound.push({
           x: wall ? 360 : 90 + ((i * 157 + shots * 89) % 540),
@@ -410,7 +417,10 @@ export const burbujas: GameDef = mission({
         delay = 1;
         return;
       }
-      if ((pattern === 6 || mode === "duelo") && stage % 2 === 0) {
+      if (
+        (pattern === 6 || mode === "duelo" || mode === "local") &&
+        stage % 2 === 0
+      ) {
         // A single narrow strut carries enough weight for an avalanche.
         for (let c = 0; c < 9; c++) add(0, c, c === 3 || c === 4 ? 0 : 1);
         add(1, 3, 0);
@@ -548,18 +558,19 @@ export const burbujas: GameDef = mission({
       if (wall >= 0) spare = wall;
       else if (spare < 0) spare = pick();
       if (
-        !shots ||
-        (mode !== "cinco" &&
-          !charge &&
-          ctx.progress < ctx.goal &&
-          shots % 2 === 0)
+        mode !== "local" &&
+        (!shots ||
+          (mode !== "cinco" &&
+            !charge &&
+            ctx.progress < ctx.goal &&
+            shots % 2 === 0))
       ) {
         rd = ctx.round(2);
         delay = Math.max(0.72, 1.68 * ctx.speed);
       }
       for (let i = speech.length - 1; i >= 0; i--)
         if (names.includes(speech[i])) speech.splice(i, 1);
-      if (wildEarned && !boss && !gold && mode !== "cinco") {
+      if (wildEarned && !boss && !gold && wall < 0 && mode !== "cinco") {
         wild = largest();
         wildTime = 6;
         wildEarned = false;
@@ -620,7 +631,7 @@ export const burbujas: GameDef = mission({
       step = 0;
       clock = mode === "torre" ? Math.max(4, 13 - minute * 1.3) : 17 - 2 * rank;
       for (const b of board) position(b, time);
-      ctx.sfx("tick");
+      if (!winch.lower()) ctx.sfx("tick");
       call(T.bubDown);
       flash("↓ baja");
     }
@@ -662,7 +673,7 @@ export const burbujas: GameDef = mission({
     }
     let surgePending = false;
     function clearLowest() {
-      if (spark) {
+      if (spark || passing || settling || defending) {
         surgePending = true;
         return;
       }
@@ -894,7 +905,7 @@ export const burbujas: GameDef = mission({
         celebrate(label + " ×" + n);
         if (n >= 20) {
           shake = 0.65;
-          if (mode === "duelo") send(1, true);
+          if (mode === "duelo" || mode === "local") send(1, true);
         }
       }
     }
@@ -1018,14 +1029,23 @@ export const burbujas: GameDef = mission({
         if (shot.k === wall && Math.abs(shot.x - 360) < 43) {
           wall = -1;
           returned++;
-          rival += 5;
+          if (mode === "local") {
+            points[player] += 2;
+            reflect = true;
+          } else rival += 5;
           returning = false;
           celebrate("↗ pared");
           hits++;
           return true;
         }
         pressure();
-        spare = wall;
+        if (mode === "local") {
+          points[1 - player] += 3;
+          wall = -1;
+          returning = false;
+          shake = 0.4;
+          ctx.sfx("bad");
+        } else spare = wall;
         return false;
       }
       if (boss && shot.event !== "board") {
@@ -1155,7 +1175,7 @@ export const burbujas: GameDef = mission({
         score += combo * 300;
         flash("en el centro ×2");
       } else combo = 0;
-      if (mode === "duelo")
+      if (mode === "duelo" || mode === "local")
         send(1 + Math.floor(popped.size / 4) + Math.min(3, shot.bank));
       if (++streak % 4 === 0) {
         rescue = true;
@@ -1263,6 +1283,13 @@ export const burbujas: GameDef = mission({
         depth = 0;
         form();
       }
+      if (mode === "local") {
+        if (success && !reflect) points[player]++;
+        settling = true;
+        aiming = sliding = false;
+        queued = undefined;
+        return;
+      }
       if (mode === "duelo" && rival >= 20) {
         ctx.finish(true);
         return;
@@ -1318,8 +1345,173 @@ export const burbujas: GameDef = mission({
       if (special === 1 && loaded !== gray) freeze = 10;
       ctx.sfx("pop");
     }
+    // Two boards, one device. Hold the outgoing board until all its loose
+    // crystals resolve. The other board stays frozen during the handoff.
+    function seat() {
+      return {
+        board,
+        joint,
+        stage,
+        shots,
+        hits,
+        score,
+        streak,
+        combo,
+        time,
+        step,
+        clock,
+        depth,
+        freeze,
+        rescue,
+        gold,
+        x,
+        next,
+        spare,
+        charge,
+        bonus,
+        wildEarned,
+        fuse,
+        prisoner,
+        free,
+        gustSide,
+        wind,
+        gust,
+        guideTime,
+      };
+    }
+    let other: ReturnType<typeof seat> | undefined;
+    let player = 0,
+      settling = false,
+      passing = false,
+      volley = 0,
+      challenge = false,
+      reflect = false,
+      victoryTime = 0,
+      winner = -1;
+    const points = [0, 0];
+    function localStart() {
+      // Both seats start with identical geometry and an identical opening pair.
+      const opening = seat();
+      other = {
+        ...opening,
+        board: board.map((b) => ({ ...b })),
+        charge: 0,
+        next: loaded,
+      };
+      other.joint = joint ? other.board[board.indexOf(joint)] : undefined;
+      flash("J1 · Junta 3 · 12 puntos");
+    }
+    function handoff() {
+      const prior = seat();
+      ({
+        board,
+        joint,
+        stage,
+        shots,
+        hits,
+        score,
+        streak,
+        combo,
+        time,
+        step,
+        clock,
+        depth,
+        freeze,
+        rescue,
+        gold,
+        x,
+        next,
+        spare,
+        charge,
+        bonus,
+        wildEarned,
+        fuse,
+        prisoner,
+        free,
+        gustSide,
+        wind,
+        gust,
+        guideTime,
+      } = other!);
+      other = prior;
+      player = 1 - player;
+      passing = true;
+      settling = aiming = sliding = false;
+      speech.length = bursts.length = 0;
+      shake = bannerTime = reload = delay = 0;
+      queued = undefined;
+      ctx.sfx("flip");
+    }
+    function ready() {
+      passing = false;
+      missed = 0;
+      if (reflect) {
+        // The entire reflected wall lands on the sender's ceiling.
+        reflect = false;
+        pressure();
+        overflow();
+        shake = 0.36;
+        flash("↙ pared · +1 fila");
+        ctx.sfx("bad");
+      }
+      if (challenge) {
+        challenge = false;
+        sendWall();
+      }
+      incoming = volley;
+      defending = !!incoming;
+      for (let i = 0; i < volley; i++) {
+        drops.push({
+          x: 180 + 180 * ((i + shots) % 3),
+          // Give a thumb a constant interval between lanes as gravity accelerates.
+          y: Y - 240 * (1.4 + i * 0.47) ** 2,
+          vy: 0,
+          k: shot.k,
+          bad: false,
+          attack: true,
+          mass: volley,
+        });
+      }
+      volley = 0;
+      if (incoming) flash("↓ Atrapa · " + incoming);
+      else takeTurn();
+    }
+    function takeTurn() {
+      // Settle both volleys before deciding a round, even on match point.
+      if (
+        player === 0 &&
+        shots &&
+        (Math.max(...points) >= 12 || shots >= 12) &&
+        (points[0] !== points[1] || shots >= 12) &&
+        wall < 0
+      ) {
+        winner = points[0] === points[1] ? 2 : Number(points[1] > points[0]);
+        victoryTime = 2.6;
+        celebrate(winner === 2 ? "Empate" : "★ J" + (winner + 1));
+        return;
+      }
+      if (!charge && ctx.progress < ctx.goal && !pendingWord) {
+        rd = ctx.round(2);
+        pendingWord = true;
+      }
+      spawn();
+      if (wall >= 0) {
+        wildEarned ||= wild >= 0;
+        wild = -1;
+        spare = wall;
+        announce(names[wall]);
+        flash("Pared · " + names[wall]);
+      }
+    }
+    let pendingWord = true,
+      defending = false;
     function update(dt: number) {
-      time += dt;
+      if (passing) return;
+      if (victoryTime > 0) {
+        if ((victoryTime -= dt) <= 0) ctx.finish(true);
+        return;
+      }
+      if (!settling && !(mode === "local" && incoming)) time += dt;
       if (delay > 0) delay -= dt;
       else if (speech.length) {
         const cue = speech.shift()!;
@@ -1331,7 +1523,7 @@ export const burbujas: GameDef = mission({
       if (shake > 0) shake -= dt;
       for (let i = bursts.length - 1; i >= 0; i--)
         if ((bursts[i].t -= dt) <= 0) bursts.splice(i, 1);
-      if (surgePending && !spark) clearLowest();
+      if (surgePending && !spark && !settling && !defending) clearLowest();
       if (spark) {
         if (burn(dt)) finishShot(gold, boss, true);
         return;
@@ -1352,7 +1544,10 @@ export const burbujas: GameDef = mission({
             score += 120;
             if (f.attack) {
               incoming--;
-              rival++;
+              if (mode === "local") {
+                canceled++;
+                ctx.sfx("good");
+              } else rival++;
               if (!incoming && missed && !gold) {
                 pressure();
                 overflow();
@@ -1365,6 +1560,13 @@ export const burbujas: GameDef = mission({
         else if (f.attack) {
           incoming--;
           missed++;
+          if (mode === "local") {
+            points[1 - player]++;
+            ctx.fx.burst(f.x, Y, "#ff505f", 20);
+            ctx.fx.popup(f.x, Y - 38, "J" + (2 - player) + " +1", "#ffd0bc");
+            shake = 0.19;
+            ctx.sfx("bad");
+          }
           if (!incoming && missed && !gold) {
             pressure();
             overflow();
@@ -1373,6 +1575,17 @@ export const burbujas: GameDef = mission({
         drops.splice(i, 1);
       }
       if (ctx.over) return;
+      if (settling) {
+        if (!drops.length && (reload -= dt) <= 0) handoff();
+        return;
+      }
+      if (mode === "local" && defending) {
+        if (!incoming) {
+          defending = sliding = false;
+          takeTurn();
+        }
+        return;
+      }
       if (mode === "duelo") {
         defend(dt);
         if (rival >= 20 && phase === "aim") {
@@ -1602,6 +1815,7 @@ export const burbujas: GameDef = mission({
         g.fillStyle = "#1d2a4f";
         g.fillRect(0, 502, 720, 40);
         for (let i = 0; i < 13; i++) bub(g, i * 60, 525, i === 6 ? wall : gray);
+        circle(g, 360, 525, 35 + 4 * Math.sin(ctx.t * 7), "#fff59a", 4);
         txt(g, "↓", 360, 480, goldText);
       }
       g.fillStyle = "#ff776e";
@@ -1616,8 +1830,12 @@ export const burbujas: GameDef = mission({
       for (const f of drops) {
         bub(g, f.x, f.y, f.k);
         if (f.bad || f.attack) txt(g, f.bad ? "ϟ" : "↓", f.x, f.y, bold);
+        if (defending && f.attack && f.y >= 150 && f.y < Y - 52) {
+          circle(g, f.x, Y, 50, "#ffe071", 4);
+          circle(g, f.x, Y, 12 + (35 * (Y - f.y)) / Y, "#fff", 3);
+        }
       }
-      if (phase === "aim") {
+      if (phase === "aim" && !settling && !defending && !passing) {
         g.strokeStyle = "#fff";
         g.lineWidth = 4;
         g.lineCap = "round";
@@ -1642,8 +1860,17 @@ export const burbujas: GameDef = mission({
       rr(g, 133, 700, 542, 21, 10);
       g.fill();
       circle(g, x, Y, 41, gold ? "#ffd536" : queued ? "#fff" : "#90f8ef", 6);
-      if (phase === "aim") bub(g, x, Y, wild >= 0 ? gray : loaded);
-      txt(g, gold ? "oro" : wild >= 0 ? "?" : names[loaded], x, Y, small);
+      if (defending || settling) {
+        g.strokeStyle = "#62fbd0";
+        g.lineWidth = 9;
+        g.beginPath();
+        g.arc(x, Y - 6, 49, 0.08, Math.PI - 0.08);
+        g.stroke();
+        txt(g, "↓", x, Y, bold);
+      } else {
+        if (phase === "aim") bub(g, x, Y, wild >= 0 ? gray : loaded);
+        txt(g, gold ? "oro" : wild >= 0 ? "?" : names[loaded], x, Y, small);
+      }
       if (reload > 0) {
         g.beginPath();
         g.arc(x, Y, 47, -1.57, -1.57 + 6.28 * (1 - reload / 0.79));
@@ -1654,15 +1881,23 @@ export const burbujas: GameDef = mission({
       bub(g, 62, Y, spare, swapped ? 0.4 : 1);
       txt(g, swapped ? "✓" : "cambia", 62, 756, small);
       const info =
-        mode === "duelo"
-          ? "VS " + rival + "/20"
-          : mode === "cinco"
-            ? "★ " + (5 - shots)
-            : boss
-              ? "portal " + core
-              : mode === "torre"
-                ? "∞ " + minute + " m"
-                : Math.min(4, hits) + "/4 · " + shots + "/" + ctx.goal * 2;
+        mode === "local"
+          ? "J" +
+            (player + 1) +
+            "   ·   " +
+            points[0] +
+            " : " +
+            points[1] +
+            "   / 12"
+          : mode === "duelo"
+            ? "VS " + rival + "/20"
+            : mode === "cinco"
+              ? "★ " + (5 - shots)
+              : boss
+                ? "portal " + core
+                : mode === "torre"
+                  ? "∞ " + minute + " m"
+                  : Math.min(4, hits) + "/4 · " + shots + "/" + ctx.goal * 2;
       txt(g, info, 360, 753, bold);
       if (bannerTime > 0) txt(g, banner, 360, 569, goldText);
       else if (!shots) txt(g, "Junta 3  ·  " + room, 360, 555, bold);
@@ -1683,7 +1918,36 @@ export const burbujas: GameDef = mission({
           585,
           small,
         );
-      if (wild >= 0) {
+      if (
+        mode === "local" &&
+        (settling || defending || passing || victoryTime > 0)
+      ) {
+        if (defending || settling) {
+          card(g, 65, 785, 590, 129, { fill: "#0a263f", r: 23 });
+          txt(
+            g,
+            defending
+              ? "← Atrapa · " + incoming + " →"
+              : drops.length
+                ? "Atrapa · evita ϟ"
+                : "J" + (player + 1) + "  →  J" + (2 - player),
+            360,
+            825,
+            { ...bold, size: 32 },
+          );
+          txt(
+            g,
+            defending
+              ? "Drag to block · misses score for your rival"
+              : challenge
+                ? "¡Avalancha!"
+                : volley + " ↑",
+            360,
+            874,
+            goldText,
+          );
+        }
+      } else if (wild >= 0) {
         // Picture fallback for muted devices. Reveal the spelling only on help
         // or during the last two seconds, then show the correct word on a miss.
         bub(g, 175, 808, wild);
@@ -1730,10 +1994,78 @@ export const burbujas: GameDef = mission({
           goldText,
         );
       }
-      if (!shots) {
-        txt(g, "duelo", 120, 956, bold);
-        txt(g, "torre ∞", 360, 956, bold);
-        txt(g, "cinco ★", 600, 956, bold);
+      if (mode === "local") {
+        txt(
+          g,
+          defending
+            ? "← Atrapa →"
+            : wall >= 0
+              ? "Cambia · centro"
+              : "J" + (player + 1) + " · Junta 3",
+          360,
+          956,
+          bold,
+        );
+        if (passing || victoryTime > 0) {
+          g.fillStyle = "#021630ce";
+          g.fillRect(0, 180, 720, 820);
+          card(g, 66, 322, 588, 358, {
+            r: 34,
+            fill: "#12284a",
+            fill2: "#184969",
+          });
+          const col = (passing ? player : winner) ? "#ffce63" : "#64fbd8";
+          txt(
+            g,
+            "J1   " + points[0] + "     :     " + points[1] + "   J2",
+            360,
+            383,
+            { ...bold, size: 35 },
+          );
+          txt(
+            g,
+            passing
+              ? "Turno · J" + (player + 1)
+              : winner === 2
+                ? "Empate"
+                : "★ J" + (winner + 1) + " gana",
+            360,
+            453,
+            { ...bold, size: 46, color: col },
+          );
+          txt(
+            g,
+            passing
+              ? challenge
+                ? "Pared · rompe el centro"
+                : reflect
+                  ? "↙ Pared devuelta"
+                  : volley
+                    ? "← Atrapa " + volley + " →"
+                    : "Junta 3 · 12 puntos"
+              : "Juntos contra el guardián",
+            360,
+            519,
+            goldText,
+          );
+          if (!passing) {
+            for (let j = 0; j < 5; j++) {
+              const u = 360 + (j - 2) * 82,
+                v = 605 + 12 * Math.sin(ctx.t * 6 + j);
+              bub(g, u, v, (j + Math.floor(ctx.t * 4)) % palette());
+              txt(g, "★", u, v, bold);
+            }
+          } else {
+            card(g, 159, 559, 402, 83, { r: 34, fill: col });
+            txt(g, "Jugar ▶", 360, 601, { size: 32, color: "#092342" });
+          }
+        }
+      } else if (!shots) {
+        txt(g, "duelo", 90, 956, bold);
+        txt(g, "torre ∞", 300, 956, bold);
+        txt(g, "cinco ★", 494, 956, bold);
+        card(g, 611, 932, 101, 47, { r: 18, fill: "#224672" });
+        txt(g, "1 vs 1", 661, 956, goldText);
       } else if (
         mode === "torre" &&
         shots >= ctx.goal * 2 &&
@@ -1800,10 +2132,23 @@ export const burbujas: GameDef = mission({
     return {
       draw,
       update,
+      destroy: winch.close,
       down(p) {
-        if (ctx.over || spark) return;
+        winch.arm();
+        if (ctx.over || spark || victoryTime > 0) return;
+        if (passing) {
+          if (p.x >= 140 && p.x <= 580 && p.y >= 535 && p.y <= 665) ready();
+          return;
+        }
+        if (settling || defending) {
+          if (p.y >= 550) {
+            sliding = true;
+            slide(p);
+          }
+          return;
+        }
         if (p.y > 929) {
-          if (!shots) {
+          if (!shots && mode !== "local" && phase === "aim") {
             drops.length = outbound.length = 0;
             incoming = turn = missed = rival = 0;
             attackIn = 8;
@@ -1816,7 +2161,14 @@ export const burbujas: GameDef = mission({
             rescue = true;
             time = 0;
             gust = 0;
-            mode = p.x < 240 ? "duelo" : p.x < 480 ? "torre" : "cinco";
+            mode =
+              p.x < 240
+                ? "duelo"
+                : p.x < 410
+                  ? "torre"
+                  : p.x < 610
+                    ? "cinco"
+                    : "local";
             speech.length = 0;
             form();
             loaded = mode === "cinco" ? 0 : pick();
@@ -1824,7 +2176,8 @@ export const burbujas: GameDef = mission({
             spare = pick();
             if (mode === "cinco") call(names[loaded]);
             else announce(names[loaded]);
-            flash(mode);
+            if (mode === "local") localStart();
+            else flash(mode);
             ctx.sfx("flip");
           } else if (
             mode === "torre" &&
@@ -1857,6 +2210,7 @@ export const burbujas: GameDef = mission({
               ok = rd.options[i] === rd.target;
             ctx.answer(ok, i ? 570 : 150, 851, rd.target);
             if (ok) {
+              pendingWord = false;
               charge = 2;
               clock = Math.min(22, clock + 3);
             }
@@ -1898,9 +2252,22 @@ export const burbujas: GameDef = mission({
         ctx.sfx("flip");
       },
       dbg: () => ({
-        gapText: boss
-          ? "portal ×" + core
-          : Math.max(0, 4 - hits) + " groups · " + shots + " shots used",
+        player,
+        passing,
+        settling,
+        defending,
+        incoming,
+        volley,
+        points,
+        winner,
+        challenge,
+        reflect,
+        gapText:
+          mode === "local"
+            ? "J1 " + points[0] + " · J2 " + points[1] + " / 12"
+            : boss
+              ? "portal ×" + core
+              : Math.max(0, 4 - hits) + " groups · " + shots + " shots used",
         phase,
         mode,
         shots,
@@ -1948,6 +2315,10 @@ export const burbujas: GameDef = mission({
         impact: { x: shot.x, y: shot.y },
       }),
       solve() {
+        if (passing) return { x: 360, y: 601 };
+        if (settling || defending || victoryTime > 0) return;
+        if (wall >= 0 && loaded !== wall && spare === wall && !swapped)
+          return { x: 62, y: Y };
         if (phase !== "aim") return;
         if (boss && loaded !== guard && spare === guard && !swapped)
           return { x: 62, y: Y };
