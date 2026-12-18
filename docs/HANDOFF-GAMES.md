@@ -153,7 +153,7 @@ The transferred games aventura, carrera, deletrea, frases, parejas, conecta, ban
 | simon | bot-pass | 8/8 in 38s · Recall flashes then match the word |
 | piedras | bot-pass | 8/8 in 36s · Station vocabulary on moving stones |
 | escalada | bot-pass | 3/3 in 46s · Altitude calls, steering, flight gear, gravity and retry net across ten levels |
-| carriles | bot-pass | 8/8 in 34s · Speed-scaled gates |
+| carriles | bot-pass | 3/3 in 73s · Beam balance, close calls and same-fork retries |
 | invasores | bot-pass | 3/3 in 78s · Captain stalls, seventh shot and bunker holds |
 | honda | bot-pass | 2/2 in 42s · Material goals, trajectory banners and clean-shot stars |
 | comecocos | bot-pass | 8/8 in 38s · Clear entries and buffered turns |

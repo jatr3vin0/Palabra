@@ -664,3 +664,13 @@ Grid hops across four traffic lanes and three moving water lanes. Ride supports,
 Preserved timed hops, moving supports and two banks. A two-note horn, ¡Rápido! and a shrinking bar precede a discrete truck surge. The night crossing now uses twin headlight beams, dim bodies, tail lights and lit Spanish landmarks. Added drawn riders, turtle shells, snakes and bonus markers. A wrong dock now repeats the order and returns to a safe point on the median. Hazard retries preserve the order when the available bays have not changed.
 
 No new spoken lines. Reused the existing lowercase libre clip, Lento, Ocupado and position calls. All 60 campaign runs, 100 browser input cases and seven fixture checks including 100 mixed routes passed. Export checked in three sizes. Fresh bot 4/4 in 72 seconds. Horn audibility on a physical phone remains open.
+
+### Corre por el Carril pre-change audit
+
+Forward runner through six bends. Swipe or tap to jump, duck, switch lanes and take a fork. Clean stretches pull away from the flood. A second stumble risks armor, a statue or a life. A wrong fork currently advances the turn, awards a clean bonus and can also trigger fall damage. Beams only apply slower lane switches, and near misses increment a small counter with no visible buildup. Require fork recovery, actual balance input and a clearly telegraphed armored boost.
+
+### Corre por el Carril results
+
+Kept six turns, pursuit, terrain and the CAMINO trail. Despacio introduces small steering corrections on a narrow beam. Oversteering can cause a fall. ¡Casi! fills a visible three-step meter and triggers an armored sprint. A wrong fork used to advance and could charge twice. It now reopens the approach with the same word and no perfect bonus.
+
+No new spoken lines. The initial touch test missed earlier physical hazards. The corrected test clears them and verifies three lives before choosing the wrong sign. Checked 60 campaign runs, 100 browser input scenarios, seven fixture checks including 100 mixed runs, three real preview sizes and a fresh 3/3 bot in 73 seconds. Physical thumb timing remains open.

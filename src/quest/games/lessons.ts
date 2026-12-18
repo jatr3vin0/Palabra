@@ -143,7 +143,7 @@ export const lessons = {
   carriles: [
     "Switch lanes, jump over pits and duck under branches.",
     "Move to the matching lane",
-    "Follow the calls through the obstacles and stay on the path to the finish.",
+    "Center on the narrow beam. Tap lightly to balance. Three close calls trigger an armored sprint.",
   ],
   vuelo: [
     "Tap to flap. Let go to descend between the gates.",
