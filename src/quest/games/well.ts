@@ -125,6 +125,108 @@ export const terrain = [
   "Espejo",
   "Abismo",
 ];
+// The opposing mason plays one piece per player lock. Compare horizontal
+// and vertical landings, rewarding completed rows and penalizing buried air.
+// Bricks are indexed from the floor; empty cells are zero.
+export class Mason {
+  readonly cells = new Uint8Array(60);
+  readonly heights = new Uint8Array(10);
+  turns = 0;
+  lines = 0;
+  x = 0;
+  y = 0;
+  width = 2;
+  height = 1;
+  shade = 1;
+  reset() {
+    this.cells.fill(0);
+    this.heights.fill(0);
+    this.turns = this.lines = 0;
+    this.plan();
+  }
+  private plan() {
+    const length = this.turns < 5 ? 2 : 2 + Number(this.turns % 3 === 1);
+    let best = -Infinity;
+    for (let rotation = 0; rotation < 2; rotation++) {
+      const w = rotation ? 1 : length,
+        h = rotation ? length : 1;
+      for (let x = 0; x <= 10 - w; x++) {
+        let y = 0;
+        for (let j = x; j < x + w; j++) y = Math.max(y, this.heights[j]);
+        if (y + h > 6) continue;
+        let holes = 0,
+          rough = 0,
+          prev = 0,
+          clears = 0;
+        for (let col = 0; col < 10; col++) {
+          const inPiece = col >= x && col < x + w;
+          if (inPiece) holes += y - this.heights[col];
+          const next = inPiece ? y + h : this.heights[col];
+          if (col) rough += Math.abs(next - prev);
+          prev = next;
+        }
+        for (let row = y; row < y + h; row++) {
+          let count = w;
+          for (let col = 0; col < 10; col++)
+            if (this.cells[row * 10 + col]) count++;
+          if (count === 10) clears++;
+        }
+        const score =
+          clears * 60 - holes * 22 - (y + h) * 5 - rough * 2 - rotation;
+        if (score > best) {
+          best = score;
+          this.x = x;
+          this.y = y;
+          this.width = w;
+          this.height = h;
+        }
+      }
+    }
+    this.shade = 1 + ((this.turns * 3) % 6);
+    return best > -Infinity;
+  }
+  private measure() {
+    this.heights.fill(0);
+    for (let i = 0; i < 60; i++)
+      if (this.cells[i]) this.heights[i % 10] = 1 + Math.floor(i / 10);
+  }
+  strike(hits: number) {
+    let remaining = hits * 2;
+    for (let i = 59; i >= 0 && remaining > 0; i--)
+      if (this.cells[i]) {
+        this.cells[i] = 0;
+        remaining--;
+      }
+    this.measure();
+    this.plan();
+  }
+  lock() {
+    const before = this.lines;
+    for (let row = this.y; row < this.y + this.height; row++) {
+      for (let col = this.x; col < this.x + this.width; col++)
+        this.cells[row * 10 + col] = this.shade;
+    }
+    this.turns++;
+    for (let row = 5; row >= 0; row--) {
+      let n = 0;
+      for (let i = 0; i < 10; i++) if (this.cells[row * 10 + i]) n++;
+      if (n === 10) {
+        this.cells.copyWithin(row * 10, row * 10 + 10);
+        this.cells.fill(0, 50);
+        this.lines++;
+      }
+    }
+    this.measure();
+    // A top-out collapses the rival's tower and gives the pilgrim a respite.
+    if (!this.plan()) {
+      this.cells.fill(0);
+      this.heights.fill(0);
+      this.plan();
+    }
+    return this.lines - before;
+  }
+}
+
 export class Well {
   board = Array.from({ length: depth }, empty);
   coins = Array.from({ length: depth }, () => Array<boolean>(cols).fill(false));
@@ -160,7 +262,7 @@ export class Well {
   fall = 0;
   ground = 0;
   soft = 0;
-  enemy = 0;
+  readonly mason = new Mason();
   sent = 0;
   incoming = 0;
   counter = 0;
@@ -216,6 +318,7 @@ export class Well {
   }
   seed(rule: Rule, w: Word) {
     this.rule = rule;
+    this.mason.reset();
     this.board = Array.from({ length: depth }, empty);
     const L = this.level;
     if (rule === "dig") {
@@ -446,13 +549,15 @@ export class Well {
       this.score += n * 100;
       return;
     }
-    this.enemy = Math.max(0, this.enemy - n);
+    this.mason.strike(n);
     if (this.sent >= 10) this.defeated = true;
   }
   rival(word: Word) {
     if (!this.versus || this.defeated) return;
-    if (++this.enemy < 5) return;
-    this.enemy = 0;
+    const rows = this.mason.lock();
+    for (let i = 0; i < rows; i++) this.sendWall(word);
+  }
+  private sendWall(word: Word) {
     if (this.shield) {
       this.shield = false;
       this.calls.push(T.blShield);

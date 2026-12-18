@@ -374,3 +374,50 @@ test("An exact word placed into the rival row itself returns two extra hits", ()
   assert.equal(a.counter, 1);
   assert(a.calls.includes(T.blStrike));
 });
+test("Mason attacks follow the actual occupied cells and a strike delays completion",()=>{
+ const a=fixture();
+ a.seed("duel",words[0]);
+ const m=a.mason;
+ for(let n=0;n<4;n++)a.rival(words[0]);
+ assert.equal(m.cells.filter(Boolean).length,8);
+ a.attack(1);
+ assert.equal(m.cells.filter(Boolean).length,6);
+ a.rival(words[0]);
+ assert.equal(a.incoming,0);
+ a.rival(words[0]);
+ assert.equal(a.incoming,1);
+ assert.equal(m.lines,1);
+ assert.equal(a.board.at(-1).filter(b=>b?.lock===words[0]).length,1);
+ a.attack(9);
+ a.rival(words[0]);
+ assert.equal(m.turns,6);
+ assert(a.defeated);
+});
+test("Every rival landing respects gravity and every completed row compacts",()=>{
+ const a=fixture();a.seed("duel",words[0]);
+ const m=a.mason;
+ let vertical=0;
+ for(let n=0;n<250;n++){
+   if(n%11===6)m.strike(1);
+   let supported=m.y===0;
+   const mock=Array.from(m.cells);
+   for(let x=m.x;x<m.x+m.width;x++){
+     if(m.y&&mock[(m.y-1)*10+x])supported=true;
+     for(let y=m.y;y<m.y+m.height;y++){
+       assert.equal(mock[y*10+x],0);
+       mock[y*10+x]=m.shade;
+     }
+   }
+   assert(supported);
+   if(m.height>1)vertical++;
+   const kept=[];
+   for(let y=0;y<6;y++){
+     const row=mock.slice(10*y,10*y+10);
+     if(row.includes(0))kept.push(...row);
+   }
+   assert.equal(m.lock(),6-kept.length/10);
+   while(kept.length<60)kept.push(0);
+   assert.deepEqual(Array.from(m.cells),kept);
+ }
+ assert(vertical>0);
+});

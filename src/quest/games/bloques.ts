@@ -74,6 +74,8 @@ export function tower(c: GameCtx): Scene {
     radio = 0,
     flash = 0,
     bank = false;
+  let rivalFall = 0,
+    rivalFlash = 0;
   let start = -1,
     drag = false,
     ended = false,
@@ -176,6 +178,8 @@ export function tower(c: GameCtx): Scene {
         retry = true;
       }
     }
+    const strikes = a.sent,
+      returns = a.counter;
     const prev = a.gold;
     let { spin, cleared } = a.lock(distance, ok ? rd.target : undefined);
     if (ok && ++charge === 3) {
@@ -234,9 +238,38 @@ export function tower(c: GameCtx): Scene {
       c.fx.popup(360, 445, "+" + (a.gold - prev), "#ffe56d");
     }
     if (cleared >= 4 || a.combo === 10) c.fx.confetti(720);
+    const incoming = a.incoming;
     a.rival(rd.target);
+    if (a.versus) {
+      rivalFall = 0;
+      if (strikes < a.sent) {
+        rivalFlash = -0.55;
+        c.fx.burst(
+          628,
+          638,
+          a.defeated ? "#ffbe5f" : "#64e9ff",
+          a.defeated ? 55 : 22,
+        );
+        c.fx.popup(
+          613,
+          624,
+          returns < a.counter ? "↩ ×2" : "−" + (a.sent - strikes),
+          "#ffe574",
+        );
+        if (a.defeated) c.sfx("win");
+      }
+      if (incoming < a.incoming) {
+        rivalFlash = 1.2;
+        // Leave the correction audible before the lock call and let that
+        // call finish before another delivery starts.
+        radio = retry && !idle ? 0.95 : 0.18;
+        c.fx.burst(628, 653, "#fd6047", 25);
+        c.sfx("tick");
+      }
+    }
     flash = a.flashes.length ? 0.53 : 0;
     wait = retry ? 1.45 : live ? 1.05 : cleared ? 0.8 : 0.52;
+    if (incoming < a.incoming) wait = Math.max(wait, radio + 1.25);
     if (!live && !retry) free++;
     if (a.overflow) recover();
     check();
@@ -303,10 +336,12 @@ export function tower(c: GameCtx): Scene {
   function step(dt: number) {
     if (c.over || ended) return;
     bannerTime -= dt;
+    rivalFlash = Math.sign(rivalFlash) * Math.max(0, Math.abs(rivalFlash) - dt);
+    rivalFall = Math.min(1, rivalFall + dt * 0.74);
     radio -= dt;
     if (radio <= 0 && a.calls.length && !(a.rule === "race" && a.clock <= 10)) {
       c.say(a.calls.shift()!);
-      radio = 0.86;
+      radio = rivalFlash > 0 ? 1.4 : 0.86;
     }
     if (flash > 0 && (flash -= dt) <= 0) a.flashes.length = 0;
     auto += dt;
@@ -400,9 +435,25 @@ export function tower(c: GameCtx): Scene {
           if (fade) g.globalAlpha = 0.23;
           tile(g, x, y, b.ice ? 0 : b.kind);
           g.globalAlpha = 1;
-          if (b.lock)
-            c.item(g, b.lock, b.lock.emoji ? "w2p" : "w2e", x + 22, y + 17, 30);
-          else if (b.word)
+          if (b.lock) {
+            if (a.versus && rivalFlash > 0 && i === depth - 1) {
+              const u = Math.min(1, (1.2 - rivalFlash) * 3);
+              const sx = 626 + (x + 22 - 626) * u;
+              const sy = 644 + (y + 17 - 644) * u - Math.sin(Math.PI * u) * 136;
+              line(g, sx, sy, x + 22, y + 17, "#ff884899", 4);
+              oval(g, sx, sy, 25, 25, "#ff6149");
+              ring(g, sx, sy, 26 + 4 * Math.sin(c.t * 14), "#fff6b9");
+              c.item(g, b.lock, b.lock.emoji ? "w2p" : "w2e", sx, sy, 39);
+            } else
+              c.item(
+                g,
+                b.lock,
+                b.lock.emoji ? "w2p" : "w2e",
+                x + 22,
+                y + 17,
+                30,
+              );
+          } else if (b.word)
             label(g, b.word.es, x + 22, y + 18, 13, "#ffffff", 36);
           else if (b.armor || b.treasure || b.river)
             label(
@@ -514,10 +565,48 @@ export function tower(c: GameCtx): Scene {
       "#132342",
     );
     if (a.versus) {
-      for (let j = 0; j < 5; j++)
-        tile(g, 558 + j * 29, 665, j < a.enemy ? 4 : 8, 28, 14);
-      label(g, "Apolión " + a.enemy + "/5", 630, 621, 20, "#ff8974");
-      label(g, a.sent + " / 10", 630, 654);
+      const foe = a.mason;
+      slab(
+        g,
+        548,
+        596,
+        163,
+        81,
+        rivalFlash > 0 ? "#862441" : rivalFlash < 0 ? "#195675" : "#121b35",
+        9,
+      );
+      label(
+        g,
+        a.defeated ? "✓  Apolión" : "Apolión  " + a.sent + "/10",
+        630,
+        607,
+        18,
+        a.defeated ? "#8afee2" : "#ffb99b",
+      );
+      if (!a.defeated) {
+        for (let i = 0; i < 60; i++) {
+          const x = 554 + (i % 10) * 15,
+            y = 665 - Math.floor(i / 10) * 9;
+          g.fillStyle = foe.cells[i] ? palette[foe.cells[i]] : "#25344d";
+          g.fillRect(x, y, 14, 8);
+          if (foe.cells[i]) {
+            g.fillStyle = "#ffffff85";
+            g.fillRect(x + 1, y, 12, 2);
+          }
+        }
+        const top = 6 - foe.height;
+        const height = top - (top - foe.y) * rivalFall * rivalFall;
+        for (let y = 0; y < foe.height; y++)
+          for (let x = 0; x < foe.width; x++) {
+            const left = 554 + 15 * (foe.x + x);
+            g.fillStyle = "#ffdf8066";
+            g.fillRect(left, 665 - 9 * (foe.y + y), 14, 8);
+            g.fillStyle = palette[foe.shade];
+            g.fillRect(left, 665 - 9 * (height + y), 14, 8);
+            g.fillStyle = "#fff0c9";
+            g.fillRect(left, 665 - 9 * (height + y), 14, 2);
+          }
+      } else label(g, "★ 10 / 10", 630, 646, 24, "#ffda65");
     } else {
       label(
         g,
@@ -687,6 +776,13 @@ export function tower(c: GameCtx): Scene {
     },
     dbg: () => ({
       gapText: status(),
+      rivalTurns: a.mason.turns,
+      rivalRows: a.mason.lines,
+      rivalBoard: Array.from(a.mason.cells),
+      incoming: a.incoming,
+      sent: a.sent,
+      defeated: a.defeated,
+      counter: a.counter,
       target: rd.target.es,
       side: side(),
       live,

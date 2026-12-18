@@ -167,7 +167,7 @@ Each row refers to the batch size and original item number in the owner’s thre
 | 150 | 2 | Partial | Reserva and Mochila keep gravity live through a one-second transfer. Landing early cancels it. Uses the narrator channel for mochila and cambia. |
 | 150 | 3 | Core found | The fifth preview stays hidden even as it moves forward. A clear reveals the existing queue. A Spanish shape name remains visible. |
 | 150 | 4 | Partial | Full bar rotation drills masonry. Trapped rotations use shape-specific calls. Three distinct shapes unlock triple scoring. Squares retain their fixed orientation. |
-| 150 | 5 | Not located | Duelo and level six use Apolión’s five-step building race. Player attacks delay the next row. A completed enemy row pushes a called picture plug into the well. Exact matching clears counter for two. This is a simulated builder with a visible row meter. |
+| 150 | 5 | Not located | In Duelo and the sixth tower the rival compares vertical and horizontal placements on a separate ten-column board. Only full rows send a wall. A red flash and a spoken picture lock mark the incoming row. Clearing the exact word returns two extra hits. Each attack removes two rival bricks per hit. The opponent moves once per player lock. |
 | 150 | 6 | Partial | The balloon rises on consecutive clears and excavates two rows on every tenth. Its number banner cycles through ten. |
 | 150 | 7 | Core found | Ignition trails the falling piece, seals pockets and burns masonry next to clearing rows until a smaller clear ends the fire. |
 | 150 | 8 | Partial | Castle, shifting river, treasure mountain, ice and armored layouts use different opening terrain. Treasure rewards eight coins. Directional guidance uses the receiver and excavation arrows. |

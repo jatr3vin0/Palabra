@@ -103,7 +103,50 @@ async function scenario({ level, mode }) {
       tap((i === 1) !== d().reverse > 0 ? 360 : 72, 820);
     check(Math.floor(d().x / 4) === i, "shift to requested side");
   }
-  if (mode === "retry") {
+  if (mode === "mason") {
+    tap(450, 905);
+    check(d().rule === "duel", "enter duel");
+    until(() => d().rivalTurns === 1);
+    check(d().rivalBoard.filter(Boolean).length === 2, "two bricks");
+    until(() => d().rivalTurns === 4);
+    check(
+      d().rivalBoard.filter(Boolean).length === 8 &&
+        !d().rivalRows &&
+        !d().incoming,
+      "pending attack",
+    );
+    tick(20);
+    snap("warning");
+    until(() => d().rivalTurns === 5);
+    const before = heard.length;
+    check(
+      d().rivalRows === 1 &&
+        d().incoming === 1 &&
+        d().rivalBoard.every((x) => !x),
+      "row sent",
+    );
+    check(
+      d().board.at(-1).includes(9) && d().board.at(-1).includes(-1),
+      "locked wall and notch",
+    );
+    tick(24);
+    check(
+      heard.length === before + 1 && heard[before] === target && d().wait > 0,
+      "incoming call",
+    );
+    check(!c.progress && !c.wrong, "unattended duel cannot grade");
+    snap("wall");
+    return {
+      shots,
+      turns: d().rivalTurns,
+      rows: d().rivalRows,
+      walls: d().incoming,
+      word: target,
+      heard: heard.slice(before),
+      wrong: c.wrong,
+      progress: c.progress,
+    };
+  } else if (mode === "retry") {
     aim(1 - d().side);
     tap(650, 823);
     check(
