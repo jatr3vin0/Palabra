@@ -182,6 +182,45 @@ async function scenario({ level, mode }) {
     if (mode === "timeout") {
       until(() => c.over, 18000);
       check(!c.progress && !c.wrong, "timeout graded");
+    } else if (mode === "alto" || mode === "skip") {
+      key("ArrowRight", true);
+      until(() => d().x >= 1350);
+      key("ArrowRight", false);
+      tick(12);
+      key("ArrowDown", true);
+      key("ArrowDown", false);
+      check(d().practice === 8, "spring yard " + d().x);
+      let wait = 0,
+        left = false,
+        right = false;
+      for (let j = 0; j < 900 && d().chain < 5; j++) {
+        const delta = d().practiceX - d().x;
+        if (left !== delta < -18) key("ArrowLeft", (left = delta < -18));
+        if (right !== delta > 18) key("ArrowRight", (right = delta > 18));
+        if (d().highCue && ++wait === 10) {
+          snap("cue");
+          if (mode === "alto") tap(368, 329);
+        }
+        tick(1);
+      }
+      key("ArrowLeft", false);
+      key("ArrowRight", false);
+      check(
+        d().chain === 5 && wait >= 12 && heard.includes("¡Alto!"),
+        "five " + d().chain + " " + d().x + " " + wait,
+      );
+      check(!!d().sky === (mode === "alto"), "sky state");
+      if (mode === "alto") {
+        key("ArrowRight", true);
+        until(() => d().skyTaken >= 3, 130);
+        snap("sky");
+        until(() => d().skyTaken >= 11, 240);
+        const before = d().points;
+        until(() => d().skyTaken === 12, 60);
+        check(d().points >= before + 1200, "sky combo award");
+        key("ArrowRight", false);
+        snap("reward");
+      }
     } else if (mode === "coins") {
       key("ArrowRight", true);
       key("Shift", true);
@@ -196,6 +235,16 @@ async function scenario({ level, mode }) {
       snap("shop");
       const total = d().coins;
       tap(451, 514);
+      check(
+        d().quote === 1 &&
+          heard.at(-1) === "Cinco monedas" &&
+          d().coins === total &&
+          !d().chart,
+        "quote before purchase",
+      );
+      snap("price");
+      tap(451, 514);
+      check(d().chart === total >= 5, "map received");
       check(
         total < 5 ? d().coins === total : d().coins === total - 5,
         "map cost",
@@ -216,6 +265,9 @@ async function scenario({ level, mode }) {
   return {
     shots,
     heard,
+    skyTaken: d().skyTaken,
+    chart: d().chart,
+    chain: d().chain,
     x: d().x,
     hits: d().road.hits,
     remix: d().remix,

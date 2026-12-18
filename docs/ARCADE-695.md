@@ -58,10 +58,10 @@ Each row refers to the batch size and original item number in the owner’s thre
 | 225 | 11 | Core found | One reserve slot for a shield, potion or key. Open the bag and use it while moving. |
 | 225 | 12 | Partial | Use on the ridge triggers a sweeping slide, vertical loop and launch. The routed loop is scripted after entry. |
 | 225 | 13 | Core found | El Lago pushes an idle player to the right. Swim left against the signed current. Strokes, buoyancy, temporary surface running, air drain and refill bubbles remain active. |
-| 225 | 14 | Partial | The casa menu travels with the player. Bread, map, key and shield have spoken prices. The house is a shop overlay rather than a mandatory stop. |
+| 225 | 14 | Partial | Casa keeps the run moving. Select bread, map, key or shield to hear its Spanish price, tap the merchant to replay it or tap the item again to buy. Full health, duplicate maps, a full bag or too few coins block the purchase with a reason. |
 | 225 | 15 | Partial | Clearing a world unlocks Tiempo, Intacto and Monedas. Clean gates add two seconds in Tiempo. In Intacto, block a patrol on the escudo cue or evade it. Monedas offers a high-value aerial coin route. Local top threes rank by time, clean points or coins and replay the leader through the chase. No online ranking. |
 | 150 | 1 | Partial | Full pace adds wind, wall ascent and a three-second surface run. Spanish signs mark pits and collapsing lifts. |
-| 150 | 2 | Partial | Chained rebounds increase height, open an airborne coin line at five and pay a life at eight. The high cue follows the fifth bounce. |
+| 150 | 2 | Partial | Stomps count in Spanish. On the fourth descent, tap jump at ¡Alto! to prime the fifth impact. Steer right through 12 double coins for 1,000 bonus points or stay over the alternating pads to earn a life at eight. Missing the cue preserves the ordinary combo. |
 | 150 | 3 | Partial | Four carved chests give coin spray, spring boost, carrier flight or a hostile swarm. Each chest pays once. |
 | 150 | 4 | Partial | Instant radial swaps, jacket protection, boot traction, burning vines, cave light and cape glide. Only collected items are wearable. |
 | 150 | 5 | Not located | The map adds a patrol, danger signs and a breakable rock. The hammer persists locally after secret discovery. |

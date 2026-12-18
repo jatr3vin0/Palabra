@@ -184,6 +184,8 @@ test("One hundred coins buy a life only once across spending", () => {
   assert.equal(ctx.lives, 4);
   scene.down({ x: 230, y: 868 });
   scene.down({ x: 270, y: 621 });
+  assert.equal(d().coins, 100);
+  scene.down({ x: 270, y: 621 });
   assert.equal(d().reserve, "llave");
   assert.equal(d().coins, 93);
   scene.down({ x: 485, y: 868 });
@@ -537,4 +539,102 @@ test("Intacto guard requires timing and never cancels a vocabulary miss", () => 
   assert.equal(ctx.wrong, 1);
   assert.equal(ctx.lives, 2);
   assert.equal(ctx.win, false);
+});
+test("Casa quotes and replays before taking coins, including swaps and blocked purchases", () => {
+  for (const [i, cost] of [3, 5, 7, 5].entries()) {
+    const { ctx, d, scene, heard, addCoin, step } = start();
+    const tap = (x, y) => scene.down({ x, y }),
+      show = () => tap(236, 868);
+    const choose = (v) => tap(v % 2 ? 470 : 250, v < 2 ? 520 : 618);
+    const phrase = [
+      "Tres monedas",
+      "Cinco monedas",
+      "Siete monedas",
+      "Cinco monedas",
+    ][i];
+    show();
+    choose(i);
+    choose(i);
+    assert(d().shop && d().coins === 0 && !d().chart && !d().reserve);
+    ctx.lives = 2;
+    addCoin(12);
+    choose((i + 1) % 4);
+    choose(i);
+    assert.equal(heard.at(-1), phrase);
+    const before = heard.length;
+    tap(177, 425);
+    assert.equal(heard.length, before + 1);
+    assert.equal(heard.at(-1), phrase);
+    assert.equal(d().coins, 12);
+    tap(30, 512);
+    assert(!d().shop);
+    show();
+    choose(i);
+    assert.equal(d().coins, 12);
+    const time = d().elapsed;
+    step(5);
+    assert(d().elapsed > time);
+    choose(i);
+    assert(!d().shop);
+    assert.equal(d().coins, 12 - cost);
+    assert.equal(ctx.extraCoins, 12 - cost);
+    assert.equal(ctx.lives, i === 0 ? 3 : 2);
+    assert.equal(d().chart, i === 1);
+    assert.equal(d().reserve, ["", "", "llave", "escudo"][i]);
+    show();
+    choose(i);
+    choose(i);
+    assert.equal(d().coins, 12 - cost);
+    assert.equal(ctx.correct + ctx.wrong, 0);
+    if (i === 3) {
+      tap(485, 868);
+      tap(360, 624);
+      assert(d().inv > 5.9 && !d().reserve);
+    }
+  }
+});
+test("Fourth descent calls Alto before five, only a timed jump opens the coin current", () => {
+  for (let w = 0; w < 8; w++)
+    for (let n = 0; n < 4; n++)
+      for (const respond of [false, true]) {
+        const { P, ctx, d, dir, step, held, heard, scene } = start(w, n);
+        P.x = 1380;
+        dir("down");
+        let frames = 0;
+        for (let j = 0; j < 600 && !d().sky && d().chain < 5; j++) {
+          held.clear();
+          const delta = d().practiceX - P.x;
+          if (Math.abs(delta) > 18) held.add(delta < 0 ? "left" : "right");
+          if (d().highCue) {
+            assert.equal(d().chain, 4);
+            if (++frames === 15 && respond) scene.down({ x: 371, y: 392 });
+          }
+          step();
+        }
+        const tag = JSON.stringify([w, n, respond, d().x, d().chain, frames]);
+        assert(frames >= 24, tag);
+        assert.equal(d().chain, 5, tag);
+        assert.equal(!!d().sky, respond, tag);
+        assert.deepEqual(
+          heard
+            .filter((x) =>
+              ["uno", "dos", "tres", "cuatro", "¡Alto!", "cinco"].includes(x),
+            )
+            .slice(-6),
+          ["uno", "dos", "tres", "cuatro", "¡Alto!", "cinco"],
+          tag,
+        );
+        assert.equal(ctx.wrong + ctx.correct, 0);
+        if (respond) {
+          held.clear();
+          held.add("right");
+          step(152);
+          assert.equal(
+            d().skyTaken,
+            12,
+            tag + " " + d().x + " " + d().skyTaken,
+          );
+          assert.equal(ctx.wrong + ctx.correct, 0);
+        }
+      }
 });

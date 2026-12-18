@@ -21,6 +21,7 @@ import { mission, onSurge, tier } from "./review";
  * Original art, drawn as vectors (no Nintendo characters or assets).
  */
 import {
+  type Look,
   PAL,
   backdrop,
   card,
@@ -67,6 +68,13 @@ const flags = [
   "perseguidor",
 ];
 const modes = ["pan", "mapa", "llave", "escudo"];
+const merchant: Look = {
+  style: "bun",
+  hair: "#40253b",
+  skin: "#bb7550",
+  robe: "#188c83",
+};
+const effects = ["+1 vida", "Secretos", "Abrir paso", "6 s"];
 const prices = [3, 5, 7, 5];
 const priceCalls = [V.avThree, V.avFive, V.avSeven, V.avFive];
 const look = () =>
@@ -776,21 +784,35 @@ export const aventura: GameDef = mission(
         found = 0,
         chart = false;
       const stash = new Set<number>();
+      let quote = -1;
+      function unavailable(i: number) {
+        if (i === 0 && ctx.lives >= 3) return "Salud completa";
+        if (i === 1 && chart) return "Ya tienes mapa";
+        if (i >= 2 && reserve) return "Bolsa llena";
+        return coinsGot < prices[i] ? "Faltan monedas" : "";
+      }
+      function offer(i: number) {
+        quote = i;
+        heard(priceCalls[i]);
+        ctx.sfx("flip");
+      }
       function buy(i: number) {
         if (i < 0 || i >= 4) return;
-        heard(priceCalls[i]);
-        call(modes[i] + " · " + prices[i]);
-        if (
-          (i === 0 && ctx.lives >= 3) ||
-          (i === 1 && chart) ||
-          (i >= 2 && reserve) ||
-          !pay(prices[i])
-        )
+        const reason = unavailable(i);
+        if (reason) {
+          ctx.fx.popup(360, 390, reason, "#ffa878");
+          ctx.sfx("pop");
           return;
+        }
+        if (!pay(prices[i])) return;
+        if (!shop) heard(priceCalls[i]);
+        ctx.fx.burst(P.x - cam, P.y - 46, "#ffcb50", 36);
+        call(modes[i] + " · " + effects[i]);
         if (i === 0) ctx.lives++;
         else if (i === 1) chart = true;
         else reserve = modes[i];
         shop = false;
+        quote = -1;
         ctx.sfx("good");
       }
       let pace = 0,
@@ -1020,6 +1042,13 @@ export const aventura: GameDef = mission(
           chase.leap();
           return;
         }
+        // A fresh jump during the fourth descent primes the next impact.
+        if (highCue && !P.on && chain === 4 && !highReady) {
+          highReady = true;
+          ctx.sfx("flip");
+          ctx.fx.burst(P.x - cam, P.y - 36, "#6ffff4", 22);
+          return;
+        }
         if (!P.on && gear === "botas" && boostJump > 0) {
           boostJump = 0;
           P.vy = -880;
@@ -1170,7 +1199,9 @@ export const aventura: GameDef = mission(
         practice = 0,
         practiceX = 1380,
         practiceLock = false,
-        signHigh = 0;
+        highCue = false,
+        highReady = false,
+        skyTaken = 0;
       const gearDrops = lev.gates.map((g, i) => ({
         x: (g.c0 + 1) * TS,
         kind: (world + n + i + 2) % 4,
@@ -1192,16 +1223,22 @@ export const aventura: GameDef = mission(
           heard(counts[chain]);
           call(counts[chain]);
         }
+        const launch = chain === 5 && highReady;
         if (chain === 5) {
+          highCue = highReady = false;
           addCoin(5);
-          skyStart = P.x - 104;
-          sky = 3;
-          skyChests = 0;
-          signHigh = 0.48;
-          ctx.fx.confetti(720);
+          if (launch) {
+            skyStart = P.x + 76;
+            sky = 3;
+            skyTaken = skyChests = 0;
+            ctx.fx.burst(P.x - cam, P.y, "#ffd454", 72);
+            ctx.fx.confetti(720);
+            ctx.sfx("win");
+          }
         }
-        P.vy =
-          chain >= 5
+        P.vy = launch
+          ? -Math.sqrt(2 * GRAV * Math.max(156, P.y - 344))
+          : chain >= 5
             ? -1240
             : chain >= 3
               ? -1020
@@ -1602,7 +1639,10 @@ export const aventura: GameDef = mission(
             solve(g, P.x, P.y);
             gi++;
           }
-          if (P.on) chain = 0;
+          if (P.on) {
+            chain = 0;
+            highCue = highReady = false;
+          }
           for (const drop of gearDrops) {
             if (
               !drop.taken &&
@@ -1860,6 +1900,20 @@ export const aventura: GameDef = mission(
             P.vy = Math.min(P.vy, 156);
           }
           if (bird > 0 && !P.on && P.y > 435) P.vy = Math.min(P.vy, -130);
+          // Give the call room before contact, even at higher world speeds.
+          if (highCue && !slam && P.vy > 0)
+            P.vy = Math.min(P.vy, 275 / Math.max(1, ctx.speed));
+          // Steer into the current or drop back to the springs for the eighth hit.
+          if (
+            sky > 0 &&
+            !slam &&
+            P.x > skyStart + 28 &&
+            P.x < skyStart + 790 &&
+            P.y >= 320 &&
+            P.y < 405 &&
+            ax > 0
+          )
+            P.vy = Math.min(P.vy, 20);
           P.vy = Math.min(P.vy, 1500);
 
           // ---- move X
@@ -1929,6 +1983,9 @@ export const aventura: GameDef = mission(
               if (lift.kind === 1 && !lift.t) lift.t = 0.01;
             }
           if (
+            // The spring pad and wind surface share y=644. Let the pad
+            // consume a descending impact before treating water as ground.
+            !practice &&
             gust > 0 &&
             theme === "water" &&
             P.vy >= 0 &&
@@ -1952,8 +2009,8 @@ export const aventura: GameDef = mission(
             P.on = true;
           }
           P.y = ny;
-          if (signHigh > 0 && (signHigh -= dt) <= 0) {
-            call("¡alto!");
+          if (chain === 4 && !P.on && P.vy >= 0 && !highCue) {
+            highCue = true;
             heard(V.avHigh);
           }
           if (practice) {
@@ -1978,13 +2035,20 @@ export const aventura: GameDef = mission(
           if (P.on && sky > 0) sky = 0;
           if (sky > 0) {
             sky -= dt;
-            if (P.y < 440 && Math.abs(P.x - skyStart) < 960) {
-              const token = Math.floor((P.x - skyStart) / 67);
+            if (P.y > 278 && P.y < 422 && Math.abs(P.x - skyStart) < 960) {
+              const token = Math.round((P.x - skyStart) / 67);
               if (token >= 0 && token < 12 && !(skyChests & (1 << token))) {
                 skyChests |= 1 << token;
+                skyTaken++;
+                ctx.fx.burst(skyStart + token * 67 - cam, 332, "#ffdc58", 10);
                 addCoin(2);
                 points += 200;
-                ctx.sfx("good");
+                if (skyTaken === 12) {
+                  points += 1000;
+                  ctx.fx.burst(P.x - cam, P.y - 44, "#6bfff7", 68);
+                  ctx.fx.confetti(720);
+                  ctx.sfx("win");
+                } else ctx.sfx("good");
               }
             }
           }
@@ -2963,10 +3027,58 @@ export const aventura: GameDef = mission(
             g.lineTo(P.x - cam - 23 * P.face, P.y - 19);
             g.fill();
           }
-          if (sky > 0)
-            for (let i = 0; i < 12; i++)
-              if (!(skyChests & (1 << i)))
-                label("◉", skyStart + i * 67 - cam, 332);
+          if (highCue && !shop && !wheel && !bag) {
+            const x = clamp(P.x - cam, 128, 592);
+            g.fillStyle = highReady ? "#00685d" : "#13233a";
+            rr(g, x - 113, 294, 226, 57, 18);
+            g.fill();
+            g.lineWidth = 3;
+            g.strokeStyle = highReady ? "#88fff1" : "#ffc958";
+            g.stroke();
+            label(highReady ? "✓ ¡Alto!" : "¡Alto!  ↑ Saltar", x, 322);
+          }
+          if (sky > 0) {
+            const left = skyStart - cam;
+            g.fillStyle = "#74f9ff40";
+            rr(g, left - 34, 345, 812, 22, 11);
+            g.fill();
+            for (let i = 0; i < 12; i++) {
+              const x = left + i * 67;
+              if (x < -32 || x > 752 || skyChests & (1 << i)) continue;
+              const w = 6 + 12 * Math.abs(Math.cos(t * 6 + i * 0.42)),
+                y = 328 + 6 * Math.sin(t * 5 + i);
+              g.fillStyle = "#ad5615";
+              g.beginPath();
+              g.ellipse(x, y + 4, w, 21, 0, 0, Math.PI * 2);
+              g.fill();
+              g.fillStyle = "#ffca35";
+              g.beginPath();
+              g.ellipse(x, y, w, 20, 0, 0, Math.PI * 2);
+              g.fill();
+              g.strokeStyle = "#fff1a0";
+              g.lineWidth = 3;
+              g.stroke();
+              g.fillStyle = "#fffadc";
+              g.fillRect(x - w * 0.46, y - 11, 4, 12);
+            }
+            g.fillStyle = skyTaken === 12 ? "#00554b" : "#132845";
+            rr(g, 235, 443, 250, 55, 22);
+            g.fill();
+            g.strokeStyle = "#ffd767";
+            g.lineWidth = 3;
+            g.stroke();
+            label(
+              skyTaken === 12
+                ? "12 / 12   +1000 pts"
+                : "→   " + skyTaken + " / 12",
+              360,
+              470,
+            );
+            for (let i = 0; i < 12; i++) {
+              g.fillStyle = i < skyTaken ? "#ffdf61" : "#587486";
+              g.fillRect(254 + i * 18, 504, 14, 6);
+            }
+          }
           if (bird > 0) {
             g.strokeStyle = "#fff";
             g.lineWidth = 10;
@@ -3098,7 +3210,11 @@ export const aventura: GameDef = mission(
           label(
             gear +
               "  " +
-              (reserve ? "↓ " + reserve : coinsGot >= 5 ? "↓ pan" : ""),
+              (reserve
+                ? "↓ " + reserve
+                : coinsGot >= prices[0] && ctx.lives < 3
+                  ? "↓ pan"
+                  : ""),
             355,
             218,
           );
@@ -3198,7 +3314,7 @@ export const aventura: GameDef = mission(
               " s" +
               (remix === 3 ? " · " + total + "/" + coinGoal : ""),
             360,
-            remix ? 244 : 291,
+            remix || highCue || sky > 0 ? 244 : 291,
           );
           if (placement && P.win > 0)
             label("Récord · " + placement + " / 3", 360, 378);
@@ -3253,29 +3369,58 @@ export const aventura: GameDef = mission(
               );
             }
           if (shop) {
-            g.fillStyle = "#713922";
-            rr(g, 150, 432, 420, 237, 28);
+            g.fillStyle = "#311e2cf5";
+            rr(g, 114, 341, 492, 337, 28);
             g.fill();
-            g.fillStyle = "#d56a37";
-            g.beginPath();
-            g.moveTo(125, 450);
-            g.lineTo(360, 335);
-            g.lineTo(595, 450);
+            g.strokeStyle = "#fbb762";
+            g.lineWidth = 4;
+            g.stroke();
+            g.fillStyle = "#84412e";
+            rr(g, 120, 346, 480, 46, 18);
             g.fill();
-            label("casa · " + coinsGot + " ◉", 360, 416);
-          }
-          if (shop)
-            for (let i = 0; i < 4; i++)
-              button(
-                modes[i] + " · " + prices[i],
-                i % 2 ? 451 : 269,
-                i < 2 ? 514 : 614,
-                170,
-                coinsGot >= prices[i],
+            for (let j = 0; j < 10; j++) {
+              g.fillStyle = j % 2 ? "#ffe6aa" : "#d75543";
+              rr(g, 120 + j * 48, 340, 48, 39, 10);
+              g.fill();
+            }
+            person(g, 177, 478, 0.73, merchant, t);
+            label(
+              quote < 0
+                ? "Casa · " + coinsGot + " ◉"
+                : modes[quote] + " · " + priceCalls[quote],
+              392,
+              411,
+            );
+            label(
+              quote < 0
+                ? "Toca para oír el precio"
+                : unavailable(quote) || "Toca otra vez para comprar",
+              392,
+              449,
+            );
+            for (let i = 0; i < 4; i++) {
+              const x = i % 2 ? 470 : 250,
+                y = i < 2 ? 520 : 618;
+              const selected = quote === i;
+              g.fillStyle = selected
+                ? unavailable(i)
+                  ? "#843632"
+                  : "#036b68"
+                : "#112944";
+              rr(g, x - 103, y - 43, 206, 86, 16);
+              g.fill();
+              g.lineWidth = selected ? 4 : 2;
+              g.strokeStyle = selected ? "#ffe277" : "#6eadb7";
+              g.stroke();
+              label(
+                selected ? modes[i] + " · " + prices[i] + " ◉" : modes[i],
+                x,
+                y - 15,
               );
+              label(effects[i], x, y + 16);
+            }
+          }
           if (bag) button("usar · " + (reserve || "—"), 360, 624, 219);
-
-          // hud bits
           txt(g, `◉ ${coinsGot}`, 60, 214, {
             size: 28,
             color: "#fff",
@@ -3297,7 +3442,7 @@ export const aventura: GameDef = mission(
                 align: "right",
               },
             );
-          if (banner > 0)
+          if (banner > 0 && !shop)
             txt(g, levelName(world, n), 360, 330, {
               size: 36,
               color: "#fff",
@@ -3320,14 +3465,25 @@ export const aventura: GameDef = mission(
             shop = i === 0 && !shop;
             wheel = i === 1 && !wheel;
             bag = i === 2 && !bag;
-            if (shop) heard(V.avFive);
+            quote = -1;
             if (bag && reserve) heard(stock[wardrobe.indexOf(reserve)]);
             return;
           }
           if (shop) {
-            if (p.y > 462 && p.y < 670)
-              buy((p.x < 360 ? 0 : 1) + (p.y >= 564 ? 2 : 0));
-            else shop = false;
+            const col = p.x < 360 ? 0 : 1,
+              row = p.y < 569 ? 0 : 1;
+            if (
+              Math.abs(p.x - (250 + 220 * col)) <= 108 &&
+              Math.abs(p.y - (520 + 98 * row)) <= 47
+            ) {
+              const i = col + 2 * row;
+              if (quote === i) buy(i);
+              else offer(i);
+            } else if (p.y >= 340 && p.y < 472 && quote >= 0) offer(quote);
+            else if (p.x < 114 || p.x > 606 || p.y < 340 || p.y > 678) {
+              shop = false;
+              quote = -1;
+            }
             return;
           }
           if (wheel) {
@@ -3409,9 +3565,14 @@ export const aventura: GameDef = mission(
           swarm,
           bird,
           sky,
+          highCue,
+          highReady,
+          skyTaken,
           vault,
           found,
           shop,
+          quote,
+          chart,
           bag,
           wheel,
           guardian,
