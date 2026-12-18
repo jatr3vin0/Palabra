@@ -1206,3 +1206,38 @@ A picture tap now marks the chosen crystal and runs into casting position when n
 The revealed waterfall requires walking to the opening. Tap a destination inside to chase the three calls. The six-coin spring reward, timeout and return preserve an outside jewel, a stronger freeze and the original water clearance. Tests cover walking in, finishing and returning across all levels, with a separate timeout case.
 
 All 11 model groups passed, including 100 route runs, 40 starting positions and 280 upper-ledge approaches. Both browsers passed 200 synthetic input scenarios including 40 intentional one-life retries. The three campaign seeds cleared 60/60 without wrong answers. Level one took 58–62 simulated seconds. The real-time bot finished 3/3 in 59 seconds with three lives and no page errors. The initial standalone landscape probe tapped sky above the crystal. The revised check uses the scaled gem centers and tests empty sky separately. Desktop and portrait and landscape WebKit checks cover target playback, casting, level ten and retry. These tests do not establish physical phone feel or pronunciation.
+
+## El Túnel de Palabras · ten routes
+
+The second half reused the opening five shapes. The tunnel name and the starting ship could disappear behind the introduction. The original wide rendering stretched the ship, and a reward label left the player guessing whether they had earned ammunition or more guns.
+
+The new layouts retain the first five rails and the distinction between hazard damage and a wrong cargo choice. The name sits below the rim. The ship points along its actual firing rail, with its proportions independent of the width of the playfield. The smaller reward banner names the bonus. Correct venting still earns 14 seconds of spread. Only named fuel reloads the clear.
+
+| Level | Route and attack | Extra reward for a correct vent or fuel hit |
+| --- | --- | --- |
+| 6 | La estrella alternates attacks at points and valleys | Five firing lanes for six seconds |
+| 7 | El puente has two ends with converging attackers | Six seconds of faster steering. Reach the marked end for a shield and a coin |
+| 8 | Escudo sends paired attacks across the crest | Two armor hits, separate from a streak shield |
+| 9 | ¡El corazón! mirrors waves across its two lobes | Restore a life or bank one protective hit at full health |
+| 10 | El sol rotates under the player while enemies spiral outward | A flash burns spikes and slows approaching hostiles by half for six seconds. Cargo retains normal speed |
+
+Reused five existing spoken lines listed in the table. No new narration. The number gate remains a choice to enter a harder well inside this run. It cannot skip an expedition guardian or change another game's unlocks.
+
+### Evidence by request in the 320-item list
+
+| Item | Focused check |
+| --- | --- |
+| 1 | Zap and thorn warning windows, damage and lane escape, reflected flippers and distinct tanker children |
+| 2 | Separate steering and hold inputs, early discharge prevention, wrong fuel debit and same-word refill. Flare and vent cannot refund a clear |
+| 3 | Long and short spikes compared on ten routes. Restart and safe completion after a collision |
+| 4 | Direction changes, grace expiry and point-blank defense. Escape by lap or full crossing on each route |
+| 5 | Every rim stop on every shape, including moving stops at their live coordinates. The first test used stale positions on the rotating sun |
+| 6 | Side beams preserve protected cargo. A center shot loses points and releases an electrical hazard. Safe arrival restores a life |
+| 7 | Timed three-rail fire and both open edges. Separate star, bridge, armor, healing, reserve and solar assertions. Wrong choices grant none |
+| 8 | Each eligible number and destination announcement, increased credit requirement and completion after every warp. Damage, spent clears and late levels prevent warps |
+
+The 19 groups in `check-tunel-physics.cjs` include injected hazard states. The browser script `check-tunel.cjs` uses pointer events. All 100 scenarios passed across Chromium and WebKit, including 40 deliberate mistakes followed by recovery. All 60 campaign runs ended with the guardian defeated, 312 total credits and no wrong answers. Level one took 58–59 simulated seconds.
+
+Run `node scripts/qa/check-tunel-preview.cjs path/to/Palabra-Arcade.html` with Playwright available. The packaged check passed 30 combinations of well, desktop Chromium and portrait or landscape WebKit. It verifies the actual audio buffer starts for the well and first target, a successful vent with one credit, and a retry on level ten in each layout. The clip audit found all 1,057 required entries. These are browser checks. Physical phone responsiveness and human assessment of pronunciation are still open.
+
+The level-one real-time bot finished 3/3 in 57 seconds with three lives and no page errors. The static build passed with ALLOW_MISSING_VOICE=1. The source diagnostic filter was empty. The full type check still reports errors outside src in qa-tmp.

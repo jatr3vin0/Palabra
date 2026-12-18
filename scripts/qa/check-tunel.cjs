@@ -45,9 +45,14 @@ async function scenario({ level, mode }) {
     await new Promise((r) => requestAnimationFrame(r));
   const box = canvas.getBoundingClientRect();
   canvas.setPointerCapture = () => {};
-  function snap(id) {
-    if (![1, 6, 10].includes(level) || shots[id]) return;
+  async function snap(id) {
+    if (shots[id]) return;
     g.setTransform(e.scale * e.dpr, 0, 0, e.scale * e.dpr, 0, 0);
+    s.draw(g);
+    // The first draw can start an asynchronous pictogram-sheet decode.
+    await new Promise((resolve) =>
+      requestAnimationFrame(() => requestAnimationFrame(resolve)),
+    );
     s.draw(g);
     shots[id] = canvas.toDataURL("image/jpeg", 0.87).split(",")[1];
   }
@@ -95,11 +100,24 @@ async function scenario({ level, mode }) {
   }
 
   tick(9);
-  snap("start");
+  await snap("start");
   const lives = c.lives;
   const steer = (q) => tap(q.x, q.y);
   const focus = () => steer(d().markers[d().correct]);
   const fuel = (i) => steer(d().positions[d().ports[i]]);
+  const wells = [
+    "El círculo",
+    "La uve",
+    "El cuadrado",
+    "El triángulo",
+    "El lazo",
+    "La estrella",
+    "El puente",
+    "Escudo",
+    "¡El corazón!",
+    "El sol",
+  ];
+  check(d().shape === level - 1 && d().well === wells[level - 1], "well");
   if (mode === "hold" || mode === "fuel") {
     fire("down", 360, 925);
     tick(20);
@@ -110,7 +128,7 @@ async function scenario({ level, mode }) {
     until(() => d().task === "fuel", 240);
     const word = d().word;
     until(() => d().wait > 1.1);
-    snap("fuel");
+    await snap("fuel");
     if (mode === "fuel") {
       fuel(1 - d().correct);
       until(() => c.wrong > 0, 190);
@@ -147,17 +165,39 @@ async function scenario({ level, mode }) {
       steer(d().markers[1 - d().correct]);
       until(() => c.wrong === 1, 260);
       check(!c.progress && c.lives === lives - 1, "bad vent");
-      snap("wrong");
+      await snap("wrong");
       until(() => d().task === "vent", 240);
       check(d().word === word, "repeat vent");
     }
-    snap("vent");
+    await snap("vent");
     focus();
     until(() => c.progress === 1, 240);
     check(d().split > 12 && d().charges === 1, "triple");
     until(() => new Set(d().shots).size >= 3, 100);
     check(new Set(d().shots).size >= 3, "three unique lanes");
-    snap("triple");
+    await snap("triple");
+    if (level === 6) until(() => new Set(d().shots).size === 5, 100);
+    if (level === 7) {
+      const end = d().bridgeEnd;
+      check(end === 0 || end === d().n - 1, "crossing target");
+      const coins = c.extraCoins;
+      steer(d().positions[end]);
+      until(() => d().bridgeEnd === -1, 90);
+      check(
+        d().shield &&
+          c.extraCoins === coins + 1 &&
+          Math.abs(d().lane - end) < 0.1,
+        "turbo crossing",
+      );
+      await snap("bridge");
+    }
+    if (level === 8) check(d().armor === 2, "armor");
+    if (level === 9) check(d().medic || c.lives === lives, "heart");
+    if (level === 10) check(d().solar > 0 && d().powerTime > 5, "solar");
+    check(
+      c.progress === 1 && c.wrong === Number(mode === "retry"),
+      "power grade",
+    );
   }
   return {
     shots,
@@ -167,6 +207,9 @@ async function scenario({ level, mode }) {
     wrong: c.wrong,
     lives: c.lives,
     reloads: d().reloads,
+    well: d().well,
+    rails: d().n,
+    powerTime: d().powerTime,
     split: d().split,
   };
 }

@@ -1,7 +1,7 @@
 import { onInterrupt } from "./interrupt";
 import { horizon } from "./horizons";
 import { onSurge } from "./surge";
-import { guided } from "./coach";
+import { guided, powerName } from "./coach";
 import { T } from "../spoken";
 import type { GameCtx, GameDef, Round, Pt } from "../engine";
 import { clamp } from "../draw";
@@ -25,7 +25,7 @@ export const tunel: GameDef = {
     es: "Gira, ventila el conducto indicado y desciende sin tocar espinas.",
     en: "Rotate, vent the named lane and dive past the spikes.",
   },
-  make: (c) => guided(c, "tunel", () => descent(c, true)),
+  make: (c) => guided(c, "tunel", () => descent(c, true), true),
 };
 type Bug = {
   a: number;
@@ -48,10 +48,12 @@ type Bug = {
 };
 export function descent(c: GameCtx, radio = false) {
   c.manualEnd = true;
-  let l = (c as GameCtx & { level?: number }).level ?? 1,
-    shape = (l - 1) % 5,
-    n = [12, 13, 16, 15, 12][shape],
-    open = shape === 1,
+  // One continuous rail per outline. The bridge and V have physical ends.
+  const counts = [12, 13, 16, 15, 12, 10, 13, 14, 16, 16];
+  let l = clamp((c as GameCtx & { level?: number }).level ?? 1, 1, 10),
+    shape = l - 1,
+    n = counts[shape],
+    open = shape === 1 || shape === 6,
     full = 35 + l * 2;
   const names = [
       T.tubeCircle,
@@ -59,6 +61,11 @@ export function descent(c: GameCtx, radio = false) {
       T.tubeSquare,
       T.tubeTriangle,
       T.tubeTie,
+      T.starJade,
+      T.bridgeD,
+      T.blShield,
+      T.cmHeart,
+      T.sunT,
     ],
     nums = [
       "",
@@ -118,12 +125,54 @@ export function descent(c: GameCtx, radio = false) {
     immune = 0,
     flash = 0,
     kills = 0,
-    drag = false;
+    drag = false,
+    powerTime = 0,
+    armor = 0,
+    bridgeEnd = -1,
+    solar = 0,
+    medic = false;
+  const powers = [
+    "",
+    "",
+    "",
+    "",
+    "",
+    "★ ×5",
+    "⇆ TURBO",
+    "◆ ×2",
+    "♥ +1",
+    "☀ −50%",
+  ];
+  // Interpolate between the same vertices as the rendered rim. A pilot
+  // crossing a concavity stays on the wire instead of cutting across air.
+  const crestX = [
+      0, 0.46, 0.92, 0.92, 0.84, 0.63, 0.36, 0, -0.36, -0.63, -0.84, -0.92,
+      -0.92, -0.46,
+    ],
+    crestY = [
+      -1, -0.8, -0.7, -0.3, 0.14, 0.52, 0.8, 1, 0.8, 0.52, 0.14, -0.3, -0.7,
+      -0.8,
+    ],
+    heartX = [
+      0, 0.3, 0.68, 0.95, 1, 0.82, 0.55, 0.26, 0, -0.26, -0.55, -0.82, -1,
+      -0.95, -0.68, -0.3,
+    ],
+    heartY = [
+      -0.53, -0.9, -0.94, -0.7, -0.27, 0.1, 0.44, 0.74, 1, 0.74, 0.44, 0.1,
+      -0.27, -0.7, -0.94, -0.9,
+    ];
+  const hub = 573;
+  const rotation = () => (shape === 9 ? 0.16 * age : 0);
+
   const wrap = (a: number) => (open ? clamp(a, 0, n - 1) : (a + n) % n);
   const diff = (a: number, b: number) =>
     open ? a - b : ((a - b + n * 1.5) % n) - n / 2;
   const angle = (a: number) =>
-    open ? (a / (n - 1) - 0.5) * 4.95 : (a * Math.PI * 2) / n;
+    shape === 6
+      ? (a / (n - 1) - 0.5) * 4
+      : open
+        ? (a / (n - 1) - 0.5) * 4.95
+        : (a * Math.PI * 2) / n + rotation();
   // Geometry consumers read these coordinates synchronously. Avoid allocating a point for every wire.
   const points = Array.from({ length: 32 }, () => ({ x: 0, y: 0 }));
   let cursor = 0;
@@ -138,10 +187,34 @@ export function descent(c: GameCtx, radio = false) {
       b = angle(a);
     let x = Math.sin(b),
       y = -Math.cos(b);
-    if (open) {
+    if (shape === 6) {
+      x = (2 * a) / (n - 1) - 1;
+      y = -0.94 + 1.64 * x * x;
+      return coords(360 + r * x, hub + (r - 44) * 0.84 * y - 44 * (1 - d));
+    }
+    if (shape >= 5) {
+      const i = Math.floor(a) % n,
+        j = (i + 1) % n,
+        f = a - Math.floor(a);
+      if (shape === 7 || shape === 8) {
+        const xs = shape === 7 ? crestX : heartX,
+          ys = shape === 7 ? crestY : heartY;
+        x = xs[i] + f * (xs[j] - xs[i]);
+        y = ys[i] + f * (ys[j] - ys[i]);
+      } else {
+        const u = angle(i),
+          v = angle(j),
+          dip = shape === 5 ? 0.56 : 0.76,
+          r1 = i % 2 ? dip : 1,
+          r2 = j % 2 ? dip : 1;
+        x = Math.sin(u) * r1 * (1 - f) + Math.sin(v) * r2 * f;
+        y = -Math.cos(u) * r1 * (1 - f) - Math.cos(v) * r2 * f;
+      }
+    }
+    if (shape === 1) {
       x = (2 * a) / (n - 1) - 1;
       y = 0.83 - 1.68 * Math.abs(x);
-      return coords(360 + r * x, 510 + 257 * d ** 1.6 * y - 44 * (1 - d));
+      return coords(360 + r * x, hub + 257 * d ** 1.6 * y - 44 * (1 - d));
     }
     if (shape === 2) {
       const scale = 0.91 / Math.max(Math.abs(x), Math.abs(y));
@@ -161,7 +234,7 @@ export function descent(c: GameCtx, radio = false) {
         0.18;
     }
     if (shape === 4) y *= 0.43 + Math.abs(x);
-    return coords(360 + r * x, 537 + 0.88 * r * y);
+    return coords(360 + r * x, hub + 0.76 * r * y);
   };
   function turn(p: Pt) {
     aimed = true;
@@ -174,14 +247,17 @@ export function descent(c: GameCtx, radio = false) {
           return;
         }
       }
+    let nearest = 35;
     for (const b of bugs)
       if (b.cargo && b.alive) {
         const q = point(b.a, b.d);
-        if (Math.hypot(p.x - q.x, p.y - q.y) < 35) {
+        const dist = Math.hypot(p.x - q.x, p.y - q.y);
+        if (dist < nearest) {
+          nearest = dist;
           target = b.a;
-          return;
         }
       }
+    if (nearest < 35) return;
     let best = Infinity;
     for (let i = 0; i < n; i++) {
       const q = point(i, 0.95),
@@ -270,9 +346,12 @@ export function descent(c: GameCtx, radio = false) {
       if (used || !clean || l > 8 || warp || dive >= 2.85) return;
       warp = true;
       l += 2;
-      shape = (l - 1) % 5;
-      n = [12, 13, 16, 15, 12][shape];
-      open = shape === 1;
+      powerTime = armor = solar = 0;
+      medic = false;
+      bridgeEnd = -1;
+      shape = l - 1;
+      n = counts[shape];
+      open = shape === 1 || shape === 6;
       full = 35 + l * 2;
       spikes.length = n;
       spikes.fill(0);
@@ -309,6 +388,17 @@ export function descent(c: GameCtx, radio = false) {
   function damage() {
     if (immune > 0) return;
     chain = 0;
+    if (armor > 0 || medic) {
+      const reserve = medic;
+      if (armor > 0) armor--;
+      else medic = false;
+      const p = point(lane, 1);
+      immune = 1.2;
+      c.fx.burst(p.x, p.y, "#84ffe6", 32);
+      c.fx.popup(p.x, p.y, reserve ? "−1 ♥" : "−1 ◆", "#b7fffc");
+      c.sfx("flip");
+      return;
+    }
     if (shield) {
       shield = false;
       immune = 1;
@@ -384,6 +474,47 @@ export function descent(c: GameCtx, radio = false) {
       }
     }
   }
+  function empower(k: number) {
+    const gun = task === "vent" ? "Triple fire" : "Reload";
+    if (shape < 5) {
+      powerName(c, gun);
+      return;
+    }
+    powerTime = 6;
+    if (shape === 6) bridgeEnd = k < n / 2 ? n - 1 : 0;
+    if (shape === 7) armor = 2;
+    if (shape === 8) {
+      if (c.lives < (stats.maxLives ?? 3)) c.lives++;
+      else medic = true;
+    }
+    if (shape === 9) {
+      solar = 1;
+      for (let i = 0; i < n; i++) {
+        if (spikes[i]) {
+          const p = point(i, spikes[i]);
+          c.fx.burst(p.x, p.y, "#ffe78a", 12);
+        }
+        spikes[i] = 0;
+      }
+    }
+    const gift =
+      shape === 5
+        ? "5 beams"
+        : shape === 6
+          ? "Turbo"
+          : shape === 7
+            ? "Armor ×2"
+            : shape === 8
+              ? medic
+                ? "Reserve"
+                : "+1 life"
+              : "Solar slow";
+    powerName(
+      c,
+      shape === 5 && task === "vent" ? gift + " · 6 s" : gun + " + " + gift,
+    );
+    c.fx.popup(360, hub - 65, powers[shape], "#ffec8a");
+  }
   function collect(i: number, k: number) {
     if (!vent) return;
     const w = vent.target,
@@ -395,11 +526,12 @@ export function descent(c: GameCtx, radio = false) {
     }
     if (ok) {
       previous = vent;
+      empower(k);
       immune = 1.5;
       spikes[k] = 0;
       if (task === "vent") {
         split = 14;
-        prize("×3 · 14 s", p.x, p.y);
+        prize(shape === 5 ? "×5 → ×3" : "×3 · 14 s", p.x, p.y);
       } else {
         charges = 1;
         reloads++;
@@ -493,6 +625,9 @@ export function descent(c: GameCtx, radio = false) {
     dt *= c.speed;
     t += dt;
     split -= dt;
+    powerTime = Math.max(0, powerTime - dt);
+    solar = Math.max(0, solar - dt);
+    if (!powerTime) bridgeEnd = -1;
     pursuit = 0;
     const prev = lane;
     if (c.held("down") || (firing && c.ptr.down)) {
@@ -507,7 +642,14 @@ export function descent(c: GameCtx, radio = false) {
       target = wrap(Math.round(lane) + v);
       aimed = true;
     }
-    lane = wrap(lane + clamp(diff(target, lane), -dt * 10, dt * 10));
+    const stride = dt * (shape === 6 && powerTime > 0 ? 17 : 10);
+    lane = wrap(lane + clamp(diff(target, lane), -stride, stride));
+    if (bridgeEnd >= 0 && Math.abs(bridgeEnd - lane) < 0.08) {
+      bridgeEnd = -1;
+      shield = true;
+      c.extraCoins++;
+      prize("+1 ◆", 360, hub);
+    }
     const k = wrap(Math.round(lane));
     if (dive) {
       dive += dt;
@@ -526,7 +668,23 @@ export function descent(c: GameCtx, radio = false) {
     coolant(dt, k);
     if (c.over) return;
     if (spawn < full && age > 1.18 + spawn * (1 - 0.024 * l)) {
-      const a = (spawn * 5 + Math.floor(spawn / 3) * 2 + l) % n;
+      const pair = Math.floor(spawn / 2);
+      // Star tips alternate with valleys, bridge attackers converge from
+      // the ends, shield and heart waves mirror, solar volleys spiral.
+      const a =
+        shape === 5
+          ? (spawn * 3) % n
+          : shape === 6
+            ? spawn % 2
+              ? n - 1 - (pair % 7)
+              : pair % 7
+            : shape === 7
+              ? wrap((spawn % 2 ? -1 : 1) * (1 + (pair % 7)))
+              : shape === 8
+                ? wrap((spawn % 2 ? -1 : 1) * ((pair * 3) % n))
+                : shape === 9
+                  ? (spawn * 3 + Math.floor(spawn / n)) % n
+                  : (spawn * 5 + Math.floor(spawn / 3) * 2 + l) % n;
       const m = create(
         bugs,
         a,
@@ -541,7 +699,7 @@ export function descent(c: GameCtx, radio = false) {
     }
     if (cool <= 0) {
       cool = 0.159;
-      const spread = split > 0 ? 1 : 0;
+      const spread = shape === 5 && powerTime > 0 ? 2 : split > 0 ? 1 : 0;
       // Even the open well's edge covers three distinct lanes.
       const center = open ? clamp(k, spread, n - 1 - spread) : k;
       for (let i = -spread; i <= spread; i++) {
@@ -556,7 +714,10 @@ export function descent(c: GameCtx, radio = false) {
         chase(m, dt, prev);
         continue;
       }
-      m.d = Math.min(1, m.d + dt * m.v);
+      m.d = Math.min(
+        1,
+        m.d + dt * m.v * (shape === 9 && powerTime > 0 && !m.cargo ? 0.5 : 1),
+      );
       if (m.cargo) {
         if (m.d >= 1) {
           if (m.kind === 5) {
@@ -677,7 +838,18 @@ export function descent(c: GameCtx, radio = false) {
     }
   }
 
+  // Keep actors and collectible art in proportion even when the wireframe
+  // expands to a wide viewport. Orient ships along the actual firing rail.
+  function bearing(a: number, aspect: number) {
+    const origin = point(a, 0),
+      rim = point(a, 1);
+    return Math.atan2((rim.x - origin.x) * aspect, origin.y - rim.y);
+  }
   function draw(g: G) {
+    const aspect = g.canvas.width / (0.72 * g.canvas.height) || 1;
+    const fit = clamp(Math.sqrt(aspect), 0.88, 1.32),
+      sx = fit / aspect;
+
     g.fillStyle = "#0a0c27";
     g.fillRect(0, 0, 720, 1000);
     horizon(g, c);
@@ -690,9 +862,9 @@ export function descent(c: GameCtx, radio = false) {
       line(
         g,
         360 + Math.cos(a) * r,
-        510 + Math.sin(a) * r,
+        hub + Math.sin(a) * r,
         360 + Math.cos(a) * (r + z * 11),
-        510 + Math.sin(a) * (r + z * 11),
+        hub + Math.sin(a) * (r + z * 11),
         ink,
         1 + z * 1.5,
       );
@@ -715,8 +887,8 @@ export function descent(c: GameCtx, radio = false) {
       line(g, w.x, w.y, z.x, z.y, "#131337", 12);
       line(g, w.x, w.y, z.x, z.y, ink, 4);
     }
-    ring(g, 360, open ? 510 : 537, 31 + 4 * Math.sin(t * 4), ink);
-    oval(g, 360, open ? 510 : 537, 25, 25, "#080b22");
+    ring(g, 360, hub, 31 + 4 * Math.sin(t * 4), ink);
+    oval(g, 360, hub, 25, 25, "#080b22");
 
     for (let i = 0; i < n; i++) {
       const a = point(i, 0),
@@ -776,22 +948,26 @@ export function descent(c: GameCtx, radio = false) {
       if (m.cargo) {
         const index = m.choice ?? m.cargo.options.indexOf(m.cargo.target);
         const item = m.cargo.options[index];
+        g.save();
+        g.translate(a.x, a.y);
+        g.scale(sx, fit);
         ring(
           g,
-          a.x,
-          a.y,
+          0,
+          0,
           38 + 3 * Math.sin(t * 7),
           m.kind === 5 ? "#62ffac" : "#ffe364",
         );
-        c.item(g, item, m.cargo.mode, a.x, a.y, 65);
+        c.item(g, item, m.cargo.mode, 0, 0, 65);
         label(
           g,
           m.kind === 5 ? "♥" : "✹",
-          a.x,
-          a.y - 48,
+          0,
+          -48,
           26,
           m.kind === 5 ? "#5ffdc2" : "#ffdf74",
         );
+        g.restore();
         continue;
       }
       if (m.timer && m.timer < 2) {
@@ -824,7 +1000,8 @@ export function descent(c: GameCtx, radio = false) {
       }
       g.save();
       g.translate(a.x, a.y);
-      g.rotate(angle(m.a) + 0.12 * Math.sin(t * 6 + m.a));
+      g.scale(sx, fit);
+      g.rotate(bearing(m.a, aspect) + 0.12 * Math.sin(t * 6 + m.a));
       const tint =
         m.kind === 1
           ? "#ffa037"
@@ -857,30 +1034,62 @@ export function descent(c: GameCtx, radio = false) {
     if (!dive)
       for (const s of rays) {
         const a = point(s.a, s.d);
+        const b = point(s.a, Math.min(1, s.d + 0.09)),
+          hot = shape === 5 && powerTime > 0;
+        line(
+          g,
+          b.x,
+          b.y,
+          a.x,
+          a.y,
+          hot ? "#ff934c99" : "#4deaff91",
+          hot ? 11 : 7,
+        );
+        line(g, b.x, b.y, a.x, a.y, hot ? "#fff785" : "#d5ffff", 3);
         oval(g, a.x, a.y, 6, 6, "#fffba5");
       }
     if (vent && task === "vent" && !dive)
       for (let i = 0; i < 2; i++) {
         const w = vent.options[i];
         const a = point(ports[i], 0.82);
+        g.save();
+        g.translate(a.x, a.y);
+        g.scale(sx, fit);
         c.item(
           g,
           w,
           vent.mode,
-          a.x,
-          a.y,
+          0,
+          0,
           92,
           highlights[+(c.hintOn && w === vent.target)],
         );
-        ring(g, a.x, a.y, 57, "#ffbd76", 1 - wait / 5.8);
+        ring(g, 0, 0, 57, "#ffbd76", 1 - wait / 5.8);
         if (ports[i] === last && hold > 0)
-          ring(g, a.x, a.y, 62, "#63fff8", hold / 0.42);
+          ring(g, 0, 0, 62, "#63fff8", hold / 0.42);
+        g.restore();
       }
-    if (flash > 0) ring(g, 360, 510, flash * 560, "#a6ffff");
+    if (flash > 0) ring(g, 360, hub, flash * 560, "#a6ffff");
+    if (solar > 0) {
+      g.globalAlpha = solar;
+      for (let i = 0; i < 16; i++) {
+        const a = point(i, 1 - solar),
+          b = point(i + 1, 1 - solar);
+        line(g, a.x, a.y, b.x, b.y, "#ffde57", 16 * solar);
+        line(g, a.x, a.y, b.x, b.y, "#fff9d4", 4);
+      }
+      g.globalAlpha = 1;
+    }
+    if (bridgeEnd >= 0) {
+      const p = point(bridgeEnd, 1);
+      ring(g, p.x, p.y, 26 + 5 * Math.sin(t * 8), "#ffdf5d");
+      label(g, "◆", p.x, p.y, 30, "#fff4a0");
+    }
     const p = point(lane, Math.max(0, 1 - dive / 3.3));
     g.save();
     g.translate(p.x, p.y);
-    g.rotate(angle(lane));
+    g.scale(sx, fit);
+    g.rotate(bearing(lane, aspect) + Math.PI);
     for (let j = -1; j <= 1; j += 2) {
       line(g, j * 18, 8, j * 25, 30 + 6 * Math.sin(t * 20), "#ff9048", 9);
       line(g, 0, 14, j * 34, -12, "#2466a1", 18);
@@ -890,14 +1099,58 @@ export function descent(c: GameCtx, radio = false) {
     oval(g, 0, -5, 13, 21, "#fbffff");
     oval(g, 0, -7, 8, 12, "#1482be");
     oval(g, -3, -11, 3, 6, "#fff");
+    if (armor > 0) {
+      for (let i = 0; i < armor; i++) {
+        const size = 44 + i * 8;
+        g.beginPath();
+        g.moveTo(0, -size);
+        g.lineTo(size * 0.84, -size * 0.61);
+        g.quadraticCurveTo(size * 0.84, size * 0.6, 0, size);
+        g.quadraticCurveTo(
+          -size * 0.84,
+          size * 0.6,
+          -size * 0.84,
+          -size * 0.61,
+        );
+        g.closePath();
+        g.fillStyle = "#56f5ed18";
+        g.fill();
+        g.lineWidth = 4;
+        g.strokeStyle = "#99ffdf";
+        g.stroke();
+      }
+    }
+    if (medic) label(g, "♥", 0, -39 - 4 * Math.sin(t * 8), 31, "#ff8ea5");
     if (immune > 0 || shield) ring(g, 0, 0, 42, "#fff");
     g.restore();
-    slab(g, 0, 149, 720, 51, "#141737", 12);
-    label(g, "✦  " + spawn + " / " + full, 182, 176);
-    label(g, names[shape], 540, 176);
+    slab(g, 0, 814, 720, 34, "#101535ef", 9);
+    label(g, "✦ " + spawn + " / " + full, 91, 831, 21);
+    label(g, names[shape], 360, 831, 23, ink);
+    if (shape === 7 && armor > 0)
+      label(g, "◆ ×" + armor, 614, 831, 22, "#9bfff1");
+    else if (medic) label(g, "♥ +1", 614, 831, 22, "#ff85ad");
+    else if (powerTime && shape !== 7 && shape !== 8)
+      label(
+        g,
+        powers[shape] + " · " + Math.ceil(powerTime),
+        614,
+        831,
+        20,
+        "#ffe887",
+      );
+    else if (shield) label(g, "◆", 614, 831, 23, "#98fff5");
     glass(g, 133, 854, 454, 127, firing ? "#814b2d" : "#222853", 26);
     const gate = dive && !used && clean && !warp && l < 9 && dive < 2.85;
-    if (split > 0) label(g, "×3 · " + Math.ceil(split), 70, 923, 22, "#7dfcfb");
+    if (split > 0)
+      label(
+        g,
+        (shape === 5 && powerTime ? "×5 · " : "×3 · ") +
+          Math.ceil(shape === 5 && powerTime ? powerTime : split),
+        70,
+        923,
+        22,
+        "#7dfcfb",
+      );
     label(g, chain + " ×", 649, 923);
     label(
       g,
@@ -983,6 +1236,12 @@ export function descent(c: GameCtx, radio = false) {
     dbg: () => ({
       t,
       shape,
+      well: names[shape],
+      powerTime,
+      armor,
+      medic,
+      bridgeEnd,
+      solar,
       split,
       shield,
       warp,

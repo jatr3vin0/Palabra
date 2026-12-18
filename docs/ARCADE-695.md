@@ -937,14 +937,14 @@ Each row refers to the batch size and original item number in the owner’s thre
 
 | Batch | Item | Initial finding | Current behavior and limits |
 | --- | --- | --- | --- |
-| 320 | 1 | Partial | Flippers change lanes and reflect at open ends. Tankers release two children in different lanes. Lightning electrifies the full rail after a 1.55-second warning and spikers lay destructible thorns. Radio gives priority to learning calls. |
-| 320 | 2 | Partial | Hold the bottom button or down arrow for 0.85 simulation seconds. The flare grants triple fire and protection without refunding a clear. Only the named center-beam fuel hit reloads it. While goals remain two fuel pictures compete. After the goal a single bonus fuel pickup repeats an earned word. |
-| 320 | 3 | Core found | The falling ship collides earlier with long spikes. A collision breaks the spike and restarts the dive with hazard damage. Hondo and corto show the difference. The clock follows the actual 3.2-second descent. |
-| 320 | 4 | Partial | Rim chasers allow a reaction window and call pursuit direction. A full lap, an end-to-end run on the open V, or a point-blank hit escapes the chase. Crossing another threat may still hurt. |
-| 320 | 5 | Core found | Five named geometries alter lane count, sightlines and edge behavior. The later five reuse these outlines with different campaign backgrounds, wave size, timing and color. The opening call and tenth well audio were checked. |
+| 320 | 1 | Partial | Flippers reverse at open ends. Tankers split into two distinct lanes. Lightning and thorn attacks show Spanish warnings for 1.55 simulation seconds. Word targets have audio priority. Later formations converge, mirror or spiral with the rail shape. |
+| 320 | 2 | Partial | Hold the charge control or down arrow for 0.85 simulation seconds. Only an aimed center shot hitting named fuel reloads a spent clear. A missed or wrong delivery repeats the word. Once the lesson is complete a single bonus pickup uses a previously earned word. The separate flare retains its protection and triple fire. |
+| 320 | 3 | Core found | Long spikes collide earlier than short spikes on all ten routes. Hondo and corto mark their depth. On impact the thorn breaks and the dive restarts. Hazard damage can consume a shield but never a word. The displayed clock follows the 3.2-second descent. |
+| 320 | 4 | Partial | Rim chasers announce direction changes when the radio is free. A point-blank hit, a full lap or an end-to-end run on either open well escapes the chase. Tested evasion on all ten routes and both direction requests. |
+| 320 | 5 | Core found | Ten named shapes with different rail layouts. The second half adds a star, open bridge, shield, heart and rotating sun. The bottom rim displays the shape. The standalone test checks all ten exact shape clips and first word clips in three layouts. |
 | 320 | 6 | Core found | Let the green heart reach the rim for health or a shield. Direct fire loses points and releases a Pulsar. Side fire cannot accidentally destroy the cargo. |
-| 320 | 7 | Partial | Stay centered on the named overheating rail for triple fire. Retained the existing longer 14-second power. Both ends of the open well now cover three distinct rails. |
-| 320 | 8 | Partial | A clean well with no clear opens a numbered gate for a harder well two positions ahead. It adds two graded deliveries, a fresh formation and further bonus coins in the same run. It does not unlock unrelated campaign progress. |
+| 320 | 7 | Partial | Park on the named vent for 14 seconds of three-rail fire, including at open ends. The star adds six seconds of five beams. The bridge rewards a fast crossing. The shield absorbs two impacts. The heart heals or banks protection. The sun clears spikes and slows hostiles for six seconds. |
+| 320 | 8 | Partial | A clean dive with the clear unused offers a spoken gate two wells ahead. All eight eligible gates change shape, add two graded deliveries with bonus coins and start the harder formation. A warp stays inside the run and preserves campaign saves. |
 
 ## Vuelo del Ángel · `vuelo`
 

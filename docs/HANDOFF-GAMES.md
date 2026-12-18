@@ -138,10 +138,10 @@ The transferred games aventura, carrera, deletrea, frases, parejas, conecta, ban
 | defensor | bot-pass | 3/3 in 82s · Rescue retry, ridge flight, mutant words and Pulso drops |
 | justa | bot-pass | 3/3 in 75s · Ordered egg flights, triple payout and rescue |
 | piramide | bot-pass | 3/3 in 67s · Dual peak goals, twin capture, serpent lures and disc tally across ten levels |
-| excava | bot-pass | 3/3 in 50s · Tapped routes, depth cues and bridge traps |
+| excava | bot-pass | 3/3 in 54s · Aimed pump, interrupted chase, timed food calls, 60 campaign wins |
 | hamburguesa | bot-pass | 3/3 in 52s · Ladder traps, moving contact and banked pepper |
 | pompas | bot-pass | 3/3 in 71s · Ordered moon jumps, ascent shield and color impacts |
-| arcoiris | bot-pass | 3/3 in 60s · Waterfall door, three-color vault and summit recovery |
+| arcoiris | bot-pass | 3/3 in 59s · Gem targeting, waterfall walk, summit recovery, 60 clean campaigns |
 | nieve | bot-pass | 3/3 in 77s · Faster stage banners, named ice cover and ride gate |
 | selva | bot-pass | 3/3 in 75s · Panel blasts, tracking turrets and a checkpoint rescue |
 | zona | bot-pass | 3/3 in 87s · Separate bomb sight, canyon warnings and station retries |
@@ -172,5 +172,5 @@ The transferred games aventura, carrera, deletrea, frases, parejas, conecta, ban
 | rayo | bot-pass | 3/3 in 54s · Battery locks, radio barrage, recovery and cargo gate |
 | campanas | bot-pass | 3/3 in 50s · Co-op call window, matching arms and owl quota |
 | modulo | bot-pass | 3/3 in 58s · Timed shutters, rear lane, surge retry and core |
-| tunel | bot-pass | 3/3 in 57s · Fuel reloads, pursuit, clean warp, 60 guardian finishes |
+| tunel | bot-pass | 3/3 in 57s · Ten routes, five new powers, 30 audio checks, 60 guardian finishes |
 | ciempies | bot-pass | 3/3 in 59s · Counted regrowth, bunker splits and final word gate |

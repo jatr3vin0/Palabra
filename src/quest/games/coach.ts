@@ -409,7 +409,7 @@ export function guided<S extends PanelScene>(
       // Let the spoken word lead. Accent the third consecutive match once.
       if (s.chain % 3 === 0 && !s.prize) c.sfx("win");
       // Keep the moving belts and the temple's two exit choices visible.
-      const compact = id === "excava" || id === "bandejas" || id === "deletrea";
+      const compact = id === "tunel" || id === "excava" || id === "bandejas" || id === "deletrea";
       s.prize = { name: rewards[id], age: 0, compact, at: compact ? 217 : y < 465 ? 718 : 318 };
     }
     if (!ok) {
