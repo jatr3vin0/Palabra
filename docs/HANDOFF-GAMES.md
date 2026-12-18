@@ -104,7 +104,7 @@ Any new spoken text (game `name`, `howto`, prompt strings) must go through the v
 
 [Historical upgrade review](ARCADE-695.md) · All 695 items indexed across 55 games. [Checks, adaptations and outstanding physical phone review](REVIEW-A-GAMES-REPORT.md).
 
-Follow-up on the historical lists · [Burbujas, retry feedback and directional speech](REVIEW-A-GAMES-REPORT.md#shared-recovery-display-and-burbujas-follow-up). All 550 recovery checks include the visible correction and the successful retry.
+Follow-up on the historical lists · [Burbujas, retry feedback, directional speech and Conecta bridges](REVIEW-A-GAMES-REPORT.md#shared-recovery-display-and-burbujas-follow-up). All 550 recovery checks include the visible correction and the successful retry.
 
 [A2 passport](ENGAGEMENT-A1.md#a2-follow-up--shared-passport) · All 55 games contribute to shared cards and miles. Checked all 550 stages on two browser layouts.
 

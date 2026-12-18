@@ -110,6 +110,15 @@ export function townGrid(c: GameCtx, look: Look): Scene {
     top = -1,
     spanAxis = 0,
     river = -1;
+  // Required river crossings can be repaired. Other districts grant one
+  // portable deck, independent of the one earned by a three-wire chain.
+  let collapse = 0,
+    debris = -1;
+  let lamp = 0,
+    armed = false,
+    spent = false,
+    broken = false,
+    sheltered = -1;
   let chain = 0,
     flash = 0,
     heat = 0,
@@ -246,6 +255,19 @@ export function townGrid(c: GameCtx, look: Look): Scene {
     route = plan.route;
     offsets = plan.offsets;
     bridge = plan.crossing;
+    collapse = 0;
+    armed = spent = broken = false;
+    sheltered = -1;
+    lamp = bridge >= 0 ? 0 : (chapter + board) % lines;
+    if (bridge < 0) {
+      for (let k = 0; k < lines; k++) {
+        const i = (lamp + k) % lines;
+        if (!offsets[i]) {
+          lamp = i;
+          break;
+        }
+      }
+    }
     paths = route.map(() => []);
     ends.fill(-1);
     owner.fill(-1);
@@ -315,6 +337,7 @@ export function townGrid(c: GameCtx, look: Look): Scene {
     scars.fill(-1);
   });
   function release(i: number, j: number) {
+    if (j === sheltered && i === lamp) sheltered = -1;
     if (j === span && owner[j] === i && top >= 0) clear(top);
     if (j === bridge && i === 0) upper = -1;
     else if (j === span && i === top) {
@@ -391,8 +414,39 @@ export function townGrid(c: GameCtx, look: Look): Scene {
     breakWire(h, j);
     message("Corto   ·   " + words[h].es + " + " + words[i].es);
   }
+  function spendBridge(j: number, crossing: boolean) {
+    spent = true;
+    armed = false;
+    if (!crossing) sheltered = j;
+    c.fx.burst(X(j), Y(j), "#6affe5", 34);
+    c.sfx("good");
+    // Insulate the chosen wire. The thermal reset also works on two-lane
+    // trunks where an extra crossing would conflict with the reserved lane.
+    heat = 0;
+    night = Math.max(0, night - 0.22);
+    message("Puente   ·   " + words[lamp].es + "   ·   ⚡ 0");
+  }
+  function snapBridge(i: number, j: number) {
+    if (bridge < 0) {
+      spent = true;
+      armed = false;
+    } else broken = true;
+    collapse = 0.64;
+    debris = j;
+    c.fx.burst(X(j), Y(j), "#ff7b49", 40);
+    c.sfx("bad");
+    message("Puente ×   ·   " + words[lamp].es);
+    c.say(words[lamp].es);
+    clear(i);
+    live = -1;
+    cut = true;
+    chain = 0;
+  }
   function energize(i: number, j: number) {
     live = -1;
+    const protectedLine = armed && i === lamp;
+    if (protectedLine)
+      spendBridge(paths[i][Math.floor(paths[i].length / 2)], false);
     if (!paid[i]) {
       paid[i] = 1;
       if (paired && held.size === 2) {
@@ -428,10 +482,12 @@ export function townGrid(c: GameCtx, look: Look): Scene {
       c.answer(true, X(j), Y(j), words[i]);
       night = Math.max(0, night - 0.17);
     }
-    heat = Math.min(
-      4,
-      heat + (previous === -1 || previous === groups[i] ? 1 : 1.6),
-    );
+    heat = protectedLine
+      ? 0
+      : Math.min(
+          4,
+          heat + (previous === -1 || previous === groups[i] ? 1 : 1.6),
+        );
     previous = groups[i];
     if (heat >= 4 && freeze <= 0) {
       heat = 0;
@@ -493,16 +549,21 @@ export function townGrid(c: GameCtx, look: Look): Scene {
       c.say(T.gridBlue);
       return;
     }
+    if (armed && i !== lamp && !held.size) {
+      snapBridge(i, j);
+      return;
+    }
     if (j === bridge || k === bridge) {
       if (i > 1 || Math.abs(j - k) !== (i === 0 ? axis : axis === 1 ? n : 1)) {
-        c.fx.burst(X(bridge), Y(bridge), "#ff7b49", 28);
-        message(guide);
-        c.say(words[0].es);
-        clear(i);
-        live = -1;
-        cut = true;
-        chain = 0;
+        snapBridge(i, bridge);
         return;
+      }
+      if (broken) {
+        collapse = 0;
+        broken = false;
+        c.fx.burst(X(bridge), Y(bridge), "#75e9dd", 22);
+        c.sfx("good");
+        message("Repara   ·   " + words[lamp].es);
       }
     }
     if (
@@ -538,7 +599,7 @@ export function townGrid(c: GameCtx, look: Look): Scene {
       const a = paths[h],
         ix = a.indexOf(j);
       if (
-        spare &&
+        (spare || (armed && i === lamp)) &&
         span < 0 &&
         !offsets[i] &&
         !offsets[h] &&
@@ -551,7 +612,8 @@ export function townGrid(c: GameCtx, look: Look): Scene {
         span = j;
         top = i;
         spanAxis = Math.abs(j - k);
-        spare = 0;
+        if (armed && i === lamp) spendBridge(j, true);
+        else spare = 0;
         needed++;
         c.fx.burst(X(j), Y(j), "#fff090", 22);
       } else {
@@ -573,6 +635,10 @@ export function townGrid(c: GameCtx, look: Look): Scene {
     const i = ends[j];
     if (i >= 0 && i < lines) {
       if (held.size && Array.from(held.values()).includes(i)) return;
+      if (armed && i !== lamp) {
+        snapBridge(i, j);
+        return;
+      }
       if (i === racer && claimed) stolen.fill(0);
       if (live === i && paths[i].length === 1) {
         c.say(words[i].es);
@@ -669,6 +735,7 @@ export function townGrid(c: GameCtx, look: Look): Scene {
     }
   }
   function update(dt: number) {
+    if (collapse > 0) collapse -= dt;
     if (wait > 0) {
       if (!cut || lines === 8) {
         const k = Math.min(lines - 1, Math.floor((lines * 1.18 - wait) / 1.18));
@@ -820,11 +887,11 @@ export function townGrid(c: GameCtx, look: Look): Scene {
     text(
       g,
       (spare ? "Puente +1" : "+" + bonus) + "   ◆ " + stormWins,
-      575,
+      514,
       205,
       22,
       glow,
-      189,
+      114,
     );
     g.fillStyle = "#354460";
     g.fillRect(43, 229, 630, 7);
@@ -874,6 +941,22 @@ export function townGrid(c: GameCtx, look: Look): Scene {
         }
       }
       if (h === -2 && j !== decoy) {
+        if ((chapter + board + j) % 2 === 0) {
+          plate(g, x, y + u * 0.32, u * 0.58, u * 0.12, "#0a2030", 9);
+          plate(g, x, y + u * 0.17, u * 0.14, u * 0.3, "#b58150", 4);
+          for (let layer = 0; layer < 3; layer++) {
+            const yy = y + u * (0.19 - layer * 0.16),
+              w = u * (0.34 - layer * 0.055);
+            g.fillStyle =
+              layer === 0 ? "#17604e" : layer === 1 ? "#2b9571" : "#59c38f";
+            g.beginPath();
+            g.moveTo(x - w, yy);
+            g.lineTo(x, yy - u * 0.3);
+            g.lineTo(x + w, yy);
+            g.fill();
+          }
+          continue;
+        }
         plate(g, x, y + 4, u * 0.6, u * 0.45, "#6e8799", 4);
         plate(g, x, y - u * 0.19, u * 0.74, u * 0.17, "#ad795d", 3);
         plate(g, x, y + u * 0.12, u * 0.17, u * 0.25, ink, 3);
@@ -899,8 +982,34 @@ export function townGrid(c: GameCtx, look: Look): Scene {
         if (source) {
           plate(g, x, y - u * 0.37, u * 0.57, 6, power[groups[i]], 2);
           if (offsets[i]) text(g, "×2", x, y + u * 0.29, u * 0.19, ink);
-          if (i === 0 && bridge >= 0)
-            text(g, "◆", x, y + u * 0.3, u * 0.2, blink ? ink : "#d18418");
+          if (i === lamp && (bridge >= 0 || !spent)) {
+            const lx = x + u * 0.32,
+              ly = y - u * 0.25;
+            g.fillStyle = blink ? "#fff48280" : "#ffb40044";
+            g.beginPath();
+            g.arc(
+              lx,
+              ly,
+              u * (0.19 + 0.042 * Math.sin(c.t * 9)),
+              0,
+              Math.PI * 2,
+            );
+            g.fill();
+            plate(g, lx, ly + u * 0.145, u * 0.055, u * 0.25, ink, 2);
+            plate(g, lx, ly + u * 0.268, u * 0.17, u * 0.042, ink, 2);
+            plate(g, lx, ly - u * 0.12, u * 0.28, u * 0.038, ink, 2);
+            plate(g, lx, ly - u * 0.154, u * 0.066, u * 0.07, ink, 2);
+            plate(g, lx, ly, u * 0.22, u * 0.24, ink, 4);
+            plate(
+              g,
+              lx,
+              ly,
+              u * 0.15,
+              u * 0.17,
+              blink ? "#fffa9b" : "#ed931b",
+              3,
+            );
+          }
         }
         if (!source && w.emoji) {
           c.item(g, w, "w2p", x, y - u * 0.09, u * 0.49);
@@ -933,16 +1042,37 @@ export function townGrid(c: GameCtx, look: Look): Scene {
       if (j === bridge || j === span) {
         plate(g, x, y, u * 0.88, u * 0.88, "#0c2031");
         const horizontal = (j === bridge ? axis : spanAxis) === 1;
-        plate(
-          g,
-          x,
-          y,
-          horizontal ? u * 0.94 : u * 0.41,
-          horizontal ? u * 0.41 : u * 0.94,
-          blink ? glow : "#c48645",
-          5,
-        );
-        if (j === bridge) text(g, horizontal ? "↔" : "↕", x, y, u * 0.34, ink);
+        if (j === bridge && broken) {
+          g.save();
+          g.translate(x, y);
+          if (!horizontal) g.rotate(Math.PI / 2);
+          for (let side = -1; side <= 1; side += 2) {
+            g.save();
+            g.translate(side * u * 0.44, 0);
+            g.rotate(-side * 0.65);
+            plate(g, -side * u * 0.135, 0, u * 0.31, u * 0.24, "#bd683c", 4);
+            g.restore();
+          }
+          g.restore();
+        } else
+          plate(
+            g,
+            x,
+            y,
+            horizontal ? u * 0.94 : u * 0.41,
+            horizontal ? u * 0.41 : u * 0.94,
+            blink ? glow : "#c48645",
+            5,
+          );
+        if (j === bridge)
+          text(
+            g,
+            broken ? "×" : horizontal ? "↔" : "↕",
+            x,
+            y,
+            u * 0.34,
+            broken ? "#ff553d" : ink,
+          );
       } else if (scar || dark) {
         const i = scar ? scars[j] : zone[j];
         if (scar) c.item(g, words[i], "w2e", x, y, u * 0.36);
@@ -1114,6 +1244,32 @@ export function townGrid(c: GameCtx, look: Look): Scene {
         power[groups[0]],
       );
     }
+    if (collapse > 0) {
+      const f = 1 - collapse / 0.64;
+      g.save();
+      g.translate(X(debris), Y(debris));
+      g.globalAlpha = 1 - f * f;
+      for (let k = 0; k < 8; k++) {
+        const vx = (k % 2 ? 1 : -1) * (0.3 + 0.22 * k);
+        g.save();
+        g.translate(u * vx * f, u * (2.3 * f * f - (0.6 + 0.16 * (k % 4)) * f));
+        g.rotate(vx * f * 5);
+        plate(g, 0, 0, u * 0.11, u * 0.36, k % 2 ? "#ffad52" : "#d0632d", 3);
+        plate(g, 0, -u * 0.13, u * 0.1, u * 0.04, "#ffe5a5", 2);
+        g.restore();
+      }
+      g.restore();
+    }
+    if (sheltered >= 0) {
+      const x = X(sheltered),
+        y = Y(sheltered);
+      g.lineWidth = 4;
+      g.strokeStyle = "#9affeb";
+      g.beginPath();
+      g.arc(x, y, u * 0.3, 0, Math.PI * 2);
+      g.stroke();
+      text(g, "ϟ", x, y, u * 0.37, paper);
+    }
     if (wait > 0 && parade >= 0) {
       const a = route[parade],
         k = Math.min(
@@ -1129,6 +1285,33 @@ export function townGrid(c: GameCtx, look: Look): Scene {
     for (let b = 0; b < n; b++)
       g.fillRect(40 + b * u, 900 - water + Math.sin(c.t * 3 + b) * 3, u, water);
     plate(g, 360, 950, 688, 88, ink, 17);
+    const button = wait <= 0 && (bridge >= 0 || !spent);
+    if (button) {
+      plate(
+        g,
+        593,
+        951,
+        202,
+        72,
+        broken ? "#913d27" : armed ? "#12674f" : "#235381",
+        12,
+      );
+      text(
+        g,
+        armed
+          ? "✓ " + words[lamp].es
+          : broken
+            ? "Puente ×"
+            : bridge >= 0
+              ? "♫ Puente"
+              : "Puente  ›",
+        593,
+        950,
+        27,
+        glow,
+        183,
+      );
+    }
     text(
       g,
       wait > 0
@@ -1144,10 +1327,11 @@ export function townGrid(c: GameCtx, look: Look): Scene {
           : noticeTime > 0
             ? notice
             : guide,
-      360,
+      button ? 256 : 360,
       932,
       24,
       hot ? "#ffa563" : paper,
+      button ? 445 : 650,
     );
     text(
       g,
@@ -1167,16 +1351,32 @@ export function townGrid(c: GameCtx, look: Look): Scene {
                     : "") +
                   "   " +
                   (live >= 0 ? words[live].es : ""),
-      360,
+      button ? 256 : 360,
       968,
       21,
       glow,
+      button ? 445 : 650,
     );
   }
   return {
     update,
     draw,
     down(p) {
+      if (
+        p.y >= 905 &&
+        p.y < 997 &&
+        p.x >= 487 &&
+        p.x <= 695 &&
+        wait <= 0 &&
+        !held.size
+      ) {
+        if (bridge < 0 && !spent) armed = !armed;
+        if (bridge >= 0 || armed) {
+          c.say(words[lamp].es);
+          message("Puente   ·   " + words[lamp].es, 3);
+        } else if (!spent) message(guide);
+        return;
+      }
       if (
         board === 1 &&
         !count &&
@@ -1261,6 +1461,11 @@ export function townGrid(c: GameCtx, look: Look): Scene {
       route,
       paths,
       bridge,
+      lamp,
+      armed,
+      spent,
+      broken,
+      sheltered,
       upper,
       transfers,
       train,

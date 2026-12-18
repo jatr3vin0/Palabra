@@ -23,7 +23,7 @@ There are 550 location names and 550 power names. The expedition layer uses ten 
 
 The mobile preview opened all 550 levels on both browser engines. The 55 rotation checks kept their sessions. In rapid repeated WebKit rotations, Cápsulas sometimes needed another 68–101 ms after the initial 110 ms sample to finish resizing. This needs real-device confirmation. There was no physical iPhone session or instrumentation to certify sustained 60 fps or zero allocation. Some draw paths still create temporary arrays.
 
-Adaptations include a single narrator and spoken melody in Simón, and board-specific bridge placement in Conecta. See [voice requests](REQUESTS-B.md). Human review of fun, thumb reach and spoken clarity remains open. Builder A can review each game separately on games-b-review.
+Simón uses one narrator and spoken melody. See [voice requests](REQUESTS-B.md). Human review of fun, thumb reach and spoken clarity remains open. Builder A can review each game separately on games-b-review.
 
 ## Earlier checks
 
@@ -925,3 +925,12 @@ The fresh bot finished 12/12 in 42 seconds with three lives and no page errors. 
 List 225 item 12 now routes the word echo and the repeat hint toward the exit. A directional cue stays attached to its own request through the game radio. Ordinary speech stays centered. The rings still identify a safe path on mono devices and the existing speech fallback remains available. No new recordings or engine changes.
 
 The level-five probe in scripts/qa/check-echo-audio.cjs split the panner output into left and right analysers during playback of “hielo”. Chromium and WebKit both measured about seven times the amplitude on the correct side, in both directions. That measures browser playback before any device downmix. All 60 campaigns, 200 direct browser scenarios and three offline checks passed. The fresh bot finished 8/8 in 74 seconds with three lives and no page errors.
+
+
+### Conecta · one bridge in every district
+
+List 225 items 3, 4 and 11 and list 150 item 4. Towns with a required river deck let the player rebuild a broken crossing by routing from the right direction. Other towns give one portable deck. Tap Puente and listen to the word for the flashing lamp. Use that wire to cross a perpendicular cable or insulate its own route to clear heat and push the water back. A wrong wire breaks the chosen deck, ends the clean chain and forces a reroute. It cannot earn a word point. The earlier three-wire chain still earns a separate spare. Tree and building obstacles occupy the blocked cells. There are no new lines.
+
+The first touch probe hit the power button over the top control. The bridge button now occupies the right end of the bottom panel. Direct touch probes covered breaking, spending and removing bridges, preserving the lower cable, repairing the fixed crossing, and finishing all 138 town visits in the two lamp campaigns across all levels. The browser suite passed all 206 scenarios. All 1,104 layout checks and 60 campaign attempts passed.
+
+The final offline preview wired the first 12 pairs in each of three viewports. The real-time bot finished 28/28 in 70 seconds with all three lives and no page errors.

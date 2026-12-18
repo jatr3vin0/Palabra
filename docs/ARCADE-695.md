@@ -404,8 +404,8 @@ Each row refers to the batch size and original item number in the owner’s thre
 | --- | --- | --- | --- |
 | 225 | 1 | Core found | Tested · Every wire and lane must fill its street before the board can advance. Clean and risk scenarios check coverage. |
 | 225 | 2 | Core found | Tested · Retract to a previous cell and re-route. Fault tests check both paths after a short. |
-| 225 | 3 | Core found | Adapted · Buildings block corners. A blue underpass crosses the river at a named bridge. No separate tree obstacles. |
-| 225 | 4 | Not located | Adapted · Overpasses on towns 2 and 5 and the finale. A clean chain can earn a portable bridge elsewhere. Tested wrong decks and portable bridge creation and removal. |
+| 225 | 3 | Core found | Tested · Tree and building obstacles occupy blocked streets. A named bridge and blue underpass cross the river. |
+| 225 | 4 | Not located | Tested · Every town offers a fixed or portable bridge. Tap Puente to hear the lamp word. Its wire can cross an existing cable or cool a route. A different wire consumes the deck and forces a reroute. Three clean connections still award a spare. |
 | 225 | 5 | Partial | Adapted · Heavy districts 3 and 6 allocate the longest words first, limited by space. Tests check both lanes physically, including release on undo. |
 | 225 | 6 | Core found | Tested · Forced an overload and checked cable release without duplicate credit. Family-specific thresholds still need human balancing. |
 | 225 | 7 | Core found | Tested · Live moving houses from level 4. Two rails move on a partly wired board. Rail probe catches the moving target and finishes all four. |
@@ -420,7 +420,7 @@ Each row refers to the batch size and original item number in the owner’s thre
 | 150 | 1 | Partial | Tested · Illegal crossings break both circuits without marking a word wrong. The short probe repairs the damage. |
 | 150 | 2 | Not located | Adapted · Rising water and a spoken warning precede flood damage. Near the flood, empty streets show the active translation. Grading stays separate. |
 | 150 | 3 | Partial | Tested · Named moving endpoints and a travelling cart. Rail probes preserve an active wire and catch the house. |
-| 150 | 4 | Not located | Adapted · A named wire uses the upper deck and a blue wire passes underneath. Fault tests check rejection of a third wire. Correct routes can be repaired. |
+| 150 | 4 | Not located | Tested · The portable deck breaks on a wrong cable. The river deck rejects a wrong approach with falling planks. Its named upper cable or the blue underpass can repair it, keeping the town solvable. |
 | 150 | 5 | Partial | Adapted · Two-lane runs are enforced on heavy boards according to length and available space. |
 | 150 | 6 | Partial | Adapted · Time penalty and scorch on retraction from town 3 onward. Repair the named connection to release the square. Early boards are forgiving. |
 | 150 | 7 | Partial | Tested · A clean town plays its words in circuit order while the pilgrim travels the lit lines. Test checks ordered speech requests, not human comprehension. |

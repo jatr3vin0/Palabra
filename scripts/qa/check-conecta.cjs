@@ -68,8 +68,8 @@ async function scenario({ level, mode }) {
     check(fn(), "timeout");
   }
   function fire(type, j, id = 1) {
-    const x = j < 0 ? 120 : 40 + ((j % n) + 0.5) * u,
-      y = j < 0 ? 207 : 260 + (Math.floor(j / n) + 0.5) * u;
+    const x = j === -2 ? 575 : j < 0 ? 120 : 40 + ((j % n) + 0.5) * u,
+      y = j === -2 ? 951 : j < 0 ? 207 : 260 + (Math.floor(j / n) + 0.5) * u;
     const clientX = box.x + (x * box.width) / 720,
       clientY = box.y + (y * box.height) / 1000;
     check(
@@ -179,17 +179,42 @@ async function scenario({ level, mode }) {
     check(c.correct === 13 && c.progress === 13 && d().paid[0], "recover");
     return { shots, progress: c.progress, wrong: c.wrong, overload: true };
   }
-  if (mode === "portable") {
+  if (mode === "snap") {
+    const v = d();
+    tap(-2);
+    check(d().armed && heard.at(-1) === v.words[v.lamp], "bridge call");
+    tap(v.route[(v.lamp + 1) % 4][0]);
+    check(
+      d().spent &&
+        !d().armed &&
+        !d().count &&
+        !c.progress &&
+        !c.wrong &&
+        c.lives === 3,
+      "single bridge loss",
+    );
+    tick(12);
+    snap("collapsed");
+    tap(-2);
+    check(!d().armed, "spent");
     for (let i = 0; i < 4; i++) wire(i);
     until(() => d().board === 2);
+    check(c.progress === 4, "reroute");
+    return { shots, progress: c.progress };
+  }
+  if (mode === "portable" || mode === "cross") {
+    if (mode === "portable") {
+      for (let i = 0; i < 4; i++) wire(i);
+      until(() => d().board === 2);
+    }
     const v = d();
-    check(v.spare === 1, "spare earned");
+    check(v.spare === Number(mode === "portable"), "spare earned");
     for (let i = 0; i < 4; i++) {
       const a = v.route[i],
         fake = { ...v, owners: v.owners.slice() };
       for (const tile of a) fake.owners[tile] = i;
       for (let h = 0; h < 4; h++)
-        if (h !== i) {
+        if (h !== i && (mode !== "cross" || h === v.lamp)) {
           for (let k = 1; k + 1 < a.length; k++) {
             const j = a[k],
               step = j - a[k - 1];
@@ -203,6 +228,7 @@ async function scenario({ level, mode }) {
             );
             if (!path) continue;
             wire(i);
+            if (mode === "cross") tap(-2);
             drag(path);
             check(
               d().span === j &&
@@ -211,6 +237,7 @@ async function scenario({ level, mode }) {
                 !d().spare,
               "second crossing",
             );
+            if (mode === "cross") check(d().spent && !d().armed, "cross spent");
             snap("spare");
             tap(path.at(-2));
             check(
@@ -259,16 +286,20 @@ async function scenario({ level, mode }) {
       drag(path);
       check(
         d().live === -1 &&
+          d().broken &&
           d().upper < 0 &&
           d().owners[b.bridge] < 0 &&
           !c.wrong &&
           c.progress === 4,
         "wrong deck",
       );
+      tick(10);
+      snap("fallenDeck");
       flags.push("deck");
       break;
     }
     for (let i = 0; i < 4; i++) wire(i);
+    check(!d().broken, "fixed deck repaired");
     until(() => d().board === 3);
     const w = d(),
       trunk = w.route[0];
@@ -435,8 +466,24 @@ async function scenario({ level, mode }) {
     snap("town" + towns);
     const indices = Array.from({ length: v.lines }, (_, i) => i);
     if (v.bridge >= 0 && level % 2 === 0) indices.reverse();
+    if (mode === "lamp") {
+      tap(-2);
+      check(heard.at(-1) === v.words[v.lamp], "named crossing");
+      if (v.bridge < 0) {
+        check(d().armed && !d().spent, "fresh deck");
+        indices.splice(indices.indexOf(v.lamp), 1);
+        indices.unshift(v.lamp);
+      }
+    }
     for (const i of indices) {
       wire(i);
+      if (mode === "lamp" && v.bridge < 0 && i === v.lamp) {
+        check(
+          d().spent && !d().armed && d().sheltered >= 0 && d().heat === 0,
+          "insulation",
+        );
+        snap("insulation" + towns);
+      }
       if (hazards && towns === 2 && i === indices[0]) {
         until(() => d().charged >= 0);
         check(heard.at(-1).startsWith("¡Cuidado"), "alert");
@@ -530,7 +577,7 @@ async function scenario({ level, mode }) {
       });
       for (const mode of (
         process.env.MODES ||
-        "risk,clean,duo,race,small,faults,rail,load,portable"
+        "risk,clean,duo,race,small,faults,rail,load,portable,lamp,snap,cross"
       ).split(",")) {
         for (
           let level =
