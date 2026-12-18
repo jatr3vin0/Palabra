@@ -1,3 +1,4 @@
+import { clinic } from "./clinic";
 import { horizon } from "./horizons";
 import { setPiece } from "./scenery";
 // Continuous falling pieces. Matching a side battery grants power while gravity stays live.
@@ -574,6 +575,7 @@ function puzzle(v: Variant): GameDef {
     theme: v.theme,
     dpad: false,
     make(ctx: GameCtx) {
+      if (v.id === "pildoras") return clinic(ctx);
       const scenery = setPiece(v.id as "bloques" | "columnas" | "pildoras" | "gemas");
       ctx.manualEnd = true;
       const stage = stageIndex(ctx), rank = tier(ctx);

@@ -1,0 +1,362 @@
+// Use browser pointer events against the actual canvas. Read the clinic
+// plan, but never call solve(), write lesson state or skip a room transition.
+const { chromium, webkit } = require("playwright"),
+  assert = require("node:assert/strict"),
+  fs = require("node:fs");
+async function scenario({ level, mode }) {
+  const q = window.__quest,
+    e = q.engine,
+    canvas = e.canvas,
+    g = e.g;
+  q.closeAll();
+  Object.assign(q.save(), { gender: "boy", stage: 2 });
+  let pack;
+  if (mode === "small") {
+    q.play("pildoras", undefined, undefined, level);
+    pack = q.session().pool().slice(0, 5);
+    q.closeAll();
+  }
+  q.play("pildoras", pack, undefined, level);
+  const c = q.session(),
+    s = c.scene,
+    d = () => s.dbg(),
+    shots = {},
+    heard = [],
+    say = c.say.bind(c);
+  c.say = (t) => {
+    heard.push(t);
+    say(t);
+  };
+  const check = (b, msg) => {
+    if (!b)
+      throw Error(level + " " + mode + " " + msg + " " + JSON.stringify(d()));
+  };
+  g.setTransform(e.scale * e.dpr, 0, 0, e.scale * e.dpr, 0, 0);
+  s.draw(g);
+  await new Promise((r) =>
+    requestAnimationFrame(() => requestAnimationFrame(r)),
+  );
+  for (
+    let t = 0;
+    t < 60 &&
+    document.elementFromPoint(innerWidth / 2, innerHeight / 2) !== canvas;
+    t++
+  )
+    await new Promise((r) => requestAnimationFrame(r));
+  const box = canvas.getBoundingClientRect();
+  canvas.setPointerCapture = () => {};
+  function snap(id) {
+    if (![1, 6, 10].includes(level) || shots[id]) return;
+    g.setTransform(e.scale * e.dpr, 0, 0, e.scale * e.dpr, 0, 0);
+    s.draw(g);
+    shots[id] = canvas.toDataURL("image/jpeg", 0.87).split(",")[1];
+  }
+  function tick(frames) {
+    for (let f = 0; f < frames && !c.over; f++) {
+      c.tick(1 / 60);
+      s.update(1 / 60);
+      c.fx.update(1 / 60);
+    }
+  }
+  function until(fn, k = 7200) {
+    for (let i = 0; i < k; i += 3) {
+      if (fn()) return;
+      tick(3);
+    }
+    check(fn(), "timeout");
+  }
+  function fire(type, x, y, id = 1) {
+    const clientX = box.x + (x * box.width) / 720,
+      clientY = box.y + (y * box.height) / 1000;
+    check(
+      document.elementFromPoint(clientX, clientY) === canvas,
+      "obstructed " +
+        x +
+        "," +
+        y +
+        " by " +
+        document.elementFromPoint(clientX, clientY)?.outerHTML.slice(0, 80),
+    );
+    canvas.dispatchEvent(
+      new PointerEvent("pointer" + type, {
+        clientX,
+        clientY,
+        pointerId: id,
+        pointerType: "touch",
+        buttons: type === "up" ? 0 : 1,
+        bubbles: true,
+        cancelable: true,
+      }),
+    );
+  }
+  function tap(x, y) {
+    fire("down", x, y);
+    fire("up", x, y);
+  }
+
+  const place = (x) => {
+    for (let i = 0; i < 9 && d().x !== x; i++) {
+      const prev = d().x;
+      tap(d().x < x ? 444 : 86, 870);
+      if (prev === d().x) break;
+    }
+  };
+  const drop = () => {
+    tap(625, 870);
+    check(d().dropTime > 0, "drop");
+    until(() => c.over || d().won || (d().delay <= 0 && !d().dropTime));
+  };
+  const read = (right = true) =>
+    tap((d().side === 1) === right ? 635 : 81, 620);
+  if (mode === "risk") {
+    const a = d();
+    read(false);
+    tick(12);
+    check(
+      !c.progress &&
+        c.wrong === 1 &&
+        c.lives === 2 &&
+        !d().armed &&
+        d().side === a.side,
+      "wrong dose",
+    );
+    snap("wrong");
+    read();
+    check(c.progress === 1 && d().shield, "retry");
+    drop();
+    check(d().turn === 1 && c.progress === 1, "after wrong");
+    return { shots, wrong: c.wrong, progress: c.progress };
+  }
+  if (mode === "split") {
+    const orig = d().dose.colors.join();
+    tap(82, 343);
+    check(d().hold.colors.join() === orig, "hold");
+    const next = d().dose.colors.slice().reverse();
+    tap(632, 465);
+    check(d().dose.colors.join() === next.join(), "swap");
+    tap(83, 469);
+    check(d().split && d().tail === next[1], "split");
+    place(1);
+    const a = d().x;
+    drop();
+    check(!d().turn && d().dose.colors.length === 1, "second");
+    place(d().b.width - 2);
+    const z = d().x;
+    check(z - a >= 3, "independent");
+    snap("halves");
+    drop();
+    check(d().turn === 1 && !c.progress && !c.wrong, "physical credit");
+    return { shots, columns: [a, z] };
+  }
+  if (mode === "duel" || mode === "endless" || mode === "ward") {
+    if (level !== 10)
+      tap(mode === "duel" ? 104 : mode === "ward" ? 313 : 507, 219);
+    check(d().mode === mode, "mode");
+  }
+  if (mode === "ward") {
+    tap(508, 218);
+    check(d().room === 2 && d().b.hp === 3, "king ward");
+    snap("king");
+    until(() => d().spun);
+    check(d().rot !== 0, "king twist");
+    drop();
+    tap(110, 218);
+    check(d().room === 0, "switch");
+  }
+  if (mode === "duel") {
+    read();
+    snap("rival");
+    until(() => d().enemy.a.filter((t) => t?.kind === "germ").length < 14);
+    check(
+      d().b.a.some((t) => t?.kind === "junk"),
+      "incoming junk",
+    );
+    return { shots, attack: true };
+  }
+  if (mode === "endless") {
+    for (let m = 0; m < c.goal && !c.over; m++) {
+      read();
+      place(1 + (m % (d().b.width - 2)));
+      drop();
+    }
+    check(!c.over && c.progress === c.goal && d().turn === c.goal, "endless");
+    tap(346, 222);
+    until(() => s.encounter());
+    return { shots, progress: c.progress };
+  }
+  if (mode === "keys") {
+    const key = (key) => {
+      for (const k of ["keydown", "keyup"])
+        window.dispatchEvent(new KeyboardEvent(k, { key, cancelable: true }));
+    };
+    const x = d().x;
+    key("ArrowLeft");
+    check(d().x === x - 1, "left");
+    key("ArrowUp");
+    check(d().rot === 1, "rotate");
+    key(" ");
+    check(d().dropTime > 0, "space");
+    until(() => d().turn === 1);
+    return { shots, keys: true };
+  }
+  let used = 0,
+    up = false,
+    spot = false,
+    king = false;
+  for (let m = 0; m < 95 && !d().won && !c.over; m++) {
+    const a = d();
+    if (!a.armed && c.progress < c.goal) read();
+    if (a.dose.spot) spot = true;
+    if (a.b.up) {
+      up = true;
+      snap("up");
+    }
+    if (a.b.hp) king = true;
+    if (
+      a.serum >= 2 &&
+      (c.progress === c.goal ||
+        a.rooms.reduce(
+          (n, r) => n + r.a.filter((t) => t?.kind === "germ").length + r.hp,
+          0,
+        ) >
+          2 * (c.goal - c.progress) + 1)
+    ) {
+      const i = a.b.a.findLastIndex((t) => t?.kind === "germ");
+      if (i >= 0) {
+        tap(
+          360 + ((i % 10) + 0.5 - a.b.width / 2) * 37,
+          288 +
+            ((a.b.up ? 11 - Math.floor(i / 10) : Math.floor(i / 10)) + 0.5) *
+              37,
+        );
+        check(d().serum === a.serum - 2, "antibody");
+        used++;
+        if (d().won) break;
+        if (d().delay > 0) {
+          until(() => d().delay <= 0);
+          continue;
+        }
+      }
+    }
+    const b = d().b;
+    // Choose from visible landing surfaces. Split when only one half fits.
+    function steer() {
+      const a = d(),
+        g = a.b;
+      const top = (j) => {
+        let i = g.a.findIndex((t, i) => i % 10 === j && t);
+        return i < 0 ? 12 : Math.floor(i / 10);
+      };
+      let best = -Infinity,
+        dest = a.x,
+        rev = false;
+      for (let j = 0; j < g.width; j++) {
+        const h = top(j),
+          u = g.a[h * 10 + j];
+        if (h <= 2 || u?.kind === "wall") continue;
+        const ok = (k) => u && (u.k === k || k === 3);
+        const front = ok(a.dose.colors[0]),
+          back = ok(a.dose.colors.at(-1));
+        const score =
+          h * 3 +
+          (u?.kind === "core"
+            ? front || back
+              ? 160
+              : -500
+            : u?.kind === "germ" && (front || back) && h >= 5
+              ? 95
+              : u?.kind === "junk"
+                ? 60
+                : 0);
+        if (score > best) {
+          best = score;
+          dest = j;
+          rev = !front && back;
+        }
+      }
+      if (rev) tap(632, 461);
+      place(dest);
+    }
+    if (a.dose.colors.length === 2) {
+      tap(82, 456);
+      steer();
+      drop();
+      if (c.over || d().won) break;
+      if (!d().split) continue;
+    }
+    steer();
+    drop();
+  }
+  check(
+    d().won > 0 && !c.over && d().rooms.every((a) => a.sealed),
+    "physical win",
+  );
+  check(c.progress === c.goal && !c.wrong, "Spanish");
+  if (mode === "ward") check(up && king && d().rooms.length === 3, "all rooms");
+  snap("won");
+  const r = {
+    shots,
+    used,
+    up,
+    spot,
+    king,
+    turn: d().turn,
+    grade: d().won,
+    progress: c.progress,
+    goal: c.goal,
+  };
+  until(() => s.encounter(), 960);
+  return r;
+}
+(async () => {
+  for (const lib of [chromium, webkit]) {
+    const b = await lib.launch();
+    try {
+      const p = await b.newPage({
+          viewport: { width: 390, height: 844 },
+          isMobile: true,
+          hasTouch: true,
+        }),
+        errors = [];
+      p.on("pageerror", (e) => errors.push(e.message));
+      await p.goto("http://127.0.0.1:8123/");
+      await p.waitForFunction(() => window.__quest);
+      await p.evaluate(() => {
+        __quest.closeAll();
+        cancelAnimationFrame(__quest.engine.raf);
+        Object.assign(__quest.save(), { stage: 2, gender: "boy" });
+      });
+      for (const mode of (
+        process.env.MODES || "risk,split,keys,duel,endless,clean,ward,small"
+      ).split(",")) {
+        for (let level = 1; level <= 10; level++) {
+          if (level === 10 && ["duel", "endless"].includes(mode)) continue;
+          const { shots, ...result } = await p.evaluate(scenario, {
+            level,
+            mode,
+          });
+          if (process.env.SHOTS)
+            for (const [id, data] of Object.entries(shots)) {
+              fs.mkdirSync(process.env.SHOTS, { recursive: true });
+              fs.writeFileSync(
+                process.env.SHOTS +
+                  "/" +
+                  [lib.name(), mode, level, id].join("-") +
+                  ".jpg",
+                Buffer.from(data, "base64"),
+              );
+            }
+          assert.deepEqual(errors, []);
+          console.log(
+            JSON.stringify({ browser: lib.name(), level, mode, ...result }),
+          );
+        }
+      }
+    } finally {
+      await b.close();
+    }
+  }
+})().catch((e) => {
+  console.error(e);
+  process.exitCode = 1;
+});

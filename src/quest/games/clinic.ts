@@ -1,0 +1,1314 @@
+import type { GameCtx, Round, Scene, Pt } from "../engine";
+import { T } from "../spoken";
+import { stageIndex, onSurge } from "./review";
+import { onInterrupt } from "./interrupt";
+import { Bottle, H, W, order, wave, type Wave, type Dose } from "./wardBoard";
+import { setPiece } from "./scenery";
+import { horizon } from "./horizons";
+import { oval, slab, line, type G } from "./field";
+const colors = ["#f94865", "#ffbe21", "#359eff", "#c278ff"],
+  ink = "#081630",
+  mint = "#69ffce",
+  gold = "#ffdd71",
+  white = "#fff";
+const names = [T.gridRed, T.gridGold, T.gridBlue],
+  verbs = [T.wardJump, T.wardMultiply, T.wardFreeze],
+  parts = [T.wardThroat, T.wardStomach, T.wardEar],
+  symptoms = [T.wardHigh, T.wardHead, T.wardCough],
+  counts = [
+    T.pairCount1,
+    T.pairCount2,
+    T.pairCount3,
+    T.pairCount4,
+    T.pairCount5,
+  ],
+  stars = [T.wardStar, T.wardTwo, T.wardThree],
+  attack = [T.wardRed, T.wardGold, T.wardBlue],
+  agents = [T.wardAntRed, T.wardAntGold, T.wardAntBlue],
+  thermal = [T.wardNormal, T.wardHot, T.wardHigh];
+const titles = [
+  "Botica",
+  "Cuello de cristal",
+  "Sala solar",
+  "Doble repisa",
+  "Rey escarlata",
+  "Sala polar",
+  "Aislamiento",
+  "Inversión",
+  "Contagio",
+  "Tres corazones",
+];
+const label = (
+  g: G,
+  s: string,
+  x: number,
+  y: number,
+  size = 22,
+  col = white,
+  max = 680,
+) => {
+  g.font = "900 " + size + "px system-ui";
+  g.textAlign = "center";
+  g.textBaseline = "middle";
+  g.fillStyle = col;
+  g.fillText(s, x, y, max);
+};
+function icon(
+  g: G,
+  x: number,
+  y: number,
+  r: number,
+  k: number,
+  germ = false,
+  t = 0,
+) {
+  const col = colors[k] || white;
+  if (germ)
+    for (let j = 0; j < 7; j++) {
+      const a = j * 0.897 + t,
+        d = r * (1 + 0.07 * Math.sin(t * 6 + j));
+      line(g, x, y, x + Math.cos(a) * d, y + Math.sin(a) * d, col, r * 0.23);
+      oval(
+        g,
+        x + Math.cos(a) * d,
+        y + Math.sin(a) * d,
+        r * 0.14,
+        r * 0.14,
+        col,
+      );
+    }
+  oval(g, x, y + r * 0.14, r, r, "#02091d");
+  oval(g, x, y, r * 0.96, r * 0.96, col);
+  oval(g, x - r * 0.3, y - r * 0.51, r * 0.4, r * 0.23, "#ffffff81");
+  if (k === 0) oval(g, x, y, r * 0.36, r * 0.36, ink);
+  if (k === 1) {
+    g.beginPath();
+    g.moveTo(x, y - r * 0.5);
+    g.lineTo(x - r * 0.5, y + r * 0.35);
+    g.lineTo(x + r * 0.5, y + r * 0.35);
+    g.fillStyle = ink;
+    g.fill();
+  }
+  if (k === 2) slab(g, x - r * 0.36, y - r * 0.36, r * 0.72, r * 0.72, ink, 2);
+  if (k === 3) label(g, "★", x, y, r * 1.4);
+  if (germ)
+    for (let j = -1; j <= 1; j += 2)
+      line(
+        g,
+        x + j * r * 0.12,
+        y - r * 0.28,
+        x + j * r * 0.58,
+        y - r * 0.55,
+        white,
+        r * 0.14,
+      );
+}
+const isCore = (a: Bottle["a"][number]) => a?.kind === "core";
+const size = 37,
+  Y = 288;
+type Mode = "clinic" | "ward" | "duel" | "endless";
+export function clinic(c: GameCtx): Scene {
+  c.manualEnd = true;
+  const stage = stageIndex(c),
+    level = stage + 1,
+    back = setPiece("pildoras");
+  let mode: Mode = level === 10 ? "ward" : "clinic",
+    rooms: Bottle[] = [],
+    room = 0,
+    b: Bottle,
+    enemy: Bottle,
+    rd: Round;
+  let dose: Dose,
+    queue: Dose[] = [],
+    hold: Dose | undefined,
+    swap = false,
+    armed = false,
+    x = 3,
+    y = 1,
+    rot = 0,
+    split = false,
+    tail = -1,
+    turn = 0,
+    score = 0,
+    heat = 0,
+    slow = 0,
+    fall = 0,
+    age = 0,
+    clock = 0,
+    flip = 0,
+    flipped = false,
+    spread = 0,
+    rival = 0,
+    combo = 0,
+    limit = 0,
+    outbreak = 0,
+    won = 0,
+    ended = false,
+    notice = "",
+    note = 0,
+    delay = 0,
+    dropTime = 0,
+    dropY = 0,
+    shaking = 0,
+    aim = -1,
+    drag = false,
+    lastX = 0,
+    injury = 0,
+    first = true,
+    charge = 0,
+    wild = false,
+    spun = false,
+    preview = 1,
+    tri = false,
+    shield = false;
+  const prev = [0, 0, 0],
+    voice: string[] = [];
+  let voiceTime = 0;
+  const left = () => 360 - (b.width * size) / 2;
+  const col = (i: number) => left() + (i + 0.5) * size;
+  const row = (i: number) => Y + ((b.up ? H - i - 1 : i) + 0.5) * size;
+  function say(s: string) {
+    if (!voice.includes(s) && voice.length < 4) voice.push(s);
+  }
+  function flash(s: string) {
+    notice = s;
+    note = 1.65;
+  }
+  function reward(s: string) {
+    flash(s);
+    say(s);
+  }
+  function read() {
+    rd = c.round(2, { speak: false });
+    armed = false;
+    c.say(rd.target.es);
+    voiceTime = 1.3;
+  }
+  function unlock() {
+    try {
+      return Number(localStorage.getItem("pal.ward.stars")) || 0;
+    } catch {
+      return 0;
+    }
+  }
+  let bank = unlock(),
+    aimX = 360,
+    aimY = 550,
+    boltColor = 0,
+    shotTime = 0,
+    shotLength = 0,
+    shotBit = 0,
+    shotX = 360,
+    serum = 0,
+    pulse = 0,
+    patientTime = 0;
+  const symptom = () => (b.hp ? order[b.max - b.hp] : (stage + room) % 3);
+  function roll(): Dose {
+    const k = Math.floor(Math.random() * 3);
+    return {
+      colors: [k, Math.floor(Math.random() * 3)],
+      spot: false,
+      super: false,
+    };
+  }
+  function start(m: Mode) {
+    mode = m;
+    room = 0;
+    turn =
+      score =
+      clock =
+      outbreak =
+      heat =
+      combo =
+      spread =
+      flip =
+      won =
+      age =
+      delay =
+        0;
+    flipped = false;
+    first = true;
+    voice.length = 0;
+    serum = pulse = patientTime = 0;
+    rooms =
+      m === "ward"
+        ? [0, 1, 2].map(
+            (i) =>
+              new Bottle(
+                level,
+                i,
+                Math.ceil(c.goal * 0.61) + 1,
+                i === 2 ? 3 : 0,
+              ),
+          )
+        : [
+            new Bottle(
+              level,
+              0,
+              c.goal + Math.ceil(c.goal * 0.85),
+              level === 5 ? 3 : 0,
+            ),
+          ];
+    b = rooms[0];
+    enemy = new Bottle(1, 0, 14);
+    limit = rooms.reduce((n, a) => n + a.par, 0) + c.goal + 9;
+    preview = bank >= 1 ? 3 : 1;
+    tri = bank >= 3;
+    wild = bank >= 2;
+    queue = [roll(), roll(), roll()];
+    hold = undefined;
+    charge = 0;
+    shield = false;
+    slow = 0;
+    rival = 0;
+    prev.fill(0);
+    read();
+    say(b.shape === 1 ? T.wardNarrow : b.width === 9 ? T.wardWide : T.wardCure);
+    if (b.hp) say(T.wardOrder);
+    else say(symptoms[symptom()]);
+    next();
+  }
+  function next() {
+    if (ended || won) return;
+    if (armed && c.progress < c.goal) read();
+    dose = queue.shift()!;
+    queue.push(roll());
+    const suggest = bestTarget();
+    // Once visible in the queue, the colors stay fixed until a power-up upgrades them.
+    if (suggest >= 0) queue[2].colors[0] = b.a[suggest]!.k;
+    if (!turn && suggest >= 0) dose.colors[0] = b.a[suggest]!.k;
+    if (wild && dose.colors.length === 2) {
+      dose.colors[1] = 3;
+      wild = false;
+    }
+    if (tri && (turn + 3) % 6 === 4) {
+      const first = queue[2].colors[0];
+      queue[2].colors = [first, (first + 1) % 3, (first + 2) % 3];
+    }
+    dose.super = charge >= 3;
+    if (dose.super) {
+      charge = 0;
+      reward(T.wardFever);
+    }
+    dose.spot = level >= 3 && turn % 7 === 4;
+    split = swap = spun = false;
+    tail = -1;
+    rot = 0;
+    y = 1;
+    x = Math.floor(b.width / 2) - 1;
+    age = fall = 0;
+    if (!fit(x, y, 0)) {
+      if (!shield) {
+        c.hurt(360, Y);
+        injury = 1;
+      } else shield = false;
+      for (let i = 0; i < b.a.length; i++) {
+        const a = b.a[i];
+        if (a && (a.kind === "dose" || a.kind === "junk")) b.a[i] = null;
+      }
+      if (!fit(x, y, 0)) fail();
+    }
+  }
+  function bestTarget() {
+    let id = -1,
+      score = -1e9;
+    for (let j = 0; j < b.width; j++) {
+      const h = b.top(j),
+        a = b.a[h * W + j];
+      if (!a || a.kind === "wall") continue;
+      const s =
+        (a.kind === "core" ? 300 : a.kind === "germ" ? 100 : 0) +
+        (a.k === symptom() ? 4 : 0) -
+        h;
+      if (s > score) {
+        score = s;
+        id = h * W + j;
+      }
+    }
+    return id;
+  }
+  function dx(r: number) {
+    return r === 0 ? 1 : r === 2 ? -1 : 0;
+  }
+  function dy(r: number) {
+    return r === 1 ? 1 : r === 3 ? -1 : 0;
+  }
+  function fit(cx: number, cy: number, r: number, n = dose.colors.length) {
+    for (let i = 0; i < n; i++) {
+      const u = cx + i * dx(r),
+        v = cy + i * dy(r);
+      if (u < 0 || u >= b.width || v < 0 || v >= H || b.a[v * W + u])
+        return false;
+    }
+    return true;
+  }
+  function bottom(cx = x, cy = y, r = rot, n = dose.colors.length) {
+    while (fit(cx, cy + 1, r, n)) cy++;
+    return cy;
+  }
+  function move(nx: number) {
+    if (fit(nx, y, rot)) x = nx;
+  }
+  function rotate() {
+    for (const d of [0, -1, 1, -2, 2])
+      if (fit(x + d, y, (rot + 1) % 4)) {
+        x += d;
+        rot = (rot + 1) % 4;
+        c.sfx("tick");
+        return;
+      }
+  }
+  function separate() {
+    if (split || dose.colors.length !== 2) return;
+    split = true;
+    tail = dose.colors.pop()!;
+    reward(T.wardSplit);
+    say(T.wardHalf);
+    c.sfx("flip");
+  }
+  function keep() {
+    if (swap || split) return;
+    const other = hold ?? queue[0];
+    if (!fit(x, y, 0, other.colors.length)) return;
+    if (!hold) {
+      queue.shift();
+      queue.push(roll());
+    }
+    hold = dose;
+    dose = other;
+    swap = true;
+    rot = 0;
+    c.sfx("flip");
+  }
+  function fire() {
+    if (dropTime || delay || won || ended) return;
+    dropY = bottom();
+    dropTime = 0.27;
+    drag = false;
+    if (dropY - y >= 4 && voiceTime <= 0) {
+      c.say(dropY - y >= 8 ? T.wardTaller : T.wardTall);
+      voiceTime = 0.74;
+    }
+    if (dropY - y >= 8) flash(T.wardTaller);
+    else if (dropY - y >= 4) flash(T.wardTall);
+  }
+  function fail() {
+    if (!ended) {
+      ended = true;
+      c.finish(false);
+    }
+  }
+  function cure(w: Wave) {
+    b.sealed = true;
+    const par = b.turns <= b.par,
+      grade = par ? (w.chain > 1 ? 3 : 2) : 1;
+    c.extraCoins += grade * 2;
+    score += grade * 500;
+    bank += grade;
+    try {
+      localStorage.setItem("pal.ward.stars", String(bank));
+    } catch {}
+    voice.length = 0;
+    voiceTime = 0;
+    if (par) say(T.wardPar);
+    say(stars[grade - 1]);
+    c.fx.confetti(720);
+    c.sfx("win");
+    if (mode === "ward" && rooms.some((a) => !a.sealed)) {
+      flash(stars[grade - 1]);
+      wild = bank >= 2;
+      tri = bank >= 3;
+      preview = 3;
+      select(rooms.findIndex((a) => !a.sealed));
+      return;
+    }
+    won = grade;
+    delay = 3.1;
+  }
+  function select(i: number) {
+    if (!rooms[i] || rooms[i].sealed) return;
+    room = i;
+    b = rooms[i];
+    reward(parts[i]);
+    if (b.hp) {
+      voice.length = 0;
+      say(parts[i]);
+      say(T.wardOrder);
+    }
+  }
+  function triggerFlip() {
+    for (const a of rooms) if (!a.sealed) a.flip();
+    reward(T.wardFlip);
+  }
+  function resolve(w: Wave) {
+    const n = w.kills[0] + w.kills[1] + w.kills[2];
+    for (const i of w.spots)
+      c.fx.burst(
+        col(i % W),
+        row(Math.floor(i / W)),
+        n ? mint : gold,
+        n ? 18 : 7,
+      );
+    if (w.healed) {
+      flash("+1   •   " + T.wardKing);
+      shaking = 0.55;
+      c.sfx("bad");
+    }
+    if (w.king && b.hp) {
+      voice.length = 0;
+      voiceTime = 0.1;
+      say(b.hp === 2 ? T.wardNext : T.wardLast);
+      flash(symptoms[symptom()]);
+      say(symptoms[symptom()]);
+      b.add((turn + 1) % 3, "germ", 5);
+    }
+    if (w.antibody >= 0) {
+      const j = w.spots[w.spots.length - 1];
+      if (j != null) {
+        aimX = col(j % W);
+        aimY = row(Math.floor(j / W));
+        pulse = 0.65;
+        boltColor = w.antibody;
+      }
+    }
+    if (w.crush) reward(T.wardCrush);
+    if (w.powder) reward(T.wardTaller);
+    if (w.infected) reward(T.wardInfected);
+    if (w.chain > 1) {
+      reward(counts[Math.min(w.chain, 5) - 1]);
+      if (w.antibody >= 0) say(agents[w.antibody]);
+    }
+    if (w.vitamin) {
+      reward(T.wardVitamin);
+      say(T.wardSpace);
+    }
+    if (n) {
+      if (b.first < 0) {
+        b.first = w.kills[symptom()] ? 1 : 0;
+        if (b.first) {
+          wild = true;
+          reward(T.wardWild);
+        }
+      }
+      charge += n;
+      heat = Math.max(0, heat - n);
+      score += n * 240 * Math.max(1, w.chain);
+      c.sfx("good");
+      shaking = 0.2;
+    } else {
+      heat = Math.min(9, heat + 1);
+      c.sfx("tick");
+    }
+    if (w.chain > 1)
+      c.fx.popup(
+        360,
+        446,
+        "×" + w.chain + "   " + counts[Math.min(w.chain, 5) - 1],
+        gold,
+      );
+    if (w.chain) score += w.broken * 40 * w.chain;
+    combo = w.chain;
+    const temp = Math.floor(Math.min(8, heat) / 3);
+    if (temp !== prev[0]) {
+      prev[0] = temp;
+      say(thermal[temp]);
+    }
+    if (mode === "duel") {
+      if (w.chain > 1)
+        for (let j = 0; j < 3; j++) enemy.add(turn % 3, "junk", j);
+      for (let k = 0; k < 3; k++)
+        if (w.kills[k] && !b.a.some((a) => a?.kind === "germ" && a.k === k)) {
+          if (enemy.crown(2, 2, 4)) reward(T.wardKing);
+        }
+    }
+  }
+  // Two placements recharge one targeted antibody. Reach blocked corners
+  // without clearing arbitrary viruses on a timer.
+  function inject(id: number) {
+    const a = b.a[id];
+    if (!a || a.kind !== "germ" || serum < 2) return;
+    serum -= 2;
+    const w = wave();
+    w.antibody = a.k;
+    b.hit(id, w);
+    reward(agents[a.k]);
+    resolve(w);
+    pulse = 0.55;
+    if (!b.remaining()) {
+      if (mode === "endless") b.add(turn % 3);
+      else {
+        cure(w);
+        if (!won) {
+          next();
+          delay = 0.45;
+        }
+      }
+    }
+  }
+  function lock() {
+    const ids = dose.colors.map(
+      (_, i) => (dropY + i * dy(rot)) * W + x + i * dx(rot),
+    );
+    const w = b.land(ids, dose.colors, dropY - y, split, dose);
+    if (dose.super) {
+      shotTime = 0.52;
+      shotX = col(x);
+      shotLength = row(dropY);
+      shotBit = dose.colors[0];
+      shaking = 0.44;
+    }
+
+    resolve(w);
+    if (tail >= 0 && b.remaining()) {
+      const second = tail;
+      tail = -1;
+      dose = { colors: [second], spot: false, super: false };
+      x = Math.floor(b.width / 2);
+      y = 1;
+      if (!fit(x, y, 0)) {
+        x = b.a.slice(W, W + b.width).findIndex((a) => !a);
+        if (x < 0) {
+          fail();
+          return;
+        }
+      }
+      fall = 0;
+      rot = 0;
+      delay = 0.15;
+      return;
+    }
+    tail = -1;
+    turn++;
+    serum = Math.min(4, serum + 1);
+    if (mode !== "endless" && !b.remaining()) {
+      cure(w);
+      if (won) return;
+    }
+    if (mode === "endless" && (!b.remaining() || turn % 2 === 0)) {
+      b.add(turn % 3, "germ", turn % b.width);
+      if (!b.remaining()) return fail();
+    }
+    if (mode !== "endless" && turn >= limit) return fail();
+    if ((level >= 6 || mode === "ward") && !flipped && turn === 5) {
+      flipped = true;
+      triggerFlip();
+      flip = 15;
+    }
+    if (flip < 0) {
+      triggerFlip();
+      flip = 0;
+    }
+    if (turn % 3 === 0 && level >= 2 && b.spread(0))
+      reward(turn % 2 ? T.wardMove : T.wardJump);
+    if (turn % 7 === 0 && level >= 3 && b.spread(1)) {
+      reward(T.wardMultiply);
+      heat++;
+    }
+    if (turn % 4 === 0 && level >= 4 && b.spread(2)) reward(T.wardFreeze);
+    if (b.hp && turn % 6 === 0) b.add(turn % 3, "germ", turn % b.width);
+    delay =
+      0.39 +
+      Math.min(1.1, w.chain * 0.29) +
+      (w.kills.some(Boolean) ? (level <= 2 ? 0.71 : 0.32) : 0);
+    next();
+  }
+  function duel() {
+    rival = 0;
+    // The rival plays a pair against the actual surface. Garbage shields
+    // exposed viruses and a delivered king needs two distinct landings.
+    let lane = -1,
+      highest = H;
+    for (let j = 0; j < enemy.width - 1; j++) {
+      const h = enemy.top(j);
+      if (h > 0 && h < highest && enemy.top(j + 1) >= h) {
+        lane = j;
+        highest = h;
+      }
+    }
+    if (lane < 0) {
+      for (let j = 0; j < enemy.width; j++)
+        if (enemy.top(j) > 0 && enemy.top(j) < H) {
+          lane = j;
+          highest = enemy.top(j);
+          break;
+        }
+    }
+    if (lane < 0) return;
+    const ids = [(highest - 1) * W + lane];
+    if (lane < enemy.width - 1 && enemy.top(lane + 1) >= highest)
+      ids.push(ids[0] + 1);
+    const cols = ids.map((i) => Math.max(0, enemy.a[i + W]?.k ?? 0));
+    const q = enemy.land(ids, cols, highest - 1, false, {
+      colors: cols,
+      spot: false,
+      super: false,
+    });
+    if (q.chain > 1 || q.kills[0] + q.kills[1] + q.kills[2] >= 2) {
+      reward(attack[cols[0]]);
+      for (let j = 0; j < 3; j++) b.add(cols[0], "junk", j);
+    }
+    if (!enemy.remaining()) fail();
+  }
+  function tick(dt: number) {
+    if (c.over || ended) return;
+    shotTime -= dt;
+    pulse -= dt;
+    note -= dt;
+    shaking -= dt;
+    slow -= dt;
+    injury -= dt;
+    voiceTime -= dt;
+    if (voiceTime <= 0 && voice.length) {
+      c.say(voice.shift()!);
+      voiceTime = 1.28;
+    }
+    if (delay > 0) {
+      delay = Math.max(0, delay - dt);
+      if (won && delay <= 0) {
+        ended = true;
+        c.finish(true);
+      }
+      return;
+    }
+    if (dropTime > 0) {
+      dropTime = Math.max(0, dropTime - dt);
+      if (!dropTime) lock();
+      return;
+    }
+    patientTime += dt;
+    clock += dt;
+    age += dt;
+    if (flip > 0 && (flip -= dt) <= 0) flip = -1;
+    if (mode === "ward") {
+      outbreak += dt / 225;
+      if (outbreak >= 1) return fail();
+      if ((spread += dt) > 13) {
+        spread = 0;
+        for (const v of rooms)
+          if (
+            !v.sealed &&
+            v !== b &&
+            v.add((v.index + turn) % 3, "germ", turn % v.width)
+          )
+            reward(parts[v.index]);
+      }
+    }
+    if (mode === "duel" && (rival += dt) > 7 && y < 2) duel();
+    if (b.hp && !spun && age > 2.65) {
+      spun = true;
+      rotate();
+      shaking = 0.42;
+      reward(T.wardKing);
+    }
+    fall += dt;
+    if (
+      fall >
+      Math.max(0.33, 1.05 - stage * 0.041 - heat * 0.044) *
+        (slow > 0 ? 1.75 : 1)
+    ) {
+      fall = 0;
+      if (fit(x, y + 1, rot)) y++;
+      else fire();
+    }
+  }
+  function down(p: Pt) {
+    if (ended || c.over || dropTime || delay) return;
+    first = false;
+    const a = p.x,
+      h = p.y;
+    if (h < 259) {
+      if (mode === "ward") {
+        if (a > 552) return;
+        const i = Math.min(2, Math.floor(a / 184));
+        if (
+          i !== room &&
+          y <= 2 &&
+          !rooms[i].sealed &&
+          !split &&
+          rooms[i].a.slice(0, 3 * W).every((v) => !v || v.kind === "wall")
+        ) {
+          select(i);
+          x = Math.floor(b.width / 2) - 1;
+          rot = 0;
+        }
+      } else if (
+        !turn &&
+        y <= 2 &&
+        !split &&
+        !armed &&
+        mode === "clinic" &&
+        a < 552
+      ) {
+        start(a < 184 ? "duel" : a < 368 ? "ward" : "endless");
+      } else if (mode === "endless" && turn >= c.goal) {
+        won = 1;
+        delay = 1;
+      }
+      return;
+    }
+    if (h >= 813) {
+      if (a < 180) move(x - 1);
+      else if (a < 360) rotate();
+      else if (a < 540) move(x + 1);
+      else fire();
+      return;
+    }
+    if (a < 159 || a > 561) {
+      if (h < 408) {
+        keep();
+        return;
+      }
+      if (h < 538) {
+        if (a < 159) separate();
+        else if (dose.colors.length > 1) {
+          dose.colors.reverse();
+          c.sfx("flip");
+        }
+        return;
+      }
+      if (h < 715 && !armed && c.progress < c.goal) {
+        const i = a > 360 ? 1 : 0;
+        if (!rd.options[i]) return;
+        const ok = rd.options[i] === rd.target;
+        c.answer(ok, a, 620, rd.target);
+        if (ok) {
+          armed = true;
+          slow = 4;
+          shield = true;
+          score += 75;
+          flash("+75  •  " + rd.target.es);
+        }
+        return;
+      }
+      return;
+    }
+    const j = Math.floor((a - left()) / size),
+      i = Math.floor((h - Y) / size);
+    const t =
+      j >= 0 && j < b.width && i >= 0 && i < H
+        ? b.a[(b.up ? H - 1 - i : i) * W + j]
+        : null;
+    if (t?.kind === "germ" && serum >= 2 && !split) {
+      inject((b.up ? H - 1 - i : i) * W + j);
+      return;
+    }
+    if (t && t.k >= 0) {
+      reward(names[t.k]);
+      return;
+    }
+    aim = j;
+    drag = false;
+    lastX = a;
+  }
+  function up() {
+    if (aim >= 0 && !drag) rotate();
+    aim = -1;
+    drag = false;
+  }
+  function direction(d: string) {
+    if (delay > 0 || dropTime || ended) return;
+    if (d === "left" || d === "right") move(x + (d === "left" ? -1 : 1));
+    else if (d === "up") rotate();
+    else fire();
+  }
+  const off = onInterrupt(() => {
+    aim = -1;
+    drag = false;
+  });
+  onSurge(c, () => {
+    slow = 9;
+    shield = true;
+    const id = b.a.findIndex((u) => u?.kind === "germ");
+    if (id >= 0 && !split && !dropTime && !delay && !won) {
+      serum = Math.max(serum, 2);
+      inject(id);
+      b.gravity();
+    }
+    dose.super = true;
+    wild = true;
+    charge = 3;
+    serum = Math.min(4, serum + 2);
+    c.fx.burst(360, 455, gold, 45);
+  });
+  start(mode);
+  function solve(): Pt | undefined {
+    if (ended || delay > 0 || dropTime > 0 || c.over) return;
+    if (!armed && c.progress < c.goal)
+      return { x: rd.options[0] === rd.target ? 82 : 638, y: 615 };
+    if (serum >= 2 && !split) {
+      let id = -1,
+        priority = -1e6;
+      for (let i = 0; i < b.a.length; i++) {
+        const t = b.a[i];
+        if (t?.kind !== "germ") continue;
+        const score =
+          Math.floor(i / W) -
+          b.top(i % W) +
+          (b.a[i % W]?.kind === "wall" ? 90 : 0) +
+          (t.k === 1 ? 20 : 0) +
+          (t.k === symptom() ? 1 : 0);
+        if (score > priority) {
+          priority = score;
+          id = i;
+        }
+      }
+      if (
+        id >= 0 &&
+        (rooms.reduce((a, v) => a + v.remaining(), 0) >
+          c.goal - c.progress + 1 ||
+          c.progress === c.goal)
+      )
+        return { x: col(id % W), y: row(Math.floor(id / W)) };
+    }
+    // Plan only reachable drops. Use the same rotation, steering and hard drop as play.
+    let best = -1e9,
+      dest = x,
+      r = rot;
+    for (let j = 0; j < b.width; j++) {
+      if (!fit(j, y, rot)) continue;
+      for (let i = 0; i < 4; i++) {
+        if (!fit(j, y, i)) continue;
+        const v = bottom(j, y, i);
+        const q = Object.assign(Object.create(Bottle.prototype) as Bottle, b);
+        q.a = b.a.map((t) => (t ? { ...t } : null));
+        const ids = dose.colors.map(
+          (_, n) => (v + n * dy(i)) * W + j + n * dx(i),
+        );
+        const w = q.land(ids, dose.colors, v - y, split, dose);
+        const cost = q.remaining() - b.remaining();
+        let s =
+          -1000 * cost +
+          300 * w.king +
+          80 * w.broken +
+          25 * w.best +
+          v * 11 -
+          Math.abs(j - x) -
+          ((i - rot + 4) % 4);
+        if (
+          c.progress < c.goal &&
+          rooms.reduce((a, v) => a + v.remaining(), 0) + cost <
+            c.goal - c.progress + 1
+        )
+          s -= 20000 - 1000 * cost;
+        if (w.healed) s -= 10000;
+        for (let a = 0; a < b.width; a++)
+          for (let l = 0; l < H; l++) {
+            const t = q.a[l * W + a];
+            if (t?.kind === "dose" || t?.kind === "junk") s -= (H - l) ** 2;
+          }
+        if (s > best) {
+          best = s;
+          dest = j;
+          r = i;
+        }
+      }
+    }
+    if (dest !== x && fit(x + Math.sign(dest - x), y, rot))
+      return { x: dest > x ? 452 : 90, y: 875 };
+    if (r !== rot && fit(x, y, (rot + 1) % 4)) return { x: 271, y: 875 };
+    return { x: 620, y: 875 };
+  }
+  function draw(g: G) {
+    back(g, c.t);
+    horizon(g, c, 0.81);
+    const skin = [
+      "#23b8ae",
+      "#849dfb",
+      "#ffc458",
+      "#de6cc3",
+      "#fc6373",
+      "#52bdd3",
+      "#ce6aed",
+      "#3ae5b4",
+      "#ff9467",
+      "#ecbc48",
+    ][stage];
+    slab(g, 8, 182, 704, 76, ink, 17);
+    for (let j = 0; j < 3; j++) {
+      const v = rooms[j],
+        xx = 92 + 184 * j;
+      if (mode === "ward") {
+        slab(g, xx - 89, 187, 178, 64, j === room ? "#185b6f" : "#142640", 15);
+        mini(g, v, xx - 86, 193, 4);
+        label(g, parts[j], xx + 21, 207, 20, v.sealed ? mint : white, 130);
+        label(
+          g,
+          v.sealed ? "✓" : String(v.remaining()),
+          xx + 24,
+          234,
+          23,
+          mint,
+        );
+      } else
+        label(
+          g,
+          !turn && mode === "clinic" && !armed && !split
+            ? ["Duelo", "Tres salas", "Epidemia"][j]
+            : j === 0
+              ? titles[stage]
+              : j === 1
+                ? mode === "endless" && turn >= c.goal
+                  ? "Salir  ›"
+                  : T.wardCure
+                : score + " pts",
+          xx,
+          219,
+          22,
+          j === 1 ? gold : white,
+          177,
+        );
+    }
+    label(g, "★ " + bank, 625, 218, 20, gold, 118);
+    if (mode === "duel") {
+      slab(g, 195, 186, 159, 65, ink, 11);
+      mini(g, enemy, 203, 191, 4.5);
+      label(g, "VS " + enemy.remaining(), 297, 218, 19, gold, 94);
+    }
+    if (mode === "ward") slab(g, 12, 246, 696 * outbreak, 6, colors[0], 3);
+    const leftEdge = left();
+    g.save();
+    if (shaking > 0)
+      g.translate(
+        Math.sin(c.t * 75) * shaking * 13,
+        Math.cos(c.t * 58) * shaking * 10,
+      );
+    slab(g, leftEdge - 10, Y - 9, b.width * size + 20, H * size + 17, skin, 19);
+    slab(
+      g,
+      leftEdge - 5,
+      Y - 5,
+      b.width * size + 10,
+      H * size + 9,
+      "#071831",
+      16,
+    );
+    for (let i = 0; i < H; i++)
+      for (let j = 0; j < b.width; j++) {
+        const xx = col(j),
+          yy = row(i),
+          u = b.a[i * W + j];
+        slab(
+          g,
+          xx - 18,
+          yy - 18,
+          36,
+          36,
+          (i + j) % 2 ? "#122c49" : "#112643",
+          7,
+        );
+        if (!u) continue;
+        if (u.kind === "wall") {
+          slab(g, xx - 20, yy - 18, 40, 36, "#647a92", 6);
+          line(g, xx - 14, yy - 11, xx + 14, yy - 11, white, 3);
+          continue;
+        }
+        if (u.kind === "core") continue;
+        if (u.link) {
+          if (j < b.width - 1 && b.a[i * W + j + 1]?.link === u.link)
+            line(g, xx, yy, xx + size, yy, white, 10);
+          if (b.a[(i + 1) * W + j]?.link === u.link)
+            line(g, xx, yy, xx, row(i + 1), white, 10);
+        }
+        icon(g, xx, yy, 16, u.k, u.kind === "germ", c.t);
+        if (u.armor || u.ice || u.infected || u.kind === "junk") {
+          slab(
+            g,
+            xx - 17,
+            yy - 17,
+            34,
+            34,
+            u.ice ? "#92faff91" : "#29193280",
+            7,
+          );
+          label(
+            g,
+            u.ice ? "❄" : u.armor ? "◆" : u.infected ? String(u.infected) : "×",
+            xx,
+            yy,
+            21,
+          );
+        }
+      }
+    for (let k = 0; k < 3; k++) {
+      if (level < k + 2 || (turn + 1) % [3, 7, 4][k] !== 0) continue;
+      const at = b.a.findIndex((u) => u?.kind === "germ" && u.k === k);
+      if (at < 0) continue;
+      const tx = col(at % W),
+        ty = row(Math.floor(at / W)) - 24;
+      slab(g, tx - 49, ty - 12, 98, 24, ink, 7);
+      label(g, verbs[k], tx, ty, 15, colors[k], 96);
+    }
+    if (b.hp) {
+      const id = b.a.findIndex(isCore);
+      const xx = col(id % W) + size / 2,
+        yy = row(Math.floor(id / W)) + ((b.up ? -1 : 1) * size) / 2;
+      icon(g, xx, yy, 31, order[b.max - b.hp], true, c.t * 2);
+      label(g, "♛", xx, yy - 32, 27, gold);
+      slab(g, xx - 35, yy + 24, 70, 7, ink, 3);
+      slab(g, xx - 35, yy + 24, (70 * b.hp) / b.max, 7, mint, 3);
+    }
+    if (!won && delay <= 0) {
+      const dest = bottom();
+      for (let j = 0; j < dose.colors.length; j++) {
+        const xx = col(x + j * dx(rot)),
+          yy = row(
+            (dropTime > 0 ? dropY - (dropY - y) * (dropTime / 0.27) ** 2 : y) +
+              j * dy(rot),
+          );
+        g.globalAlpha = 0.33;
+        icon(g, xx, row(dest + j * dy(rot)), 17, dose.colors[j]);
+        g.globalAlpha = 1;
+        if (j)
+          line(
+            g,
+            xx,
+            yy,
+            xx - size * dx(rot),
+            yy - size * dy(rot) * (b.up ? -1 : 1),
+            white,
+            11,
+          );
+        if (dose.super) oval(g, xx, yy, 21, 21, gold);
+        icon(g, xx, yy, 17, dose.colors[j]);
+        if (!j && dose.spot) {
+          oval(g, xx + 10, yy, 5, 5, ink);
+          oval(g, xx - 9, yy + 8, 4, 4, ink);
+          label(g, "5", xx, yy, 15);
+        }
+      }
+    }
+    g.restore();
+    if (serum >= 2) {
+      slab(g, 200, 732, 320, 33, ink, 12);
+      label(
+        g,
+        "◎  " + Math.floor(serum / 2) + "  •  Tap a germ",
+        360,
+        749,
+        19,
+        mint,
+      );
+    }
+    if (pulse > 0) {
+      const f = Math.min(1, (0.65 - pulse) * 2.45),
+        xx = 82 + (aimX - 82) * f,
+        yy = 694 + (aimY - 694) * f - Math.sin(f * Math.PI) * 180;
+      line(g, xx, yy, xx - 10, yy + 21, colors[boltColor], 8);
+      oval(g, xx, yy, 23, 23, colors[boltColor]);
+      oval(g, xx, yy, 17, 17, white);
+      oval(g, xx, yy, 9, 9, mint);
+      if (f >= 1) {
+        g.strokeStyle = white;
+        g.lineWidth = 4;
+        g.beginPath();
+        g.arc(xx, yy, Math.max(1, 70 - pulse * 230), 0, 6.29);
+        g.stroke();
+      }
+    }
+    if (shotTime > 0) {
+      const r = 1 - shotTime / 0.52;
+      line(
+        g,
+        Math.max(left(), shotX - 760 * r),
+        shotLength,
+        Math.min(720 - left(), shotX + 760 * r),
+        shotLength,
+        colors[shotBit],
+        37 * (1 - r),
+      );
+      line(
+        g,
+        Math.max(left(), shotX - 760 * r),
+        shotLength,
+        Math.min(720 - left(), shotX + 760 * r),
+        shotLength,
+        white,
+        17 * (1 - r),
+      );
+    }
+    for (let j = 0; j < 2; j++) {
+      const xx = j ? 637 : 83;
+      slab(g, xx - 73, 272, 146, 132, ink, 19);
+      label(g, j ? "Siguiente" : "Reserva", xx, 292, 21, mint, 139);
+      if (!j && hold) sample(g, hold, xx, 352, 18);
+      if (!j && !hold) label(g, "+", xx, 354, 41, white);
+      if (j)
+        for (let z = 0; z < preview; z++)
+          sample(g, queue[z], xx, 323 + z * 31, 13);
+      slab(g, xx - 73, 416, 146, 97, "#13465e", 16);
+      label(g, j ? "⇆" : split ? "½" : "↔", xx, 444, 36, gold);
+      label(
+        g,
+        j ? "Cambiar" : split ? T.wardHalf : T.wardSplit,
+        xx,
+        487,
+        21,
+        white,
+        136,
+      );
+      slab(g, xx - 73, 529, 146, 165, ink, 19);
+      if (!armed && c.progress < c.goal) {
+        if (rd.options[j])
+          c.item(g, rd.options[j], rd.mode, xx, 614, 78, {
+            hl: c.hintOn && rd.options[j] === rd.target ? 1 : 0,
+          });
+      } else if (!j && mode === "duel") {
+        mini(g, enemy, xx - 39, 533, 10);
+        label(g, "VS " + enemy.remaining(), xx, 675, 21, gold);
+      } else {
+        label(
+          g,
+          j ? "par " + b.par : thermal[Math.min(2, Math.floor(heat / 3))],
+          xx,
+          561,
+          19,
+          gold,
+          138,
+        );
+        label(g, j ? String(b.turns) : "⚡ " + charge + "/3", xx, 610, 28);
+        label(g, j ? "dosis" : "fiebre", xx, 660, 19, mint);
+      }
+    }
+    label(
+      g,
+      b.shape === 1 ? T.wardNarrow : b.width >= 9 ? T.wardWide : "×" + combo,
+      82,
+      721,
+      19,
+      white,
+      148,
+    );
+    label(g, b.remaining() + " virus", 637, 721, 20, white, 148);
+    slab(g, 14, 767, 692, 44, ink, 15);
+    label(
+      g,
+      b.hp
+        ? [T.wardFirst, T.wardNext, T.wardLast][b.max - b.hp]
+        : symptoms[symptom()] + "  •  " + names[symptom()],
+      186,
+      789,
+      21,
+      gold,
+      322,
+    );
+    label(
+      g,
+      note > 0
+        ? notice
+        : (flip > 0 ? "↑ " + Math.ceil(flip) + " s   •   " : "") +
+            (mode === "endless" ? "∞" : limit - turn + " dosis") +
+            "  •  " +
+            (armed
+              ? "⚡ " + rd.target.es
+              : "4 × " + (names[dose.colors[0]] ?? T.wardWild)),
+      531,
+      789,
+      21,
+      mint,
+      320,
+    );
+    for (let j = 0; j < 4; j++) {
+      const xx = 90 + 180 * j;
+      slab(g, xx - 82, 823, 164, 141, "#020c22bb", 24);
+      slab(g, xx - 81, 816, 162, 139, j === 3 ? "#b7572de6" : "#135370db", 24);
+      slab(g, xx - 67, 822, 134, 4, j === 3 ? gold : mint, 2);
+      label(
+        g,
+        j === 0 ? "◀" : j === 1 ? "↻" : j === 2 ? "▶" : b.up ? "▲" : "▼",
+        xx,
+        872,
+        44,
+      );
+      label(g, ["izquierda", "girar", "derecha", "soltar"][j], xx, 925, 20);
+    }
+    if (injury > 0) {
+      g.strokeStyle = colors[0];
+      g.lineWidth = 20;
+      g.strokeRect(0, 0, 720, 1000);
+    }
+    if (won) {
+      slab(g, 42, 351, 636, 304, ink, 32);
+      label(g, "★".repeat(won), 360, 432, 74, gold);
+      label(g, stars[won - 1], 360, 511, 38);
+      label(g, turn + " dosis   •   " + score + " pts", 360, 580, 29, mint);
+    }
+  }
+  function sample(g: G, d: Dose, xx: number, yy: number, r: number) {
+    for (let j = 0; j < d.colors.length; j++)
+      icon(g, xx + (j - (d.colors.length - 1) / 2) * r * 2, yy, r, d.colors[j]);
+  }
+  function mini(g: G, v: Bottle, xx: number, yy: number, r: number) {
+    slab(g, xx - 2, yy - 2, v.width * r + 4, H * r + 4, "#041320", 4);
+    for (let i = 0; i < v.a.length; i++) {
+      const u = v.a[i];
+      if (!u) continue;
+      g.fillStyle = colors[u.k] || white;
+      g.fillRect(
+        xx + (i % W) * r,
+        yy + (v.up ? H - 1 - Math.floor(i / W) : Math.floor(i / W)) * r,
+        r - 1,
+        r - 1,
+      );
+    }
+  }
+  return {
+    update: tick,
+    draw,
+    down,
+    move(p) {
+      if (aim >= 0 && Math.abs(p.x - lastX) > 18) {
+        drag = true;
+        move(x + Math.sign(p.x - lastX));
+        lastX = p.x;
+      }
+    },
+    up,
+    dir: direction,
+    act: fire,
+    destroy: off,
+    hint() {
+      slow = 5;
+      c.say(rd.target.es);
+    },
+    solve,
+    dbg: () => ({
+      mode,
+      turn,
+      score,
+      won,
+      room,
+      rooms,
+      enemy,
+      b,
+      armed,
+      side: rd.options[0] === rd.target ? 0 : 1,
+      x,
+      y,
+      rot,
+      dose,
+      split,
+      tail,
+      hold,
+      delay,
+      dropTime,
+      dropY,
+      heat,
+      serum,
+      patientTime,
+      flip,
+      outbreak,
+      clock,
+      spun,
+      charge,
+      queue,
+      bank,
+      preview,
+      tri,
+      shield,
+      limit,
+      first,
+      verbs,
+      gapText: b.remaining() + " germs left",
+    }),
+  };
+}
