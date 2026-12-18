@@ -5,6 +5,13 @@
  * Add a new spoken string here, never inline, or it will be silent on such devices.
  */
 export const T = {
+  gridWarn0: "¡Cuidado, el rojo!",
+  gridWarn1: "¡Cuidado, el verde!",
+  gridWarn2: "¡Cuidado, el azul!",
+  gridWarn3: "¡Cuidado, el amarillo!",
+  gridChain: "cadena", gridUp: "arriba", gridDown: "abajo",
+  gridLeft: "izquierda", gridRight: "derecha",
+  gridRed: "rojo", gridGreen: "verde", gridBlue: "azul", gridGold: "amarillo",
   pairLantern: "la luz",
   pairGood: "bien",
   pairGreat: "muy bien",

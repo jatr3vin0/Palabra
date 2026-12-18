@@ -9416,7 +9416,12 @@
    "Palacio Real": "narrator/12abf87c3f30f08b173214fe63f7a3d8387305d8.mp3",
    "Giralda": "narrator/65d1645ce0d56ba28c7409b16a85e4239ac630ed.mp3",
    "Alhambra": "narrator/d8ac06f5e847eb027e87b2d139fc94e9bf60d1ac.mp3",
-   "Sagrada Familia": "narrator/022ee1b0ae1076c964f6ff85754b8f09db0a3fcd.mp3"
+   "Sagrada Familia": "narrator/022ee1b0ae1076c964f6ff85754b8f09db0a3fcd.mp3",
+   "¡Cuidado, el rojo!": "narrator/a91926de970b5c8238cfc99d407c0c98b117116d.mp3",
+   "¡Cuidado, el verde!": "narrator/5eabf874ea13db1edddc9aec0138858c6130143a.mp3",
+   "¡Cuidado, el azul!": "narrator/31c8698a90703bdc90ac8e470435016ad8f67b3b.mp3",
+   "¡Cuidado, el amarillo!": "narrator/e6903ebebbbb161ed3011485d2993f30cc8982d6.mp3",
+   "¡Sube el agua!": "narrator/5f33118429aa43e545c1f6352990b30feafb65e1.mp3"
   },
   "scripture": {
    "Escucha la Palabra de Dios.": "scripture/c89cf365f04238f3b0c7cdc7c407dac3663a7d21.mp3",
