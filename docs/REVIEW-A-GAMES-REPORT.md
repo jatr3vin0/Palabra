@@ -694,3 +694,13 @@ Top-down crate puzzle. Move one tile, push from behind, undo or reset a blocked 
 The workshop now requires the blue worker on enciende, a portal crossing and both deliveries. Arrow rules apply to walking and moving cargo. Switches read both workers and crates. Preserved ice, heavy limits, feather pulls, undo and par medals. Wrong star pushes cost a life and roll back without advancing. Cached checked paths for undo and repeated solving.
 
 No new spoken lines. All 80 crate assignments had named solutions and the grading test rejected both wrong identities in every layout. The independent touch driver initially reached a dead end. It now tests reset and searches for another route. Of 20 attempted decoys, 15 reached the star and lost a life. Five encountered dead ends first and verified ungraded reset. All 20 recovered with the correct delivery. Final results include 100 pointer cases, 60 campaign runs, eight fixture checks including 100 mixed routes, three preview sizes and a fresh 2/2 bot in 67 seconds. Physical phone legibility remains open.
+
+### Simón Dice pre-change audit
+
+Four rotating pads combine visual patterns, spoken substitutions, reversed phrases and light-then-voice pairs. The final prompt currently accepts immediate answers until a timeout. Its fixed tick is unrelated to a conductor or hit window. A timeout on a solo calls the word grader and a successful solo grants the same shield as a perfect streak. Preserve the memory challenge, build a paced finale and distinguish physical timing from word credit. Verify replay, tempo, word-only errors, shield consumption and a complete coda.
+
+### Simón Dice results
+
+Kept the picture rotation, reverse phrases, bonus shields and melodic replay. The new conductor cues a shrinking green response window, a pulse and a center-hit reward. Each failed beat now repeats the note without a vocabulary debit. An incorrect picture during the window costs a life even with protection.
+
+The first browser run caught a missing drawing import. The pointer test also played a beat before its assertion and was corrected to wait for the conductor. After correction the checks cover 60 campaigns, 100 pointer cases, seven fixtures including 100 mixed melodies, three preview sizes and a fresh 2/2 bot in 86 seconds. No new spoken lines. The duet uses the existing narrator and the coda uses speech over chords. Separate vocalists and sung clips remain audio-production work. Physical phone timing remains open.

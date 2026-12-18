@@ -23,7 +23,7 @@ function note(i: number, chord = false) {
   } catch {}
 }
 import type { GameCtx, GameDef, Dir, Pt } from "../engine";
-import { slab, oval, ring, type G } from "./field";
+import { line, slab, oval, ring, type G } from "./field";
 export const simon: GameDef = {
   id: "simon",
   mechanic: "sequence-memory",
@@ -35,13 +35,20 @@ export const simon: GameDef = {
     es: "Repite el ritmo. Algunas luces se convierten en palabras.",
     en: "Repeat the rhythm. Some lights turn into spoken words.",
   },
-  make: (c) => guided(c,"simon",()=>chimes(c, true)),
+  make: (c) => guided(c, "simon", () => chimes(c, true)),
 };
 const tones = ["flip", "jump", "tick", "pop"] as const;
 const dirs: Dir[] = ["up", "left", "right", "down"],
   colors = ["#ff8269", "#6cafff", "#ffc65b", "#54dfba"];
 
-function text(g: G, t: string, u: number, v: number, size = 28, col = "#fff5de") {
+function text(
+  g: G,
+  t: string,
+  u: number,
+  v: number,
+  size = 28,
+  col = "#fff5de",
+) {
   g.font = "900 " + size + "px system-ui";
   g.textAlign = "center";
   g.textBaseline = "middle";
@@ -54,9 +61,21 @@ export function chimes(c: GameCtx, radio = false) {
   const level = (c as GameCtx & { level?: number }).level ?? 1;
   const limit = 9;
   const movements = level === 1 ? 8 : level === 2 ? 10 : 12;
-  const angle = (level - 1) * Math.PI / 5;
-  const x = [0,-1,1,0].map((d,i)=>360+207*(d*Math.cos(angle)-(i===0?-1:i===3?1:0)*Math.sin(angle)));
-  const y = [0,-1,1,0].map((d,i)=>574+207*(d*Math.sin(angle)+(i===0?-1:i===3?1:0)*Math.cos(angle)));
+  const angle = ((level - 1) * Math.PI) / 5;
+  const x = [0, -1, 1, 0].map(
+    (d, i) =>
+      360 +
+      207 *
+        (d * Math.cos(angle) -
+          (i === 0 ? -1 : i === 3 ? 1 : 0) * Math.sin(angle)),
+  );
+  const y = [0, -1, 1, 0].map(
+    (d, i) =>
+      574 +
+      207 *
+        (d * Math.sin(angle) +
+          (i === 0 ? -1 : i === 3 ? 1 : 0) * Math.cos(angle)),
+  );
   let perfect = 0,
     shield = false,
     clean = true,
@@ -65,7 +84,31 @@ export function chimes(c: GameCtx, radio = false) {
     duet = false,
     beat = 0,
     remix = 0;
-  const step = () => (rounds === 2 ? 0.94 : Math.max(0.31, 0.69 - rounds * 0.029));
+  const step = () =>
+    rounds === 2
+      ? 0.94
+      : rounds >= 10
+        ? Math.max(0.29, 0.36 - (rounds - 10) * 0.065)
+        : 0.69 - rounds * 0.029;
+  let windowLength = 0,
+    opening = 0,
+    thump = 0,
+    response = 0;
+  const live = () =>
+    phase === "echo" && (!boss || (timer <= opening && timer > 0));
+  const pulse = () =>
+    Math.max(0.24, 0.47 - Math.max(0, rounds - 9) * 0.055 - index * 0.015);
+  function callBeat() {
+    if (set) {
+      spoken = set.options[seq[index]].es;
+      c.say(spoken);
+    } else signal(seq[index]);
+    phase = "echo";
+    beat = 0;
+    opening = 1.03 - level * 0.026 - index * 0.036;
+    windowLength = opening + Math.max(0.82, 0.99 - index * 0.035);
+    timer = windowLength;
+  }
   const score = () => (reverse ? seq.length - index - 1 : index);
   const seq: number[] = [];
   let phase: Phase = "listen",
@@ -94,12 +137,15 @@ export function chimes(c: GameCtx, radio = false) {
     const i = seq[score()],
       w = set.options[i];
     c.answer(ok, x[i], y[i], w, true);
-    if (ok) { credited.add(rounds); shield = true; }
-    else c.setPrompt({ say: w.es, es: w.es, en: w.en, emoji: w.emoji });
+    if (ok) {
+      credited.add(rounds);
+      shield = true;
+    } else c.setPrompt({ say: w.es, es: w.es, en: w.en, emoji: w.emoji });
   }
   function append() {
     let pad = Math.floor(Math.random() * 4);
-    if (pad === seq[seq.length - 1] && pad === seq[seq.length - 2]) pad = (pad + 1) % 4;
+    if (pad === seq[seq.length - 1] && pad === seq[seq.length - 2])
+      pad = (pad + 1) % 4;
     if (seq.length < 4) while (seq.includes(pad)) pad = (pad + 1) % 4;
     seq.push(pad);
   }
@@ -111,13 +157,26 @@ export function chimes(c: GameCtx, radio = false) {
     if (radio) note(i);
     else c.sfx(tones[i]);
   }
-  function fail() {
+  function fail(timing = false) {
     clean = false;
     perfect = 0;
-    mark(false);
-    if (shield) {
+    const language =
+      !timing && !!set && (boss || (score() === solo && !credited.has(rounds)));
+    const expected = seq[score()];
+    if (language && set) {
+      if (boss)
+        c.answer(false, x[expected], y[expected], set.options[expected], true);
+      else mark(false);
+    }
+    response = -0.62;
+    if (!language && shield) {
       shield = false;
       timer = 2.6;
+      if (boss) {
+        phase = "listen";
+        timer = 0.95;
+        spoken = "";
+      }
       flash = seq[score()];
       lit = 0.65;
       if (radio) c.say(T.shieldCh);
@@ -129,13 +188,26 @@ export function chimes(c: GameCtx, radio = false) {
     timer = 1.75;
     flash = seq[score()];
     lit = 1.35;
-    c.hurt(x[flash], y[flash]);
+    if (!language) c.hurt(x[flash], y[flash]);
   }
   function strike(i: number) {
     if (c.over || phase !== "echo" || lock > 0 || i < 0) return;
+    if (boss && !live()) {
+      fail(true);
+      return;
+    }
     if (i !== seq[score()]) {
       fail();
       return;
+    }
+    if (boss) {
+      response = 0.48;
+      c.fx.burst(x[i], y[i], colors[i], 24);
+      const center = opening * 0.5;
+      if (Math.abs(timer - center) < 0.16) {
+        c.extraCoins++;
+        c.fx.popup(360, 450, "♪ +1", "#ffed8b");
+      }
     }
     mark(true);
     signal(i);
@@ -144,7 +216,7 @@ export function chimes(c: GameCtx, radio = false) {
     timer = rounds >= 10 ? 2.2 : 3.8;
     if (index < seq.length && boss) {
       phase = "listen";
-      timer = 0.42;
+      timer = Math.max(0.32, 0.52 - index * 0.04);
       spoken = "";
       return;
     }
@@ -169,16 +241,19 @@ export function chimes(c: GameCtx, radio = false) {
     lit = Math.max(0, lit - dt);
     lock = Math.max(0, lock - dt);
     timer -= dt;
-    if (phase === "echo" && rounds >= 10) {
+    thump = Math.max(0, thump - dt);
+    response = Math.sign(response) * Math.max(0, Math.abs(response) - dt);
+    if (phase === "echo" && (boss || rounds >= 10)) {
       beat -= dt;
       if (beat <= 0) {
-        beat = 0.42;
+        beat = pulse();
+        thump = 0.16;
         c.sfx("tick");
       }
     }
     if (timer > 0) return;
     if (phase === "echo") {
-      fail();
+      fail(true);
       return;
     }
     if (phase === "coda") {
@@ -204,15 +279,27 @@ export function chimes(c: GameCtx, radio = false) {
           for (let j = 0; j < 4; j++) append();
         }
         append();
-        reverse = rounds === 3 || rounds === 8 || (level >= 4 && rounds===5+level%2);
+        reverse =
+          rounds === 3 ||
+          rounds === 8 ||
+          (level >= 4 && rounds === 5 + (level % 2));
         boss = rounds === movements - 1;
-        duet = rounds === 4 || rounds === 7 || (level>=7 && rounds===8+level%3);
-        if (boss) seq.length = 5;
+        duet =
+          rounds === 4 ||
+          rounds === 7 ||
+          (level >= 7 && rounds === 8 + (level % 3));
+        if (boss) {
+          seq.length = 5;
+          index = 0;
+          reverse = duet = false;
+        }
       }
       spoken = "";
       if (radio) {
         const msg = boss
-          ? ""
+          ? rounds >= 10
+            ? T.hurryCh
+            : ""
           : reverse
             ? T.reverseCh
             : rounds === 2
@@ -227,16 +314,13 @@ export function chimes(c: GameCtx, radio = false) {
       solo = soloAt();
       cue();
       phase = "listen";
-      index = 0;
+      if (!boss) index = 0;
       timer = 1.1 * c.speed;
       return;
     }
 
-    if (boss && set) {
-      spoken = set.options[seq[index]].es;
-      c.say(spoken);
-      phase = "echo";
-      timer = Math.max(1.55, 2.45 - 0.08 * level) * c.speed;
+    if (boss) {
+      callBeat();
       return;
     }
     if (spoken) cue();
@@ -277,9 +361,13 @@ export function chimes(c: GameCtx, radio = false) {
       (shield ? "🛡 " : "") +
         "♫ " +
         Math.min(rounds + 1, movements) +
-        "/" + movements + "   " +
+        "/" +
+        movements +
+        "   " +
         (boss
-          ? "🎤  AL COMPÁS"
+          ? rounds >= 10
+            ? T.hurryCh
+            : "AL COMPÁS"
           : reverse
             ? "↶ AL REVÉS"
             : duet
@@ -298,7 +386,17 @@ export function chimes(c: GameCtx, radio = false) {
     );
     text(
       g,
-      live ? "✋  REPEAT" : phase === "retry" ? "↶  " + (failed + 1) : phase === "listen" ? "♫  LISTEN" : "✓",
+      live
+        ? boss
+          ? timer <= opening
+            ? "TAP"
+            : "LISTEN"
+          : "REPEAT"
+        : phase === "retry"
+          ? "↶  " + (failed + 1)
+          : phase === "listen"
+            ? "♫  LISTEN"
+            : "✓",
       360,
       201,
       37,
@@ -308,11 +406,27 @@ export function chimes(c: GameCtx, radio = false) {
       const on = flash === i && lit > 0;
       oval(g, x[i], y[i] + 12, 126, 126, "#090e25");
       oval(g, x[i], y[i], 123, 123, colors[i]);
-      oval(g, x[i], y[i], 111, 111, on ? (phase === "retry" ? "#f55b61" : "#fffbe8") : "#20274c");
+      oval(
+        g,
+        x[i],
+        y[i],
+        111,
+        111,
+        on ? (phase === "retry" ? "#f55b61" : "#fffbe8") : "#20274c",
+      );
       if (on) ring(g, x[i], y[i], 130 + 8 * lit, "#fff");
       if (set)
-        c.item(g, set.options[i], set.mode, x[i], y[i] - 10, 120, { hl: +(c.hintOn && live && seq[score()] === i) });
-      text(g, "↑←→↓"[i], x[i], y[i] + (set ? 74 : 0), set ? 39 : 72, on ? "#182344" : colors[i]);
+        c.item(g, set.options[i], set.mode, x[i], y[i] - 10, 120, {
+          hl: +(c.hintOn && live && seq[score()] === i),
+        });
+      text(
+        g,
+        "↑←→↓"[i],
+        x[i],
+        y[i] + (set ? 74 : 0),
+        set ? 39 : 72,
+        on ? "#182344" : colors[i],
+      );
     }
     if (spoken) {
       slab(g, 48, 155, 624, 85, "#243351");
@@ -322,8 +436,41 @@ export function chimes(c: GameCtx, radio = false) {
       text(g, spoken, 0, 0, 36);
       g.restore();
     }
-    if (live) ring(g, 360, 574, 56, "#70ffdd", timer / 4.4);
-    text(g, seq.length + " / " + limit, 360, 574, 24);
+    if (boss && phase !== "coda") {
+      const ready = live && timer <= opening;
+      const hue = response < 0 ? "#ff6764" : ready ? "#68fbd0" : "#ffd266";
+      const cy = 574 + Math.sin(index + timer * 6) * 4;
+      oval(g, 360, cy, 59, 59, "#151d37");
+      oval(g, 360, cy - 5, 38, 41, "#834736");
+      slab(g, 326, cy - 33, 68, 11, hue);
+      for (const k of [-1, 1]) {
+        oval(g, 360 + 14 * k, cy - 10, 6, 7, "#fff");
+        oval(g, 360 + 14 * k, cy - 9, 3, 4, "#192137");
+        line(
+          g,
+          360 + 27 * k,
+          cy + 28,
+          360 + 51 * k,
+          cy + (ready ? -18 : 14),
+          hue,
+          8,
+        );
+      }
+      oval(
+        g,
+        360,
+        cy + 12,
+        10,
+        ready ? 3 : 6 + 4 * Math.sin(timer * 22),
+        "#211323",
+      );
+      ring(g, 360, 574, 64 + thump * 39, hue, live ? timer / windowLength : 1);
+      text(g, ready ? "●  TAP" : "♫  LISTEN", 360, 646, 18, hue);
+    } else {
+      if (live)
+        ring(g, 360, 574, 56 + thump * 42, "#70ffdd", Math.min(1, timer / 4.4));
+      text(g, seq.length + " / " + limit, 360, 574, 24);
+    }
     for (let i = 0; i < limit; i++) {
       const u = 360 + (i - (limit - 1) / 2) * 52;
       slab(
@@ -332,24 +479,57 @@ export function chimes(c: GameCtx, radio = false) {
         939,
         36,
         23,
-        i >= seq.length ? "#303957" : phase === "retry" && i === failed ? "#ff7766" : i < index ? "#5be1c4" : "#fff3dd",
+        i >= seq.length
+          ? "#303957"
+          : phase === "retry" && i === failed
+            ? "#ff7766"
+            : i < index
+              ? "#5be1c4"
+              : "#fff3dd",
         8,
       );
     }
   }
-  onSurge(c, () => { shield=true; if(phase==="echo") timer+=3; });
+  onSurge(c, () => {
+    shield = true;
+    if (phase === "echo") timer += 3;
+  });
   return {
     draw,
     update,
     solve() {
-      if (phase === "echo" && timer <= (boss ? 1.3 : 4.28)) strike(seq[score()]);
+      if (live() && timer <= (boss ? opening * 0.6 : 4.28))
+        strike(seq[score()]);
     },
     dir(d: Dir) {
       strike(dirs.indexOf(d));
     },
     down(p: Pt) {
-      for (let i = 0; i < 4; i++) if (Math.hypot(p.x - x[i], p.y - y[i]) < 127) strike(i);
+      for (let i = 0; i < 4; i++)
+        if (Math.hypot(p.x - x[i], p.y - y[i]) < 127) strike(i);
     },
-    dbg: () => ({ seq, reverse, shield, boss, duet, solo, spoken, phase, index, limit, flash, rounds, failed, timer }),
+    dbg: () => ({
+      x,
+      y,
+      lock,
+      live: live(),
+      pace: step(),
+      opening,
+      beat,
+      seq,
+      reverse,
+      shield,
+      boss,
+      duet,
+      solo,
+      spoken,
+      phase,
+      index,
+      limit,
+      flash,
+      rounds,
+      failed,
+      timer,
+    }),
   };
 }

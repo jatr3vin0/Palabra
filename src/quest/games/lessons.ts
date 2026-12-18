@@ -198,7 +198,7 @@ export const lessons = {
   simon: [
     "Watch the lights. Wait for the hand before repeating the pattern.",
     "Remember the matching pad",
-    "A word replaces a flash. For a duet, play light then word. Reverse means play backwards.",
+    "Duet means light then word. Reverse means backwards. In the finale, wait for green and tap the word on the beat.",
   ],
   adivina: [
     "Spell the hidden Spanish word before the wolf reaches the gate.",
