@@ -6799,9 +6799,9 @@
 },
 "narrator/488e7b2390f075709b5073776373bce288be40ab.mp3": {
 "text": "José va al pueblo.",
-"status": "fallback",
-"score": 0.9,
-"heard": " José Valpueblo."
+"status": "f5",
+"score": 1.0,
+"tries": 2
 },
 "narrator/4cb8146d5cf0039f2c0ff99348359326d7126961.mp3": {
 "text": "el arrepentimiento",
@@ -10798,7 +10798,7 @@
 "text": "Juan, capítulo catorce, versículo seis.",
 "status": "fallback",
 "score": 0.5,
-"heard": " 1 capítulo 14 versículo 6  [missing: juan]"
+"heard": " Joan capítulo 14 versículo 6  [missing: juan]"
 },
 "scripture/602fa73b64d889380bde32b15f4d44364573e36c.mp3": {
 "text": "«que yo y mi casa serviremos á Jehová.»",
@@ -11440,7 +11440,7 @@
 "text": "¡El sello de rubí! ¡Muy bien! Y bombas. ¡Bum!",
 "status": "fallback",
 "score": 0.5,
-"heard": " el sello de rubí, muy bien, y bombas. ¡Boom!  [missing: bum]"
+"heard": " El sello de rubí. Muy bien. Bombas. Boom.  [missing: bum]"
 },
 "narrator/0de37c0156f823545b7ac32092f70fc26f6150fa.mp3": {
 "text": "Esta es la colina. Sube despacio y toca todo.",
@@ -11854,7 +11854,7 @@
 "text": "Granja de Joss No cortes mis plantas, por favor.",
 "status": "fallback",
 "score": 0.5,
-"heard": " Granja de Dios no cortes mis plantas, por favor.  [missing: jos]"
+"heard": " Granja de Yos, no cortes mis plantas, por favor.  [missing: jos]"
 },
 "narrator/4e1076b572c03f9f2221fe541ba13e47cb40a01b.mp3": {
 "text": "Poción roja. Pulsa X para beber. ¡Cura del todo!",
@@ -12538,7 +12538,7 @@
 "text": "¡Misión cumplida!. más15 gemas , puntos en Palabra",
 "status": "fallback",
 "score": 0.5,
-"heard": " Misión cumplida. Más 15G más puntos en palabra.  [missing: maskinse,gemas]"
+"heard": " Emisión cumplida. Más 15 gemas, puntos en palabra.  [missing: maskinse]"
 },
 "narrator/c40af19a790ed5f372be208513b3f822c8256e74.mp3": {
 "text": "la esperanza. La esperanza abre todas las puertas.",
@@ -13550,51 +13550,51 @@
 },
 "villagerM/936a341fe92d6fe9961eba58539f4e77f5603e11.mp3": {
 "text": "Casi: esta calle es el oeste. ¡Cruza por el CASTILLO!",
-"status": "fallback",
-"score": 0.93,
-"tries": 2
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "villagerM/943931499f98ffa8d5c37814ca4682af689f024a.mp3": {
 "text": "Casi: esta calle es el árbol. ¡Cruza por el CASTILLO!",
-"status": "fallback",
-"score": 0.93,
-"tries": 3
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "villagerM/d17c6eb9d81a9a664f09b4eb2852b7348c7a0867.mp3": {
 "text": "Casi: esta calle es el castillo. ¡Cruza por el NORTE!",
-"status": "fallback",
-"score": 0.94,
+"status": "f5",
+"score": 1.0,
 "tries": 1
 },
 "villagerM/d71b3ef040522457ab13a6a19553cbaf6cade4bb.mp3": {
 "text": "Casi: esta calle es el castillo. ¡Cruza por el BARRO!",
-"status": "fallback",
-"score": 0.95,
+"status": "f5",
+"score": 1.0,
 "tries": 1
 },
 "villagerM/dba3ce85e0f57dfe929a535fcf848472b0cd268e.mp3": {
 "text": "Casi: esta calle es el este. ¡Cruza por el SERPIENTE!",
-"status": "fallback",
-"score": 0.93,
+"status": "f5",
+"score": 1.0,
 "tries": 1
 },
 "villagerM/e0c38c5a0f9ea36b100d3772bfebae18226337ce.mp3": {
 "text": "Casi: esta calle es el serpiente. ¡Cruza por la ROCA!",
-"status": "fallback",
-"score": 0.96,
+"status": "f5",
+"score": 1.0,
 "tries": 1
 },
 "villagerM/fdee41ca6f0e156fd9bfe8c3fb7cf313e48511c3.mp3": {
 "text": "Casi: esta calle es el castillo. ¡Cruza por el CAMPO!",
-"status": "fallback",
-"score": 0.96,
+"status": "f5",
+"score": 1.0,
 "tries": 1
 },
 "elder/1dbf4898cda0468794c0162f36e3617c6ca6159f.mp3": {
 "text": "Una roca rota tapa la cueva. Eso pide una bomba. ¡Bum!",
 "status": "fallback",
-"score": 0.96,
-"tries": 2
+"score": 0.5,
+"heard": " Una roca rota tapa la cueva. Iso pide una bomba. ¡Boom!  [missing: eso,bum]"
 },
 "elder/73848a4c40570e1c5cdeec6710615149120d53dc.mp3": {
 "text": "¡A casa llegaste, peregrino! ¡Gracias por tu historia!",
@@ -13634,8 +13634,8 @@
 },
 "narrator/b1f305d35184cab3af5e713b54c61183ceb915cc.mp3": {
 "text": "Calzado del evangelio. Corre más. ¡Seguro en el hielo!",
-"status": "fallback",
-"score": 0.94,
+"status": "f5",
+"score": 1.0,
 "tries": 1
 },
 "narrator/be86f30887f18ddc8e963c918e3250f67ce175ce.mp3": {
@@ -13670,8 +13670,8 @@
 },
 "villagerM/107a351d15eb3b031a9eabbc80b1934542f546af.mp3": {
 "text": "Casi: esta calle es el serpiente. ¡Cruza por el CAMPO!",
-"status": "fallback",
-"score": 0.93,
+"status": "f5",
+"score": 1.0,
 "tries": 1
 },
 "villagerM/144e591c928edbccd4cd5ec1fe160bf8319bd7b0.mp3": {
@@ -13682,15 +13682,15 @@
 },
 "villagerM/199dc95411d86158fcdbe12174d50fdcead27126.mp3": {
 "text": "Casi: esta calle es el serpiente. ¡Cruza por el BARRO!",
-"status": "fallback",
-"score": 0.95,
+"status": "f5",
+"score": 1.0,
 "tries": 1
 },
 "villagerM/1caddd3f480d611237c113af066811c04cc17182.mp3": {
 "text": "Casi: esta calle no tiene palabra. ¡Cruza por la ROCA!",
-"status": "fallback",
-"score": 0.98,
-"tries": 1
+"status": "f5",
+"score": 1.0,
+"tries": 3
 },
 "villagerM/274894e8eeb7efef739c619f163245166b3c563a.mp3": {
 "text": "Casi: esta calle es el campo. ¡Cruza por el SERPIENTE!",
@@ -13706,27 +13706,27 @@
 },
 "villagerM/3fd06e311c20d100981e5d7de37550532f5e1b61.mp3": {
 "text": "Casi: esta calle es el castillo. ¡Cruza por el CAMINO!",
-"status": "fallback",
-"score": 0.95,
+"status": "f5",
+"score": 1.0,
 "tries": 1
 },
 "villagerM/43a17be97d07b521745601f3d5f3ef4cb07e1d97.mp3": {
 "text": "Casi: esta calle es el serpiente. ¡Cruza por el OESTE!",
-"status": "fallback",
-"score": 0.97,
+"status": "f5",
+"score": 1.0,
 "tries": 1
 },
 "villagerM/517a683f3155f35e3c27ca315dcf815fffe919ec.mp3": {
 "text": "Casi: esta calle es el serpiente. ¡Cruza por el ÁRBOL!",
-"status": "fallback",
-"score": 0.95,
+"status": "f5",
+"score": 1.0,
 "tries": 1
 },
 "villagerM/67703673be8ad5928b4fafa2ddbe5f66775d68d2.mp3": {
 "text": "Casi: esta calle es el serpiente. ¡Cruza por el NORTE!",
-"status": "fallback",
-"score": 0.95,
-"tries": 1
+"status": "f5",
+"score": 1.0,
+"tries": 2
 },
 "villagerM/6a6abf051f0392476e89fc47dbc559a36dbb5e98.mp3": {
 "text": "Casi: esta calle es el hielo. ¡Cruza por el SERPIENTE!",
@@ -13736,8 +13736,8 @@
 },
 "villagerM/707d969139f36de8c482446ccd6a211dc470d3e8.mp3": {
 "text": "Casi: esta calle es el serpiente. ¡Cruza por el HIELO!",
-"status": "fallback",
-"score": 0.96,
+"status": "f5",
+"score": 1.0,
 "tries": 1
 },
 "villagerM/7734c6e1358ca8cdbebd6d8eea0906c1e7c63e8b.mp3": {
@@ -13748,14 +13748,14 @@
 },
 "villagerM/819ebfb417ea5f24a9c92d745e5be67a865aedf3.mp3": {
 "text": "Casi: esta calle no tiene palabra. ¡Cruza por el ESTE!",
-"status": "fallback",
-"score": 0.96,
+"status": "f5",
+"score": 1.0,
 "tries": 1
 },
 "villagerM/890d28e3f02df613a63b05a90ca260351abbaffe.mp3": {
 "text": "Casi: esta calle es la planta. ¡Cruza por el CASTILLO!",
-"status": "fallback",
-"score": 0.93,
+"status": "f5",
+"score": 1.0,
 "tries": 1
 },
 "villagerM/9611a38d39c4b448302b2f6ddaaca8867c241aed.mp3": {
@@ -13766,20 +13766,20 @@
 },
 "villagerM/c7d3b0b8ff904ffd995a984727323cda0b9c6b26.mp3": {
 "text": "Casi: esta calle es la piedra. ¡Cruza por el CASTILLO!",
-"status": "fallback",
-"score": 0.93,
+"status": "f5",
+"score": 1.0,
 "tries": 1
 },
 "villagerM/d72249080a34ceb310c47316949e6181b5d62df7.mp3": {
 "text": "Casi: esta calle es el camino. ¡Cruza por el CASTILLO!",
-"status": "fallback",
-"score": 0.96,
+"status": "f5",
+"score": 1.0,
 "tries": 1
 },
 "villagerM/dda5933657cb15fe9db0f41c4c8ab6fd416966c5.mp3": {
 "text": "Casi: esta calle es el castillo. ¡Cruza por la PIEDRA!",
-"status": "fallback",
-"score": 0.96,
+"status": "f5",
+"score": 1.0,
 "tries": 1
 },
 "elder/779c574776ddde98ca13d78eb29d52928892ea8f.mp3": {
@@ -13814,8 +13814,8 @@
 },
 "narrator/23539e185d32a8b1c60bed6e22b3552bbe0eb59e.mp3": {
 "text": "¡Un cofre del tesoro! Yelmo de la Salvación, de bronce.",
-"status": "fallback",
-"score": 0.94,
+"status": "f5",
+"score": 1.0,
 "tries": 1
 },
 "narrator/3753134cd48789aab7f93f014ca1899a326ef6ce.mp3": {
@@ -13862,8 +13862,8 @@
 },
 "narrator/e394b8e62e4cdf84de87e25632cfb46c0b5b3cbc.mp3": {
 "text": "¡Un cofre del tesoro! Yelmo de la Salvación, de madera.",
-"status": "fallback",
-"score": 0.94,
+"status": "f5",
+"score": 1.0,
 "tries": 1
 },
 "narrator/e3e2d3e0571578eb56ce6c6f4d8aa470d126b13e.mp3": {
@@ -13886,32 +13886,32 @@
 },
 "villagerM/06060d4270ac2343590be05f918dfbde1ba73cf5.mp3": {
 "text": "Casi: esta calle no tiene palabra. ¡Cruza por el NORTE!",
-"status": "fallback",
-"score": 0.93,
-"tries": 2
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "villagerM/400257eb550ab0cb1f1b78c03ab9c390ba931b17.mp3": {
 "text": "¡Alto! Es broma. Soy Tomás. ¡Aprende a cruzar la calle!",
-"status": "fallback",
-"score": 0.95,
+"status": "f5",
+"score": 1.0,
 "tries": 1
 },
 "villagerM/4105a92244f9dac51b94d508193869f8f195ebd8.mp3": {
 "text": "Casi: esta calle no tiene palabra. ¡Cruza por el CAMPO!",
-"status": "fallback",
-"score": 0.95,
+"status": "f5",
+"score": 1.0,
 "tries": 1
 },
 "villagerM/51e29622db0326ba7aa358cc64b04983a6b4e5b1.mp3": {
 "text": "Casi: esta calle es el serpiente. ¡Cruza por la PLANTA!",
-"status": "fallback",
-"score": 0.94,
+"status": "f5",
+"score": 1.0,
 "tries": 1
 },
 "villagerM/54b84bde5b37bbb0f610e98d5778d7539dd369a4.mp3": {
 "text": "Casi: esta calle no tiene palabra. ¡Cruza por el BARRO!",
-"status": "fallback",
-"score": 0.98,
+"status": "f5",
+"score": 1.0,
 "tries": 1
 },
 "villagerM/587cd4bd1d42bd6af69f1458099990ed7c847d4c.mp3": {
@@ -13922,44 +13922,44 @@
 },
 "villagerM/682e71cc1bd9a91ae08c2f5c2404ec0c50672e7c.mp3": {
 "text": "Casi: esta calle no tiene palabra. ¡Cruza por el OESTE!",
-"status": "fallback",
+"status": "f5",
 "score": 1.0,
 "tries": 1
 },
 "villagerM/900ec5e95d1c48ddd870bcc0bd99e862773ab000.mp3": {
 "text": "Casi: esta calle es la planta. ¡Cruza por el SERPIENTE!",
-"status": "fallback",
-"score": 0.93,
+"status": "f5",
+"score": 1.0,
 "tries": 1
 },
 "villagerM/acc4f0b74e69989974f6ed5d2bf6bb5fcaa35916.mp3": {
 "text": "Casi: esta calle es el serpiente. ¡Cruza por la PIEDRA!",
-"status": "fallback",
-"score": 0.96,
+"status": "f5",
+"score": 1.0,
 "tries": 1
 },
 "villagerM/c97dd90a12144bea178384ac447ddcd887c9a99c.mp3": {
 "text": "Casi: esta calle es la piedra. ¡Cruza por el SERPIENTE!",
-"status": "fallback",
-"score": 0.95,
+"status": "f5",
+"score": 1.0,
 "tries": 1
 },
 "villagerM/d06ba42e1b7c2a819ccc9a1051bb584c4def60ff.mp3": {
 "text": "Casi: esta calle es el serpiente. ¡Cruza por el CAMINO!",
-"status": "fallback",
-"score": 0.96,
+"status": "f5",
+"score": 1.0,
 "tries": 1
 },
 "villagerM/d4e26050b66a9f55c33fc15475f1ad52649e4bab.mp3": {
 "text": "Casi: esta calle no tiene palabra. ¡Cruza por el ÁRBOL!",
-"status": "fallback",
-"score": 0.93,
+"status": "f5",
+"score": 1.0,
 "tries": 1
 },
 "villagerM/ed09ae6d0d8281c1d846cd8fa874943a7e3ebbb0.mp3": {
 "text": "Casi: esta calle no tiene palabra. ¡Cruza por el HIELO!",
-"status": "fallback",
-"score": 0.97,
+"status": "f5",
+"score": 1.0,
 "tries": 1
 },
 "elder/975af77648d8955544353b2c28da3ce7689a0996.mp3": {
@@ -14024,8 +14024,8 @@
 },
 "villagerM/22ceedc087ff5a29d3520f22438f94b7b1cffc65.mp3": {
 "text": "Casi: esta calle no tiene palabra. ¡Cruza por la PIEDRA!",
-"status": "fallback",
-"score": 0.95,
+"status": "f5",
+"score": 1.0,
 "tries": 1
 },
 "villagerM/5ae573c3bb38b0b4a75985f270580df0260107fb.mp3": {
@@ -14036,8 +14036,8 @@
 },
 "villagerM/a5bf9ddddf4ab726cec8298e44e799aa3dd76d66.mp3": {
 "text": "Casi: esta calle no tiene palabra. ¡Cruza por el CAMINO!",
-"status": "fallback",
-"score": 0.94,
+"status": "f5",
+"score": 1.0,
 "tries": 1
 },
 "villagerM/acf4326c7e6476cd5e5b6771ebea7f3c76d1fa1c.mp3": {
@@ -14048,8 +14048,8 @@
 },
 "villagerM/ed10ca345c42c47015552e1fb71ee65d5fb7d4f0.mp3": {
 "text": "¡Qué buen deletreo! La cosecha está lista. ¡Hasta luego!",
-"status": "fallback",
-"score": 0.94,
+"status": "f5",
+"score": 1.0,
 "tries": 1
 },
 "elder/9fc675c0021d80c4ac7d1f833afb5b067aa07dcf.mp3": {
@@ -14072,9 +14072,9 @@
 },
 "hero/9fa463d7dc7ba740a67181df183c82e15f1b6efa.mp3": {
 "text": "¡Capitán Rico vuela otra vez! Palabras de la casa. ¡Mira!",
-"status": "fallback",
-"score": 0.95,
-"tries": 1
+"status": "f5",
+"score": 1.0,
+"tries": 3
 },
 "narrator/1281e7dbff619d910a650f12563674b7996c5bab.mp3": {
 "text": "¡Un cofre del tesoro! Coraza de Justicia, de plata santa.",
@@ -14097,8 +14097,8 @@
 "narrator/6a3c989a9117d8469c24834682410a9060063265.mp3": {
 "text": "Comecocos de Palabras: La familia y los amigos en detalle",
 "status": "fallback",
-"score": 0.93,
-"tries": 1
+"score": 0.5,
+"heard": " Come Cocos de Palabras. La familia y los amigos en detalle.  [missing: komekokos]"
 },
 "narrator/b0621e952c7df9d124cfb0bfec2f7851e4ae2d75.mp3": {
 "text": "Ayuda. Cuidado con el pantano. Pisa las piedras en orden.",
@@ -14126,8 +14126,8 @@
 },
 "villagerM/2ffa7be308f75989f0123c1f08800e4d9a6754d6.mp3": {
 "text": "Casi: esta calle es el serpiente. ¡Cruza por el CASTILLO!",
-"status": "fallback",
-"score": 0.94,
+"status": "f5",
+"score": 1.0,
 "tries": 1
 },
 "villagerM/44bf04017d916e107ec9ced552782f6c4fc2c221.mp3": {
@@ -14138,9 +14138,9 @@
 },
 "villagerM/4e40a973a32eca6a397d31f03270c06556ecb9f5.mp3": {
 "text": "Casi: esta calle es el castillo. ¡Cruza por el SERPIENTE!",
-"status": "fallback",
-"score": 0.97,
-"tries": 2
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "villain/6ffdcc44e00da63b4650a883e9a57d0c225c02ef.mp3": {
 "text": "Así que la espada te eligió. Mi rana me debe tres moscas.",
@@ -14192,9 +14192,9 @@
 },
 "narrator/8962c86095b6888b8b827101093ba4e583ee337f.mp3": {
 "text": "¿Cómo se juega? Toca los números en orden: uno, dos, tres…",
-"status": "fallback",
+"status": "f5",
 "score": 0.95,
-"tries": 1
+"tries": 2
 },
 "narrator/b2f827310052017b31470aa295aee50b8866c96d.mp3": {
 "text": "¡Un cofre del tesoro! Calzado de la Paz, de oro celestial.",
@@ -14204,21 +14204,21 @@
 },
 "villagerF/8290d613a79c842aca3b48afbbd014c007a67e9f.mp3": {
 "text": "Repaso: el campo, la planta, el árbol y el río. ¡Muy bien!",
-"status": "fallback",
-"score": 0.95,
-"tries": 3
+"status": "f5",
+"score": 1.0,
+"tries": 2
 },
 "villagerM/57252d68a78c6afcc23e58d8d98de759d932caca.mp3": {
 "text": "Casi: esta calle no tiene palabra. ¡Cruza por el CASTILLO!",
-"status": "fallback",
-"score": 0.93,
-"tries": 2
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "villagerM/6f5218a967bd60df4cd0831626ce47aa6456b6c9.mp3": {
 "text": "Repaso: el campo, la planta, el árbol y el río. ¡Muy bien!",
-"status": "fallback",
-"score": 0.95,
-"tries": 3
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "villagerM/9b79174075b42b32c230ab14f25c5162635b0cea.mp3": {
 "text": "Hasta los peces están felices. Pero no pican. Nunca pican.",
@@ -14240,8 +14240,8 @@
 },
 "elder/95ae7916361907fb1ee3faad10302e347fe5f6c6.mp3": {
 "text": "¡OCHO! ¡Qué gran buscador! Toma el corazón del roble viejo.",
-"status": "fallback",
-"score": 0.93,
+"status": "f5",
+"score": 1.0,
 "tries": 1
 },
 "elder/da06457a517fdadf0af8c888a350a0f8a3023b0f.mp3": {
@@ -14276,8 +14276,8 @@
 },
 "villagerM/52be78e472f36aad37bd3399a1d4adc062fdeceb.mp3": {
 "text": "Casi: esta calle no tiene palabra. ¡Cruza por el SERPIENTE!",
-"status": "fallback",
-"score": 0.93,
+"status": "f5",
+"score": 1.0,
 "tries": 1
 },
 "villagerM/84d83490e107a326d8be2185366ef831ce9add94.mp3": {
@@ -14300,14 +14300,14 @@
 },
 "hero/edaabb8fc15bd4a16d60586285ce6c3f2d2a2c73.mp3": {
 "text": "El jet dice palabras. ¡Mira! Toca la palabra buena. ¡Rápido!",
-"status": "fallback",
-"score": 0.93,
-"tries": 1
+"status": "f5",
+"score": 1.0,
+"tries": 3
 },
 "narrator/4112ad23612c5cff47048eeef8aa345a52c3d222.mp3": {
 "text": "¡Un cofre del tesoro! Yelmo de la Salvación, de plata santa.",
-"status": "fallback",
-"score": 0.93,
+"status": "f5",
+"score": 1.0,
 "tries": 1
 },
 "narrator/531e6230bfed67f5edd034431c5b04d0beca3488.mp3": {
@@ -14378,9 +14378,9 @@
 },
 "elder/5c6c4ab7dece004bbc2e6f45735f2e7a144b50c4.mp3": {
 "text": "¡CUATRO bellotas doradas! ¡Gemas para ti, por ley de ardilla!",
-"status": "fallback",
-"score": 0.94,
-"tries": 3
+"status": "f5",
+"score": 0.98,
+"tries": 2
 },
 "elder/df02dbefd3f348ea3f9d0c80ac151c3581cd4cec.mp3": {
 "text": "Sin bomba no hay entrada. Las ruinas del desierto dan bombas.",
@@ -14396,9 +14396,9 @@
 },
 "narrator/0df7cb3124cafc4be8103babefb299c9bc4e51e9.mp3": {
 "text": "Hipocresía. Gira la ruleta y prueba tu suerte. ¡Pero cuidado!",
-"status": "fallback",
-"score": 0.96,
-"tries": 1
+"status": "f5",
+"score": 1.0,
+"tries": 3
 },
 "narrator/30c2d43728e9389e71c3f5068a6251b1cd577bf3.mp3": {
 "text": "¿Cómo se juega? Escucha la palabra. Toca las letras en orden.",
@@ -14438,9 +14438,9 @@
 },
 "villagerM/fc2fc7529c859854ac93486def0e89198041ac40.mp3": {
 "text": "Los slimes saltan en mis plantas. Dales un golpe por mí, ¿sí?",
-"status": "fallback",
-"score": 0.95,
-"tries": 1
+"status": "f5",
+"score": 1.0,
+"tries": 2
 },
 "narrator/00e86d87b175a26edbdc42d328a83e5143c70206.mp3": {
 "text": "¿Cómo se juega? Escucha la palabra. Toca el topo que la tiene.",
@@ -14612,8 +14612,8 @@
 },
 "narrator/d0788392e227f61045fd77350dcbd100eecb6de7.mp3": {
 "text": "Pastor Valiente. El valle es oscuro. Corre por el carril correcto.",
-"status": "fallback",
-"score": 0.96,
+"status": "f5",
+"score": 1.0,
 "tries": 1
 },
 "narrator/fa946f2143e94da38d64c6699b357ad9ed96892e.mp3": {
@@ -14636,9 +14636,9 @@
 },
 "villagerM/e121f7264198c7e7853b2e62ef9bd969a873090c.mp3": {
 "text": "Mis plantas crecen tranquilas. La mejor cosecha en años. ¡Gracias!",
-"status": "fallback",
-"score": 0.93,
-"tries": 1
+"status": "f5",
+"score": 1.0,
+"tries": 2
 },
 "narrator/6fda80ada0b107e99e36956801638103b94738de.mp3": {
 "text": "Este es el palacio hermoso. ¡Toca el escudo, el piano y los libros!",
@@ -14672,8 +14672,8 @@
 },
 "narrator/1b524e7391f87c6e69df0af93933dbb7acac3598.mp3": {
 "text": "¡Un cofre del tesoro! Yelmo de la Salvación, de plata de la Palabra.",
-"status": "fallback",
-"score": 0.93,
+"status": "f5",
+"score": 0.98,
 "tries": 1
 },
 "narrator/530ac7637bd91f6c1ce4ba2369d8b76dfe438b5c.mp3": {
@@ -14738,9 +14738,9 @@
 },
 "elder/0d6f45bc8c3845a967a14acf9818fd0519a4bc0e.mp3": {
 "text": "¡Amigo de las ardillas! Ese amuleto te queda bien. Sigue así, amigo mío.",
-"status": "fallback",
-"score": 0.96,
-"tries": 1
+"status": "f5",
+"score": 0.99,
+"tries": 3
 },
 "narrator/d974f6cd75b96fc5844c71e68b3d8eac6736dfdc.mp3": {
 "text": "La armadura ayuda a jugar. Nunca cambia lo que aprendes ni los exámenes.",
@@ -14816,9 +14816,9 @@
 },
 "narrator/87704d1a9909017c7c0ac2b2394d95560eeaa2d4.mp3": {
 "text": "¿Cómo se juega? Examen A0: 41 preguntas. Escucha, lee y elige. Sin ayudas.",
-"status": "fallback",
-"score": 0.94,
-"tries": 1
+"status": "f5",
+"score": 0.95,
+"tries": 4
 },
 "narrator/71f7ea3becf60faff5f1b323c1d5467a078130d1.mp3": {
 "text": "Servicial. Hay fantasmas en el laberinto. ¿Me ayudas a buscar las palabras?",
@@ -14858,9 +14858,9 @@
 },
 "elder/8ac800f7e66f65f2f6e20d014ad4263b69fdf956.mp3": {
 "text": "¡Limpiaste el Hueco! ¡Ja! Cincuenta años esperando aquí a alguien interesante.",
-"status": "fallback",
-"score": 0.94,
-"tries": 3
+"status": "f5",
+"score": 0.95,
+"tries": 1
 },
 "narrator/224f8e77c8375cffcafe95abca3e816368773d29.mp3": {
 "text": "¿Cómo se juega? Toca para aletear. Vuela por el hueco con la palabra correcta.",
@@ -14900,9 +14900,9 @@
 },
 "elder/a0d2cde2545a8e484b70142ecd4af27d0bbc74b2.mp3": {
 "text": "Toma el Amuleto de Roble, héroe. Suaviza cada golpe. Magia de ardilla. Muy rara.",
-"status": "fallback",
-"score": 0.96,
-"tries": 2
+"status": "f5",
+"score": 1.0,
+"tries": 1
 },
 "narrator/c39818122b447ae17f7a822e69784c45b249f573.mp3": {
 "text": "¿Cómo se juega? Toca o desliza para cambiar de carril. Cruza la puerta correcta.",
@@ -14918,8 +14918,8 @@
 },
 "narrator/9c8530aef438d67af310c12dda0b87dcc5ea3e33.mp3": {
 "text": "Mueve el dedo para guiar al peregrino. Salta a la piedra con la palabra correcta.",
-"status": "fallback",
-"score": 0.95,
+"status": "f5",
+"score": 0.99,
 "tries": 1
 },
 "narrator/faafe347e9f3b7594f986fac53602ba5dd1fdb02.mp3": {
@@ -14972,8 +14972,8 @@
 },
 "narrator/ff12740dd7b0824d48b9d8b4c64e0d1ad398470f.mp3": {
 "text": "Un hombre le habla: Evangelista. Deja esta ciudad hoy. Hay una puerta angosta. Pasa.",
-"status": "fallback",
-"score": 0.95,
+"status": "f5",
+"score": 1.0,
 "tries": 1
 },
 "villagerF/75aa1772f8ab2c73683419dd7603f13d0b5eabad.mp3": {
@@ -14996,14 +14996,14 @@
 },
 "villagerM/2eedfb9bb97a09a11d37abdb2eb28ac67f65b1e9.mp3": {
 "text": "¡Alto! Es broma. ¡Hola! El paso del norte es peligroso. Lobos, hielo y rocas gruñonas.",
-"status": "fallback",
-"score": 0.95,
-"tries": 1
+"status": "f5",
+"score": 0.99,
+"tries": 5
 },
 "elder/a402e3fa229ead5a69c5010f93435b073440fdf4.mp3": {
 "text": "¡Un visitante! ¿AQUÍ arriba? La cueva del oeste es el Hueco del Glaciar, con roca rota.",
-"status": "fallback",
-"score": 0.94,
+"status": "f5",
+"score": 0.96,
 "tries": 1
 },
 "villagerM/82664be0f628b7467cc18d0a033e5a79ff2a28b1.mp3": {
@@ -15020,9 +15020,9 @@
 },
 "narrator/d5642ee4529654253e8cb1eb56d5d898f9150ba9.mp3": {
 "text": "Estos son los montes deleitables. ¡Qué paz! Toca las flores, las ovejas y el telescopio.",
-"status": "fallback",
-"score": 0.93,
-"tries": 2
+"status": "f5",
+"score": 0.98,
+"tries": 4
 },
 "villagerM/8da62fa581fd3999808ef87aca25ca4bc26a7df3.mp3": {
 "text": "El paso de montaña está al norte. Hay hielo y hay lobos. Lleva corazones antes de subir.",
@@ -15033,9 +15033,8 @@
 "elder/68efa36656470b19e29e45704b74c6c272ec399d.mp3": {
 "text": "Toma estas gemas para el viaje. La Puerta Angosta te espera. Ve al oeste. ¡Ve, peregrino!",
 "status": "fallback",
-"score": 0.922,
-"tries": 3,
-"asr": "whisper-medium"
+"score": 0.5,
+"heard": " Toma estas gemas para el viaje. La puerta angosta, ve al goste. ¡Ve, peregrino!  [missing: espera]"
 },
 "narrator/81b674b1ab0e1a23acb87b70d6faa8cdf8152149.mp3": {
 "text": "¿Cómo se juega? Adivina la palabra letra por letra. Cinco errores y el peregrino se moja.",
@@ -15058,13 +15057,13 @@
 "scripture/fca269f02de4b485d2ec011df33295bb5aa1c564.mp3": {
 "text": "Jesús le dice: Yo soy el camino, y la verdad, y la vida: nadie viene al Padre, sino por mí.",
 "status": "fallback",
-"score": 0.95,
-"tries": 1
+"score": 0.5,
+"heard": " Jesús le dice, yo soy el camino, y la verdad, y la vida en al Padre, sino por mí.  [missing: nadie,biene]"
 },
 "villagerM/9c1b3cc8a5d4086e7de14ac30ef9c9e7dc75e5ee.mp3": {
 "text": "¡Buen arco! No es para pescar. Un estanque de hadas, al noreste. Las hadas te curan gratis.",
-"status": "fallback",
-"score": 0.93,
+"status": "f5",
+"score": 0.99,
 "tries": 1
 },
 "elder/ea080606e0cf1d373795f496b19dc1e5b993b2fa.mp3": {
@@ -15076,26 +15075,26 @@
 "narrator/734a1ad24b0d58c46efc341774c106eca053660a.mp3": {
 "text": "«Jesús le dice: Yo soy el camino, y la verdad, y la vida: nadie viene al Padre, sino por mí.»",
 "status": "fallback",
-"score": 0.95,
-"tries": 3
+"score": 0.5,
+"heard": " Pues Jesús, le dice, yo soy el camino, y la verdad, nadie viene a ampadre, sino por mí.  [missing: bida]"
 },
 "scripture/2fb7e5219bc4cb6817399adaef11d9f92a2eb342.mp3": {
 "text": "«Jesús le dice: Yo soy el camino, y la verdad, y la vida: nadie viene al Padre, sino por mí.»",
 "status": "fallback",
-"score": 0.94,
-"tries": 2
+"score": 0.5,
+"heard": " Cú Jesús le dice, Yo soy el camino, y la verdad, y la vía, na vina am padre, sino por mí.  [missing: nadie,biene]"
 },
 "narrator/3ad7576c3aaf8bf21aacb8aa9e28ae938ef5a90c.mp3": {
 "text": "¿Cómo se juega? Recorre el laberinto. Come solo la palabra correcta y escapa de los fantasmas.",
-"status": "fallback",
-"score": 0.95,
+"status": "f5",
+"score": 0.99,
 "tries": 1
 },
 "narrator/8fc790d0d104260b9ca04ef08fac5228955028e9.mp3": {
 "text": "Y Jesús, teniendo misericordia de él, extendió su mano, y le tocó, y le dice: Quiero, sé limpio.",
 "status": "fallback",
-"score": 0.93,
-"tries": 1
+"score": 0.5,
+"heard": " Pues Jesús, teniendo misericordia de él, extendió su mano, y le dice con, Quiero, se limpio.  [missing: toko]"
 },
 "narrator/cde45e7e984295ee14212858fd0ed802be8d289a.mp3": {
 "text": "¿Cómo se juega? Mueve el dedo para guiar al peregrino. Salta a la piedra con la palabra correcta.",
@@ -15112,14 +15111,14 @@
 "narrator/5940cc3c032dc124c28b2be6e76f497d6c77ab7c.mp3": {
 "text": "«Y Jesús, teniendo misericordia de él, extendió su mano, y le tocó, y le dice: Quiero, sé limpio.»",
 "status": "fallback",
-"score": 0.93,
-"tries": 2
+"score": 0.5,
+"heard": " Bue, Jesús, teniendo misericordia de él, extendió su mano y le dice, quiero, se limpio.  [missing: toko]"
 },
 "villagerF/5dfad9057a407d44f7c6dbf7ce198ef8a36ed8a9.mp3": {
 "text": "Un ojo de piedra guarda la entrada. Solo una flecha lo despierta. ¿Sin arco? Hay uno en el templo.",
-"status": "fallback",
-"score": 0.96,
-"tries": 1
+"status": "f5",
+"score": 1.0,
+"tries": 6
 },
 "narrator/6075879a4551278b75a257d9043f8b13b3bbe4d6.mp3": {
 "text": "«Porque estrecha es la puerta, y angosto el camino que lleva á la vida, y pocos son los que la hallan.»",
@@ -15341,7 +15340,7 @@
 "text": "El Ciempiés de Palabras: todo",
 "status": "fallback",
 "score": 0.5,
-"heard": " el cien pies de palabras todo.  [missing: siempies]"
+"heard": " El cien pies de palabras. Todo.  [missing: siempies]"
 },
 "narrator/58348cc69578400e46230110ae86f2405c1560db.mp3": {
 "text": "Escuadrón de Palabras: la casa",
@@ -15555,8 +15554,8 @@
 },
 "narrator/4d01b5bba6fa53bd6d91e04f7aea4759baf39586.mp3": {
 "text": "¿Cómo se juega? Arrastra tu nave y dispara a la campana con la palabra correcta.",
-"status": "fallback",
-"score": 0.95,
+"status": "f5",
+"score": 0.97,
 "tries": 1
 },
 "narrator/a113a5f89f33b459fe5bf4103e79ab68b536a71d.mp3": {
@@ -15585,9 +15584,9 @@
 },
 "narrator/c26e849fbe04d65bf761f5e609f83e68344edac4.mp3": {
 "text": "Arrastra el caza. Tus disparos se abren en abanico: apunta al enemigo con la palabra correcta.",
-"status": "fallback",
-"score": 0.92,
-"tries": 1
+"status": "f5",
+"score": 0.97,
+"tries": 2
 },
 "narrator/830bf1e910fc9f10913349f4640099e248768e23.mp3": {
 "text": "Arrastra la nave. Dispara al insecto con la palabra correcta cuando baje o cuando esté en fila.",
@@ -51173,7 +51172,7 @@
 "text": "Iré a hacer ciclismo aunque llueva.",
 "status": "fallback",
 "score": 0.5,
-"heard": " Heré hacer ciclismo aunque llueva.  [missing: ire]"
+"heard": " Heréa hacer ciclismo aunque llueva.  [missing: ire]"
 },
 "narrator/e220229e420db30015b89dd7b4006954491e69fd.mp3": {
 "text": "Estamos en el mismo grupo, ¿verdad?",
@@ -55139,7 +55138,7 @@
 "text": "El Ciempiés de Palabras: Fe y vida interior",
 "status": "fallback",
 "score": 0.5,
-"heard": " El cien pies de palabras, fe y vida interior.  [missing: siempies]"
+"heard": " el cien pies de palabras, fe y vida interior.  [missing: siempies]"
 },
 "narrator/404311cfd8d1b924bd3f74fd4c40f5751f8cc64d.mp3": {
 "text": "¿Podrías describirle al jurado qué ocurrió?",
@@ -56493,20 +56492,20 @@
 },
 "narrator/063f2ae01bfb84945ae78eab7d9c9218900d4aff.mp3": {
 "text": "¿Cómo se juega? Examen B2: 40 preguntas. Escucha, lee y elige. Sin ayudas.",
-"status": "fallback",
-"score": 0.96,
-"tries": 1
+"status": "f5",
+"score": 0.98,
+"tries": 2
 },
 "narrator/294780388e309b5be1e19d1ff64f18eaa11d3da0.mp3": {
 "text": "¿Cómo se juega? Examen B1: 40 preguntas. Escucha, lee y elige. Sin ayudas.",
-"status": "fallback",
-"score": 0.92,
-"tries": 1
+"status": "f5",
+"score": 0.97,
+"tries": 2
 },
 "narrator/9ab8bdeb8a3399884c11af814f3961be6f5ccce1.mp3": {
 "text": "¿Cómo se juega? Examen A2: 40 preguntas. Escucha, lee y elige. Sin ayudas.",
-"status": "fallback",
-"score": 0.93,
+"status": "f5",
+"score": 0.99,
 "tries": 1
 },
 "narrator/5fcfdafc07f349688f43c7ba832c162f0da2c1bd.mp3": {
@@ -56553,9 +56552,9 @@
 },
 "narrator/a35f7a2bdf630a01466951e89f1258b085ee12cc.mp3": {
 "text": "Elige la palabra correcta para cargar el cañón. Apunta y dispara: junta 3 burbujas del mismo color.",
-"status": "fallback",
-"score": 0.92,
-"tries": 1
+"status": "f5",
+"score": 0.98,
+"tries": 4
 },
 "narrator/311b66411329303f2793e3492cc3444780aab72d.mp3": {
 "text": "¿Cómo se juega? Elige la palabra correcta para recibir una columna de gemas. Junta 3 del mismo color.",
@@ -57255,8 +57254,8 @@
 },
 "narrator/4050ebfb93a2c777fabaa3b1c4e460668912bbe7.mp3": {
 "text": "Sin liga, el juego sigue completo. Sin notificaciones, nunca.",
-"status": "fallback",
-"score": 0.94,
+"status": "f5",
+"score": 1.0,
 "tries": 1
 },
 "narrator/1c3352098db1adafea25f399d6d70fb7e710eabd.mp3": {
