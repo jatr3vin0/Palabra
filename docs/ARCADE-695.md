@@ -7,13 +7,13 @@ Each row refers to the batch size and original item number in the owner’s thre
 | Batch | Item | Initial finding | Current behavior and limits |
 | --- | --- | --- | --- |
 | 320 | 1 | Core found | The runner advances with green feedback and changes lanes with yellow. The final lock needs a complete spelling before the wolf wins the turn race. |
-| 320 | 2 | Core found | Tap an earned position on the two-lane path or use the key control to route to it. It pays once on arrival. The path is a small two-lane grid. |
-| 320 | 3 | Partial | The wolf advances on its own turn track. Reusing the trap can cost an extra step. An early finish with at least two spare turns gives an extra coin. |
-| 320 | 4 | Core found | A green position pays once. A picture and pronunciation cost one coin each. A revealed letter costs two. Early pictures are free. |
-| 320 | 5 | Partial | The tower rises with wins and drops after a loss. The same word returns. Four through seven letters are preferred where the current vocabulary allows. Three-word sessions jump from five to seven. The turn budget drops from six to five to four. |
-| 320 | 6 | Partial | The first two levels prioritize picture-backed words and show the clue via the game renderer. Small vocabulary pools may fall back to a translation. |
+| 320 | 2 | Core found | Tap a green letter door or use the key button to travel to it. Arrival pays one hint coin. Two different doors lower a gate behind the runner and force the wolf back one tile once per word. |
+| 320 | 3 | Partial | The wolf advances per guess and flashes on its last approach. The two-lock setback adds one playable turn, including a seventh row when needed. A trap still costs a turn unless shielded. Finishing with two spare turns earns a coin. |
+| 320 | 4 | Core found | A new green pays once. A picture or pronunciation costs one coin and a letter costs two. Paid help marks the attempt assisted. Early pictures are free. |
+| 320 | 5 | Partial | A tower marker climbs with each spelling and falls after a lost race. A loss returns the same word. The preferred lengths rise from four to seven as vocabulary permits. A three-word session can jump from five to seven. Base turns decrease from six to five to four. |
+| 320 | 6 | Partial | Beginner rounds prioritize distinct picture-backed spellings even in a small pool. The chest reserves a separate word when possible. A translation covers missing pictures. |
 | 320 | 7 | Core found | A spoken warning and a visible marked letter precede a penalty for reuse. A previous win grants protection against one trap. |
-| 320 | 8 | Partial | The longest supported daily word in the active pool guards a chest. One or two attempts earn gold, up to four silver, otherwise bronze. The device keeps the best tier per UTC day with a seven-day display. Storage-disabled browsers keep the in-session result. |
+| 320 | 8 | Partial | The daily chest awards one of seven rotating illustrated seals. One or two guesses earn gold, three or four silver, then bronze. A lost race keeps its spent guesses through the retry. The local seven-day display retains the best tier per UTC day. New sessions can try for a better tier. |
 
 ## El Ahorcado Amable · `ahorcado`
 

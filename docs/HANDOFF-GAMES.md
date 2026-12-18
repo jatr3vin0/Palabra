@@ -148,7 +148,7 @@ The transferred games aventura, carrera, deletrea, frases, parejas, conecta, ban
 | misiles | bot-pass | 3/3 in 72s · Marked siege, cargo repair and mobile launchers |
 | bombas | bot-pass | 3/3 in 69s · Tool retries, four-spark chains and guarded doors |
 | buscaminas | bot-pass | 3/3 in 81s · 7560 logic boards, 26 daily shapes, 20 full pointer routes |
-| adivina | bot-pass | 3/3 in 45s · Tower races, key routes, retries and daily medal tests |
+| adivina | bot-pass | 3/3 in 45s · Two-lock wolf setback, tower movement and illustrated daily chest across ten levels |
 | crucigrama | bot-pass | 3/3 in 60s · Spoken landmarks, painted streets and opening gates |
 | flipper | bot-pass | 3/3 in 91, 48 and 58 seconds · Four-light opening, live saves and voiced bank tally |
 | ladrillos | bot-pass | 3/3 in 51s · Wing returns, protected catches and wall quota |

@@ -208,3 +208,85 @@ test("spend hints once and avoid or trigger a warned trap", () => {
   assert.equal(d().limit, 5);
   assert.equal(d().wolf, 3);
 });
+test("two locks stop the wolf once, seventh guess wins without a free grade", () => {
+  const { d, f, c, tick } = setup();
+  const secret = f.secret();
+  enter(f, secret.slice(0, 3) + "Z");
+  for (let i = 0; i < 3; i++) {
+    f.visit(i);
+    tick(100);
+    assert.equal(d().tour, i + 1);
+    assert.equal(d().limit, i ? 7 : 6);
+  }
+  assert.equal(d().wolfX, 0);
+  assert.equal(c.progress, 0);
+  for (let i = 0; i < 5; i++) miss(f, i);
+  assert.equal(d().wolf, 5);
+  enter(f, secret);
+  assert.equal(c.progress, 1);
+  assert.equal(c.lives, 3);
+  assert.equal(d().rows.length, 7);
+  assert.equal(d().altitude, 1);
+  tick(60);
+  assert.equal(d().altitude, 2);
+});
+test("daily loss and revealed-word retry cannot award first-guess gold", () => {
+  medals.clear();
+  const { d, f, c, tick } = setup();
+  for (let i = 0; i < 2; i++) {
+    enter(f, f.secret());
+    tick(150);
+  }
+  const word = f.secret();
+  for (let i = 0; i < 5; i++) miss(f, i);
+  assert.equal(d().dailyTurns, 5);
+  assert.equal(d().altitude, 3);
+  tick(60);
+  assert.equal(d().altitude, 2);
+  tick(90);
+  assert.equal(f.secret(), word);
+  enter(f, word);
+  assert.equal(d().tier, 1);
+  assert.equal(d().medal, 1);
+  assert.equal(d().dailyTurns, 6);
+  assert.equal(c.progress, 3);
+  assert.equal(c.wrong, 1);
+});
+test("one picture starts the climb and purchases count as help", () => {
+  const { d, f, c, tick } = setup();
+  const words = c
+    .pool()
+    .slice(0, 4)
+    .map((w, i) => ({ ...w, emoji: i ? "" : w.emoji, es: i ? w.es : "luna" }));
+  c.pool = () => words;
+  f.setup();
+  assert(d().seen && d().pictured);
+  f.buy(2);
+  assert(c.assisted);
+  enter(f, "LUNA");
+  tick(150);
+  assert.equal(f.secret(), "GATOS");
+  enter(f, f.secret());
+  tick(150);
+  assert.equal(f.secret(), "VENTANA");
+});
+test("seven different daily seals and saved ranks survive a week", () => {
+  medals.clear();
+  const now = Date.now;
+  try {
+    const seals = new Set();
+    for (let i = 0; i < 7; i++) {
+      Date.now = () => 86400000 * (20000 + i);
+      const { f, d, tick } = setup();
+      for (let j = 0; j < 3; j++) {
+        enter(f, f.secret());
+        if (j < 2) tick(150);
+      }
+      seals.add(d().seal);
+      assert.equal(d().album, i + 1);
+    }
+    assert.equal(seals.size, 7);
+  } finally {
+    Date.now = now;
+  }
+});

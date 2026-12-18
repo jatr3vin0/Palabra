@@ -137,6 +137,43 @@ async function scenario({ level, mode }) {
     until(() => d().tour === 1, 240);
     check(d().cash === cash + 1, "door arrived");
     snap("paid");
+  } else if (mode === "snare") {
+    enter(initial.slice(0, 2) + missing[0].repeat(initial.length - 2));
+    check(d().run === 2 && d().wolf === 1, "earn two keys");
+    for (let j = 0; j < 2; j++) {
+      tap(653, 566);
+      until(() => d().tour === j + 1, 300);
+    }
+    check(
+      d().wolf === 0 && d().limit === 7 && d().snare > 0 && !c.progress,
+      "pushback",
+    );
+    tick(22);
+    snap("retreat");
+    for (let i = 1; i <= 5; i++) enter(missing[i].repeat(initial.length));
+    check(!d().wait && d().limit === 7 && d().wolf === 5, "last turn");
+    snap("last");
+    enter(initial);
+    check(c.progress === 1 && c.lives === 3 && !c.wrong, "seventh guess");
+  } else if (mode === "dailyLoss") {
+    for (let i = 1; i < c.goal; i++) {
+      enter(secret());
+      until(() => !d().wait, 420);
+    }
+    const boss = secret(),
+      n = d().limit;
+    const absent = [...keys].filter((k) => !boss.includes(k));
+    for (let i = 0; i < n; i++) enter(absent[i].repeat(boss.length));
+    check(c.wrong === 1 && d().repeat, "chest loss");
+    until(() => !d().wait, 420);
+    check(secret() === boss && d().dailyTurns === n, "same boss");
+    enter(boss);
+    check(
+      d().tier === 1 && d().dailyTurns === n + 1 && c.progress === c.goal,
+      "retry bronze",
+    );
+    tick(44);
+    snap("bronze");
   } else if (mode === "retry") {
     for (let i = 0; i < 6 && !d().wait; i++)
       enter(missing[i].repeat(initial.length));
@@ -198,7 +235,7 @@ async function scenario({ level, mode }) {
         Object.assign(__quest.save(), { stage: 2, gender: "boy" });
       });
       for (const mode of (
-        process.env.MODES || "edit,door,retry,trap,tower"
+        process.env.MODES || "edit,door,retry,trap,tower,snare,dailyLoss"
       ).split(",")) {
         for (let level = 1; level <= 10; level++) {
           const { shots, ...result } = await p.evaluate(scenario, {

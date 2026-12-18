@@ -123,6 +123,10 @@ export function codes(c: GameCtx, radio = false) {
     day = Math.floor(Date.now() / 86400000);
   let wolf = 0,
     wolfX = 0,
+    setback = 0,
+    snare = 0,
+    dailyTurns = 0,
+    previousFloor = 1,
     lead = 0,
     gate = -1,
     clock = 0,
@@ -136,7 +140,11 @@ export function codes(c: GameCtx, radio = false) {
     album = 0;
   const steps = () => 6 - Number(floor >= 3) - Number(floor >= 5);
   let laps = 6;
-  const limit = () => laps - penalty;
+  const limit = () => laps - penalty + setback;
+  const rowHeight = () => (limit() > 6 ? 29 : 34);
+  const altitude = () =>
+    floor +
+    (previousFloor - floor) * Math.max(0, 1 - (2.2 - shift) * 1.25) ** 2;
   const recent = new Uint8Array(7);
   const recordKey = "pal.code.medals";
   function medals(prize = 0) {
@@ -194,6 +202,7 @@ export function codes(c: GameCtx, radio = false) {
       if (k < 0) return;
       clue = clue.slice(0, k) + secret[k] + clue.slice(k + 1);
     }
+    c.assisted = true;
     cash -= 1 + Number(i === 2);
     c.sfx("tick");
   }
@@ -205,20 +214,37 @@ export function codes(c: GameCtx, radio = false) {
       (w) => fold(w.es).length >= 3 && fold(w.es).length <= 7,
     );
     const pictures = candidatesByLength.filter((w) => w.emoji);
-    const bank =
-      level <= 2 && pictures.length >= quota ? pictures : candidatesByLength;
+    const bank = level <= 2 && pictures.length ? pictures : candidatesByLength;
     const available = bank.length ? bank : pool;
     const desired = daily() ? 7 : Math.min(7, 3 + floor);
-    const longest = Math.max(...available.map((w) => fold(w.es).length));
-    const finale = available.filter((w) => fold(w.es).length === longest);
+    // In a sparse beginner pool spend the pictures on teaching rounds
+    // first and reserve a different spelling for the chest.
+    const finals =
+      level <= 2 &&
+      pictures.length < quota &&
+      candidatesByLength.some((w) => !w.emoji)
+        ? candidatesByLength.filter((w) => !w.emoji)
+        : available;
+    const longest = Math.max(...finals.map((w) => fold(w.es).length));
+    const finale = finals.filter((w) => fold(w.es).length === longest);
     const list = (finale.length ? finale : available)
       .slice()
       .sort((a, b) => a.id.localeCompare(b.id));
     const chosen = list[day % list.length];
+    // Use each distinct spelling before repeating it. A small picture bank
+    // still gets first choice even when it cannot fill the whole tower.
+    const reserved = chosen ? fold(chosen.es) : "";
     const unused = available.filter(
-      (w) => !used.has(w.id) && w.id !== chosen?.id,
+      (w) => !used.has(fold(w.es)) && fold(w.es) !== reserved,
     );
-    const options = unused.length ? unused : available;
+    const fallback = candidatesByLength.filter(
+      (w) => !used.has(fold(w.es)) && fold(w.es) !== reserved,
+    );
+    const options = unused.length
+      ? unused
+      : fallback.length
+        ? fallback
+        : available;
     const distance = Math.min(
       ...options.map((w) => Math.abs(fold(w.es).length - desired)),
     );
@@ -235,7 +261,7 @@ export function codes(c: GameCtx, radio = false) {
       speak: false,
       mode: "e2w",
     }).target;
-    used.add(word.id);
+    used.add(fold(word.es));
     secret = fold(word.es);
     candidates = Array.from(
       new Set(
@@ -250,6 +276,9 @@ export function codes(c: GameCtx, radio = false) {
   }
   function setup() {
     final = daily();
+    previousFloor = floor;
+    if (!repeat) dailyTurns = 0;
+    setback = snare = 0;
     wolf = wolfX = lead = arrival = tier = 0;
     gate = -1;
     laps = steps();
@@ -321,7 +350,8 @@ export function codes(c: GameCtx, radio = false) {
       keys[i] = Math.max(keys[i], result[j]);
     }
     success = entry === secret;
-    wolf = Math.min(laps, rows.length + penalty);
+    if (final) dailyTurns++;
+    wolf = Math.min(laps, rows.length + penalty - setback);
     lead = laps - wolf;
     if (success) {
       run = secret.length;
@@ -335,6 +365,7 @@ export function codes(c: GameCtx, radio = false) {
     cursor = 0;
     feedback = 0;
     if (success || wolf >= laps) {
+      previousFloor = floor;
       repeat = !success;
       fall = !success;
       shift = 2.2;
@@ -352,20 +383,20 @@ export function codes(c: GameCtx, radio = false) {
       if (success) {
         ward = true;
         if (final) {
-          tier = rows.length <= 2 ? 3 : rows.length <= 4 ? 2 : 1;
+          tier = dailyTurns <= 2 ? 3 : dailyTurns <= 4 ? 2 : 1;
           loot = tier === 3 ? "Oro" : tier === 2 ? "Plata" : "Bronce";
           if (radio) medals(tier);
-          c.extraCoins += Math.max(1, 7 - rows.length);
+          c.extraCoins += Math.max(1, 7 - dailyTurns);
           c.fx.burst(360, 449, "#ffdf77", 52);
         }
         if (lead >= 2) c.extraCoins++;
         c.fx.burst(525, 528, "#6ffada", 35);
         if (tour >= 2) c.extraCoins += 2;
-        if (rows.length === 1) c.extraCoins += 2;
+        if ((final ? dailyTurns : rows.length) === 1) c.extraCoins += 2;
         floor++;
         round++;
         c.sfx("good");
-        c.extraCoins += Math.max(0, 4 - rows.length);
+        c.extraCoins += Math.max(0, 4 - (final ? dailyTurns : rows.length));
       } else {
         floor = Math.max(1, floor - 1);
         c.fx.burst(525, 548, "#ff5946", 38);
@@ -413,7 +444,8 @@ export function codes(c: GameCtx, radio = false) {
     clock += dt;
     shift = Math.max(0, shift - dt);
     arrival = Math.max(0, arrival - dt);
-    wolfX = Math.min(wolf, wolfX + dt * 4);
+    snare = Math.max(0, snare - dt);
+    wolfX += Math.max(-dt * 5, Math.min(wolf - wolfX, dt * 4));
     if (
       gate >= 0 &&
       Math.abs(px - targetX) < 0.08 &&
@@ -421,6 +453,16 @@ export function codes(c: GameCtx, radio = false) {
     ) {
       doors |= 1 << gate;
       tour++;
+      if (tour === 2 && wolf > 0) {
+        // Two different locks close a portcullis behind the pilgrim.
+        setback = 1;
+        wolf--;
+        lead = laps - wolf;
+        snare = 1.25;
+        c.fx.burst(44 + (488 * wolfX) / laps, 574, "#ffac56", 35);
+        c.fx.popup(363, 528, "+1 turno", "#9ffff2");
+        c.sfx("pop");
+      }
       cash++;
       arrival = 0.6;
       c.sfx("good");
@@ -479,6 +521,61 @@ export function codes(c: GameCtx, radio = false) {
       next = 1.35;
     }
   }
+  // The date selects one of seven pilgrim seals. The rim records its tier.
+  function seal(
+    g: G,
+    x: number,
+    y: number,
+    index: number,
+    rank: number,
+    r: number,
+  ) {
+    const metal = rank === 3 ? "#ffdf68" : rank === 2 ? "#d2edff" : "#efa276";
+    g.save();
+    g.translate(x, y);
+    g.scale(r / 20, r / 20);
+    oval(g, 0, 2, 20, 20, "#481f38");
+    oval(g, 0, 0, 20, 20, metal);
+    oval(g, 0, 0, 16, 16, "#243553");
+    switch (index % 7) {
+      case 0: // key
+        ring(g, -4, -4, 6, metal);
+        line(g, 0, 0, 9, 9, metal, 4);
+        line(g, 6, 6, 10, 2, metal, 3);
+        break;
+      case 1: // mountain pass
+        line(g, -11, 7, 0, -9, metal, 4);
+        line(g, 0, -9, 11, 7, metal, 4);
+        line(g, -11, 7, 11, 7, metal, 3);
+        break;
+      case 2: // lantern
+        ring(g, 0, -7, 5, metal);
+        slab(g, -7, -6, 14, 15, metal, 2);
+        oval(g, 0, 1, 3, 5, "#fff");
+        break;
+      case 3: // open book
+        slab(g, -11, -8, 10, 16, metal, 2);
+        slab(g, 1, -8, 10, 16, metal, 2);
+        line(g, 0, -5, 0, 11, "#fff", 2);
+        break;
+      case 4: // anchor
+        ring(g, 0, -7, 4, metal);
+        line(g, 0, -3, 0, 10, metal, 3);
+        line(g, -10, 2, 0, 10, metal, 4);
+        line(g, 10, 2, 0, 10, metal, 4);
+        break;
+      case 5: // staff
+        ring(g, 0, -7, 5, metal);
+        line(g, 5, -7, 0, 12, metal, 4);
+        break;
+      default: // crown
+        for (let k = -1; k <= 1; k++)
+          line(g, k * 6, 6, k * 10, k === 0 ? -10 : -6, metal, 5);
+        slab(g, -9, 3, 18, 6, metal, 2);
+    }
+    oval(g, -11, -12, 3, 2, "#fff");
+    g.restore();
+  }
   function draw(g: G) {
     g.fillStyle = "#15172e";
     g.fillRect(0, 0, 720, 1000);
@@ -486,7 +583,27 @@ export function codes(c: GameCtx, radio = false) {
     const len = secret.length,
       w = Math.min(104, 564 / len);
     slab(g, 14, 176, 690, 61, "#11192d", 11);
-    label(g, "▲ " + floor + "    ◈ " + cash, 110, 207, 23, "#a9ffde", 188);
+    for (let i = 0; i <= quota; i++) {
+      const h = 43 / (quota + 1);
+      slab(
+        g,
+        25,
+        228 - (i + 1) * h,
+        30,
+        h - 1,
+        i < floor ? "#49bfb7" : "#465577",
+        1,
+      );
+    }
+    oval(
+      g,
+      61,
+      228 - ((altitude() - 0.5) * 43) / (quota + 1),
+      6,
+      6,
+      fall && wait ? "#ff695a" : "#ffe197",
+    );
+    label(g, "▲" + floor + "  ◈" + cash, 139, 207, 23, "#a9ffde", 134);
     label(
       g,
       feedback > 0
@@ -512,7 +629,7 @@ export function codes(c: GameCtx, radio = false) {
     if (seen && word && word.emoji) c.item(g, word, "w2p", 650, 307, 64);
     else if (seen && word) label(g, word.en, 650, 301, 20, "#fff", 118);
     else if (album) label(g, "★ " + album, 650, 301, 25, "#ffdb67", 106);
-    if (album && final) {
+    if (album && final && !wait) {
       for (let j = 0; j < 7; j++) {
         const m = recent[j],
           x = 609 + 14 * j;
@@ -539,30 +656,49 @@ export function codes(c: GameCtx, radio = false) {
       (rows.length >= 2 || c.hintOn || (seen && !word.emoji))
     )
       label(g, word.en, 284, 268, 24, "#baffe6", 490);
+    const stride = rowHeight();
     for (let j = 0; j < limit(); j++)
       for (let i = 0; i < len; i++) {
         const x = 298 + (i - (len - 1) / 2) * w,
-          y = 305 + 34 * j,
+          y = 305 + stride * j,
           r = rows[j],
           active = j === rows.length && !wait;
         const k = r ? r.probe[i] : active ? entry[i] : "";
         slab(
           g,
           x - w / 2 + 3,
-          y - 16,
+          y - stride / 2 + 1,
           w - 6,
-          32,
+          stride - 2,
           r ? fill[r.result[i]] : active ? tone(c, 4) : "#11163394",
           10,
         );
         if (active && !k && c.hintOn) label(g, secret[i], x, y, 27, "#77efdc");
         if (k) label(g, k, x, y, 27, r && r.result[i] ? "#172442" : "#fff");
         if (i === cursor && active)
-          line(g, x - w * 0.3, y + 14, x + w * 0.3, y + 14, "#68ffe2", 4);
+          line(
+            g,
+            x - w * 0.3,
+            y + stride / 2 - 3,
+            x + w * 0.3,
+            y + stride / 2 - 3,
+            "#68ffe2",
+            4,
+          );
       }
     for (let i = 0; i < 5; i++) {
       const y = 366 + 50 * i;
-      glass(g, 592, y - 23, 122, 46, i === 4 ? "#287265" : "#374873", 9);
+      glass(
+        g,
+        592,
+        y - 23,
+        122,
+        46,
+        i === 4 ? (keysWon.size > tour ? "#0c9686" : "#285469") : "#374873",
+        9,
+      );
+      if (i === 4 && keysWon.size > tour)
+        line(g, 602, y + 18, 701, y + 18, "#ffdf76", 4);
       label(
         g,
         i === 0
@@ -575,7 +711,11 @@ export function codes(c: GameCtx, radio = false) {
               ? "♪  1"
               : i === 3
                 ? "A  2"
-                : "◆ " + (keysWon.size - tour),
+                : setback
+                  ? "✓ +1"
+                  : keysWon.size > tour
+                    ? "◆ " + tour + "/2"
+                    : "◆ " + (keysWon.size - tour),
         653,
         y,
         25,
@@ -626,6 +766,23 @@ export function codes(c: GameCtx, radio = false) {
       hy = 517 + py * 33 + 3 * Math.sin(clock * 10),
       rx = 44 + (488 * wolfX) / laps,
       ry = 574 - 5 * Math.abs(Math.sin(clock * 8));
+    if (snare) {
+      const u = 1 - Math.min(1, snare / 0.95);
+      const bx = 44 + (488 * (wolf + 0.55)) / laps;
+      for (let k = -2; k <= 2; k++)
+        line(
+          g,
+          bx + k * 8,
+          548 - u * 13,
+          bx + k * 8,
+          588 - u * 13,
+          "#ffba67",
+          5,
+        );
+      line(g, bx - 21, 555 - u * 13, bx + 21, 555 - u * 13, "#ffe493", 5);
+    }
+    if (wolf === laps - 1 && !wait)
+      ring(g, rx, ry, 20 + 5 * Math.sin(clock * 9), "#ff6a67");
     if (ward || arrival) ring(g, hx, hy, 21, "#79fff0");
     oval(g, hx, hy + 6, 14, 12, "#0fc5ab");
     oval(g, hx, hy - 7, 13, 13, "#ffdfaf");
@@ -676,6 +833,17 @@ export function codes(c: GameCtx, radio = false) {
       );
       if (focus === j) ring(g, x, y, 43, "#ffe68e");
     }
+    if (wait && success && final) {
+      glass(g, 77, 235, 435, 54, "#162844", 16);
+      for (let i = 0; i < 7; i++) {
+        const x = 115 + i * 60;
+        if (recent[i])
+          seal(g, x, 261, day - 6 + i, recent[i], i === 6 ? 23 : 18);
+        else ring(g, x, 261, 16, "#51718f");
+      }
+      const f = Math.min(1, (2.2 - shift) * 1.6);
+      seal(g, 559, 518 - 72 * f, day, tier, 13 + 18 * f);
+    }
     if (wait) {
       const y = 384 + (fall ? 1 : -1) * Math.min(1, (2.2 - shift) * 1.5) * 21;
       glass(g, 22, y - 63, 550, 128, success ? "#0c4c56" : "#712f42", 19);
@@ -723,6 +891,7 @@ export function codes(c: GameCtx, radio = false) {
     solve,
     hint() {
       if (!word || wait) return;
+      c.assisted = true;
       c.setPrompt({ say: adivina.howto.es, sub: word.en, emoji: word.emoji });
       note = secret[0] + " · " + word.en;
       feedback = 5;
@@ -745,8 +914,8 @@ export function codes(c: GameCtx, radio = false) {
           Math.min(3, Math.floor((p.y - 594) / 101)) * 7;
         press(letters[j] ?? "OK");
       } else if (
-        p.y > 288 + 34 * rows.length &&
-        p.y < 322 + 34 * rows.length &&
+        p.y > 305 + rowHeight() * (rows.length - 0.5) &&
+        p.y < 305 + rowHeight() * (rows.length + 0.5) &&
         p.x < 590
       ) {
         const w = Math.min(104, 564 / secret.length);
@@ -766,6 +935,11 @@ export function codes(c: GameCtx, radio = false) {
     dbg: () => ({
       wolf,
       wolfX,
+      setback,
+      snare,
+      dailyTurns,
+      altitude: altitude(),
+      seal: day % 7,
       lead,
       gate,
       px,
