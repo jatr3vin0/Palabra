@@ -134,6 +134,15 @@ test("7560 ordinary boards retain exact counts and solve by visible deductions",
         prove({ ...b, first });
       }
 });
+test("3240 opening fields preserve the safe first click and full mine count", () => {
+  for (let count = 5; count <= 7; count++)
+    for (let first = 0; first < 36; first++)
+      for (let seed = 0; seed < 30; seed++) {
+        const b = terrain(first, count, seed, true);
+        assert.equal(b.count, count);
+        prove({ ...b, first });
+      }
+});
 test("26 distinct solvable daily letter masks", () => {
   const masks = new Set();
   for (const k of "ABCDEFGHIJKLMNOPQRSTUVWXYZ") {

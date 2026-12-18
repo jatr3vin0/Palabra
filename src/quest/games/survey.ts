@@ -72,7 +72,12 @@ function spread(clue: Int8Array, visible: Uint8Array, i: number) {
 }
 // A first click and a mine count determine a family of zero starts.
 // The second pass uses a known seed and still checks every deduction.
-export function terrain(first: number, count: number, seed: number) {
+export function terrain(
+  first: number,
+  count: number,
+  seed: number,
+  introductory = false,
+) {
   const fallback =
     count === 11
       ? ((
@@ -111,7 +116,10 @@ export function terrain(first: number, count: number, seed: number) {
           for (const i of near[p]) if (clue[i] === -1) clue[p]++;
       let total = spread(clue, test, first);
       if (total > N - count - 6) continue;
-      for (let j = 0; j < N && total < N - count; j++) {
+      // Prefer shorter deduction paths in the first three tutorial fields.
+      // Keep the same mine counts, minimum hidden area and certified fallback.
+      const budget = introductory && attempt < 100 ? 11 : N;
+      for (let j = 0; j < budget && total < N - count; j++) {
         const d = infer(clue, test);
         if (!d) break;
         if (d < 0) test[-d - 1] = 2;
@@ -455,6 +463,7 @@ export function survey(c: GameCtx, radio = false) {
                 level * 377 +
                 board * 91 +
                 attempt,
+              level === 1,
             );
       clue = map.clue;
       count = map.count;
