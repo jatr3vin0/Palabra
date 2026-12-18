@@ -133,7 +133,7 @@ The transferred games aventura, carrera, deletrea, frases, parejas, conecta, ban
 | justa | bot-pass | 3/3 in 75s · Ordered egg flights, triple payout and rescue |
 | piramide | bot-pass | 3/3 in 67s · Dual peak goals, twin capture, serpent lures and disc tally across ten levels |
 | excava | bot-pass | 3/3 in 50s · Tapped routes, depth cues and bridge traps |
-| hamburguesa | bot-pass | 8/8 in 53s · Tap the layer again to jump the chef |
+| hamburguesa | bot-pass | 3/3 in 52s · Ladder traps, moving contact and banked pepper |
 | pompas | bot-pass | 3/3 in 59s · Ordered LUNA bounces and color-locked guardian impacts |
 | arcoiris | bot-pass | 8/8 in 45s · Bridge rising water |
 | nieve | bot-pass | 3/3 in 83s · Ride gate, weather boss and named ice cover |

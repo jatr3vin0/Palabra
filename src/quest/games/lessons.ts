@@ -91,7 +91,7 @@ export const lessons = {
     "Freeze the chase. Catch the named twin first. Lure the serpent onto a lift or save both for a bonus.",
   ],
   hamburguesa: [
-    "Walk across each ingredient to drop it onto the stack below.",
+    "Walk all three tiles. Red ladders warn of a falling layer.",
     "Finish the matching stack",
     "The right order refills pepper. Stun pursuers and complete every stack.",
   ],

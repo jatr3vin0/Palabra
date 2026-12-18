@@ -764,3 +764,13 @@ Altitude jousts, material platforms, skids, lava grabs and egg hatches already e
 Added ordinal flights every third wave. Eggs now enter at staggered times and drift on the later flight. An early catch drops the multiplier and the next call skips eggs already caught. Three ordered catches pay nine coins plus a rescue, versus three coins for a scrambled set. Hatching creates an attacker. The last arena supplies another rival if a word remains. Kept the altitude duels and skid counterflap.
 
 No new spoken lines. Seven fixture groups including 100 mixed tournaments, 60 campaigns, 100 pointer cases, three preview sizes and the fresh 3/3 bot in 75 seconds passed. Ordinal reward paths were checked in fixtures. The live preview checked the first rider color, flight and retry. Thumb precision in the moving clutch needs on-device review.
+
+### Cocina a contrarreloj pre-change audit
+
+The three-tile walk, cascades, pepper and two kitchens exist. Ladders sit two columns from stack centers, outside the existing 78-pixel crush radius. The short warning appears only under the layer. Resolve ladder occupants above and below at release, show the warning at affected ladder tops, keep an escape window, and ensure an unfilled ticket cannot be bypassed by finishing the last kitchen.
+
+### Cocina a contrarreloj results
+
+Ladder tops flash before release. Climbers below are crushed, climbers above ride and stepping clear works. Collision now uses the rider’s actual height. A loss releases the spawn route. Three-layer chains grant brief protection. Correct orders bank up to two emergency pepper charges and a short final ticket reopens the pass. Kept the tile crossing, snacks and two shifts.
+
+The first two builds each lost a level-three campaign after five correct deliveries. Both attempts are preserved. The final build passed 60 campaigns, 100 pointer cases, nine fixture groups including 100 mixed kitchens, three preview sizes and a fresh 3/3 bot in 52 seconds. No new spoken lines. The warning is visual. Cascade pitch and finger comfort remain human checks.
