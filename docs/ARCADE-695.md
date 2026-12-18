@@ -842,7 +842,7 @@ Each row refers to the batch size and original item number in the owner’s thre
 
 | Batch | Item | Initial finding | Current behavior and limits |
 | --- | --- | --- | --- |
-| 320 | 1 | Core found | Inspected faster moon ascent, higher bounce and bonus ledge. Verified moon launch on touch. Moon armor is available on the bounce too. |
+| 320 | 1 | Core found | Ride la luna for armor and a higher bounce. Landing on the suspended shelf pays five extra coins once per room. Verified the locked shelf, launch, landing and repeat visits at all ten levels. A distant bubble gives no armor and a spent one cannot trap a creature. |
 | 320 | 2 | Core found | Fixture verified escaped prisoner becomes angry. Inspected visible rápido countdown and increased movement speed. |
 | 320 | 3 | Core found | Tested two-prisoner cargo chain and extra reward. Inspected escalating coins, accelerated fire and Spanish count cues. |
 | 320 | 4 | Core found | Inspected fire along the same ledge, water below and lightning across the row. The element traps reachable enemies and protects the active cargo from automatic selection. |

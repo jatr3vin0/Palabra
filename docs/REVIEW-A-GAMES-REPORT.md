@@ -36,6 +36,14 @@ Items 225/7 and 225/14. A rapid second kill fills the fever meter. A slower pair
 
 One early level-five run lost with six germs left. Inspection revealed a separate inlet problem that reproduced on a seeded board. A blocked center could cost a heart even when a whole capsule fit beside it. The closest viable lane now takes the dose. A full jam still costs a shield or a heart. After the changes all 216 scenarios passed, including fast and slow pairs and the blocked inlet, plus two more sets of 60 full routes. The focused tests seed the landing cells and use canvas taps.
 
+### Pompas · moon ledge
+
+Item 320/1. The preceding matrix had one Pompas level seven loss on touch. Of 20 replays, one ended on three creature contacts. These were physical losses. The player can still lose during descent. A separate regression reproduced armor granted by an unrelated moon far below the player. Spent bubbles also remained eligible to trap a creature during their last frame.
+
+The upper ledge becomes solid on a moon bounce and pays five extra coins once per room. Moon armor requires contact. Spent bubbles leave play immediately. The existing La luna cue plays on the bounce after resolving the cargo so it does not compete with the opening order. The written hint explains the bonus. No new spoken lines.
+
+Checked the shelf at ten levels, repeated landings, the guarded voice cue, spent bubbles, distant armor and a hundred mixed runs. The focused batches completed 60 campaigns and 100 pointer scenarios. The real-time bot reached 3/3 in 55 seconds with three lives and no page errors. The bot now checks the victory flag, exact goal and page errors. Its verdict tests include the Frases 6/11 loss.
+
 ### Frases · drive the escape
 
 Items 225/13 and 150/9. The last five orders used to run as a skippable animation. The player now starts the van, steers through a fork, jumps the river, boosts away from the patrol and crosses a changing bridge. Longer routes add a return lane and a fourth bridge gate. A missed maneuver takes armor or physical damage and replays the assembled order at the failed checkpoint. Clean legs pay two bonus coins. The existing interception, field controls and speech lines remain. No new spoken text.

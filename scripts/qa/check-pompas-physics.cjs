@@ -206,3 +206,53 @@ test("hundred mixed runs clear cargo and guardian", () => {
   console.log(failures.length, failures.slice(0, 10));
   assert.equal(failures.length, 0);
 });
+
+test("distant moon gives no armor and a spent bubble cannot trap a creature", () => {
+  const { d, f } = setup();
+  Object.assign(d().hero, { x: 320, y: 260 });
+  f.bubbles.push({ x: 320, y: 730, age: 1, moon: true });
+  f.drift(1 / 60);
+  assert.equal(d().armor, false);
+  const a = f.beasts[0];
+  f.bubbles.push({ x: a.x, y: a.y, age: 1, gone: true });
+  f.drift(1 / 60);
+  assert.equal(a.trapped, false);
+});
+
+test("only a moon bounce opens the upper ledge, paid once per room", () => {
+  for (let level = 1; level <= 10; level++) {
+    const { d, f, c } = setup(level);
+    const ledge = d().bars[4];
+    const x = (ledge.left + ledge.right) / 2;
+    const land = () => {
+      Object.assign(d().hero, { x, y: ledge.y - 1, vy: 180 });
+      f.move(1 / 60);
+    };
+    land();
+    assert(d().hero.y > ledge.y);
+    Object.assign(d().hero, { x, y: 411, vy: 100 });
+    f.bubbles.push({ x, y: 432, age: 1, moon: true });
+    f.move(1 / 60);
+    assert(d().hero.vy < -800 && d().armor);
+    for (let i = 0; i < 70 && d().hero.y !== ledge.y; i++) f.move(1 / 60);
+    assert.equal(d().hero.y, ledge.y);
+    assert.equal(c.extraCoins, 7);
+    land();
+    assert.equal(c.extraCoins, 7);
+    assert.equal(c.progress, 0);
+  }
+});
+
+test("moon call leaves the current order audible and plays once it is resolved", () => {
+  const { d, f, heard } = setup();
+  function bounce() {
+    Object.assign(d().hero, { x: 320, y: 700, vy: 100 });
+    f.bubbles.push({ x: 320, y: 721, age: 1, moon: true });
+    f.move(1 / 60);
+  }
+  bounce();
+  assert(!heard.includes(T.moonL));
+  f.resolve(d().source, true, 360, 400);
+  bounce();
+  assert.equal(heard.filter((line) => line === T.moonL).length, 1);
+});

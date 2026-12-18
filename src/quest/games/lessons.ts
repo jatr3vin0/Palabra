@@ -98,7 +98,7 @@ export const lessons = {
   pompas: [
     "Blow bubbles around enemies and touch them before they escape.",
     "Pop the matching bubble",
-    "Bounce on L → U → N → A for a life. Pop prisoners of the called color to strike the guardian.",
+    "Ride la luna to the high ledge for +5. Bounce on L → U → N → A for a life. Pop prisoners of the called color to strike the guardian.",
   ],
   arcoiris: [
     "Cast a rainbow, climb it and jump onto the next ledge.",

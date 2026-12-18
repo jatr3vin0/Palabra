@@ -77,6 +77,8 @@ export function lagoon(c: GameCtx, radio = false) {
     drop = 0,
     shots = false,
     armor = false,
+    moonRide = false,
+    moonOpen = false,
     liftGuard = false;
   let caught = 0,
     freed = 0,
@@ -150,6 +152,7 @@ export function lagoon(c: GameCtx, radio = false) {
     }
   }
   function reset() {
+    moonRide = false;
     Object.assign(hero, { x: 360, y: floor, vx: 0, vy: 0, face: 1 });
     blink = 2.95;
     ground = 0.12;
@@ -192,6 +195,7 @@ export function lagoon(c: GameCtx, radio = false) {
     room++;
     liftGuard = false;
     hp = room === rooms ? 3 : 0;
+    moonOpen = false;
     pending = false;
     volleys.length = 0;
     call = 1.9;
@@ -199,7 +203,6 @@ export function lagoon(c: GameCtx, radio = false) {
     recoil = 0;
     clean = true;
     ghost = { x: 10, y: 300 };
-    if (radio) c.say(T.moonL);
     age = 0;
     reset();
     bars.length =
@@ -366,12 +369,21 @@ export function lagoon(c: GameCtx, radio = false) {
     if (hero.vy >= 0) {
       for (const bar of bars)
         if (
+          (bar !== bars[4] || moonRide || moonOpen) &&
           (bar.y === floor || drop <= 0) &&
           old <= bar.y &&
           hero.y >= bar.y &&
           hero.x >= bar.left &&
           hero.x <= bar.right
         ) {
+          if (bar === bars[4] && !moonOpen) {
+            moonOpen = true;
+            c.extraCoins += 5;
+            c.fx.burst(hero.x, bar.y, "#ffea72", 42);
+            c.fx.popup(hero.x, bar.y + 47, "+5 ◆", "#ffea72");
+            c.sfx("win");
+          }
+          moonRide = false;
           hero.y = bar.y;
           hero.vy = 0;
           ground = 0.1;
@@ -387,8 +399,10 @@ export function lagoon(c: GameCtx, radio = false) {
         ) {
           b.gone = true;
           hero.vy = b.moon ? -872 : -670;
+          moonRide = !!b.moon;
           if (b.moon) {
             armor = true;
+            if (radio && !signal) c.say(T.moonL);
             c.extraCoins += 2;
           }
           ground = 0;
@@ -422,6 +436,7 @@ export function lagoon(c: GameCtx, radio = false) {
   }
   function drift(dt: number) {
     for (const b of bubbles) {
+      if (b.gone) continue;
       b.age += dt;
       if (!b.caught && b.age < 0.42) b.x += b.vx * dt;
       else {
@@ -430,7 +445,6 @@ export function lagoon(c: GameCtx, radio = false) {
       }
       b.x = clamp(b.x, 40, 680);
       if (!b.caught) {
-        if (hero.y < 300 && b.moon && Math.abs(hero.x - b.x) < 48) armor = true;
         for (const a of beasts)
           if (!a.gone && !a.trapped && Math.hypot(b.x - a.x, b.y - a.y) < 51) {
             b.caught = a;
@@ -535,6 +549,7 @@ export function lagoon(c: GameCtx, radio = false) {
     }
     retain(sparks, (a) => a.x >= 0 && a.x <= 720 && a.y > 170 && a.y <= 880);
     for (const a of pearls) {
+      if (!a.vy && !moonRide && !moonOpen) continue;
       if (a.vy) a.y = Math.min(floor - 21, a.y + dt * a.vy);
       if (Math.hypot(a.x - hero.x, a.y - hero.y + 35) < 53) {
         loot++;
@@ -674,12 +689,26 @@ export function lagoon(c: GameCtx, radio = false) {
         "#8ab8ff88",
       );
     for (const a of bars) {
+      if (a === bars[4] && !moonOpen) {
+        const mid = (a.left + a.right) / 2;
+        const glow = moonRide ? "#72fff4" : "#ffe073";
+        const y = a.y - 25 + Math.sin(clock * 4) * 4;
+        oval(g, mid - 48, y, 16, 16, glow);
+        oval(g, mid - 41, y - 5, 13, 13, "#273575");
+        text(g, "+5 ◆", mid + 24, y, 25, glow);
+        if (!moonRide) {
+          for (let x = a.left; x < a.right - 9; x += 21)
+            line(g, x, a.y, x + 10, a.y, glow, 5);
+          continue;
+        }
+      }
       slab(g, a.left, a.y, a.right - a.left, 23, "#36488f");
       slab(g, a.left, a.y, a.right - a.left, 8, "#77eee7");
       for (let x = a.left + 19; x < a.right - 12; x += 35)
         line(g, x, a.y + 13, x + 6, a.y + 13, "#8495f7", 4);
     }
     for (const a of pearls) {
+      if (!a.vy && !moonOpen) continue;
       oval(g, a.x, a.y, 15, 15, "#f4a046");
       oval(g, a.x - 3, a.y - 4, 9, 9, "#fff5ae");
     }
