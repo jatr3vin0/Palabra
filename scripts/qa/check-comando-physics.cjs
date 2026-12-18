@@ -19,7 +19,7 @@ function load(file) {
       .readFileSync("src/quest/" + file + ".ts", "utf8")
       .replace(
         "dbg: () => ({",
-        "fixture:()=>({P,equip,board,reward,damage,shoot,leap,grenade,bullets,goZone,startBoss,escape,deploy:z=>{distance=z;},approach:(k,x)=>{sentry=x;drone=k;windup=0;cover=0},place:x=>{lootX=x},grant:n=>{unlocked=15;chosen=n},protect:v=>{P.inv=v},raise:()=>{airRaid=2;bird=380},stealth:()=>{stealth=true}}),dbg:()=>({",
+        "fixture:()=>({P,equip,strike,cooldown:s=>{cool=s},board,reward,damage,shoot,leap,grenade,bullets,goZone,startBoss,escape,deploy:z=>{distance=z;},approach:(k,x)=>{sentry=x;drone=k;windup=0;cover=0},place:x=>{lootX=x},grant:n=>{unlocked=15;chosen=n},protect:v=>{P.inv=v},raise:()=>{airRaid=2;bird=380},stealth:()=>{stealth=true}}),dbg:()=>({",
       ),
     {
       compilerOptions: {
@@ -146,6 +146,52 @@ test("Submarine follows an arcing firing path, not a line", () => {
   assert.ok(d().bullets[0][1] < 795);
   step(14);
   assert.ok(d().bullets[0][1] > 803);
+});
+test("A rocket charging when the legs break cannot fire into the lift or next phase", () => {
+  for (let level = 1; level <= 10; level++) {
+    const { startBoss, equip, shoot, strike, step, d, leap } = start(level);
+    startBoss();
+    equip(3);
+    shoot({ x: 560, y: 815 });
+    step(9);
+    assert.ok(d().lock > 0);
+    strike(100);
+    assert.equal(d().boss, 2);
+    step(50);
+    assert.equal(d().lock, 0);
+    leap();
+    step(100);
+    assert.equal(d().boss, 3);
+    assert.equal(d().shots, 0);
+    assert.equal(d().ammo, 6);
+  }
+});
+test("A waiting rocket holds the reticle and spends a single round on release", () => {
+  const { equip, shoot, step, d, cooldown } = start(3);
+  equip(3);
+  shoot({ x: 560, y: 815 });
+  cooldown(1);
+  step(48);
+  assert.equal(d().shots, 0);
+  assert.equal(d().lock, 0.34);
+  assert.equal(d().ammo, 6);
+  step(20);
+  assert.equal(d().shots, 1);
+  assert.equal(d().ammo, 5);
+  assert.equal(d().lock, 0);
+});
+test("Switching weapons or boarding cancels the pending rocket", () => {
+  for (const vehicle of [false, true]) {
+    const { equip, shoot, step, d, board } = start(3);
+    equip(3);
+    shoot({ x: 560, y: 815 });
+    step(5);
+    if (vehicle) board(1);
+    else equip(2);
+    step(30);
+    assert.equal(d().shots, 0);
+    assert.equal(d().lock, 0);
+  }
 });
 test("A fast tap stream cannot postpone a homing rocket", () => {
   const { equip, step, d, shoot } = start();

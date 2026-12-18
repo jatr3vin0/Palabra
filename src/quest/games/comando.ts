@@ -293,7 +293,13 @@ export const comando: GameDef = mission({
       ctx.sfx("pop");
       shake = strong ? 0.32 : 0.11;
     }
+    const lockTime = 0.34;
+    function cancelLock() {
+      lock = 0;
+      guided = undefined;
+    }
     function board(v: number) {
+      cancelLock();
       vehicle = v;
       hull = v === 1 ? 4 : v === 2 ? 2 : 3;
       eject = 0;
@@ -400,6 +406,7 @@ export const comando: GameDef = mission({
       react(T.jetDown);
     }
     function equip(k: number) {
+      cancelLock();
       gun = k;
       ammo = loads[k];
       announce(calls[k]);
@@ -541,6 +548,10 @@ export const comando: GameDef = mission({
       modules[k] = Math.max(0, modules[k] - amount);
       blast(partX(), partY(), !modules[k]);
       if (modules[k]) return;
+      // An earlier projectile can destroy the module during acquisition.
+      // Its pending rocket must not follow the player into the lift.
+      cancelLock();
+      hold = false;
       points += 900;
       ctx.fx.confetti(720);
       if (k === 2) {
@@ -614,7 +625,7 @@ export const comando: GameDef = mission({
           }
         }
       // Placards are painted above scenery and are always selectable.
-      if (guided && lock >= 0.34) {
+      if (guided && lock >= lockTime) {
         lockOn = guided;
         guided = undefined;
         if (lockOn.dead || lockOn.delay > 0) {
@@ -634,7 +645,7 @@ export const comando: GameDef = mission({
       P.face = dx >= 0 ? 1 : -1;
       targetX = to.x;
       targetY = to.y;
-      if (gun === 3 && lock < 0.34 && !vehicle) {
+      if (gun === 3 && lock < lockTime && !vehicle) {
         // Repeated taps update the reticle without resetting an in-flight lock.
         if (!lock) {
           guided = lockOn;
@@ -843,6 +854,7 @@ export const comando: GameDef = mission({
           } else {
             chain = 0;
             P.inv = 2.5;
+            cancelLock();
             gun = ammo = food = 0;
             ctx.fx.popup(360, 422, rd.target.es, "#ffe7ac");
           }
@@ -1213,7 +1225,7 @@ export const comando: GameDef = mission({
     }
     const cancel = onInterrupt(() => {
       hold = strafe = false;
-      lock = 0;
+      cancelLock();
     });
     let endTime = 0;
     return {
@@ -1244,8 +1256,8 @@ export const comando: GameDef = mission({
         reticle.x = targetX;
         reticle.y = targetY;
         if (lock > 0) {
-          lock += dt;
-          if (lock >= 0.34) shoot(reticle);
+          lock = Math.min(lockTime, lock + dt);
+          if (lock >= lockTime) shoot(reticle);
         } else if (hold && cool <= 0) shoot(reticle);
         duck -= dt;
         smoke -= dt;

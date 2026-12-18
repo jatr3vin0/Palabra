@@ -20,6 +20,12 @@ A third seed extended the focused sample to 960 campaigns across 16 games, inclu
 
 All 550 random-input checks and 550 recovery checks passed. The preview opened all stages in WebKit and Chromium, passed 32 launch shortcuts and 65 rotation checks, including one delayed layout reading in Cápsulas that settled before assertion. The stage data has 550 location and power names, 150 regular guardians and 55 final guardians with distinct final move sequences. The games share 20 action types and ten base bonuses. Those counts do not establish 550 distinct mechanics or animations.
 
+### Comando · rocket lock
+
+The first combined run after the flood changes produced an IndexSizeError on level three in WebKit. Painting every fifth simulation step reproduced a negative arc radius in Chromium. A shot could destroy the legs while the next rocket was charging. During the lift, the timer continued to grow even though firing was disabled. The fixture measured 0.984 seconds on a 0.34-second charge.
+
+The charge is now bounded. Changing weapons, boarding and destroying a module drop the pending lock. The lift never spends the rocket. Existing Spanish ammunition cues and recoil remain. No new spoken lines. The 21 physics checks include all ten lift transitions, an obstructed launch, boarding, replacement and fast taps. Both browsers ran 140 scenarios across ten levels. The real-time run finished 7/7 with three lives in 72 seconds.
+
 ### Conecta · flood and voltage
 
 Items 150/2 and 225/14. Water now rises through open squares a row at a time. The existing warning plays at first ingress, halfway up and one row before overflow. Picture clues appear on the active route from halfway up, with translations for words without art. A full board drains. Overflow takes a life without grading a word. Dark locks, directional gates and the river keep their own symbols.

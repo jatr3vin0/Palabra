@@ -2,7 +2,7 @@
 // and a fixed-step clock. Input selection uses the game's own solver.
 const { chromium, webkit } = require("playwright"),
   fs = require("node:fs");
-async function attempt({ id, level, touch, seed, power, pack, coop, keep, small, daily, trial }) {
+async function attempt({ id, level, touch, seed, power, pack, coop, keep, small, daily, trial, drawEvery }) {
   const q = window.__quest,
     e = q.engine,
     canvas = e.canvas;
@@ -54,7 +54,9 @@ async function attempt({ id, level, touch, seed, power, pack, coop, keep, small,
     const realmLevel = id === "aventura" ? (level - 1) % 10 + 1 : level;
     if (!s.hint || !s.solve || s.realm().level !== realmLevel)
       throw Error("controls or level");
+    let framesDrawn = 0;
     function paint() {
+      framesDrawn++;
       g.setTransform(e.scale * e.dpr, 0, 0, e.scale * e.dpr, 0, 0);
       s.draw(g);
       c.fx.draw(g);
@@ -177,7 +179,7 @@ async function attempt({ id, level, touch, seed, power, pack, coop, keep, small,
         if (!mission) mission = k;
         phases |= 1 << s.realm().phase;
       }
-      if (k % 450 === 0 || k === 142) paint();
+      if (k % drawEvery === 0 || k === 142) paint();
       const key =
         k === 142
           ? "start"
@@ -219,6 +221,7 @@ async function attempt({ id, level, touch, seed, power, pack, coop, keep, small,
         passport: uses() - before,
         phases,
         hits,
+        framesDrawn,
         inputs,
         blocked,
         cover,
@@ -283,6 +286,7 @@ async function attempt({ id, level, touch, seed, power, pack, coop, keep, small,
             id,
             ...(id==="parejas"&&process.env.TRIAL?{trial:true,small:!!process.env.SMALL}:id==="parejas"&&process.env.DAILY?{daily:true}:id==="parejas"&&process.env.KEEP?{keep:true,small:!!process.env.SMALL}:{}),
             level,
+            drawEvery: Math.max(1, Math.floor(Number(process.env.DRAW_EVERY) || 450)),
             touch,
             coop: id === "campanas" && !!process.env.COOP,
             seed: Number(process.env.SEED || 713),
