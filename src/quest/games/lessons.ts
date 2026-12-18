@@ -78,7 +78,7 @@ export const lessons = {
   excava: [
     "Dig tunnels to the trapped miner. Face a pursuer and pump to stop it.",
     "Dig to the matching supply",
-    "The right supply gives you a helmet. Take the miner to the top lift, clear enemies and return.",
+    "Tap a supply, miner or lift to dig there. Dig down at Rompe to trap pursuers. Pump before carrying. Clear enemies and return to the lift.",
   ],
   justa: [
     "Flap to gain height. Be above your rival when you collide.",

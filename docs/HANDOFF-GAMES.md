@@ -132,7 +132,7 @@ The transferred games aventura, carrera, deletrea, frases, parejas, conecta, ban
 | defensor | bot-pass | 3/3 in 82s · Rescue retry, ridge flight, mutant words and Pulso drops |
 | justa | bot-pass | 8/8 in 44s · Flap and land above a rider |
 | piramide | bot-pass | 3/3 in 67s · Dual peak goals, twin capture, serpent lures and disc tally across ten levels |
-| excava | bot-pass | 8/8 in 51s · Hold to tunnel and inflate |
+| excava | bot-pass | 3/3 in 50s · Tapped routes, depth cues and bridge traps |
 | hamburguesa | bot-pass | 8/8 in 53s · Tap the layer again to jump the chef |
 | pompas | bot-pass | 8/8 in 35s · Trap then pop a moving bubble |
 | arcoiris | bot-pass | 8/8 in 45s · Bridge rising water |
