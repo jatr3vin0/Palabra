@@ -1,3 +1,4 @@
+import { onInterrupt } from "./interrupt";
 import { horizon } from "./horizons";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
@@ -15,19 +16,34 @@ export const buscaminas: GameDef = {
     es: "Cuenta peligros vecinos. La señal indica una casilla segura.",
     en: "Count neighboring hazards. The radio identifies a safe tile.",
   },
-  make: (c) => guided(c,"buscaminas",()=>survey(c, true)),
+  make: (c) => guided(c, "buscaminas", () => survey(c, true)),
 };
 const n = 6,
   N = n * n,
   size = 106,
+  pitch = 94,
+  top = 296,
   X = (i: number) => 95 + (i % n) * size,
-  Y = (i: number) => 277 + Math.floor(i / n) * size;
+  Y = (i: number) => top + pitch / 2 + Math.floor(i / n) * pitch;
 const near = Array.from({ length: N }, (_, p) =>
   Array.from({ length: N }, (_, i) => i).filter(
-    (i) => i !== p && Math.abs(X(i) - X(p)) <= size && Math.abs(Y(i) - Y(p)) <= size,
+    (i) =>
+      i !== p &&
+      Math.abs(X(i) - X(p)) <= size &&
+      Math.abs(Y(i) - Y(p)) <= pitch,
   ),
 );
-const colors = ["", "#61e4ff", "#79e7b3", "#ff9478", "#edb6ff", "#ffde72", "#ff88a4", "#fff", "#ddd"];
+const colors = [
+  "",
+  "#61e4ff",
+  "#79e7b3",
+  "#ff9478",
+  "#edb6ff",
+  "#ffde72",
+  "#ff88a4",
+  "#fff",
+  "#ddd",
+];
 // Work only from visible clues. Negative actions are reversible flag placements.
 function infer(clue: Int8Array, state: Uint8Array) {
   for (let p = 0; p < N; p++)
@@ -54,38 +70,141 @@ function spread(clue: Int8Array, visible: Uint8Array, i: number) {
   if (!clue[i]) for (const p of near[i]) count += spread(clue, visible, p);
   return count;
 }
+// A first click and a mine count determine a family of zero starts.
+// The second pass uses a known seed and still checks every deduction.
 export function terrain(first: number, count: number, seed: number) {
-  const order = Array.from({ length: N }, (_, i) => i).filter((i) => i !== first && !near[first].includes(i));
-  const clue = new Int8Array(N),
-    test = new Uint8Array(N);
-  function random() {
-    seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
-    return seed / 4294967296;
-  }
-  for (let attempt = 0; ; attempt++) {
-    if (attempt && attempt % 160 === 0 && count > 1) count--;
-    clue.fill(0);
-    test.fill(0);
-    for (let i = 0; i < count; i++) {
-      const j = i + Math.floor(random() * (order.length - i));
-      const t = order[i];
-      order[i] = order[j];
-      order[j] = t;
-      clue[order[i]] = -1;
+  const fallback =
+    count === 11
+      ? ((
+          { 5: 8, 7: 5, 8: 2, 10: 2, 11: 2, 30: 2, 35: 3 } as Record<
+            number,
+            number
+          >
+        )[first] ?? 1)
+      : count === 10 && first === 25
+        ? 2
+        : 1;
+  for (const initial of [seed, fallback]) {
+    seed = initial;
+
+    const order = Array.from({ length: N }, (_, i) => i).filter(
+      (i) => i !== first && !near[first].includes(i),
+    );
+    const clue = new Int8Array(N),
+      test = new Uint8Array(N);
+    function random() {
+      seed = (Math.imul(1664525, seed) + 1013904223) >>> 0;
+      return seed / 4294967296;
     }
-    for (let p = 0; p < N; p++) if (clue[p] >= 0) for (const i of near[p]) if (clue[i] === -1) clue[p]++;
-    let total = spread(clue, test, first);
-    if (total > N - count - 6 && attempt < 80) continue;
-    for (let j = 0; j < N && total < N - count; j++) {
-      const d = infer(clue, test);
-      if (!d) break;
-      if (d < 0) test[-d - 1] = 2;
-      else total += spread(clue, test, d - 1);
+    for (let attempt = 0; attempt < 160; attempt++) {
+      clue.fill(0);
+      test.fill(0);
+      for (let i = 0; i < count; i++) {
+        const j = i + Math.floor(random() * (order.length - i));
+        const t = order[i];
+        order[i] = order[j];
+        order[j] = t;
+        clue[order[i]] = -1;
+      }
+      for (let p = 0; p < N; p++)
+        if (clue[p] >= 0)
+          for (const i of near[p]) if (clue[i] === -1) clue[p]++;
+      let total = spread(clue, test, first);
+      if (total > N - count - 6) continue;
+      for (let j = 0; j < N && total < N - count; j++) {
+        const d = infer(clue, test);
+        if (!d) break;
+        if (d < 0) test[-d - 1] = 2;
+        else total += spread(clue, test, d - 1);
+      }
+      if (total === N - count) return { clue, count };
     }
-    if (total === N - count) return { clue, count };
   }
+  throw Error("No certified board for this start");
 }
-function label(g: G, t: string, x: number, y: number, size = 26, col = "#e0f6ff") {
+// Five three-bit rows, offset, safe opening and the extra clues visible at launch.
+const glyphs: Record<string, [string, number, number, number, number[]]> = {
+  A: ["25755", 0, 0, 4, [0, 7, 19]],
+  B: ["65656", 0, 0, 4, [7]],
+  C: ["34443", 0, 0, 4, []],
+  D: ["65556", 0, 0, 4, [7, 13, 19]],
+  E: ["74647", 0, 0, 4, [7]],
+  F: ["74644", 1, 0, 5, []],
+  G: ["34553", 1, 1, 5, [2, 24]],
+  H: ["55755", 0, 0, 4, [1, 7, 19]],
+  I: ["72227", 0, 0, 4, [6, 12]],
+  J: ["11152", 2, 1, 0, []],
+  K: ["55655", 0, 0, 4, [1, 7]],
+  L: ["44447", 1, 0, 3, []],
+  M: ["57755", 0, 0, 4, [1, 19]],
+  N: ["57555", 0, 0, 4, [1, 13, 19]],
+  O: ["25552", 3, 1, 0, [4, 22, 28]],
+  P: ["65644", 1, 0, 5, []],
+  Q: ["25573", 3, 1, 0, [4, 22]],
+  R: ["65655", 0, 0, 4, [2, 7]],
+  S: ["34216", 0, 0, 4, [0, 7]],
+  T: ["72222", 0, 0, 4, []],
+  U: ["55552", 0, 1, 4, [0, 13, 19, 25]],
+  V: ["55522", 0, 1, 4, [0, 13]],
+  W: ["55775", 0, 0, 4, [1, 7, 30]],
+  X: ["55255", 0, 0, 4, [1, 7, 12]],
+  Y: ["55222", 0, 0, 4, [1]],
+  Z: ["71247", 0, 0, 4, [6, 7, 12]],
+};
+function daily(letter: string) {
+  const [bits, x, y, first, guide] = glyphs[letter];
+  const clue = new Int8Array(N),
+    path: number[] = [];
+  for (let r = 0; r < 5; r++)
+    for (let col = 0; col < 3; col++)
+      if (Number(bits[r]) & (4 >> col)) {
+        const i = (y + r) * 6 + x + col;
+        clue[i] = -1;
+        path.push(i);
+      }
+  for (let i = 0; i < N; i++)
+    if (clue[i] >= 0) for (const j of near[i]) if (clue[j] < 0) clue[i]++;
+  return { clue, count: path.length, first, guide, path };
+}
+function initial(es: string) {
+  return es.normalize("NFD").toUpperCase().match(/[A-Z]/)?.[0] ?? "L";
+}
+const counts = [
+  "",
+  "",
+  "",
+  "",
+  "",
+  T.pairCount5,
+  T.pairCount6,
+  T.pairCount7,
+  T.pairCount8,
+  T.pairCount9,
+  T.pairCount10,
+  T.pairCount11,
+  T.pairCount12,
+  T.pairCount13,
+  T.pairCount14,
+  T.pairCount15,
+  T.pairCount16,
+  T.pairCount17,
+  T.pairCount18,
+  T.pairCount19,
+  T.floodS,
+  T.survey21,
+  T.survey22,
+  T.survey23,
+  T.survey24,
+  T.survey25,
+];
+function label(
+  g: G,
+  t: string,
+  x: number,
+  y: number,
+  size = 26,
+  col = "#e0f6ff",
+) {
   g.textAlign = "center";
   g.textBaseline = "middle";
   g.fillStyle = col;
@@ -110,7 +229,7 @@ export function survey(c: GameCtx, radio = false) {
     left = 0,
     think = 0,
     hold = -1,
-    heldFor = 0,
+    pressedAt = 0,
     fail = -1;
   const boards = 4,
     day = Math.floor(Date.now() / 86400000),
@@ -122,79 +241,114 @@ export function survey(c: GameCtx, radio = false) {
     carry = 0,
     chords = 0,
     perfect = true;
-  const letter = [0, 6, 12, 18, 24, 25, 26];
-  function daily() {
-    for (let j = 0; j < 36; j++) {
-      const k = (day + j) % 36;
-      if (letter.includes(k) || near[14].includes(k) || k === 14) continue;
-      const cells = [...letter, k],
-        clue = new Int8Array(36),
-        test = new Uint8Array(36);
-      for (const i of cells) clue[i] = -1;
-      for (let i = 0; i < 36; i++) if (!cells.includes(i)) clue[i] = near[i].filter((a) => cells.includes(a)).length;
-      let total = spread(clue, test, 14);
-      if (total >= 28) continue;
-      for (let z = 0; z < N; z++) {
-        const d = infer(clue, test);
-        if (!d) break;
-        if (d < 0) test[-d - 1] = 2;
-        else total += spread(clue, test, d - 1);
-      }
-      if (total === 28) return { clue, count: 8 };
-    }
-    return terrain(14, 7, day);
-  }
-  let report: Round | undefined,
+  let theme: Round | undefined,
+    pattern = daily("L"),
+    first = 14,
+    report: Round | undefined,
     markers: number[] = [],
     delay = 0,
-    received = 0;
+    wrong = -1,
+    scar = -1,
+    dug = -1;
+  const destroy = onInterrupt(() => {
+    hold = -1;
+    pressedAt = 0;
+  });
+  const quota = () => (radio ? Math.ceil(((board + 1) * c.goal) / boards) : 0);
+  const due = () => Math.max(0, quota() - c.progress);
+  const target = () =>
+    report ? markers[report.options.indexOf(report.target)] : -1;
   function broadcast() {
-    if (!radio || !started || report || delay > 0 || c.progress >= c.goal || received >= 1 + Number(board < c.goal - 3))
-      return;
+    if (!started || !due() || report || delay > 0 || clear || retry) return;
     let candidate = -1,
-      priority = -1;
+      priority = -Infinity;
     const hazards: number[] = [];
     for (let i = 0; i < N; i++)
-      if (!visible[i]) {
-        if (clue[i] === -1) hazards.push(i);
-        else {
-          const value = near[i].reduce((n, p) => n + Number(!visible[p]), 0) + Number(clue[i] > 0) * 10;
+      if (visible[i] !== 1) {
+        if (clue[i] === -1) {
+          if (i !== smoke && i !== chest && i !== dug) hazards.push(i);
+        } else {
+          const value =
+            near[i].reduce((n, j) => n + Number(!visible[j]), 0) +
+            Number(clue[i] > 0) * 10 -
+            Number(visible[i] === 2) * 30;
           if (value > priority) {
-            priority = value;
             candidate = i;
+            priority = value;
           }
         }
       }
-    if (!hazards.length || candidate < 0) return;
+    if (candidate < 0 || !hazards.length) return;
+    hazards.sort((a, b) => visible[b] - visible[a]);
     report = c.round(Math.min(3, hazards.length + 1));
-    markers = report.options.map((w) => (w === report!.target ? candidate : hazards.pop()!));
+    markers = report.options.map((w) =>
+      w === report!.target ? candidate : hazards.pop()!,
+    );
+    wrong = -1;
   }
   function surveyTile(i: number) {
-    if (!report || !markers.includes(i)) return;
+    if (!report || !markers.includes(i)) return false;
     const w = report.target,
-      ok = clue[i] >= 0;
-    c.answer(ok, X(i), Y(i), undefined, true);
+      ok = i === target();
+    c.answer(ok, X(i), Y(i), w);
     c.setPrompt({ es: w.es, en: w.en, emoji: w.emoji, say: w.es });
-    if (ok) {
-      left += 18;
-      for (const j of near[i]) if (!visible[j] && clue[j] >= 0) ripple[j] = 3.5;
-      received++;
+    if (!ok) {
+      wrong = i;
+      perfect = false;
+      visible[i] = 2;
+      flags++;
+      c.say(w.es);
+      c.fx.burst(X(i), Y(i), "#ff534a", 30);
+      return false;
     }
+    left += 18;
+    c.fx.popup(X(i), Y(i), "+18 s", "#8dffbd");
+    c.fx.burst(X(i), Y(i), "#74ffd1", 32);
     report = undefined;
-    delay = 2.8;
+    markers = [];
+    wrong = -1;
+    delay = 1.65;
+    return true;
   }
   function setup() {
     attempt++;
     report = undefined;
-    received = delay = 0;
+    markers = [];
+    delay = 0;
+    wrong = scar = dug = -1;
+    first = 14;
+    theme = undefined;
+    if (board === 3) {
+      if (radio) {
+        const pool = c
+          .pool()
+          .filter(
+            (w) =>
+              w.es.length <= 22 &&
+              w.en.length <= 26 &&
+              /^[a-záéíóúüñ]/i.test(w.es),
+          );
+        const short = pool.filter((w) => w.es.length <= 6);
+        const src = short.length ? short : pool;
+        theme = c.round(1, {
+          speak: false,
+          from: src.length ? [src[day % src.length]] : undefined,
+        });
+      }
+      pattern = daily(
+        theme ? initial(theme.target.es) : Object.keys(glyphs)[day % 26],
+      );
+      first = pattern.first;
+    }
     visible.fill(0);
     clue.fill(0);
     flags = safe = 0;
     mark = started = false;
-    cursor = 14;
+    cursor = first;
     hold = fail = -1;
     count = 5 + board + Math.floor(level / 3);
-    left = 150 + carry;
+    if (board === 3) count = pattern.count;
+    left = 54 - level * 2 + board * 3 + carry;
     mist = carry = 0;
     smoke = chest = -1;
     maybe.clear();
@@ -209,10 +363,22 @@ export function survey(c: GameCtx, radio = false) {
     perfect = false;
     fail = i;
     retry = 2.2;
+    hold = -1;
+    if (left > 0 && radio) c.say(T.pairBomb);
+    c.fx.burst(X(i), Y(i), "#ff534a", 42);
     c.hurt(X(i), Y(i));
   }
   function flag(i: number) {
-    if (clear || retry || c.over || visible[i] === 1) return;
+    if (
+      !started ||
+      clear ||
+      retry ||
+      c.over ||
+      visible[i] === 1 ||
+      i === dug ||
+      i === wrong
+    )
+      return;
     if (visible[i] === 2) {
       visible[i] = 0;
       maybe.add(i);
@@ -223,13 +389,47 @@ export function survey(c: GameCtx, radio = false) {
       visible[i] = 2;
       flags++;
     }
+    if (radio && visible[i] === 2 && i === chest) c.say(T.treasureS);
     c.sfx("tick");
   }
-  function reveal(i: number) {
+  // Reserve a covered tile for each outstanding radio call. Flood and chord
+  // openings never grade the word or remove its beacon on the player's behalf.
+  function uncover(i: number): number {
+    if (
+      visible[i] ||
+      clue[i] < 0 ||
+      i === target() ||
+      N - count - safe <= due()
+    )
+      return 0;
+    maybe.delete(i);
+    visible[i] = 1;
+    safe++;
+    let total = 1;
+    if (!clue[i]) for (const j of near[i]) total += uncover(j);
+    return total;
+  }
+  function satisfied(i: number) {
+    let marked = 0,
+      closed = 0;
+    for (const j of near[i]) {
+      if (visible[j] === 2) marked++;
+      else if (!visible[j] && j !== target()) closed++;
+    }
+    return closed > 0 && marked === clue[i];
+  }
+  function reveal(i: number, chord = false) {
     if (clear || retry || c.over) return;
     if (visible[i] === 2) {
+      if (markers.includes(i) && report) {
+        flag(i);
+        return;
+      }
       if (i === chest) {
+        dug = i;
         chest = -1;
+        c.fx.burst(X(i), Y(i), "#ffd252", 35);
+        if (radio) c.say(T.treasureS);
         left += 15;
         c.extraCoins += 3;
         c.sfx("good");
@@ -239,81 +439,103 @@ export function survey(c: GameCtx, radio = false) {
     }
     maybe.delete(i);
     if (!started) {
-      if (board === 3 && i !== 14) {
-        cursor = 14;
+      mark = false;
+      if (board === 3 && i !== first) {
+        cursor = first;
         c.sfx("tick");
         return;
       }
       const map =
         board === 3
-          ? daily()
-          : terrain(i, count, Math.floor(Math.random() * 4294967296) + level * 377 + board * 91 + attempt);
+          ? pattern
+          : terrain(
+              i,
+              count,
+              Math.floor(Math.random() * 4294967296) +
+                level * 377 +
+                board * 91 +
+                attempt,
+            );
       clue = map.clue;
       count = map.count;
       started = true;
       const mines = Array.from(clue.keys()).filter((i) => clue[i] < 0);
-      smoke = mines[1];
-      chest = mines[2];
+      smoke = mines[(day + level + board) % mines.length];
+      chest = mines[(day + level + board + 2) % mines.length];
+      if (board === 3) for (const j of pattern.guide) uncover(j);
     }
     if (visible[i] === 1) {
-      let marked = 0;
-      for (const j of near[i]) if (visible[j] === 2) marked++;
-      if (marked === clue[i] && near[i].some((j) => !visible[j])) {
-        chords++;
-        left += 2;
-        if (radio) c.say(T.openS);
+      if (satisfied(i)) {
+        const old = safe;
+        for (const j of near[i])
+          if (!visible[j] && !markers.includes(j)) reveal(j, true);
+        if (safe > old && !retry) {
+          chords++;
+          left += 2;
+          if (radio && !clear) c.say(T.openS);
+        }
       }
-      if (marked === clue[i]) for (const j of near[i]) if (!visible[j]) reveal(j);
       return;
     }
-    const scan = report && markers.includes(i) && clue[i] >= 0;
-    surveyTile(i);
+    if (chord && markers.includes(i)) return;
+    const wasMarker = markers.includes(i),
+      scan = surveyTile(i);
+    if (wasMarker && !scan) return;
     if (clue[i] < 0) {
       if (i === smoke) {
         visible[i] = 2;
         flags++;
         mist = 5;
+        perfect = false;
         if (radio) c.say(T.smokeS);
+        c.fx.burst(X(i), Y(i), "#a6afcc", 22);
+        return;
+      }
+      if (i === chest) {
+        scar = i;
+        left = Math.max(1, left - 5);
+        c.fx.popup(X(i), Y(i), "−5 s", "#ffa35d");
+        if (radio) c.say(T.treasureS);
         return;
       }
       lose(i);
       return;
     }
     const before = visible.slice(),
-      opened = spread(clue, visible, i);
-    safe += opened;
-    // On the opening survey a correct signal uncovers nearby safe ground.
-    // Never expand onto a flagged cell or a mine.
-    if (level === 1 && scan) {
-      for (const j of near[i]) if (!visible[j] && clue[j] >= 0) {
-        safe += spread(clue, visible, j);
-        c.fx.burst(X(j), Y(j), "#74ffd1", 5);
+      opened = uncover(i);
+    if (scan)
+      for (const j of near[i])
+        if (!visible[j] && clue[j] >= 0) {
+          if (!uncover(j)) ripple[j] = 3.5;
+          else c.fx.burst(X(j), Y(j), "#74ffd1", 5);
+        }
+    if (opened >= 5) {
+      c.fx.popup(X(i), Y(i), "× " + opened, "#a9ffda");
+      if (radio && !scan && !chord && counts[opened]) {
+        c.say(counts[opened]);
+        delay = Math.max(delay, 1.3);
       }
     }
-    if (opened >= 20 && radio) c.say(T.floodS);
     for (let j = 0; j < N; j++)
       if (!before[j] && visible[j]) {
         ripple[j] = 0.45 + Math.hypot(X(j) - X(i), Y(j) - Y(i)) * 0.00062;
         maybe.delete(j);
       }
-    if (report && markers.some((j) => visible[j] === 1)) {
-      report = undefined;
-      delay = 2;
-    }
-
     c.sfx("flip");
     if (safe === N - count) {
-      clear = 2;
+      clear = board === 3 ? 3.6 : 2;
+      hold = -1;
+      if (board === 3 && theme) c.say(theme.target.es);
       if (flags === count) carry = 20;
       if (perfect && mist <= 0) c.extraCoins++;
       if (chords > 2) c.extraCoins += 2;
       c.fx.burst(X(i), Y(i), "#8af6ca", 14);
       c.sfx("good");
-      if (left > 90) c.extraCoins++;
+      if (left > 40) c.extraCoins++;
     }
   }
   function action() {
-    if (mark) flag(cursor);
+    if (mark && started) flag(cursor);
     else reveal(cursor);
   }
   function control(d: Dir) {
@@ -350,7 +572,8 @@ export function survey(c: GameCtx, radio = false) {
       }
       return;
     }
-    if (hold >= 0 && (heldFor += dt) > 0.56) {
+    // Session time is unscaled. Slow motion must never turn a hold into a dig.
+    if (hold >= 0 && c.t - pressedAt >= 0.5) {
       flag(hold);
       hold = -1;
     }
@@ -362,10 +585,10 @@ export function survey(c: GameCtx, radio = false) {
     }
   }
   function pilot() {
-    if (think > 0 || clear || retry) return;
+    if (think > 0 || clear || retry || mist > 0) return;
     think = 0.85;
     if (!started) {
-      reveal(14);
+      reveal(first);
       return;
     }
     if (report) {
@@ -374,6 +597,7 @@ export function survey(c: GameCtx, radio = false) {
       else reveal(i);
       return;
     }
+    if (due()) return;
     const d = infer(clue, visible);
     if (d < 0) flag(-d - 1);
     else if (d > 0) reveal(d - 1);
@@ -385,72 +609,208 @@ export function survey(c: GameCtx, radio = false) {
     label(g, "◆ " + (board + 1) + " / " + boards, 95, 189);
     label(g, "⚑ " + flags + " / " + count, 305, 189);
     label(g, safe + " / " + (N - count), 495, 189);
-    label(g, Math.max(0, Math.ceil(left)) + "s", 642, 189, 24, left < 25 ? "#ff9566" : "#8fe3ef");
+    label(
+      g,
+      Math.max(0, Math.ceil(left)) + "s",
+      642,
+      189,
+      24,
+      left < 25 ? "#ff9566" : "#8fe3ef",
+    );
     for (let i = 0; i < N; i++) {
       const x = X(i),
         y = Y(i),
         open = visible[i] === 1;
-      slab(g, x - 51, y - 51, 102, 102, open ? "#20384c" : "#265668", 13);
+      slab(g, x - 51, y - 45, 102, 90, open ? "#20384c" : "#265668", 13);
       if (!open) {
-        slab(g, x - 51, y - 51, 102, 94, "#388097", 13);
-        line(g, x - 34, y - 44, x + 33, y - 44, "#59a6b7", 4);
+        slab(g, x - 51, y - 45, 102, 84, "#388097", 13);
+        line(g, x - 34, y - 39, x + 33, y - 39, "#59a6b7", 4);
         oval(g, x, y, 6, 6, "#9de1de55");
       }
-      if ((retry || clear) && clue[i] < 0) {
-        oval(g, x, y, 31, 31, clear ? "#51dba4" : "#f7826e");
-        label(g, "✹", x, y, 44, "#361f38");
-      } else if (open && clue[i]) label(g, String(clue[i]), x, y, 55, colors[clue[i]]);
-      else if (visible[i] === 2) label(g, i === chest ? "📦 tesoro" : "⚑ seguro", x, y, 18, "#ffe589");
-      else if (maybe.has(i)) label(g, "? quizás", x, y, 18);
-      if (!started && board === 3 && i === 14) label(g, "DIARIO", x, y, 19);
-      if (
-        open &&
-        clue[i] &&
-        near[i].filter((j) => visible[j] === 2).length === clue[i] &&
-        near[i].some((j) => !visible[j])
-      )
-        label(g, T.openS, x, y + 35, 15);
-      if (ripple[i] && open) ring(g, x, y, 46 * (1 - Math.min(1, ripple[i] / 0.5)) + 0.5, "#6af9c3");
+
+      if (clear && board === 3 && clue[i] < 0) {
+        const k = pattern.path.indexOf(i),
+          word = theme?.target.es.toUpperCase() ?? "";
+        const pulse = 1 + Math.sin((3.6 - clear) * 7 - k * 0.6) * 0.06;
+        glass(
+          g,
+          x - 45 * pulse,
+          y - 45 * pulse,
+          90 * pulse,
+          90 * pulse,
+          "#ffbc4c",
+          13,
+        );
+        if (k < word.length && 3.6 - clear > k * 0.12)
+          label(g, word[k], x, y, 48, "#402443");
+      } else if ((retry || clear) && clue[i] < 0) {
+        oval(g, x, y, 32, 32, clear ? "#51dba4" : "#f7826e");
+        oval(g, x - 10, y - 12, 8, 7, "#fff6d2");
+        label(
+          g,
+          i === smoke ? "humo" : i === chest || i === dug ? "tesoro" : "bomba",
+          x,
+          y + 8,
+          20,
+          "#361f38",
+        );
+      } else if (open && clue[i])
+        label(g, String(clue[i]), x, y, 55, colors[clue[i]]);
+      else if (visible[i] === 2 || i === scar) {
+        if (i === chest || i === dug) {
+          glass(
+            g,
+            x - 31,
+            y - 34,
+            62,
+            39,
+            i === dug ? "#287670" : "#b06d29",
+            9,
+          );
+          line(g, x - 30, y - 16, x + 30, y - 16, "#5b3230", 4);
+          slab(g, x - 5, y - 20, 10, 13, "#fff1a4", 3);
+          label(
+            g,
+            i === dug ? "✓ +3" : visible[i] === 2 ? "cava" : "⚑ → cava",
+            x,
+            y + 27,
+            19,
+            "#ffe888",
+          );
+        } else {
+          line(g, x - 12, y + 8, x - 12, y - 34, "#fff2d5", 4);
+          slab(
+            g,
+            x - 11,
+            y - 34,
+            31,
+            22,
+            i === smoke ? "#c9c7ed" : "#ffba57",
+            4,
+          );
+          label(
+            g,
+            i === smoke ? "humo" : i === wrong ? "bomba" : "seguro",
+            x,
+            y + 25,
+            21,
+            "#fff5c4",
+          );
+        }
+      } else if (maybe.has(i)) label(g, "? quizás", x, y, 18);
+      if (!started && board === 3 && i === first) {
+        ring(g, x, y, 45, "#ffea8d");
+        label(g, "DIARIO", x, y, 19);
+      }
+      if (open && clue[i] && satisfied(i)) {
+        ring(g, x, y, 45, "#9dfcdc");
+        label(g, T.openS, x, y + 34, 15);
+      }
+      if (ripple[i] && open)
+        ring(g, x, y, 46 * (1 - Math.min(1, ripple[i] / 0.5)) + 0.5, "#6af9c3");
       if (!open && ripple[i] && clue[i] >= 0) {
         ring(g, x, y, 28, "#76ffe4", Math.min(1, ripple[i] / 3.5));
         label(g, String(clue[i]), x, y, 25);
       }
-      if (mist > 0 && near[smoke].includes(i) && open) slab(g, x - 45, y - 40, 90, 80, "#848ba5f9");
-      if (clear && board === 3 && letter.includes(i)) label(g, "L", x, y, 28, "#fc8");
-      if (report && !visible[i] && !retry && !clear) {
-        const w = report.options[markers.indexOf(i)];
-        if (w) c.item(g, w, report.mode, x, y, 78, { hl: +(c.hintOn && w === report.target) });
+      if (mist > 0 && near[smoke].includes(i) && open) {
+        slab(g, x - 46, y - 46, 92, 92, "#697992fa", 16);
+        for (let k = 0; k < 3; k++)
+          oval(
+            g,
+            x + 20 * Math.sin(mist * 3 + k * 2),
+            y - 4 + 12 * Math.cos(k + mist * 2),
+            22,
+            20,
+            "#b6c7d984",
+          );
+        label(g, "humo " + Math.ceil(mist), x, y + 25, 19);
       }
-      if (i === cursor || i === fail) ring(g, x, y, 44, i === fail ? "#ff6153" : "#d3ffe5");
+      if (report && !retry && !clear && i !== wrong) {
+        const w = report.options[markers.indexOf(i)];
+        if (w) {
+          ring(g, x, y, 47, "#ffe488");
+          c.item(g, w, report.mode, x, y, visible[i] === 2 ? 57 : 78, {
+            hl: +((c.hintOn || wrong >= 0) && w === report.target),
+          });
+          if (visible[i] === 2) label(g, "⚑", x + 30, y - 28, 25, "#ffdb60");
+        }
+      }
+      if (i === cursor || i === fail)
+        ring(g, x, y, 44, i === fail ? "#ff6153" : "#d3ffe5");
     }
     for (let i = 0; i < 2; i++) {
       const on = !!i === mark;
       glass(g, 42 + 322 * i, 877, 314, 109, on ? "#ffdb80" : "#264c63");
-      label(g, i ? "⚑ FLAG" : "◉ REVEAL", 199 + 322 * i, 932, 29, on ? "#162d45" : "#c4ebff");
+      label(
+        g,
+        i ? "⚑ FLAG" : "◉ REVEAL",
+        199 + 322 * i,
+        932,
+        29,
+        on ? "#162d45" : "#c4ebff",
+      );
     }
     if (clear || retry) {
-      slab(g, 142, 426, 436, 94, "#122032f2");
-      label(g, clear ? (board === 3 ? "L  ·  LUNA" : "ALL CLEAR") : left <= 0 ? "TIME UP" : "FIELD LOST", 360, 473, 32);
+      if (clear && board === 3 && theme) {
+        slab(g, 42, 871, 636, 122, "#142538", 19);
+        g.save();
+        g.translate(360, 911);
+        g.scale(Math.min(1, 18 / theme.target.es.length), 1);
+        label(g, theme.target.es.toUpperCase(), 0, 0, 42, "#ffe185");
+        g.restore();
+        label(g, theme.target.en, 360, 960, 24);
+      } else {
+        slab(g, 142, 426, 436, 94, "#122032f2");
+        label(
+          g,
+          clear
+            ? carry
+              ? "✓ +20 s"
+              : "ALL CLEAR"
+            : left <= 0
+              ? "TIME UP"
+              : "BOMBA",
+          360,
+          473,
+          32,
+        );
+      }
     }
   }
-  onSurge(c, () => { left+=15; for(const i of near[cursor]) if(!visible[i] && clue[i]>=0) ripple[i]=3.5; });
+  onSurge(c, () => {
+    left += 15;
+    for (const i of near[cursor])
+      if (!visible[i] && clue[i] >= 0) ripple[i] = 3.5;
+  });
   return {
     update,
     draw,
     solve: pilot,
+    destroy,
+    hint() {
+      c.hintOn = c.assisted = true;
+      if (report) c.say(report.target.es);
+      else if (!started) cursor = first;
+      else {
+        const d = infer(clue, visible);
+        if (d) cursor = Math.abs(d) - 1;
+      }
+    },
+
     act: action,
     dir: control,
     down(p: Pt) {
       if (clear || retry) return;
       if (p.y >= 870) {
+        hold = -1;
         mark = p.x >= 360;
         return;
       }
       const x = Math.floor((p.x - 42) / size),
-        y = Math.floor((p.y - 224) / size);
+        y = Math.floor((p.y - top) / pitch);
       if (x < 0 || x >= 6 || y < 0 || y >= 6) return;
       cursor = hold = y * 6 + x;
-      heldFor = 0;
+      pressedAt = c.t;
     },
     up() {
       if (hold >= 0) {
@@ -460,6 +820,21 @@ export function survey(c: GameCtx, radio = false) {
       }
     },
     dbg: () => ({
+      theme: theme?.target.es,
+      first,
+      mist,
+      smoke,
+      chest,
+      dug,
+      scar,
+      wrong,
+      carry,
+      chords,
+      maybe: [...maybe],
+      hold,
+      delay,
+      due: due(),
+      target: target(),
       clue: Array.from(clue),
       report,
       markers,

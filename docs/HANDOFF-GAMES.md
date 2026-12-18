@@ -141,7 +141,7 @@ The transferred games aventura, carrera, deletrea, frases, parejas, conecta, ban
 | zona | bot-pass | 8/8 in 36s · Clear a drone then hit the ground target |
 | misiles | bot-pass | 8/8 in 34s · Harmless decoys and timing |
 | bombas | bot-pass | 8/8 in 58s · Reveal crates and dodge the patrol |
-| buscaminas | bot-pass | 8/8 in 34s · Distance clues and flags |
+| buscaminas | bot-pass | 3/3 in 81s · 7560 logic boards, 26 daily shapes, 20 full pointer routes |
 | adivina | bot-pass | 8/8 in 34s · Letter grading handles repeats |
 | crucigrama | bot-pass | 8/8 in 34s · Crossing from round options when available |
 | flipper | bot-pass | 8/8 in 33s · Paddle arcs and bumper contacts |

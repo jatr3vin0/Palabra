@@ -191,9 +191,9 @@ export const lessons = {
     "Grab the spare key below for a choice of routes. Dodge the final guardian by moving to the named tile.",
   ],
   buscaminas: [
-    "Open safe tiles. Each number counts neighboring hazards.",
+    "Tap to open. Numbers count nearby hazards. Hold to flag. Start the daily field at DIARIO.",
     "Open the named beacon",
-    "The beacon gives time and clues. Flag mines, then tap a satisfied number to open its neighbors.",
+    "Beacons add 18 seconds. Flag treasure and tap to dig. Tap a number when all nearby hazards are flagged.",
   ],
   simon: [
     "Watch the lights. Wait for the hand before repeating the pattern.",
