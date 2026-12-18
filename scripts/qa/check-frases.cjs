@@ -76,7 +76,8 @@ async function mission(level) {
     error(() => tap(bad[0], bad[1]));
   }
   let legs = 0,
-    crashes = 0;
+    crashes = 0,
+    bridgeReward = [];
   let sabotage = 0,
     trap = false,
     evaded = false;
@@ -156,6 +157,26 @@ async function mission(level) {
           "retry checkpoint",
         );
       }
+      // The expedition can also grant coins on the final answer.
+      // Observe individual awards without supplying or changing their values.
+      const awards = [];
+      let balance = c.extraCoins;
+      let banners = 0;
+      const popup = c.fx.popup.bind(c.fx);
+      if (op === "bridge") {
+        Object.defineProperty(c, "extraCoins", {
+          configurable: true,
+          get: () => balance,
+          set(value) {
+            awards.push(value - balance);
+            balance = value;
+          },
+        });
+        c.fx.popup = (...args) => {
+          if (args[2] === "Luego ×2   +4") banners++;
+          popup(...args);
+        };
+      }
       for (let n = 0; n < 4 && debug().chase; n++) {
         const a = debug().chase;
         until(() => debug().chase.remaining < 0.68);
@@ -186,6 +207,19 @@ async function mission(level) {
         c.progress === progress + 1 && c.wrong === wrong,
         "single successful delivery",
       );
+      if (op === "bridge") {
+        Object.defineProperty(c, "extraCoins", {
+          value: balance,
+          writable: true,
+        });
+        c.fx.popup = popup;
+        check(
+          awards[0] === 2 && awards.includes(4) && banners === 1,
+          "bridge awards",
+        );
+        bridgeReward = awards;
+        check(order.startsWith("Luego ") && debug().chain >= 2, "linked order");
+      }
       legs++;
     } else if (debug().stage === 1) {
       snap(op);
@@ -225,6 +259,7 @@ async function mission(level) {
     trap,
     legs,
     crashes,
+    bridgeReward,
     progress: c.progress,
     goal: c.goal,
   };

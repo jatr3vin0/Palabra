@@ -557,24 +557,24 @@ Each row refers to the batch size and original item number in the owner’s thre
 | 225 | 2 | Core found | Tune the dial under interference. A clean tuned order grants armor. |
 | 225 | 3 | Partial | Scout, hold and vault use different crew members. All three earn protection and coins. |
 | 225 | 4 | Core found | Patrol timing affects the convoy. Damage and Spanish errors use separate paths. |
-| 225 | 5 | Core found | Hostile crates break the sequence and retry the order. |
+| 225 | 5 | Core found | Untuned radio traffic can play a hostile crate in the villain voice between 3.8 and 5.7 seconds. Adding a wrong crate jams the belt and replays the order. The alarm test verifies one penalty. Voice identity was inspected in code. |
 | 225 | 6 | Core found | Later missions include longer conditional transmissions. The authored bank is finite. |
-| 225 | 7 | Not located | Harbor navigation uses a marked destination. |
+| 225 | 7 | Not located | Treasure and key clues move the objective among three harbor positions. The player steers to the marked tree. Tested navigation in both browsers. This is a compact harbor route. |
 | 225 | 8 | Not located | Forbidden switches make a negative instruction change the safe action. |
-| 225 | 9 | Not located | Guard questions and replies form a paired interaction. |
-| 225 | 10 | Partial | Linked orders include Luego and a follow-up action. |
+| 225 | 9 | Not located | Assembling the key question calls the existing clue and starts field movement toward the indicated tree. Reaching the objective releases the held credit. |
+| 225 | 10 | Partial | A clean linked order starting with Luego grants a cloak and four coins. All 20 final bridge scenarios observed the +2 clean leg, a separate +4 award and exactly one linked-order banner. |
 | 225 | 11 | Not located | Optional speech uses browser recognition. Tests simulated callbacks. Live microphone accuracy remains open. |
-| 225 | 12 | Partial | Repair swaps restore the intercepted order. |
+| 225 | 12 | Partial | Before the last crate on selected ranked orders, two placed crates reverse. A seven-second countdown leads to the alarm if ignored. Touch tests repair the pair on level ten. |
 | 225 | 13 | Partial | Five assembled orders transfer control to a moving van. Start the engine, steer through the fork, jump the river, time a boost and cross three or four bridge gates. A clean leg earns two extra coins. |
 | 225 | 14 | Partial | The journal stores verbs for gate, seal, freight and winch orders. |
 | 225 | 15 | Not located | The daily first transmission tracks a local streak and top three. |
-| 150 | 1 | Partial | Rescue orders direct physical actions after assembly. |
-| 150 | 2 | Not located | Negation makes the forbidden switch hazardous. |
+| 150 | 1 | Partial | Orders dispatch the team or transfer control to the player. On a failed delivery the team heads toward the wrong destination, an alarm appears and the same order returns. The first-level test checks one life and one wrong response. |
+| 150 | 2 | Not located | Omitting No fails assembly. After a correct negative order, activating the forbidden switch still triggers the trap. The level two scenario deliberately hits the trap and checks the replay. |
 | 150 | 3 | Partial | Static and tuning affect dispatch. Tuning can restore armor. |
 | 150 | 4 | Not located | The lamp grants cloak and the bridge order changes the crossing. |
 | 150 | 5 | Not located | Drag the next word onto its successor to hoist both and earn a coin on landing. Other pairs swap positions. Patrols and radio tuning stay live. A wrong belt slot jams the line. The crane follows an automatic path. |
-| 150 | 6 | Not located | The guard asks a question before the reply. |
-| 150 | 7 | Core found | Sabotage creates an order repair. |
+| 150 | 6 | Not located | Question and reply pairs cover a location, a departure time and a key holder. The level five browser scenario checks the diversion before assembling the reply. |
+| 150 | 7 | Core found | A jammer swaps the last placed pair before dispatch. Tapping the reversed slots restores the order and grants a short cloak. Voice input bypasses this swap. |
 | 150 | 8 | Partial | A timed rival builds a competing transmission. Clean orders can steal the next verb. |
 | 150 | 9 | Partial | A pursuing patrol closes during the escape. A missed maneuver consumes armor or a life and repeats the same spoken order at that gate. The driver retains the sentence and earns credit once on completion. |
 | 150 | 10 | Partial | Daily top three and streak are device local. No online leaderboard. |
