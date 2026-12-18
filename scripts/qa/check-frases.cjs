@@ -75,6 +75,8 @@ async function mission(level) {
     const bad = debug().crates.find((a) => a[2] !== "Abre");
     error(() => tap(bad[0], bad[1]));
   }
+  let legs = 0,
+    crashes = 0;
   let sabotage = 0,
     trap = false,
     evaded = false;
@@ -130,7 +132,62 @@ async function mission(level) {
         sabotage++;
       }
     }
-    if (debug().stage === 1) {
+    if (debug().chase) {
+      const progress = c.progress,
+        wrong = c.wrong;
+      check(
+        debug().chase.command === op && progress === c.goal - 5 + legs,
+        "driving credit held",
+      );
+      if (op === "jump") {
+        const before = c.lives + debug().armor;
+        until(() => debug().chase.impact > 0);
+        check(
+          c.lives + debug().armor === before - 1 &&
+            c.progress === progress &&
+            c.wrong === wrong,
+          "crash costs protection only",
+        );
+        snap("collision");
+        crashes++;
+        until(() => !debug().chase.impact);
+        check(
+          debug().order === order && debug().chase.index === 0,
+          "retry checkpoint",
+        );
+      }
+      for (let n = 0; n < 4 && debug().chase; n++) {
+        const a = debug().chase;
+        until(() => debug().chase.remaining < 0.68);
+        const dir =
+          op === "bridge"
+            ? a.required
+            : n > 0
+              ? 0
+              : order.includes("derecha")
+                ? 1
+                : order.includes("izquierda")
+                  ? -1
+                  : 0;
+        if (level % 2) tap(360 + 237 * dir, 910);
+        else if (dir) s.dir(dir < 0 ? "left" : "right");
+        else s.act();
+        delay(10);
+        snap("convoy-" + op + "-" + n);
+        until(
+          () =>
+            !debug().chase ||
+            debug().chase.index !== a.index ||
+            debug().chase.impact > 0,
+        );
+        check(!debug().chase?.impact, "missed steering");
+      }
+      check(
+        c.progress === progress + 1 && c.wrong === wrong,
+        "single successful delivery",
+      );
+      legs++;
+    } else if (debug().stage === 1) {
       snap(op);
       if (op === "avoid" && !trap) {
         error(() => tap(354, 653));
@@ -160,7 +217,17 @@ async function mission(level) {
   if (level === 2) check(trap, "negation");
   if (level === 5) check(evaded, "interrogation");
   if (level === 10) check(sabotage, "sabotage");
-  return { snaps, seen, sabotage, trap, progress: c.progress, goal: c.goal };
+  check(legs === 5 && crashes === 1, "all five driving orders");
+  return {
+    snaps,
+    seen,
+    sabotage,
+    trap,
+    legs,
+    crashes,
+    progress: c.progress,
+    goal: c.goal,
+  };
 }
 async function interactions() {
   const q = __quest;

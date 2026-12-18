@@ -1,5 +1,6 @@
 import { speakSpanish } from "~/lib/voice";
 import { interceptDecoys } from "../spoken";
+import { convoy } from "./convoy";
 import { harbor } from "./harbor";
 import type { GameCtx, Scene } from "../engine";
 import type { Word } from "../words";
@@ -247,7 +248,16 @@ export function rescue(c: GameCtx, legacy: Word[]): Scene {
     }
   }
   const drivingNow = () => road() && !(stage === 2 && agents === c.goal - 5);
+  const chase = convoy(level);
+  const onRoad = () => stage === 1 && road();
+  function drive(dir: number) {
+    if (chase.press(dir)) c.sfx(dir ? "flip" : "jump");
+  }
   function dodge() {
+    if (onRoad()) {
+      drive(0);
+      return;
+    }
     if (dodgeTime > 0) return;
     dodgeTime = 0.82;
     c.sfx("jump");
@@ -441,12 +451,13 @@ export function rescue(c: GameCtx, legacy: Word[]): Scene {
     stopMic();
     c.answer(true, hero, 455, ph);
     agents++;
+    if (agents > c.goal - 5) escaped++;
     chain++;
     const newCode = !plan.has(ph.id);
     plan.add(ph.id);
     if (!miss) {
       cleanRuns++;
-      if (agents > c.goal - 5) escaped++;
+
       if (tuned) armor++;
     }
     if (daily && agents === 1) {
@@ -530,6 +541,13 @@ export function rescue(c: GameCtx, legacy: Word[]): Scene {
   }
   function dispatch() {
     stopMic();
+    if (road()) {
+      stage = 1;
+      cool = 0; // Crate debounce ends when control transfers to the driver.
+      chase.begin(op, ph.es, agents - c.goal + 5);
+      c.say(ph.es);
+      return;
+    }
     // Field orders require physically approaching the marked part of the level.
     switch (op) {
       case "avoid":
@@ -634,6 +652,26 @@ export function rescue(c: GameCtx, legacy: Word[]): Scene {
           }
         }
       }
+    }
+    if (onRoad()) {
+      const result = chase.advance(dt);
+      if (result === "crash") {
+        miss++;
+        chain = 0;
+        if (armor > 0) armor--;
+        else c.hurt(360, 635);
+        c.fx.burst(360, 635, coral, 42);
+        c.sfx("bad");
+      } else if (result === "retry") c.say(ph.es);
+      else if (result === "gate") {
+        c.fx.burst(360, 582, gold, 24);
+        c.sfx("good");
+      } else if (result === "finish") {
+        if (!miss) c.extraCoins += 2;
+        c.fx.confetti(720);
+        complete();
+      }
+      return;
     }
     time += dt;
     elapsed += dt;
@@ -1055,6 +1093,10 @@ export function rescue(c: GameCtx, legacy: Word[]): Scene {
       209,
     );
     if (time > 3) label(g, ph.en, 360, 260, 22, "#fff", 630);
+    if (onRoad()) {
+      chase.draw(g, c.hintOn);
+      return;
+    }
     const threat = alarm > 0.64 ? coral : gold;
     slab(g, 22, 501, 676, 10, "#151d38", 4);
     slab(g, 22, 501, 676 * alarm, 10, threat, 4);
@@ -1235,7 +1277,14 @@ export function rescue(c: GameCtx, legacy: Word[]): Scene {
     update: advance,
     draw: show,
     hint,
+    dir(d) {
+      if (onRoad()) drive(d === "left" ? -1 : d === "right" ? 1 : 0);
+    },
     down(p) {
+      if (onRoad() && !c.over) {
+        drive(chase.action() ? 0 : p.x < 240 ? -1 : p.x > 480 ? 1 : 0);
+        return;
+      }
       if (c.over || stage > 1 || (upper && !(p.y >= 884 && p.x < 515))) return;
       if (p.y >= 884) {
         if (p.x < 515) tune(p.x);
@@ -1322,7 +1371,7 @@ export function rescue(c: GameCtx, legacy: Word[]): Scene {
         }
     },
     move(p) {
-      if (!c.ptr.down) return;
+      if (onRoad() || !c.ptr.down) return;
       if (stage === 1 && p.y >= 575 && p.y < 884) {
         port.steer(p);
         dest = clamp(p.x, 55, 665);
@@ -1382,6 +1431,7 @@ export function rescue(c: GameCtx, legacy: Word[]): Scene {
     act: dodge,
     solve() {
       if (stage > 1 || cool > 0 || upper) return;
+      if (onRoad()) return chase.solve();
       if (stage === 1) return port.solve();
       if (roadReady && roadTime > 4.65 && dodgeTime <= 0)
         return { x: hero, y: 443 };
@@ -1413,6 +1463,7 @@ export function rescue(c: GameCtx, legacy: Word[]): Scene {
       chain,
       stolen,
       escaped,
+      chase: onRoad() ? chase.debug() : null,
       dailyScore,
       team,
       stackCount,

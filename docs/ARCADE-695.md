@@ -565,7 +565,7 @@ Each row refers to the batch size and original item number in the owner’s thre
 | 225 | 10 | Partial | Linked orders include Luego and a follow-up action. |
 | 225 | 11 | Not located | Optional speech uses browser recognition. Tests simulated callbacks. Live microphone accuracy remains open. |
 | 225 | 12 | Partial | Repair swaps restore the intercepted order. |
-| 225 | 13 | Partial | Five driving instructions close the rescue sequence. |
+| 225 | 13 | Partial | Five assembled orders transfer control to a moving van. Start the engine, steer through the fork, jump the river, time a boost and cross three or four bridge gates. A clean leg earns two extra coins. |
 | 225 | 14 | Partial | The journal stores verbs for gate, seal, freight and winch orders. |
 | 225 | 15 | Not located | The daily first transmission tracks a local streak and top three. |
 | 150 | 1 | Partial | Rescue orders direct physical actions after assembly. |
@@ -576,7 +576,7 @@ Each row refers to the batch size and original item number in the owner’s thre
 | 150 | 6 | Not located | The guard asks a question before the reply. |
 | 150 | 7 | Core found | Sabotage creates an order repair. |
 | 150 | 8 | Partial | A timed rival builds a competing transmission. Clean orders can steal the next verb. |
-| 150 | 9 | Partial | The final convoy requires driving orders and dodging hazards. |
+| 150 | 9 | Partial | A pursuing patrol closes during the escape. A missed maneuver consumes armor or a life and repeats the same spoken order at that gate. The driver retains the sentence and earns credit once on completion. |
 | 150 | 10 | Partial | Daily top three and streak are device local. No online leaderboard. |
 
 ## Gemas · `gemas`

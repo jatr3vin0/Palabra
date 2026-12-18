@@ -36,6 +36,12 @@ Items 225/7 and 225/14. A rapid second kill fills the fever meter. A slower pair
 
 One early level-five run lost with six germs left. Inspection revealed a separate inlet problem that reproduced on a seeded board. A blocked center could cost a heart even when a whole capsule fit beside it. The closest viable lane now takes the dose. A full jam still costs a shield or a heart. After the changes all 216 scenarios passed, including fast and slow pairs and the blocked inlet, plus two more sets of 60 full routes. The focused tests seed the landing cells and use canvas taps.
 
+### Frases · drive the escape
+
+Items 225/13 and 150/9. The last five orders used to run as a skippable animation. The player now starts the van, steers through a fork, jumps the river, boosts away from the patrol and crosses a changing bridge. Longer routes add a return lane and a fourth bridge gate. A missed maneuver takes armor or physical damage and replays the assembled order at the failed checkpoint. Clean legs pay two bonus coins. The existing interception, field controls and speech lines remain. No new spoken text.
+
+The first direct checks passed while the full solver lost all 60 attempts. Its final crate delay was frozen during driving. Clearing that delay at the handoff restored all 60 campaigns. Chromium and WebKit each exercised ten levels with a deliberate crash and retry. Forty timing checks cover four speeds including recovery from an early press. The real-time bot reached 11/11 with three lives in 66 seconds and no page errors. Microphone tests simulate recognition callbacks. Actual microphone accuracy remains open.
+
 ### Tuberías · ordered waves
 
 Item 225/15. Late missions could rewind from Fase seis to Fase uno. The species could be missing because the old title ignored the spawn mix. The six chapter names now cover the full mission, including after coin breaks. A wave counter distinguishes subwaves. The storm opens with a wind warning and changes the hazard sequence and timing. All voice lines already existed. The original chapter test failed. Twenty chapter runs observed every title and the arrival of wind. The 80 independent control runs, 60 campaigns, 21 model checks and three preview checks passed.
