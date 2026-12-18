@@ -86,9 +86,9 @@ export const lessons = {
     "Collect eggs before they hatch. Win each wave to reach the next arena.",
   ],
   piramide: [
-    "Hop between stones until the whole pyramid has changed color.",
-    "Use the matching rune",
-    "Activate it under your feet to freeze enemies. Escape on a disc if cornered.",
+    "Turn every stone gold and charge the runes on each peak.",
+    "Hop to the rune, then tap it",
+    "Freeze the chase. Catch the named twin first. Lure the serpent onto a lift or save both for a bonus.",
   ],
   hamburguesa: [
     "Walk across each ingredient to drop it onto the stack below.",

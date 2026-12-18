@@ -3,7 +3,7 @@ import { onSurge } from "./surge";
 import { guided } from "./coach";
 import { T } from "../spoken";
 import type { GameCtx, GameDef, Pt, Round } from "../engine";
-import { glass, slab, oval, runner, ring, retain, type G } from "./field";
+import { glass, line, slab, oval, runner, ring, retain, type G } from "./field";
 import { clamp } from "../draw";
 
 export const piramide: GameDef = {
@@ -17,7 +17,7 @@ export const piramide: GameDef = {
     es: "Dora la pirámide. Activa la runa indicada para congelar guardianes.",
     en: "Turn tiles gold. Activate the named rune to freeze guardians.",
   },
-  make: (c) => guided(c,"piramide",()=>jade(c, true)),
+  make: (c) => guided(c, "piramide", () => jade(c, true)),
 };
 type Tile = {
   r: number;
@@ -38,10 +38,22 @@ type Hunter = {
   role?: string;
   last?: number;
   gone: boolean;
+  sign?: string;
+  sidestep?: number;
+  ice?: number;
+  caught?: boolean;
 };
 const index = (r: number, k: number) => (r * (r + 1)) / 2 + k;
 const icons = ["↖", "↗", "↙", "↘"];
-function label(g: G, str: string, x: number, y: number, size = 27, col = "#fff", width = 660) {
+function label(
+  g: G,
+  str: string,
+  x: number,
+  y: number,
+  size = 27,
+  col = "#fff",
+  width = 660,
+) {
   g.fillStyle = col;
   g.font = "800 " + size + "px system-ui";
   g.textAlign = "center";
@@ -86,11 +98,31 @@ export function jade(c: GameCtx, runes = false) {
     clean = true,
     chosen = 0;
   const twins: string[] = [T.cleanJade, T.dirtyJade];
+  const totals = [T.noneJade, T.oneJade, T.twoJade],
+    signs = [T.escapeLeft, T.escapeRight],
+    sides = [-1, 1];
+  let quota = 0,
+    goldPhase = false,
+    remaining = 0,
+    dividend = 0,
+    priority = false,
+    thaw = 0,
+    chasers = 0,
+    rescued = 0,
+    starred = 0,
+    turn = 1,
+    fallHunter = 0,
+    edge = 0,
+    rideSide = 0,
+    announcement = 0,
+    stageStart = 0;
   function reveal() {
     spell = c.round(2);
+    announcement = clock + 1.7;
     const row = 2 + ((casts + board) % (rows - 2));
     marks = [index(row, 0), index(row, row)];
-    if (marks.includes(at)) marks = [index(rows - 1, 1), index(rows - 1, rows - 2)];
+    if (marks.includes(at))
+      marks = [index(rows - 1, 1), index(rows - 1, rows - 2)];
   }
   function cast() {
     if (!spell || jump || fall || clear || c.over) return;
@@ -99,33 +131,48 @@ export function jade(c: GameCtx, runes = false) {
     const w = spell.target,
       ok = spell.options[i] === w,
       p = tiles[at];
-    c.answer(ok, p.x, p.y, undefined, true);
+    c.answer(ok, p.x, p.y, w);
     c.setPrompt({ say: w.es, es: w.es, en: w.en, emoji: w.emoji });
     if (ok) {
       freeze = 5.5;
       shield = 1;
-      c.fx.burst(p.x, p.y, "#baffff", 15);
+      c.fx.burst(p.x, p.y, "#baffff", 38);
+      c.fx.popup(p.x, p.y, "❄ +5.5 s", "#afffff");
+      grace = Math.max(grace, 1);
     } else {
+      clean = false;
+      streak = 0;
+      freeze = 0;
+      grace = 1.2;
       nextBall = Math.min(clock + 1.2, nextBall);
       shield = 0;
     }
     spell = undefined;
-    delay = 3.8;
+    delay = ok ? 4.8 : 1.7;
     casts++;
+    complete();
   }
   function setup() {
-    if (spell) {
-      spell = undefined;
-      delay = 1.8;
-    }
+    spell = undefined;
     freeze = 0;
     board++;
     chosen = (level + board) % 2;
-    pair = 8;
-    cross = 12;
+    quota = runes ? Math.ceil((board * c.goal) / boards) : 0;
+    stageStart = age;
+    delay = 2.4;
+    announcement = 1.5;
+    goldPhase = level < 6;
+    priority = true;
+    turn = chosen ? 1 : -1;
+    thaw = 0;
+    fallHunter = 0;
+    dividend = 0;
+    pair = 5.8;
+    cross = 9.4;
     balls = streak = 0;
     clean = true;
-    if (runes) c.say(level >= 6 ? T.greenGold : chosen ? T.escapeRight : T.escapeLeft);
+    if (runes)
+      c.say(level >= 6 ? T.greenGold : chosen ? T.escapeRight : T.escapeLeft);
     shield = 1;
     clock = 0;
     at = to = 0;
@@ -145,13 +192,17 @@ export function jade(c: GameCtx, runes = false) {
           r + 1 < rows ? index(r + 1, k + 1) : -1,
         ];
         const layers =
-          (level >= 2 && (k * 2 + r + level + board) % 5 === 0) || (level >= 6 && (k + r) % 3 === 0) ? 2 : 1;
-        const fragile = level >= 3 && r > 0 && r < rows - 1 && (r + k + board) % 4 === 0;
+          (level >= 2 && (k * 2 + r + level + board) % 5 === 0) ||
+          (level >= 6 && (k + r) % 3 === 0)
+            ? 2
+            : 1;
+        const fragile =
+          level >= 3 && r > 0 && r < rows - 1 && (r + k + board) % 4 === 0;
         tiles.push({
           r,
           k,
           x: 360 + (k - r / 2) * scale,
-          y: 331 + r * (454 / (rows - 1)),
+          y: 360 + r * (425 / (rows - 1)),
           layers,
           value: 0,
           fragile,
@@ -159,7 +210,11 @@ export function jade(c: GameCtx, runes = false) {
         });
       }
     const row = rows - 3;
-    for (const side of [-1, 1]) lifts.push({ x: 360 + side * (row / 2 + 1) * scale, y: tiles[index(row, 0)].y });
+    for (const side of sides)
+      lifts.push({
+        x: 360 + side * (row / 2 + 1) * scale,
+        y: tiles[index(row, 0)].y,
+      });
     tiles[0].value = tiles[0].layers;
     count();
   }
@@ -186,14 +241,27 @@ export function jade(c: GameCtx, runes = false) {
     if (p.links[i] < 0) {
       const side = p.k === 0 ? 0 : 1;
       if (p.r === rows - 3 && lifts[side].y && i === side) {
-        if (chosen === side) shield = 1;
-        if (
-          enemies.some(
-            (e) => !e.ball && Math.abs(tiles[e.pos].x - p.x) < scale * 1.2 && Math.abs(tiles[e.pos].r - p.r) < 2,
+        rideSide = side;
+        if (chosen === side) {
+          shield = 1;
+          c.fx.popup(p.x, p.y, "+ ◈", "#7fffff");
+        }
+        for (const e of enemies) {
+          if (
+            e.ball ||
+            e.gone ||
+            (e.step && e.dest !== at) ||
+            (!tiles[e.pos].links.includes(at) && e.dest !== at)
           )
-        ) {
+            continue;
+          e.gone = true;
+          edge = side;
+          fallHunter = 1;
+          rescued++;
+          nextHunter = clock + 8;
           c.extraCoins += 6;
-          c.fx.popup(p.x, p.y, "+6", "#fff");
+          c.fx.popup(p.x, p.y - 60, "+6", "#ffda65");
+          c.fx.burst(lifts[side].x, lifts[side].y, "#ffaa54", 36);
         }
         launch(0, true);
         lifts[side].y = 0;
@@ -207,7 +275,14 @@ export function jade(c: GameCtx, runes = false) {
   }
   function tap(p: Pt) {
     if (jump || fall || clear) return;
-    if (spell && marks.includes(at) && Math.hypot(p.x - tiles[at].x, p.y - tiles[at].y) < 59) {
+    if (
+      spell &&
+      marks.includes(at) &&
+      p.y < 881 &&
+      (Math.hypot(p.x - tiles[at].x, p.y - tiles[at].y) < 46 ||
+        Math.hypot(p.x - clamp(tiles[at].x, 92, 628), p.y - tiles[at].y - 34) <
+          51)
+    ) {
       cast();
       return;
     }
@@ -245,16 +320,22 @@ export function jade(c: GameCtx, runes = false) {
     const p = tiles[at];
     if (ride) {
       grace = 2.8;
-      enemies.length = 0;
-      nextHunter = clock + 7;
+      retain(enemies, (e) => !e.gone);
       ride = false;
     }
-    if (level >= 6 && p.layers === 2 && p.value === 1 && tiles.some((t) => t.layers === 2 && t.value === 0)) {
+    if (!left) {
+      complete();
+      return;
+    }
+    if (!goldPhase && p.layers === 2 && p.value === 1) {
       p.value = 0;
       c.fx.popup(p.x, p.y, T.greenGold, "#fff");
       streak = 0;
     } else if (p.value < p.layers) {
-      if (++streak % 8 === 0) shield = 1;
+      if (++streak % 8 === 0) {
+        shield = 1;
+        c.fx.popup(p.x, p.y - 48, "8 × ◈", "#a4ffff");
+      }
       p.value++;
       c.fx.burst(p.x, p.y, "#ffe486", 6);
       c.sfx("tick");
@@ -263,13 +344,22 @@ export function jade(c: GameCtx, runes = false) {
       streak = 0;
     }
     count();
-    if (!left) {
-      const leftDiscs = lifts.filter((a) => a.y).length;
-      c.extraCoins += leftDiscs + (leftDiscs === 2 ? 4 : 0) + (clean ? 2 : 0);
-      if (runes) c.say([T.noneJade, T.oneJade, T.twoJade][leftDiscs]);
-      clear = 1.65;
-      c.sfx("good");
+    if (!goldPhase && !tiles.some((t) => t.layers === 2 && !t.value)) {
+      goldPhase = true;
+      c.fx.burst(360, 450, "#ffce57", 32);
+      c.fx.popup(360, 401, "◆ ORO", "#ffda65");
     }
+    complete();
+  }
+  function complete() {
+    if (clear || left || c.progress < quota || c.over) return;
+    remaining = Number(!!lifts[0].y) + Number(!!lifts[1].y);
+    dividend = remaining + (remaining === 2 ? 4 : 0) + (clean ? 2 : 0);
+    c.extraCoins += dividend;
+    if (runes) c.say(totals[remaining]);
+    clear = 2.15;
+    c.fx.burst(360, 505, "#ffdc61", 56);
+    c.sfx("good");
   }
   function lose() {
     const p = tiles[at];
@@ -278,18 +368,33 @@ export function jade(c: GameCtx, runes = false) {
     if (shield > 0 && !fall) {
       shield--;
       c.fx.burst(p.x, p.y, "#a5fff1", 10);
-    } else c.hurt(p.x, p.y);
+    } else {
+      c.fx.burst(p.x, p.y, "#ff4d47", 38);
+      c.hurt(p.x, p.y);
+    }
     at = to = 0;
     grace = 3;
     fall = jump = 0;
     enemies.length = 0;
     nextHunter = clock + 6;
-    if (balls % 3 === 0 && runes) c.say(T.starJade);
+    if (spell) c.say(spell.target.es);
     nextBall = clock + 3;
   }
+  const queue: number[] = [],
+    first = new Int16Array(21);
+  function dangerous(e: Hunter) {
+    return (
+      !e.gone &&
+      !e.ice &&
+      e.role !== T.starJade &&
+      !(e.role === twins[chosen] && priority)
+    );
+  }
   function next(pos: number, goal: number, avoid = false) {
-    const q = [pos],
-      first: number[] = [];
+    const q = queue;
+    q.length = 0;
+    q.push(pos);
+    first.fill(-1);
     first[pos] = pos;
     for (let j = 0; j < q.length; j++) {
       const v = q[j];
@@ -297,14 +402,19 @@ export function jade(c: GameCtx, runes = false) {
         goal === v ||
         (goal < 0 &&
           tiles[v].value < tiles[v].layers &&
-          !(level >= 6 && tiles[v].value === 1 && tiles.some((t) => t.layers === 2 && !t.value)) &&
+          !(!goldPhase && tiles[v].value === 1) &&
           v !== pos)
       )
         return first[v];
       for (const i of tiles[v].links) {
-        if (i < 0 || first[i] !== undefined) continue;
+        if (i < 0 || first[i] !== -1) continue;
         if (avoid && i === 0 && nextBall - clock < 1.2) continue;
-        if (avoid && enemies.some((e) => i === e.pos || i === e.dest)) continue;
+        if (
+          avoid &&
+          freeze < 0.65 &&
+          enemies.some((e) => dangerous(e) && (i === e.pos || i === e.dest))
+        )
+          continue;
         first[i] = j === 0 ? i : first[v];
         q.push(i);
       }
@@ -315,6 +425,8 @@ export function jade(c: GameCtx, runes = false) {
     if (c.over) return;
     dt *= c.speed;
     age += dt;
+    fallHunter = Math.max(0, fallHunter - dt);
+    thaw = Math.max(0, thaw - dt);
     clock += dt;
     grace -= dt;
     if (clear) {
@@ -335,23 +447,51 @@ export function jade(c: GameCtx, runes = false) {
       if (jump >= 1) arrive();
       if (clear) return;
     }
-    if (runes && !spell && c.progress < c.goal && left > 1 && (delay -= dt) <= 0) reveal();
+    if (runes && !spell && c.progress < quota && (delay -= dt) <= 0) reveal();
     if (freeze > 0) {
       freeze = Math.max(0, freeze - dt);
+      if (freeze === 0) grace = Math.max(grace, 0.85);
       nextBall += dt;
       nextHunter += dt;
       return;
     }
     if (clock >= pair) {
       pair = Infinity;
+      priority = true;
       for (let i = 0; i < 2; i++)
-        enemies.push({ pos: i + 1, dest: i + 1, step: 0, period: 1.45, ball: true, role: twins[i], gone: false });
-      if (runes) c.say(twins[chosen]);
+        enemies.push({
+          pos: i + 1,
+          dest: i + 1,
+          step: 0,
+          period: 1.45,
+          ball: true,
+          role: twins[i],
+          gone: false,
+        });
+      if (runes) {
+        c.say(twins[chosen]);
+        announcement = clock + 1.3;
+      }
     }
     if (clock >= cross) {
       cross = clock + 11;
-      const j = index(rows - 2, 0);
-      enemies.push({ pos: j, dest: j, step: 0, period: 0.84, ball: true, role: T.sideHop, gone: false });
+      const row = rows - 2 - (level >= 5 ? (board + turn + 2) % 2 : 0);
+      const j = index(row, turn === 1 ? 0 : row);
+      enemies.push({
+        pos: j,
+        dest: j,
+        step: 0,
+        period: 1.02 - level * 0.022,
+        ball: true,
+        role: T.sideHop,
+        gone: false,
+        sidestep: turn,
+      });
+      turn = -turn;
+      if (runes && clock >= announcement) {
+        c.say(T.sideHop);
+        announcement = clock + 1.35;
+      }
     }
     if (clock >= nextBall) {
       enemies.push({
@@ -363,6 +503,10 @@ export function jade(c: GameCtx, runes = false) {
         ball: true,
         gone: false,
       });
+      if (balls % 3 === 0 && runes) {
+        c.say(T.starJade);
+        announcement = clock + 1.5;
+      }
       nextBall = clock + 4.6 - level * 0.15;
     }
     if (clock >= nextHunter) {
@@ -378,18 +522,29 @@ export function jade(c: GameCtx, runes = false) {
       nextHunter = Infinity;
     }
     for (const e of enemies) {
-      if (!e.ball && e.last === moves && e.step === 0 && e.pos !== at) continue;
+      if (e.gone) continue;
+      if (e.ice) {
+        e.ice = Math.max(0, e.ice - dt);
+        continue;
+      }
       if (!e.ball && !e.step) {
-        e.dest = next(e.pos, at);
+        if (e.last === moves) {
+          if (!ride && !jump && e.pos === at && grace <= 0) {
+            lose();
+            return;
+          }
+          continue;
+        }
+        e.dest = next(e.pos, jump ? to : at);
         if (e.dest < 0) e.dest = e.pos;
-        if (runes)
-          c.say(
-            tiles[e.dest].r > tiles[e.pos].r
-              ? T.jetDown
-              : tiles[e.dest].x > tiles[e.pos].x
-                ? T.escapeRight
-                : T.escapeLeft,
-          );
+        const a = tiles[e.pos],
+          b = tiles[e.dest];
+        e.sign =
+          b.r > a.r ? T.jetDown : b.x > a.x ? T.escapeRight : T.escapeLeft;
+        if (runes && clock >= announcement) {
+          c.say(e.sign);
+          announcement = clock + 0.95;
+        }
       }
       e.step += dt / e.period;
       if (e.step >= 1) {
@@ -397,20 +552,28 @@ export function jade(c: GameCtx, runes = false) {
         e.step = 0;
         const a = tiles[e.pos];
         if (e.ball) {
-          if (e.role && twins.includes(e.role) && a.value === a.layers) {
+          if (
+            left &&
+            e.role &&
+            twins.includes(e.role) &&
+            a.value === a.layers
+          ) {
             a.value--;
+            c.fx.burst(a.x, a.y, "#ff975a", 10);
             count();
           }
           if (e.role === T.sideHop) {
-            if (a.k === a.r) e.gone = true;
-            else e.dest = e.pos + 1;
+            if (a.k === (e.sidestep === 1 ? a.r : 0)) e.gone = true;
+            else e.dest = e.pos + e.sidestep!;
             continue;
           }
           if (a.r === rows - 1) {
             if (e.role === "hatch") {
               e.ball = false;
               e.role = undefined;
-              e.period = 0.39;
+              e.period = 0.56 - level * 0.012;
+              chasers++;
+              c.fx.burst(a.x, a.y, "#d482ff", 18);
               e.last = moves;
               continue;
             }
@@ -418,14 +581,42 @@ export function jade(c: GameCtx, runes = false) {
             continue;
           }
           e.dest = a.links[2 + ((serial++ + level + board + a.k) % 2)];
-        } else e.last = moves;
+        } else {
+          e.last = (e.last ?? moves - 1) + 1;
+          e.sign = undefined;
+        }
       }
+      if (e.step > 0.28 && e.step < 0.72 && e.pos !== e.dest) continue;
       const location = e.step < 0.5 ? e.pos : e.dest;
-      if (grace <= 0 && !ride && (jump < 0.1 || jump > 0.88) && location === (jump > 0.88 ? to : at)) {
+      if (
+        grace <= 0 &&
+        !ride &&
+        (jump < 0.1 || jump > 0.88) &&
+        location === (jump > 0.88 ? to : at)
+      ) {
         if (e.role && (twins.includes(e.role) || e.role === T.starJade)) {
+          const p = tiles[location];
+          if (e.role === T.starJade) {
+            starred++;
+            shield = 1;
+            c.extraCoins += 2;
+            c.fx.popup(p.x, p.y, "★ +2", "#ffde68");
+          } else if (priority && e.role === twins[chosen]) {
+            priority = false;
+            thaw = 4;
+            c.extraCoins += 3;
+            for (const other of enemies)
+              if (other !== e && other.role && twins.includes(other.role))
+                other.ice = 4;
+            c.fx.popup(p.x, p.y, "❄ +3", "#7bffff");
+          } else if (priority) {
+            pair = clock + 2.4;
+            shield = 0;
+            lose();
+            return;
+          } else c.extraCoins++;
           e.gone = true;
-          c.extraCoins++;
-          if (e.role === twins[chosen]) freeze = 3;
+          c.fx.burst(p.x, p.y, "#99fff4", 25);
           c.sfx("good");
           continue;
         }
@@ -441,8 +632,14 @@ export function jade(c: GameCtx, runes = false) {
       b = scale * 0.47,
       h = scale * 0.26;
     const gold = p.value === p.layers;
-    for (const sign of [-1, 1]) {
-      g.fillStyle = gold ? (sign < 0 ? "#c06524" : "#7e3c2c") : sign < 0 ? "#176582" : "#173854";
+    for (const sign of sides) {
+      g.fillStyle = gold
+        ? sign < 0
+          ? "#c06524"
+          : "#7e3c2c"
+        : sign < 0
+          ? "#176582"
+          : "#173854";
       g.beginPath();
       g.moveTo(X, Y + h);
       g.lineTo(X + b * sign, Y);
@@ -460,17 +657,41 @@ export function jade(c: GameCtx, runes = false) {
     g.strokeStyle = gold ? "#fff3a9" : "#94ffe1";
     g.lineWidth = 3;
     g.stroke();
-    if (!gold) label(g, p.layers - p.value === 2 ? "••" : "•", X, Y, 27, "#135168");
+    if (!gold)
+      label(g, p.layers - p.value === 2 ? "••" : "•", X, Y, 27, "#135168");
     if (p.fragile) label(g, T.jumpAgain, X, Y + h + 16, 16, "#ffc6bd");
   }
+  function serpent(g: G, x: number, y: number, spin: number) {
+    g.save();
+    g.translate(x, y);
+    g.rotate(spin * 10);
+    for (let i = 5; i > 0; i--) {
+      const k = Math.sin(age * 8 + i) * i * 3;
+      oval(g, k, 14 + i * 2, 22 - i * 2, 10, i % 2 ? "#6c39b2" : "#ad68ec");
+    }
+    oval(g, 0, -7, 27, 21, "#642ea0");
+    oval(g, 0, -12, 26, 17, "#c083ff");
+    for (const j of sides) {
+      oval(g, j * 10, -13, 7, 9, "#ffe8ae");
+      oval(g, j * 10, -13, 2, 7, "#211531");
+    }
+    line(g, 0, 4, Math.sin(age * 16) * 4, 16, "#ff739c", 4);
+    g.restore();
+  }
+  const highlights = [{ hl: 0 }, { hl: 1 }];
   function paint(g: G) {
-    const sky = g.createLinearGradient(0, 180, 0, 1000);
-    sky.addColorStop(0, "#24355e");
-    sky.addColorStop(1, "#151125");
-    g.fillStyle = sky;
+    g.fillStyle = "#151125";
     g.fillRect(0, 0, 720, 1000);
     horizon(g, c);
-    for (let i = 0; i < 110; i++) oval(g, (i * 223) % 720, 240 + ((i * 173 + age * 6) % 650), 1.7, 1.7, "#abfff499");
+    for (let i = 0; i < 110; i++)
+      oval(
+        g,
+        (i * 223) % 720,
+        240 + ((i * 173 + age * 6) % 650),
+        1.7,
+        1.7,
+        "#abfff499",
+      );
     for (const p of tiles) tile(g, p);
     if (spell)
       for (let i = 0; i < spell.options.length; i++) {
@@ -478,72 +699,228 @@ export function jade(c: GameCtx, runes = false) {
         const X = clamp(p.x, 92, 628);
         const Y = p.y + (marks[i] === at ? 34 : -8);
         oval(g, X, Y, 43, 40, "#513e88");
-        c.item(g, spell.options[i], spell.mode, X, Y, spell.mode === "w2p" ? 68 : 74, {
-          hl: +(c.hintOn && spell.target === spell.options[i]),
-        });
-        if (at === marks[i]) ring(g, X, Y, 46 + Math.sin(age * 6) * 4, "#fff584");
+        c.item(
+          g,
+          spell.options[i],
+          spell.mode,
+          X,
+          Y,
+          spell.mode === "w2p" ? 68 : 74,
+          highlights[+(c.hintOn && spell.target === spell.options[i])],
+        );
+        if (at === marks[i])
+          ring(g, X, Y, 46 + Math.sin(age * 6) * 4, "#fff584");
       }
-    if (nextBall - clock < 1.25) ring(g, 360, 331, 40, "#ff5854", 1 - (nextBall - clock) / 1.25);
+    if (freeze > 0) {
+      const pulse = 0.5 + Math.sin(age * 7) * 0.16;
+      g.save();
+      g.globalAlpha = pulse;
+      for (const e of enemies) {
+        if (e.gone) continue;
+        const a = tiles[e.pos],
+          b = tiles[e.dest],
+          u = e.step;
+        ring(
+          g,
+          a.x + (b.x - a.x) * u,
+          a.y +
+            (b.y - a.y) * u +
+            (e.sidestep ? 36 : -24 - 43 * Math.sin(u * Math.PI)),
+          36,
+          "#92feff",
+          freeze / 5.5,
+        );
+      }
+      g.restore();
+    }
+    if (nextBall - clock < 1.25)
+      ring(
+        g,
+        360,
+        tiles[0].y,
+        41,
+        (balls + 1) % 3 ? "#ff6454" : "#fff493",
+        1 - (nextBall - clock) / 1.25,
+      );
     if (nextHunter - clock < 1.25)
-      ring(g, tiles[tiles.length - 1].x, 785, 40, "#b478ff", 1 - (nextHunter - clock) / 1.25);
-    for (const p of lifts)
-      if (p.y) {
-        oval(g, p.x, p.y, 47, 24, "#9461dc");
-        oval(g, p.x, p.y - 9, 47, 22, "#c991ff");
-        label(g, "arriba", p.x, p.y - 10, 19);
-      }
+      ring(g, 360, tiles[0].y, 50, "#c399ff", 1 - (nextHunter - clock) / 1.25);
+    for (let i = 0; i < 2; i++) {
+      const p = lifts[i];
+      if (!p.y) continue;
+      const y = p.y + 5 * Math.sin(age * 4 + i);
+      oval(g, p.x, y + 7, 48, 21, "#502573");
+      oval(g, p.x, y, 48, 22, chosen === i ? "#84fff0" : "#d9b6ff");
+      oval(g, p.x, y - 2, 43, 16, "#7134b1");
+      label(g, "arriba", p.x, y - 3, 20);
+      if (chosen === i) label(g, "◈", p.x, y - 36, 25, "#98fff4");
+    }
+    if (fallHunter > 0) {
+      const x = lifts[edge].x,
+        y = tiles[index(rows - 3, 0)].y + (1 - fallHunter) ** 2 * 540;
+      serpent(g, x, y, 1 - fallHunter);
+    }
     for (const e of enemies) {
+      if (e.gone) continue;
       const a = tiles[e.pos],
         b = tiles[e.dest],
         u = e.step;
       const X = a.x + (b.x - a.x) * u,
-        Y = a.y + (b.y - a.y) * u - 24 - 43 * Math.sin(u * Math.PI);
-      if (e.ball) {
-        oval(
-          g,
-          X,
-          Y,
-          24,
-          24,
-          e.role && twins.includes(e.role) ? "#138849" : e.role === "hatch" ? "#9056dd" : "#e34851",
-        );
-        if (e.role && e.role !== "hatch") label(g, e.role === T.starJade ? "⭐" : e.role, X, Y - 19, 18);
-        oval(g, X - 7, Y - 7, 9, 8, "#ffc596");
+        base = a.y + (b.y - a.y) * u,
+        Y = base - 24 - 43 * Math.sin(u * Math.PI);
+      if (e.sidestep) {
+        const h = base + 36 - 17 * Math.sin(u * Math.PI);
+        const dir = e.sidestep;
+        for (const j of sides) {
+          line(
+            g,
+            X + j * 11,
+            h,
+            X + j * 24,
+            h - 14 + j * 6 * Math.sin(age * 17),
+            "#ffa767",
+            6,
+          );
+          oval(
+            g,
+            X + j * 24,
+            h - 14 + j * 6 * Math.sin(age * 17),
+            5,
+            5,
+            "#ffe2a6",
+          );
+        }
+        oval(g, X, h, 22, 18, "#8d2147");
+        oval(g, X, h - 6, 21, 14, "#ff7048");
+        label(g, dir > 0 ? "➜" : "⬅", X, h - 5, 24);
+        slab(g, X - 47, base - 45, 94, 26, "#662037", 8);
+        label(g, T.sideHop, X, base - 32, 18);
+        if (a !== b) line(g, X + dir * 28, h, b.x, base + 36, "#ff7947", 3);
+      } else if (!e.ball) {
+        if (e.sign) {
+          ring(g, b.x, b.y, 35, "#ff6982", 1 - u);
+          line(g, X, base - 10, b.x, b.y, "#fa97ab", 3);
+          const cx = clamp(X, 68, 652);
+          slab(g, cx - 62, Y - 77, 124, 28, "#3e215f", 8);
+          label(g, e.sign, cx, Y - 63, 19);
+        }
+        serpent(g, X, Y, 0);
+      } else if (e.role && twins.includes(e.role)) {
+        const tint = e.ice ? "#93e8ff" : "#51d192";
+        oval(g, X, Y + 5, 26, 24, "#074142");
+        oval(g, X, Y - 4, 24, 21, tint);
+        for (const j of sides) {
+          line(g, X + j * 11, Y - 15, X + j * 24, Y - 29, tint, 7);
+          oval(g, X + j * 9, Y - 6, 6, 9, "#152a38");
+          oval(g, X + j * 9, Y - 9, 2, 3, "white");
+        }
+        if (e.ice) ring(g, X, Y, 34, "#7efaff", e.ice / 4);
+        slab(g, X - 40, Y - 57, 80, 26, "#062d31", 8);
+        label(g, e.role, X, Y - 44, 19);
       } else {
-        oval(g, X, Y, 30, 29, "#994aef");
-        oval(g, X, Y - 13, 29, 21, "#c277fe");
-        oval(g, X, Y - 17, 13, 13, "white");
-        oval(g, X, Y - 17, 7, 7, "#242047");
+        const hat = e.role === "hatch";
+        oval(g, X, base, 20, 7, "#19113666");
+        oval(g, X, Y, 24, 24, hat ? "#56258f" : "#9e2037");
+        oval(g, X, Y - 5, 22, 19, hat ? "#af62ee" : "#f94e5a");
+        oval(g, X - 8, Y - 13, 8, 6, "#fff6d7");
+        if (e.role === T.starJade) {
+          g.beginPath();
+          for (let j = 0; j < 10; j++) {
+            const r = j % 2 ? 10 : 22,
+              a = (j * 0.2 - 0.5) * Math.PI;
+            g.lineTo(X + Math.cos(a) * r, Y + Math.sin(a) * r);
+          }
+          g.closePath();
+          g.fillStyle = "#ffe552";
+          g.fill();
+          g.strokeStyle = "#913919";
+          g.lineWidth = 2;
+          g.stroke();
+        }
       }
     }
     const a = tiles[at],
       b = tiles[to],
-      X = a.x + (b.x - a.x) * jump,
-      Y = a.y + (b.y - a.y) * jump - (ride ? 163 : 76) * Math.sin(Math.PI * jump) + fall * fall * 545;
+      X =
+        a.x +
+        (b.x - a.x) * jump +
+        (ride ? (rideSide ? 1 : -1) * 130 * Math.sin(jump * Math.PI) : 0),
+      Y =
+        a.y +
+        (b.y - a.y) * jump -
+        (ride ? 163 : 76) * Math.sin(Math.PI * jump) +
+        fall * fall * 545;
+    if (ride) {
+      oval(g, X, Y + 4, 44, 18, "#a662ee");
+      oval(g, X, Y, 39, 11, "#cdfaff");
+    }
     if (grace > 0 || shield > 0) ring(g, X, Y - 30, 44, "#c2fcff88");
+    if (shield) label(g, "◈", X + 31, Y - 58, 24, "#8cffff");
     runner(g, X, Y, age, "#ef6044");
     slab(g, 0, 172, 720, 66, "#10142b", 0);
     label(g, "◆ " + board + " / " + boards, 109, 205, 26, "#8affdc");
     label(g, "▰ " + lit + " / " + tiles.length, 375, 205, 29, "#ffdc65");
-    label(
-      g,
-      (chosen ? "derecha" : "izquierda") + " · " + twins[chosen] + (level >= 6 ? " · " + T.greenGold : ""),
-      360,
-      259,
-      19,
-    );
+    const status = left
+      ? (priority ? twins[chosen] : thaw > 0 ? "❄ " + Math.ceil(thaw) : "✓") +
+        "   ·   " +
+        signs[chosen] +
+        (level >= 6 ? "   ·   " + (goldPhase ? "ORO" : T.greenGold) : "")
+      : "◆ " +
+        c.progress +
+        " / " +
+        quota +
+        "   ·   " +
+        (spell?.target.es ?? "…");
+    slab(g, 46, 239, 628, 36, "#10142bea", 12);
+    label(g, status, 360, 257, 22, "#fff5c4", 608);
     label(g, "↗ " + moves, 606, 205);
     for (let i = 0; i < 4; i++) {
       glass(g, 11 + i * 179, 890, 161, 98, "#2b3655", 20);
-      label(g, icons[i], 91 + i * 179, 937, 55, tiles[at].links[i] < 0 ? "#dd9ea3" : "#9affde");
+      label(
+        g,
+        icons[i],
+        91 + i * 179,
+        937,
+        55,
+        i < 2 &&
+          tiles[at].r === rows - 3 &&
+          tiles[at].k === (i ? rows - 3 : 0) &&
+          lifts[i].y
+          ? "#e497ff"
+          : tiles[at].links[i] < 0
+            ? "#dd9ea3"
+            : "#9affde",
+      );
     }
     if (freeze > 0) {
       slab(g, 0, 222, (720 * freeze) / 5.5, 11, "#76ffff");
       label(g, "❄", 562, 202, 26, "#8effff");
     }
-    if (clear || age < 2.1) {
-      slab(g, 100, 446, 520, 76, "#102039ee", 17);
-      label(g, clear ? "✦  ALL GOLD  ✦" : "TURN EVERY STONE GOLD", 360, 483, 31, "#ffea89");
+    if (clear) {
+      slab(g, 67, 407, 586, 180, "#0a1536f7", 24);
+      label(g, "✦  ALL GOLD  ✦", 360, 446, 32, "#ffda63");
+      label(g, totals[remaining] + "    +" + dividend, 360, 497, 31, "#8fffff");
+      label(
+        g,
+        "◆ " +
+          remaining +
+          (remaining === 2 ? "   •   +4" : "") +
+          (clean ? "   •   ◈ +2" : ""),
+        360,
+        548,
+        24,
+      );
+      for (let j = 0; j < remaining; j++)
+        oval(g, 280 + j * 160, 400 - (2.15 - clear) * 42, 34, 14, "#ba99ff");
+    } else if (age - stageStart < 1.45) {
+      slab(g, 100, 403, 520, 61, "#102039ee", 17);
+      label(
+        g,
+        "◆ " + board + " / " + boards + "    TURN STONES GOLD",
+        360,
+        433,
+        26,
+        "#ffea89",
+      );
     }
   }
   function pilot() {
@@ -560,10 +937,13 @@ export function jade(c: GameCtx, runes = false) {
         return;
       }
     }
+    if (!left && !spell) return;
     const dest = next(at, -1, true);
     if (dest >= 0) launch(dest);
     else {
-      const alt = tiles[at].links.find((i) => i >= 0 && !enemies.some((e) => i === e.pos || i === e.dest));
+      const alt = tiles[at].links.find(
+        (i) => i >= 0 && !enemies.some((e) => i === e.pos || i === e.dest),
+      );
       if (alt !== undefined) launch(alt);
       else {
         const escape = tiles[at].links.find((i) => i >= 0);
@@ -571,7 +951,10 @@ export function jade(c: GameCtx, runes = false) {
       }
     }
   }
-  onSurge(c, () => { freeze=5.5; shield=1; });
+  onSurge(c, () => {
+    freeze = 5.5;
+    shield = 1;
+  });
   return {
     update: tick,
     draw: paint,
@@ -581,7 +964,30 @@ export function jade(c: GameCtx, runes = false) {
       move(["left", "up", "down", "right"].indexOf(d));
     },
     solve: pilot,
-    dbg: () => ({ gapText: left+" tiles left",
+    hint() {
+      c.assisted = c.hintOn = true;
+      if (spell) c.say(spell.target.es);
+    },
+    dbg: () => ({
+      gapText: left
+        ? left + " tiles left"
+        : Math.max(0, quota - c.progress) + " runes left",
+      quota,
+      chosen,
+      priority,
+      thaw,
+      chasers,
+      rescued,
+      starred,
+      clear,
+      remaining,
+      dividend,
+      shield,
+      grace,
+      goldPhase,
+      ride,
+      fallHunter,
+      word: spell?.target.es,
       marks,
       target: spell ? spell.options.indexOf(spell.target) : -1,
       freeze,
