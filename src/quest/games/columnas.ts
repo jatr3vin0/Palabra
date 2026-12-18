@@ -9,6 +9,7 @@ import {
   W,
   H,
   well,
+  lastPrismStack,
   height,
   scan,
   collapse,
@@ -196,6 +197,12 @@ export function prism(c: GameCtx): Scene {
     if (mode === "exact") {
       const k = n % 3;
       return [{ k: k + 1 }, { k: k + 1 }, { k }];
+    }
+    if (tower() && remaining === 1) {
+      for (const col of b) {
+        const combo = lastPrismStack(col);
+        if (combo) return combo;
+      }
     }
     const targetLane = b.find(
       (col) => col.some((j) => j.buried !== undefined) && col.length >= 3,
@@ -660,6 +667,7 @@ export function prism(c: GameCtx): Scene {
     if (
       mode === "route" &&
       turn >= goals &&
+      c.progress >= c.goal &&
       clears &&
       (!tower() || !remaining)
     ) {
@@ -1172,7 +1180,9 @@ export function prism(c: GameCtx): Scene {
           ? "✦ " + found + "/5  ↑ " + (6 - steps)
           : mode === "rival"
             ? sent + " ↑  " + received + " ↓"
-            : turn + " / " + goals + " · " + clears + " ✦";
+            : turn >= goals && c.progress < c.goal
+              ? c.progress + " / " + c.goal + " ★"
+              : turn + " / " + goals + " · " + clears + " ✦";
     txt(g, objective, 360, 734, tones);
     txt(
       g,

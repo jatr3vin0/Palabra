@@ -859,3 +859,9 @@ Seven fixture groups including 100 mixed escapes, 60 campaigns, 100 control case
 The combined suite lost on levels five and seven despite zero wrong answers. Three losses on ten focused replays and a trace of approach hits identified a timing issue. The top patrol can strike a player jumping into its ledge before they can line up a bubble. Test upward protection earned from the cargo and retain normal damage on descent.
 
 Recovering the named cargo now grants a visible shield on ascent for the room. Falling and floor contact remain dangerous. The direct test checks both directions. All 60 campaign checks and 100 pointer checks passed. Of 40 extra runs concentrated on levels five and seven, 39 won and one lost three hearts without a wrong word. Three opening audio probes passed. The fresh bot finished 3/3 in 71 seconds. No new speech.
+
+### Columnas cross-game regression audit
+
+The initial campaign sample lost level ten with five floors cleared except one buried prism. Forty extra tower runs revealed two more losses on the final buried piece and a premature victory at 17/18 following a rescue drop. Check the word gate on the normal campaign and the availability of a legal two-step cascade on an exposed final prism. Preserve the six-step tower limit and separate alternate modes.
+
+The route now waits for all word charges even after rescue. An exposed fifth prism with zero or one matching cover receives a stack that can clear in two waves. The player still has to line up the drop. All five colors passed the new two-wave test with both cover states. The ten-level checks passed 60 campaigns, 40 targeted tower replays, 480 browser cases and three real-time preview checks. The fresh bot finished 10/10 in 34 seconds. No new speech.

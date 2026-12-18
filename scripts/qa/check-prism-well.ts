@@ -1,6 +1,7 @@
 import assert from "node:assert/strict";
 import {
   well,
+  lastPrismStack,
   points,
   scan,
   cycle,
@@ -8,6 +9,7 @@ import {
   plan,
   collapse,
   type Jewel,
+  type Token,
 } from "../../src/quest/games/prismWell";
 const apple = { id: "fruit", es: "manzana", en: "apple", emoji: "🍎", cat: "" };
 const dog = { ...apple, id: "pet", es: "perro", emoji: "🐶" };
@@ -144,5 +146,17 @@ test("burst reaches across a wall, plan stays reachable", () => {
   assert.equal(reachable(b, 0, 2).hi, 1);
   assert(plan(b, p, 0, 2).at <= 1);
   assert.equal(scan(b, { burst: 2 }).removed.size, 2);
+});
+test("a stripped final prism can be earned on the second wave", () => {
+  for (let k = 0; k < 5; k++)
+    for (const cover of [0, 1]) {
+      const b = well();
+      b[3].push({ k, buried: k, word: { id: "sol", es: "sol" } as Token });
+      if (cover) b[3].push({ k });
+      const piece = lastPrismStack(b[3])!;
+      b[3].push(...piece);
+      assert.equal(collapse(b, scan(b), 1).found.length, 0);
+      assert.equal(collapse(b, scan(b), 2).found.length, 1);
+    }
 });
 console.log(cases, "checks");

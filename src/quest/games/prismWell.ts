@@ -223,6 +223,23 @@ export function points(w: Wave, chain: number, boost: number, only: number) {
       2 ** Math.min(5, chain - 1),
   };
 }
+// A buried word needs a second wave. Leave the player a vertical cascade
+// when a previous blast has stripped off its prepared cover.
+export function lastPrismStack(col: Jewel[]): Jewel[] | undefined {
+  const i = col.findIndex((j) => j.buried !== undefined);
+  if (i < 0) return;
+  const k = col[i].k,
+    cover = col.length - i - 1;
+  if (
+    cover > 1 ||
+    (cover === 1 && (col[i + 1].k !== k || col[i + 1].ice || col[i + 1].rock))
+  )
+    return;
+  const other = (k + 2) % 5;
+  const colors = cover ? [other, other, other, k] : [k, other, other, other, k];
+  if (col.length + colors.length > H) return;
+  return colors.map((k) => ({ k, long: true }));
+}
 export function plan(
   b: Well,
   p: Jewel[],
