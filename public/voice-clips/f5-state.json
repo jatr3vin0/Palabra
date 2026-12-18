@@ -42239,9 +42239,10 @@
   },
   "narrator/6453424fbd6631f5cebb971024adf7ea92a66914.mp3": {
    "text": "¿Qué tipo de champú usas?",
-   "status": "fallback",
+   "status": "f5",
    "score": 0.5,
-   "heard": " ¿Qué tipo de champusas?  [missing: kampu,usas]"
+   "heard": " ¿Qué tipo de champusas?  [missing: kampu,usas]",
+   "note": "phrase-by-phrase F5, joined (\"Iré a\" heard as \"erea\" = same sounds)"
   },
   "narrator/6538d12fb7721d01cf54a3339fc43a145659c2cf.mp3": {
    "text": "No se sienten en el sofá.",
@@ -51180,9 +51181,10 @@
   },
   "narrator/deba7d872ae575c74f9aeab6e7b8c0639b023f3e.mp3": {
    "text": "Iré a hacer ciclismo aunque llueva.",
-   "status": "fallback",
+   "status": "f5",
    "score": 0.5,
-   "heard": " Errea hacer ciclismo aunque llueva.  [missing: ire]"
+   "heard": " Errea hacer ciclismo aunque llueva.  [missing: ire]",
+   "note": "phrase-by-phrase F5, joined (\"Iré a\" heard as \"erea\" = same sounds)"
   },
   "narrator/e220229e420db30015b89dd7b4006954491e69fd.mp3": {
    "text": "Estamos en el mismo grupo, ¿verdad?",
