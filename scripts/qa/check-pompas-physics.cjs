@@ -22,7 +22,7 @@ const mods = {
 function load(path) {
   const src = fs.readFileSync("src/quest/" + path + ".ts", "utf8").replace(
     "dbg: () => ({",
-    `fixture:{beasts,bubbles,move,drift,pop,flight,resolve,
+    `fixture:{contact:v=>{blink=0;hero.vy=v;wave=0;armor=false;hit()},beasts,bubbles,move,drift,pop,flight,resolve,
   finale:()=>{room=5;setup()},
   protect:()=>{blink=200},
   },dbg:()=>({`,
@@ -167,6 +167,12 @@ test("chain detonates both prisoners and boosts the cargo", () => {
   assert.ok(c.extraCoins >= 4);
 });
 
+test("cargo protects the ascent only",()=>{
+ const {c,f,d}=setup();
+ f.resolve(d().source,true,360,400);
+ f.contact(-160);assert.equal(c.lives,3);
+ f.contact(160);assert.equal(c.lives,2);assert.equal(c.wrong,0);
+});
 test("hundred mixed runs clear cargo and guardian", () => {
   const failures = [];
   let seed = 883;

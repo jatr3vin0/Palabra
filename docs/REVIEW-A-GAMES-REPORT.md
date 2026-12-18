@@ -853,3 +853,9 @@ Wrong pickups use one of only three tool slots. The exit has no word gate. Repea
 A wrong pickup no longer spends the tool slot. Both doors wait for the guards and the stage quota. Additional tools unlock up to four sparks, making longer chain rewards reachable. The final countdown now sweeps the perimeter. The glove calls the shortcut color. Reused Rojo and Azul. Kept the two galleries and guard roles. No new speech.
 
 Seven fixture groups including 100 mixed escapes, 60 campaigns, 100 control cases, three real-time walking and audio checks and a fresh 3/3 bot in 69 seconds passed. Physical device play remains open.
+
+### Pompas cross-game regression audit
+
+The combined suite lost on levels five and seven despite zero wrong answers. Three losses on ten focused replays and a trace of approach hits identified a timing issue. The top patrol can strike a player jumping into its ledge before they can line up a bubble. Test upward protection earned from the cargo and retain normal damage on descent.
+
+Recovering the named cargo now grants a visible shield on ascent for the room. Falling and floor contact remain dangerous. The direct test checks both directions. All 60 campaign checks and 100 pointer checks passed. Of 40 extra runs concentrated on levels five and seven, 39 won and one lost three hearts without a wrong word. Three opening audio probes passed. The fresh bot finished 3/3 in 71 seconds. No new speech.

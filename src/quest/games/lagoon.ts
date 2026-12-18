@@ -76,7 +76,8 @@ export function lagoon(c: GameCtx, radio = false) {
     step = 0,
     drop = 0,
     shots = false,
-    armor = false;
+    armor = false,
+    liftGuard = false;
   let caught = 0,
     freed = 0,
     popped = 0,
@@ -168,6 +169,7 @@ export function lagoon(c: GameCtx, radio = false) {
     c.answer(ok, x, y, undefined, true);
     c.setPrompt({ say: w.es, es: w.es, en: w.en, emoji: w.emoji });
     if (ok) {
+      liftGuard = true;
       wave = 1.35;
       wx = x;
       wy = y;
@@ -188,6 +190,7 @@ export function lagoon(c: GameCtx, radio = false) {
   }
   function setup() {
     room++;
+    liftGuard = false;
     hp = room === rooms ? 3 : 0;
     pending = false;
     volleys.length = 0;
@@ -325,6 +328,12 @@ export function lagoon(c: GameCtx, radio = false) {
       }
   }
   function hit() {
+    // A recovered word shields the ascent through the next occupied ledge.
+    if (liftGuard && hero.vy < 0) {
+      if (blink <= 0) c.fx.burst(hero.x, hero.y - 44, "#8ffffb", 8);
+      blink = Math.max(blink, 0.18);
+      return;
+    }
     if (wave > 0 || blink > 0 || retry || clear || c.over) return;
     clean = false;
     blink = 2;
@@ -802,6 +811,10 @@ export function lagoon(c: GameCtx, radio = false) {
       runner(g, 0, 0, hero.vx ? clock : 0, "#24d2ce");
       ring(g, 31, -47, 10, "#fbbe5f");
       g.restore();
+      if (liftGuard && hero.vy < 0) {
+        ring(g, hero.x, hero.y - 41, 53, "#61eadc");
+        ring(g, hero.x, hero.y - 41, 47, "#affff5");
+      }
       if (blink > 0 || armor)
         ring(g, hero.x, hero.y - 36, 43, armor ? "#ffeb84" : "#bafaff77");
     }

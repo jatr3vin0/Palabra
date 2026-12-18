@@ -134,7 +134,7 @@ The transferred games aventura, carrera, deletrea, frases, parejas, conecta, ban
 | piramide | bot-pass | 3/3 in 67s · Dual peak goals, twin capture, serpent lures and disc tally across ten levels |
 | excava | bot-pass | 3/3 in 50s · Tapped routes, depth cues and bridge traps |
 | hamburguesa | bot-pass | 3/3 in 52s · Ladder traps, moving contact and banked pepper |
-| pompas | bot-pass | 3/3 in 59s · Ordered LUNA bounces and color-locked guardian impacts |
+| pompas | bot-pass | 3/3 in 71s · Ordered moon jumps, ascent shield and color impacts |
 | arcoiris | bot-pass | 3/3 in 60s · Waterfall door, three-color vault and summit recovery |
 | nieve | bot-pass | 3/3 in 83s · Ride gate, weather boss and named ice cover |
 | selva | bot-pass | 3/3 in 75s · Panel blasts, tracking turrets and a checkpoint rescue |
