@@ -1,0 +1,284 @@
+// Phone input tests for the pipe arena. No solve calls.
+const { chromium, webkit } = require("playwright"),
+  assert = require("node:assert/strict"),
+  fs = require("node:fs");
+async function scenario({ level, mode }) {
+  const q = window.__quest,
+    e = q.engine,
+    canvas = e.canvas,
+    g = e.g;
+  q.closeAll();
+  Object.assign(q.save(), { gender: "boy", stage: 2 });
+  q.play("tuberias", undefined, undefined, level);
+  const c = q.session(),
+    s = c.scene,
+    d = () => s.dbg(),
+    shots = {},
+    heard = [],
+    say = c.say.bind(c);
+  c.say = (t) => {
+    heard.push(t);
+    say(t);
+  };
+  const check = (b, msg) => {
+    if (!b)
+      throw Error(level + " " + mode + " " + msg + " " + JSON.stringify(d()));
+  };
+  g.setTransform(e.scale * e.dpr, 0, 0, e.scale * e.dpr, 0, 0);
+  s.draw(g);
+  await new Promise((r) =>
+    requestAnimationFrame(() => requestAnimationFrame(r)),
+  );
+  for (
+    let t = 0;
+    t < 60 &&
+    document.elementFromPoint(innerWidth / 2, innerHeight / 2) !== canvas;
+    t++
+  )
+    await new Promise((r) => requestAnimationFrame(r));
+  const box = canvas.getBoundingClientRect();
+  canvas.setPointerCapture = () => {};
+  function snap(id) {
+    if (![1, 6, 10].includes(level) || shots[id]) return;
+    g.setTransform(e.scale * e.dpr, 0, 0, e.scale * e.dpr, 0, 0);
+    s.draw(g);
+    shots[id] = canvas.toDataURL("image/jpeg", 0.87).split(",")[1];
+  }
+  function tick(frames) {
+    for (let f = 0; f < frames && !c.over; f++) {
+      c.tick(1 / 60);
+      s.update(1 / 60);
+      c.fx.update(1 / 60);
+    }
+  }
+  function until(fn, k = 7200) {
+    for (let i = 0; i < k; i += 3) {
+      if (fn()) return;
+      tick(3);
+    }
+    check(fn(), "timeout");
+  }
+  function fire(type, x, y, id = 1) {
+    const clientX = box.x + (x * box.width) / 720,
+      clientY = box.y + (y * box.height) / 1000;
+    check(
+      document.elementFromPoint(clientX, clientY) === canvas,
+      "obstructed " +
+        x +
+        "," +
+        y +
+        " by " +
+        document.elementFromPoint(clientX, clientY)?.outerHTML.slice(0, 80),
+    );
+    canvas.dispatchEvent(
+      new PointerEvent("pointer" + type, {
+        clientX,
+        clientY,
+        pointerId: id,
+        pointerType: "touch",
+        buttons: type === "up" ? 0 : 1,
+        bubbles: true,
+        cancelable: true,
+      }),
+    );
+  }
+  function tap(x, y) {
+    fire("down", x, y);
+    fire("up", x, y);
+  }
+
+  const key = (key, on) =>
+    window.dispatchEvent(
+      new KeyboardEvent(on ? "keydown" : "keyup", {
+        key,
+        bubbles: true,
+        cancelable: true,
+      }),
+    );
+  const press = (k) => {
+    key(k, true);
+    key(k, false);
+  };
+
+  const stick = document.querySelector("#pal-stick"),
+    btn = document.querySelector("#pal-thumbs button");
+  check(stick && btn, "pad");
+  stick.setPointerCapture = btn.setPointerCapture = () => {};
+  function pad(el, x, y, on = true) {
+    const r = el.getBoundingClientRect();
+    el.dispatchEvent(
+      new PointerEvent(on ? "pointerdown" : "pointerup", {
+        pointerId: el === btn ? 98 : 99,
+        clientX: r.left + r.width * (0.5 + x * 0.45),
+        clientY: r.top + r.height * (0.5 + y * 0.45),
+        pointerType: "touch",
+        buttons: on ? 1 : 0,
+        bubbles: true,
+        cancelable: true,
+      }),
+    );
+  }
+  const jump = () => {
+    pad(btn, 0, 0);
+    pad(btn, 0, 0, false);
+  };
+  function walk(x) {
+    const side = Math.sign(x - d().x);
+    pad(stick, side, 0);
+    try {
+      until(() => side * (x - d().x) < 12, 310);
+    } finally {
+      pad(stick, 0, 0, false);
+    }
+  }
+  tick(15);
+  snap("pipes");
+  if (mode === "partner") {
+    tap(607, 315);
+    check(d().pal.on && d().pal.hold, "ally on");
+    jump();
+    tick(5);
+    check(d().pal.thrown > 0, "throw");
+    snap("throw");
+    tap(607, 315);
+    check(!d().pal.on, "ally off");
+    walk(455);
+    check(d().x > 430, "joystick");
+  } else if (mode === "weather") {
+    until(() => d().age > 6.45);
+    snap("wave");
+    until(() => d().age > 11.8);
+    snap("element");
+    check(heard.length > 0, "radio");
+  } else {
+    tap(475, 306);
+    check(d().charges === 3, "no spend before spawn");
+    const correct = mode === "right";
+    const choice = () =>
+      d().en.find((o) => o.marked && (o.w === d().target) === correct);
+    check(choice(), "marked choice");
+    const initial = d().target;
+    walk(choice().x);
+    until(() => choice().delay <= 0, 760);
+    tap(correct ? 475 : 275, 310);
+    check(
+      correct ? d().slow > 0 && d().charges === 0 : d().charges === 2,
+      "charge",
+    );
+    snap("quake");
+    for (let i = 0; i < 80 && !c.progress && !c.wrong; i++) {
+      const dx = choice().x - d().x;
+      if (Math.abs(dx) > 18) pad(stick, Math.sign(dx), 0);
+      tick(3);
+      pad(stick, 0, 0, false);
+    }
+    check(c.progress || c.wrong, "contact");
+    if (correct) {
+      check(c.progress === 1 && !c.wrong && d().shield, "correct");
+      check(
+        d().phase === 1 && !d().en.some((o) => o.marked),
+        "physical cleanup",
+      );
+      snap("kick");
+      // Follow the kick with active play until the next wave.
+      for (let i = 0; i < 380 && d().phase === 1 && !c.over; i++) {
+        const a = d(),
+          o = a.en
+            .filter((x) => !x.dead)
+            .sort((a, b) => b.stun - a.stun || a.delay - b.delay)[0];
+        if (!o) {
+          tick(4);
+          continue;
+        }
+        const dx = o.x - a.x;
+        if (o.delay <= 0 && !o.stun && a.charges && Math.abs(dx) < 146)
+          tap(274, 313);
+        if (o.delay <= 0 && !o.stun && o.tier !== 2 && Math.abs(dx) < 70)
+          jump();
+        const dir = Math.sign(dx);
+        if (Math.abs(dx) > 15) pad(stick, dir, 0);
+        tick(4);
+        pad(stick, 0, 0, false);
+      }
+      check(d().phase === 2 && c.progress === 1 && !c.wrong, "cleanup");
+      snap("second");
+    } else {
+      check(
+        c.wrong === 1 && c.lives === 2 && !c.progress && d().target === initial,
+        "wrong retained",
+      );
+      snap("retry");
+      const t = () => d().en.find((o) => o.marked && o.w === initial);
+      for (let i = 0; i < 260 && !c.progress && !c.over; i++) {
+        const o = t(),
+          dx = o.x - d().x;
+        if (o.delay <= 0 && !o.stun && Math.abs(dx) < 145 && d().charges)
+          tap(275, 310);
+        if (Math.abs(dx) > 12) pad(stick, Math.sign(dx), 0);
+        tick(3);
+        pad(stick, 0, 0, false);
+      }
+      check(c.progress === 1 && c.wrong === 1, "same word");
+    }
+  }
+  return {
+    shots,
+    heard,
+    phase: d().phase,
+    rule: d().rule,
+    wrong: c.wrong,
+    lives: c.lives,
+    progress: c.progress,
+  };
+}
+(async () => {
+  for (const lib of [chromium, webkit]) {
+    const b = await lib.launch();
+    try {
+      const p = await b.newPage({
+          viewport: { width: 390, height: 844 },
+          isMobile: true,
+          hasTouch: true,
+        }),
+        errors = [];
+      p.on("pageerror", (e) => errors.push(e.message));
+      await p.goto("http://127.0.0.1:8123/");
+      await p.waitForFunction(() => window.__quest);
+      await p.evaluate(() => {
+        __quest.closeAll();
+        cancelAnimationFrame(__quest.engine.raf);
+        Object.assign(__quest.save(), { stage: 2, gender: "boy" });
+      });
+      for (const mode of (
+        process.env.MODES || "partner,weather,right,retry"
+      ).split(",")) {
+        for (let level = 1; level <= 10; level++) {
+          const { shots, ...result } = await p.evaluate(scenario, {
+            level,
+            mode,
+          });
+          if (process.env.SHOTS)
+            for (const [id, data] of Object.entries(shots)) {
+              fs.mkdirSync(process.env.SHOTS, { recursive: true });
+              fs.writeFileSync(
+                process.env.SHOTS +
+                  "/" +
+                  [lib.name(), mode, level, id].join("-") +
+                  ".jpg",
+                Buffer.from(data, "base64"),
+              );
+            }
+          assert.deepEqual(errors, []);
+          console.log(
+            JSON.stringify({ browser: lib.name(), level, mode, ...result }),
+          );
+        }
+      }
+    } finally {
+      await b.close();
+    }
+  }
+})().catch((e) => {
+  console.error(e);
+  process.exitCode = 1;
+});
