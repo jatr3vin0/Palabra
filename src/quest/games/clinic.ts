@@ -156,6 +156,9 @@ export function clinic(c: GameCtx): Scene {
     injury = 0,
     first = true,
     charge = 0,
+    feverTime = 0,
+    rapid = 0,
+    inspect = false,
     wild = false,
     spun = false,
     preview = 1,
@@ -257,7 +260,8 @@ export function clinic(c: GameCtx): Scene {
     wild = bank >= 2;
     queue = [roll(), roll(), roll()];
     hold = undefined;
-    charge = 0;
+    charge = feverTime = rapid = 0;
+    inspect = false;
     shield = false;
     slow = 0;
     rival = 0;
@@ -297,7 +301,9 @@ export function clinic(c: GameCtx): Scene {
     y = 1;
     x = Math.floor(b.width / 2) - 1;
     age = fall = 0;
-    if (!fit(x, y, 0)) {
+    // A stack under the center nozzle need not block the entire neck.
+    // Shift to the nearest full-width inlet before spending shield or life.
+    if (!inlet()) {
       if (!shield) {
         c.hurt(360, Y);
         injury = 1;
@@ -306,8 +312,21 @@ export function clinic(c: GameCtx): Scene {
         const a = b.a[i];
         if (a && (a.kind === "dose" || a.kind === "junk")) b.a[i] = null;
       }
-      if (!fit(x, y, 0)) fail();
+      if (!inlet()) fail();
     }
+  }
+  function inlet() {
+    for (let offset = 0; offset < b.width; offset++) {
+      if (fit(x - offset, y, 0)) {
+        x -= offset;
+        return true;
+      }
+      if (offset && fit(x + offset, y, 0)) {
+        x += offset;
+        return true;
+      }
+    }
+    return false;
   }
   function bestTarget() {
     let id = -1,
@@ -490,7 +509,15 @@ export function clinic(c: GameCtx): Scene {
           reward(T.wardWild);
         }
       }
-      charge += n;
+      // Only time spent steering the dose counts. Keep earned progress
+      // after the sprint expires so slow readers can still reach fever.
+      const quick = feverTime > 0 || n > 1;
+      if (quick && charge < 3) {
+        rapid++;
+        c.fx.popup(360, 530, "fiebre +1", gold);
+      }
+      charge = Math.min(3, charge + n + Number(quick));
+      feverTime = charge < 3 ? 4 : 0;
       heat = Math.max(0, heat - n);
       score += n * 240 * Math.max(1, w.chain);
       c.sfx("good");
@@ -527,6 +554,7 @@ export function clinic(c: GameCtx): Scene {
   function inject(id: number) {
     const a = b.a[id];
     if (!a || a.kind !== "germ" || serum < 2) return;
+    inspect = false;
     serum -= 2;
     const w = wave();
     w.antibody = a.k;
@@ -565,12 +593,9 @@ export function clinic(c: GameCtx): Scene {
       dose = { colors: [second], spot: false, super: false };
       x = Math.floor(b.width / 2);
       y = 1;
-      if (!fit(x, y, 0)) {
-        x = b.a.slice(W, W + b.width).findIndex((a) => !a);
-        if (x < 0) {
-          fail();
-          return;
-        }
+      if (!inlet()) {
+        fail();
+        return;
       }
       fall = 0;
       rot = 0;
@@ -675,6 +700,7 @@ export function clinic(c: GameCtx): Scene {
       if (!dropTime) lock();
       return;
     }
+    feverTime = Math.max(0, feverTime - dt);
     patientTime += dt;
     clock += dt;
     age += dt;
@@ -746,6 +772,11 @@ export function clinic(c: GameCtx): Scene {
       }
       return;
     }
+    if (serum >= 2 && h >= 732 && h < 772 && a >= 200 && a <= 520) {
+      inspect = !inspect;
+      c.sfx("tick");
+      return;
+    }
     if (h >= 813) {
       if (a < 180) move(x - 1);
       else if (a < 360) rotate();
@@ -788,13 +819,23 @@ export function clinic(c: GameCtx): Scene {
       j >= 0 && j < b.width && i >= 0 && i < H
         ? b.a[(b.up ? H - 1 - i : i) * W + j]
         : null;
-    if (t?.kind === "germ" && serum >= 2 && !split) {
+    if (t?.kind === "germ" && serum >= 2 && !split && !inspect) {
       inject((b.up ? H - 1 - i : i) * W + j);
       return;
     }
-    if (t && t.k >= 0) {
-      reward(names[t.k]);
+    if (t && t.k >= 0 && t.k < names.length) {
+      inspect = false;
+      flash(names[t.k]);
+      c.say(names[t.k]);
       return;
+    }
+    for (let n = 0; n < dose.colors.length; n++) {
+      if (j === x + n * dx(rot) && (b.up ? H - 1 - i : i) === y + n * dy(rot)) {
+        const name = names[dose.colors[n]] ?? T.wardWild;
+        flash(name);
+        c.say(name);
+        break;
+      }
     }
     aim = j;
     drag = false;
@@ -1082,12 +1123,18 @@ export function clinic(c: GameCtx): Scene {
       slab(g, 200, 732, 320, 33, ink, 12);
       label(
         g,
-        "◎  " + Math.floor(serum / 2) + "  •  Tap a germ",
+        inspect
+          ? "Inspect color · Tap to cancel"
+          : "◎  " + Math.floor(serum / 2) + "  •  Tap germ  |  Inspect",
         360,
         749,
         19,
         mint,
       );
+    }
+    if (feverTime > 0) {
+      slab(g, 18, 699, 127, 8, ink, 4);
+      slab(g, 18, 699, (127 * feverTime) / 4, 8, gold, 4);
     }
     if (pulse > 0) {
       const f = Math.min(1, (0.65 - pulse) * 2.45),
@@ -1300,6 +1347,10 @@ export function clinic(c: GameCtx): Scene {
       clock,
       spun,
       charge,
+      feverTime,
+      rapid,
+      inspect,
+      notice,
       queue,
       bank,
       preview,

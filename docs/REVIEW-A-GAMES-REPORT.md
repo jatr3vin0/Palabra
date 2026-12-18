@@ -24,6 +24,12 @@ Item 150/4. The earlier round forgot which hue needed practice. The new local we
 
 Item 320/8. Rockets now retain their launch guidance, even after switching equipment. Shield vents, a moving floor and a five-round counter show the trade-off. The boss rack waits for an exposed eye. The normal blaster, charge shot, single recovery crate and Spanish side choice remain. No new spoken lines. Shortened the radio delay for this game to protect the equipment call between targets. Verified ten model cases including a hundred mixed flights, 140 browser scenarios, 60 campaigns and the real-time 3/3 finish. Three preview sizes checked playback starts against the original bytes of the gate word and Guiado. The Terrestre check observes the requested cue and the vent recharge.
 
+### Píldoras · fever and inspection
+
+Items 225/7 and 225/14. A rapid second kill fills the fever meter. A slower pair keeps two charges. Tap Inspect on the antibody strip before a germ to hear and see its color without spending the dose. Ordinary treatment stays one tap. Falling halves also name their color on tap. No new spoken lines.
+
+One early level-five run lost with six germs left. Inspection revealed a separate inlet problem that reproduced on a seeded board. A blocked center could cost a heart even when a whole capsule fit beside it. The closest viable lane now takes the dose. A full jam still costs a shield or a heart. After the changes all 216 scenarios passed, including fast and slow pairs and the blocked inlet, plus two more sets of 60 full routes. The focused tests seed the landing cells and use canvas taps.
+
 ### Simón · duet and melody
 
 Items 320/4 and 320/6. The duet gives a flash and a spatially distinct lower voice. Missing the spoken pad costs a life even with a shield and repeats the same word. The coda uses the original clips with pitched harmony on the pad notes and a lower fourth. Slow playback keeps those pitches. The sound shares the unlocked audio context with the narrator. The new score and pad lighting track the playback. No new spoken text. These are processed recordings, with ordinary voice fallback when the audio buffer is unavailable. Review the source pronunciation of *silla* before voice signoff.

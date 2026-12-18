@@ -108,6 +108,88 @@ async function scenario({ level, mode }) {
   };
   const read = (right = true) =>
     tap((d().side === 1) === right ? 635 : 81, 620);
+  if (mode === "inlet") {
+    const a = d(),
+      lives = c.lives;
+    a.b.a.fill(null);
+    const germ = { kind: "germ", k: 1, ice: 0, armor: 0, infected: 0, link: 0 };
+    a.b.a[110 + a.b.width - 1] = { ...germ };
+    place(0);
+    const center = Math.floor(a.b.width / 2) - 1;
+    // Obstruct the normal entry with a supported column. The other
+    // side of the neck still has room for the entire next dose.
+    for (let row = 1; row <= 11; row++)
+      a.b.a[row * 10 + center] = { ...germ, k: row % 3 };
+    drop();
+    check(
+      !c.over &&
+        c.lives === lives &&
+        d().x !== center &&
+        !c.wrong &&
+        !c.progress,
+      "open inlet",
+    );
+    snap("inlet");
+    return { shots, lives, shifted: true };
+  }
+  if (mode === "sprint" || mode === "wait") {
+    // Isolate the two antibody hits on a known floor. Earn serum by
+    // placing real doses. Retain live gravity, scoring and color speech.
+    const b = d().b;
+    const germ = (k) => ({
+      k,
+      kind: "germ",
+      armor: 0,
+      ice: 0,
+      link: 0,
+      infected: 0,
+    });
+    const floor = () => {
+      b.a.fill(null);
+      for (let j = 0; j < 4; j++) b.a[110 + j] = germ(j % 3);
+    };
+    for (let turn = 0; turn < 4; turn++) {
+      floor();
+      d().dose.colors.splice(0, d().dose.colors.length, 1, 2);
+      place(b.width - 2);
+      drop();
+    }
+    floor();
+    check(d().serum === 4 && !d().charge, "reserve");
+    const pick = (n) =>
+      tap(360 + (n + 0.5 - b.width / 2) * 37, 288 + 11.5 * 37);
+    tap(360, 750);
+    pick(0);
+    check(
+      d().notice.toLowerCase() === "rojo" &&
+        heard.at(-1) === d().notice &&
+        d().serum === 4 &&
+        !d().inspect &&
+        b.a[110],
+      "inspect",
+    );
+    snap("red");
+    pick(0);
+    check(d().charge === 1 && d().feverTime > 0, "one cure");
+    if (mode === "wait") until(() => d().feverTime <= 0);
+    pick(1);
+    const fast = mode === "sprint";
+    check(
+      d().rapid === Number(fast) && d().charge === (fast ? 3 : 2),
+      "fever bonus",
+    );
+    place(b.width - 2);
+    drop();
+    check(d().dose.super === fast && !c.progress && !c.wrong, "next dose");
+    snap("fever");
+    return {
+      shots,
+      fast,
+      progress: c.progress,
+      rapid: d().rapid,
+      super: d().dose.super,
+    };
+  }
   if (mode === "risk") {
     const a = d();
     read(false);
@@ -327,7 +409,8 @@ async function scenario({ level, mode }) {
         Object.assign(__quest.save(), { stage: 2, gender: "boy" });
       });
       for (const mode of (
-        process.env.MODES || "risk,split,keys,duel,endless,clean,ward,small"
+        process.env.MODES ||
+        "risk,split,keys,duel,endless,clean,ward,small,sprint,wait,inlet"
       ).split(",")) {
         for (let level = 1; level <= 10; level++) {
           if (level === 10 && ["duel", "endless"].includes(mode)) continue;

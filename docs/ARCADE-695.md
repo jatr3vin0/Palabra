@@ -805,14 +805,14 @@ Each row refers to the batch size and original item number in the owner’s thre
 | 225 | 4 | Not located | The chart pairs a Spanish symptom with a color. Clearing that color first grants a wild dose. Selecting word batteries costs a life on error. |
 | 225 | 5 | Not located | Local clinic stars unlock a three-dose preview, wild doses and a recurring tricolor. Stored per browser. |
 | 225 | 6 | Not located | Rival uses a separate miniature bottle with its own surface and timer. A double cure or cascade sends junk. Accelerated check covers incoming attacks. |
-| 225 | 7 | Core found | Three germ kills charge a same-color row burst on the next dose. Charge persists between placements rather than expiring on a short timer. |
+| 225 | 7 | Core found | Rapid kills within four active seconds or a multi-kill grant a bonus charge. The timer pauses during drop animations and patient transitions. Three charges power the next same-color row blast. Slower play retains earned progress. |
 | 225 | 8 | Not located | Spotted halves show a countdown. An unmatched half converts to a germ after five more landings. Model test covers expiry. |
 | 225 | 9 | Not located | Five bottle profiles include narrow entrances, wide chambers and shelves. Antibodies can reach isolated corners. |
 | 225 | 10 | Core found | Later levels and the ward invert together. Inlet changes ends, loose segments reverse and settle. Return at a safe landing after 15 active seconds. |
 | 225 | 11 | Partial | Level 5 and the final ward contain a two-by-two, three-hit king. Core changes, spawns, shake and forced rotations. |
 | 225 | 12 | Not located | Finishing within par adds a second clinic star and a spoken efficiency call. Chain finish within par adds a third. |
 | 225 | 13 | Partial | Epidemia continues spawning until loss or an optional exit after the lesson dose target. Direct probe exercises cash-out. |
-| 225 | 14 | Partial | Circle, triangle and square distinguish colors. Tap a piece to inspect. With a charged antibody, tapping a germ treats it instead. |
+| 225 | 14 | Partial | Distinct shapes accompany colors. Tap settled or falling pieces for Spanish color tags and speech. With an antibody charged, tap Inspect before tapping a germ to examine it without using the treatment. |
 | 225 | 15 | Partial | Three simultaneous ward bottles, shared flips, spreading infections and outbreak deadline. One full board plus three live miniatures. |
 | 150 | 1 | Partial | Clinic stars reward a physical cure, efficiency and a chain finish. High levels add rubble. Shared campaign accuracy stars are separate. |
 | 150 | 2 | Core found | Parte releases independently steered halves in succession. Direct checks land them in different columns. They share a dose count. |

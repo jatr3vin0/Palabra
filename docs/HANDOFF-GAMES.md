@@ -118,7 +118,7 @@ The [third pass](REVIEW-A-GAMES-V2.md) covers 15 game updates and shared streak 
 
 The [mission and mode table](REVIEW-A-GAMES-UPGRADES.md) supersedes the first review for the fifteen transferred games. These are playable builds for review. Owner phone acceptance, the remaining feature requests and the twelve final narrator clips are open.
 
-**18 December · games-b-review**  Arcoíris requires catching each gem. Simón has a processed duet and harmonized finale. No new spoken lines. Check the existing silla clip. Aventura has eight individual finales and weight-sensitive seesaws. All 32 stages passed the campaign and control checks. See REVIEW-A-GAMES-REPORT.md.
+**18 December · games-b-review**  Columnas retains color practice. Conecta has two hidden feed swaps. Módulo carries guided or floor missiles. Píldoras rewards rapid cures and checks the full inlet. Arcoíris requires catching each gem. Simón has a processed duet and harmonized finale. No new spoken lines. Check the existing silla clip. Aventura has eight individual finales and weight-sensitive seesaws. All 32 stages passed the campaign and control checks. See REVIEW-A-GAMES-REPORT.md.
 
 **15-game review · games-b-review · 15 December**
 
