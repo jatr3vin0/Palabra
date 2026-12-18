@@ -49,6 +49,7 @@ export const wave = (): Wave => ({
   spots: [],
 });
 export type Dose = { colors: number[]; spot: boolean; super: boolean };
+export type Exposure = { source: number; cell: number; parent: Unit };
 export class Bottle {
   a: (Unit | null)[] = Array(H * W).fill(null);
   width = 8;
@@ -61,21 +62,45 @@ export class Bottle {
   turns = 0;
   par = 0;
   shape = 0;
+  get narrow() {
+    return (
+      this.shape === 1 ||
+      this.shape === 4 ||
+      this.shape === 6 ||
+      this.shape === 8
+    );
+  }
   constructor(
     public level: number,
     public index: number,
     n: number,
     king = 0,
   ) {
-    this.shape = (level - 1 + index) % 5;
-    this.width = [8, 7, 9, 8, 8][this.shape];
-    if (this.shape === 1 || this.shape === 4)
-      for (let y = 0; y < 3; y++) {
+    this.shape = (level - 1 + index) % 10;
+    this.width = [8, 7, 9, 8, 8, 9, 8, 9, 9, 9][this.shape];
+    if (this.narrow)
+      for (
+        let y = 0;
+        y < (this.shape === 6 ? 2 : this.shape === 8 ? 4 : 3);
+        y++
+      ) {
         this.a[y * W] = unit(-1, "wall");
         this.a[y * W + this.width - 1] = unit(-1, "wall");
       }
     if (this.shape === 3 || this.shape === 4)
       for (const x of [0, this.width - 1]) this.a[W * 5 + x] = unit(-1, "wall");
+    // Later profiles stagger the shelf heights, keeping the core lanes
+    // and an inlet for a three-part dose open in either gravity direction.
+    if (this.shape >= 5) {
+      const shelves = [
+        [50, 51],
+        [57],
+        [40, 57, 48],
+        [50, 58],
+        [40, 50, 56, 58, 48],
+      ][this.shape - 5];
+      for (const i of shelves) this.a[i] = unit(-1, "wall");
+    }
     if (king) this.crown(king, 3, H - 2);
     for (let y = H - 1; y >= 6 && n > 0; y--)
       for (let j = 0; j < this.width && n > 0; j++) {
@@ -129,6 +154,47 @@ export class Bottle {
       return true;
     }
     return false;
+  }
+  // Pick an exposed neighbor, never a floating deposit in a different
+  // column. Both gravity directions use coordinates relative to the inlet.
+  exposure(offset: number) {
+    if (this.sealed) return;
+    for (let row = H - 1; row >= 4; row--) {
+      for (let j = 0; j < this.width; j++) {
+        const x = (offset + j) % this.width,
+          source = row * W + x,
+          parent = this.a[source];
+        if (parent?.kind !== "germ") continue;
+        for (let dir = 0; dir < 3; dir++) {
+          const u = x + (dir === 0 ? 0 : dir === 1 ? 1 : -1),
+            v = row - Number(dir === 0);
+          if (u < 0 || u >= this.width || v < 4 || this.top(u) !== v + 1)
+            continue;
+          if (this.hp && (u === 3 || u === 4)) continue;
+          return { source, cell: v * W + u, parent };
+        }
+      }
+    }
+  }
+  infect(site: Exposure) {
+    const { source, cell, parent } = site;
+    if (
+      this.sealed ||
+      this.a[source] !== parent ||
+      parent.kind !== "germ" ||
+      cell < 4 * W ||
+      cell >= H * W ||
+      cell % W >= this.width ||
+      this.a[cell] ||
+      Math.abs((source % W) - (cell % W)) +
+        Math.abs(Math.floor(source / W) - Math.floor(cell / W)) !==
+        1 ||
+      this.top(cell % W) !== Math.floor(cell / W) + 1 ||
+      (this.hp && (cell % W === 3 || cell % W === 4))
+    )
+      return false;
+    this.a[cell] = unit(parent.k, "germ");
+    return true;
   }
   spread(k: number) {
     for (let i = H * W - 1; i >= 5 * W; i--) {

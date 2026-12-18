@@ -807,19 +807,19 @@ Each row refers to the batch size and original item number in the owner’s thre
 | 225 | 6 | Not located | Rival uses a separate miniature bottle with its own surface and timer. A double cure or cascade sends junk. Accelerated check covers incoming attacks. |
 | 225 | 7 | Core found | Rapid kills within four active seconds or a multi-kill grant a bonus charge. The timer pauses during drop animations and patient transitions. Three charges power the next same-color row blast. Slower play retains earned progress. |
 | 225 | 8 | Not located | Spotted halves show a countdown. An unmatched half converts to a germ after five more landings. Model test covers expiry. |
-| 225 | 9 | Not located | Five bottle profiles include narrow entrances, wide chambers and shelves. Antibodies can reach isolated corners. |
+| 225 | 9 | Not located | Ten starting bottle layouts use different necks, widths and shelves. The sign distinguishes narrow and wide. The other rooms cycle to the next two profiles. |
 | 225 | 10 | Core found | Later levels and the ward invert together. Inlet changes ends, loose segments reverse and settle. Return at a safe landing after 15 active seconds. |
 | 225 | 11 | Partial | Level 5 and the final ward contain a two-by-two, three-hit king. Core changes, spawns, shake and forced rotations. |
 | 225 | 12 | Not located | Finishing within par adds a second clinic star and a spoken efficiency call. Chain finish within par adds a third. |
 | 225 | 13 | Partial | Epidemia keeps spawning until a loss or an optional exit after the dose target. Early banking keeps the score and routes outstanding words to the moving dispenser. A barrier hit costs a life without a grading error. A wrong bin costs one life and repeats the prescription. |
 | 225 | 14 | Partial | Distinct shapes accompany colors. Tap settled or falling pieces for Spanish color tags and speech. With an antibody charged, tap Inspect before tapping a germ to examine it without using the treatment. |
-| 225 | 15 | Partial | Three simultaneous ward bottles, shared flips, spreading infections and outbreak deadline. One full board plus three live miniatures. |
+| 225 | 15 | Partial | Three simultaneous bottles share gravity flips and a deadline. Keep one at full thumb scale with three live charts. Queue the next treatment during descent. Cure all three before the outbreak ends. |
 | 150 | 1 | Partial | Clinic stars reward a physical cure, efficiency and a chain finish. High levels add rubble. Shared campaign accuracy stars are separate. |
 | 150 | 2 | Core found | Parte releases independently steered halves in succession. Direct checks land them in different columns. They share a dose count. |
 | 150 | 3 | Partial | Long falls crush and very long falls powder matching germs in the column. Also applies to freed halves. Height cue depends on speech availability. |
 | 150 | 4 | Core found | A cascade hunts a nearest same-color germ, with an animated antibody and Spanish color call. A separate earned manual antibody reaches buried targets. |
 | 150 | 5 | Partial | Color behaviors are previewed over the board and triggered by placements. Red moves, blue freezes and yellow spreads. |
-| 150 | 6 | Partial | The three ward charts name body parts. Untreated rooms worsen on an active timer. Switch at the inlet to avoid overlapping a new dose. |
+| 150 | 6 | Partial | Spoken anatomy alerts precede adjacent growth. Switch in time to contain it, or land a matching dose for a coin and serum. An ignored alert infects an exposed neighbor. Switching rooms never gives Spanish credit. |
 | 150 | 7 | Not located | Chains send junk. Removing a color can send a two-hit king if the rival bottle has room. The rival plays timed drops. |
 | 150 | 8 | Core found | Temperature affects fall rate. Thresholds call normal, caliente or fiebre alta. Successful cures cool the patient. |
 | 150 | 9 | Partial | Five or more in a run earn horizontal space up to ten columns for that bottle. Model checks the new column. |

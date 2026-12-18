@@ -1241,3 +1241,11 @@ The 19 groups in `check-tunel-physics.cjs` include injected hazard states. The b
 Run `node scripts/qa/check-tunel-preview.cjs path/to/Palabra-Arcade.html` with Playwright available. The packaged check passed 30 combinations of well, desktop Chromium and portrait or landscape WebKit. It verifies the actual audio buffer starts for the well and first target, a successful vent with one credit, and a retry on level ten in each layout. The clip audit found all 1,057 required entries. These are browser checks. Physical phone responsiveness and human assessment of pronunciation are still open.
 
 The level-one real-time bot finished 3/3 in 57 seconds with three lives and no page errors. The static build passed with ALLOW_MISSING_VOICE=1. The source diagnostic filter was empty. The full type check still reports errors outside src in qa-tmp.
+
+### Píldoras · outbreak and bottle follow-up
+
+The ten starting bottles now have distinct layouts. Anatomy calls warn before an untreated germ spreads into a reachable neighbor. Switch at the inlet or queue the next treatment while the dose falls. Timely matching treatment adds serum and a coin. Containment alone awards no word credit. One full-size board and three live charts keep the targets large. No new spoken lines.
+
+The board checks cover 60 adjacency cases including inverted layouts. Chromium and WebKit passed 354 scenarios, including 80 interventions and 20 deliberate outbreaks. The antidote fixture controls dose color. Earlier delivery timeouts on levels 9 and 5 prompted more room around shelves and better diagnostics. Their cause remains unconfirmed. Eight further runs of the delivery and banking checks passed 304/304. All 60 campaign runs finished with 840 correct answers combined. Level one took 31–34 simulated seconds. The real-time bot finished 10/10 in 33 seconds with three lives and no page errors.
+
+The static build with ALLOW_MISSING_VOICE=1 passed and the source diagnostic filter was empty. The full type check still has diagnostics outside src. The packaged preview played the stomach alert, contained the outbreak and split a later dose at widths 390, 844 and 1280. Physical phone play and pronunciation quality remain unverified.

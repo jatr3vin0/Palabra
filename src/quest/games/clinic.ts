@@ -2,7 +2,16 @@ import type { GameCtx, Round, Scene, Pt } from "../engine";
 import { T } from "../spoken";
 import { stageIndex, onSurge } from "./review";
 import { onInterrupt } from "./interrupt";
-import { Bottle, H, W, order, wave, type Wave, type Dose } from "./wardBoard";
+import {
+  Bottle,
+  H,
+  W,
+  order,
+  wave,
+  type Exposure,
+  type Wave,
+  type Dose,
+} from "./wardBoard";
 import { setPiece } from "./scenery";
 import { horizon } from "./horizons";
 import { oval, slab, line, type G } from "./field";
@@ -138,6 +147,13 @@ export function clinic(c: GameCtx): Scene {
     flip = 0,
     flipped = false,
     spread = 0,
+    threatened = -1,
+    queuedRoom = -1,
+    nextRoom = 1,
+    contained = 0,
+    infections = 0,
+    quarantine = 0,
+    alertSpoken = false,
     rival = 0,
     combo = 0,
     limit = 0,
@@ -164,6 +180,7 @@ export function clinic(c: GameCtx): Scene {
     preview = 1,
     tri = false,
     shield = false;
+  let exposure: Exposure | undefined;
   const prev = [0, 0, 0],
     voice: string[] = [];
   let voiceTime = 0;
@@ -230,6 +247,11 @@ export function clinic(c: GameCtx): Scene {
       delay =
         0;
     flipped = false;
+    threatened = queuedRoom = -1;
+    nextRoom = (level % 2) + 1;
+    contained = infections = quarantine = 0;
+    alertSpoken = false;
+    exposure = undefined;
     first = true;
     voice.length = 0;
     serum = pulse = patientTime = 0;
@@ -267,13 +289,17 @@ export function clinic(c: GameCtx): Scene {
     rival = 0;
     prev.fill(0);
     read();
-    say(b.shape === 1 ? T.wardNarrow : b.width === 9 ? T.wardWide : T.wardCure);
+    say(b.narrow ? T.wardNarrow : b.width === 9 ? T.wardWide : T.wardCure);
     if (b.hp) say(T.wardOrder);
     else say(symptoms[symptom()]);
     next();
   }
   function next() {
     if (ended || won) return;
+    if (queuedRoom >= 0) {
+      if (queuedRoom !== room && !rooms[queuedRoom].sealed) select(queuedRoom);
+      queuedRoom = -1;
+    }
     if (armed && c.progress < c.goal) read();
     dose = queue.shift()!;
     queue.push(roll());
@@ -549,6 +575,7 @@ export function clinic(c: GameCtx): Scene {
     }
   }
   function cure(w: Wave) {
+    if (room === threatened) resolveThreat(true);
     b.sealed = true;
     const par = b.turns <= b.par,
       grade = par ? (w.chain > 1 ? 3 : 2) : 1;
@@ -578,12 +605,77 @@ export function clinic(c: GameCtx): Scene {
     if (!rooms[i] || rooms[i].sealed) return;
     room = i;
     b = rooms[i];
-    reward(parts[i]);
-    if (b.hp) {
-      voice.length = 0;
-      say(parts[i]);
-      say(T.wardOrder);
+    flash(parts[i]);
+    if (b.hp) voice.length = 0;
+    if (i !== threatened) say(parts[i]);
+    if (b.hp) say(T.wardOrder);
+  }
+  // Stagger the two unattended rooms. The first outbreak still lands at
+  // 13 active seconds, with five seconds to hear and act on each call.
+  function resolveThreat(treated: boolean, matched = false) {
+    if (!exposure || threatened < 0) return;
+    const at = 92 + 184 * threatened;
+    if (treated) {
+      contained++;
+      const earnsSerum = matched && serum < 3;
+      if (matched) {
+        c.extraCoins++;
+        serum = Math.min(4, serum + 1);
+        quarantine++;
+      }
+      c.fx.burst(at, 224, mint, matched ? 46 : 25);
+      c.fx.popup(
+        at,
+        308,
+        matched
+          ? earnsSerum
+            ? "✓ +1 ◆  +1 ⚡"
+            : "✓ +1 ◆"
+          : "✓ " + parts[threatened],
+        mint,
+      );
+      c.sfx("good");
+    } else if (rooms[threatened].infect(exposure)) {
+      infections++;
+      c.fx.burst(at, 223, colors[0], 36);
+      c.fx.popup(at, 308, "+1 virus", colors[0]);
+      c.sfx("bad");
+      flash(parts[threatened] + " +1");
     }
+    threatened = -1;
+    exposure = undefined;
+    alertSpoken = false;
+    spread = 6.5;
+  }
+  function triage(dt: number) {
+    spread += dt;
+    if (spread >= 8 && threatened < 0) {
+      for (let i = 0; i < 3; i++) {
+        const j = (nextRoom + i) % 3;
+        if (j === room || rooms[j].sealed) continue;
+        const site = rooms[j].exposure(turn + infections);
+        if (!site) continue;
+        threatened = j;
+        nextRoom = (j + 1) % 3;
+        exposure = site;
+        spread = 8;
+        c.sfx("tick");
+        break;
+      }
+      if (threatened < 0) {
+        spread = 6.5;
+        return;
+      }
+    }
+    if (threatened < 0) return;
+    if (!alertSpoken && voiceTime <= 0) {
+      c.say(parts[threatened]);
+      voiceTime = 1.35;
+      alertSpoken = true;
+      spread = Math.min(spread, 8.75);
+    }
+    if (!alertSpoken) spread = Math.min(spread, 8.75);
+    if (spread >= 13) resolveThreat(threatened === room);
   }
   function triggerFlip() {
     for (const a of rooms) if (!a.sealed) a.flip();
@@ -688,6 +780,8 @@ export function clinic(c: GameCtx): Scene {
     serum -= 2;
     const w = wave();
     w.antibody = a.k;
+    if (room === threatened && id === exposure?.source)
+      resolveThreat(true, true);
     b.hit(id, w);
     reward(agents[a.k]);
     resolve(w);
@@ -707,6 +801,11 @@ export function clinic(c: GameCtx): Scene {
     const ids = dose.colors.map(
       (_, i) => (dropY + i * dy(rot)) * W + x + i * dx(rot),
     );
+    if (room === threatened && exposure)
+      resolveThreat(
+        true,
+        dose.colors.includes(exposure.parent.k) || dose.colors.includes(3),
+      );
     const w = b.land(ids, dose.colors, dropY - y, split, dose);
     if (dose.super) {
       shotTime = 0.52;
@@ -818,7 +917,7 @@ export function clinic(c: GameCtx): Scene {
     slow -= dt;
     injury -= dt;
     voiceTime -= dt;
-    if (voiceTime <= 0 && voice.length) {
+    if (voiceTime <= 0 && voice.length && (threatened < 0 || alertSpoken)) {
       c.say(voice.shift()!);
       voiceTime = 1.28;
     }
@@ -843,16 +942,7 @@ export function clinic(c: GameCtx): Scene {
     if (mode === "ward") {
       outbreak += dt / 225;
       if (outbreak >= 1) return fail();
-      if ((spread += dt) > 13) {
-        spread = 0;
-        for (const v of rooms)
-          if (
-            !v.sealed &&
-            v !== b &&
-            v.add((v.index + turn) % 3, "germ", turn % v.width)
-          )
-            reward(parts[v.index]);
-      }
+      triage(dt);
     }
     if (mode === "duel" && (rival += dt) > 7 && y < 2) duel();
     if (b.hp && !spun && age > 2.65) {
@@ -885,17 +975,29 @@ export function clinic(c: GameCtx): Scene {
       if (mode === "ward") {
         if (a > 552) return;
         const i = Math.min(2, Math.floor(a / 184));
-        if (
-          i !== room &&
-          y <= 2 &&
-          !rooms[i].sealed &&
-          !split &&
-          rooms[i].a.slice(0, 3 * W).every((v) => !v || v.kind === "wall")
-        ) {
-          select(i);
+        if (rooms[i].sealed) return;
+        if (i === room || queuedRoom === i) {
+          queuedRoom = -1;
+          return;
+        }
+        if (y <= 2 && !split) {
+          const oldX = x,
+            oldRot = rot,
+            oldBoard = b;
+          b = rooms[i];
           x = Math.floor(b.width / 2) - 1;
           rot = 0;
+          if (inlet()) {
+            select(i);
+            queuedRoom = -1;
+            return;
+          }
+          b = oldBoard;
+          x = oldX;
+          rot = oldRot;
         }
+        queuedRoom = i;
+        c.sfx("tick");
       } else if (
         !turn &&
         y <= 2 &&
@@ -1119,12 +1221,38 @@ export function clinic(c: GameCtx): Scene {
       const v = rooms[j],
         xx = 92 + 184 * j;
       if (mode === "ward") {
-        slab(g, xx - 89, 187, 178, 64, j === room ? "#185b6f" : "#142640", 15);
+        const alert =
+          j === threatened &&
+          !!exposure &&
+          (room === j || spread >= 11 || c.hintOn);
+        slab(
+          g,
+          xx - 89,
+          187,
+          178,
+          64,
+          alert
+            ? j === room
+              ? "#176557"
+              : Math.sin(c.t * 10) > 0
+                ? "#a72f51"
+                : "#762344"
+            : j === room
+              ? "#185b6f"
+              : "#142640",
+          15,
+        );
         mini(g, v, xx - 86, 193, 4);
         label(g, parts[j], xx + 21, 207, 20, v.sealed ? mint : white, 130);
         label(
           g,
-          v.sealed ? "✓" : String(v.remaining()),
+          v.sealed
+            ? "✓"
+            : alert
+              ? (j === queuedRoom ? "↪ " : "⚠ ") + Math.ceil(13 - spread) + " s"
+              : j === queuedRoom
+                ? "↪ " + v.remaining()
+                : String(v.remaining()),
           xx + 24,
           234,
           23,
@@ -1149,7 +1277,33 @@ export function clinic(c: GameCtx): Scene {
           177,
         );
     }
-    label(g, "★ " + bank, 625, 218, 20, gold, 118);
+    if (exposure && threatened >= 0) {
+      icon(g, 585, 217, 17, exposure.parent.k, true, c.t);
+      label(
+        g,
+        threatened === room
+          ? "▼"
+          : queuedRoom === threatened
+            ? "↪"
+            : Math.ceil(13 - spread) + " s",
+        655,
+        218,
+        33,
+        gold,
+        65,
+      );
+      const a = rooms[threatened],
+        idx = exposure.cell;
+      if (room === threatened || spread >= 11 || c.hintOn)
+        oval(
+          g,
+          8 + 184 * threatened + 4 * (idx % W),
+          195 + 4 * (a.up ? H - 1 - Math.floor(idx / W) : Math.floor(idx / W)),
+          5,
+          5,
+          white,
+        );
+    } else label(g, "★ " + bank, 625, 218, 20, gold, 118);
     if (mode === "duel") {
       slab(g, 195, 186, 159, 65, ink, 11);
       mini(g, enemy, 203, 191, 4.5);
@@ -1187,6 +1341,15 @@ export function clinic(c: GameCtx): Scene {
           (i + j) % 2 ? "#122c49" : "#112643",
           7,
         );
+        if (room === threatened && exposure && exposure.cell === i * W + j) {
+          g.save();
+          g.globalAlpha = 0.52 + 0.25 * Math.sin(c.t * 9);
+          icon(g, xx, yy, 14, exposure.parent.k, true, c.t);
+          g.restore();
+          g.strokeStyle = gold;
+          g.lineWidth = 2;
+          g.strokeRect(xx - 16, yy - 16, 32, 32);
+        }
         if (!u) continue;
         if (u.kind === "wall") {
           slab(g, xx - 20, yy - 18, 40, 36, "#647a92", 6);
@@ -1368,7 +1531,7 @@ export function clinic(c: GameCtx): Scene {
     }
     label(
       g,
-      b.shape === 1 ? T.wardNarrow : b.width >= 9 ? T.wardWide : "×" + combo,
+      b.narrow ? T.wardNarrow : b.width >= 9 ? T.wardWide : "×" + combo,
       82,
       721,
       19,
@@ -1390,9 +1553,15 @@ export function clinic(c: GameCtx): Scene {
     );
     label(
       g,
-      note > 0
-        ? notice
-        : (flip > 0 ? "↑ " + Math.ceil(flip) + " s   •   " : "") +
+      exposure && threatened >= 0
+        ? parts[threatened] +
+            " · " +
+            names[exposure.parent.k] +
+            " " +
+            (room === threatened ? "▼" : queuedRoom === threatened ? "↪" : "→")
+        : note > 0
+          ? notice
+          : (flip > 0 ? "↑ " + Math.ceil(flip) + " s   •   " : "") +
             (mode === "endless" ? "∞" : limit - turn + " dosis") +
             "  •  " +
             (armed
@@ -1497,6 +1666,14 @@ export function clinic(c: GameCtx): Scene {
       patientTime,
       flip,
       outbreak,
+      threatened,
+      queuedRoom,
+      spread,
+      exposure,
+      contained,
+      infections,
+      quarantine,
+      alertSpoken,
       clock,
       spun,
       charge,

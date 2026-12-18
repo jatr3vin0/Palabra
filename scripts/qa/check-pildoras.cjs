@@ -29,7 +29,23 @@ async function scenario({ level, mode }) {
   };
   const check = (b, msg) => {
     if (!b)
-      throw Error(level + " " + mode + " " + msg + " " + JSON.stringify(d()));
+      throw Error(
+        level +
+          " " +
+          mode +
+          " " +
+          msg +
+          " " +
+          JSON.stringify({
+            over: c.over,
+            lives: c.lives,
+            wrong: c.wrong,
+            progress: c.progress,
+            goal: c.goal,
+          }) +
+          " " +
+          JSON.stringify(d()),
+      );
   };
   g.setTransform(e.scale * e.dpr, 0, 0, e.scale * e.dpr, 0, 0);
   s.draw(g);
@@ -108,6 +124,113 @@ async function scenario({ level, mode }) {
   };
   const read = (right = true) =>
     tap((d().side === 1) === right ? 635 : 81, 620);
+  if (["triage", "ignore", "queue", "antidote", "rotation"].includes(mode)) {
+    if (level !== 10) tap(313, 219);
+    if (mode === "rotation") {
+      tap(478, 218);
+      check(d().room === 2, "king start");
+    }
+    const part = ["¡La garganta!", "¡El estómago!", "¡El oído!"];
+    until(() => d().alertSpoken && !d().delay && !d().dropTime, 2000);
+    const initial = d(),
+      j = initial.threatened,
+      { cell, source, parent } = initial.exposure;
+    const chart = initial.rooms[j],
+      before = c.progress,
+      lives = c.lives;
+    check(
+      initial.mode === "ward" && j !== initial.room && heard.includes(part[j]),
+      "body warning",
+    );
+    check(
+      !chart.a[cell] && chart.a[source] === parent && 13 - initial.spread > 4,
+      "preview",
+    );
+    check(
+      Math.abs((cell % 10) - (source % 10)) +
+        Math.abs(Math.floor(cell / 10) - Math.floor(source / 10)) ===
+        1,
+      "adjacent",
+    );
+    if (mode === "rotation")
+      check(j === 0 || level % 2 === 0, "cycle with active king");
+    snap("warning");
+    if (mode === "ignore") {
+      until(() => d().infections, 1200);
+      check(
+        chart.a[cell]?.kind === "germ" &&
+          chart.a[cell].k === parent.k &&
+          chart.a[source] === parent,
+        "same color",
+      );
+      check(c.lives === lives && !d().contained, "ungraded spread");
+      snap("spread");
+    } else {
+      until(() => d().y >= 3 && !d().dropTime && !d().delay, 400);
+      const original = d().room,
+        xx = 92 + 184 * j;
+      tap(xx, 218);
+      check(d().queuedRoom === j && d().room === original, "buffer request");
+      if (mode === "queue") {
+        tap(xx, 218);
+        check(d().queuedRoom === -1, "cancel");
+        tap(xx, 218);
+      }
+      snap("queued");
+      drop();
+      check(
+        d().room === j && d().queuedRoom === -1 && d().threatened === j,
+        "inlet switch",
+      );
+      snap("arrive");
+      if (mode === "antidote") {
+        // Isolate the bonus color. The actual drop, contact and payout run in the scene.
+        d().dose.colors[0] = parent.k;
+      }
+      const matching = d().dose.colors.some((k) => k === 3 || k === parent.k),
+        coins = c.extraCoins,
+        serum = d().serum,
+        startTurn = d().turn;
+      tap(625, 870);
+      check(d().dropTime > 0, "treatment launched");
+      let beforeLock = serum;
+      while (d().turn === startTurn && d().dropTime > 0 && !c.over) {
+        beforeLock = d().serum;
+        tick(1);
+      }
+      check(
+        d().contained === 1 && !d().infections && d().threatened === -1,
+        "quarantine",
+      );
+      check(
+        d().quarantine === Number(matching) &&
+          c.extraCoins >= coins + Number(matching) &&
+          d().serum === Math.min(4, beforeLock + 1 + Number(matching)),
+        "reward " +
+          [
+            matching,
+            coins,
+            c.extraCoins,
+            serum,
+            beforeLock,
+            d().serum,
+            d().quarantine,
+          ],
+      );
+      snap("protected");
+    }
+    check(!c.wrong && c.progress === before, "triage has no word credit");
+    return {
+      shots,
+      j,
+      cell,
+      source,
+      contained: d().contained,
+      infections: d().infections,
+      quarantine: d().quarantine,
+      heard,
+    };
+  }
   if (mode === "inlet") {
     const a = d(),
       lives = c.lives;
@@ -264,6 +387,10 @@ async function scenario({ level, mode }) {
       snap("air");
       until(() => d().ready || d().won || c.over);
     }
+    check(
+      lives > 1 + Number(barrier),
+      "too few lives for recovery after physical cure",
+    );
     release(false);
     check(
       c.lives === lives - 1 - Number(barrier) &&
@@ -475,7 +602,7 @@ async function scenario({ level, mode }) {
       });
       for (const mode of (
         process.env.MODES ||
-        "dispatch,bank,risk,split,keys,duel,endless,clean,ward,small,sprint,wait,inlet"
+        "dispatch,bank,risk,split,keys,duel,endless,clean,ward,small,sprint,wait,inlet,triage,ignore,queue,antidote,rotation"
       ).split(",")) {
         for (let level = 1; level <= 10; level++) {
           if (level === 10 && ["duel", "endless", "bank"].includes(mode))

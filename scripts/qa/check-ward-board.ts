@@ -97,3 +97,63 @@ for (let level = 1; level <= 10; level++) {
 console.log(
   "PASS links, crush, powder, vitamin, inversion, infection, ordered cores, healing, cascade, nearest antibody, spread, armor and 10 starting boards",
 );
+
+const layouts = new Set<string>();
+let neighbors = 0;
+for (let level = 1; level <= 10; level++) {
+  for (let room = 0; room < 3; room++) {
+    for (const inverted of [false, true]) {
+      const bottle = new Bottle(level, room, 12, room === 2 ? 3 : 0);
+      if (inverted) bottle.flip();
+      if (!room)
+        layouts.add(
+          bottle.width +
+            " " +
+            bottle.a.map((x) => (x?.kind === "wall" ? "X" : "-")).join(""),
+        );
+      const site = bottle.exposure(level + room);
+      assert(site, "no exposed neighbor " + level + " " + room);
+      const { parent, source, cell } = site;
+      assert.equal(bottle.a[source], parent);
+      assert.equal(parent.kind, "germ");
+      assert(cell >= 40 && cell % W < bottle.width);
+      assert.equal(bottle.a[cell], null);
+      assert.equal(
+        Math.abs((cell % W) - (source % W)) +
+          Math.abs(Math.floor(cell / W) - Math.floor(source / W)),
+        1,
+      );
+      if (room === 2) assert(cell % W !== 3 && cell % W !== 4);
+      const n = bottle.remaining();
+      assert(bottle.infect(site));
+      assert.equal(bottle.remaining(), n + 1);
+      assert.equal(bottle.a.at(cell)?.k, parent.k);
+      assert(!bottle.infect(site));
+      neighbors++;
+    }
+  }
+}
+assert.equal(layouts.size, 10);
+for (const obstacle of ["wall", "core", "dose", "germ", "junk"] as const) {
+  const bottle = fresh();
+  bottle.a[110] = unit(0, "germ");
+  const site = bottle.exposure(0)!;
+  const blocked = unit(1, obstacle);
+  bottle.a[site.cell] = blocked;
+  assert(!bottle.infect(site));
+  assert.equal(bottle.a[site.cell], blocked);
+  bottle.a[site.cell] = null;
+  bottle.sealed = true;
+  assert(!bottle.infect(site));
+  assert(!bottle.exposure(0));
+  bottle.sealed = false;
+  bottle.a[site.source] = null;
+  assert(!bottle.infect(site));
+}
+console.log(
+  "PASS",
+  layouts.size,
+  "profiles,",
+  neighbors,
+  "adjacent spreads, five obstacles, sealed rooms and stale threats",
+);
