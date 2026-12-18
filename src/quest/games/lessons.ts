@@ -128,7 +128,7 @@ export const lessons = {
   calle: [
     "Hop one step at a time. Dodge traffic and ride the logs across.",
     "Reach the matching bay",
-    "Avoid occupied bays and sinking turtles. Fill all five bays twice.",
+    "The horn warns of faster trucks. Avoid occupied bays and sinking turtles. Fill five bays, then cross again at night.",
   ],
   piedras: [
     "Hold to aim your jump. Release to land on the next stone.",

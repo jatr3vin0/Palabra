@@ -61,8 +61,17 @@ for (const file of fs.readdirSync(root)) {
     if (
       ts.isPropertyAccessExpression(node) &&
       node.expression.getText() === "T"
-    )
-      add(T[node.name.text], file);
+    ) {
+      const value = T[node.name.text];
+      const member = node.parent;
+      // Clip IDs are case sensitive, including explicit transformations at the call site.
+      const lower =
+        ts.isPropertyAccessExpression(member) &&
+        member.name.text === "toLowerCase" &&
+        ts.isCallExpression(member.parent) &&
+        member.parent.expression === member;
+      add(lower ? value.toLowerCase() : value, file);
+    }
     if (
       ts.isElementAccessExpression(node) &&
       node.expression.getText() === "T"

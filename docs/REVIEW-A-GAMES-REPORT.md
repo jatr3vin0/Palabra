@@ -654,3 +654,13 @@ Added an independent gold bomb control alongside release and Space, four install
 No new spoken lines. Reused Estrecho, Ancho and four installation calls. Final checks covered 60 campaign runs, 100 pointer cases, seven fixture checks including 100 mixed flights and three preview sizes. Fresh bot 3/3 in 87 seconds with no page errors. The hidden-tower cue uses normal radio volume. Physical phone reach and audio clarity remain open.
 
 A second check originally expected two lives even after a correct recovery. Level two grants a healing reward. Both browsers confirmed two lives immediately before the correct strike and three afterward with gift 8 earned.
+
+### ¡Cruza la Calle! pre-change audit
+
+Grid hops across four traffic lanes and three moving water lanes. Ride supports, watch the median and time the final dock. Fill five bays on each bank before running out of lives. Existing truck speed varies continuously. The tick and label do not give a distinct horn before a speed change. Night uses the same road with dark car bodies and a flat cone. Wrong docks reuse the call without replaying it, and recovery can land on the moving snake. Keep the physical route solver, improve forecasts and night navigation, and test recovery, dives and dock hazards.
+
+### ¡Cruza la Calle! results
+
+Preserved timed hops, moving supports and two banks. A two-note horn, ¡Rápido! and a shrinking bar precede a discrete truck surge. The night crossing now uses twin headlight beams, dim bodies, tail lights and lit Spanish landmarks. Added drawn riders, turtle shells, snakes and bonus markers. A wrong dock now repeats the order and returns to a safe point on the median. Hazard retries preserve the order when the available bays have not changed.
+
+No new spoken lines. Reused the existing lowercase libre clip, Lento, Ocupado and position calls. All 60 campaign runs, 100 browser input cases and seven fixture checks including 100 mixed routes passed. Export checked in three sizes. Fresh bot 4/4 in 72 seconds. Horn audibility on a physical phone remains open.
