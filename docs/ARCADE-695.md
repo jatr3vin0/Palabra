@@ -590,7 +590,7 @@ Each row refers to the batch size and original item number in the owner’s thre
 | 225 | 5 | Core found | Declare a color during descent. Landing a correct declaration on its color steals stored charge and can take half of the largest matching rival square. |
 | 225 | 6 | Partial | Spend at 2, 5 or 9 charge for three attack sizes. Timed counters add a shield. Direct charge probes check that meter value is consumed. |
 | 225 | 7 | Partial | Each level has a rival attack driven by drops or meter. A flame row burns columns until the fire crystals are gone. |
-| 225 | 8 | Core found | Once per match, crossing row ten slows fall, enables a blast radius and starts a heartbeat. Uses the longer ten-second version. There is no global soundtrack mute. |
+| 225 | 8 | Core found | Crossing row ten grants ten seconds of slower fall and blast radius. A double heartbeat replaces the duel melody and the center pad pulses to ¡Respira!. |
 | 225 | 9 | Partial | Player chains raise ¡Doble!, ¡Triple! and ¡Increíble! by one, two and three semitones through Web Audio. Slow playback is preserved. Rival chains cannot trigger player praise. Fallback speech retains its default pitch. |
 | 225 | 10 | Partial | Incoming patterns show the shape and Spanish color. Build a matching contact directly below the outline before impact to return it for 100 points per gem. A crystal can reflect once. Fire and rescue attacks retain their own rules. |
 | 225 | 11 | Core found | Hold consumes one counter even through a shield. Holding twice before landing is rejected. The direct hold test watches thaw begin. |
@@ -603,8 +603,8 @@ Each row refers to the batch size and original item number in the owner’s thre
 | 150 | 3 | Partial | Two, three and four-wave chains map to a wall, checker and hollow ring. A complete ring locks the next breaker. The banner names the hazard. |
 | 150 | 4 | Core found | Four named declaration strips appear during a diamond drop. Without a declaration the diamond settles as a normal crystal. |
 | 150 | 5 | Partial | Strong attacks move a fighter into the other well. Clearing interrupts an invasion. Successful theft can fill reserve or replace an ordinary pair, protecting rare previews. |
-| 150 | 6 | Core found | The ice rival sends slow counters and forms smaller squares. The gambler recolors temporarily. Calls signal the rule change. |
-| 150 | 7 | Core found | The ten-second recovery trades multiplier for time. Timed heartbeat taps extend the effect, accompanied by uno and dos. |
+| 150 | 6 | Core found | The ice rival sends slow counters and forms smaller squares. The gambler turns active crystals red for three seconds, including new landings and thaws. Their own colors return after gravity. The spoken call and countdown mark the change. |
+| 150 | 7 | Core found | Recovery costs a multiplier step each second down to one. Four timed taps add 1.25 seconds each to the beat of uno and dos. The timer continues through the final delivery. |
 | 150 | 8 | Partial | Three- and four-cell pieces resist rotation. Double drop detaches a single crystal for independent placement. A late split resets the multiplier. |
 | 150 | 9 | Partial | Adjacent clears on the called side free a trapped ally for a column clear. Missed rescues add two counters. Model probes exercise both outcomes. |
 | 150 | 10 | Partial | Won matches persist each rival call locally. The most recently available highest-tier call is reusable once per match. Commands, pacing and rival actions vary across levels. |

@@ -123,3 +123,42 @@ for (const [shape, n] of [
   }
 }
 console.log("PASS", predicted, "projected landings and rebound checks");
+
+// The gambler's color follows a crystal through gravity and repeated spells.
+// Frozen counters join only after thawing. A replacement keeps its own color.
+{
+  const w = new Well();
+  const bottom = tile(1),
+    top = tile(2),
+    frozen = tile(3);
+  w.a[0] = bottom;
+  w.a[C] = top;
+  w.a[1] = frozen;
+  frozen.ttl = 1;
+  w.redSpell(true);
+  assert.equal(top.k, 0);
+  assert.equal(frozen.k, 3);
+  w.breakSet(new Set([0]), result());
+  assert.equal(w.a[0], top);
+  w.land({ cells: [tile(3)], diamond: false }, 0, 0);
+  assert.equal(frozen.k, 0);
+  assert.equal(w.a[C]?.k, 0);
+  w.redSpell(true);
+  const forecast = w.clone();
+  forecast.redSpell(false);
+  assert.equal(forecast.a[C]?.k, 3);
+  assert.equal(w.a[C]?.k, 0);
+  w.redSpell(false);
+  assert.equal(top.k, 2);
+  assert.equal(frozen.k, 3);
+  assert.equal(w.a[C]?.k, 3);
+  assert.equal(w.powers.length, 0);
+  w.redSpell(true);
+  const burst = w.land({ cells: [tile(1, true)], diamond: false }, 0, 0);
+  assert.equal(burst.hits.length, 4);
+  w.redSpell(false);
+  assert.equal(w.count(), 0);
+}
+console.log(
+  "PASS gambler gravity, replacement, thaw, forecast, repeat and crash",
+);

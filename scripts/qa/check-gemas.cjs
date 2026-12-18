@@ -45,7 +45,7 @@ async function scenario({ level, mode }) {
   const box = canvas.getBoundingClientRect();
   canvas.setPointerCapture = () => {};
   function snap(id) {
-    if (![1, 6, 10].includes(level) || shots[id]) return;
+    if (![1, 5, 6, 10].includes(level) || shots[id]) return;
     g.setTransform(e.scale * e.dpr, 0, 0, e.scale * e.dpr, 0, 0);
     s.draw(g);
     shots[id] = canvas.toDataURL("image/jpeg", 0.87).split(",")[1];
@@ -118,6 +118,67 @@ async function scenario({ level, mode }) {
     );
   };
   const top = (j) => d().self.surface(j);
+  if (mode === "pulse") {
+    const { self, cpu } = d();
+    // Force the rival's last defense, then test the final delivery clock.
+    cpu.overflow = true;
+    tick(1);
+    cpu.overflow = true;
+    tick(1);
+    check(d().closing, "final delivery");
+    tap(90, 866);
+    self.a[54] = { ...self.a[0] };
+    tick(1);
+    check(d().second > 9.9 && heard.includes("¡Respira!"), "breathing cue");
+    self.trim(3);
+    tap(333, 444);
+    check(!d().beats, "early input");
+    for (let j = 1; j <= 5; j++) {
+      until(() => Math.abs(d().beatAt + 0.8 - d().clock) < 0.07, 160);
+      if (j === 2) snap("heartbeat");
+      const before = d().second;
+      tap(333, 444);
+      tap(333, 444);
+      check(d().beats === Math.min(4, j), "one tap per beat");
+      check(
+        Math.abs(d().second - before - (j <= 4 ? 1.25 : 0)) < 0.001,
+        "extension",
+      );
+      if (j <= 4)
+        check(heard.at(-1) === (j % 2 ? "uno" : "dos"), "spoken rhythm");
+    }
+    until(() => !d().second);
+    check(d().clock >= 14.95 && d().clock < 15.3, "recovery expiry");
+    self.a[54] = { ...self.a[0] };
+    tick(1);
+    check(!d().second && c.progress === 0, "once only, no credit");
+    return { shots, seconds: d().clock, beats: d().beats };
+  }
+  if (mode === "red") {
+    const { cpu } = d();
+    cpu.meter = 12;
+    until(() => d().mutation > 0);
+    const start = d().clock;
+    check(heard.includes("¡Ahora todo es rojo!"), "red cue");
+    check(
+      cpu.a.some((t) => t?.originalColor > 0) &&
+        cpu.a.every((t) => !t || t.ttl || !t.k),
+      "red well",
+    );
+    snap("red");
+    const moved = cpu.a.find((t) => t?.originalColor > 0);
+    const original = moved.originalColor;
+    cpu.a.fill(null);
+    cpu.a[6] = moved;
+    cpu.fuse();
+    cpu.settle();
+    until(() => !d().mutation);
+    check(
+      Math.abs(d().clock - start - 3) < 0.1 && moved.k === original,
+      "spell expiry",
+    );
+    return { shots, seconds: d().clock - start };
+  }
   if (mode === "intercept") {
     // Supply an ordinary pair and an incoming staircase. Use only the live
     // controls to charge and drop the pair under it before impact.
@@ -458,9 +519,10 @@ async function scenario({ level, mode }) {
       });
       for (const mode of (
         process.env.MODES ||
-        "intercept,reflect,unmatched,risk,keys,hold,charge,split,sprint,rescue,fail,ladder,replay,finish"
+        "red,pulse,intercept,reflect,unmatched,risk,keys,hold,charge,split,sprint,rescue,fail,ladder,replay,finish"
       ).split(",")) {
         for (let level = 1; level <= 10; level++) {
+          if (mode === "red" && level !== 5) continue;
           const { shots, ...result } = await p.evaluate(scenario, {
             level,
             mode,

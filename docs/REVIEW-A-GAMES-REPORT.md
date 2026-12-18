@@ -56,6 +56,14 @@ The first combined run after the flood changes produced an IndexSizeError on lev
 
 The charge is now bounded. Changing weapons, boarding and destroying a module drop the pending lock. The lift never spends the rocket. Existing Spanish ammunition cues and recoil remain. No new spoken lines. The 21 physics checks include all ten lift transitions, an obstructed launch, boarding, replacement and fast taps. Both browsers ran 140 scenarios across ten levels. The real-time run finished 7/7 with three lives in 72 seconds. Eight level three replays drew 7,331 frames at five-step intervals with no rendering error.
 
+### Gemas · recovery and the red spell
+
+Batch 150 items 6 and 7 and batch 225 item 8. The gambler restored colors by position, so falling crystals could inherit another crystal’s color. Each crystal now carries its own original color through falls, thaws and repeat spells. The red countdown gives the player three seconds to exploit the color change.
+
+The recovery pad accepts a timed tap even during a drop. Four dots track the four extensions. The falling speed drops by 20% for ten seconds under the longer recovery rule. The multiplier drains once a second. The double heartbeat replaces the duel melody while leaving speech available. The clock runs through the final delivery after a knockout. No new spoken lines.
+
+This Gemas-only follow-up came after the collection run. All 302 browser scenarios and 60 new campaigns passed. Twenty controlled recoveries verified the four timed extensions, ignored duplicate and early taps, spoken counts, expiration at fifteen game seconds and zero extra Spanish credit. Two level-five scenarios checked the red call and expiry after gravity. The well model separately checked thaw, replacement, clone, repeat and crash behavior. WebKit and Chromium rendered both heartbeat peaks, silence in the gap and silence when muted using offline audio. The real-time bot reached 10/10 with three lives in 38 seconds. Physical phone audio remains untested.
+
 ### Gemas · timed returns
 
 Batch 225 item 10. The opponent already fired distinct shapes. A matching color below an incoming shape did nothing. The new outline uses the same footprint as the landing calculation. Its Spanish shape and color tell the player what to place. Lower the matching gem into position before impact to send the formation back. A reflected strike pays 100 points per incoming gem and preserves the player's shield. Each crystal can reflect once. Frozen, burning and locked crystals cannot reflect. Rescue and fire attacks keep their original mechanics.

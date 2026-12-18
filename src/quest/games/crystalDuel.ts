@@ -1,3 +1,4 @@
+import { crystalPulse } from "./crystalPulse";
 import {
   Well,
   C,
@@ -155,6 +156,8 @@ export function crystalDuel(c: GameCtx) {
     beats = 0,
     beatAt = 0,
     heartbeat = 0,
+    drain = 0,
+    melody = 0,
     save = true,
     deadline = 0;
   let closing = false,
@@ -169,8 +172,7 @@ export function crystalDuel(c: GameCtx) {
     torch = 0,
     smoke = 0,
     mutation = 0,
-    mutationTime = 0,
-    copy: number[] = [];
+    mutationTime = 0;
   let march = 0,
     enemyMarch = 0,
     side = 0,
@@ -328,8 +330,8 @@ export function crystalDuel(c: GameCtx) {
       mutationTime =
       combo =
         0;
+    melody = 0;
     held = -1;
-    copy = [];
     hold = undefined;
     closing = false;
     rivalSave = wind = save = true;
@@ -584,9 +586,7 @@ export function crystalDuel(c: GameCtx) {
     if (level === 3) send(0, "tower", 4, ri(4), 2);
     if (level === 4) {
       mutation = 3;
-      copy = cpu.a.map((a) => a?.k ?? -1);
-      for (const a of cpu.a) if (a && !a.ttl) a.k = 0;
-      cpu.fuse();
+      cpu.redSpell(true);
     }
     if (level === 5) send(0, "fire", C, 0);
     if (level === 6) smoke = 3;
@@ -832,8 +832,21 @@ export function crystalDuel(c: GameCtx) {
     glow = 0.6;
     c.sfx("win");
   }
+  const pulse = crystalPulse();
   function down(p: Pt) {
     if (ended || c.over) return;
+    pulse.arm();
+    if (
+      second > 0 &&
+      phase === "play" &&
+      p.x > 239 &&
+      p.x < 482 &&
+      p.y >= 389 &&
+      p.y <= 512
+    ) {
+      beat();
+      return;
+    }
     if (pause > 0) {
       if (phase === "play" && p.y > 665 && p.y < 750 && p.x > 244 && p.x < 476)
         spend();
@@ -936,8 +949,7 @@ export function crystalDuel(c: GameCtx) {
       return;
     }
     if (a > 239 && a < 482 && h >= 365 && h <= 519) {
-      if (second > 0) beat();
-      else store();
+      if (second <= 0) store();
       return;
     }
     if (a <= 240 && h >= 280) {
@@ -981,6 +993,38 @@ export function crystalDuel(c: GameCtx) {
         return;
       }
     } else {
+      if (mutation > 0 && (mutation -= dt) <= 0) {
+        mutation = 0;
+        cpu.redSpell(false);
+      }
+      // Keep recovery on the play clock even during the final delivery.
+      if (self.height() >= 10 && self.height() < H && !self.overflow && wind) {
+        wind = false;
+        second = 10;
+        drain = 1;
+        heartbeat = 0;
+        beatAt = clock;
+        beats = 0;
+        alert(T.duelBreathe);
+      }
+      if (second > 0) {
+        second = Math.max(0, second - dt);
+        drain -= dt;
+        if (drain < 1e-8) {
+          drain += 1;
+          multi = Math.max(1, multi - 1);
+        }
+        heartbeat -= dt;
+        if (heartbeat <= 0) {
+          heartbeat += 0.8;
+          pulse.play(true);
+        }
+        if (clock - beatAt > 1.06) beatAt += 0.8;
+        melody = 0.4;
+      } else if ((melody -= dt) <= 0) {
+        melody += 0.8;
+        pulse.play(false);
+      }
       // A knockout can precede the final Spanish delivery. Bank the duel,
       // keep the player's well live and finish on a charged landing.
       if (closing) {
@@ -1031,24 +1075,6 @@ export function crystalDuel(c: GameCtx) {
         alert(T.duelNear);
       }
       if (cpu.height() < H - 3) danger = false;
-      if (self.height() >= 10 && wind) {
-        wind = false;
-        second = 10;
-        heartbeat = 0;
-        beatAt = clock;
-        beats = 0;
-        alert(T.duelBreathe);
-      }
-      if (second > 0) {
-        second -= dt;
-        heartbeat -= dt;
-        if (heartbeat <= 0) {
-          heartbeat = 0.8;
-          multi = Math.max(1, multi - 1);
-          c.sfx("tick");
-        }
-        if (clock - beatAt > 1.06) beatAt += 0.8;
-      }
       if (march > 0 && (march -= dt) <= 0) {
         // Capture their incoming pair and leave a blocking column on the named side.
         const stolen = enemy;
@@ -1077,18 +1103,12 @@ export function crystalDuel(c: GameCtx) {
           torch = 1;
         }
       }
-      if (mutation > 0 && (mutation -= dt) <= 0) {
-        cpu.a.forEach((t, i) => {
-          if (t && copy[i] >= 0) t.k = copy[i];
-        });
-        cpu.fuse();
-      }
       mutationTime += dt;
       if (mutationTime > 3) {
         mutationTime = 0;
         for (const b of [self, cpu]) {
           const p = b.powers[0];
-          if (!p || p.n < 4) continue;
+          if ((b === cpu && mutation > 0) || !p || p.n < 4) continue;
           const col = ri(C),
             k = ri(4);
           for (let j = col; j < C * H; j += C) {
@@ -1499,6 +1519,7 @@ export function crystalDuel(c: GameCtx) {
       }
     },
     dir(d) {
+      pulse.arm();
       if (
         ended ||
         pause > 0 ||
@@ -1511,9 +1532,13 @@ export function crystalDuel(c: GameCtx) {
       else fire();
     },
     act() {
+      pulse.arm();
       if (!ended && pause <= 0) fire();
     },
-    destroy: off,
+    destroy() {
+      off();
+      pulse.close();
+    },
     solve,
     hint() {
       slow = 4;

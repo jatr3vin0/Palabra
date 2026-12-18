@@ -484,13 +484,31 @@ export function duelPainter(look: Look) {
       v.unlocked && !v.recalled ? mint : paper,
       130,
     );
-    text(g, rivals[level], 615, 214, 20, paper, 167);
+    if (v.mutation > 0) {
+      slab(g, 532, 189, 166, 49, "#951d42", 12);
+      text(
+        g,
+        hues[0] + " · " + Math.ceil(v.mutation) + " s",
+        615,
+        210,
+        23,
+        paper,
+        150,
+      );
+      line(g, 545, 230, 545 + (140 * v.mutation) / 3, 230, gold, 4);
+    } else text(g, rivals[level], 615, 214, 20, paper, 167);
     slab(g, 244, 389, 232, 123, dark, 17);
     if (v.second > 0) {
-      const radius = 22 + 22 * Math.abs(0.8 - v.heartbeat);
-      oval(g, 360, 450, radius, radius, "#eb4260");
-      text(g, T.duelBreathe, 360, 426, 26);
-      text(g, "♥  " + Math.ceil(v.second) + " s", 360, 477, 24, paper);
+      const age = 0.8 - v.heartbeat;
+      const radius =
+        28 + 10 * Math.max(0, 1 - 7 * Math.min(age, Math.abs(age - 0.185)));
+      const ready = Math.abs(v.beatAt + 0.8 - v.clock) < 0.26 && v.beats < 4;
+      oval(g, 295, 448, radius, radius, ready ? mint : "#9e304d");
+      text(g, "♥", 295, 449, 34, ready ? dark : paper);
+      text(g, T.duelBreathe, 401, 420, 25, paper, 135);
+      text(g, Math.ceil(v.second) + " s", 402, 453, 27, gold);
+      for (let j = 0; j < 4; j++)
+        oval(g, 358 + j * 29, 486, 8, 8, j < v.beats ? mint : "#465272");
     } else {
       text(g, T.duelHold + " +1", 300, 410, 17, gold, 107);
       text(g, "Siguiente", 419, 410, 17, mint, 105);

@@ -11,6 +11,7 @@ export type Tile = {
   fire: boolean;
   fracture: boolean;
   reflected?: boolean;
+  originalColor?: number;
 };
 export const tile = (k: number, crash = false): Tile => ({
   k,
@@ -99,10 +100,33 @@ export class Well {
     for (const t of this.a) if (t) n++;
     return n;
   }
+  private red = false;
+  private tint(t: Tile) {
+    if (!this.red || t.ttl) return;
+    t.originalColor ??= t.k;
+    t.k = 0;
+  }
+  redSpell(active: boolean) {
+    this.red = active;
+    for (const t of this.a) {
+      if (!t) continue;
+      if (active) this.tint(t);
+      else if (t.originalColor !== undefined) {
+        t.k = t.originalColor;
+        t.originalColor = undefined;
+      }
+    }
+    this.fuse();
+    if (!active) {
+      this.settle();
+      this.fuse();
+    }
+  }
   clone() {
     const b = new Well(this.cap);
     b.a = this.a.map((t) => (t ? { ...t } : null));
     b.powers = this.powers.slice();
+    b.red = this.red;
     b.trapped = this.trapped;
     b.serial = this.serial;
     return b;
@@ -199,6 +223,7 @@ export class Well {
         if (j + side === id) {
           b.lock = 0;
           b.ttl = 0;
+          this.tint(b);
           b.slab = 0;
           w.rescue = j % C;
         }
@@ -242,6 +267,7 @@ export class Well {
         t.ttl--;
         if (t.ttl <= 5 && (w.thaw < 0 || t.ttl < w.thaw)) w.thaw = t.ttl;
         if (!t.ttl) {
+          this.tint(t);
           t.slab = 0;
           if (t.lock) {
             w.missed++;
@@ -272,7 +298,11 @@ export class Well {
           if (a?.k === declare && !a.ttl) hits.add(i);
         });
         this.breakSet(hits, w);
-      } else this.a[base * C + x] = tile(d.cells[0].k);
+      } else {
+        const gem = tile(d.cells[0].k);
+        this.tint(gem);
+        this.a[base * C + x] = gem;
+      }
     } else {
       for (let j = 0; j < os.length; j++) {
         const t = { ...d.cells[j] };
@@ -280,6 +310,7 @@ export class Well {
           t.ttl = 3;
           this.trapped = false;
         }
+        this.tint(t);
         this.a[base * C + x + os[j]] = t;
       }
       this.settle();
