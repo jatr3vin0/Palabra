@@ -784,3 +784,14 @@ Four islands combine climbing, patrols, rising water and a moving weak point. Th
 A collapsed arc reveals a waterfall door. Enter to chase three called colors for escalating coins and a spring. Island hazards pause in the vault. A missed gem now repeats, carries up the route and must be cleared before the final summit. Kept the timed tide, climbing arcs and moving weak point. Added visible hazard names and a call for the shortcut crab.
 
 Reused El cangrejo and ¡Cuidado! with no new spoken lines. Four additional level-one and level-ten routes entered the room, reached all three colors, exited and won. The checks also include seven fixtures with 100 mixed climbs, 60 campaigns, 100 pointer cases, three preview sizes and the fresh 3/3 bot in 60 seconds. Timing and discoverability still need human play.
+
+### Las Piedras del Pantano pre-change audit
+
+The jump uses an instantaneous sine offset, mirrored by straight reeds. There is no advance signal for a stronger gust. A skipped beacon clears the call, a wrong landing can leave it behind, and reaching the bank finishes below quota. A late tilt and an expired timer can also invoke two splashes. Check advance telegraph, curved flight, timing, fail and replay, checkpoints, frog load, dragonfly and end quota.
+
+### Las Piedras del Pantano results
+
+The reeds bend ahead of strong wind. A countdown, spoken direction when the radio is free, and curved guide use the same forecast as the flight. A wrong landing costs one life and retries at takeoff. Skipping the order gives no credit. Added progressive cracks, moving frog and dragonfly sprites, a single splash path and a final quota check. Kept the charge meter, combo shield and gas choices.
+
+Reused Viento a la derecha and Viento a la izquierda. No new lines. Seven fixture groups including 100 mixed crossings, 60 campaigns, 100 pointer cases, three real-clock pointer simulations and a fresh 3/3 bot in 54 seconds passed. Touch timing still needs a physical device.
+One first pass flagged an unidentified DIV covering three sampled inputs in portrait at level 1. The identical seed cleared on replay with element diagnostics. Retain as an intermittent startup risk.

@@ -16,10 +16,24 @@ export const piedras: GameDef = {
     es: "Apunta, mantén y suelta. Las piedras nombradas guardan tu avance.",
     en: "Aim, hold and release. Named stones save your progress.",
   },
-  make: (c) => guided(c,"piedras",()=>rapids(c, true)),
+  make: (c) => guided(c, "piedras", () => rapids(c, true)),
 };
-type Rock = { n: number; lane: number; h: number; base: number; amp: number; bank: boolean };
-function label(g: G, t: string, x: number, y: number, size = 27, col = "#fff9e1") {
+type Rock = {
+  n: number;
+  lane: number;
+  h: number;
+  base: number;
+  amp: number;
+  bank: boolean;
+};
+function label(
+  g: G,
+  t: string,
+  x: number,
+  y: number,
+  size = 27,
+  col = "#fff9e1",
+) {
   g.font = "900 " + size + "px system-ui";
   g.textAlign = "center";
   g.textBaseline = "middle";
@@ -35,7 +49,11 @@ export function rapids(c: GameCtx, radio = false) {
   let height = 0;
   for (let n = 0; n <= end; n++) {
     const bank = n % 10 === 0;
-    if (n) height += n % 4 === 1 ? 148 : 169 + Math.floor((40 * (1 + Math.sin(n * 11 + level))) / 2);
+    if (n)
+      height +=
+        n % 4 === 1
+          ? 148
+          : 169 + Math.floor((40 * (1 + Math.sin(n * 11 + level))) / 2);
     rows.push(
       (bank ? [0] : [0, 1]).map((lane) => ({
         n,
@@ -68,14 +86,66 @@ export function rapids(c: GameCtx, radio = false) {
   let call: Round | undefined,
     beacon = 0,
     checkpoint = rock,
-    grip = 0, weak = -1;
+    grip = 0,
+    weak = -1;
   let gust = 0,
     poison = 0,
     streak = 0,
     shield = false,
     soft = 0,
     frog = false;
-  const wind = () => (rock.n > 1 ? Math.sin(rock.n + t * 0.8) * 42 : 0);
+  let breeze = 0,
+    forecasted = false,
+    drift = 0;
+  const direction = () => ((rock.n + level) % 2 ? 1 : -1);
+  const forecast = () => rock.n > 1 && breeze < 0.82;
+  const wind = () =>
+    rock.n < 2
+      ? 0
+      : direction() *
+        (9 +
+          Math.min(1, Math.max(0, (breeze - 0.82) * 3.6)) *
+            Math.max(0, Math.min(1, (2.4 - breeze) * 2.1)) *
+            (37 + level * 1.3));
+  function reeds(g: G) {
+    const dir = direction(),
+      force = wind();
+    for (let j = 0; j < 6; j++) {
+      const a = dir > 0 ? 39 + j * 12 : 681 - j * 12;
+      const bend =
+        force + (forecast() ? dir * 16 : 0) + 4 * Math.sin(t * 7 + j);
+      const tip = 761 + Math.abs(bend) * 0.3 + (j % 3) * 8;
+      line(g, a, 873, a + bend * 0.2, 815, "#78a751", 5);
+      line(g, a + bend * 0.2, 815, a + bend, tip, "#a9df6f", 4);
+      line(g, a + bend, tip, a + bend * 1.23, tip - 15, "#ffd986", 8);
+    }
+    if (rock.n <= 1) return;
+    slab(g, 245, 829, 230, 52, forecast() ? "#784622" : "#153751");
+    label(
+      g,
+      (dir > 0 ? "Viento →" : "← Viento") +
+        (forecast() ? " " + (0.82 - breeze).toFixed(1) : ""),
+      360,
+      855,
+      23,
+      "#fff6b1",
+    );
+    if (!forecast() && Math.abs(force) > 24) {
+      for (let j = 0; j < 7; j++) {
+        const u = ((t * 464 + j * 147) % 820) - 50,
+          v = 312 + j * 61;
+        line(
+          g,
+          dir > 0 ? u : 720 - u,
+          v,
+          (dir > 0 ? u : 720 - u) + force,
+          v - 4,
+          "#defaffaa",
+          4,
+        );
+      }
+    }
+  }
   const tilt = (a: Rock) => !a.bank && a.n % 5 === 2;
   const bug = () => rock.n % 10 === 8 && !call;
   const mirror = (u: number) => (poison > 0 ? 720 - u : u);
@@ -84,21 +154,6 @@ export function rapids(c: GameCtx, radio = false) {
     if (a.bank) {
       checkpoint = a;
       home = a.n;
-    }
-    if (call && a.n >= beacon) {
-      if (a.n === beacon) {
-        const w = call.target,
-          ok = w === call.options[a.lane];
-        c.answer(ok, x, 788, undefined, true);
-        c.setPrompt({ say: w.es, es: w.es, en: w.en, emoji: w.emoji });
-        if (ok) {
-          grip = 8;
-        checkpoint = a;
-          home = a.n;
-          c.sfx("good");
-        } else weak = a.n;
-      }
-      call = undefined;
     }
     if (
       !call &&
@@ -111,9 +166,13 @@ export function rapids(c: GameCtx, radio = false) {
       call = c.round(2);
     }
   }
-  const px = (a: Rock, time: number) => a.base + a.amp * Math.sin(a.n * 1.82 + level + time * (a.lane ? 1.4 : -1.18));
-  const fragile = (a: Rock) => !a.bank && a.n % 3 === 0 && a.lane === (a.n / 3 + level) % 2;
-  const life = () => (grip>0 ? 3 : 0) + (weak === rock.n || fragile(rock) ? 1.9 : normal());
+  const px = (a: Rock, time: number) =>
+    a.base +
+    a.amp * Math.sin(a.n * 1.82 + level + time * (a.lane ? 1.4 : -1.18));
+  const fragile = (a: Rock) =>
+    !a.bank && a.n % 3 === 0 && a.lane === (a.n / 3 + level) % 2;
+  const life = () =>
+    (grip > 0 ? 3 : 0) + (weak === rock.n || fragile(rock) ? 1.9 : normal());
   const normal = () => Math.max(2.8, 5.5 - level * 0.17 - rock.n * 0.036);
   const radius = (a: Rock) => (a.bank ? 290 : 87 - level * 2);
   const dy = (a: Rock) => (a.bank ? 62 : 49 - level * 0.8);
@@ -131,6 +190,7 @@ export function rapids(c: GameCtx, radio = false) {
     ox = x;
     oh = h;
     gust = wind();
+    drift = 0;
     tx = guide() + gust;
     th = h + power;
     if (bug() && Math.abs(tx - 360) < 54 && power > 120) {
@@ -139,7 +199,7 @@ export function rapids(c: GameCtx, radio = false) {
       c.extraCoins += 2;
       c.sfx("good");
     }
-    if (rock.n % 5 === 3 && Math.abs(tx - 360) < 72) {
+    if (rock.n % 5 === 3 && !bug() && Math.abs(tx - 360) < 72) {
       if (tx < 360) {
         th += 106;
         tx = px(rows[rock.n + 1][0], t + air);
@@ -167,7 +227,42 @@ export function rapids(c: GameCtx, radio = false) {
   function land() {
     for (let n = rock.n + 1; n <= end; n++)
       for (const a of rows[n]) {
-        if (((x - px(a, t)) / radius(a)) ** 2 + ((h - a.h) / dy(a)) ** 2 > 1) continue;
+        if (((x - px(a, t)) / radius(a)) ** 2 + ((h - a.h) / dy(a)) ** 2 > 1)
+          continue;
+        if (call && n >= beacon) {
+          const w = call.target;
+          const ok = n === beacon && call.options[a.lane] === w;
+          if (n === beacon) c.answer(ok, x, 788, w, true);
+          c.setPrompt({ say: w.es, es: w.es, en: w.en, emoji: w.emoji });
+          if (!ok) {
+            // Bounce to the takeoff stone. A jump over the order is ungraded.
+            if (n === beacon) call = c.round(2);
+            else c.say(w.es);
+            weak = rock.n;
+            age = streak = breeze = 0;
+            forecasted = false;
+            h = rock.h;
+            x = aim = px(rock, t);
+            power = 148;
+            c.fx.burst(x, 803, "#ff775b", 21);
+            c.sfx("bad");
+            return;
+          }
+          grip = 8;
+          checkpoint = a;
+          home = n;
+          call = undefined;
+          c.sfx("good");
+        }
+        if (radio && n === end && c.progress < c.goal) {
+          rock = rows[end - 2][0];
+          h = rock.h;
+          x = aim = px(rock, t);
+          age = breeze = 0;
+          beacon = end - 1;
+          call = c.round(2);
+          return;
+        }
         soft = Math.abs(h - a.h) < 18 ? 1.1 : 0;
         if (soft && Math.abs(x - px(a, t)) < 35) {
           c.extraCoins += Math.min(4, ++streak);
@@ -182,7 +277,8 @@ export function rapids(c: GameCtx, radio = false) {
         rock = a;
         if (radio && frog) c.say(T.leafR);
         if (radio && bug()) c.say(T.dragonR);
-        age = 0;
+        age = breeze = 0;
+        forecasted = false;
         landed++;
         h = a.h;
         x = a.bank ? x : px(a, t);
@@ -209,6 +305,9 @@ export function rapids(c: GameCtx, radio = false) {
       wet = Math.max(0, wet - dt);
       if (!wet) {
         rock = radio ? checkpoint : rows[home][0];
+        frog = rock.n % 10 === 5;
+        breeze = 0;
+        forecasted = false;
         view = h = rock.h;
         x = aim = px(rock, t);
         age = 0;
@@ -218,23 +317,48 @@ export function rapids(c: GameCtx, radio = false) {
     }
     if (flight) {
       flight = Math.min(1, flight + dt / air);
-      x = ox + (tx - ox) * flight;
+      drift = gust * flight * flight;
+      x = ox + (tx - gust - ox) * flight + drift;
       h = oh + (th - oh) * flight;
       if (flight === 1) {
         flight = 0;
         land();
       }
     } else {
+      breeze += dt;
+      if (breeze > 3) {
+        breeze -= 3;
+        forecasted = false;
+      }
+      if (forecast() && !forecasted) {
+        forecasted = true;
+        if (radio && !call) c.say(direction() > 0 ? T.windRightH : T.windLeftH);
+      }
       if (!rock.bank) {
         age += dt * (frog ? 1.65 : soft > 0 ? 0.55 : 1);
-        x = px(rock, t) + (tilt(rock) ? (rock.lane ? 1 : -1) * Math.min(114, age ** 2 * 17) : 0);
+        x =
+          px(rock, t) +
+          (tilt(rock)
+            ? (rock.lane ? 1 : -1) * Math.min(114, age ** 2 * 17)
+            : 0);
         if (tilt(rock) && age > 2.28 && rock !== checkpoint) splash();
-        if (rock !== checkpoint && age > life()) splash();
+        else if (rock !== checkpoint && age > life()) splash();
       }
       if (charging) power = 56 + ((power - 56 + dt * 237) % 313);
       else {
-        aim = clamp(aim + dt * (poison > 0 ? -350 : 350) * (+c.held("right") - +c.held("left")), 30, 690);
-        power = clamp(power + dt * 190 * (+c.held("up") - +c.held("down")), 55, 368);
+        aim = clamp(
+          aim +
+            dt *
+              (poison > 0 ? -350 : 350) *
+              (+c.held("right") - +c.held("left")),
+          30,
+          690,
+        );
+        power = clamp(
+          power + dt * 190 * (+c.held("up") - +c.held("down")),
+          55,
+          368,
+        );
       }
     }
     view += Math.min(1, dt * 7) * (h - view);
@@ -277,16 +401,69 @@ export function rapids(c: GameCtx, radio = false) {
           oval(g, u, v, r, 48, "#97b4aa");
           oval(g, u - 9, v - 10, r * 0.8, 30, "#c3d4bd");
           if (tilt(a)) {
-            line(g, u - 56, v - 9, u + 56, v - 9 + (rock === a ? age * 10 : 2), "#f7ffff", 5);
+            line(
+              g,
+              u - 56,
+              v - 9,
+              u + 56,
+              v - 9 + (rock === a ? age * 10 : 2),
+              "#f7ffff",
+              5,
+            );
             label(g, "resbala", u, v + 24, 19, "#195973");
           }
           if (fragile(a)) {
             line(g, u - 28, v - 37, u + 6, v - 5, "#894936", 8);
-            line(g, u + 6, v - 5, u - 8, v + 11, "#894936", 8);
-            line(g, u - 8, v + 11, u + 27, v + 39, "#894936", 8);
+            const f = a === rock ? clamp(age / 1.9, 0, 1) : 0;
+            if (f > 0) {
+              const split = Math.min(1, f * 2);
+              line(
+                g,
+                u + 6,
+                v - 5,
+                u + 6 - 14 * split,
+                v - 5 + 16 * split,
+                "#894936",
+                8,
+              );
+              line(
+                g,
+                u + 6,
+                v - 5,
+                u + 6 + 41 * f,
+                v - 5 - 27 * f,
+                "#894936",
+                4,
+              );
+              if (f > 0.5) {
+                const spread = 2 * f - 1;
+                line(
+                  g,
+                  u - 8,
+                  v + 11,
+                  u - 8 + 35 * spread,
+                  v + 11 + 28 * spread,
+                  "#894936",
+                  8,
+                );
+                line(
+                  g,
+                  u - 8,
+                  v + 11,
+                  u - 8 - 47 * spread,
+                  v + 11 + 12 * spread,
+                  "#894936",
+                  5,
+                );
+              }
+            }
             label(
               g,
-              a === rock ? [T.chargeThree, T.chargeTwo, T.chargeOne][Math.min(2, Math.floor(age / 0.63))] : "!",
+              a === rock
+                ? [T.chargeThree, T.chargeTwo, T.chargeOne][
+                    Math.min(2, Math.floor(age / 0.63))
+                  ]
+                : "!",
               u + 28,
               v,
               21,
@@ -295,27 +472,64 @@ export function rapids(c: GameCtx, radio = false) {
           }
           if (call && a.n === beacon) {
             const w = call.options[a.lane];
-            c.item(g, w, call.mode, u, v, 85, { hl: +(c.hintOn && w === call.target) });
+            c.item(g, w, call.mode, u, v, 85, {
+              hl: +(c.hintOn && w === call.target),
+            });
           }
           if (a === checkpoint) label(g, "⚑", u - 49, v - 32, 32, "#ffce68");
           if (a === rock && a !== checkpoint && !flight)
-            ring(g, u, v, 55, life() - age < 1.7 ? "#ff674e" : "#ffda65", 1 - age / life());
+            ring(
+              g,
+              u,
+              v,
+              55,
+              life() - age < 1.7 ? "#ff674e" : "#ffda65",
+              1 - age / life(),
+            );
         }
       }
     const v = 803 - h + view;
     if (!flight && !wet) {
       const u = guide() + wind();
       if (frog) {
-        label(g, "🐸", x + 38, v, 37);
+        const b = v - 14 - Math.max(0, 1 - age * 2) * 58;
+        oval(g, x + 38, b, 24, 15, "#468637");
+        for (const j of [-1, 1]) {
+          oval(g, x + 38 + 10 * j, b - 12, 8, 9, "#eaffbc");
+          oval(g, x + 38 + 10 * j, b - 13, 4, 5, "#133643");
+        }
+        line(g, x + 29, b + 5, x + 47, b + 5, "#264427", 3);
         label(g, "🍃", px(rows[rock.n + 1][0], t), v - 160, 30);
       }
-      if (bug()) label(g, "🪰 " + T.dragonR, 360, v - 171, 23);
+      if (bug()) {
+        const b = v - 128 + Math.sin(t * 4) * 7;
+        for (const j of [-1, 1])
+          oval(
+            g,
+            360 + 17 * j,
+            b,
+            18,
+            6 + Math.abs(Math.sin(t * 23)) * 6,
+            "#abfff9",
+          );
+        oval(g, 360, b + 7, 6, 21, "#186ea4");
+        oval(g, 360, b - 9, 10, 10, "#fee16c");
+        label(g, T.dragonR, 360, v - 171, 23);
+      }
       if (rock.n % 5 === 3) {
         label(g, "🟢 sube", 318, v - 86, 18);
         label(g, "🟣 veneno", 417, v - 86, 18);
       }
-      for (let j = 0; j < 4; j++) line(g, 66 + j * 11, 860, 66 + j * 11 + wind(), 769, "#a9e082", 5);
-      for (let i = 1; i <= 9; i++) oval(g, x + ((u - x) * i) / 10, v - (power * i) / 10, 5, 5, "#fff8cc");
+      reeds(g);
+      for (let i = 1; i <= 9; i++)
+        oval(
+          g,
+          x + ((guide() - x) * i) / 10 + wind() * (i / 10) ** 2,
+          v - (power * i) / 10,
+          5,
+          5,
+          "#fff8cc",
+        );
       ring(g, u, v - power, 24, "#ffec67");
       line(g, u - 15, v - power, u + 15, v - power, "#fff", 4);
       line(g, u, v - power - 15, u, v - power + 15, "#fff", 4);
@@ -337,14 +551,23 @@ export function rapids(c: GameCtx, radio = false) {
     }
     label(
       g,
-      poison > 0 ? "veneno" : (wind() > 0 ? "viento →" : "← viento") + " ×" + streak + (shield ? " ◈" : ""),
+      poison > 0
+        ? "veneno"
+        : (wind() > 0 ? "viento →" : "← viento") +
+            " ×" +
+            streak +
+            (shield ? " ◈" : ""),
       360,
       182,
       21,
     );
     if (wet) label(g, "↶  ◆ " + home, 360, 867, 37);
   }
-  onSurge(c, () => { poison=0; weak=-1; grip=12; });
+  onSurge(c, () => {
+    poison = 0;
+    weak = -1;
+    grip = 12;
+  });
   return {
     draw,
     update,
@@ -362,11 +585,51 @@ export function rapids(c: GameCtx, radio = false) {
     dir(d: Dir) {
       if (!flight && !wet) {
         if (d === "right" || d === "left")
-          aim = clamp(aim + (poison > 0 ? -1 : 1) * (d === "right" ? 34 : -34), 30, 690);
+          aim = clamp(
+            aim + (poison > 0 ? -1 : 1) * (d === "right" ? 34 : -34),
+            30,
+            690,
+          );
         else power = clamp(power + (d === "up" ? 17 : -17), 55, 368);
       }
     },
+    hint() {
+      c.hintOn = true;
+      c.assisted = true;
+    },
     act: launch,
-    dbg: () => ({ gapText: Math.max(0,end-rock.n)+" stones left", rock, beacon, weak, x, h, aim, power, home, jumps, landed, wet, flight, ox, oh, age, t }),
+    dbg: () => ({
+      call,
+      streak,
+      soft,
+      shield,
+      charging,
+      tx,
+      th,
+      wind: wind(),
+      forecast: forecast(),
+      gust,
+      breeze,
+      drift,
+      poison,
+      frog,
+      gapText: Math.max(0, end - rock.n) + " stones left",
+      rock,
+      beacon,
+      weak,
+      x,
+      h,
+      aim,
+      power,
+      home,
+      jumps,
+      landed,
+      wet,
+      flight,
+      ox,
+      oh,
+      age,
+      t,
+    }),
   };
 }

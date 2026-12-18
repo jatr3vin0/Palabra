@@ -133,7 +133,7 @@ export const lessons = {
   piedras: [
     "Hold to aim your jump. Release to land on the next stone.",
     "Land on the named stone",
-    "A match saves your checkpoint. Cross the river without falling in.",
+    "Aim against the bending reeds. The countdown warns of wind. Match the stone to save your crossing.",
   ],
   escalada: [
     "Drag to steer each bounce. Touch an edge to wrap to the other side.",
