@@ -41,7 +41,7 @@ function load(path) {
 }
 const { T } = (mods["../spoken"] = load("spoken"));
 const { rescue } = load("games/rope");
-function setup(level = 1, radio = true) {
+function setup(level = 1, radio = true, firstWord) {
   let count = 0;
   const heard = [],
     words = [
@@ -76,7 +76,7 @@ function setup(level = 1, radio = true) {
     setPrompt: noop,
     pool: () => words,
     round(n, { from }) {
-      const target = from[Math.floor(Math.random() * from.length)];
+      const target = from.find(w => w.es === firstWord) ?? from[Math.floor(Math.random() * from.length)];
       return { target, options: [target] };
     },
     answer(ok) {
@@ -129,16 +129,23 @@ test("family persists to blind final bridge", () => {
   assert(c.win);
 });
 test("a lost rope pushes the traveler back until a new letter", () => {
-  const { d, f, tick } = setup();
-  f.choose("T");
-  tick(90);
-  const x = d().walk;
-  f.choose("Z");
-  tick(110);
-  assert(d().walk < x && d().steps === 0);
-  f.choose("A");
-  tick(60);
-  assert(d().walk > 0);
+  // Z is correct in zapato, and T appears twice in trato and contrato.
+  for (const word of ["gato", "zapato", "trato", "contrato"]) {
+    const { d, f, tick } = setup(1, true, word);
+    assert.equal(d().code, word.toUpperCase());
+    f.choose("T");
+    tick(90);
+    const x = d().walk;
+    const steps = d().steps;
+    assert.equal(steps, word.split("t").length - 1);
+    f.choose("B");
+    tick(110);
+    const back = d().walk;
+    assert(back < x && d().steps === steps - 1);
+    f.choose("A");
+    tick(60);
+    assert(d().walk > back);
+  }
 });
 test("rescue economics", () => {
   const { d, f } = setup();
