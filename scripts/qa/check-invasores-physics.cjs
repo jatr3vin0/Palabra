@@ -1,0 +1,230 @@
+// Seed isolated outpost states in the production scene. No live player or save data.
+const fs = require("node:fs"),
+  ts = require("typescript"),
+  assert = require("node:assert/strict");
+const noop = () => {};
+const mods = {
+  "./interrupt": { onInterrupt: () => noop },
+  "./surge": { onSurge: (c, f) => (c.power = f) },
+  "./coach": { cue: noop },
+  "./outpost": {},
+  "./thumbs": { axes: (c) => c.pad },
+  "./field": {
+    retain: (a, keep) => {
+      let n = 0;
+      for (const v of a) if (keep(v)) a[n++] = v;
+      a.length = n;
+    },
+  },
+  "./horizons": {},
+  "../draw": { clamp: (x, a, b) => Math.max(a, Math.min(b, x)) },
+};
+function load(path) {
+  const src = fs.readFileSync("src/quest/" + path + ".ts", "utf8").replace(
+    "dbg: () => ({",
+    `fixture:{fleet,cover,X,Y,pauses,shoot,fireBack,
+  bonus:(n,a)=>{clock=5;shots=n;bounty=a;bolt={x:a,y:207};},
+  strike:(a)=>{bolt={x:X(a),y:Y(a)+5}},
+  last:()=>{fleet.splice(1);},
+  danger:()=>{drop=389;},
+  },dbg:()=>({`,
+  );
+  const out = {};
+  new Function(
+    "exports",
+    "require",
+    ts.transpileModule(src, {
+      compilerOptions: {
+        module: ts.ModuleKind.CommonJS,
+        target: ts.ScriptTarget.ES2022,
+      },
+    }).outputText,
+  )(out, (k) => mods[k]);
+  return out;
+}
+const { T } = (mods["../spoken"] = load("spoken"));
+const { outpost } = load("games/outpost");
+function setup(level = 1, radio = true) {
+  let count = 0;
+  const heard = [],
+    words = ["casa", "pan", "sal", "sol"].map((es, id) => ({ es, id }));
+  const c = {
+    lives: 3,
+    t: 0,
+    pad: { wide: 1, x: 0, y: 0 },
+    score: 30,
+    progress: 0,
+    goal: level < 3 ? 3 : level < 5 ? 5 : 6,
+    wrong: 0,
+    level,
+    speed: 1,
+    extraCoins: 0,
+    ptr: { down: false },
+    held: () => false,
+    fx: { popup: noop, burst: noop },
+    say: (w) => heard.push(w),
+    sfx: noop,
+    setPrompt: noop,
+    round(n) {
+      const target = words[count++ % 4];
+      return {
+        target,
+        options: [target, words[count % 4], words[(count + 1) % 4]],
+        mode: "w2p",
+      };
+    },
+    answer(ok) {
+      if (ok) this.progress++;
+      else {
+        this.wrong++;
+        this.hurt();
+      }
+    },
+    hurt() {
+      if (!--this.lives) this.finish(false);
+    },
+    finish(win) {
+      this.over = true;
+      this.win = win;
+    },
+  };
+  const s = outpost(c, radio),
+    f = s.fixture;
+
+  const tick = (frames) => {
+    for (let j = 0; j < frames && !c.over; j++) {
+      c.t += 1 / 60;
+      s.update(1 / 60);
+    }
+  };
+  return { s, c, f, tick, heard, d: s.dbg };
+}
+function test(name, fn) {
+  fn();
+  console.log("PASS", name);
+}
+test("seventh matching shot pays the jackpot and resets the cycle", () => {
+  for (const [n, x, value] of [
+    [6, 66, 1600],
+    [7, 66, 2500],
+    [8, 66, 1100],
+    [7, 212, 275],
+    [14, 66, 2500],
+  ]) {
+    const { f, tick, d } = setup();
+    f.bonus(n, x);
+    tick(1);
+    assert.equal(d().payout, value);
+    assert.equal(d().perfect, Number(value === 2500));
+  }
+});
+test("captain stalls its column for two beats including descent", () => {
+  const { f, tick, d } = setup();
+  const a = f.fleet.find((v) => v.col === 0 && v.row === 2);
+  f.strike(a);
+  tick(1);
+  const b = f.fleet[0],
+    x = f.X(b),
+    y = f.Y(b);
+  assert.equal(f.pauses[0], 2);
+  f.danger();
+  for (let i = 0; i < 70 && d().beat < 1; i++) tick(1);
+  assert.equal(f.pauses[0], 1);
+  assert.equal(f.X(b), x);
+  assert.equal(f.Y(b), y);
+  for (let i = 0; i < 70 && d().beat < 2; i++) tick(1);
+  assert.equal(f.pauses[0], 0);
+  tick(14);
+  assert.notEqual(f.X(b), x);
+});
+test("wrong parking costs one life until leaving and preserves the word", () => {
+  const { d, s, tick, c } = setup();
+  const w = d().word;
+  tick(280);
+  assert.equal(c.wrong, 1);
+  assert.equal(c.lives, 2);
+  tick(195);
+  assert.equal(c.wrong, 1);
+  assert.equal(d().word, w);
+  s.down({ x: 133, y: 802 });
+  s.up();
+  tick(207);
+  assert.equal(c.progress, 1);
+  assert.equal(d().repairs, 1);
+});
+test("a repair requires three uninterrupted seconds", () => {
+  const { s, tick, d } = setup();
+  s.down({ x: 133, y: 810 });
+  s.up();
+  tick(236);
+  assert(!d().repairs);
+  assert(d().hover > 2.5);
+  s.down({ x: 40, y: 824 });
+  s.up();
+  tick(30);
+  assert.equal(d().hover, 0);
+  s.down({ x: 133, y: 810 });
+  s.up();
+  tick(194);
+  assert.equal(d().repairs, 1);
+});
+test("last survivor waits for outstanding repair orders", () => {
+  const { f, d, tick } = setup();
+  f.last();
+  f.strike(f.fleet[0]);
+  tick(1);
+  assert.equal(d().live, 1);
+});
+test("a marked kill near the danger line buys one row only", () => {
+  const { f, d, tick } = setup();
+  f.danger();
+  f.strike(f.fleet[0]);
+  tick(1);
+  assert(d().repelled);
+  assert.equal(d().drop, 380);
+  f.danger();
+  f.strike(f.fleet[2]);
+  tick(1);
+  assert.equal(d().drop, 389);
+});
+test("hundred mixed patrols repair bunkers and clear both fleets", () => {
+  const failures = [];
+  let seed = 883;
+  const orig = Math.random;
+  try {
+    Math.random = () =>
+      (seed = (1664525 * seed + 1013904223) >>> 0) / 4294967296;
+    for (let l = 1; l <= 10; l++)
+      for (let k = 0; k < 10; k++) {
+        const { c, s, tick, d } = setup(l);
+        let n = 0;
+        c.speed = 0.55 + k * 0.05;
+        c.round = () => {
+          const options = [
+            { es: "sol", id: 1 },
+            { es: "mar", id: 2 },
+            { es: "pan", id: 3 },
+          ];
+          return { options, target: options[(k + 13 * ++n) % 3], mode: "w2p" };
+        };
+        for (let i = 0; i < 5800 && !c.over; i++) {
+          s.solve();
+          tick(3);
+        }
+        if (!c.win || c.wrong || c.progress !== c.goal)
+          failures.push([
+            l,
+            k,
+            c.progress,
+            c.wrong,
+            d().wave,
+            d().target,
+            d().live,
+          ]);
+      }
+  } finally {
+    Math.random = orig;
+  }
+  console.log(failures.length, failures.slice(0, 10));
+  assert.equal(failures.length, 0);
+});
