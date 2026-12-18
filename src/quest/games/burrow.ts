@@ -1,3 +1,4 @@
+import { onInterrupt } from "./interrupt";
 import { horizon } from "./horizons";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
@@ -17,7 +18,7 @@ export const excava: GameDef = {
     es: "Excava, infla las criaturas, rescata al minero y vuelve al ascensor.",
     en: "Dig, inflate creatures, rescue the miner and return to the lift.",
   },
-  make: (c) => guided(c, "excava", () => mine(c, true)),
+  make: (c) => guided(c, "excava", () => mine(c, true), true),
 };
 const W = 9,
   H = 9,
@@ -26,8 +27,10 @@ const W = 9,
   at = (x: number, y: number) => x + y * W;
 const dirs = ["left", "up", "down", "right"],
   arrows = ["←", "↑", "↓", "→"];
+const topRow = 364,
+  pitch = 59;
 const X = (pos: number) => 72 + (pos % W) * S,
-  Y = (pos: number) => 257 + Math.floor(pos / W) * S;
+  Y = (pos: number) => topRow + Math.floor(pos / W) * pitch;
 function adjacent(i: number, d: number) {
   if (
     (d === 0 && i % W === 0) ||
@@ -60,6 +63,7 @@ type Beast = {
   tween: number;
   delay: number;
   anger: number;
+  rage?: number;
   ghost: boolean;
   fire: number;
   fill: number;
@@ -86,6 +90,11 @@ export function mine(c: GameCtx, radio = false) {
     pos = entry,
     prev = entry,
     face = 2,
+    stride = 1,
+    manual = false,
+    pressTime = 0,
+    pendingFood = false,
+    fruitCell = 40,
     walking = 0,
     tap = -1,
     held = -1,
@@ -125,6 +134,7 @@ export function mine(c: GameCtx, radio = false) {
     supply = 0,
     silence = 0,
     bonus = 0;
+  const centers = [40, 39, 41, 31, 49];
   const layers = [T.brAbove, T.middleF, T.brBelow];
   const layer = (i: number) => Math.floor(i / (W * 3));
   let way = -1,
@@ -188,6 +198,7 @@ export function mine(c: GameCtx, radio = false) {
     depth++;
     carrying = false;
     perfect = true;
+    pendingFood = manual = false;
     falls = food = drill = 0;
     gem = -1;
     way = seal = -1;
@@ -253,8 +264,11 @@ export function mine(c: GameCtx, radio = false) {
   function release() {
     if (hook && !hook.gone && hook.fill > 0) {
       hook.anger = 0;
+      hook.rage = 2;
+      c.sfx("bad");
       hook.delay = 0.12;
     }
+    manual = false;
     pumping = false;
     hook = undefined;
     nozzle = 0;
@@ -280,7 +294,13 @@ export function mine(c: GameCtx, radio = false) {
     if (blocked(n)) return;
     prev = pos;
     pos = n;
-    walking = ground[n] ? 0.16 : carrying ? 0.49 : drill > 0 ? 0.115 : 0.245;
+    stride = walking = ground[n]
+      ? 0.16
+      : carrying
+        ? 0.49
+        : drill > 0
+          ? 0.115
+          : 0.245;
     if (pos === seal) {
       seal = -1;
       sealTime = 0;
@@ -324,9 +344,11 @@ export function mine(c: GameCtx, radio = false) {
     }
     return 0;
   }
-  function pump() {
+  function pump(touch = false) {
     if (away || exit || carrying) return;
     held = tap = -1;
+    manual = touch;
+    pressTime = 0;
     pumping = true;
     nozzle = 0.42;
     c.sfx("pop");
@@ -337,9 +359,10 @@ export function mine(c: GameCtx, radio = false) {
     if (!stone && b === tank) {
       hose += 2;
       warn(T.tankExc);
+      c.fx.popup(X(b.pos), Y(b.pos) - 30, "+2 ↔", "#88fff1");
     }
     stone ? crushed++ : popped++;
-    c.fx.burst(X(b.pos), Y(b.pos), stone ? "#ffad55" : "#7dffe1", 19);
+    c.fx.burst(X(b.pos), Y(b.pos), stone ? "#ffad55" : "#7dffe1", 40);
     if (stone) {
       helmet = 1;
       c.extraCoins++;
@@ -347,13 +370,15 @@ export function mine(c: GameCtx, radio = false) {
     c.sfx("good");
     if (hook === b) release();
   }
+  const q = new Int16Array(W * H),
+    first = new Int8Array(W * H);
   function path(start: number, target: number, dig: boolean) {
     if (start === target) return -1;
-    const q = [start],
-      first = new Int16Array(W * H);
+    let tail = 1;
+    q[0] = start;
     first.fill(-1);
     first[start] = 4;
-    for (let k = 0; k < q.length; k++)
+    for (let k = 0; k < tail; k++)
       for (let d = 0; d < 4; d++) {
         const j = adjacent(q[k], d);
         if (j === seal && start !== pos) continue;
@@ -368,7 +393,7 @@ export function mine(c: GameCtx, radio = false) {
           continue;
         first[j] = k ? first[q[k]] : d;
         if (j === target) return first[j];
-        q.push(j);
+        q[tail++] = j;
       }
     return -1;
   }
@@ -387,10 +412,7 @@ export function mine(c: GameCtx, radio = false) {
         if (a.warn <= 0) {
           a.warn = 0;
           a.fall = 0.01;
-          if (++falls === 2) {
-            food = 8;
-            warn(depth % 2 ? T.carrotExc : T.tomatoExc);
-          }
+          if (++falls === 2) pendingFood = true;
         }
       } else {
         a.speed += dt * 815;
@@ -421,18 +443,35 @@ export function mine(c: GameCtx, radio = false) {
     if (c.over) return;
     dt *= c.speed;
     time += dt;
+    if (manual && c.speed > 0) pressTime += dt / c.speed;
     food -= dt;
+    if (pendingFood && silence <= 0 && !away && !exit) {
+      for (const i of centers) {
+        if (i === pos || blocked(i) || !safe(i) || i === gem || i === seal)
+          continue;
+        fruitCell = i;
+        food = 8;
+        pendingFood = false;
+        warn(depth % 2 ? T.carrotExc : T.tomatoExc);
+        c.fx.burst(X(i), Y(i), "#ffdd77", 22);
+        break;
+      }
+    }
     if (seal >= 0 && (sealTime -= dt) <= 0) seal = -1;
     drill -= dt;
-    if (pos === gem) {
+    if (!walking && pos === gem) {
       gem = -1;
-      drill = 8;
+      drill = Math.max(drill, 8);
+      c.fx.burst(X(pos), Y(pos), "#6efbff", 44);
+      c.fx.popup(X(pos), Y(pos), "+3 ◆", "#88fff1");
       c.extraCoins += 3;
       c.sfx("good");
     }
-    if (food > 0 && pos === at(4, 4)) {
+    if (food > 0 && !walking && pos === fruitCell) {
       food = 0;
       points(200);
+      c.fx.burst(X(pos), Y(pos), "#ffcd55", 48);
+      c.fx.popup(X(pos), Y(pos), "+200", "#ffe383");
       helmet = 1;
       c.sfx("good");
     }
@@ -531,6 +570,10 @@ export function mine(c: GameCtx, radio = false) {
       b.fill = Math.max(0, b.fill - dt * 0.46);
       b.tween = Math.max(0, b.tween - dt * 4.5);
       b.anger -= dt;
+      if (b.rage && b.rage > 0) {
+        b.rage -= dt;
+        b.delay -= dt * 0.65;
+      }
       b.delay -= dt;
       if (b.fire > 0) {
         b.fire -= dt;
@@ -568,7 +611,9 @@ export function mine(c: GameCtx, radio = false) {
             b.ghost = !ground[b.pos];
             if (
               carrying &&
-              Math.abs(X(b.pos) - X(pos)) + Math.abs(Y(b.pos) - Y(pos)) < S * 4
+              Math.abs(X(b.pos) - X(pos)) +
+                (Math.abs(Y(b.pos) - Y(pos)) * S) / pitch <
+                S * 4
             )
               warn(
                 [T.escapeLeft, T.jetUp, T.jetDown, T.escapeRight][
@@ -594,6 +639,10 @@ export function mine(c: GameCtx, radio = false) {
     g.fillStyle = earth;
     g.fillRect(0, 0, 720, 1000);
     horizon(g, c);
+    for (let i = 0; i < 3; i++) {
+      g.fillStyle = i === 0 ? "#bc643c77" : i === 1 ? "#85244688" : "#24206199";
+      g.fillRect(0, topRow - pitch / 2 + i * 3 * pitch, 720, 3 * pitch);
+    }
     for (let i = 0; i < 130; i++) {
       const u = (i * 293) % 720,
         v = ((i * 311) % 680) + 210;
@@ -603,16 +652,17 @@ export function mine(c: GameCtx, radio = false) {
         line(g, u, v, u - 2, v - 10, "#ffe47d", 4);
       }
     }
-    for (const size of [70, 58])
+    for (let size = 62; size >= 53; size -= 9)
       for (let j = 0; j < ground.length; j++)
         if (ground[j]) {
           const x = X(j),
             y = Y(j),
-            fill = size === 70 ? "#c27b4b" : "#1b172d";
+            fill = size === 62 ? "#c27b4b" : "#1b172d";
           oval(g, x, y, size / 2, size / 2, fill);
           if (j % W && ground[j - 1])
             slab(g, x - S, y - size / 2, S, size, fill, 0);
-          if (ground[j - W]) slab(g, x - size / 2, y - S, size, S, fill, 0);
+          if (ground[j - W])
+            slab(g, x - size / 2, y - pitch, size, pitch, fill, 0);
         }
     if (kit)
       kit.options.forEach((w, i) => {
@@ -643,15 +693,54 @@ export function mine(c: GameCtx, radio = false) {
     }
     if (way >= 0)
       ring(g, X(way), Y(way), 36 + 3 * Math.sin(8 * time), "#ffe173");
-    if (food > 0)
+    if (food > 0) {
+      const x = X(fruitCell),
+        y = Y(fruitCell);
+      oval(g, x, y, 29, 29, "#321935");
+      ring(g, x, y, 29, "#ffda63", food / 8);
+      if (depth % 2) {
+        for (let i = 0; i < 5; i++)
+          oval(
+            g,
+            x - i * 4 + 8,
+            y + i * 6 - 10,
+            12 - i * 2,
+            6,
+            i % 2 ? "#ff9c27" : "#ff7c16",
+          );
+      } else oval(g, x, y + 4, 17, 15, "#f84533");
+      for (let i = -1; i <= 1; i++)
+        line(
+          g,
+          x + 8 * (depth % 2),
+          y - 8,
+          x + i * 10 + 8 * (depth % 2),
+          y - 20,
+          "#80ee78",
+          5,
+        );
+      slab(g, x - 79, y + 20, 158, 26, "#25152f", 9);
       caption(
         g,
-        (depth % 2 ? "🥕" : "🍅") + Math.ceil(food),
-        X(at(4, 4)),
-        Y(at(4, 4)),
-        32,
+        (depth % 2 ? T.carrotExc : T.tomatoExc) + " " + Math.ceil(food),
+        x,
+        y + 33,
+        18,
+        "#ffe184",
+        150,
       );
-    if (gem >= 0) caption(g, "💎", X(gem), Y(gem), 32);
+    }
+    if (gem >= 0) {
+      const x = X(gem),
+        y = Y(gem);
+      ring(g, x, y, 26 + 3 * Math.sin(time * 6), "#79ffff");
+      g.save();
+      g.translate(x, y);
+      g.rotate(Math.PI / 4);
+      slab(g, -15, -15, 30, 30, "#18aed9", 4);
+      slab(g, -14, -14, 19, 19, "#c9ffff", 3);
+      g.restore();
+    }
     for (let i = 0; i < 3; i++) {
       const y = Y(3 * i * W) - 31;
       slab(g, 32, y - 7, 111, 24, i === zone && kit ? "#1f7783" : "#493136", 7);
@@ -667,7 +756,7 @@ export function mine(c: GameCtx, radio = false) {
       46,
       open ? "#a8ffda" : "#ddddfc",
     );
-    if (!saved) {
+    if (!saved && !carrying) {
       ring(g, X(miner), Y(miner), 34 + Math.sin(time * 4) * 5, "#ffd255");
       g.save();
       g.translate(X(miner), Y(miner) + 27);
@@ -677,7 +766,7 @@ export function mine(c: GameCtx, radio = false) {
     }
     for (const a of rocks) {
       const x = X(a.pos) + (a.warn ? Math.sin(time * 39) * 6 : 0),
-        y = Y(a.pos) + a.fall;
+        y = Y(a.pos) + (a.fall * pitch) / S;
       oval(g, x, y, 37, 34, "#2e273a");
       oval(g, x - 3, y - 3, 31, 27, "#716377");
       oval(g, x - 9, y - 13, 18, 10, "#ae9b95");
@@ -722,11 +811,13 @@ export function mine(c: GameCtx, radio = false) {
       oval(g, 0, 0, 29, 22, color);
       slab(g, -21, -9, 42, 16, "#2e1738", 7);
       for (const k of [-1, 1]) oval(g, 10 * k, -2, 4, 5, "white");
+      if (b.rage && b.rage > 0)
+        ring(g, 0, 0, 32 + 3 * Math.sin(time * 17), "#ff513d");
       if (b.fill) ring(g, 0, 0, 31, "#87ffdd", b.fill);
       g.restore();
     }
     if (!away) {
-      const f = Math.min(1, walking / 0.245),
+      const f = Math.min(1, walking / stride),
         x = X(pos) + (X(prev) - X(pos)) * f,
         y = Y(pos) + (Y(prev) - Y(pos)) * f;
       let j = pos;
@@ -739,8 +830,15 @@ export function mine(c: GameCtx, radio = false) {
         line(g, x, y, X(hook?.pos ?? j), Y(hook?.pos ?? j), "#80fff5", 10);
       }
       g.save();
-      g.translate(x, y + 27);
-      g.scale(0.64, 0.64);
+      if (carrying) {
+        g.save();
+        g.translate(x - 19, y + 8);
+        g.scale(0.39, 0.39);
+        runner(g, 0, 0, 0, "#ffb847");
+        g.restore();
+      }
+      g.translate(x, y + 24);
+      g.scale(0.56, 0.56);
       runner(g, 0, 0, walking ? time : 0, "#20d3c7");
       g.restore();
       if (blink > 0 || helmet)
@@ -754,22 +852,22 @@ export function mine(c: GameCtx, radio = false) {
         "#fffa85",
       );
     }
-    slab(g, 0, 163, 720, 56, "#1e1631", 0);
-    caption(g, "◆ " + depth + " / " + stages, 84, 193);
-    caption(g, "◉  " + beasts.length, 244, 193);
+    slab(g, 0, 288, 720, 43, "#1e1631", 0);
+    caption(g, "◆ " + depth + " / " + stages, 84, 310);
+    caption(g, "◉  " + beasts.length, 244, 310);
     caption(
       g,
       carrying
         ? "↑   LIFT"
         : kit
-          ? "◆ " + layers[zone]
+          ? "Tap cargo · " + layers[zone]
           : open
             ? "↑   LIFT"
             : saved
-              ? "✓  RESCUED"
-              : "✦  RESCUE",
+              ? "Tap creature · Pump"
+              : "Tap miner · Rescue",
       505,
-      193,
+      310,
       25,
       open ? "#85ffce" : "#ffdd7b",
     );
@@ -839,7 +937,8 @@ export function mine(c: GameCtx, radio = false) {
           pump();
           return;
         }
-      const dist = Math.abs(X(b.pos) - X(pos)) + Math.abs(Y(b.pos) - Y(pos));
+      const dist =
+        Math.abs(X(b.pos) - X(pos)) + (Math.abs(Y(b.pos) - Y(pos)) * S) / pitch;
       if (dist < best) {
         best = dist;
         nearest = b.pos;
@@ -876,20 +975,30 @@ export function mine(c: GameCtx, radio = false) {
     helmet = 1;
     hose += 3;
   });
+  const destroy = onInterrupt(() => {
+    way = held = tap = -1;
+    release();
+  });
   return {
+    destroy,
     update: tick,
     draw: paint,
     solve: pilot,
     down(p: Pt) {
+      if (p.y < 331) return;
       way = -1;
       if (p.y < 880 && !exit && !away) {
         const tile = at(
           clamp(Math.round((p.x - 72) / S), 0, 8),
-          clamp(Math.round((p.y - 257) / S), 0, 8),
+          clamp(Math.round((p.y - topRow) / pitch), 0, 8),
         );
         if (
           tile !== pos &&
-          ((kit && bins.includes(tile)) || tile === miner || tile === entry)
+          ((kit && bins.includes(tile)) ||
+            (!saved && !carrying && tile === miner) ||
+            tile === entry ||
+            tile === gem ||
+            (food > 0 && tile === fruitCell))
         ) {
           release();
           way = tile;
@@ -897,9 +1006,20 @@ export function mine(c: GameCtx, radio = false) {
           c.sfx("flip");
           return;
         }
+        if (
+          !carrying &&
+          beasts.some((b) => b.pos === tile && !b.ghost && !b.gone)
+        ) {
+          for (let d = 0; d < 4; d++)
+            if (range(tile, d)) {
+              face = d;
+              pump(true);
+              return;
+            }
+        }
       }
       if (p.y >= 880) {
-        if (p.x >= 528) pump();
+        if (p.x >= 528) pump(true);
         else {
           held = clamp(Math.floor(p.x / 130), 0, 3);
           order(held);
@@ -908,14 +1028,16 @@ export function mine(c: GameCtx, radio = false) {
       }
       const dx = p.x - X(pos),
         dy = p.y - Y(pos);
-      if (Math.hypot(dx, dy) < 45) {
-        pump();
+      if (Math.hypot(dx, dy) < 30) {
+        pump(true);
         return;
       }
       held = Math.abs(dx) > Math.abs(dy) ? (dx < 0 ? 0 : 3) : dy < 0 ? 1 : 2;
       order(held);
     },
     up() {
+      if (manual && pressTime >= 0.2) release();
+      manual = false;
       held = -1;
     },
     dir(d: string) {
@@ -929,6 +1051,12 @@ export function mine(c: GameCtx, radio = false) {
       if (kit) c.say(kit.target.es);
     },
     dbg: () => ({
+      food,
+      fruitCell,
+      falls,
+      gem,
+      tank: tank?.pos,
+      hook: hook?.pos,
       carrying,
       way,
       walking,

@@ -529,12 +529,12 @@ Each row refers to the batch size and original item number in the owner’s thre
 | --- | --- | --- | --- |
 | 320 | 1 | Core found | Inspected wobble, gravity, multi-crush scoring and the marked stone's gem drop. A stone crush can also grant armor. |
 | 320 | 2 | Core found | Inspected phase changes through soil and fantasma label. Radio cooldown can suppress simultaneous warnings. |
-| 320 | 3 | Core found | Four fill beats with release decay. Inspected tagged full capture extending the hose and exercised the pump on both browsers. |
-| 320 | 4 | Partial | Supplies rotate through named strata. Increasing rewards, drill duration and digging scores. Depth accelerates pursuit. Tested all three and 100 mixed rescues. |
-| 320 | 5 | Core found | Inspected the second falling rock's eight-second center food and alternating carrot or tomato cue. |
+| 320 | 3 | Core found | Tap a visible creature along an open tunnel to aim and pump four beats. Releasing a sustained press leaves it deflating and provokes a faster chase or ranged fire. Only the tank extends the hose. Tested both enemy responses and both rewards. |
+| 320 | 4 | Partial | Three tinted, labeled strata rotate the radio cargo. Depth accelerates pursuit and increases points and drill duration. The top strip names the next action. Tested each reward and a hundred mixed rescues. |
+| 320 | 5 | Core found | After two falling rocks, the eight-second carrot or tomato dash waits for radio availability. Tap to reach the center or a neighboring free cell. Both foods tested under radio contention. The reward grants 200 points and a helmet. |
 | 320 | 6 | Core found | Inspected straight-line range and fuego telegraph before the damaging fire window. |
 | 320 | 7 | Partial | Tested downward cut at Rompe, closing the passage and delaying pursuit. Five-second seal can be reopened by digging. |
-| 320 | 8 | Core found | Tested pump lock and slower carry to the lift. Direction cues depend on enemy approach and radio availability. |
+| 320 | 8 | Core found | The rescued miner rides on the player. Carrying disables the pump and doubles ordinary digging time. Movement interpolates over the entire stride. A lift cue guides the return. |
 
 ## Mesa de estrellas · `flipper`
 

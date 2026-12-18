@@ -146,7 +146,7 @@ test("carrying disables the pump and slower digging still reaches the lift", () 
   f.ground[d().miner + (dir === 3 ? 1 : -1)] = 0;
   f.step(dir);
   assert.equal(d().walking, 0.49);
-  s.down({ x: 360, y: 257 });
+  s.down({ x: 360, y: 364 });
   s.up();
   tick(620);
   assert(!d().carrying && d().pos === 4);
@@ -177,7 +177,7 @@ test("the lift waits for the order, miner and clearance", () => {
 });
 test("a new arrow cancels a tapped route", () => {
   const { d, s } = setup();
-  s.down({ x: 72, y: 401 });
+  s.down({ x: 72, y: 482 });
   s.up();
   assert.equal(d().way, 18);
   s.dir("right");
@@ -222,4 +222,88 @@ test("hundred mixed rescues complete their supplies", () => {
   }
   console.log(failures.length, failures.slice(0, 10));
   assert.equal(failures.length, 0);
+});
+test("direct tap auto-aims through a tunnel and earns a hose only for the tank", () => {
+  for (const tagged of [true, false]) {
+    const { s, c, f, tick, d } = setup();
+    const b = f.beasts.find((b) => (b.pos === d().tank) === tagged);
+    f.clear();
+    f.set(40);
+    f.ground.fill(1);
+    Object.assign(b, { pos: 42, from: 42, delay: 5 });
+    f.beasts.push(b);
+    let beats = 0;
+    c.sfx = (n) => {
+      if (n === "tick") beats++;
+    };
+    s.down({ x: 504, y: 600 });
+    s.up();
+    tick(22);
+    assert.equal(d().hook, 42);
+    assert.equal(beats, 1);
+    tick(26);
+    assert.equal(beats, 4);
+    assert.equal(d().popped, 1);
+    assert.equal(d().hose, tagged ? 5 : 3);
+    assert.equal(c.progress, 0);
+  }
+});
+test("dirt stops direct targeting, releasing a sustained press provokes pursuit", () => {
+  const { s, c, f, tick, d } = setup();
+  for (const kind of [0, 2]) {
+    const b = { ...f.beasts[0], kind };
+    f.clear();
+    f.set(40);
+    f.ground.fill(1);
+    f.ground[41] = 0;
+    Object.assign(b, { pos: 42, from: 42, delay: 5, kind });
+    f.beasts.push(b);
+    s.down({ x: 504, y: 600 });
+    assert(!d().pumping);
+    s.up();
+    f.set(40);
+    f.ground[41] = 1;
+    s.down({ x: 504, y: 600 });
+    tick(21);
+    const fill = b.fill;
+    assert(fill > 0);
+    s.up();
+    assert(!d().pumping);
+    tick(6);
+    assert(b.fill < fill && b.rage > 0);
+    if (kind === 2) {
+      assert(b.fire > 1);
+      assert.equal(b.pos, 42);
+    } else assert.equal(b.pos, 41);
+  }
+  assert.equal(c.wrong, 0);
+});
+test("a double fall waits for radio space before starting the food clock", () => {
+  for (const level of [1, 2]) {
+    const { s, c, f, tick, d, heard } = setup();
+    f.load(level);
+    f.clear();
+    f.set(39);
+    f.ground.fill(1);
+    for (const pos of [1, 2])
+      f.rocks.push({ pos, warn: 0.05, fall: 0, speed: 0, gone: false });
+    tick(20);
+    assert.equal(d().falls, 2);
+    assert(d().food <= 0);
+    tick(108);
+    assert(d().food > 7.8);
+    assert.equal(d().fruitCell, 40);
+    assert.equal(
+      heard.filter((x) => x === (level === 1 ? T.carrotExc : T.tomatoExc))
+        .length,
+      1,
+    );
+    s.down({ x: 360, y: 600 });
+    s.up();
+    tick(20);
+    assert(d().food <= 0);
+    assert.equal(d().helmet, 1);
+    assert.equal(c.wrong, 0);
+    assert.equal(c.progress, 0);
+  }
 });

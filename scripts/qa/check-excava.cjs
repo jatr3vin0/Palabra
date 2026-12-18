@@ -97,7 +97,7 @@ async function scenario({ level, mode }) {
   tick(9);
   snap("start");
   const w = d().kit.target.es;
-  const dest = (i) => tap(72 + (i % 9) * 72, 257 + Math.floor(i / 9) * 72);
+  const dest = (i) => tap(72 + (i % 9) * 72, 364 + Math.floor(i / 9) * 59);
   if (mode === "left" || mode === "right") {
     const x = mode === "left" ? 65 : 455;
     fire("down", x, 925);
