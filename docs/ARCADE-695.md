@@ -445,13 +445,13 @@ Each row refers to the batch size and original item number in the owner’s thre
 
 | Batch | Item | Initial finding | Current behavior and limits |
 | --- | --- | --- | --- |
-| 320 | 1 | Partial | The lost rider retains the route assigned at capture through subsequent calls. The rogue shows that word, survives a ram and takes four hits. Tested with two orders and repeated shots. |
+| 320 | 1 | Partial | A four-hit mutant carries the original shelter word. Destroy it to release a parachute. Catching the traveler pays two coins. Only landing at the original shelter earns Spanish credit. A missed catch removes the rescue without grading a word. |
 | 320 | 2 | Core found | An airborne catch after shooting a lifter grants protection and chain points. The rider keeps the route. The picture becomes text on wave three. Isolated catch and browser deliveries exercised separately. |
 | 320 | 3 | Core found | Colored pads and the active pulse track the ship as the valley wraps. Late waves also show the written names. Visual cue accuracy inspected in source. |
-| 320 | 4 | Partial | A correct delivery announces Pulso and releases a timed charge. Fly through it after it lights up and spend one sweep. The independent surge remains available. Tested charge, collection and use in isolation. |
+| 320 | 4 | Partial | Pulso waits for the recording to end and a minimum 1.85 seconds. A visible charge becomes available after 4.85 seconds even if playback stalls. Fly through the ring and spend one sweep. The separate surge remains available. |
 | 320 | 5 | Core found | Salto offers two destinations. Steer with the announced side to avoid an unsafe landing. Browser steering exercised across all ten levels. The random damage chance applies to an unsafe jump. |
-| 320 | 6 | Core found | The current matching pod pays a bonus with a green burst. Other pods release five swarmers. Reviewed in source. A pulse disarms pods. |
-| 320 | 7 | Core found | A hunter starts after 23 seconds of pressure. A correct delivery resets this timer. After quota, outlasting the hunter clears it. Reviewed in source. |
+| 320 | 6 | Core found | Matching the active word ID pays 450 points and one coin once. A decoy releases five swarmers. Neither grades the shelter word. A pulse disarms pods. |
+| 320 | 7 | Core found | After 23 seconds of pressure a hunter can join even after the last launch while combat continues. Delivery resets the timer. After quota it can be outlasted. The radar marks pursuit and rescue opportunities. |
 | 320 | 8 | Partial | Low flight stalls against steep slopes until the pilot climbs. The first two waves show pictures, then written Spanish replaces them. Ridge tests cover ten levels and campaign runs cross the wave boundary. |
 
 ## Deletrea la Palabra · `deletrea`

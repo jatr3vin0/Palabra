@@ -18,14 +18,16 @@ async function scenario({ level, mode }) {
     say = c.say.bind(c),
     round = c.round.bind(c),
     calls = [];
+  let jumpIndex = -1;
   c.round = (...args) => {
     const r = round(...args);
+    jumpIndex = r.options.indexOf(r.target);
     calls.push(r.target.es);
     return r;
   };
-  c.say = (t) => {
+  c.say = (t, ...args) => {
     heard.push(t);
-    say(t);
+    say(t, ...args);
   };
   const check = (b, msg) => {
     if (!b)
@@ -141,7 +143,16 @@ async function scenario({ level, mode }) {
     snap("jump");
     const r = calls.at(-1);
     check(r, "jump call");
-    tick(235);
+    const steer = jumpIndex ? 490 : 230,
+      lives = c.lives;
+    fire("down", steer, 540);
+    tick(20);
+    fire("up", steer, 540);
+    until(() => d().jump <= 0);
+    check(
+      Math.abs(d().x - d().hubs[jumpIndex]) < 12 && lives === c.lives,
+      "safe landing",
+    );
     check(d().jump <= 0 && d().recharge > 0 && !c.wrong, "jump done");
   } else if (mode === "lift") {
     load();

@@ -28,6 +28,7 @@ function load(path) {
   dock:i=>{x=hubs[i];y=land(x)-45;vx=vy=aimX=aimY=landing=0},
   call:()=>{dispatch=last=c.round(2)},
   setWave:n=>wave=n,
+  forget:()=>dispatch=undefined,
   getOrder:()=>dispatch??last,
   },dbg:()=>({`,
   );
@@ -64,7 +65,10 @@ function setup(level = 1, radio = true) {
     ptr: { down: false },
     held: () => false,
     fx: { popup: noop, burst: noop },
-    say: (w) => heard.push(w),
+    say: (w, played) => {
+      heard.push(w);
+      played?.();
+    },
     sfx: noop,
     setPrompt: noop,
     round() {
@@ -280,4 +284,77 @@ test("hundred mixed flights finish on rescues and words", () => {
     }
   console.log({ failed });
   assert.equal(failed, 0);
+});
+test("Pulso waits for audio completion with a bounded silent fallback", () => {
+  for (const silent of [false, true]) {
+    const { c, f, d, tick } = setup();
+    let end;
+    c.say = (word, ack) => {
+      if (word === T.valleyPulse) end = ack;
+    };
+    f.protect();
+    const p = f.people[0];
+    f.aim(p.x, p.y);
+    tick(1);
+    f.dock(d().target);
+    tick(1);
+    const q = d().charges[0];
+    f.aim(q.x, q.y);
+    tick(133);
+    assert.equal(d().burst, 0);
+    if (!silent) end();
+    tick(silent ? 180 : 1);
+    assert.equal(d().burst, 1);
+  }
+});
+test("mutant releases one parachute and keeps its word until a safe landing", () => {
+  for (const catchIt of [true, false]) {
+    const { c, f, d, tick } = setup();
+    f.protect();
+    f.call();
+    const first = d().word;
+    f.deploy();
+    const a = f.raiders[0],
+      p = a.passenger;
+    f.aim(a.x + 500, 500);
+    a.y = p.y - 54;
+    f.attack(a, 0.016);
+    f.forget();
+    a.y = 308;
+    f.attack(a, 0.016);
+    f.intercept(a);
+    assert(p.chute);
+    assert.equal(d().released, 1);
+    if (catchIt) {
+      f.aim(p.x, p.y + 30);
+      tick(1);
+      assert.equal(d().recovered, 1);
+      assert.equal(d().word, first);
+      assert.equal(c.progress, 0);
+      assert.equal(c.extraCoins, 2);
+      f.dock(d().target);
+      tick(1);
+      assert.equal(c.progress, 1);
+    } else {
+      tick(600);
+      assert.equal(p.status, "lost");
+      assert.equal(c.progress, 0);
+    }
+    assert.equal(c.wrong, 0);
+  }
+});
+test("matching pod pays once, decoy releases five, neither grades a word", () => {
+  for (const good of [false, true]) {
+    const { c, f, d } = setup();
+    f.call();
+    for (let i = 0; i < 3; i++) f.deploy();
+    const pod = f.raiders[2];
+    assert(pod.pod);
+    pod.tag = { ...f.getOrder().options[good ? 0 : 1] };
+    f.intercept(pod);
+    f.intercept(pod);
+    assert.equal(c.extraCoins, +good);
+    assert.equal(f.raiders.filter((a) => a.swarm).length, good ? 0 : 5);
+    assert.equal(c.progress + c.wrong, 0);
+  }
 });

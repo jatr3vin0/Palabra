@@ -24,6 +24,7 @@ export const defensor: GameDef = {
 };
 type Traveller = {
   route?: Round;
+  chute?: boolean;
   x: number;
   y: number;
   v: number;
@@ -99,11 +100,39 @@ export function patrol(c: GameCtx, radio = false) {
     50 * Math.cos((6 * Math.PI * X) / width) +
     12 * Math.cos(((level + 4) * Math.PI * 2 * X) / width) -
     ridge(X);
-  const charges: { x: number; y: number; age: number; ready: number }[] = [];
+  type Charge = {
+    x: number;
+    y: number;
+    age: number;
+    ready: number;
+    played: boolean;
+  };
+  const charges: Charge[] = [];
+  // Keep silent play possible when the browser cannot play the recording.
+  const armed = (q: Charge) =>
+    c.t >= q.ready && (q.played || c.t >= q.ready + 3);
+  function announce(X: number) {
+    const q = {
+      x: X,
+      y: land(X) - 167,
+      age: 0,
+      ready: c.t + 1.85,
+      played: false,
+    };
+    charges.push(q);
+    const say: (name: string, played: () => void) => void = c.say.bind(c);
+    say(T.valleyPulse, () => {
+      q.played = true;
+    });
+  }
   let rejected = -1,
     bump = 0,
     collected = 0,
     changed = 0,
+    released = 0,
+    recovered = 0,
+    podsSaved = 0,
+    swarms = 0,
     drained = 0;
   const onBoard = () => people.find(isAboard);
   function isAboard(p: Traveller) {
@@ -167,6 +196,7 @@ export function patrol(c: GameCtx, radio = false) {
     if (respawn > 0 || jump > 0 || recharge > 0 || win || c.over || !radio)
       return;
     signal = dispatch ?? c.round(2);
+    if (dispatch) c.say(dispatch.target.es);
     jump = 2.1;
     aimX = 0;
     vx = 0;
@@ -185,7 +215,7 @@ export function patrol(c: GameCtx, radio = false) {
     y = 516;
     vx = vy = 0;
     if (safe) {
-      inv = 2;
+      inv = Math.max(inv, 2);
       score += 250;
       c.sfx("good");
     } else if (Math.random() < 0.45) {
@@ -229,11 +259,16 @@ export function patrol(c: GameCtx, radio = false) {
     if (a.dead) return;
     a.dead = true;
     if (a.pod) {
-      const good = a.tag && a.tag === (dispatch ?? last)?.target;
+      const good = a.tag && a.tag.id === (dispatch ?? last)?.target.id;
       if (good) {
+        podsSaved++;
         score += 450;
+        c.extraCoins++;
+        c.fx.popup(sx(a.x), a.y - 69, "+450  ◆ +1", "#88ffce");
         c.fx.burst(sx(a.x), a.y, "#90ffcc", 28);
-      } else
+      } else {
+        swarms++;
+        c.fx.burst(sx(a.x), a.y, "#ff466c", 42);
         for (let i = 0; i < 5; i++)
           raiders.push({
             mode: "scout",
@@ -245,6 +280,18 @@ export function patrol(c: GameCtx, radio = false) {
             dead: false,
             passenger: a.passenger,
           });
+      }
+    }
+    if (a.mode === "rogue" && a.passenger.status === "lost") {
+      const p = a.passenger;
+      p.x = a.x;
+      p.y = Math.min(a.y, land(a.x) - 135);
+      p.chute = true;
+      fall(p);
+      lost--;
+      released++;
+      c.fx.burst(sx(p.x), p.y, "#a7ffe7", 44);
+      c.sfx("jump");
     }
     score += 120;
     c.sfx("pop");
@@ -265,7 +312,7 @@ export function patrol(c: GameCtx, radio = false) {
         a.pod = false;
         intercept(a);
       }
-    rays.length = 0;
+    retain(rays, (b) => !b.enemy);
   }
   function damage() {
     if (inv > 0 || respawn > 0 || c.over) return;
@@ -423,7 +470,7 @@ export function patrol(c: GameCtx, radio = false) {
     if (rejected >= 0 && Math.abs(diff(hubs[rejected], x)) > 114) rejected = -1;
     for (const q of charges) {
       q.age += dt;
-      if (c.t < q.ready || respawn > 0 || burst >= 3) continue;
+      if (!armed(q) || respawn > 0 || burst >= 3) continue;
       if (Math.hypot(diff(q.x, x), q.y - y) < 62) {
         q.age = 99;
         burst++;
@@ -465,7 +512,9 @@ export function patrol(c: GameCtx, radio = false) {
     alarm += dt;
     if (
       alarm > 23 &&
-      (sent < waveSize() || (wave === waves && saved < needed)) &&
+      (sent < waveSize() ||
+        raiders.length > 0 ||
+        (wave === waves && saved < needed)) &&
       !raiders.some((a) => a.hunter)
     ) {
       raiders.push({
@@ -519,10 +568,11 @@ export function patrol(c: GameCtx, radio = false) {
     retain(raiders, (a) => !a.dead);
     for (const p of people) {
       if (p.status === "fall") {
-        p.v += dt * 99;
+        p.v = p.chute ? Math.min(82, p.v + dt * 43) : p.v + dt * 99;
         p.y += p.v * dt;
         if (p.y >= land(p.x) - 24) {
-          if (p.v > 216) {
+          if (p.chute || p.v > 216) {
+            p.chute = false;
             p.status = "lost";
             lost++;
             c.sfx("bad");
@@ -541,7 +591,14 @@ export function patrol(c: GameCtx, radio = false) {
         if (p.status === "fall") {
           catches++;
           chain++;
-          inv = 1.6;
+          inv = Math.max(inv, 1.6);
+          if (p.chute) {
+            p.chute = false;
+            recovered++;
+            c.extraCoins += 2;
+            c.fx.burst(360, y, "#ffe780", 38);
+            c.fx.popup(360, y + 55, "◆ +2", "#ffe590");
+          }
           score += 300 * chain;
           c.fx.popup(360, y - 73, "×" + chain, "#ffee97");
         }
@@ -611,14 +668,16 @@ export function patrol(c: GameCtx, radio = false) {
         recharge = 0;
         alarm = 0;
         if (radio) {
-          c.say(T.valleyPulse);
-          const X = wrap(pad + (i === 0 ? 137 : -137));
-          charges.push({ x: X, y: land(X) - 167, age: 0, ready: c.t + 1.85 });
+          announce(wrap(pad + (i === 0 ? 137 : -137)));
         } else burst = Math.min(3, burst + 1);
         c.sfx("good");
       }
     }
-    if (total - lost < needed) {
+    // A transformed passenger can still be freed. Only a missed catch
+    // or fatal fall removes that rescue from the possible total.
+    let possible = total - lost;
+    for (const a of raiders) if (!a.dead && a.mode === "rogue") possible++;
+    if (possible < needed) {
       c.finish(false);
       return;
     }
@@ -703,7 +762,7 @@ export function patrol(c: GameCtx, radio = false) {
     }
     for (const q of charges) {
       const X = sx(q.x),
-        ready = c.t >= q.ready;
+        ready = armed(q);
       ring(
         g,
         X,
@@ -712,8 +771,24 @@ export function patrol(c: GameCtx, radio = false) {
         ready ? "#85ffec" : "#7a89c9",
         1 - q.age / 12,
       );
-      glass(g, X - 35, q.y - 18, 70, 36, ready ? "#197b86" : "#394477", 8);
-      text(g, T.valleyPulse, X, q.y, 20, "#fff", 67);
+      const ink = ready ? "#7dfaff" : "#b6bdea";
+      if (ready) {
+        ring(
+          g,
+          X,
+          q.y,
+          44 + 16 * ((q.age * 1.4) % 1),
+          ink,
+          1 - ((q.age * 1.4) % 1),
+        );
+        for (let i = 0; i < 6; i++) {
+          const a = time * 3 + (i * Math.PI) / 3;
+          oval(g, X + 46 * Math.cos(a), q.y + 46 * Math.sin(a), 4, 4, ink);
+        }
+      }
+      glass(g, X - 49, q.y - 22, 98, 44, ready ? "#197b86" : "#394477", 12);
+      text(g, T.valleyPulse, X, q.y, 25, "#fff", 93);
+      slab(g, X - 41, q.y + 27, 82 * (1 - q.age / 12), 5, ink, 2);
     }
     if (bump > 0) text(g, "↑", 360, y - 64, 53, "#ffdb6a");
     for (const p of people)
@@ -728,6 +803,21 @@ export function patrol(c: GameCtx, radio = false) {
         g.scale(0.56, 0.56);
         runner(g, 0, 23, time, p.status === "ground" ? "#ffee63" : "#ff975a");
         g.restore();
+        if (p.chute) {
+          const sway = Math.sin(time * 5) * 10;
+          line(g, X, p.y - 8, X + sway - 34, p.y - 50, "#afffff", 3);
+          line(g, X, p.y - 8, X + sway + 34, p.y - 50, "#afffff", 3);
+          for (let j = -1; j <= 1; j++)
+            oval(
+              g,
+              X + sway + j * 23,
+              p.y - 53,
+              17,
+              j ? 10 : 16,
+              j ? "#35dfca" : "#fff194",
+            );
+          ring(g, X, p.y, 46 + 5 * Math.sin(time * 8), "#83ffda");
+        }
         if (p.status === "fall") ring(g, X, p.y, 38, "#ffea66");
       }
     for (const a of raiders) {
@@ -739,7 +829,13 @@ export function patrol(c: GameCtx, radio = false) {
         line(g, X + 18, Y - 12, X, Y + 10, "#ffae55", 8);
         continue;
       }
-      if (a.hunter) ring(g, X, Y, 48, "#ff3046");
+      if (a.hunter) {
+        for (let k = -1; k <= 1; k += 2) {
+          line(g, X + k * 18, Y, X + k * 57, Y - 36, "#ff315b", 10);
+          line(g, X + k * 57, Y - 36, X + k * 42, Y + 24, "#ffbb69", 5);
+        }
+        ring(g, X, Y, 49 + 6 * Math.sin(time * 11), "#ff3046");
+      }
       if (a.mode === "rogue") {
         for (let j = -1; j <= 1; j += 2) {
           const h = 28 + 8 * Math.sin(a.phase * 9);
@@ -800,7 +896,27 @@ export function patrol(c: GameCtx, radio = false) {
           jump / 2.1,
         );
       });
-    if (burstFX > 0) ring(g, 360, y, (0.55 - burstFX) * 825, "#bcfaff");
+    if (burstFX > 0) {
+      const u = 1 - burstFX / 0.54;
+      for (let i = 0; i < 3; i++) {
+        const r = (u - i * 0.09) * Math.max(520, 398 * view);
+        if (r > 0) ring(g, 360, y, r, i ? "#86e8ff" : "#fbffe2", 1 - u * 0.7);
+      }
+      for (let j = 0; j < 28; j++) {
+        const angle = (j * Math.PI) / 14,
+          dx = Math.cos(angle),
+          dy = Math.sin(angle);
+        line(
+          g,
+          360 + dx * 110 * u,
+          y + dy * 110 * u,
+          360 + dx * 440 * u,
+          y + dy * 440 * u,
+          "#94fff761",
+          6,
+        );
+      }
+    }
     if (flash > 0) {
       g.fillStyle = "#ff435233";
       g.fillRect(-margin, 297, 720 * view, 592);
@@ -837,8 +953,22 @@ export function patrol(c: GameCtx, radio = false) {
     for (const p of people)
       if (["ground", "fall", "lifted"].includes(p.status))
         oval(g, radar(p.x), 273, 6, 6, "#ffe46b");
-    for (const q of charges) ring(g, radar(q.x), 247, 8, "#94ffff");
-    for (const a of raiders) oval(g, radar(a.x), 245, 7, 7, "#ff4e75");
+    for (const q of charges)
+      ring(
+        g,
+        radar(q.x),
+        247,
+        armed(q) ? 10 : 6,
+        armed(q) ? "#94ffff" : "#8991bb",
+      );
+    for (const a of raiders) {
+      const rx = radar(a.x);
+      oval(g, rx, 245, 7, 7, "#ff4e75");
+      if (a.mode === "rogue" || a.hunter)
+        ring(g, rx, 245, 11 + 3 * Math.sin(time * 9), "#ffc965");
+    }
+    for (const p of people)
+      if (p.chute) ring(g, radar(p.x), 273, 11, "#65fff1");
     line(g, 360, 232, 360, 283, "#fff", 4);
     slab(g, 0, 888, 720, 112, "#111732");
     if (dispatch) {
@@ -879,7 +1009,7 @@ export function patrol(c: GameCtx, radio = false) {
     glass(g, 400, 897, 306, 93, burst ? "#5241aa" : "#353754", 19);
     text(g, "◉  PULSO  ×" + burst, 553, 944, 29);
     if (
-      (time < 2.7 && !dispatch) ||
+      (time < 2.7 && !dispatch && !saved && !jump) ||
       win ||
       respawn > 0 ||
       (pause > 0 && wave < waves)
@@ -905,7 +1035,7 @@ export function patrol(c: GameCtx, radio = false) {
     if (respawn > 0 || win) return;
     let X = hubs[destination()],
       Y = land(X) - 60;
-    const faller = people.find((p) => p.status === "fall");
+    const faller = !onBoard() && people.find((p) => p.status === "fall");
     const a = raiders.find((a) => a.mode === "lifting") ?? raiders[0];
     const person = people.find((p) => p.status === "ground");
     if (faller) {
@@ -983,6 +1113,10 @@ export function patrol(c: GameCtx, radio = false) {
     },
     dbg: () => ({
       charges,
+      released,
+      recovered,
+      podsSaved,
+      swarms,
       changed,
       drained,
       collected,

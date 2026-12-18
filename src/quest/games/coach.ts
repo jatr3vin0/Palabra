@@ -299,7 +299,11 @@ export function guided<S extends PanelScene>(
     setPrompt.call(c, p);
   };
   let deferredSide: Direction | undefined;
-  c.say = function (text: string, side?: Direction) {
+  c.say = function (text: string, side?: Direction | (() => void)) {
+    if (typeof side === "function") {
+      radio.reward(text, side);
+      return;
+    }
     // A radio message must not replace a queued target on the voice player's single pending slot.
     if (protectedFor > 0) {
       if (side || text !== current?.target.es) {

@@ -53,12 +53,14 @@ async function clip(ctx: AudioContext, text: string) {
 // Direction belongs to a single cue. Other prompts remain centered, even
 // when a corridor closes before the next vocabulary clip has decoded.
 export type Direction = -1 | 1;
-type Request = { text: string; target: boolean; part?: number; side?: Direction };
+type Request = { text: string; target: boolean; played?: () => void; part?: number; side?: Direction };
 export function gameRadio(fallback: (text: string) => void, crystalChains = false) {
   let live = true,
     playing: Request | undefined,
     next: Request | undefined;
   let source: AudioBufferSourceNode | undefined;
+  // A delivery reward must survive a new target replacing a pending hint.
+  const rewards: Request[] = [];
   if (typeof window !== "undefined") {
     resume();
     window.addEventListener("pointerdown", resume, true);
@@ -69,8 +71,8 @@ export function gameRadio(fallback: (text: string) => void, crystalChains = fals
     source?.disconnect();
     source = undefined;
     playing = undefined;
-    const waiting = next;
-    next = undefined;
+    const waiting = next?.target || !rewards.length ? next : rewards.shift();
+    if (waiting === next) next = undefined;
     if (waiting) void start(waiting);
   }
   async function start(r: Request) {
@@ -111,6 +113,7 @@ export function gameRadio(fallback: (text: string) => void, crystalChains = fals
       node.onended = () => {
         gain.disconnect();
         pan?.disconnect();
+        if (live && playing === r) r.played?.();
         done(r);
       };
       source = node;
@@ -124,6 +127,12 @@ export function gameRadio(fallback: (text: string) => void, crystalChains = fals
       clearTimeout(timeout);
     }
   }
+  function reward(text: string, played: () => void) {
+    if (!live || !text) return;
+    const r: Request = { text, target: false, played };
+    if (playing) rewards.push(r);
+    else void start(r);
+  }
   function send(text: string, target = false, side?: Direction, part?: number) {
     if (!live || !text) return;
     const r: Request = { text, target, side: part === -1 ? 1 : side, part };
@@ -132,6 +141,7 @@ export function gameRadio(fallback: (text: string) => void, crystalChains = fals
   }
   function close() {
     live = false;
+    rewards.length = 0;
     next = undefined;
     if (source) {
       source.onended = null;
@@ -143,7 +153,7 @@ export function gameRadio(fallback: (text: string) => void, crystalChains = fals
       window.removeEventListener("keydown", resume, true);
     }
   }
-  return { send, close };
+  return { send, reward, close };
 }
 
 // Bandejas keeps the main Spanish recording at its normal pace. Add quiet
