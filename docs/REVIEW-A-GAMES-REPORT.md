@@ -374,6 +374,12 @@ All 20 baseline browser clears passed, yet the player only selected a tile. The 
 
 The reference is an original side-view temple escape built around the existing spelling game. The essential decisions are which ledge to jump to, when to carry a block across a hazardous floor and when to leave a safe route for treasure. A wrong delivery must physically rebound and reopen the same slot. A fall should cost health without grading spelling. The last door should fight back. Timing, room geometry, collecting and competing against a previous run should remain engaging even when the spelling is already known.
 
+### Deletrea boulder escape
+
+Choose Fuga after an ordinary solo word or press down at the exit. The next word becomes a scrolling run. Jump over spikes and pits, slide below gates, then take the high or low trail to spell the word. A seal pushes the wheel away. A missed obstacle lets it catch up. A wrong letter reveals the next letter and retries that section without erasing the prefix. Clean traps pay once at the closing gate. The regular route, relay, daily race and final guardian remain available. No new spoken lines.
+
+In Chromium and WebKit, 60 pointer scenarios across all ten levels verified a clean escape, a physical hit and a wrong-letter retry. These stop after scoring the escape word. The first pass exposed a dropped input near the end of lunar jumps at level ten. A short input buffer now carries that press through landing. The existing suite passed 304 scenarios. A landscape audit timed out loading during a server restart. All 60 fresh standard and wide campaign runs passed on the rebuilt version. Those campaign runs use the regular route. Physical phone controls and speaker clarity still need device testing.
+
 ### Deletrea word powers and echo recovery
 
 The deck and spell resolver now share a list of ten words. Roca grants one stone shell against physical hazards. Sol lights the target, protects its landing from jets and pays two coins for a timely delivery. Repaired boss slots cannot pay twice. Luna eases descent and reduces pressure growth to 55%. A wrong echo fork now costs health even on room entry, repeats briefly lock out and the right route remains open. The compact lock ribbon leaves both exits readable. The preview now embeds viento. No new spoken lines.

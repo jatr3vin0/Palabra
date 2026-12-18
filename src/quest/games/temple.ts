@@ -1,3 +1,4 @@
+import { templeEscape } from "./templeEscape";
 import { statueFloor, neighbor, floorX, floorY } from "./statueFloor";
 import type { GameCtx, Scene, Pt } from "../engine";
 import type { Word } from "../words";
@@ -605,7 +606,10 @@ export function temple(c: TempleContext, look: Look): Scene {
     } else if (statues) saySoon(letterName(expected()), 1);
     if (shaft) tell("↑ arriba    •    ↓ abajo");
   }
-  function spawn(hard = false) {
+  let chase: ReturnType<typeof templeEscape> | undefined;
+  const canRun = () => !relay && !deck.daily() && !boss && stage + 2 < c.goal;
+  function spawn(hard = false, run = false) {
+    chase = undefined;
     stage = c.progress;
     vault = hard;
     started = stage > 0 || deck.daily();
@@ -642,17 +646,51 @@ export function temple(c: TempleContext, look: Look): Scene {
     grace = 1.2;
     perfect = false;
     rank = 0;
-    chamber();
-    par =
-      3.3 + word.length * (statues ? (ice ? 3.3 : 5) : 2.05) + (hard ? 1 : 0);
+    if (run) {
+      resetPosition();
+      echo = -1;
+      statues = false;
+      call = "";
+      chaser = -1;
+      start = 0;
+      end = word.length;
+      chase = templeEscape(
+        c,
+        look,
+        word,
+        chapter,
+        spell,
+        label,
+        () => {
+          const old = hits;
+          lose(229, 670);
+          return hits !== old;
+        },
+        () => {
+          mistakes++;
+          streak = 0;
+          c.answer(false, 229, 650, w);
+          invincible = 2.4;
+        },
+        () => {
+          filled++;
+        },
+        award,
+      );
+    } else chamber();
+    par = run
+      ? word.length * 4.4 + 2
+      : 3.3 + word.length * (statues ? (ice ? 3.3 : 5) : 2.05) + (hard ? 1 : 0);
     c.setPrompt({
       say: w.es,
       es: level <= 2 || stage === 0 ? w.es : w.en,
-      en: boss
-        ? "Throw the letters at the stone face"
-        : statues
-          ? "Swipe a letter to the green gate • ↺ resets"
-          : "Jump to a letter • return to the gate",
+      en: run
+        ? "Slide under gates • jump to high letters"
+        : boss
+          ? "Throw the letters at the stone face"
+          : statues
+            ? "Swipe a letter to the green gate • ↺ resets"
+            : "Jump to a letter • return to the gate",
     });
     c.say(w.es);
   }
@@ -998,9 +1036,19 @@ export function temple(c: TempleContext, look: Look): Scene {
       return;
     }
     if (exit > 0) {
-      if (y > 505 && exit < 2.5) pickExit(x > 462);
+      if (
+        exit < 2.5 &&
+        canRun() &&
+        y >= 634 &&
+        y <= 736 &&
+        x >= 290 &&
+        x <= 466
+      )
+        spawn(false, true);
+      else if (y > 505 && exit < 2.5) pickExit(x > 472);
       return;
     }
+    if (chase) return chase.input(x >= 360);
     if (!started && y < 279) {
       if (x < 209) {
         relay = true;
@@ -1391,6 +1439,7 @@ export function temple(c: TempleContext, look: Look): Scene {
     grace -= dt;
     bonusTime -= dt;
     boost -= dt;
+    if (chase) return chase.update(dt);
     deck.record(stage * 100 + part, p.x, p.y, dt);
     if (wait > 0) {
       if ((wait -= dt) <= 0) chamber();
@@ -1444,9 +1493,11 @@ export function temple(c: TempleContext, look: Look): Scene {
     if (over() || lobby || wait > 0 || launch > 0) return;
     started = true;
     if (exit > 0) {
-      if (d === "right" || d === "left") pickExit(d === "right");
+      if (d === "down" && canRun()) spawn(false, true);
+      else if (d === "right" || d === "left") pickExit(d === "right");
       return;
     }
+    if (chase) return chase.input(d === "up" || d === "right");
     if (echo >= 0) {
       if (d === "right" || d === "left") selectEcho(d === "right" ? 1 : 0);
       return;
@@ -1471,7 +1522,8 @@ export function temple(c: TempleContext, look: Look): Scene {
   function solve(): (Pt & { to?: Pt }) | undefined {
     if (over() || wait > 0 || launch > 0 || rest > 0) return;
     if (lobby) return { x: 360, y: 803 };
-    if (exit > 0) return boss || exit > 2.4 ? undefined : { x: 310, y: 694 };
+    if (exit > 0) return boss || exit > 2.4 ? undefined : { x: 220, y: 694 };
+    if (chase) return chase.solve();
     if (echo >= 0) return { x: echo ? 535 : 150, y: 625 };
     if (cargo >= 0) return home ? undefined : { x: 361, y: 407 };
     if (relay && role(expected()) !== active) return { x: 99, y: 222 };
@@ -1589,10 +1641,7 @@ export function temple(c: TempleContext, look: Look): Scene {
     label(g, "Jugar   ›", 439, 784, 32, white);
     label(g, "Beat your ghost to earn a blue torch", 360, 894, 24, gold);
   }
-  function draw(g: G) {
-    back(g, c.t);
-    horizon(g, c, 0.4);
-    if (lobby) return dailyPage(g);
+  function drawRoom(g: G) {
     const bob = Math.sin(c.t * 3);
     g.save();
     if (shake > 0)
@@ -2159,6 +2208,15 @@ export function temple(c: TempleContext, look: Look): Scene {
       slab(g, 90, 487, 540, 39, ink, 12);
       label(g, tip, 360, 506, 21, mint, 519);
     }
+  }
+  function draw(g: G) {
+    back(g, c.t);
+    horizon(g, c, 0.4);
+    if (lobby) return dailyPage(g);
+    if (chase) {
+      chase.draw(g);
+      if (exit <= 0) return;
+    } else drawRoom(g);
     if (exit > 0) {
       slab(g, 41, 402, 638, 397, ink, 31);
       g.strokeStyle = rank === 2 ? gold : mint;
@@ -2177,11 +2235,20 @@ export function temple(c: TempleContext, look: Look): Scene {
         mint,
       );
       if (!boss) {
+        if (canRun())
+          label(g, "Fuga  •  Outrun the boulder", 360, 615, 18, white);
         if (spell) label(g, spellTip[spell], 360, 759, 22, gold, 560);
-        slab(g, 85, 634, 336, 102, "#227168", 17);
-        label(g, "Salir   ›", 253, 685, 31);
-        slab(g, 447, 634, 190, 102, vaultOpen ? "#fbb950" : "#483946", 17);
-        label(g, "tesoro", 542, 685, 27, vaultOpen ? ink : "#bfafa1");
+        if (canRun()) {
+          slab(g, 60, 634, 218, 102, "#227168", 17);
+          label(g, "Salir   ›", 169, 685, 30);
+          slab(g, 290, 634, 176, 102, "#984834", 17);
+          label(g, "Fuga ↓", 378, 685, 29);
+        } else {
+          slab(g, 85, 634, 336, 102, "#227168", 17);
+          label(g, "Salir   ›", 253, 685, 31);
+        }
+        slab(g, 478, 634, 180, 102, vaultOpen ? "#fbb950" : "#483946", 17);
+        label(g, "tesoro", 568, 685, 27, vaultOpen ? ink : "#bfafa1");
       } else
         label(
           g,
@@ -2213,6 +2280,7 @@ export function temple(c: TempleContext, look: Look): Scene {
     },
     dir: direction,
     act() {
+      if (chase && exit <= 0 && !over()) return chase.input(true);
       if (over() || lobby || echo >= 0 || wait > 0 || exit > 0 || launch > 0)
         return;
       started = true;
@@ -2220,11 +2288,13 @@ export function temple(c: TempleContext, look: Look): Scene {
     },
     destroy: off,
     hint() {
+      if (chase && exit <= 0) return chase.hint();
       clue = 4;
       c.say(w.es, echo < 0 ? undefined : echo ? 1 : -1);
     },
     solve,
     dbg: () => ({
+      chase: chase?.stats(),
       word,
       part,
       parts,

@@ -462,7 +462,7 @@ Each row refers to the batch size and original item number in the owner’s thre
 | 225 | 2 | Partial | Edges give way, platforms drop, pressure shakes the temple and calls out ¡Corre! The hazard probe waits for damage without grading. |
 | 225 | 3 | Partial | Agua changes gravity and flotation. Fuego adds a timed jet. The final throw is protected. |
 | 225 | 4 | Core found | Tap basura to dispose of the pursuing mimic for coins. A wrong delivery still costs a life. |
-| 225 | 5 | Partial | Rolling stone tests the runner's position. Correct letters knock it back. Compact rooms replace a long scrolling escape path. |
+| 225 | 5 | Partial | Fuga adds a scrolling boulder run between ordinary solo rooms. Read the word ahead, jump or slide past traps and choose the high or low letter path. Each seal repels the stone. A collision retries the section. A wrong letter keeps the same word and prefix. The final gate pays saved coins. |
 | 225 | 6 | Partial | Wrong throws eject a block and release a guard. Correct ones raise the bars with a chime. Risk test checks the same word is retained. |
 | 225 | 7 | Partial | Staggered high ledges require a charged jump. Tapping a ledge handles the charge automatically. The rising tide damages the player. |
 | 225 | 8 | Not located | Gold exit takes the next word into a faster collapsing vault. It counts toward the same goal. |

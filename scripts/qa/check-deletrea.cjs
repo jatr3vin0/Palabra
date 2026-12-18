@@ -75,6 +75,9 @@ async function scenario({ level, mode, names }) {
         "spell",
         "fork",
         "elements",
+        "escape",
+        "wheel",
+        "decoy",
       ].includes(mode) &&
         ![1, 6, 10].includes(level)) ||
       shots[id]
@@ -190,11 +193,86 @@ async function scenario({ level, mode, names }) {
     vault = false,
     rope = false,
     swaps = 0;
+  const run = ["escape", "wheel", "decoy"].includes(mode);
+  let lives = 0,
+    prior = "",
+    failed = false,
+    last = -1,
+    acted = false;
   const words = [],
     kinds = new Set();
   for (let f = 0; f < 10000; f++) {
     const a = d();
     if (c.over) break;
+    if (run) {
+      if (a.stage === 0 && a.exit > 0 && a.exit < 2.4) {
+        lives = c.lives;
+        snap("choice");
+        tap(380, 684);
+        check(d().chase, "entry");
+        continue;
+      }
+      if (a.stage === 1) {
+        const b = a.chase;
+        check(b, "chase lost");
+        if (!prior) prior = a.word;
+        check(a.word === prior, "changed word");
+        if (a.exit > 0) {
+          check(
+            c.progress === 2 && c.correct === 2 && b.i === prior.length,
+            "credit",
+          );
+          check(
+            failed === (mode !== "escape") &&
+              c.wrong === Number(mode === "decoy"),
+            "failure accounting",
+          );
+          snap("clear");
+          return {
+            shots,
+            prior,
+            lives: c.lives,
+            wrong: c.wrong,
+            bonus: b.bonus,
+          };
+        }
+        check(c.progress === 1 && a.filled === b.i, "early credit");
+        if (b.pause > 0) {
+          check(
+            mode !== "escape" &&
+              c.lives === lives - 1 &&
+              c.wrong === Number(mode === "decoy"),
+            "strike",
+          );
+          failed = true;
+          last = -1;
+          snap("impact");
+        } else if (!b.done) {
+          const key = b.i * 2 + Number(b.passed);
+          if (key !== last) {
+            acted = false;
+            last = key;
+          }
+          const remaining = (b.passed ? 940 : b.pit) - b.d;
+          if (remaining > 0 && remaining < b.speed * 0.64 && !acted) {
+            acted = true;
+            snap(b.passed ? "letters" : "trap");
+            if (b.passed) {
+              if (b.high !== (!failed && mode === "decoy")) tap(560, 891);
+            } else if (
+              mode !== "wheel" ||
+              failed ||
+              a.boost > 0 ||
+              a.invincible > 0
+            )
+              tap(b.trap === 1 ? 165 : 560, 891);
+          }
+        }
+        tick(4);
+        continue;
+      }
+    }
+
     if (mode === "elements") {
       const power = [
         "agua",
@@ -699,6 +777,7 @@ async function scenario({ level, mode, names }) {
     }
     tick(6);
   }
+  check(!run, "missing escape");
   check(
     mode !== "spell" && mode !== "fork" && mode !== "elements",
     "power/fork missing",
