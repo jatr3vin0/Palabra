@@ -674,3 +674,13 @@ Forward runner through six bends. Swipe or tap to jump, duck, switch lanes and t
 Kept six turns, pursuit, terrain and the CAMINO trail. Despacio introduces small steering corrections on a narrow beam. Oversteering can cause a fall. ¡Casi! fills a visible three-step meter and triggers an armored sprint. A wrong fork used to advance and could charge twice. It now reopens the approach with the same word and no perfect bonus.
 
 No new spoken lines. The initial touch test missed earlier physical hazards. The corrected test clears them and verifies three lives before choosing the wrong sign. Checked 60 campaign runs, 100 browser input scenarios, seven fixture checks including 100 mixed runs, three real preview sizes and a fresh 3/3 bot in 73 seconds. Physical thumb timing remains open.
+
+### Comecocos de Palabras pre-change audit
+
+Two top-down mazes with buffered turns, alternating pursuit and scatter, reversible roles and a tunnel escape. Clear dots and collect named pickups while avoiding four hunters. Existing flank logic can march to a distant wall instead of cutting off the player. The shy hunter always flees to the same corner, even when the player is there. The hint counts defeated eyes and highlights empty quadrants. The last dot can bypass the order quota and a wrong order grants points. Keep the combo ladder, bonus fruit and changed second map. Make tactics readable and route advice reflect live threats.
+
+### Comecocos de Palabras results
+
+Kept buffered turns, tunnel escapes, two mazes and reversal combos. Introduced four named tactics and distinct silhouettes. The flanker cuts across the corridor and the shy hunter retreats to a far corner. A pulsing trail avoids current threats, empty regions and the decoy. Wrong pickups give no bonus. Clearing dots cannot skip the remaining orders.
+
+After a level-nine combat loss with six correct answers, three consecutive correct orders now earn a single shield. The first preview driver steered left blindly. It now reads the requested location and checks the credit. Final checks covered 60 campaign runs, 100 pointer cases, eight fixture checks including 100 mixed attempts, three exported preview sizes and a fresh 3/3 bot in 59 seconds. No new spoken lines. The route reflects current threats, not future movement. Physical phone precision remains open.

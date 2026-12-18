@@ -158,7 +158,7 @@ export const lessons = {
   comecocos: [
     "Clear the dots while avoiding the four hunters.",
     "Eat the matching fruit",
-    "Stars let you chase the hunters. Use the side tunnels to escape.",
+    "Follow the glowing trail toward quieter dots. Stars reverse the hunt. Use the side tunnels to escape.",
   ],
   ladrillos: [
     "Serve the ball and keep it bouncing off your paddle.",

@@ -156,7 +156,7 @@ The transferred games aventura, carrera, deletrea, frases, parejas, conecta, ban
 | carriles | bot-pass | 3/3 in 73s · Beam balance, close calls and same-fork retries |
 | invasores | bot-pass | 3/3 in 78s · Captain stalls, seventh shot and bunker holds |
 | honda | bot-pass | 2/2 in 42s · Material goals, trajectory banners and clean-shot stars |
-| comecocos | bot-pass | 8/8 in 38s · Clear entries and buffered turns |
+| comecocos | bot-pass | 3/3 in 59s · Hunter tactics, live route hints and streak shield |
 | vuelo | bot-pass | 3/3 in 72s · Beat timing, collision materials, feather retries and night transitions across ten levels |
 | ahorcado | bot-pass | 8/8 in 33s · Large letter rack and staged pictures |
 | escuadron | bot-pass | 3/3 in 52s · Looping couriers, live flashes and mothership shield |
