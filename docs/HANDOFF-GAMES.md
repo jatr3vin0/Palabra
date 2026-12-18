@@ -152,7 +152,7 @@ The transferred games aventura, carrera, deletrea, frases, parejas, conecta, ban
 | laberinto | bot-pass | 9/9 in 48s · All modes and survey time |
 | simon | bot-pass | 8/8 in 38s · Recall flashes then match the word |
 | piedras | bot-pass | 8/8 in 36s · Station vocabulary on moving stones |
-| escalada | bot-pass | 10/10 in 33s · Retire labels between jumps |
+| escalada | bot-pass | 3/3 in 46s · Altitude calls, steering, flight gear, gravity and retry net across ten levels |
 | carriles | bot-pass | 8/8 in 34s · Speed-scaled gates |
 | invasores | bot-pass | 9/9 in 31s · Marching ranks and keyboard aim |
 | honda | bot-pass | 9/9 in 32s · Fixed-step arc and one prompt per layout |

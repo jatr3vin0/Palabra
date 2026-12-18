@@ -775,6 +775,8 @@ export const T = {
   riverR: "El río",
   almostR: "¡Casi!",
   closeR: "¡Cerca!",
+  hatA: "sombrero",
+  threeHundredA: "trescientos",
   flyA: "¡Vuela!",
   twoHundredA: "Doscientos",
   hundredA: "Cien",

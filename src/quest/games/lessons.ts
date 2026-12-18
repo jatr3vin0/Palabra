@@ -136,9 +136,9 @@ export const lessons = {
     "A match saves your checkpoint. Cross the river without falling in.",
   ],
   escalada: [
-    "You bounce automatically. Steer onto the next platform.",
+    "Drag to steer each bounce. Touch an edge to wrap to the other side.",
     "Land on the matching ledge",
-    "A wrong landing brings a gust. Avoid cracked platforms and reach the summit.",
+    "Land on the named tool to keep climbing. After a gust, steer back to it. Tap to blast bats.",
   ],
   carriles: [
     "Switch lanes, jump over pits and duck under branches.",
