@@ -159,7 +159,7 @@ The transferred games aventura, carrera, deletrea, frases, parejas, conecta, ban
 | comecocos | bot-pass | 8/8 in 38s · Clear entries and buffered turns |
 | vuelo | bot-pass | 3/3 in 72s · Beat timing, collision materials, feather retries and night transitions across ten levels |
 | ahorcado | bot-pass | 8/8 in 33s · Large letter rack and staged pictures |
-| escuadron | bot-pass | 8/8 in 32s · Formation charge and aim |
+| escuadron | bot-pass | 3/3 in 52s · Looping couriers, live flashes and mothership shield |
 | meteoros | bot-pass | 3/3 in 66s · Moving ore, tow rescue, pursuit and beacon tests across ten levels |
 | neon | bot-pass | 8/8 in 32s · Swarms and fresh aim |
 | aviones | bot-pass | 8/8 in 33s · Flight paths and sights |
