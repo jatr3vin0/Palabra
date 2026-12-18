@@ -272,7 +272,7 @@ test("Ghost best is stage-specific and slower times do not overwrite it", () => 
 });
 test("Manual guard dodges, key throws, late checkpoint and chase in every world", () => {
   for (let w = 0; w < 8; w++) {
-    const { ctx, P, d, held, dir, step, lev, addCoin } = start(w, 3);
+    const { ctx, P, d, held, dir, step, lev, addCoin, scene } = start(w, 3);
     P.x = d().lair;
     addCoin(10);
     for (let i = 0; i < 1100 && d().guardian; i++) {
@@ -295,9 +295,18 @@ test("Manual guard dodges, key throws, late checkpoint and chase in every world"
     for (let j = 0; j < 1400 && d().chasing; j++) {
       const { kind, t, interval, destination, index, limit, paid } = d().chase;
       held.clear();
-      if (!paid && index >= Math.floor(limit / 2)) dir("down");
-      if (t / interval > 0.66 && t / interval < 0.69)
-        dir(kind === 0 ? "up" : "down");
+      if (!paid && index === Math.floor(limit / 2))
+        scene.down({ x: 360, y: 815 });
+      const p = t / interval,
+        { event, action } = d().chase;
+      if (p > 0.34 && p < 0.36) {
+        if (event === "crush") dir("down");
+        if (event === "spring") dir("up");
+      }
+      if (p > 0.66 && p < 0.69) {
+        if (action.endsWith("↑")) dir("up");
+        else if (action.endsWith("↓")) dir("down");
+      }
       if (kind === 2) held.add(destination > 0 ? "right" : "left");
       step();
     }
@@ -318,4 +327,124 @@ test("32 physical stages with the correct target in each of three slots", () => 
         "stage " + (l + 1) + " slot " + slot,
       );
     }
+});
+test("Load shifts each end of a seesaw and an empty beam levels out", () => {
+  const { P, lifts, step } = start();
+  const a = lifts[0];
+  assert.equal(a.kind, 0);
+  for (const side of [-1, 1]) {
+    P.x = a.x + side * 55;
+    P.y = a.y + a.tilt * side * 55;
+    P.vx = P.vy = 0;
+    P.on = true;
+    step(20);
+    assert(a.tilt * side > 0.21, "torque " + a.tilt);
+    assert(P.on && P.y > a.y + 10, "runner on descending side " + P.y);
+    P.x = a.x - 195;
+    P.on = false;
+    step(40);
+    assert(Math.abs(a.tilt) < 0.02);
+  }
+});
+test("A swimmer drifts without input and can swim against the current", () => {
+  const { P, held, step, d } = start(2);
+  P.x = 410;
+  P.y = 744;
+  P.vx = 0;
+  P.on = true;
+  step(26);
+  assert(d().wet && P.x > 420 && P.vx > 0);
+  held.add("left");
+  step(15);
+  assert(P.vx < 0);
+});
+test("All eight chases: separate buy, interrupted combo, checkpoint, no coin farming and tap recovery", () => {
+  const { pursuit } = mods["./pilgrimRoad"];
+  for (let world = 0; world < 8; world++) {
+    for (const speed of [0.5, 0.8, 1, 1.54]) {
+      let coins = 0,
+        spent = 0,
+        hits = 0,
+        won = false,
+        fail = false,
+        clicked = false;
+      const heard = [];
+      const scene = pursuit(
+        {
+          say: (x) => heard.push(x),
+          sfx: noop,
+          hurt: () => hits++,
+          fx: { burst: noop, confetti: noop },
+        },
+        world,
+        {},
+        () => {
+          if (coins < 3) return false;
+          coins -= 3;
+          spent++;
+          return true;
+        },
+        () => coins++,
+        () => coins,
+      );
+      const step = () => scene.update(speed / 60, 0, false);
+      scene.buy();
+      assert.equal(spent, 0);
+      for (let i = 0; i < 5200 && !won; i++) {
+        const a = scene.stats(),
+          p = a.t / a.interval;
+        const half = Math.floor(a.limit / 2);
+        if (!a.t) {
+          clicked = false;
+          if (a.index === half && !a.paid) {
+            scene.low();
+            assert.equal(spent, 0);
+            scene.tap({ x: 360, y: 820 });
+            scene.buy();
+            assert.equal(spent, 1);
+          }
+          const n = heard.length;
+          step();
+          assert.deepEqual(heard.slice(n), [a.cue]);
+          continue;
+        }
+        const deliberate = a.index === half + 1 && !fail;
+        if (!deliberate) {
+          const x = 360 + a.destination * 205;
+          if (p > 0.22 && p < 0.27 && a.destination) scene.tap({ x, y: 599 });
+          if (p > 0.34 && p < 0.39) {
+            if (a.event === "spring" && !a.leaps) scene.tap({ x, y: 560 });
+            if (a.event === "crush") scene.tap({ x, y: 710 });
+          }
+          if (p > 0.69 && !clicked) {
+            scene.tap({ x, y: a.action.endsWith("↓") ? 712 : 550 });
+            clicked = true;
+          }
+        }
+        // Run into a hazard deliberately. A prior slide may carry into a
+        // same-side lane in the snow, so oppose the required direction.
+        if (deliberate && a.destination)
+          scene.tap({ x: 360 - a.destination * 205, y: 712 });
+        won = step();
+        if (hits && !fail) {
+          assert.equal(scene.stats().index, half, world + " " + a.event);
+          assert.equal(coins, half + 1 - 3);
+          fail = true;
+        }
+      }
+      assert(
+        won && fail && hits === 1,
+        "world " +
+          world +
+          " speed " +
+          speed +
+          " hits " +
+          hits +
+          " " +
+          JSON.stringify(scene.stats()),
+      );
+      assert.equal(coins, scene.stats().limit - 3);
+      assert.equal(spent, 1);
+    }
+  }
 });

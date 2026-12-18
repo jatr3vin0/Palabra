@@ -541,6 +541,13 @@ export const aventura: GameDef = mission(
         remix = 0,
         shift = false;
       const sprint = (e: KeyboardEvent) => {
+        if (
+          chasing &&
+          e.type === "keydown" &&
+          !e.repeat &&
+          e.key.toLowerCase() === "b"
+        )
+          chase.buy();
         if (e.key === "Shift") shift = e.type === "keydown";
       };
       window.addEventListener("keydown", sprint);
@@ -548,7 +555,15 @@ export const aventura: GameDef = mission(
       const cancel = onInterrupt(() => {
         shift = charging = wheel = false;
       });
-      const chase = pursuit(ctx, world, skin, () => pay(3));
+      const chase = pursuit(
+        ctx,
+        world,
+        skin,
+        () => pay(3),
+        () => addCoin(),
+        () => coinsGot,
+        () => gear,
+      );
       const budget = Math.ceil(lev.flagX / 260) + 38;
       let lastSecond = budget,
         coinGoal = Math.min(35, 12 + world * 2 + n),
@@ -741,6 +756,7 @@ export const aventura: GameDef = mission(
         y: 605,
         base: (g.c0 + 16) * TS,
         kind: (world + n + i) % 5,
+        tilt: 0,
         t: 0,
       }));
       let pocket = 0,
@@ -1430,6 +1446,16 @@ export const aventura: GameDef = mission(
 
           for (const lift of lifts) {
             const old = lift.x;
+            const offset = P.x - old;
+            const riding =
+              P.on &&
+              Math.abs(offset) < 76 &&
+              Math.abs(P.y - lift.y - lift.tilt * offset) < 8;
+            if (lift.kind === 0) {
+              // Weight sets the torque. Unloaded boards return to horizontal.
+              const torque = riding ? clamp(offset / 168, -0.36, 0.36) : 0;
+              lift.tilt += (torque - lift.tilt) * Math.min(1, dt * 7);
+            }
             lift.x = lift.base + Math.sin(elapsed * 2) * 95;
             lift.y =
               605 +
@@ -1437,15 +1463,15 @@ export const aventura: GameDef = mission(
                 ? lift.t * 170
                 : lift.kind === 3
                   ? Math.cos(elapsed * 2) * 90
-                  : lift.kind === 0
-                    ? (lift.x - lift.base) * 0.4
-                    : 0);
+                  : 0);
             if (lift.t > 0) {
               lift.t += dt;
               if (lift.t > 2) lift.t = 0;
             }
-            if (P.on && Math.abs(P.y - lift.y) < 8 && Math.abs(P.x - old) < 73)
+            if (riding) {
               P.x += lift.x - old + (lift.kind === 2 ? dt * 150 : 0);
+              if (lift.kind === 0) P.y = lift.y + offset * lift.tilt;
+            }
           }
           if (g && P.x > (g.barrierCol + 1) * TS && !g.solved) {
             solve(g, P.x, P.y);
@@ -1679,7 +1705,7 @@ export const aventura: GameDef = mission(
                     : 1.14
                   : 1) *
               (mud ? 0.94 : 1) +
-            (wet && ax ? 24 : 0);
+            (wet ? 38 : 0);
           const traction = slippery ? (ax ? 1960 : 960) : ax ? 2600 : 3200;
           P.vx += clamp(tvx - P.vx, -traction * dt, traction * dt);
           if (ax) P.face = ax;
@@ -1761,14 +1787,20 @@ export const aventura: GameDef = mission(
           for (const lift of lifts)
             if (
               P.vy >= 0 &&
-              py0 <= lift.y + 6 &&
-              ny >= lift.y &&
+              py0 <= lift.y + (P.x - lift.x) * lift.tilt + 6 &&
+              ny >=
+                lift.y +
+                  (P.x - lift.x) * lift.tilt -
+                  (lift.kind === 0 &&
+                  Math.abs(py0 - lift.y - (P.x - lift.x) * lift.tilt) < 5
+                    ? 5
+                    : 0) &&
               Math.abs(P.x - lift.x) < 77 &&
               lift.y < GROUND_Y
             ) {
               P.on = true;
               P.vy = 0;
-              ny = lift.y;
+              ny = lift.y + (P.x - lift.x) * lift.tilt;
               if (lift.kind === 1 && !lift.t) lift.t = 0.01;
             }
           if (
@@ -1836,7 +1868,7 @@ export const aventura: GameDef = mission(
               const a = lifts[i];
               if (
                 a.kind !== 1 &&
-                Math.abs(P.y - a.y) < 5 &&
+                Math.abs(P.y - a.y - (P.x - a.x) * a.tilt) < 5 &&
                 Math.abs(P.x - a.x) < 69 &&
                 a.t <= 0 &&
                 ctx.held("down")
@@ -2509,12 +2541,25 @@ export const aventura: GameDef = mission(
           for (const lift of lifts) {
             const x = lift.x - cam;
             if (x < -90 || x > 810 || lift.y >= GROUND_Y) continue;
+            g.save();
+            if (lift.kind === 0) {
+              g.fillStyle = "#ad6335";
+              g.beginPath();
+              g.moveTo(x - 26, lift.y + 54);
+              g.lineTo(x, lift.y + 4);
+              g.lineTo(x + 26, lift.y + 54);
+              g.fill();
+              g.translate(x, lift.y);
+              g.rotate(Math.atan(lift.tilt));
+              g.translate(-x, -lift.y);
+            }
             if (lift.kind === 4) cloud(g, x - 55, lift.y - 8, 0.55, 0.9);
             g.fillStyle = lift.kind === 1 ? "#cf6148" : "#245378";
             rr(g, x - 76, lift.y, 152, 22, 10);
             g.fill();
             g.fillStyle = "#83e9ec";
             g.fillRect(x - 67, lift.y, 134, 5);
+            g.restore();
             if (lift.kind === 2)
               txt(g, "empuja →", x, lift.y - 22, {
                 size: 20,
@@ -3057,8 +3102,7 @@ export const aventura: GameDef = mission(
             return;
           }
           if (chasing) {
-            if (p.y >= 765) chase.low();
-            else chase.leap();
+            chase.tap(p);
             return;
           }
           if (p.y > 820 && p.y <= 913) {
@@ -3096,8 +3140,7 @@ export const aventura: GameDef = mission(
         hint() {
           if (navigating)
             call(road.stats().short === 1 ? "derecha" : "izquierda");
-          else if (chasing)
-            heard([V.avDip, V.avTree, V.avCart][chase.stats().kind]);
+          else if (chasing) chase.hint();
           else if (guardian && P.x > lair - 320)
             heard([V.duelFire, V.wardJump, V.wardWarn, V.avKey][phase()]);
           else {

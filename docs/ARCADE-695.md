@@ -52,12 +52,12 @@ Each row refers to the batch size and original item number in the owner’s thre
 | 225 | 5 | Core found | Use lifts a crate, turnip or stunned creature. Heavy cargo slows travel. Light objects fly farther. |
 | 225 | 6 | Core found | Slams and charged throws enter timed vaults. The first visit reveals the word and a persistent hammer. |
 | 225 | 7 | Core found | Walkers, flyers, plants, armored enemies and pursuers have different reactions. The armored enemy falls from an underside block hit. Pursuers replace ordinary walkers on harder courses. |
-| 225 | 8 | Core found | Five lift paths include tilt, collapse, conveyor, orbit and cloud. Tilt follows the lift position instead of the weight of the player. |
+| 225 | 8 | Core found | Seesaws tip under the runner’s weight and level out after a dismount. Collapse, conveyor, orbit and cloud lifts retain their paths. Conveyor arrows show empuja. |
 | 225 | 9 | Partial | Midway and finish flags, bonus points for spare time and a spoken ten-second countdown. Only the timed remix enforces the clock. |
 | 225 | 10 | Core found | Eight guardian sequences culminate in a moving weak point and thrown key crate. The last two demand four and six dodges. The gate key is credited on impact. |
 | 225 | 11 | Core found | One reserve slot for a shield, potion or key. Open the bag and use it while moving. |
 | 225 | 12 | Partial | Use on the ridge triggers a sweeping slide, vertical loop and launch. The routed loop is scripted after entry. |
-| 225 | 13 | Core found | Lake stages add buoyancy, strokes, current, an air gauge and refill pockets. The current augments forward travel rather than dragging an idle player. |
+| 225 | 13 | Core found | El Lago pushes an idle player to the right. Swim left against the signed current. Strokes, buoyancy, temporary surface running, air drain and refill bubbles remain active. |
 | 225 | 14 | Partial | The casa menu travels with the player. Bread, map, key and shield have spoken prices. The house is a shop overlay rather than a mandatory stop. |
 | 225 | 15 | Partial | Clearing a world unlocks three remixes. Each tracks a personal best and ghost locally. There is no online ranking. |
 | 150 | 1 | Partial | Full pace adds wind, wall ascent and a three-second surface run. Spanish signs mark pits and collapsing lifts. |
@@ -69,7 +69,7 @@ Each row refers to the batch size and original item number in the owner’s thre
 | 150 | 7 | Partial | Slide into a loop or board a lift with Use. Face the indicated direction and use the lever again before the split. Failure routes through a danger loop. |
 | 150 | 8 | Partial | Guardians telegraph fire, rising flood and falling stone. A summoned creature can be stunned and thrown. The key crate homes vertically after the dodges. |
 | 150 | 9 | Partial | Coins mark routes, multiply aerial score and trigger spoken milestones. One hundred pays a life with a celebration and vida extra banner. |
-| 150 | 10 | Partial | Eight world finales end with a forward-facing escape. Obstacles vary in sequence and pace. They share three actions and two pursuit backdrops. Use buys a midway restart for three coins. |
+| 150 | 10 | Partial | Eight forward-facing finales feature a thorn wheel, sand vortex, flood, flying flock, castle fire, eclipse, avalanche and collapsing mine. Time a double jump, brace in gusts, jump into a current, cross moving clouds, collect and use keys, remember directions, brake or duck then leap. A flag tap or B buys a three-coin midpoint retry. Each obstacle pays once. |
 
 ## Escuadrilla del Pacífico · `aviones`
 

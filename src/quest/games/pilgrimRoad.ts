@@ -4,7 +4,7 @@ import { T } from "../spoken";
 const small = { size: 21, color: "#fff", stroke: "#10162e", sw: 5 };
 const gold = { ...small, size: 27, color: "#ffe491" };
 export const remixes = ["Ruta", "Tiempo", "Intacto", "Monedas"];
-const dangers = [T.avDip, T.avTree, T.avCart];
+
 export type Run = { time: number; x: Float32Array; y: Float32Array };
 const memory = new Map<string, Run>();
 const id = (k: string) => "pal.road.2." + k;
@@ -321,83 +321,297 @@ export function pilgrimRoad(
   };
 }
 
-// The camera faces the runner. A warned hurdle travels from the horizon to the foot line.
+// Codes describe the physical route, in running order. Every cue is an
+// existing clip. Directional turns use the same signs as the road fork.
+const events = {
+  pit: [T.avDip, "↑", 0],
+  branch: [T.avTree, "↓", 0],
+  cartL: [T.avCart, "←", -1],
+  cartR: [T.avCart, "→", 1],
+  vine: [T.avVine, "↓", 0],
+  spring: [T.avSpring, "↑  ↑", 0],
+  sandL: [T.avLeft, "←  ↓", -1],
+  sandR: [T.avRight, "→  ↓", 1],
+  surfL: [T.avCurrent, "←  ↑", -1],
+  surfR: [T.avCurrent, "→  ↑", 1],
+  dive: [T.avDip, "↓", 0],
+  cloudL: [T.avLeft, "←  ↑", -1],
+  cloudR: [T.avRight, "→  ↑", 1],
+  fire: [T.duelFire, "↑", 0],
+  keyL: [T.avKey, "←", -1],
+  keyR: [T.avKey, "→", 1],
+  lock: [T.avKey, "↓", 0],
+  bellL: [T.avLeft, "←", -1],
+  bellR: [T.avRight, "→", 1],
+  iceL: [T.avHill, "←  ↓", -1],
+  iceR: [T.avHill, "→  ↓", 1],
+  rubbleL: [T.avRock, "←  ↑", -1],
+  rubbleR: [T.avRock, "→  ↑", 1],
+  crush: [T.avRock, "↓  ↑", 0],
+} as const;
+type EventId = keyof typeof events;
+const courses: EventId[][] = [
+  ["pit", "branch", "cartR", "spring", "vine", "cartL", "spring"],
+  ["cartL", "sandR", "pit", "sandL", "branch", "cartR", "sandL"],
+  ["dive", "surfL", "branch", "surfR", "dive", "surfR", "surfL", "dive"],
+  ["cloudL", "branch", "cloudR", "cartL", "spring", "cloudR", "cloudL", "fire"],
+  ["fire", "keyR", "branch", "lock", "cartL", "keyL", "fire", "lock"],
+  ["bellL", "pit", "bellR", "branch", "bellL", "fire", "bellL", "bellR"],
+  ["iceL", "cartR", "iceR", "pit", "iceL", "branch", "iceR", "iceL"],
+  [
+    "rubbleR",
+    "crush",
+    "cartL",
+    "rubbleL",
+    "pit",
+    "crush",
+    "rubbleR",
+    "crush",
+    "rubbleL",
+  ],
+];
+const roads = [
+  "#315b42",
+  "#aa572e",
+  "#135780",
+  "#623569",
+  "#4a3041",
+  "#20234a",
+  "#528ba9",
+  "#4b3e3a",
+];
+const accents = [
+  "#a9f386",
+  "#ffd07b",
+  "#64efff",
+  "#ffc28e",
+  "#ff7b48",
+  "#d3adff",
+  "#daeaff",
+  "#ffd368",
+];
+const runPose = { walk: 1 };
+const chaseText = { ...small, size: 24 };
+const flagText = { ...small, size: 19 };
+
 export function pursuit(
   c: GameCtx,
   world: number,
   skin: Look,
   spend: () => boolean,
+  earn: () => void,
+  balance: () => number,
+  gear: () => string = () => "",
 ) {
-  const interval = 2.12 - world * 0.064,
-    water = world === 2 || world === 5,
-    limit = 6 + (world % 3);
+  const route = courses[world],
+    limit = route.length,
+    half = Math.floor(limit / 2),
+    accent = accents[world];
   let index = 0,
+    failed: EventId = route[0],
     t = 0,
+    run = 0,
     lane = 0,
+    vx = 0,
     jump = 0,
     duck = 0,
     saved = 0,
     chain = 0,
-    paid = false,
     misses = 0,
-    miss = 0;
-  const kind = () =>
-    (index * (world % 2 ? 2 : 1) + world + Math.floor(index / 3)) % 3;
-  const destination = () => ((index + world) % 2 ? -1 : 1);
-  const warn = () => {
-    c.say(dangers[kind()]);
-    c.sfx("tick");
-  };
+    paid = false,
+    key = false,
+    savedKey = false,
+    leaps = 0,
+    crouched = false,
+    passed = false,
+    tapSide = 0,
+    flash = 0,
+    shake = 0,
+    denied = 0,
+    award = 0;
+  const event = () => route[Math.min(index, limit - 1)];
+  const destination = () => events[event()][2];
+  const interval = () =>
+    2.34 -
+    world * 0.064 +
+    (event() === "crush" || event() === "spring" ? 0.42 : 0) +
+    (index === half ? 0.45 : 0);
+  const hint = () => c.say(events[event()][0]);
+  const late = () => t / interval();
+  function buy() {
+    // A checkpoint is a deliberate purchase at the marked arch. Never charge
+    // for ducking. Save the key state of the arch, not a later door.
+    if (paid || index !== half || passed) return;
+    if (!spend()) {
+      denied = 0.72;
+      c.sfx("tick");
+      return;
+    }
+    paid = true;
+    saved = half;
+    savedKey = key;
+    c.sfx("good");
+    c.fx.burst(360, 806, accent, 25);
+  }
   function leap() {
-    if (jump <= 0) jump = 0.82;
+    if (jump > 0 && !(event() === "spring" && leaps === 1 && jump < 0.53))
+      return;
+    if (event() === "crush" && !crouched) return;
+    jump = 0.96;
+    duck = 0;
+    leaps++;
+    c.sfx("jump");
+    if (leaps === 2) c.fx.burst(360 + lane * 158, 618, accent, 20);
   }
   function low() {
     duck = 0.78;
-    if (!paid && index >= Math.floor(limit / 2) && spend()) {
-      saved = index;
-      paid = true;
-      c.sfx("good");
+    if (event() === "crush" && late() >= 0.19 && late() <= 0.54)
+      crouched = true;
+  }
+  function tap(p: Pt) {
+    if (
+      index === half &&
+      p.y >= 755 &&
+      p.y <= 855 &&
+      Math.abs(p.x - 360) < 124
+    ) {
+      buy();
+      return;
+    }
+    if (destination() && (p.x < 240 || p.x > 480)) {
+      tapSide = p.x < 240 ? -1 : 1;
+      // An early steering tap must not use up the jump for the rock.
+      if (late() < 0.52) return;
+    }
+    if (p.y > 690) low();
+    else leap();
+  }
+  function reset() {
+    t = jump = duck = leaps = tapSide = 0;
+    crouched = passed = false;
+  }
+  function protection() {
+    const k = gear(),
+      d = event();
+    if (k === "botas" && world === 6) return T.avBoot;
+    if (k === "chaqueta" && (world === 1 || world === 2)) return T.avJack;
+    if (k === "antorcha" && (world === 5 || d === "vine")) return T.torchG;
+    if (k === "capa" && events[d][1].endsWith("↑")) return T.avCape;
+    return "";
+  }
+  function test() {
+    const d = event(),
+      side = destination(),
+      up = jump > 0.065 && jump < 0.955;
+    if (side && lane * side < 0.62) return false;
+    switch (d) {
+      case "pit":
+      case "fire":
+      case "cloudL":
+      case "cloudR":
+      case "surfL":
+      case "surfR":
+      case "rubbleL":
+      case "rubbleR":
+        return up;
+      case "branch":
+      case "dive":
+      case "sandL":
+      case "sandR":
+        return duck > 0;
+      case "vine":
+        return duck > 0 || gear() === "antorcha";
+      case "lock":
+        return key && duck > 0;
+      case "spring":
+        return leaps >= 2 && up;
+      case "crush":
+        return crouched && up;
+      case "iceL":
+      case "iceR":
+        return duck > 0 && Math.abs(vx) < 0.48;
+      default:
+        return true;
     }
   }
   function update(dt: number, ax: number, bot: boolean) {
-    if (!t) warn();
+    if (!t) {
+      hint();
+      c.sfx("tick");
+    }
     t += dt;
+    run += dt;
     duck -= dt;
-    jump = Math.max(0, jump - dt);
-    const p = t / interval;
+    jump = Math.max(0, jump - dt * (gear() === "capa" ? 0.83 : 1));
+    flash -= dt;
+    shake -= dt;
+    denied -= dt;
+    const d = event(),
+      p = late(),
+      side = destination(),
+      pads = events[d][1];
     if (bot) {
-      ax = kind() === 2 ? destination() : 0;
-      if (p > 0.65 && p < 0.73) {
-        if (kind() === 0) leap();
-        if (kind() === 1) low();
+      ax = side;
+      if (p > 0.36 && p < 0.41) {
+        if (d === "spring" && !leaps) leap();
+        if (d === "crush") low();
+      }
+      if (p > 0.65 && p < 0.74) {
+        if (pads.endsWith("↑")) leap();
+        else if (pads.endsWith("↓")) low();
       }
     }
-    const target = ax || 0;
-    lane += clamp(target - lane, -dt * 3.9, dt * 3.9);
-    if (p >= 0.9 && miss !== index + 1) {
-      miss = index + 1;
-      const ok =
-        kind() === 0
-          ? jump > 0.09 && jump < 0.75
-          : kind() === 1
-            ? duck > 0
-            : lane * destination() > 0.61;
-      if (!ok) {
-        misses++;
+    const target = ax || tapSide;
+    if (world === 6) {
+      const brake = duck > 0 || (!target && gear() === "botas");
+      vx =
+        clamp(vx + target * dt * (brake ? 2 : 8), -3, 3) *
+        Math.exp(-dt * (brake ? (gear() === "botas" ? 22 : 14) : 1.22));
+      lane = clamp(lane + vx * dt, -1, 1);
+    } else {
+      const drift =
+        gear() === "chaqueta"
+          ? 0
+          : world === 1
+            ? -side * 1.32
+            : world === 2
+              ? 1.06
+              : 0;
+      lane = clamp(
+        lane + clamp(target - lane, -dt * 4.2, dt * 4.2) + dt * drift,
+        -1,
+        1,
+      );
+    }
+    if (!passed && p >= 0.9) {
+      if (!test()) {
+        failed = d;
         c.hurt(360 + lane * 158, 710);
+        c.fx.burst(360 + lane * 158, 667, "#ff5629", 48);
+        misses++;
+        shake = 0.45;
         index = saved;
-        miss = 0;
-        chain = 0;
-        t = 0;
-        duck = jump = 0;
+        key = savedKey;
+        chain = lane = vx = 0;
+        reset();
         return false;
       }
+      passed = true;
       chain++;
-      c.extraCoins++;
-      c.fx.burst(360 + lane * 158, 670, "#ffc752", 21);
+      flash = 0.42;
+      if (d === "keyL" || d === "keyR") key = true;
+      if (d === "lock") key = false;
+      // Previously the chase paid outside the spendable wallet, and each
+      // failed run could mint the same coins again.
+      if (index >= award) {
+        earn();
+        award = index + 1;
+      }
+      c.sfx("good");
+      c.fx.burst(360 + lane * 158, 670, accent, 34);
     }
     if (p >= 1) {
-      t = 0;
+      reset();
       index++;
       if (index >= limit) {
         c.fx.confetti(720);
@@ -406,109 +620,428 @@ export function pursuit(
     }
     return false;
   }
+
   function draw(g: CanvasRenderingContext2D) {
-    const p = t / interval,
-      d = kind(),
-      s = clamp((p - 0.26) / 0.64, 0, 1) ** 2;
-    g.fillStyle = water ? "#125378" : "#744935";
+    const d = event(),
+      p = late(),
+      side = destination(),
+      s = clamp((p - 0.26) / 0.64, 0, 1.22) ** 2;
+    const night = d === "bellL" || d === "bellR",
+      dark = night && p > 0.51 && !c.hintOn && gear() !== "antorcha";
+    g.save();
+    if (shake > 0)
+      g.translate(
+        12 * shake * Math.sin(run * 97),
+        10 * shake * Math.cos(run * 93),
+      );
+    // The two illuminated edges converge on the pursuer. The track scroll
+    // is continuous across obstacles, including the longer checkpoint beat.
+    g.fillStyle = roads[world];
     g.beginPath();
-    g.moveTo(295, 367);
-    g.lineTo(425, 367);
-    g.lineTo(830, 884);
-    g.lineTo(-110, 884);
+    g.moveTo(296, 368);
+    g.lineTo(424, 368);
+    g.lineTo(850, 896);
+    g.lineTo(-130, 896);
     g.fill();
-    for (let j = 0; j < 19; j++) {
-      const f = ((j / 19 + t * 0.55) % 1) ** 2;
-      g.fillStyle = j % 2 ? "#fff1b981" : "#3e204443";
-      g.fillRect(360 - 62 - f * 392, 367 + f * 517, 124 + f * 784, 2 + 8 * f);
+    for (let i = 0; i < 25; i++) {
+      const f = ((i / 25 + run * 0.53) % 1) ** 2,
+        r = 63 + 425 * f,
+        y = 368 + 528 * f;
+      g.fillStyle = i % 2 ? "#ffffff12" : "#04092120";
+      g.fillRect(360 - r, y, 2 * r, 2 + 12 * f);
+      g.fillStyle = accent;
+      g.fillRect(352 - r, y, 8 + 8 * f, 5 + 25 * f);
+      g.fillRect(360 + r, y, 8 + 8 * f, 5 + 25 * f);
+      if (i % 2 === 0) {
+        g.fillStyle = "#ffffff65";
+        g.fillRect(360 - r / 3, y, 2 + 3 * f, 2 + 14 * f);
+        g.fillRect(360 + r / 3, y, 2 + 3 * f, 2 + 14 * f);
+      }
     }
-    if (water) {
-      g.fillStyle = "#51cbef";
-      for (let i = 0; i < 15; i++) {
+    g.save();
+    g.translate(360, 426 + 6 * Math.sin(run * 4));
+    if (world === 0) {
+      // Rolling stone tangled in thorns.
+      g.rotate(-run * 3);
+      for (let i = 0; i < 12; i++) {
+        g.rotate(Math.PI / 6);
+        g.fillStyle = "#43743a";
         g.beginPath();
-        g.arc(i * 54, 406 + Math.sin(i + t * 6) * 18, 48, 0, 6.29);
+        g.moveTo(-20, -75);
+        g.lineTo(0, -111);
+        g.lineTo(12, -76);
         g.fill();
       }
-    } else {
-      g.save();
-      g.translate(360, 411);
-      g.rotate(-t * 4);
-      g.fillStyle = "#483a42";
-      g.beginPath();
-      g.arc(0, 0, 94, 0, 6.29);
-      g.fill();
-      g.strokeStyle = "#89705b";
+      disc(g, 0, 0, 87, "#172e34");
+      disc(g, -7, -8, 78, "#587464");
+      disc(g, -22, -20, 54, "#8ea373");
       g.lineWidth = 14;
+      g.strokeStyle = "#31564a";
       g.beginPath();
-      g.arc(0, 0, 73, 0, 4);
+      g.arc(0, 0, 54, 0, 4.9);
       g.stroke();
-      g.restore();
+    } else if (world === 1) {
+      for (let i = 0; i < 22; i++) {
+        const r = 145 - i * 5;
+        g.fillStyle = i % 2 ? "#ffc05d" : "#ab5329";
+        g.beginPath();
+        g.ellipse(
+          Math.sin(run * 6 + i * 0.31) * 26,
+          -80 + i * 8,
+          r,
+          13,
+          0.08 * Math.sin(i + run * 5),
+          0,
+          6.29,
+        );
+        g.fill();
+        disc(g, Math.cos(i + run * 10) * r, -84 + i * 8, 6, "#ffdf9a");
+      }
+    } else if (world === 2 || world === 6) {
+      for (let i = 0; i < 17; i++) {
+        const h =
+          world === 6 ? -64 + Math.abs(i - 8) * 12 : 18 * Math.sin(run * 5 + i);
+        disc(g, -400 + i * 50, h, 50, world === 6 ? "#d4f3ff" : "#248dc5");
+        disc(g, -400 + i * 50, h - 25, 29, "#f2feff");
+        disc(g, -400 + i * 50, h - 63 - 17 * Math.sin(i + run * 8), 6, accent);
+      }
+      if (world === 6)
+        for (let i = 0; i < 7; i++)
+          shard(g, (i - 3) * 48, 4 + 9 * Math.cos(run * 5 + i), 35, accent);
+    } else if (world === 3) {
+      // Furnace sun and beating wings.
+      disc(g, 0, -12, 85, "#ff624c");
+      disc(g, 0, -18, 70, "#ffba54");
+      for (let i = -2; i <= 2; i++) {
+        const x = i * 86,
+          y = Math.sin(run * 4 + i) * 26;
+        g.lineWidth = 10;
+        g.strokeStyle = "#452044";
+        g.beginPath();
+        g.moveTo(x - 42, y + 27 * Math.sin(run * 10 + i));
+        g.quadraticCurveTo(x - 15, y - 12, x, y + 12);
+        g.quadraticCurveTo(
+          x + 15,
+          y - 12,
+          x + 42,
+          y + 27 * Math.sin(run * 10 + i),
+        );
+        g.stroke();
+      }
+    } else if (world === 4) {
+      for (let j = -2; j <= 2; j++) {
+        g.fillStyle = "#402239";
+        g.fillRect(j * 78 - 33, -72, 66, 137);
+        g.fillStyle = "#ac5856";
+        g.fillRect(j * 78 - 31, -72, 61, 14);
+        g.fillStyle = "#ffab35";
+        g.fillRect(j * 78 - 7, -36, 14, 36);
+      }
+      fireline(g, 73, 210, run);
+    } else if (world === 5) {
+      disc(g, 0, -5, 79, "#ccbaff");
+      disc(g, 20, -17, 70, "#231739");
+      for (let i = -4; i <= 4; i++) {
+        const x = i * 55 + Math.sin(i + run * 3) * 23,
+          y = Math.cos(i + run * 4) * 21;
+        disc(g, x, y, 28, "#16132e");
+        disc(g, x - 8, y, 4, accent);
+        disc(g, x + 8, y, 4, accent);
+      }
+    } else {
+      for (let i = -4; i <= 4; i++) {
+        const h = 74 + 58 * Math.sin(i + run * 3);
+        g.fillStyle = "#2c2334";
+        g.beginPath();
+        g.moveTo(i * 58 - 42, -84);
+        g.lineTo(i * 58 + 32, -84);
+        g.lineTo(i * 58, h);
+        g.fill();
+        shard(g, i * 58, ((run * 160 + i * 71 + 500) % 193) - 66, 23, accent);
+      }
     }
-    if (p > 0.26) {
+    g.restore();
+    if (world === 1 || world === 2 || world === 6)
+      for (let i = 0; i < 27; i++) {
+        g.fillStyle = "#ffffff66";
+        const flow = world === 1 ? -side : 1;
+        g.fillRect(
+          ((((i * 119 + flow * run * 298) % 790) + 790) % 790) - 30,
+          422 + ((i * 57) % 287),
+          world === 6 ? 5 : 32,
+          4,
+        );
+      }
+    if (side && !dark) {
+      const x = 360 + side * 158;
+      g.fillStyle = "#80ffe737";
+      g.beginPath();
+      g.moveTo(360, 452);
+      g.lineTo(x - 81, 746);
+      g.lineTo(x + 81, 746);
+      g.fill();
+      ringAt(g, x, 729, 56 + 6 * Math.sin(run * 8), accent);
+    }
+    if (p > 0.26 && !passed) {
       g.save();
       g.translate(360, 414 + 319 * s);
       g.scale(0.16 + 0.84 * s, 0.16 + 0.84 * s);
-      if (d === 0) {
-        g.fillStyle = "#100d22";
+      if (
+        d === "pit" ||
+        d === "spring" ||
+        d === "cloudL" ||
+        d === "cloudR" ||
+        d === "surfL" ||
+        d === "surfR"
+      ) {
+        g.fillStyle = "#0b1026";
         g.beginPath();
-        g.ellipse(0, 0, 345, 46, 0, 0, 6.29);
+        g.ellipse(0, 0, 352, d === "spring" ? 85 : 42, 0, 0, 6.29);
         g.fill();
-      } else if (d === 1) {
-        g.fillStyle = "#a46435";
-        rr(g, -330, -130, 660, 55, 22);
-        g.fill();
-        g.fillStyle = "#fac68a";
-        g.fillRect(-308, -119, 616, 6);
+        if (d === "spring") {
+          for (let j = 0; j < 5; j++)
+            bar(g, -56, -14 - j * 10, 112, 7, j % 2 ? accent : "#ea6553");
+          bar(g, -72, -66, 144, 18, accent);
+        } else if (side) {
+          const x = side * (158 + 38 * Math.cos(p * 7));
+          if (world === 2)
+            for (let j = -6; j <= 6; j++)
+              disc(g, j * 56, -10 + 12 * Math.sin(run * 8 + j), 44, "#68d9ed");
+          for (let j = -2; j <= 2; j++)
+            disc(g, x + j * 28, -44 + 4 * j * j, 31, "#fff3d1");
+        }
+      } else if (d === "fire") fireline(g, 14, 340, run);
+      else if (d === "lock" || d === "keyL" || d === "keyR") {
+        if (side) {
+          g.translate(side * 158, -80);
+          ringAt(g, 0, -34, 29, "#ffdb49");
+          bar(g, -7, -12, 14, 77, "#ffdb49");
+          bar(g, -5, 42, 36, 13, "#fff3a1");
+        } else {
+          for (let i = -5; i <= 5; i++)
+            bar(g, i * 60 - 12, -215, 24, 218, "#b66944");
+          bar(g, -332, -122, 664, 26, "#eb9d53");
+          bar(g, -52, -139, 104, 94, "#f9c452");
+          disc(g, 0, -108, 13, "#482433");
+          bar(g, -8, -99, 16, 30, "#482433");
+        }
+      } else if (night) {
+        if (!dark) {
+          disc(g, side * 158, -74, 42, accent);
+          disc(g, side * 158, -80, 30, "#fffce9");
+        } else
+          for (let j = -6; j <= 6; j++)
+            disc(g, j * 55, -73 + Math.sin(j + run * 7) * 15, 70, "#191931e8");
+      } else if (d === "cartL" || d === "cartR") {
+        g.translate(-side * 119, 0);
+        bar(g, -180, -120, 360, 96, "#ae493a");
+        bar(g, -186, -121, 372, 15, "#ffb451");
+        for (let j = -1; j <= 1; j += 2) {
+          disc(g, j * 123, -20, 39, "#21263b");
+          disc(g, j * 123, -20, 24, "#ae6c46");
+          disc(g, j * 123, -20, 9, "#ffda71");
+        }
+      } else if (
+        d === "rubbleL" ||
+        d === "rubbleR" ||
+        (d === "crush" && p > 0.54)
+      ) {
+        for (let j = -5; j <= 5; j++)
+          shard(g, 56 * j, -12, side * j < 0 ? 88 : 37, "#be8768");
       } else {
-        g.translate(-destination() * 96, 0);
-        g.fillStyle = "#c24731";
-        rr(g, -164, -112, 328, 96, 15);
-        g.fill();
-        g.fillStyle = "#382439";
-        for (let i = -1; i <= 1; i += 2) {
-          g.beginPath();
-          g.arc(i * 112, -15, 31, 0, 6.29);
-          g.fill();
+        if (side)
+          for (let j = 0; j < 5; j++)
+            shard(g, -side * (36 + 49 * j), -51, 86, accent);
+        const y = d === "crush" ? -235 * (1 - p) : -139;
+        bar(
+          g,
+          -348,
+          y,
+          696,
+          58,
+          world === 2 ? "#196a84" : world === 6 ? accent : "#824432",
+        );
+        bar(g, -343, y + 5, 686, 10, accent);
+        for (let j = -5; j <= 5; j++) {
+          if (d === "vine")
+            disc(g, j * 58, y + 22 * Math.sin(run * 8 + j), 26, "#3eba70");
+          else bar(g, j * 58, y, 7, 56, "#0c192d60");
         }
       }
       g.restore();
     }
+    const x = 360 + 158 * lane;
+    g.fillStyle = "#080d227a";
+    g.beginPath();
+    g.ellipse(x, 742, 39, 10, 0, 0, 6.29);
+    g.fill();
     g.save();
-    g.translate(
-      360 + lane * 158,
-      740 - 162 * Math.sin((Math.PI * jump) / 0.82),
-    );
-    if (duck > 0) g.scale(1, 0.53);
-    person(g, 0, 0, 1.12, skin, t * 4, { walk: 1 });
+    g.translate(x, 740 - 151 * Math.sin((Math.PI * jump) / 0.96));
+    if (duck > 0) g.scale(1, 0.54);
+    person(g, 0, 0, 1.18, skin, run * 4, runPose);
     g.restore();
+    if (key) txt(g, T.avKey, x, 555, gold);
+    if (flash > 0) ringAt(g, x, 665, 111 - 122 * flash, accent);
+    // Keep signs and timing outside the thumb controls.
+    bar(g, 128, 251, 464, 82, "#101529ed");
     txt(
       g,
-      dangers[d] +
-        (d === 0 ? " ↑" : d === 1 ? " ↓" : destination() > 0 ? " →" : " ←"),
+      dark ? "Campana" : events[d][0] + "    " + events[d][1],
       360,
-      295,
+      282,
       gold,
     );
-    txt(g, index + 1 + " / " + limit + "   ×" + chain, 360, 795, gold);
-    if (index >= Math.floor(limit / 2))
-      txt(g, paid ? "✓ bandera" : "↓ bandera · 3", 360, 851, small);
+    bar(g, 152, 308, 416, 9, "#394265");
+    bar(
+      g,
+      152,
+      308,
+      416 * Math.min(1, p / 0.9),
+      9,
+      p >= 0.6 ? "#59f8bd" : accent,
+    );
+    const combo = d === "spring" || d === "crush";
+    if (combo) {
+      // The first gate is earlier than the normal impact window.
+      const first = d === "spring" ? leaps > 0 : crouched;
+      bar(g, 240, 342, 240, 47, "#101529ed");
+      txt(
+        g,
+        first ? "✓    ↑" : d === "spring" ? "↑    ·    ↑" : "↓    ·    ↑",
+        360,
+        366,
+        chaseText,
+      );
+      ringAt(
+        g,
+        first ? 393 : 327,
+        366,
+        17,
+        (first ? p >= 0.6 : p >= 0.2 && p <= 0.54) ? "#64ffba" : "#ffa255",
+      );
+    }
+    if (protection()) txt(g, protection(), 126, 513, small);
+    if (flash > 0) {
+      txt(g, "✓  ×" + chain, x, 565, chaseText);
+    }
+    if (shake > 0) {
+      bar(g, 178, 481, 364, 76, "#892432");
+      txt(
+        g,
+        "×   " + events[failed][0] + "   " + events[failed][1],
+        360,
+        519,
+        gold,
+      );
+      g.strokeStyle = "#ff553b";
+      g.lineWidth = 24 * shake;
+      g.strokeRect(6, 232, 708, 626);
+    }
+    txt(
+      g,
+      index + 1 + " / " + limit + "   ×" + chain + "   ● " + balance(),
+      360,
+      766,
+      chaseText,
+    );
+    if (index === half || paid) {
+      bar(
+        g,
+        240,
+        788,
+        240,
+        57,
+        denied > 0 ? "#9a2828" : paid ? "#144e46" : "#21243c",
+      );
+      txt(g, paid ? "✓ Bandera" : "Bandera · 3  [B]", 360, 818, flagText);
+    }
+    g.restore();
   }
   return {
     draw,
     update,
     leap,
     low,
+    hint,
+    buy,
+    tap,
     mistakes: () => misses,
     stats: () => ({
       index,
-      kind: kind(),
+      kind: destination() ? 2 : events[event()][1].endsWith("↑") ? 0 : 1,
+      event: event(),
+      protection: protection(),
+      cue: events[event()][0],
+      action: events[event()][1],
       destination: destination(),
+      lane,
       t,
       misses,
-      interval,
+      interval: interval(),
       paid,
       saved,
       limit,
+      key,
+      leaps,
+      crouched,
+      passed,
+      award,
     }),
   };
+}
+type Paint = CanvasRenderingContext2D;
+function disc(g: Paint, x: number, y: number, r: number, color: string) {
+  g.fillStyle = color;
+  g.beginPath();
+  g.arc(x, y, r, 0, Math.PI * 2);
+  g.fill();
+}
+function bar(
+  g: Paint,
+  x: number,
+  y: number,
+  w: number,
+  h: number,
+  color: string,
+) {
+  if (w <= 0) return;
+  g.fillStyle = color;
+  rr(g, x, y, w, h, Math.min(h / 3, w / 3, 10));
+  g.fill();
+}
+function ringAt(g: Paint, x: number, y: number, r: number, color: string) {
+  g.strokeStyle = color;
+  g.lineWidth = 7;
+  g.beginPath();
+  g.arc(x, y, r, 0, Math.PI * 2);
+  g.stroke();
+}
+function shard(g: Paint, x: number, y: number, r: number, color: string) {
+  g.fillStyle = "#241d36";
+  g.beginPath();
+  g.moveTo(x - r, y);
+  g.lineTo(x - r * 0.3, y - r);
+  g.lineTo(x + r * 0.78, y - r * 0.57);
+  g.lineTo(x + r, y + r * 0.33);
+  g.lineTo(x - r * 0.38, y + r * 0.5);
+  g.fill();
+  g.fillStyle = color;
+  g.beginPath();
+  g.moveTo(x - r, y);
+  g.lineTo(x - r * 0.3, y - r);
+  g.lineTo(x + r * 0.5, y - r * 0.6);
+  g.lineTo(x, y);
+  g.fill();
+}
+function fireline(g: Paint, y: number, width: number, t: number) {
+  for (let i = -width; i < width; i += 32) {
+    const h = 67 + 21 * Math.sin(i + t * 12);
+    g.fillStyle = "#ff5823";
+    g.beginPath();
+    g.moveTo(i - 27, y);
+    g.lineTo(i + Math.sin(t * 10 + i) * 18, y - h);
+    g.lineTo(i + 27, y);
+    g.fill();
+    disc(g, i, y - 8, 18, "#ffcd49");
+  }
 }

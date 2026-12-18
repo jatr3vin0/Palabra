@@ -10,6 +10,14 @@ After the Nieve adjustment the full run reached all Spanish goals and completed 
 
 The text of every entry in the review matched the corresponding uploaded list. The package includes a source check with a hash of each list and each request. The static build passed with the missing-voice override. The requested TypeScript filter returned no source errors. Unfiltered TypeScript reported 22 diagnostics in qa-tmp, scripts/sim-srs.ts and the server entry files.
 
+### Aventura world finales
+
+The eight chases now have authored obstacle sequences and distinct moving threats. A direction steers, ↑ jumps and ↓ ducks. Read the paired arrows in order on springs and cave collapses. Touch players can use the pad and buttons or tap a lane, then tap high or low. An early steering tap cannot spend a jump. The night route hides its direction after the warning. A torch keeps it visible and burns vines. A jacket cuts drift, boots help braking, and a cape extends air time. The flag at halfway accepts a tap or B. Ducking is free. A failed run restores the saved position and key state. A previously paid hurdle cannot award coins twice.
+
+El Lago now moves an idle swimmer with the current. Seesaws tilt around a fixed pivot in response to weight. Confirmed by moving across the pivot, dismounting and swimming against the current. No new recordings. The HUD uses Bandera, Campana and existing cue labels.
+
+All 32 stages passed three paired sets of guided runs, 192 total, plus 256 opening controls and challenge checks. The real-time level bot finished 3/3 in 50 seconds. The physics fixture also drove the eight bosses and chases without solve, then exercised tap controls, a forced miss and checkpoint recovery across four speeds. Captured 110 before and 126 after images of the chases. Physical iPhone play and listening remain open.
+
 ### Early victory and timing checks
 
 - Gemas. A level-ten loss after all 18 deliveries prompted 100 more campaigns. Four awarded a win after only 16 or 17 deliveries. A forced second rival overflow reproduced it even with no deliveries. A knockout in the last match now stops attacks and keeps the player’s board active. Charge the remaining pieces with the requested words. Land the last charged piece to win. A wrong selection costs a heart and keeps the same word. The 100 repeats finished with 18 correct answers and all seven guardian phases. `MODES=finish node scripts/qa/check-gemas.cjs` also exercised an early knockout and a wrong selection in both browsers at all ten levels. These runs include a forced board state. Normal play can still end in defeat after a failed defense. The new on-screen labels are “Charge with the word” and “Drop to strike”. Existing target audio is repeated.
