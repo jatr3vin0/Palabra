@@ -1,3 +1,4 @@
+import { onInterrupt } from "./interrupt";
 import { horizon } from "./horizons";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
@@ -128,6 +129,18 @@ export function prism(c: GameCtx, radio = false) {
     bonus = 0,
     shortcut = false,
     flawless = true;
+  // A tap fixes a physical destination, never the answer. Walking there is interruptible.
+  let aimed = -1,
+    approachDoor = false,
+    caveX = -1;
+  function cancelRoute() {
+    aimed = caveX = -1;
+    approachDoor = false;
+  }
+  function resetInput() {
+    cancelRoute();
+    held = tap = step = jump = 0;
+  }
   let door = false,
     treasure = 0,
     roomColor = 0,
@@ -137,12 +150,12 @@ export function prism(c: GameCtx, radio = false) {
   const jewel = (i: number) => 180 + 180 * i;
   function cave() {
     if (secret || !door || stone !== 2 || bonus || retry || clear) return;
+    resetInput();
     secret = true;
     bonus = 7;
     treasure = 0;
     roomColor = peak % 3;
     hero.x = 58;
-    held = step = tap = 0;
     if (radio) c.say(words[roomColor]);
     c.sfx("flip");
   }
@@ -150,23 +163,45 @@ export function prism(c: GameCtx, radio = false) {
     bonus -= dt;
     const d =
       +c.held("right") - +c.held("left") || held || (step > 0 ? tap : 0);
-    hero.x = clamp(hero.x + dt * 326 * d, 39, 681);
+    if (d) caveX = -1;
+    const speed = dt * 326;
+    hero.x = clamp(
+      hero.x + (caveX >= 0 ? clamp(caveX - hero.x, -speed, speed) : speed * d),
+      39,
+      681,
+    );
+    if (Math.abs(hero.x - caveX) < 1) caveX = -1;
     if (Math.abs(hero.x - jewel(roomColor)) < 38) {
       c.fx.burst(hero.x, 558, colors[roomColor], 22);
       treasure++;
       c.extraCoins += treasure;
+      c.fx.popup(hero.x, 522, "+" + treasure, colors[roomColor]);
       c.sfx("good");
       roomColor = (roomColor + 1) % 3;
-      if (treasure === 3) bonus = 0;
-      else if (radio) c.say(words[roomColor]);
+      if (treasure === 3) {
+        bonus = 0;
+        c.fx.burst(hero.x, 548, "#ffe184", 52);
+      } else if (radio) c.say(words[roomColor]);
     }
     if (bonus <= 0) {
       bonus = 0;
+      const retainedFrost = frost,
+        previousSea = sea;
+      const pendingInk = jewelDrop.ink,
+        queuedInk = nextInk;
       spawn();
-      frost = treasure === 3 ? 8 : 2;
+      jewelDrop.ink = pendingInk;
+      nextInk = queuedInk;
+      // Leaving the waterfall must not raise the tide or shorten a freeze.
+      sea = Math.min(previousSea, sea);
+      frost = Math.max(retainedFrost, treasure === 3 ? 8 : 2);
       hazard = 4;
       rockH = 0;
-      if (treasure === 3) shortcut = true;
+      if (treasure === 3) {
+        shortcut = true;
+        c.sfx("win");
+      }
+      if (radio && cache) c.say(cache.target.es);
       c.fx.popup(
         hero.x,
         y(hero.h) - 96,
@@ -193,9 +228,13 @@ export function prism(c: GameCtx, radio = false) {
       frost = 6;
       sea -= 65;
       boosts++;
-      c.fx.burst(x, v, "#a6ffff", 15);
+      c.fx.burst(x, v, "#a6ffff", 36);
+      c.fx.popup(x, v - 64, "❄ 6 s", "#b8ffff");
     } else {
-      sea += 48;
+      // Debounce the miss without blocking a deliberate retry. Leave time
+      // to reach either crystal before the tide can debit another life.
+      cool = 0.32;
+      sea = Math.min(sea + 48, hero.h - 65);
       missed = true;
       flawless = false;
       cache = c.round(2);
@@ -372,6 +411,7 @@ export function prism(c: GameCtx, radio = false) {
   }
 
   function spawn() {
+    resetInput();
     lastCall = -1;
     jewelDrop.ink = -1;
     nextInk = order % 7;
@@ -424,7 +464,35 @@ export function prism(c: GameCtx, radio = false) {
     gems(0);
   }
   setup();
-  function cast() {
+  function inSight(face: number) {
+    if (!cache || shelf !== stone) return -1;
+    // When both crystals lie ahead the near one blocks the far one.
+    const first = face > 0 ? 0 : 1;
+    for (let n = 0; n < 2; n++) {
+      const i = n ? 1 - first : first,
+        dx = (gemX(i) - hero.x) * face;
+      if (dx > 0) return dx > 42 && dx < 221 ? i : -1;
+    }
+    return -1;
+  }
+  function aim(i: number) {
+    if (
+      !cache ||
+      stone !== shelf ||
+      clear ||
+      retry ||
+      bonus ||
+      cool > 0 ||
+      c.over
+    )
+      return;
+    resetInput();
+    aimed = i;
+    hero.face = gemX(i) > hero.x ? 1 : -1;
+    if (inSight(hero.face) === i) cast();
+  }
+  function cast(collect = true) {
+    cancelRoute();
     if (bonus) return;
     if (
       retry ||
@@ -434,15 +502,10 @@ export function prism(c: GameCtx, radio = false) {
       c.over
     )
       return;
-    if (cache && stone === shelf) {
-      for (let i = 0; i < 2; i++) {
-        const dx = (gemX(i) - hero.x) * hero.face;
-        if (dx > 42 && dx < 221) {
-          claim(i);
-          if (missed) return;
-          break;
-        }
-      }
+    const shot = collect ? inSight(hero.face) : -1;
+    if (shot >= 0) {
+      claim(shot);
+      if (missed) return;
     }
     const span = hero.face * (frost > 0 ? 336 : 282);
     for (const a of arcs) if (a.h === hero.h && !a.sink) a.sink = 1;
@@ -465,10 +528,12 @@ export function prism(c: GameCtx, radio = false) {
     c.sfx("pop");
   }
   function input(d: Dir) {
+    cancelRoute();
     if (d === "up") jump = 0.22;
     else if (d === "down") {
       if (door && !secret && stone === 2) {
-        cave();
+        resetInput();
+        approachDoor = true;
         return;
       }
       for (const a of arcs) if (!a.sink) a.sink = 1;
@@ -481,6 +546,7 @@ export function prism(c: GameCtx, radio = false) {
     flawless = false;
     if (retry || clear || c.over) return;
     c.hurt(hero.x, y(hero.h) - 33);
+    resetInput();
     retry = 0.8;
   }
   function tick(dt: number) {
@@ -514,7 +580,7 @@ export function prism(c: GameCtx, radio = false) {
     }
     if (door && !secret) {
       doorTime += dt;
-      if (stone === 2 && Math.abs(hero.x - entrance()) < 44) {
+      if (aimed < 0 && stone === 2 && Math.abs(hero.x - entrance()) < 44) {
         cave();
         return;
       }
@@ -547,7 +613,7 @@ export function prism(c: GameCtx, radio = false) {
       c.say(T.prismFlood);
     }
     if (hero.h - sea > 190) warned = false;
-    if (frost <= 0)
+    if (frost <= 0 && !(missed && blink > 0.8))
       sea +=
         dt *
         (52 +
@@ -581,10 +647,23 @@ export function prism(c: GameCtx, radio = false) {
       }
     }
     retain(arcs, (a) => a.h > camera - 400);
-    const d =
+    let d =
       Number(c.held("right")) - Number(c.held("left")) ||
       held ||
       (step > 0 ? tap : 0);
+    if (
+      d ||
+      (approachDoor && stone !== 2) ||
+      (aimed >= 0 && (!cache || stone !== shelf))
+    )
+      cancelRoute();
+    if (approachDoor) d = Math.sign(entrance() - hero.x);
+    if (aimed >= 0) {
+      const middle = (land[shelf].left + land[shelf].right) / 2;
+      hero.face = gemX(aimed) > hero.x ? 1 : -1;
+      if (inSight(hero.face) === aimed) cast();
+      else d = Math.sign(middle - hero.x);
+    }
     if (d) hero.face = d;
     if (jump > 0 && (stone >= 0 || (arc && !arc.sink))) {
       hero.v = shortcut ? 805 : 664;
@@ -697,8 +776,11 @@ export function prism(c: GameCtx, radio = false) {
       return;
     }
     if (high === tiers && !crabs.some((a) => a.guard && !a.dead)) {
+      // A collapsing bridge may defeat the guard before the gem run ends.
+      // Keep the outstanding word on this island, including after a miss.
+      if (cache) return;
       if (radio && peak === peaks && c.progress < c.goal) {
-        if (!cache) gems(tiers);
+        gems(tiers);
         return;
       }
       if (flawless) c.extraCoins += 2;
@@ -716,14 +798,7 @@ export function prism(c: GameCtx, radio = false) {
     const middle = (target.left + target.right) / 2;
     if (stone >= 0) {
       if (cache && stone === shelf) {
-        const dx = gemX(cache.options.indexOf(cache.target)) - hero.x;
-        if (Math.abs(dx) < 45) {
-          input(dx >= 0 ? "left" : "right");
-          return;
-        }
-        hero.face = dx > 0 ? 1 : -1;
-        step = 0;
-        cast();
+        if (aimed < 0) aim(cache.options.indexOf(cache.target));
         return;
       }
       const next = land[Math.min(tiers, stone + 1)];
@@ -825,6 +900,22 @@ export function prism(c: GameCtx, radio = false) {
           v = y(land[shelf].h + 102),
           w = cache.options[i];
         g.save();
+        if (aimed === i || (aimed < 0 && inSight(hero.face) === i)) {
+          const color = aimed === i ? "#ffe279" : "#b1f7ff";
+          ring(g, x, v, 51 + 3 * Math.sin(7 * time), color);
+          if (aimed === i)
+            for (let k = 1; k < 7; k++) {
+              const t = (k + ((time * 4) % 1)) / 7;
+              oval(
+                g,
+                hero.x + (x - hero.x) * t,
+                y(hero.h) - 40 - 62 * t,
+                4,
+                4,
+                color,
+              );
+            }
+        }
         g.translate(x, v);
         g.rotate(Math.PI / 4);
         slab(g, -35, -35, 70, 70, "#327abf", 10);
@@ -875,7 +966,13 @@ export function prism(c: GameCtx, radio = false) {
       g.save();
       g.translate(hero.x, y(hero.h));
       g.scale(hero.face * 0.84, 0.84);
-      runner(g, 0, 0, step > 0 || held ? time : 0, "#ffe090");
+      runner(
+        g,
+        0,
+        0,
+        step > 0 || held || aimed >= 0 || approachDoor ? time : 0,
+        "#ffe090",
+      );
       g.restore();
       if (blink > 0) ring(g, hero.x, y(hero.h) - 38, 43, "#fef4a987");
     }
@@ -982,6 +1079,8 @@ export function prism(c: GameCtx, radio = false) {
         const x = jewel(i),
           v = 554 + 7 * Math.sin(time * 4 + i);
         g.save();
+        if (Math.abs(caveX - x) < 38)
+          ring(g, x, v, 45 + 3 * Math.sin(time * 8), "#fffad7");
         g.translate(x, v);
         g.rotate(Math.PI / 4);
         slab(g, -27, -27, 54, 54, colors[i], 8);
@@ -989,6 +1088,7 @@ export function prism(c: GameCtx, radio = false) {
         g.restore();
         text(g, words[i], x, 486, 22);
       }
+      if (caveX >= 0) ring(g, caveX, 631, 14, "#fff5be");
       runner(g, hero.x, 652, time, "#ffe37e");
     }
     const keys = ["←", "→", "↓", "↑", "🌈"];
@@ -1019,6 +1119,7 @@ export function prism(c: GameCtx, radio = false) {
     frost = 8;
   });
   return {
+    destroy: onInterrupt(resetInput),
     update: tick,
     draw,
     solve: pilot,
@@ -1026,11 +1127,12 @@ export function prism(c: GameCtx, radio = false) {
       c.hintOn = true;
       c.assisted = true;
     },
-    act: cast,
+    act: () => cast(),
     dir: input,
     down(p: Pt) {
       if (p.y < 875 && bonus > 0) {
-        held = p.x > hero.x ? 1 : -1;
+        resetInput();
+        caveX = clamp(p.x, 39, 681);
         return;
       }
       if (
@@ -1038,15 +1140,32 @@ export function prism(c: GameCtx, radio = false) {
         door &&
         !secret &&
         stone === 2 &&
+        !(
+          cache &&
+          shelf === stone &&
+          Math.abs(p.x - gemX(0)) <= 76 &&
+          Math.abs(p.y - y(land[shelf].h + 102)) <= 55
+        ) &&
         Math.abs(p.x - entrance()) < 60 &&
         Math.abs(p.y - y(land[2].h) + 60) < 80
       ) {
-        cave();
+        input("down");
         return;
       }
       if (p.y < 875) {
+        if (
+          cache &&
+          shelf === stone &&
+          Math.abs(p.y - y(land[shelf].h + 102)) <= 134
+        ) {
+          for (let i = 0; i < 2; i++)
+            if (Math.abs(p.x - gemX(i)) <= 76) {
+              aim(i);
+              return;
+            }
+        }
         hero.face = p.x > hero.x ? 1 : -1;
-        cast();
+        cast(false);
         return;
       }
       const i = Math.min(4, Math.floor(p.x / 142));
@@ -1060,6 +1179,9 @@ export function prism(c: GameCtx, radio = false) {
       held = 0;
     },
     dbg: () => ({
+      aimed,
+      caveX,
+      approachDoor,
       secret,
       bonus,
       door,

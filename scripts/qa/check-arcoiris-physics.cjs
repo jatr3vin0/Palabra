@@ -22,7 +22,7 @@ const mods = {
 function load(path) {
   const src = fs.readFileSync("src/quest/" + path + ".ts", "utf8").replace(
     "dbg: () => ({",
-    `fixture:{claim,
+    `fixture:{claim,ledge:i=>{high=shelf=i;spawn();crabs.length=0;},
     near:()=>{high=2;spawn();hero.x=entrance()+128;arcs.push({x:entrance(),h:land[2].h,sink:1,ink:2,life:2,span:240})},
     enter:()=>{hero.x=entrance()},
     room:()=>{high=2;spawn();door=true;cave()},
@@ -214,7 +214,14 @@ test("final summit holds for outstanding words", () => {
   f.top();
   tick(100);
   assert(d().cache && d().shelf === d().high && !c.over);
-  c.progress = c.goal;
+  for (let j = 0; j < c.goal; j++) {
+    const a = d().cache;
+    assert(a && !c.over);
+    f.claim(a.options.indexOf(a.target));
+    assert.equal(c.progress, j + 1);
+    tick(1);
+  }
+  assert.equal(d().cache, undefined);
   tick(100);
   assert(c.win);
 });
@@ -259,4 +266,82 @@ test("hundred mixed island routes reach the summit", () => {
   }
   console.log(failures.length, failures.slice(0, 10));
   assert.equal(failures.length, 0);
+});
+test("both ledge edges can target either crystal without grading the blocker", () => {
+  for (let level = 1; level <= 10; level++)
+    for (const side of [-1, 1])
+      for (const target of [0, 1]) {
+        const { s, d, c, tick } = setup(level);
+        const round = d().cache;
+        round.target = round.options[target];
+        d().hero.x = 360 + side * 243;
+        s.down({ x: target ? 505 : 215, y: 654 });
+        s.up();
+        for (let i = 0; i < 110 && !c.progress && !c.wrong; i++) tick(1);
+        assert.equal(c.wrong, 0);
+        assert.equal(c.progress, 1);
+        assert.equal(d().boosts, 1);
+      }
+});
+test("tap the revealed waterfall, walk inside, carry the treasure back without consuming the pending drop", () => {
+  for (let level = 1; level <= 10; level++) {
+    const { s, d, f, c, tick, heard } = setup(level);
+    f.near();
+    tick(2);
+    assert(d().door);
+    const x = d().land[2].left + 56;
+    s.down({ x, y: 696 });
+    s.up();
+    tick(4);
+    assert(d().approachDoor && !d().secret && d().hero.x > x + 44);
+    tick(24);
+    assert(d().secret && d().bonus > 0);
+    const tide = d().sea;
+    Object.assign(d().jewelDrop, {
+      ink: 0,
+      x: 580,
+      h: d().hero.h + 130,
+      age: 0.15,
+    });
+    for (let t = 0; t < 3; t++) {
+      s.down({ x: 180 + 180 * d().roomColor, y: 550 });
+      s.up();
+      for (let i = 0; i < 100 && d().treasure === t; i++) tick(1);
+      assert.equal(d().treasure, t + 1);
+    }
+    assert.equal(c.extraCoins, 6);
+    assert.equal(c.wrong, 0);
+    assert.equal(c.progress, 0);
+    assert(d().shortcut && d().frost === 8 && d().sea <= tide);
+    assert.equal(d().jewelDrop.ink, 0);
+    assert.equal(d().jewelDrop.age, 0.15);
+    assert.equal(heard.at(-1), d().cache.target.es);
+  }
+});
+test("both approaches to every raised ledge preserve the chosen crystal", () => {
+  let count = 0;
+  for (let level = 1; level <= 10; level++)
+    for (
+      let ledge = 1;
+      ledge <= 6 + Number(level >= 4) + Number(level >= 8);
+      ledge++
+    )
+      for (const side of [-1, 1])
+        for (const target of [0, 1]) {
+          const { s, d, c, tick, f } = setup(level);
+          f.ledge(ledge);
+          const round = d().cache;
+          round.target = round.options[target];
+          const { left, right } = d().land[ledge];
+
+          d().hero.x = side < 0 ? left + 12 : right - 12;
+          s.down({ x: (left + right) / 2 + (target ? 87 : -87), y: 654 });
+          s.up();
+          for (let i = 0; i < 100 && !c.progress && !c.wrong; i++) tick(1);
+          assert.equal(c.wrong, 0);
+          assert.equal(c.progress, 1);
+          assert.equal(d().boosts, 1);
+          count++;
+        }
+  assert.equal(count, 280);
 });

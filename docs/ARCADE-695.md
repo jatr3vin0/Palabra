@@ -33,13 +33,13 @@ Each row refers to the batch size and original item number in the owner’s thre
 | Batch | Item | Initial finding | Current behavior and limits |
 | --- | --- | --- | --- |
 | 320 | 1 | Core found | Collapsing a live bridge of the requested color drops a bouncing jewel. Move under it before it sinks or expires. Catching the jewel pays a coin and freezes the tide. Wrong-color arcs pay 25 points without creating a jewel. |
-| 320 | 2 | Core found | The flood accelerates with idle time. A correct picture gem freezes it and pushes water back. A wrong prize costs one life and repeats the word. |
+| 320 | 2 | Core found | Tap a picture gem to line up and cast. Movement or jumping cancels the run. Casting into open sky builds a bridge without grading a gem. A match freezes the tide and drains water. A miss costs a life, repeats the order and leaves time for the retry. |
 | 320 | 3 | Core found | Catching all seven colors in order triggers a rainbow, ten extra coins, a six-second freeze, receding water and a boosted jump. Missed jewels requeue the color. The three cave jewels remain separate. |
 | 320 | 4 | Core found | Successive casts reset the streak timer and play the speed calls. Breaking the streak removes its protection. Touch checks test climbing from a new arc. |
 | 320 | 5 | Core found | The second ledge has a named crab patrol and an El cangrejo call. Clearing it with an arc activates the spring shortcut. |
 | 320 | 6 | Core found | Four island introductions lead into named bee, fire, eye and bear hazards with different paths. The hazard word appears before contact and Cuidado plays when no picture target is pending. |
-| 320 | 7 | Partial | A falling arc reveals a door behind animated water. Entering the secret room pauses hazards. Chase three called colors, earn up to six coins and a spring, then return. Tests include timeout. |
-| 320 | 8 | Core found | Only falling arcs hit the moving summit weak point. The label alternates cabeza and cola with its position. Reaching the last summit without enough words now requires completing the gem orders. |
+| 320 | 7 | Partial | Collapse an arc at the carved waterfall, then approach the opening. Walk or tap to run to three Spanish color calls in seven seconds. A full set pays six coins and a spring. The tide, an active freeze and pending jewel are protected. Tested approach and return on all ten levels, plus timeout. |
+| 320 | 8 | Core found | Only falling arcs hit the moving summit weak point. Its label alternates cabeza and cola. Every summit keeps an unclaimed order live after the guard falls. The last summit waits for all remaining words. |
 
 ## Aventura del Peregrino · `aventura`
 

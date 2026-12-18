@@ -96,7 +96,65 @@ async function scenario({ level, mode }) {
 
   tick(9);
   snap("start");
-  if (mode === "jump") {
+  if (mode === "far" || mode === "cancel" || mode === "far-wrong") {
+    const word = d().cache.target,
+      correct = d().cache.options[1].id === word.id ? 1 : 0;
+    const goal = mode === "far-wrong" ? 1 - correct : correct;
+    const direction = goal ? 70 : 210;
+    fire("down", direction, 932);
+    until(() => (goal ? d().hero.x < 151 : d().hero.x > 569), 150);
+    fire("up", direction, 932);
+    const start = d().hero.x;
+    tap(goal ? 505 : 215, 654);
+    tick(6);
+    check(
+      !c.progress &&
+        !c.wrong &&
+        d().aimed === goal &&
+        Math.abs(d().hero.x - start) > 3,
+      "approach",
+    );
+    snap("aim");
+    if (mode === "cancel") {
+      tap(498, 930);
+      tick(12);
+      check(
+        d().aimed === -1 && d().hero.h > 20 && !c.progress && !c.wrong,
+        "jump interrupts",
+      );
+    } else {
+      until(() => c.progress || c.wrong, 150);
+      if (mode === "far-wrong") {
+        check(
+          c.wrong === 1 &&
+            c.lives === 2 &&
+            d().cache.target.id === word.id &&
+            !c.progress,
+          "far debit",
+        );
+        tap(goal ? 505 : 215, 654);
+        tick(6);
+        check(c.wrong === 1 && c.lives === 2 && !c.progress, "no double bill");
+        tick(60);
+        const second = d().cache.options[1].id === word.id ? 1 : 0;
+        tap(second ? 505 : 215, 654);
+        until(() => c.progress, 180);
+      }
+      check(
+        c.progress === 1 &&
+          c.wrong === Number(mode === "far-wrong") &&
+          d().boosts === 1,
+        "selected gem",
+      );
+    }
+  } else if (mode === "empty") {
+    tap(d().cache.target === d().cache.options[1] ? 80 : 642, 420);
+    tick(4);
+    check(
+      !c.progress && !c.wrong && d().arcs.length === 1 && d().cache,
+      "empty cast",
+    );
+  } else if (mode === "jump") {
     tap(498, 930);
     tick(9);
     check(d().hero.h > 15, "jump");
@@ -206,7 +264,8 @@ async function scenario({ level, mode }) {
         Object.assign(__quest.save(), { stage: 2, gender: "boy" });
       });
       for (const mode of (
-        process.env.MODES || "jump,gem,collapse,climb,retry,jewels"
+        process.env.MODES ||
+        "jump,gem,collapse,climb,retry,jewels,far,cancel,far-wrong,empty"
       ).split(",")) {
         for (let level = 1; level <= 10; level++) {
           const { shots, ...result } = await p.evaluate(scenario, {
