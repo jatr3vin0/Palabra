@@ -22,7 +22,7 @@ const mods = {
 function load(path) {
   const src = fs.readFileSync("src/quest/" + path + ".ts", "utf8").replace(
     "dbg: () => ({",
-    `fixture:{cease:()=>{gun=300},foes,bolts,medals,pulse,hurt,aim,vulnerable,destroy,
+    `fixture:{pos,current,shots,lanes,boost:()=>{rank=2},cease:()=>{gun=300},foes,bolts,medals,pulse,hurt,aim,vulnerable,destroy,
   tag:()=>signal.target,
   swap:()=>signal=c.round(2),
   fatal:()=>{rank=2;immune=0;hull=1;hurt()},
@@ -221,4 +221,198 @@ test("hundred mixed flights finish all orders and the fortress", () => {
         JSON.stringify([l, k, c.progress, c.wrong, d().hp]),
       );
     }
+});
+test("recovery retains its own call after a new order", () => {
+  const { f, d, tick } = setup();
+  f.cease();
+  tick(63);
+  f.set(120, 433);
+  f.fatal();
+  const a = f.medals[0];
+  const target = f.tag();
+  f.swap();
+  assert.notEqual(target.id, f.tag().id);
+  assert.equal(a.rescue.target, target);
+  f.clear();
+  f.set(580, 780);
+  tick(146);
+  f.set(a.x, a.y);
+  tick(1);
+  assert.equal(d().rank, 2);
+});
+test("a weapon switch does not rewrite a flying bolt", () => {
+  for (const laser of [true, false]) {
+    const { f, s, tick } = setup();
+    f.boost();
+    if (laser) s.act();
+    tick(1);
+    const shot = f.shots.find((a) => !a.vx);
+    assert.equal(shot.laser, laser);
+    f.shots.splice(0, f.shots.length, shot);
+    s.act();
+    f.cease();
+    const foe = {
+      x: shot.x,
+      y: shot.y - 16,
+      hp: 4,
+      ground: false,
+      vx: 0,
+      delay: 10,
+    };
+    f.foes.push(foe);
+    tick(1);
+    assert.equal(foe.hp, laser ? 2 : 3);
+  }
+});
+test("both moving openings stay aligned with the barrage until a bomb clears them", () => {
+  for (let n = 1; n <= 10; n++) {
+    const { f, d, c, tick } = setup(n);
+    f.clear();
+    c.progress = c.goal;
+    while (d().storm < 2 && d().t < 35) tick(1);
+    assert.equal(d().storm, 2);
+    assert.notEqual(f.lanes[0].x, f.lanes[1].x);
+    for (const lane of f.lanes) {
+      const row = f.bolts.filter((b) => Math.abs(b.y - lane.y) < 0.01);
+      assert.equal(row.length, 10);
+      assert(row.every((b) => Math.abs(b.x - lane.x) >= 108));
+    }
+    f.pulse();
+    assert.equal(d().lastClear, 20);
+    assert.equal(d().bolts, 0);
+    assert(f.lanes.every((a) => a.y > 900));
+  }
+});
+test("at high altitude the selected roof releases a guardian that intercepts a bolt", () => {
+  for (const silent of [false, true]) {
+    for (let level = 1; level <= 10; level++) {
+      const { c, f, d, tick } = setup(level);
+      c.say = (word, done) => {
+        if (!silent) done?.();
+      };
+      c.progress = c.goal;
+      f.set(360, 433);
+      tick(545);
+      const roof = [T.fairyShop, T.fairyHome, T.fairyWorks].indexOf(d().site);
+      assert(roof >= 0);
+      f.set(120 + 240 * roof, 433);
+      tick(96);
+      assert.equal(d().siteHit, -1);
+      for (let i = 0; i < 220 && d().fairy <= 0; i++) tick(1);
+      assert.equal(d().siteHit, roof);
+      assert(d().fairy > 0);
+      const start = d().fairy;
+      f.aim(d().x, d().y - 70, 0);
+      tick(1);
+      assert(d().deflect > 0 && d().fairy < start - 1);
+      assert.equal(c.wrong, 0);
+    }
+  }
+});
+function fireAt(f, x, y) {
+  f.shots.push({ x, y: y + 16, vx: 0, vy: -960, laser: false, power: 0 });
+}
+test("a locked turret deflects a center hit and tracks the pilot on either side", () => {
+  const { f, tick } = setup();
+  f.cease();
+  tick(65);
+  const a = f.foes[0];
+  f.swap();
+  f.set(80, 650);
+  a.delay = 0;
+  fireAt(f, a.x, a.y);
+  tick(1);
+  assert.equal(a.hp, 6);
+  assert(a.recoil > 0);
+  assert(f.bolts.at(-1).vx < 0);
+  f.set(650, 650);
+  a.delay = 0;
+  tick(1);
+  assert(f.bolts.at(-1).vx > 0);
+});
+test("only the announced side core admits damage and the center opens last", () => {
+  for (let n = 1; n <= 10; n++) {
+    const { c, f, tick, d, heard } = setup(n);
+    c.progress = c.goal;
+    f.clear();
+    tick(d().arrival * 60 + 2);
+    assert.equal(f.current(), 0);
+    const left = d().hp[0],
+      right = d().hp[1],
+      middle = d().hp[2];
+    fireAt(f, f.pos(1), 308);
+    fireAt(f, f.pos(2), 308);
+    tick(1);
+    assert.deepEqual(d().hp, [left, right, middle]);
+    for (let j = 0; j < left; j++) fireAt(f, f.pos(0), 308);
+    fireAt(f, f.pos(1), 308);
+    tick(1);
+    assert.equal(d().hp[1], right);
+    assert.equal(f.current(), 1);
+    assert.equal(heard.at(-1), f.tag().es);
+    fireAt(f, f.pos(2), 308);
+    tick(1);
+    assert.equal(d().hp[2], middle);
+    for (let j = 0; j < right; j++) fireAt(f, f.pos(1), 308);
+    fireAt(f, f.pos(0) + 157, 308);
+    tick(1);
+    assert.equal(d().hp[2], middle);
+    assert.equal(f.current(), 2);
+    fireAt(f, f.pos(2), 308);
+    tick(1);
+    assert.equal(d().hp[2], middle - 1);
+  }
+});
+test("a matching medal keeps the chain for nine seconds, a normal medal for five", () => {
+  for (const match of [false, true]) {
+    const { f, tick, d } = setup();
+    f.clear();
+    tick(62);
+    const medal = { tag: f.tag(), x: 360, y: 747, kind: 0, i: 0 };
+    if (!match) f.swap();
+    f.medals.push({ ...medal });
+    tick(1);
+    tick(340);
+    assert.equal(d().combo, match ? 1 : 0);
+    f.medals.push({ ...medal });
+    tick(1);
+    assert.equal(d().points, match ? 600 : 200);
+    tick(550);
+    assert.equal(d().combo, 0);
+  }
+});
+test("red and blue loadouts follow the spoken color and rotation tightens at every level", () => {
+  let previous = 200;
+  for (let n = 1; n <= 10; n++) {
+    for (const blue of [false, true]) {
+      const { f, d, c, heard, tick } = setup(n);
+      f.clear();
+      c.round = () => {
+        const options = [
+          { id: 1, es: "casa" },
+          { id: 2, es: "pan" },
+        ];
+        return { options, target: options[Number(blue)], mode: "w2e" };
+      };
+      tick(151);
+      assert(heard.includes(blue ? T.powerBlue : T.powerRed));
+      let steps = 0;
+      while (d().match !== blue && steps < 160) {
+        tick(1);
+        steps++;
+      }
+      assert(steps < 160);
+      if (blue) {
+        assert(steps < previous);
+        previous = steps;
+      }
+      if (!blue) while (!d().match && d().word) tick(1);
+      assert(d().word);
+      f.set(d().cx, d().cy);
+      tick(1);
+      assert.equal(c.progress, 1);
+      assert.equal(d().beam, blue);
+      assert.equal(d().rank, 2);
+    }
+  }
 });

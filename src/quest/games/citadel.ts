@@ -42,7 +42,7 @@ export function siege(c: GameCtx, radio = false) {
   let arrival = scheduled;
   const foes: Foe[] = [],
     bolts: Bolt[] = [],
-    shots: Bolt[] = [],
+    shots: (Bolt & { laser: boolean; power: number })[] = [],
     hp = [25 + l, 25 + l, 54 + l * 2];
   let t = 0,
     x = 360,
@@ -64,7 +64,7 @@ export function siege(c: GameCtx, radio = false) {
   const pos = (i: number) =>
     360 +
     Math.sin((t - arrival) * (i === 2 ? 1.24 : 0.75)) * 113 +
-    [-157, 157, 0][i];
+    (i === 2 ? 0 : i ? 157 : -157);
   const interval = 1.6 - l * 0.065,
     sites = [T.fairyShop, T.fairyHome, T.fairyWorks],
     secret = l % 3;
@@ -73,6 +73,7 @@ export function siege(c: GameCtx, radio = false) {
     i: number;
     tag?: Round["target"];
     age?: number;
+    rescue?: Round;
   };
   const medals: Medal[] = [],
     blocks = [true, true, true];
@@ -81,10 +82,25 @@ export function siege(c: GameCtx, radio = false) {
     combo = 0,
     lapse = 0,
     fairy = 0,
+    deflect = 0,
     town = 0,
+    siteHit = -1,
+    townReady = false,
+    townAge = 0,
+    safeLane = 0,
+    lastClear = 0,
     warning = false,
     parry = 0,
     points = 0;
+  const lanes = [
+    { x: 0, y: 1000 },
+    { x: 0, y: 1000 },
+  ];
+  const noAction = () => {};
+  function announce(word: string, played: () => void = noAction) {
+    (c.say as (text: string, done: () => void) => void)(word, played);
+  }
+  const townOpen = () => townAge >= 1.8 && (townReady || townAge >= 3.2);
   const current = () =>
     core()
       ? 2
@@ -106,7 +122,20 @@ export function siege(c: GameCtx, radio = false) {
       charges--;
       flash = 0.78;
       immune = 1.3;
-      parry = bolts.filter((b) => Math.hypot(x - b.x, y - b.y) < 95).length;
+      lastClear = bolts.length;
+      for (const lane of lanes) lane.y = 1000;
+      parry = 0;
+      for (const b of bolts) {
+        if (Math.hypot(x - b.x, y - b.y) < 95) parry++;
+        if (b.y > 218 && b.y < 844) c.fx.burst(b.x, b.y, "#97fcff", 4);
+      }
+      if (lastClear)
+        c.fx.popup(
+          x,
+          y - 79,
+          "◎ ×" + lastClear + (parry ? "  ◆ +" + parry : ""),
+          "#a8ffff",
+        );
       if (parry) {
         hull = 3;
         c.extraCoins += parry;
@@ -136,12 +165,13 @@ export function siege(c: GameCtx, radio = false) {
       if (signal) {
         medals.push({
           kind: 2,
+          rescue: signal,
           x: clamp(x, 85, 635),
           y: Math.max(245, y - 350),
           i: 0,
           age: 0,
         });
-        c.say(signal.target.es);
+        announce(signal.target.es);
       }
       c.fx.burst(x, y, "#ff4631", 36);
       c.hurt(x, y);
@@ -225,6 +255,19 @@ export function siege(c: GameCtx, radio = false) {
     y += (ty - y) * r;
     // Keep flying until every order lands. Give the warning its own radio window.
     if (radio && c.progress < c.goal) arrival = Math.max(arrival, t + 5);
+    // Reserve a radio window between orders. The first center shot chooses a roof.
+    if (radio && !town && !crate && t >= 9 && t < arrival - 8) {
+      town = 315;
+      next = Math.max(next, t + 5.5);
+      announce(sites[secret], () => {
+        townReady = true;
+      });
+    }
+    if (town) {
+      townAge += dt;
+      // Keep every roof ahead of even the highest flight path until aim opens.
+      town += dt * (townOpen() ? 68 : 17);
+    }
     cargo(dt);
     if (radio && t >= arrival && !order) {
       crate = undefined;
@@ -233,23 +276,24 @@ export function siege(c: GameCtx, radio = false) {
     }
     if (t >= arrival - 3 && !warning) {
       warning = true;
-      if (radio) c.say(T.bombAlert);
+      if (radio) announce(T.bombAlert);
       medals.push({ kind: 1, x: x < 360 ? 510 : 210, y: 235, i: 0 });
     }
+
     if (warning && storm < 2 && t >= arrival - 1.25 + storm * 0.68) {
-      const gap = storm ? 8 : 4;
+      const firstGap = 3 + ((l * 3) % 4);
+      const gap = storm ? firstGap + 4 : firstGap;
+      safeLane = 36 + gap * 54;
+      lanes[storm].x = safeLane;
+      lanes[storm].y = 229;
       for (let i = 0; i < 13; i++)
         if (Math.abs(i - gap) > 1)
           bolts.push({ x: 36 + i * 54, y: 229, vx: 0, vy: 204 + l * 5 });
       storm++;
     }
-    if (t >= 10 && !town && radio && (!crate || age > 2.25)) {
-      town = 181;
-      c.say(sites[secret]);
-    }
-    if (town) town += dt * 83;
     lapse -= dt;
     fairy -= dt;
+    deflect -= dt;
     if (lapse <= 0) combo = 0;
     for (const a of medals) {
       a.y += dt * (a.kind === 2 ? 86 : a.kind === 1 ? 162 : 119);
@@ -259,9 +303,9 @@ export function siege(c: GameCtx, radio = false) {
       }
       if (Math.hypot(a.x - x, a.y - y) > 51) continue;
       a.y = 1100;
-      const ok =
-        signal &&
-        (a.kind === 2 ? signal.options[a.i] : a.tag)?.id === signal.target.id;
+      const ok = a.rescue
+        ? a.rescue.options[a.i].id === a.rescue.target.id
+        : signal && a.tag?.id === signal.target.id;
       if (a.kind === 1) {
         charges++;
         c.fx.popup(x, y - 48, T.bombPower + " +1", "#ffdf82");
@@ -275,6 +319,8 @@ export function siege(c: GameCtx, radio = false) {
           ok ? "#80ffdb" : "#ffba60",
         );
       } else if (a.kind === 3) {
+        c.fx.burst(x, y, "#fff394", 32);
+        c.fx.popup(x, y - 50, "✧ +7s", "#fff394");
         fairy = 7;
         immune = 3;
       } else {
@@ -338,15 +384,35 @@ export function siege(c: GameCtx, radio = false) {
       if (!a.ground && Math.hypot(x - a.x, y - a.y) < 46) hurt();
     }
     if (gun <= 0) {
-      gun = beam ? 0.068 : 0.16;
+      gun = beam ? (rank === 2 ? 0.068 : 0.095) : 0.16;
       const n = beam ? 0 : 2 + rank;
       for (let j = -n; j <= n; j++)
-        shots.push({ x, y: y - 22, vx: j * 232, vy: -992 });
+        shots.push({
+          laser: beam,
+          power: rank,
+          x,
+          y: y - 22,
+          vx: j * 232,
+          vy: -992,
+        });
     }
+    // One collision pass sees one fortress phase. A blocked bolt cannot
+    // linger inside a shield and hit the next core after it opens.
+    const exposed = current(),
+      sealed = !core();
     for (const s of shots) {
-      if (town && Math.abs(s.y - town) < 33)
+      if (
+        town &&
+        townOpen() &&
+        siteHit < 0 &&
+        !s.vx &&
+        Math.abs(s.y - town) < 33
+      )
         for (let j = 0; j < 3; j++)
           if (blocks[j] && Math.abs(s.x - 120 - 240 * j) < 72) {
+            siteHit = j;
+            c.fx.burst(s.x, town, j === secret ? "#fff6a2" : "#ba9090", 30);
+            c.sfx(j === secret ? "good" : "pop");
             blocks[j] = false;
             s.y = -99;
             if (j === secret)
@@ -361,21 +427,22 @@ export function siege(c: GameCtx, radio = false) {
             a.recoil = 0.18;
             break;
           }
-          if ((a.hp -= beam && rank ? 2 : 1) <= 0) {
+          if ((a.hp -= s.laser && s.power ? 2 : 1) <= 0) {
             destroy(a);
           }
           break;
         }
       if (t >= arrival && Math.abs(s.y - 308) < 37)
         for (let j = 0; j < 3; j++) {
-          if (
-            !hp[j] ||
-            (radio && j !== current()) ||
-            (j === 2 && !core()) ||
-            Math.abs(s.x - pos(j)) > 39
-          )
-            continue;
-          hp[j] = Math.max(0, hp[j] - (beam && rank === 2 ? 2 : 1));
+          const centerLocked = j === 2 && sealed;
+          const hitX = centerLocked ? pos(0) + 157 : pos(j);
+          if (!hp[j] || Math.abs(s.x - hitX) > 39) continue;
+          if (centerLocked || (radio && j !== exposed)) {
+            c.fx.burst(s.x, s.y, "#bf99ff", 3);
+            s.y = 0;
+            break;
+          }
+          hp[j] = Math.max(0, hp[j] - (s.laser && s.power === 2 ? 2 : 1));
           s.y = 0;
           c.fx.burst(pos(j), 308, "#79fcff", hp[j] ? 2 : 20);
           if (!hp[j]) {
@@ -396,8 +463,11 @@ export function siege(c: GameCtx, radio = false) {
           break;
         }
     }
+    for (const lane of lanes) if (lane.y < 900) lane.y += dt * (204 + l * 5);
     for (const s of bolts) {
       if (fairy > 0 && Math.hypot(s.x - x, s.y - y) < 82) {
+        c.fx.burst(s.x, s.y, "#ffe385", 12);
+        deflect = 0.22;
         s.y = 1200;
         fairy -= 1.2;
         continue;
@@ -438,6 +508,30 @@ export function siege(c: GameCtx, radio = false) {
       }
     steer({ x: dest, y: 728 });
   }
+  function companion(g: G, X: number, Y: number, scale: number) {
+    g.save();
+    g.translate(X, Y);
+    g.scale(scale, scale);
+    oval(g, 0, 0, 41, 39, "#ffdf6336");
+    const flutter = Math.sin(t * 20);
+    for (let side = -1; side <= 1; side += 2) {
+      g.save();
+      g.scale(side, 1);
+      g.rotate(flutter * 0.21);
+      oval(g, 16, 10, 14, 7, "#8effeb");
+      g.rotate(-0.56);
+      oval(g, 24, -1, 23, 10, "#477cc9");
+      oval(g, 25, -3, 21, 8, "#85f5ff");
+      oval(g, 29, -5, 15, 4, "#ecffff");
+      g.restore();
+    }
+    oval(g, 0, 6, 9, 19, "#bc5829");
+    oval(g, 0, 5, 6, 17, "#ffd34a");
+    oval(g, 0, -12, 12, 12, "#ffbe38");
+    oval(g, 0, -13, 8, 8, "#fffdd3");
+    ring(g, 0, -14, 17, "#fff695");
+    g.restore();
+  }
   function draw(g: G) {
     g.fillStyle = "#221c46";
     g.fillRect(0, 0, 720, 1000);
@@ -452,39 +546,72 @@ export function siege(c: GameCtx, radio = false) {
         slab(g, j < 0 ? 2 : 652, h, 64, 76, "#654878", 9);
       }
     }
-    if (town)
-      sites.forEach((s, i) => {
-        if (blocks[i]) {
-          slab(g, 47 + 240 * i, town - 29, 146, 58, "#544465", 8);
-          label(g, s, 120 + 240 * i, town, 22);
+    for (const lane of lanes)
+      if (lane.y < 900) {
+        for (const side of [-1, 1]) {
+          const X = lane.x + side * 62,
+            Y = lane.y;
+          line(g, X, Y - 11, X - side * 12, Y, "#6fffc5", 5);
+          line(g, X, Y + 11, X - side * 12, Y, "#6fffc5", 5);
         }
-      });
+      }
+    if (town && town < 915) {
+      for (let i = 0; i < 3; i++) {
+        if (!blocks[i]) continue;
+        const X = 120 + 240 * i;
+        slab(g, X - 80, town - 32, 160, 86, "#241f3c", 9);
+        slab(g, X - 80, town - 39, 160, 78, "#87576c", 9);
+        for (let k = -2; k <= 2; k++)
+          slab(g, X + k * 28 - 8, town + 18, 16, 13, "#ffc770", 3);
+        slab(g, X - 79, town - 26, 158, 42, "#231e42", 5);
+        label(g, sites[i], X, town - 5, 23);
+        if (siteHit < 0)
+          line(
+            g,
+            X - 69,
+            town - 36,
+            X + 69,
+            town - 36,
+            townOpen() ? "#84ffdb" : "#bea4ff",
+            6,
+          );
+      }
+    }
     for (const a of medals) {
-      if (a.kind === 1 || a.kind === 3)
-        label(g, a.kind === 1 ? T.bombPower : "✧", a.x, a.y, 28, "#fff494");
-      else if (signal) {
-        const w = a.kind === 2 ? signal.options[a.i] : a.tag;
+      if (a.kind === 3) companion(g, a.x, a.y, 1);
+      else if (a.kind === 1) {
+        ring(g, a.x, a.y, 41 + 4 * Math.sin(8 * t), "#ffdb6a");
+        oval(g, a.x, a.y, 34, 34, "#552759");
+        oval(g, a.x, a.y, 26, 26, "#f78037");
+        oval(g, a.x - 8, a.y - 9, 10, 8, "#ffea89");
+        slab(g, a.x - 57, a.y + 13, 114, 33, "#481f48", 12);
+        label(g, T.bombPower, a.x, a.y + 30, 24, "#fff494");
+      } else if (signal) {
+        const w = a.rescue ? a.rescue.options[a.i] : a.tag;
         if (w) {
           c.item(g, w, w.emoji ? "w2p" : "w2e", a.x, a.y, 60);
           ring(g, a.x, a.y, 35, a.kind === 2 ? "#72fff8" : "#ffd956");
-          if (a.kind === 2) label(g, "⚡", a.x, a.y - 45, 26, "#79ffff");
+          if (a.rescue) {
+            ring(g, a.x, a.y, 42, "#fff", 1 - ((a.age ?? 0) % 1.18) / 1.18);
+            slab(g, a.x - 82, a.y - 80, 164, 32, "#102349", 9);
+            g.font = "bold 21px system-ui";
+            g.fillStyle = "#79ffff";
+            g.textAlign = "center";
+            g.textBaseline = "middle";
+            g.fillText("⚡ " + a.rescue.target.es, a.x, a.y - 64, 155);
+          }
         }
       }
     }
-    if (fairy > 0)
-      label(
-        g,
-        "✧",
-        x + 58 * Math.cos(t * 4),
-        y + 58 * Math.sin(t * 4),
-        46,
-        "#fff186",
-      );
     if (warning && storm < 2) {
       slab(g, 222, 225, 276, 52, "#8a2249", 13);
       label(g, T.bombAlert, 360, 251, 34, "#fff38b");
     }
-    if (points && !warning) label(g, points + " ×" + combo, 355, 237, 21);
+    if (town && siteHit < 0 && town < 608 && !crate && !warning) {
+      slab(g, 211, 218, 298, 45, "#221636", 12);
+      label(g, "⌖  " + sites[secret], 360, 240, 26, "#fff394");
+    } else if (points && !warning)
+      label(g, points + " ×" + combo, 355, 237, 21);
     for (const a of foes) {
       if (a.ground) {
         slab(g, a.x - 38, a.y - 37, 76, 74, "#a86c4b", 13);
@@ -531,6 +658,7 @@ export function siege(c: GameCtx, radio = false) {
         if (order && i < 2) c.item(g, order.options[i], order.mode, a, 308, 70);
         else label(g, i === 2 && !core() ? "×" : "✦", a, 310, 36);
         if (i === current()) ring(g, a, 308, 53, "#afffca");
+        else if (radio) ring(g, a, 308, 51, "#b580ff");
       }
     }
     if (crate) {
@@ -553,8 +681,8 @@ export function siege(c: GameCtx, radio = false) {
         s.y,
         s.x - s.vx * 0.032,
         s.y + 34,
-        beam ? "#76fff4" : "#ff97ff",
-        beam ? 14 : 7,
+        s.laser ? "#76fff4" : "#ff97ff",
+        s.laser ? 14 : 7,
       );
     for (const b of bolts) {
       oval(g, b.x, b.y, 14, 14, "#ff4957");
@@ -574,6 +702,13 @@ export function siege(c: GameCtx, radio = false) {
     }
     oval(g, x, y, 18, 43, "#9953ee");
     oval(g, x, y - 11, 10, 20, "#c0fffa");
+    if (fairy > 0 || deflect > 0) {
+      oval(g, x, y, 82, 82, deflect > 0 ? "#ffeb7855" : "#ffe08514");
+      ring(g, x, y, 82, "#ffe982", Math.max(0, fairy / 7));
+      if (deflect > 0) ring(g, x, y, 82 + deflect * 98, "#fff8df");
+      if (fairy > 0)
+        companion(g, x + 71 * Math.cos(t * 4), y + 71 * Math.sin(t * 4), 0.69);
+    }
     if (immune > 0) ring(g, x, y, 61, "#9bfffb");
     if (flash > 0) ring(g, x, y, (0.8 - flash) * 1140, "#fff", 1);
     slab(g, 12, 160, 696, 53, "#130f30", 17);
@@ -602,6 +737,10 @@ export function siege(c: GameCtx, radio = false) {
     update,
     solve,
     hint() {
+      if (town && siteHit < 0 && town < 608 && !crate) {
+        c.say(sites[secret]);
+        return;
+      }
       const w = crate?.target ?? order?.options[current()] ?? signal?.target;
       if (w) c.say(w.es);
     },
@@ -616,6 +755,14 @@ export function siege(c: GameCtx, radio = false) {
       if (c.ptr.down && p.y < 846) steer(p);
     },
     dbg: () => ({
+      town,
+      townAge,
+      siteHit,
+      townReady,
+      site: sites[secret],
+      safeLane,
+      lastClear,
+      deflect,
       word: crate?.target.es,
       match: crate?.target === crate?.options[idx],
       cx,

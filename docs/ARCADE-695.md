@@ -855,14 +855,14 @@ Each row refers to the batch size and original item number in the owner’s thre
 
 | Batch | Item | Initial finding | Current behavior and limits |
 | --- | --- | --- | --- |
-| 320 | 1 | Core found | Catch alternating red spread and blue beam crates. The correct color restores full rank and hull. The wrong color changes family at minimum power and repeats the order. Touch tests cover wrong and correct grabs. |
-| 320 | 2 | Core found | Medals retain their original image. Matching the active radio doubles their value and extends the chain to nine seconds. Isolated scoring checks exercise both paths. |
-| 320 | 3 | Partial | ¡Bombas! now precedes two offset curtains with different safe lanes. Collect Bomba and use the right pad to erase fire. Tested timing, collection, bolt removal and charge consumption. |
-| 320 | 4 | Partial | A rotating gun keeps its Spanish tag through radio changes. Only a live match admits bullets or bomb damage. Mismatches flash an armor ring. Isolated checks cover pre-call and wrong calls. |
-| 320 | 5 | Core found | The spoken town sign still identifies the building hiding the fairy. The call waits for space between cargo cues. The fairy protects against projectiles. Reviewed in source. |
-| 320 | 6 | Partial | A fatal hull hit drops a visible rotating recovery pickup even at maximum altitude. The active radio word restores full power, the alternative gives partial power. Tested both catches. |
-| 320 | 7 | Core found | The named side core alone accepts fire. The second call replaces the first in the HUD and recovery logic. The center opens last. Each of 100 fixture flights checked both named phases. |
-| 320 | 8 | Core found | Rotation windows decrease from 1.535 seconds to 0.95 seconds. A missed crate repeats the same word and delays the fortress. Tested missed orders and flight beyond the original deadline. |
+| 320 | 1 | Core found | Catch red for spread or blue for beam. A mismatch costs a life and switches at minimum rank. The same word returns. A correct catch restores the hull and full rank. Shots keep their launch weapon and power through a switch. |
+| 320 | 2 | Core found | Ground medals keep the turret picture. A matching call doubles points and allows nine seconds between pickups instead of five. Two successive medals and chain expiry tested under both timings. |
+| 320 | 3 | Partial | ¡Bombas! precedes the falling Bomba and two curtains. Moving chevrons follow each opening. A sweep cancels all bolts and damages exposed enemies while locked turrets survive. Close intercepts repair the hull and pay coins. Ammo also comes from correct cargo. Tested both moving lanes on ten levels. |
+| 320 | 4 | Partial | Turrets track the ship and retain their Spanish tags as orders change. Off-order armor rejects shots and bombs. Tested both aiming directions, a blocked hit, pre-call immunity and damage during a live match. |
+| 320 | 5 | Core found | One center shot selects a roof after the site call or a silent fallback. Only the matching sign releases a winged guardian. Catch it to intercept bolts. Tested correct and decoy sites on all ten levels, plus high flight, playback and shield contact. |
+| 320 | 6 | Partial | A fatal hull hit reduces rank and ejects a rotating recovery pickup with the original call and a countdown. A later order cannot rewrite that pickup. Matching restores full firepower and a mismatch gives partial recovery. Both catches and a change of order tested. |
+| 320 | 7 | Core found | A closed core absorbs impacts, including shots arriving on the frame another core breaks. The radio and display change sides before the center is exposed. Tested across ten levels and 100 mixed flights. |
+| 320 | 8 | Core found | Rotation drops from 1.535 seconds to 0.95 seconds. Both color orders and the shortening catch windows were checked on each level. Missed orders return and delay the fortress. |
 
 ## Vigías de la selva · `selva`
 

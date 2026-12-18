@@ -169,7 +169,7 @@ The transferred games aventura, carrera, deletrea, frases, parejas, conecta, ban
 | meteoros | bot-pass | 3/3 in 63s · Manual aim override, predictive sniper sight, wrapped pulses and live cargo orders |
 | neon | bot-pass | 3/3 in 66s · Marked gates, multiplier calls and extraction lock |
 | aviones | bot-pass | 3/3 in 58s · Pilot rescue, supply retry and carrier landing |
-| rayo | bot-pass | 3/3 in 54s · Battery locks, radio barrage, recovery and cargo gate |
+| rayo | bot-pass | 3/3 in 49s · Site call, shield catch, two barrage gaps and locked cores |
 | campanas | bot-pass | 3/3 in 50s · Co-op call window, matching arms and owl quota |
 | modulo | bot-pass | 3/3 in 58s · Timed shutters, rear lane, surge retry and core |
 | tunel | bot-pass | 3/3 in 57s · Ten routes, five new powers, 30 audio checks, 60 guardian finishes |

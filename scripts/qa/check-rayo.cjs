@@ -23,9 +23,9 @@ async function scenario({ level, mode }) {
     calls.push(r.target.es);
     return r;
   };
-  c.say = (t) => {
+  c.say = (t, ...args) => {
     heard.push(t);
-    say(t);
+    say(t, ...args);
   };
   const check = (b, msg) => {
     if (!b)
@@ -99,7 +99,31 @@ async function scenario({ level, mode }) {
   until(() => d().word);
   const first = d().word;
   snap("cargo");
-  if (mode === "guns") {
+  if (mode === "town" || mode === "decoy") {
+    tap(360, 770);
+    until(() => d().town > 0);
+    const target = ["La tienda", "La casa", "El taller"].indexOf(d().site);
+    check(target >= 0 && heard.includes(d().site), "site cue");
+    const pick = mode === "town" ? target : (target + 1) % 3;
+    tap(120 + 240 * pick, 735);
+    until(() => d().townAge >= 1.65);
+    check(d().siteHit === -1, "early damage");
+    snap("signs");
+    until(() => d().siteHit >= 0);
+    check(d().siteHit === pick, "roof");
+    snap("roof");
+    if (mode === "town") {
+      until(() => d().fairy > 0);
+      snap("fairy");
+    } else {
+      tick(120);
+      check(
+        !d().medals.some((a) => a.kind === 3) && d().fairy <= 0,
+        "unearned fairy",
+      );
+    }
+    check(c.progress === 0 && c.wrong === 0, "scenery graded");
+  } else if (mode === "guns") {
     const old = d().beam;
     tap(181, 923);
     tick(3);
@@ -169,7 +193,7 @@ async function scenario({ level, mode }) {
         Object.assign(__quest.save(), { stage: 2, gender: "boy" });
       });
       for (const mode of (
-        process.env.MODES || "guns,miss,armor,rescue,retry"
+        process.env.MODES || "guns,miss,armor,rescue,retry,town,decoy"
       ).split(",")) {
         for (let level = 1; level <= 10; level++) {
           const { shots, ...result } = await p.evaluate(scenario, {
