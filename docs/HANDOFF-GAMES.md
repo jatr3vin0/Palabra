@@ -136,7 +136,7 @@ The transferred games aventura, carrera, deletrea, frases, parejas, conecta, ban
 | hamburguesa | bot-pass | 8/8 in 53s · Tap the layer again to jump the chef |
 | pompas | bot-pass | 8/8 in 35s · Trap then pop a moving bubble |
 | arcoiris | bot-pass | 8/8 in 45s · Bridge rising water |
-| nieve | bot-pass | 8/8 in 40s · Snow cover and chain rolls |
+| nieve | bot-pass | 3/3 in 83s · Ride gate, weather boss and named ice cover |
 | selva | bot-pass | 8/8 in 33s · Jump or duck while aiming |
 | zona | bot-pass | 8/8 in 36s · Clear a drone then hit the ground target |
 | misiles | bot-pass | 8/8 in 34s · Harmless decoys and timing |

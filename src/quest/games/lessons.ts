@@ -108,7 +108,7 @@ export const lessons = {
   nieve: [
     "Fire until an enemy turns into a snowball, then push it into the others.",
     "Reach the matching crate",
-    "The right crate grants a shield. Avoid thawing enemies and clear the floor.",
+    "Jump right after a kick to ride through La puerta. Collect the star below. Freeze the penguin for cover.",
   ],
   selva: [
     "Run and jump across the ledges. Duck under beams.",
