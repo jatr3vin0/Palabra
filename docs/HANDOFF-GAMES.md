@@ -149,7 +149,7 @@ The transferred games aventura, carrera, deletrea, frases, parejas, conecta, ban
 | calle | bot-pass | 8/8 in 41s · Traffic gaps and corrected miss recording |
 | serpiente | bot-pass | 10/10 in 39s · Spaced tiles and listening time |
 | empuja | bot-pass | 8/8 in 33s · One resettable crate and staged destinations |
-| laberinto | bot-pass | 9/9 in 48s · All modes and survey time |
+| laberinto | bot-pass | 3/3 in 44s · 30 maze layouts, key order, guard, flood and exit duel tests |
 | simon | bot-pass | 8/8 in 38s · Recall flashes then match the word |
 | piedras | bot-pass | 8/8 in 36s · Station vocabulary on moving stones |
 | escalada | bot-pass | 3/3 in 46s · Altitude calls, steering, flight gear, gravity and retry net across ten levels |

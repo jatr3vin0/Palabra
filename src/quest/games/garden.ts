@@ -1,3 +1,4 @@
+import { onInterrupt } from "./interrupt";
 import { horizon, tone } from "./horizons";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
@@ -15,16 +16,26 @@ export const laberinto: GameDef = {
     es: "Busca llaves en los cofres nombrados. Evita guardianes y alcanza la bandera.",
     en: "Find keys in named chests. Dodge guards and reach the flag.",
   },
-  make: (c) => guided(c,"laberinto",()=>garden(c, true)),
+  make: (c) => guided(c, "laberinto", () => garden(c, true)),
 };
+const soundTiles = [101, 58, 107, 62],
+  mapTiles = [57, 63],
+  sides = [-1, 1];
 const dirs: Dir[] = ["left", "up", "down", "right"],
   delta = [-1, -11, 11, 1, 0];
 const row = (a: number) => Math.floor(a / 11),
   X = (a: number) => 60 + 60 * (a % 11),
-  Y = (a: number) => 217 + 60 * row(a);
+  Y = (a: number) => 268 + 55 * row(a);
 const start = 104,
   exit = 5;
-function label(g: G, t: string, x: number, y: number, size = 26, col = "#fff7d8") {
+function label(
+  g: G,
+  t: string,
+  x: number,
+  y: number,
+  size = 26,
+  col = "#fff7d8",
+) {
   g.font = "900 " + size + "px system-ui";
   g.textAlign = "center";
   g.textBaseline = "middle";
@@ -56,51 +67,154 @@ export function garden(c: GameCtx, radio = false) {
     wrong = -1;
   let torch = false,
     hammer = false,
-    map = false,
+    fragments = 0,
     age = 0,
     water = 0,
     quiet = true,
     duel = 0,
     lunging = 0,
-    found = 0,
     hum = 0;
   const colors = ["roja", "azul"],
     cracks = [82, 38];
-  const arenas = [14, 18, 16],
-    signs = [T.escapeLeft, T.escapeRight, T.jetUp];
+  const keyNames = [T.redG, T.blueG],
+    recalls: Round[] = [],
+    ink = ["#ff826e", "#6cbfff"],
+    patrols = [9, 5, 1];
+  let inventory = 0,
+    spent = 0,
+    checkpoint = start,
+    alt = 0,
+    primary = 0,
+    second = 1,
+    firstDoor = -1,
+    chaser = 5,
+    watch = 0,
+    wind = false,
+    active = false,
+    gold = -1,
+    attack = -1,
+    impact = 0,
+    shard = 0,
+    duelVoice = 0,
+    shelterTime = 0,
+    drop = 0,
+    high = false;
+  const nearCrack = (q: number) =>
+    walls.has(q) && Math.abs(X(me) - X(q)) + Math.abs(Y(me) - Y(q)) <= 60;
+  const destroy = onInterrupt(() => {
+    hold = queued = -1;
+  });
+  const floodY = () => Math.max(Y(2) + 29, 846 - water * 55);
+  const flooded = (n: number) => floor === 2 && row(n) > 2 && Y(n) >= floodY();
+  const alcove = (a: number) =>
+    a % 11 === 0 || a % 11 === 10 || a === 107 || a === 62;
+  const reach = () =>
+    wind && !alcove(me) ? (torch ? 144 : 93) : torch ? 290 : 165;
+  const mapped = (a: number) => !!(fragments & (1 << (a % 11 <= 5 ? 0 : 1)));
+  const hidden = (a: number) =>
+    floor > 1 &&
+    !mapped(a) &&
+    !seen.has(a) &&
+    Math.hypot(X(me) - X(a), Y(me) - Y(a)) > reach();
+  const duelRound = () => recalls[duel % recalls.length];
+  const pad = (i: number) => 11 + (i ? 9 : 1) + (i ? -1 : 1) * duel;
+  function goal() {
+    const r = duelRound();
+    return pad(r ? r.options.indexOf(r.target) : duel % 2);
+  }
+  const dueling = () => floor === 3 && keys === 2 && duel < 3;
+  function challenge() {
+    attack = -1;
+    lunging = 0;
+    if (!dueling() || !radio) return;
+    const r = duelRound();
+    if (r) {
+      c.say(r.target.es);
+      c.setPrompt({
+        say: r.target.es,
+        es: r.target.es,
+        en: r.target.en,
+        emoji: r.target.emoji,
+      });
+    }
+    duelVoice = 1.45;
+  }
+  function loot(n: number) {
+    const bit = n % 11 <= 5 ? 1 : 2;
+    if (fragments & bit) return;
+    fragments |= bit;
+    shard = 1.2;
+    if (n === gold) {
+      shield = Math.max(shield, 6);
+      c.extraCoins += 2;
+    }
+    c.fx.burst(X(n), Y(n), n === gold ? "#ffce53" : "#85ede4", 28);
+    c.fx.popup(X(n), Y(n) - 24, n === gold ? "◈ +2" : "▤", "#fff3ab");
+    c.sfx("good");
+  }
   function reveal() {
     wrong = -1;
-    alarm = 0;
     call = undefined;
-    if (!radio || keys >= 2 || c.progress >= Math.floor((floor * c.goal) / 3)) return;
+    if (!radio || keys >= 2 || c.progress >= Math.floor((floor * c.goal) / 3))
+      return;
     call = c.round(2);
     tools[keys] = (8 - keys * 4) * 11 + 10 * call.options.indexOf(call.target);
   }
   function open(a: number) {
-    if (!call || a === wrong || row(a) !== 8 - keys * 4 || (a % 11 !== 0 && a % 11 !== 10)) return;
+    if (
+      !call ||
+      a === wrong ||
+      row(a) !== 8 - keys * 4 ||
+      (a % 11 !== 0 && a % 11 !== 10)
+    )
+      return;
     const ok = a === tools[keys],
       w = call.target;
-    c.answer(ok, X(a), Y(a), undefined, true);
+    c.answer(ok, X(a), Y(a), w);
     c.setPrompt({ say: w.es, es: w.es, en: w.en, emoji: w.emoji });
-    if (ok) shield = 6;
-    else {
+    if (ok) {
+      recalls.push(call);
+    } else {
       wrong = a;
-      alarm = 5;
+      alarm = Math.max(alarm, 5);
+      quiet = false;
+      c.say(w.es);
+      c.fx.burst(X(a), Y(a), "#ff515a", 30);
       shield = 0;
     }
   }
   function home() {
-    me = from = start;
+    active = false;
+    me = from = checkpoint;
+    attack = -1;
+    lunging = 0;
     cool = wait = 0;
     hold = queued = -1;
     shield = 2;
     dead = cleared = false;
   }
   function setup() {
+    checkpoint = start;
     home();
-    torch = hammer = map = false;
+    torch = hammer = wind = active = high = false;
+    fragments =
+      inventory =
+      spent =
+      alarm =
+      shard =
+      watch =
+      impact =
+      drop =
+      shelterTime =
+      duelVoice =
+        0;
+    primary = (level + floor) % 2;
+    second = 1 - primary;
+    firstDoor = -1;
+    gold = primary ? 63 : 57;
+    chaser = primary ? 2 : 8;
     quiet = true;
-    found = duel = lunging = age = water = 0;
+    duel = lunging = age = water = 0;
     seen.clear();
     walls.clear();
     keys = 0;
@@ -108,43 +222,84 @@ export function garden(c: GameCtx, radio = false) {
       walls.add(77 + i);
       walls.add(33 + i);
     }
-    const pattern = level * 3 + floor;
+    // Keep the three guard corridors continuous and the hammer lane accessible.
+    const seed = (level - 1) * 3 + floor - 1;
     for (let i = 0; i < 2; i++) {
-      const left = (pattern + i + (floor === 3 ? i : 0)) % 2 === 0;
+      const left = (seed + i) % 2 === 0;
       gates[i] = (7 - i * 4) * 11 + (left ? 9 : 1);
       tools[i] = (8 - i * 4) * 11 + (left ? 0 : 10);
-      for (const j of [
-        [2, 5, 8],
-        [3, 4, 7],
-        [2, 6, 7],
-      ][(pattern + i) % 3])
-        walls.add((8 - i * 4) * 11 + j);
-      for (const j of [2, 5, 7]) walls.add((10 - i * 4) * 11 + j + ((pattern + i) % 2));
+      const low = (10 - i * 4) * 11,
+        high = (8 - i * 4) * 11;
+      // Five banks of stones create alcoves without cutting either chest off.
+      const obstacles = [2, 3, 4, 6, 7, 8];
+      for (let j = 0; j < 6; j++) {
+        if (j < 3) walls.add(high + obstacles[(seed + 2 * i + j * 5) % 6]);
+        if (j < 2)
+          walls.add(low + obstacles[(Math.floor(seed / 6) + i + j * 2) % 6]);
+      }
     }
-    for (const j of [
-      [3, 5, 7],
-      [2, 4, 6],
-      [3, 6, 8],
-    ][floor - 1])
-      walls.add(22 + j);
+    for (let j = 0; j < 3; j++)
+      walls.add(22 + [2, 3, 4, 6, 7, 8][(Math.floor(seed / 3) + j * 5) % 6]);
     for (const j of [2, 4, 6, 8]) walls.add(j);
+    alt = gates[0] === 78 ? 86 : 78;
     seen.add(me);
     reveal();
   }
   setup();
-  const patrols = [9, 5, 1];
+  const chaseRate = () => 1.65 + 0.065 * level;
+  const watchActive = (at: number) => at % 5 >= 3.3;
   function guard(r: number, at: number) {
-    if (r === 1 && Math.floor(at / 3) % 2 === 0) return 9;
-    const z = (at * (1.52 + (9 - r) * 0.09 + floor * 0.13) + floor * r + level) % 20;
-    return r === 5 && row(me) === 5 ? (10 - Math.abs(10 - z)) * 0.87 + (me % 11) * 0.13 : 10 - Math.abs(10 - z);
+    if (r === 1) return 0;
+    if (r === 5) {
+      const step = Math.max(0, at - t) * chaseRate();
+      return chaser + Math.max(-step, Math.min(step, (me % 11) - chaser));
+    }
+    return (
+      10 -
+      Math.abs(
+        10 -
+          ((at * (1.36 + floor * 0.13 + level * 0.035) + floor * r + level) %
+            20),
+      )
+    );
   }
   function danger(a: number, at: number) {
     const r = row(a);
-    return (r === 9 || r === 5 || r === 1) && Math.abs((a % 11) - guard(r, at)) < 0.72;
+    if (r === 1) return a % 11 === 0 || (watchActive(at) && a % 11 <= 5);
+    return (r === 9 || r === 5) && Math.abs((a % 11) - guard(r, at)) < 0.69;
+  }
+  function unlockFirst() {
+    walls.delete(gates[0]);
+    if (floor > 1 && inventory === 3) walls.delete(alt);
+  }
+  function commitDoor(n: number) {
+    const used = n === alt ? 1 - primary : primary;
+    firstDoor = n;
+    spent |= 1 << used;
+    inventory &= ~(1 << used);
+    second = 1 - used;
+    if (floor > 1) {
+      walls.add(gates[0]);
+      walls.add(alt);
+      walls.add(cracks[0]);
+      checkpoint = me;
+      gates[1] = used === 0 ? 42 : 34;
+    }
+    if (radio) c.say(T.chestG);
+    if (inventory & (1 << second) && !call) {
+      keys = 2;
+      walls.delete(gates[1]);
+      shield = Math.max(shield, 5);
+    }
   }
   function neighbor(a: number, d: number) {
     const n = a + delta[d];
-    return n < 0 || n >= 121 || Math.abs((n % 11) - (a % 11)) > 1 || walls.has(n) ? -1 : n;
+    return n < 0 ||
+      n >= 121 ||
+      Math.abs((n % 11) - (a % 11)) > 1 ||
+      walls.has(n)
+      ? -1
+      : n;
   }
   function step(d: number) {
     if (c.over || wait || d < 0 || d > 3) return;
@@ -152,15 +307,23 @@ export function garden(c: GameCtx, radio = false) {
       queued = d;
       return;
     }
+
     const n = neighbor(me, d);
     if (n < 0) {
-      if (hammer && cracks.includes(me + delta[d]) && keys > cracks.indexOf(me + delta[d])) {
+      if (
+        hammer &&
+        cracks.includes(me + delta[d]) &&
+        keys > cracks.indexOf(me + delta[d]) &&
+        row(me) > row(me + delta[d])
+      ) {
         walls.delete(me + delta[d]);
+        c.fx.burst(X(me + delta[d]), Y(me + delta[d]), "#ffc477", 28);
         c.sfx("good");
         c.extraCoins++;
       }
       return;
     }
+    active = true;
     from = me;
     me = n;
     cool = 0.205;
@@ -174,44 +337,77 @@ export function garden(c: GameCtx, radio = false) {
       hammer = true;
       if (radio) c.say(T.hammerG);
     }
-    if (n === 60 && !(found & 1)) {
-      found |= 1;
-      map = true;
-      shield = 5;
-      if (radio) c.say(T.chestG);
+    if (n === 57 || n === 63) loot(n);
+    if (
+      floor > 1 &&
+      n === 115 &&
+      firstDoor < 0 &&
+      !(inventory & (1 << second))
+    ) {
+      inventory |= 1 << second;
+      if (keys === 1) unlockFirst();
+      if (radio) c.say(keyNames[second]);
+      c.sfx("good");
+      c.fx.burst(X(n), Y(n), "#8aefff", 20);
     }
     if (n === 101 || n === 58) {
       alarm = 10;
+      drop = 0.6;
       quiet = false;
       c.sfx("tick");
       if (radio) c.say(T.bellG);
     }
     if (n === 107 || n === 62) {
       alarm = 0;
+      shelterTime = 1;
       shield = Math.max(shield, 2);
     }
-    if (floor > 1 && n === gates[1] - 11) {
-      walls.add(gates[1]);
-      shield = 4;
+    if (row(from) === 7 && row(n) === 6 && firstDoor < 0)
+      commitDoor(from === cracks[0] ? gates[0] : from);
+    if (row(from) === 3 && row(n) === 2) {
+      inventory &= ~(1 << second);
+      spent |= 1 << second;
+      if (floor > 1) {
+        walls.add(gates[1]);
+        walls.add(cracks[1]);
+        checkpoint = n;
+        shield = Math.max(shield, 4);
+      }
+      if (floor === 2 && !high) {
+        high = true;
+        c.extraCoins += 2;
+        c.fx.popup(X(n), Y(n), "↑ +2", "#9bfff4");
+      }
+      if (dueling()) challenge();
     }
-    if (floor === 3 && keys === 2 && duel < 3 && n === arenas[duel]) {
+    if (dueling() && n === goal()) {
       duel++;
       shield = 3.5;
       lunging = 0;
+      attack = -1;
       c.sfx("good");
-      if (duel < 3 && radio) c.say(signs[duel]);
+      c.fx.burst(X(n), Y(n), "#63ffef", 32);
+      if (duel < 3) challenge();
+      else {
+        duelVoice = 0;
+        c.fx.burst(X(exit), Y(exit), "#ffde63", 48);
+      }
     }
     c.sfx("tick");
     open(n);
     if (n === tools[keys]) {
-      walls.delete(gates[keys]);
+      shield = 7.5;
+      const color = keys ? second : primary;
+      inventory |= 1 << color;
+      if (!keys) unlockFirst();
+      else walls.delete(gates[1]);
       keys++;
-      if (keys === 2 && floor === 3 && radio) c.say(signs[0]);
-      reveal();
       c.sfx("good");
-      c.fx.burst(X(n), Y(n), "#ffda6f", 10);
+      c.fx.burst(X(n), Y(n), "#ffda6f", 28);
+      if (radio) c.say(keyNames[color]);
+      reveal();
     }
-    if (n === exit && floor === 3 && duel < 3) {
+    if (n === exit && (keys !== 2 || dueling())) {
       me = from;
       c.sfx("bad");
       return;
@@ -227,7 +423,20 @@ export function garden(c: GameCtx, radio = false) {
   function update(dt: number) {
     if (c.over) return;
     dt *= c.speed;
-    t += dt * (alarm > 0 ? 1.4 : 1);
+    const pace = alarm > 0 ? 1.4 : 1;
+    t += dt * pace;
+    if (row(me) >= 4 && row(me) <= 6) {
+      const dx = (me % 11) - chaser,
+        s = dt * pace * chaseRate();
+      chaser += Math.max(-s, Math.min(s, dx));
+    }
+    watch = t % 5;
+    drop = Math.max(0, drop - dt);
+    impact = Math.max(0, impact - dt);
+    shard = Math.max(0, shard - dt);
+    shelterTime = Math.max(0, shelterTime - dt);
+    if (duelVoice > 0 && (duelVoice -= dt) <= 0 && dueling() && radio)
+      c.say(goal() % 11 < 5 ? T.escapeLeft : T.escapeRight);
     alarm = Math.max(0, alarm - dt);
     if (wait) {
       wait = Math.max(0, wait - dt);
@@ -235,7 +444,7 @@ export function garden(c: GameCtx, radio = false) {
         if (dead) {
           home();
           water = 0;
-          for (let i = 0; i < keys; i++) walls.delete(gates[i]);
+          if (dueling() && row(me) < 3) challenge();
         } else if (floor === 3) c.finish(true);
         else {
           floor++;
@@ -246,41 +455,62 @@ export function garden(c: GameCtx, radio = false) {
     }
     age += dt;
     hum -= dt;
-    if (floor === 2) water += dt * 0.24;
-    if (age % 10 < dt && radio) c.say(T.windF);
-    if (hum < 0 && cracks.some((q) => Math.abs(X(me) - X(q)) + Math.abs(Y(me) - Y(q)) <= 60)) {
-      hum = 2;
+    if (floor === 2 && active && !high)
+      water = Math.min(9, water + dt * (0.219 + level * 0.006));
+    const gust = age % 10 >= 7;
+    if (gust && !wind && radio && floor > 1) c.say(T.windF);
+    wind = gust;
+    if (hum <= 0 && cracks.some(nearCrack)) {
+      hum = 1.45;
       c.sfx("flip");
     }
-    if (floor === 3 && keys === 2 && duel < 3 && row(me) < 3) {
+    if (dueling() && row(me) < 3) {
       lunging += dt;
-      if (lunging > 4.8) {
-        lunging = 0;
-        if (!shield) {
+      if (lunging >= 2.6 && attack < 0) {
+        attack = me;
+        c.sfx("flip");
+      }
+      if (lunging >= 3.6) {
+        impact = 0.4;
+        c.fx.burst(X(attack), Y(attack), "#ff5b45", 27);
+        if (me === attack && !shield) {
           dead = true;
           wait = 1.1;
           c.hurt(X(me), Y(me));
-          return;
         }
+        attack = -1;
+        lunging = 0;
+        if (dead) return;
       }
     }
-    shield = Math.max(0, shield - dt);
-    if (!shield && (danger(me, t) || (floor === 2 && row(me) > 10.8 - water && row(me) > 2))) {
+    if (active) shield = Math.max(0, shield - dt);
+    if (!shield && (danger(me, t) || flooded(me))) {
       dead = true;
       wait = 1.1;
+      c.fx.burst(X(me), Y(me), "#ff5f44", 30);
       c.hurt(X(me), Y(me));
       return;
     }
     cool = Math.max(0, cool - dt);
     if (!cool) {
-      const d = queued >= 0 ? queued : hold >= 0 ? hold : dirs.findIndex((a) => c.held(a));
+      const d =
+        queued >= 0
+          ? queued
+          : hold >= 0
+            ? hold
+            : dirs.findIndex((a) => c.held(a));
       queued = -1;
       if (d >= 0) step(d);
     }
   }
   function solve() {
     if (wait || cool || c.over) return;
-    const target = tools[keys] ?? (floor === 3 && duel < 3 ? arenas[duel] : exit);
+    const target =
+      keys === 1 && firstDoor < 0
+        ? gates[0] - 11
+        : keys === 2 && row(me) >= 3
+          ? gates[1] - 11
+          : (tools[keys] ?? (dueling() ? goal() : exit));
     let layer = [{ a: me, first: -1 }];
     const period = (Math.ceil(0.205 / ((8 * c.speed) / 60)) * 8 * c.speed) / 60;
     for (let i = 0; i < 55; i++) {
@@ -290,10 +520,19 @@ export function garden(c: GameCtx, radio = false) {
         for (const d of [1, 0, 3, 2, 4]) {
           const n = neighbor(p.a, d);
           if (n < 0 || marked.has(n)) continue;
+          if (
+            call &&
+            row(n) === 8 - keys * 4 &&
+            (n % 11 === 0 || n % 11 === 10) &&
+            n !== target
+          )
+            continue;
           const now = t + i * period * (alarm > 0 ? 1.4 : 1);
           if (
             shield < (i + 1) * period &&
-            (danger(n, now) || danger(n, now + period / 2) || danger(n, now + period + 0.05))
+            (danger(n, now) ||
+              danger(n, now + period / 2) ||
+              danger(n, now + period + 0.05))
           )
             continue;
           const first = i ? p.first : d;
@@ -311,16 +550,47 @@ export function garden(c: GameCtx, radio = false) {
     g.fillStyle = "#10292d";
     g.fillRect(0, 0, 720, 1000);
     horizon(g, c);
-    label(g, "◆ " + floor + " / 3", 112, 167, 24);
-    label(g, "→ " + hops, 360, 167, 23);
-    label(g, "◆ " + keys + " / 2", 597, 167, 24, "#ffda65");
+    slab(g, 30, 183, 660, 48, "#081622ee", 13);
+    label(g, "Piso " + floor + "/3", 100, 207, 21);
+    label(
+      g,
+      cleared
+        ? "✓"
+        : dueling() && row(me) < 3
+          ? "Guardián " + duel + "/3"
+          : alarm
+            ? "¡Ruido! " + Math.ceil(alarm)
+            : shelterTime
+              ? "Silencio"
+              : shard
+                ? "Mapa " + (fragments === 3 ? 2 : 1) + "/2"
+                : floor > 1 && wind
+                  ? "¡Viento!"
+                  : floor === 2 && !high
+                    ? "↑ Arriba"
+                    : "→ " + hops,
+      355,
+      207,
+      21,
+      alarm ? "#ff9275" : "#a2fce1",
+    );
+    for (let j = 0; j < 2; j++)
+      label(
+        g,
+        (spent & (1 << j) ? "✓ " : inventory & (1 << j) ? "◆ " : "◇ ") +
+          colors[j],
+        520 + 105 * j,
+        207,
+        20,
+        ink[j],
+      );
     for (let n = 0; n < 121; n++) {
       const x = X(n),
         y = Y(n);
       if (walls.has(n)) {
-        const lock = gates.includes(n);
+        const lock = gates.includes(n) || (floor > 1 && n === alt);
         slab(g, x - 30, y - 29, 60, 59, lock ? "#915933" : "#234d40", 7);
-        slab(g, x - 29, y - 30, 58, 50, lock ? "#e19a45" : tone(c,4), 9);
+        slab(g, x - 29, y - 30, 58, 50, lock ? "#e19a45" : tone(c, 4), 9);
         if (lock) {
           ring(g, x, y - 9, 9, "#613e29");
           line(g, x, y - 2, x, y + 10, "#613e29", 7);
@@ -334,39 +604,133 @@ export function garden(c: GameCtx, radio = false) {
         if (seen.has(n)) oval(g, x, y, 4, 4, "#e6bf82");
       }
     }
-    if (floor > 1 && !map)
+    if (floor > 1)
       for (let n = 0; n < 121; n++) {
-        const reach = age % 10 > 7 && me % 11 > 0 && me % 11 < 10 ? 95 : torch ? 286 : 165;
-        if (Math.hypot(X(me) - X(n), Y(me) - Y(n)) > reach && !seen.has(n))
-          slab(g, X(n) - 30, Y(n) - 30, 60, 60, "#111927ac");
+        if (hidden(n)) slab(g, X(n) - 30, Y(n) - 30, 60, 60, "#111927ac");
       }
-    for (const [a, t] of [
-      [100, "🔥"],
-      [108, "🔨"],
-      [60, "🪙"],
-      [101, "ruido"],
-      [107, "silencio"],
-      [58, "ruido"],
-      [62, "silencio"],
-      [82, "martillo"],
-      [38, "martillo"],
-    ] as const)
-      label(g, t, X(a), Y(a), t.length > 3 ? 14 : 23);
-    if (floor === 2) {
-      slab(g, 30, Math.max(370, 849 - water * 60), 660, Math.min(510, water * 60), "#12b7ffaa");
-      label(g, "arriba", 360, 333, 18);
+
+    if (!torch) {
+      line(g, 120, 776, 120, 755, "#a46b43", 9);
+      oval(g, 120, 754, 12, 15 + Math.sin(age * 12) * 3, "#ff7a31");
+      oval(g, 120, 757, 6, 10, "#ffea68");
     }
-    if (keys === 2 && floor === 3 && duel < 3) {
-      label(g, signs[duel], 360, 170, 21);
-      label(g, ["🍎", "🏡", "🌞"][duel], X(arenas[duel]), Y(arenas[duel]), 33);
-      ring(g, X(arenas[duel]), Y(arenas[duel]), 30, "#ff6565", 1 - lunging / 4.8);
+    if (!hammer) {
+      line(g, 590, 778, 605, 755, "#edbd78", 8);
+      line(g, 593, 747, 618, 763, "#b1d7f2", 14);
+    }
+    for (const a of cracks)
+      if (walls.has(a)) {
+        line(g, X(a) + 5, Y(a) - 25, X(a) - 6, Y(a) - 12, "#102135", 6);
+        line(g, X(a) - 6, Y(a) - 12, X(a) + 5, Y(a) - 4, "#102135", 6);
+        label(g, "martillo", X(a), Y(a) + 9, 14, hammer ? "#ffda69" : "#fff");
+      }
+    for (const n of soundTiles) {
+      const noisy = n === 101 || n === 58;
+      slab(g, X(n) - 29, Y(n) - 16, 58, 32, noisy ? "#853926" : "#107568", 8);
+      label(g, noisy ? "ruido" : "silencio", X(n), Y(n), 15);
+      if (drop && noisy) ring(g, X(n), Y(n), 26 + 15 * (1 - drop), "#ff9f5a");
+    }
+    for (const n of mapTiles)
+      if (!mapped(n)) {
+        glass(
+          g,
+          X(n) - 23,
+          Y(n) - 17,
+          46,
+          35,
+          n === gold ? "#e19e29" : "#698aba",
+          7,
+        );
+        line(g, X(n) - 22, Y(n) - 2, X(n) + 22, Y(n) - 2, "#442635", 4);
+        slab(g, X(n) - 5, Y(n) - 5, 10, 12, "#fff3b9", 2);
+        label(g, n === gold ? "oro" : "mapa", X(n), Y(n) + 21, 14);
+      }
+    if (floor > 1 && wind && !alcove(me))
+      for (let i = 0; i < 8; i++) {
+        const x = 35 + ((i * 151 + age * 290) % 590);
+        line(g, x, 260 + 78 * i, x + 60, 255 + 78 * i, "#cef4ff70", 3);
+      }
+    if (floor === 2) {
+      const y = floodY();
+      g.fillStyle = "#158fff78";
+      g.fillRect(30, y, 660, 846 - y);
+      for (let i = 0; i < 22; i++)
+        oval(g, 45 + i * 30, y + Math.sin(i + age * 4) * 3, 15, 3, "#a5f0ff");
+      label(g, "↑ arriba", 360, 378, 17, "#a3fff8");
+    }
+    if (floor > 1 && firstDoor < 0) {
+      const col = 1 - primary;
+      label(
+        g,
+        walls.has(alt) ? colors[col] : "↑",
+        X(alt),
+        Y(alt),
+        walls.has(alt) ? 18 : 33,
+        ink[col],
+      );
+      if (!(inventory & (1 << col)))
+        label(g, "◆ " + colors[col], 360, Y(115), 16, ink[col]);
+    }
+    if (watch > 2.25)
+      line(
+        g,
+        60,
+        Y(11),
+        386,
+        Y(11),
+        watchActive(t) ? "#ff3d466f" : "#fdb84c88",
+        watchActive(t) ? 29 : 4,
+      );
+    if (dueling() && row(me) < 3) {
+      const r = duelRound();
+      for (let i = 0; i < 2; i++) {
+        const a = pad(i);
+        if (r) {
+          c.item(g, r.options[i], r.mode, X(a), Y(a), 49, {
+            hl: +(c.hintOn && a === goal()),
+          });
+          g.save();
+          g.translate(X(a), Y(a) + 30);
+          g.scale(Math.min(1, 8 / r.options[i].es.length), 1);
+          label(g, r.options[i].es, 0, 0, 16);
+          g.restore();
+        } else label(g, a === goal() ? "◆" : "×", X(a), Y(a), 26);
+      }
+      const k = attack < 0 ? 0 : Math.pow(lunging - 2.6, 3),
+        x = 360 + (X(attack) - 360) * k,
+        y = 268 + (Y(attack) - 268) * k;
+      if (attack >= 0) {
+        line(g, x, y, X(attack), Y(attack), "#ff615aac", 7);
+        ring(g, X(attack), Y(attack), 33, "#ff524a");
+      }
+      for (const d of sides)
+        line(
+          g,
+          x + d * 14,
+          y,
+          x + d * 31,
+          y - 21 + Math.sin(t * 7) * 5,
+          "#ffbd64",
+          11,
+        );
+      oval(g, x, y, 24, 22, "#991e50");
+      oval(g, x, y - 2, 16, 10, "#ffce76");
+      oval(g, x, y - 2, 6, 10, "#241330");
+      ring(g, x, y, 29, "#ff615a", lunging / 3.6);
+    }
+    if (impact) {
+      g.fillStyle = "#ff683524";
+      g.fillRect(30, 242, 660, 163);
     }
     for (let j = 0; j < 2; j++) {
       const x = X(gates[j]),
         y = Y(gates[j]);
-      label(g, colors[j], x, y + 22, 15);
-      if (j >= keys) label(g, colors[j], X(tools[j]), Y(tools[j]) + 26, 14);
-      if (j < keys) label(g, "↑", x, y, 37, "#72ebaf");
+      const color = j ? second : primary;
+      label(g, colors[color], x, y + 16, 16, ink[color]);
+      if (j >= keys && !(j === keys && call))
+        label(g, colors[color], X(tools[j]), Y(tools[j]) + 21, 15, ink[color]);
+      if (!walls.has(gates[j])) label(g, "↑", x, y - 9, 29, "#72ebaf");
+      else if (j < keys) continue;
       else {
         if (j === keys && call) {
           call.options.forEach((w, i) => {
@@ -376,7 +740,9 @@ export function garden(c: GameCtx, radio = false) {
               return;
             }
             slab(g, X(a) - 30, Y(a) - 29, 60, 58, "#d89042");
-            c.item(g, w, call!.mode, X(a), Y(a), 53, { hl: +((c.hintOn || wrong >= 0) && w === call!.target) });
+            c.item(g, w, call!.mode, X(a), Y(a), 53, {
+              hl: +((c.hintOn || wrong >= 0) && w === call!.target),
+            });
           });
           continue;
         }
@@ -386,11 +752,18 @@ export function garden(c: GameCtx, radio = false) {
         line(g, X(a) + 17, Y(a) + 15, X(a) + 20, Y(a) + 8, "#ffda62", 6);
       }
     }
-    label(g, "⚑", X(exit), Y(exit), 46, "#89f8e4");
+    if (!dueling() || row(me) >= 3)
+      label(g, "⚑", X(exit), Y(exit), 46, "#89f8e4");
     for (const r of patrols) {
       const x = 60 + 60 * guard(r, t),
-        y = 217 + 60 * r;
-      label(g, r === 1 ? "vigila" : r === 5 ? "persigue" : "patrulla", x, y - 27, 15);
+        y = Y(11 * r);
+      label(
+        g,
+        r === 1 ? "vigila" : r === 5 ? "persigue" : "patrulla",
+        x,
+        y - 27,
+        15,
+      );
       actor(g, x);
       oval(g, x, y, 27, 24, alarm ? "#ff3128" : "#b44855");
       oval(g, x, y - 6, 23, 18, "#ff755e");
@@ -401,23 +774,34 @@ export function garden(c: GameCtx, radio = false) {
     const k = cool / 0.205,
       x = X(me) * (1 - k) + X(from) * k,
       y = Y(me) * (1 - k) + Y(from) * k;
-    if (shield) ring(g, x, y, 28, "#89effe", shield / 6);
+    if (shield) ring(g, x, y, 28, "#89effe", Math.min(1, shield / 7.5));
     if (dead) label(g, "✹", x, y, 49);
     else {
       actor(g, x);
       oval(g, x, y + 12, 22, 15, "#1ad1b8");
       oval(g, x, y - 6, 18, 16, "#ffe1a7");
       slab(g, x - 25, y - 24, 50, 12, "#51efd6");
-      for (const d of [-1, 1]) oval(g, x + d * 7, y - 5, 3, 4, "#19373c");
+      for (const d of sides) oval(g, x + d * 7, y - 5, 3, 4, "#19373c");
       g.restore();
     }
     if (cleared) label(g, "✓", 360, 510, 83);
     for (let i = 0; i < 4; i++) {
-      glass(g, 6 + i * 180, 865, 168, 126, i === hold ? "#347b6c" : "#255356", 22);
+      glass(
+        g,
+        6 + i * 180,
+        865,
+        168,
+        126,
+        i === hold ? "#347b6c" : "#255356",
+        22,
+      );
       label(g, "←↑↓→"[i], 90 + i * 180, 929, 54);
     }
   }
-  onSurge(c, () => { alarm=0; shield=6; });
+  onSurge(c, () => {
+    alarm = 0;
+    shield = 6;
+  });
   return {
     update,
     draw,
@@ -434,6 +818,54 @@ export function garden(c: GameCtx, radio = false) {
     up() {
       hold = -1;
     },
-    dbg: () => ({ floor, me, tools, alarm, wrong, gates, keys, hops, wait, dead, seen: seen.size, walls: [...walls] }),
+    destroy,
+    hint() {
+      c.hintOn = c.assisted = true;
+      const w = call ?? (dueling() ? duelRound() : undefined);
+      if (w) c.say(w.target.es);
+    },
+    dbg: () => ({
+      primary,
+      second,
+      inventory,
+      spent,
+      checkpoint,
+      firstDoor,
+      alt,
+      age,
+      reach: reach(),
+      wind,
+      torch,
+      hammer,
+      high,
+      water,
+      flood: floodY(),
+      duel,
+      attack,
+      lunging,
+      pad: dueling() ? goal() : -1,
+      gold,
+      fragments,
+      shield,
+      chaser,
+      watch,
+      hold,
+      queued,
+      cool,
+      word: call?.target.es,
+      choice: call?.options.indexOf(call.target),
+      floor,
+      me,
+      tools,
+      alarm,
+      wrong,
+      gates,
+      keys,
+      hops,
+      wait,
+      dead,
+      seen: seen.size,
+      walls: [...walls],
+    }),
   };
 }

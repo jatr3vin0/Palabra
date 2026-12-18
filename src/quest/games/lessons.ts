@@ -186,9 +186,9 @@ export const lessons = {
     "The right crate opens a shortcut. Leave room to get behind the next box.",
   ],
   laberinto: [
-    "Find the keys, cross the gates and reach the top flag.",
+    "Use the arrows to reach the named chest. Cross matching gates and climb to the flag.",
     "Pick up the matching key",
-    "The right key gives a shield. Avoid guards and rising water.",
+    "Grab the spare key below for a choice of routes. Dodge the final guardian by moving to the named tile.",
   ],
   buscaminas: [
     "Open safe tiles. Each number counts neighboring hazards.",

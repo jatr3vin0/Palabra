@@ -2,7 +2,7 @@
 
 The Túnel review restored nine existing lines. The follow-up restored another 298 missing narrator recordings for existing text, including game names, short instructions, the spoken introductions and in-game calls. No script wording or vocabulary changed.
 
-Run `node scripts/qa/check-game-cues.cjs` from the repository root after the static build. With that build serving on port 8123, use `BROWSER_AUDIO=1` to decode each asset in Chromium and WebKit. The check covers 55 registered games, the referenced fixed cue families and the three villain decoys. All 928 distinct voice and text pairs resolved in both manifests and passed both decoder and signal checks.
+Run `node scripts/qa/check-game-cues.cjs` from the repository root after the static build. With that build serving on port 8123, use `BROWSER_AUDIO=1` to decode each asset in Chromium and WebKit. The check covers 55 registered games, the referenced fixed cue families and the three villain decoys. All 932 distinct voice and text pairs resolved in both manifests and passed both decoder and signal checks.
 
 This does not measure pronunciation, prove a call plays at the right moment, or cover the entire dynamic vocabulary. The new recordings are draft narrator audio. Keep them on the list for listening review.
 
@@ -10,6 +10,8 @@ This does not measure pronunciation, prove a call plays at the right moment, or 
 
 | Existing text | Reference |
 | --- | --- |
+| La llave roja | laberinto key |
+| La llave azul | laberinto key |
 | Descifra la palabra. Verde confirma la posición. Amarillo indica otra posición. | adivina guide |
 | ¿Cómo se juega? Descifra la palabra. Verde confirma la posición. Amarillo indica otra posición. | adivina guide question |
 | Clave de colores | adivina name |
