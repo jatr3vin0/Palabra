@@ -724,3 +724,13 @@ Letter jumps, timed water, vowel purchases and a two-rope gamble are present. Th
 A completed crossing leaves a span, doubled for an early whole-word solve. The traveler loses ground until the next good jump. Kept the rope price for audio and the consonant economy. Family selection now looks for a shared ending across the whole route and hides the clue at the last crossing. Small pools may only support a one-letter ending. Water loss is physical. Either loss repeats the word.
 
 No new spoken lines. Seven fixtures including 100 mixed bridges, 60 campaigns, 100 pointer cases and three preview sizes passed. All 20 forced spelling losses cost a single life, then the same word could be solved. Fresh bot 5/5 in 60 seconds with no page errors. Physical thumb comfort and narration quality still need human review.
+
+### Escuadrilla del Pacífico pre-change audit
+
+The scrolling fighter already has formation marks, two wing positions, loop sweeps, island bombing, a moving bomber and split carrier landing. The pilot appears on a fixed firing line with no warning and disappears silently on a hit. A missed supply can be discarded at the boss transition, allowing victory without meeting the word goal. Test trigger discipline, recovery, warning timing, replenishment, escorts, turrets, deck damage and a full Spanish quota.
+
+### Escuadrilla del Pacífico results
+
+The rescue pilot now drifts alongside supplies after a visible warning. Hold Fire pauses all guns. F toggles fire and B bombs on desktop. A rescue earns protection and coins. A direct hit destroys the pilot chute. A missed delivery circles back and the bomber waits for the Spanish goal. Kept the moving carrier, island strikes and loop defense. Tag recovery still shows one matching item.
+
+No new spoken lines. Seven fixture groups including 100 mixed flights, 60 campaigns, 100 pointer cases and three preview sizes passed. All 20 deliberate supply errors lost one life and repeated the target. Fresh bot 3/3 in 58 seconds without page errors. Human review of overlapping radio cues remains open.

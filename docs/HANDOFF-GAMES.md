@@ -162,7 +162,7 @@ The transferred games aventura, carrera, deletrea, frases, parejas, conecta, ban
 | escuadron | bot-pass | 3/3 in 52s · Looping couriers, live flashes and mothership shield |
 | meteoros | bot-pass | 3/3 in 66s · Moving ore, tow rescue, pursuit and beacon tests across ten levels |
 | neon | bot-pass | 3/3 in 66s · Marked gates, multiplier calls and extraction lock |
-| aviones | bot-pass | 8/8 in 33s · Flight paths and sights |
+| aviones | bot-pass | 3/3 in 58s · Pilot rescue, supply retry and carrier landing |
 | rayo | bot-pass | 3/3 in 54s · Battery locks, radio barrage, recovery and cargo gate |
 | campanas | bot-pass | 2P moved clear of Super · browser clicks and taps at four viewport sizes |
 | modulo | bot-pass | 8/8 in 32s · Pod and targeting line |

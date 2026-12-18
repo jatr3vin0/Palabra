@@ -18,16 +18,36 @@ export const aviones: GameDef = {
   },
   make: (c) => guided(c, "aviones", () => crossing(c, true)),
 };
-type Plane = Pt & { time: number; id: number; slot: number; alive: boolean; fired: boolean };
+type Plane = Pt & {
+  time: number;
+  id: number;
+  slot: number;
+  alive: boolean;
+  fired: boolean;
+};
 type Dot = Pt & { vx: number; vy: number };
-function text(g: G, t: string, x: number, y: number, size = 27, col = "#fff8e5") {
+function text(
+  g: G,
+  t: string,
+  x: number,
+  y: number,
+  size = 27,
+  col = "#fff8e5",
+) {
   g.fillStyle = col;
   g.font = "900 " + size + "px system-ui";
   g.textAlign = "center";
   g.textBaseline = "middle";
   g.fillText(t, x, y);
 }
-function plane(g: G, x: number, y: number, size: number, col: string, bank = 0) {
+function plane(
+  g: G,
+  x: number,
+  y: number,
+  size: number,
+  col: string,
+  bank = 0,
+) {
   g.save();
   g.translate(x, y);
   const wide = Math.max(1, g.canvas.width / g.canvas.height / 0.72);
@@ -101,6 +121,14 @@ export function crossing(c: GameCtx, radio = false) {
   let mark: Round | undefined,
     gunOn = true,
     crewY = -1,
+    crewX = 360,
+    whistle = 0,
+    lost = 0,
+    launched = 0,
+    rescueFx = 0,
+    lossX = 0,
+    lossY = 0,
+    retry = false,
     crew = 0,
     tag: Pt | undefined,
     tagCall: Round | undefined,
@@ -114,12 +142,47 @@ export function crossing(c: GameCtx, radio = false) {
     deck: Round | undefined,
     precision = 0,
     streak = 0;
+  const ready = () => t >= finalTime && (!radio || c.progress >= c.goal);
+  function parachute(dt: number) {
+    if (whistle > 0) {
+      whistle = Math.max(0, whistle - dt);
+      if (!whistle) {
+        crewY = 226;
+        crewX = 360;
+      }
+    }
+    if (crewY < 0) return;
+    crewY += dt * 122;
+    crewX = 360 + Math.sin((crewY - 226) * 0.014) * (34 + level * 3);
+    if (crewY > 920) {
+      crewY = -1;
+      return;
+    }
+    if (Math.hypot(x - crewX, y - crewY) < 56) {
+      crew++;
+      crewY = -1;
+      rescueFx = 1.4;
+      lossX = x;
+      lossY = y;
+      c.extraCoins += 6;
+      immune = Math.max(immune, 3);
+      c.fx.burst(x, y, "#4bf4d4", 30);
+      c.fx.popup(x, y - 95, "+6  ✚", "#9effcf");
+      c.sfx("good");
+    }
+  }
   const sites = [T.portSite, T.lightSite, T.baseSite];
   const flags: (Round | undefined)[] = [];
-  const offset = (r: Round | undefined) => (r ? (r.options.indexOf(r.target) * 2 - 1) * 73 : 0);
+  const offset = (r: Round | undefined) =>
+    r ? (r.options.indexOf(r.target) * 2 - 1) * 73 : 0;
   function bomb() {
     const chosen = Math.round((x - 120) / 240);
-    if (site < 0 || Math.abs(x - 120 - chosen * 240) > 77 || Math.abs(y - 230 - siteY) > 76) return;
+    if (
+      site < 0 ||
+      Math.abs(x - 120 - chosen * 240) > 77 ||
+      Math.abs(y - 230 - siteY) > 76
+    )
+      return;
     if (chosen === siteCall) {
       skip = true;
       c.extraCoins += 3;
@@ -135,21 +198,27 @@ export function crossing(c: GameCtx, radio = false) {
       counts.push(0);
       return;
     }
-    if (radio && !drop) {
+    if (radio && !drop && !retry) {
       cue(c, "Find the matching formation");
       mark = c.round(2);
     }
     flags[formation] = mark;
-    if (formation % 3 === 1) {
-      crewY = 208;
-    }
+
     if (formation % 3 === 2 && radio) {
       site = siteCall = (Math.floor(formation / 3) + level) % 3;
       siteY = 215;
     }
     counts.push(0);
     for (let i = 0; i < 5; i++)
-      flyers.push({ id: formation, slot: i, time: -i * 0.37, x: 360, y: 52, alive: true, fired: false });
+      flyers.push({
+        id: formation,
+        slot: i,
+        time: -i * 0.37,
+        x: 360,
+        y: 52,
+        alive: true,
+        fired: false,
+      });
     formation++;
   }
   function steer(p: Pt) {
@@ -163,6 +232,17 @@ export function crossing(c: GameCtx, radio = false) {
       c.sfx("jump");
     }
   }
+  function keys(e: KeyboardEvent) {
+    if (c.over || landing || e.repeat || e.metaKey || e.ctrlKey || e.altKey)
+      return;
+    if (e.code === "KeyF") gunOn = !gunOn;
+    else if (e.code === "KeyB") bomb();
+    else return;
+    e.preventDefault();
+    e.stopPropagation();
+  }
+  if (typeof window !== "undefined")
+    window.addEventListener("keydown", keys, true);
   function hurt() {
     if (immune || spin) return;
     immune = 1.75;
@@ -170,7 +250,8 @@ export function crossing(c: GameCtx, radio = false) {
     if (escort) {
       escort--;
       tag = { x: clamp(x + (escort ? 79 : -79), 60, 660), y: y - 168 };
-      tagCall = mark;
+      tagCall = drop ?? tower ?? mark;
+      if (tagCall) c.say(tagCall.target.es);
       return;
     }
     if (--hull === 0) {
@@ -183,29 +264,40 @@ export function crossing(c: GameCtx, radio = false) {
     dy = 0;
   function supplies(dt: number) {
     if (!radio) return;
-    if (!drop && t >= next && c.progress < c.goal && t < finalTime) {
+    if (!drop && t >= next && c.progress < c.goal) {
+      cue(c, "Catch the named supply");
       mark = drop = c.round(2);
+      retry = false;
+      if (++launched % 2 === 1 && crewY < 0 && !whistle) {
+        whistle = 1.65;
+        c.sfx("flip");
+      }
       dy = 218;
     }
     if (!drop) return;
     dy += dt * 155;
     if (dy > 960) {
-      drop = undefined;
-      next = t + 1;
+      dy = 218;
+      c.say(drop.target.es);
+      cue(c, "Catch the named supply");
       return;
     }
     for (let i = 0; i < 2; i++) {
       if (Math.hypot(x - (180 + 360 * i), y - dy) > 60) continue;
       const w = drop.target,
         ok = drop.options[i] === w;
-      c.answer(ok, x, y, undefined, true);
+      c.answer(ok, x, y, w, true);
       c.setPrompt({ say: w.es, es: w.es, en: w.en, emoji: w.emoji });
       if (ok) {
         loops++;
+        c.fx.burst(x, y, "#80ffe4", 27);
+        c.fx.popup(x, y - 97, "↻ +1  ♥ +", "#80ffe4");
         immune = Math.max(immune, 3);
         hull = 3;
         escort = Math.min(2, escort + 1);
       } else {
+        retry = true;
+        c.fx.burst(x, y, "#ff7151", 31);
         escort = Math.max(0, escort - 1);
       }
       drop = undefined;
@@ -224,12 +316,20 @@ export function crossing(c: GameCtx, radio = false) {
     const u = +c.held("right") - +c.held("left"),
       v = +c.held("down") - +c.held("up");
     if (u || v) steer({ x: x + dt * 565 * u, y: y + dt * 565 * v });
-    const f = Math.min(1, (dt * 790) / Math.max(0.01, Math.hypot(tx - x, ty - y)));
+    const f = Math.min(
+      1,
+      (dt * 790) / Math.max(0.01, Math.hypot(tx - x, ty - y)),
+    );
     x += (tx - x) * f;
     y += (ty - y) * f;
     if (landing) {
       landing += dt;
-      if (landing > 2 && Math.abs(x - carrier()) < 81 && Math.abs(y - 694) < 100) aligned += dt;
+      if (
+        landing > 2 &&
+        Math.abs(x - carrier()) < 81 &&
+        Math.abs(y - 694) < 100
+      )
+        aligned += dt;
       else aligned = 0;
       if (aligned > 1.1) {
         if (deck && Math.sign(y - 694) !== Math.sign(offset(deck))) {
@@ -253,12 +353,13 @@ export function crossing(c: GameCtx, radio = false) {
       }
       return;
     }
-    if (radio && t >= finalTime && !tower) {
+    rescueFx = Math.sign(rescueFx) * Math.max(0, Math.abs(rescueFx) - dt);
+    if (radio && ready() && !tower) {
       drop = undefined;
       cue(c, "Target the matching turret");
       tower = c.round(2);
     }
-    if (t < finalTime) supplies(dt);
+    if (!ready()) supplies(dt);
     if (radio && warned < 2 && t >= 9 + warned * 14) {
       warned++;
       c.say(T.loopPlane);
@@ -268,26 +369,18 @@ export function crossing(c: GameCtx, radio = false) {
       if (siteY >= 375 && siteY - dt * 105 < 375) c.say(sites[site]);
       if (siteY > 870) site = -1;
     }
+    if (tag && tagCall && drop && tagCall !== drop) tagCall = drop;
     if (tag) {
       tag.y += dt * 68;
       if (tag.y > 877) tag = undefined;
       else if (Math.hypot(x - tag.x, y - tag.y) < 64) {
         escort = Math.min(2, escort + 1);
+        c.fx.burst(x, y, "#ffdf6c", 21);
         tag = undefined;
         c.sfx("good");
       }
     }
-    if (crewY > 0) {
-      crewY += dt * 124;
-      if (crewY > 892) crewY = -1;
-      else if (Math.hypot(x - 360, y - crewY) < 55) {
-        crew++;
-        crewY = -1;
-        c.extraCoins += 6;
-        immune = 2;
-        c.sfx("good");
-      }
-    }
+    parachute(dt);
     if (c.over) return;
     if (formation < groups && t > formation * 4.35 + 1) launch();
     if (sweeps < 2 && sweep < 0 && t > 10 + sweeps * 14) sweep = 160;
@@ -306,25 +399,37 @@ export function crossing(c: GameCtx, radio = false) {
     if (gunOn && fire <= 0 && !spin) {
       fire = 0.139;
       shots.push({ x, y: y - 38, vx: 0, vy: -894 });
-      for (let j = 0; j < escort; j++) shots.push({ x: x + (j ? 79 : -79), y, vx: 0, vy: -880 });
+      for (let j = 0; j < escort; j++)
+        shots.push({ x: x + (j ? 79 : -79), y, vx: 0, vy: -880 });
     }
     for (const a of flyers) {
       a.time += dt;
       const q = a.time,
         b = (a.id + level) % 3;
-      a.x = b === 0 ? 360 + 249 * Math.sin(q * 1.1) : b === 1 ? 123 + q * 102 : 591 - q * 105;
+      a.x =
+        b === 0
+          ? 360 + 249 * Math.sin(q * 1.1)
+          : b === 1
+            ? 123 + q * 102
+            : 591 - q * 105;
       a.y = 99 + q * (186 + level * 3);
       if (a.y < 200) continue;
       if (!a.fired && a.y > 315 && a.slot % 2 === 0) {
         a.fired = true;
         const angle = Math.atan2(y - a.y, x - a.x);
-        rain.push({ x: a.x, y: a.y, vx: 190 * Math.cos(angle), vy: 190 * Math.sin(angle) });
+        rain.push({
+          x: a.x,
+          y: a.y,
+          vx: 190 * Math.cos(angle),
+          vy: 190 * Math.sin(angle),
+        });
       }
       if (Math.hypot(a.x - x, a.y - y) < 46 && !spin) hurt();
     }
-    if (t >= finalTime && attack <= 0) {
+    if (ready() && attack <= 0) {
       attack = 1.25 - level * 0.025;
-      for (let j = -2; j <= 2; j++) rain.push({ x: big(), y: 356, vx: 86 * j, vy: 221 - Math.abs(j) * 18 });
+      for (let j = -2; j <= 2; j++)
+        rain.push({ x: big(), y: 356, vx: 86 * j, vy: 221 - Math.abs(j) * 18 });
     }
     for (const a of rain) {
       a.x += dt * a.vx;
@@ -336,7 +441,13 @@ export function crossing(c: GameCtx, radio = false) {
     }
     for (const s of shots) {
       s.y += dt * s.vy;
-      if (crewY > 0 && Math.hypot(s.x - 360, s.y - crewY) < 32) {
+      if (crewY > 0 && Math.hypot(s.x - crewX, s.y - crewY) < 32) {
+        lost++;
+        rescueFx = -1.3;
+        lossX = crewX;
+        lossY = crewY;
+        c.fx.burst(crewX, crewY, "#ff7141", 36);
+        c.fx.popup(crewX, crewY + 46, "✚ ×", "#ff8464");
         crewY = -1;
         s.y = 0;
         c.sfx("bad");
@@ -351,7 +462,10 @@ export function crossing(c: GameCtx, radio = false) {
           c.sfx("pop");
           if (++counts[a.id] === 5) {
             clears++;
-            if (!flags[a.id] || flags[a.id]?.target === flags[a.id]?.options[a.id % 2])
+            if (
+              !flags[a.id] ||
+              flags[a.id]?.target === flags[a.id]?.options[a.id % 2]
+            )
               escort = Math.min(2, escort + 1);
             streak++;
             if (streak >= 2) hull = 3;
@@ -360,9 +474,17 @@ export function crossing(c: GameCtx, radio = false) {
           }
           break;
         }
-      if (t >= finalTime && Math.abs(s.y - 303) < 55 && Math.abs(s.x - big() - offset(tower)) < (tower ? 56 : 109)) {
+      if (
+        ready() &&
+        (!radio || tower) &&
+        Math.abs(s.y - 303) < 55 &&
+        Math.abs(s.x - big() - offset(tower)) < (tower ? 56 : 109)
+      ) {
         heavy--;
-        if (radio && (heavy === Math.floor((max * 2) / 3) || heavy === Math.floor(max / 3))) {
+        if (
+          radio &&
+          (heavy === Math.floor((max * 2) / 3) || heavy === Math.floor(max / 3))
+        ) {
           cue(c, "Target the matching turret");
           tower = c.round(2);
         }
@@ -387,6 +509,7 @@ export function crossing(c: GameCtx, radio = false) {
   }
   function solve() {
     if (c.over) return;
+    if (!gunOn) gunOn = true;
     if (landing) {
       steer({ x: carrier(), y: 694 + offset(deck) * 0.72 });
       return;
@@ -397,16 +520,25 @@ export function crossing(c: GameCtx, radio = false) {
       return;
     }
     let dest = 360;
-    if (t >= finalTime) dest = 360 + 193 * Math.sin((t - finalTime + 0.42) * 1.18) + offset(tower);
+    if (ready())
+      dest =
+        360 + 193 * Math.sin((t - finalTime + 0.42) * 1.18) + offset(tower);
     else {
       const a = flyers.find((b) => b.time > -0.35 && b.y < 721);
       if (a) {
         const q = a.time + 0.31,
           b = (a.id + level) % 3;
-        dest = b === 0 ? 360 + 249 * Math.sin(q * 1.1) : b === 1 ? 123 + q * 102 : 591 - q * 105;
+        dest =
+          b === 0
+            ? 360 + 249 * Math.sin(q * 1.1)
+            : b === 1
+              ? 123 + q * 102
+              : 591 - q * 105;
       }
     }
-    for (const s of rain) if (s.y > y - 113 && s.y < y && Math.abs(s.x - dest) < 55) dest += dest > 360 ? -102 : 102;
+    for (const s of rain)
+      if (s.y > y - 113 && s.y < y && Math.abs(s.x - dest) < 55)
+        dest += dest > 360 ? -102 : 102;
     steer({ x: dest, y: 735 });
   }
   function draw(g: G) {
@@ -425,7 +557,15 @@ export function crossing(c: GameCtx, radio = false) {
     for (let i = 0; i < 3; i++) {
       const u = 49 + i * 311,
         v = ((t * 129 + i * 679) % 1590) - 277;
-      for (let j = 3; j > 0; j--) oval(g, u, v, 131 + 9 * j + 3 * Math.sin(j + t * 2), 198 + 10 * j, "#8affea24");
+      for (let j = 3; j > 0; j--)
+        oval(
+          g,
+          u,
+          v,
+          131 + 9 * j + 3 * Math.sin(j + t * 2),
+          198 + 10 * j,
+          "#8affea24",
+        );
       oval(g, u, v, 131, 198, "#71d8c9");
       oval(g, u, v, 108, 180, "#ffe4a0");
       oval(g, u, v, 94, 162, "#54a36c");
@@ -442,33 +582,77 @@ export function crossing(c: GameCtx, radio = false) {
         v = Math.min(694, landing * 362);
       slab(g, u - 119, v - 266, 238, 525, "#354763", 48);
       slab(g, u - 87, v - 241, 174, 480, "#778492", 22);
-      for (const j of [-1, 1]) line(g, u + j * 73, v - 210, u + j * 73, v + 211, "#ffdd86", 5);
+      for (const j of [-1, 1])
+        line(g, u + j * 73, v - 210, u + j * 73, v + 211, "#ffdd86", 5);
       slab(g, u - 76, v - 110, 152, 202, "#59df91", 24);
       if (deck)
         deck.options.forEach((w, i) =>
-          c.item(g, w, deck!.mode, u, v + (i ? 61 : -61), 78, { hl: +(c.hintOn && w === deck!.target) }),
+          c.item(g, w, deck!.mode, u, v + (i ? 61 : -61), 78, {
+            hl: +(c.hintOn && w === deck!.target),
+          }),
         );
       ring(g, u, v, 54, "#fff", Math.min(1, aligned / 1.1));
       text(g, "⚑ " + Math.ceil(13 - landing), 360, 327, 37);
     }
-    if (t >= finalTime && !landing) {
+    if (ready() && !landing) {
       plane(g, big(), 308, -1.52, "#a04749");
       if (tower)
         tower.options.forEach((w, i) =>
-          c.item(g, w, tower!.mode, big() + (i ? 73 : -73), 305, 79, { hl: +(c.hintOn && w === tower!.target) }),
+          c.item(g, w, tower!.mode, big() + (i ? 73 : -73), 305, 79, {
+            hl: +(c.hintOn && w === tower!.target),
+          }),
         );
       slab(g, 175, 207, (370 * heavy) / max, 13, "#ffc057", 6);
     }
     for (const a of flyers) if (a.y > 165) plane(g, a.x, a.y, -0.59, "#fa8354");
     for (const a of flyers) {
       const r = flags[a.id];
-      if (r && a.slot === 0 && a.y > 231) c.item(g, r.options[a.id % 2], r.mode, a.x, a.y, 62);
+      if (r && a.slot === 0 && a.y > 231)
+        c.item(g, r.options[a.id % 2], r.mode, a.x, a.y, 62);
     }
-    if (tag && tagCall) c.item(g, tagCall.target, tagCall.mode, tag.x, tag.y, 74);
+    if (tag && tagCall) {
+      c.item(g, tagCall.target, tagCall.mode, tag.x, tag.y, 74);
+      text(g, "+1 ✈", tag.x, tag.y - 54, 23);
+    }
+    if (whistle > 0) {
+      slab(g, 258, 231, 204, 62, gunOn ? "#a33934" : "#166960", 14);
+      text(
+        g,
+        (gunOn ? "Ⅱ  !  " : "✓  ") + "✚ " + whistle.toFixed(1),
+        360,
+        263,
+        30,
+      );
+      line(g, 360, 298, 360, 405, "#fff5b2", 3);
+    }
     if (crewY > 0) {
-      oval(g, 360, crewY - 30, 44, 26, "#fff");
-      text(g, "✚", 360, crewY, 51, "#95ffce");
+      const u = crewX,
+        v = crewY;
+      for (let j = -1; j <= 1; j++) {
+        line(g, u + j * 42, v - 48, u + j * 9, v, "#fff4d7", 3);
+        oval(
+          g,
+          u + j * 33,
+          v - 53 + 9 * Math.abs(j),
+          24,
+          21,
+          j ? "#ff9b48" : "#fff7dc",
+        );
+      }
+      slab(g, u - 14, v - 7, 28, 41, "#21b8a0", 7);
+      oval(g, u, v - 12, 14, 15, "#ffc487");
+      line(g, u - 12, v - 15, u + 12, v - 15, "#162648", 8);
+      text(g, "✚", u, v + 13, 22);
+      ring(g, u, v, 39, gunOn ? "#ff7752" : "#56ffcb");
     }
+    if (rescueFx)
+      ring(
+        g,
+        lossX,
+        lossY,
+        40 + 90 * (1.4 - Math.abs(rescueFx)),
+        rescueFx > 0 ? "#8effd7" : "#ff8c6d",
+      );
     if (site >= 0) {
       for (let i = 0; i < 3; i++) {
         oval(g, 120 + i * 240, siteY, 91, 48, "#274234");
@@ -486,13 +670,17 @@ export function crossing(c: GameCtx, radio = false) {
       line(g, 0, sweep, 720, sweep, "#ffebb4", 6);
       text(g, "↻", 360, sweep + 43, 54);
     }
-    for (let j = 0; j < escort; j++) plane(g, x + (j ? 79 : -79), y + 43, 0.48, "#ffe479");
+    for (let j = 0; j < escort; j++)
+      plane(g, x + (j ? 79 : -79), y + 43, 0.48, "#ffe479");
     if (drop && !landing)
       drop.options.forEach((w, i) => {
         const u = 180 + i * 360;
         oval(g, u, dy - 60, 60, 28, "#fceda6");
-        for (const j of [-1, 1]) line(g, u + j * 55, dy - 55, u, dy, "white", 3);
-        c.item(g, w, drop!.mode, u, dy, 88, { hl: +(c.hintOn && w === drop!.target) });
+        for (const j of [-1, 1])
+          line(g, u + j * 55, dy - 55, u, dy, "white", 3);
+        c.item(g, w, drop!.mode, u, dy, 88, {
+          hl: +(c.hintOn && w === drop!.target),
+        });
       });
     const a = (spin * Math.PI * 2) / 1.5;
     g.save();
@@ -506,14 +694,22 @@ export function crossing(c: GameCtx, radio = false) {
     text(g, "◆ " + clears, 347, 181);
     text(g, "♥ ".repeat(hull), 578, 181, 24, "#ff9481");
     if (!landing) {
-      for (const i of [0, 1]) slab(g, 15 + i * 529, 866, 159, 122, "#123553", 28);
-      text(g, gunOn ? "Ⅱ" : "▶", 94, 922, 41);
+      for (const i of [0, 1])
+        slab(g, 15 + i * 529, 866, 159, 122, "#123553", 28);
+      if (crewY > 0 || whistle)
+        slab(g, 15, 866, 159, 122, gunOn ? "#ac4532" : "#116550", 28);
+      text(g, gunOn ? "Ⅱ" : "▶", 94, 910, 34);
+      text(g, gunOn ? "HOLD FIRE" : "FIRE", 94, 956, 22);
       text(g, site >= 0 ? "◎" : "✚ " + crew, 621, 922, 37);
       slab(g, 195, 866, 330, 122, "#123553", 32);
       text(g, "↻   " + loops, 360, 929, 46);
     }
   }
-  onSurge(c, () => { rain.length=0; escort=2; immune=3; });
+  onSurge(c, () => {
+    rain.length = 0;
+    escort = 2;
+    immune = 3;
+  });
   return {
     draw,
     update,
@@ -528,7 +724,15 @@ export function crossing(c: GameCtx, radio = false) {
     move(p: Pt) {
       if (c.ptr.down) steer({ x: p.x, y: p.y - 48 });
     },
+    destroy() {
+      if (typeof window !== "undefined")
+        window.removeEventListener("keydown", keys, true);
+    },
     act: loop,
+    hint() {
+      c.hintOn = true;
+      c.assisted = true;
+    },
     dbg: () => ({
       t,
       x,
@@ -537,6 +741,20 @@ export function crossing(c: GameCtx, radio = false) {
       deckHits,
       precision,
       gunOn,
+      drop,
+      dy,
+      crewX,
+      crewY,
+      lost,
+      whistle,
+      tag,
+      site,
+      siteCall,
+      siteY,
+      deck,
+      tower,
+      retry,
+      ready: ready(),
       crew,
       streak,
       formation,

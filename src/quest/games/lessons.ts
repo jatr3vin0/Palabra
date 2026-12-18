@@ -51,7 +51,7 @@ export const lessons = {
     "Gold gates drop three gems. A live match doubles gem value. Finish the cores and defeat a marked enemy in the final phase to exit.",
   ],
   aviones: [
-    "Fly past enemy fire. Stop shooting around parachutists.",
+    "Tap HOLD FIRE before the pilot drops. Fly into the pilot and the named supplies.",
     "Fly into matching supplies",
     "Center the sight on the matching target. Land on the marked section of the carrier.",
   ],
