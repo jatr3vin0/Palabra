@@ -166,7 +166,7 @@ The transferred games aventura, carrera, deletrea, frases, parejas, conecta, ban
 | vuelo | bot-pass | 3/3 in 72s · Beat timing, collision materials, feather retries and night transitions across ten levels |
 | ahorcado | bot-pass | 5/5 in 60s · Word families, retreat, rescue and flood retries |
 | escuadron | bot-pass | 3/3 in 52s · Looping couriers, live flashes and mothership shield |
-| meteoros | bot-pass | 3/3 in 66s · Moving ore, tow rescue, pursuit and beacon tests across ten levels |
+| meteoros | bot-pass | 3/3 in 63s · Manual aim override, predictive sniper sight, wrapped pulses and live cargo orders |
 | neon | bot-pass | 3/3 in 66s · Marked gates, multiplier calls and extraction lock |
 | aviones | bot-pass | 3/3 in 58s · Pilot rescue, supply retry and carrier landing |
 | rayo | bot-pass | 3/3 in 54s · Battery locks, radio barrage, recovery and cargo gate |

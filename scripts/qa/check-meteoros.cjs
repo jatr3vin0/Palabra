@@ -129,7 +129,21 @@ async function scenario({ level, mode }) {
       );
       check(d().tracking === n, "touch aim");
     }
-    if (mode === "warp") {
+    if (mode === "override") {
+      aim(false);
+      tick(1);
+      tap(72, 925);
+      check(d().tracking === undefined, "quick turn did not release lock");
+      const n = d().warp;
+      tap(648, 869);
+      check(d().warp === n, "reading instruments spent a jump");
+      tick(5);
+      snap("manual");
+      check(
+        !c.progress && !c.wrong && d().call === named,
+        "override graded word",
+      );
+    } else if (mode === "warp") {
       const n = d().warp;
       tap(648, 925);
       check(
@@ -193,7 +207,7 @@ async function scenario({ level, mode }) {
         Object.assign(__quest.save(), { stage: 2, gender: "boy" });
       });
       for (const mode of (
-        process.env.MODES || "thrust,hit,retry,warp,idle"
+        process.env.MODES || "thrust,hit,retry,warp,idle,override"
       ).split(",")) {
         for (let level = 1; level <= 10; level++) {
           const { shots, ...result } = await p.evaluate(scenario, {

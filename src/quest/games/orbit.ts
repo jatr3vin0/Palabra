@@ -142,7 +142,7 @@ export function orbit(c: GameCtx, radio = false) {
     sx = p.x;
     sy = p.y;
     for (const r of rocks)
-      if (near(r, p) < 260) {
+      if (r !== p && near(r, p) < 260) {
         const a = Math.atan2(gap(r.y - p.y, H), gap(r.x - p.x, W));
         r.vx = 112 * Math.cos(a);
         r.vy = 112 * Math.sin(a);
@@ -155,7 +155,7 @@ export function orbit(c: GameCtx, radio = false) {
     if (near(ship, a) < 44) {
       if (a.match) {
         warp++;
-        immune = 3;
+        immune = Math.max(immune, 3);
         saves++;
         c.sfx("good");
         c.fx.burst(ship.x, top + ship.y, "#71ffd8", 28);
@@ -250,6 +250,21 @@ export function orbit(c: GameCtx, radio = false) {
       else c.say(active.target.es);
       retry = undefined;
       call = active;
+      // Keep the cargo picture stable. A new radio order can turn a decoy
+      // into a rescue. Retire unrelated freight before it can hurt the pilot.
+      if (tow && tow.order !== call) {
+        const current = call.options.find((w) => w.es === tow!.word.es);
+        if (!current) {
+          c.fx.burst(tow.x, top + tow.y, "#88ebed", 12);
+          tow = undefined;
+          loose = aimingCable = false;
+        } else {
+          tow.order = call;
+          tow.word = current;
+          tow.match = current === call.target;
+          if (loose) releaseVelocity(tow);
+        }
+      }
       selectOre();
       beacon = wave >= 2 || level >= 7;
       lock = 0;
@@ -296,8 +311,8 @@ export function orbit(c: GameCtx, radio = false) {
     }
     r.family = rd;
     warp += 2;
-    immune = 5;
-    jam = 6;
+    immune = Math.max(immune, 5);
+    jam = Math.max(jam, 6);
     c.fx.burst(r.x, top + r.y, "#7affda", 42);
     c.fx.popup(r.x, top + r.y, "+2 saltos · 6 s", "#78ffea");
     if (beacon) {
@@ -409,7 +424,7 @@ export function orbit(c: GameCtx, radio = false) {
     c.fx.burst(r.x, top + r.y, "#eecc98", 9);
     if (r.family) {
       if (active === r.family) {
-        jam = 6;
+        jam = Math.max(jam, 6);
         if (saucer && raids % 2 === 0)
           c.fx.popup(r.x, top + r.y, "JAM · 6 s", "#69fff1");
       }
@@ -468,6 +483,38 @@ export function orbit(c: GameCtx, radio = false) {
     cool = 0.238;
     c.sfx("tick");
   }
+  function releaseVelocity(a: Salvage) {
+    a.vx = a.match ? 18 : 52;
+    a.vy = a.match ? 26 : 70;
+  }
+  // Both the gunsight and the next bolt use the same wrapped intercept.
+  // A fast ship can outrun a bolt, so check both roots on each path.
+  const sniperSpeed = 191 + level * 3;
+  function sight(x: number, next: number) {
+    const u = ship.vx,
+      v = ship.vy;
+    const a = u * u + v * v - sniperSpeed * sniperSpeed;
+    let best = 3.2,
+      h = Math.atan2(gap(ship.y - 96, H), gap(ship.x - x, W));
+    for (let i = -2; i <= 2; i++)
+      for (let j = -2; j <= 2; j++) {
+        const dx = ship.x - x + i * W,
+          dy = ship.y - 96 + j * H;
+        const b = dx * u + dy * v,
+          d = dx * dx + dy * dy;
+        const disc = b * b - a * d;
+        if (disc < 0) continue;
+        const q = -b - (b >= 0 ? 1 : -1) * Math.sqrt(disc);
+        const t1 = q / a,
+          t2 = d / q;
+        const time = Math.min(t1 > 0 ? t1 : Infinity, t2 > 0 ? t2 : Infinity);
+        if (time < best) {
+          best = time;
+          h = Math.atan2(dy + v * time, dx + u * time);
+        }
+      }
+    return h + (jam > 0 ? (next % 2 ? 1.28 : -1.28) : 0);
+  }
   function raid(dt: number) {
     hostile -= dt;
     if (hostile <= 0) {
@@ -525,17 +572,12 @@ export function orbit(c: GameCtx, radio = false) {
     burstTime = 1.18;
     const x = W - saucer * 160,
       y = 96;
-    const dx = gap(ship.x - x, W),
-      dy = gap(ship.y - y, H);
-    const flight = Math.min(1.4, Math.hypot(dx, dy) / 210);
-    const heading = Math.atan2(dy + ship.vy * flight, dx + ship.vx * flight);
-    const miss = jam > 0 ? (fired % 2 ? 1.28 : -1.28) : 0;
     if (sniper) {
       snipes++;
-      if (miss) scatter++;
+      if (jam > 0) scatter++;
     }
-    const theta = sniper ? heading + miss : Math.random() * pi;
-    const speed = sniper ? 191 + level * 3 : 157;
+    const theta = sniper ? sight(x, fired) : Math.random() * pi;
+    const speed = sniper ? sniperSpeed : 157;
     shots.push({
       x,
       y,
@@ -640,8 +682,7 @@ export function orbit(c: GameCtx, radio = false) {
           severed++;
           cutTime = 0.68;
           s.life = 0;
-          tow.vx = tow.match ? 18 : 52;
-          tow.vy = tow.match ? 26 : 70;
+          releaseVelocity(tow);
           c.fx.burst(s.x, s.y + top, "#56eaff", 26);
           c.sfx("flip");
           continue;
@@ -660,7 +701,7 @@ export function orbit(c: GameCtx, radio = false) {
         saucer = 0;
         if (!loose) tow = undefined;
         s.life = 0;
-        immune = 3;
+        immune = Math.max(immune, 3);
         c.extraCoins += 2;
         continue;
       }
@@ -754,8 +795,14 @@ export function orbit(c: GameCtx, radio = false) {
     } else desired = turn;
     shooting = true;
   }
+  function turn(left: boolean) {
+    manual = true;
+    tracking = undefined;
+    aimingCable = false;
+    desired = angle + (left ? -0.31 : 0.31);
+  }
   function down(p: Pt) {
-    if (p.y >= 858) {
+    if (p.y >= 886) {
       button = Math.floor(p.x / 144);
       if (button === 3) {
         manual = true;
@@ -763,9 +810,8 @@ export function orbit(c: GameCtx, radio = false) {
       }
       if (button === 4) jump();
       if (button === 1) push = 0.28;
-      if (button === 0 || button === 2)
-        desired = angle + (button === 0 ? -0.32 : 0.32);
-    } else {
+      if (button === 0 || button === 2) turn(button === 0);
+    } else if (p.y < top + H) {
       point(p);
       shooting = true;
     }
@@ -840,10 +886,23 @@ export function orbit(c: GameCtx, radio = false) {
           (j + Math.floor(t * 6)) % 3 ? ink : "#fff",
         );
       if (raids % 2 === 0 && fired < 3) {
-        const h =
-          Math.atan2(gap(ship.y - 96, H), gap(ship.x - x, W)) +
-          (jam > 0 ? (fired % 2 ? -1.28 : 1.28) : 0);
-        line(g, x, 102, x + Math.cos(h) * 100, 102 + Math.sin(h) * 100, ink, 3);
+        const h = sight(x, fired + 1);
+        const dx = Math.cos(h),
+          dy = Math.sin(h);
+        for (let i = 0; i < 5; i++) {
+          const a = 34 + i * 23,
+            b = a + 14;
+          line(
+            g,
+            x + dx * a,
+            96 + dy * a,
+            x + dx * b,
+            96 + dy * b,
+            ink,
+            burstTime < 0.32 ? 6 : 3,
+          );
+        }
+        ring(g, x + dx * 155, 96 + dy * 155, 8 + burstTime * 9, ink);
         ring(g, x, 97, 36, ink, Math.max(0, burstTime / 1.45));
       }
     }
@@ -868,7 +927,36 @@ export function orbit(c: GameCtx, radio = false) {
     }
     if (tow && loose && cutTime > 0)
       ring(g, tow.x, tow.y, 82 - cutTime * 50, "#bffff4");
-    if (shock > 0) ring(g, sx, sy, (0.84 - shock) * 316, "#7dfde7");
+    if (shock > 0) {
+      const radius = (0.84 - shock) * 316;
+      for (let i = -1; i <= 1; i++)
+        for (let j = -1; j <= 1; j++) {
+          const x = sx + i * W,
+            y = sy + j * H;
+          if (
+            x + radius < 0 ||
+            x - radius > W ||
+            y + radius < 0 ||
+            y - radius > H
+          )
+            continue;
+          ring(g, x, y, radius, "#7dfde7", shock / 0.83);
+          ring(g, x, y, radius * 0.88, "#bafcff", shock * 0.66);
+          for (let k = 0; k < 16; k++) {
+            const dx = Math.cos((k * pi) / 8),
+              dy = Math.sin((k * pi) / 8);
+            line(
+              g,
+              x + dx * radius * 0.91,
+              y + dy * radius * 0.91,
+              x + dx * radius,
+              y + dy * radius,
+              "#79ffdf",
+              3,
+            );
+          }
+        }
+    }
     for (let i = 0; i < 2; i++) {
       const a = i ? tow : wreck;
       if (a) {
@@ -985,7 +1073,7 @@ export function orbit(c: GameCtx, radio = false) {
         886,
         134,
         107,
-        i === 3 && shooting ? "#217f78" : "#273c58",
+        button === i ? "#287ca1" : i === 3 && shooting ? "#217f78" : "#273c58",
         18,
       );
       g.save();
@@ -1006,7 +1094,7 @@ export function orbit(c: GameCtx, radio = false) {
   onSurge(c, () => {
     warp++;
     jam = 8;
-    immune = 5;
+    immune = Math.max(immune, 5);
   });
   return {
     draw,
@@ -1027,12 +1115,7 @@ export function orbit(c: GameCtx, radio = false) {
     dir(d: Dir) {
       if (d === "down") jump();
       else if (d === "up") push = 0.28;
-      else {
-        manual = true;
-        tracking = undefined;
-        aimingCable = false;
-        desired = angle + (d === "left" ? -0.31 : 0.31);
-      }
+      else turn(d === "left");
     },
     act() {
       manual = true;

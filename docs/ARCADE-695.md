@@ -691,14 +691,14 @@ Each row refers to the batch size and original item number in the owner’s thre
 
 | Batch | Item | Initial finding | Current behavior and limits |
 | --- | --- | --- | --- |
-| 320 | 1 | Partial | Rotate, thrust, coast and wrap. Velocidad, Escudo and Saltos stay visible under the flight area. Touch and keyboard are supported. |
+| 320 | 1 | Partial | Rotate, thrust, coast and wrap. A brief turn breaks tracking immediately. The Spanish flight instruments are separate from the controls so reading Saltos cannot spend a jump. |
 | 320 | 2 | Core found | Splits inherit the mineral picture and identity. The final sibling earns one jump only if none crossed an edge. An edge crossing still permits play. |
-| 320 | 3 | Partial | Small saucers lead the moving ship with a three-shot burst. An ore hit or a matching family hit scatters aim for six seconds. Repeated broadcasts are spaced. |
+| 320 | 3 | Partial | The three-shot sniper predicts wrapped flight up to 3.2 seconds ahead. The dashed sight uses the same lead and alternating interference angles as the bolt. A matching impact disrupts aim for six seconds without shortening an eight-second surge. |
 | 320 | 4 | Core found | A named jump lands 96 units beside the rock with temporary shields. An unmarked jump can cost a life at 6% risk. No word grade for jumps. |
 | 320 | 5 | Core found | Lead calculation checks nine wrapped positions. A shot that crosses the seam and cracks marked ore grants coins and protection. Seam opportunities emerge from movement instead of a scripted lane. |
-| 320 | 6 | Partial | Wave two onward and level seven onward use local pulses. A correct pulse pushes rocks within 260 units and protects its source for 0.8 seconds. |
+| 320 | 6 | Partial | From wave two or level seven, the beacon emits a double ring across edges and pushes other rocks within 260 units. Its own velocity stays intact and it resists follow-up shots for 0.8 seconds. |
 | 320 | 7 | Core found | Death during a transmission leaves tagged wreckage drifting for twelve seconds. Recovery restores one jump without duplicating word credit. |
-| 320 | 8 | Partial | Large saucers fire randomly. Sever the cable to free cargo, then fly through matching cargo for a jump. A mismatch costs a life and retries a still-active call. Expired orders can only cause physical damage. |
+| 320 | 8 | Partial | Shoot the cable, then fly through matching cargo for a jump and at least three seconds of shields. A wrong pickup costs a life and retries a live order. A new call rechecks the picture and retires unrelated cargo. |
 
 ## Escudo de la ciudad · `misiles`
 

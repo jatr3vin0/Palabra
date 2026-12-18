@@ -246,3 +246,64 @@ test("100 seeded three-wave flights with variable aim intervals", () => {
     Math.random = original;
   }
 });
+for (const vx of [90, 194, 262, -215]) {
+  test("wrapped sniper intercept at speed " + vx, () => {
+    const { d, f } = field();
+    const ship = d().ship;
+    Object.assign(ship, { x: 300, y: 240, vx, vy: 0 });
+    f.raid(2, 2.25);
+    const b = d().bolts.at(-1);
+    const gap = (a, w) => a - w * Math.round(a / w);
+    let closest = Infinity;
+    for (let i = 0; i <= 3200; i++) {
+      const t = i / 1000;
+      closest = Math.min(
+        closest,
+        Math.hypot(
+          gap(b.x - ship.x + (b.vx - vx) * t, 720),
+          gap(b.y - ship.y + b.vy * t, 644),
+        ),
+      );
+    }
+    assert(closest < 0.3, String(closest));
+  });
+}
+test("pulse crosses seam without launching its own beacon", () => {
+  const { d, f } = field(8);
+  const [a, b] = d().ore;
+  Object.assign(a, { x: 10, y: 120, vx: -36, vy: 8 });
+  Object.assign(b, { x: 690, y: 120 });
+  f.deliver(a);
+  assert.equal(b.vx, -112);
+  assert.equal(a.vx, -36);
+  assert.equal(a.vy, 8);
+});
+for (const raid of [1, 3]) {
+  test("second order updates loose tow from raid " + raid, () => {
+    const { d, c, f, tick } = field(6);
+    c.goal = 6;
+    f.raid(raid, 2.25);
+    d().bolts.push(bolt(290, 107));
+    tick(1);
+    assert(d().loose);
+    f.deliver(d().ore[0]);
+    tick(127);
+    assert.equal(d().call, "pan");
+    if (raid === 1) {
+      assert(!d().tow);
+    } else {
+      const a = d().tow;
+      assert(a.match && a.word.es === "pan" && a.vx === 18);
+      const before = d().warp;
+      Object.assign(d().ship, { x: a.x, y: a.y });
+      c.power();
+      tick(1);
+      assert.equal(d().warp, before + 2);
+      assert(d().immune > 4.9);
+      assert.equal(d().saves, 1);
+    }
+    assert.equal(c.lives, 3);
+    assert.equal(c.progress, 1);
+    assert.equal(c.wrong, 0);
+  });
+}
