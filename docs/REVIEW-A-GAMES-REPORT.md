@@ -754,3 +754,13 @@ The shooter already has varied layouts, diver poison, splitting, a flashing head
 Replaced instant repair with three protected beats. A surviving cap earns three points once. Shooting and spiders pause, and any active picture order resumes on the next layout. The last chain alone cannot finish a run with words outstanding. Preserved the poison dive, split key, bunker, flashing head and color targeting. The flea still plants by color, separate from the picture order.
 
 Reused existing Uno, Dos and Tres audio when no word is pending. No new lines. Seven fixture groups including 100 mixed gardens, 60 campaigns, 100 pointer cases, three preview sizes and a fresh bot at 3/3 in 59 seconds passed without page errors. The first recovery screenshots exposed an obscured total, so the count now appears in the center. The preview driver originally steered blindly left and hit a decoy. The corrected test requires an actual pickup of the indicated cap. Saved recovery frames at levels one and ten. Human listening and crowded-field readability remain open.
+
+### Justa del cielo pre-change audit
+
+Altitude jousts, material platforms, skids, lava grabs and egg hatches already exist. Only wave three uses ordinals. The ordinal counter advances even when a later egg was caught early, allowing the next spoken target to be an egg that no longer exists. Missed eggs can leave the last wave short of the word goal. Check extra flights, order correction, multiplier payouts, hatching and Spanish recovery before victory.
+
+### Justa del cielo results
+
+Added ordinal flights every third wave. Eggs now enter at staggered times and drift on the later flight. An early catch drops the multiplier and the next call skips eggs already caught. Three ordered catches pay nine coins plus a rescue, versus three coins for a scrambled set. Hatching creates an attacker. The last arena supplies another rival if a word remains. Kept the altitude duels and skid counterflap.
+
+No new spoken lines. Seven fixture groups including 100 mixed tournaments, 60 campaigns, 100 pointer cases, three preview sizes and the fresh 3/3 bot in 75 seconds passed. Ordinal reward paths were checked in fixtures. The live preview checked the first rider color, flight and retry. Thumb precision in the moving clutch needs on-device review.

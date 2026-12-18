@@ -130,7 +130,7 @@ The transferred games aventura, carrera, deletrea, frases, parejas, conecta, ban
 |---|---|---|
 | capsulas | bot-pass | 5/5 in 84s · Brake, mouth, missile lock and 50 high-speed routes |
 | defensor | bot-pass | 3/3 in 82s · Rescue retry, ridge flight, mutant words and Pulso drops |
-| justa | bot-pass | 8/8 in 44s · Flap and land above a rider |
+| justa | bot-pass | 3/3 in 75s · Ordered egg flights, triple payout and rescue |
 | piramide | bot-pass | 3/3 in 67s · Dual peak goals, twin capture, serpent lures and disc tally across ten levels |
 | excava | bot-pass | 3/3 in 50s · Tapped routes, depth cues and bridge traps |
 | hamburguesa | bot-pass | 8/8 in 53s · Tap the layer again to jump the chef |

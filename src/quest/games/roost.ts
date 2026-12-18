@@ -17,7 +17,7 @@ export const justa: GameDef = {
     es: "Ataca desde arriba y recoge los huevos antes de que nazcan.",
     en: "Strike from above and grab eggs before they hatch.",
   },
-  make: (c) => guided(c,"justa",()=>thumbs(c, "justa", roost(c, true))),
+  make: (c) => guided(c, "justa", () => thumbs(c, "justa", roost(c, true))),
 };
 type Flyer = {
   x: number;
@@ -31,15 +31,40 @@ type Flyer = {
   mind: number;
   arrival: number;
 };
-type Egg = { x: number; y: number; vx: number; vy: number; age: number; gone: boolean; order?: number };
-type Ledge = { x: number; y: number; w: number; phase: number; home: number; end?: number; wood?: boolean };
+type Egg = {
+  x: number;
+  y: number;
+  vx: number;
+  vy: number;
+  age: number;
+  gone: boolean;
+  order?: number;
+};
+type Ledge = {
+  x: number;
+  y: number;
+  w: number;
+  phase: number;
+  home: number;
+  end?: number;
+  wood?: boolean;
+};
 const gap = (a: number, b: number) => ((a - b + 1080) % 720) - 360;
 function wing(g: G, p: Flyer, ally: boolean) {
   g.save();
   g.translate(p.x, p.y);
   const m = g.getTransform();
-  g.scale(p.dir * 0.78 * Math.min(1.12, Math.hypot(m.b, m.d) / Math.hypot(m.a, m.c)), 0.78);
-  const color = ally ? "#32efe0" : p.mind === 1 ? "#eb5576" : p.mind === 2 ? "#a8bcca" : "#596dff";
+  g.scale(
+    p.dir * 0.78 * Math.min(1.12, Math.hypot(m.b, m.d) / Math.hypot(m.a, m.c)),
+    0.78,
+  );
+  const color = ally
+    ? "#32efe0"
+    : p.mind === 1
+      ? "#eb5576"
+      : p.mind === 2
+        ? "#a8bcca"
+        : "#596dff";
   const dark = ally ? "#075972" : "#5d243e";
   // Two sweeping tails and layered feathers show direction even in silhouette.
   for (let i = 0; i < 2; i++) {
@@ -65,11 +90,26 @@ function wing(g: G, p: Flyer, ally: boolean) {
   g.fill();
   g.rotate(-0.55 + Math.max(0, p.flap) * 7);
   for (let i = 0; i < 4; i++) {
-    oval(g, -23 - i * 6, 6 - i * 6, 33 - i * 2, 9, i === 3 ? "#fff7d0" : i % 2 ? color : dark);
+    oval(
+      g,
+      -23 - i * 6,
+      6 - i * 6,
+      33 - i * 2,
+      9,
+      i === 3 ? "#fff7d0" : i % 2 ? color : dark,
+    );
   }
   g.restore();
 }
-function say(g: G, str: string, x: number, y: number, size = 27, color = "#fff8db", width = 650) {
+function say(
+  g: G,
+  str: string,
+  x: number,
+  y: number,
+  size = 27,
+  color = "#fff8db",
+  width = 650,
+) {
   g.fillStyle = color;
   g.font = "800 " + size + "px system-ui";
   g.textAlign = "center";
@@ -126,20 +166,74 @@ export function roost(c: GameCtx, radio = false) {
     ordinal = 1,
     perfect = true,
     rescue = 0;
+  let caught = 0,
+    multiplier = 1,
+    bonus = 0,
+    lastBonus = 0;
+  const festival = () => wave % 3 === 0;
+  function take(n: number) {
+    if (n !== ordinal) {
+      perfect = false;
+      c.fx.popup(hero.x, hero.y - 86, "×1", "#ff9873");
+      c.sfx("bad");
+    }
+    caught |= 1 << (n - 1);
+    while (ordinal <= 3 && caught & (1 << (ordinal - 1))) ordinal++;
+    if (ordinal <= 3) {
+      if (radio) c.say(order[ordinal - 1]);
+      return;
+    }
+    multiplier = perfect ? 3 : 1;
+    lastBonus = 3 * multiplier;
+    bonus = 1.8;
+    c.extraCoins += lastBonus;
+    if (perfect) {
+      rescue = 1;
+      shield = 1;
+    }
+    c.fx.burst(
+      hero.x,
+      hero.y,
+      perfect ? "#ffe272" : "#92eeff",
+      perfect ? 36 : 18,
+    );
+    c.fx.popup(
+      hero.x,
+      hero.y - 85,
+      "×" + multiplier + "  +" + lastBonus,
+      "#ffe49d",
+    );
+  }
   function mark() {
-    if (eggs[0]?.order || !radio || c.progress >= c.goal || !eggs.length || marked || eggs[0].age > 2.6) return;
+    if (
+      eggs[0]?.order ||
+      !radio ||
+      c.progress >= c.goal ||
+      !eggs.length ||
+      marked ||
+      eggs[0].age > 2.6
+    )
+      return;
     marked = eggs[0];
     if (!wind) wind = c.round(2);
+    else c.say(wind.target.es);
     const desired = wind.options.indexOf(wind.target);
     if (chain % 4 === 0) decoy = Math.floor(Math.random() * 4);
-    icon = wind.options.length === 2 && chain % 4 === decoy ? 1 - desired : desired;
+    icon =
+      wind.options.length === 2 && chain % 4 === decoy ? 1 - desired : desired;
     chain++;
   }
   function plunge() {
     if (respawn > 0 || ready || won || c.over) return;
     dive = 0.43;
     hero.vy = 246;
-    if (!marked || !wind || Math.abs(gap(marked.x, hero.x)) > 121 || hero.y > marked.y + 41) return;
+    if (
+      !marked ||
+      !wind ||
+      Math.abs(gap(marked.x, hero.x)) > 121 ||
+      hero.y > marked.y + 41
+    )
+      return;
     const w = wind.target,
       ok = wind.options[icon] === w;
     c.answer(ok, hero.x, hero.y, undefined, true);
@@ -166,6 +260,9 @@ export function roost(c: GameCtx, radio = false) {
     dragon = -200;
     timer = 0;
     ordinal = 1;
+    caught = 0;
+    multiplier = 1;
+    lastBonus = 0;
     age = 0;
     ledges.length = 0;
     const offset = (wave + level) % 3;
@@ -180,15 +277,30 @@ export function roost(c: GameCtx, radio = false) {
         x,
         home: x,
         wood: b === 462 || a === 105,
-        end: wave < 2 || b === 770 ? undefined : b === 462 ? 7 : a === 105 ? 12 : 19,
+        end:
+          wave < 2 || b === 770
+            ? undefined
+            : b === 462
+              ? 7
+              : a === 105
+                ? 12
+                : 19,
         y: b + (a === 105 ? offset * 30 : a === 615 ? -offset * 24 : 0),
         w: w - level * 3,
         phase: b,
       });
     }
-    if (wave === 3) {
+    if (festival()) {
       for (let i = 0; i < 3; i++)
-        eggs.push({ x: 185 + i * 175, y: 322 + i * 24, vx: 0, vy: -50, age: -i * 0.7, gone: false, order: i + 1 });
+        eggs.push({
+          x: 185 + ((i + ((level + wave) % 3)) % 3) * 175,
+          y: 322 + i * 24,
+          vx: wave > 3 ? (i % 2 ? 52 : -52) : 0,
+          vy: -50,
+          age: -i * 0.86,
+          gone: false,
+          order: i + 1,
+        });
       if (radio) c.say(order[0]);
       return;
     }
@@ -208,7 +320,10 @@ export function roost(c: GameCtx, radio = false) {
   round();
   function flap() {
     if (hero.flap > 0 || respawn > 0 || won || c.over) return;
-    if (skid > 0 && hero.vx * (+c.held("right") - +c.held("left") || steer) < 0) {
+    if (
+      skid > 0 &&
+      hero.vx * (+c.held("right") - +c.held("left") || steer) < 0
+    ) {
       hero.vx *= -0.22;
       skid = 0;
       c.sfx("tick");
@@ -253,7 +368,11 @@ export function roost(c: GameCtx, radio = false) {
     }
     if (p.vy > 0 && (p !== hero || dive <= 0))
       for (const b of ledges)
-        if (Y + 20 <= b.y && p.y + 20 >= b.y && Math.abs(p.x - b.x) < b.w / 2 + 8) {
+        if (
+          Y + 20 <= b.y &&
+          p.y + 20 >= b.y &&
+          Math.abs(p.x - b.x) < b.w / 2 + 8
+        ) {
           p.y = b.y - 20;
           p.vy = 0;
           if (p === hero && b.wood && Math.abs(hero.vx) > 160) {
@@ -266,6 +385,7 @@ export function roost(c: GameCtx, radio = false) {
     if (c.over) return;
     dt *= c.speed;
     time += dt;
+    bonus = Math.max(0, bonus - dt);
     power -= dt;
     notice -= Math.sign(notice) * Math.min(Math.abs(notice), dt);
     age += dt;
@@ -312,7 +432,9 @@ export function roost(c: GameCtx, radio = false) {
     hero.flap -= dt;
     for (const b of ledges)
       if (b.y !== 770 && wave + level > 3)
-        b.x = b.home + Math.sin(time * 1.25 + b.phase) * Math.min(62, 24 + level * 4);
+        b.x =
+          b.home +
+          Math.sin(time * 1.25 + b.phase) * Math.min(62, 24 + level * 4);
     if (respawn > 0) {
       respawn -= dt;
       if (respawn <= 0) {
@@ -322,10 +444,17 @@ export function roost(c: GameCtx, radio = false) {
       }
     } else {
       const dir = +c.held("right") - +c.held("left") || (hold > 0 ? steer : 0);
-      hero.vx = clamp(hero.vx + dir * dt * 977, -354, 354) * Math.pow(skid > 0 ? 0.999 : dir ? 0.98 : 0.78, dt * 10);
+      hero.vx =
+        clamp(hero.vx + dir * dt * 977, -354, 354) *
+        Math.pow(skid > 0 ? 0.999 : dir ? 0.98 : 0.78, dt * 10);
       if (Math.abs(hero.vx) > 24) hero.dir = Math.sign(hero.vx);
       slide(hero, dt);
-      if (timer < 4.5 && timer > 3.8 && hero.y > 774 && Math.abs(gap(hero.x, troll)) < 60) {
+      if (
+        timer < 4.5 &&
+        timer > 3.8 &&
+        hero.y > 774 &&
+        Math.abs(gap(hero.x, troll)) < 60
+      ) {
         hit();
         hero.vy = -430;
       }
@@ -351,7 +480,8 @@ export function roost(c: GameCtx, radio = false) {
       if (Math.abs(p.vx) > 10) p.dir = Math.sign(p.vx);
       if (
         p.flap <= 0 &&
-        (p.y > Math.max(430 + 25 * Math.sin(age * 1.4 + p.mind), altitude) || p.y > 733) &&
+        (p.y > Math.max(430 + 25 * Math.sin(age * 1.4 + p.mind), altitude) ||
+          p.y > 733) &&
         p.vy >= 0
       ) {
         p.vy = -310 - level * 4;
@@ -362,7 +492,13 @@ export function roost(c: GameCtx, radio = false) {
         p.y = 835;
         p.vy = -466;
       }
-      if (respawn > 0 || p.safe > 0 || Math.abs(d) > 63 || Math.abs(p.y - hero.y) > 51) continue;
+      if (
+        respawn > 0 ||
+        p.safe > 0 ||
+        Math.abs(d) > 63 ||
+        Math.abs(p.y - hero.y) > 51
+      )
+        continue;
       const height = p.y - hero.y;
       if (height > 12) {
         duels++;
@@ -373,7 +509,14 @@ export function roost(c: GameCtx, radio = false) {
         p.dead = true;
         hero.vy = -189;
         hero.safe = Math.max(1.6, hero.safe);
-        eggs.push({ x: p.x, y: p.y, vx: p.vx * 0.42, vy: -81, age: 0, gone: false });
+        eggs.push({
+          x: p.x,
+          y: p.y,
+          vx: p.vx * 0.42,
+          vy: -81,
+          age: 0,
+          gone: false,
+        });
         c.fx.burst(p.x, p.y, "#ffe18b", 11);
         c.sfx("pop");
       } else {
@@ -391,8 +534,13 @@ export function roost(c: GameCtx, radio = false) {
     retain(rivals, (p) => !p.dead);
     for (const egg of eggs) {
       egg.age += dt;
+      if (egg.age < 0) continue;
       slide(egg, dt);
-      if (egg === marked && egg.age > 2.6 && wind?.options[icon] !== wind?.target) {
+      if (
+        egg === marked &&
+        egg.age > 2.6 &&
+        wind?.options[icon] !== wind?.target
+      ) {
         marked = undefined;
       }
       if (egg.y > 838) {
@@ -407,24 +555,16 @@ export function roost(c: GameCtx, radio = false) {
       ) {
         egg.gone = true;
         collected++;
-        if (egg.order) {
-          if (egg.order !== ordinal) perfect = false;
-          ordinal++;
-          if (radio && ordinal < 4) c.say(order[ordinal - 1]);
-          if (ordinal === 4) {
-            c.extraCoins += perfect ? 9 : 3;
-            if (perfect) rescue = 1;
-          }
-        }
+        if (egg.order) take(egg.order);
         c.sfx("good");
-        c.fx.burst(egg.x, egg.y, "#fffad1", 8);
-        if (egg.order && egg.order === 3) {
-          shield = 1;
-          c.extraCoins++;
-        }
+        c.fx.burst(egg.x, egg.y, "#fffad1", 12);
       } else if (egg.age > 8 - level * 0.24) {
         egg.gone = true;
         hatched++;
+        if (egg.order) {
+          c.fx.burst(egg.x, egg.y, "#ff694f", 24);
+          c.fx.popup(egg.x, egg.y - 55, "×0", "#ff8a78");
+        }
         perfect = false;
         const p = flyer(egg.x, egg.y, 3);
         p.vy = -390;
@@ -436,7 +576,12 @@ export function roost(c: GameCtx, radio = false) {
     if (marked?.gone) marked = undefined;
     if (!marked && notice === 0) mark();
     if (!rivals.length && !eggs.length) {
-      if (wave === waves) won = 0.01;
+      if (wave === waves && radio && c.progress < c.goal) {
+        // Another rider supplies a real dive opportunity after a missed clutch.
+        const p = flyer(hero.x < 360 ? 620 : 100, 418, 3);
+        p.arrival = age + 1;
+        rivals.push(p);
+      } else if (wave === waves) won = 0.01;
       else {
         ready = 2.6;
         shield = 1;
@@ -457,18 +602,26 @@ export function roost(c: GameCtx, radio = false) {
       g.beginPath();
       g.moveTo(0, 970);
       for (let i = 0; i <= 720; i += 24)
-        g.lineTo(i, 620 + 78 * j + Math.cos(i / 83 + j * 4) * 65 + Math.sin(i / 38 + j * 7) * 29);
+        g.lineTo(
+          i,
+          620 +
+            78 * j +
+            Math.cos(i / 83 + j * 4) * 65 +
+            Math.sin(i / 38 + j * 7) * 29,
+        );
       g.lineTo(720, 980);
       g.fill();
     }
     for (const b of ledges) {
-      if (b.end && b.end - age < (b.wood ? 2.3 : 4)) say(g, b.wood ? "madera" : "piedra", b.x, b.y - 20, 20);
+      if (b.end && b.end - age < (b.wood ? 2.3 : 4))
+        say(g, b.wood ? "madera" : "piedra", b.x, b.y - 20, 20);
       else if (b.wood) say(g, "resbaloso", b.x, b.y + 36, 17);
       const X = b.x - b.w / 2;
       slab(g, X + 12, b.y, b.w - 24, 42, "#302147", 16);
       slab(g, X, b.y, b.w, 24, "#523659", 7);
       slab(g, X, b.y, b.w, 9, "#fac579", 5);
-      for (let j = 24; j < b.w - 12; j += 27) oval(g, X + j, b.y + 21, 4, 4, "#dc8374");
+      for (let j = 24; j < b.w - 12; j += 27)
+        oval(g, X + j, b.y + 21, 4, 4, "#dc8374");
     }
     slab(g, 0, 878, 720, 124, "#51244a", 0);
     for (let j = 0; j < 40; j++) {
@@ -481,15 +634,38 @@ export function roost(c: GameCtx, radio = false) {
       if (age >= p.arrival) {
         wing(g, p, false);
         say(g, colors[p.mind], p.x, p.y - 68, 18);
-      } else if (p.arrival - age < 1) ring(g, p.x, p.y, 42, "#ffb396", 1 - (p.arrival - age));
+      } else if (p.arrival - age < 1)
+        ring(g, p.x, p.y, 42, "#ffb396", 1 - (p.arrival - age));
     }
     for (const e of eggs) {
-      if (e.order) say(g, order[e.order - 1], e.x, e.y - 50, 20);
+      if (e.order) {
+        if (e.age < 0) {
+          say(g, "↓", e.x, 316, 32, "#ffd46a");
+          continue;
+        }
+        if (e.order === ordinal)
+          ring(g, e.x, e.y, 43 + 4 * Math.sin(time * 6), "#7affa8");
+        say(
+          g,
+          order[e.order - 1],
+          e.x,
+          e.y - 53,
+          21,
+          e.order === ordinal ? "#96ffbe" : "#fff7d9",
+        );
+      }
       if (marked === e && wind) {
         c.item(g, wind.options[icon], wind.mode, clamp(e.x, 60, 660), e.y, 77, {
           hl: +(c.hintOn && wind.options[icon] === wind.target),
         });
-        ring(g, clamp(e.x, 60, 660), e.y, 48, "#ffb960", 1 - e.age / (8 - level * 0.24));
+        ring(
+          g,
+          clamp(e.x, 60, 660),
+          e.y,
+          48,
+          "#ffb960",
+          1 - e.age / (8 - level * 0.24),
+        );
         continue;
       }
       oval(g, e.x, e.y, 22, 31, "#fff3c6");
@@ -497,15 +673,41 @@ export function roost(c: GameCtx, radio = false) {
       ring(g, e.x, e.y, 35, "#ff8e67", 1 - e.age / (8 - level * 0.24));
     }
     if (respawn <= 0) {
-      if (shield || hero.safe > 0) ring(g, hero.x, hero.y - 23, 61, hero.safe > 0 ? "#fffff5" : "#74ffed88");
+      if (shield || hero.safe > 0)
+        ring(
+          g,
+          hero.x,
+          hero.y - 23,
+          61,
+          hero.safe > 0 ? "#fffff5" : "#74ffed88",
+        );
       wing(g, hero, true);
       textArrow(g, hero.x, hero.y - 95);
       const rival = rivals
         .filter((p) => age >= p.arrival)
-        .sort((a, b) => Math.abs(gap(a.x, hero.x)) - Math.abs(gap(b.x, hero.x)))[0];
+        .sort(
+          (a, b) => Math.abs(gap(a.x, hero.x)) - Math.abs(gap(b.x, hero.x)),
+        )[0];
       if (rival)
-        say(g, rival.y > hero.y + 12 ? "más alto" : rival.y < hero.y - 12 ? "más bajo" : "igual", 360, 262, 21);
-      if (timer > 3.8) say(g, timer > 4.5 ? "caliente" : "🖐️", clamp(troll, 60, 660), 820, timer > 4.5 ? 21 : 74);
+        say(
+          g,
+          rival.y > hero.y + 12
+            ? "más alto"
+            : rival.y < hero.y - 12
+              ? "más bajo"
+              : "igual",
+          360,
+          262,
+          21,
+        );
+      if (timer > 3.8)
+        say(
+          g,
+          timer > 4.5 ? "caliente" : "🖐️",
+          clamp(troll, 60, 660),
+          820,
+          timer > 4.5 ? 21 : 74,
+        );
       if (dragon >= -65 && dragon < 830) {
         say(g, "🦖", dragon, dy, 69);
         ring(g, dragon + 27, dy, 14, "#ffdf54");
@@ -515,6 +717,30 @@ export function roost(c: GameCtx, radio = false) {
     say(g, "◆ " + wave + " / " + waves, 103, 206);
     say(g, "⚔ " + duels, 342, 206);
     say(g, "◉ " + collected, 579, 206);
+    if (bonus > 0) {
+      slab(g, 187, 326, 346, 60, "#174741", 12);
+      say(
+        g,
+        "×" + multiplier + "  +" + lastBonus + (multiplier === 3 ? "  ♥" : ""),
+        360,
+        355,
+        33,
+        "#ffdf7b",
+      );
+    } else if (
+      festival() &&
+      ordinal <= 3 &&
+      eggs.some((e) => e.order === ordinal)
+    ) {
+      say(
+        g,
+        order[ordinal - 1] + "  ×" + (perfect ? 3 : 1),
+        360,
+        265,
+        26,
+        "#ffdc7a",
+      );
+    }
     if (power > 0) slab(g, 100, 230, (520 * power) / 5.8, 7, "#58ffdd");
     if (notice) say(g, notice > 0 ? "+ ⬡" : "− ⬡", 360, 282, 32);
     if (age < 1.35 || ready || won) {
@@ -527,7 +753,7 @@ export function roost(c: GameCtx, radio = false) {
             ? "WAVE CLEAR"
             : wave === 1
               ? "FLAP ABOVE YOUR RIVALS"
-              : wave === 3
+              : festival()
                 ? "1 → 2 → 3"
                 : "WAVE " + wave,
         360,
@@ -566,10 +792,20 @@ export function roost(c: GameCtx, radio = false) {
       hero.y <= marked.y + 40
     )
       plunge();
-    else if (eggs.length && goal.y > hero.y + 62 && (!marked || Math.abs(dx) > 126) && dive <= 0) plunge();
+    else if (
+      eggs.length &&
+      goal.y > hero.y + 62 &&
+      (!marked || Math.abs(dx) > 126) &&
+      dive <= 0
+    )
+      plunge();
     if (hero.y + hero.vy * 0.19 > y && hero.vy > -110) flap();
   }
-  onSurge(c, () => { power=5.8; hero.safe=Math.max(hero.safe,power); shield=1; });
+  onSurge(c, () => {
+    power = 5.8;
+    hero.safe = Math.max(hero.safe, power);
+    shield = 1;
+  });
   return {
     update: tick,
     draw: paint,
@@ -585,6 +821,10 @@ export function roost(c: GameCtx, radio = false) {
     move(p: Pt) {
       if (c.ptr.down) point(p);
     },
+    hint() {
+      c.hintOn = true;
+      c.assisted = true;
+    },
     act: flap,
     dir(d: string) {
       if (d === "down") {
@@ -593,6 +833,15 @@ export function roost(c: GameCtx, radio = false) {
       if (d === "up") flap();
     },
     dbg: () => ({
+      signal: rivals.length ? colors[rivals[0].mind] : "",
+      ordinalBonus: lastBonus,
+      perfect,
+      caught,
+      rescue,
+      wind,
+      age,
+      dive,
+      ready,
       dragon,
       troll,
       skid,

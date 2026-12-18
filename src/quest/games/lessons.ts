@@ -83,7 +83,7 @@ export const lessons = {
   justa: [
     "Flap to gain height. Be above your rival when you collide.",
     "Dive onto the matching egg",
-    "Collect eggs before they hatch. Win each wave to reach the next arena.",
+    "Dive on the named egg. Catch Primero, Segundo and Tercero in order for triple coins.",
   ],
   piramide: [
     "Turn every stone gold and charge the runes on each peak.",
