@@ -23,7 +23,7 @@ export const lessons = {
   defensor: [
     "Fly low to lift a traveler, then slow down over a shelter.",
     "Find the matching shelter",
-    "Deliver travelers before raiders take them. A delivery charges your pulse.",
+    "Climb over ridges. Rescue a traveler, then collect the glowing Pulso charge. Shelter signs switch to Spanish text on wave three.",
   ],
   modulo: [
     "Steer through gaps and use your pod to open narrow gates.",

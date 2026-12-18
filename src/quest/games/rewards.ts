@@ -52,7 +52,7 @@ export const rewards: Record<LessonId, string> = {
   buscaminas: "Sonar + time",
   neon: "Nova + charges",
   flipper: "Ball saver",
-  defensor: "Pulse + jump reset",
+  defensor: "Grab Pulso · jump ready",
   bombas: "Twin bombs + guard",
   tunel: "Triple fire or reload",
 };

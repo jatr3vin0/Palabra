@@ -19,9 +19,11 @@ export const defensor: GameDef = {
     es: "Vuela bajo y lleva viajeros al refugio indicado.",
     en: "Fly low and deliver travelers to the named shelter.",
   },
-  make: (c) => guided(c,"defensor",()=>thumbs(c, "defensor", patrol(c, true))),
+  make: (c) =>
+    guided(c, "defensor", () => thumbs(c, "defensor", patrol(c, true))),
 };
 type Traveller = {
+  route?: Round;
   x: number;
   y: number;
   v: number;
@@ -41,8 +43,23 @@ type Raider = {
   passenger: Traveller;
   dead: boolean;
 };
-type Ray = { x: number; y: number; dx: number; dy: number; enemy: boolean; life: number };
-function text(g: G, str: string, x: number, y: number, size = 25, ink = "#fff", width = 645) {
+type Ray = {
+  x: number;
+  y: number;
+  dx: number;
+  dy: number;
+  enemy: boolean;
+  life: number;
+};
+function text(
+  g: G,
+  str: string,
+  x: number,
+  y: number,
+  size = 25,
+  ink = "#fff",
+  width = 645,
+) {
   g.fillStyle = ink;
   g.font = "800 " + size + "px system-ui";
   g.textBaseline = "middle";
@@ -54,7 +71,10 @@ export function patrol(c: GameCtx, radio = false) {
   const level = (c as GameCtx & { level?: number }).level ?? 1;
   const width = 2100 + level * 110,
     total = 5 + Math.floor(level / 3) + Number(level >= 5),
-    needed = Math.ceil(total * 0.6);
+    needed = Math.min(
+      total,
+      Math.max(Math.ceil(total * 0.6), radio ? c.goal : 0),
+    );
   const wrap = (v: number) => ((v % width) + width) % width;
   const diff = (a: number, b: number) => wrap(a - b + width / 2) - width / 2;
   const base = width / 2;
@@ -63,10 +83,32 @@ export function patrol(c: GameCtx, radio = false) {
     lastPort = -1,
     bonus = 0,
     landing = 0;
-  const nearest = () => (Math.abs(diff(hubs[0], x)) <= Math.abs(diff(hubs[1] ?? hubs[0], x)) ? 0 : 1);
-  const destination = () => (dispatch ? dispatch.options.indexOf(dispatch.target) : nearest());
+  const nearest = () =>
+    Math.abs(diff(hubs[0], x)) <= Math.abs(diff(hubs[1] ?? hubs[0], x)) ? 0 : 1;
+  const destination = () =>
+    dispatch ? dispatch.options.indexOf(dispatch.target) : nearest();
+  const ridge = (X: number) => {
+    const gap = Math.abs(diff(X, base)),
+      pos = gap < 330 ? 96 + level * 7 : 685 + level * 12;
+    const radius = gap < 330 ? 112 : 190,
+      k = Math.max(0, 1 - Math.abs(gap - pos) / radius);
+    return k * k * (3 - 2 * k) * (gap < 330 ? 65 + 4 * level : 108 + 6 * level);
+  };
   const land = (X: number) =>
-    791 + 50 * Math.cos((6 * Math.PI * X) / width) + 12 * Math.cos(((level + 4) * Math.PI * 2 * X) / width);
+    791 +
+    50 * Math.cos((6 * Math.PI * X) / width) +
+    12 * Math.cos(((level + 4) * Math.PI * 2 * X) / width) -
+    ridge(X);
+  const charges: { x: number; y: number; age: number; ready: number }[] = [];
+  let rejected = -1,
+    bump = 0,
+    collected = 0,
+    changed = 0,
+    drained = 0;
+  const onBoard = () => people.find(isAboard);
+  function isAboard(p: Traveller) {
+    return p.status === "aboard";
+  }
   const people: Traveller[] = [],
     raiders: Raider[] = [],
     rays: Ray[] = [];
@@ -96,10 +138,19 @@ export function patrol(c: GameCtx, radio = false) {
   let ship: HTMLCanvasElement | undefined;
   const sx = (X: number) => 360 + diff(X, x);
   for (let i = 0; i < total; i++) {
-    const X = wrap(base + (i % 2 ? -1 : 1) * (210 + ((Math.floor(i / 2) * width) / (total + 1)) * 0.84));
-    people.push({ x: X, y: land(X) - 26, v: 0, status: i < 2 ? "ground" : "waiting" });
+    const X = wrap(
+      base +
+        (i % 2 ? -1 : 1) *
+          (210 + ((Math.floor(i / 2) * width) / (total + 1)) * 0.84),
+    );
+    people.push({
+      x: X,
+      y: land(X) - 26,
+      v: 0,
+      status: i < 2 ? "ground" : "waiting",
+    });
   }
-  const carried = () => people.filter((p) => p.status === "aboard");
+
   const waveSize = () => 2 + wave + Math.floor(level / 5);
   const waves = 3 + Number(level >= 6);
   let jump = 0,
@@ -113,7 +164,8 @@ export function patrol(c: GameCtx, radio = false) {
     lock = 0;
   let deadline = 52;
   function warp() {
-    if (respawn > 0 || jump > 0 || recharge > 0 || win || c.over || !radio) return;
+    if (respawn > 0 || jump > 0 || recharge > 0 || win || c.over || !radio)
+      return;
     signal = dispatch ?? c.round(2);
     jump = 2.1;
     aimX = 0;
@@ -127,7 +179,8 @@ export function patrol(c: GameCtx, radio = false) {
     jump -= dt;
     if (Math.abs(vx) > 20) lock = Math.sign(vx);
     if (jump > 0) return;
-    const safe = lock !== 0 && signal.target === signal.options[lock > 0 ? 1 : 0];
+    const safe =
+      lock !== 0 && signal.target === signal.options[lock > 0 ? 1 : 0];
     x = safe ? hubs[lock > 0 ? 1 : 0] : Math.random() * width;
     y = 516;
     vx = vy = 0;
@@ -144,9 +197,13 @@ export function patrol(c: GameCtx, radio = false) {
     signal = undefined;
   }
   function deploy() {
-    if (!last && radio && sent > 0) last = c.round(2);
+    if (!last && radio && sent > 0 && !jump) last = c.round(2);
     const p = people.find(
-      (p) => p.status === "ground" && !raiders.some((a) => !a.dead && a.passenger === p && a.mode === "seeking"),
+      (p) =>
+        p.status === "ground" &&
+        !raiders.some(
+          (a) => !a.dead && a.passenger === p && a.mode === "seeking",
+        ),
     );
     const hunt = p && sent % 3 !== 2;
     const target = p ?? people[0];
@@ -197,10 +254,14 @@ export function patrol(c: GameCtx, radio = false) {
   function pulse() {
     if (!burst || respawn > 0 || win || c.over) return;
     burst--;
+    drained++;
+    sweep();
+  }
+  function sweep() {
     burstFX = 0.54;
     c.sfx("jump");
     for (const a of raiders)
-      if (Math.abs(diff(a.x, x)) < 398) {
+      if (Math.abs(diff(a.x, x)) < 398 * axes(c).wide) {
         a.pod = false;
         intercept(a);
       }
@@ -217,11 +278,12 @@ export function patrol(c: GameCtx, radio = false) {
       return;
     }
     dispatch = undefined;
-    for (const p of carried()) {
-      p.x = x;
-      p.y = y;
-      fall(p);
-    }
+    for (const p of people)
+      if (isAboard(p)) {
+        p.x = x;
+        p.y = y;
+        fall(p);
+      }
     c.hurt(360, y);
     respawn = 1.2;
     c.fx.burst(360, y, "#ff8953", 22);
@@ -250,11 +312,27 @@ export function patrol(c: GameCtx, radio = false) {
     vx += (aimX * 392 - vx) * Math.min(1, dt * 8);
     vy += (aimY * 342 - vy) * Math.min(1, dt * 12);
     if (dx || dy) aimX = aimY = 0;
-    x = wrap(x + vx * dt);
+    const step = wrap(x + vx * dt),
+      ground = land(step) - 24;
+    if (y + vy * dt > ground && ground < land(x) - 24 && ridge(step) > 4) {
+      if (bump <= 0) {
+        bump = 0.72;
+        c.fx.burst(360, y + 16, "#ffb15d", 12);
+        c.sfx("tick");
+      }
+      vx = 0;
+    } else x = step;
     y = clamp(y + vy * dt, 332, land(x) - 24);
     if (fire <= 0) {
       fire = 0.18;
-      rays.push({ x: wrap(x + 34 * face), y, dx: face * 836, dy: 0, enemy: false, life: 0.59 });
+      rays.push({
+        x: wrap(x + 34 * face),
+        y,
+        dx: face * 836,
+        dy: 0,
+        enemy: false,
+        life: 0.59,
+      });
     }
   }
   function attack(a: Raider, dt: number) {
@@ -268,6 +346,10 @@ export function patrol(c: GameCtx, radio = false) {
       if (a.y >= p.y - 55) {
         a.mode = "lifting";
         p.status = "lifted";
+        // Keep this traveler's shelter even when the ship takes a new call.
+        if (radio && !p.route)
+          p.route = dispatch ?? signal ?? last ?? (last = c.round(2));
+
         c.sfx("tick");
       }
     } else if (a.mode === "lifting") {
@@ -279,7 +361,10 @@ export function patrol(c: GameCtx, radio = false) {
         lost++;
         a.mode = "rogue";
         a.hp = 4;
-        a.tag = (dispatch ?? last)?.target;
+        a.tag = p.route?.target ?? (dispatch ?? last)?.target;
+        changed++;
+        c.fx.burst(sx(a.x), a.y, "#ff7049", 30);
+
         a.phase = 0;
         c.sfx("bad");
       }
@@ -287,11 +372,15 @@ export function patrol(c: GameCtx, radio = false) {
       const gap = diff(x, a.x),
         speed = a.hunter ? 311 : a.swarm ? 221 : a.mode === "rogue" ? 221 : 136;
       a.x = wrap(a.x + clamp(gap, -speed * dt, speed * dt));
-      a.y += clamp(y - a.y, -dt * 87, dt * 87) + Math.sin(a.phase * 3) * dt * 71;
+      a.y +=
+        clamp(y - a.y, -dt * 87, dt * 87) + Math.sin(a.phase * 3) * dt * 71;
       if (a.hunter) a.y += Math.sin(a.phase * 8) * dt * 236;
       // A hunter can match the escort speed forever. Outlasting its pursuit
       // also clears the wave once the evacuation quota has been met.
-      if ((a.swarm && a.phase > 11) || (a.hunter && a.phase > 15 && saved >= needed)) {
+      if (
+        (a.swarm && a.phase > 11) ||
+        (a.hunter && a.phase > 15 && saved >= needed)
+      ) {
         a.dead = true;
         return;
       }
@@ -301,12 +390,26 @@ export function patrol(c: GameCtx, radio = false) {
     if (a.cool <= 0 && Math.abs(gap) < 342) {
       const angle = Math.atan2(y - a.y, gap);
       a.cool = a.hunter ? 1.4 : 3.8 - level * 0.13;
-      rays.push({ x: a.x, y: a.y, dx: Math.cos(angle) * 168, dy: Math.sin(angle) * 168, enemy: true, life: 3.5 });
+      rays.push({
+        x: a.x,
+        y: a.y,
+        dx: Math.cos(angle) * 168,
+        dy: Math.sin(angle) * 168,
+        enemy: true,
+        life: 3.5,
+      });
     }
     if (Math.hypot(gap, y - a.y) < 48 && respawn <= 0) {
-      intercept(a);
+      if (a.mode !== "rogue") intercept(a);
+      else {
+        a.x = wrap(a.x - 144 * (gap >= 0 ? 1 : -1));
+        a.cool = 0.45;
+      }
       damage();
     }
+  }
+  function keepCharge(q: { age: number }) {
+    return q.age < 12;
   }
   function tick(dt: number) {
     if (c.over) return;
@@ -316,6 +419,22 @@ export function patrol(c: GameCtx, radio = false) {
     burstFX -= dt;
     fire -= dt;
     flash -= dt;
+    bump -= dt;
+    if (rejected >= 0 && Math.abs(diff(hubs[rejected], x)) > 114) rejected = -1;
+    for (const q of charges) {
+      q.age += dt;
+      if (c.t < q.ready || respawn > 0 || burst >= 3) continue;
+      if (Math.hypot(diff(q.x, x), q.y - y) < 62) {
+        q.age = 99;
+        burst++;
+        collected++;
+        c.sfx("good");
+        c.fx.burst(360, y, "#8ffaf2", 28);
+        c.fx.popup(360, y - 78, T.valleyPulse + " +1", "#9cfff7");
+      }
+    }
+    retain(charges, keepCharge);
+
     if (win) {
       win += dt;
       if (win >= 1.5) c.finish(true);
@@ -344,7 +463,11 @@ export function patrol(c: GameCtx, radio = false) {
       }
     }
     alarm += dt;
-    if (alarm > 23 && (sent < waveSize() || (wave === waves && saved < needed)) && !raiders.some((a) => a.hunter)) {
+    if (
+      alarm > 23 &&
+      (sent < waveSize() || (wave === waves && saved < needed)) &&
+      !raiders.some((a) => a.hunter)
+    ) {
       raiders.push({
         mode: "scout",
         hunter: true,
@@ -366,7 +489,12 @@ export function patrol(c: GameCtx, radio = false) {
       b.y += b.dy * dt;
       b.life -= dt;
       if (b.enemy) {
-        const counter = rays.find((r) => !r.enemy && r.life > 0 && Math.hypot(diff(r.x, b.x), b.y - r.y) < 17);
+        const counter = rays.find(
+          (r) =>
+            !r.enemy &&
+            r.life > 0 &&
+            Math.hypot(diff(r.x, b.x), b.y - r.y) < 17,
+        );
         if (counter) {
           counter.life = b.life = 0;
           intercepts++;
@@ -404,7 +532,12 @@ export function patrol(c: GameCtx, radio = false) {
           }
         }
       }
-      if (respawn <= 0 && (p.status === "fall" || p.status === "ground") && Math.hypot(diff(p.x, x), p.y - y) < 67) {
+      if (
+        respawn <= 0 &&
+        (!radio || !onBoard()) &&
+        (p.status === "fall" || p.status === "ground") &&
+        Math.hypot(diff(p.x, x), p.y - y) < 67
+      ) {
         if (p.status === "fall") {
           catches++;
           chain++;
@@ -420,21 +553,48 @@ export function patrol(c: GameCtx, radio = false) {
     }
     bonus -= dt;
     landing -= dt;
-    if (people.some((p) => p.status === "aboard")) {
+    const rider = onBoard();
+    if (rider) {
       if (radio && !dispatch && jump <= 0) {
-        dispatch = last = c.round(2);
-        for (const a of raiders) if (a.pod && !a.tag) a.tag = dispatch.options[sent % 2];
+        if (rider.route) {
+          dispatch = last = rider.route;
+          const w = dispatch.target;
+          c.setPrompt({ es: w.es, say: w.es, en: w.en, emoji: w.emoji });
+          c.say(w.es);
+        } else {
+          dispatch = last = c.round(2);
+          rider.route = dispatch;
+        }
+        rejected = -1;
+        for (const a of raiders)
+          if (a.pod && !a.tag) a.tag = dispatch.options[sent % 2];
         landing = 1.15;
       }
       const i = nearest(),
         pad = hubs[i];
-      if (jump <= 0 && landing <= 0 && Math.abs(diff(pad, x)) < 85 && y > land(pad) - 105 && Math.abs(vx) < 215) {
+      if (
+        jump <= 0 &&
+        landing <= 0 &&
+        i !== rejected &&
+        Math.abs(diff(pad, x)) < 85 &&
+        y > land(pad) - 105 &&
+        Math.abs(vx) < 215
+      ) {
         const ok = !dispatch || i === destination();
         if (dispatch) {
           const w = dispatch.target;
-          // The passenger is always safe. A detour consumes the recharge.
-          if (c.progress < c.goal) c.answer(ok, 360, y, undefined, true);
+          // The same passenger and order remain aboard after a detour.
+          if (!ok || c.progress < c.goal) c.answer(ok, 360, y, w, true);
           c.setPrompt({ say: w.es, emoji: w.emoji, es: w.es, en: w.en });
+          if (!ok) {
+            rejected = i;
+            landing = 1.35;
+            burst = Math.max(0, burst - 1);
+            c.say(w.es);
+            c.sfx("bad");
+            c.fx.burst(360, y, "#ff6239", 30);
+            return;
+          }
           lastPort = destination();
           dispatch = undefined;
           bonus = 1.6;
@@ -443,21 +603,19 @@ export function patrol(c: GameCtx, radio = false) {
           if (p.status === "aboard") {
             p.status = "safe";
             saved++;
-            score += ok ? 500 : 150;
+            score += 500;
             c.extraCoins++;
           }
-        if (ok) {
-          shield = 2;
-          deadline = 52;
-          recharge = 0;
-          alarm = 0;
-          if (radio) c.say(T.valleyPulse);
-          burst = Math.min(3, burst + 1);
-          c.sfx("good");
-        } else {
-          burst = Math.max(0, burst - 1);
-          c.sfx("bad");
-        }
+        shield = 2;
+        deadline = 52;
+        recharge = 0;
+        alarm = 0;
+        if (radio) {
+          c.say(T.valleyPulse);
+          const X = wrap(pad + (i === 0 ? 137 : -137));
+          charges.push({ x: X, y: land(X) - 167, age: 0, ready: c.t + 1.85 });
+        } else burst = Math.min(3, burst + 1);
+        c.sfx("good");
       }
     }
     if (total - lost < needed) {
@@ -472,7 +630,8 @@ export function patrol(c: GameCtx, radio = false) {
         wave++;
         for (let i = 0; i < people.length; i++) {
           const p = people[i];
-          if (p.status === "waiting" && (i < wave * 2 || wave === waves)) p.status = "ground";
+          if (p.status === "waiting" && (i < wave * 2 || wave === waves))
+            p.status = "ground";
         }
         sent = 0;
         spawn = 0.5;
@@ -489,20 +648,31 @@ export function patrol(c: GameCtx, radio = false) {
     g.fillRect(0, 0, 720, 1000);
     horizon(g, c);
     for (let i = 0; i < 70; i++)
-      oval(g, (i * 89 + 720 - ((x * 0.1) % 720)) % 720, 300 + ((i * 57) % 288), 1.6, 1.6, "#fff8e1ab");
+      oval(
+        g,
+        (i * 89 + 720 - ((x * 0.1) % 720)) % 720,
+        300 + ((i * 57) % 288),
+        1.6,
+        1.6,
+        "#fff8e1ab",
+      );
     const view = axes(c).wide,
       margin = 360 * (view - 1);
     g.save();
     g.scale(1 / view, 1);
     g.translate(margin, 0);
     oval(g, 498, 576, 93, 93, "#ffc284");
-    for (let i = 0; i < 6; i++) slab(g, 399, 580 + i * 16, 205, 3 + i, "#df7962", 1);
+    for (let i = 0; i < 6; i++)
+      slab(g, 399, 580 + i * 16, 205, 3 + i, "#df7962", 1);
     for (let j = 0; j < 3; j++) {
       g.beginPath();
       g.moveTo(-margin, 1000);
       for (let i = -margin; i <= 732 + margin; i += 12) {
         const w = (wrap(x + (i - 360) * (4 - j)) / width) * Math.PI * 2;
-        g.lineTo(i, 649 + j * 68 + Math.sin(w * 3 + j) * 64 + Math.sin(13 * w + j) * 27);
+        g.lineTo(
+          i,
+          649 + j * 68 + Math.sin(w * 3 + j) * 64 + Math.sin(13 * w + j) * 27,
+        );
       }
       g.lineTo(720 + margin, 1000);
       g.fillStyle = ["#6d3963", "#432853", "#241e45"][j];
@@ -526,11 +696,32 @@ export function patrol(c: GameCtx, radio = false) {
           slab(g, X - 83, Y - 172, 166, 55, "#182142", 9);
           text(g, dispatch.options[i].es, X, Y - 145, 25, "white", 160);
         } else
-          c.item(g, dispatch.options[i], dispatch.mode, X, Y - 144, 83, { hl: +(c.hintOn && i === destination()) });
+          c.item(g, dispatch.options[i], dispatch.mode, X, Y - 144, 83, {
+            hl: +(c.hintOn && i === destination()),
+          });
       } else if (bonus > 0 && i === lastPort) ring(g, X, Y - 30, 53, "#8affe8");
     }
+    for (const q of charges) {
+      const X = sx(q.x),
+        ready = c.t >= q.ready;
+      ring(
+        g,
+        X,
+        q.y,
+        39 + 4 * Math.sin(q.age * 6),
+        ready ? "#85ffec" : "#7a89c9",
+        1 - q.age / 12,
+      );
+      glass(g, X - 35, q.y - 18, 70, 36, ready ? "#197b86" : "#394477", 8);
+      text(g, T.valleyPulse, X, q.y, 20, "#fff", 67);
+    }
+    if (bump > 0) text(g, "↑", 360, y - 64, 53, "#ffdb6a");
     for (const p of people)
-      if (p.status === "ground" || p.status === "lifted" || p.status === "fall") {
+      if (
+        p.status === "ground" ||
+        p.status === "lifted" ||
+        p.status === "fall"
+      ) {
         const X = sx(p.x);
         g.save();
         g.translate(X, p.y);
@@ -549,7 +740,21 @@ export function patrol(c: GameCtx, radio = false) {
         continue;
       }
       if (a.hunter) ring(g, X, Y, 48, "#ff3046");
-      if (a.tag && (a.pod || a.mode === "rogue")) c.item(g, a.tag, a.mode === "rogue" ? "p2w" : a.tag.emoji ? "w2p" : "w2e", X, Y - 57, 67);
+      if (a.mode === "rogue") {
+        for (let j = -1; j <= 1; j += 2) {
+          const h = 28 + 8 * Math.sin(a.phase * 9);
+          line(g, X + j * 24, Y, X + j * 50, Y - h, "#ff905e", 10);
+          line(g, X + j * 50, Y - h, X + j * 60, Y - h + 15, "#ff7c98", 7);
+        }
+        if (a.tag) {
+          const h = Y < 390 ? Y + 54 : Y - 60;
+          slab(g, X - 75, h - 20, 150, 39, "#651836", 10);
+          text(g, a.tag.es, X, h, 23, "#fff", 140);
+        }
+        for (let k = 0; k < (a.hp ?? 0); k++)
+          slab(g, X - 36 + k * 19, Y + 21, 16, 6, "#ff8569", 2);
+      } else if (a.pod && a.tag)
+        c.item(g, a.tag, a.tag.emoji ? "w2p" : "w2e", X, Y - 57, 67);
       if (a.pod) ring(g, X, Y, 43, "#e4a2ff");
       oval(g, X, Y - 8, 23, 22, "#ed647e");
       oval(g, X, Y - 11, 16, 14, "#361c4e");
@@ -571,12 +776,29 @@ export function patrol(c: GameCtx, radio = false) {
       if (inv > 0) ring(g, 0, 0, 52, "#aafffb");
       g.restore();
     }
-    if (dispatch && wave < 3) c.item(g, dispatch.target, dispatch.target.emoji ? "w2p" : "w2e", 360, y - 66, 61);
+    if (dispatch && wave < 3)
+      c.item(
+        g,
+        dispatch.target,
+        dispatch.target.emoji ? "w2p" : "w2e",
+        360,
+        y - 66,
+        61,
+      );
+    else if (dispatch)
+      text(g, dispatch.target.es, 360, y - 73, 24, "#ffeaad", 205);
     if (jump > 0 && signal)
       signal.options.forEach((w, i) => {
         const a = 140 + i * 440;
         c.item(g, w, signal!.mode, a, 521, 95);
-        ring(g, a, 521, 67, lock === (i ? 1 : -1) ? "#88ffe4" : "#ffbf65", jump / 2.1);
+        ring(
+          g,
+          a,
+          521,
+          67,
+          lock === (i ? 1 : -1) ? "#88ffe4" : "#ffbf65",
+          jump / 2.1,
+        );
       });
     if (burstFX > 0) ring(g, 360, y, (0.55 - burstFX) * 825, "#bcfaff");
     if (flash > 0) {
@@ -590,10 +812,32 @@ export function patrol(c: GameCtx, radio = false) {
     text(g, "⬡ " + shield + "    " + score, 594, 202, 24, "#a2ecff");
     const radar = (X: number) => 360 + (diff(X, x) * 660) / width;
     slab(g, 30, 231, 660, 54, "#263052", 9);
-    for (const pad of hubs) slab(g, radar(pad) - 6, 250, 12, 32, "#6effbc", 1);
-    if (dispatch) ring(g, radar(hubs[destination()]), 262, 16 + 7 * Math.sin(time * 8), "#89ffe2");
+    for (let i = 0; i < hubs.length; i++) {
+      const rx = radar(hubs[i]);
+      slab(g, rx - 6, 250, 12, 32, i ? "#fcca65" : "#6effbc", 1);
+      if (dispatch && wave >= 3)
+        text(
+          g,
+          dispatch.options[i].es,
+          clamp(rx, 85, 635),
+          243,
+          17,
+          "#fff",
+          100,
+        );
+    }
+    if (dispatch)
+      ring(
+        g,
+        radar(hubs[destination()]),
+        262,
+        16 + 7 * Math.sin(time * 8),
+        "#89ffe2",
+      );
     for (const p of people)
-      if (["ground", "fall", "lifted"].includes(p.status)) oval(g, radar(p.x), 273, 6, 6, "#ffe46b");
+      if (["ground", "fall", "lifted"].includes(p.status))
+        oval(g, radar(p.x), 273, 6, 6, "#ffe46b");
+    for (const q of charges) ring(g, radar(q.x), 247, 8, "#94ffff");
     for (const a of raiders) oval(g, radar(a.x), 245, 7, 7, "#ff4e75");
     line(g, 360, 232, 360, 283, "#fff", 4);
     slab(g, 0, 888, 720, 112, "#111732");
@@ -604,12 +848,16 @@ export function patrol(c: GameCtx, radio = false) {
         const X = gap > 0 ? 626 : 94,
           Y = 365 + i * 87;
         if (wave >= 3) text(g, dispatch.options[i].es, X, Y, 25, "#fff", 138);
-        else c.item(g, dispatch.options[i], dispatch.mode, X, Y, 60, { hl: +(c.hintOn && i === destination()) });
+        else
+          c.item(g, dispatch.options[i], dispatch.mode, X, Y, 60, {
+            hl: +(c.hintOn && i === destination()),
+          });
         text(g, gap > 0 ? "▶" : "◀", gap > 0 ? 699 : 21, Y, 23, "#8cffff");
       }
     }
-    if (deadline < 18 && saved < needed) text(g, "⏱ " + Math.ceil(deadline), 356, 323, 24, "#ff994a");
-    const passengers = carried().length;
+    if (deadline < 18 && saved < needed)
+      text(g, "⏱ " + Math.ceil(deadline), 356, 323, 24, "#ff994a");
+    const passengers = Number(!!onBoard());
     glass(g, 12, 897, 189, 94, "#315279", 16);
     text(g, recharge > 0 ? Math.ceil(recharge) + "" : "SALTO", 104, 943, 28);
     text(
@@ -630,11 +878,22 @@ export function patrol(c: GameCtx, radio = false) {
     );
     glass(g, 400, 897, 306, 93, burst ? "#5241aa" : "#353754", 19);
     text(g, "◉  PULSO  ×" + burst, 553, 944, 29);
-    if ((time < 2.7 && !dispatch) || win || respawn > 0 || (pause > 0 && wave < waves)) {
+    if (
+      (time < 2.7 && !dispatch) ||
+      win ||
+      respawn > 0 ||
+      (pause > 0 && wave < waves)
+    ) {
       slab(g, 85, 418, 550, 80, "#0f1234dd", 22);
       text(
         g,
-        win ? "VALLEY SECURED" : respawn > 0 ? "↺" : time < 2.7 ? "PICK UP • RETURN TO ✚" : "WAVE " + (wave + 1),
+        win
+          ? "VALLEY SECURED"
+          : respawn > 0
+            ? "↺"
+            : time < 2.7
+              ? "PICK UP • RETURN TO ✚"
+              : "WAVE " + (wave + 1),
         360,
         458,
         31,
@@ -652,7 +911,12 @@ export function patrol(c: GameCtx, radio = false) {
     if (faller) {
       X = faller.x;
       Y = faller.y + 26;
-    } else if (a && (!carried().length || a.mode === "lifting" || Math.abs(diff(a.x, x)) < 164)) {
+    } else if (
+      a &&
+      (!Number(!!onBoard()) ||
+        a.mode === "lifting" ||
+        Math.abs(diff(a.x, x)) < 164)
+    ) {
       const side = diff(a.x, x) > 0 ? 1 : -1;
       X = wrap(a.x - side * 185);
       Y = a.y;
@@ -665,22 +929,39 @@ export function patrol(c: GameCtx, radio = false) {
         pulse();
         return;
       }
-    } else if (!carried().length && person) {
+    } else if (!Number(!!onBoard()) && person) {
       X = person.x;
       Y = person.y;
-    } else if (!carried().length && a) {
+    } else if (!Number(!!onBoard()) && a) {
       X = a.x;
       Y = a.y;
     }
-    if (dispatch && Math.abs(diff(hubs[1 - destination()], x)) < 163 && Math.abs(diff(X, x)) > 190)
+    if (
+      dispatch &&
+      Math.abs(diff(hubs[1 - destination()], x)) < 163 &&
+      Math.abs(diff(X, x)) > 190
+    )
       Y = Math.min(Y, 577);
-    fly(diff(X, x) / 85, (Y - y) / 62);
+    const gap = diff(X, x);
+    if (Math.abs(gap) > 70)
+      for (let r = 25; r < Math.min(Math.abs(gap), 195); r += 25)
+        Y = Math.min(Y, land(x + Math.sign(gap) * r) - 68);
+    fly(gap / 85, (Y - y) / 62);
   }
-  onSurge(c, () => { burst++; pulse(); recharge=0; });
+  // The existing expedition super sweeps independently. It never grants a stored pulse.
+  onSurge(c, () => {
+    sweep();
+    recharge = 0;
+  });
   return {
     update: tick,
     draw: paint,
     solve: pilot,
+    hint() {
+      c.hintOn = c.assisted = true;
+      const w = signal ?? dispatch;
+      if (w) c.say(w.target.es);
+    },
     act: pulse,
     down(p: Pt) {
       if (p.y >= 887 && p.x < 215) warp();
@@ -700,7 +981,18 @@ export function patrol(c: GameCtx, radio = false) {
         releaseAt = time + 0.1;
       }
     },
-    dbg: () => ({ gapText: Math.max(0,needed-saved)+" rescues left",
+    dbg: () => ({
+      charges,
+      changed,
+      drained,
+      collected,
+      bump,
+      rejected,
+      landing,
+      ground: land(x),
+      word: dispatch?.target.es,
+      deadline,
+      gapText: Math.max(0, needed - saved) + " rescues left",
       x,
       y,
       vx,
