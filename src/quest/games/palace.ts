@@ -200,7 +200,7 @@ export function memoryHouse<A extends Tile>(
   function update(dt: number, flip: (a: A) => void) {
     clock += dt;
     lit = Math.max(0, lit - dt);
-    const step = dt * 960 * Math.min(1.3, ctx.speed);
+    const step = dt * 960;
     pose.walk = x === tx ? 0 : 1;
     if (Math.abs(tx - x) > step) {
       x += pose.face * step;
