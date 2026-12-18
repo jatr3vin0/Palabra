@@ -12,7 +12,7 @@ import { slab, type G } from "./field";
 
 type Tone = "gain" | "loss" | "guard" | "guide" | "blast";
 type Wave = { x: number; y: number; age: number; tone: Tone };
-type Card = { message: string; tone: Tone; left: number };
+type Card = { message: string; tone: Tone; left: number; missed?: Round["target"]["id"] };
 type Coach = {
   firstLook?: Round;
   chain: number;
@@ -405,6 +405,12 @@ export function guided<S extends Scene>(
       milestone = 0;
       if (!c.over) recovery = 0.95;
     }
+    // A fast retry has resolved this exact correction. Keep an unrelated
+    // hazard or a different word visible for its normal reading time.
+    if (ok && w && s.card?.tone === "loss" && s.card.missed === w.id) {
+      s.card = undefined;
+      recovery = 0;
+    }
     const reveal = w ? w.es + " · " + w.en : "";
     effect(
       c,
@@ -413,6 +419,7 @@ export function guided<S extends Scene>(
       y,
       ok ? "✓  " + reveal : (before > c.lives ? "−1 ♥   " : "✕   ") + "Needed   " + reveal,
     );
+    if (!ok && w && s.card?.tone === "loss") s.card.missed = w.id;
   };
   c.hurt = function (x, y) {
     // Some collisions also call hurt after grading in the same simulation tick.

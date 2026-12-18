@@ -105,6 +105,27 @@ const { webkit } = require("playwright");
             )
               throw Error("miss");
             if (c.over) throw Error("early death");
+            // Inspect the canvas text for the same miss and its fast correction.
+            const hud = () => {
+              const g = q.engine.g,
+                original = g.fillText,
+                lines = [];
+              g.save();
+              try {
+                g.fillText = function (text, ...args) {
+                  lines.push(String(text));
+                  original.call(this, text, ...args);
+                };
+                s.draw(g);
+              } finally {
+                g.fillText = original;
+                g.restore();
+              }
+              return lines;
+            };
+            const reveal = round.target.es + " · " + round.target.en;
+            if (!hud().some((line) => line.includes("Needed   " + reveal)))
+              throw Error("missing correction");
             const retry = c.round(3);
             if (retry.target.id !== round.target.id)
               throw Error("discarded word");
@@ -113,6 +134,12 @@ const { webkit } = require("playwright");
             document.querySelector("#pal-race").parentElement.click();
             if (!c.assisted) throw Error("hint");
             c.answer(true, 350, 500, retry.target);
+            const feedback = hud();
+            if (
+              feedback.some((line) => line.includes("Needed   " + reveal)) ||
+              !feedback.includes("✓  " + reveal)
+            )
+              throw Error("stale correction after successful retry");
             if (
               c.progress !== progress + 1 ||
               s.caravan().points !== points ||
