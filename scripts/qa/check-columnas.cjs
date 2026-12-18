@@ -9,6 +9,14 @@ async function scenario({ level, mode }) {
     g = e.g;
   q.closeAll();
   Object.assign(q.save(), { gender: "boy", stage: 2 });
+  const key = "pal.columnas.hues";
+  localStorage.removeItem(key);
+  const hue = level % 5;
+  if (mode === "memory") {
+    const previous = [0, 0, 0, 0, 0];
+    previous[hue] = 4;
+    localStorage.setItem(key, JSON.stringify(previous));
+  }
   let pack;
   if (mode === "small") {
     q.play("columnas", undefined, undefined, level);
@@ -118,12 +126,57 @@ async function scenario({ level, mode }) {
   function seed(lane, ...keys) {
     d().board[lane].push(...keys.map((k) => ({ k })));
   }
-  if (mode === "charge") {
+  if (mode === "memory") {
+    empty();
+    const other = (hue + 1) % 5;
+    seed(2, other);
+    d().piece.splice(
+      0,
+      d().piece.length,
+      { k: hue, magic: true },
+      { k: other },
+      { k: hue },
+    );
+    drop();
+    const gems = d()
+      .board.flat()
+      .filter((j) => j.word && j.k === hue);
+    check(
+      gems.length >= 3 && gems.every((j) => j.word === gems[0].word),
+      "remembered hue",
+    );
+    check(
+      !d()
+        .board.flat()
+        .some((j) => j.k === other),
+      "contact color cleared",
+    );
+    check(!c.progress && !c.wrong, "no free credit");
+    snap("memory");
+    empty();
+    seed(2, hue, hue);
+    d().piece.splice(
+      0,
+      d().piece.length,
+      { k: hue, word: gems[0].word },
+      { k: other },
+      { k: hue },
+    );
+    drop();
+    tick(190);
+    check(
+      JSON.parse(localStorage.getItem(key))[hue] < 4,
+      "match improves history",
+    );
+    check(heard.includes(gems[0].word.es), "picture spoken");
+  } else if (mode === "charge") {
+    const k = a.piece[0].k;
     tap(a.answer ? 94 : 626, 610);
     check(
       c.lives === l - 1 && d().targetWord === a.targetWord && !c.progress,
       "penalty",
     );
+    check(JSON.parse(localStorage.getItem(key))[k] > 0, "miss remembered");
     tick(96);
     tap(a.answer ? 626 : 94, 610);
     check(c.progress === 1 && d().slow > 0, "word");
@@ -457,7 +510,7 @@ async function scenario({ level, mode }) {
       });
       for (const mode of (
         process.env.MODES ||
-        "charge,hold,cycles,drag,exact,rival,clock,tower,rain,rescue,fail,tide,ghost,blast,triple,quad,gold,power,floor,fuse,deceiver,match,flash,small"
+        "charge,hold,cycles,drag,exact,rival,clock,tower,rain,rescue,fail,tide,ghost,blast,triple,quad,gold,power,floor,fuse,deceiver,match,flash,small,memory"
       ).split(",")) {
         for (let level = 1; level <= 10; level++) {
           const { shots, ...result } = await p.evaluate(scenario, {

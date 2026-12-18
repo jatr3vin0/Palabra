@@ -10,6 +10,10 @@ After the Nieve adjustment the full run reached all Spanish goals and completed 
 
 The text of every entry in the review matched the corresponding uploaded list. The package includes a source check with a hash of each list and each request. The static build passed with the missing-voice override. The requested TypeScript filter returned no source errors. Unfiltered TypeScript reported 22 diagnostics in qa-tmp, scripts/sim-srs.ts and the server entry files.
 
+### Columnas · color practice
+
+Item 150/4. The earlier round forgot which hue needed practice. The new local weights store five integers only. If storage fails, the round keeps adapting. No new spoken text or learning data changes. The initial seeded test failed. Afterward the touch tests checked remembered hues, contact clears, picture placement, spoken picture cues and the absence of bonus lesson credit. All 500 scenarios, 60 campaign runs, three preview checks and the 10/10 real-time bot passed.
+
 ### Simón · duet and melody
 
 Items 320/4 and 320/6. The duet gives a flash and a spatially distinct lower voice. Missing the spoken pad costs a life even with a shield and repeats the same word. The coda uses the original clips with pitched harmony on the pad notes and a lower fourth. Slow playback keeps those pitches. The sound shares the unlocked audio context with the narrator. The new score and pad lighting track the playback. No new spoken text. These are processed recordings, with ordinary voice fallback when the audio buffer is unavailable. Review the source pronunciation of *silla* before voice signoff.

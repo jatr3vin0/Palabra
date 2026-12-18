@@ -82,6 +82,31 @@ export function prism(c: GameCtx): Scene {
   const history = new Map<Token, number>(),
     weak = [0, 0, 0, 0, 0],
     practice = new Map<number, Token>();
+  // Local practice weights only. No word IDs or changes to the lesson scheduler.
+  const hueKey = "pal.columnas.hues";
+  try {
+    const saved: unknown = JSON.parse(localStorage.getItem(hueKey) ?? "null");
+    if (
+      Array.isArray(saved) &&
+      saved.length === weak.length &&
+      saved.every((n) => Number.isInteger(n) && n >= -6 && n <= 9)
+    ) {
+      for (let i = 0; i < weak.length; i++) weak[i] = saved[i];
+    }
+  } catch {
+    /* Storage is optional. */
+  }
+  function practiceHue(k: number, change: number) {
+    if (k < 0 || k >= weak.length || c.hintOn) return;
+    const weight = Math.min(9, Math.max(-6, weak[k] + change));
+    if (weak[k] === weight) return;
+    weak[k] = weight;
+    try {
+      localStorage.setItem(hueKey, JSON.stringify(weak));
+    } catch {
+      /* Continue with session practice if storage is disabled. */
+    }
+  }
   let rd = c.round(2),
     charged = false,
     slow = 0;
@@ -332,9 +357,12 @@ export function prism(c: GameCtx): Scene {
       piece[0].k = tint;
       tint = -1;
     }
-    if (piece.some((j) => j.magic)) {
-      say(T.colMagic, true);
-      say(T.colWild);
+    const wild = piece.find((j) => j.magic);
+    if (wild) {
+      wild.k = weakest();
+      say(T.colWild, true);
+      say(colors[wild.k]);
+      say(T.colMagic);
       note(T.colMagic);
     }
     fake = turn === 3 && !fooled && mode !== "exact";
@@ -545,7 +573,7 @@ export function prism(c: GameCtx): Scene {
     }
     for (const k of a.colors) {
       say(colors[k], true);
-      weak[k]--;
+      practiceHue(k, k === target ? -3 : -1);
     }
     for (const w of a.words) say(w.es);
     const dirs = new Set(
@@ -728,8 +756,9 @@ export function prism(c: GameCtx): Scene {
       floodHue = k;
       next[0].word = w;
       next[0].k = k;
+      say(colors[k]);
       say(w.es);
-      celebrate(T.colWild + " · " + w.es);
+      celebrate(T.colWild + " · " + colors[k] + " · " + w.es);
     }
     if (superReady || cycles >= 3) {
       celebrate("¡explota!");
@@ -1364,10 +1393,10 @@ export function prism(c: GameCtx): Scene {
             slow = 3;
             score += 100;
             practice.set(piece[0].k, rd.target);
-            weak[piece[0].k]--;
+            practiceHue(piece[0].k, -1);
           } else {
             history.set(rd.target, (history.get(rd.target) ?? 0) + 1);
-            weak[piece[0].k] += 3;
+            practiceHue(piece[0].k, 3);
             practice.set(piece[0].k, rd.target);
           }
         }
