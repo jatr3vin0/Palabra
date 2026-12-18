@@ -128,7 +128,7 @@ The transferred games aventura, carrera, deletrea, frases, parejas, conecta, ban
 
 | id | status | notes |
 |---|---|---|
-| capsulas | bot-pass | 8/8 in 33s · Separated lanes and power charge |
+| capsulas | bot-pass | 5/5 in 84s · Brake, mouth, missile lock and 50 high-speed routes |
 | defensor | bot-pass | 8/8 in 32s · Two-sided aiming and centered start |
 | justa | bot-pass | 8/8 in 44s · Flap and land above a rider |
 | piramide | bot-pass | 3/3 in 67s · Dual peak goals, twin capture, serpent lures and disc tally across ten levels |

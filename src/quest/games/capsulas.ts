@@ -20,7 +20,8 @@ export const capsulas: GameDef = {
     es: "Recoge la carga indicada, equípate y ataca el núcleo abierto.",
     en: "Collect named cargo, equip upgrades and strike the open core.",
   },
-  make: (c) => guided(c, "capsulas", () => thumbs(c, "capsulas", flight(c, true))),
+  make: (c) =>
+    guided(c, "capsulas", () => thumbs(c, "capsulas", flight(c, true))),
 };
 const routes = [
   [0, -1, -1, 1, 1, 0, -1, 1, 0],
@@ -46,9 +47,28 @@ type Enemy = {
   fire: number;
   flash: number;
 };
-type Bolt = { x: number; y: number; dx: number; dy: number; bad: boolean; ring?: boolean; echo?: Round; wall?: number };
+type Bolt = {
+  x: number;
+  y: number;
+  dx: number;
+  dy: number;
+  bad: boolean;
+  ring?: boolean;
+  echo?: Round;
+  wall?: number;
+  lock?: Enemy;
+  tag?: boolean;
+};
 type Cell = { x: number; y: number; vy: number };
-function label(g: G, s: string, x: number, y: number, size = 24, color = "#effaff", width = 665) {
+function label(
+  g: G,
+  s: string,
+  x: number,
+  y: number,
+  size = 24,
+  color = "#effaff",
+  width = 665,
+) {
   g.fillStyle = color;
   g.font = "800 " + size + "px system-ui";
   g.textAlign = "center";
@@ -111,9 +131,25 @@ export function flight(c: GameCtx, radio = false) {
     warning = -1,
     lastCall = 0,
     clean = true;
-  const slots = [T.slotSpeed, T.slotRocket, T.slotDouble, T.slotLaser, T.slotOption, T.slotShield];
+  let brakeX = 0,
+    brakeY = 0,
+    brakeLane = 1,
+    brakes = 0,
+    locks = 0,
+    clearedSites = 0,
+    reflections = 0,
+    salvo = 0;
+  const slots = [
+    T.slotSpeed,
+    T.slotRocket,
+    T.slotDouble,
+    T.slotLaser,
+    T.slotOption,
+    T.slotShield,
+  ];
   const boiling = (j: number) =>
-    centre(j * SPAN + vent) + (j % 2 ? -1 : 1) * (half(j * SPAN + vent) - 54 - 55 * Math.sin(t * 3));
+    centre(j * SPAN + vent) +
+    (j % 2 ? -1 : 1) * (half(j * SPAN + vent) - 54 - 55 * Math.sin(t * 3));
   function manifest(dt: number) {
     wingTime -= dt;
     boost -= dt;
@@ -125,7 +161,12 @@ export function flight(c: GameCtx, radio = false) {
     }
     if (!delivery) {
       dispatch -= dt;
-      if (dispatch > 0 || distance > END - 590 || (c.progress >= c.goal && recovery <= 0)) return;
+      if (
+        dispatch > 0 ||
+        distance > END - 590 ||
+        (c.progress >= c.goal && recovery <= 0)
+      )
+        return;
       signal = delivery = c.round(2);
       repeatCargo = 2.1;
       couriers[0].x = Math.max(765, x + 365);
@@ -152,16 +193,30 @@ export function flight(c: GameCtx, radio = false) {
         boost = 5.8;
         // The shock front clears incoming fire, including the red hoops.
         retain(bolts, (b) => !b.bad);
-        powerName(c, ["", "", "Twin fire", "Triple fire", "Quad fire"][Math.max(tier, spread ? 3 : 1)]);
+        powerName(
+          c,
+          ["", "", "Twin fire", "Triple fire", "Quad fire"][
+            Math.max(tier, spread ? 3 : 1)
+          ],
+        );
         echo = delivery;
         if (recovery > 0) {
           escort = Math.max(escort, saved);
           recovery = 0;
         }
-        if (slow > 0) {
-          velocity = Math.max(0, velocity - 1);
-          engine = velocity > 0;
-          slow = 0;
+        // A separate brake pod makes deceleration optional, even on a correct delivery.
+        if (velocity >= 2 && slow <= 0 && distance < END - 520) {
+          slow = 5.5;
+          brakeX = Math.max(665, x + 235);
+          brakeLane = i ? -1 : 1;
+          c.say(T.slotSlow);
+          effect(
+            c,
+            "guide",
+            0,
+            0,
+            "Lento   ·   Catch to trim speed, dodge to keep it",
+          );
         }
         immune = 1.9;
         armor = 2;
@@ -172,7 +227,7 @@ export function flight(c: GameCtx, radio = false) {
         boost = 0;
         immune = 2.65;
         streak = 0;
-        if (respawn <= 0) c.hurt(x, y);
+        // The guided answer already debits the missed cargo once.
         c.fx.burst(x, y, "#ff8a39", 22);
       }
       delivery = undefined;
@@ -180,7 +235,13 @@ export function flight(c: GameCtx, radio = false) {
       return;
     }
     if (couriers[delivery.options.length - 1].x < -92) {
-      effect(c, "guide", 0, 0, "Missed   ·   " + delivery.target.es + " · " + delivery.target.en);
+      effect(
+        c,
+        "guide",
+        0,
+        0,
+        "Missed   ·   " + delivery.target.es + " · " + delivery.target.en,
+      );
       c.setPrompt({
         say: delivery.target.es,
         es: delivery.target.es,
@@ -221,7 +282,11 @@ export function flight(c: GameCtx, radio = false) {
       i = Math.floor(a),
       f = (1 - Math.cos((a - i) * Math.PI)) / 2,
       points = route(s);
-    return 561 + (points[i] + (points[i + 1] - points[i]) * f) * (100 + Math.min(2, s) * 15);
+    return (
+      561 +
+      (points[i] + (points[i + 1] - points[i]) * f) *
+        (100 + Math.min(2, s) * 15)
+    );
   }
   function half(wx: number) {
     if (wx <= 0 || wx >= END) return 271;
@@ -280,7 +345,13 @@ export function flight(c: GameCtx, radio = false) {
     streak = 0;
     immune = level < 4 ? 2.25 : 1.75;
     if (barrier || armor > 0) {
-      effect(c, "guard", x, y, barrier ? "Shield blocked the hit" : "Armor absorbed the hit");
+      effect(
+        c,
+        "guard",
+        x,
+        y,
+        barrier ? "Shield blocked the hit" : "Armor absorbed the hit",
+      );
       if (barrier) barrier = false;
       else armor--;
       c.fx.burst(x, y, "#68ebff", 12);
@@ -298,7 +369,7 @@ export function flight(c: GameCtx, radio = false) {
     dispatch = 0.22;
     recovery = 6.9;
     saved = escort;
-    velocity = 0;
+    slow = velocity = 0;
     beam = missile = locked = false;
     reform = 0;
     boost = 0;
@@ -330,10 +401,32 @@ export function flight(c: GameCtx, radio = false) {
   function spawn() {
     const section = Math.floor(distance / SPAN),
       kind = (pack + level + section) % 4;
+    if (kind === 2 && radio) {
+      // Paired emplacements are fixed in world space. Alternate wall and target.
+      const side = (pack >> 2) % 2 ? 1 : -1;
+      const style = (pack + Math.floor(pack / 4) + level) % 2 ? 2 : 4;
+      for (let i = 0; i < 2; i++) {
+        const X = 760 + 90 * i;
+        enemies.push({
+          x: X,
+          y: centre(distance + X),
+          origin: (i ? -side : side) * (style === 2 ? 0.7 : 0.84),
+          mark: i,
+          hp: style === 2 ? 4 : 2,
+          kind: style,
+          phase: 0,
+          fire: 1.7 + i * 0.9,
+          flash: 0,
+        });
+      }
+      pack++;
+      return;
+    }
     const n = kind === 2 ? 1 : 3 + (pack % 2);
     for (let j = 0; j < n; j++) {
       const X = 760 + 73 * j,
-        origin = kind === 2 ? (pack % 2 ? -1 : 1) * 0.78 : (j - (n - 1) / 2) * 0.38;
+        origin =
+          kind === 2 ? (pack % 2 ? -1 : 1) * 0.78 : (j - (n - 1) / 2) * 0.38;
       enemies.push({
         x: X,
         y: centre(distance + X),
@@ -348,6 +441,46 @@ export function flight(c: GameCtx, radio = false) {
     }
     pack++;
   }
+  function marked(e: Enemy) {
+    return signal && e.mark !== undefined
+      ? signal.options[e.mark % signal.options.length]
+      : undefined;
+  }
+  function live(e: Enemy) {
+    return !radio || (!!signal && marked(e) === signal.target);
+  }
+  function crawl() {
+    // Snapshot both the actual mount and its spoken order. Switching the
+    // order in flight invalidates the old lock instead of retargeting it.
+    for (let side = -1; side <= 1; side += 2) {
+      let lock: Enemy | undefined;
+      for (const e of enemies)
+        if (
+          e.kind === 4 &&
+          e.hp > 0 &&
+          e.origin * side > 0 &&
+          e.x > x + 34 &&
+          e.x < 741 &&
+          live(e) &&
+          (!lock || e.x < lock.x)
+        )
+          lock = e;
+      if (!lock) continue;
+      bolts.push({
+        x: x + 26,
+        y,
+        wall: side,
+        dx: 310,
+        dy: 0,
+        bad: false,
+        lock,
+        echo: signal,
+      });
+      locks++;
+      launch = 0.69;
+      c.sfx("flip");
+    }
+  }
   function attack(dt: number) {
     cycle += dt;
     storm -= dt;
@@ -355,7 +488,13 @@ export function flight(c: GameCtx, radio = false) {
     const fan = core < coreMax * 0.5 ? 2 : 1;
     const angle = Math.atan2(y - bossY(), 565 - x);
     for (let k = -fan; k <= fan; k++)
-      fire(555, bossY(), -230 * Math.cos(angle + k * 0.36), 230 * Math.sin(angle + k * 0.36), true);
+      fire(
+        555,
+        bossY(),
+        -230 * Math.cos(angle + k * 0.36),
+        230 * Math.sin(angle + k * 0.36),
+        true,
+      );
     storm = exposed() ? 1.53 : 1.18;
   }
   function tick(dt: number) {
@@ -383,23 +522,42 @@ export function flight(c: GameCtx, radio = false) {
     slow -= dt;
     const j = Math.floor(distance / SPAN),
       local = distance % SPAN;
-    if (j < sections && local + x > vent - 230 && local + x < vent && warning !== j) {
+    if (
+      j < sections &&
+      local + x > vent - 230 &&
+      local + x < vent &&
+      warning !== j
+    ) {
       warning = j;
       if (radio && !delivery) {
         c.say(j % 2 ? T.jetDown : T.jetUp);
-        effect(c, "guide", 0, 0, j % 2 ? "⚠  Dive below the vent" : "⚠  Climb above the vent");
+        effect(
+          c,
+          "guide",
+          0,
+          0,
+          j % 2 ? "⚠  Dive below the vent" : "⚠  Climb above the vent",
+        );
       }
     }
-    if (radio && !delivery && distance < END && distance > 500 && Math.floor(t / 10) !== lastCall && dispatch > 1.4) {
+    if (
+      radio &&
+      !delivery &&
+      distance < END &&
+      distance > 500 &&
+      Math.floor(t / 10) !== lastCall &&
+      dispatch > 1.4
+    ) {
       lastCall = Math.floor(t / 10);
       called = 1 + ((lastCall + level - 1) % 6);
       c.say(slots[called - 1]);
-      effect(c, "guide", 0, 0, "★  Equip for a shield   ·   " + slots[called - 1]);
-    }
-    if (velocity >= 2 && slow <= 0 && radio && !delivery && dispatch < 1.6) {
-      slow = 8;
-      c.say(T.slotSlow);
-      effect(c, "guide", 0, 0, "Match cargo to slow your ship");
+      effect(
+        c,
+        "guide",
+        0,
+        0,
+        "★  Equip for a shield   ·   " + slots[called - 1],
+      );
     }
     const step = (505 + velocity * 88) * dt;
     const rim = 42 / axes(c).wide;
@@ -411,7 +569,8 @@ export function flight(c: GameCtx, radio = false) {
       const stride = step / Math.max(1, Math.hypot(ax, ay));
       steer(x + (ax * stride) / Math.sqrt(axes(c).wide), y + ay * stride);
     }
-    roll += (clamp((ty - y) * 0.009, -0.34, 0.34) - roll) * Math.min(dt * 12, 1);
+    roll +=
+      (clamp((ty - y) * 0.009, -0.34, 0.34) - roll) * Math.min(dt * 12, 1);
     x += clamp(tx - x, -step, step);
     y += clamp(ty - y, -step, step);
     trailClock += dt;
@@ -433,7 +592,8 @@ export function flight(c: GameCtx, radio = false) {
       clean = true;
       c.sfx("flip");
       armor = 2;
-      if (checkpoint < END) c.fx.popup(360, 418, "◆ " + (checkpoint / SPAN + 1), "#76ffda");
+      if (checkpoint < END)
+        c.fx.popup(360, 418, "◆ " + (checkpoint / SPAN + 1), "#76ffda");
       if (checkpoint === END) {
         if (radio) {
           cue(c, "Shoot the matching gate");
@@ -448,7 +608,10 @@ export function flight(c: GameCtx, radio = false) {
     if (distance < END) {
       if (distance >= nextPack) {
         spawn();
-        nextPack += Math.max(305, 461 - level * 12 - Math.floor(distance / SPAN) * 24);
+        nextPack += Math.max(
+          305,
+          461 - level * 12 - Math.floor(distance / SPAN) * 24,
+        );
       }
       if (distance >= nextCell) {
         cells.push({ x: 750, y: centre(distance + 750), vy: 0 });
@@ -458,7 +621,8 @@ export function flight(c: GameCtx, radio = false) {
     const wx = distance + x,
       mid = centre(wx),
       limit = half(wx) - 24;
-    if (j < sections && Math.hypot(local + x - vent, boiling(j) - y) < 61) harm();
+    if (j < sections && Math.hypot(local + x - vent, boiling(j) - y) < 61)
+      harm();
     if (rock(wx, y, 20)) {
       harm();
       ty = y = clamp(y, mid - limit, mid + limit);
@@ -467,7 +631,23 @@ export function flight(c: GameCtx, radio = false) {
       if (Math.hypot((wx - gateX(n)) * axes(c).wide, y - gateY(n)) < 57) harm();
     }
     if (respawn <= 0) manifest(dt);
-    if (distance === END && signal && !locked && reform <= 0 && cycle > 1) shutter = Math.floor((cycle - 1) / 2);
+    if (slow > 0) {
+      brakeX -= dt * 163;
+      const a = distance + brakeX;
+      brakeY = centre(a) + brakeLane * Math.min(96, half(a) - 44);
+      if (distance >= END || brakeX < -55) slow = 0;
+      else if (Math.hypot((x - brakeX) * axes(c).wide, y - brakeY) < 59) {
+        slow = 0;
+        brakes++;
+        velocity = Math.max(0, velocity - 1);
+        engine = velocity > 0;
+        c.fx.burst(x, y, "#73f5ff", 29);
+        c.sfx("good");
+        effect(c, "gain", x, y, T.slotSlow + "  ·  −1 " + T.slotSpeed);
+      }
+    }
+    if (distance === END && signal && !locked && reform <= 0 && cycle > 1)
+      shutter = Math.floor((cycle - 1) / 2);
     if (c.over) return;
     const hold =
       distance === END &&
@@ -477,22 +657,26 @@ export function flight(c: GameCtx, radio = false) {
       Math.abs(y - bossY()) > 90;
     if (heat <= 0 && !hold) {
       heat = boost > 0 ? 0.078 : beam ? 0.102 : 0.168;
-      if (missile && launch <= 0 && distance < END) {
-        launch = 0.82;
-        for (const wall of [-1, 1]) bolts.push({ x: x + 26, y, wall, dx: 343, dy: 0, bad: false });
-      }
+      if (missile && launch <= 0 && distance < END) crawl();
+      salvo++;
       const guns = Math.max(tier, spread ? 3 : 1);
       lastVolley = guns;
       if (guns % 2) fire(x + 29, y, 735, 0);
       else for (const sign of [-1, 1]) fire(x + 26, y + sign * 11, 735, 0);
-      if (guns >= 3) for (const sign of [-1, 1]) fire(x + 16, y + sign * 24, 695, sign * 142);
+      if (guns >= 3)
+        for (const sign of [-1, 1])
+          fire(x + 16, y + sign * 24, 695, sign * 142);
       for (let k = 1; k <= (wingTime > 0 ? 2 : escort); k++) {
         const p = trail[(tail + 90 - k * 19) % 90];
         const X = p.x - 18 * k,
           Y = p.y + k * 27 * (k === 1 ? 1 : -1);
         for (const dir of spread || boost > 0 ? [-1, 0, 1] : [0]) {
           fire(X, Y, 745, dir * 169);
-          if (boost > 0) bolts[bolts.length - 1].echo = echo;
+          if (boost > 0) {
+            const shot = bolts[bolts.length - 1];
+            shot.echo = echo;
+            shot.tag = dir === 0 && salvo % 4 === 0;
+          }
         }
       }
     }
@@ -514,18 +698,22 @@ export function flight(c: GameCtx, radio = false) {
       e.flash -= dt;
       e.phase += dt;
       e.fire -= dt;
-      e.x -= shift + dt * (e.kind === 2 ? 0 : e.kind === 1 ? 131 : 64);
+      const fixed = e.kind === 2 || e.kind === 4;
+      e.x -= shift + dt * (fixed ? 0 : e.kind === 1 ? 131 : 64);
       const local = distance + e.x;
-      e.y = centre(local) + e.origin * half(local) + (e.kind === 2 ? 0 : Math.sin(e.phase * 2.35) * 47);
+      e.y =
+        centre(local) +
+        e.origin * half(local) +
+        (fixed ? 0 : Math.sin(e.phase * 2.35) * 47);
       if (e.kind === 3) e.y += (y - e.y) * clamp((410 - e.x) / 360, 0, 0.9);
-      if (e.x < 660 && e.x > 115 && e.fire <= 0) {
+      if (e.kind !== 4 && e.x < 660 && e.x > 115 && e.fire <= 0) {
         const angle = Math.atan2(y - e.y, x - e.x);
         fire(e.x, e.y, Math.cos(angle) * 189, Math.sin(angle) * 189, true);
         if (e.kind === 2) bolts[bolts.length - 1].ring = true;
         e.fire = e.kind === 2 ? 1.9 : 4;
       }
       if (Math.hypot((x - e.x) * axes(c).wide, y - e.y) < 48) {
-        e.hp = 0;
+        if (!fixed) e.hp = 0;
         harm();
       }
     }
@@ -534,7 +722,20 @@ export function flight(c: GameCtx, radio = false) {
       b.y += b.dy * dt;
       if (b.wall) {
         const a = distance + b.x;
-        b.y = centre(a) + b.wall * half(a) * 0.78;
+        if (
+          !b.lock ||
+          b.lock.hp <= 0 ||
+          b.echo !== signal ||
+          !live(b.lock) ||
+          b.x > b.lock.x + 35
+        ) {
+          b.x = -200;
+          continue;
+        }
+        const edge = centre(a) + b.wall * half(a) * 0.84;
+        // Dive to the rock, then trace the contour without clipping a bend.
+        b.y += clamp(edge - b.y, -dt * 1320, dt * 1320);
+        if (b.lock.x - b.x < 60) b.y = edge;
       }
       if (rock(distance + b.x, b.y, 3)) {
         b.x = -200;
@@ -547,7 +748,13 @@ export function flight(c: GameCtx, radio = false) {
         }
         continue;
       }
-      const hoop = bolts.find((a) => a.ring && a.x > 0 && Math.hypot(b.x - a.x, b.y - a.y) < 25);
+      let hoop: Bolt | undefined;
+      if (!b.wall)
+        for (const a of bolts)
+          if (a.ring && a.x > 0 && Math.hypot(b.x - a.x, b.y - a.y) < 25) {
+            hoop = a;
+            break;
+          }
       if (hoop) {
         ringKills++;
         c.fx.burst(hoop.x, hoop.y, "#fff", 4);
@@ -599,18 +806,38 @@ export function flight(c: GameCtx, radio = false) {
       }
       for (const e of enemies)
         if (e.hp > 0 && Math.hypot(b.x - e.x, b.y - e.y) < 32) {
-          if (e.kind === 2 && signal && signal.options[e.mark! % signal.options.length] !== signal.target) {
-            if (!b.wall) b.x = -200;
-            continue;
+          if (b.wall && e !== b.lock) continue;
+          if (e.kind === 4 && !b.wall) continue;
+          if (e.kind === 2 && !live(e)) {
+            // Armored mouths deflect shots and prime the next destructible ring.
+            b.x = -200;
+            if (e.flash <= 0) {
+              reflections++;
+              e.flash = 0.25;
+              e.fire = Math.min(e.fire, 0.48);
+              c.sfx("tick");
+            }
+            break;
           }
-          if (b.wall && e.kind !== 2) continue;
-          if (e.kind === 3 && (escort || wingTime > 0) && boost > 0 && e.hp > 1 && b.echo?.target !== echo?.target) {
+          if (
+            e.kind === 3 &&
+            (escort || wingTime > 0) &&
+            boost > 0 &&
+            e.hp > 1 &&
+            b.echo?.target !== echo?.target
+          ) {
             b.x = -200;
             break;
           }
           e.flash = 0.12;
           b.x = -200;
           if (--e.hp === 0) {
+            if (e.kind === 4) {
+              clearedSites++;
+              c.extraCoins += 2;
+              c.fx.popup(e.x, e.y, T.slotRocket + "  +2", "#ffdb65");
+              c.fx.burst(e.x, e.y, "#ff9e42", 30);
+            }
             kills++;
             streak++;
             c.sfx("pop");
@@ -652,7 +879,9 @@ export function flight(c: GameCtx, radio = false) {
           X2 = X + 34,
           Y2 = centre(wx + 34) + half(wx + 34) * sign;
         const edge = sign === 1 ? 905 : 178;
-        g.fillStyle = ["#191b38", "#292448", "#171933", "#33224a"][((index % 4) + 4) % 4];
+        g.fillStyle = ["#191b38", "#292448", "#171933", "#33224a"][
+          ((index % 4) + 4) % 4
+        ];
         g.beginPath();
         g.moveTo(X, edge);
         g.lineTo(X, Y);
@@ -712,7 +941,14 @@ export function flight(c: GameCtx, radio = false) {
         line(g, a, b, a, b + side * 148, "#ffbb42", 24);
         oval(g, a, b, 35, 36, "#ff9233");
         oval(g, a, b, 21, 22, "#ffefa8");
-        label(g, sector % 2 ? T.jetDown : T.jetUp, clamp(a, 90, 630), b - side * 72, 27, "#ffdb72");
+        label(
+          g,
+          sector % 2 ? T.jetDown : T.jetUp,
+          clamp(a, 90, 630),
+          b - side * 72,
+          27,
+          "#ffdb72",
+        );
       }
     }
     for (const a of cells) {
@@ -730,28 +966,61 @@ export function flight(c: GameCtx, radio = false) {
       g.save();
       g.translate(e.x, e.y);
       g.scale(1 / view, 1);
-      g.rotate(Math.PI / 2);
-      g.drawImage(art[1 + e.kind], -52, -52, 104, 104);
-      if (e.flash > 0) oval(g, 0, 0, 23, 23, "#fff6beaa");
+
+      if (e.kind === 2 || e.kind === 4) {
+        const w = marked(e),
+          side = Math.sign(e.origin);
+        const lit = !!(w && signal && showRoute(c, signal) && live(e));
+        const glow = lit ? "#7affdc" : e.flash > 0 ? "#ff6b49" : "#ffc474";
+        if (e.kind === 2) {
+          // Square basalt faces distinguish hostile mouths from circular cargo.
+          const jaw = 3 + 6 * Math.max(0, 1 - e.fire * 2);
+          glass(g, -48, -57, 96, 105, "#384667", 14);
+          slab(g, -42, -54, 84, 20, "#8091ad", 6);
+          for (let k = -1; k <= 1; k += 2) {
+            line(g, 36 * k, -40, 10 * k, -33, glow, 8);
+            line(g, 41 * k, -17, 37 * k, 29, "#8396bc", 6);
+          }
+          slab(g, -35, -24, 70, 56 + jaw, "#14182c", 11);
+          glass(g, -42, 31 + jaw, 84, 14, "#6a7894", 4);
+          if (e.fire < 0.55)
+            ring(g, 0, 4, 32 + (12 * jaw) / 9, "#ffc068", 1 - e.fire / 0.55);
+        } else {
+          line(g, 0, 0, 0, side * 58, "#596998", 40);
+          glass(g, -54, -30, 108, 60, "#263853", 10);
+          for (let i = -1; i <= 1; i++)
+            slab(g, i * 31 - 11, side * 33 - 5, 22, 10, glow, 3);
+          label(g, w?.es ?? T.slotRocket, 0, -2, 23, glow, 100);
+          if (missile && live(e) && e.x > x) {
+            ring(g, 0, 0, 53 + 5 * Math.sin(11 * t), "#ff993a", 0.8);
+            label(g, T.slotRocket, 0, -side * 51, 21, "#ffdb76");
+          }
+        }
+        if (e.flash > 0) oval(g, 0, 0, 44, 34, "#ffe3a956");
+        g.restore();
+        if (e.kind === 2 && signal && w)
+          c.item(g, w, signal.mode, e.x, e.y + 5, 54, { hl: +lit });
+      } else {
+        g.rotate(Math.PI / 2);
+        g.drawImage(art[1 + e.kind], -52, -52, 104, 104);
+        if (e.flash > 0) oval(g, 0, 0, 23, 23, "#fff6beaa");
+        g.restore();
+      }
+    }
+    if (slow > 0) {
+      g.save();
+      g.translate(brakeX, brakeY);
+      g.scale(1 / view, 1);
+      glass(g, -51, -29, 102, 58, "#124d73", 23);
+      line(g, -28, -19, 28, -19, "#84fcff", 4);
+      label(g, T.slotSlow, 0, 4, 26, "#b0ffff", 94);
+      for (let i = 0; i < 2; i++) {
+        const a = 51 + i * 14 + 5 * Math.cos(9 * t);
+        line(g, a, -12, a + 8, 0, "#5cefff", 6);
+        line(g, a + 8, 0, a, 12, "#5cefff", 6);
+      }
       g.restore();
     }
-    if (signal && !delivery)
-      for (const e of enemies)
-        if (e.kind === 2) {
-          const w = signal.options[e.mark! % signal.options.length];
-          // Square sights belong to hostile ships. Only round pods can be collected.
-          g.save();
-          g.translate(e.x, e.y);
-          g.scale(1 / view, 1);
-          const ink = w === signal.target ? "#ffbd61" : "#ff607d";
-          for (const side of [-1, 1])
-            for (const dir of [-1, 1]) {
-              line(g, side * 48, dir * 24, side * 48, dir * 48, ink, 5);
-              line(g, side * 48, dir * 48, side * 24, dir * 48, ink, 5);
-            }
-          label(g, w === signal.target ? "FIRE" : "DODGE", 0, 68, 23, ink);
-          g.restore();
-        }
     if (distance === END && !victory) {
       const Y = bossY(),
         X = 607 + Math.max(0, 1 - cycle) * 275;
@@ -761,13 +1030,24 @@ export function flight(c: GameCtx, radio = false) {
       g.rotate(Math.PI / 2);
       g.drawImage(art[4], -145, -145, 290, 290);
       g.restore();
-      oval(g, X - 22, Y, 43, 43, flash > 0 ? "white" : exposed() ? "#ffc94b" : "#331e4f");
+      oval(
+        g,
+        X - 22,
+        Y,
+        43,
+        43,
+        flash > 0 ? "white" : exposed() ? "#ffc94b" : "#331e4f",
+      );
       ring(g, X - 22, Y, 43, exposed() ? "#fff6cb" : "#ee5285");
-      if (!exposed()) for (let j = -2; j <= 2; j++) line(g, X - 68, Y + j * 17, X + 16, Y + j * 17, "#9f87c6", 11);
+      if (!exposed())
+        for (let j = -2; j <= 2; j++)
+          line(g, X - 68, Y + j * 17, X + 16, Y + j * 17, "#9f87c6", 11);
       if (signal && !locked && reform <= 0) {
         const w = signal.options[shutter % signal.options.length];
         slab(g, 484, Y - 97, 39, 194, "#6b50a4", 12);
-        c.item(g, w, signal.mode, 502, Y, 85, { hl: +(c.hintOn && w === signal.target) });
+        c.item(g, w, signal.mode, 502, Y, 85, {
+          hl: +(c.hintOn && w === signal.target),
+        });
       }
       slab(g, 132, 259, 456, 16, "#261e49");
       slab(g, 132, 259, (456 * core) / coreMax, 16, "#ff6477");
@@ -775,7 +1055,9 @@ export function flight(c: GameCtx, radio = false) {
     if (delivery) {
       for (let i = 0; i < delivery.options.length; i++) {
         const p = couriers[i],
-          hint = +(showRoute(c, delivery) && delivery.options[i] === delivery.target);
+          hint = +(
+            showRoute(c, delivery) && delivery.options[i] === delivery.target
+          );
         line(g, p.x + 18, p.y, p.x + 92, p.y, "#8cfae987", 8);
         g.save();
         g.translate(p.x, p.y);
@@ -789,15 +1071,26 @@ export function flight(c: GameCtx, radio = false) {
         g.restore();
         ring(g, p.x, p.y, 55, hint ? "#ffcd57" : "#43e9d3");
         ring(g, p.x, p.y, 62 + 5 * Math.sin(6 * t), "#8bfff0aa", 0.75);
-        c.item(g, delivery.options[i], delivery.mode, p.x, p.y, 84, { hl: hint });
+        c.item(g, delivery.options[i], delivery.mode, p.x, p.y, 84, {
+          hl: hint,
+        });
       }
     }
     const ink = ["", "", "#49ebff", "#c997ff", "#ffc44b"][tier];
-    if (wrong > 0) ring(g, x, y, 63 + 9 * Math.sin(t * 9), "#ff765d", Math.min(1, wrong));
+    if (wrong > 0)
+      ring(g, x, y, 63 + 9 * Math.sin(t * 9), "#ff765d", Math.min(1, wrong));
     for (const b of bolts) {
       if (b.ring) ring(g, b.x, b.y, 24, "#ffca84");
-      if (b.echo && b.dy === 0) line(g, b.x - 22, b.y, b.x, b.y, "#ffdc73", 16);
-      if (b.wall) oval(g, b.x, b.y, 17, 7, "#ffac32");
+      if (b.tag && b.echo)
+        c.item(g, b.echo.target, b.echo.mode, b.x - 23, b.y - 16, 33);
+      if (b.echo && !b.wall && b.dy === 0)
+        line(g, b.x - 22, b.y, b.x, b.y, "#ffdc73", 16);
+      if (b.wall) {
+        line(g, b.x - 36, b.y, b.x, b.y, "#ff8c3977", 13);
+        oval(g, b.x, b.y, 17, 7, "#ffac32");
+        oval(g, b.x + 6, b.y - 1, 9, 4, "#fff5bd");
+        continue;
+      }
       if (b.bad) {
         g.save();
         g.translate(b.x, b.y);
@@ -811,7 +1104,15 @@ export function flight(c: GameCtx, radio = false) {
       } else {
         const tailX = b.x - (beam ? 54 : boost > 0 ? 33 : 22),
           tailY = b.y - b.dy * 0.04;
-        line(g, tailX, tailY, b.x, b.y, (ink || "#19caff") + "52", boost > 0 ? 21 : 13);
+        line(
+          g,
+          tailX,
+          tailY,
+          b.x,
+          b.y,
+          (ink || "#19caff") + "52",
+          boost > 0 ? 21 : 13,
+        );
         line(g, tailX, tailY, b.x, b.y, ink || "#19caff", 9);
         line(g, tailX, tailY, b.x, b.y, "#faffff", 4);
       }
@@ -845,45 +1146,101 @@ export function flight(c: GameCtx, radio = false) {
           g.lineWidth = 3;
           g.stroke();
           line(g, reach - 6, -12, reach - 6, 30, ink, 9);
-          line(g, reach - 6, 23, reach - 6, boost > 0 ? 83 + 12 * Math.sin(t * 39) : 46, ink + "88", 12);
+          line(
+            g,
+            reach - 6,
+            23,
+            reach - 6,
+            boost > 0 ? 83 + 12 * Math.sin(t * 39) : 46,
+            ink + "88",
+            12,
+          );
           line(g, reach - 6, 23, reach - 6, boost > 0 ? 67 : 42, "white", 4);
           if (tier >= 3) line(g, reach - 20, -13, reach - 20, 21, "white", 5);
           g.restore();
         }
       oval(g, 0, 39, 8, 13 + Math.sin(t * 48) * 5, "#52eeff");
       g.drawImage(art[0], -55, -55, 110, 110);
-      if (immune > 0 || barrier) ring(g, 0, 0, 48, barrier ? "#61f8d7" : "#f8ffffaa");
+      if (immune > 0 || barrier)
+        ring(g, 0, 0, 48, barrier ? "#61f8d7" : "#f8ffffaa");
       g.restore();
     }
     slab(g, 0, 171, 720, 69, "#0b0e26");
-    label(g, distance >= END ? "◈  CORE" : "◆  " + (checkpoint / SPAN + 1) + " / " + sections, 102, 201, 25, "#a3ecff");
+    label(
+      g,
+      distance >= END
+        ? "◈  CORE"
+        : "◆  " + (checkpoint / SPAN + 1) + " / " + sections,
+      102,
+      201,
+      25,
+      "#a3ecff",
+    );
     slab(g, 197, 198, 310, 8, "#434461");
     slab(g, 197, 198, Math.max(3, (310 * distance) / END), 8, "#4de2d9");
-    for (let i = 0; i < 3; i++) slab(g, 560 + i * 38, 193, 31, 17, i <= armor ? "#68e5ff" : "#3d3457");
+    for (let i = 0; i < 3; i++)
+      slab(g, 560 + i * 38, 193, 31, 17, i <= armor ? "#68e5ff" : "#3d3457");
+    if (velocity)
+      label(
+        g,
+        T.slotSpeed + " ×" + velocity,
+        350,
+        241,
+        21,
+        velocity > 1 ? "#ffb461" : "#a2faff",
+      );
     if (tier > 1) {
       label(g, "×" + Math.max(tier, spread ? 3 : 1), 524, 202, 24, ink);
       if (boost > 0) slab(g, 197, 218, (310 * boost) / 5.8, 10, ink, 5);
     }
     if (recovery > 0 || slow > 0)
-      label(g, recovery > 0 ? "↺ " + saved + " · " + recovery.toFixed(1) : T.slotSlow, 350, 277, 29, "#ffdb72");
+      label(
+        g,
+        recovery > 0 ? "↺ " + saved + " · " + recovery.toFixed(1) : T.slotSlow,
+        350,
+        277,
+        29,
+        "#ffdb72",
+      );
     glass(g, 0, 887, 720, 113, "#080d25");
     for (let i = 0; i < MAX; i++) {
       const X = 4 + i * 119,
         lit = bank === i + 1,
         installed = [engine, missile, spread, beam, escort > 0, barrier][i];
-      glass(g, X, 898, 115, 90, lit ? "#ffc96a" : installed ? "#135661" : "#202748", 15);
+      glass(
+        g,
+        X,
+        898,
+        115,
+        90,
+        lit ? "#ffc96a" : installed ? "#135661" : "#202748",
+        15,
+      );
       const ink = lit ? "#321731" : installed ? "#88ffe6" : "#a5b1ca";
       g.save();
       g.translate(X + 58, 0);
       g.scale(1 / view, 1);
       g.translate(-X - 58, 0);
-      label(g, gear[i] + (i === 0 && velocity ? velocity : i === 4 && escort ? escort : ""), X + 58, 925, 32, ink);
+      label(
+        g,
+        gear[i] +
+          (i === 0 && velocity ? velocity : i === 4 && escort ? escort : ""),
+        X + 58,
+        925,
+        32,
+        ink,
+      );
 
       label(g, slots[i], X + 58, 962, view > 1 ? 29 : 21, ink, 108 * view);
       g.restore();
       if (i === called - 1) line(g, X + 12, 893, X + 99, 893, "#6dfff1", 6);
     }
-    if (respawn > 0 || victory || age < 2.9 || (distance === END && cycle < 1.55)) {
+    if (
+      respawn > 0 ||
+      victory ||
+      age < 2.9 ||
+      (distance === END && cycle < 1.55)
+    ) {
       g.save();
       g.translate(360, 0);
       g.scale(1 / view, 1);
@@ -897,7 +1254,8 @@ export function flight(c: GameCtx, radio = false) {
             ? "↺  CHECKPOINT"
             : distance === END
               ? "◈  HIT THE OPEN CORE"
-              : (axes(c).wide > 1 ? "✥  STEER  •  " : "↕  DRAG TO FLY  •  ") + level,
+              : (axes(c).wide > 1 ? "✥  STEER  •  " : "↕  DRAG TO FLY  •  ") +
+                level,
         360,
         389,
         30,
@@ -919,14 +1277,21 @@ export function flight(c: GameCtx, radio = false) {
       if (cell && Math.abs(cell.y - Y) < 75) Y = cell.y;
     }
     for (const b of bolts)
-      if (b.bad && b.x > x && b.x < x + 106 && Math.abs(b.y - Y) < 41) Y += Y < centre(distance + x) ? 72 : -72;
+      if (b.bad && b.x > x && b.x < x + 106 && Math.abs(b.y - Y) < 41)
+        Y += Y < centre(distance + x) ? 72 : -72;
     if (delivery) {
       const p = couriers[delivery.options.indexOf(delivery.target)];
-      if (p.x < 328 && p.x > 65) Y = p.y;
+      // On a sharp bend the rear courier can project onto the lead one's
+      // altitude. Hold the safe lane until the front hull is fully behind us.
+      if (p.x < (p === couriers[1] ? 260 : 328) && p.x > 65) Y = p.y;
       else
         for (const other of couriers)
           if (other !== p && other.x < 440 && other.x > 61)
-            Y = centre(distance + 140) + (other === couriers[0] ? 58 : -58);
+            Y = clamp(
+              other.y + (other === couriers[0] ? 148 : -148),
+              centre(distance + x) - half(distance + x) + 27,
+              centre(distance + x) + half(distance + x) - 27,
+            );
     }
     steer(140, Y);
     if (
@@ -949,6 +1314,11 @@ export function flight(c: GameCtx, radio = false) {
     update: tick,
     draw,
     solve: pilot,
+    hint() {
+      c.assisted = c.hintOn = true;
+      const r = delivery ?? signal;
+      if (r) c.say(r.target.es);
+    },
     down(p: Pt) {
       if (p.y >= 887) {
         equip();
@@ -967,7 +1337,31 @@ export function flight(c: GameCtx, radio = false) {
       drag = undefined;
     },
     act: equip,
-    dbg: () => ({ gapText: distance<END?Math.ceil(END-distance)+" m to core":core+" core HP",
+    dbg: () => ({
+      brakeX,
+      brakeY,
+      slow,
+      brakes,
+      locks,
+      clearedSites,
+      reflections,
+      signal: signal?.target.es,
+      sites: enemies
+        .filter((e) => e.kind === 2 || e.kind === 4)
+        .map((e) => ({
+          x: e.x,
+          y: e.y,
+          kind: e.kind,
+          hp: e.hp,
+          word: marked(e)?.es,
+          live: live(e),
+        })),
+      rings: bolts.filter((b) => b.ring).length,
+      crawlers: bolts.filter((b) => b.wall).length,
+      gapText:
+        distance < END
+          ? Math.ceil(END - distance) + " m to core"
+          : core + " core HP",
       x,
       y,
       checkpoint,

@@ -18,7 +18,7 @@ export const lessons = {
   capsulas: [
     "Fly through the canyon. Your ship fires on its own.",
     "Fly into matching cargo",
-    "Chain matches for twin, triple and quad fire. A miss costs a heart and resets your wings. Dodge red shots and saws, then hit the open core.",
+    "Match round cargo for twin, triple and quad fire. Wrong cargo costs a heart. Aim at the named stone mouth. Misil tracks its word on walls. Catch Lento to slow down.",
   ],
   defensor: [
     "Fly low to lift a traveler, then slow down over a shelter.",
