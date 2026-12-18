@@ -50,6 +50,18 @@ const shapes = {
   square: T.duelBig,
   fire: T.duelFire,
 };
+const returnCalls = Object.fromEntries(
+  Object.entries(shapes).map(([shape, name]) => [
+    shape,
+    hues.map((hue) => [
+      name + " · Place " + hue + " beneath the outline",
+      name + " · " + hue + " ↗ Ready to return",
+    ]),
+  ]),
+);
+export function returnCall(a: Shot, ready: boolean) {
+  return returnCalls[a.shape][a.k][Number(ready)];
+}
 const helpers = ["", T.duelSaveL, T.duelSaveU, T.duelSaveR];
 export const rivals = [
   "El Portero",
@@ -85,7 +97,9 @@ type Shot = {
   lock: number;
   wait: number;
   delay: number;
+  returned?: boolean;
 };
+export const canReturn = (a: Shot) => !a.side && !a.lock && a.shape !== "fire";
 export function crystalDuel(c: GameCtx) {
   c.manualEnd = true;
   const stage = stageIndex(c),
@@ -481,12 +495,37 @@ export function crystalDuel(c: GameCtx) {
     alert(s ? T.duelInvR : T.duelInvL);
   }
   function send(dst: number, shape: Pattern, n: number, k: number, lock = 0) {
-    const delay = dst ? 0.55 : 1.28;
+    const delay = dst ? 0.55 : lock || shape === "fire" ? 1.28 : 2.15;
     shots.push({ side: dst, shape, n, k, x: ri(C), lock, delay, wait: delay });
     if (!dst) alert(shapes[shape]);
   }
   function landShot(a: Shot) {
     const b = a.side ? cpu : self;
+    if (canReturn(a)) {
+      // Recompute after the player's drop. The stack may have changed since
+      // the warning, and shields should survive a successful interception.
+      const hit = self.rebound(self.project(a.shape, a.n, a.x), a.k);
+      if (hit >= 0) {
+        self.a[hit]!.reflected = true;
+        a.side = 1;
+        a.returned = true;
+        a.wait = a.delay = 0.72;
+        shots.push(a);
+        const px = cx(0, hit % C),
+          py = cy(Math.floor(hit / C));
+        const points = 100 * a.n;
+        score += points;
+        glow = 0.86;
+        heroHit = 0.52;
+        c.fx.burst(px, py, css[a.k], 48);
+        c.fx.burst(px, py, "#ecfffa", 18);
+        c.fx.popup(px, py - 45, "↗ +" + points, "#83fff3");
+        c.sfx("win");
+        warnTime = 0;
+        banner(hues[a.k] + " · Return +" + points);
+        return;
+      }
+    }
     const pos = b.send(
       a.shape,
       a.n,

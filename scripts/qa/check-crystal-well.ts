@@ -81,3 +81,45 @@ for (let n = 1; n <= 4; n++)
 console.log(
   "PASS square growth, blast sizes, shell thaw, cascade, shapes, ring capture, rescue, expiry, locked diamond protection, orientations",
 );
+
+// Incoming silhouettes must predict the rigid landing, including holes and
+// shifted anchors at the right edge. Only a free contact can send it back.
+let predicted = 0;
+for (const [shape, n] of [
+  ["stairs", 6],
+  ["check", 6],
+  ["wall", 6],
+  ["ring", 8],
+  ["square", 9],
+  ["tower", 4],
+] as const) {
+  for (let start = 0; start < C; start++) {
+    for (let high = 0; high < C; high++) {
+      const w = new Well();
+      for (let j = 0; j < C; j++) w.a[j] = tile(0);
+      w.a[C + high] = tile(1);
+      const anchor = w.project(shape, n, start);
+      const planned = w.footprint.map((i) => anchor + i);
+      const contacts = planned.map((i) => i - C).filter((i) => !!w.a[i]);
+      assert.ok(contacts.length);
+      const hot = contacts[0],
+        target = w.a[hot]!;
+      target.k = 2;
+      assert.equal(w.rebound(anchor, 2), hot);
+      assert.equal(w.rebound(anchor, 3), -1);
+      for (const p of [
+        { ttl: 3 },
+        { lock: 1 },
+        { fire: true },
+        { reflected: true },
+      ]) {
+        w.a[hot] = { ...target, ...p };
+        assert.equal(w.rebound(anchor, 2), -1);
+      }
+      w.a[hot] = target;
+      assert.deepEqual(w.send(shape, n, 2, start), planned);
+      predicted++;
+    }
+  }
+}
+console.log("PASS", predicted, "projected landings and rebound checks");

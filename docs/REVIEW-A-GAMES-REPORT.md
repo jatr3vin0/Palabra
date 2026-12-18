@@ -50,6 +50,12 @@ The first combined run after the flood changes produced an IndexSizeError on lev
 
 The charge is now bounded. Changing weapons, boarding and destroying a module drop the pending lock. The lift never spends the rocket. Existing Spanish ammunition cues and recoil remain. No new spoken lines. The 21 physics checks include all ten lift transitions, an obstructed launch, boarding, replacement and fast taps. Both browsers ran 140 scenarios across ten levels. The real-time run finished 7/7 with three lives in 72 seconds. Eight level three replays drew 7,331 frames at five-step intervals with no rendering error.
 
+### Gemas · timed returns
+
+Batch 225 item 10. The opponent already fired distinct shapes. A matching color below an incoming shape did nothing. The new outline uses the same footprint as the landing calculation. Its Spanish shape and color tell the player what to place. Lower the matching gem into position before impact to send the formation back. A reflected strike pays 100 points per incoming gem and preserves the player's shield. Each crystal can reflect once. Frozen, burning and locked crystals cannot reflect. Rescue and fire attacks keep their original mechanics.
+
+The model checked 216 contact and landing cases. In 20 controlled scenarios the test supplied an ordinary pair and staircase. Players' controls charged the pair and dropped it, turning an unprepared surface into a return with one Spanish credit. Another 40 cases compared a prepared surface with a mismatched one. All 280 browser scenarios, 60 campaigns and a 35-second 10/10 real-time run passed. No new spoken text.
+
 ### Conecta · rival streets, cable width and repairs
 
 The rival used to lose its claim as soon as the player restarted that wire. The claimed segment now stays red until the town is complete. Tap or drag through the numbered ramps to get around it. Occupying a junction first stops the rival until the street opens. The rival earns race points and cannot earn Spanish credit.

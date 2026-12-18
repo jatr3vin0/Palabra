@@ -10,6 +10,7 @@ export type Tile = {
   lock: number;
   fire: boolean;
   fracture: boolean;
+  reflected?: boolean;
 };
 export const tile = (k: number, crash = false): Tile => ({
   k,
@@ -325,20 +326,11 @@ export class Well {
       h + (n > 2 || (n === 2 && r % 2) ? 2 : 1) <= H
     );
   }
-  send(
-    shape: Pattern,
-    count: number,
-    k: number,
-    start: number,
-    slow = 0,
-    lock = 0,
-  ) {
-    if (this.shield) {
-      const z = Math.min(this.shield, count);
-      count -= z;
-      this.shield -= z;
-    }
-    if (count < 1) return [];
+  // Reuse a single footprint for the landing preview and collision. Indices
+  // are relative to the anchor, including cavities in a ring or staircase.
+  readonly footprint: number[] = [];
+  project(shape: Pattern, count: number, start: number) {
+    const cells = this.footprint;
     const sq = Math.min(4, Math.max(2, Math.floor(Math.sqrt(count))));
     const span =
       shape === "square"
@@ -350,7 +342,7 @@ export class Well {
             : shape === "stairs"
               ? 3
               : C;
-    const cells: number[] = [];
+    cells.length = 0;
     for (let h = 0; h < H && cells.length < count; h++)
       for (let j = 0; j < span && cells.length < count; j++) {
         if (
@@ -365,10 +357,39 @@ export class Well {
     let base = 0;
     for (const i of cells)
       base = Math.max(base, this.top(x + (i % C)) - Math.floor(i / C));
+    return base * C + x;
+  }
+  // Only the exposed face of a free crystal can rebound an attack.
+  // A strike above a hole does not touch the lower stack in that lane.
+  rebound(anchor: number, color: number) {
+    for (const offset of this.footprint) {
+      const at = anchor + offset - C;
+      const t = this.a[at];
+      if (t && t.k === color && !t.ttl && !t.fire && !t.lock && !t.reflected)
+        return at;
+    }
+    return -1;
+  }
+  send(
+    shape: Pattern,
+    count: number,
+    k: number,
+    start: number,
+    slow = 0,
+    lock = 0,
+  ) {
+    if (this.shield) {
+      const z = Math.min(this.shield, count);
+      count -= z;
+      this.shield -= z;
+    }
+    if (count < 1) return [];
+    const cells = this.footprint;
+    const anchor = this.project(shape, count, start);
     const placed: number[] = [];
     const id = ++this.serial;
     for (const i of cells) {
-      const at = base * C + x + i;
+      const at = anchor + i;
       if (at >= C * H) {
         this.overflow = true;
         continue;

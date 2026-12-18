@@ -118,6 +118,102 @@ async function scenario({ level, mode }) {
     );
   };
   const top = (j) => d().self.surface(j);
+  if (mode === "intercept") {
+    // Supply an ordinary pair and an incoming staircase. Use only the live
+    // controls to charge and drop the pair under it before impact.
+    const v = d(),
+      k = level % 4;
+    for (let j = 0; j < 6; j++) top(j).k = (k + 1) % 4;
+    v.self.fuse();
+    v.piece.cells[0].crash = false;
+    v.piece.cells[0].k = k;
+    v.piece.cells[1].k = (k + 2) % 4;
+    const count = v.self.count();
+    v.shots.push({
+      side: 0,
+      shape: "stairs",
+      n: 6,
+      x: 0,
+      k,
+      lock: 0,
+      wait: 2.15,
+      delay: 2.15,
+    });
+    check(
+      v.self.rebound(v.self.project("stairs", 6, 0), k) < 0,
+      "not prepared",
+    );
+    read();
+    place(0);
+    snap("aim");
+    drop();
+    check(
+      d().self.rebound(d().self.project("stairs", 6, 0), k) >= 0,
+      "live drop prepares return",
+    );
+    snap("armed");
+    until(() => d().shots.some((a) => a.returned));
+    tick(12);
+    snap("bounce");
+    check(
+      c.progress === 1 &&
+        c.wrong === 0 &&
+        d().self.count() === count + 2 &&
+        d().self.shield > 0,
+      "one Spanish credit and shield kept",
+    );
+    return { shots, progress: c.progress, shield: d().self.shield, k };
+  }
+  if (mode === "reflect" || mode === "unmatched") {
+    // Inject only a known incoming pattern and surface. Let play resolve it.
+    const v = d(),
+      x = level % 4,
+      shape = level % 2 ? "stairs" : "wall",
+      k = level % 4;
+    const armed = mode === "reflect";
+    for (let j = 0; j < 6; j++) top(j).k = (k + 1) % 4;
+    if (armed) top(x).k = k;
+    v.self.fuse();
+    const count = v.self.count(),
+      health = c.lives,
+      charge = v.cpu.shield;
+    v.shots.push({
+      side: 0,
+      shape,
+      n: 6,
+      x,
+      k,
+      lock: 0,
+      wait: 0.8,
+      delay: 0.8,
+    });
+    tick(14);
+    snap("forecast");
+    until(() => !d().shots.some((a) => !a.side));
+    const r = d();
+    check(c.progress === 0 && c.lives === health && !c.wrong, "no free word");
+    if (armed) {
+      check(
+        r.self.count() === count &&
+          r.shots.some(
+            (a) => a.side && a.shape === shape && a.k === k && a.n === 6,
+          ),
+        "matching surface reflects incoming pattern",
+      );
+      tick(12);
+      snap("returned");
+      until(() => !d().shots.some((a) => a.side));
+      check(
+        d().cpu.shield < charge && d().score > v.score,
+        "rival takes impact",
+      );
+    } else
+      check(
+        r.self.count() === count + 6 && !r.shots.some((a) => a.side),
+        "unmatched formation lands",
+      );
+    return { shots, shape, k, reflected: armed };
+  }
   if (mode === "finish") {
     const target = d().rd.target;
     d().cpu.overflow = true;
@@ -362,7 +458,7 @@ async function scenario({ level, mode }) {
       });
       for (const mode of (
         process.env.MODES ||
-        "risk,keys,hold,charge,split,sprint,rescue,fail,ladder,replay,finish"
+        "intercept,reflect,unmatched,risk,keys,hold,charge,split,sprint,rescue,fail,ladder,replay,finish"
       ).split(",")) {
         for (let level = 1; level <= 10; level++) {
           const { shots, ...result } = await p.evaluate(scenario, {

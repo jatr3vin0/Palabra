@@ -7,6 +7,8 @@ import { T } from "../spoken";
 import { C, offsets, type Well, type Drop } from "./crystalWell";
 import {
   type crystalDuel,
+  canReturn,
+  returnCall,
   cell,
   base,
   ox,
@@ -253,6 +255,8 @@ export function duelPainter(look: Look) {
           oval(g, xx, yy - 10, 10, 14 + Math.sin(t * 14 + i) * 5, "#ff5119");
           oval(g, xx, yy - 7, 6, 10, gold);
         }
+        if (a.reflected)
+          line(g, xx - 10, yy + 13, xx + 10, yy + 13, "#1a162e", 4);
         if (a.fracture) {
           line(g, xx - 9, yy - 15, xx + 2, yy, mint, 2);
           line(g, xx + 2, yy, xx - 4, yy + 14, mint, 2);
@@ -285,6 +289,52 @@ export function duelPainter(look: Look) {
       g.translate(shake * 12 * Math.sin(t * 71), shake * 9 * Math.cos(t * 64));
     board(g, self, 0, t);
     board(g, cpu, 1, t);
+    let incoming: State["shots"][number] | undefined,
+      ready = false;
+    for (const a of v.shots)
+      if (canReturn(a) && (!incoming || a.wait < incoming.wait)) incoming = a;
+    if (incoming) {
+      const a = incoming,
+        anchor = self.project(a.shape, a.n, a.x),
+        hit = self.rebound(anchor, a.k);
+      ready = hit >= 0;
+      const tint = ready ? mint : bright[a.k];
+      g.save();
+      g.lineWidth = 2.5;
+      g.strokeStyle = tint;
+      g.fillStyle = tint;
+      for (const offset of self.footprint) {
+        const at = anchor + offset;
+        if (at >= C * 12) continue;
+        const left = ox(0) + (at % C) * cell + 4,
+          top = base - (1 + Math.floor(at / C)) * cell + 4;
+        g.globalAlpha = 0.16 + 0.09 * Math.sin(t * 10);
+        g.fillRect(left, top, cell - 8, cell - 8);
+        g.globalAlpha = 0.92;
+        g.strokeRect(left, top, cell - 8, cell - 8);
+      }
+      if (ready) {
+        g.beginPath();
+        g.arc(
+          ox(0) + ((hit % C) + 0.5) * cell,
+          base - (0.5 + Math.floor(hit / C)) * cell,
+          19 + 3 * Math.sin(t * 13),
+          0,
+          Math.PI * 2,
+        );
+        g.stroke();
+      }
+      g.restore();
+      slab(
+        g,
+        ox(0),
+        750,
+        C * cell * Math.max(0.01, a.wait / a.delay),
+        5,
+        tint,
+        2,
+      );
+    }
     if (phase === "play" || sprint || rescue) {
       const h = self.floor(v.x, piece.cells.length, v.r),
         px = ox(0) + (v.x + 0.5) * cell;
@@ -343,7 +393,17 @@ export function duelPainter(look: Look) {
     let defend = v.enemyMarch > 0;
     for (const a of v.shots) {
       if (!a.side) defend = true;
-      const u = 1 - a.wait / a.delay;
+      const u = Math.min(1, 1 - a.wait / a.delay);
+      if (a.returned)
+        line(
+          g,
+          65 + 510 * u,
+          398 - 107 * Math.sin(u * Math.PI),
+          120 + 510 * u,
+          398 - 107 * Math.sin(u * Math.PI),
+          mint,
+          9,
+        );
       const dest = a.side ? 590 : 120;
       for (let i = 0; i < Math.min(8, a.n); i++) {
         const q = Math.max(0, u - i * 0.026);
@@ -522,16 +582,20 @@ export function duelPainter(look: Look) {
         g,
         rescue
           ? colorCallForRescue(v.called) + "  " + Math.ceil(v.deadline)
-          : v.warnTime > 0
-            ? v.warning
-            : v.note > 0
-              ? v.tell
-              : v.stop > 0
-                ? T.duelStop
-                : v.danger
-                  ? T.duelNear
-                  : "✦  " +
-                    (v.called >= 0 ? hues[v.called] : "Break a matching group"),
+          : incoming
+            ? returnCall(incoming, ready)
+            : v.warnTime > 0
+              ? v.warning
+              : v.note > 0
+                ? v.tell
+                : v.stop > 0
+                  ? T.duelStop
+                  : v.danger
+                    ? T.duelNear
+                    : "✦  " +
+                      (v.called >= 0
+                        ? hues[v.called]
+                        : "Break a matching group"),
         360,
         785,
         25,

@@ -592,7 +592,7 @@ Each row refers to the batch size and original item number in the owner’s thre
 | 225 | 7 | Partial | Each level has a rival attack driven by drops or meter. A flame row burns columns until the fire crystals are gone. |
 | 225 | 8 | Core found | Once per match, crossing row ten slows fall, enables a blast radius and starts a heartbeat. Uses the longer ten-second version. There is no global soundtrack mute. |
 | 225 | 9 | Partial | Player chains raise ¡Doble!, ¡Triple! and ¡Increíble! by one, two and three semitones through Web Audio. Slow playback is preserved. Rival chains cannot trigger player praise. Fallback speech retains its default pitch. |
-| 225 | 10 | Partial | Incoming stairs, wall, checkerboard, tower and ring use different collision footprints and warnings. Model coverage checks shapes. |
+| 225 | 10 | Partial | Incoming patterns show the shape and Spanish color. Build a matching contact directly below the outline before impact to return it for 100 points per gem. A crystal can reflect once. Fire and rescue attacks retain their own rules. |
 | 225 | 11 | Core found | Hold consumes one counter even through a shield. Holding twice before landing is rejected. The direct hold test watches thaw begin. |
 | 225 | 12 | Not located | Rayo is a 30-second rising-stack intermission between tournament matches and can also be selected before a normal duel. Overflow ends it early with reduced reward. |
 | 225 | 13 | Core found | Ten opponent rules include mirrored colors, tower attacks, smoke, timed rotation locks, recoloring and invasions. The final rival combines threats. |
