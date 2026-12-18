@@ -823,3 +823,13 @@ The drain consumes a list with small popups at 0.7 seconds per word and the last
 Added the spoken count-up for both drain and victory with dedicated space for the picture and total. Tuned the plunger rail to send the ball through the selected lane. A matching launch lights a ramp. Fixed the magnet timer, matched the orbit word to a rotating goal and protected the final word quota. Retained the existing letter bank, shot sequence and locks. No new speech.
 
 Seven fixture groups including 100 mixed tables, 60 campaigns, 100 control tests, three real-time opening audio and launch tests and a fresh 3/3 bot in 81 seconds passed. The count-up test checks speech dispatch. Human listening remains open.
+
+### Escudo de la ciudad pre-change audit
+
+The fourth wave uses the same cadence and count formula as earlier waves. Every direct shot already heads for the same base. There is no secondary threat except forks. Losing the named district can still win the siege. The repair plane carries no named cargo. Losing a station can leave an unselectable target and the final wave can finish below quota. Check warnings, convoys, chains, cargo, final defense, replayable orders and the survivor tally.
+
+### Escudo de la ciudad results
+
+Added a concentrated fourth-wave siege, warning ring, secondary attacks and defeat if the marked district falls without repair. The truck and aircraft are now drawn. Carrying the last named supply enables a repair. A portable shot keeps each called station selectable. Wrong words return and the final objective stays active until quota. Reused district names. No new speech.
+
+Seven checks including 100 mixed defenses, 60 campaigns, 100 station tests, three real-time opening audio tests and a fresh 3/3 bot in 72 seconds. Physical phone play remains open.

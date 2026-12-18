@@ -139,7 +139,7 @@ The transferred games aventura, carrera, deletrea, frases, parejas, conecta, ban
 | nieve | bot-pass | 3/3 in 83s · Ride gate, weather boss and named ice cover |
 | selva | bot-pass | 3/3 in 75s · Panel blasts, tracking turrets and a checkpoint rescue |
 | zona | bot-pass | 3/3 in 87s · Separate bomb sight, canyon warnings and station retries |
-| misiles | bot-pass | 8/8 in 34s · Harmless decoys and timing |
+| misiles | bot-pass | 3/3 in 72s · Marked siege, cargo repair and mobile launchers |
 | bombas | bot-pass | 8/8 in 58s · Reveal crates and dodge the patrol |
 | buscaminas | bot-pass | 3/3 in 81s · 7560 logic boards, 26 daily shapes, 20 full pointer routes |
 | adivina | bot-pass | 3/3 in 45s · Tower races, key routes, retries and daily medal tests |

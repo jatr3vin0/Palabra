@@ -178,7 +178,7 @@ export const lessons = {
   misiles: [
     "Tap ahead of a falling comet so it enters the expanding blast.",
     "Select the matching base",
-    "Chain blasts together. Keep a district standing through the last wave.",
+    "Chain blasts together. Defend the gold district in the final wave.",
   ],
   empuja: [
     "Push crates onto both pads. Undo if a crate gets stuck.",

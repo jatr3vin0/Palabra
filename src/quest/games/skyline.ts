@@ -16,7 +16,7 @@ export const misiles: GameDef = {
     es: "Activa la estación indicada. Toca delante de los cometas para detenerlos.",
     en: "Use the named station. Tap ahead of comets to stop them.",
   },
-  make: (c) => guided(c,"misiles",()=>skyline(c, true)),
+  make: (c) => guided(c, "misiles", () => skyline(c, true)),
 };
 type Star = Pt & {
   ox: number;
@@ -29,8 +29,22 @@ type Star = Pt & {
   warn?: boolean;
   gone: boolean;
 };
-type Orb = Pt & { ox: number; oy: number; tx: number; ty: number; t: number; span: number; station: number };
-type Field = Pt & { life: number; r: number; combo: number; secondary: boolean; station: number };
+type Orb = Pt & {
+  ox: number;
+  oy: number;
+  tx: number;
+  ty: number;
+  t: number;
+  span: number;
+  station: number;
+};
+type Field = Pt & {
+  life: number;
+  r: number;
+  combo: number;
+  secondary: boolean;
+  station: number;
+};
 const center = (i: number) => 120 + i * 240,
   ground = 816,
   base = 924;
@@ -81,10 +95,15 @@ export function skyline(c: GameCtx, radio = false) {
     tally = 0,
     perfect = true,
     stopped = false;
+  let retryIn = 0,
+    siegeCue = 0,
+    cargo: Round["target"] | undefined;
   function supply() {
     call = undefined;
     if (!radio || c.progress >= c.goal) return;
-    pads = [0, 1, 2].filter((i) => ammo[i] > 0);
+    // A portable launcher keeps every option playable, including a downed station.
+    for (let i = 0; i < 3; i++) ammo[i] = Math.max(ammo[i], 1);
+    pads = [0, 1, 2];
     if (pads.length >= 2) call = c.round(pads.length);
   }
   function activate() {
@@ -94,7 +113,10 @@ export function skyline(c: GameCtx, radio = false) {
     c.answer(ok, center(chosen), base, undefined, true);
     c.setPrompt({ es: w.es, en: w.en, emoji: w.emoji, say: w.es });
     call = undefined;
-    if (ok) ammo[chosen] += 3;
+    if (ok) {
+      ammo[chosen] += 3;
+      cargo = w;
+    } else retryIn = 1.2;
     return ok ? chosen : -1;
   }
   function setup() {
@@ -106,11 +128,14 @@ export function skyline(c: GameCtx, radio = false) {
     perfect = true;
     stopped = false;
     if (radio) c.say(districts[priority]);
+    siegeCue = wave === 4 ? 2.7 : 0;
+    retryIn = 0;
     age = 0;
     next = 0.7;
     sent = 0;
-    count = 6 + wave + Math.floor(level / 4);
-    for (let i = 0; i < 3; i++) ammo[i] = cities[i] ? 4 + Number(wave === 4) : 0;
+    count = 6 + wave + Math.floor(level / 4) + (wave === 4 ? 4 : 0);
+    for (let i = 0; i < 3; i++)
+      ammo[i] = cities[i] ? 4 + Number(wave === 4) : 0;
     if (ammo[chosen] === 0) chosen = ammo.findIndex((a) => a > 0);
     orbs.length = fields.length = 0;
     again = false;
@@ -180,7 +205,7 @@ export function skyline(c: GameCtx, radio = false) {
     cities[i]--;
     c.fx.burst(center(i), ground, "#ff8854", 16);
     if (cities[i] === 0) {
-      ammo[i] = 0;
+      ammo[i] = call ? 1 : 0;
       c.hurt(center(i), ground);
       if (!cities.some(Boolean) && c.lives > 0) {
         cities[i] = 1;
@@ -205,38 +230,65 @@ export function skyline(c: GameCtx, radio = false) {
       }
       return;
     }
-    aim.x = clamp(aim.x + dt * 435 * (Number(c.held("right")) - Number(c.held("left"))), 24, 696);
-    aim.y = clamp(aim.y + dt * 435 * (Number(c.held("down")) - Number(c.held("up"))), 222, 926);
+    aim.x = clamp(
+      aim.x + dt * 435 * (Number(c.held("right")) - Number(c.held("left"))),
+      24,
+      696,
+    );
+    aim.y = clamp(
+      aim.y + dt * 435 * (Number(c.held("down")) - Number(c.held("up"))),
+      222,
+      926,
+    );
     age += dt;
+    if (siegeCue > 0 && (siegeCue -= dt) <= 0 && radio)
+      c.say(districts[priority]);
+    if (retryIn > 0 && (retryIn -= dt) <= 0 && !call) supply();
     if (age > 2 && age - dt <= 2 && radio) c.say(T.ammoS);
     if (truck < 780) {
       truck += dt * 108;
       for (let i = 0; i < 3; i++)
-        if (cities[i] && truck >= center(i) && truck - 108 * dt < center(i)) refill(i, 1);
+        if (cities[i] && truck >= center(i) && truck - 108 * dt < center(i))
+          refill(i, 1);
     }
     if (plane > -60) {
       plane -= dt * 131;
-      if (plane <= 360 && plane + dt * 131 > 360) spawn(360, 368, priority, false);
+      if (plane <= 360 && plane + dt * 131 > 360)
+        spawn(360, 368, priority, false);
       if (fields.some((f) => Math.hypot(f.x - plane, f.y - 368) < f.r + 17)) {
         plane = -100;
         const repair = cities.findIndex((a) => !a);
-        if (repair >= 0) {
+        if (repair >= 0 && (!radio || cargo)) {
           cities[repair] = 1;
           ammo[repair] = 2;
+          c.fx.popup(center(repair), 731, "+1", "#7dffda");
         } else points += 350;
         c.sfx("good");
       }
     }
-    if (!again && age > 4.1 && wave <= c.goal - 4 && !call) {
+    if (!again && age > 4.1 && wave <= c.goal - 4 && !call && retryIn <= 0) {
       again = true;
       supply();
     }
     const pattern = patterns[(level + wave) % 4];
     if (age >= next && sent < count) {
       const x = 62 + ((sent * 163 + wave * 271 + level * 49) % 602);
-      spawn(x, 213, wave === 4 ? priority : pattern[sent % 9], wave >= 2 && sent % 4 === 2);
+      const district =
+        wave !== 4
+          ? pattern[sent % 9]
+          : sent % 5 === 3
+            ? (priority + 1 + (Math.floor(sent / 5) % 2)) % 3
+            : priority;
+      spawn(x, 213, district, wave >= 2 && sent % 4 === 2);
       sent++;
-      next += sent % 3 === 0 ? 1.87 : 0.53;
+      next +=
+        wave === 4
+          ? sent % 4 === 0
+            ? 1.48
+            : 0.44
+          : sent % 3 === 0
+            ? 1.87
+            : 0.53;
     }
     for (const o of orbs) {
       o.t += dt;
@@ -248,7 +300,9 @@ export function skyline(c: GameCtx, radio = false) {
     retain(orbs, (o) => o.t < o.span);
     for (const f of fields) {
       f.life += dt;
-      f.r = (f.secondary ? 72 : f.station >= 0 ? 156 : 110) * Math.min(1, 0.1 + f.life * 3.8, 1.82 - f.life * 1.55);
+      f.r =
+        (f.secondary ? 72 : f.station >= 0 ? 156 : 110) *
+        Math.min(1, 0.1 + f.life * 3.8, 1.82 - f.life * 1.55);
     }
     retain(fields, (f) => f.r > 0);
     for (let j = stars.length - 1; j >= 0; j--) {
@@ -304,6 +358,18 @@ export function skyline(c: GameCtx, radio = false) {
     }
     retain(stars, (a) => !a.gone);
     if (sent === count && !stars.length && c.lives > 0) {
+      if (wave === 4) {
+        if (!cities[priority]) {
+          c.finish(false);
+          return;
+        }
+        if (radio && c.progress < c.goal) {
+          if (!call && retryIn <= 0) supply();
+          count += 3;
+          next = age + 0.85;
+          return;
+        }
+      }
       stock = ammo[0] + ammo[1] + ammo[2];
       clear = 2.95;
       tally = 0;
@@ -319,7 +385,12 @@ export function skyline(c: GameCtx, radio = false) {
     for (const a of stars) {
       if (a.y < 269 || a.y > 774) continue;
       if (orbs.some((b) => Math.hypot(b.tx - a.x, b.ty - a.y) < 185)) continue;
-      if (fields.some((f) => f.life < 0.72 && Math.hypot(a.x - f.x, a.y - f.y) < 115)) continue;
+      if (
+        fields.some(
+          (f) => f.life < 0.72 && Math.hypot(a.x - f.x, a.y - f.y) < 115,
+        )
+      )
+        continue;
       let best = Infinity,
         pad = -1;
       for (let j = 0; j < 3; j++) {
@@ -329,10 +400,12 @@ export function skyline(c: GameCtx, radio = false) {
           pad = j;
         }
       }
-      if (call && ammo[pads[call.options.indexOf(call.target)]]) pad = pads[call.options.indexOf(call.target)];
+      if (call && ammo[pads[call.options.indexOf(call.target)]])
+        pad = pads[call.options.indexOf(call.target)];
       if (pad < 0) return;
       if (chosen !== pad) choose(pad);
-      const t = Math.hypot(center(pad) - a.x, base - 48 - a.y) / (610 + a.vy) + 0.18;
+      const t =
+        Math.hypot(center(pad) - a.x, base - 48 - a.y) / (610 + a.vy) + 0.18;
       send({ x: a.x + t * a.vx, y: a.y + t * a.vy });
       return;
     }
@@ -351,13 +424,25 @@ export function skyline(c: GameCtx, radio = false) {
       g.fillRect(0, 258 + i * 42, 720, 614 - i * 42);
     }
     for (let j = 0; j < 113; j++)
-      oval(g, (j * 173) % 720, 220 + ((j * 47) % 540), (j % 3) + 1, (j % 3) + 1, "#ffe9bc77");
+      oval(
+        g,
+        (j * 173) % 720,
+        220 + ((j * 47) % 540),
+        (j % 3) + 1,
+        (j % 3) + 1,
+        "#ffe9bc77",
+      );
     oval(g, 568, 336, 69, 69, "#d6abb677");
     oval(g, 550, 314, 64, 68, "#211936");
     for (let j = 0; j < 3; j++) {
       const x = center(j);
       for (let i = 0; i < 7; i++) {
-        const h = cities[j] === 0 ? 14 + (i % 3) * 7 : cities[j] === 1 && i % 2 ? 24 : 51 + ((i * 53 + j * 29) % 84);
+        const h =
+          cities[j] === 0
+            ? 14 + (i % 3) * 7
+            : cities[j] === 1 && i % 2
+              ? 24
+              : 51 + ((i * 53 + j * 29) % 84);
         const xx = x - 103 + i * 30;
         slab(g, xx, 856 - h, 29, h, cities[j] ? "#37507c" : "#372641", 3);
         if (h > 26)
@@ -368,7 +453,14 @@ export function skyline(c: GameCtx, radio = false) {
       }
       slab(g, x - 87, 831, 174, 35, "#16172e");
       label(g, districts[j], x, 811, 21, j === priority ? "#ffe762" : "#fff");
-      label(g, ["×", "◆", "◆ ◆"][cities[j]], x, 847, 22, cities[j] ? "#ffda78" : "#ff645c");
+      label(
+        g,
+        ["×", "◆", "◆ ◆"][cities[j]],
+        x,
+        847,
+        22,
+        cities[j] ? "#ffda78" : "#ff645c",
+      );
     }
     for (const s of stars) {
       line(g, s.ox, s.oy, s.x, s.y, "#f18e684d", 4);
@@ -379,8 +471,30 @@ export function skyline(c: GameCtx, radio = false) {
       if (s.warn && s.split) label(g, T.powerRed, s.x, s.y + 42, 19);
       if (s.split) ring(g, s.x, s.y, 22, "#ee8bff");
     }
-    if (plane > -60) label(g, "✈️ + reparación", plane, 368, 23);
-    if (truck < 780) label(g, "🚚 " + T.ammoS, truck, 774, 22);
+    if (plane > -60) {
+      slab(g, plane - 42, 360, 90, 16, "#e6edff", 8);
+      line(g, plane - 12, 344, plane + 14, 368, "#8eafe0", 10);
+      line(g, plane - 12, 392, plane + 14, 368, "#8eafe0", 10);
+      line(g, plane + 27, 368, plane + 42, 349, "#ffa85f", 8);
+      if (cargo) c.item(g, cargo, "w2p", plane, 318, 58);
+      label(g, cargo ? cargo.es + " +" : "★", plane, 414, 19);
+    }
+    if (truck < 780) {
+      slab(g, truck - 48, 744, 67, 36, "#148b92", 7);
+      slab(g, truck + 19, 754, 24, 26, "#ff9340", 5);
+      for (let j = -1; j <= 1; j += 2) {
+        oval(g, truck + j * 26, 781, 9, 9, "#131d34");
+        oval(g, truck + j * 26, 781, 4, 4, "#abe8fc");
+      }
+      label(g, T.ammoS, truck - 14, 763, 14);
+    }
+    if (wave === 4) {
+      const u = center(priority);
+      ring(g, u, 765, 43 + 6 * Math.sin(7 * age), "#ffcf5b", 0.85);
+      label(g, "▼ " + districts[priority], u, 704, 21, "#ffda64");
+      slab(g, 115, 258, 490, 8, "#122035", 4);
+      slab(g, 115, 258, (490 * sent) / count, 8, "#ff9663", 4);
+    }
     label(g, districts[priority] + "   ★ " + points, 360, 236, 21);
     for (const o of orbs) {
       line(g, o.ox, o.oy, o.x, o.y, "#70fbff88", 4);
@@ -400,24 +514,54 @@ export function skyline(c: GameCtx, radio = false) {
     label(g, "× " + combo, 608, 187);
     for (let j = 0; j < 3; j++) {
       const x = center(j);
-      glass(g, x - 114, 876, 228, 114, !ammo[j] ? "#2b2544" : j === chosen ? "#196676" : "#33345c");
+      glass(
+        g,
+        x - 114,
+        876,
+        228,
+        114,
+        !ammo[j] ? "#2b2544" : j === chosen ? "#196676" : "#33345c",
+      );
       const w = call?.options[pads.indexOf(j)];
-      if (w && call) c.item(g, w, call.mode, x - 49, 919, 70, { hl: +(c.hintOn && call.target === w) });
-      label(g, String.fromCharCode(65 + j) + "  " + ammo[j], x + (w ? 45 : 0), 919, 30);
-      for (let k = 0; k < Math.min(9, ammo[j]); k++) slab(g, x - 85 + k * 19, 954, 15, 12, "#80fffa");
+      if (w && call)
+        c.item(g, w, call.mode, x - 49, 919, 70, {
+          hl: +(c.hintOn && call.target === w),
+        });
+      label(
+        g,
+        String.fromCharCode(65 + j) + "  " + ammo[j],
+        x + (w ? 45 : 0),
+        919,
+        30,
+      );
+      for (let k = 0; k < Math.min(9, ammo[j]); k++)
+        slab(g, x - 85 + k * 19, 954, 15, 12, "#80fffa");
     }
     if (aim.y >= 873) ring(g, aim.x, aim.y, 23, "#ffe687");
     if (clear) {
       slab(g, 91, 392, 538, 148, "#131830");
       label(g, "WAVE " + wave + " CLEAR", 360, 436, 33);
-      label(g, cities.filter(Boolean).length + " DISTRICTS   •   " + stock + " LEFT", 360, 493, 24, "#ffdb8d");
+      label(
+        g,
+        cities.filter(Boolean).length + " DISTRICTS   •   " + stock + " LEFT",
+        360,
+        493,
+        24,
+        "#ffdb8d",
+      );
     }
   }
-  onSurge(c, () => { for(let j=0;j<3;j++) if(cities[j]) ammo[j]=Math.max(ammo[j],6); });
+  onSurge(c, () => {
+    for (let j = 0; j < 3; j++) if (cities[j]) ammo[j] = Math.max(ammo[j], 6);
+  });
   return {
     draw,
     update,
     solve: pilot,
+    hint() {
+      c.hintOn = true;
+      c.assisted = true;
+    },
     act() {
       if (aim.y >= 873) choose(Math.floor(aim.x / 240));
       else send(aim);
@@ -429,6 +573,14 @@ export function skyline(c: GameCtx, radio = false) {
     },
     dbg: () => ({
       wave,
+      priority,
+      count,
+      sent,
+      stopped,
+      points,
+      truck,
+      plane,
+      cargo,
       cities,
       ammo,
       chosen,
