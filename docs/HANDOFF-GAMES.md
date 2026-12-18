@@ -120,7 +120,7 @@ The [mission and mode table](REVIEW-A-GAMES-UPGRADES.md) supersedes the first re
 
 **15-game review · games-b-review · 15 December**
 
-The transferred games aventura, carrera, deletrea, frases, parejas, conecta, bandejas, bloques, columnas, pildoras, gemas, burbujas, barriles, tuberias and comando have individual results in the [review report](REVIEW-A-GAMES-REPORT.md). This checkout retains all 55 registry positions. The prior integration snapshot lacked the later local arcade pass. Its restoration is a separate commit. Keep the browser results distinct from hands-on acceptance.
+The transferred games aventura, carrera, deletrea, frases, parejas, conecta, bandejas, bloques, columnas, pildoras, gemas, burbujas, barriles, tuberias and comando have individual results in the [review report](REVIEW-A-GAMES-REPORT.md). Frases now carries paired crates on a moving crane. Both browsers cleared ten missions by stacking the first pair. The real-time bot finished 11/11 in 44 seconds. This checkout retains all 55 registry positions. The prior integration snapshot lacked the later local arcade pass. Its restoration is a separate commit. Keep the browser results distinct from hands-on acceptance.
 
 **2026-12-15 · games-b** — 15 new games and 25 upgrades. Existing registry positions are unchanged because mission packs depend on the index. The two original failures count once each in the 25.
 

@@ -213,6 +213,39 @@ export function rescue(c: GameCtx, legacy: Word[]): Scene {
     avoided = 0,
     roadReady = false;
   let stackCount = 0;
+  let upper: Crate | undefined,
+    lower: Crate | undefined,
+    lift = 0;
+  function crane(g: G, a: Crate, b: Crate) {
+    const travel = clamp((lift - 0.17) / 0.56, 0, 1);
+    const t = travel * travel * (3 - 2 * travel);
+    const split = clamp((lift - 0.73) / 0.27, 0, 1);
+    const first = slotX(placed.length),
+      second = slotX(placed.length + 1);
+    const center =
+      b.x + ((first + second) / 2 - b.x) * t + Math.sin(t * Math.PI * 2) * 17;
+    const y = b.y + (659 - b.y) * t;
+    slab(g, 17, 566, 686, 8, "#75adc3", 3);
+    slab(g, center - 41, 562, 82, 17, gold, 4);
+    for (let i = -1; i <= 1; i += 2)
+      line(g, center + 28 * i, 577, center + 35 * i, y - 53, gold, 4);
+    for (let i = 0; i < 2; i++) {
+      const x = center + ((i ? second : first) - center) * split;
+      const h = 599 + (y - 599 + (i ? 23 : -23)) * (1 - split);
+      const width = 150 + (Math.min(148, 640 / words.length) - 150) * split;
+      slab(g, x - width / 2, h - 22, width, 44, "#633a26", 6);
+      slab(
+        g,
+        x - width / 2 + 3,
+        h - 20,
+        width - 6,
+        36,
+        i ? "#985124" : "#145778",
+        4,
+      );
+      label(g, i ? b.word.es : a.word.es, x, h, 23, "#fff", width - 12);
+    }
+  }
   const drivingNow = () => road() && !(stage === 2 && agents === c.goal - 5);
   function dodge() {
     if (dodgeTime > 0) return;
@@ -583,6 +616,25 @@ export function rescue(c: GameCtx, legacy: Word[]): Scene {
   }
   spawn();
   function advance(dt: number) {
+    if (upper && lower && !c.over) {
+      lift += dt / 0.94;
+      if (lift >= 1) {
+        const a = upper,
+          b = lower;
+        upper = lower = undefined;
+        load(a);
+        if (stage === 0 && repair < 0 && !c.over) {
+          load(b);
+          if (b.slot >= 0) {
+            stackCount++;
+            c.extraCoins++;
+            inFlight = 0;
+            c.fx.burst(slotX(b.slot), 600, gold, 24);
+            c.fx.popup(slotX(b.slot), 599, "×2   +1", gold);
+          }
+        }
+      }
+    }
     time += dt;
     elapsed += dt;
     cool -= dt;
@@ -1026,7 +1078,9 @@ export function rescue(c: GameCtx, legacy: Word[]): Scene {
                     ? ph.es
                     : road()
                       ? "Build the order to drive"
-                      : "Load words in order • tune green for armor";
+                      : upper
+                        ? "Crane • tune green to hide from patrol"
+                        : "Stack next two words • tune green for armor";
     slab(g, 17, 521, 686, 45, stage === 3 ? "#9b283f" : "#183653", 9);
     label(g, info, 360, 543, 23, stage === 1 ? gold : "#fff", 660);
     if (stage === 0 && (op === "clue" || op === "night" || op === "agent")) {
@@ -1077,7 +1131,7 @@ export function rescue(c: GameCtx, legacy: Word[]): Scene {
         );
       if (stage === 0 || stage === 3)
         for (const a of crates) {
-          if (a.slot >= 0 || a === drop) continue;
+          if (a.slot >= 0 || a === drop || a === upper || a === lower) continue;
           crate(g, a, a.x + (a.shake > 0 ? Math.sin(time * 66) * 10 : 0), a.y);
         }
       if (inFlight > 0 && placed.length) {
@@ -1089,6 +1143,7 @@ export function rescue(c: GameCtx, legacy: Word[]): Scene {
         slab(g, xx - 55, yy - 19, 110, 38, "#c6783e", 6);
         label(g, box.word.es, xx, yy, 21, "#fff", 102);
       }
+      if (upper && lower) crane(g, upper, lower);
       if (drop) {
         line(g, dragX, 573, dragX, dragY - 40, gold, 5);
         slab(g, dragX - 49, dragY - 49, 98, 18, "#2a91ab", 6);
@@ -1181,7 +1236,7 @@ export function rescue(c: GameCtx, legacy: Word[]): Scene {
     draw: show,
     hint,
     down(p) {
-      if (c.over || stage > 1) return;
+      if (c.over || stage > 1 || (upper && !(p.y >= 884 && p.x < 515))) return;
       if (p.y >= 884) {
         if (p.x < 515) tune(p.x);
         else if (p.x < 607) listen();
@@ -1308,13 +1363,11 @@ export function rescue(c: GameCtx, legacy: Word[]): Scene {
           a.word.es === words[placed.length] &&
           b.word.es === words[placed.length + 1]
         ) {
-          load(a);
-          if (stage === 0 && repair < 0) {
-            load(b);
-            stackCount++;
-            c.extraCoins++;
-            c.fx.popup(b.x, b.y, "×2   +1", gold);
-          }
+          stopMic();
+          upper = a;
+          lower = b;
+          lift = 0;
+          c.sfx("flip");
         } else {
           const x = a.x,
             y = a.y;
@@ -1328,7 +1381,7 @@ export function rescue(c: GameCtx, legacy: Word[]): Scene {
     },
     act: dodge,
     solve() {
-      if (stage > 1 || cool > 0) return;
+      if (stage > 1 || cool > 0 || upper) return;
       if (stage === 1) return port.solve();
       if (roadReady && roadTime > 4.65 && dodgeTime <= 0)
         return { x: hero, y: 443 };
@@ -1363,6 +1416,7 @@ export function rescue(c: GameCtx, legacy: Word[]): Scene {
       dailyScore,
       team,
       stackCount,
+      lifting: !!upper,
       roadReady,
       avoided,
       runner,

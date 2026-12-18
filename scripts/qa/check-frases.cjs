@@ -86,7 +86,37 @@ async function mission(level) {
       check(debug().evaded, "answer diversion");
       evaded = true;
     }
-    for (const w of order.split(" ")) {
+    const sequence = order.split(" ");
+    if (n === 0 && sequence.length >= 2 && sequence[0] !== sequence[1]) {
+      const [start, end] = sequence.map((w) =>
+        debug().crates.find((a) => a[2] === w),
+      );
+      const from = { x: start[0], y: start[1] },
+        to = { x: end[0], y: end[1] };
+      Object.assign(c.ptr, from, { down: true });
+      s.down(from);
+      s.move(to);
+      c.ptr.down = false;
+      s.up(to);
+      delay(35);
+      check(debug().lifting && !debug().placed, "suspended pair");
+      snap("crane");
+      until(() => !debug().lifting);
+      check(debug().placed === 2 && debug().stackCount === 1, "delivered pair");
+      delay(32);
+      sequence.splice(0, 2);
+      if (debug().repair >= 0) {
+        const index = debug().repair;
+        tap(
+          360 +
+            (index - (sequence.length + 1) / 2) *
+              Math.min(150, 656 / (sequence.length + 2)),
+          600,
+        );
+        sabotage++;
+      }
+    }
+    for (const w of sequence) {
       const a = debug().crates.find((u) => u[3] === -1 && u[2] === w);
       check(!!a, "missing crate");
       tap(a[0], a[1]);
@@ -170,12 +200,62 @@ async function interactions() {
     .order.split(" ")
     .map((w) => s.dbg().crates.find((t) => t[2] === w));
   drag(a[0], a[1], b[0], b[1]);
-  check(s.dbg().placed === 2 && s.dbg().stackCount === 1, "crane stack");
+  tick(30);
+  check(
+    s.dbg().lifting && !s.dbg().placed && !s.solve(),
+    "hold until crane lands",
+  );
+  drag(a[0], a[1]);
+  drag(300, 342);
+  check(
+    s.dbg().lifting && !s.dbg().placed && !c.wrong,
+    "ignore taps in flight",
+  );
+  s.draw(q.engine.g);
+  for (let i = 0; i < 120 && s.dbg().lifting; i++) tick(1);
+  check(
+    !s.dbg().lifting && s.dbg().placed === 2 && s.dbg().stackCount === 1,
+    "crane stack",
+  );
   tick(600);
   check(s.dbg().intercepted === false && s.dbg().alarm > 0, "alarm");
   const w = c.wrong;
   for (let i = 0; i < 2200 && c.lives === 3; i++) tick(1);
-  check(c.wrong === w && c.lives === 2 && c.progress === 0, "patrol damage without grading");
+  check(
+    c.wrong === w && c.lives === 2 && c.progress === 0,
+    "patrol damage without grading",
+  );
+  load();
+  const sentence = s.dbg().order;
+  const [firstBox, secondBox] = sentence
+    .split(" ")
+    .map((w) => s.dbg().crates.find((t) => t[2] === w));
+  drag(firstBox[0], firstBox[1], 510, 599);
+  check(
+    s.dbg().jammed && c.wrong === 1 && c.lives === 2 && !c.progress,
+    "first word in last slot",
+  );
+  tick(210);
+  check(
+    s.dbg().order === sentence && !s.dbg().jammed && !s.dbg().placed,
+    "unjam same order",
+  );
+  const coins = c.extraCoins;
+  drag(firstBox[0], firstBox[1], secondBox[0], secondBox[1]);
+  tick(20);
+  drag(s.dbg().radio, 922);
+  check(
+    s.dbg().lifting && s.dbg().tuned && c.extraCoins === coins,
+    "tune in flight",
+  );
+  tick(120);
+  check(
+    c.extraCoins === coins + 1 &&
+      !c.progress &&
+      c.wrong === 1 &&
+      s.dbg().placed === 2,
+    "one landing bonus without phrase credit",
+  );
   // Stub recognition callbacks, with no user microphone or external recognition service.
   Object.defineProperty(window, "SpeechRecognition", {
     configurable: true,
@@ -203,6 +283,11 @@ async function interactions() {
     drag(560, 915);
     drag(560, 915);
     send(order);
+    if (s.dbg().stage === 1) {
+      check(c.progress === 0, "speech cannot skip the harbor");
+      drag([124, 354, 594][s.dbg().port.goal], 651);
+      for (let i = 0; i < 600 && s.dbg().stage === 1; i++) tick(1);
+    }
     check(c.progress === 1 && s.dbg().dailyScore > 0, "daily");
     return JSON.stringify([order, crates, s.dbg().streak]);
   };

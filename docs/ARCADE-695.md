@@ -572,7 +572,7 @@ Each row refers to the batch size and original item number in the owner’s thre
 | 150 | 2 | Not located | Negation makes the forbidden switch hazardous. |
 | 150 | 3 | Partial | Static and tuning affect dispatch. Tuning can restore armor. |
 | 150 | 4 | Not located | The lamp grants cloak and the bridge order changes the crossing. |
-| 150 | 5 | Not located | Stacked crates constrain selection and loading. |
+| 150 | 5 | Not located | Drag the next word onto its successor to hoist both and earn a coin on landing. Other pairs swap positions. Patrols and radio tuning stay live. A wrong belt slot jams the line. The crane follows an automatic path. |
 | 150 | 6 | Not located | The guard asks a question before the reply. |
 | 150 | 7 | Core found | Sabotage creates an order repair. |
 | 150 | 8 | Partial | A timed rival builds a competing transmission. Clean orders can steal the next verb. |

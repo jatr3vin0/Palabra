@@ -934,3 +934,11 @@ List 225 items 3, 4 and 11 and list 150 item 4. Towns with a required river deck
 The first touch probe hit the power button over the top control. The bridge button now occupies the right end of the bottom panel. Direct touch probes covered breaking, spending and removing bridges, preserving the lower cable, repairing the fixed crossing, and finishing all 138 town visits in the two lamp campaigns across all levels. The browser suite passed all 206 scenarios. All 1,104 layout checks and 60 campaign attempts passed.
 
 The final offline preview wired the first 12 pairs in each of three viewports. The real-time bot finished 28/28 in 70 seconds with all three lives and no page errors.
+
+## Frases · crane delivery and alarm recovery
+
+Batch 150 item 5. Drag Abre onto la in the opening order. Follow the two hanging crates across the rail. Tuning green still hides you from the patrol. A successful landing banks one coin. You still need puerta to earn the phrase. The trolley steers automatically. Single taps, position swaps and ordinary belt drops remain available. No new recordings or changes to the vocabulary.
+
+- Chromium and WebKit each cleared all ten missions with the first pair hoisted. The checks capture the suspended pair, ignore extra taps, tune during travel, verify one coin on landing and check that the right word dropped into the last slot costs one life and retries the same sentence. Patrol damage leaves grading alone.
+- The old daily test assumed speech would always finish the order. On a switch mission it now checks for zero premature credit and walks to the target. Recognition callbacks are simulated. Microphone accuracy still needs device testing.
+- All 60 campaign runs finished with 768 total Spanish credits, no incorrect submissions and guardian completion. Level one took 41–42 simulated seconds. The fresh real-time bot finished 11/11 in 44 seconds with three lives and no page errors. Offline desktop, portrait and landscape checks each finished the opening sentence and opened level ten.
