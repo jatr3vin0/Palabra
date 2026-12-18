@@ -10,6 +10,7 @@ import { horizon } from "./horizons";
 import { glass, line, oval, slab, type G } from "./field";
 import {
   templeDeck,
+  powerWords,
   chambers,
   chamberCall,
   letters,
@@ -91,15 +92,18 @@ type Stone = {
 function runner() {
   return { x: 360, y: floor, vy: 0, vx: 0, ground: true, stand: -1, face: 1 };
 }
-const available = [
-  "agua",
-  "fuego",
-  "puente",
-  "luz",
-  "llave",
-  "hielo",
-  "viento",
-];
+const spellTip: Record<string, string> = {
+  agua: "Float on the water",
+  fuego: "Light the torches • dodge the jets",
+  puente: "Cross the bridge with two light letters",
+  luz: "Keep dark rooms lit",
+  llave: "Open the vault • +4",
+  hielo: "Slide on ice",
+  viento: "Run with the wind",
+  roca: "Stone armor • block one trap",
+  sol: "Deliver in sunlight • +2",
+  luna: "Float down • slow the rising tide",
+};
 type TempleContext = GameCtx & { say(text: string, side?: -1 | 1): void };
 export function temple(c: TempleContext, look: Look): Scene {
   const chapter = stageIndex(c),
@@ -138,6 +142,13 @@ export function temple(c: TempleContext, look: Look): Scene {
     rank = 0,
     perfect = false;
   let spell = "",
+    armor = false,
+    breaks = 0,
+    sun = 0,
+    sunCoins = 0,
+    sunFront = 0,
+    gliding = false,
+    echoLock = 0,
     vault = false,
     vaultOpen = false,
     shortcut = false,
@@ -552,7 +563,7 @@ export function temple(c: TempleContext, look: Look): Scene {
       (statues && (part + chapter + stage + (stage >> 2)) % 2 === 0);
     shaft = !boss && !statues && (kind === 3 || chapter === 3 || chapter === 8);
     water = spell === "agua" || (!boss && !statues && kind === 1);
-    night = !lit && !boss && (kind === 5 || chapter === 5);
+    night = spell !== "sol" && !lit && !boss && (kind === 5 || chapter === 5);
     bridge =
       !boss && !statues && (spell === "puente" || kind === 2 || chapter === 6);
     echo =
@@ -622,6 +633,11 @@ export function temple(c: TempleContext, look: Look): Scene {
     stoneX = -60;
     stoneY = floor;
     vaultOpen = false;
+    armor = spell === "roca";
+    sun = spell === "sol" ? 2.4 : 0;
+    sunFront = 0;
+    gliding = false;
+    echoLock = 0;
     invincible = 1.4;
     grace = 1.2;
     perfect = false;
@@ -654,8 +670,24 @@ export function temple(c: TempleContext, look: Look): Scene {
   function lightUp() {
     bonusTime = 3;
   }
-  function lose(x: number, y: number) {
-    if (invincible > 0 || boost > 0 || exit > 0 || over()) return;
+  function lose(x: number, y: number, fork = false) {
+    if (exit > 0 || over() || (!fork && (invincible > 0 || boost > 0))) return;
+    // Stone withstands a physical impact. A rejected letter or a deliberate
+    // wrong fork still carries its own cost and never consumes the armor.
+    if (armor && !fork) {
+      armor = false;
+      breaks++;
+      invincible = 2;
+      stoneX = -160;
+      chaser = -1;
+      shake = 0.38;
+      pressure = Math.max(0, pressure - 0.22);
+      c.fx.burst(x, y - 32, "#9fe6ff", 65);
+      c.fx.burst(x, y - 32, gold, 28);
+      c.sfx("win");
+      tell("roca  •  Impact blocked", 1.6);
+      return;
+    }
     hits++;
     c.hurt(x, y);
     invincible = 2.6;
@@ -683,7 +715,7 @@ export function temple(c: TempleContext, look: Look): Scene {
       saySoon(countNames[streak - 1] || T.pairExcellent, 0.82);
     } else c.say(w.es);
     spell =
-      available.find(
+      powerWords.find(
         (k) => word === k || word === "la" + k || word === "el" + k,
       ) || "";
     if (spell === "luz" || spell === "fuego") lit = true;
@@ -702,7 +734,8 @@ export function temple(c: TempleContext, look: Look): Scene {
     }
     c.fx.confetti(720);
     c.sfx("win");
-    c.answer(true, door, 441, w);
+    // Strike the hinge, leaving the grade and the next-room power readable.
+    c.answer(true, 97, 440, w);
     if (boss) deck.finish();
     exit = boss ? 2.4 : 2.8;
     tell("+" + reward, 1.5);
@@ -741,6 +774,17 @@ export function temple(c: TempleContext, look: Look): Scene {
     if (t.ch !== expected()) {
       reject(t);
       return;
+    }
+    if (spell === "sol") {
+      // Earn the pulse once for each new slot. A boss repair cannot farm it.
+      if (sun > 0 && filled >= sunFront) {
+        c.extraCoins += 2;
+        sunCoins += 2;
+        c.fx.burst(door, 417, gold, 44);
+        c.fx.popup(door, 395, "sol +2", gold);
+      }
+      sunFront = Math.max(sunFront, filled + 1);
+      sun = 2.4;
     }
     t.used = true;
     filled++;
@@ -906,7 +950,9 @@ export function temple(c: TempleContext, look: Look): Scene {
   }
   function selectEcho(side: number) {
     if (side !== echo) {
-      lose(side ? 582 : 136, 610);
+      if (echoLock > 0) return;
+      echoLock = 1.1;
+      lose(side ? 582 : 136, 610, true);
       pressure += 0.055;
       shake = 0.45;
       echoTime = 1.35;
@@ -1120,7 +1166,8 @@ export function temple(c: TempleContext, look: Look): Scene {
     if (p.ground && target >= 0 && tiles[target].spawn <= 0)
       hop(cargo >= 0 || tiles[target].y < 600 ? 1 : 0.12);
     const old = p.y;
-    const gravity = water ? 2100 : 2350;
+    gliding = spell === "luna" && !p.ground && p.vy >= 0;
+    const gravity = gliding ? 1370 : water ? 2100 : 2350;
     if (!p.ground) {
       p.vy += dt * gravity;
       p.y += dt * p.vy;
@@ -1143,6 +1190,7 @@ export function temple(c: TempleContext, look: Look): Scene {
           if (i === target) {
             if (
               trapIndex === i &&
+              !sun &&
               hazard > 2.9 &&
               hazard < 3.55 &&
               boost <= 0 &&
@@ -1188,7 +1236,8 @@ export function temple(c: TempleContext, look: Look): Scene {
         ? 1.75
         : 1) * (vault ? 1.32 : 1);
     pressure +=
-      (dt * rate) / ((statues ? 23 : 15) + 2.45 * word.length - chapter * 0.46);
+      (dt * rate * (spell === "luna" ? 0.55 : 1)) /
+      ((statues ? 23 : 15) + 2.45 * word.length - chapter * 0.46);
     if (pressure > 0.27 && !warning) {
       warning = -1;
       c.say(T.templeRun);
@@ -1307,6 +1356,7 @@ export function temple(c: TempleContext, look: Look): Scene {
   function update(dt: number) {
     if (lobby || over()) return;
     notice -= dt;
+    echoLock = Math.max(0, echoLock - dt);
     invincible -= dt;
     shake -= dt;
     drop -= dt;
@@ -1360,6 +1410,7 @@ export function temple(c: TempleContext, look: Look): Scene {
       }
       return;
     }
+    sun = Math.max(0, sun - dt);
     for (const t of tiles) {
       t.drop = Math.max(0, t.drop - dt);
       t.spawn = Math.max(0, t.spawn - dt);
@@ -1661,6 +1712,15 @@ export function temple(c: TempleContext, look: Look): Scene {
         (stationary > 1.2 && word.slice(filled, end).includes(t.ch));
       const hidden =
         night && Math.abs(t.x - p.x) > 182 && !glow && bonusTime <= 0;
+      if (sun > 0 && t.ch === expected()) {
+        g.fillStyle = "#ffda5144";
+        g.beginPath();
+        g.moveTo(360, 356);
+        g.lineTo(t.x - 38, y - 20);
+        g.lineTo(t.x + 38, y - 20);
+        g.fill();
+        oval(g, t.x, y - 40, 50, 51, "#ffcc6466");
+      }
       if (glow) oval(g, t.x, y - 40, 48 + 3 * bob, 47, "#afffec66");
       block(
         g,
@@ -1671,7 +1731,7 @@ export function temple(c: TempleContext, look: Look): Scene {
         glow ? mint : hidden ? "#69557d" : gold,
       );
       if (t.heavy) label(g, T.templeHeavy, t.x, y + 16, 17, white, 91);
-      if (hazard > 2.1 && trapIndex === i && boost <= 0) {
+      if (hazard > 2.1 && trapIndex === i && boost <= 0 && !sun) {
         label(
           g,
           hazard > 2.9 ? "¡fuego!" : "¡calor!",
@@ -1873,6 +1933,28 @@ export function temple(c: TempleContext, look: Look): Scene {
       person(g, other.x, other.y, 0.61, look, c.t);
       g.restore();
     }
+    if (armor && !exit) {
+      const y = p.y - (statues ? 25 : 50);
+      oval(g, p.x, y, 45, 59, "#8ddcfe29");
+      for (let i = 0; i < 6; i++) {
+        const a = (i * Math.PI) / 3 + c.t * 2.4,
+          x = p.x + Math.cos(a) * 46,
+          h = y + Math.sin(a) * 57;
+        g.save();
+        g.translate(x, h);
+        g.rotate(a);
+        slab(g, -9, -14, 18, 28, "#314465", 5);
+        slab(g, -8, -13, 12, 22, "#7c99ba", 4);
+        slab(g, -8, -11, 4, 14, "#cff7ff", 2);
+        g.restore();
+      }
+    }
+    if (gliding && !statues && !exit) {
+      for (let i = 0; i < 5; i++) {
+        const y = p.y + 14 + i * 9;
+        oval(g, p.x + Math.sin(c.t * 5 + i) * 23, y, 5 - i * 0.6, 3, "#abedff");
+      }
+    }
     if (invincible <= 0 || Math.sin(c.t * 26) > -0.5) {
       person(
         g,
@@ -1973,6 +2055,38 @@ export function temple(c: TempleContext, look: Look): Scene {
       gold,
       173,
     );
+    if (!exit && (spell === "sol" || spell === "luna" || armor)) {
+      const moon = spell === "luna",
+        x = 544,
+        y = 216;
+      slab(g, 521, 187, 169, 61, ink, 12);
+      if (moon) {
+        oval(g, x, y, 18, 18, "#bceaff");
+        oval(g, x + 8, y - 5, 15, 15, ink);
+      } else if (armor) {
+        slab(g, x - 15, y - 15, 30, 30, "#87bbd7", 7);
+        slab(g, x - 11, y - 12, 16, 12, "#e3fcff", 4);
+      } else {
+        for (let i = 0; i < 8; i++) {
+          const a = c.t + (i * Math.PI) / 4;
+          line(
+            g,
+            x + Math.cos(a) * 14,
+            y + Math.sin(a) * 14,
+            x + Math.cos(a) * 20,
+            y + Math.sin(a) * 20,
+            gold,
+            3,
+          );
+        }
+        oval(g, x, y, 12, 12, sun > 0 ? gold : bronze);
+      }
+      label(g, spell, 620, 210, 22, white, 103);
+      if (spell === "sol") {
+        slab(g, 572, 229, 95, 6, bronze, 3);
+        if (sun > 0) slab(g, 572, 229, (95 * sun) / 2.4, 6, gold, 3);
+      } else label(g, moon ? "↓ 55%" : "×1", 620, 233, 17, mint);
+    }
     slab(g, 19, 849, 682, 13, ink, 6);
     slab(
       g,
@@ -2047,6 +2161,9 @@ export function temple(c: TempleContext, look: Look): Scene {
     }
     if (exit > 0) {
       slab(g, 41, 402, 638, 397, ink, 31);
+      g.strokeStyle = rank === 2 ? gold : mint;
+      g.lineWidth = 4;
+      g.stroke();
       label(g, gradeNames[rank], 360, 463, 47, gold);
       label(g, w.es + "   •   " + w.en, 360, 528, 29, white, 564);
       label(
@@ -2060,6 +2177,7 @@ export function temple(c: TempleContext, look: Look): Scene {
         mint,
       );
       if (!boss) {
+        if (spell) label(g, spellTip[spell], 360, 759, 22, gold, 560);
         slab(g, 85, 634, 336, 102, "#227168", 17);
         label(g, "Salir   ›", 253, 685, 31);
         slab(g, 447, 634, 190, 102, vaultOpen ? "#fbb950" : "#483946", 17);
@@ -2137,6 +2255,12 @@ export function temple(c: TempleContext, look: Look): Scene {
       vault,
       vaultOpen,
       spell,
+      armor,
+      breaks,
+      sun,
+      sunCoins,
+      gliding,
+      echoLock,
       pressure,
       stoneX,
       shake,

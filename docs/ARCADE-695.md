@@ -469,14 +469,14 @@ Each row refers to the batch size and original item number in the owner’s thre
 | 225 | 9 | Partial | Correct blocks lower the pursuer's bars. Word completion bursts the guard and grants coins. The pit can remove it earlier. |
 | 225 | 10 | Partial | Tap a second light letter to stack it. The bridge sags twice as far as under a single light letter. A pesado block travels alone. Deliver each letter separately in order. |
 | 225 | 11 | Core found | Nearby tiles remain readable in darkness. Luz persists through the rest of this run. |
-| 225 | 12 | Not located | The repeated word and hint favor the correct corridor. Measured left and right channel energy on both browsers. Direction rings remain for mono speakers. A wrong fork costs health and retains the choice. |
+| 225 | 12 | Not located | Stereo clues and rings mark the safe fork. A wrong corridor now triggers the hazard even with temporary room immunity. Rapid repeat taps cost only once. The same word and choices remain until recovery. |
 | 225 | 13 | Partial | Falling blocks target the player. The stone face cracks per letter and changes its attack between cycles. |
 | 225 | 14 | Core found | Time target per word, relics and treasure access for performance. Unlocks last for this run. |
 | 225 | 15 | Partial | Two players share one device, switching between vowels and consonants. Relay checks complete runs with switches. |
 | 150 | 1 | Partial | Tap or jump onto a stone and return it. Letter names are requested on pickup. Preview checks actual audio output on the opening word. |
 | 150 | 2 | Partial | Rising hazards speed up with decoys. The chamber issues spoken urgency warnings. |
 | 150 | 3 | Core found | A mimic grows legs. Waiting prompts a word repeat and a clue. Narrator playback is at normal speed. |
-| 150 | 4 | Not located | Matching vocabulary powers affect subsequent chambers, including light, flotation and assembling planks. Other words open the gate. |
+| 150 | 4 | Not located | All ten featured spells have effects. Agua floats, puente builds a crossing, luz lights the route, fuego lights torches and starts jets, hielo changes traction, viento boosts pace, llave opens the vault, roca blocks one physical hit, sol rewards fast deliveries and luna slows falls and pressure. Other words unlock the next room. |
 | 150 | 5 | Partial | Nine-letter words span three chambers. Recorded syllables apply to curated words. Other long words use unvoiced chunks. Hazards rotate by chamber. |
 | 150 | 6 | Not located | The player must reach the pushing side on an 8 by 8 floor. Swipe or use four arrows. Ice slides to a stop strip. Belts roll stones back. The armored patrol can return a displaced letter. The gate calls the next Spanish letter. Wrong delivery costs a life. Reset keeps completed letters. An unbroken chamber pays two coins. |
 | 150 | 7 | Core found | Perfect runs pause pressure, grant acceleration and unlock a single rope delivery in eligible rooms. Streak speech may be cut short by fast exits. |

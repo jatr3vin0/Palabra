@@ -374,6 +374,12 @@ All 20 baseline browser clears passed, yet the player only selected a tile. The 
 
 The reference is an original side-view temple escape built around the existing spelling game. The essential decisions are which ledge to jump to, when to carry a block across a hazardous floor and when to leave a safe route for treasure. A wrong delivery must physically rebound and reopen the same slot. A fall should cost health without grading spelling. The last door should fight back. Timing, room geometry, collecting and competing against a previous run should remain engaging even when the spelling is already known.
 
+### Deletrea word powers and echo recovery
+
+The deck and spell resolver now share a list of ten words. Roca grants one stone shell against physical hazards. Sol lights the target, protects its landing from jets and pays two coins for a timely delivery. Repaired boss slots cannot pay twice. Luna eases descent and reduces pressure growth to 55%. A wrong echo fork now costs health even on room entry, repeats briefly lock out and the right route remains open. The compact lock ribbon leaves both exits readable. The preview now embeds viento. No new spoken lines.
+
+Chromium and WebKit completed 284 scenarios covering normal runs, mistakes, local relay, daily ghosts, hazards, throws, floor puzzles, powers and forks. Twenty further checks used an isolated unlocked pool to earn all ten featured powers by touch and inspect the next chamber. The stone test took two impacts, the sun test checked payment and expiry, and the moon test measured descent. The shared ribbon regression covered 17 market checks and 120 campaign runs across Deletrea and Bandejas. Their regular bots finished 8/8 and 36/36 with no page errors. The preview audio check now covers 1,007 distinct lines including the letter and streak tables. Device pronunciation remains unverified.
+
 ### Deletrea • temple escape
 
 Replaced the automatic round trip with steerable jumps, pickups and a separate return or throw. Added sinking edges, weighted bridge crossings, timed flames, water, light, echo forks, statue tracks, pursuing mimics, individual vault runs, a vowel/consonant relay and a daily ghost with an unlockable torch. The stone face spits letters and aims blocks and breath attacks. It can heal within the current syllable. Retained the expedition guardian after the temple and left shared progression unchanged.

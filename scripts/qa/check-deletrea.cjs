@@ -18,6 +18,19 @@ async function scenario({ level, mode, names }) {
   q.closeAll();
   Object.assign(q.save(), { gender: "boy", stage: 2 });
   let pack;
+  if (mode === "elements") {
+    // Borrow the unlocked pool for each chapter's featured word only.
+    const save = q.save(),
+      route = save.route;
+    try {
+      save.route = 8;
+      q.play("deletrea", undefined, undefined, level);
+      pack = q.session().pool();
+      q.closeAll();
+    } finally {
+      save.route = route;
+    }
+  }
   if (mode === "small") {
     q.play("deletrea", undefined, undefined, level);
     pack = q.session().pool().slice(0, 5);
@@ -54,7 +67,15 @@ async function scenario({ level, mode, names }) {
   canvas.setPointerCapture = () => {};
   function snap(id) {
     if (
-      (!["floor", "carry", "catch", "bonus"].includes(mode) &&
+      (![
+        "floor",
+        "carry",
+        "catch",
+        "bonus",
+        "spell",
+        "fork",
+        "elements",
+      ].includes(mode) &&
         ![1, 6, 10].includes(level)) ||
       shots[id]
     )
@@ -174,6 +195,139 @@ async function scenario({ level, mode, names }) {
   for (let f = 0; f < 10000; f++) {
     const a = d();
     if (c.over) break;
+    if (mode === "elements") {
+      const power = [
+        "agua",
+        "puente",
+        "luz",
+        "fuego",
+        "hielo",
+        "viento",
+        "llave",
+        "roca",
+        "sol",
+        "luna",
+      ][level - 1];
+      if (!a.stage) {
+        check(a.word === power, "expected " + power);
+        if (!a.exit) check(!a.spell && !c.correct, "early activation");
+        else {
+          check(a.spell === power && c.correct === 1 && !c.wrong, "earned");
+          if (power === "llave") check(a.vaultOpen, "key");
+          snap("earned");
+        }
+      } else if (a.stage === 1 && !a.exit) {
+        check(a.spell === power && c.correct === 1 && !c.wrong, "next room");
+        check(
+          [
+            a.water,
+            a.bridge,
+            a.lit && !a.night,
+            a.lit && a.boost > 3,
+            a.ice,
+            a.boost > 3,
+            a.vault,
+            a.armor,
+            a.sun > 0 && !a.night,
+            a.spell === "luna",
+          ][level - 1],
+          "effect",
+        );
+        snap("active");
+        return {
+          shots,
+          power,
+          word: a.word,
+          credit: c.correct,
+          wrong: c.wrong,
+        };
+      }
+    }
+    if (mode === "fork" && a.echo >= 0) {
+      const wrong = a.echo ? 150 : 535,
+        lives = c.lives,
+        credit = c.correct;
+      tap(wrong, 630);
+      check(
+        d().echo === a.echo &&
+          d().hits === a.hits + 1 &&
+          c.lives === lives - 1 &&
+          !c.wrong &&
+          d().echoLock > 0,
+        "wrong fork",
+      );
+      tick(4);
+      tap(wrong, 630);
+      check(c.lives === lives - 1, "double penalty");
+      snap("wrong-fork");
+      tap(a.echo ? 535 : 150, 630);
+      check(
+        d().echo === -1 &&
+          c.correct === credit &&
+          !c.wrong &&
+          d().word === a.word,
+        "fork replay",
+      );
+      return { shots, word: a.word, lives: c.lives, wrong: c.wrong, credit };
+    }
+    if (mode === "spell") {
+      const power = ["roca", "sol", "luna"][level - 8];
+      if (a.stage === 0) {
+        check(a.word === power, "opening " + power);
+        if (a.exit > 0) {
+          check(a.spell === power, "award");
+          snap("earned");
+        } else check(!a.spell && !a.armor && !a.sun && !a.gliding, "early");
+      } else if (a.stage === 1 && !a.exit && a.echo < 0) {
+        check(a.spell === power && c.correct === 1 && !c.wrong, "benefit");
+        snap("active");
+        if (power === "roca") {
+          const lives = c.lives;
+          check(a.armor && !a.breaks, "rock equipped");
+          until(() => d().breaks === 1);
+          check(
+            c.lives === lives && !d().armor && d().hits === 0,
+            "rock absorbs",
+          );
+          snap("blocked");
+          until(() => d().hits === 1);
+          check(
+            c.lives === lives - 1 &&
+              !c.wrong &&
+              c.correct === 1 &&
+              d().breaks === 1,
+            "spent",
+          );
+          return { shots, power, lives: c.lives, breaks: d().breaks };
+        }
+        if (power === "sol" && a.sunCoins) {
+          check(
+            a.sunCoins === 2 && a.filled === 1 && a.sun > 0 && !a.night,
+            "solar payout",
+          );
+          snap("sunlight");
+          until(() => d().sun === 0);
+          check(d().sunCoins === 2, "solar expiry");
+          return { shots, power, coins: d().sunCoins };
+        }
+        if (
+          power === "luna" &&
+          a.gliding &&
+          !a.p.ground &&
+          a.p.vy > 30 &&
+          a.p.vy < 185
+        ) {
+          snap("glide");
+          const vy = a.p.vy;
+          tick(2);
+          check(
+            !d().p.ground && d().p.vy > vy && d().p.vy - vy < 65,
+            "moon gravity",
+          );
+          return { shots, power, vy, after: d().p.vy };
+        }
+      }
+    }
     if (a.exit > 0) {
       if (!words[a.stage]) words[a.stage] = a.word;
       check(c.progress === a.stage + 1 && c.correct === c.progress, "credit");
@@ -181,7 +335,10 @@ async function scenario({ level, mode, names }) {
         snap("win");
         break;
       }
-      const hard = mode === "vault" && a.vaultOpen && !vault;
+      const hard =
+        (mode === "vault" || (mode === "elements" && level === 7)) &&
+        a.vaultOpen &&
+        !vault;
       if (a.exit < 2.4) tap(hard ? 550 : 260, 684);
     } else if (a.wait <= 0 && a.rest <= 0 && a.launch <= 0) {
       check(c.progress === a.stage, "premature credit");
@@ -542,6 +699,10 @@ async function scenario({ level, mode, names }) {
     }
     tick(6);
   }
+  check(
+    mode !== "spell" && mode !== "fork" && mode !== "elements",
+    "power/fork missing",
+  );
   check(mode !== "carry" && mode !== "catch", "required interaction missing");
   check(c.progress === c.goal && d().exit > 0 && d().boss, "completion");
   check(c.wrong === Number(miss), "wrong count");
@@ -593,6 +754,8 @@ async function scenario({ level, mode, names }) {
           level <= 10;
           level++
         ) {
+          if (mode === "spell" && level < 8) continue;
+          if (mode === "fork" && ![4, 5, 10].includes(level)) continue;
           const { shots, ...result } = await p.evaluate(scenario, {
             level,
             names,

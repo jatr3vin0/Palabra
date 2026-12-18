@@ -44,7 +44,7 @@ export const countNames = Array.from(
   { length: 20 },
   (_, i) => T[("pairCount" + (i + 1)) as keyof typeof T],
 );
-const powerWords = [
+export const powerWords = [
   "agua",
   "puente",
   "luz",

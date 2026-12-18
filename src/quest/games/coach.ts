@@ -17,7 +17,7 @@ type Card = { message: string; tone: Tone; left: number; missed?: Round["target"
 type Coach = {
   firstLook?: Round;
   chain: number;
-  prize?: { name: string; age: number; at: number; market?: boolean };
+  prize?: { name: string; age: number; at: number; compact?: boolean };
   waves: Wave[];
   card?: Card;
   instruction?: string;
@@ -158,7 +158,7 @@ function ribbon(g: G, s: Coach, reduced: boolean) {
   const pop = reduced ? 1 : 1 + 0.16 * Math.sin(Math.min(1, t * 3.8) * Math.PI);
   g.save();
   g.translate(360, prize.at);
-  if (prize.market) g.scale(0.53,0.53);
+  if (prize.compact) g.scale(0.53,0.53);
   if (!reduced && t < 0.85) {
     g.save();
     g.scale(m.d / m.a, 1);
@@ -408,8 +408,9 @@ export function guided<S extends PanelScene>(
       }
       // Let the spoken word lead. Accent the third consecutive match once.
       if (s.chain % 3 === 0 && !s.prize) c.sfx("win");
-      // The market needs all three moving belts visible even during a streak.
-      s.prize = { name: rewards[id], age: 0, market: id === "bandejas", at: id === "bandejas" ? 217 : y < 465 ? 718 : 318 };
+      // Keep the moving belts and the temple's two exit choices visible.
+      const compact = id === "bandejas" || id === "deletrea";
+      s.prize = { name: rewards[id], age: 0, compact, at: compact ? 217 : y < 465 ? 718 : 318 };
     }
     if (!ok) {
       world.reset();
@@ -519,7 +520,7 @@ export function guided<S extends PanelScene>(
     const selected = prefs?.palSpeed;
     s.pace = selected === "practice" ? 0.5 : selected === "gentle" ? 0.65 : 0.8;
     surgeTime = Math.max(0, surgeTime - dt);
-    if (s.prize && (s.prize.age += dt) >= (id === "bandejas" ? 0.55 : 1.8)) s.prize = undefined;
+    if (s.prize && (s.prize.age += dt) >= (id === "bandejas" || (id === "deletrea" && s.prize.compact) ? 0.55 : 1.8)) s.prize = undefined;
     for (const wave of s.waves) wave.age += dt;
     while (s.waves.length && s.waves[0].age >= 0.75) s.waves.shift();
     if (s.card && (s.card.left -= dt) <= 0) s.card = undefined;

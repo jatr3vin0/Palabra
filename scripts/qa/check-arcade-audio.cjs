@@ -45,6 +45,30 @@ for (const f of fs.readdirSync(dir).filter((f) => f.endsWith(".ts"))) {
   }
   walk(ast);
 }
+// Temple lessons index these cues at runtime. Include every possible
+// Spanish letter name, streak count and featured power, even beyond station 1.
+for (let i = 0; i < 33; i++) tag(spoken.T["temple" + i], "letter " + i);
+for (let i = 1; i <= 20; i++) tag(spoken.T["pairCount" + i], "streak " + i);
+const deck = ts.createSourceFile(
+  "templeDeck.ts",
+  fs.readFileSync(dir + "templeDeck.ts", "utf8"),
+  ts.ScriptTarget.Latest,
+  true,
+);
+const powers = deck.statements
+  .flatMap((s) =>
+    ts.isVariableStatement(s) ? Array.from(s.declarationList.declarations) : [],
+  )
+  .find((d) => d.name.getText() === "powerWords")?.initializer;
+assert(
+  powers &&
+    ts.isArrayLiteralExpression(powers) &&
+    powers.elements.length === 10,
+);
+for (const item of powers.elements) {
+  assert(ts.isStringLiteral(item));
+  tag(item.text, "featured spell");
+}
 for (const g of roster) {
   tag(g.name.es, g.id + " name");
   tag(spoken.howLine(g.howto.es), g.id + " how");
