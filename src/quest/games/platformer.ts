@@ -114,7 +114,7 @@ const AIR = 0,
   PIPE_TR = 16;
 const solidTile = (t: number) => t !== AIR;
 
-type Coin = { x: number; y: number; got: boolean };
+type Coin = { x: number; y: number; got: boolean; rush?: boolean };
 type En = {
   kind: "walker" | "flyer" | "piranha" | "spiky" | "wbug";
   x: number;
@@ -301,6 +301,11 @@ export function build(world: number, n: number, rank = 0): Level {
       floor(3);
       const w = 5,
         g0 = c;
+      // A late jump used to put the runner underneath the bridge, where
+      // repeated swim strokes hit its underside. Give it a solid stepped lip.
+      set(g0 - 2, GR - 1, STONE);
+      set(g0 - 1, GR - 1, STONE);
+      set(g0 - 1, GR - 2, STONE);
       hole(w);
       for (let i = 0; i < w; i++) {
         set(g0 + i, GR - 3, BRICK);
@@ -519,7 +524,11 @@ export const aventura: GameDef = mission(
       const skin = look();
       let key = levelKey(world, n),
         ghost: Run | undefined;
-      const trail = {
+      let placement = 0,
+        timeBonus = 0,
+        damageSource = "",
+        rushTaken = 0;
+      const trail: Run = {
         time: 0,
         x: new Float32Array(9000),
         y: new Float32Array(9000),
@@ -564,7 +573,7 @@ export const aventura: GameDef = mission(
         () => coinsGot,
         () => gear,
       );
-      const budget = Math.ceil(lev.flagX / 260) + 38;
+      let budget = Math.ceil(lev.flagX / 260) + 38;
       let lastSecond = budget,
         coinGoal = Math.min(35, 12 + world * 2 + n),
         total = 0,
@@ -694,7 +703,8 @@ export const aventura: GameDef = mission(
         }
         wheel = false;
       }
-      function lose() {
+      function lose(reason = "word") {
+        damageSource = reason;
         perfect = false;
         misses++;
         gearBits &= ~(1 << powers.indexOf(gear));
@@ -831,6 +841,33 @@ export const aventura: GameDef = mission(
       const caches = supplies;
       const call = (msg: string) =>
         ctx.fx.popup(P.x - cam, P.y - 130, msg, "#fff295");
+      // Intacto rewards a timed guard. The warning ring is a range
+      // indicator, not an automatic shield. A miss leaves a recovery gap.
+      let guardWindow = 0,
+        guardRest = 0,
+        blocks = 0,
+        warning: En | undefined;
+      function threat(range: number) {
+        let nearest: En | undefined;
+        for (const e of lev.ens) {
+          if (e.dead || e.kind === "wbug" || e.kind === "piranha") continue;
+          const dx = e.x - P.x;
+          const dy = e.y + (e.kind === "flyer" ? 34 * Math.sin(e.ph) : 0) - P.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < range) {
+            nearest = e;
+            range = dist;
+          }
+        }
+        return nearest;
+      }
+      function parry() {
+        if (remix !== 2 || guardRest > 0 || !threat(248)) return false;
+        guardWindow = 0.46;
+        guardRest = 1.8;
+        ctx.sfx("flip");
+        return true;
+      }
       const use = () => {
         if (navigating) {
           road.use();
@@ -840,6 +877,7 @@ export const aventura: GameDef = mission(
           chase.low();
           return;
         }
+        if (ride < 0 && !held && parry()) return;
         if (guardian && P.x > lair - 340 && phase() === 0) {
           duck = 0.76;
           return;
@@ -920,6 +958,31 @@ export const aventura: GameDef = mission(
           P.inv = Math.max(P.inv, 2.4);
           ctx.answer(true, sx - cam, sy);
           solve(g, sx, sy);
+          if (remix === 1 && !g.miss) {
+            timeBonus += 2;
+            budget += 2;
+            ctx.fx.popup(sx - cam, sy - 54, "+2 s", "#84faff");
+          } else if (remix === 3) {
+            // A correct delivery opens a fork: low singles or airborne doubles.
+            for (let j = 0; j < 4; j++) {
+              const px = (g.barrierCol - 1 + j * 0.72) * TS;
+              lev.coins.push(
+                { x: px, y: GROUND_Y - 40, got: false, rush: true },
+                {
+                  x: px,
+                  y: GROUND_Y - 144 - 45 * Math.sin((j * Math.PI) / 3),
+                  got: false,
+                  rush: true,
+                },
+              );
+            }
+            ctx.fx.burst(
+              g.barrierCol * TS - cam,
+              GROUND_Y - 103,
+              "#ffe87d",
+              28,
+            );
+          }
           wait = 0.3;
           gi = Math.min(gi + 1, lev.gates.length);
         } else {
@@ -931,9 +994,9 @@ export const aventura: GameDef = mission(
         }
         return ok;
       };
-      const hurt = () => {
+      const hurt = (source = "enemy") => {
         if (P.inv > 0 || P.win > 0) return;
-        lose();
+        lose(source);
         ctx.hurt(P.x - cam, P.y - 60);
         P.inv = 1.7;
         P.vy = -620;
@@ -1148,6 +1211,13 @@ export const aventura: GameDef = mission(
         P.on = false;
         ctx.sfx("pop");
       }
+      function sample(x: number, y: number) {
+        const frame = Math.floor(elapsed * 15);
+        if (frame < trail.x.length) {
+          trail.x[frame] = x;
+          trail.y[frame] = y;
+        }
+      }
       function complete() {
         if (
           (remix === 2 && !perfect) ||
@@ -1158,9 +1228,12 @@ export const aventura: GameDef = mission(
           return;
         }
         trail.time = elapsed;
-        saveRun(key, trail);
+        trail.coins = total;
         points +=
           Math.max(0, budget - Math.floor(elapsed)) * 10 + (perfect ? 500 : 0);
+        trail.points = points;
+        placement = saveRun(key, trail);
+
         ctx.extraCoins += Math.floor(points / 1000);
         call("¡llegaste! +" + points);
         heard(V.avFlag);
@@ -1179,7 +1252,12 @@ export const aventura: GameDef = mission(
           const t = ctx.t;
           const steer = Number(ctx.held("right")) - Number(ctx.held("left"));
           if (navigating) {
-            if (road.update(dt, steer, botOn)) {
+            const entered = road.update(dt, steer, botOn);
+            if (road.mode() === 2 && road.damaged()) {
+              if (!ctx.over) ctx.finish(false);
+              return;
+            }
+            if (entered) {
               navigating = false;
               remix = road.mode();
               key += "-" + remix;
@@ -1198,13 +1276,16 @@ export const aventura: GameDef = mission(
           if (chasing) {
             const oldLives = ctx.lives,
               oldMisses = chase.mistakes();
-            if (chase.update(dt, steer, botOn)) {
+            const finished = chase.update(dt, steer, botOn);
+            if (ctx.lives < oldLives || chase.mistakes() > oldMisses)
+              lose("pursuit");
+            elapsed += dt;
+            // Negative x marks a front-facing pursuit frame in the same recording.
+            sample(-chase.runnerX(), chase.runnerY());
+            if (finished && !ctx.over) {
               chasing = false;
-              P.win = 0.001;
               complete();
             }
-            if (ctx.lives < oldLives || chase.mistakes() > oldMisses) lose();
-            elapsed += dt;
             return;
           }
           if (charging) {
@@ -1249,6 +1330,40 @@ export const aventura: GameDef = mission(
             intro = 2;
             heard(V.avCurrent);
           }
+          if (remix === 2) {
+            guardRest = Math.max(0, guardRest - dt);
+            guardWindow = Math.max(0, guardWindow - dt);
+            const near = threat(248);
+            if (near && near !== warning && !guardRest && P.inv <= 0)
+              heard(V.avShield);
+            warning = near;
+            if (botOn && near && P.inv <= dt && guardRest <= 0) {
+              // Project a short approach so a fly-by above the runner doesn't
+              // spend the guard needed for a second attacker.
+              for (const e of lev.ens) {
+                if (e.dead || e.kind === "wbug" || e.kind === "piranha")
+                  continue;
+                const lead = 0.055;
+                const dy =
+                  P.y +
+                  P.vy * lead -
+                  e.y -
+                  (e.kind === "flyer" ? 34 * Math.sin(e.ph + 3 * lead) : 0);
+                if (
+                  Math.abs(
+                    (guardian
+                      ? Math.min(lair, P.x + P.vx * lead)
+                      : P.x + P.vx * lead) - e.x,
+                  ) < 51 &&
+                  dy > -(e.kind === "flyer" ? 44 : 52) &&
+                  dy < PH
+                ) {
+                  use();
+                  break;
+                }
+              }
+            }
+          }
           if (botOn && ctx.lives === 1 && reserve === "poción") stockUse();
           if (
             botOn &&
@@ -1284,6 +1399,8 @@ export const aventura: GameDef = mission(
           if (wait > 0) wait -= dt;
           // ---- finish run
           if (P.win > 0) {
+            if (placement === 1 && P.win < 1.05 && P.win + dt >= 1.05)
+              heard(V.avRecord);
             P.win += dt;
             P.vx = 120;
             P.x += P.vx * dt;
@@ -1297,6 +1414,18 @@ export const aventura: GameDef = mission(
             const gg = lev.gates[gi];
             ax = 1;
             jumpHeld = botHold > 0;
+            // Use the same second jump or swim stroke a player can take
+            // when the projected landing is beyond the edge.
+            if (
+              !P.on &&
+              P.vy > 0 &&
+              P.y > GROUND_Y - 112 &&
+              (wet || (gear === "botas" && boostJump > 0)) &&
+              !solidAt(P.x - HW, GROUND_Y + 4, P.x + HW, GROUND_Y + 16)
+            ) {
+              jumpPress();
+              botHold = 0.35;
+            }
             botHold = Math.max(0, botHold - dt);
             const wall =
               solidAt(P.x + HW + 70, P.y - 60, P.x + HW + 80, P.y - 8) ||
@@ -1363,11 +1492,7 @@ export const aventura: GameDef = mission(
           }
           elapsed += dt;
           slide -= dt;
-          const frame = Math.floor(elapsed * 15);
-          if (frame < trail.x.length) {
-            trail.x[frame] = P.x;
-            trail.y[frame] = P.y;
-          }
+          sample(P.x, P.y);
           if (vault > 0) {
             vault -= dt;
             P.x = clamp(P.x + ax * RUN * dt, secret - 240, secret + 240);
@@ -1547,7 +1672,7 @@ export const aventura: GameDef = mission(
           if (wet) {
             air -= dt;
             if (air <= 0) {
-              hurt();
+              hurt("air");
               air = 7;
             }
             if (Math.abs((P.x % 900) - 400) < 32) {
@@ -1668,7 +1793,7 @@ export const aventura: GameDef = mission(
                   points += 150;
                   ctx.fx.burst(P.x - cam, P.y - 55, "#7ffedf", 24);
                   ctx.sfx("good");
-                } else hurt();
+                } else hurt("boss");
                 attack = 0;
               }
             } else {
@@ -1908,7 +2033,7 @@ export const aventura: GameDef = mission(
             P.on &&
             pace < 1
           )
-            hurt();
+            hurt("rain");
           if (guardian && P.x > lair) P.x = lair;
           for (const cp of lev.checks)
             if (P.x > cp && cp > check) {
@@ -1935,7 +2060,9 @@ export const aventura: GameDef = mission(
                 call("¡cinco! +3");
                 ctx.fx.burst(P.x - cam, P.y - 50, "#ffdb54", 40);
               }
-              addCoin();
+              const worth = k.rush && k.y < GROUND_Y - 90 ? 2 : 1;
+              addCoin(worth);
+              if (k.rush) rushTaken += worth;
               if (!P.on) {
                 airCoins++;
                 points += 25 * Math.min(10, airCoins);
@@ -2019,6 +2146,22 @@ export const aventura: GameDef = mission(
                 P.y - PH < ey + (e.kind === "piranha" ? 70 : 0);
             if (overlapX && overlapY && P.win === 0) {
               if (
+                guardWindow > 0 &&
+                e.kind !== "wbug" &&
+                e.kind !== "piranha"
+              ) {
+                // Keep the same shield through a tightly packed wave. A
+                // successful block cancels fatigue when the shield expires.
+                guardRest = guardWindow;
+                e.dead = 0.001;
+                blocks++;
+                points += 300;
+                ctx.sfx("win");
+                ctx.fx.burst(e.x - cam, ey - 24, "#50fbe9", 46);
+                ctx.fx.popup(P.x - cam, P.y - 115, "Escudo +300", "#94fffa");
+                continue;
+              }
+              if (
                 e.kind !== "wbug" &&
                 e.kind !== "spiky" &&
                 (slide > 0 || (e.kind === "piranha" && gear === "antorcha"))
@@ -2053,12 +2196,12 @@ export const aventura: GameDef = mission(
                   ctx.fx.burst(e.x - cam, ey - 20, "#c9a46a", 10);
                   ctx.fx.popup(e.x - cam, ey - 50, "×" + chain, "#fff");
                 }
-              } else if (e.kind !== "wbug") hurt();
+              } else if (e.kind !== "wbug") hurt(e.kind);
             }
           }
           // ---- pits & flag
           if (P.y > OY + ROWS * TS + 160) {
-            lose();
+            lose("pit");
             ctx.hurt(P.x - cam, 900);
             respawn();
           }
@@ -2090,6 +2233,21 @@ export const aventura: GameDef = mission(
           }
           if (chasing) {
             chase.draw(g);
+            const frame = Math.floor(elapsed * 15);
+            if (ghost && ghost.x[frame] < 0) {
+              g.save();
+              g.globalAlpha = 0.4;
+              person(g, -ghost.x[frame], ghost.y[frame], 1.14, skin, t, {
+                walk: 1,
+              });
+              g.restore();
+              txt(g, "récord", -ghost.x[frame], ghost.y[frame] - 135, {
+                size: 21,
+                color: "#b9fffc",
+                stroke: "#13253c",
+                sw: 4,
+              });
+            }
             return;
           }
 
@@ -2330,6 +2488,20 @@ export const aventura: GameDef = mission(
             if (k.got) continue;
             const x = k.x - cam;
             if (x < -30 || x > 750) continue;
+            if (k.rush) {
+              g.strokeStyle = k.y < GROUND_Y - 90 ? "#7cffff" : "#fff6c8";
+              g.lineWidth = 3;
+              g.beginPath();
+              g.arc(x, k.y, 21 + Math.sin(t * 9) * 2, 0, Math.PI * 2);
+              g.stroke();
+              if (k.y < GROUND_Y - 90)
+                txt(g, "×2", x, k.y - 34, {
+                  size: 16,
+                  color: "#92fff7",
+                  stroke: "#08273c",
+                  sw: 4,
+                });
+            }
             const sq = Math.abs(Math.cos(t * 4 + k.x * 0.01));
             g.fillStyle = "#ffd93d";
             g.strokeStyle = "#b07d00";
@@ -2526,7 +2698,7 @@ export const aventura: GameDef = mission(
           }
           if (ghost) {
             const i = Math.floor(elapsed * 15);
-            if (ghost.x[i]) {
+            if (ghost.x[i] > 0) {
               g.globalAlpha = 0.33;
               person(g, ghost.x[i] - cam, ghost.y[i], 0.8, skin, t, {
                 walk: 1,
@@ -3026,8 +3198,46 @@ export const aventura: GameDef = mission(
               " s" +
               (remix === 3 ? " · " + total + "/" + coinGoal : ""),
             360,
-            291,
+            remix ? 244 : 291,
           );
+          if (placement && P.win > 0)
+            label("Récord · " + placement + " / 3", 360, 378);
+          else if (remix === 1 && timeBonus)
+            label("+" + timeBonus + " s", 584, 244);
+          if (remix === 2 && !P.win && !shop && !bag && !wheel) {
+            if (guardWindow > 0) {
+              g.beginPath();
+              g.arc(
+                P.x - cam,
+                P.y - 42,
+                67 + 5 * Math.sin(28 * t),
+                0,
+                Math.PI * 2,
+              );
+              g.fillStyle = "#00ffe340";
+              g.fill();
+              g.strokeStyle = "#acfffd";
+              g.lineWidth = 6;
+              g.stroke();
+            }
+            if (warning && !warning.dead) {
+              const tx = warning.x - cam;
+              const ty =
+                warning.y -
+                26 +
+                (warning.kind === "flyer" ? 34 * Math.sin(warning.ph) : 0);
+              g.beginPath();
+              g.arc(tx, ty, 40 + Math.sin(12 * t) * 5, 0, Math.PI * 2);
+              g.lineWidth = 4;
+              g.strokeStyle = guardRest && !guardWindow ? "#ff6b60" : "#96fff1";
+              g.stroke();
+              label(
+                guardWindow ? "Escudo" : guardRest ? "…" : "↓ Escudo",
+                clamp(tx, 84, 636),
+                Math.abs(ty - 65 - 653) < 32 ? 598 : ty - 65,
+              );
+            }
+          }
           button("casa", 236, 868, 117, shop);
           button("equipo", 360, 868, 118, wheel);
           button(reserve || "bolsa", 487, 868, 125, bag);
@@ -3221,6 +3431,14 @@ export const aventura: GameDef = mission(
           cracked,
           unlocked: bridge.filter((d) => d.open).length,
           record: ghost?.time,
+          placement,
+          timeBonus,
+          damageSource,
+          blocks,
+          guardWindow,
+          guardRest,
+          rushTaken,
+          coinGoal,
           target: lev.gates[gi]?.rd?.target.es,
           cam,
         }),

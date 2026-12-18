@@ -59,7 +59,7 @@ Each row refers to the batch size and original item number in the owner’s thre
 | 225 | 12 | Partial | Use on the ridge triggers a sweeping slide, vertical loop and launch. The routed loop is scripted after entry. |
 | 225 | 13 | Core found | El Lago pushes an idle player to the right. Swim left against the signed current. Strokes, buoyancy, temporary surface running, air drain and refill bubbles remain active. |
 | 225 | 14 | Partial | The casa menu travels with the player. Bread, map, key and shield have spoken prices. The house is a shop overlay rather than a mandatory stop. |
-| 225 | 15 | Partial | Clearing a world unlocks three remixes. Each tracks a personal best and ghost locally. There is no online ranking. |
+| 225 | 15 | Partial | Clearing a world unlocks Tiempo, Intacto and Monedas. Clean gates add two seconds in Tiempo. In Intacto, block a patrol on the escudo cue or evade it. Monedas offers a high-value aerial coin route. Local top threes rank by time, clean points or coins and replay the leader through the chase. No online ranking. |
 | 150 | 1 | Partial | Full pace adds wind, wall ascent and a three-second surface run. Spanish signs mark pits and collapsing lifts. |
 | 150 | 2 | Partial | Chained rebounds increase height, open an airborne coin line at five and pay a life at eight. The high cue follows the fifth bounce. |
 | 150 | 3 | Partial | Four carved chests give coin spray, spring boost, carrier flight or a hostile swarm. Each chest pays once. |

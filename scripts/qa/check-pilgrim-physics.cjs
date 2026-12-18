@@ -19,7 +19,7 @@ const draw = {
 };
 const mods = {
   "../draw": draw,
-  "../store": { S: () => ({ lv: {} }) },
+  "../store": { S: () => ({ lv: { "0-3": 1 } }) },
   "./interrupt": { onInterrupt: () => noop },
   "./thumbs": { axes: () => ({}) },
   "./review": { mission: (x) => x, tier: () => 0, onSurge: noop },
@@ -51,7 +51,7 @@ function load(file) {
 mods["../spoken"] = load("spoken");
 mods["./pilgrimRoad"] = load("games/pilgrimRoad");
 const { aventura, sel, build } = load("games/platformer");
-function start(w = 0, n = 0, choice = 0) {
+function start(w = 0, n = 0, choice = 0, clean = false) {
   sel.world = w;
   sel.level = n;
   const held = new Set(),
@@ -99,6 +99,7 @@ function start(w = 0, n = 0, choice = 0) {
       scene.update(1 / 60);
     }
   };
+  if (clean) scene.down({ x: 275, y: 898 });
   scene.down({ x: d().road.short === 1 ? 140 : 545, y: 490 });
   step(245);
   assert(!d().navigating);
@@ -447,4 +448,93 @@ test("All eight chases: separate buy, interrupted combo, checkpoint, no coin far
       assert.equal(spent, 1);
     }
   }
+});
+
+test("Local podium persists top three by mode, with the correct ghost", () => {
+  const road = mods["./pilgrimRoad"];
+  const testRun = (time, coins, points) => ({
+    time,
+    coins,
+    points,
+    x: new Float32Array([100 * time, -250]),
+    y: new Float32Array([600, 740]),
+  });
+  for (const mode of [0, 1, 2, 3]) {
+    const key = "2-3-" + mode;
+    for (const row of [
+      [9, 44, 800],
+      [8, 28, 770],
+      [7, 37, 610],
+      [6, 31, 700],
+      [10, 42, 850],
+    ])
+      road.saveRun(key, testRun(...row));
+    const fresh = load("games/pilgrimRoad");
+    assert.deepEqual(
+      fresh.standings(key).map((x) => x.time),
+      [
+        [6, 7, 8],
+        [6, 7, 8],
+        [10, 9, 8],
+        [9, 10, 7],
+      ][mode],
+    );
+    assert.equal(fresh.bestRun(key).x[0], fresh.standings(key)[0].time * 100);
+    assert.equal(fresh.bestRun(key).x[1], -250);
+  }
+  data.set("pal.road.2.0-2-0", JSON.stringify({ time: 5, x: [220], y: [660] }));
+  assert.equal(load("games/pilgrimRoad").standings("0-2-0")[0].time, 5);
+});
+test("Intacto guard requires timing and never cancels a vocabulary miss", () => {
+  for (const kind of ["walker", "flyer", "spiky"])
+    for (const early of [true, false]) {
+      const { ctx, d, dir, step, P, lev } = start(0, 0, 0, true);
+      assert.equal(d().remix, 2);
+      const e = {
+        kind,
+        x: P.x + 194,
+        y: P.y,
+        ph: 0,
+        dir: 1,
+        x0: 0,
+        x1: 720,
+        dead: 0,
+      };
+      lev.ens.push(e);
+      step();
+      dir("down");
+      assert(d().guardWindow > 0);
+      if (early) step(32);
+      e.x = P.x;
+      e.y = P.y;
+      e.ph = 0;
+      step(3);
+      assert.equal(ctx.wrong, 0);
+      assert.equal(ctx.lives, early ? 2 : 3);
+      assert.equal(d().blocks, early ? 0 : 1);
+      assert.equal(!!ctx.over, early);
+    }
+  const { ctx, d, dir, step, P, lev, activate, answerGate } = start(
+    0,
+    0,
+    0,
+    true,
+  );
+  lev.ens.push({
+    kind: "walker",
+    x: P.x + 190,
+    y: P.y,
+    ph: 0,
+    dir: 1,
+    x0: 0,
+    x1: 720,
+    dead: 0,
+  });
+  dir("down");
+  activate(lev.gates[0]);
+  answerGate(lev.gates[0], 1, 0, 0);
+  step(2);
+  assert.equal(ctx.wrong, 1);
+  assert.equal(ctx.lives, 2);
+  assert.equal(ctx.win, false);
 });

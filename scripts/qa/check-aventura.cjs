@@ -1,4 +1,4 @@
-// Exercise the opening and challenge paths without solve. Run against a fresh static build.
+// Direct controls for opening, patrol and timeout. Full race sweeps use the solver to reach guardian entry.
 const { chromium, webkit } = require("playwright"),
   assert = require("node:assert/strict"),
   fs = require("node:fs");
@@ -43,7 +43,7 @@ async function scenario({ level, mode }) {
   const box = canvas.getBoundingClientRect();
   canvas.setPointerCapture = () => {};
   function snap(id) {
-    if (![1, 6, 10].includes(level) || shots[id]) return;
+    if (![1, 4, 6, 10, 24].includes(level) || shots[id]) return;
     g.setTransform(e.scale * e.dpr, 0, 0, e.scale * e.dpr, 0, 0);
     s.draw(g);
     shots[id] = canvas.toDataURL("image/jpeg", 0.87).split(",")[1];
@@ -105,12 +105,72 @@ async function scenario({ level, mode }) {
   );
   const road = d().road;
   check(road.unlocked, "remixes");
+  const race = ["race", "timed", "clean", "rush"].indexOf(mode);
   const i =
-    mode === "timeout" ? 1 : mode === "patrol" ? 2 : mode === "coins" ? 3 : 0;
+    race >= 0
+      ? race
+      : mode === "timeout"
+        ? 1
+        : mode === "patrol"
+          ? 2
+          : mode === "coins"
+            ? 3
+            : 0;
   if (i) tap(i % 2 ? 445 : 275, i < 2 ? 808 : 898);
   check(d().road.mode === i, "mode");
   snap("map");
   tap(360 + (mode === "patrol" ? 1 : -1) * road.short * 192, 493);
+  if (race >= 0) {
+    until(() => !d().navigating);
+    check(d().remix === race, "race mode");
+    for (let f = 0; f < 12000 && !c.over && !s.encounter(); f += 6) {
+      s.solve();
+      tick(6);
+      if ([1, 4, 6, 10, 24].includes(level)) {
+        if (d().record && d().chasing && d().chase.index === 2 && !shots.chase)
+          snap("chase");
+        if (d().guardWindow > 0 && !shots.shield) snap("shield");
+        if (d().gi === 1 && !shots.reward) snap("reward");
+        if (d().win > 0 && !shots.result) snap("result");
+      }
+    }
+    const v = d();
+    const raw = localStorage.getItem("pal.road.2." + w + "-" + n + "-" + i);
+    const saved = raw && JSON.parse(raw);
+    if (s.encounter()) {
+      check(
+        saved && saved.podium.length >= 1 && saved.podium.length <= 3,
+        "podium",
+      );
+      check(n !== 3 || saved.x.some((x) => x < 0), "pursuit ghost");
+      check(v.gi === v.gates && !c.wrong, "words");
+      check(v.placement > 0 || v.record, "missing result");
+      check(race !== 1 || v.timeBonus === v.gates * 2, "time bonus");
+      check(race !== 2 || !v.misses, "damage");
+      check(race !== 3 || v.total >= v.coinGoal, "collection");
+    }
+    return {
+      shots,
+      podium: saved?.podium?.length,
+      blocks: v.blocks,
+      source: v.damageSource,
+      rushTaken: v.rushTaken,
+      coinGoal: v.coinGoal,
+      timeBonus: v.timeBonus,
+      placement: v.placement,
+      record: v.record,
+      elapsed: v.elapsed,
+      budget: v.budget,
+      coins: v.total,
+      hits: v.misses,
+      won: !!s.encounter(),
+      goals: v.gates,
+      done: v.gi,
+      lives: c.lives,
+      wrong: c.wrong,
+      x: v.x,
+    };
+  }
   if (mode === "patrol") {
     until(() => d().road.patrol);
     snap("ambush");
@@ -186,6 +246,11 @@ async function scenario({ level, mode }) {
         process.env.MODES || "loop,coins,patrol,timeout"
       ).split(",")) {
         for (let level = 1; level <= 32; level++) {
+          if (
+            process.env.LEVELS &&
+            !process.env.LEVELS.split(",").includes(String(level))
+          )
+            continue;
           const { shots, ...result } = await p.evaluate(scenario, {
             level,
             mode,

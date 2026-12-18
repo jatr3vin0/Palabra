@@ -5,7 +5,39 @@ const small = { size: 21, color: "#fff", stroke: "#10162e", sw: 5 };
 const gold = { ...small, size: 27, color: "#ffe491" };
 export const remixes = ["Ruta", "Tiempo", "Intacto", "Monedas"];
 
-export type Run = { time: number; x: Float32Array; y: Float32Array };
+type Mark = { time: number; coins?: number; points?: number };
+export type Run = Mark & { x: Float32Array; y: Float32Array; podium?: Mark[] };
+function validMark(m: Mark) {
+  return (
+    m &&
+    Number.isFinite(m.time) &&
+    m.time > 0 &&
+    (m.coins === undefined || Number.isFinite(m.coins)) &&
+    (m.points === undefined || Number.isFinite(m.points))
+  );
+}
+function mark({ time, coins, points }: Mark): Mark {
+  return { time, coins, points };
+}
+function compare(k: string, a: Mark, b: Mark) {
+  // Monedas is a collection race. Intacto rewards skill points on clean runs.
+  const lead = k.endsWith("-3")
+    ? (b.coins ?? 0) - (a.coins ?? 0)
+    : k.endsWith("-2")
+      ? (b.points ?? 0) - (a.points ?? 0)
+      : 0;
+  return lead || a.time - b.time;
+}
+export function standings(k: string): Mark[] {
+  const ghost = bestRun(k);
+  return ghost?.podium?.length ? ghost.podium : ghost ? [mark(ghost)] : [];
+}
+export function recordText(k: string, m: Mark) {
+  if (k.endsWith("-3") && m.coins !== undefined) return m.coins + " ◉";
+  if (k.endsWith("-2") && m.points !== undefined) return m.points + " pts";
+  return m.time.toFixed(1) + " s";
+}
+
 const memory = new Map<string, Run>();
 const id = (k: string) => "pal.road.2." + k;
 export function bestRun(k: string) {
@@ -15,13 +47,17 @@ export function bestRun(k: string) {
     const obj = JSON.parse(localStorage.getItem(id(k)) || "null");
     if (
       obj &&
-      obj.time > 0 &&
+      validMark(obj) &&
+      Array.isArray(obj.y) &&
       Array.isArray(obj.x) &&
       obj.x.length <= 9000 &&
       obj.y.length === obj.x.length
     ) {
       const run: Run = {
-        time: obj.time,
+        ...mark(obj),
+        podium: Array.isArray(obj.podium)
+          ? obj.podium.filter(validMark).slice(0, 3).map(mark)
+          : undefined,
         x: Float32Array.from(obj.x),
         y: Float32Array.from(obj.y),
       };
@@ -33,21 +69,43 @@ export function bestRun(k: string) {
   }
 }
 export function saveRun(k: string, run: Run) {
-  if ((bestRun(k)?.time ?? Infinity) <= run.time) return;
-  memory.set(k, run);
-  const n = Math.min(run.x.length, Math.ceil(run.time * 15));
+  if (!validMark(run)) return 0;
+  const prev = bestRun(k);
+  const entry = mark(run);
+  const podium = standings(k)
+    .concat(entry)
+    .sort((a, b) => compare(k, a, b))
+    .slice(0, 3);
+  const place = podium.indexOf(entry) + 1;
+  if (!place) return 0;
+  const leader = prev && place !== 1 ? prev : run;
+  const n = Math.min(
+    9000,
+    leader.x.length,
+    leader.y.length,
+    Math.ceil(leader.time * 15),
+  );
+  const saved = {
+    ...mark(leader),
+    podium,
+    x: leader.x.slice(0, n),
+    y: leader.y.slice(0, n),
+  };
+  memory.set(k, saved);
   try {
     localStorage.setItem(
       id(k),
       JSON.stringify({
-        time: run.time,
-        x: Array.from(run.x.subarray(0, n), Math.round),
-        y: Array.from(run.y.subarray(0, n), Math.round),
+        ...mark(saved),
+        podium,
+        x: Array.from(saved.x, Math.round),
+        y: Array.from(saved.y, Math.round),
       }),
     );
   } catch {
     /* Keep the in-memory best. */
   }
+  return place;
 }
 export function pilgrimRoad(
   c: GameCtx,
@@ -71,6 +129,14 @@ export function pilgrimRoad(
     hit = -1,
     mode = 0,
     auto = false;
+  const boards = remixes.map((_, m) => {
+    const k = world + "-" + stage + "-" + m;
+    return standings(k).map((r) => recordText(k, r));
+  });
+  const podiumText = boards.map(
+    (board) => "Récord   " + board.map((r, i) => i + 1 + ". " + r).join("   "),
+  );
+  const goals = ["Meta", "Reloj", "Sin daños", "Recoge ◉"];
   const records = remixes.map(
     (_, m) => bestRun(world + "-" + stage + "-" + m)?.time,
   );
@@ -284,6 +350,12 @@ export function pilgrimRoad(
       clock,
       { walk: 1 },
     );
+    if (!branch && boards[mode].length) {
+      g.fillStyle = "#071b35ed";
+      rr(g, 81, 501, 558, 54, 20);
+      g.fill();
+      txt(g, podiumText[mode], 360, 528, small);
+    }
     if (unlocked && !branch)
       for (let i = 0; i < 4; i++) {
         const x = i % 2 ? 445 : 275,
@@ -292,8 +364,8 @@ export function pilgrimRoad(
         rr(g, x - 82, y, 164, 80, 16);
         g.fill();
         txt(g, remixes[i], x, y + 26, small);
-        if (records[i])
-          txt(g, "récord " + records[i]!.toFixed(1), x, y + 59, small);
+        if (records[i]) txt(g, boards[i][0], x, y + 59, small);
+        else txt(g, goals[i], x, y + 59, small);
       }
     else txt(g, "Elige un camino · ← →", 360, 829, gold);
   }
@@ -304,6 +376,7 @@ export function pilgrimRoad(
     tap,
     use,
     mode: () => mode,
+    damaged: () => hits > 0,
     stats: () => ({
       branch,
       walk,
@@ -317,6 +390,7 @@ export function pilgrimRoad(
       unlocked,
       hasHammer,
       records,
+      boards,
     }),
   };
 }
@@ -966,6 +1040,8 @@ export function pursuit(
     buy,
     tap,
     mistakes: () => misses,
+    runnerX: () => 360 + 158 * lane,
+    runnerY: () => 740 - 151 * Math.sin((Math.PI * jump) / 0.96),
     stats: () => ({
       index,
       kind: destination() ? 2 : events[event()][1].endsWith("↑") ? 0 : 1,
