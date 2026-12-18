@@ -121,7 +121,42 @@ async function scenario({ level, mode }) {
       check(d().at === j, "land");
     }
   }
-  if (mode === "fall") {
+  if (mode === "twins" || mode === "decoy") {
+    until(() => d().preview);
+    const target = d().chosen,
+      side = target ^ d().swap,
+      good = mode === "twins",
+      initial = c.extraCoins,
+      lives = c.lives;
+    check(
+      heard.includes(target ? "Sucio" : "Limpio") &&
+        d().pair - d().clock > 1.36,
+      "early call",
+    );
+    snap("preview");
+    go(1 + (good ? side : 1 - side));
+    until(() => !d().preview);
+    until(() => !d().priority || c.lives < lives, 120);
+    check(c.progress === 0 && c.wrong === 0, "no rune credit");
+    if (good) {
+      check(d().thaw > 3 && c.extraCoins === initial + 3, "freeze");
+      snap("frost");
+      go(4);
+      go(2 - side);
+      check(
+        d().doubleCatch === 1 && d().shield && c.extraCoins === initial + 5,
+        "partner",
+      );
+      snap("partner");
+    } else {
+      check(c.lives === lives - 1 && d().priority, "decoy penalty");
+      until(() => d().preview);
+      check(
+        d().chosen === target && (target ^ d().swap) !== side,
+        "repeated call on opposite side",
+      );
+    }
+  } else if (mode === "fall") {
     const l = c.lives;
     tap(90, 937);
     until(() => d().fall > 0, 9);
@@ -178,6 +213,8 @@ async function scenario({ level, mode }) {
     progress: c.progress,
     wrong: c.wrong,
     lives: c.lives,
+    doubleCatch: d().doubleCatch,
+    chasers: d().chasers,
   };
 }
 (async () => {
@@ -199,7 +236,7 @@ async function scenario({ level, mode }) {
         Object.assign(__quest.save(), { stage: 2, gender: "boy" });
       });
       for (const mode of (
-        process.env.MODES || "fall,lift,hit,retry,idle"
+        process.env.MODES || "fall,lift,hit,retry,idle,twins,decoy"
       ).split(",")) {
         for (let level = 1; level <= 10; level++) {
           const { shots, ...result } = await p.evaluate(scenario, {

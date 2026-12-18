@@ -1279,3 +1279,17 @@ Each launch offers an optional moving ring. A direction sign appears below the c
 All 120 input tests and 60 campaign runs passed, with 312 correct campaign credits. Level one took 45 simulated seconds. The exported level-one preview verified playback of ¡Aléjate!, Cien and sombrero and a successful ring catch at widths 390, 844 and 1280. The rocket recording was checked at its game call site. Physical phone feel and pronunciation still need human review. The static build passed with ALLOW_MISSING_VOICE=1. No src diagnostics appeared. The full type check still has diagnostics outside src.
 
 The fresh bot finished 3/3 in 45 seconds with three lives and no page errors.
+
+### Pirámide · corner escapes and named interception
+
+The original level-one probe never hatched a serpent. Other peaks started moving it in the same frame as the direction cue. It now hatches earlier, coils with a hiss and marks the next landing before jumping. Spoken directions are spaced around rune calls. The advanced peaks announce the shield disc separately from the color order. No new spoken lines.
+
+One level-nine desktop run timed out. Three similar stalls in a 1,200-run simulation showed the serpent sitting on the sole exit of a bottom corner. The original timeout did not record enemy coordinates. The new Salta marker lets the player vault the blocker as it dives into the vacated corner. Brief landing protection covers intersecting traffic. The bonus pays once per corner. The pilot waits for passing threats and uses the escape jump.
+
+Limpio and Sucio preview their landing tiles. Their starting sides vary. Wrong-first contact costs one life and the pair swaps sides for the next call. Missed pairs return. The frozen partner is now collectible for two coins and armor after the first three-coin catch. Global freeze preserves the preview and the four-second partner window. The red ball no longer arrives on the opening named landing. Four of 160 early direct-route tests exposed another hit on a missed rune retry. Adjusting the arrival and grace timers cleared all 160.
+
+The physics script passed its 100 standard runs and all 1,200 level-adjusted runs with JADE_STRESS=1. Separate fixtures cover 40 stationary and incoming corner escapes, disc payouts, windup timing, partner ice and returning targets. Both browsers passed 140 input scenarios across ten levels. The 60 full campaigns and 24 additional late-level runs finished with 456 correct credits and no wrong answers. Level one took 55–76 simulated seconds.
+
+The exported preview at widths 1280, 390 and 844 verified the actual twin and disc recordings on levels one, six and ten respectively. Both catches paid five coins and a shield with zero rune grades. This does not measure every serpent call, physical phone handling or narration quality. The static build passed with ALLOW_MISSING_VOICE=1. There were no src diagnostics. The full type check still reports errors outside src.
+
+The fresh bot finished 3/3 in 55 seconds with three lives and no page errors.

@@ -105,7 +105,7 @@ test("gold alone never clears a peak", () => {
     { c, d, f, tick } = h;
   gold(h);
   assert(!d().clear);
-  tick(160);
+  tick(190);
   assert(d().word);
   f.place(d().marks[0]);
   f.arrive();
@@ -204,8 +204,10 @@ for (const good of [true, false])
     const i = good ? d().chosen : 1 - d().chosen;
     f.pair();
     f.place(1 + i);
-    tick(1);
+    tick(100);
+    assert(d().preview && !d().enemies.length);
     assert.equal(heard.at(-1), [T.cleanJade, T.dirtyJade][d().chosen]);
+    tick(85);
     if (good) {
       assert(d().thaw > 0 && d().enemies[0].ice);
       assert.equal(c.extraCoins, 3);
@@ -214,7 +216,9 @@ for (const good of [true, false])
     } else {
       assert.equal(c.lives, 2);
       assert(!c.wrong && !c.extraCoins);
-      tick(150);
+      tick(100);
+      assert(d().preview);
+      tick(70);
       assert.equal(d().enemies.length, 2);
     }
   });
@@ -239,33 +243,203 @@ test("spoken star gives shield and points", () => {
   assert.equal(c.extraCoins, 2);
   assert(d().shield && !c.progress);
 });
-test("100 variable-cadence attempts, both rune positions", () => {
-  const losses = [];
-  for (let seed = 1; seed <= 100; seed++) {
-    let state = seed;
-    const random = () =>
-      (state = (Math.imul(1664525, state) + 1013904223) >>> 0) / 4294967296;
-    const level = ((seed - 1) % 10) + 1,
-      { c, s, d, tick } = setup(level);
-    c.goal = level < 3 ? 3 : level < 5 ? 5 : 6;
-    const round = c.round.bind(c);
-    c.round = () => {
-      const r = round();
-      if (random() < 0.5) r.options.reverse();
-      return r;
-    };
-    c.speed = 0.8;
-    for (let i = 0; i < 1900 && !c.over; i++) {
-      s.solve();
-      tick(7 + Math.floor(random() * 6));
+const stress = !!process.env.JADE_STRESS;
+test(
+  stress
+    ? "1200 level-adjusted ascents, both rune positions"
+    : "100 variable-cadence attempts, both rune positions",
+  () => {
+    const losses = [];
+    for (let seed = 1; seed <= (stress ? 1200 : 100); seed++) {
+      let state = seed;
+      const random = () =>
+        (state = (Math.imul(1664525, state) + 1013904223) >>> 0) / 4294967296;
+      const level = ((seed - 1) % 10) + 1,
+        { c, s, d, tick } = setup(level);
+      c.goal = level < 3 ? 3 : level < 5 ? 5 : 6;
+      const round = c.round.bind(c);
+      c.round = () => {
+        const r = round();
+        if (random() < 0.5) r.options.reverse();
+        return r;
+      };
+      c.speed = stress ? 0.8 * (1 + 0.06 * (level - 1)) : 0.8;
+      for (let i = 0; i < 1900 && !c.over; i++) {
+        s.solve();
+        tick(7 + Math.floor(random() * 6));
+      }
+      assert(
+        c.over && !c.wrong,
+        "stalled seed " + seed + " level " + level + " left " + d().left,
+      );
+      if (!c.win) losses.push(seed);
+      else assert.equal(c.progress, c.goal);
     }
-    assert(
-      c.over && !c.wrong,
-      "stalled seed " + seed + " level " + level + " left " + d().left,
-    );
-    if (!c.win) losses.push(seed);
-    else assert.equal(c.progress, c.goal);
+    console.log("losses", JSON.stringify(losses));
+    assert.equal(losses.length, 0);
+  },
+);
+test("Every level announces its disc and the landing stays visible before the first serpent jump", () => {
+  for (let level = 1; level <= 10; level++) {
+    const { f, c, s, d, tick, heard } = field(level);
+    f.spawn();
+    tick(242);
+    assert(heard.includes(d().chosen ? T.escapeRight : T.escapeLeft));
+    const e = d().enemies.find((e) => !e.ball);
+    assert(e);
+    c.speed = 1 + 0.06 * (level - 1);
+    s.dir("right");
+    tick(1);
+    const dest = e.dest;
+    assert(e.sign && e.windup > 0 && e.step === 0 && e.pos !== dest);
+    tick(23);
+    assert.equal(e.step, 0);
+    assert.equal(e.dest, dest);
+    tick(46);
+    assert.equal(e.pos, dest);
+    assert.equal(d().hopCount, 1);
+    tick(80);
+    assert.equal(d().hopCount, 1);
   }
-  console.log("losses", JSON.stringify(losses));
-  assert.equal(losses.length, 0);
+});
+test("Rune ice pauses a partial twin warning and both four-second freeze timers", () => {
+  const { f, c, d, tick } = field();
+  f.pair();
+  tick(105);
+  assert(d().preview);
+  const before = d().pair - d().clock;
+  c.power();
+  tick(270);
+  assert(d().preview && Math.abs(d().pair - d().clock - before) < 0.001);
+  f.place(d().chosen + 1);
+  tick(153);
+  assert(d().thaw > 3 && d().enemies[0].ice > 3);
+  const left = d().thaw;
+  c.power();
+  tick(280);
+  assert.equal(d().thaw, left);
+  assert(Math.abs(d().enemies[0].ice - left) < 0.02);
+});
+test("Missed twins return with the original spoken target and no orphan decoy", () => {
+  for (let level = 1; level <= 10; level++) {
+    const { f, d, c, tick, heard } = field(level);
+    f.pair();
+    tick(190);
+    const name = d().chosen ? T.dirtyJade : T.cleanJade;
+    const first = d().enemies.find((e) => e.role === name);
+    assert.equal(first.pos, 1 + (d().chosen ^ d().swap));
+    for (let i = 0; i < 660 && d().enemies.length; i++) tick(1);
+    assert(!d().enemies.length && d().priority);
+    tick(340);
+    assert.equal(d().enemies.length, 2);
+    assert.equal(heard.filter((v) => v === name).length, 2);
+    assert.equal(c.wrong, 0);
+  }
+});
+test("160 first rune and direct recovery routes across four speeds", () => {
+  let fail = 0;
+  for (let l = 1; l <= 10; l++)
+    for (let side = 0; side < 2; side++)
+      for (let retry = 0; retry < 2; retry++)
+        for (const speed of [0.5, 0.8, 1.1, 1.45]) {
+          const { s, c, d, tick } = setup(l);
+          c.speed = speed;
+          c.goal = l < 3 ? 3 : l < 5 ? 5 : 6;
+          let k = side;
+          const old = c.round.bind(c);
+          c.round = () => {
+            const r = old();
+            if (k) r.options.reverse();
+            k ^= 1;
+            return r;
+          };
+          function wait(fn) {
+            for (let i = 0; i < 500 && !fn(); i++) tick(3);
+          }
+          let trap = false;
+          for (let i = retry; i >= 0; i--) {
+            wait(() => d().word);
+            const a = d(),
+              dest = a.marks[a.target ^ i];
+            const path = [[a.at]],
+              seen = new Set([a.at]);
+            for (const p of path) {
+              if (p.at(-1) === dest) {
+                for (const j of p.slice(1)) {
+                  s.down(a.tiles[j]);
+                  wait(() => !d().jump);
+                  if (d().at !== j) {
+                    trap = true;
+                    break;
+                  }
+                }
+                break;
+              }
+              for (const j of a.tiles[p.at(-1)].links)
+                if (j >= 0 && !seen.has(j)) {
+                  seen.add(j);
+                  path.push([...p, j]);
+                }
+            }
+            if (trap) break;
+            s.act();
+          }
+          if (
+            trap ||
+            c.lives !== 3 - retry ||
+            c.wrong !== retry ||
+            c.progress !== 1
+          ) {
+            if (++fail <= 6)
+              console.log(
+                l,
+                side,
+                retry,
+                speed,
+                d().clock,
+                c.lives,
+                c.progress,
+                d().at,
+              );
+          }
+        }
+  assert.equal(fail, 0);
+});
+
+test("Both bottom corners allow an escape and one payment, including an incoming coiled hunter", () => {
+  for (let level = 1; level <= 10; level++)
+    for (const right of [false, true]) {
+      const { d, c, f, tick, s } = field(level);
+      const last = d().tiles.at(-1).r;
+      const at = right ? d().tiles.length - 1 : d().tiles.length - last - 1;
+      const exit = d().tiles[at].links[right ? 0 : 1];
+      for (const waiting of [true, false]) {
+        f.place(at);
+        d().enemies.length = 0;
+        const e = {
+          pos: exit,
+          dest: waiting ? exit : at,
+          sign: waiting ? undefined : T.jetDown,
+          windup: waiting ? 0 : 0.25,
+          step: 0,
+          period: 0.31,
+          ball: false,
+          last: d().moves - (waiting ? 0 : 1),
+        };
+        d().enemies.push(e);
+        s.down(d().tiles[exit]);
+        assert(d().vault && e.diving);
+        tick(28);
+        assert.equal(d().at, exit);
+        assert.equal(e.pos, at);
+        assert(
+          !d().jump &&
+            d().grace > 0 &&
+            c.lives === 3 &&
+            c.extraCoins === 1 &&
+            !c.wrong &&
+            !c.progress,
+        );
+      }
+    }
 });

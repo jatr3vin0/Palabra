@@ -830,9 +830,9 @@ Each row refers to the batch size and original item number in the owner’s thre
 | Batch | Item | Initial finding | Current behavior and limits |
 | --- | --- | --- | --- |
 | 320 | 1 | Core found | Fragile stones marked Otra vez flip back on a return hop until all gold. Completed gold locks while collecting the last runes to avoid trapping the player. |
-| 320 | 2 | Partial | The violet ball hatches at the base. The serpent takes one hop for each move, including rapid inputs. A marked landing and directional sign preview its route. Spoken cues are spaced so the vocabulary broadcast can finish. |
-| 320 | 3 | Core found | Side discs fly to the top. The announced side grants armor. Luring an adjacent pursuer off the board earns six coins and a falling animation. Unrelated threats survive the trip. |
-| 320 | 4 | Partial | Limpio and Sucio undo completed stones. Catch the announced one first for three coins and four seconds of ice on its partner. The other first costs a life and the pair returns. Enemy contact does not mark a vocabulary item wrong. |
+| 320 | 2 | Partial | The violet egg starts earlier. The serpent coils and hisses over a marked landing before jumping. Spoken directions leave room for lesson calls. When it blocks the only exit from a lower corner, jump over it as it dives. This pays one coin per corner per peak. |
+| 320 | 3 | Core found | Each peak calls the shield disc direction, including after the advanced color instruction. Arriba discs fly to the top. Luring a nearby serpent off the edge pays six coins and preserves unrelated threats. |
+| 320 | 4 | Partial | Preview both names before entry. Limpio and Sucio undo stones. Catch the named one for three coins and four seconds of ice. Catch the frozen partner for two more and a shield. Wrong-first costs a life and swaps the places for a retry. Missed twins return. No duplicate word grades. |
 | 320 | 5 | Partial | Wall climbers under Al revés signs traverse cube faces in alternating directions. Their claws, arrows, path indicators and row placement distinguish them from falling balls. |
 | 320 | 6 | Core found | Every third red ball carries a drawn star and calls La estrella. Catch it for a shield and two coins. Ordinary balls damage armor or health. |
 | 320 | 7 | Core found | Advanced boards require the green layer before gold. Premature second hops reset that stone. Completing the first phase locks the sequence so toggles cannot restart the entire phase. |
