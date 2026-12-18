@@ -68,6 +68,7 @@ const flags = [
   "perseguidor",
 ];
 const modes = ["pan", "mapa", "llave", "escudo"];
+const awardText = { size: 23, color: "#fff6c2", stroke: "#102139", sw: 5 };
 const merchant: Look = {
   style: "bun",
   hair: "#40253b",
@@ -583,6 +584,9 @@ export const aventura: GameDef = mission(
       );
       let budget = Math.ceil(lev.flagX / 260) + 38;
       let lastSecond = budget,
+        midway = false,
+        timePoints = 0,
+        streakCoins = 0,
         coinGoal = Math.min(35, 12 + world * 2 + n),
         total = 0,
         airCoins = 0,
@@ -983,6 +987,7 @@ export const aventura: GameDef = mission(
           if (remix === 1 && !g.miss) {
             timeBonus += 2;
             budget += 2;
+            lastSecond = Math.ceil(budget - elapsed);
             ctx.fx.popup(sx - cam, sy - 54, "+2 s", "#84faff");
           } else if (remix === 3) {
             // A correct delivery opens a fork: low singles or airborne doubles.
@@ -1255,6 +1260,52 @@ export const aventura: GameDef = mission(
           trail.y[frame] = y;
         }
       }
+      function drawReward(g: CanvasRenderingContext2D) {
+        if (chest > 0) {
+          // The lid lifts and the new heart rises out of the coin chest.
+          const open = Math.min(1, (5 - chest) * 2.8);
+          g.save();
+          g.translate(77, 355);
+          g.fillStyle = "#6e331d";
+          rr(g, -36, -13, 72, 44, 9);
+          g.fill();
+          g.strokeStyle = "#ffce53";
+          g.lineWidth = 5;
+          g.stroke();
+          g.save();
+          g.translate(-36, -13);
+          g.rotate(-0.84 * open);
+          rr(g, 0, -16, 72, 17, 6);
+          g.fill();
+          g.stroke();
+          g.restore();
+          g.fillStyle = "#ffe889";
+          g.fillRect(-7, -16, 14, 25);
+          g.translate(0, -15 - open * 42 + Math.sin(ctx.t * 6) * 4);
+          g.fillStyle = "#f63961";
+          g.strokeStyle = "#fff5cf";
+          g.lineWidth = 3;
+          g.beginPath();
+          g.moveTo(0, 17);
+          g.bezierCurveTo(-45, -9, -12, -31, 0, -13);
+          g.bezierCurveTo(12, -31, 45, -9, 0, 17);
+          g.fill();
+          g.stroke();
+          g.restore();
+          txt(g, "vida extra", 83, 411, awardText);
+        } else if (airCoins > 1) {
+          const run = Math.min(10, airCoins);
+          g.fillStyle = "#142340ed";
+          rr(g, 42, 269, 138, 67, 15);
+          g.fill();
+          txt(g, "×" + run, 111, 293, awardText);
+          for (let i = 0; i < 10; i++) {
+            g.fillStyle =
+              i < run ? (run === 10 ? "#6affde" : "#ffca42") : "#475f7e";
+            g.fillRect(53 + i * 12, 313, 9, 12);
+          }
+        }
+      }
       function complete() {
         if (
           (remix === 2 && !perfect) ||
@@ -1266,8 +1317,8 @@ export const aventura: GameDef = mission(
         }
         trail.time = elapsed;
         trail.coins = total;
-        points +=
-          Math.max(0, budget - Math.floor(elapsed)) * 10 + (perfect ? 500 : 0);
+        timePoints = Math.max(0, budget - Math.floor(elapsed)) * 10;
+        points += timePoints + (perfect ? 500 : 0);
         trail.points = points;
         placement = saveRun(key, trail);
 
@@ -1303,13 +1354,23 @@ export const aventura: GameDef = mission(
             }
             return;
           }
+          // Both camera views use one clock. Do not revoke a finish while
+          // the runner is already celebrating at the flag.
           if (
-            chasing &&
+            !P.win &&
             ((remix === 1 && elapsed >= budget) || (remix === 2 && !perfect))
           ) {
             ctx.finish(false);
             return;
           }
+          const seconds = Math.ceil(budget - elapsed);
+          if (!P.win && seconds < lastSecond) {
+            lastSecond = seconds;
+            // The next obstacle needs the speech slot at the start of a beat.
+            if (seconds > 0 && seconds <= 10 && (!chasing || chase.canCount()))
+              heard(counts[seconds]);
+          }
+          chest = Math.max(0, chest - dt);
           if (chasing) {
             const oldLives = ctx.lives,
               oldMisses = chase.mistakes();
@@ -1329,20 +1390,10 @@ export const aventura: GameDef = mission(
             charge = Math.min(1, charge + dt * 1.8);
             if (!ctx.held("down") || botOn) release();
           }
-          if ((remix === 1 && elapsed >= budget) || (remix === 2 && !perfect)) {
-            ctx.finish(false);
-            return;
-          }
-          const seconds = Math.ceil(budget - elapsed);
-          if (seconds < lastSecond) {
-            lastSecond = seconds;
-            if (seconds > 0 && seconds <= 10) heard(counts[seconds]);
-          }
           if (P.on) airCoins = 0;
           duck -= dt;
           bird -= dt;
           swarm -= dt;
-          chest -= dt;
           stunTime -= dt;
           unlock -= dt;
           loot -= dt;
@@ -2042,7 +2093,8 @@ export const aventura: GameDef = mission(
                 skyTaken++;
                 ctx.fx.burst(skyStart + token * 67 - cam, 332, "#ffdc58", 10);
                 addCoin(2);
-                points += 200;
+                airCoins++;
+                points += 200 + 25 * Math.min(10, airCoins);
                 if (skyTaken === 12) {
                   points += 1000;
                   ctx.fx.burst(P.x - cam, P.y - 44, "#6bfff7", 68);
@@ -2100,10 +2152,12 @@ export const aventura: GameDef = mission(
             hurt("rain");
           if (guardian && P.x > lair) P.x = lair;
           for (const cp of lev.checks)
-            if (P.x > cp && cp > check) {
-              check = cp;
+            if (P.x >= cp && !midway) {
+              midway = true;
+              check = Math.max(check, cp);
               points += 500;
-              call("¡llegaste!");
+              call("¡llegaste! +500");
+              ctx.fx.burst(cp - cam, GROUND_Y - 135, "#54ffcc", 48);
               ctx.sfx("good");
               if (!reserve) reserve = "escudo";
               heard(V.avFlag);
@@ -2119,7 +2173,8 @@ export const aventura: GameDef = mission(
               coinRun = coinTime > 0 ? coinRun + 1 : 1;
               coinTime = 1.25;
               if (coinRun % 5 === 0) {
-                ctx.extraCoins += 3;
+                streakCoins += 3;
+                addCoin(3);
                 P.inv = Math.max(P.inv, 2);
                 call("¡cinco! +3");
                 ctx.fx.burst(P.x - cam, P.y - 50, "#ffdb54", 40);
@@ -2130,7 +2185,8 @@ export const aventura: GameDef = mission(
               if (!P.on) {
                 airCoins++;
                 points += 25 * Math.min(10, airCoins);
-                if (airCoins >= 3) call("×" + airCoins);
+                if (airCoins === 10)
+                  ctx.fx.burst(P.x - cam, P.y - 40, "#ffd259", 38);
               } else points += 25;
               ctx.sfx("good");
               ctx.fx.burst(k.x - cam, k.y, "#ffd93d", 6);
@@ -2297,6 +2353,24 @@ export const aventura: GameDef = mission(
           }
           if (chasing) {
             chase.draw(g);
+            const left = Math.max(0, Math.ceil(budget - elapsed));
+            g.fillStyle = left <= 10 ? "#872844ed" : "#0e2542ec";
+            rr(g, 246, 187, 228, 53, 18);
+            g.fill();
+            txt(
+              g,
+              (left > 0 && left <= 10
+                ? counts[left] + " · "
+                : remix === 1
+                  ? "Tiempo · "
+                  : "") +
+                left +
+                " s",
+              360,
+              214,
+              awardText,
+            );
+            drawReward(g);
             const frame = Math.floor(elapsed * 15);
             if (ghost && ghost.x[frame] < 0) {
               g.save();
@@ -2725,7 +2799,7 @@ export const aventura: GameDef = mission(
             if (x > -40 && x < 760) {
               g.fillStyle = "#e8e8f0";
               g.fillRect(x, GROUND_Y - 150, 6, 150);
-              g.fillStyle = check >= cp ? "#4ade80" : "#fbbf24";
+              g.fillStyle = midway ? "#4ade80" : "#fbbf24";
               g.beginPath();
               g.moveTo(x + 6, GROUND_Y - 150);
               g.lineTo(x + 56, GROUND_Y - 130);
@@ -3089,7 +3163,7 @@ export const aventura: GameDef = mission(
             g.stroke();
           }
           if (swarm > 0) label("¡peligro!", 360, 404);
-          if (chest > 0) label("vida extra", 360, 370);
+
           if (unlock > 0) label("¡atajo!", 360, 378);
           if (loot > 0) label("¡fuego!", 360, 412);
           if (guardian && lair - cam < 820) {
@@ -3312,14 +3386,30 @@ export const aventura: GameDef = mission(
             (remix ? remixes[remix] + " · " : "") +
               Math.max(0, Math.ceil(budget - elapsed)) +
               " s" +
-              (remix === 3 ? " · " + total + "/" + coinGoal : ""),
+              (remix === 3
+                ? " · " + total + "/" + coinGoal
+                : remix === 1 && timeBonus
+                  ? "  (+" + timeBonus + ")"
+                  : ""),
             360,
             remix || highCue || sky > 0 ? 244 : 291,
           );
-          if (placement && P.win > 0)
-            label("Récord · " + placement + " / 3", 360, 378);
-          else if (remix === 1 && timeBonus)
-            label("+" + timeBonus + " s", 584, 244);
+          if (!shop && !wheel && !bag) drawReward(g);
+          if (P.win > 0) {
+            g.fillStyle = "#0c233aed";
+            rr(g, 150, 325, 420, 128, 24);
+            g.fill();
+            g.strokeStyle = "#ffdb63";
+            g.lineWidth = 4;
+            g.stroke();
+            txt(g, "¡Llegaste!", 360, 354, awardText);
+            label("Tiempo   +" + timePoints + " pts", 360, 391);
+            label(
+              placement ? "Récord · " + placement + " / 3" : points + " pts",
+              360,
+              426,
+            );
+          }
           if (remix === 2 && !P.win && !shop && !bag && !wheel) {
             if (guardWindow > 0) {
               g.beginPath();
@@ -3556,6 +3646,10 @@ export const aventura: GameDef = mission(
           elapsed,
           total,
           airCoins,
+          streakCoins,
+          midway,
+          timePoints,
+          chest,
           air,
           wet,
           held,

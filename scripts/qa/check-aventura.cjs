@@ -127,8 +127,9 @@ async function scenario({ level, mode }) {
       s.solve();
       tick(6);
       if ([1, 4, 6, 10, 24].includes(level)) {
-        if (d().record && d().chasing && d().chase.index === 2 && !shots.chase)
-          snap("chase");
+        if (d().chasing && d().chase.index === 2 && !shots.chase) snap("chase");
+        if (d().midway && !shots.midway) snap("midway");
+        if (d().chest > 0 && !shots.life) snap("life");
         if (d().guardWindow > 0 && !shots.shield) snap("shield");
         if (d().gi === 1 && !shots.reward) snap("reward");
         if (d().win > 0 && !shots.result) snap("result");
@@ -143,6 +144,11 @@ async function scenario({ level, mode }) {
         "podium",
       );
       check(n !== 3 || saved.x.some((x) => x < 0), "pursuit ghost");
+      check(v.midway, "flag skipped");
+      check(
+        v.timePoints === Math.max(0, v.budget - Math.floor(v.elapsed)) * 10,
+        "time award",
+      );
       check(v.gi === v.gates && !c.wrong, "words");
       check(v.placement > 0 || v.record, "missing result");
       check(race !== 1 || v.timeBonus === v.gates * 2, "time bonus");
@@ -151,6 +157,9 @@ async function scenario({ level, mode }) {
     }
     return {
       shots,
+      midway: v.midway,
+      timePoints: v.timePoints,
+      streakCoins: v.streakCoins,
       podium: saved?.podium?.length,
       blocks: v.blocks,
       source: v.damageSource,
@@ -182,7 +191,7 @@ async function scenario({ level, mode }) {
     if (mode === "timeout") {
       until(() => c.over, 18000);
       check(!c.progress && !c.wrong, "timeout graded");
-    } else if (mode === "alto" || mode === "skip") {
+    } else if (mode === "alto" || mode === "skip" || mode === "life") {
       key("ArrowRight", true);
       until(() => d().x >= 1350);
       key("ArrowRight", false);
@@ -210,6 +219,39 @@ async function scenario({ level, mode }) {
         "five " + d().chain + " " + d().x + " " + wait,
       );
       check(!!d().sky === (mode === "alto"), "sky state");
+      if (mode === "life") {
+        left = right = false;
+        const before = c.lives;
+        for (let f = 0; f < 650 && d().chain < 8; f++) {
+          const dx = d().practiceX - d().x;
+          if (left !== dx < -18) key("ArrowLeft", (left = dx < -18));
+          if (right !== dx > 18) key("ArrowRight", (right = dx > 18));
+          tick(1);
+        }
+        key("ArrowLeft", false);
+        key("ArrowRight", false);
+        check(d().chain === 8 && c.lives >= before + 1, "eight");
+        tick(32);
+        snap("eighth");
+        const start = d().total;
+        for (
+          let f = 0;
+          f < 12000 && !c.over && !s.encounter() && d().total < 100;
+          f += 3
+        ) {
+          s.solve();
+          tick(3);
+        }
+        check(
+          heard.includes("¡Cincuenta!") &&
+            d().total >= 100 &&
+            heard.includes("¡Cien!") &&
+            d().chest > 0,
+          "hundred " + start + " " + d().total,
+        );
+        tick(39);
+        snap("life");
+      }
       if (mode === "alto") {
         key("ArrowRight", true);
         until(() => d().skyTaken >= 3, 130);
@@ -219,6 +261,7 @@ async function scenario({ level, mode }) {
         until(() => d().skyTaken === 12, 60);
         check(d().points >= before + 1200, "sky combo award");
         key("ArrowRight", false);
+        check(d().airCoins >= 10, "airborne multiplier");
         snap("reward");
       }
     } else if (mode === "coins") {
@@ -261,7 +304,10 @@ async function scenario({ level, mode }) {
       check(d().vy < 0, "launch");
     }
   }
-  check(!c.wrong && !c.progress, "unearned credit");
+  check(
+    !c.wrong && (mode === "life" ? c.progress === d().gi : !c.progress),
+    "unearned credit",
+  );
   return {
     shots,
     heard,

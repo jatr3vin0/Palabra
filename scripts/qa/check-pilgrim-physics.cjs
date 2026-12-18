@@ -30,7 +30,7 @@ function load(file) {
       .readFileSync("src/quest/" + file + ".ts", "utf8")
       .replace(
         "dbg: () => ({",
-        "fixture:()=>({P,lev,addCoin,take,bridge,stockUse,equip,activate,doorX,answerGate,bumpTile,lifts,supplies,discover}),dbg:()=>({",
+        "fixture:()=>({P,lev,setClock:seconds=>{elapsed=budget-seconds;lastSecond=budget;remix=1},complete,addCoin,take,bridge,stockUse,equip,activate,doorX,answerGate,bumpTile,lifts,supplies,discover}),dbg:()=>({",
       ),
     {
       compilerOptions: {
@@ -637,4 +637,98 @@ test("Fourth descent calls Alto before five, only a timed jump opens the coin cu
           assert.equal(ctx.wrong + ctx.correct, 0);
         }
       }
+});
+test("Midway pays once even when an auto-save lands on the same tile", () => {
+  for (let l = 0; l < 32; l++) {
+    const { ctx, P, lev, d, step, heard } = start(l >> 2, l % 4);
+    const cp = lev.checks[0];
+    P.x = cp;
+    P.vx = P.vy = 0;
+    const before = d().points;
+    step();
+    assert(
+      d().midway && d().checkX >= cp && d().points >= before + 500,
+      "flag " + l,
+    );
+    const paid = d().points;
+    P.x = cp - 40;
+    step();
+    P.x = cp + 1;
+    step();
+    assert.equal(d().points, paid);
+    assert.equal(heard.filter((t) => t === "¡Llegaste!").length, 1);
+    assert.equal(ctx.wrong + ctx.correct, 0);
+  }
+});
+test("Five-coin streaks reach the wallet, ten airborne multipliers cap and life awards persist", () => {
+  const { ctx, P, step, d, lev, addCoin, heard } = start();
+  addCoin(84);
+  P.on = false;
+  P.y = 510;
+  P.vy = 0;
+  lev.coins.length = 0;
+  for (let i = 0; i < 12; i++)
+    lev.coins.push({ x: P.x, y: P.y - 40, got: false });
+  const before = d().points;
+  step();
+  assert.equal(d().points - before, 25 * (55 + 20));
+  assert.equal(d().airCoins, 12);
+  assert.equal(d().streakCoins, 6);
+  assert.equal(d().coins, 102);
+  assert.equal(ctx.extraCoins, 102);
+  assert.equal(ctx.lives, 4);
+  assert(d().chest > 0);
+  assert.deepEqual(heard.slice(-2), ["¡Cincuenta!", "¡Cien!"]);
+  step(50);
+  assert.equal(d().airCoins, 0);
+  assert.equal(ctx.lives, 4);
+  assert.equal(d().coins, 102);
+});
+test("Finish clock, zero boundary and pursuit timeout use one time budget", () => {
+  const exact = start();
+  exact.setClock(0);
+  exact.complete();
+  exact.step(115);
+  assert(exact.ctx.win);
+  assert.equal(exact.d().timePoints, 0);
+  const late = start();
+  late.setClock(-0.01);
+  late.complete();
+  assert(late.ctx.over && !late.ctx.win && !late.d().placement);
+  const early = start();
+  early.setClock(9.75);
+  early.complete();
+  assert.equal(early.d().timePoints, 100);
+  for (let world = 0; world < 8; world++) {
+    const { ctx, scene, d, step, setClock, heard } = start(world, 3);
+    scene.solve();
+    for (let f = 0; f < 6000 && !d().chasing; f++) step();
+    assert(d().chasing);
+    const before = ctx.correct;
+    setClock(9.3);
+    const old = heard.length;
+    step(570);
+    assert(ctx.over && !ctx.win);
+    assert.equal(d().placement, 0);
+    assert.equal(ctx.correct, before);
+    assert.equal(ctx.wrong, 0);
+    assert(
+      heard
+        .slice(old)
+        .some((s) =>
+          [
+            "nueve",
+            "ocho",
+            "siete",
+            "seis",
+            "cinco",
+            "cuatro",
+            "tres",
+            "dos",
+            "uno",
+          ].includes(s),
+        ),
+      "count " + world,
+    );
+  }
 });

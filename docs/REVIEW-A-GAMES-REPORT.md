@@ -142,6 +142,12 @@ Items 320/4 and 320/6. The duet gives a flash and a spatially distinct lower voi
 
 A failed level-one touch test exposed a separate issue. Extra time delayed the boss beat, even closing an active window. A focused test reproduced it. The power now leaves the opening unchanged and extends the playable part. All nine model checks, 60 campaigns, 120 browser touch checks and three exported-preview checks passed after the change. Browser audio probes checked duet pitch shift and five coda clips per engine, including slow WebKit playback. Hardware speaker quality is open.
 
+### Aventura checkpoints, chase clock and aerial rewards
+
+A safe landing can no longer suppress the 500-point flag. Backtracking never pays twice. The timed route shows the clock through all eight pursuits. Spanish numbers appear during the last ten seconds and play in gaps between hazard cues. The finish card shows points earned from time remaining. The airborne meter counts up to ×10, including sky coins. Five-pickup streaks now pay three spendable coins. Each 100 earned coins and each eighth rebound open a heart chest labeled vida extra. No new spoken lines.
+
+All 23 scene checks passed, including a forced same-tile save, a return to the flag, cutoff timing and a timeout during every chase. Chromium and WebKit completed 448 input scenarios. The 64 life scenarios use controls through eight rebounds and then the solver to reach 100 coins. All 256 route attempts reached guardian entry with correct time points and flag credit. The separate 192 full campaigns finished with 864 correct credits. These results cover automated browser play.
+
 ### Aventura shop and spring yard
 
 The merchant now quotes a selected item before purchase. Tap the merchant for a repeat or select the same item to confirm. A full bag, duplicate map, full health or low balance explains why a sale is unavailable. Quick bread use on the road still costs three. The fourth descent calls ¡Alto! before contact. Jump during that window and steer right on the fifth rebound for twelve double coins and a 1,000-point sweep bonus. Staying on the pads still earns a life at eight. A running start on water used to swallow the first bounce in stage 9. An active pad now receives that impact first. No new spoken lines.

@@ -1039,6 +1039,8 @@ export function pursuit(
     hint,
     buy,
     tap,
+    // Keep the start of each obstacle clear for its Spanish warning.
+    canCount: () => t > 0.82 && interval() - t > 0.65,
     mistakes: () => misses,
     runnerX: () => 360 + 158 * lane,
     runnerY: () => 740 - 151 * Math.sin((Math.PI * jump) / 0.96),

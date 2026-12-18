@@ -53,7 +53,7 @@ Each row refers to the batch size and original item number in the owner’s thre
 | 225 | 6 | Core found | Slams and charged throws enter timed vaults. The first visit reveals the word and a persistent hammer. |
 | 225 | 7 | Core found | Walkers, flyers, plants, armored enemies and pursuers have different reactions. The armored enemy falls from an underside block hit. Pursuers replace ordinary walkers on harder courses. |
 | 225 | 8 | Core found | Seesaws tip under the runner’s weight and level out after a dismount. Collapse, conveyor, orbit and cloud lifts retain their paths. Conveyor arrows show empuja. |
-| 225 | 9 | Partial | Midway and finish flags, bonus points for spare time and a spoken ten-second countdown. Only the timed remix enforces the clock. |
+| 225 | 9 | Partial | The flag awards 500 once independently of safe respawns. Finish time converts to visible points. Both camera views retain the timer. During pursuit the last ten seconds show Spanish numbers, with count audio between obstacle warnings. Only Tiempo ends at zero. |
 | 225 | 10 | Core found | Eight guardian sequences culminate in a moving weak point and thrown key crate. The last two demand four and six dodges. The gate key is credited on impact. |
 | 225 | 11 | Core found | One reserve slot for a shield, potion or key. Open the bag and use it while moving. |
 | 225 | 12 | Partial | Use on the ridge triggers a sweeping slide, vertical loop and launch. The routed loop is scripted after entry. |
@@ -68,7 +68,7 @@ Each row refers to the batch size and original item number in the owner’s thre
 | 150 | 6 | Partial | Charge and release five cargo types. Only the requested object opens each bell shortcut. Wrong cargo leaves the optional route locked. |
 | 150 | 7 | Partial | Slide into a loop or board a lift with Use. Face the indicated direction and use the lever again before the split. Failure routes through a danger loop. |
 | 150 | 8 | Partial | Guardians telegraph fire, rising flood and falling stone. A summoned creature can be stunned and thrown. The key crate homes vertically after the dodges. |
-| 150 | 9 | Partial | Coins mark routes, multiply aerial score and trigger spoken milestones. One hundred pays a life with a celebration and vida extra banner. |
+| 150 | 9 | Partial | Ground trails and pit arcs pay coins. Air pickups and the sky route build a visible multiplier up to ×10. Streak bonuses reach the spendable wallet. Each hundred earned opens a vida extra chest regardless of spending. Fifty and hundred use recorded Spanish. |
 | 150 | 10 | Partial | Eight forward-facing finales feature a thorn wheel, sand vortex, flood, flying flock, castle fire, eclipse, avalanche and collapsing mine. Time a double jump, brace in gusts, jump into a current, cross moving clouds, collect and use keys, remember directions, brake or duck then leap. A flag tap or B buys a three-coin midpoint retry. Each obstacle pays once. |
 
 ## Escuadrilla del Pacífico · `aviones`
