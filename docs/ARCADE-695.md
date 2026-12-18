@@ -413,7 +413,7 @@ Each row refers to the batch size and original item number in the owner’s thre
 | 225 | 9 | Core found | Tested · Fault tests approach a valve against its arrow and verify the spoken direction. |
 | 225 | 10 | Partial | Tested · Edge-first locks, recovery voice and a full flood. Risk tests check life and grade independently. |
 | 225 | 11 | Partial | Adapted · Three new connections without a cut flash the houses and earn a bridge. A test uses the earned crossing in each level and removes it without losing the other cable. |
-| 225 | 12 | Core found | Adapted · Town 4 has four installations with two red faulty feeds. Cut and rewire the feeds, then test the others. No free lesson credit. The faults are signaled rather than hidden. |
+| 225 | 12 | Core found | Town 4 swaps two feeds. Compare the colors and dot counts to find them. Rewire those two first for three extra coins, then trace the healthy lines. Only physical connections earn lesson credit. |
 | 225 | 13 | Not located | Tested · Two touch IDs move distinct paths on levels 6–10. Both must finish before release for the combo. Physical thumb test pending. |
 | 225 | 14 | Partial | Adapted · Food, animal and home metadata select wire colors. Blue river overrides family color. Generic categories use gold. Heat limits need further balancing. |
 | 225 | 15 | Partial | Tested · Level 10 final town requires eight circuits on 81 tiles with two decks, a lamp sequence and a guardian. Also tested with five words. |

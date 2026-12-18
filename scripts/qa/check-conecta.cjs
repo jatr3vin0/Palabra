@@ -27,6 +27,15 @@ async function scenario({ level, mode }) {
     heard.push(t);
     say(t);
   };
+  // Expedition streaks can also pay coins inside the wrapped answer.
+  let lessonBonus = 0;
+  const answer = c.answer.bind(c);
+  c.answer = (...args) => {
+    const before = c.extraCoins;
+    const result = answer(...args);
+    lessonBonus += c.extraCoins - before;
+    return result;
+  };
   const check = (b, msg) => {
     if (!b)
       throw Error(level + " " + mode + " " + msg + " " + JSON.stringify(d()));
@@ -465,6 +474,22 @@ async function scenario({ level, mode }) {
     }
     snap("town" + towns);
     const indices = Array.from({ length: v.lines }, (_, i) => i);
+    const detective = towns === 4 && (mode === "clean" || mode === "risk");
+    const initial = c.extraCoins - lessonBonus;
+    if (detective) {
+      const faults = indices.filter((i) => v.feeds[i] !== i);
+      check(
+        faults.length === 2 &&
+          v.feeds[faults[0]] === faults[1] &&
+          v.feeds[faults[1]] === faults[0],
+        "crossed pair",
+      );
+      const order = mode === "clean" ? -1 : 1;
+      indices.sort(
+        (a, b) =>
+          order * (Number(faults.includes(a)) - Number(faults.includes(b))),
+      );
+    }
     if (v.bridge >= 0 && level % 2 === 0) indices.reverse();
     if (mode === "lamp") {
       tap(-2);
@@ -477,6 +502,22 @@ async function scenario({ level, mode }) {
     }
     for (const i of indices) {
       wire(i);
+      if (detective && i === indices[1]) {
+        const accurate = mode === "clean";
+        check(
+          d().repairs === (accurate ? 2 : 0) && d().accurate === accurate,
+          "fault order",
+        );
+        check(
+          c.extraCoins - lessonBonus === initial + (accurate ? 3 : 0),
+          "detective reward",
+        );
+        check(
+          d().feeds.filter((k, n) => k !== n).length === (accurate ? 0 : 2),
+          "remaining errors",
+        );
+        snap("diagnosis");
+      }
       if (mode === "lamp" && v.bridge < 0 && i === v.lamp) {
         check(
           d().spent && !d().armed && d().sheltered >= 0 && d().heat === 0,

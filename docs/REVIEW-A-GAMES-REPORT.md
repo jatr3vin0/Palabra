@@ -10,6 +10,12 @@ After the Nieve adjustment the full run reached all Spanish goals and completed 
 
 The text of every entry in the review matched the corresponding uploaded list. The package includes a source check with a hash of each list and each request. The static build passed with the missing-voice override. The requested TypeScript filter returned no source errors. Unfiltered TypeScript reported 22 diagnostics in qa-tmp, scripts/sim-srs.ts and the server entry files.
 
+### Conecta · crossed feeds
+
+Item 225/12. Four installed connections now conceal two randomized swaps. Colored signal panels with one to four dots let players compare a word to its house even when multiple words have the same category. Correct the two faults first for three extra coins. Tracing either healthy wire first keeps the board playable and forfeits that bonus. All four connections still require manual routing. A screenshot revealed wire ends covering labels. Cables and their current now stop at the tile edge. No new spoken text.
+
+The first reward test also counted unrelated expedition streak coins. The test now measures those separately. The full 206 browser scenarios include 20 ordered repairs and 20 healthy-first paths. All 60 campaigns completed 28/28, and all three preview sizes passed.
+
 ### Columnas · color practice
 
 Item 150/4. The earlier round forgot which hue needed practice. The new local weights store five integers only. If storage fails, the round keeps adapting. No new spoken text or learning data changes. The initial seeded test failed. Afterward the touch tests checked remembered hues, contact clears, picture placement, spoken picture cues and the absence of bonus lesson credit. All 500 scenarios, 60 campaign runs, three preview checks and the 10/10 real-time bot passed.

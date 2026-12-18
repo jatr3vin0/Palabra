@@ -132,6 +132,13 @@ export function townGrid(c: GameCtx, look: Look): Scene {
     guide = "",
     opened = -1;
   const installed = new Uint8Array(8);
+  // A feed can be swapped even if both words belong to the same category.
+  const feeds = new Uint8Array(8);
+  let repairs = 0,
+    accurate = false;
+  function relay(i: number) {
+    return installed[i] ? feeds[i] : i;
+  }
   const connected = (i: number) =>
     !installed[i] && last(paths[i]) === last(route[i]);
   const locked = (j: number) =>
@@ -292,6 +299,9 @@ export function townGrid(c: GameCtx, look: Look): Scene {
     gatesForTown();
     repair = board === 4;
     installed.fill(0);
+    repairs = 0;
+    accurate = repair;
+    for (let i = 0; i < lines; i++) feeds[i] = i;
     rail = 3;
     lightning = 20 - rank * 1.5;
     strikes = 0;
@@ -299,6 +309,10 @@ export function townGrid(c: GameCtx, look: Look): Scene {
     live = upper = span = top = charged = previous = parade = opened = -1;
     count = chain = night = heat = flash = flood = safe = noticeTime = wait = 0;
     if (repair) {
+      const a = Math.floor(Math.random() * lines);
+      const b = (a + 1 + Math.floor(Math.random() * (lines - 1))) % lines;
+      feeds[a] = b;
+      feeds[b] = a;
       for (let i = 0; i < lines; i++) {
         installed[i] = 1;
         for (const j of route[i]) place(i, j);
@@ -314,7 +328,7 @@ export function townGrid(c: GameCtx, look: Look): Scene {
         : offsets[0]
           ? "×2   Keep the second lane clear"
           : repair
-            ? "Cut red wires   •   Test each blue wire"
+            ? "Fix 2 crossed colors first +3 · Trace all 4"
             : "Gold word → meaning · cover every tile";
     banner = titles[chapter] + "   " + board;
     c.setPrompt({
@@ -449,6 +463,15 @@ export function townGrid(c: GameCtx, look: Look): Scene {
       spendBridge(paths[i][Math.floor(paths[i].length / 2)], false);
     if (!paid[i]) {
       paid[i] = 1;
+      if (repair && feeds[i] !== i) {
+        repairs++;
+        if (repairs === 2 && accurate && !c.hintOn && !reveal) {
+          c.extraCoins += 3;
+          c.fx.burst(X(j), Y(j), power[i], 52);
+          c.fx.popup(360, 545, "¡Reparado! +3", glow);
+        }
+        if (repairs === 2) guide = "Trace the remaining connections";
+      }
       if (paired && held.size === 2) {
         let both = true;
         for (const id of held.values()) if (!connected(id)) both = false;
@@ -651,10 +674,10 @@ export function townGrid(c: GameCtx, look: Look): Scene {
         live = -1;
       }
       if (installed[i]) {
+        const fault = feeds[i] !== i;
+        if (!fault && repairs < 2) accurate = false;
         clear(i);
-        message(
-          i < 2 ? "Repara   ·   " + words[i].es : "Prueba   ·   " + words[i].es,
-        );
+        message((fault ? "Repara   ·   " : "Prueba   ·   ") + words[i].es);
       }
       if (paths[i].length) {
         const a = paths[i],
@@ -753,6 +776,7 @@ export function townGrid(c: GameCtx, look: Look): Scene {
       return;
     }
     slide = Math.max(0, slide - dt);
+    if (repair && (reveal > 0 || c.hintOn)) accurate = false;
     reveal = Math.max(0, reveal - dt);
     flash = Math.max(0, flash - dt);
     safe = Math.max(0, safe - dt);
@@ -1118,18 +1142,23 @@ export function townGrid(c: GameCtx, look: Look): Scene {
       for (let lane = 0; lane <= (offsets[i] ? 1 : 0); lane++) {
         g.beginPath();
         for (let k = 0; k < a.length; k++) {
-          const j = a[k] + lane * offsets[i],
-            x = X(j),
-            y = Y(j) + (ends[j] >= 0 ? u * 0.37 : 0);
-          if (!k || (ghost && i < 2 && k === Math.floor(a.length / 2)))
-            g.moveTo(x, y);
+          const j = a[k] + lane * offsets[i];
+          let x = X(j),
+            y = Y(j);
+          if (ends[j] >= 0) {
+            // Stop at the near edge so even an upward turn leaves the word visible.
+            const near = a[k ? k - 1 : 1] + lane * offsets[i];
+            x += (X(near) - x) * 0.46;
+            y += (Y(near) - y) * 0.46;
+          }
+          if (!k) g.moveTo(x, y);
           else g.lineTo(x, y);
         }
         g.lineWidth = width + 6;
         g.strokeStyle = "#0c1839";
         g.stroke();
         g.lineWidth = width;
-        g.strokeStyle = ghost ? (i < 2 ? "#fc754d" : "#60869d") : colour;
+        g.strokeStyle = repair ? power[i] : colour;
         g.stroke();
         g.lineWidth = 3;
         g.strokeStyle = "#ffffff70";
@@ -1142,11 +1171,10 @@ export function townGrid(c: GameCtx, look: Look): Scene {
           f = t - k;
         const j = a[k],
           q = a[k + 1];
-        const x = X(j) + (X(q) - X(j)) * f;
-        const y =
-          Y(j) +
-          (Y(q) - Y(j)) * f +
-          u * 0.37 * ((ends[j] >= 0 ? 1 - f : 0) + (ends[q] >= 0 ? f : 0));
+        const fraction =
+          f + 0.46 * ((ends[j] >= 0 ? 1 - f : 0) - (ends[q] >= 0 ? f : 0));
+        const x = X(j) + (X(q) - X(j)) * fraction;
+        const y = Y(j) + (Y(q) - Y(j)) * fraction;
         plate(g, x, y, 13, 13, "#ffffff69", 6);
         plate(g, x, y, 7, 7, "#ffffff", 3);
       }
@@ -1171,23 +1199,39 @@ export function townGrid(c: GameCtx, look: Look): Scene {
       plate(g, sx - u * 0.26, sy + u * 0.34, 10, 10, ink, 5);
       plate(g, sx + u * 0.26, sy + u * 0.34, 10, 10, ink, 5);
     }
-    if (installed[0] && installed[1]) {
-      // The two faulty relays have been connected to opposite houses.
-      for (let i = 0; i < 2; i++) {
-        const a = last(route[i]),
-          b = last(route[1 - i]);
-        const bend = 50 * (i ? 1 : -1);
-        g.strokeStyle = "#ff7048";
-        g.lineWidth = 6;
-        g.beginPath();
-        g.moveTo(X(a), Y(a) + u * 0.36);
-        g.quadraticCurveTo(
-          (X(a) + X(b)) / 2 + bend,
-          (Y(a) + Y(b)) / 2 + bend,
-          X(b),
-          Y(b) + u * 0.36,
-        );
-        g.stroke();
+    if (repair) {
+      // Render the actual incoming signal on the house. Dots duplicate
+      // the color information so the comparison also works in grayscale.
+      for (let i = 0; i < lines; i++) {
+        for (let end = 0; end < 2; end++) {
+          const j = end ? last(route[i]) : route[i][0];
+          const x = X(j),
+            y = Y(j) - u * 0.36;
+          const feed = end ? relay(i) : i;
+          const on = !end || installed[i] || connected(i);
+          const revealFault = (c.hintOn || reveal > 0) && feed !== i;
+          plate(
+            g,
+            x,
+            y,
+            u * 0.61,
+            u * 0.17,
+            revealFault && blink ? paper : ink,
+            6,
+          );
+          if (!on) continue;
+          plate(g, x, y, u * 0.56, u * 0.12, power[feed], 4);
+          for (let n = 0; n <= feed; n++)
+            plate(
+              g,
+              x + (n - feed / 2) * u * 0.114,
+              y,
+              u * 0.07,
+              u * 0.07,
+              ink,
+              4,
+            );
+        }
       }
     }
     if (racer >= 0) {
@@ -1429,6 +1473,7 @@ export function townGrid(c: GameCtx, look: Look): Scene {
         canvas?.removeEventListener(event, identify, true);
     },
     hint() {
+      accurate = false;
       freeze = reveal = 6;
     },
     solve() {
@@ -1497,6 +1542,9 @@ export function townGrid(c: GameCtx, look: Look): Scene {
       bonus,
       heat,
       installed: [...installed],
+      feeds: route.map((_, i) => relay(i)),
+      repairs,
+      accurate,
       gapText: count + " / " + needed + " lit",
     }),
   };
