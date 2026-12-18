@@ -14,7 +14,7 @@ export const lessons = {
   burbujas: ["Drag to aim. Release to launch off a wall or straight up.", "Aim freely. Match for blast shots", "Pop four groups and reach the shot count. Swap with cambia. Match the tower core color or bounce twice. Race to 20 in duelo."],
   barriles: ["Climb ladders and jump the drums. Grab named prizes nearby.", "Rescue the traveler at top right", "Chain close jumps for extra time and faster movement. Tap escalera to pull one ladder to you. Trade the hammer for speed with botas. Dodge faster drums during furia."],
   tuberias: ["Jump under the ledge to flip shells. Kick before they recover.", "Kick the named shell", "Bump shells then kick the named one. Bank it off a wall to recharge POW with a chain. Tap aliado for a partner."],
-  comando: ["Tap the named robot to shoot. Jump into cages to rescue travelers.", "Cross four zones and break the fortress", "Rescued guides clear sentries. Break both towers and the core. Jump the last barrier for a bonus."],
+  comando: ["Tap the named robot to shoot. Jump into cages to rescue travelers.", "Shoot the named robot · Jump for rescues", "Jump for rescues or stay low for treasure. Shoot the leg, jump onto the lift, break the gun and hit the open core. Follow the escape signals."],
   capsulas: [
     "Fly through the canyon. Your ship fires on its own.",
     "Fly into matching cargo",

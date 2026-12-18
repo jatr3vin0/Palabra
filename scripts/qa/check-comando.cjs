@@ -1,0 +1,340 @@
+// Exercise the combat and all exits without solve. Run against a fresh static build.
+const { chromium, webkit } = require("playwright"),
+  assert = require("node:assert/strict"),
+  fs = require("node:fs");
+async function scenario({ level, mode }) {
+  const q = window.__quest,
+    e = q.engine,
+    canvas = e.canvas,
+    g = e.g;
+  q.closeAll();
+  Object.assign(q.save(), { gender: "boy", stage: 2 });
+  q.play("comando", undefined, undefined, level);
+  const c = q.session(),
+    s = c.scene,
+    d = () => s.dbg(),
+    shots = {},
+    heard = [],
+    say = c.say.bind(c);
+  c.say = (t) => {
+    heard.push(t);
+    say(t);
+  };
+  const check = (b, msg) => {
+    if (!b)
+      throw Error(level + " " + mode + " " + msg + " " + JSON.stringify(d()));
+  };
+  g.setTransform(e.scale * e.dpr, 0, 0, e.scale * e.dpr, 0, 0);
+  s.draw(g);
+  await new Promise((r) =>
+    requestAnimationFrame(() => requestAnimationFrame(r)),
+  );
+  for (
+    let t = 0;
+    t < 60 &&
+    document.elementFromPoint(innerWidth / 2, innerHeight / 2) !== canvas;
+    t++
+  )
+    await new Promise((r) => requestAnimationFrame(r));
+  const box = canvas.getBoundingClientRect();
+  canvas.setPointerCapture = () => {};
+  function snap(id) {
+    if (![1, 6, 10].includes(level) || shots[id]) return;
+    g.setTransform(e.scale * e.dpr, 0, 0, e.scale * e.dpr, 0, 0);
+    s.draw(g);
+    shots[id] = canvas.toDataURL("image/jpeg", 0.87).split(",")[1];
+  }
+  function tick(frames) {
+    for (let f = 0; f < frames && !c.over; f++) {
+      c.tick(1 / 60);
+      s.update(1 / 60);
+      c.fx.update(1 / 60);
+    }
+  }
+  function until(fn, k = 7200) {
+    for (let i = 0; i < k; i += 3) {
+      if (fn()) return;
+      tick(3);
+    }
+    check(fn(), "timeout");
+  }
+  function fire(type, x, y, id = 1) {
+    const clientX = box.x + (x * box.width) / 720,
+      clientY = box.y + (y * box.height) / 1000;
+    check(
+      document.elementFromPoint(clientX, clientY) === canvas,
+      "obstructed " +
+        x +
+        "," +
+        y +
+        " by " +
+        document.elementFromPoint(clientX, clientY)?.outerHTML.slice(0, 80),
+    );
+    canvas.dispatchEvent(
+      new PointerEvent("pointer" + type, {
+        clientX,
+        clientY,
+        pointerId: id,
+        pointerType: "touch",
+        buttons: type === "up" ? 0 : 1,
+        bubbles: true,
+        cancelable: true,
+      }),
+    );
+  }
+  function tap(x, y) {
+    fire("down", x, y);
+    fire("up", x, y);
+  }
+
+  const key = (key, on) =>
+    window.dispatchEvent(
+      new KeyboardEvent(on ? "keydown" : "keyup", {
+        key,
+        bubbles: true,
+        cancelable: true,
+      }),
+    );
+  const press = (k) => {
+    key(k, true);
+    key(k, false);
+  };
+  const robot = (correct) => {
+    const a = d();
+    return a.robots.find(
+      (r) =>
+        !r.dead &&
+        r.delay <= 0 &&
+        r.x > 179 &&
+        r.x < 616 &&
+        (r.word === a.target) === correct,
+    );
+  };
+  const shoot = (r) => tap(r.x, r.y - 118);
+  let phases = 0,
+    commands = 0,
+    missed = false;
+  if (mode === "retry") {
+    const lives = c.lives,
+      word = d().target;
+    until(() => robot(false));
+    shoot(robot(false));
+    until(() => c.wrong);
+    check(
+      c.lives === lives - 1 && !c.progress && d().target === word,
+      "debit and retain",
+    );
+    snap("miss");
+    until(() => robot(true));
+    shoot(robot(true));
+    until(() => c.progress);
+    check(c.progress === 1 && c.wrong === 1, "retry");
+  } else if (mode === "terrain") {
+    tick(32);
+    tap(d().prop, 481);
+    until(() => d().broken === 1, 110);
+    const a = d();
+    check(
+      a.scenery === 0
+        ? a.forced > 0
+        : a.scenery === 1
+          ? a.ramp > 0
+          : a.scenery === 2
+            ? a.flood > 0
+            : a.food > 0,
+      "scenery",
+    );
+    snap("scenery");
+  } else if (mode === "rescue") {
+    tick(32);
+    tap(d().lootX, 708);
+    until(() => d().rescues > 0, 110);
+    check(d().ammo > 0 && d().armor === 2 && d().chosen === 1, "rescue");
+    snap("guide");
+    tap(100, 357);
+    tick(13);
+    check(d().bomb === 1 && d().grenades === 2, "throw");
+    snap("sticky");
+    until(() => d().bomb < 0, 140);
+    tap(360, 357);
+    check(d().chosen === 0, "normal");
+  } else if (mode === "treasure") {
+    until(() => d().route !== 0, 500);
+    check(
+      d().route === 2 && d().grenades === 5 && d().food === 1,
+      "floor route",
+    );
+    snap("treasure");
+  } else if (mode === "aim") {
+    tick(10);
+    tap(583, 350);
+    const x = d().x;
+    key("ArrowRight", true);
+    tick(18);
+    check(d().strafe && d().x === x, "strafe");
+    fire("down", 42, 535);
+    tick(2);
+    check(d().bullets[0][2] < 0, "reverse");
+    fire("move", x, 433);
+    tick(26);
+    check(
+      d().bullets.some((b) => Math.abs(b[2]) < 1 && b[3] < -1),
+      "vertical",
+    );
+    fire("up", x, 433);
+    check(!d().hold, "release");
+    key("ArrowRight", false);
+    snap("aim");
+  } else {
+    let guard = 0,
+      commandsSeen = new Set();
+    while (guard++ < 3100 && !c.over && d().fin !== 2) {
+      const a = d();
+      if (a.fin === 1) {
+        const z = a.escape,
+          ratio = z.clock / z.period;
+        if (z.misses) missed = true;
+        if (mode === "fail" && !missed) {
+          tick(4);
+          continue;
+        }
+        if (ratio > 0.62 && ratio < 0.84 && !commandsSeen.has(z.step)) {
+          snap("escape" + z.command);
+          commandsSeen.add(z.step);
+          commands++;
+          if (z.command === 4) tap(z.markX, z.markY);
+          else if (z.command === 1) press("ArrowUp");
+          else if (z.command === 2) tap(360, 733);
+          else if (z.command === 3) tap(360, 551);
+          else tap(z.command === 5 ? 155 : 565, 512);
+        }
+      } else if (a.boss) {
+        phases |= 1 << a.boss;
+        snap("fort" + a.boss);
+        if (a.boss === 2) {
+          if (!a.lift) press("ArrowUp");
+        } else {
+          if (a.warning < 0.37) press(a.attack === 2 ? "ArrowDown" : "ArrowUp");
+          if (a.boss !== 4 || a.warning > 1) tap(a.weakX, a.weakY);
+        }
+      } else {
+        snap("zone" + a.zone);
+        if (a.zone === 2 && a.vehicle === 0) {
+          key("ArrowRight", a.x < a.raft - 29);
+          key("ArrowLeft", a.x > a.raft + 29);
+        } else {
+          key("ArrowRight", false);
+          key("ArrowLeft", false);
+        }
+        if (a.zone === 4 && (a.distance - 2730) % 260 > 149)
+          press(
+            Math.floor((a.distance - 2730) / 260) % 2 ? "ArrowDown" : "ArrowUp",
+          );
+        if (
+          a.eject > 0 ||
+          (!a.vy &&
+            ((a.mortar > 0 && a.mortar < 0.37) ||
+              (a.bolt > a.x && a.bolt < a.x + 136) ||
+              (a.lootX > a.x && a.lootX < a.x + 58) ||
+              a.robots.some(
+                (r) =>
+                  !r.dead &&
+                  r.delay <= 0 &&
+                  r.x > a.x &&
+                  r.x < a.x + 112 &&
+                  r.y > 788,
+              )))
+        )
+          press("ArrowUp");
+        const r = robot(true);
+        if (r && !a.lock && !a.bullets.length) shoot(r);
+      }
+      tick(6);
+    }
+    key("ArrowLeft", false);
+    key("ArrowRight", false);
+    const a = d();
+    check(
+      phases === 30 &&
+        a.fin === 2 &&
+        a.rankText &&
+        a.fast &&
+        a.grade[2] > 0 &&
+        a.grade[3] > 0,
+      "rank",
+    );
+    check(c.progress === c.goal && !c.wrong, "full learning");
+    check(
+      a.escape.misses === Number(mode === "fail") && commands === a.escape.step,
+      "escape",
+    );
+    snap("rank");
+  }
+  const a = d();
+  return {
+    shots,
+    heard,
+    phases,
+    commands,
+    missed,
+    progress: c.progress,
+    wrong: c.wrong,
+    lives: c.lives,
+    grade: a.grade,
+    rank: a.rankText,
+    elapsed: a.elapsed,
+    grenades: a.grenades,
+    ammo: a.ammo,
+  };
+}
+(async () => {
+  for (const lib of [chromium, webkit]) {
+    const b = await lib.launch();
+    try {
+      const p = await b.newPage({
+          viewport: { width: 390, height: 844 },
+          isMobile: true,
+          hasTouch: true,
+        }),
+        errors = [];
+      p.on("pageerror", (e) => errors.push(e.message));
+      await p.goto("http://127.0.0.1:8123/");
+      await p.waitForFunction(() => window.__quest);
+      await p.evaluate(() => {
+        __quest.closeAll();
+        cancelAnimationFrame(__quest.engine.raf);
+        Object.assign(__quest.save(), { stage: 2, gender: "boy" });
+      });
+      for (const mode of (
+        process.env.MODES || "retry,terrain,rescue,treasure,aim,run,fail"
+      ).split(",")) {
+        for (let level = 1; level <= 10; level++) {
+          const { shots, ...result } = await p.evaluate(scenario, {
+            level,
+            mode,
+          });
+          if (process.env.SHOTS)
+            for (const [id, data] of Object.entries(shots)) {
+              fs.mkdirSync(process.env.SHOTS, { recursive: true });
+              fs.writeFileSync(
+                process.env.SHOTS +
+                  "/" +
+                  [lib.name(), mode, level, id].join("-") +
+                  ".jpg",
+                Buffer.from(data, "base64"),
+              );
+            }
+          assert.deepEqual(errors, []);
+          console.log(
+            JSON.stringify({ browser: lib.name(), level, mode, ...result }),
+          );
+        }
+      }
+    } finally {
+      await b.close();
+    }
+  }
+})().catch((e) => {
+  console.error(e);
+  process.exitCode = 1;
+});
