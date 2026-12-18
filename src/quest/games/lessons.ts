@@ -28,7 +28,7 @@ export const lessons = {
   modulo: [
     "Wait on the left at amber shutters. Launch the pod into matching slots.",
     "Swap to the matching side",
-    "Switch the pod to the called side. Launch it at the gate, then hit the exposed eye.",
+    "Catch Guiado to chase shots or Terrestre to recharge at floor vents. Swap the pod to the called side. Launch at the gate, then hit the exposed eye.",
   ],
   escuadron: [
     "Weave through the diving ships and defeat their mothership.",

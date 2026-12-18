@@ -20,6 +20,10 @@ The first reward test also counted unrelated expedition streak coins. The test n
 
 Item 150/4. The earlier round forgot which hue needed practice. The new local weights store five integers only. If storage fails, the round keeps adapting. No new spoken text or learning data changes. The initial seeded test failed. Afterward the touch tests checked remembered hues, contact clears, picture placement, spoken picture cues and the absence of bonus lesson credit. All 500 scenarios, 60 campaign runs, three preview checks and the 10/10 real-time bot passed.
 
+### Módulo · missile pickups
+
+Item 320/8. Rockets now retain their launch guidance, even after switching equipment. Shield vents, a moving floor and a five-round counter show the trade-off. The boss rack waits for an exposed eye. The normal blaster, charge shot, single recovery crate and Spanish side choice remain. No new spoken lines. Shortened the radio delay for this game to protect the equipment call between targets. Verified ten model cases including a hundred mixed flights, 140 browser scenarios, 60 campaigns and the real-time 3/3 finish. Three preview sizes checked playback starts against the original bytes of the gate word and Guiado. The Terrestre check observes the requested cue and the vent recharge.
+
 ### Simón · duet and melody
 
 Items 320/4 and 320/6. The duet gives a flash and a spatially distinct lower voice. Missing the spoken pad costs a life even with a shield and repeats the same word. The coda uses the original clips with pitched harmony on the pad notes and a lower fourth. Slow playback keeps those pitches. The sound shares the unlocked audio context with the narrator. The new score and pad lighting track the playback. No new spoken text. These are processed recordings, with ordinary voice fallback when the audio buffer is unavailable. Review the source pronunciation of *silla* before voice signoff.

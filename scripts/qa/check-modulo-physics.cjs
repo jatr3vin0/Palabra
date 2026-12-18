@@ -22,7 +22,11 @@ const mods = {
 function load(path) {
   const src = fs.readFileSync("src/quest/" + path + ".ts", "utf8").replace(
     "dbg: () => ({",
-    `fixture:{shots,
+    `fixture:{shots,orbs,
+    equip:(i,n=5)=>{jet=i;reserve=n;nextMissile=0;stageCode=stage;dropTime=0;attack=8},
+    ground:()=>{stage=stageCode=1;y=ty=623;shield=1},
+    swapKit:i=>{jet=i},
+
     wall:v=>{x=tx=v;age=2.08;stage=stageCode=1;jet=1;bits.push({es:"sol"});},
     recover:()=>{dropTime=.52;x=tx=220;y=ty=623},
     wrong:()=>{shield=1;age=4.52;issued=stageCode=0;const w={es:"sol"};call={target:w,options:[w,{es:"mar"}]}},
@@ -195,4 +199,48 @@ test("hundred mixed flights catch every surge and break the core", () => {
   }
   console.log(failures.length, failures.slice(0, 10));
   assert.equal(failures.length, 0);
+});
+
+test("ground rack runs the floor, climbs the vent and restores armor", () => {
+  for (const speed of [0.55, 0.65, 0.8, 1]) {
+    const { f, d, c, tick } = setup();
+    c.speed = speed;
+    f.ground();
+    f.equip(1);
+    tick(1);
+    const round = f.shots.find((s) => s.missile);
+    tick(Math.round(26 / speed));
+    assert(round.y >= 730 && round.y < 780);
+    f.swapKit(0);
+    assert.equal(round.kit, 1);
+    tick(Math.round(80 / speed));
+    assert.equal(d().vents, 1);
+    assert.equal(d().shield, 3);
+    assert(!c.progress && !c.wrong);
+    tick(Math.round(50 / speed));
+    assert.equal(d().fired, 5);
+    assert.equal(d().reserve, 0);
+  }
+});
+test("guided round chases a moving orb, terrain ammo cannot hit it", () => {
+  for (const kit of [0, 1]) {
+    const { f, d, c, tick } = setup();
+    f.equip(kit, 1);
+    f.orbs.push({ x: 500, y: 340, v: -155, power: 1 });
+    tick(35);
+    assert.equal(d().kills, kit === 0 ? 1 : 0);
+    assert(!c.progress && !c.wrong);
+  }
+});
+test("boss missiles wait for an open eye", () => {
+  const { f, d, tick } = setup();
+  f.eye(false);
+  f.equip(0, 3);
+  tick(20);
+  assert.equal(d().reserve, 3);
+  const full = d().hp;
+  assert.equal(full, 62);
+  f.eye(true);
+  tick(58);
+  assert(d().hp <= full - 5 && d().reserve < 3);
 });

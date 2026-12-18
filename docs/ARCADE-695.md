@@ -724,7 +724,7 @@ Each row refers to the batch size and original item number in the owner’s thre
 | 320 | 5 | Core found | Orbiting words intercept a projectile and disappear. The isolated fixture checks interception and removal. |
 | 320 | 6 | Core found | A crush strips equipment and respawns at the checkpoint. A single recovery pickup restores the last missile. Tested separately from Spanish loss. |
 | 320 | 7 | Core found | The moving core requires a matching rear pod launch. An isolated fixture tests both blocked and successful launches and the campaigns finish the fight. |
-| 320 | 8 | Core found | Guiado tracks the core and Terrestre follows the terrain and charges vents. Equipment changes behavior. This uses guided shots rather than a separate missile inventory. |
+| 320 | 8 | Core found | Catch one of two labeled five-missile racks. Guiado tracks incoming shots or an open eye. Terrestre follows the moving floor and climbs the wall to recharge shields at vents. The radio and visible gate guide call the recommended kit. Taking the other type leaves a weaker loadout for that section. |
 
 ## Enjambre de Neón · `neon`
 

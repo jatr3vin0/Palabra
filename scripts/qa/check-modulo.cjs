@@ -116,7 +116,19 @@ async function scenario({ level, mode }) {
       if (e === "pointerdown") tick(n);
     }
   };
-  if (mode === "swap") {
+  if (mode === "guided" || mode === "crawler") {
+    const i = Number(mode === "crawler");
+    until(() => d().announced, 165);
+    check(d().offer === 0 && heard.includes("Guiado"), "call before contact");
+    snap("choice");
+    tap(264, 410 + 213 * i);
+    until(() => d().jet >= 0, 180);
+    check(d().jet === i && d().reserve === 5, "kit");
+    until(() => d().fired === 1, 60);
+    check(d().reserve === 4 && !c.progress && !c.wrong, "physical reward only");
+    tick(12);
+    snap("rocket");
+  } else if (mode === "swap") {
     btn(1);
     check(d().side === -1, "side");
   } else if (mode === "charge") {
@@ -139,6 +151,13 @@ async function scenario({ level, mode }) {
       tick(32);
       check(d().closed && c.progress === 1, "wait");
       snap("closed");
+      tap(155, 623);
+      until(() => d().announced, 160);
+      check(heard.includes("Terrestre") && d().offer === 1, "ground call");
+      until(() => d().jet === 1, 280);
+      snap("terrain");
+      until(() => d().vents > 0, 100);
+      check(c.progress === 1 && !c.wrong && d().shield === 3, "vent reward");
       until(() => !d().closed, 400);
       check(!d().retries && d().width > 60, "open");
     }
@@ -172,7 +191,7 @@ async function scenario({ level, mode }) {
         Object.assign(__quest.save(), { stage: 2, gender: "boy" });
       });
       for (const mode of (
-        process.env.MODES || "launch,charge,swap,crush,shutter"
+        process.env.MODES || "launch,charge,swap,crush,shutter,guided,crawler"
       ).split(",")) {
         for (let level = 1; level <= 10; level++) {
           const { shots, ...result } = await p.evaluate(scenario, {

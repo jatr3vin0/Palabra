@@ -28,7 +28,23 @@ export const modulo: GameDef = {
   },
   make: (c) => guided(c, "modulo", () => thumbs(c, "modulo", passage(c, true))),
 };
-type Shot = Pt & { v: number; power: number };
+type Shot = Pt & { v: number; power: number; kit?: number; missile?: boolean };
+const engineColors = ["#6cfaff", "#ffb55b"];
+function rocket(g: G, x: number, y: number, kit: number, t: number) {
+  const tint = engineColors[kit];
+  line(g, x - 12, y, x - 32 - 6 * Math.sin(t * 36), y, tint, 8);
+  line(g, x - 10, y, x - 24, y, "#fff", 4);
+  line(g, x - 11, y - (kit ? 7 : 13), x + 4, y, tint, 6);
+  line(g, x - 11, y + (kit ? 7 : 13), x + 4, y, tint, 6);
+  slab(g, x - 14, y - 7, 29, 14, "#192d50", 6);
+  slab(g, x - 12, y - 5, 25, 8, "#b3d5ed", 4);
+  line(g, x - 8, y - 3, x + 6, y - 3, "#ffffff", 3);
+  oval(g, x + 12, y, 7, 6, tint);
+  if (kit) {
+    oval(g, x - 7, y + 7, 5, 5, "#5c3f23");
+    oval(g, x + 6, y + 7, 5, 5, "#5c3f23");
+  }
+}
 export function passage(c: GameCtx, radio = false) {
   c.manualEnd = true;
   const l = (c as GameCtx & { level?: number }).level ?? 1,
@@ -94,10 +110,20 @@ export function passage(c: GameCtx, radio = false) {
     open = 0,
     launchMatch = false,
     vent = 0,
+    rayVent = 0,
+    reserve = 0,
+    nextMissile = 0,
+    fired = 0,
+    vents = 0,
+    kills = 0,
+    offer = -1,
+    announced = false,
     lastCount = 0,
     chain = 0,
     pierced = 0,
     called = false;
+  const floor = (at: number) => 755 + 16 * Math.sin((at + t * 147) / 58);
+  const outlet = () => Math.min(755, gap() + width() + 36);
   const need = () => 1 + (stage % 3);
   const phase = () => (stage === 0 ? 0 : Math.floor(age / 1.25) % 2);
   const symbol = () =>
@@ -137,7 +163,7 @@ export function passage(c: GameCtx, radio = false) {
       blasts++;
       c.sfx("jump");
     }
-    shots.push({ x: x + 28, y, v: 918, power });
+    shots.push({ x: x + 28, y, v: 918, power, kit: jet });
     gun = 0.22;
     charge = 0;
   }
@@ -181,6 +207,8 @@ export function passage(c: GameCtx, radio = false) {
       bits.length = 0;
       if (jet >= 0) restore = jet;
       jet = -1;
+      reserve = 0;
+      announced = false;
       dropTime = 4;
       chain = 0;
       issued = -1;
@@ -234,7 +262,7 @@ export function passage(c: GameCtx, radio = false) {
       immune = 4;
       if (bits.length < 2) bits.push(w);
       blocks++;
-      shots.push({ x, y, v: 960, power: 12 });
+      shots.push({ x, y, v: 960, power: 12, kit: jet });
       orbs.length = 0;
     } else {
       if (!c.over) hit(true, true);
@@ -257,11 +285,19 @@ export function passage(c: GameCtx, radio = false) {
     y += (ty - y) * r;
     if (stageCode !== stage && radio) {
       stageCode = stage;
-      cue(c, "Watch for the matching gate");
+      const kit = restore >= 0 ? restore : stage === total ? 0 : stage % 2;
+      cue(
+        c,
+        (stage === total ? "Eye" : slot() ? "Match gate" : "Wait") +
+          " · " +
+          types[kit],
+      );
       code = c.round(2);
       if (stage < total && !slot()) c.say(T.podWait);
-      vent = 0;
-      dropTime = restore >= 0 ? 4 : 2;
+      offer = kit;
+      announced = false;
+      rayVent = vent = 0;
+      dropTime = restore >= 0 ? 4 : 2.85;
     }
     if (stage < total && !slot() && age >= 2.85 && age - dt < 2.85) {
       c.sfx("flip");
@@ -271,20 +307,48 @@ export function passage(c: GameCtx, radio = false) {
     open -= dt;
     dropTime -= dt;
     vent -= dt;
-    if (dropTime > 0 && stage < total) {
-      const a = restore >= 0 ? restore : stage % 2;
-      if (dropTime + dt > 1.98 && dropTime <= 1.98) c.say(types[a]);
+    rayVent -= dt;
+    if (dropTime > 0) {
+      if (!announced && age >= 0.76) {
+        announced = true;
+        c.say(types[restore >= 0 ? restore : offer]);
+      }
       const at = 130 + dropTime * 176;
-      for (const i of [0, 1]) {
+      for (let i = 0; i < 2; i++) {
         if (restore >= 0 && i !== restore) continue;
         if (Math.hypot(at - x, 410 + 213 * i - y) < 58) {
+          const matched = i === (restore >= 0 ? restore : offer);
           jet = i;
+          reserve = 5;
+          nextMissile = 0.12;
           restore = -1;
           dropTime = 0;
-          c.sfx("good");
+          c.fx.burst(x, y, engineColors[i], matched ? 36 : 12);
+          c.fx.popup(x, y - 54, types[i] + " ×5", engineColors[i]);
+          c.sfx(matched ? "good" : "tick");
           break;
         }
       }
+    }
+    nextMissile -= dt;
+    if (
+      reserve &&
+      jet >= 0 &&
+      nextMissile <= 0 &&
+      (stage < total || open > 0)
+    ) {
+      reserve--;
+      fired++;
+      nextMissile = 0.52;
+      shots.push({
+        x: x + 12,
+        y: y + 19,
+        v: jet ? 306 : 552,
+        power: jet ? 3 : 5,
+        kit: jet,
+        missile: true,
+      });
+      c.sfx("flip");
     }
     if (!flight) dock();
     else if (flight === 1) {
@@ -352,7 +416,7 @@ export function passage(c: GameCtx, radio = false) {
       }
     } else if (gun <= 0) {
       gun = 0.182;
-      shots.push({ x: x + 33, y, v: 896, power: 1 });
+      shots.push({ x: x + 33, y, v: 896, power: 1, kit: jet });
     }
     if (attack <= 0) {
       attack = stage < total ? 2.15 : 1.13;
@@ -396,22 +460,59 @@ export function passage(c: GameCtx, radio = false) {
           if (Math.hypot(a.x - s.x, a.y - s.y) < 36) {
             a.x = -200;
             pierced++;
+            if (s.missile) {
+              kills++;
+              c.fx.burst(s.x, s.y, engineColors[s.kit!], 23);
+            }
             if (pierced % 4 === 0) shield = 3;
           }
-      if (jet === 0 && stage === total)
+      if (s.missile && s.kit === 0) {
+        let targetY = eye(),
+          near = 800;
+        if (stage < total) {
+          targetY = gap();
+          for (const a of orbs)
+            if (a.x >= s.x - 16 && a.x < near) {
+              near = a.x;
+              targetY = a.y;
+            }
+        }
+        s.y += clamp(targetY - s.y, -dt * 735, dt * 735);
+      } else if (s.missile && s.kit === 1) {
+        const distance = gate() - s.x;
+        // Run along the moving floor and climb the lower wall to its vent.
+        if (stage < total && distance < 48 && distance >= -6) {
+          s.x = gate() - 40;
+          s.y += clamp(outlet() - s.y, -dt * 790, dt * 790);
+          if (Math.abs(s.y - outlet()) < 14) {
+            if (vent <= 0) {
+              vents++;
+              vent = 3;
+              shield = 3;
+              immune = Math.max(immune, 2.1);
+              c.fx.burst(s.x, s.y, engineColors[1], 32);
+              c.sfx("good");
+            }
+            s.x = 866;
+          }
+          continue;
+        }
+        s.y += clamp(floor(s.x) - s.y, -dt * 980, dt * 980);
+      } else if (s.kit === 0 && stage === total)
         s.y += clamp(eye() - s.y, -dt * 199, dt * 199);
-      if (jet === 1 && stage < total)
+      else if (s.kit === 1 && stage < total)
         s.y += clamp(gap() - s.y, -dt * 299, dt * 299);
       if (
-        jet === 1 &&
+        s.kit === 1 &&
+        !s.missile &&
         stage < total &&
-        vent <= 0 &&
+        rayVent <= 0 &&
         Math.abs(s.x - gate()) < 25 &&
         Math.abs(s.y - gap()) < 56
       ) {
         shield = 3;
-        vent = 4;
         c.sfx("tick");
+        rayVent = 4;
       }
       if (
         stage < total &&
@@ -524,11 +625,17 @@ export function passage(c: GameCtx, radio = false) {
         slab(g, pos - 93, 234, 186, 49, shutter() ? "#863733" : "#123859", 12);
         label(g, sign(), pos, 259, 24, shutter() ? "#ffe598" : "#b8fff3");
       }
-      if (dropTime > 0)
-        types.forEach((w, i) => {
-          if (restore < 0 || restore === i)
-            label(g, w, 130 + 176 * dropTime, 410 + 213 * i, 24, "#ffda66");
-        });
+      if (!slot()) {
+        const v = outlet();
+        ring(
+          g,
+          a - 31,
+          v,
+          19 + 3 * Math.sin(t * 9),
+          vent > 0 ? "#69ffc7" : engineColors[1],
+        );
+        label(g, "+", a - 31, v, 27);
+      }
       if (small) {
         if (code) c.item(g, symbol()!, code.mode, a, b - 78, 70);
         ring(g, a, b, 20, "#ffca68");
@@ -545,16 +652,36 @@ export function passage(c: GameCtx, radio = false) {
       if (open > 0) ring(g, 594, b, 84, "#7afee5", open / 2.45);
       ring(g, 594, b, 69, "white", hp / max);
     }
+    if (radio && stage < total && (!slot() || jet === 1)) {
+      for (let k = -wake; k < 720 * view - wake; k += 32) {
+        const h = floor(k) + 12;
+        line(g, k, h, k + 32, floor(k + 32) + 12, "#ab7044", 6);
+      }
+    }
+    if (dropTime > 0) {
+      const at = 130 + 176 * dropTime;
+      for (let i = 0; i < 2; i++) {
+        if (restore >= 0 && i !== restore) continue;
+        const cy = 410 + 213 * i;
+        oval(g, at, cy, 36, 36, "#071836");
+        ring(g, at, cy, 33 + 2 * Math.sin(t * 8), engineColors[i]);
+        rocket(g, at + 3, cy, i, t);
+        slab(g, at - 67, cy + 36, 134, 32, "#08142b", 10);
+        label(g, types[i], at, cy + 52, 23, engineColors[i]);
+      }
+    }
     for (const s of shots)
-      line(
-        g,
-        s.x,
-        s.y,
-        s.x - 36,
-        s.y,
-        s.power > 1 ? "#fff68d" : "#73ffff",
-        s.power > 1 ? 37 : 8,
-      );
+      if (s.missile) rocket(g, s.x, s.y, s.kit!, t);
+      else
+        line(
+          g,
+          s.x,
+          s.y,
+          s.x - 36,
+          s.y,
+          s.power > 1 ? "#fff68d" : "#73ffff",
+          s.power > 1 ? 37 : 8,
+        );
     for (const a of orbs) {
       oval(g, a.x, a.y, 14, 14, "#ff565d");
       oval(g, a.x, a.y, 7, 7, "#ffe17b");
@@ -575,7 +702,12 @@ export function passage(c: GameCtx, radio = false) {
     g.restore();
     slab(g, 0, 153, 720, 64, "#122543", 10);
     label(g, "⚑ " + stage + "/" + total, 138, 184);
-    label(g, "◇ " + blocks, 360, 184);
+    if (dropTime > 0 && (restore >= 0 || offer >= 0)) {
+      const k = restore >= 0 ? restore : offer;
+      label(g, "▶ " + types[k], 360, 184, 26, engineColors[k]);
+    } else if (jet >= 0) {
+      label(g, types[jet] + " ×" + reserve, 360, 184, 24, engineColors[jet]);
+    } else label(g, "◇ " + blocks, 360, 184);
     label(g, "♥ ".repeat(shield), 584, 184, 23, "#ff9985");
     for (let i = 0; i < 3; i++)
       glass(g, i * 240 + 9, 855, 222, 128, "#264472", 25);
@@ -665,6 +797,13 @@ export function passage(c: GameCtx, radio = false) {
       blocks,
       open,
       jet,
+      offer,
+      dropTime,
+      reserve,
+      fired,
+      vents,
+      kills,
+      announced,
       pierced,
       chain,
       retries,

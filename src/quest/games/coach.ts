@@ -345,7 +345,9 @@ export function guided<S extends Scene>(
           ? { say: w.es, emoji: w.emoji, sub: w.en }
           : { say: w.es, es: w.es, emoji: original?.emoji, en: original?.en },
       );
-      protectedFor = 1.65;
+      // Módulo offers equipment before the next side word. Its radio
+      // serializes clips and never interrupts the target already playing.
+      protectedFor = id === "modulo" ? 0.86 : 1.65;
       deferred = "";
       deferredSide = undefined;
       radio.send(w.es, true);
