@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { crystalArena, seedArena } from "../../src/quest/games/crystalArenas";
 import {
   C,
   H,
@@ -181,4 +182,46 @@ console.log(
   assert.equal(w.a[0]?.ttl, 3);
   assert.equal(w.a[0]?.k, 2);
   assert.equal(w.a[C * 3 + 1], adjacent);
+}
+
+{
+  const playerShapes = new Set();
+  const rivalShapes = new Set();
+  const favors = new Set();
+  for (let stage = 0; stage < 10; stage++) {
+    const arena = crystalArena(stage);
+    const player = new Well();
+    const rival = new Well(stage === 3 ? 2 : 4);
+    seedArena(player, arena);
+    seedArena(rival, arena, true);
+    const shape = (well: Well) =>
+      Array.from({ length: C }, (_, i) => well.top(i));
+    playerShapes.add(shape(player).join("/"));
+    rivalShapes.add(shape(rival).join("/"));
+    favors.add(arena.favor);
+    assert.equal(
+      player.count(),
+      shape(player).reduce((a, b) => a + b),
+    );
+    assert.equal(
+      rival.count(),
+      shape(rival).reduce((a, b) => a + b),
+    );
+    assert.ok(player.height() <= 4 && rival.height() <= 4);
+    const top = player.surface(arena.lane);
+    assert.ok(top && !top.ttl);
+    const breaker = {
+      cells: [tile(top.k, true), tile((top.k + 1) % 4)],
+      diamond: false,
+    };
+    const hit = player.land(breaker, arena.lane, 1);
+    assert.equal(hit.breaker, arena.lane, arena.name);
+    assert.ok(hit.hits.length >= 2 && !player.overflow);
+  }
+  assert.equal(playerShapes.size, 10);
+  assert.equal(rivalShapes.size, 10);
+  assert.equal(favors.size, 10);
+  console.log(
+    "PASS: ten unique starts on both sides, ten favors, and a legal first break at every marked lane",
+  );
 }

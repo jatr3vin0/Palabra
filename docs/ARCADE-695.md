@@ -617,6 +617,8 @@ Ten locations now route the pilgrim through different scaffold elevations, lifts
 | 150 | 9 | Partial | Free a trapped ally and spend a rescue on a column. If the last chance has already been used, a saved rescue clears the tallest column on overflow. Frozen blocks resist it. |
 | 150 | 10 | Partial | Defeating a rival saves its call locally. Cycle through unlocked calls beside the recall button. Spend one per match for three shield and the selected rival ability. Late rival turns and command delivery use the same pace multiplier, including the slow-voice setting. |
 
+The ten arenas now use separate starting formations and a highlighted lane. Only a Spanish-charged breaker that clears its own group in that lane pays the arena favor. A wrong supply leaves the same word live. The rival patterns, thaw logic and reflected attacks remain in play.
+
 ## Cocina a contrarreloj · `hamburguesa`
 
 | Batch | Item | Initial finding | Current behavior and limits |

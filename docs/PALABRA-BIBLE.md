@@ -346,3 +346,6 @@ Vigas y Barriles no longer damages an airborne pilgrim with a barrel that is sti
 
 
 Aventura del Peregrino uses 32 distinct approaches across its eight worlds. Each approach combines a level-specific ridge with two physical obstacles before the existing seeded journey. The first correct Spanish supply pays the world's local favor. A repeatable level-21 loss cleared after the guide learned to wait for a low flight path. The next level-variety audit starts with Gemas.
+
+
+Gemas Rompedoras now opens with ten individually designed formations for both player and rival. The first Spanish-charged break in the marked lane earns the local favor. An uncharged break earns no arena favor. The same color commands and rival rules continue after the opening. The next level-variety audit starts with Bandejas.

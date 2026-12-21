@@ -114,6 +114,8 @@ Any new spoken text (game `name`, `howto`, prompt strings) must go through the v
 
 **21 December · Aventura del Peregrino**  Thirty-two approaches now use distinct ridges and authored obstacles. The first correct supply pays the local favor. The guide accounts for a low flyer's path before jumping. See [the review report](REVIEW-A-GAMES-REPORT.md) for controls, stage progression and voice checks.
 
+**21 December · Gemas Rompedoras**  Ten arenas now start with distinct wells on both sides. The first charged break in the marked lane pays a local favor. See [the review report](REVIEW-A-GAMES-REPORT.md) for portrait and landscape controls, the Spanish retry and forecast checks.
+
 [Arcade regression](ARCADE-REGRESSION.md) · All 55 games checked through stage ten on games-b-review. Includes independent control and recovery tests, Spanish pack stress tests and scope limits.
 
 [Historical upgrade review](ARCADE-695.md) · All 695 items indexed across 55 games. [Checks, adaptations and outstanding physical phone review](REVIEW-A-GAMES-REPORT.md).

@@ -18,6 +18,7 @@ import { pilgrimLook } from "../draw";
 import { S } from "../store";
 import { voiceRate } from "./radio";
 import { duelPainter } from "./crystalPaint";
+import { crystalArena, seedArena } from "./crystalArenas";
 
 export const hues = [T.gridRed, T.gridGreen, T.gridBlue, T.gridGold];
 const sizes = ["", "", T.duelBig, T.duelHuge, T.duelGiant];
@@ -110,6 +111,9 @@ export function crystalDuel(c: GameCtx) {
     look = pilgrimLook(S().gender, S().skin, S().stage, {});
   const paint = duelPainter(look);
   let level = stage,
+    arena = crystalArena(stage),
+    openingClaimed = false,
+    openingFlash = 0,
     self = new Well(),
     cpu = new Well(),
     phase: Phase = "play",
@@ -371,8 +375,11 @@ export function crystalDuel(c: GameCtx) {
       : stage;
     self = new Well();
     cpu = new Well(level === 3 ? 2 : 4);
-    self.seed(2 + Math.floor(level / 4), level);
-    cpu.seed(2, level + 1);
+    arena = crystalArena(level);
+    openingClaimed = false;
+    openingFlash = 0;
+    seedArena(self, arena);
+    seedArena(cpu, arena, true);
     cpu.shield = level + 3;
     phase = "play";
     shots.length = calls.length = 0;
@@ -408,6 +415,8 @@ export function crystalDuel(c: GameCtx) {
     }
     if (!rd || (armed && c.progress < c.goal)) ask();
     next = gen(self, 0);
+    const keystone = self.surface(arena.lane);
+    if (keystone) next.cells[0].k = keystone.k;
     spawn();
     enemyNext();
   }
@@ -837,6 +846,72 @@ export function crystalDuel(c: GameCtx) {
     duration = piece.diamond || piece.cells[0].crash ? 0.56 : 0.24;
     flight = duration;
   }
+  function openingFavor(k: number) {
+    openingClaimed = true;
+    openingFlash = 0.95;
+    switch (arena.favor) {
+      case "shield":
+        self.shield += 3;
+        break;
+      case "charge":
+        self.meter = Math.min(12, self.meter + 4);
+        break;
+      case "pause":
+        stun = Math.max(stun, 2.4);
+        break;
+      case "thaw": {
+        const ice = result();
+        self.thaw(ice);
+        ice.thaw = -1;
+        self.thaw(ice);
+        self.fuse();
+        // Keep the starting frost from taking away the entire benefit
+        // when the player clears the marked lane on the last thaw turn.
+        self.shield += 1;
+        break;
+      }
+      case "steal": {
+        const saved = Math.min(cpu.meter, 4);
+        cpu.meter -= saved;
+        self.meter = Math.min(12, self.meter + saved + 2);
+        break;
+      }
+      case "fire":
+        send(1, "fire", C, 0);
+        break;
+      case "clear": {
+        const first = shots.findIndex((shot) => shot.side === 0);
+        if (first >= 0) shots.splice(first, 1);
+        else stun = Math.max(stun, 1.4);
+        break;
+      }
+      case "rescue":
+        ward++;
+        break;
+      case "delay":
+        for (const shot of shots)
+          if (shot.side === 0) {
+            shot.delay += 2;
+            shot.wait += 2;
+          }
+        stun = Math.max(stun, 2);
+        break;
+      case "final":
+        self.shield += 3;
+        self.meter = Math.min(12, self.meter + 3);
+        break;
+    }
+    heroHit = glow = 0.85;
+    c.fx.burst(cx(0, arena.lane), 479, css[k], 68);
+    c.fx.burst(cx(0, arena.lane), 479, arena.light, 20);
+    c.fx.popup(
+      Math.max(60, Math.min(181, cx(0, arena.lane))),
+      428,
+      arena.badge,
+      arena.light,
+    );
+    c.sfx("win");
+  }
   function land() {
     const k = called,
       slot = self.surface(x);
@@ -870,6 +945,13 @@ export function crystalDuel(c: GameCtx) {
       c.fx.popup(cx(0, w.breaker), 440, "◇ +2   +150", "#8bffdf");
     }
     affect(w, 0);
+    if (
+      phase === "play" &&
+      armed &&
+      !openingClaimed &&
+      w.breaker === arena.lane
+    )
+      openingFavor(k);
     if (tail) {
       piece = tail;
       tail = undefined;
@@ -1294,6 +1376,7 @@ export function crystalDuel(c: GameCtx) {
       }
       return;
     }
+    openingFlash = Math.max(0, openingFlash - dt);
     clock += dt;
     slow -= dt;
     stop -= dt;
@@ -1431,6 +1514,15 @@ export function crystalDuel(c: GameCtx) {
     },
     get level() {
       return level;
+    },
+    get arena() {
+      return arena;
+    },
+    get openingClaimed() {
+      return openingClaimed;
+    },
+    get openingFlash() {
+      return openingFlash;
     },
     get phase() {
       return phase;

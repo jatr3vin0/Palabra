@@ -52,7 +52,8 @@ async function scenario({ level, mode }) {
   const box = canvas.getBoundingClientRect();
   canvas.setPointerCapture = () => {};
   function snap(id) {
-    if (![1, 5, 6, 10].includes(level) || shots[id]) return;
+    if ((mode !== "favor" && ![1, 5, 6, 10].includes(level)) || shots[id])
+      return;
     g.setTransform(e.scale * e.dpr, 0, 0, e.scale * e.dpr, 0, 0);
     s.draw(g);
     shots[id] = canvas.toDataURL("image/jpeg", 0.87).split(",")[1];
@@ -125,6 +126,74 @@ async function scenario({ level, mode }) {
     );
   };
   const top = (j) => d().self.surface(j);
+  if (
+    mode === "favor" ||
+    mode === "unarmed-favor" ||
+    mode === "misread-favor"
+  ) {
+    const a = d();
+    const { lane, favor } = a.arena;
+    snap("arena");
+    check(a.called === top(lane)?.k && !top(lane)?.ttl, "opening color");
+    if (level >= 8) until(() => !d().waiting);
+    tap(270, 875);
+    place(lane);
+    check(d().x === lane && d().r === 1, "vertical landing lane");
+    if (mode === "unarmed-favor") {
+      drop();
+      check(
+        !d().openingClaimed && !c.progress && !c.wrong,
+        "a clear alone does not pay",
+      );
+      return { shots, lane, favor, progress: c.progress, lives: c.lives };
+    }
+    if (mode === "misread-favor") {
+      const word = d().rd.target.id;
+      read(false);
+      check(
+        c.lives === 2 &&
+          c.wrong === 1 &&
+          !d().armed &&
+          !d().openingClaimed &&
+          !c.progress &&
+          d().rd.target.id === word,
+        "wrong word costs one life and remains due",
+      );
+    }
+    read();
+    check(
+      c.progress === 1 && d().armed && !d().openingClaimed,
+      "word arms but does not pay",
+    );
+    const before = {
+      meter: a.self.meter,
+      shield: a.self.shield,
+      ward: d().ward,
+      rivalShield: a.cpu.shield,
+    };
+    drop();
+    const end = d();
+    check(
+      end.openingClaimed &&
+        c.progress === 1 &&
+        c.wrong === Number(mode === "misread-favor"),
+      "opening clear pays without extra credit",
+    );
+    if (favor === "charge")
+      check(end.self.meter >= before.meter + 4, "charge favor");
+    if (favor === "shield")
+      check(end.self.shield >= before.shield + 3, "shield favor");
+    if (favor === "rescue") check(end.ward === before.ward + 1, "rescue favor");
+    if (favor === "fire")
+      check(
+        end.shots.some((s) => s.side === 1 && s.shape === "fire") ||
+          end.cpu.a.some((tile) => tile?.fire) ||
+          end.cpu.shield < before.rivalShield,
+        "fire favor",
+      );
+    snap("earned");
+    return { shots, lane, favor, progress: c.progress, lives: c.lives };
+  }
   if (mode === "ward") {
     const well = d().self,
       sample = top(0);
@@ -266,13 +335,20 @@ async function scenario({ level, mode }) {
     );
     return { shots, seconds: d().clock - start };
   }
+  function reflectionBed(well, k) {
+    // Give reflection its fixed two-row test bed. The ten campaign
+    // formations no longer start with a flat set of exposed cells.
+    well.a.fill(null);
+    well.seed(2, (k + 1) % 4);
+    for (let j = 0; j < 6; j++) well.surface(j).k = (k + 1) % 4;
+    well.fuse();
+  }
   if (mode === "intercept") {
     // Supply an ordinary pair and an incoming staircase. Use only the live
     // controls to charge and drop the pair under it before impact.
     const v = d(),
       k = level % 4;
-    for (let j = 0; j < 6; j++) top(j).k = (k + 1) % 4;
-    v.self.fuse();
+    reflectionBed(v.self, k);
     v.piece.cells[0].crash = false;
     v.piece.cells[0].k = k;
     v.piece.cells[1].k = (k + 2) % 4;
@@ -319,7 +395,7 @@ async function scenario({ level, mode }) {
       shape = level % 2 ? "stairs" : "wall",
       k = level % 4;
     const armed = mode === "reflect";
-    for (let j = 0; j < 6; j++) top(j).k = (k + 1) % 4;
+    reflectionBed(v.self, k);
     if (armed) top(x).k = k;
     v.self.fuse();
     const count = v.self.count(),
@@ -591,7 +667,9 @@ async function scenario({ level, mode }) {
     const b = await lib.launch();
     try {
       const p = await b.newPage({
-          viewport: { width: 390, height: 844 },
+          viewport: process.env.WIDE
+            ? { width: 844, height: 390 }
+            : { width: 390, height: 844 },
           isMobile: true,
           hasTouch: true,
         }),

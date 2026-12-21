@@ -3,6 +3,7 @@ import type { GameCtx } from "../engine";
 import { slab, line, oval, type G } from "./field";
 import { setPiece } from "./scenery";
 import { horizon } from "./horizons";
+import { arenaRelief, type crystalArena } from "./crystalArenas";
 import { T } from "../spoken";
 import { C, offsets, type Well, type Drop } from "./crystalWell";
 import {
@@ -120,6 +121,7 @@ function falling(g: G, d: Drop, r: number, x: number, y: number, s: number) {
 }
 export function duelPainter(look: Look) {
   const back = setPiece("gemas");
+  const scenery = new Map<number, HTMLCanvasElement | undefined>();
   const rivalColors = [
     "#d89053",
     "#926dde",
@@ -212,9 +214,17 @@ export function duelPainter(look: Look) {
     oval(g, 0, 0, 8, 8, trim);
     g.restore();
   }
-  function board(g: G, w: Well, side: number, t: number) {
+  function board(
+    g: G,
+    w: Well,
+    side: number,
+    t: number,
+    arena: ReturnType<typeof crystalArena>,
+    relief: HTMLCanvasElement | undefined,
+    mark = -1,
+  ) {
     const x = ox(side);
-    slab(g, x - 5, 284, C * cell + 10, 470, "#382745", 14);
+    slab(g, x - 5, 284, C * cell + 10, 470, arena.stone, 14);
     slab(g, x - 2, 289, C * cell + 4, 460, dark, 9);
     for (let j = 0; j < C; j++)
       slab(
@@ -223,9 +233,32 @@ export function duelPainter(look: Look) {
         291,
         cell - 2,
         454,
-        j % 2 ? "#211934" : "#191934",
+        j === mark ? arena.stone : j % 2 ? "#211934" : "#191934",
         6,
       );
+    if (relief) {
+      g.save();
+      g.globalAlpha = 0.37;
+      g.drawImage(
+        relief,
+        side ? 390 : 0,
+        18,
+        330,
+        490,
+        x + 2,
+        293,
+        C * cell - 4,
+        449,
+      );
+      g.restore();
+    }
+    if (mark >= 0) {
+      const left = x + mark * cell;
+      g.strokeStyle = arena.light;
+      g.lineWidth = 2;
+      g.strokeRect(left + 3, 292, cell - 6, 451);
+      text(g, "✦", left + cell / 2, 283, 21, arena.light);
+    }
     for (let j = 0; j < 12; j++)
       line(g, x + 19 * j, 366, x + 19 * j + 11, 366, "#ff496996", 3);
     for (let i = 0; i < w.a.length; i++) {
@@ -280,6 +313,10 @@ export function duelPainter(look: Look) {
   return (g: G, c: GameCtx, v: Omit<State, "sideWord" | "gapText">): void => {
     back(g, c.t);
     horizon(g, c, 0.74);
+    const arena = v.arena;
+    if (!scenery.has(arena.crest)) scenery.set(arena.crest, arenaRelief(arena));
+    const relief = scenery.get(arena.crest);
+    if (relief) g.drawImage(relief, 0, 238);
     const { self, cpu, piece, phase, level, elapsed: t } = v;
     const sprint = phase === "sprint",
       rescue = phase === "rescue";
@@ -287,8 +324,43 @@ export function duelPainter(look: Look) {
     g.save();
     if (shake)
       g.translate(shake * 12 * Math.sin(t * 71), shake * 9 * Math.cos(t * 64));
-    board(g, self, 0, t);
-    board(g, cpu, 1, t);
+    board(
+      g,
+      self,
+      0,
+      t,
+      arena,
+      relief,
+      phase === "play" && !v.openingClaimed ? arena.lane : -1,
+    );
+    board(g, cpu, 1, t, arena, relief);
+    if (v.openingFlash > 0 && phase === "play") {
+      const x = ox(0) + (arena.lane + 0.5) * cell;
+      const expansion = 1 - v.openingFlash / 0.95;
+      g.save();
+      g.beginPath();
+      g.rect(ox(0), 286, C * cell, 460);
+      g.clip();
+      g.strokeStyle = arena.light;
+      for (let wave = 0; wave < 2; wave++) {
+        g.globalAlpha = (1 - expansion) * (wave ? 0.58 : 0.88);
+        g.lineWidth = 8 - 5 * expansion;
+        g.beginPath();
+        g.ellipse(
+          x,
+          526,
+          12 + expansion * 114 + wave * 19,
+          28 + expansion * 156 + wave * 16,
+          0,
+          0,
+          2 * Math.PI,
+        );
+        g.stroke();
+      }
+      g.restore();
+    }
+    slab(g, 252, 263, 216, 27, "#13132be6", 7);
+    text(g, arena.name, 360, 276, 17, arena.light, 200);
     let incoming: State["shots"][number] | undefined,
       ready = false;
     for (const a of v.shots)
@@ -531,6 +603,8 @@ export function duelPainter(look: Look) {
     }
     slab(g, 244, 520, 232, 141, dark, 16);
     if (phase === "play" && !v.armed && c.progress < c.goal) {
+      if (!v.turn && !v.openingClaimed)
+        text(g, "Charge the breaker", 360, 539, 17, arena.light, 215);
       for (let j = 0; j < 2; j++)
         if (v.rd.options[j])
           c.item(g, v.rd.options[j], v.rd.mode, j ? 417 : 303, 595, 70, {
@@ -541,9 +615,11 @@ export function duelPainter(look: Look) {
         g,
         v.ward
           ? "★  " + v.ward
-          : v.combo
-            ? "×" + v.combo + " " + T.gridChain
-            : "⚡",
+          : !v.openingClaimed && phase === "play" && v.armed
+            ? arena.badge
+            : v.combo
+              ? "×" + v.combo + " " + T.gridChain
+              : "⚡",
         360,
         561,
         28,
@@ -554,12 +630,14 @@ export function duelPainter(look: Look) {
         g,
         v.ward
           ? "Tap a column"
-          : sprint
-            ? "+" + v.bonus + " ◇"
-            : v.rd.target.es,
+          : !v.openingClaimed && phase === "play" && v.armed
+            ? "Break in the marked lane"
+            : sprint
+              ? "+" + v.bonus + " ◇"
+              : v.rd.target.es,
         360,
         618,
-        22,
+        !v.openingClaimed && v.armed ? 18 : 22,
         mint,
         209,
       );
