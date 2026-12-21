@@ -358,3 +358,6 @@ Arma la Frase now uses ten harbor layouts and convoy bridge patterns. Reach a ha
 
 
 Cocina a contrarreloj uses twenty shift layouts across ten kitchens. Gaps force detours, and the pantry provides its local favor after the named order. The sausage, egg and pickle now have distinct drawn forms. The radio gives the order priority before the opening ingredient and cascade calls. The next level-variety audit starts with Buscaminas.
+
+
+Campo de pistas has ten minefield territories with their own relief, hazard density and optional relay. Only a matched Spanish call pays the territory’s perk. Wrong calls keep the order visible and play a queued correction. The daily word retains its stable spelling board. The next level-variety audit starts with Bombas.

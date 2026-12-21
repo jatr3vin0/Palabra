@@ -1,3 +1,4 @@
+import { sectorCell, sectorRelief, surveyRoute } from "./surveyRoutes";
 import { onInterrupt } from "./interrupt";
 import { horizon } from "./horizons";
 import { onSurge } from "./surge";
@@ -77,6 +78,7 @@ export function terrain(
   count: number,
   seed: number,
   introductory = false,
+  contour?: Uint8Array,
 ) {
   const fallback =
     count === 11
@@ -89,8 +91,10 @@ export function terrain(
       : count === 10 && first === 25
         ? 2
         : 1;
-  for (const initial of [seed, fallback]) {
-    seed = initial;
+  const rank = new Float64Array(N);
+  const compareRank = (a: number, b: number) => rank[a] - rank[b];
+  for (let pass = 0; pass < 2; pass++) {
+    if (pass) seed = fallback;
 
     const order = Array.from({ length: N }, (_, i) => i).filter(
       (i) => i !== first && !near[first].includes(i),
@@ -104,12 +108,18 @@ export function terrain(
     for (let attempt = 0; attempt < 160; attempt++) {
       clue.fill(0);
       test.fill(0);
-      for (let i = 0; i < count; i++) {
-        const j = i + Math.floor(random() * (order.length - i));
-        const t = order[i];
-        order[i] = order[j];
-        order[j] = t;
-        clue[order[i]] = -1;
+      if (contour && !pass) {
+        for (const cell of order) rank[cell] = random() - contour[cell] * 0.17;
+        order.sort(compareRank);
+        for (let i = 0; i < count; i++) clue[order[i]] = -1;
+      } else {
+        for (let i = 0; i < count; i++) {
+          const j = i + Math.floor(random() * (order.length - i));
+          const t = order[i];
+          order[i] = order[j];
+          order[j] = t;
+          clue[order[i]] = -1;
+        }
       }
       for (let p = 0; p < N; p++)
         if (clue[p] >= 0)
@@ -296,6 +306,14 @@ export function survey(c: GameCtx, radio = false) {
   c.manualEnd = true;
   const level = (c as GameCtx & { level?: number }).level ?? 1;
   const visible = new Uint8Array(N);
+  const route = surveyRoute(level);
+  const contour = new Uint8Array(N);
+  let relay = -1,
+    armed = false,
+    favorPaid = false,
+    favorFlash = 0,
+    ward = false,
+    freeze = 0;
   let clue = new Int8Array(N),
     count = 0,
     board = 0,
@@ -369,6 +387,51 @@ export function survey(c: GameCtx, radio = false) {
     );
     wrong = -1;
   }
+  function claimFavor(origin: number) {
+    if (!armed || favorPaid) return;
+    armed = false;
+    favorPaid = true;
+    favorFlash = 2.6;
+    const perk = route.favor;
+    left += perk.time ?? 0;
+    c.extraCoins += perk.coins ?? 0;
+    ward = !!perk.ward;
+    freeze = perk.freeze ?? 0;
+    if (perk.clearMist) mist = 0;
+    if (perk.scan) {
+      const row = Math.floor(origin / n),
+        col = origin % n;
+      for (let i = 0; i < N; i++) {
+        if (visible[i] || clue[i] < 0) continue;
+        const alongRow = Math.floor(i / n) === row,
+          alongCol = i % n === col;
+        if (
+          (perk.scan === "row" && alongRow) ||
+          (perk.scan === "column" && alongCol) ||
+          (perk.scan === "cross" && (alongRow || alongCol)) ||
+          (perk.scan === "frontier" && contour[i] <= 1)
+        ) {
+          ripple[i] = 6;
+          c.fx.burst(X(i), Y(i), route.crest, 5);
+        }
+      }
+    }
+    c.fx.burst(X(origin), Y(origin), route.crest, 64);
+    c.fx.popup(X(origin), Y(origin), route.favor.label, route.crest);
+    c.sfx("win");
+  }
+  function findRelay(origin: number) {
+    if (!radio || !due() || relay >= 0 || board === 3) return;
+    relay = origin;
+    let rank = -1;
+    for (let i = 0; i < N; i++) {
+      if (visible[i] !== 1 || i === origin) continue;
+      const score = (clue[i] > 0 ? 10 : 0) + contour[i];
+      if (score <= rank) continue;
+      relay = i;
+      rank = score;
+    }
+  }
   function surveyTile(i: number) {
     if (!report || !markers.includes(i)) return false;
     const w = report.target,
@@ -380,7 +443,6 @@ export function survey(c: GameCtx, radio = false) {
       perfect = false;
       visible[i] = 2;
       flags++;
-      c.say(w.es);
       c.fx.burst(X(i), Y(i), "#ff534a", 30);
       return false;
     }
@@ -399,7 +461,15 @@ export function survey(c: GameCtx, radio = false) {
     markers = [];
     delay = 0;
     wrong = scar = dug = -1;
-    first = 14;
+    first =
+      board === 1
+        ? (5 - (route.origin % 6)) * 6 + Math.floor(route.origin / 6)
+        : sectorCell(route.origin, board);
+    relay = -1;
+    armed = favorPaid = ward = false;
+    favorFlash = freeze = 0;
+    for (let i = 0; i < N; i++)
+      contour[i] = Number(route.contour[sectorCell(i, board)]);
     theme = undefined;
     if (board === 3) {
       if (radio) {
@@ -522,7 +592,8 @@ export function survey(c: GameCtx, radio = false) {
       return;
     }
     maybe.delete(i);
-    if (!started) {
+    const opening = !started;
+    if (opening) {
       mark = false;
       if (board === 3 && i !== first) {
         cursor = first;
@@ -540,6 +611,7 @@ export function survey(c: GameCtx, radio = false) {
                 board * 91 +
                 attempt,
               level === 1,
+              contour,
             );
       clue = map.clue;
       count = map.count;
@@ -550,6 +622,11 @@ export function survey(c: GameCtx, radio = false) {
       if (board === 3) for (const j of pattern.guide) uncover(j);
     }
     if (visible[i] === 1) {
+      if (i === relay && !armed && !favorPaid && due() && !chord) {
+        armed = true;
+        c.fx.burst(X(i), Y(i), route.crest, 25);
+        c.sfx("flip");
+      }
       if (satisfied(i)) {
         const old = safe;
         for (const j of near[i])
@@ -583,6 +660,15 @@ export function survey(c: GameCtx, radio = false) {
         if (radio) c.say(T.treasureS);
         return;
       }
+      if (ward) {
+        ward = false;
+        visible[i] = 2;
+        flags++;
+        perfect = false;
+        c.fx.burst(X(i), Y(i), route.crest, 38);
+        c.sfx("pop");
+        return;
+      }
       lose(i);
       return;
     }
@@ -594,6 +680,8 @@ export function survey(c: GameCtx, radio = false) {
           if (!uncover(j)) ripple[j] = 3.5;
           else c.fx.burst(X(j), Y(j), "#74ffd1", 5);
         }
+    if (opening) findRelay(i);
+    if (scan) claimFavor(i);
     if (opened >= 5) {
       c.fx.popup(X(i), Y(i), "× " + opened, "#a9ffda");
       if (radio && !scan && !chord && counts[opened]) {
@@ -638,6 +726,7 @@ export function survey(c: GameCtx, radio = false) {
     dt *= c.speed;
     think -= dt;
     mist -= dt;
+    favorFlash -= dt;
     for (let j = 0; j < N; j++) ripple[j] = Math.max(0, ripple[j] - dt);
     if (clear) {
       clear -= dt;
@@ -663,7 +752,8 @@ export function survey(c: GameCtx, radio = false) {
       hold = -1;
     }
     if (started) {
-      left -= dt;
+      if (freeze > 0) freeze -= dt;
+      else left -= dt;
       delay -= dt;
       broadcast();
       if (left <= 0) lose(cursor);
@@ -688,7 +778,7 @@ export function survey(c: GameCtx, radio = false) {
     else if (d > 0) reveal(d - 1);
   }
   function draw(g: G) {
-    g.fillStyle = "#122638";
+    g.fillStyle = route.wall;
     g.fillRect(0, 0, 720, 1000);
     horizon(g, c);
     label(g, "◆ " + (board + 1) + " / " + boards, 95, 189);
@@ -706,11 +796,11 @@ export function survey(c: GameCtx, radio = false) {
       const x = X(i),
         y = Y(i),
         open = visible[i] === 1;
-      slab(g, x - 51, y - 45, 102, 90, open ? "#20384c" : "#265668", 13);
+      slab(g, x - 51, y - 45, 102, 90, route.open, 13);
       if (!open) {
-        slab(g, x - 51, y - 45, 102, 84, "#388097", 13);
-        line(g, x - 34, y - 39, x + 33, y - 39, "#59a6b7", 4);
-        oval(g, x, y, 6, 6, "#9de1de55");
+        slab(g, x - 51, y - 45, 102, 84, route.cover, 13);
+        line(g, x - 34, y - 39, x + 33, y - 39, route.edge, 4);
+        sectorRelief(g, route, x, y, contour[i]);
       }
 
       if (clear && board === 3 && clue[i] < 0) {
@@ -819,6 +909,17 @@ export function survey(c: GameCtx, radio = false) {
           if (visible[i] === 2) label(g, "⚑", x + 30, y - 28, 25, "#ffdb60");
         }
       }
+      if (i === relay && !favorPaid && !clear && !retry && due()) {
+        const color = armed ? route.crest : "#ffdc74";
+        ring(
+          g,
+          x - 32,
+          y - 25,
+          11 + (armed ? 0 : 2 * Math.sin(left * 6)),
+          color,
+        );
+        oval(g, x - 32, y - 25, 4, 4, color);
+      }
       if (i === cursor || i === fail)
         ring(g, x, y, 44, i === fail ? "#ff6153" : "#d3ffe5");
     }
@@ -829,11 +930,30 @@ export function survey(c: GameCtx, radio = false) {
         g,
         i ? "⚑ FLAG" : "◉ REVEAL",
         199 + 322 * i,
-        932,
+        948,
         29,
         on ? "#162d45" : "#c4ebff",
       );
     }
+    label(
+      g,
+      favorFlash > 0 ? route.favor.label : route.name,
+      199,
+      908,
+      22,
+      mark ? route.crest : "#243747",
+    );
+    const relayStatus = ward
+      ? "◈ Escudo"
+      : freeze > 0
+        ? "❄ " + Math.ceil(freeze)
+        : relay >= 0 && !favorPaid && due()
+          ? armed
+            ? "Señal lista"
+            : "Toca el sello"
+          : "";
+    if (relayStatus)
+      label(g, relayStatus, 521, 908, 20, mark ? "#243747" : route.crest);
     if (clear || retry) {
       if (clear && board === 3 && theme) {
         slab(g, 42, 871, 636, 122, "#142538", 19);
@@ -910,6 +1030,14 @@ export function survey(c: GameCtx, radio = false) {
         letter: runes[i] ?? "",
       })),
       first,
+      sector: route.name,
+      contour: Array.from(contour),
+      relay,
+      armed,
+      favorPaid,
+      ward,
+      freeze,
+      echoes: Array.from(ripple).filter((value) => value > 3.5).length,
       mist,
       smoke,
       chest,

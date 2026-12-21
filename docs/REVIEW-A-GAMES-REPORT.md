@@ -1718,3 +1718,13 @@ The existing order plays before the opening ingredient. Short cascade calls are 
 
 
 The first full sweep also lost at level six after all six credits, before the guardian. Focused traces showed cooks running out of pepper and reserve while finishing stacks in the second shift. Pursuers now show a ring and a charge line before a grab. A cook can move away to reset that attack. Death still costs a life and leaves the Spanish grade intact. In 72 focused level-six runs from the same set of seeds, contacts fell from 38 to three and losses from three to one. The original sweep seed won in both layouts. The remaining loss had three close contacts with no pepper or reserve. The model separately verified the warning, a dodge, and an idle player taking damage.
+
+
+
+### Campo de pistas · ten minefield territories · 21 December
+
+The standard fields shared a single mine distribution and suggested starting cell. Ten territories now have authored hazard contours and distinct visual relief. The contours rotate between the three standard fields. Players can use the suggested opening or choose any tile. Generation still requires a safe zero opening and a proof based on visible clues, with the original fallback. The daily letter field, exact full-word spelling and mine count stay on their own path.
+
+Touch the optional relay in the first cleared area, then follow the current Spanish call to earn the territory’s favor. The relay itself grants no learning credit. Rewards include time, echo scans in different directions, coins, a stopped clock or one shield against a physical mine. An incorrect signal spends a life, keeps the same order and leaves the relay armed. The radio serializes the correction with the active prompt. No new spoken lines.
+
+The independent solver validated 8,640 authored starts across ten territories and three standard fields. Exposed contour cells held more mines than sheltered cells, with safe openings retained. Chromium and WebKit passed 80 relay and retry cases in portrait and landscape and 140 earlier input cases, including daily words, large glyph layouts, holds, smoke, treasure, chords and timed retries. Four live playback checks triggered a bad touch during the active recording. The correction played once at the end of the prompt, 491–550 ms after the bad touch. Physical phone acceptance and pronunciation listening remain open.

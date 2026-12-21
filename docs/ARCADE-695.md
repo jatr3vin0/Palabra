@@ -240,6 +240,8 @@ Ten locations now route the pilgrim through different scaffold elevations, lifts
 | 320 | 7 | Core found | Ripple rings and exact spoken counts on direct flood openings of five to twenty-five tiles. Word audio takes priority on a beacon. |
 | 320 | 8 | Partial | Daily fields use one of 26 letter masks, a highlighted safe start and any necessary extra clues. The word comes from the current vocabulary pool by UTC day. Long daily words add enough mines for every letter while preserving the initial and its safe opening. The revealed mines spell the entire word in reading order with accents preserved. The full Spanish and English reveal appears beneath it. |
 
+The ten territories now have different hazard contours, opening marks and relay favors across their three standard fields. A terrain bias places more hazards in each territory’s exposed areas, and the original deduction check certifies each result. The daily spelling board keeps its own exact letter layout. Touching a relay on an open cell stages it. Only the correct Spanish signal pays its time, scan, coin or shield perk. The wrong beacon retains the same order and schedules one spoken correction behind the active call.
+
 ## ¡Cruza la Calle! · `calle`
 
 | Batch | Item | Initial finding | Current behavior and limits |

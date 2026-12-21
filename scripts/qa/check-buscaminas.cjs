@@ -46,7 +46,8 @@ async function scenario({ level, mode, longTheme }) {
   const box = canvas.getBoundingClientRect();
   canvas.setPointerCapture = () => {};
   function snap(id) {
-    if (![1, 6, 10].includes(level) || shots[id]) return;
+    if ((!mode.startsWith("relay") && ![1, 6, 10].includes(level)) || shots[id])
+      return;
     g.setTransform(e.scale * e.dpr, 0, 0, e.scale * e.dpr, 0, 0);
     s.draw(g);
     shots[id] = canvas.toDataURL("image/jpeg", 0.87).split(",")[1];
@@ -189,6 +190,67 @@ async function scenario({ level, mode, longTheme }) {
       c.progress === c.goal && heard.at(-1) === d().theme,
       "theme and progress",
     );
+  } else if (mode.startsWith("relay")) {
+    const start = d().first;
+    pick(start);
+    check(d().clue[start] === 0 && d().visible[start] === 1, "safe start");
+    until(() => !!d().report, 240);
+    const a = d();
+    let earned = 0;
+    const popup = c.fx.popup.bind(c.fx);
+    c.fx.popup = (...args) => {
+      if (
+        /^(Reloj|Eco|Paga|Lámpara|Escudo|Sonda|Tregua|Barrido|Reserva|Sello)/u.test(
+          args[2],
+        )
+      )
+        earned++;
+      popup(...args);
+    };
+    check(a.visible[a.relay] === 1, "relay is reachable from the opening");
+    pick(a.relay);
+    check(
+      !c.progress && d().armed && !d().favorPaid && !earned,
+      "relay only arms",
+    );
+    snap("armed");
+    if (mode === "relay-retry") {
+      pick(a.markers.find((i) => i !== a.target));
+      check(
+        c.wrong === 1 && c.lives === 2 && !c.progress && d().armed && !earned,
+        "wrong word keeps the relay",
+      );
+      snap("retry");
+    }
+    pick(a.target);
+    check(
+      c.progress === 1 && d().favorPaid && !d().armed && earned === 1,
+      "correct word pays once",
+    );
+    snap("earned");
+    if (d().ward) {
+      const b = d();
+      const hazard = b.clue.findIndex(
+        (v, i) => v < 0 && !b.visible[i] && i !== b.chest && i !== b.smoke,
+      );
+      const lives = c.lives;
+      pick(hazard);
+      check(
+        c.lives === lives && !d().ward && d().visible[hazard] === 2,
+        "shield absorbs one real mine",
+      );
+      snap("ward");
+    }
+    if (d().freeze > 0) {
+      const left = d().left;
+      tick(60);
+      check(d().left === left && d().freeze > 0, "clock stays frozen");
+    }
+    pick(a.relay);
+    check(
+      !d().armed && earned === 1 && c.progress === 1,
+      "used relay cannot pay again",
+    );
   } else if (mode === "idle") {
     tick(1200);
     check(!d().started && c.lives === 3, "idle");
@@ -248,7 +310,9 @@ async function scenario({ level, mode, longTheme }) {
     const b = await lib.launch();
     try {
       const p = await b.newPage({
-          viewport: { width: 390, height: 844 },
+          viewport: process.env.WIDE
+            ? { width: 844, height: 390 }
+            : { width: 390, height: 844 },
           isMobile: true,
           hasTouch: true,
         }),

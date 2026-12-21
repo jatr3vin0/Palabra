@@ -352,6 +352,13 @@ export function guided<S extends PanelScene>(
       radio.reward(text, side, valid, started, pace, unavailable);
       return;
     }
+    if (id === "buscaminas" && retry && text === retry.target.es) {
+      const missed = retry;
+      // A missed beacon stays in the field. Let its correction wait behind
+      // the prompt, and discard it if the player has already corrected it.
+      radio.reward(text, () => {}, () => !c.over && retry === missed);
+      return;
+    }
     // A radio message must not replace a queued target on the voice player's single pending slot.
     if (protectedFor > 0) {
       if (side || text !== current?.target.es) {

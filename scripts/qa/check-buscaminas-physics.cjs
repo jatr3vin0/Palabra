@@ -28,16 +28,21 @@ function load(path) {
   new Function(
     "exports",
     "require",
-    ts.transpileModule(src + (path === "spoken" ? "" : "\nexport {daily}"), {
-      compilerOptions: {
-        module: ts.ModuleKind.CommonJS,
-        target: ts.ScriptTarget.ES2022,
+    ts.transpileModule(
+      src + (path === "games/survey" ? "\nexport {daily}" : ""),
+      {
+        compilerOptions: {
+          module: ts.ModuleKind.CommonJS,
+          target: ts.ScriptTarget.ES2022,
+        },
       },
-    }).outputText,
+    ).outputText,
   )(out, (k) => mods[k]);
   return out;
 }
 const { T } = (mods["../spoken"] = load("spoken"));
+const { surveyRoutes, sectorCell } = (mods["./surveyRoutes"] =
+  load("games/surveyRoutes"));
 const { survey, terrain, daily } = load("games/survey");
 function setup(level = 1, radio = true) {
   let count = 0;
@@ -282,4 +287,75 @@ test("flagging a beacon is reversible, chord never earns a word", () => {
   assert.equal(d().report, a.report);
   f.reveal(a.target);
   assert.equal(c.progress, 1);
+});
+
+test("authored terrain is safe and deductive from 8640 openings", () => {
+  assert.equal(new Set(surveyRoutes.map((s) => s.contour)).size, 10);
+  const mines = [0, 0, 0],
+    available = [0, 0, 0];
+  for (const [level, route] of surveyRoutes.entries()) {
+    assert.match(route.contour, /^[012]{36}$/);
+    for (let field = 0; field < 3; field++) {
+      const contour = Uint8Array.from({ length: 36 }, (_, i) =>
+        Number(route.contour[sectorCell(i, field)]),
+      );
+      const count = 5 + field + Math.floor((level + 1) / 3);
+      for (let first = 0; first < 36; first++)
+        for (let seed = 0; seed < 8; seed++) {
+          const map = terrain(
+            first,
+            count,
+            seed * 751 + (level + 1) * 377 + field * 91,
+            level === 0,
+            contour,
+          );
+          prove({ ...map, first });
+          assert.equal(map.count, count);
+          for (let i = 0; i < 36; i++) {
+            if (i === first || neighbors[first].includes(i)) continue;
+            available[contour[i]]++;
+            if (map.clue[i] === -1) mines[contour[i]]++;
+          }
+        }
+    }
+  }
+  assert(mines[2] / available[2] > mines[0] / available[0] + 0.1);
+  console.log(
+    "Mine density by contour",
+    mines.map((x, i) => (x / available[i]).toFixed(3)).join(", "),
+  );
+});
+test("each relay requires the correct Spanish call and pays once per field", () => {
+  for (let level = 1; level <= 10; level++) {
+    const { f, d, tick, c } = setup(level);
+    f.reveal(d().first);
+    tick(95);
+    const a = d();
+    assert(a.report && a.visible[a.relay] === 1);
+    f.reveal(a.relay);
+    assert(!c.progress && d().armed && !d().favorPaid);
+    const bad = a.markers.find((i) => i !== a.target);
+    f.reveal(bad);
+    assert(!c.progress && d().armed && !d().favorPaid && c.lives === 2);
+    assert.equal(d().report.target, a.report.target);
+    f.reveal(a.target);
+    assert(c.progress === 1 && d().favorPaid && !d().armed);
+    assert.equal(c.extraCoins, surveyRoutes[level - 1].favor.coins ?? 0);
+    if (d().ward) {
+      const b = d();
+      const hazard = b.clue.findIndex(
+        (v, i) => v < 0 && !b.visible[i] && i !== b.chest && i !== b.smoke,
+      );
+      assert(hazard >= 0);
+      f.reveal(hazard);
+      assert(
+        c.lives === 2 &&
+          !d().ward &&
+          d().visible[hazard] === 2 &&
+          c.wrong === 1,
+      );
+    }
+    f.reveal(a.relay);
+    assert(!d().armed && c.progress === 1);
+  }
 });
