@@ -43,7 +43,7 @@ export const lessons = {
   meteoros: [
     "Tap a moving mineral to track and fire. Thrust to dodge, then coast.",
     "Break the matching rock",
-    "Shoot the named ore to jam enemy aim. Clear every shard before it wraps for a jump. Tap the cable ring, then fly into matching salvage. Use Salto to escape.",
+    "Shoot the named ore to jam enemy aim and power up for this belt. Clear every shard before it wraps for a jump. Shoot the cable ring, then fly into matching salvage.",
   ],
   neon: [
     "Move with the left stick and aim with the right. Stay away from the swarm.",

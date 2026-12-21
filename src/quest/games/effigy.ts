@@ -2,6 +2,7 @@ import { line, oval, ring, tau, type G } from "./field";
 import { drawRam } from "./ramAssault";
 import { drawColossus } from "./colossusAssault";
 import { drawAccuser } from "./accuserAssault";
+import { drawComet } from "./cometAssault";
 import type { journey } from "./pilgrimage";
 type Visit = ReturnType<typeof journey>;
 const { sin, cos } = Math;
@@ -75,6 +76,7 @@ export function effigy(v: Visit, sky: string, light: string, night: string) {
   if (v.id === "invasores" && v.slot >= 150) return drawRam;
   if (v.id === "honda" && v.slot >= 150) return drawColossus;
   if (v.id === "escuadron" && v.slot >= 150) return drawAccuser;
+  if (v.id === "meteoros" && v.slot >= 150) return drawComet;
   const final = v.slot >= 150,
     shape = outline(v),
     n = final ? v.slot - 150 : v.organ;

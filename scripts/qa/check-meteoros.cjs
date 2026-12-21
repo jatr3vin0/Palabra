@@ -97,7 +97,27 @@ async function scenario({ level, mode }) {
   tick(9);
   snap("start");
 
-  if (mode === "thrust") {
+  if (mode === "two") {
+    const a = d().angle;
+    fire("down", 72, 925, 1);
+    fire("down", 216, 925, 2);
+    tick(16);
+    check(d().angle !== a && Math.hypot(d().ship.vx, d().ship.vy) > 15,
+      "two touches turn and thrust together");
+    fire("up", 72, 925, 1);
+    check(d().padMask === 2, "lifting turn leaves thrust held");
+    const velocity = Math.hypot(d().ship.vx, d().ship.vy);
+    tick(26);
+    check(Math.hypot(d().ship.vx, d().ship.vy) > velocity + 15,
+      "thrust continues independently");
+    fire("cancel", 216, 925, 2);
+    check(d().padMask === 0, "cancel clears the last finger");
+    fire("down", 72, 925, 3);
+    fire("down", 216, 925, 4);
+    window.dispatchEvent(new Event("palabra:pause"));
+    check(d().padMask === 0 && d().button < 0 && !d().shooting, "pause clears both fingers");
+    snap("two");
+  } else if (mode === "thrust") {
     const a = d().angle;
     fire("down", 72, 925);
     tick(13);
@@ -170,9 +190,17 @@ async function scenario({ level, mode }) {
       }
       aim(false);
       check(!c.progress, "no tap credit");
-      until(() => c.progress, 480);
+      until(() => {
+        if (c.progress) return true;
+        const flight = d();
+        if (mode === "retry" && flight.call === named && !flight.dead && !flight.shooting && !c.over) {
+          if (flight.warp) tap(648, 925);
+          aim(false);
+        }
+        return false;
+      }, 620);
       check(
-        c.progress === 1 && d().jam > 0 && d().immune > 0 && d().warp >= 2,
+        c.progress === 1 && c.wrong === Number(mode === "retry") && d().jam > 0 && d().immune > 0 && d().warp >= 2,
         "impact rewards",
       );
       if (level >= 7) check(d().pulses && d().shock > 0, "pulse");
@@ -193,7 +221,7 @@ async function scenario({ level, mode }) {
     const b = await lib.launch();
     try {
       const p = await b.newPage({
-          viewport: { width: 390, height: 844 },
+          viewport: process.env.WIDE ? { width: 844, height: 390 } : { width: 390, height: 844 },
           isMobile: true,
           hasTouch: true,
         }),
@@ -207,7 +235,7 @@ async function scenario({ level, mode }) {
         Object.assign(__quest.save(), { stage: 2, gender: "boy" });
       });
       for (const mode of (
-        process.env.MODES || "thrust,hit,retry,warp,idle,override"
+        process.env.MODES || "thrust,hit,retry,warp,idle,override,two"
       ).split(",")) {
         for (let level = 1; level <= 10; level++) {
           const { shots, ...result } = await p.evaluate(scenario, {

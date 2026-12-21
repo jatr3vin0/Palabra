@@ -2,7 +2,7 @@ import { onInterrupt } from "./interrupt";
 import { horizon } from "./horizons";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
-import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
+import type { GameCtx, GameDef, Dir, Pt, Round, Session } from "../engine";
 import { clamp } from "../draw";
 import { glass, oval, line, ring, retain, type G } from "./field";
 export const meteoros: GameDef = {
@@ -22,6 +22,20 @@ const W = 720,
   H = 644,
   top = 208,
   pi = Math.PI;
+// Later fields mirror the lanes and launch from different slots in the same
+// belt. The angle determines the initial velocity, independently of location.
+const belts = [
+  { name: "Anillo del Alba", tint: "#71ffd8", sky: "#102e47", lane: [[633,337,185],[376,577,269],[78,312,7],[354,66,83],[615,108,125],[103,520,321],[622,525,225]], reward: "Interferencia larga", gear: "jam" },
+  { name: "Dos Corrientes", tint: "#ffbf80", sky: "#482034", lane: [[88,135,24],[91,519,338],[639,117,154],[642,549,207],[390,89,92],[351,564,276],[165,321,359]], reward: "Cañones laterales", gear: "fork" },
+  { name: "Costado del Naufragio", tint: "#afd0ff", sky: "#222950", lane: [[97,69,45],[220,94,62],[640,436,231],[627,572,244],[140,497,312],[588,133,119],[331,88,63]], reward: "Freno de inercia", gear: "brake" },
+  { name: "Cuña del Peregrino", tint: "#ffb6ce", sky: "#41264c", lane: [[92,475,327],[641,485,216],[187,114,51],[545,107,139],[356,65,93],[101,291,1],[635,303,184]], reward: "Pulso de rechazo", gear: "pulse" },
+  { name: "Cráteres del Silencio", tint: "#bfadff", sky: "#2b224f", lane: [[132,278,338],[158,110,358],[109,467,11],[605,207,169],[626,466,197],[379,541,254],[597,94,151]], reward: "Blindaje largo", gear: "armor" },
+  { name: "Cruce del Viento", tint: "#b4ed8e", sky: "#1b4039", lane: [[89,91,61],[631,94,122],[643,552,225],[87,555,322],[119,326,357],[455,92,112],[356,570,266]], reward: "Impulso reforzado", gear: "thrust" },
+  { name: "Órbita de las Señales", tint: "#8febff", sky: "#184353", lane: [[395,64,129],[596,219,111],[555,480,163],[339,576,213],[79,452,301],[111,174,341],[238,88,29]], reward: "Baliza de largo alcance", gear: "beacon" },
+  { name: "Paso de los Rescates", tint: "#ffd5a4", sky: "#4e2733", lane: [[641,79,147],[80,550,323],[149,121,24],[563,512,193],[188,545,333],[612,98,158],[77,327,13]], reward: "Salto de reserva", gear: "rescue" },
+  { name: "Cola de las Cenizas", tint: "#ff9ea9", sky: "#442831", lane: [[148,117,33],[211,546,291],[628,313,181],[571,126,156],[96,438,351],[511,535,233],[364,75,79]], reward: "Cinturón ralentizado", gear: "slow" },
+  { name: "Cinturón de la Ruina", tint: "#ffe397", sky: "#423144", lane: [[630,490,224],[89,142,34],[164,556,303],[589,155,122],[82,390,353],[617,326,174],[416,585,252]], reward: "Onda de fragmentación", gear: "nova" },
+];
 type Body = Pt & { vx: number; vy: number };
 type Rock = Body & {
   safeUntil?: number;
@@ -64,6 +78,8 @@ function text(
 export function orbit(c: GameCtx, radio = false) {
   c.manualEnd = true;
   const level = (c as GameCtx & { level?: number }).level ?? 1;
+  const belt = belts[Math.min(10, Math.max(1, level)) - 1];
+  const gear = belt.gear;
   const ship: Body = { x: 360, y: 322, vx: 0, vy: 0 },
     rocks: Rock[] = [],
     shots: Bolt[] = [];
@@ -103,13 +119,46 @@ export function orbit(c: GameCtx, radio = false) {
     burstTime = 0,
     fired = 0,
     cutTime = 0,
-    aimingCable = false;
+    aimingCable = false,
+    rewardTime = 0,
+    fieldAge = 0,
+    nova = false;
   const cable: Body = { x: 0, y: 107, vx: 160, vy: 0 };
   const saucerPos = { x: 0, y: 96 };
   const approx = { x: 0, y: 0 };
   const stars = [-1, 1],
     hl = [{ hl: 0 }, { hl: 1 }];
+  const fingers = new Map<number, number>();
+  let padMask = 0;
+  let pendingPointer: PointerEvent | undefined;
+  // Observe the browser's pointer identity without bypassing the engine's
+  // help, pause or guardian input handling.
+  const canvas = (c as Partial<Session>).engine?.canvas;
+  const pointerEvents = ["pointerdown", "pointermove", "pointerup", "pointercancel"] as const;
+  function observe(e: PointerEvent) {
+    pendingPointer = e;
+  }
+  for (const type of pointerEvents) canvas?.addEventListener(type, observe, true);
+  canvas?.addEventListener("lostpointercapture", dropFinger);
+  function touchId() {
+    const event = pendingPointer;
+    pendingPointer = undefined;
+    // Trusted input can run microtasks between the capture and bubble
+    // listeners. The dispatch phase distinguishes live events from stale ones.
+    return event?.pointerType === "touch" && event.eventPhase !== 0 ? event.pointerId : undefined;
+  }
+  function syncPad() {
+    padMask = 0;
+    for (const i of fingers.values()) if (i >= 0) padMask |= 1 << i;
+  }
+  function dropFinger(e: PointerEvent) {
+    if (fingers.delete(e.pointerId)) syncPad();
+  }
+  const heldPad = (i: number) => button === i || (padMask & (1 << i)) !== 0;
   function resetInput() {
+    fingers.clear();
+    padMask = 0;
+    pendingPointer = undefined;
     button = -1;
     shooting = false;
     aimingCable = false;
@@ -118,7 +167,12 @@ export function orbit(c: GameCtx, radio = false) {
     push = 0;
     desired = angle;
   }
-  const destroy = onInterrupt(resetInput);
+  const unwatch = onInterrupt(resetInput);
+  function destroy() {
+    for (const type of pointerEvents) canvas?.removeEventListener(type, observe, true);
+    canvas?.removeEventListener("lostpointercapture", dropFinger);
+    unwatch();
+  }
   const quota = () => (radio ? Math.ceil((wave * c.goal) / 3) : 0);
 
   type Salvage = Body & {
@@ -137,12 +191,12 @@ export function orbit(c: GameCtx, radio = false) {
     sy = 0,
     families = 0,
     saves = 0;
-  const repel = (p: Pt) => {
+  const repel = (p: Pt, reach = 260) => {
     shock = 0.83;
     sx = p.x;
     sy = p.y;
     for (const r of rocks)
-      if (r !== p && near(r, p) < 260) {
+      if (r !== p && r.ore === undefined && near(r, p) < reach) {
         const a = Math.atan2(gap(r.y - p.y, H), gap(r.x - p.x, W));
         r.vx = 112 * Math.cos(a);
         r.vy = 112 * Math.sin(a);
@@ -241,6 +295,11 @@ export function orbit(c: GameCtx, radio = false) {
       ore.push(pick);
     }
   }
+  function auxiliary(order: Round, activeStill: () => boolean) {
+    (c.say as (word: string, done: () => void, valid: () => boolean) => void)(
+      order.target.es, () => {}, () => !c.over && activeStill(),
+    );
+  }
   function salvage(dt: number) {
     if (!radio || c.progress >= quota()) return;
     if (!call) {
@@ -310,14 +369,29 @@ export function orbit(c: GameCtx, radio = false) {
       return false;
     }
     r.family = rd;
-    warp += 2;
-    immune = Math.max(immune, 5);
-    jam = Math.max(jam, 6);
+    warp += gear === "rescue" ? 3 : 2;
+    immune = Math.max(immune, gear === "armor" ? 8 : 5);
+    jam = Math.max(jam, gear === "jam" ? 8.5 : 6);
+    rewardTime = 5;
+    if (gear === "brake") {
+      ship.vx *= 0.22;
+      ship.vy *= 0.22;
+    }
+    if (gear === "slow") {
+      for (const stone of rocks) {
+        if (stone === r) continue;
+        stone.vx *= 0.47;
+        stone.vy *= 0.47;
+      }
+    }
+    if (gear === "pulse") repel(ship);
+    nova = gear === "nova";
     c.fx.burst(r.x, top + r.y, "#7affda", 42);
-    c.fx.popup(r.x, top + r.y, "+2 saltos · 6 s", "#78ffea");
+    c.fx.burst(ship.x, top + ship.y, belt.tint, 24);
+    c.sfx("win");
     if (beacon) {
       r.safeUntil = t + 0.8;
-      repel(r);
+      repel(r, gear === "beacon" ? 338 : 260);
       pulses++;
       return false;
     }
@@ -345,7 +419,8 @@ export function orbit(c: GameCtx, radio = false) {
     wave++;
     call = retry = tracking = undefined;
     delay = 1.55;
-    jam = shock = 0;
+    jam = shock = rewardTime = fieldAge = 0;
+    nova = false;
     lock = 0;
     selected = -1;
     beacon = false;
@@ -360,13 +435,15 @@ export function orbit(c: GameCtx, radio = false) {
     warp = 3;
     const count = 3 + wave + Number(level >= 6) + Number(level >= 9);
     for (let i = 0; i < count; i++) {
-      const a = (i * 2 * pi) / count + wave * 0.32 + level * 0.28,
-        b = a + pi + 0.35 * Math.sin(i * 7 + wave);
+      const lane = belt.lane[(i + (wave - 1) * 2) % belt.lane.length];
+      const flipX = wave === 2 ? -1 : 1, flipY = wave === 3 ? -1 : 1;
+      const angle = (lane[2] * pi) / 180;
+      const speed = 41 + i * 6 + (wave - 1) * 4 + (level - 1) * 0.9;
       rocks.push({
-        x: 360 + Math.cos(a) * 294,
-        y: 322 + Math.sin(a) * 261,
-        vx: Math.cos(b) * (44 + i * 6),
-        vy: Math.sin(b) * (44 + i * 6),
+        x: flipX < 0 ? W - lane[0] : lane[0],
+        y: flipY < 0 ? H - lane[1] : lane[1],
+        vx: Math.cos(angle) * speed * flipX,
+        vy: Math.sin(angle) * speed * flipY,
         size: 2,
         phase: i,
       });
@@ -411,7 +488,8 @@ export function orbit(c: GameCtx, radio = false) {
         word: active.target,
         match: true,
       };
-      c.say(active.target.es);
+      const order = active, recovery = wreck;
+      if (!graded && !call && !retry) auxiliary(order, () => wreck === recovery && !call && !retry);
     }
     c.fx.burst(ship.x, top + ship.y, "#ffb879", 19);
     if (!graded) c.hurt(ship.x, top + ship.y);
@@ -421,7 +499,13 @@ export function orbit(c: GameCtx, radio = false) {
     rocks.splice(i, 1);
     hits++;
     c.sfx("pop");
-    c.fx.burst(r.x, top + r.y, "#eecc98", 9);
+    c.fx.burst(r.x, top + r.y, "#eecc98", r.size === 2 ? 20 : 10);
+    if (nova && !r.family && r.size) {
+      nova = false;
+      repel(r, 310);
+      c.fx.burst(r.x, top + r.y, belt.tint, 42);
+      c.sfx("jump");
+    }
     if (r.family) {
       if (active === r.family) {
         jam = Math.max(jam, 6);
@@ -480,6 +564,16 @@ export function orbit(c: GameCtx, radio = false) {
       order: call,
       wrapped: false,
     });
+    if (rewardTime > 0 && gear === "fork") {
+      for (const side of stars) {
+        const a = angle + side * 0.23;
+        shots.push({
+          x: ship.x + dx * 17, y: ship.y + dy * 17,
+          vx: Math.cos(a) * 531 + ship.vx, vy: Math.sin(a) * 531 + ship.vy,
+          life: 0.82, hostile: false, wrapped: false,
+        });
+      }
+    }
     cool = 0.238;
     c.sfx("tick");
   }
@@ -524,8 +618,9 @@ export function orbit(c: GameCtx, radio = false) {
       burstTime = 1.45;
       fired = 0;
       if (active) {
-        if (t - announced > 1.7) {
-          c.say(active.target.es);
+        if (!call && !retry && t - announced > 1.7) {
+          const order = active;
+          auxiliary(order, () => active === order && !call && !retry);
           announced = t;
         }
         if (raids % 2 === 1 && !tow) {
@@ -590,6 +685,7 @@ export function orbit(c: GameCtx, radio = false) {
   }
   function tick(dt: number) {
     t += dt;
+    fieldAge += dt;
     if (clear) {
       clear = Math.max(0, clear - dt);
       if (!clear) {
@@ -605,8 +701,9 @@ export function orbit(c: GameCtx, radio = false) {
     }
     cool = Math.max(0, cool - dt);
     immune = Math.max(0, immune - dt);
+    rewardTime = Math.max(0, rewardTime - dt);
     const key =
-      +(button === 2 || c.held("right")) - +(button === 0 || c.held("left"));
+      +(heldPad(2) || c.held("right")) - +(heldPad(0) || c.held("left"));
     if (key) {
       manual = true;
       tracking = undefined;
@@ -614,11 +711,12 @@ export function orbit(c: GameCtx, radio = false) {
       desired = angle + key * dt * 4.7;
     }
     angle += clamp(gap(desired - angle, 2 * pi), -dt * 6, dt * 6);
-    if (c.held("up") || button === 1) push = 0.12;
+    if (c.held("up") || heldPad(1)) push = 0.12;
     if (push > 0) {
       push -= dt;
-      ship.vx += Math.cos(angle) * dt * 273;
-      ship.vy += Math.sin(angle) * dt * 273;
+      const thrust = rewardTime > 0 && gear === "thrust" ? 455 : 273;
+      ship.vx += Math.cos(angle) * dt * thrust;
+      ship.vy += Math.sin(angle) * dt * thrust;
       const limit = Math.max(1, Math.hypot(ship.vx, ship.vy) / 296);
       ship.vx /= limit;
       ship.vy /= limit;
@@ -802,16 +900,23 @@ export function orbit(c: GameCtx, radio = false) {
     desired = angle + (left ? -0.31 : 0.31);
   }
   function down(p: Pt) {
+    const finger = touchId();
     if (p.y >= 886) {
-      button = Math.floor(p.x / 144);
-      if (button === 3) {
+      const pad = clamp(Math.floor(p.x / 144), 0, 4);
+      if (finger === undefined) button = pad;
+      else {
+        fingers.set(finger, pad);
+        syncPad();
+      }
+      if (pad === 3) {
         manual = true;
         shooting = !shooting;
       }
-      if (button === 4) jump();
-      if (button === 1) push = 0.28;
-      if (button === 0 || button === 2) turn(button === 0);
+      if (pad === 4) jump();
+      if (pad === 1) push = 0.28;
+      if (pad === 0 || pad === 2) turn(pad === 0);
     } else if (p.y < top + H) {
+      if (finger !== undefined) fingers.set(finger, -1);
       point(p);
       shooting = true;
     }
@@ -819,7 +924,7 @@ export function orbit(c: GameCtx, radio = false) {
   const controls = ["↶", "▲", "↷", "◎", "✧"],
     captions = ["Izquierda", "Impulso", "Derecha", "Fuego"];
   function draw(g: G) {
-    g.fillStyle = "#0c1831";
+    g.fillStyle = belt.sky;
     g.fillRect(0, 0, 720, 1000);
     horizon(g, c);
     // Correct the cockpit and word badges independently of the wrapping physics.
@@ -834,6 +939,16 @@ export function orbit(c: GameCtx, radio = false) {
     g.clip();
     for (let i = 0; i < 76; i++)
       oval(g, (i * 149) % 719, (i * 321 + t * 4) % 644, 2, 2, "#a3ceff88");
+    if (fieldAge < 3) {
+      for (const r of rocks) {
+        if (r.size !== 2) continue;
+        const ink = fieldAge < 2 ? belt.tint + "90" : belt.tint + "48";
+        for (let i = 1; i <= 3; i++) {
+          const dx = r.vx * i * .22, dy = r.vy * i * .22;
+          oval(g, wrap(r.x + dx, W), wrap(r.y + dy, H), 3.5, 3.5, ink);
+        }
+      }
+    }
     for (const r of rocks) {
       const rad = radius(r);
       for (let k = -1; k <= 1; k++)
@@ -853,7 +968,7 @@ export function orbit(c: GameCtx, radio = false) {
           g.closePath();
           g.fillStyle = stone[r.size];
           g.fill();
-          g.strokeStyle = "#ffbc82";
+          g.strokeStyle = belt.tint;
           g.lineWidth = 3;
           g.stroke();
           oval(g, -rad * 0.33, rad * 0.25, rad * 0.31, rad * 0.25, "#44293d88");
@@ -1039,6 +1154,10 @@ export function orbit(c: GameCtx, radio = false) {
       oval(g, 5, -2, 6, 3, "#d5feff");
       g.restore();
     }
+    if (rewardTime > 3.45) {
+      glass(g, 157, H - 76, 406, 47, "#13243dea", 12);
+      text(g, belt.reward, 360, H - 52, 24, belt.tint);
+    }
     if (jam > 0)
       text(g, "Interferencia · " + Math.ceil(jam), 360, H - 21, 20, "#7affef");
     if (clear || dead) text(g, clear ? "✓" : "✹", 360, 320, 74);
@@ -1073,7 +1192,7 @@ export function orbit(c: GameCtx, radio = false) {
         886,
         134,
         107,
-        button === i ? "#287ca1" : i === 3 && shooting ? "#217f78" : "#273c58",
+        heldPad(i) ? "#287ca1" : i === 3 && shooting ? "#217f78" : "#273c58",
         18,
       );
       g.save();
@@ -1107,10 +1226,14 @@ export function orbit(c: GameCtx, radio = false) {
     },
     down,
     move(p: Pt) {
-      if (button < 0 && c.ptr.down) point(p);
+      const finger = touchId();
+      if (finger === undefined ? button < 0 && c.ptr.down : fingers.get(finger) === -1)
+        point(p);
     },
     up() {
-      button = -1;
+      const finger = touchId();
+      if (finger === undefined) button = -1;
+      else if (fingers.delete(finger)) syncPad();
     },
     dir(d: Dir) {
       if (d === "down") jump();
@@ -1122,6 +1245,10 @@ export function orbit(c: GameCtx, radio = false) {
       shooting = !shooting;
     },
     dbg: () => ({
+      belt: belt.name,
+      gear,
+      rewardTime,
+      nova,
       ship,
       angle,
       quota: quota(),
@@ -1144,7 +1271,8 @@ export function orbit(c: GameCtx, radio = false) {
       announced,
       burstTime,
       bolts: shots,
-      button,
+      button: button < 0 && padMask ? Math.floor(Math.log2(padMask)) : button,
+      padMask,
       desired,
       shooting,
       wave,

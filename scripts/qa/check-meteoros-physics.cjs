@@ -21,6 +21,7 @@ function load(path) {
   const src = fs.readFileSync("src/quest/" + path + ".ts", "utf8").replace(
     "dbg: () => ({",
     `fixture:{
+ field:(n)=>{wave=n-1;spawn()}, fire,
  raid:(n,time,aim=0)=>{raids=n-1;hostile=0;raid(.001);saucer=time;burstTime=0;jam=aim;raid(.001)}, crack,deliver,hurt,jump,resetInput,
  },dbg:()=>({`,
   );
@@ -307,3 +308,46 @@ for (const raid of [1, 3]) {
     assert.equal(c.wrong, 0);
   });
 }
+
+test("all thirty fields have different opening routes and real velocity vectors", () => {
+  const signatures = new Set();
+  for (let level = 1; level <= 10; level++) {
+    const { d, f, tick } = setup(level);
+    for (let wave = 1; wave <= 3; wave++) {
+      f.field(wave);
+      const start = d().rocks.map(({ x, y, vx, vy }) => [x, y, vx, vy]);
+      signatures.add(JSON.stringify(start));
+      tick(1);
+      for (const [i, r] of d().rocks.entries()) {
+        assert.notDeepEqual([r.x, r.y], start[i].slice(0, 2));
+        assert.deepEqual([r.vx, r.vy], start[i].slice(2));
+      }
+    }
+  }
+  assert.equal(signatures.size, 30);
+});
+test("a correct mineral opens its belt power while a wrong one spends a life", () => {
+  for (let level = 1; level <= 10; level++) {
+    const yes = field(level), no = field(level);
+    const { c, d, f } = yes;
+    const w = d().warp;
+    d().ship.vx = 100;
+    f.deliver(d().ore[0]);
+    assert.equal(c.progress, 1);
+    assert.equal(d().rewardTime, 5);
+    assert.equal(d().warp - w, level === 8 ? 3 : 2);
+    if (level === 1) assert(d().jam > 8);
+    if (level === 2) {
+      f.fire();
+      assert.equal(d().bolts.length, 3);
+      assert(d().bolts.every(s => !s.order && !s.marked));
+    }
+    if (level === 3) assert.equal(d().ship.vx, 22);
+    if (level === 5) assert.equal(d().immune, 8);
+    if (level === 10) assert(d().nova);
+    no.f.deliver(no.d().ore[1]);
+    assert.equal(no.c.lives, 2);
+    assert.equal(no.c.wrong, 1);
+    assert.equal(no.d().rewardTime, 0);
+  }
+});

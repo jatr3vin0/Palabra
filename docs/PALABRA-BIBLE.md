@@ -391,3 +391,6 @@ La Honda de David now has fifty terrain arrangements across ten terraces. The te
 
 
 Escuadrón de Palabras now flies through ten sectors with new gaps in the flight formations, diving patterns and named-cargo powers. The level-ten mothership changes cannon geometry twice before the Accuser's Ship encounter. Its three attacks are crossing fighters, track mines and moving gates with a safe crossing. The radio queues ordinal calls against the active squad. See the [Escuadrón report](REVIEW-A-GAMES-REPORT.md#escuadrón-de-palabras--ten-flight-sectors-and-the-accusers-ship--21-december).
+
+
+Lluvia de Meteoros has ten asteroid belts with thirty opening routes, ten ore powers, independent touch turning and thrust, and a final comet that wraps through the edge of the guardian arena. Stale patrol and wreck calls expire with their targets. See the [Meteoros report](REVIEW-A-GAMES-REPORT.md#lluvia-de-meteoros--ten-asteroid-belts-and-the-comet-of-judgment--21-december).
