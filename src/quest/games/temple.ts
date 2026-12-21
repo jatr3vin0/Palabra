@@ -266,6 +266,8 @@ export function temple(c: TempleContext, look: Look): Scene {
   let speech = 0,
     clue = 0,
     stationary = 0;
+  let chamberSpeechIn = 0,
+    chamberCue = 0;
   const tiles: Stone[] = [];
   const role = (ch: string) => (vowel(ch) ? 0 : 1);
   const expected = () => word[filled] || "";
@@ -273,6 +275,33 @@ export function temple(c: TempleContext, look: Look): Scene {
   function saySoon(text: string, delay: number) {
     call = text;
     callIn = delay;
+  }
+  function sayChamber() {
+    chamberSpeechIn = 0;
+    if (echo >= 0 || chase || exit > 0 || wait > 0 || parts.length < 2) return;
+    const chunk = chamberCall(parts[part]);
+    if (!chunk) {
+      c.say(w.es);
+      return;
+    }
+    const cue = ++chamberCue;
+    const room = part;
+    const target = w;
+    const valid = () =>
+      cue === chamberCue &&
+      w === target &&
+      part === room &&
+      !lobby &&
+      !over() &&
+      !chase &&
+      echo < 0 &&
+      exit <= 0 &&
+      wait <= 0;
+    (c.say as (text: string, played: () => void, valid: () => boolean) => void)(
+      chunk,
+      () => {},
+      valid,
+    );
   }
   function tell(s: string, t = 1.35) {
     status = s;
@@ -644,6 +673,8 @@ export function temple(c: TempleContext, look: Look): Scene {
     eject = 0;
     clue = 0;
     call = "";
+    chamberSpeechIn = 0;
+    chamberCue++;
     speech = 0;
     resetPosition();
     arrange();
@@ -659,14 +690,13 @@ export function temple(c: TempleContext, look: Look): Scene {
       breathe = 0;
       aim = p.x;
     }
-    const chunk = parts.length > 1 ? chamberCall(parts[part]) : undefined;
-    if (chunk) saySoon(chunk, part === 0 ? 1.27 : 0.24);
-    else if (part > 0) saySoon(w.es, 0.24);
     if (echo >= 0) {
       c.say(T.templeEcho);
       echoTime = 1;
-      call = "";
-    } else if (statues) saySoon(letterName(expected()), 1);
+    } else {
+      if (parts.length > 1) chamberSpeechIn = part === 0 ? 1.27 : 0.24;
+      if (statues) saySoon(letterName(expected()), 1);
+    }
     if (shaft) tell("↑ arriba    •    ↓ abajo");
   }
   let chase: ReturnType<typeof templeEscape> | undefined;
@@ -717,6 +747,8 @@ export function temple(c: TempleContext, look: Look): Scene {
       echo = -1;
       statues = false;
       call = "";
+      chamberSpeechIn = 0;
+      chamberCue++;
       chaser = -1;
       start = 0;
       end = word.length;
@@ -1079,7 +1111,7 @@ export function temple(c: TempleContext, look: Look): Scene {
       return;
     }
     echo = -1;
-    if (parts.length > 1) saySoon(chamberCall(parts[part]) || w.es, 0.35);
+    if (parts.length > 1) chamberSpeechIn = 0.35;
     c.fx.burst(side ? 582 : 136, 610, mint, 30);
     c.extraCoins++;
     invincible = 1.3;
@@ -1157,7 +1189,7 @@ export function temple(c: TempleContext, look: Look): Scene {
       return;
     }
     if (parts.length > 1 && y >= 260 && y <= 341) {
-      c.say(chamberCall(parts[part]) || w.es);
+      sayChamber();
       clue = 1.15;
       return;
     }
@@ -1508,6 +1540,7 @@ export function temple(c: TempleContext, look: Look): Scene {
     clue -= dt;
     rest -= dt;
     scroll -= dt;
+    if (chamberSpeechIn > 0 && (chamberSpeechIn -= dt) <= 0) sayChamber();
     if (call && (callIn -= dt) <= 0) {
       c.say(call);
       call = "";

@@ -17,6 +17,8 @@ async function scenario({ level, mode, names }) {
     g = e.g;
   q.closeAll();
   Object.assign(q.save(), { gender: "boy", stage: 2 });
+  const newChamberAudio = mode === "chamberAudio" || mode === "chamberLive";
+  const soundWord = newChamberAudio ? "moneda" : "camino";
   let pack;
   if (mode === "elements") {
     // Borrow the unlocked pool for each chapter's featured word only.
@@ -31,12 +33,12 @@ async function scenario({ level, mode, names }) {
       save.route = route;
     }
   }
-  if (mode === "sound") {
+  if (mode === "sound" || newChamberAudio) {
     q.play("deletrea", undefined, undefined, level);
     pack = q
       .session()
       .pool()
-      .filter((w) => w.es === "camino");
+      .filter((w) => w.es === soundWord);
     // Five distinct focus items are required. Other entries are phrases
     // which don't qualify for the single-word temple deck.
     pack.push(
@@ -47,7 +49,7 @@ async function scenario({ level, mode, names }) {
         .slice(0, 4),
     );
     q.closeAll();
-    if (pack.length < 5) throw Error("missing camino");
+    if (pack.length < 5) throw Error("missing fixture word " + soundWord);
   }
   if (mode === "small") {
     q.play("deletrea", undefined, undefined, level);
@@ -60,10 +62,23 @@ async function scenario({ level, mode, names }) {
     d = () => s.dbg(),
     shots = {},
     heard = [],
+    playback = [],
     say = c.say.bind(c);
-  c.say = (t, side) => {
+  c.say = (t, ...args) => {
     heard.push(t);
-    say(t, side);
+    if (mode === "chamberLive" && typeof args[0] === "function") {
+      const done = args[0],
+        start = args[2];
+      args[0] = () => {
+        playback.push([t, "end"]);
+        done();
+      };
+      args[2] = () => {
+        playback.push([t, "start"]);
+        start?.();
+      };
+    }
+    say(t, ...args);
   };
   const check = (b, msg) => {
     if (!b)
@@ -95,6 +110,8 @@ async function scenario({ level, mode, names }) {
         "elements",
         "bars",
         "sound",
+        "chamberAudio",
+        "chamberLive",
         "escape",
         "seal",
         "rupture",
@@ -229,21 +246,31 @@ async function scenario({ level, mode, names }) {
   for (let f = 0; f < 10000; f++) {
     const a = d();
     if (c.over) break;
-    if (mode === "sound") {
+    if (mode === "sound" || newChamberAudio) {
       if (a.exit > 0) {
         check(
-          calls.join("-") === "ca-mi-no" && !c.wrong && c.progress === 1,
+          calls.join("") === soundWord && !c.wrong && c.progress === 1,
           "missing cue",
         );
-        return { shots, calls };
+        return { shots, calls, playback };
       }
       if (a.echo < 0 && a.wait <= 0 && a.part === calls.length) {
+        const chunk = a.parts[a.part];
+        if (newChamberAudio) {
+          check(q.hasClip(chunk), "recording missing " + chunk);
+          until(() => heard.includes(chunk), 125);
+        }
+        if (mode === "chamberLive") {
+          const deadline = performance.now() + 6500;
+          const done = () =>
+            playback.some(([text, event]) => text === chunk && event === "end");
+          while (!done() && performance.now() < deadline)
+            await new Promise(requestAnimationFrame);
+          check(done(), "no embedded playback " + chunk);
+        }
         const count = heard.length;
         tap(360, 301);
-        check(
-          heard.length > count && heard.at(-1) === a.parts[a.part],
-          "replay",
-        );
+        check(heard.length > count && heard.at(-1) === chunk, "replay");
         calls.push(heard.at(-1));
         snap("cue" + a.part);
       }
@@ -978,6 +1005,8 @@ async function scenario({ level, mode, names }) {
         ) {
           if (mode === "spell" && level < 8) continue;
           if (mode === "fork" && ![4, 5, 10].includes(level)) continue;
+          if (mode === "chamberLive" && ![1, 5, 10].includes(level)) continue;
+          if (mode === "chamberLive") await p.click("canvas", { force: true });
           const { shots, ...result } = await p.evaluate(scenario, {
             level,
             names,

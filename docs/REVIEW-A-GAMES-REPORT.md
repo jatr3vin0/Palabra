@@ -1466,13 +1466,106 @@ Boots give both a successful contact stomp and a ground pound a second impact. T
 
 All 128 Chromium and WebKit stage runs cleared across the 32 stages. Separate checks covered 320 control scenarios, 256 route and remix cases, and 25 physics checks. Live playback on stages 1, 10, and 32 started and completed every number in order in both browsers. Stages 1 and 32 also passed in the landscape preview. The first audio test exposed a skipped number when the arrival call was still queued. Waiting for the arrival recording fixed it. The standard bot finished 3/3 with three lives in 55 seconds and printed no page errors. Physical-phone play and a listening review remain open.
 
+### Deletrea chamber recordings
+
+Each split chamber now announces its recorded section and repeats that section when the player taps the slots. A separate cue preserves the current syllable when a letter hint is also queued. Leaving the chamber invalidates the old cue. The echo door keeps its directional full-word listening challenge and reads the first syllable after the correct door opens. Word grading, the existing syllable divisions and the timed hazards retain their rules.
+
+The current deck admits 4,964 vocabulary entries. All 13,843 occurrences of split sections resolve to 1,191 distinct recorded cues. This pass added 1,091 recordings and reused the other 100. Every new clip decoded successfully. Browser tests verified automatic and replay requests for the three sections of **moneda** on every level. Six real-time Chromium and WebKit cases confirmed that the recordings started and completed in order. The separate **camino** replay passed in both browsers on all ten levels. The clips still need a pronunciation listening review.
+
+The two browsers passed 56 chamber, vault and floor interaction cases and 40 campaign runs across all ten levels. Both browsers opened the standalone preview at levels 1 and 10 and found the new recordings. The standard bot finished 8/8 with three lives in 72 seconds and reported no page errors.
+
+<details>
+<summary>New Deletrea spoken lines</summary>
+
+```text
+ab ac ad adq ais alg alq alz am an ang aq ar arq
+as asq at au aunq aus bac bai bal bam ban banq bas bau
+bel ben ber berg bes bi bia biar bier bil bin bio bir bis
+biz bién bió bla blan blar blas ble bli blia blio blo bloq blor
+blu bló blón bo bom bon bor bos bosq bot bra brar bre bri
+brien bril brin brio brir brión bro bron bru bró brú bu bue bui
+buir bul bum bun buq bur burg bus by bá bár béis bó bón
+bú bús búsq cac cai cal cam can cap car cau caz ceg cei
+cel cen cep cer ces cha cham chaq char chas che chen cheq ches
+chi chis cho choq chu chí chó chón ci cia cial cian ciar cias
+cie ciem cier cil cin cio cir cis cit ciu cié cién ción cla
+clar cle cli clien clis clo clu cluir clá clí co com conq cons
+cor cord cos cosq cre cres cri cria cris cro cros cru crá cré
+crí cró cua cualq cuan cuar cue cuen cuer cues cui cul cum cun
+cuo cur cuán cá cál cán cáp cár cás cé cén cés céu cí
+cír có cóc cón cóp cú dac dad dal dan dap das del dem
+den der des dez di dia diag dian diar dic die dien dies dig
+dio diq dir dis diá dián dió diós do doc doq dor dra dral
+drar dras dre drez dri drie drio dro dru drón du dua duc due
+duen duer dul dum duo dé dén dí dín dón dós ek em eq
+er esq ex exq fa fac fal fan far fe fec fei fen fer
+fes fi fian fiar fie fies fil fir fla flar flau fle flic flo
+fluen fo fom fon for fra frac frag fran franq fras fraz fre fren
+fres fri fria friar frir fro fron fru frá frí fu fue fuen fuer
+fun fur fut fá fé fí fín fó fón fós fút ga gal gam
+gan gar gau gen ger ges gi gia giar gil gim gio gir gis
+gión gla glar gle glo glu glés go gon gor gos gra grar gre
+gri grie gro gru grue grá grí gu gua gual guan guar guas gue
+gui gum gun guo gur gus gé gí gó gón gún güen ha hal
+ham has he hec hei hem her hi hie hier hig him hin his
+ho hoc hog hom hon hor hos hu hue huel huer hun huér hués
+há hé hér hí hú ig im in ins is ist izq ja jal
+jan jar jau je jem jen jer jes jez ji jil jo jor jos
+ju jue jug jun jus juz jér jín jó jón jú key ki kios
+ky la lac lag lahi lahu lai lain lal lam lan lar las lau
+le lec lei lem len ler les let ley li lia liar lie lien
+lig lim lin lio lir lis liz lió llan llar llas lle lleg ller
+lles llet lli llu llue llón lo loj lon lor los loz lu luar
+lud lue lum lun luq lus lá lác lám lás lé léc lén lí
+lín líq ló lón mag mai man mang maq marq maus me men mer
+mez mezq mia miar mic mie miem mien mig min mio mir mix miér
+mión mo moi mol molq mons mor mos mosq mu mue muer mul mun
+mur mus má mán máq már mé més mí mó món mós mú mún
+mús naf nal nan naq nar narq nas nau ne nec nel nem nen
+ner nes net neu ni nia nial nie nien nio nir nis nix nión
+noc nom nor nos noy nu nual nuar nue nues nun nus ná néc
+nés ní nín nó nós nú ob obs oc ol om on op or
+orq os pa pai pal paq parq pas pau pec ped peg pei pel
+pen peq per pes pesq pi pia piar pier pin ping pio pir pis
+piz pié pión pla plar plas plau ple pli plio plir plo plu plá
+plás pol pon poq porq pos pra prac prar pre prehis pren pres pri
+prin pris pro prohi pron pru prue prác prés prín pró psi psiq pu
+pue puer pul pun pués pá pán pár pás pé pén pér pí píl
+pó pól pón pós pú púr qui quie quin quios quí ra rac ral
+ram ran rar ras raz re rec rei rel ren reng rep req rer
+res reu rez ria rial rien ries rin rior rios riq rir ris rit
+riz rió ro rom ron ros rra rral rran rrar rras rre rrec rrer
+rres rri rrien rries rril rrio rrir rris rro rror rroz rrua rrui rrum
+rrup rry rrá rrí rró rrón ru rue rug rui run rup rus rá
+rác ré rén rés rí rín rís rón sar sas sau se sec seg
+sel sem sen sep seq sex sey sia sias sie siem sien sies sig
+sil sim sinq sio sis sión so som son sor sos sua sub sue
+suel suer sul sun sué sá sánd séis séq sés sí sín só sú
+tac tad tal tam tanq taq tar tas tau tec ted tel tem ten
+teq ter tes tex tez tia tial tie tiem tien tier tig til tim
+tin ting tio tiq tir tis tión tle tol ton top toq tor tra
+trac trai tral tram tran tranq trans trar tras trein tri tria tric trin
+tris triz trián trión tro trol trom tron tros tru truc true truir truo
+trá trái trás tré trés trí tró tsu tual tuar tud tuer tui tuir
+tum tuo tur tá tál tán tás té tén tér tí tín tó tón
+ue uel ues ui uia uie uien uier uir uis ur us ué ués
+uí vai val vam vaq var vein vel ves vi via viar vic vie
+viem vien vier vil vir vis viu vió vión vo vol vor vue vuel
+vá ví víc vín whis wich won xa xac xe xi xis xión xí
+yar yas yec yen yor yu yus yús za zan zar zas zo zom
+zon zu zue zum zur zá zás zó zón zú á ág ál án
+ár ás é í ín ír ís íz ñal ñan ñar ñe ñez ñil
+ñir ño ñol ñor ños ñue ñí ñón ó ón ú úd úl
+```
+
+</details>
+
 ### Remaining historical upgrades · 21 December
 
-The closeout started with 28 partial implementation items. The changes above resolve 20 implementation items, counting equivalent requests under both original list numbers. Eight remain. Pronunciation, timing acceptance and the final 55-game regression still apply to the updated collection.
+The closeout started with 28 partial implementation items. The changes above resolve 21 implementation items, counting equivalent requests under both original list numbers. Seven remain. Pronunciation, timing acceptance and the final 55-game regression still apply to the updated collection.
 
 | Game | Partial items outstanding | Work outstanding |
 | --- | ---: | --- |
-| Deletrea | 1 | Audio for the remaining syllable chunks |
 | Frases | 3 | Sabotage before execution, real time cost for listening again, and the split-screen sentence duel |
 | Bandejas | 2 | One two-minute day budget and a customer reputation consequence for spoiled goods |
 | Bloques | 2 | A signature technique for every piece and directional treasure excavation clues |
@@ -1481,4 +1574,4 @@ Frases microphone recognition, Parejas sharing and Conecta multitouch are separa
 
 ### Voice evidence still outstanding
 
-The standalone arcade audit matched all 1,074 referenced clips to the embedded recordings. The repository's pronunciation ledger records a verified status for 215 of those lines and a fallback status for five. The other 854 have no corresponding entry. An independent transcript screen checked all 1,074 exact files and found 739 text matches after normalizing punctuation, accents and numeric equivalents. The other 335 are flagged for listening, including 152 lower-similarity results. Transcript matches measure intelligibility and do not establish pronunciation quality. In-game announcement timing and interruptions require separate checks.
+The standalone arcade audit matched all 2,169 currently required clips to their embedded recordings. Before the Deletrea addition, the pronunciation ledger recorded a verified status for 215 of 1,074 lines and a fallback status for five. The other 854 had no corresponding entry. An independent transcript screen checked those 1,074 files and found 739 text matches after normalizing punctuation, accents and numeric equivalents. The other 335 are flagged for listening, including 152 lower-similarity results. The 1,091 new Deletrea segments have separate phoneme and decoding checks. Transcript matches measure intelligibility. Pronunciation and in-game timing still require listening and interaction checks.

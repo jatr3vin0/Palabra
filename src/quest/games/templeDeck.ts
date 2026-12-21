@@ -1,4 +1,4 @@
-import { T } from "../spoken";
+import { T, TEMPLE_CHAMBER_LINES } from "../spoken";
 import type { GameCtx } from "../engine";
 import type { Word } from "../words";
 
@@ -39,6 +39,7 @@ const onsets = new Set(
 const strong = (ch: string) => "aáeéoó".includes(ch);
 const weak = (ch: string) => "iuüy".includes(ch);
 const recordings = new Set([
+  ...TEMPLE_CHAMBER_LINES,
   ...Object.values(syllables).flat(),
   ...names,
   T.templeClipDa,

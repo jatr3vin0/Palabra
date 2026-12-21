@@ -49,6 +49,7 @@ for (const f of fs.readdirSync(dir).filter((f) => f.endsWith(".ts"))) {
 // Spanish letter name, streak count and featured power, even beyond station 1.
 for (let i = 0; i < 33; i++) tag(spoken.T["temple" + i], "letter " + i);
 for (let i = 1; i <= 20; i++) tag(spoken.T["pairCount" + i], "streak " + i);
+for (const chunk of spoken.TEMPLE_CHAMBER_LINES) tag(chunk, "Deletrea chamber");
 const deck = ts.createSourceFile(
   "templeDeck.ts",
   fs.readFileSync(dir + "templeDeck.ts", "utf8"),
