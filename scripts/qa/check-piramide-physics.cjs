@@ -21,7 +21,7 @@ function load(path) {
   const src = fs.readFileSync("src/quest/" + path + ".ts", "utf8").replace(
     "dbg: () => ({",
     `fixture:{
- place:(i)=>{at=to=i;jump=0;grace=0;shield=0;},count,complete,arrive,cast,reveal,launch,
+ place:(i)=>{at=to=i;jump=0;grace=0;shield=0;},count,complete,arrive,cast,reveal,launch,setup,
  silence:()=>{pair=cross=nextBall=nextHunter=Infinity},pair:()=>pair=0,cross:()=>cross=0,spawn:()=>nextHunter=0,star:()=>{balls=2;nextBall=0},
  },dbg:()=>({`,
   );
@@ -39,6 +39,7 @@ function load(path) {
   return out;
 }
 const { T } = (mods["../spoken"] = load("spoken"));
+mods["./jadeRoutes"] = load("games/jadeRoutes");
 const { jade } = load("games/jade");
 function setup(level = 1, radio = true) {
   let count = 0;
@@ -442,4 +443,83 @@ test("Both bottom corners allow an escape and one payment, including an incoming
         );
       }
     }
+});
+
+test("All 24 peaks have distinct connected maps and one or more usable rune shortcuts", () => {
+  const all = new Set();
+  const links = ["left", "up", "down", "right"];
+  for (let level = 1; level <= 10; level++) {
+    const { c, s, f, d } = field(level);
+    for (let peak = 1; peak <= 2 + Number(level >= 7); peak++) {
+      if (peak > 1) f.setup();
+      f.silence();
+      const { tiles, seams } = d();
+      all.add(JSON.stringify(tiles.map((t) => [t.x, t.y, ...t.links])));
+      const reachable = new Set([0]);
+      for (const i of reachable)
+        for (const j of tiles[i].links)
+          if (j >= 0) {
+            assert.ok(tiles[j].links.includes(i), "one-way cut");
+            reachable.add(j);
+          }
+      assert.equal(reachable.size, tiles.length, level + ":" + peak);
+      const sealed = seams.find((x) => x.reopens);
+      assert.ok(sealed, level + ":" + peak + " missing shortcut");
+      assert.equal(
+        new Set(seams.map((s) => s.from + ":" + s.to)).size,
+        seams.length,
+      );
+      f.place(sealed.from);
+      s.dir(links[sealed.slot]);
+      assert.equal(d().jump + d().fall, 0);
+      f.reveal();
+      f.place(d().marks[1 - d().target]);
+      const before = c.progress;
+      f.cast();
+      assert.equal(c.progress, before);
+      assert.equal(tiles[sealed.from].links[sealed.slot], -1);
+      c.lives = 3;
+      f.reveal();
+      f.place(d().marks[d().target]);
+      f.cast();
+      assert.equal(c.progress, before + 1);
+      assert.equal(tiles[sealed.from].links[sealed.slot], sealed.to);
+      assert.equal(tiles[sealed.to].links[sealed.back], sealed.from);
+      for (const seam of seams.filter((s) => !s.reopens))
+        assert.equal(tiles[seam.to].links[seam.back], -1);
+      f.place(sealed.from);
+      s.dir(links[sealed.slot]);
+      assert.equal(d().to, sealed.to);
+      assert(d().jump > 0);
+    }
+  }
+  assert.equal(all.size, 24);
+});
+test("The first correct rune pays the local perk once per peak", () => {
+  const { jadeRoute } = mods["./jadeRoutes"];
+  const names = new Set();
+  for (let level = 1; level <= 10; level++) {
+    const { c, d, f } = field(level);
+    const route = jadeRoute(level);
+    names.add(route.perk);
+    const reward = route.reward;
+    d().lifts[0].y = 0;
+    f.reveal();
+    f.place(d().marks[d().target]);
+    f.cast();
+    assert.equal(d().freeze, 5.5 + (reward.ice ?? 0));
+    assert.equal(d().shield, 1 + (reward.cover ?? 0));
+    assert.equal(c.extraCoins, reward.coins ?? 0);
+    assert.equal(d().steady, reward.steady ?? 0);
+    assert.equal(d().deflect, !!reward.dismissBall);
+    assert.equal(!!d().lifts[0].y, !!reward.restoreDisc);
+    assert.equal(c.progress, 1);
+    const coins = c.extraCoins;
+    f.reveal();
+    f.place(d().marks[d().target]);
+    f.cast();
+    assert.equal(c.extraCoins, coins);
+    assert.equal(d().freeze, 5.5);
+  }
+  assert.equal(names.size, 10);
 });

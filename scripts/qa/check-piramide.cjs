@@ -46,7 +46,7 @@ async function scenario({ level, mode }) {
   const box = canvas.getBoundingClientRect();
   canvas.setPointerCapture = () => {};
   function snap(id) {
-    if (![1, 6, 10].includes(level) || shots[id]) return;
+    if ((mode !== "summit" && ![1, 6, 10].includes(level)) || shots[id]) return;
     g.setTransform(e.scale * e.dpr, 0, 0, e.scale * e.dpr, 0, 0);
     s.draw(g);
     shots[id] = canvas.toDataURL("image/jpeg", 0.87).split(",")[1];
@@ -204,6 +204,19 @@ async function scenario({ level, mode }) {
       rune(false);
       check(c.progress === 1 && d().shield && d().freeze > 5, "freeze");
       snap("success");
+      if (mode === "summit") {
+        const crossing = d().seams.find((seam) => seam.reopens);
+        check(crossing && d().runePowered, "rune opens a bridge");
+        const { from, to, slot } = crossing;
+        check(d().tiles[from].links[slot] === to, "bridge connected");
+        go(from);
+        const p = d().tiles[to];
+        tap(p.x, p.y);
+        check(d().jump > 0 && d().to === to, "bridge jump");
+        snap("bridge");
+        until(() => !d().jump, 90);
+        check(d().at === to && c.progress === 1 && !c.wrong, "bridge landing");
+      }
     }
   }
   return {
@@ -222,7 +235,9 @@ async function scenario({ level, mode }) {
     const b = await lib.launch();
     try {
       const p = await b.newPage({
-          viewport: { width: 390, height: 844 },
+          viewport: process.env.WIDE
+            ? { width: 844, height: 390 }
+            : { width: 390, height: 844 },
           isMobile: true,
           hasTouch: true,
         }),

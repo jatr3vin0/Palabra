@@ -842,6 +842,8 @@ Every solved span now opens a full-screen crossing. The pilgrim jumps between wa
 | 320 | 7 | Core found | Advanced boards require the green layer before gold. Premature second hops reset that stone. Completing the first phase locks the sequence so toggles cannot restart the entire phase. |
 | 320 | 8 | Partial | The peak tally speaks the remaining disc count, pays one per disc, four for saving both and two for a clean run. The tally shows each component and pays once after both gold and Spanish requirements. |
 
+Ten courses now offer 24 peak paths. Correct Spanish activates the blue shortcut on every peak and pays a local boost. The original red fall penalty, green and gold tile rules, and spoken twins and escape discs remain in play.
+
 ## Pompas de luna · `pompas`
 
 | Batch | Item | Initial finding | Current behavior and limits |

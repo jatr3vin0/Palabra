@@ -337,3 +337,6 @@ Pompas de luna resumes at a safe mooring after a physical hit. Targeting lines w
 
 
 Tuberías y Tortugas now has ten playable deck layouts. Openings give access to the higher pipes and alter how shells fall. Each arena's high-plate maneuver earns a different perk when the player kicks the named shell in the channel. The spoken calls and coin race keep their original behavior. The next level-variety review starts with Cumbres de jade.
+
+
+Cumbres de jade now has 24 connected peak maps with different outlines and directional jumps. On every peak the first correct Spanish rune opens blue shortcut bridges and pays its local perk. The route audit and browser play retained the serpent, twins, escapes, and physical loss and retry paths. The next audit starts with the Barriles portrait failure reported before the guardian.
