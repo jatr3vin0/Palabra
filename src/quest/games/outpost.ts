@@ -20,6 +20,13 @@ export const invasores: GameDef = {
 };
 type Drone = { col: number; row: number };
 type Block = Pt & { live: boolean; id: number };
+type Countershot = Pt & { type: number; origin: number };
+const dangerTop = 861;
+const dangerBottom = 920;
+const shipRadius = 36;
+const shotX = (p: Countershot, y: number) =>
+  p.type === 1 ? p.origin + Math.sin(y * 0.041) * 38 : p.origin;
+const shotSpeed = (p: Countershot) => p.type === 2 ? 195 : 243;
 function text(
   g: G,
   t: string,
@@ -40,7 +47,7 @@ export function outpost(c: GameCtx, radio = false) {
   const level = (c as GameCtx & { level?: number }).level ?? 1;
   const fleet: Drone[] = [],
     cover: Block[] = [],
-    rain: (Pt & { type: number; origin: number })[] = [];
+    rain: Countershot[] = [];
   let wave = 0,
     x = 360,
     aim = x,
@@ -283,10 +290,10 @@ export function outpost(c: GameCtx, radio = false) {
     fire -= dt;
     if (fire <= 0) fireBack();
     for (const p of rain) {
-      p.y += dt * (p.type === 2 ? 195 : 243);
-      if (p.type === 1) p.x = p.origin + Math.sin(p.y * 0.041) * 38;
+      p.y += dt * shotSpeed(p);
+      p.x = shotX(p, p.y);
       if (chip(p)) p.y = 1100;
-      if (!shield && p.y > 861 && p.y < 920 && Math.abs(p.x - x) < 36) {
+      if (!shield && p.y > dangerTop && p.y < dangerBottom && Math.abs(p.x - x) < shipRadius) {
         p.y = 1100;
         shield = 4.4;
         c.hurt(x, 902);
@@ -407,22 +414,30 @@ export function outpost(c: GameCtx, radio = false) {
   function steer(p: Pt) {
     aim = clamp(p.x, 32, 688);
   }
+  function dodge(goal: number) {
+    for (const p of rain) {
+      const seconds = (dangerTop - p.y) / shotSpeed(p);
+      if (p.y >= dangerBottom || seconds > 0.5 ||
+          shield > (dangerBottom - p.y) / shotSpeed(p)) continue;
+      const start = shotX(p, Math.max(dangerTop, p.y));
+      const end = shotX(p, dangerBottom);
+      const middle = shotX(p, (Math.max(dangerTop, p.y) + dangerBottom) / 2);
+      const left = Math.min(start, middle, end) - shipRadius - 14;
+      const right = Math.max(start, middle, end) + shipRadius + 14;
+      if ((x < left && goal < left) || (x > right && goal > right)) continue;
+      const preferLeft = x < left || (x <= right && x - left <= right - x);
+      return left < 32 || (!preferLeft && right <= 688)
+        ? clamp(right + 6, 32, 688)
+        : clamp(left - 6, 32, 688);
+    }
+    return goal;
+  }
   function solve() {
     if (wait || c.over || !fleet.length) return;
     if (call) {
-      steer({ x: depot(call.options.indexOf(call.target)), y: 908 });
-      if (
-        !shield &&
-        rain.some((p) => p.y > 733 && p.y < 908 && Math.abs(p.x - x) < 62)
-      )
-        aim = x > 360 ? x - 95 : x + 95;
+      aim = dodge(depot(call.options.indexOf(call.target)));
       return;
     }
-    for (const p of rain)
-      if (!shield && p.y > 749 && p.y < 922 && Math.abs(p.x - x) < 88) {
-        aim = p.x + (p.x < 127 || (p.x < 576 && x >= p.x) ? 91 : -91);
-        return;
-      }
     let left = 720,
       right = 0;
     for (const a of fleet) {
@@ -442,11 +457,9 @@ export function outpost(c: GameCtx, radio = false) {
         dest = u;
       }
     }
-    for (const p of rain)
-      if (!shield && p.y > 773 && p.y < 925 && (dest - p.x) * (x - p.x) <= 0)
-        return;
-    steer({ x: dest, y: 920 });
-    if (Math.abs(x - aim) < (fleet.length === 1 ? 33 : 21)) shoot();
+    const firingLane = clamp(dest, 32, 688);
+    aim = dodge(firingLane);
+    if (aim === firingLane && Math.abs(x - aim) < (fleet.length === 1 ? 33 : 21)) shoot();
   }
   function draw(g: G) {
     g.fillStyle = "#0b1128";
@@ -463,13 +476,15 @@ export function outpost(c: GameCtx, radio = false) {
       );
     oval(g, 585, 514, 155, 155, "#262557");
     oval(g, 556, 493, 145, 147, "#191940");
-    if (!shield)
-      for (const p of rain)
-        if (p.y > 690 && p.y < 860 && Math.abs(p.x - x) < 75) {
-          line(g, p.x, p.y, p.x, 914, "#ff853579", 4);
-          text(g, "¡cuidado!", clamp(p.x, 78, 640), 827, 20, "#ffe5ae");
-          break;
-        }
+    for (const p of rain) {
+      const landing = shotX(p, (dangerTop + dangerBottom) / 2);
+      if (p.y < 676 || p.y >= dangerTop || Math.abs(landing - x) >= 150 ||
+          shield > (dangerBottom - p.y) / shotSpeed(p)) continue;
+      line(g, p.x, p.y, landing, 930, "#ff853580", 4);
+      slab(g, landing - shipRadius, 928, shipRadius * 2, 9, "#ff6735", 5);
+      text(g, "¡cuidado!", clamp(landing, 78, 640), 827, 22, "#ffe5ae");
+      break;
+    }
     text(g, "◆ " + wave + " / 2", 111, 179, 24);
     text(g, String(score).padStart(6, "0"), 604, 179, 24, "#ffd45d");
     if (clock > 4) {

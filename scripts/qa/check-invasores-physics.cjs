@@ -27,6 +27,12 @@ function load(path) {
   strike:(a)=>{bolt={x:X(a),y:Y(a)+5}},
   last:()=>{fleet.splice(1);},
   danger:()=>{drop=389;},
+  countershot:(origin,y,type)=>{
+    x=aim=360;
+    call.options=[call.options[1],call.target,call.options[2]];
+    for(const b of cover)b.live=false;
+    rain.push({origin,y,type,x:shotX({origin,type},y)});
+  },
   handoff:()=>{wave=2;fleet.length=0;wait=0.001;fire=0.001;},
   },dbg:()=>({`,
   );
@@ -249,4 +255,23 @@ test("final wave hands off once with a countershot due in the same frame", () =>
       assert.equal(c.wrong, 0);
     }
   }
+});
+
+test("the horizontal dodge leaves the snake shot's landing lane without grading the word", () => {
+  const parked = setup(10);
+  parked.f.countershot(388, 750, 1);
+  parked.tick(45);
+  assert.equal(parked.c.lives, 2);
+  assert.equal(parked.c.wrong, 0);
+  const pilot = setup(10);
+  pilot.f.countershot(388, 750, 1);
+  pilot.s.solve();
+  pilot.tick(8);
+  assert(pilot.d().x < 320);
+  for (let i = 1; i < 6; i++) {
+    pilot.s.solve();
+    pilot.tick(8);
+  }
+  assert.equal(pilot.c.lives, 3);
+  assert.equal(pilot.c.wrong, 0);
 });
