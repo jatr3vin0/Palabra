@@ -1625,3 +1625,11 @@ Completing a Spanish word builds a span. The scene then gives the full canvas to
 The original clue categories, coin and rope economy, word families, wager for solving the full word, same-word retries and the blind final word still run. The Pilgrimage guardian still follows the final span. There are no new spoken lines.
 
 The model covered all ten courses, 100 mixed speed and level runs, and a missed jump after a passed checkpoint. Browser checks covered 160 portrait interactions, 60 landscape interactions and 60 campaign attempts across three profiles. The all-stage sweep on this build found a Columnas level-ten loss after full Spanish progress, before the guardian. Both focused Columnas replays passed. A separate Pompas level-seven touch loss reproduced on replay. Physical iPhone timing and owner acceptance remain open.
+
+### Pompas de luna · level-seven recovery · 21 December
+
+A hit now moves the player to a mooring clear of floor patrols and removes nearby sparks at the landing. Aiming lines and projectile trails show when and where enemies will fire. The hit banner names the hazard. The guide keeps firing distance and moves away from an imminent collision instead of chasing a creature at close range while the bubble reloads.
+
+The original word, prisoner, moon shelf, chain scoring, spelling pickup and guardian rules remain. The hit uses the physical life penalty and leaves the Spanish grade untouched. No new spoken lines were added.
+
+A controlled level-seven model varied the three possible target-carrier positions across six rooms. It cleared all 729 orders with the fix, up from 630. Chromium and WebKit verified the retry and unchanged Spanish target in portrait and with the actual on-screen controls in landscape. All 60 campaign attempts across the ten levels and three profiles passed.

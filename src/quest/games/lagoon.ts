@@ -1,6 +1,6 @@
 import { horizon } from "./horizons";
 import { onSurge } from "./surge";
-import { guided } from "./coach";
+import { effect, guided } from "./coach";
 import { thumbs } from "./thumbs";
 import { T } from "../spoken";
 import type { GameCtx, GameDef, Pt, Dir, Round } from "../engine";
@@ -80,6 +80,7 @@ export function lagoon(c: GameCtx, radio = false) {
     moonRide = false,
     moonOpen = false,
     liftGuard = false;
+  let hazard = "";
   let caught = 0,
     freed = 0,
     popped = 0,
@@ -89,6 +90,7 @@ export function lagoon(c: GameCtx, radio = false) {
     wind = 0;
   const floor = 853,
     rooms = 6;
+  const moorings = [360, 252, 468, 144, 576, 55, 665];
   const elements = [T.fireL, T.waterL, T.sparkL],
     fruit = [T.appleL, T.pearL],
     colors = [T.powerRed, T.powerBlue];
@@ -151,9 +153,30 @@ export function lagoon(c: GameCtx, radio = false) {
       call = 0;
     }
   }
-  function reset() {
+  function reset(recover = false) {
+    let x = 360;
+    if (recover) {
+      let best = -Infinity;
+      for (const position of moorings) {
+        let clearance = 220;
+        for (const a of beasts) {
+          if (a.trapped || a.gone || a.bar !== bars[0]) continue;
+          const approach = a.x + a.dir * a.speed * (a.angry ? 1.68 : 1) * 0.52;
+          clearance = Math.min(clearance, Math.abs(position - a.x), Math.abs(position - approach));
+        }
+        const score = clearance - Math.abs(position - 360) * 0.13;
+        if (score > best) {
+          best = score;
+          x = position;
+        }
+      }
+      // Clear incoming fire at the landing so respawning is safe even
+      // when the floor patrol happens to be following the old lane.
+      retain(sparks, (a) => Math.hypot(a.x - x, a.y - floor + 35) > 160);
+      c.fx.burst(x, floor - 35, "#a2faff", 26);
+    }
     moonRide = false;
-    Object.assign(hero, { x: 360, y: floor, vx: 0, vy: 0, face: 1 });
+    Object.assign(hero, { x, y: floor, vx: 0, vy: 0, face: x > 360 ? -1 : 1 });
     blink = 2.95;
     ground = 0.12;
     hold = step = jump = drop = 0;
@@ -330,7 +353,7 @@ export function lagoon(c: GameCtx, radio = false) {
         pop(a, n + 1, star || a.caught === source);
       }
   }
-  function hit() {
+  function hit(cause = "") {
     // A recovered word shields the ascent through the next occupied ledge.
     if (liftGuard && hero.vy < 0) {
       if (blink <= 0) c.fx.burst(hero.x, hero.y - 44, "#8ffffb", 8);
@@ -345,7 +368,11 @@ export function lagoon(c: GameCtx, radio = false) {
       c.sfx("bad");
       return;
     }
+    hazard = cause;
+    const before = c.lives;
     c.hurt(hero.x, hero.y - 36);
+    if (radio && cause && c.lives < before)
+      effect(c, "loss", hero.x, hero.y - 36, "−1 ♥   " + cause);
     retry = 0.78;
   }
   function move(dt: number) {
@@ -507,7 +534,7 @@ export function lagoon(c: GameCtx, radio = false) {
       retry -= dt;
       if (retry <= 0) {
         retry = 0;
-        reset();
+        reset(true);
       }
       return;
     }
@@ -522,7 +549,7 @@ export function lagoon(c: GameCtx, radio = false) {
     if (age > 22) {
       if (age - dt <= 22 && radio) c.say(T.bubbleHurry);
       const d = Math.hypot(hero.x - ghost.x, hero.y - 35 - ghost.y);
-      if (d < 40) hit();
+      if (d < 40) hit("Ghost");
       ghost.x += ((hero.x - ghost.x) * dt * 87) / Math.max(1, d);
       ghost.y += ((hero.y - 35 - ghost.y) * dt * 87) / Math.max(1, d);
     }
@@ -534,7 +561,7 @@ export function lagoon(c: GameCtx, radio = false) {
       a.x += a.dir * a.speed * (a.angry ? 1.68 : 1) * dt;
       if (a.x <= a.bar.left + 24) a.dir = 1;
       if (a.x >= a.bar.right - 24) a.dir = -1;
-      if (Math.hypot(a.x - hero.x, a.y - hero.y + 35) < 39) hit();
+      if (Math.hypot(a.x - hero.x, a.y - hero.y + 35) < 39) hit("Creature");
       a.charge -= dt;
       if (a.charge <= 0 && (a.angry || a.bar === bars[3] || age > 19)) {
         const dx = hero.x - a.x,
@@ -548,7 +575,7 @@ export function lagoon(c: GameCtx, radio = false) {
       a.x += dt * a.vx;
       a.y += dt * a.vy;
       if (Math.hypot(a.x - hero.x, a.y - hero.y + 35) < 32) {
-        hit();
+        hit("Spark");
         a.x = -90;
       }
     }
@@ -614,6 +641,32 @@ export function lagoon(c: GameCtx, radio = false) {
       hero.face = hold;
     }
   }
+  function evade(dyToTarget: number) {
+    if (blink > 0 || armor || wave > 0 || (liftGuard && hero.vy < 0)) return false;
+    const ahead = 0.17;
+    const futureX = hero.x + hero.vx * ahead;
+    const futureY = Math.min(floor, hero.y + (hero.vy + 740 * ahead) * ahead) - 35;
+    let threat: Critter | undefined;
+    let nearest = 54;
+    for (const a of beasts) {
+      if (a.trapped || a.gone) continue;
+      const x = a.x + a.dir * a.speed * (a.angry ? 1.68 : 1) * ahead;
+      const distance = Math.hypot(x - futureX, a.y - futureY);
+      if (distance >= nearest) continue;
+      threat = a;
+      nearest = distance;
+    }
+    if (!threat) return false;
+    const side = threat.x < hero.x ? -1 : 1;
+    if (Math.abs(threat.y - hero.y + 35) < 40 && cool <= 0 &&
+        (!signal || threat === source || !carriers.includes(threat))) {
+      hero.face = side;
+      blow();
+    }
+    if (ground > 0 && dyToTarget < 65) command("up");
+    command(side === 1 ? "left" : "right");
+    return true;
+  }
   function pilot() {
     if (retry) return;
     if (clear) {
@@ -664,9 +717,19 @@ export function lagoon(c: GameCtx, radio = false) {
       }
     // Approach intermediate ledges before chasing a high target across a gap.
     const dy = ty - hero.y + 35;
+    if (evade(dy)) return;
     if (dy < -165 && hero.y > floor - 268) {
       const next = bars[hero.y > floor - 134 ? 1 : 2];
       tx = clamp(tx, next.left + 38, next.right - 38);
+    }
+    const shotDx = tx - hero.x;
+    if (!prison && Math.abs(dy) < 49) {
+      // Fire from a useful stand-off distance. Running into a creature
+      // while a bubble reloads leaves no room to recover.
+      const side = shotDx < 0 ? -1 : 1;
+      const lane = tx - side * 92;
+      if (lane > 28 && lane < 692) tx = lane;
+      else tx = tx + side * 92;
     }
     const dx = tx - hero.x;
     if (Math.abs(dx) > 17) command(dx < 0 ? "left" : "right");
@@ -674,7 +737,7 @@ export function lagoon(c: GameCtx, radio = false) {
     if (dy < -45 && ground > 0) command("up");
     if (dy > 65 && ground > 0) command("down");
     if (!prison && Math.abs(dy) < 49) {
-      hero.face = dx < 0 ? -1 : 1;
+      hero.face = shotDx < 0 ? -1 : 1;
       blow();
     }
   }
@@ -743,8 +806,12 @@ export function lagoon(c: GameCtx, radio = false) {
         }
         g.restore();
         cargo(g, a, x, y - 53);
-        if (a.charge < 0.8 && (a.angry || a.bar === bars[3] || age > 19))
+        if (a.charge < 0.8 && (a.angry || a.bar === bars[3] || age > 19)) {
           ring(g, x, y, 33, "#ff9253");
+          const dx = hero.x - x, dy = hero.y - 35 - y;
+          const reach = Math.min(0.79, 162 / Math.max(1, Math.hypot(dx, dy)));
+          line(g, x, y, x + dx * reach, y + dy * reach, "#ff9a6166", 3);
+        }
       }
     for (const b of bubbles) {
       const r = b.caught ? 39 : 29;
@@ -782,6 +849,7 @@ export function lagoon(c: GameCtx, radio = false) {
       }
     }
     for (const a of sparks) {
+      line(g, a.x - a.vx * 0.14, a.y - a.vy * 0.14, a.x, a.y, "#ff704888", 7);
       oval(g, a.x, a.y, 14, 14, "#ff603b");
       oval(g, a.x, a.y, 7, 7, "#ffe7ad");
     }
@@ -879,7 +947,7 @@ export function lagoon(c: GameCtx, radio = false) {
       );
       text(g, keys[i], 74 + i * 142, 936, 53, i === 4 ? "#124660" : "#ffffff");
     }
-    if (clear || retry) {
+    if (clear || (retry && !radio)) {
       slab(g, 120, 221, 480, 68, "#172351");
       text(
         g,
@@ -968,6 +1036,7 @@ export function lagoon(c: GameCtx, radio = false) {
       signal,
       wave,
       source,
+      hazard,
     }),
   };
 }

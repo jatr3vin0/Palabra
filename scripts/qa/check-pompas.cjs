@@ -93,6 +93,40 @@ async function scenario({ level, mode }) {
     fire("down", x, y);
     fire("up", x, y);
   }
+  function controlEvent(node, type, direction = 0) {
+    const rect = node.getBoundingClientRect();
+    const clientX = rect.left + rect.width * (0.5 + direction * 0.39);
+    const clientY = rect.top + rect.height / 2;
+    check(document.elementFromPoint(clientX, clientY)?.closest("#pal-thumbs") === widePad,
+      "wide control is visible");
+    node.dispatchEvent(new PointerEvent("pointer" + type, {
+      pointerId: 2, pointerType: "touch", clientX, clientY,
+      buttons: type === "up" ? 0 : 1, bubbles: true, cancelable: true,
+    }));
+  }
+  const widePad = document.querySelector("#pal-thumbs.wide");
+  if (widePad)
+    for (const node of widePad.querySelectorAll("button, #pal-stick")) node.setPointerCapture = () => {};
+  function button(label, x) {
+    if (!widePad) return tap(x, 925);
+    const node = [...widePad.querySelectorAll("button")].find((item) => item.textContent === label);
+    check(node, "wide " + label + " button");
+    controlEvent(node, "down");
+    controlEvent(node, "up");
+  }
+  function steer(direction, frames) {
+    if (widePad) {
+      const stick = widePad.querySelector("#pal-stick");
+      controlEvent(stick, "down", direction);
+      tick(frames);
+      controlEvent(stick, "up", direction);
+    } else {
+      const x = direction < 0 ? 65 : 210;
+      fire("down", x, 925);
+      tick(frames);
+      fire("up", x, 925);
+    }
+  }
 
   tick(9);
   snap("start");
@@ -105,17 +139,25 @@ async function scenario({ level, mode }) {
     check(!c.progress && !c.wrong && d().letters === 0, "bonus does not grade the opening");
     snap("spelling");
   } else if (mode === "left" || mode === "right") {
-    const x = mode === "left" ? 65 : 210;
-    fire("down", x, 925);
-    tick(18);
-    fire("up", x, 925);
+    steer(mode === "left" ? -1 : 1, 18);
     check(mode === "left" ? d().hero.x < 340 : d().hero.x > 380, "direction");
   } else if (mode === "jump") {
-    tap(495, 925);
+    button("Jump", 495);
     tick(14);
     check(d().hero.y < 820, "jump");
+  } else if (mode === "recover") {
+    const word = d().signal.target;
+    until(() => c.lives === 2, 1600);
+    snap("hit");
+    check(d().hazard && !c.wrong && !c.progress, "the hazard costs a heart without grading");
+    tick(110);
+    check(d().signal.target === word && d().room === 1 && c.lives === 2, "the same prisoner remains");
+    const x = d().hero.x;
+    steer(x < 360 ? 1 : -1, 12);
+    check(Math.abs(d().hero.x - x) > 10 && c.lives === 2, "resume movement from the mooring");
+    snap("mooring");
   } else {
-    tap(632, 925);
+    button("Blow", 632);
     tick(2);
     check(
       d().bubbles.some((b) => b.moon),
@@ -123,7 +165,7 @@ async function scenario({ level, mode }) {
     );
     if (mode === "rune") {
       tick(40);
-      tap(632, 925);
+      button("Blow", 632);
       tick(2);
       check(
         d().bubbles.some((b) => b.rune === 0),
@@ -146,13 +188,15 @@ async function scenario({ level, mode }) {
     const b = await lib.launch();
     try {
       const p = await b.newPage({
-          viewport: { width: 390, height: 844 },
+          viewport: process.env.WIDE
+            ? { width: 844, height: 390 }
+            : { width: 390, height: 844 },
           isMobile: true,
           hasTouch: true,
         }),
         errors = [];
       p.on("pageerror", (e) => errors.push(e.message));
-      await p.goto("http://127.0.0.1:8123/");
+      await p.goto(process.env.QUEST_URL || "http://127.0.0.1:8123/");
       await p.waitForFunction(() => window.__quest);
       await p.evaluate(() => {
         __quest.closeAll();
@@ -160,7 +204,7 @@ async function scenario({ level, mode }) {
         Object.assign(__quest.save(), { stage: 2, gender: "boy" });
       });
       for (const mode of (
-        process.env.MODES || "jump,fire,left,right,rune,intro"
+        process.env.MODES || "jump,fire,left,right,rune,intro,recover"
       ).split(",")) {
         for (let level = 1; level <= 10; level++) {
           const { shots, ...result } = await p.evaluate(scenario, {

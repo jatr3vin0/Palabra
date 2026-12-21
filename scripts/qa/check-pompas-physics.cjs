@@ -6,7 +6,7 @@ const noop = () => {};
 const mods = {
   "./interrupt": { onInterrupt: () => noop },
   "./surge": { onSurge: (c, f) => (c.power = f) },
-  "./coach": { cue: noop },
+  "./coach": { cue: noop, effect: noop },
   "./lagoon": {},
   "./thumbs": { axes: (c) => c.pad },
   "./field": {
@@ -22,7 +22,7 @@ const mods = {
 function load(path) {
   const src = fs.readFileSync("src/quest/" + path + ".ts", "utf8").replace(
     "dbg: () => ({",
-    `fixture:{contact:v=>{blink=0;hero.vy=v;wave=0;armor=false;hit()},beasts,bubbles,move,drift,pop,flight,resolve,
+    `fixture:{contact:v=>{blink=0;hero.vy=v;wave=0;armor=false;hit()},beasts,bubbles,sparks,move,drift,pop,flight,resolve,
   finale:()=>{room=5;setup()},
   protect:()=>{blink=200},
   },dbg:()=>({`,
@@ -42,7 +42,7 @@ function load(path) {
 }
 const { T } = (mods["../spoken"] = load("spoken"));
 const { lagoon } = load("games/lagoon");
-function setup(level = 1, radio = true) {
+function setup(level = 1, radio = true, cargoOrder) {
   let count = 0;
   const heard = [],
     words = ["casa", "pan", "sal", "sol"].map((es, id) => ({ es, id }));
@@ -64,6 +64,10 @@ function setup(level = 1, radio = true) {
     sfx: noop,
     setPrompt: noop,
     round(n) {
+      if (cargoOrder !== undefined) {
+        const slot = Math.floor(cargoOrder / 3 ** count++) % 3;
+        return { target: words[slot], options: words.slice(0, 3), mode: "w2p" };
+      }
       const target = words[count++ % 4];
       return {
         target,
@@ -89,10 +93,18 @@ function setup(level = 1, radio = true) {
   const s = lagoon(c, radio),
     f = s.fixture;
 
+  let recovery = 0;
   const tick = (frames) => {
     for (let j = 0; j < frames && !c.over; j++) {
       c.t += 1 / 60;
-      s.update(1 / 60);
+      if (cargoOrder === undefined) s.update(1 / 60);
+      else {
+        // Match the coach's short recovery slowdown after losing a heart.
+        recovery = Math.max(0, recovery - 1 / 60);
+        const before = c.lives;
+        s.update((1 - 0.48 * recovery) / 60);
+        if (c.lives < before) recovery = 0.95;
+      }
     }
   };
   return { s, c, f, tick, heard, d: s.dbg };
@@ -173,6 +185,24 @@ test("cargo protects the ascent only",()=>{
  f.contact(-160);assert.equal(c.lives,3);
  f.contact(160);assert.equal(c.lives,2);assert.equal(c.wrong,0);
 });
+
+test("a physical hit moves the retry to a free mooring and clears only nearby sparks", () => {
+  const { c, f, d, tick } = setup(7);
+  const source = d().source;
+  for (const [i, a] of f.beasts.filter(a => a.bar === d().bars[0]).entries()) {
+    a.x = 320 + i * 80;
+    a.dir = i ? -1 : 1;
+  }
+  f.sparks.push({ x: 145, y: 818, vx: 0, vy: 0 }, { x: 665, y: 234, vx: 0, vy: 0 });
+  f.contact(100);
+  tick(48);
+  assert.notEqual(d().hero.x, 360);
+  assert.equal(c.lives, 2);
+  assert.equal(c.wrong, 0);
+  assert.equal(d().source, source);
+  assert.equal(f.sparks.length, 1);
+  assert.equal(f.sparks[0].y, 234);
+});
 test("hundred mixed runs clear cargo and guardian", () => {
   const failures = [];
   let seed = 883;
@@ -205,6 +235,19 @@ test("hundred mixed runs clear cargo and guardian", () => {
   }
   console.log(failures.length, failures.slice(0, 10));
   assert.equal(failures.length, 0);
+});
+
+test("six level-seven rooms clear with all 729 sequences of three carrier positions", () => {
+  for (let order = 0; order < 3 ** 6; order++) {
+    const { c, s, d, tick } = setup(7, true, order);
+    c.speed = (1 + 0.06 * 6) * 0.8;
+    for (let step = 0; step < 1575 && !c.over; step++) {
+      s.solve();
+      tick(8);
+    }
+    assert(c.win && c.progress === c.goal && !c.wrong,
+      `carrier order ${order}, room ${d().room}, progress ${c.progress}/${c.goal}, lives ${c.lives}`);
+  }
 });
 
 test("distant moon gives no armor and a spent bubble cannot trap a creature", () => {
