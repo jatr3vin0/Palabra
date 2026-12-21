@@ -63,7 +63,7 @@ async function scenario({ level, mode }) {
   const box = canvas.getBoundingClientRect();
   canvas.setPointerCapture = () => {};
   function snap(id) {
-    if (![1, 6, 10].includes(level) || shots[id]) return;
+    if ((mode !== "local" && ![1, 6, 10].includes(level)) || shots[id]) return;
     g.setTransform(e.scale * e.dpr, 0, 0, e.scale * e.dpr, 0, 0);
     s.draw(g);
     shots[id] = canvas.toDataURL("image/jpeg", 0.87).split(",")[1];
@@ -218,12 +218,49 @@ async function scenario({ level, mode }) {
       "clean sales recover trust without resetting the day",
     );
     snap("trust-recovered");
+  } else if (mode === "local") {
+    ready();
+    const a = d();
+    const p = parcel(0);
+    const lane = a.route.featured;
+    const x = p.x > 410 ? 280 : 540;
+    const u = (x - 410) / 303;
+    const y =
+      a.route.y[lane] +
+      u * a.route.slope[lane] +
+      (1 - u * u) * a.route.bow[lane];
+    drag(p, x, y);
+    check(
+      p.lane === lane && Math.abs(p.y - y) <= 0.1,
+      "parcel reaches curved featured belt",
+    );
+    const crate = d().crates.find((r) => r.label === p.tag);
+    drag(p, crate.x, 503);
+    check(
+      p.stamp && p.packed >= 0 && !d().paidRoute && !c.progress,
+      "packing alone earns no credit",
+    );
+    snap("packed");
+    tap(crate.x, 503);
+    check(p.packed < 0 && p.stamp && !c.progress, "pickup retains route stamp");
+    tap(120, 349);
+    check(
+      d().paidRoute &&
+        c.progress === 1 &&
+        !c.wrong &&
+        d().notice === a.route.badge,
+      "correct delivery pays the route reward",
+    );
+    snap("reward");
   } else if (mode === "routes") {
-    const x = parcel(1).x;
+    const a = d();
+    const belt = a.parcels.find((p) => p.lane === 0 && p.packed < 0);
+    const x = belt.x;
+    const turn = Math.sign(a.lanes[0].v);
     tap(45, 579);
     check(d().lanes[0].reverse > 0, "reverse");
     tick(13);
-    check(parcel(1).x < x, "motion");
+    check((belt.x - x) * turn < 0, "motion");
     tap(45, 648);
     check(d().lanes[0].lever === 0, "divert");
     tap(666, 948);
@@ -338,7 +375,9 @@ async function scenario({ level, mode }) {
     const b = await lib.launch();
     try {
       const p = await b.newPage({
-          viewport: { width: 390, height: 844 },
+          viewport: process.env.WIDE
+            ? { width: 844, height: 390 }
+            : { width: 390, height: 844 },
           isMobile: true,
           hasTouch: true,
         }),

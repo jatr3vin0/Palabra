@@ -39,6 +39,7 @@ mods["../spoken"] = load("spoken");
 mods["./scenery"] = { setPiece: () => noop };
 mods["./radio"] = { marketHarmony: () => ({ sing: noop, stop: noop }) };
 mods["./market"] = load("games/market");
+mods["./marketRoutes"] = load("games/marketRoutes");
 const { bandejas } = load("games/bandejas");
 let memory;
 global.localStorage = {
@@ -410,4 +411,71 @@ test("Repeated purchases can change a later shift with all machines enabled", ()
     assert.equal(next.stall.tools, 31);
     assert.equal(next.c.goal, 36 + stall.stars[level - 1]);
   }
+});
+
+test("Ten markets have separate belt shapes, routes and delivery favors", () => {
+  const { beltY, beltLane } = mods["./marketRoutes"];
+  const shapes = new Set();
+  const speeds = new Set();
+  const scanners = new Set();
+  const favors = new Set();
+  for (let level = 1; level <= 10; level++) {
+    const {
+      parcels,
+      lanes,
+      idx,
+      give,
+      crates,
+      cycle,
+      ready,
+      serve,
+      d,
+      drop,
+      select,
+      c,
+      redirect,
+    } = start(level);
+    const { route } = d();
+    shapes.add(JSON.stringify([route.y, route.slope, route.bow]));
+    speeds.add(route.speed.join("/"));
+    scanners.add(route.scanners.join("/"));
+    favors.add(route.reward);
+    for (let x = 107; x <= 707; x += 10) {
+      for (let lane = 0; lane < 3; lane++) {
+        const y = beltY(route, lane, x);
+        assert.equal(beltLane(route, x, y), lane);
+        if (lane)
+          assert(beltY(route, lane, x) - beltY(route, lane - 1, x) >= 96);
+      }
+    }
+    give(0);
+    ready();
+    const i = idx(0),
+      p = parcels[i],
+      lane = route.featured;
+    drop(i, 410, beltY(route, lane, 410));
+    assert.equal(p.lane, lane);
+    assert.equal(p.y, beltY(route, lane, 410));
+    const r = crates.findIndex((bin) => bin.label === p.tag);
+    lanes[lane].lever = r;
+    p.x = route.scanners[lane] - Math.sign(lanes[lane].v);
+    cycle(0.033);
+    assert.equal(p.packed, r, "scanner crossed at market " + level);
+    assert.ok(p.stamp);
+    assert.equal(c.progress, 0);
+    serve(i, 0);
+    assert.equal(c.progress, 1);
+    assert.equal(c.wrong, 0);
+    assert.ok(d().paidRoute);
+    assert.equal(d().notice, route.badge);
+    if (!d().dock) select(669, 944);
+    p.lane = lane;
+    redirect(i);
+    assert.equal(p.lane, route.fork[lane]);
+    assert.equal(p.y, beltY(route, p.lane, p.x));
+  }
+  assert.equal(shapes.size, 10);
+  assert.equal(speeds.size, 10);
+  assert.equal(scanners.size, 10);
+  assert.equal(favors.size, 10);
 });

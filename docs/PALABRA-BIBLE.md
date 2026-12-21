@@ -349,3 +349,6 @@ Aventura del Peregrino uses 32 distinct approaches across its eight worlds. Each
 
 
 Gemas Rompedoras now opens with ten individually designed formations for both player and rival. The first Spanish-charged break in the marked lane earns the local favor. An uncharged break earns no arena favor. The same color commands and rival rules continue after the opening. The next level-variety audit starts with Bandejas.
+
+
+Ordena el Mercado has ten conveyor routes. Players can follow the local scanner, dock and surge patterns to stage a marked delivery and collect its perk by completing the correct Spanish order. Drag and drop uses the visible belt centers. The market's shared clock and festival purchases are preserved. The next level-variety audit starts with Frases.

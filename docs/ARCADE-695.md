@@ -120,6 +120,8 @@ All 32 approaches now use different opening terrain and a designed obstacle sequ
 | 150 | 9 | Partial | Muelle sends cargo into the next lane, while Mercado loops stock. Change destinations during a shipment. Later bells toggle the route automatically. |
 | 150 | 10 | Core found | Every completed customer returns for their actual purchase. Best stars add guests. Service is shown three at a time. Correct festival sales add voices to a closing refrain that replays the distinct purchased words with two soft pitch-shifted backing parts. These are processed narrator clips. |
 
+All ten markets now have their own belt geometry, directions, scanners, helper points and surge order. Routing a parcel through the marked belt and then completing the correct customer order earns that market's perk. Routing and staging retain their original no-credit rule. The 120-second market clock still runs through inspection and festival.
+
 ## Vigas y Barriles · `barriles`
 
 | Batch | Item | Initial finding | Current behavior and limits |

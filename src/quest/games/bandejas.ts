@@ -1,6 +1,7 @@
 import { setPiece } from "./scenery";
 import { marketHarmony } from "./radio";
 import { horizon } from "./horizons";
+import { beltLane, beltY, marketRelief, marketRoute } from "./marketRoutes";
 import { stageIndex, mission, onSurge, tier } from "./review";
 import { T } from "../spoken";
 import { card, clamp, txt } from "../draw";
@@ -42,7 +43,9 @@ export const bandejas: GameDef = mission({
     const chapter = stageIndex(ctx),
       rank = tier(ctx),
       stall = loadStall(),
-      palette = theme[chapter];
+      palette = theme[chapter],
+      route = marketRoute(chapter),
+      relief = marketRelief(chapter, palette[2], palette[3]);
     const baseGoal = Math.max(18, ctx.goal),
       encore = baseGoal + stall.stars[chapter];
     ctx.goal = baseGoal + encore;
@@ -58,7 +61,10 @@ export const bandejas: GameDef = mission({
       recall: Word[] = [];
     const licensed = !!(stall.seals & (1 << ((chapter + 9) % 10)));
     let deliveryAge = 0,
-      fastLane = 1,
+      fastLane = route.order[0],
+      beatStep = 0,
+      paidRoute = false,
+      brake = 0,
       assistDelay = 0,
       armFlash = 0,
       guest = -1,
@@ -119,7 +125,7 @@ export const bandejas: GameDef = mission({
       truck = -1,
       pile = 0,
       truckSent = false,
-      beat = 8,
+      beat = route.interval,
       alarm = -1,
       surge = 0,
       phase = 0,
@@ -136,7 +142,7 @@ export const bandejas: GameDef = mission({
     const lanes = Array.from({ length: 3 }, (_, i) => ({
       reverse: 0,
       wet: 0,
-      v: (i === 1 ? -1 : 1) * [54, 73, 92][i],
+      v: route.speed[i],
       lever: -1,
     }));
     const parcels = Array.from({ length: 6 }, (_, i) => ({
@@ -148,6 +154,7 @@ export const bandejas: GameDef = mission({
       back: 0,
       slip: 0,
       packed: -1,
+      stamp: false,
       fragile: false,
       round: false,
       fish: false,
@@ -174,6 +181,7 @@ export const bandejas: GameDef = mission({
       color: -1,
       park: false,
       order: 0,
+      stamped: false,
     });
     const tickets = Array.from({ length: 5 }, ticket);
     const crates = [0, 1, 2].map((i) => ({ x: 0, label: "", key: i }));
@@ -187,7 +195,9 @@ export const bandejas: GameDef = mission({
       k: 0,
     }));
     const X = (i: number) => 120 + 240 * i,
-      Y = (i: number) => 612 + 114 * i;
+      Y = (i: number, x: number) => beltY(route, i, x),
+      direction = (i: number) => lanes[i].v * (lanes[i].reverse > 0 ? -1 : 1),
+      entryX = (i: number) => (direction(i) > 0 ? 135 : 655);
 
     function say(s: string, replace = false) {
       if (!s) return;
@@ -285,6 +295,7 @@ export const bandejas: GameDef = mission({
       a.category = "";
       a.color = -1;
       a.paid = a.served = 0;
+      a.stamped = false;
       a.order = step;
       a.needs.fill(0);
       a.needs[k] = 1;
@@ -351,6 +362,7 @@ export const bandejas: GameDef = mission({
       phase =
         ctx.progress >= festivalAt ? 2 : ctx.progress >= inspectorAt ? 1 : 0;
       waveDeliveries = 0;
+      paidRoute = false;
       alarm = -1;
       if (phase === 2) {
         // Re-open the actual purchases, in checkout order. Repeated favorites
@@ -418,8 +430,9 @@ export const bandejas: GameDef = mission({
         p.key = k;
         p.lane = j % 3;
         p.x = j < 3 ? 199 + p.lane * 57 : 500 + p.lane * 49;
-        p.y = Y(p.lane);
+        p.y = Y(p.lane, p.x);
         p.packed = -1;
+        p.stamp = false;
         p.age = p.slip = p.back = 0;
         p.fragile = fragile(w) || p.lane === 1;
         p.round = roundGoods(w);
@@ -487,6 +500,7 @@ export const bandejas: GameDef = mission({
     function cleanUp(p: (typeof parcels)[number]) {
       p.age = p.slip = p.back = 0;
       p.packed = -1;
+      p.stamp = false;
     }
     function agrees(i: number, k: number) {
       const a = tickets[i];
@@ -514,6 +528,7 @@ export const bandejas: GameDef = mission({
         a = tickets[i],
         w = goods[a.needs.findIndex((n) => n > 0)] || goods[a.primary];
       p.back = 4;
+      p.stamp = false;
       guest = i;
       p.age = Math.min(0.75, p.age + 0.15);
       p.packed = -1;
@@ -524,6 +539,7 @@ export const bandejas: GameDef = mission({
         a.needs = a.original.slice();
         a.served = 0;
         a.paid = 0;
+        a.stamped = false;
       }
       const wanted = a.category || (a.color >= 0 ? names[a.color] : w.es);
       write("Es " + goods[p.key].es + ", no " + wanted, 3);
@@ -544,6 +560,54 @@ export const bandejas: GameDef = mission({
       f.y = p.y;
       f.to = X(i);
       f.k = p.key;
+    }
+    function payRoute(i: number) {
+      if (paidRoute) return;
+      paidRoute = true;
+      switch (route.reward) {
+        case "tip":
+          coin(6, X(i), 378);
+          break;
+        case "dry":
+          spill = 0;
+          for (const l of lanes) l.wet = 0;
+          for (const p of parcels) p.slip = 0;
+          break;
+        case "moor":
+          dock = true;
+          break;
+        case "fresh":
+          for (const p of parcels) p.age = Math.min(p.age, 0.25);
+          break;
+        case "frost":
+          freeze = Math.max(freeze, 4);
+          break;
+        case "patience":
+          for (const t of tickets)
+            if (t.active) t.time = Math.min(t.max, t.time + 5);
+          break;
+        case "arm":
+          help = Math.max(help, 8);
+          break;
+        case "brake":
+          brake = 6;
+          break;
+        case "bonus":
+          coin(10, X(i), 378);
+          break;
+        case "feast":
+          freeze = Math.max(freeze, 2);
+          coin(8, X(i), 378);
+          break;
+      }
+      write(route.badge, 2.5);
+      ctx.fx.burst(X(i), 363, palette[3], 70);
+      ctx.fx.popup(X(i), 389, route.badge, palette[3]);
+      ctx.sfx("win");
+    }
+    function sendToBelt(p: (typeof parcels)[number]) {
+      p.x = entryX(p.lane);
+      p.y = Y(p.lane, p.x);
     }
     function serve(j: number, i: number) {
       if (
@@ -571,7 +635,7 @@ export const bandejas: GameDef = mission({
         ctx.hurt(X(i), 327);
         ctx.fx.burst(X(i), 348, "#f86851", 48);
         cleanUp(p);
-        p.x = lanes[p.lane].v > 0 ? 145 : 648;
+        sendToBelt(p);
         write(T.bdRot + " · baja la reputación", 2.6);
         banner(T.bdRot, true);
         return;
@@ -581,8 +645,9 @@ export const bandejas: GameDef = mission({
         return;
       }
       fly(p, i);
+      a.stamped ||= p.stamp;
       cleanUp(p);
-      p.x = lanes[p.lane].v > 0 ? 145 : 648;
+      sendToBelt(p);
       if (a.category || a.color >= 0) a.needs.fill(0);
       else a.needs[k]--;
       a.served++;
@@ -640,6 +705,7 @@ export const bandejas: GameDef = mission({
       if (chain % 3 === 0) changeReputation(5);
       ctx.extraCoins += Math.floor(pay / 3);
       ctx.answer(true, X(i), 369, w);
+      if (a.stamped) payRoute(i);
       waveDeliveries++;
       if (phase !== 2) say(numbers[(chain - 1) % 5], chain % 5 === 1);
       else {
@@ -718,6 +784,7 @@ export const bandejas: GameDef = mission({
         bin = crates[r];
       if (p.tag !== bin.label) {
         p.back = 5;
+        p.stamp = false;
         guest = -1;
         p.age = Math.min(0.85, p.age + 0.22);
         p.packed = -1;
@@ -734,6 +801,8 @@ export const bandejas: GameDef = mission({
         return;
       }
       p.packed = r;
+      p.stamp = p.lane === route.featured;
+      if (p.stamp && !paidRoute) write("✦  Entrega al cliente", 1.35);
       armFlash = 0.55;
       trades++;
       turn += 13;
@@ -757,15 +826,14 @@ export const bandejas: GameDef = mission({
         cleanUp(p);
       }
       if (l.reverse > 0 || dock) {
-        p.lane = (p.lane + 1) % 3;
+        p.lane = route.fork[p.lane];
+        p.stamp = false;
         if (dock) {
           trades++;
           if (trades % 4 === 0) coin(1, 651, 921);
         }
       }
-      p.x =
-        lanes[p.lane].v * (lanes[p.lane].reverse > 0 ? -1 : 1) > 0 ? 135 : 655;
-      p.y = Y(p.lane);
+      sendToBelt(p);
     }
     const row = new Int8Array(6);
     function cycle(dt: number) {
@@ -808,17 +876,18 @@ export const bandejas: GameDef = mission({
         }
         if (freeze > 0 || selected === j) continue;
         const v =
-          l.v *
-          (l.reverse > 0 ? -1 : 1) *
+          direction(p.lane) *
+          (brake > 0 ? 0.72 : 1) *
           fast *
           (sale > 0 ? 2 : 1) *
           (spill > 0 || l.wet > 0 || p.slip > 0 ? 1.55 : 1) *
           (surge > 0 && p.lane === fastLane ? 1.45 : 1);
         const old = p.x;
         p.x += v * dt;
+        const scan = route.scanners[p.lane];
         if (
           l.lever >= 0 &&
-          (old - 360) * (p.x - 360) <= 0 &&
+          (old - scan) * (p.x - scan) <= 0 &&
           p.tag === crates[l.lever].label
         ) {
           pack(j, l.lever);
@@ -827,7 +896,7 @@ export const bandejas: GameDef = mission({
         if (
           ((owns(3) && p.round) || (help > 0 && p.lane === 1)) &&
           p.age < 0.95 &&
-          (old - 442) * (p.x - 442) <= 0
+          (old - route.collector) * (p.x - route.collector) <= 0
         ) {
           const r = crates.findIndex((b) => b.label === p.tag);
           if (r >= 0) {
@@ -849,9 +918,8 @@ export const bandejas: GameDef = mission({
             pos--;
           }
           row[pos] = j;
-          p.y = Y(lane);
         }
-        const sign = lanes[lane].v * (lanes[lane].reverse > 0 ? -1 : 1);
+        const sign = direction(lane);
         // Resolve toward the exit so contact can never pin the first parcel.
         for (let m = 0; m < n; m++) {
           const i = sign > 0 ? m : n - 1 - m,
@@ -862,6 +930,7 @@ export const bandejas: GameDef = mission({
                 ? Math.max(p.x, parcels[row[i - 1]].x + 100)
                 : Math.min(p.x, parcels[row[i + 1]].x - 100);
           p.x = clamp(p.x, 116 + i * 100, 672 - (n - i - 1) * 100);
+          p.y = Y(lane, p.x);
         }
       }
     }
@@ -912,7 +981,7 @@ export const bandejas: GameDef = mission({
       const p = parcels[j];
       p.packed = -1;
       p.x = clamp(crates[i].x, 142, 640);
-      p.y = Y(p.lane);
+      p.y = Y(p.lane, p.x);
       if (owns(4)) {
         for (let h = 0; h < 3; h++)
           if (agrees(h, p.key) && truck !== h) {
@@ -973,9 +1042,10 @@ export const bandejas: GameDef = mission({
         return;
       }
       if (y >= 550 && y < 900 && x >= 104) {
-        p.lane = clamp(Math.floor((y - 550) / 114), 0, 2);
+        p.lane = beltLane(route, x, y);
+        p.stamp = false;
         p.x = clamp(x, 140, 651);
-        p.y = Y(p.lane);
+        p.y = Y(p.lane, p.x);
         return;
       }
       effectDrop(j);
@@ -1054,9 +1124,9 @@ export const bandejas: GameDef = mission({
         } else liftFromBin(i);
         return;
       }
-      const l = clamp(Math.floor((y - 550) / 114), 0, 2);
+      const l = beltLane(route, 107, y);
       if (x < 103) {
-        if (y < Y(l) + 8) {
+        if (y < Y(l, 107) + 8) {
           lanes[l].reverse = 3;
           banner(T.bdBack, true);
         } else {
@@ -1127,6 +1197,7 @@ export const bandejas: GameDef = mission({
         if (truck >= 0) deliveryAge += dt;
         spill -= dt;
         surge -= dt;
+        brake -= dt;
         burst -= dt;
         priority -= dt;
         if (rush > 0 && priority <= 0 && waiting <= 0 && phase === 0) {
@@ -1160,11 +1231,12 @@ export const bandejas: GameDef = mission({
           }
         }
         if (beat > 1.4 && beat - dt <= 1.4) {
-          fastLane = (fastLane + 1) % 3;
+          beatStep = (beatStep + 1) % 3;
+          fastLane = route.order[beatStep];
           banner(laneNames[fastLane]);
         }
         if ((beat -= dt) <= 0) {
-          beat = 8;
+          beat = route.interval;
           surge = 2.5;
           if (chapter >= 6) {
             dock = !dock;
@@ -1248,6 +1320,9 @@ export const bandejas: GameDef = mission({
       },
       dbg: () => ({
         chapter,
+        route,
+        paidRoute,
+        brake,
         wave,
         day,
         reputation,
@@ -1318,12 +1393,7 @@ export const bandejas: GameDef = mission({
 
         const wide = g.canvas.width > g.canvas.height * 1.35;
         slab(g, 4, 178, 712, 382, "#132138e8", 19);
-        for (let j = 0; j < 12; j++) {
-          const x = j * 60,
-            base = j % 2 ? palette[2] : "#e9bb86";
-          slab(g, x, 182, 60, 75, base, 11);
-          line(g, x + 4, 186, x + 56, 186, "#fff4dd77", 5);
-        }
+        if (relief) g.drawImage(relief, 0, 0, 720, 80, 0, 179, 720, 80);
         const seconds = Math.ceil(day);
         const clock =
           Math.floor(seconds / 60) +
@@ -1384,7 +1454,7 @@ export const bandejas: GameDef = mission({
                 ? T.bdFestival
                 : rush > 0
                   ? T.bdRush
-                  : palette[0]) +
+                  : route.label) +
               "    $" +
               cash +
               "   ×" +
@@ -1505,15 +1575,20 @@ export const bandejas: GameDef = mission({
         label("Abono", 51, 522, 18);
         for (let r = 0; r < 3; r++) {
           const b = crates[r];
-          let n = 0;
-          for (const p of parcels) if (p.packed === r) n++;
+          let n = 0,
+            stamped = false;
+          for (const p of parcels)
+            if (p.packed === r) {
+              n++;
+              stamped ||= p.stamp;
+            }
           const x = b.x;
           slab(g, x - 59, 461, 118, 82, "#693626", 9);
           for (let k = 0; k < 3; k++)
             slab(g, x - 56, 465 + 25 * k, 112, 22, "#be783e", 6);
           label(b.label, x, 483, Math.min(19, 169 / b.label.length), "#fff1bb");
           label(
-            n ? "×" + n : String(r + 1),
+            n ? (stamped ? "✦ ×" : "×") + n : String(r + 1),
             x,
             519,
             22,
@@ -1522,60 +1597,105 @@ export const bandejas: GameDef = mission({
         }
         for (let i = 0; i < 3; i++) {
           const l = lanes[i],
-            y = Y(i),
-            v = l.v * (l.reverse > 0 ? -1 : 1);
-          slab(
-            g,
-            107,
-            y - 56,
-            607,
-            108,
+            y = Y(i, 107),
+            v = direction(i);
+          g.beginPath();
+          g.moveTo(107, y - 51);
+          for (let x = 157; x <= 707; x += 50) g.lineTo(x, Y(i, x) - 51);
+          for (let x = 707; x >= 107; x -= 50) g.lineTo(x, Y(i, x) + 49);
+          g.closePath();
+          g.fillStyle =
             l.wet > 0
               ? "#1a699e"
               : freeze > 0 || (owns(2) && cold === i)
                 ? "#407f98"
-                : "#162438",
-            15,
-          );
+                : "#162438";
+          g.fill();
+          if (relief) {
+            g.save();
+            g.clip();
+            g.globalAlpha = 0.24;
+            g.drawImage(relief, 0, 80, 720, 358, 0, 550, 720, 358);
+            g.restore();
+          }
+          const warning = fastLane === i && (surge > 0 || beat < 1.4);
           for (let z = 0; z < 15; z++) {
             const x =
               117 +
               z * 38 +
               ((time * Math.abs(v)) % 38) * (v < 0 ? -1 : 1) +
               (v < 0 ? 38 : 0);
-            line(g, x, y - 48, x, y + 41, "#52627a", 4);
+            const h = Y(i, x);
+            line(g, x, h - 44, x, h + 43, "#52627a", 4);
           }
-          const warning = fastLane === i && (surge > 0 || beat < 1.4);
-          line(
-            g,
-            120,
-            y - 52,
-            696,
-            y - 52,
-            warning ? "#ff703c" : "#fbd4a1",
-            warning ? 8 : 5,
-          );
+          for (let x = 109; x < 698; x += 49) {
+            const end = Math.min(707, x + 49);
+            line(
+              g,
+              x,
+              Y(i, x) - 51,
+              end,
+              Y(i, end) - 51,
+              warning ? "#ff703c" : palette[3],
+              warning ? 7 : 4,
+            );
+            line(g, x, Y(i, x) + 48, end, Y(i, end) + 48, palette[2], 6);
+          }
           if (warning)
             for (let j = 0; j < 5; j++) {
-              const cx = 144 + j * 111 + ((time * 125) % 111);
-              line(g, cx, y - 29, cx + 24 * Math.sign(v), y, "#ffc88299", 8);
-              line(g, cx, y + 29, cx + 24 * Math.sign(v), y, "#ffc88299", 8);
+              const x = 144 + j * 111 + ((time * 125) % 111);
+              const h = Y(i, x);
+              const tip = x + 24 * Math.sign(v);
+              line(g, x, h - 26, tip, Y(i, tip), "#ffc88299", 8);
+              line(g, x, h + 26, tip, Y(i, tip), "#ffc88299", 8);
             }
+          const scan = route.scanners[i];
+          const sy = Y(i, scan);
+          const hinted = i === route.featured && !paidRoute;
+          line(
+            g,
+            scan,
+            sy - 47,
+            scan,
+            sy + 44,
+            l.lever >= 0 || hinted ? palette[3] : "#526f8d",
+            l.lever >= 0 ? 7 : 3,
+          );
+          oval(g, scan, sy - 45, 9, 6, hinted ? "#fcf0ad" : "#96c6e3");
           if (owns(3) || (help > 0 && i === 1))
-            machinery(g, 442, y - 16, ctx.t, armFlash > 0);
-          if (l.lever >= 0) machinery(g, 360, y - 16, ctx.t, armFlash > 0);
-          line(g, 120, y + 49, 696, y + 49, "#754934", 6);
-          slab(g, 6, y - 55, 96, 61, l.reverse > 0 ? "#aa4b2b" : "#1b5070", 11);
-          label(l.reverse > 0 ? T.bdBack : laneNames[i], 54, y - 37, 19);
+            machinery(
+              g,
+              route.collector,
+              Y(i, route.collector) - 16,
+              ctx.t,
+              armFlash > 0,
+            );
+          if (l.lever >= 0) machinery(g, scan, sy - 16, ctx.t, armFlash > 0);
+          if (dock) {
+            const exit = v > 0 ? 692 : 120;
+            const lane = route.fork[i];
+            label(
+              (lane > i ? "↓" : "↑") + " " + (lane + 1),
+              exit,
+              Y(i, exit) + 24,
+              19,
+              palette[3],
+            );
+          }
+          slab(g, 6, y - 52, 96, 58, l.reverse > 0 ? "#aa4b2b" : "#1b5070", 11);
+          label(l.reverse > 0 ? T.bdBack : laneNames[i], 54, y - 35, 19);
           label(v > 0 ? "→" : "←", 54, y - 12, 25);
-          slab(g, 6, y + 7, 96, 43, "#785036", 9);
+          slab(g, 6, y + 7, 96, 40, hinted ? palette[2] : "#785036", 9);
           label(
             l.lever < 0
-              ? "↙  ↗"
+              ? hinted
+                ? "✦  ↗"
+                : "↙  ↗"
               : (crates[l.lever].x < 360 ? "← " : "→ ") + (l.lever + 1),
             54,
-            y + 30,
-            23,
+            y + 28,
+            22,
+            hinted ? "#fff3b1" : "#fff",
           );
         }
         for (let j = 0; j < parcels.length; j++) {
