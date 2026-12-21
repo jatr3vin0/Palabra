@@ -1387,3 +1387,9 @@ All 120 focused scenarios and 20 campaign runs across all ten levels passed. Bro
 Score thresholds at 5,000 and 15,000 restore a heart or bank one against a later hazard at full health. The original 10,000-point checkpoint rescue remains separate and triggers first if both are banked. The thresholds assemble spoken numbers from existing recordings. No new lines.
 
 The physics tests checked threshold boundaries, one-time rewards, the checkpoint, and the penalty on an incorrect supply. All 100 focused Chromium and WebKit scenarios and 20 campaign runs across ten levels passed. The short Spanish number recordings were validated for availability. The new combined announcements still need a listening pass.
+
+## Buscaminas · full daily spelling
+
+The daily board keeps the selected word’s initial as its mine pattern and extends it for longer words. Every letter appears in reading order, including accented letters. The board still has a safe opening and uses number clues to make each length deducible. The footer shows the full spelling with spaces and punctuation and the English gloss. No new spoken lines.
+
+An independent model solved all 572 letter-and-length combinations through visible number clues. All 140 focused Chromium and WebKit scenarios and 20 campaign runs passed. The full input route verified electrodoméstico and la responsabilidad from a constrained daily pool on all ten levels.

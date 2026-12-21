@@ -159,20 +159,93 @@ const glyphs: Record<string, [string, number, number, number, number[]]> = {
   Y: ["55222", 0, 0, 4, [1]],
   Z: ["71247", 0, 0, 4, [6, 7, 12]],
 };
-function daily(letter: string) {
-  const [bits, x, y, first, guide] = glyphs[letter];
-  const clue = new Int8Array(N),
-    path: number[] = [];
-  for (let r = 0; r < 5; r++)
-    for (let col = 0; col < 3; col++)
-      if (Number(bits[r]) & (4 >> col)) {
-        const i = (y + r) * 6 + x + col;
-        clue[i] = -1;
-        path.push(i);
-      }
+function mineClues(path: number[]) {
+  const clue = new Int8Array(N);
+  for (const i of path) clue[i] = -1;
   for (let i = 0; i < N; i++)
     if (clue[i] >= 0) for (const j of near[i]) if (clue[j] < 0) clue[i]++;
-  return { clue, count: path.length, first, guide, path };
+  return clue;
+}
+function dailyGuide(clue: Int8Array, first: number, safe: number) {
+  const visible = new Uint8Array(N);
+  let open = spread(clue, visible, first);
+  const guide: number[] = [];
+  while (open < safe) {
+    const d = infer(clue, visible);
+    if (d < 0) visible[-d - 1] = 2;
+    else if (d > 0) open += spread(clue, visible, d - 1);
+    else {
+      // Reveal one safe number only when visible clues cannot settle a move.
+      // Favor a clue that borders the most still-unknown squares.
+      let best = -1;
+      let neighbors = -1;
+      for (let i = 0; i < N; i++) {
+        if (visible[i] || clue[i] < 0) continue;
+        const unknown = near[i].reduce(
+          (sum, j) => sum + Number(!visible[j]),
+          0,
+        );
+        if (unknown > neighbors) {
+          neighbors = unknown;
+          best = i;
+        }
+      }
+      guide.push(best);
+      open += spread(clue, visible, best);
+    }
+  }
+  return guide;
+}
+function daily(letter: string, letters = 0) {
+  const [bits, x, y, first, originalGuide] = glyphs[letter];
+  const glyph: number[] = [];
+  for (let r = 0; r < 5; r++)
+    for (let col = 0; col < 3; col++)
+      if (Number(bits[r]) & (4 >> col)) glyph.push((y + r) * n + x + col);
+  if (letters <= glyph.length)
+    return {
+      clue: mineClues(glyph),
+      count: glyph.length,
+      first,
+      guide: originalGuide,
+      path: glyph,
+    };
+
+  // Keep the recognizable initial, protect the zero start, and add just
+  // enough mines for the whole word. Try compact runs before adding clues.
+  const available = Array.from({ length: N }, (_, i) => i).filter(
+    (i) => i !== first && !near[first].includes(i) && !glyph.includes(i),
+  );
+  const extra = letters - glyph.length;
+  let result: ReturnType<typeof extended> | undefined;
+  function extended(offset: number) {
+    const path = glyph
+      .concat(
+        Array.from(
+          { length: extra },
+          (_, i) => available[(offset + i) % available.length],
+        ),
+      )
+      .sort((a, b) => a - b);
+    const clue = mineClues(path);
+    return {
+      clue,
+      count: path.length,
+      first,
+      guide: dailyGuide(clue, first, N - path.length),
+      path,
+    };
+  }
+  for (let offset = 0; offset < available.length; offset++) {
+    const candidate = extended(offset);
+    if (!result || candidate.guide.length < result.guide.length)
+      result = candidate;
+    if (!candidate.guide.length) break;
+  }
+  return result!;
+}
+function spelling(word: string) {
+  return word.normalize("NFC").toUpperCase().match(/\p{L}/gu) ?? [];
 }
 function initial(es: string) {
   return es.normalize("NFD").toUpperCase().match(/[A-Z]/)?.[0] ?? "L";
@@ -251,6 +324,8 @@ export function survey(c: GameCtx, radio = false) {
     perfect = true;
   let theme: Round | undefined,
     pattern = daily("L"),
+    runes: string[] = [],
+    revealStep = 0.12,
     first = 14,
     report: Round | undefined,
     markers: number[] = [],
@@ -336,15 +411,16 @@ export function survey(c: GameCtx, radio = false) {
               w.en.length <= 26 &&
               /^[a-záéíóúüñ]/i.test(w.es),
           );
-        const short = pool.filter((w) => w.es.length <= 6);
-        const src = short.length ? short : pool;
         theme = c.round(1, {
           speak: false,
-          from: src.length ? [src[day % src.length]] : undefined,
+          from: pool.length ? [pool[day % pool.length]] : undefined,
         });
       }
+      runes = theme ? spelling(theme.target.es) : [];
+      revealStep = Math.min(0.12, 1.8 / Math.max(1, runes.length));
       pattern = daily(
         theme ? initial(theme.target.es) : Object.keys(glyphs)[day % 26],
+        runes.length,
       );
       first = pattern.first;
     }
@@ -638,8 +714,7 @@ export function survey(c: GameCtx, radio = false) {
       }
 
       if (clear && board === 3 && clue[i] < 0) {
-        const k = pattern.path.indexOf(i),
-          word = theme?.target.es.toUpperCase() ?? "";
+        const k = pattern.path.indexOf(i);
         const pulse = 1 + Math.sin((3.6 - clear) * 7 - k * 0.6) * 0.06;
         glass(
           g,
@@ -650,8 +725,8 @@ export function survey(c: GameCtx, radio = false) {
           "#ffbc4c",
           13,
         );
-        if (k < word.length && 3.6 - clear > k * 0.12)
-          label(g, word[k], x, y, 48, "#402443");
+        if (runes[k] && 3.6 - clear >= k * revealStep)
+          label(g, runes[k], x, y, 48, "#402443");
       } else if ((retry || clear) && clue[i] < 0) {
         oval(g, x, y, 32, 32, clear ? "#51dba4" : "#f7826e");
         oval(g, x - 10, y - 12, 8, 7, "#fff6d2");
@@ -830,6 +905,10 @@ export function survey(c: GameCtx, radio = false) {
     },
     dbg: () => ({
       theme: theme?.target.es,
+      mineSpelling: pattern.path.map((cell, i) => ({
+        cell,
+        letter: runes[i] ?? "",
+      })),
       first,
       mist,
       smoke,

@@ -228,7 +228,7 @@ Each row refers to the batch size and original item number in the owner’s thre
 | 320 | 5 | Partial | Bounded generation uses an independently checked fallback seed without lowering mine counts. Checked 7560 boards from all 36 starts plus every daily shape using visible clues alone. |
 | 320 | 6 | Partial | The clock begins on opening. Later levels start with less time. A named beacon adds eighteen seconds with a visible payout. Timeouts cost a life without grading a word. |
 | 320 | 7 | Core found | Ripple rings and exact spoken counts on direct flood openings of five to twenty-five tiles. Word audio takes priority on a beacon. |
-| 320 | 8 | Partial | Daily fields use one of 26 letter masks, a highlighted safe start and any necessary extra clues. The word comes from the current vocabulary pool by UTC day. The mine path spells a short word and the full Spanish and English reveal remains beneath it. Accented initials use the base shape. |
+| 320 | 8 | Partial | Daily fields use one of 26 letter masks, a highlighted safe start and any necessary extra clues. The word comes from the current vocabulary pool by UTC day. Long daily words add enough mines for every letter while preserving the initial and its safe opening. The revealed mines spell the entire word in reading order with accents preserved. The full Spanish and English reveal appears beneath it. |
 
 ## ¡Cruza la Calle! · `calle`
 

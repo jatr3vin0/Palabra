@@ -152,6 +152,17 @@ test("26 distinct solvable daily letter masks", () => {
   }
   assert.equal(masks.size, 26);
 });
+test("572 initial and spelling lengths keep a safe start and a complete mine path", () => {
+  for (const initial of "ABCDEFGHIJKLMNOPQRSTUVWXYZ")
+    for (let length = 1; length <= 22; length++) {
+      const b = daily(initial, length);
+      prove(b);
+      assert(b.path.length >= length);
+      assert.equal(b.path.length, new Set(b.path).size);
+      assert(b.path.every((cell, i) => !i || cell > b.path[i - 1]));
+      assert(b.path.every((cell) => b.clue[cell] === -1));
+    }
+});
 test("flags, unmarked treasure penalty and one payout", () => {
   const { c, d, f } = setup();
   f.flag(14);

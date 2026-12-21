@@ -2,7 +2,7 @@
 const { chromium, webkit } = require("playwright"),
   assert = require("node:assert/strict"),
   fs = require("node:fs");
-async function scenario({ level, mode }) {
+async function scenario({ level, mode, longTheme }) {
   const q = window.__quest,
     e = q.engine,
     canvas = e.canvas,
@@ -113,7 +113,7 @@ async function scenario({ level, mode }) {
     fire("up", ...point(i));
     tick(1);
   }
-  if (mode === "route") {
+  if (mode === "route" || mode === "route-long") {
     for (let board = 0; board < 4; board++) {
       check(d().board === board, "board number");
       if (board === 3) snap("daily-start");
@@ -157,10 +157,34 @@ async function scenario({ level, mode }) {
         check(moved, "no deduction");
       }
       check(d().clear && c.lives === 3 && !c.wrong, "clear");
+      if (board === 2 && mode === "route-long") {
+        const originalPool = c.pool.bind(c);
+        // Constrain just the daily selection. Other radio rounds use the usual pool.
+        c.pool = () => {
+          c.pool = originalPool;
+          return [longTheme];
+        };
+      }
       if (board !== 3) until(() => d().board > board, 360);
     }
     until(() => d().clear < 1.6, 360);
     snap("daily-end");
+    const spelling = d()
+      .theme.normalize("NFC")
+      .toUpperCase()
+      .match(/\p{L}/gu)
+      .join("");
+    check(
+      d()
+        .mineSpelling.map(({ letter }) => letter)
+        .join("") === spelling,
+      "complete mine spelling",
+    );
+    if (mode === "route-long")
+      check(
+        d().theme === longTheme.es && spelling.length >= 16,
+        "long restricted vocabulary",
+      );
     check(
       c.progress === c.goal && heard.at(-1) === d().theme,
       "theme and progress",
@@ -238,12 +262,26 @@ async function scenario({ level, mode }) {
         Object.assign(__quest.save(), { stage: 2, gender: "boy" });
       });
       for (const mode of (
-        process.env.MODES || "idle,treasure,smoke,beacon,retry,route"
+        process.env.MODES || "idle,treasure,smoke,beacon,retry,route,route-long"
       ).split(",")) {
         for (let level = 1; level <= 10; level++) {
           const { shots, ...result } = await p.evaluate(scenario, {
             level,
             mode,
+            longTheme:
+              level % 2
+                ? {
+                    id: "electrodomestico",
+                    es: "electrodoméstico",
+                    en: "household appliance",
+                    emoji: "",
+                  }
+                : {
+                    id: "la_responsabilidad",
+                    es: "la responsabilidad",
+                    en: "the responsibility",
+                    emoji: "",
+                  },
           });
           if (process.env.SHOTS)
             for (const [id, data] of Object.entries(shots)) {
