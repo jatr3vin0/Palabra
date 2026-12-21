@@ -67,7 +67,7 @@ type Request = {
   side?: Direction;
 };
 export function gameRadio(
-  fallback: (text: string) => void,
+  fallback: (text: string, ended: () => void) => void,
   crystalChains = false,
   whisperLine?: string,
 ) {
@@ -146,7 +146,11 @@ export function gameRadio(
       if (live && playing === r) {
         if (!r.valid || r.valid()) {
           if (r.unavailable) r.unavailable();
-          else fallback(r.text);
+          else {
+            // A device voice or fallback clip still owns this lane until it ends.
+            fallback(r.text, () => done(r));
+            return;
+          }
         }
         done(r);
       }

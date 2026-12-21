@@ -57,7 +57,11 @@ new Function(
 );
 const flush = () => new Promise(setImmediate);
 (async () => {
-  const bus = out.gameRadio((t) => fallback.push(t));
+  let finishFallback;
+  const bus = out.gameRadio((text, finish) => {
+    fallback.push(text);
+    finishFallback = finish;
+  });
   bus.send("casa", true);
   bus.reward("Pulso", () => ended.push("first"));
   bus.send("pan", true);
@@ -76,6 +80,18 @@ const flush = () => new Promise(setImmediate);
   nodes.at(-1).onended();
   await flush();
   assert.deepEqual(fallback, ["missing"]);
+  const whileSpeaking = nodes.length;
+  bus.send("casa", true);
+  bus.send("Pulso");
+  await flush();
+  assert.equal(nodes.length, whileSpeaking);
+  finishFallback();
+  await flush();
+  assert.equal(nodes.length, whileSpeaking + 1);
+  assert.equal(nodes.at(-1).buffer, "a");
+  nodes.at(-1).onended();
+  await flush();
+  assert.equal(nodes.length, whileSpeaking + 1);
   const before = nodes.length;
   let live = true;
   bus.reward("casa", () => ended.push("expired decode"), () => live);

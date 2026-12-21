@@ -1,4 +1,6 @@
 import { parts } from "./choir";
+import { speakSpanish } from "~/lib/voice";
+import { S } from "../store";
 import { T } from "../spoken";
 import {startRun} from "./caravan";
 import { expedition } from "./expedition";
@@ -263,7 +265,7 @@ export function guided<S extends PanelScene>(
   };
   s.compact = compact;
   states.set(c, s);
-  const { round, answer, hurt, setPrompt, say, finish } = c;
+  const { round, answer, hurt, setPrompt, finish } = c;
   const resetInput = onInterrupt(() => {
     const engine = (c as Partial<Session>).engine;
     engine?.keys.clear();
@@ -278,7 +280,7 @@ export function guided<S extends PanelScene>(
   let recovery = 0,
     milestone = 0;
   const radio = gameRadio(
-    (text) => say.call(c, text),
+    (text, ended) => speakSpanish(text, { slow: S().slow }, ended),
     id === "gemas",
     id === "burbujas" ? T.jumpAgain : undefined,
   );
