@@ -36,7 +36,8 @@ const titles = [
 export function townGrid(c: GameCtx, look: Look): Scene {
   const chapter = stageIndex(c),
     rank = tier(c),
-    n = [5, 6, 5, 6, 7, 6, 7, 8, 7, 9][chapter],
+    baseSize = [5, 6, 5, 6, 7, 6, 7, 8, 7, 9][chapter];
+  let n = baseSize,
     N = n * n,
     u = 640 / n;
   const X = (j: number) => 40 + ((j % n) + 0.5) * u,
@@ -59,23 +60,34 @@ export function townGrid(c: GameCtx, look: Look): Scene {
         : d === n
           ? T.gridDown
           : T.gridUp;
-  const ends = new Int16Array(N),
-    owner = new Int16Array(N),
+  const capacity = 81;
+  const ends = new Int16Array(capacity),
+    owner = new Int16Array(capacity),
     paid = new Uint8Array(8),
-    scars = new Int16Array(N),
-    zone = new Int16Array(N);
-  const edge = Array.from({ length: N }, (_, j) => j).sort(
-    (a, b) =>
-      depth(a) - depth(b) ||
-      ((a * 13 + chapter) % N) - ((b * 13 + chapter) % N),
-  );
+    scars = new Int16Array(capacity),
+    zone = new Int16Array(capacity),
+    fixedDeck = new Uint8Array(capacity),
+    raisedCable = new Uint8Array(capacity),
+    order = new Int16Array(capacity);
+  let edge: number[] = [];
   function depth(j: number) {
-    const x = j % n,
-      y = Math.floor(j / n);
+    const x = j % n;
+    const y = Math.floor(j / n);
     return Math.min(x, y, n - x - 1, n - y - 1);
   }
-  const order = new Int16Array(N);
-  edge.forEach((j, i) => (order[j] = i));
+  function resize(size: number) {
+    n = size;
+    N = n * n;
+    u = 640 / n;
+    edge = Array.from({ length: N }, (_, j) => j).sort(
+      (a, b) =>
+        depth(a) - depth(b) ||
+        ((a * 13 + chapter) % N) - ((b * 13 + chapter) % N),
+    );
+    edge.forEach((j, i) => {
+      order[j] = i;
+    });
+  }
   const gates = new Map<number, number>();
   let words: Word[] = [],
     route: number[][] = [],
@@ -105,14 +117,15 @@ export function townGrid(c: GameCtx, look: Look): Scene {
     shielded = false;
   let bridge = -1,
     upper = -1,
+    upperCount = 0,
+    bridgeLatched = false,
     axis = 0,
     spare = 0,
     span = -1,
     top = -1,
     spanAxis = 0,
     river = -1;
-  // Required river crossings can be repaired. Other districts grant one
-  // portable deck, independent of the one earned by a three-wire chain.
+  // The fixed bridge is one structure, even when its deck spans four cells.
   let collapse = 0,
     debris = -1;
   let lamp = 0,
@@ -150,14 +163,16 @@ export function townGrid(c: GameCtx, look: Look): Scene {
   const locked = (j: number) =>
     owner[j] === -1 &&
     ends[j] < 0 &&
-    j !== bridge &&
+    !fixedDeck[j] &&
     j !== span &&
     freeze <= 0 &&
     safe <= 0 &&
     order[j] < night * N * 0.8 &&
     zone[j] !== opened;
   const upperCell = (i: number, j: number) =>
-    (j === bridge && i === 0) || (j === span && i === top);
+    (!!fixedDeck[j] && i === 0) || (j === span && i === top);
+  const touchesDeck = (i: number, j: number) =>
+    !!(fixedDeck[j] || (offsets[i] && fixedDeck[j + offsets[i]]));
   function message(s: string, time = 2) {
     notice = s;
     noticeTime = time;
@@ -170,7 +185,12 @@ export function townGrid(c: GameCtx, look: Look): Scene {
         zone[j] = i;
         if (offsets[i]) zone[j + offsets[i]] = i;
       }
-      if (board >= 3 && a.length > 3 && a[2] !== bridge && a[1] !== bridge)
+      if (
+        board >= 3 &&
+        a.length > 3 &&
+        !touchesDeck(i, a[2]) &&
+        !touchesDeck(i, a[1])
+      )
         gates.set(a[2], a[1]);
     }
   }
@@ -184,7 +204,7 @@ export function townGrid(c: GameCtx, look: Look): Scene {
     claimed = false;
   // The rival races from the same word along a legal route. Its occupied
   // cells block other cables, but never answer a lesson for the player.
-  const stolen = new Uint8Array(N);
+  const stolen = new Uint8Array(capacity);
   // The rival keeps the street. A flyover travels above two neighboring
   // cells so a full-cover plan remains solvable even on a packed final grid.
   const rivalOwns = new Uint8Array(8);
@@ -221,7 +241,7 @@ export function townGrid(c: GameCtx, look: Look): Scene {
     const a = route[racer],
       j = a[rivalStep];
     pace = 1.25 - rank * 0.17;
-    if (owner[j] >= 0 && owner[j] !== racer && j !== bridge) {
+    if (owner[j] >= 0 && owner[j] !== racer && !fixedDeck[j]) {
       if (jam !== j) {
         jam = j;
         c.fx.burst(X(j), Y(j), "#59fff5", 18);
@@ -297,10 +317,17 @@ export function townGrid(c: GameCtx, look: Look): Scene {
       while (words.length < lines)
         words.push(second[words.length % second.length]);
     }
-    const plan = circuitPlan(n, chapter, board, words, finale);
+    const plan = circuitPlan(baseSize, chapter, board, words, finale);
+    resize(plan.n);
     route = plan.route;
     offsets = plan.offsets;
     bridge = plan.crossing;
+    fixedDeck.fill(0);
+    raisedCable.fill(0);
+    for (const j of plan.bridgeCells) fixedDeck[j] = 1;
+    upperCount = 0;
+    bridgeLatched = false;
+    if (bridge >= 0) spare = 0;
     collapse = 0;
     armed = spent = broken = false;
     sheltered = -1;
@@ -321,14 +348,16 @@ export function townGrid(c: GameCtx, look: Look): Scene {
     zone.fill(-1);
     paid.fill(0);
     for (const j of plan.walls) owner[j] = -2;
-    needed = N - plan.walls.length + (bridge >= 0 ? 1 : 0);
+    needed = N - plan.walls.length + plan.bridgeCells.length;
     decoy = words.length > lines && plan.walls.length ? plan.walls[0] : -1;
     groups = words.map(family);
     river = -1;
     if (bridge >= 0) {
       axis = Math.abs(bridge - route[0][route[0].indexOf(bridge) - 1]);
       groups[1] = 2;
-      river = route[1][route[1].indexOf(bridge) + 1];
+      let exit = route[1].length - 1;
+      while (exit > 0 && !fixedDeck[route[1][exit]]) exit--;
+      river = route[1][exit + 1];
     }
     for (let i = 0; i < lines; i++) {
       const a = route[i];
@@ -393,14 +422,20 @@ export function townGrid(c: GameCtx, look: Look): Scene {
   function release(i: number, j: number) {
     if (j === sheltered && i === lamp) sheltered = -1;
     if (j === span && owner[j] === i && top >= 0) clear(top);
-    if (j === bridge && i === 0) upper = -1;
-    else if (j === span && i === top) {
+    if (fixedDeck[j] && i === 0) {
+      raisedCable[j] = 0;
+      if (!--upperCount) upper = -1;
+    } else if (j === span && i === top) {
       span = top = -1;
       needed--;
     } else owner[j] = -1;
     count--;
     if (offsets[i]) {
-      owner[j + offsets[i]] = -1;
+      const q = j + offsets[i];
+      if (fixedDeck[q] && i === 0) {
+        raisedCable[q] = 0;
+        if (!--upperCount) upper = -1;
+      } else owner[q] = -1;
       count--;
     }
   }
@@ -422,7 +457,7 @@ export function townGrid(c: GameCtx, look: Look): Scene {
       j >= 0 &&
       ends[j] < 0 &&
       owner[j] === -1 &&
-      j !== bridge &&
+      !fixedDeck[j] &&
       j !== span &&
       board >= 3
     ) {
@@ -460,16 +495,24 @@ export function townGrid(c: GameCtx, look: Look): Scene {
   function mend(i: number) {
     if (opened !== i) {
       opened = i;
-      safe = 0.6;
+      safe = Math.max(safe, 0.6);
     }
   }
   function place(i: number, j: number) {
     paths[i].push(j);
-    if (j === bridge && i === 0) upper = i;
-    else if (!upperCell(i, j)) owner[j] = i;
+    if (fixedDeck[j] && i === 0) {
+      upper = 0;
+      raisedCable[j] = 1;
+      upperCount++;
+    } else if (!upperCell(i, j)) owner[j] = i;
     count++;
     if (offsets[i]) {
-      owner[j + offsets[i]] = i;
+      const q = j + offsets[i];
+      if (fixedDeck[q] && i === 0) {
+        raisedCable[q] = 1;
+        upper = 0;
+        upperCount++;
+      } else owner[q] = i;
       count++;
     }
   }
@@ -479,7 +522,7 @@ export function townGrid(c: GameCtx, look: Look): Scene {
     return (
       !d ||
       (adjacent(q, j) &&
-        owner[q] === -1 &&
+        (owner[q] === -1 || (!!fixedDeck[q] && i === 0 && owner[q] === 1)) &&
         ends[q] < 0 &&
         scars[q] < 0 &&
         !locked(q) &&
@@ -578,8 +621,13 @@ export function townGrid(c: GameCtx, look: Look): Scene {
         freeze = Math.max(freeze, 4);
         bonus++;
         c.extraCoins++;
-        spare = 1;
-        c.fx.popup(360, 545, "¡cadena!   +1 puente", "#fdc45c");
+        if (bridge < 0) spare = 1;
+        c.fx.popup(
+          360,
+          545,
+          bridge < 0 ? "¡cadena!   +1 puente" : "¡cadena!   +1",
+          "#fdc45c",
+        );
         c.say(T.gridChain);
       }
       c.answer(true, X(j), Y(j), words[i]);
@@ -656,7 +704,7 @@ export function townGrid(c: GameCtx, look: Look): Scene {
       night += 0.08;
       return;
     }
-    if (stolen[j] && i !== racer && j !== bridge) {
+    if (stolen[j] && i !== racer && !fixedDeck[j]) {
       message("Rival   ·   " + words[racer].es);
       return;
     }
@@ -670,12 +718,16 @@ export function townGrid(c: GameCtx, look: Look): Scene {
       snapBridge(i, j);
       return;
     }
-    if (j === bridge || k === bridge) {
+    if (i === 0 && bridgeLatched && !touchesDeck(i, k) && touchesDeck(i, j)) {
+      message("Puente ×   ·   " + words[0].es);
+      return;
+    }
+    if (touchesDeck(i, j) || touchesDeck(i, k)) {
       if (i > 1 || Math.abs(j - k) !== (i === 0 ? axis : axis === 1 ? n : 1)) {
         snapBridge(i, bridge);
         return;
       }
-      if (broken) {
+      if (broken && !bridgeLatched) {
         collapse = 0;
         broken = false;
         c.fx.burst(X(bridge), Y(bridge), "#75e9dd", 22);
@@ -717,6 +769,7 @@ export function townGrid(c: GameCtx, look: Look): Scene {
       const a = paths[h],
         ix = a.indexOf(j);
       if (
+        bridge < 0 &&
         (spare || (armed && i === lamp)) &&
         span < 0 &&
         !offsets[i] &&
@@ -746,6 +799,16 @@ export function townGrid(c: GameCtx, look: Look): Scene {
       message(words[i].es + " · Follow the cable", 1.5);
     }
     place(i, j);
+    if (i === 0 && touchesDeck(i, k) && !touchesDeck(i, j) && !bridgeLatched) {
+      // Once the named cable leaves the upper span, the portable deck folds.
+      // Its cable stays hung over the lower route. A cut permits rebuilding it.
+      bridgeLatched = true;
+      collapse = 0.64;
+      debris = bridge;
+      c.fx.burst(X(bridge), Y(bridge), "#ffe49b", 22);
+      c.sfx("pop");
+      message("✓ " + words[0].es);
+    }
     if (ends[j] === i + lines) energize(i, j);
   }
   function begin(j: number) {
@@ -762,7 +825,13 @@ export function townGrid(c: GameCtx, look: Look): Scene {
       dispatch(j);
       return;
     }
-    if (charged >= 0 && owner[j] === charged && lightning <= 3) {
+    if (
+      charged >= 0 &&
+      lightning <= 3 &&
+      (owner[j] === charged ||
+        (charged === 0 && raisedCable[j]) ||
+        (charged === top && j === span))
+    ) {
       shielded = true;
       c.sfx("pop");
       message("Escudo   ·   " + words[charged].es);
@@ -799,10 +868,16 @@ export function townGrid(c: GameCtx, look: Look): Scene {
         clear(i);
         breakWire(i, hole);
       }
+      if (i === 0 && bridgeLatched && !upperCount) {
+        bridgeLatched = false;
+        broken = false;
+        collapse = 0;
+        message("Repara   ·   " + words[0].es);
+      }
       mend(i);
       if (!fits(i, j)) {
         const q = j + offsets[i];
-        if (owner[q] >= 0) {
+        if (q >= 0 && q < N && owner[q] >= 0) {
           short(i, owner[q], q);
           return;
         }
@@ -811,6 +886,8 @@ export function townGrid(c: GameCtx, look: Look): Scene {
           c.say(words[crew].es);
           return;
         }
+        message("×2   Lane blocked");
+        return;
       }
       live = i;
       place(i, j);
@@ -836,11 +913,13 @@ export function townGrid(c: GameCtx, look: Look): Scene {
     }
   }
 
+  const railPairs = [0, 2, 1];
   function moveHouse() {
     // Adjacent segments share a rail. Transfer one empty boundary square,
     // keeping the route solved even when the player is partway along it.
-    for (let k = 0; k < 2; k++) {
-      const i = 2 * ((transfers + k) % 2);
+    for (let k = 0; k < railPairs.length; k++) {
+      const i = railPairs[(transfers + k) % railPairs.length];
+      if (offsets[i] !== offsets[i + 1]) continue;
       const left = route[i],
         right = route[i + 1];
       if (paid[i] || paths[i + 1].length || paths[i].length + 3 >= left.length)
@@ -851,6 +930,7 @@ export function townGrid(c: GameCtx, look: Look): Scene {
         owner[next] !== -1 ||
         scars[next] >= 0 ||
         next === span ||
+        !fits(i, next) ||
         !adjacent(last(left), right[0])
       )
         continue;
@@ -903,14 +983,7 @@ export function townGrid(c: GameCtx, look: Look): Scene {
     }
     if ((freeze -= dt) > 0) return;
     race(dt);
-    if (
-      !duel &&
-      rank > 0 &&
-      !repair &&
-      bridge < 0 &&
-      !offsets[0] &&
-      (rail -= dt) <= 0
-    ) {
+    if (!duel && rank > 0 && !repair && bridge < 0 && (rail -= dt) <= 0) {
       rail = 3;
       moveHouse();
     }
@@ -1085,7 +1158,8 @@ export function townGrid(c: GameCtx, look: Look): Scene {
                   : "#203957",
       );
       if (h === -1 && e < 0 && !scar && !dark) {
-        for (let i = 0; i < lines && offsets[i]; i++) {
+        for (let i = 0; i < lines; i++) {
+          if (!offsets[i]) continue;
           if (route[i][0] + offsets[i] === j) {
             const d = offsets[i];
             text(
@@ -1100,6 +1174,10 @@ export function townGrid(c: GameCtx, look: Look): Scene {
         }
       }
       if (h === -2 && j !== decoy) {
+        if (wait > 0) {
+          plate(g, x, y, u * 0.85, u * 0.82, "#385844", 10);
+          plate(g, x, y, u * 0.38, u * 0.4, "#ffe296", 5);
+        }
         if ((chapter + board + j) % 2 === 0) {
           plate(g, x, y + u * 0.32, u * 0.58, u * 0.12, "#0a2030", 9);
           plate(g, x, y + u * 0.17, u * 0.14, u * 0.3, "#b58150", 4);
@@ -1118,7 +1196,15 @@ export function townGrid(c: GameCtx, look: Look): Scene {
         }
         plate(g, x, y + 4, u * 0.6, u * 0.45, "#6e8799", 4);
         plate(g, x, y - u * 0.19, u * 0.74, u * 0.17, "#ad795d", 3);
-        plate(g, x, y + u * 0.12, u * 0.17, u * 0.25, ink, 3);
+        plate(
+          g,
+          x,
+          y + u * 0.12,
+          u * 0.17,
+          u * 0.25,
+          wait > 0 ? "#ffdd90" : ink,
+          3,
+        );
         continue;
       }
       if (e >= 0 || j === decoy) {
@@ -1198,10 +1284,10 @@ export function townGrid(c: GameCtx, look: Look): Scene {
           );
         continue;
       }
-      if (j === bridge || j === span) {
+      if (fixedDeck[j] || j === span) {
         plate(g, x, y, u * 0.88, u * 0.88, "#0c2031");
-        const horizontal = (j === bridge ? axis : spanAxis) === 1;
-        if (j === bridge && broken) {
+        const horizontal = (fixedDeck[j] ? axis : spanAxis) === 1;
+        if (fixedDeck[j] && (broken || bridgeLatched)) {
           g.save();
           g.translate(x, y);
           if (!horizontal) g.rotate(Math.PI / 2);
@@ -1424,26 +1510,28 @@ export function townGrid(c: GameCtx, look: Look): Scene {
         power[groups[top]],
       );
     }
-    if (bridge >= 0 && upper === 0) {
-      const x = X(bridge),
-        y = Y(bridge);
-      plate(
-        g,
-        x,
-        y,
-        axis === 1 ? u * 0.72 : u * 0.32,
-        axis === 1 ? u * 0.32 : u * 0.72,
-        ink,
-      );
-      plate(
-        g,
-        x,
-        y,
-        axis === 1 ? u * 0.76 : 9,
-        axis === 1 ? 9 : u * 0.76,
-        power[groups[0]],
-      );
-    }
+    if (bridge >= 0 && upper === 0)
+      for (const j of edge) {
+        if (!raisedCable[j]) continue;
+        const x = X(j),
+          y = Y(j);
+        plate(
+          g,
+          x,
+          y,
+          axis === 1 ? u * 0.72 : u * 0.32,
+          axis === 1 ? u * 0.32 : u * 0.72,
+          ink,
+        );
+        plate(
+          g,
+          x,
+          y,
+          axis === 1 ? u * 0.76 : 9,
+          axis === 1 ? 9 : u * 0.76,
+          power[groups[0]],
+        );
+      }
     if (collapse > 0) {
       const f = 1 - collapse / 0.64;
       g.save();
@@ -1757,12 +1845,14 @@ export function townGrid(c: GameCtx, look: Look): Scene {
       needed,
       words: words.map((w) => w.es),
       groups,
-      ends: [...ends],
-      owners: [...owner],
+      ends: [...ends.slice(0, N)],
+      owners: [...owner.slice(0, N)],
       paid: [...paid],
       route,
       paths,
       bridge,
+      bridgeLatched,
+      bridgeCells: edge.filter((j) => fixedDeck[j]),
       lamp,
       armed,
       spent,
@@ -1797,7 +1887,7 @@ export function townGrid(c: GameCtx, look: Look): Scene {
       locked: edge.filter(locked),
       crew,
       travel,
-      scars: [...scars],
+      scars: [...scars.slice(0, N)],
       wait,
       live,
       chain,

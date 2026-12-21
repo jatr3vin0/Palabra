@@ -405,23 +405,23 @@ Each row refers to the batch size and original item number in the owner’s thre
 | 225 | 1 | Core found | Tested · Every wire and lane must fill its street before the board can advance. Clean and risk scenarios check coverage. |
 | 225 | 2 | Core found | Tested · Retract to a previous cell and re-route. Fault tests check both paths after a short. |
 | 225 | 3 | Core found | Tested · Tree and building obstacles occupy blocked streets. A named bridge and blue underpass cross the river. |
-| 225 | 4 | Not located | Tested · Every town offers a fixed or portable bridge. Tap Puente to hear the lamp word. Its wire can cross an existing cable or cool a route. A different wire consumes the deck and forces a reroute. Three clean connections still award a spare. |
-| 225 | 5 | Partial | Adapted · In towns 3 and 6 every Spanish label with at least seven characters needs two lanes. Shorter labels always use one. Compact grids use four roads that turn around the town square. The eight-wire finale uses the river plan. |
+| 225 | 4 | Not located | Tested · Every town offers a fixed or portable bridge. Tap Puente to hear the lamp word. Its wire can cross an existing cable or cool a route. A different wire consumes a portable deck or drops the fixed bridge planks. Three clean connections award a spare only on streets without a fixed bridge. |
+| 225 | 5 | Partial | Every label with seven or more Spanish letters needs two occupied lanes in every town. Shorter labels use one. Small river layouts expand only when their cables need the space. |
 | 225 | 6 | Core found | Tested · Forced an overload and checked cable release without duplicate credit. Family-specific thresholds still need human balancing. |
 | 225 | 7 | Core found | Tested · Live moving houses from level 4. Two rails move on a partly wired board. Rail probe catches the moving target and finishes all four. |
 | 225 | 8 | Core found | Tested · Decoy in the repair town cost one life. A correct repair recovered the word. |
 | 225 | 9 | Core found | Tested · Fault tests approach a valve against its arrow and verify the spoken direction. |
 | 225 | 10 | Partial | Tested · Edge-first locks, recovery voice and a full flood. Risk tests check life and grade independently. |
-| 225 | 11 | Partial | Adapted · Three new connections without a cut flash the houses and earn a bridge. A test uses the earned crossing in each level and removes it without losing the other cable. |
+| 225 | 11 | Partial | Adapted · Three new connections without a cut flash the houses and earn a token on river boards or a bridge on streets without one. A test uses the earned crossing in each level and removes it without losing the other cable. |
 | 225 | 12 | Core found | Town 4 swaps two feeds. Compare the colors and dot counts to find them. Rewire those two first for three extra coins, then trace the healthy lines. Only physical connections earn lesson credit. |
-| 225 | 13 | Not located | Tested · Two touch IDs move distinct paths on levels 6–10. Both must finish before release for the combo. Physical thumb test pending. |
+| 225 | 13 | Not located | Two touches move distinct paths on levels 6–10. Both must finish before the first release for the combo. Trusted browser touch input passed in both device orientations. Physical phone testing remains open. |
 | 225 | 14 | Partial | Tested · Food, animals and home use red, green and blue. The river lead stays blue and other topics use gold. Changing families while hot drops the limit from four bars to three. The meter shows the projected load. Wait to cool or repair a tripped cable without duplicate credit. |
-| 225 | 15 | Partial | Tested · Level 10 final town requires eight circuits on 81 tiles with two decks, a lamp sequence and a guardian. Also tested with five words. |
+| 225 | 15 | Partial | The 9×9 finale uses eight circuits and one two-deck bridge sized for its two cables. Three clean connections earn a bonus but do not create a second bridge. Finished circuits light the streets in spoken-word order before the guardian. |
 | 150 | 1 | Partial | Tested · Illegal crossings break both circuits without marking a word wrong. The short probe repairs the damage. |
 | 150 | 2 | Not located | Tested · Water climbs one row at a time with three spoken warnings. At half height, open cells on the active route show its picture or a translation for words without art. Completing the grid drains the board. Overflow takes one life through hazard damage and preserves Spanish credit. |
 | 150 | 3 | Partial | Tested · Named moving endpoints and a travelling cart. Rail probes preserve an active wire and catch the house. |
-| 150 | 4 | Not located | Tested · The portable deck breaks on a wrong cable. The river deck rejects a wrong approach with falling planks. Its named upper cable or the blue underpass can repair it, keeping the town solvable. |
-| 150 | 5 | Partial | Adapted · Long leads reserve two squares at each step on heavy boards. Compared one-lane and two-lane packs across all levels and checked releasing and repairing both lanes. |
+| 150 | 4 | Not located | The upper deck admits only the named cable, then folds after it passes. Its installed cable hangs over the blue underpass. A wrong approach drops the planks. A cut cable can reopen its own deck by returning to its source. |
+| 150 | 5 | Partial | Wide cables occupy both neighboring lanes at every step and cannot enter paths with the second lane obstructed. Both lanes release when rewound or cut. River crossings support every combination of the two cable widths. |
 | 150 | 6 | Partial | Adapted · Undo costs time. From town three onward tap the damaged picture or translation the crew calls. A wrong address costs one life and repeats the word. The van clears one mark at a time. Super still clears the district. |
 | 150 | 7 | Partial | Tested · A clean town plays its words in circuit order while the pilgrim travels the lit lines. Test checks ordered speech requests, not human comprehension. |
 | 150 | 8 | Partial | Tested · Directional gates, buildings and blue river. Fault test verifies wrong-way refusal and spoken cue. |

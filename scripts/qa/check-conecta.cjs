@@ -21,15 +21,28 @@ async function scenario({ level, mode }) {
       throw Error("missing category fixture: " + pack.map((w) => w.es));
     q.closeAll();
   }
-  if (["narrow", "thick", "faults", "crew"].includes(mode)) {
+  if (
+    [
+      "narrow",
+      "thick",
+      "faults",
+      "crew",
+      "rail",
+      "mixedRail",
+      "portable",
+      "cross",
+    ].includes(mode)
+  ) {
     q.play("conecta", [], undefined, level);
     const words = q.session().pool();
     const long = words.filter((w) => w.es.length >= 7);
     const short = words.filter((w) => w.es.length < 7);
     pack =
-      mode === "faults"
-        ? [...long.slice(0, 2), ...short.slice(0, 3)]
-        : (mode === "thick" ? long : short).slice(0, 5);
+      mode === "mixedRail"
+        ? [...long.slice(0, 1), ...short.slice(0, 4)]
+        : mode === "faults"
+          ? [...long.slice(0, 2), ...short.slice(0, 3)]
+          : (mode === "thick" ? long : short).slice(0, 5);
     if (pack.length !== 5)
       throw Error("width fixture " + long.length + " / " + short.length);
     q.closeAll();
@@ -100,6 +113,8 @@ async function scenario({ level, mode }) {
     check(fn(), "timeout");
   }
   function fire(type, j, id = 1) {
+    const n = d().n,
+      u = 640 / n;
     const x = j === -2 ? 575 : j < 0 ? 120 : 40 + ((j % n) + 0.5) * u,
       y = j === -2 ? 951 : j < 0 ? 207 : 260 + (Math.floor(j / n) + 0.5) * u;
     const clientX = box.x + (x * box.width) / 720,
@@ -152,10 +167,12 @@ async function scenario({ level, mode }) {
   // Search only empty neighboring streets to reach a fault from the outside.
   function approach(v, from, goal, accept) {
     const q = [[from]],
-      seen = new Set([from]);
+      seen = new Set([from]),
+      offset = v.offsets[v.ends[from]] || 0;
     while (q.length) {
       const a = q.shift(),
         k = a.at(-1);
+      const n = v.n;
       for (const j of [k + 1, k - 1, k - n, k + n]) {
         if (
           j < 0 ||
@@ -172,10 +189,23 @@ async function scenario({ level, mode }) {
           v.owners[j] !== -1 ||
           v.ends[j] >= 0 ||
           j === v.river ||
-          j === v.bridge ||
+          v.bridgeCells.includes(j) ||
           v.gates.some(([gate]) => gate === j)
         )
           continue;
+        if (offset) {
+          const second = j + offset;
+          if (
+            Math.abs((second % n) - (j % n)) +
+              Math.abs(Math.floor(second / n) - Math.floor(j / n)) !==
+              1 ||
+            v.owners[second] !== -1 ||
+            v.ends[second] >= 0 ||
+            a.includes(second) ||
+            a.includes(j - offset)
+          )
+            continue;
+        }
         q.push(a.concat(j));
         seen.add(j);
       }
@@ -348,15 +378,24 @@ async function scenario({ level, mode }) {
     until(() => d().board === 4);
     const v = d();
     check(v.decoy >= 0, "decoy");
-    tap(v.route[0][0]);
-    tap(v.decoy);
+    const choices = v.route.map((path) =>
+      path.findIndex(
+        (j) =>
+          Math.abs((j % v.n) - (v.decoy % v.n)) +
+            Math.abs(Math.floor(j / v.n) - Math.floor(v.decoy / v.n)) ===
+          1,
+      ),
+    );
+    const lead = choices.findIndex((index) => index >= 0);
+    check(lead >= 0, "reachable decoy");
+    drag([...v.route[lead].slice(0, choices[lead] + 1), v.decoy]);
     check(
-      c.wrong === 1 && c.lives === 2 && c.progress === 12 && !d().paid[0],
+      c.wrong === 1 && c.lives === 2 && c.progress === 12 && !d().paid[lead],
       "decoy penalty",
     );
     snap("decoy");
-    wire(0);
-    check(c.correct === 13 && c.progress === 13 && d().paid[0], "recover");
+    wire(lead);
+    check(c.correct === 13 && c.progress === 13 && d().paid[lead], "recover");
     return { shots, progress: c.progress, wrong: c.wrong, overload: true };
   }
   if (mode === "snap") {
@@ -383,52 +422,56 @@ async function scenario({ level, mode }) {
     return { shots, progress: c.progress };
   }
   if (mode === "portable" || mode === "cross") {
-    if (mode === "portable") {
-      for (let i = 0; i < 4; i++) wire(i);
-      until(() => d().board === 2);
-    }
     const v = d();
-    check(v.spare === Number(mode === "portable"), "spare earned");
-    for (let i = 0; i < 4; i++) {
-      const a = v.route[i],
-        fake = { ...v, owners: v.owners.slice() };
-      for (const tile of a) fake.owners[tile] = i;
-      for (let h = 0; h < 4; h++)
-        if (h !== i && (mode !== "cross" || h === v.lamp)) {
-          for (let k = 1; k + 1 < a.length; k++) {
-            const j = a[k],
-              step = j - a[k - 1];
-            if (a[k + 1] - j !== step || j === v.bridge || j === v.river)
-              continue;
-            const path = approach(
-              fake,
-              v.route[h][0],
-              j,
-              (prev) => Math.abs(j - prev) !== Math.abs(step),
-            );
-            if (!path) continue;
+    check(!v.spare && v.bridge < 0, "street with no built-in bridge");
+    for (let h = 0; h < 4; h++) {
+      if (mode === "cross" && h !== v.lamp) continue;
+      for (let i = 0; i < 4; i++) {
+        if (i === h) continue;
+        const a = v.route[i],
+          fake = { ...v, owners: v.owners.slice() };
+        if (mode === "portable") {
+          for (let k = 0; k < 4; k++)
+            if (k !== h) for (const j of v.route[k]) fake.owners[j] = k;
+        } else for (const j of a) fake.owners[j] = i;
+        for (let k = 1; k + 1 < a.length; k++) {
+          const j = a[k],
+            step = a[k + 1] - j;
+          if (j - a[k - 1] !== step) continue;
+          const path = approach(
+            fake,
+            v.route[h][0],
+            j,
+            (prev) => Math.abs(j - prev) !== Math.abs(step),
+          );
+          if (!path) continue;
+          if (mode === "portable") {
+            for (let k = 0; k < 4; k++) if (k !== h) wire(k);
+            check(d().spare === 1, "spare earned without leaving town");
+          } else {
             wire(i);
-            if (mode === "cross") tap(-2);
-            drag(path);
-            check(
-              d().span === j &&
-                d().owners[j] === i &&
-                d().paths[h].includes(j) &&
-                !d().spare,
-              "second crossing",
-            );
-            if (mode === "cross") check(d().spent && !d().armed, "cross spent");
-            snap("spare");
-            tap(path.at(-2));
-            check(
-              d().span === -1 && d().needed === v.needed && d().owners[j] === i,
-              "spare release",
-            );
-            return { shots, portable: true, progress: c.progress };
+            tap(-2);
           }
+          drag(path);
+          check(
+            d().span === j &&
+              d().owners[j] === i &&
+              d().paths[h].includes(j) &&
+              !d().spare,
+            "crossing",
+          );
+          if (mode === "cross") check(d().spent && !d().armed, "cross spent");
+          snap("spare");
+          tap(path.at(-2));
+          check(
+            d().span === -1 && d().needed === v.needed && d().owners[j] === i,
+            "spare release",
+          );
+          return { shots, portable: true, progress: c.progress };
         }
+      }
     }
-    throw Error("No legal second crossing on level " + level);
+    throw Error("No legal optional crossing on level " + level);
   }
   if (mode === "crew") {
     for (let board = 1; board <= 2; board++) {
@@ -577,6 +620,19 @@ async function scenario({ level, mode }) {
       "faults are not lesson errors",
     );
     return { shots, progress: c.progress, flags };
+  }
+  if (mode === "mixedRail") {
+    const before = d();
+    check(before.offsets.some(Boolean), "mixed rail with a wide route");
+    until(() => d().transfers > 0);
+    const a = d();
+    check(
+      !a.offsets[a.train] && !a.offsets[a.train + 1],
+      "both sides retain their width",
+    );
+    for (let i = 0; i < a.lines; i++) wire(i);
+    check(d().wait > 0 && c.progress === 4, "mixed rail full grid");
+    return { shots, transfers: d().transfers, progress: c.progress };
   }
   if (mode === "rail") {
     const before = d(),
@@ -740,9 +796,19 @@ async function scenario({ level, mode }) {
     check(d().words.includes(heard.at(-1)), "repair voice");
     until(() => c.lives === 2);
     check(!c.wrong && !c.progress, "flood did not grade");
-    const a = d().route;
-    tap(a[1][0]);
-    tap(a[0].at(-1));
+    const map = d();
+    let wrongRoute;
+    for (let i = 0; i < map.lines && !wrongRoute; i++)
+      for (let j = 0; j < map.lines && !wrongRoute; j++)
+        if (i !== j)
+          wrongRoute = approach(
+            map,
+            map.route[i][0],
+            map.route[j].at(-1),
+            () => true,
+          );
+    check(wrongRoute, "reachable wrong endpoint");
+    drag(wrongRoute);
     check(c.lives === 1 && c.wrong === 1 && !c.progress, "wrong endpoint");
   }
   let towns = 0,
@@ -768,20 +834,24 @@ async function scenario({ level, mode }) {
     const used = new Set();
     for (let i = 0; i < v.lines; i++)
       for (const j of v.route[i]) {
-        check(!used.has(j) || j === v.bridge, "unique");
+        check(!used.has(j) || v.bridgeCells.includes(j), "unique");
         used.add(j);
         if (v.offsets[i]) {
-          check(!used.has(j + v.offsets[i]), "reserved lane");
+          check(
+            !used.has(j + v.offsets[i]) ||
+              v.bridgeCells.includes(j + v.offsets[i]),
+            "reserved lane",
+          );
           used.add(j + v.offsets[i]);
         }
       }
     check(
-      used.size + v.owners.filter((x) => x === -2).length === n * n,
+      used.size + v.owners.filter((x) => x === -2).length === v.n * v.n,
       "cover",
     );
     if (v.lines === 8)
       check(
-        n === 9 && v.bridge >= 0 && (mode !== "small" || v.split),
+        v.n === 9 && v.bridge >= 0 && (mode !== "small" || v.split),
         "finale",
       );
     if (v.split) {
@@ -871,23 +941,34 @@ async function scenario({ level, mode }) {
         }
       }
       const thick =
-        (towns === 3 || towns === 6) && v.lines === 4 && v.words[i].length >= 7;
+        (v.words[i].normalize("NFC").match(/\p{L}/gu)?.length ?? 0) >= 7;
       check(!!v.offsets[i] === thick, "width follows spelling");
       if (v.offsets[i]) {
         wide++;
-        for (const j of v.route[i])
-          check(d().owners[j + v.offsets[i]] === i, "width");
+        for (const j of v.route[i]) {
+          const side = j + v.offsets[i];
+          check(
+            (i === 0 && v.bridgeCells.includes(side)) || d().owners[side] === i,
+            "width",
+          );
+        }
         snap("trunk");
       }
     }
     if (v.bridge >= 0) {
       decks++;
-      check(d().owners[v.bridge] === 1 && d().upper === 0, "both decks");
+      check(
+        v.bridgeCells.every((j) => d().owners[j] === 1) &&
+          d().upper === 0 &&
+          d().bridgeLatched &&
+          d().span < 0,
+        "both decks",
+      );
       snap("decks" + towns);
     }
     check(d().count === v.needed && d().wait > 0, "completion");
     if (!d().cut) {
-      check(d().spare === 1, "bonus");
+      check(d().spare === Number(v.bridge < 0), "district bridge limit");
       until(() => d().parade === v.lines - 1);
       check(
         heard.slice(-v.lines).join() === v.words.slice(0, v.lines).join(),
@@ -904,7 +985,7 @@ async function scenario({ level, mode }) {
       c.wrong === Number(hazards) &&
       decks >= 2 &&
       (mode !== "narrow" || wide === 0) &&
-      (mode !== "thick" || wide === (level === 10 ? 4 : 8)),
+      (mode !== "thick" || wide === c.goal),
     "clear",
   );
   until(() => s.encounter());
@@ -922,18 +1003,30 @@ async function scenario({ level, mode }) {
   };
 }
 (async () => {
+  const completed = process.env.RESUME
+    ? new Set(
+        fs
+          .readFileSync(process.env.RESUME, "utf8")
+          .trim()
+          .split("\n")
+          .filter(Boolean)
+          .map((line) => JSON.parse(line))
+          .map((x) => [x.browser, x.mode, x.level].join("/")),
+      )
+    : new Set();
   for (const lib of [chromium, webkit]) {
-    const b = await lib.launch();
-    try {
-      for (const mode of (
-        process.env.MODES ||
-        "festival,tide,voltage,cool,risk,clean,duo,race,detour,late,block,narrow,thick,crew,small,faults,rail,load,portable,lamp,snap,cross"
-      ).split(",")) {
+    if (process.env.BROWSER && process.env.BROWSER !== lib.name()) continue;
+    for (const mode of (
+      process.env.MODES ||
+      "festival,tide,voltage,cool,risk,clean,duo,race,detour,late,block,narrow,thick,crew,small,faults,rail,mixedRail,load,portable,lamp,snap,cross"
+    ).split(",")) {
+      const b = await lib.launch();
+      try {
         for (
           let level =
             mode === "small"
               ? 10
-              : mode === "rail"
+              : mode === "rail" || mode === "mixedRail"
                 ? 4
                 : mode === "duo"
                   ? 6
@@ -941,6 +1034,7 @@ async function scenario({ level, mode }) {
           level <= (mode === "festival" ? 1 : 10);
           level++
         ) {
+          if (completed.has([lib.name(), mode, level].join("/"))) continue;
           // The caravan festival persists its countdown across sessions. A new
           // context isolates the unassisted cases while keeping power tests real.
           const p = await b.newPage({
@@ -981,9 +1075,9 @@ async function scenario({ level, mode }) {
             JSON.stringify({ browser: lib.name(), level, mode, ...result }),
           );
         }
+      } finally {
+        await b.close();
       }
-    } finally {
-      await b.close();
     }
   }
 })().catch((e) => {

@@ -2,10 +2,10 @@
 import { circuitPlan } from "../../src/quest/games/circuitPlan";
 import { strict as assert } from "node:assert";
 let plans = 0;
-for (const [chapter, n] of [5, 6, 5, 6, 7, 6, 7, 8, 7, 9].entries()) {
+for (const [chapter, baseSize] of [5, 6, 5, 6, 7, 6, 7, 8, 7, 9].entries()) {
   for (let board = 1; board <= (chapter === 9 ? 6 : 7); board++) {
     const finale = board === 6 && chapter === 9;
-    for (let mask = 0; mask < 16; mask++) {
+    for (let mask = 0; mask < (finale ? 256 : 16); mask++) {
       const words = Array.from({ length: finale ? 8 : 4 }, (_, i) => ({
         es: mask & (1 << i) ? "mariposa" : "sol",
         id: String(i),
@@ -13,8 +13,8 @@ for (const [chapter, n] of [5, 6, 5, 6, 7, 6, 7, 8, 7, 9].entries()) {
         cat: "",
         en: "",
       }));
-      const { route, walls, crossing, offsets } = circuitPlan(
-        n,
+      const { n, route, walls, crossing, offsets, bridgeCells } = circuitPlan(
+        baseSize,
         chapter,
         board,
         words,
@@ -28,10 +28,9 @@ for (const [chapter, n] of [5, 6, 5, 6, 7, 6, 7, 8, 7, 9].entries()) {
       for (const j of walls) occupied[j]++;
       for (const [i, a] of route.entries()) {
         assert.ok(a.length >= 3);
-        const heavy = !finale && (board === 3 || board === 6);
         assert.equal(
           Boolean(offsets[i]),
-          heavy && words[i].es === "mariposa",
+          words[i].es === "mariposa",
           `chapter ${chapter + 1} town ${board} mask ${mask} wire ${i} ${words[i].es}`,
         );
         for (const [k, j] of a.entries()) {
@@ -47,8 +46,12 @@ for (const [chapter, n] of [5, 6, 5, 6, 7, 6, 7, 8, 7, 9].entries()) {
         }
       }
       for (const [j, h] of occupied.entries())
-        assert.equal(h, j === crossing ? 2 : 1);
+        assert.equal(h, bridgeCells.includes(j) ? 2 : 1);
       if (crossing >= 0) {
+        assert.equal(
+          bridgeCells.length,
+          (offsets[0] ? 2 : 1) * (offsets[1] ? 2 : 1),
+        );
         const axes = route
           .slice(0, 2)
           .map((a) => Math.abs(crossing - a[a.indexOf(crossing) - 1]));

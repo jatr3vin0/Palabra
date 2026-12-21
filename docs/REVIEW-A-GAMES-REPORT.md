@@ -1413,3 +1413,33 @@ The completion bot won 6/6 in 80 seconds with no page errors. Desktop Chromium a
 The first armored hit exposes the crack, shows Otra vez and plays a softer, breathy version of the existing recording. One match emits one cue even when several anchors crack. The second hit breaks them. The crack action gives no Spanish credit and still exposes the damaged bubble’s catch hazard. No new spoken lines.
 
 All 254 focused browser cases passed, including 20 first-crack and second-hit tests in Chromium and WebKit. Twenty seeded campaign runs passed. Desktop Chromium and both phone-sized WebKit orientations played the derived buffer with the original duration and one quarter of the original signal energy. Human pronunciation and perceived whisper quality remain open.
+
+## Conecta · cable width and single-use river bridge
+
+A label with at least seven Spanish letters uses two adjacent cells on each step across all towns. Bridge towns size their streets around both cable widths, including the full two-by-two deck when both cables are wide. Some early river towns grow when their words need more room. The 9×9 finale has eight circuits and a single bridge. The named upper cable passes once before the deck folds and leaves that cable over the blue underpass. Wrong cable approaches break the planks. Returning to the authorized source can reopen the crossing after a cut so a damaged run stays solvable. No new spoken lines.
+
+The rail update transfers compatible street boundaries without pinching a wide wire. Starting another wire no longer shortens the existing protection after flood damage. The model verified 1,344 layouts. All 256 finale width combinations fit with the required coverage and one bridge. Trusted two-contact input completed both routes and awarded the pair bonus in portrait and landscape Chromium. Physical phone testing remains open.
+
+All 402 unique Chromium and WebKit cases and 20 landscape campaign runs passed. Two WebKit page-load timeouts in the long batch interrupted the run before a scenario started. The remaining cases passed in fresh processes, and the runner now starts a new browser for each mode.
+
+### Remaining historical upgrades · 21 December
+
+The closeout started with 28 partial implementation items. The changes above resolve 13 implementation items, counting equivalent requests under both original list numbers. Pronunciation, timing acceptance and the final 55-game regression still apply to the updated collection.
+
+| Game | Partial items outstanding | Work outstanding |
+| --- | ---: | --- |
+| Aventura | 2 | Spanish finish countdown and a distinct double-stomp effect |
+| Deletrea | 1 | Audio for the remaining syllable chunks |
+| Frases | 3 | Sabotage before execution, real time cost for listening again, and the split-screen sentence duel |
+| Bandejas | 2 | One two-minute day budget and a customer reputation consequence for spoiled goods |
+| Bloques | 2 | A signature technique for every piece and directional treasure excavation clues |
+| Columnas | 1 | Distinct spoken colors survive rapid cascades |
+| Píldoras | 1 | Virus movement independent of capsule placement |
+| Gemas | 1 | Crash call reliably begins before a fast landing |
+| Comando | 2 | Rescued allies warn of off-screen threats and point to the actual threat bearing |
+
+Frases microphone recognition, Parejas sharing and Conecta multitouch are separate physical-phone checks. The Bandejas wrong-delivery life penalty follows the explicit learning contract and remains a recorded conflict with the earlier suggestion.
+
+### Voice evidence still outstanding
+
+The standalone arcade audit matched all 1,073 referenced clips to the embedded recordings. The repository's current pronunciation ledger records a verified status for 214 of those lines and a fallback status for five. The other 854 have no corresponding entry in that ledger. This is a coverage finding. Those 854 recordings still need verification through the project's speech pipeline or a fresh listening review.
