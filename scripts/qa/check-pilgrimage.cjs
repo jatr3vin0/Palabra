@@ -28,6 +28,7 @@ modules["./finales"] = compile("finales");
 const { journey, chapters, relicRule } = compile("pilgrimage"),
   { trial } = compile("trials");
 const { outline } = (modules["./effigy"] = compile("effigy"));
+modules["./despairAssault"] = compile("despairAssault");
 const { assault } = compile("assault");
 let seed = 43;
 const next = () =>
@@ -189,3 +190,20 @@ assert.equal(places.size, 550);
 console.log(
   "PASS 150 guardian outlines and sampled attacks, 55 final silhouettes and phase patterns, 55 final arena and gift pairings, 550 place and power assignments",
 );
+
+const despair = assault(journey("barriles", routes.barriles, 10));
+despair.update(1.46 + 0.475, 360, 700, 0);
+assert(despair.cast(null, 360, 654, 0), "the loading rail drops a counterweight in its column");
+assert(!despair.cast(null, 233, 654, 0), "the neighboring aisle stays open");
+despair.reset();
+despair.update(1.28 + 0.54, 360, 700, 1);
+assert(despair.cast(null, 360, 605, 1), "the rollers cross the upper deck");
+assert(despair.cast(null, 360, 806, 1), "the rollers cross the lower deck");
+assert(!despair.cast(null, 360, 705, 1), "the passage between rollers stays clear");
+despair.reset();
+despair.update(1.56 + 0.64, 360, 700, 2);
+assert(despair.cast(null, 360, 645, 2), "the portcullis strike reaches the gold-step lane");
+for (let y = 500; y <= 890; y += 10) {
+  assert(!despair.cast(null, 487, y, 2), "the marked portcullis opening stays clear");
+}
+console.log("PASS Barriles counterweights, two roller decks and a safe portcullis aisle");

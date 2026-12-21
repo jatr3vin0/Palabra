@@ -379,3 +379,6 @@ Aventura now marks the takeoff and landing lips on all 114 crossings. Moving sha
 
 
 Bloques has ten workshop contracts driven by actual placements and correct Spanish deliveries. Its last chamber uses three physical seals under a rising wall and changing gravity. A blocked drag keeps the current piece active, and a cancelled touch keeps the delivery open. The optional game modes retain their own objectives.
+
+
+Vigas y Barriles telegraphs reversing barrels and fire lunges. During the rescue, each deck has a marked source and roller type. The detours keep the existing exit jumps and collapsing-deck timer. Gigante Desesperación has its own counterweights, opposing rollers and portcullis attack. Its learning quota and three gold objectives still drive progression.

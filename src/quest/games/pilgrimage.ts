@@ -651,6 +651,7 @@ export function journey(id: LessonId, route: number, level: number) {
   const power = relic + " " + blessings[gift];
   const moves = final ? [a, b, d] : [paths[id][level - 1]];
   return {
+    id,
     slot,
     family,
     organ,

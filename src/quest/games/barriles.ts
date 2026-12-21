@@ -56,6 +56,7 @@ export const barriles: GameDef = mission({
       "#f5b73a",
     ];
     const steel = ["#f88b38", "#43ccb9", "#74bfff", "#ed687a"];
+    const topRollers = [8, 4, 1, 9];
     const P = {
       x: 215,
       L: 0,
@@ -136,6 +137,7 @@ export const barriles: GameDef = mission({
       returning = false,
       impact = "",
       impactTime = 0,
+      warningId = 0,
       prizeGlow = 0,
       brake = 0,
       brace = 0,
@@ -154,6 +156,7 @@ export const barriles: GameDef = mission({
       drop: 0,
       aim: 0,
       spent: false,
+      fuse: 0,
     });
     const drums = Array.from({ length: 22 }, drum);
     const flames = Array.from({ length: 6 }, (_, i) => ({
@@ -166,6 +169,12 @@ export const barriles: GameDef = mission({
       role: i,
       timer: 0,
       loot: 0,
+      warning: 0,
+      voiceWait: 0,
+      alert: 0,
+      lunge: 0,
+      recover: 0,
+      direction: 1,
     }));
     const quota = () => Math.ceil((ctx.goal * (stage + 1)) / 4);
     const liftStage = () => stage >= 2;
@@ -366,6 +375,7 @@ export const barriles: GameDef = mission({
         drop: 0,
         aim: clamp(P.x, 85, 635),
         spent: false,
+        fuse: 0,
       });
     }
     function kindle(i: number, x: number, L: number) {
@@ -380,6 +390,10 @@ export const barriles: GameDef = mission({
         target: L,
         timer: 0,
         loot: 0,
+        warning: 0,
+        voiceWait: 0,
+        lunge: 0,
+        recover: 0,
       });
     }
     function surge() {
@@ -420,6 +434,8 @@ export const barriles: GameDef = mission({
       ctx.sfx("flip");
       ctx.fx.burst(loose[P.L], playerY() - 60, "#82ffe7", 30);
     }
+    const pace = () =>
+      (tool === 1 ? 226 : tool === 2 ? 396 : carrying ? 190 : 315) - kitBag.size * 11;
     function move(dt: number) {
       let x = Number(ctx.held("right")) - Number(ctx.held("left")),
         up = ctx.held("up"),
@@ -488,17 +504,23 @@ export const barriles: GameDef = mission({
             up = rising;
             down = !rising;
           }
-          if (escape && Math.abs(tx - P.x) < 68) jump();
-          if (!up && !down && !escape && P.inv < 0.18 && anchored()) {
+          if (escape && P.L > 0 && Math.abs(tx - P.x) < 68) jump();
+          if (!up && !down && P.inv < 0.18 && anchored()) {
             for (const b of drums)
-              if (b.on && b.L === P.L && b.drop <= 0) {
-                const v = speed(b) - x * 307 - belt(P.L);
+              if (b.on && b.L === P.L && !b.drop && !b.fuse) {
+                const v = speed(b) - x * pace() - belt(P.L);
                 const t = (P.x - b.x) / v;
-                if (t >= 0 && t < 0.29 && b.y < 42) jump();
+                if (t >= 0 && t < 0.32) {
+                  const y = b.kind === 4 ? Math.abs(Math.sin((b.age + t) * 5.1)) * 122 : 0;
+                  if (y < 48) jump();
+                }
               }
-            for (const f of flames)
-              if (f.on && !f.loot && f.L === P.L && Math.abs(P.x - f.x) < 76)
-                jump();
+            if (!escape)
+              for (const f of flames)
+                if (f.on && !f.loot && f.L === P.L &&
+                    (f.lunge > 0 || f.warning > 0 && f.warning < 0.19) &&
+                    Math.abs(P.x - f.x) < 123)
+                  jump();
           }
         }
       }
@@ -587,13 +609,10 @@ export const barriles: GameDef = mission({
         }
       }
       if (tool === 2 && anchored()) jump();
-      const pace =
-        (tool === 1 ? 226 : tool === 2 ? 396 : carrying ? 190 : 315) -
-        kitBag.size * 11;
       const slip = Math.abs(P.x - oil[P.L]) < 54 && oil[P.L] > 0 && anchored();
       P.x = clamp(
         P.x +
-          (x * pace +
+          (x * pace() +
             (slip ? P.face * 175 : 0) +
             (anchored() ? belt(P.L) : 0)) *
             dt,
@@ -628,41 +647,58 @@ export const barriles: GameDef = mission({
       ((b.kind === 1 ? 245 : b.kind === 2 ? 114 : 165) +
         stage * 13 +
         rank * 8 +
-        (P.L === 4 ? 25 : 0));
+        (b.L === 4 ? 25 : 0));
+    const launcher = () => escape && exit(P.L) > 360 ? 665 : 55;
     function threats(dt: number) {
       wind -= dt;
       if (wind <= 0) {
         if (!fake) {
           const L = escape ? P.L : 4;
-          launch(next, 55, L, 1);
-          thrown++;
-          ctx.sfx("pop");
-          if (next === 5) kindle(3 + (thrown % 3), 65, L);
+          const spawn = launcher();
+          // The gate stays lit while the runner crosses the mouth of it.
+          if (escape && Math.abs(P.x - spawn) < 115) {
+            wind = 0.28;
+          } else {
+            launch(next, spawn, L, spawn > 360 ? -1 : 1);
+            thrown++;
+            ctx.sfx("pop");
+            if (next === 5) kindle(3 + (thrown % 3), 65, L);
+          }
         }
-        fake = !fake && thrown % 5 === 3 && stage !== 0 && P.L < 4;
-        next =
-          still > 4
-            ? 9
-            : escape
-              ? 8
+        if (wind <= 0) {
+          fake = !escape && !fake && thrown % 5 === 3 && stage !== 0 && P.L < 4;
+          next = escape
+            ? yard.rollers[P.L]
+            : still > 4
+              ? 9
               : P.L === 4
-                ? [8, 4, 1, 9][thrown % 4]
+                ? topRollers[thrown % topRollers.length]
                 : (thrown + course + stage * 2) % 10;
-        wind = fake
-          ? 1.45
-          : Math.max(
-              1.67,
-              4.35 -
-                stage * 0.48 -
-                rank * 0.18 -
-                (still > 4 || P.L === 4 ? 1 : 0),
-            );
+          wind = fake
+            ? 1.45
+            : Math.max(1.67, 4.35 - stage * 0.48 - rank * 0.18 -
+                (still > 4 || P.L === 4 ? 1 : 0));
+        }
       }
       if (wind > 1.15 - dt && wind <= 1.15 && !fake) cue(calls[next], true);
       for (const b of drums)
         if (b.on) {
+          if (escape && b.L > P.L) {
+            b.on = false;
+            continue;
+          }
           b.age += dt;
-          let old = b.x;
+          const old = b.x;
+          if (b.fuse > 0) {
+            b.fuse = Math.max(0, b.fuse - dt);
+            if (!b.fuse) {
+              launch(1, b.x, b.L, -b.d);
+              b.kind = 0;
+              ctx.fx.burst(b.x, ground(b.L, b.x) - 28, "#ff595b", 64);
+              ctx.sfx("pop");
+            }
+            continue;
+          }
           if (b.drop > 0) {
             b.drop = Math.max(0, b.drop - dt * 360);
             b.y = b.drop;
@@ -671,11 +707,12 @@ export const barriles: GameDef = mission({
           b.x += speed(b) * dt;
           b.y = b.kind === 4 ? Math.abs(Math.sin(b.age * 5.1)) * 122 : 0;
           if (!b.spent) {
-            if (b.kind === 8 && b.x >= 331) {
+            if (b.kind === 8 && (b.x - (b.d > 0 ? 331 : 389)) * b.d >= 0) {
               b.spent = true;
-              launch(1, b.x, b.L, -1);
-              b.kind = 0;
-              ctx.fx.burst(b.x, ground(b.L, b.x) - 28, "#ff595b", 46);
+              b.fuse = 0.52;
+              if (P.L === b.L && Math.abs(P.x - b.x) < 180) cue(T.brBomb);
+              ctx.sfx("tick");
+              continue;
             } else if (b.kind === 7 && b.x >= 258) {
               oil[b.L] = b.x;
               b.spent = true;
@@ -757,6 +794,22 @@ export const barriles: GameDef = mission({
       for (const f of flames)
         if (f.on) {
           f.timer -= dt;
+          f.recover = Math.max(0, f.recover - dt);
+          if (f.warning > 0) {
+            if (f.voiceWait > 0) {
+              f.voiceWait = Math.max(0, f.voiceWait - dt);
+              continue;
+            }
+            f.warning = Math.max(0, f.warning - dt);
+            if (!f.warning) f.lunge = 0.29;
+            continue;
+          }
+          const striking = f.lunge > 0;
+          if (striking) {
+            f.lunge = Math.max(0, f.lunge - dt);
+            f.x = clamp(f.x + f.direction * 367 * dt, 35, 685);
+            if (!f.lunge) f.recover = 0.72;
+          }
           if (f.climb) {
             f.climb = Math.min(1, f.climb + dt * 0.96);
             if (f.climb >= 1) {
@@ -782,12 +835,10 @@ export const barriles: GameDef = mission({
               : guard
                 ? lad[Math.min(3, f.L)]
                 : P.x;
-          f.x +=
-            clamp(destination - f.x, -1, 1) *
-            (f.loot ? 129 : 58 + course * 3) *
-            dt;
+          if (!striking)
+            f.x += clamp(destination - f.x, -1, 1) * (f.loot ? 129 : 58 + course * 3) * dt;
           if (
-            seek &&
+            !striking && seek &&
             L !== f.L &&
             Math.abs(destination - f.x) < 4 &&
             f.timer <= 0
@@ -798,6 +849,33 @@ export const barriles: GameDef = mission({
             if (f.loot) cue(L > f.L ? T.brGoing : T.brLeaving);
             else if (L > f.L && Math.abs(P.x - f.x) < 145) cue(T.brUp);
             continue;
+          }
+          if (
+            !f.loot && !striking && !f.recover && !(thief && (carrying || tool)) &&
+            !P.inv && P.L === f.L && P.rung < 0 && P.ride < 0 && P.h < 43 &&
+            Math.abs(f.x - P.x) < 108 && !sheltered()
+          ) {
+            f.direction = P.x < f.x ? -1 : 1;
+            f.warning = 0.46;
+            f.voiceWait = 0.95;
+            const alert = f.alert = ++warningId;
+            label = T.brFire;
+            labelT = 1.35;
+            const release = () => {
+              if (f.alert === alert) f.voiceWait = 0;
+            };
+            // The current word has radio priority. Give it time to finish,
+            // with a bounded pause and a visible cue when audio is absent.
+            (ctx.say as (text: string, ended: () => void, valid: () => boolean,
+              started: () => void, rate: number | undefined, unavailable: () => void) => void)(
+              T.brFire,
+              () => {},
+              () => f.alert === alert && f.on && f.warning > 0.25 && f.L === P.L && !escape,
+              release,
+              undefined,
+              release,
+            );
+            ctx.sfx("tick");
           }
           if (
             P.L !== f.L ||
@@ -824,7 +902,7 @@ export const barriles: GameDef = mission({
           } else if (!f.loot && tool === 1) {
             pay(450);
             f.on = false;
-          } else if (!f.loot && !P.inv) {
+          } else if (!f.loot && striking && !P.inv) {
             hurt(T.brFire);
             f.on = false;
           }
@@ -856,6 +934,8 @@ export const barriles: GameDef = mission({
             P.inv = 1;
             P.h = P.v = 0;
             collapse = collapseTime();
+            wind = 1.23;
+            next = yard.rollers[P.L];
             cue(P.L ? T.brJump : T.brRun, true);
             ctx.sfx("pop");
           } else if (anchored() && !bonus) cueOnceJump();
@@ -922,7 +1002,8 @@ export const barriles: GameDef = mission({
           tool = duration = 0;
           carrying = false;
           wind = 1.55;
-          next = 8;
+          next = yard.rollers[P.L];
+          fake = false;
           cue(T.brFall, true);
           ctx.sfx("pop");
           for (const d of drums) d.on = false;
@@ -1179,6 +1260,11 @@ export const barriles: GameDef = mission({
         kit: [...kitBag],
         door,
         escape,
+        escapeRoller: yard.rollers[P.L],
+        launchX: launcher(),
+        fuses: drums.filter((b) => b.on && b.fuse > 0).map((b) => [b.L, b.x, b.fuse]),
+        hunters: flames.filter((f) => f.on && (f.warning > 0 || f.lunge > 0))
+          .map((f) => [f.L, f.x, f.warning, f.lunge]),
         limit,
         inter,
         lad: [...lad],
@@ -1505,9 +1591,18 @@ export const barriles: GameDef = mission({
             ctx.item(g, q.w, rd.mode, x, y, 42);
             if (near) ring(g, x, y, 54, "#6efcd8");
           }
+        if (escape && wind < 1.23) {
+          const x = launcher(), y = ground(P.L, x) - 36;
+          const glow = 29 + (1.23 - wind) * 11;
+          ring(g, x, y, glow, "#ffbc64", 5);
+          const direction = x > 360 ? -1 : 1;
+          line(g, x, y, x + direction * 88, y, "#ffac72", 4);
+          stamp(direction < 0 ? "←" : "→", x + direction * 64, y - 6, 27, "#ffeac1");
+          stamp(calls[next], x + direction * 97, y - 40, 20, "#ffd396");
+        }
         if (P.rung < 0 && P.ride < 0 && P.inv < 0.35) {
           for (const b of drums) {
-            if (!b.on || b.L !== P.L || b.drop > 0) continue;
+            if (!b.on || b.L !== P.L || b.drop > 0 || b.fuse > 0) continue;
             const ahead = (P.x - b.x) * b.d;
             if (ahead < 47 || ahead > 152) continue;
             const x = P.x - b.d * 52;
@@ -1532,6 +1627,11 @@ export const barriles: GameDef = mission({
             line(g, 9, -16, 9, 16, "#ffda88", 4);
             g.restore();
             if (b.kind === 8) stamp("!", b.x, y, 21);
+            if (b.fuse > 0) {
+              const edge = 30 + (0.52 - b.fuse) * 55;
+              ring(g, b.x, y, edge, "#ff725e", 5);
+              line(g, b.x - edge, y + 15, b.x + edge, y + 15, "#ffaf62", 4);
+            }
             if (b.kind === 5 || b.kind === 1)
               for (let i = 0; i < 5; i++)
                 oval(
@@ -1580,6 +1680,11 @@ export const barriles: GameDef = mission({
             if (f.role === 1)
               line(g, f.x - 18, y - 9, f.x + 18, y - 9, "#93412f", 7);
             g.restore();
+            if (f.warning > 0 || f.lunge > 0) {
+              const hot = f.lunge > 0;
+              ring(g, f.x, y, hot ? 30 : 30 + (0.46 - f.warning) * 30, hot ? "#ff584f" : "#ffd284", 4);
+              line(g, f.x, y + 18, f.x + f.direction * (hot ? f.lunge * 367 : 107), y + 18, "#ffa058", 5);
+            }
             if (f.loot)
               stamp(
                 f.loot === 3 ? "Escalera" : f.loot === 1 ? "Martillo" : "Botas",

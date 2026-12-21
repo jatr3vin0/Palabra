@@ -16,6 +16,7 @@ type GirderRoute = {
   ladders: readonly [number, number, number, number];
   lifts: readonly [number, number];
   exits: readonly [number, number, number, number, number];
+  rollers: readonly [number, number, number, number, number];
   coverRight: number;
   service: number;
   belt: number;
@@ -33,6 +34,7 @@ const routes: readonly GirderRoute[] = [
     ladders: [477, 296, 391, 310],
     lifts: [210, 510],
     exits: [195, 525, 195, 525, 195],
+    rollers: [0, 2, 8, 1, 4],
     coverRight: 21,
     service: 0,
     belt: 32,
@@ -48,6 +50,7 @@ const routes: readonly GirderRoute[] = [
     ladders: [162, 310, 529, 472],
     lifts: [252, 544],
     exits: [156, 480, 557, 221, 126],
+    rollers: [1, 4, 2, 8, 0],
     coverRight: 12,
     service: 1,
     belt: -25,
@@ -63,6 +66,7 @@ const routes: readonly GirderRoute[] = [
     ladders: [551, 490, 195, 164],
     lifts: [175, 459],
     exits: [186, 451, 160, 505, 236],
+    rollers: [2, 0, 4, 1, 8],
     coverRight: 25,
     service: 2,
     belt: 28,
@@ -78,6 +82,7 @@ const routes: readonly GirderRoute[] = [
     ladders: [415, 239, 257, 512],
     lifts: [253, 498],
     exits: [201, 564, 388, 150, 455],
+    rollers: [4, 8, 0, 2, 1],
     coverRight: 22,
     service: 3,
     belt: -35,
@@ -93,6 +98,7 @@ const routes: readonly GirderRoute[] = [
     ladders: [540, 185, 482, 163],
     lifts: [163, 552],
     exits: [174, 462, 135, 390, 563],
+    rollers: [0, 1, 8, 4, 2],
     coverRight: 26,
     service: 0,
     belt: 38,
@@ -108,6 +114,7 @@ const routes: readonly GirderRoute[] = [
     ladders: [162, 540, 173, 494],
     lifts: [190, 497],
     exits: [141, 435, 561, 195, 522],
+    rollers: [2, 8, 4, 0, 1],
     coverRight: 11,
     service: 2,
     belt: -29,
@@ -123,6 +130,7 @@ const routes: readonly GirderRoute[] = [
     ladders: [341, 198, 544, 302],
     lifts: [275, 557],
     exits: [210, 501, 236, 567, 301],
+    rollers: [1, 0, 2, 8, 4],
     coverRight: 29,
     service: 3,
     belt: 41,
@@ -138,6 +146,7 @@ const routes: readonly GirderRoute[] = [
     ladders: [540, 334, 201, 329],
     lifts: [166, 476],
     exits: [152, 545, 290, 147, 554],
+    rollers: [8, 2, 1, 4, 0],
     coverRight: 14,
     service: 1,
     belt: -38,
@@ -153,6 +162,7 @@ const routes: readonly GirderRoute[] = [
     ladders: [201, 477, 542, 175],
     lifts: [234, 550],
     exits: [185, 476, 144, 552, 176],
+    rollers: [4, 1, 0, 2, 8],
     coverRight: 27,
     service: 2,
     belt: 43,
@@ -168,6 +178,7 @@ const routes: readonly GirderRoute[] = [
     ladders: [328, 478, 234, 500],
     lifts: [147, 567],
     exits: [205, 560, 184, 488, 560],
+    rollers: [1, 4, 8, 2, 0],
     coverRight: 13,
     service: 3,
     belt: -42,

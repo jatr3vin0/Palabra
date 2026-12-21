@@ -1808,3 +1808,23 @@ The well model cleared 1,000 seeded campaigns and isolated all nine workshop pay
 All twenty Bloques runs and 1,143 of the 1,144 collection runs passed on the first try. The remaining run was Barriles level ten in desktop Chromium. It ended at 14/14 with zero hearts before the guardian. Physical iPhone play and human pronunciation remain open.
 
 The fresh Bloques bot finished 10/10 in 40 seconds with all three hearts and zero page errors. Eight focused Barriles level-ten replays produced seven wins and one portrait loss. The portrait trace recorded Zigzag on deck three, then fire on deck two and fire on the bottom deck during the escape. The original loss and this second failure remain recorded for the Barriles audit.
+
+
+
+### Vigas y Barriles · rescue warnings and Giant Despair · 21 December
+
+One previous level-ten loss ended during the native climb after 14 correct deliveries. A portrait replay lost its last heart in the guardian's third phase. The native debug state had retained the preceding fire label after entering the guardian, which made that final hit look like another fire hit during escape. Updated traces record the guardian state with every physical hit.
+
+Bomb barrels stop at their fuse point and mark the space before their counter-rolling echo releases. Fire hunters hold their ground, show the lunge direction and then commit to the attack. The warning can wait briefly behind the active Spanish recording. The visible attack proceeds if audio is unavailable. Each rescue deck now has a marked launch gate and a route-specific roller. Launches wait while the player is at the gate mouth. The descent still requires the marked exits and their jump timing.
+
+Gigante Desesperación keeps the same three gold objectives. Falling counterweights attack the first phase. Opposing rollers cross at two heights in the second. A staggered portcullis marks a clear aisle in the last. Adjacent lanes remain dangerous. Each attack shares its geometry between painting and collision checks. The change applies only to the Barriles final guardian.
+
+The fire cue uses the existing `fuego` narrator asset. A blind transcript matched that word at 88, 100 and 108 percent speed. The old exclamation-key recording missed all three comparisons. The spoken word stays the same. Zigzag, ¡Se cae! and ¡Salta! remain flagged for listening. No new spoken lines.
+
+In 500 matched native simulations, hits fell from 278 to 105. All 1,000 revised simulations cleared. All 14 focused level-ten browser replays completed the three guardian phases without taking guardian damage. Chromium and WebKit also passed 160 direct-control tests across portrait and landscape. The two live fire warnings started with the full lunge warning still available and shared the voice lane with the previous recording.
+
+The final guardian's landscape WebKit paint sample took at most 1 ms across 24 draws with overlapping effects. The sample measures the canvas paint pass. Physical phone frame rate, input feel and human pronunciation review remain open.
+
+The complete build cleared 1,144 fixed-step campaigns across 572 native levels, including the 22 additional Aventura routes. The standalone export opened the 550 core levels on both browsers, kept 110 live sessions through orientation changes and included all 2,168 required recordings.
+
+The fresh Barriles bot finished 7/7 in 77 seconds with two hearts and no page errors.

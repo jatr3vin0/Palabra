@@ -126,6 +126,8 @@ All ten markets now have their own belt geometry, directions, scanners, helper p
 
 ## Vigas y Barriles · `barriles`
 
+The escape has authored roller orders for each yard. A gate warns from the launch side, bombs show their fuse before splitting, and fire hunters pause for a visible lunge. Gigante Desesperación uses descending counterweights, two crossing roller lanes and a portcullis with a marked opening. See [the level-ten follow-up](REVIEW-A-GAMES-REPORT.md).
+
 | Batch | Item | Initial finding | Current behavior and limits |
 | --- | --- | --- | --- |
 | 225 | 1 | Partial | Every level has four timed sections. Climb, remove eight bolts, ride the paired lifts, then combine those skills and escape with the traveler. Each section uses its Spanish action and requires its share of the same goal. |

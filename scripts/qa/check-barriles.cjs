@@ -16,9 +16,9 @@ async function scenario({ level, mode, thumb }) {
     shots = {},
     heard = [],
     say = c.say.bind(c);
-  c.say = (t) => {
+  c.say = (t, ...args) => {
     heard.push(t);
-    say(t);
+    say(t, ...args);
   };
   const check = (b, msg) => {
     if (!b)

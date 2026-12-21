@@ -1,6 +1,7 @@
 import { line, ring, oval, type G } from "./field";
 import type { journey } from "./pilgrimage";
 import { outline } from "./effigy";
+import { despairAssault } from "./despairAssault";
 const { sin, cos } = Math;
 // Telegraph, live time, recovery and radius. Longer casts trade distance
 // for warning instead of simply punishing the same reaction time.
@@ -19,6 +20,7 @@ const faults = [
 // A cast runs independently of player scoring. Both the warning and the
 // collision pass use the same coordinates, including a boss's own silhouette.
 export function assault(visit: ReturnType<typeof journey>) {
+  if (visit.id === "barriles" && visit.slot >= 150) return despairAssault();
   const path = outline(visit),
     final = visit.slot >= 150;
   const face = final ? visit.slot - 150 : visit.family,

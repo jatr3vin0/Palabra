@@ -240,7 +240,7 @@ export const T = {
   brFast: "¡Rápido!",
   brSlow: "¡Lento!",
   brZig: "Zigzag",
-  brFire: "¡Fuego!",
+  brFire: "fuego",
   brBounce: "¡Rebota!",
   brHeavy: "¡Pesado!",
   brSlip: "¡Resbala!",

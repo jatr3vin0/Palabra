@@ -53,7 +53,13 @@ function start(level = 1, simulate = false) {
     progress: 0,
     speed: simulate ? 0.8 * (1 + 0.06 * (level - 1)) : 1,
     held: (d) => held.has(d),
-    say: (t) => heard.push(t),
+    say: (t, ended, valid, started) => {
+      if (!valid || valid()) {
+        heard.push(t);
+        started?.();
+        if (typeof ended === "function") ended();
+      }
+    },
     sfx: noop,
     fx: new Proxy({}, { get: () => noop }),
     round: () => ({ mode: "w2p", target: words[0], options: words }),
@@ -196,6 +202,11 @@ test("Bomb splits, oil slides and heavy cracks create a descent", () => {
   const { launch, drums, threats, oil, hole, P, move, held } = start();
   launch(8, 325, 4, 1);
   threats(0.05);
+  assert.equal(drums.filter((b) => b.on).length, 1);
+  assert.ok(drums[0].fuse > 0);
+  threats(0.45);
+  assert.equal(drums.filter((b) => b.on).length, 1);
+  threats(0.09);
   assert.equal(drums.filter((b) => b.on).length, 2);
   assert.equal(drums[1].d, -1);
   launch(7, 255, 3, 1);
@@ -235,6 +246,70 @@ test("Zigzag crosses the ladder even with a large frame. Fire leaves a hunter.",
   launch(5, 685, 4, 1);
   threats(0.05);
   assert.ok(flames.some((f) => f.on && f.L === 3));
+});
+test("The fire hunter telegraphs its lunge and a real jump avoids it", () => {
+  for (const dodge of [false, true]) {
+    const { P, c, d, kindle, flames, move, jump, pursuit } = start(10);
+    Object.assign(P, {L: 1, x: 300, inv: 0});
+    kindle(0, 389, 1);
+    pursuit(1 / 60);
+    assert(flames[0].warning > 0 && d().hunters.length === 1);
+    assert.equal(c.lives, 3);
+    for (let frame = 0; frame < 49; frame++) {
+      if (frame === 19 && dodge) jump();
+      move(1 / 60);
+      pursuit(1 / 60);
+      if (frame < 25) assert.equal(c.lives, 3);
+    }
+    assert.equal(c.lives, dodge ? 3 : 2, "only the active lunge can hurt");
+    assert.equal(c.progress + c.wrong, 0, "fire damage is a physical hazard");
+  }
+});
+test("The fire warning times out safely if the radio never replies", () => {
+  const { P, c, kindle, flames, pursuit } = start(10);
+  c.say = noop;
+  Object.assign(P, { L: 1, x: 300, inv: 0 });
+  kindle(0, 389, 1);
+  pursuit(1 / 60);
+  for (let i = 0; i < 52; i++) pursuit(1 / 60);
+  assert(flames[0].warning > 0.4 && !flames[0].lunge, "the opening cue can wait");
+  assert.equal(c.lives, 3);
+  for (let i = 0; i < 75; i++) pursuit(1 / 60);
+  assert.equal(c.lives, 2, "a missing clip cannot stall the threat");
+});
+test("A mirrored bomb has the same fuse and throws its echo rightward", () => {
+  const { launch, drums, threats } = start(10);
+  launch(8, 395, 4, -1);
+  threats(0.07);
+  assert(drums[0].fuse > 0);
+  threats(0.46);
+  assert.equal(drums.filter((b) => b.on).length, 1);
+  threats(0.1);
+  assert(drums[1].on && drums[1].kind === 1 && drums[1].d === 1);
+});
+test("An escape gate cannot spawn a roller on the player", () => {
+  const { startStage, P, c, bolts, skip, objectives, threats, drums, d } = start(10);
+  startStage(3);
+  c.progress = c.goal;
+  skip();
+  for (const b of bolts) {
+    P.L = b.L;
+    P.x = b.x;
+    objectives(0.01);
+  }
+  P.x = 590;
+  objectives(0.01);
+  assert(d().escape);
+  const { launchX, escapeRoller } = d();
+  P.x = launchX < 360 ? launchX + 50 : launchX - 50;
+  threats(1.56);
+  assert(drums.every(b => !b.on));
+  P.x = 360;
+  threats(0.3);
+  assert.equal(drums[0].kind, escapeRoller);
+  assert.equal(drums[0].d, launchX < 360 ? 1 : -1);
+  assert.equal(drums[0].L, P.L);
+  assert.equal(c.lives, 3);
 });
 test("Thief steals the ladder and can be intercepted", () => {
   const { give, kindle, P, flames, pursuit, build, loose } = start();
@@ -340,7 +415,8 @@ if (process.env.STRESS) {
   const original = Math.random;
   try {
     for (let level = 1; level <= 10; level++) {
-      for (let seed = 1; seed <= 50; seed++) {
+      if (process.env.LEVELS && !process.env.LEVELS.split(",").includes(String(level))) continue;
+      for (let seed = 1; seed <= Number(process.env.SEEDS || 50); seed++) {
         let n = seed + level * 65536;
         Math.random = () =>
           (n = (Math.imul(n, 1664525) + 1013904223) >>> 0) / 4294967296;
