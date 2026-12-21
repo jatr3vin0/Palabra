@@ -554,6 +554,8 @@ Ten territories now have twenty maze layouts with different corridor cuts, bypas
 
 ## Mesa de estrellas · `flipper`
 
+Ten cabinets now have different plunger exits, bumper geometry and table art. Their guides and spring rails change the bounce. Claiming the named bumper arms a return shot for a cabinet-specific favor. The Celestial Crown closes level ten with three live seals under a sweeping, tilting and split ward. Two touch contacts can hold separate flippers. See [the review report](REVIEW-A-GAMES-REPORT.md) for physics, touch and voice checks.
+
 | Batch | Item | Initial finding | Current behavior and limits |
 | --- | --- | --- | --- |
 | 320 | 1 | Core found | Timed strength drives a physical curved rail to three tested lanes. Match lights a 600 point ramp. |

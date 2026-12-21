@@ -370,3 +370,6 @@ Comecocos de Palabras has twenty labyrinths across ten territories. Tunnels chan
 
 
 Parejas de la Memoria now uses ten Solo room layouts. The crest belongs to its board slot and a correct Spanish set earns its local favor. Tapped cards queue to a single voice lane. Casa and the challenge modes retain their existing routes. The next level-variety audit starts with Flipper.
+
+
+Mesa de estrellas has ten cabinets with their own rail and lane geometry. The named bumper still teaches the Spanish. Claim it to arm an optional return shot for the cabinet's favor. The Celestial Crown adds a three-seal endgame built from real ricochets. Two thumb contacts hold and release the flippers independently.

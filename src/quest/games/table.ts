@@ -1,6 +1,8 @@
 import { horizon } from "./horizons";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
+import { onInterrupt } from "./interrupt";
+import { paintCrownWard, paintStarTable, starTables } from "./starTables";
 import { T } from "../spoken";
 import type { GameCtx, GameDef, Pt, Dir, Round } from "../engine";
 import { clamp } from "../draw";
@@ -35,6 +37,8 @@ const rails: Rail[] = [
   [541, 680, 615, 547],
 ];
 const slings = ["#f0689d", "#ffba64", "#65d6f2"];
+const spinnerWords = ["manzana", "pera", "luna"];
+const spinnerPictures = ["🍎", "🍐", "🌙"];
 const pivots = [152, 568],
   py = 768,
   arm = 174,
@@ -50,13 +54,8 @@ export function table(c: GameCtx, radio = false) {
   c.manualEnd = true;
   const level = (c as GameCtx & { level?: number }).level ?? 1;
   let b = { x: 647, y: 657, vx: 0, vy: 0, spin: 0, angle: 0 };
-  const slope = Math.sin(((level - 1) * Math.PI) / 5),
-    gap = Math.cos(((level - 1) * Math.PI) / 5);
-  const bumpers = [
-    { x: 225 - 23 * gap, y: 377 + slope * 48 },
-    { x: 495 + 23 * gap, y: 377 - slope * 48 },
-    { x: 360 + slope * 41, y: 550 - 31 * gap },
-  ];
+  const cabinet = starTables[clamp(level - 1, 0, starTables.length - 1)];
+  const bumpers = cabinet.bumpers.map(([x, y]) => ({ x, y }));
   const bats = [0, 1].map((i) => ({
     side: i,
     angle: 0.38,
@@ -113,6 +112,40 @@ export function table(c: GameCtx, radio = false) {
     rail = 0,
     ramp = -1,
     goalSpin = 0;
+  let favorLamp = -1, favorTime = 0, favorFlash = 0, missFlash = 0, guardFlash = 0;
+  let crown = 0, crownX = 360, crownY = 285, crownTilt = 0, lift = 0;
+  const crownStage = radio && cabinet.art === 9;
+  const guardianOpen = () => crownStage && bank >= banks - 2 && c.progress >= c.goal;
+  const spoken = c.say as (line: string, done: () => void) => void;
+  const queueLine = (line: string) => spoken.call(c, line, () => {});
+  const fingers = new Map<number, number>();
+  const holds = [0, 0];
+  let incoming: number | undefined;
+  function press(e: PointerEvent) {
+    if (e.target instanceof HTMLCanvasElement) incoming = e.pointerId;
+  }
+  function release(e: PointerEvent) {
+    incoming = undefined;
+    const side = fingers.get(e.pointerId);
+    if (side === undefined) return;
+    fingers.delete(e.pointerId);
+    bats[side].hold = --holds[side] > 0;
+  }
+  function resetTouch() {
+    fingers.clear();
+    holds[0] = holds[1] = 0;
+    incoming = undefined;
+    for (const bat of bats) {
+      bat.hold = false;
+      bat.tap = 0;
+    }
+  }
+  const detach = onInterrupt(resetTouch);
+  if (typeof window !== "undefined") {
+    window.addEventListener("pointerdown", press, true);
+    window.addEventListener("pointerup", release, true);
+    window.addEventListener("pointercancel", release, true);
+  }
   function settle(won: boolean) {
     final = won;
     wordTick = 0.12;
@@ -122,10 +155,7 @@ export function table(c: GameCtx, radio = false) {
     charge = 0;
     lit = -1;
     b.vx = b.vy = 0;
-    for (const bat of bats) {
-      bat.hold = false;
-      bat.tap = 0;
-    }
+    resetTouch();
   }
   function grab() {
     if (!parked && !delay && !rail && magnet && tilt <= 0 && b.y > 590) {
@@ -154,8 +184,17 @@ export function table(c: GameCtx, radio = false) {
       words.push(w);
       score += 750;
       save = Math.max(save, 10);
-      c.fx.burst(p.x, p.y, "#fff8bc", 15);
-    } else chain = 0;
+      favorLamp = cabinet.order[lit];
+      favorTime = 13;
+      c.fx.burst(p.x, p.y, cabinet.shine, 58);
+      c.fx.popup(p.x, p.y - 46, "+750", cabinet.shine);
+      c.sfx("win");
+    } else {
+      chain = 0;
+      missFlash = 1.15;
+      c.fx.burst(p.x, p.y, "#ff654e", 52);
+      c.fx.popup(p.x, p.y - 46, "REINTENTA", "#ffb2a2");
+    }
     call = undefined;
     lit = -1;
     charge = 0;
@@ -230,6 +269,7 @@ export function table(c: GameCtx, radio = false) {
     r: number,
     omega = 0,
     elasticity = 0.81,
+    boost = 0,
   ) {
     const dx = u - x,
       dy = v - y;
@@ -247,14 +287,59 @@ export function table(c: GameCtx, radio = false) {
     b.x = ax + nx * (r + R + 0.02);
     b.y = ay + ny * (r + R + 0.02);
     if (
-      reflect(nx, ny, -omega * (ay - y), omega * (ax - x), elasticity) &&
+      reflect(nx, ny, -omega * (ay - y), omega * (ax - x), elasticity, boost) &&
       omega !== 0
     ) {
       flips++;
+      last = -1;
       c.sfx("tick");
     }
   }
+  function addMultiball() {
+    for (let side = -1; side <= 1; side += 2)
+      multi.push({ x: 360 + side * 140, y: 295, vx: side * 236, vy: 326, angle: 0, spin: 1 });
+  }
+  function bankStar() {
+    if (++hits < quota || bank === banks) return;
+    bank++;
+    hits = 0;
+    last = -1;
+    bonus = 1.8;
+    score += 500;
+    c.extraCoins += 2;
+    c.sfx("good");
+    skill = false;
+  }
+  function takeFavor(i: number) {
+    favorLamp = -1;
+    favorFlash = 2.6;
+    switch (cabinet.art) {
+      case 0: save = Math.min(20, Math.max(0, save) + 4); break;
+      case 1: magnet = true; break;
+      case 2: score += 900; break;
+      case 3: if (bank < banks) bankStar(); break;
+      case 4: magnet = kick = true; break;
+      case 5: extra = true; break;
+      case 6: c.extraCoins += 3; break;
+      case 7: if (!multi.length) addMultiball(); else score += 300; break;
+      case 8: mult++; break;
+      case 9: save = Math.min(20, Math.max(0, save) + 6); score += 600; break;
+    }
+    const lamp = bumpers[i];
+    c.fx.burst(lamp.x, lamp.y, cabinet.shine, 72);
+    c.sfx("win");
+  }
   function light(i: number) {
+    if (favorTime > 0 && favorLamp === i) takeFavor(i);
+    if (guardianOpen() && crown < 3 && cabinet.order[crown] === i) {
+      crown++;
+      guardFlash = 1.3;
+      score += crown === 3 ? 3000 : 500;
+      save = Math.max(save, 5);
+      const broken = bumpers[i];
+      c.fx.burst(broken.x, broken.y, crown === 3 ? "#fff6a5" : "#ffaa68", 80);
+      c.sfx("win");
+    }
     lamps[i] = 0.32;
     if (
       call &&
@@ -283,15 +368,7 @@ export function table(c: GameCtx, radio = false) {
       locks |= 1 << i;
       if (locks === 3) {
         locks = 0;
-        for (const side of [-1, 1])
-          multi.push({
-            x: 360 + side * 140,
-            y: 295,
-            vx: side * 236,
-            vy: 326,
-            angle: 0,
-            spin: 1,
-          });
+        addMultiball();
       }
     }
     if (multi.length && call?.options[i] === call?.target && call)
@@ -301,18 +378,8 @@ export function table(c: GameCtx, radio = false) {
     c.sfx("pop");
     if (last === i) return;
     last = i;
-    hits++;
     chain++;
-    if (hits === quota && bank < banks) {
-      bank++;
-      hits = 0;
-      last = -1;
-      bonus = 1.8;
-      score += 500;
-      c.extraCoins += 2;
-      c.sfx("good");
-      skill = false;
-    }
+    if (bank < banks) bankStar();
   }
   function physics(dt: number, other = false) {
     if (!other)
@@ -331,7 +398,7 @@ export function table(c: GameCtx, radio = false) {
       const u = 1 - rail / 0.58,
         v = Math.max(0, (u - 0.48) / 0.52);
       b.y = 662 - 396 * Math.sin(u * 1.71);
-      b.x = 647 + (180 + slot * 180 - 647) * v * v * (3 - 2 * v);
+      b.x = 647 + (cabinet.lanes[slot] - 647) * v * v * (3 - 2 * v);
       if (!rail) {
         b.vx = (1 - slot) * 115 + ((launches % 5) - 2) * 39;
         b.vy = 448;
@@ -349,6 +416,19 @@ export function table(c: GameCtx, radio = false) {
     b.x += b.vx * dt;
     b.y += b.vy * dt;
     for (const row of rails) segment(row[0], row[1], row[2], row[3], 8);
+    for (let i = 0; i < cabinet.guides.length; i++) {
+      const [x, y, u, v, spring] = cabinet.guides[i];
+      const offset = i === 0 ? lift : 0;
+      segment(x, y + offset, u, v + offset, 7, 0, 0.83, spring ? 135 : 0);
+    }
+    if (guardianOpen() && crown < 3) {
+      if (crown === 2) {
+        segment(crownX - 70, crownY - 16, crownX - 24, crownY + 3, 8, 0, 0.87, 118);
+        segment(crownX + 24, crownY + 3, crownX + 70, crownY - 16, 8, 0, 0.87, 118);
+      } else {
+        segment(crownX - 51, crownY - crownTilt, crownX + 51, crownY + crownTilt, 8, 0, 0.88, 90);
+      }
+    }
     for (const p of bats) {
       const x = pivots[p.side],
         sign = p.side === 0 ? 1 : -1;
@@ -440,7 +520,18 @@ export function table(c: GameCtx, radio = false) {
     orbit -= dt;
     charge -= dt;
     radioDelay -= dt;
-    if (!clear && !delay && bank === banks && (!radio || c.progress >= c.goal))
+    favorTime -= dt;
+    if (cabinet.art === 2) lift = 23 * Math.sin(time * 2.7);
+    favorFlash = Math.max(0, favorFlash - dt);
+    missFlash = Math.max(0, missFlash - dt);
+    guardFlash = Math.max(0, guardFlash - dt);
+    if (guardianOpen() && crown < 3) {
+      const swing = time * (1.5 + crown * 0.54);
+      crownX = 360 + Math.sin(swing) * (90 + 48 * crown);
+      crownY = crown === 0 ? 285 : 295 + 17 * Math.sin(swing * 0.83);
+      crownTilt = crown === 1 ? 15 * Math.sin(swing * 1.27) : 0;
+    }
+    if (!clear && !delay && bank === banks && (!radio || c.progress >= c.goal) && (!crownStage || crown === 3))
       settle(true);
     if (
       !delay &&
@@ -470,7 +561,7 @@ export function table(c: GameCtx, radio = false) {
         paid += 200 * mult;
         c.sfx("tick");
         c.fx.burst(360, 579, "#fddd85", 16);
-        if (radio) c.say(w.es);
+        if (radio) queueLine(w.es);
       }
       if (delay <= 0) {
         delay = 0;
@@ -485,7 +576,7 @@ export function table(c: GameCtx, radio = false) {
           c.hurt(360, 828);
           if (c.over) return;
         }
-        if (call && radio) c.say(call.target.es);
+        if (call && radio) queueLine(call.target.es);
         parked = true;
         b.x = 647;
         b.y = 662;
@@ -526,20 +617,11 @@ export function table(c: GameCtx, radio = false) {
     g.fillStyle = "#14142c";
     g.fillRect(0, 0, 720, 1000);
     horizon(g, c);
-    for (let i = 0; i < 90; i++)
-      oval(
-        g,
-        64 + ((i * 163) % 590),
-        233 + ((i * 137) % 535),
-        2 + (i % 2),
-        2 + (i % 2),
-        "#a984f155",
-      );
-    for (let i = 0; i < 3; i++) ring(g, 360, 475, 137 + i * 39, "#7961c42c");
+    paintStarTable(g, cabinet, time, lift);
     for (let i = 0; i < rails.length; i++) {
       const r = rails[i];
       line(g, r[0], r[1], r[2], r[3], "#323360", 24);
-      line(g, r[0], r[1], r[2], r[3], i < 7 ? "#68dcd6" : "#d576dc", 8);
+      line(g, r[0], r[1], r[2], r[3], i < 7 ? cabinet.shine : cabinet.rim, 8);
     }
     slab(g, 0, 162, 720, 56, "#242141", 0);
     label(g, "★ " + bank + " / " + banks, 102, 190);
@@ -570,16 +652,17 @@ export function table(c: GameCtx, radio = false) {
       if (charge > 0 && lit === i) ring(g, x, y, 64, "#ffdf78", charge / 1.75);
     }
     if (parked && call)
-      call.options.forEach((w, i) => {
+      for (let i = 0; i < call.options.length; i++) {
+        const w = call.options[i];
         label(
           g,
           w.es,
-          180 * i + 180,
+          cabinet.lanes[i],
           310,
           16,
           i === strength() ? "#ffdc62" : "#a6b8d6",
         );
-      });
+      }
     for (let j = 0; j < 5; j++)
       label(
         g,
@@ -610,13 +693,31 @@ export function table(c: GameCtx, radio = false) {
     label(
       g,
       (extra ? "★ " : orbit > 0 ? "↻ " : "") +
-        ["manzana", "pera", "luna"][spin] +
+        spinnerWords[spin] +
         " → " +
-        ["🍎", "🍐", "🌙"][goalSpin],
+        spinnerPictures[goalSpin],
       360,
       351,
       18,
     );
+    if (favorTime > 0 && favorLamp >= 0) {
+      const lamp = bumpers[favorLamp], pulse = time * 2.8;
+      ring(g, lamp.x, lamp.y, 61 + 3 * Math.sin(pulse), cabinet.shine);
+      for (let k = 0; k < 3; k++) {
+        const a = pulse + k * 2.094;
+        oval(g, lamp.x + Math.cos(a) * 65, lamp.y + Math.sin(a) * 65, 5, 5, "#fffbd5");
+      }
+    }
+    if (guardianOpen() && crown < 3) {
+      const lamp = bumpers[cabinet.order[crown]], pulse = Math.sin(time * 7);
+      ring(g, lamp.x, lamp.y, 70 + 4 * pulse, "#ffbc63");
+      if (crown === 2) {
+        paintCrownWard(g, crownX - 70, crownY - 16, crownX - 24, crownY + 3, pulse);
+        paintCrownWard(g, crownX + 24, crownY + 3, crownX + 70, crownY - 16, -pulse);
+      } else {
+        paintCrownWard(g, crownX - 51, crownY - crownTilt, crownX + 51, crownY + crownTilt, pulse);
+      }
+    }
     if (ramp >= 0)
       ring(
         g,
@@ -666,6 +767,14 @@ export function table(c: GameCtx, radio = false) {
       );
       g.restore();
     }
+    let marquee = cabinet.name;
+    if (favorFlash > 0) marquee = cabinet.favor;
+    else if (guardianOpen())
+      marquee = crown === 3 ? "Corona liberada" : "Corona sellada · " + crown + " / 3";
+    else if (missFlash > 0) marquee = "Otra vez";
+    const marqueeColor = missFlash > 0 ? "#ffb5a9" : guardFlash > 0 ? "#fff7be" : cabinet.shine;
+    slab(g, 45, 839, 630, 32, missFlash > 0 ? "#802e42" : "#151931", 16);
+    label(g, marquee, 360, 856, 20, marqueeColor);
     for (let i = 0; i < 3; i++) {
       const x = i * 240 + 120;
       glass(
@@ -744,6 +853,8 @@ export function table(c: GameCtx, radio = false) {
     },
     dir: control,
     down(p: Pt) {
+      const id = incoming;
+      incoming = undefined;
       if (parked) {
         launch();
         return;
@@ -759,12 +870,37 @@ export function table(c: GameCtx, radio = false) {
       }
       const i = p.x < 360 ? 0 : 1;
       flip(i);
+      if (id !== undefined && !fingers.has(id)) {
+        fingers.set(id, i);
+        holds[i]++;
+      }
       bats[i].hold = true;
     },
     up() {
-      for (const p of bats) p.hold = false;
+      for (const p of bats) p.hold = holds[p.side] > 0;
+    },
+    destroy() {
+      detach();
+      if (typeof window !== "undefined") {
+        window.removeEventListener("pointerdown", press, true);
+        window.removeEventListener("pointerup", release, true);
+        window.removeEventListener("pointercancel", release, true);
+      }
     },
     dbg: () => ({
+      cabinet: cabinet.name,
+      bumpers,
+      lanes: cabinet.lanes,
+      guides: cabinet.guides,
+      favorLamp,
+      favorTime,
+      favorFlash,
+      crown,
+      crownX,
+      crownY,
+      crownTilt,
+      crownOrder: cabinet.order,
+      guardianOpen: guardianOpen(),
       b,
       slot,
       skill,

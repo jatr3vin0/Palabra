@@ -43,7 +43,6 @@ async function scenario({ level, mode }) {
     t++
   )
     await new Promise((r) => requestAnimationFrame(r));
-  const box = canvas.getBoundingClientRect();
   canvas.setPointerCapture = () => {};
   function snap(id) {
     if (![1, 6, 10].includes(level) || shots[id]) return;
@@ -66,6 +65,7 @@ async function scenario({ level, mode }) {
     check(fn(), "timeout");
   }
   function fire(type, x, y, id = 1) {
+    const box = canvas.getBoundingClientRect();
     const clientX = box.x + (x * box.width) / 720,
       clientY = box.y + (y * box.height) / 1000;
     check(
@@ -100,6 +100,45 @@ async function scenario({ level, mode }) {
   if(mode==="left"||mode==="right"){tap(mode==="left"?107:610,932);tick(6);check(d().bats[mode==="left"?0:1].angle<0,"flip")}
   if(mode==="nudge"){until(()=>!d().rail);tap(360,930);tick(2);check(d().shake>0,"nudge")}
   if(mode==="grab"){until(()=>!d().rail&&d().b.y>596&&!d().delay,1600);tap(555,818);tick(1);check(!d().magnet,"grab")}
+  if (mode === "two-finger") {
+    fire("down", 107, 932, 3);
+    fire("down", 610, 932, 7);
+    tick(20);
+    check(d().bats.every(bat => bat.hold && bat.angle < 0), "both bats held");
+    fire("up", 107, 932, 3);
+    tick(9);
+    check(!d().bats[0].hold && d().bats[1].hold, "left release only");
+    fire("cancel", 610, 932, 7);
+    tick(9);
+    check(d().bats.every(bat => !bat.hold), "right cancelled");
+  }
+  if (mode === "miss" || mode === "claim") {
+    const expected = d().call.target.id;
+    let ready = false;
+    for (let frame = 0; frame < 4800 && !c.over; frame += 4) {
+      const state = d(), ball = state.b;
+      if (state.charge > 0 && !state.delay && state.call?.target.id === expected &&
+          Boolean(state.call.options[state.lit]?.id === expected) === (mode === "claim")) {
+        tap(360, 931);
+        ready = true;
+        snap("contact");
+        break;
+      }
+      if (state.parked || (!state.rail && !state.delay && ball.vy > 0 && ball.y > 690 && ball.y < 840)) {
+        tap(ball.x < 360 ? 112 : 610, 929);
+      } else if (state.magnet && ball.y > 610 && ball.y < 800 && !state.delay && !state.rail) {
+        tap(555, 818);
+      }
+      tick(4);
+    }
+    check(ready, "a real bumper can light");
+    if (mode === "miss") {
+      check(c.progress === 0 && c.wrong === 1 && c.lives === 2 && d().favorLamp < 0, "miss has one penalty");
+      until(() => d().call?.target.id === expected, 520);
+    } else {
+      check(c.progress === 1 && !c.wrong && d().favorLamp >= 0, "correct bumper arms physical favor");
+    }
+  }
   snap("result");
   return {
     shots,
@@ -115,7 +154,7 @@ async function scenario({ level, mode }) {
     const b = await lib.launch();
     try {
       const p = await b.newPage({
-          viewport: { width: 390, height: 844 },
+          viewport: process.env.WIDE ? { width: 844, height: 390 } : { width: 390, height: 844 },
           isMobile: true,
           hasTouch: true,
         }),
@@ -129,7 +168,7 @@ async function scenario({ level, mode }) {
         Object.assign(__quest.save(), { stage: 2, gender: "boy" });
       });
       for (const mode of (
-        process.env.MODES || "left,right,launch,nudge,grab"
+        process.env.MODES || "left,right,launch,nudge,grab,two-finger"
       ).split(",")) {
         for (let level = 1; level <= 10; level++) {
           const { shots, ...result } = await p.evaluate(scenario, {

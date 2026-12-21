@@ -1760,3 +1760,19 @@ Word, picture and sound selections play in order. Auditioning a sound card remai
 The board model checked 240 footprints. Chromium and WebKit passed 40 room interactions across all ten levels in portrait and landscape, covering an ordinary match, a wrong match and a crest payout. The core, Casa, lantern, streak, rival, tower and journey browser cases also passed. Four rapid-tap playback checks decoded both clips and measured a 3–4 ms gap between them. The collection cleared 1,144 automated campaigns across 572 stages, including all 32 Aventura routes. Physical iPhone touch and human pronunciation remain open.
 
 The fresh level-one game bot finished 12/12 in 39 seconds with three hearts and zero page errors. The standalone preview opened 1,100 stages across two browsers and kept all 110 live sessions through portrait and landscape rotation. All 2,169 required audio keys matched embedded recordings.
+
+
+
+### Mesa de estrellas · ten pinball cabinets · 21 December
+
+The old tables varied three bumper centers over the same rails and cabinet art. Ten authored layouts now change the plunger exits, bumper geometry, guides and spring rails. The moving guide in the Casa del Intérprete breaks a repeating bounce. Wider rail clearance keeps the ball from settling between the Feria de Vanidades guide and the outer wall. A real flipper contact reopens the same bumper for another scoring pass.
+
+Claim the bumper named in Spanish to light a return shot. A bounce into that lamp pays the local favor, such as a timed ball save, a magnet, a spare ball, multiball, a new star or a permanent scoring multiplier. Missing the Spanish claim costs one life and brings back the same word. The final cabinet adds the Celestial Crown. It takes three ordered ricochets to break its seals, under a sweeping bar, a pitching bar and then split angled wards. Finishing the table and the Spanish quota still precedes the Pilgrimage finale.
+
+The tilt warnings, bank quota, skill launch, orbit, letter bank, locks, drain tallies and keyboard shortcuts remain. One thumb can flip while the other stays pressed. Releasing or cancelling one contact leaves the other intact. Table recaps queue the existing word recordings. There are no new spoken lines.
+
+The model cleared 1,000 mixed tables at different speeds and checked every local favor and the three-seal order. Chromium and WebKit passed 320 touch scenarios across both orientations, including two contacts, launches, nudges, magnets, wrong claims and successful claims. Four standalone playback cases replayed the same word after an incorrect shot, with the new clip starting within a 3 ms measurement margin of the previous clip ending. Physical iPhone feel and human pronunciation listening remain open.
+
+The fresh bot finished 3/3 in 52 seconds with three hearts and no page errors. Separate level-ten runs in Chromium and WebKit completed all three table seals and the Pilgrimage guardian with three hearts. The standalone file opened all 550 core stages in each browser, kept 110 live sessions through rotation and included all 2,169 required recordings.
+
+The full sweep cleared all 1,100 core runs and 43 of 44 extra Aventura runs. The failed portrait run at Aventura level 26 took its last physical hit at five of six correct words, before the guardian. Four fresh focused replays passed, including the landscape touch case. The original loss remains open for diagnosis.

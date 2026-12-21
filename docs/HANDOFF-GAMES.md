@@ -100,6 +100,8 @@ Any new spoken text (game `name`, `howto`, prompt strings) must go through the v
 
 ## 8. Status board (Builder B updates)
 
+**21 December · Mesa de estrellas**  Ten pinball cabinets now differ in geometry, look and shot rewards. The level-ten crown changes its moving ward after each seal. Two thumb contacts release independently. See [the review report](REVIEW-A-GAMES-REPORT.md) for touch, physics and playback coverage.
+
 **21 December · Parejas de la Memoria**  Ten Solo rooms have distinct board footprints, optional crests and different match rewards. Card playback queues in selection order. See [the review report](REVIEW-A-GAMES-REPORT.md) for touch, audio and regression coverage.
 
 **21 December · Clave de colores**  Ten vault routes and ward challenges verified in browser tests on `games-b-review`. Physical touch timing remains open. See [the review report](REVIEW-A-GAMES-REPORT.md).
@@ -180,7 +182,7 @@ The transferred games aventura, carrera, deletrea, frases, parejas, conecta, ban
 | buscaminas | bot-pass | 3/3 in 81s · 7560 logic boards, 26 daily shapes, 20 full pointer routes |
 | adivina | bot-pass | 3/3 in 45s · Two-lock wolf setback, tower movement and illustrated daily chest across ten levels |
 | crucigrama | bot-pass | 3/3 in 60s · Spoken landmarks, painted streets and opening gates |
-| flipper | bot-pass | 3/3 in 91, 48 and 58 seconds · Four-light opening, live saves and voiced bank tally |
+| flipper | bot-pass | 3/3 in 52 seconds with all three hearts · Ten cabinets, two-thumb controls and three Celestial Crown seals |
 | ladrillos | bot-pass | 3/3 in 51s · Wing returns, protected catches and wall quota |
 | calle | bot-pass | 4/4 in 72s · Truck horn, night crossings and safe order retries |
 | serpiente | bot-pass | 3/3 in 75s · Length gates, swipe steering and exit orders |

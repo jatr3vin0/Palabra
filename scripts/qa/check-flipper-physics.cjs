@@ -22,7 +22,7 @@ const mods = {
 function load(path) {
   const src = fs.readFileSync("src/quest/" + path + ".ts", "utf8").replace(
     "dbg: () => ({",
-    `fixture:{light,grab,nudge,tune,claim,plunge:i=>{time=(i+.1)/1.9;launch()},active:()=>{parked=false;flips=1},side:()=>{b.x=235;b.y=865;physics(.001)},letter:j=>{shieldHit=false;b.x=216+72*j;b.y=651;physics(.001)},orbits:()=>{for(let i=0;i<3;i++){orbit=0;b.x=360;b.y=286;physics(.001)}},drain:()=>{save=0;multi.length=0;b.x=360;b.y=921;physics(.001)},last:()=>{words.push({es:"mar"},{es:"sol"});bank=banks;c.progress=c.goal;settle(true)}},dbg:()=>({`,
+    `fixture:{light,grab,nudge,tune,claim,unlock:()=>{bank=banks;c.progress=c.goal},plunge:i=>{time=(i+.1)/1.9;launch()},active:()=>{parked=false;flips=1},side:()=>{b.x=235;b.y=865;physics(.001)},letter:j=>{shieldHit=false;b.x=216+72*j;b.y=651;physics(.001)},orbits:()=>{for(let i=0;i<3;i++){orbit=0;b.x=360;b.y=286;physics(.001)}},drain:()=>{save=0;multi.length=0;b.x=360;b.y=921;physics(.001)},last:()=>{words.push({es:"mar"},{es:"sol"});bank=banks;c.progress=c.goal;settle(true)}},dbg:()=>({`,
   );
   const out = {};
   new Function(
@@ -38,6 +38,7 @@ function load(path) {
   return out;
 }
 const { T } = (mods["../spoken"] = load("spoken"));
+mods["./starTables"] = load("games/starTables");
 const { table } = load("games/table");
 function setup(level = 1, radio = true) {
   let count = 0;
@@ -101,6 +102,44 @@ test("spelling resets, then doubles",()=>{const {d,f}=setup();f.active();f.lette
 test("wrong bumper costs one, right pays once at drain",()=>{const {d,c,f,tick,heard}=setup();f.active();f.light(1);f.claim();assert(c.wrong===1&&c.lives===2);f.tune();const w=d().call.target.es;f.light(0);f.claim();f.drain();tick(30);assert(d().paid===200&&heard.includes(w));tick(180);assert.equal(c.progress,1);assert.equal(c.lives,1)})
 test("orbit match and final two-word count",()=>{const {d,c,f,tick,heard}=setup();f.active();f.orbits();assert(d().extra);f.last();tick(310);assert.equal(d().paid,400);assert(c.win&&heard.includes("mar")&&heard.includes("sol"))})
 
+test("ten local routes and favorites", () => {
+  const distinct = new Set();
+  for (let level = 1; level <= 10; level++) {
+    const {c, d, f, tick} = setup(level);
+    const initial = d();
+    distinct.add(JSON.stringify([initial.lanes, initial.bumpers, initial.guides]));
+    assert.equal(new Set(initial.crownOrder).size, 3);
+    f.active();
+    f.light(0);
+    f.claim();
+    assert.equal(d().favorLamp, initial.crownOrder[0]);
+    assert.equal(c.progress, 1);
+    f.light(d().favorLamp);
+    assert.equal(d().favorLamp, -1);
+    assert(d().favorFlash > 0);
+    assert.equal(c.progress, 1);
+    tick(300);
+    assert.equal(d().favorFlash, 0);
+  }
+  assert.equal(distinct.size, 10);
+});
+test("the Celestial Crown requires three live seals in order", () => {
+  const {c, d, f, tick} = setup(10);
+  f.active();
+  f.unlock();
+  tick(1);
+  assert(d().guardianOpen && !c.over && d().crown === 0 && d().delay === 0);
+  const order = d().crownOrder;
+  f.light(order[1]);
+  assert.equal(d().crown, 0);
+  for (let i = 0; i < 3; i++) {
+    f.light(order[i]);
+    assert.equal(d().crown, i + 1);
+    assert.equal(c.progress, c.goal);
+  }
+  tick(180);
+  assert(c.win);
+});
 test("hundred mixed tables clear eight banks", () => {
   const failures = [];
   let seed = 883;
