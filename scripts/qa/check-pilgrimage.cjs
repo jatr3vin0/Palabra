@@ -29,6 +29,7 @@ const { journey, chapters, relicRule } = compile("pilgrimage"),
   { trial } = compile("trials");
 modules["./ramAssault"] = compile("ramAssault");
 modules["./colossusAssault"] = compile("colossusAssault");
+modules["./accuserAssault"] = compile("accuserAssault");
 const { outline } = (modules["./effigy"] = compile("effigy"));
 modules["./despairAssault"] = compile("despairAssault");
 const { assault } = compile("assault");
@@ -243,3 +244,21 @@ assert(colossus.cast(null, 275, 817, 2), "the first shock ring reaches the cente
 assert(!colossus.cast(null, 387, 781, 2), "the marked right wedge is safe");
 assert(!colossus.cast(null, 163, 781, 2), "the marked left wedge is safe");
 console.log("PASS Honda craters, staggered slabs and broken shock rings");
+
+const accuser = assault(journey("escuadron", routes.escuadron, 10));
+accuser.update(1, 360, 700, 0);
+assert(!accuser.cast(null, 360, 592, 0), "the figure eight starts with a readable warning");
+accuser.update(0.37 + 1.65 / 4, 360, 700, 0);
+assert(accuser.cast(null, 360, 592, 0), "the escorts cross the middle on the dive");
+assert(!accuser.cast(null, 454, 592, 0), "a side aisle stays safe");
+accuser.reset();
+accuser.update(1.44 + 1.27 * 0.9, 360, 700, 1);
+assert(accuser.cast(null, 666, 616, 1), "a mine ignites at the far end of its track");
+assert(!accuser.cast(null, 500, 616, 1), "the exhausted track behind it clears");
+accuser.reset();
+const crossing = 414.75 / (565 * 1.15);
+accuser.update(1.61 + 1.26 * crossing, 360, 700, 2);
+const center = 360 + 65 * Math.sin(crossing * Math.PI);
+assert(!accuser.cast(null, center, 742, 2), "the opposing gates share a safe opening as they pass");
+assert(accuser.cast(null, 127, 742, 2), "the solid gate reaches the side");
+console.log("PASS Escuadrón interceptor paths, mine detonation and crossing gate opening");

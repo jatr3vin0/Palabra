@@ -203,7 +203,7 @@ The transferred games aventura, carrera, deletrea, frases, parejas, conecta, ban
 | comecocos | bot-pass | 3/3 in 59s · Hunter tactics, live route hints and streak shield |
 | vuelo | bot-pass | 3/3 in 75s · Breathing arrows, timed count, dawn and dusk, unassisted precision and final climb |
 | ahorcado | bot-pass | 5/5 in 60s · Word families, retreat, rescue and flood retries |
-| escuadron | bot-pass | 3/3 in 52s · Looping couriers, live flashes and mothership shield |
+| escuadron | bot-pass | Ten physical formations, cargo powers and a three-part Accuser finale · see the [review report](REVIEW-A-GAMES-REPORT.md#escuadrón-de-palabras--ten-flight-sectors-and-the-accusers-ship--21-december) |
 | meteoros | bot-pass | 3/3 in 63s · Manual aim override, predictive sniper sight, wrapped pulses and live cargo orders |
 | neon | bot-pass | 3/3 in 66s · Marked gates, multiplier calls and extraction lock |
 | aviones | bot-pass | 3/3 in 58s · Pilot rescue, supply retry and carrier landing |

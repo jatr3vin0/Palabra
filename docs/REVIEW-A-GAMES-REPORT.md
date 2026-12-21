@@ -1860,3 +1860,20 @@ The model passed 100 campaigns with varying target orders and speeds, verified t
 Chromium and WebKit passed 360 portrait and landscape control scenarios, including wrong towers, golden shots, dives, splits and all three banner paths in the model. Four live audio runs identified the actual target, material and verb recordings. The clips began 2–5 ms after the previous clip ended. The final boss completed the standard route and two focused runs using a Super, including landscape WebKit. The short landscape paint sample took at most 1 ms during the final phase with overlapping effects. This measures the browser's canvas paint work on the development machine.
 
 The release cleared 1,144 automated campaigns across 55 games and 572 levels. The fresh Honda bot finished 2/2 in 41 seconds with three hearts and no page errors. The standalone file opened all 550 core levels in both engines, kept 110 live sessions through rotation, and included all 2,169 required recordings. Browser playback preserved the active level-ten session while rotating and fired a sling shot across the full-width canvas.
+
+
+### Escuadrón de Palabras · ten flight sectors and the Accuser's Ship · 21 December
+
+Ten sectors now use different formation masks, entry directions, vertical offsets, drift and attacks from diving pairs. The missing slots create gaps the pilot can exploit. The introductory sector keeps the full formation. Every third wave remains a precision flight without incoming fire. The rescue, visible courier, order of ranked targets and freezing beacon remain in the route.
+
+The first cargo call waits for the marked courier to finish its entry, or for the courier to be destroyed. The radio still calls the actual word on a missed or incorrect pod. A queued ordinal expires if its squad or rank changes. The same recordings for Primero, Segundo and Tercero passed the transcript screen. No new spoken lines. The incorrect pod still debits a single heart and brings the word back.
+
+Each correct delivery now grants a sector power as well as advancing the Spanish quota. The rewards include a longer beam, five-way fire, a bullet-deflecting shield, longer armor, a spare wing ship, a fleet freeze, a charged precision pulse, a slower next load, twin outboard guns and the siege beam. A color burst and named banner mark the delivery. The mothership keeps the quota lock and has single, paired or three-lane fire with matching warnings and collisions. The tenth mothership changes weapon as it crosses two health thresholds, with a large flash at each change.
+
+The Accuser's Ship finishes the chapter. It sends two escorts down crossing flight paths, throws mines across marked tracks and closes two moving gates from opposite ends. Their gaps line up where the gates cross, so there is always a readable way through the overlap. The ship opens its final weapon banks as the fight advances.
+
+The isolated physics scenarios checked the ten formations, sector powers, native mothership thresholds, the cargo lock, wrong retries and 100 mixed campaigns. Human pronunciation and physical iPhone behavior remain open.
+
+The final-sector model also exercised tractor capture, successful rescue and a return after escape. Chromium and WebKit passed 200 touch scenarios across both orientations. Four live browser audio runs started the opening word and Primero before the cargo recording. The cargo audio began at the top of the drop near canvas Y 464. Two more level-ten runs with a Super, including landscape WebKit, cleared the full quota and all guardian phases with three hearts. The sampled final-phase canvas paints took at most 1 ms across 24 draws with overlapping effects.
+
+The build cleared 1,144 automated campaigns across 55 games and 572 levels. The fresh bot finished Escuadrón 3/3 in 50 seconds with two hearts and no page errors. The standalone file opened all 550 core levels in both browsers, maintained 110 sessions through rotation, and included all 2,169 required recordings.

@@ -158,6 +158,21 @@ export function sprite(kind: number) {
   return cv;
 }
 
+// One sector controls the staging lanes, raid geometry, and cargo equipment.
+const sectors = [
+  { name: "Pórtico de la Flota", hue: 226, tint: "#89edff", fleet: [63, 63, 63, 63], sway: 49, bend: 0, dive: 78, raid: 0, cargo: "Láser prolongado", gear: "long", cannon: 0 },
+  { name: "Fosas de la Duda", hue: 325, tint: "#ffb0d4", fleet: [63, 45, 30, 42], sway: 35, bend: 32, dive: 105, raid: 1, cargo: "Disparo quíntuple", gear: "spread", cannon: 1 },
+  { name: "La Brecha del Alba", hue: 37, tint: "#ffe394", fleet: [63, 55, 45, 51], sway: 26, bend: -38, dive: 59, raid: 2, cargo: "Escudo de pulso", gear: "pulse", cannon: 2 },
+  { name: "Columnas de las Nubes", hue: 188, tint: "#94f4ee", fleet: [63, 27, 54, 45], sway: 61, bend: 25, dive: 72, raid: 3, cargo: "Blindaje temporal", gear: "armor", cannon: 0 },
+  { name: "Cruce de los Escoltas", hue: 290, tint: "#efd0ff", fleet: [63, 42, 21, 51], sway: 46, bend: -24, dive: 121, raid: 1, cargo: "Escolta de reserva", gear: "wing", cannon: 2 },
+  { name: "Pliegue del Torbellino", hue: 144, tint: "#a7f4b0", fleet: [63, 51, 45, 30], sway: 55, bend: 40, dive: 89, raid: 2, cargo: "Flota inmovilizada", gear: "freeze", cannon: 1 },
+  { name: "Arco de las Dos Alas", hue: 204, tint: "#b4d7ff", fleet: [63, 45, 63, 21], sway: 64, bend: -41, dive: 94, raid: 3, cargo: "Pulso de precisión", gear: "focus", cannon: 2 },
+  { name: "Naufragios del Silencio", hue: 10, tint: "#ffb798", fleet: [63, 54, 27, 51], sway: 30, bend: 48, dive: 104, raid: 0, cargo: "Cargamento más lento", gear: "slow", cannon: 1 },
+  { name: "Anillo de las Sombras", hue: 268, tint: "#d6b0ff", fleet: [63, 51, 63, 45], sway: 67, bend: -48, dive: 118, raid: 2, cargo: "Cañones gemelos", gear: "twin", cannon: 0 },
+  { name: "Flota de Destrucción", hue: 348, tint: "#fff09d", fleet: [63, 63, 51, 63], sway: 57, bend: 53, dive: 110, raid: 3, cargo: "Rayo de asedio", gear: "siege", cannon: 2 },
+];
+const sides = [-1, 1] as const;
+const beamInks = ["#ffffe6", "#ffb52b", "#ff721780", "#ff4c192a"];
 type Unit = {
   x: number;
   y: number;
@@ -186,6 +201,8 @@ type Shot = {
 export function mission(c: GameCtx, radio = false) {
   c.manualEnd = true;
   const level = (c as GameCtx & { level?: number }).level ?? 1;
+  const sector = sectors[Math.min(10, Math.max(1, level)) - 1];
+  const gear = sector.gear;
   const units: Unit[] = [],
     shots: Shot[] = [];
   const waves = level >= 7 ? 5 : 4;
@@ -193,7 +210,13 @@ export function mission(c: GameCtx, radio = false) {
   let sky: HTMLCanvasElement | undefined,
     ships: HTMLCanvasElement[] = [];
   let railX = 0,
-    railClock = 0;
+    railClock = 0,
+    railStyle = 0,
+    nativePhase = 0,
+    cargoFlash = 0,
+    slower = false,
+    slowNext = false,
+    pulse = 0;
   const railPeriod = level >= 8 ? 3.75 : 5;
   let t = 0,
     wave = 0,
@@ -299,6 +322,7 @@ export function mission(c: GameCtx, radio = false) {
     }
     rank = 0;
     mult = 1;
+    railX = railClock = nativePhase = 0;
     aimed = 0;
     landed = 0;
     rescuedThisWave = false;
@@ -316,8 +340,12 @@ export function mission(c: GameCtx, radio = false) {
         ? 2
         : 3 + Number(wave >= 2 || level >= 4);
     const cols = boss() ? 1 : 6;
+    const entryCol = (level + wave * 3) % 6;
     for (let r = 0; r < rows; r++)
       for (let k = 0; k < cols; k++) {
+        const mask = sector.fleet[r];
+        const slot = wave % 2 === 0 ? cols - k - 1 : k;
+        if (!boss() && !challenge() && !(mask & (1 << slot)) && !(r === 1 && k === entryCol)) continue;
         units.push({
           x: 360,
           y: 175,
@@ -334,7 +362,9 @@ export function mission(c: GameCtx, radio = false) {
       shield = 3;
       immune = 2.6;
     }
-    if (!boss() && !challenge()) entry = units[6 + ((level + wave * 3) % 6)];
+    if (!boss() && !challenge()) {
+      entry = units.find(u => u.row === 1 && u.col === entryCol);
+    }
     pending = !boss() && !challenge();
     if (!boss() && !challenge()) {
       for (let i = 0; i < 3; i++) {
@@ -354,6 +384,32 @@ export function mission(c: GameCtx, radio = false) {
       }
     }
   }
+  function mothershipX(at: number) {
+    const rate = 0.95 + level * 0.018 + nativePhase * 0.1;
+    const motion = Math.sin(at * rate);
+    return 360 + motion * (196 + sector.bend * 0.22) +
+      (sector.raid === 2 ? Math.sin(at * rate * 2) * 24 : 0);
+  }
+  const railCount = () => railStyle === 0 ? 1 : railStyle === 1 ? 2 : 3;
+  const railWidth = () => railStyle === 0 ? 40 : 30;
+  function railLane(i: number) {
+    if (railStyle === 0) return railX;
+    if (railStyle === 1) return railX + (i * 2 - 1) * 75;
+    return i === 0 ? 116 : i === 1 ? clamp(railX, 283, 437) : 603;
+  }
+  function railClips(x: number, buffer = 0) {
+    for (let i = 0; i < railCount(); i++)
+      if (Math.abs(x - railLane(i)) < railWidth() + buffer) return true;
+    return false;
+  }
+  function avoidRail(aim: number) {
+    if (!railX || railClock >= 1.6 || !railClips(aim, 20)) return aim;
+    for (let d = 18; d <= 216; d += 18) {
+      if (aim - d >= 50 && !railClips(aim - d, 20)) return aim - d;
+      if (aim + d <= 670 && !railClips(aim + d, 20)) return aim + d;
+    }
+    return aim;
+  }
   function steer(X: number, Y: number) {
     tx = clamp(X, 50, 670);
     ty = clamp(Y, 590, 935);
@@ -364,7 +420,7 @@ export function mission(c: GameCtx, radio = false) {
     wing = false;
     respawn = 0.72;
     immune = 3;
-    laser = 0;
+    laser = pulse = 0;
     shield = 3;
   }
   let rd: Round | undefined,
@@ -376,6 +432,8 @@ export function mission(c: GameCtx, radio = false) {
   spawn();
   const lane = (i: number) => 120 + 240 * i;
   function pickup() {
+    slower = slowNext;
+    slowNext = false;
     if (repeat) {
       rd = repeat;
       repeat = undefined;
@@ -395,9 +453,20 @@ export function mission(c: GameCtx, radio = false) {
     // Soft grading keeps the session from also charging a second life.
     c.answer(ok, x, y, rd.target, true);
     if (ok) {
-      laser = 4.8;
+      laser = gear === "long" ? 6.2 : 4.8;
       shield = 3;
-      immune = 1.4;
+      immune = gear === "armor" ? 3.6 : 1.4;
+      cargoFlash = 1.35;
+      switch (gear) {
+        case "pulse": pulse = 3.2; break;
+        case "wing": if (!captured) wing = true; break;
+        case "freeze": freeze = Math.max(freeze, 2.85); break;
+        case "focus": focus = 4; break;
+        case "slow": slowNext = true; break;
+      }
+      c.fx.burst(x, y, sector.tint, 36);
+      c.fx.burst(x, y, "#fff4c0", 22);
+      c.sfx("win");
       charge = Math.min(c.progress, c.goal);
       const word = rd.target;
       rd = undefined;
@@ -431,6 +500,16 @@ export function mission(c: GameCtx, radio = false) {
     if (u === carrier && captured && !u.dive) return;
     u.hp = Math.max(boss() && radio && charge < c.goal ? 1 : 0, u.hp - damage);
     u.flash = 0.09;
+    if (boss() && level === 10 && u.hp > 0) {
+      const phase = Number(u.hp < bossMax * 0.67) + Number(u.hp < bossMax * 0.32);
+      if (phase > nativePhase) {
+        nativePhase = phase;
+        railX = 0;
+        railClock = railPeriod - 1.2;
+        c.fx.burst(u.x, u.y, sector.tint, 48);
+        c.sfx("jump");
+      }
+    }
     if (!u.hp) {
       if (u.leader?.hp && u.leader.dive) {
         u.leader.fast = true;
@@ -530,6 +609,8 @@ export function mission(c: GameCtx, radio = false) {
     age += dt;
     manual -= dt;
     burst -= dt;
+    pulse -= dt;
+    cargoFlash -= dt;
     freeze -= dt;
     if (freeze <= 0) drift += dt;
     sweep();
@@ -543,23 +624,20 @@ export function mission(c: GameCtx, radio = false) {
       radio
     ) {
       pending = false;
-      c.say(ord[rank]);
+      const ordinal = rank, squad = wave;
+      (c.say as (text: string, done: () => void, valid: () => boolean) => void)(
+        ord[ordinal], () => {}, () => !c.over && wave === squad && rank === ordinal,
+      );
     }
 
-    // Later sectors add a telegraphed beam. Its aim locks before it fires.
+    // The same lane offsets are used to project the warning, dodge and hit.
     if (boss() && level >= 3) {
       railClock += dt;
       if (railClock >= railPeriod) {
         railClock -= railPeriod;
-        railX = x;
+        railX = sector.cannon === 1 ? clamp(x, 140, 580) : x;
+        railStyle = level === 10 ? nativePhase : sector.cannon;
       }
-      if (
-        railX &&
-        railClock >= 1.2 &&
-        railClock < 1.6 &&
-        Math.abs(x - railX) < 42
-      )
-        danger();
     }
     laser -= dt;
     immune -= dt;
@@ -597,22 +675,31 @@ export function mission(c: GameCtx, radio = false) {
         });
         if (wing)
           shots.push({ x: x + 56, y: y - 15, vx: 0, vy: -920, enemy: false });
+        if (laser > 0 && gear === "twin") {
+          for (const sign of sides)
+            shots.push({ x: x + sign * 70, y: y - 36, vx: 0, vy: -1040, enemy: false });
+        }
         if (laser > 0)
-          for (const sign of [-1, 1])
+          for (let j = 0; j < 2 + 2 * Number(gear === "spread" || gear === "siege"); j++) {
+            const sign = j % 2 ? 1 : -1;
+            const outer = j >= 2;
             shots.push({
-              x: x + sign * 30,
+              x: x + sign * (outer ? 50 : 30),
               y: y - 20,
-              vx: sign * 240,
+              vx: sign * (outer ? 405 : 240),
               vy: -820,
               enemy: false,
             });
+          }
       }
     }
+    if (railX && railClock >= 1.2 && railClock < 1.6 && railClips(x))
+      danger();
     if (correction > 0) {
       correction -= dt;
       if (correction <= 0) rd = undefined;
     } else if (rd) {
-      py += dt * 121;
+      py += dt * (slower ? 108 : 121);
       if (respawn <= 0)
         for (let i = 0; i < rd.options.length; i++) {
           if (!debris.has(i) && Math.hypot(x - lane(i), y - py) < 67) {
@@ -627,7 +714,8 @@ export function mission(c: GameCtx, radio = false) {
         next = 1.25;
       }
     }
-    if (radio && !rd && charge < c.goal && !challenge() && (next -= dt) <= 0)
+    if (radio && !rd && charge < c.goal && !challenge() && (next -= dt) <= 0 &&
+        !(entry?.hp && age < 2.65))
       pickup();
     if (transition > 0) {
       transition -= dt;
@@ -647,8 +735,12 @@ export function mission(c: GameCtx, radio = false) {
         }
       } else if (u.dive > 0) {
         u.dive += dt;
-        u.y += dt * (u.fast ? 355 : 205);
-        u.x = u.startX + Math.sin(u.dive * 3) * 78;
+        u.y += dt * (u.fast ? 355 : 205 + sector.raid * 9);
+        const side = u.startX < 360 ? 1 : -1;
+        const turn = u.dive * (sector.raid === 2 ? 4.4 : 3);
+        const flight = sector.raid === 1 ? side * (1 - Math.cos(turn)) * 0.7 :
+          sector.raid === 3 ? side * Math.sin(turn) * Math.cos(turn * 0.28) : Math.sin(turn);
+        u.x = clamp(u.startX + flight * sector.dive, 34, 686);
         if (Math.hypot(u.x - x, u.y - y) < 50) danger();
         if (u.y > 1050) {
           u.dive = 0;
@@ -662,24 +754,21 @@ export function mission(c: GameCtx, radio = false) {
           }
         }
       } else if (boss()) {
-        u.x = 360 + Math.sin(age * (0.95 + level * 0.018)) * 203;
+        u.x = mothershipX(age);
         u.y = 355 + 32 * Math.sin(age * 2) - descent * 305;
       } else {
-        const shape =
-          wave % 3 === 2
-            ? Math.abs(u.col - 2.5) * 28
-            : wave % 3 === 0
-              ? Math.sin(age * 2 + u.col * 1.3) * 37
-              : 0;
+        const spread = (u.col - 2.5) / 2.5;
+        const shape = (wave % 3 === 2 ? Math.abs(spread) * 68 : 0) +
+          sector.bend * (sector.raid % 2 ? spread : spread ** 2) * (u.row % 2 ? -0.65 : 1);
         const arc = clamp(
-          1 - (age - u.col * 0.115 - u.row * 0.21) / 1.38,
+          1 - (age - (sector.raid % 2 ? 5 - u.col : u.col) * 0.115 - u.row * 0.21) / 1.38,
           0,
           1,
         );
         u.x =
           360 +
           (u.col - 2.5) * 103 +
-          Math.sin(drift * (wave >= 4 ? 2.35 : 1.45) + u.row * 0.22) * 49 +
+          Math.sin(drift * (wave >= 4 ? 2.35 : 1.45) + u.row * 0.22) * sector.sway +
           (u.row % 2 ? 1 : -1) *
             Math.sin(arc * Math.PI * 2) *
             (wave % 2 ? 168 : 242 * arc);
@@ -724,8 +813,8 @@ export function mission(c: GameCtx, radio = false) {
         c.sfx("flip");
         c.fx.burst(x, y, "#dfb4ff", 8);
       }
-      if (laser > 0 && Math.abs(u.x - x) < (boss() ? 101 : 44) && u.y < y)
-        hit(u, dt * 5);
+      if (laser > 0 && Math.abs(u.x - x) < (boss() ? 101 : gear === "siege" ? 65 : 44) && u.y < y)
+        hit(u, dt * (gear === "siege" ? 7 : 5));
     }
     retain(units, (u) => u.hp > 0);
     if (units.length && !challenge()) {
@@ -736,11 +825,14 @@ export function mission(c: GameCtx, radio = false) {
       if (!boss() && (dive -= dt) <= 0) {
         dive = 4.7 - level * 0.19;
         raids++;
-        const leader =
-          units
-            .slice()
-            .reverse()
-            .find((a) => !a.dive && a !== carrier) ?? units[0];
+        let leader = units[0];
+        for (let i = units.length - 1; i >= 0; i--) {
+          const u = units[i];
+          if (!u.dive && u !== carrier) {
+            leader = u;
+            break;
+          }
+        }
         const mate = units.find(
           (a) =>
             a !== leader && a !== carrier && !a.dive && a.row === leader.row,
@@ -770,6 +862,10 @@ export function mission(c: GameCtx, radio = false) {
       }
       if (s.enemy) {
         const near = Math.hypot(s.x - x, s.y - y);
+        if (pulse > 0 && near < 121) {
+          s.y = 1100;
+          continue;
+        }
         if (!s.grazed && near > 29 && near < 60 && s.y > y && immune <= 0) {
           s.grazed = true;
           focus = Math.min(4, focus + 1);
@@ -840,7 +936,7 @@ export function mission(c: GameCtx, radio = false) {
   }
   function draw(g: G) {
     if (!sky) {
-      sky = galaxy(228 + (level - 1) * 31);
+      sky = galaxy(sector.hue);
       ships = [0, 1, 2, 3, 4].map(sprite);
     }
     g.fillStyle = "#08031e";
@@ -864,7 +960,7 @@ export function mission(c: GameCtx, radio = false) {
           214,
           x,
           y - 30,
-          ["#ffffe6", "#ffb52b", "#ff721780", "#ff4c192a"][i],
+          beamInks[i],
           10 + i * i * 6 + Math.sin(t * 63) * 3,
         );
       for (let i = 0; i < 18; i++) {
@@ -883,17 +979,13 @@ export function mission(c: GameCtx, radio = false) {
     }
     if (railX && railClock < 1.6 && !victory) {
       const firing = railClock >= 1.2;
-      line(g, railX, 410, railX, 1000, firing ? "#ff1754" : "#ff234433", 66);
-      line(
-        g,
-        railX,
-        410,
-        railX,
-        1000,
-        firing ? "#ffffcf" : "#ff5a72",
-        firing ? 25 : 3,
-      );
-      if (!firing) label(g, "!", railX, 535, 44, "#ffe566");
+      for (let i = 0; i < railCount(); i++) {
+        const lane = railLane(i);
+        const width = railWidth();
+        line(g, lane, 410, lane, 1000, firing ? "#ff1754" : "#ff234450", width * 2);
+        line(g, lane, 410, lane, 1000, firing ? "#ffffcf" : "#ff5a72", firing ? 15 : 3);
+        if (!firing) label(g, "!", lane, 535, 36, "#ffe566");
+      }
     }
     for (const u of units) {
       const w = boss() ? 242 : 91;
@@ -994,6 +1086,7 @@ export function mission(c: GameCtx, radio = false) {
         oval(g, X, 45, 10, length * 0.4, "#1c88ff99");
         oval(g, X, 41, 5, length * 0.27, "#a1ffff");
       }
+      if (pulse > 0) ring(g, 0, 0, 121, "#baf9ff");
       if (immune > 0) {
         oval(g, 0, 0, 60, 60, "#33eaff33");
         ring(g, 0, 0, 60, "#9cffff");
@@ -1070,8 +1163,13 @@ export function mission(c: GameCtx, radio = false) {
       label(g, msg, 360, 563, 32, "#e5faff");
     }
     if (laser > 0) {
-      slab(g, 360 - 55 * laser, 978, 110 * laser, 8, "#ffe661", 4);
-      if (laser > 2.01) label(g, "LÁSER  ×3", 360, 950, 29, "#ffec95");
+      const width = 100 * laser;
+      slab(g, 360 - width / 2, 978, width, 8, "#ffe661", 4);
+      if (cargoFlash > 0) {
+        ring(g, x, y, 46 + (1.35 - cargoFlash) * 85, sector.tint);
+        slab(g, 151, 855, 418, 55, "#131639e8", 13);
+        label(g, sector.cargo, 360, 882, 28, sector.tint);
+      }
     }
   }
   onSurge(c, () => {
@@ -1112,7 +1210,7 @@ export function mission(c: GameCtx, radio = false) {
         py > 560 &&
         !debris.has(rd.options.indexOf(rd.target))
       ) {
-        steer(lane(rd.options.indexOf(rd.target)), 721);
+        steer(avoidRail(lane(rd.options.indexOf(rd.target))), 721);
         return;
       }
       let target = units[0],
@@ -1130,16 +1228,20 @@ export function mission(c: GameCtx, radio = false) {
       }
       if (captured && carrier) target = carrier;
       let X = boss()
-        ? 360 + Math.sin((age + 0.39) * (0.95 + level * 0.018)) * 203
+        ? mothershipX(age + 0.39)
         : (target?.x ?? 360);
       for (const s of shots)
         if (s.enemy && s.y > y - 175 && s.y < y && Math.abs(s.x - x) < 60)
           X = x + (x > 360 ? -136 : 136);
-      if (railX && railClock < 1.6 && Math.abs(X - railX) < 70)
-        X = railX + (railX > 360 ? -125 : 125);
+      X = avoidRail(X);
       steer(X, 840);
     },
     dbg: () => ({
+      sector: sector.name,
+      gear,
+      slower,
+      pulse,
+      nativePhase,
       age,
       manual,
       entry: entry?.col ?? -1,

@@ -536,13 +536,13 @@ Ten territories now have twenty maze layouts with different corridor cuts, bypas
 
 | Batch | Item | Initial finding | Current behavior and limits |
 | --- | --- | --- | --- |
-| 320 | 1 | Partial | The marked courier now flies a centered figure eight or contracting spiral into a rotating slot. It cannot be eliminated before the first visible turn. Destroying it on entry adds two focus. Isolated checks cover both halves and all six slots. |
+| 320 | 1 | Partial | The marked courier now flies a centered figure eight or contracting spiral into a rotating slot. It cannot be eliminated before the first visible turn. A new cargo call waits until its entry is complete. Destroying it on entry adds two focus. Isolated checks cover both halves and all six slots. |
 | 320 | 2 | Core found | The beam capture, diving banner window and rescued wing ship remain. Reviewed the capture window and rescue conditions in source. |
 | 320 | 3 | Core found | Matched leaders carry the tag. Removing the leader stops its partner. The isolated pair test verifies the breakoff. The opposite kill order triggers the blitz branch. |
 | 320 | 4 | Core found | Every third regular wave remains a precision challenge. Checked the absence of hostile bullets. Reviewed the tagged bonus and accuracy scoring. |
 | 320 | 5 | Core found | An escaped carrier rejoins a later regular formation. Reviewed the escape, respawn and banner windows in source. |
-| 320 | 6 | Core found | Primero, Segundo and Tercero still advance rank in order. Checked the fixed clip files and reviewed multiplier logic. |
-| 320 | 7 | Core found | A wrong cargo collision now grades once, costs one heart and repeats the actual cargo even across a wave change. Correct cargo supplies the laser. Finishing requires all deliveries. Touch and isolated checks exercise both paths. |
+| 320 | 6 | Core found | Primero, Segundo and Tercero still advance rank in order. The recorded words passed the transcript screen. A queued ordinal expires if its squad or rank changes. |
+| 320 | 7 | Core found | A wrong cargo collision now grades once, costs one heart and repeats the actual cargo even across a wave change. Correct cargo supplies the sector power and laser, with a visible burst and banner. Finishing requires all deliveries. Touch and isolated checks exercise both paths. |
 | 320 | 8 | Partial | Late flashes cycle across surviving ships. A match freezes sway and lifts a visible timer. A decoy cannot stop the formation. Verified drift during and after the freeze separately. |
 
 ## Galerías de ámbar · `excava`

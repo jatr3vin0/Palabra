@@ -33,7 +33,7 @@ export const lessons = {
   escuadron: [
     "Weave through the diving ships and defeat their mothership.",
     "Catch the matching pod",
-    "Shoot the looping picture for focus. Flashing matches freeze later waves. Catch the named cargo to break the mothership shield.",
+    "Shoot the marked courier for focus. Fly into named cargo to charge this sector’s power and weaken the mothership shield. Flashing matches freeze later waves.",
   ],
   invasores: [
     "Move beneath the fleet. Shoot through gaps in your cover.",

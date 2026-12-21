@@ -228,3 +228,69 @@ test("hundred mixed flights collect all the cargo and defeat the mothership", ()
   console.log(failures.length, failures.slice(0, 10));
   assert.equal(failures.length, 0);
 });
+
+test("all ten opening fleets and cargo powers are physically distinct", () => {
+  const formations = new Set(), gear = new Set();
+  for (let level = 1; level <= 10; level++) {
+    const { c, f, tick, d } = setup(level);
+    f.protect();
+    tick(151);
+    formations.add(f.units.map(u => [u.row, u.col, Math.round(u.x), Math.round(u.y)].join(":")).join(","));
+    f.pickup();
+    f.collect(0);
+    gear.add(d().gear);
+    assert.equal(c.progress, 1);
+    assert.equal(d().charge, 1);
+    assert(d().laser >= 4.8);
+    if (level === 1) assert(d().laser > 6);
+    if (level === 3) assert(d().pulse > 3);
+    if (level === 6) assert(d().freeze > 2.5);
+    if (level === 7) assert.equal(d().focus, 4);
+    if (level === 8) {
+      f.pickup();
+      assert(d().slower);
+    }
+  }
+  assert.equal(formations.size, 10);
+  assert.equal(gear.size, 10);
+});
+test("level ten mothership crosses both visible thresholds while staying cargo-gated", () => {
+  const { c, d, f, tick } = setup(10);
+  f.next(6);
+  f.protect();
+  tick(140);
+  const u = f.units[0];
+  f.hit(u, 48);
+  assert.equal(d().nativePhase, 1);
+  f.hit(u, 39);
+  assert.equal(d().nativePhase, 2);
+  f.hit(u, 999);
+  assert.equal(u.hp, 1);
+  assert.equal(c.progress, 0);
+});
+
+test("the last sector still supports a capture, rescue and escaped-carrier return", () => {
+  for (const rescued of [true, false]) {
+    const { c, f, s, tick, d } = setup(10);
+    f.protect();
+    for (let i = 0; i < 156 && !d().captured; i++) {
+      s.solve();
+      tick(1);
+    }
+    assert(d().captured, "the tractor beam can catch the wing ship");
+    const first = f.carrier();
+    for (let i = 0; i < 225 && !first.dive; i++) tick(1);
+    assert(first.dive > 0, "the captured ship travels on the carrier's dive");
+    if (rescued) {
+      assert.equal(f.banner(first).es, d().word, "the rescue has its own marked window");
+      f.hit(first, 5);
+      assert(d().wing && !d().captured && d().rescues === 1);
+    } else {
+      for (let i = 0; i < 280 && d().escapes === 0; i++) tick(1);
+      assert(d().captured && d().escapes === 1);
+      f.next(2);
+      assert(f.carrier() && f.carrier().dive > 0, "the next formation carries the same captive");
+    }
+    assert.equal(c.progress + c.wrong, 0, "the rescue stays separate from cargo grading");
+  }
+});

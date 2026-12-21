@@ -388,3 +388,6 @@ Invasores de Palabras now has ten sectors with different formation heights, cove
 
 
 La Honda de David now has fifty terrain arrangements across ten terraces. The terrain changes where stones bounce and structures settle. The named tower refunds the shot and unlocks a local favor. Coloso de Soberbia throws marked rocks, rolling slabs and broken shock rings in its own finale. The wood call reuses the clearer existing “Siguiente: Madera” recording. See the [Honda report](REVIEW-A-GAMES-REPORT.md#la-honda-de-david--ten-terraces-and-the-colossus-of-pride--21-december).
+
+
+Escuadrón de Palabras now flies through ten sectors with new gaps in the flight formations, diving patterns and named-cargo powers. The level-ten mothership changes cannon geometry twice before the Accuser's Ship encounter. Its three attacks are crossing fighters, track mines and moving gates with a safe crossing. The radio queues ordinal calls against the active squad. See the [Escuadrón report](REVIEW-A-GAMES-REPORT.md#escuadrón-de-palabras--ten-flight-sectors-and-the-accusers-ship--21-december).
