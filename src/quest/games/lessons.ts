@@ -173,7 +173,7 @@ export const lessons = {
   honda: [
     "Pull the orb back, aim at a weak point and release.",
     "Hit the named tower first",
-    "Hit the named tower first for a refund. Break the shown material, use the starred verb and land a clean crystal shot. Banners reveal the arc.",
+    "Hit the named tower first to refund your stone and charge the local power. Break the shown material, use the starred verb and land a clean crystal hit for three stars.",
   ],
   misiles: [
     "Tap ahead of a falling comet so it enters the expanding blast.",

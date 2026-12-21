@@ -188,7 +188,7 @@ async function scenario({ level, mode }) {
         !d().refunds,
       "wrong",
     );
-  else check(!c.wrong && c.progress === 1 && d().refunds === 1, "refund");
+  else check(!c.wrong && c.progress === 1 && d().refunds === 1 && d().favor, "refund and favor");
   if (mode === "gold") {
     check(d().gold && d().medal & 4, "gold reward");
     until(() => !d().cool && !d().clear);
@@ -218,7 +218,7 @@ async function scenario({ level, mode }) {
     const b = await lib.launch();
     try {
       const p = await b.newPage({
-          viewport: { width: 390, height: 844 },
+          viewport: process.env.WIDE ? { width: 844, height: 390 } : { width: 390, height: 844 },
           isMobile: true,
           hasTouch: true,
         }),

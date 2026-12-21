@@ -28,6 +28,7 @@ modules["./finales"] = compile("finales");
 const { journey, chapters, relicRule } = compile("pilgrimage"),
   { trial } = compile("trials");
 modules["./ramAssault"] = compile("ramAssault");
+modules["./colossusAssault"] = compile("colossusAssault");
 const { outline } = (modules["./effigy"] = compile("effigy"));
 modules["./despairAssault"] = compile("despairAssault");
 const { assault } = compile("assault");
@@ -225,3 +226,20 @@ assert(ram.cast(null, 254, 786, 2), "the plasma wall sweeps the middle");
 assert(!ram.cast(null, 125, 786, 2), "the western opening is safe");
 assert(!ram.cast(null, 367, 786, 2), "the eastern opening is safe");
 console.log("PASS Invasores locked beam, crossing escort and twin plasma openings");
+
+const colossus = assault(journey("honda", routes.honda, 10));
+colossus.update(1.1, 360, 790, 0);
+assert(!colossus.cast(null, 360, 790, 0), "the craters are visible before the stones fall");
+colossus.update(1.25, 360, 790, 0);
+assert(colossus.cast(null, 360, 745, 0), "the center projectile falls on its announced line");
+assert(!colossus.cast(null, 447, 745, 0), "the gap between craters stays safe");
+colossus.reset();
+colossus.update(1.36 + 1.3 * (0.5 / 1.22), 360, 790, 1);
+assert(colossus.cast(null, 360, 555, 1), "the leading slab rolls across its sloped line");
+assert(!colossus.cast(null, 360, 766, 1), "staggering keeps later lines clear");
+colossus.reset();
+colossus.update(1.72 + 1.5 * 0.35, 360, 790, 2);
+assert(colossus.cast(null, 275, 817, 2), "the first shock ring reaches the center aisle");
+assert(!colossus.cast(null, 387, 781, 2), "the marked right wedge is safe");
+assert(!colossus.cast(null, 163, 781, 2), "the marked left wedge is safe");
+console.log("PASS Honda craters, staggered slabs and broken shock rings");

@@ -798,6 +798,7 @@ export const T = {
   glassH: "Cristal",
   stoneH: "Piedra",
   woodH: "Madera",
+  nextWoodH: "Siguiente: Madera",
   chainH: "¡Cadena!",
   dangerT: "¡Peligro!",
   grabT: "¡Agarra!",

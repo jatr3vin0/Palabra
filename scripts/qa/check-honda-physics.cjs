@@ -212,23 +212,23 @@ test("hundred mixed tower routes clear the order and all five layouts", () => {
 });
 test("physical shard impacts topple adjacent towers and multiply the settled score", () => {
   const paths = [
-    [94, 715],
-    [22, 715],
-    [82, 715],
-    [112, 715],
-    [22, 715],
-    [106, 871],
-    [106, 715],
-    [22, 715],
-    [64, 733],
-    [106, 853],
+    [94, 715, 4],
+    [22, 715, 4],
+    [82, 715, 4],
+    [112, 715, 4],
+    [22, 715, 4],
+    [106, 871, 12],
+    [106, 715, 4],
+    [22, 715, 12],
+    [64, 739, 4],
+    [106, 853, 8],
   ];
-  paths.forEach(([x, y], i) => {
+  paths.forEach(([x, y, delay], i) => {
     const { d, f, c, tick, heard } = setup(i + 1);
     f.pick(d().goalVerb);
     f.shoot({ x, y });
     if (d().goalVerb) {
-      tick(i === 5 ? 8 : 4);
+      tick(delay);
       f.act();
     }
     let travel = false;
@@ -247,18 +247,18 @@ test("physical shard impacts topple adjacent towers and multiply the settled sco
 });
 test("one aimed launch can earn all three opening stars at every level", () => {
   const paths = [
-    [112, 805],
-    [22, 775],
-    [88, 775],
-    [100, 835],
-    [22, 715],
-    [22, 811],
-    [112, 805],
-    [76, 757],
-    [34, 775],
-    [46, 841],
+    [112, 805, 4],
+    [22, 775, 4],
+    [88, 781, 4],
+    [100, 835, 4],
+    [22, 739, 4],
+    [22, 817, 8],
+    [112, 817, 4],
+    [76, 757, 12],
+    [34, 787, 4],
+    [46, 871, 12],
   ];
-  paths.forEach(([x, y], i) => {
+  paths.forEach(([x, y, delay], i) => {
     const { s, d, c, tick } = setup(i + 1);
     const button = { x: 90 + 180 * d().goalVerb, y: 936 };
     s.down(button);
@@ -266,10 +266,10 @@ test("one aimed launch can earn all three opening stars at every level", () => {
     s.down({ x: 163, y: 727 });
     s.up({ x, y });
     if (d().goalVerb) {
-      tick(i === 5 ? 8 : i === 9 ? 12 : 4);
+      tick(delay);
       s.act();
     }
-    tick(199);
+    for (let frame = 0; frame < 204 && !d().impactScore; frame++) tick(1);
     assert.equal(d().medal, 7, "stars " + (i + 1));
     assert.equal(c.progress, 1);
     assert(!c.wrong);
@@ -357,5 +357,37 @@ test("Spanish wind direction agrees with drift and the preview is step-independe
     for (let i = 0; i < 60; i++) f.project(b, 1 / 60);
     assert(Math.abs(a.x - b.x) < 1e-6 && Math.abs(a.y - b.y) < 1e-6);
     assert.equal(a.x > still, right);
+  }
+});
+
+test("all fifty layouts use distinct physical geometry with aligned launch surfaces", () => {
+  const field = new Set();
+  for (let level = 1; level <= 10; level++) {
+    const { d, f } = setup(level);
+    for (let stage = 1; stage <= 5; stage++) {
+      f.init(stage);
+      const { pieces, platforms } = d();
+      field.add(JSON.stringify(pieces.map(({ x, y, kind }) => [x, y, kind])));
+      for (let col = 0; col < 3; col++) {
+        const base = pieces.find(p => p.col === col);
+        assert.equal(base.y + base.h / 2, platforms[col]);
+      }
+    }
+  }
+  assert.equal(field.size, 50);
+});
+test("an answered order earns the sector favor and never pays again without a new order", () => {
+  for (let level = 1; level <= 10; level++) {
+    const { c, d, f } = setup(level);
+    const oldStock = d().stock;
+    f.collide(f.pieces.find(p => p.col === 0 && p.kind === "wood"));
+    assert(d().favor, d().terrace);
+    assert.equal(c.progress, 1);
+    assert.equal(d().stock, oldStock + (level === 7 ? 3 : 1));
+    if (level === 1) assert(d().reveal >= 6);
+    if (level === 2 || level === 4 || level === 6) assert(d().stored);
+    if (level === 8) assert(d().gold);
+    f.collide(f.pieces.find(p => p.col === 2 && p.hp));
+    assert.equal(c.progress, 1);
   }
 });

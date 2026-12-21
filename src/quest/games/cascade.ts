@@ -18,6 +18,21 @@ export const honda: GameDef = {
   },
   make: (c) => guided(c, "honda", () => cascade(c, true)),
 };
+// Terrace heights are collision surfaces. Later rounds rotate the foundation
+// profile, so the terrain changes which tower can be hit from the side.
+const terraces = [
+  { name: "Patio del Guijarro", glow: "#ffda91", ledge: [0, 0, 0], lane: [357, 487, 617], wind: [44, -55, 44], boon: "Mira extendida", power: "sight" },
+  { name: "La Veta", glow: "#ddddfa", ledge: [0, 18, 0], lane: [353, 488, 622], wind: [58, -67, 51], boon: "Piedra pesada", power: "heavy" },
+  { name: "Puente de las Ráfagas", glow: "#a4dcff", ledge: [19, 0, 13], lane: [352, 490, 630], wind: [-78, 68, -59], boon: "Viento en calma", power: "calm" },
+  { name: "Gradas del Peregrino", glow: "#ffbf98", ledge: [0, 17, 31], lane: [352, 483, 615], wind: [61, -63, -72], boon: "Piedra de rebote", power: "bounce" },
+  { name: "Falla del Desánimo", glow: "#f7a1ac", ledge: [35, 2, 21], lane: [355, 484, 609], wind: [-68, -61, 58], boon: "Derrumbe", power: "crumble" },
+  { name: "Arcos de Cristal", glow: "#a3fff1", ledge: [8, 8, 14], lane: [357, 487, 617], wind: [-57, 78, -59], boon: "Escudos abiertos", power: "open" },
+  { name: "Vereda del Refugio", glow: "#d8f18f", ledge: [33, 20, 5], lane: [356, 488, 622], wind: [-58, 61, 74], boon: "Dos piedras", power: "reserve" },
+  { name: "Bóveda de las Tres Alas", glow: "#edb9fc", ledge: [24, 5, 34], lane: [365, 491, 620], wind: [61, -76, 84], boon: "Piedra de oro", power: "gold" },
+  { name: "El Camino de la Polvareda", glow: "#ff9b78", ledge: [16, 7, 0], lane: [357, 487, 617], wind: [-84, 80, -86], boon: "Cadena reforzada", power: "shards" },
+  { name: "Cantera de Humillación", glow: "#ffe498", ledge: [32, 8, 24], lane: [352, 482, 616], wind: [82, -86, 88], boon: "Onda de impacto", power: "wave" },
+];
+const sides = [-1, 1] as const;
 const ax = 163,
   ay = 727,
   ground = 892;
@@ -48,14 +63,21 @@ function label(
 export function cascade(c: GameCtx, radio = false) {
   c.manualEnd = true;
   const level = (c as GameCtx & { level?: number }).level ?? 1;
+  const terrace = terraces[Math.min(10, Math.max(level, 1)) - 1];
+  const platforms = [ground, ground, ground];
+  let favor = false, favorFlash = 0, stored = false, charged = false, extraOpen = 0;
   type Shard = Orb & { source: number; life: number };
   const shards: Shard[] = [];
   const results = [0, 0, 0, 0, 0];
   const tints = ["#edbf82", "#7ad9ff", "#ff7950", "#bf9fff"];
   const noop = () => {};
+  let layout = 0;
   function announce(text: string) {
+    const id = layout;
     if (radio)
-      (c.say as (word: string, played: () => void) => void)(text, noop);
+      (c.say as (word: string, played: () => void, current: () => boolean) => void)(
+        text, noop, () => !c.over && id === layout,
+      );
   }
   const pieces: Piece[] = [],
     bits: Orb[] = [];
@@ -76,6 +98,7 @@ export function cascade(c: GameCtx, radio = false) {
     refunds = 0;
   const verbs = [T.breakH, T.flyA, T.fallingBridge, T.divideH],
     materials = [T.woodH, T.glassH, T.stoneH];
+  const materialCall = () => goalKind === 0 ? T.nextWoodH : materials[goalKind];
   let chosen = 0,
     verb = 0,
     wind = 0,
@@ -138,9 +161,30 @@ export function cascade(c: GameCtx, radio = false) {
   const preview: Orb = { x: ax, y: ay, vx: 0, vy: 0 };
   const itemStyle = { hl: 0 };
 
-  const open = () => clock % 3 < 2.12;
+  const cycle = (t: number) => (t + (stage - 1) * (level - 1) * 0.035) % 3;
+  const opening = 2.12 - (level - 1) * 0.024;
+  const open = (t = clock) => t < extraOpen || cycle(t) < opening;
+  function bless(x: number, y: number) {
+    if (favor) return;
+    favor = true;
+    favorFlash = 1.75;
+    switch (terrace.power) {
+      case "sight": reveal = Math.max(reveal, 6); break;
+      case "heavy":
+      case "bounce":
+      case "open": stored = true; break;
+      case "calm": wind = 0; break;
+      case "reserve": stock += 2; break;
+      case "gold": gold = true; break;
+    }
+    c.fx.burst(x, y, terrace.glow, 36);
+    c.fx.burst(x, y, "#fff6ce", 20);
+    c.sfx("jump");
+  }
   function make() {
-    blocked = prior = false;
+    layout++;
+    blocked = prior = favor = false;
+    favorFlash = 0;
     goalKind = (level + stage) % (stage === 1 ? 2 : 3);
     goalVerb = (level + stage - 2) % 4;
     if (!retry || !call)
@@ -150,25 +194,28 @@ export function cascade(c: GameCtx, radio = false) {
           : undefined;
     gems.length = 0;
     pieces.length = bits.length = split.length = shards.length = 0;
-    if (retry) gold = false;
+    if (retry) gold = stored = false;
+    extraOpen = terrace.power === "open" && stored && call ? 7 : 0;
+    if (extraOpen) stored = false;
     fullFlash = chainFlash = fallen = cascadeMask = shotScore = 0;
     multiplier = 1;
     wild = activated = boost = penalized = false;
     medal = 0;
     clock = 0;
-    wind = stage < 3 ? 0 : stage % 2 ? 44 : -55;
+    wind = stage < 3 ? 0 : terrace.wind[stage - 3];
     if (radio) {
       if (retry && call) c.say(call.target.es);
       if (wind) announce(wind > 0 ? T.windRightH : T.windLeftH);
-      announce(materials[goalKind]);
+      announce(materialCall());
     }
     orb = handle = undefined;
     cool = clear = 0;
     stock = level >= 7 ? 5 : 6;
     retry = false;
     for (let col = 0; col < 3; col++) {
-      const x = 357 + 130 * col;
-      let y = ground;
+      const x = terrace.lane[col];
+      const height = terrace.power === "shards" && stage === 1 ? 11 : terrace.ledge[(col + stage - 1) % 3];
+      let y = platforms[col] = ground - height;
       function add(kind: Piece["kind"], w: number, h: number) {
         pieces.push({
           x,
@@ -220,14 +267,18 @@ export function cascade(c: GameCtx, radio = false) {
     a.y += dt * a.vy + dt * dt * 561;
     a.vy += dt * 1122;
   }
-  function hit(a: Orb) {
-    for (const p of pieces)
+  function hit(a: Orb, cautious = false) {
+    for (const p of pieces) {
+      // Reject a near graze on an incorrect tower when choosing a trajectory.
+      // Frame lengths and subdivision can change the exact collision sample.
+      const margin = cautious && call && p.col < 2 && call.options[p.col] !== call.target ? 19 : 15;
       if (
         p.hp > 0 &&
-        Math.abs(p.x - a.x) < p.w / 2 + 15 &&
-        Math.abs(p.y - a.y) < p.h / 2 + 15
+        Math.abs(p.x - a.x) < p.w / 2 + margin &&
+        Math.abs(p.y - a.y) < p.h / 2 + margin
       )
         return p;
+    }
   }
   function breakPiece(p: Piece, force = 1) {
     if (!p.hp || (call && p.col < 2)) return;
@@ -254,7 +305,7 @@ export function cascade(c: GameCtx, radio = false) {
               y: p.y,
               vx: dir * 455,
               vy: -184,
-              life: 0.46,
+              life: favor && terrace.power === "shards" ? 0.58 : 0.46,
             });
       }
       if (material(p) === goalKind) earn(1, p.x, p.y);
@@ -281,7 +332,7 @@ export function cascade(c: GameCtx, radio = false) {
           Math.abs(p.y - chip.y) > p.h / 2 + 10
         )
           continue;
-        breakPiece(p);
+        breakPiece(p, favor && terrace.power === "shards" ? 2 : 1);
         if (!p.hp) cascadeMask |= 1 << neighbor;
         c.fx.burst(chip.x, chip.y, "#76ffea", 11);
         chip.life = 0;
@@ -307,7 +358,6 @@ export function cascade(c: GameCtx, radio = false) {
       c.answer(ok, p.x, p.y, w, true);
       c.setPrompt({ say: w.es, es: w.es, en: w.en, emoji: w.emoji });
       if (!ok) {
-        c.say(w.es);
         penalized = blocked = true;
         c.fx.burst(p.x, p.y, "#ff4559", 26);
         return;
@@ -320,6 +370,7 @@ export function cascade(c: GameCtx, radio = false) {
         if (gold) earn(4, p.x, p.y);
       }
       boost = true;
+      bless(p.x, p.y);
     } else if (!call && clean && p.kind === "gem") {
       gold = true;
       earn(4, p.x, p.y);
@@ -334,8 +385,12 @@ export function cascade(c: GameCtx, radio = false) {
     if (p.kind === "gem") direct++;
     // A correct order sends a shock through the tower. A stone foundation
     // still needs a heavy round or two separate hits.
-    breakPiece(p, wild || verb === 0 ? 2 : 1);
-    if (verb === 2 || wild) {
+    breakPiece(p, wild || verb === 0 || (charged && terrace.power === "heavy") ? 2 : 1);
+    if (favor && terrace.power === "crumble" && clean) {
+      const base = pieces.find((q) => q.hp && q.col === p.col && q.kind === "wood");
+      if (base) breakPiece(base);
+    }
+    if (verb === 2 || wild || (favor && terrace.power === "wave" && clean)) {
       c.fx.burst(p.x, p.y, "#ff733a", 35);
       for (const q of pieces)
         if (
@@ -363,7 +418,7 @@ export function cascade(c: GameCtx, radio = false) {
       if (!p.hp) continue;
       p.vy += dt * 1070;
       p.y += dt * p.vy;
-      let floor = ground,
+      let floor = platforms[p.col],
         base: Piece | undefined;
       for (const a of pieces)
         if (
@@ -396,6 +451,8 @@ export function cascade(c: GameCtx, radio = false) {
     if (c.over || clear || cool || orb || !stock) return;
     verb = chosen;
     wild = gold;
+    charged = stored;
+    stored = false;
     gold = penalized = blocked = activated = false;
     fallen = cascadeMask = shotScore = 0;
     multiplier = 1;
@@ -414,7 +471,7 @@ export function cascade(c: GameCtx, radio = false) {
       activated = true;
       boost = true;
       if (verb === 3 || wild)
-        for (const d of [-1, 1]) split.push({ ...orb, vy: orb.vy + d * 217 });
+        for (const d of sides) split.push({ ...orb, vy: orb.vy + d * 217 });
       if (verb === 2 || wild)
         for (const p of pieces)
           if (p.hp && Math.hypot(orb.x - p.x, orb.y - p.y) < 117) collide(p);
@@ -430,6 +487,7 @@ export function cascade(c: GameCtx, radio = false) {
     if (!orb && !cool && !clear) reveal = Math.max(0, reveal - dt);
     chainFlash -= dt;
     fullFlash -= dt;
+    favorFlash -= dt;
     if (clear) {
       clear = Math.max(0, clear - dt);
       if (!clear) {
@@ -468,7 +526,12 @@ export function cascade(c: GameCtx, radio = false) {
         collect(orb);
         const p = hit(orb);
         if (p) collide(p);
-        if (p || orb.y > ground || orb.x > 752 || age > 2.25) {
+        const floor = shotFloor(orb);
+        if (!p && orb.y >= floor && charged && terrace.power === "bounce" && orb.x < 644) {
+          charged = false;
+          bounce(orb, floor);
+          c.fx.burst(orb.x, orb.y, terrace.glow, 18);
+        } else if (p || orb.y >= floor || orb.x > 752 || age > 2.25) {
           orb = undefined;
           cool = 1.2;
         }
@@ -511,6 +574,15 @@ export function cascade(c: GameCtx, radio = false) {
       aim.x = clamp(aim.x + (d === "left" ? -5 : 5), 15, 152);
     else aim.y = clamp(aim.y + (d === "up" ? 5 : -5), ay - 30, ay + 155);
   }
+  function shotFloor(a: Orb) {
+    for (let i = 0; i < 3; i++)
+      if (Math.abs(a.x - terrace.lane[i]) < 55) return platforms[i];
+    return ground;
+  }
+  function bounce(a: Orb, floor: number) {
+    a.y = floor - 2;
+    a.vy = -Math.max(290, a.vy * 0.7);
+  }
   function solve() {
     if (clear || cool || orb || c.over) return;
     let best = -Infinity,
@@ -521,15 +593,15 @@ export function cascade(c: GameCtx, radio = false) {
     for (let x = 20; x < 151; x += 5)
       for (let y = 712; y < 884; y += 5) {
         const a = ball({ x, y });
-        for (let i = 0; i < 330 && a.x < 742 && a.y < ground; i++) {
+        for (let i = 0; i < 330 && a.x < 742 && a.y < shotFloor(a); i++) {
           project(a, 1 / 155);
-          const p = hit(a);
+          const p = hit(a, true);
           if (!p) continue;
           if (call && p.col < 2 && call.options[p.col] !== call.target) break;
           if (
             call &&
             p.kind === "gem" &&
-            (clock + (i + 1) / 155) % 3 >= 2.02 &&
+            !open(clock + (i + 5) / 155) &&
             !gold
           )
             break;
@@ -569,11 +641,7 @@ export function cascade(c: GameCtx, radio = false) {
       ? (g.canvas.height * 0.72) / g.canvas.width
       : 1;
 
-    const grad = g.createLinearGradient(0, 0, 0, ground);
-    grad.addColorStop(0, "#433965");
-    grad.addColorStop(0.69, "#e89779");
-    grad.addColorStop(1, "#ffe1a4");
-    g.fillStyle = grad;
+    g.fillStyle = "#433965";
     g.fillRect(0, 0, 720, 1000);
     horizon(g, c);
     anchor(g, 548, 388, ratio);
@@ -585,6 +653,14 @@ export function cascade(c: GameCtx, radio = false) {
     g.fillStyle = "#402b49";
     g.fillRect(0, ground, 720, 120);
     line(g, 0, ground, 720, ground, "#f4c876", 10);
+    for (let i = 0; i < 3; i++) {
+      const x = terrace.lane[i], y = platforms[i];
+      if (y === ground) continue;
+      slab(g, x - 55, y, 110, ground - y + 7, "#342941", 5);
+      slab(g, x - 53, y, 106, 6, terrace.glow, 3);
+      for (let j = -35; j < 40; j += 23)
+        line(g, x + j, y + 7, x + j - 8, ground + 3, "#e39b755a", 4);
+    }
     for (const p of pieces) {
       if (!p.hp) continue;
       const { x, y, w, h, kind } = p;
@@ -642,7 +718,7 @@ export function cascade(c: GameCtx, radio = false) {
           line(g, x - 13, y, x - 32, y + h / 2, "#38264c", 5);
         }
         if (kind === "wood")
-          for (const j of [-1, 1])
+          for (const j of sides)
             line(g, x - 28, y + j * 29, x + 28, y - j * 29, "#ffbe74", 8);
         label(
           g,
@@ -668,26 +744,34 @@ export function cascade(c: GameCtx, radio = false) {
     for (const a of bits)
       if (a.y < ground) slab(g, a.x, a.y, 12, 11, "#ffbf79", 3);
     line(g, ax, ground, ax, ay + 63, "#4d2931", 28);
-    for (const j of [-1, 1])
+    for (const j of sides)
       line(g, ax, ay + 70, ax + j * 36, ay, "#633630", 21);
     if (!orb && !cool && !clear) {
       const p = handle ?? aim;
-      for (const j of [-1, 1]) line(g, ax + j * 36, ay, p.x, p.y, "#4b2458", 9);
+      for (const j of sides) line(g, ax + j * 36, ay, p.x, p.y, "#4b2458", 9);
       const a = ball(p, preview);
+      let oneBounce = stored && terrace.power === "bounce";
       for (let i = 1; i <= (reveal > 0 ? 350 : 63); i++) {
         project(a, 1 / 155);
-        if (a.y > ground || a.x > 735) break;
         const target = hit(a);
         if (target) {
           if (reveal > 0) ring(g, a.x, a.y, 18, "#83ffde");
           break;
+        }
+        if (a.x > 735) break;
+        const floor = shotFloor(a);
+        if (a.y >= floor) {
+          if (!oneBounce || a.x >= 644) break;
+          oneBounce = false;
+          bounce(a, floor);
         }
         if (i % 7 === 0)
           oval(g, a.x, a.y, 5 * ratio, 5, reveal > 0 ? "#83ffde" : "#fff3c4");
       }
       anchor(g, p.x, p.y, ratio);
       oval(g, p.x, p.y, 24, 24, gold ? "#ffe264" : tints[chosen]);
-      ring(g, p.x, p.y, 27, "#fff6c2");
+      ring(g, p.x, p.y, 27, stored ? terrace.glow : "#fff6c2");
+      if (stored) ring(g, p.x, p.y, 33, terrace.glow);
       g.restore();
     }
     for (const a of shards) {
@@ -733,6 +817,10 @@ export function cascade(c: GameCtx, radio = false) {
         31,
         "#ffec79",
       );
+    }
+    if (favorFlash > 0) {
+      slab(g, 174, 536, 372, 53, "#312446", 14);
+      label(g, terrace.boon, 360, 562, 28, terrace.glow);
     }
     if (clear) {
       slab(g, 230, 434, 260, 78, "#2a1c3e", 22);
@@ -808,7 +896,7 @@ export function cascade(c: GameCtx, radio = false) {
         g,
         42,
         336,
-        42 + (205 * (clock % 3)) / 3,
+        42 + (205 * cycle(clock)) / 3,
         336,
         open() ? "#71f6bd" : "#ff8866",
         4,
@@ -824,7 +912,7 @@ export function cascade(c: GameCtx, radio = false) {
     update,
     solve,
     hint() {
-      c.say(call?.target.es ?? materials[goalKind]);
+      c.say(call?.target.es ?? materialCall());
     },
     act,
     dir,
@@ -854,6 +942,13 @@ export function cascade(c: GameCtx, radio = false) {
       }
     },
     dbg: () => ({
+      terrace: terrace.name,
+      favor,
+      stored,
+      charged,
+      extraOpen,
+      opening,
+      platforms,
       word: call?.target.es,
       target: call ? call.options.indexOf(call.target) : -1,
       medal,

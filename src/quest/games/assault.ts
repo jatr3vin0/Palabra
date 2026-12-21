@@ -3,6 +3,7 @@ import type { journey } from "./pilgrimage";
 import { outline } from "./effigy";
 import { despairAssault } from "./despairAssault";
 import { ramAssault } from "./ramAssault";
+import { colossusAssault } from "./colossusAssault";
 const { sin, cos } = Math;
 // Telegraph, live time, recovery and radius. Longer casts trade distance
 // for warning instead of simply punishing the same reaction time.
@@ -23,6 +24,7 @@ const faults = [
 export function assault(visit: ReturnType<typeof journey>) {
   if (visit.id === "barriles" && visit.slot >= 150) return despairAssault();
   if (visit.id === "invasores" && visit.slot >= 150) return ramAssault();
+  if (visit.id === "honda" && visit.slot >= 150) return colossusAssault();
   const path = outline(visit),
     final = visit.slot >= 150;
   const face = final ? visit.slot - 150 : visit.family,

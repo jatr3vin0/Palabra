@@ -385,3 +385,6 @@ Vigas y Barriles telegraphs reversing barrels and fire lunges. During the rescue
 
 
 Invasores de Palabras now has ten sectors with different formation heights, cover, descent, countershot sequences and repair powers. Correct orders still advance the Spanish quota. The Ram of Unbelief ends level ten with a locked cannon, crossing escorts and a plasma front with two openings. Human audio and phone acceptance remain open. See the [Invasores report](REVIEW-A-GAMES-REPORT.md#invasores-de-palabras--ten-sectors-and-the-ram-of-unbelief--21-december).
+
+
+La Honda de David now has fifty terrain arrangements across ten terraces. The terrain changes where stones bounce and structures settle. The named tower refunds the shot and unlocks a local favor. Coloso de Soberbia throws marked rocks, rolling slabs and broken shock rings in its own finale. The wood call reuses the clearer existing “Siguiente: Madera” recording. See the [Honda report](REVIEW-A-GAMES-REPORT.md#la-honda-de-david--ten-terraces-and-the-colossus-of-pride--21-december).
