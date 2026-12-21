@@ -846,7 +846,7 @@ Each row refers to the batch size and original item number in the owner’s thre
 | 320 | 2 | Core found | Fixture verified escaped prisoner becomes angry. Inspected visible rápido countdown and increased movement speed. |
 | 320 | 3 | Core found | Tested two-prisoner cargo chain and extra reward. Inspected escalating coins, accelerated fire and Spanish count cues. |
 | 320 | 4 | Core found | Inspected fire along the same ledge, water below and lightning across the row. The element traps reachable enemies and protects the active cargo from automatic selection. |
-| 320 | 5 | Partial | Distinct letter bubbles cycle independently of progress. Bounce on L then U then N then A. Tested incorrect order, repeats and a life refill. At full lives the prize is armor. |
+| 320 | 5 | Partial | Each room announces La luna during its opening. The HUD shows all four letters and highlights the next one. Distinct letter bubbles cycle independently of progress. Bounce on L then U then N then A. Tested incorrect order, repeats and a life refill. At full lives the prize is armor. |
 | 320 | 6 | Core found | Inspected 22-second pursuit, hurry cue, contact damage and reset on room change. |
 | 320 | 7 | Core found | Drawn apples and pears settle until the room changes. Shield fruit appears in the clear banner and the solver now pursues it. Other fruit grants coins. |
 | 320 | 8 | Partial | Burst a prisoner to launch it toward the moving guardian. Tested travel delay, color rejection, three matching hits and reinforcement spawning. Aim is assisted. |

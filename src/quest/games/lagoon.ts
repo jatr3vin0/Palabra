@@ -511,7 +511,12 @@ export function lagoon(c: GameCtx, radio = false) {
       }
       return;
     }
+    const before = age;
     age += dt;
+    if (radio && before < 0.12 && age >= 0.12) {
+      // Queue the spelling bonus behind the opening prisoner target.
+      (c.say as (text: string, ended: () => void) => void)(T.moonL, () => {});
+    }
     fast -= dt;
     light -= dt;
     if (age > 22) {
@@ -851,14 +856,17 @@ export function lagoon(c: GameCtx, radio = false) {
     text(g, "☾ " + room + " / " + rooms, 95, 183);
     text(g, wind < 0 ? "‹ ‹ ‹" : "› › ›", 266, 182);
     text(g, "◉ " + beasts.length, 441, 183);
-    text(
-      g,
-      "LUNA".slice(0, letters) + "·".repeat(4 - letters),
-      610,
-      183,
-      25,
-      "#ffdf77",
-    );
+    const nextLetter = letters % 4;
+    for (let i = 0; i < 4; i++) {
+      const x = 571 + i * 26;
+      const found = i < letters;
+      const active = i === nextLetter;
+      if (active) {
+        const edge = age < 2 && Math.floor(age * 4) % 2 === 0 ? "#65421e" : "#433456";
+        slab(g, x - 11, 166, 22, 32, edge, 6);
+      }
+      text(g, "LUNA"[i], x, 183, 22, found ? "#ffdf77" : active ? "#fff1c2" : "#8d879f");
+    }
     const keys = ["←", "→", "↓", "↑", "○"];
     for (let i = 0; i < 5; i++) {
       glass(

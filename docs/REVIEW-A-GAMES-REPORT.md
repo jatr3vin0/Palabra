@@ -1375,3 +1375,9 @@ No new lines. The standalone build was missing the existing ¡Ahora! clip. Added
 The latest 382 Chromium and WebKit scenarios passed, including 20 forced repeated overflows and 20 three-match tournaments. Some cases seed boards or unlocks. Tournament completion uses solve(). The static build passed with missing voice allowed. The source type filter was empty. Unrelated qa-tmp diagnostics remain.
 
 The follow-up connects late Gemas rival timing to recorded command rates, including slow speech. Invaders now flatten substantial columns on the warned side and steal the next piece when the column is low. The model checks the frozen replacement and the untouched neighboring column. No additional spoken lines. All 382 browser scenarios passed after reducing the maximum lead delay.
+
+## Pompas · opening spelling cue
+
+Each new room queues the existing La luna recording behind the opening prisoner prompt. The HUD shows all four letters, distinguishes those collected and highlights the next one. The existing heart or armor reward still requires collecting them in order. No new spoken lines.
+
+All 120 focused scenarios and 20 campaign runs across all ten levels passed. Browser playback checks matched the actual La luna clip on desktop Chromium and portrait and landscape WebKit at levels 1, 5 and 10. Phone hardware remains open.

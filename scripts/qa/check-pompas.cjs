@@ -23,9 +23,9 @@ async function scenario({ level, mode }) {
     calls.push(r.target.es);
     return r;
   };
-  c.say = (t) => {
+  c.say = (t, ...options) => {
     heard.push(t);
-    say(t);
+    say(t, ...options);
   };
   const check = (b, msg) => {
     if (!b)
@@ -97,7 +97,14 @@ async function scenario({ level, mode }) {
   tick(9);
   snap("start");
   check(d().signal.target.es, "missing order");
-  if (mode === "left" || mode === "right") {
+  if (mode === "intro") {
+    tick(32);
+    check(heard.filter((line) => line === "La luna").length === 1, "opening spelling cue");
+    tick(120);
+    check(heard.filter((line) => line === "La luna").length === 1, "once per room");
+    check(!c.progress && !c.wrong && d().letters === 0, "bonus does not grade the opening");
+    snap("spelling");
+  } else if (mode === "left" || mode === "right") {
     const x = mode === "left" ? 65 : 210;
     fire("down", x, 925);
     tick(18);
@@ -153,7 +160,7 @@ async function scenario({ level, mode }) {
         Object.assign(__quest.save(), { stage: 2, gender: "boy" });
       });
       for (const mode of (
-        process.env.MODES || "jump,fire,left,right,rune"
+        process.env.MODES || "jump,fire,left,right,rune,intro"
       ).split(",")) {
         for (let level = 1; level <= 10; level++) {
           const { shots, ...result } = await p.evaluate(scenario, {
