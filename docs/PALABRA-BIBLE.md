@@ -324,3 +324,5 @@ Tuberías speaks the recovery countdown for every flipped enemy. Simultaneous re
 Burbujas gives armored anchors a quieter, breathy Otra vez cue on the first crack. The cue reuses the existing recording and plays once even when a shot cracks several anchors.
 
 Conecta now uses the full spelling width in every town. The 9×9 finale has eight circuits and a single bridge whose upper deck folds after the named cable passes. All 256 possible width combinations in the finale retain a constructive solution.
+
+The [historical closeout](REVIEW-A-GAMES-REPORT.md) records all 28 tracked implementation items. The [pilgrimage audit](PILGRIMAGE-BOSSES.md) records the new guardian attack and shape tests. Physical phone play, voice listening and the owner's acceptance remain open.

@@ -11,8 +11,8 @@ assert.equal(new Set(roster.map((g) => g.id)).size, 55);
 const ts = require("typescript"),
   fs = require("fs"),
   dir = "src/quest/games/",
-  m = require(process.cwd() + "/dist-quest/voice-clips/manifest.json").clips
-    .narrator,
+  audio = require("node:path").resolve(process.env.QUEST_BUILD || "dist-quest", "voice-clips"),
+  m = require(audio + "/manifest.json").clips.narrator,
   spoken = {};
 new Function(
   "exports",
@@ -109,7 +109,7 @@ for (const [text, file] of Object.entries(embedded)) {
   if (
     !src?.startsWith(prefix) ||
     !Buffer.from(src.slice(prefix.length), "base64").equals(
-      fs.readFileSync("dist-quest/voice-clips/" + file),
+      fs.readFileSync(audio + "/" + file),
     )
   )
     failures.push({ text, reason: "clip bytes" });

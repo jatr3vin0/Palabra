@@ -1593,3 +1593,11 @@ Frases microphone recognition, Parejas sharing and Conecta multitouch are separa
 ### Voice evidence still outstanding
 
 The standalone arcade audit matched all 2,169 currently required clips to their embedded recordings. Before the Deletrea addition, the pronunciation ledger recorded a verified status for 215 of 1,074 lines and a fallback status for five. The other 854 had no corresponding entry. An independent transcript screen checked those 1,074 files and found 739 text matches after normalizing punctuation, accents and numeric equivalents. The other 335 are flagged for listening, including 152 lower-similarity results. The 1,091 new Deletrea segments have separate phoneme and decoding checks. Transcript matches measure intelligibility. Pronunciation and in-game timing still require listening and interaction checks.
+
+### Regression follow-up · 21 December
+
+Invasores now projects a countershot's landing lane on the floor and uses the same trajectory for its guided dodge. A seeded snake countershot costs one life if the ship stays in its path. Evasion preserves both the life and the repair order. Ladrillos now calculates the time needed to reach the returning ball before sending the paddle back to its supply. The far-wall fixture checks the bounce and ensures the supply remains ungraded.
+
+The game radio holds its queue until a fallback recording or device voice finishes. The queue test triggers a missing clip, starts a lesson and an auxiliary call while it is speaking, and checks that the lesson gets the next slot without overlap.
+
+Barriles's “¡Ahora abajo!” and Columnas's “Hielo, agua” reuse the same two phrases and asset keys. Their audio was rebuilt from independently verified vocabulary recordings. Both replacements transcribed as the intended phrases at 88%, 100% and 108% speed. There are no new spoken lines. Human listening, phrase deliveries in live play and the other flagged recordings remain open.
