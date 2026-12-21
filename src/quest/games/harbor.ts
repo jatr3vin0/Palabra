@@ -1,12 +1,13 @@
 import { clamp, person, type Look } from "../draw";
 import type { Pt } from "../engine";
 import { type G, line, oval, ring, slab } from "./field";
+import { dispatchRoute } from "./dispatchRoutes";
 import type { Op } from "./intercepts";
 
 export const doorColors = ["#ec4951", "#3787eb", "#ffb83b"];
 
 // Touch a destination or drag along the quays. Patrols cover the fast lane.
-// Leaving the path between the two ramps runs into a canal wall.
+// Both banks connect through the marked bridges.
 export function harbor(agent: Look, guard: Look) {
   const xs = [124, 354, 594],
     ys = [651, 828];
@@ -18,15 +19,23 @@ export function harbor(agent: Look, guard: Look) {
     arrival = 0,
     protection = 0,
     loot = false;
+  let route = dispatchRoute(1),
+    bridge = -1,
+    signal = false,
+    offerSignal = true;
   let op: Op = "ask",
     goal = 0,
     seed = 0,
     entered = false;
   const point = { x: 0, y: 0 };
-  function start(k: Op, objective: number, level: number) {
+  function start(k: Op, objective: number, level: number, offer = true) {
     op = k;
     goal = objective;
     seed = level;
+    route = dispatchRoute(level + 1);
+    bridge = -1;
+    signal = false;
+    offerSignal = offer;
     x = tx = goal === 0 ? 594 : 124;
     y = ty = 828;
     clock = arrival = 0;
@@ -34,9 +43,9 @@ export function harbor(agent: Look, guard: Look) {
     protection = 1.6;
     entered = false;
   }
-  const crossing = (i: number) => i === 0 || i === 2 || seed % 2 === 0;
   const guardX = () =>
-    360 + 268 * Math.sin(clock * (1.15 + 0.06 * seed) + seed);
+    route.patrol[0] +
+    route.patrol[1] * Math.sin(clock * route.patrol[2] + seed);
   function steer(p: Pt) {
     if (arrival) return;
     tx = clamp(p.x, 72, 652);
@@ -52,29 +61,58 @@ export function harbor(agent: Look, guard: Look) {
     }
     if (entered) protection -= dt;
     const speed = dt * 340;
-    // Route vertical movement through the nearest open bridge to the destination.
-    let dock = 0;
-    for (let i = 1; i < 3; i++)
-      if (crossing(i) && Math.abs(tx - xs[i]) < Math.abs(tx - xs[dock]))
-        dock = i;
-    const across = ty < 740 !== y < 740;
-    const aim = across ? xs[dock] : tx;
-    if (y > 665 && y < 813) {
-      const row = ty < 740 ? ys[0] : ys[1];
+    const farSide = ty < 740;
+    const row = farSide ? ys[0] : ys[1];
+    if (bridge >= 0) {
+      const [near, far] = route.bridges[bridge];
       y += clamp(row - y, -speed, speed);
-    } else if (Math.abs(aim - x) > speed) {
-      x += Math.sign(aim - x) * speed;
+      x = near + (far - near) * ((ys[1] - y) / (ys[1] - ys[0]));
+      if (y === row) bridge = -1;
     } else {
-      x = aim;
-      const row = ty < 740 ? ys[0] : ys[1];
-      y += clamp(row - y, -speed, speed);
+      let aim = tx;
+      if (y !== row) {
+        const mouth = farSide ? 0 : 1;
+        const exit = 1 - mouth;
+        let dock = route.signal;
+        if (!signal || !farSide) {
+          let best = Infinity;
+          for (let i = 0; i < route.bridges.length; i++) {
+            const candidate = route.bridges[i];
+            const cost =
+              Math.abs(x - candidate[mouth]) + Math.abs(tx - candidate[exit]);
+            if (cost >= best) continue;
+            best = cost;
+            dock = i;
+          }
+        }
+        aim = route.bridges[dock][mouth];
+        if (Math.abs(aim - x) <= speed) bridge = dock;
+      }
+      x += clamp(aim - x, -speed, speed);
     }
     if (!entered) return;
     if (!loot && Math.abs(x - 360) < 33 && y > 797) {
       loot = true;
       return "coin";
     }
-    if (!shield && protection <= 0 && Math.abs(x - guardX()) < 40 && y > 792) {
+    if (
+      offerSignal &&
+      !signal &&
+      !farSide &&
+      y === ys[1] &&
+      Math.abs(x - tx) < 6 &&
+      Math.abs(tx - route.bridges[route.signal][0]) < 24
+    ) {
+      signal = true;
+      return "signal";
+    }
+    if (
+      !shield &&
+      protection <= 0 &&
+      Math.abs(x - guardX()) < 40 &&
+      y > 792 &&
+      (x < route.cover[0] || x > route.cover[1])
+    ) {
       protection = 3;
       return "patrol";
     }
@@ -136,7 +174,7 @@ export function harbor(agent: Look, guard: Look) {
     g.restore();
   }
   function draw(g: G, hint: boolean) {
-    slab(g, 18, 575, 684, 303, "#102641", 15);
+    slab(g, 18, 575, 684, 303, route.water, 15);
     for (let j = 0; j < 15; j++) {
       const u = 35 + ((j * 91 + clock * 43) % 600);
       line(
@@ -145,21 +183,29 @@ export function harbor(agent: Look, guard: Look) {
         693 + ((j * 13) % 93),
         u + 39,
         693 + ((j * 13) % 93),
-        "#2c6582",
+        route.foam,
         3,
       );
     }
     for (const yy of ys) {
-      line(g, 59, yy, 661, yy, "#465b75", 59);
+      line(g, 49, yy, 686, yy, route.stone, 56);
       line(g, 59, yy - 29, 661, yy - 29, "#70829a", 4);
+    }
+    for (let i = 0; i < route.bridges.length; i++) {
+      const [near, far] = route.bridges[i];
+      line(g, near + 4, 830, far + 4, 653, "#0c1627", 53);
+      line(g, near, 828, far, 651, "#543d38", 47);
+      for (let j = 1; j <= 12; j++) {
+        const t = j / 13;
+        const u = near + (far - near) * t;
+        const v = 828 - 177 * t;
+        line(g, u - 19, v, u + 19, v, route.plank, 9);
+      }
+      for (let rail = -21; rail <= 21; rail += 42)
+        line(g, near + rail, 825, far + rail, 648, route.foam, 3);
     }
     for (let i = 0; i < 3; i++) {
       const xx = xs[i];
-      if (crossing(i)) {
-        line(g, xx, 678, xx, 801, "#654731", 51);
-        for (let j = 0; j < 8; j++)
-          line(g, xx - 23, 685 + j * 15, xx + 23, 685 + j * 15, "#c28d5e", 12);
-      }
       const cache = op === "ask" || op === "clue" || op === "treasure";
       const target = cache && i === goal;
       if (op === "redGate") {
@@ -237,10 +283,23 @@ export function harbor(agent: Look, guard: Look) {
       oval(g, 360, 826, 17, 17, "#ffb737");
       oval(g, 360, 823, 10, 10, "#ffe584");
     }
+    const [left, right] = route.cover;
+    slab(g, left - 3, 804, right - left + 6, 48, "#082638a0", 5);
+    line(g, left, 806, right, 806, route.foam, 5);
+    if (offerSignal) {
+      const beacon = route.bridges[route.signal][0];
+      ring(
+        g,
+        beacon,
+        828,
+        14 + (signal ? 0 : 4 * Math.sin(clock * 6)),
+        signal ? "#62ffe1" : "#ffdc72",
+      );
+      oval(g, beacon, 828, 7, 7, signal ? "#62ffe1" : "#ffdc72");
+    }
     const gx = guardX();
     oval(g, gx, 828, 39, 30, "#ff564a45");
-    patrolPose.face =
-      Math.cos(clock * (1.15 + 0.06 * seed) + seed) > 0 ? 1 : -1;
+    patrolPose.face = Math.cos(clock * route.patrol[2] + seed) > 0 ? 1 : -1;
     person(g, gx, 835, 0.45, guard, clock * 3, patrolPose);
     if (entered && !arrival) ring(g, tx, ty, 20, "#65dfdb");
     const ax = x + (op === "ferry" ? (goal === 2 ? -1 : 1) * arrival * 108 : 0);
@@ -262,6 +321,20 @@ export function harbor(agent: Look, guard: Look) {
     progress: () => clamp((828 - y) / 177, 0, 1),
     arrival: () => arrival,
     agentX: () => x,
-    position: () => ({ x, y, tx, ty, loot, goal, arrival }),
+    route: () => route,
+    signal: () => signal,
+    position: () => ({
+      x,
+      y,
+      tx,
+      ty,
+      loot,
+      goal,
+      arrival,
+      bridge,
+      signal,
+      name: route.name,
+      beacon: route.bridges[route.signal][0],
+    }),
   };
 }

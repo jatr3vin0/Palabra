@@ -352,3 +352,6 @@ Gemas Rompedoras now opens with ten individually designed formations for both pl
 
 
 Ordena el Mercado has ten conveyor routes. Players can follow the local scanner, dock and surge patterns to stage a marked delivery and collect its perk by completing the correct Spanish order. Drag and drop uses the visible belt centers. The market's shared clock and festival purchases are preserved. The next level-variety audit starts with Frases.
+
+
+Arma la Frase now uses ten harbor layouts and convoy bridge patterns. Reach a harbor seal, then act on the Spanish transmission to claim its favor. Higher-rank orders play at the beginning and rival chatter waits for a clear radio. The next level-variety audit starts with Hamburguesa.

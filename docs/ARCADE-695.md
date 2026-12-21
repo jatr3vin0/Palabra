@@ -589,6 +589,8 @@ Ten locations now route the pilgrim through different scaffold elevations, lifts
 | 150 | 9 | Partial | A pursuing patrol closes during the escape. A missed maneuver consumes armor or a life and repeats the same spoken order at that gate. The driver retains the sentence and earns credit once on completion. |
 | 150 | 10 | Partial | Clean transmissions earn Agente, Capitán or Comandante. A flawless session unlocks optional routes in the first four chapters and advanced orders in later ones. The past-tense guard report closes the door. The idiom warns of a burning road. A wrong route raises an alarm and replays the order. |
 
+The ten harbors now use different bridge geometry, patrol lanes, cover and dispatch seals. A seal grants its local favor only after the player executes the current Spanish order. The ten convoy routes also have different sequences for the closing bridge and different gate timing. The full player order plays when each intercept starts, including at higher ranks. Rival transmissions wait for the radio to clear.
+
 ## Gemas · `gemas`
 
 | Batch | Item | Initial finding | Current behavior and limits |

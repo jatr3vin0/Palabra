@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { convoy } from "../../src/quest/games/convoy";
 
-for (let level = 1; level <= 10; level++) {
+for (let level = 0; level < 10; level++) {
   for (const pace of [0.4, 0.6, 0.8, 1.44]) {
     const car = convoy(level);
     const tick = () => car.advance(pace / 60);
@@ -45,6 +45,6 @@ for (let level = 1; level <= 10; level++) {
       assert.equal(car.press(0), false);
       for (let i = 0; i < 200; i++) assert.equal(tick(), undefined);
     }
-    console.log("PASS", level, pace);
+    console.log("PASS", level + 1, pace);
   }
 }

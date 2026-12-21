@@ -632,7 +632,7 @@ async function interactions() {
   return "stack, patrol, simulated speech and daily replay passed";
 }
 
-function duelChecks() {
+async function duelChecks() {
   const q = window.__quest,
     e = q.engine;
   let c, s, spoken;
@@ -755,6 +755,12 @@ function duelChecks() {
 
   start(1);
   until(() => dbg().duel === -1);
+  // Voice finishes on the wall clock, while the test advances gameplay in steps.
+  for (let i = 0; i < 250 && dbg().rivalVoice > 0; i++) {
+    await new Promise((resolve) => setTimeout(resolve, 24));
+    c.tick(1 / 60);
+    s.update(1 / 60);
+  }
   check(
     dbg().rivalPlaced === dbg().rivalWords.length &&
       dbg().hunt > 0 &&
@@ -842,20 +848,173 @@ function duelChecks() {
   return { results, shots };
 }
 
+async function harborRoute({ level, baseline }) {
+  const q = window.__quest;
+  q.closeAll();
+  Object.assign(q.save(), { gender: "boy", stage: 2 });
+  q.play("frases", undefined, undefined, level);
+  const c = q.session(),
+    s = c.scene,
+    e = q.engine;
+  const debug = () => s.dbg();
+  const assertion = (value, text) => {
+    if (!value)
+      throw Error(
+        text +
+          " " +
+          JSON.stringify({
+            level,
+            progress: c.progress,
+            lives: c.lives,
+            scene: debug(),
+          }),
+      );
+  };
+  const shots = {};
+  const snap = (id) => {
+    e.g.setTransform(e.scale * e.dpr, 0, 0, e.scale * e.dpr, 0, 0);
+    s.draw(e.g);
+    shots[id] = e.canvas.toDataURL("image/jpeg", 0.86).split(",")[1];
+  };
+  snap("desk");
+  await new Promise((resolve) =>
+    requestAnimationFrame(() => requestAnimationFrame(resolve)),
+  );
+  for (
+    let f = 0;
+    f < 60 &&
+    document.elementFromPoint(innerWidth / 2, innerHeight / 2) !== e.canvas;
+    f++
+  )
+    await new Promise((resolve) => requestAnimationFrame(resolve));
+  e.canvas.setPointerCapture = () => {};
+  const box = e.canvas.getBoundingClientRect();
+  const tap = (x, y) => {
+    const clientX = box.x + (x * box.width) / 720,
+      clientY = box.y + (y * box.height) / 1000;
+    assertion(
+      document.elementFromPoint(clientX, clientY) === e.canvas,
+      "canvas receives touch",
+    );
+    for (const type of ["pointerdown", "pointerup"])
+      e.canvas.dispatchEvent(
+        new PointerEvent(type, {
+          clientX,
+          clientY,
+          pointerId: 1,
+          pointerType: "touch",
+          buttons: Number(type === "pointerdown"),
+          bubbles: true,
+        }),
+      );
+  };
+  const tick = (n = 1) => {
+    for (let f = 0; f < n; f++) {
+      c.tick(1 / 60);
+      s.update(1 / 60);
+      c.fx.update(1 / 60);
+    }
+  };
+  const until = (predicate, text) => {
+    for (let f = 0; f < 480 && !predicate(); f++) tick();
+    assertion(predicate(), text);
+  };
+  const send = () => {
+    tap(debug().radio, 921);
+    for (const word of debug().order.split(" ")) {
+      const crate = debug().crates.find(
+        (item) => item[3] < 0 && item[2] === word,
+      );
+      tap(crate[0], crate[1]);
+      tick(34);
+      if (debug().repair >= 0) {
+        const { repair, order } = debug();
+        const n = order.split(" ").length;
+        const pitch = Math.min(150, 656 / n);
+        const x = 360 + (repair - (n - 1) / 2) * pitch;
+        tap(x, 600);
+        tap(x + pitch, 600);
+      }
+    }
+  };
+  for (let i = 0; i < 6 && debug().stage !== 1; i++) {
+    send();
+    if (debug().stage === 2) until(() => debug().stage === 0, "next intercept");
+  }
+  assertion(
+    debug().stage === 1 && debug().objective >= 0,
+    "harbor is reachable",
+  );
+  snap("harbor");
+  if (baseline) return { shots };
+  const port = debug().port;
+  const progress = c.progress;
+  let favorCount = 0;
+  const visualReward = c.fx.popup.bind(c.fx);
+  c.fx.popup = (...args) => {
+    if (args[1] === 555) favorCount++;
+    visualReward(...args);
+  };
+  tap(port.beacon, 827);
+  until(() => debug().port.signal, "beacon responds");
+  assertion(
+    c.progress === progress && !debug().dispatchFavor && favorCount === 0,
+    "beacon gives no grade or favor",
+  );
+  const target = [124, 354, 594][port.goal];
+  tap(target, 651);
+  until(() => debug().port.y < 755, "cross the bridge by touch");
+  assertion(
+    c.progress === progress && debug().port.bridge >= 0,
+    "still crossing",
+  );
+  snap("crossing");
+  until(() => debug().stage === 2, "execute order");
+  assertion(
+    c.progress === progress + 1 && debug().dispatchFavor && favorCount === 1,
+    "correct objective pays once",
+  );
+  snap("reward");
+  return { shots, route: port.name, progress: c.progress, favorCount };
+}
+
 (async () => {
   for (const lib of [chromium, webkit]) {
     const b = await lib.launch(),
       faults = [];
     try {
       const p = await b.newPage({
-        viewport: { width: 390, height: 844 },
+        viewport: process.env.WIDE
+          ? { width: 844, height: 390 }
+          : { width: 390, height: 844 },
         hasTouch: true,
         isMobile: true,
       });
       p.on("pageerror", (e) => faults.push(e.message));
-      await p.goto("http://127.0.0.1:8123/");
+      await p.goto(process.env.URL || "http://127.0.0.1:8123/");
+      if (process.env.URL) await p.locator("#play").tap();
       await p.waitForFunction(() => window.__quest);
       await p.evaluate(() => cancelAnimationFrame(__quest.engine.raf));
+      if (process.env.ROUTE) {
+        for (let level = 1; level <= 10; level++) {
+          const { shots, ...result } = await p.evaluate(harborRoute, {
+            level,
+            baseline: !!process.env.URL,
+          });
+          if (process.env.SHOTS) {
+            fs.mkdirSync(process.env.SHOTS, { recursive: true });
+            for (const [key, jpeg] of Object.entries(shots)) {
+              fs.writeFileSync(
+                `${process.env.SHOTS}/${lib.name()}-${level}-${key}.jpg`,
+                Buffer.from(jpeg, "base64"),
+              );
+            }
+          }
+          console.log(lib.name(), level, JSON.stringify(result));
+        }
+        assert.deepEqual(faults, []);
+        continue;
+      }
       if (process.env.DUEL) {
         const { shots, results } = await p.evaluate(duelChecks);
         if (process.env.SHOTS) {

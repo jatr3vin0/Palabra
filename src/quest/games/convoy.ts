@@ -1,12 +1,41 @@
 import { clamp } from "../draw";
 import { type G, slab, line, oval, ring } from "./field";
+import { dispatchRoute } from "./dispatchRoutes";
 import type { Op } from "./intercepts";
 
 const teal = "#64ffdf",
   gold = "#ffdf75",
   danger = "#ff705e";
-const runway = ["#47315d", "#214d75", "#283462", "#293651", "#2c2545"];
-const sky = ["#fb9258", "#dba079", "#fb7688", "#bc609c", "#6b70ac"];
+const sky = [
+  "#e9a26c",
+  "#cec38a",
+  "#919ac9",
+  "#f2a177",
+  "#d5cf92",
+  "#b793ce",
+  "#6e8ac5",
+  "#414c77",
+  "#f4cc91",
+  "#c29ac5",
+];
+const crossings = [
+  [1, 0, -1],
+  [-1, 1, 0],
+  [0, -1, 1],
+  [1, -1, 1],
+  [-1, 0, 1],
+  [0, 1, -1, 0],
+  [1, -1, 0, 1],
+  [-1, 1, -1, 0],
+  [0, 1, 0, -1],
+  [-1, 0, 1, -1],
+];
+const gateIntervals = [
+  0.16, -0.06, 0.05, -0.11, 0.13, 0.04, -0.13, 0.09, 0, -0.08,
+];
+const bendDirection = [
+  0.46, -0.53, 0.28, 0.84, -0.24, 0.7, -0.95, -0.71, 0.37, 1.08,
+];
 function text(
   g: G,
   s: string,
@@ -44,6 +73,8 @@ function strip(
 // Rear view. Draw the road as projected strips. The player and gate
 // share the same lateral coordinate at the contact line.
 export function convoy(level: number) {
+  const route = dispatchRoute(level + 1);
+  const chapter = level % crossings.length;
   let command: Op = "motor",
     leg = 0,
     index = 0,
@@ -62,7 +93,10 @@ export function convoy(level: number) {
   const course = [0, 0, 0, 0];
   const action = () =>
     command === "jump" || command === "motor" || command === "turbo";
-  const span = () => (index === 0 ? 2.55 : 1.91) - level * 0.048;
+  const span = () =>
+    (index === 0 ? 2.55 : 1.91) -
+    level * 0.048 +
+    gateIntervals[chapter] * (index % 2 ? -1 : 1);
   const left = () => span() - clock;
   const timing = () =>
     command === "jump" ? 0.93 : command === "turbo" ? 1.36 : 3;
@@ -75,11 +109,9 @@ export function convoy(level: number) {
     over = false;
     steps = 1;
     if (op === "bridge") {
-      steps = level >= 6 ? 4 : 3;
-      course[0] = level % 2 ? 1 : -1;
-      course[1] = 0;
-      course[2] = -course[0];
-      course[3] = level % 3 === 0 ? 0 : course[0];
+      const pattern = crossings[chapter];
+      steps = pattern.length;
+      for (let i = 0; i < steps; i++) course[i] = pattern[i];
     } else if (op === "right" || op === "left") {
       course[0] = op === "right" ? 1 : -1;
       if (level >= 4) {
@@ -170,17 +202,39 @@ export function convoy(level: number) {
         ? -1
         : command === "right"
           ? 1
-          : Math.sin(travel * 0.7) * 0.47) * 110;
+          : Math.cos(travel * 0.38) * bendDirection[chapter]) * 110;
     const tint = impact ? danger : award ? gold : teal;
     slab(g, 0, 185, 720, 815, "#071326", 0);
-    slab(g, 0, 235, 720, 313, runway[leg], 0);
-    slab(g, 0, 343, 720, 123, sky[leg], 0);
-    oval(g, 465, 387, 61, 61, "#ffdb92");
+    slab(g, 0, 235, 720, 313, route.water, 0);
+    slab(g, 0, 343, 720, 123, sky[chapter], 0);
+    oval(
+      g,
+      150 + ((chapter * 137) % 440),
+      385,
+      42 + (chapter % 4) * 12,
+      61,
+      route.plank,
+    );
+    text(g, route.name, 360, 341, 22, gold);
     for (let i = 0; i < 26; i++) {
       const x = ((i * 49 + 1950 - ((travel * 9) % 780)) % 780) - 28,
-        h = 32 + 56 * Math.sin(i * 41) ** 2;
-      slab(g, x, 442 - h, 40, h + 6, "#172344", 2);
-      line(g, x + 6, 452 - h, x + 21, 452 - h, "#ffc569", 4);
+        h = 24 + (38 + 7 * chapter) * Math.sin(i * 41 + chapter * 3) ** 2;
+      if (chapter === 2 || chapter === 4 || chapter === 8) {
+        oval(
+          g,
+          x + 21,
+          442 - h * 0.31,
+          48 + chapter * 2,
+          h * 0.68,
+          route.stone,
+        );
+      } else if (chapter === 3 || chapter === 7 || chapter === 9) {
+        strip(g, x + 19, 440 - h, 3 + chapter, x + 19, 446, 23, route.water);
+        line(g, x + 19, 433 - h, x + 19, 446 - h, route.plank, 3);
+      } else {
+        slab(g, x, 442 - h, 34, h + 6, route.water, 2);
+        line(g, x + 6, 452 - h, x + 21, 452 - h, route.plank, 4);
+      }
     }
     slab(
       g,
@@ -188,7 +242,7 @@ export function convoy(level: number) {
       438,
       720,
       434,
-      leg === 2 || leg === 4 ? "#134465" : "#362843",
+      leg === 2 || leg === 4 ? route.water : route.stone,
       0,
     );
     for (let i = 0; i < 33; i++) {
@@ -417,6 +471,7 @@ export function convoy(level: number) {
       lead,
       charge,
       required: action() ? 0 : course[index],
+      route: route.name,
     }),
   };
 }

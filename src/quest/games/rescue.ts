@@ -1,4 +1,4 @@
-import { speakSpanish } from "~/lib/voice";
+import { speakSpanish, voicePhase } from "~/lib/voice";
 import { interceptDecoys } from "../spoken";
 import { convoy } from "./convoy";
 import { harbor, doorColors } from "./harbor";
@@ -209,7 +209,8 @@ export function rescue(
   let ledger = false,
     chosen = -1,
     newVerb = -1,
-    paid = false;
+    paid = false,
+    dispatchFavor = false;
   const assignment = assignmentSlot(level, c.goal);
   const cardNames = verbCards.map((card) => script(card.earn).split(" ")[0]);
   const opening = () =>
@@ -267,6 +268,7 @@ export function rescue(
     rivalPlaced = 0,
     rivalLift = 0,
     rivalDelay = 0,
+    rivalVoice = 0,
     duel = 0,
     snatched = "",
     inFlight = 0;
@@ -436,6 +438,13 @@ export function rescue(
     snatched = "";
   }
   function advanceDuel(dt: number) {
+    if (rivalVoice > 0) {
+      rivalVoice = Math.max(0, rivalVoice - dt);
+      if (!receiver && voicePhase() === "idle") {
+        rivalVoice = 0;
+        (c.say as (text: string, side: 1) => void)(rivalLine, 1);
+      }
+    }
     if (duel) return;
     if (skipTimer > 0) {
       skipTimer = Math.max(0, skipTimer - dt);
@@ -457,7 +466,7 @@ export function rescue(
     hunt = Math.max(hunt, 5);
     c.fx.burst(531, 329, coral, 24);
     c.sfx("bad");
-    (c.say as (text: string, side: 1) => void)(rivalLine, 1);
+    rivalVoice = 4;
     announce("El rival transmitió · patrulla en camino");
   }
   function transmit() {
@@ -524,6 +533,7 @@ export function rescue(
     hazardX = agents % 2 ? 182 : 446;
     hostile = "";
     intercepted = false;
+    rivalVoice = 0;
     startDuel();
 
     if (rank > 0 || op === "avoid" || op === "leave") {
@@ -550,6 +560,7 @@ export function rescue(
           222;
       a.y = 755 + (Math.floor(i / 3) - (rows - 1) / 2) * 86;
     });
+    c.say(ph.es);
     if (op === "clue" || op === "night" || op === "agent")
       announce(
         script(op === "clue" ? "ask" : op === "night" ? "when" : "who"),
@@ -761,7 +772,7 @@ export function rescue(
     // The patrol resumes if the player lingers or takes the long way round.
     if ((miss || op === "redGate" || op === "ferry") && hunt > 0)
       hunt = Math.max(4, hunt);
-    port.start(op, objective, level);
+    port.start(op, objective, level, !dispatchFavor);
     stage = 1;
     dest = hero;
     marker = -1;
@@ -904,6 +915,7 @@ export function rescue(
       hostile &&
       elapsed > 3.8 &&
       elapsed < 5.7 &&
+      voicePhase() === "idle" &&
       placed.length < words.length &&
       !tuned
     ) {
@@ -1012,8 +1024,25 @@ export function rescue(
           c.sfx("flip");
           c.fx.burst(targetX[objective], 637, teal, 26);
         }
+        if (event === "signal") {
+          c.sfx("flip");
+          c.fx.burst(port.agentX(), 828, gold, 24);
+          announce("Sello recogido", 2);
+        }
         if (event === "win") {
+          const reward =
+            port.signal() && !dispatchFavor ? port.route() : undefined;
           complete();
+          if (reward) {
+            dispatchFavor = true;
+            c.extraCoins += reward.coins;
+            armor += reward.armor;
+            cloak = Math.max(cloak, reward.cloak);
+            c.fx.burst(targetX[objective], 650, gold, 62);
+            c.fx.confetti(720);
+            c.fx.popup(360, 555, reward.favor, gold);
+            announce(reward.favor, 3);
+          }
           return;
         }
         if (event === "trap") {
@@ -1611,7 +1640,15 @@ export function rescue(
                         ? "Crane • tune green to hide from patrol"
                         : "Stack next two words • tune green for armor";
     slab(g, 17, 521, 686, 45, stage === 3 ? "#9b283f" : "#183653", 9);
-    label(g, info, 360, 543, 23, stage === 1 ? gold : "#fff", 660);
+    label(
+      g,
+      info,
+      360,
+      stage === 1 ? 536 : 543,
+      23,
+      stage === 1 ? gold : "#fff",
+      660,
+    );
     if (stage === 0 && (op === "clue" || op === "night" || op === "agent")) {
       person(g, 568, 465, 0.76, guard, time, still);
       if (!evaded) {
@@ -1621,6 +1658,16 @@ export function rescue(
     }
     if (stage === 1) {
       port.draw(g, c.hintOn);
+      label(g, port.route().name, 360, 557, 18, gold);
+      if (!dispatchFavor)
+        label(
+          g,
+          port.signal() ? "◆  Entrega la orden" : "◆  Sello opcional",
+          360,
+          866,
+          18,
+          gold,
+        );
     } else {
       const width = Math.min(148, 652 / words.length);
       for (let i = 0; i < words.length; i++) {
@@ -2019,10 +2066,12 @@ export function rescue(
       replayCost,
       duel,
       rivalPlaced,
+      rivalVoice,
       rivalWords,
       snatched,
       marker,
       port: port.position(),
+      dispatchFavor,
       message,
       objective,
       hero,

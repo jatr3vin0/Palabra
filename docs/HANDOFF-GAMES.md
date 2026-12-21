@@ -118,6 +118,8 @@ Any new spoken text (game `name`, `howto`, prompt strings) must go through the v
 
 **21 December · Ordena el Mercado**  Ten market tracks now use different belt geometry, scanners, dock directions and routing rewards. The first correct customer handoff through the marked belt pays the local perk. See [the review report](REVIEW-A-GAMES-REPORT.md) for touch controls and live order playback.
 
+**21 December · Arma la Frase**  Ten harbor layouts and escape routes now differ in bridge positions, cover, patrols and steering. Delivering a correct order after reaching the optional seal earns a local favor. Higher-rank dispatches play the full order at the start. See [the review report](REVIEW-A-GAMES-REPORT.md) for touch and playback results.
+
 [Arcade regression](ARCADE-REGRESSION.md) · All 55 games checked through stage ten on games-b-review. Includes independent control and recovery tests, Spanish pack stress tests and scope limits.
 
 [Historical upgrade review](ARCADE-695.md) · All 695 items indexed across 55 games. [Checks, adaptations and outstanding physical phone review](REVIEW-A-GAMES-REPORT.md).
