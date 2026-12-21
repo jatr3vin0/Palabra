@@ -1,4 +1,5 @@
 import type { LessonId } from "./lessons";
+import { finales } from "./finales";
 
 // Each half-profile runs from the crest down to the keel. It also describes
 // the local architecture and the footprint of the final boss's ground attack.
@@ -545,8 +546,8 @@ export const chapters: Record<LessonId, Chapter> = {
   ],
 };
 
-// 15 silhouettes × 10 moving attack organs. A coprime walk through the
-// roster deals three or four appearances to each enemy across 495 slots.
+// Fifteen guardian families and ten faults form the standard roster. The
+// assignment gives each guardian three or four appearances across 495 slots.
 const beasts = [
   "Lobo",
   "Cuervo",
@@ -640,10 +641,11 @@ export function journey(id: LessonId, route: number, level: number) {
     slot = final ? 150 + route : ((route * 9 + level - 1) * 17) % 150;
   const family = slot % 15,
     organ = Math.floor(slot / 15) % 10;
-  const area = final
-    ? 9
-    : ((level - 1) * [1, 2, 4, 5, 7, 8][route % 6] + route) % 9;
-  const gift = final ? 9 : (level - 1 + Math.floor(route / 3)) % 9;
+  const [lastArea, lastGift] = finales[id];
+  const outerArea = ((level - 1) * [1, 2, 4, 5, 7, 8][route % 6] + route) % 9;
+  const outerGift = (level - 1 + Math.floor(route / 3)) % 9;
+  const area = final ? lastArea : outerArea === lastArea ? 9 : outerArea;
+  const gift = final ? lastGift : outerGift === lastGift ? 9 : outerGift;
   const place = regions[area] + " · " + home;
   const boss = final ? foe : beasts[family] + " " + faults[organ];
   const power = relic + " " + blessings[gift];

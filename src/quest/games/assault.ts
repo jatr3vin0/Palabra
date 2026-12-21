@@ -2,6 +2,20 @@ import { line, ring, oval, type G } from "./field";
 import type { journey } from "./pilgrimage";
 import { outline } from "./effigy";
 const { sin, cos } = Math;
+// Telegraph, live time, recovery and radius. Longer casts trade distance
+// for warning instead of simply punishing the same reaction time.
+const faults = [
+  [1.55, 0.86, 0.56, 28, "#ff7658"], // orgullo
+  [1.67, 1.22, 0.48, 29, "#f2ab61"], // pereza
+  [1.39, 1.08, 0.64, 23, "#ff947e"], // duda
+  [1.46, 0.93, 0.73, 24, "#ff9383"], // temor
+  [1.31, 0.82, 0.64, 29, "#ff6054"], // ira
+  [1.52, 1.04, 0.62, 25, "#ffc479"], // vanidad
+  [1.4, 1.12, 0.58, 25, "#ff8f65"], // engaño
+  [1.48, 1.14, 0.59, 28, "#ffa44f"], // avaricia
+  [1.63, 1.09, 0.65, 27, "#fca2ad"], // oscuridad
+  [1.42, 1.16, 0.61, 24, "#ffa572"], // envidia
+] as const;
 // A cast runs independently of player scoring. Both the warning and the
 // collision pass use the same coordinates, including a boss's own silhouette.
 export function assault(visit: ReturnType<typeof journey>) {
@@ -10,6 +24,9 @@ export function assault(visit: ReturnType<typeof journey>) {
   const face = final ? visit.slot - 150 : visit.family,
     type = final ? face % 15 : visit.family;
   const style = final ? Math.floor(face / 5) % 10 : visit.organ;
+  const [windup, discharge, recovery, reach, tint] = faults[style];
+  const warning = final ? 1.36 : windup;
+  const active = final ? 1.05 : discharge;
   let time = 0,
     turn = 0,
     cx = 360,
@@ -20,30 +37,33 @@ export function assault(visit: ReturnType<typeof journey>) {
   }
   function update(dt: number, x: number, y: number, phase: number) {
     time += dt;
-    if (time > 2.9 + style * 0.065 - phase * 0.24) {
+    const cycle = final
+      ? 2.9 + style * 0.065 - phase * 0.24
+      : warning + active + recovery;
+    if (time > cycle) {
       time = 0;
       turn++;
       cx = Math.min(530, Math.max(190, x));
       cy = Math.min(790, Math.max(590, y));
     }
   }
-  const wind = () => Math.min(1, time / 1.36);
+  const wind = () => Math.min(1, time / warning);
   function cast(g: G | null, x: number, y: number, phase: number) {
-    const fire = time >= 1.36,
-      t = Math.min(1, (time - 1.36) / 1.05),
+    const fire = time >= warning,
+      t = Math.min(1, Math.max(0, (time - warning) / active)),
       dir = turn % 2 ? 1 : -1;
     const a = turn * 1.17 + face;
     let touched = false;
-    if (time > 2.41) return false;
+    if (time > warning + active) return false;
     const count =
       final && phase === 2 ? path.length / 2 : 2 + (style % 4) + phase;
-    const radius = final && phase === 2 ? 22 : 27;
+    const radius = final ? (phase === 2 ? 22 : 27) : reach;
     for (let i = 0; i < count; i++) {
       const u = i / (count - 1),
         j = u * 2 - 1;
       let px = cx,
         py = cy;
-      const z = Math.max(0, t),
+      const z = !final && style === 4 ? t * t : t,
         v = dir * (z - 0.5) * 2;
       if (final && phase === 2) {
         px += dir * path[i * 2] * (1.2 + z) + v * 70;
@@ -112,18 +132,61 @@ export function assault(visit: ReturnType<typeof journey>) {
             break;
         }
       }
+      if (!final) {
+        const alternate = i % 2 ? -1 : 1;
+        switch (style) {
+          case 0: // Spread from a regal marching front.
+            px += 43 * j * t;
+            break;
+          case 1: // The heavy volley rolls down and settles late.
+            py += 65 * t * t - 31;
+            break;
+          case 2: // Alternate crisscrossing scouts.
+            px += alternate * 76 * sin(t * Math.PI);
+            py -= alternate * 21;
+            break;
+          case 3: // Recoil upward from the aim point.
+            py -= 81 * sin((t * Math.PI) / 2);
+            px += j * 39 * t;
+            break;
+          case 4: // The accelerated charge bears down on the target.
+            py += 58 * z;
+            break;
+          case 5: // Counterparts sweep in opposite directions.
+            px = 360 + (px - 360) * alternate;
+            py += alternate * 42 * t;
+            break;
+          case 6: // Each lane takes a visible second bend.
+            px += 58 * sin(t * Math.PI * 2 + i * 0.7);
+            break;
+          case 7: // Closing claws pull toward the point marked before firing.
+            px += (cx - px) * (0.08 + 0.5 * t);
+            py += (cy - py) * 0.38 * t;
+            break;
+          case 8: // A low shadow closes upward from both sides.
+            px += dir * 36 * t;
+            py += 58 - 118 * t;
+            break;
+          case 9: // An echo follows each leading shot on an offset path.
+            px += alternate * 58 * (1 - t);
+            py += alternate * 46 * (1 - t);
+            break;
+        }
+      }
       px = Math.min(672, Math.max(48, px));
       py = Math.min(874, Math.max(521, py));
       if (fire && Math.hypot(px - x, py - y) < radius + 7) touched = true;
       if (g) {
         if (!fire) {
-          ring(g, px, py, radius + 9, "#ffb29a", wind());
-          line(g, px, py - 13, px, py + 1, "#ff7759", 6);
+          ring(g, px, py, radius + 9, final ? "#ffb29a" : tint, wind());
+          if (!final && (style === 2 || style === 5 || style === 9))
+            line(g, px - 10, py - 7, px + 10, py + 7, tint, 5);
+          else line(g, px, py - 13, px, py + 1, "#ff7759", 6);
           oval(g, px, py + 10, 3, 3, "white");
         } else {
           oval(g, px, py, radius + 8, radius + 8, "#ff224055");
           oval(g, px, py, radius, radius, "#b4143f");
-          ring(g, px, py, radius, "#ff8165");
+          ring(g, px, py, radius, final ? "#ff8165" : tint);
           for (let k = -1; k <= 1; k += 2)
             line(g, px - 9, py - 9 * k, px + 9, py + 9 * k, "#fff2cc", 5);
         }

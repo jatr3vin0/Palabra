@@ -10,7 +10,7 @@ const { webkit } = require("playwright");
       isMobile: true,
     });
     p.on("pageerror", (e) => console.log("PAGE_ERROR", e.message));
-    await p.goto("http://127.0.0.1:8123/");
+    await p.goto(process.env.QUEST_URL || "http://127.0.0.1:8123/");
     await p.waitForFunction(() => window.__quest);
     const games = await p.evaluate(() => {
       const q = __quest;

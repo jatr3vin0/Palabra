@@ -6,7 +6,7 @@ const { chromium } = require("playwright");
   try {
     const page = await b.newPage({ viewport: { width: 1152, height: 760 } });
     page.on("pageerror", (e) => console.log("PAGE_ERROR", e.message));
-    await page.goto("http://127.0.0.1:8123/");
+    await page.goto(process.env.QUEST_URL || "http://127.0.0.1:8123/");
     await page.waitForFunction(() => window.__quest);
     const games = await page.evaluate(() => {
       const q = __quest;

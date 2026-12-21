@@ -22,23 +22,67 @@ const masks = [
   [0, -94, 63, -63, 103, 90, 48, 50, 0, 103],
   [0, -78, 69, -92, 111, -13, 48, 51, 26, 97, 0, 48],
 ];
+// The fault changes the silhouette as well as the moving limbs. Each crest
+// joins the forehead of a different animal or machine below it.
+const crests = [
+  [0, -27, 12, -44, 24, -15, 40, -33, 48, -4], // orgullo: crown
+  [0, -4, 18, -8, 40, 1, 59, 13], // pereza: heavy brow
+  [0, 2, 13, -28, 25, -8, 37, -21, 55, 11], // duda: split crest
+  [0, 7, 9, -16, 29, -28, 33, -10, 53, 14], // temor: recoiling horns
+  [0, -31, 12, -13, 31, -37, 35, -7, 58, -16], // ira: ragged spikes
+  [0, -37, 20, -35, 42, -15, 43, 2], // vanidad: mirror arch
+  [0, 4, 23, -8, 30, -30, 49, -19, 61, 1], // engaño: hooked hood
+  [0, -17, 11, -25, 24, -25, 37, -12, 37, 7], // avaricia: coin crest
+  [0, -7, 23, -18, 43, -17, 56, 4, 66, 16], // oscuridad: cowl
+  [0, -14, 17, -32, 28, -16, 39, -27, 51, -11, 61, 11], // envidia: quills
+];
+// Width at the shoulders and jaw, height, motion tempo, lift and roll.
+const dispositions = [
+  [1.03, 0.85, 1.02, 2.7, 5, 0.025],
+  [1.12, 1.09, 0.75, 1.65, 9, 0.045],
+  [0.87, 1.02, 0.94, 4.25, 4, 0.105],
+  [0.74, 1.08, 0.88, 3.1, 13, 0.06],
+  [1.06, 0.93, 0.98, 6.8, 6, 0.095],
+  [0.94, 0.77, 1.08, 2.45, 9, 0.08],
+  [1.08, 0.76, 0.91, 4.6, 8, 0.125],
+  [1, 1.15, 0.87, 3.9, 4, 0.04],
+  [1.07, 0.99, 1, 2.1, 14, 0.055],
+  [0.85, 1.1, 1.04, 5.35, 7, 0.075],
+];
+const bodies = masks.map((mask) =>
+  crests.map((crest, organ) => {
+    const [shoulder, jaw, height] = dispositions[organ];
+    const brow = mask[1] * height;
+    const body: number[] = [];
+    for (let i = 0; i < crest.length; i += 2)
+      body.push(crest[i], Math.max(-139, brow + crest[i + 1]));
+    for (let i = 2; i < mask.length; i += 2) {
+      const y = mask[i + 1];
+      const width =
+        shoulder + (jaw - shoulder) * Math.max(0, Math.min(1, (y + 27) / 86));
+      body.push(mask[i] * width, y * height);
+    }
+    return body;
+  }),
+);
 export function outline(v: Visit) {
-  return v.slot >= 150 ? v.profile : masks[v.family];
+  return v.slot >= 150 ? v.profile : bodies[v.family][v.organ];
 }
 export function effigy(v: Visit, sky: string, light: string, night: string) {
   const final = v.slot >= 150,
     shape = outline(v),
     n = final ? v.slot - 150 : v.organ;
   const glyph = final ? n % 11 : v.family;
+  const [, , , tempo, lift, roll] = dispositions[v.organ];
   // Cache bevels and enamel facets. Moving members stay separate from the mask.
   let shell: HTMLCanvasElement | undefined;
   if (typeof document !== "undefined") {
     shell = document.createElement("canvas");
     shell.width = 760;
-    shell.height = 480;
+    shell.height = 600;
     const g = shell.getContext("2d")!;
     g.scale(2, 2);
-    g.translate(190, 120);
+    g.translate(190, 150);
     const metal = g.createLinearGradient(0, -107, 10, 97);
     metal.addColorStop(0, "#ffffe1");
     metal.addColorStop(0.19, light);
@@ -86,7 +130,9 @@ export function effigy(v: Visit, sky: string, light: string, night: string) {
       span = final ? phase * 18 : 0;
     const mode = final ? (n * 7 + Math.floor(n / 11) + phase * 3) % 10 : n;
     g.save();
-    g.rotate(0.065 * f);
+    const stride = sin(t * tempo + n);
+    if (!final) g.translate(0, lift * stride);
+    g.rotate(final ? 0.065 * f : roll * stride);
     g.scale(1 + hit * 0.13, 1 - hit * 0.17);
     if (final) {
       g.save();
@@ -189,7 +235,7 @@ export function effigy(v: Visit, sky: string, light: string, night: string) {
       }
       g.restore();
     }
-    if (shell) g.drawImage(shell, -190, -120, 380, 240);
+    if (shell) g.drawImage(shell, -190, -150, 380, 300);
     g.save();
     g.scale(0.78 + 0.04 * p, 0.8);
     // Distinct masks, jaws, antennae, locking gates and pendulums.

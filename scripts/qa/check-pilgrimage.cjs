@@ -3,6 +3,7 @@ const path = require("node:path"),
   fs = require("node:fs"),
   assert = require("node:assert/strict");
 const ts = require("typescript");
+const modules = { "./field": {} };
 function compile(file) {
   const src = fs.readFileSync(
     path.resolve("src/quest/games", file + ".ts"),
@@ -13,11 +14,21 @@ function compile(file) {
     module: ts.ModuleKind.CommonJS,
   });
   const e = {};
-  Function("exports", dest)(e);
+  Function(
+    "exports",
+    "require",
+    dest,
+  )(e, (id) => {
+    assert.ok(id in modules, "unloaded test dependency " + id);
+    return modules[id];
+  });
   return e;
 }
+modules["./finales"] = compile("finales");
 const { journey, chapters, relicRule } = compile("pilgrimage"),
   { trial } = compile("trials");
+const { outline } = (modules["./effigy"] = compile("effigy"));
+const { assault } = compile("assault");
 let seed = 43;
 const next = () =>
   (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
@@ -38,22 +49,73 @@ const powers = new Set(),
   paths = new Set(),
   signs = new Set(),
   reg = new Set(),
+  regularOutlines = new Set(),
+  regularAttacks = new Set(),
   finalNames = new Set(),
   finalSilhouettes = new Set(),
+  finalAreas = new Set(),
+  finalGifts = new Set(),
+  finalPairings = new Set(),
+  finalAttacks = [new Set(), new Set(), new Set()],
+  powerMechanics = new Set(),
   places = new Set();
+function attackSample(definition, phase) {
+  const live = assault(definition);
+  const samples = [];
+  assert.equal(live.cast(null, 360, 700, phase), false);
+  let peak = 0;
+  for (let frame = 1; frame <= 270; frame++) {
+    live.update(
+      1 / 60,
+      360 + Math.sin(frame / 67) * 147,
+      701 + Math.cos(frame / 41) * 104,
+      phase,
+    );
+    if (frame % 10) continue;
+    let hits = 0;
+    let bits = "";
+    for (let row = 0; row < 9; row++)
+      for (let column = 0; column < 13; column++) {
+        const hit = live.cast(null, 55 + 50 * column, 505 + 46 * row, phase);
+        if (hit) hits++;
+        bits += hit ? "1" : "0";
+      }
+    peak = Math.max(peak, hits);
+    samples.push(bits);
+  }
+  assert(
+    peak > 0 && peak < 117,
+    definition.boss + " has no sampled hazard or escape space",
+  );
+  return samples.join("|");
+}
 for (const id of Object.keys(chapters)) {
   const route = routes[id];
   assert.ok(Number.isInteger(route), id);
-  const campaign = [], areas = new Set(), gifts = new Set();
+  const campaign = [],
+    areas = new Set(),
+    gifts = new Set();
+  const guide = relicRule(route);
   for (let i = 1; i < 11; i++) {
     const a = journey(id, route, i);
-    assert.ok(!areas.has(a.area), id + " repeats a landscape within its ten levels");
-    assert.ok(!gifts.has(a.gift), id + " repeats a challenge within its ten levels");
+    assert.ok(
+      !areas.has(a.area),
+      id + " repeats a landscape within its ten levels",
+    );
+    assert.ok(
+      !gifts.has(a.gift),
+      id + " repeats a challenge within its ten levels",
+    );
     areas.add(a.area);
     gifts.add(a.gift);
     places.add(a.place);
     powers.add(a.power);
+    powerMechanics.add([guide.trait, guide.trigger, a.gift].join("/"));
     if (i < 10) {
+      if (!reg.has(a.boss)) {
+        regularOutlines.add(outline(a).join(","));
+        regularAttacks.add(attackSample(a, 0));
+      }
       reg.add(a.boss);
       campaign.push(a.moves[0]);
       continue;
@@ -64,11 +126,15 @@ for (const id of Object.keys(chapters)) {
       id,
     );
     finalNames.add(a.boss);
-    finalSilhouettes.add(a.family + ":" + a.organ);
+    finalSilhouettes.add(outline(a).join(","));
+    finalAreas.add(a.area);
+    finalGifts.add(a.gift);
+    finalPairings.add(a.area + ":" + a.gift);
+    for (let phase = 0; phase < 3; phase++)
+      finalAttacks[phase].add(attackSample(a, phase));
     actions.add(a.moves.join(","));
     paths.add(JSON.stringify(a.profile));
   }
-  const guide = relicRule(route);
   guides.add(guide.guide);
   let reached = 0;
   const t = trial(id);
@@ -109,5 +175,17 @@ assert.deepEqual(
 
 assert.equal(finalNames.size, 55);
 assert.equal(finalSilhouettes.size, 55);
+assert.deepEqual(
+  finalAttacks.map((patterns) => patterns.size),
+  [55, 55, 55],
+);
+assert.equal(regularOutlines.size, 150);
+assert.equal(regularAttacks.size, 150);
+assert.equal(finalAreas.size, 10);
+assert.equal(finalGifts.size, 10);
+assert.equal(finalPairings.size, 55);
+assert.equal(powerMechanics.size, 550);
 assert.equal(places.size, 550);
-console.log("PASS 150 standard guardian names, 55 final identities and silhouettes, 550 place and power assignments");
+console.log(
+  "PASS 150 guardian outlines and sampled attacks, 55 final silhouettes and phase patterns, 55 final arena and gift pairings, 550 place and power assignments",
+);

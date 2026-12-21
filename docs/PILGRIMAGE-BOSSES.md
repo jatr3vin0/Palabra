@@ -9,8 +9,8 @@ Move with a finger, pointer or arrow keys. Gold marks the current objective. Gre
 ## Scope
 
 - 55 regional skylines, heraldic marks and lantern tracks. Each chapter changes its terrain, lighting, attack and relic blessing across the first ten stages. Some foregrounds cover much of the sky.
-- 150 regular opponents across 495 encounters. Each combines one of 15 forms with one of ten animated limb sets. Each appears three or four times across the collection, once at most in any one game.
-- 55 exclusive opponents on level ten. Each has an authored profile, a three-phase action sequence, a final attack that traces its outline and a counterattack condition listed below.
+- 150 regular opponents across 495 encounters. Each guardian has a body profile built from its family and its fault. The fault also sets pose, attack motion, warning, strike size and recovery. Each opponent appears three or four times across the collection, once at most in any one game.
+- 55 exclusive opponents on level ten. Each has an authored profile, a three-phase action sequence, a final attack that traces its outline and a counterattack condition listed below. Every finale has its own pairing of arena family and earned power. For example, Tuberías finishes in the Foso with speed and armor, while Frases finishes at the Umbral with a repel effect.
 - 550 named relic combinations. Each game has a trait and a trigger in addition to the stage blessing. Abilities, terrain effects, controls and the encounter system are modular. The native missions remain distinct. Bosses share an arena after the native objective, so a change of level is not a replacement of every room or movement system. Stages beyond ten retain the native route and cycle the chapter sequence.
 
 ## Verification
@@ -83,4 +83,4 @@ Mesa de estrellas | Firmamento de la Promesa | Relojero de Vanidad | Slide under
 
 ### Campaign variety check · 21 December
 
-The campaign test checks all 55 routes and their ten standard levels. Each route has ten different landscape assignments and bonus challenges. It also verifies 150 standard guardian names, 55 unique final guardian names and silhouette parameter pairs, 55 unique final attack sequences, and 550 different place and power assignments. These checks cover the campaign definitions. Visual and difficulty acceptance still requires playing the stages.
+The campaign test checks all 55 routes and their ten standard levels. Each route has ten different terrain and gift assignments. It verifies 150 standard guardian names, body outlines and sampled collision patterns. It also verifies 55 exclusive final silhouettes and objective sequences, 55 distinct sampled attack patterns in each final phase, 55 arena and gift pairings, and 550 place and power combinations. The attack test runs the game's collision code over a fixed set of positions and times. Browser campaigns and screenshots cover the playable versions of these encounters. Physical-device acceptance remains open.

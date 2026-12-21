@@ -257,7 +257,7 @@ async function attempt({ id, level, touch, seed, power, pack, coop, keep, small,
       p.on("pageerror", (err) =>
         console.log(JSON.stringify({ error: err.message })),
       );
-      await p.goto("http://127.0.0.1:8123/");
+      await p.goto(process.env.QUEST_URL || "http://127.0.0.1:8123/");
       await p.waitForFunction(() => window.__quest);
       await p.evaluate(() => {
         const q = __quest;
