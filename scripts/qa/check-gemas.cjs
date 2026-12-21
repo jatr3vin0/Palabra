@@ -15,16 +15,23 @@ async function scenario({ level, mode }) {
     pack = q.session().pool().slice(0, 5);
     q.closeAll();
   }
+  const key = "pal.crystal.calls";
+  const saved = localStorage.getItem(key);
+  if (mode === "recall") localStorage.setItem(key, "133");
   q.play("gemas", pack, undefined, level);
+  if (mode === "recall") {
+    if (saved == null) localStorage.removeItem(key);
+    else localStorage.setItem(key, saved);
+  }
   const c = q.session(),
     s = c.scene,
     d = () => s.dbg(),
     shots = {},
     heard = [],
     say = c.say.bind(c);
-  c.say = (t) => {
+  c.say = (t, ...args) => {
     heard.push(t);
-    say(t);
+    say(t, ...args);
   };
   const check = (b, msg) => {
     if (!b)
@@ -118,6 +125,86 @@ async function scenario({ level, mode }) {
     );
   };
   const top = (j) => d().self.surface(j);
+  if (mode === "ward") {
+    const well = d().self,
+      sample = top(0);
+    well.a.fill(null);
+    well.a[0] = { ...sample, k: d().called, slab: 0 };
+    well.a[1] = { ...sample, ttl: 5, lock: 1, slab: 0 };
+    place(0);
+    drop();
+    check(d().ward === 1, "earned ward");
+    const fill = () => {
+      for (let j = 5; j < 72; j += 6) well.a[j] = { ...sample, k: 2, slab: 0 };
+    };
+    fill();
+    tick(3);
+    check(d().phase === "rescue", "normal last chance first");
+    for (let j = 0; j < 6; j++)
+      if (top(j)?.k === d().called) {
+        tap(26 + 38 * j, 360);
+        break;
+      }
+    tap(630, 874);
+    until(() => d().phase === "play" && !d().pause);
+    check(d().ward === 1 && !d().save, "reserve");
+    fill();
+    tick(3);
+    check(
+      d().ward === 0 &&
+        well.top(5) === 0 &&
+        d().phase === "play" &&
+        c.lives === 3,
+      "automatic rescue",
+    );
+    snap("ward");
+    return { shots, ward: true };
+  }
+  if (mode === "recall") {
+    check(d().selected === 7, "last unlock");
+    tap(507, 214);
+    check(d().selected === 0, "wrap");
+    tap(507, 214);
+    const shield = d().self.shield;
+    snap("selection");
+    tap(434, 214);
+    tap(434, 214);
+    check(
+      d().recallSlot === 2 && d().stun === 3 && d().self.shield === shield + 3,
+      "single recall",
+    );
+    return { shots, slot: d().recallSlot };
+  }
+  if (mode === "commands" || mode === "early") {
+    const { called, direction, command } = d();
+    let j = 0;
+    while (
+      j < 5 &&
+      (top(j)?.k !== called || (direction && j < 3 !== direction < 0))
+    )
+      j++;
+    check(j < 5 && called >= 0, "reachable");
+    if (level >= 4 && level <= 7)
+      check(
+        direction && command.includes(direction < 0 ? "izquierda" : "derecha"),
+        "side",
+      );
+    place(j);
+    snap("call");
+    if (level >= 8 && mode === "commands") {
+      check(d().waiting, "count in");
+      until(() => !d().waiting);
+      check(d().command === "¡Ahora!", "timing");
+      snap("now");
+    }
+    drop();
+    check(
+      d().perfect ===
+        Number(level >= 4 && (level < 8 || mode === "commands")) && !c.progress,
+      "bonus",
+    );
+    return { shots, command, direction, j, perfect: d().perfect };
+  }
   if (mode === "pulse") {
     const { self, cpu } = d();
     // Force the rival's last defense, then test the final delivery clock.
@@ -519,7 +606,7 @@ async function scenario({ level, mode }) {
       });
       for (const mode of (
         process.env.MODES ||
-        "red,pulse,intercept,reflect,unmatched,risk,keys,hold,charge,split,sprint,rescue,fail,ladder,replay,finish"
+        "ward,commands,early,recall,red,pulse,intercept,reflect,unmatched,risk,keys,hold,charge,split,sprint,rescue,fail,ladder,replay,finish"
       ).split(",")) {
         for (let level = 1; level <= 10; level++) {
           if (mode === "red" && level !== 5) continue;

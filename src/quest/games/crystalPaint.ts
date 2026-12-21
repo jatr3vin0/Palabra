@@ -348,6 +348,12 @@ export function duelPainter(look: Look) {
           ? v.landing + (v.y - v.landing) * (v.flight / v.duration) ** 2
           : v.y;
       const py = base - (current + 0.5) * cell;
+      if (v.command && !rescue) {
+        const X = v.direction === 1 ? ox(0) + cell * 3 : ox(0);
+        const width = v.direction ? cell * 3 : cell * C;
+        const tint = v.waiting ? "#ffd570" : "#6bffcd";
+        line(g, X, base + 2, X + width, base + 2, tint, 5);
+      }
       if (rescue || (v.shout > 0 && piece.cells[0].crash))
         oval(
           g,
@@ -475,15 +481,22 @@ export function duelPainter(look: Look) {
       );
       text(g, "×" + v.multi + "   ◇ " + self.shield, 277, 214, 22, mint, 153);
     }
+    const available = v.unlocked && !v.recalled && phase === "play";
+    const cycle = available && !!(v.unlocked & (v.unlocked - 1));
+    if (available) slab(g, 392, 185, cycle ? 87 : 139, 55, "#204954", 10);
     text(
       g,
-      v.unlocked && !v.recalled ? skills[31 - Math.clz32(v.unlocked)] : "VS",
-      463,
+      available ? skills[v.selected] : "VS",
+      cycle ? 435 : 463,
       214,
       20,
-      v.unlocked && !v.recalled ? mint : paper,
-      130,
+      available ? mint : paper,
+      cycle ? 82 : 130,
     );
+    if (cycle) {
+      slab(g, 482, 185, 51, 55, "#594387", 10);
+      text(g, "↻", 507, 214, 32, gold);
+    }
     if (v.mutation > 0) {
       slab(g, 532, 189, 166, 49, "#951d42", 12);
       text(
@@ -595,7 +608,13 @@ export function duelPainter(look: Look) {
         );
       }
     } else {
+      const ordered = !rescue && v.command && (phase === "play" || sprint);
       slab(g, 10, 758, 700, 54, dark, 12);
+      if (ordered) {
+        slab(g, 12, 760, 300, 50, v.waiting ? "#583119" : "#134442", 10);
+        oval(g, 33, 785, 12, 12, bright[v.called]);
+        text(g, v.command, 178, 785, 26, v.waiting ? gold : mint, 251);
+      }
       text(
         g,
         rescue
@@ -604,21 +623,23 @@ export function duelPainter(look: Look) {
             ? returnCall(incoming, ready)
             : v.warnTime > 0
               ? v.warning
-              : v.note > 0
-                ? v.tell
-                : v.stop > 0
-                  ? T.duelStop
-                  : v.danger
-                    ? T.duelNear
-                    : "✦  " +
-                      (v.called >= 0
-                        ? hues[v.called]
-                        : "Break a matching group"),
-        360,
+              : ordered && v.tell === v.command
+                ? "✦  " + hues[v.called]
+                : v.note > 0
+                  ? v.tell
+                  : v.stop > 0
+                    ? T.duelStop
+                    : v.danger
+                      ? T.duelNear
+                      : "✦  " +
+                        (v.called >= 0
+                          ? hues[v.called]
+                          : "Break a matching group"),
+        ordered ? 510 : 360,
         785,
         25,
         rescue || v.warnTime > 0 ? gold : mint,
-        675,
+        ordered ? 375 : 675,
       );
     }
     for (let j = 0; j < 4; j++) {

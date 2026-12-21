@@ -586,7 +586,7 @@ Each row refers to the batch size and original item number in the owner’s thre
 | 225 | 1 | Partial | Visible CPU picks a reachable rotation and lane, settles pairs and counters with the same physics. Its first overflow consumes a recovery. Near the top it triggers ¡Casi! and the next breaker glows. An early final knockout stops rival attacks. Charge each remaining drop with the called word and land the last one to win. |
 | 225 | 2 | Partial | Frozen counters reject blasts and diamond clears. Exposed counters count down with Spanish labels, then a spoken unlock. Model tests verify each unbreakable interval. |
 | 225 | 3 | Partial | Greedy disjoint 2×2 through 4×4 squares lock into one slab. Extra attack doubles by size. The model checks all three sizes. |
-| 225 | 4 | Partial | Star color and placement cues are requested on arrival. A hard drop schedules the color with a 0.56 simulation-second flight. Actual device speech timing can vary. |
+| 225 | 4 | Partial | Calls attach to the active star. Replacing it expires queued and decoding instructions. A fast drop gives a queued call up to 0.32 game seconds to start before the 0.56-second descent. The banner and lane stay readable if the audio queue takes longer. |
 | 225 | 5 | Core found | Declare a color during descent. Landing a correct declaration on its color steals stored charge and can take half of the largest matching rival square. |
 | 225 | 6 | Partial | Spend at 2, 5 or 9 charge for three attack sizes. Timed counters add a shield. Direct charge probes check that meter value is consumed. |
 | 225 | 7 | Partial | Each level has a rival attack driven by drops or meter. A flame row burns columns until the fire crystals are gone. |
@@ -597,17 +597,17 @@ Each row refers to the batch size and original item number in the owner’s thre
 | 225 | 12 | Not located | Rayo is a 30-second rising-stack intermission between tournament matches and can also be selected before a normal duel. Overflow ends it early with reduced reward. |
 | 225 | 13 | Core found | Ten opponent rules include mirrored colors, tower attacks, smoke, timed rotation locks, recoloring and invasions. The final rival combines threats. |
 | 225 | 14 | Partial | Once per match a slow final shot revives the well at half height on the called color. Deliberate success and failure probes check lives and Spanish credit. |
-| 225 | 15 | Partial | The three matches advance from color to direction to timing commands. Correctly placed or delayed hits earn shielding. CPU pace rises with the language burden. |
+| 225 | 15 | Partial | Tournament matches climb from color to exposed left or right matches to timed drops. Only the active star breaking its own group on cue earns two shield and 150 points. No extra vocabulary credit. |
 | 150 | 1 | Partial | Fused squares are rigid, 3×3 formations fracture and slide neighbors and 4×4 formations periodically recolor a column. Size words accompany growth. |
 | 150 | 2 | Partial | Counter slabs retain their shape until the outer shell opens. Interior cells have two extra turns. The model tests shell and core timing. |
 | 150 | 3 | Partial | Two, three and four-wave chains map to a wall, checker and hollow ring. A complete ring locks the next breaker. The banner names the hazard. |
 | 150 | 4 | Core found | Four named declaration strips appear during a diamond drop. Without a declaration the diamond settles as a normal crystal. |
-| 150 | 5 | Partial | Strong attacks move a fighter into the other well. Clearing interrupts an invasion. Successful theft can fill reserve or replace an ordinary pair, protecting rare previews. |
+| 150 | 5 | Partial | Strong attacks move a fighter into the other well. Clearing interrupts an invasion. When the named column has at least three gems, the invader stomps it into one frozen gem. Otherwise theft can fill reserve or replace an ordinary pair, protecting rare previews. |
 | 150 | 6 | Core found | The ice rival sends slow counters and forms smaller squares. The gambler turns active crystals red for three seconds, including new landings and thaws. Their own colors return after gravity. The spoken call and countdown mark the change. |
 | 150 | 7 | Core found | Recovery costs a multiplier step each second down to one. Four timed taps add 1.25 seconds each to the beat of uno and dos. The timer continues through the final delivery. |
 | 150 | 8 | Partial | Three- and four-cell pieces resist rotation. Double drop detaches a single crystal for independent placement. A late split resets the multiplier. |
-| 150 | 9 | Partial | Adjacent clears on the called side free a trapped ally for a column clear. Missed rescues add two counters. Model probes exercise both outcomes. |
-| 150 | 10 | Partial | Won matches persist each rival call locally. The most recently available highest-tier call is reusable once per match. Commands, pacing and rival actions vary across levels. |
+| 150 | 9 | Partial | Free a trapped ally and spend a rescue on a column. If the last chance has already been used, a saved rescue clears the tallest column on overflow. Frozen blocks resist it. |
+| 150 | 10 | Partial | Defeating a rival saves its call locally. Cycle through unlocked calls beside the recall button. Spend one per match for three shield and the selected rival ability. Late rival turns and command delivery use the same pace multiplier, including the slow-voice setting. |
 
 ## Cocina a contrarreloj · `hamburguesa`
 

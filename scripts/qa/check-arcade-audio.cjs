@@ -87,6 +87,10 @@ const urls = JSON.parse(
     .split(";\nconst descriptor=")[0]
     .replace(/^/, "{"),
 );
+// Gemas assembles these property names from the active piece and match.
+for (const cue of ["Left", "Right", "Time", "Quick"])
+  for (let color = 0; color < 4; color++)
+    tag(spoken.T["duel" + cue + color], "crystalDuel.ts " + cue);
 const failures = [];
 if (process.argv[3])
   fs.writeFileSync(process.argv[3], JSON.stringify([...tags.keys()]));

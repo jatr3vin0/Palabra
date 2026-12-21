@@ -299,9 +299,15 @@ export function guided<S extends PanelScene>(
     setPrompt.call(c, p);
   };
   let deferredSide: Direction | undefined;
-  c.say = function (text: string, side?: Direction | (() => void)) {
+  c.say = function (
+    text: string,
+    side?: Direction | (() => void),
+    valid?: () => boolean,
+    started?: () => void,
+    pace?: number,
+  ) {
     if (typeof side === "function") {
-      radio.reward(text, side);
+      radio.reward(text, side, valid, started, pace);
       return;
     }
     // A radio message must not replace a queued target on the voice player's single pending slot.

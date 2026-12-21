@@ -35,6 +35,7 @@ export type Impact = {
   formed: number;
   giant: number;
   stolen: number;
+  breaker: number;
 };
 export const result = (): Impact => ({
   size: 0,
@@ -47,6 +48,7 @@ export const result = (): Impact => ({
   formed: 0,
   giant: -1,
   stolen: 0,
+  breaker: -1,
 });
 export type Pattern =
   "stairs" | "wall" | "check" | "ring" | "tower" | "square" | "fire";
@@ -237,7 +239,7 @@ export class Well {
     this.settle();
     w.formed = Math.max(w.formed, this.fuse());
   }
-  pop(w: Impact, blast = false) {
+  pop(w: Impact, blast = false, tracked?: Tile) {
     for (let depth = 0; depth < H * C; depth++) {
       const ids = new Set<number>();
       for (let i = 0; i < this.a.length; i++) {
@@ -254,6 +256,9 @@ export class Well {
         }
       }
       if (!ids.size) break;
+      // Record the active breaker before blast spillover adds bystanders.
+      if (tracked)
+        for (const i of ids) if (this.a[i] === tracked) w.breaker = i % C;
       if (blast)
         for (const j of [...ids])
           for (const u of around(j))
@@ -282,6 +287,7 @@ export class Well {
   }
   land(d: Drop, x: number, r: number, declare = -1, blast = false) {
     const w = result();
+    let tracked: Tile | undefined;
     this.thaw(w);
     const os = offsets(d.cells.length, r);
     const base = this.floor(x, d.cells.length, r);
@@ -306,6 +312,7 @@ export class Well {
     } else {
       for (let j = 0; j < os.length; j++) {
         const t = { ...d.cells[j] };
+        if (!j && t.crash) tracked = t;
         if (this.trapped && t.crash) {
           t.ttl = 3;
           this.trapped = false;
@@ -316,7 +323,7 @@ export class Well {
       this.settle();
     }
     w.formed = Math.max(w.formed, this.fuse());
-    this.pop(w, blast);
+    this.pop(w, blast, tracked);
     if (w.formed >= 3) {
       for (const p of this.powers)
         if (p.n >= 3) {
@@ -336,7 +343,7 @@ export class Well {
         }
       this.settle();
       this.fuse();
-      this.pop(w, blast);
+      this.pop(w, blast, tracked);
     }
     if (w.missed) this.send("wall", w.missed * 2, 1, 0);
     return w;
@@ -441,6 +448,16 @@ export class Well {
     }
     if (shape === "ring" && placed.length >= 8) this.trapped = true;
     return placed;
+  }
+  // Replace a standing stack with one locked counter. Other columns stay intact.
+  stomp(column: number, color: number) {
+    for (let i = column; i < this.a.length; i += C) this.a[i] = null;
+    const counter = tile(color);
+    counter.ttl = 3;
+    this.a[column] = counter;
+    this.overflow = this.height() >= H;
+    this.fuse();
+    this.settle();
   }
   trim(height: number) {
     for (let i = height * C; i < this.a.length; i++) this.a[i] = null;

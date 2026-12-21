@@ -162,3 +162,23 @@ console.log("PASS", predicted, "projected landings and rebound checks");
 console.log(
   "PASS gambler gravity, replacement, thaw, forecast, repeat and crash",
 );
+{
+  const pair = { cells: [tile(0, true), tile(1)], diamond: false };
+  const w = new Well();
+  w.a[3] = tile(0);
+  assert.equal(w.land(pair, 2, 2).breaker, 3);
+  const other = new Well();
+  other.a[0] = tile(2, true);
+  other.a[1] = tile(2);
+  assert.equal(other.land(pair, 2, 0, -1, true).breaker, -1);
+}
+{
+  const w = new Well();
+  w.seed(4, 0);
+  const adjacent = w.a[C * 3 + 1];
+  w.stomp(0, 2);
+  assert.equal(w.top(0), 1);
+  assert.equal(w.a[0]?.ttl, 3);
+  assert.equal(w.a[0]?.k, 2);
+  assert.equal(w.a[C * 3 + 1], adjacent);
+}

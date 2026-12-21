@@ -306,3 +306,7 @@ See the [playtest notes](REVIEW-A-GAMES-V2.md) for 15 game-specific updates, sha
 The [engagement playtest](ENGAGEMENT-A1.md) adds local pace rivals, rallies, stage retries and remix runs. Runner slots share the learning save. Never interpret a local rank or a guide target as vocabulary mastery.
 
 The [pilgrimage chapter guide](PILGRIMAGE-BOSSES.md) supersedes the shared crown finale. Each game has a route, relic, skyline, final opponent and bonus challenge. No new voice lines.
+
+### 9n. Arcade closeout · 21 December
+
+The remaining historical upgrades are under review on `games-b-review`. Gemas now has placement and timing calls, saved rival abilities, invasions that crush the side they name, and rival cadence tied to its Spanish audio. The static build and 382 focused browser scenarios passed. The full 55-game acceptance pass and physical phone checks are open.

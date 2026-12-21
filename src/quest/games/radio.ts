@@ -53,7 +53,17 @@ async function clip(ctx: AudioContext, text: string) {
 // Direction belongs to a single cue. Other prompts remain centered, even
 // when a corridor closes before the next vocabulary clip has decoded.
 export type Direction = -1 | 1;
-type Request = { text: string; target: boolean; played?: () => void; part?: number; side?: Direction };
+export const voiceRate = (pace = 1) => (S().slow ? 0.8 : 1) * pace;
+type Request = {
+  text: string;
+  target: boolean;
+  played?: () => void;
+  valid?: () => boolean;
+  started?: () => void;
+  pace?: number;
+  part?: number;
+  side?: Direction;
+};
 export function gameRadio(fallback: (text: string) => void, crystalChains = false) {
   let live = true,
     playing: Request | undefined,
@@ -80,6 +90,7 @@ export function gameRadio(fallback: (text: string) => void, crystalChains = fals
     const ctx = bus;
     let timeout: ReturnType<typeof setTimeout> | undefined;
     try {
+      if (r.valid && !r.valid()) return done(r);
       if (!ctx) throw Error();
       const buffer = await Promise.race([
         clip(ctx, r.text),
@@ -88,10 +99,11 @@ export function gameRadio(fallback: (text: string) => void, crystalChains = fals
         }),
       ]);
       if (!live || playing !== r) return;
+      if (r.valid && !r.valid()) return done(r);
       if (ctx.state !== "running") throw Error();
       const node = ctx.createBufferSource(),
         gain = ctx.createGain();
-      const speed = S().slow ? 0.8 : 1;
+      const speed = voiceRate(r.pace);
       // Keep the choir in tune with the instrument even in slow speech mode.
       node.buffer = r.part && r.part > 0 ? harmonize(ctx, buffer, r.part / speed) : buffer;
       // Raise only the three earned chain calls by one, two and three
@@ -113,23 +125,30 @@ export function gameRadio(fallback: (text: string) => void, crystalChains = fals
       node.onended = () => {
         gain.disconnect();
         pan?.disconnect();
-        if (live && playing === r) r.played?.();
+        if (live && playing === r && (!r.valid || r.valid())) r.played?.();
         done(r);
       };
       source = node;
       node.start();
+      r.started?.();
     } catch {
       if (live && playing === r) {
-        fallback(r.text);
+        if (!r.valid || r.valid()) fallback(r.text);
         done(r);
       }
     } finally {
       clearTimeout(timeout);
     }
   }
-  function reward(text: string, played: () => void) {
+  function reward(
+    text: string,
+    played: () => void,
+    valid?: () => boolean,
+    started?: () => void,
+    pace?: number,
+  ) {
     if (!live || !text) return;
-    const r: Request = { text, target: false, played };
+    const r: Request = { text, target: false, played, valid, started, pace };
     if (playing) rewards.push(r);
     else void start(r);
   }

@@ -1363,3 +1363,15 @@ Each broken crystal sends heavy fragments into adjacent towers. A debris strike 
 All 180 browser scenarios passed, including 20 deliberate wrong towers and 20 golden switches. All 60 campaign runs won with 216 correct answers. Level one took 39 to 40 seconds. Fourteen isolated tests include 100 mixed routes. Actual launch coordinates demonstrated a debris multiplier and a three-star opening at every level. This covers the first layout of each level for those two feats. Desktop Chromium and WebKit in both phone orientations matched the target, material and selected verb to the recordings that started. Physical phone playback remains unverified.
 
 Landscape drawing preserves crystal and projectile proportions over a full-width arena. The static build passed with missing voice allowed. No src type errors. The live bot finished 2/2 in 39 seconds with 3 hearts and no page errors.
+
+## Gemas · star placement, timing and rescue
+
+The old direction rule used turn parity even though most stars spawn on even turns. Levels 4–7 now check the exposed colors on both sides and alternate when either side works. Levels 8–10 show the wait command, then ¡Ahora! after the call or a bounded visual fallback. The instruction stays above the controls during attack warnings. A well-placed or timed star must itself break a matching group to earn two shield and 150 points. The existing word targets still govern Spanish progress. Replacing a piece expires queued audio. A fast drop gives the queued color call up to 0.32 game seconds to start. Attacks and lateral steering continue. The banner remains visible if the audio queue takes longer. Recorded speech can still be delayed by another call.
+
+Cycle through learned rival calls and spend one each match. The right invasion call now sends the attack right. Giant mutations change the color of an actual slab column. A tournament run lost match three with a rescue unspent. After the normal last chance, a saved ally now clears the tallest column on overflow. Frozen counters resist that rescue.
+
+No new lines. The standalone build was missing the existing ¡Ahora! clip. Added it and included all 16 computed placement, timing and emergency cues in the arcade audio audit. Verified nine target and command playback sequences by matching the audio bytes started in desktop Chromium and portrait and landscape WebKit across levels 1, 5 and 10. Physical phone playback and subjective difficulty remain open.
+
+The latest 382 Chromium and WebKit scenarios passed, including 20 forced repeated overflows and 20 three-match tournaments. Some cases seed boards or unlocks. Tournament completion uses solve(). The static build passed with missing voice allowed. The source type filter was empty. Unrelated qa-tmp diagnostics remain.
+
+The follow-up connects late Gemas rival timing to recorded command rates, including slow speech. Invaders now flatten substantial columns on the warned side and steal the next piece when the column is low. The model checks the frozen replacement and the untouched neighboring column. No additional spoken lines. All 382 browser scenarios passed after reducing the maximum lead delay.
