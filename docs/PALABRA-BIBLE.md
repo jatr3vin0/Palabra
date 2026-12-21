@@ -312,3 +312,5 @@ The [pilgrimage chapter guide](PILGRIMAGE-BOSSES.md) supersedes the shared crown
 The remaining historical upgrades are under review on `games-b-review`. Gemas now has placement and timing calls, saved rival abilities, invasions that crush the side they name, and rival cadence tied to its Spanish audio. The static build and 382 focused browser scenarios passed. The full 55-game acceptance pass and physical phone checks are open.
 
 Pompas now announces its spelling bonus in each room and shows the full letter sequence. All ten levels passed focused browser and campaign checks.
+
+Selva adds extra-heart rewards for score milestones at 5,000 and 15,000 points. The 10,000-point checkpoint rescue remains a separate reward.

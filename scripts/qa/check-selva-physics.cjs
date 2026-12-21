@@ -59,7 +59,7 @@ function setup(level = 1, radio = true) {
     ptr: { down: false },
     held: () => false,
     fx: { popup: noop, burst: noop },
-    say: (w) => heard.push(w),
+    say: (w, ended) => { heard.push(w); ended?.(); },
     sfx: noop,
     setPrompt: noop,
     round(n) {
@@ -122,6 +122,23 @@ test("ten thousand protects one hazard and announces immediately", () => {
   assert.ok(!d().rescue && d().retry);
   f.score(15000);
   assert.ok(!d().rescue);
+});
+test("two score thresholds restore or bank hearts exactly once", () => {
+  const { f, d, c, heard } = setup();
+  c.lives = 2;
+  f.score(4999);
+  assert.equal(c.lives, 2);
+  f.score(5000);
+  assert.equal(c.lives, 3);
+  f.score(15000);
+  assert.equal(d().reserveLives, 1);
+  f.score(15001);
+  assert.equal(d().reserveLives, 1);
+  assert.equal(heard.filter(w => w === T.templeClipMil).length, 2);
+  f.risk();
+  f.damage(true);
+  assert.equal(d().reserveLives, 1);
+  assert.equal(c.lives, 3);
 });
 test("a wrong crate costs a life even with a rescue", () => {
   const { d, c, f, tick } = setup();

@@ -75,6 +75,9 @@ export function canopy(c: GameCtx, radio = false) {
   const end = section * 3 + 350,
     boss = { x: end, y: floor - 51, hp: 24 + level * 2, timer: 2, stage: 0 };
   const guns = [T.fanC, T.slotLaser, T.fireL, T.quickC];
+  const extraLives = [5000, 15000];
+  const extraLifeCalls = [T.pairCount5, T.pairCount15];
+  let nextExtraLife = 0, reserveLives = 0;
   let gun = -1,
     heat = 0,
     overheat = 0,
@@ -106,12 +109,28 @@ export function canopy(c: GameCtx, radio = false) {
   }));
   const guards: Pt[] = [];
   function milestone() {
-    if (score < 10000 || refund) return;
-    refund = rescue = true;
-    if (radio) c.say(T.tenC);
-    c.fx.burst(360, 313, "#f6d758", 30);
-    c.fx.popup(360, 313, "10 000   +1 ◆", "#fff381");
-    c.sfx("win");
+    if (!refund && score >= 10000) {
+      refund = rescue = true;
+      if (radio) c.say(T.tenC);
+      c.fx.burst(360, 313, "#f6d758", 30);
+      c.fx.popup(360, 313, "10 000   +1 ◆", "#fff381");
+      c.sfx("win");
+    }
+    while (nextExtraLife < extraLives.length && score >= extraLives[nextExtraLife]) {
+      const index = nextExtraLife++;
+      const cap = (c as GameCtx & { maxLives?: number }).maxLives ?? 3;
+      if (c.lives < cap) c.lives++;
+      else reserveLives++;
+      if (radio) {
+        const say = c.say as (text: string, ended: () => void) => void;
+        say.call(c, extraLifeCalls[index], () => {
+          say.call(c, T.templeClipMil, () => {});
+        });
+      }
+      c.fx.burst(360, 390, "#ff6c95", 45);
+      c.fx.popup(360, 390, (extraLives[index] / 1000) + " 000   +1 ♥", "#ffcfdd");
+      c.sfx("win");
+    }
   }
   function bridgeTick(dt: number) {
     for (const b of pits) {
@@ -380,6 +399,14 @@ export function canopy(c: GameCtx, radio = false) {
       retry = 0.82;
       blink = 3;
       c.fx.popup(hero.x - camera, hero.y - 85, "◆ −1", "#ffd963");
+      return;
+    }
+    if (reserveLives > 0) {
+      reserveLives--;
+      blink = 3;
+      retry = 0.82;
+      rapid = 0;
+      c.fx.popup(hero.x - camera, hero.y - 85, "♥ −1", "#ff9dbc");
       return;
     }
     c.hurt(hero.x - camera, Math.min(815, hero.y - 32));
@@ -691,6 +718,7 @@ export function canopy(c: GameCtx, radio = false) {
             score += 2500;
             c.fx.popup(360, 392, "+2500 ★", "#ffd876");
           }
+          milestone();
           records.push(score);
           records.sort((a, b) => b - a);
           records.length = Math.min(records.length, 3);
@@ -1003,7 +1031,8 @@ export function canopy(c: GameCtx, radio = false) {
     if (zone) special(g);
     label(
       g,
-      String(score) + "  " + (rescue ? "◆ ×1" : refund ? "◆ ×0" : "+1 ≥ 10000"),
+      String(score) + "   " + (rescue ? "◆ ×1" : refund ? "◆ ×0" : "◆ 10 000") +
+        (reserveLives ? "   ♥ ×" + reserveLives : nextExtraLife < extraLives.length ? "   ♥ " + extraLives[nextExtraLife] : ""),
       360,
       235,
       17,
@@ -1056,6 +1085,7 @@ export function canopy(c: GameCtx, radio = false) {
     dbg: () => ({
       hero,
       rescue,
+      reserveLives,
       deaths,
       guards,
       opened,

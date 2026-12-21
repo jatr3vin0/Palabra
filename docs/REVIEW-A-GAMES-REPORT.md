@@ -1381,3 +1381,9 @@ The follow-up connects late Gemas rival timing to recorded command rates, includ
 Each new room queues the existing La luna recording behind the opening prisoner prompt. The HUD shows all four letters, distinguishes those collected and highlights the next one. The existing heart or armor reward still requires collecting them in order. No new spoken lines.
 
 All 120 focused scenarios and 20 campaign runs across all ten levels passed. Browser playback checks matched the actual La luna clip on desktop Chromium and portrait and landscape WebKit at levels 1, 5 and 10. Phone hardware remains open.
+
+## Selva · extra-heart milestones
+
+Score thresholds at 5,000 and 15,000 restore a heart or bank one against a later hazard at full health. The original 10,000-point checkpoint rescue remains separate and triggers first if both are banked. The thresholds assemble spoken numbers from existing recordings. No new lines.
+
+The physics tests checked threshold boundaries, one-time rewards, the checkpoint, and the penalty on an incorrect supply. All 100 focused Chromium and WebKit scenarios and 20 campaign runs across ten levels passed. The short Spanish number recordings were validated for availability. The new combined announcements still need a listening pass.

@@ -875,7 +875,7 @@ Each row refers to the batch size and original item number in the owner’s thre
 | 320 | 5 | Core found | Tested jump, prone and aim on both browsers. Inspected horizontal, diagonal and vertical vectors, prone fire and early signs. |
 | 320 | 6 | Partial | Explota starts a four-panel blast sequence with synchronized collision. Tracking turrets telegraph and fire a fan. Tested timed panel loss and three projectile vectors. |
 | 320 | 7 | Core found | Inspected tower opening and closing call transitions, cooldown on blocked fire and alternating spread and soldier attacks. All order slots now required for a clear. |
-| 320 | 8 | Partial | Tested the one-use ten-thousand-point checkpoint rescue and protection against a fall. Wrong vocabulary still costs a life. Deathless finishes get 2,500 points. Top three are for the current tab. |
+| 320 | 8 | Partial | Two extra hearts are available at 5,000 and 15,000 points. At full health the heart is banked against a later hazard. The 10,000-point checkpoint rescue is separate and pays once. Wrong vocabulary still costs a life. Deathless finishes get 2,500 points. Top three are for the current tab. |
 
 ## La Serpiente Hambrienta · `serpiente`
 
