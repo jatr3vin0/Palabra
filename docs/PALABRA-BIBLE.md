@@ -355,3 +355,6 @@ Ordena el Mercado has ten conveyor routes. Players can follow the local scanner,
 
 
 Arma la Frase now uses ten harbor layouts and convoy bridge patterns. Reach a harbor seal, then act on the Spanish transmission to claim its favor. Higher-rank orders play at the beginning and rival chatter waits for a clear radio. The next level-variety audit starts with Hamburguesa.
+
+
+Cocina a contrarreloj uses twenty shift layouts across ten kitchens. Gaps force detours, and the pantry provides its local favor after the named order. The sausage, egg and pickle now have distinct drawn forms. The radio gives the order priority before the opening ingredient and cascade calls. The next level-variety audit starts with Buscaminas.

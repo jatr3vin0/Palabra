@@ -17,12 +17,13 @@ const mods = {
     },
   },
   "./horizons": {},
+  "~/lib/voice": { voicePhase: () => "idle" },
   "../draw": { clamp: (x, a, b) => Math.max(a, Math.min(b, x)) },
 };
 function load(path) {
   const src = fs.readFileSync("src/quest/" + path + ".ts", "utf8").replace(
     "dbg: () => ({",
-    `fixture:{repel,drop,fall,serve,distance,player,
+    `fixture:{repel,drop,fall,serve,distance,player,press,
     ladder:above=>{const l=layers[1];l.row=1;l.y=418;foes.length=1;foes[0]={...walker(above?0:26),old:13,phase:.5};return l},
     pair:()=>{layers[1].row=1;layers[1].y=418;drop(layers[0])},
     end:()=>{shift=2;call=undefined;for(const l of layers)l.row=5}
@@ -42,6 +43,9 @@ function load(path) {
   return out;
 }
 const { T } = (mods["../spoken"] = load("spoken"));
+const { kitchenRoutes, kitchenShift, kitchenNeighbor } = (mods[
+  "./kitchenRoutes"
+] = load("games/kitchenRoutes"));
 const { kitchen } = load("games/kitchen");
 function setup(level = 1, radio = true) {
   let count = 0;
@@ -214,4 +218,49 @@ test("only correct orders bank emergency pepper", () => {
   assert(f.repel());
   assert(!f.repel());
   assert.equal(c.lives, 3);
+});
+
+test("twenty kitchen shifts stay connected with distinct walkable layouts", () => {
+  const maps = new Set();
+  for (const venue of kitchenRoutes)
+    for (const shift of [1, 2]) {
+      const map = kitchenShift(venue, shift);
+      maps.add(JSON.stringify([map.gaps, map.ladders]));
+      const seen = new Set([0]);
+      const open = [0];
+      for (let i = 0; i < open.length; i++)
+        for (let d = 0; d < 4; d++) {
+          const next = kitchenNeighbor(map, open[i], d);
+          if (next < 0 || seen.has(next)) continue;
+          seen.add(next);
+          open.push(next);
+        }
+      assert.equal(seen.size, 65, venue.name + " shift " + shift);
+      assert.equal(map.pantry[1] % 4, 0, "pantry uses a clear walkway tile");
+      assert.notEqual(map.gaps[0], 1);
+      assert.notEqual(map.gaps[0], 2);
+    }
+  assert.equal(maps.size, 20);
+});
+test("every pantry gates its perk behind a correct ticket", () => {
+  for (let level = 1; level <= 10; level++) {
+    const { c, f, d } = setup(level);
+    const orderCount = level >= 5 ? 4 : 3;
+    const [row, col] = d().pantry;
+    f.player.at = row * 13 + col;
+    const before = c.extraCoins;
+    f.press();
+    assert(d().stocked && !d().favorPaid && !c.progress);
+    assert.equal(c.extraCoins, before);
+    f.serve(d().layers[((d().requested + 1) % 3) * orderCount]);
+    assert(d().stocked && !d().favorPaid && !c.progress);
+    f.serve(d().layers[d().requested * orderCount]);
+    assert(d().favorPaid && !d().stocked && c.progress === 1);
+    assert.equal(
+      c.extraCoins,
+      before + (kitchenRoutes[level - 1].favor.coins ?? 0),
+    );
+    f.press();
+    assert(!d().stocked);
+  }
 });

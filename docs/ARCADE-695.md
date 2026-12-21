@@ -636,6 +636,8 @@ The ten arenas now use separate starting formations and a highlighted lane. Only
 | 320 | 7 | Core found | Named rotating snacks expire after six game seconds. Picking one up pays three coins and one pepper. Timing and reward reviewed in source. |
 | 320 | 8 | Core found | Second shift changes the ladder layout and rides the middle stack. A short final ticket reopens the pass without resetting the kitchen. The zone labels are visual. |
 
+The ten kitchens have twenty traversable shift layouts. Gaps split walkways and force ladder detours. The pantry must be reached on a clear walkway before a correct named stack grants its local favor, once per shift. The named ingredient follows the opening order on the radio. Cascade calls wait for the radio so they can play after the order.
+
 ## La Honda de David · `honda`
 
 | Batch | Item | Initial finding | Current behavior and limits |

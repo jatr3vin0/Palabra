@@ -46,7 +46,7 @@ async function scenario({ level, mode }) {
   const box = canvas.getBoundingClientRect();
   canvas.setPointerCapture = () => {};
   function snap(id) {
-    if (![1, 6, 10].includes(level) || shots[id]) return;
+    if ((mode !== "pantry" && ![1, 6, 10].includes(level)) || shots[id]) return;
     g.setTransform(e.scale * e.dpr, 0, 0, e.scale * e.dpr, 0, 0);
     s.draw(g);
     shots[id] = canvas.toDataURL("image/jpeg", 0.87).split(",")[1];
@@ -96,7 +96,102 @@ async function scenario({ level, mode }) {
 
   tick(9);
   snap("start");
-  if (mode === "pepper") {
+  if (mode === "pantry" || mode === "gap") {
+    const read = d();
+    const controls = [65, 195, 325, 455];
+    const next = (p, dir) => {
+      const col = p % 13,
+        row = Math.floor(p / 13);
+      if (dir === 0) return col && read.gaps[row] !== col - 1 ? p - 1 : -1;
+      if (dir === 3) return col < 12 && read.gaps[row] !== col ? p + 1 : -1;
+      if (dir === 1) return read.ladders[row - 1]?.includes(col) ? p - 13 : -1;
+      return read.ladders[row]?.includes(col) ? p + 13 : -1;
+    };
+    function visit(goal) {
+      for (let i = 0; d().player.at !== goal && i < 85; i++) {
+        const start = d().player.at;
+        const path = new Map([[start, -1]]);
+        const nodes = [start];
+        for (let j = 0; j < nodes.length && !path.has(goal); j++)
+          for (let dir = 0; dir < 4; dir++) {
+            const p = next(nodes[j], dir);
+            if (p < 0 || path.has(p)) continue;
+            path.set(p, j ? path.get(nodes[j]) : dir);
+            nodes.push(p);
+          }
+        const dir = path.get(goal);
+        check(dir >= 0, "connected route");
+        if (
+          d().foes.some((foe) => {
+            const delta = Math.abs((foe.at % 13) - (start % 13));
+            return (
+              Math.floor(foe.at / 13) === Math.floor(start / 13) &&
+              delta < 3 &&
+              foe.stun <= 0
+            );
+          })
+        )
+          tap(628, 930);
+        tap(controls[dir], 930);
+        tick(3);
+        until(() => !d().player.phase, 50);
+        check(!d().retry && !c.over, "approach is playable");
+      }
+      check(d().player.at === goal, "reach tile");
+    }
+    if (mode === "gap") {
+      const row = read.gaps.findIndex((col) => col >= 0);
+      const edge = 13 * row + read.gaps[row];
+      visit(edge);
+      tap(455, 930);
+      tick(4);
+      check(
+        d().player.at === edge && !d().player.phase,
+        "walkway gap blocks horizontal movement",
+      );
+      visit(edge + 1);
+      check(!c.over && c.wrong === 0, "ladder detour reaches the other side");
+      return { shots, progress: c.progress, lives: c.lives };
+    }
+    let rewardCount = 0;
+    const popup = c.fx.popup.bind(c.fx);
+    c.fx.popup = (...args) => {
+      if (args[1] === 825) rewardCount++;
+      popup(...args);
+    };
+    const [row, col] = read.pantry;
+    const pantry = row * 13 + col;
+    visit(pantry);
+    check(d().stocked && !d().favorPaid && rewardCount === 0, "stock only");
+    snap("stocked");
+    for (let i = 0; i < 10 && !d().favorPaid; i++) {
+      until(() => !!d().call, 230);
+      const state = d();
+      const col = 2 + 4 * state.requested;
+      const layer = state.layers.find(
+        (layer) =>
+          layer.stack === state.requested && layer.row < 5 && !layer.fall,
+      );
+      if (!layer) {
+        tick(50);
+        continue;
+      }
+      const left = layer.row * 13 + col - 1;
+      visit(left);
+      if (layer.fall || d().favorPaid) continue;
+      visit(left + 1);
+      visit(left + 2);
+    }
+    check(
+      d().favorPaid &&
+        !d().stocked &&
+        rewardCount === 1 &&
+        c.progress > 0 &&
+        c.wrong === 0,
+      "named order claims the venue perk",
+    );
+    snap("earned");
+  } else if (mode === "pepper") {
     tap(628, 930);
     check(d().pepper === 2 && d().burst > 0, "pepper");
   } else if (mode === "left") {
@@ -134,7 +229,9 @@ async function scenario({ level, mode }) {
     const b = await lib.launch();
     try {
       const p = await b.newPage({
-          viewport: { width: 390, height: 844 },
+          viewport: process.env.WIDE
+            ? { width: 844, height: 390 }
+            : { width: 390, height: 844 },
           isMobile: true,
           hasTouch: true,
         }),
