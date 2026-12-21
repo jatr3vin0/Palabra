@@ -19,7 +19,7 @@ function load(file) {
       .readFileSync("src/quest/" + file + ".ts", "utf8")
       .replace(
         "dbg: () => ({",
-        "fixture:()=>({P,drums,flames,launch,kindle,move,jump,build,supply,ground,objectives,threats,pursuit,risk,done,lad,loose,bolts,kitBag,oil,hole,startStage:n=>{stage=n;start()},position:v=>{lift=v;velocity=0},protect:n=>P.inv=n,skip:()=>{passed=true},give:()=>{carrying=true},drop:()=>{escape=true;collapse=.02},setClock:v=>{clock=v}}),dbg:()=>({",
+        "fixture:()=>({P,drums,flames,launch,kindle,move,jump,build,supply,ground,localReward,objectives,threats,pursuit,risk,done,lad,loose,bolts,kitBag,oil,hole,startStage:n=>{stage=n;start()},position:v=>{lift=v;velocity=0},protect:n=>P.inv=n,skip:()=>{passed=true},give:()=>{carrying=true},drop:()=>{escape=true;collapse=.02},setClock:v=>{clock=v}}),dbg:()=>({",
       ),
     {
       compilerOptions: {
@@ -37,6 +37,7 @@ function load(file) {
 }
 mods["../spoken"] = load("spoken");
 mods["./scenery"] = { setPiece: () => noop };
+mods["./girderRoutes"] = load("games/girderRoutes");
 const { barriles } = load("games/barriles");
 function start(level = 1, simulate = false) {
   const held = new Set(),
@@ -173,6 +174,24 @@ test("An unassisted hit costs one life and no word. Alcove protects.", () => {
   assert.equal(c.wrong, 0);
   assert.equal(c.progress, 0);
 });
+test("A barrel cannot hit through the girder above an airborne climber", () => {
+  const { P, drums, startStage, protect, launch, threats, c, d } = start();
+  startStage(3);
+  Object.assign(P, { L: 3, x: 236, h: 82 });
+  protect(0);
+  launch(0, 236, 4, 1);
+  threats(1 / 60);
+  assert.equal(c.lives, 3);
+  assert.ok(drums[0].on);
+  assert.equal(c.progress + c.wrong, 0);
+  // A barrel that has already landed on this deck still hits.
+  Object.assign(P, { h: 0 });
+  Object.assign(drums[0], { L: 3, x: P.x, drop: 0 });
+  threats(1 / 60);
+  assert.equal(c.lives, 2);
+  assert.equal(d().impact, mods["../spoken"].T.brThrow);
+});
+
 test("Bomb splits, oil slides and heavy cracks create a descent", () => {
   const { launch, drums, threats, oil, hole, P, move, held } = start();
   launch(8, 325, 4, 1);
@@ -370,3 +389,44 @@ if (process.env.STRESS) {
     Math.random = original;
   }
 }
+
+test("Each course has a different scaffold and only pays its local prize reward once", () => {
+  const { girderRoute } = mods["./girderRoutes"];
+  const structures = new Set(),
+    rewards = new Set();
+  for (let level = 1; level <= 10; level++) {
+    const { d, c, ground, localReward, launch, drums, protect, oil, hole } =
+      start(level);
+    const route = girderRoute(level - 1);
+    structures.add(
+      JSON.stringify([d().levels, d().liftsX, d().lad, route.exits]),
+    );
+    rewards.add(route.reward);
+    for (let deck = 0; deck < 4; deck++)
+      assert.ok(
+        ground(deck, d().lad[deck]) - ground(deck + 1, d().lad[deck]) > 90,
+      );
+    launch(0, 360, 0, 1);
+    protect(0);
+    oil[0] = hole[0] = 210;
+    const clock = d().clock;
+    localReward(360, 600);
+    assert.ok(d().reward);
+    assert.equal(c.progress + c.wrong, 0);
+    if (route.reward === "room") assert.equal(d().clock, clock + 3);
+    if (route.reward === "brake") assert.equal(d().brake, 6);
+    if (route.reward === "clear") assert.equal(oil[0], -1);
+    if (route.reward === "brace" || route.reward === "rescue")
+      assert.equal(d().brace, 2);
+    if (route.reward === "reverse") assert.equal(drums[0].d, -1);
+    if (route.reward === "rebuild") assert.equal(hole[0], -1);
+    if (route.reward === "bounty") assert.equal(c.extraCoins, 4);
+    if (route.reward === "ward") assert.equal(d().grace, 3);
+    if (route.reward === "rescue") assert.equal(c.extraCoins, 3);
+    const old = [c.extraCoins, d().clock, d().grace];
+    localReward(360, 600);
+    assert.deepEqual([c.extraCoins, d().clock, d().grace], old);
+  }
+  assert.equal(structures.size, 10);
+  assert.equal(rewards.size, 10);
+});

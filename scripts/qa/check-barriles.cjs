@@ -2,7 +2,7 @@
 const { chromium, webkit } = require("playwright"),
   assert = require("node:assert/strict"),
   fs = require("node:fs");
-async function scenario({ level, mode }) {
+async function scenario({ level, mode, thumb }) {
   const q = window.__quest,
     e = q.engine,
     canvas = e.canvas,
@@ -22,7 +22,15 @@ async function scenario({ level, mode }) {
   };
   const check = (b, msg) => {
     if (!b)
-      throw Error(level + " " + mode + " " + msg + " " + JSON.stringify(d()));
+      throw Error(
+        level +
+          " " +
+          mode +
+          " " +
+          msg +
+          " " +
+          JSON.stringify({ ...d(), lives: c.lives, over: c.over }),
+      );
   };
   g.setTransform(e.scale * e.dpr, 0, 0, e.scale * e.dpr, 0, 0);
   s.draw(g);
@@ -39,7 +47,7 @@ async function scenario({ level, mode }) {
   const box = canvas.getBoundingClientRect();
   canvas.setPointerCapture = () => {};
   function snap(id) {
-    if (![1, 6, 10].includes(level) || shots[id]) return;
+    if ((mode !== "run" && ![1, 6, 10].includes(level)) || shots[id]) return;
     g.setTransform(e.scale * e.dpr, 0, 0, e.scale * e.dpr, 0, 0);
     s.draw(g);
     shots[id] = canvas.toDataURL("image/jpeg", 0.87).split(",")[1];
@@ -87,14 +95,39 @@ async function scenario({ level, mode }) {
     fire("up", x, y);
   }
 
-  const key = (key, on) =>
-    window.dispatchEvent(
-      new KeyboardEvent(on ? "keydown" : "keyup", {
-        key,
+  const stick = document.querySelector("#pal-stick");
+  const jumpBtn = document.querySelector("#pal-thumbs button");
+  if (thumb) {
+    check(stick && jumpBtn, "touch controls");
+    stick.setPointerCapture = jumpBtn.setPointerCapture = () => {};
+  }
+  const key = (key, on) => {
+    if (!thumb) {
+      window.dispatchEvent(
+        new KeyboardEvent(on ? "keydown" : "keyup", {
+          key,
+          bubbles: true,
+          cancelable: true,
+        }),
+      );
+      return;
+    }
+    const el = key === " " ? jumpBtn : stick;
+    const x = Number(key === "ArrowRight") - Number(key === "ArrowLeft");
+    const y = Number(key === "ArrowDown") - Number(key === "ArrowUp");
+    const rect = el.getBoundingClientRect();
+    el.dispatchEvent(
+      new PointerEvent(on ? "pointerdown" : "pointerup", {
+        clientX: rect.left + rect.width * (0.5 + 0.43 * x),
+        clientY: rect.top + rect.height * (0.5 + 0.43 * y),
+        pointerType: "touch",
+        pointerId: el === stick ? 7 : 8,
+        buttons: on ? 1 : 0,
         bubbles: true,
         cancelable: true,
       }),
     );
+  };
   const press = (k) => {
     key(k, true);
     key(k, false);
@@ -108,9 +141,14 @@ async function scenario({ level, mode }) {
       key(k, false);
     }
   };
-  function walk(x) {
+  function walk(x, evacuating = false) {
+    const floor = d().L;
     let left = 320;
-    while (Math.abs(d().x - x) > 16 && left > 0) {
+    while (
+      Math.abs(d().x - x) > 16 &&
+      left > 0 &&
+      (!evacuating || (d().L === floor && !d().inter))
+    ) {
       const dir = d().x > x ? "ArrowLeft" : "ArrowRight";
       const a = d(),
         before = a.x,
@@ -121,7 +159,6 @@ async function scenario({ level, mode }) {
         return t > 0 && t < 0.24 && h < 40;
       });
       if (
-        !a.escape &&
         !a.height &&
         ((a.grace < 0.18 && near) ||
           (a.crack > 0 &&
@@ -152,13 +189,29 @@ async function scenario({ level, mode }) {
       }
       const lift = up && a.L === 2 && a.stage >= 2 && !a.passed;
       const target = () =>
-        lift ? (d().lift < 0.5 ? 210 : 510) : d().lad[up ? a.L : a.L - 1];
-      for (let step = 0; step < 6; step++) {
-        walk(target());
-        until(() => !d().height);
-        if (Math.abs(d().x - target()) < 33) break;
+        lift ? d().liftsX[d().lift < 0.5 ? 0 : 1] : d().lad[up ? a.L : a.L - 1];
+      const climb = up ? "ArrowUp" : "ArrowDown";
+      for (let frame = 0; frame < 360 && d().L === a.L; frame += 3) {
+        const now = d();
+        const dx = target() - now.x;
+        if (now.ride >= 0 || now.rung >= 0) {
+          move(climb, () => d().L !== a.L);
+          break;
+        }
+        // Retarget while the ladder swings, including during a landing.
+        const dir =
+          Math.abs(dx) > 23
+            ? dx > 0
+              ? "ArrowRight"
+              : "ArrowLeft"
+            : now.height > 14
+              ? ""
+              : climb;
+        if (dir) key(dir, true);
+        tick(3);
+        if (dir) key(dir, false);
       }
-      move(up ? "ArrowUp" : "ArrowDown", () => d().L !== a.L);
+      check(d().L !== a.L, "climb did not board the moving route");
       if (lift) check(d().passed, "transfer");
     }
     check(d().L === L, "floor");
@@ -169,7 +222,7 @@ async function scenario({ level, mode }) {
       p = a.prizes.find((t) => (t[2] === a.target) === right);
     check(p, "word");
     reach(p[0], p[1]);
-    tap(p[1], 946 - 122 * p[0] - 60);
+    tap(p[1], a.levels[p[0]] - 60);
     tick(2);
   }
   snap("start");
@@ -240,12 +293,15 @@ async function scenario({ level, mode }) {
         check(d().escape, "evacuate");
         snap("collapse");
         for (let L = 4; L > 0; L--) {
-          walk(L % 2 ? 525 : 195);
-          press(" ");
+          walk(d().escapeX, true);
+          if (d().L === L) press(" ");
           until(() => d().L === L - 1, 100);
           drops++;
         }
-        move("ArrowLeft", () => d().inter > 0);
+        if (!d().inter) {
+          walk(d().escapeX, true);
+          until(() => d().inter > 0, 80);
+        }
       }
       check(d().inter > 0, "stage clear");
       snap("badges" + stage);
@@ -277,7 +333,9 @@ async function scenario({ level, mode }) {
     const b = await lib.launch();
     try {
       const p = await b.newPage({
-          viewport: { width: 390, height: 844 },
+          viewport: process.env.WIDE
+            ? { width: 844, height: 390 }
+            : { width: 390, height: 844 },
           isMobile: true,
           hasTouch: true,
         }),
@@ -297,6 +355,7 @@ async function scenario({ level, mode }) {
           const { shots, ...result } = await p.evaluate(scenario, {
             level,
             mode,
+            thumb: !!process.env.THUMB,
           });
           if (process.env.SHOTS)
             for (const [id, data] of Object.entries(shots)) {

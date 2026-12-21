@@ -1,5 +1,6 @@
 import { horizon } from "./horizons";
 import { setPiece } from "./scenery";
+import { girderRelief, girderRoute } from "./girderRoutes";
 import { stageIndex, mission, onSurge, tier } from "./review";
 import { actor, runner, oval, line, slab, ring } from "./field";
 import { card, clamp, txt } from "../draw";
@@ -24,6 +25,8 @@ export const barriles: GameDef = mission({
     const scenery = setPiece("barriles");
     const course = stageIndex(ctx),
       rank = tier(ctx);
+    const yard = girderRoute(course);
+    const backdrop = girderRelief(yard);
     ctx.manualEnd = true;
     const verbs = [T.brUp, T.brRemove, T.brCross, T.brSave],
       kit = [T.brRope, T.brLantern, T.brKey, T.brMap],
@@ -61,10 +64,11 @@ export const barriles: GameDef = mission({
       face: 1,
       inv: 0,
       rung: -1,
+      onMovingRung: false,
       mix: 0,
       ride: -1,
     };
-    const floors = [946, 824, 702, 580, 458],
+    const floors = yard.floors,
       lad = [0, 0, 0, 0],
       base = lad.slice(),
       loose = lad.slice(),
@@ -129,7 +133,13 @@ export const barriles: GameDef = mission({
       runCue = 0,
       tilt = 1,
       turn = 0,
-      returning = false;
+      returning = false,
+      impact = "",
+      impactTime = 0,
+      prizeGlow = 0,
+      brake = 0,
+      brace = 0,
+      paidReward = false;
     let rd: Round,
       prizes: { x: number; L: number; w: Word; got: boolean }[] = [];
     const drum = () => ({
@@ -161,11 +171,13 @@ export const barriles: GameDef = mission({
     const liftStage = () => stage >= 2;
     const rivets = () => stage === 1 || stage === 3;
     const belt = (L: number) =>
-      stage === 3 ? (L % 2 ? 1 : -1) * (32 + rank * 6) : 0;
+      stage === 3 && brake <= 0
+        ? (L % 2 ? 1 : -1) * (yard.belt + Math.sign(yard.belt) * rank * 6)
+        : 0;
     const slope = (L: number) =>
       (L % 2 ? 1 : -1) * (stage + 1) * 0.011 * (L === turn ? tilt : 1);
     const ground = (L: number, x: number) => floors[L] + (x - 360) * slope(L);
-    const car = (i: number) => (i ? 510 : 210);
+    const car = (i: number) => yard.lifts[i];
     const elevation = (i: number) => (i ? 1 - lift : lift);
     const playerY = () =>
       P.ride >= 0
@@ -178,7 +190,8 @@ export const barriles: GameDef = mission({
     const anchored = () => P.rung < 0 && P.ride < 0 && P.h === 0;
     const sheltered = () =>
       !escape && anchored() && Math.abs(P.x - safeX(P.L)) < 39;
-    const safeX = (L: number) => ((course + L + stage) % 2 ? 67 : 653);
+    const safeX = (L: number) =>
+      ((yard.coverRight >> L) & 1) !== stage % 2 ? 653 : 67;
     function cue(s: string, urgent = false) {
       label = s;
       labelT = 1.35;
@@ -194,9 +207,11 @@ export const barriles: GameDef = mission({
       ctx.fx.burst(x, y, "#ffcc52", 18);
       ctx.sfx("good");
     }
-    function hurt() {
+    function hurt(message: string) {
       if (P.inv > 0 || ctx.over) return;
       P.inv = 3.3;
+      impact = message;
+      impactTime = 1.42;
       clean = false;
       combo = chain = 0;
       tool = 0;
@@ -265,7 +280,8 @@ export const barriles: GameDef = mission({
       });
     }
     function start() {
-      time = elapsed = 0;
+      time = elapsed = impactTime = prizeGlow = brake = brace = 0;
+      paidReward = false;
       wind = 4.2;
       rhythm = landing = fallTime = transfer = runCue = 0;
       switchBonus = false;
@@ -291,15 +307,19 @@ export const barriles: GameDef = mission({
         h: 0,
         v: 0,
         rung: -1,
+        onMovingRung: false,
         ride: -1,
         inv: 2,
         face: 1,
       });
       for (let i = 0; i < 4; i++) {
+        const anchor = yard.ladders[i];
         base[i] = lad[i] =
-          360 +
-          (i % 2 ? -1 : 1) *
-            (87 + Math.round(56 * Math.cos((course + 1) * (i + 1) + stage)));
+          stage === 1
+            ? 720 - anchor
+            : stage === 2
+              ? clamp(anchor + (i % 2 ? -38 : 38), 124, 596)
+              : anchor;
         loose[i] = -1;
       }
       for (const b of bolts) b.out = false;
@@ -375,14 +395,14 @@ export const barriles: GameDef = mission({
     onSurge(ctx, surge);
     start();
     const critical = (L: number) => liftStage() && L === 2 && !passed;
-    const broken = () => (course + stage) % 2;
+    const broken = () => (yard.service + stage) % 4;
     const shortcut = (L: number) => (L === broken() ? 135 : 585);
     function link(L: number, up: boolean) {
       if (L < 0 || L > 3 || critical(L)) return -1;
       if (loose[L] >= 0 && Math.abs(P.x - loose[L]) < 39) return loose[L];
       if (up && L !== broken() && Math.abs(P.x - shortcut(L)) < 33)
         return shortcut(L);
-      return Math.abs(P.x - lad[L]) < 42 ? lad[L] : -1;
+      return Math.abs(P.x - lad[L]) < (stage === 3 ? 52 : 42) ? lad[L] : -1;
     }
     function build() {
       if (!anchored() || P.L === 4 || escape || critical(P.L)) return;
@@ -446,7 +466,7 @@ export const barriles: GameDef = mission({
           P.L >= 3
         ) {
           L = 2;
-          tx = 210;
+          tx = car(0);
         }
         up = down = false;
         x = 0;
@@ -492,8 +512,8 @@ export const barriles: GameDef = mission({
         let force = 0;
         for (const b of drums)
           if (b.on && b.L === 2 && b.y < 18) {
-            if (Math.abs(b.x - 210) < 49) force -= 2;
-            if (Math.abs(b.x - 510) < 49) force += 2;
+            if (Math.abs(b.x - car(0)) < 49) force -= 2;
+            if (Math.abs(b.x - car(1)) < 49) force += 2;
           }
         if (P.ride >= 0) {
           const sign = P.ride ? -1 : 1;
@@ -523,6 +543,7 @@ export const barriles: GameDef = mission({
         }
       }
       if (P.rung >= 0) {
+        if (P.onMovingRung) P.x = lad[P.rung];
         if (x && !up && !down) P.mix = P.mix < 0.5 ? 0 : 1;
         P.mix += dt * 2.2 * (Number(up) - Number(down));
         if (P.mix >= 1 || P.mix <= 0) {
@@ -533,13 +554,20 @@ export const barriles: GameDef = mission({
         }
         return;
       }
-      if (landing <= 0 && anchored() && !escape && tool !== 1 && !carrying) {
+      if (
+        landing <= 0 &&
+        !escape &&
+        tool !== 1 &&
+        !carrying &&
+        (anchored() || (P.h <= 14 && P.v < 0))
+      ) {
         const L = up ? P.L : P.L - 1;
         if (
           up &&
           critical(P.L) &&
           Math.abs(P.x - car(lift < 0.5 ? 0 : 1)) < 55
         ) {
+          P.h = P.v = 0;
           P.ride = lift < 0.5 ? 0 : 1;
           P.x = car(P.ride);
           ctx.sfx("flip");
@@ -550,7 +578,9 @@ export const barriles: GameDef = mission({
           const at = link(L, up);
           if (at >= 0) {
             P.x = at;
+            P.h = P.v = 0;
             P.rung = L;
+            P.onMovingRung = stage === 3 && at === lad[L];
             P.mix = up ? 0.001 : 0.999;
             return;
           }
@@ -675,10 +705,14 @@ export const barriles: GameDef = mission({
             if (b.kind === 9) b.kind = 0;
             if (b.kind === 5) kindle(3 + (b.L % 3), b.x, b.L);
           }
+          // The last supporting girder separates lanes. A drum in flight
+          // is handled above and only enters its new lane after landing.
+          const sameDeck = b.L === P.L;
+          if (!sameDeck && P.rung < 0) continue;
           const dx = Math.abs(P.x - b.x),
             dy = playerY() - ground(b.L, b.x) + b.y;
           if (dx > 63 || Math.abs(dy) > 115) continue;
-          if (tool === 1 && Math.abs(dy) < 80) {
+          if (sameDeck && tool === 1 && Math.abs(dy) < 80) {
             b.on = false;
             pay(350);
             ctx.fx.burst(b.x, playerY() - 24, "#ffaa34", 48);
@@ -698,6 +732,7 @@ export const barriles: GameDef = mission({
             }
           }
           if (
+            sameDeck &&
             dx < 31 &&
             dy >= -29 &&
             dy < 49 &&
@@ -707,7 +742,7 @@ export const barriles: GameDef = mission({
             !P.inv
           ) {
             b.on = false;
-            hurt();
+            hurt(calls[b.kind]);
           }
         }
     }
@@ -790,23 +825,24 @@ export const barriles: GameDef = mission({
             pay(450);
             f.on = false;
           } else if (!f.loot && !P.inv) {
-            hurt();
+            hurt(T.brFire);
             f.on = false;
           }
         }
     }
     const exit = (L: number) =>
-      L % 2 || (escape && bonus && L === 2) ? 525 : 195;
+      escape && bonus && L === 2 ? yard.exits[1] : yard.exits[L];
+    const collapseTime = () => 3.3 + brace;
     function objectives(dt: number) {
       if (escape) {
         if (runCue > 0 && (runCue -= dt) <= 0) cue(T.brRun, true);
         collapse -= dt;
         if (collapse <= 0) {
-          hurt();
-          collapse = 3.3;
+          hurt(T.brFall);
+          collapse = collapseTime();
           cue(T.brRun, true);
         }
-        if (P.L === 0 && P.x < 230) {
+        if (P.L === 0 && Math.abs(P.x - exit(0)) < 35) {
           done();
           return;
         }
@@ -819,7 +855,7 @@ export const barriles: GameDef = mission({
             limit = P.L;
             P.inv = 1;
             P.h = P.v = 0;
-            collapse = 3.3;
+            collapse = collapseTime();
             cue(P.L ? T.brJump : T.brRun, true);
             ctx.sfx("pop");
           } else if (anchored() && !bonus) cueOnceJump();
@@ -846,7 +882,7 @@ export const barriles: GameDef = mission({
           Math.abs(P.x - springX()) < 27 &&
           Math.abs(P.h - springH()) < 30
         )
-          hurt();
+          hurt(T.brBounce);
       }
       if (!anchored()) return;
       if (rivets())
@@ -881,7 +917,7 @@ export const barriles: GameDef = mission({
         if (stage < 3) done();
         else {
           escape = true;
-          collapse = 4;
+          collapse = 4 + brace;
           runCue = 1.12 * ctx.speed;
           tool = duration = 0;
           carrying = false;
@@ -906,6 +942,48 @@ export const barriles: GameDef = mission({
     const kitX = () => (stage % 2 ? 623 : 97);
     const springX = () => 360 + 266 * Math.sin(time * 2.1);
     const springH = () => 100 * Math.abs(Math.sin((time * Math.PI) / 3.24));
+    function localReward(x: number, y: number) {
+      if (paidReward) return;
+      paidReward = true;
+      prizeGlow = 2.15;
+      switch (yard.reward) {
+        case "room":
+          clock += 3;
+          break;
+        case "brake":
+          brake = 6;
+          break;
+        case "clear":
+          oil.fill(-1);
+          wind = Math.max(3, wind);
+          break;
+        case "brace":
+          brace = 2;
+          break;
+        case "reverse":
+          for (const b of drums) if (b.on && b.L === P.L) b.d *= -1;
+          break;
+        case "rebuild":
+          hole.fill(-1);
+          clock += 2;
+          break;
+        case "bounty":
+          ctx.extraCoins += 4;
+          break;
+        case "ward":
+          P.inv += 3;
+          break;
+        case "jam":
+          wind = Math.max(4, wind);
+          break;
+        case "rescue":
+          brace = 2;
+          ctx.extraCoins += 3;
+          break;
+      }
+      ctx.fx.burst(x, y, yard.glow, 65);
+      ctx.fx.popup(x, y - 18, yard.badge, yard.glow);
+    }
     function pickup(x: number, y: number) {
       if (inter || ctx.over || escape) return;
       if (y >= 281 && y < 340) {
@@ -967,6 +1045,7 @@ export const barriles: GameDef = mission({
       pay(100);
       clock += 2;
       P.inv = 3.6;
+      localReward(chosen.x, ground(chosen.L, chosen.x) - 55);
       wait = 0.93;
       if (ctx.progress >= quota())
         queue = stage === 3 ? T.brHelp : verbs[stage];
@@ -1000,6 +1079,9 @@ export const barriles: GameDef = mission({
         landing -= dt;
         fallTime = Math.max(0, fallTime - dt);
         elapsed += dt;
+        impactTime -= dt;
+        prizeGlow -= dt;
+        brake -= dt;
         clock -= dt;
         P.inv = Math.max(0, P.inv - dt);
         if (clock <= 0) {
@@ -1063,6 +1145,14 @@ export const barriles: GameDef = mission({
       },
       dbg: () => ({
         stage,
+        impact,
+        route: yard.title,
+        levels: floors,
+        liftsX: yard.lifts,
+        escapeX: exit(P.L),
+        reward: paidReward,
+        brake,
+        brace,
         height: P.h,
         grace: P.inv,
         crack: hole[P.L],
@@ -1100,6 +1190,7 @@ export const barriles: GameDef = mission({
       draw(g) {
         scenery(g, ctx.t);
         horizon(g, ctx);
+        if (backdrop) g.drawImage(backdrop, 0, 340);
         const tint = steel[stage];
         const wide = g.canvas.width > g.canvas.height * 1.35;
         if (fallTime > 0) {
@@ -1147,6 +1238,19 @@ export const barriles: GameDef = mission({
           202,
           22,
         );
+        slab(g, 178, 337, 364, 30, "#102036dc", 8);
+        stamp(yard.title, 360, 352, 19, yard.glow);
+        if (impactTime > 0 || prizeGlow > 0) {
+          const hit = impactTime > 0;
+          slab(g, 212, 379, 296, 35, hit ? "#4b1638eb" : "#0b3649ee", 10);
+          stamp(
+            hit ? "−1  ♥    " + impact : yard.badge,
+            360,
+            397,
+            22,
+            hit ? "#ffc394" : yard.glow,
+          );
+        }
         const task = escape
           ? bonus
             ? "↓  Atajo"
@@ -1231,17 +1335,10 @@ export const barriles: GameDef = mission({
           line(g, 25, a - 3, 695, b - 3, "#ffefdf", 2);
           if (escape) {
             if (L === limit) {
-              const k = clamp(1 - collapse / 3.3, 0, 1),
-                x = exit(L) === 195 ? 695 - 650 * k : 25 + 650 * k;
-              line(
-                g,
-                x,
-                ground(L, x),
-                exit(L) === 195 ? 695 : 25,
-                ground(L, exit(L) === 195 ? 695 : 25),
-                "#fc4d33",
-                9,
-              );
+              const k = clamp(1 - collapse / collapseTime(), 0, 1);
+              const rim = exit(L) < 360 ? 695 : 25;
+              const x = rim + (720 - 2 * rim) * k;
+              line(g, x, ground(L, x), rim, ground(L, rim), "#fc4d33", 9);
               ring(g, exit(L), ground(L, exit(L)) - 18, 33, "#84ffdd");
               stamp("↓", exit(L), ground(L, exit(L)) - 24, 34);
             }
@@ -1299,7 +1396,7 @@ export const barriles: GameDef = mission({
                 ground(2, x) * (1 - elevation(i)) + ground(3, x) * elevation(i);
             line(g, x, 493, x, y, "#acbedf", 5);
             ring(g, x, 493, 14, tint);
-            line(g, 210, 479, 510, 479, "#a1bfe5", 4);
+            if (i === 0) line(g, car(0), 479, car(1), 479, "#a1bfe5", 4);
             slab(g, x - 53, y - 6, 106, 24, "#234873", 6);
             line(g, x - 51, y - 5, x + 51, y - 5, "#81feff", 6);
             stamp(
@@ -1383,7 +1480,7 @@ export const barriles: GameDef = mission({
         }
         g.restore();
         if (wind < 1.15)
-          stamp(fake ? "?" : calls[next], 360, 367, 20, "#ffdc8d");
+          stamp(fake ? "?" : calls[next], 360, 372, 20, "#ffdc8d");
         if (stage === 3)
           runner(
             g,
@@ -1408,6 +1505,18 @@ export const barriles: GameDef = mission({
             ctx.item(g, q.w, rd.mode, x, y, 42);
             if (near) ring(g, x, y, 54, "#6efcd8");
           }
+        if (P.rung < 0 && P.ride < 0 && P.inv < 0.35) {
+          for (const b of drums) {
+            if (!b.on || b.L !== P.L || b.drop > 0) continue;
+            const ahead = (P.x - b.x) * b.d;
+            if (ahead < 47 || ahead > 152) continue;
+            const x = P.x - b.d * 52;
+            const y = ground(P.L, x) - 15;
+            ring(g, x, y, 18 + 5 * Math.sin(time * 16), "#ffca71");
+            stamp("↟", x, y - 3, 25, "#fff1b6");
+            break;
+          }
+        }
         for (const b of drums)
           if (b.on) {
             const y = ground(b.L, b.x) - 21 - b.y;

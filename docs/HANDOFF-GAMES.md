@@ -110,6 +110,8 @@ Any new spoken text (game `name`, `howto`, prompt strings) must go through the v
 
 **21 December · Cumbres de jade**  Ten routes and 24 peak maps have reachable starting paths. The first correct rune opens the blue shortcuts and pays the local perk. See [the review report](REVIEW-A-GAMES-REPORT.md) for campaign, touch and audio checks.
 
+**21 December · Vigas y Barriles**  Ten scaffold routes now use different deck elevations, ladders, lifts, exits and prize perks. Barrels remain dangerous on the player's deck and cannot hit through the floor above. See [the review report](REVIEW-A-GAMES-REPORT.md) for seeded damage and touch tests.
+
 [Arcade regression](ARCADE-REGRESSION.md) · All 55 games checked through stage ten on games-b-review. Includes independent control and recovery tests, Spanish pack stress tests and scope limits.
 
 [Historical upgrade review](ARCADE-695.md) · All 695 items indexed across 55 games. [Checks, adaptations and outstanding physical phone review](REVIEW-A-GAMES-REPORT.md).

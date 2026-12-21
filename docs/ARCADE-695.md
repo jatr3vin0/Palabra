@@ -148,6 +148,8 @@ Every solved span now opens a full-screen crossing. The pilgrim jumps between wa
 | 150 | 9 | Not located | The lower lift carries the player up when they hold Up. Releasing lets weight pull it back down. A drum on either plate shifts both cars. A timed jump transfers cables for a one-time bonus. |
 | 150 | 10 | Partial | Each bolt tilts a girder and reverses its drums. Once the word quota, crossing and bolts are complete, touching the traveler starts the collapse. Jump at the marked exits and run left at ground level. The expedition guardian follows. |
 
+Ten locations now route the pilgrim through different scaffold elevations, lifts, safe alcoves and escape markers. Each chapter's first named prize adds the local perk. Jumping below a different girder and passing its barrel no longer spends a heart. A grounded barrel on the occupied deck retains its physical penalty.
+
 ## Bloques · `bloques`
 
 | Batch | Item | Initial finding | Current behavior and limits |

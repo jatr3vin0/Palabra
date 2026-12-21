@@ -340,3 +340,6 @@ Tuberías y Tortugas now has ten playable deck layouts. Openings give access to 
 
 
 Cumbres de jade now has 24 connected peak maps with different outlines and directional jumps. On every peak the first correct Spanish rune opens blue shortcut bridges and pays its local perk. The route audit and browser play retained the serpent, twins, escapes, and physical loss and retry paths. The next audit starts with the Barriles portrait failure reported before the guardian.
+
+
+Vigas y Barriles no longer damages an airborne pilgrim with a barrel that is still on the deck above. It has ten scaffold layouts with individual lifts, routes, escape exits and named-prize perks. Its touch check follows the glowing exit on each lower girder and jumps rolling barrels during the escape. The next level-variety audit starts with Aventura's common opening ridge.
