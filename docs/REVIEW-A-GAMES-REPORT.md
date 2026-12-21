@@ -1776,3 +1776,19 @@ The model cleared 1,000 mixed tables at different speeds and checked every local
 The fresh bot finished 3/3 in 52 seconds with three hearts and no page errors. Separate level-ten runs in Chromium and WebKit completed all three table seals and the Pilgrimage guardian with three hearts. The standalone file opened all 550 core stages in each browser, kept 110 live sessions through rotation and included all 2,169 required recordings.
 
 The full sweep cleared all 1,100 core runs and 43 of 44 extra Aventura runs. The failed portrait run at Aventura level 26 took its last physical hit at five of six correct words, before the guardian. Four fresh focused replays passed, including the landscape touch case. The original loss remains open for diagnosis.
+
+
+
+### Aventura del Peregrino · level-26 crossing recovery · 21 December
+
+A fresh baseline replay reproduced the late loss in portrait. The runner took a flyer hit during takeoff, took ground-patrol hits and reached a pit already descending. The retake could repeat the same early jump. Ground patrols now stop at the edge of the separate flight corridor. The birds retain their motion and collisions. Their shadows and near-flight lines show the path and leave a clear ground approach.
+
+Gold takeoff chevrons and mint landing strips mark the real banks across 114 crossings. Bridge approaches use a blue marker. The guide distinguishes a short descent from an open pit, times its takeoff near the lip and brakes in the air when it can still land on the near bank. Movement controls, gates, word credit, checkpoints, inventory penalties and loss from a fall remain active. No new spoken lines.
+
+Across 12 same-seed comparisons, flyer hits fell from 12 to zero, pit hits from eight to zero, and ground-patrol hits from seven to four. All 12 revised runs cleared. The failing profile also cleared at the 50 percent practice pace in desktop Chromium and landscape WebKit. Seven successful crossing and retry cases per browser and orientation used the on-screen joystick and jump button. The deliberate fall spent one heart and gave no Spanish credit.
+
+The bird warning now uses the existing `pájaro` narrator clip from the vocabulary bank. A blind transcript of that file returned “Pájaro” at 88, 100 and 108 percent speed. The older capitalized key failed all three comparisons. The spoken word stays the same. Caja, Muelle, Bala, Llave and ¡Hoyo! remain flagged for listening or replacement. The transcript test screens intelligibility and leaves human pronunciation review open.
+
+The final build cleared 1,144 fixed-step campaigns across 572 stages. All 64 Aventura runs cleared, with 35 physical hits across the matched desktop and portrait sweep compared with 55 before the route change. The matching standalone build opened each core stage in Chromium and WebKit, retained 110 sessions through rotation and contained all 2,168 required clips. In four live audio runs, the spring cue played between the fourth and fifth contact. The replacement bird cue played after the preceding line in Chromium and WebKit. Physical iPhone behavior remains open.
+
+The fresh level-one bot finished 3/3 in 60 seconds with three hearts and no page errors.

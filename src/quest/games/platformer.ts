@@ -94,6 +94,7 @@ export const TS = 64,
   GR = 8,
   OY = 232;
 const GROUND_Y = OY + GR * TS; // y of the ground's top surface
+const crossingLabel = { size: 21, color: "#fff", stroke: "#142247", sw: 5 };
 export const WORLDS = [
   { id: "meadow", es: "La Pradera", en: "The Meadow", icon: "🌳" },
   { id: "desert", es: "El Desierto", en: "The Desert", icon: "🏜️" },
@@ -149,6 +150,7 @@ type Gate = {
   miss: number;
   shake: number[];
 };
+type Crossing = { lip: number; bank: number; bridge: boolean };
 type Level = {
   W: number;
   tiles: Uint8Array;
@@ -156,6 +158,7 @@ type Level = {
   ens: En[];
   gates: Gate[];
   checks: number[];
+  crossings: Crossing[];
   flagX: number;
   spawn: number;
   entry: ReturnType<typeof pilgrimEntry>;
@@ -183,7 +186,9 @@ export function build(world: number, n: number, rank = 0): Level {
       for (let r = GR; r < ROWS; r++) set(c + i, r, GROUND);
     c += len;
   };
-  const hole = (len: number) => {
+  const crossings: Crossing[] = [];
+  const hole = (len: number, bridge = false) => {
+    crossings.push({ lip: c * TS, bank: (c + len) * TS, bridge });
     for (let i = 0; i < len; i++) col(c + i);
     c += len;
   };
@@ -329,7 +334,7 @@ export function build(world: number, n: number, rank = 0): Level {
       set(g0 - 2, GR - 1, STONE);
       set(g0 - 1, GR - 1, STONE);
       set(g0 - 1, GR - 2, STONE);
-      hole(w);
+      hole(w, true);
       for (let i = 0; i < w; i++) {
         set(g0 + i, GR - 3, BRICK);
         if (i % 2) coin(g0 + i, GR - 5);
@@ -424,6 +429,14 @@ export function build(world: number, n: number, rank = 0): Level {
         if (e.x < before) e.x1 = Math.min(e.x1, before);
         if (e.x > after) e.x0 = Math.max(e.x0, after);
       }
+      // Keep room to walk beneath the birds. A ground patrol should not
+      // force takeoff into a separate aerial patrol's flight corridor.
+      for (const bird of ens) {
+        if (bird.kind !== "flyer") continue;
+        const entry = bird.x0 - 84, exit = bird.x1 + 84;
+        if (e.x < entry) e.x1 = Math.min(e.x1, entry);
+        if (e.x > exit) e.x0 = Math.max(e.x0, exit);
+      }
     }
   floor(5);
   const flagC = c;
@@ -441,6 +454,7 @@ export function build(world: number, n: number, rank = 0): Level {
     ens,
     gates,
     checks,
+    crossings,
     flagX: flagC * TS + 20,
     spawn: 3 * TS,
     entry,
@@ -1767,8 +1781,31 @@ export const aventura: GameDef = mission(
             const wall =
               solidAt(P.x + HW + 70, P.y - 60, P.x + HW + 80, P.y - 8) ||
               solidAt(P.x + HW + 12, P.y - 60, P.x + HW + 20, P.y - 8);
-            const edge =
-              P.on && !solidAt(P.x + HW + 40, P.y + 4, P.x + HW + 48, P.y + 30);
+            let crossing: Crossing | undefined;
+            for (const gap of lev.crossings) {
+              if (gap.lip < P.x - HW) continue;
+              if (gap.lip - P.x < 190) crossing = gap;
+              break;
+            }
+            const stepsDown = solidAt(
+              P.x + HW + 28, P.y + 4, P.x + HW + 37,
+              Math.min(GROUND_Y + 16, P.y + TS * 2 + 8),
+            );
+            const edge = P.on && (
+              crossing && !crossing.bridge && Math.abs(P.y - GROUND_Y) < 4
+                ? crossing.lip - P.x <= 35
+                : !stepsDown && !solidAt(P.x + HW + 40, P.y + 4, P.x + HW + 48, P.y + 30)
+            );
+            if (crossing && !crossing.bridge && !P.on && P.vx > 0 &&
+                P.x < crossing.lip && P.y < GROUND_Y) {
+              const pull = wet ? GRAV * 0.52 : GRAV;
+              const descent = Math.sqrt(P.vy ** 2 + 2 * pull * (GROUND_Y - P.y));
+              const landing = P.x + Math.max(P.vx, RUN * 0.84) * (descent - P.vy) / pull;
+              if (landing > crossing.lip - 9 && landing < crossing.bank - HW + 5) {
+                const brake = P.vx ** 2 / 4100;
+                if (crossing.lip - P.x < brake + 53) ax = -1;
+              }
+            }
             let foe = false;
             let unsafeJump = false;
             for (const e of lev.ens) {
@@ -1808,7 +1845,12 @@ export const aventura: GameDef = mission(
               if (!unsafeJump) {
                 P.buf = 0.13;
                 botHold = 0.55;
-              } else if (wall || edge) ax = 0;
+                jumpHeld = true;
+              } else if (wall || edge) {
+                // Snow inertia can carry a stopped input over a waiting lip.
+                if (edge && P.vx > 52) ax = -1;
+                else ax = 0;
+              }
             }
             if (
               gg &&
@@ -2977,6 +3019,20 @@ export const aventura: GameDef = mission(
             }
             g.save();
             const ey = e.kind === "flyer" ? e.y + Math.sin(e.ph) * 34 : e.y;
+            if (e.kind === "flyer" && !e.dead) {
+              g.fillStyle = "#1a304e50";
+              g.beginPath();
+              g.ellipse(ex, GROUND_Y - 3, 28, 6, 0, 0, Math.PI * 2);
+              g.fill();
+              if (Math.abs(e.x - P.x) < 220) {
+                g.strokeStyle = "#ffe092a0";
+                g.lineWidth = 3;
+                g.beginPath();
+                g.moveTo(ex - 27, ey + 8);
+                g.lineTo(ex + 27, ey + 8);
+                g.stroke();
+              }
+            }
             g.translate(ex, ey);
             g.scale(e.dir < 0 ? 1 : -1, sq);
             g.fillStyle = "rgba(0,0,0,.2)";
@@ -3243,6 +3299,26 @@ export const aventura: GameDef = mission(
               stroke: "#142247",
               sw: 5,
             });
+          for (const gap of lev.crossings) {
+            const lip = gap.lip - cam, bank = gap.bank - cam;
+            if (bank < -40 || lip > 780) continue;
+            g.fillStyle = gap.bridge ? "#72cdd9" : "#ffd76d";
+            g.fillRect(lip - 52, GROUND_Y - 5, 50, 7);
+            g.fillStyle = "#87ead0";
+            g.fillRect(bank, GROUND_Y - 5, 44, 7);
+            g.lineWidth = 4;
+            g.strokeStyle = gap.bridge ? "#9de4ee" : "#ffd76d";
+            for (let rung = 0; rung < 2; rung++) {
+              const x = lip - 43 + rung * 19;
+              g.beginPath();
+              g.moveTo(x - 6, GROUND_Y - 14);
+              g.lineTo(x + 2, GROUND_Y - 24);
+              g.lineTo(x + 10, GROUND_Y - 14);
+              g.stroke();
+            }
+            if (!gap.bridge && lip >= 65 && lip < 665)
+              txt(g, "Salta", lip - 28, GROUND_Y - 43, crossingLabel);
+          }
           for (const s of signs)
             if (Math.abs(s.x - cam - 360) < 415) {
               const x = s.x - cam;
@@ -4005,6 +4081,7 @@ export const aventura: GameDef = mission(
           placement,
           timeBonus,
           damageSource,
+          crossings: lev.crossings,
           blocks,
           guardWindow,
           guardRest,

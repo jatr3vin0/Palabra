@@ -36,6 +36,7 @@ const { build, WORLDS, ROWS, GR, TS, LEVELS_PER_WORLD } = compile(
 );
 const approaches = new Set();
 const segments = new Set();
+let crossings = 0;
 
 for (let w = 0; w < WORLDS.length; w++) {
   for (let n = 0; n < LEVELS_PER_WORLD; n++) {
@@ -51,6 +52,25 @@ for (let w = 0; w < WORLDS.length; w++) {
     }
     const firstGate = level.gates[0].c0 * TS;
     assert.ok(firstGate > level.entryEnd + 3 * TS);
+    let end = 0;
+    for (const gap of level.crossings) {
+      assert.ok(gap.lip >= end && gap.bank > gap.lip, "crossings ordered");
+      const startCol = gap.lip / TS, endCol = gap.bank / TS;
+      assert.equal(level.tiles[(startCol - 1) * ROWS + GR], 1, "solid launch lip");
+      assert.equal(level.tiles[endCol * ROWS + GR], 1, "solid landing bank");
+      for (let c = startCol; c < endCol; c++) {
+        assert.equal(level.tiles[c * ROWS + GR], 0);
+        if (gap.bridge) assert.notEqual(level.tiles[c * ROWS + GR - 3], 0);
+      }
+      end = gap.bank;
+      crossings++;
+    }
+    for (const flyer of level.ens.filter(enemy => enemy.kind === "flyer")) {
+      for (const walker of level.ens.filter(enemy => enemy.kind === "walker")) {
+        if (walker.x < flyer.x0 - 84) assert.ok(walker.x1 <= flyer.x0 - 84);
+        if (walker.x > flyer.x1 + 84) assert.ok(walker.x0 >= flyer.x1 + 84);
+      }
+    }
     approaches.add(JSON.stringify([[...training], level.entry.terrain]));
     segments.add(Buffer.from(authored).toString("base64"));
     for (let x = 0; x <= 900; x++) {
@@ -75,3 +95,4 @@ for (let w = 0; w < WORLDS.length; w++) {
 assert.equal(approaches.size, 32);
 assert.equal(segments.size, 32);
 console.log("PASS: 32 distinct approach profiles and obstacle sequences");
+console.log("PASS: " + crossings + " marked crossings and buffered flight corridors");

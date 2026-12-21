@@ -137,6 +137,19 @@ const { webkit, chromium } = require("playwright");
             events,
           };
         });
+        if (level === 32) {
+          await p.waitForFunction(() =>
+            events.some(([word, action]) => word === "pájaro" && action === "end"),
+          );
+          const observed = await p.evaluate(() => events);
+          const bird = observed.find(([word, action]) => word === "pájaro" && action === "start");
+          const end = observed.find(([word, action]) => word === "pájaro" && action === "end");
+          assert(bird && end && bird[2] < end[2]);
+          assert(!observed.some(([word, action, time]) =>
+            word !== "pájaro" && action === "start" && time > bird[2] + 10 && time < end[2] - 10,
+          ), "the bird warning shares its voice lane");
+          result.events = observed;
+        }
         console.log(JSON.stringify({ browser: lib.name(), level, ...result }));
         assert.deepEqual(errors, []);
         assert.equal(result.coins, 12);

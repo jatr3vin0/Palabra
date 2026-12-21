@@ -44,7 +44,7 @@ async function scenario({ level, mode }) {
   canvas.setPointerCapture = () => {};
   function snap(id) {
     if (
-      (mode !== "entrance" && ![1, 4, 6, 10, 24].includes(level)) ||
+      (!["entrance", "gap", "gap-retry"].includes(mode) && ![1, 4, 6, 10, 24].includes(level)) ||
       shots[id]
     )
       return;
@@ -195,7 +195,7 @@ async function scenario({ level, mode }) {
     if (mode === "timeout") {
       until(() => c.over, 18000);
       check(!c.progress && !c.wrong, "timeout graded");
-    } else if (mode === "entrance") {
+    } else if (["entrance", "gap", "gap-retry"].includes(mode)) {
       const stick = document.querySelector("#pal-stick");
       const buttons = document.querySelectorAll("#pal-thumbs button");
       const jump = buttons[0];
@@ -220,7 +220,9 @@ async function scenario({ level, mode }) {
         );
       }
       const a = d();
-      const upTo = a.entryEnd - 40;
+      const gap = mode === "entrance" ? undefined : a.crossings.find(x => !x.bridge && x.bank < a.entryEnd);
+      check(mode === "entrance" || gap, "an open crossing lies inside the approach");
+      const upTo = gap ? gap.bank + 46 : a.entryEnd - 40;
       const map = a.entryTiles;
       const get = (x, y) =>
         map[Math.floor(x / 64) * 12 + Math.floor((y - 232) / 64)];
@@ -230,6 +232,19 @@ async function scenario({ level, mode }) {
       thumb(stick, 7, true, 1);
       thumb(run, 9, true);
       snap("workshop");
+      const lives = c.lives;
+      if (mode === "gap-retry") {
+        thumb(run, 9, false);
+        until(() => d().x >= gap.lip + 34, 700);
+        thumb(stick, 7, false);
+        until(() => c.lives < lives, 120);
+        check(c.lives === lives - 1 && !c.wrong && !c.progress &&
+          d().damageSource === "pit", "walking into the pit costs one physical life");
+        snap("miss");
+        thumb(stick, 7, true, 1);
+        thumb(run, 9, true);
+      }
+      const remaining = c.lives;
       for (let frame = 0; frame < 1800; frame += 2) {
         const now = d();
         if (now.x >= upTo || c.over) break;
@@ -241,7 +256,9 @@ async function scenario({ level, mode }) {
         if (now.on && held <= 0 && now.x > 1500) {
           const wall =
             get(now.x + 62, now.y - 18) || get(now.x + 29, now.y - 18);
-          const edge = !get(now.x + 83, now.y + 8);
+          const edge = gap && Math.abs(now.y - 744) < 4
+            ? now.x >= gap.lip - 40 && now.x < gap.lip
+            : !get(now.x + 83, now.y + 8);
           if (wall || edge) {
             thumb(jump, 8, true);
             held = 27;
@@ -255,7 +272,7 @@ async function scenario({ level, mode }) {
       thumb(run, 9, false);
       thumb(jump, 8, false);
       check(
-        d().x >= upTo && c.lives > 0 && !c.progress && !c.wrong,
+        d().x >= upTo && c.lives > 0 && (!gap || c.lives === remaining) && !c.progress && !c.wrong,
         "thumb traversal of " +
           a.entryRoute.join(" + ") +
           " (" +

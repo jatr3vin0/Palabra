@@ -373,3 +373,6 @@ Parejas de la Memoria now uses ten Solo room layouts. The crest belongs to its b
 
 
 Mesa de estrellas has ten cabinets with their own rail and lane geometry. The named bumper still teaches the Spanish. Claim it to arm an optional return shot for the cabinet's favor. The Celestial Crown adds a three-seal endgame built from real ricochets. Two thumb contacts hold and release the flippers independently.
+
+
+Aventura now marks the takeoff and landing lips on all 114 crossings. Moving shadows follow the birds overhead. Ground patrols stay outside the flight corridor where their routes approach it, so ordinary ground movement can pass beneath the birds. The guide looks for a safe landing when a jump falls short of a pit. Level 26 is covered by dedicated hazard and slow-play checks.

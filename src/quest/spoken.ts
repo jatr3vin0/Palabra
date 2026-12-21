@@ -342,7 +342,7 @@ export const T = {
   avFive: "Cinco monedas",
   avThree: "Tres monedas",
   avSeven: "Siete monedas",
-  avBird: "Pájaro",
+  avBird: "pájaro",
   avSpring: "Muelle",
   avCoins: "Monedas",
   avHammer: "Martillo",
