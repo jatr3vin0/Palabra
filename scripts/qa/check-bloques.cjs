@@ -55,7 +55,6 @@ async function scenario({ level, mode }) {
     t++
   )
     await new Promise((r) => requestAnimationFrame(r));
-  const box = canvas.getBoundingClientRect();
   canvas.setPointerCapture = () => {};
   function snap(id) {
     if (![1, 6, 10].includes(level) || shots[id]) return;
@@ -78,6 +77,7 @@ async function scenario({ level, mode }) {
     check(fn(), "timeout");
   }
   function fire(type, x, y, id = 1) {
+    const box = canvas.getBoundingClientRect();
     const clientX = box.x + (x * box.width) / 720,
       clientY = box.y + (y * box.height) / 1000;
     check(
@@ -95,7 +95,7 @@ async function scenario({ level, mode }) {
         clientY,
         pointerId: id,
         pointerType: "touch",
-        buttons: type === "up" ? 0 : 1,
+        buttons: type === "up" || type === "cancel" ? 0 : 1,
         bubbles: true,
         cancelable: true,
       }),
@@ -111,8 +111,11 @@ async function scenario({ level, mode }) {
   const lives = c.lives;
   const target = d().target;
   function aim(i) {
-    if (d().x >= 4 !== Boolean(i))
+    for (let step = 0; step < 12 && Math.floor(d().x / 4) !== i; step++) {
+      const before = d().x;
       tap((i === 1) !== d().reverse > 0 ? 360 : 72, 820);
+      if (d().x === before) tap(216, 820);
+    }
     check(Math.floor(d().x / 4) === i, "shift to requested side");
   }
   if (directions[mode]) {
@@ -194,14 +197,41 @@ async function scenario({ level, mode }) {
       c.progress === 1 && c.wrong === 1 && c.lives === lives - 1,
       "correct retry",
     );
+  } else if (mode === "blocked") {
+    const opposite = d().kind === 1 || d().kind === 4 ? 7 : 0;
+    const edge = d().reverse > 0 ? 7 - opposite : opposite;
+    const x = 184 + (edge + 0.5) * 44;
+    fire("down", 355, 422);
+    fire("move", x, 422);
+    fire("up", x, 422);
+    check(d().blockedColumn === opposite && !d().drops && c.lives === lives && !c.wrong,
+      "an obstructed drag stays in play");
+    snap("blocked");
+    fire("down", 355, 422);
+    fire("move", d().reverse > 0 ? 470 : 255, 422);
+    fire("cancel", d().reverse > 0 ? 470 : 255, 422);
+    check(!d().drops && !c.progress && !c.wrong && c.lives === lives,
+      "cancelled touch cannot deliver");
+    aim(d().side);
+    tap(650, 823);
+    check(c.progress === 1 && !c.wrong && c.lives === lives, "legal delivery after drag");
   } else if (mode === "drag") {
     tap(272, 730);
     tap(448, 730);
     check(!c.progress && !c.wrong && d().drops === 0, "no panel answers");
     const right = !!d().side !== d().reverse > 0;
     fire("down", 355, 422);
-    fire("move", right ? 480 : 245, 422);
-    fire("up", right ? 480 : 245, 422);
+    fire("move", right ? 426 : 294, 422);
+    fire("up", right ? 426 : 294, 422);
+    if (!d().drops) {
+      check(d().blockedColumn >= 0 && !c.wrong && c.lives === lives, "the ledge rejects the drop");
+      aim(d().side);
+      const col = d().reverse > 0 ? 7 - d().x : d().x;
+      const x = 184 + (col + 0.5) * 44;
+      fire("down", x - 17, 422);
+      fire("move", x, 422);
+      fire("up", x, 422);
+    }
     check(c.progress === 1 && !c.wrong && d().drops === 1, "drag delivery");
     until(() => d().wait <= 0);
     check(!d().live, "free build");
@@ -250,7 +280,7 @@ async function scenario({ level, mode }) {
     const b = await lib.launch();
     try {
       const p = await b.newPage({
-          viewport: { width: 390, height: 844 },
+          viewport: process.env.WIDE ? { width: 844, height: 390 } : { width: 390, height: 844 },
           isMobile: true,
           hasTouch: true,
         }),
@@ -265,7 +295,7 @@ async function scenario({ level, mode }) {
       });
       for (const mode of (
         process.env.MODES ||
-        "drag,retry,hold,idle,dig,race,duel,endless,mason,clueLeft,clueDown,clueRight"
+        "drag,blocked,retry,hold,idle,dig,race,duel,endless,mason,clueLeft,clueDown,clueRight"
       ).split(",")) {
         for (let level = 1; level <= 10; level++) {
           const { shots, ...result } = await p.evaluate(scenario, {

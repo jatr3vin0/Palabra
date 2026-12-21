@@ -15,8 +15,10 @@ const modules = {
   "./horizons": {},
 };
 function load(file) {
+  let source = fs.readFileSync("src/quest/" + file + ".ts", "utf8");
+  if (file === "games/bloques") source = source.replace("    destroy() {", "    testWell: a,\n    destroy() {");
   const js = ts.transpileModule(
-    fs.readFileSync("src/quest/" + file + ".ts", "utf8"),
+    source,
     {
       compilerOptions: {
         module: ts.ModuleKind.CommonJS,
@@ -31,6 +33,7 @@ function load(file) {
 const { T } = (modules["../spoken"] = load("spoken"));
 const { Well, shapes, depth, empty, numbers } = (modules["./well"] =
   load("games/well"));
+modules["./blockRooms"] = load("games/blockRooms");
 const { tower } = load("games/bloques");
 const words = ["pan", "sal", "elefante", "azul"].map((es, i) => ({
   id: es,
@@ -109,6 +112,7 @@ function run(level, seed, mode = -1) {
       progress: c.progress,
       goal: c.goal,
       rows: q.rows,
+      seals: q.seals,
       drops: q.drops,
       tick,
     };
@@ -124,6 +128,67 @@ if (process.env.TRIALS) {
       );
   process.exit();
 }
+
+function workshop(level) {
+  const row = { target: words[0], options: [words[0], words[1]] };
+  const ctx = {
+    level, goal: 20, progress: 0, lives: 3, wrong: 0, extraCoins: 0, charges: 0,
+    round: () => row,
+    fx: { burst: noop, popup: noop, confetti: noop },
+    say: noop,
+    sfx: noop,
+    answer(ok) { if (ok) this.progress++; else { this.wrong++; this.hurt(); } },
+    hurt() { this.lives--; },
+  };
+  const scene = tower(ctx), well = scene.testWell;
+  well.board = Array.from({ length: depth }, empty);
+  well.spawn({ kind: 0, word: words[0] });
+  well.x = 2;
+  const lock = () => scene.down({ x: 650, y: 826 });
+  return { scene, ctx, well, lock };
+}
+test("Native feats award each of the nine workshop seals", () => {
+  for (let level = 1; level <= 9; level++) {
+    const { scene, ctx, well, lock } = workshop(level);
+    if ([2, 4, 6].includes(level)) {
+      well.angle = 1;
+      well.board[depth - 1] = well.wall([2]);
+    }
+    if (level === 3) well.board[depth - 1][2] = { kind: 8, age: 0, wall: true, river: true };
+    if (level === 4) {
+      const row = well.board[depth - 1];
+      row[0].treasure = true;
+      well.treasureRow = row;
+    }
+    if (level === 5) well.board[depth - 1][7] = { kind: 8, age: 0, wall: true, ice: true, armor: true };
+    if (level === 6) well.incoming = 1;
+    if (level === 7) {
+      scene.down({ x: 510, y: 826 });
+      scene.down({ x: 510, y: 826 });
+    }
+    if (level === 8) scene.dir("up");
+    if (level === 9) {
+      scene.down({ x: 90, y: 270 });
+      scene.update(1.01);
+      well.x = 2;
+    }
+    lock();
+    assert.equal(scene.dbg().seals, 1, "seal on level " + level);
+    assert.equal(ctx.progress, 1);
+    assert.equal(ctx.wrong, 0);
+  }
+  const {ctx, scene, well, lock} = workshop(1);
+  well.x = 5;
+  lock();
+  assert(ctx.wrong === 1 && ctx.lives === 2 && ctx.progress === 0);
+  assert.equal(scene.dbg().seals, 0, "a wrong Spanish word cannot claim a seal");
+});
+test("Every seeded final win opened all three seals", () => {
+  for (let seed = 1; seed <= 12; seed++) {
+    const result = run(10, seed);
+    assert(result.win && result.seals === 3 && result.progress === result.goal, JSON.stringify(result));
+  }
+});
 
 const full = (word = words[0]) =>
   empty().map(() => ({ kind: 1, age: 0, word }));

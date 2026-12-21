@@ -918,7 +918,7 @@ export class Well {
   }
 
   // Search legal shifts and kicks only. The hint and bot share the same landing constraints.
-  plan(side: number) {
+  plan(side: number, preferTurn = false) {
     const start = [this.x, this.y, this.angle, this.turns, +this.lastTurn];
     const visited = new Set<number>();
     let best = -Infinity,
@@ -983,7 +983,8 @@ export class Well {
         highest * 3 -
         rough * 1.6 -
         holes * 15 -
-        moves.length * 0.05;
+        moves.length * 0.05 +
+        (preferTurn && (start[3] > 0 || moves.includes("T")) ? 42 : 0);
       if (value > best) {
         best = value;
         column = x;

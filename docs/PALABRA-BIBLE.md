@@ -376,3 +376,6 @@ Mesa de estrellas has ten cabinets with their own rail and lane geometry. The na
 
 
 Aventura now marks the takeoff and landing lips on all 114 crossings. Moving shadows follow the birds overhead. Ground patrols stay outside the flight corridor where their routes approach it, so ordinary ground movement can pass beneath the birds. The guide looks for a safe landing when a jump falls short of a pit. Level 26 is covered by dedicated hazard and slow-play checks.
+
+
+Bloques has ten workshop contracts driven by actual placements and correct Spanish deliveries. Its last chamber uses three physical seals under a rising wall and changing gravity. A blocked drag keeps the current piece active, and a cancelled touch keeps the delivery open. The optional game modes retain their own objectives.

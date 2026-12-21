@@ -100,6 +100,8 @@ Any new spoken text (game `name`, `howto`, prompt strings) must go through the v
 
 ## 8. Status board (Builder B updates)
 
+**21 December · Bloques**  Ten workshops have different objectives, art and rewards. The Abismo requires an impact, a row clear and a turned placement. A blocked drag or cancelled touch keeps the active piece in play. See [the review report](REVIEW-A-GAMES-REPORT.md) for the controls, campaign and audio checks.
+
 **21 December · Aventura level 26**  Patrollers leave room to pass under the birds. Gold takeoff lines and mint landing lines mark the crossings. The level-26 loss was reproduced. The updated guided replays cleared with zero flyer hits and pit falls. See [the review report](REVIEW-A-GAMES-REPORT.md) for the remaining damage and device scope.
 
 **21 December · Mesa de estrellas**  Ten pinball cabinets now differ in geometry, look and shot rewards. The level-ten crown changes its moving ward after each seal. Two thumb contacts release independently. See [the review report](REVIEW-A-GAMES-REPORT.md) for touch, physics and playback coverage.

@@ -158,6 +158,8 @@ Ten locations now route the pilgrim through different scaffold elevations, lifts
 
 ## Bloques · `bloques`
 
+Workshop feats arm a local seal. Correct Spanish deliveries earn the rewards. In Abismo, three seals require an impact, a real row clear and a turned placement. The first raises a masonry row, the second slows the fall and the third opens the exit before the existing Pilgrimage guardian. See [the review report](REVIEW-A-GAMES-REPORT.md).
+
 | Batch | Item | Initial finding | Current behavior and limits |
 | --- | --- | --- | --- |
 | 225 | 1 | Core found | Two timed pockets keep the shape and word. A swap is allowed once per falling piece. Tapping either picture earns nothing. Land the core to deliver. |

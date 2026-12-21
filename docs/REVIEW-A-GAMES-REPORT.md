@@ -1792,3 +1792,19 @@ The bird warning now uses the existing `pájaro` narrator clip from the vocabula
 The final build cleared 1,144 fixed-step campaigns across 572 stages. All 64 Aventura runs cleared, with 35 physical hits across the matched desktop and portrait sweep compared with 55 before the route change. The matching standalone build opened each core stage in Chromium and WebKit, retained 110 sessions through rotation and contained all 2,168 required clips. In four live audio runs, the spring cue played between the fourth and fifth contact. The replacement bird cue played after the preceding line in Chromium and WebKit. Physical iPhone behavior remains open.
 
 The fresh level-one bot finished 3/3 in 60 seconds with three hearts and no page errors.
+
+
+
+### Bloques de Palabras · ten workshops and the Abismo seals · 21 December
+
+Ten workshop silhouettes and challenges sit behind the playable grid. The Patio rewards a central delivery. Muralla breaks another masonry row after a clear. Corriente stops the moving floor after a piece lands on it. Mina pays for recovered treasure. Glaciar thaws the remaining ice after an impact. Apolión turns a counter into two more hits. Eclipse reveals hidden words after a soft landing. Fragua pays a shield for a turned piece. Espejo ends the reversed controls after a reserve transfer. Correct Spanish deliveries enable the rewards. After the Spanish quota is complete, the player can earn the remaining seals through the physical feats.
+
+Abismo adds three physical seals to its existing Spanish quota. A six-row impact raises a split masonry wall. A real row clear opens the second seal and slows gravity. A turned placement opens the last seal, clears spoil and pays for a shield. The Pilgrimage guardian follows the board objective. Excava, 40 filas, Duelo and Maratón retain their own rules and goals.
+
+Releasing a piece over an unreachable column flashes the blocked column and keeps the piece in play. A cancelled touch also leaves the current piece available. A deliberate wrong drop spends one heart and returns the same word. No new spoken lines.
+
+The well model cleared 1,000 seeded campaigns and isolated all nine workshop payouts and the three final seals. Chromium and WebKit passed 520 touch checks across the two orientations plus 20 desktop keyboard checks. The first Abismo strike was tested with browser touchscreen input. Both browser campaigns opened the three seals in order and finished the guardian at 18/18. Four live incorrect drops replayed the same word before a successful delivery. Six excavation recordings waited for the vocabulary clip to end. The preview kept all 110 sessions through rotation and contained all 2,168 required recordings.
+
+All twenty Bloques runs and 1,143 of the 1,144 collection runs passed on the first try. The remaining run was Barriles level ten in desktop Chromium. It ended at 14/14 with zero hearts before the guardian. Physical iPhone play and human pronunciation remain open.
+
+The fresh Bloques bot finished 10/10 in 40 seconds with all three hearts and zero page errors. Eight focused Barriles level-ten replays produced seven wins and one portrait loss. The portrait trace recorded Zigzag on deck three, then fire on deck two and fire on the bottom deck during the escape. The original loss and this second failure remain recorded for the Barriles audit.

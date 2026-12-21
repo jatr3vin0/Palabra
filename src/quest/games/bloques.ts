@@ -15,6 +15,7 @@ import { stageIndex, onSurge } from "./review";
 import { recharge } from "./surge";
 import { onInterrupt } from "./interrupt";
 import { slab, oval, line, ring, type G } from "./field";
+import { blockRooms, paintBlockRoom } from "./blockRooms";
 import { horizon } from "./horizons";
 import { setPiece } from "./scenery";
 const palette = [
@@ -34,6 +35,9 @@ const modeLabels = ["Excava", "40 filas", "Duelo", "Maratón"];
 const digLabels = ["← Izquierda", "↓ Abajo", "Derecha →"];
 const digSigns = digLabels.map((label) => "Tesoro · " + label);
 const digCalls = [T.blLeft, T.blTreasure, T.blRight];
+const sealReady = "Entrega la palabra para abrir el sello";
+const finalInstructions = blockRooms[9].work.map((work, i) => (i + 1) + "/3 · " + work.instruction);
+const finalReady = blockRooms[9].work.map((_, i) => (i + 1) + "/3 · " + sealReady);
 const X = 184,
   Y = 212,
   W = 44,
@@ -69,7 +73,7 @@ function tile(g: G, x: number, y: number, k: number, w = W, h = H) {
 }
 export function tower(c: GameCtx): Scene {
   c.manualEnd = true;
-  const a = new Well(stageIndex(c)),
+  const a = new Well(stageIndex(c)), room = blockRooms[a.level],
     sky = setPiece("bloques");
   let rd = c.round(2),
     live = true,
@@ -90,6 +94,9 @@ export function tower(c: GameCtx): Scene {
     skillColor = "#84eeff";
   let start = -1,
     drag = false,
+    dragGoal = -1,
+    blockedColumn = -1,
+    blockedTime = 0,
     ended = false,
     free = 0,
     guide = -1,
@@ -99,8 +106,10 @@ export function tower(c: GameCtx): Scene {
   const reset = () => {
     start = -1;
     drag = false;
+    dragGoal = -1;
   };
-  const destroy = onInterrupt(reset);
+  const detach = onInterrupt(reset);
+  if (typeof window !== "undefined") window.addEventListener("pointercancel", reset, true);
   const finesse = a.level % 2 === 1;
   const hits = () => (finesse ? a.softHits : a.hardHits);
   let medal = false;
@@ -109,6 +118,9 @@ export function tower(c: GameCtx): Scene {
     idle = false,
     charge = 0,
     touched = false;
+  let seals = 0, armed = false, lightUntil = 0;
+  const assignment = () => a.rule === "tower" ? room.work[seals] : undefined;
+  const finalTower = () => a.rule === "tower" && room.work.length === 3;
   const side = () => rd.options.indexOf(rd.target);
   const fitSide = () => !live || Math.floor(a.x / 4) === side();
   const ready = () => !ended && !c.over && wait <= 0;
@@ -145,6 +157,7 @@ export function tower(c: GameCtx): Scene {
         return (
           a.drops >= c.goal * 2 &&
           a.rows >= 1 + Math.floor(a.level / 3) &&
+          (!finalTower() || seals === 3) &&
           (!a.versus || a.defeated)
         );
     }
@@ -185,11 +198,66 @@ export function tower(c: GameCtx): Scene {
     if (a.paint > 0) a.active.word = rd.target;
     recover();
   }
+  function earnSeal(x: number, y: number) {
+    const work = assignment();
+    if (!work) return;
+    armed = false;
+    const phase = ++seals;
+    if (finalTower()) {
+      if (phase === 1) a.push(a.wall([1, 2, 5, 6]));
+      if (phase === 2) a.slow = Math.max(a.slow, 9);
+      if (phase === 3) {
+        a.dig(1);
+        a.shield = true;
+        a.gold += 6;
+      }
+    } else {
+      switch (work.feat) {
+        case "chute": a.gold += 3; break;
+        case "row": a.dig(1, true); break;
+        case "current":
+          for (const row of a.board) for (const brick of row) if (brick?.river) brick.river = false;
+          a.slow = Math.max(a.slow, 5);
+          break;
+        case "treasure": a.gold += 5; break;
+        case "impact":
+          for (const row of a.board) for (const brick of row) if (brick?.ice) brick.ice = brick.armor = false;
+          break;
+        case "counter": a.attack(2); break;
+        case "soft":
+          lightUntil = a.now + 14;
+          for (const piece of a.queue) a.reveals.add(piece);
+          break;
+        case "turn": a.shield = true; break;
+        case "reserve": a.reverse = 0; a.slow = Math.max(a.slow, 5); break;
+      }
+    }
+    banner = work.reward;
+    bannerTime = 2.45;
+    skillTime = 0.7;
+    skillX = x;
+    skillY = y;
+    skillColor = room.light;
+    c.fx.burst(x, y, room.light, 70);
+    c.fx.burst(360, B - 36, "#ffce69", 34);
+    c.fx.confetti(720);
+    c.sfx("win");
+  }
   function land(hard: boolean) {
     if (!ready()) return;
     reset();
     const distance = hard ? a.bottom() - a.y : 0;
     a.y += distance;
+    // The final winch lowers the piece immediately. The impact lever
+    // still transfers the weight of the full drop into the landing.
+    const impact = hard && finalTower() && a.level === 9
+      ? Math.max(distance, a.y - 1)
+      : distance;
+    const work = assignment();
+    let onRiver = false;
+    if (work?.feat === "current")
+      for (const [dx, dy] of shapes[a.active.kind][a.angle])
+        if (a.board[a.y + dy + 1]?.[a.x + dx]?.river) onRiver = true;
     const x = X + (a.x + 0.5) * W,
       y = Y + (a.y + 0.5) * H;
     if (live && !hard && !touched) {
@@ -211,7 +279,7 @@ export function tower(c: GameCtx): Scene {
     const prev = a.gold,
       buried = a.treasureColumn() >= 0,
       beforeMaster = a.master;
-    let { spin, cleared } = a.lock(distance, ok ? rd.target : undefined);
+    let { spin, cleared } = a.lock(impact, ok ? rd.target : undefined);
     if (ok && ++charge === 3) {
       charge = 0;
       cleared += a.compact();
@@ -267,6 +335,30 @@ export function tower(c: GameCtx): Scene {
               ? numbers[Math.min(9, cleared - 1)] + " ×" + Math.max(1, a.combo)
               : "";
     bannerTime = banner ? 1.25 : 0;
+    if (work && !retry) {
+      const inner = a.x >= 2 && a.x <= 5;
+      switch (work.feat) {
+        case "chute": armed ||= inner; break;
+        case "row": armed ||= cleared > 0; break;
+        case "current": armed ||= onRiver; break;
+        case "treasure": armed ||= found; break;
+        case "impact": armed ||= impact >= 6; break;
+        case "counter": armed ||= a.counter > returns || (a.incoming > 0 && cleared > 0); break;
+        case "soft": armed ||= a.soft >= 2; break;
+        case "turn": armed ||= a.turns > 0; break;
+        case "reserve": armed ||= a.used; break;
+      }
+      if (armed && (ok || c.progress >= c.goal)) earnSeal(x, y);
+    }
+    if (retry && !idle) {
+      banner = "Otra vez";
+      bannerTime = 1.4;
+      skillTime = 0.7;
+      skillX = x;
+      skillY = y;
+      skillColor = "#ff6645";
+      c.fx.burst(x, y, "#ff593a", 44);
+    }
     if (cleared && a.combo > 1)
       c.sfx(a.combo > 4 ? "win" : a.combo > 2 ? "good" : "jump");
     if (cleared || spin || distance >= 6 || found) {
@@ -363,6 +455,7 @@ export function tower(c: GameCtx): Scene {
     flash = 0.53;
     c.fx.burst(360, B - 16, "#ffbf42", 36);
     if (buried && a.treasureColumn() < 0) {
+      if (assignment()?.feat === "treasure") armed = true;
       banner = "Tesoro +8";
       bannerTime = 1.25;
       c.fx.confetti(720);
@@ -394,6 +487,7 @@ export function tower(c: GameCtx): Scene {
   function step(dt: number) {
     if (c.over || ended) return;
     bannerTime -= dt;
+    blockedTime = Math.max(0, blockedTime - dt);
     skillTime = Math.max(0, skillTime - dt);
     rivalFlash = Math.sign(rivalFlash) * Math.max(0, Math.abs(rivalFlash) - dt);
     rivalFall = Math.min(1, rivalFall + dt * 0.74);
@@ -483,11 +577,33 @@ export function tower(c: GameCtx): Scene {
       8,
     );
     slab(g, X, Y, W * 8, H * depth, "#08132a", 3);
+    if (a.rule === "tower") {
+      g.save();
+      g.beginPath();
+      g.rect(X, Y, W * 8, H * depth);
+      g.clip();
+      g.globalAlpha = 0.48;
+      paintBlockRoom(g, room, a.level, c.t);
+      g.restore();
+    }
     if (live && ready()) {
       g.fillStyle = "#44dfff1c";
       g.fillRect(sideX - 88, Y, 176, B - Y);
       g.fillStyle = "#ffda4a24";
       g.fillRect(X + a.x * W, Y, W, B - Y);
+    }
+    const blocked = drag && a.x !== dragGoal ? dragGoal : blockedTime > 0 ? blockedColumn : -1;
+    if (blocked >= 0) {
+      const x = X + blocked * W;
+      slab(g, x, Y, W, H * depth, "#ff784c30", 3);
+      label(g, "×", x + W / 2, B - 25, 32, "#ffb09a");
+    }
+    if (assignment()?.feat === "chute") {
+      for (let j = 2; j <= 5; j++) {
+        const x = X + (j + 0.5) * W;
+        line(g, x - 6, B - 10, x, B - 4, room.light, 2);
+        line(g, x + 6, B - 10, x, B - 4, room.light, 2);
+      }
     }
     for (let j = 0; j < 8; j++)
       line(
@@ -507,7 +623,7 @@ export function tower(c: GameCtx): Scene {
           b = a.board[i][j];
         if (b) {
           const fade =
-            (a.level >= 6 || a.rows >= 10) && !b.wall && a.now - b.age > 5;
+            (a.level >= 6 || a.rows >= 10) && !b.wall && a.now - b.age > 5 && a.now >= lightUntil;
           if (fade) g.globalAlpha = 0.23;
           tile(g, x, y, b.ice ? 0 : b.kind);
           g.globalAlpha = 1;
@@ -576,10 +692,11 @@ export function tower(c: GameCtx): Scene {
       g.globalAlpha = 1;
     }
     if (bannerTime > 0) {
-      const y = 439 - 45 * (1.25 - bannerTime);
+      const y = 439 - 45 * (1.25 - Math.min(1.25, bannerTime));
       g.globalAlpha = Math.min(1, bannerTime * 3);
-      slab(g, 203, y - 34, 314, 68, "#ffbe38", 18);
-      slab(g, 206, y - 31, 308, 62, "#45260f", 16);
+      const penalty = retry && !idle;
+      slab(g, 203, y - 34, 314, 68, penalty ? "#ff7451" : "#ffbe38", 18);
+      slab(g, 206, y - 31, 308, 62, penalty ? "#552130" : "#45260f", 16);
       label(g, banner, 360, y, 33, "#ffdf70", 295);
       g.globalAlpha = 1;
     }
@@ -795,7 +912,17 @@ export function tower(c: GameCtx): Scene {
     if (excavation >= 0) {
       slab(g, 133, 939, 454, 46, "#433322", 12);
       label(g, digSigns[excavation], 360, 962, 26, "#ffeaa8", 425);
-    } else if (a.active.kind === 1) {
+    }
+    const work = assignment();
+    if (work && (excavation < 0 || finalTower())) {
+      slab(g, 89, 939, 542, 46, room.stone, 11);
+      const instruction = finalTower()
+        ? (armed ? finalReady : finalInstructions)[seals]
+        : armed ? sealReady : work.instruction;
+      label(g, instruction, 360, 962, 23, room.light, 513);
+    } else if (finalTower() && seals === 3) {
+      label(g, "Abismo abierto · 3/3", 360, 962, 23, room.light, 513);
+    } else if (excavation < 0 && a.active.kind === 1) {
       label(
         g,
         "Encaja el cuadrado bajo un saliente",
@@ -809,7 +936,10 @@ export function tower(c: GameCtx): Scene {
   }
   const controls = ["←", "↻", "→", "↓", "GOLPE"];
   return {
-    destroy,
+    destroy() {
+      detach();
+      if (typeof window !== "undefined") window.removeEventListener("pointercancel", reset, true);
+    },
     update: step,
     draw,
     down(p) {
@@ -842,6 +972,7 @@ export function tower(c: GameCtx): Scene {
         return;
       }
       if (p.x >= X && p.x < X + W * 8 && p.y >= Y && p.y < B) {
+        blockedTime = 0;
         start = p.x;
         drag = false;
       }
@@ -852,12 +983,20 @@ export function tower(c: GameCtx): Scene {
       if (!drag) return;
       let col = Math.max(0, Math.min(7, Math.floor((p.x - X) / W)));
       if (a.reverse > 0) col = 7 - col;
+      dragGoal = col;
       while (a.x !== col && a.shift(Math.sign(col - a.x))) {}
     },
     up() {
-      if (start < 0 || !ready()) return;
-      if (drag) land(true);
-      else rotate();
+      if (start < 0) return;
+      if (ready()) {
+        if (!drag) rotate();
+        else if (a.x === dragGoal) land(true);
+        else {
+          blockedColumn = dragGoal;
+          blockedTime = 0.75;
+          c.sfx("tick");
+        }
+      }
       reset();
     },
     dir(d) {
@@ -869,11 +1008,11 @@ export function tower(c: GameCtx): Scene {
     hint() {
       if (!ready()) return;
       c.hintOn = c.assisted = true;
-      guide = a.plan(live ? side() : -1).column;
+      guide = a.plan(live ? side() : -1, finalTower() && assignment()?.feat === "turn" && !armed).column;
     },
     solve() {
       if (!ready() || auto < (live ? 1.35 : 0.53)) return;
-      const plan = a.plan(live ? side() : -1);
+      const plan = a.plan(live ? side() : -1, finalTower() && assignment()?.feat === "turn" && !armed);
       if (plan.column < 0) {
         if (!a.used && a.swap < 0) a.request(0);
         return;
@@ -906,6 +1045,10 @@ export function tower(c: GameCtx): Scene {
       technique: techniques[a.active.kind],
       spins: a.spins,
       master: a.master,
+      seals,
+      armed,
+      roomFeat: assignment()?.feat,
+      blockedColumn: blockedTime > 0 ? blockedColumn : -1,
       treasureColumn: a.treasureColumn(),
       treasureClue: direction() < 0 ? "" : digLabels[direction()],
       angle: a.angle,
