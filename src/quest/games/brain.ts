@@ -5,6 +5,7 @@ import {pairDay,dailyLobby} from "./pairDay";
 import {pairKeep} from "./pairKeep";
 import {pairRival,pairMenu} from "./pairRival";
 import {pairAlbum} from "./pairAlbum";
+import { drawPairRoom, pairRoomBoard, pairRooms } from "./pairRooms";
 import {memoryHouse} from "./palace";
 import { rescue } from "./rescue";
 import { horizon } from "./horizons";
@@ -51,6 +52,14 @@ export const parejas: GameDef = mission({
       flash: number;
     };
     const chapter = stageIndex(ctx), rank = tier(ctx);
+    const room = pairRooms[chapter];
+    let W = 190, H = 150, favorPaid = false, favorFlash = 0, nextReplay = 0;
+    let roomBoard: ReturnType<typeof pairRoomBoard> | undefined;
+    const cueWord = (text: string) => {
+      // Card selections wait behind any in-flight recording instead of
+      // replacing another tapped card in the radio's pending slot.
+      (ctx.say as (text: string, completed: () => void) => void)(text, () => {});
+    };
     let triple = chapter >= 6, size = triple ? 3 : 2;
     let listening: Cd | null = null, second: Cd | null = null, slide = 0, reveal = 0;
     const house=memoryHouse<Cd>(ctx,chapter,uniform());
@@ -100,10 +109,47 @@ export const parejas: GameDef = mission({
       // without canceling the action already in flight.
       for(const a of cards)if(!a.done)a.flash=Math.max(a.flash,2);
     });
+    function placeRoom() {
+      roomBoard = solo() ? pairRoomBoard(room, cards.length, board, rank < 2 && cards.length <= 9) : undefined;
+      W = roomBoard?.width ?? 190;
+      H = roomBoard?.height ?? 150;
+      for (let i = 0; i < cards.length; i++) {
+        const slot = roomBoard?.positions[i];
+        cards[i].x = slot?.x ?? 40 + (i % 3) * 215;
+        cards[i].y = slot?.y ?? 292 + Math.floor(i / 3) * 164;
+      }
+    }
+    function claimFavor(a: Cd, b: Cd, middle: Cd | null) {
+      const seal = roomBoard?.seal;
+      if (!seal || !solo() || favorPaid ||
+          !((a.x === seal.x && a.y === seal.y) || (b.x === seal.x && b.y === seal.y) ||
+            (middle?.x === seal.x && middle.y === seal.y))) return;
+      favorPaid = true;
+      favorFlash = 3;
+      const favor = room.favor;
+      ctx.extraCoins += favor.coins ?? 0;
+      eyes += favor.look ?? 0;
+      ice = Math.max(ice, favor.freeze ?? 0);
+      treasureTime += favor.treasure ?? 0;
+      rival = Math.max(0, rival - (favor.relief ?? 0));
+      light = Math.max(light, favor.light ?? 0);
+      let scout = favor.scout ?? 0;
+      for (const tile of cards) {
+        if (scout <= 0) break;
+        if (tile.done || tile === a || tile === b || tile === middle) continue;
+        tile.flash = Math.max(tile.flash, 4);
+        scout--;
+      }
+      ctx.fx.burst(seal.x + W / 2, seal.y + H / 2, room.crest, 62);
+      ctx.fx.popup(360, 895, favor.name, room.crest);
+      ctx.sfx("win");
+    }
     function deal() {
       board++;
       race.reset();
       initialFlips=flips;
+      favorPaid = false;
+      favorFlash = 0;
       slide = reveal = 0;
       first = second = listening = null;
       clock = 0;
@@ -130,37 +176,39 @@ export const parejas: GameDef = mission({
         ...c,
         face:split(c.w,c.pic),stolen:false,retry:false,room: -1, seenBy: 0, slideX: 0, slideY: 0,
         hazard: i === (chapter + board) % raw.length && chapter >= 2 ? 1 : i === (chapter + 4) % raw.length ? 2 : i === (chapter + 5) % raw.length ? 3 : 0,
-        x: 40 + (i % 3) * 215,
-        y: 292 + Math.floor(i / 3) * 164,
+        x: 0,
+        y: 0,
         open: 0,
         done: false,
         flash: 0,
       }));
+      placeRoom();
       lamp=cards.find(c=>c.w.id===treasure&&!c.sound);
       walker=cards.find(c=>c.w.id!==treasure&&!c.sound);
       darkIn=7; light=0; shifts=0;
       if(palace)house.arrange(cards);
     }
     deal();
-    const W = 190,
-      H = 150;
-    const near = (a:Cd,b:Cd)=>a.room===b.room && Math.abs(a.x-b.x)+Math.abs(a.y-b.y)<=(palace?310:215);
+    const near = (a:Cd,b:Cd)=>a.room===b.room && Math.abs(a.x-b.x)+Math.abs(a.y-b.y)<=(palace?310:Math.max(W+25,H+15));
     const flip = (c: Cd) => {
       if (menu || race.auto() || ctx.over || slide > 0 || c.done) return;
       if (c.sound && (preview > 0 || c === first || c === second)) {
-        ctx.say(c.w.es);
+        if (ctx.t >= nextReplay) {
+          nextReplay = ctx.t + 0.7;
+          cueWord(c.w.es);
+        }
         return;
       }
       if (preview > 0 || lock > 0 || c.open > 0 || c === first || c === second) return;
       if(solo()&&lamp===c&&dark()){
         light=3;
-        ctx.fx.burst(c.x+95,c.y+75,"#ffe095",32);
+        ctx.fx.burst(c.x+W/2,c.y+H/2,"#ffe095",32);
         for(const q of cards)if(!q.done&&q!==c&&near(q,c))q.flash=2;
         ctx.fx.popup(360,260,T.pairLantern,"#fff1ac");
       }
       if (c.hazard === 1) {
         c.hazard = 0;
-        ctx.fx.burst(c.x + 94, c.y + 75, "#91eafd", 22);
+        ctx.fx.burst(c.x + W / 2, c.y + H / 2, "#91eafd", 22);
         ctx.sfx("tick");
         return;
       }
@@ -168,14 +216,14 @@ export const parejas: GameDef = mission({
         listening = c;
         race.see(cards.indexOf(c),c.w.id);
         c.flash = 3;
-        ctx.say(c.w.es);
+        cueWord(c.w.es);
         lock = .48;
         return;
       }
       listening = null;
       if (c.hazard === 2) {
         for (const a of cards) if (a.room===c.room && a !== c && !a.done && Math.abs(a.x - c.x) + Math.abs(a.y - c.y) < 225) a.flash = 1.3;
-        ctx.fx.burst(c.x + 94, c.y + 75, "#ff8222", 25);
+        ctx.fx.burst(c.x + W / 2, c.y + H / 2, "#ff8222", 25);
       }
       if (c.hazard === 3) ice = Math.max(ice,7);
       c.hazard = 0;
@@ -184,7 +232,7 @@ export const parejas: GameDef = mission({
       c.open = 0.5;
       if (!palace && rank && flips % 3 === 0) shuffleIn = Math.min(shuffleIn, 1.6);
       ctx.sfx("flip");
-      if(!sentences)ctx.say(c.w.es);
+      if(!sentences && !c.sound)cueWord(c.w.es);
       if (!first) {
         lock = 0.42;
         first = c;
@@ -201,7 +249,7 @@ export const parejas: GameDef = mission({
         if (second) second.done = true;
         first = second = listening = null;
         const finished=cards.every(q=>q===a||q===c||q.done);
-        if(sentences)ctx.say(c.w.es);
+        if(sentences)cueWord(c.w.es);
         if(duel){
           const opponent=3-race.player();
           race.won(a.seenBy===opponent || c.seenBy===opponent || middle?.seenBy===opponent,finished);
@@ -230,7 +278,7 @@ export const parejas: GameDef = mission({
         loot += Math.min(5, run) * (triple ? 3 : 1);
         if (triple) {
           ctx.extraCoins += 2;
-          ctx.fx.burst(c.x+95,c.y+82,"#6cfff1",36);
+          ctx.fx.burst(c.x+W/2,c.y+H/2,"#6cfff1",36);
           ctx.fx.popup(360,405,"×3  +2","#61ffcd");
         }
         rival = Math.max(0, rival - 0.05);
@@ -252,11 +300,12 @@ export const parejas: GameDef = mission({
         }
         if (adjacent) {
           const scout = cards.find(q => !q.done && !q.flash);
-          if (scout) {scout.flash = 2;scouts++;ctx.fx.burst(scout.x+95,scout.y+75,"#ffe064",18);}
+          if (scout) {scout.flash = 2;scouts++;ctx.fx.burst(scout.x+W/2,scout.y+H/2,"#ffe064",18);}
           ctx.extraCoins++;
-          ctx.fx.burst(a.x+95,a.y+82,"#ffd267",22);
+          ctx.fx.burst(a.x+W/2,a.y+H/2,"#ffd267",22);
         }
         if(palace)house.light();
+        claimFavor(a,c,middle);
         reveal = 2;
         ctx.answer(true, c.x + W / 2, c.y + H / 2, c.w);
       } else {
@@ -305,6 +354,7 @@ export const parejas: GameDef = mission({
           light=Math.max(0,light-dt);
           if(preview<=0&&darkIn>0&&(darkIn-=dt)<=0&&dark()&&!first&&!listening)ctx.say(T.pairLantern);
         }
+        favorFlash = Math.max(0,favorFlash-dt);
         slide = Math.max(0,slide-dt*2);
         reveal = Math.max(0,reveal-dt);
         if (listening && listening.flash <= 0) listening = null;
@@ -370,6 +420,7 @@ export const parejas: GameDef = mission({
         if(menu)return pairMenu(g);
         if(album.open())return album.draw(g);
         if(palace)house.paint(g,cards,first,preview);
+        if(solo() && roomBoard)drawPairRoom(g,room);
         if (!palace && rank < 2 && cards.length <= 9) {
           card(g, 182, 802, 356, 96, { fill: "#184258", fill2: "#08182d", r: 22 });
           txt(
@@ -411,6 +462,10 @@ export const parejas: GameDef = mission({
           g.fillRect(21,191,364,39);
           txt(g,first ? "¡Se mueve!  •  Finish set" : "¡Se mueve!",202,211,{size:23,color:"#ffe561"});
         }
+        if(solo() && roomBoard){
+          card(g,102,918,516,46,{fill:room.wall,border:room.trim,r:11});
+          txt(g,favorFlash>0?room.favor.name:room.name,360,941,{size:22,color:room.crest});
+        }
         for (const c of cards) {
           if (palace && (c.room!==house.room()||c.done))continue;
           const up = preview > 0 || c.done || c.open > 0.5 || c.flash > 0;
@@ -419,7 +474,7 @@ export const parejas: GameDef = mission({
           g.translate(c.x + W / 2 + t*(c.slideX-c.x), c.y + H / 2 + t*(c.slideY-c.y));
           const k = c.done ? 1 : c.open > 0 && c.open < 1 ? Math.abs(Math.cos(c.open * Math.PI)) : 1;
           g.scale(Math.max(0.05, k), 1);
-          if (mist > 0 && (palace?c.y>=449:c.y===456) && !c.done && !ctx.hintOn && !c.open && preview <= 0 && !c.flash) {
+          if (mist > 0 && (palace?c.y>=449:c.y===(roomBoard?.mistY??456)) && !c.done && !ctx.hintOn && !c.open && preview <= 0 && !c.flash) {
             card(g, -W / 2, -H / 2, W, H, { fill: "#91a2b7", fill2: "#546d90", r: 23 });
             txt(g, signs[4], 0, 0, { size: 23, color: "#fff" });
           } else if (up) {
@@ -437,11 +492,11 @@ export const parejas: GameDef = mission({
                 g.fillStyle=i%2?"#48f7d9":"#87dfff";
                 g.fillRect(i*8-2,-9-h,5,2*h);
               }
-              txt(g,c === listening ? "Tap to keep" : "Escucha",0,54,{size:22,color:"#18435d"});
-            } else ctx.item(g, c.face, !sentences && c.pic ? (c.w.emoji ? "w2p" : "w2e") : "p2w", 0, 0, c.w.emoji && c.pic ? 99:81);
+              txt(g,c === listening ? "Tap to keep" : "Escucha",0,H/2-20,{size:22,color:"#18435d"});
+            } else ctx.item(g, c.face, !sentences && c.pic ? (c.w.emoji ? "w2p" : "w2e") : "p2w", 0, 0, Math.min(H-42,W-43,c.w.emoji && c.pic ? 99:81));
           } else {
             card(g, -W / 2, -H / 2, W, H, album.design());
-            if(dark()){g.fillStyle="#080e29a6";g.fillRect(-87,-66,174,132)}
+            if(dark()){g.fillStyle="#080e29a6";g.fillRect(-W/2+8,-H/2+8,W-16,H-16)}
             if (c.sound) {
               txt(g,"Escucha",0,-43,{size:24,color:"#fff"});
               g.translate(0,16);
@@ -458,18 +513,24 @@ export const parejas: GameDef = mission({
           if (!c.done && c.w.id === treasure && treasureTime > 0)
             txt(g, "◆", c.x + 23, c.y + 23, { size: 28, color: "#ffd541", stroke: "#502510", sw: 5 });
           if(solo()&&!c.done&&!slide){
-            if(c===walker)txt(g,"↔",c.x+160,c.y+24,{size:29,color:"#65fff3",stroke:"#112039",sw:4});
+            if(c===walker)txt(g,"↔",c.x+W-29,c.y+24,{size:29,color:"#65fff3",stroke:"#112039",sw:4});
             if(c===lamp){
-              card(g,c.x+108,c.y+6,77,35,{fill:dark()?"#fff8ae":"#fdc150",r:13,glow:dark()?"#ffcd40":undefined});
-              txt(g,T.pairLantern,c.x+146,c.y+24,{size:19,color:"#361832"});
+              card(g,c.x+W-82,c.y+6,77,35,{fill:dark()?"#fff8ae":"#fdc150",r:13,glow:dark()?"#ffcd40":undefined});
+              txt(g,T.pairLantern,c.x+W-44,c.y+24,{size:19,color:"#361832"});
             }
+          }
+          if(roomBoard && !favorPaid && !slide && !c.done && c.x===roomBoard.seal.x && c.y===roomBoard.seal.y){
+            g.strokeStyle=room.crest;
+            g.lineWidth=3;
+            g.strokeRect(c.x+2,c.y+2,W-4,H-4);
+            txt(g,"✦",c.x+W/2,c.y+20,{size:23,color:room.crest,stroke:"#261f35",sw:4});
           }
           if(c.retry && !c.done){
             g.lineWidth=4;
             g.strokeStyle="#ffd272";
             g.strokeRect(c.x-2,c.y-2,W+4,H+4);
           }
-          if (c.hazard > 0 && !up) txt(g, signs[c.hazard], c.x + 95, c.y + 133, { size: 19, color: "#fff" });
+          if (c.hazard > 0 && !up) txt(g, signs[c.hazard], c.x + W / 2, c.y + H - 17, { size: 19, color: "#fff" });
         }
         if(duel)race.hud(g,cards);
       },
@@ -503,7 +564,7 @@ export const parejas: GameDef = mission({
           if(choice===3){
             sentences=true; triple=false; size=2; board=0;deal();
           }else{
-            duel=true;race.start(choice+1);
+            duel=true;placeRoom();race.start(choice+1);
             preview=2;
             ctx.setPrompt({say:T.pairs,es:T.pairs,en:choice===2?"Pass on a miss • Mío to steal":"Beat the rival • Mío to steal"});
           }
@@ -524,6 +585,7 @@ export const parejas: GameDef = mission({
         }
         if(!palace&&!duel&&!sentences&&!flips&&p.x<192&&p.y>=174&&p.y<=248){
           palace=true;
+          placeRoom();
           house.arrange(cards);
           preview=2.5*pace();
           ctx.setPrompt({say:T.pairs,es:T.pairs,en:"Find a set across rooms"});
@@ -537,7 +599,7 @@ export const parejas: GameDef = mission({
           }
         }
         if (!palace && !sentences && (!duel || !race.computer()) && rank < 2 && cards.length <= 9 && p.y >= 802 && p.y <= 898 && p.x >= 182 && p.x <= 538 && !flips) {
-          duel = !duel;race.start(duel?3:0);
+          duel = !duel;placeRoom();race.start(duel?3:0);
           ctx.sfx("flip");
           return;
         }
@@ -549,7 +611,7 @@ export const parejas: GameDef = mission({
         for (const c of cards) if (p.x > c.x && p.x < c.x + W && p.y > c.y && p.y < c.y + H){
           if(!palace)return flip(c);
           if(c.room!==house.room())continue;
-          if(c.done||preview>0){ctx.say(c.w.es);return}
+          if(c.done||preview>0){cueWord(c.w.es);return}
           return house.approach(c);
         }
       },
@@ -562,8 +624,8 @@ export const parejas: GameDef = mission({
         if (!c) return;
         cards.filter((x) => x.w.id === c.w.id).forEach((x) => (x.flash = 1.4));
       },
-      dbg: () => ({lobby:lobby&&{streak:lobby.streak,result:lobby.result},trial:trial?.dbg(),daily:daily?.dbg(),keep:keep?.dbg(),menu,sentences,race:race.dbg(),album:album.dbg(),palace,house:house.dbg(),triple, listening: listening?.w.id, board, run, loot, ice,light,dark:dark(),shifts,scouts,shuffleIn,preview, slide, lock, flips, duel,
-        cards: cards.map(a=>({lamp:a===lamp,walker:a===walker,flash:a.flash,stolen:a.stolen,retry:a.retry,face:a.face.es,room:a.room,x:a.x+95,y:a.y+75,id:a.w.id,kind:a.sound?"sound":a.pic?"picture":"word",es:a.w.es,done:a.done,hazard:a.hazard,open:a.open})) }),
+      dbg: () => ({lobby:lobby&&{streak:lobby.streak,result:lobby.result},trial:trial?.dbg(),daily:daily?.dbg(),keep:keep?.dbg(),menu,sentences,race:race.dbg(),album:album.dbg(),palace,house:house.dbg(),triple, listening: listening?.w.id, board, sector:room.name, seal:roomBoard?.seal, favorPaid, eyes, cardWidth:W, cardHeight:H, run, loot, ice,light,dark:dark(),shifts,scouts,shuffleIn,preview, slide, lock, flips, duel,
+        cards: cards.map(a=>({lamp:a===lamp,walker:a===walker,flash:a.flash,stolen:a.stolen,retry:a.retry,face:a.face.es,room:a.room,x:a.x+W/2,y:a.y+H/2,id:a.w.id,kind:a.sound?"sound":a.pic?"picture":"word",es:a.w.es,done:a.done,hazard:a.hazard,open:a.open})) }),
       solve() {
         if(lobby)lobby=undefined;
         if(trial)return trial.solve();

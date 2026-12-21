@@ -1748,3 +1748,15 @@ The old labyrinths shared open horizontal halls and a tunnel in the same row. Te
 The first correct fruit in each labyrinth pays its local favor. Rewards include a longer reversal, wider dot collection, a ward, points or time to slip past a hunter. The wrong fruit spends one life and leaves the same signal in play. The correction waits behind the current radio. The starting shield lasts long enough to hear the first call and start toward either fruit. The player has a short window to back away after a wrong fruit. No new spoken lines.
 
 The model verified that all twenty mazes are connected even with a single corridor tile taken out, that both fruit choices have independent routes from every walkable cell, and that all ten favors pay on a correct order. It also ran 100 complete campaigns at different speeds. Chromium and WebKit passed 280 on-screen input checks across the ten levels in portrait and landscape, including correct fruit, wrong fruit, recovery, buffered turns and reversals. In four live browser playbacks the missed word replayed once after the original word had ended. Before-and-after images cover the ten opening labyrinths. Physical phone controls and pronunciation listening remain open.
+
+
+
+### Parejas de la Memoria · ten Solo rooms · 21 December
+
+The Solo campaign uses ten authored row patterns, illustrated room treatments and rotating deals. The optional crest stays with its physical slot as cards move. A correct set using that slot pays the favor once per deal. Perks include a coin bonus, a freeze, a preview of hidden cards, temporary light and more time to claim treasure. A mismatch costs one life and leaves the crest available.
+
+Word, picture and sound selections play in order. Auditioning a sound card remains free and confirming that card keeps its existing recording. Casa retains its walking path and cabinet positions. Rival, pass-and-play, sentence, daily, tower and journey modes retain their rules and layouts. No new spoken lines.
+
+The board model checked 240 footprints. Chromium and WebKit passed 40 room interactions across all ten levels in portrait and landscape, covering an ordinary match, a wrong match and a crest payout. The core, Casa, lantern, streak, rival, tower and journey browser cases also passed. Four rapid-tap playback checks decoded both clips and measured a 3–4 ms gap between them. The collection cleared 1,144 automated campaigns across 572 stages, including all 32 Aventura routes. Physical iPhone touch and human pronunciation remain open.
+
+The fresh level-one game bot finished 12/12 in 39 seconds with three hearts and zero page errors. The standalone preview opened 1,100 stages across two browsers and kept all 110 live sessions through portrait and landscape rotation. All 2,169 required audio keys matched embedded recordings.

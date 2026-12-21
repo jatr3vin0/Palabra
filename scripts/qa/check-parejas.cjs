@@ -14,9 +14,10 @@ async function mission({ level, palace, mode }) {
     canvas = q.engine.canvas,
     debug = () => s.dbg(),
     snaps = {},
-    seen = [];
+    seen = [],
+    pointerTrace = [];
   const check = (v, name) => {
-    if (!v) throw Error(name + " " + JSON.stringify(debug()));
+    if (!v) throw Error(name + " " + JSON.stringify({ pointerTrace, ...debug() }));
   };
   function snap(k) {
     if (snaps[k] || !level) return;
@@ -52,7 +53,42 @@ async function mission({ level, palace, mode }) {
     }
     check(fn(), "timeout");
   }
+  if (mode === 9) {
+    await new Promise((resolve) =>
+      requestAnimationFrame(() => requestAnimationFrame(resolve)),
+    );
+    for (
+      let t = 0;
+      t < 60 &&
+      document.elementFromPoint(innerWidth / 2, innerHeight / 2) !== canvas;
+      t++
+    )
+      await new Promise((resolve) => requestAnimationFrame(resolve));
+    canvas.setPointerCapture = () => {};
+  }
   function tap(x, y) {
+    if (mode === 9) {
+      const touchBounds = canvas.getBoundingClientRect();
+      const clientX = touchBounds.x + (touchBounds.width * x) / 720;
+      const clientY = touchBounds.y + (touchBounds.height * y) / 1000;
+      check(
+        document.elementFromPoint(clientX, clientY) === canvas,
+        "touch hits canvas",
+      );
+      for (const type of ["pointerdown", "pointerup"])
+        canvas.dispatchEvent(
+          new PointerEvent(type, {
+            clientX,
+            clientY,
+            pointerId: 1,
+            pointerType: "touch",
+            buttons: Number(type === "pointerdown"),
+            bubbles: true,
+          }),
+        );
+      pointerTrace.push([x, y, q.engine.ptr.x, q.engine.ptr.y]);
+      return;
+    }
     const p = { x, y };
     Object.assign(c.ptr, p, { down: true });
     s.down(p);
@@ -64,10 +100,85 @@ async function mission({ level, palace, mode }) {
   };
   const heard = [];
   const say = c.say.bind(c);
-  c.say = (text) => {
+  c.say = (text, ...rest) => {
     heard.push(text);
-    say(text);
+    say(text, ...rest);
   };
+  if (mode === 9) {
+    const d = debug;
+    const ready = () =>
+      until(() => d().preview <= 0 && d().lock <= 0 && !d().slide);
+    const find = (id) => d().cards.filter((tile) => tile.id === id);
+    function match(id) {
+      pick(id, "word");
+      pick(id, "picture");
+      if (d().triple) pick(id, "sound");
+    }
+    function pick(id, kind) {
+      ready();
+      const tile = () => find(id).find((tile) => tile.kind === kind);
+      if (tile().hazard === 1) tap(tile().x, tile().y);
+      tap(tile().x, tile().y);
+      if (kind === "sound") {
+        ready();
+        tap(tile().x, tile().y);
+      }
+    }
+    const marked = () => {
+      const u = d();
+      return u.cards.find(
+        (tile) =>
+          tile.x === u.seal.x + u.cardWidth / 2 &&
+          tile.y === u.seal.y + u.cardHeight / 2,
+      );
+    };
+    ready();
+    snap("room");
+    const crest = marked();
+    const ordinary = d().cards.find((tile) => tile.id !== crest.id);
+    const ordinaryCoin = c.extraCoins;
+    match(ordinary.id);
+    check(
+      c.progress === 1 && !d().favorPaid,
+      "a match away from the seal earns the usual credit",
+    );
+    ready();
+    const sealNow = marked();
+    const decoy = d().cards.find(
+      (tile) => tile.id !== sealNow.id && !tile.done && tile.kind === "word",
+    );
+    pick(sealNow.id, sealNow.kind);
+    pick(decoy.id, decoy.kind);
+    check(
+      c.wrong === 1 && c.lives === 2 && c.progress === 1 && !d().favorPaid,
+      "a missed seal stays available",
+    );
+    snap("miss");
+    ready();
+    const paidId = marked().id;
+    const granted = [];
+    const popup = c.fx.popup.bind(c.fx);
+    c.fx.popup = (...args) => {
+      if (args[1] === 895) granted.push(args[2]);
+      popup(...args);
+    };
+    match(paidId);
+    check(
+      c.progress === 2 &&
+        d().favorPaid &&
+        granted.length === 1 &&
+        c.extraCoins >= ordinaryCoin,
+      "matching the seal earns one room favor",
+    );
+    snap("favor");
+    return {
+      snaps,
+      mode,
+      room: d().sector,
+      reward: granted[0],
+      lives: c.lives,
+    };
+  }
   if (mode === 8) {
     const d = debug;
     function pick(a) {
@@ -689,7 +800,9 @@ async function mission({ level, palace, mode }) {
       faults = [];
     try {
       const p = await b.newPage({
-        viewport: { width: 390, height: 844 },
+        viewport: process.env.WIDE
+          ? { width: 844, height: 390 }
+          : { width: 390, height: 844 },
         hasTouch: true,
         isMobile: true,
       });
@@ -698,15 +811,17 @@ async function mission({ level, palace, mode }) {
       await p.waitForFunction(() => window.__quest);
       await p.evaluate(() => cancelAnimationFrame(__quest.engine.raf));
 
-      for (const mode of process.env.LIGHT
-        ? [7, 8]
-        : process.env.TRIAL
-          ? [6]
-          : process.env.KEEP
-            ? [5]
-            : process.env.RACE
-              ? [1, 2, 3, 4]
-              : [0])
+      for (const mode of process.env.ROOM
+        ? [9]
+        : process.env.LIGHT
+          ? [7, 8]
+          : process.env.TRIAL
+            ? [6]
+            : process.env.KEEP
+              ? [5]
+              : process.env.RACE
+                ? [1, 2, 3, 4]
+                : [0])
         for (const level of [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]) {
           const { snaps, ...r } = await p.evaluate(mission, {
             level,

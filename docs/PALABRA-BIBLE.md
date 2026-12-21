@@ -367,3 +367,6 @@ Galería de chispas has twenty room layouts across ten galleries. The opening ca
 
 
 Comecocos de Palabras has twenty labyrinths across ten territories. Tunnels change rows and interruptions in the main halls have lateral bypasses. The first matching fruit grants the territory's favor, and the two marked fruits have independent approaches. Incorrect choices retain the spoken word and briefly protect the retreat. The next level-variety audit starts with Parejas.
+
+
+Parejas de la Memoria now uses ten Solo room layouts. The crest belongs to its board slot and a correct Spanish set earns its local favor. Tapped cards queue to a single voice lane. Casa and the challenge modes retain their existing routes. The next level-variety audit starts with Flipper.

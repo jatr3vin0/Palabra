@@ -100,6 +100,8 @@ Any new spoken text (game `name`, `howto`, prompt strings) must go through the v
 
 ## 8. Status board (Builder B updates)
 
+**21 December · Parejas de la Memoria**  Ten Solo rooms have distinct board footprints, optional crests and different match rewards. Card playback queues in selection order. See [the review report](REVIEW-A-GAMES-REPORT.md) for touch, audio and regression coverage.
+
 **21 December · Clave de colores**  Ten vault routes and ward challenges verified in browser tests on `games-b-review`. Physical touch timing remains open. See [the review report](REVIEW-A-GAMES-REPORT.md).
 
 **21 December · El Ahorcado Amable**  Ten playable crossings with touch and keyboard steering. A missed landing keeps the built span and Spanish result. See [the review report](REVIEW-A-GAMES-REPORT.md) for test scope.
