@@ -88,12 +88,12 @@ Each row refers to the batch size and original item number in the owner’s thre
 
 | Batch | Item | Initial finding | Current behavior and limits |
 | --- | --- | --- | --- |
-| 225 | 1 | Core found | Three active customers with Spanish orders and different patience windows share a waiting queue. Sales serviced below half patience earn half the base pay. Missing a deadline breaks the chain and costs a heart without grading a word. |
+| 225 | 1 | Core found | Three active customers with Spanish orders and different patience windows share a waiting queue. Sales serviced below half patience earn half the base pay. A walkout breaks the chain, costs a heart and lowers reputation by eight without grading a word. |
 | 225 | 2 | Core found | A recipe takes multiple distinct goods and up to four units on regular tickets. Drag a ticket into a side slot to save its current progress and retrieve it later. The wedding takes twelve. |
 | 225 | 3 | Partial | Three belts include a reverse lane. Fragile parcels break at the edge and lose takings. The dock offers a protected alternative. |
 | 225 | 4 | Core found | The arrow under each belt cycles a diverter through three moving crates. Subsequent matching goods stage automatically at the junction. The final handoff stays with the player. |
 | 225 | 5 | Core found | A 30-second rush adds to the queue and doubles pay. Prevent walkouts to earn the extra star and cash. Finishing service can end a shift early. |
-| 225 | 6 | Core found | Freshness moves from fresco to maduro to podrido. Selling spoiled food costs a heart as a hazard. Compost rewards early disposal. |
+| 225 | 6 | Core found | Freshness moves from fresco to maduro to podrido. A spoiled delivery costs a heart and 20 reputation, with the same order still on the counter. Lower reputation reduces cash from later sales. Three clean sales restore five reputation. Compost rewards early disposal. |
 | 225 | 7 | Not located | A chef accepts matching categories. A younger customer uses the stripe color and the grandmother orders three units with extra patience and a tip. Red fruit alternatives require a compatible unlocked vocabulary pack. |
 | 225 | 8 | Core found | Four consecutive sales double the reward. A wrong delivery breaks the chain. Serving the complete order earns a single credit even on the twelve-item ticket. |
 | 225 | 9 | Partial | Earn local machine credit. Buy arm speed, a second shelf, a freezer, an automatic arm or a catapult. Purchases and best stars persist per browser when storage is available. |
@@ -101,12 +101,12 @@ Each row refers to the batch size and original item number in the owner’s thre
 | 225 | 11 | Core found | Listen to a price and match the number or counter higher at a patience cost. Sales and timers continue during negotiation. |
 | 225 | 12 | Not located | Wrong staging returns goods at double speed and costs time, without grading. A wrong customer delivery still costs one heart and keeps the ticket open under the owner's learning rule. |
 | 225 | 13 | Not located | Orders include breakfast, omelet and salad when the ingredients exist in the available pack. Any ingredient order works. A nonfood pack uses mixed baskets. |
-| 225 | 14 | Partial | A day has a 120-second service limit, two cash thresholds beyond the first star and ten market variations. The festival has a separate 60-second limit. Clearing early is allowed. |
+| 225 | 14 | Partial | One two-minute clock runs through ordinary service, the transitions between waves, inspection and the festival. The last completed sale stops the clock for the recap. The two cash thresholds and ten market variations remain in play. |
 | 225 | 15 | Core found | The inspector takes every current supply. A clean inspection grants a seal that changes the following town's menu rotation. Direct level selection remains available and never unlocks unlearned words. |
 | 150 | 1 | Partial | Three belt speeds, reversals of three game seconds, cross-lane transfers and surge signs. The fast lane changes with the bell. Speech can yield to an active order. |
 | 150 | 2 | Core found | Tap tickets to hear their requests. A chef resets a bad recipe. Levels six and ten include a wedding. The voice uses recorded quantity phrases when available and otherwise counts before the base word. |
 | 150 | 3 | Partial | Moving crates display the Spanish category. Movement accelerates with sales and successful sorting. Topic and initial-letter labels support other packs. |
-| 150 | 4 | Partial | Rotting fish advances nearby spoilage. Melting ice slicks the belt. A freezer protects one lane. Abono converts aging food into extra takings. |
+| 150 | 4 | Partial | Rotting fish advances nearby spoilage. Melting ice slicks the belt. A freezer protects one lane. A spoiled sale damages reputation and reduces later takings. Abono rewards disposing of aging goods before serving them. |
 | 150 | 5 | Core found | A five-sale combo launches coins and doubles belt motion for ten game seconds. It retains triple sale pay from the earlier build. The crowd counts as the streak builds. |
 | 150 | 6 | Partial | Prices are spoken at the equipment shop. A good streak supports negotiating one step down. The round-item arm, freezer and catapult change routing and delivery. |
 | 150 | 7 | Partial | Ayuda calls a companion to handle the middle belt and slow patience loss. Missed drops produce slips. Serve a called ingredient first for extra patience. |

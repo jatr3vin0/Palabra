@@ -89,13 +89,13 @@ export const bandejas: GameDef = mission({
       served = 0,
       misses = 0,
       day = 120,
+      reputation = 100,
       stars = 0,
       rush = 0,
       sale = 0,
       rushDone = false,
       rushStar = false,
       rushClean = true,
-      festival = 0,
       quiet = 0,
       note = "",
       noteTime = 0,
@@ -166,6 +166,7 @@ export const bandejas: GameDef = mission({
       time: 0,
       max: 0,
       active: false,
+      complained: false,
       served: 0,
       paid: 0,
       primary: 0,
@@ -204,6 +205,18 @@ export const bandejas: GameDef = mission({
     function write(s: string, t = 2) {
       notice = s;
       noticeTime = t;
+    }
+    function changeReputation(points: number) {
+      const before = reputation;
+      reputation = clamp(reputation + points, 0, 100);
+      const change = reputation - before;
+      if (change)
+        ctx.fx.popup(
+          647,
+          272,
+          change < 0 ? "−" + -change : "+" + change,
+          change < 0 ? "#ff8c79" : "#7cf3c0",
+        );
     }
     function persist() {
       permanent = saveStall(stall);
@@ -266,6 +279,7 @@ export const bandejas: GameDef = mission({
         if (k < 0) throw Error("Missing festival favorite");
       }
       a.active = true;
+      a.complained = false;
       a.park = false;
       a.primary = k;
       a.category = "";
@@ -326,6 +340,7 @@ export const bandejas: GameDef = mission({
       for (let j = 0; j < 3; j++) crates[j].x = 292 + ((turn + 122 * j) % 366);
     }
     function deal() {
+      const previousPhase = phase;
       wave++;
       step = 0;
       hold = holdingTray = selected = -1;
@@ -421,8 +436,7 @@ export const bandejas: GameDef = mission({
       if (phase === 1) {
         perfect = true;
         banner(T.bdInspection, true);
-      } else if (phase === 2 && !festival) {
-        festival = 60;
+      } else if (phase === 2 && previousPhase !== 2) {
         banner(T.bdFestival, true);
         ctx.fx.confetti(720);
       } else if (offer >= 0) say(small[quote], true);
@@ -532,7 +546,16 @@ export const bandejas: GameDef = mission({
       f.k = p.key;
     }
     function serve(j: number, i: number) {
-      if (arm > 0 || i < 0 || i > 2 || truck === i || !tickets[i].active)
+      if (
+        ctx.over ||
+        stats ||
+        waiting > 0 ||
+        arm > 0 ||
+        i < 0 ||
+        i > 2 ||
+        truck === i ||
+        !tickets[i].active
+      )
         return;
       const a = tickets[i],
         p = parcels[j],
@@ -542,8 +565,14 @@ export const bandejas: GameDef = mission({
       if (p.age >= 1) {
         chain = 0;
         perfect = clean = false;
+        a.complained = true;
+        guest = i;
+        changeReputation(-20);
         ctx.hurt(X(i), 327);
+        ctx.fx.burst(X(i), 348, "#f86851", 48);
         cleanUp(p);
+        p.x = lanes[p.lane].v > 0 ? 145 : 648;
+        write(T.bdRot + " · baja la reputación", 2.6);
         banner(T.bdRot, true);
         return;
       }
@@ -587,16 +616,28 @@ export const bandejas: GameDef = mission({
           recall.push(w);
         }
       }
-      const pay =
+      const fullPay =
         (a.paid +
           (a.kind === T.bdGrand ? 12 : 0) +
           (i === offer ? bid || 3 : 0)) *
         (chain >= 4 ? 2 : 1) *
         (rush > 0 ? 2 : 1) *
         (sale > 0 ? 3 : 1);
+      const pay = Math.max(
+        1,
+        Math.floor((fullPay * (50 + reputation / 2)) / 100),
+      );
       if (i === offer) offer = -1;
       if (alarm === i) alarm = -1;
       coin(pay, X(i), 348);
+      if (pay < fullPay)
+        ctx.fx.popup(
+          X(i),
+          382,
+          "−" + (fullPay - pay) + " · reputación",
+          "#ffac99",
+        );
+      if (chain % 3 === 0) changeReputation(5);
       ctx.extraCoins += Math.floor(pay / 3);
       ctx.answer(true, X(i), 369, w);
       waveDeliveries++;
@@ -1046,6 +1087,18 @@ export const bandejas: GameDef = mission({
     return {
       update(dt) {
         if (ctx.over) return;
+        if (ctx.progress < ctx.goal) {
+          day = Math.max(0, day - dt);
+          if (day <= 1e-8) {
+            day = 0;
+            hold = holdingTray = selected = -1;
+            voices.length = 0;
+            write("Se acabó el día");
+            ctx.sfx("bad");
+            ctx.finish(false);
+            return;
+          }
+        }
         quiet -= dt;
         noteTime -= dt;
         noticeTime -= dt;
@@ -1096,16 +1149,6 @@ export const bandejas: GameDef = mission({
           }
           return;
         }
-        if (phase === 2) {
-          festival -= dt;
-          if (festival <= 0) {
-            ctx.finish(false);
-            return;
-          }
-        } else if ((day -= dt) <= 0) {
-          ctx.finish(false);
-          return;
-        }
         if (!rushDone && time >= 11 && !phase) startRush();
         if (rush > 0) {
           rush -= dt;
@@ -1139,6 +1182,8 @@ export const bandejas: GameDef = mission({
             misses++;
             perfect = clean = rushClean = false;
             chain = 0;
+            a.complained = true;
+            changeReputation(-8);
             ctx.hurt(X(i), 364);
             ctx.fx.burst(X(i), 361, "#ff5b45", 42);
             for (let k = 0; k < 3; k++)
@@ -1162,6 +1207,7 @@ export const bandejas: GameDef = mission({
         }
       },
       up(p) {
+        if (ctx.over || stats || waiting > 0) return;
         if (holdingTray >= 0) {
           if (p.y >= 459 && p.y < 550 && p.x >= 99 && p.x < 234)
             exchange(holdingTray, p.x < 166 ? 3 : 4);
@@ -1204,7 +1250,7 @@ export const bandejas: GameDef = mission({
         chapter,
         wave,
         day,
-        festival,
+        reputation,
         phase,
         cash,
         chain,
@@ -1278,6 +1324,21 @@ export const bandejas: GameDef = mission({
           slab(g, x, 182, 60, 75, base, 11);
           line(g, x + 4, 186, x + 56, 186, "#fff4dd77", 5);
         }
+        const seconds = Math.ceil(day);
+        const clock =
+          Math.floor(seconds / 60) +
+          ":" +
+          String(seconds % 60).padStart(2, "0");
+        const trust =
+          reputation > 85 ? "#86ffcf" : reputation > 55 ? "#ffd17b" : "#ffa38f";
+        slab(g, 8, 186, 114, 69, seconds <= 12 ? "#762f3d" : "#101a2f", 12);
+        label("Día", 65, 203, 16, "#fff1cd");
+        label(clock, 65, 233, 30, seconds <= 12 ? "#ffe8cd" : "#fff");
+        slab(g, 588, 186, 124, 69, "#101a2f", 12);
+        txt(g, "Reputación", 650, 201, { size: 17, color: "#fff1cd" });
+        label(String(reputation), 650, 225, 26, trust);
+        slab(g, 598, 242, 104, 6, "#27374d", 3);
+        slab(g, 598, 242, (104 * reputation) / 100, 6, trust, 3);
         for (let i = 0; i < 2; i++) {
           const t = tickets[i + 3];
           slab(
@@ -1305,7 +1366,7 @@ export const bandejas: GameDef = mission({
           label(
             shop >= 0
               ? machine[shop] + " · $" + stall.credit
-              : T.bdA + " · $" + cash + " · " + Math.ceil(day) + " s",
+              : T.bdA + " · $" + cash,
             355,
             200,
             17,
@@ -1324,9 +1385,7 @@ export const bandejas: GameDef = mission({
                 : rush > 0
                   ? T.bdRush
                   : palette[0]) +
-              "  " +
-              Math.ceil(phase === 2 ? festival : day) +
-              " s    $" +
+              "    $" +
               cash +
               "   ×" +
               chain,
@@ -1367,7 +1426,7 @@ export const bandejas: GameDef = mission({
             268,
             228,
             183,
-            i === alarm ? "#9e4b37" : palette[2],
+            a.complained || i === alarm ? "#9e4b37" : palette[2],
             19,
           );
           customer(
@@ -1376,7 +1435,7 @@ export const bandejas: GameDef = mission({
             336,
             a.role,
             ctx.t,
-            a.time < a.max * 0.3,
+            a.complained || a.time < a.max * 0.3,
             a.costume,
           );
           label(a.kind, x + 37, 293, 20, "#ffebbd");
@@ -1412,6 +1471,7 @@ export const bandejas: GameDef = mission({
               }
           }
           if (a.served > 0) label("✓" + a.served, x - 91, 332, 17, "#9dffe2");
+          if (a.complained) label("!", x - 88, 289, 25, "#ffd9ba");
           if (i === offer) label("$", x - 94, 289, 24, "#ffe363");
           if (noticeTime > 0 && guest === i)
             label("↶", x + 80, 334, 22, "#fc9f68");
@@ -1655,8 +1715,8 @@ export const bandejas: GameDef = mission({
               (permanent ? "✓" : "!") +
               " " +
               stall.credit +
-              "    ×" +
-              chain,
+              "    ·    Reputación " +
+              reputation,
             360,
             495,
             29,

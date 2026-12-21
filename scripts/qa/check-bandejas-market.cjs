@@ -19,7 +19,7 @@ function load(file) {
       .readFileSync("src/quest/" + file + ".ts", "utf8")
       .replace(
         "dbg: () => ({",
-        "fixture:()=>({stall,parcels,lanes,crates,tickets,pack,liftFromBin,select:control,choose,cycle,serve,exchange,deal,startRush,announceTruck,finishTray,redirect,drop,agrees,coin,pose,speakOrder,give:n=>{stall.tools=n},rot:v=>{freeze=v},late:v=>{day=v},expired:()=>{phase=2;festival=.01}}),dbg:()=>({",
+        "fixture:()=>({stall,parcels,lanes,crates,tickets,pack,liftFromBin,select:control,choose,cycle,serve,exchange,deal,startRush,announceTruck,finishTray,redirect,drop,agrees,coin,pose,speakOrder,give:n=>{stall.tools=n},rot:v=>{freeze=v},late:v=>{day=v}}),dbg:()=>({",
       ),
     {
       compilerOptions: {
@@ -95,7 +95,8 @@ function start(level = 1, items = ["pan", "leche", "huevo"], reset = true) {
   };
   const s = bandejas.make(c),
     d = s.dbg,
-    f = s.fixture();
+    f = s.fixture(),
+    opening = d().day;
   function tick(n = 1) {
     for (let i = 0; i < n && !c.over; i++) {
       c.t += 1 / 60;
@@ -116,7 +117,7 @@ function start(level = 1, items = ["pan", "leche", "huevo"], reset = true) {
     f.serve(idx(k), i);
   };
   ready();
-  return { s, c, d, tick, ready, idx, sale, heard, answers, ...f };
+  return { s, c, d, tick, ready, idx, sale, heard, answers, opening, ...f };
 }
 function test(title, body) {
   body();
@@ -177,14 +178,31 @@ test("Recipe can be assembled in reverse. Completing all ingredients earns one c
   sale(0, 0);
   assert.equal(c.progress, 1);
 });
-test("Serving rotten goods loses a life without a vocabulary miss", () => {
-  const { parcels, idx, sale, c } = start();
+test("Spoilage loses trust and a heart. Three clean sales rebuild trust", () => {
+  const normal = start();
+  normal.sale(0, 0);
+  const { parcels, tickets, idx, sale, drop, c, d } = start();
   parcels[idx(0)].age = 1.1;
   sale(0, 0);
   assert.equal(c.lives, 2);
   assert.equal(c.wrong, 0);
+  assert.equal(c.progress, 0);
+  assert.equal(d().reputation, 80);
+  assert.ok(tickets[0].active && tickets[0].complained);
   sale(0, 0);
   assert.equal(c.progress, 1);
+  assert.ok(d().cash < normal.d().cash, "lost trust reduces actual payment");
+  assert.equal(d().reputation, 80);
+  const cash = d().cash;
+  parcels[idx(0)].age = 0.82;
+  drop(idx(0), 45, 500);
+  assert.equal(d().cash, cash + 2);
+  assert.equal(d().reputation, 80, "compost avoids further trust loss");
+  sale(1, 1);
+  sale(2, 2);
+  assert.equal(d().reputation, 85);
+  assert.equal(c.lives, 2);
+  assert.equal(c.wrong, 0);
 });
 test("Fish spoils nearby food. Freezer shields only its own lane", () => {
   const { parcels, idx, cycle, give } = start(1, ["pescado", "hielo", "pan"]);
@@ -295,15 +313,83 @@ test("Combo accelerates both transport and pay. A mistake resets it", () => {
   sale(2, 0);
   assert.equal(d().chain, 0);
 });
-test("Day and festival deadlines can independently lose the mission", () => {
-  let a = start();
+test("The two-minute clock runs even in the shop and between buyers", () => {
+  const a = start();
+  assert.equal(a.opening, 120);
+  const before = a.d().day;
+  a.select(350, 945);
+  assert.ok(a.d().shop >= 0);
+  a.tick(60);
+  assert.ok(Math.abs(a.d().day - before + 1) < 1e-8);
+  for (let i = 0; i < 3; i++) a.sale(i, i);
+  const wave = a.d().wave;
+  assert.ok(a.d().waiting > 0);
   a.late(0.01);
-  a.tick(2);
+  a.tick();
   assert.equal(a.c.win, false);
-  a = start();
-  a.expired();
-  a.tick(2);
+  assert.equal(a.d().day, 0);
+  assert.equal(a.d().wave, wave);
+});
+test("The bell closes the sale exactly at two minutes, even during a drag", () => {
+  const a = start();
+  a.late(120);
+  a.rot(121);
+  a.tick(7199);
+  assert.ok(!a.c.over && a.d().day > 0);
+  const p = a.parcels[a.idx(0)];
+  a.s.down({ x: p.x, y: p.y });
+  assert.ok(a.d().hold >= 0);
+  a.tick();
   assert.equal(a.c.win, false);
+  assert.equal(a.d().day, 0);
+  assert.equal(a.d().hold, -1);
+  a.s.up({ x: 120, y: 351 });
+  assert.equal(a.c.progress, 0);
+  assert.equal(a.d().cash, 15, "only the completed rush bonus counted");
+});
+test("Inspection and festival inherit one budget. A last sale locks in its time", () => {
+  for (const level of [1, 5, 10]) {
+    const reached = [];
+    const a = start(level);
+    for (let f = 0; f < 7200 && a.d().phase < 2 && !a.c.over; f++) {
+      const before = a.d();
+      if (f % 7 === 0) {
+        const p = a.s.solve();
+        if (p) {
+          a.s.down(p);
+          a.s.up(p.to || p);
+        }
+      }
+      a.tick();
+      const after = a.d();
+      assert.ok(Math.abs(before.day - after.day - 1 / 60) < 1e-8);
+      if (before.phase !== after.phase) reached.push(after.phase);
+    }
+    assert.deepEqual(reached, [1, 2]);
+    assert.equal(a.c.progress, 18);
+    a.late(0.01);
+    a.tick();
+    assert.equal(a.c.win, false);
+    assert.equal(a.c.progress, 18);
+
+    const b = start(level);
+    for (let f = 0; f < 7200 && b.c.progress < b.c.goal && !b.c.over; f++) {
+      if (f % 7 === 0) {
+        const p = b.s.solve();
+        if (p) {
+          if (b.c.progress + 1 === b.c.goal && p.to?.y === 320) b.late(0.01);
+          b.s.down(p);
+          b.s.up(p.to || p);
+        }
+      }
+      b.tick();
+    }
+    assert.equal(b.c.progress, b.c.goal);
+    assert.equal(b.d().day, 0.01);
+    b.tick(1200);
+    assert.equal(b.c.win, true);
+    assert.equal(b.d().day, 0.01);
+  }
 });
 test("Repeated purchases can change a later shift with all machines enabled", () => {
   for (const level of [1, 6, 10]) {

@@ -1568,13 +1568,20 @@ Replay costs two mission seconds on beginner stages and three on later stages. T
 
 Chromium and WebKit passed all 40 campaign runs and 128 mission, rank and verb-card scenarios. Focused checks covered the exact replay debit, correct and incorrect repairs, expiry, the rival's patrol, the two theft delays and the unfinished board carrying over. The standard bot finished 11/11 with three lives in 70 seconds and reported no page errors. Four preview cases identified the original and rival audio buffers and confirmed that the original line ended before the rival line began. Physical microphone recognition remains open.
 
+### Bandejas day clock and customer reputation
+
+Ordinary service, wave changes, inspection and the festival now share one two-minute day. The clock stays visible during purchases and price offers. Closing cancels a pending drag. A sale completed before the deadline keeps its credit and stops the clock for the recap.
+
+Spoiled goods upset the receiving customer and cost 20 reputation and one heart. The ticket stays open and the refusal is a hazard, so it does not grade the Spanish word. A walkout costs eight reputation. Lower reputation reduces sale proceeds, and every three consecutive clean sales restore five points. Compost pays for disposing of aging stock without upsetting a customer. The clock, the reputation meter and the customer reaction use on-screen text and the existing fresh and spoiled recordings. No new spoken text.
+
+Nineteen model checks passed, including exactly 120 game seconds, a drag interrupted by closing and a successful last sale before closing. Chromium and WebKit passed 180 interaction scenarios and 40 campaigns across all ten levels. Six offline preview checks completed a sale with browser input in portrait, landscape and desktop layouts. The standard bot reached 36/36 with three hearts in 82 seconds and reported no page errors. Physical-phone play remains open.
+
 ### Remaining historical upgrades · 21 December
 
-The closeout started with 28 partial implementation items. The changes above resolve 24 implementation items, counting equivalent requests under both original list numbers. Four remain. Pronunciation, timing acceptance and the final 55-game regression still apply to the updated collection.
+The closeout started with 28 partial implementation items. The changes above resolve 26 implementation items, counting equivalent requests under both original list numbers. Two remain. Pronunciation, timing acceptance and the final 55-game regression still apply to the updated collection.
 
 | Game | Partial items outstanding | Work outstanding |
 | --- | ---: | --- |
-| Bandejas | 2 | One two-minute day budget and a customer reputation consequence for spoiled goods |
 | Bloques | 2 | A signature technique for every piece and directional treasure excavation clues |
 
 Frases microphone recognition, Parejas sharing and Conecta multitouch are separate physical-phone checks. The Bandejas wrong-delivery life penalty follows the explicit learning contract and remains a recorded conflict with the earlier suggestion.

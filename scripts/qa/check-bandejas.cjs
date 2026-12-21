@@ -33,7 +33,20 @@ async function scenario({ level, mode }) {
   };
   const check = (b, msg) => {
     if (!b)
-      throw Error(level + " " + mode + " " + msg + " " + JSON.stringify(d()));
+      throw Error(
+        level +
+          " " +
+          mode +
+          " " +
+          msg +
+          " " +
+          JSON.stringify({
+            lives: c.lives,
+            wrong: c.wrong,
+            progress: c.progress,
+            scene: d(),
+          }),
+      );
   };
   g.setTransform(e.scale * e.dpr, 0, 0, e.scale * e.dpr, 0, 0);
   s.draw(g);
@@ -124,6 +137,7 @@ async function scenario({ level, mode }) {
     truck = 0,
     wedding = 0,
     recipes = 0;
+  const phaseTime = [];
   if (mode === "retry") {
     serve(0, 1);
     check(
@@ -157,8 +171,53 @@ async function scenario({ level, mode }) {
     }
   } else if (mode === "timeout") {
     until(() => c.lives < 3, 5400);
-    check(!c.wrong && c.lives === 2 && d().misses === 1, "deadline");
+    check(
+      !c.wrong && c.lives === 2 && d().misses === 1 && d().reputation === 92,
+      "customer walked out",
+    );
     snap("late");
+  } else if (mode === "quality") {
+    ready();
+    const spoiled = parcel(0);
+    const day = d().day;
+    spoiled.age = 1.05;
+    drag(spoiled, 120, 351);
+    check(
+      !c.progress && !c.wrong && c.lives === 2 && d().reputation === 80,
+      "rotten goods harm trust without grading the word",
+    );
+    check(
+      d().tickets[0].active &&
+        d().tickets[0].needs[0] === 1 &&
+        d().tickets[0].complained,
+      "same customer still needs the item",
+    );
+    snap("spoiled");
+    ready();
+    const compost = parcel(1);
+    compost.age = 0.82;
+    const before = d().cash;
+    drag(compost, 45, 503);
+    check(
+      d().cash === before + 2 &&
+        d().reputation === 80 &&
+        c.lives === 2 &&
+        !c.wrong,
+      "compost pays and protects reputation",
+    );
+    const receipts = d().cash;
+    serve(0, 0);
+    check(
+      c.progress === 1 && d().cash === receipts + 3 && d().day < day,
+      "lower trust changes the sale payout",
+    );
+    serve(1, 1);
+    serve(2, 2);
+    check(
+      c.progress === 3 && d().reputation === 85 && c.lives >= 2 && !c.wrong,
+      "clean sales recover trust without resetting the day",
+    );
+    snap("trust-recovered");
   } else if (mode === "routes") {
     const x = parcel(1).x;
     tap(45, 579);
@@ -215,6 +274,7 @@ async function scenario({ level, mode }) {
           continue;
         }
         phases |= 1 << a.phase;
+        if (!phaseTime[a.phase]) phaseTime[a.phase] = a.day;
         snap("phase" + a.phase);
         const i = a.tickets.findIndex((t, n) => n < 3 && t.active),
           t = a.tickets[i];
@@ -236,6 +296,11 @@ async function scenario({ level, mode }) {
           d().stats &&
           d().stars &&
           phases === 7 &&
+          120 > phaseTime[0] &&
+          phaseTime[0] > phaseTime[1] &&
+          phaseTime[1] > phaseTime[2] &&
+          phaseTime[2] > d().day &&
+          d().day > 0 &&
           d().buyers.slice().sort().join() ===
             d().singers.slice().sort().join() &&
           d().choir.length === d().favorites.length &&
@@ -252,6 +317,9 @@ async function scenario({ level, mode }) {
     level,
     mode,
     phases,
+    phaseTime,
+    day: d().day,
+    reputation: d().reputation,
     actions,
     truck,
     wedding,
@@ -285,7 +353,7 @@ async function scenario({ level, mode }) {
       });
       for (const mode of (
         process.env.MODES ||
-        "retry,return,routes,timeout,park,machine,run,packing"
+        "retry,return,routes,timeout,park,machine,quality,run,packing"
       ).split(",")) {
         for (let level = 1; level <= 10; level++) {
           const { shots, ...result } = await p.evaluate(scenario, {
