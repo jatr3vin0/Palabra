@@ -19,7 +19,7 @@ function load(file) {
       .readFileSync("src/quest/" + file + ".ts", "utf8")
       .replace(
         "dbg: () => ({",
-        "fixture:()=>({P,en,pal,shock,moveEnemy,launch,flip,team,rollShell,bump,points,spawn,movePlayer,race,hazards,steer,speak,regain,stepWave:i=>{phase=i-1;spawn()},enemies:()=>en,star:x=>star=x,rules:v=>rule=v,coins:i=>{bonus=20;coins=i},clock:n=>age=n,boost:n=>heat=n,weather:i=>{next=.3;hazard=i},last:()=>{answered=true},silent:()=>quiet=0,spend:()=>charges=0,ready:()=>{for(const e of en)e.delay=0},clear:()=>{for(const e of en)e.dead=true}}),dbg:()=>({",
+        "fixture:()=>({P,en,pal,layout,laneAt,deck,jump,drop,shock,moveEnemy,launch,flip,team,rollShell,bump,points,spawn,movePlayer,race,hazards,steer,speak,regain,stepWave:i=>{phase=i-1;spawn()},enemies:()=>en,star:x=>star=x,rules:v=>rule=v,coins:i=>{bonus=20;coins=i},clock:n=>age=n,boost:n=>heat=n,weather:i=>{next=.3;hazard=i},last:()=>{answered=true},silent:()=>quiet=0,spend:()=>charges=0,ready:()=>{for(const e of en)e.delay=0},clear:()=>{for(const e of en)e.dead=true}}),dbg:()=>({",
       ),
     {
       compilerOptions: {
@@ -39,6 +39,7 @@ mods["../spoken"] = load("spoken");
 mods["./scenery"] = { setPiece: () => noop };
 mods["./field"] = new Proxy({}, { get: () => noop });
 mods["./pipeArt"] = { beast: noop };
+mods["./pipeRoutes"] = load("games/pipeRoutes");
 mods["./horizons"] = { horizon: noop };
 mods["../draw"].txt = noop;
 mods["../draw"].card = noop;
@@ -550,4 +551,93 @@ test("six chapters advance without rewinding and deliver the promised species or
       ),
     );
   }
+});
+
+test("Every pipe course has a climbable opening, a landing and a deliberate drop", () => {
+  const signatures = new Set();
+  for (let level = 1; level <= 10; level++) {
+    const { P, layout, deck, laneAt, rules, movePlayer, jump, drop } =
+      start(level);
+    signatures.add(JSON.stringify([layout.mid, layout.high]));
+    rules(0);
+    for (const tier of [1, 2]) {
+      const spans = tier === 1 ? layout.mid : layout.high;
+      const lower = tier === 1 ? [[27, 693]] : layout.mid;
+      let climb;
+      for (const span of spans) {
+        for (const dir of [-1, 1]) {
+          const edge = span[dir > 0 ? 0 : 1];
+          const startX = edge - dir * 30;
+          if (
+            lower.some(([a, b]) => startX > a + 2 && startX < b - 2) &&
+            !laneAt(tier, startX)
+          )
+            climb = { startX, dir };
+        }
+      }
+      assert.ok(climb, level + " no opening to deck " + tier);
+      Object.assign(P, { x: climb.startX, y: deck(tier - 1), v: 0, vy: 0 });
+      jump();
+      for (let i = 0; i < 90 && P.y >= deck(tier) - 3; i++)
+        movePlayer(1 / 120, 0);
+      assert.ok(
+        P.y < deck(tier),
+        level + " insufficient climb to deck " + tier,
+      );
+      for (let i = 0; i < 29; i++) movePlayer(1 / 120, climb.dir);
+      for (let i = 0; i < 42 && P.vy !== 0; i++) movePlayer(1 / 120, 0);
+      assert.equal(P.y, deck(tier), level + " landing on deck " + tier);
+      assert.ok(drop());
+      movePlayer(1 / 120, 0);
+      assert.ok(P.y > deck(tier), level + " one-way drop through deck " + tier);
+    }
+  }
+  assert.equal(signatures.size, 10);
+});
+
+test("A natural high-platform flip pays the local reward exactly once on its named kick", () => {
+  const perks = new Set();
+  for (let level = 1; level <= 10; level++) {
+    const { P, en, layout, c, d, bump, launch, spend, ready } = start(level);
+    const perk = layout.reward;
+    perks.add(perk.badge);
+    spend();
+    ready();
+    const e = en[0];
+    P.x = (layout.high[0][0] + layout.high[0][1]) / 2;
+    Object.assign(e, { x: P.x, y: 553, tier: 2, armor: false, solid: true });
+    bump(2);
+    assert.ok(e.overhead && e.stun > 0, "high bump " + level);
+    launch(e);
+    assert.equal(c.progress, 1);
+    assert.equal(c.wrong, 0);
+    assert.equal(c.extraCoins, perk.coins);
+    assert.equal(d().charges, perk.charge);
+    assert.equal(d().bank, perk.bank);
+    assert.equal(d().heat, perk.heat);
+    if (perk.thaw) assert.equal(d().ice, 0);
+    assert.ok(d().shield);
+    launch(e);
+    assert.equal(c.progress, 1);
+    assert.equal(c.extraCoins, perk.coins);
+  }
+  assert.equal(perks.size, 10);
+});
+
+test("A shell crosses a split deck by falling instead of walking over its gap", () => {
+  const { en, layout, ready, moveEnemy } = start(2);
+  ready();
+  const shell = en[0];
+  Object.assign(shell, {
+    x: layout.mid[0][1] - 1,
+    y: 715,
+    tier: 1,
+    vx: 160,
+    vy: 0,
+  });
+  moveEnemy(shell, 1 / 60);
+  assert.equal(shell.tier, 0);
+  assert.ok(shell.y > 715);
+  for (let i = 0; i < 30; i++) moveEnemy(shell, 1 / 60);
+  assert.equal(shell.y, 877);
 });

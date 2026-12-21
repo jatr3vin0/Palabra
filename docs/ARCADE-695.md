@@ -937,6 +937,8 @@ Every solved span now opens a full-screen crossing. The pilgrim jumps between wa
 | 150 | 9 | Partial | Low gravity slows falls, darkness leaves eyes and essential word cards visible, and water lifts the kick line. Timed darkness breaks allow periodic visibility. |
 | 150 | 10 | Partial | A final kick can feed the side valve immediately. Hold up beneath the ledge to juggle up to three times while pipes rattle. Praise and points rise before the closing kick. |
 
+The new pipe courses have separate middle and upper layouts. The pilgrim can climb through a gap, strike the top deck from below and drop back to the channel. Enemies fall through openings and spawn at valves along the actual deck ends. The named high-route kick pays the course reward. The eight-coin race retains its own course and recorded calls.
+
 ## El Túnel de Palabras · `tunel`
 
 | Batch | Item | Initial finding | Current behavior and limits |

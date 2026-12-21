@@ -39,7 +39,7 @@ async function scenario({ level, mode }) {
   const box = canvas.getBoundingClientRect();
   canvas.setPointerCapture = () => {};
   function snap(id) {
-    if (![1, 6, 10].includes(level) || shots[id]) return;
+    if ((mode !== "routes" && ![1, 6, 10].includes(level)) || shots[id]) return;
     g.setTransform(e.scale * e.dpr, 0, 0, e.scale * e.dpr, 0, 0);
     s.draw(g);
     shots[id] = canvas.toDataURL("image/jpeg", 0.87).split(",")[1];
@@ -131,13 +131,29 @@ async function scenario({ level, mode }) {
       pad(stick, 0, 0, false);
     }
   }
+  function climbFromLeft() {
+    const edge = d().decks[1][0][0];
+    const ground = d().rule === 2 ? 868 : 914;
+    pad(stick, -1, 0);
+    until(() => d().x <= 27.1, 240);
+    pad(stick, 0, 0, false);
+    tick(4);
+    jump();
+    // Begin moving near the top so the pilot enters the side of the
+    // opening without hitting the underside.
+    until(() => d().y < ground - 74, 100);
+    pad(stick, 1, 0);
+    until(() => d().x >= edge + 8, 100);
+    pad(stick, 0, 0, false);
+    until(() => d().y === 752, 72);
+    check(d().x > edge, "land above the split");
+  }
   tick(15);
   snap("pipes");
   if (mode === "recovery") {
+    climbFromLeft();
     until(() => d().en.every((e) => e.delay <= 0), 680);
     const start = heard.length;
-    jump();
-    tick(10);
     tap(475, 306);
     const ordinary = () =>
       d().en.filter((e) => e.w !== d().target && e.marked && !e.dead);
@@ -145,16 +161,6 @@ async function scenario({ level, mode }) {
       ordinary().length >= 1 && ordinary().every((e) => e.stun > 4),
       "quake flips non-target foes",
     );
-    const standing = d().en;
-    const origin = d().x;
-    const away = (x) => Math.min(...standing.map((e) => Math.abs(x - e.x)));
-    if (away(origin) < 82) {
-      const safe = [65, 110, 170, 230, 300, 360, 420, 490, 550, 610, 655]
-        .filter((x) => away(x) >= 99)
-        .sort((a, b) => Math.abs(a - origin) - Math.abs(b - origin))[0];
-      check(safe !== undefined, "room to wait for countdown");
-      walk(safe);
-    }
     until(() => heard.slice(start).includes("¡Se levanta!"), 850);
     check(
       ordinary().every((e) => e.stun > 0 && e.stun <= 0.65),
@@ -225,7 +231,22 @@ async function scenario({ level, mode }) {
     check(!d().pal.on, "ally off");
     walk(455);
     check(d().x > 430, "joystick");
+  } else if (mode === "routes") {
+    climbFromLeft();
+    snap("middle-deck");
+    const stock = d().charges;
+    pad(stick, 0, 1);
+    tick(2);
+    pad(stick, 0, 0, false);
+    check(d().y > 752, "down drops through the deck");
+    check(
+      d().charges === stock && c.progress === 0 && c.wrong === 0,
+      "no debit or word credit",
+    );
   } else if (mode === "weather") {
+    // Dodge active ground hazards rather than treating one safe spot in
+    // the previous layout as permanent cover.
+    climbFromLeft();
     until(() => d().age > 6.45);
     snap("wave");
     until(() => d().age > 11.8);
@@ -262,7 +283,7 @@ async function scenario({ level, mode }) {
       );
       snap("kick");
       // Follow the kick with active play until the next wave.
-      for (let i = 0; i < 380 && d().phase === 1 && !c.over; i++) {
+      for (let i = 0; i < 480 && d().phase === 1 && !c.over; i++) {
         const a = d(),
           o = a.en
             .filter((x) => !x.dead)
@@ -274,7 +295,22 @@ async function scenario({ level, mode }) {
         const dx = o.x - a.x;
         if (o.delay <= 0 && !o.stun && a.charges && Math.abs(dx) < 146)
           tap(274, 313);
-        if (o.delay <= 0 && !o.stun && o.tier !== 2 && Math.abs(dx) < 70)
+        if ((a.y === 752 || a.y === 590) && o.y + 37 > a.y + 8) {
+          pad(stick, 0, 1);
+          pad(stick, 0, 0, false);
+        }
+        if (
+          o.delay <= 0 &&
+          !o.stun &&
+          o.tier !== 2 &&
+          Math.abs(dx) < 70 &&
+          (o.tier === 0
+            ? a.y > 840
+            : a.y > 840 &&
+              a.decks[1].some(
+                ([l, r]) => a.x >= l && a.x <= r && o.x >= l && o.x <= r,
+              ))
+        )
           jump();
         const dir = Math.sign(dx);
         if (Math.abs(dx) > 15) pad(stick, dir, 0);
@@ -317,7 +353,9 @@ async function scenario({ level, mode }) {
     const b = await lib.launch();
     try {
       const p = await b.newPage({
-          viewport: { width: 390, height: 844 },
+          viewport: process.env.WIDE
+            ? { width: 844, height: 390 }
+            : { width: 390, height: 844 },
           isMobile: true,
           hasTouch: true,
         }),

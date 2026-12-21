@@ -334,3 +334,6 @@ Clave de colores has ten keyed routes with distinct ward rhythms and rewards. Gr
 El Ahorcado Amable now requires a physical crossing after each solved word. Its ten courses combine stepped ledges, moving ferries, lifts and wind. A missed landing spends a heart and keeps the current span and its Spanish grade. Touch drag and keyboard steering both work in the browser checks.
 
 Pompas de luna resumes at a safe mooring after a physical hit. Targeting lines warn of shots, and the hazard banner names what cost the heart. The level-seven recovery regression covers 729 carrier orders. The original Spanish target and progress survive the hit.
+
+
+Tuberías y Tortugas now has ten playable deck layouts. Openings give access to the higher pipes and alter how shells fall. Each arena's high-plate maneuver earns a different perk when the player kicks the named shell in the channel. The spoken calls and coin race keep their original behavior. The next level-variety review starts with Cumbres de jade.

@@ -1,5 +1,6 @@
 import { T } from "../spoken";
 import { beast } from "./pipeArt";
+import { pipeFrame, pipeRoute } from "./pipeRoutes";
 import { horizon } from "./horizons";
 import { setPiece } from "./scenery";
 import { stageIndex, mission, onSurge, tier } from "./review";
@@ -31,6 +32,11 @@ export const tuberias: GameDef = mission({
       ground = 914,
       ledge = 752,
       high = 590;
+    const layout = pipeRoute(course);
+    const backdrop = pipeFrame(layout);
+    const groundLane = [[0, 720]] as const;
+    const coinLanes = [groundLane, [[93, 661]], [[255, 591]]] as const;
+    const waveLanes = [groundLane, layout.mid, layout.high] as const;
     const count = [
         "",
         T.tbOne,
@@ -60,6 +66,7 @@ export const tuberias: GameDef = mission({
       armor: boolean;
       stun: number;
       recoveryTurn: number;
+      overhead: boolean;
       delay: number;
       dead: boolean;
       angry: boolean;
@@ -102,6 +109,7 @@ export const tuberias: GameDef = mission({
       shockRadius = 0,
       star = -1,
       heat = 0,
+      perkTime = 0,
       ice = 0,
       gust = 0,
       wind = 1,
@@ -158,6 +166,18 @@ export const tuberias: GameDef = mission({
     const route = [90, 260, 445, 620, 500, 332, 165, 72],
       heights = [ground, ground, ledge, ledge, high, high, ledge, ground];
     const deck = (i: number) => (i === 0 ? ground : i === 1 ? ledge : high);
+    function laneAt(i: number, x: number) {
+      for (const span of waveLanes[i]) {
+        if (x >= span[0] && x <= span[1]) return span;
+      }
+      return undefined;
+    }
+    function mouth(i: number, sign: number) {
+      const spans = waveLanes[i];
+      const span = sign > 0 ? spans[0] : spans[spans.length - 1];
+      const inset = i === 2 ? 32 : 35;
+      return sign > 0 ? span[0] + inset : span[1] - inset;
+    }
     const floor = () => (rule === 2 ? ground - 46 : ground);
     function speak(s: string, weight = 1) {
       if (!s) return;
@@ -276,7 +296,7 @@ export const tuberias: GameDef = mission({
           w,
           kind: kind === 3 ? 0 : kind,
           marked: true,
-          x: sign > 0 ? 97 : 623,
+          x: mouth(1, sign),
           y: ledge - 37,
           vx: sign * (99 + rank * 12 + phase * 2),
           vy: 0,
@@ -287,6 +307,7 @@ export const tuberias: GameDef = mission({
           hop: 0,
           stun: 0,
           recoveryTurn: 0,
+          overhead: false,
           delay: lead + i * (rank >= 2 ? 0.81 : 1.08),
           dead: false,
           last: false,
@@ -300,7 +321,7 @@ export const tuberias: GameDef = mission({
           marked: false,
           kind: phase >= 4 || course >= 3 ? 3 : 0,
           armor: false,
-          x: 540,
+          x: mouth(2, -1) - 6,
           tier: 2,
           y: high - 37,
           vx: -130,
@@ -320,9 +341,13 @@ export const tuberias: GameDef = mission({
           // The lower valve lifts the arrival to its lane before contact is enabled.
           e.tier = 0;
           e.y = ground - 37;
-        } else if (e.marked && e.w.id !== rd.target.id && phase >= 3) {
+        } else if (
+          e.marked &&
+          phase >= 3 &&
+          (e.w.id !== rd.target.id || phase % 3 === course % 3)
+        ) {
           e.tier = 2;
-          e.x = e.sign > 0 ? 174 : 546;
+          e.x = mouth(2, e.sign);
           e.y = high - 37;
         }
       }
@@ -357,6 +382,7 @@ export const tuberias: GameDef = mission({
       if (e.kind === 3 && e.tier === 0) {
         e.tier = 1;
         e.y = ledge - 37;
+        if (!laneAt(1, e.x)) e.x = mouth(1, e.sign);
       }
     }
     function shock(cost: number, free = false) {
@@ -398,7 +424,7 @@ export const tuberias: GameDef = mission({
         pal.y = P.y - 66;
         speak(T.tbYou, 2);
       }
-      P.vy = bonus > 0 ? -850 : -767;
+      P.vy = bonus > 0 ? -850 : -846;
       ctx.sfx("jump");
     }
     function hurt(x: number, y: number) {
@@ -419,10 +445,11 @@ export const tuberias: GameDef = mission({
         ctx.answer(false, e.x, e.y, rd.target);
         P.inv = 2.5;
         e.stun = 0;
+        e.overhead = false;
         e.delay = 1.55;
         e.tier = 1;
         e.y = ledge - 37;
-        e.x = e.sign > 0 ? 97 : 623;
+        e.x = mouth(1, e.sign);
         e.vx = e.sign * Math.abs(e.vx);
         first = false;
         quiet = 1.65;
@@ -435,6 +462,18 @@ export const tuberias: GameDef = mission({
         ctx.answer(true, e.x, e.y, rd.target);
         shield = first;
         P.inv = Math.max(P.inv, 4.8);
+        if (e.overhead && !byPal) {
+          const perk = layout.reward;
+          ctx.extraCoins += perk.coins;
+          charges = Math.min(3, charges + perk.charge);
+          bank = Math.min(3, bank + perk.bank);
+          heat = Math.max(heat, perk.heat);
+          shield ||= perk.ward;
+          if (perk.thaw) ice = 0;
+          perkTime = 2.1;
+          ctx.sfx("good");
+          ctx.fx.burst(e.x, e.y - 24, layout.light, 68);
+        }
         if (phase % 3 === 0) star = clamp(e.x + P.face * 84, 65, 655);
         for (const o of en) o.marked = false;
         ctx.setPrompt({ es: "↔ " + T.tbChain, say: T.tbChain });
@@ -636,7 +675,7 @@ export const tuberias: GameDef = mission({
         ctx.fx.burst(e.x, e.y, "#aaf9ff", 14);
         if (rule === 5 && e.tier === 0) {
           e.tier = e.marked && !target(e) ? 2 : 1;
-          e.x = e.tier === 2 ? (e.sign === 1 ? 174 : 546) : e.x;
+          e.x = mouth(e.tier, e.sign);
           e.y = deck(e.tier) - 37;
         }
       }
@@ -656,7 +695,11 @@ export const tuberias: GameDef = mission({
         if (e.tier > 0) {
           e.vy += (rule === 1 ? 520 : 1820) * dt;
           e.y += e.vy * dt;
-          if (e.kind === 3 && e.y >= (e.tier === 1 ? floor() : ledge) - 37) {
+          if (
+            e.kind === 3 &&
+            (e.y >= floor() - 37 ||
+              (e.tier === 2 && e.y >= ledge - 37 && laneAt(1, e.x)))
+          ) {
             e.dead = true;
             points(800, e.x, e.y);
             ctx.fx.burst(e.x, e.y, "#ff7547", 43);
@@ -675,6 +718,7 @@ export const tuberias: GameDef = mission({
         }
         if (e.stun <= 0) {
           e.stun = 0;
+          e.overhead = false;
           e.vx = Math.sign(e.vx) * (e.last ? 310 : 184 + rank * 8);
           e.angry = true;
           e.flash = 0.56;
@@ -690,11 +734,15 @@ export const tuberias: GameDef = mission({
       if (e.kind === 4 && solid && !e.solid) speak(T.tbLaugh, 2);
       e.solid = solid;
       e.x += e.vx * dt;
-      const bound = e.tier === 2 ? 142 : 62;
-      if (e.tier > 0 && (e.x < bound || e.x > 720 - bound)) {
+      // An intact lower deck catches a fall. Through aligned gaps the shell
+      // keeps falling and lands in the channel.
+      if (e.tier > 0 && e.y >= deck(e.tier) - 37 && !laneAt(e.tier, e.x)) {
+        const spans = waveLanes[e.tier];
+        const outside = e.x < spans[0][0] || e.x > spans[spans.length - 1][1];
         e.tier--;
         e.vy = 0;
-        if (e.tier === 1) e.vx = Math.sign(360 - e.x) * Math.abs(e.vx);
+        if (outside && e.tier === 1)
+          e.vx = Math.sign(360 - e.x) * Math.abs(e.vx);
       }
       const base = (e.tier ? deck(e.tier) : floor()) - 37;
       if (e.y < base) {
@@ -705,8 +753,7 @@ export const tuberias: GameDef = mission({
         e.sign = e.x > 360 ? 1 : -1;
         if (rule === 5) e.sign *= -1;
         e.tier = rule === 5 ? 1 : 2;
-        e.x =
-          e.sign === 1 ? (e.tier === 2 ? 174 : 97) : e.tier === 2 ? 546 : 623;
+        e.x = mouth(e.tier, e.sign);
         e.y = deck(e.tier) - 37;
         e.vy = 0;
         e.vx = e.sign * Math.abs(e.vx);
@@ -714,7 +761,7 @@ export const tuberias: GameDef = mission({
         return;
       }
       if (
-        !e.tier &&
+        (e.tier === 0 || P.y <= ledge + 16) &&
         e.solid &&
         Math.abs(e.x - P.x) < 42 &&
         Math.abs(P.y - 37 - e.y + e.hop) < 60
@@ -728,14 +775,23 @@ export const tuberias: GameDef = mission({
         }
       }
     }
-    function bump() {
+    function bump(i = 1) {
+      const y = deck(i);
+      const plate = laneAt(i, P.x);
       P.vy = 105;
-      P.y = ledge + 88;
+      P.y = y + 88;
       ctx.sfx("tick");
-      ctx.fx.burst(P.x, ledge + 9, "#83f2ff", 12);
+      ctx.fx.burst(P.x, y + 9, layout.light, 12);
       for (const e of en) {
         if (!active(e) || Math.abs(e.x - P.x) > (heat > 0 ? 260 : 88)) continue;
-        if (e.stun && e.last && e.tier === 0 && cool <= 0 && juggles < 3) {
+        if (
+          i === 1 &&
+          e.stun &&
+          e.last &&
+          e.tier === 0 &&
+          cool <= 0 &&
+          juggles < 3
+        ) {
           e.vy = -420;
           if (e.stun < 2.4) e.recoveryTurn++;
           e.stun = Math.max(2.4, e.stun);
@@ -743,9 +799,21 @@ export const tuberias: GameDef = mission({
           speak(praise[juggles++], 3);
           points(350 * juggles, e.x, e.y - 60);
           anticipate = true;
-        } else if (!e.stun && (e.tier === 1 || (heat > 0 && e.tier === 2)))
+        } else if (
+          !e.stun &&
+          ((e.tier === i && laneAt(i, e.x) === plate) ||
+            (heat > 0 && e.tier > i))
+        ) {
           flip(e);
+          if (e.stun > 0 && i === 2 && e.marked) e.overhead = true;
+        }
       }
+    }
+    function drop() {
+      if (bonus || (P.y !== ledge && P.y !== high) || P.vy !== 0) return false;
+      P.y += 1;
+      P.vy = 145;
+      return true;
     }
     function movePlayer(dt: number, ax: number) {
       if (ride > 0) return;
@@ -775,15 +843,27 @@ export const tuberias: GameDef = mission({
             P.vy = 0;
             return;
           }
-      } else if (
-        P.vy < 0 &&
-        was >= ledge + 88 &&
-        P.y < ledge + 88 &&
-        P.x > 62 &&
-        P.x < 658 &&
-        !(fire > 0 && Math.abs(fire - P.x) < 142)
-      )
-        bump();
+      } else {
+        if (P.vy < 0 && !(fire > 0 && Math.abs(fire - P.x) < 142)) {
+          for (let i = 1; i <= 2; i++) {
+            const underside = deck(i) + 88;
+            if (was >= underside && P.y < underside && laneAt(i, P.x)) {
+              bump(i);
+              return;
+            }
+          }
+        }
+        if (P.vy >= 0) {
+          for (let i = 2; i >= 1; i--) {
+            const top = deck(i);
+            if (was <= top && P.y >= top && laneAt(i, P.x)) {
+              P.y = top;
+              P.vy = 0;
+              return;
+            }
+          }
+        }
+      }
       if (P.y >= (bonus ? ground : floor())) {
         P.y = bonus ? ground : floor();
         P.vy = 0;
@@ -849,6 +929,7 @@ export const tuberias: GameDef = mission({
           aim = e;
       if (!aim) return 0;
       const dx = aim.x - P.x;
+      if (P.y <= ledge && aim.y + 37 > P.y + 8) drop();
       if (aim.delay <= 0) {
         if (
           charges &&
@@ -860,10 +941,12 @@ export const tuberias: GameDef = mission({
           shock(1);
         if (
           !aim.stun &&
-          aim.tier === 1 &&
+          aim.tier > 0 &&
+          P.y > deck(aim.tier) + 88 &&
+          P.y < deck(aim.tier) + 230 &&
           Math.abs(dx) < 70 &&
-          P.x > 63 &&
-          P.x < 657
+          laneAt(aim.tier, P.x) === laneAt(aim.tier, aim.x) &&
+          laneAt(aim.tier, P.x)
         )
           jump();
         if (!aim.stun && !aim.tier && Math.abs(dx) < 106) jump();
@@ -930,6 +1013,7 @@ export const tuberias: GameDef = mission({
         shockAt -= dt;
         arc -= dt;
         cool -= dt;
+        perkTime -= dt;
         P.inv = Math.max(0, P.inv - dt);
         if (quiet <= 0 && queued && queueFor > 0) {
           ctx.say(queued);
@@ -1007,7 +1091,7 @@ export const tuberias: GameDef = mission({
           one = e;
           if (
             e.stun > 0 &&
-            !e.tier &&
+            e.tier === 0 &&
             Math.abs(P.x - e.x) < 46 &&
             Math.abs(P.y - 37 - e.y) < 49 &&
             cool <= 0 &&
@@ -1021,13 +1105,7 @@ export const tuberias: GameDef = mission({
           speak(T.tbLast, 3);
         }
         if (pick) {
-          if (
-            pick.last &&
-            ctx.held("up") &&
-            juggles < 3 &&
-            P.x > 62 &&
-            P.x < 658
-          )
+          if (pick.last && ctx.held("up") && juggles < 3 && laneAt(1, P.x))
             jump();
           else launch(pick);
         }
@@ -1048,7 +1126,7 @@ export const tuberias: GameDef = mission({
             buffer = 0;
           }
         }
-        if (d === "down" && fire < 0 && !warning && slideTime <= 0)
+        if (d === "down" && !drop() && fire < 0 && !warning && slideTime <= 0)
           shock(Math.min(3, charges));
       },
       act: jump,
@@ -1084,6 +1162,7 @@ export const tuberias: GameDef = mission({
       dbg: () => ({
         x: P.x,
         y: P.y,
+        decks: waveLanes,
         phase,
         chapter,
         waveLabel,
@@ -1121,7 +1200,9 @@ export const tuberias: GameDef = mission({
         scenery(g, ctx.t);
         horizon(g, ctx);
         const night = rule === 3 && !bonus && age % 5 < 3.7;
-        slab(g, 0, 350, 720, 650, night ? "#02071af2" : "#071633a8", 0);
+        slab(g, 0, 350, 720, 650, "#071633a8", 0);
+        if (backdrop && !bonus) g.drawImage(backdrop, 0, 365);
+        if (night) slab(g, 0, 450, 720, 474, "#02071aab", 0);
         if (chapter === 5 && !bonus) {
           const draft = gust > 0 ? wind * 19 : 6;
           for (let i = 0; i < 44; i++) {
@@ -1140,34 +1221,48 @@ export const tuberias: GameDef = mission({
         }
         surface = g;
         for (let i = 0; i <= 2; i++) {
-          const y = deck(i),
-            x = i === 0 ? 0 : bonus ? (i === 1 ? 93 : 255) : i === 1 ? 62 : 142,
-            w = i === 0 ? 720 : bonus ? (i === 1 ? 568 : 336) : 720 - 2 * x;
+          const y = deck(i);
+          const spans = (bonus ? coinLanes : waveLanes)[i];
           g.save();
           if (bonus && i && !bridge(i)) g.globalAlpha = 0.16;
-          slab(g, x, y, w, i ? 28 : 95, "#16203d", 8);
-          slab(
-            g,
-            x,
-            y,
-            w,
-            14,
-            ice > 0 && !bonus ? "#8de8ff" : course % 2 ? "#d78a42" : "#479e9d",
-            7,
-          );
-          line(
-            g,
-            x + 5,
-            y + 2,
-            x + w - 5,
-            y + 2,
-            ice > 0 ? "#ffffff" : "#d4efca",
-            3,
-          );
-          for (let j = x + 15; j < x + w; j += 48) {
-            oval(g, j, y + 18, 4, 4, "#7290b3");
-            if (ice > 0 && !bonus)
-              line(g, j, y + 7, j - 8, y + 26 + 9 * Math.sin(j), "#a7edff", 5);
+          for (const [x, end] of spans) {
+            const w = end - x;
+            slab(g, x, y, w, i ? 28 : 95, "#16203d", 8);
+            slab(
+              g,
+              x,
+              y,
+              w,
+              14,
+              ice > 0 && !bonus ? "#8de8ff" : layout.steel,
+              7,
+            );
+            line(
+              g,
+              x + 5,
+              y + 2,
+              end - 5,
+              y + 2,
+              ice > 0 ? "#ffffff" : layout.light,
+              3,
+            );
+            if (i) {
+              slab(g, x, y + 6, 10, 19, layout.steel, 3);
+              slab(g, end - 10, y + 6, 10, 19, layout.steel, 3);
+            }
+            for (let j = x + 15; j < end; j += 48) {
+              oval(g, j, y + 18, 4, 4, "#7290b3");
+              if (ice > 0 && !bonus)
+                line(
+                  g,
+                  j,
+                  y + 7,
+                  j - 8,
+                  y + 26 + 9 * Math.sin(j),
+                  "#a7edff",
+                  5,
+                );
+            }
           }
           g.restore();
         }
@@ -1210,6 +1305,7 @@ export const tuberias: GameDef = mission({
           runner(g, P.x, P.y, clock);
           return;
         }
+        label(layout.name, 360, 260, 18, layout.light);
         slab(g, 19, 276, 149, 78, slideTime > 0 ? "#266a78" : "#253753", 18);
         label(slideTime > 0 ? "Ride ↗" : "↗  " + T.tbJump, 94, 315, 21);
         for (let i = 1; i <= 3; i++) {
@@ -1246,7 +1342,10 @@ export const tuberias: GameDef = mission({
         );
         if (phase === 1 && age < 2.5)
           label("↑  Bump below    ·    ↔  Kick", 360, 409, 26, "#a5fdf8");
-        else if (prize) {
+        else if (perkTime > 0) {
+          slab(g, 145, 386, 430, 50, "#13324d", 14);
+          label(layout.reward.badge, 360, 410, 26, layout.light);
+        } else if (prize) {
           slab(g, 176, 389, 370, 62, "#13324d", 16);
           label("+1 POW    |    +3 monedas", 360, 420, 24, "#ffe39a");
         } else if (caption > 0) label(call, 360, 410, 27, "#fff6a3");
@@ -1264,18 +1363,7 @@ export const tuberias: GameDef = mission({
         for (let side = -1; side <= 1; side += 2) {
           for (let i = 0; i <= 2; i++) {
             const y = deck(i) - 38,
-              x =
-                side === 1
-                  ? i === 2
-                    ? 620
-                    : i === 1
-                      ? 691
-                      : 697
-                  : i === 2
-                    ? 100
-                    : i === 1
-                      ? 29
-                      : 23;
+              x = i ? mouth(i, -side) + side * 44 : side === 1 ? 697 : 23;
             let rattle = anticipate;
             for (const e of en)
               if (

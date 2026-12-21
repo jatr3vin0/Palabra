@@ -106,6 +106,8 @@ Any new spoken text (game `name`, `howto`, prompt strings) must go through the v
 
 **21 December · Pompas de luna**  Safe retry moorings, enemy fire warnings and a short-range guide fix. All 729 level-seven carrier orders now clear in the model. See [the review report](REVIEW-A-GAMES-REPORT.md) for browser coverage.
 
+**21 December · Tuberías y Tortugas**  Ten pipe maps now route players and enemies through different deck openings. Flip and kick the named shell to earn a local bonus. See [the review report](REVIEW-A-GAMES-REPORT.md) for touch, audio and campaign checks.
+
 [Arcade regression](ARCADE-REGRESSION.md) · All 55 games checked through stage ten on games-b-review. Includes independent control and recovery tests, Spanish pack stress tests and scope limits.
 
 [Historical upgrade review](ARCADE-695.md) · All 695 items indexed across 55 games. [Checks, adaptations and outstanding physical phone review](REVIEW-A-GAMES-REPORT.md).
