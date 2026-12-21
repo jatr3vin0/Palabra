@@ -1601,3 +1601,11 @@ Invasores now projects a countershot's landing lane on the floor and uses the sa
 The game radio holds its queue until a fallback recording or device voice finishes. The queue test triggers a missing clip, starts a lesson and an auxiliary call while it is speaking, and checks that the lesson gets the next slot without overlap.
 
 Barriles's “¡Ahora abajo!” and Columnas's “Hielo, agua” reuse the same two phrases and asset keys. Their audio was rebuilt from independently verified vocabulary recordings. Both replacements transcribed as the intended phrases at 88%, 100% and 108% speed. There are no new spoken lines. Human listening, phrase deliveries in live play and the other flagged recordings remain open.
+
+### Rendering audit · 21 December
+
+Tile bevels and award effects now reuse their canvas gradients. Rotation and translation preserve the mobile drawing aspect, so flashes, fragments and labels can reuse it through nested transforms. The audit compares the previous preview with the updated canvas under the same eight-burst load. Across 550 landscape WebKit stages and eight sampled paints each, linear gradient calls fell from 102,880 to 11,088, radial gradient calls from 35,360 to 160, and transform reads from 1,814,024 to 429,912.
+
+The transform fixture compared rotated draws at three aspect ratios and matched every pixel in Chromium and WebKit. Four full-scene comparisons captured failure feedback in Cápsulas and overlapping bursts in Bloques. Two screenshots were pixel-identical and two differed by one pixel each. Each of the 55 final boss encounters reached phase three in landscape WebKit. All 660 frame intervals sampled there were at or below 20 ms. This audit measures shared paint work and short browser frame samples. Sustained frame rate and touch responsiveness on an iPhone remain open.
+
+Use the frame-budget audit with MODE=paint to count allocations from the canvas APIs. The default mode measures animation-frame intervals during play. PROFILE=landscape selects phone-sized WebKit. Use PHASE=final LEVELS=10 to sample the third phase of each final boss. [Frame-budget audit](../scripts/qa/audit-frame-budget.cjs)

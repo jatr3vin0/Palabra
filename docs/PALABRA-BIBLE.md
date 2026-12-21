@@ -326,3 +326,5 @@ Burbujas gives armored anchors a quieter, breathy Otra vez cue on the first crac
 Conecta now uses the full spelling width in every town. The 9×9 finale has eight circuits and a single bridge whose upper deck folds after the named cable passes. All 256 possible width combinations in the finale retain a constructive solution.
 
 The [historical closeout](REVIEW-A-GAMES-REPORT.md) records all 28 tracked implementation items. The [pilgrimage audit](PILGRIMAGE-BOSSES.md) records the new guardian attack and shape tests. Physical phone play, voice listening and the owner's acceptance remain open.
+
+The canvas uses cached paints for tile highlights, explosion glows and reward ribbons. The mobile projection reuses the aspect calculation within a drawing state. See the [rendering audit](REVIEW-A-GAMES-REPORT.md) for measured coverage and remaining device checks.

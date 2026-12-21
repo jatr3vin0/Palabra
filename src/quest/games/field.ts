@@ -2,6 +2,8 @@ import { backdrop, rr } from "../draw";
 import type { GameCtx, GameDef, Scene, Pt, Round } from "../engine";
 export type G = CanvasRenderingContext2D;
 export const tau = Math.PI * 2;
+const slabShines = new WeakMap<G, CanvasGradient>();
+const solidPaint = /^#[0-9a-f]{6}$/i;
 export function oval(g: G, x: number, y: number, w: number, h: number, color: string) {
   g.fillStyle = color;
   g.beginPath();
@@ -13,15 +15,23 @@ export function slab(g: G, x: number, y: number, w: number, h: number, color: st
   rr(g, x, y, w, h, r);
   g.fill();
   // Catch light along the top of raised controls and tiles. Leave translucent overlays flat.
-  if (r >= 6 && w >= 44 && h >= 28 && h < 175 && /^#[0-9a-f]{6}$/i.test(color)) {
-    const shine = g.createLinearGradient(0, y, 0, y + h);
-    shine.addColorStop(0, "#ffffff38");
-    shine.addColorStop(0.09, "#ffffff15");
-    shine.addColorStop(0.54, "#ffffff00");
-    shine.addColorStop(1, "#03092545");
+  if (r >= 6 && w >= 44 && h >= 28 && h < 175 && solidPaint.test(color)) {
+    let shine = slabShines.get(g);
+    if (!shine) {
+      shine = g.createLinearGradient(0, 0, 0, 1);
+      shine.addColorStop(0, "#ffffff38");
+      shine.addColorStop(0.09, "#ffffff15");
+      shine.addColorStop(0.54, "#ffffff00");
+      shine.addColorStop(1, "#03092545");
+      slabShines.set(g, shine);
+    }
+    // The tile path is already in place. Scale only the gradient to its height.
+    g.save();
+    g.translate(0, y);
+    g.scale(1, h);
     g.fillStyle = shine;
     g.fill();
-    g.fillStyle = color;
+    g.restore();
   }
 }
 // Keep labels at full contrast while the player can still see under the pad.

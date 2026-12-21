@@ -30,6 +30,50 @@ type Coach = {
 };
 const states = new WeakMap<GameCtx, Coach>();
 const colors = { gain: "#71ffbe", loss: "#ff9385", guard: "#ffce60", guide: "#8aeaff", blast: "#ffb742" };
+const warmFragments = ["#ff542e", "#ffbc39", "#fff4b7"];
+const coolFragments = {
+  gain: ["#ffffff", colors.gain, "#ffd861"],
+  guard: ["#ffffff", colors.guard, "#ffd861"],
+  guide: ["#ffffff", colors.guide, "#ffd861"],
+};
+const fragmentMotion = Array.from({ length: 28 }, (_, i) => ({
+  angle: i * 2.4,
+  dx: Math.cos(i * 2.4),
+  dy: Math.sin(i * 2.4),
+}));
+const glows = new WeakMap<G, Partial<Record<Tone, CanvasGradient>>>();
+const ribbons = new WeakMap<G, [CanvasGradient, CanvasGradient]>();
+function glowFor(g: G, tone: Tone, hot: boolean) {
+  let gradients = glows.get(g);
+  if (!gradients) {
+    gradients = {};
+    glows.set(g, gradients);
+  }
+  let glow = gradients[tone];
+  if (!glow) {
+    glow = g.createRadialGradient(0, 0, 0, 0, 0, 1);
+    glow.addColorStop(0, hot ? "#fff4cbcc" : "#cdfff588");
+    glow.addColorStop(0.38, hot ? "#ff611680" : colors[tone] + "48");
+    glow.addColorStop(1, colors[tone] + "00");
+    gradients[tone] = glow;
+  }
+  return glow;
+}
+function ribbonFill(g: G, gold: boolean) {
+  let fills = ribbons.get(g);
+  if (!fills) {
+    const make = (middle: string) => {
+      const fill = g.createLinearGradient(-245, 0, 245, 0);
+      fill.addColorStop(0, "#100b32dd");
+      fill.addColorStop(0.5, middle);
+      fill.addColorStop(1, "#100b32dd");
+      return fill;
+    };
+    fills = [make("#0c5265"), make("#914008")];
+    ribbons.set(g, fills);
+  }
+  return fills[gold ? 1 : 0];
+}
 export function powerName(c: GameCtx, name: string) {
   const s = states.get(c);
   if (s?.prize) s.prize.name = name;
@@ -62,12 +106,10 @@ export function effect(c: GameCtx, tone: Tone, x: number, y: number, message = "
   if (message && !(s.card?.tone === "loss" && s.card.left > 1 && tone !== "loss"))
     s.card = { tone, message, left: tone === "loss" ? 2.6 : 2.1 };
 }
-function drawWave(g: G, w: Wave, reduced: boolean) {
+function drawWave(g: G, w: Wave, reduced: boolean, ratio: number) {
   const { tone, x, y } = w,
     hot = tone === "loss" || tone === "blast",
     f = w.age / 0.75;
-  const m = g.getTransform(),
-    ratio = m.d / m.a;
   g.save();
   g.translate(x, y);
   g.scale(ratio, 1);
@@ -76,23 +118,20 @@ function drawWave(g: G, w: Wave, reduced: boolean) {
   if (!reduced) {
     g.save();
     g.globalCompositeOperation = "lighter";
-    const glow = g.createRadialGradient(0, 0, 0, 0, 0, radius);
-    glow.addColorStop(0, hot ? "#fff4cbcc" : "#cdfff588");
-    glow.addColorStop(0.38, hot ? "#ff611680" : colors[tone] + "48");
-    glow.addColorStop(1, colors[tone] + "00");
-    g.fillStyle = glow;
+    g.scale(radius, radius);
+    g.fillStyle = glowFor(g, tone, hot);
     g.globalAlpha *= (1 - f) ** 3;
-    g.fillRect(-radius, -radius, radius * 2, radius * 2);
+    g.fillRect(-1, -1, 2, 2);
     g.restore();
     // Fragments travel outwards, slow, then fall. Keep the centre clear for aiming.
-    const palette = hot ? ["#ff542e", "#ffbc39", "#fff4b7"] : ["#ffffff", colors[tone], "#ffd861"];
-    for (let j = 0; j < 28; j++) {
-      const a = j * 2.4,
+    const palette = hot ? warmFragments : coolFragments[tone];
+    for (let j = 0; j < fragmentMotion.length; j++) {
+      const fragment = fragmentMotion[j],
         dist = radius * (0.46 + (j % 7) * 0.119),
         size = (1 - f) * (5 + (j % 8));
       g.save();
-      g.translate(Math.cos(a) * dist, Math.sin(a) * dist + (hot ? 107 : -58) * f * f);
-      g.rotate(a + (j % 3 === 0 ? f * 6 : 0));
+      g.translate(fragment.dx * dist, fragment.dy * dist + (hot ? 107 : -58) * f * f);
+      g.rotate(fragment.angle + (j % 3 === 0 ? f * 6 : 0));
       g.fillStyle = palette[j % 3];
       if (hot && j % 3 === 0) {
         g.beginPath();
@@ -151,22 +190,21 @@ function drawWave(g: G, w: Wave, reduced: boolean) {
   g.restore();
 }
 // A short, non-interactive reward ribbon. Its position is independent of the contact point.
-function ribbon(g: G, s: Coach, reduced: boolean) {
+function ribbon(g: G, s: Coach, reduced: boolean, ratio: number) {
   const prize = s.prize;
   if (!prize) return;
   const t = prize.age,
     gold = s.chain >= 3;
-  const ink = gold ? "#ffe379" : "#79ffea",
-    m = g.getTransform();
+  const ink = gold ? "#ffe379" : "#79ffea";
   const pop = reduced ? 1 : 1 + 0.16 * Math.sin(Math.min(1, t * 3.8) * Math.PI);
   g.save();
   g.translate(360, prize.at);
   if (prize.compact) g.scale(0.53,0.53);
   if (!reduced && t < 0.85) {
     g.save();
-    g.scale(m.d / m.a, 1);
+    g.scale(ratio, 1);
     g.globalAlpha = 0.95 * (1 - t / 0.85);
-    for (const side of [-1, 1]) {
+    for (let side = -1; side <= 1; side += 2) {
       g.save();
       g.scale(side, 1);
       for (let j = 0; j < 7; j++) {
@@ -179,19 +217,15 @@ function ribbon(g: G, s: Coach, reduced: boolean) {
     }
     g.restore();
   }
-  g.scale((m.d / m.a) * pop, pop);
+  g.scale(ratio * pop, pop);
   g.globalAlpha = Math.min(1, (1.8 - t) * 4);
-  const fill = g.createLinearGradient(-245, 0, 245, 0);
-  fill.addColorStop(0, "#100b32dd");
-  fill.addColorStop(0.5, gold ? "#914008" : "#0c5265");
-  fill.addColorStop(1, "#100b32dd");
   g.beginPath();
   g.moveTo(-253, -37);
   g.lineTo(253, -37);
   g.lineTo(224, 37);
   g.lineTo(-224, 37);
   g.closePath();
-  g.fillStyle = fill;
+  g.fillStyle = ribbonFill(g, gold);
   g.fill();
   g.lineWidth = 4;
   g.strokeStyle = ink;
@@ -222,13 +256,13 @@ function ribbon(g: G, s: Coach, reduced: boolean) {
   g.restore();
 }
 function paint(g: G, s: Coach, reduced: boolean) {
-  for (const w of s.waves) drawWave(g, w, reduced);
-  ribbon(g, s, reduced);
+  const m = g.getTransform(),
+    ratio = m.d / m.a;
+  for (const w of s.waves) drawWave(g, w, reduced, ratio);
+  ribbon(g, s, reduced, ratio);
   const card = s.card;
   if (!card) return;
   g.save();
-  const m = g.getTransform(),
-    ratio = m.d / m.a;
   g.translate(s.standalone ? 338 : 360, s.compact ? 170 : 197);
   g.scale(Math.min(1, ratio * 1.25), s.compact ? 0.76 : 1);
   g.globalAlpha = Math.min(1, card.left * 4);
@@ -482,8 +516,8 @@ export function guided<S extends PanelScene>(
   c.fx.popup = (x, y, text, color) => {
     if (!resolving || text.includes("⛑")) popup.call(c.fx, x, y, text, color);
   };
-  let surface: G | undefined;
-  if (mobile()) c.fx.draw = (g) => drawFx.call(c.fx, (surface ??= drawingSurface(g)));
+  let surface: ReturnType<typeof drawingSurface> | undefined;
+  if (mobile()) c.fx.draw = (g) => drawFx.call(c.fx, (surface ??= drawingSurface(g)).frame());
   c.fx.burst = (x, y, color, n) => {
     burst.call(c.fx, x, y, color, n);
     if ((n ?? 16) >= 9 && /^#(ff[3456789ab]|f[8653][0-9a-f])/i.test(color ?? "") && color !== "#ff6b6b")

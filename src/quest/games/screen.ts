@@ -6,9 +6,13 @@ type G = CanvasRenderingContext2D;
 // from the board so a wider letter key never stretches its letter.
 export function drawingSurface(g: G) {
   const bound = new Map<PropertyKey, unknown>();
+  const proportions: number[] = [];
+  let cached = NaN;
   function proportion() {
+    if (!Number.isNaN(cached)) return cached;
     const m = g.getTransform();
-    return Math.hypot(m.a, m.c) / Math.max(0.0001, Math.hypot(m.b, m.d));
+    cached = Math.hypot(m.a, m.c) / Math.max(0.0001, Math.hypot(m.b, m.d));
+    return cached;
   }
   function text(method: "strokeText" | "fillText", t: string, x: number, y: number, max?: number) {
     const q = proportion();
@@ -35,9 +39,10 @@ export function drawingSurface(g: G) {
           y = a[2] + a[4] / 2;
         const f = q > 1 ? Math.min(1.32, Math.sqrt(q)) : Math.max(0.83, q);
         g.save();
-        g.translate(x, y);
-        const n = g.getTransform();
-        g.setTransform((m.a * f) / q, m.b * f, (m.c * f) / q, m.d * f, n.e, n.f);
+        g.setTransform(
+          (m.a * f) / q, m.b * f, (m.c * f) / q, m.d * f,
+          m.e + m.a * x + m.c * y, m.f + m.b * x + m.d * y,
+        );
         g.drawImage(a[0], -a[3] / 2, -a[4] / 2, a[3], a[4]);
         g.restore();
         return;
@@ -47,30 +52,62 @@ export function drawingSurface(g: G) {
   }
   function arc(x: number, y: number, r: number, a: number, b: number, ccw = false) {
     // Preserve the silhouette of circular pickups and score rings.
-    const q = proportion();
-    if (r <= 95 && q > 1.3) g.ellipse(x, y, (r * 1.25) / q, r * 1.25, 0, a, b, ccw);
+    const q = r <= 95 ? proportion() : 1;
+    if (q > 1.3) g.ellipse(x, y, (r * 1.25) / q, r * 1.25, 0, a, b, ccw);
     else g.arc(x, y, r, a, b, ccw);
   }
   // Both passes of an outlined label must have exactly the same anchor and scale.
   const fill = text.bind(null, "fillText");
   const stroke = text.bind(null, "strokeText");
+  function save() {
+    proportions.push(cached);
+    g.save();
+  }
+  function restore() {
+    g.restore();
+    cached = proportions.pop() ?? NaN;
+  }
+  function scale(x: number, y: number) {
+    cached = NaN;
+    g.scale(x, y);
+  }
   // Correct labels and sprite stamps. Paths, platforms and hit regions
   // share the same projection, including when a game has its own scrolling camera.
-  return new Proxy(g, {
+  const view = new Proxy(g, {
     get(target, k) {
       if (k === "arc") return arc;
       if (k === "fillText") return fill;
       if (k === "strokeText") return stroke;
       if (k === "drawImage") return image;
+      if (k === "save") return save;
+      if (k === "restore") return restore;
+      if (k === "scale") return scale;
       if (bound.has(k)) return bound.get(k);
       const v = Reflect.get(target, k, target);
       if (typeof v !== "function") return v;
-      const method = v.bind(target);
+      // Rotation preserves both row lengths used for the proportions.
+      // Translation also leaves them unchanged.
+      const method = k === "transform" ||
+        k === "resetTransform" || k === "setTransform" || k === "reset"
+        ? (...args: unknown[]) => {
+            cached = NaN;
+            if (k === "reset") proportions.length = 0;
+            return Reflect.apply(v, target, args);
+          }
+        : v.bind(target);
       bound.set(k, method);
       return method;
     },
     set: (target, k, value) => Reflect.set(target, k, value, target),
   });
+  return {
+    frame() {
+      cached = NaN;
+      proportions.length = 0;
+      proportion();
+      return view;
+    },
+  };
 }
 
 export function mobile() {
@@ -86,7 +123,8 @@ export function screen<S extends Scene>(scene: S): S {
   if (!mobile()) return scene;
   const draw = scene.draw,
     dispose = scene.destroy;
-  let surface: G | undefined, frame: HTMLElement | undefined, cleanup: (() => void) | undefined;
+  let surface: ReturnType<typeof drawingSurface> | undefined;
+  let frame: HTMLElement | undefined, cleanup: (() => void) | undefined;
   let scaleX = 1,
     scaleY = 1;
   function attach(canvas: HTMLCanvasElement) {
@@ -153,7 +191,7 @@ export function screen<S extends Scene>(scene: S): S {
     if (g.canvas.height !== h) g.canvas.height = h;
     g.setTransform(m.a * scaleX, 0, 0, m.d * scaleY, 0, 0);
     surface ??= drawingSurface(g);
-    draw(surface);
+    draw(surface.frame());
   };
   scene.destroy = () => {
     cleanup?.();
