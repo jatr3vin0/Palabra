@@ -1,4 +1,5 @@
-import { horizon, tone } from "./horizons";
+import { horizon } from "./horizons";
+import { drawVaultPost, vaultLayout, vaultRoutes } from "./vaultRoutes";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
@@ -21,6 +22,8 @@ const N = 81,
   X = (p: number) => 72 + 72 * (p % 9),
   Y = (p: number) => 257 + 72 * Math.floor(p / 9);
 const dirs: Dir[] = ["left", "up", "down", "right"];
+const offsets = [-1, -9, 9, 1];
+const actions = ["←", "↑", "↓", "→", "✦"];
 function adj(p: number, d: number) {
   if (
     d < 0 ||
@@ -31,7 +34,7 @@ function adj(p: number, d: number) {
     (d === 2 && p >= 72)
   )
     return -1;
-  return p + [-1, -9, 9, 1][d];
+  return p + offsets[d];
 }
 type Seed = {
   pos: number;
@@ -82,12 +85,19 @@ export function vault(c: GameCtx, radio = false) {
     hits = 0,
     linked = 0;
   const stages = 2;
+  const route = vaultRoutes[(level - 1) % vaultRoutes.length];
+  let caches: number[][] = [],
+    favor = false,
+    favorFlash = 0,
+    daze = 0,
+    holdClock = 0;
   let call: Round | undefined,
     tool = 0,
     slots: number[] = [],
     wait = 0,
     protect = false,
-    flash = 0;
+    flash = 0,
+    missed = -1;
   const numbers = [
     "",
     T.chargeOne,
@@ -119,30 +129,54 @@ export function vault(c: GameCtx, radio = false) {
         stage < stages)
     )
       return;
-    slots = tool === 0 ? [2, 18] : tool === 1 ? [24, 56] : [58, 22];
+    slots = caches[tool % caches.length];
     if (
       slots.some((i) => Math.abs(X(pos) - X(i)) + Math.abs(Y(pos) - Y(i)) < 130)
     )
       return;
     call = c.round(2);
   }
+  function grantFavor() {
+    if (favor) return;
+    favor = true;
+    favorFlash = 2.4;
+    const reward = route.favor;
+    left += reward.time ?? 0;
+    range = Math.min(4, range + (reward.range ?? 0));
+    capacity = Math.min(4, capacity + (reward.capacity ?? 0));
+    c.extraCoins += reward.coins ?? 0;
+    daze = reward.daze ?? 0;
+    holdClock = reward.hold ?? 0;
+    remote ||= !!reward.remote;
+    glove ||= !!reward.glove;
+    c.fx.burst(X(pos), Y(pos), route.accent, 60);
+    c.fx.popup(X(pos), Y(pos) - 42, reward.label, route.accent);
+    c.sfx("win");
+  }
   function collect() {
     if (!call) return;
     const i = slots.indexOf(pos);
-    if (i < 0) return;
+    if (i < 0 || pos === missed) return;
     const w = call.target,
       ok = w === call.options[i];
     c.answer(ok, X(pos), Y(pos), undefined, true);
     c.setPrompt({ es: w.es, en: w.en, emoji: w.emoji, say: w.es });
     protect = ok;
-    if (ok) capacity = Math.min(4, capacity + 1);
-    if (ok) {
-      kick = true;
-      left += 9;
-      c.fx.burst(X(pos), Y(pos), "#8af8fb", 12);
+    if (!ok) {
+      missed = pos;
+      blink = Math.max(blink, 1.35);
+      perfect = false;
+      c.fx.burst(X(pos), Y(pos), "#ff796c", 32);
+      return;
     }
+    capacity = Math.min(4, capacity + 1);
+    kick = true;
+    left += 9;
+    c.fx.burst(X(pos), Y(pos), "#8af8fb", 12);
+    grantFavor();
     call = undefined;
-    if (ok) tool++;
+    missed = -1;
+    tool++;
     wait = 3;
   }
   function setup() {
@@ -152,40 +186,26 @@ export function vault(c: GameCtx, radio = false) {
     perfect = true;
     trail.length = 0;
     call = undefined;
+    missed = -1;
     tool = 0;
     wait = 0;
     protect = false;
     pos = prev = 0;
-    deliver();
+    favor = false;
+    favorFlash = daze = holdClock = 0;
     walk = 0;
     hold = tap = -1;
     blink = 1.4;
     left = 62;
     range = 2;
     capacity = 1;
-    wall.fill(0);
+    const plan = vaultLayout(level, stage, wall);
+    exit = plan.exit;
+    caches = plan.caches;
     prize.fill(0);
     glow.fill(0);
     masks.length = seeds.length = 0;
-    exit = (stage + level) % 2 ? 72 : 80;
-    for (let p = 0; p < N; p++) {
-      const x = p % 9,
-        r = Math.floor(p / 9);
-      if (x % 2 && r % 2) wall[p] = 1;
-      else if (
-        p > 10 &&
-        x > 0 &&
-        x < 8 &&
-        (p * 31 + stage * 13 + level * 7 + r * 5) % 11 < 3
-      )
-        wall[p] = 2;
-    }
-    for (const p of [3, 27, exit, 42]) wall[p] = 2;
-    for (const p of [
-      11, 19, 20, 21, 22, 23, 24, 25, 55, 56, 57, 58, 59, 60, 61, 29, 38, 47,
-      33, 51,
-    ])
-      wall[p] = 0;
+    deliver();
     prize[3] = 1;
     wall[42] = 2;
     prize[42] = 3;
@@ -193,14 +213,15 @@ export function vault(c: GameCtx, radio = false) {
     prize[27] = 2;
     wall[36] = 2;
     wall[40] = 2;
-    const start = [8, exit === 80 ? 72 : 80, 44, 56];
+    const firstGuard = [26, 35, 17][(level + stage - 2) % 3];
+    const start = [firstGuard, exit === 80 ? 72 : 80, 44, 56];
     for (let i = 0; i < 2 + Number(stage === 2) + Number(level >= 6); i++) {
       const p = start[i];
       wall[p] = 0;
       masks.push({
         pos: p,
         prev: p,
-        delay: 1 + i * 0.5,
+        delay: (stage === 1 ? 2.3 : 1.8) + i * 0.45,
         slide: 0,
         kind: i % 3,
         gone: false,
@@ -262,6 +283,7 @@ export function vault(c: GameCtx, radio = false) {
       if (radio) c.say(numbers[Math.min(10, n)]);
     }
     a.wait = -1;
+    c.fx.burst(X(a.pos), Y(a.pos), route.accent, 30);
     rays(a.pos, a.size, (i) => {
       glow[i] = 0.48;
       if (wall[i] === 2) {
@@ -351,6 +373,7 @@ export function vault(c: GameCtx, radio = false) {
     trail.length = Math.min(6, trail.length);
     prev = pos;
     pos = t;
+    if (pos !== missed) missed = -1;
     walk = 0.168;
   }
   function update(dt: number) {
@@ -360,6 +383,8 @@ export function vault(c: GameCtx, radio = false) {
     blink -= dt;
     wait -= dt;
     flash -= dt;
+    favorFlash -= dt;
+    daze -= dt;
     if (clear) {
       clear -= dt;
       if (clear <= 0) {
@@ -381,7 +406,8 @@ export function vault(c: GameCtx, radio = false) {
       }
       return;
     }
-    left -= dt;
+    if (holdClock > 0) holdClock -= dt;
+    else left -= dt;
     if (left <= ringStep && ringStep > 0) {
       if (radio) c.say(numbers[ringStep]);
       // Sweep the perimeter from opposite corners, keeping the door, spawn and orders reachable.
@@ -471,6 +497,7 @@ export function vault(c: GameCtx, radio = false) {
         continue;
       }
       a.slide = Math.max(0, a.slide - dt * 3.6);
+      if (daze > 0) continue;
       a.delay -= dt;
       if (a.delay <= 0) {
         paths(a.pos);
@@ -565,15 +592,13 @@ export function vault(c: GameCtx, radio = false) {
     for (let i = 0; i < N; i++) {
       const x = X(i),
         y = Y(i);
-      slab(g, x - 35, y - 35, 70, 70, i % 2 ? tone(c, 3) : "#10102a80", 8);
+      slab(g, x - 35, y - 35, 70, 70, i % 2 ? route.floor : "#10102a80", 8);
       if (wall[i] === 1) {
-        slab(g, x - 33, y - 34, 66, 69, "#555b89");
-        slab(g, x - 30, y - 32, 60, 51, "#8491bf");
-        slab(g, x - 17, y - 21, 34, 26, "#59648f");
+        drawVaultPost(g, x, y, route, level);
       } else if (wall[i] === 2) {
         slab(g, x - 33, y - 33, 66, 66, "#bc7347");
         slab(g, x - 26, y - 26, 52, 52, "#763947");
-        for (const k of [-1, 1])
+        for (let k = -1; k <= 1; k += 2)
           line(g, x - 23, y + k * 23, x + 23, y - k * 23, "#eea955", 9);
         if (i === exit) {
           ring(g, x, y, 30, "#ffea87");
@@ -582,7 +607,7 @@ export function vault(c: GameCtx, radio = false) {
         } else if (prize[i])
           label(
             g,
-            prize[i] === 3 ? "aquí" : prize[i] === 1 ? "📦" : "🛢️",
+            prize[i] === 3 ? "aquí" : prize[i] === 1 ? "✦" : "◈",
             x,
             y,
             21,
@@ -610,7 +635,7 @@ export function vault(c: GameCtx, radio = false) {
       } else if (prize[i])
         label(
           g,
-          prize[i] === 3 ? "📡" : prize[i] === 1 ? "🔥 fuego" : "💣 bomba",
+          prize[i] === 3 ? "◈" : prize[i] === 1 ? "✦ fuego" : "✷ bomba",
           x,
           y,
           14,
@@ -648,7 +673,9 @@ export function vault(c: GameCtx, radio = false) {
       if (a.kind === 2) label(g, T.followsV, x, y - 34, 17);
       oval(g, x, y, 30, 27, a.kind ? "#ee9841" : "#cb508b");
       slab(g, x - 25, y - 12, 50, 21, "#40224e");
-      for (const k of [-1, 1]) oval(g, x + k * 10, y - 2, 6, 7, "#ffefa7");
+      for (let k = -1; k <= 1; k += 2)
+        oval(g, x + k * 10, y - 2, 6, 7, "#ffefa7");
+      if (daze > 0) ring(g, x, y, 34, "#91efff");
     }
     if (!retry) {
       const x = X(pos) + ((X(prev) - X(pos)) * walk) / 0.168,
@@ -684,15 +711,24 @@ export function vault(c: GameCtx, radio = false) {
     );
     label(
       g,
-      Math.ceil(left) + " s",
+      (holdClock > 0 ? "Ⅱ " : "") + Math.ceil(left) + " s",
       621,
       191,
       26,
       left < 10 ? "#ff8051" : "#ffdd92",
     );
+    slab(g, 22, 872, 676, 25, "#151733", 6);
+    label(
+      g,
+      favorFlash > 0 ? route.favor.label : route.name,
+      360,
+      884,
+      19,
+      route.accent,
+    );
     for (let i = 0; i < 5; i++) {
-      glass(g, 7 + i * 142, 883, 134, 109, i === 4 ? "#b94679" : "#424471");
-      label(g, ["←", "↑", "↓", "→", "✦"][i], 74 + i * 142, 937, 44);
+      glass(g, 7 + i * 142, 900, 134, 91, i === 4 ? "#b94679" : "#424471");
+      label(g, actions[i], 74 + i * 142, 945, 44);
     }
     if (retry || clear) {
       slab(g, 138, 445, 444, 84, "#171642");
@@ -733,6 +769,11 @@ export function vault(c: GameCtx, radio = false) {
     },
     dbg: () => ({
       pos,
+      walk,
+      sector: route.name,
+      favor,
+      daze,
+      holdClock,
       wall: Array.from(wall),
       prize: Array.from(prize),
       masks,
@@ -742,6 +783,7 @@ export function vault(c: GameCtx, radio = false) {
       broke,
       hits,
       call,
+      missed,
       slots,
       protect,
       linked,

@@ -46,7 +46,8 @@ async function scenario({ level, mode }) {
   const box = canvas.getBoundingClientRect();
   canvas.setPointerCapture = () => {};
   function snap(id) {
-    if (![1, 6, 10].includes(level) || shots[id]) return;
+    if ((!mode.startsWith("tool") && ![1, 6, 10].includes(level)) || shots[id])
+      return;
     g.setTransform(e.scale * e.dpr, 0, 0, e.scale * e.dpr, 0, 0);
     s.draw(g);
     shots[id] = canvas.toDataURL("image/jpeg", 0.87).split(",")[1];
@@ -96,9 +97,83 @@ async function scenario({ level, mode }) {
 
   tick(9);
   snap("start");
-  if(mode==="plant"){tap(635,926);tick(3);check(d().seeds.length===1,"plant")}
-  else if(mode==="tool"){const i=d().call.options.findIndex(w=>w.es===d().call.target.es);fire("down",i?355:497,920);until(()=>c.progress===1,120);fire("up",i?355:497,920);check(d().kick&&d().capacity===2,"tool")}
-  else {if(mode==="board")tap(196,257);else tap(mode==="right"?502:356,923);tick(8);check(d().pos===(mode==="down"?9:1),"walk")}
+  if (mode === "plant" || mode === "blast") {
+    tap(635, 926);
+    tick(3);
+    check(d().seeds.length === 1, "plant");
+    if (mode === "blast") {
+      until(() => !d().seeds.length, 300);
+      check(
+        c.lives === 2 && !c.wrong && !c.progress,
+        "a spark costs health without grading Spanish",
+      );
+      snap("blast");
+    }
+  } else if (mode.startsWith("tool")) {
+    const controls = [70, 213, 355, 497];
+    function walkTo(target, forbidden) {
+      for (let n = 0; d().pos !== target && n < 60; n++) {
+        const state = d();
+        const q = [state.pos];
+        const route = new Map([[state.pos, -1]]);
+        for (let j = 0; j < q.length && !route.has(target); j++) {
+          const p = q[j],
+            col = p % 9;
+          const neighbors = [
+            col ? p - 1 : -1,
+            p - 9,
+            p + 9,
+            col < 8 ? p + 1 : -1,
+          ];
+          for (let dir = 0; dir < 4; dir++) {
+            const next = neighbors[dir];
+            if (
+              next < 0 ||
+              next >= 81 ||
+              state.wall[next] ||
+              route.has(next) ||
+              next === forbidden
+            )
+              continue;
+            route.set(next, j ? route.get(p) : dir);
+            q.push(next);
+          }
+        }
+        check(route.has(target), "connected path to the tool");
+        tap(controls[route.get(target)], 926);
+        tick(3);
+        until(() => !d().walk, 120);
+      }
+      check(d().pos === target, "arrive on tool tile");
+    }
+    const state = d();
+    const i = state.call.options.indexOf(state.call.target);
+    if (mode === "tool-retry") {
+      walkTo(state.slots[1 - i], state.slots[i]);
+      check(
+        c.wrong === 1 && c.lives === 2 && !c.progress && !d().favor,
+        "wrong pickup costs one life",
+      );
+      check(
+        d().call.target.id === state.call.target.id,
+        "same word after miss",
+      );
+      tick(45);
+      check(c.lives === 2 && c.wrong === 1, "one debit while standing still");
+      snap("retry");
+    }
+    walkTo(state.slots[i], state.slots[1 - i]);
+    check(
+      c.progress === 1 && d().kick && d().capacity >= 2 && d().favor,
+      "correct tool grants favor",
+    );
+    snap("earned");
+  } else {
+    if (mode === "board") tap(196, 257);
+    else tap(mode === "right" ? 502 : 356, 923);
+    tick(8);
+    check(d().pos === (mode === "down" ? 9 : 1), "walk");
+  }
   snap("result");
   return {
     shots,
@@ -114,7 +189,9 @@ async function scenario({ level, mode }) {
     const b = await lib.launch();
     try {
       const p = await b.newPage({
-          viewport: { width: 390, height: 844 },
+          viewport: process.env.WIDE
+            ? { width: 844, height: 390 }
+            : { width: 390, height: 844 },
           isMobile: true,
           hasTouch: true,
         }),

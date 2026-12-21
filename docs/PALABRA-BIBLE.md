@@ -361,3 +361,6 @@ Cocina a contrarreloj uses twenty shift layouts across ten kitchens. Gaps force 
 
 
 Campo de pistas has ten minefield territories with their own relief, hazard density and optional relay. Only a matched Spanish call pays the territory’s perk. Wrong calls keep the order visible and play a queued correction. The daily word retains its stable spelling board. The next level-variety audit starts with Bombas.
+
+
+Galería de chispas has twenty room layouts across ten galleries. The opening caches have separate routes from the entry. The first correct Spanish tool grants a room favor. Missed tools stay in place and play a correction once the radio is clear. The next level-variety audit starts with Comecocos.

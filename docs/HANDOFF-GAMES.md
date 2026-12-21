@@ -124,6 +124,8 @@ Any new spoken text (game `name`, `howto`, prompt strings) must go through the v
 
 **21 December · Campo de pistas**  Ten territories have different hazard contours and safe recommendations. The optional relay awards a local perk after a correct Spanish call. The daily word field retains its spelling layout. See [the review report](REVIEW-A-GAMES-REPORT.md) for the independent solver, touch and radio checks.
 
+**21 December · Galería de chispas**  Twenty rooms use different walls, tool caches and exit positions. Each room awards its original favor for the first correct tool. The first pair of caches can be approached without breaking a relic crate. A wrong pickup leaves the active Spanish order in play. See [the review report](REVIEW-A-GAMES-REPORT.md) for the controls, audio and route audit.
+
 [Arcade regression](ARCADE-REGRESSION.md) · All 55 games checked through stage ten on games-b-review. Includes independent control and recovery tests, Spanish pack stress tests and scope limits.
 
 [Historical upgrade review](ARCADE-695.md) · All 695 items indexed across 55 games. [Checks, adaptations and outstanding physical phone review](REVIEW-A-GAMES-REPORT.md).

@@ -352,9 +352,9 @@ export function guided<S extends PanelScene>(
       radio.reward(text, side, valid, started, pace, unavailable);
       return;
     }
-    if (id === "buscaminas" && retry && text === retry.target.es) {
+    if ((id === "buscaminas" || id === "bombas") && retry && text === retry.target.es) {
       const missed = retry;
-      // A missed beacon stays in the field. Let its correction wait behind
+      // These pickups stay in the field. Let the correction wait behind
       // the prompt, and discard it if the player has already corrected it.
       radio.reward(text, () => {}, () => !c.over && retry === missed);
       return;
