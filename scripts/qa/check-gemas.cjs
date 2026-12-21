@@ -608,7 +608,9 @@ async function scenario({ level, mode }) {
         process.env.MODES ||
         "ward,commands,early,recall,red,pulse,intercept,reflect,unmatched,risk,keys,hold,charge,split,sprint,rescue,fail,ladder,replay,finish"
       ).split(",")) {
-        for (let level = 1; level <= 10; level++) {
+        for (const level of (process.env.LEVELS || "1,2,3,4,5,6,7,8,9,10")
+          .split(",")
+          .map(Number)) {
           if (mode === "red" && level !== 5) continue;
           const { shots, ...result } = await p.evaluate(scenario, {
             level,

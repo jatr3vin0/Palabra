@@ -310,9 +310,10 @@ export function guided<S extends PanelScene>(
     valid?: () => boolean,
     started?: () => void,
     pace?: number,
+    unavailable?: () => void,
   ) {
     if (typeof side === "function") {
-      radio.reward(text, side, valid, started, pace);
+      radio.reward(text, side, valid, started, pace, unavailable);
       return;
     }
     // A radio message must not replace a queued target on the voice player's single pending slot.

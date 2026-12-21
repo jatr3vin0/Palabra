@@ -354,7 +354,7 @@ export function duelPainter(look: Look) {
         const tint = v.waiting ? "#ffd570" : "#6bffcd";
         line(g, X, base + 2, X + width, base + 2, tint, 5);
       }
-      if (rescue || (v.shout > 0 && piece.cells[0].crash))
+      if (rescue || v.dropLead > 0 || (v.shout > 0 && piece.cells[0].crash))
         oval(
           g,
           px,

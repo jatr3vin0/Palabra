@@ -81,6 +81,8 @@ const colorCall = (s: string, k: number) =>
   T[("duel" + s + k) as keyof typeof T];
 const ri = (n: number) => Math.floor(Math.random() * n);
 const tier = (n: number) => (n >= 9 ? 3 : n >= 5 ? 2 : n >= 2 ? 1 : 0);
+const cueWait = 1.9;
+const cueGrace = 0.32;
 export const hits = ["", T.duelHit, T.duelStrong, T.duelFinal];
 const css = ["#ff5576", "#5aeab3", "#51bdff", "#ffdb62"];
 export const cell = 38,
@@ -135,7 +137,9 @@ export function crystalDuel(c: GameCtx) {
     foeR = 0;
   let flight = 0,
     dropLead = 0,
+    dropQueued = false,
     signalStarted = false,
+    signalUnavailable = false,
     release = 0,
     landing = 0,
     duration = 0,
@@ -224,7 +228,7 @@ export function crystalDuel(c: GameCtx) {
   const commandPace = () => (level < 7 ? 1 : 0.93 + (level - 6) * 0.03);
   function order(text: string) {
     const id = ++signalId;
-    signalPlayed = signalStarted = false;
+    signalPlayed = signalStarted = signalUnavailable = false;
     command = text;
     const valid = () => id === signalId && !ended && !c.over;
     (
@@ -234,6 +238,7 @@ export function crystalDuel(c: GameCtx) {
         valid: () => boolean,
         started: () => void,
         pace: number,
+        unavailable: () => void,
       ) => void
     )(
       text,
@@ -245,6 +250,9 @@ export function crystalDuel(c: GameCtx) {
         if (valid()) signalStarted = true;
       },
       commandPace(),
+      () => {
+        if (valid()) signalUnavailable = true;
+      },
     );
     banner(text);
   }
@@ -311,7 +319,8 @@ export function crystalDuel(c: GameCtx) {
     r = 0;
     declared = -1;
     flight = dropLead = release = fall = age = 0;
-    drag = waiting = signalPlayed = false;
+    drag = waiting = signalPlayed = signalStarted = signalUnavailable = false;
+    dropQueued = false;
     signalId++;
     command = "";
     direction = 0;
@@ -787,17 +796,16 @@ export function crystalDuel(c: GameCtx) {
     c.sfx("flip");
   }
   function fire() {
+    if (c.over) return;
     if (phase === "rescue") {
       revive();
       return;
     }
-    if (
-      flight ||
-      dropLead ||
-      pause > 0 ||
-      (phase !== "play" && phase !== "sprint")
-    )
+    if (flight || dropLead || (phase !== "play" && phase !== "sprint")) return;
+    if (pause > 0) {
+      dropQueued = true;
       return;
+    }
     if (piece.cells.length > 2 && !split && !release) {
       release = 0.31;
       banner(T.duelSplit);
@@ -808,11 +816,14 @@ export function crystalDuel(c: GameCtx) {
       splitPiece();
       return;
     }
-    // Fast hands can beat a queued call. Give its onset first chance, while
-    // attacks, rival turns and lateral steering continue. Silent play gets
-    // the color and a bounded fallback on the same timeline.
-    if (called >= 0 && !signalStarted && phase === "play") {
-      dropLead = 0.32;
+    // Commit the drop at the start of the current cue. The visible call
+    // stays available and steering and rival pressure continue while it loads.
+    if (
+      (piece.diamond || piece.cells[0].crash) &&
+      !signalStarted &&
+      !signalUnavailable
+    ) {
+      dropLead = cueWait;
       return;
     }
     beginDescent();
@@ -823,7 +834,7 @@ export function crystalDuel(c: GameCtx) {
       emergency();
       return;
     }
-    duration = called >= 0 ? 0.56 : 0.24;
+    duration = piece.diamond || piece.cells[0].crash ? 0.56 : 0.24;
     flight = duration;
   }
   function land() {
@@ -943,6 +954,7 @@ export function crystalDuel(c: GameCtx) {
     if (pause > 0) {
       if (phase === "play" && p.y > 665 && p.y < 750 && p.x > 244 && p.x < 476)
         spend();
+      if (p.y >= 814 && p.x >= 540) fire();
       return;
     }
     const a = p.x,
@@ -1068,7 +1080,15 @@ export function crystalDuel(c: GameCtx) {
     }
   }
   function matchStarted() {
-    return !!(closing || armed || tournament || flight || spent || turn);
+    return !!(
+      closing ||
+      armed ||
+      tournament ||
+      flight ||
+      dropLead ||
+      spent ||
+      turn
+    );
   }
   function up() {
     if (held >= 0 && !drag && flight <= 0) rotate();
@@ -1083,7 +1103,7 @@ export function crystalDuel(c: GameCtx) {
     if (phase === "sprint") {
       deadline -= dt;
       swirl += dt;
-      if (!flight && swirl > 1.4 + deadline * 0.065) {
+      if (!flight && !dropLead && swirl > 1.4 + deadline * 0.065) {
         swirl = 0;
         for (let j = 0; j < C; j++) {
           for (let i = H - 1; i > 0; i--)
@@ -1138,13 +1158,18 @@ export function crystalDuel(c: GameCtx) {
         if (self.overflow || self.height() >= H) emergency();
         return;
       }
-      foeTime += dt;
+      // A slow recording gives the rival its normal response window, then
+      // stops adding fresh pressure until the player can complete this drop.
+      const rivalDt = dropLead > 0 && dropLead < cueWait - cueGrace ? 0 : dt;
+      foeTime += rivalDt;
       const cadence = level >= 7 ? voiceRate(commandPace()) : 1;
       if (foeTime >= foeRate / cadence && stun <= 0) cpuDrop();
       for (let i = shots.length - 1; i >= 0; i--) {
         const q = shots[i];
         q.wait -= dt;
-        if (q.wait <= 0 && (!flight || q.side)) {
+        // A committed drop keeps the same impact window during the spoken
+        // cue as it does in flight. Incoming rows still travel to the well.
+        if (q.wait <= 0 && ((!flight && !dropLead) || q.side)) {
           shots.splice(i, 1);
           landShot(q);
         }
@@ -1196,7 +1221,7 @@ export function crystalDuel(c: GameCtx) {
         heroHit = 0.6;
         self.meter = Math.min(12, self.meter + 3);
       }
-      if (enemyMarch > 0 && (enemyMarch -= dt) <= 0) {
+      if (enemyMarch > 0 && (enemyMarch -= rivalDt) <= 0) {
         const column = enemySide ? C - 1 : 0;
         if (self.top(column) >= 3) stomp(self, 0, column, enemy.cells[0].k);
         else {
@@ -1209,14 +1234,14 @@ export function crystalDuel(c: GameCtx) {
         }
         ouch = 0.5;
       }
-      if (torch > 0 && (torch -= dt) <= 0) {
+      if (torch > 0 && (torch -= rivalDt) <= 0) {
         const i = self.a.findIndex((t) => t?.fire);
         if (i >= 0) {
           self.send("tower", 1, 0, ((i % C) + turn) % C);
           torch = 1;
         }
       }
-      mutationTime += dt;
+      mutationTime += rivalDt;
       if (mutationTime > 3) {
         mutationTime = 0;
         for (const b of [self, cpu]) {
@@ -1278,11 +1303,19 @@ export function crystalDuel(c: GameCtx) {
     if (phase !== "play" && phase !== "sprint") return;
     if (pause > 0) {
       pause = Math.max(0, pause - dt);
+      if (!pause && dropQueued) {
+        dropQueued = false;
+        fire();
+      }
       return;
     }
     if (dropLead > 0) {
       dropLead = Math.max(0, dropLead - dt);
-      if (signalStarted || !dropLead) {
+      if (signalStarted || signalUnavailable || !dropLead) {
+        if (!signalStarted) {
+          signalUnavailable = true;
+          signalId++;
+        }
         dropLead = 0;
         beginDescent();
       }
@@ -1294,7 +1327,11 @@ export function crystalDuel(c: GameCtx) {
       return;
     }
     age += dt;
-    if (waiting && age >= 1.1 && (signalPlayed || age >= 2.4)) {
+    if (
+      waiting &&
+      age >= 1.1 &&
+      (signalPlayed || signalUnavailable || age >= 2.4)
+    ) {
       waiting = false;
       order(T.nowBomb);
     }
@@ -1466,6 +1503,9 @@ export function crystalDuel(c: GameCtx) {
     },
     get flight() {
       return flight;
+    },
+    get dropLead() {
+      return dropLead;
     },
     get release() {
       return release;
@@ -1660,7 +1700,7 @@ export function crystalDuel(c: GameCtx) {
       pulse.arm();
       if (
         ended ||
-        pause > 0 ||
+        (pause > 0 && d !== "down") ||
         flight ||
         !["play", "sprint", "rescue"].includes(phase)
       )
@@ -1671,7 +1711,7 @@ export function crystalDuel(c: GameCtx) {
     },
     act() {
       pulse.arm();
-      if (!ended && pause <= 0) fire();
+      if (!ended) fire();
     },
     destroy() {
       signalId++;

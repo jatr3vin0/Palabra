@@ -1438,9 +1438,21 @@ The cue uses the existing “¡A la izquierda!”, “¡A la derecha!” or “�
 
 The physics suite covers the three directions on all ten levels, all ally roles, aerial entry, rear interception and cancellation at the fortress. Chromium and WebKit passed 180 interaction checks including actual rescues in portrait and landscape. Twelve browser replays confirmed complete directional recordings while the scene advanced. Both browsers also completed a landscape playback check from the standalone preview. All 60 campaigns cleared with 648 Spanish credits and zero wrong grades. The standard bot finished 7/7 with three lives in 72 seconds and printed no page errors. The browser checks did not use a physical phone.
 
+## Gemas · audible fast drops
+
+The opening star landed silently in the baseline when its clip response was delayed. The radio now decodes the queued cue while the current lesson word plays. A fast drop lights the star and waits for that star's actual audio onset. Steering stays live. A missing recording releases the drop, and the visual fallback expires a stalled cue after at most 1.9 game seconds. Holding a different piece also expires the old call. A tap during the short spawn animation now buffers one drop.
+
+The first long-wait version exposed a late rival-pressure loss and a tournament loss. Existing incoming rows still forecast and resolve, but the rival cannot accrue extra moves or new attack pressure during the audio wait beyond the original short grace window. Ordinary pairs keep their fast drop and the sprint clock still runs. The existing placement, timing and grading rules still decide the outcomes.
+
+The previous “¡Ahora!” recording was transcribed as a different word in two decoding passes. The manifest now uses the already shipped “ahora” clip, which matched the expected Spanish in both passes. The text remains “¡Ahora!”. There are no new spoken lines or audio files. This is local speech-recognition evidence. A full pronunciation review and physical phone playback remain open.
+
+All 382 interaction checks and 60 full campaign runs across all ten levels passed. The final campaigns recorded 840 correct Spanish answers, zero wrong grades and full guardian clears. Testing includes an intentional wrong choice in separate recovery probes. Twenty-eight real playback checks in Chromium and WebKit measured the cue starting 539–834 ms before impact. Those runs covered both orientations, a delayed response, the timed “¡Ahora!” cue, Rayo and the standalone preview. Six blocked, late or replaced-cue checks completed the drop with no stale recording. Twelve Comando and Zona campaign probes also passed with the shared corrected recording.
+
+The standard Gemas bot finished 10/10 with three lives in 38 seconds and printed no page errors.
+
 ### Remaining historical upgrades · 21 December
 
-The closeout started with 28 partial implementation items. The changes above resolve 16 implementation items, counting equivalent requests under both original list numbers. Twelve remain. Pronunciation, timing acceptance and the final 55-game regression still apply to the updated collection.
+The closeout started with 28 partial implementation items. The changes above resolve 17 implementation items, counting equivalent requests under both original list numbers. Eleven remain. Pronunciation, timing acceptance and the final 55-game regression still apply to the updated collection.
 
 | Game | Partial items outstanding | Work outstanding |
 | --- | ---: | --- |
@@ -1450,7 +1462,6 @@ The closeout started with 28 partial implementation items. The changes above res
 | Bandejas | 2 | One two-minute day budget and a customer reputation consequence for spoiled goods |
 | Bloques | 2 | A signature technique for every piece and directional treasure excavation clues |
 | Píldoras | 1 | Virus movement independent of capsule placement |
-| Gemas | 1 | Crash call reliably begins before a fast landing |
 
 Frases microphone recognition, Parejas sharing and Conecta multitouch are separate physical-phone checks. The Bandejas wrong-delivery life penalty follows the explicit learning contract and remains a recorded conflict with the earlier suggestion.
 

@@ -62,6 +62,7 @@ type Request = {
   valid?: () => boolean;
   started?: () => void;
   pace?: number;
+  unavailable?: () => void;
   part?: number;
   side?: Direction;
 };
@@ -96,6 +97,7 @@ export function gameRadio(
     let timeout: ReturnType<typeof setTimeout> | undefined;
     try {
       if (r.valid && !r.valid()) return done(r);
+      if (r.unavailable && getVoiceVolume() === 0) throw Error();
       if (!ctx) throw Error();
       const buffer = await Promise.race([
         clip(ctx, r.text),
@@ -142,7 +144,10 @@ export function gameRadio(
       r.started?.();
     } catch {
       if (live && playing === r) {
-        if (!r.valid || r.valid()) fallback(r.text);
+        if (!r.valid || r.valid()) {
+          if (r.unavailable) r.unavailable();
+          else fallback(r.text);
+        }
         done(r);
       }
     } finally {
@@ -155,11 +160,22 @@ export function gameRadio(
     valid?: () => boolean,
     started?: () => void,
     pace?: number,
+    unavailable?: () => void,
   ) {
     if (!live || !text) return;
-    const r: Request = { text, target: false, played, valid, started, pace };
-    if (playing) rewards.push(r);
-    else void start(r);
+    if (unavailable && getVoiceVolume() === 0) {
+      if (!valid || valid()) unavailable();
+      return;
+    }
+    const r: Request = {
+      text, target: false, played, valid, started, pace, unavailable,
+    };
+    if (playing) {
+      // Input that waits for this cue can overlap decoding with the active
+      // line. The new cue still waits its turn on the single voice channel.
+      if (unavailable && bus) void clip(bus, text).catch(() => {});
+      rewards.push(r);
+    } else void start(r);
   }
   function send(text: string, target = false, side?: Direction, part?: number) {
     if (!live || !text) return;
