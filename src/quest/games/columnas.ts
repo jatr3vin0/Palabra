@@ -185,6 +185,10 @@ export function prism(c: GameCtx): Scene {
   const bursts: { x: number; y: number; t: number; k: number }[] = [],
     trails: { x: number; y: number; t: number; dx: number; dy: number }[] = [];
   const queue: string[] = [];
+  let shownColors = 0,
+    shownColorCount = 0,
+    colorTime = 0;
+  const colorPlayed = () => {};
   function say(s: string, urgent = false) {
     if (!s) return;
     if (urgent) {
@@ -571,9 +575,19 @@ export function prism(c: GameCtx): Scene {
       say(chains[Math.min(chain, 5)]);
       quake = 0.25;
     }
-    for (const k of a.colors) {
-      say(colors[k], true);
-      practiceHue(k, k === target ? -3 : -1);
+    if (a.colors.size) {
+      shownColors = 0;
+      shownColorCount = a.colors.size;
+      colorTime = 1.3;
+      for (const k of a.colors) {
+        // Use the radio's ordered reward queue, behind active lesson prompts.
+        (c.say as (text: string, played: () => void) => void)(
+          colors[k],
+          colorPlayed,
+        );
+        shownColors |= 1 << k;
+        practiceHue(k, k === target ? -3 : -1);
+      }
     }
     for (const w of a.words) say(w.es);
     const dirs = new Set(
@@ -885,6 +899,7 @@ export function prism(c: GameCtx): Scene {
       c.say(queue.shift()!);
       wordTime = 0.86;
     }
+    if (colorTime > 0) colorTime -= dt;
     if (flashTime > 0) flashTime -= dt;
     if (quake > 0) quake -= dt;
     if (slow > 0) slow -= dt;
@@ -1248,6 +1263,20 @@ export function prism(c: GameCtx): Scene {
               ? c.progress + " / " + c.goal + " ★"
               : turn + " / " + goals + " · " + clears + " ✦";
     txt(g, objective, 360, 734, tones);
+    if (colorTime > 0) {
+      let cx = 360 - (shownColorCount - 1) * 48;
+      for (let k = 0; k < colors.length; k++) {
+        if (!(shownColors & (1 << k))) continue;
+        rr(g, cx - 45, 749, 90, 26, 11);
+        g.fillStyle = "#101a36";
+        g.fill();
+        g.strokeStyle = palette[k];
+        g.lineWidth = 2;
+        g.stroke();
+        txt(g, colors[k], cx, 762, tiny);
+        cx += 96;
+      }
+    }
     txt(
       g,
       target >= 0

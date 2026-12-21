@@ -1422,9 +1422,17 @@ The rail update transfers compatible street boundaries without pinching a wide w
 
 All 402 unique Chromium and WebKit cases and 20 landscape campaign runs passed. Two WebKit page-load timeouts in the long batch interrupted the run before a scenario started. The remaining cases passed in fresh processes, and the runner now starts a new browser for each mode.
 
+## Columnas · color calls during cascades
+
+Each wave lists its matched Spanish colors beneath the well. Color clips now use the radio's ordered reward queue. A new target word keeps priority. Every distinct hue from each wave enters the queue, including a hue that matches again in the next drop. The board and controls continue while the calls play. No new spoken lines.
+
+A four-wave fixture followed by a second drop previously played only one of the six expected color clips in both browsers. The new probe matches the audio buffers to the five original recordings and waits for each source to finish. All 120 expected clips completed in sequence across ten levels in Chromium and WebKit. The slow setting played at 80%. Both browsers also completed the level-ten probe from the standalone preview on the local network. All 520 interaction probes passed. The standard bot finished 10/10 with three lives in 35 seconds and printed no page errors.
+
+The first 60 campaigns included one level-ten landscape loss at 18/18 Spanish credits, before the guardian began. All 120 follow-up campaigns cleared, including three full replays of the original seed and settings. The initial loss remains in the evidence, with its cause unconfirmed. These runs did not use a physical phone.
+
 ### Remaining historical upgrades · 21 December
 
-The closeout started with 28 partial implementation items. The changes above resolve 13 implementation items, counting equivalent requests under both original list numbers. Pronunciation, timing acceptance and the final 55-game regression still apply to the updated collection.
+The closeout started with 28 partial implementation items. The changes above resolve 14 implementation items, counting equivalent requests under both original list numbers. Fourteen remain. Pronunciation, timing acceptance and the final 55-game regression still apply to the updated collection.
 
 | Game | Partial items outstanding | Work outstanding |
 | --- | ---: | --- |
@@ -1433,7 +1441,6 @@ The closeout started with 28 partial implementation items. The changes above res
 | Frases | 3 | Sabotage before execution, real time cost for listening again, and the split-screen sentence duel |
 | Bandejas | 2 | One two-minute day budget and a customer reputation consequence for spoiled goods |
 | Bloques | 2 | A signature technique for every piece and directional treasure excavation clues |
-| Columnas | 1 | Distinct spoken colors survive rapid cascades |
 | Píldoras | 1 | Virus movement independent of capsule placement |
 | Gemas | 1 | Crash call reliably begins before a fast landing |
 | Comando | 2 | Rescued allies warn of off-screen threats and point to the actual threat bearing |

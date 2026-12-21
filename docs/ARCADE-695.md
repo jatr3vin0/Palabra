@@ -331,7 +331,7 @@ Each row refers to the batch size and original item number in the owner’s thre
 | --- | --- | --- | --- |
 | 225 | 1 | Core found | Placement always stays live. Chains double wave value up to ×32. Separate combo, diagonal, long and double-match bonuses stack. Spoken chain calls cover two through five. |
 | 225 | 2 | Partial | Flashing magic pieces erase the color beneath the stack. A charged fifth placement retains the old prism bonus outside protected tower setup. Surviving rain can supply another wild piece. |
-| 225 | 3 | Partial | Every matched hue is sent to the game radio. Fast or simultaneous events can interrupt a call. Vocabulary speech has priority. |
+| 225 | 3 | Partial | Each wave shows its matched Spanish colors and queues each clip in order, including repeat colors from later waves. Lesson prompts retain priority. Playback tested in both browsers at all ten levels. |
 | 225 | 4 | Not located | Jewels use items from the session round. Matching lines containing a dog dig vertically. Apples and other pictures clear their row. Buried words use a separate cascade rule. |
 | 225 | 5 | Partial | A Spanish-only target takes over scoring for 20 game seconds. Other colors still disappear. The word charge earns its own small bonus separately. Timed mode starts the first flash early. |
 | 225 | 6 | Not located | A CPU cycles and lands in a second well. Both players send gray stones. Only a matching adjacent line cracks the labeled stone through ordinary play. A lane blast can demolish it. |
