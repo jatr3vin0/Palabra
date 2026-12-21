@@ -198,7 +198,7 @@ Each row refers to the batch size and original item number in the owner’s thre
 | 225 | 5 | Partial | Both shot budget and time pressure can lower the ceiling. Spanish countdown cues and ticks precede the drop. A wooden winch creaks as the ceiling descends, with a tick fallback when Web Audio is unavailable. |
 | 225 | 6 | Partial | Current, spare and next colors stay visible. An early launch sends the ordered fuse instruction before the reload. The active wildcard gets its own color call. Tests observe the radio requests, not pronunciation. |
 | 225 | 7 | Partial | The model verifies 10 and 20 drop thresholds, including a structural avalanche. Counts are local to the shot. Shake and celebration accompany the calls. |
-| 225 | 8 | Partial | Armored anchors survive a matched hit and carry a crack. The next hit breaks them. Dropping a cracked bubble creates a dangerous catch. |
+| 225 | 8 | Partial | Armored anchors survive the first matched hit and play one breathy Otra vez cue for the group. A visible crack marks the second hit that breaks them. Dropping a cracked bubble still creates a dangerous catch. |
 | 225 | 9 | Core found | One golden rescue loads a low color. Matching saves the lowest three rows. A failed shot costs a life and resets pressure. Tests cover both outcomes and the former double penalty. |
 | 225 | 10 | Core found | The projectile must pass through the center of a real floating ring before scoring. The multiplier applies to drop points, with a separate streak bonus. |
 | 225 | 11 | Core found | Gust warnings, pennant and directional acceleration start on stage five. Both flight and guide use the same fixed step. Wind holds during a shot. |

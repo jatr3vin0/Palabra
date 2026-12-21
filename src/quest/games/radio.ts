@@ -3,6 +3,7 @@
 import { getVoiceVolume } from "~/lib/voice";
 import { S } from "../store";
 import { harmonize } from "./choir";
+import { whisper } from "./whisper";
 import { T } from "../spoken";
 type Library = { manifest: { clips: { narrator: Record<string, string> } }; url: (file: string) => string };
 let bus: AudioContext | undefined;
@@ -64,7 +65,11 @@ type Request = {
   part?: number;
   side?: Direction;
 };
-export function gameRadio(fallback: (text: string) => void, crystalChains = false) {
+export function gameRadio(
+  fallback: (text: string) => void,
+  crystalChains = false,
+  whisperLine?: string,
+) {
   let live = true,
     playing: Request | undefined,
     next: Request | undefined;
@@ -105,7 +110,11 @@ export function gameRadio(fallback: (text: string) => void, crystalChains = fals
         gain = ctx.createGain();
       const speed = voiceRate(r.pace);
       // Keep the choir in tune with the instrument even in slow speech mode.
-      node.buffer = r.part && r.part > 0 ? harmonize(ctx, buffer, r.part / speed) : buffer;
+      node.buffer = r.text === whisperLine && !r.target
+        ? whisper(ctx, buffer)
+        : r.part && r.part > 0
+          ? harmonize(ctx, buffer, r.part / speed)
+          : buffer;
       // Raise only the three earned chain calls by one, two and three
       // semitones. Lesson words and the learner's slow setting stay intact.
       const semitones = r.part === -1 ? -3 : !crystalChains || r.target ? 0

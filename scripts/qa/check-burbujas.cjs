@@ -113,7 +113,44 @@ async function scenario({ level, mode, desktop }) {
   };
   const a = d(),
     l = c.lives;
-  if (mode === "seam" || mode === "offCenter") {
+  if (mode === "armor") {
+    const { board, loaded } = d();
+    const base = {
+      ...board[0],
+      r: 0,
+      v: -1,
+      prison: false,
+      chain: 0,
+      k: loaded,
+    };
+    board.length = 0;
+    const anchors = [3, 4, 5].map((c) => ({ ...base, c, armor: 2 }));
+    board.push(...anchors);
+    tick(2);
+    const { x, y } = anchors[1];
+    shoot(x, y);
+    check(
+      anchors.every((b) => b.armor === 1 && board.includes(b)),
+      "cracked anchors survive",
+    );
+    until(() => heard.includes("Otra vez"), 360);
+    check(
+      heard.filter((s) => s === "Otra vez").length === 1,
+      "one whispered warning per match",
+    );
+    check(
+      c.progress === 0 && c.wrong === 0 && c.lives === l,
+      "crack does not grade Spanish",
+    );
+    snap("cracked");
+    for (const anchor of anchors) anchor.k = d().loaded;
+    shoot(x, y);
+    check(
+      anchors.every((b) => !d().board.includes(b)),
+      "already cracked anchors break",
+    );
+    snap("broken");
+  } else if (mode === "seam" || mode === "offCenter") {
     tap(656, 956);
     // One horizontal match supports a slab of twenty cells on its right.
     const { board, loaded } = d(),
@@ -438,7 +475,7 @@ async function scenario({ level, mode, desktop }) {
       });
       for (const mode of (
         process.env.MODES ||
-        "seam,offCenter,local,versus,charge,guide,swap,five,tower,duel,rescue,miss,bank,portal,fuse,wildHit,wildMiss,wildTimeout"
+        "armor,seam,offCenter,local,versus,charge,guide,swap,five,tower,duel,rescue,miss,bank,portal,fuse,wildHit,wildMiss,wildTimeout"
       ).split(",")) {
         for (let level = 1; level <= 10; level++) {
           if (["seam", "offCenter"].includes(mode) && level !== 1) continue;

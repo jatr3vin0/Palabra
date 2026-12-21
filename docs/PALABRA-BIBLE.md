@@ -320,3 +320,5 @@ Buscaminas reveals the full daily word on the minefield, including long words fr
 Crucigrama builds a market, farm or fortress from the solved entries. The finished scene displays every word from its grid.
 
 Tuberías speaks the recovery countdown for every flipped enemy. Simultaneous recoveries share the call and the stand-up caption stays over the affected enemy. The final storm now starts before the first valve opens.
+
+Burbujas gives armored anchors a quieter, breathy Otra vez cue on the first crack. The cue reuses the existing recording and plays once even when a shot cracks several anchors.

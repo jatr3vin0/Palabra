@@ -1407,3 +1407,9 @@ Every flipped enemy now calls Tres, Dos and ¡Se levanta! at the existing recove
 The focused suite passed 106 browser cases, including physical-input quake scenarios on three level layouts and chapter probes across all ten levels in Chromium and WebKit. All 20 seeded campaign runs passed. The independent model covered ordinary-enemy countdowns and obsolete cue removal at all ten levels.
 
 The completion bot won 6/6 in 80 seconds with no page errors. Desktop Chromium and portrait and landscape WebKit started the exact three archived recordings in order without overlapping playback of the countdown clips. This check matches recorded audio bytes at playback. A physical phone and pronunciation listening pass remain open.
+
+## Burbujas · armored bubble whisper
+
+The first armored hit exposes the crack, shows Otra vez and plays a softer, breathy version of the existing recording. One match emits one cue even when several anchors crack. The second hit breaks them. The crack action gives no Spanish credit and still exposes the damaged bubble’s catch hazard. No new spoken lines.
+
+All 254 focused browser cases passed, including 20 first-crack and second-hit tests in Chromium and WebKit. Twenty seeded campaign runs passed. Desktop Chromium and both phone-sized WebKit orientations played the derived buffer with the original duration and one quarter of the original signal energy. Human pronunciation and perceived whisper quality remain open.

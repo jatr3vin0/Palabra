@@ -1,4 +1,5 @@
 import { parts } from "./choir";
+import { T } from "../spoken";
 import {startRun} from "./caravan";
 import { expedition } from "./expedition";
 import { playHelp } from "./playHelp";
@@ -276,7 +277,11 @@ export function guided<S extends PanelScene>(
   // Keep speech, controls and the reward clock running during the short recovery.
   let recovery = 0,
     milestone = 0;
-  const radio = gameRadio((text) => say.call(c, text), id === "gemas");
+  const radio = gameRadio(
+    (text) => say.call(c, text),
+    id === "gemas",
+    id === "burbujas" ? T.jumpAgain : undefined,
+  );
   let current: Round | undefined,
     calling = false,
     protectedFor = 0,

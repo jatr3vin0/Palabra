@@ -1146,8 +1146,8 @@ export const burbujas: GameDef = mission({
         if (b.armor === 2) {
           b.armor = 1;
           popped.delete(b);
-          call(T.jumpAgain);
-          flash("otra vez");
+          if (!speech.includes(T.jumpAgain)) call(T.jumpAgain);
+          flash(T.jumpAgain);
           score += 400;
           ctx.fx.burst(b.x, b.y, "#ffd273", 20);
         }
