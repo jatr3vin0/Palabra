@@ -412,6 +412,8 @@ The ten territories now have different hazard contours, opening marks and relay 
 | 320 | 7 | Core found | Tested four distinct scatter corners. Inspected the alternating mode banner and voice priority during an order. |
 | 320 | 8 | Core found | Verified changed walls and a drop from six to four stars. Clearing the final dot now waits for the board's full order count. |
 
+Ten territories now have twenty maze layouts with different corridor cuts, bypasses and tunnel locations. The first correct fruit in each maze pays a local favor, such as a longer reversal, a wider dot wave, points or a ward. Both fruits can be approached independently. A missed fruit keeps the same Spanish order and spends one life. The correction plays after the original prompt.
+
 ## Conecta y Aprende · `conecta`
 
 | Batch | Item | Initial finding | Current behavior and limits |

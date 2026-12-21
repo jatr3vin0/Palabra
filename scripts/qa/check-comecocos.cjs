@@ -46,7 +46,8 @@ async function scenario({ level, mode }) {
   const box = canvas.getBoundingClientRect();
   canvas.setPointerCapture = () => {};
   function snap(id) {
-    if (![1, 6, 10].includes(level) || shots[id]) return;
+    if ((!mode.startsWith("fruit") && ![1, 6, 10].includes(level)) || shots[id])
+      return;
     g.setTransform(e.scale * e.dpr, 0, 0, e.scale * e.dpr, 0, 0);
     s.draw(g);
     shots[id] = canvas.toDataURL("image/jpeg", 0.87).split(",")[1];
@@ -110,6 +111,76 @@ async function scenario({ level, mode }) {
     tap(630, 925);
     until(() => d().steps > 1, 90);
     check(d().a === 162, "reverse");
+  } else if (mode.startsWith("fruit")) {
+    until(() => d().call, 270);
+    const order = d().call;
+    const tiles = d().fruit;
+    const correct = tiles[order.options.indexOf(order.target)];
+    const other = tiles.find((tile) => tile !== correct);
+    function walkTo(target, forbidden) {
+      for (let move = 0; move < 120 && d().a !== target; move++) {
+        const state = d(),
+          queue = [state.a];
+        const path = new Map([[state.a, -1]]);
+        const dangerous = new Set(
+          state.fright || state.grace
+            ? []
+            : state.hunters.filter((h) => !h.retreat).map((h) => h.a),
+        );
+        for (let i = 0; i < queue.length && !path.has(target); i++) {
+          for (const [direction, next] of state.roads[queue[i]].entries()) {
+            if (
+              next < 0 ||
+              next === forbidden ||
+              dangerous.has(next) ||
+              path.has(next)
+            )
+              continue;
+            path.set(next, i ? path.get(queue[i]) : direction);
+            queue.push(next);
+          }
+        }
+        let direction = path.get(target);
+        if (direction === undefined) {
+          direction = state.roads[state.a].findIndex(
+            (next) =>
+              next >= 0 &&
+              next !== forbidden &&
+              !dangerous.has(next) &&
+              next !== state.from,
+          );
+          if (direction < 0)
+            direction = state.roads[state.a].findIndex(
+              (next) => next >= 0 && next !== forbidden && !dangerous.has(next),
+            );
+        }
+        check(direction >= 0, "escape turn available");
+        tap(90 + 180 * direction, 925);
+        until(() => d().steps > state.steps || d().dead, 50);
+        check(!d().dead, "safe route to fruit");
+      }
+      check(d().a === target, "reached the fruit");
+    }
+    if (mode === "fruit-retry") {
+      walkTo(other, correct);
+      check(
+        c.wrong === 1 && c.lives === 2 && c.progress === 0,
+        "wrong fruit spends one life",
+      );
+      check(
+        d().call.target === order.target &&
+          d().missedFruit === other &&
+          !d().favorPaid,
+        "same word, no favor",
+      );
+      snap("wrong");
+    }
+    walkTo(correct, other);
+    check(
+      c.progress === 1 && d().fright >= 8 - 0.1 && d().favorPaid,
+      "correct fruit reverses the chase",
+    );
+    snap("reward");
   } else {
     until(() => d().call, 250);
     check(d().fruit.length === 2 && d().route.length > 0, "order and trail");
@@ -129,7 +200,9 @@ async function scenario({ level, mode }) {
     const b = await lib.launch();
     try {
       const p = await b.newPage({
-          viewport: { width: 390, height: 844 },
+          viewport: process.env.WIDE
+            ? { width: 844, height: 390 }
+            : { width: 390, height: 844 },
           isMobile: true,
           hasTouch: true,
         }),

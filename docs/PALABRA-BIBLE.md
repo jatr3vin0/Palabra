@@ -364,3 +364,6 @@ Campo de pistas has ten minefield territories with their own relief, hazard dens
 
 
 Galería de chispas has twenty room layouts across ten galleries. The opening caches have separate routes from the entry. The first correct Spanish tool grants a room favor. Missed tools stay in place and play a correction once the radio is clear. The next level-variety audit starts with Comecocos.
+
+
+Comecocos de Palabras has twenty labyrinths across ten territories. Tunnels change rows and interruptions in the main halls have lateral bypasses. The first matching fruit grants the territory's favor, and the two marked fruits have independent approaches. Incorrect choices retain the spoken word and briefly protect the retreat. The next level-variety audit starts with Parejas.

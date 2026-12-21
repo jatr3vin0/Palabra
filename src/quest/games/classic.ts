@@ -1,3 +1,10 @@
+import {
+  chompLayout,
+  chompNeighbor,
+  drawChompWall,
+  mazeWidth as N,
+  mazeStart as start,
+} from "./chompRoutes";
 import { horizon } from "./horizons";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
@@ -17,10 +24,9 @@ export const comecocos: GameDef = {
   },
   make: (c) => guided(c, "comecocos", () => chase(c, true)),
 };
-const N = 13,
-  dirs: Dir[] = ["left", "up", "down", "right"],
-  delta = [-1, -N, N, 1],
-  start = 162;
+const dirs: Dir[] = ["left", "up", "down", "right"];
+const rotations = [Math.PI, -Math.PI / 2, Math.PI / 2, 0];
+const captureCalls = [T.twoHundredA, T.fourMaze, T.eightMaze, T.sixteenMaze];
 const X = (a: number) => 60 + 50 * (a % N),
   Y = (a: number) => 220 + 50 * Math.floor(a / N);
 function label(
@@ -80,6 +86,10 @@ export function chase(c: GameCtx, radio = false) {
   const traits = ["te persigue", "te espera", "te rodea", "se aleja"],
     palette = ["#ff7856", "#fe84ba", "#8deaff", "#ffce59"];
   const quadrant = (i: number) => +(i % 13 >= 6) + 2 * +(i >= 84);
+  let field = chompLayout(level, 1);
+  let favorPaid = false,
+    favorFlash = 0,
+    missedFruit = -1;
   let bonus = 0,
     appear = 0,
     perfect = true,
@@ -126,21 +136,15 @@ export function chase(c: GameCtx, radio = false) {
     a = from = start;
     want = d = -1;
     elapsed = enemyT = fright = 0;
-    grace = 2;
+    // The initial order starts after two seconds. The entry shield covers
+    // hearing it and reaching either nearby fruit, even from a stopped start.
+    grace = dead ? 4 : 4.2;
     dead = false;
     hunters.splice(
       0,
       hunters.length,
       ...[6, 84, 0, 12].map((a) => ({ a, from: a, retreat: 0 })),
     );
-  }
-  function open(n: number) {
-    if (n < 0 || n >= N * N) return false;
-    const x = n % N,
-      r = Math.floor(n / N);
-    if (r % 2 === 0 || x === 0 || x === 12) return true;
-    if (x === 6) return r !== 3 && r !== 9;
-    return x % 2 === 0 && (x + r + map + level) % 3 !== 0;
   }
   let call: Round | undefined,
     fruit: number[] = [],
@@ -149,28 +153,71 @@ export function chase(c: GameCtx, radio = false) {
     if (!radio || call || c.progress >= Math.ceil((c.goal * map) / 2)) return;
     delay -= dt;
     if (delay > 0) return;
-    const options = [
-      30, 34, 54, 62, 108, 112, 132, 140, 80, 88, 4, 8, 158, 166,
-    ];
-    fruit = options
-      .filter((b) => dist[a][b] >= 4 && dist[a][b] <= 8)
-      .sort((m, n) => dist[a][m] - dist[a][n]);
-    const u = fruit[0],
-      v = fruit.find((b) => dist[u][b] >= 5);
-    if (u === undefined || v === undefined) return;
-    fruit = [u, v];
+    let first = -1,
+      second = -1,
+      firstScore = Infinity,
+      secondScore = Infinity;
+    for (let i = 0; i < 169; i++) {
+      const travel = dist[a][i];
+      if (
+        !field.mask[i] ||
+        travel < 4 ||
+        travel > 8 ||
+        stars.has(i) ||
+        hunters.some((h) => !h.retreat && h.a === i)
+      )
+        continue;
+      const score = travel - (dots.has(i) ? 0.25 : 0);
+      if (score >= firstScore) continue;
+      firstScore = score;
+      first = i;
+    }
+    if (first < 0) return;
+    for (let i = 0; i < 169; i++) {
+      const travel = dist[a][i];
+      if (
+        !field.mask[i] ||
+        travel < 4 ||
+        dist[first][i] < 5 ||
+        travel >= dist[a][first] + dist[first][i] ||
+        dist[a][first] >= travel + dist[first][i] ||
+        stars.has(i) ||
+        hunters.some((h) => !h.retreat && h.a === i)
+      )
+        continue;
+      const score = Math.abs(travel - 6) - (dots.has(i) ? 0.25 : 0);
+      if (score >= secondScore) continue;
+      secondScore = score;
+      second = i;
+    }
+    if (second < 0) return;
+    fruit = [first, second];
     call = c.round(2);
   }
   function collect() {
-    if (!call || !fruit.includes(a)) return;
+    if (!call || a === missedFruit || !fruit.includes(a)) return;
     const w = call.target,
       ok = call.options[fruit.indexOf(a)] === w;
     c.answer(ok, X(a), Y(a), undefined, true);
     c.setPrompt({ say: w.es, es: w.es, en: w.en, emoji: w.emoji });
     if (ok) {
       fright = 8;
+      let addedReach = 0;
+      if (!favorPaid) {
+        favorPaid = true;
+        favorFlash = 2.5;
+        const perk = field.theme.favor;
+        addedReach = perk.wave ?? 0;
+        fright += perk.extend ?? 0;
+        points += perk.points ?? 0;
+        grace = Math.max(grace, perk.grace ?? 0);
+        ward ||= !!perk.ward;
+        c.fx.popup(X(a), Y(a) - 28, perk.label, field.theme.light);
+        c.fx.burst(X(a), Y(a), field.theme.light, 52);
+        c.sfx("win");
+      }
       // A correct fruit sends a collection wave through connected corridors.
-      const reach = level === 1 ? 7 : level === 2 ? 3 : 1;
+      const reach = (level === 1 ? 7 : level === 2 ? 3 : 1) + addedReach;
       for (const n of dots) {
         if (dist[a][n] > reach) continue;
         dots.delete(n);
@@ -187,15 +234,23 @@ export function chase(c: GameCtx, radio = false) {
       }
     } else {
       perfect = false;
-      grace = Math.max(grace, 1.2);
+      grace = Math.max(grace, 2.2);
       streak = 0;
+      missedFruit = a;
+      c.fx.burst(X(a), Y(a), "#ff685d", 30);
+      return;
     }
+    missedFruit = -1;
     call = undefined;
     delay = 3;
   }
   function setup() {
     call = undefined;
     delay = 2;
+    field = chompLayout(level, map);
+    favorPaid = false;
+    favorFlash = 0;
+    missedFruit = -1;
     reset();
     bonus = appear = 0;
     perfect = true;
@@ -207,17 +262,16 @@ export function chase(c: GameCtx, radio = false) {
     t = 0;
     for (let n = 0; n < N * N; n++) {
       roads[n] = [];
-      if (!open(n)) continue;
+      if (!field.mask[n]) continue;
       if (n !== start) dots.add(n);
-      for (let i = 0; i < 4; i++) {
-        let b = n + delta[i];
-        if (Math.abs((b % N) - (n % N)) > 1)
-          b = n === 78 ? 90 : n === 90 ? 78 : -1;
-        roads[n][i] = open(b) ? b : -1;
-      }
+      for (let i = 0; i < 4; i++)
+        roads[n][i] = chompNeighbor(field.mask, field.tunnel, n, i);
     }
-    for (const n of map === 1 ? [0, 12, 156, 168, 78, 90] : [0, 12, 156, 168])
-      stars.add(n);
+    for (const n of corners) stars.add(n);
+    if (map === 1) {
+      stars.add(field.tunnel);
+      stars.add(field.tunnel + 12);
+    }
     for (let n = 0; n < 169; n++) {
       const row = (dist[n] = Array(169).fill(999));
       row[n] = 0;
@@ -240,8 +294,7 @@ export function chase(c: GameCtx, radio = false) {
         const k = Math.min(chain++, 3);
         points += 200 * 2 ** k;
         h.eye = a;
-        if (radio)
-          c.say([T.twoHundredA, T.fourMaze, T.eightMaze, T.sixteenMaze][k]);
+        if (radio) c.say(captureCalls[k]);
         h.retreat = 3.4;
         h.a = h.from = 84;
         c.sfx("good");
@@ -274,6 +327,7 @@ export function chase(c: GameCtx, radio = false) {
     }
     from = a;
     a = roads[a][d];
+    if (a !== missedFruit) missedFruit = -1;
     steps++;
     if (Math.abs(a - from) === 12) tunnels++;
     if (dots.delete(a)) {
@@ -286,7 +340,7 @@ export function chase(c: GameCtx, radio = false) {
       }
       c.sfx("tick");
     }
-    if (bonus > 0 && a === 110) {
+    if (bonus > 0 && a === field.bonus) {
       bonus = 0;
       points += 600;
       fright = Math.max(fright, 3);
@@ -321,7 +375,13 @@ export function chase(c: GameCtx, radio = false) {
       const side = hunters[0].a % N <= a % N ? 1 : -1;
       const row = Math.floor(a / 26) * 2;
       const x = Math.max(0, Math.min(12, (a % N) + 3 * side));
-      return row * N + x;
+      for (let offset = 0; offset <= 12; offset++) {
+        const left = x - offset,
+          right = x + offset;
+        if (left >= 0 && field.mask[row * N + left]) return row * N + left;
+        if (right < N && field.mask[row * N + right]) return row * N + right;
+      }
+      return a;
     }
     if (dist[hunters[i].a][a] >= 5) return a;
     let far = corners[0];
@@ -332,7 +392,7 @@ export function chase(c: GameCtx, radio = false) {
     for (let i = 0; i < hunters.length; i++) {
       const h = hunters[i];
       if (h.retreat) continue;
-      if ((h.a === 78 || h.a === 90) && !h.pause) {
+      if ((h.a === field.tunnel || h.a === field.tunnel + 12) && !h.pause) {
         h.pause = true;
         h.from = h.a;
         continue;
@@ -373,6 +433,7 @@ export function chase(c: GameCtx, radio = false) {
       return;
     }
     t += dt;
+    favorFlash -= dt;
     drop(dt);
     bonus -= dt;
     if (mode !== t % 15 > 10) {
@@ -439,16 +500,7 @@ export function chase(c: GameCtx, radio = false) {
 
     for (let n = 0; n < 169; n++) {
       if (!roads[n].length) {
-        slab(
-          g,
-          X(n) - 24,
-          Y(n) - 24,
-          48,
-          48,
-          map === 1 ? "#496cb7" : "#8562bd",
-          10,
-        );
-        slab(g, X(n) - 19, Y(n) - 19, 38, 38, "#192555", 8);
+        drawChompWall(g, X(n), Y(n), field.theme, n % N, map);
       } else if (stars.has(n)) label(g, "★", X(n), Y(n), 42, "#ffde61");
       else if (dots.has(n))
         oval(
@@ -487,11 +539,13 @@ export function chase(c: GameCtx, radio = false) {
           hl: +(c.hintOn && w === call!.target),
         }),
       );
-    for (const u of [18, 702]) label(g, "↔", u, 520, 28, "#75ebd8");
+    const tunnelY = Y(field.tunnel);
+    label(g, "↔", 18, tunnelY, 26, field.theme.light);
+    label(g, "↔", 702, tunnelY, 26, field.theme.light);
     label(g, "la casa", X(84), Y(84) + 23, 15);
     if (bonus > 0) {
-      const x = X(110),
-        y = Y(110);
+      const x = X(field.bonus),
+        y = Y(field.bonus);
       line(g, x - 8, y, x, y - 20, "#8ee16b", 4);
       if (appear === 1) {
         line(g, x + 9, y, x, y - 20, "#8ee16b", 4);
@@ -503,7 +557,8 @@ export function chase(c: GameCtx, radio = false) {
         for (let j = -1; j <= 1; j++) oval(g, x + j * 7, y, 2, 3, "#fff085");
       }
     }
-    for (const u of [48, 672]) label(g, "túnel", u, 548, 15);
+    label(g, "túnel", 48, tunnelY + 28, 14);
+    label(g, "túnel", 672, tunnelY + 28, 14);
     if (t < 3 && Y(a) > 470) {
       for (let i = 0; i < 4; i++) {
         const x = 89 + i * 180;
@@ -512,7 +567,16 @@ export function chase(c: GameCtx, radio = false) {
         label(g, traits[i], x, 397, 18);
       }
     }
-    label(g, mode ? T.scatterMaze : T.huntMaze, 360, 845, 17);
+    slab(g, 12, 832, 696, 27, field.theme.hall, 5);
+    label(g, mode ? T.scatterMaze : T.huntMaze, 112, 846, 16);
+    label(
+      g,
+      favorFlash > 0 ? field.theme.favor.label : field.theme.name,
+      415,
+      846,
+      20,
+      field.theme.light,
+    );
     function render(n: number, prev: number, f: number) {
       g.save();
       const k = Math.abs(n - prev) === 12 ? 1 : Math.min(1, f);
@@ -562,7 +626,7 @@ export function chase(c: GameCtx, radio = false) {
     if (grace || ward) ring(g, 0, 0, 23, ward ? "#ffdd72" : "#78ffda");
     if (dead) label(g, "✹", 0, 0, 53);
     else {
-      if (d >= 0) g.rotate([Math.PI, -Math.PI / 2, Math.PI / 2, 0][d]);
+      if (d >= 0) g.rotate(rotations[d]);
       oval(g, 0, 0, 20, 18, "#86f6b2");
       oval(g, -11, -13, 10, 9, "#2fc2a0");
       oval(g, 5, -6, 6, 6, "#193052");
@@ -599,6 +663,12 @@ export function chase(c: GameCtx, radio = false) {
     dbg: () => ({
       call,
       fruit,
+      missedFruit,
+      sector: field.theme.name,
+      tunnel: field.tunnel,
+      favorPaid,
+      grace,
+      roads,
       route,
       hunters,
       safe,

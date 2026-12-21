@@ -352,7 +352,7 @@ export function guided<S extends PanelScene>(
       radio.reward(text, side, valid, started, pace, unavailable);
       return;
     }
-    if ((id === "buscaminas" || id === "bombas") && retry && text === retry.target.es) {
+    if ((id === "buscaminas" || id === "bombas" || id === "comecocos") && retry && text === retry.target.es) {
       const missed = retry;
       // These pickups stay in the field. Let the correction wait behind
       // the prompt, and discard it if the player has already corrected it.

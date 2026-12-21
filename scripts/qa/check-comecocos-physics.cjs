@@ -27,6 +27,7 @@ function load(path) {
     fear:v=>{fright=v},
     next:()=>{map=2;setup()},
     scatter:()=>{mode=true;t=11},
+    callFrom:n=>{call=undefined;a=n;delay=0;drop(.1)},
   },dbg:()=>({`,
   );
   const out = {};
@@ -43,6 +44,8 @@ function load(path) {
   return out;
 }
 const { T } = (mods["../spoken"] = load("spoken"));
+const { chompRoutes, chompLayout, chompNeighbor } = (mods["./chompRoutes"] =
+  load("games/chompRoutes"));
 const { chase } = load("games/classic");
 function setup(level = 1, radio = true) {
   let count = 0;
@@ -234,4 +237,89 @@ test("hundred mixed routes clear both mazes", () => {
   }
   console.log(failures.length, failures.slice(0, 10));
   assert.equal(failures.length, 0);
+});
+
+test("twenty chase mazes are distinct and every corridor and tunnel is connected", () => {
+  const layouts = new Set();
+  for (const [i, route] of chompRoutes.entries())
+    for (const map of [1, 2]) {
+      const { mask, tunnel, bonus } = chompLayout(i + 1, map);
+      layouts.add(mask.join("") + ":" + tunnel);
+      const q = [162],
+        reach = new Set(q);
+      for (let n = 0; n < q.length; n++)
+        for (let d = 0; d < 4; d++) {
+          const next = chompNeighbor(mask, tunnel, q[n], d);
+          if (next < 0 || reach.has(next)) continue;
+          reach.add(next);
+          q.push(next);
+        }
+      assert.equal(
+        reach.size,
+        Array.from(mask).filter(Boolean).length,
+        route.name + " / " + map,
+      );
+      assert(reach.has(bonus), route.name + " bonus");
+      for (const blocked of reach) {
+        const other = [blocked === 162 ? 156 : 162],
+          seen = new Set(other);
+        for (let i = 0; i < other.length; i++) {
+          for (let d = 0; d < 4; d++) {
+            const next = chompNeighbor(mask, tunnel, other[i], d);
+            if (next < 0 || next === blocked || seen.has(next)) continue;
+            seen.add(next);
+            other.push(next);
+          }
+        }
+        assert.equal(
+          seen.size,
+          reach.size - 1,
+          route.name + " / " + map + " via " + blocked,
+        );
+      }
+      assert.equal(chompNeighbor(mask, tunnel, tunnel, 0), tunnel + 12);
+      assert.equal(chompNeighbor(mask, tunnel, tunnel + 12, 3), tunnel);
+      assert([0, 6, 12, 84, 156, 168].every((tile) => reach.has(tile)));
+    }
+  assert.equal(layouts.size, 20);
+});
+test("wrong fruit holds the order, the correct fruit grants every territory's favor", () => {
+  for (let level = 1; level <= 10; level++) {
+    const { c, d, f } = setup(level);
+    f.drop(4);
+    const a = d();
+    assert.equal(a.fruit.length, 2);
+    f.place(a.fruit[1], 0);
+    f.collect();
+    f.collect();
+    assert.equal(c.wrong, 1);
+    assert.equal(c.lives, 2);
+    assert.equal(d().call, a.call);
+    assert(!d().favorPaid && !d().fright && !c.progress);
+    f.place(a.fruit[0], 0);
+    f.collect();
+    const perk = chompRoutes[level - 1].favor;
+    assert.equal(d().fright, 8 + (perk.extend ?? 0));
+    assert(d().favorPaid && c.progress === 1);
+    assert.equal(d().ward, !!perk.ward);
+    assert.equal(d().points, d().eaten * 10 + 500 + (perk.points ?? 0));
+  }
+});
+
+test("all player cells offer independently approachable fruit", () => {
+  for (let level = 1; level <= 10; level++) {
+    const { f, d } = setup(level);
+    for (let board = 1; board <= 2; board++) {
+      if (board === 2) f.next();
+      for (let i = 0; i < 169; i++) {
+        if (!f.roads[i].length) continue;
+        f.callFrom(i);
+        const a = d();
+        assert(a.call, "missing fruit from " + [level, board, i].join("/"));
+        const [u, v] = a.fruit;
+        assert(f.dist[i][u] < f.dist[i][v] + f.dist[v][u]);
+        assert(f.dist[i][v] < f.dist[i][u] + f.dist[u][v]);
+      }
+    }
+  }
 });

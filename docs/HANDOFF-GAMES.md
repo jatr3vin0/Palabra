@@ -126,6 +126,8 @@ Any new spoken text (game `name`, `howto`, prompt strings) must go through the v
 
 **21 December · Galería de chispas**  Twenty rooms use different walls, tool caches and exit positions. Each room awards its original favor for the first correct tool. The first pair of caches can be approached without breaking a relic crate. A wrong pickup leaves the active Spanish order in play. See [the review report](REVIEW-A-GAMES-REPORT.md) for the controls, audio and route audit.
 
+**21 December · Comecocos de Palabras**  Twenty labyrinths use different turns, bypasses and tunnel mouths. The first correct fruit earns its territory's favor. A wrong fruit costs a life and keeps the same Spanish order. See [the review report](REVIEW-A-GAMES-REPORT.md) for routing, input and playback checks.
+
 [Arcade regression](ARCADE-REGRESSION.md) · All 55 games checked through stage ten on games-b-review. Includes independent control and recovery tests, Spanish pack stress tests and scope limits.
 
 [Historical upgrade review](ARCADE-695.md) · All 695 items indexed across 55 games. [Checks, adaptations and outstanding physical phone review](REVIEW-A-GAMES-REPORT.md).
