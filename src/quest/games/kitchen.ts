@@ -50,6 +50,7 @@ function walker(at: number) {
     old: at,
     phase: 0,
     stun: 0,
+    windup: 0,
     rest: 0,
     riding: undefined as Layer | undefined,
     face: 1,
@@ -517,7 +518,10 @@ export function kitchen(c: GameCtx, radio = false) {
       a.stun -= dt;
       const r = distance(a);
       if (burst > 0 && r < 142) a.stun = 3.2;
-      if (a.stun > 0) continue;
+      if (a.stun > 0) {
+        a.windup = 0;
+        continue;
+      }
       a.phase = Math.max(
         0,
         a.phase -
@@ -538,7 +542,12 @@ export function kitchen(c: GameCtx, radio = false) {
         }
         walk(a, route[goal >= 0 && a.at !== goal ? goal : player.at]);
       }
-      if (shield <= 0 && r < 39) {
+      // A grab is a committed attack. Show the reach before contact can
+      // cost health, including where a ladder opens into a narrow walkway.
+      if (shield > 0 || r > 62) a.windup = 0;
+      else if (r < 54) a.windup = Math.min(0.46, a.windup + dt);
+      if (a.windup >= 0.46 && r < 39) {
+        a.windup = 0;
         if (repel()) break;
         c.hurt(px(player), deckY(player) - 36);
         retry = 1;
@@ -717,6 +726,19 @@ export function kitchen(c: GameCtx, radio = false) {
       const a = foes[i];
       const x = px(a),
         y = (a.riding?.y ?? py(a)) - 27;
+      if (a.windup > 0) {
+        ring(g, x, y, 50 - a.windup * 24, "#ff6659", 4);
+        line(g, x - 19, y + 28, x + 19, y + 28, "#4f2532", 5);
+        line(
+          g,
+          x - 19,
+          y + 28,
+          x - 19 + (38 * a.windup) / 0.46,
+          y + 28,
+          "#ffbd73",
+          5,
+        );
+      }
       g.save();
       label(g, enemies[i], x, y - 64, 17);
       g.translate(x, y);

@@ -25,6 +25,7 @@ function load(path) {
     "dbg: () => ({",
     `fixture:{repel,drop,fall,serve,distance,player,press,
     ladder:above=>{const l=layers[1];l.row=1;l.y=418;foes.length=1;foes[0]={...walker(above?0:26),old:13,phase:.5};return l},
+    pursuit:()=>{shield=0;foes.length=1;foes[0]=walker(player.at)},
     pair:()=>{layers[1].row=1;layers[1].y=418;drop(layers[0])},
     end:()=>{shift=2;call=undefined;for(const l of layers)l.row=5}
   },dbg:()=>({`,
@@ -263,4 +264,21 @@ test("every pantry gates its perk behind a correct ticket", () => {
     f.press();
     assert(!d().stocked);
   }
+});
+
+test("a closing pursuer warns before a grab and can still damage an idle cook", () => {
+  const { c, f, d, tick } = setup(6);
+  f.pursuit();
+  tick(19);
+  assert.equal(c.lives, 3);
+  assert(d().foes[0].windup > 0 && d().foes[0].windup < 0.46);
+  f.player.at = f.player.old = 12;
+  tick(4);
+  assert.equal(d().foes[0].windup, 0);
+  assert.equal(c.lives, 3);
+  f.pursuit();
+  tick(32);
+  assert.equal(c.lives, 2);
+  assert.equal(c.wrong, 0);
+  assert.equal(c.progress, 0);
 });
