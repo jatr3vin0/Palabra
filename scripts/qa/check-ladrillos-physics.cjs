@@ -22,7 +22,15 @@ const mods = {
 function load(path) {
   const src = fs.readFileSync("src/quest/" + path + ".ts", "utf8").replace(
     "dbg: () => ({",
-    `fixture:{serve,cap:k=>caps.push({x,y:py-28,k}),bounce:k=>{returns=3;ready=false;Object.assign(b,{x:x+k*width()*.45,y:py-r-13,vx:0,vy:630})},hit:p=>collide(p,{x:p.x,y:p.y+35,vx:0,vy:-640}),crab:()=>{ready=false;damage=4;Object.assign(b,{x:360,y:583,vx:100,vy:-600})},top:()=>{b.y=top-1;b.vy=-650},last:()=>{wall=2;damage=9;bricks.length=0;serve()},pick:ok=>{kit??=c.round(2);ky=py;x=cx(kit.options.indexOf(kit.target)^(ok?0:1));supply(0)}},dbg:()=>({`,
+    `fixture:{serve,cap:k=>caps.push({x,y:py-28,k}),bounce:k=>{returns=3;ready=false;Object.assign(b,{x:x+k*width()*.45,y:py-r-13,vx:0,vy:630})},hit:p=>collide(p,{x:p.x,y:p.y+35,vx:0,vy:-640}),crab:()=>{ready=false;damage=4;Object.assign(b,{x:360,y:583,vx:100,vy:-600})},top:()=>{b.y=top-1;b.vy=-650},last:()=>{wall=2;damage=9;bricks.length=0;serve()},pick:ok=>{kit??=c.round(2);ky=py;x=cx(kit.options.indexOf(kit.target)^(ok?0:1));supply(0)},
+      distantReturn:()=>{
+        ready=false;
+        x=target=104;
+        kit=c.round(2);
+        ky=730;
+        Object.assign(b,{x:max-3,y:510,vx:0,vy:630});
+      },
+    },dbg:()=>({`,
   );
   const out = {};
   new Function(
@@ -100,6 +108,22 @@ test("split, guns, stick and release",()=>{const {f,d,tick,s}=setup();f.serve();
 test("speed warning leads the change",()=>{const {f,d,tick,heard}=setup();f.bounce(1);tick(1);assert(d().speedWarn>0&&heard.includes(T.fasterP)&&!d().tier);tick(62);assert.equal(d().tier,1)})
 test("crab deflects, awards laser and warp advances",()=>{const {f,d,s,tick,c}=setup();f.crab();tick(1);assert(d().b.vx<0&&d().caps.some(p=>p.k===1));f.top();tick(1);assert(d().warp);s.dir("down");tick(78);assert.equal(d().wall,2);assert(c.extraCoins>=2)})
 test("finish requires last supply, wrong costs one life",()=>{const {f,c,d,tick}=setup();f.last();tick(1);assert(!d().clear&&d().kit);f.pick(false);assert(c.lives===2&&c.wrong===1&&!c.progress);c.progress=c.goal-1;f.pick(true);tick(100);assert(c.win)})
+
+test("the falling supply pauses early enough for a cross-court return", () => {
+  const { s, c, f, tick, d } = setup(9);
+  f.distantReturn();
+  s.solve();
+  tick(6);
+  assert(d().x > 210, "move toward the return lane before picking up supplies");
+  for (let i = 0; i < 5; i++) {
+    s.solve();
+    tick(8);
+  }
+  assert.equal(c.lives, 3);
+  assert.equal(c.wrong, 0);
+  assert.equal(c.progress, 0);
+  assert(d().b.vy < 0);
+});
 
 test("hundred mixed rallies clear both walls", () => {
   const failures = [];

@@ -76,8 +76,16 @@ export function masonry(c: GameCtx, radio = false) {
   let announce = 0,
     cue = 0,
     delay = 0;
-  const intercept = () => (b.vy > 0 ? (py - 28 - b.y) / b.vy : Infinity);
-  const priority = () => intercept() < 0.54 && b.y < py;
+  const paddleSpeed = 1550;
+  const intercept = () => (b.vy > 0 ? (py - r - 13 - b.y) / b.vy : Infinity);
+  const landingX = (seconds: number) => mirror(b.x + Math.max(0, seconds) * b.vx);
+  function priority() {
+    if (b.vy <= 0 || b.y >= py) return false;
+    const seconds = intercept();
+    // Make time for a cross-court save when the supply is on the far side.
+    const crossing = Math.abs(landingX(seconds) - x) / paddleSpeed;
+    return seconds < Math.max(0.54, crossing + 0.25);
+  }
   function supply(dt: number) {
     boost -= Math.sign(boost) * Math.min(Math.abs(boost), dt);
     cool -= dt;
@@ -239,7 +247,7 @@ export function masonry(c: GameCtx, radio = false) {
     if (key) target = x + key * 850 * dt;
     const half = width() / 2;
     target = clamp(target, 16 + half, 704 - half);
-    x += clamp(target - x, -dt * 1550, dt * 1550);
+    x += clamp(target - x, -dt * paddleSpeed, dt * paddleSpeed);
     if (ready) {
       b.x = x;
       return;
@@ -399,7 +407,7 @@ export function masonry(c: GameCtx, radio = false) {
       return;
     }
     if (b.vy <= 0) return;
-    const tx = mirror(b.x + ((py - r - 13 - b.y) * b.vx) / b.vy);
+    const tx = landingX(intercept());
     let nearest = Infinity,
       aim = tx;
     for (const p of bricks) {
