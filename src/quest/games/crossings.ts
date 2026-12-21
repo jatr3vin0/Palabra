@@ -3,7 +3,7 @@ import { onSurge } from "./surge";
 import { guided } from "./coach";
 import { T } from "../spoken";
 import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
-import { glass, slab, line, type G } from "./field";
+import { glass, slab, line, oval, type G } from "./field";
 export const crucigrama: GameDef = {
   id: "crucigrama",
   mechanic: "crossing-letters",
@@ -442,6 +442,88 @@ export function crossings(c: GameCtx, radio = false) {
     360 + (p.x - (entries[0].slots.length - 1) / 2) * gap();
   const Y = (p: Cell) =>
     (open ? 416 : 442) + (p.y - top - (height - 1) / 2) * gap();
+  function exhibit(g: G, i: number, x: number, y: number, large: boolean) {
+    const w = glossary[i];
+    if (!w) return;
+    if (w.emoji) {
+      c.item(g, w, "w2p", x, y - 6, large ? 113 : 72, { hl: 1 });
+    } else {
+      // An abstract word belongs on a real sign, with its meaning, rather
+      // than borrowing a picture of an unrelated object.
+      const width = large ? 178 : 111;
+      slab(g, x - width / 2, y - 39, width, 58, "#643e36", 10);
+      slab(g, x - width / 2 + 6, y - 32, width - 12, 44, "#ead195", 7);
+      label(g, w.en, x, y - 10, large ? 21 : 15, "#422838", width - 20);
+    }
+    const width = large ? 205 : 118;
+    slab(g, x - width / 2, y + 42, width, large ? 40 : 29, "#174943", 8);
+    label(
+      g,
+      w.es,
+      x,
+      y + (large ? 62 : 56),
+      large ? 25 : 18,
+      "#fff2d1",
+      width - 12,
+    );
+  }
+  function completedScene(g: G) {
+    // Each finished entry becomes a lighted part of the scene.
+    const land = board === 0 ? "#395276" : board === 1 ? "#537247" : "#4d5377";
+    const shade = board === 0 ? "#242c45" : board === 1 ? "#384e39" : "#343549";
+    slab(g, 22, 282, 676, 617, shade, 26);
+    slab(g, 29, 301, 662, 579, land, 24);
+    if (board === 0) {
+      for (let i = 0; i < 10; i++) {
+        const x = 38 + i * 65;
+        slab(g, x, 313, 58, 189, i % 2 ? "#c58c70" : "#af6d61", 8);
+        slab(g, x, 311, 58, 34, i % 2 ? "#a95666" : "#d28d58", 6);
+        slab(g, x + 14, 365, 22, 36, "#f3cc79", 5);
+      }
+    } else if (board === 1) {
+      oval(g, 540, 375, 53, 50, "#e9bf6c");
+      for (let i = 0; i < 6; i++) {
+        const x = 40 + i * 117;
+        oval(g, x, 429, 156, 71, i % 2 ? "#688d54" : "#799b54");
+        line(g, 363, 408, x, 873, "#9c9b58", 7);
+      }
+      line(g, 44, 450, 677, 450, "#ddc48a", 10);
+    } else {
+      for (let i = 0; i < 9; i++) {
+        const x = 43 + i * 72;
+        slab(g, x, 339, 62, 137, "#7f88a1", 6);
+        slab(g, x + 7, 312, 21, 34, "#98a4ba", 4);
+        slab(g, x + 36, 312, 21, 34, "#98a4ba", 4);
+        slab(g, x + 24, 380, 15, 45, "#303a5a", 6);
+      }
+    }
+    for (let i = 0; i < entries.length; i++) {
+      const raised = Math.max(0, 1 - walk / 2 + i * 0.09);
+      const y = (i < 2 ? 532 : 747) + 32 * raised * raised;
+      const x = i === 2 && entries.length === 3 ? 360 : i % 2 ? 535 : 185;
+      const wood =
+        board === 0 ? "#8e5256" : board === 1 ? "#826349" : "#596988";
+      oval(g, x, y + 74, 133, 25, "#1a203e66");
+      slab(g, x - 130, y - 65, 260, 140, wood, 10);
+      slab(g, x - 115, y - 54, 230, 94, "#253954", 12);
+      if (board === 0)
+        for (let stripe = 0; stripe < 8; stripe++)
+          slab(
+            g,
+            x - 128 + stripe * 32,
+            y - 82,
+            32,
+            30,
+            stripe % 2 ? "#fff0bb" : "#d76165",
+            5,
+          );
+      else {
+        line(g, x - 130, y - 67, x, y - 110, wood, 13);
+        line(g, x, y - 110, x + 130, y - 67, wood, 13);
+      }
+      exhibit(g, i, x, y, true);
+    }
+  }
   function landmark(g: G, i: number, x: number, y: number, done: boolean) {
     const wall = done ? "#ffcb76" : "#677d97",
       roof = done ? "#c94243" : "#455773";
@@ -466,7 +548,11 @@ export function crossings(c: GameCtx, radio = false) {
         hl: done ? 1 : 0,
         alpha: done || visited.has(i) ? 1 : 0.78,
       });
-    else label(g, w?.en || String(i + 1), x, y, 20, "#fff", 102);
+    else if (w && done) {
+      slab(g, x - 56, y - 28, 112, 61, "#694335", 8);
+      slab(g, x - 51, y - 22, 102, 49, "#efd494", 5);
+      label(g, w.en, x, y + 1, 18, "#432c38", 93);
+    } else label(g, w?.en || String(i + 1), x, y, 20, "#fff", 102);
     if (!i && locked()) {
       slab(g, x - 30, y - 20, 60, 46, "#222e46");
       label(g, "×", x, y, 36, "#ffbc77");
@@ -542,6 +628,10 @@ export function crossings(c: GameCtx, radio = false) {
     g.fillStyle = ["#1b1a34", "#11333f", "#272243"][board];
     g.fillRect(0, 0, 720, 1000);
     horizon(g, c);
+    if (radio && gate) {
+      completedScene(g);
+      return;
+    }
     label(g, "◆ " + Math.min(boards, board + 1) + " / " + boards, 95, 190, 24);
     slab(g, 210, 171, 130, 30, "#334669");
     slab(g, 210, 171, (130 * ink) / 65, 30, "#27ada5");

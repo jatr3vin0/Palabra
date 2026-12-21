@@ -2,14 +2,19 @@
 const { chromium, webkit } = require("playwright"),
   assert = require("node:assert/strict"),
   fs = require("node:fs");
-async function scenario({ level, mode }) {
+async function scenario({ level, mode, words }) {
   const q = window.__quest,
     e = q.engine,
     canvas = e.canvas,
     g = e.g;
   q.closeAll();
   Object.assign(q.save(), { gender: "boy", stage: 2 });
-  q.play("crucigrama", undefined, undefined, level);
+  q.play(
+    "crucigrama",
+    mode === "art-text" ? words : undefined,
+    undefined,
+    level,
+  );
   const c = q.session(),
     s = c.scene,
     d = () => s.dbg(),
@@ -112,6 +117,54 @@ async function scenario({ level, mode }) {
   } else if (mode === "shop") {
     tap(435, 184);
     check(d().money === 0 && d().cost === 3, "purchase");
+  } else if (mode === "art" || mode === "art-text") {
+    for (let board = 0; board < 3; board++) {
+      check(d().board === board, "world order");
+      const order = d().entries.map((_, i) => i);
+      if (d().locked) order.push(order.shift());
+      for (const i of order) {
+        visit(i);
+        tap(435, 927);
+        check(d().open, "keyboard open");
+        for (const k of d().entries[i].text) letter(k);
+        check(d().sites[i].done, "site restored");
+      }
+      tap(619, 924);
+      check(d().gate && d().sites.every((site) => site.done), "completed grid");
+      tick(46);
+      const captions = new Set(),
+        exhibits = new Set();
+      const fillText = g.fillText;
+      const item = c.item;
+      g.fillText = function (text, ...args) {
+        captions.add(text);
+        return fillText.call(this, text, ...args);
+      };
+      c.item = function (context, word, ...args) {
+        exhibits.add(word.es);
+        return item.call(this, context, word, ...args);
+      };
+      try {
+        g.setTransform(e.scale * e.dpr, 0, 0, e.scale * e.dpr, 0, 0);
+        s.draw(g);
+      } finally {
+        g.fillText = fillText;
+        c.item = item;
+      }
+      for (const site of d().sites) {
+        check(captions.has(site.word), "Spanish site caption");
+        if (mode === "art-text") {
+          check(
+            captions.has(words.find((word) => word.es === site.word).en),
+            "physical sign meaning",
+          );
+        } else check(exhibits.has(site.word), "picture object");
+      }
+      snap("scene-" + board);
+      until(() => c.over || d().board > board, 650);
+    }
+    until(() => !!s.encounter(), 120);
+    check(c.progress === c.goal && !c.wrong, "guardian unlocked with full credit");
   } else if (mode === "gate") {
     for (let i = 0; i < d().entries.length; i++) {
       visit(i);
@@ -170,12 +223,26 @@ async function scenario({ level, mode }) {
         Object.assign(__quest.save(), { stage: 2, gender: "boy" });
       });
       for (const mode of (
-        process.env.MODES || "visit,shop,write,crack,gate"
+        process.env.MODES || "visit,shop,write,crack,gate,art,art-text"
       ).split(",")) {
         for (let level = 1; level <= 10; level++) {
           const { shots, ...result } = await p.evaluate(scenario, {
             level,
             mode,
+            words: [
+              ["calma", "calm"],
+              ["duda", "doubt"],
+              ["suerte", "luck"],
+              ["prisa", "hurry"],
+              ["pena", "sorrow"],
+              ["pausa", "pause"],
+              ["ritmo", "rhythm"],
+              ["ansia", "longing"],
+              ["mitad", "half"],
+              ["deseo", "desire"],
+              ["inicio", "start"],
+              ["apoyo", "support"],
+            ].map(([es, en]) => ({ id: es, es, en, emoji: "", cat: "" })),
           });
           if (process.env.SHOTS)
             for (const [id, data] of Object.entries(shots)) {

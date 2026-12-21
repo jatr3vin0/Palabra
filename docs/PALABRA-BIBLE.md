@@ -316,3 +316,5 @@ Pompas now announces its spelling bonus in each room and shows the full letter s
 Selva adds extra-heart rewards for score milestones at 5,000 and 15,000 points. The 10,000-point checkpoint rescue remains a separate reward.
 
 Buscaminas reveals the full daily word on the minefield, including long words from restricted packs. The added mine positions retain the starting letter pattern and a safe, deducible opening.
+
+Crucigrama builds a market, farm or fortress from the solved entries. The finished scene displays every word from its grid.

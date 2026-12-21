@@ -437,7 +437,7 @@ Each row refers to the batch size and original item number in the owner’s thre
 | 320 | 3 | Core found | A shared letter completing two streets earns 20 seconds and two bonus coins. A fixture constructs the crossing. |
 | 320 | 4 | Core found | Buying a letter spends two local coins initially, then prices rise. Solving streets funds later purchases. |
 | 320 | 5 | Core found | Dry ink requires the next correct letter of the clue to recover. This keeps the player in the grid. A fixture checks a rejected refill and recovery. |
-| 320 | 6 | Partial | Market, farm and fortress buildings gain color and display their actual solved Spanish words. World objects follow the learning pool, without restricting vocabulary to one theme. |
+| 320 | 6 | Partial | Solving entries restores each site. Checking a completed grid reveals the full market, farm or fortress with an exhibit for every solved word. Pictured words show their own objects. Words without art get physical signs carrying the Spanish and English meanings. |
 | 320 | 7 | Core found | Cracks remove incorrect letters on the paced timer. Pointer checks cover the break and disappearance. |
 | 320 | 8 | Core found | The final central street stays protected until its branches are solved. Its word is graded first when checking the grid. A fixture attempts early access and then unlocks it. |
 

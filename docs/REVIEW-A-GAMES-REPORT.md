@@ -1393,3 +1393,9 @@ The physics tests checked threshold boundaries, one-time rewards, the checkpoint
 The daily board keeps the selected word’s initial as its mine pattern and extends it for longer words. Every letter appears in reading order, including accented letters. The board still has a safe opening and uses number clues to make each length deducible. The footer shows the full spelling with spaces and punctuation and the English gloss. No new spoken lines.
 
 An independent model solved all 572 letter-and-length combinations through visible number clues. All 140 focused Chromium and WebKit scenarios and 20 campaign runs passed. The full input route verified electrodoméstico and la responsabilidad from a constrained daily pool on all ten levels.
+
+## Crucigrama · completed scenes
+
+Each correctly solved entry lights its site. Checking the grid now opens an animated scene showing the completed market, farm or fortress with all solved objects and labels. Unpictured words appear on painted signs with their meanings. The central lock, optional ink purchases and Spanish grading retain their existing rules. No new spoken lines.
+
+All 100 focused control checks passed. A separate set of 40 full routes verified all three completed scenes across ten levels in Chromium and WebKit, using both picture-backed and unpictured vocabulary. The tests verified every word was drawn before the guardian and checked full Spanish credit.
