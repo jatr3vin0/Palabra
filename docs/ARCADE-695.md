@@ -564,18 +564,18 @@ Each row refers to the batch size and original item number in the owner’s thre
 | 225 | 9 | Not located | Assembling the key question calls the existing clue and starts field movement toward the indicated tree. Reaching the objective releases the held credit. |
 | 225 | 10 | Partial | A clean linked order starting with Luego grants a cloak and four coins. All 20 final bridge scenarios observed the +2 clean leg, a separate +4 award and exactly one linked-order banner. |
 | 225 | 11 | Not located | Optional speech uses browser recognition. Tests simulated callbacks. Live microphone accuracy remains open. |
-| 225 | 12 | Partial | Before the last crate on selected ranked orders, two placed crates reverse. A seven-second countdown leads to the alarm if ignored. Touch tests repair the pair on level ten. |
+| 225 | 12 | Partial | On selected ranked orders, the enemy scrambles the fully built sentence before the crew moves. Select both switched slots within seven seconds to dispatch the corrected order. The earlier mid-build swaps still occur on other orders. Ignoring the sabotage costs a life and retries the order without grading Spanish. |
 | 225 | 13 | Partial | Five assembled orders transfer control to a moving van. Start the engine, steer through the fork, jump the river, time a boost and cross three or four bridge gates. A clean leg earns two extra coins. |
 | 225 | 14 | Partial | Four collectible verb cards persist in Verbos. Select Abre, Cierra, Empuja or Tira to assign a red door, closed-door warning, dangerous road or boat mission. It replaces a supply or flexible order. A clean assignment gives three coins and armor once. The convoy remains five legs. |
 | 225 | 15 | Not located | The daily first transmission tracks a local streak and top three. |
 | 150 | 1 | Partial | Orders dispatch the team or transfer control to the player. On a failed delivery the team heads toward the wrong destination, an alarm appears and the same order returns. The first-level test checks one life and one wrong response. |
 | 150 | 2 | Not located | Omitting No fails assembly. After a correct negative order, activating the forbidden switch still triggers the trap. The level two scenario deliberately hits the trap and checks the replay. |
-| 150 | 3 | Partial | Static and tuning affect dispatch. Tuning can restore armor. |
+| 150 | 3 | Partial | Static and tuning affect dispatch. Tuning can restore armor. Manual replay removes two seconds from a beginner's mission clock and three at higher ranks. Assembly and execution use that same clock. |
 | 150 | 4 | Not located | The lamp grants cloak and the bridge order changes the crossing. |
 | 150 | 5 | Not located | Drag the next word onto its successor to hoist both and earn a coin on landing. Other pairs swap positions. Patrols and radio tuning stay live. A wrong belt slot jams the line. The crane follows an automatic path. |
 | 150 | 6 | Not located | Question and reply pairs cover a location, a departure time and a key holder. The level five browser scenario checks the diversion before assembling the reply. |
-| 150 | 7 | Core found | A jammer swaps the last placed pair before dispatch. Tapping the reversed slots restores the order and grants a short cloak. Voice input bypasses this swap. |
-| 150 | 8 | Partial | A timed rival builds a competing transmission. Clean orders can steal the next verb. |
+| 150 | 7 | Core found | A jammer can swap adjacent words before transmission, including after a completed voice order. Selecting the reversed pair restores the order and grants a short cloak. |
+| 150 | 8 | Partial | Two live desks build independent Spanish sentences. Transmitting first steals the rival's actual next tile. A stolen opening verb delays the rival for six seconds. A later tile delays them for 3.5 seconds. A completed rival sentence is spoken from the right channel and sends a patrol. |
 | 150 | 9 | Partial | A pursuing patrol closes during the escape. A missed maneuver consumes armor or a life and repeats the same spoken order at that gate. The driver retains the sentence and earns credit once on completion. |
 | 150 | 10 | Partial | Clean transmissions earn Agente, Capitán or Comandante. A flawless session unlocks optional routes in the first four chapters and advanced orders in later ones. The past-tense guard report closes the door. The idiom warns of a burning road. A wrong route raises an alarm and replays the order. |
 

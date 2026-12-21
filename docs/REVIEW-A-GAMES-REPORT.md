@@ -1560,13 +1560,20 @@ zon zu zue zum zur zá zás zó zón zú á ág ál án
 
 </details>
 
+### Frases transmission duels and mission clock
+
+Frases now shows two live sentence desks. The rival places their own crates one at a time, transmits their completed Spanish order through the right audio channel and calls a patrol. Finishing first steals the rival's next available crate. A stolen opening verb blocks the rival for six seconds, and a later tile delays them for 3.5 seconds. The incomplete rival sentence carries into the next order until the missing crate is replaced. Word credit still follows the rescue or escape action.
+
+Replay costs two mission seconds on beginner stages and three on later stages. The displayed clock runs through assembly and field execution. Expiry costs one life and restores the same order with a fresh clock. Correctly assembling an order can now trigger a swap just before the crew moves. Select both misplaced words within seven seconds to repair it. Later stages reveal the pair near the deadline. Existing mid-build sabotage and the rescue, voice-input and convoy paths remain playable. Unrepaired sabotage is a hazard and leaves the Spanish grade unchanged. This pass reuses the existing recorded lines, including the rival orders. It adds no spoken text.
+
+Chromium and WebKit passed all 40 campaign runs and 128 mission, rank and verb-card scenarios. Focused checks covered the exact replay debit, correct and incorrect repairs, expiry, the rival's patrol, the two theft delays and the unfinished board carrying over. The standard bot finished 11/11 with three lives in 70 seconds and reported no page errors. Four preview cases identified the original and rival audio buffers and confirmed that the original line ended before the rival line began. Physical microphone recognition remains open.
+
 ### Remaining historical upgrades · 21 December
 
-The closeout started with 28 partial implementation items. The changes above resolve 21 implementation items, counting equivalent requests under both original list numbers. Seven remain. Pronunciation, timing acceptance and the final 55-game regression still apply to the updated collection.
+The closeout started with 28 partial implementation items. The changes above resolve 24 implementation items, counting equivalent requests under both original list numbers. Four remain. Pronunciation, timing acceptance and the final 55-game regression still apply to the updated collection.
 
 | Game | Partial items outstanding | Work outstanding |
 | --- | ---: | --- |
-| Frases | 3 | Sabotage before execution, real time cost for listening again, and the split-screen sentence duel |
 | Bandejas | 2 | One two-minute day budget and a customer reputation consequence for spoiled goods |
 | Bloques | 2 | A signature technique for every piece and directional treasure excavation clues |
 

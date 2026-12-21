@@ -74,6 +74,15 @@ async function mission(input) {
   const delay = (frames = 32) => {
     while (frames-- > 0 && !c.over) tick();
   };
+  function repairSlots() {
+    const { repair, order } = debug();
+    const length = order.split(" ").length;
+    const pitch = Math.min(150, 656 / length);
+    const x = 360 + (repair - (length - 1) / 2) * pitch;
+    tap(x, 600);
+    tap(x + pitch, 600);
+    check(debug().repair < 0, "repair");
+  }
   function error(action) {
     const { progress, lives, wrong } = c,
       { order } = debug();
@@ -149,7 +158,7 @@ async function mission(input) {
       "stored command rank",
     );
     if (level <= 4 && !earn) {
-      tap(542, 344);
+      tap(542, 400);
       check(debug().advancedReplay, "replay gating");
       snap("briefing");
     }
@@ -203,13 +212,7 @@ async function mission(input) {
       delay(32);
       sequence.splice(0, 2);
       if (debug().repair >= 0) {
-        const index = debug().repair;
-        tap(
-          360 +
-            (index - (sequence.length + 1) / 2) *
-              Math.min(150, 656 / (sequence.length + 2)),
-          600,
-        );
+        repairSlots();
         sabotage++;
       }
     }
@@ -219,11 +222,8 @@ async function mission(input) {
       tap(a[0], a[1]);
       delay(32);
       if (debug().repair >= 0) {
-        const { repair } = debug(),
-          len = order.split(" ").length;
         snap("swap");
-        tap(360 + (repair - (len - 1) / 2) * Math.min(150, 656 / len), 600);
-        check(debug().repair === -1, "repair");
+        repairSlots();
         sabotage++;
       }
     }
@@ -614,7 +614,7 @@ async function interactions() {
   check(c.progress === 1, "accepted voice");
   const daily = () => {
     load();
-    drag(360, 342);
+    drag(360, 400);
     const { order, crates } = s.dbg();
     drag(560, 915);
     drag(560, 915);
@@ -632,6 +632,216 @@ async function interactions() {
   return "stack, patrol, simulated speech and daily replay passed";
 }
 
+function duelChecks() {
+  const q = window.__quest,
+    e = q.engine;
+  let c, s, spoken;
+  const check = (ok, reason) => {
+    if (!ok) throw new Error(reason + " " + JSON.stringify(s.dbg()));
+  };
+  function start(level) {
+    q.closeAll();
+    Object.assign(q.save(), { gender: "boy", stage: 2 });
+    q.play("frases", undefined, undefined, level);
+    c = q.session();
+    s = c.scene;
+    spoken = [];
+    const say = c.say.bind(c);
+    c.say = (text, ...args) => {
+      spoken.push([text, args[0]]);
+      say(text, ...args);
+    };
+  }
+  const dbg = () => s.dbg();
+  function until(pred, limit = 1750) {
+    for (let i = 0; i < limit; i++) {
+      if (pred()) return;
+      c.tick(1 / 60);
+      s.update(1 / 60);
+      c.fx.update(1 / 60);
+    }
+    check(pred(), "condition did not resolve");
+  }
+  function tap(x, y) {
+    const p = { x, y };
+    Object.assign(c.ptr, p, { down: true });
+    s.down(p);
+    c.ptr.down = false;
+    s.up(p);
+  }
+  function assemble() {
+    const order = dbg().order.split(" ");
+    for (let i = 0; i < order.length; i++) {
+      const crate = dbg().crates.find((a) => a[3] < 0 && a[2] === order[i]);
+      check(crate, "expected crate");
+      until(() => {
+        tap(crate[0], crate[1]);
+        return dbg().placed === i + 1;
+      }, 100);
+    }
+  }
+  const results = [];
+  const shots = {};
+  function snapshot(name) {
+    e.g.setTransform(e.scale * e.dpr, 0, 0, e.scale * e.dpr, 0, 0);
+    s.draw(e.g);
+    shots[name] = e.canvas.toDataURL("image/jpeg", 0.87).split(",")[1];
+  }
+  for (const level of [1, 4, 7, 10]) {
+    start(level);
+    const { order, orderBudget, replayCost } = dbg();
+    const lives = c.lives;
+    let frames = 0;
+    until(() => frames++ === 60, 61);
+    const tickCost = orderBudget - dbg().orderTime;
+    check(tickCost > 0.5 * c.speed && tickCost < c.speed, "mission clock pace");
+    let before = dbg().orderTime;
+    tap(650, 930);
+    check(
+      Math.abs(before - dbg().orderTime - replayCost) < 0.00001,
+      "replay debit",
+    );
+    check(
+      spoken.at(-1)?.[0] === order,
+      "replay calls the intercepted sentence",
+    );
+    before = dbg().orderTime;
+    s.hint();
+    check(
+      Math.abs(before - dbg().orderTime - replayCost) < 0.00001,
+      "hint replay debit",
+    );
+    for (let i = 0; i < 20 && dbg().stage === 0; i++) tap(650, 930);
+    check(
+      dbg().stage === 3 && c.lives === lives - 1 && !c.wrong && !c.progress,
+      "deadline counts as a hazard",
+    );
+    if (level === 1) snapshot("deadline");
+    until(() => dbg().stage === 0);
+    check(
+      dbg().order === order && !dbg().placed && dbg().orderTime === orderBudget,
+      "same order receives a fresh clock",
+    );
+    results.push({ level, replayCost, budget: orderBudget });
+  }
+
+  for (const initial of [true, false]) {
+    start(1);
+    if (!initial) until(() => dbg().rivalPlaced === 1);
+    const original = dbg().rivalWords.slice();
+    snapshot(initial ? "duel-start" : "rival-placed");
+    assemble();
+    const { stolen, snatched, rivalPlaced, skipTimer } = dbg();
+    check(
+      stolen === 1 && dbg().duel === 1 && snatched === original[rivalPlaced],
+      "take rival's actual next tile",
+    );
+    check(
+      rivalPlaced === Number(!initial) && skipTimer === (initial ? 6 : 3.5),
+      "stealing a verb blocks longer",
+    );
+    until(() => dbg().stage === 0);
+    check(
+      dbg().skipTimer === skipTimer &&
+        dbg().rivalPlaced === rivalPlaced &&
+        dbg().rivalWords.join() === original.join(),
+      "unfinished rival board persists",
+    );
+    snapshot(initial ? "verb-stolen" : "tile-stolen");
+    until(() => dbg().skipTimer === 0);
+    check(dbg().rivalPlaced === rivalPlaced, "no progress with a missing tile");
+    until(() => dbg().rivalPlaced > rivalPlaced);
+  }
+
+  start(1);
+  until(() => dbg().duel === -1);
+  check(
+    dbg().rivalPlaced === dbg().rivalWords.length &&
+      dbg().hunt > 0 &&
+      !c.progress,
+    "rival sends a complete order and summons a patrol",
+  );
+  check(
+    spoken.at(-1)?.[0] === dbg().rivalWords.join(" ") &&
+      spoken.at(-1)?.[1] === 1,
+    "right radio channel plays the rival’s own sentence",
+  );
+  snapshot("rival-transmitted");
+  assemble();
+  check(
+    dbg().stolen === 0 && dbg().duel === -1,
+    "a late transmission cannot steal a tile",
+  );
+
+  for (const repair of [false, true]) {
+    start(10);
+    const order = dbg().order;
+    assemble();
+    const scrambled = dbg();
+    check(
+      scrambled.stage === 0 &&
+        scrambled.repair >= 0 &&
+        scrambled.placed === order.split(" ").length &&
+        scrambled.slots.join(" ") !== order &&
+        !c.progress &&
+        !c.wrong,
+      "enemy swaps a fully built order before dispatch",
+    );
+    snapshot("full-sabotage");
+    if (repair) {
+      const middle = (scrambled.slots.length - 1) / 2;
+      const pitch = Math.min(150, 656 / scrambled.slots.length);
+      tap(360, 690);
+      check(
+        dbg().repair === scrambled.repair,
+        "unrelated tap cannot fix the swap",
+      );
+      const x = (slot) => 360 + (slot - middle) * pitch;
+      tap(x(scrambled.repair), 602);
+      check(
+        dbg().repairPick === scrambled.repair && dbg().stage === 0,
+        "first word is a selection, not a repair",
+      );
+      tap(x(scrambled.repair === 0 ? 2 : 0), 602);
+      check(
+        dbg().repair === scrambled.repair && dbg().repairPick < 0 && !c.wrong,
+        "wrong pair leaves the transmission locked",
+      );
+      tap(x(scrambled.repair), 602);
+      tap(x(scrambled.repair + 1), 602);
+      check(
+        dbg().slots.join(" ") === order &&
+          dbg().repair < 0 &&
+          dbg().stage === 1 &&
+          !c.progress &&
+          !c.wrong,
+        "repair transmits but the crew still has to act",
+      );
+      check(
+        dbg().orderTime === scrambled.orderTime,
+        "dispatch retains remaining mission time",
+      );
+      let fieldFrames = 0;
+      until(() => fieldFrames++ === 60, 61);
+      check(
+        dbg().orderTime < scrambled.orderTime,
+        "clock runs during field movement",
+      );
+      snapshot("repaired-transmission");
+    } else {
+      const lives = c.lives;
+      until(() => dbg().stage === 3);
+      check(
+        c.lives === lives - 1 && !c.wrong && !c.progress,
+        "unfixed sabotage hurts without grading Spanish",
+      );
+      until(() => dbg().stage === 0);
+      check(dbg().order === order, "sabotaged order retries");
+    }
+  }
+  return { results, shots };
+}
+
 (async () => {
   for (const lib of [chromium, webkit]) {
     const b = await lib.launch(),
@@ -646,6 +856,20 @@ async function interactions() {
       await p.goto("http://127.0.0.1:8123/");
       await p.waitForFunction(() => window.__quest);
       await p.evaluate(() => cancelAnimationFrame(__quest.engine.raf));
+      if (process.env.DUEL) {
+        const { shots, results } = await p.evaluate(duelChecks);
+        if (process.env.SHOTS) {
+          fs.mkdirSync(process.env.SHOTS, { recursive: true });
+          for (const [name, jpeg] of Object.entries(shots))
+            fs.writeFileSync(
+              `${process.env.SHOTS}/${lib.name()}-${name}.jpg`,
+              Buffer.from(jpeg, "base64"),
+            );
+        }
+        assert.deepEqual(faults, []);
+        console.log(lib.name(), JSON.stringify(results));
+        continue;
+      }
       // Check unarmored damage on fresh storage before the shared festival can award armor.
       console.log(lib.name(), await p.evaluate(interactions));
       for (const level of process.env.CARDS

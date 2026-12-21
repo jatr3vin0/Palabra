@@ -132,6 +132,14 @@ const profiles = [
   "#622c53",
 ];
 const targetX = [124, 354, 594];
+const rivalOrders = [
+  "seal",
+  "gate",
+  "winch",
+  "freight",
+  "ferry",
+  "redGate",
+] as const;
 export function rescue(
   c: GameCtx,
   legacy: Word[],
@@ -172,10 +180,13 @@ export function rescue(
     alarm = 0,
     cloak = 0,
     hunt = 0,
-    rival = 0,
     radio = 0,
     dial = 100,
     tuned = false;
+  const replayCost = rank > 0 ? 3 : 2;
+  let orderBudget = 0,
+    orderTime = 0,
+    replaySpent = 0;
   let step = 0,
     dest = 0,
     hero = 90,
@@ -187,6 +198,7 @@ export function rescue(
   let objective = -1,
     marker = -1,
     repair = -1,
+    repairPick = -1,
     repairTime = 0,
     hacked = false,
     light = false,
@@ -247,11 +259,15 @@ export function rescue(
   let failed = false,
     evaded = false,
     voiceArmed = false,
-    stealNext = false,
     skipTimer = 0;
   let hostile = "",
     intercepted = false,
+    rivalLine = "",
     rivalWords: string[] = [],
+    rivalPlaced = 0,
+    rivalLift = 0,
+    rivalDelay = 0,
+    duel = 0,
     snatched = "",
     inFlight = 0;
   let team = 0,
@@ -402,6 +418,61 @@ export function rescue(
     if (ledger) reserve++;
     else signalShield(1);
   });
+  function startDuel() {
+    const needsReplacement = duel === 1 && skipTimer > 0;
+    duel = 0;
+    if (needsReplacement) {
+      announce("Palabra robada · el rival busca un repuesto");
+      return;
+    }
+    const i = (level + agents) % rivalOrders.length;
+    const proposed = script(rivalOrders[i]);
+    rivalLine = proposed.startsWith(words[0] + " ")
+      ? script(rivalOrders[(i + 1) % rivalOrders.length])
+      : proposed;
+    rivalWords = rivalLine.split(" ");
+    rivalPlaced = rivalLift = skipTimer = 0;
+    rivalDelay = 0.6;
+    snatched = "";
+  }
+  function advanceDuel(dt: number) {
+    if (duel) return;
+    if (skipTimer > 0) {
+      skipTimer = Math.max(0, skipTimer - dt);
+      return;
+    }
+    if (rivalDelay > 0) {
+      rivalDelay -= dt;
+      return;
+    }
+    rivalLift += dt / (2.9 - 0.12 * level);
+    if (rivalLift < 1) return;
+    rivalLift -= 1;
+    if (++rivalPlaced < rivalWords.length) {
+      c.sfx("tick");
+      return;
+    }
+    duel = -1;
+    alarm = Math.max(alarm, 0.8);
+    hunt = Math.max(hunt, 5);
+    c.fx.burst(531, 329, coral, 24);
+    c.sfx("bad");
+    (c.say as (text: string, side: 1) => void)(rivalLine, 1);
+    announce("El rival transmitió · patrulla en camino");
+  }
+  function transmit() {
+    if (duel) return;
+    duel = 1;
+    if (skipTimer > 0) return;
+    snatched = rivalWords[rivalPlaced];
+    skipTimer = rivalPlaced === 0 ? 6 : 3.5;
+    rivalLift = 0;
+    stolen++;
+    if (!miss) c.extraCoins += 2;
+    c.fx.burst(530, 318, gold, 34);
+    c.fx.popup(521, 356, "− " + snatched, gold);
+    c.sfx("good");
+  }
   let ordered: Crate[] = [];
   function spawn() {
     stopMic();
@@ -419,11 +490,15 @@ export function rescue(
     ));
     newVerb = -1;
     words = ph.es.split(" ");
+    // One budget covers the crates, the transmission and any field route.
+    orderBudget = 22 + words.length * 2 - rank * 2 + (road() ? 7 : 0);
+    orderTime = orderBudget;
+    replaySpent = 0;
     placed = [];
     message = "";
     hacked = jammed = tuned = failed = evaded = decoy = false;
     step = elapsed = miss = cool = 0;
-    marker = repair = objective = -1;
+    marker = repair = repairPick = objective = -1;
     stage = 0;
     noticeTime = 0;
     repeat = rank === 0 ? 4.5 : 0;
@@ -449,8 +524,7 @@ export function rescue(
     hazardX = agents % 2 ? 182 : 446;
     hostile = "";
     intercepted = false;
-    rivalWords = script(agents % 2 ? "seal" : "gate").split(" ");
-    if (words[0] === rivalWords[0]) rivalWords = script("winch").split(" ");
+    startDuel();
 
     if (rank > 0 || op === "avoid" || op === "leave") {
       const es = interceptDecoys.find((w) => !words.includes(w));
@@ -476,29 +550,24 @@ export function rescue(
           222;
       a.y = 755 + (Math.floor(i / 3) - (rows - 1) / 2) * 86;
     });
-    if (stealNext) {
-      stealNext = false;
-      skipTimer = 3.5;
-      snatched = rivalWords[0];
-      announce("Verb stolen • rival stalled");
-    }
     if (op === "clue" || op === "night" || op === "agent")
       announce(
         script(op === "clue" ? "ask" : op === "night" ? "when" : "who"),
         4,
       );
   }
-  function fail(box?: Crate) {
+  function fail(box?: Crate, cause?: "clock" | "sabotage") {
     if (stage === 3 || c.over) return;
     stopMic();
     drop = undefined;
+    upper = lower = undefined;
     stage = 3;
     boom = 1.7;
     miss++;
     chain = 0;
     alarm = 0.66;
     hunt = 5;
-    repair = -1;
+    repair = repairPick = -1;
     if (box) box.shake = 0.65;
     inFlight = 0;
     jammed = !!box;
@@ -510,10 +579,18 @@ export function rescue(
       dest = targetX[marker];
     } else dest = hero < 360 ? 580 : 125;
     failed = true;
-    c.answer(false, hero, 432, ph);
+    if (cause) c.hurt(hero, 432);
+    else c.answer(false, hero, 432, ph);
     c.fx.burst(dest, 435, coral, 42);
     c.sfx("bad");
-    announce((jammed ? "Belt jam • " : "Alarm • ") + ph.es, 1.7);
+    announce(
+      cause === "clock"
+        ? "Tiempo agotado"
+        : cause === "sabotage"
+          ? "El mensaje salió alterado"
+          : (jammed ? "Belt jam • " : "Alarm • ") + ph.es,
+      1.7,
+    );
   }
   function complete() {
     if (c.over || stage === 2) return;
@@ -533,7 +610,10 @@ export function rescue(
       if (tuned) armor++;
     }
     if (daily && agents === 1) {
-      dailyScore = Math.max(1, Math.round(1000 - 30 * elapsed - 120 * miss));
+      dailyScore = Math.max(
+        1,
+        Math.round(1000 - 30 * (elapsed + replaySpent) - 120 * miss),
+      );
       if (journal.day !== day) {
         journal.streak = journal.day === day - 1 ? journal.streak + 1 : 1;
         journal.day = day;
@@ -542,12 +622,6 @@ export function rescue(
         journal.top.length = Math.min(3, journal.top.length);
         saveBook(journal);
       }
-    }
-    if (rival > 0 && !miss && skipTimer <= 0) {
-      stolen++;
-      stealNext = true;
-      c.extraCoins += 2;
-      c.fx.burst(567, 299, gold, 22);
     }
     if (
       (op === "gate" || op === "seal" || op === "freight" || op === "winch") &&
@@ -611,7 +685,7 @@ export function rescue(
       c.fx.popup(360, 419, "Luego ×2   +4", teal);
     }
     last = ph.id;
-    alarm = hunt = rival = 0;
+    alarm = hunt = 0;
     c.fx.burst(hero, 428, teal, 28);
     c.sfx("win");
     if (agents === c.goal) {
@@ -645,6 +719,7 @@ export function rescue(
           : 0);
   function dispatch() {
     stopMic();
+    transmit();
     if (road()) {
       stage = 1;
       cool = 0; // Crate debounce ends when control transfers to the driver.
@@ -712,26 +787,44 @@ export function rescue(
     cool = voice ? 0 : 0.27;
     inFlight = voice ? 0 : 0.23;
     c.sfx("pop");
+    const full = placed.length === words.length;
     if (
-      !voice &&
       !hacked &&
       rank &&
-      placed.length === words.length - 1 &&
-      placed.length >= 2 &&
-      (agents + level) % 3 === 0
-    ) {
-      hacked = true;
-      repair = placed.length - 2;
-      repairTime = 7;
-      [placed[repair], placed[repair + 1]] = [
-        placed[repair + 1],
-        placed[repair],
-      ];
-      announce("Jammer • tap the switched pair", 7);
-      c.sfx("bad");
+      ((full && (agents + level) % 3 === 0) ||
+        (!voice &&
+          rank >= 2 &&
+          placed.length === words.length - 1 &&
+          (agents + level) % 3 === 1)) &&
+      scramble()
+    )
       return;
+    if (full) dispatch();
+  }
+  function scramble() {
+    let i = placed.length - 2;
+    while (i >= 0 && placed[i].word.es === placed[i + 1].word.es) i--;
+    if (i < 0) return false;
+    hacked = true;
+    repair = i;
+    repairPick = -1;
+    repairTime = 7;
+    [placed[i], placed[i + 1]] = [placed[i + 1], placed[i]];
+    inFlight = 0;
+    c.fx.burst(360, 570, coral, 46);
+    c.sfx("bad");
+    return true;
+  }
+  function replay() {
+    if (stage > 1 || c.over) return;
+    c.say(ph.es);
+    replaySpent += replayCost;
+    orderTime = Math.max(0, orderTime - replayCost);
+    if (orderTime <= 0) fail(undefined, "clock");
+    else {
+      c.fx.popup(654, 870, "−" + replayCost + " s", coral);
+      if (repair < 0) announce("Radio  −" + replayCost + " s", 1.35);
     }
-    if (placed.length === words.length) dispatch();
   }
   function tune(x: number) {
     dial = clamp(x, 42, 520);
@@ -739,7 +832,7 @@ export function rescue(
       tuned = true;
       cloak = Math.max(2.5, cloak);
       hunt = 0;
-      rival = Math.max(0, rival - 0.35);
+      rivalDelay = Math.max(2.5, rivalDelay);
       c.say(ph.es);
       c.sfx("good");
       announce("Clean signal • armor on a clean order");
@@ -751,6 +844,13 @@ export function rescue(
   spawn();
   function advance(dt: number) {
     if (ledger) return;
+    if (stage <= 1) {
+      orderTime = Math.max(0, orderTime - dt);
+      if (orderTime <= 0) {
+        fail(undefined, "clock");
+        return;
+      }
+    }
     if (upper && lower && !c.over) {
       lift += dt / 0.94;
       if (lift >= 1) {
@@ -795,7 +895,6 @@ export function rescue(
     cool -= dt;
     noticeTime -= dt;
     cloak -= dt;
-    skipTimer -= dt;
     inFlight -= dt;
     dodgeTime -= dt;
     if (
@@ -870,6 +969,7 @@ export function rescue(
       if (boom <= 0) {
         stage = 0;
         placed = [];
+        orderTime = orderBudget;
         message = "";
         step = 0;
         jammed = false;
@@ -880,6 +980,7 @@ export function rescue(
       }
     } else {
       if (stage === 0) {
+        advanceDuel(dt);
         if (c.held("left") || c.held("right"))
           dest = clamp(dest + dt * (c.held("left") ? -370 : 370), 55, 665);
         else if (op === "hold" || op === "scout" || op === "vault")
@@ -898,7 +999,7 @@ export function rescue(
       )
         c.say(ph.es);
       if (repair >= 0 && (repairTime -= dt) <= 0) {
-        fail();
+        fail(undefined, "sabotage");
         return;
       }
       if (stage === 1) {
@@ -946,15 +1047,6 @@ export function rescue(
         }
       }
       if (cloak <= 0) {
-        if (skipTimer <= 0)
-          rival += dt * (0.06 + rank * 0.012 + (road() ? 0.018 : 0));
-        if (rival >= 1) {
-          rival = 0;
-          alarm = 0.8;
-          hunt = 5;
-          announce("Patrol inbound • tune the radio");
-          c.sfx("tick");
-        }
         alarm +=
           dt *
           (0.042 + rank * 0.01 + (Math.abs(scan() - hero) < 56 ? 0.067 : 0));
@@ -1234,15 +1326,41 @@ export function rescue(
   }
   function hint() {
     c.hintOn = true;
-    c.say(ph.es);
+    replay();
   }
   function clearRepair() {
     const i = repair;
     [placed[i], placed[i + 1]] = [placed[i + 1], placed[i]];
-    repair = -1;
+    repair = repairPick = -1;
     noticeTime = 0;
     c.sfx("good");
     cloak = Math.max(2, cloak);
+    c.fx.burst(slotX(i) + (slotX(i + 1) - slotX(i)) / 2, 590, teal, 44);
+    if (placed.length === words.length) dispatch();
+  }
+  function selectRepair(x: number) {
+    const pitch = Math.min(150, 656 / words.length);
+    const slot = Math.round((x - slotX(0)) / pitch);
+    if (slot < 0 || slot >= placed.length) return;
+    if (repairPick < 0 || repairPick === slot) {
+      repairPick = slot;
+      c.sfx("tick");
+    } else if (
+      Math.min(repairPick, slot) === repair &&
+      Math.max(repairPick, slot) === repair + 1
+    )
+      clearRepair();
+    else {
+      repairPick = -1;
+      c.sfx("tick");
+    }
+  }
+  function markedSwap(slot: number) {
+    return (
+      repair >= 0 &&
+      (repairTime < 2.5 || rank < 2 || c.hintOn) &&
+      (slot === repair || slot === repair + 1)
+    );
   }
   function crate(g: G, a: Crate, x: number, y: number) {
     const next = c.hintOn && a.word.es === words[placed.length];
@@ -1312,6 +1430,92 @@ export function rescue(
       30,
     );
   }
+  function clockChip(g: G) {
+    slab(g, 561, 203, 129, 34, "#10243e", 8);
+    label(
+      g,
+      "Tiempo " + Math.ceil(orderTime) + " s",
+      625,
+      221,
+      19,
+      orderTime <= 6 ? coral : gold,
+    );
+  }
+  function duelDesk(g: G, enemy: boolean) {
+    const x = enemy ? 365 : 20;
+    const accent = enemy ? coral : teal;
+    const current = enemy ? rivalPlaced : placed.length;
+    const limit = enemy ? rivalWords.length : words.length;
+    const cols = limit > 4 ? 4 : limit;
+    const size = 310 / cols;
+    const blocked = enemy && skipTimer > 0;
+    const title = enemy
+      ? blocked
+        ? "RIVAL · FALTA «" + snatched + "»"
+        : duel < 0
+          ? "RIVAL · ENVIADO"
+          : "RIVAL"
+      : "TU ORDEN · " + Math.ceil(orderTime) + " s";
+    slab(g, x, 277, 335, 94, enemy ? "#391d36" : "#122f42", 10);
+    slab(g, x + 13, 281, 309, 3, accent, 1);
+    person(g, x + 28, 310, 0.22, enemy ? guard : suit, time, still);
+    label(
+      g,
+      title,
+      x + 178,
+      300,
+      21,
+      !enemy && orderTime <= 6 ? coral : accent,
+      278,
+    );
+    for (let i = 0; i < limit; i++) {
+      const left = x + 13 + (i % cols) * size;
+      const y = i < cols ? 314 : 342;
+      const missing = blocked && i === current;
+      const selected = !enemy && i === repairPick;
+      const swapped = !enemy && markedSwap(i);
+      slab(
+        g,
+        left,
+        y,
+        size - 4,
+        23,
+        selected
+          ? "#305f8e"
+          : missing || swapped
+            ? "#a83f51"
+            : i < current
+              ? enemy
+                ? "#824760"
+                : "#17675d"
+              : "#24364c",
+        5,
+      );
+      label(
+        g,
+        missing
+          ? "×"
+          : i < current
+            ? enemy
+              ? rivalWords[i]
+              : placed[i].word.es
+            : "·",
+        left + (size - 4) / 2,
+        y + 12,
+        18,
+        "#fff",
+        size - 10,
+      );
+    }
+    if (enemy && !blocked && !duel && current < limit && rivalLift > 0.58) {
+      const t = (rivalLift - 0.58) / 0.42;
+      const end = x + 13 + ((current % cols) + 0.5) * size;
+      const y = (current < cols ? 326 : 354) - 16 * Math.sin(t * Math.PI);
+      const card = 676 + (end - 676) * t;
+      slab(g, card - (size - 6) / 2, y - 12, size - 6, 24, "#a04c66", 5);
+      label(g, rivalWords[current], card, y, 17, "#fff", size - 12);
+    }
+  }
   function show(g: G) {
     if (ledger) {
       codebook(g);
@@ -1349,7 +1553,7 @@ export function rescue(
         gold,
         184,
       );
-    } else
+    } else if (stage !== 1)
       label(
         g,
         chosen === -1
@@ -1373,21 +1577,26 @@ export function rescue(
       );
     if (onRoad()) {
       chase.draw(g, c.hintOn);
+      clockChip(g);
       return;
     }
+    if (stage === 0) {
+      duelDesk(g, false);
+      duelDesk(g, true);
+    } else if (stage === 1) clockChip(g);
     const threat = alarm > 0.64 ? coral : gold;
     slab(g, 22, 501, 676, 10, "#151d38", 4);
     slab(g, 22, 501, 676 * alarm, 10, threat, 4);
     if (hunt > 0) label(g, "! " + Math.ceil(hunt), 72, 323, 25, coral);
     const info =
       stage === 3
-        ? "Alarma • " + ph.es
+        ? notice || ph.es
         : stage === 1
           ? op === "ask"
             ? script("clue")
             : ph.es
           : repair >= 0
-            ? "↔  " + Math.ceil(repairTime) + "s   •   Fix the reversed pair"
+            ? "↔  " + Math.ceil(repairTime) + "s   •   Tap both swapped words"
             : noticeTime > 0
               ? notice
               : receiver
@@ -1422,11 +1631,13 @@ export function rescue(
           576,
           width - 3,
           47,
-          repair >= 0 && i >= repair && i <= repair + 1
-            ? "#ab3d4d"
-            : i < placed.length
-              ? "#17675d"
-              : "#21344d",
+          i === repairPick
+            ? "#305f8e"
+            : markedSwap(i)
+              ? "#ab3d4d"
+              : i < placed.length
+                ? "#17675d"
+                : "#21344d",
           6,
         );
         label(
@@ -1505,32 +1716,6 @@ export function rescue(
         );
       }
     }
-    slab(g, 22, 281, 676, 32, "#101f3fdd", 8);
-    const length = Math.floor(rival * rivalWords.length);
-    for (let i = 0; i < rivalWords.length; i++) {
-      const x = 146 + (i * 414) / rivalWords.length;
-      slab(
-        g,
-        x,
-        284,
-        414 / rivalWords.length - 4,
-        26,
-        i < length ? "#a8334a" : "#383955",
-        4,
-      );
-      label(
-        g,
-        i === 0 && skipTimer > 0 ? "×" : i < length ? rivalWords[i] : "·",
-        x + 206 / rivalWords.length,
-        297,
-        18,
-        "#fff",
-        120,
-      );
-    }
-    if (skipTimer > 0) label(g, "+" + snatched, 627, 297, 17, gold, 115);
-    label(g, skipTimer > 0 ? "Ⅱ" : "RIVAL", 87, 297, 18, coral);
-    if (skipTimer <= 0) label(g, "+" + stolen, 625, 297, 19, gold);
     slab(g, 24, 889, 488, 85, "#172d47", 11);
     for (let i = 0; i < 39; i++) {
       const x = 41 + 12 * i,
@@ -1552,7 +1737,8 @@ export function rescue(
       label(g, receiver ? "●" : "MIC", 562, 930, 23);
     }
     slab(g, 610, 889, 95, 85, "#265571", 11);
-    label(g, "↻", 657, 930, 42, gold);
+    label(g, "↻", 657, 918, 33, gold);
+    label(g, "−" + replayCost + " s", 657, 950, 22, "#fff");
     if (stage === 2 && newVerb >= 0) {
       const size = Math.min(1, success * 5),
         cy = 411 - 50 * size;
@@ -1564,12 +1750,12 @@ export function rescue(
     if (!agents && !placed.length && stage === 0) {
       const command = journal.best === 3 && level < 4;
       if (command) {
-        slab(g, 401, 318, 289, 54, advancedReplay ? "#11695e" : "#5b4524", 10);
+        slab(g, 401, 377, 289, 49, advancedReplay ? "#11695e" : "#5b4524", 10);
         label(
           g,
           advancedReplay ? "✓ Ruta secreta" : "★ Comandante",
           546,
-          345,
+          401,
           22,
           gold,
           265,
@@ -1578,7 +1764,7 @@ export function rescue(
       slab(
         g,
         command ? 30 : 124,
-        320,
+        377,
         command ? 356 : 473,
         48,
         "#101c32ea",
@@ -1593,7 +1779,7 @@ export function rescue(
               "   •   " +
               (journal.top[0] || "—"),
         command ? 208 : 360,
-        343,
+        401,
         22,
         gold,
         command ? 335 : 440,
@@ -1645,13 +1831,7 @@ export function rescue(
       if (p.y >= 884) {
         if (p.x < 515) tune(p.x);
         else if (p.x < 607) listen();
-        else {
-          c.say(ph.es);
-          if (rank) {
-            alarm = Math.min(1, alarm + 0.09);
-            rival += 0.08;
-          }
-        }
+        else replay();
         return;
       }
       if (stage === 1) {
@@ -1672,8 +1852,8 @@ export function rescue(
         !placed.length &&
         journal.best === 3 &&
         level < 4 &&
-        p.y >= 314 &&
-        p.y < 375 &&
+        p.y >= 377 &&
+        p.y < 427 &&
         p.x >= 396 &&
         p.x <= 695
       ) {
@@ -1685,8 +1865,8 @@ export function rescue(
       if (
         !agents &&
         !placed.length &&
-        p.y >= 314 &&
-        p.y < 375 &&
+        p.y >= 377 &&
+        p.y < 427 &&
         p.x > (journal.best === 3 && level < 4 ? 29 : 122) &&
         p.x < 599 &&
         !daily
@@ -1696,13 +1876,7 @@ export function rescue(
         return;
       }
       if (repair >= 0) {
-        if (
-          p.y > 565 &&
-          p.y < 647 &&
-          Math.abs(p.x - (slotX(repair) + slotX(repair + 1)) / 2) <
-            Math.min(150, 656 / words.length)
-        )
-          clearRepair();
+        if (p.y > 565 && p.y < 647) selectRepair(p.x);
         return;
       }
       if (
@@ -1715,7 +1889,7 @@ export function rescue(
       ) {
         evaded = true;
         alarm += 0.31;
-        rival = Math.max(0, rival - 0.45);
+        rivalDelay = Math.max(3.5, rivalDelay);
         c.say(script("dodge"));
         announce("Guard distracted • suspicion up");
         return;
@@ -1808,7 +1982,11 @@ export function rescue(
       if (stage === 1) return port.solve();
       if (roadReady && roadTime > 4.65 && dodgeTime <= 0)
         return { x: hero, y: 443 };
-      if (repair >= 0) return { x: slotX(repair), y: 602 };
+      if (repair >= 0)
+        return {
+          x: slotX(repairPick === repair ? repair + 1 : repair),
+          y: 602,
+        };
       const a = crates.find(
         (q) => q.slot < 0 && q.word.es === words[placed.length],
       );
@@ -1832,6 +2010,17 @@ export function rescue(
       agents,
       stage,
       repair,
+      repairPick,
+      repairTime,
+      slots: placed.map((a) => a.word.es),
+      orderTime,
+      orderBudget,
+      replaySpent,
+      replayCost,
+      duel,
+      rivalPlaced,
+      rivalWords,
+      snatched,
       marker,
       port: port.position(),
       message,
