@@ -1576,13 +1576,17 @@ Spoiled goods upset the receiving customer and cost 20 reputation and one heart.
 
 Nineteen model checks passed, including exactly 120 game seconds, a drag interrupted by closing and a successful last sale before closing. Chromium and WebKit passed 180 interaction scenarios and 40 campaigns across all ten levels. Six offline preview checks completed a sale with browser input in portrait, landscape and desktop layouts. The standard bot reached 36/36 with three hearts in 82 seconds and reported no page errors. Physical-phone play remains open.
 
-### Remaining historical upgrades · 21 December
+### Bloques piece techniques and excavation clues
 
-The closeout started with 28 partial implementation items. The changes above resolve 26 implementation items, counting equivalent requests under both original list numbers. Two remain. Pronunciation, timing acceptance and the final 55-game regression still apply to the updated collection.
+Rotate now tucks the square sideways under an overhang when both its starting and destination positions are supported. The square keeps its orientation, earns a shield and counts toward Maestro. The full bar turn still removes a masonry row, the T spin slows the well, the S and Z flips chip armor on their respective sides, the L and J hooks thaw ice and the cross earns two coins. Three distinct techniques unlock triple line scoring. The landing banner names the technique and the impact shows where it happened. Spin rewards and excavation never grade a Spanish answer.
 
-| Game | Partial items outstanding | Work outstanding |
-| --- | ---: | --- |
-| Bloques | 2 | A signature technique for every piece and directional treasure excavation clues |
+The mine can mirror its terrain, and Excava can bury a treasure at different columns. The sign and its recording guide the falling piece with izquierda, derecha or El tesoro está abajo, depending on its column. The first free excavation in Excava clears a row beneath the treasure. Removing the treasure row awards eight coins once and removes its sign. This pass reuses the existing calls and adds no spoken text.
+
+All 24 model checks passed, including legal and blocked square tucks, mirrored effects, treasure payout and all five modes across the ten stages. Chromium and WebKit passed 240 interaction checks and 40 campaign runs. In six standalone preview checks, each directional recording completed after the active vocabulary clip. The standard bot finished 10/10 with three lives in 39 seconds and reported no page errors. Physical-phone verification remains open.
+
+### Historical upgrade closeout · 21 December
+
+The closeout tracked 28 partial implementation items. The changes resolve all 28, counting equivalent requests under both original list numbers. Pronunciation, timing acceptance and the final 55-game regression still apply to the updated collection.
 
 Frases microphone recognition, Parejas sharing and Conecta multitouch are separate physical-phone checks. The Bandejas wrong-delivery life penalty follows the explicit learning contract and remains a recorded conflict with the earlier suggestion.
 

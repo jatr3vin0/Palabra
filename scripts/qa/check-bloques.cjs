@@ -9,7 +9,19 @@ async function scenario({ level, mode }) {
     g = e.g;
   q.closeAll();
   Object.assign(q.save(), { gender: "boy", stage: 2 });
-  q.play("bloques", undefined, undefined, level);
+  const directions = {
+    clueLeft: [1, "← Izquierda", "Izquierda"],
+    clueDown: [0, "↓ Abajo", "El tesoro está abajo"],
+    clueRight: [-1, "Derecha →", "Derecha"],
+  };
+  const random = Math.random;
+  try {
+    // A fixed legal bag gives a square and an interior excavation column.
+    if (directions[mode]) Math.random = () => 0.61;
+    q.play("bloques", undefined, undefined, level);
+  } finally {
+    Math.random = random;
+  }
   const c = q.session(),
     s = c.scene,
     d = () => s.dbg(),
@@ -23,9 +35,9 @@ async function scenario({ level, mode }) {
     calls.push(r.target.es);
     return r;
   };
-  c.say = (t) => {
+  c.say = (t, ...args) => {
     heard.push(t);
-    say(t);
+    say(t, ...args);
   };
   const check = (b, msg) => {
     if (!b)
@@ -103,7 +115,27 @@ async function scenario({ level, mode }) {
       tap((i === 1) !== d().reverse > 0 ? 360 : 72, 820);
     check(Math.floor(d().x / 4) === i, "shift to requested side");
   }
-  if (mode === "mason") {
+  if (directions[mode]) {
+    tap(90, 905);
+    check(
+      d().rule === "dig" && d().treasureColumn >= 0,
+      "dig terrain has a buried treasure",
+    );
+    const [offset, caption, voice] = directions[mode];
+    const column = d().treasureColumn + offset;
+    for (let i = 0; i < 8 && d().x !== column; i++)
+      tap(d().x < column ? 360 : 72, 820);
+    check(
+      d().x === column && d().treasureClue === caption,
+      "arrow reports current piece versus treasure",
+    );
+    until(() => heard.includes(voice), 210);
+    check(
+      !c.progress && !c.wrong && d().spins === 0,
+      "treasure clue cannot score a word or spin",
+    );
+    snap(mode);
+  } else if (mode === "mason") {
     tap(450, 905);
     check(d().rule === "duel", "enter duel");
     until(() => d().rivalTurns === 1);
@@ -232,7 +264,8 @@ async function scenario({ level, mode }) {
         Object.assign(__quest.save(), { stage: 2, gender: "boy" });
       });
       for (const mode of (
-        process.env.MODES || "drag,retry,hold,idle,dig,race,duel,endless"
+        process.env.MODES ||
+        "drag,retry,hold,idle,dig,race,duel,endless,mason,clueLeft,clueDown,clueRight"
       ).split(",")) {
         for (let level = 1; level <= 10; level++) {
           const { shots, ...result } = await p.evaluate(scenario, {

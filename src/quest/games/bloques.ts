@@ -5,6 +5,7 @@ import {
   depth,
   shapes,
   names,
+  techniques,
   numbers,
   terrain,
   type Shape,
@@ -30,6 +31,9 @@ const palette = [
 ];
 const modes: Rule[] = ["dig", "race", "duel", "endless"];
 const modeLabels = ["Excava", "40 filas", "Duelo", "Maratón"];
+const digLabels = ["← Izquierda", "↓ Abajo", "Derecha →"];
+const digSigns = digLabels.map((label) => "Tesoro · " + label);
+const digCalls = [T.blLeft, T.blTreasure, T.blRight];
 const X = 184,
   Y = 212,
   W = 44,
@@ -76,6 +80,14 @@ export function tower(c: GameCtx): Scene {
     bank = false;
   let rivalFall = 0,
     rivalFlash = 0;
+  let clue = -1,
+    clueTime = 0,
+    clueVersion = 0,
+    clueAnnounced = false;
+  let skillTime = 0,
+    skillX = 0,
+    skillY = 0,
+    skillColor = "#84eeff";
   let start = -1,
     drag = false,
     ended = false,
@@ -102,6 +114,22 @@ export function tower(c: GameCtx): Scene {
   const ready = () => !ended && !c.over && wait <= 0;
   function excavated() {
     return !a.board.some((row) => row.some((b) => b?.wall));
+  }
+  function direction() {
+    const column = a.treasureColumn();
+    return column < 0 ? -1 : Math.sign(column - a.x) + 1;
+  }
+  function sayDirection(value: number) {
+    const version = ++clueVersion;
+    clueAnnounced = true;
+    radio = 1.5;
+    const valid = () =>
+      version === clueVersion && !ended && !c.over && direction() === value;
+    (c.say as (text: string, played: () => void, valid: () => boolean) => void)(
+      digCalls[value],
+      () => {},
+      valid,
+    );
   }
   function objective() {
     switch (a.rule) {
@@ -180,7 +208,9 @@ export function tower(c: GameCtx): Scene {
     }
     const strikes = a.sent,
       returns = a.counter;
-    const prev = a.gold;
+    const prev = a.gold,
+      buried = a.treasureColumn() >= 0,
+      beforeMaster = a.master;
     let { spin, cleared } = a.lock(distance, ok ? rd.target : undefined);
     if (ok && ++charge === 3) {
       charge = 0;
@@ -211,33 +241,49 @@ export function tower(c: GameCtx): Scene {
       a.calls.unshift(T.blShield);
       c.fx.burst(360, 515, "#ffdb54", 56);
     }
-    if (spin) recharge(c);
-    banner =
-      cleared >= 4
+    const found = buried && a.treasureColumn() < 0;
+    if (spin || found) {
+      skillTime = 0.7;
+      skillX = found ? 360 : x;
+      skillY = found ? B - 28 : y;
+      skillColor = found ? "#ffdc72" : palette[a.active.kind];
+      if (spin) recharge(c);
+    }
+    banner = found
+      ? "Tesoro +8"
+      : cleared >= 4
         ? a.fire
           ? T.blFire
           : T.blQuad
         : a.combo === 10
           ? T.blRescue
           : spin
-            ? a.master
+            ? a.master && !beforeMaster
               ? T.blMaster
-              : T.blSpin
+              : a.active.kind === 0 && a.turns < 4
+                ? "Giro de la barra"
+                : techniques[a.active.kind]
             : cleared
               ? numbers[Math.min(9, cleared - 1)] + " ×" + Math.max(1, a.combo)
               : "";
     bannerTime = banner ? 1.25 : 0;
     if (cleared && a.combo > 1)
       c.sfx(a.combo > 4 ? "win" : a.combo > 2 ? "good" : "jump");
-    if (cleared || spin || distance >= 6) {
-      c.fx.burst(x, y, cleared ? "#ffdb71" : "#84eeff", cleared ? 42 : 16);
+    if (cleared || spin || distance >= 6 || found) {
+      c.fx.burst(
+        found ? 360 : x,
+        found ? B - 28 : y,
+        found || cleared ? "#ffdb71" : "#84eeff",
+        found ? 58 : spin || cleared ? 42 : 16,
+      );
       c.sfx(cleared >= 4 ? "win" : cleared ? "pop" : "tick");
     }
     if (a.gold > prev) {
       c.extraCoins += a.gold - prev;
       c.fx.popup(360, 445, "+" + (a.gold - prev), "#ffe56d");
     }
-    if (cleared >= 4 || a.combo === 10) c.fx.confetti(720);
+    if (found || (a.master && !beforeMaster) || cleared >= 4 || a.combo === 10)
+      c.fx.confetti(720);
     const incoming = a.incoming;
     a.rival(rd.target);
     if (a.versus) {
@@ -280,7 +326,11 @@ export function tower(c: GameCtx): Scene {
   }
   function rotate() {
     if (ready()) touched = true;
-    if (ready() && a.rotate()) c.sfx("flip");
+    if (ready() && a.rotate()) {
+      if (a.active.kind === 1)
+        c.fx.burst(X + (a.x + 1) * W, Y + (a.y + 1) * H, "#ffdf77", 18);
+      c.sfx("flip");
+    }
   }
   function soft() {
     if (!ready()) return;
@@ -298,6 +348,8 @@ export function tower(c: GameCtx): Scene {
     a.seed(modes[i], rd.target);
     a.reverse = 0;
     a.spawn(a.active);
+    clueAnnounced = false;
+    clueVersion++;
     reset();
     touched = false;
     a.calls.push([T.blDig, T.blRace, T.blStrike, T.blEndless][i]);
@@ -305,10 +357,16 @@ export function tower(c: GameCtx): Scene {
   }
   onSurge(c, () => {
     const gold = a.gold;
+    const buried = a.treasureColumn() >= 0;
     a.dig(1);
     c.extraCoins += a.gold - gold;
     flash = 0.53;
     c.fx.burst(360, B - 16, "#ffbf42", 36);
+    if (buried && a.treasureColumn() < 0) {
+      banner = "Tesoro +8";
+      bannerTime = 1.25;
+      c.fx.confetti(720);
+    }
     check();
   });
   function status() {
@@ -316,7 +374,7 @@ export function tower(c: GameCtx): Scene {
       case "race":
         return a.rows + "/40 · " + Math.ceil(a.clock) + " s";
       case "dig":
-        return excavated() ? "Entrega" : "Excava ↓";
+        return excavated() ? "Entrega" : "Excava";
       case "endless":
         return "∞ · " + a.rows;
       case "duel":
@@ -336,9 +394,26 @@ export function tower(c: GameCtx): Scene {
   function step(dt: number) {
     if (c.over || ended) return;
     bannerTime -= dt;
+    skillTime = Math.max(0, skillTime - dt);
     rivalFlash = Math.sign(rivalFlash) * Math.max(0, Math.abs(rivalFlash) - dt);
     rivalFall = Math.min(1, rivalFall + dt * 0.74);
     radio -= dt;
+    const current = direction();
+    if (current !== clue) {
+      clue = current;
+      clueTime = 0.55;
+      clueAnnounced = false;
+      clueVersion++;
+    }
+    if (
+      clue >= 0 &&
+      ready() &&
+      !clueAnnounced &&
+      (clueTime -= dt) <= 0 &&
+      radio <= 0 &&
+      !a.calls.length
+    )
+      sayDirection(clue);
     if (radio <= 0 && a.calls.length && !(a.rule === "race" && a.clock <= 10)) {
       c.say(a.calls.shift()!);
       radio = rivalFlash > 0 ? 1.4 : 0.86;
@@ -393,6 +468,7 @@ export function tower(c: GameCtx): Scene {
     sky(g, c.t);
     horizon(g, c);
     const sideX = a.x < 4 ? 272 : 448;
+    const excavation = direction();
     slab(g, 8, 175, 704, 37, "#0a1834eb", 12);
     label(g, terrain[a.level], 91, 194, 21, "#8deaff");
     label(g, status(), 362, 194, 20, "#fff", 330);
@@ -464,6 +540,8 @@ export function tower(c: GameCtx): Scene {
               21,
               "#fff0a7",
             );
+          if (b.treasure)
+            ring(g, x + 22, y + 17, 16 + 2 * Math.sin(c.t * 8), "#ffd974", 2);
         }
         if (a.coins[i][j]) {
           const cy = y + 16 - Math.max(0, a.slow - 4) * 280;
@@ -488,6 +566,13 @@ export function tower(c: GameCtx): Scene {
       g.globalAlpha = Math.min(1, flash * 2);
       for (let i = 0; i < a.flashes.length; i++)
         slab(g, X, Y + a.flashes[i] * H, W * 8, H, "#fff1af", 6);
+      g.globalAlpha = 1;
+    }
+    if (skillTime > 0) {
+      const spread = 1 - skillTime / 0.7;
+      g.globalAlpha = (1 - spread) * 0.8;
+      ring(g, skillX, skillY, 18 + spread * 85, skillColor, 5);
+      ring(g, skillX, skillY, 9 + spread * 55, "#fff1c5", 3);
       g.globalAlpha = 1;
     }
     if (bannerTime > 0) {
@@ -549,7 +634,8 @@ export function tower(c: GameCtx): Scene {
       preview(g, a.queue[i], 630, y + 22, !a.reveals.has(a.queue[i]));
     }
     slab(g, 10, 448, 162, 228, "#101d39ed", 14);
-    label(g, "×" + a.combo, 91, 472, 24, "#ffe679");
+    label(g, techniques[a.active.kind], 91, 465, 18, "#8fefff", 146);
+    label(g, "×" + a.combo, 91, 492, 24, "#ffe679");
     const by = 613 - 10 * Math.min(a.combo, 10);
     oval(g, 90, by, 31, 34, "#eb525f");
     oval(g, 90, by, 13, 34, "#ffb441");
@@ -659,7 +745,16 @@ export function tower(c: GameCtx): Scene {
     for (let i = 0; i < 5; i++) {
       const x = 8 + 142 * i;
       slab(g, x, 784, 135, 82, i === 4 ? "#a45319" : "#245482", 16);
-      label(g, controls[i], x + 68, 824, i === 4 ? 22 : 39, "#fff", 122);
+      const tuck = i === 1 && a.active.kind === 1;
+      label(
+        g,
+        tuck ? "ENCAJA" : controls[i],
+        x + 68,
+        824,
+        tuck || i === 4 ? 22 : 39,
+        "#fff",
+        122,
+      );
     }
     if (!a.drops && a.rule === "tower")
       for (let i = 0; i < 4; i++) {
@@ -680,25 +775,37 @@ export function tower(c: GameCtx): Scene {
       label(
         g,
         a.rule === "dig"
-          ? "Excava ↓"
-          : a.level === 3
-            ? T.blTreasure
-            : a.rule === "race"
-              ? Math.ceil(a.clock) + " s"
-              : live
-                ? "◆  Drop on the named side"
-                : medal
-                  ? "Escudo +5"
-                  : (finesse ? "Suave" : "Golpe") +
-                    " · " +
-                    hits() +
-                    "/5  →  Escudo",
+          ? "Quita las piedras y entrega las palabras"
+          : a.rule === "race"
+            ? Math.ceil(a.clock) + " s"
+            : live
+              ? "◆  Drop on the named side"
+              : medal
+                ? "Escudo +5"
+                : (finesse ? "Suave" : "Golpe") +
+                  " · " +
+                  hits() +
+                  "/5  →  Escudo",
         360,
         904,
         22,
         "#ecfaff",
         620,
       );
+    if (excavation >= 0) {
+      slab(g, 133, 939, 454, 46, "#433322", 12);
+      label(g, digSigns[excavation], 360, 962, 26, "#ffeaa8", 425);
+    } else if (a.active.kind === 1) {
+      label(
+        g,
+        "Encaja el cuadrado bajo un saliente",
+        360,
+        956,
+        24,
+        "#ffeaa8",
+        620,
+      );
+    }
   }
   const controls = ["←", "↻", "→", "↓", "GOLPE"];
   return {
@@ -707,7 +814,7 @@ export function tower(c: GameCtx): Scene {
     draw,
     down(p) {
       if (c.over || ended) return;
-      if (p.y >= 871 && a.rule === "endless") {
+      if (p.y >= 871 && p.y < 935 && a.rule === "endless") {
         bank = true;
         check();
         bank = false;
@@ -715,7 +822,10 @@ export function tower(c: GameCtx): Scene {
       }
       if (!ready()) return;
       if (p.y >= 871) {
-        select(Math.floor(p.x / 180));
+        if (p.y < 935 && !a.drops && a.rule === "tower")
+          select(Math.floor(p.x / 180));
+        if (p.y >= 935 && direction() >= 0 && radio <= 0)
+          sayDirection(direction());
         return;
       }
       if (p.y >= 780) {
@@ -793,6 +903,11 @@ export function tower(c: GameCtx): Scene {
       x: a.x,
       y: a.y,
       kind: a.active.kind,
+      technique: techniques[a.active.kind],
+      spins: a.spins,
+      master: a.master,
+      treasureColumn: a.treasureColumn(),
+      treasureClue: direction() < 0 ? "" : digLabels[direction()],
       angle: a.angle,
       rows: a.rows,
       drops: a.drops,

@@ -113,6 +113,26 @@ export const names = [
   "la jota",
   "la cruz",
 ];
+export const techniques = [
+  "Vuelta completa",
+  "Encaje cuadrado",
+  "Giro de la te",
+  "Volteo de la ese",
+  "Volteo de la zeta",
+  "Gancho de la ele",
+  "Gancho de la jota",
+  "Giro de la cruz",
+];
+const spinCalls = [
+  T.blFull,
+  T.blShield,
+  T.blSpin,
+  T.blFlip,
+  T.blFlip,
+  T.blTurn,
+  T.blTurn,
+  T.blSpin,
+];
 export const terrain = [
   "Patio",
   "Muralla",
@@ -273,6 +293,7 @@ export class Well {
   softHits = 0;
   rule: Rule = "tower";
   socket: { row: Row; x: number; word: Word } | null = null;
+  treasureRow: Row | null = null;
   generated = 0;
   now = 0;
   warned = false;
@@ -320,6 +341,7 @@ export class Well {
     this.rule = rule;
     this.mason.reset();
     this.board = Array.from({ length: depth }, empty);
+    this.treasureRow = null;
     const L = this.level;
     if (rule === "dig") {
       for (let i = 0; i < 4 + Math.floor(L / 3); i++)
@@ -329,6 +351,8 @@ export class Well {
             i % 2 === 0 ? w : undefined,
           ),
         );
+      // The first free excavation removes spoil below the treasure vein.
+      this.buryTreasure(depth - 2);
     } else if (rule === "tower") {
       const patterns = [
         [[3, 4]],
@@ -372,7 +396,10 @@ export class Well {
       ];
       for (const holes of patterns[L]) this.push(this.wall(holes));
       if (L === 2) for (const b of this.board[depth - 1]) if (b) b.river = true;
-      if (L === 3) this.board[depth - 1][4]!.treasure = true;
+      if (L === 3) {
+        if (this.rng() < 0.5) for (const row of this.board) row.reverse();
+        this.buryTreasure();
+      }
       if (L === 4 || L === 7)
         for (const b of this.board[depth - 1])
           if (b) {
@@ -381,6 +408,20 @@ export class Well {
           }
       if (L === 8) this.reverse = 12;
     }
+  }
+  private buryTreasure(at = depth - 1) {
+    const row = this.board[at];
+    const slots = row.filter((brick) => brick?.wall && !brick.lock);
+    const brick = slots[Math.floor(this.rng() * slots.length)];
+    if (!brick) return;
+    brick.treasure = true;
+    this.treasureRow = row;
+  }
+  treasureColumn() {
+    const row = this.treasureRow;
+    if (!row) return -1;
+    for (let x = 0; x < cols; x++) if (row[x]?.treasure) return x;
+    return -1;
   }
   fits(x = this.x, y = this.y, a = this.angle, k = this.active.kind) {
     const points = shapes[k][a];
@@ -427,7 +468,25 @@ export class Well {
     return true;
   }
   rotate() {
-    if (this.active.kind === 1) return false;
+    if (this.active.kind === 1) {
+      // The square keeps its shape. Pivot its weight sideways from a
+      // supported ledge into a supported recess under an existing block.
+      if (this.y < 1 || this.fits(this.x, this.y + 1)) return false;
+      for (const dx of [-1, 1]) {
+        const x = this.x + dx;
+        if (
+          this.fits(x) &&
+          !this.fits(x, this.y + 1) &&
+          !this.fits(x, this.y - 1)
+        ) {
+          this.x = x;
+          this.turns = 1;
+          this.lastTurn = true;
+          return true;
+        }
+      }
+      return false;
+    }
     const a = (this.angle + 1) % 4;
     for (const [dx, dy] of kicks)
       if (this.fits(this.x + dx, this.y + dy, a)) {
@@ -476,7 +535,13 @@ export class Well {
       }
   }
   spin() {
-    if (!this.lastTurn || this.active.kind === 1) return false;
+    if (!this.lastTurn) return false;
+    if (this.active.kind === 1)
+      return (
+        this.turns === 1 &&
+        !this.fits(this.x, this.y - 1) &&
+        !this.fits(this.x, this.y + 1)
+      );
     if (this.active.kind === 0 && this.turns >= 4) return true;
     if (this.active.kind === 2) {
       let count = 0;
@@ -505,7 +570,8 @@ export class Well {
     if (this.socket?.row === row) this.socket = null;
     if (row.some((b) => b?.treasure)) {
       this.gold += 8;
-      this.calls.push(T.blTreasure);
+      this.treasureRow = null;
+      this.calls.push(T.blGold);
     }
     for (let x = 0; x < cols; x++)
       if (this.coins[i][x]) {
@@ -515,6 +581,28 @@ export class Well {
     this.flashes.push(i);
     this.board.splice(i, 1);
     this.board.unshift(empty());
+  }
+  private rewardSpin(kind: number) {
+    if (kind === 1) this.shield = true;
+    else if (kind === 2) this.slow = Math.max(this.slow, 2.5);
+    else if (kind === 7) this.gold += 2;
+    else if (kind >= 3 && kind <= 6) {
+      // Mirrors chip the obstacle at their outward edge. A maneuver can
+      // weaken masonry while the Spanish lock retains its own delivery rule.
+      const side = kind === 3 || kind === 6 ? -1 : 1;
+      for (const [dx, dy] of shapes[kind][this.angle]) {
+        const block = this.board[this.y + dy][this.x + dx + side];
+        if (!block?.wall || block.lock || block.treasure) continue;
+        if (kind <= 4 && block.armor) {
+          block.armor = false;
+          break;
+        }
+        if (kind >= 5 && block.ice) {
+          block.ice = false;
+          break;
+        }
+      }
+    }
   }
   dig(n: number, wallsOnly = false) {
     for (let i = depth - 1; i >= 0 && n > 0;) {
@@ -737,15 +825,8 @@ export class Well {
     if (spin) {
       this.spins |= 1 << k;
       this.score += 500;
-      this.calls.push(
-        k === 0 && this.turns >= 4
-          ? T.blFull
-          : k === 2
-            ? T.blSpin
-            : k === 3 || k === 4
-              ? T.blFlip
-              : T.blTurn,
-      );
+      this.calls.push(k === 0 && this.turns < 4 ? T.blTurn : spinCalls[k]);
+      this.rewardSpin(k);
       if (
         !this.master &&
         this.spins.toString(2).replace(/0/g, "").length >= 3

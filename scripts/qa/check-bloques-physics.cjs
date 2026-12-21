@@ -177,6 +177,92 @@ test("Four real long-bar rotations drill masonry", () => {
   assert(!a.board.flat().some((b) => b?.wall));
   assert(a.calls.includes(T.blFull));
 });
+test("The square keeps its shape and earns its spin only by a legal tuck", () => {
+  const a = fixture(1);
+  assert(!a.rotate() && !a.spin());
+  a.y = 8;
+  a.board[10][3] = full()[0];
+  assert(!a.rotate(), "support alone cannot earn the maneuver");
+  a.board[7][2] = full()[0];
+  a.board[8][2] = full()[0];
+  assert(!a.rotate(), "the square cannot cross a solid opening");
+  a.board[8][2] = null;
+  assert(a.rotate() && a.spin() && a.fits());
+  assert.equal(a.x, 2);
+  assert.equal(a.angle, 0);
+  assert(a.lock(0).spin);
+  assert(a.shield && a.calls.includes(T.blShield));
+  assert.equal(a.spins, 1 << 1);
+  assert.equal(a.board[8][2]?.kind, 1);
+});
+test("Mirrored spins chip their own flank. Cross spins earn coins", () => {
+  for (const [kind, side, layer] of [
+    [3, -1, "armor"],
+    [4, 1, "armor"],
+    [5, 1, "ice"],
+    [6, -1, "ice"],
+  ]) {
+    const a = fixture(kind);
+    const shape = shapes[kind][0];
+    a.y = depth - 1;
+    const target = [],
+      opposite = [];
+    for (const [dx, dy] of shape) {
+      for (const edge of [side, -side]) {
+        if (shape.some(([x, y]) => x === dx + edge && y === dy)) continue;
+        const row = a.board[a.y + dy],
+          col = a.x + dx + edge;
+        row[col] ??= { kind: 8, wall: true, age: 0, [layer]: true };
+        (edge === side ? target : opposite).push(row[col]);
+      }
+    }
+    a.lastTurn = true;
+    assert(a.fits() && a.lock(0).spin);
+    assert.equal(target.filter((b) => !b[layer]).length, 1);
+    assert(opposite.every((b) => b[layer]));
+  }
+  const cross = fixture(7);
+  cross.y = depth - 2;
+  cross.board[cross.y][cross.x - 2] = full()[0];
+  cross.board[cross.y][cross.x + 2] = full()[0];
+  cross.lastTurn = true;
+  assert(cross.lock(0).spin);
+  assert.equal(cross.gold, 2);
+});
+test("Excavation tracks the buried row and awards the treasure once", () => {
+  for (const rule of ["tower", "dig"]) {
+    const a = fixture(1, 3);
+    a.seed(rule, words[0]);
+    const column = a.treasureColumn(),
+      buried = a.treasureRow;
+    assert(column >= 0 && buried[column].treasure);
+    a.push(a.wall([0, 1]));
+    assert.equal(a.treasureColumn(), column);
+    a.dig(1, true);
+    assert.equal(a.gold, 0);
+    assert.equal(a.treasureColumn(), column);
+    if (rule === "dig") {
+      a.dig(1, true);
+      assert.equal(
+        a.gold,
+        0,
+        "the opening excavation leaves the treasure vein in play",
+      );
+      assert.equal(a.treasureColumn(), column);
+    }
+    a.dig(1, true);
+    assert.equal(a.gold, 8);
+    assert.equal(a.treasureColumn(), -1);
+    assert.equal(a.treasureRow, null);
+    a.dig(10, true);
+    assert.equal(a.gold, 8);
+  }
+  const a = new Well(3, () => 0.2),
+    b = new Well(3, () => 0.8);
+  a.seed("tower", words[0]);
+  b.seed("tower", words[0]);
+  assert(a.treasureColumn() < 4 && b.treasureColumn() >= 4);
+});
 test("Three different trapped spins activate the persistent multiplier", () => {
   const a = fixture();
   for (const kind of [3, 4, 6]) {
@@ -374,50 +460,51 @@ test("An exact word placed into the rival row itself returns two extra hits", ()
   assert.equal(a.counter, 1);
   assert(a.calls.includes(T.blStrike));
 });
-test("Mason attacks follow the actual occupied cells and a strike delays completion",()=>{
- const a=fixture();
- a.seed("duel",words[0]);
- const m=a.mason;
- for(let n=0;n<4;n++)a.rival(words[0]);
- assert.equal(m.cells.filter(Boolean).length,8);
- a.attack(1);
- assert.equal(m.cells.filter(Boolean).length,6);
- a.rival(words[0]);
- assert.equal(a.incoming,0);
- a.rival(words[0]);
- assert.equal(a.incoming,1);
- assert.equal(m.lines,1);
- assert.equal(a.board.at(-1).filter(b=>b?.lock===words[0]).length,1);
- a.attack(9);
- a.rival(words[0]);
- assert.equal(m.turns,6);
- assert(a.defeated);
+test("Mason attacks follow the actual occupied cells and a strike delays completion", () => {
+  const a = fixture();
+  a.seed("duel", words[0]);
+  const m = a.mason;
+  for (let n = 0; n < 4; n++) a.rival(words[0]);
+  assert.equal(m.cells.filter(Boolean).length, 8);
+  a.attack(1);
+  assert.equal(m.cells.filter(Boolean).length, 6);
+  a.rival(words[0]);
+  assert.equal(a.incoming, 0);
+  a.rival(words[0]);
+  assert.equal(a.incoming, 1);
+  assert.equal(m.lines, 1);
+  assert.equal(a.board.at(-1).filter((b) => b?.lock === words[0]).length, 1);
+  a.attack(9);
+  a.rival(words[0]);
+  assert.equal(m.turns, 6);
+  assert(a.defeated);
 });
-test("Every rival landing respects gravity and every completed row compacts",()=>{
- const a=fixture();a.seed("duel",words[0]);
- const m=a.mason;
- let vertical=0;
- for(let n=0;n<250;n++){
-   if(n%11===6)m.strike(1);
-   let supported=m.y===0;
-   const mock=Array.from(m.cells);
-   for(let x=m.x;x<m.x+m.width;x++){
-     if(m.y&&mock[(m.y-1)*10+x])supported=true;
-     for(let y=m.y;y<m.y+m.height;y++){
-       assert.equal(mock[y*10+x],0);
-       mock[y*10+x]=m.shade;
-     }
-   }
-   assert(supported);
-   if(m.height>1)vertical++;
-   const kept=[];
-   for(let y=0;y<6;y++){
-     const row=mock.slice(10*y,10*y+10);
-     if(row.includes(0))kept.push(...row);
-   }
-   assert.equal(m.lock(),6-kept.length/10);
-   while(kept.length<60)kept.push(0);
-   assert.deepEqual(Array.from(m.cells),kept);
- }
- assert(vertical>0);
+test("Every rival landing respects gravity and every completed row compacts", () => {
+  const a = fixture();
+  a.seed("duel", words[0]);
+  const m = a.mason;
+  let vertical = 0;
+  for (let n = 0; n < 250; n++) {
+    if (n % 11 === 6) m.strike(1);
+    let supported = m.y === 0;
+    const mock = Array.from(m.cells);
+    for (let x = m.x; x < m.x + m.width; x++) {
+      if (m.y && mock[(m.y - 1) * 10 + x]) supported = true;
+      for (let y = m.y; y < m.y + m.height; y++) {
+        assert.equal(mock[y * 10 + x], 0);
+        mock[y * 10 + x] = m.shade;
+      }
+    }
+    assert(supported);
+    if (m.height > 1) vertical++;
+    const kept = [];
+    for (let y = 0; y < 6; y++) {
+      const row = mock.slice(10 * y, 10 * y + 10);
+      if (row.includes(0)) kept.push(...row);
+    }
+    assert.equal(m.lock(), 6 - kept.length / 10);
+    while (kept.length < 60) kept.push(0);
+    assert.deepEqual(Array.from(m.cells), kept);
+  }
+  assert(vertical > 0);
 });

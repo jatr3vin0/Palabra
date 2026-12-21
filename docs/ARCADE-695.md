@@ -152,7 +152,7 @@ Each row refers to the batch size and original item number in the owner’s thre
 | 225 | 2 | Core found | Seven different ordinary shapes per bag plus a bonus giant. Five previews keep their word tags. The last silhouette conceals its tag until a clear. |
 | 225 | 3 | Core found | Three cells in a family activate food shielding, animal attacks, color repainting or extra slow time. The core carries the delivery and the other cells retain the preview word. |
 | 225 | 4 | Not located | A matching socket earns two extra excavated rows and three coins. It appears above a low stack on periodic deliveries. Text replaces unavailable pictures. |
-| 225 | 5 | Partial | Three occupied corners qualify a T rotation. Other ordinary spins need a confined landing. Real spins recharge the Super, score points and trigger named calls. |
+| 225 | 5 | Partial | Three occupied corners qualify a T rotation. Confined spins and the square's supported tuck under an overhang score points, play their cues and recharge the Super. |
 | 225 | 6 | Core found | Consecutive clears raise the multiplier and balloon. Spanish numbers and stepped arcade sounds mark streaks. Sound tiers use the existing effects. |
 | 225 | 7 | Core found | Another four-line clear before a smaller clear multiplies points and ignites the well. Dry drops preserve the four-line streak. |
 | 225 | 8 | Partial | Family clears release matching wall plugs. Exact tags also send back two attack units. Hazards never grade words. |
@@ -166,11 +166,11 @@ Each row refers to the batch size and original item number in the owner’s thre
 | 150 | 1 | Partial | Four-row clears show a gold banner, slow gravity for five active seconds and seed collectible coin positions. Smaller clears use Spanish counts. Uses cuatro filas for the full call. |
 | 150 | 2 | Partial | Reserva and Mochila keep gravity live through a one-second transfer. Landing early cancels it. Uses the narrator channel for mochila and cambia. |
 | 150 | 3 | Core found | The fifth preview stays hidden even as it moves forward. A clear reveals the existing queue. A Spanish shape name remains visible. |
-| 150 | 4 | Partial | Full bar rotation drills masonry. Trapped rotations use shape-specific calls. Three distinct shapes unlock triple scoring. Squares retain their fixed orientation. |
+| 150 | 4 | Partial | The bar drills masonry, the square pivots into a recess for a shield and the T slows the well. S and Z flips chip armor at their outward edge. L and J hooks break ice at the mirrored edge. A trapped cross earns two coins. Three distinct techniques unlock triple line scoring. |
 | 150 | 5 | Not located | In Duelo and the sixth tower the rival compares vertical and horizontal placements on a separate ten-column board. Only full rows send a wall. A red flash and a spoken picture lock mark the incoming row. Clearing the exact word returns two extra hits. Each attack removes two rival bricks per hit. The opponent moves once per player lock. |
 | 150 | 6 | Partial | The balloon rises on consecutive clears and excavates two rows on every tenth. Its number banner cycles through ten. |
 | 150 | 7 | Core found | Ignition trails the falling piece, seals pockets and burns masonry next to clearing rows until a smaller clear ends the fire. |
-| 150 | 8 | Partial | Castle, shifting river, treasure mountain, ice and armored layouts use different opening terrain. Treasure rewards eight coins. Directional guidance uses the receiver and excavation arrows. |
+| 150 | 8 | Partial | Castle, shifting river, treasure mountain, ice and armored layouts use different opening terrain. Mine and Excava treasure locations vary. The Spanish sign and call change with the falling piece relative to the treasure column. Clearing the buried row earns eight coins once. |
 | 150 | 9 | Core found | A six-row impact cracks armor and shatters ice. Two or more soft steps earn finesse points when settling. Alternating side missions pay a shield and five coins. |
 | 150 | 10 | Core found | Sprint, Dig and Marathon coexist with Duelo and the standard run. Level ten starts with instant gravity, a timed slide and a short ledge climb. Correct deliveries earn slow gravity. Sprint requests a spoken countdown. |
 
