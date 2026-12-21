@@ -1617,3 +1617,11 @@ Green letter positions open keyed passages along different courses. The first ta
 The stable keyboard, deduction colors, same-word retries, seven daily seals and the existing guardian remain. They retain the rules needed to read and complete a Spanish deduction puzzle. The replay and revealed-letter perks mark the attempt assisted. There are no new spoken lines.
 
 The model checked safe travel, green and red rushes, all ten reward branches, and preservation of the same Spanish target through ward mistakes. Chromium and WebKit passed 180 portrait interaction checks and 40 landscape rush checks. Three stage profiles covered the ten normal levels in both browser configurations, including a restricted word pack and use of a Super. Physical touch timing and difficulty remain open.
+
+### El Ahorcado Amable · ten bridge courses · 21 December
+
+Completing a Spanish word builds a span. The scene then gives the full canvas to a crossing the player completes with jumps and landing corrections. The ten stages use different ledge layouts, motions and wind. Reaching the bank earns the local coin, rope or tide reward and unlocks the next span. A fall costs one heart and returns the player to the last ledge. It does not grade a word again. The landing hint belongs to the crossing and leaves the Spanish grade alone.
+
+The original clue categories, coin and rope economy, word families, wager for solving the full word, same-word retries and the blind final word still run. The Pilgrimage guardian still follows the final span. There are no new spoken lines.
+
+The model covered all ten courses, 100 mixed speed and level runs, and a missed jump after a passed checkpoint. Browser checks covered 160 portrait interactions, 60 landscape interactions and 60 campaign attempts across three profiles. The all-stage sweep on this build found a Columnas level-ten loss after full Spanish progress, before the guardian. Both focused Columnas replays passed. A separate Pompas level-seven touch loss reproduced on replay. Physical iPhone timing and owner acceptance remain open.

@@ -4,6 +4,7 @@ import { guided } from "./coach";
 import { T } from "../spoken";
 import type { GameCtx, GameDef, Pt, Round } from "../engine";
 import { line, slab, oval, runner, type G } from "./field";
+import { leftBank, paintCrossing, platformX, platformY, rightBank, ropeCourse } from "./ropeCourse";
 export const ahorcado: GameDef = {
   id: "ahorcado",
   mechanic: "hangman",
@@ -42,6 +43,14 @@ function fold(k: string) {
 export function rescue(c: GameCtx, radio = false) {
   c.manualEnd = true;
   const level = (c as GameCtx & { level?: number }).level ?? 1;
+  const course = ropeCourse(level);
+  const platforms = [leftBank, ...course.decks, rightBank];
+  const art = radio ? paintCrossing(course) : undefined;
+  const bridgeY = (y: number) => 521 + (y - 325) * 3;
+  const bankCoins = course.coins ? "  ·  +" + course.coins + " coins" : "";
+  const clearReward = "Across" + bankCoins + (course.rope ? "  ·  +" + course.rope + " rope" : "") +
+    (course.ebb ? "  ·  " + course.ebb + "s before the tide" : "");
+  const roughReward = "Across" + bankCoins;
   const used = new Set<string>(),
     pencil: string[] = [];
   let answer = "",
@@ -75,6 +84,17 @@ export function rescue(c: GameCtx, radio = false) {
     steps = 0,
     flight = 0,
     falling = false;
+  let crossing = false;
+  let ledge = 0;
+  let leap = 0;
+  let recovery = 0;
+  let bridgeHint = 0;
+  let launchX = 0;
+  let launchY = 0;
+  let aimX = 0;
+  let drift = 0;
+  let failedCrossing = false;
+  let dragged = false;
   const spans: number[] = [];
   const picked = new Set<string>(),
     vowels = "AEIOU";
@@ -143,6 +163,8 @@ export function rescue(c: GameCtx, radio = false) {
   }
   function begin() {
     falling = false;
+    crossing = failedCrossing = dragged = false;
+    ledge = leap = recovery = bridgeHint = 0;
     steps = flight = 0;
     heard = false;
     water = peek = jump = back = walk = 0;
@@ -201,6 +223,55 @@ export function rescue(c: GameCtx, radio = false) {
     if (unfinished() < 0) resolve(true);
   }
   begin();
+  const windAt = (t: number) => course.wind * Math.sin(t * 1.55);
+  function aimBridge(x: number) {
+    aimX = Math.max(48, Math.min(676, launchX + Math.max(-320, Math.min(320, x - launchX))));
+  }
+  function jumpBridge(x: number) {
+    if (!crossing || recovery || c.over || c.lives <= 0) return;
+    if (!leap) {
+      const from = platforms[ledge];
+      launchX = platformX(from, t);
+      launchY = platformY(from, t);
+      drift = windAt(t);
+      leap = course.flight;
+      c.sfx("jump");
+    }
+    aimBridge(x);
+  }
+  function cross(dt: number) {
+    if (recovery) recovery = Math.max(0, recovery - dt);
+    bridgeHint = Math.max(0, bridgeHint - dt);
+    if (!leap) return;
+    const steering = Number(c.held("right")) - Number(c.held("left"));
+    if (steering) aimBridge(aimX + steering * dt * 280);
+    leap = Math.max(0, leap - dt);
+    if (leap) return;
+    const next = platforms[ledge + 1];
+    const to = platformX(next, t);
+    const y = bridgeY(platformY(next, t));
+    dragged = false;
+    if (Math.abs(aimX + drift - to) <= next.width / 2) {
+      ledge++;
+      c.fx.burst(to, y, course.light, 18);
+      c.sfx("flip");
+      if (ledge === platforms.length - 1) {
+        crossing = false;
+        walk = 1;
+        flight = 0;
+        wait = 0.9;
+        c.extraCoins += course.coins;
+        if (!failedCrossing) spare += course.rope;
+        c.fx.burst(to, y, "#ffd76c", 42);
+        c.sfx("good");
+      }
+    } else {
+      failedCrossing = true;
+      recovery = 0.8;
+      c.fx.burst(aimX + drift, 703, "#ff6541", 38);
+      c.hurt(aimX + drift, 699);
+    }
+  }
   function resolve(win: boolean) {
     if (call && !falling) {
       const w = call.target;
@@ -221,6 +292,7 @@ export function rescue(c: GameCtx, radio = false) {
       spans.push(writing ? 2 : 1);
       done++;
       spare = rope >= 5 ? 2 : 1;
+      crossing = radio;
       c.sfx("good");
       c.fx.burst(360, 390, "#fff7c1", 14);
     } else {
@@ -302,6 +374,12 @@ export function rescue(c: GameCtx, radio = false) {
   }
   function keyboard(e: KeyboardEvent) {
     if (c.over || e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
+    if (crossing && e.key === "Enter") {
+      if (!leap) jumpBridge(platformX(platforms[ledge + 1], t));
+      e.preventDefault();
+      e.stopPropagation();
+      return;
+    }
     if (e.key.length === 1 && alphabet.includes(fold(e.key)))
       fetch(fold(e.key));
     else if (e.key === "?") listen();
@@ -320,6 +398,10 @@ export function rescue(c: GameCtx, radio = false) {
     pace -= dt;
     peek -= dt;
     back -= dt;
+    if (crossing) {
+      cross(dt);
+      return;
+    }
     if (!wait) {
       water += dt / 82;
       if (water >= 1) {
@@ -341,11 +423,19 @@ export function rescue(c: GameCtx, radio = false) {
       wait = Math.max(0, wait - dt);
       if (!wait) {
         if (done >= c.goal) c.finish(true);
-        else begin();
+        else {
+          const ebb = complete && !failedCrossing ? course.ebb : 0;
+          begin();
+          if (ebb) water = -ebb / 82;
+        }
       }
     }
   }
   function solve() {
+    if (crossing) {
+      if (!leap && !recovery) jumpBridge(platformX(platforms[ledge + 1], t + course.flight) - windAt(t));
+      return;
+    }
     if (wait || pace > 0 || c.over) return;
     if (jump) return;
     if (writing) {
@@ -362,6 +452,13 @@ export function rescue(c: GameCtx, radio = false) {
     pace = 0.95;
   }
   function down(p: Pt) {
+    if (crossing) {
+      if (p.y >= 178 && p.y <= 785) {
+        dragged = true;
+        jumpBridge(p.x);
+      }
+      return;
+    }
     if (p.y >= 570 && p.y < 986 && p.x >= 10 && p.x < 710) {
       const i =
         Math.floor((p.y - 570) / 104) * 7 + Math.floor((p.x - 10) / 100);
@@ -370,9 +467,14 @@ export function rescue(c: GameCtx, radio = false) {
       choose(p.x < 240 ? "✎" : p.x < 480 ? "⌫" : "✓");
   }
   function draw(g: G) {
+    if (crossing) {
+      drawCrossing(g);
+      return;
+    }
     g.fillStyle = "#15394d";
     g.fillRect(0, 0, 720, 1000);
     horizon(g, c, 0.9);
+    if (art) g.drawImage(art, 0, 242);
     for (let j = 0; j < 11; j++)
       oval(g, j * 76, 381 + Math.sin(t * 2 + j) * 9, 61, 35, "#2188a0");
     for (let j = 0; j < code.length; j++) {
@@ -498,6 +600,10 @@ export function rescue(c: GameCtx, radio = false) {
       43,
       wait ? (complete ? "#86fadb" : "#ffbc9a") : "#fff6d5",
     );
+    if (radio && complete && wait)
+      text(g, failedCrossing ? roughReward : clearReward, 360, 446, 20, course.light, 590);
+    else if (radio && !wait && !steps)
+      text(g, course.name, 360, 446, 19, course.light, 610);
     for (let i = 0; i < 3; i++) {
       if (i !== 2 || writing)
         slab(
@@ -556,7 +662,8 @@ export function rescue(c: GameCtx, radio = false) {
     }
     const f = 1 - jump / 0.46;
     g.fillStyle = "#119acc55";
-    g.fillRect(0, 1000 - 430 * water, 720, 430 * water);
+    const depth = Math.max(0, water) * 430;
+    g.fillRect(0, 1000 - depth, 720, depth);
     g.save();
     g.translate(
       (jump ? tx + (X(target) - tx) * f : X(pad)) - 29,
@@ -567,26 +674,100 @@ export function rescue(c: GameCtx, radio = false) {
     runner(g, 0, 0, t, "#ea615a");
     g.restore();
   }
+  function drawCrossing(g: G) {
+    g.fillStyle = course.base;
+    g.fillRect(0, 0, 720, 1000);
+    horizon(g, c, 0.48);
+    if (art) g.drawImage(art, 0, 220, 720, 555);
+    g.fillStyle = "#133a54";
+    g.fillRect(0, 696, 720, 304);
+    for (let layer = 0; layer < 4; layer++) {
+      const base = 699 + 72 * layer;
+      g.beginPath();
+      g.moveTo(0, 1000);
+      for (let x = 0; x <= 720; x += 24)
+        g.lineTo(x, base + 8 * Math.sin(x / (37 + layer * 11) - t * (1.5 + layer * 0.4)));
+      g.lineTo(720, 1000);
+      g.closePath();
+      g.fillStyle = layer % 2 ? "#23637c77" : "#111c4384";
+      g.fill();
+    }
+    text(g, course.name, 360, 195, 32, course.light, 620);
+    for (let i = 0; i < platforms.length; i++)
+      oval(g, 360 + (i - (platforms.length - 1) / 2) * 24, 230, 5, 5,
+        i <= ledge ? course.light : "#526680");
+    for (let i = 0; i < platforms.length; i++) {
+      const p = platforms[i], x = platformX(p, t), y = bridgeY(platformY(p, t));
+      const next = i === ledge + 1;
+      slab(g, x - p.width / 2 + 4, y + 5, p.width, 25, "#101831", 6);
+      slab(g, x - p.width / 2, y, p.width, 20, next ? "#ffe18a" : i <= ledge ? "#3aa391" : "#63758f", 6);
+      if (next) {
+        line(g, x - p.width / 2 + 5, y - 5, x + p.width / 2 - 5, y - 5, course.light, 3);
+        if (bridgeHint && !leap) {
+          const target = platformX(p, t + course.flight) - windAt(t);
+          oval(g, target, y - 23, 10, 10, "#fff3b3");
+          line(g, target - 17, y - 23, target + 17, y - 23, "#fff3b3", 3);
+        }
+        if (leap) {
+          const forecast = platformX(p, t + leap);
+          const good = Math.abs(aimX + drift - forecast) <= p.width / 2;
+          line(g, aimX + drift, y + 6, aimX + drift, y + 24, good ? "#9dffde" : "#ff705b", 5);
+        }
+      }
+    }
+    const p = platforms[ledge];
+    const f = 1 - leap / course.flight;
+    const target = platforms[ledge + 1];
+    const x = leap ? launchX + (aimX + drift - launchX) * f : platformX(p, t);
+    const y = leap
+      ? bridgeY(launchY + (platformY(target, t) - launchY) * f) - 96 * Math.sin(Math.PI * f)
+      : bridgeY(platformY(p, t));
+    runner(g, x, y, t, recovery ? "#ff795f" : "#25d6af");
+    const caption = recovery ? "Back at the last ledge" : leap ? "Drag to adjust landing" : "Tap the gold ledge to jump";
+    text(g, answer, 360, 803, 32, "#a3ffe8", 610);
+    text(g, caption, 360, 856, 25, recovery ? "#ffb28f" : "#d8fff1", 528);
+    if (course.wind && !recovery) {
+      const gust = leap ? drift : windAt(t);
+      text(g, gust < 0 ? "← Wind" : "Wind →", 638, 246, 20, "#ffe69d", 126);
+    }
+  }
   onSurge(c, () => {
     if (wait) spare += 2;
     else rope += 2;
   });
   return {
     hint() {
+      if (crossing) {
+        bridgeHint = 2.6;
+        return;
+      }
       c.hintOn = true;
       c.assisted = true;
     },
     dir(d: "left" | "right" | "up" | "down") {
+      if (crossing) {
+        if (leap && (d === "left" || d === "right")) aimBridge(aimX + (d === "left" ? -28 : 28));
+        else if (!leap && (d === "right" || d === "up")) jumpBridge(platformX(platforms[ledge + 1], t));
+        return;
+      }
       if (writing || jump || wait) return;
       const j = pad + { left: -1, right: 1, up: -7, down: 7 }[d];
       if (j >= 0 && j < 27) fetch(alphabet[j]);
     },
     draw,
     down,
+    move(p: Pt) {
+      if (crossing && leap && dragged) aimBridge(p.x);
+    },
+    up() {
+      dragged = false;
+    },
     solve,
     update,
     act() {
-      choose(writing ? "✓" : "✎");
+      if (crossing) {
+        if (!leap) jumpBridge(platformX(platforms[ledge + 1], t));
+      } else choose(writing ? "✓" : "✎");
     },
     destroy() {
       if (typeof window !== "undefined")
@@ -620,6 +801,16 @@ export function rescue(c: GameCtx, radio = false) {
       writing,
       wait,
       complete,
+      crossing,
+      ledge,
+      leap,
+      recovery,
+      course: course.name,
+      platform: crossing ? {
+        x: platformX(platforms[ledge + 1], t),
+        y: bridgeY(platformY(platforms[ledge + 1], t)),
+        landing: platformX(platforms[ledge + 1], t + course.flight) - windAt(t),
+      } : null,
     }),
   };
 }

@@ -40,6 +40,7 @@ function load(path) {
   return out;
 }
 const { T } = (mods["../spoken"] = load("spoken"));
+const { ropeCourse } = (mods["./ropeCourse"] = load("games/ropeCourse"));
 const { rescue } = load("games/rope");
 function setup(level = 1, radio = true, firstWord) {
   let count = 0;
@@ -109,6 +110,14 @@ function test(name, fn) {
   fn();
   console.log("PASS", name);
 }
+function clearBridge({ s, c, d, tick }) {
+  for (let i = 0; i < 300 && d().crossing && !c.over; i++) {
+    s.solve();
+    tick(1);
+  }
+  assert(!d().crossing, "reach the bank");
+  tick(121);
+}
 test("family persists to blind final bridge", () => {
   const { c, d, s, tick, heard } = setup();
   let n = 0;
@@ -123,7 +132,7 @@ test("family persists to blind final bridge", () => {
       s.solve();
       tick(20);
     }
-    tick(121);
+    clearBridge({ s, c, d, tick });
   }
   assert.equal(set.size, c.goal);
   assert(c.win);
@@ -188,6 +197,54 @@ test("full solve stakes", () => {
   for (const k of d().code) f.choose(k);
   f.choose("✓");
   assert.equal(d().spans[0], 2);
+});
+test("crossings have different geometry and require a physical landing after the spelling", () => {
+  const routes = new Set(), motion = new Set();
+  for (let level = 1; level <= 10; level++) {
+    const course = ropeCourse(level);
+    routes.add(course.decks.map(p => [p.x, p.y, p.width]).join("-"));
+    motion.add(course.decks.map(p => [p.slide, p.lift, p.beat]).join("-") + course.wind);
+    const game = setup(level);
+    const { c, d, f, s, tick } = game;
+    f.choose("✎");
+    for (const letter of d().code) f.choose(letter);
+    f.choose("✓");
+    assert(d().crossing && c.progress === 1 && d().ledge === 0);
+    tick(123);
+    assert(d().crossing && d().ledge === 0, "a correct word alone does not leave the bridge");
+    const { landing, y } = d().platform;
+    s.down({ x: landing, y });
+    s.up();
+    tick(46);
+    assert.equal(d().ledge, 1);
+    const coins = c.extraCoins;
+    clearBridge(game);
+    assert.equal(c.extraCoins, coins + course.coins);
+    assert.equal(c.progress, 1);
+    assert.equal(c.lives, 3);
+  }
+  assert.equal(routes.size, 10);
+  assert.equal(motion.size, 10);
+});
+test("a bad landing loses one heart, keeps the built span, and restarts at the last ledge", () => {
+  const game = setup(9);
+  const { c, d, f, s, tick } = game;
+  f.choose("✎");
+  for (const letter of d().code) f.choose(letter);
+  f.choose("✓");
+  s.solve();
+  tick(54);
+  assert.equal(d().ledge, 1);
+  s.down({ x: 59, y: 317 });
+  s.up();
+  tick(48);
+  assert.equal(c.lives, 2);
+  assert.equal(c.wrong, 0);
+  assert.equal(c.progress, 1);
+  assert.equal(d().ledge, 1);
+  assert(d().crossing && d().spans[0] === 2);
+  clearBridge(game);
+  assert.equal(c.progress, 1);
 });
 test("hundred mixed bridges", () => {
   for (let l = 1; l <= 10; l++)

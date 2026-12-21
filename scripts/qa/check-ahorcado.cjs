@@ -46,7 +46,7 @@ async function scenario({ level, mode }) {
   const box = canvas.getBoundingClientRect();
   canvas.setPointerCapture = () => {};
   function snap(id) {
-    if (![1, 6, 10].includes(level) || shots[id]) return;
+    if ((!mode.startsWith("bridge") && ![1, 6, 10].includes(level)) || shots[id]) return;
     g.setTransform(e.scale * e.dpr, 0, 0, e.scale * e.dpr, 0, 0);
     s.draw(g);
     shots[id] = canvas.toDataURL("image/jpeg", 0.87).split(",")[1];
@@ -129,6 +129,36 @@ async function scenario({ level, mode }) {
   } else if (mode === "solve") {
     full(true);
     check(d().complete && d().spans[0] === 2, "double");
+  } else if (mode === "bridge" || mode === "bridgeMiss" || mode === "bridgeKeys") {
+    full(true);
+    check(d().crossing && c.progress === 1 && d().ledge === 0, "word builds a crossable route");
+    tick(140);
+    check(d().crossing && d().ledge === 0, "no automatic crossing");
+    if (mode === "bridgeMiss") {
+      tap(55, 318);
+      until(() => d().recovery > 0, 180);
+      check(c.lives === 2 && c.wrong === 0 && c.progress === 1, "water keeps the solved word");
+      check(d().ledge === 0 && d().spans[0] === 2, "built span kept");
+      snap("splash");
+      until(() => d().recovery === 0, 180);
+    }
+    for (let j = 0; d().crossing && j < 5; j++) {
+      const { landing, y } = d().platform;
+      if (mode === "bridgeKeys") {
+        window.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
+        check(d().leap > 0, "keyboard launches from the bridge");
+      }
+      fire("down", j ? landing : 55, y);
+      if (!j) fire("move", landing, y);
+      fire("up", landing, y);
+      check(d().leap > 0, "jump with finger aim");
+      tick(24);
+      snap("air");
+      until(() => !d().leap, 180);
+      check(!d().recovery && d().ledge === j + 1, "reached moving ledge");
+    }
+    check(!d().crossing && c.progress === 1 && c.wrong === 0, "crossed without grading twice");
+    check(c.lives === (mode === "bridgeMiss" ? 2 : 3), "landing life debit");
   } else {
     for (let j = 0; j < 8 && !d().wait; j++) full(false);
     check(c.lives === 2 && c.wrong === 1 && !c.progress, "debit");
@@ -153,13 +183,15 @@ async function scenario({ level, mode }) {
     const b = await lib.launch();
     try {
       const p = await b.newPage({
-          viewport: { width: 390, height: 844 },
+          viewport: process.env.WIDE
+            ? { width: 844, height: 390 }
+            : { width: 390, height: 844 },
           isMobile: true,
           hasTouch: true,
         }),
         errors = [];
       p.on("pageerror", (e) => errors.push(e.message));
-      await p.goto("http://127.0.0.1:8123/");
+      await p.goto(process.env.QUEST_URL || "http://127.0.0.1:8123/");
       await p.waitForFunction(() => window.__quest);
       await p.evaluate(() => {
         __quest.closeAll();
@@ -167,7 +199,7 @@ async function scenario({ level, mode }) {
         Object.assign(__quest.save(), { stage: 2, gender: "boy" });
       });
       for (const mode of (
-        process.env.MODES || "jump,listen,risk,solve,retry"
+        process.env.MODES || "jump,listen,risk,solve,retry,bridge,bridgeMiss,bridgeKeys"
       ).split(",")) {
         for (let level = 1; level <= 10; level++) {
           const { shots, ...result } = await p.evaluate(scenario, {

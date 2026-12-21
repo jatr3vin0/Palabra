@@ -102,6 +102,8 @@ Any new spoken text (game `name`, `howto`, prompt strings) must go through the v
 
 **21 December · Clave de colores**  Ten vault routes and ward challenges verified in browser tests on `games-b-review`. Physical touch timing remains open. See [the review report](REVIEW-A-GAMES-REPORT.md).
 
+**21 December · El Ahorcado Amable**  Ten playable crossings with touch and keyboard steering. A missed landing keeps the built span and Spanish result. See [the review report](REVIEW-A-GAMES-REPORT.md) for test scope.
+
 [Arcade regression](ARCADE-REGRESSION.md) · All 55 games checked through stage ten on games-b-review. Includes independent control and recovery tests, Spanish pack stress tests and scope limits.
 
 [Historical upgrade review](ARCADE-695.md) · All 695 items indexed across 55 games. [Checks, adaptations and outstanding physical phone review](REVIEW-A-GAMES-REPORT.md).

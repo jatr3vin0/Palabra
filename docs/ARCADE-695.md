@@ -30,6 +30,8 @@ The ten-level vault pass keeps the green letter doors and adds a timed decision 
 | 320 | 7 | Partial | Traveler jumps forward on letters, loses persistent steps on errors, falls at zero and retries the same word. Solved spans remain across crossings. |
 | 320 | 8 | Partial | The selected ending persists to the blind final word. Tested a five-word ATO family. When the pool is small the shared ending can shrink to one letter or be unavailable. |
 
+Every solved span now opens a full-screen crossing. The pilgrim jumps between waypoint platforms in a course specific to the level, with moving ferries, lifts, wind and narrower ledges as the route advances. A failed jump costs one heart and returns the player to the last ledge without changing the Spanish grade. Reaching the bank opens the next span, or the guardian after the last one.
+
 ## Puentes de luz · `arcoiris`
 
 | Batch | Item | Initial finding | Current behavior and limits |
