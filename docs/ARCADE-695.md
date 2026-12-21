@@ -75,6 +75,8 @@ Every solved span now opens a full-screen crossing. The pilgrim jumps between wa
 | 150 | 9 | Partial | Ground trails and pit arcs pay coins. Air pickups and the sky route build a visible multiplier up to ×10. Streak bonuses reach the spendable wallet. Each hundred earned opens a vida extra chest regardless of spending. Fifty and hundred use recorded Spanish. |
 | 150 | 10 | Partial | Eight forward-facing finales feature a thorn wheel, sand vortex, flood, flying flock, castle fire, eclipse, avalanche and collapsing mine. Time a double jump, brace in gusts, jump into a current, cross moving clouds, collect and use keys, remember directions, brake or duck then leap. A flag tap or B buys a three-coin midpoint retry. Each obstacle pays once. |
 
+All 32 approaches now use different opening terrain and a designed obstacle sequence. A correct first supply unlocks the route reward. The original spring yard, rapid shop approach, patrol and chase paths keep their controls and spoken calls.
+
 ## Escuadrilla del Pacífico · `aviones`
 
 | Batch | Item | Initial finding | Current behavior and limits |

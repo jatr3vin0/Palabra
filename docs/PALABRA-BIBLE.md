@@ -343,3 +343,6 @@ Cumbres de jade now has 24 connected peak maps with different outlines and direc
 
 
 Vigas y Barriles no longer damages an airborne pilgrim with a barrel that is still on the deck above. It has ten scaffold layouts with individual lifts, routes, escape exits and named-prize perks. Its touch check follows the glowing exit on each lower girder and jumps rolling barrels during the escape. The next level-variety audit starts with Aventura's common opening ridge.
+
+
+Aventura del Peregrino uses 32 distinct approaches across its eight worlds. Each approach combines a level-specific ridge with two physical obstacles before the existing seeded journey. The first correct Spanish supply pays the world's local favor. A repeatable level-21 loss cleared after the guide learned to wait for a low flight path. The next level-variety audit starts with Gemas.

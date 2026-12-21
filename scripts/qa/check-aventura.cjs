@@ -43,7 +43,11 @@ async function scenario({ level, mode }) {
   const box = canvas.getBoundingClientRect();
   canvas.setPointerCapture = () => {};
   function snap(id) {
-    if (![1, 4, 6, 10, 24].includes(level) || shots[id]) return;
+    if (
+      (mode !== "entrance" && ![1, 4, 6, 10, 24].includes(level)) ||
+      shots[id]
+    )
+      return;
     g.setTransform(e.scale * e.dpr, 0, 0, e.scale * e.dpr, 0, 0);
     s.draw(g);
     shots[id] = canvas.toDataURL("image/jpeg", 0.87).split(",")[1];
@@ -191,6 +195,74 @@ async function scenario({ level, mode }) {
     if (mode === "timeout") {
       until(() => c.over, 18000);
       check(!c.progress && !c.wrong, "timeout graded");
+    } else if (mode === "entrance") {
+      const stick = document.querySelector("#pal-stick");
+      const buttons = document.querySelectorAll("#pal-thumbs button");
+      const jump = buttons[0];
+      const run = buttons[2];
+      check(stick && jump && run, "thumb controls");
+      stick.setPointerCapture =
+        jump.setPointerCapture =
+        run.setPointerCapture =
+          () => {};
+      function thumb(el, id, on, x = 0) {
+        const box = el.getBoundingClientRect();
+        el.dispatchEvent(
+          new PointerEvent(on ? "pointerdown" : "pointerup", {
+            pointerId: id,
+            pointerType: "touch",
+            buttons: on ? 1 : 0,
+            clientX: box.left + box.width * (0.5 + x * 0.45),
+            clientY: box.top + box.height / 2,
+            cancelable: true,
+            bubbles: true,
+          }),
+        );
+      }
+      const a = d();
+      const upTo = a.entryEnd - 40;
+      const map = a.entryTiles;
+      const get = (x, y) =>
+        map[Math.floor(x / 64) * 12 + Math.floor((y - 232) / 64)];
+      let held = 0,
+        jumps = 0,
+        took = false;
+      thumb(stick, 7, true, 1);
+      thumb(run, 9, true);
+      snap("workshop");
+      for (let frame = 0; frame < 1800; frame += 2) {
+        const now = d();
+        if (now.x >= upTo || c.over) break;
+        if (now.x > 1670 && !took) {
+          snap("approach");
+          took = true;
+        }
+        if (held > 0 && (held -= 2) <= 0) thumb(jump, 8, false);
+        if (now.on && held <= 0 && now.x > 1500) {
+          const wall =
+            get(now.x + 62, now.y - 18) || get(now.x + 29, now.y - 18);
+          const edge = !get(now.x + 83, now.y + 8);
+          if (wall || edge) {
+            thumb(jump, 8, true);
+            held = 27;
+            jumps++;
+            if (jumps === 1) snap("jump");
+          }
+        }
+        tick(2);
+      }
+      thumb(stick, 7, false);
+      thumb(run, 9, false);
+      thumb(jump, 8, false);
+      check(
+        d().x >= upTo && c.lives > 0 && !c.progress && !c.wrong,
+        "thumb traversal of " +
+          a.entryRoute.join(" + ") +
+          " (" +
+          jumps +
+          " jumps)",
+      );
+      snap("arrival");
     } else if (mode === "alto" || mode === "skip" || mode === "life") {
       key("ArrowRight", true);
       until(() => d().x >= 1350);
@@ -327,7 +399,9 @@ async function scenario({ level, mode }) {
     const b = await lib.launch();
     try {
       const p = await b.newPage({
-          viewport: { width: 390, height: 844 },
+          viewport: process.env.WIDE
+            ? { width: 844, height: 390 }
+            : { width: 390, height: 844 },
           isMobile: true,
           hasTouch: true,
         }),

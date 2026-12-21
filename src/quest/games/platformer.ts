@@ -10,6 +10,7 @@ import {
   type Run,
 } from "./pilgrimRoad";
 import { horizon } from "./horizons";
+import { entryLift, pilgrimEntry, type EntryPiece } from "./pilgrimEntries";
 import { mission, onSurge, tier } from "./review";
 /**
  * AVENTURA DEL PEREGRINO — a real side-scrolling platformer with worlds and levels.
@@ -157,12 +158,15 @@ type Level = {
   checks: number[];
   flagX: number;
   spawn: number;
+  entry: ReturnType<typeof pilgrimEntry>;
+  entryEnd: number;
   d: number;
 };
 
 export function build(world: number, n: number, rank = 0): Level {
   const d = Math.max(world * LEVELS_PER_WORLD + n, rank * 3);
-  const rnd = rng(900 + d * 131);
+  const entry = pilgrimEntry(world, n);
+  let rnd = rng(3351 + (world * LEVELS_PER_WORLD + n) * 97);
   const cols: Uint8Array[] = [];
   const col = (c: number) => (cols[c] ??= new Uint8Array(ROWS));
   const set = (c: number, r: number, t: number) => {
@@ -204,18 +208,26 @@ export function build(world: number, n: number, rank = 0): Level {
     }
   };
 
-  // A training ridge, signposted chests and a flat landing before the first procedural section.
+  // The workshop, slide and spring yard remain within easy reach of spawn.
   floor(24);
-  for (let i = 0; i < 4; i++) set(13 + i * 2, GR - 4, QBLOCK);
-  for (let i = 0; i < 9; i++) coin(4 + i, GR - 1);
-  for (let i = 0; i < 4; i++) coin(14 + i * 2, GR - 5);
+  for (let i = 0; i < 4; i++) {
+    const col = 13 + i * 2;
+    const row = GR - 4 - Number(world > 0 && (world + n + i) % 3 === 0);
+    set(col, row, QBLOCK);
+    coin(col + 1, row - 1);
+  }
+  for (let i = 0; i < 9; i++) {
+    const x = px(4 + i);
+    coins.push({
+      x,
+      y: GROUND_Y - 32 - entryLift(entry.terrain, x),
+      got: false,
+    });
+  }
 
   const K = Math.min(6, 3 + Math.floor(d / 8));
   const maxGap = d >= 16 ? 4 : 3;
-  const kinds = ["flat", "blocks", "gap", "pipe", "stairs", "walkers"] as const;
-  type K2 =
-    (typeof kinds)[number] | "flyers" | "piranha" | "spiky" | "platforms";
-  const chunk = (k: K2) => {
+  const chunk = (k: EntryPiece) => {
     const c0 = c;
     if (k === "flat") {
       floor(8);
@@ -325,8 +337,20 @@ export function build(world: number, n: number, rank = 0): Level {
       floor(4);
     }
   };
-  const pool = (): K2[] => {
-    const p: K2[] = ["flat", "blocks", "gap", "pipe", "stairs", "walkers"];
+  // The opening uses its own seed so terrain beyond the first junction
+  // retains its established obstacle mix and Spanish supply order.
+  for (const piece of entry.panels) chunk(piece);
+  const entryEnd = c * TS;
+  rnd = rng(900 + d * 131);
+  const pool = (): EntryPiece[] => {
+    const p: EntryPiece[] = [
+      "flat",
+      "blocks",
+      "gap",
+      "pipe",
+      "stairs",
+      "walkers",
+    ];
     if (d >= 2) p.push("flyers", "platforms");
     if (d >= 3) p.push("piranha");
     if (d >= 6) p.push("spiky");
@@ -419,6 +443,8 @@ export function build(world: number, n: number, rank = 0): Level {
     checks,
     flagX: flagC * TS + 20,
     spawn: 3 * TS,
+    entry,
+    entryEnd,
     d,
   };
 }
@@ -441,6 +467,7 @@ export const aventura: GameDef = mission(
       const world = sel.world,
         n = sel.level;
       const lev = build(world, n, tier(ctx));
+      const entryTiles = lev.tiles.subarray(0, (lev.entryEnd / TS) * ROWS);
       const theme = WORLDS[world % WORLDS.length].id;
       const pal = PAL[theme];
       ctx.goal = lev.gates.length;
@@ -538,6 +565,9 @@ export const aventura: GameDef = mission(
       let placement = 0,
         timeBonus = 0,
         damageSource = "",
+        entryGift = "",
+        pendingMilestones = 0,
+        gripTime = 0,
         rushTaken = 0;
       const trail: Run = {
         time: 0,
@@ -640,11 +670,7 @@ export const aventura: GameDef = mission(
       let chest = 0,
         bellCount = 0,
         cracked = 0;
-      const ridge = (x: number) =>
-        x >= 256 && x <= 768
-          ? GROUND_Y -
-            Math.max(0, 1 - Math.abs(x - 384) / (x < 384 ? 128 : 384)) * 118
-          : GROUND_Y;
+      const ridge = (x: number) => GROUND_Y - entryLift(lev.entry.terrain, x);
       const bridge = lev.gates.map((g, i) => ({
         x: (g.c0 + 15) * TS,
         open: false,
@@ -678,7 +704,12 @@ export const aventura: GameDef = mission(
                   ? 3
                   : 4;
         if (i !== 4 && !signs.some((s) => s.name === flags[i]))
-          signs.push({ x: e.x - 168, name: flags[i], spoken: "", seen: false });
+          signs.push({
+            x: e.x - 168,
+            name: flags[i],
+            spoken: e.kind === "flyer" ? V.avBird : "",
+            seen: false,
+          });
       }
       for (let i = 0; i < lev.gates.length; i++)
         if ((world + n + i) % 5 === 1)
@@ -699,6 +730,10 @@ export const aventura: GameDef = mission(
       const wardrobe = ["escudo", "poción", "llave"];
       const stock = [V.avShield, V.avPotion, V.avKey];
       const heard = (v: string) => ctx.say(v);
+      function milestone(century: boolean) {
+        if (practice || highCue) pendingMilestones |= century ? 2 : 1;
+        else heard(century ? V.avHundred : V.avFifty);
+      }
       function addCoin(amount = 1) {
         ctx.extraCoins += amount;
         coinsGot += amount;
@@ -707,11 +742,11 @@ export const aventura: GameDef = mission(
         if (Math.floor(before / 50) !== Math.floor(total / 50)) {
           if (Math.floor(before / 100) !== Math.floor(total / 100)) {
             chest = 5;
-            heard(V.avHundred);
+            milestone(true);
             ctx.lives++;
             ctx.fx.confetti(720);
             ctx.sfx("win");
-          } else heard(V.avFifty);
+          } else milestone(false);
         }
       }
       function pay(cost: number) {
@@ -986,6 +1021,51 @@ export const aventura: GameDef = mission(
         if (reserve) stockUse();
         else if (coinsGot >= 3) buy(0);
       };
+      function grantEntryGift(x: number, y: number, hadReserve: boolean) {
+        switch (lev.entry.favor) {
+          case "coins":
+            addCoin(3 + n);
+            entryGift = "+" + (3 + n) + "  ★";
+            break;
+          case "ward":
+            P.inv = Math.max(P.inv, 4 + n);
+            entryGift = "◈  " + (4 + n) + " s";
+            break;
+          case "current":
+            gust = Math.max(gust, 3 + n * 0.5);
+            entryGift = "Corriente  " + (3 + n * 0.5) + " s";
+            break;
+          case "spring":
+            springTime = Math.max(springTime, 3 + n);
+            entryGift = "Muelle  " + (3 + n) + " s";
+            break;
+          case "provisions":
+            if (!hadReserve) {
+              reserve = wardrobe[(n + 1) % wardrobe.length];
+              entryGift = reserve + "  ◈";
+            } else {
+              addCoin(2 + n);
+              entryGift = "+" + (2 + n) + "  ★";
+            }
+            break;
+          case "torch":
+            gearBits |= 1 << 2;
+            if (n) addCoin(n);
+            entryGift = "Antorcha" + (n ? "  +" + n + " ★" : "");
+            break;
+          case "grip":
+            gripTime = 5 + n;
+            entryGift = "❄  " + (5 + n) + " s";
+            break;
+          case "shelter":
+            chart = true;
+            P.inv = Math.max(P.inv, 3 + n);
+            entryGift = "Mapa  ·  ◈ " + (3 + n) + " s";
+            break;
+        }
+        ctx.fx.burst(x, y, lev.entry.edge, 58);
+        ctx.fx.popup(x, y - 32, entryGift, lev.entry.edge);
+      }
       const answerGate = (
         g: Gate,
         i: number,
@@ -994,11 +1074,13 @@ export const aventura: GameDef = mission(
       ): boolean => {
         const ok = gateWords(g)[i]?.id === g.rd?.target.id;
         if (ok) {
+          const hadReserve = !!reserve;
           equip((gi + world + n) % 4, true);
           if (!reserve) reserve = wardrobe[gi % 3];
           points += 250;
           P.inv = Math.max(P.inv, 2.4);
           ctx.answer(true, sx - cam, sy);
+          if (gi === 0) grantEntryGift(sx - cam, sy, hadReserve);
           solve(g, sx, sy);
           if (remix === 1 && !g.miss) {
             timeBonus += 2;
@@ -1554,12 +1636,20 @@ export const aventura: GameDef = mission(
             return;
           }
           updateBootImpact(dt);
+          if (pendingMilestones && !practice && !highCue) {
+            // The spring count and its jump cue are time-critical. Post the
+            // earned milestone as soon as the spring sequence releases the radio.
+            const century = !(pendingMilestones & 1);
+            pendingMilestones &= century ? ~2 : ~1;
+            milestone(century);
+          }
           if (charging) {
             charge = Math.min(1, charge + dt * 1.8);
             if (!ctx.held("down") || botOn) release();
           }
           if (P.on) airCoins = 0;
           duck -= dt;
+          gripTime = Math.max(0, gripTime - dt);
           bird -= dt;
           swarm -= dt;
           stunTime -= dt;
@@ -1576,6 +1666,7 @@ export const aventura: GameDef = mission(
           }
           if (
             theme === "desert" &&
+            !practice &&
             elapsed % 9 >= 6 &&
             calledRain !== Math.floor(elapsed / 9)
           ) {
@@ -1678,17 +1769,46 @@ export const aventura: GameDef = mission(
               solidAt(P.x + HW + 12, P.y - 60, P.x + HW + 20, P.y - 8);
             const edge =
               P.on && !solidAt(P.x + HW + 40, P.y + 4, P.x + HW + 48, P.y + 30);
-            const foe = lev.ens.find(
-              (e) =>
-                !e.dead &&
-                e.kind !== "wbug" &&
-                e.x > P.x &&
-                e.x - P.x < 150 &&
-                Math.abs(e.y - P.y) < 100,
-            );
+            let foe = false;
+            let unsafeJump = false;
+            for (const e of lev.ens) {
+              if (e.dead || e.kind === "wbug" || Math.abs(e.x - P.x) > 330)
+                continue;
+              if (e.kind !== "flyer") {
+                if (e.x > P.x && e.x - P.x < 150 && Math.abs(e.y - P.y) < 100)
+                  foe = true;
+                continue;
+              }
+              if (!P.on || e.x < P.x - 120) continue;
+              // Ground clearance and the rising arc are different tests.
+              // Hold at a gap while a flight crosses the takeoff corridor.
+              const altitude = e.y + Math.sin(e.ph) * 34;
+              if (e.x > P.x && e.x - P.x < 105 && P.y - PH < altitude - 5)
+                foe = true;
+              for (let lead = 0.06; lead <= 0.39; lead += 0.055) {
+                const flightX = clamp(e.x + e.dir * 70 * lead, e.x0, e.x1);
+                const flightY = e.y + Math.sin(e.ph + 3 * lead) * 34;
+                const run = clamp(P.vx || RUN * 0.84, 160, RUN * 1.32);
+                const impulse =
+                  JV *
+                  (gear === "botas" ? 1.09 : 1) *
+                  (springTime > 0 ? 1.19 : slide > 0 ? 1.15 : 1);
+                const y = P.y - impulse * lead + 0.5 * GRAV * lead ** 2;
+                if (
+                  Math.abs(flightX - P.x - run * lead) < HW + 32 &&
+                  y > flightY - 47 &&
+                  y - PH < flightY + 6
+                ) {
+                  unsafeJump = true;
+                  break;
+                }
+              }
+            }
             if ((wall || edge || foe) && P.on && P.buf <= 0) {
-              P.buf = 0.13;
-              botHold = 0.55;
+              if (!unsafeJump) {
+                P.buf = 0.13;
+                botHold = 0.55;
+              } else if (wall || edge) ax = 0;
             }
             if (
               gg &&
@@ -2061,7 +2181,8 @@ export const aventura: GameDef = mission(
               }
             }
           }
-          const slippery = theme === "snow" && gear !== "botas",
+          const slippery =
+              theme === "snow" && gear !== "botas" && gripTime <= 0,
             mud =
               theme === "meadow" &&
               n === 2 &&
@@ -3041,25 +3162,28 @@ export const aventura: GameDef = mission(
               });
           }
           if (cam < 950) {
-            g.fillStyle = "#77402f";
+            const terrain = lev.entry.terrain;
             g.beginPath();
-            g.moveTo(256 - cam, GROUND_Y);
-            g.lineTo(384 - cam, GROUND_Y - 118);
-            g.lineTo(768 - cam, GROUND_Y);
-            g.fill();
-            g.strokeStyle = "#f3ad5a";
-            g.lineWidth = 12;
-            g.beginPath();
-            g.moveTo(256 - cam, GROUND_Y);
-            g.lineTo(384 - cam, GROUND_Y - 118);
-            g.lineTo(768 - cam, GROUND_Y);
+            g.moveTo(terrain[0][0] - cam, GROUND_Y);
+            for (let i = 1; i < terrain.length; i++)
+              g.lineTo(terrain[i][0] - cam, GROUND_Y - terrain[i][1]);
+            g.strokeStyle = lev.entry.edge;
+            g.lineWidth = 10;
             g.stroke();
-            txt(g, "↓ resbala", 384 - cam, 577, {
-              size: 22,
-              color: "#fff",
-              stroke: "#16243d",
-              sw: 5,
-            });
+            g.fillStyle = lev.entry.stone;
+            g.fill();
+            txt(
+              g,
+              "↓ resbala",
+              384 - cam,
+              GROUND_Y - entryLift(terrain, 384) - 43,
+              {
+                size: 22,
+                color: "#fff",
+                stroke: "#16243d",
+                sw: 5,
+              },
+            );
             g.strokeStyle = "#ac7845af";
             g.lineWidth = 14;
             g.beginPath();
@@ -3812,6 +3936,11 @@ export const aventura: GameDef = mission(
           coins: coinsGot,
           W: lev.W,
           level: levelName(world, n),
+          entryEnd: lev.entryEnd,
+          entryTiles,
+          entryRoute: lev.entry.panels,
+          entryGift,
+          gripTime,
           win: P.win,
           navigating,
           road: road.stats(),
