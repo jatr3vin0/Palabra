@@ -732,3 +732,105 @@ test("Finish clock, zero boundary and pursuit timeout use one time budget", () =
     );
   }
 });
+
+test("Flag converts the time exactly once and speaks the closing Spanish countdown", () => {
+  const words = [
+    "diez",
+    "nueve",
+    "ocho",
+    "siete",
+    "seis",
+    "cinco",
+    "cuatro",
+    "tres",
+    "dos",
+    "uno",
+    "cero",
+  ];
+  for (let index = 0; index < 32; index++) {
+    const game = start(index >> 2, index % 4);
+    const { ctx, d, setClock, complete, step, heard } = game;
+    const seconds = index % 2 ? 3 : 21;
+    setClock(seconds - 0.25);
+    const before = d().points,
+      wallet = ctx.extraCoins,
+      heardBefore = heard.length;
+    complete();
+    complete();
+    assert.equal(d().finishEarned, 0);
+    assert.equal(d().points - before, 500);
+    assert.equal(d().finishLeft, seconds);
+    let last = 0;
+    for (let f = 0; f < 1600 && !ctx.over; f++) {
+      step();
+      assert(d().finishEarned >= last);
+      last = d().finishEarned;
+    }
+    assert(ctx.win, "tally finish at stage " + (index + 1));
+    assert.equal(d().finishLeft, 0);
+    assert.equal(d().finishEarned, seconds * 10);
+    assert.equal(d().points - before, seconds * 10 + 500);
+    assert.equal(ctx.extraCoins - wallet, Math.floor(d().points / 1000));
+    assert.deepEqual(
+      heard.slice(heardBefore).filter((s) => words.includes(s)),
+      words.slice(Math.max(0, 10 - seconds)),
+    );
+    assert.equal(ctx.correct + ctx.wrong, 0);
+  }
+});
+
+test("Boots land two separate impacts while the standard slam and words retain their rules", () => {
+  for (const boots of [false, true]) {
+    for (const world of [0, 3, 7]) {
+      const { P, lev, d, dir, step, equip, supplies, ctx } = start(world);
+      const x = Array.from({ length: 20 }, (_, i) => 1800 + i * 52).find(
+        (px) => !supplies.some((box) => Math.abs(px - box.x) < 102),
+      );
+      assert(x !== undefined);
+      lev.tiles.fill(0);
+      for (let col = 0; col < lev.W; col++) lev.tiles[col * 12 + 8] = 1;
+      lev.coins.length = 0;
+      const enemy = (at, kind) => ({
+        kind,
+        x: at,
+        y: 744,
+        dir: 1,
+        dead: 0,
+        x0: at,
+        x1: at,
+        ph: 0,
+      });
+      const near = enemy(x + 85, "walker"),
+        far = enemy(x + 290, "walker"),
+        word = enemy(x + 275, "wbug"),
+        armor = enemy(x + 270, "spiky");
+      lev.ens.splice(0, lev.ens.length, near, far, word, armor);
+      if (boots) equip(0, true);
+      P.x = x;
+      P.y = 590;
+      P.vx = P.vy = 0;
+      P.on = false;
+      const score = d().points;
+      dir("down");
+      for (let i = 0; i < 30 && !near.dead; i++) step();
+      assert(
+        near.dead && !far.dead && Boolean(d().stompTime) === boots,
+        JSON.stringify({
+          world,
+          boots,
+          x,
+          near,
+          far,
+          P,
+          stompTime: d().stompTime,
+        }),
+      );
+      assert.equal(d().points - score, 150);
+      step(16);
+      assert.equal(Boolean(far.dead), boots);
+      assert.equal(d().points - score, boots ? 300 : 150);
+      assert(!word.dead && !armor.dead);
+      assert.equal(ctx.correct + ctx.wrong, 0);
+    }
+  }
+});

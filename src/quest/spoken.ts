@@ -324,6 +324,7 @@ export const T = {
   avHigh: "¡Alto!",
   avHill: "¡Resbala!",
   avFlag: "¡Llegaste!",
+  avZero: "cero",
   avFifty: "¡Cincuenta!",
   avHundred: "¡Cien!",
   avLife: "Vida extra",

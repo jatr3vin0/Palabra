@@ -1458,13 +1458,20 @@ A capsule can land in another lane while the clock runs. A planned action cancel
 
 Sixty model fixtures covered both gravity directions. All 110 browser probes covered movement before the first drop, unattended rooms, overlapping drops and clear neighboring lanes. The existing 354 interaction scenarios and 60 campaigns also passed, with 840 correct Spanish answers and zero wrong grades across the campaigns. Actual speech started before the red, yellow and blue actions in six Chromium and WebKit checks. Both browsers also passed the level-ten freeze check in the landscape preview. The standard bot finished 10/10 with three lives in 34 seconds and printed no page errors. Physical phone play and a listening review remain open.
 
+### Aventura finish and boot impacts
+
+The flag banks ten points per spare second once. Larger balances transfer quickly, then the last ten seconds count down in Spanish and credit the visible total one second at a time. The countdown follows ¡Llegaste! and ends at cero. The record and coin payout retain the full total. The finish panel replaces the running clock and closes the equipment controls. The countdown uses the existing recordings, including the newly referenced cero. There are no new recordings.
+
+Boots give both a successful contact stomp and a ground pound a second impact. Two expanding rings, separate sound cues and a second hit make the timing visible and audible. Only the second hit reaches additional ordinary enemies. Walls shield enemies on the other side, and word targets and armored enemies follow their existing rules.
+
+All 128 Chromium and WebKit stage runs cleared across the 32 stages. Separate checks covered 320 control scenarios, 256 route and remix cases, and 25 physics checks. Live playback on stages 1, 10, and 32 started and completed every number in order in both browsers. Stages 1 and 32 also passed in the landscape preview. The first audio test exposed a skipped number when the arrival call was still queued. Waiting for the arrival recording fixed it. The standard bot finished 3/3 with three lives in 55 seconds and printed no page errors. Physical-phone play and a listening review remain open.
+
 ### Remaining historical upgrades · 21 December
 
-The closeout started with 28 partial implementation items. The changes above resolve 18 implementation items, counting equivalent requests under both original list numbers. Ten remain. Pronunciation, timing acceptance and the final 55-game regression still apply to the updated collection.
+The closeout started with 28 partial implementation items. The changes above resolve 20 implementation items, counting equivalent requests under both original list numbers. Eight remain. Pronunciation, timing acceptance and the final 55-game regression still apply to the updated collection.
 
 | Game | Partial items outstanding | Work outstanding |
 | --- | ---: | --- |
-| Aventura | 2 | Spanish finish countdown and a distinct double-stomp effect |
 | Deletrea | 1 | Audio for the remaining syllable chunks |
 | Frases | 3 | Sabotage before execution, real time cost for listening again, and the split-screen sentence duel |
 | Bandejas | 2 | One two-minute day budget and a customer reputation consequence for spoiled goods |
@@ -1474,4 +1481,4 @@ Frases microphone recognition, Parejas sharing and Conecta multitouch are separa
 
 ### Voice evidence still outstanding
 
-The standalone arcade audit matched all 1,073 referenced clips to the embedded recordings. The repository's current pronunciation ledger records a verified status for 214 of those lines and a fallback status for five. The other 854 have no corresponding entry in that ledger. This is a coverage finding. Those 854 recordings still need verification through the project's speech pipeline or a fresh listening review.
+The standalone arcade audit matched all 1,074 referenced clips to the embedded recordings. The repository's pronunciation ledger records a verified status for 215 of those lines and a fallback status for five. The other 854 have no corresponding entry. An independent transcript screen checked all 1,074 exact files and found 739 text matches after normalizing punctuation, accents and numeric equivalents. The other 335 are flagged for listening, including 152 lower-similarity results. Transcript matches measure intelligibility and do not establish pronunciation quality. In-game announcement timing and interruptions require separate checks.

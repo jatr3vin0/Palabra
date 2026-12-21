@@ -69,6 +69,8 @@ const flags = [
 ];
 const modes = ["pan", "mapa", "llave", "escudo"];
 const awardText = { size: 23, color: "#fff6c2", stroke: "#102139", sw: 5 };
+const finishTitle = { ...awardText, size: 40 };
+const finishLabel = { ...awardText, size: 32, color: "#fff" };
 const merchant: Look = {
   style: "bun",
   hair: "#40253b",
@@ -586,6 +588,15 @@ export const aventura: GameDef = mission(
       let lastSecond = budget,
         midway = false,
         timePoints = 0,
+        finishLeft = 0,
+        finishBulk = 0,
+        finishEarned = 0,
+        finishArrival = false,
+        finishCount = -1,
+        finishWait = 0,
+        finishStarted = false,
+        finishSpoken = false,
+        finishHold = 0,
         streakCoins = 0,
         coinGoal = Math.min(35, 12 + world * 2 + n),
         total = 0,
@@ -610,6 +621,10 @@ export const aventura: GameDef = mission(
         stunX = -1,
         stunTime = 0,
         skyChests = 0;
+      let stompTime = 0,
+        stompX = 0,
+        stompY = 0,
+        stompRange = 0;
       let intro = 0,
         calledRain = -1,
         unlock = 0,
@@ -895,6 +910,7 @@ export const aventura: GameDef = mission(
         return true;
       }
       const use = () => {
+        if (P.win || ctx.over) return;
         if (navigating) {
           road.use();
           return;
@@ -1031,6 +1047,7 @@ export const aventura: GameDef = mission(
         P.vx = -P.face * 240;
       };
       const respawn = () => {
+        stompTime = 0;
         P.x = check;
         P.y = GROUND_Y;
         P.vx = P.vy = 0;
@@ -1214,6 +1231,67 @@ export const aventura: GameDef = mission(
         vine: true,
         warned: false,
       }));
+      function bootImpact(x: number, y: number, range: number) {
+        stompX = x;
+        stompY = y;
+        stompRange = range;
+        stompTime = 0.6;
+        ctx.fx.burst(x - cam, y, "#ffbd55", 36);
+        ctx.sfx("pop");
+      }
+      function updateBootImpact(dt: number) {
+        if (!stompTime) return;
+        const before = stompTime;
+        stompTime = Math.max(0, stompTime - dt);
+        if (before <= 0.42 || stompTime > 0.42) return;
+        ctx.fx.burst(stompX - cam, stompY, "#7ef8ff", 54);
+        ctx.fx.popup(stompX - cam, stompY - 105, V.duelDouble, "#a1ffff");
+        ctx.sfx("good");
+        for (const e of lev.ens) {
+          if (
+            !e.dead &&
+            e.kind !== "wbug" &&
+            e.kind !== "spiky" &&
+            Math.abs(e.x - stompX) < stompRange &&
+            Math.abs(e.y - stompY) < 78 &&
+            !solidAt(
+              Math.min(stompX, e.x),
+              stompY - 46,
+              Math.max(stompX, e.x) + 1,
+              stompY - 44,
+            )
+          ) {
+            e.dead = 0.001;
+            points += 150;
+            ctx.fx.burst(e.x - cam, e.y - 22, "#84efff", 16);
+          }
+        }
+      }
+      function drawBootImpact(g: CanvasRenderingContext2D) {
+        if (!stompTime) return;
+        const age = 0.6 - stompTime;
+        g.save();
+        for (let ring = 0; ring < 2; ring++) {
+          const t = (age - ring * 0.18) / 0.42;
+          if (t < 0 || t >= 1) continue;
+          g.globalAlpha = (1 - t) * 0.88;
+          g.strokeStyle = ring ? "#86ffff" : "#ffd15b";
+          g.lineWidth = 9 - t * 7;
+          g.beginPath();
+          const radius = 18 + t * (stompRange * (ring ? 1 : 0.65) - 18);
+          g.ellipse(
+            stompX - cam,
+            stompY - 2,
+            radius,
+            9 + t * 20,
+            0,
+            0,
+            Math.PI * 2,
+          );
+          g.stroke();
+        }
+        g.restore();
+      }
       // The spring yard is optional. Each successful rebound moves the next target.
       function rebound() {
         chain++;
@@ -1307,6 +1385,7 @@ export const aventura: GameDef = mission(
         }
       }
       function complete() {
+        if (P.win || ctx.over) return;
         if (
           (remix === 2 && !perfect) ||
           (remix === 3 && total < coinGoal) ||
@@ -1318,16 +1397,104 @@ export const aventura: GameDef = mission(
         trail.time = elapsed;
         trail.coins = total;
         timePoints = Math.max(0, budget - Math.floor(elapsed)) * 10;
-        points += timePoints + (perfect ? 500 : 0);
-        trail.points = points;
+        finishLeft = timePoints / 10;
+        finishBulk = Math.max(0, finishLeft - 10);
+        points += perfect ? 500 : 0;
+        trail.points = points + timePoints;
         placement = saveRun(key, trail);
 
-        ctx.extraCoins += Math.floor(points / 1000);
-        call("¡llegaste! +" + points);
-        heard(V.avFlag);
+        ctx.extraCoins += Math.floor(trail.points / 1000);
+        call(V.avFlag);
+        stompTime = 0;
+        shop = wheel = bag = false;
         P.win = 0.001;
+        if (timePoints) {
+          const waiting = () => P.win > 0 && !finishArrival && !ctx.over;
+          const end = () => {
+            finishArrival = true;
+          };
+          (
+            ctx.say as (
+              text: string,
+              played: () => void,
+              valid: () => boolean,
+              started: undefined,
+              pace: number,
+              unavailable: () => void,
+            ) => void
+          )(V.avFlag, end, waiting, undefined, 1, end);
+        } else heard(V.avFlag);
         ctx.sfx("win");
         ctx.fx.confetti(720);
+      }
+      function bankTime(seconds: number) {
+        finishLeft -= seconds;
+        const credit = seconds * 10;
+        finishEarned += credit;
+        points += credit;
+      }
+      function tally(dt: number) {
+        const before = P.win;
+        P.win += dt;
+        P.x += 120 * (Math.min(0.7, P.win) - Math.min(0.7, before));
+        P.vx = P.win < 0.7 ? 120 : 0;
+        if (!timePoints) {
+          if (placement === 1 && before < 1.05 && P.win >= 1.05)
+            heard(V.avRecord);
+          if (P.win > 1.8) ctx.finish(true);
+          return;
+        }
+        if (finishHold > 0) {
+          if ((finishHold -= dt) <= 0) ctx.finish(true);
+          return;
+        }
+        if (finishLeft > 10) {
+          // The arcade tally rapidly transfers the surplus before the ten
+          // individually spoken seconds, without changing their total value.
+          const remaining =
+            10 + Math.ceil(finishBulk * Math.max(0, 1 - P.win / 0.72));
+          bankTime(finishLeft - remaining);
+          return;
+        }
+        // Let the arrival line finish before the first spoken number.
+        // A missing or stalled recording must not hold the finish forever.
+        if (P.win < 0.72 || (!finishArrival && P.win < 7.5)) return;
+        finishArrival = true;
+        if (finishCount < 0) {
+          const second = finishLeft;
+          finishCount = second;
+          finishWait = 0;
+          finishSpoken = finishStarted = false;
+          const valid = () => finishCount === second && !ctx.over;
+          const start = () => {
+            if (!valid()) return;
+            finishStarted = true;
+            finishWait = 0;
+          };
+          const end = () => {
+            if (valid()) finishSpoken = true;
+          };
+          (
+            ctx.say as (
+              text: string,
+              played: () => void,
+              valid: () => boolean,
+              started: () => void,
+              pace: number,
+              unavailable: () => void,
+            ) => void
+          )(counts[second] || V.avZero, end, valid, start, 1, end);
+        }
+        if ((finishWait += dt) < (finishStarted ? 2.4 : 1.35) && !finishSpoken)
+          return;
+        finishCount = -1;
+        if (finishLeft > 0) {
+          bankTime(1);
+          ctx.sfx("tick");
+        } else {
+          if (placement === 1) heard(V.avRecord);
+          finishHold = 0.72;
+        }
       }
       return {
         destroy() {
@@ -1354,17 +1521,17 @@ export const aventura: GameDef = mission(
             }
             return;
           }
-          // Both camera views use one clock. Do not revoke a finish while
-          // the runner is already celebrating at the flag.
-          if (
-            !P.win &&
-            ((remix === 1 && elapsed >= budget) || (remix === 2 && !perfect))
-          ) {
+          if (P.win > 0) {
+            tally(dt);
+            return;
+          }
+          // The platforming and pursuit views share a clock.
+          if ((remix === 1 && elapsed >= budget) || (remix === 2 && !perfect)) {
             ctx.finish(false);
             return;
           }
           const seconds = Math.ceil(budget - elapsed);
-          if (!P.win && seconds < lastSecond) {
+          if (seconds < lastSecond) {
             lastSecond = seconds;
             // The next obstacle needs the speech slot at the start of a beat.
             if (seconds > 0 && seconds <= 10 && (!chasing || chase.canCount()))
@@ -1386,6 +1553,7 @@ export const aventura: GameDef = mission(
             }
             return;
           }
+          updateBootImpact(dt);
           if (charging) {
             charge = Math.min(1, charge + dt * 1.8);
             if (!ctx.held("down") || botOn) release();
@@ -1485,16 +1653,6 @@ export const aventura: GameDef = mission(
             for (let i = 0; i < gg.shake.length; i++)
               gg.shake[i] = Math.max(0, gg.shake[i] - dt);
           if (wait > 0) wait -= dt;
-          // ---- finish run
-          if (P.win > 0) {
-            if (placement === 1 && P.win < 1.05 && P.win + dt >= 1.05)
-              heard(V.avRecord);
-            P.win += dt;
-            P.vx = 120;
-            P.x += P.vx * dt;
-            if (P.win > 1.8) ctx.finish(true);
-            return;
-          }
           // ---- input
           let ax = (ctx.held("right") ? 1 : 0) - (ctx.held("left") ? 1 : 0),
             jumpHeld = ctx.held("up");
@@ -2131,6 +2289,7 @@ export const aventura: GameDef = mission(
           if (P.on && slam) {
             slam = false;
             ctx.fx.burst(P.x - cam, P.y, "#ffc53c", 27);
+            if (gear === "botas") bootImpact(P.x, P.y, 340);
             for (const e of lev.ens)
               if (
                 !e.dead &&
@@ -2294,6 +2453,7 @@ export const aventura: GameDef = mission(
               const stompable =
                 e.kind === "walker" || e.kind === "flyer" || e.kind === "wbug";
               if (stompable && P.vy > 80 && py0 <= ey - eh + 30) {
+                const wearingBoots = gear === "botas";
                 if (e.kind !== "wbug") rebound();
                 else {
                   P.vy = -720;
@@ -2305,6 +2465,7 @@ export const aventura: GameDef = mission(
                     if (answerGate(gg, e.idx ?? 0, e.x, ey - 30)) {
                       rebound();
                       e.dead = 0.001;
+                      if (wearingBoots) bootImpact(e.x, P.y, 208);
                     } else {
                       e.dir *= -1;
                     }
@@ -2313,6 +2474,7 @@ export const aventura: GameDef = mission(
                   e.dead = 0.001;
                   stunTime = 3;
                   stunX = e.x;
+                  if (wearingBoots) bootImpact(e.x, P.y, 208);
                   ctx.fx.burst(e.x - cam, ey - 20, "#c9a46a", 10);
                   ctx.fx.popup(e.x - cam, ey - 50, "×" + chain, "#fff");
                 }
@@ -2329,6 +2491,7 @@ export const aventura: GameDef = mission(
             if (n === 3 && !exitKey) {
               P.x = lair;
             } else if (n === 3) {
+              stompTime = 0;
               chasing = true;
               return;
             } else complete();
@@ -2388,7 +2551,6 @@ export const aventura: GameDef = mission(
             }
             return;
           }
-
           for (let i = 0; i < 6; i++)
             cloud(
               g,
@@ -2949,6 +3111,7 @@ export const aventura: GameDef = mission(
             g.fill();
             g.restore();
           }
+          drawBootImpact(g);
           const label = (str: string, x: number, y: number) =>
             txt(g, str, x, y, {
               size: 21,
@@ -3382,32 +3545,49 @@ export const aventura: GameDef = mission(
             g.stroke();
             label(name, x, y);
           };
-          label(
-            (remix ? remixes[remix] + " · " : "") +
-              Math.max(0, Math.ceil(budget - elapsed)) +
-              " s" +
-              (remix === 3
-                ? " · " + total + "/" + coinGoal
-                : remix === 1 && timeBonus
-                  ? "  (+" + timeBonus + ")"
-                  : ""),
-            360,
-            remix || highCue || sky > 0 ? 244 : 291,
-          );
+          if (!P.win)
+            label(
+              (remix ? remixes[remix] + " · " : "") +
+                Math.max(0, Math.ceil(budget - elapsed)) +
+                " s" +
+                (remix === 3
+                  ? " · " + total + "/" + coinGoal
+                  : remix === 1 && timeBonus
+                    ? "  (+" + timeBonus + ")"
+                    : ""),
+              360,
+              remix || highCue || sky > 0 ? 244 : 291,
+            );
           if (!shop && !wheel && !bag) drawReward(g);
           if (P.win > 0) {
             g.fillStyle = "#0c233aed";
-            rr(g, 150, 325, 420, 128, 24);
+            rr(g, 126, 309, 468, 211, 24);
             g.fill();
             g.strokeStyle = "#ffdb63";
             g.lineWidth = 4;
             g.stroke();
-            txt(g, "¡Llegaste!", 360, 354, awardText);
-            label("Tiempo   +" + timePoints + " pts", 360, 391);
-            label(
-              placement ? "Récord · " + placement + " / 3" : points + " pts",
+            txt(g, "¡Llegaste!", 360, 347, finishTitle);
+            txt(
+              g,
+              (finishLeft < counts.length
+                ? counts[finishLeft] || V.avZero
+                : "Tiempo") +
+                " · " +
+                finishLeft +
+                " s",
               360,
-              426,
+              398,
+              finishLabel,
+            );
+            txt(g, "Tiempo  +" + finishEarned + " pts", 360, 447, finishLabel);
+            txt(
+              g,
+              (!timePoints || finishHold) && placement
+                ? "Récord " + placement + " / 3  ·  " + points + " pts"
+                : points + " pts",
+              360,
+              491,
+              finishLabel,
             );
           }
           if (remix === 2 && !P.win && !shop && !bag && !wheel) {
@@ -3444,9 +3624,11 @@ export const aventura: GameDef = mission(
               );
             }
           }
-          button("casa", 236, 868, 117, shop);
-          button("equipo", 360, 868, 118, wheel);
-          button(reserve || "bolsa", 487, 868, 125, bag);
+          if (!P.win) {
+            button("casa", 236, 868, 117, shop);
+            button("equipo", 360, 868, 118, wheel);
+            button(reserve || "bolsa", 487, 868, 125, bag);
+          }
           if (wheel)
             for (let i = 0; i < 4; i++) {
               const a = ((i - 1) * Math.PI) / 2;
@@ -3542,6 +3724,7 @@ export const aventura: GameDef = mission(
             });
         },
         down(p) {
+          if (P.win || ctx.over) return;
           if (navigating) {
             road.tap(p);
             return;
@@ -3649,6 +3832,10 @@ export const aventura: GameDef = mission(
           streakCoins,
           midway,
           timePoints,
+          finishLeft,
+          finishEarned,
+          finishCount,
+          stompTime,
           chest,
           air,
           wet,

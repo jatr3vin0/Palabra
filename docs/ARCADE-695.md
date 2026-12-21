@@ -53,7 +53,7 @@ Each row refers to the batch size and original item number in the owner’s thre
 | 225 | 6 | Core found | Slams and charged throws enter timed vaults. The first visit reveals the word and a persistent hammer. |
 | 225 | 7 | Core found | Walkers, flyers, plants, armored enemies and pursuers have different reactions. The armored enemy falls from an underside block hit. Pursuers replace ordinary walkers on harder courses. |
 | 225 | 8 | Core found | Seesaws tip under the runner’s weight and level out after a dismount. Collapse, conveyor, orbit and cloud lifts retain their paths. Conveyor arrows show empuja. |
-| 225 | 9 | Partial | The flag awards 500 once independently of safe respawns. Finish time converts to visible points. Both camera views retain the timer. During pursuit the last ten seconds show Spanish numbers, with count audio between obstacle warnings. Only Tiempo ends at zero. |
+| 225 | 9 | Partial | The flag awards 500 once independently of safe respawns. At the finish, excess time transfers quickly, then each of the last ten seconds banks ten visible points after its Spanish recording. The tally waits for the arrival call and ends on cero. The pursuit retains its timed warnings. Only Tiempo ends at zero. |
 | 225 | 10 | Core found | Eight guardian sequences culminate in a moving weak point and thrown key crate. The last two demand four and six dodges. The gate key is credited on impact. |
 | 225 | 11 | Core found | One reserve slot for a shield, potion or key. Open the bag and use it while moving. |
 | 225 | 12 | Partial | Use on the ridge triggers a sweeping slide, vertical loop and launch. The routed loop is scripted after entry. |
@@ -63,7 +63,7 @@ Each row refers to the batch size and original item number in the owner’s thre
 | 150 | 1 | Partial | Full pace adds wind, wall ascent and a three-second surface run. Spanish signs mark pits and collapsing lifts. |
 | 150 | 2 | Partial | Stomps count in Spanish. On the fourth descent, tap jump at ¡Alto! to prime the fifth impact. Steer right through 12 double coins for 1,000 bonus points or stay over the alternating pads to earn a life at eight. Missing the cue preserves the ordinary combo. |
 | 150 | 3 | Partial | Four carved chests give coin spray, spring boost, carrier flight or a hostile swarm. Each chest pays once. |
-| 150 | 4 | Partial | Instant radial swaps, jacket protection, boot traction, burning vines, cave light and cape glide. Only collected items are wearable. |
+| 150 | 4 | Partial | Instant radial swaps, jacket protection, boot traction, burning vines, cave light and cape glide. The boots add a delayed second shockwave after a stomp, with a wider reach on a ground pound. It hits ordinary enemies and never grades a word. Only collected items are wearable. |
 | 150 | 5 | Not located | The map adds a patrol, danger signs and a breakable rock. The hammer persists locally after secret discovery. |
 | 150 | 6 | Partial | Charge and release five cargo types. Only the requested object opens each bell shortcut. Wrong cargo leaves the optional route locked. |
 | 150 | 7 | Partial | Slide into a loop or board a lift with Use. Face the indicated direction and use the lever again before the split. Failure routes through a danger loop. |
