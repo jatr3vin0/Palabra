@@ -59,6 +59,7 @@ export const tuberias: GameDef = mission({
       kind: number;
       armor: boolean;
       stun: number;
+      recoveryTurn: number;
       delay: number;
       dead: boolean;
       angry: boolean;
@@ -146,6 +147,14 @@ export const tuberias: GameDef = mission({
       awaiting = false,
       teamAt = 0,
       buffer = 0;
+    const recoveryClips = [T.tbThree, T.tbTwo, T.tbRise];
+    const recoveryThresholds = [3, 2, 0.62];
+    type RecoveryCue = {
+      wave: Pest[];
+      at: number;
+      enemies: { enemy: Pest; turn: number }[];
+    };
+    const recoveryCues: (RecoveryCue | undefined)[] = [];
     const route = [90, 260, 445, 620, 500, 332, 165, 72],
       heights = [ground, ground, ledge, ledge, high, high, ledge, ground];
     const deck = (i: number) => (i === 0 ? ground : i === 1 ? ledge : high);
@@ -169,6 +178,36 @@ export const tuberias: GameDef = mission({
         queued = s;
         queueFor = 1.6;
       }
+    }
+    function recoveryWarning(e: Pest, step: number) {
+      const current = recoveryCues[step];
+      const entry = { enemy: e, turn: e.recoveryTurn };
+      // One voice can cue a pack that is recovering together. Each member
+      // retains its own timer and danger marker.
+      if (current && current.wave === en && clock - current.at < 0.28) {
+        current.enemies.push(entry);
+        return;
+      }
+      const cue: RecoveryCue = { wave: en, at: clock, enemies: [entry] };
+      recoveryCues[step] = cue;
+      const valid = () => {
+        if (cue.wave !== en || ctx.over || clock - cue.at > 1.05) return false;
+        return cue.enemies.some(
+          ({ enemy, turn }) =>
+            !enemy.dead &&
+            enemy.delay <= 0 &&
+            turn === enemy.recoveryTurn &&
+            (step === 2
+              ? enemy.stun <= recoveryThresholds[step]
+              : enemy.stun > recoveryThresholds[step + 1]),
+        );
+      };
+      const say = ctx.say as (
+        text: string,
+        ended: () => void,
+        valid: () => boolean,
+      ) => void;
+      say.call(ctx, recoveryClips[step], () => {}, valid);
     }
     function regain() {
       if (charges < 3) charges++;
@@ -215,7 +254,8 @@ export const tuberias: GameDef = mission({
       if (chapter === 5) {
         // The storm opens with a gust, then an ice front, then fire.
         hazard = 2;
-        next = lead + 1.85;
+        // Let players feel the headwind before the first valve opens.
+        next = 1.95;
       }
       fire = -1;
       fall = gust = 0;
@@ -246,6 +286,7 @@ export const tuberias: GameDef = mission({
           solid: true,
           hop: 0,
           stun: 0,
+          recoveryTurn: 0,
           delay: lead + i * (rank >= 2 ? 0.81 : 1.08),
           dead: false,
           last: false,
@@ -306,6 +347,7 @@ export const tuberias: GameDef = mission({
         return;
       }
       e.stun = force ? 5.4 : 5.2 - rank * 0.4;
+      e.recoveryTurn++;
       e.vy = 0;
       e.solid = true;
       e.hop = 0;
@@ -603,9 +645,13 @@ export const tuberias: GameDef = mission({
       if (e.stun > 0) {
         const old = e.stun;
         e.stun -= dt;
-        if ((old > 3 && e.stun <= 3) || (old > 2 && e.stun <= 2)) {
-          ctx.sfx("tick");
-          if (target(e) || e.last) speak(old > 3 ? count[3] : count[2], 4);
+        for (let step = recoveryThresholds.length - 1; step >= 0; step--) {
+          const at = recoveryThresholds[step];
+          if (old > at && e.stun <= at) {
+            ctx.sfx("tick");
+            recoveryWarning(e, step);
+            break;
+          }
         }
         if (e.tier > 0) {
           e.vy += (rule === 1 ? 520 : 1820) * dt;
@@ -632,7 +678,6 @@ export const tuberias: GameDef = mission({
           e.vx = Math.sign(e.vx) * (e.last ? 310 : 184 + rank * 8);
           e.angry = true;
           e.flash = 0.56;
-          if (target(e) || e.last) speak(T.tbRise, 4);
           if (Math.abs(e.x - P.x) < 46 && Math.abs(P.y - 37 - e.y) < 45)
             hurt(e.x, e.y);
         }
@@ -692,6 +737,7 @@ export const tuberias: GameDef = mission({
         if (!active(e) || Math.abs(e.x - P.x) > (heat > 0 ? 260 : 88)) continue;
         if (e.stun && e.last && e.tier === 0 && cool <= 0 && juggles < 3) {
           e.vy = -420;
+          if (e.stun < 2.4) e.recoveryTurn++;
           e.stun = Math.max(2.4, e.stun);
           cool = 0.67;
           speak(praise[juggles++], 3);
@@ -1433,9 +1479,11 @@ export const tuberias: GameDef = mission({
           }
           const state =
             e.stun > 0
-              ? e.stun < 1
-                ? T.tbDizzy
-                : T.tbSleep
+              ? e.stun <= recoveryThresholds[2]
+                ? T.tbRise
+                : e.stun < 1
+                  ? T.tbDizzy
+                  : T.tbSleep
               : e.kind === 4 && e.solid
                 ? T.tbLaugh
                 : e.angry

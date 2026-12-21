@@ -1399,3 +1399,11 @@ An independent model solved all 572 letter-and-length combinations through visib
 Each correctly solved entry lights its site. Checking the grid now opens an animated scene showing the completed market, farm or fortress with all solved objects and labels. Unpictured words appear on painted signs with their meanings. The central lock, optional ink purchases and Spanish grading retain their existing rules. No new spoken lines.
 
 All 100 focused control checks passed. A separate set of 40 full routes verified all three completed scenes across ten levels in Chromium and WebKit, using both picture-backed and unpictured vocabulary. The tests verified every word was drawn before the guardian and checked full Spanish credit.
+
+## Tuberías · spoken recovery for ordinary enemies
+
+Every flipped enemy now calls Tres, Dos and ¡Se levanta! at the existing recovery beats. The last call starts just before contact resumes and appears on the enemy. Simultaneous cues share a single recording. Queued warnings expire on a kick, a replacement recovery cycle or a new wave. The existing late-kick double score remains available. The last chapter now starts its warned headwind before its valves open, so even a fast clear takes place in the storm. No new spoken lines.
+
+The focused suite passed 106 browser cases, including physical-input quake scenarios on three level layouts and chapter probes across all ten levels in Chromium and WebKit. All 20 seeded campaign runs passed. The independent model covered ordinary-enemy countdowns and obsolete cue removal at all ten levels.
+
+The completion bot won 6/6 in 80 seconds with no page errors. Desktop Chromium and portrait and landscape WebKit started the exact three archived recordings in order without overlapping playback of the countdown clips. This check matches recorded audio bytes at playback. A physical phone and pronunciation listening pass remain open.

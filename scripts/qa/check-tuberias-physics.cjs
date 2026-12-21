@@ -46,6 +46,7 @@ const { tuberias } = load("games/retro");
 function start(level = 1, simulate = false) {
   const held = new Set(),
     heard = [],
+    recovery = [],
     words = ["sol", "mar", "río", "luna"].map((es, id) => ({ id, es }));
   const c = {
     level,
@@ -57,7 +58,10 @@ function start(level = 1, simulate = false) {
     progress: 0,
     speed: simulate ? 0.8 * (1 + 0.06 * (level - 1)) : 1,
     held: (d) => held.has(d),
-    say: (t) => heard.push(t),
+    say(t, done, valid) {
+      heard.push(t);
+      if (valid) recovery.push({ t, valid });
+    },
     sfx: noop,
     setPrompt: noop,
     fx: new Proxy({}, { get: () => noop }),
@@ -90,13 +94,50 @@ function start(level = 1, simulate = false) {
       scene.update(c.speed / 60);
     }
   }
-  return { step, c, d, scene, held, heard, ...scene.fixture() };
+  return { step, c, d, scene, held, heard, recovery, ...scene.fixture() };
 }
 function test(label, body) {
   body();
   console.log("PASS", label);
 }
 const T = mods["../spoken"].T;
+test("Ordinary enemies give a grouped, timed countdown and stop stale cues", () => {
+  for (let level = 1; level <= 10; level++) {
+    const { en, moveEnemy, ready, recovery } = start(level);
+    ready();
+    const [a, b] = en.slice(1);
+    for (const enemy of [a, b])
+      Object.assign(enemy, { x: 75, y: 877, tier: 0, kind: 0, stun: 3.02 });
+    for (const enemy of [a, b]) moveEnemy(enemy, 0.04);
+    assert.deepEqual(
+      recovery.map(({ t }) => t),
+      [T.tbThree],
+    );
+    assert(recovery[0].valid());
+    a.dead = true;
+    assert(
+      recovery[0].valid(),
+      "the surviving member keeps the shared warning",
+    );
+    moveEnemy(b, 1.02);
+    assert.deepEqual(
+      recovery.map(({ t }) => t),
+      [T.tbThree, T.tbTwo],
+    );
+    assert(!recovery[0].valid(), "the count cannot speak after its next beat");
+    moveEnemy(b, 1.37);
+    assert.equal(recovery.at(-1).t, T.tbRise);
+    assert(
+      recovery.at(-1).valid(),
+      "rise warning starts before the enemy hits",
+    );
+    b.dead = true;
+    assert(
+      !recovery.at(-1).valid(),
+      "a kicked enemy cancels the delayed warning",
+    );
+  }
+});
 test("Three intensity settings, no spend into empty air", () => {
   for (let k = 1; k <= 3; k++) {
     const { P, en, shock, d, ready } = start();

@@ -908,7 +908,7 @@ Each row refers to the batch size and original item number in the owner’s thre
 | Batch | Item | Initial finding | Current behavior and limits |
 | --- | --- | --- | --- |
 | 225 | 1 | Core found | Turtles flip on a bump, crabs accelerate and reverse before the second hit, and a fly has intermittent safe landing windows. Each has its own sprite and warning. A shockwave bypasses the ordinary bump rules. |
-| 225 | 2 | Partial | Rocking accelerates as the timer runs out. A tick and spoken three, two and stand-up warnings are reserved for the target or final opponent to keep simultaneous timers intelligible. |
+| 225 | 2 | Partial | Rocking accelerates as the timer runs out. Every flipped enemy has audible three, two and stand-up warnings. Enemies at the same beat share the call and each enemy displays its own timer. A queued warning expires if the relevant enemy is kicked. |
 | 225 | 3 | Core found | The player’s facing directs the kick. A sliding shell can clear unmarked enemies. A bank shot sends a visible impulse into the ledge above. |
 | 225 | 4 | Core found | The three panels show Uno, Dos and Tres. One or two charges buy a local shock, three flip the full active arena. Natural refill after five waves plus skill-based recharges. |
 | 225 | 5 | Partial | A rattling valve and translucent preview mark each arrival. A Spanish arrival call is requested before it emerges. Simultaneous events can compete for the audio channel. |
@@ -924,7 +924,7 @@ Each row refers to the batch size and original item number in the owner’s thre
 | 225 | 15 | Partial | Six ordered chapters span six to twelve waves. The banner counts waves across coin breaks. Each promised species appears, spikes stay physical hazards, and the final storm brings driving rain, gusts, ice and fire. |
 | 150 | 1 | Core found | Sliding shells bounce, briefly carry a rider and send a shock up after ricocheting. A third chained hit restores charge. Fast multi-hits queue numbers. Later events may interrupt speech. |
 | 150 | 2 | Partial | Spikes shatter on a lower surface, including the waterline. Laughing ghosts become solid, flies feint and crabs shed armor and accelerate. Enemy labels indicate state. Barefoot contact with spikes is hazardous. |
-| 150 | 3 | Partial | A late kick at less than 0.8 game seconds pays double. Three, two and stand-up have priority over chatter. Standing enemies hit on contact. |
+| 150 | 3 | Partial | A late kick at less than 0.8 game seconds pays double. The spoken stand-up cue begins before contact becomes dangerous. The warning appears on the recovering enemy, with matching calls shared when enemies recover together. |
 | 150 | 4 | Partial | Local, medium and arena shocks have separate costs. Three charges buy a time slowdown. Hit a side valve with a kicked shell to restore a charge. |
 | 150 | 5 | Partial | Lower valves lift incoming creatures during reverse flow. Edge exits route them to upper lanes. Warnings travel from the valve with a shadow before the arrival becomes dangerous. |
 | 150 | 6 | Partial | Accelerating fire, falling ice and directional gusts affect movement. Wind also slides stunned enemies. Element speech and signs foretell the change. |

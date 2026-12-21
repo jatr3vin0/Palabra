@@ -16,9 +16,9 @@ async function scenario({ level, mode }) {
     shots = {},
     heard = [],
     say = c.say.bind(c);
-  c.say = (t) => {
+  c.say = (t, ...options) => {
     heard.push(t);
-    say(t);
+    say(t, ...options);
   };
   const check = (b, msg) => {
     if (!b)
@@ -133,7 +133,43 @@ async function scenario({ level, mode }) {
   }
   tick(15);
   snap("pipes");
-  if (mode === "chapters") {
+  if (mode === "recovery") {
+    until(() => d().en.every((e) => e.delay <= 0), 680);
+    const start = heard.length;
+    jump();
+    tick(10);
+    tap(475, 306);
+    const ordinary = () =>
+      d().en.filter((e) => e.w !== d().target && e.marked && !e.dead);
+    check(
+      ordinary().length >= 1 && ordinary().every((e) => e.stun > 4),
+      "quake flips non-target foes",
+    );
+    const standing = d().en;
+    const origin = d().x;
+    const away = (x) => Math.min(...standing.map((e) => Math.abs(x - e.x)));
+    if (away(origin) < 82) {
+      const safe = [65, 110, 170, 230, 300, 360, 420, 490, 550, 610, 655]
+        .filter((x) => away(x) >= 99)
+        .sort((a, b) => Math.abs(a - origin) - Math.abs(b - origin))[0];
+      check(safe !== undefined, "room to wait for countdown");
+      walk(safe);
+    }
+    until(() => heard.slice(start).includes("¡Se levanta!"), 850);
+    check(
+      ordinary().every((e) => e.stun > 0 && e.stun <= 0.65),
+      "warning before contact resumes",
+    );
+    check(
+      heard.slice(start).filter((t) => t === "¡Se levanta!").length === 1,
+      "shared stand-up cue",
+    );
+    const numbers = heard.slice(start).filter((t) => /^(tres|dos)$/i.test(t));
+    check(numbers.join().toLowerCase() === "tres,dos", "shared three and two");
+    snap("stand-up");
+    until(() => ordinary().every((e) => e.angry && !e.stun), 180);
+    check(c.progress === 0 && c.wrong === 0, "hazard did not grade a word");
+  } else if (mode === "chapters") {
     const labels = [],
       seen = new Set();
     let windy = false;
@@ -295,9 +331,12 @@ async function scenario({ level, mode }) {
         Object.assign(__quest.save(), { stage: 2, gender: "boy" });
       });
       for (const mode of (
-        process.env.MODES || "partner,weather,right,retry"
+        process.env.MODES || "partner,weather,right,retry,recovery"
       ).split(",")) {
         for (let level = 1; level <= 10; level++) {
+          // Test the held quake on the first three distinct floor layouts.
+          // Reverse-valve layouts are verified by the chapter and model probes.
+          if (mode === "recovery" && ![1, 3, 5].includes(level)) continue;
           const { shots, ...result } = await p.evaluate(scenario, {
             level,
             mode,
