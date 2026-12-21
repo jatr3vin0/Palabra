@@ -157,3 +157,55 @@ console.log(
   neighbors,
   "adjacent spreads, five obstacles, sealed rooms and stale threats",
 );
+
+let activities = 0;
+for (let level = 1; level <= 10; level++) {
+  for (const inverted of [false, true]) {
+    const red = new Bottle(level, 0, 0);
+    red.a.fill(null);
+    const crawler = unit(0, "germ");
+    crawler.armor = 1;
+    red.a[111] = crawler;
+    red.a[112] = unit(-1, "wall");
+    red.a[102] = unit(-1, "wall");
+    if (inverted) red.flip();
+    const jump = red.germAction(0);
+    assert(jump && jump.source === 111 && jump.cell === 110);
+    assert.equal(
+      red.germAction(0, 0, (_, target) => target === 110),
+      undefined,
+    );
+    assert(red.actOnGerm(jump));
+    assert.equal(red.a[110], crawler);
+    assert(crawler.armor && red.remaining() === 1);
+    assert(!red.actOnGerm(jump));
+
+    const yellow = new Bottle(level, 0, 0);
+    yellow.a.fill(null);
+    yellow.a[114] = unit(1, "germ");
+    if (inverted) yellow.flip();
+    const growth = yellow.germAction(1);
+    assert(growth && growth.cell === 115);
+    assert(yellow.actOnGerm(growth));
+    assert.equal(yellow.remaining(), 2);
+    assert(!yellow.actOnGerm(growth));
+
+    const blue = new Bottle(level, 0, 0);
+    blue.a.fill(null);
+    blue.a[115] = unit(2, "germ");
+    blue.a[105] = unit(0, "dose");
+    if (inverted) blue.flip();
+    const freeze = blue.germAction(2);
+    assert(freeze && freeze.cell === 105);
+    blue.a[105] = unit(0, "dose");
+    assert(!blue.actOnGerm(freeze));
+    const later = blue.germAction(2);
+    assert(later && blue.actOnGerm(later));
+    assert.equal(blue.a[105]!.ice, 3);
+    assert(!blue.germAction(2));
+    activities += 3;
+  }
+}
+console.log(
+  `PASS ${activities} timed action fixtures across 10 levels and both gravity directions`,
+);

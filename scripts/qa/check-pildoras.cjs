@@ -3,7 +3,7 @@
 const { chromium, webkit } = require("playwright"),
   assert = require("node:assert/strict"),
   fs = require("node:fs");
-async function scenario({ level, mode }) {
+async function scenario({ level, mode, audio }) {
   const q = window.__quest,
     e = q.engine,
     canvas = e.canvas,
@@ -22,10 +22,18 @@ async function scenario({ level, mode }) {
     d = () => s.dbg(),
     shots = {},
     heard = [],
+    started = [],
     say = c.say.bind(c);
-  c.say = (t) => {
+  c.say = (t, ...args) => {
     heard.push(t);
-    say(t);
+    if (audio && typeof args[0] === "function") {
+      const onStart = args[2];
+      args[2] = () => {
+        started.push(t);
+        onStart?.();
+      };
+    }
+    say(t, ...args);
   };
   const check = (b, msg) => {
     if (!b)
@@ -124,6 +132,96 @@ async function scenario({ level, mode }) {
   };
   const read = (right = true) =>
     tap((d().side === 1) === right ? 635 : 81, 620);
+  if (
+    ["hop", "clone", "freeze", "offscreen", "moving", "blocked"].includes(mode)
+  ) {
+    if (mode === "offscreen" && level !== 10) tap(313, 219);
+    const i = mode === "offscreen" ? 1 : d().room;
+    const bottle = d().rooms[i];
+    const k = mode === "freeze" ? 2 : mode === "clone" ? 1 : 0;
+    const source = 110;
+    const parent = { kind: "germ", k, ice: 0, armor: 0, infected: 0, link: 0 };
+    const target = { ...parent, kind: "dose", k: 1 };
+    bottle.hp = 0;
+    bottle.a.fill(null);
+    bottle.a[source] = parent;
+    if (k === 2) bottle.a[source - 10] = target;
+    if (level % 2 === 0) bottle.flip();
+    const sourceTurn = d().turn;
+    snap("still");
+    const acted = () =>
+      k === 0
+        ? bottle.a.indexOf(parent) !== source
+        : k === 1
+          ? bottle.remaining() > 1
+          : target.ice > 0;
+    async function observe(done, frames) {
+      for (let f = 0; f < frames && !done(); f += 3) {
+        tick(3);
+        if (audio) await new Promise((resolve) => setTimeout(resolve, 50));
+      }
+      check(done(), "timed activity");
+    }
+    if (d().activity) {
+      await observe(() => d().activity[i].pending, 360);
+      const pending = d().activity[i].pending;
+      check(
+        pending.source === source && pending.parent === parent && !acted(),
+        "telegraph first",
+      );
+      snap("warning");
+      if (mode === "moving" || mode === "blocked") {
+        const lane = mode === "blocked" ? source % 10 : bottle.width - 2;
+        place(lane);
+        check(d().x === lane, "select drop lane");
+        until(() => d().activity[i].time <= 0.16, 120);
+        tap(625, 870);
+        until(() => !d().activity[i].pending, 30);
+        check(
+          d().dropTime > 0 && d().turn === sourceTurn,
+          "clock runs in flight",
+        );
+        const moved = acted();
+        check(
+          moved === (mode === "moving"),
+          "only an overlapping drop stops the hop",
+        );
+        snap("in-flight");
+        until(() => d().turn === sourceTurn + 1, 60);
+        check(!c.progress && !c.wrong && c.lives === 3, "clean lock");
+        return { shots, lane, moved, turn: sourceTurn };
+      }
+      await observe(acted, 240);
+      check(
+        bottle.a[pending.cell] && d().activity[i].completed === pending,
+        "same target",
+      );
+    } else until(acted, 390);
+    check(
+      d().turn === sourceTurn && !d().dropTime,
+      "activity before the first drop",
+    );
+    check(
+      !c.wrong && !c.progress && c.lives === 3,
+      "activity never grades a word or hurts",
+    );
+    if (mode === "offscreen") check(d().room !== i, "stayed in the first room");
+    else {
+      until(() => heard.includes(d().verbs[k]), 220);
+      check(heard.includes(d().verbs[k]), "Spanish behavior cue");
+      if (audio)
+        check(started.includes(d().verbs[k]), "voice starts before the action");
+    }
+    snap("resolved");
+    return {
+      shots,
+      room: i,
+      cue: d().verbs[k],
+      turn: sourceTurn,
+      clock: d().clock,
+      started,
+    };
+  }
   if (["triage", "ignore", "queue", "antidote", "rotation"].includes(mode)) {
     if (level !== 10) tap(313, 219);
     if (mode === "rotation") {
@@ -587,14 +685,22 @@ async function scenario({ level, mode }) {
     const b = await lib.launch();
     try {
       const p = await b.newPage({
-          viewport: { width: 390, height: 844 },
+          viewport: process.env.WIDE
+            ? { width: 844, height: 390 }
+            : { width: 390, height: 844 },
           isMobile: true,
           hasTouch: true,
         }),
         errors = [];
       p.on("pageerror", (e) => errors.push(e.message));
-      await p.goto("http://127.0.0.1:8123/");
+      await p.goto(process.env.PLAY_URL || "http://127.0.0.1:8123/");
       await p.waitForFunction(() => window.__quest);
+      const audio = !!process.env.BEHAVIOR_AUDIO;
+      if (audio) {
+        await p.waitForFunction(() => window.__quest?.hasClip("¡Congela!"));
+        if (process.env.PLAY_URL) await p.tap("#play");
+        else await p.tap("canvas", { force: true });
+      }
       await p.evaluate(() => {
         __quest.closeAll();
         cancelAnimationFrame(__quest.engine.raf);
@@ -604,12 +710,15 @@ async function scenario({ level, mode }) {
         process.env.MODES ||
         "dispatch,bank,risk,split,keys,duel,endless,clean,ward,small,sprint,wait,inlet,triage,ignore,queue,antidote,rotation"
       ).split(",")) {
-        for (let level = 1; level <= 10; level++) {
+        for (const level of (process.env.LEVELS || "1,2,3,4,5,6,7,8,9,10")
+          .split(",")
+          .map(Number)) {
           if (level === 10 && ["duel", "endless", "bank"].includes(mode))
             continue;
           const { shots, ...result } = await p.evaluate(scenario, {
             level,
             mode,
+            audio,
           });
           if (process.env.SHOTS)
             for (const [id, data] of Object.entries(shots)) {

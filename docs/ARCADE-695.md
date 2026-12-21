@@ -818,7 +818,7 @@ Each row refers to the batch size and original item number in the owner’s thre
 | 150 | 2 | Core found | Parte releases independently steered halves in succession. Direct checks land them in different columns. They share a dose count. |
 | 150 | 3 | Partial | Long falls crush and very long falls powder matching germs in the column. Also applies to freed halves. Height cue depends on speech availability. |
 | 150 | 4 | Core found | A cascade hunts a nearest same-color germ, with an animated antibody and Spanish color call. A separate earned manual antibody reaches buried targets. |
-| 150 | 5 | Partial | Color behaviors are previewed over the board and triggered by placements. Red moves, blue freezes and yellow spreads. |
+| 150 | 5 | Partial | Each bottle runs timed actions during aiming and unrelated drops. Red hops to a supported neighbor, yellow splits into a free adjacent cell and blue freezes a capsule just above it. The warning marks the target. Overlapping drops cancel the move safely. |
 | 150 | 6 | Partial | Spoken anatomy alerts precede adjacent growth. Switch in time to contain it, or land a matching dose for a coin and serum. An ignored alert infects an exposed neighbor. Switching rooms never gives Spanish credit. |
 | 150 | 7 | Not located | Chains send junk. Removing a color can send a two-hit king if the rival bottle has room. The rival plays timed drops. |
 | 150 | 8 | Core found | Temperature affects fall rate. Thresholds call normal, caliente or fiebre alta. Successful cures cool the patient. |

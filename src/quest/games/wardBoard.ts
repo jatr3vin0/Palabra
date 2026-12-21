@@ -50,6 +50,7 @@ export const wave = (): Wave => ({
 });
 export type Dose = { colors: number[]; spot: boolean; super: boolean };
 export type Exposure = { source: number; cell: number; parent: Unit };
+export type GermAction = Exposure & { target?: Unit };
 export class Bottle {
   a: (Unit | null)[] = Array(H * W).fill(null);
   width = 8;
@@ -196,34 +197,91 @@ export class Bottle {
     this.a[cell] = unit(parent.k, "germ");
     return true;
   }
-  spread(k: number) {
-    for (let i = H * W - 1; i >= 5 * W; i--) {
-      const a = this.a[i];
-      if (a?.kind !== "germ" || a.k !== k) continue;
-      if (k === 2) {
-        const b = this.a[i - W];
-        if (b?.kind === "dose") {
-          b.ice = 3;
-          return true;
-        }
-        continue;
-      }
-      for (const d of [1, -1, -W]) {
-        if (
-          (d === 1 && i % W === this.width - 1) ||
-          (d === -1 && i % W === 0) ||
-          (k === 0 && d === -W) ||
-          this.a[i + d]
-        )
+  germAction(
+    k: number,
+    offset = 0,
+    blocked?: (source: number, cell: number) => boolean,
+  ): GermAction | undefined {
+    if (this.sealed) return;
+    for (let row = H - 1; row >= 5; row--)
+      for (let j = 0; j < this.width; j++) {
+        const x = (offset + j) % this.width,
+          source = row * W + x,
+          parent = this.a[source];
+        if (parent?.kind !== "germ" || parent.k !== k) continue;
+        if (k === 2) {
+          const cell = source - W,
+            target = this.a[cell];
+          if (
+            target?.kind === "dose" &&
+            !target.ice &&
+            !blocked?.(source, cell)
+          )
+            return { source, cell, parent, target };
           continue;
-        if (k === 0) {
-          this.a[i + d] = a;
-          this.a[i] = null;
-        } else this.a[i + d] = unit(k, "germ");
-        return true;
+        }
+        if (k === 0 && this.top(x) !== row) continue;
+        for (const dx of [1, -1]) {
+          const lane = x + dx;
+          if (
+            lane < 0 ||
+            lane >= this.width ||
+            (this.hp && (lane === 3 || lane === 4))
+          )
+            continue;
+          const y = this.top(lane) - 1;
+          if (y < 5 || Math.abs(y - row) > (k === 0 ? 1 : 0)) continue;
+          const cell = y * W + lane;
+          if (!blocked?.(source, cell)) return { source, cell, parent };
+        }
+        if (
+          k === 1 &&
+          this.top(x) === row &&
+          row > 5 &&
+          !blocked?.(source, source - W)
+        ) {
+          return { source, cell: source - W, parent };
+        }
       }
+  }
+  actOnGerm(action: GermAction) {
+    const { source, cell, parent, target } = action;
+    if (this.sealed || this.a[source] !== parent || parent.kind !== "germ")
+      return false;
+    if (parent.k === 2) {
+      if (
+        cell !== source - W ||
+        target?.kind !== "dose" ||
+        this.a[cell] !== target ||
+        target.ice
+      )
+        return false;
+      target.ice = 3;
+      return true;
     }
-    return false;
+    if (parent.k === 1) return this.infect(action);
+    const lane = cell % W,
+      row = Math.floor(cell / W),
+      originalRow = Math.floor(source / W);
+    if (
+      row < 5 ||
+      row >= H ||
+      lane >= this.width ||
+      Math.abs(lane - (source % W)) !== 1 ||
+      Math.abs(row - originalRow) > 1 ||
+      (this.hp && (lane === 3 || lane === 4)) ||
+      this.a[cell] ||
+      this.top(source % W) !== originalRow ||
+      this.top(lane) !== row + 1
+    )
+      return false;
+    this.a[cell] = parent;
+    this.a[source] = null;
+    return true;
+  }
+  spread(k: number) {
+    const action = this.germAction(k);
+    return !!action && this.actOnGerm(action);
   }
   flip() {
     // The inlet trades ends with the base. Keep the fixed layers at the

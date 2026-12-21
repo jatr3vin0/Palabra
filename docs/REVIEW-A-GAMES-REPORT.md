@@ -1450,9 +1450,17 @@ All 382 interaction checks and 60 full campaign runs across all ten levels passe
 
 The standard Gemas bot finished 10/10 with three lives in 38 seconds and printed no page errors.
 
+## Píldoras · timed virus actions
+
+The baseline left a red virus stationary before the first capsule landed. Each bottle now has its own clock, including unattended wards and the rival's bottle. Red viruses hop into supported spaces from level one. Yellow viruses split from level three, and blue viruses freeze settled capsules from level four. The board marks the destination and shows a countdown. The existing Spanish calls identify the action, and a red hop animates between the two cells.
+
+A capsule can land in another lane while the clock runs. A planned action cancels if it would interfere with the moving capsule, if its source has been cured, or if it would disturb a pending ward alert. The clocks try again when space is available. The prescription and hazard rules are unchanged. No new spoken lines.
+
+Sixty model fixtures covered both gravity directions. All 110 browser probes covered movement before the first drop, unattended rooms, overlapping drops and clear neighboring lanes. The existing 354 interaction scenarios and 60 campaigns also passed, with 840 correct Spanish answers and zero wrong grades across the campaigns. Actual speech started before the red, yellow and blue actions in six Chromium and WebKit checks. Both browsers also passed the level-ten freeze check in the landscape preview. The standard bot finished 10/10 with three lives in 34 seconds and printed no page errors. Physical phone play and a listening review remain open.
+
 ### Remaining historical upgrades · 21 December
 
-The closeout started with 28 partial implementation items. The changes above resolve 17 implementation items, counting equivalent requests under both original list numbers. Eleven remain. Pronunciation, timing acceptance and the final 55-game regression still apply to the updated collection.
+The closeout started with 28 partial implementation items. The changes above resolve 18 implementation items, counting equivalent requests under both original list numbers. Ten remain. Pronunciation, timing acceptance and the final 55-game regression still apply to the updated collection.
 
 | Game | Partial items outstanding | Work outstanding |
 | --- | ---: | --- |
@@ -1461,7 +1469,6 @@ The closeout started with 28 partial implementation items. The changes above res
 | Frases | 3 | Sabotage before execution, real time cost for listening again, and the split-screen sentence duel |
 | Bandejas | 2 | One two-minute day budget and a customer reputation consequence for spoiled goods |
 | Bloques | 2 | A signature technique for every piece and directional treasure excavation clues |
-| Píldoras | 1 | Virus movement independent of capsule placement |
 
 Frases microphone recognition, Parejas sharing and Conecta multitouch are separate physical-phone checks. The Bandejas wrong-delivery life penalty follows the explicit learning contract and remains a recorded conflict with the earlier suggestion.
 

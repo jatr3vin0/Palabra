@@ -9,6 +9,7 @@ import {
   order,
   wave,
   type Exposure,
+  type GermAction,
   type Wave,
   type Dose,
 } from "./wardBoard";
@@ -21,7 +22,7 @@ const colors = ["#f94865", "#ffbe21", "#359eff", "#c278ff"],
   gold = "#ffdd71",
   white = "#fff";
 const names = [T.gridRed, T.gridGold, T.gridBlue],
-  verbs = [T.wardJump, T.wardMultiply, T.wardFreeze],
+  verbs = [T.wardMove, T.wardMultiply, T.wardFreeze],
   parts = [T.wardThroat, T.wardStomach, T.wardEar],
   symptoms = [T.wardHigh, T.wardHead, T.wardCough],
   counts = [
@@ -116,6 +117,23 @@ const isCore = (a: Bottle["a"][number]) => a?.kind === "core";
 const size = 37,
   Y = 288;
 type Mode = "clinic" | "ward" | "duel" | "endless";
+type Activity = {
+  time: number;
+  next: number;
+  offset: number;
+  pending?: GermAction;
+  completed?: GermAction;
+  animation: number;
+  announced: boolean;
+};
+const windup = 1.4;
+const hop = 0.38;
+const noSpeechAction = () => {};
+const behaviorCue = (action: GermAction) =>
+  action.parent.k === 0 &&
+  Math.floor(action.source / W) !== Math.floor(action.cell / W)
+    ? T.wardJump
+    : verbs[action.parent.k];
 export function clinic(c: GameCtx): Scene {
   c.manualEnd = true;
   const stage = stageIndex(c),
@@ -123,6 +141,8 @@ export function clinic(c: GameCtx): Scene {
     back = setPiece("pildoras");
   let mode: Mode = level === 10 ? "ward" : "clinic",
     rooms: Bottle[] = [],
+    activeBottles: Bottle[] = [],
+    activity: Activity[] = [],
     room = 0,
     b: Bottle,
     enemy: Bottle,
@@ -276,6 +296,14 @@ export function clinic(c: GameCtx): Scene {
           ];
     b = rooms[0];
     enemy = new Bottle(1, 0, 14);
+    activeBottles = m === "duel" ? [...rooms, enemy] : rooms;
+    activity = activeBottles.map((_, i) => ({
+      time: 2.3 + (10 - level) * 0.075 + i * 0.62,
+      next: i % Math.max(1, Math.min(3, level - 1)),
+      offset: i + level,
+      animation: 0,
+      announced: false,
+    }));
     limit = rooms.reduce((n, a) => n + a.par, 0) + c.goal + 9;
     preview = bank >= 1 ? 3 : 1;
     tri = bank >= 3;
@@ -609,6 +637,7 @@ export function clinic(c: GameCtx): Scene {
     if (b.hp) voice.length = 0;
     if (i !== threatened) say(parts[i]);
     if (b.hp) say(T.wardOrder);
+    announceActivity(i);
   }
   // Stagger the two unattended rooms. The first outbreak still lands at
   // 13 active seconds, with five seconds to hear and act on each call.
@@ -678,8 +707,99 @@ export function clinic(c: GameCtx): Scene {
     if (spread >= 13) resolveThreat(threatened === room);
   }
   function triggerFlip() {
-    for (const a of rooms) if (!a.sealed) a.flip();
+    for (let i = 0; i < rooms.length; i++) {
+      if (rooms[i].sealed) continue;
+      rooms[i].flip();
+      const event = activity[i];
+      if (event.pending) event.time = 0.65;
+      event.pending = event.completed = undefined;
+      event.animation = 0;
+    }
     reward(T.wardFlip);
+  }
+  function blockedActivity(i: number, source: number, cell: number) {
+    if (
+      i === threatened &&
+      exposure &&
+      (source === exposure.source ||
+        source === exposure.cell ||
+        cell === exposure.source ||
+        cell === exposure.cell)
+    )
+      return true;
+    if (i !== room || delay > 0) return false;
+    for (let j = 0; j < dose.colors.length; j++) {
+      const lane = x + j * dx(rot);
+      if (dropTime > 0) {
+        if (lane === source % W || lane === cell % W) return true;
+      } else if (cell === (y + j * dy(rot)) * W + lane) return true;
+    }
+    return false;
+  }
+  function announceActivity(i: number) {
+    const event = activity[i],
+      action = event.pending;
+    if (!action || event.announced) return;
+    event.announced = true;
+    (c.say as (text: string, played: () => void, valid: () => boolean) => void)(
+      behaviorCue(action),
+      noSpeechAction,
+      () =>
+        room === i &&
+        event.pending === action &&
+        !activeBottles[i].sealed &&
+        !dispatch &&
+        !won &&
+        !ended &&
+        !c.over,
+    );
+  }
+  function germActivity(dt: number) {
+    for (let i = 0; i < activeBottles.length; i++) {
+      const bottle = activeBottles[i],
+        event = activity[i];
+      if (bottle.sealed) continue;
+      event.animation -= dt;
+      if ((event.time -= dt) > 0) continue;
+      const action = event.pending;
+      if (action) {
+        event.pending = undefined;
+        if (
+          blockedActivity(i, action.source, action.cell) ||
+          !bottle.actOnGerm(action)
+        ) {
+          event.time = 0.65;
+          continue;
+        }
+        const k = action.parent.k;
+        event.completed = action;
+        event.animation = hop;
+        event.time = 2 + (10 - level) * 0.22;
+        if (i === room) {
+          if (k === 1) heat++;
+          const cx = col(action.cell % W),
+            cy = row(Math.floor(action.cell / W));
+          c.fx.burst(cx, cy, colors[k], 24);
+          c.sfx("pop");
+        }
+        continue;
+      }
+      const hues = Math.max(1, Math.min(3, bottle.level - 1));
+      event.time = 0.8;
+      for (let n = 0; n < hues; n++) {
+        const k = event.next % hues;
+        event.next = (k + 1) % hues;
+        const next = bottle.germAction(k, event.offset++, (source, cell) =>
+          blockedActivity(i, source, cell),
+        );
+        if (!next) continue;
+        event.pending = next;
+        event.announced = false;
+        event.time = windup;
+        if (i === room) announceActivity(i);
+        break;
+      }
+    }
   }
   function resolve(w: Wave) {
     const n = w.kills[0] + w.kills[1] + w.kills[2];
@@ -852,13 +972,6 @@ export function clinic(c: GameCtx): Scene {
       triggerFlip();
       flip = 0;
     }
-    if (turn % 3 === 0 && level >= 2 && b.spread(0))
-      reward(turn % 2 ? T.wardMove : T.wardJump);
-    if (turn % 7 === 0 && level >= 3 && b.spread(1)) {
-      reward(T.wardMultiply);
-      heat++;
-    }
-    if (turn % 4 === 0 && level >= 4 && b.spread(2)) reward(T.wardFreeze);
     if (b.hp && turn % 6 === 0) b.add(turn % 3, "germ", turn % b.width);
     delay =
       0.39 +
@@ -921,6 +1034,7 @@ export function clinic(c: GameCtx): Scene {
       c.say(voice.shift()!);
       voiceTime = 1.28;
     }
+    if (!won) germActivity(dt);
     if (delay > 0) {
       delay = Math.max(0, delay - dt);
       if (won && delay <= 0) {
@@ -1242,7 +1356,7 @@ export function clinic(c: GameCtx): Scene {
               : "#142640",
           15,
         );
-        mini(g, v, xx - 86, 193, 4);
+        mini(g, v, xx - 86, 193, 4, activity[j].pending);
         label(g, parts[j], xx + 21, 207, 20, v.sealed ? mint : white, 130);
         label(
           g,
@@ -1306,11 +1420,18 @@ export function clinic(c: GameCtx): Scene {
     } else label(g, "★ " + bank, 625, 218, 20, gold, 118);
     if (mode === "duel") {
       slab(g, 195, 186, 159, 65, ink, 11);
-      mini(g, enemy, 203, 191, 4.5);
+      mini(g, enemy, 203, 191, 4.5, activity[1].pending);
       label(g, "VS " + enemy.remaining(), 297, 218, 19, gold, 94);
     }
     if (mode === "ward") slab(g, 12, 246, 696 * outbreak, 6, colors[0], 3);
     const leftEdge = left();
+    const event = activity[room];
+    const jumping =
+      event.animation > 0 &&
+      event.completed?.parent.k === 0 &&
+      b.a[event.completed.cell] === event.completed.parent
+        ? event.completed
+        : undefined;
     g.save();
     if (shaking > 0)
       g.translate(
@@ -1350,7 +1471,7 @@ export function clinic(c: GameCtx): Scene {
           g.lineWidth = 2;
           g.strokeRect(xx - 16, yy - 16, 32, 32);
         }
-        if (!u) continue;
+        if (!u || (jumping && jumping.cell === i * W + j)) continue;
         if (u.kind === "wall") {
           slab(g, xx - 20, yy - 18, 40, 36, "#647a92", 6);
           line(g, xx - 14, yy - 11, xx + 14, yy - 11, white, 3);
@@ -1383,14 +1504,36 @@ export function clinic(c: GameCtx): Scene {
           );
         }
       }
-    for (let k = 0; k < 3; k++) {
-      if (level < k + 2 || (turn + 1) % [3, 7, 4][k] !== 0) continue;
-      const at = b.a.findIndex((u) => u?.kind === "germ" && u.k === k);
-      if (at < 0) continue;
-      const tx = col(at % W),
-        ty = row(Math.floor(at / W)) - 24;
-      slab(g, tx - 49, ty - 12, 98, 24, ink, 7);
-      label(g, verbs[k], tx, ty, 15, colors[k], 96);
+    if (jumping) {
+      const t = 1 - event.animation / hop,
+        sx = col(jumping.source % W),
+        sy = row(Math.floor(jumping.source / W)),
+        tx = col(jumping.cell % W),
+        ty = row(Math.floor(jumping.cell / W)),
+        xx = sx + (tx - sx) * t,
+        yy = sy + (ty - sy) * t - Math.sin(Math.PI * t) * 22;
+      oval(g, xx, yy, 24, 24, "#f9486555");
+      icon(g, xx, yy, 16, 0, true, c.t);
+    }
+    const forecast = event.pending;
+    if (forecast && b.a[forecast.source] === forecast.parent) {
+      const k = forecast.parent.k,
+        sx = col(forecast.source % W),
+        sy = row(Math.floor(forecast.source / W)),
+        xx = col(forecast.cell % W),
+        yy = row(Math.floor(forecast.cell / W));
+      g.save();
+      const tint = colors[k];
+      g.globalAlpha = 0.62 + 0.29 * Math.sin(c.t * 12);
+      line(g, sx, sy, xx, yy, tint, 5);
+      if (!b.a[forecast.cell]) icon(g, xx, yy, 13, k, true, c.t);
+      g.strokeStyle = tint;
+      g.lineWidth = 3;
+      g.strokeRect(xx - 16, yy - 16, 32, 32);
+      g.restore();
+      slab(g, xx - 69, yy - 37, 138, 21, ink, 7);
+      label(g, behaviorCue(forecast), xx, yy - 26, 15, white, 135);
+      slab(g, xx - 66, yy - 17, 132 * (1 - event.time / windup), 3, tint, 2);
     }
     if (b.hp) {
       const id = b.a.findIndex(isCore);
@@ -1603,7 +1746,14 @@ export function clinic(c: GameCtx): Scene {
     for (let j = 0; j < d.colors.length; j++)
       icon(g, xx + (j - (d.colors.length - 1) / 2) * r * 2, yy, r, d.colors[j]);
   }
-  function mini(g: G, v: Bottle, xx: number, yy: number, r: number) {
+  function mini(
+    g: G,
+    v: Bottle,
+    xx: number,
+    yy: number,
+    r: number,
+    pending?: GermAction,
+  ) {
     slab(g, xx - 2, yy - 2, v.width * r + 4, H * r + 4, "#041320", 4);
     for (let i = 0; i < v.a.length; i++) {
       const u = v.a[i];
@@ -1614,6 +1764,17 @@ export function clinic(c: GameCtx): Scene {
         yy + (v.up ? H - 1 - Math.floor(i / W) : Math.floor(i / W)) * r,
         r - 1,
         r - 1,
+      );
+    }
+    if (pending) {
+      const y = Math.floor(pending.cell / W);
+      g.strokeStyle = white;
+      g.lineWidth = 1.5;
+      g.strokeRect(
+        xx + (pending.cell % W) * r - 1,
+        yy + (v.up ? H - 1 - y : y) * r - 1,
+        r + 2,
+        r + 2,
       );
     }
   }
@@ -1646,6 +1807,7 @@ export function clinic(c: GameCtx): Scene {
       bay: bay(),
       ready: !!dispatch && !flight && !recovery,
       room,
+      activity,
       rooms,
       enemy,
       b,
