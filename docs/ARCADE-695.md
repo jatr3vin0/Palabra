@@ -761,11 +761,11 @@ The ten kitchens have twenty traversable shift layouts. Gaps split walkways and 
 | Batch | Item | Initial finding | Current behavior and limits |
 | --- | --- | --- | --- |
 | 320 | 1 | Partial | A live marked foe doubles multiplier growth and gem scoring. Queued foes no longer count. Eight-point tiers replay the current word and highlight the multiplier even during an active core. Checked both states and the tier call. |
-| 320 | 2 | Core found | Retained different pursuit, weaving and drifting behavior. First available calls share the voice channel with core orders. Reviewed movement and fixed clip files. |
-| 320 | 3 | Core found | Core gravity still bends projectiles, enemies and the ship. The correct core triggers a free emergency clear. The wrong well grows and adds enemies. Both core outcomes exercised on touch. |
+| 320 | 2 | Core found | Retained different pursuit, weaving and drifting behavior. First available calls share the voice channel with core orders. The three fixed recordings passed the transcript screen. An available enemy cue waits for the well order or wrong retry to clear. |
+| 320 | 3 | Core found | Core gravity still bends projectiles, enemies and the ship. The correct core triggers a free emergency clear. A correct well grants the local power as well. The wrong well grows and adds enemies, then resends the same order to the same destination. Both core outcomes exercised on touch. |
 | 320 | 4 | Partial | Every gate now warns with a picture for a second. Gold gates guarantee three gems even when the call changes before the kill. Tested the warning interval and retained reward. |
 | 320 | 5 | Core found | A death zeros the multiplier. Collecting the current word's gem restores half for six seconds. Checked loss and restoration in isolation. |
-| 320 | 6 | Core found | Kept the grid ripples and target-dependent well colors. Reviewed drawing code. |
+| 320 | 6 | Core found | Kept the grid ripples and well colors. The active order uses the two fixed well hues. A hint identifies its target. Reviewed drawing code. |
 | 320 | 7 | Core found | Three named kills supply a charge. Correct wells and the independent expedition bonus still have their own rewards. Checked the kill threshold and spending. |
 | 320 | 8 | Core found | The exit requires the final-phase marked kill and the full core quota. Orders remain playable after 45 seconds until the survival deadline. Tested the late portal gate and 100 mixed routes. |
 

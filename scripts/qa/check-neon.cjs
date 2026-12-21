@@ -98,13 +98,24 @@ async function scenario({ level, mode }) {
   snap("start");
   const w = d().word;
   check(w && d().target >= 0, "target");
-  if (mode === "left" || mode === "right") {
+  if (mode === "cross") {
+    fire("down", 72, 858, 7);
+    fire("down", 654, 858, 8);
+    fire("move", 416, 804, 7);
+    tick(12);
+    check(d().mx > 0.7 && d().dx > 0.7, "crossing the center preserves both sticks");
+    fire("cancel", 654, 858, 8);
+    check(!d().dx && d().mx, "cancel releases only aim");
+    window.dispatchEvent(new Event("palabra:pause"));
+    check(!d().dx && !d().dy && !d().mx && !d().my, "pause releases both sticks");
+  } else if (mode === "left" || mode === "right") {
+    const origin = d().x;
     const x = mode === "left" ? 72 : 232;
     fire("down", x, 858, 7);
     fire("down", 654, 858, 8);
     tick(24);
     check(
-      d().dx > 0.8 && (mode === "left" ? d().x < 332 : d().x > 388),
+      d().dx > 0.8 && (mode === "left" ? d().mx < -.65 && d().x < origin - 1 : d().mx > .65 && d().x > origin + 1),
       "dual",
     );
     fire("up", 654, 858, 8);
@@ -117,7 +128,8 @@ async function scenario({ level, mode }) {
     check(d().charges === 1, "pulse");
   } else {
     const aim = (i) => {
-      const a = i ? [588, 588] : [130, 340];
+      const { x, y } = d().wells[i];
+      const a = [x, y];
       until(() => d().warm < 0.42);
       fire("down", ...a);
       const n = c.progress + c.wrong;
@@ -152,7 +164,7 @@ async function scenario({ level, mode }) {
     const b = await lib.launch();
     try {
       const p = await b.newPage({
-          viewport: { width: 390, height: 844 },
+          viewport: process.env.WIDE ? { width: 844, height: 390 } : { width: 390, height: 844 },
           isMobile: true,
           hasTouch: true,
         }),
@@ -166,7 +178,7 @@ async function scenario({ level, mode }) {
         Object.assign(__quest.save(), { stage: 2, gender: "boy" });
       });
       for (const mode of (
-        process.env.MODES || "left,right,panic,core,wrong"
+        process.env.MODES || "left,right,panic,core,wrong,cross"
       ).split(",")) {
         for (let level = 1; level <= 10; level++) {
           const { shots, ...result } = await p.evaluate(scenario, {

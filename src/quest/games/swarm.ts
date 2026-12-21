@@ -1,7 +1,8 @@
+import { onInterrupt } from "./interrupt";
 import { horizon } from "./horizons";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
-import type { GameCtx, GameDef, Pt, Round } from "../engine";
+import type { GameCtx, GameDef, Pt, Round, Session } from "../engine";
 import { T } from "../spoken";
 import { clamp } from "../draw";
 import { line, oval, ring, slab, retain, type G } from "./field";
@@ -18,6 +19,24 @@ export const neon: GameDef = {
   },
   make: (c) => guided(c, "neon", () => swarm(c, true)),
 };
+// Arena coordinates are also used by the collision pass. The two wells,
+ // extraction lane and spawn edge pattern change with the floor plan.
+const arenas = [
+  { name:"Patio del Alba",  hue:"#68dfff", floor:"#10132e",  core:[[130,340],[588,588]], exit:[610,266], pylon:[], edges:[0,3,2,1], boon:"Pulso de reserva", gear:"charges" },
+  { name:"Pasillo Partido", hue:"#ffb1d6", floor:"#3a1840",  core:[[130,335],[573,602]], exit:[602,268], pylon:[[304,344,36,0,0],[427,557,39,0,0]], edges:[0,1,1,0,2], boon:"Disparo triple", gear:"fan" },
+  { name:"Urbe de Cristal", hue:"#face83", floor:"#352637",  core:[[549,331],[151,604]], exit:[126,263], pylon:[[232,429,40,0,0],[449,515,42,0,0],[406,301,34,0,0]], edges:[2,3,0,3,1], boon:"Escudo de cristal", gear:"armor" },
+  { name:"Cámara Octogonal", hue:"#a2f5a7", floor:"#143342", core:[[220,317],[522,610]], exit:[625,620], pylon:[[105,481,34,0,46],[601,430,34,0,46],[349,586,41,41,0]], edges:[3,1,2,0,3], boon:"Imán reforzado", gear:"magnet" },
+  { name:"Jardín de la Penumbra", hue:"#a8a3ff", floor:"#222047", core:[[507,280],[172,594]], exit:[604,585], pylon:[[273,370,55,0,0],[442,550,56,0,0]], edges:[3,3,2,1,0], boon:"Enjambre ralentizado", gear:"slow" },
+  { name:"Puentes de la Lisonja", hue:"#ff9b88", floor:"#432535", core:[[130,505],[571,362]], exit:[116,285], pylon:[[276,302,32,0,0],[468,623,40,0,0],[417,463,34,32,0]], edges:[2,0,2,1,3], boon:"Lluvia de gemas", gear:"gems" },
+  { name:"Pórticos Errantes", hue:"#95f1e1", floor:"#163442", core:[[544,385],[185,536]], exit:[569,272], pylon:[[250,288,33,53,0],[326,588,46,0,38],[497,508,33,0,65]], edges:[1,1,2,3,0], boon:"Vuelo entre pilares", gear:"phase" },
+  { name:"Cantera de Prismas", hue:"#eab1ff", floor:"#3b254a", core:[[137,378],[569,543]], exit:[127,646], pylon:[[264,493,48,0,0],[391,295,40,49,0],[472,586,38,0,0]], edges:[0,3,0,1,2], boon:"Cañón pesado", gear:"heavy" },
+  { name:"Corredor del Reflejo", hue:"#ffdeb6", floor:"#463143", core:[[117,524],[574,319]], exit:[585,639], pylon:[[259,344,36,35,0],[358,579,40,58,0],[500,444,34,0,55]], edges:[2,3,2,3,1,0], boon:"Señuelo de luz", gear:"decoy" },
+  { name:"Enjambre de la Lisonja", hue:"#ffadf6", floor:"#422650", core:[[543,318],[181,594]], exit:[614,628], pylon:[[219,388,41,0,41],[370,590,46,57,0],[466,360,36,46,0]], edges:[3,2,1,0,2,3], boon:"Descarga doble", gear:"echo" },
+];
+const enemyInk = ["#ff557f", "#fdca48", "#ad79ff", "#8dffa8"];
+const tones = ["#5dd9ff77", "#ff50d877"];
+const optionsHL = [{ hl: 0 }, { hl: 1 }];
+const spread = [-1, 1] as const;
 type Foe = Pt & {
   tag?: Round["target"];
   rich?: boolean;
@@ -25,7 +44,7 @@ type Foe = Pt & {
   hp: number;
   age: number;
 };
-type Pulse = Pt & { vx: number; vy: number };
+type Pulse = Pt & { vx: number; vy: number; order?: number; };
 function msg(
   g: G,
   t: string,
@@ -40,9 +59,72 @@ function msg(
   g.textBaseline = "middle";
   g.fillText(t, x, y);
 }
+function drone(g: G, kind: number, ink: string) {
+  if (kind === 2) {
+    oval(g, 0, 5, 34, 25, "#100e26");
+    oval(g, 0, 0, 33, 29, "#49356f");
+    ring(g, 0, 0, 31, ink);
+    ring(g, 0, 0, 49, "#9777ff55");
+    for (let i = 0; i < 4; i++) {
+      const a = Math.PI * i / 2;
+      line(g, Math.cos(a) * 15, Math.sin(a) * 15, Math.cos(a) * 30, Math.sin(a) * 30, "#dcb7ff", 6);
+    }
+    oval(g, 0, 0, 10, 10, "#fff1da");
+    return;
+  }
+  const span = kind === 1 ? 26 : 21, face = kind === 3 ? 19 : 13;
+  g.beginPath();
+  g.moveTo(-span, -9);
+  g.lineTo(-face, -span);
+  g.lineTo(face, -span);
+  g.lineTo(span, -9);
+  g.lineTo(face * .74, span);
+  g.lineTo(-face * .74, span);
+  g.closePath();
+  g.fillStyle = "#24204a";
+  g.fill();
+  g.strokeStyle = ink;
+  g.lineWidth = 3;
+  g.stroke();
+  for (const sign of spread) {
+    line(g, sign * (span - 4), -8, sign * 7, 2, "#f7eff0", 4);
+    line(g, sign * 8, 3, sign * (face * .67), span - 4, ink, 5);
+  }
+  oval(g, 0, -3, kind === 3 ? 8 : 5, 7, ink);
+  if (kind === 1) line(g, -15, -16, 15, 14, "#ffd180", 3);
+}
+
+function cockpit(g: G, x: number, y: number, dx: number, dy: number) {
+  g.save();
+  g.translate(x, y);
+  g.rotate(dx || dy ? Math.atan2(dy, dx) : -Math.PI / 2);
+  for (const side of spread) {
+    line(g, -8, side * 14, -28, side * 14, "#2eafff7d", 8);
+    line(g, -10, side * 16, 8, side * 11, "#48a5da", 10);
+    line(g, -7, side * 12, 13, side * 8, "#c7fbff", 4);
+  }
+  g.beginPath();
+  g.moveTo(25, 0);
+  g.lineTo(-15, -12);
+  g.lineTo(-11, 0);
+  g.lineTo(-15, 12);
+  g.closePath();
+  g.fillStyle = "#56f4ff";
+  g.fill();
+  oval(g, 1, 0, 11, 6, "#254678");
+  line(g, 4, -3, 13, -2, "#e5ffff", 3);
+  g.restore();
+}
+
 export function swarm(c: GameCtx, radio = false) {
   c.manualEnd = true;
   const level = (c as GameCtx & { level?: number }).level ?? 1;
+  const arena = arenas[Math.min(10, Math.max(1, level)) - 1];
+  const gear = arena.gear;
+  const playerPoint = { x: 0, y: 0 };
+  const pylons = arena.pylon.map(([x, y, r, dx, dy]) => ({ x, y, r, ox: x, oy: y, dx, dy }));
+  const gate = { x: arena.exit[0], y: arena.exit[1] };
+  const wells = arena.core.map(([x, y]) => ({ x, y }));
   const foes: Foe[] = [],
     shots: Pulse[] = [];
   let x = 360,
@@ -62,7 +144,11 @@ export function swarm(c: GameCtx, radio = false) {
     mult = 1,
     kills = 0,
     dead = 0,
-    won = false;
+    won = false,
+    powerTime = 0,
+    echo = 0,
+    powerX = 0,
+    powerY = 0;
   const gems: (Pt & { ttl: number; bonus: boolean; word?: Round["target"] })[] =
       [],
     seen = new Set<number>(),
@@ -113,7 +199,7 @@ export function swarm(c: GameCtx, radio = false) {
         tier = Math.floor(mult / 8);
         tierTime = 2.4;
         c.fx.burst(x, y, "#ffda69", 26);
-        c.say(signal.target.es);
+        auxiliary(signal);
       }
       score += mult * (double ? 24 : 12);
       c.sfx("flip");
@@ -140,7 +226,24 @@ export function swarm(c: GameCtx, radio = false) {
         }
     }
   }
-  const gate = { x: 610, y: 266 };
+  function auxiliary(order: Round) {
+    (c.say as (word: string, done: () => void, valid: () => boolean) => void)(
+      order.target.es, () => {}, () => !won && !c.over && signal === order,
+    );
+  }
+  function keepOutside(p: Pt, size: number) {
+    for (const a of pylons) {
+      const dx = p.x - a.x, dy = p.y - a.y;
+      const distance = Math.hypot(dx, dy), reach = a.r + size;
+      if (distance >= reach) continue;
+      if (distance < 0.01) {
+        p.x = a.x + reach;
+        continue;
+      }
+      p.x = a.x + dx * reach / distance;
+      p.y = a.y + dy * reach / distance;
+    }
+  }
   function pad(i: number, u: number, v: number) {
     const d = Math.max(1, Math.hypot(u, v));
     if (i === 0) {
@@ -159,46 +262,61 @@ export function swarm(c: GameCtx, radio = false) {
     c.sfx("jump");
     for (const f of foes) if (Math.hypot(x - f.x, y - f.y) < 310) f.hp = 0;
   }
-  // Keep both thumb identities even when they cross the midpoint.
+  // A finger owns its stick through crossings, release and cancellation.
   const fingers = new Map<number, number>();
+  const owners = [-1, -1];
+  let direct = false;
+  const canvas = (c as Partial<Session>).engine?.canvas;
+  function resetInput() {
+    fingers.clear();
+    owners[0] = owners[1] = -1;
+    mx = my = dx = dy = 0;
+  }
+  function release(e: PointerEvent) {
+    const i = fingers.get(e.pointerId);
+    if (i === undefined) return;
+    owners[i] = -1;
+    pad(i, 0, 0);
+    fingers.delete(e.pointerId);
+  }
   function pointer(e: PointerEvent) {
-    if (!(e.target instanceof HTMLCanvasElement) || c.over) return;
-    const r = e.target.getBoundingClientRect();
-    const u = ((e.clientX - r.left) * 720) / r.width,
-      v = ((e.clientY - r.top) * 1000) / r.height;
+    if (e.type === "pointerup" || e.type === "pointercancel" || e.type === "lostpointercapture") {
+      release(e);
+      return;
+    }
+    if (!canvas || e.target !== canvas || won || c.over) return;
+    const r = canvas.getBoundingClientRect();
+    const u = (e.clientX - r.left) * 720 / r.width, v = (e.clientY - r.top) * 1000 / r.height;
     if (e.type === "pointerdown") {
       if (v > 726 && Math.abs(u - 360) < 75) {
         panic();
         return;
       }
-      fingers.set(e.pointerId, v < 726 ? 2 : u < 360 ? 0 : 1);
+      const i = v < 726 || u >= 360 ? 1 : 0;
+      if (owners[i] >= 0) return;
+      owners[i] = e.pointerId;
+      if (i === 1) direct = v < 726;
+      fingers.set(e.pointerId, i);
     }
     const i = fingers.get(e.pointerId);
     if (i === undefined) return;
-    if (e.type === "pointerup" || e.type === "pointercancel") {
-      pad(i, 0, 0);
-      fingers.delete(e.pointerId);
-      return;
-    }
-    if (i === 2) pad(1, u - x, v - y);
+    if (i === 1 && direct) pad(1, u - x, v - y);
     else pad(i, u - (i ? 568 : 152), v - 858);
   }
-  const events = [
-    "pointerdown",
-    "pointermove",
-    "pointerup",
-    "pointercancel",
-  ] as const;
-  if (typeof window !== "undefined")
-    for (const k of events) window.addEventListener(k, pointer, true);
+  const events = ["pointerdown", "pointermove", "pointerup", "pointercancel", "lostpointercapture"] as const;
+  for (const k of events) canvas?.addEventListener(k, pointer, true);
+  const detach = onInterrupt(resetInput);
   function spawn(kind: number) {
-    const side = (id * 7 + level) % 4,
+    const side = arena.edges[(id + Math.floor(t / 15)) % arena.edges.length],
       q = (id * 139 + level * 29) % 493;
     id++;
     if (kind === 0 && id % 5 === 0) kind = 3;
-    if (radio && !seen.has(kind) && kind !== 2 && !call) {
+    if (radio && !seen.has(kind) && kind !== 2 && !call && !retry) {
       seen.add(kind);
-      c.say(kind === 0 ? T.hunt : kind === 1 ? T.weave : T.drifter);
+      const cue = kind === 0 ? T.hunt : kind === 1 ? T.weave : T.drifter;
+      (c.say as (word: string, done: () => void, valid: () => boolean) => void)(
+        cue, () => {}, () => !won && !c.over && foes.some(f => f.kind === kind && f.hp > 0),
+      );
     }
     const rich = !!signal && (id % 3 === 0 || (t >= 40 && !unlocked));
     foes.push({
@@ -217,27 +335,31 @@ export function swarm(c: GameCtx, radio = false) {
       age: -1,
     });
   }
-  const wells = [
-    { x: 130, y: 340 },
-    { x: 588, y: 588 },
-  ];
   let call: Round | undefined,
+    retry: Round | undefined,
+    orderNumber = 0,
     next = 0,
     warm = 0;
   function siphon(dt: number) {
     if (!radio || c.progress >= c.goal) return;
     if (!call && t >= next && c.progress < (Math.ceil(t / 15) * c.goal) / 3) {
-      signal = call = c.round(2);
+      signal = call = retry ?? c.round(2);
+      orderNumber++;
+      if (retry) {
+        c.say(retry.target.es);
+        retry = undefined;
+      }
       warm = 1.45;
     }
     if (!call) return;
     warm -= dt;
     if (warm > 0) return;
-    for (const shot of shots)
+    for (const shot of shots) {
+      if (shot.order !== orderNumber) continue;
       for (let i = 0; i < 2; i++) {
         const u = wells[i];
         if (Math.hypot(u.x - shot.x, u.y - shot.y) > 45) continue;
-        const w = call.target,
+        const order = call, w = order.target,
           ok = w === call.options[i];
         shot.x = -300;
         c.answer(ok, u.x, u.y, w, true);
@@ -249,9 +371,24 @@ export function swarm(c: GameCtx, radio = false) {
           charges += 2;
           panic();
           score += 500;
+          powerTime = 5.4;
+          powerX = u.x;
+          powerY = u.y;
+          switch (gear) {
+            case "charges": charges++; break;
+            case "armor": immune = 6; break;
+            case "magnet": magnet = 8; break;
+            case "echo": echo = 0.65; break;
+          }
+          c.fx.burst(u.x, u.y, arena.hue, 45);
+          c.fx.burst(x, y, "#fff6c2", 22);
+          c.sfx("win");
         } else {
-          // A wrong well already costs one life. Give the pilot time to move or pulse.
-          immune = Math.max(immune, 2.5);
+          // Keep the wrong-answer penalty to one heart while the same well
+          // reopens. The pilot can still move and aim during this grace period.
+          retry = order;
+          next = t + 1.65;
+          immune = Math.max(immune, 3.8);
           c.fx.burst(u.x, u.y, "#ff555a", 24);
           strength[i] = Math.min(2.4, strength[i] + 0.45);
           spawn(0);
@@ -260,6 +397,7 @@ export function swarm(c: GameCtx, radio = false) {
         }
         return;
       }
+    }
   }
   function tick(dt: number) {
     if (dead) {
@@ -273,6 +411,22 @@ export function swarm(c: GameCtx, radio = false) {
       return;
     }
     t += dt;
+    powerTime = Math.max(0, powerTime - dt);
+    if (echo > 0) {
+      echo = Math.max(0, echo - dt);
+      if (!echo) {
+        for (const f of foes)
+          if (Math.hypot(f.x - powerX, f.y - powerY) <= 232) f.hp = 0;
+        c.fx.burst(powerX, powerY, arena.hue, 43);
+        c.sfx("jump");
+      }
+    }
+    let phase = 0;
+    for (const a of pylons) {
+      const shift = Math.sin(t * 1.13 + phase++ * 1.8);
+      a.x = a.ox + a.dx * shift;
+      a.y = a.oy + a.dy * shift;
+    }
     fire -= dt;
     spawnT -= dt;
     siphon(dt);
@@ -282,6 +436,7 @@ export function swarm(c: GameCtx, radio = false) {
     burst = Math.max(0, burst - dt);
     if (ready() && t >= 45 && Math.hypot(x - gate.x, y - gate.y) < 51) {
       won = true;
+      resetInput();
       c.finish(true);
       return;
     }
@@ -299,8 +454,18 @@ export function swarm(c: GameCtx, radio = false) {
     const norm = Math.hypot(u, v);
     x += (norm ? u / norm : mx) * dt * 265;
     y += (norm ? v / norm : my) * dt * 265;
+    playerPoint.x = x;
+    playerPoint.y = y;
+    if (!(gear === "phase" && powerTime > 0)) keepOutside(playerPoint, 18);
+    x = playerPoint.x;
+    y = playerPoint.y;
     if (fire <= 0 && (dx || dy)) {
-      shots.push({ x, y, vx: dx * 783, vy: dy * 783 });
+      shots.push({ x, y, vx: dx * 783, vy: dy * 783, order: call ? orderNumber : undefined });
+      if (gear === "fan" && powerTime > 0) {
+        for (const sign of spread)
+          shots.push({ x, y, vx: (dx * .94 - sign * dy * .34) * 783,
+            vy: (dy * .94 + sign * dx * .34) * 783 });
+      }
       fire = 0.116;
       c.sfx("tick");
     }
@@ -320,24 +485,28 @@ export function swarm(c: GameCtx, radio = false) {
           y -= ny * dt * 97;
         }
       } else {
-        const speed = 96 + level * 3 + t * 0.94,
+        const fake = powerTime > 0 && gear === "decoy";
+        const qx = fake ? powerX - f.x : x - f.x, qy = fake ? powerY - f.y : y - f.y;
+        const d = Math.max(1, Math.hypot(qx, qy));
+        const speed = (96 + level * 3 + t * 0.94) * (powerTime > 0 && gear === "slow" ? .54 : 1),
           side =
             f.kind === 3
               ? Math.cos(f.age * 2) * 174
               : f.kind === 1
                 ? Math.sin(f.age * 5) * 132
                 : 0;
-        f.x = clamp(f.x + dt * (nx * speed - ny * side), 19, 701);
-        f.y = clamp(f.y + dt * (ny * speed + nx * side), 211, 705);
+        f.x = clamp(f.x + dt * (qx * speed / d - qy * side / d), 19, 701);
+        f.y = clamp(f.y + dt * (qy * speed / d + qx * side / d), 211, 705);
       }
+      keepOutside(f, f.kind === 2 ? 25 : 14);
       for (const s of shots)
         if (
           s.x >= 0 &&
           Math.hypot(s.x - f.x, s.y - f.y) < (f.kind === 2 ? 38 : 25)
         ) {
           s.x = -200;
-          f.hp--;
-          if (!f.hp) {
+          f.hp -= gear === "heavy" && powerTime > 0 ? 2 : 1;
+          if (f.hp <= 0) {
             score += mult * 40;
             ripple = 0.55;
             rx = f.x;
@@ -357,7 +526,8 @@ export function swarm(c: GameCtx, radio = false) {
               richDrops++;
               c.fx.burst(f.x, f.y, "#ffe170", 19);
             }
-            for (let j = 0; j < (f.rich ? 3 : 1); j++)
+            const loot = (f.rich ? 3 : 1) + Number(gear === "gems" && powerTime > 0);
+            for (let j = 0; j < loot; j++)
               gems.push({
                 x: f.x + Math.sin(j * 2) * 19,
                 y: f.y + Math.cos(j * 2) * 18,
@@ -371,13 +541,14 @@ export function swarm(c: GameCtx, radio = false) {
             break;
           }
         }
-      if (f.hp && dist < (f.kind === 2 ? 51 : 35) && !immune) {
+      if (f.hp > 0 && Math.hypot(x - f.x, y - f.y) < (f.kind === 2 ? 51 : 35) && !immune) {
         f.hp = 0;
         restored = Math.ceil(mult / 2);
         returnTime = 6;
         mult = 0;
         combo = tier = 0;
         magnet = 0;
+        resetInput();
         dead = 1.06;
         c.hurt(x, y);
         return;
@@ -391,6 +562,30 @@ export function swarm(c: GameCtx, radio = false) {
   function update(dt: number) {
     const n = Math.ceil(dt * c.speed * 86);
     for (let i = 0; i < n && !c.over; i++) tick((c.speed * dt) / n);
+  }
+  // Forecast the projectile through the actual wells before aiming the
+  // practice pilot. Leave a margin for the collision sample on the wrong side.
+  function coreAim(target: number) {
+    const core = wells[target];
+    const aim = Math.atan2(core.y - y, core.x - x);
+    const dt = 1 / 88;
+    for (let i = 0; i <= 12; i++) {
+      const theta = aim + Math.ceil(i / 2) * (i % 2 ? 1 : -1) * 0.048;
+      let px = x, py = y, vx = 783 * Math.cos(theta), vy = 783 * Math.sin(theta);
+      for (let j = 0; j < 90 && px > 0 && px < 720 && py > 196 && py < 720; j++) {
+        const bad = wells[1 - target];
+        if (Math.hypot(px - bad.x, py - bad.y) <= 53) break;
+        if (Math.hypot(px - core.x, py - core.y) <= 38) return theta;
+        for (let k = 0; k < 2; k++) {
+          const a = wells[k], ox = a.x - px, oy = a.y - py;
+          if (Math.hypot(ox, oy) >= 235) continue;
+          vx += ox * dt * 2 * strength[k];
+          vy += oy * dt * 2 * strength[k];
+        }
+        px += vx * dt;
+        py += vy * dt;
+      }
+    }
   }
   function solve() {
     if (c.over || dead) return;
@@ -414,14 +609,24 @@ export function swarm(c: GameCtx, radio = false) {
       u = gate.x - x;
       v = gate.y - y;
     }
+    for (const p of pylons) {
+      const dx = x - p.x, dy = y - p.y;
+      const distance = Math.hypot(dx, dy);
+      if (distance < p.r + 54) {
+        const k = 1.18 * (1 - distance / (p.r + 75));
+        u += dx * k;
+        v += dy * k;
+      }
+    }
     pad(0, u, v);
-    if (call && warm < 0.81) {
-      const p = wells[call.options.indexOf(call.target)];
-      pad(1, p.x - x, p.y - y);
+    if (call) {
+      const aim = warm < .22 ? coreAim(call.options.indexOf(call.target)) : undefined;
+      if (aim !== undefined) pad(1, Math.cos(aim), Math.sin(aim));
+      else pad(1, 0, 0);
     } else if (target) pad(1, target.x - x, target.y - y);
   }
   function draw(g: G) {
-    g.fillStyle = "#090d25";
+    g.fillStyle = arena.floor;
     g.fillRect(0, 0, 720, 1000);
     horizon(g, c);
     for (let i = 0; i < 16; i++)
@@ -445,6 +650,13 @@ export function swarm(c: GameCtx, radio = false) {
           );
         }
       }
+    for (const a of pylons) {
+      oval(g, a.x + 4, a.y + 10, a.r + 5, a.r + 2, "#080d26b8");
+      oval(g, a.x, a.y, a.r, a.r, "#172247");
+      ring(g, a.x, a.y, a.r - 2, arena.hue);
+      ring(g, a.x, a.y, a.r * 0.72, arena.hue + "55");
+      line(g, a.x - a.r * 0.53, a.y + 5, a.x + a.r * 0.53, a.y - 12, arena.hue + "9c", 4);
+    }
     if (signal)
       for (let i = 0; i < 2; i++)
         ring(
@@ -452,7 +664,7 @@ export function swarm(c: GameCtx, radio = false) {
           wells[i].x,
           wells[i].y,
           strength[i] * (37 + 9 * Math.sin(t * 6)),
-          signal.options[i] === signal.target ? "#5dd9ff77" : "#ff50d877",
+          call && !c.hintOn ? tones[i] : signal.options[i] === signal.target ? tones[0] : tones[1],
         );
     for (const a of gems)
       oval(g, a.x, a.y, 7, 8, a.bonus ? "#ffd450" : "#49ffad");
@@ -464,7 +676,7 @@ export function swarm(c: GameCtx, radio = false) {
       msg(g, "↗", gate.x, gate.y, 47);
     }
     for (const f of foes) {
-      const col = ["#ff557f", "#fdca48", "#ad79ff", "#8dffa8"][f.kind];
+      const col = enemyInk[f.kind];
       if (f.tag && f.age < 0)
         c.item(g, f.tag, signal?.mode ?? "w2p", f.x, f.y, 55);
       if (f.age < 0) {
@@ -490,16 +702,7 @@ export function swarm(c: GameCtx, radio = false) {
       g.save();
       g.translate(f.x, f.y);
       g.rotate(f.age * 2);
-      if (f.kind === 2) {
-        ring(g, 0, 0, 31, col);
-        ring(g, 0, 0, 17, col);
-        ring(g, 0, 0, 49, "#9777ff55");
-      } else {
-        g.strokeStyle = col;
-        g.lineWidth = 6;
-        g.strokeRect(-15, -15, 30, 30);
-        if (f.kind === 1) line(g, -13, -13, 13, 13, col, 5);
-      }
+      drone(g, f.kind, col);
       g.restore();
       if (f.tag) c.item(g, f.tag, signal?.mode ?? "w2p", f.x, f.y, 42);
     }
@@ -516,18 +719,21 @@ export function swarm(c: GameCtx, radio = false) {
           warm > 0 ? "#ffffff77" : "#5fffea",
           warm > 0 ? 1 - warm / 1.45 : 1,
         );
-        c.item(g, w, call!.mode, p.x, p.y, 77, {
-          hl: +(c.hintOn && w === call!.target),
-        });
+        c.item(g, w, call!.mode, p.x, p.y, 77, optionsHL[+(c.hintOn && w === call!.target)]);
       });
-    for (const s of shots)
-      line(g, s.x, s.y, s.x - s.vx * 0.028, s.y - s.vy * 0.028, "#7fffe3", 7);
+    for (const s of shots) {
+      line(g, s.x, s.y, s.x - s.vx * .028, s.y - s.vy * .028, "#61e8db76", 10);
+      line(g, s.x, s.y, s.x - s.vx * .022, s.y - s.vy * .022, s.order === undefined && gear === "fan" && powerTime > 0 ? "#e7a7ff" : "#ebffff", 3);
+    }
+    if (echo > 0) ring(g, powerX, powerY, 232 * (1 - echo / .65), arena.hue);
+    if (powerTime > 3.95) {
+      slab(g, 171, 657, 378, 48, "#151839de", 13);
+      msg(g, arena.boon, 360, 681, 24, arena.hue);
+    }
     if (!dead) {
       if (immune) ring(g, x, y, 32, "#b7ffcd");
       if (burst) ring(g, x, y, 310 * (1 - burst / 0.6), "#8afcff");
-      oval(g, x, y, 21, 21, "#56f4ff");
-      oval(g, x, y, 13, 13, "#153568");
-      line(g, x, y, x + dx * 35, y + dy * 35, "#fff", 9);
+      cockpit(g, x, y, dx, dy);
     }
     msg(g, "◆ " + Math.min(3, 1 + Math.floor(t / 15)) + "/3", 95, 171, 23);
     msg(
@@ -570,12 +776,19 @@ export function swarm(c: GameCtx, radio = false) {
       if (signal) c.say(signal.target.es);
     },
     destroy() {
-      if (typeof window !== "undefined")
-        for (const k of events) window.removeEventListener(k, pointer, true);
+      for (const k of events) canvas?.removeEventListener(k, pointer, true);
+      detach();
     },
     dbg: () => ({
+      arena: arena.name,
+      gear,
+      powerTime,
+      wells,
+      pylons,
+      gate,
       word: signal?.target.es,
       target: call ? call.options.indexOf(call.target) : -1,
+      orderNumber,
       warm,
       tier,
       double,

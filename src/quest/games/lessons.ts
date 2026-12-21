@@ -48,7 +48,7 @@ export const lessons = {
   neon: [
     "Move with the left stick and aim with the right. Stay away from the swarm.",
     "Shoot the matching well",
-    "Gold gates drop three gems. A live match doubles gem value. Finish the cores and defeat a marked enemy in the final phase to exit.",
+    "Hit the named well to charge the local power. Move around the pillars. Finish the cores and defeat a marked enemy in the final phase to open the exit.",
   ],
   aviones: [
     "Tap HOLD FIRE before the pilot drops. Fly into the pilot and the named supplies.",

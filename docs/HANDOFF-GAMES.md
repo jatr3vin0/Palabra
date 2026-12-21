@@ -205,7 +205,7 @@ The transferred games aventura, carrera, deletrea, frases, parejas, conecta, ban
 | ahorcado | bot-pass | 5/5 in 60s · Word families, retreat, rescue and flood retries |
 | escuadron | bot-pass | Ten physical formations, cargo powers and a three-part Accuser finale · see the [review report](REVIEW-A-GAMES-REPORT.md#escuadrón-de-palabras--ten-flight-sectors-and-the-accusers-ship--21-december) |
 | meteoros | bot-pass | Ten belts, thirty routes, two-thumb steering and an original Comet finale · see the [review report](REVIEW-A-GAMES-REPORT.md#lluvia-de-meteoros--ten-asteroid-belts-and-the-comet-of-judgment--21-december) |
-| neon | bot-pass | 3/3 in 66s · Marked gates, multiplier calls and extraction lock |
+| neon | bot-pass | Ten arena layouts, separate touch sticks, well powers and the Queen of False Light · see the [review report](REVIEW-A-GAMES-REPORT.md#enjambre-de-neón--ten-arenas-and-the-queen-of-false-light--21-december) |
 | aviones | bot-pass | 3/3 in 58s · Pilot rescue, supply retry and carrier landing |
 | rayo | bot-pass | 3/3 in 49s · Site call, shield catch, two barrage gaps and locked cores |
 | campanas | bot-pass | 3/3 in 50s · Co-op call window, matching arms and owl quota |

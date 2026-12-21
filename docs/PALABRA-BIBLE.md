@@ -394,3 +394,6 @@ Escuadrón de Palabras now flies through ten sectors with new gaps in the flight
 
 
 Lluvia de Meteoros has ten asteroid belts with thirty opening routes, ten ore powers, independent touch turning and thrust, and a final comet that wraps through the edge of the guardian arena. Stale patrol and wreck calls expire with their targets. See the [Meteoros report](REVIEW-A-GAMES-REPORT.md#lluvia-de-meteoros--ten-asteroid-belts-and-the-comet-of-judgment--21-december).
+
+
+Neón now has ten arenas with physical pillars, different wells and extraction lanes, and ten well powers. Wrong wells reopen the same destination. The two sticks retain their separate fingers until release or interruption. The Queen of False Light uses decoy beams, a mirrored cage and sweeping prism spokes. See the [Neón report](REVIEW-A-GAMES-REPORT.md#enjambre-de-neón--ten-arenas-and-the-queen-of-false-light--21-december).

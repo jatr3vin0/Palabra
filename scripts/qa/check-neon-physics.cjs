@@ -229,3 +229,58 @@ test("hundred mixed routes unlock the extraction gate", () => {
   console.log(failures.length, failures.slice(0, 10));
   assert.equal(failures.length, 0);
 });
+
+test("ten arena layouts and correct-well rewards, with a same-order wrong retry", () => {
+  const fields = new Set(), gear = new Set();
+  for (let level = 1; level <= 10; level++) {
+    const { c, d, f, tick } = setup(level);
+    tick(2);
+    f.reset();
+    const start = d();
+    fields.add(JSON.stringify([start.pylons, start.wells, start.gate]));
+    gear.add(start.gear);
+    tick(91);
+    const wrong = d().wells[1 - start.target];
+    f.shots.push({ ...wrong, vx: 0, vy: 0 });
+    tick(1);
+    assert.equal(c.wrong, 0, "a shot from before the call cannot choose a well");
+    f.shots.length = 0;
+    f.shots.push({ ...wrong, vx: 0, vy: 0, order: start.orderNumber });
+    tick(1);
+    assert.equal(c.lives, 2);
+    assert.equal(c.wrong, 1);
+    assert.equal(c.progress, 0);
+    assert.equal(d().powerTime, 0);
+    tick(186);
+    assert.equal(d().word, start.word, "the same order returns");
+    tick(91);
+    assert.equal(d().target, start.target, "the original well remains the destination");
+    f.shots.push({ ...wrong, vx: 0, vy: 0, order: start.orderNumber });
+    tick(1);
+    assert.equal(c.wrong, 1, "the reused word only accepts shots fired for its new attempt");
+    f.shots.push({ ...d().wells[start.target], vx: 0, vy: 0, order: d().orderNumber });
+    tick(1);
+    assert.equal(c.progress, 1);
+    assert.equal(c.wrong, 1);
+    assert(d().powerTime > 5);
+    if (level === 1) assert.equal(d().charges, 4);
+    if (level === 4) assert(d().magnet > 7);
+  }
+  assert.equal(fields.size, 10);
+  assert.equal(gear.size, 10);
+});
+
+test("the solid pillars constrain both a pilot and an active drone", () => {
+  const { d, f, tick } = setup(2);
+  tick(2);
+  f.reset();
+  const a = d().pylons[0];
+  f.set(a.x + 5, a.y);
+  f.spawn(0);
+  const enemy = f.foes[0];
+  Object.assign(enemy, { x: a.x - 5, y: a.y, age:1 });
+  tick(1);
+  const p = d();
+  assert(Math.hypot(p.x - a.x, p.y - a.y) >= a.r + 17.9);
+  assert(Math.hypot(enemy.x - a.x, enemy.y - a.y) >= a.r + 13.9);
+});
