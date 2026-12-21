@@ -139,7 +139,7 @@ async function scenario({ level, mode }) {
     const b = await lib.launch();
     try {
       const p = await b.newPage({
-          viewport: { width: 390, height: 844 },
+          viewport: process.env.WIDE ? { width: 844, height: 390 } : { width: 390, height: 844 },
           isMobile: true,
           hasTouch: true,
         }),

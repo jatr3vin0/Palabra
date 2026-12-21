@@ -198,7 +198,7 @@ The transferred games aventura, carrera, deletrea, frases, parejas, conecta, ban
 | piedras | bot-pass | 3/3 in 54s · Gust forecast, curved landing and checkpoint retry |
 | escalada | bot-pass | 3/3 in 45s · Summit braking, moving flight rings, early vortex warning and recovery across ten levels |
 | carriles | bot-pass | 3/3 in 73s · Beam balance, close calls and same-fork retries |
-| invasores | bot-pass | 3/3 in 78s · Captain stalls, seventh shot and bunker holds |
+| invasores | bot-pass | Ten sectors with distinct fleets, cover and repair powers · three attacks for the Ram of Unbelief · see the [review report](REVIEW-A-GAMES-REPORT.md#invasores-de-palabras--ten-sectors-and-the-ram-of-unbelief--21-december) |
 | honda | bot-pass | 2/2 in 39s · Flying debris, timed verb stars and golden mid-flight selection |
 | comecocos | bot-pass | 3/3 in 59s · Hunter tactics, live route hints and streak shield |
 | vuelo | bot-pass | 3/3 in 75s · Breathing arrows, timed count, dawn and dusk, unassisted precision and final climb |

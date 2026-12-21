@@ -1828,3 +1828,18 @@ The final guardian's landscape WebKit paint sample took at most 1 ms across 24 d
 The complete build cleared 1,144 fixed-step campaigns across 572 native levels, including the 22 additional Aventura routes. The standalone export opened the 550 core levels on both browsers, kept 110 live sessions through orientation changes and included all 2,168 required recordings.
 
 The fresh Barriles bot finished 7/7 in 77 seconds with two hearts and no page errors.
+
+
+### Invasores de Palabras · ten sectors and the Ram of Unbelief · 21 December
+
+The opening outpost keeps the broad front that teaches the player to slide and aim while the radio names a shelter. Later sectors have their own pair of formations, sloped or staggered ranks, march depths, countershot sequences, and shelter shapes. The faster sectors ask the pilot to exploit the gaps between rows without shooting away their cover. The sky markers, shelter details, and fleet colors change with the sector. A paused captain still holds both coordinates for two beats. The marching border follows the formation's route, so a frozen or rejoining ship cannot bounce the fleet sideways or trigger repeated descent steps.
+
+The correctly named shelter still takes a continuous three-second repair. It now earns a sector-specific ability. The first sector extends the shield. Later repairs grant armor-piercing shots, slow or stop the fleet, clear incoming fire, push the invasion back, rebuild every shelter, speed shot recovery, or call the prize craft. The last sector pairs a piercing cannon with a longer shield and clears incoming fire. A large burst and a timed banner show the reward. Parking at the wrong shelter costs a heart and repeats the same word through the existing correction. Hazard hits never grade the word. The seventh-shot jackpot and the final survivor lock remain in play.
+
+The Ram of Unbelief is unique to level ten. Its cannon locks the ship's position, its escort craft cross in opposing directions, and its last array sends a plasma front with two clearly marked moving openings. The hull opens hangars before escort launches and deploys six emitters for the last phase. Attack drawings and actual hit checks share the same positions. The fight still requires the existing three gold objectives.
+
+No new spoken lines. The existing recordings for Recto, Serpiente and Rodante matched their text in the independent transcript screen. Corrective and reminder calls use the existing voice queue. Human pronunciation and physical-iPhone play remain open.
+
+The in-game prompt now tells players to hold below the named bunker. Four live sessions in Chromium and WebKit decoded the opening order and the same-word correction, with no overlap. Each wrong stop debited one heart. The corrected stop earned one Spanish credit and the sector power. Chromium and WebKit passed 200 control scenarios across all ten levels in portrait and landscape. The sampled landscape WebKit paint pass stayed within 1 ms across 24 final-phase draws with overlapping effects. This measures browser canvas paint on the development machine.
+
+The release build cleared 1,144 fixed-step campaigns across 572 stages. Both level-ten Invasores runs reached phase three with all six Spanish credits. The fresh Invasores bot finished 3/3 in 76 seconds with three hearts and no page errors. The standalone file opened all 550 core levels in Chromium and WebKit, kept 110 live sessions through rotation and included all 2,168 required clips.

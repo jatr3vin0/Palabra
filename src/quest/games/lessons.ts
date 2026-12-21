@@ -37,8 +37,8 @@ export const lessons = {
   ],
   invasores: [
     "Move beneath the fleet. Shoot through gaps in your cover.",
-    "Target the matching symbol",
-    "Park under the named bunker for three seconds. Captains stall columns. Match the passing word on shot seven for the jackpot.",
+    "Hold below the named bunker",
+    "Park under the named bunker for three seconds to repair it and charge a power. Shoot the fleet through cover gaps. Hit the matching prize ship on shot seven for the jackpot.",
   ],
   meteoros: [
     "Tap a moving mineral to track and fire. Thrust to dodge, then coast.",

@@ -275,3 +275,30 @@ test("the horizontal dodge leaves the snake shot's landing lane without grading 
   assert.equal(pilot.c.lives, 3);
   assert.equal(pilot.c.wrong, 0);
 });
+
+test("ten sectors bring distinct paired fleets, cover, and rewards", () => {
+  const first = new Set(), second = new Set(), bunkers = new Set();
+  for (let level = 1; level <= 10; level++) {
+    const { c, f, s, tick, d } = setup(level);
+    first.add(d().formation.join(","));
+    bunkers.add(f.cover.map(({ x, y }) => x + ":" + y).join(","));
+    s.down({ x: 133, y: 810 });
+    s.up();
+    tick(270);
+    assert.equal(c.progress, 1);
+    assert(d().perk > 0, d().sector + " pays a timely defense");
+    if (level === 1 || level === 10) assert(d().shield > 10);
+    if (level === 3) assert(d().pace < 40);
+    if (level === 8) assert.equal(d().pace, 0);
+    if (level === 9) assert(d().bounty > 0);
+    for (let i = 0; i < 3200 && !c.over && d().wave === 1; i++) {
+      s.solve();
+      tick(3);
+    }
+    assert.equal(d().wave, 2);
+    second.add(d().formation.join(","));
+  }
+  assert.equal(first.size, 10);
+  assert.equal(second.size, 10);
+  assert.equal(bunkers.size, 10);
+});

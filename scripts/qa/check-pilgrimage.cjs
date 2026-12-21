@@ -27,6 +27,7 @@ function compile(file) {
 modules["./finales"] = compile("finales");
 const { journey, chapters, relicRule } = compile("pilgrimage"),
   { trial } = compile("trials");
+modules["./ramAssault"] = compile("ramAssault");
 const { outline } = (modules["./effigy"] = compile("effigy"));
 modules["./despairAssault"] = compile("despairAssault");
 const { assault } = compile("assault");
@@ -207,3 +208,20 @@ for (let y = 500; y <= 890; y += 10) {
   assert(!despair.cast(null, 487, y, 2), "the marked portcullis opening stays clear");
 }
 console.log("PASS Barriles counterweights, two roller decks and a safe portcullis aisle");
+
+const ram = assault(journey("invasores", routes.invasores, 10));
+ram.update(1, 280, 801, 0);
+assert(!ram.cast(null, 280, 801, 0), "the locked beam announces its strike");
+ram.update(0.55, 530, 801, 0);
+assert(ram.cast(null, 280, 801, 0), "the cannon strikes the locked position");
+assert(!ram.cast(null, 530, 801, 0), "the cannon does not follow the dodge");
+ram.reset();
+ram.update(1.18 + 1.46 * (0.5 / 1.2), 360, 801, 1);
+assert(ram.cast(null, 360, 610, 1), "the first escort crosses the upper lane");
+assert(!ram.cast(null, 360, 543, 1), "the empty sky above the escort is safe");
+ram.reset();
+ram.update(1.52 + 1.22 * 0.7, 360, 801, 2);
+assert(ram.cast(null, 254, 786, 2), "the plasma wall sweeps the middle");
+assert(!ram.cast(null, 125, 786, 2), "the western opening is safe");
+assert(!ram.cast(null, 367, 786, 2), "the eastern opening is safe");
+console.log("PASS Invasores locked beam, crossing escort and twin plasma openings");
