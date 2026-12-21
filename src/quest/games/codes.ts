@@ -4,6 +4,7 @@ import { guided } from "./coach";
 import { T } from "../spoken";
 import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
 import { oval, glass, slab, line, ring, type G } from "./field";
+import { codeVault, paintVault, railHeight, wardOpen } from "./codeVaults";
 export const adivina: GameDef = {
   id: "adivina",
   mechanic: "letter-deduction",
@@ -75,6 +76,9 @@ type Row = { probe: string; result: number[] };
 export function codes(c: GameCtx, radio = false) {
   c.manualEnd = true;
   const level = (c as GameCtx & { level?: number }).level ?? 1;
+  const district = (Math.max(1, level) - 1) % 10 + 1;
+  const vault = codeVault(district);
+  const vaultArt = radio ? paintVault(district, vault) : undefined;
   let secret = "",
     entry = "",
     cursor = 0,
@@ -138,6 +142,11 @@ export function codes(c: GameCtx, radio = false) {
     tier = 0,
     medal = 0,
     album = 0;
+  // A second press on an open door can risk the ward. The normal passage
+  // remains safe and awards its usual hint coin without a timing check.
+  let rush = 0;
+  let replayCoupon = false;
+  let vaultClearBonus = 0;
   const steps = () => 6 - Number(floor >= 3) - Number(floor >= 5);
   let laps = 6;
   const limit = () => laps - penalty + setback;
@@ -168,22 +177,62 @@ export function codes(c: GameCtx, radio = false) {
   if (radio) medals();
   const paceX = (v: number) => 44 + (488 * v) / secret.length;
   const gateX = (i: number) => paceX(i + 0.5);
+  const trackY = (x: number, y: number) =>
+    516 + y * 29 + (radio ? railHeight(vault, x / secret.length) : 0);
+  const wardReadyAt = (i: number) => wardOpen(district, clock, i);
+  function riskWard() {
+    if (!radio || rush || gate < 0 || wait || c.over) return;
+    const x = gateX(gate), y = trackY(gate + 0.5, gate % 2);
+    if (wardReadyAt(gate)) {
+      rush = 1;
+      c.fx.burst(x, y, vault.light, 23);
+      c.sfx("flip");
+    } else {
+      rush = -1;
+      note = district >= 8 ? "Ward hit · −1 heart" : "Ward hit · hint coin lost";
+      feedback = 1.15;
+      c.fx.burst(x, y, "#ff5c47", 34);
+      if (district >= 8) c.hurt(x, y);
+      else {
+        cash = Math.max(0, cash - 1);
+        c.sfx("bad");
+      }
+    }
+  }
   function visit(i: number) {
+    if (gate === i) return riskWard();
     if (gate >= 0 || wait || !keysWon.has(i) || doors & (1 << i)) return;
     gate = i;
+    rush = 0;
     targetX = i + 0.5;
     targetY = i % 2;
     c.sfx("tick");
   }
   const daily = () => round === quota - 1;
+  function revealLetter() {
+    for (let j = 0; j < secret.length; j++) {
+      if (keysWon.has(j) || clue[j] !== "·") continue;
+      clue = clue.slice(0, j) + secret[j] + clue.slice(j + 1);
+      c.assisted = true;
+      return true;
+    }
+    return false;
+  }
   function buy(i: number) {
     if (!word || wait || c.over) return;
     if (i === 3) {
+      if (gate >= 0) return riskWard();
       for (const k of keysWon)
         if (!(doors & (1 << k))) {
           visit(k);
           break;
         }
+      return;
+    }
+    if (i === 1 && replayCoupon) {
+      replayCoupon = false;
+      c.assisted = true;
+      c.say(word.es);
       return;
     }
     if (cash < 1 + Number(i === 2)) {
@@ -195,13 +244,7 @@ export function codes(c: GameCtx, radio = false) {
       seen = true;
     }
     if (i === 1) c.say(word.es);
-    if (i === 2) {
-      let k = secret
-        .split("")
-        .findIndex((_, j) => !keysWon.has(j) && clue[j] === "·");
-      if (k < 0) return;
-      clue = clue.slice(0, k) + secret[k] + clue.slice(k + 1);
-    }
+    if (i === 2 && !revealLetter()) return;
     c.assisted = true;
     cash -= 1 + Number(i === 2);
     c.sfx("tick");
@@ -281,6 +324,8 @@ export function codes(c: GameCtx, radio = false) {
     setback = snare = 0;
     wolf = wolfX = lead = arrival = tier = 0;
     gate = -1;
+    rush = vaultClearBonus = 0;
+    replayCoupon = false;
     laps = steps();
     trap = "";
     px = py = targetX = targetY = penalty = run = lane = doors = tour = 0;
@@ -390,6 +435,7 @@ export function codes(c: GameCtx, radio = false) {
           c.fx.burst(360, 449, "#ffdf77", 52);
         }
         if (lead >= 2) c.extraCoins++;
+        c.extraCoins += vaultClearBonus;
         c.fx.burst(525, 528, "#6ffada", 35);
         if (tour >= 2) c.extraCoins += 2;
         if ((final ? dailyTurns : rows.length) === 1) c.extraCoins += 2;
@@ -438,6 +484,42 @@ export function codes(c: GameCtx, radio = false) {
   }
   if (typeof window !== "undefined")
     window.addEventListener("keydown", typed, true);
+  function turnBack() {
+    if (setback || wolf <= 0) return false;
+    setback = 1;
+    wolf--;
+    lead = laps - wolf;
+    snare = 1.25;
+    c.fx.burst(44 + (488 * wolfX) / laps, 574, "#ffac56", 35);
+    c.fx.popup(363, 528, "+1 turno", "#9ffff2");
+    c.sfx("pop");
+    return true;
+  }
+  function wardReward(i: number) {
+    switch (district) {
+      case 1: cash++; break;
+      case 2: cash += 2; break;
+      case 3: replayCoupon = true; break;
+      case 4:
+        if (trap) trap = "";
+        else cash++;
+        break;
+      case 5: ward = true; break;
+      case 6:
+        if (!turnBack()) cash++;
+        break;
+      case 7:
+        if (!revealLetter()) cash++;
+        break;
+      case 8: cash++; ward = true; break;
+      case 9: vaultClearBonus += 2; break;
+      default: turnBack(); ward = true;
+    }
+    feedback = 1.3;
+    note = vault.reward;
+    c.fx.burst(gateX(i), trackY(i + 0.5, i % 2), "#ffe88d", 42);
+    c.sfx("win");
+  }
   function update(dt: number) {
     if (c.over) return;
     dt *= c.speed;
@@ -453,21 +535,13 @@ export function codes(c: GameCtx, radio = false) {
     ) {
       doors |= 1 << gate;
       tour++;
-      if (tour === 2 && wolf > 0) {
-        // Two different locks close a portcullis behind the pilgrim.
-        setback = 1;
-        wolf--;
-        lead = laps - wolf;
-        snare = 1.25;
-        c.fx.burst(44 + (488 * wolfX) / laps, 574, "#ffac56", 35);
-        c.fx.popup(363, 528, "+1 turno", "#9ffff2");
-        c.sfx("pop");
-      }
+      if (tour === 2) turnBack();
       cash++;
       arrival = 0.6;
       c.sfx("good");
-      c.fx.burst(gateX(gate), 528 + (gate % 2) * 34, "#ffce6d", 20);
-      c.fx.popup(gateX(gate), 488, "+1", "#ffcd59");
+      c.fx.burst(gateX(gate), trackY(gate + 0.5, gate % 2), "#ffce6d", 20);
+      if (rush === 1) wardReward(gate);
+      else c.fx.popup(gateX(gate), 488, "+1", "#ffcd59");
       gate = -1;
       targetX = run;
       targetY = lane;
@@ -580,6 +654,8 @@ export function codes(c: GameCtx, radio = false) {
     g.fillStyle = "#15172e";
     g.fillRect(0, 0, 720, 1000);
     horizon(g, c);
+    if (vaultArt) g.drawImage(vaultArt, 0, 241);
+    const wardReady = gate >= 0 && wardReadyAt(gate);
     const len = secret.length,
       w = Math.min(104, 564 / len);
     slab(g, 14, 176, 690, 61, "#11192d", 11);
@@ -610,7 +686,9 @@ export function codes(c: GameCtx, radio = false) {
         ? note
         : wait
           ? (word?.en ?? secret)
-          : clue + (trap ? " ⚠ " + trap : ""),
+          : gate >= 0 && !rush
+            ? wardReady ? "Gold · tap again to rush" : "Ward · wait for gold"
+            : clue + (trap ? " ⚠ " + trap : ""),
       402,
       204,
       28,
@@ -656,6 +734,8 @@ export function codes(c: GameCtx, radio = false) {
       (rows.length >= 2 || c.hintOn || (seen && !word.emoji))
     )
       label(g, word.en, 284, 268, 24, "#baffe6", 490);
+    else if (radio && !rows.length && !wait)
+      label(g, vault.name, 284, 268, 24, vault.light, 490);
     const stride = rowHeight();
     for (let j = 0; j < limit(); j++)
       for (let i = 0; i < len; i++) {
@@ -711,6 +791,8 @@ export function codes(c: GameCtx, radio = false) {
               ? "♪  1"
               : i === 3
                 ? "A  2"
+                : gate >= 0
+                  ? rush === 1 ? "✦" : rush < 0 ? "×" : wardReady ? "RUSH" : "WAIT"
                 : setback
                   ? "✓ +1"
                   : keysWon.size > tour
@@ -719,7 +801,7 @@ export function codes(c: GameCtx, radio = false) {
         653,
         y,
         25,
-        "#fff",
+        i === 4 && gate >= 0 && wardReady && !rush ? "#ffe88d" : "#fff",
         112,
       );
     }
@@ -728,7 +810,7 @@ export function codes(c: GameCtx, radio = false) {
       const x = gateX(j),
         u = 488 / len;
       for (let l = 0; l < 2; l++) {
-        const y = 517 + l * 33;
+        const y = trackY(j + 0.5, l);
         slab(
           g,
           x - u / 2 + 1,
@@ -745,10 +827,14 @@ export function codes(c: GameCtx, radio = false) {
             y - 15,
             32,
             30,
-            doors & (1 << j) ? "#197769" : "#97542d",
+            doors & (1 << j) ? "#197769" : gate === j && wardReady && !rush ? "#b57828" : "#97542d",
             6,
           );
           label(g, doors & (1 << j) ? "✓" : secret[j], x, y, 22, "#ffe98d");
+          if (gate === j) {
+            const color = rush > 0 || (wardReady && !rush) ? "#ffe88d" : "#ff6f65";
+            ring(g, x, y, 22 + 3 * Math.sin(clock * 8), color);
+          }
         }
       }
     }
@@ -763,7 +849,7 @@ export function codes(c: GameCtx, radio = false) {
         5,
       );
     const hx = paceX(px),
-      hy = 517 + py * 33 + 3 * Math.sin(clock * 10),
+      hy = trackY(px, py) + 3 * Math.sin(clock * 10),
       rx = 44 + (488 * wolfX) / laps,
       ry = 574 - 5 * Math.abs(Math.sin(clock * 8));
     if (snare) {
@@ -898,7 +984,8 @@ export function codes(c: GameCtx, radio = false) {
     },
     dir: control,
     act() {
-      press(focus < 0 ? "OK" : (letters[focus] ?? "OK"));
+      if (focus < 0 && gate >= 0) riskWard();
+      else press(focus < 0 ? "OK" : (letters[focus] ?? "OK"));
     },
     down(p: Pt) {
       focus = -1;
@@ -946,6 +1033,11 @@ export function codes(c: GameCtx, radio = false) {
       py,
       tour,
       doors,
+      district,
+      rush,
+      wardReadyAt,
+      replayCoupon,
+      vaultClearBonus,
       shift,
       fall,
       repeat,

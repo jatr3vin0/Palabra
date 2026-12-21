@@ -27,7 +27,7 @@ function load(path) {
     .readFileSync("src/quest/" + path + ".ts", "utf8")
     .replace(
       "dbg: () => ({",
-      `fixture:{press,buy,visit,setup,deal,secret:()=>secret},dbg:()=>({`,
+      `fixture:{press,buy,visit,setup,deal,secret:()=>secret,clock:value=>clock=value},dbg:()=>({`,
     );
   const out = {};
   new Function(
@@ -43,6 +43,7 @@ function load(path) {
   return out;
 }
 const { T } = (mods["../spoken"] = load("spoken"));
+const { codeVault, wardOpen } = (mods["./codeVaults"] = load("games/codeVaults"));
 const { codes, grade } = load("games/codes");
 function setup(level = 1, radio = true) {
   const heard = [],
@@ -229,6 +230,73 @@ test("two locks stop the wolf once, seventh guess wins without a free grade", ()
   assert.equal(d().altitude, 1);
   tick(60);
   assert.equal(d().altitude, 2);
+});
+
+test("ten wards have distinct route profiles and timing, with a safe base passage", () => {
+  const layouts = new Set(), rhythms = new Set(), rewards = new Set();
+  for (let level = 1; level <= 10; level++) {
+    const route = codeVault(level);
+    layouts.add(route.rails.join(","));
+    rhythms.add(Array.from({ length: 100 }, (_, i) => Number(wardOpen(level, i * 0.05, 0))).join(""));
+    rewards.add(route.reward);
+    const { c, d, f, tick } = setup(level);
+    const secret = f.secret();
+    const wrong = ["Z", "Q", "X"].find((letter) => !secret.includes(letter));
+    enter(f, secret[0] + wrong.repeat(secret.length - 1));
+    const startCash = d().cash;
+    f.visit(0);
+    tick(100);
+    assert.equal(d().tour, 1);
+    assert.equal(d().cash, startCash + 1);
+    assert.equal(c.lives, 3);
+    assert.equal(c.wrong, 0);
+  }
+  assert.equal(layouts.size, 10);
+  assert.equal(rhythms.size, 10);
+  assert.equal(rewards.size, 10);
+});
+
+test("a green rush earns each real reward and red leaves the same word in play", () => {
+  for (let level = 1; level <= 10; level++) {
+    for (const safe of [false, true]) {
+      const { c, d, f, heard, tick } = setup(level);
+      const secret = f.secret();
+      const wrong = ["Z", "Q", "X"].find((letter) => !secret.includes(letter));
+      enter(f, secret[0] + wrong.repeat(secret.length - 1));
+      const before = d().cash;
+      f.visit(0);
+      const time = Array.from({ length: 100 }, (_, i) => i * 0.05)
+        .find((clock) => wardOpen(level, clock, 0) === safe);
+      assert.notEqual(time, undefined);
+      f.clock(time);
+      f.buy(3);
+      assert.equal(d().rush, safe ? 1 : -1);
+      f.buy(3);
+      tick(100);
+      assert.equal(d().tour, 1);
+      assert.equal(c.progress, 0);
+      assert.equal(c.wrong, 0);
+      assert.equal(c.lives, safe || level < 8 ? 3 : 2);
+      assert.equal(f.secret(), secret);
+      if (!safe) {
+        assert.equal(d().cash, before + Number(level >= 8));
+        continue;
+      }
+      if (level === 3) {
+        assert(d().replayCoupon);
+        f.buy(1);
+        assert(!d().replayCoupon && c.assisted && heard.length > 0);
+        assert.equal(d().cash, before + 1);
+      } else if (level === 4) assert.equal(d().trap, "");
+      else if ([5,8,10].includes(level)) assert(d().ward);
+      else if (level === 6) assert.equal(d().wolf, 0);
+      else if (level === 7) assert(c.assisted && d().clue.startsWith("·" + secret[1]));
+      else if (level === 9) assert.equal(d().vaultClearBonus, 2);
+      if (level === 10) assert.equal(d().wolf, 0);
+      if (level === 1 || level === 2 || level === 8)
+        assert.equal(d().cash, before + (level === 2 ? 3 : 2));
+    }
+  }
 });
 test("daily loss and revealed-word retry cannot award first-guess gold", () => {
   medals.clear();

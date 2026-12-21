@@ -328,3 +328,5 @@ Conecta now uses the full spelling width in every town. The 9×9 finale has eigh
 The [historical closeout](REVIEW-A-GAMES-REPORT.md) records all 28 tracked implementation items. The [pilgrimage audit](PILGRIMAGE-BOSSES.md) records the new guardian attack and shape tests. Physical phone play, voice listening and the owner's acceptance remain open.
 
 The canvas uses cached paints for tile highlights, explosion glows and reward ribbons. The mobile projection reuses the aspect calculation within a drawing state. See the [rendering audit](REVIEW-A-GAMES-REPORT.md) for measured coverage and remaining device checks.
+
+Clave de colores has ten keyed routes with distinct ward rhythms and rewards. Green letter positions open safe passages. Timing a second tap on gold earns a perk. Red costs a coin or heart while the Spanish word remains in play. The next layout review starts with El Ahorcado Amable.

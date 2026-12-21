@@ -46,7 +46,7 @@ async function scenario({ level, mode }) {
   const box = canvas.getBoundingClientRect();
   canvas.setPointerCapture = () => {};
   function snap(id) {
-    if (![1, 6, 10].includes(level) || shots[id]) return;
+    if ((!["rush", "wardHit"].includes(mode) && ![1, 6, 10].includes(level)) || shots[id]) return;
     g.setTransform(e.scale * e.dpr, 0, 0, e.scale * e.dpr, 0, 0);
     s.draw(g);
     shots[id] = canvas.toDataURL("image/jpeg", 0.87).split(",")[1];
@@ -137,6 +137,24 @@ async function scenario({ level, mode }) {
     until(() => d().tour === 1, 240);
     check(d().cash === cash + 1, "door arrived");
     snap("paid");
+  } else if (mode === "rush" || mode === "wardHit") {
+    enter(initial[0] + missing[0].repeat(initial.length - 1));
+    const cash = d().cash;
+    const open = mode === "rush";
+    const lives = c.lives;
+    // Delay selecting the green door until the local ward is in the
+    // desired state. The first press queues travel and the second risks it.
+    until(() => d().wardReadyAt(0) === open, 260);
+    tap(653, 566);
+    check(d().gate === 0, "green door queued");
+    snap("ward");
+    tap(653, 566);
+    check(d().rush === (open ? 1 : -1), "second press checks the ward");
+    until(() => d().tour === 1, 240);
+    check(!c.progress && !c.wrong && secret() === initial, "ward keeps the word in play");
+    check(c.lives === lives - Number(!open && level >= 8), "ward life consequence");
+    if (!open) check(d().cash === cash + Number(level >= 8), "ward coin consequence");
+    snap("arrival");
   } else if (mode === "snare") {
     enter(initial.slice(0, 2) + missing[0].repeat(initial.length - 2));
     check(d().run === 2 && d().wolf === 1, "earn two keys");
@@ -221,13 +239,15 @@ async function scenario({ level, mode }) {
     const b = await lib.launch();
     try {
       const p = await b.newPage({
-          viewport: { width: 390, height: 844 },
+          viewport: process.env.WIDE
+            ? { width: 844, height: 390 }
+            : { width: 390, height: 844 },
           isMobile: true,
           hasTouch: true,
         }),
         errors = [];
       p.on("pageerror", (e) => errors.push(e.message));
-      await p.goto("http://127.0.0.1:8123/");
+      await p.goto(process.env.QUEST_URL || "http://127.0.0.1:8123/");
       await p.waitForFunction(() => window.__quest);
       await p.evaluate(() => {
         __quest.closeAll();
@@ -235,7 +255,7 @@ async function scenario({ level, mode }) {
         Object.assign(__quest.save(), { stage: 2, gender: "boy" });
       });
       for (const mode of (
-        process.env.MODES || "edit,door,retry,trap,tower,snare,dailyLoss"
+        process.env.MODES || "edit,door,retry,trap,tower,snare,dailyLoss,rush,wardHit"
       ).split(",")) {
         for (let level = 1; level <= 10; level++) {
           const { shots, ...result } = await p.evaluate(scenario, {

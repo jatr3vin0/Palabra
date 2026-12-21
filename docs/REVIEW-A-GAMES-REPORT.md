@@ -1609,3 +1609,11 @@ Tile bevels and award effects now reuse their canvas gradients. Rotation and tra
 The transform fixture compared rotated draws at three aspect ratios and matched every pixel in Chromium and WebKit. Four full-scene comparisons captured failure feedback in Cápsulas and overlapping bursts in Bloques. Two screenshots were pixel-identical and two differed by one pixel each. Each of the 55 final boss encounters reached phase three in landscape WebKit. All 660 frame intervals sampled there were at or below 20 ms. This audit measures shared paint work and short browser frame samples. Sustained frame rate and touch responsiveness on an iPhone remain open.
 
 Use the frame-budget audit with MODE=paint to count allocations from the canvas APIs. The default mode measures animation-frame intervals during play. PROFILE=landscape selects phone-sized WebKit. Use PHASE=final LEVELS=10 to sample the third phase of each final boss. [Frame-budget audit](../scripts/qa/audit-frame-budget.cjs)
+
+### Clave de colores · ten distinct vaults · 21 December
+
+Green letter positions open keyed passages along different courses. The first tap sends the pilgrim through safely and pays the original door coin. While the pilgrim is moving, tapping the same door or the door control on gold earns that vault's reward. A red rush costs a coin in the first seven vaults and a heart in the last three. The spelling and its progress stay in play. Each vault has its own route profile, architecture and ward rhythm. The rewards change from coin caches to a free recording replay, trap clearance, a ward, a wolf setback, a new letter clue and a clear bonus.
+
+The stable keyboard, deduction colors, same-word retries, seven daily seals and the existing guardian remain. They retain the rules needed to read and complete a Spanish deduction puzzle. The replay and revealed-letter perks mark the attempt assisted. There are no new spoken lines.
+
+The model checked safe travel, green and red rushes, all ten reward branches, and preservation of the same Spanish target through ward mistakes. Chromium and WebKit passed 180 portrait interaction checks and 40 landscape rush checks. Three stage profiles covered the ten normal levels in both browser configurations, including a restricted word pack and use of a Super. Physical touch timing and difficulty remain open.

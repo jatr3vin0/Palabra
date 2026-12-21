@@ -15,6 +15,8 @@ Each row refers to the batch size and original item number in the owner’s thre
 | 320 | 7 | Core found | A spoken warning and a visible marked letter precede a penalty for reuse. A previous win grants protection against one trap. |
 | 320 | 8 | Partial | The daily chest awards one of seven rotating illustrated seals. One or two guesses earn gold, three or four silver, then bronze. A lost race keeps its spent guesses through the retry. The local seven-day display retains the best tier per UTC day. New sessions can try for a better tier. |
 
+The ten-level vault pass keeps the green letter doors and adds a timed decision during each crossing. The first tap queues the safe route. A second tap while the ward is gold earns the local perk. A second tap while it is red costs a hint coin on levels 1–7 or one heart on levels 8–10. The mistake does not grade the word. The local perks include a free Spanish replay, a new letter clue, a wolf setback and a banked clear bonus. The existing end-of-race check still grades the full spelling.
+
 ## El Ahorcado Amable · `ahorcado`
 
 | Batch | Item | Initial finding | Current behavior and limits |
