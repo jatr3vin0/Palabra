@@ -1430,9 +1430,17 @@ A four-wave fixture followed by a second drop previously played only one of the 
 
 The first 60 campaigns included one level-ten landscape loss at 18/18 Spanish credits, before the guardian began. All 120 follow-up campaigns cleared, including three full replays of the original seed and settings. The initial loss remains in the evidence, with its cause unconfirmed. These runs did not use a physical phone.
 
+## Comando · escort warnings and threat bearing
+
+Rescued scouts, carriers and gunners identify off-screen patrols, aircraft and crate ambushes. The ally points at the actual source with a glowing arrow that follows it into the playfield. Aircraft now descend into view and rear attackers enter from the left. Shots can intercept the rear attacker at its current position. Retreating couriers do not trigger warnings.
+
+The cue uses the existing “¡A la izquierda!”, “¡A la derecha!” or “¡Arriba!” recording. Lesson prompts retain priority and stale cues expire when their threat is gone. The first timing test found that a valid warning could expire as its ally left. The final version follows the threat's lifetime after the request. No new spoken lines.
+
+The physics suite covers the three directions on all ten levels, all ally roles, aerial entry, rear interception and cancellation at the fortress. Chromium and WebKit passed 180 interaction checks including actual rescues in portrait and landscape. Twelve browser replays confirmed complete directional recordings while the scene advanced. Both browsers also completed a landscape playback check from the standalone preview. All 60 campaigns cleared with 648 Spanish credits and zero wrong grades. The standard bot finished 7/7 with three lives in 72 seconds and printed no page errors. The browser checks did not use a physical phone.
+
 ### Remaining historical upgrades · 21 December
 
-The closeout started with 28 partial implementation items. The changes above resolve 14 implementation items, counting equivalent requests under both original list numbers. Fourteen remain. Pronunciation, timing acceptance and the final 55-game regression still apply to the updated collection.
+The closeout started with 28 partial implementation items. The changes above resolve 16 implementation items, counting equivalent requests under both original list numbers. Twelve remain. Pronunciation, timing acceptance and the final 55-game regression still apply to the updated collection.
 
 | Game | Partial items outstanding | Work outstanding |
 | --- | ---: | --- |
@@ -1443,7 +1451,6 @@ The closeout started with 28 partial implementation items. The changes above res
 | Bloques | 2 | A signature technique for every piece and directional treasure excavation clues |
 | Píldoras | 1 | Virus movement independent of capsule placement |
 | Gemas | 1 | Crash call reliably begins before a fast landing |
-| Comando | 2 | Rescued allies warn of off-screen threats and point to the actual threat bearing |
 
 Frases microphone recognition, Parejas sharing and Conecta multitouch are separate physical-phone checks. The Bandejas wrong-delivery life penalty follows the explicit learning contract and remains a recorded conflict with the earlier suggestion.
 

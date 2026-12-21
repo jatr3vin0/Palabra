@@ -19,7 +19,7 @@ function load(file) {
       .readFileSync("src/quest/" + file + ".ts", "utf8")
       .replace(
         "dbg: () => ({",
-        "fixture:()=>({P,equip,strike,cooldown:s=>{cool=s},board,reward,damage,shoot,leap,grenade,bullets,goZone,startBoss,escape,deploy:z=>{distance=z;},approach:(k,x)=>{sentry=x;drone=k;windup=0;cover=0},place:x=>{lootX=x},grant:n=>{unlocked=15;chosen=n},protect:v=>{P.inv=v},raise:()=>{airRaid=2;bird=380},stealth:()=>{stealth=true}}),dbg:()=>({",
+        "fixture:()=>({P,equip,strike,cooldown:s=>{cool=s},board,reward,damage,shoot,leap,grenade,bullets,goZone,startBoss,escape,deploy:z=>{distance=z;},approach:(k,x)=>{sentry=x;drone=k;windup=0;cover=0},rear:()=>{scenery=3;cache=1;prop=650;destroyProp()},place:x=>{lootX=x},grant:n=>{unlocked=15;chosen=n},protect:v=>{P.inv=v},raise:()=>{airRaid=2;bird=380},stealth:()=>{stealth=true}}),dbg:()=>({",
       ),
     {
       compilerOptions: {
@@ -41,9 +41,12 @@ const { comando } = load("games/comando");
 function start(level = 1) {
   const held = new Set(),
     heard = [],
+    pending = [],
     words = ["sol", "mar", "río", "luna"].map((es, id) => ({ id, es }));
   const c = {
     level,
+    W: 720,
+    H: 1000,
     t: 0,
     extraCoins: 0,
     lives: 3,
@@ -52,7 +55,10 @@ function start(level = 1) {
     progress: 0,
     speed: 1,
     held: (d) => held.has(d),
-    say: (t) => heard.push(t),
+    say: (text, played, valid) => {
+      heard.push(text);
+      if (played && valid) pending.push({ text, valid });
+    },
     sfx: noop,
     fx: new Proxy({}, { get: () => noop }),
     round: () => ({ mode: "w2p", target: words[0], options: words }),
@@ -80,7 +86,7 @@ function start(level = 1) {
       scene.update(1 / 60);
     }
   }
-  return { step, c, d, scene, held, heard, ...scene.fixture() };
+  return { step, c, d, scene, held, heard, pending, ...scene.fixture() };
 }
 function test(label, body) {
   body();
@@ -378,4 +384,86 @@ test("A missed eruption and a shot into a closed core cannot award the fight", (
   step(23);
   assert.equal(d().modules[2], core);
   assert.ok(!d().fin);
+});
+
+test("Rescued travelers warn from the true patrol, air and rear bearings on all ten levels", () => {
+  for (let level = 1; level <= 10; level++) {
+    const patrol = start(level);
+    patrol.approach(0, 890);
+    patrol.step();
+    assert.equal(patrol.d().scout, "");
+    patrol.reward(true);
+    patrol.step();
+    let a = patrol.d();
+    assert.equal(a.scout, "patrol");
+    assert(a.scoutX > 720 && a.scoutX === a.sentry && a.scoutX > a.escortX);
+    assert.equal(a.scoutCall, "¡A la derecha!");
+    patrol.step(23);
+    assert(patrol.d().scoutX < a.scoutX);
+    assert.equal(
+      patrol.pending.filter((x) => x.text === "¡A la derecha!").length,
+      1,
+    );
+    assert(patrol.pending[0].valid());
+    patrol.startBoss();
+    assert(!patrol.pending[0].valid());
+
+    const courier = start(level);
+    courier.reward(true);
+    courier.approach(5, 866);
+    courier.step(24);
+    assert.equal(courier.d().scout, "");
+    assert.equal(courier.pending.length, 0);
+
+    const overhead = start(level);
+    overhead.reward(true);
+    overhead.approach(3, 607);
+    overhead.step();
+    a = overhead.d();
+    assert.equal(a.scout, "air");
+    assert(a.scoutY < 0 && a.scoutY === a.birdY && a.scoutX === a.bird);
+    assert.equal(a.scoutCall, "¡Arriba!");
+    overhead.step(37);
+    assert(overhead.d().scoutY > 100);
+    assert.equal(
+      overhead.pending.filter((x) => x.text === "¡Arriba!").length,
+      1,
+    );
+
+    const rear = start(level);
+    rear.reward(true);
+    rear.rear();
+    rear.approach(0, 875);
+    rear.step();
+    a = rear.d();
+    assert.equal(a.scout, "rear");
+    assert(a.scoutX < 0 && a.scoutX === a.ambushX && a.scoutX < a.escortX);
+    assert.equal(a.scoutCall, "¡A la izquierda!");
+    rear.step(75);
+    assert(rear.d().scoutX > 0);
+    rear.equip(0);
+    rear.shoot({ x: rear.d().ambushX, y: 774 });
+    rear.step(12);
+    assert(!rear.d().ambush);
+    assert.notEqual(rear.d().scout, "rear");
+    assert(!rear.pending.find((x) => x.text === "¡A la izquierda!").valid());
+
+    for (const run of [patrol, courier, overhead, rear]) {
+      assert.equal(run.c.wrong, 0);
+      assert.equal(run.c.progress, 0);
+    }
+
+    for (const ally of [2, 3]) {
+      const traveler = start(level);
+      for (let rescued = 0; rescued < ally; rescued++) {
+        traveler.place(505);
+        traveler.reward(true);
+      }
+      traveler.approach(0, 880);
+      traveler.step();
+      assert.equal(traveler.d().ally, ally);
+      assert.equal(traveler.d().scout, "patrol");
+      assert(traveler.pending.some((x) => x.text === "¡A la derecha!"));
+    }
+  }
 });

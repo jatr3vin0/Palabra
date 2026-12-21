@@ -67,6 +67,11 @@ const zoneTips = [
   "↑ ascensor",
 ];
 const tint = ["#ffe884", "#88fdff", "#ffae3a", "#f371ff", "#ff6524"];
+const scoutColor = "#ffba63";
+const rearThreat = 1,
+  airThreat = 2,
+  patrolThreat = 4;
+type ScoutThreat = "" | "patrol" | "air" | "rear";
 type Robot = {
   w: Word;
   x: number;
@@ -150,6 +155,13 @@ export const comando: GameDef = mission({
       raid = 0,
       route = 0,
       bonus = 0;
+    let scout: ScoutThreat = "",
+      scoutX = 0,
+      scoutY = 0,
+      scoutCall = "",
+      spotted = 0,
+      reported = 0;
+    const threats = [0, 0, 0];
     let ammo = 0,
       gun = 0,
       cool = 0,
@@ -250,11 +262,11 @@ export const comando: GameDef = mission({
         voiceTime = quietVoice + 0.02;
       }
     }
-    function warn(text: string) {
+    function warn(text: string, spoken = true) {
       alarm = text;
       alarmTime = elapsed;
       callTime = 1.9;
-      announce(text, true);
+      if (spoken) announce(text, true);
       ctx.sfx("tick");
     }
     function react(text: string) {
@@ -265,6 +277,74 @@ export const comando: GameDef = mission({
         fast = text;
       }
       alarm = "";
+    }
+    function escortX() {
+      return Math.min(
+        ctx.W - 70,
+        P.x + 107 + (5.4 - escort) * (ally === 3 ? 4 : 73),
+      );
+    }
+    function ambushX() {
+      return 56 - 172 * clamp((ambush - 1.8) / 1.2, 0, 1);
+    }
+    function scoutThreat() {
+      // Once spotted off-screen, track the same source until its attack,
+      // interception or exit. A fleeing courier does not threaten the player.
+      const scouting = escort > 0 && !boss && !fin;
+      if (scouting) {
+        if (ambush > 0 && ambushX() < 0) spotted |= rearThreat;
+        if (airRaid > 0 && birdY < 0) spotted |= airThreat;
+        if (drone !== 5 && sentry > ctx.W && sentry < ctx.W + 210)
+          spotted |= patrolThreat;
+      }
+      const mark = !scouting
+        ? 0
+        : ambush > 0 && spotted & rearThreat
+          ? rearThreat
+          : airRaid > 0.45 && spotted & airThreat
+            ? airThreat
+            : sentry > 575 && spotted & patrolThreat
+              ? patrolThreat
+              : 0;
+      scout =
+        mark === rearThreat
+          ? "rear"
+          : mark === airThreat
+            ? "air"
+            : mark === patrolThreat
+              ? "patrol"
+              : "";
+      if (!scout) return;
+      scoutX = scout === "rear" ? ambushX() : scout === "air" ? bird : sentry;
+      scoutY = scout === "rear" ? 774 : scout === "air" ? birdY : 825;
+      const dx = scoutX - P.x,
+        dy = scoutY - (P.y - 52);
+      scoutCall =
+        dy < -Math.abs(dx) ? T.jetUp : dx < 0 ? T.colTiltL : T.colTiltR;
+      if (reported & mark) return;
+      reported |= mark;
+      const slot = mark === rearThreat ? 0 : mark === airThreat ? 1 : 2;
+      const incident = threats[slot];
+      (
+        ctx.say as (
+          text: string,
+          played: () => void,
+          valid: () => boolean,
+        ) => void
+      )(
+        scoutCall,
+        () => {},
+        () =>
+          threats[slot] === incident &&
+          !boss &&
+          !ctx.over &&
+          (mark === rearThreat
+            ? ambush > 0
+            : mark === airThreat
+              ? airRaid > 0.45
+              : sentry > 575),
+      );
+      ctx.sfx("tick");
     }
     function spawn() {
       if (ctx.over || ctx.progress >= ctx.goal || boss) return;
@@ -524,7 +604,10 @@ export const comando: GameDef = mission({
           announce(foods[Math.min(2, food - 1)]);
         } else {
           ambush = 3;
-          warn(T.cmBehind);
+          spotted &= ~rearThreat;
+          reported &= ~rearThreat;
+          threats[0]++;
+          warn(T.cmBehind, escort <= 0);
         }
       }
       prop = -100;
@@ -798,7 +881,12 @@ export const comando: GameDef = mission({
           b.ttl = 0;
           continue;
         }
-        if (!b.lock && ambush > 0 && b.x < 95 && Math.abs(b.y - 774) < 65) {
+        if (
+          !b.lock &&
+          ambush > 0 &&
+          Math.abs(b.x - ambushX()) < 45 &&
+          Math.abs(b.y - 774) < 65
+        ) {
           b.ttl = 0;
           ambush = 0;
           hit++;
@@ -1126,6 +1214,9 @@ export const comando: GameDef = mission({
     function enemies(dt: number) {
       if (sentry < -50 || (drone === 5 && windup && sentry > 800)) {
         sentry = 890;
+        spotted &= ~patrolThreat;
+        reported &= ~patrolThreat;
+        threats[2]++;
         drone = (drone + 1) % 6;
         cover = drone === 0 ? 2 : 0;
         windup = 0;
@@ -1138,7 +1229,8 @@ export const comando: GameDef = mission({
             ? -152
             : 111 + rank * 11);
       if (airRaid > 0) {
-        birdY = 454 + 24 * Math.sin(elapsed * 4);
+        const entry = clamp((3.5 - airRaid) / 0.9, 0, 1);
+        birdY = -80 + entry * (534 + 24 * Math.sin(elapsed * 4));
         bird = 313 + 78 * Math.cos(elapsed * 1.8);
         if ((airRaid -= dt) <= 0) {
           mortar = 1.5;
@@ -1159,8 +1251,12 @@ export const comando: GameDef = mission({
         if (drone === 4) mortar = 1.65;
         if (drone === 3) {
           bird = 352;
+          birdY = -80;
           airRaid = 3.5;
-          warn(T.jetUp);
+          spotted &= ~airThreat;
+          reported &= ~airThreat;
+          threats[1]++;
+          warn(T.jetUp, escort <= 0);
         }
         if (drone === 0) cover = 2;
       }
@@ -1372,6 +1468,7 @@ export const comando: GameDef = mission({
             e.delay = 0.8;
           }
         }
+        scoutThreat();
       },
       draw(g) {
         const t = ctx.t;
@@ -1747,13 +1844,46 @@ export const comando: GameDef = mission({
             txt(g, T.cmTreasure, lootX, 808, gold);
           }
           if (escort > 0) {
-            const a = P.x + 107 + (5.4 - escort) * (ally === 3 ? 4 : 73);
+            const a = escortX();
             runner(g, a, ground, t, "#58ffc5");
             if (ally === 2 && collect > 0)
               slab(g, a - 35, ground - 132, 70, 39, "#d2813b");
             if (ally === 3 && guard > 0) {
               line(g, a, ground - 56, a + 79, ground - 73, "#21273c", 17);
               ring(g, a, ground - 36, 57, "#7bffde");
+            }
+            if (scout && fallen <= 0) {
+              const y = ground - 88,
+                dx = scoutX - a,
+                dy = scoutY - y,
+                scale = 56 / (Math.hypot(dx, dy) || 1),
+                vx = dx * scale,
+                vy = dy * scale,
+                tipX = a + vx,
+                tipY = y + vy;
+              ring(g, a, y, 36 + 7 * Math.sin(t * 11), scoutColor);
+              line(g, a, y, tipX, tipY, scoutColor, 9);
+              line(
+                g,
+                tipX,
+                tipY,
+                tipX - vx * 0.38 - vy * 0.24,
+                tipY - vy * 0.38 + vx * 0.24,
+                scoutColor,
+                8,
+              );
+              line(
+                g,
+                tipX,
+                tipY,
+                tipX - vx * 0.38 + vy * 0.24,
+                tipY - vy * 0.38 - vx * 0.24,
+                scoutColor,
+                8,
+              );
+              const labelX = clamp(a, 116, ctx.W - 116);
+              slab(g, labelX - 107, y - 112, 214, 43, "#391e1aee", 12);
+              txt(g, scoutCall, labelX, y - 90, gold);
             }
           }
           if (rackX > 0) {
@@ -1808,8 +1938,7 @@ export const comando: GameDef = mission({
             oval(g, aimX, 866 - mortar * 301, 15, 33, "#fd6337");
           }
           if (ambush > 0) {
-            runner(g, 56, 816, t, "#ca3a36");
-            txt(g, "←", 60, 708, gold);
+            runner(g, ambushX(), 816, t, "#ca3a36");
           }
           if (bolt > 0) oval(g, bolt, boltY, 16, 11, "#ff5026");
         }
@@ -2197,6 +2326,12 @@ export const comando: GameDef = mission({
         stops,
         ally,
         escort,
+        scout,
+        scoutX,
+        scoutY,
+        scoutCall,
+        escortX: escortX(),
+        ambushX: ambushX(),
         rescues,
         rescueDrop,
         food,

@@ -360,7 +360,7 @@ Each row refers to the batch size and original item number in the owner’s thre
 | Batch | Item | Initial finding | Current behavior and limits |
 | --- | --- | --- | --- |
 | 225 | 1 | Core found | Forward travel and banner checkpoints cross jungle, bridge, raft, waterfall, train and fortress. Horizontal movement is local. The old village backdrop is folded into the crossing. |
-| 225 | 2 | Core found | Free a traveler with a cage shot or an upper jump. They move forward as a scout, crate carrier or gunner. Rescue grants ammunition, armor, points and a grenade type. |
+| 225 | 2 | Core found | Free a traveler with a cage shot or an upper jump. Scouts, carriers and gunners warn of off-screen threats. Their arrows track the actual patrol, aircraft or rear attacker. Rescue grants ammunition, armor, points and a grenade type. |
 | 225 | 3 | Core found | Four Spanish weapon and ammo calls. Empty weapons return to the infinite pistol. Cage labels preview the weapon. A carrier also drops a separate launcher crate. |
 | 225 | 4 | Partial | An armored tank enters on the crossing. It blocks frontal hits. Health bars, sparks and smoke lead to a timed jump to eject or an explosion. |
 | 225 | 5 | Core found | Four scenery targets include fuel, demolition, ice and supply crates. The crates alternate between food and a rear ambush. The supply stall has a striped awning. |
@@ -375,7 +375,7 @@ Each row refers to the batch size and original item number in the owner’s thre
 | 225 | 14 | Partial | Rescues restore two armor segments. A successful Spanish streak repairs armor. Damage changes the displayed condition and call. |
 | 225 | 15 | Partial | Rank uses rescue count, destruction, accuracy, time and escape misses. The report includes the quickest reaction to a call or a target. |
 | 150 | 1 | Partial | Terrain changes are distance based. Warnings precede the bridge, river, climb and train. The hanging route is optional and the player may fly past. |
-| 150 | 2 | Partial | Scouts disarm traps, carriers deliver launchers and mounted gunners intercept patrols and can lose protection. Three uninterrupted opening rescues unlock an aircraft. |
+| 150 | 2 | Partial | Scouts disarm traps, carriers deliver launchers and mounted gunners intercept patrols and can lose protection. Each ally calls out an incoming threat's direction in Spanish, while the arrow follows its position. Three uninterrupted opening rescues unlock an aircraft. |
 | 150 | 3 | Partial | Recoil can lift the runner and flame melts the crossing or ignites fuel. Rocket lock stops at 0.34 seconds and clears on a weapon change, boarding or a broken boss module. Gunfire and grenades cancel stealth. |
 | 150 | 4 | Partial | Tank, aircraft and sub have different handling, armor limits and repair pickups. Torpedoes travel on an arc. Escape from a burning vehicle before the timer expires. |
 | 150 | 5 | Partial | Fuel forces a lower route while clearing the immediate threat. Dynamite creates a ramp and a broken dam floods ground enemies. Reading hazards guides optional shots. |

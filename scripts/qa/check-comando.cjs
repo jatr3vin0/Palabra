@@ -2,7 +2,7 @@
 const { chromium, webkit } = require("playwright"),
   assert = require("node:assert/strict"),
   fs = require("node:fs");
-async function scenario({ level, mode }) {
+async function scenario({ level, mode, audio }) {
   const q = window.__quest,
     e = q.engine,
     canvas = e.canvas,
@@ -16,9 +16,17 @@ async function scenario({ level, mode }) {
     shots = {},
     heard = [],
     say = c.say.bind(c);
-  c.say = (t) => {
+  const played = (window.scoutPlayed = []);
+  c.say = (t, ...args) => {
     heard.push(t);
-    say(t);
+    if (audio && typeof args[0] === "function") {
+      const done = args[0];
+      args[0] = () => {
+        played.push(t);
+        done();
+      };
+    }
+    say(t, ...args);
   };
   const check = (b, msg) => {
     if (!b)
@@ -39,7 +47,11 @@ async function scenario({ level, mode }) {
   const box = canvas.getBoundingClientRect();
   canvas.setPointerCapture = () => {};
   function snap(id) {
-    if (![1, 6, 10].includes(level) || shots[id]) return;
+    if (
+      (![1, 6, 10].includes(level) && !mode.startsWith("scout-")) ||
+      shots[id]
+    )
+      return;
     g.setTransform(e.scale * e.dpr, 0, 0, e.scale * e.dpr, 0, 0);
     s.draw(g);
     shots[id] = canvas.toDataURL("image/jpeg", 0.87).split(",")[1];
@@ -57,6 +69,14 @@ async function scenario({ level, mode }) {
       tick(3);
     }
     check(fn(), "timeout");
+  }
+  async function scoutStep(frames) {
+    tick(frames);
+    if (audio) await new Promise((r) => setTimeout(r, (frames * 1000) / 60));
+  }
+  async function waitScout(fn, frames) {
+    for (let i = 0; i < frames && !fn(); i += 3) await scoutStep(3);
+    check(fn(), "scout timeout");
   }
   function fire(type, x, y, id = 1) {
     const clientX = box.x + (x * box.width) / 720,
@@ -158,6 +178,94 @@ async function scenario({ level, mode }) {
     until(() => d().bomb < 0, 140);
     tap(360, 357);
     check(d().chosen === 0, "normal");
+  } else if (mode === "scout-rear") {
+    for (let t = 0; t < 3600 && !c.over && d().scout !== "rear"; t += 3) {
+      const a = d();
+      key("ArrowRight", a.zone === 2 && a.vehicle === 0 && a.x < a.raft - 29);
+      key("ArrowLeft", a.zone === 2 && a.vehicle === 0 && a.x > a.raft + 29);
+      if (a.zone === 4 && (a.distance - 2730) % 260 > 149)
+        press(
+          Math.floor((a.distance - 2730) / 260) % 2 ? "ArrowDown" : "ArrowUp",
+        );
+      else if (
+        a.eject > 0 ||
+        (!a.vy &&
+          ((a.mortar > 0 && a.mortar < 0.37) ||
+            (a.bolt > a.x && a.bolt < a.x + 136) ||
+            a.robots.some(
+              (r) =>
+                !r.dead &&
+                r.delay <= 0 &&
+                r.x > a.x &&
+                r.x < a.x + 100 &&
+                r.y > 788,
+            )))
+      )
+        press("ArrowUp");
+      if (!a.lock && !a.bullets.length) {
+        if (
+          a.escort < 0.5 &&
+          a.lootX > Math.max(210, a.x + 45) &&
+          a.lootX < 630 &&
+          a.forced <= 0
+        )
+          tap(a.lootX, 708);
+        else if (
+          a.prop > Math.max(255, a.x + 52) &&
+          a.prop < 668 &&
+          (a.scenery !== 3 || a.broken === 0 || a.escort > 1.5)
+        )
+          tap(a.prop, 481);
+      }
+      await scoutStep(3);
+    }
+    key("ArrowLeft", false);
+    key("ArrowRight", false);
+    const a = d();
+    check(
+      a.scout === "rear" &&
+        a.scoutCall === "¡A la izquierda!" &&
+        a.scoutX < 0 &&
+        a.scoutX === a.ambushX,
+      "off-screen crate ambush",
+    );
+    snap("rear");
+    check(!c.wrong && !c.progress, "rear warning never grades an answer");
+  } else if (mode === "scout" || mode === "scout-air") {
+    const air = mode === "scout-air";
+    await scoutStep(32);
+    check(!d().scout, "no warning before the rescue");
+    tap(d().lootX, 708);
+    await waitScout(() => d().rescues === 1, 110);
+    await waitScout(
+      () =>
+        air
+          ? d().scout === "air" && d().scoutY < 0
+          : d().scout === "patrol" && d().scoutX > 720,
+      390,
+    );
+    const initial = d();
+    check(
+      air
+        ? initial.scoutCall === "¡Arriba!" && initial.scoutY === initial.birdY
+        : initial.scoutCall === "¡A la derecha!" &&
+            initial.scoutX === initial.sentry &&
+            initial.scoutX > initial.escortX,
+      "off-screen bearing",
+    );
+    snap("scout");
+    await scoutStep(18);
+    check(
+      air
+        ? d().scoutY > initial.scoutY && d().scoutY === d().birdY
+        : d().scoutX < initial.scoutX && d().scoutX === d().sentry,
+      "tracking",
+    );
+    check(
+      heard.filter((word) => word === initial.scoutCall).length === 1,
+      "one warning for this threat",
+    );
+    check(!c.wrong && !c.progress, "warning never grades an answer");
   } else if (mode === "treasure") {
     until(() => d().route !== 0, 500);
     check(
@@ -271,6 +379,7 @@ async function scenario({ level, mode }) {
     snap("rank");
   }
   const a = d();
+  if (audio) window.scoutTimer = setInterval(() => tick(1), 1000 / 60);
   return {
     shots,
     heard,
@@ -292,14 +401,22 @@ async function scenario({ level, mode }) {
     const b = await lib.launch();
     try {
       const p = await b.newPage({
-          viewport: { width: 390, height: 844 },
+          viewport: process.env.WIDE
+            ? { width: 844, height: 390 }
+            : { width: 390, height: 844 },
           isMobile: true,
           hasTouch: true,
         }),
         errors = [];
       p.on("pageerror", (e) => errors.push(e.message));
-      await p.goto("http://127.0.0.1:8123/");
+      await p.goto(process.env.PLAY_URL || "http://127.0.0.1:8123/");
       await p.waitForFunction(() => window.__quest);
+      const audio = !!process.env.SCOUT_AUDIO;
+      if (audio) {
+        await p.waitForFunction(() => __quest.hasClip("¡A la derecha!"));
+        if (process.env.PLAY_URL) await p.tap("#play");
+        else await p.tap("canvas", { force: true });
+      }
       await p.evaluate(() => {
         __quest.closeAll();
         cancelAnimationFrame(__quest.engine.raf);
@@ -308,11 +425,32 @@ async function scenario({ level, mode }) {
       for (const mode of (
         process.env.MODES || "retry,terrain,rescue,treasure,aim,run,fail"
       ).split(",")) {
-        for (let level = 1; level <= 10; level++) {
+        const levels = (process.env.LEVELS || "1,2,3,4,5,6,7,8,9,10")
+          .split(",")
+          .map(Number);
+        for (const level of levels) {
           const { shots, ...result } = await p.evaluate(scenario, {
             level,
             mode,
+            audio,
           });
+          if (audio) {
+            const cue =
+              mode === "scout-air"
+                ? "¡Arriba!"
+                : mode === "scout-rear"
+                  ? "¡A la izquierda!"
+                  : "¡A la derecha!";
+            await p.waitForFunction(
+              (word) => window.scoutPlayed.includes(word),
+              cue,
+              { timeout: 10000 },
+            );
+            result.played = await p.evaluate(() => {
+              clearInterval(window.scoutTimer);
+              return window.scoutPlayed;
+            });
+          }
           if (process.env.SHOTS)
             for (const [id, data] of Object.entries(shots)) {
               fs.mkdirSync(process.env.SHOTS, { recursive: true });
