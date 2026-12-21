@@ -80,3 +80,7 @@ Campo de pistas | Campo de Precaución | Sembrador de Tropiezos | Remember the f
 Clave de colores | Cámara del Discernimiento | Camaleón de la Mentira | Find gold, avoid its red reflection → Hold the beat until the ring closes → Remember the fading light |  Hit from the right on the first try
 Letras cruzadas | Biblioteca de la Verdad | Censor del Testimonio | Trace the glyphs in order → Follow the right-angle path → Join the two live terminals |  Cross the middle in both directions
 Mesa de estrellas | Firmamento de la Promesa | Relojero de Vanidad | Slide under the falling light → Intercept the orbit → Intercept the rebound |  Bounce up from the left flipper
+
+### Campaign variety check · 21 December
+
+The campaign test checks all 55 routes and their ten standard levels. Each route has ten different landscape assignments and bonus challenges. It also verifies 150 standard guardian names, 55 unique final guardian names and silhouette parameter pairs, 55 unique final attack sequences, and 550 different place and power assignments. These checks cover the campaign definitions. Visual and difficulty acceptance still requires playing the stages.
