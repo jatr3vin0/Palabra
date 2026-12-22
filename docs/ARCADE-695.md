@@ -383,7 +383,7 @@ The campaign has ten layouts and distinct favors earned by physically matching g
 
 | Batch | Item | Initial finding | Current behavior and limits |
 | --- | --- | --- | --- |
-| 225 | 1 | Core found | Forward travel and banner checkpoints cross jungle, bridge, raft, waterfall, train and fortress. Horizontal movement is local. The old village backdrop is folded into the crossing. |
+| 225 | 1 | Core found | Ten routes change checkpoint order timings, the bridge collapse, raft channel and width, wall entry and train obstacle sequence. Forward travel is automatic. Horizontal movement changes the player's position in the current area. |
 | 225 | 2 | Core found | Free a traveler with a cage shot or an upper jump. Scouts, carriers and gunners warn of off-screen threats. Their arrows track the actual patrol, aircraft or rear attacker. Rescue grants ammunition, armor, points and a grenade type. |
 | 225 | 3 | Core found | Four Spanish weapon and ammo calls. Empty weapons return to the infinite pistol. Cage labels preview the weapon. A carrier also drops a separate launcher crate. |
 | 225 | 4 | Partial | An armored tank enters on the crossing. It blocks frontal hits. Health bars, sparks and smoke lead to a timed jump to eject or an explosion. |
@@ -393,7 +393,7 @@ The campaign has ten layouts and distinct favors earned by physically matching g
 | 225 | 8 | Not located | Move close to sweep a short blade automatically. The cerca call, arc, score and coins mark a melee kill. Facing away from a charger is risky. |
 | 225 | 9 | Core found | Thrown grenades arc over cover. Treasure adds two, the last gets a warning, and one rescue unlocks each additional type. |
 | 225 | 10 | Partial | High cages give equipment and allies. Lower chests give food, protection and grenades. These are vertical forks on the same scrolling path. |
-| 225 | 11 | Core found | The bridge falls behind you, the raft oscillates independently, the wall has a shooting ledge and the train needs alternating jumps and ducks. |
+| 225 | 11 | Core found | The bridge falls behind you, the raft moves independently and routes move the wall grip. Train cars use authored patterns of jumps and ducks. Both obstacle timing and spacing change across routes. |
 | 225 | 12 | Core found | Unprotected defeat removes weapons, food chain and momentum. The last zone checkpoint persists. Damage to armor does not consume a life. |
 | 225 | 13 | Core found | Food drops from rescues, crates and the low path award escalating points and coins until death. Three food calls mark the chain. |
 | 225 | 14 | Partial | Rescues restore two armor segments. A successful Spanish streak repairs armor. Damage changes the displayed condition and call. |

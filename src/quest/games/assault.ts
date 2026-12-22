@@ -12,6 +12,7 @@ import { plagueAssault } from "./plagueAssault";
 import { demasAssault } from "./demasAssault";
 import { leviathanAssault } from "./leviathanAssault";
 import { drainAssault } from "./drainAssault";
+import { tyrantAssault } from "./tyrantAssault";
 const { sin, cos } = Math;
 // Telegraph, live time, recovery and radius. Longer casts trade distance
 // for warning instead of simply punishing the same reaction time.
@@ -41,6 +42,7 @@ export function assault(visit: ReturnType<typeof journey>) {
   if (visit.id === "gemas" && visit.slot >= 150) return demasAssault();
   if (visit.id === "burbujas" && visit.slot >= 150) return leviathanAssault();
   if (visit.id === "tuberias" && visit.slot >= 150) return drainAssault();
+  if (visit.id === "comando" && visit.slot >= 150) return tyrantAssault();
   const path = outline(visit),
     final = visit.slot >= 150;
   const face = final ? visit.slot - 150 : visit.family,

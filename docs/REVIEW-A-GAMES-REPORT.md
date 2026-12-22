@@ -2039,3 +2039,19 @@ The model checked correct and wrong initial banks in all ten courses and ran 100
 The final regression passed 1,144 runs across 55 games and 572 levels, including the 550 core levels and 22 additional Aventura stages in both desktop and touch modes. All 110 export rotation sessions preserved the run. Before-and-after captures cover all ten Tuberías openings. Physical phone acceptance, microphone recognition and human pronunciation listening remain open.
 
 The fresh bot finished 6/6 with three hearts in 86 seconds and reported no page errors. On the compiled export, two simultaneous Chromium contacts moved and jumped after rotation. Canceling the contacts cleared the movement. A WebKit touch jumped after rotation. Both resumed the same level-ten session with unchanged vocabulary credit.
+
+### Comando Palabra · ten patrol routes and Capitán Tirano
+
+All 20 baseline campaigns passed. Every campaign used the same fixed checkpoint distances, bridge collapse, ferry and train cadence. The final pilgrimage encounter used generic hazards. Keep the run-and-gun decisions around firing, ducking, jumping, rescuing travelers and budgeting limited weapons. The terrain should change those decisions from mission to mission.
+
+There are now ten patrol routes with separate bridge spans and collapse windows, different river widths and boarding points, moved wall grips and authored train patterns. The silhouettes shift from reeds and quarry faces to viaducts, market roofs and the keep. The first correct robot hit arms a directional cache. A physical shot opens it and visibly pays its local reward, including grenades, armor, weapons, smoke, coins or a fortress key. The last route can restore a life. An optional cache consumes neither a word nor a vocabulary attempt. The existing left and right recordings identify the position. No new spoken lines.
+
+Capitán Tirano fires staggered tracers along two decks, locks bombardment onto a marked area, then sends armored crawlers across opposite tracks. The first cover switch protects the player from tracers. Step out to shoot the exposed slit. The next two phases use the lift and paired terminals. The old route artwork and new attack geometry were captured before and after across the ten missions. The initial level-ten test exposed a switch below the fixed firing deck. It now sits on that deck, and staying behind the switch cannot score a hit.
+
+Both browsers confirmed that remaining in cover preserves armor, standing exposed consumes it, an early slit attempt leaves the boss intact, and using the switch opens a real strike. All 14 earned words survived these checks. Two simultaneous Chromium contacts steered and fired after rotating the standalone preview. Canceling them cleared both controls. WebKit accepted a jump after rotation. The same level session survived both orientation changes. Physical phone acceptance, microphone recognition and human pronunciation remain open.
+
+The 23 physics checks and 224 direct browser scenarios passed, including retry, real supply hits across all ten levels in both orientations, terrain, rescues, aim, escape success and failure, and scout calls. Both call recordings started and played in eight browser samples without overlapping another decoded clip. The exported arcade contained all 2,169 required recordings and retained all 110 rotation sessions while opening 550 core levels in each engine.
+
+The collection sweep completed 1,142 of 1,144 attempts on its first pass. Deletrea level ten ran out of hearts in the final phase after 16/16 words. Defensor level five ran out at 5/6 before its guardian. The matching isolated touch replays cleared both levels. Keep both initial losses in the regression record. All Comando attempts cleared their Spanish goals and the full final encounter, including the final level-ten checks in portrait and landscape.
+
+The fresh bot finished 7/7 with three hearts in 73 seconds and reported no page errors.

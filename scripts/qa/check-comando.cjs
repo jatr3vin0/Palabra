@@ -48,7 +48,7 @@ async function scenario({ level, mode, audio }) {
   canvas.setPointerCapture = () => {};
   function snap(id) {
     if (
-      (![1, 6, 10].includes(level) && !mode.startsWith("scout-")) ||
+      (![1, 6, 10].includes(level) && !mode.startsWith("scout-") && mode !== "armory") ||
       shots[id]
     )
       return;
@@ -141,7 +141,7 @@ async function scenario({ level, mode, audio }) {
     shoot(robot(false));
     until(() => c.wrong);
     check(
-      c.lives === lives - 1 && !c.progress && d().target === word,
+      c.lives === lives - 1 && !c.progress && d().target === word && d().armory <= 0,
       "debit and retain",
     );
     snap("miss");
@@ -149,6 +149,35 @@ async function scenario({ level, mode, audio }) {
     shoot(robot(true));
     until(() => c.progress);
     check(c.progress === 1 && c.wrong === 1, "retry");
+  } else if (mode === "armory") {
+    check(d().armory <= 0 && !d().claimed, "no early supply");
+    if (audio) await waitScout(() => robot(true), 650);
+    else until(() => robot(true));
+    shoot(robot(true));
+    if (audio) await waitScout(() => c.progress === 1, 100);
+    else until(() => c.progress === 1, 100);
+    const a = d();
+    const coins = c.extraCoins, lives = c.lives;
+    const expectNewLife = level === 10 && lives < c.maxLives;
+    check(a.armory > 0 && !a.claimed && a.bullets.length === 0, "named hit readies supply");
+    snap("armed");
+    if (audio) {
+      const bearing = a.armoryX < 360 ? "¡A la izquierda!" : "¡A la derecha!";
+      await waitScout(() => played.includes(bearing), 350);
+    }
+    tap(a.armoryX, a.armoryY);
+    check(!d().claimed, "there must be time for the shot to travel");
+    until(() => d().claimed, 110);
+    const paid = d();
+    check(paid.armory <= 0 && paid.points >= a.points + 900, "impact pays once");
+    check(c.progress === 1 && !c.wrong && c.lives === lives + Number(expectNewLife), "bonus preserves the vocabulary record");
+    check(
+      [paid.grenades > a.grenades, paid.armor === 2, paid.gun === 1, paid.gun === 2,
+       c.extraCoins === coins + 9, paid.gun === 3, paid.gun === 4,
+       paid.smoke > 0 && paid.armor > 0, paid.key, expectNewLife || paid.armor === 2][level - 1],
+      "course reward",
+    );
+    snap("impact");
   } else if (mode === "terrain") {
     tick(32);
     tap(d().prop, 481);
@@ -183,9 +212,9 @@ async function scenario({ level, mode, audio }) {
       const a = d();
       key("ArrowRight", a.zone === 2 && a.vehicle === 0 && a.x < a.raft - 29);
       key("ArrowLeft", a.zone === 2 && a.vehicle === 0 && a.x > a.raft + 29);
-      if (a.zone === 4 && (a.distance - 2730) % 260 > 149)
+      if (a.zone === 4 && a.train > a.barrier - 32)
         press(
-          Math.floor((a.distance - 2730) / 260) % 2 ? "ArrowDown" : "ArrowUp",
+          a.tunnel ? "ArrowDown" : "ArrowUp",
         );
       else if (
         a.eject > 0 ||
@@ -334,9 +363,9 @@ async function scenario({ level, mode, audio }) {
           key("ArrowRight", false);
           key("ArrowLeft", false);
         }
-        if (a.zone === 4 && (a.distance - 2730) % 260 > 149)
+        if (a.zone === 4 && a.train > a.barrier - 32)
           press(
-            Math.floor((a.distance - 2730) / 260) % 2 ? "ArrowDown" : "ArrowUp",
+            a.tunnel ? "ArrowDown" : "ArrowUp",
           );
         if (
           a.eject > 0 ||
@@ -409,6 +438,37 @@ async function scenario({ level, mode, audio }) {
         }),
         errors = [];
       p.on("pageerror", (e) => errors.push(e.message));
+      if (process.env.SCOUT_AUDIO) await p.addInitScript(() => {
+        const decoded = new WeakMap(), sources = new WeakMap();
+        const decode = AudioContext.prototype.decodeAudioData;
+        const start = AudioBufferSourceNode.prototype.start, stop = AudioBufferSourceNode.prototype.stop;
+        window.voiceTimes = [];
+        window.clipHash = (bytes) => {
+          let hash = 2166136261;
+          for (const byte of new Uint8Array(bytes)) hash = Math.imul(hash ^ byte, 16777619);
+          return hash;
+        };
+        AudioContext.prototype.decodeAudioData = function (bytes, ...args) {
+          const hash = clipHash(bytes), promise = decode.call(this, bytes, ...args);
+          promise?.then(buffer => decoded.set(buffer, hash), () => {});
+          return promise;
+        };
+        AudioBufferSourceNode.prototype.start = function (...args) {
+          const hash = decoded.get(this.buffer);
+          if (hash !== undefined) {
+            const start = this.context.currentTime;
+            const sound = { hash, start, end: start + this.buffer.duration / this.playbackRate.value };
+            sources.set(this, sound);
+            voiceTimes.push(sound);
+          }
+          return Reflect.apply(start, this, args);
+        };
+        AudioBufferSourceNode.prototype.stop = function (at = 0) {
+          const sound = sources.get(this);
+          if (sound) sound.end = Math.min(sound.end, Math.max(at, this.context.currentTime));
+          return stop.call(this, at);
+        };
+      });
       await p.goto(process.env.PLAY_URL || "http://127.0.0.1:8123/");
       await p.waitForFunction(() => window.__quest);
       const audio = !!process.env.SCOUT_AUDIO;
@@ -423,12 +483,13 @@ async function scenario({ level, mode, audio }) {
         Object.assign(__quest.save(), { stage: 2, gender: "boy" });
       });
       for (const mode of (
-        process.env.MODES || "retry,terrain,rescue,treasure,aim,run,fail"
+        process.env.MODES || "retry,armory,terrain,rescue,treasure,aim,run,fail"
       ).split(",")) {
         const levels = (process.env.LEVELS || "1,2,3,4,5,6,7,8,9,10")
           .split(",")
           .map(Number);
         for (const level of levels) {
+          if (audio) await p.evaluate(() => { voiceTimes.length = 0; });
           const { shots, ...result } = await p.evaluate(scenario, {
             level,
             mode,
@@ -436,7 +497,9 @@ async function scenario({ level, mode, audio }) {
           });
           if (audio) {
             const cue =
-              mode === "scout-air"
+              mode === "armory" && level % 2 === 0
+                ? "¡A la izquierda!"
+                : mode === "scout-air"
                 ? "¡Arriba!"
                 : mode === "scout-rear"
                   ? "¡A la izquierda!"
@@ -450,6 +513,19 @@ async function scenario({ level, mode, audio }) {
               clearInterval(window.scoutTimer);
               return window.scoutPlayed;
             });
+            if (mode === "armory" && process.env.PLAY_URL) {
+              result.recording = await p.evaluate(async (cue) => {
+                const lib = await window.__clipBoot;
+                const url = lib.url(lib.manifest.clips.narrator[cue]);
+                const hash = clipHash(await (await fetch(url)).arrayBuffer());
+                const exact = voiceTimes.find(sound => sound.hash === hash);
+                if (!exact) throw Error("Missing armory recording in AudioContext");
+                const overlap = voiceTimes.some(sound => sound !== exact &&
+                  sound.end > exact.start + .035 && exact.end > sound.start + .035);
+                return { seconds: exact.end - exact.start, overlap };
+              }, cue);
+              assert(result.recording.seconds > .25 && !result.recording.overlap, JSON.stringify(result.recording));
+            }
           }
           if (process.env.SHOTS)
             for (const [id, data] of Object.entries(shots)) {

@@ -2,11 +2,12 @@ import { horizon } from "./horizons";
 import { stageIndex, mission, onSurge, tier } from "./review";
 import { runner, oval, line, slab, ring } from "./field";
 import { backdrop, card, clamp, txt } from "../draw";
-import type { GameCtx, GameDef, Round } from "../engine";
+import type { GameCtx, GameDef, Round, Session } from "../engine";
 import type { Word } from "../words";
 import { T } from "../spoken";
 import { evacuation } from "./evacuation";
 import { onInterrupt } from "./interrupt";
+import { commandoRoutes, drawFront } from "./commandoRoutes";
 import type { Pt } from "../engine";
 const hud = { size: 22, color: "#fff", stroke: "#071b32", sw: 5 };
 
@@ -34,7 +35,6 @@ const stages = [
   T.cmTrain,
   "fortaleza",
 ];
-const zones = [0, 720, 1460, 2100, 2730, 3480];
 const foeCalls = [
   T.cmGrenade,
   T.jetDown,
@@ -45,18 +45,6 @@ const foeCalls = [
 ];
 const hazards = [T.cmGas, T.cmBlast, T.cmIce, T.cmBreak];
 const badges = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
-const sky = [
-  "#326a80",
-  "#965734",
-  "#32558c",
-  "#31423d",
-  "#76406e",
-  "#93494a",
-  "#344065",
-  "#7a573b",
-  "#893854",
-  "#612449",
-];
 const rankLabels = ["Rescates", "Destrucción", "Precisión", "Tiempo"];
 const zoneTips = [
   "↑ rescate · ↓ tesoro",
@@ -121,6 +109,17 @@ export const comando: GameDef = mission({
     const course = stageIndex(ctx),
       rank = tier(ctx),
       escape = evacuation(ctx, course);
+    const layout = commandoRoutes[course], zones = layout.checkpoints;
+    const [fallStart, fallLength, fallWidth] = layout.fall;
+    const [ferryStart, ferrySpan, ferryWidth, boarding] = layout.ferry;
+    const [railLength, railHit, railPattern] = layout.rail;
+    const [dropSide, dropPrize] = layout.cache;
+    const finishLine = zones[5] + 60;
+    const armoryX = dropSide < 0 ? 103 : 617;
+    const armoryY = 458;
+    const railLow = () => railPattern[roof % railPattern.length] === "1";
+    const railTime = () => (distance - zones[4]) % railLength;
+    let armory = 0, claimed = false, armoryFlash = 0;
     const P = { x: 166, y: 886, vy: 0, inv: 0, face: 1 };
     const reticle = { x: 0, y: 0 };
     let zone = 0,
@@ -429,7 +428,7 @@ export const comando: GameDef = mission({
         crumble = 0;
         forced = 0;
         climb = 0;
-        roof = 0;
+        roof = zone === 4 ? -1 : 0;
         under = 0;
       }
       if (!ctx.over) announce(T.jumpAgain);
@@ -669,6 +668,32 @@ export const comando: GameDef = mission({
       if (Math.abs(prop - grenX) < 159) destroyProp();
       if (Math.abs(lootX - grenX) < 130 && forced <= 0) reward(true);
     }
+    function collectArmory() {
+      armory = 0;
+      claimed = true;
+      armoryFlash = 1.85;
+      points += 900;
+      switch (course) {
+        case 0: grenades += 3; break;
+        case 1: armor = 2; break;
+        case 2: equip(1); break;
+        case 3: equip(2); break;
+        case 4: ctx.extraCoins += 9; break;
+        case 5: equip(3); break;
+        case 6: equip(4); break;
+        case 7: smoke = 5; armor = Math.max(armor, 1); break;
+        case 8: key = true; break;
+        case 9:
+          if (ctx.lives < ((ctx as Session).maxLives ?? 3)) {
+            ctx.lives++;
+            (ctx as Session).pushHud?.();
+          } else armor = 2;
+          break;
+      }
+      blast(armoryX, armoryY, true);
+      ctx.fx.burst(P.x, P.y - 50, layout.light, 43);
+      ctx.sfx("win");
+    }
     function shoot(to: Pt) {
       if (fin || ctx.over || cool > 0 || fallen > 0 || eject > 0 || boss === 2)
         return;
@@ -676,6 +701,7 @@ export const comando: GameDef = mission({
         my = P.y - 52;
       let lockOn: Robot | undefined,
         best = Infinity;
+      const supply = armory > 0 && Math.hypot(to.x - armoryX, to.y - armoryY) < 44;
       const special =
         !boss &&
         Math.abs(to.x - prop) < 51 &&
@@ -689,7 +715,7 @@ export const comando: GameDef = mission({
         forced <= 0;
       const guardShot =
         !boss && Math.abs(to.x - sentry) < 42 && Math.abs(to.y - 838) < 48;
-      if (!boss)
+      if (!boss && !supply)
         for (const e of rb) {
           if (
             e.dead ||
@@ -755,7 +781,7 @@ export const comando: GameDef = mission({
       b.y = my;
       b.kind = kind;
       b.age = 0;
-      b.target = lockOn ? 0 : special ? 1 : rescue ? 2 : guardShot ? 3 : 0;
+      b.target = lockOn ? 0 : supply ? 4 : special ? 1 : rescue ? 2 : guardShot ? 3 : 0;
       b.lock = lockOn;
       b.vx = (dx / length) * 1400;
       b.vy = (dy / length) * 1400;
@@ -809,14 +835,14 @@ export const comando: GameDef = mission({
             ? prop
             : b.target === 2
               ? lootX
-              : sentry;
+              : b.target === 4 ? armoryX : sentry;
         const ty = b.lock
           ? b.lock.y - 40
           : b.target === 1
             ? 481
             : b.target === 2
               ? 708
-              : 838;
+              : b.target === 4 ? armoryY : 838;
         // A torpedo rises first and converges on its moving intercept under gravity.
         if (b.arc > 0) {
           if (tracking && b.age < b.arc) {
@@ -854,6 +880,7 @@ export const comando: GameDef = mission({
             hit++;
             if (b.target === 1) destroyProp();
             if (b.target === 2) reward(true);
+            if (b.target === 4 && armory > 0) collectArmory();
             if (b.target === 3) {
               if (
                 !cover ||
@@ -925,6 +952,13 @@ export const comando: GameDef = mission({
           ctx.answer(ok, e.x, e.y - 40, rd.target);
           if (ok) {
             chain++;
+            if (!claimed && armory <= 0) {
+              armory = 7;
+              const bearing = dropSide < 0 ? T.colTiltL : T.colTiltR;
+              (
+                ctx.say as (text: string, played: () => void, valid: () => boolean) => void
+              )(bearing, () => {}, () => armory > 0 && !boss && !ctx.over);
+            }
             points += 160 * chain;
             precision += Number(e.x > 490);
             if (elapsed - wordTime < timeBest) {
@@ -977,12 +1011,13 @@ export const comando: GameDef = mission({
       }
       if (z === 4) {
         vehicle = hull = 0;
-        roof = 0;
+        roof = -1;
       }
       if (z === 5) board(1);
     }
     function startBoss() {
       boss = 1;
+      armory = 0;
       guided = undefined;
       lock = 0;
       vehicle = hull = eject = 0;
@@ -1062,7 +1097,7 @@ export const comando: GameDef = mission({
       scroll = distance;
       if (
         eject <= 0 &&
-        ((ctx.progress >= ctx.goal && distance >= 3540) ||
+        ((ctx.progress >= ctx.goal && distance >= finishLine) ||
           distance >= Math.max(8400, ctx.goal * 986))
       ) {
         startBoss();
@@ -1070,8 +1105,8 @@ export const comando: GameDef = mission({
       }
       ground = 886;
       if (zone === 1) {
-        crumble = forced > 0 ? 1 : clamp((distance - 860) / 550, 0, 1);
-        if (P.x < crumble * 285 && vehicle !== 2) {
+        crumble = forced > 0 ? 1 : clamp((distance - zones[1] - fallStart) / fallLength, 0, 1);
+        if (P.x < crumble * fallWidth && vehicle !== 2) {
           ground = 949;
           if (P.y > 940 && P.x < 95) {
             damage();
@@ -1079,14 +1114,14 @@ export const comando: GameDef = mission({
           }
         } else if (ramp > 0) ground = 886 - clamp((P.x - 100) * 0.46, 0, 123);
       } else if (zone === 2) {
-        raft = 225 + 109 * Math.sin((distance - 1460) / 134);
-        if (distance >= 1800 && under === 0 && eject <= 0) {
+        raft = ferryStart + ferrySpan * Math.sin((distance - zones[2]) / 134);
+        if (distance >= zones[2] + boarding && under === 0 && eject <= 0) {
           under = 1;
           board(3);
         }
         if (vehicle !== 3 && vehicle !== 2) {
           ground =
-            Math.abs(P.x - raft) < 128 ? 848 + Math.sin(elapsed * 3) * 16 : 956;
+            Math.abs(P.x - raft) < ferryWidth ? 848 + Math.sin(elapsed * 3) * 16 : 956;
           if (P.y > 945) {
             damage();
             P.x = raft;
@@ -1094,7 +1129,7 @@ export const comando: GameDef = mission({
           }
         }
       } else if (zone === 3) {
-        if (climb === 0 && P.x >= 242 && P.y < 812 && eject <= 0) {
+        if (climb === 0 && P.x >= layout.tower && P.y < 812 && eject <= 0) {
           climb = 1;
           hang = true;
           vehicle = hull = 0;
@@ -1103,17 +1138,19 @@ export const comando: GameDef = mission({
           warn(T.jetUp);
         }
         if (hang) P.y = Math.max(601, P.y - 58 * dt);
-        if (climb === 2 && P.x > 202) {
+        if (climb === 2 && P.x > layout.tower - 40) {
           ground = 640;
           if (P.y <= 660) points += Number(!roof) * 450;
           roof = 1;
         }
       } else if (zone === 4) {
-        const prev = roof;
-        roof = Math.floor((distance - 2730) / 260);
-        if (roof !== prev) warn(roof % 2 ? T.jetDown : T.wardJump);
-        if ((distance - 2730) % 260 > 181 && (distance - 2730) % 260 < 207) {
-          if (roof % 2 ? duck <= 0 : P.y > ground - 52) damage();
+        const car = Math.floor((distance - zones[4]) / railLength);
+        if (car !== roof) {
+          roof = car;
+          warn(railLow() ? T.jetDown : T.wardJump);
+        }
+        if (railTime() > railHit && railTime() < railHit + 26) {
+          if (railLow() ? duck <= 0 : P.y > ground - 52) damage();
         }
       } else if (ramp > 0) ground = 886 - clamp((P.x - 100) * 0.46, 0, 123);
       if (ramp <= 0 && forced > 0 && vehicle !== 2) ground = 945;
@@ -1355,6 +1392,8 @@ export const comando: GameDef = mission({
           lock = Math.min(lockTime, lock + dt);
           if (lock >= lockTime) shoot(reticle);
         } else if (hold && cool <= 0) shoot(reticle);
+        armory -= dt;
+        armoryFlash -= dt;
         duck -= dt;
         smoke -= dt;
         bait -= dt;
@@ -1396,11 +1435,11 @@ export const comando: GameDef = mission({
         }
         if (bot && !boss) {
           if (eject > 0) leap();
-          if (zone === 4 && roof % 2 && (distance - 2730) % 260 > 139) crouch();
+          if (zone === 4 && railLow() && railTime() > railHit - 42) crouch();
           if (
             zone === 4 &&
-            !(roof % 2) &&
-            (distance - 2730) % 260 > 158 &&
+            !railLow() &&
+            railTime() > railHit - 23 &&
             P.y >= ground - 1
           )
             leap();
@@ -1494,7 +1533,7 @@ export const comando: GameDef = mission({
         }
         if (fin === 2) {
           slab(g, 43, 228, 634, 640, "#091a34", 35);
-          slab(g, 60, 244, 600, 155, sky[course], 27);
+          slab(g, 60, 244, 600, 155, layout.sky, 27);
           for (let i = 0; i < 5; i++)
             ring(g, 360, 310, 50 + ((t * 55 + i * 26) % 130), "#ffe08142");
           txt(g, rankText, 360, 306, { ...hud, size: 46 });
@@ -1536,50 +1575,34 @@ export const comando: GameDef = mission({
             Math.sin(t * 125) * shake * 16,
             Math.cos(t * 95) * shake * 18,
           );
-        for (let i = 0; i < 8; i++) {
-          const x = i * 133 - ((scroll * 0.57) % 133) - 120,
-            h = 182 + 85 * Math.sin(i * 2);
-          if (zone === 0) {
-            line(g, x + 55, 876, x + 68, 860 - h, "#554027", 24);
-            for (let j = -1; j <= 1; j++)
-              oval(
-                g,
-                x + 66 + j * 42,
-                850 - h + 26 * Math.abs(j),
-                61,
-                55,
-                j ? "#205948" : "#308665",
-              );
-          } else {
-            slab(g, x, 886 - h, 124, h, sky[course], 9);
-            for (let j = 0; j < 3; j++)
-              slab(g, x + 12 + j * 35, 906 - h, 21, 39, "#ffcb6a", 5);
-          }
-        }
+        drawFront(g, layout, scroll);
+        slab(g, 36, 245, 648, 28, "#0b162cd9", 9);
+        txt(g, layout.name, 360, 259, sign);
         if (zone === 3 && !boss) {
+          const wall = layout.tower;
           for (let j = 0; j < 16; j++)
             line(
               g,
-              251 + j * 21,
+              wall - 12 + j * 21,
               400 + ((j * 19 + t * 460) % 450),
-              258 + j * 21,
+              wall - 5 + j * 21,
               559 + ((j * 19 + t * 460) % 450),
               "#9deeffae",
               10,
             );
           // Fire down through the open steel deck while hanging or after mounting it.
           for (let i = 0; i < 11; i++)
-            line(g, 273 + i * 25, 644, 265 + i * 25, 677, "#98b6b7", 7);
+            line(g, wall + 10 + i * 25, 644, wall + 2 + i * 25, 677, "#98b6b7", 7);
           for (let i = 0; i < 2; i++)
-            line(g, 259, 640 + i * 39, 542, 640 + i * 39, "#344759", 11);
-          line(g, 263, 641, 263, 890, "#eeac5c", 15);
-          txt(g, T.cmClimb, 315, 588, gold);
+            line(g, wall - 4, 640 + i * 39, wall + 279, 640 + i * 39, "#344759", 11);
+          line(g, wall, 641, wall, 890, "#eeac5c", 15);
+          txt(g, T.cmClimb, wall + 52, 588, gold);
         }
         if ((zone === 1 && !boss) || forced > 0) {
           slab(g, 0, 945, 720, 70, "#51312b");
           for (let j = 0; j < 12; j++) {
             const x = j * 76 - (scroll % 76),
-              h = clamp(crumble * 285 - x, 0, 160);
+              h = clamp(crumble * fallWidth - x, 0, 160);
             slab(g, x, 884 + h, 72, 29, course % 2 ? "#b57442" : "#7bd4ea", 6);
             if (!(course % 2))
               line(g, x + 18, 885 + h, x + 47, 907 + h, "#ddffff", 4);
@@ -1599,9 +1622,9 @@ export const comando: GameDef = mission({
           for (let j = -4; j <= 4; j++)
             slab(
               g,
-              raft + j * 29 - 14,
+              raft + (j - .5) * ferryWidth / 4.5,
               848 + Math.sin(elapsed * 3) * 16,
-              29,
+              ferryWidth / 4.5,
               38,
               "#985333",
               11,
@@ -1615,14 +1638,14 @@ export const comando: GameDef = mission({
           }
         }
         if (!boss && zone === 4) {
-          const x = P.x + (181 - ((distance - 2730) % 260)) * 2.7;
-          slab(g, x - 21, roof % 2 ? 795 : 831, 64, 57, "#b94735", 7);
+          const x = P.x + (railHit - railTime()) * 2.7;
+          slab(g, x - 21, railLow() ? 795 : 831, 64, 57, "#b94735", 7);
           line(
             g,
             x - 14,
-            roof % 2 ? 843 : 875,
+            railLow() ? 843 : 875,
             x + 27,
-            roof % 2 ? 803 : 843,
+            railLow() ? 803 : 843,
             "#ffdc8c",
             7,
           );
@@ -1644,7 +1667,7 @@ export const comando: GameDef = mission({
           for (let i = -1; i <= 1; i += 2) {
             const knee =
               553 + i * 97 + (modules[0] ? 23 * Math.sin(step * 4) : 0);
-            line(g, 574, 635, knee, 753, sky[course], 66);
+            line(g, 574, 635, knee, 753, layout.sky, 66);
             line(g, knee, 743, knee - i * 44, 883, "#232c49", 42);
             oval(g, knee, 753, 41, 41, "#45536e");
             ring(g, knee, 753, 27, "#d09455");
@@ -1653,7 +1676,7 @@ export const comando: GameDef = mission({
           slab(g, x - 129, 393, 309, 312, "#121c34", 46);
           for (let i = 0; i < 3; i++) {
             const a = x - 115 + i * 96;
-            slab(g, a, 402, 93, 288, sky[course], 22);
+            slab(g, a, 402, 93, 288, layout.sky, 22);
             line(g, a + 9, 421, a + 9, 662, "#bfd9ff63", 5);
             for (let j = 0; j < 6; j++) {
               slab(g, a + 19, 566 + j * 16, 59, 11, "#111c34", 5);
@@ -2171,7 +2194,7 @@ export const comando: GameDef = mission({
           g,
           42,
           235,
-          Math.min(636, (636 * distance) / 3540),
+          Math.min(636, (636 * distance) / finishLine),
           8,
           "#6beed0",
           4,
@@ -2220,6 +2243,14 @@ export const comando: GameDef = mission({
             j === 0 ? gold : hud,
           );
         }
+        if (armory > 0) {
+          ring(g, armoryX, armoryY, 39 + 4 * Math.sin(t * 7), layout.light, 3);
+          slab(g, armoryX - 29, armoryY - 23, 58, 46, "#13304a", 8);
+          line(g, armoryX - 26, armoryY - 19, armoryX + 26, armoryY - 19, layout.light, 4);
+          line(g, armoryX, armoryY - 12, armoryX, armoryY + 12, "#ffe680", 5);
+          line(g, armoryX - 12, armoryY, armoryX + 12, armoryY, "#ffe680", 5);
+        }
+        if (armoryFlash > 0) txt(g, dropPrize, 360, 410, gold);
         if (callTime > 0 && alarm && !boss && alarm !== lastCall)
           txt(g, alarm, 360, 421, gold);
         if (boss && boss !== 2) {
@@ -2357,6 +2388,15 @@ export const comando: GameDef = mission({
         mortar,
         windup,
         checkpoint,
+        course: layout.name,
+        train: railTime(),
+        barrier: railHit,
+        tunnel: railLow(),
+        armory,
+        armoryX,
+        armoryY,
+        claimed,
+        prize: dropPrize,
         fallen,
         strafe,
         lock,

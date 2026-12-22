@@ -11,6 +11,7 @@ import { lantern } from "./trails";
 import { assault } from "./assault";
 import { oreCart, oreOrders, oreX, oreY } from "./demasAssault";
 import { drainOrders, drainShell, drainShellX, drainShellY } from "./drainAssault";
+import { tyrantOrders } from "./tyrantAssault";
 // The order changes by route. Each row visits all nine outer regions once.
 // Formation, gift and end sequence use separate indices so successive games
 // don't always pair the same guardian with the same ability.
@@ -113,7 +114,8 @@ export function expedition(
     level = 1 + ((Math.max(1, position) - 1) % 10),
     final = level === 10,
     mine = final && id === "gemas",
-    sewer = final && id === "tuberias";
+    sewer = final && id === "tuberias",
+    fort = final && id === "comando";
   const visit = journey(id, route, level),
     { area: biome, gift, moves, boss, place, bonus, power } = visit;
   const seed = 937 * route + position * 239,
@@ -171,9 +173,12 @@ export function expedition(
     fragment = 0,
     portal = 0,
     latch = false;
-  const instruction = () => mine ? oreOrders[phase] : sewer ? drainOrders[phase] : actions[kind];
-  const needsLatch = () => sewer && phase === 0 && !latch;
+  const instruction = () => mine ? oreOrders[phase] : sewer ? drainOrders[phase] : fort ? tyrantOrders[phase] : actions[kind];
+  const needsLatch = () => (sewer || fort) && phase === 0 && !latch;
   const underPlate = () => Math.min(891, v + 89);
+  const switchX = () => ox + (ox < 360 ? -97 : 97);
+  const latchX = () => fort ? switchX() : u;
+  const latchY = () => fort ? 801 : underPlate();
   let carrying = false,
     dockX = 360,
     dockY = 810,
@@ -267,6 +272,7 @@ export function expedition(
     if (mine && phase === 1) ox = index % 2 ? 133 : 587;
     if (kind === 12) ox = 140 + 220 * ((index + route) % 3);
     if (kind === 18) oy = 801;
+    if (fort && phase === 0) ox = clamp(ox, 185, 535);
     if (kind === 19) oy = 633 + (index % 3) * 90;
     dockX = ox < 360 ? 575 : 145;
     dockY = kind === 4 ? (index % 2 ? 545 : 812) : kind === 9 ? 840 : 539;
@@ -409,7 +415,8 @@ export function expedition(
       c.sfx("flip");
       c.fx.burst(x, y, "#70fafa", 22);
     }
-    if (!retreat && attack.cast(null, x, y, phase)) damage();
+    const sheltered = fort && phase === 0 && Math.abs(x - switchX()) < 40;
+    if (!retreat && !sheltered && attack.cast(null, x, y, phase)) damage();
     if (c.over) return;
     bx =
       360 +
@@ -517,16 +524,16 @@ export function expedition(
       y += (v - y) * dt * 3;
     }
     mastery?.step(x, y, u, v, dt);
-    if (needsLatch() && Math.hypot(x - u, y - underPlate()) < 31) {
+    if (needsLatch() && Math.hypot(x - latchX(), y - latchY()) < 35) {
       latch = true;
-      c.fx.burst(u, v + 43, "#8ffff1", 24);
+      c.fx.burst(latchX(), latchY(), "#8ffff1", 24);
       c.sfx("flip");
     }
     const near =
       (trait(8) && Math.abs(x - u) < radius + 19 && Math.abs(y - v) < radius) ||
       Math.hypot(x - u, y - v) < radius ||
       (earned && gift === 5 && Math.hypot(720 - x - u, y - v) < radius);
-    if (near && !needsLatch()) {
+    if (near && !sheltered && !needsLatch()) {
       if (!carrying && transit()) {
         carrying = true;
         hold = 0;
@@ -674,7 +681,19 @@ export function expedition(
     if (kind === 12)
       for (let j = 0; j < 2; j++)
         line(g, 250 + j * 220, 500, 250 + j * 220, 902, "#d4fffb47", 5);
-    if (kind === 18) {
+    if (fort && phase === 0) {
+      const cover = switchX();
+      slab(g, cover - 39, 771, 78, 56, "#292941", 9);
+      slab(g, cover - 32, 776, 64, 10, "#7d6171", 3);
+      line(g, cover, 801, u, v, latch ? "#81ffcd90" : "#e8ad7660", 4);
+      ring(g, cover, 801, 20 + (!latch ? 5 * sin(age * 7) : 0), latch ? "#77ffcd" : "#ffe08c", 3);
+    }
+    if (fort && phase === 2) {
+      line(g, ox, oy, dockX, dockY, "#70ccaf67", 7);
+      slab(g, dockX - 34, dockY - 26, 68, 52, "#2b344e", 10);
+      line(g, dockX - 21, dockY - 17, dockX + 21, dockY - 17, carrying ? "#94ffcc" : "#865d66", 4);
+    }
+    if (kind === 18 && !fort) {
       line(g, bx, by, u, 770, spark, 5);
       line(g, x, 780, x, 497, "#77f9ed", 4);
     }
@@ -865,13 +884,13 @@ export function expedition(
       if (!active) act?.call(scene);
     };
     scene.hint = () => {
-      if (active) aim({ x: u, y: needsLatch() ? underPlate() : v });
+      if (active) aim({ x: needsLatch() ? latchX() : u, y: needsLatch() ? latchY() : v });
       else hint?.call(scene);
     };
     scene.solve = () => {
       if (!active) return solve?.call(scene);
-      target.x = u;
-      target.y = needsLatch() ? underPlate() : v;
+      target.x = needsLatch() ? latchX() : u;
+      target.y = needsLatch() ? latchY() : v;
       return target;
     };
     Object.assign(scene, {
@@ -895,7 +914,7 @@ export function expedition(
         action: instruction(),
         guide: relic.guide,
         moves,
-        ...(sewer ? { latch } : {}),
+        ...((sewer || fort) ? { latch } : {}),
       }),
     });
   }

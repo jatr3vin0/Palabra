@@ -37,6 +37,7 @@ function load(file) {
 }
 mods["../spoken"] = load("spoken");
 mods["./evacuation"] = load("games/evacuation");
+const { commandoRoutes } = (mods["./commandoRoutes"] = load("games/commandoRoutes"));
 const { comando } = load("games/comando");
 function start(level = 1) {
   const held = new Set(),
@@ -464,6 +465,30 @@ test("Rescued travelers warn from the true patrol, air and rear bearings on all 
       assert.equal(traveler.d().ally, ally);
       assert.equal(traveler.d().scout, "patrol");
       assert(traveler.pending.some((x) => x.text === "¡A la derecha!"));
+    }
+  }
+});
+
+test("Ten patrol maps preserve ordered checkpoints and different playable cover patterns", () => {
+  assert.equal(new Set(commandoRoutes.map(route => route.name)).size, 10);
+  assert.equal(new Set(commandoRoutes.map(route => route.rail.join("/"))).size, 10);
+  assert.equal(new Set(commandoRoutes.map(route => route.cache[1])).size, 10);
+  for (let i = 0; i < 10; i++) {
+    const run = start(i + 1);
+    const layout = commandoRoutes[i];
+    assert(layout.fall[2] < 389);
+    assert(layout.tower < 389);
+    assert(layout.ferry[0] + layout.ferry[1] - layout.ferry[2] < 389);
+    for (let z = 1; z < layout.checkpoints.length; z++) {
+      assert(layout.checkpoints[z] > layout.checkpoints[z - 1] + 500);
+      run.goZone(z);
+      assert.equal(run.d().checkpoint, layout.checkpoints[z]);
+    }
+    run.goZone(4);
+    for (let car = 0; car < 2; car++) {
+      run.deploy(layout.checkpoints[4] + car * layout.rail[0] + 20);
+      run.step();
+      assert.equal(run.d().tunnel, layout.rail[2][car] === "1");
     }
   }
 });
