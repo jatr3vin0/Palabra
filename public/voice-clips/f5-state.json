@@ -2305,7 +2305,8 @@
 "text": "pájaro",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 4,
+"gainDb": 10
 },
 "narrator/b6b16350cfe57dc0565e2fdc1b169c2cfccc9450.mp3": {
 "text": "cantar",
@@ -15858,6 +15859,24 @@
 "score": 1.0,
 "tries": 1,
 "sourceFile": "narrator/eed2150e429a2964c115b36c05717fcc1670c176.mp3"
+},
+"narrator/61e373b5dc6e94e8574a60c84437e8c96e371c11.mp3": {
+"text": "Queso",
+"status": "f5",
+"score": 1.0,
+"tries": 3,
+"sourceFile": "narrator/0df06237c60b9b35d62750acfad1c69cd011589a.mp3",
+"sourceSegmentSeconds": [
+0.205,
+0.62
+]
+},
+"narrator/d4333463cd1d456aed70e41c27837376533a5a80.mp3": {
+"text": "Pájaro",
+"status": "f5",
+"score": 1.0,
+"tries": 4,
+"gainDb": 10
 }
 }
 }
