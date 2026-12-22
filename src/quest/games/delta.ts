@@ -1,6 +1,9 @@
-import { horizon } from "./horizons";
+import { deltaLandscape, deltaRoute, routeNumber } from "./deltaRoutes";
 import { onSurge } from "./surge";
+import { onInterrupt } from "./interrupt";
 import { guided } from "./coach";
+import { thumbs } from "./thumbs";
+import { mobile } from "./screen";
 import { T } from "../spoken";
 import type { GameCtx, GameDef, Pt, Dir, Round } from "../engine";
 import { clamp } from "../draw";
@@ -16,17 +19,11 @@ export const zona: GameDef = {
     es: "Alinea la mira. Desactiva la torre indicada para evitar refuerzos.",
     en: "Align the sight. Disable the named tower to stop reinforcements.",
   },
-  make: (c) => guided(c, "zona", () => delta(c, true)),
+  make: (c) => guided(c, "zona", () => thumbs(c, "zona", delta(c, true))),
 };
 type Relay = { x: number; m: number; off: boolean; shot: number };
 type Flyer = Pt & { vx: number; vy: number; hard: boolean; phase: number };
 const length = 2400;
-const paths = [
-  [180, 360, 564, 294],
-  [568, 244, 471, 152],
-  [350, 105, 420, 605],
-  [482, 261, 119, 536],
-];
 function say(
   g: G,
   t: string,
@@ -65,6 +62,7 @@ export function delta(c: GameCtx, radio = false) {
   c.manualEnd = true;
   const level = (c as GameCtx & { level?: number }).level ?? 1,
     speed = 132;
+  const route = deltaRoute(level), routeId = routeNumber(level), scenery = deltaLandscape(level), touch = mobile();
   const plane = { x: 360, y: 777 },
     dest = { x: 360, y: 777 };
   const relays: Relay[] = [],
@@ -91,7 +89,12 @@ export function delta(c: GameCtx, radio = false) {
     hidden = 0;
   const mapY = (m: number) => scroll - m + 180;
   const river = (m: number) =>
-    360 + 162 * Math.sin(m * 0.005 + sector) + 95 * Math.sin(m * 0.002 + level);
+    360 + route.channel[0] * Math.sin(m * route.channel[2] + sector) +
+    route.channel[1] * Math.sin(m * .0019 + level * 1.7);
+  const gap = () => 360 + route.gap[0] + route.gap[1] * Math.sin(time * (1.05 + routeId * .065) + sector);
+  const bombRadius = () => bonus && (routeId === 1 || routeId === 6 || routeId === 9) ? 91 : 72;
+  const orderTiles: HTMLCanvasElement[] = [];
+  let painted: Round | undefined, paintedHint = false;
   let signal: Round | undefined,
     pair = 0,
     cancel = false,
@@ -111,6 +114,7 @@ export function delta(c: GameCtx, radio = false) {
     call = 0,
     canyon = 0,
     firing = false,
+    steering = false,
     streak = 0;
   const orderGoal = () => sector + 1 + Math.min(sector + 1, c.goal - 3);
   const priority = () => (sector + level - 1) % 4;
@@ -128,13 +132,33 @@ export function delta(c: GameCtx, radio = false) {
     sparks.length = drones.length = 0;
   }
   const drift = () =>
-    sector === 1 && Math.abs(plane.x - river(scroll - plane.y + 372)) < 65
-      ? 44 * Math.sin(scroll / 140)
+    sector === 1 && !(bonus && (routeId === 3 || routeId === 7)) &&
+      Math.abs(plane.x - river(scroll - plane.y + 372)) < 65
+      ? (37 + routeId * 1.8) * Math.sin(scroll / 140)
       : 0;
   function scan(n: number) {
     pair = n;
     const goal = orderGoal() - (n === 0 && sector < c.goal - 3 ? 1 : 0);
     signal = radio && c.progress < goal ? c.round(2) : undefined;
+  }
+  function paintOrder(order: Round) {
+    if (typeof document === "undefined" || (painted === order && paintedHint === c.hintOn)) return;
+    painted = order;
+    paintedHint = c.hintOn;
+    for (let i = 0; i < order.options.length; i++) {
+      let tile = orderTiles[i];
+      if (!tile) {
+        tile = document.createElement("canvas");
+        tile.width = tile.height = 184;
+        orderTiles[i] = tile;
+      }
+      const g = tile.getContext("2d");
+      if (!g) continue;
+      g.setTransform(2, 0, 0, 2, 0, 0);
+      g.clearRect(0, 0, 92, 92);
+      const word = order.options[i];
+      c.item(g, word, order.mode, 46, 46, 79, { hl: +(paintedHint && word === order.target) });
+    }
   }
   function code(a: Relay) {
     if (!signal) return;
@@ -182,10 +206,10 @@ export function delta(c: GameCtx, radio = false) {
       sparks.length =
       ruins.length =
         0;
-    const route = paths[(level + sector - 1) % 4];
     for (let i = 0; i < 4; i++) {
-      const m = 130 + i * 464;
-      relays.push({ x: route[i], m, off: false, shot: 2.1 });
+      const m = 130 + i * 464, slot = (i + sector * 2) % 4;
+      const x = sector === 1 ? 720 - route.ground[slot] : route.ground[slot];
+      relays.push({ x, m, off: false, shot: 2.1 });
       const t = m + 210;
       ruins.push({ x: river(t), m: t, off: false, shot: 0 });
     }
@@ -197,7 +221,7 @@ export function delta(c: GameCtx, radio = false) {
   }
   function mark() {
     if (rewind || away || pass || cool > 0 || c.over) return;
-    cool = 0.52;
+    cool = bonus && (routeId === 4 || routeId >= 6 && routeId !== 7) ? .34 : .52;
     flash = 0.35;
     hx = plane.x + drift();
     hy = plane.y - 192;
@@ -214,7 +238,7 @@ export function delta(c: GameCtx, radio = false) {
       c.fx.burst(360, 410, "#ffe58d", 18);
     }
     for (const a of relays)
-      if (!a.off && Math.hypot(a.x - hx, mapY(a.m) - hy) <= 72) {
+      if (!a.off && Math.hypot(a.x - hx, mapY(a.m) - hy) <= bombRadius()) {
         const index = relays.indexOf(a);
         if (signal) {
           if (index < pair || index >= pair + 2) return;
@@ -279,8 +303,8 @@ export function delta(c: GameCtx, radio = false) {
       drones.push({
         x: 360 - dir * (232 - j * 84),
         y: 144 - j * 58,
-        vx: dir * (40 + sector * 10),
-        vy: 132 + sector * 20,
+        vx: dir * (route.air[0] + sector * 10),
+        vy: route.air[2] + sector * 20,
         hard: j === 0 && wave % 3 === 1,
         phase: j * 1.1 + wave,
       });
@@ -289,6 +313,7 @@ export function delta(c: GameCtx, radio = false) {
   function tick(dt: number) {
     if (c.over) return;
     dt *= c.speed;
+    if (signal) paintOrder(signal);
     time += dt;
     cool -= dt;
     shoot -= dt;
@@ -375,12 +400,17 @@ export function delta(c: GameCtx, radio = false) {
       }
     const wall = mapY(740);
     if (Math.abs(wall - plane.y) < 40) {
-      if (Math.abs(plane.x - 360) < 109 && !bonus) {
+      const fromGap = Math.abs(plane.x - gap());
+      if (fromGap < route.gap[2] && !bonus) {
         bonus = true;
         score += 5;
         c.extraCoins++;
+        if (routeId === 0 || routeId === 3 || routeId === 5 || routeId === 8 || routeId === 9)
+          shield = Math.max(shield, routeId === 9 ? 2 : 1);
+        c.fx.burst(plane.x, plane.y, "#ffeda7", 33);
+        c.fx.popup(plane.x, plane.y - 48, route.gift, "#fff5be");
         if (radio) c.say(T.betweenD);
-      } else if (Math.abs(Math.abs(plane.x - 360) - 192) < 57) hit();
+      } else if (Math.abs(fromGap - 158) < 49) hit();
     }
     disrupt = Math.sign(disrupt) * Math.max(0, Math.abs(disrupt) - dt);
     if (
@@ -415,7 +445,9 @@ export function delta(c: GameCtx, radio = false) {
     plane.x = clamp(plane.x, span + 42, 678 - span);
     plane.y += clamp(dest.y - plane.y, -dt * 575, dt * 575);
     if (shoot <= 0) {
-      pulses.push({ x: plane.x, y: plane.y - 36 });
+      if (bonus && (routeId === 2 || routeId === 5 || routeId === 7 || routeId === 9)) {
+        pulses.push({ x: plane.x - 18, y: plane.y - 31 }, { x: plane.x + 18, y: plane.y - 31 });
+      } else pulses.push({ x: plane.x, y: plane.y - 36 });
       shoot = 0.154;
     }
     if (scroll > 72 + wave * 457 && scroll < 1910) group();
@@ -434,7 +466,7 @@ export function delta(c: GameCtx, radio = false) {
     }
     retain(pulses, (b) => b.y > 195);
     for (const a of drones) {
-      a.x += dt * (a.vx + 85 * Math.sin(time * 2.4 + a.phase));
+      a.x += dt * (a.vx + route.air[1] * Math.sin(time * 2.4 + a.phase));
       a.y += dt * a.vy;
       if (Math.hypot(plane.x - a.x, plane.y - a.y) < 51) {
         hit();
@@ -503,6 +535,10 @@ export function delta(c: GameCtx, radio = false) {
       return;
     }
     if (scroll > 2090) tx = 360;
+    if (!signal && Math.abs(mapY(740) - plane.y) < 132) {
+      steer({ x: gap(), y: 606 });
+      return;
+    }
     for (const a of [...sparks, ...drones]) {
       if (!a.hard && drones.includes(a)) continue;
       if (
@@ -518,20 +554,12 @@ export function delta(c: GameCtx, radio = false) {
     steer({ x: tx, y: ty });
   }
   function draw(g: G) {
-    g.fillStyle = ["#467958", "#8d6c41", "#3b6960"][sector % 3];
-    g.fillRect(0, 0, 720, 1000);
-    horizon(g, c);
-    for (let i = 0; i < 128; i++) {
-      const x = (i * 227) % 720,
-        y = (i * 101 + scroll) % 1120;
-      oval(g, x, y, 18 + (i % 23), 23 + (i % 13), "#102e4233");
-      oval(g, x - 3, y - 8, 15 + (i % 22), 18 + (i % 15), "#b0d56329");
-    }
+    scenery(g, scroll);
     for (let i = 0; i < 2; i++) {
       g.beginPath();
       for (let y = 100; y <= 1070; y += 16)
         g.lineTo(river(scroll - y + 180), y);
-      g.strokeStyle = i ? "#218496" : "#e4c984";
+      g.strokeStyle = i ? route.ink[4] : route.ink[3];
       g.lineWidth = i ? 102 : 124;
       g.stroke();
     }
@@ -592,10 +620,12 @@ export function delta(c: GameCtx, radio = false) {
         oval(g, x, y, 17, 17, "#6b3347");
         const i = relays.indexOf(a) - pair,
           w = signal?.options[i];
-        if (signal && w)
-          c.item(g, w, signal.mode, x, y, 79, {
-            hl: +(c.hintOn && signal.target === w),
-          });
+        if (signal && w) {
+          const tile = orderTiles[i];
+          if (tile && painted === signal && paintedHint === c.hintOn)
+            g.drawImage(tile, x - 46, y - 46, 92, 92);
+          else c.item(g, w, signal.mode, x, y, 79, { hl: +(c.hintOn && signal.target === w) });
+        }
         ring(g, x, y, 53 + 5 * Math.cos(time * 4), "#ffcc6d");
       } else say(g, "✓", x, y, 45);
     }
@@ -616,14 +646,14 @@ export function delta(c: GameCtx, radio = false) {
       ring(g, 360, 410, 60, cycle >= 1.2 ? "#75ffae" : "#ff6c66");
       say(g, (cycle >= 1.2 ? T.nowBomb : "×") + " " + guard, 360, 411);
     }
-    for (const x of [168, 552]) {
+    for (let side = -1; side <= 1; side += 2) {
       g.save();
-      g.translate(x, mapY(740));
+      g.translate(gap() + side * 158, mapY(740));
       g.rotate(time * 3);
       slab(g, -38, -38, 76, 76, "#0b1125");
       g.restore();
     }
-    say(g, T.betweenD, 360, mapY(740));
+    say(g, T.betweenD, gap(), mapY(740));
     if (!guard && scroll > 1950) {
       const col = cleared >= 2 ? "#84ffdb" : "#ff9a76";
       g.fillStyle = "#14214a88";
@@ -660,7 +690,7 @@ export function delta(c: GameCtx, radio = false) {
       const x = plane.x + drift(),
         y = plane.y - 192;
       const ready = relays.some(
-        (a) => !a.off && Math.hypot(a.x - x, mapY(a.m) - y) <= 72,
+        (a) => !a.off && Math.hypot(a.x - x, mapY(a.m) - y) <= bombRadius(),
       );
       const col = ready ? "#ffe763" : "#f0ffff";
       ring(g, x, y, 40, "#163141bb");
@@ -691,10 +721,13 @@ export function delta(c: GameCtx, radio = false) {
     slab(g, 393, 183, 287, 15, "#475679");
     slab(g, 393, 183, (287 * scroll) / length, 15, "#78ffdf");
     say(g, labels[priority()] + " ×2    " + score, 564, 232, 18);
-    slab(g, 552, 875, 156, 102, cool > 0 ? "#172a4399" : "#112653cc");
-    ring(g, 630, 926, 36, "#ffdb72");
-    line(g, 606, 926, 654, 926, "#ffdb72", 4);
-    line(g, 630, 902, 630, 950, "#ffdb72", 4);
+    if (scroll < 210) say(g, route.name, 151, 233, 20);
+    if (!touch) {
+      slab(g, 552, 875, 156, 102, cool > 0 ? "#172a4399" : "#112653cc");
+      ring(g, 630, 926, 36, "#ffdb72");
+      line(g, 606, 926, 654, 926, "#ffdb72", 4);
+      line(g, 630, 902, 630, 950, "#ffdb72", 4);
+    }
     if (rewind)
       say(g, "↺  " + (signal?.target.es ?? "RE-ENTRY"), 360, 410, 32, "#fff");
     if (disrupt)
@@ -716,21 +749,32 @@ export function delta(c: GameCtx, radio = false) {
     disrupt = 6;
     blink = 3;
   });
+  const detach = onInterrupt(() => {
+    firing = steering = false;
+    steer(plane);
+  });
   return {
     draw,
     update: tick,
+    destroy: detach,
+    hint() {
+      if (signal) c.say(signal.target.es);
+      else if (guard && scroll > 1930) c.say(cycle >= 1.2 ? T.nowBomb : T.closeC);
+      else c.say(T.betweenD);
+    },
     solve: pilot,
     move(p: Pt) {
-      if (!firing && c.ptr.down) steer(p);
+      if (steering && c.ptr.down) steer(p);
     },
     down(p: Pt) {
       firing = p.x >= 552 && p.y >= 875;
+      steering = !firing;
       if (firing) mark();
       else steer(p);
     },
     up() {
-      if (!firing) mark();
-      firing = false;
+      if (steering) mark();
+      firing = steering = false;
     },
     act: mark,
     dir(d: Dir) {
@@ -740,6 +784,9 @@ export function delta(c: GameCtx, radio = false) {
       });
     },
     dbg: () => ({
+      route: route.name,
+      lane: gap(),
+      bombRadius: bombRadius(),
       plane,
       rewind,
       escort,

@@ -73,7 +73,7 @@ Pompas de luna | Laguna del Consuelo | Carcelera de Nácar | Ferry gold to the g
 Puentes de luz | Arcos del Pacto | Diluvio de la Duda | Climb the gold steps → Join the two live terminals → Get under the ledge to leap |  Arch over the center line
 Alud de palabras | Neveros del Reposo | Oso de la Frialdad | Intercept the rebound → Push the crate along its rail → Break the shell, catch both halves |  Roll down a long slope
 Vigías de la selva | Selva del Extraviado | Jaguar de la Trampa | Gear up and jump the ravine → Hold duck through the central scanner and break both stations → Break the side locks and fire from the high ledge | Harness armor
-Zona celeste | Observatorio de los Pastores | Ojo de la Jactancia | Stay on the seal to charge → Line up below the shield to fire → Find gold, avoid its red reflection |  Stop at the exact target height
+Zona celeste | Observatorio de los Pastores | Ojo de la Jactancia | Bomb the called receiver and shoot both aerial mirrors → Bomb the called floodgate and fly the moving gap → Bomb both ground locks and shoot the open iris | Observatory armor
 Escudo de la ciudad | Ciudad del Centinela | Lluvia de Azufre | Slide under the falling light → Line up below the shield to fire → Slide under the falling light |  Intercept on the left
 Galería de chispas | Catacumbas del Peligro | Mecha de Contienda | Deliver to the moving green dock → Remember the fading light → Push the crate along its rail |  Visit a wall then clear the center
 Campo de pistas | Campo de Precaución | Sembrador de Tropiezos | Remember the fading light → Find gold, avoid its red reflection → Stay on the seal to charge |  Reach gold safely after a pause

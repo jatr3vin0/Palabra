@@ -1045,6 +1045,8 @@ Gavilán del Temor now extends the scrolling course. Tap to flap, pick the named
 
 ## Zona celeste · `zona`
 
+Ten native routes now have different river geometry, relay positions, air formations and moving gate openings. A clean gate pass unlocks a route perk, such as twin shots, a faster reload or a current shield. The Eye of Vainglory uses the forward bomb sight for Spanish ground orders and real projectiles for its airborne mirrors and iris. The gap in the middle of the fight moves while the pilot is flying.
+
 | Batch | Item | Initial finding | Current behavior and limits |
 | --- | --- | --- | --- |
 | 320 | 1 | Partial | Separate gold bomb button keeps the aircraft on course. Drag-release and Space remain. The radio names one of four drawn types for double base points. Verified stationary double and 100 touch cases including steering and order recovery. |

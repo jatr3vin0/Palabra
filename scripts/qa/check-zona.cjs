@@ -89,9 +89,17 @@ async function scenario({ level, mode }) {
       }),
     );
   }
-  function tap(x, y) {
-    fire("down", x, y);
-    fire("up", x, y);
+  function bomb() {
+    const button = [...document.querySelectorAll("#pal-thumbs button")].find(b => b.textContent === "Bomb");
+    const r = button?.getBoundingClientRect();
+    check(r?.width >= 44, "phone bomb control");
+    button.setPointerCapture = () => {};
+    for (const type of ["pointerdown", "pointerup"]) {
+      const x = r.x + r.width / 2, y = r.y + r.height / 2;
+      check(document.elementFromPoint(x, y) === button, "bomb is obstructed");
+      button.dispatchEvent(new PointerEvent(type, { pointerId: 6, pointerType: "touch",
+        clientX: x, clientY: y, bubbles: true, cancelable: true }));
+    }
   }
 
   tick(9);
@@ -104,7 +112,7 @@ async function scenario({ level, mode }) {
     fire("up", x, 710);
     check(mode === "left" ? d().plane.x < 315 : d().plane.x > 405, "steer");
   } else if (mode === "bomb") {
-    tap(634, 914);
+    bomb();
     tick(2);
     check(d().flash > 0 && d().plane.x === 360, "button");
   } else {

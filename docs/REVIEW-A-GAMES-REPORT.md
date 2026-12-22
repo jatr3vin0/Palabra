@@ -2467,3 +2467,21 @@ Four isolated backlog cases in Chromium and WebKit, in portrait and landscape, s
 The release passed 1,144 automated stage runs across 55 games and 572 levels, 110 rotation probes, 100 native touch cases, 36 phone-sized Jaguar checks, 14 desktop checks and 32 slower-speed checks. The archive check matched all 2,169 required recordings. The wider voice audit found 15 objective audio flags across 11,323 entries, including 12 absent files.
 
 The fresh Selva bot cleared 3/3 in 75 seconds with all three hearts and no page errors.
+
+### Zona Celeste · Ojo de la Jactancia
+
+The audit found four relay layouts shared by all ten levels, a repeated painted river and one fixed gate gap. The native campaign now has ten separate landscapes and different relay coordinates, currents, patrol waves and gate openings. Each clean gate pass unlocks that route's perk. The original hidden life towers, timed core, wingman, required vocabulary strikes and exit rules remain in play.
+
+The finale keeps the air gun and the forward bomb sight. The first Spanish order names a ground receiver. Hit it with a bomb, then line up actual forward shots on both moving aerial mirrors. The second order names the floodgate. A tracked current displaces the bomb sight. Once the called gate is hit, fly through its moving opening as the wall reaches the aircraft. Crossing outside that opening costs protection and leaves the gate unlocked for another try. The final order arms twin shots. Bomb both moving ground locks through their openings and put sustained air fire into the exposed iris while dodging marked barrage lanes.
+
+A wrong receiver costs one heart, repeats the same word and leaves the player's earlier grade intact. A touch test caught a cooldown that prevented another bomb after a wrong hit. The repair was verified through a failed drop followed by the correct drop using the real phone control. The phone has a transparent joystick and an independent Bomb button in both orientations. A second finger can bomb without interrupting steering. Direct drag and arrow-key flight remain available. Moving the directions above the arena also keeps the aircraft visible at the very rear.
+
+The native mission hands the radio to the guardian after discarding stale queued announcements. The three target calls reuse completed vocabulary. The gap warning uses the same Entre line and its existing archive key. Its old clip was transcribed as Entré at five of six playback speeds. The replacement uses the verified recording of the same word and matched at all six speeds. There are no new spoken lines. The source diagnostic filter was empty and the static build used ALLOW_MISSING_VOICE=1. The full TypeScript command still reported 22 diagnostics outside src.
+
+The native physics model cleared 100 mixed flights. Twenty campaign runs covered every Zona level, and eight additional level-ten runs cleared all three boss phases. Chromium and WebKit passed 40 phone-sized guardian cases, 100 native touch cases, 16 desktop cases and 32 guardian checks at 50% and 65% speed. The rear-flight checks read the rendered cockpit pixels as well as the aircraft coordinates. The before-and-after captures cover the finale, and the campaign captures cover the ten native routes.
+
+The warmed landscape paints allocated zero gradients in the finale and in native levels 1, 6 and 10. The build before the corrective Entre recording and the released build have identical game bundle bytes.
+
+The published build cleared all 1,144 automated runs across 55 games and 572 levels. The two browser engines opened all 550 core stages and retained 110 live rotation sessions. All 2,169 required recordings matched their archive entries. Human listening, physical iPhone play and the remaining finale reviews are still open.
+
+Eight live playback trials matched the three target clips and Entre in order with no overlap. Four included a scripted queue of native score calls. The first order started within 527 ms in each backlog trial. The fresh Zona bot completed 3/3 in 86 seconds with all three hearts and no page errors. All 90 sampled finale frames in landscape WebKit stayed at or below 19 ms.

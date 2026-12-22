@@ -16,7 +16,7 @@ const mods = {
       a.length = n;
     },
   },
-  "./horizons": {},
+  "./screen": { mobile: () => false },
   "../draw": { clamp: (x, a, b) => Math.max(a, Math.min(b, x)) },
 };
 function load(path) {
@@ -41,7 +41,11 @@ function load(path) {
   return out;
 }
 const { T } = (mods["../spoken"] = load("spoken"));
+const { deltaRoute } = (mods["./deltaRoutes"] = load("games/deltaRoutes"));
 const { delta } = load("games/delta");
+const routes = Array.from({ length: 10 }, (_, i) => deltaRoute(i + 1));
+assert.equal(new Set(routes.map(r => r.ground.join(","))).size, 10);
+assert.equal(new Set(routes.map(r => r.gift)).size, 10);
 function setup(level = 1, radio = true) {
   let count = 0;
   const heard = [],

@@ -16,6 +16,7 @@ const actions = {
   defensor: ["Pulso", "Salto"],
   modulo: ["Launch", "Swap", "Charge"],
   selva: ["Jump", "Duck", "Aim"],
+  zona: ["Bomb"],
   justa: ["Flap", "Dive"],
   pompas: ["Jump", "Blow"],
   nieve: ["Jump", "Fire"],
@@ -48,6 +49,7 @@ export function thumbs<S extends Scene>(c: GameCtx, id: Id, scene: S): S {
     box.id = "pal-thumbs";
     if (id === "comando") box.classList.add("clear-aim");
     if (id === "selva") box.classList.add("canopy-pad");
+    if (id === "zona") box.classList.add("review-pad");
     if(["aventura","barriles","tuberias","comando"].includes(id))box.classList.add("review-pad");
     const stick = document.createElement("div"),
       knob = document.createElement("i");
@@ -125,7 +127,7 @@ export function thumbs<S extends Scene>(c: GameCtx, id: Id, scene: S): S {
       box.style.setProperty("--pad", size + "px");
 
       pad.wide = expand;
-      if (!wide && !["aventura","barriles","tuberias","comando","capsulas","defensor","modulo","selva"].includes(id)) box.style.display = "none";
+      if (!wide && !["aventura","barriles","tuberias","comando","capsulas","defensor","modulo","selva","zona"].includes(id)) box.style.display = "none";
       else box.style.display = "";
     }
     function steer(e: PointerEvent) {
