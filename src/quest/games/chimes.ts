@@ -3,6 +3,7 @@ import { onSurge } from "./surge";
 import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
 import { slab, ring, type G } from "./field";
 import { shuffle } from "../draw";
+import { stageOf } from "../store";
 
 export const simon: GameDef = {
   id: "simon",
@@ -60,11 +61,14 @@ export function chimes(c: GameCtx) {
     round = c.round(4, { speak: false, mode: pictures ? "w2p" : undefined });
     const lead = round.options.indexOf(round.target);
     const other = shuffle([0, 1, 2, 3].filter((i) => i !== lead));
-    seq = [lead, ...other].slice(0, length);
-    seq = shuffle(seq);
-    while (seq.length < length) {
+    // Only the round's own word may be new. Every other word in the list has been met before; with too few of them the list stays short.
+    const known = other.filter((i) => stageOf(round.options[i].id) > 0);
+    const usable = [lead, ...known];
+    const want = known.length ? length : 1;
+    seq = shuffle(usable.slice(0, want));
+    while (seq.length < want) {
       const next = shuffle(
-        [0, 1, 2, 3].filter((i) => i !== seq[seq.length - 1]),
+        usable.filter((i) => i !== seq[seq.length - 1]),
       );
       seq.push(next[0]);
     }
