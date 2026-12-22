@@ -38,6 +38,7 @@ const arenas = [
 const enemyInk = ["#ff557f", "#fdca48", "#ad79ff", "#8dffa8"];
 const tones = ["#5dd9ff77", "#ff50d877"];
 const spread = [-1, 1] as const;
+const shotSpeed = 783, forecastStep = 1 / 88, wellHitRadius = 45;
 type Foe = Pt & {
   tag?: Round["target"];
   rich?: boolean;
@@ -72,6 +73,7 @@ export function swarm(c: GameCtx, radio = false) {
   const wells = arena.core.map(([x, y]) => ({ x, y }));
   const foes: Foe[] = [],
     shots: Pulse[] = [];
+  const forecast: Pulse = { x: 0, y: 0, vx: 0, vy: 0 };
   let x = 360,
     y = 454,
     t = 0,
@@ -113,6 +115,12 @@ export function swarm(c: GameCtx, radio = false) {
     tierTime = 0,
     richDrops = 0;
   const ready = () => unlocked && (!radio || c.progress >= c.goal);
+  function pullShot(p: Pulse, i: number, dt: number) {
+    const a = wells[i], ox = a.x - p.x, oy = a.y - p.y;
+    if (Math.hypot(ox, oy) >= 235) return;
+    p.vx += ox * dt * 2 * strength[i];
+    p.vy += oy * dt * 2 * strength[i];
+  }
   function gemsTick(dt: number) {
     ripple = Math.max(0, ripple - dt);
     returnTime -= dt;
@@ -159,11 +167,7 @@ export function swarm(c: GameCtx, radio = false) {
         x += (a.x - x) * dt * 0.25 * weight;
         y += (a.y - y) * dt * 0.25 * weight;
       }
-      for (const p of shots)
-        if (Math.hypot(p.x - a.x, p.y - a.y) < 235) {
-          p.vx += (a.x - p.x) * dt * 2 * weight;
-          p.vy += (a.y - p.y) * dt * 2 * weight;
-        }
+      for (const p of shots) pullShot(p, i, dt);
       for (const f of foes)
         if (f.age > 0 && Math.hypot(f.x - a.x, f.y - a.y) < 150) {
           f.x += (a.x - f.x) * dt * 0.42 * weight;
@@ -270,7 +274,7 @@ export function swarm(c: GameCtx, radio = false) {
       if (shot.order !== orderNumber) continue;
       for (let i = 0; i < 2; i++) {
         const u = wells[i];
-        if (Math.hypot(u.x - shot.x, u.y - shot.y) > 45) continue;
+        if (Math.hypot(u.x - shot.x, u.y - shot.y) > wellHitRadius) continue;
         const order = call, w = order.target,
           ok = w === call.options[i];
         shot.x = -300;
@@ -372,11 +376,11 @@ export function swarm(c: GameCtx, radio = false) {
     x = playerPoint.x;
     y = playerPoint.y;
     if (fire <= 0 && (dx || dy)) {
-      shots.push({ x, y, vx: dx * 783, vy: dy * 783, order: call ? orderNumber : undefined });
+      shots.push({ x, y, vx: dx * shotSpeed, vy: dy * shotSpeed, order: call ? orderNumber : undefined });
       if (gear === "fan" && powerTime > 0) {
         for (const sign of spread)
-          shots.push({ x, y, vx: (dx * .94 - sign * dy * .34) * 783,
-            vy: (dy * .94 + sign * dx * .34) * 783 });
+          shots.push({ x, y, vx: (dx * .94 - sign * dy * .34) * shotSpeed,
+            vy: (dy * .94 + sign * dx * .34) * shotSpeed });
       }
       fire = 0.116;
       c.sfx("tick");
@@ -475,29 +479,48 @@ export function swarm(c: GameCtx, radio = false) {
     const n = Math.ceil(dt * c.speed * 86);
     for (let i = 0; i < n && !c.over; i++) tick((c.speed * dt) / n);
   }
-  // Forecast the projectile through the actual wells before aiming the
-  // practice pilot. Leave a margin for the collision sample on the wrong side.
+  function startForecast(u: number, v: number) {
+    forecast.x = x;
+    forecast.y = y;
+    forecast.vx = u * shotSpeed;
+    forecast.vy = v * shotSpeed;
+  }
+  function advanceForecast() {
+    pullShot(forecast, 0, forecastStep);
+    pullShot(forecast, 1, forecastStep);
+    forecast.x += forecast.vx * forecastStep;
+    forecast.y += forecast.vy * forecastStep;
+    return forecast.x > 0 && forecast.x < 720 && forecast.y > 196 && forecast.y < 720;
+  }
+  function distanceToWell(i: number) {
+    return Math.hypot(forecast.x - wells[i].x, forecast.y - wells[i].y);
+  }
+  // Leave a wider margin around the wrong well when aiming the practice pilot.
   function coreAim(target: number) {
     const core = wells[target];
     const aim = Math.atan2(core.y - y, core.x - x);
-    const dt = 1 / 88;
     for (let i = 0; i <= 12; i++) {
       const theta = aim + Math.ceil(i / 2) * (i % 2 ? 1 : -1) * 0.048;
-      let px = x, py = y, vx = 783 * Math.cos(theta), vy = 783 * Math.sin(theta);
-      for (let j = 0; j < 90 && px > 0 && px < 720 && py > 196 && py < 720; j++) {
-        const bad = wells[1 - target];
-        if (Math.hypot(px - bad.x, py - bad.y) <= 53) break;
-        if (Math.hypot(px - core.x, py - core.y) <= 38) return theta;
-        for (let k = 0; k < 2; k++) {
-          const a = wells[k], ox = a.x - px, oy = a.y - py;
-          if (Math.hypot(ox, oy) >= 235) continue;
-          vx += ox * dt * 2 * strength[k];
-          vy += oy * dt * 2 * strength[k];
-        }
-        px += vx * dt;
-        py += vy * dt;
+      startForecast(Math.cos(theta), Math.sin(theta));
+      for (let j = 0; j < 90; j++) {
+        if (distanceToWell(1 - target) <= wellHitRadius + 8) break;
+        if (distanceToWell(target) <= wellHitRadius - 7) return theta;
+        if (!advanceForecast()) break;
       }
     }
+  }
+  function drawAim(g: G) {
+    if (!call || dead || Math.hypot(dx, dy) < 0.1) return;
+    startForecast(dx, dy);
+    g.beginPath();
+    for (let step = 0; step < 86 && advanceForecast(); step++) {
+      if (step >= 3 && step % 4 === 3) g.moveTo(forecast.x, forecast.y);
+      if (step >= 4 && step % 4 === 0) g.lineTo(forecast.x, forecast.y);
+      if (distanceToWell(0) <= wellHitRadius || distanceToWell(1) <= wellHitRadius) break;
+    }
+    g.strokeStyle = warm > 0 ? "#ffffff66" : "#b4fce8ac";
+    g.lineWidth = 4;
+    g.stroke();
   }
   function solve() {
     if (c.over || dead) return;
@@ -533,8 +556,11 @@ export function swarm(c: GameCtx, radio = false) {
     pad(0, u, v);
     if (call) {
       const aim = warm < .22 ? coreAim(call.options.indexOf(call.target)) : undefined;
-      if (aim !== undefined) pad(1, Math.cos(aim), Math.sin(aim));
-      else pad(1, 0, 0);
+      if (aim !== undefined) {
+        // Settle short of the launch instead of steering off the predicted line.
+        if (near > 115) pad(0, 0, 0);
+        pad(1, Math.cos(aim), Math.sin(aim));
+      } else pad(1, 0, 0);
     } else if (target) pad(1, target.x - x, target.y - y);
   }
   function draw(g: G) {
@@ -639,6 +665,7 @@ export function swarm(c: GameCtx, radio = false) {
       line(g, s.x, s.y, s.x - s.vx * .028, s.y - s.vy * .028, "#61e8db76", 10);
       line(g, s.x, s.y, s.x - s.vx * .022, s.y - s.vy * .022, s.order === undefined && gear === "fan" && powerTime > 0 ? "#e7a7ff" : "#ebffff", 3);
     }
+    drawAim(g);
     if (echo > 0) ring(g, powerX, powerY, 232 * (1 - echo / .65), arena.hue);
     if (powerTime > 3.95) {
       slab(g, 171, 657, 378, 48, "#151839de", 13);

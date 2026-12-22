@@ -540,3 +540,5 @@ The input and reward audits now cover all 55 arcade games and all 32 physical Av
 Restarting an arcade game now stops a backup voice clip owned by the departing session. The new game can speak through Web Audio or the backup player. See the [arcade restart voice review](REVIEW-A-GAMES-REPORT.md#arcade-voice-during-restarts).
 
 The mobile canvas reuses the existing projection when drawing sprites, the reward and damage overlays, and guardians. In the landscape browser audit, native transform reads fell by 69% during the 550 standard stage samples and by 50% during the closing phases of the 55 final encounters. See the [landscape drawing review](REVIEW-A-GAMES-REPORT.md#landscape-drawing-under-effects-load).
+
+Neón shows the curve of the current aim during a spoken order. Both wells use the same trace color, and the trace disappears when aim is released. See the [Neón aiming and level-seven review](REVIEW-A-GAMES-REPORT.md#neón-aiming-and-level-seven-follow-up).

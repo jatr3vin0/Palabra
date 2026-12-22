@@ -23,6 +23,7 @@ function load(path) {
   const src = fs.readFileSync("src/quest/" + path + ".ts", "utf8").replace(
     "dbg: () => ({",
     `fixture:{foes,gems,gemsTick,shots,spawn,gate,ready,panic,
+  forecast,startForecast,advanceForecast,forecastStep,step:tick,drawAim,pad,
   set:(a,b)=>{x=a;y=b},
   reset:()=>{foes.length=0;shots.length=0;gems.length=0;immune=10;spawnT=500;},
   enter:()=>{unlocked=true;t=46;x=gate.x;y=gate.y},
@@ -287,6 +288,40 @@ test("the solid pillars constrain both a pilot and an active drone", () => {
   const p = d();
   assert(Math.hypot(p.x - a.x, p.y - a.y) >= a.r + 17.9);
   assert(Math.hypot(enemy.x - a.x, enemy.y - a.y) >= a.r + 13.9);
+});
+
+test("both wells show a neutral trajectory that matches the real shot", () => {
+  for (let level = 1; level <= 10; level++) {
+    const { c, d, f, tick } = setup(level);
+    tick(2);
+    f.reset();
+    const colors = [];
+    for (const well of d().wells) {
+      const { x, y } = d();
+      const angle = Math.atan2(well.y - y, well.x - x);
+      const u = Math.cos(angle), v = Math.sin(angle);
+      f.pad(1, u, v);
+      let segments = 0;
+      f.drawAim({
+        beginPath: noop, moveTo: noop, lineTo: () => segments++,
+        stroke() { colors.push(this.strokeStyle); },
+      });
+      assert(segments > 1);
+      f.pad(1, 0, 0);
+      f.startForecast(u, v);
+      const liveShot = { ...f.forecast };
+      f.shots.push(liveShot);
+      for (let sample = 0; sample < 17 && f.advanceForecast(); sample++) {
+        f.step(f.forecastStep);
+        assert.equal(liveShot.x, f.forecast.x);
+        assert.equal(liveShot.y, f.forecast.y);
+      }
+      assert.equal(c.progress + c.wrong, 0);
+      f.shots.length = 0;
+    }
+    assert.equal(colors.length, 2);
+    assert.equal(colors[0], colors[1]);
+  }
 });
 
 test("a delayed pictogram shows the clue and then reuses the picture card", () => {
