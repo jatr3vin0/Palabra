@@ -48,6 +48,8 @@ const { slingReflect, slingCrown, slingPlate } = compile("colossusSling");
 const { apolionCrosses, apolionHeartOpen, apolionHeartX } = compile("apolionGate");
 const { nightNeighbor, nightHeart, nightGrille } = compile("nightMaze");
 const { gavilanEye, gavilanOpening } = compile("gavilanFlight");
+modules["./ropeCourse"] = compile("ropeCourse");
+const { knotBridge, knotWind, knotArc, knotOpen } = compile("knotBridge");
 modules["./twinsAssault"] = compile("twinsAssault");
 modules["../spoken"].T.bdA = "Quiero";
 modules["./merchantAssault"] = compile("merchantAssault");
@@ -293,6 +295,30 @@ assert.equal(gavilanOpening("eye", 617, 5.6, 2), 522, "the storm returns to the 
 assert.notEqual(gavilanOpening("wind", 630, 0, 1), gavilanOpening("wind", 630, .6, 1));
 assert.notEqual(gavilanOpening("dive", 569, 0, 0), gavilanOpening("dive", 569, .6, 0));
 console.log("PASS Vuelo moving gust openings, dive gap and alternating storm eye");
+assert.equal(knotArc(800, 640, 0, 2), 800, "the leap begins on the saved deck");
+assert.equal(knotArc(800, 640, 1, 2), 640, "its arc finishes at the target deck height");
+assert(knotArc(800, 640, .5, 2) < 640, "the leap climbs above the landing");
+assert(knotWind(1, .7) < 0 && knotWind(2, .7) > 0, "the later crossings push in opposite directions");
+assert(knotOpen(0, 2) && !knotOpen(0, 3) && knotOpen(0, 4.2), "the weight opens, closes and sweeps again");
+assert.notEqual(knotOpen(1, 1.3), knotOpen(2, 1.3), "the jaws and lock have independent openings");
+const bridgeWords = ["niñez", "lápiz", "sí"].map(es => ({ id: es, es, en: es }));
+const bridge = knotBridge({ held: () => false, setPrompt: () => {}, round: () => ({ options: bridgeWords }) });
+for (const word of bridgeWords) bridge.remember(word);
+bridge.reset(0, 1);
+assert.equal(bridge.missing(), "Ñ", "a Spanish ñ has its own ferry");
+bridge.reset(1, 2);
+assert.equal(bridge.missing(), "Á", "an accented vowel keeps its mark");
+bridge.reset(2, 3);
+assert.equal(bridge.count(), 2, "a short word charges only the letter positions it has");
+let bridgeClear = false;
+for (let i = 0; i < 1800 && !bridgeClear; i++) {
+  if (i % 8 === 0) bridge.guide();
+  const result = bridge.step(1 / 60, false);
+  assert(!["wrong", "water", "blocked"].includes(result), "the short Spanish word can cross the full course");
+  bridgeClear = result === "strike";
+}
+assert(bridgeClear && bridge.progress() === 2 && bridge.locks() === 2);
+console.log("PASS Ahorcado crosswind, physical arc, accented letters and separate lock windows");
 
 const accuser = assault(journey("escuadron", routes.escuadron, 10));
 accuser.update(1, 360, 700, 0);

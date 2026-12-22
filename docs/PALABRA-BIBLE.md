@@ -460,3 +460,5 @@ Aventura keeps gravity and the native joystick and jump button in Apolión del V
 Comecocos keeps queued maze turns, named-fruit reversals and real chasers through Hambre de la Noche. Clear the embers, cross a tunnel and catch a pair of hunters, then light both lanterns to expose the final hunter. See the [chase review](REVIEW-A-GAMES-REPORT.md#comecocos--the-night-hungers-chase).
 
 Vuelo keeps one-button flight through Gavilán del Temor. The named feathers give a shield, reduce wind drift or strengthen the stroke. Tap through moving canyons and both storm seals to reach the open eye. See the [storm review](REVIEW-A-GAMES-REPORT.md#vuelo--the-gaviláns-storm-route).
+
+El Ahorcado keeps jump arcs, crosswind and moving decks in Nudo de Desesperación. Land on the missing letters to rebuild the word, then time the weight and jaws. Wrong letters replay the order and keep the last safe deck. See the [letter bridge review](REVIEW-A-GAMES-REPORT.md#ahorcado--the-knots-letter-bridge).

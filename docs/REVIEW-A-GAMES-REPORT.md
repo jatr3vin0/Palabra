@@ -2367,3 +2367,19 @@ The collection cleared 1,144 automated runs across 55 games and 572 levels. Both
 Eight further seeded finales crossed the correct storm eye with both seals. In landscape WebKit, the 90 sampled frame intervals stayed at or below 19 ms and the 24 sampled paints created no gradients.
 
 The fresh Vuelo bot finished 3/3 with three hearts and no page errors in 75 seconds.
+
+### Ahorcado · the Knot’s letter bridge
+
+El Ahorcado keeps its word families, vowel shop, whole-word wager and native crossings. The finale puts incomplete Spanish words on the river route. Tap to launch and drag to adjust the landing, or aim with arrows and jump with Space. Crosswind moves the jump itself. Correct letters secure their ferries, fill the displayed word and pay a coin. Mistakes spend armor or health, reveal the needed letter and replay the same order from the last safe deck. No new spoken lines.
+
+The first room introduces one missing letter and a moving lift. The second needs two letters and a landing while the hanging weight is clear. The last uses three letter anchors and two separately timed locks. A closed landing rebounds to the checkpoint and retains the built span. The level relic widens the usable deck. Shorter words keep their real length, and accented vowels and Ñ retain their marks.
+
+The native fixtures covered one hundred mixed bridges, the vowel economy, the wager, the shared word ending and flood recovery. The finale probes cover the jump arc, touch drag in flight, keyboard aiming, rotation, crosswind, a deliberate wrong ferry, a water loss, both kinds of lock, defeat and Retry. The recording checks match the Spanish calls themselves and measure their playback intervals. Before-and-after captures cover each phase. Physical iPhone play and human pronunciation remain open.
+
+Chromium and WebKit passed 40 direct checks in portrait and landscape and 16 timed-lock checks at 50% and 65% speed. Four playback checks verified the three recorded calls in order without overlap. Eight seeded finales reached the last bank after all three letter anchors and both timed locks.
+
+The collection cleared 1,144 automated runs across 55 games and 572 levels. Both engines opened all 550 core stages and preserved 110 live rotation sessions. The standalone matched all 2,169 required recordings. The static build used ALLOW_MISSING_VOICE=1. TypeScript reported no diagnostics under src.
+
+Landscape WebKit kept the 90 sampled frame intervals at or below 19 ms. The 24 sampled paints created no gradients.
+
+The fresh Ahorcado bot finished 5/5 with three hearts and no page errors in 63 seconds.

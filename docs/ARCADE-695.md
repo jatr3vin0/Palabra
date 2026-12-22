@@ -19,6 +19,8 @@ The ten-level vault pass keeps the green letter doors and adds a timed decision 
 
 ## El Ahorcado Amable · `ahorcado`
 
+Nudo de Desesperación puts the missing letters on moving ferry decks. Land on the right character to secure the deck and rebuild the word. The weight and the final jaws have visible opening windows. A bad landing returns to the last anchor and keeps the spelling already earned.
+
 | Batch | Item | Initial finding | Current behavior and limits |
 | --- | --- | --- | --- |
 | 320 | 1 | Core found | Correct guesses build planks, mistakes snap the rail and move the traveler back. Finishing a span lights a checkpoint. |

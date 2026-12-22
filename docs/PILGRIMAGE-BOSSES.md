@@ -44,7 +44,7 @@ La Honda de David | Cantera de Humillación | Coloso de Soberbia | Hit the named
 Aventura del Peregrino | Sendero de la Cruz | Apolión del Valle | Land on the called ward and stomp the breastplate → Double jump across the broken bridge → Stomp both wing latches and the moving open heart | Wider stomp window
 Comecocos de Palabras | Claustro de las Sombras | Hambre de la Noche | Clear embers and catch the Shade during reversal → Cross the side tunnel and catch both hunters → Light two lanterns and catch the open Night Hunger | Longer reversal
 Vuelo del Ángel | Corrientes de Beula | Gavilán del Temor | Claim the named feather and fly through the dive gap → Use the wind feather to thread moving rings → Cross both storm seals and fly through the open eye | Wider flight windows
-El Ahorcado Amable | Puente de Esperanza | Nudo de Desesperación | Break the shell, catch both halves → Trace the glyphs in order → Join the two live terminals |  Cross the upper bridge
+El Ahorcado Amable | Puente de Esperanza | Nudo de Desesperación | Land on the missing-letter ferry → Fill two gaps and pass the swinging weight → Tie three letter anchors and cross both timed locks | Wider ferry landings
 La Gran Carrera | Circuito de la Feria | Auriga de Vanagloria | Change lanes to catch gold → Intercept the rebound → Deliver to the moving green dock |  Overtake on the outside
 Escuadrón de Palabras | Flota de Destrucción | Nave del Acusador | Line up below the shield to fire → Join the two live terminals → Intercept the orbit |  Hold the central firing lane
 Lluvia de Meteoros | Cinturón de la Ruina | Cometa del Juicio | Intercept the orbit → Break the shell, catch both halves → Line up below the shield to fire |  Reverse above the equator

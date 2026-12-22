@@ -33,6 +33,7 @@ import { paintRival, rivalOrders, rivalRoad } from "./rivalRoad";
 import { apolionGate, apolionOrders, paintApolion } from "./apolionGate";
 import { nightMaze, nightOrders, paintNightHunger } from "./nightMaze";
 import { gavilanFlight, gavilanOrders, paintGavilan } from "./gavilanFlight";
+import { knotBridge, knotOrders, paintKnot } from "./knotBridge";
 import { colossusSling, slingOrders, slingY } from "./colossusSling";
 // The order changes by route. Each row visits all nine outer regions once.
 // Formation, gift and end sequence use separate indices so successive games
@@ -158,9 +159,10 @@ export function expedition(
   const climb = final && id === "aventura" ? apolionGate(c) : undefined;
   const nightChase = final && id === "comecocos" ? nightMaze(c) : undefined;
   const glide = final && id === "vuelo" ? gavilanFlight(c) : undefined;
+  const knot = final && id === "ahorcado" ? knotBridge(c) : undefined;
   const visit = journey(id, route, level),
     { area: biome, gift, moves, boss, place, bonus: regionBonus, power } = visit;
-  const bonus = glide ? "Wider flight windows" : nightChase ? "Longer reversal" : climb ? "Wider stomp window" : twins ? "Reflect one strike" : raid ? "Wider shell" : court ? "Wide paddle" : swamp ? "Crossing rope" : snake ? "Longer antidote slow" : press ? "Slower press stroke" : jail ? "Slower patrol and beam" : organ ? "Longer echo window" : toad ? "Wider landing window" : goat ? "Wider mountain ledges" : race ? "Forgiving obstacle timing" : sling ? "Wider stone impacts" : regionBonus;
+  const bonus = knot ? "Wider ferry landings" : glide ? "Wider flight windows" : nightChase ? "Longer reversal" : climb ? "Wider stomp window" : twins ? "Reflect one strike" : raid ? "Wider shell" : court ? "Wide paddle" : swamp ? "Crossing rope" : snake ? "Longer antidote slow" : press ? "Slower press stroke" : jail ? "Slower patrol and beam" : organ ? "Longer echo window" : toad ? "Wider landing window" : goat ? "Wider mountain ledges" : race ? "Forgiving obstacle timing" : sling ? "Wider stone impacts" : regionBonus;
   const seed = 937 * route + position * 239,
     crown = route % 5;
   const colors = palette(route, biome),
@@ -173,7 +175,7 @@ export function expedition(
   const drawBoss = effigy(visit, sky, ink, nightColor);
   const attack = assault(visit);
   const light = lantern(id, level);
-  const mastery = final && !court && !swamp && !snake && !press && !jail && !organ && !toad && !goat && !race && !sling && !climb && !nightChase && !glide ? trial(id) : null;
+  const mastery = final && !court && !swamp && !snake && !press && !jail && !organ && !toad && !goat && !race && !sling && !climb && !nightChase && !glide && !knot ? trial(id) : null;
   const skill = mastery ? "+1 damage  ·  " + mastery.tip : "";
   let critical = 0,
     criticalHits = 0;
@@ -218,7 +220,7 @@ export function expedition(
     fragment = 0,
     portal = 0,
     latch = false;
-  const instruction = () => glide ? gavilanOrders[phase] : nightChase ? nightOrders[phase] : climb ? apolionOrders[phase] : sling ? slingOrders[phase] : race ? rivalOrders[phase] : goat ? goatOrders[phase] : toad ? toadOrders[phase] : organ ? organOrders[phase] : jail ? jailOrders[phase] : press ? pressOrders[phase] : snake ? serpentOrders[phase] : swamp ? swampOrders[phase] : court ? hammerOrders[phase] : raid ? ramOrders[phase] : trade ? merchantOrders[phase] : twins ? twinsOrders[phase] : web ? weaverOrders[phase] : mine ? oreOrders[phase] : sewer ? drainOrders[phase] : fort ? tyrantOrders[phase] : rescue ? raptorOrders[phase] : archive ? scribeOrders[phase] : tower ? messengerOrders[phase] : actions[kind];
+  const instruction = () => knot ? knotOrders[phase] : glide ? gavilanOrders[phase] : nightChase ? nightOrders[phase] : climb ? apolionOrders[phase] : sling ? slingOrders[phase] : race ? rivalOrders[phase] : goat ? goatOrders[phase] : toad ? toadOrders[phase] : organ ? organOrders[phase] : jail ? jailOrders[phase] : press ? pressOrders[phase] : snake ? serpentOrders[phase] : swamp ? swampOrders[phase] : court ? hammerOrders[phase] : raid ? ramOrders[phase] : trade ? merchantOrders[phase] : twins ? twinsOrders[phase] : web ? weaverOrders[phase] : mine ? oreOrders[phase] : sewer ? drainOrders[phase] : fort ? tyrantOrders[phase] : rescue ? raptorOrders[phase] : archive ? scribeOrders[phase] : tower ? messengerOrders[phase] : actions[kind];
   const needsLatch = () => ((sewer || fort) && phase === 0 || tower && phase === 2) && !latch;
   const underPlate = () => Math.min(891, v + 89);
   const switchX = () => ox + (ox < 360 ? -97 : 97);
@@ -244,7 +246,7 @@ export function expedition(
   const trait = (n: number) => earned && relic.trait === n;
   const ship = moves[0] === 18 || moves[0] === 7 || moves[0] === 12;
   const transit = () =>
-    !web && !trade && !swamp && !snake && !press && !jail && !organ && !toad && !goat && !race && !sling && !climb && !nightChase && !glide && (kind === 2 || kind === 4 || kind === 9 || kind === 11 || kind === 15);
+    !web && !trade && !swamp && !snake && !press && !jail && !organ && !toad && !goat && !race && !sling && !climb && !nightChase && !glide && !knot && (kind === 2 || kind === 4 || kind === 9 || kind === 11 || kind === 15);
   const rail = () => !!court || !!raid || kind === 0 || kind === 18;
   const delay = () =>
     kind === 6
@@ -300,7 +302,7 @@ export function expedition(
     mastery?.reset(x, y);
     max = life = final ? (phase === 2 ? 5 : 3) : 2 + Math.floor(level / 4);
     if (court || swamp || snake || press || jail || organ || toad || goat || race || sling) max = life = phase === 2 ? 3 : 2;
-    if (climb || nightChase || glide) max = life = 1;
+    if (climb || nightChase || glide || knot) max = life = 1;
     age = clock = hold = 0;
     miss = 0;
     flash = phase === 0 ? 1.3 : 0.94;
@@ -324,6 +326,7 @@ export function expedition(
     climb?.reset(phase, index);
     nightChase?.reset(phase, index);
     glide?.reset(phase, index);
+    knot?.reset(phase, index);
     if (swamp && earned && index === 1) armor++;
     if (trade) {
       trade.reset(phase, index);
@@ -430,7 +433,7 @@ export function expedition(
       c.sfx("win");
     }
     mastery?.reset(x, y);
-    const multi = !court && !swamp && !snake && !press && !jail && !organ && !toad && !goat && !race && !sling && !climb && !nightChase && !glide && (
+    const multi = !court && !swamp && !snake && !press && !jail && !organ && !toad && !goat && !race && !sling && !climb && !nightChase && !glide && !knot && (
       (trait(5) && combo % 3 === 0) ||
       (trait(10) && life === max) ||
       (earned &&
@@ -445,7 +448,7 @@ export function expedition(
       c.sfx("win");
       c.extraCoins += final ? 3 : 1;
       if (final && phase < 2) {
-        if ((web || twins || trade || raid || court || swamp || snake || press || jail || organ || toad || goat || race || sling || climb || nightChase || glide) && phase === 1) {
+        if ((web || twins || trade || raid || court || swamp || snake || press || jail || organ || toad || goat || race || sling || climb || nightChase || glide || knot) && phase === 1) {
           armor++;
           c.fx.burst(x, y, "#8cffda", 47);
           c.sfx("flip");
@@ -472,6 +475,39 @@ export function expedition(
     shock = Math.max(0, shock - dt);
     if (done) {
       if (!hit) finish(true);
+      return;
+    }
+    if (knot) {
+      flash = Math.max(0, flash - dt);
+      if (flash) return;
+      if (knot.called()) {
+        const version = knot.version();
+        (c.say as (text: string, played: () => void, valid: () => boolean) => void)(
+          knot.word(), () => {}, () => knot.version() === version && !c.over && !done,
+        );
+      }
+      age += dt;
+      bx = 367 + 65 * sin(age * (1.15 + phase * .2));
+      by = 353 + 16 * sin(age * 2.34);
+      if (knot.signal()) c.sfx("jump");
+      const outcome = knot.step(dt, earned), traveler = knot.position(), mark = knot.impact();
+      x = traveler.x;
+      y = traveler.y;
+      if (outcome === "strike") {
+        u = mark.x;
+        v = mark.y;
+        impact();
+      } else if (outcome === "letter" || outcome === "land") {
+        c.fx.burst(mark.x, mark.y, "#a9ffdf", outcome === "letter" ? 39 : 14);
+        if (outcome === "letter") {
+          c.fx.burst(mark.x, mark.y, "#ffb781", 36);
+          c.extraCoins++;
+          c.sfx("win");
+        } else c.sfx("flip");
+      } else if (outcome !== "none") {
+        c.fx.burst(mark.x, mark.y, outcome === "water" ? "#70defe" : "#ff795f", 54);
+        damage();
+      }
       return;
     }
     if (glide) {
@@ -1385,7 +1421,7 @@ export function expedition(
     const fit = 1 / aspect;
     g.save();
     g.translate(bx, by);
-    const scale = court || swamp || snake || press || jail || organ || toad || goat || race || sling || climb || nightChase || glide ? 1.55 : final && phase === 2 ? 1.24 : 0.94;
+    const scale = court || swamp || snake || press || jail || organ || toad || goat || race || sling || climb || nightChase || glide || knot ? 1.55 : final && phase === 2 ? 1.24 : 0.94;
     g.scale(scale * fit, scale);
     if (done) {
       g.globalAlpha = hit / 0.45;
@@ -1404,6 +1440,7 @@ export function expedition(
     else if (climb) paintApolion(g, age, phase, hit, reduced);
     else if (nightChase) paintNightHunger(g, age, phase, hit, reduced);
     else if (glide) paintGavilan(g, age, phase, hit, reduced);
+    else if (knot) paintKnot(g, age, phase, hit, reduced);
     else if (web) paintWeaver(g, reduced ? 0 : age, phase, hit * 2, attack.wind());
     else if (twins) paintTwins(g, reduced ? 0 : age, phase, hit * 2, attack.wind());
     else if (trade) paintMerchant(g, reduced ? 0 : age, phase, hit * 2, attack.wind());
@@ -1411,7 +1448,7 @@ export function expedition(
     g.restore();
     g.fillStyle = "#070f27dc";
     g.fillRect(0, 175, 720, 66);
-    if ((court || swamp || snake || press || jail || organ || toad || goat || race || sling || climb || nightChase || glide) && aspect > 1.35) {
+    if ((court || swamp || snake || press || jail || organ || toad || goat || race || sling || climb || nightChase || glide || knot) && aspect > 1.35) {
       g.save();
       g.translate(360, 198);
       g.scale(fit, 1);
@@ -1424,7 +1461,7 @@ export function expedition(
     }
     g.fillStyle = "#05112e7a";
     g.fillRect(0, 483, 720, 424);
-    if (!court && !swamp && !snake && !press && !jail && !organ && !toad && !goat && !race && !sling && !climb && !nightChase && !glide) light.paint(g, age);
+    if (!court && !swamp && !snake && !press && !jail && !organ && !toad && !goat && !race && !sling && !climb && !nightChase && !glide && !knot) light.paint(g, age);
     if (court && !done) court.paint(g, x, earned, reduced, fit);
     if (swamp && !done) swamp.paint(g, reduced, fit);
     if (snake && !done) snake.paint(g, earned, reduced, fit);
@@ -1437,6 +1474,7 @@ export function expedition(
     if (climb && !done) climb.paint(g, fit, reduced, !platformButtons);
     if (nightChase && !done) nightChase.paint(g, fit, reduced);
     if (glide && !done) glide.paint(g, fit, reduced);
+    if (knot && !done) knot.paint(g, fit, reduced, earned);
     if (race && !done) {
       race.paint(g, fit, reduced);
       for (let i = 0; i < 2; i++) {
@@ -1449,7 +1487,7 @@ export function expedition(
         g.restore();
       }
     }
-    if (!flash && !done && !court && !swamp && !snake && !press && !jail && !organ && !toad && !goat && !race && !climb && !nightChase && !glide) {
+    if (!flash && !done && !court && !swamp && !snake && !press && !jail && !organ && !toad && !goat && !race && !climb && !nightChase && !glide && !knot) {
       if (retreat) ring(g, x, y, 47 + retreat * 26, "#62ffdb");
       // Keep the telegraph visible through immunity so a fading shield
       // never reveals a live projectile without warning.
@@ -1462,7 +1500,7 @@ export function expedition(
     if (twins && !done) twins.paint(g, clock, reduced);
     if (trade && !done) trade.paint(g, clock, x, y, reduced);
     if (raid && !done) raid.paint(g, clock, x, reduced, earned && gift === 0);
-    if (!web && !twins && !trade && !raid && !snake && !jail && !toad && !goat && !race && !sling && !climb && !nightChase && !glide && (kind === 10 || kind === 13 || kind === 14 || kind === 16)) {
+    if (!web && !twins && !trade && !raid && !snake && !jail && !toad && !goat && !race && !sling && !climb && !nightChase && !glide && !knot && (kind === 10 || kind === 13 || kind === 14 || kind === 16)) {
       for (let i = 0; i <= 2; i++)
         ring(g, 308 + 52 * i, 506, 13, i < chain ? "#60ffbf" : "#f5c353");
       if (kind === 13) {
@@ -1555,7 +1593,7 @@ export function expedition(
         line(g, 82, 612 + i * 114, 638, 612 + i * 114, "#d7bf8c65", 5);
       drainShell(g, u, v, 26, clock * 2.7, false);
     }
-    if (rail() && !raid && !court && !race && !sling && !climb && !nightChase && !glide) {
+    if (rail() && !raid && !court && !race && !sling && !climb && !nightChase && !glide && !knot) {
       line(g, 55, 811, 665, 811, "#95ffdf59", 6);
       line(g, x - 64, 805, x + 64, 805, "#8cfff0", 16);
     }
@@ -1578,7 +1616,7 @@ export function expedition(
       oval(g, 720 - u, 1370 - v, 34, 34, "#ac5235");
       star(g, 720 - u, 1370 - v, 30, "#ff8570");
     }
-    if (!press && !organ && !toad && !goat && !race && !sling && !climb && !nightChase && !glide && (kind === 6 || kind === 17))
+    if (!press && !organ && !toad && !goat && !race && !sling && !climb && !nightChase && !glide && !knot && (kind === 6 || kind === 17))
       for (let i = 0; i < 3; i++) ring(g, 135 + 225 * i, 675, 76, "#acffcb85");
     if (kind === 7 && !snake && !sling) {
       g.beginPath();
@@ -1605,6 +1643,7 @@ export function expedition(
       !climb &&
       !nightChase &&
       !glide &&
+      !knot &&
       !carrying &&
       !done &&
       (!flash || flash < 0.3) &&
@@ -1655,7 +1694,7 @@ export function expedition(
       }
     }
     if (earned && gift === 5 && (!twins || decoy)) ring(g, 720 - x, y, 31, "#7bffff");
-    if (!court && !swamp && !snake && !press && !jail && !organ && !toad && !goat && !race && !sling && !climb && !nightChase && !glide) {
+    if (!court && !swamp && !snake && !press && !jail && !organ && !toad && !goat && !race && !sling && !climb && !nightChase && !glide && !knot) {
       g.save();
       g.translate(x, y);
       g.scale(fit, 1);
@@ -1711,7 +1750,7 @@ export function expedition(
     }
     g.fillStyle = "#030d24ea";
     g.fillRect(0, 907, 720, 93);
-    if (court || swamp || snake || press || jail || organ || toad || goat || race || sling || climb || nightChase || glide) {
+    if (court || swamp || snake || press || jail || organ || toad || goat || race || sling || climb || nightChase || glide || knot) {
       if (press) {
         slab(g, 18, 924, 110, 55, "#263c58", 11);
         slab(g, 592, 924, 110, 55, "#263c58", 11);
@@ -1726,8 +1765,8 @@ export function expedition(
       g.save();
       g.translate(360, 929);
       g.scale(fit, 1);
-      label(g, done ? "¡Victoria!" : (court?.instruction() ?? swamp?.instruction() ?? snake?.instruction() ?? press?.note() ?? jail?.instruction() ?? organ?.instruction() ?? toad?.instruction() ?? goat?.instruction() ?? race?.instruction() ?? sling?.instruction() ?? climb?.instruction() ?? nightChase?.instruction() ?? glide!.instruction()), 0, 0, aspect > 1.35 ? 40 : 28, "white", (press ? 452 : 690) / fit);
-      label(g, glide ? "Tap or use Space · Let gravity bring you down" : nightChase ? "Swipe or use arrows · The maze keeps moving" : climb ? "Move and jump · Land from above to strike" : sling ? "Pull down to fire  ·  Tap the bank to dodge" : race ? "Swipe or use arrows  ·  Tap Jump or Slide" : goat ? "Drag or use arrows  ·  Land from above to keep bouncing" : toad ? "Drag to aim, hold and release  ·  Arrows and Space" : organ ? "Tap the picture pads  ·  Left, Up, Right on keyboard" : jail ? "Swipe or use arrows  ·  Watch the lights in the corridors" : press ? "Swipe or use arrows  ·  Push from behind" : snake ? "Swipe or use arrows  ·  Avoid your tail and the venom" : swamp ? "Tap a nearby raft or use arrows  ·  Red means danger" : "Slide the paddle  ·  Aim with its edges  ·  Save the rebound",
+      label(g, done ? "¡Victoria!" : (court?.instruction() ?? swamp?.instruction() ?? snake?.instruction() ?? press?.note() ?? jail?.instruction() ?? organ?.instruction() ?? toad?.instruction() ?? goat?.instruction() ?? race?.instruction() ?? sling?.instruction() ?? climb?.instruction() ?? nightChase?.instruction() ?? glide?.instruction() ?? knot!.instruction()), 0, 0, aspect > 1.35 ? 40 : 28, "white", (press ? 452 : 690) / fit);
+      label(g, knot ? "Tap and drag to jump · Arrows and Space" : glide ? "Tap or use Space · Let gravity bring you down" : nightChase ? "Swipe or use arrows · The maze keeps moving" : climb ? "Move and jump · Land from above to strike" : sling ? "Pull down to fire  ·  Tap the bank to dodge" : race ? "Swipe or use arrows  ·  Tap Jump or Slide" : goat ? "Drag or use arrows  ·  Land from above to keep bouncing" : toad ? "Drag to aim, hold and release  ·  Arrows and Space" : organ ? "Tap the picture pads  ·  Left, Up, Right on keyboard" : jail ? "Swipe or use arrows  ·  Watch the lights in the corridors" : press ? "Swipe or use arrows  ·  Push from behind" : snake ? "Swipe or use arrows  ·  Avoid your tail and the venom" : swamp ? "Tap a nearby raft or use arrows  ·  Red means danger" : "Slide the paddle  ·  Aim with its edges  ·  Save the rebound",
         0, 47, aspect > 1.35 ? 27 : 22, "#9dffee", (press ? 452 : 690) / fit);
       g.restore();
     } else {
@@ -1778,14 +1817,14 @@ export function expedition(
       g.fillStyle = "#070f28c9";
       g.fillRect(0, 565, 720, 121);
       label(g, place, 360, 601, 38, ink);
-      label(g, earned && !court && !swamp && !snake && !press && !jail && !organ && !toad && !goat && !race && !sling && !climb && !nightChase && !glide ? relic.guide : instruction(), 360, 653, 26, "white");
+      label(g, earned && !court && !swamp && !snake && !press && !jail && !organ && !toad && !goat && !race && !sling && !climb && !nightChase && !glide && !knot ? relic.guide : instruction(), 360, 653, 26, "white");
     }
     g.restore();
   }
   function bind(scene: Scene) {
     const { down, up, move, act, dir, solve, hint, destroy } = scene;
-    if (organ || toad || goat || race || sling || climb || nightChase) {
-      const dispose = onInterrupt(organ?.cancel ?? toad?.cancel ?? goat?.cancel ?? race?.cancel ?? sling?.cancel ?? climb?.cancel ?? nightChase!.cancel);
+    if (organ || toad || goat || race || sling || climb || nightChase || knot) {
+      const dispose = onInterrupt(organ?.cancel ?? toad?.cancel ?? goat?.cancel ?? race?.cancel ?? sling?.cancel ?? climb?.cancel ?? nightChase?.cancel ?? knot!.cancel);
       scene.destroy = () => { dispose(); destroy?.call(scene); };
     }
     scene.down = (p) => {
@@ -1801,6 +1840,7 @@ export function expedition(
       else if (climb) { if (!flash && !done && (!platformButtons || p.y < 867)) climb.down(p); }
       else if (nightChase) { if (!flash && !done) nightChase.down(p); }
       else if (glide) { if (!flash && !done) glide.flap(); }
+      else if (knot) { if (!flash && !done) knot.down(p); }
       else aim(p);
     };
     scene.move = (p) => {
@@ -1823,6 +1863,8 @@ export function expedition(
         if (!flash && !done && c.ptr.down) climb.move(p);
       } else if (nightChase) {
         if (!flash && !done && c.ptr.down) nightChase.move(p);
+      } else if (knot) {
+        if (!flash && !done && c.ptr.down) knot.move(p);
       } else if (!organ && !glide) aim(p);
     };
     scene.up = (p) => {
@@ -1836,6 +1878,7 @@ export function expedition(
       else if (sling && !flash && !done) sling.up(p);
       else if (climb && !flash && !done) climb.up(p);
       else if (nightChase && !flash && !done) nightChase.up(p);
+      else if (knot && !flash && !done) knot.up(p);
     };
     scene.dir = (d) => {
       if (!active) dir?.call(scene, d);
@@ -1851,6 +1894,7 @@ export function expedition(
       else if (climb && !flash && !done) climb.arrow(d);
       else if (nightChase && !flash && !done) nightChase.steer(d);
       else if (glide && !flash && !done && d === "up") glide.flap();
+      else if (knot && !flash && !done) knot.arrow(d);
     };
     scene.act = () => {
       if (active && twins) {
@@ -1863,6 +1907,7 @@ export function expedition(
       else if (active && sling && !flash && !done) sling.launch();
       else if (active && climb && !flash && !done) climb.jump();
       else if (active && glide && !flash && !done) glide.flap();
+      else if (active && knot && !flash && !done) knot.start();
       else if (!active) act?.call(scene);
     };
     scene.hint = () => {
@@ -1878,6 +1923,7 @@ export function expedition(
       else if (active && climb && !flash && !done) climb.hint();
       else if (active && nightChase && !flash && !done) nightChase.hint();
       else if (active && glide && !flash && !done) glide.hint();
+      else if (active && knot && !flash && !done) knot.hint();
       else if (active && jail && !flash && !done) {
         const turn = jail.next();
         if (turn) {
@@ -1925,6 +1971,7 @@ export function expedition(
       if (climb) { if (!flash && !done) climb.guide(); return; }
       if (nightChase) { if (!flash && !done) nightChase.guide(); return; }
       if (glide) { if (!flash && !done) glide.guide(); return; }
+      if (knot) { if (!flash && !done) knot.guide(); return; }
       if (sling) {
         if (flash || done) return;
         const at = sling.position().x;
@@ -1973,6 +2020,11 @@ export function expedition(
         ...(twins ? { reflections: twins.count(), observing: twins.closed(clock), mirrorTime: clock, decoy } : {}),
         ...(trade ? { marketTime: clock, cargo: trade.cargo(), packed: trade.packed(),
           scanning: trade.scanned(), gated: trade.gate(clock), listening: trade.listening(clock) } : {}),
+        ...(knot && active ? { knotTime: knot.time(), knotIndex: knot.index(), knotLetters: knot.progress(),
+          knotCount: knot.count(), knotInAir: knot.airborne(), knotWind: knot.wind(), knotAim: knot.aim(),
+          knotX: knot.position().x, knotY: knot.position().y, knotLocks: knot.locks(), knotLandings: knot.landings(),
+          knotWord: knot.word(), knotRight: knot.correctRight(), knotMissing: knot.missing(), knotCorrection: knot.correction(),
+          knotLeftX: knot.leftX(), knotRightX: knot.rightX(), knotDuration: knot.duration(), knotOpen: knot.open() } : {}),
         ...(glide && active ? { glideTime: glide.time(), glideY: glide.position().y, glideVY: glide.vy(),
           glideDistance: glide.distance(), glideIndex: glide.index(), glideFeather: glide.feather(), glideShield: glide.shield(),
           glideWind: glide.wind(), glideEye: glide.eye(), glideCrossing: glide.sampledY(), glideFlaps: glide.flaps(),
@@ -2028,7 +2080,7 @@ export function expedition(
     tick,
     paint,
     gain,
-    remember: twins?.remember ?? trade?.remember ?? raid?.remember ?? court?.remember ?? swamp?.remember ?? snake?.remember ?? press?.remember ?? jail?.remember ?? organ?.remember ?? toad?.remember ?? goat?.remember ?? race?.remember ?? sling?.remember ?? climb?.remember ?? nightChase?.remember ?? glide?.remember,
+    remember: twins?.remember ?? trade?.remember ?? raid?.remember ?? court?.remember ?? swamp?.remember ?? snake?.remember ?? press?.remember ?? jail?.remember ?? organ?.remember ?? toad?.remember ?? goat?.remember ?? race?.remember ?? sling?.remember ?? climb?.remember ?? nightChase?.remember ?? glide?.remember ?? knot?.remember,
     reset,
     active: () => active,
     fraction:()=>!active?0:(phase+1-life/Math.max(1,max))/(final?3:1),

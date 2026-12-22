@@ -222,7 +222,7 @@ The transferred games aventura, carrera, deletrea, frases, parejas, conecta, ban
 | honda | bot-pass | Ten terraces, fifty structures, local favors and a three-part sling duel · see the [review report](REVIEW-A-GAMES-REPORT.md#honda--the-colossuss-quarry) |
 | comecocos | bot-pass | Hunter tactics, live route hints and the three-chamber Night Hunger finale · see the [review report](REVIEW-A-GAMES-REPORT.md#comecocos--the-night-hungers-chase) |
 | vuelo | bot-pass | Breathing gates, timed count and the Gavilán storm route · see the [review report](REVIEW-A-GAMES-REPORT.md#vuelo--the-gaviláns-storm-route) |
-| ahorcado | bot-pass | 5/5 in 60s · Word families, retreat, rescue and flood retries |
+| ahorcado | bot-pass | Word families, flood retries and Nudo’s three timed crossings · see the [review report](REVIEW-A-GAMES-REPORT.md#ahorcado--the-knots-letter-bridge) |
 | escuadron | bot-pass | Ten physical formations, cargo powers and a three-part Accuser finale · see the [review report](REVIEW-A-GAMES-REPORT.md#escuadrón-de-palabras--ten-flight-sectors-and-the-accusers-ship--21-december) |
 | meteoros | bot-pass | Ten belts, thirty routes, two-thumb steering and an original Comet finale · see the [review report](REVIEW-A-GAMES-REPORT.md#lluvia-de-meteoros--ten-asteroid-belts-and-the-comet-of-judgment--21-december) |
 | neon | bot-pass | Ten arena layouts, separate touch sticks, well powers and the Queen of False Light · see the [review report](REVIEW-A-GAMES-REPORT.md#enjambre-de-neón--ten-arenas-and-the-queen-of-false-light--21-december) |
