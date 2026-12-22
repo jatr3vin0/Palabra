@@ -54,8 +54,8 @@ export function useToasts(say: (t: string) => void): Toast[] {
 }
 export function Toasts({ items }: { items: Toast[] }) {
   return (
-    <div className="pointer-events-none absolute bottom-[110px] left-3 z-20 flex flex-col gap-2">
-      {items.map((t) => <ToastCard key={t.id} t={t} />)}
+    <div className="pointer-events-none absolute left-1/2 top-[6px] z-20 origin-top -translate-x-1/2 scale-[.72]">{/* over the progress bar: the old spot (bottom left) covered answers and thumb buttons */}
+      {items.slice(-1).map((t) => <ToastCard key={t.id} t={t} />)}
     </div>
   );
 }

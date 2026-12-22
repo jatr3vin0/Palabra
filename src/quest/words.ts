@@ -27,7 +27,7 @@ const PICS: Record<string, [string, string]> = {
   leche: ["🥛", "comida"], queso: ["🧀", "comida"], huevo: ["🥚", "comida"], plato: ["🍽️", "comida"],
   uva: ["🍇", "comida"], fruta: ["🍎", "comida"], trigo: ["🌾", "comida"], "maíz": ["🌽", "comida"],
   campo: ["🌄", "naturaleza"], planta: ["🌱", "naturaleza"], "árbol": ["🌳", "naturaleza"],
-  "río": ["🏞️", "naturaleza"], piedra: ["🪨", "naturaleza"], roca: ["🏔️", "naturaleza"],
+  "río": ["🏞️", "naturaleza"], piedra: ["🪨", "naturaleza"], roca: ["🪨", "naturaleza"],
   hielo: ["🧊", "naturaleza"], serpiente: ["🐍", "animales"], camino: ["🛤️", "lugares"],
   castillo: ["🏰", "lugares"], ciudad: ["🏙️", "lugares"], bosque: ["🌲", "naturaleza"],
   lago: ["🛶", "lugares"], desierto: ["🏜️", "lugares"], colina: ["⛰️", "naturaleza"],
@@ -150,7 +150,7 @@ export function shortGloss(en: string, max = 26): string {
 export const ALL_WORDS: Word[] = (v5 as V5[]).map((r) => {
   const o = OLD_BY_ES.get(r.es.toLowerCase());
   const a = AT[r.id];
-  const enFull = o?.en ?? r.en, en = shortGloss(enFull);
+  const enFull = r.es === "este" ? "east" : o?.en ?? r.en, en = shortGloss(enFull); // "este" is taught as the direction, next to norte / sur / oeste
   return { id: o?.id ?? r.id, es: o?.es ?? r.es, en, ...(en !== enFull ? { enLong: enFull } : {}), say: o?.say, emoji: a ? `pic:${a[0]}:${a[1]}` : (o?.emoji || r.emoji || ""), cat: o?.cat ?? r.topic ?? "", u: o?.u ?? r.u ?? BAND_UNIT[r.band], st: r.station };
 });
 /** One sense-checked example sentence per word (Tatoeba, CC BY 2.0 FR), spoken by the F5 voice; shown when a word is first met. */

@@ -11,7 +11,7 @@
 import { FX, shuffle, type Look } from "./draw";
 import { drawItem } from "./draw";
 import { perks } from "./armor";
-import { markSeen, pickWords, pool, record, S, stageOf } from "./store";
+import { markSeen, clash, pickWords, pool, record, S, stageOf } from "./store";
 import type { Word } from "./words";
 import { onAnswer } from "./engage/bridge";
 import { notifyUserGesture, speakSpanish, stopSpeaking } from "~/lib/voice";
@@ -367,7 +367,6 @@ export class Session implements GameCtx {
     const pics = src.filter((w) => w.emoji);
     const asked = o.mode === "w2p" || o.mode === "p2w";
     // The learning engine picks the target (due and failed words first, new words paced in); options are other words, never a duplicate meaning or picture.
-    const clash = (a: Word, b: Word) => a.es.toLowerCase() === b.es.toLowerCase() || a.en.toLowerCase() === b.en.toLowerCase() || (!!a.emoji && a.emoji === b.emoji);
     const draw = (from: Word[]) => {
       const ws0 = pickWords(n, from, avoid);
       return ws0.length < n ? pickWords(n, from) : ws0;
