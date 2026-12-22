@@ -38,6 +38,7 @@ function load(path) {
   return out;
 }
 const { T } = (mods["../spoken"] = load("spoken"));
+mods["./pinballPhysics"] = load("games/pinballPhysics");
 mods["./starTables"] = load("games/starTables");
 const { table } = load("games/table");
 function setup(level = 1, radio = true) {

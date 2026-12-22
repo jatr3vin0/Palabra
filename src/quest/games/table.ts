@@ -1,3 +1,4 @@
+import { reflectBall, reflectRail } from "./pinballPhysics";
 import { horizon } from "./horizons";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
@@ -41,8 +42,7 @@ const spinnerWords = ["manzana", "pera", "luna"];
 const spinnerPictures = ["🍎", "🍐", "🌙"];
 const pivots = [152, 568],
   py = 768,
-  arm = 174,
-  R = 17;
+  arm = 174;
 function label(g: G, t: string, x: number, y: number, size = 26, col = "#fff") {
   g.font = "900 " + size + "px system-ui";
   g.textAlign = "center";
@@ -242,54 +242,11 @@ export function table(c: GameCtx, radio = false) {
     b.vy -= 135;
     c.sfx("tick");
   }
-  // Resolve relative normal speed at a moving contact, then transfer a little spin.
-  function reflect(
-    nx: number,
-    ny: number,
-    ux: number,
-    uy: number,
-    e: number,
-    boost = 0,
-  ) {
-    const vx = b.vx - ux,
-      vy = b.vy - uy,
-      vn = vx * nx + vy * ny;
-    if (vn >= 0) return false;
-    const rub = (vy * nx - vx * ny - b.spin * R) * 0.045;
-    b.vx += (-(1 + e) * vn + boost) * nx + rub * ny;
-    b.vy += (-(1 + e) * vn + boost) * ny - rub * nx;
-    b.spin += rub / R;
-    return true;
-  }
   function segment(
-    x: number,
-    y: number,
-    u: number,
-    v: number,
-    r: number,
-    omega = 0,
-    elasticity = 0.81,
-    boost = 0,
+    x: number, y: number, u: number, v: number, r: number,
+    omega = 0, elasticity = 0.81, boost = 0,
   ) {
-    const dx = u - x,
-      dy = v - y;
-    const t = clamp(
-      ((b.x - x) * dx + (b.y - y) * dy) / (dx * dx + dy * dy),
-      0,
-      1,
-    );
-    const ax = x + dx * t,
-      ay = y + dy * t;
-    const d = Math.hypot(b.x - ax, b.y - ay);
-    if (d >= r + R || !d) return;
-    const nx = (b.x - ax) / d,
-      ny = (b.y - ay) / d;
-    b.x = ax + nx * (r + R + 0.02);
-    b.y = ay + ny * (r + R + 0.02);
-    if (
-      reflect(nx, ny, -omega * (ay - y), omega * (ax - x), elasticity, boost) &&
-      omega !== 0
-    ) {
+    if (reflectRail(b, x, y, u, v, r, omega, elasticity, boost) && omega !== 0) {
       flips++;
       last = -1;
       c.sfx("tick");
@@ -453,7 +410,7 @@ export function table(c: GameCtx, radio = false) {
         b.x = a.x + 63 * nx;
         b.y = a.y + 63 * ny;
         if (
-          reflect(nx, ny, 0, 0, 0.88, lamps[i] > 0 ? 0 : 255) &&
+          reflectBall(b, nx, ny, 0, 0, 0.88, lamps[i] > 0 ? 0 : 255) &&
           lamps[i] <= 0
         )
           light(i);
@@ -839,6 +796,7 @@ export function table(c: GameCtx, radio = false) {
     shake = 0;
   });
   return {
+    pinballKit: () => ({ spare: extra, magnet, mult }),
     update: tick,
     draw,
     solve: pilot,

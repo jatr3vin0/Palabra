@@ -79,7 +79,7 @@ Galería de chispas | Catacumbas del Peligro | Mecha de Contienda | Collect the 
 Campo de pistas | Campo de Precaución | Sembrador de Tropiezos | Deduce the buried mines and cut the named relay → Chord between tremors and cut two relays → Disarm three relays and walk the cleared route while the terraces shake | Native ward and sonar, extra sonar on a clean chord
 Clave de colores | Cámara del Discernimiento | Camaleón de la Mentira | Find gold, avoid its red reflection → Hold the beat until the ring closes → Remember the fading light |  Hit from the right on the first try
 Letras cruzadas | Biblioteca de la Verdad | Censor del Testimonio | Trace the glyphs in order → Follow the right-angle path → Join the two live terminals |  Cross the middle in both directions
-Mesa de estrellas | Firmamento de la Promesa | Relojero de Vanidad | Slide under the falling light → Intercept the orbit → Intercept the rebound |  Bounce up from the left flipper
+Mesa de estrellas | Firmamento de la Promesa | Relojero de Vanidad | Charge the called return lane and ricochet into both gears → Lock the ball and open two returns during live multiball → Break the side banks and shoot the dial through the sliding escapement | Carried spare ball, magnet and scoring multiplier
 
 ### Campaign variety check · 21 December
 
@@ -95,7 +95,7 @@ The campaign test checks all 55 routes and their ten standard levels. Each route
 
 ### Post-mission finale audit · 22 December
 
-The latest 550-level browser sweep still reached a shared objective sequence after the native mission in seven games. Several of these games already have their own native boss scenes. The extra encounter also needs to carry the same movement, hazards and earned equipment through to the final win.
+The latest 550-level browser sweep still reached a shared objective sequence after the native mission in six games. Several of these games already have their own native boss scenes. The extra encounter also needs to carry the same movement, hazards and earned equipment through to the final win.
 
 | Game | Shared instruction recorded by the level-ten run |
 | --- | --- |
@@ -105,6 +105,5 @@ The latest 550-level browser sweep still reached a shared objective sequence aft
 | Burbujas de Palabras | Break the shell and catch both halves |
 | Clave de colores | Remember the fading light |
 | Letras cruzadas | Join the two live terminals |
-| Mesa de estrellas | Intercept the rebound |
 
 The roster and collision samples establish that the assigned guardians differ in appearance and attack patterns. Review of actual play still has to establish how different each encounter feels, including at the slower settings.

@@ -596,6 +596,8 @@ Ten tunnel approaches now use distinct colored strata and authored lower opening
 
 ## Mesa de estrellas · `flipper`
 
+The Relojero's three cabinets preserve physical pinball after the native Celestial Crown. The called return lane charges the ball and arms a protection window. Each stage needs a timed flipper rebound. The second table locks the ball and launches real multiball, and the last table requires bank and dial shots through a moving escapement. Choosing the wrong launch lane costs a heart and holds the same word. An unprotected drain costs a heart independently of Spanish progress.
+
 Ten cabinets now have different plunger exits, bumper geometry and table art. Their guides and spring rails change the bounce. Claiming the named bumper arms a return shot for a cabinet-specific favor. The Celestial Crown closes level ten with three live seals under a sweeping, tilting and split ward. Two touch contacts can hold separate flippers. See [the review report](REVIEW-A-GAMES-REPORT.md) for physics, touch and voice checks.
 
 | Batch | Item | Initial finding | Current behavior and limits |

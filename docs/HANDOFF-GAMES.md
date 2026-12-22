@@ -210,7 +210,7 @@ The transferred games aventura, carrera, deletrea, frases, parejas, conecta, ban
 | buscaminas | bot-pass | 3/3 in 50s · Sembrador minefields, Spanish relays and a physical escape |
 | adivina | bot-pass | 3/3 in 45s · Two-lock wolf setback, tower movement and illustrated daily chest across ten levels |
 | crucigrama | bot-pass | 3/3 in 60s · Spoken landmarks, painted streets and opening gates |
-| flipper | bot-pass | 3/3 in 52 seconds with all three hearts · Ten cabinets, two-thumb controls and three Celestial Crown seals |
+| flipper | bot-pass | 3/3 in 51s · Physical gear lanes, multiball and sliding escapement |
 | ladrillos | bot-pass | Wing returns and protected catches · Level 10 has a continuous three-phase Hammer rally |
 | calle | bot-pass | Truck horn and night crossings · Level 10 has sinking rafts, a moving prow and ferry locks |
 | serpiente | bot-pass | Length gates and swipe steering · Level 10 keeps the tail through pressure plates and venom lanes |
