@@ -51,8 +51,18 @@ async function run() {
       check(dbg().lobby, "daily menu");
       const record = dbg().lobby;
       if (record.result) {
-        tap(345, 727);
+        share = "";
+        const canvas = q.engine.canvas;
+        const box = canvas.getBoundingClientRect();
+        canvas.dispatchEvent(new MouseEvent("click", {
+          clientX: box.x + 345 * box.width / 720,
+          clientY: box.y + 727 * box.height / 1000,
+        }));
+        const dialog = document.querySelector("dialog[data-pair-score]");
+        const buttons = Array.from(dialog?.querySelectorAll("button") || []);
+        buttons.find((button) => button.textContent === "Copy")?.click();
         check(share === record.result && share.includes("racha"), "copy");
+        buttons.find((button) => button.textContent === "Close")?.click();
       }
       tap(320, 604);
       const board = () => dbg().daily;

@@ -805,7 +805,7 @@ The ten Solo levels have different board outlines and room colors. Each deal pla
 | 225 | 9 | Partial | Modos • Travesía · Travesía ties price order to kitchen time, cooking to map time and a matched city landmark to a stamp. |
 | 225 | 10 | Partial | Solo • adjacent match · Matching adjacent sets reveals another hidden card when available. |
 | 225 | 11 | Partial | Fortaleza · The 64-card board supports zoom. The guardian obscures a row and the torch holds the fog off for 16 game seconds. |
-| 225 | 12 | Not located | Reto diario · A UTC daily deal uses ten phrases. Best score, streak and first daily reward persist locally. The copy action was checked with a stub. |
+| 225 | 12 | Not located | Reto diario · A UTC daily deal uses ten phrases. Best score, streak and first daily reward persist locally. Completed scores open a selectable text card with native Share or Copy when supported. The browser fixtures cover denied access, canceling, the manual fallback and rotation. |
 | 225 | 13 | Core found | Pass and play · A miss hands off play. Stealing doubles value and the Mío action adds one. |
 | 225 | 14 | Not located | Modos • Frases · Frases uses authored beginnings and endings. A completed pair plays the full phrase. Plausible alternatives outside the phrase bank are excluded. |
 | 225 | 15 | Not located | Casa · The walking character travels between rooms and carries selections. Matching cards occupy distinct rooms. |

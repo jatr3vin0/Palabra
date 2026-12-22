@@ -69,19 +69,89 @@ export function dailyLobby() {
       " flips · racha " +
       last.streak
     : "";
-  let notice = "";
-  function copy() {
-    if (!result) return;
-    notice = "Score shown below";
+  let panel: HTMLDialogElement | undefined;
+  function closeScore() {
+    if (panel?.open) panel.close();
+    panel?.remove();
+    panel = undefined;
+  }
+  function shareScore() {
+    if (!result || panel?.open) return;
+    const dialog = document.createElement("dialog"),
+      score = document.createElement("textarea"),
+      title = document.createElement("h2"),
+      status = document.createElement("p"),
+      actions = document.createElement("div");
+    const payload = { text: result };
+    panel = dialog;
+    dialog.dataset.pairScore = "";
+    dialog.dataset.en = "";
+    dialog.setAttribute("aria-label", "Share daily score");
+    dialog.style.cssText =
+      "margin:auto;box-sizing:border-box;width:min(90vw,440px);max-height:84dvh;overflow:auto;background:#10213c;color:#fff;border:1px solid #4e7692;border-radius:23px;padding:20px;font:500 16px/1.45 system-ui";
+    title.textContent = "Share daily score";
+    title.style.cssText = "margin:0 0 12px;color:#ffd97e;font-weight:800;font-size:22px";
+    score.setAttribute("aria-label", "Daily score");
+    score.readOnly = true;
+    score.rows = 3;
+    score.value = result;
+    score.style.cssText =
+      "box-sizing:border-box;width:100%;resize:none;user-select:text;-webkit-user-select:text;background:#081529;color:#fff;border:1px solid #4e7692;border-radius:12px;padding:12px;font:inherit";
+    status.setAttribute("role", "status");
+    status.textContent = "Select the score to copy it manually.";
+    status.style.cssText = "margin:8px 0 12px;color:#deefff";
+    actions.style.cssText = "display:flex;flex-wrap:wrap;gap:8px";
+    function button(text: string, run: (button: HTMLButtonElement) => void) {
+      const control = document.createElement("button");
+      control.type = "button";
+      control.textContent = text;
+      control.style.cssText =
+        "padding:10px 14px;min-height:44px;border-radius:12px;background:#c6f7ed;color:#123451;font-weight:800";
+      control.onclick = () => run(control);
+      actions.append(control);
+    }
+    function selectScore() {
+      score.focus();
+      score.select();
+    }
+    if (typeof navigator.share === "function" && navigator.canShare?.(payload) !== false)
+      button("Share", async (control) => {
+        control.disabled = true;
+        try {
+          await navigator.share(payload);
+          if (panel === dialog) closeScore();
+        } catch (error) {
+          if (panel !== dialog) return;
+          if (!(error instanceof DOMException) || error.name !== "AbortError") {
+            status.textContent = "Sharing unavailable. Select the score to copy it.";
+            selectScore();
+          }
+          control.disabled = false;
+        }
+      });
     if (navigator.clipboard?.writeText)
-      navigator.clipboard.writeText(result).then(
-        () => {
-          notice = "Copied ✓";
-        },
-        () => {
-          notice = "Copy unavailable • take a screenshot";
-        },
-      );
+      button("Copy", async (control) => {
+        control.disabled = true;
+        try {
+          await navigator.clipboard.writeText(result);
+          if (panel === dialog) status.textContent = "Copied";
+        } catch {
+          if (panel !== dialog) return;
+          status.textContent = "Copy unavailable. Select the score to copy it manually.";
+          selectScore();
+        } finally {
+          control.disabled = false;
+        }
+      });
+    button("Select text", selectScore);
+    button("Close", closeScore);
+    dialog.addEventListener("keydown", (event) => event.stopPropagation());
+    dialog.addEventListener("close", () => {
+      if (panel === dialog) closeScore();
+    });
+    dialog.append(title, score, status, actions);
+    document.body.append(dialog);
+    dialog.showModal();
   }
   function draw(g: G) {
     slab(g, 17, 184, 686, 810, "#0a1730", 28);
@@ -118,7 +188,7 @@ export function dailyLobby() {
     );
     if (played) {
       slab(g, 58, 684, 604, 85, "#384776", 20);
-      label(g, notice || "Copy score", 360, 727, 27, ice, 555);
+      label(g, "Share score", 360, 727, 27, ice, 555);
       label(g, result, 360, 819, 22, gold, 650);
     } else
       label(
@@ -132,7 +202,7 @@ export function dailyLobby() {
       );
     label(g, "Volver", 360, 938, 29, ice, 650);
   }
-  return { day, draw, copy, result, streak };
+  return { day, draw, shareScore, closeScore, result, streak };
 }
 export function pairDay(
   c: GameCtx,

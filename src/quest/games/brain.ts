@@ -13,7 +13,7 @@ import { setPiece } from "./scenery";
 import { stageIndex, mission, onSurge, tier } from "./review";
 import { T } from "../spoken";
 import { pilgrimLook, card, clamp, shuffle, txt } from "../draw";
-import type { GameDef } from "../engine";
+import type { GameDef, Session } from "../engine";
 import { S } from "../store";
 import { PHRASES, type Word } from "../words";
 
@@ -67,6 +67,17 @@ export const parejas: GameDef = mission({
     const race=pairRival<Cd>(ctx,size);
     let trial:ReturnType<typeof pairTrial>|undefined;
     let daily:ReturnType<typeof pairDay>|undefined,lobby:ReturnType<typeof dailyLobby>|undefined;
+    const canvas = (ctx as Session).engine?.canvas;
+    // Wait for a completed tap. Opening on pointer down can put a dialog
+    // control under the same touch when the screen is in landscape.
+    function shareClick(event: MouseEvent) {
+      if (!lobby || !canvas) return;
+      const box = canvas.getBoundingClientRect();
+      const x = (event.clientX - box.left) * 720 / box.width;
+      const y = (event.clientY - box.top) * 1000 / box.height;
+      if (x >= 58 && x <= 662 && y >= 684 && y < 769) lobby.shareScore();
+    }
+    canvas?.addEventListener("click", shareClick);
     let keep:ReturnType<typeof pairKeep>|undefined;
     let menu=false,sentences=false;
     let duel = false,
@@ -536,12 +547,12 @@ export const parejas: GameDef = mission({
       },
       down(p) {
         if(lobby){
-          if(p.y>=888){lobby=undefined;return}
+          if(p.y>=888){lobby.closeScore();lobby=undefined;return}
           if(p.x<58||p.x>662)return;
           if(p.y>=565&&p.y<=664){
             daily=pairDay(ctx,phrases,album,lobby.day);
-            lobby=undefined;menu=false;
-          }else if(p.y>=684&&p.y<769)lobby.copy();
+            lobby.closeScore();lobby=undefined;menu=false;
+          }
           return
         }
         if(trial)return trial.down(p);
@@ -624,10 +635,14 @@ export const parejas: GameDef = mission({
         if (!c) return;
         cards.filter((x) => x.w.id === c.w.id).forEach((x) => (x.flash = 1.4));
       },
+      destroy() {
+        canvas?.removeEventListener("click", shareClick);
+        lobby?.closeScore();
+      },
       dbg: () => ({lobby:lobby&&{streak:lobby.streak,result:lobby.result},trial:trial?.dbg(),daily:daily?.dbg(),keep:keep?.dbg(),menu,sentences,race:race.dbg(),album:album.dbg(),palace,house:house.dbg(),triple, listening: listening?.w.id, board, sector:room.name, seal:roomBoard?.seal, favorPaid, eyes, cardWidth:W, cardHeight:H, run, loot, ice,light,dark:dark(),shifts,scouts,shuffleIn,preview, slide, lock, flips, duel,
         cards: cards.map(a=>({lamp:a===lamp,walker:a===walker,flash:a.flash,stolen:a.stolen,retry:a.retry,face:a.face.es,room:a.room,x:a.x+W/2,y:a.y+H/2,id:a.w.id,kind:a.sound?"sound":a.pic?"picture":"word",es:a.w.es,done:a.done,hazard:a.hazard,open:a.open})) }),
       solve() {
-        if(lobby)lobby=undefined;
+        if(lobby){lobby.closeScore();lobby=undefined;}
         if(trial)return trial.solve();
         if(daily)return daily.solve();
         if(keep)return keep.solve();

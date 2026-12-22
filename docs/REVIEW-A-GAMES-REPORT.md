@@ -2137,3 +2137,17 @@ The first phase asks for a colored source and an unbroken right-angle run. Takin
 All 1,144 collection runs cleared across 55 games and 572 levels. Another 20 Conecta campaigns covered the ten towns in desktop and landscape. Both Chromium and WebKit exercised recovery from a wrong source and a broken route, a real win with the bridge lock and coil hold, and a knockout in both phone layouts. Four playback checks matched the archived verde and azul recordings to their wire cues and verified that the two clips did not overlap. All 16 native touch regressions passed. Before-and-after captures cover the three final phases. The standalone opened the 550 core levels in each browser and preserved all 110 sessions through rotation. All 2,169 required recordings match the archive. Physical iPhone testing and pronunciation review remain open.
 
 The Retry button opened a fresh level-ten town after all four knockout cases. The fresh completion bot finished 28/28 with three hearts in 70 seconds and no page errors. The static build passed with ALLOW_MISSING_VOICE=1. TypeScript reported no diagnostics under src.
+
+### Parejas · daily score sharing
+
+The old copy action could leave the score drawn in the canvas with no way to select it. After one daily clear, Share score now opens a selectable score card. A second tap can open the native share sheet or copy the text when the browser provides those functions. A canceled share leaves the card open. If the browser denies sharing or copying, the player can select the same score for manual copy. The payload contains the game, UTC day, points, flips and streak. No new spoken lines.
+
+Opening the card on touch down could put its Close control beneath the same touch in landscape. The dialog now opens after the canvas click. It retains the same score through rotation and closes on a game switch. The daily board remains deterministic by UTC and saves the best result and streak locally.
+
+The level-ten audit cleared the native room and all three guardian phases in both automated profiles. Gemelos de la Apariencia still uses the shared reflection and recall objectives. A dedicated memory encounter remains in the overhaul.
+
+Chromium and WebKit passed 60 score-card scenarios across portrait, landscape and desktop. These include rotation with an open card, selecting text without APIs, clipboard rejection, native sharing success, cancellation and denial, and a game switch with the dialog open. Automated share and copy calls use browser fixtures and do not contact a recipient or write to the system clipboard. The two engines also cleared 28 daily boards with the expected UTC deals, row shifts and streaks. Before-and-after score captures cover all three layouts.
+
+All 1,144 collection campaigns cleared across 55 games and 572 levels with full Spanish credit. The standalone opened all 550 core levels in both browser engines and kept all 110 sessions through rotation. The archive matched 2,169 required recordings, and the source TypeScript diagnostic filter was empty. A physical iPhone share-sheet check remains open.
+
+The fresh Parejas bot finished 12/12 with three hearts and no page errors. The static build passed with ALLOW_MISSING_VOICE=1.

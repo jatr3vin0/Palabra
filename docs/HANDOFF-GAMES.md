@@ -150,6 +150,8 @@ Any new spoken text (game `name`, `howto`, prompt strings) must go through the v
 
 **21 December · Araña del Lisonjero**  Conecta's level-ten guardian uses called-color circuits, a folding web bridge and an insulated final coil. The town keeps its doubled wires, and the encounter preserves all earned Spanish credit. See the [finale review](REVIEW-A-GAMES-REPORT.md#conecta--the-flatterers-web).
 
+**21 December · Parejas daily score**  A completed UTC challenge opens a score card after a full tap. The card offers native Share and Copy on supporting browsers and selectable text on the local phone preview. See the [daily score review](REVIEW-A-GAMES-REPORT.md#parejas--daily-score-sharing).
+
 [Historical upgrade review](ARCADE-695.md) · All 695 items indexed across 55 games. [Checks, adaptations and outstanding physical phone review](REVIEW-A-GAMES-REPORT.md).
 
 Follow-up on the historical lists · [Burbujas, retry feedback, directional speech and Conecta bridges](REVIEW-A-GAMES-REPORT.md#shared-recovery-display-and-burbujas-follow-up). All 550 recovery checks include the visible correction and the successful retry.
