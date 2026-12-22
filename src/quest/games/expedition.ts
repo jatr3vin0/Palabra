@@ -12,6 +12,7 @@ import { axes, redirectEquip } from "./thumbs";
 import type { GameCtx, Pt, Scene, Session } from "../engine";
 import type { LessonId } from "./lessons";
 import { landscape, palette, setHorizon } from "./horizons";
+import { finalArena } from "./finalArena";
 import { line, oval, ring, slab, tau, type G } from "./field";
 
 import { journey, actions, relicRule } from "./pilgrimage";
@@ -261,6 +262,7 @@ export function expedition(
   const relic = relicRule(route);
   const emblem = insignia(id);
   const art = landscape(biome, seed, route, visit.profile, colors, id, emblem);
+  const facade = final ? finalArena(id) : undefined;
   const drawBoss = effigy(visit, sky, ink, nightColor);
   const attack = assault(visit);
   const light = lantern(id, level);
@@ -2787,10 +2789,13 @@ export function expedition(
       g.restore();
       return;
     }
-    if (art) g.drawImage(art, 0, 0);
-    g.fillStyle = "#03092274";
-    g.fillRect(0, 0, 720, 1000);
-    if (final && !aguijon && !jaguar && !eye && !brimstone) {
+    const backdrop = facade ?? art;
+    if (backdrop) g.drawImage(backdrop, 0, 0);
+    if (!facade) {
+      g.fillStyle = "#03092274";
+      g.fillRect(0, 0, 720, 1000);
+    }
+    if (final && !facade && !aguijon && !jaguar && !eye && !brimstone) {
       for (let i = 0; i < 18; i++) {
         const a = (i * tau) / 18 + (reduced ? 0 : elapsed * 0.2);
         line(

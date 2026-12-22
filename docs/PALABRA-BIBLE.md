@@ -554,3 +554,5 @@ Pending vocabulary recordings now follow the active round. An old recording that
 Aventura's river chase calls ¡Agáchate! when the player needs to duck. The radio checks whether the recording fits before the obstacle arrives. The gameplay calls ¡Cerca! and ¡Yo! also have checked replacements. See the [chase warning and pronunciation review](REVIEW-A-GAMES-REPORT.md#chase-warnings-and-short-gameplay-recordings).
 
 Regular guardian families now preview distinct projectile silhouettes before firing. Each projectile follows the marked route. See the [guardian projectile review](REVIEW-A-GAMES-REPORT.md#regular-guardian-projectile-silhouettes) for the timing, collision and browser checks.
+
+Twenty-eight level ten fights now have purpose-built arenas, including the Alivio aqueduct, the Vanidad market and the Hipocresía mirror hall. The painted landmarks frame the native encounter. See the [arena review](REVIEW-A-GAMES-REPORT.md#level-ten-arena-art).

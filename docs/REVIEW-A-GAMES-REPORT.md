@@ -3113,3 +3113,13 @@ The 15 regular guardian families now have distinct projectile shapes. A Lobo pre
 The model recognized all 15 shapes across the 150 regular profiles. Under the fastest configured level and remix multipliers, those profiles still allowed at least 66 frames of safe warning at the default pace. Both slower settings lengthened each warning. The geometry comparison matched all 2,613,600 hit tests across the 550 stages, including the final phases. Chromium and landscape WebKit covered both warning and live art across all 495 regular visits, including Bloques' dedicated Mantis sweep. Before-and-after landscape captures cover one visit per game in warning and live phases. No new spoken text. Physical iPhone readability and play feel remain open.
 
 All 1,144 collection campaigns passed at full Spanish credit. The 165 warmed-up guardian paint samples in landscape WebKit created zero canvas gradients. The standalone preview matched all 2,169 required recordings.
+
+### Level ten arena art
+
+The visual comparison found 28 final encounters using the same horizon treatment. Each now has scenery drawn around its own fight. A few examples are the mirror frames behind Parejas, the pressure mains behind Tuberías, the ore rails behind Gemas, and the radio masts and dish behind Frases. The quietest part of the painting sits behind the targets to keep words, hazards and aim markers readable. Each scene is painted once when the level loads.
+
+Arena art adds no hitboxes, text or recordings. Boss movements, timing, rewards, stage objectives and Spanish credit use their existing paths. The other 27 final encounters already draw their own arenas.
+
+Mobile-sized portrait Chromium and landscape WebKit each captured all three phases of all 55 finales before and after the change. In each browser, exactly 84 of the 165 paired renders changed, matching the three phases of the 28 new settings. All phases opened with no page errors. The 55 closing-phase samples measured 660 warmed-up paints in landscape WebKit. None of the updated arenas created a canvas gradient during those paints. The portable build still matched all 2,169 required voice assets.
+
+The final static build cleared all 1,144 automated campaigns across 55 games and 572 stages at full Spanish credit. The source diagnostic filter was empty. Physical iPhone play, human pronunciation review and live microphone behavior remain open.
