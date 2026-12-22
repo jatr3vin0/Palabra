@@ -2763,3 +2763,7 @@ Forty additional pointer checks confirmed that a rejected crate staging sends th
 All 26 model checks passed. The square's sideways tuck preserves its orientation and only pays a shield and spin credit after a valid landing. Unsupported, blocked and ordinary rotations do not count. The other piece treatments and the three-technique multiplier also passed.
 
 Two hundred browser scenarios across ten levels, two engines and both phone layouts confirmed the three live clue directions and completed excavation and duel missions. Six standalone playback checks identified the real archived recordings for Izquierda, El tesoro está abajo and Derecha. Each finished after the current vocabulary recording had finished. The clue does not count as an answer and appears with the matching arrow as the piece moves relative to the buried column.
+
+### Historical upgrade recheck · Columnas cascade speech
+
+The current static build played all 120 expected color clips across ten levels in Chromium and WebKit. Each run reproduced a four-wave cascade and a follow-up drop, with rojo heard a second time. The probe matched each actual decoded recording, checked its duration, and verified the order and non-overlap. Level five repeated the test at 80% playback. Both browsers also passed the level-ten probe with the embedded recordings in the current phone preview. An initial preview probe used the catalog URL and could not find a visible Play button. The game-specific preview URL opened the intended session and passed.
