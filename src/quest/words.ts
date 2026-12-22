@@ -13,7 +13,7 @@ import sentencesBest from "./data/sentences-best.json";
 import { VILLAGES } from "./villageData";
 
 /** `emoji` is "" for words with no honest picture: those are drilled with text-only questions. `u` = curriculum unit. */
-export type Word = { id: string; es: string; en: string; emoji: string; cat: string; say?: string; u?: string; /** station (route number 1–41) that teaches it */ st?: number };
+export type Word = { id: string; es: string; en: string; /** the full English gloss, when `en` had to be shortened to fit on a game label */ enLong?: string; emoji: string; cat: string; say?: string; u?: string; /** station (route number 1–41) that teaches it */ st?: number };
 export type Unit = { id: string; cefr: string; title: string; n: number; verse: { ref: string; text: string } | null; draft?: boolean };
 export const MUNDO = "a0-mundo";
 
@@ -140,10 +140,18 @@ type V5 = { id: string; es: string; en: string; topic?: string; emoji?: string; 
 const OLD_BY_ES = new Map(OLD_WORDS.map((w) => [w.es.toLowerCase(), w]));
 const AT = atlas as unknown as Record<string, [number, number]>;
 export const BAND_UNIT: Record<string, string> = { A1: "v-A1", A2: "v-A2", B1: "v-B1", B2: "v-B2" };
+/** A long dictionary gloss ("to know (a fact), to know how") is cut to its first sense so it fits a game label; the full text stays in `enLong`. */
+export function shortGloss(en: string, max = 26): string {
+  if (en.length <= max) return en;
+  for (const sep of [";", ","]) { const h = en.split(sep)[0].trim(); if (h.length >= 3 && h.length <= max) return h; }
+  const cut = en.slice(0, max + 1).replace(/\s+\S*$/, "").replace(/[\s,;(]+$/, "");
+  return cut.length >= 3 ? cut : en.slice(0, max);
+}
 export const ALL_WORDS: Word[] = (v5 as V5[]).map((r) => {
   const o = OLD_BY_ES.get(r.es.toLowerCase());
   const a = AT[r.id];
-  return { id: o?.id ?? r.id, es: o?.es ?? r.es, en: o?.en ?? r.en, say: o?.say, emoji: a ? `pic:${a[0]}:${a[1]}` : (o?.emoji || r.emoji || ""), cat: o?.cat ?? r.topic ?? "", u: o?.u ?? r.u ?? BAND_UNIT[r.band], st: r.station };
+  const enFull = o?.en ?? r.en, en = shortGloss(enFull);
+  return { id: o?.id ?? r.id, es: o?.es ?? r.es, en, ...(en !== enFull ? { enLong: enFull } : {}), say: o?.say, emoji: a ? `pic:${a[0]}:${a[1]}` : (o?.emoji || r.emoji || ""), cat: o?.cat ?? r.topic ?? "", u: o?.u ?? r.u ?? BAND_UNIT[r.band], st: r.station };
 });
 /** One sense-checked example sentence per word (Tatoeba, CC BY 2.0 FR), spoken by the F5 voice; shown when a word is first met. */
 const SENT = new Map<string, { es: string; en: string }>();

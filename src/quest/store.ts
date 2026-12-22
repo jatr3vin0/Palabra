@@ -206,7 +206,7 @@ let noNew = false;
 /** Review-only stops (the Arbour, Beulah…): the engine asks only words already learned. */
 export function setNoNew(v: boolean): void { noNew = v; }
 export function pickWords(n: number, from: Word[] = pool(), exclude: string[] = []): Word[] {
-  const cand = from.filter((w) => !exclude.includes(w.id) && w.es.length <= 22 && w.en.length <= 26);
+  const cand = from.filter((w) => !exclude.includes(w.id) && w.es.length <= 22);
   const byId = new Map(cand.map((w) => [w.id, w]));
   const clash = (a: Word, b: Word) => a.es.toLowerCase() === b.es.toLowerCase() || a.en.toLowerCase() === b.en.toLowerCase() || (!!a.emoji && a.emoji === b.emoji);
   const ids = srsPlan({ n: Math.min(cand.length, n * 3), now: Date.now(), cards: rec, pool: cand.map((w) => w.id), current: introQueue().map((w) => w.id).filter((id) => byId.has(id)), maxNew: noNew ? 0 : 3, warm: warmUp() });
