@@ -2299,3 +2299,17 @@ Chromium and WebKit passed 40 direct checks. Twenty runs covered all ten Escalad
 The collection cleared 1,144 runs across 55 games and 572 levels. Both engines opened all 550 core levels and kept 110 live sessions through rotation. The standalone matched all 2,169 required recordings. The static build passed with ALLOW_MISSING_VOICE=1 and TypeScript reported no source diagnostics.
 
 The fresh Escalada bot finished 3/3 with three hearts and no page errors in 45 seconds.
+
+### Carriles · the Rival’s last road
+
+The native six forks and their distinct obstacles keep the same grades, routes and recovery rules. The previous Corredor de la Prisa placed free-moving gold targets after the road. The new finale stays on a continuous three-lane runner. It uses touch lane taps and swipes, arrow keys, and separate translucent Jump and Slide buttons. The runner changes lanes over time and has to reach the proper height or slide at the obstacle. A jump that finishes too early still hits the gap.
+
+The first sector has a gap and a boulder before the named fork. The second requires sliding under a lintel and staying centered through a beam. The last sector has a marked sweeper, a rival that cuts from the side into the middle, and a low finish gate. The Spanish fork sets a checkpoint. A miss after that returns the runner to the same route. Taking the wrong fork rewinds to the approach and repeats the exact call without changing earlier word grades. The earned relic widens the collision and beam timing margins. No new spoken lines.
+
+The direct checks cover correct and early jumps, a button-triggered slide, lane timing, false forks, beam balance, the sweeper and rival collisions, a checkpoint retry, rotation in flight, pause with a pending gesture, keyboard direction, defeat and Retry. Four playback probes compare the two successive fork calls to their archived recordings. Before-and-after captures cover the three sectors. Physical iPhone play and pronunciation listening remain open.
+
+Chromium and WebKit passed 48 direct cases in portrait and landscape. Twenty runs covered all ten Carriles levels. Eight more finales reached the finish after saving the Spanish fork and sliding under the last gate. The landscape WebKit sample stayed at or below 18 ms across 90 intervals and created zero linear or radial gradients in 24 sampled paints.
+
+The collection cleared 1,144 runs across 55 games and 572 levels. Both engines opened the 550 core stages and preserved 110 live sessions through rotation. The standalone matched all 2,169 required recordings. The static build passed with ALLOW_MISSING_VOICE=1 and the required TypeScript source filter was empty.
+
+The fresh Carriles bot finished 3/3 with three hearts and no page errors in 73 seconds.

@@ -38,7 +38,7 @@ Simón Dice | Órgano de la Vigilia | Director del Silencio | Echo a two-note Sp
 Arma la Frase | Torre del Mensajero | Lengua de Confusión | Connect three relay posts → Carry the order to the radio-cleared ferry → Prime the ground relay and hold at the antenna | Pass the middle then pause
 Las Piedras del Pantano | Islas del Cieno | Sapo de la Pereza | Charge and land on the named stone → Use moving and spring stones around the tongue → Jump from the saved stone into the open throat | Wider landing window
 Sube la Colina | Riscos de Dificultad | Cabra del Vértigo | Bounce onto the named tool → Use the spring to cross a high gap in the wind → Dodge rockfall and land on the open crest | Wider ledges
-Corre por el Carril | Calzada de los Atajos | Corredor de la Prisa | Change lanes to catch gold → Climb the gold steps → Change lanes to catch gold |  Change lanes and stay low
+Corre por el Carril | Calzada de los Atajos | Corredor de la Prisa | Jump roadblocks and take the named fork → Slide the lintel and center the beam → Dodge the sweeper and rival, then slide the exit | Wider maneuver windows
 Invasores de Palabras | Baluarte de la Fe | Ariete de Incredulidad | Repair the called bunker and hit the moving barrel → Break the escort and then its engine → Disable both emitters and fire through the core shutter |  Fire from a stop
 La Honda de David | Cantera de Humillación | Coloso de Soberbia | Intercept the rebound → Stay on the seal to charge → Line up below the shield to fire |  Pull down then swing up
 Aventura del Peregrino | Sendero de la Cruz | Apolión del Valle | Get under the ledge to leap → Climb the gold steps → Break the shell, catch both halves |  Leap across the center

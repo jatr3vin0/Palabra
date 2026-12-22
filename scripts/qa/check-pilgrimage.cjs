@@ -764,3 +764,12 @@ assert.equal(goatWarning(1.1), 1);
 assert.equal(goatWarning(2.1), 2);
 assert.equal(goatWarning(3.2), 0);
 console.log("PASS Escalada moving crest, closed window, and telegraphed rockfall");
+
+const { rivalLift, rivalBalance } = compile("rivalRoad");
+assert.equal(rivalLift(0), 0);
+assert.ok(rivalLift(.43) > 120, "a centered jump clears the road");
+assert.ok(rivalLift(.06) < 35, "an early jump is back near the road at impact");
+assert.equal(rivalBalance(.10, false), true);
+assert.equal(rivalBalance(.40, false), false);
+assert.equal(rivalBalance(.40, true), true, "the earned relic widens the safe balance strip");
+console.log("PASS Carriles jump timing and real centered beam tolerance");

@@ -327,6 +327,8 @@ Level ten keeps timed hops, drifting rafts, sinking supports and a named dock. O
 
 ## Corre por el Carril · `carriles`
 
+Level ten keeps a continuous road and real lanes. Time the jump or slide, center the beam, and take the named fork to save the checkpoint. The final road adds a moving sweeper and a rival who cuts into the middle.
+
 | Batch | Item | Initial finding | Current behavior and limits |
 | --- | --- | --- | --- |
 | 320 | 1 | Core found | Inspected pressure, flood advance, armor and recovery. Tested that a second hit consumes the stored revive without a word error. |

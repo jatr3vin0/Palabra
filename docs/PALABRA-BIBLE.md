@@ -450,3 +450,5 @@ Simón Dice keeps its music pads in Director del Silencio. Echo the called phras
 Piedras carries charge and release across Sapo de la Pereza. Jump into the current, land on the called stone and use spring stones past the tongue. The named checkpoint carries into the moving final approach, which needs an open throat at landing. See the [toad review](REVIEW-A-GAMES-REPORT.md#piedras--the-toads-crossing).
 
 Escalada keeps automatic bouncing and air steering in Cabra del Vértigo. Land on the named tool to save a high camp. Reach the upper ledges on a real spring, then cross the rockfall shaft and bounce through the open summit crest. See the [mountain review](REVIEW-A-GAMES-REPORT.md#escalada--the-goats-summit).
+
+Carriles keeps the scrolling road and physical lane changes in Corredor de la Prisa. Jump or slide under real obstacles, use the named fork to set a checkpoint, and pass a moving sweeper and a rival on the last road. See the [road review](REVIEW-A-GAMES-REPORT.md#carriles--the-rivals-last-road).
