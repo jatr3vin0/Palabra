@@ -94,6 +94,7 @@ export function screen<S extends Scene>(scene: S): S {
  .pal-display{overflow:visible!important;box-shadow:none!important;background:transparent!important}
  .pal-display>canvas{transform:scale(var(--pal-x),var(--pal-y));transform-origin:center;border-radius:0!important}
  .pal-display>canvas+div{transform:scale(var(--pal-hud),var(--pal-y));transform-origin:center}
+ body[data-screen]:not([data-screen=play]) .pal-display>canvas+div{transform:none}
  body.testing:has(.pal-display) #root>div:first-child{top:0!important;bottom:0!important}
  body.testing:has(.pal-display) #toolbar{background:none;pointer-events:none;padding:env(safe-area-inset-top) max(5px,env(safe-area-inset-right)) 0 max(5px,env(safe-area-inset-left))}
  body.testing:has(.pal-display) #toolbar button{pointer-events:auto;background:#07152780;color:#fff;border:1px solid #b6fcff54;border-radius:24px;font-size:13px;min-height:38px;padding:0 12px;text-shadow:0 1px 3px #00152a}
@@ -102,6 +103,7 @@ export function screen<S extends Scene>(scene: S): S {
  .pal-display>canvas+div>div:has(button[aria-label="Escuchar"]){transform:scale(1.08,1.12);transform-origin:top center}
  }
  @media(orientation:portrait){
+ .pal-display>canvas+div>div:has(>button[aria-label="Salir"],>button[aria-label="Escuchar"]){transform:scaleY(calc(var(--pal-hud)/var(--pal-y)));transform-origin:top center}
  body.testing:has(.pal-display) #root>div:first-child{top:calc(42px + env(safe-area-inset-top))!important;bottom:env(safe-area-inset-bottom)!important}
  body.testing:has(.pal-display) #toolbar{min-height:42px;background:#111c34}
  body.testing:has(.pal-display) #playing{visibility:visible}

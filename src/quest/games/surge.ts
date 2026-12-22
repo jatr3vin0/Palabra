@@ -80,6 +80,7 @@ export function mountPower(c: GameCtx, id: LessonId, announce: (name: string) =>
   button.type = "button";
   if (!iconOnly) button.title = name + " · " + description + " (Shift)";
   style.textContent = `
+ body[data-screen]:not([data-screen=play]) #pal-power{display:none!important}
  #pal-power,body.testing #toolbar #pal-power{touch-action:manipulation;pointer-events:auto;min-height:44px;font:900 12px/1 system-ui;cursor:pointer;min-width:64px;padding:0 8px;border:1px solid #ffe6a1;border-radius:22px;color:#251437;background:linear-gradient(#fff29f,#ffad45);box-shadow:0 0 14px #ffbb4255;white-space:nowrap;text-shadow:none}
  #pal-power:disabled,body.testing #toolbar #pal-power:disabled{background:#12253ddd;color:#bcd3ec;border-color:#456287;box-shadow:none;cursor:default}
  body>#pal-power{position:fixed;z-index:1105;right:max(6px,env(safe-area-inset-right));top:18%}

@@ -88,7 +88,7 @@ export function ravine(c: GameCtx, radio = false) {
   function route() {
     if (!radio || call || c.progress >= c.goal) return;
     const fork = track[turns * 5 + 4];
-    if (!fork || fork.z - z > 395) return;
+    if (!fork || fork.z - z > 480) return;
     call = c.round(3, { speak:false });
     c.setPrompt({ say:call.target.es, es:call.target.es });
     c.say(call.target.es);
@@ -350,11 +350,6 @@ export function ravine(c: GameCtx, radio = false) {
         for (let j = 0; j < 3; j++) {
           const x = (j - 1) * 211;
           slab(g, x - 99, -242, 198, 235, "#273751", 14);
-          if (call && d <= 70) {
-            const w = call.options[j];
-            c.item(g, w, w.emoji ? "w2p" : "w2e", x, -151, w.emoji ? 145 : 83, { hl: +(c.hintOn && w === call.target) });
-          }
-          label(g, "↰↑↱"[j], x, -36, 44);
         }
       } else if (a.kind === "branch") {
         for (const j of [-1, 1]) line(g, j * 304, 0, j * 304, -266, "#643534", 32);
@@ -367,11 +362,21 @@ export function ravine(c: GameCtx, radio = false) {
       }
       g.restore();
     }
-    // Keep distant gate labels readable while the runner clears the last obstacle.
-    if (call && track[turns * 5 + 4].z - z > 70) {
+    // Every door carries its own picture from the moment the word is called: large above the far doors, then riding down onto them.
+    if (call) {
+      const d = track[turns * 5 + 4].z - z,
+        k = scale(d),
+        near = clamp((k - 0.36) / 0.34, 0, 1),
+        gap = Math.max(176, 211 * k),
+        mid = clamp(center(d), 72 + gap, 648 - gap) * (1 - near) + center(d) * near,
+        top = Math.max(318, Y(d) - 242 * k - 78),
+        y = top * (1 - near) + (Y(d) - 135 * k) * near;
       for (let i = 0; i < 3; i++) {
-        const w = call.options[i];
-        c.item(g, w, w.emoji ? "w2p" : "w2e", 133 + 227 * i, 332, 93, { hl: +(c.hintOn && w === call.target) });
+        const w = call.options[i],
+          x = mid + (i - 1) * gap,
+          size = Math.max(w.emoji ? 118 : 72, (w.emoji ? 145 : 83) * k);
+        if (near < 1) line(g, x, y + size * 0.4, center(d) + (i - 1) * 211 * k, Y(d) - 200 * k, "#ffffff88", 5);
+        c.item(g, w, w.emoji ? "w2p" : "w2e", x, y, size, { hl: +(c.hintOn && w === call.target) });
       }
     }
     if (finish - z < 440 && !call) label(g, "⚑", center(finish - z), Y(finish - z) - 45, 114);

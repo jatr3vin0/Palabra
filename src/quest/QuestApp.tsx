@@ -49,6 +49,7 @@ export function QuestApp(): ReactNode {
   const levelRef = useRef<{ station: number; game: string; level: number } | null>(null);
   const [scale, setScale] = useState(0.6);
   const [screen, setScreen] = useState<Screen>("boot");
+  useLayoutEffect(() => { document.body.dataset.screen = screen; }, [screen]); // lets floating game controls hide as soon as play stops
   const screenRef = useRef<Screen>("boot");
   screenRef.current = screen;
   const [, bump] = useState(0);

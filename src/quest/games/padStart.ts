@@ -15,6 +15,7 @@ function controls(c: GameCtx, id: Pilot) {
   const buttons = new Map<Dir, HTMLButtonElement>();
   const style = document.createElement("style");
   style.textContent = `
+    body[data-screen]:not([data-screen=play]) #arcade-controls{display:none}
     #arcade-controls {position:fixed;inset:0;pointer-events:none;z-index:1106}
     #arcade-controls button {position:absolute;pointer-events:auto;touch-action:none;user-select:none;
       width:clamp(56px,15vw,74px);height:clamp(56px,15vw,74px);border-radius:38%;

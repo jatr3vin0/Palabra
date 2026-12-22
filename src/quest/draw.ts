@@ -107,6 +107,9 @@ export function card(g: CanvasRenderingContext2D, x: number, y: number, w: numbe
 /** A quiz item: picture (w2p) or Spanish word chip (p2w). */
 export function drawItem(g: CanvasRenderingContext2D, w: Word, mode: "w2p" | "p2w" | "w2e" | "e2w", x: number, y: number, size: number, o: { hl?: number; alpha?: number; tint?: string } = {}): void {
   g.save();
+  // A tall phone stretches the board: draw answer cards in their natural proportions.
+  const m = g.getTransform(), q = Math.hypot(m.a, m.b) / Math.max(1e-4, Math.hypot(m.c, m.d));
+  if (q < 0.95) { g.translate(x, y); g.scale(1, q); g.translate(-x, -y); }
   if (o.alpha != null) g.globalAlpha = o.alpha;
   if (mode === "w2p") {
     g.beginPath();
