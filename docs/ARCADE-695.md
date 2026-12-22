@@ -925,6 +925,8 @@ Ten courses now offer 24 peak paths. Correct Spanish activates the blue shortcut
 
 ## Rayo Violeta · `rayo`
 
+Ten authored playfield silhouettes run beneath the native fortress mission. Aguijón de la Ira keeps live flight, weapon changes, limited plasma and incoming fire across three phases. Recovered vocabulary modules arm spread fire, then the focused beam, then the mixed-weapon siege. The actual projectile type and the target's opening decide which impacts count.
+
 | Batch | Item | Initial finding | Current behavior and limits |
 | --- | --- | --- | --- |
 | 320 | 1 | Core found | Catch red for spread or blue for beam. A mismatch costs a life and switches at minimum rank. The same word returns. A correct catch restores the hull and full rank. Shots keep their launch weapon and power through a switch. |

@@ -466,3 +466,5 @@ El Ahorcado keeps jump arcs, crosswind and moving decks in Nudo de Desesperació
 La Gran Carrera keeps steering, braking, nitro and an independent rival in Auriga de Vanagloria. The named fuel grants grip on the canal and powers the drawbridge approach. The garage pays the level-ten prize only after the final first-place finish. See the [race review](REVIEW-A-GAMES-REPORT.md#carrera--aurigas-storm-circuit).
 
 Escuadrilla del Pacífico has ten authored coastlines. Albatros de la Tempestad keeps flight, twin and triple gunfire, limited loops, a guns-off rescue and a sustained landing on the named moving deck. See the [sortie review](REVIEW-A-GAMES-REPORT.md#aviones--the-albatross-carrier-sortie).
+
+Rayo Violeta has ten authored citadel landscapes. The Aguijón finale uses the native flight and gun choices across three physical encounters. The called module equips spread or beam and reloads plasma. Close parries earn armor. Live relays, the moving prism slit and the final shutter require real projectile contact. See the [Aguijón review](REVIEW-A-GAMES-REPORT.md#rayo-violeta--aguijón-de-la-ira).

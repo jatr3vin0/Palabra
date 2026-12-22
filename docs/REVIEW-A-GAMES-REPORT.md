@@ -2417,3 +2417,21 @@ The collection cleared all 1,144 automated runs across 55 games and 572 levels. 
 In landscape WebKit, the 90 sampled finale frame intervals stayed at or below 20 ms, with a median of 17 ms. Sampled paints created no gradients in the finale or in native levels 1, 6 and 10 after warming the canvas.
 
 The fresh Aviones bot finished 3/3 with three hearts and no page errors in 55 seconds.
+
+### Rayo Violeta · Aguijón de la Ira
+
+Rayo is a vertically scrolling fortress shooter. Its main challenge is steering under fire while lining up the useful weapon. The native route keeps the alternating cargo, Spanish fortress seals, medal chains, limited plasma, warning and moving barrage gaps, the shelter rescue and the recovery pickup. The audit found that the old level-ten arena replaced those decisions with taps and shared arena actions. The native city also used the same scrolling shapes at all ten levels.
+
+The ten native playfields now have different architecture. Watchtowers, magma bridges, canals, gardens, ice shelves, foundries, arc gates, turbines, ramps and a broken bastion use separately drawn silhouettes and a pre-rendered scrolling tile. The native combat and lesson rules stay intact so that earlier hazards and practiced words keep their existing behavior. Native and finale keyboard pilots can now trigger plasma with X.
+
+Aguijón keeps English text for the controls and the recorded Spanish words for the modules. Flying through the wrong module costs protection and repeats the call. Each matched module reloads plasma and brings a useful gun online. In the relay phase, spread rounds must reach two separated targets during their own firing windows. A close plasma parry clears the screen, pays coins, restores armor and briefly opens the relay covers. The second phase needs beam fire to pass a moving aperture and reach the prism. The last phase needs spread on both outer plates and a manual switch to beam for a moving heart. The heart stays sealed until the plates break. The barrage changes from a moving lane gap to crossing fire and a denser double curtain. Impacts use visible bursts, equipment messages and damage marks. The native Spanish grade survives the fight and Retry returns to the mission.
+
+There are no new spoken lines. The finale calls three different previously completed words through the existing radio. Browser playback checks can establish which archive clips play and when they start. Human pronunciation and physical iPhone play remain open. Further native world review must verify how different its lane challenges, local rewards and non-final guardian encounters feel across the ten levels.
+
+The native model completed 100 mixed flights. All ten levels passed both campaign passes, and four extra seeds passed the three finale phases in both orientations. Chromium and WebKit passed 36 phone-sized interaction cases, 16 more at 50% and 65% speed and 12 desktop cases. Four playback tests each matched three distinct archived clips without overlap. The before-and-after captures cover the level-ten fight. The campaign contact sheet covers all ten native playfields.
+
+The collection passed 1,144 automated runs covering 55 games and 572 levels. Both browser engines opened all 550 core stages and completed 110 in-session rotation checks. All 2,169 required recordings matched the archive. The warmed landscape paints created no gradients in the finale or in native levels 1, 6 and 10. The static build used ALLOW_MISSING_VOICE=1. The TypeScript source diagnostic filter was empty, and the full command still reported 22 diagnostics outside src.
+
+The fresh Rayo bot cleared 3/3 in 58 seconds, with all three hearts and no page errors.
+
+All 90 sampled finale intervals in landscape WebKit stayed at or below 18 ms. The median was 17 ms.

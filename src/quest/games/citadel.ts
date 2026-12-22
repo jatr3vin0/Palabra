@@ -1,4 +1,4 @@
-import { horizon } from "./horizons";
+import { citadelTerrain, terrainIndex } from "./citadelTerrain";
 import { onSurge } from "./surge";
 import { guided, cue } from "./coach";
 import type { GameCtx, GameDef, Round, Pt } from "../engine";
@@ -39,6 +39,7 @@ export function siege(c: GameCtx, radio = false) {
   c.manualEnd = true;
   const l = (c as GameCtx & { level?: number }).level ?? 1,
     scheduled = 28 + Math.floor(l / 3) * 2;
+  const terrain = citadelTerrain(l);
   let arrival = scheduled;
   const foes: Foe[] = [],
     bolts: Bolt[] = [],
@@ -533,19 +534,7 @@ export function siege(c: GameCtx, radio = false) {
     g.restore();
   }
   function draw(g: G) {
-    g.fillStyle = "#221c46";
-    g.fillRect(0, 0, 720, 1000);
-    horizon(g, c);
-    for (let i = 0; i < 13; i++) {
-      const h = ((i * 89 + t * 116) % 1157) - 100,
-        a = 360 + 100 * Math.sin(i * 3);
-      slab(g, a - 180, h, 360, 86, "#3c3464", 12);
-      for (const j of [-1, 1]) {
-        slab(g, a + j * 186 - 18, h, 36, 86, "#7f618b", 6);
-        line(g, a + j * 185, h + 10, a + j * 185, h + 65, "#ffad74", 5);
-        slab(g, j < 0 ? 2 : 652, h, 64, 76, "#654878", 9);
-      }
-    }
+    terrain(g, t);
     for (const lane of lanes)
       if (lane.y < 900) {
         for (const side of [-1, 1]) {
@@ -732,7 +721,16 @@ export function siege(c: GameCtx, radio = false) {
     flash = 0;
     pulse();
   });
+  function pulseKey(event: KeyboardEvent) {
+    if (event.code !== "KeyX" || event.repeat || event.altKey || event.metaKey || event.ctrlKey || c.over || !hp[2]) return;
+    pulse();
+    event.preventDefault();
+  }
+  if (typeof window !== "undefined") window.addEventListener("keydown", pulseKey);
   return {
+    destroy() {
+      if (typeof window !== "undefined") window.removeEventListener("keydown", pulseKey);
+    },
     draw,
     update,
     solve,
@@ -755,6 +753,7 @@ export function siege(c: GameCtx, radio = false) {
       if (c.ptr.down && p.y < 846) steer(p);
     },
     dbg: () => ({
+      terrain: terrainIndex(l),
       town,
       townAge,
       siteHit,

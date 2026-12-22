@@ -227,7 +227,7 @@ The transferred games aventura, carrera, deletrea, frases, parejas, conecta, ban
 | meteoros | bot-pass | Ten belts, thirty routes, two-thumb steering and an original Comet finale · see the [review report](REVIEW-A-GAMES-REPORT.md#lluvia-de-meteoros--ten-asteroid-belts-and-the-comet-of-judgment--21-december) |
 | neon | bot-pass | Ten arena layouts, separate touch sticks, well powers and the Queen of False Light · see the [review report](REVIEW-A-GAMES-REPORT.md#enjambre-de-neón--ten-arenas-and-the-queen-of-false-light--21-december) |
 | aviones | bot-pass | Ten coastlines and a three-part Albatros sortie · see the [review report](REVIEW-A-GAMES-REPORT.md#aviones--the-albatross-carrier-sortie) |
-| rayo | bot-pass | 3/3 in 49s · Site call, shield catch, two barrage gaps and locked cores |
+| rayo | bot-pass | 3/3 in 58s · Ten citadel landscapes, live gun modes and plasma through Aguijón’s three phases |
 | campanas | bot-pass | 3/3 in 50s · Co-op call window, matching arms and owl quota |
 | modulo | bot-pass | 3/3 in 58s · Timed shutters, rear lane, surge retry and core |
 | tunel | bot-pass | 3/3 in 57s · Ten routes, five new powers, 30 audio checks, 60 guardian finishes |

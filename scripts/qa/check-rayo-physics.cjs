@@ -44,7 +44,9 @@ function load(path) {
   return out;
 }
 const { T } = (mods["../spoken"] = load("spoken"));
+const { terrainIndex } = (mods["./citadelTerrain"] = load("games/citadelTerrain"));
 const { siege } = load("games/citadel");
+assert.equal(new Set(Array.from({ length: 10 }, (_, i) => terrainIndex(i + 1))).size, 10);
 function setup(level = 1, radio = true) {
   let count = 0;
   const heard = [],
