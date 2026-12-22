@@ -40,11 +40,14 @@ function label(
   g.textBaseline = "middle";
   g.fillText(t, x, y);
 }
-function poly(g: G, color: string, ...v: number[]) {
+const roadEdges = [-1, 1] as const;
+function quad(g: G, color: string, ax: number, ay: number, bx: number, by: number, cx: number, cy: number, dx: number, dy: number) {
   g.fillStyle = color;
   g.beginPath();
-  g.moveTo(v[0], v[1]);
-  for (let i = 2; i < v.length; i += 2) g.lineTo(v[i], v[i + 1]);
+  g.moveTo(ax, ay);
+  g.lineTo(bx, by);
+  g.lineTo(cx, cy);
+  g.lineTo(dx, dy);
   g.closePath();
   g.fill();
 }
@@ -329,18 +332,21 @@ export function ravine(c: GameCtx, radio = false) {
     return 360 + (130 * Math.sin((z + d) / 270) + bend * 239) * (1 - scale(d));
   }
   const Y = (d: number) => 221 + 587 * scale(d);
+  let sky: CanvasGradient | undefined;
   function draw(g: G) {
-    const sky = g.createLinearGradient(0, 155, 0, 850);
-    sky.addColorStop(0, "#674181");
-    sky.addColorStop(0.43, "#ffae73");
-    sky.addColorStop(1, "#532b41");
+    if (!sky) {
+      sky = g.createLinearGradient(0, 155, 0, 850);
+      sky.addColorStop(0, "#674181");
+      sky.addColorStop(0.43, "#ffae73");
+      sky.addColorStop(1, "#532b41");
+    }
     g.fillStyle = sky;
     g.fillRect(0, 0, 720, 1000);
     oval(g, 465, 288, 84, 84, "#ffe9a3");
     for (let i = -1; i < 9; i++) {
       const x = i * 120 + 64 * Math.sin(z * 0.002 + i),
         y = 261 + 71 * Math.cos(i * 2);
-      poly(
+      quad(
         g,
         i % 2 ? "#603d57" : "#a65353",
         x - 140,
@@ -362,7 +368,7 @@ export function ravine(c: GameCtx, radio = false) {
         a = center(d + 24),
         v = Y(d),
         b = Y(d + 24);
-      poly(
+      quad(
         g,
         (i + Math.floor(z / 24)) % 2 ? tone(c, 3) : tone(c, 4),
         a - 320 * kk,
@@ -374,7 +380,7 @@ export function ravine(c: GameCtx, radio = false) {
         u - 320 * k,
         v,
       );
-      for (const j of [-1, 1]) {
+      for (const j of roadEdges) {
         line(g, u + j * 318 * k, v, a + j * 318 * kk, b, tone(c, 5), 10 * k);
         if ((i + Math.floor(z / 24)) % 2)
           line(g, u + j * 106 * k, v, a + j * 106 * kk, b, "#e79563", 5 * k);
@@ -469,7 +475,7 @@ export function ravine(c: GameCtx, radio = false) {
     if (finish - z < 440)
       label(g, "⚑", center(finish - z), Y(finish - z) - 45, 114);
     if (beam()) {
-      poly(g, "#8d623c", 321, 590, 399, 590, 447, 852, 273, 852);
+      quad(g, "#8d623c", 321, 590, 399, 590, 447, 852, 273, 852);
       for (let i = 0; i < 9; i++) {
         const v = 590 + ((z * 3 + i * 30) % 270),
           w = 36 + (v - 590) * 0.18;
