@@ -1,4 +1,6 @@
 import { line } from "./field";
+import { secondsUntil } from "./coach";
+import { timedCue } from "./radio";
 import type { GameCtx, Scene, Session, Pt } from "../engine";
 import type { Word } from "../words";
 import { T } from "../spoken";
@@ -975,6 +977,10 @@ export function townGrid(c: GameCtx, look: Look): Scene {
       return;
     }
   }
+  function floodStage() {
+    const depth = rows();
+    return depth >= n - 1 ? 3 : depth >= Math.ceil(n / 2) ? 2 : depth ? 1 : 0;
+  }
   function update(dt: number) {
     if (travel > 0) travel = Math.max(0, travel - dt);
     if (collapse > 0) collapse -= dt;
@@ -1021,7 +1027,10 @@ export function townGrid(c: GameCtx, look: Look): Scene {
         if (charged >= 0) {
           lightning = 3;
           shielded = false;
-          c.say(warnings[groups[charged]]);
+          const wire = charged, network = route, strike = strikes;
+          timedCue(c, warnings[groups[wire]], () =>
+            !c.over && !wait && route === network && charged === wire && strikes === strike && !shielded
+              ? secondsUntil(c, lightning) : 0);
           c.sfx("tick");
         }
       }
@@ -1046,15 +1055,16 @@ export function townGrid(c: GameCtx, look: Look): Scene {
         }
       }
     }
-    night += dt / (50 + rank * 5);
+    const floodPeriod = 50 + rank * 5;
+    night += dt / floodPeriod;
     // Warn on first ingress, halfway up and just before overflow.
-    // Prevent repeated warnings when a delivery lowers the waterline.
-    const depth = rows();
-    const warning =
-      depth >= n - 1 ? 3 : depth >= Math.ceil(n / 2) ? 2 : depth ? 1 : 0;
+    const warning = floodStage();
     if (warning > flood) {
       flood = warning;
-      c.say(T.ropeWater);
+      const network = route;
+      timedCue(c, T.ropeWater, () =>
+        !c.over && !wait && route === network && flood === warning && floodStage() === warning
+          ? secondsUntil(c, (1 - night) * floodPeriod) : 0);
       message(T.ropeWater);
     }
     if (night >= 1) {

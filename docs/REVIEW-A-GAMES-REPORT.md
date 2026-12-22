@@ -3145,3 +3145,21 @@ No spoken lines changed. The static release passed all 1,144 automated campaigns
 The two-contact regression also exercised Flipper and Meteoros at all ten levels in both browser engines and both layouts. Trusted Chromium contacts covered Conecta and the Accuser, Leviatán, Desesperación and Mecha finales. The Mecha test initially pressed a key before resize callbacks settled. The test now waits for rotation to finish and passed three back-to-back repetitions in each layout.
 
 The microphone regressions passed all ten levels in Chromium and WebKit, in portrait and landscape. Ten additional cases exercised the downloadable preview. The test covers consent delay, denial, timeout, canceled callbacks, rotation, and manual crates. These are browser and simulated recognition results. Live microphone capture and recognition on a physical iPhone remain open.
+
+### Selva · spoken storm and scanner warnings
+
+The canopy bridge calls ¡Explota! on approach, before its fuse has started. The scanner and the interior sweep give ¡Agáchate! more time to play. A cue is discarded when its recording would finish too late or when the player has already changed rooms or retried.
+
+The native storm fight shows the next attack with a jump or duck arrow, Spanish command, dashed firing lane and countdown. Low and high shots have different shapes. I gave the waves more warning time and kept the final portion of the fight faster. Abierto and Cerrado stay visible at the core and can be heard through the hint when there is enough time. Weapon, vocabulary and checkpoint rules still use their existing paths.
+
+The native browser controls covered 100 runs across all ten levels. The isolated gameplay check cleared 100 mixed routes. The portrait and landscape captures show both warnings. No new spoken lines.
+
+The standalone playback trace for Selva identified the exact ¡Salta! and ¡Agáchate! recordings. Both finished before their respective shots at normal and slow speech speeds in Chromium and WebKit. Both browsers discarded a recording whose decode was held past the attack. No overlapping storm narration was measured. The archive matched all 2,169 required voice recordings.
+
+### Conecta · storm and flood warning deadlines
+
+The lightning call checks whether the recording fits before the strike. Shielding a wire, finishing a board or changing the charged route expires its warning. Flood calls expire after draining or overflow, and when a more urgent water level supersedes them. The board still shows the existing warnings and cues without waiting for recordings. No spoken lines changed.
+
+Both browsers passed the storm and flood control scenarios on all ten levels, including shielding and reconnecting wires without duplicate credit. The physical flood still takes one life and leaves the vocabulary counters alone. Before-and-after storm captures show the same control affordances.
+
+The collection build cleared all 1,144 desktop and landscape campaigns across 55 games and 572 stages at full Spanish credit. The source diagnostic filter was empty. Hands-on phone and native-speaker listening checks remain open.

@@ -58,10 +58,12 @@ async function scenario({ level, mode }) {
     d = () => s.dbg(),
     shots = {},
     heard = [],
+    deadlines = new Map(),
     say = c.say.bind(c);
-  c.say = (t) => {
+  c.say = (t, ...args) => {
     heard.push(t);
-    say(t);
+    if (typeof args[1] === "function") deadlines.set(t, args[1]);
+    say(t, ...args);
   };
   // Expedition streaks can also pay coins inside the wrapped answer.
   let lessonBonus = 0;
@@ -844,11 +846,14 @@ async function scenario({ level, mode }) {
     until(() => d().night > 0.46);
     const dark = d().locked;
     check(dark.length && heard.includes("¡Sube el agua!"), "dark");
+    const water = deadlines.get("¡Sube el agua!");
+    check(water?.(1.2), "the rising water has time for the warning");
     snap("dark");
     tap(dark[0]);
     check(d().words.includes(heard.at(-1)), "repair voice");
     until(() => c.lives === 2);
     check(!c.wrong && !c.progress, "flood did not grade");
+    check(!water?.(), "the flood invalidates its old recording");
     const map = d();
     let wrongRoute;
     for (let i = 0; i < map.lines && !wrongRoute; i++)
@@ -969,14 +974,19 @@ async function scenario({ level, mode }) {
       }
       if (hazards && towns === 2 && i === indices[0]) {
         until(() => d().charged >= 0);
-        check(heard.at(-1).startsWith("¡Cuidado"), "alert");
+        const warning = heard.at(-1);
+        check(warning.startsWith("¡Cuidado"), "alert");
+        const deadline = deadlines.get(warning);
+        check(deadline?.(0.8) && !deadline(30), "the strike warning has a bounded audio window");
         snap("storm");
         if (level % 2 === 0) {
           tap(v.route[i][1]);
           check(d().shielded, "shield");
+          check(!deadline?.(), "shielding the wire cancels delayed warning audio");
           shields++;
         }
         until(() => d().charged < 0);
+        check(!deadline?.(), "the warning expires when the strike hits");
         if (level % 2 === 1) {
           check(!d().paths[i].length, "strike");
           wire(i);
