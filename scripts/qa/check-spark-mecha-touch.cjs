@@ -70,6 +70,9 @@ async function trial(browser, wide) {
     assert.deepEqual(fired, { pos: 77, planted: true });
     await send("touchEnd", []);
     await page.setViewportSize(orientation(!wide));
+    // Let resize handlers release the old controls before pressing new input.
+    await page.evaluate(() => new Promise(resolve =>
+      requestAnimationFrame(() => requestAnimationFrame(resolve))));
     const same = await page.evaluate(() => __quest.session() === sparkSession);
     assert(same, "rotation should retain the current arena");
     await page.keyboard.down("ArrowUp");
@@ -79,7 +82,7 @@ async function trial(browser, wide) {
     });
     await page.keyboard.up("ArrowUp");
     assert(moved < 77 && moved % 9 === 77 % 9,
-      "the keyboard moves up the same column after rotation");
+      "the keyboard moves up the same column after rotation, reached tile " + moved);
     await page.evaluate(() => sparkTick(14));
     await page.keyboard.press("Space");
     const placed = await page.evaluate((tile) =>
