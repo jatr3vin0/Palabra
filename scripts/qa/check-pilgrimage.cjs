@@ -40,6 +40,7 @@ modules["./drainAssault"] = compile("drainAssault");
 modules["./tyrantAssault"] = compile("tyrantAssault");
 modules["./raptorAssault"] = compile("raptorAssault");
 modules["./scribeAssault"] = compile("scribeAssault");
+modules["./messengerAssault"] = compile("messengerAssault");
 const { outline } = (modules["./effigy"] = compile("effigy"));
 modules["./despairAssault"] = compile("despairAssault");
 const { assault } = compile("assault");
@@ -461,3 +462,25 @@ for (let i = 1; i < 12; i++) {
   assert.notDeepEqual([0,1,2].map(n=>glyphX(2,i,n)),[0,1,2].map(n=>glyphX(0,i,n)));
 }
 console.log("PASS Deletrea letter columns, ink lanes, quill passes and two distinct glyph routes");
+
+const messenger = assault(journey("frases", routes.frases, 10));
+messenger.update(.9, 360, 715, 0);
+assert(!messenger.cast(null, 120, 715, 0), "relay telegraph does not hit");
+messenger.update(.74 + 1.31 * .43, 360, 715, 0);
+assert(messenger.cast(null, 120, 716, 0), "radio sweep intersects the relay floor");
+assert(!messenger.cast(null, 360, 716, 0), "the indicated radio channel is open");
+messenger.reset();
+messenger.update(1.55 + 1.47 * .5, 360, 719, 1);
+assert(messenger.cast(null, 296, 717, 1), "patrol boat hits on its actual track");
+assert(!messenger.cast(null, 296, 603, 1), "the ferry route stays above the patrol boat");
+messenger.reset();
+messenger.update(1.8 + 1.5 * .5, 360, 801, 2);
+assert(messenger.cast(null, 120, 801, 2), "the gate blocks its marked left segment");
+assert(!messenger.cast(null, 360, 801, 2), "the signaled center opening remains clear");
+const { relayX, relayY, messengerDockX, messengerDockY } = modules["./messengerAssault"];
+assert.deepEqual([0, 1, 2].map(n => relayX(1, n)), [120, 360, 600]);
+assert.deepEqual([0, 1, 2].map(n => relayX(2, n)), [600, 360, 120]);
+assert.equal(new Set([0, 1, 2].map(n => relayY(2, n))).size, 3);
+assert(messengerDockX(575, 1) > messengerDockX(575, 0));
+assert(messengerDockY(1) > messengerDockY(0));
+console.log("PASS Frases carrier route, radio channels, signed gate gaps and directional relay posts");

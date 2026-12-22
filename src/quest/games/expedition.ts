@@ -14,6 +14,8 @@ import { drainOrders, drainShell, drainShellX, drainShellY } from "./drainAssaul
 import { tyrantOrders } from "./tyrantAssault";
 import { raptorOrders } from "./raptorAssault";
 import { carvedGlyph, glyphX, glyphY, scribeOrders } from "./scribeAssault";
+import { T } from "../spoken";
+import { ferry, messengerDockX, messengerDockY, messengerOrders, relayX, relayY } from "./messengerAssault";
 // The order changes by route. Each row visits all nine outer regions once.
 // Formation, gift and end sequence use separate indices so successive games
 // don't always pair the same guardian with the same ability.
@@ -119,7 +121,8 @@ export function expedition(
     sewer = final && id === "tuberias",
     fort = final && id === "comando",
     rescue = final && id === "defensor",
-    archive = final && id === "deletrea";
+    archive = final && id === "deletrea",
+    tower = final && id === "frases";
   const visit = journey(id, route, level),
     { area: biome, gift, moves, boss, place, bonus, power } = visit;
   const seed = 937 * route + position * 239,
@@ -177,16 +180,17 @@ export function expedition(
     fragment = 0,
     portal = 0,
     latch = false;
-  const instruction = () => mine ? oreOrders[phase] : sewer ? drainOrders[phase] : fort ? tyrantOrders[phase] : rescue ? raptorOrders[phase] : archive ? scribeOrders[phase] : actions[kind];
-  const needsLatch = () => (sewer || fort) && phase === 0 && !latch;
+  const instruction = () => mine ? oreOrders[phase] : sewer ? drainOrders[phase] : fort ? tyrantOrders[phase] : rescue ? raptorOrders[phase] : archive ? scribeOrders[phase] : tower ? messengerOrders[phase] : actions[kind];
+  const needsLatch = () => ((sewer || fort) && phase === 0 || tower && phase === 2) && !latch;
   const underPlate = () => Math.min(891, v + 89);
   const switchX = () => ox + (ox < 360 ? -97 : 97);
-  const latchX = () => fort ? switchX() : u;
-  const latchY = () => fort ? 801 : underPlate();
+  const latchX = () => tower ? 360 : fort ? switchX() : u;
+  const latchY = () => tower ? 857 : fort ? 801 : underPlate();
   const needsHoop = () => rescue && phase === 0 && carrying && !latch;
   const hoopX = () => (ox + dockX) / 2;
   const hoopY = 506;
   let carrying = false,
+    ferryDelay = 0,
     dockX = 360,
     dockY = 810,
     drift = 0,
@@ -267,6 +271,7 @@ export function expedition(
     index++;
     chain = 0;
     carrying = false;
+    ferryDelay = 0;
     latch = false;
     clock = 0;
     hold = 0;
@@ -414,6 +419,7 @@ export function expedition(
     warning=Math.max(0,warning-dt/Math.min(1.28,c.speed));
     age += dt;
     retreat = Math.max(0, retreat - dt);
+    ferryDelay = Math.max(0, ferryDelay - dt);
     clock += dt * (earned && gift === 3 ? 0.73 : 1) * (trait(2) ? 0.85 : 1);
     attack.update(dt * (trait(2) ? 0.8 : 1), x, y, phase);
     if (light.advance(age, x, y)) {
@@ -433,6 +439,10 @@ export function expedition(
     if (carrying) {
       u = dockX;
       v = dockY;
+      if (tower && phase === 1) {
+        u = messengerDockX(dockX, age);
+        v = messengerDockY(age);
+      }
       if (kind === 15) {
         v = 680 + 141 * sin(age * 1.9);
         u += 40 * cos(age * 2);
@@ -495,8 +505,8 @@ export function expedition(
           v = chain < 2 ? oy : 1370 - oy;
           break;
         case 14:
-          u = archive ? glyphX(phase, index, chain) : 141 + chain * 218;
-          v = archive ? glyphY(phase, index, chain) : 675 + 99 * sin((route + index + chain) * 2);
+          u = tower ? relayX(index, chain) : archive ? glyphX(phase, index, chain) : 141 + chain * 218;
+          v = tower ? relayY(index, chain) : archive ? glyphY(phase, index, chain) : 675 + 99 * sin((route + index + chain) * 2);
           break;
         case 15:
           u = ox;
@@ -545,7 +555,7 @@ export function expedition(
       (trait(8) && Math.abs(x - u) < radius + 19 && Math.abs(y - v) < radius) ||
       Math.hypot(x - u, y - v) < radius ||
       (earned && gift === 5 && Math.hypot(720 - x - u, y - v) < radius);
-    if (near && !sheltered && !needsLatch() && !needsHoop()) {
+    if (near && !sheltered && !needsLatch() && !needsHoop() && !ferryDelay) {
       if (!carrying && transit()) {
         carrying = true;
         hold = 0;
@@ -554,6 +564,17 @@ export function expedition(
         retreat = Math.max(retreat, 0.52);
         c.sfx("jump");
         c.fx.burst(x, y, "#ffde57", 20);
+        if (tower && phase === 1) {
+          const call = dockX < 360 ? T.colTiltL : T.colTiltR;
+          const cargo = index;
+          const valid = () => phase === 1 && index === cargo && carrying && !c.over;
+          const clear = () => { if (valid()) ferryDelay = 0; };
+          ferryDelay = 1.55;
+          (c.say as (text: string, played: () => void, valid: () => boolean,
+            started: () => void, pace?: number, unavailable?: () => void) => void)(
+            call, clear, valid, clear, undefined, clear,
+          );
+        }
         return;
       }
       hold += dt;
@@ -681,6 +702,29 @@ export function expedition(
       }
       if (kind === 10) line(g, u - 80, v + 35, u + 80, v + 35, ink, 9);
     }
+    if (tower && phase === 0) {
+      for (let i = 0; i < 3; i++) {
+        const gx = relayX(index, i), gy = relayY(index, i);
+        if (i) line(g, relayX(index, i - 1), relayY(index, i - 1), gx, gy, "#d3c0a260", 5);
+        slab(g, gx - 30, gy + 15, 60, 34, i < chain ? "#51caa6" : "#53617d", 7);
+        line(g, gx, gy - 20, gx, gy - 66, i < chain ? "#8bffd5" : "#c59b75", 6);
+        ring(g, gx, gy - 52, 19, i < chain ? "#8bffd5" : "#e5c27c", .8);
+      }
+    }
+    if (tower && phase === 1) {
+      const fx = messengerDockX(dockX, age), fy = messengerDockY(age);
+      ferry(g, fx, fy, false, dockX < 360 ? -1 : 1);
+      if (carrying) {
+        if (ferryDelay) ring(g, fx, fy, 35, "#ffdc96", 1 - ferryDelay / 1.55);
+        else label(g, dockX < 360 ? "←" : "→", fx, fy - 80, 28, "#81ffd1");
+      }
+    }
+    if (tower && phase === 2) {
+      line(g, 360, 857, u, v, latch ? "#79ffd6a5" : "#ebba7a70", 5);
+      slab(g, 319, 836, 82, 42, "#244058", 10);
+      ring(g, 360, 857, 24 + (latch ? 0 : sin(age * 6) * 4), latch ? "#7dffce" : "#ffd797", 3);
+      if (latch) ring(g, u, v, 73 - 20 * Math.min(1, hold / delay()), "#8effd0");
+    }
     if (archive && kind === 14) {
       for (let i = 1; i < 3; i++)
         line(g, glyphX(phase, index, i - 1), glyphY(phase, index, i - 1),
@@ -749,7 +793,9 @@ export function expedition(
     if (transit()) {
       const gx = carrying ? u : dockX,
         gy = carrying ? v : dockY;
-      if (needsHoop()) {
+      if (ferryDelay) {
+        ring(g, gx, gy, 54, "#d5ad76", .72);
+      } else if (needsHoop()) {
         ring(g, gx, gy, 54, "#806d87");
         line(g, gx - 26, gy - 22, gx + 26, gy + 22, "#c79ba3", 6);
       } else {
@@ -881,7 +927,9 @@ export function expedition(
       g,
       done
         ? "¡Victoria!"
-        : carrying && !needsHoop()
+        : ferryDelay
+          ? "Listen for dock clearance"
+          : carrying && !needsHoop()
           ? "Return to the green ring"
           : instruction(),
       360,
@@ -954,7 +1002,8 @@ export function expedition(
         action: instruction(),
         guide: relic.guide,
         moves,
-        ...((sewer || fort || rescue) ? { latch, carrying } : {}),
+        ...((sewer || fort || rescue || tower) ? { latch, carrying } : {}),
+        ...(tower ? { ferryDelay } : {}),
       }),
     });
   }

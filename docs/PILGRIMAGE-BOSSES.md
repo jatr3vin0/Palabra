@@ -10,7 +10,7 @@ Move with a finger, pointer or arrow keys. Gold marks the current objective. Gre
 
 - 55 regional skylines, heraldic marks and lantern tracks. Each chapter changes its terrain, lighting, attack and relic blessing across the first ten stages. Some foregrounds cover much of the sky.
 - 150 regular opponents across 495 encounters. Each guardian has a body profile built from its family and its fault. The fault also sets pose, attack motion, warning, strike size and recovery. Each opponent appears three or four times across the collection, once at most in any one game.
-- 55 exclusive opponents on level ten. Each has an authored profile, a three-phase action sequence, a final attack that traces its outline and a counterattack condition listed below. Every finale has its own pairing of arena family and earned power. For example, Tuberías finishes in the Foso with speed and armor, while Frases finishes at the Umbral with a repel effect.
+- 55 exclusive opponents on level ten. Each has an authored profile, a three-phase action sequence and a counterattack condition listed below. Finale attacks include silhouette volleys and game-specific patterns such as the Messenger’s radio sweeps, patrol boats and closing gates. Every finale has its own pairing of arena family and earned power. For example, Tuberías finishes in the Foso with speed and armor, while Frases finishes at the Umbral with a repel effect.
 - 550 named relic combinations. Each game has a trait and a trigger in addition to the stage blessing. Abilities, terrain effects, controls and the encounter system are modular. The native missions remain distinct. Bosses share an arena after the native objective, so a change of level is not a replacement of every room or movement system. Stages beyond ten retain the native route and cycle the chapter sequence.
 
 ## Verification
@@ -35,7 +35,7 @@ Conecta y Aprende | Red del Adulador | Araña del Lisonjero | Join the two live 
 Deletrea la Palabra | Archivo del Intérprete | Escriba del Olvido | Climb three carved glyphs → Remember the seal through ink → Bind three glyphs between quill passes | Hit dead center after a climb
 Ordena el Mercado | Puestos de Vanidad | Mercader de Almas | Deliver to the moving green dock → Find gold, avoid its red reflection → Ferry gold to the green shore |  Go counter to counter
 Simón Dice | Órgano de la Vigilia | Director del Silencio | Hold the beat until the ring closes → Remember the fading light → Hold the beat until the ring closes |  Hit on the second beat (1–2s)
-Arma la Frase | Torre del Mensajero | Lengua de Confusión | Trace the glyphs in order → Join the two live terminals → Hold the beat until the ring closes |  Pass the middle then pause
+Arma la Frase | Torre del Mensajero | Lengua de Confusión | Connect three relay posts → Carry the order to the radio-cleared ferry → Prime the ground relay and hold at the antenna | Pass the middle then pause
 Las Piedras del Pantano | Islas del Cieno | Sapo de la Pereza | Stay on the seal to charge → Intercept the rebound → Climb the gold steps |  Land after a high arc
 Sube la Colina | Riscos de Dificultad | Cabra del Vértigo | Climb the gold steps → Break the shell, catch both halves → Get under the ledge to leap |  Climb two ledges without dropping
 Corre por el Carril | Calzada de los Atajos | Corredor de la Prisa | Change lanes to catch gold → Climb the gold steps → Change lanes to catch gold |  Change lanes and stay low

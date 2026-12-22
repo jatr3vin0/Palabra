@@ -12,6 +12,7 @@ import { drawDrain } from "./drainAssault";
 import { drawTyrant } from "./tyrantAssault";
 import { drawRaptor } from "./raptorAssault";
 import { drawScribe } from "./scribeAssault";
+import { drawMessenger } from "./messengerAssault";
 import type { journey } from "./pilgrimage";
 type Visit = ReturnType<typeof journey>;
 const { sin, cos } = Math;
@@ -95,6 +96,7 @@ export function effigy(v: Visit, sky: string, light: string, night: string) {
   if (v.id === "comando" && v.slot >= 150) return drawTyrant;
   if (v.id === "defensor" && v.slot >= 150) return drawRaptor;
   if (v.id === "deletrea" && v.slot >= 150) return drawScribe;
+  if (v.id === "frases" && v.slot >= 150) return drawMessenger;
   const final = v.slot >= 150,
     shape = outline(v),
     n = final ? v.slot - 150 : v.organ;
