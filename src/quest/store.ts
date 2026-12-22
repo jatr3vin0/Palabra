@@ -205,10 +205,15 @@ export function weakWords(n = 8): Word[] {
 let noNew = false;
 /** Review-only stops (the Arbour, Beulah…): the engine asks only words already learned. */
 export function setNoNew(v: boolean): void { noNew = v; }
+const LOOKALIKE = [["montaña", "colina"]]; // pictures nobody could tell apart
+const bare = (t: string) => t.toLowerCase().replace(/^(el|la|los|las|the) /, "");
+/** Two words that must never be offered as answers to the same question: same word (with or without its article), same meaning, same or look-alike picture. */
+export function clash(a: Word, b: Word): boolean {
+  return bare(a.es) === bare(b.es) || bare(a.en) === bare(b.en) || (!!a.emoji && a.emoji === b.emoji) || LOOKALIKE.some((g) => g.includes(a.es) && g.includes(b.es));
+}
 export function pickWords(n: number, from: Word[] = pool(), exclude: string[] = []): Word[] {
   const cand = from.filter((w) => !exclude.includes(w.id) && w.es.length <= 22);
   const byId = new Map(cand.map((w) => [w.id, w]));
-  const clash = (a: Word, b: Word) => a.es.toLowerCase() === b.es.toLowerCase() || a.en.toLowerCase() === b.en.toLowerCase() || (!!a.emoji && a.emoji === b.emoji);
   const ids = srsPlan({ n: Math.min(cand.length, n * 3), now: Date.now(), cards: rec, pool: cand.map((w) => w.id), current: introQueue().map((w) => w.id).filter((id) => byId.has(id)), maxNew: noNew ? 0 : 3, warm: warmUp() });
   const out: Word[] = [];
   for (const id of ids) { const w = byId.get(id)!; if (out.length < n && !out.some((o) => clash(o, w))) out.push(w); }
