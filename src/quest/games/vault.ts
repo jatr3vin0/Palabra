@@ -5,6 +5,7 @@ import { guided } from "./coach";
 import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
 import { T } from "../spoken";
 import { glass, line, oval, slab, runner, ring, retain, type G } from "./field";
+import { sparkNeighbor as adj, sparkRays } from "./sparkGrid";
 export const bombas: GameDef = {
   id: "bombas",
   mechanic: "crate-maze",
@@ -22,20 +23,7 @@ const N = 81,
   X = (p: number) => 72 + 72 * (p % 9),
   Y = (p: number) => 257 + 72 * Math.floor(p / 9);
 const dirs: Dir[] = ["left", "up", "down", "right"];
-const offsets = [-1, -9, 9, 1];
 const actions = ["←", "↑", "↓", "→", "✦"];
-function adj(p: number, d: number) {
-  if (
-    d < 0 ||
-    d > 3 ||
-    (d === 0 && p % 9 === 0) ||
-    (d === 3 && p % 9 === 8) ||
-    (d === 1 && p < 9) ||
-    (d === 2 && p >= 72)
-  )
-    return -1;
-  return p + offsets[d];
-}
 type Seed = {
   pos: number;
   wait: number;
@@ -230,17 +218,7 @@ export function vault(c: GameCtx, radio = false) {
   }
   setup();
   function rays(p: number, n: number, visit: (i: number) => void) {
-    visit(p);
-    for (let d = 0; d < 4; d++) {
-      let i = p;
-      for (let k = 0; k < n; k++) {
-        i = adj(i, d);
-        if (i < 0 || wall[i] === 1) break;
-        const stop = wall[i] === 2;
-        visit(i);
-        if (stop) break;
-      }
-    }
+    sparkRays(wall, p, n, visit);
   }
   function plant() {
     if (!retry && !clear && !c.over && seeds.length) {
@@ -740,6 +718,7 @@ export function vault(c: GameCtx, radio = false) {
     protect = true;
   });
   return {
+    sparkKit: () => ({ range, capacity, shield: protect, remote, glove }),
     draw,
     update,
     solve: pilot,

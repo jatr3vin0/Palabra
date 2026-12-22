@@ -75,7 +75,7 @@ Alud de palabras | Neveros del Reposo | Oso de la Frialdad | Freeze and kick the
 Vigías de la selva | Selva del Extraviado | Jaguar de la Trampa | Gear up and jump the ravine → Hold duck through the central scanner and break both stations → Break the side locks and fire from the high ledge | Harness armor
 Zona celeste | Observatorio de los Pastores | Ojo de la Jactancia | Bomb the called receiver and shoot both aerial mirrors → Bomb the called floodgate and fly the moving gap → Bomb both ground locks and shoot the open iris | Observatory armor
 Escudo de la ciudad | Ciudad del Centinela | Lluvia de Azufre | Intercept a split salvo and hold the priority district → Lead threats away from a moving supply convoy → Break the source-specific vents and hit the furnace while open | Timed ballistic clouds, limited ammunition and a repair for protecting the district with the named battery
-Galería de chispas | Catacumbas del Peligro | Mecha de Contienda | Deliver to the moving green dock → Remember the fading light → Push the crate along its rail |  Visit a wall then clear the center
+Galería de chispas | Catacumbas del Peligro | Mecha de Contienda | Collect the named tool and blast the fuse from cover → Throw a spark over the bulkhead and chain both relays → Time three shutter blasts and escape the collapse | Earned spark range, capacity and shield
 Campo de pistas | Campo de Precaución | Sembrador de Tropiezos | Remember the fading light → Find gold, avoid its red reflection → Stay on the seal to charge |  Reach gold safely after a pause
 Clave de colores | Cámara del Discernimiento | Camaleón de la Mentira | Find gold, avoid its red reflection → Hold the beat until the ring closes → Remember the fading light |  Hit from the right on the first try
 Letras cruzadas | Biblioteca de la Verdad | Censor del Testimonio | Trace the glyphs in order → Follow the right-angle path → Join the two live terminals |  Cross the middle in both directions
@@ -95,7 +95,7 @@ The campaign test checks all 55 routes and their ten standard levels. Each route
 
 ### Post-mission finale audit · 22 December
 
-The latest 550-level browser sweep still reached a shared objective sequence after the native mission in eleven games. Several of these games already have their own native boss scenes. The extra encounter also needs to carry the same movement, hazards and earned equipment through to the final win.
+The latest 550-level browser sweep still reached a shared objective sequence after the native mission in ten games. Several of these games already have their own native boss scenes. The extra encounter also needs to carry the same movement, hazards and earned equipment through to the final win.
 
 | Game | Shared instruction recorded by the level-ten run |
 | --- | --- |
@@ -105,7 +105,6 @@ The latest 550-level browser sweep still reached a shared objective sequence aft
 | Pastillas y Virus | Push the crate along its rail |
 | Burbujas de Palabras | Break the shell and catch both halves |
 | Vigas y Barriles | Climb the gold steps |
-| Galería de chispas | Push the crate along its rail |
 | Campo de pistas | Stay on the seal to charge |
 | Clave de colores | Remember the fading light |
 | Letras cruzadas | Join the two live terminals |

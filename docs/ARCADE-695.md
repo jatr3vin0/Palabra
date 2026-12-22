@@ -215,6 +215,8 @@ Workshop feats arm a local seal. Correct Spanish deliveries earn the rewards. In
 
 Ten galleries now have twenty distinct room layouts. The first pair of tool caches has a clear approach from either side. Later crates and passages are part of the escape. A correct named tool pays the local favor once per room. A wrong tool stays on the field, spends one life and gives the player a short chance to back away from a guard. The retry plays behind the active Spanish call.
 
+The Mecha de Contienda finale uses the same blast grid. Find the called tool, blast a fuse and get behind cover. Plant on A and throw from B to chain both relays over the bulkhead. Time three shutter blasts, then reach the exit before the floor collapses. See the [finale review](REVIEW-A-GAMES-REPORT.md#galería-de-chispas--mecha-de-contienda).
+
 ## Burbujas de Palabras · `burbujas`
 
 The ten route wells now have distinct supports and rewards for charged banks, ring shots and anchor cuts. See the [well review](REVIEW-A-GAMES-REPORT.md#burbujas-de-palabras--ten-wells-and-the-foam-leviathan).

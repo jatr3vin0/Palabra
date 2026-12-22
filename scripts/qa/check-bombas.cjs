@@ -9,12 +9,19 @@ async function scenario({ level, mode }) {
     g = e.g;
   q.closeAll();
   Object.assign(q.save(), { gender: "boy", stage: 2 });
+  const random = Math.random;
+  if (mode.startsWith("mecha")) {
+    let seed = 713 * 31 + level * 427 + "bombas".length;
+    Math.random = () =>
+      (seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0) / 4294967296;
+  }
   q.play("bombas", undefined, undefined, level);
   const c = q.session(),
     s = c.scene,
     d = () => s.dbg(),
     shots = {},
     heard = [],
+    cueTimes = [],
     say = c.say.bind(c),
     round = c.round.bind(c),
     calls = [];
@@ -23,13 +30,36 @@ async function scenario({ level, mode }) {
     calls.push(r.target.es);
     return r;
   };
-  c.say = (t) => {
+  c.say = (t, ...args) => {
     heard.push(t);
-    say(t);
+    const active = s.realm().mecha;
+    if (mode === "mechaAudio" && active && typeof args[2] === "function") {
+      const played = args[0],
+        started = args[2];
+      const cue = { word: t, version: active.callVersion, start: -1, end: -1 };
+      cueTimes.push(cue);
+      args[2] = () => {
+        cue.start = performance.now();
+        started();
+      };
+      args[0] = () => {
+        cue.end = performance.now();
+        played();
+      };
+    }
+    say(t, ...args);
   };
   const check = (b, msg) => {
     if (!b)
-      throw Error(level + " " + mode + " " + msg + " " + JSON.stringify(d()));
+      throw Error(
+        level +
+          " " +
+          mode +
+          " " +
+          msg +
+          " " +
+          JSON.stringify(s.realm().mecha ?? d()),
+      );
   };
   g.setTransform(e.scale * e.dpr, 0, 0, e.scale * e.dpr, 0, 0);
   s.draw(g);
@@ -97,7 +127,193 @@ async function scenario({ level, mode }) {
 
   tick(9);
   snap("start");
-  if (mode === "plant" || mode === "blast") {
+  if (mode.startsWith("mecha")) {
+    const arena = () => s.realm().mecha;
+    for (let frame = 0; frame < 18500 && !c.over && !arena(); frame += 8) {
+      const input = s.solve();
+      if (input) tap(input.x, input.y);
+      tick(8);
+    }
+    Math.random = random;
+    check(
+      arena()?.phase === 0 && c.progress === c.goal && !c.wrong,
+      "native escape enters the boss at " +
+        c.progress +
+        "/" +
+        c.goal +
+        " with " +
+        c.lives +
+        " hearts",
+    );
+    const credit = c.progress;
+    const go = (tile, timeout = 620) => {
+      tap(64 + (tile % 9) * 74, 298 + Math.floor(tile / 9) * 65);
+      until(() => arena().pos === tile, timeout);
+      tick(15);
+    };
+    const tool = async () => {
+      if (mode === "mechaAudio") {
+        for (let i = 0; i < 150; i++) {
+          tick(3);
+          const version = arena().callVersion;
+          if (
+            arena().refill <= 0 &&
+            cueTimes.some(
+              (cue) => cue.version === version && cue.end > cue.start,
+            )
+          )
+            break;
+          await new Promise((resolve) => setTimeout(resolve, 50));
+        }
+        const version = arena().callVersion;
+        check(
+          cueTimes.some(
+            (cue) =>
+              cue.version === version && cue.start >= 0 && cue.end > cue.start,
+          ),
+          "the current word recording completed",
+        );
+      }
+      until(() => arena().refill <= 0 && arena().callWait === 0, 390);
+      go(arena().cards[arena().word]);
+      until(() => arena().charged, 180);
+    };
+    const spark = () => tap(634, 925);
+    tick(128);
+    snap("fuse-room");
+    if (mode === "mechaWrong") {
+      const before = { lives: c.lives, word: arena().words[arena().word] };
+      const miss = (arena().word + 1) % 3;
+      until(() => arena().callWait === 0, 390);
+      go(arena().cards[miss]);
+      check(
+        c.lives === before.lives - 1 &&
+          arena().bad === 1 &&
+          arena().words[arena().word] === before.word &&
+          !arena().charged &&
+          c.progress === credit &&
+          !c.wrong,
+        "wrong tool takes one heart and keeps the word",
+      );
+      snap("decoy");
+      await tool();
+      check(
+        arena().charged && c.progress === credit,
+        "the real tool recovers the chamber",
+      );
+    } else if (mode === "mechaBlast") {
+      go(58);
+      const shield = arena().shield,
+        lives = c.lives;
+      spark();
+      until(() => arena().shots > 0, 310);
+      check(
+        (arena().shield < shield || c.lives < lives) &&
+          arena().phase === 0 &&
+          arena().gates === 0 &&
+          c.progress === credit &&
+          !c.wrong,
+        "own spark can hurt and an uncharged fuse does not open",
+      );
+      snap("blast-damage");
+    } else {
+      await tool();
+      go(58);
+      spark();
+      go(68);
+      until(() => arena().phase === 1, 300);
+      check(arena().gates === 1, "a spark blast opens the armed fuse");
+      tick(100);
+      snap("twin-relays");
+      await tool();
+      go(52);
+      spark();
+      go(47);
+      spark();
+      tick(20);
+      tap(385, 923);
+      tick(6);
+      spark();
+      check(
+        arena().thrown === 1 &&
+          arena().sparks.some((s) => s.thrown && s.cell === 49),
+        "throw crosses the nonwalkable post",
+      );
+      snap("throw");
+      go(55);
+      until(() => arena().phase === 2, 380);
+      check(
+        arena().chains > 0 && arena().gates === 2,
+        "the linked blasts opened both relays",
+      );
+      tick(100);
+      for (const [i, at, safe] of [
+        [0, 47, 55],
+        [1, 51, 61],
+        [2, 40, 50],
+      ]) {
+        await tool();
+        for (let attempt = 0; arena().hits <= i && attempt < 3; attempt++) {
+          go(safe);
+          until(() => {
+            const room = arena();
+            const timing = (room.time + 1.86 + i * 1.14) % 5.8;
+            const lane = (cell) =>
+              room.beamAxis ? Math.floor(cell / 9) : cell % 9;
+            return (
+              timing > 0.28 &&
+              timing < 2.28 &&
+              (!room.beamTime ||
+                (lane(at) !== room.beamLine && lane(safe) !== room.beamLine))
+            );
+          }, 1000);
+          go(at);
+          if (arena().pos !== at) continue;
+          spark();
+          check(
+            arena().sparks.some((s) => s.cell === at),
+            "planted at the selected shutter approach",
+          );
+          go(safe);
+          until(() => arena().sparks.every((s) => s.cell < 0), 350);
+        }
+        check(arena().hits === i + 1, "timed blast hit the selected shutter");
+        snap("shutter-" + i);
+      }
+      check(
+        arena().escapeStart >= 0 && !c.over,
+        "boss collapse starts a real escape",
+      );
+      go(80);
+      until(() => c.over, 200);
+      check(
+        c.endWin && c.progress === credit && !c.wrong,
+        "walk through the exit to win",
+      );
+      snap("escaped");
+    }
+    if (mode === "mechaAudio")
+      check(
+        cueTimes.length === 5 &&
+          cueTimes.every(
+            (cue, i) =>
+              cue.start >= 0 &&
+              cue.end > cue.start &&
+              (!i || cue.start >= cueTimes[i - 1].end),
+          ),
+        "five requested word recordings played in order without overlap",
+      );
+    return {
+      ...arena(),
+      sparksFired: arena().shots,
+      shots,
+      cueTimes,
+      credit,
+      progress: c.progress,
+      lives: c.lives,
+      won: c.endWin,
+    };
+  } else if (mode === "plant" || mode === "blast") {
     tap(635, 926);
     tick(3);
     check(d().seeds.length === 1, "plant");
@@ -186,6 +402,7 @@ async function scenario({ level, mode }) {
 }
 (async () => {
   for (const lib of [chromium, webkit]) {
+    if (process.env.BROWSER && process.env.BROWSER !== lib.name()) continue;
     const b = await lib.launch();
     try {
       const p = await b.newPage({
@@ -197,8 +414,14 @@ async function scenario({ level, mode }) {
         }),
         errors = [];
       p.on("pageerror", (e) => errors.push(e.message));
-      await p.goto("http://127.0.0.1:8123/");
-      await p.waitForFunction(() => window.__quest);
+      await p.goto(process.env.PLAY_URL || "http://127.0.0.1:8123/", {
+        waitUntil: "domcontentloaded",
+        timeout: 60000,
+      });
+      await p.waitForFunction(() => window.__quest, null, { timeout: 60000 });
+      if (process.env.PLAY_URL) await p.tap("#play");
+      else if (process.env.MODES?.includes("mechaAudio"))
+        await p.tap("canvas", { force: true });
       await p.evaluate(() => {
         __quest.closeAll();
         cancelAnimationFrame(__quest.engine.raf);
@@ -208,6 +431,7 @@ async function scenario({ level, mode }) {
         process.env.MODES || "right,down,board,plant,tool"
       ).split(",")) {
         for (let level = 1; level <= 10; level++) {
+          if (mode.startsWith("mecha") && level !== 10) continue;
           const { shots, ...result } = await p.evaluate(scenario, {
             level,
             mode,

@@ -363,7 +363,9 @@ Cocina a contrarreloj uses twenty shift layouts across ten kitchens. Gaps force 
 Campo de pistas has ten minefield territories with their own relief, hazard density and optional relay. Only a matched Spanish call pays the territory’s perk. Wrong calls keep the order visible and play a queued correction. The daily word retains its stable spelling board. The next level-variety audit starts with Bombas.
 
 
-Galería de chispas has twenty room layouts across ten galleries. The opening caches have separate routes from the entry. The first correct Spanish tool grants a room favor. Missed tools stay in place and play a correction once the radio is clear. The next level-variety audit starts with Comecocos.
+Galería de chispas has twenty room layouts across ten galleries. The opening caches have separate routes from the entry. The first correct Spanish tool grants a room favor. Missed tools stay in place and play a correction once the radio is clear.
+
+Mecha de Contienda preserves the spark maze after the final native exit. A charged cross blast opens the fuse, a throw over a bulkhead joins two live sparks, and timed blasts break three shutters before a physical escape. The named tools activate equipment and the player retains earned native supplies. See the [finale review](REVIEW-A-GAMES-REPORT.md#galería-de-chispas--mecha-de-contienda).
 
 
 Comecocos de Palabras has twenty labyrinths across ten territories. Tunnels change rows and interruptions in the main halls have lateral bypasses. The first matching fruit grants the territory's favor, and the two marked fruits have independent approaches. Incorrect choices retain the spoken word and briefly protect the retreat. The next level-variety audit starts with Parejas.

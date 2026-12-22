@@ -42,6 +42,7 @@ function load(path) {
 const { T } = (mods["../spoken"] = load("spoken"));
 const { vaultRoutes, vaultLayout } = (mods["./vaultRoutes"] =
   load("games/vaultRoutes"));
+mods["./sparkGrid"] = load("games/sparkGrid");
 const { vault } = load("games/vault");
 function setup(level = 1, radio = true) {
   let count = 0;

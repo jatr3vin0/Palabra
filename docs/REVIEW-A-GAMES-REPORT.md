@@ -2805,3 +2805,19 @@ The narrower hatch position and separate shot handling address two failures in t
 The release sweep passed 1,100 core browser campaigns across all 550 game-level combinations and 44 extra Aventura campaigns. Each run finished at full Spanish credit.
 
 The fresh Comando bot finished 7/7 in 72 seconds with three hearts and no page errors.
+
+### Galería de chispas · Mecha de Contienda
+
+The arcade reference is a fixed, overhead maze in which timed cross-shaped blasts break crates, threaten the player and catch guards. Placing a charge blocks its tile temporarily. Steel stops a blast and a breakable crate absorbs the last cell of a ray. Reading the paths before lighting a spark determines whether the player has a way out. The native game retains this structure, its two rooms per gallery, and the tool quota before the exit.
+
+The three-phase finale keeps the same grid and blast rules. A named tool activates the shield and fuse. The second room has a bulkhead between the marked launch tile and the two relays. Plant one spark, throw the other past the bulkhead and let the blasts link. A single blast cannot open the plated gate. The final room requires three separate called tools and timed blasts against opening shutters. The machine warns before sweeping a row or column. After the final shutter breaks, the floor collapses and the player must move through the real exit. Range, spare capacity, glove, and shield can carry over from the native room. Two contacts can move and plant independently. No new or changed spoken lines.
+
+The first manual walkthrough exposed two pickup problems. During a reward transition the old tool could still be collected, and tapping a decoy could take a path through the correct pickup. The transition now clears the tools until the next cue, and tap movement avoids other tool tiles. Wrong pickups cost one heart, repeat the same word, and preserve the finished Spanish quota. Staying in a spark's cross spends shielding or takes physical damage.
+
+The model cleared 360 phases across five speeds, four input cadences, three loadouts and both one-heart and three-heart starts. The native tests preserved 100 mixed exits and the ten tool favors. Both engines passed the complete manual finale, wrong-tool and own-spark damage checks in both phone orientations. Trusted touch held two independent contacts, retained the arena through rotation and then moved and planted with the keyboard. All four standalone audio runs played five calls each in order without overlap. Before and after screenshots cover the three phases.
+
+All 1,100 core campaigns across 55 games and 550 levels finished with full Spanish credit, as did 44 extra Aventura campaigns. The source type diagnostic filter was empty and the build passed with the missing-voice allowance. The standalone preview matched all 2,169 required recordings. Physical phone play, human pronunciation and live microphone recognition remain open.
+
+A 90-frame landscape WebKit sample measured a 17 ms median, an 18 ms 95th percentile and a 19 ms maximum. No new gradients were created during the paint sample. The shared canvas renderer still creates transform objects.
+
+A fresh level-one bot completed 3/3 in 67 seconds with three hearts and zero page errors.

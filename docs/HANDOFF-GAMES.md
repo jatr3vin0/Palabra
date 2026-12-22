@@ -204,7 +204,7 @@ The transferred games aventura, carrera, deletrea, frases, parejas, conecta, ban
 | selva | bot-pass | 3/3 in 75s · Ten routes with different bridge and waterfall layouts. Three Jaguar phases with a ravine, scanner and elevated final shot. |
 | zona | bot-pass | 3/3 in 86s · Ten routes, moving gate rewards and three air-and-ground Ojo phases |
 | misiles | bot-pass | 3/3 in 72s, three hearts, no page errors · Ten city routes and the three-phase Lluvia de Azufre finale |
-| bombas | bot-pass | 3/3 in 69s · Tool retries, four-spark chains and guarded doors |
+| bombas | bot-pass | 3/3 in 67s · Mecha finale uses timed sparks, thrown chains and a playable escape |
 | buscaminas | bot-pass | 3/3 in 81s · 7560 logic boards, 26 daily shapes, 20 full pointer routes |
 | adivina | bot-pass | 3/3 in 45s · Two-lock wolf setback, tower movement and illustrated daily chest across ten levels |
 | crucigrama | bot-pass | 3/3 in 60s · Spoken landmarks, painted streets and opening gates |
