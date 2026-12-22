@@ -2,6 +2,18 @@
 "version": 1,
 "engine": "f5-spanish (jpgallegoar/F5-Spanish), reference voice scripts/voice-f5/ref_alex.wav",
 "clips": {
+"narrator/dba7149a986333f251c0dca3052c11be535efc9c.mp3": {
+"text": "El lazo",
+"status": "f5",
+"score": 1.0,
+"tries": 3
+},
+"narrator/9ed8dce430ded65ed81b3fcef55d46c7b9c4d1d8.mp3": {
+"text": "La uve",
+"status": "f5",
+"score": 1.0,
+"tries": 2
+},
 "narrator/bb086b80976636afb06500cfe239ddc7e8ce0e11.mp3": {
 "text": "Pulso",
 "status": "f5",

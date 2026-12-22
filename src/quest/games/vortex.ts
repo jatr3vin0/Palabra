@@ -91,6 +91,13 @@ export function descent(c: GameCtx, radio = false) {
     T.blTen,
   ];
   const highlights = [{ hl: 0 }, { hl: 1 }];
+  const surfaces = [
+    ["#091c2eeb","#173d4cdd"], ["#122340eb","#254677dd"],
+    ["#231837eb","#423458dd"], ["#092b2aeb","#21544bdd"],
+    ["#2c1b42eb","#692c59dd"], ["#3d1c38eb","#75404cdd"],
+    ["#2e2633eb","#625238dd"], ["#173324eb","#39573cdd"],
+    ["#321737eb","#624365dd"], ["#3a2035eb","#824152dd"],
+  ] as const;
   const colors = [
     "#5be9ef",
     "#649bfa",
@@ -882,7 +889,7 @@ export function descent(c: GameCtx, radio = false) {
       g.lineTo(w.x, w.y);
       g.lineTo(z.x, z.y);
       g.closePath();
-      g.fillStyle = i % 2 ? "#080d28dc" : "#1c1e4ac9";
+      g.fillStyle = surfaces[shape][i%2];
       g.fill();
       line(g, w.x, w.y, z.x, z.y, "#131337", 12);
       line(g, w.x, w.y, z.x, z.y, ink, 4);
@@ -1202,6 +1209,7 @@ export function descent(c: GameCtx, radio = false) {
     update,
     solve,
     destroy,
+    wellKit: () => ({charges, armor: armor + Number(shield), spread: split>0}),
     act() {
       if (dive) burst();
       else {

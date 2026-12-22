@@ -20,7 +20,6 @@ const { chromium, webkit } = require("playwright"),
       const errors = [];
       p.on("pageerror", (e) => errors.push(e.message));
       await p.addInitScript(() => {
-        window.clips = [];
         window.played = [];
         const sources = new WeakMap(),
           decode = AudioContext.prototype.decodeAudioData;
@@ -41,12 +40,12 @@ const { chromium, webkit } = require("playwright"),
         };
         const ac = AudioBufferSourceNode.prototype.start;
         AudioBufferSourceNode.prototype.start = function (...args) {
-          if (sources.has(this.buffer)) played.push(sources.get(this.buffer));
-          if (this.buffer?.duration > 0.36)
-            window.clips.push([
-              this.buffer.duration,
-              this.buffer.getChannelData(0).some((v) => Math.abs(v) > 0.02),
-            ]);
+          if (sources.has(this.buffer)) {
+            const from = this.context.currentTime;
+            played.push({hash:sources.get(this.buffer),from,
+              until:from+this.buffer.duration/this.playbackRate.value,
+              audible:this.buffer.getChannelData(0).some(v=>Math.abs(v)>.02)});
+          }
           return ac.apply(this, args);
         };
       });
@@ -91,10 +90,11 @@ const { chromium, webkit } = require("playwright"),
         "¡El corazón!",
         "El sol",
       ];
-      for (let level = 1; level <= 10; level++) {
+      const levels = (process.env.LEVELS || "1,2,3,4,5,6,7,8,9,10").split(",").map(Number);
+      for (const level of levels) {
         if (level !== 1) {
           await p.evaluate(() => {
-            clips.length = played.length = 0;
+            played.length = 0;
           });
           await p.selectOption("#lv", String(level));
           await p.waitForFunction(
@@ -118,25 +118,22 @@ const { chromium, webkit } = require("playwright"),
               "orbit-" + w + "-" + level + ".png",
             ),
           });
-        const playedClip = async (target) =>
-          p.evaluate(async (target) => {
+        async function sample(text, after) {
+          const hash = await p.evaluate(async (word) => {
             const lib = await window.__clipBoot;
-            const file = lib.manifest.clips.narrator[target];
-            return (
-              !!file &&
-              played.includes(
-                fingerprint(await (await fetch(lib.url(file))).arrayBuffer()),
-              )
-            );
-          }, target);
-
-        assert(await playedClip(well), "Missing well playback " + well);
-        assert(await playedClip(target), "Missing target playback " + target);
-        const audio = await p.evaluate(() => clips);
-        assert(audio.length >= 2 && audio.every((x) => x[1]));
-        console.log(
-          JSON.stringify({ w, level, well, target, clips: audio.length }),
-        );
+            const file = lib.manifest.clips.narrator[word];
+            if (!file) throw Error("Missing archived line " + word);
+            return fingerprint(await (await fetch(lib.url(file))).arrayBuffer());
+          }, text);
+          const record = await p.waitForFunction(({hash,after}) =>
+            played.find(clip=>clip.hash===hash&&clip.from>=after),{hash,after});
+          return record.jsonValue();
+        }
+        const shapeClip=await sample(well,0);
+        const targetClip=await sample(target,shapeClip.until-.025);
+        assert.ok(shapeClip.audible, "Quiet well playback " + well);
+        assert.ok(targetClip.audible, "Quiet target playback " + target);
+        console.log(JSON.stringify({w,level,well,target,gap:Math.round((targetClip.from-shapeClip.until)*1000)}));
       }
       await p.click("#again");
       await p.waitForFunction(

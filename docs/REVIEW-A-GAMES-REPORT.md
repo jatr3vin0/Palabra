@@ -2595,3 +2595,19 @@ Twenty focused campaigns and eight additional seeded finale campaigns passed wit
 The full preview sweep passed all 1,100 core attempts and 44 additional Aventura attempts. The required source TypeScript filter was empty. The static build passed with the missing-voice allowance.
 
 The fresh bot finished 3/3 in 79 seconds with three hearts and zero page errors. The structural pilgrimage audit again found 150 distinct standard guardian samples, 55 final silhouette and arena assignments, and 550 place and power combinations. These structural samples accompany the browser interaction tests for the live rescue finale.
+
+### El Túnel de Palabras · Gusano del Abismo
+
+The ten native shapes keep their existing rail geometry, open ends, named fuel, depths, warp gates, enemy families and local rewards. Their surfaces now use ten color pairs so the walls and rails have their own depth cues.
+
+Gusano del Abismo stays on the rim. Park at the called vent to open a spread volley. The wing shots intercept rising threats and center shots break the moving exposed segments. In the second chamber, the centre shot must strike the named fuel. Hold Clear to strip the armor, then resume aimed fire. The final jaws open a physical descent with three thorn shelves and shifting safe lanes. A thorn impact returns the pilot to the same shelf. At the end the ship must reach the called exit. A wrong vent, fuel canister or exit costs a heart and repeats the word. An untouched fuel canister can return. Physical hits preserve vocabulary credit. The finale calls three different words from the native run and retains a silent caption fallback.
+
+The dedicated model cleared 180 phases across five speeds and twelve starting profiles. The same 180 scenarios completed when starting with one heart. A real two-finger touch steered the rim and held a charged Clear at the same time in portrait and landscape. The second finger releases the charge independently. Browser checks use actual pointer and keyboard events to exercise the correct and incorrect vent, named fuel, early hold, rotation, descent, thorn impact and exit.
+
+The finale played three archived orders in sequence without overlap in eight live playback tests, including queued native reward calls. All 30 native shape and first-target pairs played in order across the three browser layouts, with gaps of 261–1,498 ms. Both replaced clips passed the audible-signal check at all three widths. El lazo and La uve use replacement recordings of the same text. The El lazo recording matched at all five tested rates. The La uve recording was transcribed as “la V” at normal and slow playback and at two faster rates. The 90 percent sample was ambiguous. Human pronunciation acceptance remains open. No spoken text changed.
+
+Chromium and WebKit passed 36 phone interactions, 16 desktop interactions and 56 slower-pace phone interactions. The native physics checks and all 100 native interaction cases passed. The 20 focused campaigns and eight additional seeded finale campaigns finished with full Spanish progress. The complete sweep cleared all 1,100 core campaigns and the 44 extra Aventura campaigns. The two audio replacements left the tested JavaScript bundle byte-identical. The standalone audio inventory matched all 2,169 required recordings.
+
+Both browsers opened all 550 stages and retained 110 sessions through portrait and landscape rotation. The structural audit passed for the 150 standard guardians and 55 final silhouette and arena assignments. Warm painting of the finale created no new gradients in the sample. Shared canvas transforms still allocate. The required source TypeScript filter was empty and the static build passed with the missing-voice allowance. Physical iPhone behavior, microphone recognition, human pronunciation and play feel remain open.
+
+The fresh level-one bot finished 3/3 in 58 seconds with three hearts and zero page errors.

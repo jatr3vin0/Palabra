@@ -14,6 +14,7 @@ import { oreCart, oreOrders, oreX, oreY } from "./demasAssault";
 import { drainOrders, drainShell, drainShellX, drainShellY } from "./drainAssault";
 import { tyrantOrders } from "./tyrantAssault";
 import { patrolOrders, raptorPatrol, type ValleyLoadout } from "./raptorPatrol";
+import { abyssOrders, abyssWorm, type WellLoadout } from "./abyssWorm";
 import { carvedGlyph, glyphX, glyphY, scribeOrders } from "./scribeAssault";
 import { T } from "../spoken";
 import { ferry, messengerDockX, messengerDockY, messengerOrders, relayX, relayY } from "./messengerAssault";
@@ -189,9 +190,11 @@ export function expedition(
   let capsuleKit: (() => CapsuleLoadout) | undefined;
   const raptor = final && id === "defensor" ? raptorPatrol(c) : undefined;
   let valleyKit: (() => ValleyLoadout) | undefined;
+  const abyss = final && id === "tunel" ? abyssWorm(c) : undefined;
+  let wellKit: (() => WellLoadout) | undefined;
   const visit = journey(id, route, level),
     { area: biome, gift, moves, boss, place, bonus: regionBonus, power } = visit;
-  const bonus = raptor ? "Rescue reserve" : dragon ? "Starting shield" : iron ? "Module shield reserve" : owl ? "Hull reserve" : queen ? "Extra pulse reserve" : comet ? "Emergency jump reserve" : brimstone ? "District reserve" : eye ? "Observatory armor" : jaguar ? "Harness armor" : aguijon ? "Extra wing armor" : sortie ? "Extra wing armor" : circuit ? "Longer nitro" : knot ? "Wider ferry landings" : glide ? "Wider flight windows" : nightChase ? "Longer reversal" : climb ? "Wider stomp window" : twins ? "Reflect one strike" : raid ? "Wider shell" : court ? "Wide paddle" : swamp ? "Crossing rope" : snake ? "Longer antidote slow" : press ? "Slower press stroke" : jail ? "Slower patrol and beam" : organ ? "Longer echo window" : toad ? "Wider landing window" : goat ? "Wider mountain ledges" : race ? "Forgiving obstacle timing" : sling ? "Wider stone impacts" : regionBonus;
+  const bonus = abyss ? "Rim shield reserve" : raptor ? "Rescue reserve" : dragon ? "Starting shield" : iron ? "Module shield reserve" : owl ? "Hull reserve" : queen ? "Extra pulse reserve" : comet ? "Emergency jump reserve" : brimstone ? "District reserve" : eye ? "Observatory armor" : jaguar ? "Harness armor" : aguijon ? "Extra wing armor" : sortie ? "Extra wing armor" : circuit ? "Longer nitro" : knot ? "Wider ferry landings" : glide ? "Wider flight windows" : nightChase ? "Longer reversal" : climb ? "Wider stomp window" : twins ? "Reflect one strike" : raid ? "Wider shell" : court ? "Wide paddle" : swamp ? "Crossing rope" : snake ? "Longer antidote slow" : press ? "Slower press stroke" : jail ? "Slower patrol and beam" : organ ? "Longer echo window" : toad ? "Wider landing window" : goat ? "Wider mountain ledges" : race ? "Forgiving obstacle timing" : sling ? "Wider stone impacts" : regionBonus;
   const seed = 937 * route + position * 239,
     crown = route % 5;
   const colors = palette(route, biome),
@@ -204,7 +207,7 @@ export function expedition(
   const drawBoss = effigy(visit, sky, ink, nightColor);
   const attack = assault(visit);
   const light = lantern(id, level);
-  const mastery = final && !court && !swamp && !snake && !press && !jail && !organ && !toad && !goat && !race && !sling && !climb && !nightChase && !glide && !knot && !circuit && !sortie && !aguijon && !jaguar && !eye && !brimstone && !comet && !queen && !owl && !iron && !dragon && !raptor ? trial(id) : null;
+  const mastery = final && !court && !swamp && !snake && !press && !jail && !organ && !toad && !goat && !race && !sling && !climb && !nightChase && !glide && !knot && !circuit && !sortie && !aguijon && !jaguar && !eye && !brimstone && !comet && !queen && !owl && !iron && !dragon && !raptor && !abyss ? trial(id) : null;
   const skill = mastery ? "+1 damage  ·  " + mastery.tip : "";
   let critical = 0,
     criticalHits = 0;
@@ -249,7 +252,7 @@ export function expedition(
     fragment = 0,
     portal = 0,
     latch = false;
-  const instruction = () => raptor ? patrolOrders[phase] : dragon ? dragonOrders[phase] : iron ? ironOrders[phase] : owl ? owlOrders[phase] : queen ? queenOrders[phase] : comet ? cometOrders[phase] : brimstone ? brimstoneOrders[phase] : eye ? observatoryOrders[phase] : jaguar ? jaguarOrders[phase] : aguijon ? aguijonOrders[phase] : sortie ? albatrosOrders[phase] : circuit ? aurigaOrders[phase] : knot ? knotOrders[phase] : glide ? gavilanOrders[phase] : nightChase ? nightOrders[phase] : climb ? apolionOrders[phase] : sling ? slingOrders[phase] : race ? rivalOrders[phase] : goat ? goatOrders[phase] : toad ? toadOrders[phase] : organ ? organOrders[phase] : jail ? jailOrders[phase] : press ? pressOrders[phase] : snake ? serpentOrders[phase] : swamp ? swampOrders[phase] : court ? hammerOrders[phase] : raid ? ramOrders[phase] : trade ? merchantOrders[phase] : twins ? twinsOrders[phase] : web ? weaverOrders[phase] : mine ? oreOrders[phase] : sewer ? drainOrders[phase] : fort ? tyrantOrders[phase] : archive ? scribeOrders[phase] : tower ? messengerOrders[phase] : actions[kind];
+  const instruction = () => abyss ? abyssOrders[phase] : raptor ? patrolOrders[phase] : dragon ? dragonOrders[phase] : iron ? ironOrders[phase] : owl ? owlOrders[phase] : queen ? queenOrders[phase] : comet ? cometOrders[phase] : brimstone ? brimstoneOrders[phase] : eye ? observatoryOrders[phase] : jaguar ? jaguarOrders[phase] : aguijon ? aguijonOrders[phase] : sortie ? albatrosOrders[phase] : circuit ? aurigaOrders[phase] : knot ? knotOrders[phase] : glide ? gavilanOrders[phase] : nightChase ? nightOrders[phase] : climb ? apolionOrders[phase] : sling ? slingOrders[phase] : race ? rivalOrders[phase] : goat ? goatOrders[phase] : toad ? toadOrders[phase] : organ ? organOrders[phase] : jail ? jailOrders[phase] : press ? pressOrders[phase] : snake ? serpentOrders[phase] : swamp ? swampOrders[phase] : court ? hammerOrders[phase] : raid ? ramOrders[phase] : trade ? merchantOrders[phase] : twins ? twinsOrders[phase] : web ? weaverOrders[phase] : mine ? oreOrders[phase] : sewer ? drainOrders[phase] : fort ? tyrantOrders[phase] : archive ? scribeOrders[phase] : tower ? messengerOrders[phase] : actions[kind];
   const needsLatch = () => ((sewer || fort) && phase === 0 || tower && phase === 2) && !latch;
   const underPlate = () => Math.min(891, v + 89);
   const switchX = () => ox + (ox < 360 ? -97 : 97);
@@ -328,7 +331,7 @@ export function expedition(
     mastery?.reset(x, y);
     max = life = final ? (phase === 2 ? 5 : 3) : 2 + Math.floor(level / 4);
     if (court || swamp || snake || press || jail || organ || toad || goat || race || sling) max = life = phase === 2 ? 3 : 2;
-    if (climb || nightChase || glide || knot || circuit || sortie || aguijon || jaguar || eye || brimstone || comet || queen || owl || iron || dragon || raptor) max = life = 1;
+    if (climb || nightChase || glide || knot || circuit || sortie || aguijon || jaguar || eye || brimstone || comet || queen || owl || iron || dragon || raptor || abyss) max = life = 1;
     age = clock = hold = 0;
     miss = 0;
     flash = phase === 0 ? 1.3 : 0.94;
@@ -365,6 +368,7 @@ export function expedition(
     iron?.reset(phase, index, earned);
     dragon?.reset(phase, index, earned);
     raptor?.reset(phase, index, earned);
+    abyss?.reset(phase, index, earned);
     if (swamp && earned && index === 1) armor++;
     if (trade) {
       trade.reset(phase, index);
@@ -404,6 +408,7 @@ export function expedition(
     decoy = !!twins && earned && gift === 5;
 
     raptor?.carry(valleyKit?.());
+    abyss?.carry(wellKit?.());
     if (dragon) {
       dragon.carry(capsuleKit?.());
       redirectEquip(c, dragon.equip);
@@ -474,7 +479,7 @@ export function expedition(
       c.sfx("win");
     }
     mastery?.reset(x, y);
-    const multi = !court && !swamp && !snake && !press && !jail && !organ && !toad && !goat && !race && !sling && !climb && !nightChase && !glide && !knot && !circuit && !sortie && !aguijon && !jaguar && !eye && !brimstone && !comet && !queen && !owl && !iron && !dragon && !raptor && (
+    const multi = !court && !swamp && !snake && !press && !jail && !organ && !toad && !goat && !race && !sling && !climb && !nightChase && !glide && !knot && !circuit && !sortie && !aguijon && !jaguar && !eye && !brimstone && !comet && !queen && !owl && !iron && !dragon && !raptor && !abyss && (
       (trait(5) && combo % 3 === 0) ||
       (trait(10) && life === max) ||
       (earned &&
@@ -518,6 +523,40 @@ export function expedition(
       if (!hit) {
         circuit?.reward();
         finish(true);
+      }
+      return;
+    }
+    if (abyss) {
+      flash = Math.max(0, flash - dt);
+      if (flash) return;
+      if (abyss.takeCall()) {
+        const cue = abyss.version();
+        (c.say as (line: string, played: () => void, valid: () => boolean, started: () => void) => void)(
+          abyss.word(), () => {}, () => abyss.version() === cue && !c.over && !done,
+          () => abyss.acknowledge(cue),
+        );
+      }
+      const result = abyss.step(dt), at = abyss.mark();
+      if (result === "strike") {
+        u = bx = at.x;
+        v = by = at.y;
+        impact();
+      } else if (result === "wrong" || result === "hurt") {
+        x = at.x;
+        y = at.y;
+        c.fx.burst(x, y, "#ff845e", 62);
+        c.fx.popup(x, y-55, result === "wrong" ? abyss.word() : "RIM IMPACT", "#ffd3b9");
+        damage(result === "wrong");
+      } else if (result !== "none") {
+        c.fx.burst(at.x,at.y,"#9dfff0",result === "guard" ? 30 : 57);
+        if (result !== "guard") {
+          c.fx.burst(at.x,at.y,"#ffdc95",44);
+          const text = result === "vent" ? "VENT OPEN" : result === "fuel" ? "CLEAR RELOADED"
+            : result === "pulse" ? "ARMOR STRIPPED" : result === "flare" ? "RIM CLEARED" : result === "dive" ? "DIVE OPEN"
+            : result === "shelf" ? "SHELF CLEARED" : "SEGMENT BROKEN";
+          c.fx.popup(at.x,at.y-50,text,"#fff2c8");
+          c.sfx("good");
+        }
       }
       return;
     }
@@ -1904,6 +1943,11 @@ export function expedition(
       g.restore();
       return;
     }
+    if (abyss) {
+      abyss.paint(g,phaseTitles[phase],flash>0,done,reduced);
+      g.restore();
+      return;
+    }
     if (raptor) {
       raptor.paint(g, phaseTitles[phase], flash > 0, done, reduced, !!platformButtons);
       g.restore();
@@ -2402,14 +2446,16 @@ export function expedition(
   }
   function bind(scene: Scene) {
     const { down, up, move, act, dir, solve, hint, destroy, dbg } = scene;
+    if (abyss) wellKit = (scene as Scene & { wellKit?: () => WellLoadout }).wellKit;
     if (raptor) valleyKit = (scene as Scene & { valleyKit?: () => ValleyLoadout }).valleyKit;
     if (dragon) capsuleKit = (scene as Scene & { capsuleKit?: () => CapsuleLoadout }).capsuleKit;
     if (owl) bellPair = () => !!(dbg?.call(scene) as { duo?: boolean } | undefined)?.duo;
+    const stopAbyss = abyss?.listen((c as Session).engine?.canvas, () => active && !flash && !done && !c.over);
     const stopOwl = owl?.listen((c as Session).engine?.canvas, () => active && !flash && !done && !c.over);
     const disposeComet = comet?.listen((c as Session).engine?.canvas);
     const queenInputs = queen?.listen((c as Session).engine?.canvas, () => active && !flash && !done && !c.over);
-    if (organ || toad || goat || race || sling || climb || nightChase || knot || circuit || sortie || aguijon || jaguar || eye || brimstone || comet || queen || owl || iron || dragon || raptor) {
-      const dispose = onInterrupt(organ?.cancel ?? toad?.cancel ?? goat?.cancel ?? race?.cancel ?? sling?.cancel ?? climb?.cancel ?? nightChase?.cancel ?? knot?.cancel ?? circuit?.cancel ?? sortie?.cancel ?? aguijon?.cancel ?? jaguar?.cancel ?? eye?.cancel ?? comet?.cancel ?? queenInputs?.cancel ?? owl?.stop ?? iron?.cancel ?? dragon?.cancel ?? raptor?.cancel ?? (() => {}));
+    if (organ || toad || goat || race || sling || climb || nightChase || knot || circuit || sortie || aguijon || jaguar || eye || brimstone || comet || queen || owl || iron || dragon || raptor || abyss) {
+      const dispose = onInterrupt(organ?.cancel ?? toad?.cancel ?? goat?.cancel ?? race?.cancel ?? sling?.cancel ?? climb?.cancel ?? nightChase?.cancel ?? knot?.cancel ?? circuit?.cancel ?? sortie?.cancel ?? aguijon?.cancel ?? jaguar?.cancel ?? eye?.cancel ?? comet?.cancel ?? queenInputs?.cancel ?? owl?.stop ?? iron?.cancel ?? dragon?.cancel ?? raptor?.cancel ?? abyss?.cancel ?? (() => {}));
       const fireKey = (event: KeyboardEvent) => {
         if (!active || flash || done || c.over || event.repeat || event.metaKey || event.ctrlKey || event.altKey) return;
         if (sortie && event.code === "KeyF") sortie.toggle();
@@ -2425,16 +2471,18 @@ export function expedition(
       };
       const releaseCharge = (event: KeyboardEvent) => {
         if (active && iron && !flash && !done && !c.over && event.code === "KeyZ") iron.up();
+        if (active && abyss && event.key === "ArrowDown") abyss.chargeUp();
       };
       if ((sortie || aguijon || brimstone || comet || iron || raptor) && typeof window !== "undefined") window.addEventListener("keydown", fireKey);
-      if (iron && typeof window !== "undefined") window.addEventListener("keyup", releaseCharge);
+      if ((iron || abyss) && typeof window !== "undefined") window.addEventListener("keyup", releaseCharge);
       scene.destroy = () => {
         if ((sortie || aguijon || brimstone || comet || iron || raptor) && typeof window !== "undefined") window.removeEventListener("keydown", fireKey);
-        if (iron && typeof window !== "undefined") window.removeEventListener("keyup", releaseCharge);
+        if ((iron || abyss) && typeof window !== "undefined") window.removeEventListener("keyup", releaseCharge);
         dispose();
         disposeComet?.();
         queenInputs?.dispose();
         stopOwl?.();
+        stopAbyss?.();
         destroy?.call(scene);
       };
     }
@@ -2463,6 +2511,7 @@ export function expedition(
       else if (iron) { if (!flash && !done) iron.down(p); }
       else if (dragon) { if (!flash && !done) dragon.down(p); }
       else if (raptor) { if (!flash && !done) raptor.down(p); }
+      else if (abyss) { if (!flash && !done) abyss.down(p); }
       else if (!queen) aim(p);
     };
     scene.move = (p) => {
@@ -2499,6 +2548,8 @@ export function expedition(
         if (!flash && !done && c.ptr.down) eye.move(p);
       } else if (comet) {
         if (!flash && !done) comet.move(p);
+      } else if (abyss) {
+        if (!flash && !done) abyss.move(p);
       } else if (raptor) {
         if (!flash && !done) raptor.move(p);
       } else if (dragon) {
@@ -2529,6 +2580,7 @@ export function expedition(
       else if (iron && !flash && !done) iron.up(p);
       else if (dragon && !flash && !done) dragon.up();
       else if (raptor && !flash && !done) raptor.up();
+      else if (abyss && !flash && !done) abyss.up();
     };
     scene.dir = (d) => {
       if (!active) dir?.call(scene, d);
@@ -2554,6 +2606,7 @@ export function expedition(
       else if (comet && !flash && !done) comet.dir(d);
       else if (owl && !flash && !done) owl.dir(d);
       else if (iron && !flash && !done) iron.dir(d);
+      else if (abyss && !flash && !done) abyss.dir(d);
     };
     scene.act = () => {
       if (active && twins) {
@@ -2579,6 +2632,7 @@ export function expedition(
       else if (active && iron && !flash && !done) iron.launch();
       else if (active && dragon && !flash && !done) dragon.equip();
       else if (active && raptor && !flash && !done) raptor.pulseNow();
+      else if (active && abyss && !flash && !done) abyss.act();
       else if (!active) act?.call(scene);
     };
     scene.hint = () => {
@@ -2607,6 +2661,7 @@ export function expedition(
       else if (active && iron && !flash && !done) iron.hint();
       else if (active && dragon && !flash && !done) dragon.hint();
       else if (active && raptor && !flash && !done) raptor.hint();
+      else if (active && abyss && !flash && !done) abyss.hint();
       else if (active && jail && !flash && !done) {
         const turn = jail.next();
         if (turn) {
@@ -2667,6 +2722,7 @@ export function expedition(
       if (iron) { if (!flash && !done) iron.guide(); return; }
       if (dragon) { if (!flash && !done) dragon.guide(); return; }
       if (raptor) { if (!flash && !done) raptor.guide(); return; }
+      if (abyss) { if (!flash && !done) abyss.guide(); return; }
       if (sling) {
         if (flash || done) return;
         const at = sling.position().x;
@@ -2723,6 +2779,7 @@ export function expedition(
         ...(iron && active ? { iron: iron.debug() } : {}),
         ...(dragon && active ? { dragon: dragon.debug() } : {}),
         ...(raptor && active ? { raptor: raptor.debug() } : {}),
+        ...(abyss && active ? { abyss: abyss.debug() } : {}),
         ...(eye && active ? { observatory: eye.debug() } : {}),
         ...(jaguar && active ? { jaguar: jaguar.debug() } : {}),
         ...(aguijon && active ? { aguijon: aguijon.debug() } : {}),
@@ -2801,7 +2858,7 @@ export function expedition(
     tick,
     paint,
     gain,
-    remember: twins?.remember ?? trade?.remember ?? raid?.remember ?? court?.remember ?? swamp?.remember ?? snake?.remember ?? press?.remember ?? jail?.remember ?? organ?.remember ?? toad?.remember ?? goat?.remember ?? race?.remember ?? sling?.remember ?? climb?.remember ?? nightChase?.remember ?? glide?.remember ?? knot?.remember ?? circuit?.remember ?? sortie?.remember ?? aguijon?.remember ?? jaguar?.remember ?? eye?.remember ?? brimstone?.remember ?? comet?.remember ?? queen?.remember ?? owl?.remember ?? iron?.remember ?? dragon?.remember ?? raptor?.remember,
+    remember: twins?.remember ?? trade?.remember ?? raid?.remember ?? court?.remember ?? swamp?.remember ?? snake?.remember ?? press?.remember ?? jail?.remember ?? organ?.remember ?? toad?.remember ?? goat?.remember ?? race?.remember ?? sling?.remember ?? climb?.remember ?? nightChase?.remember ?? glide?.remember ?? knot?.remember ?? circuit?.remember ?? sortie?.remember ?? aguijon?.remember ?? jaguar?.remember ?? eye?.remember ?? brimstone?.remember ?? comet?.remember ?? queen?.remember ?? owl?.remember ?? iron?.remember ?? dragon?.remember ?? raptor?.remember ?? abyss?.remember,
     reset,
     active: () => active,
     fraction:()=>!active?0:(phase+1-life/Math.max(1,max))/(final?3:1),
