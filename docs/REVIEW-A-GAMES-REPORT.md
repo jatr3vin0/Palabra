@@ -2215,3 +2215,17 @@ The direct browser checks cover a wrong dock and its replay, real drift while id
 Chromium and WebKit passed 36 direct checks in portrait and landscape. Twenty more runs cleared Calle's ten levels and eight additional runs cleared the full level-ten series. The collection sweep cleared all 1,144 runs across 55 games and 572 levels with full Spanish credit. Both browser engines opened every core stage and kept 110 live sessions through rotation. The standalone matched all 2,169 required clips. The source TypeScript filter was empty. The static build used ALLOW_MISSING_VOICE=1.
 
 The fresh idle-machine Calle bot finished 4/4 with three hearts and no page errors in 75 seconds.
+
+### Serpiente · the venom orchard
+
+The native three orchards keep their fruit, route gates, and Spanish quota. The old final encounter used a sliding cursor on an ordered chain. The new fight advances the snake on a grid, retains its tail after a successful hit, accepts buffered turns and moves through three authored layouts. Ordinary fruit lengthens the tail. Eat the named antidote to shorten it and charge the fang strike. Stage two exposes its heart only while the same snake occupies both pressure plates. The last stage requires both seals and an open crown.
+
+Venom changes from a vertical lashing lane to a horizontal sweep and then diagonal bursts. Gold warnings precede red damage on the same cells. A hedge, tail, venom or false fruit triggers a visible burst and returns the snake to the checkpoint, preserving the Spanish grades from the native orchards. The same antidote is repeated. The earned relic slows the charged snake further and clearing the plates grants armor. There are no new spoken lines.
+
+The direct interaction tests cover growth and shortening, self-collision, the telegraphed venom strike, wrong-fruit recovery, physical viewport rotation while moving, two buffered turns, keyboard and swipe, simultaneous plate contact, both final seals, a knockout and Retry. Four recording checks matched consecutive named antidotes to their exact embedded clips and checked their playback intervals. Before-and-after captures cover all three phases. Physical iPhone play and pronunciation listening remain open.
+
+The landscape WebKit sample of the last phase stayed at or below 19 ms across 90 frame intervals. Its 24 sampled paints created zero linear or radial gradients. This sample measures the browser scene and leaves sustained device performance open.
+
+Chromium and WebKit passed 44 focused checks in portrait and landscape. Twenty campaigns covered all ten Serpiente levels and eight extra runs reached the final open crown. The collection cleared 1,144 campaigns across 55 games and 572 levels with full Spanish credit. Both engines opened the 550 core stages and preserved 110 sessions through rotation. The standalone matched all 2,169 required audio files. TypeScript reported no source diagnostics. The static build used ALLOW_MISSING_VOICE=1.
+
+The fresh Serpiente bot finished 3/3 with three hearts and no page errors in 61 seconds.

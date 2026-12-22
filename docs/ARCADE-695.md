@@ -929,6 +929,8 @@ Ten courses now offer 24 peak paths. Correct Spanish activates the blue shortcut
 
 ## La Serpiente Hambrienta · `serpiente`
 
+Level ten now keeps continuous grid steering, fruit growth and self-collision. The named antidote trims the tail and opens the first fang. Lay the body across both plates to expose the heart, then charge both seals and bite the last crown between venom waves. A false fruit or hit preserves native Spanish credit.
+
 | Batch | Item | Initial finding | Current behavior and limits |
 | --- | --- | --- | --- |
 | 320 | 1 | Core found | Each fruit accelerates the clock. Verified the additional fifth-fruit step and Más rápido. |

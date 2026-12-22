@@ -27,7 +27,7 @@ Game | Pilgrimage setting | Final opponent | Phase objectives | Extra damage
 --- | --- | --- | --- | ---
 Ladrillos de Palabras | Muralla de Legalidad | Mazo de las Obras | Bounce into the named brick → Charge and strike the sliding Hammer → Bank a charged ball into the open core | Wider paddle earned by named catches
 ¡Cruza la Calle! | Vado del Desaliento | Barquero del Pantano | Hop on drifting and sinking rafts → Open the capstan and evade the prow → Ride the ferry to the named open lock | Earned crossing rope
-La Serpiente Hambrienta | Huertos del Tentador | Serpiente del Engaño | Eat the chain from its head → Intercept the orbit → Eat the chain from its head |  Weave left and right twice
+La Serpiente Hambrienta | Huertos del Tentador | Serpiente del Engaño | Eat the named antidote and bite the fang → Occupy two plates with the body → Charge two seals and bite the open crown | Longer antidote slow
 Empuja la Palabra | Depósito de Cargas | Prensa del Agobio | Push the crate along its rail → Stay on the seal to charge → Push the crate along its rail |  Slide straight across
 El Laberinto | Pasajes de la Duda | Carcelero sin Rostro | Remember the fading light → Deliver to the moving green dock → Follow the right-angle path |  Visit two opposite corners
 Parejas de la Memoria | Espejos de Hipocresía | Gemelos de la Apariencia | Match Spanish words and pictures → Follow the shifting row and complete its pairs → Bind word, picture and recorded echo |  Stop twice between hits
