@@ -550,3 +550,5 @@ Rotating the playfield now releases held controls through the same input cleanup
 Bloques, Columnas, Píldoras and Gemas now cancel a held board action when the browser cancels the touch or loses capture. See the [puzzle board interruption review](REVIEW-A-GAMES-REPORT.md#canceled-touches-on-the-puzzle-boards).
 
 Pending vocabulary recordings now follow the active round. An old recording that finishes loading after the word changes or is solved expires before it starts. See the [vocabulary loading and playback review](REVIEW-A-GAMES-REPORT.md#vocabulary-calls-during-audio-loading).
+
+Aventura's river chase calls ¡Agáchate! when the player needs to duck. The radio checks whether the recording fits before the obstacle arrives. The gameplay calls ¡Cerca! and ¡Yo! also have checked replacements. See the [chase warning and pronunciation review](REVIEW-A-GAMES-REPORT.md#chase-warnings-and-short-gameplay-recordings).

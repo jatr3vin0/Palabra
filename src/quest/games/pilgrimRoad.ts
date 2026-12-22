@@ -1,6 +1,8 @@
 import type { GameCtx, Pt } from "../engine";
 import { clamp, person, rr, txt, type Look } from "../draw";
 import { T } from "../spoken";
+import { secondsUntil } from "./coach";
+import { timedCue } from "./radio";
 const small = { size: 21, color: "#fff", stroke: "#10162e", sw: 5 };
 const gold = { ...small, size: 27, color: "#ffe491" };
 export const remixes = ["Ruta", "Tiempo", "Intacto", "Monedas"];
@@ -408,7 +410,7 @@ const events = {
   sandR: [T.avRight, "→  ↓", 1],
   surfL: [T.avCurrent, "←  ↑", -1],
   surfR: [T.avCurrent, "→  ↑", 1],
-  dive: [T.avDip, "↓", 0],
+  dive: [T.cmDuck, "↓", 0],
   cloudL: [T.avLeft, "←  ↑", -1],
   cloudR: [T.avRight, "→  ↑", 1],
   fire: [T.duelFire, "↑", 0],
@@ -510,7 +512,14 @@ export function pursuit(
     world * 0.064 +
     (event() === "crush" || event() === "spring" ? 0.42 : 0) +
     (index === half ? 0.45 : 0);
-  const hint = () => c.say(events[event()][0]);
+  function hint() {
+    const gate = index, attempt = misses;
+    timedCue(c, events[event()][0], () => {
+      if (c.over || index !== gate || misses !== attempt || passed) return 0;
+      // The platformer's pursuit clock already receives the coached frame delta.
+      return secondsUntil(c, interval() * 0.9 - t, 1);
+    });
+  }
   const late = () => t / interval();
   function buy() {
     // A checkpoint is a deliberate purchase at the marked arch. Never charge

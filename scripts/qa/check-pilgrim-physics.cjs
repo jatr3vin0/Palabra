@@ -21,6 +21,11 @@ const mods = {
   "../draw": draw,
   "../store": { S: () => ({ lv: { "0-3": 1 } }) },
   "./interrupt": { onInterrupt: () => noop },
+  "./coach": { secondsUntil: (_ctx, seconds) => seconds },
+  "./radio": { timedCue: (ctx, word, remaining) => {
+    ctx.queuedWarnings?.push({ word, remaining });
+    if (remaining() > 0) ctx.say(word);
+  } },
   "./thumbs": { axes: () => ({}) },
   "./review": { mission: (x) => x, tier: () => 0, onSurge: noop },
 };
@@ -50,6 +55,7 @@ function load(file) {
 }
 mods["../spoken"] = load("spoken");
 mods["./pilgrimRoad"] = load("games/pilgrimRoad");
+mods["./pilgrimEntries"] = load("games/pilgrimEntries");
 const { aventura, sel, build } = load("games/platformer");
 function start(w = 0, n = 0, choice = 0, clean = false) {
   sel.world = w;
@@ -361,6 +367,30 @@ test("A swimmer drifts without input and can swim against the current", () => {
   step(15);
   assert(P.vx < 0);
 });
+test("River chase expires a warning from the previous checkpoint attempt", () => {
+  const warnings = [], heard = [];
+  const ctx = {
+    queuedWarnings: warnings,
+    say: (word) => heard.push(word),
+    sfx: noop,
+    hurt: noop,
+    fx: { burst: noop },
+  };
+  const scene = mods["./pilgrimRoad"].pursuit(ctx, 2, {}, noop, noop, () => 0);
+  scene.update(1 / 60, 0, false);
+  const first = warnings[0];
+  assert.equal(first.word, "¡Agáchate!");
+  const start = first.remaining();
+  scene.update(0.4, 0, false);
+  assert(first.remaining() < start);
+  scene.update(scene.stats().interval, 0, false);
+  assert.equal(scene.mistakes(), 1);
+  assert.equal(first.remaining(), 0);
+  scene.update(1 / 60, 0, false);
+  assert(warnings[1].remaining() > 0);
+  assert.deepEqual(heard, ["¡Agáchate!", "¡Agáchate!"]);
+});
+
 test("All eight chases: separate buy, interrupted combo, checkpoint, no coin farming and tap recovery", () => {
   const { pursuit } = mods["./pilgrimRoad"];
   for (let world = 0; world < 8; world++) {
@@ -409,6 +439,8 @@ test("All eight chases: separate buy, interrupted combo, checkpoint, no coin far
           const n = heard.length;
           step();
           assert.deepEqual(heard.slice(n), [a.cue]);
+          if (a.event === "dive") assert.deepEqual([a.action, heard[n]], ["↓", "¡Agáchate!"]);
+          if (a.event === "pit") assert.deepEqual([a.action, heard[n]], ["↑", "¡Hoyo!"]);
           continue;
         }
         const deliberate = a.index === half + 1 && !fail;

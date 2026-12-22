@@ -30,8 +30,8 @@ type Coach = {
   compact?: boolean;
 };
 const states = new WeakMap<GameCtx, Coach>();
-export function secondsUntil(c: GameCtx, courseSeconds: number) {
-  return courseSeconds / (c.speed * (states.get(c)?.nativeRate ?? 1));
+export function secondsUntil(c: GameCtx, courseSeconds: number, sceneSpeed = c.speed) {
+  return courseSeconds / (sceneSpeed * (states.get(c)?.nativeRate ?? 1));
 }
 const colors = { gain: "#71ffbe", loss: "#ff9385", guard: "#ffce60", guide: "#8aeaff", blast: "#ffb742" };
 const warmFragments = ["#ff542e", "#ffbc39", "#fff4b7"];

@@ -15889,6 +15889,30 @@
 "score": 1.0,
 "tries": 4,
 "gainDb": 10
+},
+"narrator/2da81f096dabd7ab9d5d7247b661647b9ca773d5.mp3": {
+"text": "¡Cerca!",
+"status": "f5",
+"score": 1.0,
+"tries": 1,
+"verificationRates": [
+0.8,
+0.88,
+1.0,
+1.08
+]
+},
+"narrator/b9eed74cc7673b6b21fb779b288445acc40b2688.mp3": {
+"text": "¡Yo!",
+"status": "f5",
+"score": 1.0,
+"tries": 1,
+"verificationRates": [
+0.8,
+0.88,
+1.0,
+1.08
+]
 }
 }
 }
