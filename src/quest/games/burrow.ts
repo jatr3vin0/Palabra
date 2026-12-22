@@ -3,7 +3,7 @@ import { horizon } from "./horizons";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import type { GameCtx, GameDef, Pt, Round } from "../engine";
-import { line, oval, ring, runner, slab, retain, type G } from "./field";
+import { glass, line, oval, ring, runner, slab, retain, type G } from "./field";
 import { T } from "../spoken";
 import { clamp } from "../draw";
 
@@ -29,6 +29,18 @@ const dirs = ["left", "up", "down", "right"],
   arrows = ["←", "↑", "↓", "→"];
 const topRow = 364,
   pitch = 59;
+const strata = [
+  ["#9b5c3b", "#522641", [12, 21, 30, 39]],
+  ["#86684c", "#342d50", [25, 34, 43, 52]],
+  ["#84648d", "#361f4e", [20, 29, 47, 56]],
+  ["#658870", "#25443f", [38, 47, 56, 65]],
+  ["#a66a55", "#3f254a", [24, 33, 42, 51]],
+  ["#867264", "#403b56", [41, 50, 59, 68]],
+  ["#7d6579", "#2e3654", [46, 47, 48, 49]],
+  ["#487599", "#27365b", [51, 60, 69, 70]],
+  ["#90536b", "#4d2c4a", [28, 37, 55, 64]],
+  ["#ba6c58", "#43314b", [58, 59, 67, 68]],
+] as const;
 const X = (pos: number) => 72 + (pos % W) * S,
   Y = (pos: number) => topRow + Math.floor(pos / W) * pitch;
 function adjacent(i: number, d: number) {
@@ -82,6 +94,8 @@ export function mine(c: GameCtx, radio = false) {
   c.manualEnd = true;
   const level = (c as GameCtx & { level?: number }).level ?? 1,
     stages = 3 + Number(level >= 7);
+  const [sky, shadow, shelter] = strata[Math.min(9, Math.max(0, level - 1))];
+  const gradients = new WeakMap<G, CanvasGradient>();
   const ground = new Uint8Array(W * H),
     beasts: Beast[] = [],
     rocks: Stone[] = [];
@@ -138,6 +152,7 @@ export function mine(c: GameCtx, radio = false) {
   const layers = [T.brAbove, T.middleF, T.brBelow];
   const layer = (i: number) => Math.floor(i / (W * 3));
   let way = -1,
+    stalled = 0, detour = 0, lessonAt = 0,
     seal = -1,
     sealTime = 0,
     trap = 0,
@@ -218,6 +233,14 @@ export function mine(c: GameCtx, radio = false) {
     hook = undefined;
     ground.fill(0);
     beasts.length = rocks.length = 0;
+    lessonAt = time;
+    stalled = detour = 0;
+    for (const tile of shelter) {
+      const col = tile % W, row = Math.floor(tile / W);
+      // Keep the original supported rocks available in each depth.
+      if (row > 3 && (row !== 4 || col !== 4))
+        ground[at(depth % 2 ? col : W - 1 - col, row)] = 1;
+    }
     const flip = (level + depth) % 2 === 0;
     const plan = (level + depth * 3) % 5;
     for (let j = 0; j < plan; j++) {
@@ -484,6 +507,7 @@ export function mine(c: GameCtx, radio = false) {
     bonus = Math.sign(bonus) * Math.max(0, Math.abs(bonus) - dt);
     blink -= dt;
     flare -= dt;
+    detour -= dt;
     if (exit) {
       exit -= dt;
       if (exit <= 0) {
@@ -535,10 +559,17 @@ export function mine(c: GameCtx, radio = false) {
       if (!pumping) {
         if (way >= 0) {
           const route = path(pos, way, true);
-          if (route >= 0) step(route);
-          else if (!rocks.some((r) => r.fall || r.warn)) {
-            way = -1;
-            c.sfx("bad");
+          if (route >= 0) {
+            stalled = 0;
+            step(route);
+          } else {
+            stalled += dt;
+            if (stalled > 1.30 || !rocks.some((r) => r.fall || r.warn)) {
+              way = -1;
+              stalled = 0;
+              detour = 3.2;
+              c.sfx("bad");
+            }
           }
         } else step(key >= 0 ? key : tap >= 0 ? tap : held);
       }
@@ -633,9 +664,13 @@ export function mine(c: GameCtx, radio = false) {
     retain(beasts, (b) => !b.gone);
   }
   function paint(g: G) {
-    const earth = g.createLinearGradient(0, 200, 0, 910);
-    earth.addColorStop(0, "#874633");
-    earth.addColorStop(1, depth === 1 ? "#482039" : "#26284b");
+    let earth = gradients.get(g);
+    if (!earth) {
+      earth = g.createLinearGradient(0, 200, 0, 910);
+      earth.addColorStop(0, sky);
+      earth.addColorStop(1, shadow);
+      gradients.set(g, earth);
+    }
     g.fillStyle = earth;
     g.fillRect(0, 0, 720, 1000);
     horizon(g, c);
@@ -857,7 +892,8 @@ export function mine(c: GameCtx, radio = false) {
     caption(g, "◉  " + beasts.length, 244, 310);
     caption(
       g,
-      carrying
+      detour > 0 ? "Use arrows to dig around"
+        : carrying
         ? "↑   LIFT"
         : kit
           ? "Tap cargo · " + layers[zone]
@@ -871,9 +907,13 @@ export function mine(c: GameCtx, radio = false) {
       25,
       open ? "#85ffce" : "#ffdd7b",
     );
-    slab(g, 0, 880, 720, 120, "#17132b", 0);
+    if (time - lessonAt < 5 && !exit) {
+      glass(g, 29, 232, 662, 46, "#27182cdc", 12);
+      caption(g, "Tap the called supply to dig there  ·  Hold PUMP to clear the tunnel", 360, 255, 19);
+    }
+    slab(g, 0, 880, 720, 120, "#17132b9e", 0);
     for (let i = 0; i < 4; i++) {
-      slab(
+      glass(
         g,
         10 + 130 * i,
         891,
@@ -884,7 +924,7 @@ export function mine(c: GameCtx, radio = false) {
       );
       caption(g, arrows[i], 71 + i * 130, 935, 48);
     }
-    slab(g, 531, 891, 179, 99, pumping ? "#e68358" : "#ffcb64", 15);
+    glass(g, 531, 891, 179, 99, pumping ? "#e68358" : "#ffcb64", 15);
     caption(
       g,
       carrying
@@ -984,6 +1024,7 @@ export function mine(c: GameCtx, radio = false) {
     update: tick,
     draw: paint,
     solve: pilot,
+    tunnelKit: () => ({ helmet, hose }),
     down(p: Pt) {
       if (p.y < 331) return;
       way = -1;
@@ -1002,6 +1043,7 @@ export function mine(c: GameCtx, radio = false) {
         ) {
           release();
           way = tile;
+          stalled = detour = 0;
           held = tap = -1;
           c.sfx("flip");
           return;

@@ -2,6 +2,18 @@
 "version": 1,
 "engine": "f5-spanish (jpgallegoar/F5-Spanish), reference voice scripts/voice-f5/ref_alex.wav",
 "clips": {
+"narrator/e3bc248b7200bb793fe11b1d79113b987b67975c.mp3": {
+"text": "La zanahoria",
+"status": "f5",
+"score": 1.0,
+"tries": 2
+},
+"narrator/defaee812e146815feb22543715f4f567f8e42a1.mp3": {
+"text": "Abajo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
 "narrator/e95586c7871dd543dce69337dbd0258b0e73f9d5.mp3": {
 "text": "Sucio",
 "status": "f5",

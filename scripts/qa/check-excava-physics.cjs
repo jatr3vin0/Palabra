@@ -175,6 +175,22 @@ test("the lift waits for the order, miner and clearance", () => {
   tick(151);
   assert.equal(d().depth, 2);
 });
+test("an indefinitely warned rock cannot leave a tapped route stuck", () => {
+  const { s, d, f, c, tick } = setup();
+  f.clear();
+  f.set(4);
+  const blocked = d().bins[0];
+  f.rocks.push({ pos: blocked, warn: 120, fall: 0, speed: 0, gone: false });
+  s.down({ x: 72 + (blocked % 9) * 72, y: 364 + Math.floor(blocked / 9) * 59 });
+  assert.equal(d().way, blocked);
+  tick(84);
+  assert.equal(d().way, -1);
+  assert.equal(c.progress, 0);
+  assert.equal(c.lives, 3);
+  s.dir("down");
+  tick(20);
+  assert.equal(d().pos, 13);
+});
 test("a new arrow cancels a tapped route", () => {
   const { d, s } = setup();
   s.down({ x: 72, y: 482 });

@@ -196,7 +196,7 @@ The transferred games aventura, carrera, deletrea, frases, parejas, conecta, ban
 | defensor | bot-pass | 3/3 in 79s · Ten landmarks, radar rescues, Pulso nets and final extraction |
 | justa | bot-pass | 3/3 in 72s · Ten flight courses, named eggs and the Rider of Envy duel |
 | piramide | bot-pass | 3/3 in 73s · 24 peak maps, named runes, disc return and Sphinx ward jumps |
-| excava | bot-pass | 3/3 in 54s · Aimed pump, interrupted chase, timed food calls, 60 campaign wins |
+| excava | bot-pass | 3/3 in 50s · Ten tunnel approaches, named supplies, falling armor breaker, aligned pump and lift rescue |
 | hamburguesa | bot-pass | 3/3 in 52s · Ladder traps, moving contact and banked pepper |
 | pompas | bot-pass | 3/3 in 71s · Ordered moon jumps, ascent shield and color impacts |
 | arcoiris | bot-pass | 3/3 in 59s · Gem targeting, waterfall walk, summit recovery, 60 clean campaigns |

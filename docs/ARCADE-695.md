@@ -582,6 +582,8 @@ Level ten keeps automatic bounces and one-way ledges. Land on the tool named in 
 | 320 | 7 | Partial | Tested downward cut at Rompe, closing the passage and delaying pursuit. Five-second seal can be reopened by digging. |
 | 320 | 8 | Core found | The rescued miner rides on the player. Carrying disables the pump and doubles ordinary digging time. Movement interpolates over the entire stride. A lift cue guides the return. |
 
+Ten tunnel approaches now use distinct colored strata and authored lower openings. The native supply hint explains tap-to-dig and gives way to manual steering when a route remains blocked. The Topo finale keeps excavated soil, a real boulder, aligned hose pressure, warned cave-in columns and a miner who has to reach the lift with the player.
+
 ## Mesa de estrellas · `flipper`
 
 Ten cabinets now have different plunger exits, bumper geometry and table art. Their guides and spring rails change the bounce. Claiming the named bumper arms a return shot for a cabinet-specific favor. The Celestial Crown closes level ten with three live seals under a sweeping, tilting and split ward. Two touch contacts can hold separate flippers. See [the review report](REVIEW-A-GAMES-REPORT.md) for physics, touch and voice checks.

@@ -496,3 +496,5 @@ Justa del cielo has ten authored courses with distinct ledges, winds and skies. 
 Cumbres de jade keeps the pyramid controls through Esfinge del Mérito. A named rune freezes the hunters and opens the broken seam. Earn and ride a real disc, then read the changing ward lanes and light three seals before jumping to the summit. See the [Sphinx finale review](REVIEW-A-GAMES-REPORT.md#cumbres-de-jade--esfinge-del-mérito).
 
 The Burbujas finale hint and route guide now check the player’s approach against the actual Leviathan bank shot, ring and upward volleys. A clear approach stays put. See the [Leviathan replay results](REVIEW-A-GAMES-REPORT.md#burbujas--safer-leviathan-approaches).
+
+Galerías de ámbar now explains how to dig to a named supply and recover from a blocked route. Its Topo de la Incredulidad finale keeps the air hose and the real tunnels. Drop a boulder through its prop, equip the named tanks, and bring the miner back to the lift through the warning columns. See the [Mole finale review](REVIEW-A-GAMES-REPORT.md#galerías-de-ámbar--topo-de-la-incredulidad).
