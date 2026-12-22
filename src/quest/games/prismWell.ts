@@ -223,18 +223,21 @@ export function points(w: Wave, chain: number, boost: number, only: number) {
       2 ** Math.min(5, chain - 1),
   };
 }
-// A buried word needs a second wave. Leave the player a vertical cascade
-// when a previous blast has stripped off its prepared cover.
+// A buried word needs a second wave. Clear unexpected cover first, then
+// deal a vertical cascade when the prism has enough room above it.
 export function lastPrismStack(col: Jewel[]): Jewel[] | undefined {
   const i = col.findIndex((j) => j.buried !== undefined);
   if (i < 0) return;
   const k = col[i].k,
-    cover = col.length - i - 1;
+    cover = col.length - i - 1,
+    cap = col[col.length - 1];
   if (
     cover > 1 ||
-    (cover === 1 && (col[i + 1].k !== k || col[i + 1].ice || col[i + 1].rock))
-  )
-    return;
+    (cover === 1 && (cap.k !== k || cap.ice || cap.rock))
+  ) {
+    if (col.length + 3 > H) return;
+    return [{ k: cap.k }, { k: cap.k }, { k: cap.k }];
+  }
   const other = (k + 2) % 5;
   const colors = cover ? [other, other, other, k] : [k, other, other, other, k];
   if (col.length + colors.length > H) return;
@@ -280,6 +283,10 @@ export function plan(
           w.gold * 90;
       }
       value -= height(a) * 18;
+      for (const col of a) {
+        const prism = col.findIndex((j) => j.buried !== undefined);
+        if (prism >= 0) value -= (col.length - prism - 1) * 240;
+      }
       if (exact && a.every((c) => !c.length)) value += 10000;
       if (value > best) {
         best = value;

@@ -225,16 +225,17 @@ export function prism(c: GameCtx): Scene {
     for (let n = 1; n < 5; n++) if (weak[n] > weak[k]) k = n;
     return k;
   }
+  function excavationStack() {
+    if (!tower() || remaining !== 1) return;
+    for (const col of b) {
+      const combo = lastPrismStack(col);
+      if (combo) return combo;
+    }
+  }
   function stack(n: number): Jewel[] {
     if (mode === "exact") {
       const k = n % 3;
       return [{ k: k + 1 }, { k: k + 1 }, { k }];
-    }
-    if (tower() && remaining === 1) {
-      for (const col of b) {
-        const combo = lastPrismStack(col);
-        if (combo) return combo;
-      }
     }
     const targetLane = b.find(
       (col) => col.some((j) => j.buried !== undefined) && col.length >= 3,
@@ -352,12 +353,13 @@ export function prism(c: GameCtx): Scene {
     armed = false;
     piece = next.length ? next : stack(turn);
     next = stack(turn + 1);
-    if (tower() && remaining) piece = stack(turn);
-    if (magic) {
+    const excavation = excavationStack();
+    if (tower() && remaining) piece = excavation ?? stack(turn);
+    if (magic && !excavation) {
       piece[0].magic = true;
       magic = false;
     }
-    if (tint >= 0) {
+    if (tint >= 0 && !excavation) {
       piece[0].k = tint;
       tint = -1;
     }

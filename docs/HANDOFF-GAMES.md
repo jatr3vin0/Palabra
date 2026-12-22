@@ -212,3 +212,4 @@ The transferred games aventura, carrera, deletrea, frases, parejas, conecta, ban
 | modulo | bot-pass | 3/3 in 58s · Timed shutters, rear lane, surge retry and core |
 | tunel | bot-pass | 3/3 in 57s · Ten routes, five new powers, 30 audio checks, 60 guardian finishes |
 | ciempies | bot-pass | 3/3 in 59s · Counted regrowth, bunker splits and final word gate |
+| columnas | bot-pass | 10/10 in 35s · Level-ten cover recovery · 120 passing tower replays and full Spanish credit through the guardian · see the [review report](REVIEW-A-GAMES-REPORT.md#columnas--the-last-prism-under-a-recolored-gem) |

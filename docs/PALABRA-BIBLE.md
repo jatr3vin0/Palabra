@@ -400,3 +400,5 @@ Neón now has ten arenas with physical pillars, different wells and extraction l
 
 
 The Neón regression exposed an Invasores level-nine trench loss after full Spanish credit. The prize escort now pauses vertical descent during the earned repair window. Flight and countershots continue. All 340 matched level-nine simulations cleared after the correction.
+
+Columnas now deals a matching stack when a recolor leaves the last prism capped by a different hue. The played match clears the cover, and the exposed prism still needs a two-wave cascade. The sixth-floor deadline and Spanish quota still apply. See the [Columnas report](REVIEW-A-GAMES-REPORT.md#columnas--the-last-prism-under-a-recolored-gem).

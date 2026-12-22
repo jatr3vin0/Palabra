@@ -159,4 +159,31 @@ test("a stripped final prism can be earned on the second wave", () => {
       assert.equal(collapse(b, scan(b), 2).found.length, 1);
     }
 });
+test("the last prism can be uncovered after a diagonal changes its cover", () => {
+  for (const [color, cap] of [[1, 3], [3, 1]]) {
+    const b = well();
+    b[5].push({ k: color, buried: color, word: apple }, { k: cap });
+    // Another lane offers an immediate match with the same incoming stack.
+    b[1].push({ k: cap }, { k: cap });
+    const uncover = lastPrismStack(b[5])!;
+    assert.equal(plan(b, uncover, 2, 8).at, 5);
+    b[5].push(...uncover);
+    assert.deepEqual(collapse(b, scan(b), 1).found, []);
+    assert.equal(b[5].length, 1);
+    b[5].push(...lastPrismStack(b[5])!);
+    assert.deepEqual(collapse(b, scan(b), 1).found, []);
+    assert.deepEqual(collapse(b, scan(b), 2).found, [apple]);
+  }
+});
+test("an ice layer is thawed by matching the incoming stack", () => {
+  const b = well();
+  const cap = { k: 4, ice: true };
+  b[3].push({ k: 1, buried: 1, word: dog }, cap);
+  b[3].push(...lastPrismStack(b[3])!);
+  assert.deepEqual(collapse(b, scan(b), 1).found, []);
+  assert.equal(cap.ice, false);
+  b[3].push(...lastPrismStack(b[3])!);
+  assert.deepEqual(collapse(b, scan(b), 1).found, []);
+  assert.equal(b[3].length, 1);
+});
 console.log(cases, "checks");
