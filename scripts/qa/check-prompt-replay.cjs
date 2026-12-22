@@ -23,11 +23,12 @@ async function check(browser, type, mode) {
       const buffers = new WeakMap();
       const decode = AudioContext.prototype.decodeAudioData;
       window.speechTrace = [];
+      window.mediaTrace = new Map();
       let sourceId = 0;
       AudioContext.prototype.decodeAudioData = function (data, ...args) {
         let value = 2166136261;
         for (const byte of new Uint8Array(data)) value = Math.imul(value ^ byte, 16777619);
-        if (window.failReplayDecoding) return Promise.reject(Error("controlled decoder failure"));
+        if (window.failReplayDecoding || window.failBriefingHash === value) return Promise.reject(Error("controlled decoder failure"));
         const audio = decode.call(this, data, ...args);
         audio.then((buffer) => buffers.set(buffer, value), () => {});
         return audio;
@@ -39,7 +40,9 @@ async function check(browser, type, mode) {
           const id = ++sourceId;
           const time = this.context.currentTime;
           const until = time + this.buffer.duration / this.playbackRate.value;
-          speechTrace.push({ kind: "start", hash, id, time, until });
+          const previous = mediaTrace.get(window.shellFixture);
+          speechTrace.push({ kind: "start", hash, id, time, until, wall: performance.now(),
+            ...(previous && { overlapsShell: !previous.paused && !previous.ended }) });
           this.addEventListener("ended", () => {
             speechTrace.push({ kind: "end", hash, id, time: this.context.currentTime });
           }, { once: true });
@@ -56,6 +59,7 @@ async function check(browser, type, mode) {
         }
         const id = ++sourceId;
         speechTrace.push({ kind: "backup", identity, id });
+        mediaTrace.set(identity, this);
         this.addEventListener("ended", () => {
           speechTrace.push({ kind: "backup-end", identity, id, time: performance.now() });
         }, { once: true });
@@ -72,6 +76,93 @@ async function check(browser, type, mode) {
     await page.goto(url.href);
     if (file) await page.locator("#play").click();
     await page.waitForFunction(() => window.__quest);
+    if (mode === "mission") {
+      const title = "Ladrillos de Palabras: todo";
+      await page.evaluate(() => {
+        const q = window.__quest;
+        q.closeAll();
+        Object.assign(q.save(), { stage: 2, gender: "boy", muted: true, slow: true });
+        q.hub();
+      });
+      await page.getByRole("button", { name: "Misiones", exact: true }).click();
+      await page.getByRole("button", { name: new RegExp(title) }).click();
+      const target = await page.evaluate(() => {
+        const c = window.__quest.session();
+        if (c.def.id !== "ladrillos") throw Error("Wrong game launched from Misiones");
+        const words = c.pool().filter(w => window.__quest.hasClip(w.es));
+        return c.round(2, { mode: "w2e", from: words.slice(22, 26) }).target.es;
+      });
+      const a = hash(title), b = hash(target);
+      await page.waitForFunction(b => speechTrace.some(e => e.kind === "end" && e.hash === b), b);
+      const events = (await page.evaluate(() => speechTrace)).filter(e => e.hash === a || e.hash === b);
+      const starts = events.filter(e => e.kind === "start");
+      const pass = starts.length === 2 && starts[0].hash === a && starts[1].hash === b &&
+        events.some(e => e.kind === "end" && e.hash === a) && starts[1].time >= starts[0].until - .03;
+      assert.deepEqual(faults, []);
+      console.log(JSON.stringify({ browser: type.name(), mode, title, target, events, pass }));
+      return pass;
+    }
+    if (mode === "entry" || mode === "briefing" || mode === "briefing-backup") {
+      const old = "¡Casi! Inténtalo otra vez.";
+      const title = "La casa";
+      const titleHash = hash(title);
+      const titleIdentity = file ? titleHash : narrator[title].split("/").at(-1);
+      const fingerprint = hash(old);
+      const identity = file ? fingerprint : narrator[old].split("/").at(-1);
+      await page.evaluate(({ old, title, titleHash, identity, mode }) => {
+        const q = window.__quest;
+        q.closeAll();
+        Object.assign(q.save(), { stage: 2, gender: "boy", muted: false, slow: true });
+        q.hub();
+        window.shellFixture = identity;
+        const label = document.createElement("span");
+        label.textContent = old;
+        label.dataset.say = old;
+        label.style.cssText = "position:fixed;z-index:10000;top:90px;left:5px;background:white";
+        document.querySelector("#root > div").append(label);
+        const launch = document.createElement("button");
+        launch.textContent = "Enter playfield";
+        launch.style.cssText = "position:fixed;z-index:10000;top:116px;left:5px";
+        launch.onclick = () => {
+          label.remove();
+          launch.remove();
+          if (mode === "briefing-backup") window.failBriefingHash = titleHash;
+          q.play("parejas", undefined, undefined, 1, mode === "entry" ? undefined : title);
+          const c = q.session();
+          const words = c.pool().filter(w => w.es !== old && w.es !== title && q.hasClip(w.es));
+          window.entryTarget = c.round(2, { mode: "w2e", from: words.slice(22, 26) }).target.es;
+        };
+        document.body.append(launch);
+      }, { old, title, titleHash, identity, mode });
+      await page.locator(`[data-say="${old}"]`).click();
+      await page.waitForFunction(identity => {
+        const audio = mediaTrace.get(identity);
+        return audio && !audio.paused && audio.currentTime > .05;
+      }, identity);
+      await page.getByRole("button", { name: "Enter playfield" }).click();
+      const stopped = await page.evaluate(identity => mediaTrace.get(identity)?.paused, identity);
+      const first = await page.evaluate(() => entryTarget);
+      const a = hash(first);
+      await page.waitForFunction(a => speechTrace.some(e => e.kind === "end" && e.hash === a), a);
+      const events = (await page.evaluate(() => speechTrace)).filter(
+        e => e.hash === a || e.hash === titleHash || e.identity === identity || e.identity === titleIdentity);
+      const words = events.filter(e => e.kind === "start");
+      let sequence;
+      if (mode === "briefing") {
+        sequence = words.length === 2 && words[0].hash === titleHash && words[1].hash === a &&
+          words[1].time >= words[0].until - .03;
+      } else {
+        sequence = words.length === 1 && words[0].hash === a;
+        if (sequence && mode === "briefing-backup") {
+          sequence = events.some(e => e.kind === "backup-end" && e.identity === titleIdentity && words[0].wall >= e.time);
+        }
+      }
+      const pass = stopped && words.every(e => !e.overlapsShell) && sequence;
+      assert.deepEqual(faults, []);
+      console.log(JSON.stringify({ browser: type.name(), mode, first, stopped, events, pass }));
+      return pass;
+    }
+
     await page.evaluate(async (fallback) => {
       const q = window.__quest;
       q.closeAll();
@@ -204,7 +295,7 @@ async function check(browser, type, mode) {
 }
 (async () => {
   const modes = process.argv.length > 2 ? process.argv.slice(2) :
-    ["button", "text", "stale", "repeat", "solved", "direct-solved", "backup", "result", "result-word"];
+    ["button", "text", "stale", "repeat", "solved", "direct-solved", "backup", "result", "result-word", "entry", "briefing", "briefing-backup"];
   let failed = 0;
   for (const type of [chromium, webkit]) {
     const browser = await type.launch();

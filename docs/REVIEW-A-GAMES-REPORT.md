@@ -3207,3 +3207,13 @@ The downloadable preview embeds the 113 existing result recordings that were abs
 The static build passed with the missing-voice allowance and the source TypeScript filter was empty. All 1,144 campaign runs across 55 games and 572 stages cleared at full Spanish credit. Native-speaker listening and physical iPhone checks remain open.
 
 Both result cases passed in the static site and the downloadable preview in both browsers. The downloadable preview also passed the 14 prompt replay and backup playback cases. The trace confirmed the vocabulary clip, loss announcement and tapped review word each ended without overlapping the next recording.
+
+### Narration when opening a game
+
+Starting a game closes the departing game's radio, stops the menu or lesson recording and cancels the pending daily announcement. A map arrival callback checks that its map is still active before it speaks. A mission or stage title that belongs to the new game goes through the game's own radio ahead of its first vocabulary cue. The playfield update waits for that title, including when the backup player supplies it. Official exams keep their existing speech player for the title and the questions.
+
+The previous downloadable build started the first game cue while a menu recording was still audible in Chromium and WebKit. The browser tests track when the menu recording stops, when the title plays and when the first vocabulary cue starts. They also select Ladrillos from the actual Misiones menu. No spoken text changed.
+
+The static release passed eight browser launch cases and the downloadable build passed ten launch and result cases. The tests covered a forced decoder failure and the actual mission menu with sound effects muted. The source TypeScript filter was empty and the static build passed. The downloadable archive still matches all 2,169 previously checked arcade recordings and the 113 result recordings.
+
+The release sweep cleared 1,143 of 1,144 runs on the first pass. Nieve level four earned full Spanish credit and then lost its standard guardian on desktop. Six isolated replays across three seeds and both layouts cleared the entire stage with lives remaining. Physical iPhone play, live recognition and native-speaker review remain open.

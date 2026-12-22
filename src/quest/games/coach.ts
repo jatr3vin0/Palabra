@@ -1,5 +1,5 @@
 import { parts } from "./choir";
-import { cancelSpanish, speakSpanish } from "~/lib/voice";
+import { cancelSpanish, getVoiceVolume, speakSpanish } from "~/lib/voice";
 import { S } from "../store";
 import { T } from "../spoken";
 import {startRun} from "./caravan";
@@ -9,7 +9,7 @@ import { onInterrupt } from "./interrupt";
 import { gameRadio, type Direction } from "./radio";
 import { mountPower, recharge, drawSurge } from "./surge";
 import { rewards } from "./rewards";
-import type { GameCtx, Round, Scene, Session } from "../engine";
+import type { GameCtx, GameDef, Round, Scene, Session } from "../engine";
 import { lessons, type LessonId } from "./lessons";
 import { captureProjection, screen, mobile, drawingSurface } from "./screen";
 import { slab, type G } from "./field";
@@ -20,6 +20,7 @@ type Card = { message: string; tone: Tone; left: number; missed?: Round["target"
 type Coach = {
   replay?: (text: string) => void;
   review?: (text: string, announce: boolean) => void;
+  closeSpeech?: () => void;
   firstLook?: Round;
   chain: number;
   prize?: { name: string; age: number; at: number; compact?: boolean };
@@ -32,6 +33,17 @@ type Coach = {
   compact?: boolean;
 };
 const states = new WeakMap<GameCtx, Coach>();
+const briefings = new WeakMap<GameCtx, string>();
+export function withGameBriefing(def: GameDef, text: string): GameDef {
+  return {
+    ...def,
+    make(c) {
+      briefings.set(c, text);
+      try { return def.make(c); }
+      finally { briefings.delete(c); }
+    },
+  };
+}
 export function replayGamePrompt(c: GameCtx, text: string) {
   if (c.over || !text) return;
   const replay = states.get(c)?.replay;
@@ -42,6 +54,9 @@ export function speakGameResult(c: GameCtx | null | undefined, text: string, ann
   const review = c && states.get(c)?.review;
   if (review) review(text, announce);
   else speakSpanish(text);
+}
+export function closeGameSpeech(c: GameCtx | null | undefined) {
+  if (c) states.get(c)?.closeSpeech?.();
 }
 export function secondsUntil(c: GameCtx, courseSeconds: number, sceneSpeed = c.speed) {
   return courseSeconds / (sceneSpeed * (states.get(c)?.nativeRate ?? 1));
@@ -342,6 +357,10 @@ export function guided<S extends PanelScene>(
     id === "burbujas" ? T.jumpAgain : undefined,
     id === "frases" ? c : undefined,
   );
+  s.closeSpeech = radio.close;
+  const briefing = briefings.get(c);
+  let introducing = !!briefing && getVoiceVolume() > 0;
+  if (briefing && introducing) radio.brief(briefing, () => { introducing = false; });
   s.review = (text, announce) => {
     if (announce) {
       radio.clearPending();
@@ -636,6 +655,7 @@ export function guided<S extends PanelScene>(
   }
   scene.update = (dt) => {
     if (c.over) { removePower();run.stop();return; }
+    if (introducing) return;
     const prefs = typeof document !== "undefined" ? document.body?.dataset : undefined;
     if (prefs?.palHelp) return;
     const selected = prefs?.palSpeed;

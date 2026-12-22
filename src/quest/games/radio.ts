@@ -60,6 +60,7 @@ type CueValidity = (duration?: number) => boolean;
 type Request = {
   text: string;
   target: boolean;
+  briefing?: () => void;
   played?: () => void;
   valid?: CueValidity;
   started?: () => void;
@@ -109,6 +110,7 @@ export function gameRadio(
     source = undefined;
     cancelFallback = undefined;
     playing = undefined;
+    r.briefing?.();
     const waiting = next?.target || !rewards.length ? next : rewards.shift();
     if (waiting === next) next = undefined;
     if (waiting) void start(waiting);
@@ -209,6 +211,9 @@ export function gameRadio(
     if (!playing) void start(r);
     else if (target || !next?.target) next = r;
   }
+  function brief(text: string, ended: () => void) {
+    void start({ text, target: true, briefing: ended });
+  }
   // A completed activity can discard its pending calls while a line that
   // has already started keeps ownership of the audio channel until it ends.
   function clearPending() {
@@ -216,6 +221,7 @@ export function gameRadio(
     next = undefined;
   }
   function close() {
+    if (!live) return;
     live = false;
     if (owner) ownedRadios.delete(owner);
     clearPending();
@@ -231,7 +237,7 @@ export function gameRadio(
       window.removeEventListener("keydown", resume, true);
     }
   }
-  return { send, reward, clearPending, close };
+  return { send, brief, reward, clearPending, close };
 }
 
 // Bandejas keeps the main Spanish recording at its normal pace. Add quiet

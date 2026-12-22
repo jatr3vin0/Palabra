@@ -1,6 +1,6 @@
 import {RunBoard} from "./games/RunBoard";
 import {runOf,launchRemix,type Summary} from "./games/caravan";
-import { replayGamePrompt, speakGameResult } from "./games/coach";
+import { closeGameSpeech, replayGamePrompt, speakGameResult, withGameBriefing } from "./games/coach";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { DH, DW, Engine, Session, type Dir, type Hud, type Prompt, type Result } from "./engine";
 import { TitleScene } from "./hub";
@@ -76,6 +76,7 @@ export function QuestApp(): ReactNode {
   const [barrier, setBarrier] = useState<number | null>(null);
   const [daily, setDaily] = useState<{ streak: number; coins: number; chest: boolean } | null>(null);
   const dailyChecked = useRef(false);
+  const dailySpeech = useRef<number | undefined>(undefined);
   const [teach, setTeach] = useState<{ words: Word[]; game: string; level?: number } | null>(null);
   const [taught, setTaught] = useState<number>(-1); // how many of the lesson cards have been revealed so far
   const missionRef = useRef<Mission | null>(null);
@@ -104,7 +105,11 @@ export function QuestApp(): ReactNode {
     roadRef.current = null;
     setBarrier(null);
     setTeach(null);
-    if (!dailyChecked.current) { dailyChecked.current = true; const d = claimDaily(); if (d) { setDaily(d); window.setTimeout(() => say(T.daily), 400); } }
+    if (!dailyChecked.current) {
+      dailyChecked.current = true;
+      const d = claimDaily();
+      if (d) { setDaily(d); dailySpeech.current = window.setTimeout(() => say(T.daily), 400); }
+    }
     returnVillage.current = null;
     setVill(null);
     setMissionsOpen(false);
@@ -124,7 +129,18 @@ export function QuestApp(): ReactNode {
     );
     hub.current = h;
     e.setScene(h);
-    if (pt) { h.centerOn(pt.from); h.setFrozen(true); window.setTimeout(() => h.travelTo(pt.to, () => { h.setFrozen(false); arrive(pt.to); }), 700); }
+    if (pt) {
+      h.centerOn(pt.from);
+      h.setFrozen(true);
+      window.setTimeout(() => {
+        if (e.scene !== h) return;
+        h.travelTo(pt.to, () => {
+          if (e.scene !== h) return;
+          h.setFrozen(false);
+          arrive(pt.to);
+        });
+      }, 700);
+    }
     else h.centerOn(h.at);
     setScreen("hub");
     setPrompt(null);
@@ -135,7 +151,7 @@ export function QuestApp(): ReactNode {
     setPicker(false);
   }, []);
 
-  const startGame = useCallback((id: string, focus?: Word[], mission?: Mission, level = 1) => {
+  const startGame = useCallback((id: string, focus?: Word[], mission?: Mission, level = 1, briefing?: string) => {
     const e = eng.current, def = GAME_BY_ID[id];
     if (!e || !def) return;
     setRunSummary(null);
@@ -143,7 +159,15 @@ export function QuestApp(): ReactNode {
     setRetryGap("");
     queuedRetry.current=false;
     if (focus) { focusRef.current = focus; missionRef.current = mission ?? null; }
-    if (id === "aventura" && !levelPicked.current) { setDialog(null); setPicker(false); setResult(null); setWorldMap(true); return; } // the platformer starts from its world map
+    closeGameSpeech(e.session);
+    window.clearTimeout(dailySpeech.current);
+    stopSpeaking();
+    if (id === "aventura" && !levelPicked.current) {
+      if (briefing) say(briefing);
+      setDialog(null); setPicker(false); setResult(null); setWorldMap(true);
+      return;
+    }
+    setTeach(null);
     commit();
     setDialog(null);
     setPicker(false);
@@ -152,7 +176,9 @@ export function QuestApp(): ReactNode {
     setDpadOn(!!def.dpad);
     setScreen("play");
     setHud(null);
-    const launched=new Session(e, def, {
+    if (briefing && def.exam) say(briefing);
+    const game = briefing && !def.exam ? withGameBriefing(def, briefing) : def;
+    const launched=new Session(e, game, {
       prompt: (p) => setPrompt(p),
       hud: (h) => setHud(h),
       finish: (r) => {
@@ -216,10 +242,17 @@ export function QuestApp(): ReactNode {
   }, []);
 
   /** Before a destination game: meet the next few new words as picture + sound, then the written word. */
-  const playWithLesson = useCallback((game: string, level = 1) => {
+  const playWithLesson = useCallback((game: string, level = 1, briefing?: string) => {
     const ws = teachSet(4);
-    if (ws.length >= 2) { setDialog(null); setPicker(false); setResult(null); setTeach({ words: ws, game, level }); setTaught(-1); return; }
-    startGame(game, undefined, undefined, level);
+    if (ws.length >= 2) {
+      closeGameSpeech(eng.current?.session);
+      window.clearTimeout(dailySpeech.current);
+      stopSpeaking();
+      if (briefing) say(briefing);
+      setDialog(null); setPicker(false); setResult(null); setTeach({ words: ws, game, level }); setTaught(-1);
+      return;
+    }
+    startGame(game, undefined, undefined, level, briefing);
   }, [startGame]);
 
   /** The road between two stations IS a level: a side-scrolling run through the pilgrim's platformer world. */
@@ -275,7 +308,11 @@ export function QuestApp(): ReactNode {
       unlockAll: () => { ALL_WORDS.forEach((w) => { for (let i = 0; i < 3; i++) record(w.id, true); }); S().route = 40; hub.current?.setRoute(40); },
       road: (k: number) => startRoad(k), closeAll: () => { setSettings(false); setShop(false); setPath(false); setMissionsOpen(false); setForge(null); setDaily(null); setTeach(null); setBarrier(null); setCross(null); setCeleste(false); setDialog(null); setWorldMap(false); setResult(null); setPicker(false); hub.current?.setFrozen(false); }, uiLines: () => (box.current ? [...new Set(annotateSpeakable(box.current))] : []), hasClip, lesson: (g: string) => playWithLesson(g), setRoute: (r: number) => { S().route = r; hub.current?.setRoute(r); },
     };
-    return () => { e.stop(); eng.current = null; };
+    return () => {
+      window.clearTimeout(dailySpeech.current);
+      e.stop();
+      eng.current = null;
+    };
   }, [goHub, startGame]);
 
   // EVERYTHING YOU CAN READ, YOU CAN HEAR: mark every visible Spanish text (tap = speak). See speakable.ts.
@@ -330,7 +367,7 @@ export function QuestApp(): ReactNode {
     <div ref={box} onClick={(e) => {
       const t = sayTarget(e.target);
       if (!t) return;
-      if (screen === "result") speakGameResult(eng.current?.session, t);
+      if (screen === "result" && result) speakGameResult(eng.current?.session, t);
       else say(t);
     }} className="fixed inset-0 flex items-center justify-center overflow-hidden bg-gradient-to-b from-sky-900 via-indigo-900 to-slate-900 select-none touch-none">
       <div style={{ width: DW * scale, height: DH * scale }} className="relative">
@@ -496,7 +533,7 @@ export function QuestApp(): ReactNode {
                 <Gloss en="Another game?" className="!text-center !text-slate-300" />
                 <div className="mt-3 grid grid-cols-2 gap-3">
                   {suggestions.map((g) => (
-                    <button key={g.id} className="pointer-events-auto rounded-3xl bg-white p-4 text-center shadow-lg active:scale-95" onClick={() => { say(g.name.es); playWithLesson(g.id); }}>
+                    <button key={g.id} className="pointer-events-auto rounded-3xl bg-white p-4 text-center shadow-lg active:scale-95" onClick={() => { playWithLesson(g.id, 1, g.name.es); }}>
                       <div className="text-[56px]">{g.icon}</div>
                       <div className="text-[24px] font-extrabold leading-tight text-slate-800">{g.name.es}</div>
                       <Gloss en={g.name.en} />
@@ -691,7 +728,7 @@ export function QuestApp(): ReactNode {
                               const st = S().lv?.[levelKey(wi, ni)] ?? 0;
                               const open = prevDone && (ni === 0 || (S().lv?.[levelKey(wi, ni - 1)] ?? 0) > 0);
                               return (
-                                <button key={ni} disabled={!open} className={`rounded-2xl py-2 text-center shadow ${open ? "bg-white active:scale-95" : "bg-slate-200 opacity-60"}`} onClick={() => { sel.world = wi; sel.level = ni; levelPicked.current = true; setWorldMap(false); say(levelName(wi, ni)); startGame("aventura"); }}>
+                                <button key={ni} disabled={!open} className={`rounded-2xl py-2 text-center shadow ${open ? "bg-white active:scale-95" : "bg-slate-200 opacity-60"}`} onClick={() => { sel.world = wi; sel.level = ni; levelPicked.current = true; setWorldMap(false); startGame("aventura", undefined, undefined, 1, levelName(wi, ni)); }}>
                                   <div className="text-[28px] font-extrabold text-slate-800">{wi + 1}-{ni + 1}</div>
                                   <div className="text-[18px] text-amber-400">{open ? "★".repeat(st) + "☆".repeat(3 - st) : "🔒"}</div>
                                 </button>
@@ -714,7 +751,7 @@ export function QuestApp(): ReactNode {
                   <div className="mt-3 text-[24px] font-extrabold text-slate-700">🎓 Exámenes oficiales</div>
                   <div className="mt-1 grid grid-cols-1 gap-2">
                     {OFFICIAL.map((m) => (
-                      <button key={m.id} className={`rounded-2xl p-3 text-left shadow ${(S().exams ?? []).includes(m.exam!) ? "bg-emerald-100" : "bg-amber-100"}`} onClick={() => { setMissionsOpen(false); say(m.es); startGame(m.game, [], m); focusRef.current = null; missionRef.current = m; }}>
+                      <button key={m.id} className={`rounded-2xl p-3 text-left shadow ${(S().exams ?? []).includes(m.exam!) ? "bg-emerald-100" : "bg-amber-100"}`} onClick={() => { setMissionsOpen(false); startGame(m.game, [], m, 1, m.es); focusRef.current = null; missionRef.current = m; }}>
                         <div className="text-[28px] font-extrabold text-slate-800">{(S().exams ?? []).includes(m.exam!) ? "✅" : "🎓"} {m.es}</div>
                         <div className="text-[16px] font-semibold text-slate-600">{`${examInfo(m.exam!).n} preguntas · ${examInfo(m.exam!).pass} para aprobar`} · sin ayudas ni armadura</div>
                       </button>
@@ -723,7 +760,7 @@ export function QuestApp(): ReactNode {
                   <div className="mt-4 text-[22px] font-extrabold text-slate-700">📝 Repasos <span className="text-[15px] font-bold text-slate-500">(práctica, no dan insignia)</span></div>
                   <div className="mt-1 grid grid-cols-2 gap-2">
                     {EXAMS.map((m) => (
-                      <button key={m.id} className="rounded-2xl bg-amber-50 p-3 text-left shadow" onClick={() => { setMissionsOpen(false); say(m.es); startGame(m.game, m.pack!.words, m); }}>
+                      <button key={m.id} className="rounded-2xl bg-amber-50 p-3 text-left shadow" onClick={() => { setMissionsOpen(false); startGame(m.game, m.pack!.words, m, 1, m.es); }}>
                         <div className="text-[26px] font-extrabold text-slate-800">📝 {m.es}</div>
                         <div className="text-[16px] font-semibold text-slate-500">{m.pack!.words.length} palabras · {S().mstars?.[m.id] ? "★".repeat(S().mstars![m.id]) : "sin jugar"}</div>
                       </button>
@@ -735,7 +772,7 @@ export function QuestApp(): ReactNode {
                       const g = GAME_BY_ID[m.game];
                       const st = S().mstars?.[m.id] ?? 0;
                       return (
-                        <button key={m.id} className="rounded-2xl bg-slate-50 p-2 text-left shadow active:scale-95" onClick={() => { setMissionsOpen(false); say(m.es); startGame(m.game, m.pack?.words ?? [], m); if (!m.pack) focusRef.current = null; missionRef.current = m; }}>
+                        <button key={m.id} className="rounded-2xl bg-slate-50 p-2 text-left shadow active:scale-95" onClick={() => { setMissionsOpen(false); startGame(m.game, m.pack?.words ?? [], m, 1, m.es); if (!m.pack) focusRef.current = null; missionRef.current = m; }}>
                           <div className="flex items-center gap-2"><span className="text-[34px]">{g.icon}</span><span className="min-w-0 flex-1 text-[19px] font-extrabold leading-tight text-slate-800">{m.es}</span></div>
                           <div className="text-[18px] text-amber-400">{"★".repeat(st)}<span className="text-slate-300">{"★".repeat(3 - st)}</span></div>
                         </button>

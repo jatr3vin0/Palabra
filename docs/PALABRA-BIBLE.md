@@ -570,3 +570,5 @@ Regular guardian warnings now show the full width of the coming volley. The live
 Both ways of replaying an arcade prompt now use the game's radio. Repeated taps queue one replay and a queued word expires when play moves on. See the [prompt replay review](REVIEW-A-GAMES-REPORT.md#prompt-replay-through-the-game-radio).
 
 Mission results keep the game's radio through the end of the result announcement and practiced-word playback. The downloadable build includes the existing result recordings. See the [results narration review](REVIEW-A-GAMES-REPORT.md#narration-on-the-results-screen).
+
+Starting an arcade game ends the outgoing menu narration. A selected mission or stage title and its first vocabulary prompt play in order on the same game radio. See the [game launch narration review](REVIEW-A-GAMES-REPORT.md#narration-when-opening-a-game).
