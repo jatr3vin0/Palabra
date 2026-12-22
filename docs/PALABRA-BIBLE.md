@@ -397,3 +397,6 @@ Lluvia de Meteoros has ten asteroid belts with thirty opening routes, ten ore po
 
 
 Neón now has ten arenas with physical pillars, different wells and extraction lanes, and ten well powers. Wrong wells reopen the same destination. The two sticks retain their separate fingers until release or interruption. The Queen of False Light uses decoy beams, a mirrored cage and sweeping prism spokes. See the [Neón report](REVIEW-A-GAMES-REPORT.md#enjambre-de-neón--ten-arenas-and-the-queen-of-false-light--21-december).
+
+
+The Neón regression exposed an Invasores level-nine trench loss after full Spanish credit. The prize escort now pauses vertical descent during the earned repair window. Flight and countershots continue. All 340 matched level-nine simulations cleared after the correction.

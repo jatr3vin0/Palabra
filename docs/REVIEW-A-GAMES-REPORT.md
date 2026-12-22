@@ -1911,3 +1911,14 @@ The model passed 100 seeded runs, checked all ten arena and power assignments, a
 Both browsers passed 240 portrait and landscape control scenarios across ten arenas. A crossing movement finger kept its assigned stick. A cancellation released only its own aim input. The exported preview accepted two concurrent browser-generated Chromium contacts after rotation, preserved the active level and released both sticks. WebKit repeated the check with browser-dispatched pointer events.
 
 Four live runs matched the initial target and wrong-well correction to their recordings and found no audio overlap. The delayed same-word retry and earned tier reminder were distinct calls. Choosing the wrong well cost one heart. The subsequent physical hit earned one credit and its arena power. After the shot-order fix, both focused level-ten campaigns with a Super finished all six words with zero wrong grades and completed the three guardian phases. A short WebKit landscape canvas sample stayed at or below 1 ms per paint during the last phase.
+
+
+### Invasores · ninth-sector follow-up from the Neón sweep
+
+The first Neón release sweep found a loss in Invasores level nine before the guardian. The pilot had all six Spanish credits and three hearts. Matched simulations reproduced 13 losses in 340 ninth-sector runs. The broad second fleet could bounce off its boundaries and reach the trench shortly after the last repair. The remaining enemies left too little time to counterattack.
+
+The ninth sector's correct repair still calls the prize ship. While that award is active, the fleet flies horizontally and shoots, but its vertical advance pauses. Missing the repair or waiting out the award leaves the normal descent in play. All 340 matched replays cleared with the new behavior. The model retains seven specific failing configurations. No spoken line changed.
+
+Fourteen focused browser replays cleared level nine across desktop and landscape profiles. The retained before-and-after repair images capture the reward after the same first objective.
+
+The combined preview passed 1,143 of 1,144 automated campaigns across all 55 games and 572 levels. All Neón and Invasores runs in that sweep cleared with full language progress. Three Neón runs recovered from one wrong hit each. The unresolved loss was Columnas level ten in desktop Chromium, which failed before reaching the guardian after all 18 Spanish credits. Twenty focused Columnas replays passed. The original loss is retained and the intermittent tower failure still needs investigation. The fresh Neón and Invasores bots each finished 3/3 with three hearts and reported no page errors. The standalone file opened all 550 core levels in both browsers, preserved 110 sessions through rotation and embedded all 2,169 required recordings.

@@ -74,7 +74,7 @@ const sectors = [
     title: "Umbral del Desaliento", color: "#f0aafb",
     fleet: [[93, 119, 62], [127, 73, 107]],
     cover: [62, 107, 20], rise: -32, rake: 27, stride: 3, shots: [1, 2, 0, 1, 2],
-    reward: "Nave de premio", effect: "bounty",
+    reward: "Premio y tregua", effect: "bounty",
   },
   {
     title: "Asedio del Valle", color: "#ffdc95",
@@ -378,7 +378,9 @@ export function outpost(c: GameCtx, radio = false) {
       if ((dx > 0 && edge > 673) || (dx < 0 && edge < 47)) {
         shift += (dx > 0 ? 673 : 47) - edge;
         dx *= -1;
-        drop += descent();
+        // The prize escort keeps the invasion off the trench while its
+        // repair reward is charged. Countershots and horizontal flight continue.
+        if (!(power === "bounty" && perk > 0)) drop += descent();
         if (
           mark &&
           radio &&

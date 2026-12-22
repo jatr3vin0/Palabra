@@ -302,3 +302,21 @@ test("ten sectors bring distinct paired fleets, cover, and rewards", () => {
   assert.equal(second.size, 10);
   assert.equal(bunkers.size, 10);
 });
+
+test("late ninth-sector repair orders leave room to counterattack the fleet", () => {
+  for (const profile of [34, 88, 108, 125, 134, 143, 152]) {
+    const { c, s, tick, d } = setup(9);
+    let seed = profile + 777;
+    c.speed = .8 + (profile % 9) * .035;
+    c.round = () => {
+      seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+      const options = [{ es: "sol", id: 1 }, { es: "mar", id: 2 }, { es: "pan", id: 3 }];
+      return { options, target: options[seed % 3], mode: "w2p" };
+    };
+    for (let i = 0; i < 4000 && !c.over; i++) {
+      s.solve();
+      tick(4 + profile % 3);
+    }
+    assert(c.win && c.progress === c.goal && !c.wrong, JSON.stringify({ profile, stage:d() }));
+  }
+});
