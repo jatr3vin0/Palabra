@@ -331,12 +331,31 @@ export function setClipRate(r: number): void {
   clipRate = r;
   if (clipEl) clipEl.playbackRate = r;
 }
+let clipIdle = true;      // no line is loaded in clipEl (it is empty, or holds the silent unlock sound)
+let clipUnlocked = false; // clipEl has been started inside a user gesture
+/** 50 ms of silence (8 kHz mono WAV), played once inside the first tap to unlock the shared clip element on iOS. */
+function silentWav(): string {
+  const n = 400, b = new Uint8Array(44 + n).fill(128), v = new DataView(b.buffer);
+  const s = (at: number, t: string) => { for (let i = 0; i < t.length; i++) b[at + i] = t.charCodeAt(i); };
+  s(0, "RIFF"); v.setUint32(4, 36 + n, true); s(8, "WAVEfmt "); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); s(36, "data"); v.setUint32(40, n, true);
+  let t = ""; for (const x of b) t += String.fromCharCode(x);
+  return "data:audio/wav;base64," + btoa(t);
+}
+function unlockClipElement(): void {
+  if (clipUnlocked || !clipIdle || typeof Audio === "undefined") return;
+  if (!clipEl) clipEl = new Audio();
+  clipEl.src = silentWav();
+  clipEl.play().then(() => { clipUnlocked = true; }, () => { /* not a real gesture yet: the next one tries again */ });
+}
 function playClip(text: string, src: string, o: SpeakOpts): void {
   const seq = lineSeq;
   const epoch = voiceEpoch;
   qaAudio(seq, "start", src.slice(src.indexOf("voice-clips")));
   if (!clipEl) clipEl = new Audio();
   const el = clipEl;
+  clipIdle = false;
+  el.defaultPlaybackRate = clipRate; // loading a new src resets playbackRate to this
   el.playbackRate = clipRate;
   (el as HTMLAudioElement & { preservesPitch?: boolean }).preservesPitch = true;
   let retries = 0;
@@ -352,6 +371,7 @@ function playClip(text: string, src: string, o: SpeakOpts): void {
   el.onloadedmetadata = null;
   const finish = () => {
     window.clearTimeout(flowWatch);
+    if (seq === lineSeq) clipIdle = true;
     if (seq !== lineSeq || epoch !== voiceEpoch) return;
     qaAudio(seq, "end");
     fireSpeechEnd();
@@ -411,7 +431,7 @@ function playClip(text: string, src: string, o: SpeakOpts): void {
     startPlay();
   };
   const startPlay = () => {
-    el.play().catch((err: DOMException) => {
+    el.play().then(() => { clipUnlocked = true; }, (err: DOMException) => {
       if (seq !== lineSeq || epoch !== voiceEpoch) return;
       if (err && err.name === "NotAllowedError") {
         // Autoplay policy: no gesture yet. Stash and retry on the first one —
@@ -583,7 +603,8 @@ export function primeVoice(): void {
   // (notifyUserGesture) — the child's taps never reach this parent listener.
   if (!gestureProbeArmed) {
     gestureProbeArmed = true;
-    window.addEventListener("pointerdown", notifyUserGesture, { passive: true });
+    // iOS counts the END of a touch as the gesture, not its start; capture phase, so game buttons cannot swallow it
+    for (const ev of ["pointerdown", "pointerup", "touchend", "click"]) window.addEventListener(ev, notifyUserGesture, { passive: true, capture: true });
     window.addEventListener("keydown", notifyUserGesture);
   }
   if (!selfTestArmed) {
@@ -627,6 +648,7 @@ export function notifyUserGesture(): void {
     }
     qaAudio(p.seq, "drop-stale");
   }
+  unlockClipElement();
   if (!speechProven) runSpeechSelfTest(true);
 }
 
@@ -778,8 +800,11 @@ export function stopSpeaking(): void {
     }
     clipEl.onended = null;
     clipEl.onerror = null;
+    clipEl.onloadedmetadata = null;
     clipEl.removeAttribute("src");
-    clipEl = null;
+    // KEEP the element: iOS only lets an element that was started inside a tap play later on its own. A fresh `new Audio()` per
+    // line was refused whenever a game called a word while the player was not tapping (owner phone test: "I couldn't hear the word").
+    clipIdle = true;
   }
   fireSpeechEnd();
 }
