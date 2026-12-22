@@ -56,11 +56,12 @@ async function clip(ctx: AudioContext, text: string) {
 // when a corridor closes before the next vocabulary clip has decoded.
 export type Direction = -1 | 1;
 export const voiceRate = (pace = 1) => (S().slow ? 0.8 : 1) * pace;
+type CueValidity = (duration?: number) => boolean;
 type Request = {
   text: string;
   target: boolean;
   played?: () => void;
-  valid?: () => boolean;
+  valid?: CueValidity;
   started?: () => void;
   pace?: number;
   unavailable?: () => void;
@@ -70,6 +71,18 @@ type Request = {
 const ownedRadios = new WeakMap<GameCtx, () => boolean>();
 export function radioBusy(c: GameCtx) {
   return ownedRadios.get(c)?.() ?? false;
+}
+const ignoreCue = () => {};
+
+// An obstacle already drawn on the board should never acquire a spoken
+// instruction after the player has passed its reaction window.
+export function timedCue(c: GameCtx, text: string, secondsUntilHazard: () => number) {
+  const say = c.say as (
+    text: string, played: () => void, valid: CueValidity,
+    started?: () => void, pace?: number, unavailable?: () => void,
+  ) => void;
+  say.call(c, text, ignoreCue, (duration = 0) => secondsUntilHazard() >= duration + 0.3,
+    undefined, undefined, ignoreCue);
 }
 export function gameRadio(
   fallback: (text: string, ended: () => void) => void,
@@ -113,11 +126,10 @@ export function gameRadio(
         }),
       ]);
       if (!live || playing !== r) return;
-      if (r.valid && !r.valid()) return done(r);
-      if (ctx.state !== "running") throw Error();
-      const node = ctx.createBufferSource(),
-        gain = ctx.createGain();
       const speed = voiceRate(r.pace);
+      if (r.valid && !r.valid(buffer.duration / speed)) return done(r);
+      if (ctx.state !== "running") throw Error();
+      const node = ctx.createBufferSource(), gain = ctx.createGain();
       // Keep the choir in tune with the instrument even in slow speech mode.
       node.buffer = r.text === whisperLine && !r.target
         ? whisper(ctx, buffer)
@@ -168,7 +180,7 @@ export function gameRadio(
   function reward(
     text: string,
     played: () => void,
-    valid?: () => boolean,
+    valid?: CueValidity,
     started?: () => void,
     pace?: number,
     unavailable?: () => void,

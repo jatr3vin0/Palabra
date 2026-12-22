@@ -25,10 +25,14 @@ type Coach = {
   card?: Card;
   instruction?: string;
   pace: number;
+  nativeRate: number;
   standalone: boolean;
   compact?: boolean;
 };
 const states = new WeakMap<GameCtx, Coach>();
+export function secondsUntil(c: GameCtx, courseSeconds: number) {
+  return courseSeconds / (c.speed * (states.get(c)?.nativeRate ?? 1));
+}
 const colors = { gain: "#71ffbe", loss: "#ff9385", guard: "#ffce60", guide: "#8aeaff", blast: "#ffb742" };
 const warmFragments = ["#ff542e", "#ffbc39", "#fff4b7"];
 const coolFragments = {
@@ -295,6 +299,7 @@ export function guided<S extends PanelScene>(
     chain: 0,
     waves: [],
     pace: 0.8,
+    nativeRate: 0.8,
     standalone: typeof document !== "undefined" && !document.getElementById("toolbar"),
   };
   s.compact = compact;
@@ -606,7 +611,8 @@ export function guided<S extends PanelScene>(
         offered = true;
         effect(c, "guide", 360, 280, "Need a clue? Tap the trail above");
       }
-      update(dt * run.rate() * s.pace * (1 - 0.48 * recovery) * world.rate());
+      s.nativeRate = run.rate() * s.pace * (1 - 0.48 * recovery) * world.rate();
+      update(dt * s.nativeRate);
       if (atGoal && c.progress >= c.goal && !c.over) world.begin();
     }
     world.tick(dt * s.pace * (run.remix?1.14:1));
