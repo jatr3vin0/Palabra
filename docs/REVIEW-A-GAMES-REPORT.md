@@ -2791,3 +2791,7 @@ The extra 44 Aventura campaigns also cleared. The fresh Gemas bot finished 10/10
 ### Historical upgrade recheck · Burbujas armor
 
 Forty focused browser cases across the ten levels and both phone layouts passed the two-hit armor checks. Nine standalone desktop and phone-sized cases fired at a group of armored bubbles on levels 1, 5 and 10. The first hit cracked all three. The actual derived Otra vez recording retained the original duration and carried 25% of its signal energy in all nine runs. No new spoken lines. Perceived whisper quality and pronunciation on a physical phone remain open.
+
+### Historical upgrade recheck · Tuberías recovery
+
+Twenty-six physics checks passed, including the final-second kick paying double, ordinary enemies sharing a countdown, and a kick invalidating its queued warning. Twenty-six browser cases covered native quake input and the first ten chapters. Desktop Chromium and both phone-sized WebKit layouts played the exact Tres, Dos and ¡Se levanta! clips in order without overlap. The new playback assertion verified that unmarked enemies were still stunned when the actual ¡Se levanta! recording started. No gameplay or voice assets changed.

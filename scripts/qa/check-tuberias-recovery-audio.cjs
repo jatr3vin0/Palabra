@@ -47,10 +47,14 @@ assert(process.argv[2], "Pass the path to the standalone arcade preview");
             const hash = sources.get(this.buffer);
             played.push(hash);
             const start = this.context.currentTime;
+            const current = window.__quest?.session()?.scene.dbg?.();
             voiceTimes.push({
               hash,
               start,
               end: start + this.buffer.duration / this.playbackRate.value,
+              ordinary: current?.en?.filter(
+                (enemy) => !enemy.dead && enemy.marked && enemy.w !== current.target,
+              ).map((enemy) => enemy.stun) ?? [],
             });
           }
           return ac.apply(this, args);
@@ -109,6 +113,13 @@ assert(process.argv[2], "Pass the path to the standalone arcade preview");
       assert(
         times.every((t, i) => !i || t.start >= times[i - 1].end - 0.03),
         JSON.stringify(times),
+      );
+      const warning = times.at(-1);
+      assert(
+        warning.ordinary.length > 0 &&
+          warning.ordinary.every((left) => left > 0 && left <= 0.63),
+        "the decoded stand-up warning must begin before ordinary foes can attack " +
+          JSON.stringify(warning),
       );
       assert.deepEqual(errors, []);
       console.log(
