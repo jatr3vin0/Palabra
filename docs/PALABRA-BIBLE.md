@@ -464,3 +464,5 @@ Vuelo keeps one-button flight through Gavilán del Temor. The named feathers giv
 El Ahorcado keeps jump arcs, crosswind and moving decks in Nudo de Desesperación. Land on the missing letters to rebuild the word, then time the weight and jaws. Wrong letters replay the order and keep the last safe deck. See the [letter bridge review](REVIEW-A-GAMES-REPORT.md#ahorcado--the-knots-letter-bridge).
 
 La Gran Carrera keeps steering, braking, nitro and an independent rival in Auriga de Vanagloria. The named fuel grants grip on the canal and powers the drawbridge approach. The garage pays the level-ten prize only after the final first-place finish. See the [race review](REVIEW-A-GAMES-REPORT.md#carrera--aurigas-storm-circuit).
+
+Escuadrilla del Pacífico has ten authored coastlines. Albatros de la Tempestad keeps flight, twin and triple gunfire, limited loops, a guns-off rescue and a sustained landing on the named moving deck. See the [sortie review](REVIEW-A-GAMES-REPORT.md#aviones--the-albatross-carrier-sortie).

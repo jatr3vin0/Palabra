@@ -2399,3 +2399,21 @@ The collection cleared 1,144 automated runs across 55 games and 572 levels. Both
 All four equipped chassis passed in both browsers and orientations. Twenty-four modeled setups also cleared the three sectors across stock and equipped vehicles and three speeds. Eight seeded browser finales landed the drawbridge and finished ahead of Auriga. In landscape WebKit, all 90 sampled frame intervals stayed at or below 19 ms, and 24 sampled paints created no gradients.
 
 The fresh Carrera bot finished 8/8 with three hearts and no page errors in 76 seconds.
+
+### Aviones · the Albatros’s carrier sortie
+
+Escuadrilla keeps its native formations, island bombing, escorts, cargo and landing rules. Ten sea profiles now give the native routes different coastline outlines, reefs, atolls, docks and storm terrain. The water paint is cached for the active canvas. Dragging, keyboard steering, Hold Fire and the evasive loop carry into the finale.
+
+The first order powers twin guns. Both engine housings must take actual projectile hits during their separate openings. The second order names the parachute. Hold fire to pick up the pilot and fly alongside the moving escort to deliver them. A shot through the parachute costs protection and repeats the call. Loops spend limited stock and deflect a passing sweep.
+
+The last order equips triple fire. After the cannon shutters have opened and both cannons are disabled, hold fire and follow the approach ring. Then stay aligned with the named side of the moving carrier for 1.12 seconds. Landing on the other side spends protection and keeps the cleared approach. The earned relic adds one armor layer. No new spoken lines or changes to native word credit.
+
+Native fixtures completed a hundred mixed flights and exercised bombing, shields, holding fire, landing accuracy and friendly fire. The targeted browser probes exercise moving flight, rotation, a physical loop over a sweep, wrong supplies, projectile engine hits, an accidental parachute hit, delivery with guns off, both landing outcomes, defeat and Retry. Before-and-after captures cover the finale and the campaign captures cover all ten coastlines. Physical iPhone play and human pronunciation remain open.
+
+Chromium and WebKit passed 44 direct checks and 16 more at 50% and 65% speed. Four playback checks matched three recorded calls per flight and verified their timing without overlap. Twenty browser runs covered all ten coastlines. Eight extra level-ten runs powered the carrier, held the approach ring and landed on the designated deck.
+
+The collection cleared all 1,144 automated runs across 55 games and 572 levels. Both engines opened the 550 core stages and preserved 110 live rotations. All 2,169 required recordings matched the archive. The static build used ALLOW_MISSING_VOICE=1 and the source TypeScript diagnostic filter was empty.
+
+In landscape WebKit, the 90 sampled finale frame intervals stayed at or below 20 ms, with a median of 17 ms. Sampled paints created no gradients in the finale or in native levels 1, 6 and 10 after warming the canvas.
+
+The fresh Aviones bot finished 3/3 with three hearts and no page errors in 55 seconds.

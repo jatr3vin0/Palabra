@@ -85,6 +85,8 @@ All 32 approaches now use different opening terrain and a designed obstacle sequ
 
 ## Escuadrilla del Pacífico · `aviones`
 
+Ten authored coastlines give the native formations a different sea and shore. Albatros de la Tempestad keeps live flight through two engine targets, a guns-off pilot rescue and a moving carrier landing. The named kit changes the weapon or selects the landing deck.
+
 | Batch | Item | Initial finding | Current behavior and limits |
 | --- | --- | --- | --- |
 | 320 | 1 | Core found | All five enemy ships in the named formation must fall to grant the escort. Formation clears and consecutive wipes keep the coin and repair rewards. |

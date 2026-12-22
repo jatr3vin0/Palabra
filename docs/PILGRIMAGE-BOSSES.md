@@ -57,7 +57,7 @@ Burbujas de Palabras | Pozos de Agua Viva | Leviatán de Espuma | Intercept the 
 Vigas y Barriles | Andamios del Castillo | Gigante Desesperación | Get under the ledge to leap → Intercept the rebound → Climb the gold steps |  Reach the top from the left
 Tuberías y Tortugas | Acueductos del Alivio | Guardián del Desagüe | Get beneath the pressure plate → Open three valves → Catch the shell along its deck banks | Open each latch from below before striking gold
 Comando Palabra | Fortín de la Opresión | Capitán Tirano | Use the cover switch and step out to shoot → Break the shield beneath the lift → Carry a charge to the far terminal | Cover 320 without taking a hit
-Escuadrilla del Pacífico | Alas del Socorro | Albatros de la Tempestad | Intercept the orbit → Climb the gold steps → Line up below the shield to fire |  Loop up and back down
+Escuadrilla del Pacífico | Alas del Socorro | Albatros de la Tempestad | Arm twin guns and disable both engines → Hold fire and deliver the called pilot → Break both cannons, follow the approach and land on the called deck | Extra wing armor
 Rayo Violeta | Grieta del Relámpago | Aguijón de la Ira | Join the two live terminals → Line up below the shield to fire → Break the shell, catch both halves |  Flash across in under 1s
 Las Campanas Voladoras | Campanario de Alerta | Búho del Sueño | Slide under the falling light → Hold the beat until the ring closes → Intercept the rebound |  Reach the top twice
 Nave con Módulo | Astillero del Pacto | Cerco de Hierro | Follow the right-angle path → Deliver to the moving green dock → Line up below the shield to fire |  Dock after using the blue light

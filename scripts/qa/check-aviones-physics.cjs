@@ -17,7 +17,10 @@ const mods = {
     },
   },
   "./horizons": {},
-  "../draw": { clamp: (x, a, b) => Math.max(a, Math.min(b, x)) },
+  "../draw": {
+    clamp: (x, a, b) => Math.max(a, Math.min(b, x)),
+    rr: (g, x, y, w, h, r) => { g.beginPath(); g.roundRect(x, y, w, h, r); },
+  },
 };
 function load(path) {
   const src = fs.readFileSync("src/quest/" + path + ".ts", "utf8").replace(
@@ -45,6 +48,8 @@ function load(path) {
   return out;
 }
 const { T } = (mods["../spoken"] = load("spoken"));
+Object.assign(mods["./field"], load("games/field"));
+const { carrierCoast, coastlineIndex } = (mods["./carrierCoast"] = load("games/carrierCoast"));
 const { crossing } = load("games/carrier");
 function setup(level = 1, radio = true) {
   let count = 0;
@@ -205,4 +210,28 @@ test("hundred mixed flights collect all the cargo and defeat the mothership", ()
   }
   console.log(failures.length, failures.slice(0, 10));
   assert.equal(failures.length, 0);
+});
+
+
+test("Ten native coastlines have distinct outlines and cache their water paint", () => {
+  const shapes = new Set();
+  for (let level = 1; level <= 10; level++) {
+    let gradients = 0;
+    const shape = [];
+    const g = new Proxy({}, {
+      get(_, name) {
+        if (name === "createLinearGradient") return () => { gradients++; return { addColorStop() {} }; };
+        return (...args) => shape.push([name, ...args]);
+      },
+      set() { return true; },
+    });
+    const coast = carrierCoast(level);
+    coast.sea(g);
+    coast.art(g, 3.2);
+    shapes.add(JSON.stringify(shape));
+    coast.sea(g);
+    assert.equal(gradients, 1);
+    assert.equal(coastlineIndex(level + 10), coastlineIndex(level));
+  }
+  assert.equal(shapes.size, 10);
 });

@@ -1,4 +1,5 @@
 import { horizon } from "./horizons";
+import { carrierCoast } from "./carrierCoast";
 import { onSurge } from "./surge";
 import { guided, cue } from "./coach";
 import type { GameCtx, GameDef, Round, Pt } from "../engine";
@@ -54,7 +55,7 @@ function plane(
   g.scale((size * (1 - 0.34 * Math.abs(bank))) / Math.sqrt(wide), size);
   g.rotate(0.19 * bank);
   oval(g, 3, 9, 78, 16, "#00275455");
-  for (const side of [-1, 1]) {
+  for (let side = -1; side <= 1; side += 2) {
     g.save();
     g.scale(side, 1);
     g.beginPath();
@@ -74,7 +75,7 @@ function plane(
     line(g, 69, 1, 66, 16, "#f45639", 6);
     g.restore();
   }
-  for (const i of [-1, 1]) {
+  for (let i = -1; i <= 1; i += 2) {
     slab(g, i * 40 - 8, -24, 16, 55, "#263e55", 7);
     line(g, i * 40 - 17, -25, i * 40 + 17, -25, "#fff8", 6);
     oval(g, i * 59, 5, 7, 7, "#f8e6b5");
@@ -88,6 +89,7 @@ function plane(
 export function crossing(c: GameCtx, radio = false) {
   c.manualEnd = true;
   const level = (c as GameCtx & { level?: number }).level ?? 1;
+  const coast = carrierCoast(level);
   const flyers: Plane[] = [],
     shots: Dot[] = [],
     rain: Dot[] = [],
@@ -542,41 +544,9 @@ export function crossing(c: GameCtx, radio = false) {
     steer({ x: dest, y: 735 });
   }
   function draw(g: G) {
-    const water = g.createLinearGradient(0, 0, 720, 1000);
-    water.addColorStop(0, "#07417b");
-    water.addColorStop(0.5, "#007e9c");
-    water.addColorStop(1, "#023665");
-    g.fillStyle = water;
-    g.fillRect(0, 0, 720, 1000);
+    coast.sea(g);
     horizon(g, c);
-    for (let i = 0; i < 53; i++) {
-      const u = (i * 217) % 720,
-        v = (t * 178 + i * 327) % 1020;
-      line(g, u, v, u + 18, v - 3, "#b8fff448", 4);
-    }
-    for (let i = 0; i < 3; i++) {
-      const u = 49 + i * 311,
-        v = ((t * 129 + i * 679) % 1590) - 277;
-      for (let j = 3; j > 0; j--)
-        oval(
-          g,
-          u,
-          v,
-          131 + 9 * j + 3 * Math.sin(j + t * 2),
-          198 + 10 * j,
-          "#8affea24",
-        );
-      oval(g, u, v, 131, 198, "#71d8c9");
-      oval(g, u, v, 108, 180, "#ffe4a0");
-      oval(g, u, v, 94, 162, "#54a36c");
-      for (let j = 0; j < 33; j++) {
-        const a = u + 65 * Math.sin(j * 4) * Math.cos(j * 3),
-          b = v + 130 * Math.cos(j * 3);
-        oval(g, a + 3, b + 7, 19, 20, "#124745");
-        oval(g, a, b, 18, 19, j % 3 ? "#27715b" : "#36a269");
-        oval(g, a - 3, b - 5, 12, 10, j % 3 ? "#439c63" : "#89c75f");
-      }
-    }
+    coast.art(g, t);
     if (landing) {
       const u = carrier(),
         v = Math.min(694, landing * 362);
