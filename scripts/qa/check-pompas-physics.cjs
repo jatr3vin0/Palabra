@@ -25,6 +25,7 @@ function load(path) {
     `fixture:{contact:v=>{blink=0;hero.vy=v;wave=0;armor=false;hit()},beasts,bubbles,sparks,move,drift,pop,flight,resolve,
   finale:()=>{room=5;setup()},
   protect:()=>{blink=200},
+  perks:()=>({fast,wave}),
   },dbg:()=>({`,
   );
   const out = {};
@@ -41,6 +42,7 @@ function load(path) {
   return out;
 }
 const { T } = (mods["../spoken"] = load("spoken"));
+const { lagoonShelf, lagoonVenues } = (mods["./lagoonVenues"] = load("games/lagoonVenues"));
 const { lagoon } = load("games/lagoon");
 function setup(level = 1, radio = true, cargoOrder) {
   let count = 0;
@@ -152,7 +154,7 @@ test("guardian replenishes ammunition and cannot clear early", () => {
 });
 test("wrong cargo takes one life and prevents a clear", () => {
   const { d, c, f, tick } = setup();
-  f.resolve(f.beasts[2], true, 210, 310);
+  f.resolve(f.beasts[2], 210, 310);
   assert.equal(c.lives, 2);
   assert.equal(c.progress, 0);
   f.beasts.length = 0;
@@ -181,7 +183,7 @@ test("chain detonates both prisoners and boosts the cargo", () => {
 
 test("cargo protects the ascent only",()=>{
  const {c,f,d}=setup();
- f.resolve(d().source,true,360,400);
+ f.resolve(d().source,360,400);
  f.contact(-160);assert.equal(c.lives,3);
  f.contact(160);assert.equal(c.lives,2);assert.equal(c.wrong,0);
 });
@@ -279,9 +281,10 @@ test("only a moon bounce opens the upper ledge, paid once per room", () => {
     assert(d().hero.vy < -800 && d().armor);
     for (let i = 0; i < 70 && d().hero.y !== ledge.y; i++) f.move(1 / 60);
     assert.equal(d().hero.y, ledge.y);
-    assert.equal(c.extraCoins, 7);
+    assert.equal(c.extraCoins, 2 + lagoonVenues[level - 1].coins);
+    assert.deepEqual(f.perks(), {fast:lagoonVenues[level - 1].rapid,wave:lagoonVenues[level - 1].wave});
     land();
-    assert.equal(c.extraCoins, 7);
+    assert.equal(c.extraCoins, 2 + lagoonVenues[level - 1].coins);
     assert.equal(c.progress, 0);
   }
 });
@@ -295,7 +298,58 @@ test("moon call leaves the current order audible and plays once it is resolved",
   }
   bounce();
   assert(!heard.includes(T.moonL));
-  f.resolve(d().source, true, 360, 400);
+  f.resolve(d().source, 360, 400);
   bounce();
   assert.equal(heard.filter((line) => line === T.moonL).length, 1);
+});
+
+test("wrong prisoners cost a heart without launching a volley and escaped targets return ungraded", () => {
+  for (const level of [1, 5, 10]) for (const order of [0, 1, 2]) {
+    const { c, d, f } = setup(level, true, order);
+    f.finale();
+    const original = d().signal, target = d().source;
+    const wrong = f.beasts.find(a => a !== target &&
+      [f.beasts[0], f.beasts[2], f.beasts[3]].includes(a));
+    const imprison = (a, beside, age = .25) => {
+      a.trapped = true;
+      f.bubbles.push({ x: beside ? d().hero.x : 130, y: beside ? d().hero.y - 35 : 352,
+        vx: 0, age, caught: a, gone: false, color: d().color });
+    };
+    const hp = d().hp;
+    imprison(wrong, true);
+    f.drift(1 / 60);
+    assert.equal(c.wrong, 1);
+    assert.equal(c.lives, 2);
+    assert.equal(c.progress, 0);
+    assert.equal(d().hp, hp);
+    assert.equal(d().volleys.length, 0);
+    assert.equal(d().signal, original);
+    imprison(target, false, 6.499);
+    f.drift(1 / 60);
+    assert.ok(target.angry && !target.trapped);
+    assert.equal(c.wrong, 1);
+    assert.equal(c.lives, 2);
+    assert.equal(d().signal, original);
+    imprison(target, true);
+    f.drift(1 / 60);
+    assert.equal(c.progress, 1);
+    assert.equal(d().signal, undefined);
+    assert.equal(d().volleys.length, 1);
+  }
+});
+test("all ten venues have their own six-room shelf family and moon perk", () => {
+  const layouts = new Set();
+  const perks = new Set();
+  for (const [index, venue] of lagoonVenues.entries()) {
+    const rooms = [];
+    for (let room = 1; room <= 6; room++) {
+      const floors = Array.from({ length: 3 }, (_, row) => lagoonShelf(venue, index + 1, room, row + 1));
+      rooms.push(floors);
+      for (const floor of floors) assert.ok(floor.right - floor.left > 380);
+    }
+    layouts.add(JSON.stringify(rooms));
+    perks.add(JSON.stringify([venue.coins, venue.rapid, venue.wave]));
+  }
+  assert.equal(layouts.size, 10);
+  assert.equal(perks.size, 10);
 });

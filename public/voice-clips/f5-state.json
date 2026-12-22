@@ -2,6 +2,24 @@
 "version": 1,
 "engine": "f5-spanish (jpgallegoar/F5-Spanish), reference voice scripts/voice-f5/ref_alex.wav",
 "clips": {
+"narrator/cbeb819d71ce4f7321eaace7b94c12a14f623957.mp3": {
+"text": "Fuego",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/5d806aa60996eb5b812a5a48b410f65c79dfdf99.mp3": {
+"text": "Agua",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/96af94fa58fab7558f5c81b4850d30664b6938a0.mp3": {
+"text": "La manzana",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
 "narrator/e3bc248b7200bb793fe11b1d79113b987b67975c.mp3": {
 "text": "La zanahoria",
 "status": "f5",

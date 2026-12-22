@@ -916,6 +916,8 @@ Ten courses now offer 24 peak paths. Correct Spanish activates the blue shortcut
 
 ## Pompas de luna · `pompas`
 
+Ten lagoons now have authored shelf layouts, drawn landmarks and distinct moon-shelf rewards. A wrong captive preserves the original Spanish order and supplies no attack on the guardian. An escaped captive returns angry with the order still active. Carcelera de Nácar keeps capture, moving bubbles and platform jumps through the finale. The player bounces to the upper shelf, shoots through pearl shutters and outruns the final tide.
+
 | Batch | Item | Initial finding | Current behavior and limits |
 | --- | --- | --- | --- |
 | 320 | 1 | Core found | Ride la luna for armor and a higher bounce. Landing on the suspended shelf pays five extra coins once per room. Verified the locked shelf, launch, landing and repeat visits at all ten levels. A distant bubble gives no armor and a spent one cannot trap a creature. |
