@@ -147,7 +147,8 @@ export function chambers(word: string) {
   return parts.flatMap((p) => (p.length <= 6 ? [p] : p.match(/.{1,6}/g) || []));
 }
 export function chamberCall(part: string) {
-  return recordings.has(part) ? part : undefined;
+  const clip = part === "trón" ? "tron" : part;
+  return recordings.has(clip) ? clip : undefined;
 }
 export const countNames = Array.from(
   { length: 20 },

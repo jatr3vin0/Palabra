@@ -17,8 +17,10 @@ async function scenario({ level, mode, names }) {
     g = e.g;
   q.closeAll();
   Object.assign(q.save(), { gender: "boy", stage: 2 });
-  const newChamberAudio = mode === "chamberAudio" || mode === "chamberLive";
-  const soundWord = newChamberAudio ? "moneda" : "camino";
+  const accent = mode === "accentLive";
+  const liveChambers = accent || mode === "chamberLive";
+  const newChamberAudio = liveChambers || mode === "chamberAudio";
+  const soundWord = accent ? "patrón" : newChamberAudio ? "moneda" : "camino";
   let pack;
   if (mode === "elements") {
     // Borrow the unlocked pool for each chapter's featured word only.
@@ -34,11 +36,16 @@ async function scenario({ level, mode, names }) {
     }
   }
   if (mode === "sound" || newChamberAudio) {
+    const savedRoute = q.save().route;
+    if (newChamberAudio) q.save().route = 40;
     q.play("deletrea", undefined, undefined, level);
     pack = q
       .session()
       .pool()
-      .filter((w) => w.es === soundWord);
+      .filter((w) => w.es === soundWord)
+      // The shipping 27-character gloss is outside the temple deck's cap.
+      // Test the accented spelling with the word's first listed gloss.
+      .map((w) => accent ? { ...w, en: w.en.split(";")[0] } : w);
     // Five distinct focus items are required. Other entries are phrases
     // which don't qualify for the single-word temple deck.
     pack.push(
@@ -49,6 +56,7 @@ async function scenario({ level, mode, names }) {
         .slice(0, 4),
     );
     q.closeAll();
+    q.save().route = savedRoute;
     if (pack.length < 5) throw Error("missing fixture word " + soundWord);
   }
   if (mode === "small") {
@@ -66,7 +74,7 @@ async function scenario({ level, mode, names }) {
     say = c.say.bind(c);
   c.say = (t, ...args) => {
     heard.push(t);
-    if (mode === "chamberLive" && typeof args[0] === "function") {
+    if (liveChambers && typeof args[0] === "function") {
       const done = args[0],
         start = args[2];
       args[0] = () => {
@@ -112,6 +120,7 @@ async function scenario({ level, mode, names }) {
         "sound",
         "chamberAudio",
         "chamberLive",
+        "accentLive",
         "escape",
         "seal",
         "rupture",
@@ -256,22 +265,23 @@ async function scenario({ level, mode, names }) {
       }
       if (a.echo < 0 && a.wait <= 0 && a.part === calls.length) {
         const chunk = a.parts[a.part];
+        const clip = accent && chunk === "trón" ? "tron" : chunk;
         if (newChamberAudio) {
-          check(q.hasClip(chunk), "recording missing " + chunk);
-          until(() => heard.includes(chunk), 125);
+          check(q.hasClip(clip), "recording missing " + chunk);
+          until(() => heard.includes(clip), 125);
         }
-        if (mode === "chamberLive") {
+        if (liveChambers) {
           const deadline = performance.now() + 6500;
           const done = () =>
-            playback.some(([text, event]) => text === chunk && event === "end");
+            playback.some(([text, event]) => text === clip && event === "end");
           while (!done() && performance.now() < deadline)
             await new Promise(requestAnimationFrame);
           check(done(), "no embedded playback " + chunk);
         }
         const count = heard.length;
         tap(360, 301);
-        check(heard.length > count && heard.at(-1) === chunk, "replay");
-        calls.push(heard.at(-1));
+        check(heard.length > count && heard.at(-1) === clip, "replay");
+        calls.push(chunk);
         snap("cue" + a.part);
       }
     }
@@ -869,15 +879,36 @@ async function scenario({ level, mode, names }) {
       if (a.echo >= 0) tap(a.echo ? 535 : 150, 630);
       else if (a.cargo >= 0) {
         if (!a.home) {
-          if (mode === "vault" && !rope && a.stage > 0 && !a.boss) {
-            tap(610, 428);
-            rope = d().launch > 0;
+          if (["vault", "rope", "ropeWrong"].includes(mode) &&
+              !rope && a.shortcut && !a.boss && !a.statues) {
+            const count = c.progress, wrong = c.wrong, hearts = c.lives, coins = c.extraCoins;
+            const correct = a.tiles[a.cargo].ch === a.word[a.filled];
+            tap(a.ropeX, a.ropeY - 38);
+            check(d().ropeIntent && !d().ropePrize && c.progress === count, "rope needs a physical approach");
+            until(() => d().launch > 0, 200);
+            const reached = d();
+            check(Math.abs(reached.p.x - a.ropeX) < 36 &&
+              Math.abs(reached.p.y - a.ropeY) <= 49 && c.progress === count, "reached rope before launch");
+            snap("rope");
+            until(() => d().launch <= 0, 170);
+            if (correct) {
+              check(d().ropePrize && c.extraCoins >= coins + 2 && c.wrong === wrong, "rope reward after the true letter lands");
+              check(c.progress === count + Number(a.filled + 1 === a.word.length), "only whole words earn credit");
+              rope = true;
+              if (mode !== "vault") return { shots, reward: d().reward, stage: count, wrong: c.wrong };
+            } else {
+              check(!d().ropePrize && c.wrong === wrong + 1 && c.lives === hearts - 1 &&
+                d().word === a.word && c.progress === count && c.extraCoins === coins, "wrong rope delivery keeps the word and pays no reward");
+              snap("rope-wrong");
+              return { shots, reward: d().reward, stage: count, wrong: c.wrong };
+            }
           } else tap(360, 407);
         }
       } else if (a.target < 0) {
         const bad =
           (mode === "bars" && !miss && a.filled === a.word.length - 1) ||
           (mode === "risk" && !miss && a.stage === 0) ||
+          (mode === "ropeWrong" && a.shortcut && !a.boss && !a.statues) ||
           (mode === "heal" && !miss && a.boss && a.filled > a.start);
         const ch = a.word[a.filled];
         if (a.mistakes && !miss) {
@@ -952,7 +983,7 @@ async function scenario({ level, mode, names }) {
     mode !== "spell" && mode !== "fork" && mode !== "elements",
     "power/fork missing",
   );
-  check(mode !== "carry" && mode !== "catch", "required interaction missing");
+  check(!["carry", "catch", "rope", "ropeWrong"].includes(mode), "required interaction missing");
   check(c.progress === c.goal && d().exit > 0 && d().boss, "completion");
   check(c.wrong === Number(miss), "wrong count");
   if (mode === "risk" || mode === "heal")
@@ -981,7 +1012,7 @@ async function scenario({ level, mode, names }) {
     const b = await lib.launch();
     try {
       const p = await b.newPage({
-          viewport: { width: 390, height: 844 },
+          viewport: process.env.WIDE ? { width: 844, height: 390 } : { width: 390, height: 844 },
           isMobile: true,
           hasTouch: true,
         }),
@@ -1005,8 +1036,8 @@ async function scenario({ level, mode, names }) {
         ) {
           if (mode === "spell" && level < 8) continue;
           if (mode === "fork" && ![4, 5, 10].includes(level)) continue;
-          if (mode === "chamberLive" && ![1, 5, 10].includes(level)) continue;
-          if (mode === "chamberLive") await p.click("canvas", { force: true });
+          if (["chamberLive", "accentLive"].includes(mode) && ![1, 5, 10].includes(level)) continue;
+          if (["chamberLive", "accentLive"].includes(mode)) await p.click("canvas", { force: true });
           const { shots, ...result } = await p.evaluate(scenario, {
             level,
             names,

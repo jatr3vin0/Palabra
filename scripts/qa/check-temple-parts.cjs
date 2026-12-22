@@ -53,7 +53,7 @@ for (const w of vocab) {
     rooms++;
     const call = chamberCall(p);
     if (call) {
-      assert.equal(call, p);
+      assert.equal(call, p === "trón" ? "tron" : p);
       assert.ok(clips[call], p);
       spoken++;
     } else {

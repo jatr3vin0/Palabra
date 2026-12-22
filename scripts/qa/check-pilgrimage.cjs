@@ -39,6 +39,7 @@ modules["./leviathanAssault"] = compile("leviathanAssault");
 modules["./drainAssault"] = compile("drainAssault");
 modules["./tyrantAssault"] = compile("tyrantAssault");
 modules["./raptorAssault"] = compile("raptorAssault");
+modules["./scribeAssault"] = compile("scribeAssault");
 const { outline } = (modules["./effigy"] = compile("effigy"));
 modules["./despairAssault"] = compile("despairAssault");
 const { assault } = compile("assault");
@@ -438,3 +439,25 @@ raptor.update(1.83 + 1.52 * .4, 360, 854, 2);
 assert(raptor.cast(null, 360, 854, 2), "the dive hits on its arc");
 assert(!raptor.cast(null, 360, 589, 2), "higher approach avoids the dive");
 console.log("PASS Defensor braided raptors, rescue ring clearance, locked nets and dive arcs");
+
+const scribe = assault(journey("deletrea", routes.deletrea, 10));
+scribe.update(1, 360, 668, 0);
+assert(!scribe.cast(null, 360, 664, 0), "a letter guide does not hit before it falls");
+scribe.update(.54 + 1.34 * .46, 360, 668, 0);
+assert(scribe.cast(null, 360, 580, 0), "a falling letter hits in the marked column");
+assert(!scribe.cast(null, 484, 580, 0), "the aisle next to it remains clear");
+scribe.reset();
+scribe.update(1.74 + 1.51 * .39, 360, 660, 1);
+assert(scribe.cast(null, 357, 558, 1), "ink sweeps the top reading row");
+assert(!scribe.cast(null, 357, 703, 1), "a different row stays clear");
+scribe.reset();
+scribe.update(1.8 + 1.73 * .397, 360, 661, 2);
+assert(scribe.cast(null, 360, 655, 2), "the first quill hits on its actual run");
+assert(!scribe.cast(null, 360, 550, 2), "the upper aisle stays clear");
+const { glyphX, glyphY } = modules["./scribeAssault"];
+for (let i = 1; i < 12; i++) {
+  assert.deepEqual([0,1,2].map(n => glyphY(0,i,n)), [804,711,613]);
+  assert.equal(new Set([0,1,2].map(n => glyphX(2,i,n))).size, 3);
+  assert.notDeepEqual([0,1,2].map(n=>glyphX(2,i,n)),[0,1,2].map(n=>glyphX(0,i,n)));
+}
+console.log("PASS Deletrea letter columns, ink lanes, quill passes and two distinct glyph routes");

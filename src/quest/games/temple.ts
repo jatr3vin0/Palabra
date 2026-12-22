@@ -1,6 +1,6 @@
 import { templeEscape } from "./templeEscape";
 import { statueFloor, neighbor, floorX, floorY } from "./statueFloor";
-import type { GameCtx, Scene, Pt } from "../engine";
+import type { GameCtx, Scene, Pt, Session } from "../engine";
 import type { Word } from "../words";
 import { clamp, person, type Look } from "../draw";
 import { T } from "../spoken";
@@ -8,7 +8,8 @@ import { stageIndex, onSurge } from "./review";
 import { onInterrupt } from "./interrupt";
 import { setPiece } from "./scenery";
 import { horizon } from "./horizons";
-import { glass, line, oval, slab, type G } from "./field";
+import { glass, line, oval, ring, slab, type G } from "./field";
+import { templeRoutes } from "./templeRoutes";
 import {
   templeDeck,
   powerWords,
@@ -111,6 +112,9 @@ export function temple(c: TempleContext, look: Look): Scene {
     level = chapter + 1,
     deck = templeDeck(c, level),
     back = setPiece("deletrea");
+  const route = templeRoutes[chapter];
+  const [ropeX, ropeY] = route.rope;
+  let ropeIntent = false, ropeThrow = false, ropePrize = false, ropeFlash = 0;
   const players = [runner(), runner()];
   let active = 0,
     p = players[0],
@@ -312,6 +316,7 @@ export function temple(c: TempleContext, look: Look): Scene {
     charging = false;
     charge = walking = 0;
     go = -1;
+    ropeIntent = false;
   }
   const off = onInterrupt(resetMotion);
   function resetPosition() {
@@ -587,15 +592,10 @@ export function temple(c: TempleContext, look: Look): Scene {
     const high = deck.random(2);
     for (let i = 0; i < chars.length; i++) {
       const x = 74 + (i * 572) / (chars.length - 1);
-      const y = statues
-        ? 567 + (i * 251) / (chars.length - 1)
-        : shaft
-          ? i % 2 === high
-            ? 585
-            : 706
-          : boss
-            ? 714
-            : 670 + (i % 2 === high ? -38 : 54);
+      const slot = high ? chars.length - i - 1 : i;
+      const ledge = route.shelves[slot % route.shelves.length];
+      const y = statues ? 567 + (i * 251) / (chars.length - 1)
+        : boss ? 714 : shaft ? Math.min(708, ledge) : ledge;
       tiles.push({
         x: statues ? 193 : x,
         y,
@@ -663,7 +663,6 @@ export function temple(c: TempleContext, look: Look): Scene {
       part === 0
         ? deck.random(2)
         : -1;
-    gem = false;
     slack = 0;
     mimic = -1;
     // The guardian follows the player through the syllables of one word.
@@ -706,6 +705,8 @@ export function temple(c: TempleContext, look: Look): Scene {
     slam = 0;
     caught = -1;
     stage = c.progress;
+    ropeIntent = ropeThrow = ropePrize = gem = false;
+    ropeFlash = 0;
     vault = hard;
     started = stage > 0 || deck.daily();
     boss = stage === c.goal - 1;
@@ -904,7 +905,33 @@ export function temple(c: TempleContext, look: Look): Scene {
     tell("↩   " + w.es + "   •   " + w.en, 2);
     saySoon(letterName(expected()), 1.05);
   }
+  function awardRope() {
+    ropePrize = gem = true;
+    ropeFlash = 1.65;
+    gems++;
+    c.extraCoins += level === 5 ? 4 : 2;
+    switch (level) {
+      case 2: lit = true; night = false; break;
+      case 3: armor = true; break;
+      case 4: boost = Math.max(boost, 5); break;
+      case 6: chaser = -1; break;
+      case 7: pressure = Math.max(0, pressure - 0.45); break;
+      case 8: invincible = Math.max(invincible, 5); break;
+      case 9: hazard = pressure = 0; tide = 884; break;
+      case 10:
+        if (c.lives < ((c as Session).maxLives ?? 3)) {
+          c.lives++;
+          (c as Session).pushHud?.();
+        } else armor = true;
+        break;
+    }
+    c.fx.burst(ropeX, ropeY - 38, gold, 54);
+    c.fx.burst(door, 427, mint, 33);
+    c.sfx("win");
+  }
   function deposit(t: Stone) {
+    const deliveredOnRope = ropeThrow;
+    ropeThrow = false;
     const intact = fuse > 0 && !sprung;
     fuse = 0;
     const second = packed;
@@ -917,6 +944,7 @@ export function temple(c: TempleContext, look: Look): Scene {
       reject(t);
       return;
     }
+    if (deliveredOnRope && !ropePrize) awardRope();
     if (spell === "sol") {
       // Earn the pulse once for each new slot. A boss repair cannot farm it.
       if (sun > 0 && filled >= sunFront) {
@@ -1034,6 +1062,7 @@ export function temple(c: TempleContext, look: Look): Scene {
     c.sfx("jump");
   }
   function travel(i: number) {
+    ropeIntent = false;
     const t = tiles[i];
     if (t.used || t.spawn > 0 || t.drop > 0) return;
     if (relay && role(t.ch) !== active) {
@@ -1048,10 +1077,11 @@ export function temple(c: TempleContext, look: Look): Scene {
     target = i;
     home = false;
     go = -1;
-    if (p.ground) hop(cargo >= 0 || t.base < 600 ? 1 : 0.12);
+    if (p.ground) hop(cargo >= 0 || p.y - t.y > 155 ? 1 : 0.12);
   }
   function deliver() {
     if (cargo < 0 || launch > 0 || statues) return;
+    ropeIntent = false;
     target = -1;
     home = true;
     go = -1;
@@ -1214,22 +1244,18 @@ export function temple(c: TempleContext, look: Look): Scene {
       !gem &&
       !boss &&
       !statues &&
-      x > 548 &&
-      y > 315 &&
-      y < 500
+      cargo >= 0 &&
+      Math.abs(x - ropeX) < 49 &&
+      Math.abs(y - (ropeY - 38)) < 40
     ) {
-      if (statues || boss || cargo < 0) {
-        tell("Carry a letter to the rope");
-        return;
-      }
-      gem = true;
-      throwStone();
-      gems++;
-      c.extraCoins += 2;
-      boost = Math.max(boost, 2);
-      c.fx.burst(613, 420, gold, 30);
+      ropeIntent = true;
+      target = -1;
+      home = false;
+      go = ropeX;
+      if (p.ground && p.y > ropeY + 46) hop(1);
       return;
     }
+    ropeIntent = false;
     if (statues) {
       if (y < 485) c.say(letterName(expected()));
       else boardDown(x, y);
@@ -1303,6 +1329,7 @@ export function temple(c: TempleContext, look: Look): Scene {
     }
     const axis = walking || Number(c.held("right")) - Number(c.held("left"));
     if (axis) {
+      ropeIntent = false;
       target = go = -1;
       home = false;
       started = true;
@@ -1321,6 +1348,29 @@ export function temple(c: TempleContext, look: Look): Scene {
       p.vx = 0;
       go = -1;
     } else p.x = clamp(p.x + p.vx * dt, 30, 690);
+    if (ropeIntent && cargo >= 0) {
+      go = ropeX;
+      const gap = Math.abs(p.x - ropeX);
+      if (p.ground && gap < 35 && p.y > ropeY + 49) {
+        // The rope platform has a spring for a loaded pilgrim. Heavy
+        // letters can still reach the high pulley from the floor.
+        hop(1);
+        p.vy = Math.min(p.vy, -1190);
+        c.fx.burst(p.x, p.y, mint, 17);
+      } else if (p.ground && p.y < ropeY - 49) {
+        p.ground = false;
+        drop = 0.3;
+        p.stand = -1;
+        p.vy = 0;
+      }
+      if (gap < 35 && Math.abs(p.y - ropeY) <= 49) {
+        ropeIntent = false;
+        ropeThrow = true;
+        go = -1;
+        throwStone();
+        return;
+      }
+    }
     if (home && Math.abs(p.x - door) < 26) {
       throwStone();
       return;
@@ -1333,7 +1383,7 @@ export function temple(c: TempleContext, look: Look): Scene {
       p.ground = false;
     }
     if (p.ground && target >= 0 && tiles[target].spawn <= 0)
-      hop(cargo >= 0 || tiles[target].y < 600 ? 1 : 0.12);
+      hop(cargo >= 0 || p.y - tiles[target].y > 155 ? 1 : 0.12);
     const old = p.y;
     gliding = spell === "luna" && !p.ground && p.vy >= 0;
     const gravity = gliding ? 1370 : water ? 2100 : 2350;
@@ -1533,6 +1583,7 @@ export function temple(c: TempleContext, look: Look): Scene {
   function update(dt: number) {
     if (lobby || over()) return;
     notice -= dt;
+    ropeFlash -= dt;
     echoLock = Math.max(0, echoLock - dt);
     invincible -= dt;
     shake -= dt;
@@ -1845,10 +1896,17 @@ export function temple(c: TempleContext, look: Look): Scene {
         line(g, 30 + 30 * i, 437, 37 + 28 * i, 458, fire, 7);
     }
     if (shortcut && !gem && !boss && !statues) {
-      line(g, 619, 296, 619, 640, gold, 5);
-      oval(g, 619, 414, 48, 45, "#53334f");
-      label(g, cargo >= 0 ? "↑ +2" : "◆ +2", 619, 414, 28, gold);
+      const y = ropeY - 38;
+      line(g, ropeX, 365, ropeX, y + 37, gold, 5);
+      ring(g, ropeX, y, 37 + 5 * Math.sin(time * 5), cargo >= 0 ? mint : gold, .92);
+      slab(g, ropeX - 22, y - 16, 44, 37, "#53334f", 8);
+      label(g, "↑", ropeX, y, 30, gold);
+      const base = water && !bridge ? floor - 40 - 17 * Math.sin(time * 2)
+        : (bridge ? 786 : floor) + slack * Math.sin(ropeX * Math.PI / 720);
+      slab(g, ropeX - 26, base - 8, 52, 14, "#6ae5c4", 5);
+      line(g, ropeX - 21, base + 8, ropeX + 18, base - 5, "#fff3c4", 4);
     }
+    if (ropeFlash > 0) label(g, route.reward, 360, 358, 21, mint);
     const edge = pressure > 0.24 ? Math.max(0, pressure - 0.24) * 209 : 0;
     for (let i = 0; i < 12; i++) {
       const x = i * 60;
@@ -2373,7 +2431,9 @@ export function temple(c: TempleContext, look: Look): Scene {
                 ? "×2  •  Tap gate for each letter"
                 : bridge && !tiles[cargo].heavy && filled + 1 < end
                   ? "Tap a second light letter or return"
-                  : "Tap the gate to deliver"
+                  : shortcut && !gem
+                    ? "Tap the gate, or climb to the gold rope"
+                    : "Tap the gate to deliver"
             : boss
               ? "Jump to catch gold • throw at the face"
               : relay
@@ -2535,6 +2595,7 @@ export function temple(c: TempleContext, look: Look): Scene {
       streak,
       relics,
       gems,
+      ropeX, ropeY, ropeIntent, ropePrize, shortcut, reward: route.reward,
       par,
       rank,
       perfect,

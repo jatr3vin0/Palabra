@@ -116,6 +116,8 @@ Any new spoken text (game `name`, `howto`, prompt strings) must go through the v
 
 **21 December · Pompas de luna**  Safe retry moorings, enemy fire warnings and a short-range guide fix. All 729 level-seven carrier orders now clear in the model. See [the review report](REVIEW-A-GAMES-REPORT.md) for browser coverage.
 
+**21 December · Deletrea**  Ten shelf layouts and gold rope routes now pay only after a correct delivered letter. Escriba del Olvido has two distinct glyph paths and three readable attacks. See [the review report](REVIEW-A-GAMES-REPORT.md).
+
 **21 December · Defensor del Valle**  Ten valleys vary the shelters, terrain, rescue rings and relief rewards. Hunters commit to a marked dive and then slow for a counterattack. Raptor de Peregrinos requires an actual flight through a high rescue ring. See [the review report](REVIEW-A-GAMES-REPORT.md).
 
 **21 December · Comando Palabra**  Ten patrol routes change the bridge collapse, river crossing, wall and train. The named hit opens a marked supply cache. Capitán Tirano uses firing decks, bombardment and opposing crawlers. See [the review report](REVIEW-A-GAMES-REPORT.md).

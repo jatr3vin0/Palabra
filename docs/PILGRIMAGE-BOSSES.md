@@ -32,7 +32,7 @@ Empuja la Palabra | Depósito de Cargas | Prensa del Agobio | Push the crate alo
 El Laberinto | Pasajes de la Duda | Carcelero sin Rostro | Remember the fading light → Deliver to the moving green dock → Follow the right-angle path |  Visit two opposite corners
 Parejas de la Memoria | Espejos de Hipocresía | Gemelos de la Apariencia | Find gold, avoid its red reflection → Remember the fading light → Find gold, avoid its red reflection |  Stop twice between hits
 Conecta y Aprende | Red del Adulador | Araña del Lisonjero | Join the two live terminals → Follow the right-angle path → Join the two live terminals |  Draw a long L
-Deletrea la Palabra | Archivo del Intérprete | Escriba del Olvido | Trace the glyphs in order → Remember the fading light → Trace the glyphs in order |  Hit dead center after a climb
+Deletrea la Palabra | Archivo del Intérprete | Escriba del Olvido | Climb three carved glyphs → Remember the seal through ink → Bind three glyphs between quill passes | Hit dead center after a climb
 Ordena el Mercado | Puestos de Vanidad | Mercader de Almas | Deliver to the moving green dock → Find gold, avoid its red reflection → Ferry gold to the green shore |  Go counter to counter
 Simón Dice | Órgano de la Vigilia | Director del Silencio | Hold the beat until the ring closes → Remember the fading light → Hold the beat until the ring closes |  Hit on the second beat (1–2s)
 Arma la Frase | Torre del Mensajero | Lengua de Confusión | Trace the glyphs in order → Join the two live terminals → Hold the beat until the ring closes |  Pass the middle then pause

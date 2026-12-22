@@ -13,6 +13,7 @@ import { oreCart, oreOrders, oreX, oreY } from "./demasAssault";
 import { drainOrders, drainShell, drainShellX, drainShellY } from "./drainAssault";
 import { tyrantOrders } from "./tyrantAssault";
 import { raptorOrders } from "./raptorAssault";
+import { carvedGlyph, glyphX, glyphY, scribeOrders } from "./scribeAssault";
 // The order changes by route. Each row visits all nine outer regions once.
 // Formation, gift and end sequence use separate indices so successive games
 // don't always pair the same guardian with the same ability.
@@ -117,7 +118,8 @@ export function expedition(
     mine = final && id === "gemas",
     sewer = final && id === "tuberias",
     fort = final && id === "comando",
-    rescue = final && id === "defensor";
+    rescue = final && id === "defensor",
+    archive = final && id === "deletrea";
   const visit = journey(id, route, level),
     { area: biome, gift, moves, boss, place, bonus, power } = visit;
   const seed = 937 * route + position * 239,
@@ -175,7 +177,7 @@ export function expedition(
     fragment = 0,
     portal = 0,
     latch = false;
-  const instruction = () => mine ? oreOrders[phase] : sewer ? drainOrders[phase] : fort ? tyrantOrders[phase] : rescue ? raptorOrders[phase] : actions[kind];
+  const instruction = () => mine ? oreOrders[phase] : sewer ? drainOrders[phase] : fort ? tyrantOrders[phase] : rescue ? raptorOrders[phase] : archive ? scribeOrders[phase] : actions[kind];
   const needsLatch = () => (sewer || fort) && phase === 0 && !latch;
   const underPlate = () => Math.min(891, v + 89);
   const switchX = () => ox + (ox < 360 ? -97 : 97);
@@ -493,8 +495,8 @@ export function expedition(
           v = chain < 2 ? oy : 1370 - oy;
           break;
         case 14:
-          u = 141 + chain * 218;
-          v = 675 + 99 * sin((route + index + chain) * 2);
+          u = archive ? glyphX(phase, index, chain) : 141 + chain * 218;
+          v = archive ? glyphY(phase, index, chain) : 675 + 99 * sin((route + index + chain) * 2);
           break;
         case 15:
           u = ox;
@@ -561,7 +563,8 @@ export function expedition(
         hold > 0.05
       ) {
         c.sfx("pop");
-        c.fx.burst(u, v, ink, 15);
+        c.fx.burst(u, v, ink, archive ? 24 : 15);
+        if (archive) retreat = Math.max(retreat, 0.28);
         chain++;
         hold = 0;
         clock = 0;
@@ -678,6 +681,20 @@ export function expedition(
       }
       if (kind === 10) line(g, u - 80, v + 35, u + 80, v + 35, ink, 9);
     }
+    if (archive && kind === 14) {
+      for (let i = 1; i < 3; i++)
+        line(g, glyphX(phase, index, i - 1), glyphY(phase, index, i - 1),
+          glyphX(phase, index, i), glyphY(phase, index, i), "#f2bca76b", 4);
+      for (let i = 0; i < 3; i++) {
+        const gx = glyphX(phase, index, i), gy = glyphY(phase, index, i);
+        slab(g, gx - 40, gy + 26, 80, 15, i < chain ? "#66eab4" : "#6f526b", 6);
+        if (i !== chain) {
+          const color = i < chain ? "#93ffcd" : "#deb5c678";
+          ring(g, gx, gy, 29, color, .88);
+          carvedGlyph(g, gx, gy, i, color);
+        }
+      }
+    }
     if (kind === 11) line(g, ox, oy, dockX, dockY, ink, 6);
     if (mine && phase === 1) {
       line(g, 81, oy + 18, 638, oy + 18, "#a4896db0", 5);
@@ -767,7 +784,8 @@ export function expedition(
       g.translate(-u, -v);
       oval(g, u, v, 57, 57, "#fff18347");
       oval(g, u, v, 37, 37, "#53342a");
-      emblem(g, u, v, 60, "#ffde56");
+      if (archive && kind === 14) carvedGlyph(g, u, v, chain, "#ffde56");
+      else emblem(g, u, v, 60, "#ffde56");
       g.restore();
       ring(
         g,

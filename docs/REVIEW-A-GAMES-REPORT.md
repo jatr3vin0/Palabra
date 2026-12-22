@@ -2071,3 +2071,19 @@ The 13 isolated checks include 100 mixed campaigns, the final rescue with a hunt
 The complete regression passed 1,144 first attempts across 55 games and 572 levels. Defensor reached the full Spanish goal on all 20 focused desktop and touch runs. The standalone export matched all 2,169 required clips. Real desktop and phone-sized browser inputs played the exact shelter recording and Pulso at 1280, 390 and 844 pixels. The two sampled recordings did not overlap at any width.
 
 The fresh bot finished 3/3 with three hearts in 81 seconds and reported no page errors. The final preview marks the landing dock as locked until the carrier clears the high ring.
+
+### Deletrea · the gold ropes and Escriba del Olvido
+
+The earlier collection loss spent the last heart during phase three after 16/16 words. Forty isolated baseline replays at 20 seeds cleared, including the previously flagged seed. The old final attack cast a generic silhouette around the last glyphs. The audit also found that tapping the rope from anywhere launched the letter and awarded a gem before checking the spelling.
+
+Ten shelf arrangements now change jumps and returns. Each gold rope has its own approach and reward, including rock armor, light, speed, reduced pressure, a trap reset or a recovered heart. A correct completed word opens the next eligible rope. Carry a letter to the pulley, use the physical spring when a heavy block needs extra lift and throw from beside the rope. The correct letter has to land to earn the room reward. A decoy costs a heart, pays no rope reward and keeps the word. Existing puzzle rooms, echo doors, rescue boosts, powers, daily ghosts and relay remain available.
+
+Escriba del Olvido drops carved stones through marked columns, spills ink along two reading rows, and sweeps two quills along separate tracks. Phase one climbs three glyphs. The memory phase hides the seal after showing its location. Phase three binds three glyphs on a different route. Actual browser inputs confirmed that the third glyph alone could not damage the guardian, the ordered route landed a hit, a visible falling stone cost a heart and the adjacent aisle avoided it. All 16 Spanish credits survived the encounter tests.
+
+No new recordings. The accented trón chamber now uses the shipped tron clip. The 40-case spelling audit covers 12,587 split chambers in 4,649 vocabulary entries, including the formerly unmatched chamber. The on-screen accent and typed letter remain. Physical device controls, microphone recognition and human pronunciation remain open.
+
+The release passed 1,144 campaign runs across 55 games and 572 levels. All 40 repeated level-ten Deletrea runs reached every guardian phase and full credit. Two browser engines passed 410 distinct targeted cases, including 40 correct and 40 wrong rope deliveries across both orientations. The existing syllable, rope, bridge load, statue, chase, relay and daily tests also passed. Six live checks played pa and tron in order across both engines. The fixture uses the first English gloss to fit the temple deck and keeps patrón on screen. Six matching moneda cases confirmed the existing recordings still completed in order. The export matched all 2,169 required recordings.
+
+The standalone opened all 550 core levels in each browser and preserved the original session in all 110 rotation trials. A real browser touch picked up a letter in portrait and delivered it after rotating to landscape in both engines. The slot advanced and the complete word still required its remaining letters. Before-and-after captures cover all ten native openings.
+
+The fresh bot finished 8/8 with three hearts in 76 seconds and reported no page errors.
