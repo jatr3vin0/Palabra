@@ -3229,3 +3229,9 @@ The exact release passed all 1,144 campaign runs across 55 games and 572 stages 
 ### Result recording pronunciation screen
 
 Offline Spanish transcription screened the exact 113 result recordings added to the standalone preview. Ninety-three transcripts matched after normalizing punctuation, accents and number notation. Twenty warrant listening. The strongest candidates for a second pass include the win totals 11, 12, 13 and 60, and the treasure descriptions beginning Yelmo de la Salvación. The loss line was transcribed with inténtalo split into two words. No recording changed in this pass.
+
+### Clearer spoken coin totals
+
+The 11, 12, 13 and 60 coin win announcements use replacement recordings of the same Spanish lines. The shipped replacement bytes matched their full transcripts at 0.80×, 0.88×, 1.00× and 1.08×. Loudness was matched to the surrounding win announcements after trimming the unused lead-in. The static build and standalone preview each passed all 16 exact playback checks across desktop Chromium and phone-sized WebKit at both normal and slow game voice speeds. The gameplay bundle stayed byte-identical to the previous release. The standalone build still matches the 2,169 arcade recordings and 113 result clips against the static release.
+
+The reward calculation can reach 70 coins with the top sword tier and the maximum stage bonus. The previous archive displayed 61 and 70 correctly in both browser engines and had no recording for either number. The current recording set stops at 60. Lines for 61–70 are in production and need the same transcript, signal and playback checks before installation. There is no new spoken text in this release.

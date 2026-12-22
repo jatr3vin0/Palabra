@@ -41,7 +41,7 @@ async function check(browser, type, mode) {
           const time = this.context.currentTime;
           const until = time + this.buffer.duration / this.playbackRate.value;
           const previous = mediaTrace.get(window.shellFixture);
-          speechTrace.push({ kind: "start", hash, id, time, until, wall: performance.now(),
+          speechTrace.push({ kind: "start", hash, id, time, until, rate: this.playbackRate.value, wall: performance.now(),
             ...(previous && { overlapsShell: !previous.paused && !previous.ended }) });
           this.addEventListener("ended", () => {
             speechTrace.push({ kind: "end", hash, id, time: this.context.currentTime });
@@ -76,6 +76,60 @@ async function check(browser, type, mode) {
     await page.goto(url.href);
     if (file) await page.locator("#play").click();
     await page.waitForFunction(() => window.__quest);
+    if (mode.startsWith("coins-")) {
+      const [, total, playback] = mode.split("-");
+      const coins = Number(total);
+      const line = `¡Muy bien! Ganaste ${coins} monedas.`;
+      await page.evaluate(({ coins, slow }) => {
+        const q = window.__quest;
+        q.closeAll();
+        const save = q.save();
+        Object.assign(save, { stage: 2, gender: "boy", muted: false, slow });
+        const multiplier = coins >= 60 ? 2 : 1;
+        save.gear = { sword: multiplier === 2 ? 8 : 0 };
+        save.stars.parejas = 3;
+        const finish = document.createElement("button");
+        finish.textContent = "Finish with coins";
+        finish.style.cssText = "position:fixed;z-index:10000;top:90px;left:5px";
+        finish.onclick = () => {
+          finish.remove();
+          q.play("parejas", undefined, undefined, 1);
+          cancelAnimationFrame(q.engine.raf);
+          const c = q.session();
+          c.correct = coins > 64 ? 5 : coins >= 60 ? 3 : 1;
+          c.wrong = coins > 64 ? 0 : coins >= 60 ? 1 : 2;
+          const base = coins > 64 ? 15 : coins >= 60 ? 12 : 9;
+          c.extraCoins = coins - base * multiplier;
+          c.end(true);
+          // The fixture bypasses the random chest so the result calls the amount.
+          const random = Math.random;
+          try {
+            Math.random = () => .9;
+            c.tick(.65);
+          } finally {
+            Math.random = random;
+          }
+        };
+        document.body.append(finish);
+      }, { coins, slow: playback === "slow" });
+      await page.getByRole("button", { name: "Finish with coins" }).click();
+      await page.getByText(`+${coins} 🪙 monedas`, { exact: true }).waitFor();
+      const recorded = await page.evaluate(line => window.__quest.hasClip(line), line);
+      if (!recorded) {
+        console.log(JSON.stringify({ browser: type.name(), mode, line, recorded, pass: false }));
+        return false;
+      }
+      const audio = hash(line);
+      await page.waitForFunction(audio => speechTrace.some(e => e.kind === "end" && e.hash === audio), audio);
+      const events = (await page.evaluate(() => speechTrace)).filter(e => e.hash === audio);
+      const [start, end] = events;
+      const pass = events.length === 2 && start.kind === "start" && end.kind === "end" &&
+        Math.abs(start.rate - (playback === "slow" ? .8 : 1)) < .001 &&
+        end.id === start.id && end.time >= start.until - .03;
+      assert.deepEqual(faults, []);
+      console.log(JSON.stringify({ browser: type.name(), mode, line, events, pass }));
+      return pass;
+    }
     if (mode === "mission") {
       const title = "Ladrillos de Palabras: todo";
       await page.evaluate(() => {
@@ -295,7 +349,8 @@ async function check(browser, type, mode) {
 }
 (async () => {
   const modes = process.argv.length > 2 ? process.argv.slice(2) :
-    ["button", "text", "stale", "repeat", "solved", "direct-solved", "backup", "result", "result-word", "entry", "briefing", "briefing-backup"];
+    ["button", "text", "stale", "repeat", "solved", "direct-solved", "backup", "result", "result-word",
+      "entry", "briefing", "briefing-backup", "coins-11-fast", "coins-60-slow"];
   let failed = 0;
   for (const type of [chromium, webkit]) {
     const browser = await type.launch();
