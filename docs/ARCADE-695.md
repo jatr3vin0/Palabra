@@ -948,6 +948,8 @@ Level ten now keeps continuous grid steering, fruit growth and self-collision. T
 
 ## Simón Dice · `simon`
 
+Level ten now stays on an organ. Listen to the Spanish phrase, echo its notes on green beats, reverse the next phrase, then play a two-note chord and a closing note. A false or missed note repeats the same phrase.
+
 | Batch | Item | Initial finding | Current behavior and limits |
 | --- | --- | --- | --- |
 | 320 | 1 | Core found | Spoken solos use picture pads. The fifth phrase rotates the assignments and the fixture checks the change. |

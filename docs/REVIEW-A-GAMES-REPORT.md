@@ -2257,3 +2257,17 @@ Chromium and WebKit passed 40 direct cases. The 20 Laberinto chapter checks and 
 The complete sweep cleared 1,144 runs across 55 games and 572 levels. The standalone opened the 550 core levels in both engines and preserved 110 live sessions through rotation. All 2,169 required audio files matched the embedded copies. The static build passed with ALLOW_MISSING_VOICE=1 and the source TypeScript filter was empty.
 
 The fresh Laberinto bot finished 3/3 with three hearts and no page errors in 37 seconds.
+
+### Simón · the Director’s organ
+
+The native melodies, solo calls, duets, and spoken vocabulary credit remain. The old Director del Silencio moved the pilgrim over hold and recall markers. The new finale keeps the pictured organ pads. Listen to two recorded Spanish notes and echo them during separate green beats. The second register uses three notes and expects the reverse order. The last requires two distinct pads on the same beat and a separate closing note. Two contacts, two quick taps and direction keys can produce the chord. Repeating a single pad cannot.
+
+The organ opens the response once the phrase ends. A recording that starts owns the listening window until its end. If playback is unavailable, the visible Spanish cue still advances. An early, late or incorrect response sparks on the instrument, spends protection or health and repeats the same phrase. The earned relic extends the green window. The third phase awards armor. A pause clears an incomplete chord. Rotation preserves the live phrase. No new spoken lines.
+
+The direct checks use actual browser inputs for forwards and backwards play, an early and late note, a wrong pad, independent touch contacts, keyboard input, rotating during the second beat, pause during a partial chord, defeat and Retry. The playback probes compare the archived Spanish recordings and check that the echo stays closed until playback ends. Physical iPhone gestures and human pronunciation remain open.
+
+Chromium and WebKit passed 44 focused cases across portrait and landscape. Four playback tests verified the two recordings in sequence with no overlap and no early response. Twenty checks covered all ten Simón levels, and eight extra runs confirmed the final chord and closing note. In landscape WebKit, 90 sampled intervals stayed at or below 19 ms. Its 24 sampled paints created zero linear or radial gradients.
+
+The full collection sweep cleared 1,144 runs across 55 games and 572 levels. The standalone opened all 550 core levels in both engines, preserved 110 live sessions through rotation and matched all 2,169 required audio files. The static build passed with ALLOW_MISSING_VOICE=1. TypeScript reported no source diagnostics.
+
+The fresh Simón bot finished 2/2 with three hearts and no page errors in 86 seconds.

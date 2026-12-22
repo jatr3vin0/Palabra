@@ -34,7 +34,7 @@ Parejas de la Memoria | Espejos de Hipocresía | Gemelos de la Apariencia | Matc
 Conecta y Aprende | Red del Adulador | Araña del Lisonjero | Trace the called-color source → Cross the folding web bridge → Hold the long return at the live coil |  Draw a long L
 Deletrea la Palabra | Archivo del Intérprete | Escriba del Olvido | Climb three carved glyphs → Remember the seal through ink → Bind three glyphs between quill passes | Hit dead center after a climb
 Ordena el Mercado | Puestos de Vanidad | Mercader de Almas | Dispatch the called crate → Scan the order and cross the weighbridge → Pack two called goods for the moving truck |  Go counter to counter
-Simón Dice | Órgano de la Vigilia | Director del Silencio | Hold the beat until the ring closes → Remember the fading light → Hold the beat until the ring closes |  Hit on the second beat (1–2s)
+Simón Dice | Órgano de la Vigilia | Director del Silencio | Echo a two-note Spanish phrase → Play three notes in reverse → Sound a two-note chord and separate closer | Longer echo window
 Arma la Frase | Torre del Mensajero | Lengua de Confusión | Connect three relay posts → Carry the order to the radio-cleared ferry → Prime the ground relay and hold at the antenna | Pass the middle then pause
 Las Piedras del Pantano | Islas del Cieno | Sapo de la Pereza | Stay on the seal to charge → Intercept the rebound → Climb the gold steps |  Land after a high arc
 Sube la Colina | Riscos de Dificultad | Cabra del Vértigo | Climb the gold steps → Break the shell, catch both halves → Get under the ledge to leap |  Climb two ledges without dropping
