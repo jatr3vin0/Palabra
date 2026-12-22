@@ -40,7 +40,7 @@ Las Piedras del Pantano | Islas del Cieno | Sapo de la Pereza | Charge and land 
 Sube la Colina | Riscos de Dificultad | Cabra del Vértigo | Bounce onto the named tool → Use the spring to cross a high gap in the wind → Dodge rockfall and land on the open crest | Wider ledges
 Corre por el Carril | Calzada de los Atajos | Corredor de la Prisa | Jump roadblocks and take the named fork → Slide the lintel and center the beam → Dodge the sweeper and rival, then slide the exit | Wider maneuver windows
 Invasores de Palabras | Baluarte de la Fe | Ariete de Incredulidad | Repair the called bunker and hit the moving barrel → Break the escort and then its engine → Disable both emitters and fire through the core shutter |  Fire from a stop
-La Honda de David | Cantera de Humillación | Coloso de Soberbia | Intercept the rebound → Stay on the seal to charge → Line up below the shield to fire |  Pull down then swing up
+La Honda de David | Cantera de Humillación | Coloso de Soberbia | Hit the named plate → Break the named hinge and strike the core → Bank shots through both clasps and hit the open crown | Pull and release the sling or aim with arrows and fire with Space
 Aventura del Peregrino | Sendero de la Cruz | Apolión del Valle | Get under the ledge to leap → Climb the gold steps → Break the shell, catch both halves |  Leap across the center
 Comecocos de Palabras | Claustro de las Sombras | Hambre de la Noche | Eat the chain from its head → Follow the right-angle path → Find gold, avoid its red reflection |  Turn twice through the center
 Vuelo del Ángel | Corrientes de Beula | Gavilán del Temor | Climb the gold steps → Intercept the orbit → Change lanes to catch gold |  Glide up at least 150

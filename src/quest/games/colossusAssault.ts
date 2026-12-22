@@ -27,10 +27,11 @@ export function colossusAssault() {
     g.moveTo(x + radius * Math.cos(a), y + radius * Math.sin(a));
     g.arc(x, y, radius, a, b);
   }
-  function cast(g: G | null, x: number, y: number, phase: number) {
-    if (age >= windup + live[phase]) return false;
-    const active = age >= windup;
-    const t = active ? (age - windup) / live[phase] : 0;
+  function cast(g: G | null, x: number, y: number, phase: number, future = 0) {
+    const when = age + future;
+    if (when >= windup + live[phase]) return false;
+    const active = when >= windup;
+    const t = active ? (when - windup) / live[phase] : 0;
     if (phase < 2) {
       let hit = false;
       for (let i = 0; i < 3; i++) {
@@ -111,7 +112,21 @@ export function colossusAssault() {
     }
     return hit;
   }
-  return { update, cast, wind, reset };
+  function guideRail(x: number, y: number, phase: number) {
+    const threatened = (at: number) =>
+      cast(null, at, y, phase, .14) || cast(null, at, y, phase, .27) || cast(null, at, y, phase, .43);
+    if (!threatened(x)) return x;
+    let spot = x, distance = Infinity;
+    for (let j = 0; j < 5; j++) {
+      const at = 103 + j * 128, d = Math.abs(x - at);
+      if (d < distance && !threatened(at)) {
+        spot = at;
+        distance = d;
+      }
+    }
+    return spot;
+  }
+  return { update, cast, wind, reset, guideRail };
 }
 
 /** Layered stone, bracing arms and a fissure that opens in the last phase. */

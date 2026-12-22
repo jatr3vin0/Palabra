@@ -670,6 +670,8 @@ The ten kitchens have twenty traversable shift layouts. Gaps split walkways and 
 
 ## La Honda de David · `honda`
 
+The Colossus keeps the sling in play. Hit the named moving plate or hinge, then follow through on the opening. In the last phase, bank shots off the quarry walls to release two clasps before the crown opens.
+
 | Batch | Item | Initial finding | Current behavior and limits |
 | --- | --- | --- | --- |
 | 320 | 1 | Core found | Rompe cracks stone in one impact. Vuela now dives immediately even while rising. Explota spreads farther through wood and Divide sends two fragments beside the main shot. Browser tests cover all buttons plus active dives and splits. |

@@ -452,3 +452,5 @@ Piedras carries charge and release across Sapo de la Pereza. Jump into the curre
 Escalada keeps automatic bouncing and air steering in Cabra del Vértigo. Land on the named tool to save a high camp. Reach the upper ledges on a real spring, then cross the rockfall shaft and bounce through the open summit crest. See the [mountain review](REVIEW-A-GAMES-REPORT.md#escalada--the-goats-summit).
 
 Carriles keeps the scrolling road and physical lane changes in Corredor de la Prisa. Jump or slide under real obstacles, use the named fork to set a checkpoint, and pass a moving sweeper and a rival on the last road. See the [road review](REVIEW-A-GAMES-REPORT.md#carriles--the-rivals-last-road).
+
+La Honda keeps pull, release and projectile physics through Coloso de Soberbia. Hit the named moving plate or hinge, then bank through both clasps and strike the open crown. See the [quarry review](REVIEW-A-GAMES-REPORT.md#honda--the-colossuss-quarry).

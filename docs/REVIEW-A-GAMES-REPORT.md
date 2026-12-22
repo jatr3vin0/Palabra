@@ -2313,3 +2313,15 @@ Chromium and WebKit passed 48 direct cases in portrait and landscape. Twenty run
 The collection cleared 1,144 runs across 55 games and 572 levels. Both engines opened the 550 core stages and preserved 110 live sessions through rotation. The standalone matched all 2,169 required recordings. The static build passed with ALLOW_MISSING_VOICE=1 and the required TypeScript source filter was empty.
 
 The fresh Carriles bot finished 3/3 with three hearts and no page errors in 73 seconds.
+
+### Honda · the Colossus’s quarry
+
+The native terraces keep their structures, material calls, midair verbs and precision rewards. The Colossus keeps the falling craters, rolling slabs and expanding shock rings. The new finale gives the player a movable sling with a visible aim arc, falling stones and physical wall rebounds. Drag and release to fire, tap the rail to move, or use arrows and Space. The earned relic widens the impact area.
+
+An archived Spanish word names the first moving plate. A wrong hit costs armor or health and repeats the word. Break the next named hinge and put a second shot through the moving core before it closes. The last plate charges the sling, then two clasps require bank shots. A straight shot sparks against the clasp without opening it. The final shot needs a rebound and an open crown. Running out of shots costs armor or health before restocking. No new spoken lines.
+
+Chromium and WebKit passed 32 direct cases across portrait and landscape, including touch pulls, wrong plates, rotation in flight, pause, keyboard release, the hinge follow-up and all three bank shots. Four playback checks matched the next two Spanish orders to their recorded clips without overlap. Eight extra runs completed the clasps and timed crown. Before-and-after screenshots cover each phase. Physical iPhone play and pronunciation listening remain open.
+
+The collection cleared 1,144 automated runs across 55 games and 572 levels. Both engines opened every core stage and preserved 110 rotation sessions. The standalone matched all 2,169 required recordings. The static build used ALLOW_MISSING_VOICE=1 and the source TypeScript filter was empty.
+
+The fresh Honda bot finished 2/2 with three hearts and no page errors in 39 seconds.

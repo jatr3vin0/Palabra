@@ -217,7 +217,7 @@ The transferred games aventura, carrera, deletrea, frases, parejas, conecta, ban
 | escalada | bot-pass | Summit braking and moving flight rings · Level 10 keeps automatic bounces and adds a high spring gap and rockfall |
 | carriles | bot-pass | Beam balance and same-fork retries · Level 10 keeps real lanes and adds a closing gate and rival |
 | invasores | bot-pass | Ten sectors with distinct fleets, cover and repair powers · three attacks for the Ram of Unbelief · see the [review report](REVIEW-A-GAMES-REPORT.md#invasores-de-palabras--ten-sectors-and-the-ram-of-unbelief--21-december) |
-| honda | bot-pass | Ten terraces, fifty structures, local favors and a three-part Colossus · see the [review report](REVIEW-A-GAMES-REPORT.md#la-honda-de-david--ten-terraces-and-the-colossus-of-pride--21-december) |
+| honda | bot-pass | Ten terraces, fifty structures, local favors and a three-part sling duel · see the [review report](REVIEW-A-GAMES-REPORT.md#honda--the-colossuss-quarry) |
 | comecocos | bot-pass | 3/3 in 59s · Hunter tactics, live route hints and streak shield |
 | vuelo | bot-pass | 3/3 in 75s · Breathing arrows, timed count, dawn and dusk, unassisted precision and final climb |
 | ahorcado | bot-pass | 5/5 in 60s · Word families, retreat, rescue and flood retries |
