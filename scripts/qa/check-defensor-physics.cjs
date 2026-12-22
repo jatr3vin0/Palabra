@@ -28,6 +28,16 @@ function load(path) {
   dock:i=>{x=hubs[i];y=land(x)-45;vx=vy=aimX=aimY=landing=0},
   call:()=>{dispatch=last=c.round(2)},
   setWave:n=>wave=n,
+  finalRescue:()=>{
+    wave=waves;sent=waveSize();saved=needed-1;c.progress=c.goal-1;
+    for(const p of people)p.status="safe";
+    const p=people[people.length-1];
+    p.status="ground";
+    const a={x:wrap(x-116),y:535,phase:0,cool:1,hunter:true,hp:3,
+      dead:false,mode:"scout",passenger:p};
+    raiders.push(a);
+    return {p,a};
+  },
   forget:()=>dispatch=undefined,
   getOrder:()=>dispatch??last,
   },dbg:()=>({`,
@@ -46,6 +56,7 @@ function load(path) {
   return out;
 }
 const { T } = (mods["../spoken"] = load("spoken"));
+mods["./valleyRoutes"] = load("games/valleyRoutes");
 const { patrol } = load("games/valley");
 function setup(level = 1, radio = true) {
   let count = 0;
@@ -229,7 +240,8 @@ test("a low run stops against the ridge until the player climbs", () => {
   for (let i = 1; i <= 10; i++) {
     const { f, d, tick, c } = setup(i);
     f.protect();
-    const x = d().base + 530;
+    const x = d().base + mods["./valleyRoutes"].valleyRoutes[i - 1].summit[0] -
+      mods["./valleyRoutes"].valleyRoutes[i - 1].summit[1] + 30;
     f.aim(x, f.land(x) - 25);
     f.fly(1, 1);
     tick(75);
@@ -357,4 +369,77 @@ test("matching pod pays once, decoy releases five, neither grades a word", () =>
     assert.equal(f.raiders.filter((a) => a.swarm).length, good ? 0 : 5);
     assert.equal(c.progress + c.wrong, 0);
   }
+});
+
+test("a warning locks the hunter to a pass before it brakes for a counterattack", () => {
+  const { f, c, d } = setup(5);
+  const { a } = f.finalRescue();
+  const origin = d().base;
+  a.x = origin - 495;
+  a.y = 480;
+  f.aim(origin, 465);
+  f.attack(a, 1.07);
+  assert.equal(a.dive, 1);
+  assert(!a.dead);
+  f.attack(a, 0.15);
+  const lockedX = a.x, lockedY = a.y;
+  f.aim(origin - 330, 680);
+  f.attack(a, 0.69);
+  assert.equal(a.x, lockedX);
+  assert.equal(a.y, lockedY);
+  f.attack(a, 0.32);
+  assert(a.x > lockedX + 120 && a.y === lockedY);
+  const moved = a.x;
+  a.phase = 2.82;
+  f.attack(a, .2);
+  assert.equal(a.x - moved, 11);
+  assert.equal(c.progress, 5);
+  assert.equal(c.wrong, 0);
+});
+
+test("the last grounded traveler is picked up and docked through hunter pressure", () => {
+  for (const speed of [.65, .8, 1, 1.25]) {
+    const { s, c, f, tick, d } = setup(5);
+    c.speed = speed;
+    const { p } = f.finalRescue();
+    for (let i = 0; i < 280 && !c.over && c.progress < c.goal; i++) {
+      s.solve();
+      tick(8);
+    }
+    assert.equal(p.status, "safe");
+    assert.equal(c.progress, 6);
+    assert.equal(c.wrong, 0);
+    assert(d().saved >= d().needed);
+    assert(c.lives > 0);
+  }
+});
+
+test("correct deliveries unlock ten different relief prizes without changing vocabulary credit", () => {
+  const prizes = new Set();
+  for (let level = 1; level <= 10; level++) {
+    const { c, f, d, tick } = setup(level);
+    f.protect();
+    const p = f.people[0];
+    f.aim(p.x, p.y);
+    tick(1);
+    const dest = d().target;
+    f.dock(1 - dest);
+    tick(1);
+    assert(d().markerTime <= 0 && c.wrong === 1);
+    f.dock(dest);
+    tick(1);
+    const a = d();
+    assert(a.markerTime > 0);
+    prizes.add(a.award);
+    const score = a.score;
+    f.aim(a.markerX, a.markerY);
+    tick(1);
+    assert.equal(d().score, score + 950);
+    assert(d().relieved);
+    tick(3);
+    assert.equal(d().score, score + 950);
+    assert.equal(c.progress, 1);
+    assert.equal(c.wrong, 1);
+  }
+  assert.equal(prizes.size, 10);
 });

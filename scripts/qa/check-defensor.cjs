@@ -194,6 +194,13 @@ async function scenario({ level, mode }) {
       "pickup required",
     );
     snap("charge");
+    if (mode === "relief") {
+      const earned = d();
+      check(earned.markerTime > 0 && !earned.relieved, "relief ring unlocked");
+      go((v) => [v.markerX, v.markerY], () => d().relieved);
+      check(d().score >= earned.score + 950 && c.progress === 1 && !c.wrong, "physical relief ring");
+      snap("relief");
+    }
     if (mode === "rescue") {
       go(
         (v) => [v.charges[0].x, v.charges[0].y],
@@ -221,7 +228,9 @@ async function scenario({ level, mode }) {
     const b = await lib.launch();
     try {
       const p = await b.newPage({
-          viewport: { width: 390, height: 844 },
+          viewport: process.env.WIDE
+            ? {width: 844, height: 390}
+            : {width: 390, height: 844},
           isMobile: true,
           hasTouch: true,
         }),
@@ -235,7 +244,7 @@ async function scenario({ level, mode }) {
         Object.assign(__quest.save(), { stage: 2, gender: "boy" });
       });
       for (const mode of (
-        process.env.MODES || "jump,lift,abduction,rescue,retry"
+        process.env.MODES || "jump,lift,abduction,rescue,retry,relief"
       ).split(",")) {
         for (let level = 1; level <= 10; level++) {
           const { shots, ...result } = await p.evaluate(scenario, {

@@ -10,6 +10,7 @@ import { drawDemas } from "./demasAssault";
 import { drawLeviathan } from "./leviathanAssault";
 import { drawDrain } from "./drainAssault";
 import { drawTyrant } from "./tyrantAssault";
+import { drawRaptor } from "./raptorAssault";
 import type { journey } from "./pilgrimage";
 type Visit = ReturnType<typeof journey>;
 const { sin, cos } = Math;
@@ -91,6 +92,7 @@ export function effigy(v: Visit, sky: string, light: string, night: string) {
   if (v.id === "burbujas" && v.slot >= 150) return drawLeviathan;
   if (v.id === "tuberias" && v.slot >= 150) return drawDrain;
   if (v.id === "comando" && v.slot >= 150) return drawTyrant;
+  if (v.id === "defensor" && v.slot >= 150) return drawRaptor;
   const final = v.slot >= 150,
     shape = outline(v),
     n = final ? v.slot - 150 : v.organ;

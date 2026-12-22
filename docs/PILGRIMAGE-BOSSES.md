@@ -62,7 +62,7 @@ Rayo Violeta | Grieta del Relámpago | Aguijón de la Ira | Join the two live te
 Las Campanas Voladoras | Campanario de Alerta | Búho del Sueño | Slide under the falling light → Hold the beat until the ring closes → Intercept the rebound |  Reach the top twice
 Nave con Módulo | Astillero del Pacto | Cerco de Hierro | Follow the right-angle path → Deliver to the moving green dock → Line up below the shield to fire |  Dock after using the blue light
 Cápsulas de Poder | Grutas de la Carga | Dragón del Fardo | Change lanes to catch gold → Line up below the shield to fire → Fly the core through the moving gate |  Boost from back to front
-Defensor del Valle | Valle de los Cautivos | Raptor de Peregrinos | Ferry gold to the green shore → Line up below the shield to fire → Deliver to the moving green dock |  Rescue low then fly high
+Defensor del Valle | Valle de los Cautivos | Raptor de Peregrinos | Fly a rescue through the high ring → Cross the nets along the firing rail → Dock between diving raptors | Rescue low then fly high
 El Túnel de Palabras | Espiral de la Muerte | Gusano del Abismo | Intercept the orbit → Follow the right-angle path → Intercept the orbit |  Cross the axis twice
 El Ciempiés de Palabras | Setas del Engaño | Oruga de la Culpa | Eat the chain from its head → Line up below the shield to fire → Eat the chain from its head |  Weave through the lower half
 Justa del cielo | Nidos de la Discordia | Jinete de la Envidia | Get under the ledge to leap → Intercept the orbit → Ferry gold to the green shore |  Dive down from above

@@ -12,6 +12,7 @@ import { assault } from "./assault";
 import { oreCart, oreOrders, oreX, oreY } from "./demasAssault";
 import { drainOrders, drainShell, drainShellX, drainShellY } from "./drainAssault";
 import { tyrantOrders } from "./tyrantAssault";
+import { raptorOrders } from "./raptorAssault";
 // The order changes by route. Each row visits all nine outer regions once.
 // Formation, gift and end sequence use separate indices so successive games
 // don't always pair the same guardian with the same ability.
@@ -115,7 +116,8 @@ export function expedition(
     final = level === 10,
     mine = final && id === "gemas",
     sewer = final && id === "tuberias",
-    fort = final && id === "comando";
+    fort = final && id === "comando",
+    rescue = final && id === "defensor";
   const visit = journey(id, route, level),
     { area: biome, gift, moves, boss, place, bonus, power } = visit;
   const seed = 937 * route + position * 239,
@@ -173,12 +175,15 @@ export function expedition(
     fragment = 0,
     portal = 0,
     latch = false;
-  const instruction = () => mine ? oreOrders[phase] : sewer ? drainOrders[phase] : fort ? tyrantOrders[phase] : actions[kind];
+  const instruction = () => mine ? oreOrders[phase] : sewer ? drainOrders[phase] : fort ? tyrantOrders[phase] : rescue ? raptorOrders[phase] : actions[kind];
   const needsLatch = () => (sewer || fort) && phase === 0 && !latch;
   const underPlate = () => Math.min(891, v + 89);
   const switchX = () => ox + (ox < 360 ? -97 : 97);
   const latchX = () => fort ? switchX() : u;
   const latchY = () => fort ? 801 : underPlate();
+  const needsHoop = () => rescue && phase === 0 && carrying && !latch;
+  const hoopX = () => (ox + dockX) / 2;
+  const hoopY = 506;
   let carrying = false,
     dockX = 360,
     dockY = 810,
@@ -524,6 +529,11 @@ export function expedition(
       y += (v - y) * dt * 3;
     }
     mastery?.step(x, y, u, v, dt);
+    if (needsHoop() && Math.hypot(x - hoopX(), y - hoopY) < 42) {
+      latch = true;
+      c.fx.burst(hoopX(), hoopY, "#76ffcc", 31);
+      c.sfx("flip");
+    }
     if (needsLatch() && Math.hypot(x - latchX(), y - latchY()) < 35) {
       latch = true;
       c.fx.burst(latchX(), latchY(), "#8ffff1", 24);
@@ -533,7 +543,7 @@ export function expedition(
       (trait(8) && Math.abs(x - u) < radius + 19 && Math.abs(y - v) < radius) ||
       Math.hypot(x - u, y - v) < radius ||
       (earned && gift === 5 && Math.hypot(720 - x - u, y - v) < radius);
-    if (near && !sheltered && !needsLatch()) {
+    if (near && !sheltered && !needsLatch() && !needsHoop()) {
       if (!carrying && transit()) {
         carrying = true;
         hold = 0;
@@ -693,6 +703,10 @@ export function expedition(
       slab(g, dockX - 34, dockY - 26, 68, 52, "#2b344e", 10);
       line(g, dockX - 21, dockY - 17, dockX + 21, dockY - 17, carrying ? "#94ffcc" : "#865d66", 4);
     }
+    if (rescue && phase === 0 && carrying) {
+      line(g, x, y, hoopX(), hoopY, latch ? "#6bf9cb88" : "#efda9b6e", 4);
+      ring(g, hoopX(), hoopY, 36 + 4 * sin(age * 5), latch ? "#83ffd2" : "#ffe8a2", 4);
+    }
     if (kind === 18 && !fort) {
       line(g, bx, by, u, 770, spark, 5);
       line(g, x, 780, x, 497, "#77f9ed", 4);
@@ -718,10 +732,15 @@ export function expedition(
     if (transit()) {
       const gx = carrying ? u : dockX,
         gy = carrying ? v : dockY;
-      ring(g, gx, gy, 54, "#63ffb5");
-      ring(g, gx, gy, 63, "#c5fff5");
-      if (carrying) line(g, x, y, gx, gy, "#70ffe8a5", 5);
-      else label(g, "↳", gx, gy, 38, "#65ffad");
+      if (needsHoop()) {
+        ring(g, gx, gy, 54, "#806d87");
+        line(g, gx - 26, gy - 22, gx + 26, gy + 22, "#c79ba3", 6);
+      } else {
+        ring(g, gx, gy, 54, "#63ffb5");
+        ring(g, gx, gy, 63, "#c5fff5");
+        if (carrying) line(g, x, y, gx, gy, "#70ffe8a5", 5);
+        else label(g, "↳", gx, gy, 38, "#65ffad");
+      }
     }
     if (kind === 5) {
       oval(g, 720 - u, 1370 - v, 34, 34, "#ac5235");
@@ -844,7 +863,7 @@ export function expedition(
       g,
       done
         ? "¡Victoria!"
-        : carrying
+        : carrying && !needsHoop()
           ? "Return to the green ring"
           : instruction(),
       360,
@@ -884,13 +903,16 @@ export function expedition(
       if (!active) act?.call(scene);
     };
     scene.hint = () => {
-      if (active) aim({ x: needsLatch() ? latchX() : u, y: needsLatch() ? latchY() : v });
+      if (active) aim({
+        x: needsLatch() ? latchX() : needsHoop() ? hoopX() : u,
+        y: needsLatch() ? latchY() : needsHoop() ? hoopY : v,
+      });
       else hint?.call(scene);
     };
     scene.solve = () => {
       if (!active) return solve?.call(scene);
-      target.x = needsLatch() ? latchX() : u;
-      target.y = needsLatch() ? latchY() : v;
+      target.x = needsLatch() ? latchX() : needsHoop() ? hoopX() : u;
+      target.y = needsLatch() ? latchY() : needsHoop() ? hoopY : v;
       return target;
     };
     Object.assign(scene, {
@@ -914,7 +936,7 @@ export function expedition(
         action: instruction(),
         guide: relic.guide,
         moves,
-        ...((sewer || fort) ? { latch } : {}),
+        ...((sewer || fort || rescue) ? { latch, carrying } : {}),
       }),
     });
   }

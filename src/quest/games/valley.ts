@@ -2,11 +2,12 @@ import { horizon } from "./horizons";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import { thumbs, axes } from "./thumbs";
-import type { GameCtx, GameDef, Pt, Round } from "../engine";
+import type { GameCtx, GameDef, Pt, Round, Session } from "../engine";
 import { T } from "../spoken";
 import { clamp } from "../draw";
 import { glass, line, oval, ring, slab, retain, runner, type G } from "./field";
 import { sprite } from "./squadron";
+import { valleyRoutes } from "./valleyRoutes";
 
 export const defensor: GameDef = {
   id: "defensor",
@@ -39,6 +40,7 @@ type Raider = {
   tag?: Round["target"];
   pod?: boolean;
   hunter?: boolean;
+  dive?: number;
   swarm?: boolean;
   mode: "seeking" | "lifting" | "rogue" | "scout";
   passenger: Traveller;
@@ -52,6 +54,12 @@ type Ray = {
   enemy: boolean;
   life: number;
 };
+const hunterCycle = 3.75;
+const hunterAim = 1.15;
+const hunterDive = 2.06;
+const hunterRecover = 2.71;
+const hunterReach = 440;
+
 function text(
   g: G,
   str: string,
@@ -78,8 +86,13 @@ export function patrol(c: GameCtx, radio = false) {
     );
   const wrap = (v: number) => ((v % width) + width) % width;
   const diff = (a: number, b: number) => wrap(a - b + width / 2) - width / 2;
+  const map = valleyRoutes[Math.max(0, Math.min(9, level - 1))];
   const base = width / 2;
-  const hubs = radio ? [base - 383, base + 383] : [base];
+  const hubs = radio ? [base - map.west, base + map.east] : [base];
+  const [bearing, lift, award] = map.relief;
+  let markerX = 0, markerY = 0, markerTime = 0, relieved = false;
+  let reliefFlash = 0, boost = 0, twin = 0;
+  let skyPaint: G | undefined, sky: CanvasGradient;
   let dispatch: Round | undefined,
     lastPort = -1,
     bonus = 0,
@@ -89,11 +102,14 @@ export function patrol(c: GameCtx, radio = false) {
   const destination = () =>
     dispatch ? dispatch.options.indexOf(dispatch.target) : nearest();
   const ridge = (X: number) => {
-    const gap = Math.abs(diff(X, base)),
-      pos = gap < 330 ? 96 + level * 7 : 685 + level * 12;
-    const radius = gap < 330 ? 112 : 190,
-      k = Math.max(0, 1 - Math.abs(gap - pos) / radius);
-    return k * k * (3 - 2 * k) * (gap < 330 ? 65 + 4 * level : 108 + 6 * level);
+    const direction = diff(X, base);
+    const gap = Math.abs(direction);
+    const profile = direction < 0 ? map.westRidge : map.summit;
+    const inside = gap < 330;
+    const pos = inside ? 96 + level * 7 : profile[0];
+    const radius = inside ? 112 : profile[1];
+    const k = Math.max(0, 1 - Math.abs(gap - pos) / radius);
+    return k * k * (3 - 2 * k) * (inside ? 65 + 4 * level : profile[2]);
   };
   const land = (X: number) =>
     791 +
@@ -295,7 +311,8 @@ export function patrol(c: GameCtx, radio = false) {
     }
     score += 120;
     c.sfx("pop");
-    c.fx.burst(sx(a.x), a.y, "#ffb03e", 12);
+    c.fx.burst(sx(a.x), a.y, "#ffb03e", a.hunter ? 44 : 12);
+    if (a.hunter) c.fx.burst(sx(a.x), a.y, "#fff0aa", 24);
     if (a.mode === "lifting") fall(a.passenger);
   }
   function pulse() {
@@ -333,7 +350,8 @@ export function patrol(c: GameCtx, radio = false) {
       }
     c.hurt(360, y);
     respawn = 1.2;
-    c.fx.burst(360, y, "#ff8953", 22);
+    c.fx.burst(360, y, "#ff8953", 54);
+    c.fx.burst(360, y, "#ffdf95", 24);
   }
   function fly(dx: number, dy: number) {
     aimX = clamp(dx, -1, 1);
@@ -356,7 +374,7 @@ export function patrol(c: GameCtx, radio = false) {
     if (dx || dy) {
       fly(dx, dy);
     }
-    vx += (aimX * 392 - vx) * Math.min(1, dt * 8);
+    vx += (aimX * (boost > 0 ? 501 : 392) - vx) * Math.min(1, dt * 8);
     vy += (aimY * 342 - vy) * Math.min(1, dt * 12);
     if (dx || dy) aimX = aimY = 0;
     const step = wrap(x + vx * dt),
@@ -380,7 +398,30 @@ export function patrol(c: GameCtx, radio = false) {
         enemy: false,
         life: 0.59,
       });
+      if (twin > 0) {
+        rays.push({
+          x: wrap(x + 31 * face),
+          y: y - 25, dx: face * 836, dy: 0, enemy: false, life: 0.59,
+        });
+      }
     }
+  }
+  function hunt(a: Raider, dt: number) {
+    const beat = a.phase % hunterCycle;
+    if (beat >= hunterAim && beat - dt < hunterAim) c.sfx("tick");
+    if (beat >= hunterDive && beat - dt < hunterDive) c.sfx("pop");
+    if (beat < hunterAim) {
+      const gap = diff(x, a.x);
+      a.x = wrap(a.x + clamp(gap, -dt * 262, dt * 262));
+      a.y += clamp(y - a.y, -dt * 116, dt * 116);
+      a.dive = diff(x, a.x) < 0 ? -1 : 1;
+    } else if (beat >= hunterDive) {
+      const speed = beat < hunterRecover ? hunterReach : 55;
+      a.x = wrap(a.x + (a.dive ?? 1) * dt * speed);
+    }
+    // Fix altitude throughout the dive and the recovery so the amber
+    // warning lane matches the collision path.
+    a.y = clamp(a.y, 342, 566);
   }
   function attack(a: Raider, dt: number) {
     a.phase += dt;
@@ -415,26 +456,26 @@ export function patrol(c: GameCtx, radio = false) {
         a.phase = 0;
         c.sfx("bad");
       }
+    } else if (a.hunter) {
+      if (a.phase > 15 && saved >= needed) {
+        a.dead = true;
+        return;
+      }
+      hunt(a, dt);
     } else {
       const gap = diff(x, a.x),
-        speed = a.hunter ? 311 : a.swarm ? 221 : a.mode === "rogue" ? 221 : 136;
+        speed = a.swarm ? 221 : a.mode === "rogue" ? 221 : 136;
       a.x = wrap(a.x + clamp(gap, -speed * dt, speed * dt));
       a.y +=
         clamp(y - a.y, -dt * 87, dt * 87) + Math.sin(a.phase * 3) * dt * 71;
-      if (a.hunter) a.y += Math.sin(a.phase * 8) * dt * 236;
-      // A hunter can match the escort speed forever. Outlasting its pursuit
-      // also clears the wave once the evacuation quota has been met.
-      if (
-        (a.swarm && a.phase > 11) ||
-        (a.hunter && a.phase > 15 && saved >= needed)
-      ) {
+      if (a.swarm && a.phase > 11) {
         a.dead = true;
         return;
       }
       a.y = clamp(a.y, 326, land(a.x) - 60);
     }
     const gap = diff(x, a.x);
-    if (a.cool <= 0 && Math.abs(gap) < 342) {
+    if (a.cool <= 0 && Math.abs(gap) < 342 && (!a.hunter || a.phase % hunterCycle >= hunterRecover)) {
       const angle = Math.atan2(y - a.y, gap);
       a.cool = a.hunter ? 1.4 : 3.8 - level * 0.13;
       rays.push({
@@ -458,6 +499,32 @@ export function patrol(c: GameCtx, radio = false) {
   function keepCharge(q: { age: number }) {
     return q.age < 12;
   }
+  function relief() {
+    markerTime = 0;
+    reliefFlash = 1.8;
+    relieved = true;
+    score += 950;
+    switch (level) {
+      case 1: c.extraCoins += 4; break;
+      case 2: shield = 2; break;
+      case 3: recharge = 0; break;
+      case 4: burst = Math.min(3, burst + 1); break;
+      case 5: deadline += 20; break;
+      case 6: inv = Math.max(inv, 8); break;
+      case 7: boost = 10; break;
+      case 8: twin = 10; break;
+      case 9: sweep(); break;
+      case 10:
+        if (c.lives < ((c as Session).maxLives ?? 3)) {
+          c.lives++;
+          (c as Session).pushHud?.();
+        } else shield = 2;
+        break;
+    }
+    c.sfx("good");
+    c.fx.burst(360, y, "#8dfff4", 58);
+    c.fx.burst(360, y, "#ffe79b", 29);
+  }
   function tick(dt: number) {
     if (c.over) return;
     dt *= c.speed;
@@ -467,6 +534,12 @@ export function patrol(c: GameCtx, radio = false) {
     fire -= dt;
     flash -= dt;
     bump -= dt;
+    boost -= dt;
+    twin -= dt;
+    reliefFlash -= dt;
+    markerTime -= dt;
+    if (markerTime > 0 && !win && respawn <= 0 &&
+        Math.hypot(diff(markerX, x), markerY - y) < 49) relief();
     if (rejected >= 0 && Math.abs(diff(hubs[rejected], x)) > 114) rejected = -1;
     for (const q of charges) {
       q.age += dt;
@@ -669,6 +742,11 @@ export function patrol(c: GameCtx, radio = false) {
         alarm = 0;
         if (radio) {
           announce(wrap(pad + (i === 0 ? 137 : -137)));
+          if (!relieved && markerTime <= 0) {
+            markerX = wrap(pad + bearing * 228);
+            markerY = Math.max(364, land(markerX) - lift);
+            markerTime = 9.8;
+          }
         } else burst = Math.min(3, burst + 1);
         c.sfx("good");
       }
@@ -699,10 +777,13 @@ export function patrol(c: GameCtx, radio = false) {
   }
   function paint(g: G) {
     if (!ship) ship = sprite(0);
-    const sky = g.createLinearGradient(0, 225, 0, 880);
-    sky.addColorStop(0, "#14163a");
-    sky.addColorStop(0.52, "#744578");
-    sky.addColorStop(1, "#ffac69");
+    if (skyPaint !== g) {
+      skyPaint = g;
+      sky = g.createLinearGradient(0, 225, 0, 880);
+      sky.addColorStop(0, map.sky[0]);
+      sky.addColorStop(0.52, map.sky[1]);
+      sky.addColorStop(1, map.sky[2]);
+    }
     g.fillStyle = sky;
     g.fillRect(0, 0, 720, 1000);
     horizon(g, c);
@@ -720,7 +801,7 @@ export function patrol(c: GameCtx, radio = false) {
     g.save();
     g.scale(1 / view, 1);
     g.translate(margin, 0);
-    oval(g, 498, 576, 93, 93, "#ffc284");
+    oval(g, 556 - level * 16, 574 - 8 * level, 110 - 5 * level, 110 - 5 * level, map.sky[2]);
     for (let i = 0; i < 6; i++)
       slab(g, 399, 580 + i * 16, 205, 3 + i, "#df7962", 1);
     for (let j = 0; j < 3; j++) {
@@ -734,7 +815,7 @@ export function patrol(c: GameCtx, radio = false) {
         );
       }
       g.lineTo(720 + margin, 1000);
-      g.fillStyle = ["#6d3963", "#432853", "#241e45"][j];
+      g.fillStyle = map.hills[j];
       g.fill();
     }
     for (let i = -margin; i < 720 + margin; i += 10) {
@@ -759,6 +840,14 @@ export function patrol(c: GameCtx, radio = false) {
             hl: +(c.hintOn && i === destination()),
           });
       } else if (bonus > 0 && i === lastPort) ring(g, X, Y - 30, 53, "#8affe8");
+    }
+    if (markerTime > 0) {
+      const X = sx(markerX);
+      const flutter = 6 * Math.sin(time * 5);
+      ring(g, X, markerY, 37 + flutter, "#ffe39d");
+      slab(g, X - 29, markerY - 14, 58, 31, "#276561", 6);
+      line(g, X - 16, markerY, X + 16, markerY, "#d0ffdf", 6);
+      line(g, X, markerY - 11, X, markerY + 11, "#d0ffdf", 6);
     }
     for (const q of charges) {
       const X = sx(q.x),
@@ -834,7 +923,20 @@ export function patrol(c: GameCtx, radio = false) {
           line(g, X + k * 18, Y, X + k * 57, Y - 36, "#ff315b", 10);
           line(g, X + k * 57, Y - 36, X + k * 42, Y + 24, "#ffbb69", 5);
         }
-        ring(g, X, Y, 49 + 6 * Math.sin(time * 11), "#ff3046");
+        const beat = a.phase % hunterCycle;
+        const facing = a.dive ?? 1;
+        if (beat >= hunterAim && beat < hunterDive) {
+          const length = (hunterRecover - hunterDive) * hunterReach;
+          const end = X + length * facing;
+          line(g, X, Y, end, Y, "#ff986e7e", 15);
+          line(g, end, Y, end - facing * 20, Y - 13, "#ffe1a2", 5);
+          line(g, end, Y, end - facing * 20, Y + 13, "#ffe1a2", 5);
+        } else if (beat >= hunterDive && beat < hunterRecover) {
+          line(g, X - facing * 84, Y, X, Y, "#ff654ad9", 16);
+        }
+        ring(g, X, Y, 49 + 6 * Math.sin(time * 11), beat >= hunterRecover ? "#d1f1ff" : "#ff3046");
+        for (let k = 0; k < (a.hp ?? 0); k++)
+          slab(g, X - 24 + k * 17, Y + 22, 14, 6, "#ffce87", 2);
       }
       if (a.mode === "rogue") {
         for (let j = -1; j <= 1; j += 2) {
@@ -951,7 +1053,7 @@ export function patrol(c: GameCtx, radio = false) {
         "#89ffe2",
       );
     for (const p of people)
-      if (["ground", "fall", "lifted"].includes(p.status))
+      if (p.status === "ground" || p.status === "fall" || p.status === "lifted")
         oval(g, radar(p.x), 273, 6, 6, "#ffe46b");
     for (const q of charges)
       ring(
@@ -969,7 +1071,9 @@ export function patrol(c: GameCtx, radio = false) {
     }
     for (const p of people)
       if (p.chute) ring(g, radar(p.x), 273, 11, "#65fff1");
+    if (markerTime > 0) ring(g, radar(markerX), 260, 12, "#ffdc79");
     line(g, 360, 232, 360, 283, "#fff", 4);
+    text(g, reliefFlash > 0 ? award : map.name, 360, 302, 18, "#ffe4ac");
     slab(g, 0, 888, 720, 112, "#111732");
     if (dispatch) {
       for (let i = 0; i < dispatch.options.length; i++) {
@@ -1035,15 +1139,21 @@ export function patrol(c: GameCtx, radio = false) {
     if (respawn > 0 || win) return;
     let X = hubs[destination()],
       Y = land(X) - 60;
-    const faller = !onBoard() && people.find((p) => p.status === "fall");
-    const a = raiders.find((a) => a.mode === "lifting") ?? raiders[0];
-    const person = people.find((p) => p.status === "ground");
+    const aboard = !!onBoard();
+    const faller = !aboard && people.find((p) => p.status === "fall");
+    const person = !aboard && people.find((p) => p.status === "ground");
+    // Finish a pickup with a hunter in pursuit. Only a real abduction
+    // can take priority over a traveler who is already on the ground.
+    const a = raiders.find((a) => a.mode === "lifting") ??
+      (saved < needed && (aboard || person)
+        ? raiders.find((a) => a.mode === "seeking" && !aboard)
+        : raiders[0]);
     if (faller) {
       X = faller.x;
       Y = faller.y + 26;
     } else if (
       a &&
-      (!Number(!!onBoard()) ||
+      (!aboard ||
         a.mode === "lifting" ||
         Math.abs(diff(a.x, x)) < 164)
     ) {
@@ -1059,10 +1169,10 @@ export function patrol(c: GameCtx, radio = false) {
         pulse();
         return;
       }
-    } else if (!Number(!!onBoard()) && person) {
+    } else if (!aboard && person) {
       X = person.x;
       Y = person.y;
-    } else if (!Number(!!onBoard()) && a) {
+    } else if (!aboard && a) {
       X = a.x;
       Y = a.y;
     }
@@ -1113,6 +1223,7 @@ export function patrol(c: GameCtx, radio = false) {
     },
     dbg: () => ({
       charges,
+      route: map.name, markerX, markerY, markerTime, relieved, award, boost, twin,
       released,
       recovered,
       podsSaved,

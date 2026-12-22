@@ -477,8 +477,8 @@ Ten territories now have twenty maze layouts with different corridor cuts, bypas
 | 320 | 4 | Partial | Pulso waits for the recording to end and a minimum 1.85 seconds. A visible charge becomes available after 4.85 seconds even if playback stalls. Fly through the ring and spend one sweep. The separate surge remains available. |
 | 320 | 5 | Core found | Salto offers two destinations. Steer with the announced side to avoid an unsafe landing. Browser steering exercised across all ten levels. The random damage chance applies to an unsafe jump. |
 | 320 | 6 | Core found | Matching the active word ID pays 450 points and one coin once. A decoy releases five swarmers. Neither grades the shelter word. A pulse disarms pods. |
-| 320 | 7 | Core found | After 23 seconds of pressure a hunter can join even after the last launch while combat continues. Delivery resets the timer. After quota it can be outlasted. The radar marks pursuit and rescue opportunities. |
-| 320 | 8 | Partial | Low flight stalls against steep slopes until the pilot climbs. The first two waves show pictures, then written Spanish replaces them. Ridge tests cover ten levels and campaign runs cross the wave boundary. |
+| 320 | 7 | Core found | After 23 seconds of pressure a hunter can join even after the last launch. It locks a marked path, dives through it and slows after the pass. Delivery resets the timer. After quota it can be outlasted. The radar marks pursuit and rescue opportunities. |
+| 320 | 8 | Partial | Ten valleys vary their high passes, slopes and shelter positions. Low flight stalls against a steep slope until the pilot climbs. The first two waves show pictures, then written Spanish replaces them. The first correct landing also opens a marked flight ring for the valley's relief reward. |
 
 ## Deletrea la Palabra · `deletrea`
 

@@ -2055,3 +2055,19 @@ The 23 physics checks and 224 direct browser scenarios passed, including retry, 
 The collection sweep completed 1,142 of 1,144 attempts on its first pass. Deletrea level ten ran out of hearts in the final phase after 16/16 words. Defensor level five ran out at 5/6 before its guardian. The matching isolated touch replays cleared both levels. Keep both initial losses in the regression record. All Comando attempts cleared their Spanish goals and the full final encounter, including the final level-ten checks in portrait and landscape.
 
 The fresh bot finished 7/7 with three hearts in 73 seconds and reported no page errors.
+
+### Defensor del Valle · pursuit recovery and the high rescue route
+
+The desktop level-five loss reproduced at seed 17517. The trace showed five successful deliveries, one lost traveler and one reachable traveler on the ground. A hunter matched the test pilot's speed indefinitely while the pilot tried to line up a shot. The deadline spent the remaining hearts. The first regression sample with seed 1597 did not reproduce its earlier touch loss.
+
+The hunter now marks a lane, dives along the committed path at a fixed altitude and slows before tracking again. Telegraphs and impacts have separate effects. The test pilot gives priority to a reachable traveler and can still intercept an abduction. The rescue deadline, wrong-shelter penalty and carried word remain in play. A hunter can hit the ship during its dive and burst apart when destroyed.
+
+Ten valleys now vary both shelter positions, ridge geometry, colors and the height and direction of a relief ring. Correctly deliver a traveler, then fly through the marked ring to claim the local power. Rewards include armor, time, a faster ship, paired shots and an aerial pulse. The original Pulso charge and Salto controls retain their separate jobs. Every collectible and hazard remains outside vocabulary grading. No new spoken lines.
+
+The level-ten Raptor of Pilgrims launches two crossing fliers, drops three nets down the firing rail and sends diving guards behind the moving dock. Carrying the first rescue through the high ring is required to dock. Direct browser maneuvers left the boss's health intact when the ring was skipped. Flying through the ring enabled the docking strike. Both routes preserved the six earned Spanish credits.
+
+The 13 isolated checks include 100 mixed campaigns, the final rescue with a hunter on four speeds, and the ten relief rewards. All 32 matched level-five stress runs cleared after the change. The previous build cleared 31 of those runs. Both browsers passed all 180 direct-input scenarios across the ten levels, with 60 of those in landscape. Before-and-after captures cover the ten openings. The exported preview opened all 550 core levels in each browser and preserved 110 live sessions through rotation. Chromium accepted simultaneous steering and Salto, and canceling the contacts released steering. WebKit accepted Salto after rotation. Physical phone acceptance, microphone recognition and human pronunciation remain open.
+
+The complete regression passed 1,144 first attempts across 55 games and 572 levels. Defensor reached the full Spanish goal on all 20 focused desktop and touch runs. The standalone export matched all 2,169 required clips. Real desktop and phone-sized browser inputs played the exact shelter recording and Pulso at 1280, 390 and 844 pixels. The two sampled recordings did not overlap at any width.
+
+The fresh bot finished 3/3 with three hearts in 81 seconds and reported no page errors. The final preview marks the landing dock as locked until the carrier clears the high ring.
