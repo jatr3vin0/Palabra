@@ -1,6 +1,6 @@
 import {RunBoard} from "./games/RunBoard";
 import {runOf,launchRemix,type Summary} from "./games/caravan";
-import { replayGamePrompt } from "./games/coach";
+import { replayGamePrompt, speakGameResult } from "./games/coach";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { DH, DW, Engine, Session, type Dir, type Hud, type Prompt, type Result } from "./engine";
 import { TitleScene } from "./hub";
@@ -199,12 +199,14 @@ export function QuestApp(): ReactNode {
           const ms = (s.mstars ??= {});
           ms[m.id] = Math.max(ms[m.id] ?? 0, r.stars);
           if (m.official) {
-            if (r.win) { const ex = (s.exams ??= []); if (!ex.includes(m.exam!)) { ex.push(m.exam!); s.coins += 50; } commit(); say(T.examPass); } else { commit(); say(T.examFail); }
+            if (r.win) { const ex = (s.exams ??= []); if (!ex.includes(m.exam!)) { ex.push(m.exam!); s.coins += 50; } }
+            commit();
+            speakGameResult(e.session, r.win ? T.examPass : T.examFail, true);
             return;
           }
           commit();
         }
-        say(pendingSay || (r.win ? winLine(r.coins) : T.lose));
+        speakGameResult(e.session, pendingSay || (r.win ? winLine(r.coins) : T.lose), true);
       },
     }, focusRef.current, level);
     const run=runOf(launched);
@@ -325,7 +327,12 @@ export function QuestApp(): ReactNode {
   const resumeRun=()=>{delete document.body.dataset.palHelp;setLeaving("")};
 
   return (
-    <div ref={box} onClick={(e) => { const t = sayTarget(e.target); if (t) say(t); }} className="fixed inset-0 flex items-center justify-center overflow-hidden bg-gradient-to-b from-sky-900 via-indigo-900 to-slate-900 select-none touch-none">
+    <div ref={box} onClick={(e) => {
+      const t = sayTarget(e.target);
+      if (!t) return;
+      if (screen === "result") speakGameResult(eng.current?.session, t);
+      else say(t);
+    }} className="fixed inset-0 flex items-center justify-center overflow-hidden bg-gradient-to-b from-sky-900 via-indigo-900 to-slate-900 select-none touch-none">
       <div style={{ width: DW * scale, height: DH * scale }} className="relative">
         <div style={{ width: DW, height: DH, transform: `scale(${scale})`, transformOrigin: "0 0" }} className="absolute left-0 top-0 overflow-hidden rounded-[28px] bg-black shadow-2xl">
           <canvas ref={cv} style={{ width: DW, height: DH, display: "block", touchAction: "none" }} />
@@ -465,7 +472,10 @@ export function QuestApp(): ReactNode {
                 <div className="mt-3 text-[22px] font-bold text-slate-500">Palabras que practicaste:</div>
                 <div className="mt-1 flex max-h-[200px] flex-wrap justify-center gap-2 overflow-y-auto">
                   {result.practiced.map((w) => (
-                    <button key={w.id} onClick={() => say(w.es)} className={`pointer-events-auto rounded-2xl px-3 py-1 text-[22px] font-bold shadow ${w.wrong ? "bg-orange-100 text-orange-800" : "bg-emerald-100 text-emerald-800"}`}>
+                    <button key={w.id} onClick={(event) => {
+                      event.stopPropagation();
+                      speakGameResult(eng.current?.session, w.es);
+                    }} className={`pointer-events-auto rounded-2xl px-3 py-1 text-[22px] font-bold shadow ${w.wrong ? "bg-orange-100 text-orange-800" : "bg-emerald-100 text-emerald-800"}`}>
                       <Pic e={w.emoji} px={22} /> {w.es}{S().immersion < 2 ? <span data-en className="ml-1 text-[16px] font-medium opacity-70">{w.en}</span> : null}
                     </button>
                   ))}

@@ -568,3 +568,5 @@ A canceled touch now clears the pending action in six native missions and five f
 Regular guardian warnings now show the full width of the coming volley. The live shot outline shows its current contact edge. See the [guardian lane and collision review](REVIEW-A-GAMES-REPORT.md#regular-guardian-danger-lanes).
 
 Both ways of replaying an arcade prompt now use the game's radio. Repeated taps queue one replay and a queued word expires when play moves on. See the [prompt replay review](REVIEW-A-GAMES-REPORT.md#prompt-replay-through-the-game-radio).
+
+Mission results keep the game's radio through the end of the result announcement and practiced-word playback. The downloadable build includes the existing result recordings. See the [results narration review](REVIEW-A-GAMES-REPORT.md#narration-on-the-results-screen).

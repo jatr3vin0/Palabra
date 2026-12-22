@@ -102,6 +102,11 @@ async function check(browser, type, mode) {
           window.finishReplayFixture();
           return c.round(2, { mode: "w2e", from: words.slice(2) }).target.es;
         };
+        window.showReplayResult = (withWord) => {
+          if (withWord) window.finishReplayFixture();
+          c.end(false);
+          c.tick(0.65);
+        };
         window.replayFromScene = () => {
           for (let i = 0; i < 110; i++) {
             c.tick(1 / 60);
@@ -119,6 +124,33 @@ async function check(browser, type, mode) {
     if (fallback) await page.waitForFunction(identity =>
       speechTrace.some(e => e.kind === "backup-playing" && e.identity === identity), identity);
     else await page.waitForFunction(a => speechTrace.some(e => e.kind === "start" && e.hash === a), a);
+    if (mode === "result" || mode === "result-word") {
+      const word = mode === "result-word";
+      await page.evaluate(word => showReplayResult(word), word);
+      await page.getByText("Palabras que practicaste:", { exact: true }).waitFor();
+      if (word) await page.getByRole("button", { name: new RegExp(first) }).click();
+      const result = hash("¡Casi! Inténtalo otra vez.");
+      const expected = word ? [a, result, a] : [a, result];
+      try {
+        await page.waitForFunction(({ a, result, count }) =>
+          speechTrace.filter(e => e.kind === "end" && (e.hash === a || e.hash === result)).length >= count,
+        { a, result, count: expected.length }, { timeout: 7500 });
+      } catch (error) {
+        if (error.name !== "TimeoutError") throw error;
+      }
+      const events = (await page.evaluate(() => speechTrace)).filter(
+        e => e.kind === "backup" || e.hash === a || e.hash === result);
+      const starts = events.filter(e => e.kind === "start");
+      const ends = events.filter(e => e.kind === "end");
+      const pass = !events.some(e => e.kind === "backup") &&
+        JSON.stringify(starts.map(e => e.hash)) === JSON.stringify(expected) &&
+        ends.length === expected.length && starts.every((e, i) =>
+          ends.some(done => done.id === e.id && done.time >= e.until - .03) &&
+          (i === 0 || e.time >= starts[i - 1].until - .03));
+      assert.deepEqual(faults, []);
+      console.log(JSON.stringify({ browser: type.name(), mode, first, events, pass }));
+      return pass;
+    }
     const speaker = page.getByRole("button", { name: "Escuchar", exact: true });
     if (mode === "text") await speaker.locator("..").getByText(first, { exact: true }).click();
     else if (mode === "direct-solved") await page.evaluate(() => replayFromScene());
@@ -172,7 +204,7 @@ async function check(browser, type, mode) {
 }
 (async () => {
   const modes = process.argv.length > 2 ? process.argv.slice(2) :
-    ["button", "text", "stale", "repeat", "solved", "direct-solved", "backup"];
+    ["button", "text", "stale", "repeat", "solved", "direct-solved", "backup", "result", "result-word"];
   let failed = 0;
   for (const type of [chromium, webkit]) {
     const browser = await type.launch();

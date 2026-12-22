@@ -3195,3 +3195,15 @@ The Escuchar button and a tap on the Spanish prompt now use the same radio as th
 The static build passed and the source TypeScript filter was empty. All 1,144 campaign runs across 55 games and 572 stages cleared at full Spanish credit. The standalone archive matched all 2,169 required recordings. No spoken text changed. Physical iPhone controls, live recognition and native-speaker listening remain open.
 
 Seven playback cases passed in desktop Chromium and landscape WebKit in both the static site and standalone preview. Both controls finish a recording before starting its replay. Rapid taps coalesce, and queued calls for a solved or replaced word expire. The backup player passed the same sequential playback check when decoding failed. Ten targeted vocabulary cases per build and four restart cases also passed.
+
+### Narration on the results screen
+
+A completed mission queues its win, loss, treasure or exam announcement on the same radio as the last active game cue. The active recording plays to its end. Pending gameplay calls are cleared when results open. A tap on a practiced word queues a single playback behind the announcement. Leaving the run destroys its radio and queued calls.
+
+The previous build started a separate media player for the loss announcement before the last vocabulary recording ended. The four baseline cases reproduced the separate playback in desktop Chromium and phone-sized landscape WebKit. The tests measure the recorded audio start and end times.
+
+The downloadable preview embeds the 113 existing result recordings that were absent from its recording catalog. The loss, prize, exam and the generated range of win lines were checked against the static build files. All 2,169 previously checked narrator clips remain byte-identical to the build. No spoken text changed.
+
+The static build passed with the missing-voice allowance and the source TypeScript filter was empty. All 1,144 campaign runs across 55 games and 572 stages cleared at full Spanish credit. Native-speaker listening and physical iPhone checks remain open.
+
+Both result cases passed in the static site and the downloadable preview in both browsers. The downloadable preview also passed the 14 prompt replay and backup playback cases. The trace confirmed the vocabulary clip, loss announcement and tapped review word each ended without overlapping the next recording.

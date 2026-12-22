@@ -19,6 +19,7 @@ type Wave = { x: number; y: number; age: number; tone: Tone };
 type Card = { message: string; tone: Tone; left: number; missed?: Round["target"]["id"] };
 type Coach = {
   replay?: (text: string) => void;
+  review?: (text: string, announce: boolean) => void;
   firstLook?: Round;
   chain: number;
   prize?: { name: string; age: number; at: number; compact?: boolean };
@@ -36,6 +37,11 @@ export function replayGamePrompt(c: GameCtx, text: string) {
   const replay = states.get(c)?.replay;
   if (replay) replay(text);
   else c.say(text);
+}
+export function speakGameResult(c: GameCtx | null | undefined, text: string, announce = false) {
+  const review = c && states.get(c)?.review;
+  if (review) review(text, announce);
+  else speakSpanish(text);
 }
 export function secondsUntil(c: GameCtx, courseSeconds: number, sceneSpeed = c.speed) {
   return courseSeconds / (sceneSpeed * (states.get(c)?.nativeRate ?? 1));
@@ -336,6 +342,12 @@ export function guided<S extends PanelScene>(
     id === "burbujas" ? T.jumpAgain : undefined,
     id === "frases" ? c : undefined,
   );
+  s.review = (text, announce) => {
+    if (announce) {
+      radio.clearPending();
+      radio.reward(text, () => {});
+    } else radio.send(text);
+  };
   let current: Round | undefined,
     spokenRound: Round | undefined,
     calling = false,
