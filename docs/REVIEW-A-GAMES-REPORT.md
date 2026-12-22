@@ -1931,4 +1931,27 @@ The tower now deals a three-gem stack in the cover's color. The player still has
 
 All 17 model checks passed, including mismatched covers and thawing ice. In the before-and-after standalone probe, the same drop grew the old lane to five jewels and cleared the updated lane down to the buried prize. The drop earned zero language credit. All 120 follow-up tower replays cleared, and the collection sweep passed all 1,144 campaigns across 55 games and 572 levels. These runs use simulated timing and game-supplied solvers. Physical phone and human listening checks remain open.
 
-The two browser engines passed 500 focused input and alternate-mode cases. The exported arcade opened the 550 core levels in both browsers and kept all 110 rotation sessions active. Live playback at levels one, five and ten played six recorded color calls in order in each browser, with no overlap between those calls. The standalone audio inventory matched all 2,169 required files. Boss collision and roster checks passed. The fresh bot finished 10/10 with three hearts in 35 seconds and reported no page errors. Columnas still uses the shared encounter controls for its final guardian and the base gem-well geometry across the campaign.
+The two browser engines passed 500 focused input and alternate-mode cases. The exported arcade opened the 550 core levels in both browsers and kept all 110 rotation sessions active. Live playback at levels one, five and ten played six recorded color calls in order in each browser, with no overlap between those calls. The standalone audio inventory matched all 2,169 required files. Boss collision and roster checks passed. The fresh bot finished 10/10 with three hearts in 35 seconds and reported no page errors.
+
+### Columnas de Gemas · ten chambers and the Idol of Greed
+
+The falling-gem puzzle's decisions come from rotating a mixed stack, making lines across different heights and using gravity to set up cascades. The previous campaign changed speed, heights and some hazards, but used a formula to color each opening. It gave no local reward for steering a charged piece to a specific column. The final idol used a shared attack generator.
+
+| Level | Chamber challenge | Reward for a charged match in the lit lane |
+| --- | --- | --- |
+| 1 | Open salt terrace with three separated pairs | Four coins |
+| 2 | Split river banks with a tide that arrives early | Drain and delay the river |
+| 3 | Frozen ledges around a pair of taller open lanes | Thaw the well |
+| 4 | Two fast fuses buried in the center stacks | Add eight seconds to live fuses |
+| 5 | Two open storm shafts between staggered stacks | Wild gem |
+| 6 | Twin stone banks with low middle lanes and an early tide | Fill the Super meter |
+| 7 | Offset picture gems that can match by image across hues | Teleport jump |
+| 8 | An ice fissure with alternating tall and short landings | Eleven seconds of slow fall |
+| 9 | Distant fuses and masonry around the central opening | Blast on the next drop |
+| 10 | Five buried prisms and a rising floor | Absorb one floor rise |
+
+An incorrect charge takes one heart and keeps the same word. A correct charge prepares the perk. The actual gem match claims it once. The existing alternate modes and language quota still apply. No new spoken lines.
+
+At level ten the idol's three moving pillars drop stacks into alternating lanes, then close two press jaws around a marked opening, then run three staggered rows across the playfield with a different hole in each. The same coordinates drive warning art and collision. The shared touch and keyboard controls still apply. In both browsers a player in the first falling lane took one hit and a player in the adjacent lane took none. The hit kept 18/18 language credits and zero wrong grades. Later phases passed targeted collision checks and full campaign play. Physical phone acceptance and human listening remain open.
+
+All 1,144 campaigns cleared across 55 games and 572 levels. The forty additional Columnas campaigns covered all ten levels twice per browser, including landscape WebKit. The two browsers passed 520 interaction cases and twenty additional favor checks. Those checked the one-time payout, wrong-word recovery, mineral effects and the shield absorbing a floor. Color playback passed six live sequences with no overlap. The preview opened all 550 core levels in both browsers, preserved 110 rotation sessions and contained all 2,169 required recordings. The fresh bot finished 10/10 with three hearts in 34 seconds and reported no page errors.

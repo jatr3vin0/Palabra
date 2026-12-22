@@ -7,6 +7,7 @@ import { colossusAssault } from "./colossusAssault";
 import { accuserAssault } from "./accuserAssault";
 import { cometAssault } from "./cometAssault";
 import { falseLightAssault } from "./falseLightAssault";
+import { idolAssault } from "./idolAssault";
 const { sin, cos } = Math;
 // Telegraph, live time, recovery and radius. Longer casts trade distance
 // for warning instead of simply punishing the same reaction time.
@@ -31,6 +32,7 @@ export function assault(visit: ReturnType<typeof journey>) {
   if (visit.id === "escuadron" && visit.slot >= 150) return accuserAssault();
   if (visit.id === "meteoros" && visit.slot >= 150) return cometAssault();
   if (visit.id === "neon" && visit.slot >= 150) return falseLightAssault();
+  if (visit.id === "columnas" && visit.slot >= 150) return idolAssault();
   const path = outline(visit),
     final = visit.slot >= 150;
   const face = final ? visit.slot - 150 : visit.family,

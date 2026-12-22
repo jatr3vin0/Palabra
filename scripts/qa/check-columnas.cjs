@@ -126,7 +126,64 @@ async function scenario({ level, mode }) {
   function seed(lane, ...keys) {
     d().board[lane].push(...keys.map((k) => ({ k })));
   }
-  if (mode === "memory") {
+  if (mode === "chamber") {
+    const recipes = [
+      [2,0,2,0,2,0],[3,2,0,0,2,3],[2,1,3,3,1,2],[2,2,3,3,2,2],[3,0,3,3,0,3],
+      [4,2,1,1,2,4],[3,2,4,3,3,3],[4,1,4,2,1,4],[4,3,2,3,3,4],[4,4,4,4,4,0],
+    ];
+    check(a.board.every((col,i) => col.length === recipes[level-1][i]), "chamber opening");
+    const opening = a.board.flat();
+    if (level === 3 || level === 8) check(opening.some(j => j.ice), "ice surfaces");
+    if (level === 4 || level === 9) check(opening.some(j => j.fuse), "timed fuses");
+    if (level === 6 || level === 9) check(opening.some(j => j.rock), "stone revetments");
+    if (level === 7) check(opening.filter(j => j.word).length === 5, "picture mirrors");
+    snap("chamber");
+    const match = (features = false, repeat = false) => {
+      empty();
+      const other = (a.ward + 2) % 6;
+      if (features && level === 3) d().board[other].push({ k: 0, ice: true });
+      if (features && level === 4) d().board[other].push({ k: 1, fuse: 9 });
+      if (repeat && level === 9) d().board[other].push({ k: 2 });
+      d().piece.splice(0,d().piece.length,{ k:2 },{ k:2 },{ k:2 });
+      for (let j=0; d().x !== a.ward && j<6; j++)
+        tap(d().x < a.ward ? 504 : 72,837);
+      check(d().x === a.ward, "crest within reach");
+      drop();
+    };
+    match();
+    check(!d().favor && c.progress === 0, "plain match gives no favor");
+    const charge = d();
+    tap(charge.answer ? 94 : 626,610);
+    check(c.lives === l-1 && !d().favor && d().targetWord === charge.targetWord, "wrong charge keeps order");
+    tick(95);
+    tap(charge.answer ? 626 : 94,610);
+    check(c.progress === 1 && !d().favor, "correct charge still needs a physical match");
+    const before = c.extraCoins;
+    match(true);
+    check(d().favor && c.progress === 1 && c.extraCoins === before + (level===1 ? 4 : 1), "matched ward pays");
+    if (level === 3) check(d().board.flat().every(j => !j.ice), "ward melts distant ice");
+    if (level === 4) check(d().board.flat().some(j => j.fuse > 14), "ward extends a distant fuse");
+    if (level === 5) check(d().piece.some(j => j.magic), "rain ward deals a wild gem");
+    if (level === 6) check(d().superCharge === 3, "super ready");
+    if (level === 7) check(d().teleport, "mirrors unlock the jump");
+    if (level === 8) check(d().slow > 8, "extended slowdown");
+    if (level === 10) check(d().prismShield, "floor shield ready");
+    snap("favor");
+    tap(d().answer ? 626 : 94,610);
+    check(c.progress === 2, "second charge accepted");
+    const paid = c.extraCoins;
+    match(false,true);
+    check(c.extraCoins === paid + (level===9 ? 1 : 0) && c.progress === 2, "ward cannot pay twice");
+    if (level === 2) {
+      until(() => d().time >= 4.5, 400);
+      check(d().flood === 0, "ward delays the early river rise");
+    }
+    if (level === 9) check(!d().board.flat().some(j => j.k === 2), "ward blast clears a distant same-color gem");
+    if (level === 10) {
+      until(() => !d().prismShield, 1200);
+      check(d().time >= 14 && d().steps === 0 && d().forced === 0, "ward absorbs one rising floor");
+    }
+  } else if (mode === "memory") {
     empty();
     const other = (hue + 1) % 5;
     seed(2, other);
@@ -510,7 +567,7 @@ async function scenario({ level, mode }) {
       });
       for (const mode of (
         process.env.MODES ||
-        "charge,hold,cycles,drag,exact,rival,clock,tower,rain,rescue,fail,tide,ghost,blast,triple,quad,gold,power,floor,fuse,deceiver,match,flash,small,memory"
+        "charge,hold,cycles,drag,exact,rival,clock,tower,rain,rescue,fail,tide,ghost,blast,triple,quad,gold,power,floor,fuse,deceiver,match,flash,small,memory,chamber"
       ).split(",")) {
         for (let level = 1; level <= 10; level++) {
           const { shots, ...result } = await p.evaluate(scenario, {

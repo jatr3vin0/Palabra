@@ -5,6 +5,7 @@ import { stageIndex, onSurge } from "./review";
 import { onInterrupt } from "./interrupt";
 import { setPiece } from "./scenery";
 import { horizon } from "./horizons";
+import { chambers } from "./columnasChambers";
 import { txt, rr, card } from "../draw";
 import {
   W,
@@ -73,7 +74,12 @@ const tones = { size: 20, color: "#fff", stroke: "#0b1229", sw: 5 },
 type Mode = "route" | "clock" | "rival" | "exact" | "tower";
 export function prism(c: GameCtx): Scene {
   const stage = stageIndex(c),
+    chamber = chambers[stage],
     scene = setPiece("columnas");
+  const wardArmedInk = chamber.ink + "36",
+    wardIdleInk = chamber.ink + "15",
+    wardArmedText = "Combina en la luz · " + chamber.favor,
+    wardIdleText = "Carga y combina · " + chamber.favor;
   c.manualEnd = true;
   const b = well(),
     cpu = well();
@@ -154,7 +160,7 @@ export function prism(c: GameCtx): Scene {
     flashAt = stage === 1 ? 2 : 18,
     flashLeft = 0;
   let flood = 0,
-    tideAt = 8,
+    tideAt = chamber.tide,
     highTime = 0,
     throb = 0,
     forced = 0,
@@ -168,7 +174,9 @@ export function prism(c: GameCtx): Scene {
     remaining = 5,
     nextFloor = 14,
     steps = 0,
-    found = 0;
+    found = 0,
+    favor = false,
+    prismShield = false;
   const scorePulse = pressureMusic();
   let beat = 0,
     rivalAt = 2.7,
@@ -278,6 +286,19 @@ export function prism(c: GameCtx): Scene {
           { k: (n + 1) % 5 },
           { k: (n + 1) % 5 },
         );
+    } else if (mode === "route") {
+      for (let i = 0; i < W; i++)
+        for (const mark of chamber.lanes[i]) {
+          const code = mark.charCodeAt(0);
+          const gem: Jewel =
+            mark >= "p" ? { k: code - 112, word: picture(0) } :
+            mark >= "f" ? { k: code - 102, fuse: 3 } :
+            mark >= "a" ? { k: code - 97, ice: true } :
+            mark >= "A" ? { k: code - 65, rock: true } :
+            { k: Number(mark) };
+          b[i].push(gem);
+        }
+      if (stage === 3 || stage === 8) say(counts[3]);
     } else {
       const levels = [
         "001100",
@@ -418,6 +439,7 @@ export function prism(c: GameCtx): Scene {
   function modeStart(m: Mode) {
     mode = m;
     time = 0;
+    tideAt = 8;
     highTime = 0;
     flood = 0;
     target = -1;
@@ -543,6 +565,29 @@ export function prism(c: GameCtx): Scene {
     opponent = Array.from({ length: 3 }, () => ({ k: rand(4) }));
     if (height(cpu) >= H) end(true);
   }
+  function earnFavor() {
+    favor = true;
+    switch (stage) {
+      case 0: c.extraCoins += 3; break;
+      case 1: flood = 0; tideAt += 9; break;
+      case 2:
+        for (const col of b) for (const gem of col) gem.ice = false;
+        break;
+      case 3:
+        for (const col of b) for (const gem of col)
+          if (gem.fuse !== undefined && gem.fuse > 0) gem.fuse += 8;
+        break;
+      case 4: magic = true; break;
+      case 5: superCharge = 3; break;
+      case 6: teleport = true; break;
+      case 7: slow = Math.max(slow, 11); break;
+      case 8: superReady = true; break;
+      case 9: prismShield = true; break;
+    }
+    celebrate(chamber.favor);
+    quake = Math.max(quake, 0.42);
+    c.fx.burst(px(chamber.ward), py(1), chamber.ink, 52);
+  }
   function startRain() {
     if (mode === "exact" || rescuing) return;
     rain = 10;
@@ -630,6 +675,10 @@ export function prism(c: GameCtx): Scene {
   }
   function breakWave() {
     if (!wave) return;
+    if (
+      mode === "route" && charged && !favor && wave.matched.length &&
+      b[chamber.ward].some((j) => wave!.removed.has(j))
+    ) earnFavor();
     let protectedLanes = 0;
     for (let i = 0; i < W; i++)
       for (let j = 0; j < b[i].length; j++) {
@@ -791,6 +840,14 @@ export function prism(c: GameCtx): Scene {
     burstWave({ ...power, fuses: true });
   }
   function penalty() {
+    if (tower() && remaining && prismShield) {
+      prismShield = false;
+      note("Escudo del prisma");
+      quake = 0.26;
+      c.fx.burst(px(chamber.ward), py(0), chamber.ink, 38);
+      c.sfx("pop");
+      return;
+    }
     forced++;
     say(T.bubUp, true);
     quake = 0.28;
@@ -1111,7 +1168,7 @@ export function prism(c: GameCtx): Scene {
       g.shadowColor = "#ff403d";
       g.shadowBlur = 9 + 8 * Math.cos(10 * time);
     }
-    g.strokeStyle = top() ? "#ff8460" : "#4fbad3";
+    g.strokeStyle = top() ? "#ff8460" : mode === "route" ? chamber.ink : "#4fbad3";
     g.lineWidth = 3;
     g.stroke();
     g.shadowBlur = 0;
@@ -1119,6 +1176,12 @@ export function prism(c: GameCtx): Scene {
       if (i % 2 === 0) {
         g.fillStyle = "#447faf18";
         g.fillRect(X + i * S, Y, S, base - Y);
+      }
+      if (mode === "route" && i === chamber.ward && !favor) {
+        g.fillStyle = charged ? wardArmedInk : wardIdleInk;
+        g.fillRect(X + i * S, Y, S, base - Y);
+        g.fillStyle = chamber.ink;
+        g.fillRect(X + i * S + 5, base - 5, S - 10, 5);
       }
       for (let n = 0; n < b[i].length; n++) {
         const j = b[i][n];
@@ -1206,7 +1269,7 @@ export function prism(c: GameCtx): Scene {
       g,
       mode === "clock"
         ? Math.ceil(120 - time) + " s · " + score + " / 2000"
-        : labels[stage] + "   " + score + " pts",
+        : (mode === "route" ? chamber.name : labels[stage]) + "  ·  " + score,
       360,
       207,
       tones,
@@ -1254,6 +1317,10 @@ export function prism(c: GameCtx): Scene {
     } else if (flashTime > 0) txt(g, flash, 360, 340, big);
     else if (!turn) txt(g, "Junta 3 · ↻ ×3 = bomba", 360, 453, tones);
     if (rain > 0) txt(g, "↓ " + Math.ceil(rain), 360, 393, big);
+    if (mode === "route" && !favor)
+      txt(g, charged ? wardArmedText : wardIdleText, 360, 709, tiny);
+    else if (mode === "route" && prismShield)
+      txt(g, chamber.favor, 360, 709, tiny);
     const objective =
       mode === "exact"
         ? turn + " / 3"
@@ -1507,6 +1574,10 @@ export function prism(c: GameCtx): Scene {
       steps,
       found,
       remaining,
+      chamber: chamber.name,
+      ward: chamber.ward,
+      favor,
+      prismShield,
       preview: preview?.removed.size,
       chain,
       clears,

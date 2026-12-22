@@ -347,6 +347,8 @@ The ten territories now have different hazard contours, opening marks and relay 
 
 ## Columnas · `columnas`
 
+The campaign has ten layouts and distinct favors earned by physically matching gems after a correct Spanish charge. The final idol has three bespoke hazards. Timing modes and local practice weights remain available. See the [chamber review](REVIEW-A-GAMES-REPORT.md#columnas-de-gemas--ten-chambers-and-the-idol-of-greed).
+
 | Batch | Item | Initial finding | Current behavior and limits |
 | --- | --- | --- | --- |
 | 225 | 1 | Core found | Placement always stays live. Chains double wave value up to ×32. Separate combo, diagonal, long and double-match bonuses stack. Spoken chain calls cover two through five. |
