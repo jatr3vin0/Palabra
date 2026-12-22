@@ -21,6 +21,7 @@ import { mirrorBoard, paintTwins, twinsOrders } from "./twinsAssault";
 import { merchantOrder, merchantOrders, paintMerchant } from "./merchantAssault";
 import { ramBatteries, ramOrders } from "./ramBatteries";
 import { hammerCourt, hammerOrders, hammerRail, paintHammer } from "./hammerCourt";
+import { paintBoatman, swampCrossing, swampOrders } from "./swampCrossing";
 // The order changes by route. Each row visits all nine outer regions once.
 // Formation, gift and end sequence use separate indices so successive games
 // don't always pair the same guardian with the same ability.
@@ -133,9 +134,10 @@ export function expedition(
   const trade = final && id === "bandejas" ? merchantOrder(c) : undefined;
   const raid = final && id === "invasores" ? ramBatteries(c) : undefined;
   const court = final && id === "ladrillos" ? hammerCourt(c) : undefined;
+  const swamp = final && id === "calle" ? swampCrossing(c) : undefined;
   const visit = journey(id, route, level),
     { area: biome, gift, moves, boss, place, bonus: regionBonus, power } = visit;
-  const bonus = twins ? "Reflect one strike" : raid ? "Wider shell" : court ? "Wide paddle" : regionBonus;
+  const bonus = twins ? "Reflect one strike" : raid ? "Wider shell" : court ? "Wide paddle" : swamp ? "Crossing rope" : regionBonus;
   const seed = 937 * route + position * 239,
     crown = route % 5;
   const colors = palette(route, biome),
@@ -148,7 +150,7 @@ export function expedition(
   const drawBoss = effigy(visit, sky, ink, nightColor);
   const attack = assault(visit);
   const light = lantern(id, level);
-  const mastery = final && !court ? trial(id) : null;
+  const mastery = final && !court && !swamp ? trial(id) : null;
   const skill = mastery ? "+1 damage  ·  " + mastery.tip : "";
   let critical = 0,
     criticalHits = 0;
@@ -192,7 +194,7 @@ export function expedition(
     fragment = 0,
     portal = 0,
     latch = false;
-  const instruction = () => court ? hammerOrders[phase] : raid ? ramOrders[phase] : trade ? merchantOrders[phase] : twins ? twinsOrders[phase] : web ? weaverOrders[phase] : mine ? oreOrders[phase] : sewer ? drainOrders[phase] : fort ? tyrantOrders[phase] : rescue ? raptorOrders[phase] : archive ? scribeOrders[phase] : tower ? messengerOrders[phase] : actions[kind];
+  const instruction = () => swamp ? swampOrders[phase] : court ? hammerOrders[phase] : raid ? ramOrders[phase] : trade ? merchantOrders[phase] : twins ? twinsOrders[phase] : web ? weaverOrders[phase] : mine ? oreOrders[phase] : sewer ? drainOrders[phase] : fort ? tyrantOrders[phase] : rescue ? raptorOrders[phase] : archive ? scribeOrders[phase] : tower ? messengerOrders[phase] : actions[kind];
   const needsLatch = () => ((sewer || fort) && phase === 0 || tower && phase === 2) && !latch;
   const underPlate = () => Math.min(891, v + 89);
   const switchX = () => ox + (ox < 360 ? -97 : 97);
@@ -218,7 +220,7 @@ export function expedition(
   const trait = (n: number) => earned && relic.trait === n;
   const ship = moves[0] === 18 || moves[0] === 7 || moves[0] === 12;
   const transit = () =>
-    !web && !trade && (kind === 2 || kind === 4 || kind === 9 || kind === 11 || kind === 15);
+    !web && !trade && !swamp && (kind === 2 || kind === 4 || kind === 9 || kind === 11 || kind === 15);
   const rail = () => !!court || !!raid || kind === 0 || kind === 18;
   const delay = () =>
     kind === 6
@@ -273,7 +275,7 @@ export function expedition(
     light.reset();
     mastery?.reset(x, y);
     max = life = final ? (phase === 2 ? 5 : 3) : 2 + Math.floor(level / 4);
-    if (court) max = life = phase === 2 ? 3 : 2;
+    if (court || swamp) max = life = phase === 2 ? 3 : 2;
     age = clock = hold = 0;
     miss = 0;
     flash = phase === 0 ? 1.3 : 0.94;
@@ -285,6 +287,8 @@ export function expedition(
     web?.reset(phase, index);
     raid?.reset(phase, index);
     court?.reset(phase, index);
+    swamp?.reset(phase, index);
+    if (swamp && earned && index === 1) armor++;
     if (trade) {
       trade.reset(phase, index);
       attack.reset();
@@ -332,6 +336,10 @@ export function expedition(
     c.sfx("jump");
   }
   function aim(p: Pt) {
+    if (swamp) {
+      if (!flash && !done) swamp.paddle(p);
+      return;
+    }
     twins?.arm(clock);
     tx = court ? clamp(p.x, 62, 658) : clamp(p.x, 55, 665);
     ty = court ? hammerRail : clamp(p.y, 490, 895);
@@ -379,7 +387,7 @@ export function expedition(
       c.sfx("win");
     }
     mastery?.reset(x, y);
-    const multi = !court && (
+    const multi = !court && !swamp && (
       (trait(5) && combo % 3 === 0) ||
       (trait(10) && life === max) ||
       (earned &&
@@ -394,7 +402,7 @@ export function expedition(
       c.sfx("win");
       c.extraCoins += final ? 3 : 1;
       if (final && phase < 2) {
-        if ((web || twins || trade || raid || court) && phase === 1) {
+        if ((web || twins || trade || raid || court || swamp) && phase === 1) {
           armor++;
           c.fx.burst(x, y, "#8cffda", 47);
           c.sfx("flip");
@@ -420,6 +428,41 @@ export function expedition(
     shock = Math.max(0, shock - dt);
     if (done) {
       if (!hit) finish(true);
+      return;
+    }
+    if (swamp) {
+      flash = Math.max(0, flash - dt);
+      if (flash) return;
+      if (swamp.called()) {
+        const order = swamp.version();
+        (c.say as (text: string, played: () => void, valid: () => boolean) => void)(
+          swamp.word(), () => {}, () => swamp.version() === order && !c.over && !done,
+        );
+      }
+      age += dt;
+      if (c.held("up")) swamp.arrow("up");
+      else if (c.held("left")) swamp.arrow("left");
+      else if (c.held("right")) swamp.arrow("right");
+      else if (c.held("down")) swamp.arrow("down");
+      bx = phase === 1 ? 360 + 125 * sin(age * 1.24) : 360 + 64 * sin(age * 1.63);
+      by = 363 + 19 * sin(age * 3.2);
+      const outcome = swamp.step(dt);
+      const rider = swamp.position();
+      x = rider.x;
+      y = rider.y;
+      if (outcome === "land") {
+        u = x;
+        v = y;
+        c.sfx("jump");
+        impact();
+      } else if (outcome === "crank" || outcome === "aboard") {
+        c.fx.burst(x, y, "#95ffed", 35);
+        c.sfx("flip");
+      } else if (outcome === "wrong" || outcome === "wash") {
+        damage();
+        const splash = swamp.splash();
+        c.fx.burst(splash.x, splash.y, "#52d9ed", 44);
+      }
       return;
     }
     const dx = +c.held("right") - +c.held("left"),
@@ -892,7 +935,7 @@ export function expedition(
     const fit = 1 / aspect;
     g.save();
     g.translate(bx, by);
-    const scale = court ? 1.55 : final && phase === 2 ? 1.24 : 0.94;
+    const scale = court || swamp ? 1.55 : final && phase === 2 ? 1.24 : 0.94;
     g.scale(scale * fit, scale);
     if (done) {
       g.globalAlpha = hit / 0.45;
@@ -900,6 +943,7 @@ export function expedition(
       g.scale(hit / 0.45, hit / 0.45);
     }
     if (court) paintHammer(g, age, phase, hit, reduced);
+    else if (swamp) paintBoatman(g, age, phase, hit, reduced);
     else if (web) paintWeaver(g, reduced ? 0 : age, phase, hit * 2, attack.wind());
     else if (twins) paintTwins(g, reduced ? 0 : age, phase, hit * 2, attack.wind());
     else if (trade) paintMerchant(g, reduced ? 0 : age, phase, hit * 2, attack.wind());
@@ -907,7 +951,7 @@ export function expedition(
     g.restore();
     g.fillStyle = "#070f27dc";
     g.fillRect(0, 175, 720, 66);
-    if (court && aspect > 1.35) {
+    if ((court || swamp) && aspect > 1.35) {
       g.save();
       g.translate(360, 198);
       g.scale(fit, 1);
@@ -920,9 +964,10 @@ export function expedition(
     }
     g.fillStyle = "#05112e7a";
     g.fillRect(0, 483, 720, 424);
-    if (!court) light.paint(g, age);
+    if (!court && !swamp) light.paint(g, age);
     if (court && !done) court.paint(g, x, earned, reduced, fit);
-    if (!flash && !done && !court) {
+    if (swamp && !done) swamp.paint(g, reduced, fit);
+    if (!flash && !done && !court && !swamp) {
       if (retreat) ring(g, x, y, 47 + retreat * 26, "#62ffdb");
       // Keep the telegraph visible through immunity so a fading shield
       // never reveals a live projectile without warning.
@@ -991,7 +1036,7 @@ export function expedition(
       line(g, 645, 560, 645, 855, "#ffd18a80", 11);
       line(g, 100, 779, 622, 779, "#ffd18a70", 6);
     }
-    if (kind === 12 && !raid && !court)
+    if (kind === 12 && !raid && !court && !swamp)
       for (let j = 0; j < 2; j++)
         line(g, 250 + j * 220, 500, 250 + j * 220, 902, "#d4fffb47", 5);
     if (fort && phase === 0) {
@@ -1066,6 +1111,7 @@ export function expedition(
       !trade &&
       !raid &&
       !court &&
+      !swamp &&
       !carrying &&
       !done &&
       (!flash || flash < 0.3) &&
@@ -1116,7 +1162,7 @@ export function expedition(
       }
     }
     if (earned && gift === 5 && (!twins || decoy)) ring(g, 720 - x, y, 31, "#7bffff");
-    if (!court) {
+    if (!court && !swamp) {
       g.save();
       g.translate(x, y);
       g.scale(fit, 1);
@@ -1172,12 +1218,12 @@ export function expedition(
     }
     g.fillStyle = "#030d24ea";
     g.fillRect(0, 907, 720, 93);
-    if (court) {
+    if (court || swamp) {
       g.save();
       g.translate(360, 929);
       g.scale(fit, 1);
-      label(g, done ? "¡Victoria!" : court.instruction(), 0, 0, aspect > 1.35 ? 40 : 28, "white", 690 / fit);
-      label(g, "Slide the paddle  ·  Aim with its edges  ·  Save the rebound",
+      label(g, done ? "¡Victoria!" : (court ? court.instruction() : swamp!.instruction()), 0, 0, aspect > 1.35 ? 40 : 28, "white", 690 / fit);
+      label(g, swamp ? "Tap a nearby raft or use arrows  ·  Red means danger" : "Slide the paddle  ·  Aim with its edges  ·  Save the rebound",
         0, 47, aspect > 1.35 ? 27 : 22, "#9dffee", 690 / fit);
       g.restore();
     } else {
@@ -1228,7 +1274,7 @@ export function expedition(
       g.fillStyle = "#070f28c9";
       g.fillRect(0, 565, 720, 121);
       label(g, place, 360, 601, 38, ink);
-      label(g, earned && !court ? relic.guide : instruction(), 360, 653, 26, "white");
+      label(g, earned && !court && !swamp ? relic.guide : instruction(), 360, 653, 26, "white");
     }
     g.restore();
   }
@@ -1241,6 +1287,7 @@ export function expedition(
     };
     scene.dir = (d) => {
       if (!active) dir?.call(scene, d);
+      else if (swamp && !flash && !done) swamp.arrow(d);
     };
     scene.act = () => {
       if (active && twins) {
@@ -1255,6 +1302,10 @@ export function expedition(
       else if (active && trade) aim(trade.next(clock));
       else if (active && raid) aim(raid.next(clock, x));
       else if (active && court) aim(court.next(x, earned));
+      else if (active && swamp) {
+        const stop = swamp.next();
+        if (stop) aim(stop);
+      }
       else if (active) aim({
         x: needsLatch() ? latchX() : needsHoop() ? hoopX() : u,
         y: needsLatch() ? latchY() : needsHoop() ? hoopY : v,
@@ -1266,6 +1317,7 @@ export function expedition(
       if (twins) return twins.next();
       if (trade) return trade.next(clock);
       if (court) return court.next(x, earned);
+      if (swamp) return swamp.next();
       if (raid) {
         const aim = raid.next(clock, x);
         target.x = "guideX" in attack && typeof attack.guideX === "function"
@@ -1305,6 +1357,9 @@ export function expedition(
         ...(twins ? { reflections: twins.count(), observing: twins.closed(clock), mirrorTime: clock, decoy } : {}),
         ...(trade ? { marketTime: clock, cargo: trade.cargo(), packed: trade.packed(),
           scanning: trade.scanned(), gated: trade.gate(clock), listening: trade.listening(clock) } : {}),
+        ...(swamp && active ? { swampX: swamp.position().x, swampY: swamp.position().y, swampRow: swamp.row(),
+          swampTime: swamp.time(), dockWord: swamp.word(), dockX: swamp.landingX(), jumping: swamp.jumping(),
+          prow: swamp.boat(), capstan: swamp.crank(), aboard: swamp.ridden(), raft: swamp.support() } : {}),
         ...(court && active ? { courtX: x, ballX: court.x(), ballY: court.y(), ballVX: court.vx(), ballVY: court.vy(),
           charged: court.charged(), banked: court.banked(), courtTime: court.time(), brickLane: court.lane(),
           brickWord: court.word() } : {}),
@@ -1319,7 +1374,7 @@ export function expedition(
     tick,
     paint,
     gain,
-    remember: twins?.remember ?? trade?.remember ?? raid?.remember ?? court?.remember,
+    remember: twins?.remember ?? trade?.remember ?? raid?.remember ?? court?.remember ?? swamp?.remember,
     reset,
     active: () => active,
     fraction:()=>!active?0:(phase+1-life/Math.max(1,max))/(final?3:1),

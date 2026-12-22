@@ -2203,3 +2203,15 @@ The browser tests verify wrong-brick recovery without a grade change, a rally co
 Twenty additional runs cleared all ten Ladrillos stages in desktop and landscape. Eight stress runs finished the Hammer with a real banked hit. The collection sweep cleared 1,144 runs across 55 games and 572 stages with full Spanish credit. Both browser engines opened all 550 core stages from the standalone and preserved 110 live sessions through rotation. The standalone matched all 2,169 required audio files. TypeScript reported no source diagnostics. Human pronunciation and physical iPhone play remain open.
 
 The fresh Ladrillos bot finished 3/3 with three hearts and no page errors in 54 seconds. The static build passed with ALLOW_MISSING_VOICE=1.
+
+### Calle · the Boatman’s last crossing
+
+Calle still clears both native banks with its original Spanish dock orders, traffic lanes, log physics and optional passenger rewards. The previous guardian swapped those controls for free motion over pickup points. The new Barquero del Pantano keeps single hops, a drifting rider and water that takes a life or crossing rope. A wrong landing replays the passenger’s recorded word. The tide gives each crossing a visible deadline. These setbacks preserve the grades already earned in the native banks.
+
+The first phase follows three rows of moving rafts and warns before a raft sinks. The second stops at a blue capstan long enough to unlock the crossing, then dodges the moving prow. The last phase boards and rides the ferryman’s boat before hopping to the named lock during a green window. The transition into the final phase awards armor. The Boatman’s oars, rail warning, gate bars, colored water and splash are drawn in the arena. Orders use vocabulary from the finished banks. No new spoken lines.
+
+The direct browser checks cover a wrong dock and its replay, real drift while idle, rotation in flight, a sinking raft, keyboard hops, a locked capstan, successful ferry travel and a tide knockout followed by Retry. Four playback cases matched two successive order prompts to their embedded recordings and checked playback intervals. Before-and-after captures cover the three phases. Physical iPhone play and pronunciation listening remain open.
+
+Chromium and WebKit passed 36 direct checks in portrait and landscape. Twenty more runs cleared Calle's ten levels and eight additional runs cleared the full level-ten series. The collection sweep cleared all 1,144 runs across 55 games and 572 levels with full Spanish credit. Both browser engines opened every core stage and kept 110 live sessions through rotation. The standalone matched all 2,169 required clips. The source TypeScript filter was empty. The static build used ALLOW_MISSING_VOICE=1.
+
+The fresh idle-machine Calle bot finished 4/4 with three hearts and no page errors in 75 seconds.

@@ -208,7 +208,7 @@ The transferred games aventura, carrera, deletrea, frases, parejas, conecta, ban
 | crucigrama | bot-pass | 3/3 in 60s · Spoken landmarks, painted streets and opening gates |
 | flipper | bot-pass | 3/3 in 52 seconds with all three hearts · Ten cabinets, two-thumb controls and three Celestial Crown seals |
 | ladrillos | bot-pass | Wing returns and protected catches · Level 10 has a continuous three-phase Hammer rally |
-| calle | bot-pass | 4/4 in 72s · Truck horn, night crossings and safe order retries |
+| calle | bot-pass | Truck horn and night crossings · Level 10 has sinking rafts, a moving prow and ferry locks |
 | serpiente | bot-pass | 3/3 in 75s · Length gates, swipe steering and exit orders |
 | empuja | bot-pass | 2/2 in 67s · Weighted gates, one-way freight and two-worker workshop |
 | laberinto | bot-pass | 3/3 in 48s · 30 layouts, pursuit around corners, moss escape, stacked gold shields and single-penalty recovery |

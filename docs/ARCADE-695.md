@@ -256,6 +256,8 @@ The ten territories now have different hazard contours, opening marks and relay 
 
 ## ¡Cruza la Calle! · `calle`
 
+Level ten keeps timed hops, drifting rafts, sinking supports and a named dock. Open the capstan to pass the moving prow, then ride the ferry to a moving lock that opens and closes. Wrong docks repeat the same passenger call. The rising tide threatens slow crossings.
+
 | Batch | Item | Initial finding | Current behavior and limits |
 | --- | --- | --- | --- |
 | 320 | 1 | Core found | Verified diving supports become unsafe on schedule. Inspected the se hunde warning and shrinking bar. |
