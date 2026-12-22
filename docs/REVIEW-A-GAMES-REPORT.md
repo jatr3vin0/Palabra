@@ -2757,3 +2757,9 @@ A new regression exercises the bridge after the named cable passes. In both brow
 Chromium and WebKit passed 200 fresh browser cases across the ten markets and both orientations. Forty campaigns earned full Spanish credit. The day clock consistently fell across ordinary sales, inspection, festival and the final sale. The model measured the exact 120-second deadline, including an interrupted drag. A spoiled delivery cost 20 reputation, reduced the next sale's payment and preserved the ticket. Compost paid two coins without another reputation loss. Three clean sales restored five reputation points.
 
 Forty additional pointer checks confirmed that a rejected crate staging sends the parcel back onto the moving belt while both the clock and waiting customer's patience run down. The player recovered the actual parcel, staged it in the right crate and completed the sale. The staged mistake cost no life and submitted no Spanish grade. Explicit delivery of the wrong vocabulary item still costs one life and returns the same ticket under the learning contract. The game and its voice assets were unchanged.
+
+### Historical upgrade recheck · Bloques tucks and directional clues
+
+All 26 model checks passed. The square's sideways tuck preserves its orientation and only pays a shield and spin credit after a valid landing. Unsupported, blocked and ordinary rotations do not count. The other piece treatments and the three-technique multiplier also passed.
+
+Two hundred browser scenarios across ten levels, two engines and both phone layouts confirmed the three live clue directions and completed excavation and duel missions. Six standalone playback checks identified the real archived recordings for Izquierda, El tesoro está abajo and Derecha. Each finished after the current vocabulary recording had finished. The clue does not count as an answer and appears with the matching arrow as the piece moves relative to the buried column.
