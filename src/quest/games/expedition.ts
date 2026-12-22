@@ -27,6 +27,7 @@ import { paintPress, pressDepot, pressOrders } from "./pressDepot";
 import { jailMaze, jailOrders, paintJailer } from "./jailMaze";
 import { organOrders, organWard, paintDirector } from "./organWard";
 import { onInterrupt } from "./interrupt";
+import { paintToad, toadCrossing, toadOrders } from "./toadCrossing";
 // The order changes by route. Each row visits all nine outer regions once.
 // Formation, gift and end sequence use separate indices so successive games
 // don't always pair the same guardian with the same ability.
@@ -144,9 +145,10 @@ export function expedition(
   const press = final && id === "empuja" ? pressDepot(c) : undefined;
   const jail = final && id === "laberinto" ? jailMaze(c) : undefined;
   const organ = final && id === "simon" ? organWard(c) : undefined;
+  const toad = final && id === "piedras" ? toadCrossing(c) : undefined;
   const visit = journey(id, route, level),
     { area: biome, gift, moves, boss, place, bonus: regionBonus, power } = visit;
-  const bonus = twins ? "Reflect one strike" : raid ? "Wider shell" : court ? "Wide paddle" : swamp ? "Crossing rope" : snake ? "Longer antidote slow" : press ? "Slower press stroke" : jail ? "Slower patrol and beam" : organ ? "Longer echo window" : regionBonus;
+  const bonus = twins ? "Reflect one strike" : raid ? "Wider shell" : court ? "Wide paddle" : swamp ? "Crossing rope" : snake ? "Longer antidote slow" : press ? "Slower press stroke" : jail ? "Slower patrol and beam" : organ ? "Longer echo window" : toad ? "Wider landing window" : regionBonus;
   const seed = 937 * route + position * 239,
     crown = route % 5;
   const colors = palette(route, biome),
@@ -159,7 +161,7 @@ export function expedition(
   const drawBoss = effigy(visit, sky, ink, nightColor);
   const attack = assault(visit);
   const light = lantern(id, level);
-  const mastery = final && !court && !swamp && !snake && !press && !jail && !organ ? trial(id) : null;
+  const mastery = final && !court && !swamp && !snake && !press && !jail && !organ && !toad ? trial(id) : null;
   const skill = mastery ? "+1 damage  ·  " + mastery.tip : "";
   let critical = 0,
     criticalHits = 0;
@@ -203,7 +205,7 @@ export function expedition(
     fragment = 0,
     portal = 0,
     latch = false;
-  const instruction = () => organ ? organOrders[phase] : jail ? jailOrders[phase] : press ? pressOrders[phase] : snake ? serpentOrders[phase] : swamp ? swampOrders[phase] : court ? hammerOrders[phase] : raid ? ramOrders[phase] : trade ? merchantOrders[phase] : twins ? twinsOrders[phase] : web ? weaverOrders[phase] : mine ? oreOrders[phase] : sewer ? drainOrders[phase] : fort ? tyrantOrders[phase] : rescue ? raptorOrders[phase] : archive ? scribeOrders[phase] : tower ? messengerOrders[phase] : actions[kind];
+  const instruction = () => toad ? toadOrders[phase] : organ ? organOrders[phase] : jail ? jailOrders[phase] : press ? pressOrders[phase] : snake ? serpentOrders[phase] : swamp ? swampOrders[phase] : court ? hammerOrders[phase] : raid ? ramOrders[phase] : trade ? merchantOrders[phase] : twins ? twinsOrders[phase] : web ? weaverOrders[phase] : mine ? oreOrders[phase] : sewer ? drainOrders[phase] : fort ? tyrantOrders[phase] : rescue ? raptorOrders[phase] : archive ? scribeOrders[phase] : tower ? messengerOrders[phase] : actions[kind];
   const needsLatch = () => ((sewer || fort) && phase === 0 || tower && phase === 2) && !latch;
   const underPlate = () => Math.min(891, v + 89);
   const switchX = () => ox + (ox < 360 ? -97 : 97);
@@ -229,7 +231,7 @@ export function expedition(
   const trait = (n: number) => earned && relic.trait === n;
   const ship = moves[0] === 18 || moves[0] === 7 || moves[0] === 12;
   const transit = () =>
-    !web && !trade && !swamp && !snake && !press && !jail && !organ && (kind === 2 || kind === 4 || kind === 9 || kind === 11 || kind === 15);
+    !web && !trade && !swamp && !snake && !press && !jail && !organ && !toad && (kind === 2 || kind === 4 || kind === 9 || kind === 11 || kind === 15);
   const rail = () => !!court || !!raid || kind === 0 || kind === 18;
   const delay = () =>
     kind === 6
@@ -284,7 +286,7 @@ export function expedition(
     light.reset();
     mastery?.reset(x, y);
     max = life = final ? (phase === 2 ? 5 : 3) : 2 + Math.floor(level / 4);
-    if (court || swamp || snake || press || jail || organ) max = life = phase === 2 ? 3 : 2;
+    if (court || swamp || snake || press || jail || organ || toad) max = life = phase === 2 ? 3 : 2;
     age = clock = hold = 0;
     miss = 0;
     flash = phase === 0 ? 1.3 : 0.94;
@@ -301,6 +303,7 @@ export function expedition(
     press?.reset(phase, index);
     jail?.reset(phase, index);
     organ?.reset(phase, index);
+    toad?.reset(phase, index);
     if (swamp && earned && index === 1) armor++;
     if (trade) {
       trade.reset(phase, index);
@@ -400,7 +403,7 @@ export function expedition(
       c.sfx("win");
     }
     mastery?.reset(x, y);
-    const multi = !court && !swamp && !snake && !press && !jail && !organ && (
+    const multi = !court && !swamp && !snake && !press && !jail && !organ && !toad && (
       (trait(5) && combo % 3 === 0) ||
       (trait(10) && life === max) ||
       (earned &&
@@ -415,7 +418,7 @@ export function expedition(
       c.sfx("win");
       c.extraCoins += final ? 3 : 1;
       if (final && phase < 2) {
-        if ((web || twins || trade || raid || court || swamp || snake || press || jail || organ) && phase === 1) {
+        if ((web || twins || trade || raid || court || swamp || snake || press || jail || organ || toad) && phase === 1) {
           armor++;
           c.fx.burst(x, y, "#8cffda", 47);
           c.sfx("flip");
@@ -441,6 +444,37 @@ export function expedition(
     shock = Math.max(0, shock - dt);
     if (done) {
       if (!hit) finish(true);
+      return;
+    }
+    if (toad) {
+      flash = Math.max(0, flash - dt);
+      if (flash) return;
+      if (toad.called()) {
+        const order = toad.version();
+        (c.say as (text: string, played: () => void, valid: () => boolean) => void)(
+          toad.word(), () => {}, () => toad.version() === order && !c.over && !done,
+        );
+      }
+      age += dt;
+      bx = 360 + 42 * sin(age * 1.62);
+      by = 359 + 11 * sin(age * 2.5);
+      if (toad.launched()) c.sfx("jump");
+      const outcome = toad.step(dt, earned);
+      const rider = toad.position();
+      x = rider.x;
+      y = rider.y;
+      if (outcome === "strike") {
+        u = x;
+        v = y;
+        impact();
+      } else if (outcome === "anchor" || outcome === "land") {
+        c.fx.burst(x, y, outcome === "anchor" ? "#94ffdb" : "#bfdcfa", outcome === "anchor" ? 40 : 17);
+        c.sfx(outcome === "anchor" ? "flip" : "pop");
+      } else if (outcome === "wrong" || outcome === "splash") {
+        const p = toad.splash();
+        c.fx.burst(p.x, p.y, "#74e0ff", 55);
+        damage();
+      }
       return;
     }
     if (organ) {
@@ -1115,7 +1149,7 @@ export function expedition(
     const fit = 1 / aspect;
     g.save();
     g.translate(bx, by);
-    const scale = court || swamp || snake || press || jail || organ ? 1.55 : final && phase === 2 ? 1.24 : 0.94;
+    const scale = court || swamp || snake || press || jail || organ || toad ? 1.55 : final && phase === 2 ? 1.24 : 0.94;
     g.scale(scale * fit, scale);
     if (done) {
       g.globalAlpha = hit / 0.45;
@@ -1128,6 +1162,7 @@ export function expedition(
     else if (press) paintPress(g, age, phase, hit, reduced, press.piston());
     else if (jail) paintJailer(g, age, phase, hit, reduced);
     else if (organ) paintDirector(g, age, phase, hit, reduced);
+    else if (toad) paintToad(g, age, phase, hit, reduced);
     else if (web) paintWeaver(g, reduced ? 0 : age, phase, hit * 2, attack.wind());
     else if (twins) paintTwins(g, reduced ? 0 : age, phase, hit * 2, attack.wind());
     else if (trade) paintMerchant(g, reduced ? 0 : age, phase, hit * 2, attack.wind());
@@ -1135,7 +1170,7 @@ export function expedition(
     g.restore();
     g.fillStyle = "#070f27dc";
     g.fillRect(0, 175, 720, 66);
-    if ((court || swamp || snake || press || jail || organ) && aspect > 1.35) {
+    if ((court || swamp || snake || press || jail || organ || toad) && aspect > 1.35) {
       g.save();
       g.translate(360, 198);
       g.scale(fit, 1);
@@ -1148,14 +1183,15 @@ export function expedition(
     }
     g.fillStyle = "#05112e7a";
     g.fillRect(0, 483, 720, 424);
-    if (!court && !swamp && !snake && !press && !jail && !organ) light.paint(g, age);
+    if (!court && !swamp && !snake && !press && !jail && !organ && !toad) light.paint(g, age);
     if (court && !done) court.paint(g, x, earned, reduced, fit);
     if (swamp && !done) swamp.paint(g, reduced, fit);
     if (snake && !done) snake.paint(g, earned, reduced, fit);
     if (press && !done) press.paint(g, fit, reduced);
     if (jail && !done) jail.paint(g, fit, reduced);
     if (organ && !done) organ.paint(g, earned, fit);
-    if (!flash && !done && !court && !swamp && !snake && !press && !jail && !organ) {
+    if (toad && !done) toad.paint(g, earned, reduced, fit);
+    if (!flash && !done && !court && !swamp && !snake && !press && !jail && !organ && !toad) {
       if (retreat) ring(g, x, y, 47 + retreat * 26, "#62ffdb");
       // Keep the telegraph visible through immunity so a fading shield
       // never reveals a live projectile without warning.
@@ -1168,7 +1204,7 @@ export function expedition(
     if (twins && !done) twins.paint(g, clock, reduced);
     if (trade && !done) trade.paint(g, clock, x, y, reduced);
     if (raid && !done) raid.paint(g, clock, x, reduced, earned && gift === 0);
-    if (!web && !twins && !trade && !raid && !snake && !jail && (kind === 10 || kind === 13 || kind === 14 || kind === 16)) {
+    if (!web && !twins && !trade && !raid && !snake && !jail && !toad && (kind === 10 || kind === 13 || kind === 14 || kind === 16)) {
       for (let i = 0; i <= 2; i++)
         ring(g, 308 + 52 * i, 506, 13, i < chain ? "#60ffbf" : "#f5c353");
       if (kind === 13) {
@@ -1284,7 +1320,7 @@ export function expedition(
       oval(g, 720 - u, 1370 - v, 34, 34, "#ac5235");
       star(g, 720 - u, 1370 - v, 30, "#ff8570");
     }
-    if (!press && !organ && (kind === 6 || kind === 17))
+    if (!press && !organ && !toad && (kind === 6 || kind === 17))
       for (let i = 0; i < 3; i++) ring(g, 135 + 225 * i, 675, 76, "#acffcb85");
     if (kind === 7 && !snake) {
       g.beginPath();
@@ -1304,6 +1340,7 @@ export function expedition(
       !press &&
       !jail &&
       !organ &&
+      !toad &&
       !carrying &&
       !done &&
       (!flash || flash < 0.3) &&
@@ -1354,7 +1391,7 @@ export function expedition(
       }
     }
     if (earned && gift === 5 && (!twins || decoy)) ring(g, 720 - x, y, 31, "#7bffff");
-    if (!court && !swamp && !snake && !press && !jail && !organ) {
+    if (!court && !swamp && !snake && !press && !jail && !organ && !toad) {
       g.save();
       g.translate(x, y);
       g.scale(fit, 1);
@@ -1410,7 +1447,7 @@ export function expedition(
     }
     g.fillStyle = "#030d24ea";
     g.fillRect(0, 907, 720, 93);
-    if (court || swamp || snake || press || jail || organ) {
+    if (court || swamp || snake || press || jail || organ || toad) {
       if (press) {
         slab(g, 18, 924, 110, 55, "#263c58", 11);
         slab(g, 592, 924, 110, 55, "#263c58", 11);
@@ -1425,8 +1462,8 @@ export function expedition(
       g.save();
       g.translate(360, 929);
       g.scale(fit, 1);
-      label(g, done ? "¡Victoria!" : (court?.instruction() ?? swamp?.instruction() ?? snake?.instruction() ?? press?.note() ?? jail?.instruction() ?? organ!.instruction()), 0, 0, aspect > 1.35 ? 40 : 28, "white", (press ? 452 : 690) / fit);
-      label(g, organ ? "Tap the picture pads  ·  Left, Up, Right on keyboard" : jail ? "Swipe or use arrows  ·  Watch the lights in the corridors" : press ? "Swipe or use arrows  ·  Push from behind" : snake ? "Swipe or use arrows  ·  Avoid your tail and the venom" : swamp ? "Tap a nearby raft or use arrows  ·  Red means danger" : "Slide the paddle  ·  Aim with its edges  ·  Save the rebound",
+      label(g, done ? "¡Victoria!" : (court?.instruction() ?? swamp?.instruction() ?? snake?.instruction() ?? press?.note() ?? jail?.instruction() ?? organ?.instruction() ?? toad!.instruction()), 0, 0, aspect > 1.35 ? 40 : 28, "white", (press ? 452 : 690) / fit);
+      label(g, toad ? "Drag to aim, hold and release  ·  Arrows and Space" : organ ? "Tap the picture pads  ·  Left, Up, Right on keyboard" : jail ? "Swipe or use arrows  ·  Watch the lights in the corridors" : press ? "Swipe or use arrows  ·  Push from behind" : snake ? "Swipe or use arrows  ·  Avoid your tail and the venom" : swamp ? "Tap a nearby raft or use arrows  ·  Red means danger" : "Slide the paddle  ·  Aim with its edges  ·  Save the rebound",
         0, 47, aspect > 1.35 ? 27 : 22, "#9dffee", (press ? 452 : 690) / fit);
       g.restore();
     } else {
@@ -1477,14 +1514,14 @@ export function expedition(
       g.fillStyle = "#070f28c9";
       g.fillRect(0, 565, 720, 121);
       label(g, place, 360, 601, 38, ink);
-      label(g, earned && !court && !swamp && !snake && !press && !jail && !organ ? relic.guide : instruction(), 360, 653, 26, "white");
+      label(g, earned && !court && !swamp && !snake && !press && !jail && !organ && !toad ? relic.guide : instruction(), 360, 653, 26, "white");
     }
     g.restore();
   }
   function bind(scene: Scene) {
     const { down, up, move, act, dir, solve, hint, destroy } = scene;
-    if (organ) {
-      const dispose = onInterrupt(organ.cancel);
+    if (organ || toad) {
+      const dispose = onInterrupt(organ?.cancel ?? toad!.cancel);
       scene.destroy = () => { dispose(); destroy?.call(scene); };
     }
     scene.down = (p) => {
@@ -1493,6 +1530,7 @@ export function expedition(
       else if (press) press.down(p);
       else if (jail) jail.down(p);
       else if (organ) { if (!flash && !done) organ.down(p); }
+      else if (toad) { if (!flash && !done) toad.down(p); }
       else aim(p);
     };
     scene.move = (p) => {
@@ -1503,6 +1541,8 @@ export function expedition(
         if (!flash && !done && c.ptr.down) press.move(p);
       } else if (jail) {
         if (!flash && !done && c.ptr.down) jail.move(p);
+      } else if (toad) {
+        if (!flash && !done && c.ptr.down) toad.move(p);
       } else if (!organ) aim(p);
     };
     scene.up = (p) => {
@@ -1510,6 +1550,7 @@ export function expedition(
       else if (snake && !flash && !done) snake.up(p);
       else if (press && !flash && !done) press.up(p);
       else if (jail && !flash && !done) jail.up(p);
+      else if (toad && !flash && !done) toad.up(p);
     };
     scene.dir = (d) => {
       if (!active) dir?.call(scene, d);
@@ -1518,6 +1559,7 @@ export function expedition(
       else if (press && !flash && !done) press.arrow(d);
       else if (jail && !flash && !done) jail.arrow(d);
       else if (organ && !flash && !done) organ.arrow(d);
+      else if (toad && !flash && !done) toad.arrow(d);
     };
     scene.act = () => {
       if (active && twins) {
@@ -1526,6 +1568,7 @@ export function expedition(
         ty = y;
       } else if (active && raid) raid.charge();
       else if (active && press && !flash && !done) press.undo();
+      else if (active && toad && !flash && !done) toad.launch();
       else if (!active) act?.call(scene);
     };
     scene.hint = () => {
@@ -1534,6 +1577,7 @@ export function expedition(
       else if (active && raid) aim(raid.next(clock, x));
       else if (active && court) aim(court.next(x, earned));
       else if (active && organ) organ.hint();
+      else if (active && toad) toad.hint();
       else if (active && jail && !flash && !done) {
         const turn = jail.next();
         if (turn) {
@@ -1575,6 +1619,7 @@ export function expedition(
       if (press) return !flash && !done ? press.next(earned) : undefined;
       if (jail) return !flash && !done ? jail.next() : undefined;
       if (organ) return !flash && !done ? organ.next() : undefined;
+      if (toad) { if (!flash && !done) toad.next(); return; }
       if (raid) {
         const aim = raid.next(clock, x);
         target.x = "guideX" in attack && typeof attack.guideX === "function"
@@ -1614,6 +1659,10 @@ export function expedition(
         ...(twins ? { reflections: twins.count(), observing: twins.closed(clock), mirrorTime: clock, decoy } : {}),
         ...(trade ? { marketTime: clock, cargo: trade.cargo(), packed: trade.packed(),
           scanning: trade.scanned(), gated: trade.gate(clock), listening: trade.listening(clock) } : {}),
+        ...(toad && active ? { toadRow: toad.row(), toadTime: toad.time(), toadAnchor: toad.checkpoint(),
+          toadWord: toad.word(), toadPad: toad.requested(), toadPower: toad.charge(), toadAim: toad.aiming(),
+          toadFlight: toad.motion(), toadWind: toad.wind(), toadCharge: toad.charging(),
+          toadX: toad.position().x, toadY: toad.position().y } : {}),
         ...(organ && active ? { organState: organ.state(), organPhrase: Array.from(organ.phrase()),
           organSample: organ.sample(), organBeat: organ.answered(), organChord: organ.chord(), organWords: organ.words() } : {}),
         ...(jail && active ? { jailCell: jail.cell(), jailTime: jail.time(), jailWord: jail.word(),
@@ -1642,7 +1691,7 @@ export function expedition(
     tick,
     paint,
     gain,
-    remember: twins?.remember ?? trade?.remember ?? raid?.remember ?? court?.remember ?? swamp?.remember ?? snake?.remember ?? press?.remember ?? jail?.remember ?? organ?.remember,
+    remember: twins?.remember ?? trade?.remember ?? raid?.remember ?? court?.remember ?? swamp?.remember ?? snake?.remember ?? press?.remember ?? jail?.remember ?? organ?.remember ?? toad?.remember,
     reset,
     active: () => active,
     fraction:()=>!active?0:(phase+1-life/Math.max(1,max))/(final?3:1),

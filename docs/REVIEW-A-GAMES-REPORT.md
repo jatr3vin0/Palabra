@@ -2271,3 +2271,17 @@ Chromium and WebKit passed 44 focused cases across portrait and landscape. Four 
 The full collection sweep cleared 1,144 runs across 55 games and 572 levels. The standalone opened all 550 core levels in both engines, preserved 110 live sessions through rotation and matched all 2,169 required audio files. The static build passed with ALLOW_MISSING_VOICE=1. TypeScript reported no source diagnostics.
 
 The fresh Simón bot finished 2/2 with three hearts and no page errors in 86 seconds.
+
+### Piedras · the Toad’s crossing
+
+The three native banks keep their moving rocks, gust forecasts, jump charges and Spanish checks. The old Sapo de la Pereza had a seal, a drifting gold contact and shared steps. The new encounter uses the same hold-and-release idea as Piedras, with a visible power range and a trajectory showing the actual quadratic wind drift. Touch can aim during the charge. The arrow keys set aim and power, and Space jumps.
+
+The first crossing reaches the named stone. The second adds a spring stone, crossing tongue and stones at different heights. The last saves the named stone as a checkpoint and requires landing on the moving throat while it is open. Waiting too long on an unsaved stone drops the traveler into the water. An underpowered or off-target jump splashes. A wrong stone spends armor or health and repeats the same Spanish order. A physical fall after the named checkpoint returns there with the earlier lesson grades intact. The earned relic widens the landing window. No new spoken lines.
+
+Direct checks cover charge, a short jump, the real gust curve, wrong-stone recovery, rotation while airborne, keyboard launch, preventing a launch after pause, checkpoint recovery, a failed closed-throat landing and Retry. Four playback checks compare successive calls to their archived recordings and playback intervals. Before-and-after captures cover all phases. Physical iPhone play and human pronunciation review remain open.
+
+Chromium and WebKit passed 40 focused checks in portrait and landscape. Twenty extra runs covered all ten Piedras levels. Eight further finales cleared with all three lives and verified an actual landing on the open throat from the named checkpoint. The model checked the tongue telegraph and open state. All 90 sampled landscape frame intervals stayed at or below 18 ms, with zero gradient creation in the 24 sampled paints.
+
+The collection cleared 1,144 runs across 55 games and 572 levels. Both engines opened all 550 core stages and preserved 110 live sessions through rotation. The standalone matched all 2,169 required recordings. The static build passed with ALLOW_MISSING_VOICE=1 and the source TypeScript filter had no entries.
+
+The fresh Piedras bot finished 3/3 with three hearts and no page errors in 54 seconds.

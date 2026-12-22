@@ -834,6 +834,8 @@ The ten Solo levels have different board outlines and room colors. Each deal pla
 
 ## Las Piedras del Pantano · `piedras`
 
+Level ten keeps charge, sideways aim, wind and timed landings. Cross onto the named stone, use a spring stone and avoid the tongue, then save a named checkpoint and jump to the moving throat while it is open.
+
 | Batch | Item | Initial finding | Current behavior and limits |
 | --- | --- | --- | --- |
 | 320 | 1 | Core found | The green justo band indicates height. A precise release softens stone aging. Tests cover timed landings and charge updates. |

@@ -742,3 +742,14 @@ assert.equal(jailBeam(59, 13.8), 2);
 assert.equal(jailBeam(70, 13.8), 0, "the wall stops the beam");
 assert.equal(jailBeam(81, 13.8), 0, "the floor beyond the wall stays safe");
 console.log("PASS Laberinto staggered portcullises, timed warnings and wall-limited beam");
+
+const { toadStone, toadMouth, toadTongue } = compile("toadCrossing");
+assert.notEqual(toadStone(2, 3, 0, 0), toadStone(2, 3, 0, 1), "the final throat is a moving landing");
+assert.equal(toadMouth(2.24), true);
+assert.equal(toadMouth(2.26), false);
+assert.equal(toadMouth(3.52), true);
+assert.equal(toadTongue(1.9), 0);
+assert.equal(toadTongue(2.2), 1, "amber warning precedes the physical tongue");
+assert.equal(toadTongue(3.2), 2);
+assert.equal(toadTongue(4.12), 0);
+console.log("PASS Piedras moving throat, landing windows and tongue warning");
