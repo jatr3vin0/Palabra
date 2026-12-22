@@ -392,9 +392,9 @@ export class Session implements GameCtx {
     this.hintOn = false;
     this.setPrompt(
       mode === "w2p"
-        ? st === 0 ? { say: target.es, emoji: target.emoji } : st === 1 ? { say: target.es } : { say: target.es, es: target.es, en: target.en }
+        ? st === 0 ? { say: target.es, emoji: target.emoji } : st === 1 ? { say: target.es } : { say: target.es, es: target.es }
         : mode === "w2e"
-          ? { say: target.es, es: target.es, en: st <= 1 ? target.en : undefined }
+          ? { say: target.es, es: target.es, en: st === 0 ? target.en : undefined } // the meaning is shown only at the first, unscored meeting: later it IS the answer
           : mode === "p2w"
             ? { say: target.es, emoji: target.emoji, en: st >= 2 ? undefined : target.en }
             : { say: target.es, sub: target.en },
