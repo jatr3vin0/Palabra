@@ -48,7 +48,7 @@ import { paintSerpent, serpentOrders, serpentWard } from "./serpentWard";
 import { paintPress, pressDepot, pressOrders } from "./pressDepot";
 import { jailMaze, jailOrders, paintJailer } from "./jailMaze";
 import { organOrders, organWard, paintDirector } from "./organWard";
-import { onInterrupt } from "./interrupt";
+import { onBoardInterrupt, onInterrupt } from "./interrupt";
 import { paintToad, toadCrossing, toadOrders } from "./toadCrossing";
 import { goatOrders, goatSummit, paintGoat } from "./goatSummit";
 import { paintRival, rivalOrders, rivalRoad } from "./rivalRoad";
@@ -3306,7 +3306,10 @@ export function expedition(
     const disposeComet = comet?.listen((c as Session).engine?.canvas);
     const queenInputs = queen?.listen((c as Session).engine?.canvas, () => active && !flash && !done && !c.over);
     if (organ || toad || goat || race || sling || climb || nightChase || knot || circuit || sortie || aguijon || jaguar || eye || brimstone || comet || queen || owl || iron || dragon || raptor || abyss || guilt || joust || mole || glutton || warden || deluge || bear || mecha || sembrador || accuser || despair || watchmaker || chameleon || censor || forge || idol || rencor || foam) {
-      const dispose = onInterrupt(organ?.cancel ?? toad?.cancel ?? goat?.cancel ?? race?.cancel ?? sling?.cancel ?? climb?.cancel ?? nightChase?.cancel ?? knot?.cancel ?? circuit?.cancel ?? sortie?.cancel ?? aguijon?.cancel ?? jaguar?.cancel ?? eye?.cancel ?? comet?.cancel ?? queenInputs?.cancel ?? owl?.stop ?? iron?.cancel ?? dragon?.cancel ?? raptor?.cancel ?? abyss?.cancel ?? guilt?.cancel ?? joust?.cancel ?? mole?.cancel ?? glutton?.cancel ?? warden?.cancel ?? deluge?.cancel ?? bear?.cancel ?? foam?.cancel ?? rencor?.cancel ?? idol?.cancel ?? forge?.cancel ?? censor?.cancel ?? chameleon?.cancel ?? watchmaker?.cancel ?? despair?.cancel ?? accuser?.cancel ?? sembrador?.cancel ?? mecha?.cancel ?? (() => {}));
+      const releaseCancel = toad?.cancel ?? race?.cancel ?? sling?.cancel ?? eye?.cancel ?? iron?.cancel;
+      const dispose = releaseCancel
+        ? onBoardInterrupt(c, releaseCancel)
+        : onInterrupt(organ?.cancel ?? goat?.cancel ?? climb?.cancel ?? nightChase?.cancel ?? knot?.cancel ?? circuit?.cancel ?? sortie?.cancel ?? aguijon?.cancel ?? jaguar?.cancel ?? comet?.cancel ?? queenInputs?.cancel ?? owl?.stop ?? dragon?.cancel ?? raptor?.cancel ?? abyss?.cancel ?? guilt?.cancel ?? joust?.cancel ?? mole?.cancel ?? glutton?.cancel ?? warden?.cancel ?? deluge?.cancel ?? bear?.cancel ?? foam?.cancel ?? rencor?.cancel ?? idol?.cancel ?? forge?.cancel ?? censor?.cancel ?? chameleon?.cancel ?? watchmaker?.cancel ?? despair?.cancel ?? accuser?.cancel ?? sembrador?.cancel ?? mecha?.cancel ?? (() => {}));
       if (foam && typeof window !== "undefined") window.addEventListener("pointercancel", foam.cancel, true);
       if (rencor && typeof window !== "undefined") window.addEventListener("pointercancel", rencor.cancel, true);
       if (idol && typeof window !== "undefined") window.addEventListener("pointercancel", idol.cancel, true);

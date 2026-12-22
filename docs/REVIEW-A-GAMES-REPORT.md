@@ -3163,3 +3163,13 @@ The lightning call checks whether the recording fits before the strike. Shieldin
 Both browsers passed the storm and flood control scenarios on all ten levels, including shielding and reconnecting wires without duplicate credit. The physical flood still takes one life and leaves the vocabulary counters alone. Before-and-after storm captures show the same control affordances.
 
 The collection build cleared all 1,144 desktop and landscape campaigns across 55 games and 572 stages at full Spanish credit. The source diagnostic filter was empty. Hands-on phone and native-speaker listening checks remain open.
+
+### Touch cancellation in the arcade
+
+Honda, Piedras, Carriles, Deletrea, Frases and Bandejas now clear an unfinished drag, charge or swipe before a canceled touch reaches its release handler. The same handling covers the level-ten fights in Honda, Piedras, Carriles, Zona and Módulo. An already accepted delivery or an airborne shot keeps its state during an interruption. In Frases, the browser can still take focus to ask for microphone permission without dismissing the prompt or spending order time.
+
+The previous build failed the cancellation regression at level one of all six missions and in all five final fights. The updated build passed 480 mission cases spanning all ten levels and 40 finale cases in portrait and landscape Chromium and WebKit. Each case checks cancellation or lost capture, a delayed release from the old contact, and an intentional new gesture. The Spanish counters and lives stayed intact after interruptions. The 136 pause and rotation cases, 320 prior puzzle-board cases and 12 trusted Chromium cases also passed. The downloadable build passed 88 additional cancellation cases. Before-and-after portraits and landscapes show representative canceled actions in each changed game.
+
+No spoken lines changed. The archive matched all 2,169 required recordings and the source diagnostic filter was empty. All 1,144 campaigns across 55 games and 572 stages cleared at full Spanish credit. Hands-on iPhone controls, live recognition and native-speaker listening remain open.
+
+Four additional downloadable-build Frases cases passed the permission, timeout, rotation and stale-result checks in landscape Chromium and WebKit on levels one and ten.
