@@ -13,6 +13,7 @@ import { drawItem } from "./draw";
 import { perks } from "./armor";
 import { markSeen, pickWords, pool, record, S, stageOf } from "./store";
 import type { Word } from "./words";
+import { onAnswer } from "./engage/bridge";
 import { notifyUserGesture, speakSpanish, stopSpeaking } from "~/lib/voice";
 
 export const DW = 720;
@@ -27,7 +28,7 @@ export type Round = { target: Word; options: Word[]; mode: Mode };
 export type Prompt = { say: string; es?: string; emoji?: string; en?: string; sub?: string };
 export type Hud = { lives: number; maxLives: number; progress: number; goal: number; score: number; hints: number; combo: number };
 export type Practiced = { id: string; es: string; en: string; emoji: string; right: number; wrong: number };
-export type Result = { win: boolean; correct: number; wrong: number; score: number; stars: number; coins: number; practiced: Practiced[] };
+export type Result = { goal?: number; progress?: number; win: boolean; correct: number; wrong: number; score: number; stars: number; coins: number; practiced: Practiced[] };
 export type Hooks = { prompt(p: Prompt | null): void; hud(h: Hud): void; finish(r: Result): void };
 
 export interface Scene {
@@ -187,8 +188,35 @@ export class Engine {
   }
   held(d: Dir): boolean {
     if (this.dpadHeld.has(d)) return true;
+    if (this.padDirs.has(d)) return true;
     for (const k of this.keys) if (KEYDIR[k] === d) return true;
     return false;
+  }
+  /** Physical gamepad (handheld, Bluetooth pad): D-pad or left stick = directions, A/B/X/Start = act. Same paths as keyboard, so every game works with it. */
+  private padDirs = new Set<Dir>();
+  private padBtn = false;
+  private padRepeat = 0;
+  pollPad(dt: number): void {
+    const gp = typeof navigator !== "undefined" && navigator.getGamepads ? Array.from(navigator.getGamepads()).find((x) => x && x.connected) : undefined;
+    if (!gp) { this.padDirs.clear(); this.padBtn = false; return; }
+    const b = (i: number) => !!gp.buttons[i]?.pressed;
+    const ax = gp.axes[0] ?? 0, ay = gp.axes[1] ?? 0;
+    const now = new Set<Dir>();
+    if (b(12) || ay < -0.55) now.add("up");
+    if (b(13) || ay > 0.55) now.add("down");
+    if (b(14) || ax < -0.55) now.add("left");
+    if (b(15) || ax > 0.55) now.add("right");
+    const act = b(0) || b(1) || b(2) || b(3) || b(9);
+    if (now.size || act) notifyUserGesture();
+    this.padRepeat -= dt;
+    const fresh = [...now].filter((d) => !this.padDirs.has(d));
+    if (fresh.length) this.padRepeat = 0.28;
+    else if (this.repeatKeys && now.size && this.padRepeat <= 0) this.padRepeat = 0.14;
+    const fire = fresh.length ? fresh : this.repeatKeys && this.padRepeat === 0.14 ? [...now] : [];
+    for (const d of fire) this.scene?.dir?.(d);
+    if (act && !this.padBtn) this.scene?.act?.();
+    this.padDirs = now;
+    this.padBtn = act;
   }
   start(): void {
     if (this.raf) return;
@@ -198,6 +226,7 @@ export class Engine {
       this.last = now;
       this.t += dt;
       this.session?.tick(dt);
+      this.pollPad(dt);
       this.scene?.update(dt);
       const g = this.g;
       g.setTransform(this.scale * this.dpr, 0, 0, this.scale * this.dpr, 0, 0);
@@ -385,6 +414,7 @@ export class Session implements GameCtx {
     if (w) {
       if (meet) markSeen(w.id);
       else record(w.id, correct, this.assisted);
+      onAnswer(w.id, correct, { game: this.def.id, assisted: this.assisted, exam: !!this.def.exam, meet });   // engagement layer: ladder, drops, miles, league
       const pr = this.practiced.get(w.id) ?? { id: w.id, es: w.es, en: w.en, emoji: w.emoji, right: 0, wrong: 0 };
       if (correct) pr.right++;
       else pr.wrong++;
@@ -476,7 +506,7 @@ export class Session implements GameCtx {
       const stars = !this.endWin ? 0 : acc >= 0.9 ? 3 : acc >= 0.7 ? 2 : 1;
       const base = this.endWin ? 6 + stars * 3 : Math.min(4, this.correct);
       this.hooks.finish({
-        win: this.endWin, correct: this.correct, wrong: this.wrong, score: this.score, stars,
+        goal: this.goal, progress: this.progress, win: this.endWin, correct: this.correct, wrong: this.wrong, score: this.score, stars,
         coins: Math.round(base * this.coinBonus) + Math.min(40, this.extraCoins), practiced: [...this.practiced.values()],
       });
     }

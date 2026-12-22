@@ -4,9 +4,10 @@
  *  - SAVE: the pilgrim (look, coins, gear), story stage, per-game stars.
  * localStorage only; corrupt data falls back to fresh state, never a crash.
  */
-import { ALL_WORDS, MUNDO, UNIT_BY_ID, UNITS, type Unit, type Word } from "./words";
+import { ALL_WORDS, BY_ID, MUNDO, UNIT_BY_ID, UNITS, type Unit, type Word } from "./words";
 import { GAP, MASTERED_BOX, isNew, newCard, newPerTen, plan as srsPlan, review, stageOf as cardStage, type Card } from "./srs";
 import { STATION_COUNT, stationWords, unlockedWords } from "./stations";
+import { warm as warmUp } from "./engage/director";
 
 export type Rec = Card; // one card per word (src/quest/srs.ts) — shared by EVERY game; armor perks never touch it
 export type Gear = "belt" | "breastplate" | "shoes" | "shield" | "helmet" | "sword";
@@ -63,6 +64,20 @@ function write(k: string, v: unknown): void {
 }
 
 // ---------------- mastery ----------------
+/** Cards are written to storage at most once per 600 ms (and when the page is hidden/closed): with 5,000 words the whole map is ~0.5 MB, too heavy to re-serialise on every answer. */
+let flushTimer: ReturnType<typeof setTimeout> | null = null;
+function saveMastery(): void {
+  if (flushTimer) return;
+  flushTimer = setTimeout(flushMastery, 600);
+}
+export function flushMastery(): void {
+  if (flushTimer) { clearTimeout(flushTimer); flushTimer = null; }
+  if (mastery) write(MK, mastery);
+}
+if (typeof window !== "undefined") {
+  window.addEventListener("pagehide", flushMastery);
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "hidden") flushMastery(); });
+}
 let mastery: Record<string, Rec> | null = null;
 function M(): Record<string, Rec> {
   return (mastery ??= read<Record<string, Rec>>(MK, () => ({})));
@@ -82,14 +97,14 @@ export function record(id: string, correct: boolean, assisted = false): void {
   if (assisted) return;
   const m = M();
   m[id] = review(rec(id), correct, Date.now());
-  write(MK, m);
+  saveMastery();
 }
 /** A word that has been shown (picture + sound) but not yet asked: it graduates from stage 0 without moving up a box. */
 export function markSeen(id: string): void {
   const m = M();
   if (m[id]) return;
   m[id] = { ...newCard(), s: 1, last: Date.now() };
-  write(MK, m);
+  saveMastery();
 }
 /**
  * Where a word is in the picture-first ladder (0 new · 1 sound→picture · 2 picture→word · 3 word⇄English),
@@ -140,11 +155,11 @@ export function claimDaily(): { streak: number; coins: number; chest: boolean } 
 }
 /** Words learned (reached the daily-review boxes): what the HUD, the armor goals and the map count. */
 export function learnedCount(): number {
-  return Object.keys(M()).filter((id) => rec(id).box >= 2).length;
+  return Object.keys(M()).filter((id) => BY_ID[id] && rec(id).box >= 2).length; // ids from an older word list are ignored
 }
 /** Words truly mastered: answered correctly when due on several separate days over weeks. */
 export function strongCount(): number {
-  return Object.keys(M()).filter((id) => rec(id).box >= MASTERED_BOX).length;
+  return Object.keys(M()).filter((id) => BY_ID[id] && rec(id).box >= MASTERED_BOX).length;
 }
 /** Kept for old call sites: = learnedCount(). */
 export const masteredCount = learnedCount;
@@ -191,10 +206,10 @@ let noNew = false;
 /** Review-only stops (the Arbour, Beulah…): the engine asks only words already learned. */
 export function setNoNew(v: boolean): void { noNew = v; }
 export function pickWords(n: number, from: Word[] = pool(), exclude: string[] = []): Word[] {
-  const cand = from.filter((w) => !exclude.includes(w.id) && w.es.length <= 22 && w.en.length <= 26);
+  const cand = from.filter((w) => !exclude.includes(w.id) && w.es.length <= 22);
   const byId = new Map(cand.map((w) => [w.id, w]));
   const clash = (a: Word, b: Word) => a.es.toLowerCase() === b.es.toLowerCase() || a.en.toLowerCase() === b.en.toLowerCase() || (!!a.emoji && a.emoji === b.emoji);
-  const ids = srsPlan({ n: Math.min(cand.length, n * 3), now: Date.now(), cards: rec, pool: cand.map((w) => w.id), current: introQueue().map((w) => w.id).filter((id) => byId.has(id)), maxNew: noNew ? 0 : 3 });
+  const ids = srsPlan({ n: Math.min(cand.length, n * 3), now: Date.now(), cards: rec, pool: cand.map((w) => w.id), current: introQueue().map((w) => w.id).filter((id) => byId.has(id)), maxNew: noNew ? 0 : 3, warm: warmUp() });
   const out: Word[] = [];
   for (const id of ids) { const w = byId.get(id)!; if (out.length < n && !out.some((o) => clash(o, w))) out.push(w); }
   // top up with random distinct words (distractors) if the plan did not yield enough

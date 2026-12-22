@@ -11,7 +11,7 @@ transcription and retry / fall back to the original clip when it does not say th
 Needs: pip install f5-tts transformers soundfile ; ffmpeg ; weights jpgallegoar/F5-Spanish (CC-BY-NC 4.0 — non commercial).
 Resumable: results.jsonl in --out records each line; finished lines are skipped.
 """
-import argparse, difflib, json, os, re, subprocess, sys, time, unicodedata
+import sys, argparse, difflib, json, os, re, subprocess, sys, time, unicodedata
 import soundfile as sf
 
 ap = argparse.ArgumentParser()
@@ -25,6 +25,11 @@ ap.add_argument("--state", default="", help="f5-state.json: lines already verifi
 ap.add_argument("--device", default="cpu", help="cpu | cuda (a GPU, e.g. Colab T4: ~1–2 s per clip)")
 ap.add_argument("--skip-fallback", action="store_true", help="do not retry lines already recorded as fallback")
 ap.add_argument("--asr", default="openai/whisper-small", help="Whisper model that verifies each clip (medium is more reliable on a GPU)")
+ap.add_argument("--seed-base", type=int, default=0, help="shift the F5 seeds, so a rerun of failed lines tries different takes")
+ap.add_argument("--lone", action="store_true", help="single words: verified by Whisper's likelihood of the word vs its closest-sounding neighbours (Whisper cannot transcribe a lone word)")
+ap.add_argument("--tries", type=int, default=3, help="F5 takes per line before it is given up (more for stubborn lines)")
+ap.add_argument("--lone-min", type=float, default=1.0, help="lone words: smallest likelihood margin over the closest-sounding neighbour that counts as verified")
+ap.add_argument("--audit", action="store_true", help="re-listen to clips already installed (score<0.97, names, shouted words) with the strict per-word check; failures are written to audit.jsonl")
 ap.add_argument("--only", default="", help="JSON list of texts to (re)do, for testing")
 a = ap.parse_args()
 import torch
@@ -63,8 +68,12 @@ def speak(t):  # what F5 is asked to say: digits and level codes spelled out ("A
     t = re.sub(r"(?<=\d)-(?=\d)", " ", t).replace("·", ".")
     t = re.sub(r"\b[A-ZÁÉÍÓÚÑÜ]{2,}\b", lambda m: m.group(0).lower(), t)
     return re.sub(r"\d+", es_num, t)
+PRON = {"entereza": "en te re za", "Apollyon": "Apolión", "José": "Xosé", "hockey": "jóquey", "champú": "cham pú", "Iré": "I ré", "oeste": "o és te", "mánopo": "mano", "gemas": "jemas", "Gemas": "Jemas"}
+LONE_VARIANTS = {"ficha": ["ficha", "fi cha", "fichá", "ficha."], "harina": ["hariina", "ha rí na", "a ri na", "hariná", "harina"]}  # spellings tried in turn for lone words Whisper keeps mistaking for a neighbour  # spelling hints for F5 only (what Whisper must hear stays the original text)
 def say(t):  # what is actually fed to F5: a lone word with "ll" is respelled with "y" (Latin-American yeísmo; F5 otherwise says "dy")
     t = speak(t)
+    for k, v in PRON.items(): t = re.sub(r"\b" + k + r"\b", v, t)
+    t = re.sub(r"\b([Qq])u([eéiíEÉ])", lambda m: ("K" if m.group(1) == "Q" else "k") + m.group(2), t)   # F5 says "Qué" as "cu-é": spell it "ké" (voice input only)
     return re.sub(r"ll", "y", t) if len(t.split()) == 1 else t
 def fold(s):  # sounds-alike folding for the check only (Latin-American Spanish: b/v, s/z/c, ll/y, silent h, qu/c/k are homophones, Whisper cannot tell them apart)
     s = norm(s).replace("ll", "y").replace("qu", "k").replace("h", "")
@@ -87,13 +96,67 @@ def post(w, mp3):
           "silenceremove=start_periods=1:start_silence=0.10:start_threshold=-42dB,areverse,"
           "loudnorm=I=-18:TP=-2:LRA=9,apad=pad_dur=0.06")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", w, "-af", af, "-ac", "1", "-ar", "24000", "-b:a", "64k", mp3], check=True)
+def missing_words(heard, text):
+    """Content words of the line that Whisper did not hear (a mispronounced word: 'roca' heard as 'rofe', 'qué paz' as 'cuepas'). Numbers are skipped when Whisper wrote digits."""
+    hw = fold(heard).split(); digits = bool(re.search(r"\d", heard)); out = []
+    for w in fold(speak(text)).split():
+        if len(w) < 3 or (digits and w in _NUMW): continue
+        if max([difflib.SequenceMatcher(None, w, x).ratio() for x in hw] or [0]) < 0.8: out.append(w)
+    return out
+_NUMW = {fold(x) for x in ("cero uno dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciseis diecisiete dieciocho diecinueve veinte treinta cuarenta cincuenta sesenta setenta ochenta noventa cien ciento doscientos trescientos cuatrocientos quinientos mil veintiuno veintidos veintitres veinticuatro veinticinco veintiseis veintisiete veintiocho veintinueve").split()}
 def check(mp3, text):
+    sc, heard = _check(mp3, text)
+    if len(text.split()) >= 3 and sc >= 0.5 and not re.match(r"^(\w+): .*….* ¡\1!$", text):
+        miss = missing_words(heard, text)
+        if miss: return min(sc, 0.5), heard + "  [missing: " + ",".join(miss) + "]"
+    return sc, heard
+def _check(mp3, text):
     t = asr(mp3, generate_kwargs={"language": "spanish", "task": "transcribe", "max_new_tokens": 10 + 2 * len(text)})["text"]  # capped: Whisper loops on near-empty audio
     m = re.match(r"^(\w+): .*….* ¡\1!$", text)  # spelling lines ("pan: pe… a… ene. ¡pan!"): Whisper writes the letters ("P-A-N"), so only the word itself is verified: said at least twice
     if m: w = fold(m.group(1)); return (1.0 if fold(t).count(w) >= 2 else 0.5 * difflib.SequenceMatcher(None, fold(t), w * 2).ratio()), t
     return max(difflib.SequenceMatcher(None, norm(t), norm(speak(text))).ratio(), difflib.SequenceMatcher(None, fold(t), fold(speak(text))).ratio()), t
 
+from transformers import WhisperTokenizer
+_wtok = WhisperTokenizer.from_pretrained(a.asr); _wtok.set_prefix_tokens(language="spanish", task="transcribe", predict_timestamps=False)
+_wmodel = asr.model
+@torch.no_grad()
+def word_scores(mp3, words):
+    """Whisper cannot transcribe a lone word reliably (it invents 'Gracias por ver el vídeo'), so ask the other way round: how likely is each candidate word given the audio? Returns {word: log-likelihood}."""
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", mp3, "-ac", "1", "-ar", "16000", mp3 + ".16k.wav"], check=True)
+    au, _ = sf.read(mp3 + ".16k.wav"); os.remove(mp3 + ".16k.wav")
+    dev = next(_wmodel.parameters()).device; dt = next(_wmodel.parameters()).dtype
+    feats = asr.feature_extractor(au.astype("float32"), sampling_rate=16000, return_tensors="pt").input_features.to(dev, dt)
+    enc = _wmodel.model.encoder(feats).last_hidden_state; npre = len(_wtok.prefix_tokens) - 1; out = {}
+    for w in words:
+        ids = torch.tensor([_wtok(" " + w).input_ids], device=dev)
+        lg = _wmodel(encoder_outputs=(enc,), decoder_input_ids=ids[:, :-1]).logits.float()
+        out[w] = float(torch.log_softmax(lg, -1).gather(2, ids[:, 1:].unsqueeze(-1)).squeeze(-1)[0][npre:].sum())
+    return out
+def lone_word(text, dest, alex_s, neighbours):
+    """A lone word: up to 8 F5 takes (different seeds and lengths); a take passes when the target word is the most likely of its ~12 closest-sounding neighbours plus random words, by a clear margin (calibrated: 79/80 verified words pass, confusions like silla/villa fail)."""
+    best = (-99.0, ""); tries = 0
+    cands = [text] + neighbours
+    for att in range(max(8, a.tries)):
+        tries += 1; w = dest + ".w.wav"
+        gen = max(0.7, alex_s * (1.0 + 0.12 * (att % 4)))
+        with torch.autocast(a.device, dtype=torch.float16, enabled=(a.device != "cpu")):
+            f5.infer(ref_file=a.ref, ref_text=a.ref_text, gen_text=(lambda v: say(v[att % len(v)]) if v else say(text))(LONE_VARIANTS.get(text)).replace("¡", "").replace("¿", ""), file_wave=w, remove_silence=False,
+                     seed=7 + a.seed_base + att * 13, nfe_step=a.nfe, fix_duration=REF_DUR + gen)
+        post(w, dest + ".try.mp3"); os.remove(w)
+        d = dur(dest + ".try.mp3")
+        if 0.25 <= d <= 2.6:
+            sc = word_scores(dest + ".try.mp3", cands); other = max(v for k, v in sc.items() if k != text); margin = sc[text] - other
+            heard = max(sc, key=sc.get)
+            if margin > best[0]: best = (margin, f"{heard} ({margin:+.1f})"); os.replace(dest + ".try.mp3", dest)
+            else: os.remove(dest + ".try.mp3")
+            if best[0] >= 1.5: break
+        else:
+            os.remove(dest + ".try.mp3")
+    ok = best[0] >= a.lone_min
+    return ok, (1.0 if ok else 0.5), best[1], tries
+
 man = json.load(open(a.manifest))["clips"]; voices = a.voices.split(",")
+LONE_POOL = sorted({t for d in man.values() for t in d if " " not in t and t.isalpha()})
 jobs = sorted([(v, t, f) for v in voices for t, f in man.get(v, {}).items()], key=lambda j: (len(j[1]), j[2]))  # short lines (the vocabulary) first
 if a.only:  # test mode: arbitrary texts; the length prior is <orig>/x/<index>.mp3
     keep = json.loads(a.only); jobs = [("narrator", t, "x/%d.mp3" % i) for i, t in enumerate(keep)]
@@ -106,6 +169,16 @@ if a.state and os.path.exists(a.state):
     done |= {f for (_, t, f) in jobs if st.get(f, {}).get("status") == "f5" and st[f].get("text") == t}
     if a.skip_fallback: done |= {f for (_, t, f) in jobs if st.get(f, {}).get("status") == "fallback" and st[f].get("text") == t}
 t0 = time.time(); fails = 0
+if a.audit:
+    st = json.load(open(a.state))["clips"]; auf = os.path.join(a.out, "audit.jsonl"); seen = {json.loads(l)["file"] for l in open(auf)} if os.path.exists(auf) else set()
+    for idx, (v, text, f) in enumerate(jobs):
+        e = st.get(f, {}); src = os.path.join(a.orig, f)
+        if f in seen or e.get("status") != "f5" or len(text.split()) < 2 or not os.path.exists(src): continue
+        if not (e.get("score", 1) < 0.97 or re.search(r"[A-ZÁÉÍÓÚÑ]{3,}|José|hockey", text)): continue
+        sc, heard = check(src, text)
+        open(auf, "a").write(json.dumps({"file": f, "voice": v, "text": text, "score": round(sc, 2), "heard": heard, "bad": sc < 0.92 or "[missing" in heard}, ensure_ascii=False) + "\n")
+        if (idx + 1) % 20 == 0: print(f"audit {idx+1}/{len(jobs)}", flush=True)
+    print("audit done", flush=True); sys.exit(0)
 for idx, (v, text, f) in enumerate(jobs):
     if f in done: continue
     orig = os.path.join(a.orig, f); alex = dur(orig) if os.path.exists(orig) else max(0.6, 0.075 * len(text))
@@ -114,15 +187,15 @@ for idx, (v, text, f) in enumerate(jobs):
     def render(txt, alex_s, dest, long_line):
         """One F5 take (up to 3 attempts, seeds differ), verified by Whisper. Returns (ok, best_score, heard, tries)."""
         best = (-1, ""); ok = False; tries = 0
-        for att in range(3):
+        for att in range(a.tries):
             tries += 1
-            gen = max(0.7, alex_s * (1.10 + 0.18 * att))
+            gen = max(0.7, alex_s * (1.10 + 0.18 * (att % 3)))
             w = dest + ".wav"
             _t = time.time()
             say_text = say(txt).replace("¡", "").replace("¿", "")  # the inverted marks get vocalised as a stray sound
             with torch.autocast(a.device, dtype=torch.float16, enabled=(a.device != "cpu")):
                 f5.infer(ref_file=a.ref, ref_text=a.ref_text, gen_text=say_text, file_wave=w, remove_silence=False,
-                         seed=7 + att * 11, nfe_step=a.nfe,
+                         seed=7 + a.seed_base + att * 11, nfe_step=a.nfe,
                          fix_duration=None if long_line else REF_DUR + gen, speed=(0.95 - 0.05 * att) if long_line else 1.0)
             tm["f5"] += time.time() - _t; _t = time.time()
             post(w, dest + ".try.mp3"); os.remove(w)
@@ -147,6 +220,11 @@ for idx, (v, text, f) in enumerate(jobs):
         for pd in pieces:
             if os.path.exists(pd): os.remove(pd)
         os.remove(lst)
+    elif a.lone and " " not in text.strip() and len(text) <= 14:
+        import difflib as _dl, random as _rn
+        nb = sorted([p for p in LONE_POOL if p != text], key=lambda p: -_dl.SequenceMatcher(None, p, text).ratio())[:12]
+        nb += _rn.Random(text).sample([p for p in LONE_POOL if p not in nb and p != text], 10)
+        ok, sc, heard, tries = lone_word(text, outp, alex, nb); best = (sc, heard)
     else:
         ok, sc, heard, tries = render(text, alex, outp, False); best = (sc, heard)
     if not ok:

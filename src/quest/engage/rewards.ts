@@ -1,0 +1,120 @@
+/**
+ * RewardScheduler (spec Part E): variable timing and size, generous average, never a drought.
+ *  - word-card drops: 25 % per qualifying action, GUARANTEED by the 6th without one (pity timer);
+ *  - chests at milestones: 60 % common · 25 % rare · 10 % gear · 5 % golden moment; the shake is the cue, the contents the bonus;
+ *  - golden hour: ~1 session in 40, three minutes where every drop is rare-or-better;
+ *  - miles: the shared currency; the camp chest opens when the bar fills.
+ * Only play earns anything. Nothing is sold, nothing can be lost.
+ */
+import { CFG } from "./config";
+import { E, dayKey, now, saveEngage, seeded, track } from "./state";
+import { rarityOf, wx, type Rarity } from "./mastery";
+
+export type Grant =
+  | { type: "card"; id: string; rarity: Rarity; dup: boolean; reason: string }
+  | { type: "chest"; kind: "milestone" | "camp" | "daily" | "first"; reason: string }
+  | { type: "gear"; reason: string }
+  | { type: "ink"; n: number; reason: string }
+  | { type: "miles"; n: number; reason: string }
+  | { type: "golden"; seconds: number; reason: string }
+  | { type: "craft"; id: string; reason: string };
+
+let rng: () => number = Math.random;
+/** Tests inject a seeded generator. */
+export function setRng(f: () => number): void { rng = f; }
+let poolOf: () => string[] = () => [];
+/** The ids of every unlocked word (the director wires this to the store). */
+export function setPoolProvider(f: () => string[]): void { poolOf = f; }
+export const goldenActive = (t = now()): boolean => E().goldenUntil > t;
+const RANK: Record<Rarity, number> = { common: 0, rare: 1, golden: 2 };
+
+/** Add a card to the album; a duplicate becomes ink (so nothing is ever worthless). */
+export function collect(id: string, reason: string): Grant {
+  const w = (E().words[id] ??= wx(id)), dup = !!w.col;
+  if (dup) E().ink += CFG.ink.perDuplicate; else w.col = 1;
+  track("card", id, dup ? "dup" : "new");
+  saveEngage();
+  return { type: "card", id, rarity: rarityOf(id), dup, reason };
+}
+/** Words the player has met but whose card is not yet in the album, best-rarity first when `min` is set. */
+function uncollected(min: Rarity): string[] {
+  const all = poolOf().filter((id) => (E().words[id]?.pk ?? 0) >= 1 && !E().words[id]?.col && RANK[rarityOf(id)] >= RANK[min]);
+  return all;
+}
+function pickWord(prefer: string | null, min: Rarity): string | null {
+  const cand = uncollected(min);
+  if (prefer && RANK[rarityOf(prefer)] >= RANK[min] && !E().words[prefer]?.col) return prefer;
+  if (cand.length) return cand[Math.floor(rng() * cand.length)];
+  // nothing new at that rarity: any word of that rarity the player has met (a duplicate → ink), else the answered word
+  const met = poolOf().filter((id) => (E().words[id]?.pk ?? 0) >= 1 && RANK[rarityOf(id)] >= RANK[min]);
+  if (met.length) return met[Math.floor(rng() * met.length)];
+  return prefer;
+}
+
+/** A qualifying action = a correct, unassisted, word-critical answer outside an exam. Returns a card grant when the drop fires. */
+export function maybeDrop(wordId: string): Grant | null {
+  const e = E();
+  e.sinceDrop++;
+  const first = !e.firstDone;
+  const fire = first || e.sinceDrop >= CFG.drop.pity || rng() < CFG.drop.chance;
+  if (!fire) { saveEngage(); return null; }
+  e.sinceDrop = 0; e.firstDone = 1;
+  const id = pickWord(wordId, goldenActive() ? "rare" : "common");
+  if (!id) { saveEngage(); return null; }
+  return collect(id, first ? "first" : goldenActive() ? "golden-hour" : "drop");
+}
+
+/** Open a chest: rolls the published table. Gear is returned as its own grant (the UI hands it to the armor forge). */
+export function openChest(kind: "milestone" | "camp" | "daily" | "first", t = now()): Grant[] {
+  const e = E(), C = CFG.chest, r = rng(), out: Grant[] = [];
+  e.chestsOpened++;
+  track("chest", kind, e.chestsOpened);
+  const card = (min: Rarity, why: string) => { const id = pickWord(null, min); if (id) out.push(collect(id, why)); else { e.ink += 3; out.push({ type: "ink", n: 3, reason: why }); } };
+  if (kind === "first") { card("common", "first-chest"); }
+  else if (r < C.common) card("common", "chest-common");
+  else if (r < C.common + C.rare) card("rare", "chest-rare");
+  else if (r < C.common + C.rare + C.gear) out.push({ type: "gear", reason: "chest-gear" });
+  else { e.goldenUntil = t + CFG.goldenHour.seconds * 1000; out.push({ type: "golden", seconds: CFG.goldenHour.seconds, reason: "chest-golden" }); card("rare", "chest-golden"); }
+  saveEngage();
+  return out;
+}
+
+/** Roll the golden hour once per game session (deterministic per day + session number, so it is reproducible). */
+export function rollGoldenHour(t = now()): Grant | null {
+  const e = E(), day = dayKey(t);
+  if (e.sessionsToday.day !== day) e.sessionsToday = { day, n: 0 };
+  e.sessionsToday.n++; e.sessions++;
+  const r = seeded(`golden|${day}|${e.sessions}`)();
+  if (r < 1 / CFG.goldenHour.oneIn) {
+    e.goldenUntil = t + CFG.goldenHour.seconds * 1000;
+    track("golden", day, e.sessions);
+    saveEngage();
+    return { type: "golden", seconds: CFG.goldenHour.seconds, reason: "golden-hour" };
+  }
+  saveEngage();
+  return null;
+}
+
+/** Miles: the universal progress currency. The camp bar fills; when it overflows a camp chest opens. Returns grants (miles first, then the chest). */
+export function addMiles(n: number, reason: string): Grant[] {
+  const e = E(), out: Grant[] = [];
+  if (n <= 0) return out;
+  e.miles += n; e.milesTotal += n;
+  out.push({ type: "miles", n, reason });
+  while (e.miles >= CFG.miles.campBar) { e.miles -= CFG.miles.campBar; out.push({ type: "chest", kind: "camp", reason: "camp-bar" }); }
+  saveEngage();
+  return out;
+}
+export const milesToChest = (): number => Math.max(0, CFG.miles.campBar - E().miles);
+
+/** Craft a chosen missing COMMON card from ink (10 ink = 1 card). Returns the grant or null if it cannot be done. */
+export function craft(id: string): Grant | null {
+  const e = E();
+  if (e.ink < CFG.ink.inkPerCard || e.words[id]?.col || rarityOf(id) !== "common") return null;
+  e.ink -= CFG.ink.inkPerCard;
+  const w = (e.words[id] ??= wx(id)); w.col = 1;
+  if (w.pk < 1) w.pk = 1;
+  track("craft", id);
+  saveEngage();
+  return { type: "craft", id, reason: "ink" };
+}
