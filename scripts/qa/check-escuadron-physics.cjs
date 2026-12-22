@@ -8,6 +8,7 @@ const mods = {
   "./surge": { onSurge: (c, f) => (c.power = f) },
   "./coach": { cue: noop },
   "./squadron": {},
+  "./squadronArt": {},
   "./thumbs": { axes: (c) => c.pad },
   "./field": {
     retain: (a, keep) => {

@@ -564,6 +564,8 @@ Level ten keeps automatic bounces and one-way ledges. Land on the tool named in 
 
 ## Escuadrón de Palabras · `escuadron`
 
+The final Accuser fight now continues the shooter with physical hull hits. Destroy a diving pair, collect the cargo called in Spanish and fire charged shots into the shield. Pass the mine screen to shoot open the wing cage. Two moving doors obstruct the last weapon banks until the pilot lines up the opening and completes the extraction. Correct cargo also repairs hull plating. Wrong cargo costs a heart and repeats the same word.
+
 | Batch | Item | Initial finding | Current behavior and limits |
 | --- | --- | --- | --- |
 | 320 | 1 | Partial | The marked courier now flies a centered figure eight or contracting spiral into a rotating slot. It cannot be eliminated before the first visible turn. A new cargo call waits until its entry is complete. Destroying it on entry adds two focus. Isolated checks cover both halves and all six slots. |

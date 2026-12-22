@@ -46,7 +46,7 @@ Comecocos de Palabras | Claustro de las Sombras | Hambre de la Noche | Clear emb
 Vuelo del Ángel | Corrientes de Beula | Gavilán del Temor | Claim the named feather and fly through the dive gap → Use the wind feather to thread moving rings → Cross both storm seals and fly through the open eye | Wider flight windows
 El Ahorcado Amable | Puente de Esperanza | Nudo de Desesperación | Land on the missing-letter ferry → Fill two gaps and pass the swinging weight → Tie three letter anchors and cross both timed locks | Wider ferry landings
 La Gran Carrera | Circuito de la Feria | Auriga de Vanagloria | Pass market traffic on named fuel → Race the wet canal with a grip bonus → Boost over the centered drawbridge and finish first | Longer nitro
-Escuadrón de Palabras | Flota de Destrucción | Nave del Acusador | Line up below the shield to fire → Join the two live terminals → Intercept the orbit |  Hold the central firing lane
+Escuadrón de Palabras | Flota de Destrucción | Nave del Acusador | Shoot down the diving pair and pierce the shield with named cargo → Breach the mine screen and rescue the wing with live fire → Shoot through paired moving doors, strip the banks and core, then fly through the exit | Carried wing, hull plating and precision charge
 Lluvia de Meteoros | Cinturón de la Ruina | Cometa del Juicio | Mine the called ore and break both sides of the comet's crust → Cut the moving tow cable and carry the named salvage through a drifting gate → Pulse the escort back and fire through the comet's open core | Armor, jump reserves and a physical repulsion pulse
 Enjambre de Neón | Enjambre de la Lisonja | Reina de Luz Falsa | Charge at the named well and target live prisms → Shoot two cage latches and strafe through the moving gap → Pulse the Queen's shield and shoot her exposed core, then extract | Twin-stick movement, physical well gravity, pulses and a recoverable core window
 Bloques de Palabras | Torres de Moralidad | Arquitecto de Babel | Push the crate along its rail → Change lanes to catch gold → Stay on the seal to charge |  Drop straight down
@@ -95,11 +95,10 @@ The campaign test checks all 55 routes and their ten standard levels. Each route
 
 ### Post-mission finale audit · 22 December
 
-The latest 550-level browser sweep still reached a shared objective sequence after the native mission in nine games. Several of these games already have their own native boss scenes. The extra encounter also needs to carry the same movement, hazards and earned equipment through to the final win.
+The latest 550-level browser sweep still reached a shared objective sequence after the native mission in eight games. Several of these games already have their own native boss scenes. The extra encounter also needs to carry the same movement, hazards and earned equipment through to the final win.
 
 | Game | Shared instruction recorded by the level-ten run |
 | --- | --- |
-| Escuadrón de Palabras | Intercept the orbit |
 | Bloques de Palabras | Stay on the seal to charge |
 | Columnas de Gemas | Trace the glyphs in order |
 | Pastillas y Virus | Push the crate along its rail |
