@@ -421,6 +421,59 @@ async function scenario({ level, mode }) {
     check(c.progress === 4, "reroute");
     return { shots, progress: c.progress };
   }
+  if (mode === "bridgeRepair") {
+    for (let i = 0; i < 4; i++) wire(i);
+    until(() => d().board === 2);
+    const { bridge, bridgeCells, route, offsets } = d();
+    check(bridge >= 0 && bridgeCells.length > 0, "fixed bridge");
+    const [upper, lower] = route;
+    wire(1);
+    wire(0);
+    const lives = c.lives;
+    const credit = c.progress;
+    const stillLower = () =>
+      d().paths[1].join() === lower.join() &&
+      bridgeCells.every((j) => d().owners[j] === 1);
+    check(
+      d().bridgeLatched && d().upper === 0 && stillLower(),
+      "folded over intact underpass",
+    );
+    tap(-2);
+    check(
+      d().bridgeLatched && d().upper === 0 && d().span < 0,
+      "bridge control cannot reopen an occupied span",
+    );
+    snap("folded");
+    tap(upper[0]);
+    check(
+      !d().bridgeLatched &&
+        d().upper < 0 &&
+        d().paths[0].length === 1 &&
+        stillLower(),
+      "source clears only its own upper cable before reopening",
+    );
+    wire(0);
+    check(
+      d().bridgeLatched &&
+        d().upper === 0 &&
+        stillLower() &&
+        c.progress === credit &&
+        c.lives === lives &&
+        !c.wrong,
+      "replacement folds with no duplicate credit or lost lower cable",
+    );
+    for (let i = 2; i < 4; i++) wire(i);
+    check(
+      c.progress === 8 && d().spare === 0 && d().span < 0,
+      "one bridge at completion",
+    );
+    return {
+      shots,
+      progress: c.progress,
+      upperWidth: offsets[0] ? 2 : 1,
+      lowerWidth: offsets[1] ? 2 : 1,
+    };
+  }
   if (mode === "portable" || mode === "cross") {
     const v = d();
     check(!v.spare && v.bridge < 0, "street with no built-in bridge");
@@ -1018,7 +1071,7 @@ async function scenario({ level, mode }) {
     if (process.env.BROWSER && process.env.BROWSER !== lib.name()) continue;
     for (const mode of (
       process.env.MODES ||
-      "festival,tide,voltage,cool,risk,clean,duo,race,detour,late,block,narrow,thick,crew,small,faults,rail,mixedRail,load,portable,lamp,snap,cross"
+      "festival,tide,voltage,cool,risk,clean,duo,race,detour,late,block,narrow,thick,crew,small,faults,rail,mixedRail,load,portable,lamp,snap,bridgeRepair,cross"
     ).split(",")) {
       const b = await lib.launch();
       try {
