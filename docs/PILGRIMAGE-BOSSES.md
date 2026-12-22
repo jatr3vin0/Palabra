@@ -51,7 +51,7 @@ Lluvia de Meteoros | Cinturón de la Ruina | Cometa del Juicio | Mine the called
 Enjambre de Neón | Enjambre de la Lisonja | Reina de Luz Falsa | Charge at the named well and target live prisms → Shoot two cage latches and strafe through the moving gap → Pulse the Queen's shield and shoot her exposed core, then extract | Twin-stick movement, physical well gravity, pulses and a recoverable core window
 Bloques de Palabras | Torres de Moralidad | Arquitecto de Babel | Complete two square foundations → Rotate drill bars into the ash vents → Fit the two crown keyways under closing jaws | Earned shield, returning slow fall and hard-drop ram
 Columnas de Gemas | Pilares de Sal | Ídolo de la Codicia | Complete diagonal salt circuits → Seal horizontal press veins → Extract both crown prisms with two-wave chains | Earned prism shield, Super and teleport
-Pastillas y Virus | Hospital de Misericordia | Peste del Rencor | Break the shell, catch both halves → Find gold, avoid its red reflection → Push the crate along its rail |  Reverse vertically and land level
+Pastillas y Virus | Hospital de Misericordia | Peste del Rencor | Cure linked drain pairs → Carry split halves into separated relays → Crack the core in Spanish color order, then cure from the inverted inlet | Earned ward shield, serum and slow fall
 Gemas Rompedoras | Minas de Demas | Demas el Avaro | Break ore and catch the shard → Move the ore cart along its track → Intercept bouncing ore |  Cut across on a diagonal
 Burbujas de Palabras | Pozos de Agua Viva | Leviatán de Espuma | Intercept the rebound → Intercept the orbit → Break the shell, catch both halves |  Bounce off the bottom
 Vigas y Barriles | Andamios del Castillo | Gigante Desesperación | Equip the named hammer and break two latches → Ride the clutch-powered lift and jump the broken catwalk → Unlock the captive and take three marked drops to the gate | Earned brace and quick footing
@@ -89,17 +89,16 @@ Demas el Avaro now runs a three-track mine train, drops paired counterweights, a
 
 The Idol of Greed keeps the falling-jewel well. Salt rain strikes alternate lanes, the press shuts the outer channels around a safe opening, and the crown sends offset moving rows. Diagonal and horizontal matches crack its seals. Recovering either buried crown prism requires a second wave. See the [falling-well review](REVIEW-A-GAMES-REPORT.md#columnas-de-gemas--el-pozo-del-ídolo).
 
-Peste del Rencor in Píldoras uses the clinic’s three distinct cultures. Red leaps, yellow divides and blue sends a cold front with two thawed passages. The [clinic review](REVIEW-A-GAMES-REPORT.md#píldoras--ten-treatment-trials-and-peste-del-rencor) records safe lanes, damage and kept prescription credit.
+Peste del Rencor attacks a live treatment bottle. Red leaps across alternating columns, gold forks into two paths, and blue cold fronts sweep through marked openings. Players complete linked cures, guide separate doses and hit the color-ordered nucleus through its inverted inlet. See [the containment review](REVIEW-A-GAMES-REPORT.md#pastillas-y-virus--contención-del-rencor).
 
 The campaign test checks all 55 routes and their ten standard levels. Each route has ten different terrain and gift assignments. It verifies 150 standard guardian names, body outlines and sampled collision patterns. It also verifies 55 exclusive final silhouettes and objective sequences, 55 distinct sampled attack patterns in each final phase, 55 arena and gift pairings, and 550 place and power combinations. The attack test runs the game's collision code over a fixed set of positions and times. Browser campaigns and screenshots cover the playable versions of these encounters. Physical-device acceptance remains open.
 
 ### Post-mission finale audit · 22 December
 
-The latest 550-level browser sweep still reached a shared objective sequence after the native mission in two games. Both of these games already have their own native boss scenes. The extra encounter also needs to carry the same movement, hazards and earned equipment through to the final win.
+The latest 550-level browser sweep still reached a shared objective sequence after the native mission in one game. Burbujas already has a native boss scene. The extra encounter also needs to carry the same movement, hazards and earned equipment through to the final win.
 
 | Game | Shared instruction recorded by the level-ten run |
 | --- | --- |
-| Pastillas y Virus | Push the crate along its rail |
 | Burbujas de Palabras | Break the shell and catch both halves |
 
 The roster and collision samples establish that the assigned guardians differ in appearance and attack patterns. Review of actual play still has to establish how different each encounter feels, including at the slower settings.

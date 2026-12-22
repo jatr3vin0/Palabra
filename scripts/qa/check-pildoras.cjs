@@ -16,6 +16,10 @@ async function scenario({ level, mode, audio }) {
     pack = q.session().pool().slice(0, 5);
     q.closeAll();
   }
+  // These cases isolate clinic actions. A carried festival can otherwise
+  // trigger a free Remedy against the single germ planted by a fixture.
+  const profile = Number(localStorage.getItem("pal.caravan.player")) || 0;
+  localStorage.setItem("pal.caravan.pildoras." + profile + ".event", "600");
   q.play("pildoras", pack, undefined, level);
   const c = q.session(),
     s = c.scene,

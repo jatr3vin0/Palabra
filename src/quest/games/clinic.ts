@@ -1,3 +1,4 @@
+import type { WardKit } from "./rencorWard";
 import type { GameCtx, Round, Scene, Pt } from "../engine";
 import { clamp } from "../draw";
 import { T } from "../spoken";
@@ -127,7 +128,7 @@ const behaviorCue = (action: GermAction) =>
   Math.floor(action.source / W) !== Math.floor(action.cell / W)
     ? T.wardJump
     : verbs[action.parent.k];
-export function clinic(c: GameCtx): Scene {
+export function clinic(c: GameCtx): Scene & { wardKit: () => WardKit } {
   c.manualEnd = true;
   const stage = stageIndex(c),
     level = stage + 1,
@@ -1863,6 +1864,7 @@ export function clinic(c: GameCtx): Scene {
     }
   }
   return {
+    wardKit: () => ({ shield, serum, slow }),
     update: tick,
     draw,
     down,

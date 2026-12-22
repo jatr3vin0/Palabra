@@ -889,6 +889,8 @@ Level ten keeps charge, sideways aim, wind and timed landings. Cross onto the na
 
 ## Pildoras · `pildoras`
 
+The Peste del Rencor finale uses native link, match, split and reversal physics. Spoken colors determine each treatment. Red leaps, gold forks and cold fronts hit the actual falling dose and can leave rubble or ice. See [the containment review](REVIEW-A-GAMES-REPORT.md#pastillas-y-virus--contención-del-rencor).
+
 Ten infection reliefs and prescribed cures supplement the existing bottle silhouettes. A charged dose must cure the marked virus color to earn the local perk. See the [clinic review](REVIEW-A-GAMES-REPORT.md#píldoras--ten-treatment-trials-and-peste-del-rencor).
 
 | Batch | Item | Initial finding | Current behavior and limits |

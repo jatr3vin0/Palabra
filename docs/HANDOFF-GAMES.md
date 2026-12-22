@@ -239,7 +239,7 @@ The transferred games aventura, carrera, deletrea, frases, parejas, conecta, ban
 | tunel | bot-pass | 3/3 in 58s · Ten wells, 30 audio checks and three-phase Abyss Worm |
 | ciempies | bot-pass | 3/3 in 59s · Ten gardens and Oruga root, split, bunker key and poison exit |
 | columnas | bot-pass | 10/10 in 35s · Ten chambers and an Idol finale built on diagonal circuits, horizontal matches and buried-prism cascades · see the [finale review](REVIEW-A-GAMES-REPORT.md#columnas-de-gemas--el-pozo-del-ídolo) |
-| pildoras | bot-pass | 10/10 in 31s · Timed germ actions, audible warnings and the three-part Peste del Rencor finale · see the [warning review](REVIEW-A-GAMES-REPORT.md#píldoras--audible-germ-warnings) |
+| pildoras | bot-pass | 10/10 in 34s · Linked cures, split relays and an inverted final nucleus · see the [containment review](REVIEW-A-GAMES-REPORT.md#pastillas-y-virus--contención-del-rencor) |
 | gemas | bot-pass | 10/10 in 37s · Steerable called breakers, rival warnings and the Demas finale · see the [steering review](REVIEW-A-GAMES-REPORT.md#gemas--steerable-breakers-and-rival-cues) |
 | burbujas | bot-pass | 12/12 in 43s · Ten wells, trajectory rewards, touch cancellation and safe Leviathan hints · see the [review report](REVIEW-A-GAMES-REPORT.md#burbujas--safer-leviathan-approaches) |
 | comando | bot-pass | 7/7 in 72s · Ally warnings above, to either side and below the train · see the [grate review](REVIEW-A-GAMES-REPORT.md#comando--scout-warnings-below-the-train) |
