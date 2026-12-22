@@ -330,6 +330,7 @@ export function guided<S extends PanelScene>(
     id === "frases" ? c : undefined,
   );
   let current: Round | undefined,
+    spokenRound: Round | undefined,
     calling = false,
     protectedFor = 0,
     deferred = "",
@@ -427,7 +428,12 @@ export function guided<S extends PanelScene>(
       protectedFor = id === "modulo" ? 0.86 : 1.65;
       deferred = "";
       deferredSide = undefined;
-      radio.send(w.es, true);
+      const announced = current;
+      spokenRound = announced;
+      // Decoding can finish after a quick match or after the field rolls over.
+      // Keep the line that's already playing and drop stale calls before they start.
+      radio.send(w.es, true, undefined, undefined,
+        () => !c.over && current === announced && spokenRound === announced);
       effect(c, "guide", 0, 0, "♫  " + action);
       return current;
     } finally {
@@ -450,6 +456,7 @@ export function guided<S extends PanelScene>(
     const before = c.lives,
       w = word ?? current?.target;
     const assisted=c.assisted;
+    if (ok && w && spokenRound?.target.id === w.id) spokenRound = undefined;
     if (ok && w) world.remember?.(w);
     resolving = true;
     try {

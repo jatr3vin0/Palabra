@@ -3089,3 +3089,11 @@ The standalone layout sweep also opened every standard level in both browsers. A
 Browser cancellation launched a column in Columnas and rotated pieces in Píldoras and Gemas. In Bloques, losing capture and then receiving a delayed release could still land a piece. The four boards now clear their drag before the canceled contact can be treated as an intentional release. A fresh touch can still rotate or land its piece. The engine and grading rules stay the same.
 
 The standalone preview passed 320 cases spanning all ten levels of each board, two orientations, two browser engines and both cancellation events. Each case checked the board and Spanish counts through cancellation and a delayed release, then sent a fresh deliberate release. Browser-generated touch checks in both orientations passed for the Babel, Idol, Rencor and Accuser finales. Before-and-after captures cover the four boards in both layouts. No new spoken text. Physical iPhone testing remains open.
+
+### Vocabulary calls during audio loading
+
+A delayed decode reproduced an obsolete word playing after the next word had appeared. The radio now validates pending vocabulary against the active round before it starts a recording or sends it to the backup player. A correct match also clears a pending call for that word. Audio already playing finishes, and a wrong answer can still bring back the same word on the retry.
+
+The controlled tests delay a real recorded word until the field changes, force decoding to fail, switch while the original recording is playing, solve before playback and retry the same word. They identify recordings by their audio bytes and check the order of starts and ends. No new spoken text or recordings.
+
+All ten controlled playback cases passed in the built site and again in the standalone preview. The restart check passed all four cases using Web Audio and the backup player. The opening sweep sampled all 55 games in both browsers, with focused actions for Simón, Adivina and Crucigrama. Every game had a complete opening cue and the sampled narration did not overlap. All 1,144 core and extended level runs finished at full Spanish credit. The standalone archive still matches all 2,169 required recordings. Human pronunciation and physical iPhone play remain open.

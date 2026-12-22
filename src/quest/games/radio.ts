@@ -203,9 +203,9 @@ export function gameRadio(
       rewards.push(r);
     } else void start(r);
   }
-  function send(text: string, target = false, side?: Direction, part?: number) {
+  function send(text: string, target = false, side?: Direction, part?: number, valid?: CueValidity) {
     if (!live || !text) return;
-    const r: Request = { text, target, side: part === -1 ? 1 : side, part };
+    const r: Request = { text, target, side: part === -1 ? 1 : side, part, valid };
     if (!playing) void start(r);
     else if (target || !next?.target) next = r;
   }
