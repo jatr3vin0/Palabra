@@ -1,3 +1,4 @@
+// CONTRACT fixed: [comecocos: maze, ghosts, pellets and pill, instructions]   swappable: [three word prizes in the maze]
 /**
  * 90s-classic mechanics, rebuilt for Spanish: a Mario-style platformer (a new "world" every time you play)
  * and a Pac-Man-style maze chase. Vector art only; every question is still a word the child must find.
@@ -5,7 +6,7 @@
 import { backdrop, lin, person, pilgrimLook, rr, shuffle } from "../draw";
 import type { GameDef, Round } from "../engine";
 import { S } from "../store";
-import type { Word } from "../words";
+import type { RoundWord as Word } from "./kit";
 
 const look = () => pilgrimLook(S().gender, S().skin, S().stage, (S().gear ?? {}) as Record<string, number>);
 
@@ -13,7 +14,7 @@ const look = () => pilgrimLook(S().gender, S().skin, S().stage, (S().gear ?? {})
 export const comecocos: GameDef = {
   id: "comecocos", mechanic: "maze-chase", name: { es: "Comecocos de Palabras", en: "Word Chomp" }, icon: "👻",
   howto: { es: "Recorre el laberinto. Come solo la palabra correcta y escapa de los fantasmas.", en: "Run the maze. Eat only the right word and escape the ghosts." },
-  goal: 6, theme: "night", dpad: true, swipe: true, repeat: false,
+  goal: 8, theme: "night", dpad: true, swipe: true, repeat: false,
   make(ctx) {
     const N = 11, CS = 50, X0 = 85, Y0 = 215;
     type Dir4 = [number, number];

@@ -1,8 +1,12 @@
+// CONTRACT fixed: [escalada: hill, ledges, pilgrim, instructions]   swappable: [three word platforms on each ledge]
+// CONTRACT fixed: [carriles: road, obstacles, pilgrim, instructions]   swappable: [three word doors in each row]
+// CONTRACT fixed: [invasores: ship, projectiles and alien hulls, instructions]   swappable: [four alien word labels per wave]
+// CONTRACT fixed: [honda: sling, stones and crate bodies, instructions]   swappable: [three crate labels per volley]
 import { backdrop, card, clamp, emoji, lin, person, pilgrimLook, rr, shuffle, txt } from "../draw";
 import type { GameDef, Round } from "../engine";
 import { S } from "../store";
-import type { Word } from "../words";
-import { dist, rand } from "./kit";
+import type { RoundWord as Word } from "./kit";
+import { dist, rand, wordImpact } from "./kit";
 
 const look = () => pilgrimLook(S().gender, S().skin, S().stage, (S().gear ?? {}) as Record<string, number>);
 
@@ -10,16 +14,16 @@ const look = () => pilgrimLook(S().gender, S().skin, S().stage, (S().gear ?? {})
 export const escalada: GameDef = {
   id: "escalada", mechanic: "doodle-climb", name: { es: "Sube la Colina", en: "Climb the Hill" }, icon: "⛰️",
   howto: { es: "Mueve el dedo para guiar al peregrino. Salta a la piedra con la palabra correcta.", en: "Move your finger to steer the pilgrim. Jump onto the stone with the right word." },
-  goal: 6, theme: "desert",
+  goal: 8, theme: "desert",
   make(ctx) {
     type Pl = { x: number; y: number; w?: Word; row: number; gone: number; done: boolean; wide?: boolean };
     const plats: Pl[] = [{ x: 360, y: 900, row: 0, gone: 0, done: true, wide: true }];
     const P = { x: 360, y: 880, vy: -1000, face: 1 };
-    let cam = 0, row = 0, rd!: Round, safe = { x: 360, y: 900 }, softMiss = 0;
+    let cam = 0, row = 0, rd!: Round, safe = { x: 360, y: 900 };
     const rowY = (k: number) => 900 - k * 210;
-    const genRow = () => {
-      row++;
-      softMiss = 0; // the first stray bounce on a wrong word in each row is free
+    const genRow = (climb = true) => {
+      if (climb) row++;
+      else for (const pl of plats) if (pl.row === row) pl.gone = .001;
       rd = ctx.round(3);
       const xs = shuffle([120, 360, 600]);
       rd.options.forEach((w, i) => plats.push({ x: clamp(xs[i] + rand(-30, 30), 90, 630), y: rowY(row), w, row, gone: 0, done: false }));
@@ -43,8 +47,13 @@ export const escalada: GameDef = {
             if (prev <= pl.y + 2 && P.y >= pl.y && Math.abs(P.x - pl.x) < (pl.wide ? 400 : 82)) {
               P.y = pl.y; P.vy = -1050; ctx.sfx("jump");
               if (pl.w && !pl.done) {
-                if (pl.w.id === rd.target.id) { pl.done = true; safe = { x: pl.x, y: pl.y }; ctx.answer(true, pl.x, pl.y - 80); if (!ctx.over) genRow(); }
-                else { pl.gone = 1; ctx.answer(false, pl.x, pl.y - 80, undefined, softMiss++ === 0); }
+                const ok = pl.w.id === rd.target.id;
+                const sy = pl.y - cam - 40;
+                ctx.say(pl.w.es);
+                ctx.answer(ok, pl.x, sy, rd.target);
+                wordImpact(ctx, pl.x, sy, ok, { prize: "#eed086", failure: "#9e573e", good: "jump", bad: "flip", spread: 47 });
+                if (ok) { pl.done = true; safe = { x: pl.x, y: pl.y }; }
+                if (!ctx.over) genRow(ok);
               } else if (pl.done) safe = { x: pl.x, y: pl.y };
               break;
             }
@@ -98,6 +107,7 @@ export const carriles: GameDef = {
           gate.done = true;
           const ok = gate.rd.options[lane].id === gate.rd.target.id;
           ctx.answer(ok, LX[lane], PY - 60);
+          wordImpact(ctx, LX[lane], PY - 60, ok, { prize: "#90ffe8", failure: "#521d80", good: "jump", bad: "flip", spread: 22 });
         }
         if (gate.y > 1010) { gate = null; wait = 0.4; }
       },
@@ -200,7 +210,7 @@ export const plinko: GameDef = {
 export const invasores: GameDef = {
   id: "invasores", mechanic: "invaders", name: { es: "Invasores de Palabras", en: "Word Invaders" }, icon: "👾",
   howto: { es: "Toca debajo del invasor con la palabra correcta. La nave dispara.", en: "Tap under the invader with the right word. Your ship fires." },
-  goal: 7, theme: "night",
+  goal: 8, theme: "night",
   make(ctx) {
     type Al = { w: Word; x0: number; y: number; dead: number; ph: number };
     let rd!: Round, al: Al[] = [], ship = 360, want: number | null = null, bullet: { x: number; y: number } | null = null, wait = 0;
@@ -224,6 +234,7 @@ export const invasores: GameDef = {
             a.dead = 0.001; bullet = null;
             const ok = a.w.id === rd.target.id;
             ctx.answer(ok, ax(a), a.y);
+            wordImpact(ctx, ax(a), a.y, ok, { prize: "#b6fff8", failure: "#ec6389", good: "pop", bad: "flip", spread: 33 });
             if (ok) { al.forEach((o) => { if (!o.dead) o.dead = 0.001; }); wait = 0.9; }
             break;
           }
@@ -266,7 +277,7 @@ export const invasores: GameDef = {
 export const honda: GameDef = {
   id: "honda", mechanic: "slingshot", name: { es: "La Honda de David", en: "David's Sling" }, icon: "🪨",
   howto: { es: "Jala la honda hacia atrás y suelta. Golpea la caja correcta.", en: "Pull the sling back and let go. Hit the right crate." },
-  goal: 6, theme: "meadow",
+  goal: 8, theme: "meadow",
   make(ctx) {
     type Cr = { w: Word; x: number; y: number; dead: number };
     const A = { x: 130, y: 790 }, G = 1300, K = 6.2, MAXP = 170;
@@ -292,8 +303,8 @@ export const honda: GameDef = {
       return undefined;
     };
     const spawn = () => {
+      rd = ctx.round(3);
       for (let attempt = 0; attempt < 40; attempt++) {
-        rd = ctx.round(3, { speak: attempt === 0 });
         crates = [];
         let t = 0;
         while (crates.length < 3 && t++ < 400) {
@@ -315,8 +326,10 @@ export const honda: GameDef = {
         for (const c of crates) if (!c.dead && Math.abs(rock.x - c.x) < 74 && Math.abs(rock.y - c.y) < 74) {
           c.dead = 0.001; rock = null; ctx.sfx("pop");
           const ok = c.w.id === rd.target.id;
-          ctx.answer(ok, c.x, c.y);
-          if (ok) { crates.forEach((o) => { if (!o.dead) o.dead = 0.001; }); wait = 0.9; }
+          ctx.say(c.w.es);
+          ctx.answer(ok, c.x, c.y, rd.target);
+          wordImpact(ctx, c.x, c.y, ok, { prize: "#ffd378", failure: "#bc7150", good: "pop", bad: "tick", spread: 56 });
+          crates.forEach((o) => { if (!o.dead) o.dead = 0.001; }); wait = 0.9;
           return;
         }
         if (rock.y > 935 || rock.x > 760 || rock.x < -40) rock = null;

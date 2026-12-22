@@ -1,9 +1,13 @@
-import { T } from "../spoken";
+// CONTRACT fixed: [ladrillos: paddle, ball and brick colors, instructions]   swappable: [four brick labels per rack]
+// CONTRACT fixed: [calle: road, pedestrian and traffic, instructions]   swappable: [three door labels per street]
+// CONTRACT fixed: [serpiente: snake, walls and body hazards, instructions]   swappable: [three word food pickups]
+// CONTRACT fixed: [empuja: warehouse tiles, crate and dock artwork, instructions]   swappable: [engine cargo word and its three dock labels]
+// CONTRACT fixed: [laberinto: walls, paths and pilgrim, instructions]   swappable: [three word pickups in the maze]
 import { backdrop, card, clamp, easeOut, emoji, lin, person, pilgrimLook, rr, shuffle, txt } from "../draw";
 import type { Dir, GameCtx, GameDef, Round } from "../engine";
 import { S } from "../store";
-import type { Word } from "../words";
-import { pick, rand } from "./kit";
+import type { RoundWord as Word } from "./kit";
+import { pick, rand, wordImpact } from "./kit";
 
 const DV: Record<Dir, [number, number]> = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
 const look = () => pilgrimLook(S().gender, S().skin, S().stage, (S().gear ?? {}) as Record<string, number>);
@@ -70,7 +74,7 @@ export const cesta: GameDef = {
 export const ladrillos: GameDef = {
   id: "ladrillos", mechanic: "breakout", name: { es: "Ladrillos de Palabras", en: "Word Bricks" }, icon: "🧱",
   howto: { es: "Mueve la tabla. Rompe el ladrillo de la palabra que escuchas.", en: "Move the paddle. Break the brick of the word you hear." },
-  goal: 6, theme: "castle",
+  goal: 8, theme: "castle",
   make(ctx) {
     type Br = { w: Word; x: number; y: number; bw: number; bh: number; alive: boolean; fade: number; col: [string, string] };
     const cols: Array<[string, string]> = [["#ff8fa3", "#e0446a"], ["#ffd166", "#e09b00"], ["#74c0fc", "#2f7fd6"], ["#8ce99a", "#2fa04a"], ["#b197fc", "#6a45d1"], ["#ffa94d", "#d9650d"]];
@@ -94,7 +98,9 @@ export const ladrillos: GameDef = {
     const hit = (b: Br) => {
       const ok = b.w.id === rd.target.id;
       b.alive = false; b.fade = 1;
-      ctx.answer(ok, b.x, b.y);
+      ctx.say(b.w.es);
+      ctx.answer(ok, b.x, b.y, rd.target);
+      wordImpact(ctx, b.x, b.y, ok, { prize: b.col[0], failure: "#a15465", good: "pop", bad: "tick", spread: 49 });
       if (ok) { bricks.forEach((o) => { if (o.alive) { o.alive = false; o.fade = 1; } }); wait = 0.9; }
     };
     return {
@@ -170,7 +176,7 @@ export const ladrillos: GameDef = {
 export const calle: GameDef = {
   id: "calle", mechanic: "lane-crossing", name: { es: "¡Cruza la Calle!", en: "Cross the Road!" }, icon: "🚗",
   howto: { es: "Desliza o usa las flechas. Cruza la calle hasta la puerta correcta.", en: "Swipe or use the arrows. Cross the road to the right door." },
-  goal: 6, theme: "meadow", dpad: true, swipe: true, repeat: true,
+  goal: 8, theme: "meadow", dpad: true, swipe: true, repeat: true,
   make(ctx) {
     const C = 90, Y0 = 212, COLS = 8, ROWS = 7, DOORS = [1, 4, 6];
     type Car = { x: number; col: string };
@@ -224,7 +230,9 @@ export const calle: GameDef = {
               const d = DOORS.indexOf(me.c);
               const w = doors[d];
               const ok = w.id === rd.target.id;
-              ctx.answer(ok, me.tx, me.ty, w);
+              ctx.say(w.es);
+              ctx.answer(ok, me.tx, me.ty, rd.target);
+              wordImpact(ctx, me.tx, me.ty, ok, { prize: "#ffcd90", failure: "#717384", good: "jump", bad: "flip", spread: 27 });
               if (ok) spawn(); else place();
             }
           }
@@ -294,7 +302,7 @@ export const calle: GameDef = {
 export const serpiente: GameDef = {
   id: "serpiente", mechanic: "snake", name: { es: "La Serpiente Hambrienta", en: "The Hungry Snake" }, icon: "🐍",
   howto: { es: "Guía a la serpiente. Come solo la palabra que escuchas.", en: "Steer the snake. Eat only the word you hear." },
-  goal: 7, theme: "desert", dpad: true, swipe: true,
+  goal: 8, theme: "desert", dpad: true, swipe: true,
   make(ctx) {
     const G = 12, CS = 46, X0 = 84, Y0 = 200;
     type Cell = { c: number; r: number };
@@ -333,7 +341,9 @@ export const serpiente: GameDef = {
         if (k >= 0) {
           const it = items[k], x = X0 + h.c * CS + CS / 2, y = Y0 + h.r * CS + CS / 2;
           const ok = it.w.id === rd.target.id;
-          ctx.answer(ok, x, y);
+          ctx.say(it.w.es);
+          ctx.answer(ok, x, y, rd.target);
+          wordImpact(ctx, x, y, ok, { prize: "#b5fca5", failure: "#8753ab", good: "pop", bad: "jump", spread: 38 });
           if (ok) { grow += 2; spawn(); } else { items.splice(k, 1); if (snake.length > 3) snake.pop(); }
         }
       },
@@ -378,18 +388,19 @@ export const empuja: GameDef = {
   goal: 8, theme: "castle", dpad: true, swipe: true, repeat: true,
   make(ctx) {
     const G = 7, CS = 80, X0 = 80, Y0 = 200;
-    type Cr = { w: Word; c: number; r: number; sc: number; sr: number; placed: boolean; poof: number };
+    type Cr = { w: Word; c: number; r: number; placed: boolean };
     type Pd = { w: Word; c: number; r: number; done: boolean };
-    let crates: Cr[] = [], pads: Pd[] = [], me = { c: 3, r: 6 }, wait = 0;
+    let crates: Cr[] = [], pads: Pd[] = [], me = { c: 3, r: 6 }, wait = 0, streak = 0;
+    let padMode: Parameters<GameCtx["item"]>[2] = "w2p";
     const inB = (c: number, r: number) => c >= 0 && c < G && r >= 0 && r < G;
     const spawn = () => {
-      const rd = ctx.round(2, { mode: "w2p", speak: false, from: ctx.picPool() });
-      ctx.setPrompt({ say: T.push, es: T.push, en: "Push each box to its picture" });
-      ctx.say(T.push);
+      const rd = ctx.round(3);
+      padMode = rd.mode;
       const used = new Set<string>(), key = (c: number, r: number) => `${c},${r}`;
       const take = (lo: number, hi: number) => { let c = 0, r = 0; do { c = Math.floor(rand(lo, hi + 1)); r = Math.floor(rand(lo, hi + 1)); } while (used.has(key(c, r))); used.add(key(c, r)); return { c, r }; };
-      crates = rd.options.map((w) => { const p = take(2, 4); return { w, c: p.c, r: p.r, sc: p.c, sr: p.r, placed: false, poof: 0 }; });
-      pads = rd.options.map((w) => { const p = take(0, G - 1); return { w, c: p.c, r: p.r, done: false }; });
+      const position = take(2, 4);
+      crates = [{ w: rd.target, ...position, placed: false }];
+      pads = rd.options.map((w) => ({ w, ...take(1, G - 2), done: false }));
       const m = take(0, G - 1); me = { c: m.c, r: m.r };
     };
     spawn();
@@ -408,17 +419,22 @@ export const empuja: GameDef = {
         const x = X0 + tc * CS + CS / 2, y = Y0 + tr * CS + CS / 2;
         if (pad) {
           const ok = pad.w.id === cr.w.id;
+          ctx.say(pad.w.es);
           ctx.answer(ok, x, y, cr.w);
-          if (ok) { cr.placed = true; pad.done = true; }
-          else {
-            let c2 = cr.sc, r2 = cr.sr;
-            if ((c2 === nc && r2 === nr) || crates.some((k) => k !== cr && !k.placed && k.c === c2 && k.r === r2)) { c2 = 3; r2 = 3; }
-            cr.c = c2; cr.r = r2; cr.poof = 1;
-          }
+          streak = ok ? streak + 1 : 0;
+          cr.placed = true;
+          pad.done = ok;
+          ctx.fx.burst(x, y, ok ? "#ffd061" : "#d48553", 40);
+          ctx.fx.burst(x, y, ok ? "#e7ffc1" : "#723e24", 24);
+          ctx.sfx(ok ? "pop" : "flip");
+          if (ok && [3, 5, 10].includes(streak)) { ctx.sfx("win"); ctx.fx.confetti(ctx.W); }
         } else {
           cr.c = tc; cr.r = tr;
           const mine = pads.find((p) => p.w.id === cr.w.id)!;
-          if (dead(cr, mine)) { ctx.fx.popup(x, y, "¡Atascada!", "#fff"); cr.c = cr.sc; cr.r = cr.sr; cr.poof = 1; }
+          if (dead(cr, mine)) {
+            streak = 0; ctx.hurt(x, y); ctx.fx.burst(x, y, "#876045", 38);
+            cr.placed = true;
+          }
         }
       }
       me.c = nc; me.r = nr;
@@ -459,8 +475,7 @@ export const empuja: GameDef = {
     };
     return {
       update(dt) {
-        crates.forEach((k) => { if (k.poof > 0) k.poof = Math.max(0, k.poof - dt * 2); });
-        if (wait > 0 && !ctx.over) { wait -= dt; if (wait <= 0) spawn(); }
+        if (wait > 0 && !ctx.over) { wait -= dt * ctx.speed; if (wait <= 0) spawn(); }
       },
       draw(g) {
         backdrop(g, ctx.W, ctx.H, "castle", ctx.t);
@@ -470,24 +485,22 @@ export const empuja: GameDef = {
           const x = X0 + p.c * CS + CS / 2, y = Y0 + p.r * CS + CS / 2;
           g.strokeStyle = p.done ? "#2fa04a" : ctx.hintOn && crates.some((k) => k.w.id === p.w.id && !k.placed) ? "#ffd93d" : "#c0872d";
           g.lineWidth = 6; g.setLineDash(p.done ? [] : [10, 8]); rr(g, x - 34, y - 34, 68, 68, 14); g.stroke(); g.setLineDash([]);
-          ctx.item(g, p.w, "w2p", x, y, 52, { alpha: p.done ? 0.55 : 1 });
+          ctx.item(g, p.w, padMode, x, y, 32, { alpha: p.done ? 0.55 : 1 });
           if (p.done) txt(g, "✔", x + 22, y - 22, { size: 30, color: "#2fa04a", stroke: "#fff", sw: 6 });
         }
         for (const k of crates) {
           if (k.placed) continue;
           const x = X0 + k.c * CS + CS / 2, y = Y0 + k.r * CS + CS / 2;
-          g.save(); g.globalAlpha = 1 - k.poof * 0.6;
+          g.save();
           card(g, x - 35, y - 35, 70, 70, { fill: "#d29a55", fill2: "#9a6531", border: "#6b4420", r: 14 });
           g.strokeStyle = "rgba(90,50,10,.5)"; g.lineWidth = 4; g.beginPath(); g.moveTo(x - 27, y - 27); g.lineTo(x + 27, y + 27); g.moveTo(x + 27, y - 27); g.lineTo(x - 27, y + 27); g.stroke();
           g.restore();
-          card(g, x - 34, y - 13, 68, 26, { fill: "#fff", fill2: "#f1e7cf", r: 10, shadow: 2 });
-          g.font = "800 22px sans-serif";
-          const fs = Math.min(20, (60 / Math.max(1, g.measureText(k.w.es).width)) * 22);
-          txt(g, k.w.es, x, y + 1, { size: fs, color: "#1f2a44" });
+          ctx.item(g, k.w, padMode === "w2p" ? "p2w" : k.w.emoji ? "w2p" : "w2e", x, y, 30);
         }
         person(g, X0 + me.c * CS + CS / 2, Y0 + me.r * CS + CS / 2 + 36, 0.52, look(), ctx.t);
       },
       dir: send,
+      hint() {},
       solve() { const d = plan(); if (d) send(d); },
     };
   },
@@ -497,7 +510,7 @@ export const empuja: GameDef = {
 export const laberinto: GameDef = {
   id: "laberinto", mechanic: "maze", name: { es: "El Laberinto", en: "The Maze" }, icon: "🌿",
   howto: { es: "Camina por el laberinto. Busca el dibujo de la palabra.", en: "Walk through the maze. Find the picture of the word." },
-  goal: 5, theme: "meadow", dpad: true, swipe: true, repeat: true,
+  goal: 8, theme: "meadow", dpad: true, swipe: true, repeat: true,
   make(ctx) {
     const COLS = 9, ROWS = 9, CS = 62, X0 = 81, Y0 = 200;
     let open: boolean[][][] = []; // [r][c][dirIndex]  0 up 1 right 2 down 3 left
@@ -536,7 +549,7 @@ export const laberinto: GameDef = {
       me.c = Math.floor(rand(0, COLS)); me.r = ROWS - 1;
       if (!open[me.r][me.c]) me.c = 0;
       me.x = X0 + me.c * CS + CS / 2; me.y = Y0 + me.r * CS + CS / 2;
-      rd = ctx.round(3, { mode: "w2p", from: ctx.picPool() });
+      rd = ctx.round(3);
       const { dist } = bfs(me.c, me.r);
       const cells: Array<[number, number]> = [];
       const leaf = (c: number, r: number) => open[r][c].filter(Boolean).length === 1;
@@ -558,14 +571,21 @@ export const laberinto: GameDef = {
       const k = items.findIndex((it) => it.c === me.c && it.r === me.r);
       if (k >= 0) {
         const it = items[k], ok = it.w.id === rd.target.id;
-        ctx.answer(ok, X0 + me.c * CS + CS / 2, Y0 + me.r * CS + CS / 2);
-        if (ok) spawn(); else items.splice(k, 1);
+        const x = X0 + me.c * CS + CS / 2, y = Y0 + me.r * CS + CS / 2;
+        ctx.say(it.w.es);
+        ctx.answer(ok, x, y, rd.target);
+        ctx.fx.burst(x, y, ok ? "#c3f675" : "#714722", 43);
+        ctx.fx.burst(x, y, ok ? "#fff3a8" : "#c18956", 28);
+        ctx.sfx(ok ? "jump" : "flip");
+        if (ok && [3, 5, 10].includes(ctx.progress)) { ctx.sfx("win"); ctx.fx.confetti(ctx.W); }
+        if (!ctx.over) spawn();
       }
     };
     return {
       update(dt) {
         const tx = X0 + me.c * CS + CS / 2, ty = Y0 + me.r * CS + CS / 2;
-        me.x += clamp(tx - me.x, -620 * dt, 620 * dt); me.y += clamp(ty - me.y, -620 * dt, 620 * dt);
+        const step = 620 * dt * ctx.speed;
+        me.x += clamp(tx - me.x, -step, step); me.y += clamp(ty - me.y, -step, step);
       },
       draw(g) {
         backdrop(g, ctx.W, ctx.H, "meadow", ctx.t);
@@ -583,7 +603,7 @@ export const laberinto: GameDef = {
           }
           g.stroke();
         }
-        for (const it of items) ctx.item(g, it.w, "w2p", X0 + it.c * CS + CS / 2, Y0 + it.r * CS + CS / 2, 46, { hl: ctx.hintOn && it.w.id === rd.target.id ? 1 : 0 });
+        for (const it of items) ctx.item(g, it.w, rd.mode, X0 + it.c * CS + CS / 2, Y0 + it.r * CS + CS / 2, 35, { hl: ctx.hintOn && it.w.id === rd.target.id ? 1 : 0 });
         person(g, me.x, me.y + 28, 0.42, look(), ctx.t, { walk: Math.abs(X0 + me.c * CS + CS / 2 - me.x) + Math.abs(Y0 + me.r * CS + CS / 2 - me.y) > 3 ? 1 : 0 });
       },
       dir: move,

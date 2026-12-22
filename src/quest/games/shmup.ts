@@ -1,3 +1,6 @@
+// CONTRACT fixed: [escuadron: ship, formation and projectiles, instructions]   swappable: [four enemy word labels]
+// CONTRACT fixed: [meteoros: ship, asteroid shapes and inertia, instructions]   swappable: [four meteor word labels]
+// CONTRACT fixed: [neon: ship, swarming geometry and projectiles, instructions]   swappable: [four swarm labels]
 /**
  * SHOOTER KIT — one engine, several arcade shooters. The learning rule is the same in all of them: the prompt names a word (spoken,
  * and shown as a picture by the session), every enemy carries one candidate, and you shoot the one that matches. A wrong shot counts
@@ -9,8 +12,8 @@
  */
 import { backdrop, clamp, lin, txt } from "../draw";
 import type { GameCtx, GameDef, Round } from "../engine";
-import type { Word } from "../words";
-import { freeLane, rand } from "./kit";
+import type { RoundWord as Word } from "./kit";
+import { freeLane, rand, wordImpact } from "./kit";
 
 type Style = "formation" | "drift" | "swarm";
 type En = { w: Word; x: number; y: number; vx: number; vy: number; hx: number; hy: number; ph: number; dead: number; mode: "form" | "dive" | "free"; t: number; sx: number; dir: number; rot: number; sides: number };
@@ -119,8 +122,12 @@ function shooter(o: {
               if (e.dead || b.life <= 0 || Math.hypot(b.x - e.x, b.y - e.y) > R) continue;
               b.life = 0; e.dead = 0.001;
               const ok = e.w.id === rd.target.id;
-              ctx.answer(ok, e.x, e.y);
-              if (ok) clear(0.9);
+              ctx.say(e.w.es);
+              ctx.answer(ok, e.x, e.y, rd.target);
+              wordImpact(ctx, e.x, e.y, ok, { prize: o.hue, failure: o.style === "drift" ? "#d68161" : o.style === "formation" ? "#df4977" : "#8546bc",
+                good: o.style === "drift" ? "flip" : "pop", bad: o.style === "swarm" ? "tick" : "flip", spread: o.style === "drift" ? 56 : o.style === "formation" ? 33 : 21 });
+              clear(.9);
+              for (const shot of bu) shot.life = 0;
               break;
             }
           }
@@ -209,15 +216,15 @@ function shooter(o: {
 export const escuadron = shooter({
   id: "escuadron", mechanic: "formation-shooter", es: "Escuadrón de Palabras", en: "Word Squadron", icon: "🛸",
   howEs: "Arrastra la nave. Dispara al insecto con la palabra correcta cuando baje o cuando esté en fila.", howEn: "Drag your ship. Shoot the bug that carries the right word, in formation or while it dives.",
-  style: "formation", theme: "night", goal: 7, hue: "#7ee0ff",
+  style: "formation", theme: "night", goal: 8, hue: "#7ee0ff",
 });
 export const meteoros = shooter({
   id: "meteoros", mechanic: "drift-shooter", es: "Lluvia de Meteoros", en: "Meteor Drift", icon: "☄️",
   howEs: "La palanca empuja tu nave, que sigue flotando. Toca para disparar a la roca con la palabra correcta.", howEn: "The stick pushes your ship and it keeps drifting. Tap to fire at the rock with the right word.",
-  style: "drift", theme: "night", goal: 7, hue: "#ffb86b",
+  style: "drift", theme: "night", goal: 8, hue: "#ffb86b",
 });
 export const neon = shooter({
   id: "neon", mechanic: "twin-stick", es: "Enjambre de Neón", en: "Neon Swarm", icon: "💠",
   howEs: "Mueve con la palanca y toca donde quieras disparar. Derriba la forma con la palabra correcta.", howEn: "Move with the stick and tap where you want to shoot. Take down the shape with the right word.",
-  style: "swarm", theme: "night", goal: 7, hue: "#5cf0ff",
+  style: "swarm", theme: "night", goal: 8, hue: "#5cf0ff",
 });

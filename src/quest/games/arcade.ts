@@ -1,7 +1,10 @@
+// CONTRACT fixed: [vuelo: glider, gravity and wall, instructions]   swappable: [three passage labels in each wall]
+// CONTRACT fixed: [ahorcado: alphabet controls, plank and flood, name and instructions]   swappable: [the hidden engine word and three engine-supplied word guesses]
+// CONTRACT fixed: [carrera: track, runner, rival and race clock, instructions]   swappable: [four word choices per race round]
 import { backdrop, card, clamp, emoji, lin, person, pilgrimLook, rr, shuffle, txt } from "../draw";
 import type { GameDef, Round } from "../engine";
 import { S } from "../store";
-import type { Word } from "../words";
+import type { RoundWord as Word } from "./kit";
 
 const look = () => pilgrimLook(S().gender, S().skin, S().stage, (S().gear ?? {}) as Record<string, number>);
 
@@ -9,7 +12,7 @@ const look = () => pilgrimLook(S().gender, S().skin, S().stage, (S().gear ?? {})
 export const vuelo: GameDef = {
   id: "vuelo", mechanic: "flappy", name: { es: "Vuelo del Ángel", en: "Angel Flight" }, icon: "🕊️",
   howto: { es: "Toca para aletear. Vuela por el hueco con la palabra correcta.", en: "Tap to flap. Fly through the gap with the right word." },
-  goal: 6, theme: "sunset",
+  goal: 8, theme: "sunset",
   make(ctx) {
     const PX = 190, GH = 170;
     const lanes = [330, 560, 790];
@@ -117,59 +120,124 @@ export const ruleta: GameDef = {
   },
 };
 
-/* 28 ─ AHORCADO: guess the letters of the word (the fall is a gentle splash) ── */
 export const ahorcado: GameDef = {
   id: "ahorcado", mechanic: "hangman", name: { es: "El Ahorcado Amable", en: "Friendly Hangman" }, icon: "🔤",
-  howto: { es: "Adivina la palabra letra por letra. Cinco errores y el peregrino se moja.", en: "Guess the word letter by letter. Five mistakes and the pilgrim gets wet." },
-  goal: 5, theme: "water",
+  howto: { es: "Adivina la palabra letra por letra. Cinco errores y el peregrino se moja.", en: "Guess the letters to uncover the word. Pick the matching word before the plank sinks." },
+  goal: 8, theme: "water", dpad: true,
   make(ctx) {
-    const strip = (s: string) => s.replace(/\u00f1/g, "\u0001").normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/\u0001/g, "\u00f1"); // accents fold away; ñ stays its own letter
-    const keysRows = ["abcdefghi", "jklmnñopq", "rstuvwxyz"];
-    const eligible = () => ctx.pool().filter((w) => !w.es.includes(" ") && w.es.length >= 3 && w.es.length <= 9 && /^[a-záéíóúñü]+$/i.test(w.es));
-    let rd!: Round, word = "", got = new Set<string>(), used = new Set<string>(), miss = 0, wait = 0;
-    const spawn = () => { rd = ctx.round(1, { mode: "p2w", from: eligible(), speak: false }); word = rd.target.es.toLowerCase(); got = new Set(); used = new Set(); miss = 0; };
-    spawn();
-    const KW = 70, KH = 78, KX = 21, KY = 690;
-    const keyAt = (ch: string) => { const r = keysRows.findIndex((row) => row.includes(ch)); return { x: KX + keysRows[r].indexOf(ch) * (KW + 6), y: KY + r * (KH + 8), r }; };
-    const guess = (ch: string) => {
-      if (ctx.over || wait > 0 || used.has(ch)) return;
-      used.add(ch); ctx.sfx("tick");
-      const hits = [...word].filter((c) => strip(c) === ch);
-      if (hits.length) { hits.forEach((c) => got.add(c)); if ([...word].every((c) => got.has(c))) { ctx.say(rd.target.es); ctx.answer(true, 360, 470); wait = 1.1; } }
-      else if (++miss >= 5) { got = new Set([...word]); ctx.answer(false, 360, 470); wait = 1.6; }
+    const fold = (s: string) => s.normalize("NFC").toLowerCase().replace(/ñ/g, "\u0001").normalize("NFD").replace(/\p{M}/gu, "").replace(/\u0001/g, "ñ");
+    const alphabet = Array.from("abcdefghijklmnñopqrstuvwxyz");
+    const CW = 66, CH = 66, X = 32, Y = 640;
+    const letter = /\p{L}/u;
+    let round = ctx.round(3, { speak: false });
+    let chars = Array.from(round.target.es.normalize("NFC"));
+    let used = new Set<string>(), miss = 0, wait = 0, streak = 0, focus = -1;
+    let showed = false, flood = false;
+    const homes = [135, 360, 585];
+    const at = (i: number) => ({ x: X + (i % 9) * (CW + 8) + CW / 2, y: Y + Math.floor(i / 9) * (CH + 8) + CH / 2 });
+    const reset = () => {
+      round = ctx.round(3, { speak: false });
+      chars = Array.from(round.target.es.normalize("NFC"));
+      used = new Set(); miss = 0; showed = false; flood = false; focus = -1;
+      ctx.setPrompt({ say: round.target.es, emoji: round.target.emoji, sub: round.target.emoji ? undefined : round.target.en });
+    };
+    ctx.setPrompt({ say: round.target.es, emoji: round.target.emoji, sub: round.target.emoji ? undefined : round.target.en });
+    const unlocked = () => chars.every(ch => !letter.test(ch) || used.has(fold(ch)));
+    const splash = (big: boolean) => {
+      flood = true;
+      ctx.sfx(big ? "bad" : "tick");
+      ctx.fx.burst(360, 536, "#72daff", big ? 57 : 25);
+      ctx.fx.burst(360, 537, "#dcf4ff", big ? 35 : 13);
+    };
+    const guess = (i: number) => {
+      const ch = alphabet[i];
+      if (ctx.over || wait > 0 || showed || !ch || used.has(ch)) return;
+      used.add(ch);
+      if (chars.some(c => fold(c) === ch)) {
+        ctx.sfx("flip");
+      } else {
+        miss++;
+        splash(miss === 5);
+        if (miss === 5) {
+          streak = 0;
+          ctx.hurt(360, 538);
+          wait = 1;
+        }
+      }
+    };
+    const submit = (i: number) => {
+      const chosen = round.options[i];
+      if (ctx.over || wait > 0 || !unlocked() || !chosen) return;
+      const correct = chosen.id === round.target.id;
+      ctx.say(chosen.es);
+      ctx.answer(correct, homes[i], 746, round.target);
+      showed = true; wait = .94;
+      if (!correct) { streak = 0; splash(true); return; }
+      streak++;
+      ctx.sfx("jump"); ctx.sfx("pop");
+      ctx.fx.burst(homes[i], 746, "#ffefae", 42);
+      ctx.fx.burst(360, 532, "#8dfff0", 32);
+      if ([3, 5, 10].includes(streak)) { ctx.sfx("win"); ctx.fx.confetti(ctx.W); }
     };
     return {
-      update(dt) { if (wait > 0) { wait -= dt; if (wait <= 0 && !ctx.over) spawn(); } },
-      draw(g) {
-        backdrop(g, ctx.W, ctx.H, "water", ctx.t);
-        card(g, 160, 205, 400, 190, { fill: "#ffffff", fill2: "#e8efff", r: 36 });
-        if (rd.target.emoji) emoji(g, rd.target.emoji, 360, 300, 130); else txt(g, rd.target.en, 360, 300, { size: 44, color: "#b45309" });
-        // the pilgrim on a plank over the water: every miss the plank sinks a little
-        const sink = miss * 9;
-        g.fillStyle = "#8a5a2b"; rr(g, 120, 430 + sink, 480, 26, 10); g.fill();
-        person(g, 360, 430 + sink, 0.5, look(), ctx.t);
-        g.fillStyle = "rgba(80,170,230,.55)"; g.fillRect(0, 470 + miss * 14, 720, 120);
-        for (let i = 0; i < 5; i++) txt(g, i < 5 - miss ? "💙" : "💧", 190 + i * 85, 625, { size: 38 });
-        const sw = 62, gap = 8, tot = word.length * (sw + gap) - gap;
-        [...word].forEach((c, i) => {
-          const x = 360 - tot / 2 + i * (sw + gap);
-          const shown = got.has(c);
-          card(g, x, 500 - 38, sw, 76, { fill: shown ? "#d6f5dc" : "#ffffff", fill2: shown ? "#8fdca0" : "#dbe5f7", r: 14, shadow: 3 });
-          if (shown) txt(g, c.toUpperCase(), x + sw / 2, 502, { size: 48, color: miss >= 5 ? "#c0392b" : "#1f6b3a" });
-        });
-        for (const row of keysRows) for (const ch of row) {
-          const { x, y } = keyAt(ch), usedK = used.has(ch), isHit = [...word].some((c) => strip(c) === ch);
-          card(g, x, y, KW, KH, { fill: usedK ? (isHit ? "#bff0c8" : "#f3c4c4") : "#ffffff", fill2: usedK ? (isHit ? "#7fd18f" : "#e59a9a") : "#dfe7ff", r: 16, shadow: usedK ? 0 : 4, alpha: usedK ? 0.75 : 1, glow: ctx.hintOn && !used.has(ch) && [...word].some((c) => !got.has(c) && strip(c) === ch) ? "#ffd93d" : undefined });
-          txt(g, ch.toUpperCase(), x + KW / 2, y + KH / 2 + 2, { size: 40, color: "#1f2a44" });
+      update(dt) {
+        if (wait > 0) {
+          wait = Math.max(0, wait - dt * ctx.speed);
+          if (wait === 0 && !ctx.over) reset();
         }
       },
-      down(p) { for (const row of keysRows) for (const ch of row) { const { x, y } = keyAt(ch); if (p.x >= x && p.x <= x + KW && p.y >= y && p.y <= y + KH) return guess(ch); } },
+      draw(g) {
+        backdrop(g, ctx.W, ctx.H, "water", ctx.t);
+        card(g, 155, 211, 410, 179, { fill: "#fff", fill2: "#dcecff", r: 30 });
+        ctx.item(g, round.target, round.target.emoji ? "w2p" : "w2e", 360, 301, 126);
+        const sink = miss * 11;
+        g.fillStyle = "#8a5a2b"; rr(g, 120, 433 + sink, 480, 26, 10); g.fill();
+        person(g, 360, 433 + sink, 0.5, look(), ctx.t);
+        g.fillStyle = flood ? "#3788b4a0" : "#359ed472"; g.fillRect(0, 520 + Math.max(0, 4 - miss) * 13, 720, 92);
+        const cols = Math.min(12, chars.length);
+        const step = Math.min(64, 610 / Math.max(1, cols));
+        for (const [i, ch] of chars.entries()) {
+          const count = Math.min(cols, chars.length - Math.floor(i / cols) * cols);
+          const x = 360 + (i % cols - (count - 1) / 2) * step, y = 492 + Math.floor(i / cols) * 56;
+          const visible = showed || used.has(fold(ch)) || !letter.test(ch);
+          card(g, x - step * .44, y - 24, step * .88, 48, { fill: visible ? "#c6f2d5" : "#fff", fill2: "#bed0e7", r: 10, shadow: 2 });
+          if (visible) txt(g, ch, x, y, { size: step * .63, color: "#254754" });
+        }
+        if (unlocked() || showed) {
+          for (const [i, word] of round.options.entries()) {
+            const x = homes[i];
+            card(g, x - 96, 679, 192, 135, { fill: "#467da0", fill2: "#294461", r: 18, glow: focus === i ? "#ffdb95" : undefined });
+            ctx.item(g, word, "p2w", x, 746, 78, { hl: ctx.hintOn && word.id === round.target.id ? 1 : 0 });
+          }
+        } else for (const [i, ch] of alphabet.entries()) {
+          const {x,y}=at(i);
+          card(g, x - CW / 2, y - CH / 2, CW, CH, { fill: used.has(ch) ? "#a8b9cb" : "#ffffff", fill2: "#c0d9ef", r: 15, glow: i === focus ? "#ffdb96" : undefined });
+          txt(g, ch, x, y, { size: 35, color: "#272d47" });
+        }
+      },
+      down(p) {
+        if (unlocked() && p.y >= 679 && p.y <= 814) submit(homes.findIndex(x => Math.abs(p.x - x) < 97));
+        else {
+          const i = alphabet.findIndex((_, k) => { const {x,y}=at(k);return Math.abs(p.x-x)<CW/2&&Math.abs(p.y-y)<CH/2; });
+          if (i >= 0 && !unlocked()) guess(i);
+        }
+      },
+      dir(d) {
+        const n = unlocked() ? round.options.length : alphabet.length;
+        const vertical = unlocked() ? 1 : 9;
+        const shift = d === "left" ? -1 : d === "right" ? 1 : d === "up" ? -vertical : vertical;
+        focus = focus < 0 ? 0 : (focus + shift + n) % n;
+      },
+      act() { if (unlocked()) submit(focus); else guess(focus); },
+      hint() {
+        if (unlocked()) focus = round.options.findIndex(w => w.id === round.target.id);
+        else focus = alphabet.findIndex(ch => !used.has(ch) && chars.some(c => fold(c) === ch));
+      },
       solve() {
-        if (wait > 0) return;
-        const c = [...word].find((x) => !got.has(x));
-        if (!c) return;
-        const { x, y } = keyAt(strip(c));
-        return { x: x + KW / 2, y: y + KH / 2 };
+        if (wait) return;
+        if (unlocked()) return { x: homes[round.options.findIndex(w => w.id === round.target.id)], y: 746 };
+        const i = alphabet.findIndex(ch => !used.has(ch) && chars.some(c => fold(c) === ch));
+        if (i >= 0) return at(i);
       },
     };
   },

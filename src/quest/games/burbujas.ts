@@ -1,3 +1,4 @@
+// CONTRACT fixed: [burbujas: bubble colors and grid, cannon and launch rules, instructions]   swappable: [four word cards that load the cannon]
 /**
  * BURBUJAS (Puzzle Bobble style). A cluster of coloured bubbles hangs from the ceiling. The prompt names a word; the right card loads
  * your cannon with a bubble, aim and shoot to pop 3+ of a colour (anything left hanging loose falls). A WRONG card costs a life AND the
@@ -5,7 +6,7 @@
  */
 import { backdrop, card, rr, txt } from "../draw";
 import type { GameCtx, GameDef, Round } from "../engine";
-import type { Word } from "../words";
+import { wordImpact, type RoundWord as Word } from "./kit";
 
 const COL = ["#ff5d73", "#ffcf3f", "#3ec6ff", "#5bd66f", "#b07cff"];
 const RAD = 36, TOP = 205, ROWH = 62, LINE = 640, MAXR = 7;
@@ -20,18 +21,19 @@ const nbrs = (r: number, c: number): Array<[number, number]> => {
 export const burbujas: GameDef = {
   id: "burbujas", mechanic: "bubble-shooter", name: { es: "Burbujas de Palabras", en: "Word Bubbles" }, icon: "🫧",
   howto: { es: "Elige la palabra correcta para cargar el cañón. Apunta y dispara: junta 3 burbujas del mismo color.", en: "Pick the right word to load the cannon. Aim and shoot: match 3 bubbles of a colour." },
-  goal: 7, theme: "water",
+  goal: 8, theme: "water", dpad: true,
   make(ctx: GameCtx) {
+    ctx.manualEnd = true;
     let grid: Array<Array<number | null>> = [];
-    let rd!: Round, phase: "ask" | "aim" | "fly" | "wait" = "ask", shot = { x: 360, y: 700, vx: 0, vy: 0, k: 0 }, loaded = 0, wait = 0, dead = new Set<string>();
+    let rd!: Round, phase: "ask" | "aim" | "fly" | "wait" = "ask", shot = { x: 360, y: 700, vx: 0, vy: 0, k: 0 }, loaded = 0, wait = 0, selected = -1, aimX = 360, charged = false;
     const falling: Array<{ x: number; y: number; vy: number; k: number }> = [];
     const popping: Array<{ x: number; y: number; k: number; t: number }> = [];
-    const cardX = (i: number) => 99 + i * 174, CY = 860;
+    const cardX = (i: number) => 99 + i * 174, CY = 726;
     const nColors = () => (ctx.speed > 1.3 ? 5 : 4);
     const fillRows = (n: number) => { for (let r = 0; r < n; r++) grid.push(Array.from({ length: colsOf(r) }, () => Math.floor(Math.random() * nColors()))); };
     const reindex = () => { grid = grid.map((row, r) => { const want = colsOf(r); const out = row.slice(0, want); while (out.length < want) out.push(null); return out; }); };
     fillRows(3);
-    const spawn = () => { if (ctx.over) return; rd = ctx.round(4); dead = new Set(); phase = "ask"; };
+    const spawn = () => { if (ctx.over) return; rd = ctx.round(4); selected = -1; phase = "ask"; };
     spawn();
 
     const colorsLeft = () => { const s = new Set<number>(); grid.forEach((row) => row.forEach((k) => { if (k != null) s.add(k); })); return [...s]; };
@@ -92,15 +94,39 @@ export const burbujas: GameDef = {
       phase = "fly";
       ctx.sfx("pop");
     };
+    const chooseCard = (i: number) => {
+      const word = rd.options[i];
+      if (!word || phase !== "ask" || ctx.over) return;
+      charged = word.id === rd.target.id;
+      ctx.say(word.es);
+      ctx.answer(charged, cardX(i), CY, rd.target);
+      wordImpact(ctx, cardX(i), CY, charged, { prize: "#8cf7ff", failure: "#4555bd", good: "pop", bad: "jump", spread: 44 });
+      if (!charged && !ctx.over) { descend(); check(); }
+      phase = "wait";
+      wait = .45;
+    };
 
     return {
       update(dt) {
+        dt *= ctx.speed;
         for (const p of popping) p.t -= dt;
         while (popping.length && popping[0].t <= 0) popping.shift();
         for (const f of falling) { f.vy += 1800 * dt; f.y += f.vy * dt; }
         while (falling.length && falling[0].y > 1100) falling.shift();
         if (ctx.over) return;
-        if (phase === "wait") { wait -= dt; if (wait <= 0) { const cs = colorsLeft(); loaded = cs.length ? cs[Math.floor(Math.random() * cs.length)] : 0; phase = "aim"; } return; }
+        if (phase === "wait") {
+          wait -= dt;
+          if (wait <= 0) {
+            if (!charged) spawn();
+            else {
+              const cs = colorsLeft();
+              loaded = cs.length ? cs[Math.floor(Math.random() * cs.length)] : 0;
+              aimX = 360;
+              phase = "aim";
+            }
+          }
+          return;
+        }
         if (phase !== "fly") return;
         const steps = 6;
         for (let i = 0; i < steps && phase === "fly"; i++) {
@@ -109,7 +135,13 @@ export const burbujas: GameDef = {
           if (shot.x > 720 - RAD) { shot.x = 720 - RAD; shot.vx = -Math.abs(shot.vx); }
           let hit = shot.y <= TOP + RAD;
           if (!hit) for (let r = 0; r < grid.length && !hit; r++) for (let c = 0; c < grid[r].length; c++) if (grid[r][c] != null && Math.hypot(cx(r, c) - shot.x, cy(r) - shot.y) < RAD * 1.75) { hit = true; break; }
-          if (hit) { attach(); if (!ctx.over) { phase = "wait"; wait = 0.5; spawn(); } }
+          if (hit) {
+            attach();
+            if (!ctx.over) {
+              if (ctx.progress >= ctx.goal) ctx.finish(true);
+              else spawn();
+            }
+          }
         }
       },
       draw(g) {
@@ -131,7 +163,9 @@ export const burbujas: GameDef = {
         // cannon
         g.fillStyle = "#37425e"; g.beginPath(); g.arc(360, 720, 46, 0, 6.283); g.fill();
         if (phase === "aim") {
-          const a = Math.max(-2.95, Math.min(-0.19, Math.atan2(Math.min(-60, ctx.ptr.y - 700), ctx.ptr.x - 360)));
+          const x = selected < 0 ? aimX : ctx.ptr.x;
+          const y = selected < 0 ? 360 : ctx.ptr.y;
+          const a = Math.max(-2.95, Math.min(-0.19, Math.atan2(Math.min(-60, y - 700), x - 360)));
           g.strokeStyle = "rgba(255,255,255,.75)"; g.lineWidth = 5; g.setLineDash([4, 18]); g.lineCap = "round";
           g.beginPath(); g.moveTo(360, 700); g.lineTo(360 + Math.cos(a) * 420, 700 + Math.sin(a) * 420); g.stroke(); g.setLineDash([]);
           bub(360, 700, loaded);
@@ -139,27 +173,34 @@ export const burbujas: GameDef = {
         if (phase === "fly") bub(shot.x, shot.y, shot.k);
         if (phase === "ask") {
           rd.options.forEach((w: Word, i: number) => {
-            const x = cardX(i), isT = w.id === rd.target.id, d = dead.has(w.id);
-            card(g, x - 82, CY - 96, 164, 192, { fill: "#ffffff", fill2: "#dce8ff", r: 20, alpha: d ? 0.35 : 1, glow: ctx.hintOn && isT ? "#ffd93d" : undefined });
-            if (!d) ctx.item(g, w, rd.mode, x, CY, 62);
+            const x = cardX(i), isT = w.id === rd.target.id;
+            card(g, x - 82, CY - 96, 164, 192, { fill: "#ffffff", fill2: "#dce8ff", r: 20, glow: i === selected || ctx.hintOn && isT ? "#ffd93d" : undefined });
+            ctx.item(g, w, rd.mode, x, CY, 62);
           });
-          txt(g, "Elige la palabra para cargar el cañón", 360, 748, { size: 24, color: "#fff", stroke: "rgba(20,30,70,.7)", sw: 6 });
         } else if (phase === "aim") {
-          txt(g, "Toca hacia donde quieres disparar", 360, 860, { size: 30, color: "#fff", stroke: "rgba(20,30,70,.7)", sw: 7 });
+          txt(g, "◀   ↑   ▶", 360, 860, { size: 38, color: "#fff", stroke: "rgba(20,30,70,.7)", sw: 5 });
         }
       },
       down(p) {
         if (ctx.over) return;
         if (phase === "ask") {
-          const i = rd.options.findIndex((w: Word, k: number) => Math.abs(p.x - cardX(k)) < 82 && Math.abs(p.y - CY) < 96 && !dead.has(w.id));
-          if (i < 0) return;
-          const w = rd.options[i];
-          if (w.id === rd.target.id) { ctx.answer(true, cardX(i), CY, w); const cs = colorsLeft(); loaded = cs.length ? cs[Math.floor(Math.random() * cs.length)] : 0; phase = "wait"; wait = 0.45; }
-          else { dead.add(w.id); ctx.answer(false, cardX(i), CY, w); if (!ctx.over) descend(); check(); }
+          chooseCard(rd.options.findIndex((_, k) => Math.abs(p.x - cardX(k)) < 82 && Math.abs(p.y - CY) < 96));
           return;
         }
         if (phase === "aim") fire(p);
       },
+      move() { if (phase === "aim") selected = 0; },
+      dir(d) {
+        if (phase === "ask") {
+          const count = rd.options.length;
+          if (count) selected = selected < 0 ? 0 : (selected + (d === "left" || d === "up" ? count - 1 : 1)) % count;
+        } else if (phase === "aim") {
+          selected = -1;
+          aimX = Math.max(-650, Math.min(1370, aimX + (d === "left" ? -45 : d === "right" ? 45 : 0)));
+        }
+      },
+      act() { if (phase === "ask") chooseCard(selected); else fire({ x: aimX, y: 360 }); },
+      hint() { if (phase === "ask") selected = rd.options.findIndex(w => w.id === rd.target.id); },
       dbg: () => ({ phase, rows: grid.length, target: rd.target.es }),
       solve() {
         if (phase === "ask") { const i = rd.options.findIndex((w: Word) => w.id === rd.target.id); return i >= 0 ? { x: cardX(i), y: CY } : undefined; }

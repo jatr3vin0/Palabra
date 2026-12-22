@@ -1,3 +1,4 @@
+// CONTRACT fixed: [aventura: terrain, gates, regular enemies, coins, flags, world titles and instructions]   swappable: [three word blocks, doors or marked enemies per gate]
 /**
  * AVENTURA DEL PEREGRINO — a real side-scrolling platformer with worlds and levels.
  * Run, jump (hold for higher), bump bricks and "?" blocks, stomp bichos, dodge piranha plants, grab coins,
@@ -10,7 +11,7 @@
 import { PAL, backdrop, card, clamp, cloud, emoji, hills, lin, person, pilgrimLook, rng, rr, txt } from "../draw";
 import type { GameDef, Round } from "../engine";
 import { S } from "../store";
-import type { Word } from "../words";
+import type { RoundWord as Word } from "./kit";
 
 const look = () => pilgrimLook(S().gender, S().skin, S().stage, (S().gear ?? {}) as Record<string, number>);
 
@@ -38,7 +39,7 @@ const solidTile = (t: number) => t !== AIR;
 
 type Coin = { x: number; y: number; got: boolean };
 type En = { kind: "walker" | "flyer" | "piranha" | "spiky" | "wbug"; x: number; y: number; dir: number; dead: number; x0: number; x1: number; ph: number; gate?: number; idx?: number };
-type Gate = { type: "bloques" | "puertas" | "bichos"; c0: number; barrierCol: number; solved: boolean; active: boolean; rd: Round | null; miss: number; shake: number[] };
+type Gate = { type: "bloques" | "puertas" | "bichos"; c0: number; barrierCol: number; solved: boolean; active: boolean; rd: Round | null; shake: number[] };
 type Level = { W: number; tiles: Uint8Array; coins: Coin[]; ens: En[]; gates: Gate[]; checks: number[]; flagX: number; spawn: number; d: number };
 
 export function build(world: number, n: number): Level {
@@ -57,7 +58,7 @@ export function build(world: number, n: number): Level {
   const pipe = (cc: number, h: number) => { for (let j = 0; j < h; j++) { const r = GR - 1 - j; set(cc, r, j === h - 1 ? PIPE_TL : PIPE_BL); set(cc + 1, r, j === h - 1 ? PIPE_TR : PIPE_BR); } };
 
   floor(10);
-  const K = Math.min(6, 3 + Math.floor(d / 8));
+  const K = Math.min(10, 8 + Math.floor(d / 12));
   const maxGap = d >= 16 ? 4 : 3;
   const kinds = ["flat", "blocks", "gap", "pipe", "stairs", "walkers"] as const;
   type K2 = typeof kinds[number] | "flyers" | "piranha" | "spiky" | "platforms";
@@ -126,7 +127,7 @@ export function build(world: number, n: number): Level {
   };
   const gateTypes = ["bloques", "puertas", "bichos"] as const;
   for (let s = 0; s < K; s++) {
-    const nObs = 2 + (d >= 8 ? 1 : 0) + (d >= 20 ? 1 : 0);
+    const nObs = 1 + (d >= 8 ? 1 : 0) + (d >= 20 ? 1 : 0);
     for (let o = 0; o < nObs; o++) { const p = pool(); chunk(p[Math.floor(rnd() * p.length)]); }
     // the Spanish gate: a flat arena closed by a barrier that opens when the word is right
     floor(3);
@@ -135,8 +136,11 @@ export function build(world: number, n: number): Level {
     const bc = gs + 15;
     for (let r = GR - 6; r < GR; r++) set(bc, r, BARRIER);
     if (type === "bloques") for (const [i, off] of [4, 8, 12].entries()) { set(gs + off, GR - 4, WBLOCK); ens.push({ kind: "wbug", x: -1, y: 0, dir: 0, dead: -2, x0: 0, x1: 0, ph: 0, gate: s, idx: i }); ens.pop(); }
-    if (type === "bichos") for (let i = 0; i < 3; i++) ens.push({ kind: "wbug", x: px(gs + 3 + i * 4), y: GROUND_Y, dir: i % 2 ? 1 : -1, dead: 0, x0: px(gs + 1), x1: px(gs + 14), ph: i, gate: s, idx: i });
-    gates.push({ type, c0: gs, barrierCol: bc, solved: false, active: false, rd: null, miss: 0, shake: [0, 0, 0] });
+    if (type === "bichos") for (let i = 0; i < 3; i++) {
+      const x = px(gs + 3 + i * 4);
+      ens.push({ kind: "wbug", x, y: GROUND_Y, dir: i % 2 ? 1 : -1, dead: 0, x0: x - 42, x1: x + 42, ph: i, gate: s, idx: i });
+    }
+    gates.push({ type, c0: gs, barrierCol: bc, solved: false, active: false, rd: null, shake: [0, 0, 0] });
     floor(4);
     if (s === Math.floor(K / 2) - 1) checks.push(px(c - 3));
   }
@@ -151,7 +155,7 @@ export function build(world: number, n: number): Level {
 export const aventura: GameDef = {
   id: "aventura", mechanic: "platformer", name: { es: "Aventura del Peregrino", en: "Pilgrim's Adventure" }, icon: "🍄",
   howto: { es: "Corre y salta por los niveles. Cada puerta de palabras se abre con la palabra correcta: golpea el bloque, entra por la puerta o pisa al bicho.", en: "Run and jump through the levels. Each word gate opens with the right word: bump the block, enter the door or stomp the bug." },
-  goal: 4, theme: "meadow", dpad: true, repeat: false,
+  goal: 8, theme: "meadow", dpad: true, repeat: false,
   make(ctx) {
     const world = sel.world, n = sel.level;
     const lev = build(world, n);
@@ -161,7 +165,7 @@ export const aventura: GameDef = {
     ctx.manualEnd = true;
     const HW = 18, PH = 82, RUN = 350, JV = 1150, GRAV = 2650;
     const P = { x: lev.spawn, y: GROUND_Y, vx: 0, vy: 0, on: true, face: 1, inv: 0, coyote: 0, buf: 0, run: 0, win: 0, doorBuf: 0 };
-    let cam = 0, check = lev.spawn, coinsGot = 0, wait = 0, gi = 0, bump: Record<number, number> = {}, parts: Array<{ x: number; y: number; vx: number; vy: number; life: number; c: string }> = [];
+    let cam = 0, check = lev.spawn, coinsGot = 0, wait = 0, gi = 0, streak = 0, bump: Record<number, number> = {}, parts: Array<{ x: number; y: number; vx: number; vy: number; life: number; c: string }> = [];
     let botOn = false, botHold = 0, banner = 3.2;
     const T = (c: number, r: number) => (c < 0 || c >= lev.W ? STONE : r < 0 ? AIR : r >= ROWS ? AIR : lev.tiles[c * ROWS + r]);
     const setT = (c: number, r: number, t: number) => { if (c >= 0 && c < lev.W && r >= 0 && r < ROWS) lev.tiles[c * ROWS + r] = t; };
@@ -182,9 +186,28 @@ export const aventura: GameDef = {
       void x; void y;
     };
     const answerGate = (g: Gate, i: number, sx: number, sy: number): boolean => {
-      const ok = gateWords(g)[i]?.id === g.rd?.target.id;
-      if (ok) { ctx.answer(true, sx - cam, sy); solve(g, sx, sy); wait = 0.3; gi = Math.min(gi + 1, lev.gates.length); }
-      else { ctx.answer(false, sx - cam, sy, undefined, g.miss++ === 0); g.shake[i] = 0.5; }
+      const chosen = gateWords(g)[i], target = g.rd?.target;
+      if (!chosen || !target || wait > 0 || ctx.over) return false;
+      const ok = chosen.id === target.id;
+      ctx.say(chosen.es);
+      ctx.answer(ok, sx - cam, sy, target);
+      streak = ok ? streak + 1 : 0;
+      if (ok) {
+        solve(g, sx, sy);
+        check = Math.max(check, (g.barrierCol + 1.5) * TS);
+        ctx.sfx("pop");
+        ctx.fx.burst(sx - cam, sy, "#fbe995", 38);
+        if ([3, 5, 10].includes(streak)) { ctx.sfx("win"); ctx.fx.confetti(ctx.W); }
+        wait = .3; gi++;
+      } else {
+        g.shake[i] = .5;
+        P.vx = -P.face * 235;
+        ctx.sfx("bad"); ctx.sfx("flip");
+        ctx.fx.burst(sx - cam, sy, "#ee7848", 36);
+        ctx.fx.burst(sx - cam, sy, "#6c4938", 30);
+        wait = .5;
+        if (!ctx.over) activate(g);
+      }
       return ok;
     };
     const hurt = () => { if (P.inv > 0 || P.win > 0) return; ctx.hurt(P.x - cam, P.y - 60); P.inv = 1.7; P.vy = -620; P.on = false; P.vx = -P.face * 240; };
@@ -218,6 +241,7 @@ export const aventura: GameDef = {
     return {
       update(dt) {
         if (ctx.over) return;
+        dt *= ctx.speed;
         const t = ctx.t;
         banner = Math.max(0, banner - dt);
         // ---- gates wake up when they come into view
@@ -294,7 +318,7 @@ export const aventura: GameDef = {
           if (e.dead < 0) continue;
           if (e.kind === "walker" || e.kind === "spiky" || e.kind === "wbug") {
             const sp = e.kind === "wbug" ? 48 : e.kind === "spiky" ? 40 : 58;
-            const nxe = e.x + e.dir * sp * ctx.speed * dt;
+            const nxe = e.x + e.dir * sp * dt;
             const tc = Math.floor((nxe + e.dir * 26) / TS), hit = solidTile(T(tc, GR - 1)) || !solidTile(T(tc, GR));
             if ((e.kind === "wbug" && (nxe < e.x0 || nxe > e.x1)) || (e.kind !== "wbug" && hit)) e.dir *= -1; else e.x = nxe;
           } else if (e.kind === "flyer") { e.x += e.dir * 70 * dt; if (e.x < e.x0 || e.x > e.x1) e.dir *= -1; e.ph += dt * 3; }
@@ -317,7 +341,9 @@ export const aventura: GameDef = {
         }
         // ---- pits & flag
         if (P.y > OY + ROWS * TS + 160) { ctx.hurt(P.x - cam, 900); respawn(); }
-        if (P.x > lev.flagX && P.win === 0) { P.win = 0.001; ctx.sfx("win"); ctx.fx.confetti(720); }
+        if (P.x > lev.flagX && P.win === 0 && gi === lev.gates.length && ctx.progress >= ctx.goal) {
+          P.win = 0.001; ctx.sfx("win"); ctx.fx.confetti(720);
+        }
         const target = clamp(P.x - 300 + P.vx * 0.12, 0, Math.max(0, lev.W * TS - 720));
         cam += (target - cam) * Math.min(1, dt * 8);
         void t;

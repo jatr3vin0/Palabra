@@ -1,3 +1,7 @@
+// CONTRACT fixed: [bloques: blocks, board, line rules and instructions]   swappable: [four cards that unlock a block]
+// CONTRACT fixed: [columnas: columns, board, color runs and instructions]   swappable: [four cards that unlock a column]
+// CONTRACT fixed: [pildoras: viruses, pill shapes, board and instructions]   swappable: [four cards that unlock a pill]
+// CONTRACT fixed: [gemas: gem colors, crash shapes, board and instructions]   swappable: [four cards that unlock gems]
 /**
  * FALLING-PIECE PUZZLE KIT — four arcade puzzlers on one engine (bloques/Tetris, columnas/Columns, pildoras/Dr. Mario, gemas/Puzzle Fighter).
  *
@@ -8,7 +12,7 @@
  */
 import { backdrop, card, lin, rr, txt } from "../draw";
 import type { GameCtx, GameDef, Round } from "../engine";
-import type { Word } from "../words";
+import { wordImpact, type RoundWord as Word } from "./kit";
 
 type Cell = { k: number; kind?: "gem" | "crash" | "virus" | "junk"; pid?: number; pop?: boolean };
 type Grid = (Cell | null)[][];
@@ -66,7 +70,7 @@ const VARIANTS: Variant[] = [
   {
     id: "bloques", mechanic: "tetris", es: "Bloques de Palabras", en: "Word Blocks", icon: "🧱",
     howEs: "Elige la palabra correcta para recibir una pieza. Colócala y completa líneas.", howEn: "Pick the right word to get a piece. Place it and complete lines.",
-    theme: "night", goal: 7, C: 8, R: 11, cs: 44, colors: TCOL, rowShift: true,
+    theme: "night", goal: 8, C: 8, R: 11, cs: 44, colors: TCOL, rowShift: true,
     make() {
       const i = ri(TETRO.length);
       return { cells: TETRO[i].o.map(([dc, dr]) => ({ dc, dr, cell: { k: i } })), c: 3, r: 0, norot: TETRO[i].norot };
@@ -81,14 +85,14 @@ const VARIANTS: Variant[] = [
   {
     id: "columnas", mechanic: "columns", es: "Columnas de Gemas", en: "Gem Columns", icon: "💎",
     howEs: "Elige la palabra correcta para recibir una columna de gemas. Junta 3 del mismo color.", howEn: "Pick the right word to get a column of gems. Line up 3 of a colour.",
-    theme: "cave", goal: 7, C: 6, R: 11, cs: 50, colors: GEM,
+    theme: "cave", goal: 8, C: 6, R: 11, cs: 50, colors: GEM,
     make() { return { cells: [-1, 0, 1].map((dr) => ({ dc: 0, dr, cell: { k: ri(5), kind: "gem" as const } })), c: 2, r: 1, cycle: true }; },
     find: (g, C, R) => runs(g, C, R, 3, [[1, 0], [0, 1], [1, 1], [1, -1]], (a, b) => a.k === b.k),
   },
   {
     id: "pildoras", mechanic: "dr-mario", es: "Pastillas y Virus", en: "Pills & Germs", icon: "💊",
     howEs: "Elige la palabra correcta para recibir una pastilla. Junta 4 del mismo color para borrar los virus.", howEn: "Pick the right word to get a pill. Line up 4 of a colour to clear the germs.",
-    theme: "meadow", goal: 7, C: 8, R: 11, cs: 44, colors: ["#ff5d73", "#ffcf3f", "#3ec6ff"], linked: true,
+    theme: "meadow", goal: 8, C: 8, R: 11, cs: 44, colors: ["#ff5d73", "#ffcf3f", "#3ec6ff"], linked: true,
     make() { return { cells: [{ dc: 0, dr: 0, cell: { k: ri(3) } }, { dc: 1, dr: 0, cell: { k: ri(3) } }], c: 3, r: 1 }; },
     find: (g, C, R) => runs(g, C, R, 4, [[1, 0], [0, 1]], (a, b) => a.k === b.k),
     seed(g, ctx) {
@@ -108,7 +112,7 @@ const VARIANTS: Variant[] = [
   {
     id: "gemas", mechanic: "puzzle-fighter", es: "Gemas Rompedoras", en: "Crash Gems", icon: "🔮",
     howEs: "Elige la palabra correcta para recibir gemas. Las gemas brillantes revientan las del mismo color.", howEn: "Pick the right word to get gems. Bright crash gems burst gems of their colour.",
-    theme: "sunset", goal: 7, C: 6, R: 11, cs: 50, colors: GEM.slice(0, 4),
+    theme: "sunset", goal: 8, C: 6, R: 11, cs: 50, colors: GEM.slice(0, 4),
     make() {
       const crash = Math.random() < 0.4 ? ri(2) : -1;
       return { cells: [0, 1].map((dr) => ({ dc: 0, dr, cell: { k: ri(4), kind: dr === crash ? ("crash" as const) : ("gem" as const) } })), c: 2, r: 0 };
@@ -230,18 +234,19 @@ function drawCell(g2: CanvasRenderingContext2D, v: Variant, a: Cell, x: number, 
 
 function puzzle(v: Variant): GameDef {
   return {
-    id: v.id, mechanic: v.mechanic, name: { es: v.es, en: v.en }, icon: v.icon, howto: { es: v.howEs, en: v.howEn }, goal: v.goal, theme: v.theme, dpad: false,
+    id: v.id, mechanic: v.mechanic, name: { es: v.es, en: v.en }, icon: v.icon, howto: { es: v.howEs, en: v.howEn }, goal: v.goal, theme: v.theme, dpad: true,
     make(ctx: GameCtx) {
       const { C, R, cs } = v;
+      ctx.manualEnd = true;
       const BX = Math.round((720 - C * cs) / 2), BY = 200;
       const grid = mkGrid(C, R);
       let rd!: Round, phase: "ask" | "wait" | "place" | "pop" = "ask", waitT = 0, popT = 0, fallT = 0, pid = 0;
-      let piece: Piece | null = null, startX = -1, dragged = false, dead = new Set<string>(), nextP: Piece = v.make();
-      const cardX = (i: number) => 99 + i * 174, CY = 845;
+      let piece: Piece | null = null, startX = -1, dragged = false, selected = -1, loaded = false, nextP: Piece = v.make();
+      const cardX = (i: number) => 99 + i * 174, CY = 726;
       const spawn = () => {
         if (ctx.over) return;
         rd = ctx.round(4);
-        dead = new Set();
+        selected = -1;
         phase = "ask";
       };
       v.seed?.(grid, ctx);
@@ -283,7 +288,22 @@ function puzzle(v: Variant): GameDef {
           return;
         }
         v.refill?.(grid, ctx);
-        spawn();
+        if (ctx.progress >= ctx.goal) ctx.finish(true);
+        else spawn();
+      };
+      const chooseCard = (i: number) => {
+        const word = rd.options[i];
+        if (!word || phase !== "ask" || ctx.over) return;
+        loaded = word.id === rd.target.id;
+        ctx.say(word.es);
+        ctx.answer(loaded, cardX(i), CY, rd.target);
+        wordImpact(ctx, cardX(i), CY, loaded, {
+          prize: v.colors[0], failure: v.colors[v.colors.length - 1],
+          good: v.id === "gemas" ? "good" : "tick",
+          bad: v.id === "pildoras" ? "pop" : "flip", spread: v.cs * .8,
+        });
+        phase = "wait";
+        waitT = .5;
       };
 
       /** Bot / auto-play: find the best rotation + column for the current piece. */
@@ -311,7 +331,11 @@ function puzzle(v: Variant): GameDef {
       return {
         update(dt) {
           if (ctx.over) return;
-          if (phase === "wait") { waitT -= dt; if (waitT <= 0) start(); return; }
+          if (phase === "wait") {
+            waitT -= dt * ctx.speed;
+            if (waitT <= 0) { if (loaded) start(); else spawn(); }
+            return;
+          }
           if (phase === "pop") {
             popT -= dt;
             if (popT > 0) return;
@@ -353,25 +377,19 @@ function puzzle(v: Variant): GameDef {
           }
           if (phase === "ask") {
             rd.options.forEach((w: Word, i: number) => {
-              const x = cardX(i), isT = w.id === rd.target.id, d = dead.has(w.id);
-              card(g, x - 82, CY - 100, 164, 200, { fill: "#ffffff", fill2: "#dce8ff", r: 20, alpha: d ? 0.35 : 1, glow: ctx.hintOn && isT ? "#ffd93d" : undefined });
-              if (!d) ctx.item(g, w, rd.mode, x, CY, 62);
+              const x = cardX(i), isT = w.id === rd.target.id;
+              card(g, x - 82, CY - 100, 164, 200, { fill: "#ffffff", fill2: "#dce8ff", r: 20, glow: selected === i || ctx.hintOn && isT ? "#ffd93d" : undefined });
+              ctx.item(g, w, rd.mode, x, CY, 62);
             });
-            txt(g, "Elige la palabra para recibir tu pieza", 360, 714, { size: 24, color: "#fff", stroke: "rgba(20,30,70,.7)", sw: 6 });
           } else if (phase === "place") {
             card(g, 60, 790, 600, 130, { fill: "rgba(255,255,255,.22)", fill2: "rgba(255,255,255,.1)", r: 24 });
-            txt(g, "◀  arrastra  ▶", 360, 836, { size: 34, color: "#fff", stroke: "rgba(20,30,70,.6)", sw: 5 });
-            txt(g, "toca = girar  ·  suelta = caer", 360, 884, { size: 22, color: "#fff", alpha: 0.95 });
+            txt(g, "◀   ↻   ▶    ▼", 360, 851, { size: 40, color: "#fff", stroke: "rgba(20,30,70,.6)", sw: 5 });
           }
         },
         down(p) {
           if (ctx.over) return;
           if (phase === "ask") {
-            const i = rd.options.findIndex((w: Word, k: number) => Math.abs(p.x - cardX(k)) < 82 && Math.abs(p.y - CY) < 100 && !dead.has(w.id));
-            if (i < 0) return;
-            const w = rd.options[i];
-            if (w.id === rd.target.id) { ctx.answer(true, cardX(i), CY, w); phase = "wait"; waitT = 0.5; }
-            else { dead.add(w.id); ctx.answer(false, cardX(i), CY, w); }
+            chooseCard(rd.options.findIndex((_, k) => Math.abs(p.x - cardX(k)) < 82 && Math.abs(p.y - CY) < 100));
             return;
           }
           if (phase === "place") { startX = p.x; dragged = false; }
@@ -392,8 +410,17 @@ function puzzle(v: Variant): GameDef {
           if (dragged) hardDrop(); else turn();
           dragged = false;
         },
-        dir(d) { if (d === "left") move(-1); else if (d === "right") move(1); else if (d === "down") hardDrop(); },
-        act: turn,
+        dir(d) {
+          if (phase === "ask") {
+            const count = rd.options.length;
+            if (count) selected = selected < 0 ? 0 : (selected + (d === "left" || d === "up" ? count - 1 : 1)) % count;
+          } else if (d === "left") move(-1);
+          else if (d === "right") move(1);
+          else if (d === "down") hardDrop();
+          else turn();
+        },
+        act() { if (phase === "ask") chooseCard(selected); else turn(); },
+        hint() { if (phase === "ask") selected = rd.options.findIndex(w => w.id === rd.target.id); },
         dbg: () => ({ phase, target: rd.target.es, piece: piece && { c: piece.c, r: piece.r }, filled: grid.flat().filter(Boolean).length }),
         solve() {
           if (phase === "ask") {

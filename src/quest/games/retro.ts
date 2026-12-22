@@ -1,3 +1,6 @@
+// CONTRACT fixed: [barriles: ladders, barrels, platforms and instructions]   swappable: [four word prizes per route]
+// CONTRACT fixed: [tuberias: tunnels, plumbing, turtle art and instructions]   swappable: [four marked turtles]
+// CONTRACT fixed: [comando: robots, dunes, projectiles and instructions]   swappable: [four robot word labels]
 /**
  * RETRO ACTION — three arcade classics with the word rule on top. In all three the prompt names a word (spoken + shown by the session)
  * and every candidate is a creature/prize carrying its own word card. Choosing the right one is the point; the wrong one is a miss
@@ -9,13 +12,13 @@
  */
 import { backdrop, card, clamp, emoji, txt } from "../draw";
 import type { GameCtx, GameDef, Round } from "../engine";
-import type { Word } from "../words";
+import { wordImpact, type RoundWord as Word } from "./kit";
 
 /* ───────────────────────────── BARRILES ───────────────────────────── */
 export const barriles: GameDef = {
   id: "barriles", mechanic: "girders", name: { es: "Vigas y Barriles", en: "Girders & Barrels" }, icon: "🛢️",
   howto: { es: "Sube por las escaleras, salta los barriles y toca el premio de la palabra correcta cuando estés cerca.", en: "Climb the ladders, jump the barrels and tap the prize of the right word when you are next to it." },
-  goal: 6, theme: "sunset", dpad: true,
+  goal: 8, theme: "sunset", dpad: true,
   make(ctx: GameCtx) {
     const GY = [930, 780, 630, 480, 330];
     const LAD = [560, 160, 560, 160];
@@ -121,7 +124,9 @@ export const barriles: GameDef = {
         if (!q) return;
         q.got = true;
         const ok = q.w.id === rd.target.id;
-        ctx.answer(ok, q.x, GY[q.L] - 50, q.w);
+        ctx.say(q.w.es);
+        ctx.answer(ok, q.x, GY[q.L] - 50, rd.target);
+        wordImpact(ctx, q.x, GY[q.L] - 50, ok, { prize: "#ffcd83", failure: "#944e3d", good: "jump", bad: "flip", spread: 54 });
         if (ok) { prizes.forEach((o) => { o.got = true; }); wait = 0.9; }
       },
       dir(d) { if (d === "up" && !P.climbing && !nearUp()) jump(); },
@@ -140,7 +145,7 @@ export const barriles: GameDef = {
 export const tuberias: GameDef = {
   id: "tuberias", mechanic: "bump-floor", name: { es: "Tuberías y Tortugas", en: "Pipes & Turtles" }, icon: "🐢",
   howto: { es: "Salta bajo el piso o pisa a la tortuga para aturdirla. Luego patea la de la palabra correcta.", en: "Jump up under the floor or stomp a turtle to stun it. Then kick the one with the right word." },
-  goal: 6, theme: "cave", dpad: true,
+  goal: 8, theme: "cave", dpad: true,
   make(ctx: GameCtx) {
     const GROUND = 930, T1 = 770, T2 = 610, SX0 = 70, SX1 = 650;
     type En = { w: Word; x: number; y: number; vx: number; vy: number; tier: number; stun: number; gone: number; flip: number; delay: number };
@@ -222,7 +227,9 @@ export const tuberias: GameDef = {
           if (e.gone || e.delay > 0 || e.stun <= 0 || e.tier !== 0 || Math.abs(e.x - P.x) > 52 || Math.abs(e.y - (P.y - 40)) > 50) continue;
           e.gone = 0.001;
           const ok = e.w.id === rd.target.id;
-          ctx.answer(ok, e.x, e.y, e.w);
+          ctx.say(e.w.es);
+          ctx.answer(ok, e.x, e.y, rd.target);
+          wordImpact(ctx, e.x, e.y, ok, { prize: "#82dffb", failure: "#578c5e", good: "pop", bad: "jump", spread: 37 });
           if (ok) { en.forEach((o) => { if (!o.gone) o.gone = 0.001; }); wait = 1; }
         }
       },
@@ -261,7 +268,7 @@ export const tuberias: GameDef = {
 export const comando: GameDef = {
   id: "comando", mechanic: "run-and-gun", name: { es: "Comando Palabra", en: "Word Commando" }, icon: "🚀",
   howto: { es: "Los robots traen palabras. Toca para disparar al de la palabra correcta. Salta con ↑.", en: "Robots carry words. Tap to shoot the one with the right word. Jump with ↑." },
-  goal: 7, theme: "desert", dpad: true,
+  goal: 8, theme: "desert", dpad: true,
   make(ctx: GameCtx) {
     const GROUND = 930;
     type Rb = { w: Word; x: number; y: number; vx: number; fly: boolean; dead: number; delay: number };
@@ -309,7 +316,9 @@ export const comando: GameDef = {
               bullets.splice(i, 1);
               e.dead = 0.001;
               const ok = e.w.id === rd.target.id;
-              ctx.answer(ok, e.x, e.y - 40, e.w);
+              ctx.say(e.w.es);
+              ctx.answer(ok, e.x, e.y - 40, rd.target);
+              wordImpact(ctx, e.x, e.y - 40, ok, { prize: "#ffe096", failure: "#734651", good: "flip", bad: "pop", spread: 46 });
               if (ok) { rb.forEach((o) => { if (!o.dead) o.dead = 0.001; }); wait = 1; }
               break;
             }

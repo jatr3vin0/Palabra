@@ -1,3 +1,5 @@
+import type { GameCtx } from "../engine";
+export type RoundWord = ReturnType<GameCtx["round"]>["target"];
 import { lin } from "../draw";
 export const dist = (a: number, b: number, c: number, d: number) => Math.hypot(a - c, b - d);
 export const pick = <T,>(a: T[]): T => a[Math.floor(Math.random() * a.length)];
@@ -37,4 +39,24 @@ export function freeLane(target: number, blockers: number[], lo: number, hi: num
   let best = lo, bd = -1;
   for (let x = lo; x <= hi; x += 12) { const d = Math.min(...blockers.map((b) => Math.abs(b - x)), 999); if (d > bd) { bd = d; best = x; } }
   return best;
+}
+
+type Cue = Parameters<GameCtx["sfx"]>[0];
+type WordImpact = { prize: string; failure: string; good: Cue; bad: Cue; spread: number };
+const wordStreak = new WeakMap<GameCtx, number>();
+
+/** Game art and sound only. The caller submits the answer to the session. */
+export function wordImpact(ctx: GameCtx, x: number, y: number, correct: boolean, look: WordImpact) {
+  const chain = correct ? (wordStreak.get(ctx) ?? 0) + 1 : 0;
+  wordStreak.set(ctx, chain);
+  const climax = correct && [3, 5, 10].includes(chain);
+  const dx = look.spread;
+  ctx.sfx(correct ? look.good : look.bad);
+  ctx.fx.burst(x, y, correct ? look.prize : look.failure, climax ? 65 : correct ? 41 : 46);
+  ctx.fx.burst(x - dx, y + dx / 3, correct ? "#fff4b7" : "#ffe2dd", 21);
+  ctx.fx.burst(x + dx, y - dx / 3, correct ? look.prize : "#63344b", 20);
+  if (climax) {
+    ctx.sfx("win");
+    ctx.fx.confetti(ctx.W);
+  }
 }

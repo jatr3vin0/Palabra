@@ -1,3 +1,11 @@
+// CONTRACT fixed: [aviones: plane silhouettes and scroll, instructions]   swappable: [four aircraft word labels]
+// CONTRACT fixed: [rayo: jet silhouettes and spread shot, instructions]   swappable: [four jet word labels]
+// CONTRACT fixed: [campanas: bell silhouettes and flight, instructions]   swappable: [four bell word labels]
+// CONTRACT fixed: [modulo: shielding pod, spacecraft and projectiles, instructions]   swappable: [four ship word labels]
+// CONTRACT fixed: [capsulas: capsule shells, stage and gun upgrades, instructions]   swappable: [four capsule labels]
+// CONTRACT fixed: [defensor: ship, directional control, terrain and projectiles, instructions]   swappable: [four target labels]
+// CONTRACT fixed: [tunel: tube rails, guards and projectiles, instructions]   swappable: [four climber word labels]
+// CONTRACT fixed: [ciempies: mushrooms, chain movement and projectiles, instructions]   swappable: [four chain segment labels]
 /**
  * SCROLLER SHOOTERS — the second shooter family. Same learning rule as shmup.ts (the prompt names a word; every enemy carries one candidate;
  * shoot the match; a wrong shot is a miss for that word; ramming or letting the right word escape costs a life but never marks a word wrong).
@@ -10,8 +18,8 @@
  */
 import { backdrop, clamp, lin, rr, txt } from "../draw";
 import type { GameCtx, GameDef, Round } from "../engine";
-import type { Word } from "../words";
-import { freeLane, rand } from "./kit";
+import type { RoundWord as Word } from "./kit";
+import { freeLane, rand, wordImpact } from "./kit";
 
 const TOP = 215, BOT = 985, R = 54;
 type Look = "plane" | "jet" | "bell" | "orb" | "capsule" | "lander";
@@ -95,8 +103,15 @@ function scroller(o: {
             if (Math.hypot(p.x - q.x, p.y - q.y) > R) continue;
             b.life = 0; e.dead = 0.001;
             const ok = e.w.id === rd.target.id;
-            ctx.answer(ok, p.x, p.y);
-            if (ok) { power = Math.min(8, power + 1); clear(0.9); }
+            ctx.say(e.w.es);
+            ctx.answer(ok, p.x, p.y, rd.target);
+            const debris = o.look === "plane" ? "#da394e" : o.look === "jet" ? "#9653d6" : o.look === "bell" ? "#b8793e"
+              : o.look === "capsule" ? "#cd5433" : o.look === "orb" ? "#1673a9" : "#559747";
+            wordImpact(ctx, p.x, p.y, ok, { prize: o.hue, failure: debris, good: o.look === "bell" ? "tick" : "pop",
+              bad: o.look === "capsule" ? "jump" : "flip", spread: o.look === "jet" ? 48 : o.look === "capsule" ? 32 : o.look === "lander" ? 54 : 25 });
+            power = ok ? Math.min(8, power + 1) : Math.max(0, power - 1);
+            clear(.9);
+            for (const shot of bu) shot.life = 0;
             break;
           }
           bu = bu.filter((b) => b.life > 0);
@@ -182,22 +197,22 @@ function scroller(o: {
 export const aviones = scroller({
   id: "aviones", mechanic: "vertical-shooter-planes", es: "Escuadrilla del Pacífico", en: "Pacific Squadron", icon: "✈️",
   howEs: "Arrastra tu avión. Derriba el avión con la palabra correcta cuando baje.", howEn: "Drag your plane. Shoot down the plane with the right word as it dives.",
-  theme: "water", goal: 7, dir: "v", look: "plane", hue: "#ff7a6b", pattern: "sine",
+  theme: "water", goal: 8, dir: "v", look: "plane", hue: "#ff7a6b", pattern: "sine",
 });
 export const rayo = scroller({
   id: "rayo", mechanic: "vertical-shooter-spread", es: "Rayo Violeta", en: "Violet Lightning", icon: "⚡",
   howEs: "Arrastra el caza. Tus disparos se abren en abanico: apunta al enemigo con la palabra correcta.", howEn: "Drag the fighter. Your shots fan out: aim at the enemy with the right word.",
-  theme: "night", goal: 7, dir: "v", look: "jet", hue: "#b88cff", spread: true, pattern: "zig",
+  theme: "night", goal: 8, dir: "v", look: "jet", hue: "#b88cff", spread: true, pattern: "zig",
 });
 export const campanas = scroller({
   id: "campanas", mechanic: "vertical-shooter-bells", es: "Las Campanas Voladoras", en: "Flying Bells", icon: "🔔",
   howEs: "Arrastra tu nave y dispara a la campana con la palabra correcta.", howEn: "Drag your ship and shoot the bell with the right word.",
-  theme: "meadow", goal: 7, dir: "v", look: "bell", hue: "#ffd84a", pattern: "sine",
+  theme: "meadow", goal: 8, dir: "v", look: "bell", hue: "#ffd84a", pattern: "sine",
 });
 export const modulo = scroller({
   id: "modulo", mechanic: "horizontal-shooter-pod", es: "Nave con Módulo", en: "Pod Fighter", icon: "🚀",
   howEs: "Sube y baja con el dedo. El módulo naranja aleja las palabras equivocadas. Dispara a la correcta.", howEn: "Slide your finger up and down. The orange pod swats away wrong words. Shoot the right one.",
-  theme: "night", goal: 7, dir: "h", look: "orb", hue: "#7cf7c8", pod: true, pattern: "sine",
+  theme: "night", goal: 8, dir: "h", look: "orb", hue: "#7cf7c8", pod: true, pattern: "sine",
 });
 export const capsulas = scroller({
   id: "capsulas", mechanic: "horizontal-shooter-power", es: "Cápsulas de Poder", en: "Power Capsules", icon: "💊",
@@ -207,14 +222,14 @@ export const capsulas = scroller({
 export const defensor = scroller({
   id: "defensor", mechanic: "defender", es: "Defensor del Valle", en: "Valley Defender", icon: "🛡️",
   howEs: "La palanca vuela la nave y dispara hacia donde miras. Derriba a quien lleva la palabra correcta.", howEn: "The stick flies your ship and it fires the way you face. Shoot the lander with the right word.",
-  theme: "sunset", goal: 7, dir: "d", look: "lander", hue: "#9cff6b", pattern: "straight",
+  theme: "sunset", goal: 8, dir: "d", look: "lander", hue: "#9cff6b", pattern: "straight",
 });
 
 /* TEMPEST ─ eight lanes down a tube; enemies climb up your lane ------------------------------ */
 export const tunel: GameDef = {
   id: "tunel", mechanic: "tube-shooter", name: { es: "El Túnel de Palabras", en: "Word Tunnel" }, icon: "🕳️",
   howto: { es: "Desliza el dedo para cambiar de carril. La nave dispara por tu carril. Derriba la palabra correcta.", en: "Slide your finger to change lane. Your ship fires down your lane. Shoot the right word." },
-  goal: 7, theme: "night", dpad: false,
+  goal: 8, theme: "night", dpad: false,
   make(ctx) {
     const N = 8, CX = 360, CY = 600, R0 = 70, R1 = 360;
     type E = { w: Word; lane: number; d: number; spd: number; dead: number; delay: number };
@@ -248,6 +263,7 @@ export const tunel: GameDef = {
           b.d = -1; e.dead = 0.001;
           const p = at(e.lane, e.d), ok = e.w.id === rd.target.id;
           ctx.answer(ok, p.x, p.y);
+          wordImpact(ctx, p.x, p.y, ok, { prize: "#a2fbff", failure: "#955cda", good: "flip", bad: "tick", spread: 18 });
           if (ok) clear(0.9);
           break;
         }
@@ -288,7 +304,7 @@ export const tunel: GameDef = {
 export const ciempies: GameDef = {
   id: "ciempies", mechanic: "centipede", name: { es: "El Ciempiés de Palabras", en: "Word Centipede" }, icon: "🐛",
   howto: { es: "Arrastra la nave abajo. Dispara al pedazo del ciempiés que lleva la palabra correcta.", en: "Drag the ship along the bottom. Shoot the centipede piece that carries the right word." },
-  goal: 7, theme: "meadow",
+  goal: 8, theme: "meadow",
   make(ctx) {
     const COLS = 12, CW = 60, GY = 250, ROW = 62, ROWS = 11;
     type Seg = { w: Word; col: number; row: number; dir: number; dead: number; sub: number };
@@ -329,7 +345,9 @@ export const ciempies: GameDef = {
           if (m && b.y < py(r) + 28) { b.y = -999; if (m <= 1) mush.delete(key(c, r)); else mush.set(key(c, r), m - 1); continue; }
           for (const s of seg) if (!s.dead && Math.abs(b.x - px(s.col)) < 40 && Math.abs(b.y - py(s.row)) < 40) {
             b.y = -999; s.dead = 0.001;
-            const ok = s.w.id === rd.target.id; ctx.answer(ok, px(s.col), py(s.row)); if (ok) clear(0.9);
+            const ok = s.w.id === rd.target.id; ctx.answer(ok, px(s.col), py(s.row));
+            wordImpact(ctx, px(s.col), py(s.row), ok, { prize: "#cfef72", failure: "#b06950", good: "pop", bad: "jump", spread: 41 });
+            if (ok) clear(0.9);
             break;
           }
         }
