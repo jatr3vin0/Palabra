@@ -1,4 +1,5 @@
 import type { GameCtx, Round, Scene, Pt } from "../engine";
+import { clamp } from "../draw";
 import { T } from "../spoken";
 import { stageIndex, onSurge } from "./review";
 import { onInterrupt } from "./interrupt";
@@ -114,8 +115,11 @@ type Activity = {
   completed?: GermAction;
   animation: number;
   announced: boolean;
+  listening: boolean;
+  voiceWait: number;
 };
 const windup = 1.4;
+const voiceGrace = 3;
 const hop = 0.38;
 const noSpeechAction = () => {};
 const behaviorCue = (action: GermAction) =>
@@ -299,6 +303,8 @@ export function clinic(c: GameCtx): Scene {
       offset: i + level,
       animation: 0,
       announced: false,
+      listening: false,
+      voiceWait: 0,
     }));
     limit = rooms.reduce((n, a) => n + a.par, 0) + c.goal + 9;
     preview = bank >= 1 ? 3 : 1;
@@ -737,17 +743,37 @@ export function clinic(c: GameCtx): Scene {
       action = event.pending;
     if (!action || event.announced) return;
     event.announced = true;
-    (c.say as (text: string, played: () => void, valid: () => boolean) => void)(
+    event.listening = true;
+    event.voiceWait = voiceGrace;
+    const valid = () =>
+      room === i &&
+      event.pending === action &&
+      !activeBottles[i].sealed &&
+      !dispatch &&
+      !won &&
+      !ended &&
+      !c.over;
+    const settle = () => {
+      if (valid()) event.listening = false;
+    };
+    (c.say as (
+      text: string,
+      played: () => void,
+      valid: () => boolean,
+      started: () => void,
+      pace: undefined,
+      unavailable: () => void,
+    ) => void)(
       behaviorCue(action),
       noSpeechAction,
-      () =>
-        room === i &&
-        event.pending === action &&
-        !activeBottles[i].sealed &&
-        !dispatch &&
-        !won &&
-        !ended &&
-        !c.over,
+      valid,
+      () => {
+        if (!valid()) return;
+        settle();
+        event.time = Math.max(event.time, 0.52 * c.speed);
+      },
+      undefined,
+      settle,
     );
   }
   function germActivity(dt: number) {
@@ -759,11 +785,19 @@ export function clinic(c: GameCtx): Scene {
       if ((event.time -= dt) > 0) continue;
       const action = event.pending;
       if (action) {
+        if (blockedActivity(i, action.source, action.cell)) {
+          event.pending = undefined;
+          event.time = 0.65;
+          continue;
+        }
+        // Let a visible warning wait behind the lesson cue. The caption
+        // still resolves the move if the radio stalls or the room is offscreen.
+        if (i === room && event.listening && (event.voiceWait -= dt) > 0) {
+          event.time = 0;
+          continue;
+        }
         event.pending = undefined;
-        if (
-          blockedActivity(i, action.source, action.cell) ||
-          !bottle.actOnGerm(action)
-        ) {
+        if (!bottle.actOnGerm(action)) {
           event.time = 0.65;
           continue;
         }
@@ -1576,7 +1610,10 @@ export function clinic(c: GameCtx): Scene {
       g.restore();
       slab(g, xx - 69, yy - 37, 138, 21, ink, 7);
       label(g, behaviorCue(forecast), xx, yy - 26, 15, white, 135);
-      slab(g, xx - 66, yy - 17, 132 * (1 - event.time / windup), 3, tint, 2);
+      slab(
+        g, xx - 66, yy - 17, 132 * clamp(1 - event.time / windup, 0, 1),
+        3, tint, 2,
+      );
     }
     if (b.hp) {
       const id = b.a.findIndex(isCore);

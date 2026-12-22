@@ -23,13 +23,25 @@ async function scenario({ level, mode, audio }) {
     shots = {},
     heard = [],
     started = [],
+    startClock = new Map(),
     say = c.say.bind(c);
   c.say = (t, ...args) => {
     heard.push(t);
+    if (mode === "stalledVoice" && typeof args[4] === "function") return;
+    if (
+      !audio &&
+      ["moving", "blocked"].includes(mode) &&
+      typeof args[4] === "function"
+    ) {
+      // These fixed-step checks isolate the overlap rules without an audio clock.
+      args[4]();
+      return;
+    }
     if (audio && typeof args[0] === "function") {
       const onStart = args[2];
       args[2] = () => {
         started.push(t);
+        startClock.set(t, d().clock);
         onStart?.();
       };
     }
@@ -205,7 +217,7 @@ async function scenario({ level, mode, audio }) {
     return { shots, heard, progress: c.progress, lives: c.lives };
   }
   if (
-    ["hop", "clone", "freeze", "offscreen", "moving", "blocked"].includes(mode)
+    ["hop", "clone", "freeze", "offscreen", "moving", "blocked", "stalledVoice"].includes(mode)
   ) {
     if (mode === "offscreen" && level !== 10) tap(313, 219);
     const i = mode === "offscreen" ? 1 : d().room;
@@ -242,6 +254,17 @@ async function scenario({ level, mode, audio }) {
         "telegraph first",
       );
       snap("warning");
+      if (mode === "stalledVoice") {
+        const scheduled = d().clock;
+        await observe(acted, 460);
+        const elapsed = d().clock - scheduled;
+        check(
+          elapsed >= 4.2 && elapsed <= 4.55 && d().turn === sourceTurn &&
+            !c.progress && !c.wrong && c.lives === 3,
+          "a stalled warning has a bounded visual fallback",
+        );
+        return { shots, elapsed };
+      }
       if (mode === "moving" || mode === "blocked") {
         const lane = mode === "blocked" ? source % 10 : bottle.width - 2;
         place(lane);
@@ -263,7 +286,7 @@ async function scenario({ level, mode, audio }) {
         check(!c.progress && !c.wrong && c.lives === 3, "clean lock");
         return { shots, lane, moved, turn: sourceTurn };
       }
-      await observe(acted, 240);
+      await observe(acted, 460);
       check(
         bottle.a[pending.cell] && d().activity[i].completed === pending,
         "same target",
@@ -282,7 +305,12 @@ async function scenario({ level, mode, audio }) {
       until(() => heard.includes(d().verbs[k]), 220);
       check(heard.includes(d().verbs[k]), "Spanish behavior cue");
       if (audio)
-        check(started.includes(d().verbs[k]), "voice starts before the action");
+        check(
+          started.includes(d().verbs[k]) &&
+            d().clock - startClock.get(d().verbs[k]) >= 0.46 * c.speed,
+          "voice leaves time to react before the action " +
+            JSON.stringify({ heard, started, cueAt: startClock.get(d().verbs[k]) }),
+        );
     }
     snap("resolved");
     return {
@@ -795,13 +823,17 @@ async function scenario({ level, mode, audio }) {
       });
       for (const mode of (
         process.env.MODES ||
-        "dispatch,bank,risk,split,keys,duel,endless,clean,ward,small,sprint,wait,inlet,triage,ignore,queue,antidote,rotation,treatment"
+        "dispatch,bank,risk,split,keys,duel,endless,clean,ward,small,sprint,wait,inlet,triage,ignore,queue,antidote,rotation,treatment,stalledVoice"
       ).split(",")) {
         for (const level of (process.env.LEVELS || "1,2,3,4,5,6,7,8,9,10")
           .split(",")
           .map(Number)) {
           if (level === 10 && ["duel", "endless", "bank"].includes(mode))
             continue;
+          // These fixtures isolate one color. Yellow and blue join the
+          // timed mutation rotation in chapters three and four.
+          if (mode === "clone" && level < 3) continue;
+          if (mode === "freeze" && level < 4) continue;
           const { shots, ...result } = await p.evaluate(scenario, {
             level,
             mode,

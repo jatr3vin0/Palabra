@@ -2767,3 +2767,13 @@ Two hundred browser scenarios across ten levels, two engines and both phone layo
 ### Historical upgrade recheck · Columnas cascade speech
 
 The current static build played all 120 expected color clips across ten levels in Chromium and WebKit. Each run reproduced a four-wave cascade and a follow-up drop, with rojo heard a second time. The probe matched each actual decoded recording, checked its duration, and verified the order and non-overlap. Level five repeated the test at 80% playback. Both browsers also passed the level-ten probe with the embedded recordings in the current phone preview. An initial preview probe used the catalog URL and could not find a visible Play button. The game-specific preview URL opened the intended session and passed.
+
+### Píldoras · audible germ warnings
+
+The timed behavior audit confirmed that germs can hop, multiply or freeze a capsule before the first drop and during unrelated placements. The first live run exposed a missed voice cue on chapter five. Its warning was still in the speech queue when the germ changed the board. A visible mutation now keeps its caption up while the existing radio finishes the preceding line. The recording leaves time to react when it starts. A muted or missing clip falls back to the caption, and a stalled request cannot hold the germ indefinitely. Capsule movement, rotation and dropping continue throughout. An overlapping drop still cancels the mutation. Offscreen germs keep their own timers. There are no new or changed spoken lines.
+
+Chromium and WebKit passed 260 interaction cases across all ten levels and both orientations, including stalled speech, unrelated drops and blocked mutation targets. Twenty-eight real audio runs checked that the archived warning started early enough. Standalone checks confirmed the anatomy cues, bottle switching, split-dose controls and Spanish credit in desktop, phone portrait and phone landscape. The export matched all 2,169 required narrator clips. The build passed with the missing-voice allowance and the TypeScript source diagnostic filter was empty.
+
+The collection regression cleared 1,099 of 1,100 core runs on the first sweep and all 44 additional Aventura runs. A Bloques level-six landscape attempt reached full Spanish credit and ran out of hearts before guardian entry. Three fresh desktop and landscape pairs replayed that level successfully. The original loss remains in the evidence. All 550 core levels cleared. A physical iPhone and live microphone still need verification.
+
+The fresh level-one bot finished 10/10 in 31 seconds with three hearts and no page errors.

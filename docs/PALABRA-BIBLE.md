@@ -407,6 +407,8 @@ Columnas now has ten authored gem chambers. Frozen ledges, early tides, fuse sta
 
 Píldoras now has individually seeded infection contours and ten prescribed treatment rewards. The correct Spanish prescription primes the dose. An actual cure of the marked virus color claims the local reward. The Peste del Rencor finale has leaping red cultures, dividing yellow cultures and a cold front with clear gates. See the [clinic review](REVIEW-A-GAMES-REPORT.md#píldoras--ten-treatment-trials-and-peste-del-rencor).
 
+The visible mutation warning allows the current Spanish recording to finish, then gives the player time to hear the germ cue. Capsule controls stay live and a stalled clip falls back to the caption. See the [warning timing checks](REVIEW-A-GAMES-REPORT.md#píldoras--audible-germ-warnings).
+
 Gemas now stores the color of a reflected attack in its final duel. A correctly charged breaker can release the seam by clearing a matching group in that color. The strike damages the opposing well while preserving normal vocabulary credit. Demas el Avaro now has a mine train, paired counterweights and a cave-in with a marked opening. See the [mine review](REVIEW-A-GAMES-REPORT.md#gemas-rompedoras--reflected-ore-and-the-demas-mine).
 
 Burbujas now uses ten authored wells with distinct supports and local rewards. A charged bank, ring crossing or anchor cut can earn the well's reward. The cannon cancels an interrupted touch without firing. The Foam Leviathan uses returning banks, a rotating pressure ring and upward bubble waves with safe shafts. See the [well review](REVIEW-A-GAMES-REPORT.md#burbujas-de-palabras--ten-wells-and-the-foam-leviathan).
