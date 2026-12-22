@@ -2925,3 +2925,21 @@ The release cleared 1,100 core and 44 extra Aventura campaigns at full Spanish c
 The static build passed with the missing-voice allowance. The source diagnostics filter was empty, with 22 diagnostics elsewhere. Caching the pictured material cards removed 48 gradient allocations from a 24-frame paint probe. The warmed-up finale created zero gradients. The 90-frame landscape sample measured 17 ms median, 19 ms at the 95th percentile and 19 ms maximum. The shared canvas renderer still queries transforms.
 
 A fresh level-one bot finished 10/10 in 39 seconds with three hearts and zero page errors.
+
+### Columnas de Gemas · El pozo del Ídolo
+
+The fixed-camera falling-jewel reference gets its depth from rotating a vertical group, matching three jewels on any axis and watching gravity uncover another match. A tall column changes what the player can reach. The native ten chambers retain their own geology, dangers, charge rewards, alternate rules and buried-prism mission. The previous Idol interrupted that play with a separate path, charge plate and trace.
+
+The Idol now fights over the native 6-by-11 well. Two diagonal circuits cut through the salt bridge. Two horizontal veins crack the press. Each buried crown prism requires a second wave after the first match drops a gap in the column. Both veins in each room share a board. Spare placements and ordinary cascades change the well. A blocked ceiling can collapse loose pieces and cost a heart. Color-blind shape marks stay with each gem, and the boss and gems retain their proportions in both orientations.
+
+The spoken Spanish hue must lead the falling group. In the crown it must be at both ends to make the two-wave cascade. A wrong lead takes one heart, shows the intended color and returns the same group. Physical danger uses the hazard rule. The Idol forecasts the cells it can hit, with alternating salt rain, closing press jaws and staggered crown waves. Attacks can leave actual rubble. A shield, Super and teleport already earned in the native well carry into the fight. The reserve and both cycle directions remain available. No new or changed spoken lines.
+
+The 405 phase cases covered five speeds, three control cadences, different loadouts, reserve moves, free construction, Super and actual attacks with and without a shield. One landscape run exposed an idle fall committing an answer before the player chose a hue. An untouched stack now returns ungraded when it settles into the active vein. The matched attack tests confirmed that gravity alone spends no heart and a real hit still can.
+
+The two browser runs in each orientation verified twelve manual finale cases, including the actual wrong lead and live attack, and four additional standalone runs timed the decoded cues. All six calls finished in order without overlap on each run. Independent transcription matched rojo, verde, azul, amarillo and morado. Trusted touch tests verified dragging and rotating the same stack with two contacts, and keyboard play after screen rotation. The 1,040 native interaction cases and six native color-audio scenarios passed on the previous candidate. The native well remained unchanged through the final aspect and idle-fall fixes.
+
+Physical iPhone play and live microphone recognition remain open.
+
+The exact build passed 1,100 core campaigns and 44 additional Aventura runs at full Spanish credit. Sixteen additional level-ten Columnas runs passed across four seeds and both phone orientations. The isolated native well suite passed 17 checks. The warmed-up finale created no gradients, and its 90-frame landscape sample measured 17 ms median, 18 ms at the 95th percentile and 18 ms maximum. Shared rendering still queries transforms. The archive verified all 2,169 required recordings. The static build passed with the missing-voice allowance. The type check reported no source diagnostics and 22 diagnostics elsewhere.
+
+A fresh level-one bot finished 10/10 in 35 seconds with three hearts and no page errors.

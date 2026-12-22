@@ -373,6 +373,8 @@ Level ten keeps a continuous road and real lanes. Time the jump or slide, center
 
 ## Columnas · `columnas`
 
+The Idol finale carries both rotations, reserve and drag into three live wells. A Spanish hue turns the lead gem into the key. A genuine diagonal or horizontal line fires the first four strikes. The two crown prisms only release after a subsequent gravity wave. See [the finale review](REVIEW-A-GAMES-REPORT.md#columnas-de-gemas--el-pozo-del-ídolo).
+
 The campaign has ten layouts and distinct favors earned by physically matching gems after a correct Spanish charge. The final idol has three bespoke hazards. Timing modes and local practice weights remain available. See the [chamber review](REVIEW-A-GAMES-REPORT.md#columnas-de-gemas--ten-chambers-and-the-idol-of-greed).
 
 | Batch | Item | Initial finding | Current behavior and limits |

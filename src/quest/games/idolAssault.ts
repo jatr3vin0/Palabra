@@ -7,7 +7,7 @@ const hot = "#fb665c";
 const rim = "#fff2be";
 const laneX = (lane: number) => 106 + 102 * lane;
 
-function facet(g: G, x: number, y: number, r: number, color: string) {
+export function facet(g: G, x: number, y: number, r: number, color: string) {
   g.beginPath();
   g.moveTo(x, y - r);
   g.lineTo(x + r * .82, y - r * .43);

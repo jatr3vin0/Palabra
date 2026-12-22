@@ -50,7 +50,7 @@ Escuadrón de Palabras | Flota de Destrucción | Nave del Acusador | Shoot down 
 Lluvia de Meteoros | Cinturón de la Ruina | Cometa del Juicio | Mine the called ore and break both sides of the comet's crust → Cut the moving tow cable and carry the named salvage through a drifting gate → Pulse the escort back and fire through the comet's open core | Armor, jump reserves and a physical repulsion pulse
 Enjambre de Neón | Enjambre de la Lisonja | Reina de Luz Falsa | Charge at the named well and target live prisms → Shoot two cage latches and strafe through the moving gap → Pulse the Queen's shield and shoot her exposed core, then extract | Twin-stick movement, physical well gravity, pulses and a recoverable core window
 Bloques de Palabras | Torres de Moralidad | Arquitecto de Babel | Complete two square foundations → Rotate drill bars into the ash vents → Fit the two crown keyways under closing jaws | Earned shield, returning slow fall and hard-drop ram
-Columnas de Gemas | Pilares de Sal | Ídolo de la Codicia | Follow the right-angle path → Stay on the seal to charge → Trace the glyphs in order |  Climb the center column
+Columnas de Gemas | Pilares de Sal | Ídolo de la Codicia | Complete diagonal salt circuits → Seal horizontal press veins → Extract both crown prisms with two-wave chains | Earned prism shield, Super and teleport
 Pastillas y Virus | Hospital de Misericordia | Peste del Rencor | Break the shell, catch both halves → Find gold, avoid its red reflection → Push the crate along its rail |  Reverse vertically and land level
 Gemas Rompedoras | Minas de Demas | Demas el Avaro | Break ore and catch the shard → Move the ore cart along its track → Intercept bouncing ore |  Cut across on a diagonal
 Burbujas de Palabras | Pozos de Agua Viva | Leviatán de Espuma | Intercept the rebound → Intercept the orbit → Break the shell, catch both halves |  Bounce off the bottom
@@ -87,7 +87,7 @@ Leviatán de Espuma has three attacks based on bubble physics. It banks shots of
 
 Demas el Avaro now runs a three-track mine train, drops paired counterweights, and closes a rockslide around an open lane. The target changes from a fracture to a cart and then a ricochet. See the [mine review](REVIEW-A-GAMES-REPORT.md#gemas-rompedoras--reflected-ore-and-the-demas-mine).
 
-The Idol of Greed in Columnas has three bespoke attacks. Alternating falling stacks leave open lanes. The twin press jaws leave a marked slot. Three advancing rows shift the safe gap sideways. The boss has an original faceted body with moving pillars. See the [chamber review](REVIEW-A-GAMES-REPORT.md#columnas-de-gemas--ten-chambers-and-the-idol-of-greed).
+The Idol of Greed keeps the falling-jewel well. Salt rain strikes alternate lanes, the press shuts the outer channels around a safe opening, and the crown sends offset moving rows. Diagonal and horizontal matches crack its seals. Recovering either buried crown prism requires a second wave. See the [falling-well review](REVIEW-A-GAMES-REPORT.md#columnas-de-gemas--el-pozo-del-ídolo).
 
 Peste del Rencor in Píldoras uses the clinic’s three distinct cultures. Red leaps, yellow divides and blue sends a cold front with two thawed passages. The [clinic review](REVIEW-A-GAMES-REPORT.md#píldoras--ten-treatment-trials-and-peste-del-rencor) records safe lanes, damage and kept prescription credit.
 
@@ -95,11 +95,10 @@ The campaign test checks all 55 routes and their ten standard levels. Each route
 
 ### Post-mission finale audit · 22 December
 
-The latest 550-level browser sweep still reached a shared objective sequence after the native mission in three games. Several of these games already have their own native boss scenes. The extra encounter also needs to carry the same movement, hazards and earned equipment through to the final win.
+The latest 550-level browser sweep still reached a shared objective sequence after the native mission in two games. Both of these games already have their own native boss scenes. The extra encounter also needs to carry the same movement, hazards and earned equipment through to the final win.
 
 | Game | Shared instruction recorded by the level-ten run |
 | --- | --- |
-| Columnas de Gemas | Trace the glyphs in order |
 | Pastillas y Virus | Push the crate along its rail |
 | Burbujas de Palabras | Break the shell and catch both halves |
 

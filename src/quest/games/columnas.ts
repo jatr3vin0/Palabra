@@ -1,3 +1,4 @@
+import type { IdolKit } from "./idolWell";
 import { pressureMusic } from "./radio";
 import { type Scene, type GameCtx } from "../engine";
 import { T } from "../spoken";
@@ -72,7 +73,7 @@ const tones = { size: 20, color: "#fff", stroke: "#0b1229", sw: 5 },
   tiny = { ...tones, size: 16 },
   big = { ...tones, size: 26, color: "#ffee96" };
 type Mode = "route" | "clock" | "rival" | "exact" | "tower";
-export function prism(c: GameCtx): Scene {
+export function prism(c: GameCtx): Scene & { idolKit: () => IdolKit } {
   const stage = stageIndex(c),
     chamber = chambers[stage],
     scene = setPiece("columnas");
@@ -1432,6 +1433,7 @@ export function prism(c: GameCtx): Scene {
   say(calls[boost]);
   return {
     draw,
+    idolKit: () => ({ shield: prismShield, super: superReady || superCharge >= 3, jump: teleport }),
     update,
     destroy() {
       scorePulse.stop();
