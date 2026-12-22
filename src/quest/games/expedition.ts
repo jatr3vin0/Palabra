@@ -66,7 +66,7 @@ import { prismQueen, queenOrders } from "./prismQueen";
 import { owlBelfry, owlOrders } from "./owlBelfry";
 import { ironOrders, ironSiege } from "./ironSiege";
 import { burdenDragon, dragonOrders, type CapsuleLoadout } from "./burdenDragon";
-import { mobile } from "./screen";
+import { captureProjection, mobile } from "./screen";
 import { colossusSling, slingOrders, slingY } from "./colossusSling";
 // The order changes by route. Each row visits all nine outer regions once.
 // Formation, gift and end sequence use separate indices so successive games
@@ -2632,6 +2632,7 @@ export function expedition(
       choose();
     }
   }
+  const view = { a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 };
   function paint(g: G) {
     g.save();
     if (!active) {
@@ -2804,7 +2805,7 @@ export function expedition(
       }
     }
     // Widen the arena in landscape without stretching its characters.
-    const projection = g.getTransform();
+    const projection = captureProjection(g, view);
     const aspect = Math.max(1, Math.abs(projection.a / projection.d));
     const fit = 1 / aspect;
     g.save();

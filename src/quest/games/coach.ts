@@ -11,7 +11,7 @@ import { mountPower, recharge, drawSurge } from "./surge";
 import { rewards } from "./rewards";
 import type { GameCtx, Round, Scene, Session } from "../engine";
 import { lessons, type LessonId } from "./lessons";
-import { screen, mobile, drawingSurface } from "./screen";
+import { captureProjection, screen, mobile, drawingSurface } from "./screen";
 import { slab, type G } from "./field";
 
 type Tone = "gain" | "loss" | "guard" | "guide" | "blast";
@@ -259,9 +259,7 @@ function ribbon(g: G, s: Coach, reduced: boolean, ratio: number) {
   }
   g.restore();
 }
-function paint(g: G, s: Coach, reduced: boolean) {
-  const m = g.getTransform(),
-    ratio = m.d / m.a;
+function paint(g: G, s: Coach, reduced: boolean, ratio: number) {
   for (const w of s.waves) drawWave(g, w, reduced, ratio);
   ribbon(g, s, reduced, ratio);
   const card = s.card;
@@ -620,22 +618,23 @@ export function guided<S extends PanelScene>(
     }
     world.tick(dt * s.pace * (run.remix?1.14:1));
   };
+  const projection = { a: 1, b: 0, c: 0, d: 1, e: 0, f: 0 };
   scene.draw = (g) => {
-    const m = g.getTransform();
     if (world.active()) {
       world.paint(g);
       run.draw(g,true,.8+.2*world.fraction());
       return;
     }
+    const { a, b, c: skewX, d, e, f } = captureProjection(g, projection);
     draw(g);
     if (panelOpen?.()) return;
     g.save();
-    g.setTransform(m);
+    g.setTransform(a, b, skewX, d, e, f);
     world.paint(g);
     g.restore();
     if (s.waves.length || s.card || s.prize || surgeTime) {
       g.save();
-      g.setTransform(m);
+      g.setTransform(a, b, skewX, d, e, f);
       if (surgeTime && !reduced) drawSurge(g, id, 1 - surgeTime / 0.88);
       if (!reduced && (milestone || recovery)) {
         g.save();
@@ -653,11 +652,11 @@ export function guided<S extends PanelScene>(
         }
         g.restore();
       }
-      paint(g, s, reduced);
+      paint(g, s, reduced, d / a);
       g.restore();
     }
     g.save();
-    g.setTransform(m);
+    g.setTransform(a, b, skewX, d, e, f);
     run.draw(g,false,.8*Math.min(1,c.progress/c.goal));
     g.restore();
   };

@@ -1,5 +1,23 @@
 import type { Scene } from "../engine";
 type G = CanvasRenderingContext2D;
+export type Projection = Pick<DOMMatrixReadOnly, "a" | "b" | "c" | "d" | "e" | "f">;
+type MutableProjection = { -readonly [Key in keyof Projection]: Projection[Key] };
+const readProjection = new WeakMap<G, (target: MutableProjection) => void>();
+
+export function captureProjection(g: G, target: MutableProjection) {
+  const read = readProjection.get(g);
+  if (read) read(target);
+  else {
+    const m = g.getTransform();
+    target.a = m.a;
+    target.b = m.b;
+    target.c = m.c;
+    target.d = m.d;
+    target.e = m.e;
+    target.f = m.f;
+  }
+  return target;
+}
 
 // Positions and pointer coordinates stay in the engine's 720 × 1000 space.
 // Rasterize at the actual viewport resolution. Adapt the glyphs independently
@@ -40,25 +58,32 @@ export function drawingSurface(g: G) {
     else g[method](t, 0, 0, (max * q) / fit);
     g.restore();
   }
-  function image(...args: Parameters<G["drawImage"]>) {
-    const stamp = args as unknown as [CanvasImageSource, number, number, number, number];
-    if ((args.length as number) === 5 && stamp[3] < 410) {
+  function image(source: CanvasImageSource, left: number, top: number,
+      width: number, height: number, destX: number, destY: number, destW: number, destH: number) {
+    if (arguments.length === 3) {
+      g.drawImage(source, left, top);
+      return;
+    }
+    if (arguments.length === 9) {
+      g.drawImage(source, left, top, width, height, destX, destY, destW, destH);
+      return;
+    }
+    if (width < 410) {
       const q = proportion();
       if (q > 1.1 || q < 0.92) {
-        const x = stamp[1] + stamp[3] / 2,
-          y = stamp[2] + stamp[4] / 2;
+        const x = left + width / 2, y = top + height / 2;
         const fit = q > 1 ? Math.min(1.32, Math.sqrt(q)) : Math.max(0.83, q);
         g.save();
         g.setTransform(
           (a * fit) / q, b * fit, (c * fit) / q, d * fit,
           e + a * x + c * y, f + b * x + d * y,
         );
-        g.drawImage(stamp[0], -stamp[3] / 2, -stamp[4] / 2, stamp[3], stamp[4]);
+        g.drawImage(source, -width / 2, -height / 2, width, height);
         g.restore();
         return;
       }
     }
-    g.drawImage(...args);
+    g.drawImage(source, left, top, width, height);
   }
   function arc(x: number, y: number, r: number, a: number, b: number, ccw = false) {
     // Preserve the silhouette of circular pickups and score rings.
@@ -120,6 +145,25 @@ export function drawingSurface(g: G) {
     a = leftX;
     b = leftY;
   }
+  function setTransform(value?: number | DOMMatrix2DInit, skewY = NaN,
+      skewX = NaN, scaleY = NaN, x = NaN, y = NaN) {
+    if (typeof value !== "number") {
+      g.setTransform(value);
+      readTransform();
+      return;
+    }
+    g.setTransform(value, skewY, skewX, scaleY, x, y);
+    if (Number.isFinite(value) && Number.isFinite(skewY) && Number.isFinite(skewX) &&
+        Number.isFinite(scaleY) && Number.isFinite(x) && Number.isFinite(y)) {
+      a = value;
+      b = skewY;
+      c = skewX;
+      d = scaleY;
+      e = x;
+      f = y;
+      cached = NaN;
+    }
+  }
   // Correct labels and sprite stamps. Paths, platforms and hit regions
   // share the same projection, including when a game has its own scrolling camera.
   const view = new Proxy(g, {
@@ -133,11 +177,12 @@ export function drawingSurface(g: G) {
       if (k === "scale") return scale;
       if (k === "translate") return translate;
       if (k === "rotate") return rotate;
+      if (k === "setTransform") return setTransform;
       if (bound.has(k)) return bound.get(k);
       const v = Reflect.get(target, k, target);
       if (typeof v !== "function") return v;
       const method = k === "transform" ||
-        k === "resetTransform" || k === "setTransform" || k === "reset"
+        k === "resetTransform" || k === "reset"
         ? (...args: unknown[]) => {
             const result = Reflect.apply(v, target, args);
             if (k === "reset") depth = 0;
@@ -150,10 +195,24 @@ export function drawingSurface(g: G) {
     },
     set: (target, k, value) => Reflect.set(target, k, value, target),
   });
+  readProjection.set(view, (target) => {
+    target.a = a;
+    target.b = b;
+    target.c = c;
+    target.d = d;
+    target.e = e;
+    target.f = f;
+  });
   return {
-    frame() {
+    frame(scaleX?: number, scaleY?: number) {
       depth = 0;
-      readTransform();
+      if (scaleX === undefined || scaleY === undefined) readTransform();
+      else {
+        a = scaleX;
+        d = scaleY;
+        b = c = e = f = 0;
+        cached = NaN;
+      }
       return view;
     },
   };
@@ -238,9 +297,10 @@ export function screen<S extends Scene>(scene: S): S {
       h = Math.round(m.d * 1000 * scaleY);
     if (g.canvas.width !== w) g.canvas.width = w;
     if (g.canvas.height !== h) g.canvas.height = h;
-    g.setTransform(m.a * scaleX, 0, 0, m.d * scaleY, 0, 0);
+    const x = m.a * scaleX, y = m.d * scaleY;
+    g.setTransform(x, 0, 0, y, 0, 0);
     surface ??= drawingSurface(g);
-    draw(surface.frame());
+    draw(surface.frame(x, y));
   };
   scene.destroy = () => {
     cleanup?.();
