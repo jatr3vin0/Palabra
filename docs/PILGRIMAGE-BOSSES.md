@@ -52,7 +52,7 @@ Enjambre de Neón | Enjambre de la Lisonja | Reina de Luz Falsa | Find gold, avo
 Bloques de Palabras | Torres de Moralidad | Arquitecto de Babel | Push the crate along its rail → Change lanes to catch gold → Stay on the seal to charge |  Drop straight down
 Columnas de Gemas | Pilares de Sal | Ídolo de la Codicia | Follow the right-angle path → Stay on the seal to charge → Trace the glyphs in order |  Climb the center column
 Pastillas y Virus | Hospital de Misericordia | Peste del Rencor | Break the shell, catch both halves → Find gold, avoid its red reflection → Push the crate along its rail |  Reverse vertically and land level
-Gemas Rompedoras | Minas de Demas | Demas el Avaro | Break the shell, catch both halves → Push the crate along its rail → Intercept the rebound |  Cut across on a diagonal
+Gemas Rompedoras | Minas de Demas | Demas el Avaro | Break ore and catch the shard → Move the ore cart along its track → Intercept bouncing ore |  Cut across on a diagonal
 Burbujas de Palabras | Pozos de Agua Viva | Leviatán de Espuma | Intercept the rebound → Intercept the orbit → Break the shell, catch both halves |  Bounce off the bottom
 Vigas y Barriles | Andamios del Castillo | Gigante Desesperación | Get under the ledge to leap → Intercept the rebound → Climb the gold steps |  Reach the top from the left
 Tuberías y Tortugas | Acueductos del Alivio | Guardián del Desagüe | Get under the ledge to leap → Follow the right-angle path → Intercept the rebound |  Rise, then drop onto gold
@@ -82,6 +82,8 @@ Letras cruzadas | Biblioteca de la Verdad | Censor del Testimonio | Trace the gl
 Mesa de estrellas | Firmamento de la Promesa | Relojero de Vanidad | Slide under the falling light → Intercept the orbit → Intercept the rebound |  Bounce up from the left flipper
 
 ### Campaign variety check · 21 December
+
+Demas el Avaro now runs a three-track mine train, drops paired counterweights, and closes a rockslide around an open lane. The target changes from a fracture to a cart and then a ricochet. See the [mine review](REVIEW-A-GAMES-REPORT.md#gemas-rompedoras--reflected-ore-and-the-demas-mine).
 
 The Idol of Greed in Columnas has three bespoke attacks. Alternating falling stacks leave open lanes. The twin press jaws leave a marked slot. Three advancing rows shift the safe gap sideways. The boss has an original faceted body with moving pillars. See the [chamber review](REVIEW-A-GAMES-REPORT.md#columnas-de-gemas--ten-chambers-and-the-idol-of-greed).
 

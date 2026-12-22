@@ -609,6 +609,8 @@ The ten harbors now use different bridge geometry, patrol lanes, cover and dispa
 
 ## Gemas · `gemas`
 
+The level-ten duel adds a follow-up to its reflected patterns. A correctly charged matching breaker releases a seven-crystal counter column. See the [mine review](REVIEW-A-GAMES-REPORT.md#gemas-rompedoras--reflected-ore-and-the-demas-mine).
+
 | Batch | Item | Initial finding | Current behavior and limits |
 | --- | --- | --- | --- |
 | 225 | 1 | Partial | Visible CPU picks a reachable rotation and lane, settles pairs and counters with the same physics. Its first overflow consumes a recovery. Near the top it triggers ¡Casi! and the next breaker glows. An early final knockout stops rival attacks. Charge each remaining drop with the called word and land the last one to win. |

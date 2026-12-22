@@ -6,6 +6,7 @@ import { drawComet } from "./cometAssault";
 import { drawFalseLight } from "./falseLightAssault";
 import { drawIdol } from "./idolAssault";
 import { drawPlague } from "./plagueAssault";
+import { drawDemas } from "./demasAssault";
 import type { journey } from "./pilgrimage";
 type Visit = ReturnType<typeof journey>;
 const { sin, cos } = Math;
@@ -83,6 +84,7 @@ export function effigy(v: Visit, sky: string, light: string, night: string) {
   if (v.id === "neon" && v.slot >= 150) return drawFalseLight;
   if (v.id === "columnas" && v.slot >= 150) return drawIdol;
   if (v.id === "pildoras" && v.slot >= 150) return drawPlague;
+  if (v.id === "gemas" && v.slot >= 150) return drawDemas;
   const final = v.slot >= 150,
     shape = outline(v),
     n = final ? v.slot - 150 : v.organ;

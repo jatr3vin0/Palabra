@@ -9,6 +9,7 @@ import { insignia } from "./insignia";
 import { trial } from "./trials";
 import { lantern } from "./trails";
 import { assault } from "./assault";
+import { oreCart, oreOrders, oreX, oreY } from "./demasAssault";
 // The order changes by route. Each row visits all nine outer regions once.
 // Formation, gift and end sequence use separate indices so successive games
 // don't always pair the same guardian with the same ability.
@@ -109,7 +110,8 @@ export function expedition(
 ) {
   const route = routes[id],
     level = 1 + ((Math.max(1, position) - 1) % 10),
-    final = level === 10;
+    final = level === 10,
+    mine = final && id === "gemas";
   const visit = journey(id, route, level),
     { area: biome, gift, moves, boss, place, bonus, power } = visit;
   const seed = 937 * route + position * 239,
@@ -166,6 +168,7 @@ export function expedition(
     retreat = 0,
     fragment = 0,
     portal = 0;
+  const instruction = () => mine ? oreOrders[phase] : actions[kind];
   let carrying = false,
     dockX = 360,
     dockY = 810,
@@ -255,6 +258,7 @@ export function expedition(
     if (kind === 6) ox = 135 + 225 * ((index + route) % 3);
     if (kind === 9) ox = index % 2 ? 170 : 550;
     if (kind === 11) oy = 592 + (index % 3) * 99;
+    if (mine && phase === 1) ox = index % 2 ? 133 : 587;
     if (kind === 12) ox = 140 + 220 * ((index + route) % 3);
     if (kind === 18) oy = 801;
     if (kind === 19) oy = 633 + (index % 3) * 90;
@@ -424,8 +428,8 @@ export function expedition(
           u = ox + 45 * sin(4 * f);
           break;
         case 1:
-          u = 360 + 262 * sin(f * 1.7 + index);
-          v = 690 - 134 * Math.abs(sin(f * 4));
+          u = mine ? oreX(f, index) : 360 + 262 * sin(f * 1.7 + index);
+          v = mine ? oreY(f, index) : 690 - 134 * Math.abs(sin(f * 4));
           break;
         case 2:
           u = 360 + 247 * cos(f * 1.45 + index);
@@ -647,6 +651,15 @@ export function expedition(
       if (kind === 10) line(g, u - 80, v + 35, u + 80, v + 35, ink, 9);
     }
     if (kind === 11) line(g, ox, oy, dockX, dockY, ink, 6);
+    if (mine && phase === 1) {
+      line(g, 81, oy + 18, 638, oy + 18, "#a4896db0", 5);
+      oreCart(g, carrying ? x : u, oy - 22, dockX > ox ? 1 : -1, "#f6dea6");
+    }
+    if (mine && phase === 2) {
+      line(g, 75, 560, 75, 855, "#ffd18a80", 11);
+      line(g, 645, 560, 645, 855, "#ffd18a80", 11);
+      line(g, 100, 779, 622, 779, "#ffd18a70", 6);
+    }
     if (kind === 12)
       for (let j = 0; j < 2; j++)
         line(g, 250 + j * 220, 500, 250 + j * 220, 902, "#d4fffb47", 5);
@@ -791,7 +804,7 @@ export function expedition(
         ? "¡Victoria!"
         : carrying
           ? "Return to the green ring"
-          : actions[kind],
+          : instruction(),
       360,
       932,
       26,
@@ -811,7 +824,7 @@ export function expedition(
       g.fillStyle = "#070f28c9";
       g.fillRect(0, 565, 720, 121);
       label(g, place, 360, 601, 38, ink);
-      label(g, earned ? relic.guide : actions[kind], 360, 653, 26, "white");
+      label(g, earned ? relic.guide : instruction(), 360, 653, 26, "white");
     }
     g.restore();
   }
@@ -856,7 +869,7 @@ export function expedition(
         place,
         power,
         bonus,
-        action: actions[kind],
+        action: instruction(),
         guide: relic.guide,
         moves,
       }),

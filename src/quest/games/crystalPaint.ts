@@ -603,7 +603,9 @@ export function duelPainter(look: Look) {
     }
     slab(g, 244, 520, 232, 141, dark, 16);
     if (phase === "play" && !v.armed && c.progress < c.goal) {
-      if (!v.turn && !v.openingClaimed)
+      if (v.seam >= 0 && !v.closing)
+        text(g, "Carga · " + hues[v.seam], 360, 539, 17, arena.light, 215);
+      else if (!v.turn && !v.openingClaimed)
         text(g, "Charge the breaker", 360, 539, 17, arena.light, 215);
       for (let j = 0; j < 2; j++)
         if (v.rd.options[j])
@@ -613,6 +615,7 @@ export function duelPainter(look: Look) {
     } else {
       text(
         g,
+        phase === "play" && v.seam >= 0 && !v.closing ? hues[v.seam] :
         v.ward
           ? "★  " + v.ward
           : !v.openingClaimed && phase === "play" && v.armed
@@ -628,6 +631,7 @@ export function duelPainter(look: Look) {
       );
       text(
         g,
+        phase === "play" && v.seam >= 0 && !v.closing ? "Rompe la veta" :
         v.ward
           ? "Tap a column"
           : !v.openingClaimed && phase === "play" && v.armed

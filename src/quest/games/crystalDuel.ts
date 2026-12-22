@@ -179,6 +179,7 @@ export function crystalDuel(c: GameCtx) {
     save = true,
     deadline = 0;
   let closing = false,
+    seam = -1,
     rivalSave = true,
     danger = false,
     shout = 0,
@@ -305,6 +306,16 @@ export function crystalDuel(c: GameCtx) {
           break;
         }
       }
+      // Future breakers can use the recovered ore. Do not recolor a
+      // piece that the player has already seen in the well or reserve.
+      if (!op && seam >= 0)
+        for (let j = 0; j < C; j++) {
+          const u = w.surface(j);
+          if (u?.k === seam && !u.ttl) {
+            color = seam;
+            break;
+          }
+        }
     }
     if (op && level === 1 && piece) color = piece.cells[0].k;
     return { diamond: false, cells: [tile(color, crush), tile(ri(4))] };
@@ -404,6 +415,7 @@ export function crystalDuel(c: GameCtx) {
     held = -1;
     hold = undefined;
     closing = false;
+    seam = -1;
     rivalSave = wind = save = true;
     recalled = false;
     recallSlot = -1;
@@ -611,6 +623,7 @@ export function crystalDuel(c: GameCtx) {
         a.returned = true;
         a.wait = a.delay = 0.72;
         shots.push(a);
+        if (level === 9 && !closing && seam < 0) seam = a.k;
         const px = cx(0, hit % C),
           py = cy(Math.floor(hit / C));
         const points = 100 * a.n;
@@ -648,6 +661,26 @@ export function crystalDuel(c: GameCtx) {
       if (a.shape === "fire") torch = 1;
       jolt = 0.28;
     } else foePain = 0.33;
+  }
+  function breach(column: number) {
+    const color = seam;
+    seam = -1;
+    const target = C - 1 - column;
+    cpu.shield = Math.max(0, cpu.shield - 3);
+    shots.push({
+      side: 1, shape: "tower", n: 7, k: color,
+      x: target, lock: 0, wait: 0.51, delay: 0.51,
+    });
+    self.shield += 2;
+    score += 800;
+    c.extraCoins++;
+    glow = 0.95;
+    jolt = 0.54;
+    c.fx.burst(cx(0, column), cy(self.top(column)), css[color], 54);
+    c.fx.burst(cx(1, target), 464, "#fff2ac", 52);
+    c.fx.popup(599, 418, "Veta abierta  +800", "#ffdf7e");
+    banner("Veta abierta", 2);
+    c.sfx("win");
   }
   function spend() {
     const t = tier(self.meter);
@@ -952,6 +985,10 @@ export function crystalDuel(c: GameCtx) {
       w.breaker === arena.lane
     )
       openingFavor(k);
+    if (
+      phase === "play" && !closing && armed && seam >= 0 &&
+      w.breaker >= 0 && piece.cells[0].k === seam
+    ) breach(w.breaker);
     if (tail) {
       piece = tail;
       tail = undefined;
@@ -1267,6 +1304,7 @@ export function crystalDuel(c: GameCtx) {
           enemyNext();
         } else if ((!tournament || match === 3) && c.progress < c.goal) {
           closing = true;
+          seam = -1;
           cpu.trim(H - 2);
           shots.length = 0;
           enemyMarch = march = 0;
@@ -1547,6 +1585,9 @@ export function crystalDuel(c: GameCtx) {
     },
     get closing() {
       return closing;
+    },
+    get seam() {
+      return seam;
     },
     get rivalSave() {
       return rivalSave;

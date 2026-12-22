@@ -126,6 +126,49 @@ async function scenario({ level, mode }) {
     );
   };
   const top = (j) => d().self.surface(j);
+  if (mode === "seam") {
+    const shade = 2;
+    const lane = 2;
+    const initial = d();
+    reflectionBed(initial.self, shade);
+    top(lane).k = shade;
+    initial.self.fuse();
+    initial.shots.push({ side: 0, shape: "stairs", n: 4, x: lane, k: shade, lock: 0, wait: .3, delay: .3 });
+    until(() => d().seam === shade);
+    check(!c.progress && c.lives === 3, "a physical reflection stores the seam without grading");
+    snap("stored");
+    const crystal = (k, crash = false) => ({ k, crash, ttl: 0, slab: 0, lock: 0, fire: false, fracture: false });
+    const prep = (k) => {
+      const v = d();
+      v.self.a.fill(null);
+      v.self.a[lane] = crystal(k);
+      v.self.fuse();
+      v.piece.diamond = false;
+      v.piece.cells.splice(0, v.piece.cells.length, crystal(k, true));
+      place(lane);
+      check(d().x === lane, "breaker above the matching surface");
+    };
+    prep(shade);
+    drop();
+    check(d().seam === shade && !c.progress, "ordinary break leaves the seam");
+    const word = d().rd.target.id;
+    read(false);
+    check(c.lives === 2 && c.wrong === 1 && d().rd.target.id === word && d().seam === shade, "wrong word keeps the seam");
+    read();
+    prep(1);
+    drop();
+    check(d().seam === shade && c.progress === 1, "an armed breaker of the wrong color leaves the seam");
+    read();
+    prep(shade);
+    const turn = d().turn;
+    tap(630, 874);
+    until(() => d().turn > turn);
+    check(c.progress === 2 && d().seam < 0, "charged matching break uses the stored seam");
+    check(d().shots.some(q => q.side && q.shape === "tower" && q.n === 7 && q.x === 3 && q.k === shade),
+      "the blast sends a real column of counters");
+    snap("breach");
+    return { shots, progress: c.progress, wrong: c.wrong, lives: c.lives };
+  }
   if (
     mode === "favor" ||
     mode === "unarmed-favor" ||
@@ -196,7 +239,7 @@ async function scenario({ level, mode }) {
   }
   if (mode === "ward") {
     const well = d().self,
-      sample = top(0);
+      sample = { ...top(0), ttl: 0, lock: 0, slab: 0 };
     well.a.fill(null);
     well.a[0] = { ...sample, k: d().called, slab: 0 };
     well.a[1] = { ...sample, ttl: 5, lock: 1, slab: 0 };
@@ -684,12 +727,13 @@ async function scenario({ level, mode }) {
       });
       for (const mode of (
         process.env.MODES ||
-        "ward,commands,early,recall,red,pulse,intercept,reflect,unmatched,risk,keys,hold,charge,split,sprint,rescue,fail,ladder,replay,finish"
+        "ward,commands,early,recall,red,pulse,intercept,reflect,unmatched,risk,keys,hold,charge,split,sprint,rescue,fail,ladder,replay,finish,seam"
       ).split(",")) {
         for (const level of (process.env.LEVELS || "1,2,3,4,5,6,7,8,9,10")
           .split(",")
           .map(Number)) {
           if (mode === "red" && level !== 5) continue;
+          if (mode === "seam" && level !== 10) continue;
           const { shots, ...result } = await p.evaluate(scenario, {
             level,
             mode,
