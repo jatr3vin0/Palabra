@@ -530,3 +530,5 @@ The mobile canvas now reuses its transform state for sprite, ring and label plac
 The warmed-up landscape audit recorded zero native gradient creations across all 550 standard stages and the opening and closing phases of all 55 final encounters. Moving word cards, road scenery and lantern light keep their existing appearance. See the [arcade drawing follow-up](REVIEW-A-GAMES-REPORT.md#arcade-drawing-follow-up).
 
 Regular guardian fights now telegraph moving volleys with arrows along the actual shot paths. Once a shot is live, its wake shows its direction. See the [regular guardian attack review](REVIEW-A-GAMES-REPORT.md#regular-guardian-attack-warnings) for the desktop and phone-sized browser checks.
+
+Carriles and Cápsulas now give Spanish obstacle warnings on approach. The narrator checks the time left against the recording length at the selected voice speed. The road caption and the vent marker help when an earlier announcement fills that window. See the [movement warning review](REVIEW-A-GAMES-REPORT.md#spanish-warnings-during-movement).

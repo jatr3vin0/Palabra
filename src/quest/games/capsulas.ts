@@ -1,6 +1,6 @@
 import { horizon } from "./horizons";
 import { onSurge } from "./surge";
-import { guided, cue, effect, powerName, showRoute } from "./coach";
+import { guided, cue, effect, powerName, secondsUntil, showRoute } from "./coach";
 import { thumbs, axes } from "./thumbs";
 // Movement continues through cargo calls, checkpoints and the guardian.
 import { T } from "../spoken";
@@ -9,6 +9,7 @@ import type { GameCtx, GameDef, Pt, Round } from "../engine";
 import { glass, line, oval, ring, slab, retain, type G } from "./field";
 import { sprite } from "./squadron";
 import { capsuleCanyon, canyonScenery } from "./capsuleCanyons";
+import { timedCue } from "./radio";
 
 export const capsulas: GameDef = {
   id: "capsulas",
@@ -143,6 +144,7 @@ export function flight(c: GameCtx, radio = false) {
     cracks = 0,
     ringKills = 0,
     warning = -1,
+    flightRestart = 0,
     lastCall = 0,
     clean = true;
   let brakeX = 0,
@@ -162,6 +164,8 @@ export function flight(c: GameCtx, radio = false) {
     T.slotShield,
   ];
   const ventSide = (section: number) => canyon.vents[section % canyon.vents.length];
+  const ventClearance = (section: number) =>
+    section * SPAN + vent - distance - Math.max(x, tx) - 61;
   const boiling = (j: number) =>
     centre(j * SPAN + vent) + ventSide(j) *
     (half(j * SPAN + vent) - 54 - canyon.sweep * (.45 + .55 * Math.sin(t * canyon.beat + j)));
@@ -417,6 +421,8 @@ export function flight(c: GameCtx, radio = false) {
     }
   }
   function resume() {
+    flightRestart++;
+    warning = -1;
     if (delivery && !bonusRescue) returning = delivery;
     delivery = undefined;
     gunsOn = true;
@@ -586,15 +592,15 @@ export function flight(c: GameCtx, radio = false) {
     const j = Math.floor(distance / SPAN),
       local = distance % SPAN,
       ventUp = ventSide(j) > 0;
-    if (
-      j < sections &&
-      local + x > vent - 230 &&
-      local + x < vent &&
-      warning !== j
-    ) {
+    const clearance = ventClearance(j);
+    if (radio && j < sections && clearance > 0 && clearance < 380 && warning !== j) {
       warning = j;
-      if (radio && !delivery) {
-        c.say(ventUp ? T.jetUp : T.jetDown);
+      const approach = flightRestart;
+      timedCue(c, ventUp ? T.jetUp : T.jetDown, () =>
+        !c.over && !respawn && flightRestart === approach &&
+        Math.floor(distance / SPAN) === j ? secondsUntil(c, ventClearance(j) / speed) : 0,
+      );
+      if (!delivery) {
         effect(
           c,
           "guide",
@@ -1047,7 +1053,7 @@ export function flight(c: GameCtx, radio = false) {
         oval(g, a, b, 21, 22, "#ffefa8");
         label(
           g,
-          side > 0 ? T.jetUp : T.jetDown,
+          side > 0 ? "↑ " + T.jetUp : "↓ " + T.jetDown,
           clamp(a, 90, 630),
           b - side * 72,
           27,
@@ -1600,6 +1606,8 @@ export function flight(c: GameCtx, radio = false) {
           : -1,
       called,
       distance,
+      ventClearance: ventClearance(Math.floor(distance / SPAN)),
+      spokenLead: secondsUntil(c, ventClearance(Math.floor(distance / SPAN)) / speed),
       armor,
       respawn,
       core,

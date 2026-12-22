@@ -3027,3 +3027,15 @@ The model checked all 150 regular guardian profiles over two consecutive volleys
 Chromium desktop and phone-sized WebKit in portrait and landscape each displayed all 495 regular guardian visits. Each profile showed the new paths in 494 visits and verified the bespoke Mantis case separately. The landscape before-and-after archive contains one guardian frame per game in each build. The added warning uses a reused trajectory buffer and solid strokes. No new spoken lines.
 
 The exact preview build passed all 1,144 regression campaigns across 572 stage entries with full Spanish credit. The warmed-up paint probe saw zero gradient creations across 165 regular guardian samples on levels 1, 5 and 9. The 2,169 checked Spanish clips in the standalone archive match the build.
+
+### Spanish warnings during movement
+
+Carriles displays the upcoming Spanish jump or duck instruction above the road. The approach bar shows when the input window is close. Cápsulas uses the vent's direction to mark the safe side with an arrow and can schedule the warning while a cargo order is active. Both games continue moving while the warning is queued or playing.
+
+These warnings wait on the existing single narrator channel. Before starting a recording, the channel checks its decoded duration at the selected voice speed against the estimated time until the hazard. It drops an expired warning or one that would leave less than 300 ms to react. The visual warning stays available. Cápsulas' vent checks also discard requests from the previous checkpoint attempt. No new spoken text.
+
+Chromium in portrait and WebKit in landscape played 26 warnings across the tested routes and voice speeds. The smallest estimated spare time after a complete cue was 0.59 seconds. Separate tests jumped and ducked successfully in both browsers. All eight blocked-channel tests discarded a cue when the preceding narration occupied its usable window. The isolated Carriles and Cápsulas model checks passed, along with all 1,144 standard and extended stage regression runs at full Spanish credit.
+
+Local transcription matched the four warning words at normal speed. At the slower speed it matched Salta, Arriba and Abajo exactly and transcribed Agáchate without the accent mark. The exact standalone build still contains all 2,169 checked arcade recordings. A physical-phone listening pass remains open.
+
+The Dragon and Rival finale suites also passed 12 archived-audio cases across Chromium and WebKit in both orientations. The Dragon backlog tests verified that stale native announcements did not interrupt the finale's vocabulary.
