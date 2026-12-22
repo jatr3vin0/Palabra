@@ -106,6 +106,7 @@ export function assault(visit: ReturnType<typeof journey>) {
   const warning = final ? 1.36 : windup;
   const active = final ? 1.05 : discharge;
   const wakeGlow = tint + "52", wakeCore = tint + "a0";
+  const contactRadius = reach + 7;
   let time = 0,
     turn = 0,
     cx = 360,
@@ -249,7 +250,8 @@ export function assault(visit: ReturnType<typeof journey>) {
   }
   // The warning samples the same track as the live hitbox. Keep one small
   // buffer per regular guardian and rebuild it only when the volley changes.
-  const samples = 12;
+  const samples = 48;
+  const dashSteps = 4;
   const routes = final ? undefined : new Float64Array((2 + (style % 4)) * (samples + 1) * 2);
   let routeTurn = -1;
   function paintRoute(g: G, count: number, dir: number, a: number) {
@@ -267,17 +269,35 @@ export function assault(visit: ReturnType<typeof journey>) {
       routeTurn = turn;
     }
     g.save();
-    g.globalAlpha *= 0.68;
-    g.strokeStyle = "#ffc29a";
-    g.lineWidth = 4;
-    g.lineCap = "round";
+    const opacity = g.globalAlpha;
+    // The lane shows the swept contact width, including the player's margin.
+    // Stroke all paths together so intersections keep the same opacity.
+    g.globalAlpha = opacity * (0.14 + 0.12 * wind());
+    g.strokeStyle = "#ffac70";
+    g.lineWidth = contactRadius * 2;
+    g.lineCap = g.lineJoin = "round";
     g.beginPath();
     for (let i = 0; i < count; i++) {
       const start = i * stride;
-      for (let j = 0; j < samples; j += 2) {
+      g.moveTo(routes[start], routes[start + 1]);
+      for (let j = 1; j <= samples; j++) {
+        const at = start + j * 2;
+        g.lineTo(routes[at], routes[at + 1]);
+      }
+    }
+    g.stroke();
+
+    g.globalAlpha = opacity * 0.76;
+    g.strokeStyle = "#ffc29a";
+    g.lineWidth = 4;
+    g.beginPath();
+    for (let i = 0; i < count; i++) {
+      const start = i * stride;
+      for (let j = 0; j < samples; j += dashSteps * 2) {
         const at = start + j * 2;
         g.moveTo(routes[at], routes[at + 1]);
-        g.lineTo(routes[at + 2], routes[at + 3]);
+        for (let k = at + 2; k <= at + dashSteps * 2; k += 2)
+          g.lineTo(routes[k], routes[k + 1]);
       }
       const end = start + samples * 2;
       const x = routes[end], y = routes[end + 1];
@@ -304,10 +324,11 @@ export function assault(visit: ReturnType<typeof journey>) {
     const count =
       final && phase === 2 ? path.length / 2 : 2 + (style % 4) + phase;
     const radius = final ? (phase === 2 ? 22 : 27) : reach;
+    const collisionRadius = final ? radius + 7 : contactRadius;
     if (!fire && g && !final && phase === 0) paintRoute(g, count, dir, a);
     for (let i = 0; i < count; i++) {
       locate(i, count, t, dir, a, phase);
-      if (fire && Math.hypot(px - x, py - y) < radius + 7) touched = true;
+      if (fire && Math.hypot(px - x, py - y) < collisionRadius) touched = true;
       if (g) {
         if (!fire) {
           ring(g, px, py, radius + 9, final ? "#ffb29a" : tint, wind());
@@ -342,7 +363,14 @@ export function assault(visit: ReturnType<typeof journey>) {
           if (final) {
             for (let k = -1; k <= 1; k += 2)
               line(g, px - 9, py - 9 * k, px + 9, py + 9 * k, "#fff2cc", 5);
-          } else volleyMark(g, type, px, py, radius * 0.87, heading, tint, true);
+          } else {
+            g.strokeStyle = "#ffd2a6";
+            g.lineWidth = 2;
+            g.beginPath();
+            g.arc(px, py, contactRadius, 0, 2 * Math.PI);
+            g.stroke();
+            volleyMark(g, type, px, py, radius * 0.87, heading, tint, true);
+          }
         }
       }
     }

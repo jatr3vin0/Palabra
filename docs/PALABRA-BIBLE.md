@@ -564,3 +564,5 @@ Frases now holds the order timer while the browser opens its microphone permissi
 Selva now shows the storm's next jump or duck lane and checks that the Spanish warning will fit before the attack. Conecta drops outdated lightning and rising-water calls as players shield wires, drain water or leave a board. See the [Selva timing review](REVIEW-A-GAMES-REPORT.md#selva--spoken-storm-and-scanner-warnings) and [Conecta timing review](REVIEW-A-GAMES-REPORT.md#conecta--storm-and-flood-warning-deadlines).
 
 A canceled touch now clears the pending action in six native missions and five final fights. Rotating or pausing retains the active round. See the [touch cancellation review](REVIEW-A-GAMES-REPORT.md#touch-cancellation-in-the-arcade).
+
+Regular guardian warnings now show the full width of the coming volley. The live shot outline shows its current contact edge. See the [guardian lane and collision review](REVIEW-A-GAMES-REPORT.md#regular-guardian-danger-lanes).

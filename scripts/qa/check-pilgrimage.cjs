@@ -93,11 +93,24 @@ const powers = new Set(),
   finalAttacks = [new Set(), new Set(), new Set()],
   powerMechanics = new Set(),
   places = new Set();
+function distanceToTrack(x, y, track) {
+  let closest = Infinity;
+  for (let i = 1; i < track.length; i++) {
+    const [ax, ay] = track[i - 1], [bx, by] = track[i];
+    const dx = bx - ax, dy = by - ay;
+    const length = dx * dx + dy * dy;
+    const t = length ? Math.min(1, Math.max(0, ((x - ax) * dx + (y - ay) * dy) / length)) : 0;
+    closest = Math.min(closest, Math.hypot(x - ax - t * dx, y - ay - t * dy));
+  }
+  return closest;
+}
+let largestTrackError = 0;
 function checkRegularWarning(definition) {
   const live = assault(definition);
   // Capture the projected trajectory without waiting on a real display.
   const points = [];
-  let path = [], mark;
+  let path = [], tracks = [], laneWidth = 0, mark;
+  const rings = [];
   const g = {
     globalAlpha: 1,
     save() {},
@@ -106,9 +119,23 @@ function checkRegularWarning(definition) {
     rotate() {},
     beginPath() { path = []; },
     closePath() {},
-    moveTo(x, y) { path.push([x, y]); },
-    lineTo(x, y) { path.push([x, y]); },
+    fill() {},
+    moveTo(x, y) {
+      if (this.strokeStyle === "#ffac70") path.push([[x, y]]);
+      else path.push([x, y]);
+    },
+    lineTo(x, y) {
+      if (this.strokeStyle === "#ffac70") path.at(-1).push([x, y]);
+      else path.push([x, y]);
+    },
+    arc(x, y, radius) {
+      if (this.strokeStyle === "#ffd2a6") rings.push({ x, y, radius });
+    },
     stroke() {
+      if (this.strokeStyle === "#ffac70") {
+        tracks = path;
+        laneWidth = this.lineWidth;
+      }
       if (this.strokeStyle === "#ffc29a") points.push(...path);
       if (this.strokeStyle === "#ffe7b6") {
         const size = Math.max(...path.flat().map(Math.abs));
@@ -120,6 +147,7 @@ function checkRegularWarning(definition) {
     points.length = 0;
     assert.equal(live.cast(g, 360, 700, 0), false,
       definition.boss + " must give a safe warning");
+    assert.ok(tracks.length >= 2 && tracks.every(track => track.length >= 40), definition.boss);
     assert.ok(points.length >= 24, definition.boss + " must trace its paths");
     assert.ok(mark, definition.boss + " must preview its projectile");
     if (volleyMarks.has(definition.family)) assert.equal(mark, volleyMarks.get(definition.family));
@@ -129,15 +157,33 @@ function checkRegularWarning(definition) {
       assert.equal(live.cast(null, x, y, 0), false);
     }
     const seen = new Set();
-    let fired = false;
+    let fired = false, outlinedFrames = 0;
     for (let frame = 0; frame < 260; frame++) {
       live.update(1 / 60, 510, 777, 0);
-      if (live.wind() === 1) fired = true;
-      else if (fired) break;
+      if (live.wind() === 1) {
+        fired = true;
+        rings.length = 0;
+        live.cast(g, 360, 700, 0);
+        if (rings.length) {
+          outlinedFrames++;
+          assert.equal(rings.length, tracks.length, definition.boss + " all live shots outlined");
+        }
+        rings.forEach(({ x, y, radius }, i) => {
+          assert.equal(laneWidth, radius * 2, definition.boss + " warning width");
+          const gap = distanceToTrack(x, y, tracks[i]);
+          largestTrackError = Math.max(largestTrackError, gap);
+          assert.ok(gap < 3, definition.boss + " forecast center error: " + gap);
+          for (const sample of [x + radius - 0.5, x + radius + 0.5]) {
+            const covered = rings.some(ring => Math.hypot(sample - ring.x, y - ring.y) < ring.radius);
+            assert.equal(live.cast(null, sample, y, 0), covered, definition.boss + " live boundary");
+          }
+        });
+      } else if (fired) break;
       for (const point of points) {
         if (!seen.has(point) && live.cast(null, point[0], point[1], 0)) seen.add(point);
       }
     }
+    assert.ok(outlinedFrames > 20, definition.boss + " must outline the volley while active");
     assert.equal(seen.size, points.length, definition.boss + " must cross its warning paths");
   }
   const lead = [0.8, 0.65, 0.5].map((pace) => {
@@ -282,6 +328,7 @@ assert.equal(regularOutlines.size, 150);
 assert.equal(regularAttacks.size, 150);
 assert.equal(regularWarnings.size, 150);
 assert.equal(volleyMarks.size, 15);
+console.log("PASS guardian lane widths and live boundaries, maximum center error", largestTrackError.toFixed(3));
 assert.equal(new Set(volleyMarks.values()).size, 15);
 assert.equal(finalAreas.size, 10);
 assert.equal(finalGifts.size, 10);

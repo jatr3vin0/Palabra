@@ -3173,3 +3173,17 @@ The previous build failed the cancellation regression at level one of all six mi
 No spoken lines changed. The archive matched all 2,169 required recordings and the source diagnostic filter was empty. All 1,144 campaigns across 55 games and 572 stages cleared at full Spanish credit. Hands-on iPhone controls, live recognition and native-speaker listening remain open.
 
 Four additional downloadable-build Frases cases passed the permission, timeout, rotation and stale-result checks in landscape Chromium and WebKit on levels one and ten.
+
+### Regular guardian danger lanes
+
+The amber forecast now fills the full swept footprint of a volley, including the player contact margin. Arrows still mark its direction. A narrow outline around each live projectile shows its current contact boundary. The fill brightens as the shot approaches. The Bloques Mantis keeps its own blade-sweep warning.
+
+Two consecutive volleys for each of the 150 regular guardian profiles passed the geometry checks. The painted width matched the live collision diameter. The largest sampled difference between a projectile center and its marked path was 2.23 game units. The previous release and this one agreed on all 2,613,600 collision queries across the 550 standard stages and 660 boss phases.
+
+Landscape and portrait WebKit and desktop Chromium each rendered all 495 regular guardian visits. The new lanes and live edges appeared in 494 visits per layout. The Bloques Mantis retained its own render. The before-and-after archive contains one warning and one live frame per game. Across 165 warmed-up landscape paint samples, the largest sample's 95th percentile was 1 ms. The added drawing creates no canvas gradients.
+
+No spoken lines changed. The standalone archive matched all 2,169 required recordings. Physical iPhone play, live microphone use and native-speaker listening remain open.
+
+In Ladrillos, touch play on the downloadable build confirmed that staying inside the marked Lobo lane costs one life while the central gap is safe. This passed in both phone orientations and both browsers. Neither outcome graded a word. The landscape frame sample covered 810 frames in Ladrillos, Honda and Columnas. The highest 95th-percentile frame interval across those samples was 18 ms.
+
+The exact release passed all 1,144 campaigns across 55 games and 572 stages at full Spanish credit. The source diagnostic filter was empty.
