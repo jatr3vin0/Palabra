@@ -282,6 +282,8 @@ export function sfx(k: string): void {
 }
 
 // ---------------------------------------------------------------- session
+/** Route stops where answers are pictures whenever the word has one (owner: more pictures than words at the beginning). */
+const EARLY_STATIONS = 6;
 export class Session implements GameCtx {
   readonly W = DW;
   readonly H = DH;
@@ -304,6 +306,7 @@ export class Session implements GameCtx {
   cur: Word | null = null;
   private curMode: Mode = "w2p";
   private curStage: 0 | 1 | 2 | 3 = 3;
+  private recent: string[] = [];
   scene: Scene;
   correct = 0;
   wrong = 0;
@@ -358,7 +361,8 @@ export class Session implements GameCtx {
     this.hooks.prompt(p);
   }
   round(n: number, o: { mode?: Mode; speak?: boolean; from?: Word[] } = {}): Round {
-    const avoid = this.cur ? [this.cur.id] : [];
+    // The last few targets rest, so one word is never asked every other question (a missed word still returns soon after).
+    const avoid = this.recent.slice(-4);
     const src = o.from ?? this.pool();
     const pics = src.filter((w) => w.emoji);
     const asked = o.mode === "w2p" || o.mode === "p2w";
@@ -383,10 +387,13 @@ export class Session implements GameCtx {
     // word; only then plain written Spanish ⇄ English. Words with no honest picture are met as word + meaning.
     let mode: Mode;
     if (o.mode) mode = o.mode;
-    else if (allPic) mode = st <= 1 ? "w2p" : st === 2 ? "p2w" : r01 < 0.35 ? "w2p" : r01 < 0.6 ? "p2w" : r01 < 0.8 ? "w2e" : "e2w";
+    else if (allPic) mode = (S().route ?? 0) < EARLY_STATIONS
+      ? st <= 2 || r01 < 0.8 ? "w2p" : "p2w"                       // the first stations are played with pictures: written answers are rare, English answers never
+      : st <= 1 ? "w2p" : st === 2 ? "p2w" : r01 < 0.35 ? "w2p" : r01 < 0.6 ? "p2w" : r01 < 0.8 ? "w2e" : "e2w";
     else mode = st <= 1 ? "w2e" : r01 < 0.5 ? "w2e" : "e2w";
     if (!allPic && (mode === "w2p" || mode === "p2w")) mode = mode === "w2p" ? "w2e" : "e2w";
     this.cur = target;
+    this.recent.push(target.id);
     this.curStage = st;
     this.assisted = false;
     this.hintOn = false;

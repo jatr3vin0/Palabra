@@ -115,7 +115,7 @@ export function plan(o: PlanOptions): string[] {
   take(due.map((x) => x.id), left());
   take(recap.map((x) => x.id), left());
   take(news, Math.min(allowNew, left()));
-  const weak = scored.filter((x) => !out.includes(x.id)).sort((a, b) => a.c.box - b.c.box || b.c.lapses - a.c.lapses);
-  take(weak.map((x) => x.id), left());                   // exposure on the weakest not-yet-due words
+  const weak = scored.filter((x) => !out.includes(x.id)).sort((a, b) => a.c.last - b.c.last || a.c.box - b.c.box);   // longest-unasked first: sorting by weakness made a few words repeat all session
+  take(weak.map((x) => x.id), left());                   // exposure on not-yet-due words
   return out.slice(0, o.n);
 }
