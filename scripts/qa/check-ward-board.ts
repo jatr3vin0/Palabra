@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { Bottle, W, unit, wave } from "../../src/quest/games/wardBoard";
+import { clinicPlans } from "../../src/quest/games/clinicPlans";
 const fresh = () => new Bottle(1, 0, 0);
 const dose = { colors: [0, 1], spot: false, super: false };
 {
@@ -209,3 +210,22 @@ for (let level = 1; level <= 10; level++) {
 console.log(
   `PASS ${activities} timed action fixtures across 10 levels and both gravity directions`,
 );
+
+const openings = new Set<string>();
+for (let level = 1; level <= 10; level++) {
+  const bottle = new Bottle(level, 0, 18);
+  const profile = clinicPlans[level - 1];
+  assert.equal(profile.depth.length, bottle.width);
+  const relief = Array<number>(bottle.width).fill(0);
+  for (let i = 0; i < bottle.a.length; i++) {
+    if (bottle.a[i]?.kind !== "germ") continue;
+    relief[i % W]++;
+    if (i < bottle.a.length - W)
+      assert(bottle.a[i + W], "the infection must start over supported cells");
+  }
+  assert.equal(relief.reduce((sum, depth) => sum + depth, 0), 18);
+  assert(new Set(relief).size > 1, "the outbreak must leave low and high lanes");
+  openings.add(relief.join(","));
+}
+assert.equal(openings.size, 10);
+console.log("PASS ten physically distinct infection contours with the same germ count");

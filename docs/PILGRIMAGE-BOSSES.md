@@ -85,4 +85,6 @@ Mesa de estrellas | Firmamento de la Promesa | Relojero de Vanidad | Slide under
 
 The Idol of Greed in Columnas has three bespoke attacks. Alternating falling stacks leave open lanes. The twin press jaws leave a marked slot. Three advancing rows shift the safe gap sideways. The boss has an original faceted body with moving pillars. See the [chamber review](REVIEW-A-GAMES-REPORT.md#columnas-de-gemas--ten-chambers-and-the-idol-of-greed).
 
+Peste del Rencor in Píldoras uses the clinic’s three distinct cultures. Red leaps, yellow divides and blue sends a cold front with two thawed passages. The [clinic review](REVIEW-A-GAMES-REPORT.md#píldoras--ten-treatment-trials-and-peste-del-rencor) records safe lanes, damage and kept prescription credit.
+
 The campaign test checks all 55 routes and their ten standard levels. Each route has ten different terrain and gift assignments. It verifies 150 standard guardian names, body outlines and sampled collision patterns. It also verifies 55 exclusive final silhouettes and objective sequences, 55 distinct sampled attack patterns in each final phase, 55 arena and gift pairings, and 550 place and power combinations. The attack test runs the game's collision code over a fixed set of positions and times. Browser campaigns and screenshots cover the playable versions of these encounters. Physical-device acceptance remains open.

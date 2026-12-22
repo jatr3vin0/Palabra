@@ -1955,3 +1955,32 @@ An incorrect charge takes one heart and keeps the same word. A correct charge pr
 At level ten the idol's three moving pillars drop stacks into alternating lanes, then close two press jaws around a marked opening, then run three staggered rows across the playfield with a different hole in each. The same coordinates drive warning art and collision. The shared touch and keyboard controls still apply. In both browsers a player in the first falling lane took one hit and a player in the adjacent lane took none. The hit kept 18/18 language credits and zero wrong grades. Later phases passed targeted collision checks and full campaign play. Physical phone acceptance and human listening remain open.
 
 All 1,144 campaigns cleared across 55 games and 572 levels. The forty additional Columnas campaigns covered all ten levels twice per browser, including landscape WebKit. The two browsers passed 520 interaction cases and twenty additional favor checks. Those checked the one-time payout, wrong-word recovery, mineral effects and the shield absorbing a floor. Color playback passed six live sequences with no overlap. The preview opened all 550 core levels in both browsers, preserved 110 rotation sessions and contained all 2,169 required recordings. The fresh bot finished 10/10 with three hearts in 34 seconds and reported no page errors.
+
+### Píldoras · ten treatment trials and Peste del Rencor
+
+The clinic already had ten bottle rims and shelf configurations. Germs still filled nearly flat rows. The first prescription gave the same shield and fall slowdown in every clinic, and the final guardian used the shared attack generator. Rotation, separate placement of the two halves, four-in-line clears, cascades, wards, rival play and the separate prescription delivery rail are the mechanics this change builds on.
+
+The infection now follows the floor plan of each ward, including a central low route in the crystal neck, a staggered solar outbreak and separated infection ridges in the isolation room. Seeded germs and debris are colored with the same four-in-line restriction as the playable well. The opening never needs an automatic match. The constructor retains the infection count. Both gravity directions still use the same settled-cell model.
+
+| Level | Treatment color | One-time reward for a prescribed cure |
+| --- | --- | --- |
+| 1 | Red | Four coins |
+| 2 | Blue | Extended slow fall |
+| 3 | Yellow | Full serum |
+| 4 | Blue | See three upcoming doses |
+| 5 | Red | Immediate fever charge for the next drop |
+| 6 | Blue | Thaw frozen doses across the clinic |
+| 7 | Red | Wild medicine in the next dose |
+| 8 | Yellow | Six extra seconds of the reversal, or slow fall after it |
+| 9 | Yellow | Recurring three-color doses |
+| 10 | Blue | Remove up to 36 seconds of outbreak progress and refill serum |
+
+A correct spoken prescription arms the capsule. Cure the marked color with a physical drop to earn the reward. A wrong prescription spends a heart and keeps the word. Cures, ward travel and hazards still leave the Spanish grade alone. Inspection, serum, medicine reorder, the timed outbreak and bonus clinic modes remain available. No newly spoken lines.
+
+One hand-driven level-ten run cleared the crown and then lost to untreated growth after all 18 prescriptions. Breaking the last core now refills serum and pauses viral actions in that bottle for nine seconds. The surviving germs still have to be cured. Both browsers verified the reward against the last actual core hit and completed the three-room mission with full Spanish credit afterward.
+
+Peste del Rencor now has a pulsing culture with animated cells and three separate attack designs. Red cultures jump across bays. Yellow cultures divide into two partners and leave a corridor between families. A chilling front leaves two visibly thawed gates. The warning and hit logic use the same paths. In the standalone preview both browsers observed an attempted strike spend protection, then a physical hit cost one heart with all 18 Spanish credits preserved. A player outside the damage path kept all three hearts.
+
+All 1,144 automated campaigns cleared across 55 games and 572 levels. Twenty additional clinic runs covered desktop Chromium and landscape WebKit. All 354 existing browser interaction cases passed, as did the twenty treatment checks and six level-ten recovery checks. The scripted desktop, portrait and landscape previews played the stomach alert before containment, completed a split drop and started no overlapping clips in the sampled sequences. The exported preview opened all 550 core levels in both browsers, preserved 110 rotation sessions and contained all 2,169 required recordings. The static build passed with the approved voice override and the source-only TypeScript diagnostic filter was empty. Physical-phone acceptance and human pronunciation remain open.
+
+The fresh real-time bot finished 10/10 with three hearts in 37 seconds and reported no page errors.

@@ -16,6 +16,7 @@ import {
 import { setPiece } from "./scenery";
 import { horizon } from "./horizons";
 import { oval, slab, line, type G } from "./field";
+import { clinicPlans } from "./clinicPlans";
 const colors = ["#f94865", "#ffbe21", "#359eff", "#c278ff"],
   ink = "#081630",
   mint = "#69ffce",
@@ -36,18 +37,6 @@ const names = [T.gridRed, T.gridGold, T.gridBlue],
   attack = [T.wardRed, T.wardGold, T.wardBlue],
   agents = [T.wardAntRed, T.wardAntGold, T.wardAntBlue],
   thermal = [T.wardNormal, T.wardHot, T.wardHigh];
-const titles = [
-  "Botica",
-  "Cuello de cristal",
-  "Sala solar",
-  "Doble repisa",
-  "Rey escarlata",
-  "Sala polar",
-  "Aislamiento",
-  "Inversión",
-  "Contagio",
-  "Tres corazones",
-];
 const label = (
   g: G,
   s: string,
@@ -138,6 +127,8 @@ export function clinic(c: GameCtx): Scene {
   c.manualEnd = true;
   const stage = stageIndex(c),
     level = stage + 1,
+    plan = clinicPlans[stage],
+    treatmentLabel = names[plan.color] + " · " + plan.prize,
     back = setPiece("pildoras");
   let mode: Mode = level === 10 ? "ward" : "clinic",
     rooms: Bottle[] = [],
@@ -199,7 +190,10 @@ export function clinic(c: GameCtx): Scene {
     spun = false,
     preview = 1,
     tri = false,
-    shield = false;
+    shield = false,
+    treatment = false,
+    balanceTime = 0;
+  const campaign = () => mode === (level === 10 ? "ward" : "clinic");
   let exposure: Exposure | undefined;
   const prev = [0, 0, 0],
     voice: string[] = [];
@@ -273,6 +267,8 @@ export function clinic(c: GameCtx): Scene {
     alertSpoken = false;
     exposure = undefined;
     first = true;
+    treatment = false;
+    balanceTime = 0;
     voice.length = 0;
     serum = pulse = patientTime = 0;
     rooms =
@@ -822,6 +818,19 @@ export function clinic(c: GameCtx): Scene {
       flash(symptoms[symptom()]);
       say(symptoms[symptom()]);
       b.add((turn + 1) % 3, "germ", 5);
+    } else if (w.king && level === 10 && mode === "ward") {
+      // The last core's collapse gives the player time to clean up
+      // the loose cultures it was sustaining.
+      const event = activity[room];
+      event.pending = undefined;
+      event.time = Math.max(event.time, 9);
+      serum = 4;
+      heat = 0;
+      c.fx.burst(360, 475, mint, 68);
+      c.fx.burst(360, 475, gold, 40);
+      shaking = .48;
+      flash("Núcleo sellado · Suero lleno");
+      c.sfx("win");
     }
     if (w.antibody >= 0) {
       const j = w.spots[w.spots.length - 1];
@@ -891,6 +900,38 @@ export function clinic(c: GameCtx): Scene {
         }
     }
   }
+  function claimTreatment(w: Wave, kingColor: number) {
+    if (
+      !campaign() || !armed || treatment ||
+      (!w.kills[plan.color] && !(w.king && kingColor === plan.color))
+    ) return;
+    treatment = true;
+    c.extraCoins++;
+    switch (stage) {
+      case 0: c.extraCoins += 3; break;
+      case 1: slow = Math.max(slow, 11); break;
+      case 2: serum = 4; break;
+      case 3: preview = 3; break;
+      case 4: charge = 3; break;
+      case 5:
+        for (const bottle of rooms) for (const item of bottle.a)
+          if (item) item.ice = 0;
+        break;
+      case 6: wild = true; break;
+      case 7:
+        if (flip > 0) flip += 6;
+        else if (!flipped) balanceTime = 6;
+        else slow = Math.max(slow, 6);
+        break;
+      case 8: tri = true; break;
+      case 9: outbreak = Math.max(0, outbreak - 36 / 225); serum = 4; break;
+    }
+    flash(plan.prize);
+    shaking = 0.45;
+    c.fx.burst(col(x), row(dropY), colors[plan.color], 54);
+    c.fx.burst(360, 747, mint, 42);
+    c.sfx("win");
+  }
   // Two placements recharge one targeted antibody. Reach blocked corners
   // without clearing arbitrary viruses on a timer.
   function inject(id: number) {
@@ -926,6 +967,7 @@ export function clinic(c: GameCtx): Scene {
         true,
         dose.colors.includes(exposure.parent.k) || dose.colors.includes(3),
       );
+    const kingColor = b.hp ? order[b.max - b.hp] : -1;
     const w = b.land(ids, dose.colors, dropY - y, split, dose);
     if (dose.super) {
       shotTime = 0.52;
@@ -936,6 +978,7 @@ export function clinic(c: GameCtx): Scene {
     }
 
     resolve(w);
+    claimTreatment(w, kingColor);
     if (tail >= 0 && b.remaining()) {
       const second = tail;
       tail = -1;
@@ -966,7 +1009,7 @@ export function clinic(c: GameCtx): Scene {
     if ((level >= 6 || mode === "ward") && !flipped && turn === 5) {
       flipped = true;
       triggerFlip();
-      flip = 15;
+      flip = 15 + balanceTime;
     }
     if (flip < 0) {
       triggerFlip();
@@ -1378,7 +1421,7 @@ export function clinic(c: GameCtx): Scene {
           !turn && mode === "clinic" && !armed && !split
             ? ["Duelo", "Tres salas", "Epidemia"][j]
             : j === 0
-              ? titles[stage]
+              ? plan.title
               : j === 1
                 ? mode === "endless" && turn >= c.goal
                   ? "Salir  ›"
@@ -1682,6 +1725,10 @@ export function clinic(c: GameCtx): Scene {
       148,
     );
     label(g, b.remaining() + " virus", 637, 721, 20, white, 148);
+    if (campaign() && !treatment) {
+      slab(g, 166, 255, 388, 30, "#092038d9", 12);
+      label(g, treatmentLabel, 360, 270, 17, armed ? gold : "#e0eaf2", 347);
+    }
     slab(g, 14, 767, 692, 44, ink, 15);
     label(
       g,
@@ -1848,6 +1895,9 @@ export function clinic(c: GameCtx): Scene {
       preview,
       tri,
       shield,
+      treatment,
+      treatmentColor: plan.color,
+      balanceTime,
       limit,
       first,
       verbs,

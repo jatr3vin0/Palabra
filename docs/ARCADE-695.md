@@ -831,6 +831,8 @@ The ten Solo levels have different board outlines and room colors. Each deal pla
 
 ## Pildoras · `pildoras`
 
+Ten infection reliefs and prescribed cures supplement the existing bottle silhouettes. A charged dose must cure the marked virus color to earn the local perk. See the [clinic review](REVIEW-A-GAMES-REPORT.md#píldoras--ten-treatment-trials-and-peste-del-rencor).
+
 | Batch | Item | Initial finding | Current behavior and limits |
 | --- | --- | --- | --- |
 | 225 | 1 | Core found | The last germ seals the patient and pays cure stars immediately. If any prescriptions remain, time each dose over the matching bin on the delivery rail before facing the guardian. No automatic reseeding or minimum drop count. |

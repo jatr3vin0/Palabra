@@ -1,3 +1,5 @@
+import { clinicPlans } from "./clinicPlans";
+
 // Board coordinates always run from the inlet to the base. Reversing the
 // bottle mirrors the settled cells, so the same collision rules work upward.
 export const H = 12,
@@ -103,22 +105,51 @@ export class Bottle {
       for (const i of shelves) this.a[i] = unit(-1, "wall");
     }
     if (king) this.crown(king, 3, H - 2);
-    for (let y = H - 1; y >= 6 && n > 0; y--)
-      for (let j = 0; j < this.width && n > 0; j++) {
-        const x = (j + level + index) % this.width,
-          i = y * W + x;
-        if (this.a[i] || (king && (x === 3 || x === 4))) continue;
-        const t = unit((x + y * 2 + index + level) % 3, "germ");
-        if (king && (x === 2 || x === 5) && t.k === 0) t.k = 1;
-        if (level >= 4 && (x * 5 + y + level) % 9 === 0) t.armor = 1;
-        this.a[i] = t;
-        n--;
+    const depth: readonly number[] = clinicPlans[this.shape].depth;
+    const seats: number[] = [];
+    for (let y = H - 1; y >= 6; y--)
+      for (let j = 0; j < this.width; j++) {
+        const x = (j + level + index) % this.width;
+        const i = y * W + x;
+        if (!this.a[i] && !(king && (x === 3 || x === 4))) seats.push(i);
       }
+    const grade = (i: number) => Math.floor(i / W) - depth[i % W];
+    seats.sort((a, b) => grade(b) - grade(a));
+    const openColor = (x: number, y: number, first: number, avoidRed = false) => {
+      const run = (dx: number, dy: number, k: number) => {
+        let count = 0;
+        for (
+          let u = x + dx, v = y + dy;
+          u >= 0 && u < this.width && v >= 0 && v < H &&
+            this.a[v * W + u]?.k === k;
+          u += dx, v += dy
+        ) count++;
+        return count;
+      };
+      let chosen = first;
+      for (let offset = 0; offset < 3; offset++) {
+        const k = (first + offset) % 3;
+        if (run(1, 0, k) + run(-1, 0, k) >= 3 ||
+            run(0, 1, k) + run(0, -1, k) >= 3) continue;
+        chosen = k;
+        if (!avoidRed || k) break;
+      }
+      return chosen;
+    };
+    for (const i of seats) {
+      if (n <= 0) break;
+      const x = i % W, y = Math.floor(i / W);
+      const k = openColor(x, y, (x + y * 2 + index + level) % 3, !!king && (x === 2 || x === 5));
+      const t = unit(k, "germ");
+      if (level >= 4 && (x * 5 + y + level) % 9 === 0) t.armor = 1;
+      this.a[i] = t;
+      n--;
+    }
     if (level >= 6)
       for (let x = 1; x < this.width; x += 4) {
         const y = this.top(x);
         if (y > 6 && y < H && this.a[y * W + x]?.kind === "germ")
-          this.a[(y - 1) * W + x] = unit((level + x) % 3, "junk");
+          this.a[(y - 1) * W + x] = unit(openColor(x, y - 1, (level + x) % 3), "junk");
       }
     this.par = Math.ceil(this.remaining() * 1.75) + 2;
   }

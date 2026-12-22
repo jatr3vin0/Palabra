@@ -132,6 +132,78 @@ async function scenario({ level, mode, audio }) {
   };
   const read = (right = true) =>
     tap((d().side === 1) === right ? 635 : 81, 620);
+  if (mode === "coreReward") {
+    check(level === 10, "final king");
+    tap(480, 220);
+    const { b, dose, activity } = d();
+    check(d().room === 2 && b.hp === 3, "third ward");
+    b.a.fill(null);
+    b.hp = 0;
+    b.crown(3, 3, 10);
+    b.hp = 1;
+    for (const t of b.a) if (t?.kind === "core") t.k = 1;
+    b.a[116] = { k: 2, kind: "germ", armor: 0, link: 0, infected: 0, ice: 0 };
+    dose.colors = [1, 1];
+    place(3);
+    drop();
+    check(!b.hp && b.remaining() === 1, "last core broken");
+    check(d().serum === 4 && activity[2].time > 7 && !activity[2].pending, "crown recovery");
+    check(!c.progress && !c.wrong, "physical recovery does not grade Spanish");
+    snap("containment");
+    return { shots, heard, progress: c.progress, lives: c.lives };
+  }
+  if (mode === "treatment") {
+    const initial = d();
+    const palette = [0, 2, 1, 2, 0, 2, 0, 1, 1, 2];
+    const kind = palette[level - 1];
+    check(initial.treatmentColor === kind && !initial.treatment, "local color");
+    snap("opening");
+    const germ = (k) => ({ k, kind: "germ", link: 0, ice: 0, infected: 0, armor: 0 });
+    const clear = (k, icy = false) => {
+      const { b, dose, x } = d();
+      b.hp = 0;
+      b.a.fill(null);
+      const other = (x + 3) % b.width;
+      b.a[110 + other] = germ((k + 1) % 3);
+      if (icy) b.a[100 + other] = { ...germ((k + 2) % 3), kind: "dose", ice: 3 };
+      for (let row = 9; row < 12; row++) b.a[row * 10 + x] = germ(k);
+      const target = b.a[90 + x];
+      dose.colors = [k, (k + 1) % 3];
+      dose.spot = dose.super = false;
+      drop();
+      check(!b.a.includes(target), "physical drop clears the targeted virus");
+    };
+    const life = c.lives;
+    clear(kind);
+    check(!d().treatment && c.progress === 0 && c.extraCoins === 0, "unprescribed treatment does not pay");
+    read(false);
+    check(c.lives === life - 1 && c.progress === 0 && !d().armed, "wrong prescription does not arm");
+    tick(90);
+    read();
+    check(c.progress === 1 && d().armed && !d().treatment, "correct word arms the dose");
+    const beforeOffColor = c.extraCoins;
+    clear((kind + 1) % 3);
+    check(!d().treatment && c.extraCoins === beforeOffColor, "only the marked virus color qualifies");
+    read();
+    check(c.progress === 2 && d().armed, "next prescription");
+    const beforeTreatment = c.extraCoins;
+    clear(kind, level === 6);
+    check(d().treatment && c.extraCoins === beforeTreatment + (level === 1 ? 4 : 1) && c.progress === 2, "physical cure pays once");
+    if (level === 3 || level === 10) check(d().serum === 4, "filled serum");
+    if (level === 4) check(d().preview === 3, "forecast improved");
+    if (level === 5) check(d().dose.super, "next dose supercharged");
+    if (level === 6) check(d().b.a.every(item => !item?.ice), "deicing reaches the other lane");
+    if (level === 7) check(d().dose.colors.includes(3), "wild antibody delivered");
+    if (level === 8) check(d().balanceTime === 6, "longer reversal");
+    if (level === 9) check(d().tri, "three-color dosing enabled");
+    if (level === 10) check(d().outbreak < .01, "cure lowers the outbreak clock");
+    snap("treatment");
+    read();
+    const coins = c.extraCoins;
+    clear(kind);
+    check(c.extraCoins === coins && c.progress === 3, "the same treatment does not pay twice");
+    return { shots, heard, progress: c.progress, lives: c.lives };
+  }
   if (
     ["hop", "clone", "freeze", "offscreen", "moving", "blocked"].includes(mode)
   ) {
@@ -392,7 +464,14 @@ async function scenario({ level, mode, audio }) {
     snap("red");
     pick(0);
     check(d().charge === 1 && d().feverTime > 0, "one cure");
-    if (mode === "wait") until(() => d().feverTime <= 0);
+    if (mode === "wait") {
+      // Leave the entire active dose above empty lanes while the timer runs.
+      // The bank can make this a three-part dose in a later suite.
+      const now = d();
+      place(b.width - now.dose.colors.length);
+      until(() => d().feverTime <= 0);
+      check(d().turn === now.turn && d().charge === 1, "wait preserves the earned charge");
+    }
     pick(1);
     const fast = mode === "sprint";
     check(
@@ -536,9 +615,17 @@ async function scenario({ level, mode, audio }) {
   if (mode === "duel") {
     read();
     snap("rival");
-    until(() => d().enemy.a.filter((t) => t?.kind === "germ").length < 14);
+    const { enemy, b } = d();
+    // With two exposed matching cultures, the rival's next pair has a
+    // physical double cure. The authored relief can also produce singles.
+    enemy.a.fill(null);
+    for (const i of [110, 111, 116])
+      enemy.a[i] = { kind: "germ", k: 2, armor: 0, ice: 0, infected: 0, link: 0 };
+    const before = b.a.filter(t => t?.kind === "junk").length;
+    const turns = enemy.turns;
+    until(() => enemy.turns > turns);
     check(
-      d().b.a.some((t) => t?.kind === "junk"),
+      enemy.remaining() === 1 && b.a.filter(t => t?.kind === "junk").length > before,
       "incoming junk",
     );
     return { shots, attack: true };
@@ -708,7 +795,7 @@ async function scenario({ level, mode, audio }) {
       });
       for (const mode of (
         process.env.MODES ||
-        "dispatch,bank,risk,split,keys,duel,endless,clean,ward,small,sprint,wait,inlet,triage,ignore,queue,antidote,rotation"
+        "dispatch,bank,risk,split,keys,duel,endless,clean,ward,small,sprint,wait,inlet,triage,ignore,queue,antidote,rotation,treatment"
       ).split(",")) {
         for (const level of (process.env.LEVELS || "1,2,3,4,5,6,7,8,9,10")
           .split(",")
