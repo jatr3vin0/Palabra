@@ -1020,6 +1020,8 @@ The new pipe courses have separate middle and upper layouts. The pilgrim can cli
 
 ## Vuelo del Ángel · `vuelo`
 
+Gavilán del Temor now extends the scrolling course. Tap to flap, pick the named feather for protection, and thread the moving apertures. The last route saves two storm seals before the player chooses the open eye.
+
 | Batch | Item | Initial finding | Current behavior and limits |
 | --- | --- | --- | --- |
 | 320 | 1 | Partial | One oscillator drives each aperture, the abre or cierra sign and the edge arrows. A raised baseline avoids clipped motion at minimum width. Breathing gates in the drum section open widest at the crossing. |

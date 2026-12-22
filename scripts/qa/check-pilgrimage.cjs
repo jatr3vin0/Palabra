@@ -47,6 +47,7 @@ modules["./arenaWords"] = compile("arenaWords");
 const { slingReflect, slingCrown, slingPlate } = compile("colossusSling");
 const { apolionCrosses, apolionHeartOpen, apolionHeartX } = compile("apolionGate");
 const { nightNeighbor, nightHeart, nightGrille } = compile("nightMaze");
+const { gavilanEye, gavilanOpening } = compile("gavilanFlight");
 modules["./twinsAssault"] = compile("twinsAssault");
 modules["../spoken"].T.bdA = "Quiero";
 modules["./merchantAssault"] = compile("merchantAssault");
@@ -286,6 +287,12 @@ assert.equal(nightNeighbor(0, 44, 0), -1, "a stone rim cannot wrap without a tun
 assert(nightGrille(2) && !nightGrille(2.8), "the middle grille has a timed closure");
 assert(nightHeart(2) && !nightHeart(2.8) && nightHeart(4.5), "the last hunter has a timed opening");
 console.log("PASS Comecocos wall corners, two tunnel mouths, grille timing and the last hunter's opening");
+assert.equal(gavilanEye(2.6), -1, "the high eye opens first");
+assert.equal(gavilanEye(2.9), 1, "the low eye opens next");
+assert.equal(gavilanOpening("eye", 617, 5.6, 2), 522, "the storm returns to the high opening");
+assert.notEqual(gavilanOpening("wind", 630, 0, 1), gavilanOpening("wind", 630, .6, 1));
+assert.notEqual(gavilanOpening("dive", 569, 0, 0), gavilanOpening("dive", 569, .6, 0));
+console.log("PASS Vuelo moving gust openings, dive gap and alternating storm eye");
 
 const accuser = assault(journey("escuadron", routes.escuadron, 10));
 accuser.update(1, 360, 700, 0);

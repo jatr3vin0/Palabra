@@ -458,3 +458,5 @@ La Honda keeps pull, release and projectile physics through Coloso de Soberbia. 
 Aventura keeps gravity and the native joystick and jump button in Apolión del Valle. The called ward enables a second jump, two latch stomps and a descending strike through the moving heart’s opening. See the [bridge review](REVIEW-A-GAMES-REPORT.md#aventura--apolións-broken-bridge).
 
 Comecocos keeps queued maze turns, named-fruit reversals and real chasers through Hambre de la Noche. Clear the embers, cross a tunnel and catch a pair of hunters, then light both lanterns to expose the final hunter. See the [chase review](REVIEW-A-GAMES-REPORT.md#comecocos--the-night-hungers-chase).
+
+Vuelo keeps one-button flight through Gavilán del Temor. The named feathers give a shield, reduce wind drift or strengthen the stroke. Tap through moving canyons and both storm seals to reach the open eye. See the [storm review](REVIEW-A-GAMES-REPORT.md#vuelo--the-gaviláns-storm-route).

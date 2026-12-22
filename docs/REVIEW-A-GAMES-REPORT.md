@@ -2351,3 +2351,19 @@ Both browsers exercised a continuous swipe, a turn queued at a wall, rotation mi
 Chromium and WebKit passed 36 direct cases in portrait and landscape. Eight further seeded finales ended with both lanterns and a powered contact during the opening. Landscape WebKit sampled 90 frame intervals no higher than 19 ms. The 24 sampled paints created no gradients. The collection cleared 1,144 automated runs across 55 games and 572 levels. Both engines opened each of the 550 core stages and preserved 110 rotation sessions. The standalone matched all 2,169 required recordings. The static build used ALLOW_MISSING_VOICE=1, and the source TypeScript diagnostic filter was empty.
 
 The fresh Comecocos bot finished 3/3 with three hearts and no page errors in 62 seconds.
+
+### Vuelo · the Gavilán’s storm route
+
+Vuelo’s native thirty-six gates keep their feather calls, wind, rhythm counts, companion routes and medals. The level-ten encounter now scrolls past a fixed flight line. A tap, Space or Up applies a wing stroke. Gravity and gusts change altitude between strokes. Each stage changes the openings, scenery and attack motion while preserving the native lesson results.
+
+The first named feather protects against one physical impact. The hawk’s dive and the canyon lips have real collision heights. The second feather cuts gust acceleration to 24% of its normal strength. A clean center ring pays two coins. The last feather strengthens the wing stroke, and both storm seals become checkpoints. The final barrier alternates between high and low eyes. Flying into the closed side triggers an impact and returns the player to the last seal. A wrong feather repeats the same call. No new spoken lines.
+
+The native fixtures covered 500 successful flights, including quota recovery, wind direction, shields, companions, moving signs and precision rewards. The finale probes use touch and keyboard strokes, rotate a live flight, deliberately take the wrong feather and closed eye, measure protected and unprotected wind acceleration, and check defeat and Retry. The playback probes compare the three orders to their archived recordings. Before-and-after screenshots cover all three phases. Physical iPhone play and human pronunciation remain open.
+
+The first guided finale runs overshot the dive aperture. The revised guide predicts each possible flap at the observed input interval and uses the flight’s actual cooldown and wind force. Fifteen modeled pace and input-interval combinations then cleared all three encounters. Chromium and WebKit passed 40 direct cases and 16 additional checks at 50% and 65% speed. Four playback sequences matched all three archived calls and confirmed they played without overlap.
+
+The collection cleared 1,144 automated runs across 55 games and 572 levels. Both engines opened all 550 core stages and preserved 110 rotation sessions. The standalone matched all 2,169 required recordings. The static build used ALLOW_MISSING_VOICE=1. The source TypeScript diagnostic filter was empty.
+
+Eight further seeded finales crossed the correct storm eye with both seals. In landscape WebKit, the 90 sampled frame intervals stayed at or below 19 ms and the 24 sampled paints created no gradients.
+
+The fresh Vuelo bot finished 3/3 with three hearts and no page errors in 75 seconds.

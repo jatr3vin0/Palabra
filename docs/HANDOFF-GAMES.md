@@ -221,7 +221,7 @@ The transferred games aventura, carrera, deletrea, frases, parejas, conecta, ban
 | invasores | bot-pass | Ten sectors with distinct fleets, cover and repair powers · three attacks for the Ram of Unbelief · see the [review report](REVIEW-A-GAMES-REPORT.md#invasores-de-palabras--ten-sectors-and-the-ram-of-unbelief--21-december) |
 | honda | bot-pass | Ten terraces, fifty structures, local favors and a three-part sling duel · see the [review report](REVIEW-A-GAMES-REPORT.md#honda--the-colossuss-quarry) |
 | comecocos | bot-pass | Hunter tactics, live route hints and the three-chamber Night Hunger finale · see the [review report](REVIEW-A-GAMES-REPORT.md#comecocos--the-night-hungers-chase) |
-| vuelo | bot-pass | 3/3 in 75s · Breathing arrows, timed count, dawn and dusk, unassisted precision and final climb |
+| vuelo | bot-pass | Breathing gates, timed count and the Gavilán storm route · see the [review report](REVIEW-A-GAMES-REPORT.md#vuelo--the-gaviláns-storm-route) |
 | ahorcado | bot-pass | 5/5 in 60s · Word families, retreat, rescue and flood retries |
 | escuadron | bot-pass | Ten physical formations, cargo powers and a three-part Accuser finale · see the [review report](REVIEW-A-GAMES-REPORT.md#escuadrón-de-palabras--ten-flight-sectors-and-the-accusers-ship--21-december) |
 | meteoros | bot-pass | Ten belts, thirty routes, two-thumb steering and an original Comet finale · see the [review report](REVIEW-A-GAMES-REPORT.md#lluvia-de-meteoros--ten-asteroid-belts-and-the-comet-of-judgment--21-december) |
