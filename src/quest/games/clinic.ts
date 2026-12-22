@@ -3,7 +3,7 @@ import type { GameCtx, Round, Scene, Pt } from "../engine";
 import { clamp } from "../draw";
 import { T } from "../spoken";
 import { stageIndex, onSurge } from "./review";
-import { onInterrupt } from "./interrupt";
+import { onBoardInterrupt } from "./interrupt";
 import { earnedPower } from "./coach";
 import {
   Bottle,
@@ -1290,7 +1290,7 @@ export function clinic(c: GameCtx): Scene & { wardKit: () => WardKit } {
     else if (d === "up") rotate();
     else fire();
   }
-  const off = onInterrupt(() => {
+  const off = onBoardInterrupt(c, () => {
     aim = -1;
     drag = false;
   });

@@ -10,7 +10,8 @@ const modules = {
   },
   "./surge": { recharge: (c) => c.charges++ },
   "./scenery": { setPiece: () => noop },
-  "./interrupt": { onInterrupt: () => noop },
+  "./interrupt": { onBoardInterrupt: () => noop },
+  "./coach": { earnedPower: noop },
   "./field": {},
   "./horizons": {},
 };

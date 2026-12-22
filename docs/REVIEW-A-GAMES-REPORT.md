@@ -3083,3 +3083,9 @@ The rotation audit reproduced an active movement key, direction pad and both Ne�
 The built site and standalone preview each passed 220 orientation changes across all 55 games in Chromium and WebKit. Neón rejected late moves from the released contacts and accepted two new contacts after rotation. Chromium's browser-generated touches also passed the Conecta circuit scenarios and the finale pilot crossing in Campanas. Those browser contacts give desktop test coverage. Physical iPhone gestures and live recognition remain open. No new spoken text.
 
 The standalone layout sweep also opened every standard level in both browsers. All 16 simulated Frases microphone cases passed, including rotating with the receiver active at levels 1, 4, 7 and 10 in both layouts. The receiver closed without passing a word or replacing the session. Cápsulas passed its 40 joystick scenarios across all ten levels in portrait and landscape.
+
+### Canceled touches on the puzzle boards
+
+Browser cancellation launched a column in Columnas and rotated pieces in Píldoras and Gemas. In Bloques, losing capture and then receiving a delayed release could still land a piece. The four boards now clear their drag before the canceled contact can be treated as an intentional release. A fresh touch can still rotate or land its piece. The engine and grading rules stay the same.
+
+The standalone preview passed 320 cases spanning all ten levels of each board, two orientations, two browser engines and both cancellation events. Each case checked the board and Spanish counts through cancellation and a delayed release, then sent a fresh deliberate release. Browser-generated touch checks in both orientations passed for the Babel, Idol, Rencor and Accuser finales. Before-and-after captures cover the four boards in both layouts. No new spoken text. Physical iPhone testing remains open.

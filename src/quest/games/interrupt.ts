@@ -1,3 +1,5 @@
+import type { GameCtx, Session } from "../engine";
+
 // Changing orientation, pausing or switching pages can swallow input releases.
 export function onInterrupt(reset: () => void) {
   if (typeof window === "undefined") return () => {};
@@ -19,5 +21,39 @@ export function onInterrupt(reset: () => void) {
     window.removeEventListener("palabra:pause", reset);
     document.removeEventListener("visibilitychange", reset);
     reset();
+  };
+}
+
+// A board drag commits on pointerup. Clear its anchor before the engine
+// forwards a pointercancel to the release handler.
+export function onBoardInterrupt(c: GameCtx, reset: () => void) {
+  const canvas = (c as Partial<Session>).engine?.canvas;
+  if (!canvas) return onInterrupt(reset);
+  let owner: number | undefined;
+  function clear() {
+    owner = undefined;
+    c.ptr.down = false;
+    reset();
+  }
+  function start(event: PointerEvent) {
+    owner = event.pointerId;
+  }
+  function end(event: PointerEvent) {
+    if (owner === event.pointerId) owner = undefined;
+  }
+  function cancel(event: PointerEvent) {
+    if (event.type === "pointercancel" || owner === event.pointerId) clear();
+  }
+  canvas.addEventListener("pointerdown", start, true);
+  canvas.addEventListener("pointerup", end, true);
+  canvas.addEventListener("pointercancel", cancel, true);
+  canvas.addEventListener("lostpointercapture", cancel, true);
+  const detach = onInterrupt(clear);
+  return () => {
+    canvas.removeEventListener("pointerdown", start, true);
+    canvas.removeEventListener("pointerup", end, true);
+    canvas.removeEventListener("pointercancel", cancel, true);
+    canvas.removeEventListener("lostpointercapture", cancel, true);
+    detach();
   };
 }

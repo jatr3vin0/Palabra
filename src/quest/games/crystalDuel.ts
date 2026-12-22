@@ -13,7 +13,7 @@ import {
 import type { Scene, GameCtx, Pt, Round } from "../engine";
 import { T } from "../spoken";
 import { onSurge, stageIndex } from "./review";
-import { onInterrupt } from "./interrupt";
+import { onBoardInterrupt } from "./interrupt";
 import { earnedPower } from "./coach";
 import { pilgrimLook } from "../draw";
 import { S } from "../store";
@@ -1237,7 +1237,7 @@ export function crystalDuel(c: GameCtx) {
     held = -1;
     drag = false;
   }
-  const off = onInterrupt(() => {
+  const off = onBoardInterrupt(c, () => {
     held = -1;
     drag = false;
   });

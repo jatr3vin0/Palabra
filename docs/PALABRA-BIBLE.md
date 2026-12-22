@@ -546,3 +546,5 @@ Neón shows the curve of the current aim during a spoken order. Both wells use t
 The four falling-piece games identify the power received on a correct match and show a distinct ribbon when the player earns the room reward. See the [puzzle charges and room rewards review](REVIEW-A-GAMES-REPORT.md#puzzle-charges-and-room-rewards) for the tested actions on all ten stages.
 
 Rotating the playfield now releases held controls through the same input cleanup used for pauses. A resize within the current orientation keeps the shared held controls. See the [rotation input review](REVIEW-A-GAMES-REPORT.md#held-input-during-rotation).
+
+Bloques, Columnas, Píldoras and Gemas now cancel a held board action when the browser cancels the touch or loses capture. See the [puzzle board interruption review](REVIEW-A-GAMES-REPORT.md#canceled-touches-on-the-puzzle-boards).

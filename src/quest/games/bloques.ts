@@ -14,7 +14,7 @@ import {
 } from "./well";
 import { stageIndex, onSurge } from "./review";
 import { recharge } from "./surge";
-import { onInterrupt } from "./interrupt";
+import { onBoardInterrupt } from "./interrupt";
 import { slab, oval, line, ring, type G } from "./field";
 import { blockRooms, paintBlockRoom } from "./blockRooms";
 import { horizon } from "./horizons";
@@ -110,8 +110,7 @@ export function tower(c: GameCtx): Scene {
     drag = false;
     dragGoal = -1;
   };
-  const detach = onInterrupt(reset);
-  if (typeof window !== "undefined") window.addEventListener("pointercancel", reset, true);
+  const detach = onBoardInterrupt(c, reset);
   const finesse = a.level % 2 === 1;
   const hits = () => (finesse ? a.softHits : a.hardHits);
   let medal = false;
@@ -943,7 +942,6 @@ export function tower(c: GameCtx): Scene {
     forgeKit: () => ({ shield: a.shield, slow: a.slow, ram: charge > 0 }),
     destroy() {
       detach();
-      if (typeof window !== "undefined") window.removeEventListener("pointercancel", reset, true);
     },
     update: step,
     draw,

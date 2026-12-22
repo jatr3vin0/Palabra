@@ -3,7 +3,7 @@ import { pressureMusic } from "./radio";
 import { type Scene, type GameCtx } from "../engine";
 import { T } from "../spoken";
 import { stageIndex, onSurge } from "./review";
-import { onInterrupt } from "./interrupt";
+import { onBoardInterrupt } from "./interrupt";
 import { earnedPower } from "./coach";
 import { setPiece } from "./scenery";
 import { horizon } from "./horizons";
@@ -1425,7 +1425,7 @@ export function prism(c: GameCtx): Scene & { idolKit: () => IdolKit } {
     moved = false;
     scorePulse.quiet();
   };
-  const destroy = onInterrupt(reset);
+  const destroy = onBoardInterrupt(c, reset);
   onSurge(c, () => {
     surge = true;
     if (phase === "place") refresh();
