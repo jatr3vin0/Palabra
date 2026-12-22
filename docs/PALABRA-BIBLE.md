@@ -456,3 +456,5 @@ Carriles keeps the scrolling road and physical lane changes in Corredor de la Pr
 La Honda keeps pull, release and projectile physics through Coloso de Soberbia. Hit the named moving plate or hinge, then bank through both clasps and strike the open crown. See the [quarry review](REVIEW-A-GAMES-REPORT.md#honda--the-colossuss-quarry).
 
 Aventura keeps gravity and the native joystick and jump button in Apolión del Valle. The called ward enables a second jump, two latch stomps and a descending strike through the moving heart’s opening. See the [bridge review](REVIEW-A-GAMES-REPORT.md#aventura--apolións-broken-bridge).
+
+Comecocos keeps queued maze turns, named-fruit reversals and real chasers through Hambre de la Noche. Clear the embers, cross a tunnel and catch a pair of hunters, then light both lanterns to expose the final hunter. See the [chase review](REVIEW-A-GAMES-REPORT.md#comecocos--the-night-hungers-chase).

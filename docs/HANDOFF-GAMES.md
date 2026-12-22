@@ -220,7 +220,7 @@ The transferred games aventura, carrera, deletrea, frases, parejas, conecta, ban
 | carriles | bot-pass | Beam balance and same-fork retries · Level 10 keeps real lanes and adds a closing gate and rival |
 | invasores | bot-pass | Ten sectors with distinct fleets, cover and repair powers · three attacks for the Ram of Unbelief · see the [review report](REVIEW-A-GAMES-REPORT.md#invasores-de-palabras--ten-sectors-and-the-ram-of-unbelief--21-december) |
 | honda | bot-pass | Ten terraces, fifty structures, local favors and a three-part sling duel · see the [review report](REVIEW-A-GAMES-REPORT.md#honda--the-colossuss-quarry) |
-| comecocos | bot-pass | 3/3 in 59s · Hunter tactics, live route hints and streak shield |
+| comecocos | bot-pass | Hunter tactics, live route hints and the three-chamber Night Hunger finale · see the [review report](REVIEW-A-GAMES-REPORT.md#comecocos--the-night-hungers-chase) |
 | vuelo | bot-pass | 3/3 in 75s · Breathing arrows, timed count, dawn and dusk, unassisted precision and final climb |
 | ahorcado | bot-pass | 5/5 in 60s · Word families, retreat, rescue and flood retries |
 | escuadron | bot-pass | Ten physical formations, cargo powers and a three-part Accuser finale · see the [review report](REVIEW-A-GAMES-REPORT.md#escuadrón-de-palabras--ten-flight-sectors-and-the-accusers-ship--21-december) |

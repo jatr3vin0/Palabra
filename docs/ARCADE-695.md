@@ -419,6 +419,8 @@ The campaign has ten layouts and distinct favors earned by physically matching g
 
 ## Comecocos de Palabras · `comecocos`
 
+Hambre de la Noche keeps wall-bound movement and a real reversal chase. Clear the embers, cross a side tunnel to open the pair of hunters, and light both lanterns before approaching the last hunter while its heart is open. A named fruit powers each room.
+
 | Batch | Item | Initial finding | Current behavior and limits |
 | --- | --- | --- | --- |
 | 320 | 1 | Partial | Intro cards pair four names and distinct shapes with Spanish tactics. Tested direct pursuit, four-step interception, a side intercept and choosing a corner far from the player. |

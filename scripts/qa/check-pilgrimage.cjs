@@ -46,6 +46,7 @@ modules["./weaverAssault"] = compile("weaverAssault");
 modules["./arenaWords"] = compile("arenaWords");
 const { slingReflect, slingCrown, slingPlate } = compile("colossusSling");
 const { apolionCrosses, apolionHeartOpen, apolionHeartX } = compile("apolionGate");
+const { nightNeighbor, nightHeart, nightGrille } = compile("nightMaze");
 modules["./twinsAssault"] = compile("twinsAssault");
 modules["../spoken"].T.bdA = "Quiero";
 modules["./merchantAssault"] = compile("merchantAssault");
@@ -277,6 +278,14 @@ assert(apolionHeartOpen(2) && !apolionHeartOpen(2.4) && apolionHeartOpen(3.6),
   "Apolión's heart opens and closes on its advertised beat");
 assert.notEqual(apolionHeartX(0, 2), apolionHeartX(1, 2), "the final strike target moves");
 console.log("PASS Aventura descending landings, moving heart and shutter window");
+assert.equal(nightNeighbor(0, 79, 1), -1, "a queued turn cannot enter a wall");
+assert.equal(nightNeighbor(0, 78, 1), 67, "the nearby open corner permits a turn");
+assert.equal(nightNeighbor(1, 44, 0), 54, "the west tunnel wraps to the east");
+assert.equal(nightNeighbor(1, 54, 3), 44, "the east tunnel wraps to the west");
+assert.equal(nightNeighbor(0, 44, 0), -1, "a stone rim cannot wrap without a tunnel");
+assert(nightGrille(2) && !nightGrille(2.8), "the middle grille has a timed closure");
+assert(nightHeart(2) && !nightHeart(2.8) && nightHeart(4.5), "the last hunter has a timed opening");
+console.log("PASS Comecocos wall corners, two tunnel mouths, grille timing and the last hunter's opening");
 
 const accuser = assault(journey("escuadron", routes.escuadron, 10));
 accuser.update(1, 360, 700, 0);

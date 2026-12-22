@@ -2339,3 +2339,15 @@ Chromium and WebKit passed 40 targeted cases plus the two simultaneous touch run
 The collection cleared all 1,144 automated runs across 55 games and 572 levels. The standalone opened every core stage in both engines, preserved 110 live rotation sessions and matched all 2,169 required recordings. The static build used ALLOW_MISSING_VOICE=1. The source TypeScript diagnostic filter was empty.
 
 The fresh Aventura bot finished 3/3 with three hearts and no page errors in 60 seconds.
+
+### Comecocos · the Night Hunger’s chase
+
+Comecocos uses an overhead chase maze. The player keeps moving down a legal corridor and can queue a turn before reaching a corner. The twenty native layouts retain their dots, territory favors, tunnels, interceptions and Spanish word grades. The level-ten fight now keeps those movement and pursuit rules through three new chambers.
+
+The first fruit lets the player clear five embers under protection before chasing the Shade. The second chamber has a timed grille and two hunters. Take the side tunnel to break their protection, then tag both. The first capture sends the eyes home and pays two coins. In the last chamber, a powered run lights both lanterns while the Night Hunger tries to intercept. Its heart opens briefly for the winning contact. The earned relic extends reversal by 2.5 seconds. A wrong fruit costs armor or health and repeats the same order. Recovery keeps the cleared embers, tunnel crossing and lanterns. No new spoken lines.
+
+Both browsers exercised a continuous swipe, a turn queued at a wall, rotation mid-corridor, the wrong fruit, the ember quota, a real tunnel crossing, both captures, both lanterns, and defeat followed by Retry. Playback checks matched all three calls to their archived Spanish files without overlap. The native physics suite confirmed twenty distinct connected boards and independently approachable fruits in all ten territories. Before-and-after screenshots cover the three finale phases. Physical iPhone play and human pronunciation remain open.
+
+Chromium and WebKit passed 36 direct cases in portrait and landscape. Eight further seeded finales ended with both lanterns and a powered contact during the opening. Landscape WebKit sampled 90 frame intervals no higher than 19 ms. The 24 sampled paints created no gradients. The collection cleared 1,144 automated runs across 55 games and 572 levels. Both engines opened each of the 550 core stages and preserved 110 rotation sessions. The standalone matched all 2,169 required recordings. The static build used ALLOW_MISSING_VOICE=1, and the source TypeScript diagnostic filter was empty.
+
+The fresh Comecocos bot finished 3/3 with three hearts and no page errors in 62 seconds.

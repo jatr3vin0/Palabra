@@ -42,7 +42,7 @@ Corre por el Carril | Calzada de los Atajos | Corredor de la Prisa | Jump roadbl
 Invasores de Palabras | Baluarte de la Fe | Ariete de Incredulidad | Repair the called bunker and hit the moving barrel → Break the escort and then its engine → Disable both emitters and fire through the core shutter |  Fire from a stop
 La Honda de David | Cantera de Humillación | Coloso de Soberbia | Hit the named plate → Break the named hinge and strike the core → Bank shots through both clasps and hit the open crown | Pull and release the sling or aim with arrows and fire with Space
 Aventura del Peregrino | Sendero de la Cruz | Apolión del Valle | Land on the called ward and stomp the breastplate → Double jump across the broken bridge → Stomp both wing latches and the moving open heart | Wider stomp window
-Comecocos de Palabras | Claustro de las Sombras | Hambre de la Noche | Eat the chain from its head → Follow the right-angle path → Find gold, avoid its red reflection |  Turn twice through the center
+Comecocos de Palabras | Claustro de las Sombras | Hambre de la Noche | Clear embers and catch the Shade during reversal → Cross the side tunnel and catch both hunters → Light two lanterns and catch the open Night Hunger | Longer reversal
 Vuelo del Ángel | Corrientes de Beula | Gavilán del Temor | Climb the gold steps → Intercept the orbit → Change lanes to catch gold |  Glide up at least 150
 El Ahorcado Amable | Puente de Esperanza | Nudo de Desesperación | Break the shell, catch both halves → Trace the glyphs in order → Join the two live terminals |  Cross the upper bridge
 La Gran Carrera | Circuito de la Feria | Auriga de Vanagloria | Change lanes to catch gold → Intercept the rebound → Deliver to the moving green dock |  Overtake on the outside
