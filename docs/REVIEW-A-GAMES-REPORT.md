@@ -3009,3 +3009,11 @@ The preceding timed voice trace sampled levels 1, 5 and 10 in both browsers. It 
 Three clip keys now use clearer recordings of the same Spanish words. Queso comes from the verified phrase Como queso y pan. Pájaro and pájaro share a re-recorded call with improved signal level. The words matched at all four transcription test rates, and all three keys played through the standalone game audio channel in both browsers. The pan alternatives still need review. The transcript screen now has 816 exact matches, 31 number-format matches and 1,322 other entries to review.
 
 Current emulator acceptance includes 16 trusted Conecta gesture cases, 60 Parejas share-dialog and fallback cases, and 16 Frases simulated recognition cases. Actual phone microphone recognition, touch feel and platform sharing still need a device pass.
+
+### Arcade drawing follow-up
+
+The shared card, word chip and scenery drawing reuses its gradients. Carriles reuses the road's sky paint and draws its four-point shapes without building a temporary point array. Aventura reuses the lantern and darkness gradients while keeping their centers on the player. Expired particles and score popups are removed in place, preserving their order and avoiding two replacement arrays on every effect update. No new spoken lines.
+
+Phone-sized landscape WebKit went from 15,204 gradient creations to zero in the warmed-up sample of 12 paints in each of the 550 standard stages. The same sampler recorded zero in the opening and closing phases of all 55 final encounters. The counter covers native gradient creation. There are still other allocations and transform reads in the frame loop.
+
+The rendered paint comparison covered moving and rotated cards, highlighted pictures, word chips and four scenery themes in Chromium and WebKit. No channel differed by more than two levels out of 255. The before-and-after archive contains 110 full playfield captures across all 55 games. All 1,144 regression campaigns passed at full credit across 572 distinct stage entries, and all 110 rotation checks preserved their active game session. The portable preview still contains the 2,169 checked arcade recordings.

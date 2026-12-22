@@ -1363,6 +1363,27 @@ export const aventura: GameDef = mission(
           }
         }
       }
+      const shadePresets = [
+        { inner: 55, outer: 192, clear: "#10051c00", edge: "#10051c88", top: 255, height: 575 },
+        { inner: 55, outer: 540, clear: "#10051c00", edge: "#10051c88", top: 255, height: 575 },
+        { inner: 80, outer: 370, clear: "#04123700", edge: "#0006229d", top: 298, height: 549 },
+      ];
+      const darkness: CanvasGradient[] = [];
+      function paintDarkness(g: CanvasRenderingContext2D, x: number, y: number, preset: number) {
+        const { inner, outer, clear, edge, top, height } = shadePresets[preset];
+        let shade = darkness[preset];
+        if (!shade) {
+          shade = g.createRadialGradient(0, 0, inner, 0, 0, outer);
+          shade.addColorStop(0, clear);
+          shade.addColorStop(1, edge);
+          darkness[preset] = shade;
+        }
+        g.save();
+        g.translate(x, y);
+        g.fillStyle = shade;
+        g.fillRect(-x, top - y, 720, height);
+        g.restore();
+      }
       function drawBootImpact(g: CanvasRenderingContext2D) {
         if (!stompTime) return;
         const age = 0.6 - stompTime;
@@ -3272,14 +3293,7 @@ export const aventura: GameDef = mission(
               g.fillRect(i * 18, (elapsed * 550 + i * 151) % 735, 3, 25);
           }
           if (theme === "night" || theme === "cave") {
-            const x = P.x - cam,
-              y = P.y - 80,
-              r = gear === "antorcha" ? 540 : 192;
-            const shade = g.createRadialGradient(x, y, 55, x, y, r);
-            shade.addColorStop(0, "#10051c00");
-            shade.addColorStop(1, "#10051c88");
-            g.fillStyle = shade;
-            g.fillRect(0, 255, 720, 575);
+            paintDarkness(g, P.x - cam, P.y - 80, gear === "antorcha" ? 1 : 0);
           }
           if (gear === "antorcha") {
             g.save();
@@ -3717,18 +3731,7 @@ export const aventura: GameDef = mission(
           }
           if (theme === "water") label("corriente →", 533, 437);
           if ((theme === "night" || theme === "cave") && gear !== "antorcha") {
-            const shade = g.createRadialGradient(
-              P.x - cam,
-              P.y - 42,
-              80,
-              P.x - cam,
-              P.y - 42,
-              370,
-            );
-            shade.addColorStop(0, "#04123700");
-            shade.addColorStop(1, "#0006229d");
-            g.fillStyle = shade;
-            g.fillRect(0, 298, 720, 549);
+            paintDarkness(g, P.x - cam, P.y - 42, 2);
           }
           const button = (
             name: string,
