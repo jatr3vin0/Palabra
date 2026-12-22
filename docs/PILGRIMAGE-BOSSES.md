@@ -92,3 +92,23 @@ The Idol of Greed in Columnas has three bespoke attacks. Alternating falling sta
 Peste del Rencor in Píldoras uses the clinic’s three distinct cultures. Red leaps, yellow divides and blue sends a cold front with two thawed passages. The [clinic review](REVIEW-A-GAMES-REPORT.md#píldoras--ten-treatment-trials-and-peste-del-rencor) records safe lanes, damage and kept prescription credit.
 
 The campaign test checks all 55 routes and their ten standard levels. Each route has ten different terrain and gift assignments. It verifies 150 standard guardian names, body outlines and sampled collision patterns. It also verifies 55 exclusive final silhouettes and objective sequences, 55 distinct sampled attack patterns in each final phase, 55 arena and gift pairings, and 550 place and power combinations. The attack test runs the game's collision code over a fixed set of positions and times. Browser campaigns and screenshots cover the playable versions of these encounters. Physical-device acceptance remains open.
+
+### Post-mission finale audit · 22 December
+
+The latest 550-level browser sweep still reached a shared objective sequence after the native mission in eleven games. Several of these games already have their own native boss scenes. The extra encounter also needs to carry the same movement, hazards and earned equipment through to the final win.
+
+| Game | Shared instruction recorded by the level-ten run |
+| --- | --- |
+| Escuadrón de Palabras | Intercept the orbit |
+| Bloques de Palabras | Stay on the seal to charge |
+| Columnas de Gemas | Trace the glyphs in order |
+| Pastillas y Virus | Push the crate along its rail |
+| Burbujas de Palabras | Break the shell and catch both halves |
+| Vigas y Barriles | Climb the gold steps |
+| Galería de chispas | Push the crate along its rail |
+| Campo de pistas | Stay on the seal to charge |
+| Clave de colores | Remember the fading light |
+| Letras cruzadas | Join the two live terminals |
+| Mesa de estrellas | Intercept the rebound |
+
+The roster and collision samples establish that the assigned guardians differ in appearance and attack patterns. Review of actual play still has to establish how different each encounter feels, including at the slower settings.
