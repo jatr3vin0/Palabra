@@ -5,11 +5,15 @@ const { chromium, webkit } = require("playwright"),
   { pathToFileURL } = require("node:url");
 assert(process.argv[2], "Pass the path to the standalone arcade preview");
 (async () => {
-  for (const [lib, w, h] of [
+  const levels = (process.env.LEVELS || "1").split(",").map(Number);
+  const profiles = [
     [chromium, 1280, 840],
     [webkit, 390, 844],
     [webkit, 844, 390],
-  ]) {
+  ];
+  for (const [lib, w, h, level] of profiles.flatMap(
+    (profile) => levels.map((level) => [...profile, level]),
+  )) {
     const b = await lib.launch();
     try {
       const mobile = lib === webkit,
@@ -47,10 +51,13 @@ assert(process.argv[2], "Pass the path to the standalone arcade preview");
       });
       const url = pathToFileURL(path.resolve(process.argv[2]));
       url.searchParams.set("game", "burbujas");
+      url.searchParams.set("level", level);
       await p.goto(url.href);
       await p.click("#play");
       await p.waitForFunction(
-        () => __quest.session()?.scene.dbg().board?.length > 0,
+        (level) => __quest.session()?.level === level &&
+          __quest.session().scene.dbg().board?.length > 0,
+        level,
       );
       const expected = await p.evaluate(async () => {
         const lib = await window.__clipBoot;
@@ -113,6 +120,7 @@ assert(process.argv[2], "Pass the path to the standalone arcade preview");
       assert.deepEqual(errors, []);
       console.log(
         w,
+        level,
         "crack cue played",
         (voice.energy / expected.energy).toFixed(3),
       );

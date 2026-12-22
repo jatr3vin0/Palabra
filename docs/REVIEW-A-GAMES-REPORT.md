@@ -2787,3 +2787,7 @@ Both browser engines used the live touch controls in both orientations to move t
 The rival fixture verified that left and right warnings name the column actually stomped. Recalling the invasion stomped a high stack without taking the stored next piece. A staged tournament earned three different calls and saved each one as it won the corresponding match. The voice-speed setting left early rival turns unchanged and extended the late rival's turn interval by a factor of 1.25 at 80% speech speed. The model and 244 targeted browser scenarios passed. The collection sweep finished all 1,100 core campaigns with full Spanish credit. The source TypeScript diagnostic filter was empty. The standalone archive matched 2,169 required clips. Physical iPhone play and a human listening review remain open.
 
 The extra 44 Aventura campaigns also cleared. The fresh Gemas bot finished 10/10 in 37 seconds with three hearts and no page errors.
+
+### Historical upgrade recheck · Burbujas armor
+
+Forty focused browser cases across the ten levels and both phone layouts passed the two-hit armor checks. Nine standalone desktop and phone-sized cases fired at a group of armored bubbles on levels 1, 5 and 10. The first hit cracked all three. The actual derived Otra vez recording retained the original duration and carried 25% of its signal energy in all nine runs. No new spoken lines. Perceived whisper quality and pronunciation on a physical phone remain open.
