@@ -940,6 +940,8 @@ Ten authored playfield silhouettes run beneath the native fortress mission. Agui
 
 ## Vigías de la selva · `selva`
 
+Ten authored routes now change the landscape, bridge positions and spans, waterfall ledge paths and patrol movement. The Jaguar de la Trampa fight keeps side-view movement, jump arcs, crouching and physical projectiles. Its three Spanish orders grant a longer jump, a faster crouch and an armored twin-shot charge. The last heart opens only after the side locks break and only takes fire launched from above the jungle floor.
+
 | Batch | Item | Initial finding | Current behavior and limits |
 | --- | --- | --- | --- |
 | 320 | 1 | Core found | Inspected four openable moving weapon pods. Touch replaces the active gun. A match to the section call grants protection. |

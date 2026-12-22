@@ -43,8 +43,6 @@ async function scenario({ level, mode }) {
     t++
   )
     await new Promise((r) => requestAnimationFrame(r));
-  const box = canvas.getBoundingClientRect();
-  canvas.setPointerCapture = () => {};
   function snap(id) {
     if (![1, 6, 10].includes(level) || shots[id]) return;
     g.setTransform(e.scale * e.dpr, 0, 0, e.scale * e.dpr, 0, 0);
@@ -65,62 +63,51 @@ async function scenario({ level, mode }) {
     }
     check(fn(), "timeout");
   }
-  function fire(type, x, y, id = 1) {
-    const clientX = box.x + (x * box.width) / 720,
-      clientY = box.y + (y * box.height) / 1000;
-    check(
-      document.elementFromPoint(clientX, clientY) === canvas,
-      "obstructed " +
-        x +
-        "," +
-        y +
-        " by " +
-        document.elementFromPoint(clientX, clientY)?.outerHTML.slice(0, 80),
-    );
-    canvas.dispatchEvent(
-      new PointerEvent("pointer" + type, {
-        clientX,
-        clientY,
-        pointerId: id,
-        pointerType: "touch",
-        buttons: type === "up" ? 0 : 1,
-        bubbles: true,
-        cancelable: true,
-      }),
-    );
+  const stick = document.getElementById("pal-stick");
+  const buttons = new Map([...document.querySelectorAll("#pal-thumbs button")].map(b => [b.textContent, b]));
+  function fire(type, target, id = 1) {
+    const element = target === "right" ? stick : buttons.get(target);
+    check(element, "missing real phone control " + target);
+    element.setPointerCapture = () => {};
+    const box = element.getBoundingClientRect();
+    const clientX = box.x + box.width * (target === "right" ? .95 : .5);
+    const clientY = box.y + box.height / 2;
+    check(document.elementFromPoint(clientX, clientY)?.closest("#pal-thumbs"), "obstructed " + target);
+    element.dispatchEvent(new PointerEvent("pointer" + type, {
+      clientX, clientY, pointerId: id, pointerType: "touch",
+      buttons: type === "up" ? 0 : 1, bubbles: true, cancelable: true,
+    }));
   }
-  function tap(x, y) {
-    fire("down", x, y);
-    fire("up", x, y);
+  function tap(target, id = 2) {
+    fire("down", target, id);
+    fire("up", target, id);
   }
 
   tick(9);
   snap("start");
   const word = d().signal.target.es;
   if (mode === "aim") {
-    tap(643, 926);
+    tap("Aim");
     tick(3);
     check(d().aim === -1, "aim");
   } else if (mode === "jump") {
-    tap(495, 925);
+    tap("Jump");
     tick(14);
     check(d().hero.y < 780, "jump");
   } else if (mode === "duck") {
-    tap(349, 925);
+    tap("Duck");
     tick(6);
     check(d().hero.duck, "duck");
   } else {
     function run(wrong) {
       const high = (d().signal.options[1].es === word) !== wrong;
-      fire("down", 212, 924);
+      fire("down", "right");
       if (high) {
         until(() => d().hero.x >= 264, 120);
-        fire("up", 212, 924);
-        tap(495, 924);
-        fire("down", 212, 924);
+        tap("Jump");
       }
       until(() => (wrong ? c.wrong : c.progress), 200);
-      fire("up", 212, 924);
+      fire("up", "right");
     }
     if (mode === "wrong") {
       run(true);

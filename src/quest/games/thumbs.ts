@@ -15,7 +15,7 @@ const actions = {
   capsulas: ["Equip"],
   defensor: ["Pulso", "Salto"],
   modulo: ["Launch", "Swap", "Charge"],
-  selva: ["Jump", "Aim"],
+  selva: ["Jump", "Duck", "Aim"],
   justa: ["Flap", "Dive"],
   pompas: ["Jump", "Blow"],
   nieve: ["Jump", "Fire"],
@@ -47,6 +47,7 @@ export function thumbs<S extends Scene>(c: GameCtx, id: Id, scene: S): S {
       style = document.createElement("style");
     box.id = "pal-thumbs";
     if (id === "comando") box.classList.add("clear-aim");
+    if (id === "selva") box.classList.add("canopy-pad");
     if(["aventura","barriles","tuberias","comando"].includes(id))box.classList.add("review-pad");
     const stick = document.createElement("div"),
       knob = document.createElement("i");
@@ -81,6 +82,9 @@ export function thumbs<S extends Scene>(c: GameCtx, id: Id, scene: S): S {
  #pal-thumbs.wide button:first-child{min-height:50px}
  #pal-thumbs.wide.clear-aim>div+div{right:auto;left:calc(var(--edge) + var(--pad) + 14px)}
  #pal-thumbs.review-pad #pal-stick,#pal-thumbs.review-pad>div+div{bottom:max(10px,env(safe-area-inset-bottom))}
+ #pal-thumbs.canopy-pad:not(.wide) #pal-stick,#pal-thumbs.canopy-pad:not(.wide)>div+div{bottom:max(10px,env(safe-area-inset-bottom))}
+ #pal-thumbs.canopy-pad:not(.wide)>div+div{flex-direction:row-reverse;gap:6px}
+ #pal-thumbs.canopy-pad:not(.wide) button{min-width:61px;min-height:48px;padding:0 7px}
   `;
     document.head.append(style);
     document.body.append(box);
@@ -121,7 +125,7 @@ export function thumbs<S extends Scene>(c: GameCtx, id: Id, scene: S): S {
       box.style.setProperty("--pad", size + "px");
 
       pad.wide = expand;
-      if (!wide && !["aventura","barriles","tuberias","comando","capsulas","defensor","modulo"].includes(id)) box.style.display = "none";
+      if (!wide && !["aventura","barriles","tuberias","comando","capsulas","defensor","modulo","selva"].includes(id)) box.style.display = "none";
       else box.style.display = "";
     }
     function steer(e: PointerEvent) {
@@ -191,6 +195,11 @@ export function thumbs<S extends Scene>(c: GameCtx, id: Id, scene: S): S {
           if(i===2){runFinger=e.pointerId;pad.run=true;return}
           if(i===1){useFinger=e.pointerId;scene.dir?.("down");return}
           jumpFinger=e.pointerId;
+        }
+        if (id === "selva" && i === 1) {
+          useFinger = e.pointerId;
+          scene.dir?.("down");
+          return;
         }
         if (id === "aventura" || id === "comando" || id === "tuberias") scene.dir?.("up");
         else if (id === "barriles" && i) scene.down?.({x:360,y:955});

@@ -201,7 +201,7 @@ The transferred games aventura, carrera, deletrea, frases, parejas, conecta, ban
 | pompas | bot-pass | 3/3 in 71s · Ordered moon jumps, ascent shield and color impacts |
 | arcoiris | bot-pass | 3/3 in 59s · Gem targeting, waterfall walk, summit recovery, 60 clean campaigns |
 | nieve | bot-pass | 3/3 in 78s · Ride gate, weather warnings, stacked flasks and protected retries |
-| selva | bot-pass | 3/3 in 75s · Panel blasts, tracking turrets and a checkpoint rescue |
+| selva | bot-pass | 3/3 in 75s · Ten routes with different bridge and waterfall layouts. Three Jaguar phases with a ravine, scanner and elevated final shot. |
 | zona | bot-pass | 3/3 in 87s · Separate bomb sight, canyon warnings and station retries |
 | misiles | bot-pass | 3/3 in 72s · Marked siege, cargo repair and mobile launchers |
 | bombas | bot-pass | 3/3 in 69s · Tool retries, four-spark chains and guarded doors |

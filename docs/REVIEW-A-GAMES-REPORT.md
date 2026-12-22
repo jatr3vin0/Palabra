@@ -2435,3 +2435,23 @@ The collection passed 1,144 automated runs covering 55 games and 572 levels. Bot
 The fresh Rayo bot cleared 3/3 in 58 seconds, with all three hearts and no page errors.
 
 All 90 sampled finale intervals in landscape WebKit stayed at or below 18 ms. The median was 17 ms.
+
+### Vigías de la selva · Jaguar de la Trampa
+
+The audit found ten variants of one scrolling forest and waterfall layout. The generic final arena also dropped the run-and-gun controls. The native routes now have separate bridge locations and spans, waterfall paths, patrol drift and scenery. Existing checkpoints, native vocabulary supply scoring, collapsing bridge warnings, split corridor and tower rules, and both heart milestones remain in play.
+
+The first named package gives a longer jump. Cross the ravine and put real shots through the far trap. The second gives a faster crouch. Hold it through most of the beam sweep at the center and keep low until the sweep clears. Take out both stations. The final package adds an armor layer and twin shots. Disable both lower locks, jump to the high ledge, avoid the marked falling strikes and put elevated fire into the open heart. Wrong cargo still costs a heart and repeats the call. Landing in the ravine consumes protection and respawns on the bank while keeping earned gear. The native Spanish score never changes during the guardian.
+
+The joystick and translucent Jump, Duck and Aim controls are available in portrait and landscape. A second finger can jump without letting go of the joystick. Arrow keys run, jump and duck on desktop. Space changes the firing angle. Pointer movement and the physical jump share the same collision rules.
+
+No new spoken lines. The three calls reuse completed vocabulary and the scanner reuses ¡Agáchate! Physical iPhone grip, human listening and the rest of the collection’s finale audit remain open.
+
+The native physics model completed 100 mixed missions. The final release passed 100 native touch cases and 32 targeted guardian interactions in Chromium and WebKit, plus 12 desktop cases and 24 guardian cases at 50% and 65% speed. Twenty campaign runs covered all ten routes. Eight additional level-ten runs cleared all three Jaguar phases. Before-and-after captures cover the guardian and the campaign captures cover all ten routes.
+
+The static build passed with ALLOW_MISSING_VOICE=1. The TypeScript source diagnostic filter was empty. The full check still reported 22 diagnostics outside src. The collection cleared 1,144 runs covering 55 games and 572 levels, and passed 110 live rotation probes covering all 550 core stages. All 2,169 required recordings matched their archive entries. Cached native supply art reduced warmed paint from two new linear gradients per frame to zero. The sampled finale also created zero gradients.
+
+The local transcription screen matched castillo and cama. It flagged silla and ¡Agáchate! for listening or replacement. Those two source recordings are also flagged in the collection's existing transcript audit. The local preview retains the original audio assets.
+
+The fresh Selva bot cleared 3/3 in 75 seconds, with all three hearts and no page errors.
+
+Four isolated playback runs matched the three gear recordings and the scanner warning in order with no overlap. An earlier concurrent playback probe did not capture the charge recording. The release probe ran after the fresh bot and captured it in both browsers and orientations. Landscape WebKit sampled 90 live finale frame intervals with a median of 17 ms and a maximum of 19 ms.

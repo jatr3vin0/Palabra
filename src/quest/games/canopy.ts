@@ -1,4 +1,5 @@
-import { horizon, tone } from "./horizons";
+import { canopyRoute, canopyScenery } from "./canopyRoutes";
+import { mobile } from "./screen";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import { thumbs, axes } from "./thumbs";
@@ -45,6 +46,7 @@ function label(
 export function canopy(c: GameCtx, radio = false) {
   c.manualEnd = true;
   const level = (c as GameCtx & { level?: number }).level ?? 1;
+  const route = canopyRoute(level), scenery = canopyScenery(level), touch = mobile();
   const hero = { x: 148, y: floor, v: 0, face: 1, duck: false };
   const land: Platform[] = [],
     pits: Bridge[] = [],
@@ -243,7 +245,7 @@ export function canopy(c: GameCtx, radio = false) {
       }
     }
   }
-  const ledge = (i: number) => (i === 0 ? 360 : i % 2 ? 235 : 485);
+  const ledge = (i: number) => route.ledges[Math.min(i, 6)];
   function special(g: G) {
     slab(g, 0, 219, 720, 662, zone === 1 ? "#174c6a" : "#161730");
     if (zone === 1) {
@@ -309,11 +311,11 @@ export function canopy(c: GameCtx, radio = false) {
   }
   let prev = 0;
   for (let j = 0; j < 3; j++) {
-    const base = section * j,
-      shift = (j * 43 + level * 71) % 150;
-    for (const pos of [base + 712 + shift, base + 1680 - shift]) {
+    const base = section * j;
+    for (let bridge = j * 2; bridge < j * 2 + 2; bridge++) {
+      const pos = base + route.pits[bridge];
       land.push({ x: prev, end: pos, y: floor });
-      prev = pos + 119 + j * 14 + (level % 3) * 8;
+      prev = pos + route.widths[bridge];
       pits.push({ x: pos, end: prev, y: floor, fuse: -1, lost: 0 });
       land.push({ x: pos - 260, end: pos + 64, y: floor - 144 });
       land.push({ x: prev - 35, end: prev + 172, y: floor - 269 });
@@ -341,10 +343,31 @@ export function canopy(c: GameCtx, radio = false) {
     caches.push(section * j + 413);
     if (j < c.goal - 3) caches.push(section * j + 2090);
   }
+  const packArt: HTMLCanvasElement[] = [];
+  let paintedPack: Round | undefined, paintedHint = false;
   let signal: Round | undefined,
     box = 0,
     called = -1;
   const packY = (i: number) => floor - 42 - i * 174;
+  function paintPacks(order: Round) {
+    if (typeof document === "undefined" || (paintedPack === order && paintedHint === c.hintOn)) return;
+    paintedPack = order;
+    paintedHint = c.hintOn;
+    for (let i = 0; i < order.options.length; i++) {
+      let tile = packArt[i];
+      if (!tile) {
+        tile = document.createElement("canvas");
+        tile.width = tile.height = 180;
+        packArt[i] = tile;
+      }
+      const g = tile.getContext("2d");
+      if (!g) continue;
+      g.setTransform(2, 0, 0, 2, 0, 0);
+      g.clearRect(0, 0, 90, 90);
+      const word = order.options[i];
+      c.item(g, word, order.mode, 45, 45, 71, { hl: +(paintedHint && order.target === word) });
+    }
+  }
   // Return to the approach, never to a point beyond the unresolved order.
   function backToPack() {
     checkpointX = caches[box] - 220;
@@ -356,6 +379,7 @@ export function canopy(c: GameCtx, radio = false) {
     const x = caches[box];
     if (!signal && x - hero.x < 440) signal = c.round(2);
     if (!signal) return;
+    paintPacks(signal);
     if (hero.x > x + 70) {
       backToPack();
       return;
@@ -622,7 +646,7 @@ export function canopy(c: GameCtx, radio = false) {
     for (const a of gates) sweep(a, dt);
     for (const a of clouds) {
       if (a.hp <= 0 || a.home < camera - 100 || a.home > camera + 770) continue;
-      if (a.kind) a.x = a.home + Math.cos(clock * 2 + a.home) * 90;
+      if (a.kind) a.x = a.home + Math.cos(clock * (a.kind === 1 ? 1.55 : 2.34) + a.home) * route.drift;
       a.timer -= dt;
       if (a.timer <= 0) {
         const theta = Math.atan2(hero.y - 44 - a.y, hero.x - a.x);
@@ -804,23 +828,7 @@ export function canopy(c: GameCtx, radio = false) {
     }
   }
   function draw(g: G) {
-    g.fillStyle = "#23536a";
-    g.fillRect(0, 0, 720, 1000);
-    oval(g, 515, 353, 104, 104, "#ffdb8e");
-    for (let k = 0; k < 3; k++)
-      for (let i = 0; i < 9; i++) {
-        const x =
-          ((i * 121 + 1090 - ((camera * (0.08 + k * 0.11)) % 1090)) % 1090) -
-          152;
-        const v = 425 + 135 * k + 64 * Math.sin(i * 3 + k);
-        const color = ["#438780", "#245e59", "#15443f"][k];
-        slab(g, x, v, 39, 640, color);
-        oval(g, x + 23, v, 104, 82, color);
-        oval(g, x + 37, v - 56, 67, 47, color);
-        for (let l = 0; l < 3; l++)
-          line(g, x + l * 34, v, x + l * 34, v + 80 + 40 * l, color, 6);
-      }
-    horizon(g, c, 0.72);
+    scenery(g, camera);
     g.save();
     const view = axes(c).wide;
     const behind = (view - 1) * 163;
@@ -830,8 +838,8 @@ export function canopy(c: GameCtx, radio = false) {
       if (a.end > camera - behind && a.x < camera + 720 * view - behind) {
         const w = a.end - a.x;
         slab(g, a.x, a.y, w, a.y === floor ? 170 : 39, "#53384a");
-        slab(g, a.x, a.y - 5, w, 20, tone(c, 4));
-        line(g, a.x + 8, a.y, a.end - 8, a.y, tone(c, 5), 6);
+        slab(g, a.x, a.y - 5, w, 20, route.color[3]);
+        line(g, a.x + 8, a.y, a.end - 8, a.y, route.color[4], 6);
         for (let x = a.x + 14; x < a.end; x += 51)
           line(g, x, a.y + 20, x, a.y + 27, "#38935b", 9);
       }
@@ -846,9 +854,10 @@ export function canopy(c: GameCtx, radio = false) {
           w = signal.options[i];
         slab(g, x - 41, v - 39, 82, 78, "#197f80");
         line(g, x - 37, v - 37, x + 37, v - 37, "#f5cb5b", 6);
-        c.item(g, w, signal.mode, x, v, 71, {
-          hl: +(c.hintOn && signal.target === w),
-        });
+        const tile = packArt[i];
+        if (tile && paintedPack === signal && paintedHint === c.hintOn)
+          g.drawImage(tile, x - 45, v - 45, 90, 90);
+        else c.item(g, w, signal.mode, x, v, 71, { hl: +(c.hintOn && signal.target === w) });
       }
     for (const a of stars) if (a.y) label(g, "✦", a.x, a.y, 46, "#ffed86");
     for (const a of gates)
@@ -997,7 +1006,7 @@ export function canopy(c: GameCtx, radio = false) {
     slab(g, 189, 183, 328, 14, "#406572");
     slab(g, 189, 183, (328 * hero.x) / end, 14, "#83eac3");
     label(g, rapid > 0 ? "✦ " + Math.ceil(rapid) : "◉ " + hits, 613, 190);
-    for (let i = 0; i < 5; i++) {
+    for (let i = 0; !touch && i < 5; i++) {
       slab(
         g,
         7 + 142 * i,
@@ -1083,6 +1092,7 @@ export function canopy(c: GameCtx, radio = false) {
       hold = 0;
     },
     dbg: () => ({
+      route: route.name,
       hero,
       rescue,
       reserveLives,

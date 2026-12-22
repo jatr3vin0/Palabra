@@ -16,7 +16,7 @@ const mods = {
       a.length = n;
     },
   },
-  "./horizons": {},
+  "./screen": { mobile: () => false },
   "../draw": { clamp: (x, a, b) => Math.max(a, Math.min(b, x)) },
 };
 function load(path) {
@@ -40,7 +40,12 @@ score:(v)=>{score=v;milestone()},risk:()=>{blink=0;coat=false},stage:(v)=>{zone=
   return out;
 }
 const { T } = (mods["../spoken"] = load("spoken"));
+const { canopyRoute } = (mods["./canopyRoutes"] = load("games/canopyRoutes"));
 const { canopy } = load("games/canopy");
+const routes = Array.from({ length: 10 }, (_, i) => canopyRoute(i + 1));
+assert.equal(new Set(routes.map((r) => r.name)).size, 10);
+assert.equal(new Set(routes.map((r) => r.pits.join(","))).size, 10);
+assert.equal(new Set(routes.map((r) => r.ledges.join(","))).size, 10);
 function setup(level = 1, radio = true) {
   let count = 0;
   const heard = [],

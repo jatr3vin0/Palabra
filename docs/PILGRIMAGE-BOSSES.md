@@ -72,7 +72,7 @@ Cocina a contrarreloj | Hornos de Hospitalidad | Glotón del Banquete | Push the
 Pompas de luna | Laguna del Consuelo | Carcelera de Nácar | Ferry gold to the green shore → Intercept the orbit → Intercept the rebound |  Rise through the blue light
 Puentes de luz | Arcos del Pacto | Diluvio de la Duda | Climb the gold steps → Join the two live terminals → Get under the ledge to leap |  Arch over the center line
 Alud de palabras | Neveros del Reposo | Oso de la Frialdad | Intercept the rebound → Push the crate along its rail → Break the shell, catch both halves |  Roll down a long slope
-Vigías de la selva | Selva del Extraviado | Jaguar de la Trampa | Remember the fading light → Get under the ledge to leap → Line up below the shield to fire |  Swing from the right bank
+Vigías de la selva | Selva del Extraviado | Jaguar de la Trampa | Gear up and jump the ravine → Hold duck through the central scanner and break both stations → Break the side locks and fire from the high ledge | Harness armor
 Zona celeste | Observatorio de los Pastores | Ojo de la Jactancia | Stay on the seal to charge → Line up below the shield to fire → Find gold, avoid its red reflection |  Stop at the exact target height
 Escudo de la ciudad | Ciudad del Centinela | Lluvia de Azufre | Slide under the falling light → Line up below the shield to fire → Slide under the falling light |  Intercept on the left
 Galería de chispas | Catacumbas del Peligro | Mecha de Contienda | Deliver to the moving green dock → Remember the fading light → Push the crate along its rail |  Visit a wall then clear the center
