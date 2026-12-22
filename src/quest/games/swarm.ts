@@ -1,4 +1,6 @@
 import { onInterrupt } from "./interrupt";
+import { cockpit, drone, neonCards } from "./neonArt";
+import { twinSticks } from "./twinSticks";
 import { horizon } from "./horizons";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
@@ -35,7 +37,6 @@ const arenas = [
 ];
 const enemyInk = ["#ff557f", "#fdca48", "#ad79ff", "#8dffa8"];
 const tones = ["#5dd9ff77", "#ff50d877"];
-const optionsHL = [{ hl: 0 }, { hl: 1 }];
 const spread = [-1, 1] as const;
 type Foe = Pt & {
   tag?: Round["target"];
@@ -59,68 +60,12 @@ function msg(
   g.textBaseline = "middle";
   g.fillText(t, x, y);
 }
-function drone(g: G, kind: number, ink: string) {
-  if (kind === 2) {
-    oval(g, 0, 5, 34, 25, "#100e26");
-    oval(g, 0, 0, 33, 29, "#49356f");
-    ring(g, 0, 0, 31, ink);
-    ring(g, 0, 0, 49, "#9777ff55");
-    for (let i = 0; i < 4; i++) {
-      const a = Math.PI * i / 2;
-      line(g, Math.cos(a) * 15, Math.sin(a) * 15, Math.cos(a) * 30, Math.sin(a) * 30, "#dcb7ff", 6);
-    }
-    oval(g, 0, 0, 10, 10, "#fff1da");
-    return;
-  }
-  const span = kind === 1 ? 26 : 21, face = kind === 3 ? 19 : 13;
-  g.beginPath();
-  g.moveTo(-span, -9);
-  g.lineTo(-face, -span);
-  g.lineTo(face, -span);
-  g.lineTo(span, -9);
-  g.lineTo(face * .74, span);
-  g.lineTo(-face * .74, span);
-  g.closePath();
-  g.fillStyle = "#24204a";
-  g.fill();
-  g.strokeStyle = ink;
-  g.lineWidth = 3;
-  g.stroke();
-  for (const sign of spread) {
-    line(g, sign * (span - 4), -8, sign * 7, 2, "#f7eff0", 4);
-    line(g, sign * 8, 3, sign * (face * .67), span - 4, ink, 5);
-  }
-  oval(g, 0, -3, kind === 3 ? 8 : 5, 7, ink);
-  if (kind === 1) line(g, -15, -16, 15, 14, "#ffd180", 3);
-}
-
-function cockpit(g: G, x: number, y: number, dx: number, dy: number) {
-  g.save();
-  g.translate(x, y);
-  g.rotate(dx || dy ? Math.atan2(dy, dx) : -Math.PI / 2);
-  for (const side of spread) {
-    line(g, -8, side * 14, -28, side * 14, "#2eafff7d", 8);
-    line(g, -10, side * 16, 8, side * 11, "#48a5da", 10);
-    line(g, -7, side * 12, 13, side * 8, "#c7fbff", 4);
-  }
-  g.beginPath();
-  g.moveTo(25, 0);
-  g.lineTo(-15, -12);
-  g.lineTo(-11, 0);
-  g.lineTo(-15, 12);
-  g.closePath();
-  g.fillStyle = "#56f4ff";
-  g.fill();
-  oval(g, 1, 0, 11, 6, "#254678");
-  line(g, 4, -3, 13, -2, "#e5ffff", 3);
-  g.restore();
-}
-
 export function swarm(c: GameCtx, radio = false) {
   c.manualEnd = true;
   const level = (c as GameCtx & { level?: number }).level ?? 1;
   const arena = arenas[Math.min(10, Math.max(1, level)) - 1];
   const gear = arena.gear;
+  const paintCard = neonCards(c);
   const playerPoint = { x: 0, y: 0 };
   const pylons = arena.pylon.map(([x, y, r, dx, dy]) => ({ x, y, r, ox: x, oy: y, dx, dy }));
   const gate = { x: arena.exit[0], y: arena.exit[1] };
@@ -262,49 +207,16 @@ export function swarm(c: GameCtx, radio = false) {
     c.sfx("jump");
     for (const f of foes) if (Math.hypot(x - f.x, y - f.y) < 310) f.hp = 0;
   }
-  // A finger owns its stick through crossings, release and cancellation.
-  const fingers = new Map<number, number>();
-  const owners = [-1, -1];
-  let direct = false;
-  const canvas = (c as Partial<Session>).engine?.canvas;
-  function resetInput() {
-    fingers.clear();
-    owners[0] = owners[1] = -1;
-    mx = my = dx = dy = 0;
-  }
-  function release(e: PointerEvent) {
-    const i = fingers.get(e.pointerId);
-    if (i === undefined) return;
-    owners[i] = -1;
-    pad(i, 0, 0);
-    fingers.delete(e.pointerId);
-  }
-  function pointer(e: PointerEvent) {
-    if (e.type === "pointerup" || e.type === "pointercancel" || e.type === "lostpointercapture") {
-      release(e);
-      return;
-    }
-    if (!canvas || e.target !== canvas || won || c.over) return;
-    const r = canvas.getBoundingClientRect();
-    const u = (e.clientX - r.left) * 720 / r.width, v = (e.clientY - r.top) * 1000 / r.height;
-    if (e.type === "pointerdown") {
-      if (v > 726 && Math.abs(u - 360) < 75) {
-        panic();
-        return;
-      }
-      const i = v < 726 || u >= 360 ? 1 : 0;
-      if (owners[i] >= 0) return;
-      owners[i] = e.pointerId;
-      if (i === 1) direct = v < 726;
-      fingers.set(e.pointerId, i);
-    }
-    const i = fingers.get(e.pointerId);
-    if (i === undefined) return;
-    if (i === 1 && direct) pad(1, u - x, v - y);
-    else pad(i, u - (i ? 568 : 152), v - 858);
-  }
-  const events = ["pointerdown", "pointermove", "pointerup", "pointercancel", "lostpointercapture"] as const;
-  for (const k of events) canvas?.addEventListener(k, pointer, true);
+  const sticks = twinSticks({
+    enabled: () => !won && !c.over,
+    bottom: 726,
+    centerY: 858,
+    stick: pad,
+    aim: (u, v) => pad(1, u - x, v - y),
+    pulse: panic,
+  });
+  const resetInput = sticks.cancel;
+  const disposeSticks = sticks.listen((c as Partial<Session>).engine?.canvas);
   const detach = onInterrupt(resetInput);
   function spawn(kind: number) {
     const side = arena.edges[(id + Math.floor(t / 15)) % arena.edges.length],
@@ -678,7 +590,7 @@ export function swarm(c: GameCtx, radio = false) {
     for (const f of foes) {
       const col = enemyInk[f.kind];
       if (f.tag && f.age < 0)
-        c.item(g, f.tag, signal?.mode ?? "w2p", f.x, f.y, 55);
+        paintCard(g, f.tag, signal?.mode ?? "w2p", f.x, f.y, 55);
       if (f.age < 0) {
         ring(
           g,
@@ -704,12 +616,13 @@ export function swarm(c: GameCtx, radio = false) {
       g.rotate(f.age * 2);
       drone(g, f.kind, col);
       g.restore();
-      if (f.tag) c.item(g, f.tag, signal?.mode ?? "w2p", f.x, f.y, 42);
+      if (f.tag) paintCard(g, f.tag, signal?.mode ?? "w2p", f.x, f.y, 42);
     }
     if (t > 30 && !unlocked && signal)
-      c.item(g, signal.target, signal.mode, gate.x, gate.y, 64);
-    if (call)
-      call.options.forEach((w, i) => {
+      paintCard(g, signal.target, signal.mode, gate.x, gate.y, 64);
+    if (call) {
+      for (let i = 0; i < call.options.length; i++) {
+        const w = call.options[i];
         const p = wells[i];
         ring(
           g,
@@ -719,8 +632,9 @@ export function swarm(c: GameCtx, radio = false) {
           warm > 0 ? "#ffffff77" : "#5fffea",
           warm > 0 ? 1 - warm / 1.45 : 1,
         );
-        c.item(g, w, call!.mode, p.x, p.y, 77, optionsHL[+(c.hintOn && w === call!.target)]);
-      });
+        paintCard(g, w, call.mode, p.x, p.y, 77, +(c.hintOn && w === call.target));
+      }
+    }
     for (const s of shots) {
       line(g, s.x, s.y, s.x - s.vx * .028, s.y - s.vy * .028, "#61e8db76", 10);
       line(g, s.x, s.y, s.x - s.vx * .022, s.y - s.vy * .022, s.order === undefined && gear === "fan" && powerTime > 0 ? "#e7a7ff" : "#ebffff", 3);
@@ -776,7 +690,7 @@ export function swarm(c: GameCtx, radio = false) {
       if (signal) c.say(signal.target.es);
     },
     destroy() {
-      for (const k of events) canvas?.removeEventListener(k, pointer, true);
+      disposeSticks();
       detach();
     },
     dbg: () => ({

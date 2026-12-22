@@ -396,7 +396,7 @@ Escuadrón de Palabras now flies through ten sectors with new gaps in the flight
 Lluvia de Meteoros has ten asteroid belts with thirty opening routes, ten ore powers, and independent touch turning and thrust. The Cometa del Juicio finale keeps drifting and edge wrapping from ore fracture through cargo delivery and the pulsing core. It reuses three native Spanish words, with a written order if an audio clip fails to start. See the [Meteoros review](REVIEW-A-GAMES-REPORT.md#lluvia-de-meteoros--cometa-del-juicio).
 
 
-Neón now has ten arenas with physical pillars, different wells and extraction lanes, and ten well powers. Wrong wells reopen the same destination. The two sticks retain their separate fingers until release or interruption. The Queen of False Light uses decoy beams, a mirrored cage and sweeping prism spokes. See the [Neón report](REVIEW-A-GAMES-REPORT.md#enjambre-de-neón--ten-arenas-and-the-queen-of-false-light--21-december).
+Neón has ten well powers, ten arena layouts, and independently controlled movement and aim. Reina de Luz Falsa carries the same twin sticks and physical well gravity through reflected shots, a timed cage and an exposed core. The wrong well repeats the current order and adds a counterattack. See the [Neón review](REVIEW-A-GAMES-REPORT.md#enjambre-de-neón--reina-de-luz-falsa).
 
 
 The Neón regression exposed an Invasores level-nine trench loss after full Spanish credit. The prize escort now pauses vertical descent during the earned repair window. Flight and countershots continue. All 340 matched level-nine simulations cleared after the correction.

@@ -45,6 +45,10 @@ function load(path) {
   return out;
 }
 const { T } = (mods["../spoken"] = load("spoken"));
+mods["./twinSticks"] = load("games/twinSticks");
+let picturesReady = false;
+mods["../pictos"] = { pictogramReady: () => picturesReady };
+mods["./neonArt"] = load("games/neonArt");
 const { swarm } = load("games/swarm");
 function setup(level = 1, radio = true) {
   let count = 0;
@@ -283,4 +287,25 @@ test("the solid pillars constrain both a pilot and an active drone", () => {
   const p = d();
   assert(Math.hypot(p.x - a.x, p.y - a.y) >= a.r + 17.9);
   assert(Math.hypot(enemy.x - a.x, enemy.y - a.y) >= a.r + 13.9);
+});
+
+test("a delayed pictogram shows the clue and then reuses the picture card", () => {
+  const previous = global.document, calls = [];
+  const word = { es: "cama", en: "bed", emoji: "pic:1:1" };
+  const asCanvas = { setTransform: noop };
+  global.document = { createElement: () => ({ getContext: () => asCanvas }) };
+  try {
+    const card = mods["./neonArt"].neonCards({
+      item: (g, _word, mode) => calls.push([g === asCanvas ? "offscreen" : "visible", mode]),
+    });
+    const g = { drawImage: () => calls.push(["cached", "w2p"]) };
+    card(g, word, "w2p", 130, 340, 77);
+    picturesReady = true;
+    card(g, word, "w2p", 130, 340, 77);
+    card(g, word, "w2p", 130, 340, 77);
+    assert.deepEqual(calls, [["visible", "w2e"], ["offscreen", "w2p"], ["cached", "w2p"], ["cached", "w2p"]]);
+  } finally {
+    global.document = previous;
+    picturesReady = false;
+  }
 });

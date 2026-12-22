@@ -801,7 +801,7 @@ Level ten now carries the paddle rally into Mazo de las Obras. Break the named b
 | 320 | 5 | Core found | A death zeros the multiplier. Collecting the current word's gem restores half for six seconds. Checked loss and restoration in isolation. |
 | 320 | 6 | Core found | Kept the grid ripples and well colors. The active order uses the two fixed well hues. A hint identifies its target. Reviewed drawing code. |
 | 320 | 7 | Core found | Three named kills supply a charge. Correct wells and the independent expedition bonus still have their own rewards. Checked the kill threshold and spending. |
-| 320 | 8 | Core found | The exit requires the final-phase marked kill and the full core quota. Orders remain playable after 45 seconds until the survival deadline. Tested the late portal gate and 100 mixed routes. |
+| 320 | 8 | Core found | The native exit requires the final marked kill and full core quota before the survival deadline. The level-ten finale also requires flying through its portal after the Queen's core is destroyed. |
 
 ## Alud de palabras · `nieve`
 
