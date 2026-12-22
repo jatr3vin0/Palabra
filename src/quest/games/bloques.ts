@@ -19,6 +19,7 @@ import { slab, oval, line, ring, type G } from "./field";
 import { blockRooms, paintBlockRoom } from "./blockRooms";
 import { horizon } from "./horizons";
 import { setPiece } from "./scenery";
+import { earnedPower } from "./coach";
 const palette = [
   "#21cbea",
   "#ffbf32",
@@ -234,6 +235,7 @@ export function tower(c: GameCtx): Scene {
       }
     }
     banner = work.reward;
+    earnedPower(c, work.reward, 754);
     bannerTime = 2.45;
     skillTime = 0.7;
     skillX = x;
@@ -291,6 +293,7 @@ export function tower(c: GameCtx): Scene {
       }
       c.fx.popup(360, 420, "¡Compacta!", "#61faff");
       c.fx.burst(360, 530, "#62fff3", 48);
+      earnedPower(c, "Stack compacted", 754);
     }
     // Preserve the fifth-drop sweep. Use the charge on the next free placement too.
     if (

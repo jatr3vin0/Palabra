@@ -4,6 +4,7 @@ import { clamp } from "../draw";
 import { T } from "../spoken";
 import { stageIndex, onSurge } from "./review";
 import { onInterrupt } from "./interrupt";
+import { earnedPower } from "./coach";
 import {
   Bottle,
   H,
@@ -962,6 +963,7 @@ export function clinic(c: GameCtx): Scene & { wardKit: () => WardKit } {
       case 9: outbreak = Math.max(0, outbreak - 36 / 225); serum = 4; break;
     }
     flash(plan.prize);
+    earnedPower(c, plan.prize, 791);
     shaking = 0.45;
     c.fx.burst(col(x), row(dropY), colors[plan.color], 54);
     c.fx.burst(360, 747, mint, 42);

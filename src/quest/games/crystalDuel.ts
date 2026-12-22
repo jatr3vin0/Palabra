@@ -14,6 +14,7 @@ import type { Scene, GameCtx, Pt, Round } from "../engine";
 import { T } from "../spoken";
 import { onSurge, stageIndex } from "./review";
 import { onInterrupt } from "./interrupt";
+import { earnedPower } from "./coach";
 import { pilgrimLook } from "../draw";
 import { S } from "../store";
 import { voiceRate } from "./radio";
@@ -899,6 +900,7 @@ export function crystalDuel(c: GameCtx) {
   function openingFavor(k: number) {
     openingClaimed = true;
     openingFlash = 0.95;
+    let reward = arena.reward;
     switch (arena.favor) {
       case "shield":
         self.shield += 3;
@@ -932,7 +934,10 @@ export function crystalDuel(c: GameCtx) {
       case "clear": {
         const first = shots.findIndex((shot) => shot.side === 0);
         if (first >= 0) shots.splice(first, 1);
-        else stun = Math.max(stun, 1.4);
+        else {
+          stun = Math.max(stun, 1.4);
+          reward = "Rival staggered";
+        }
         break;
       }
       case "rescue":
@@ -951,6 +956,7 @@ export function crystalDuel(c: GameCtx) {
         self.meter = Math.min(12, self.meter + 3);
         break;
     }
+    earnedPower(c, reward, 700);
     heroHit = glow = 0.85;
     c.fx.burst(cx(0, arena.lane), 479, css[k], 68);
     c.fx.burst(cx(0, arena.lane), 479, arena.light, 20);

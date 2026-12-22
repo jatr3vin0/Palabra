@@ -21,6 +21,7 @@ type Arena = {
   light: string;
   crest: number;
   favor: Favor;
+  reward: string;
   badge: string;
   ice?: readonly number[];
 };
@@ -35,6 +36,7 @@ const arenas: readonly Arena[] = [
     light: "#ffce91",
     crest: 0,
     favor: "shield",
+    reward: "Barrier +3",
     badge: "◇  +3",
   },
   {
@@ -46,6 +48,7 @@ const arenas: readonly Arena[] = [
     light: "#ebb9ff",
     crest: 1,
     favor: "charge",
+    reward: "Charge +4",
     badge: "⚡  +4",
   },
   {
@@ -57,6 +60,7 @@ const arenas: readonly Arena[] = [
     light: "#a6d4ff",
     crest: 2,
     favor: "pause",
+    reward: "Rival paused · 2.4 s",
     badge: "◦  2.4 s",
   },
   {
@@ -68,6 +72,7 @@ const arenas: readonly Arena[] = [
     light: "#a5f8ff",
     crest: 3,
     favor: "thaw",
+    reward: "Double thaw",
     badge: "❄  −2",
     ice: [0, 5],
   },
@@ -80,6 +85,7 @@ const arenas: readonly Arena[] = [
     light: "#ffabd4",
     crest: 4,
     favor: "steal",
+    reward: "Steal rival charge",
     badge: "⚡  ⇠",
   },
   {
@@ -91,6 +97,7 @@ const arenas: readonly Arena[] = [
     light: "#ffd188",
     crest: 5,
     favor: "fire",
+    reward: "Fire volley",
     badge: "♨  ↗",
     ice: [5],
   },
@@ -103,6 +110,7 @@ const arenas: readonly Arena[] = [
     light: "#debdff",
     crest: 6,
     favor: "clear",
+    reward: "Incoming shot cleared",
     badge: "↘  ×",
   },
   {
@@ -114,6 +122,7 @@ const arenas: readonly Arena[] = [
     light: "#ffdda3",
     crest: 7,
     favor: "rescue",
+    reward: "Rescue charge +1",
     badge: "✧  +1",
     ice: [2],
   },
@@ -126,6 +135,7 @@ const arenas: readonly Arena[] = [
     light: "#9effdc",
     crest: 8,
     favor: "delay",
+    reward: "Rival delayed · 2 s",
     badge: "◦  +2 s",
   },
   {
@@ -137,6 +147,7 @@ const arenas: readonly Arena[] = [
     light: "#ffdcb0",
     crest: 9,
     favor: "final",
+    reward: "Barrier +3 · Charge +3",
     badge: "◇  +3   ⚡ +3",
     ice: [1, 5],
   },

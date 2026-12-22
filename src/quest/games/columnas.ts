@@ -4,6 +4,7 @@ import { type Scene, type GameCtx } from "../engine";
 import { T } from "../spoken";
 import { stageIndex, onSurge } from "./review";
 import { onInterrupt } from "./interrupt";
+import { earnedPower } from "./coach";
 import { setPiece } from "./scenery";
 import { horizon } from "./horizons";
 import { chambers } from "./columnasChambers";
@@ -586,6 +587,7 @@ export function prism(c: GameCtx): Scene & { idolKit: () => IdolKit } {
       case 9: prismShield = true; break;
     }
     celebrate(chamber.favor);
+    earnedPower(c, chamber.favor, 751);
     quake = Math.max(quake, 0.42);
     c.fx.burst(px(chamber.ward), py(1), chamber.ink, 52);
   }

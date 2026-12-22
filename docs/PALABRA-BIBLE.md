@@ -542,3 +542,5 @@ Restarting an arcade game now stops a backup voice clip owned by the departing s
 The mobile canvas reuses the existing projection when drawing sprites, the reward and damage overlays, and guardians. In the landscape browser audit, native transform reads fell by 69% during the 550 standard stage samples and by 50% during the closing phases of the 55 final encounters. See the [landscape drawing review](REVIEW-A-GAMES-REPORT.md#landscape-drawing-under-effects-load).
 
 Neón shows the curve of the current aim during a spoken order. Both wells use the same trace color, and the trace disappears when aim is released. See the [Neón aiming and level-seven review](REVIEW-A-GAMES-REPORT.md#neón-aiming-and-level-seven-follow-up).
+
+The four falling-piece games identify the power received on a correct match and show a distinct ribbon when the player earns the room reward. See the [puzzle charges and room rewards review](REVIEW-A-GAMES-REPORT.md#puzzle-charges-and-room-rewards) for the tested actions on all ten stages.

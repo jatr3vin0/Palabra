@@ -82,6 +82,10 @@ export function powerName(c: GameCtx, name: string) {
   const s = states.get(c);
   if (s?.prize) s.prize.name = name;
 }
+export function earnedPower(c: GameCtx, name: string, at: number) {
+  const s = states.get(c);
+  if (s) s.prize = { name, at, age: 0, compact: true };
+}
 export function showRoute(c: GameCtx, round: Round) {
   return c.hintOn || states.get(c)?.firstLook === round;
 }
