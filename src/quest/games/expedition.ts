@@ -24,6 +24,7 @@ import { hammerCourt, hammerOrders, hammerRail, paintHammer } from "./hammerCour
 import { paintBoatman, swampCrossing, swampOrders } from "./swampCrossing";
 import { paintSerpent, serpentOrders, serpentWard } from "./serpentWard";
 import { paintPress, pressDepot, pressOrders } from "./pressDepot";
+import { jailMaze, jailOrders, paintJailer } from "./jailMaze";
 // The order changes by route. Each row visits all nine outer regions once.
 // Formation, gift and end sequence use separate indices so successive games
 // don't always pair the same guardian with the same ability.
@@ -139,9 +140,10 @@ export function expedition(
   const swamp = final && id === "calle" ? swampCrossing(c) : undefined;
   const snake = final && id === "serpiente" ? serpentWard(c) : undefined;
   const press = final && id === "empuja" ? pressDepot(c) : undefined;
+  const jail = final && id === "laberinto" ? jailMaze(c) : undefined;
   const visit = journey(id, route, level),
     { area: biome, gift, moves, boss, place, bonus: regionBonus, power } = visit;
-  const bonus = twins ? "Reflect one strike" : raid ? "Wider shell" : court ? "Wide paddle" : swamp ? "Crossing rope" : snake ? "Longer antidote slow" : press ? "Slower press stroke" : regionBonus;
+  const bonus = twins ? "Reflect one strike" : raid ? "Wider shell" : court ? "Wide paddle" : swamp ? "Crossing rope" : snake ? "Longer antidote slow" : press ? "Slower press stroke" : jail ? "Slower patrol and beam" : regionBonus;
   const seed = 937 * route + position * 239,
     crown = route % 5;
   const colors = palette(route, biome),
@@ -154,7 +156,7 @@ export function expedition(
   const drawBoss = effigy(visit, sky, ink, nightColor);
   const attack = assault(visit);
   const light = lantern(id, level);
-  const mastery = final && !court && !swamp && !snake && !press ? trial(id) : null;
+  const mastery = final && !court && !swamp && !snake && !press && !jail ? trial(id) : null;
   const skill = mastery ? "+1 damage  ·  " + mastery.tip : "";
   let critical = 0,
     criticalHits = 0;
@@ -198,7 +200,7 @@ export function expedition(
     fragment = 0,
     portal = 0,
     latch = false;
-  const instruction = () => press ? pressOrders[phase] : snake ? serpentOrders[phase] : swamp ? swampOrders[phase] : court ? hammerOrders[phase] : raid ? ramOrders[phase] : trade ? merchantOrders[phase] : twins ? twinsOrders[phase] : web ? weaverOrders[phase] : mine ? oreOrders[phase] : sewer ? drainOrders[phase] : fort ? tyrantOrders[phase] : rescue ? raptorOrders[phase] : archive ? scribeOrders[phase] : tower ? messengerOrders[phase] : actions[kind];
+  const instruction = () => jail ? jailOrders[phase] : press ? pressOrders[phase] : snake ? serpentOrders[phase] : swamp ? swampOrders[phase] : court ? hammerOrders[phase] : raid ? ramOrders[phase] : trade ? merchantOrders[phase] : twins ? twinsOrders[phase] : web ? weaverOrders[phase] : mine ? oreOrders[phase] : sewer ? drainOrders[phase] : fort ? tyrantOrders[phase] : rescue ? raptorOrders[phase] : archive ? scribeOrders[phase] : tower ? messengerOrders[phase] : actions[kind];
   const needsLatch = () => ((sewer || fort) && phase === 0 || tower && phase === 2) && !latch;
   const underPlate = () => Math.min(891, v + 89);
   const switchX = () => ox + (ox < 360 ? -97 : 97);
@@ -224,7 +226,7 @@ export function expedition(
   const trait = (n: number) => earned && relic.trait === n;
   const ship = moves[0] === 18 || moves[0] === 7 || moves[0] === 12;
   const transit = () =>
-    !web && !trade && !swamp && !snake && !press && (kind === 2 || kind === 4 || kind === 9 || kind === 11 || kind === 15);
+    !web && !trade && !swamp && !snake && !press && !jail && (kind === 2 || kind === 4 || kind === 9 || kind === 11 || kind === 15);
   const rail = () => !!court || !!raid || kind === 0 || kind === 18;
   const delay = () =>
     kind === 6
@@ -279,7 +281,7 @@ export function expedition(
     light.reset();
     mastery?.reset(x, y);
     max = life = final ? (phase === 2 ? 5 : 3) : 2 + Math.floor(level / 4);
-    if (court || swamp || snake || press) max = life = phase === 2 ? 3 : 2;
+    if (court || swamp || snake || press || jail) max = life = phase === 2 ? 3 : 2;
     age = clock = hold = 0;
     miss = 0;
     flash = phase === 0 ? 1.3 : 0.94;
@@ -294,6 +296,7 @@ export function expedition(
     swamp?.reset(phase, index);
     snake?.reset(phase, index);
     press?.reset(phase, index);
+    jail?.reset(phase, index);
     if (swamp && earned && index === 1) armor++;
     if (trade) {
       trade.reset(phase, index);
@@ -393,7 +396,7 @@ export function expedition(
       c.sfx("win");
     }
     mastery?.reset(x, y);
-    const multi = !court && !swamp && !snake && !press && (
+    const multi = !court && !swamp && !snake && !press && !jail && (
       (trait(5) && combo % 3 === 0) ||
       (trait(10) && life === max) ||
       (earned &&
@@ -408,7 +411,7 @@ export function expedition(
       c.sfx("win");
       c.extraCoins += final ? 3 : 1;
       if (final && phase < 2) {
-        if ((web || twins || trade || raid || court || swamp || snake || press) && phase === 1) {
+        if ((web || twins || trade || raid || court || swamp || snake || press || jail) && phase === 1) {
           armor++;
           c.fx.burst(x, y, "#8cffda", 47);
           c.sfx("flip");
@@ -434,6 +437,51 @@ export function expedition(
     shock = Math.max(0, shock - dt);
     if (done) {
       if (!hit) finish(true);
+      return;
+    }
+    if (jail) {
+      flash = Math.max(0, flash - dt);
+      if (flash) return;
+      if (jail.called()) {
+        const order = jail.version();
+        (c.say as (text: string, played: () => void, valid: () => boolean) => void)(
+          jail.word(), () => {}, () => jail.version() === order && !c.over && !done,
+        );
+      }
+      age += dt;
+      if (c.held("up")) jail.arrow("up");
+      else if (c.held("left")) jail.arrow("left");
+      else if (c.held("right")) jail.arrow("right");
+      else if (c.held("down")) jail.arrow("down");
+      bx = 360 + 75 * sin(age * (1.4 + phase * .3));
+      by = 352 + 12 * sin(age * 3.4);
+      const outcome = jail.step(dt, earned);
+      const traveler = jail.position();
+      x = traveler.x;
+      y = traveler.y;
+      switch (outcome) {
+        case "caught":
+        case "wrong": {
+          const splash = jail.splash();
+          c.fx.burst(splash.x, splash.y, "#ff906c", 48);
+          damage();
+          break;
+        }
+        case "key":
+          c.fx.burst(x, y, "#ffe295", 39);
+          c.sfx("flip");
+          break;
+        case "lever":
+        case "free":
+          c.fx.burst(x, y, "#9affdf", 44);
+          c.sfx("jump");
+          break;
+        case "strike":
+          u = x;
+          v = y;
+          impact();
+          break;
+      }
       return;
     }
     if (press) {
@@ -1031,7 +1079,7 @@ export function expedition(
     const fit = 1 / aspect;
     g.save();
     g.translate(bx, by);
-    const scale = court || swamp || snake || press ? 1.55 : final && phase === 2 ? 1.24 : 0.94;
+    const scale = court || swamp || snake || press || jail ? 1.55 : final && phase === 2 ? 1.24 : 0.94;
     g.scale(scale * fit, scale);
     if (done) {
       g.globalAlpha = hit / 0.45;
@@ -1042,6 +1090,7 @@ export function expedition(
     else if (swamp) paintBoatman(g, age, phase, hit, reduced);
     else if (snake) paintSerpent(g, age, phase, hit, reduced);
     else if (press) paintPress(g, age, phase, hit, reduced, press.piston());
+    else if (jail) paintJailer(g, age, phase, hit, reduced);
     else if (web) paintWeaver(g, reduced ? 0 : age, phase, hit * 2, attack.wind());
     else if (twins) paintTwins(g, reduced ? 0 : age, phase, hit * 2, attack.wind());
     else if (trade) paintMerchant(g, reduced ? 0 : age, phase, hit * 2, attack.wind());
@@ -1049,7 +1098,7 @@ export function expedition(
     g.restore();
     g.fillStyle = "#070f27dc";
     g.fillRect(0, 175, 720, 66);
-    if ((court || swamp || snake || press) && aspect > 1.35) {
+    if ((court || swamp || snake || press || jail) && aspect > 1.35) {
       g.save();
       g.translate(360, 198);
       g.scale(fit, 1);
@@ -1062,12 +1111,13 @@ export function expedition(
     }
     g.fillStyle = "#05112e7a";
     g.fillRect(0, 483, 720, 424);
-    if (!court && !swamp && !snake && !press) light.paint(g, age);
+    if (!court && !swamp && !snake && !press && !jail) light.paint(g, age);
     if (court && !done) court.paint(g, x, earned, reduced, fit);
     if (swamp && !done) swamp.paint(g, reduced, fit);
     if (snake && !done) snake.paint(g, earned, reduced, fit);
     if (press && !done) press.paint(g, fit, reduced);
-    if (!flash && !done && !court && !swamp && !snake && !press) {
+    if (jail && !done) jail.paint(g, fit, reduced);
+    if (!flash && !done && !court && !swamp && !snake && !press && !jail) {
       if (retreat) ring(g, x, y, 47 + retreat * 26, "#62ffdb");
       // Keep the telegraph visible through immunity so a fading shield
       // never reveals a live projectile without warning.
@@ -1080,7 +1130,7 @@ export function expedition(
     if (twins && !done) twins.paint(g, clock, reduced);
     if (trade && !done) trade.paint(g, clock, x, y, reduced);
     if (raid && !done) raid.paint(g, clock, x, reduced, earned && gift === 0);
-    if (!web && !twins && !trade && !raid && !snake && (kind === 10 || kind === 13 || kind === 14 || kind === 16)) {
+    if (!web && !twins && !trade && !raid && !snake && !jail && (kind === 10 || kind === 13 || kind === 14 || kind === 16)) {
       for (let i = 0; i <= 2; i++)
         ring(g, 308 + 52 * i, 506, 13, i < chain ? "#60ffbf" : "#f5c353");
       if (kind === 13) {
@@ -1214,6 +1264,7 @@ export function expedition(
       !swamp &&
       !snake &&
       !press &&
+      !jail &&
       !carrying &&
       !done &&
       (!flash || flash < 0.3) &&
@@ -1264,7 +1315,7 @@ export function expedition(
       }
     }
     if (earned && gift === 5 && (!twins || decoy)) ring(g, 720 - x, y, 31, "#7bffff");
-    if (!court && !swamp && !snake && !press) {
+    if (!court && !swamp && !snake && !press && !jail) {
       g.save();
       g.translate(x, y);
       g.scale(fit, 1);
@@ -1320,7 +1371,7 @@ export function expedition(
     }
     g.fillStyle = "#030d24ea";
     g.fillRect(0, 907, 720, 93);
-    if (court || swamp || snake || press) {
+    if (court || swamp || snake || press || jail) {
       if (press) {
         slab(g, 18, 924, 110, 55, "#263c58", 11);
         slab(g, 592, 924, 110, 55, "#263c58", 11);
@@ -1335,8 +1386,8 @@ export function expedition(
       g.save();
       g.translate(360, 929);
       g.scale(fit, 1);
-      label(g, done ? "¡Victoria!" : (court?.instruction() ?? swamp?.instruction() ?? snake?.instruction() ?? press!.note()), 0, 0, aspect > 1.35 ? 40 : 28, "white", (press ? 452 : 690) / fit);
-      label(g, press ? "Swipe or use arrows  ·  Push from behind" : snake ? "Swipe or use arrows  ·  Avoid your tail and the venom" : swamp ? "Tap a nearby raft or use arrows  ·  Red means danger" : "Slide the paddle  ·  Aim with its edges  ·  Save the rebound",
+      label(g, done ? "¡Victoria!" : (court?.instruction() ?? swamp?.instruction() ?? snake?.instruction() ?? press?.note() ?? jail!.instruction()), 0, 0, aspect > 1.35 ? 40 : 28, "white", (press ? 452 : 690) / fit);
+      label(g, jail ? "Swipe or use arrows  ·  Watch the lights in the corridors" : press ? "Swipe or use arrows  ·  Push from behind" : snake ? "Swipe or use arrows  ·  Avoid your tail and the venom" : swamp ? "Tap a nearby raft or use arrows  ·  Red means danger" : "Slide the paddle  ·  Aim with its edges  ·  Save the rebound",
         0, 47, aspect > 1.35 ? 27 : 22, "#9dffee", (press ? 452 : 690) / fit);
       g.restore();
     } else {
@@ -1387,7 +1438,7 @@ export function expedition(
       g.fillStyle = "#070f28c9";
       g.fillRect(0, 565, 720, 121);
       label(g, place, 360, 601, 38, ink);
-      label(g, earned && !court && !swamp && !snake && !press ? relic.guide : instruction(), 360, 653, 26, "white");
+      label(g, earned && !court && !swamp && !snake && !press && !jail ? relic.guide : instruction(), 360, 653, 26, "white");
     }
     g.restore();
   }
@@ -1397,6 +1448,7 @@ export function expedition(
       if (!active) down?.call(scene, p);
       else if (snake) snake.down(p);
       else if (press) press.down(p);
+      else if (jail) jail.down(p);
       else aim(p);
     };
     scene.move = (p) => {
@@ -1405,18 +1457,22 @@ export function expedition(
         if (!flash && !done && c.ptr.down) snake.move(p);
       } else if (press) {
         if (!flash && !done && c.ptr.down) press.move(p);
+      } else if (jail) {
+        if (!flash && !done && c.ptr.down) jail.move(p);
       } else aim(p);
     };
     scene.up = (p) => {
       if (!active) up?.call(scene, p);
       else if (snake && !flash && !done) snake.up(p);
       else if (press && !flash && !done) press.up(p);
+      else if (jail && !flash && !done) jail.up(p);
     };
     scene.dir = (d) => {
       if (!active) dir?.call(scene, d);
       else if (swamp && !flash && !done) swamp.arrow(d);
       else if (snake && !flash && !done) snake.arrow(d);
       else if (press && !flash && !done) press.arrow(d);
+      else if (jail && !flash && !done) jail.arrow(d);
     };
     scene.act = () => {
       if (active && twins) {
@@ -1432,6 +1488,13 @@ export function expedition(
       else if (active && trade) aim(trade.next(clock));
       else if (active && raid) aim(raid.next(clock, x));
       else if (active && court) aim(court.next(x, earned));
+      else if (active && jail && !flash && !done) {
+        const turn = jail.next();
+        if (turn) {
+          jail.down(turn);
+          jail.up(turn);
+        }
+      }
       else if (active && press && !flash && !done) {
         const turn = press.next(earned);
         if (turn) {
@@ -1464,6 +1527,7 @@ export function expedition(
       if (swamp) return swamp.next();
       if (snake && !flash && !done) return snake.next();
       if (press) return !flash && !done ? press.next(earned) : undefined;
+      if (jail) return !flash && !done ? jail.next() : undefined;
       if (raid) {
         const aim = raid.next(clock, x);
         target.x = "guideX" in attack && typeof attack.guideX === "function"
@@ -1503,6 +1567,9 @@ export function expedition(
         ...(twins ? { reflections: twins.count(), observing: twins.closed(clock), mirrorTime: clock, decoy } : {}),
         ...(trade ? { marketTime: clock, cargo: trade.cargo(), packed: trade.packed(),
           scanning: trade.scanned(), gated: trade.gate(clock), listening: trade.listening(clock) } : {}),
+        ...(jail && active ? { jailCell: jail.cell(), jailTime: jail.time(), jailWord: jail.word(),
+          jailKeys: jail.keys(), jailLever: jail.lit(), jailPrisoner: jail.prisoner(), jailChest: jail.requested(),
+          jailExit: jail.exit(), jailCage: jail.cage(), jailLeverCell: jail.lever(), jailWarning: jail.warning() } : {}),
         ...(press && active ? { depotCell: press.feet(), depotCrates: press.cargo(), depotOrder: press.wanted(),
           depotWord: press.word(), depotTime: press.time(), depotGate: press.gate(), depotPushes: press.count(),
           depotPiston: press.piston(), depotMoved: press.moved(), depotSlide: press.slide() } : {}),
@@ -1526,7 +1593,7 @@ export function expedition(
     tick,
     paint,
     gain,
-    remember: twins?.remember ?? trade?.remember ?? raid?.remember ?? court?.remember ?? swamp?.remember ?? snake?.remember ?? press?.remember,
+    remember: twins?.remember ?? trade?.remember ?? raid?.remember ?? court?.remember ?? swamp?.remember ?? snake?.remember ?? press?.remember ?? jail?.remember,
     reset,
     active: () => active,
     fraction:()=>!active?0:(phase+1-life/Math.max(1,max))/(final?3:1),

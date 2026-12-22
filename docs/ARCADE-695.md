@@ -707,6 +707,8 @@ The Ram’s finale reuses the sector’s Spanish repair orders. Each bunker arms
 
 ## El Laberinto · `laberinto`
 
+Level ten has three navigable maze floors. Find the named key and avoid the guard, use a lantern lever to time the portcullises, then find two keys and lead the prisoner around the jailer’s corridor beam. Wrong chests replay their Spanish order.
+
 | Batch | Item | Initial finding | Current behavior and limits |
 | --- | --- | --- | --- |
 | 320 | 1 | Partial | Patrulla follows a fixed track, Vigila warns with a beam and Persigue follows the player through junctions into both side rows. Moss breaks the chase. A wrong chest gives two seconds to escape after the single penalty. |

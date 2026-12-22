@@ -211,7 +211,7 @@ The transferred games aventura, carrera, deletrea, frases, parejas, conecta, ban
 | calle | bot-pass | Truck horn and night crossings · Level 10 has sinking rafts, a moving prow and ferry locks |
 | serpiente | bot-pass | Length gates and swipe steering · Level 10 keeps the tail through pressure plates and venom lanes |
 | empuja | bot-pass | Weighted gates, one-way freight and two-worker workshop · Level 10 has three pushable freight rooms |
-| laberinto | bot-pass | 3/3 in 48s · 30 layouts, pursuit around corners, moss escape, stacked gold shields and single-penalty recovery |
+| laberinto | bot-pass | 30 layouts and guard recovery · Level 10 adds a patrol, timed portcullises and a prisoner escort |
 | simon | bot-pass | 2/2 in 86s · Conductor timing, shield recovery and pulse finale |
 | piedras | bot-pass | 3/3 in 54s · Gust forecast, curved landing and checkpoint retry |
 | escalada | bot-pass | 3/3 in 45s · Summit braking, moving flight rings, early vortex warning and recovery across ten levels |

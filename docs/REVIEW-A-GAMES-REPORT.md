@@ -2243,3 +2243,17 @@ In the landscape WebKit sample of the last phase, all 90 animation intervals wer
 Chromium and WebKit passed 36 direct checks in portrait and landscape. Twenty extra campaigns covered all ten Empuja stages and eight stress runs delivered the requested crate after setting both counterweights. Four audio checks confirmed that successive orders used the matching archived clips without overlap. The collection passed 1,144 automated runs across 55 games and 572 stages with full Spanish credit. The standalone opened all 550 core stages in both engines, preserved 110 live sessions through rotation, and matched all 2,169 required recordings. The static build passed with ALLOW_MISSING_VOICE=1 and TypeScript reported no source diagnostics.
 
 The fresh Empuja bot finished 2/2 with three hearts and no page errors in 81 seconds.
+
+### Laberinto · the Faceless Jailer’s escape
+
+The original thirty native layouts retain their keys, patrols, hidden routes, tools, and floor duel. The old level-ten encounter used a free-moving marker over an open board. The new Carcelero sin Rostro uses three authored mazes where the player moves one tile at a time through real passages. Find the named chest and bring its key to the arch while the first guard patrols the eastern corridors.
+
+The second maze is dimmed until the route is visited. The named lantern key unlocks the lever, which puts the two portcullises on staggered timers. The last maze requires two recorded keys to open the prisoner’s cell. Escort the prisoner tile by tile to the far side. The jailer’s eye traces a beam through actual empty corridors and stops at walls. Amber lights lead the physical red hit. The earned relic slows the moving patrol and beam. Blue sparks mark the lever and rescue. A wrong chest costs protection or health and repeats the same order. The earned grades from the original rooms survive. No new spoken lines.
+
+The focused tests cover walls, wrong-chest recovery, live guard contact, the timed lever route, a telegraphed beam hit, an escort across the maze, keyboard and swipe, rotation while moving, a knockout and fresh Retry. Four audio cases compare successive orders against the matching archived sounds and their playback intervals. Before-and-after captures cover all three phases. Physical iPhone play and pronunciation listening remain open.
+
+Chromium and WebKit passed 40 direct cases. The 20 Laberinto chapter checks and eight extra finales cleared with full Spanish progress. Each final run delivered the prisoner one tile behind the player at the far arch. The model check verified both portcullis timings and a beam stopping at a wall. In landscape WebKit, all 90 sampled intervals were at or below 19 ms. Its 24 sampled paints created zero linear or radial gradients.
+
+The complete sweep cleared 1,144 runs across 55 games and 572 levels. The standalone opened the 550 core levels in both engines and preserved 110 live sessions through rotation. All 2,169 required audio files matched the embedded copies. The static build passed with ALLOW_MISSING_VOICE=1 and the source TypeScript filter was empty.
+
+The fresh Laberinto bot finished 3/3 with three hearts and no page errors in 37 seconds.

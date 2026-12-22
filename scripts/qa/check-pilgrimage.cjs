@@ -730,3 +730,15 @@ smallBattery.reset(2, 1);
 smallBattery.listen(smallBattery.version());
 assert.equal(smallBattery.step(.62, 591, 801, 591, 2, true), "wait", "an unused bunker cannot steal a repair");
 assert.equal(smallBattery.step(.62, 360, 801, 360, 2.6, true), "armed");
+
+const { jailBeam, jailGate } = compile("jailMaze");
+assert.equal(jailGate(23, 0, false), false, "a missing lantern key leaves the portcullis shut");
+assert.equal(jailGate(23, 1.4, true), true);
+assert.equal(jailGate(25, 1.4, true), false, "the other portcullis uses a different timing window");
+assert.equal(jailGate(23, 2.5, true), false);
+assert.equal(jailGate(25, 2.5, true), true);
+assert.equal(jailBeam(59, 12.8), 1, "the eye marks the lower corridor before impact");
+assert.equal(jailBeam(59, 13.8), 2);
+assert.equal(jailBeam(70, 13.8), 0, "the wall stops the beam");
+assert.equal(jailBeam(81, 13.8), 0, "the floor beyond the wall stays safe");
+console.log("PASS Laberinto staggered portcullises, timed warnings and wall-limited beam");
