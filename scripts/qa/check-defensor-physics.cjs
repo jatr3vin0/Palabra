@@ -57,6 +57,7 @@ function load(path) {
 }
 const { T } = (mods["../spoken"] = load("spoken"));
 mods["./valleyRoutes"] = load("games/valleyRoutes");
+mods["./valleyScenery"] = load("games/valleyScenery");
 const { patrol } = load("games/valley");
 function setup(level = 1, radio = true) {
   let count = 0;

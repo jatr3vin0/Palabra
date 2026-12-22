@@ -8,6 +8,7 @@ import { clamp } from "../draw";
 import { glass, line, oval, ring, slab, retain, runner, type G } from "./field";
 import { sprite } from "./squadron";
 import { valleyRoutes } from "./valleyRoutes";
+import { valleyScenery } from "./valleyScenery";
 
 export const defensor: GameDef = {
   id: "defensor",
@@ -87,6 +88,7 @@ export function patrol(c: GameCtx, radio = false) {
   const wrap = (v: number) => ((v % width) + width) % width;
   const diff = (a: number, b: number) => wrap(a - b + width / 2) - width / 2;
   const map = valleyRoutes[Math.max(0, Math.min(9, level - 1))];
+  const landmarks = valleyScenery(level, width);
   const base = width / 2;
   const hubs = radio ? [base - map.west, base + map.east] : [base];
   const [bearing, lift, award] = map.relief;
@@ -818,6 +820,7 @@ export function patrol(c: GameCtx, radio = false) {
       g.fillStyle = map.hills[j];
       g.fill();
     }
+    landmarks(g, x, margin);
     for (let i = -margin; i < 720 + margin; i += 10) {
       const Y = land(x + i - 360);
       slab(g, i, Y, 11, 1000 - Y, "#15192e", 0);
@@ -1203,6 +1206,7 @@ export function patrol(c: GameCtx, radio = false) {
       if (w) c.say(w.target.es);
     },
     act: pulse,
+    valleyKit: () => ({ shields: shield, pulse: burst }),
     down(p: Pt) {
       if (p.y >= 887 && p.x < 215) warp();
       else if (p.y >= 887 && p.x > 397) pulse();

@@ -490,11 +490,11 @@ Ten territories now have twenty maze layouts with different corridor cuts, bypas
 | 320 | 1 | Partial | A four-hit mutant carries the original shelter word. Destroy it to release a parachute. Catching the traveler pays two coins. Only landing at the original shelter earns Spanish credit. A missed catch removes the rescue without grading a word. |
 | 320 | 2 | Core found | An airborne catch after shooting a lifter grants protection and chain points. The rider keeps the route. The picture becomes text on wave three. Isolated catch and browser deliveries exercised separately. |
 | 320 | 3 | Core found | Colored pads and the active pulse track the ship as the valley wraps. Late waves also show the written names. Visual cue accuracy inspected in source. |
-| 320 | 4 | Partial | Pulso waits for the recording to end and a minimum 1.85 seconds. A visible charge becomes available after 4.85 seconds even if playback stalls. Fly through the ring and spend one sweep. The separate surge remains available. |
+| 320 | 4 | Partial | Pulso waits for the recording to end and a minimum 1.85 seconds. A visible charge becomes available after 4.85 seconds even if playback stalls. Fly through the ring and spend one sweep. The finale uses the same charged pickup to remove live falling nets before the second rescue. The separate native surge remains available. |
 | 320 | 5 | Core found | Salto offers two destinations. Steer with the announced side to avoid an unsafe landing. Browser steering exercised across all ten levels. The random damage chance applies to an unsafe jump. |
 | 320 | 6 | Core found | Matching the active word ID pays 450 points and one coin once. A decoy releases five swarmers. Neither grades the shelter word. A pulse disarms pods. |
 | 320 | 7 | Core found | After 23 seconds of pressure a hunter can join even after the last launch. It locks a marked path, dives through it and slows after the pass. Delivery resets the timer. After quota it can be outlasted. The radar marks pursuit and rescue opportunities. |
-| 320 | 8 | Partial | Ten valleys vary their high passes, slopes and shelter positions. Low flight stalls against a steep slope until the pilot climbs. The first two waves show pictures, then written Spanish replaces them. The first correct landing also opens a marked flight ring for the valley's relief reward. |
+| 320 | 8 | Partial | Ten valleys have their own landmarks, high passes, slopes and shelter positions. Low flight stalls against a steep slope until the pilot climbs. The first two waves show pictures, then written Spanish replaces them. The first correct landing also opens a marked flight ring for the valley's relief reward. |
 
 ## Deletrea la Palabra · `deletrea`
 

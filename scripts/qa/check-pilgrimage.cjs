@@ -39,6 +39,7 @@ modules["./leviathanAssault"] = compile("leviathanAssault");
 modules["./drainAssault"] = compile("drainAssault");
 modules["./tyrantAssault"] = compile("tyrantAssault");
 modules["./raptorAssault"] = compile("raptorAssault");
+modules["./mantisAssault"] = compile("mantisAssault");
 modules["./scribeAssault"] = compile("scribeAssault");
 modules["./messengerAssault"] = compile("messengerAssault");
 modules["../spoken"] = { T: { gridRed: "rojo", gridGreen: "verde", gridBlue: "azul", gridGold: "amarillo" } };
