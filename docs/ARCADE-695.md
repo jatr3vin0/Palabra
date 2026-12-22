@@ -680,6 +680,8 @@ The ten arenas now use separate starting formations and a highlighted lane. Only
 
 The ten kitchens have twenty traversable shift layouts. Gaps split walkways and force ladder detours. The pantry must be reached on a clear walkway before a correct named stack grants its local favor, once per shift. The named ingredient follows the opening order on the radio. Cascade calls wait for the radio so they can play after the order.
 
+The Glutton finale retains physical ladders, layered drops, earned pepper, and the shield. The named ingredient, oven order, and final plate have their own objectives. The third phase shows the steam lane before activation and requires the chef to walk the plate to the exit. See the [game report](REVIEW-A-GAMES-REPORT.md#cocina-a-contrarreloj--glotón-del-banquete).
+
 ## La Honda de David · `honda`
 
 The Colossus keeps the sling in play. Hit the named moving plate or hinge, then follow through on the opening. In the last phase, bank shots off the quarry walls to release two clasps before the crown opens.

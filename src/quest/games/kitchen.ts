@@ -862,6 +862,7 @@ export function kitchen(c: GameCtx, radio = false) {
       c.assisted = true;
     },
     act: spice,
+    kitchenKit: () => ({ pepper, reserve, shield: Number(shield > 0) }),
     down,
     up() {
       held = -1;
