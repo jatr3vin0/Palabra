@@ -12,6 +12,7 @@ const noop = () => {},
       onSurge: noop,
     },
     "./interrupt": { onInterrupt: () => noop },
+    "./coach": { secondsUntil: (c, seconds) => seconds / c.speed },
   };
 function load(file) {
   const js = ts.transpileModule(
@@ -19,7 +20,7 @@ function load(file) {
       .readFileSync("src/quest/" + file + ".ts", "utf8")
       .replace(
         "dbg: () => ({",
-        "fixture:()=>({P,drums,flames,launch,kindle,move,jump,build,supply,ground,localReward,objectives,threats,pursuit,risk,done,lad,loose,bolts,kitBag,oil,hole,startStage:n=>{stage=n;start()},position:v=>{lift=v;velocity=0},protect:n=>P.inv=n,skip:()=>{passed=true},give:()=>{carrying=true},drop:()=>{escape=true;collapse=.02},setClock:v=>{clock=v}}),dbg:()=>({",
+        "fixture:()=>({P,drums,flames,launch,resetThrow,kindle,move,jump,build,supply,ground,localReward,objectives,threats,pursuit,risk,done,lad,loose,bolts,kitBag,oil,hole,startStage:n=>{stage=n;start()},position:v=>{lift=v;velocity=0},protect:n=>P.inv=n,skip:()=>{passed=true},give:()=>{carrying=true},drop:()=>{escape=true;collapse=.02},setClock:v=>{clock=v}}),dbg:()=>({",
       ),
     {
       compilerOptions: {
@@ -36,6 +37,7 @@ function load(file) {
   return x;
 }
 mods["../spoken"] = load("spoken");
+mods["./radio"] = load("games/radio");
 mods["./scenery"] = { setPiece: () => noop };
 mods["./girderRoutes"] = load("games/girderRoutes");
 const { barriles } = load("games/barriles");
@@ -246,6 +248,54 @@ test("Zigzag crosses the ladder even with a large frame. Fire leaves a hunter.",
   launch(5, 685, 4, 1);
   threats(0.05);
   assert.ok(flames.some((f) => f.on && f.L === 3));
+});
+test("Roller cues play once, expire with a throw, and cancel when the windup is reset", () => {
+  for (const rate of [0.5, 0.65, 0.8, 1.23]) {
+    const { c, resetThrow, threats, drums } = start();
+    const speech = [];
+    c.speed = rate;
+    c.say = (text, ended, valid) => speech.push({ text, valid });
+    resetThrow(2);
+    threats(0.45);
+    threats(0.03);
+    assert.deepEqual(speech.map((line) => line.text), ["¡Ahí va!"]);
+    const announced = speech[0].valid;
+    assert(announced(0.864));
+    assert(!announced(1.512 / rate), "a longer clip must leave real time to move");
+    threats(1.43);
+    assert(!announced(0.1), "a delayed decode has missed the reaction window");
+    threats(0.18);
+    assert(drums.some((drum) => drum.on));
+    assert(!announced(), "the old word expires when the barrel launches");
+
+    resetThrow(1.5);
+    threats(0.01);
+    assert(speech.at(-1).valid());
+    const postponed = speech.at(-1).valid;
+    resetThrow(3);
+    assert(!postponed(), "a jam cancels the old alert");
+  }
+});
+test("A hunter releases its warning after the entire spoken line", () => {
+  const { c, kindle, P, flames, pursuit } = start(10);
+  let received;
+  c.say = (text, ended, valid, started, rate, unavailable) => {
+    received = { text, ended, valid, started, unavailable };
+  };
+  Object.assign(P, { L: 1, x: 300, inv: 0 });
+  kindle(0, 389, 1);
+  pursuit(1 / 60);
+  assert.equal(received.text, "fuego");
+  assert(received.valid(0.78), "the slow recording fits at the start");
+  assert.equal(received.started, undefined);
+  for (let frame = 0; frame < 35; frame++) pursuit(1 / 60);
+  assert(!received.valid(0.78), "the slow recording no longer fits after a long radio delay");
+  assert(!flames[0].lunge);
+  received.ended();
+  for (let frame = 0; frame < 24; frame++) pursuit(1 / 60);
+  assert(!flames[0].lunge, "the player still gets the visible reaction window");
+  for (let frame = 0; frame < 6; frame++) pursuit(1 / 60);
+  assert(flames[0].lunge > 0);
 });
 test("The fire hunter telegraphs its lunge and a real jump avoids it", () => {
   for (const dodge of [false, true]) {

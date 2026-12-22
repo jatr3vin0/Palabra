@@ -556,3 +556,5 @@ Aventura's river chase calls ¡Agáchate! when the player needs to duck. The rad
 Regular guardian families now preview distinct projectile silhouettes before firing. Each projectile follows the marked route. See the [guardian projectile review](REVIEW-A-GAMES-REPORT.md#regular-guardian-projectile-silhouettes) for the timing, collision and browser checks.
 
 Twenty-eight level ten fights now have purpose-built arenas, including the Alivio aqueduct, the Vanidad market and the Hipocresía mirror hall. The painted landmarks frame the native encounter. See the [arena review](REVIEW-A-GAMES-REPORT.md#level-ten-arena-art).
+
+Barriles now checks whether each spoken roller warning can finish before the throw. The launcher shows the warning early, and the fire hunter preserves a visible dodge window after the word. See the [Barriles timing review](REVIEW-A-GAMES-REPORT.md#barriles--spoken-hazard-timing).

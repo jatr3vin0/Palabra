@@ -3123,3 +3123,13 @@ Arena art adds no hitboxes, text or recordings. Boss movements, timing, rewards,
 Mobile-sized portrait Chromium and landscape WebKit each captured all three phases of all 55 finales before and after the change. In each browser, exactly 84 of the 165 paired renders changed, matching the three phases of the 28 new settings. All phases opened with no page errors. The 55 closing-phase samples measured 660 warmed-up paints in landscape WebKit. None of the updated arenas created a canvas gradient during those paints. The portable build still matched all 2,169 required voice assets.
 
 The final static build cleared all 1,144 automated campaigns across 55 games and 572 stages at full Spanish credit. The source diagnostic filter was empty. Physical iPhone play, human pronunciation review and live microphone behavior remain open.
+
+### Barriles · spoken hazard timing
+
+Roller warnings appear during the earlier windup, in their own plaque below the scaffold title. The radio checks the remaining time against the recording length and current pace. A jam, an expired throw or a finished stage discards the delayed call. Bomb fuses retain the Spanish warning and the fuse tick at ignition. Their longer spoken warning plays during the launch forecast when it fits.
+
+The fire hunter leaves a dodge window after a complete fuego call. If the radio is occupied or unavailable, the warning still advances on its existing bounded timer. Native hazard damage still uses the physical life system. This change adds zero spoken lines and keeps the existing launch cadence and fuse.
+
+Chromium and WebKit played the initial roller call at normal and slow speech speeds with no overlapping narration. Both also dropped a recording whose decode was deliberately held until the throw had expired. The Barriles input checks covered 160 runs across ten levels and two engines using the desktop, touch and thumb control paths. A second campaign seed cleared all 20 desktop and landscape cases with full Spanish credit. The existing ¡Ahí va! and ¡Hoyo! recordings remain in use. Four new takes were screened and none passed the transcription gate. Physical phone and native-speaker listening remain open.
+
+The exact release passed all 1,144 collection campaigns at full Spanish credit. The source diagnostic filter was empty and the standalone audit matched all 2,169 required recordings.
