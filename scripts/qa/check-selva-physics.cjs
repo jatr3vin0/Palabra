@@ -6,7 +6,7 @@ const noop = () => {};
 const mods = {
   "./interrupt": { onInterrupt: () => noop },
   "./surge": { onSurge: (c, f) => (c.power = f) },
-  "./coach": { cue: noop },
+  "./coach": { secondsUntil: (c, t) => t / c.speed },
   "./canopy": {},
   "./thumbs": { axes: (c) => c.pad },
   "./field": {
@@ -22,8 +22,9 @@ const mods = {
 function load(path) {
   const src = fs.readFileSync("src/quest/" + path + ".ts", "utf8").replace(
     "dbg: () => ({",
-    `fixture:{pits,clouds,drops,damage,supplies,move,hero,bridgeTick,milestone,
+    `fixture:{pits,gates,clouds,drops,damage,supplies,move,hero,boss,bridgeTick,milestone,
 score:(v)=>{score=v;milestone()},risk:()=>{blink=0;coat=false},stage:(v)=>{zone=v;age=0;px=360},
+storm:()=>{stage=2;check=3;hero.x=boss.x-215;},
   },dbg:()=>({`,
   );
   const out = {};
@@ -40,6 +41,7 @@ score:(v)=>{score=v;milestone()},risk:()=>{blink=0;coat=false},stage:(v)=>{zone=
   return out;
 }
 const { T } = (mods["../spoken"] = load("spoken"));
+mods["./radio"] = load("games/radio");
 const { canopyRoute } = (mods["./canopyRoutes"] = load("games/canopyRoutes"));
 const { canopy } = load("games/canopy");
 const routes = Array.from({ length: 10 }, (_, i) => canopyRoute(i + 1));
@@ -48,7 +50,7 @@ assert.equal(new Set(routes.map((r) => r.pits.join(","))).size, 10);
 assert.equal(new Set(routes.map((r) => r.ledges.join(","))).size, 10);
 function setup(level = 1, radio = true) {
   let count = 0;
-  const heard = [],
+  const heard = [], deadlines = new Map(),
     words = ["casa", "pan", "sal", "sol"].map((es, id) => ({ es, id }));
   const c = {
     lives: 3,
@@ -64,7 +66,7 @@ function setup(level = 1, radio = true) {
     ptr: { down: false },
     held: () => false,
     fx: { popup: noop, burst: noop },
-    say: (w, ended) => { heard.push(w); ended?.(); },
+    say: (w, ended, valid) => { heard.push(w); if(valid) deadlines.set(w, valid); ended?.(); },
     sfx: noop,
     setPrompt: noop,
     round(n) {
@@ -95,7 +97,7 @@ function setup(level = 1, radio = true) {
       s.update(1 / 60);
     }
   };
-  return { s, c, f, tick, heard, d: s.dbg };
+  return { s, c, f, tick, heard, deadlines, d: s.dbg };
 }
 function test(name, fn) {
   fn();
@@ -103,17 +105,72 @@ function test(name, fn) {
 }
 
 test("bridge warns then explodes panel by panel", () => {
-  const { d, f, c, heard } = setup();
+  const { f, c, heard, deadlines } = setup();
   const b = f.pits[0];
-  f.hero.x = b.x - 70;
+  f.hero.x = b.x - 445;
   f.bridgeTick(0.01);
   assert.ok(heard.includes(T.fallingBridge));
+  const beforeCollapse = deadlines.get(T.fallingBridge);
+  assert(beforeCollapse(1.3));
+  assert.equal(b.fuse, -1);
+  f.hero.x = b.x - 70;
+  f.bridgeTick(0.01);
+  assert(!beforeCollapse(1.3));
   assert.equal(b.lost, 0);
   for (let i = 0; i < 44; i++) f.bridgeTick(1 / 60);
   assert.ok(b.lost > 0 && b.lost < 4);
   for (let i = 0; i < 40; i++) f.bridgeTick(1 / 60);
   assert.equal(b.lost, 4);
+  assert(!beforeCollapse());
   assert.equal(c.lives, 3);
+});
+test("scanner warnings survive slow playback and expire before the beam hits", () => {
+  const { f, c, tick, deadlines } = setup(10);
+  c.speed = 1.23;
+  c.progress = c.goal;
+  const gate = f.gates[0];
+  f.hero.x = gate.x - 230;
+  tick(1);
+  const scan = deadlines.get(T.canopyLow);
+  assert(scan(0.84 / 0.8));
+  assert(!scan(8));
+  for (let i = 0; i < 180 && gate.time > 0.3; i++) tick(1);
+  assert(!scan(0.84));
+  assert.equal(c.wrong, 0);
+});
+test("storm cues and real projectiles agree, with no stale warning between waves", () => {
+  const { f, c, tick, deadlines } = setup(10);
+  c.speed = 1.23;
+  c.progress = c.goal;
+  f.storm();
+  tick(1);
+  const jump = deadlines.get(T.canopyJump);
+  assert(jump(0.984 / 0.8));
+  for (let i = 0; i < 180 && f.boss.stage < 1; i++) tick(1);
+  assert(f.drops.some(p => p.wave === "ground" && p.y > f.hero.y - 35));
+  assert(!jump());
+  tick(1);
+  const duck = deadlines.get(T.canopyLow);
+  assert(duck(0.84 / 0.8));
+  for (let i = 0; i < 180 && f.boss.stage < 2; i++) tick(1);
+  assert(f.drops.some(p => p.wave === "air" && p.y < f.hero.y - 35));
+  assert(!duck());
+  assert.equal(c.wrong, 0);
+});
+test("shield status hints expire when the storm core changes state", () => {
+  const { f, s, deadlines } = setup(10);
+  f.storm();
+  s.hint();
+  const open = deadlines.get(T.openC);
+  assert(open(0.7));
+  f.boss.timer = 0.4;
+  assert(!open());
+  s.hint();
+  const closed = deadlines.get(T.closeC);
+  assert(closed());
+  assert(!closed(1.032));
+  f.boss.stage++;
+  assert(!closed());
 });
 test("ten thousand protects one hazard and announces immediately", () => {
   const { f, d, c, heard } = setup();

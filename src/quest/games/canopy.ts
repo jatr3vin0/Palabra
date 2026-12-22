@@ -1,7 +1,8 @@
 import { canopyRoute, canopyScenery } from "./canopyRoutes";
 import { mobile } from "./screen";
 import { onSurge } from "./surge";
-import { guided } from "./coach";
+import { guided, secondsUntil } from "./coach";
+import { timedCue } from "./radio";
 import { thumbs, axes } from "./thumbs";
 // Session records are local to this arcade tab.
 const records: number[] = [];
@@ -23,12 +24,24 @@ export const selva: GameDef = {
   make: (c) => guided(c, "selva", () => thumbs(c, "selva", canopy(c, true))),
 };
 type Platform = { x: number; end: number; y: number };
-type Bridge = Platform & { fuse: number; lost: number };
+type Bridge = Platform & { fuse: number; lost: number; warned: boolean };
 type Cloud = Pt & { home: number; hp: number; timer: number; kind: number };
 type Pulse = Pt & { dx: number; dy: number };
+type StormDrop = Pulse & { wave?: "ground" | "air" };
 type Beacon = { x: number; time: number; done: boolean };
 const floor = 807,
-  section = 2380;
+  section = 2380,
+  runSpeed = 238,
+  bridgeNotice = 480,
+  bridgeTrigger = 76,
+  bridgeFuse = 0.67,
+  scannerNotice = 0.25,
+  scannerLive = 2,
+  beamFlash = 0.24,
+  bossReach = 560,
+  bossClearance = 114,
+  stormSpeed = 267;
+const stormWord = (stage: number) => stage % 2 ? T.canopyLow : T.canopyJump;
 function label(
   g: G,
   t: string,
@@ -47,11 +60,12 @@ export function canopy(c: GameCtx, radio = false) {
   c.manualEnd = true;
   const level = (c as GameCtx & { level?: number }).level ?? 1;
   const route = canopyRoute(level), scenery = canopyScenery(level), touch = mobile();
+  const stormLabels = radio ? ["↑   " + T.canopyJump, "↓   " + T.canopyLow] : ["↑", "↓"];
   const hero = { x: 148, y: floor, v: 0, face: 1, duck: false };
   const land: Platform[] = [],
     pits: Bridge[] = [],
     clouds: Cloud[] = [],
-    drops: Pulse[] = [],
+    drops: StormDrop[] = [],
     pulses: Pulse[] = [],
     gates: Beacon[] = [],
     logs: Pt[] = [],
@@ -137,11 +151,20 @@ export function canopy(c: GameCtx, radio = false) {
   }
   function bridgeTick(dt: number) {
     for (const b of pits) {
-      if (b.lost === 4 || hero.x < b.x - 76) continue;
-      if (b.fuse < 0) {
-        b.fuse = 0.67;
-        if (radio) c.say(T.fallingBridge);
+      if (b.lost === 4) continue;
+      if (radio && !b.warned && hero.x >= b.x - bridgeNotice) {
+        b.warned = true;
+        const life = deaths;
+        timedCue(c, T.fallingBridge, () => {
+          if (c.over || retry || clear || zone || deaths !== life || b.lost || hero.x < b.x - bridgeNotice) return 0;
+          const lead = b.fuse < 0
+            ? bridgeFuse + Math.max(0, b.x - bridgeTrigger - hero.x) / runSpeed
+            : b.fuse;
+          return secondsUntil(c, lead);
+        });
       }
+      if (hero.x < b.x - bridgeTrigger) continue;
+      if (b.fuse < 0) b.fuse = bridgeFuse;
       b.fuse -= dt;
       if (b.fuse <= 0) {
         const x = b.x + ((b.lost + 0.5) * (b.end - b.x)) / 4;
@@ -206,8 +229,12 @@ export function canopy(c: GameCtx, radio = false) {
       }
     } else {
       hero.duck = prone > 0 || c.held("down");
-      if (age > 1.25 && age - dt <= 1.25 && radio) c.say(T.canopyLow);
-      if (age > 2 && age < 2.32 && !hero.duck) damage();
+      if (age > scannerNotice && age - dt <= scannerNotice && radio) {
+        const sector = room, life = deaths;
+        timedCue(c, T.canopyLow, () => !c.over && !retry && zone === 2 && room === sector && deaths === life
+          ? secondsUntil(c, scannerLive - age) : 0);
+      }
+      if (age > scannerLive && age < 2.32 && !hero.duck) damage();
       if (age > 2.45 && flash <= 0 && !hero.duck) {
         flash = 0.2;
         const index = Math.round((px - 150) / 210);
@@ -293,7 +320,7 @@ export function canopy(c: GameCtx, radio = false) {
         oval(g, 150 + i * 210, 450, 64, 64, "#614498");
         label(g, guns[i], 150 + i * 210, 450, 21);
       }
-      if (age > 1.25 && age < 2.32) {
+      if (age > scannerNotice && age < 2.32) {
         label(g, T.canopyLow, 360, 602);
         line(g, 0, 730, 720, 730, "#ff636f", age > 2 ? 22 : 3);
       }
@@ -317,7 +344,7 @@ export function canopy(c: GameCtx, radio = false) {
       const pos = base + route.pits[bridge];
       land.push({ x: prev, end: pos, y: floor });
       prev = pos + route.widths[bridge];
-      pits.push({ x: pos, end: prev, y: floor, fuse: -1, lost: 0 });
+      pits.push({ x: pos, end: prev, y: floor, fuse: -1, lost: 0, warned: false });
       land.push({ x: pos - 260, end: pos + 64, y: floor - 144 });
       land.push({ x: prev - 35, end: prev + 172, y: floor - 269 });
       stars.push({ x: prev + 60, y: floor - 308 });
@@ -439,11 +466,13 @@ export function canopy(c: GameCtx, radio = false) {
     rapid = 0;
   }
   function respawn() {
+    called = -1;
     hero.x = checkpointX;
     for (const b of pits)
       if (b.end >= hero.x) {
         b.fuse = -1;
         b.lost = 0;
+        b.warned = false;
       }
     hero.v = 0;
     hero.y = floor;
@@ -504,7 +533,7 @@ export function canopy(c: GameCtx, radio = false) {
       hero.v = -730;
       c.sfx("pop");
     }
-    hero.x = clamp(hero.x + d * (hero.duck ? 85 : 238) * dt, 38, end - 114);
+    hero.x = clamp(hero.x + d * (hero.duck ? 85 : runSpeed) * dt, 38, end - bossClearance);
     const old = hero.y;
     hero.v += dt * 1390;
     hero.y += hero.v * dt;
@@ -560,12 +589,17 @@ export function canopy(c: GameCtx, radio = false) {
   function sweep(a: Beacon, dt: number) {
     if (a.done || (hero.x < a.x - 285 && a.time < 0)) return;
     if (a.time < 0) {
-      a.time = 1.65;
-      if (radio) c.say(T.canopyLow);
+      a.time = 1.96;
+      if (radio) {
+        const life = deaths;
+        timedCue(c, T.canopyLow, () =>
+          !c.over && !retry && !zone && !a.done && deaths === life && Math.abs(hero.x - a.x) < 380
+            ? secondsUntil(c, a.time - beamFlash) : 0);
+      }
     }
     a.time -= dt;
     if (
-      a.time <= 0.24 &&
+      a.time <= beamFlash &&
       !hero.duck &&
       Math.abs(hero.y - floor) < 55 &&
       Math.abs(hero.x - a.x) < 330
@@ -674,25 +708,28 @@ export function canopy(c: GameCtx, radio = false) {
       if (Math.abs(hero.x - a.x) < 44 && Math.abs(hero.y - 44 - a.y) < 45)
         damage();
     }
-    if (hero.x > boss.x - 560) {
+    if (boss.hp > 0 && hero.x > boss.x - bossReach) {
       boss.timer -= dt;
-      if (opened !== boss.timer >= 0.48) {
-        opened = !opened;
-        if (radio) c.say(opened ? T.openC : T.closeC);
-      }
-      if (radio && boss.timer < 0.92 && called !== boss.stage) {
-        called = boss.stage;
-        c.say(boss.stage % 2 ? T.canopyLow : T.canopyJump);
+      opened = boss.timer >= 0.48;
+      if (radio && called !== boss.stage) {
+        const turn = called = boss.stage, life = deaths;
+        timedCue(c, stormWord(turn), () => {
+          if (!nativeSpeech() || retry || zone || deaths !== life ||
+            boss.stage !== turn || hero.x <= boss.x - bossReach) return 0;
+          // Even at the approach limit, the shot travels before contact.
+          return secondsUntil(c, boss.timer + (bossClearance - 30 - 28) / stormSpeed);
+        });
       }
       if (boss.timer <= 0) {
         const low = boss.stage % 2 === 0;
         drops.push({
           x: boss.x - 30,
           y: floor - (low ? 18 : 67),
-          dx: -267,
+          dx: -stormSpeed,
           dy: 0,
+          wave: low ? "ground" : "air",
         });
-        boss.timer = boss.hp > 12 ? 1.65 : 1.18;
+        boss.timer = boss.hp > 12 ? 1.98 : 1.68;
         boss.stage++;
         if (boss.stage % 3 === 0) {
           for (const dy of [-43, 42])
@@ -872,8 +909,8 @@ export function canopy(c: GameCtx, radio = false) {
             floor - 62,
             a.x + 330,
             floor - 62,
-            a.time > 0.24 ? "#ffb57299" : "#ff5245",
-            a.time > 0.24 ? 4 : 16,
+            a.time > beamFlash ? "#ffb57299" : "#ff5245",
+            a.time > beamFlash ? 4 : 16,
           );
           label(
             g,
@@ -920,20 +957,13 @@ export function canopy(c: GameCtx, radio = false) {
       oval(g, x, v, 61, 60, "#b74974");
       oval(g, x, v, 37, 37, "#ffc557");
       ring(g, x, v, 66, "#8dffea", boss.hp / (24 + level * 2));
-      if (boss.timer < 0.8)
-        label(
-          g,
-          radio
-            ? boss.stage % 2
-              ? T.canopyLow
-              : T.canopyJump
-            : boss.stage % 2
-              ? "↓"
-              : "↑",
-          x,
-          v - 260,
-          radio ? 31 : 49,
-        );
+      if (hero.x > boss.x - bossReach) {
+        const warningY = floor - (boss.stage % 2 ? 67 : 18);
+        const color = boss.stage % 2 ? "#d9a4ff" : "#ffd073";
+        const left = Math.max(camera - behind, x - 700);
+        for (let mark = x - 28; mark > left; mark -= 44)
+          line(g, mark - 28, warningY, mark, warningY, color, boss.timer < 0.45 ? 5 : 2);
+      }
     }
     for (const a of pods)
       if (!a.gone && Math.abs(a.x - hero.x) < 630) {
@@ -941,7 +971,7 @@ export function canopy(c: GameCtx, radio = false) {
         label(g, guns[a.k], a.x, a.y, 16);
       }
     for (const p of pits)
-      if (hero.x > p.x - 235 && hero.x < p.end + 180) {
+      if (hero.x > p.x - bridgeNotice && hero.x < p.end + 180) {
         if (p.lost < 4)
           label(
             g,
@@ -980,8 +1010,18 @@ export function canopy(c: GameCtx, radio = false) {
     for (const a of pulses)
       line(g, a.x, a.y, a.x - hero.face * 22, a.y, "#b5fff0", 9);
     for (const a of drops) {
-      oval(g, a.x, a.y, 15, 15, "#f97242");
-      oval(g, a.x, a.y, 8, 8, "#ffea94");
+      if (a.wave === "ground") {
+        oval(g, a.x + 19, a.y + 8, 39, 8, "#f05d484d");
+        oval(g, a.x, a.y, 21, 15, "#f97242");
+        oval(g, a.x - 4, a.y + 4, 11, 7, "#ffea94");
+      } else if (a.wave === "air") {
+        line(g, a.x, a.y, a.x + 54, a.y, "#d9a4ff7d", 8);
+        ring(g, a.x, a.y, 15, "#f3d5ff", 4);
+        oval(g, a.x, a.y, 7, 7, "#fbebff");
+      } else {
+        oval(g, a.x, a.y, 15, 15, "#f97242");
+        oval(g, a.x, a.y, 8, 8, "#ffea94");
+      }
     }
     if (!retry) {
       g.save();
@@ -1039,6 +1079,13 @@ export function canopy(c: GameCtx, radio = false) {
       );
     }
     if (zone) special(g);
+    else if (!clear && !retry && boss.hp > 0 && hero.x > boss.x - bossReach) {
+      const duck = boss.stage % 2 !== 0;
+      const color = duck ? "#d9a4ff" : "#ffd073";
+      slab(g, 219, 258, 282, 66, "#24172fea", 13);
+      label(g, stormLabels[boss.stage % 2], 360, 283, 27, color);
+      slab(g, 246, 304, 228 * clamp(boss.timer / 2, 0, 1), 5, color, 2);
+    }
     label(
       g,
       String(score) + "   " + (rescue ? "◆ ×1" : refund ? "◆ ×0" : "◆ 10 000") +
@@ -1068,6 +1115,17 @@ export function canopy(c: GameCtx, radio = false) {
     draw,
     update,
     solve: pilot,
+    hint() {
+      if (signal) c.say(signal.target.es);
+      else if (!zone && !clear && !retry && boss.hp > 0 && hero.x > boss.x - bossReach) {
+        const turn = boss.stage, life = deaths, open = boss.timer >= 0.48;
+        timedCue(c, open ? T.openC : T.closeC, () => {
+          if (!nativeSpeech() || retry || zone || deaths !== life ||
+            boss.stage !== turn || (boss.timer >= 0.48) !== open) return 0;
+          return secondsUntil(c, boss.timer - (open ? 0.48 : 0));
+        });
+      } else c.sfx("flip");
+    },
     act: angle,
     dir: command,
     move(p: Pt) {
