@@ -454,3 +454,5 @@ Escalada keeps automatic bouncing and air steering in Cabra del Vértigo. Land o
 Carriles keeps the scrolling road and physical lane changes in Corredor de la Prisa. Jump or slide under real obstacles, use the named fork to set a checkpoint, and pass a moving sweeper and a rival on the last road. See the [road review](REVIEW-A-GAMES-REPORT.md#carriles--the-rivals-last-road).
 
 La Honda keeps pull, release and projectile physics through Coloso de Soberbia. Hit the named moving plate or hinge, then bank through both clasps and strike the open crown. See the [quarry review](REVIEW-A-GAMES-REPORT.md#honda--the-colossuss-quarry).
+
+Aventura keeps gravity and the native joystick and jump button in Apolión del Valle. The called ward enables a second jump, two latch stomps and a descending strike through the moving heart’s opening. See the [bridge review](REVIEW-A-GAMES-REPORT.md#aventura--apolións-broken-bridge).

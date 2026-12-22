@@ -47,6 +47,8 @@ Every solved span now opens a full-screen crossing. The pilgrim jumps between wa
 
 ## Aventura del Peregrino · `aventura`
 
+Apolión’s finale retains the platforming controls. The named ward opens the breastplate or grants a midair jump. Break both wing latches with descending landings before stomping the open heart. The native word grades and all thirty-two approaches stay intact.
+
 Ground patrols reach the edge of the birds’ flight corridor. Moving shadows mark their position. Takeoff chevrons and landing lines correspond to the actual lips on all gap layouts. A missed jump costs one life and keeps the earned Spanish credits. Correct Spanish gates still award lesson credit. See [the level-26 follow-up](REVIEW-A-GAMES-REPORT.md).
 
 | Batch | Item | Initial finding | Current behavior and limits |

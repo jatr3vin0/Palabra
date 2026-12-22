@@ -56,7 +56,7 @@ export function thumbs<S extends Scene>(c: GameCtx, id: Id, scene: S): S {
     const buttons = document.createElement("div");
     if (actions[id].length) box.append(stick, buttons);
     style.textContent = `
- #pal-thumbs[hidden]{display:none!important}
+ #pal-thumbs[hidden],#pal-thumbs.apolion button:not(:first-child){display:none!important}
  #pal-thumbs{position:fixed;inset:0;z-index:1100;pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
  #pal-stick,#pal-thumbs button{touch-action:none;pointer-events:auto;-webkit-tap-highlight-color:transparent;box-sizing:border-box;box-shadow:0 4px 14px #04081e66,inset 0 0 0 3px #ffffff12}
  #pal-stick{position:absolute;left:max(12px,env(safe-area-inset-left));bottom:calc(17% + env(safe-area-inset-bottom));width:92px;aspect-ratio:1;border-radius:50%;border:2px solid #99ecff91;background:radial-gradient(circle,#23334955 47%,#85edff77 49%,#06133399 51%);display:grid;place-items:center}

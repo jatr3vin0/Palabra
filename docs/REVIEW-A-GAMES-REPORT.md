@@ -2325,3 +2325,17 @@ Chromium and WebKit passed 32 direct cases across portrait and landscape, includ
 The collection cleared 1,144 automated runs across 55 games and 572 levels. Both engines opened every core stage and preserved 110 rotation sessions. The standalone matched all 2,169 required recordings. The static build used ALLOW_MISSING_VOICE=1 and the source TypeScript filter was empty.
 
 The fresh Honda bot finished 2/2 with three hearts and no page errors in 39 seconds.
+
+### Aventura · Apolión’s broken bridge
+
+The thirty-two platforming approaches keep their enemies, equipment, Spanish gates and flags. The level-ten handoff now keeps sideways movement and gravity. Rock shelves catch the player on descent. Walking into a gap costs protection or health and returns to the last safe foothold. Phone players keep the translucent joystick and Jump button. The keyboard uses arrows or Space.
+
+First, land on the pictured ward from the Spanish call and stomp the exposed breastplate. On the broken bridge, the new ward gives a second jump in midair. Apolión sends a ground wave across the gap. In the last phase, two descending strikes release the wing latches. The moving shield alternates between a red deflection and a green opening for the finishing stomp. A mistaken ward repeats the call. Successful wards reuse words already credited in the native stage. No new spoken lines.
+
+The browser probes covered one-way landings, a wrong ward, loss and recovery at a gap, jumping during rotation, the second jump, both latches, a deflected stomp, defeat and Retry. The archived audio matched the first two calls and played them in order without overlap. The translucent joystick and Jump button accepted two independent contacts in Chromium and WebKit. Chromium also steered and jumped using browser-generated simultaneous touch contact events in both orientations. Before-and-after screenshots cover the three finale phases. Physical iPhone play and human pronunciation remain open.
+
+Chromium and WebKit passed 40 targeted cases plus the two simultaneous touch runs. Eight seeded finales confirmed both released latches and a descending strike through the open heart. Landscape WebKit sampled 90 frames at a median interval of 17 ms and a maximum of 18 ms. The 24 sampled paints created no gradients.
+
+The collection cleared all 1,144 automated runs across 55 games and 572 levels. The standalone opened every core stage in both engines, preserved 110 live rotation sessions and matched all 2,169 required recordings. The static build used ALLOW_MISSING_VOICE=1. The source TypeScript diagnostic filter was empty.
+
+The fresh Aventura bot finished 3/3 with three hearts and no page errors in 60 seconds.

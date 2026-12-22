@@ -45,6 +45,7 @@ modules["../spoken"] = { T: { gridRed: "rojo", gridGreen: "verde", gridBlue: "az
 modules["./weaverAssault"] = compile("weaverAssault");
 modules["./arenaWords"] = compile("arenaWords");
 const { slingReflect, slingCrown, slingPlate } = compile("colossusSling");
+const { apolionCrosses, apolionHeartOpen, apolionHeartX } = compile("apolionGate");
 modules["./twinsAssault"] = compile("twinsAssault");
 modules["../spoken"].T.bdA = "Quiero";
 modules["./merchantAssault"] = compile("merchantAssault");
@@ -269,6 +270,13 @@ assert.equal(slingReflect(1329), 77, "two reflections preserve the remaining dis
 assert(slingCrown(2.5) && !slingCrown(2.6) && slingCrown(4), "the crown closes and opens again");
 assert.notEqual(slingPlate(0, 0, 0), slingPlate(0, 0, 1), "the named plate moves during flight");
 console.log("PASS Honda craters, staggered slabs, broken shock rings and bank-shot geometry");
+assert(apolionCrosses(600, 622, 619), "the player's feet cross the weak point on descent");
+assert(!apolionCrosses(622, 600, 619), "an upward leap passes a one-way shelf without landing");
+assert(!apolionCrosses(610, 615, 619), "a nearby miss does not stomp");
+assert(apolionHeartOpen(2) && !apolionHeartOpen(2.4) && apolionHeartOpen(3.6),
+  "Apolión's heart opens and closes on its advertised beat");
+assert.notEqual(apolionHeartX(0, 2), apolionHeartX(1, 2), "the final strike target moves");
+console.log("PASS Aventura descending landings, moving heart and shutter window");
 
 const accuser = assault(journey("escuadron", routes.escuadron, 10));
 accuser.update(1, 360, 700, 0);
