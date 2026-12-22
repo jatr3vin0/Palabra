@@ -228,7 +228,7 @@ The transferred games aventura, carrera, deletrea, frases, parejas, conecta, ban
 | neon | bot-pass | 3/3 in 66s with three hearts and no page errors · Ten arena layouts and a playable twin-stick Queen finale · see the [review report](REVIEW-A-GAMES-REPORT.md#enjambre-de-neón--reina-de-luz-falsa) |
 | aviones | bot-pass | Ten coastlines and a three-part Albatros sortie · see the [review report](REVIEW-A-GAMES-REPORT.md#aviones--the-albatross-carrier-sortie) |
 | rayo | bot-pass | 3/3 in 58s · Ten citadel landscapes, live gun modes and plasma through Aguijón’s three phases |
-| campanas | bot-pass | 3/3 in 50s · Co-op call window, matching arms and owl quota |
+| campanas | bot-pass | 3/3 in 53s, three hearts, no page errors · Ten flight routes and a co-op owl finale with juggling, bombs and extraction |
 | modulo | bot-pass | 3/3 in 58s · Timed shutters, rear lane, surge retry and core |
 | tunel | bot-pass | 3/3 in 57s · Ten routes, five new powers, 30 audio checks, 60 guardian finishes |
 | ciempies | bot-pass | 3/3 in 59s · Counted regrowth, bunker splits and final word gate |

@@ -285,8 +285,8 @@ Level ten keeps timed hops, drifting rafts, sinking supports and a named dock. O
 | 320 | 4 | Core found | Arms extend for matching pictures only. Tested wrong item beyond contact range. |
 | 320 | 5 | Core found | Wingmen mirror flight and stop firing when the picture matches. Tested shot counts. |
 | 320 | 6 | Core found | A moving sparkle surrounds the picture on the safe cloud. Rival clouds launch enemies. |
-| 320 | 7 | Core found | A caught wing bell stuns the owl. The last hit now waits for the quota. |
-| 320 | 8 | Fixed and retested | Verified both overlap colors, independent crossed drags, wrong catches, and protection on passing. A hover gives the receiving pilot time after the color call. |
+| 320 | 7 | Core found | A caught wing bell stuns the native owl, and the last hit waits for the Spanish quota. The level-ten final preserves that stun mechanic and adds two moving wing targets and an extraction bell. |
+| 320 | 8 | Fixed and retested | Verified both overlap colors, independent crossed drags, wrong catches and protection on passing. Co-op carries into the custom owl fight. The bell hovers through the receiver cue, and the same Spanish order returns after a wrong catch. |
 
 ## Cápsulas de Poder · `capsulas`
 

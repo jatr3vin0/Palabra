@@ -38,6 +38,9 @@ function load(path) {
   return out;
 }
 const { T } = (mods["../spoken"] = load("spoken"));
+let pictureLoaded = false;
+mods["../pictos"] = { pictogramReady: () => pictureLoaded };
+const { bellCards, belfryRoute } = (mods["./belfryRoutes"] = load("games/belfryRoutes"));
 const { chime } = load("games/belfry");
 function setup(level = 1, radio = true) {
   let count = 0;
@@ -100,6 +103,38 @@ test("matching ground target gives shield",()=>{const {f,d}=setup();f.groundHit(
 test("two pilot overlap respects the called color",()=>{for(let i=0;i<2;i++){const {c,tick,f}=setup();f.drop(0);f.pair(i);tick(1);assert.equal(c.progress,1)}})
 test("wrong color loses once, even after quota",()=>{for(const done of [true,false]){const {c,tick,f}=setup();if(done)c.progress=c.goal;f.drop(0);f.pair(1,610);tick(1);assert.equal(c.lives,2);assert.equal(c.wrong,1)}})
 test("passing earns protection and opens the wing",()=>{const {f,tick,d,c}=setup();f.drop(1);f.pair(1);f.flip();f.caught();tick(1);assert(d().stun>0&&d().score>=900&&c.progress===1)})
+
+test("the ten belfries use distinct entrances, flight patterns and catch perks", () => {
+  const courses = Array.from({length: 10}, (_, index) => belfryRoute(index + 1));
+  for (const field of ["name", "cloud", "signs", "flights", "reward"])
+    assert.equal(new Set(courses.map(x => JSON.stringify(x[field]))).size, 10);
+  for (let level = 1; level <= 10; level++) {
+    const {f,tick,d} = setup(level);
+    f.drop(0);
+    tick(1);
+    assert.equal(d().localPrize, courses[level - 1].reward);
+  }
+});
+
+test("word cards cache an English clue while a delayed sheet is unavailable", () => {
+  const previous = global.document, seen = [];
+  const surface = { setTransform: noop };
+  global.document = { createElement: () => ({ getContext: () => surface }) };
+  try {
+    const draw = bellCards({ item: (_ctx, _word, mode) => seen.push(mode) });
+    const target = { es: "casa", en: "house", emoji: "pic:1:1" };
+    const g = { drawImage: noop };
+    draw(g, target, "w2p", 355, 360, 72);
+    draw(g, target, "w2p", 355, 360, 72);
+    pictureLoaded = true;
+    draw(g, target, "w2p", 355, 360, 72);
+    draw(g, target, "w2p", 355, 360, 72);
+    assert.deepEqual(seen, ["w2e", "w2p"]);
+  } finally {
+    pictureLoaded = false;
+    global.document = previous;
+  }
+});
 
 test("hundred mixed missions defeat the owl", () => {
   const failures = [];

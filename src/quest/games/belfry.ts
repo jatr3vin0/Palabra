@@ -1,4 +1,4 @@
-import { horizon } from "./horizons";
+import { bellCards, belfryRoute, flightScenery } from "./belfryRoutes";
 import { onInterrupt } from "./interrupt";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
@@ -29,11 +29,14 @@ export const campanas: GameDef = {
 };
 type Spark = Pt & { vx: number; vy: number };
 type Mob = Pt & { ground: boolean; life: number; v: number; f: number };
+const sides = [-1, 1] as const;
 export function chime(c: GameCtx, radio = false) {
   c.manualEnd = true;
   const l = (c as GameCtx & { level?: number }).level ?? 1,
     end = 29 + Math.floor(l / 3) * 2,
     full = 43 + 3 * l;
+  const route = belfryRoute(l), scenery = flightScenery(l);
+  const card = bellCards(c);
   const sparks: Spark[] = [],
     stars: Pt[] = [],
     mobs: Mob[] = [];
@@ -66,6 +69,7 @@ export function chime(c: GameCtx, radio = false) {
     owl = full,
     fan = 0,
     score = 0;
+  let localPrize = "", prizeFor = 0, largeBombFor = 0, longStunFor = 0, blastRadius = 110;
   const ox = () => 360 + 213 * Math.sin((t - end) * 1.4);
   // Keep the co-op switch clear of the floating Super and help controls.
   const join = { x: 15, y: 853, w: 145, h: 130 };
@@ -167,10 +171,11 @@ export function chime(c: GameCtx, radio = false) {
     px = x;
     py = y - 242;
     blast = 0.51;
+    blastRadius = largeBombFor > 0 ? 155 : 110;
     cool = 1.45;
     c.sfx("jump");
     for (const m of mobs)
-      if (m.ground && Math.hypot(m.x - px, m.y - py) < 110) {
+      if (m.ground && Math.hypot(m.x - px, m.y - py) < blastRadius) {
         if (sign && sign.options[+(m.x > 360)] === sign.target) {
           shield = Math.min(3, shield + 1);
           c.sfx("good");
@@ -206,6 +211,9 @@ export function chime(c: GameCtx, radio = false) {
     if (c.over) return;
     dt *= c.speed;
     t += dt;
+    prizeFor -= dt;
+    largeBombFor -= dt;
+    longStunFor -= dt;
     arms -= dt;
     stun -= dt;
     chainTTL -= dt;
@@ -251,7 +259,7 @@ export function chime(c: GameCtx, radio = false) {
     if (t >= next && !cloud && !bell && t < end - 2) {
       cloud = true;
       by = 248;
-      bx = [360, 164, 543, 288, 488][count++ % 5];
+      bx = route.cloud[count++ % route.cloud.length];
       turns = 0;
       pass = 0;
       owner = count % 2;
@@ -291,6 +299,22 @@ export function chime(c: GameCtx, radio = false) {
           call = undefined;
           if (ok) {
             shield = Math.min(3, shield + 1);
+            localPrize = route.reward;
+            prizeFor = 2.4;
+            switch (l) {
+              case 1: shield = Math.min(3, shield + 1); break;
+              case 2: if (chain > 0) wings = 2; break;
+              case 3: cool = 0; break;
+              case 4: if (chain > 0) arms = 8; break;
+              case 5: armor = 3; break;
+              case 6: immune = Math.max(immune, 2.4); break;
+              case 7: largeBombFor = 13; break;
+              case 8: score += 450; break;
+              case 9:
+                for (const s of sparks) if (Math.hypot(s.x - bx, s.y - by) < 156) { s.y = 1200; reflected++; }
+                break;
+              case 10: longStunFor = 12; break;
+            }
           }
           if (!ok) {
             wings = 0;
@@ -309,18 +333,18 @@ export function chime(c: GameCtx, radio = false) {
           immune = 3;
         }
         if (owlet) {
-          stun = 5.3;
+          stun = longStunFor > 0 ? 6.8 : 5.3;
           owlet = false;
           wings = 2;
           immune = 2.5;
         }
         if (chain >= 2) {
           wings = 2;
-          arms = 7;
+          arms = Math.max(arms, 7);
         }
         if (turns >= 2) {
           score += turns * 110;
-          immune = 1.55;
+          immune = Math.max(immune, 1.55);
         }
         armor = Math.min(3, armor + 1);
         score += 100 * Math.min(16, 2 ** chain);
@@ -339,15 +363,15 @@ export function chime(c: GameCtx, radio = false) {
       next = t + 0.8;
     }
     if (t >= wave * 3 + 0.5 && t < end - 2) {
-      const a = 101 + ((wave * 5 + l) % 6) * 105;
+      const a = route.signs[wave % route.signs.length];
       mobs.push({ x: a, y: 165, ground: true, life: 1, v: 0, f: 1.3 });
       for (let i = 0; i < 3; i++)
         mobs.push({
-          x: i * 195 + 151,
+          x: route.flights[(i + wave) % route.flights.length],
           y: 120 - i * 76,
           ground: false,
           life: 1,
-          v: 108 * (wave % 2 ? -1 : 1),
+          v: (100 + (l - 1) * 1.8) * route.drift * (wave % 2 ? -1 : 1),
           f: 1.9 + i * 0.4,
         });
       wave++;
@@ -356,7 +380,7 @@ export function chime(c: GameCtx, radio = false) {
       gun = 0.156;
       stars.push({ x, y: y - 24 });
       if (wings && !(bell && match()))
-        for (const j of [-1, 1]) stars.push({ x: x + j * 64, y: y - 24 });
+        for (const j of sides) stars.push({ x: x + j * 64, y: y - 24 });
       if (duo) stars.push({ x: x2, y: y2 - 24 });
     }
     for (const m of mobs) {
@@ -470,22 +494,17 @@ export function chime(c: GameCtx, radio = false) {
     steer({ x: dest, y: h });
   }
   function draw(g: G) {
-    g.fillStyle = "#479776";
-    g.fillRect(0, 0, 720, 1000);
-    horizon(g, c);
-    for (let i = 0; i < 22; i++) {
-      const a = (i * 193) % 720,
-        b = ((t * 99 + i * 367) % 1188) - 92;
-      oval(g, a, b, 69, 88, "#357368");
-      oval(g, a, b - 15, 58, 78, "#65b678");
-      oval(g, a - 15, b - 46, 28, 31, "#89cb72");
+    scenery(g, t);
+    if (t < 2.25 || prizeFor > 0) {
+      slab(g, 165, 232, 390, 53, "#17253ed7", 15);
+      label(g, prizeFor > 0 ? localPrize : route.name, 360, 258, 24, "#fff1c5");
     }
     for (const m of mobs) {
       if (m.ground) {
         slab(g, m.x - 36, m.y - 34, 72, 68, "#472942", 16);
         label(g, "✹", m.x, m.y, 48, "#ff887a");
       } else {
-        for (const j of [-1, 1])
+        for (const j of sides)
           oval(g, m.x + 22 * j, m.y + 11 * Math.sin(t * 15), 18, 21, "#ffb6bd");
         oval(g, m.x, m.y, 17, 29, "#722d63");
         oval(g, m.x, m.y + 7, 7, 7, "#ffc08a");
@@ -493,10 +512,10 @@ export function chime(c: GameCtx, radio = false) {
     }
     if (t >= end) {
       const a = ox();
-      for (const j of [-1, 1])
+      for (const j of sides)
         oval(g, a + j * 81, 305 + 19 * Math.sin(t * 7), 54, 40, "#58395d");
       oval(g, a, 309, 87, 84, "#913d63");
-      for (const j of [-1, 1]) {
+      for (const j of sides) {
         oval(g, a + 32 * j, 295, 30, 34, "#ffdf88");
         oval(g, a + 32 * j, 301, 15, 21, "#2e2134");
       }
@@ -511,7 +530,7 @@ export function chime(c: GameCtx, radio = false) {
         if (m.ground)
           label(g, sign.options[+(m.x > 360)].es, m.x, m.y - 39, 22);
     if (t >= end) {
-      for (const j of [-1, 1])
+      for (const j of sides)
         label(g, stun > 0 ? "✧" : "♢", ox() + j * 100, 316, 48, "#fff679");
     }
     if (cloud)
@@ -529,7 +548,7 @@ export function chime(c: GameCtx, radio = false) {
           "#ffcb40",
         );
       }
-      c.item(g, call.target, call.mode, bx, by, 72);
+      card(g, call.target, call.mode, bx, by, 72, +c.hintOn);
     }
     if (duo) {
       oval(g, x2, y2, 39, 27, "#ff94bf");
@@ -539,10 +558,10 @@ export function chime(c: GameCtx, radio = false) {
       const a = duo && owner ? x2 : x,
         b = duo && owner ? y2 : y;
       ring(g, a, b, 114, "#ffec91");
-      for (const j of [-1, 1]) {
+      for (const j of sides) {
         const dx = match() ? 99 : 53;
         line(g, a + j * 25, b, a + j * dx, b - 14, "#ecbc42", 8);
-        for (const k of [-1, 1])
+        for (const k of sides)
           line(
             g,
             a + j * dx,
@@ -556,23 +575,21 @@ export function chime(c: GameCtx, radio = false) {
     }
     for (const s of stars) line(g, s.x, s.y, s.x, s.y + 27, "#bafffd", 8);
     if (cool <= 0) ring(g, x, y - 242, 67, "#fff9");
-    if (blast > 0) ring(g, px, py, 110 * (1 - blast / 0.51), "#ffdf66");
+    if (blast > 0) ring(g, px, py, blastRadius * (1 - blast / 0.51), "#ffdf66");
     if (bell) {
       const color = turns % 2 ? "#ffe467" : "#93eaff";
       oval(g, bx, by + 35, 12, 16, "#582646");
       oval(g, bx, by, 39, 46, color);
       slab(g, bx - 52, by + 19, 104, 17, color, 8);
       if (call)
-        c.item(
+        card(
           g,
           call.options[turns % 2],
           call.mode,
           bx + (bx > 536 ? -91 : 91),
           by,
           97,
-          {
-            hl: +(c.hintOn && call.options[turns % 2] === call.target),
-          },
+          +(c.hintOn && call.options[turns % 2] === call.target),
         );
       label(g, turns % 2 ? "✦" : "◇", bx, by, 37, "#4a2757");
     }
@@ -580,7 +597,7 @@ export function chime(c: GameCtx, radio = false) {
       oval(g, s.x, s.y, 14, 14, "#cf3043");
       oval(g, s.x, s.y, 8, 8, "#fff486");
     }
-    for (const j of [-1, 1]) {
+    for (const j of sides) {
       oval(g, x + 26 * j, y + 14 * Math.sin(t * 21), 26, 24, "#e2f9ff");
       if (wings) {
         const u = x + 64 * j;
@@ -691,6 +708,8 @@ export function chime(c: GameCtx, radio = false) {
       chain,
       score,
       owl,
+      route: route.name,
+      localPrize,
     }),
   };
 }

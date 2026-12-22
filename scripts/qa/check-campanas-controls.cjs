@@ -99,7 +99,14 @@ async function scenario({ level, mode }) {
   if(mode==="left"||mode==="right"){tap(mode==="left"?123:595,600);tick(16);check(mode==="left"?d().x<307:d().x>416,"flight")}
   else if(mode==="duo"){tap(87,909);fire("down",149,679,2);fire("down",590,690,3);tick(27);fire("move",512,693,2);fire("move",235,643,3);tick(44);check(d().duo&&d().x>450&&d().x2<296,"cross");fire("up",512,693,2);fire("up",235,643,3)}
   else if(mode==="bomb"){tap(514,910);tick(1);check(d().cool>0,"bomb")}
-  else {until(()=>d().bell,240);tap(259,925);tick(2);check(d().turns===1&&d().vy<0,"flip")}
+  else {
+    until(() => d().cloud || d().bell, 170);
+    tap(d().bx, 650);
+    until(() => d().bell, 280);
+    tap(259, 925);
+    tick(2);
+    check(d().turns === 1 && d().vy < 0, "flip");
+  }
   snap("result");
   return {
     shots,
@@ -115,7 +122,7 @@ async function scenario({ level, mode }) {
     const b = await lib.launch();
     try {
       const p = await b.newPage({
-          viewport: { width: 390, height: 844 },
+          viewport: process.env.WIDE ? { width: 844, height: 390 } : { width: 390, height: 844 },
           isMobile: true,
           hasTouch: true,
         }),
