@@ -9,6 +9,10 @@ async function scenario({ level, mode, desktop }) {
     g = e.g;
   q.closeAll();
   Object.assign(q.save(), { gender: "boy", stage: 2 });
+  // A festival can drop a harmless group before a duel's real volley.
+  // Keep these isolated fixtures away from that bonus timer.
+  const profile = Number(localStorage.getItem("pal.caravan.player")) || 0;
+  localStorage.setItem("pal.caravan.burbujas." + profile + ".event", "600");
   let pack;
   if (mode === "small") {
     q.play("burbujas", undefined, undefined, level);

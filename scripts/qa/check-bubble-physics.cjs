@@ -10,8 +10,13 @@ new Function("exports", ts.transpileModule(
   { compilerOptions: { module: ts.ModuleKind.CommonJS } },
 ).outputText)(definitions);
 const start = file.indexOf("const R = 30"),
-  end = file.indexOf("return {\n      draw,");
+  end = file.indexOf("const scene = {\n      foamKit:");
 assert(start > 0 && end > start);
+const travel = {};
+new Function("exports", ts.transpileModule(
+  fs.readFileSync("src/quest/games/bubbleFlight.ts", "utf8"),
+  { compilerOptions: { module: ts.ModuleKind.CommonJS } },
+).outputText)(travel);
 const code = ts.transpileModule(
   file.slice(start, end) +
     `
@@ -32,6 +37,10 @@ const fixture = new Function(
   "onSurge",
   "well",
   "favorText",
+  "bubbleAdjacent",
+  "bubbleStep",
+  "driftBubble",
+  "pointBubble",
   "const COL=[], winch={lower:()=>false};" + code,
 );
 let total = 0;
@@ -58,6 +67,10 @@ function test(name, fn, level = 1) {
     nop,
     definitions.bubbleWells[level - 1],
     "",
+    travel.bubbleAdjacent,
+    travel.bubbleStep,
+    travel.driftBubble,
+    travel.pointBubble,
   );
   f.fixed();
   fn(f, ctx);

@@ -1,3 +1,5 @@
+import { bubbleAdjacent, bubbleStep, driftBubble, pointBubble } from "./bubbleFlight";
+import type { FoamKit } from "./foamWell";
 import { bubbleWinch } from "./bubbleWinch";
 import { bubbleWells, paintWell, wellOrders } from "./bubbleWells";
 import { horizon } from "./horizons";
@@ -388,11 +390,7 @@ export const burbujas: GameDef = mission({
       board.push(b);
       return b;
     }
-    const adjacent = (a: Cell, b: Cell) =>
-      Math.abs(a.r - b.r) <= 1 &&
-      Math.abs(2 * (a.c - b.c) + (a.r & 1) - (b.r & 1)) <=
-        (a.r === b.r ? 2 : 1) &&
-      a !== b;
+    const adjacent = bubbleAdjacent;
     function flood(seed: Cell[], color = -1, except?: Cell) {
       const list = seed.slice();
       for (const a of list)
@@ -739,33 +737,17 @@ export const burbujas: GameDef = mission({
       guide = fresh(),
       probe = fresh();
     function launch(s: Flight, to: Point) {
-      const a = Math.max(
-        -3.028,
-        Math.min(-0.114, Math.atan2(Math.min(-22, to.y - Y), to.x - x)),
-      );
-      s.x = x;
-      s.y = Y;
-      s.vx = Math.cos(a) * 1450;
-      s.vy = Math.sin(a) * 1450;
-      s.bank = 0;
+      pointBubble(s, x, Y, to.x, to.y);
       s.k = loaded;
       s.through = s.thread = s.roof = false;
       s.event = "";
       s.impact = null;
       s.launched = time;
-      s.age = 0;
       s.ignore.length = 0;
     }
-    const stepTime = 1 / 240;
+    const stepTime = bubbleStep;
     function advance(s: Flight, real = false) {
-      s.age += stepTime;
-      s.vx += wind * stepTime;
-      s.x += s.vx * stepTime;
-      s.y += s.vy * stepTime;
-      if (s.x < 30 || s.x > 690) {
-        s.x = s.x < 30 ? 60 - s.x : 1380 - s.x;
-        s.vx = -s.vx;
-        s.bank++;
+      if (driftBubble(s, wind)) {
         if (real && s.bank <= 3) {
           call(calls[s.bank]);
           ctx.sfx("flip");
@@ -2195,7 +2177,8 @@ export const burbujas: GameDef = mission({
       }
       return best;
     }
-    return {
+    const scene = {
+      foamKit: (): FoamKit => ({ shell: rescue || gold, chill: freeze, charge: charge > 0 }),
       draw,
       update,
       destroy() {
@@ -2417,6 +2400,7 @@ export const burbujas: GameDef = mission({
           return { x: rd.options[0] === rd.target ? 150 : 570, y: 850 };
         if (reload <= 0) return choose();
       },
-    };
+    } satisfies import("../engine").Scene & { foamKit: () => FoamKit };
+    return scene;
   },
 });

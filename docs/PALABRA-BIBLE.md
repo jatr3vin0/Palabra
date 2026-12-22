@@ -421,7 +421,7 @@ Gemas now stores the color of a reflected attack in its final duel. A correctly 
 
 Gemas breakers and diamonds can change columns during a called fast drop. The piece reaches the well at the original time, and a stack can block a late adjustment. See the [cue and steering review](REVIEW-A-GAMES-REPORT.md#gemas--steerable-breakers-and-rival-cues).
 
-Burbujas now uses ten authored wells with distinct supports and local rewards. A charged bank, ring crossing or anchor cut can earn the well's reward. The cannon cancels an interrupted touch without firing. The Foam Leviathan uses returning banks, a rotating pressure ring and upward bubble waves with safe shafts. See the [well review](REVIEW-A-GAMES-REPORT.md#burbujas-de-palabras--ten-wells-and-the-foam-leviathan).
+Burbujas now uses ten authored wells with distinct supports and local rewards. A charged bank, ring crossing or anchor cut can earn the well's reward. The cannon cancels an interrupted touch without firing. The Foam Leviathan keeps the cannon, actual banks and matching. Cut the foam anchors, thread the tide gate and return behind the crown via the wall and the roof. Enemy banks, the pressure ring and rising foam share their warning and hit geometry. See the [Leviathan cannon review](REVIEW-A-GAMES-REPORT.md#burbujas-de-palabras--el-pozo-del-leviatán).
 
 Tuberías y Tortugas now has ten wall valves with separate course rewards. The correct named shell must bank first into the indicated wall. An ordinary bank still travels up the ledges. Guardián del Desagüe uses targeted steam, shells on two decks and a rising flood. Its first latches must be opened from below. See the [Drains review](REVIEW-A-GAMES-REPORT.md#tuberías-y-tortugas--return-valves-and-the-drain-guardian).
 
@@ -509,7 +509,7 @@ Justa del cielo has ten authored courses with distinct ledges, winds and skies. 
 
 Cumbres de jade keeps the pyramid controls through Esfinge del Mérito. A named rune freezes the hunters and opens the broken seam. Earn and ride a real disc, then read the changing ward lanes and light three seals before jumping to the summit. See the [Sphinx finale review](REVIEW-A-GAMES-REPORT.md#cumbres-de-jade--esfinge-del-mérito).
 
-The Burbujas finale hint and route guide now check the player’s approach against the actual Leviathan bank shot, ring and upward volleys. A clear approach stays put. See the [Leviathan replay results](REVIEW-A-GAMES-REPORT.md#burbujas--safer-leviathan-approaches).
+The Burbujas finale aim guide uses the same trajectory as the live shot. It accounts for the wall, moving tide gate, crown and roof return. See the [Leviathan cannon review](REVIEW-A-GAMES-REPORT.md#burbujas-de-palabras--el-pozo-del-leviatán).
 
 Galerías de ámbar now explains how to dig to a named supply and recover from a blocked route. Its Topo de la Incredulidad finale keeps the air hose and the real tunnels. Drop a boulder through its prop, equip the named tanks, and bring the miner back to the lift through the warning columns. See the [Mole finale review](REVIEW-A-GAMES-REPORT.md#galerías-de-ámbar--topo-de-la-incredulidad).
 

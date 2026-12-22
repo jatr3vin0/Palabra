@@ -223,6 +223,8 @@ The Mecha de Contienda finale uses the same blast grid. Find the called tool, bl
 
 ## Burbujas de Palabras · `burbujas`
 
+The Leviathan finale keeps real bank aiming, reserve ammo and connected matches. Use called colors to cut supported foam, thread the pressure gate and bank off the roof behind the crown. Falling clusters, the returning enemy banks and the safe shafts are physical. See [the cannon review](REVIEW-A-GAMES-REPORT.md#burbujas-de-palabras--el-pozo-del-leviatán).
+
 The ten route wells now have distinct supports and rewards for charged banks, ring shots and anchor cuts. See the [well review](REVIEW-A-GAMES-REPORT.md#burbujas-de-palabras--ten-wells-and-the-foam-leviathan).
 
 | Batch | Item | Initial finding | Current behavior and limits |

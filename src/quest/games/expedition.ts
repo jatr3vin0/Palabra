@@ -1,3 +1,4 @@
+import { foamWell, foamOrders, type FoamKit } from "./foamWell";
 import { rencorWard, rencorOrders, type WardKit } from "./rencorWard";
 import { idolWell, idolOrders, type IdolKit } from "./idolWell";
 import { babelForge, forgeOrders, type ForgeKit } from "./babelForge";
@@ -216,6 +217,8 @@ export function expedition(
   let joustKit: (() => JoustKit) | undefined;
   const sphinx = final && id === "piramide" ? sphinxPeak(c) : undefined;
   let sphinxKit: (() => SphinxKit) | undefined;
+  const foam = final && id === "burbujas" ? foamWell(c) : undefined;
+  let foamKit: (() => FoamKit) | undefined;
   const rencor = final && id === "pildoras" ? rencorWard(c) : undefined;
   let wardKit: (() => WardKit) | undefined;
   const idol = final && id === "columnas" ? idolWell(c) : undefined;
@@ -248,7 +251,7 @@ export function expedition(
   let tunnelKit: (() => TunnelKit) | undefined;
   const visit = journey(id, route, level),
     { area: biome, gift, moves, boss, place, bonus: regionBonus, power } = visit;
-  const bonus = rencor ? "Inherited ward shield, serum and slow fall" : idol ? "Inherited prism shield, Super and teleport" : forge ? "Inherited shield, slow fall and ram" : censor ? "Inherited vellum and crossing bonus" : chameleon ? "Inherited ward, clue reserve and quick footing" : watchmaker ? "Magnet, ball save and native multiplier" : despair ? "Scaffold brace and quick boots" : accuser ? "Wing, hull and precision reserve" : sembrador ? "Survey sonar and ward reserve" : mecha ? "Spark range and equipment reserve" : bear ? "Snow shield and flask reserve" : deluge ? "Spring jump and frozen tide" : warden ? "Moon armor and rapid bubbles" : glutton ? "Pepper and shield reserve" : mole ? "Helmet and hose reserve" : sphinx ? "Escape disc reserve" : joust ? "Perch armor reserve" : guilt ? "Garden armor reserve" : abyss ? "Rim shield reserve" : raptor ? "Rescue reserve" : dragon ? "Starting shield" : iron ? "Module shield reserve" : owl ? "Hull reserve" : queen ? "Extra pulse reserve" : comet ? "Emergency jump reserve" : brimstone ? "District reserve" : eye ? "Observatory armor" : jaguar ? "Harness armor" : aguijon ? "Extra wing armor" : sortie ? "Extra wing armor" : circuit ? "Longer nitro" : knot ? "Wider ferry landings" : glide ? "Wider flight windows" : nightChase ? "Longer reversal" : climb ? "Wider stomp window" : twins ? "Reflect one strike" : raid ? "Wider shell" : court ? "Wide paddle" : swamp ? "Crossing rope" : snake ? "Longer antidote slow" : press ? "Slower press stroke" : jail ? "Slower patrol and beam" : organ ? "Longer echo window" : toad ? "Wider landing window" : goat ? "Wider mountain ledges" : race ? "Forgiving obstacle timing" : sling ? "Wider stone impacts" : regionBonus;
+  const bonus = foam ? "Inherited rescue shell, ice and charged primer" : rencor ? "Inherited ward shield, serum and slow fall" : idol ? "Inherited prism shield, Super and teleport" : forge ? "Inherited shield, slow fall and ram" : censor ? "Inherited vellum and crossing bonus" : chameleon ? "Inherited ward, clue reserve and quick footing" : watchmaker ? "Magnet, ball save and native multiplier" : despair ? "Scaffold brace and quick boots" : accuser ? "Wing, hull and precision reserve" : sembrador ? "Survey sonar and ward reserve" : mecha ? "Spark range and equipment reserve" : bear ? "Snow shield and flask reserve" : deluge ? "Spring jump and frozen tide" : warden ? "Moon armor and rapid bubbles" : glutton ? "Pepper and shield reserve" : mole ? "Helmet and hose reserve" : sphinx ? "Escape disc reserve" : joust ? "Perch armor reserve" : guilt ? "Garden armor reserve" : abyss ? "Rim shield reserve" : raptor ? "Rescue reserve" : dragon ? "Starting shield" : iron ? "Module shield reserve" : owl ? "Hull reserve" : queen ? "Extra pulse reserve" : comet ? "Emergency jump reserve" : brimstone ? "District reserve" : eye ? "Observatory armor" : jaguar ? "Harness armor" : aguijon ? "Extra wing armor" : sortie ? "Extra wing armor" : circuit ? "Longer nitro" : knot ? "Wider ferry landings" : glide ? "Wider flight windows" : nightChase ? "Longer reversal" : climb ? "Wider stomp window" : twins ? "Reflect one strike" : raid ? "Wider shell" : court ? "Wide paddle" : swamp ? "Crossing rope" : snake ? "Longer antidote slow" : press ? "Slower press stroke" : jail ? "Slower patrol and beam" : organ ? "Longer echo window" : toad ? "Wider landing window" : goat ? "Wider mountain ledges" : race ? "Forgiving obstacle timing" : sling ? "Wider stone impacts" : regionBonus;
   const seed = 937 * route + position * 239,
     crown = route % 5;
   const colors = palette(route, biome),
@@ -261,7 +264,7 @@ export function expedition(
   const drawBoss = effigy(visit, sky, ink, nightColor);
   const attack = assault(visit);
   const light = lantern(id, level);
-  const mastery = final && !court && !swamp && !snake && !press && !jail && !organ && !toad && !goat && !race && !sling && !climb && !nightChase && !glide && !knot && !circuit && !sortie && !aguijon && !jaguar && !eye && !brimstone && !comet && !queen && !owl && !iron && !dragon && !raptor && !abyss && !guilt && !joust && !sphinx && !mole && !glutton && !warden && !deluge && !bear && !mecha && !sembrador && !accuser && !despair && !watchmaker && !chameleon && !censor && !forge && !idol && !rencor ? trial(id) : null;
+  const mastery = final && !court && !swamp && !snake && !press && !jail && !organ && !toad && !goat && !race && !sling && !climb && !nightChase && !glide && !knot && !circuit && !sortie && !aguijon && !jaguar && !eye && !brimstone && !comet && !queen && !owl && !iron && !dragon && !raptor && !abyss && !guilt && !joust && !sphinx && !mole && !glutton && !warden && !deluge && !bear && !mecha && !sembrador && !accuser && !despair && !watchmaker && !chameleon && !censor && !forge && !idol && !rencor && !foam ? trial(id) : null;
   const skill = mastery ? "+1 damage  ·  " + mastery.tip : "";
   let critical = 0,
     criticalHits = 0;
@@ -306,7 +309,7 @@ export function expedition(
     fragment = 0,
     portal = 0,
     latch = false;
-  const instruction = () => rencor ? rencorOrders[phase] : idol ? idolOrders[phase] : forge ? forgeOrders[phase] : censor ? censorOrders[phase] : chameleon ? chameleonOrders[phase] : watchmaker ? clockOrders[phase] : despair ? despairOrders[phase] : accuser ? accuserOrders[phase] : sembrador ? sembradorOrders[phase] : mecha ? mechaOrders[phase] : bear ? bearOrders[phase] : deluge ? delugeOrders[phase] : warden ? pearlOrders[phase] : glutton ? gluttonOrders[phase] : mole ? moleOrders[phase] : sphinx ? sphinxOrders[phase] : joust ? joustOrders[phase] : guilt ? gardenOrders[phase] : abyss ? abyssOrders[phase] : raptor ? patrolOrders[phase] : dragon ? dragonOrders[phase] : iron ? ironOrders[phase] : owl ? owlOrders[phase] : queen ? queenOrders[phase] : comet ? cometOrders[phase] : brimstone ? brimstoneOrders[phase] : eye ? observatoryOrders[phase] : jaguar ? jaguarOrders[phase] : aguijon ? aguijonOrders[phase] : sortie ? albatrosOrders[phase] : circuit ? aurigaOrders[phase] : knot ? knotOrders[phase] : glide ? gavilanOrders[phase] : nightChase ? nightOrders[phase] : climb ? apolionOrders[phase] : sling ? slingOrders[phase] : race ? rivalOrders[phase] : goat ? goatOrders[phase] : toad ? toadOrders[phase] : organ ? organOrders[phase] : jail ? jailOrders[phase] : press ? pressOrders[phase] : snake ? serpentOrders[phase] : swamp ? swampOrders[phase] : court ? hammerOrders[phase] : raid ? ramOrders[phase] : trade ? merchantOrders[phase] : twins ? twinsOrders[phase] : web ? weaverOrders[phase] : mine ? oreOrders[phase] : sewer ? drainOrders[phase] : fort ? tyrantOrders[phase] : archive ? scribeOrders[phase] : tower ? messengerOrders[phase] : actions[kind];
+  const instruction = () => foam ? foamOrders[phase] : rencor ? rencorOrders[phase] : idol ? idolOrders[phase] : forge ? forgeOrders[phase] : censor ? censorOrders[phase] : chameleon ? chameleonOrders[phase] : watchmaker ? clockOrders[phase] : despair ? despairOrders[phase] : accuser ? accuserOrders[phase] : sembrador ? sembradorOrders[phase] : mecha ? mechaOrders[phase] : bear ? bearOrders[phase] : deluge ? delugeOrders[phase] : warden ? pearlOrders[phase] : glutton ? gluttonOrders[phase] : mole ? moleOrders[phase] : sphinx ? sphinxOrders[phase] : joust ? joustOrders[phase] : guilt ? gardenOrders[phase] : abyss ? abyssOrders[phase] : raptor ? patrolOrders[phase] : dragon ? dragonOrders[phase] : iron ? ironOrders[phase] : owl ? owlOrders[phase] : queen ? queenOrders[phase] : comet ? cometOrders[phase] : brimstone ? brimstoneOrders[phase] : eye ? observatoryOrders[phase] : jaguar ? jaguarOrders[phase] : aguijon ? aguijonOrders[phase] : sortie ? albatrosOrders[phase] : circuit ? aurigaOrders[phase] : knot ? knotOrders[phase] : glide ? gavilanOrders[phase] : nightChase ? nightOrders[phase] : climb ? apolionOrders[phase] : sling ? slingOrders[phase] : race ? rivalOrders[phase] : goat ? goatOrders[phase] : toad ? toadOrders[phase] : organ ? organOrders[phase] : jail ? jailOrders[phase] : press ? pressOrders[phase] : snake ? serpentOrders[phase] : swamp ? swampOrders[phase] : court ? hammerOrders[phase] : raid ? ramOrders[phase] : trade ? merchantOrders[phase] : twins ? twinsOrders[phase] : web ? weaverOrders[phase] : mine ? oreOrders[phase] : sewer ? drainOrders[phase] : fort ? tyrantOrders[phase] : archive ? scribeOrders[phase] : tower ? messengerOrders[phase] : actions[kind];
   const needsLatch = () => ((sewer || fort) && phase === 0 || tower && phase === 2) && !latch;
   const underPlate = () => Math.min(891, v + 89);
   const switchX = () => ox + (ox < 360 ? -97 : 97);
@@ -385,7 +388,7 @@ export function expedition(
     mastery?.reset(x, y);
     max = life = final ? (phase === 2 ? 5 : 3) : 2 + Math.floor(level / 4);
     if (court || swamp || snake || press || jail || organ || toad || goat || race || sling) max = life = phase === 2 ? 3 : 2;
-    if (climb || nightChase || glide || knot || circuit || sortie || aguijon || jaguar || eye || brimstone || comet || queen || owl || iron || dragon || raptor || abyss || guilt || joust || sphinx || mole || glutton || warden || deluge || bear || mecha || sembrador || accuser || despair || watchmaker || chameleon || censor || forge || idol || rencor) max = life = 1;
+    if (climb || nightChase || glide || knot || circuit || sortie || aguijon || jaguar || eye || brimstone || comet || queen || owl || iron || dragon || raptor || abyss || guilt || joust || sphinx || mole || glutton || warden || deluge || bear || mecha || sembrador || accuser || despair || watchmaker || chameleon || censor || forge || idol || rencor || foam) max = life = 1;
     age = clock = hold = 0;
     miss = 0;
     flash = phase === 0 ? 1.3 : 0.94;
@@ -426,6 +429,7 @@ export function expedition(
     guilt?.reset(phase, index, earned);
     joust?.reset(phase, index, earned);
     sphinx?.reset(phase, index, earned);
+    foam?.reset(phase, index, earned);
     rencor?.reset(phase, index, earned);
     idol?.reset(phase, index, earned);
     forge?.reset(phase, index, earned);
@@ -484,6 +488,7 @@ export function expedition(
     guilt?.carry(gardenKit?.());
     joust?.carry(joustKit?.());
     sphinx?.carry(sphinxKit?.());
+    foam?.carry(foamKit?.());
     rencor?.carry(wardKit?.());
     idol?.carry(idolKit?.());
     forge?.carry(forgeKit?.());
@@ -569,7 +574,7 @@ export function expedition(
       c.sfx("win");
     }
     mastery?.reset(x, y);
-    const multi = !court && !swamp && !snake && !press && !jail && !organ && !toad && !goat && !race && !sling && !climb && !nightChase && !glide && !knot && !circuit && !sortie && !aguijon && !jaguar && !eye && !brimstone && !comet && !queen && !owl && !iron && !dragon && !raptor && !abyss && !guilt && !joust && !sphinx && !mole && !glutton && !warden && !deluge && !bear && !mecha && !sembrador && !accuser && !despair && !watchmaker && !chameleon && !censor && !forge && !idol && !rencor && (
+    const multi = !court && !swamp && !snake && !press && !jail && !organ && !toad && !goat && !race && !sling && !climb && !nightChase && !glide && !knot && !circuit && !sortie && !aguijon && !jaguar && !eye && !brimstone && !comet && !queen && !owl && !iron && !dragon && !raptor && !abyss && !guilt && !joust && !sphinx && !mole && !glutton && !warden && !deluge && !bear && !mecha && !sembrador && !accuser && !despair && !watchmaker && !chameleon && !censor && !forge && !idol && !rencor && !foam && (
       (trait(5) && combo % 3 === 0) ||
       (trait(10) && life === max) ||
       (earned &&
@@ -613,6 +618,36 @@ export function expedition(
       if (!hit) {
         circuit?.reward();
         finish(true);
+      }
+      return;
+    }
+    if (foam) {
+      flash = Math.max(0, flash - dt);
+      if (flash) return;
+      if (foam.takeCall()) {
+        const token = foam.version();
+        (c.say as (
+          line: string, played: () => void, valid: () => boolean, started: () => void,
+          pace?: number, unavailable?: () => void,
+        ) => void)(
+          foam.word(), () => {},
+          () => foam.version() === token && !c.over && !done,
+          () => foam.acknowledge(token), undefined, () => foam.acknowledge(token, true),
+        );
+      }
+      const result = foam.step(dt);
+      if (result !== "none") {
+        const at = foam.mark();
+        if (result === "strike") {
+          u = bx = at.x;
+          v = by = at.y;
+          impact();
+        } else {
+          x = at.x;
+          y = at.y;
+          if (result === "wrong") shock = 0;
+          damage(result === "wrong");
+        }
       }
       return;
     }
@@ -2621,6 +2656,11 @@ export function expedition(
       g.restore();
       return;
     }
+    if (foam) {
+      foam.draw(g, flash > 0, done, reduced);
+      g.restore();
+      return;
+    }
     if (rencor) {
       rencor.draw(g, flash > 0, done, reduced);
       g.restore();
@@ -3214,6 +3254,7 @@ export function expedition(
   }
   function bind(scene: Scene) {
     const { down, up, move, act, dir, solve, hint, destroy, dbg } = scene;
+    if (foam) foamKit = (scene as Scene & { foamKit?: () => FoamKit }).foamKit;
     if (rencor) wardKit = (scene as Scene & { wardKit?: () => WardKit }).wardKit;
     if (idol) idolKit = (scene as Scene & { idolKit?: () => IdolKit }).idolKit;
     if (forge) forgeKit = (scene as Scene & { forgeKit?: () => ForgeKit }).forgeKit;
@@ -3236,6 +3277,7 @@ export function expedition(
     if (raptor) valleyKit = (scene as Scene & { valleyKit?: () => ValleyLoadout }).valleyKit;
     if (dragon) capsuleKit = (scene as Scene & { capsuleKit?: () => CapsuleLoadout }).capsuleKit;
     if (owl) bellPair = () => !!(dbg?.call(scene) as { duo?: boolean } | undefined)?.duo;
+    const stopFoam = foam?.listen((c as Session).engine?.canvas, () => active && !flash && !done && !c.over);
     const stopRencor = rencor?.listen((c as Session).engine?.canvas, () => active && !flash && !done && !c.over);
     const stopIdol = idol?.listen((c as Session).engine?.canvas, () => active && !flash && !done && !c.over);
     const stopForge = forge?.listen((c as Session).engine?.canvas, () => active && !flash && !done && !c.over);
@@ -3257,8 +3299,9 @@ export function expedition(
     const stopOwl = owl?.listen((c as Session).engine?.canvas, () => active && !flash && !done && !c.over);
     const disposeComet = comet?.listen((c as Session).engine?.canvas);
     const queenInputs = queen?.listen((c as Session).engine?.canvas, () => active && !flash && !done && !c.over);
-    if (organ || toad || goat || race || sling || climb || nightChase || knot || circuit || sortie || aguijon || jaguar || eye || brimstone || comet || queen || owl || iron || dragon || raptor || abyss || guilt || joust || mole || glutton || warden || deluge || bear || mecha || sembrador || accuser || despair || watchmaker || chameleon || censor || forge || idol || rencor) {
-      const dispose = onInterrupt(organ?.cancel ?? toad?.cancel ?? goat?.cancel ?? race?.cancel ?? sling?.cancel ?? climb?.cancel ?? nightChase?.cancel ?? knot?.cancel ?? circuit?.cancel ?? sortie?.cancel ?? aguijon?.cancel ?? jaguar?.cancel ?? eye?.cancel ?? comet?.cancel ?? queenInputs?.cancel ?? owl?.stop ?? iron?.cancel ?? dragon?.cancel ?? raptor?.cancel ?? abyss?.cancel ?? guilt?.cancel ?? joust?.cancel ?? mole?.cancel ?? glutton?.cancel ?? warden?.cancel ?? deluge?.cancel ?? bear?.cancel ?? rencor?.cancel ?? idol?.cancel ?? forge?.cancel ?? censor?.cancel ?? chameleon?.cancel ?? watchmaker?.cancel ?? despair?.cancel ?? accuser?.cancel ?? sembrador?.cancel ?? mecha?.cancel ?? (() => {}));
+    if (organ || toad || goat || race || sling || climb || nightChase || knot || circuit || sortie || aguijon || jaguar || eye || brimstone || comet || queen || owl || iron || dragon || raptor || abyss || guilt || joust || mole || glutton || warden || deluge || bear || mecha || sembrador || accuser || despair || watchmaker || chameleon || censor || forge || idol || rencor || foam) {
+      const dispose = onInterrupt(organ?.cancel ?? toad?.cancel ?? goat?.cancel ?? race?.cancel ?? sling?.cancel ?? climb?.cancel ?? nightChase?.cancel ?? knot?.cancel ?? circuit?.cancel ?? sortie?.cancel ?? aguijon?.cancel ?? jaguar?.cancel ?? eye?.cancel ?? comet?.cancel ?? queenInputs?.cancel ?? owl?.stop ?? iron?.cancel ?? dragon?.cancel ?? raptor?.cancel ?? abyss?.cancel ?? guilt?.cancel ?? joust?.cancel ?? mole?.cancel ?? glutton?.cancel ?? warden?.cancel ?? deluge?.cancel ?? bear?.cancel ?? foam?.cancel ?? rencor?.cancel ?? idol?.cancel ?? forge?.cancel ?? censor?.cancel ?? chameleon?.cancel ?? watchmaker?.cancel ?? despair?.cancel ?? accuser?.cancel ?? sembrador?.cancel ?? mecha?.cancel ?? (() => {}));
+      if (foam && typeof window !== "undefined") window.addEventListener("pointercancel", foam.cancel, true);
       if (rencor && typeof window !== "undefined") window.addEventListener("pointercancel", rencor.cancel, true);
       if (idol && typeof window !== "undefined") window.addEventListener("pointercancel", idol.cancel, true);
       if (forge && typeof window !== "undefined") window.addEventListener("pointercancel", forge.cancel, true);
@@ -3292,6 +3335,8 @@ export function expedition(
         stopGarden?.();
         stopJoust?.();
         stopBear?.();
+        if (foam && typeof window !== "undefined") window.removeEventListener("pointercancel", foam.cancel, true);
+        stopFoam?.();
         if (rencor && typeof window !== "undefined") window.removeEventListener("pointercancel", rencor.cancel, true);
         stopRencor?.();
         if (idol && typeof window !== "undefined") window.removeEventListener("pointercancel", idol.cancel, true);
@@ -3340,6 +3385,7 @@ export function expedition(
       else if (abyss) { if (!flash && !done) abyss.down(p); }
       else if (joust) { if (!flash && !done) joust.down(p); }
       else if (sphinx) { if (!flash && !done) sphinx.down(p); }
+      else if (foam) { if (!flash && !done) foam.down(p); }
       else if (rencor) { if (!flash && !done) rencor.down(p); }
       else if (idol) { if (!flash && !done) idol.down(p); }
       else if (forge) { if (!flash && !done) forge.down(p); }
@@ -3384,6 +3430,8 @@ export function expedition(
         if (!flash && !done && c.ptr.down) circuit.move(p);
       } else if (sortie) {
         if (!flash && !done && c.ptr.down) sortie.move(p);
+      } else if (foam) {
+        if (!flash && !done && c.ptr.down) foam.move(p);
       } else if (rencor) {
         if (!flash && !done && c.ptr.down) rencor.move(p);
       } else if (idol) {
@@ -3441,6 +3489,7 @@ export function expedition(
       else if (abyss && !flash && !done) abyss.up();
       else if (guilt && !flash && !done) guilt.up();
       else if (joust && !flash && !done) joust.up();
+      else if (foam && !flash && !done) foam.up(p);
       else if (rencor && !flash && !done) rencor.up(p);
       else if (idol && !flash && !done) idol.up(p);
       else if (forge && !flash && !done) forge.up(p);
@@ -3482,6 +3531,7 @@ export function expedition(
       else if (abyss && !flash && !done) abyss.dir(d);
       else if (joust && !flash && !done) joust.dir(d);
       else if (sphinx && !flash && !done) sphinx.dir(d);
+      else if (foam && !flash && !done) foam.dir(d);
       else if (rencor && !flash && !done) rencor.dir(d);
       else if (idol && !flash && !done) idol.dir(d);
       else if (forge && !flash && !done) forge.dir(d);
@@ -3525,6 +3575,7 @@ export function expedition(
       else if (active && guilt && !flash && !done) guilt.act();
       else if (active && joust && !flash && !done) joust.act();
       else if (active && sphinx && !flash && !done) sphinx.act();
+      else if (active && foam && !flash && !done) foam.act();
       else if (active && rencor && !flash && !done) rencor.act();
       else if (active && idol && !flash && !done) idol.act();
       else if (active && forge && !flash && !done) forge.act();
@@ -3572,6 +3623,7 @@ export function expedition(
       else if (active && guilt && !flash && !done) guilt.hint();
       else if (active && joust && !flash && !done) joust.hint();
       else if (active && sphinx && !flash && !done) sphinx.hint();
+      else if (active && foam && !flash && !done) foam.hint();
       else if (active && rencor && !flash && !done) rencor.hint();
       else if (active && idol && !flash && !done) idol.hint();
       else if (active && forge && !flash && !done) forge.hint();
@@ -3654,6 +3706,7 @@ export function expedition(
       if (guilt) { if (!flash && !done) guilt.guide(); return; }
       if (joust) { if (!flash && !done) joust.guide(); return; }
       if (sphinx) { if (!flash && !done) sphinx.guide(); return; }
+      if (foam) { if (!flash && !done) foam.guide(); return; }
       if (rencor) { if (!flash && !done) rencor.guide(); return; }
       if (idol) { if (!flash && !done) idol.guide(); return; }
       if (forge) { if (!flash && !done) forge.guide(); return; }
@@ -3729,6 +3782,7 @@ export function expedition(
         ...(guilt && active ? { garden: guilt.debug() } : {}),
         ...(joust && active ? { joust: joust.debug() } : {}),
         ...(sphinx && active ? { sphinx: sphinx.debug() } : {}),
+        ...(foam && active ? { foam: foam.debug() } : {}),
         ...(rencor && active ? { rencor: rencor.debug() } : {}),
         ...(idol && active ? { idol: idol.debug() } : {}),
         ...(forge && active ? { forge: forge.debug() } : {}),
@@ -3826,7 +3880,7 @@ export function expedition(
     reset,
     active: () => active,
     fraction:()=>!active?0:(phase+1-life/Math.max(1,max))/(final?3:1),
-    gap: () => active ? rencor ? rencor.gap() : idol ? idol.gap() : forge ? forge.gap() : censor ? censor.gap() : chameleon ? chameleon.gap() : watchmaker ? watchmaker.gap() : despair ? despair.gap() : accuser ? accuser.gap() : sembrador ? sembrador.gap() : mecha ? mecha.gap() : bear ? bear.gap() : deluge ? deluge.gap() : warden ? warden.gap() : glutton ? glutton.gap() : mole ? mole.gap() : sphinx ? sphinx.gap() : boss + " · " + life + " HP" + (final ? " · " + (phase + 1) + "/3" : "") : "",
+    gap: () => active ? foam ? foam.gap() : rencor ? rencor.gap() : idol ? idol.gap() : forge ? forge.gap() : censor ? censor.gap() : chameleon ? chameleon.gap() : watchmaker ? watchmaker.gap() : despair ? despair.gap() : accuser ? accuser.gap() : sembrador ? sembrador.gap() : mecha ? mecha.gap() : bear ? bear.gap() : deluge ? deluge.gap() : warden ? warden.gap() : glutton ? glutton.gap() : mole ? mole.gap() : sphinx ? sphinx.gap() : boss + " · " + life + " HP" + (final ? " · " + (phase + 1) + "/3" : "") : "",
     rate: () => (drift > 0 ? 0.72 : 1),
   };
 }

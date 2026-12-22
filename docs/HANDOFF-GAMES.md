@@ -241,5 +241,5 @@ The transferred games aventura, carrera, deletrea, frases, parejas, conecta, ban
 | columnas | bot-pass | 10/10 in 35s · Ten chambers and an Idol finale built on diagonal circuits, horizontal matches and buried-prism cascades · see the [finale review](REVIEW-A-GAMES-REPORT.md#columnas-de-gemas--el-pozo-del-ídolo) |
 | pildoras | bot-pass | 10/10 in 34s · Linked cures, split relays and an inverted final nucleus · see the [containment review](REVIEW-A-GAMES-REPORT.md#pastillas-y-virus--contención-del-rencor) |
 | gemas | bot-pass | 10/10 in 37s · Steerable called breakers, rival warnings and the Demas finale · see the [steering review](REVIEW-A-GAMES-REPORT.md#gemas--steerable-breakers-and-rival-cues) |
-| burbujas | bot-pass | 12/12 in 43s · Ten wells, trajectory rewards, touch cancellation and safe Leviathan hints · see the [review report](REVIEW-A-GAMES-REPORT.md#burbujas--safer-leviathan-approaches) |
+| burbujas | bot-pass | 12/12 in 41s · Wall-bank matches, moving tide gate and a rear roof return on the crown · see the [cannon review](REVIEW-A-GAMES-REPORT.md#burbujas-de-palabras--el-pozo-del-leviatán) |
 | comando | bot-pass | 7/7 in 72s · Ally warnings above, to either side and below the train · see the [grate review](REVIEW-A-GAMES-REPORT.md#comando--scout-warnings-below-the-train) |

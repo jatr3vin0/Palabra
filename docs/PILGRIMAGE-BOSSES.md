@@ -53,7 +53,7 @@ Bloques de Palabras | Torres de Moralidad | Arquitecto de Babel | Complete two s
 Columnas de Gemas | Pilares de Sal | Ídolo de la Codicia | Complete diagonal salt circuits → Seal horizontal press veins → Extract both crown prisms with two-wave chains | Earned prism shield, Super and teleport
 Pastillas y Virus | Hospital de Misericordia | Peste del Rencor | Cure linked drain pairs → Carry split halves into separated relays → Crack the core in Spanish color order, then cure from the inverted inlet | Earned ward shield, serum and slow fall
 Gemas Rompedoras | Minas de Demas | Demas el Avaro | Break ore and catch the shard → Move the ore cart along its track → Intercept bouncing ore |  Cut across on a diagonal
-Burbujas de Palabras | Pozos de Agua Viva | Leviatán de Espuma | Intercept the rebound → Intercept the orbit → Break the shell, catch both halves |  Bounce off the bottom
+Burbujas de Palabras | Pozos de Agua Viva | Leviatán de Espuma | Cut the banked foam anchors → Thread the moving tide gate → Match the moving crown from behind after a wall and roof return | Earned rescue shell, charged primer and ice
 Vigas y Barriles | Andamios del Castillo | Gigante Desesperación | Equip the named hammer and break two latches → Ride the clutch-powered lift and jump the broken catwalk → Unlock the captive and take three marked drops to the gate | Earned brace and quick footing
 Tuberías y Tortugas | Acueductos del Alivio | Guardián del Desagüe | Get beneath the pressure plate → Open three valves → Catch the shell along its deck banks | Open each latch from below before striking gold
 Comando Palabra | Fortín de la Opresión | Capitán Tirano | Use the cover switch and step out to shoot → Break the shield beneath the lift → Carry a charge to the far terminal | Cover 320 without taking a hit
@@ -83,7 +83,7 @@ Mesa de estrellas | Firmamento de la Promesa | Relojero de Vanidad | Charge the 
 
 ### Campaign variety check · 21 December
 
-Leviatán de Espuma has three attacks based on bubble physics. It banks shots off the walls, rotates a pressure ring with two open passages, and launches staggered upward volleys beside marked safe shafts. See the [well and collision checks](REVIEW-A-GAMES-REPORT.md#burbujas-de-palabras--ten-wells-and-the-foam-leviathan).
+Leviatán de Espuma keeps the player on the cannon. Returning banks, a rotating pressure ring and rising foam have visible routes and gaps. The player's shots must cut real clusters after a bank, an aperture crossing or a wall-and-roof return. See the [Leviathan cannon review](REVIEW-A-GAMES-REPORT.md#burbujas-de-palabras--el-pozo-del-leviatán).
 
 Demas el Avaro now runs a three-track mine train, drops paired counterweights, and closes a rockslide around an open lane. The target changes from a fracture to a cart and then a ricochet. See the [mine review](REVIEW-A-GAMES-REPORT.md#gemas-rompedoras--reflected-ore-and-the-demas-mine).
 
@@ -95,10 +95,6 @@ The campaign test checks all 55 routes and their ten standard levels. Each route
 
 ### Post-mission finale audit · 22 December
 
-The latest 550-level browser sweep still reached a shared objective sequence after the native mission in one game. Burbujas already has a native boss scene. The extra encounter also needs to carry the same movement, hazards and earned equipment through to the final win.
-
-| Game | Shared instruction recorded by the level-ten run |
-| --- | --- |
-| Burbujas de Palabras | Break the shell and catch both halves |
+The latest 550-level sweep reached 55 distinct level-ten opponents and 55 different final-phase objectives. Every level-ten encounter reached all three phases in both browser profiles. Burbujas was the final route in this check to carry its native controls and equipment through to the final win.
 
 The roster and collision samples establish that the assigned guardians differ in appearance and attack patterns. Review of actual play still has to establish how different each encounter feels, including at the slower settings.
