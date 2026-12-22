@@ -40,7 +40,8 @@ function load(path) {
 const { T } = (mods["../spoken"] = load("spoken"));
 let pictureLoaded = false;
 mods["../pictos"] = { pictogramReady: () => pictureLoaded };
-const { bellCards, belfryRoute } = (mods["./belfryRoutes"] = load("games/belfryRoutes"));
+const { belfryRoute } = (mods["./belfryRoutes"] = load("games/belfryRoutes"));
+const { wordCards } = (mods["./wordCards"] = load("games/wordCards"));
 const { chime } = load("games/belfry");
 function setup(level = 1, radio = true) {
   let count = 0;
@@ -121,7 +122,7 @@ test("word cards cache an English clue while a delayed sheet is unavailable", ()
   const surface = { setTransform: noop };
   global.document = { createElement: () => ({ getContext: () => surface }) };
   try {
-    const draw = bellCards({ item: (_ctx, _word, mode) => seen.push(mode) });
+    const draw = wordCards({ item: (_ctx, _word, mode) => seen.push(mode) });
     const target = { es: "casa", en: "house", emoji: "pic:1:1" };
     const g = { drawImage: noop };
     draw(g, target, "w2p", 355, 360, 72);

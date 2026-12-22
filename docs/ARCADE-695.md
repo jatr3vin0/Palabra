@@ -784,10 +784,10 @@ Level ten now carries the paddle rally into Mazo de las Obras. Break the named b
 | 320 | 1 | Core found | Front and rear docking absorb shots. Catching the named side recharges defenses. A wrong side repeats the checkpoint and the same word for one life. |
 | 320 | 2 | Core found | The narrow lock tests the launched pod against the symbol at launch. The touch driver aligns and opens the first gate in both browsers. |
 | 320 | 3 | Core found | A held shot announces count levels. Releasing at the required count yields a stronger piercing blast. The first tier was checked with a held touch and power fixture. |
-| 320 | 4 | Partial | Striped moving walls close during Espera. The safe rear lane and countdown lead into a narrowing passage with Arriba or Abajo cues. Tests cover both crushing and waiting. |
+| 320 | 4 | Partial | Ten yards now have their own shutter layouts, opening widths and timing. Striped walls close during Espera. The rear safe lane and countdown lead to the called Arriba or Abajo passage. Tests cover both crushing and waiting. |
 | 320 | 5 | Core found | Orbiting words intercept a projectile and disappear. The isolated fixture checks interception and removal. |
 | 320 | 6 | Core found | A crush strips equipment and respawns at the checkpoint. A single recovery pickup restores the last missile. Tested separately from Spanish loss. |
-| 320 | 7 | Core found | The moving core requires a matching rear pod launch. An isolated fixture tests both blocked and successful launches and the campaigns finish the fight. |
+| 320 | 7 | Core found | A rear pod launch still opens the native core. At the Iron Circle, launch through the named shutter, use both missile paths, then rear-launch into the moving iris and fire counted shots. The last step is flying through the extraction dock. |
 | 320 | 8 | Core found | Catch one of two labeled five-missile racks. Guiado tracks incoming shots or an open eye. Terrestre follows the moving floor and climbs the wall to recharge shields at vents. The radio and visible gate guide call the recommended kit. Taking the other type leaves a weaker loadout for that section. |
 
 ## Enjambre de Neón · `neon`

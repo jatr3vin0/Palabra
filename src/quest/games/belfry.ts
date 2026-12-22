@@ -1,4 +1,5 @@
-import { bellCards, belfryRoute, flightScenery } from "./belfryRoutes";
+import { belfryRoute, flightScenery } from "./belfryRoutes";
+import { wordCards } from "./wordCards";
 import { onInterrupt } from "./interrupt";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
@@ -36,7 +37,7 @@ export function chime(c: GameCtx, radio = false) {
     end = 29 + Math.floor(l / 3) * 2,
     full = 43 + 3 * l;
   const route = belfryRoute(l), scenery = flightScenery(l);
-  const card = bellCards(c);
+  const card = wordCards(c);
   const sparks: Spark[] = [],
     stars: Pt[] = [],
     mobs: Mob[] = [];

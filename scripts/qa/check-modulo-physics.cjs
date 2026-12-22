@@ -48,6 +48,8 @@ function load(path) {
   return out;
 }
 const { T } = (mods["../spoken"] = load("spoken"));
+mods["./relayYards"] = load("games/relayYards");
+mods["./wordCards"] = load("games/wordCards");
 const { passage } = load("games/relay");
 function setup(level = 1, radio = true) {
   let count = 0;
