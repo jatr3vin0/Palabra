@@ -6,7 +6,8 @@ const noop = () => {};
 const mods = {
   "./interrupt": { onInterrupt: () => noop },
   "./surge": { onSurge: (c, f) => (c.power = f) },
-  "./coach": { cue: noop },
+  "./coach": { cue: noop, secondsUntil: (c, courseSeconds) => courseSeconds / c.speed },
+  "./radio": { timedCue: (c, word, lead) => { if (lead() > 0) c.say(word); } },
   "./ravine": {},
   "./thumbs": { axes: (c) => c.pad },
   "./field": {

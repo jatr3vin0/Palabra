@@ -1,10 +1,11 @@
 import { horizon, tone } from "./horizons";
 import { onSurge } from "./surge";
-import { guided } from "./coach";
+import { guided, secondsUntil } from "./coach";
 import { T } from "../spoken";
 import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
 import { clamp } from "../draw";
 import { glass, slab, oval, line, ring, type G } from "./field";
+import { timedCue } from "./radio";
 export const carriles: GameDef = {
   id: "carriles",
   mechanic: "lane-runner",
@@ -24,6 +25,11 @@ type Obstacle = {
   z: number;
   lane: number;
 };
+function hazardWord(obstacle: Obstacle | undefined) {
+  if (obstacle?.kind === "branch") return T.canopyLow;
+  if (obstacle?.kind === "pit" || obstacle?.kind === "log") return T.canopyJump;
+}
+const hazardLead = 1.95;
 const span = 125,
   finish = span * 42 + 310;
 function label(
@@ -131,6 +137,8 @@ export function ravine(c: GameCtx, radio = false) {
     fork.lane = call.options[0] === call.target ? -1 : 1;
   }
   const speed = () => 91 + z * 0.006 + level * 1.2;
+  const approach = () => speed() * (turbo > 0 ? 1.14 : 1);
+  const timeTo = (obstacle: Obstacle) => (obstacle.z - z) / approach();
   function input(d: Dir) {
     if (c.over || stun) return;
     if (d === "left" || d === "right") {
@@ -277,13 +285,6 @@ export function ravine(c: GameCtx, radio = false) {
     closeFlash -= dt;
     turbo -= dt;
     magnet -= dt;
-    const event = track[next];
-    if (event && event.z - z < 117 && warned !== next && turns < 2 && radio) {
-      warned = next;
-      if (event.kind === "branch") c.say(T.canopyLow);
-      else if (event.kind === "pit" || event.kind === "log")
-        c.say(T.canopyJump);
-    }
     impact = Math.max(0, impact - dt);
     if (stun) {
       stun = Math.max(0, stun - dt);
@@ -293,6 +294,15 @@ export function ravine(c: GameCtx, radio = false) {
       }
       return;
     }
+    const event = track[next];
+    const word = hazardWord(event);
+    if (radio && word && warned !== next && timeTo(event) <= hazardLead) {
+      const slot = next;
+      warned = slot;
+      timedCue(c, word, () =>
+        !c.over && !stun && next === slot ? secondsUntil(c, timeTo(event)) : 0,
+      );
+    }
     pressure = Math.max(0, pressure - dt * 0.053);
     bend *= Math.exp(-dt * 1.8);
     if (beam() && beamEntry !== next) {
@@ -301,7 +311,7 @@ export function ravine(c: GameCtx, radio = false) {
     }
     const rate = beam() ? 2.7 : band() === 2 ? 4.4 : 5.7;
     lane += clamp(aim - lane, -dt * rate, dt * rate);
-    z += dt * speed() * (turbo > 0 ? 1.14 : 1);
+    z += dt * approach();
     route();
     jump = Math.max(0, jump - dt);
     slide = Math.max(0, slide - dt);
@@ -486,6 +496,18 @@ export function ravine(c: GameCtx, radio = false) {
       slab(g, 311, 317, 98, 16, "#3ccca3");
       oval(g, 360 + lane * 117, 324, 11, 12, overEdge ? "#ff5532" : "#ffdf62");
     }
+    const incoming = track[next], word = hazardWord(incoming);
+    if (radio && word && !stun) {
+      const remaining = timeTo(incoming);
+      if (remaining <= hazardLead) {
+        const ready = remaining <= 0.52;
+        const ink = ready ? "#7affda" : "#ffd68c";
+        slab(g, 213, 308, 294, 61, "#11213bee", 17);
+        label(g, (incoming.kind === "branch" ? "↓  " : "↑  ") + word, 360, 333, 34, ink);
+        slab(g, 236, 353, 248, 6, "#294567", 3);
+        slab(g, 236, 353, 248 * clamp(1 - remaining / hazardLead, 0, 1), 6, ink, 3);
+      }
+    }
     if (turbo > 0) {
       for (let i = 0; i < 14; i++) {
         const x = 27 + ((i * 73) % 666),
@@ -620,6 +642,9 @@ export function ravine(c: GameCtx, radio = false) {
       next,
       pressure,
       impact,
+      hazardWord: hazardWord(track[next]),
+      hazardTime: track[next] ? timeTo(track[next]) : 0,
+      spokenLead: track[next] ? secondsUntil(c, timeTo(track[next])) : 0,
     }),
   };
 }
