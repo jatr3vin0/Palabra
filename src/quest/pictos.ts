@@ -20,6 +20,10 @@ function sheet(s: number): HTMLImageElement | null {
   }
   return v && v.complete && v.naturalWidth > 0 ? v : null;
 }
+/** A cached canvas tile can be painted once its picture sheet has loaded. */
+export function pictogramReady(token: string): boolean {
+  return !isPic(token) || sheet(parse(token).s) !== null;
+}
 /** Draws a pictogram centred at (x, y), `size` px square. Draws nothing until its sheet has loaded (then appears on the next frame). */
 export function drawPic(g: CanvasRenderingContext2D, e: string, x: number, y: number, size: number): void {
   const { s, i } = parse(e), im = sheet(s);

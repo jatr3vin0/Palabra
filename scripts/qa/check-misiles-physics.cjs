@@ -38,7 +38,12 @@ function load(path) {
   return out;
 }
 const { T } = (mods["../spoken"] = load("spoken"));
+const { skylineRoute } = (mods["./skylineRoutes"] = load("games/skylineRoutes"));
 const { skyline } = load("games/skyline");
+const routes = Array.from({ length: 10 }, (_, i) => skylineRoute(i + 1));
+assert.equal(new Set(routes.map(route => route.start.join(","))).size, 10);
+assert.equal(new Set(routes.map(route => route.ends.join(","))).size, 10);
+assert.equal(new Set(routes.map(route => route.bonus)).size, 10);
 function setup(level = 1, radio = true) {
   let count = 0;
   const heard = [],
@@ -97,7 +102,33 @@ function test(name, fn) {
 test("red cue precedes three fragments",()=>{const {d,f,tick,heard}=setup();f.storm();tick(1);assert(heard.includes(T.powerRed)&&d().stars.length===1);tick(61);assert.equal(d().stars.length,3)})
 test("truck restores a round and takes a hit",()=>{const {d,f,tick}=setup();f.truck();tick(1);assert.equal(d().ammo[0],2);f.stop();tick(1);assert(d().stopped)})
 test("a smart comet evades the rim, then dies in the core",()=>{const {d,f,tick}=setup();f.smart();tick(1);assert(d().stars[0].x>360);f.field(360,410);tick(1);assert.equal(d().saved,1)})
-test("triple chain refunds ammo",()=>{const {d,f,tick,heard}=setup();f.chain();tick(1);assert(d().combo===3&&heard.includes(T.chainS)&&d().ammo[1]===3)})
+test("triple chain refunds ammo and pays the River ward's extra rounds",()=>{
+  const {d,f,tick,heard}=setup();
+  f.chain();tick(1);assert(d().combo===3&&heard.includes(T.chainS)&&d().ammo[1]===5);
+  const repair=setup(2);
+  repair.f.chain();repair.tick(1);assert.equal(repair.d().ammo[1],3);
+})
+test("all ten chain perks change the physical defense", () => {
+  const perks = [
+    [5, 2, 1, 0], [3, 2, 2, 0], [3, 2, 1, 21], [4, 3, 1, 0],
+    [3, 2, 2, 21], [5, 2, 1, 21], [5, 2, 2, 0], [5, 4, 1, 0],
+    [3, 2, 1, 34], [6, 3, 2, 21],
+  ];
+  for (const [index, expected] of perks.entries()) {
+    const { c, d, f, tick } = setup(index + 1);
+    d().cities.fill(1);
+    d().ammo.fill(2);
+    const labels = [];
+    c.fx.popup = (_x, _y, message) => labels.push(message);
+    f.chain();
+    tick(2);
+    const state = d(), cloud = state.fields[0];
+    const nominalRadius = Math.round(cloud.r / (0.1 + cloud.life * 3.8));
+    assert.deepEqual([state.ammo[1], state.ammo[0], state.cities[state.priority], nominalRadius - 110],
+      expected, routes[index].name);
+    assert.deepEqual(labels, [routes[index].bonus]);
+  }
+});
 test("cargo restores a district and survivors pay",()=>{const {d,f,tick,heard}=setup();f.plane();tick(1);assert.equal(d().cities[0],1);f.end();tick(230);assert(d().points>=900&&d().wave===2&&heard.includes(T.schoolS))})
 test("wrong base, then siege holds until orders and city survive",()=>{const {d,c,f,tick}=setup();f.choose(1);f.send({x:355,y:470});assert.equal(c.wrong,1);f.last();tick(3);assert(!c.win&&d().sent<d().count);c.progress=c.goal;f.end();tick(250);assert(c.win);const lost=setup();lost.f.last();lost.c.progress=lost.c.goal;lost.d().cities[lost.d().priority]=0;lost.tick(2);assert(lost.c.over&&!lost.c.win)})
 

@@ -775,7 +775,7 @@ Level ten now carries the paddle rally into Mazo de las Obras. Break the named b
 | 320 | 5 | Core found | A three-comet cloud announces the chain and refunds a round. Verified both. |
 | 320 | 6 | Core found | The plane displays the last correctly activated supply. Tested that cargo can revive a district. |
 | 320 | 7 | Core found | Surviving districts trigger the tally. Checked score, transition and district speech dispatch. |
-| 320 | 8 | Partial | The final wave adds four attacks, tighter clusters, flanking attacks and a marked objective. Tested failure on loss and reinforcements for unfinished orders. |
+| 320 | 8 | Partial | The fourth native wave still attacks a designated district with reinforcements and flanking volleys. Ten authored sky routes now change the approach lanes and chain rewards. The level-ten final adds three live defenses with falling split comets, a moving supply convoy and the furnace's battery-specific vents. |
 
 ## Nave con Módulo · `modulo`
 

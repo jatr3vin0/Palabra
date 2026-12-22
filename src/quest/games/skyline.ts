@@ -1,9 +1,10 @@
-import { horizon } from "./horizons";
+import { cityScenery, skylineRoute } from "./skylineRoutes";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import { T } from "../spoken";
 import type { GameCtx, GameDef, Pt, Dir, Round } from "../engine";
 import { clamp } from "../draw";
+import { pictogramReady } from "../pictos";
 import { glass, line, oval, ring, slab, retain, type G } from "./field";
 export const misiles: GameDef = {
   id: "misiles",
@@ -48,12 +49,7 @@ type Field = Pt & {
 const center = (i: number) => 120 + i * 240,
   ground = 816,
   base = 924;
-const patterns = [
-  [0, 1, 2, 2, 1, 0, 1, 2, 0],
-  [1, 2, 1, 0, 2, 0, 0, 1, 2],
-  [2, 1, 0, 1, 0, 2, 1, 2, 0],
-  [2, 0, 2, 0, 1, 0, 2, 1, 1],
-];
+const cityHealth = ["×", "◆", "◆ ◆"];
 function label(g: G, s: string, x: number, y: number, size = 26, col = "#fff") {
   g.textAlign = "center";
   g.textBaseline = "middle";
@@ -64,6 +60,7 @@ function label(g: G, s: string, x: number, y: number, size = 26, col = "#fff") {
 export function skyline(c: GameCtx, radio = false) {
   c.manualEnd = true;
   const level = (c as GameCtx & { level?: number }).level ?? 1;
+  const route = skylineRoute(level), scenery = cityScenery(level);
   const stars: Star[] = [],
     orbs: Orb[] = [],
     fields: Field[] = [],
@@ -95,9 +92,43 @@ export function skyline(c: GameCtx, radio = false) {
     tally = 0,
     perfect = true,
     stopped = false;
-  let retryIn = 0,
+  let payChain = false, extraRadius = 0,
+    retryIn = 0,
     siegeCue = 0,
     cargo: Round["target"] | undefined;
+  const cards: HTMLCanvasElement[] = [];
+  let painted: Round | undefined, paintedHint: boolean | undefined;
+  let cargoCard: HTMLCanvasElement | undefined, paintedCargo: Round["target"] | undefined;
+  function paintCard(tile: HTMLCanvasElement | undefined, word: Round["target"], mode: Round["mode"], size: number, lit: boolean) {
+    if (!tile) {
+      tile = document.createElement("canvas");
+      tile.width = 398;
+      tile.height = 204;
+    }
+    const g = tile.getContext("2d");
+    if (!g) return;
+    g.setTransform(2, 0, 0, 2, 0, 0);
+    g.clearRect(0, 0, 199, 102);
+    c.item(g, word, mode, 99.5, 51, size, { hl: +lit });
+    return tile;
+  }
+  function refreshCards() {
+    if (typeof document === "undefined") return;
+    if (call && (painted !== call || paintedHint !== c.hintOn) &&
+        (call.mode !== "w2p" || call.options.every(word => pictogramReady(word.emoji)))) {
+      painted = call;
+      paintedHint = c.hintOn;
+      for (let i = 0; i < call.options.length; i++) {
+        const word = call.options[i];
+        const tile = paintCard(cards[i], word, call.mode, 70, c.hintOn && word === call.target);
+        if (tile) cards[i] = tile;
+      }
+    }
+    if (cargo && cargo !== paintedCargo && pictogramReady(cargo.emoji)) {
+      paintedCargo = cargo;
+      cargoCard = paintCard(cargoCard, cargo, "w2p", 58, false);
+    }
+  }
   function supply() {
     call = undefined;
     if (!radio || c.progress >= c.goal) return;
@@ -122,6 +153,8 @@ export function skyline(c: GameCtx, radio = false) {
   function setup() {
     wave++;
     priority = (level + wave) % 3;
+    payChain = false;
+    extraRadius = 0;
     if (!cities[priority]) priority = cities.findIndex(Boolean);
     truck = -200;
     plane = 900;
@@ -161,6 +194,17 @@ export function skyline(c: GameCtx, radio = false) {
   // Ordinary resupplies cap at six. Keep any extra rounds earned by a word match.
   function refill(i: number, amount: number) {
     if (ammo[i] < 6) ammo[i] = Math.min(6, ammo[i] + amount);
+  }
+  function cityBonus() {
+    if (payChain) return;
+    payChain = true;
+    const bonus = route.gift;
+    if ([0, 5, 6, 9].includes(bonus)) refill(chosen, 2);
+    if ([3, 7, 9].includes(bonus)) for (let i = 0; i < 3; i++) if (cities[i]) refill(i, bonus === 7 ? 2 : 1);
+    if ([1, 4, 6, 9].includes(bonus) && cities[priority]) cities[priority] = 2;
+    if ([2, 4, 5, 8, 9].includes(bonus)) extraRadius = bonus === 8 ? 34 : 21;
+    c.fx.burst(center(chosen), base - 45, "#aaffdf", 37);
+    c.fx.popup(center(chosen), base - 90, route.bonus, "#d2ffe5");
   }
   function choose(i: number) {
     if (!ammo[i]) return;
@@ -215,6 +259,7 @@ export function skyline(c: GameCtx, radio = false) {
   }
   function update(dt: number) {
     if (c.over || c.lives <= 0) return;
+    refreshCards();
     dt *= c.speed;
     clock += dt;
     if (clear) {
@@ -270,12 +315,13 @@ export function skyline(c: GameCtx, radio = false) {
       again = true;
       supply();
     }
-    const pattern = patterns[(level + wave) % 4];
     if (age >= next && sent < count) {
-      const x = 62 + ((sent * 163 + wave * 271 + level * 49) % 602);
+      const scripted = route.start[(sent + 2 * (wave - 1)) % route.start.length];
+      const approach = 62 + ((sent * 163 + wave * 271 + level * 49) % 602);
+      const x = wave === 4 ? approach * .68 + scripted * .32 : scripted;
       const district =
         wave !== 4
-          ? pattern[sent % 9]
+          ? (route.ends[sent % 9] + wave - 1) % 3
           : sent % 5 === 3
             ? (priority + 1 + (Math.floor(sent / 5) % 2)) % 3
             : priority;
@@ -301,7 +347,7 @@ export function skyline(c: GameCtx, radio = false) {
     for (const f of fields) {
       f.life += dt;
       f.r =
-        (f.secondary ? 72 : f.station >= 0 ? 156 : 110) *
+        (f.secondary ? 72 : (f.station >= 0 ? 156 : 110) + extraRadius) *
         Math.min(1, 0.1 + f.life * 3.8, 1.82 - f.life * 1.55);
     }
     retain(fields, (f) => f.r > 0);
@@ -345,6 +391,7 @@ export function skyline(c: GameCtx, radio = false) {
             if (radio) c.say(T.chainS);
             refill(chosen, 1);
             f.life *= 0.6;
+            cityBonus();
           }
           combo = Math.max(combo, f.combo);
           saved++;
@@ -416,24 +463,7 @@ export function skyline(c: GameCtx, radio = false) {
     } else aim.y = clamp(aim.y + (d === "up" ? -50 : 50), 222, 926);
   }
   function draw(g: G) {
-    g.fillStyle = "#171631";
-    g.fillRect(0, 0, 720, 1000);
-    horizon(g, c);
-    for (let i = 0; i < 14; i++) {
-      g.fillStyle = "rgba(216,82,92," + i * 0.009 + ")";
-      g.fillRect(0, 258 + i * 42, 720, 614 - i * 42);
-    }
-    for (let j = 0; j < 113; j++)
-      oval(
-        g,
-        (j * 173) % 720,
-        220 + ((j * 47) % 540),
-        (j % 3) + 1,
-        (j % 3) + 1,
-        "#ffe9bc77",
-      );
-    oval(g, 568, 336, 69, 69, "#d6abb677");
-    oval(g, 550, 314, 64, 68, "#211936");
+    scenery(g);
     for (let j = 0; j < 3; j++) {
       const x = center(j);
       for (let i = 0; i < 7; i++) {
@@ -455,7 +485,7 @@ export function skyline(c: GameCtx, radio = false) {
       label(g, districts[j], x, 811, 21, j === priority ? "#ffe762" : "#fff");
       label(
         g,
-        ["×", "◆", "◆ ◆"][cities[j]],
+        cityHealth[cities[j]],
         x,
         847,
         22,
@@ -476,7 +506,8 @@ export function skyline(c: GameCtx, radio = false) {
       line(g, plane - 12, 344, plane + 14, 368, "#8eafe0", 10);
       line(g, plane - 12, 392, plane + 14, 368, "#8eafe0", 10);
       line(g, plane + 27, 368, plane + 42, 349, "#ffa85f", 8);
-      if (cargo) c.item(g, cargo, "w2p", plane, 318, 58);
+      if (cargoCard && paintedCargo === cargo) g.drawImage(cargoCard, plane - 99.5, 267, 199, 102);
+      else if (cargo) c.item(g, cargo, "w2p", plane, 318, 58);
       label(g, cargo ? cargo.es + " +" : "★", plane, 414, 19);
     }
     if (truck < 780) {
@@ -496,6 +527,7 @@ export function skyline(c: GameCtx, radio = false) {
       slab(g, 115, 258, (490 * sent) / count, 8, "#ff9663", 4);
     }
     label(g, districts[priority] + "   ★ " + points, 360, 236, 21);
+    if (age < 2.5) label(g, route.name, 360, 268, 20);
     for (const o of orbs) {
       line(g, o.ox, o.oy, o.x, o.y, "#70fbff88", 4);
       oval(g, o.x, o.y, 10, 10, "#aaffff");
@@ -522,8 +554,10 @@ export function skyline(c: GameCtx, radio = false) {
         114,
         !ammo[j] ? "#2b2544" : j === chosen ? "#196676" : "#33345c",
       );
-      const w = call?.options[pads.indexOf(j)];
-      if (w && call)
+      const option = pads.indexOf(j), w = call?.options[option];
+      const tile = cards[option];
+      if (w && tile && painted === call) g.drawImage(tile, x - 148.5, 868, 199, 102);
+      else if (w && call)
         c.item(g, w, call.mode, x - 49, 919, 70, {
           hl: +(c.hintOn && call.target === w),
         });
@@ -572,6 +606,7 @@ export function skyline(c: GameCtx, radio = false) {
       else send(p);
     },
     dbg: () => ({
+      route: route.name,
       wave,
       priority,
       count,
