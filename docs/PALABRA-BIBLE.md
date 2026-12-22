@@ -544,3 +544,5 @@ The mobile canvas reuses the existing projection when drawing sprites, the rewar
 Neón shows the curve of the current aim during a spoken order. Both wells use the same trace color, and the trace disappears when aim is released. See the [Neón aiming and level-seven review](REVIEW-A-GAMES-REPORT.md#neón-aiming-and-level-seven-follow-up).
 
 The four falling-piece games identify the power received on a correct match and show a distinct ribbon when the player earns the room reward. See the [puzzle charges and room rewards review](REVIEW-A-GAMES-REPORT.md#puzzle-charges-and-room-rewards) for the tested actions on all ten stages.
+
+Rotating the playfield now releases held controls through the same input cleanup used for pauses. A resize within the current orientation keeps the shared held controls. See the [rotation input review](REVIEW-A-GAMES-REPORT.md#held-input-during-rotation).

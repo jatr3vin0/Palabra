@@ -153,6 +153,18 @@ async function micScenario(level) {
   frame();
   check(hotMic?.aborted && misses(), "a newly queued narrator clip closes the capture");
 
+  await open();
+  mic();
+  await waitForQuiet();
+  mic();
+  const heldThroughRotation = capture.at(-1);
+  const sameSession = c;
+  await window.rotateMicFixture();
+  await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  check(heldThroughRotation?.aborted && misses() && __quest.session() === sameSession,
+    "rotation closes the capture without grading or restarting");
+  await window.rotateMicFixture();
+
   return failures;
 }
 
@@ -163,6 +175,10 @@ async function micScenario(level) {
     try {
       const bounds = process.env.WIDE ? { width: 844, height: 390 } : { width: 390, height: 844 };
       const p = await browser.newPage({ viewport: bounds, isMobile: true, hasTouch: true });
+      await p.exposeFunction("rotateMicFixture", async () => {
+        const { width, height } = p.viewportSize();
+        await p.setViewportSize({ width: height, height: width });
+      });
       const errors = [];
       p.on("pageerror", error => errors.push(error.message));
       await p.goto(process.env.URL || "http://127.0.0.1:8123/");
