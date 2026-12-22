@@ -44,6 +44,7 @@ function load(path) {
   return out;
 }
 const { T } = (mods["../spoken"] = load("spoken"));
+const { prismLedge, prismRoutes } = (mods["./prismRoutes"] = load("games/prismRoutes"));
 const { prism } = load("games/prism");
 function setup(level = 1, radio = true) {
   let count = 0;
@@ -207,7 +208,7 @@ test("a missed gem returns and the right one stops the water", () => {
   assert.equal(d().cache.target, w);
   f.claim(0);
   assert.equal(c.progress, 1);
-  assert.equal(d().frost, 6);
+  assert.equal(d().frost, prismRoutes[0].frost);
 });
 test("final summit holds for outstanding words", () => {
   const { f, d, tick, c } = setup();
@@ -344,4 +345,22 @@ test("both approaches to every raised ledge preserve the chosen crystal", () => 
           count++;
         }
   assert.equal(count, 280);
+});
+
+test("each of the ten route layouts applies its own frozen arc reach and tide drop", () => {
+  const routes = new Set();
+  for (const [index, route] of prismRoutes.entries()) {
+    const { s, d, tick } = setup(index + 1);
+    assert.equal(d().route, route.name);
+    const tide = d().sea;
+    s.fixture.claim(d().cache.options.indexOf(d().cache.target));
+    assert.equal(d().frost, route.frost);
+    assert.equal(d().sea, tide - route.release);
+    s.act();
+    tick(1);
+    assert.equal(Math.abs(d().arc.span), route.span);
+    routes.add(JSON.stringify(Array.from({ length: 4 }, (_, peak) =>
+      Array.from({ length: 7 }, (_, ledge) => prismLedge(route, peak + 1, ledge)))));
+  }
+  assert.equal(routes.size, 10);
 });

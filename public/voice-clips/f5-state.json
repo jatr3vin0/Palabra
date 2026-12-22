@@ -2,6 +2,24 @@
 "version": 1,
 "engine": "f5-spanish (jpgallegoar/F5-Spanish), reference voice scripts/voice-f5/ref_alex.wav",
 "clips": {
+"narrator/84cb9026dd85856b670da32be93732d9e1251b4c.mp3": {
+"text": "Naranja",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/851e4cb43623693e7ff610272d86cf8c0e4099f8.mp3": {
+"text": "Amarillo",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
+"narrator/71a821ce47c652da6e0662567af8a852823a3483.mp3": {
+"text": "Verde",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
 "narrator/cbeb819d71ce4f7321eaace7b94c12a14f623957.mp3": {
 "text": "Fuego",
 "status": "f5",

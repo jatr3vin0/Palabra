@@ -1,4 +1,5 @@
 import { onInterrupt } from "./interrupt";
+import { prismLedge, prismRoutes, prismScenery } from "./prismRoutes";
 import { horizon } from "./horizons";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
@@ -65,17 +66,13 @@ function text(
   g.font = "900 " + size + "px system-ui";
   g.fillText(t, x, y);
 }
-const routes = [
-  [0, -1, 1, -1, 0, 1, -1, 1, 0],
-  [0, 1, 0, -1, 1, -1, 0, 1, -1],
-  [0, -1, 1, 0, -1, 1, 0, -1, 1],
-  [0, 1, -1, 1, -1, 0, 1, -1, 0],
-];
 export function prism(c: GameCtx, radio = false) {
   c.manualEnd = true;
   const level = (c as GameCtx & { level?: number }).level ?? 1,
     tiers = 6 + Number(level >= 4) + Number(level >= 8),
     peaks = 4;
+  const route = prismRoutes[Math.min(prismRoutes.length - 1, Math.max(0, level - 1))];
+  const scenery = prismScenery(route, level);
   const hero = { x: 360, h: 0, v: 0, face: 1 };
   const land: Island[] = [],
     arcs: Arc[] = [],
@@ -225,11 +222,11 @@ export function prism(c: GameCtx, radio = false) {
     c.answer(ok, x, v, undefined, true);
     c.setPrompt({ es: w.es, en: w.en, emoji: w.emoji, say: w.es });
     if (ok) {
-      frost = 6;
-      sea -= 65;
+      frost = route.frost;
+      sea -= route.release;
       boosts++;
-      c.fx.burst(x, v, "#a6ffff", 36);
-      c.fx.popup(x, v - 64, "❄ 6 s", "#b8ffff");
+      c.fx.burst(x, v, "#a6ffff", 55);
+      c.fx.popup(x, v - 64, "HIELO " + route.frost + " s", "#b8ffff");
     } else {
       // Debounce the miss without blocking a deliberate retry. Leave time
       // to reach either crystal before the tide can debit another life.
@@ -439,13 +436,9 @@ export function prism(c: GameCtx, radio = false) {
     dwell = 0;
     if (radio) c.say(names[peak - 1]);
     land.length = crabs.length = 0;
-    const plan = routes[(level + peak) % routes.length];
     let h = 0;
     for (let i = 0; i <= tiers; i++) {
-      const side = plan[i],
-        w = 330 - ((level + peak + i) % 3) * 22;
-      const x = 360 + side * 159;
-      const bar = { left: i ? x - w / 2 : 45, right: i ? x + w / 2 : 675, h };
+      const bar = { ...prismLedge(route, peak, i), h };
       land.push(bar);
       if (i && (i === 2 || (i + peak) % 3 !== 0 || i === tiers))
         crabs.push({
@@ -455,7 +448,7 @@ export function prism(c: GameCtx, radio = false) {
           dead: false,
           guard: i === tiers,
         });
-      h += 194 + ((i * 3 + level + peak) % 5) * 6;
+      h += route.rise + ((i * 3 + level + peak) % 5) * 5;
     }
     frost = 0;
     warned = false;
@@ -507,7 +500,7 @@ export function prism(c: GameCtx, radio = false) {
       claim(shot);
       if (missed) return;
     }
-    const span = hero.face * (frost > 0 ? 336 : 282);
+    const span = hero.face * (frost > 0 ? route.span : 282);
     for (const a of arcs) if (a.h === hero.h && !a.sink) a.sink = 1;
     blink = Math.max(blink, 0.44);
     streak = time - lastCast < 1.75 ? streak + 1 : 1;
@@ -616,7 +609,7 @@ export function prism(c: GameCtx, radio = false) {
     if (frost <= 0 && !(missed && blink > 0.8))
       sea +=
         dt *
-        (52 +
+        (52 + route.tide +
           level * 2.3 +
           peak * 4 +
           Math.min(38, Math.max(0, dwell - 3) * 7));
@@ -841,7 +834,8 @@ export function prism(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = ["#152e59", "#452b55", "#183f51", "#413668"][peak - 1];
     g.fillRect(0, 0, 720, 1000);
-    horizon(g, c);
+    if (scenery) g.drawImage(scenery, 0, 0);
+    else horizon(g, c);
     oval(g, 565, 315, 82, 82, "#ffce8a");
     for (let i = 0; i < 18; i++) {
       const x = (i * 277) % 720,
@@ -1036,6 +1030,7 @@ export function prism(c: GameCtx, radio = false) {
     );
     for (const a of arcs)
       if (!a.sink) text(g, words[a.ink], a.x + a.span * 0.5, y(a.h) - 125, 20);
+    text(g, route.name, 360, 259, 20, route.glow);
     drawJewel(g);
     if (frost > 0) text(g, "❄ " + Math.ceil(frost), 620, 255, 28, "#8dfffc");
     else if (radio && warned) text(g, T.prismFlood, 360, 298, 25, "#ffde74");
@@ -1128,6 +1123,7 @@ export function prism(c: GameCtx, radio = false) {
       c.assisted = true;
     },
     act: () => cast(),
+    prismKit: () => ({ freeze: Math.max(0, frost), streak, spring: treasure === 3 || shortcut }),
     dir: input,
     down(p: Pt) {
       if (p.y < 875 && bonus > 0) {
@@ -1208,6 +1204,7 @@ export function prism(c: GameCtx, radio = false) {
       boosts,
       cache,
       frost,
+      route: route.name,
       shelf,
     }),
   };

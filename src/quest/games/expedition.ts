@@ -18,6 +18,7 @@ import { abyssOrders, abyssWorm, type WellLoadout } from "./abyssWorm";
 import { gardenOrders, guiltGarden, type GardenKit } from "./guiltGarden";
 import { envyJoust, joustOrders, type JoustKit } from "./envyJoust";
 import { sphinxPeak, sphinxOrders, type SphinxKit } from "./sphinxPeak";
+import { deluge as makeDeluge, delugeOrders, type PrismKit } from "./deluge";
 import { pearlWarden, pearlOrders, type LagoonKit } from "./pearlWarden";
 import { gluttonKitchen, gluttonOrders, type KitchenKit } from "./gluttonKitchen";
 import { moleTunnels, moleOrders, type TunnelKit } from "./moleTunnels";
@@ -204,6 +205,8 @@ export function expedition(
   let joustKit: (() => JoustKit) | undefined;
   const sphinx = final && id === "piramide" ? sphinxPeak(c) : undefined;
   let sphinxKit: (() => SphinxKit) | undefined;
+  const deluge = final && id === "arcoiris" ? makeDeluge(c) : undefined;
+  let prismKit: (() => PrismKit) | undefined;
   const warden = final && id === "pompas" ? pearlWarden(c) : undefined;
   let lagoonKit: (() => LagoonKit) | undefined;
   const glutton = final && id === "hamburguesa" ? gluttonKitchen(c) : undefined;
@@ -212,7 +215,7 @@ export function expedition(
   let tunnelKit: (() => TunnelKit) | undefined;
   const visit = journey(id, route, level),
     { area: biome, gift, moves, boss, place, bonus: regionBonus, power } = visit;
-  const bonus = warden ? "Moon armor and rapid bubbles" : glutton ? "Pepper and shield reserve" : mole ? "Helmet and hose reserve" : sphinx ? "Escape disc reserve" : joust ? "Perch armor reserve" : guilt ? "Garden armor reserve" : abyss ? "Rim shield reserve" : raptor ? "Rescue reserve" : dragon ? "Starting shield" : iron ? "Module shield reserve" : owl ? "Hull reserve" : queen ? "Extra pulse reserve" : comet ? "Emergency jump reserve" : brimstone ? "District reserve" : eye ? "Observatory armor" : jaguar ? "Harness armor" : aguijon ? "Extra wing armor" : sortie ? "Extra wing armor" : circuit ? "Longer nitro" : knot ? "Wider ferry landings" : glide ? "Wider flight windows" : nightChase ? "Longer reversal" : climb ? "Wider stomp window" : twins ? "Reflect one strike" : raid ? "Wider shell" : court ? "Wide paddle" : swamp ? "Crossing rope" : snake ? "Longer antidote slow" : press ? "Slower press stroke" : jail ? "Slower patrol and beam" : organ ? "Longer echo window" : toad ? "Wider landing window" : goat ? "Wider mountain ledges" : race ? "Forgiving obstacle timing" : sling ? "Wider stone impacts" : regionBonus;
+  const bonus = deluge ? "Spring jump and frozen tide" : warden ? "Moon armor and rapid bubbles" : glutton ? "Pepper and shield reserve" : mole ? "Helmet and hose reserve" : sphinx ? "Escape disc reserve" : joust ? "Perch armor reserve" : guilt ? "Garden armor reserve" : abyss ? "Rim shield reserve" : raptor ? "Rescue reserve" : dragon ? "Starting shield" : iron ? "Module shield reserve" : owl ? "Hull reserve" : queen ? "Extra pulse reserve" : comet ? "Emergency jump reserve" : brimstone ? "District reserve" : eye ? "Observatory armor" : jaguar ? "Harness armor" : aguijon ? "Extra wing armor" : sortie ? "Extra wing armor" : circuit ? "Longer nitro" : knot ? "Wider ferry landings" : glide ? "Wider flight windows" : nightChase ? "Longer reversal" : climb ? "Wider stomp window" : twins ? "Reflect one strike" : raid ? "Wider shell" : court ? "Wide paddle" : swamp ? "Crossing rope" : snake ? "Longer antidote slow" : press ? "Slower press stroke" : jail ? "Slower patrol and beam" : organ ? "Longer echo window" : toad ? "Wider landing window" : goat ? "Wider mountain ledges" : race ? "Forgiving obstacle timing" : sling ? "Wider stone impacts" : regionBonus;
   const seed = 937 * route + position * 239,
     crown = route % 5;
   const colors = palette(route, biome),
@@ -225,7 +228,7 @@ export function expedition(
   const drawBoss = effigy(visit, sky, ink, nightColor);
   const attack = assault(visit);
   const light = lantern(id, level);
-  const mastery = final && !court && !swamp && !snake && !press && !jail && !organ && !toad && !goat && !race && !sling && !climb && !nightChase && !glide && !knot && !circuit && !sortie && !aguijon && !jaguar && !eye && !brimstone && !comet && !queen && !owl && !iron && !dragon && !raptor && !abyss && !guilt && !joust && !sphinx && !mole && !glutton && !warden ? trial(id) : null;
+  const mastery = final && !court && !swamp && !snake && !press && !jail && !organ && !toad && !goat && !race && !sling && !climb && !nightChase && !glide && !knot && !circuit && !sortie && !aguijon && !jaguar && !eye && !brimstone && !comet && !queen && !owl && !iron && !dragon && !raptor && !abyss && !guilt && !joust && !sphinx && !mole && !glutton && !warden && !deluge ? trial(id) : null;
   const skill = mastery ? "+1 damage  ·  " + mastery.tip : "";
   let critical = 0,
     criticalHits = 0;
@@ -270,7 +273,7 @@ export function expedition(
     fragment = 0,
     portal = 0,
     latch = false;
-  const instruction = () => warden ? pearlOrders[phase] : glutton ? gluttonOrders[phase] : mole ? moleOrders[phase] : sphinx ? sphinxOrders[phase] : joust ? joustOrders[phase] : guilt ? gardenOrders[phase] : abyss ? abyssOrders[phase] : raptor ? patrolOrders[phase] : dragon ? dragonOrders[phase] : iron ? ironOrders[phase] : owl ? owlOrders[phase] : queen ? queenOrders[phase] : comet ? cometOrders[phase] : brimstone ? brimstoneOrders[phase] : eye ? observatoryOrders[phase] : jaguar ? jaguarOrders[phase] : aguijon ? aguijonOrders[phase] : sortie ? albatrosOrders[phase] : circuit ? aurigaOrders[phase] : knot ? knotOrders[phase] : glide ? gavilanOrders[phase] : nightChase ? nightOrders[phase] : climb ? apolionOrders[phase] : sling ? slingOrders[phase] : race ? rivalOrders[phase] : goat ? goatOrders[phase] : toad ? toadOrders[phase] : organ ? organOrders[phase] : jail ? jailOrders[phase] : press ? pressOrders[phase] : snake ? serpentOrders[phase] : swamp ? swampOrders[phase] : court ? hammerOrders[phase] : raid ? ramOrders[phase] : trade ? merchantOrders[phase] : twins ? twinsOrders[phase] : web ? weaverOrders[phase] : mine ? oreOrders[phase] : sewer ? drainOrders[phase] : fort ? tyrantOrders[phase] : archive ? scribeOrders[phase] : tower ? messengerOrders[phase] : actions[kind];
+  const instruction = () => deluge ? delugeOrders[phase] : warden ? pearlOrders[phase] : glutton ? gluttonOrders[phase] : mole ? moleOrders[phase] : sphinx ? sphinxOrders[phase] : joust ? joustOrders[phase] : guilt ? gardenOrders[phase] : abyss ? abyssOrders[phase] : raptor ? patrolOrders[phase] : dragon ? dragonOrders[phase] : iron ? ironOrders[phase] : owl ? owlOrders[phase] : queen ? queenOrders[phase] : comet ? cometOrders[phase] : brimstone ? brimstoneOrders[phase] : eye ? observatoryOrders[phase] : jaguar ? jaguarOrders[phase] : aguijon ? aguijonOrders[phase] : sortie ? albatrosOrders[phase] : circuit ? aurigaOrders[phase] : knot ? knotOrders[phase] : glide ? gavilanOrders[phase] : nightChase ? nightOrders[phase] : climb ? apolionOrders[phase] : sling ? slingOrders[phase] : race ? rivalOrders[phase] : goat ? goatOrders[phase] : toad ? toadOrders[phase] : organ ? organOrders[phase] : jail ? jailOrders[phase] : press ? pressOrders[phase] : snake ? serpentOrders[phase] : swamp ? swampOrders[phase] : court ? hammerOrders[phase] : raid ? ramOrders[phase] : trade ? merchantOrders[phase] : twins ? twinsOrders[phase] : web ? weaverOrders[phase] : mine ? oreOrders[phase] : sewer ? drainOrders[phase] : fort ? tyrantOrders[phase] : archive ? scribeOrders[phase] : tower ? messengerOrders[phase] : actions[kind];
   const needsLatch = () => ((sewer || fort) && phase === 0 || tower && phase === 2) && !latch;
   const underPlate = () => Math.min(891, v + 89);
   const switchX = () => ox + (ox < 360 ? -97 : 97);
@@ -349,7 +352,7 @@ export function expedition(
     mastery?.reset(x, y);
     max = life = final ? (phase === 2 ? 5 : 3) : 2 + Math.floor(level / 4);
     if (court || swamp || snake || press || jail || organ || toad || goat || race || sling) max = life = phase === 2 ? 3 : 2;
-    if (climb || nightChase || glide || knot || circuit || sortie || aguijon || jaguar || eye || brimstone || comet || queen || owl || iron || dragon || raptor || abyss || guilt || joust || sphinx || mole || glutton || warden) max = life = 1;
+    if (climb || nightChase || glide || knot || circuit || sortie || aguijon || jaguar || eye || brimstone || comet || queen || owl || iron || dragon || raptor || abyss || guilt || joust || sphinx || mole || glutton || warden || deluge) max = life = 1;
     age = clock = hold = 0;
     miss = 0;
     flash = phase === 0 ? 1.3 : 0.94;
@@ -390,6 +393,7 @@ export function expedition(
     guilt?.reset(phase, index, earned);
     joust?.reset(phase, index, earned);
     sphinx?.reset(phase, index, earned);
+    deluge?.reset(phase, index, earned);
     warden?.reset(phase, index, earned);
     glutton?.reset(phase, index, earned);
     mole?.reset(phase, index, earned);
@@ -436,6 +440,7 @@ export function expedition(
     guilt?.carry(gardenKit?.());
     joust?.carry(joustKit?.());
     sphinx?.carry(sphinxKit?.());
+    deluge?.carry(prismKit?.());
     warden?.carry(lagoonKit?.());
     glutton?.carry(kitchenKit?.());
     mole?.carry(tunnelKit?.());
@@ -509,7 +514,7 @@ export function expedition(
       c.sfx("win");
     }
     mastery?.reset(x, y);
-    const multi = !court && !swamp && !snake && !press && !jail && !organ && !toad && !goat && !race && !sling && !climb && !nightChase && !glide && !knot && !circuit && !sortie && !aguijon && !jaguar && !eye && !brimstone && !comet && !queen && !owl && !iron && !dragon && !raptor && !abyss && !guilt && !joust && !sphinx && !mole && !glutton && !warden && (
+    const multi = !court && !swamp && !snake && !press && !jail && !organ && !toad && !goat && !race && !sling && !climb && !nightChase && !glide && !knot && !circuit && !sortie && !aguijon && !jaguar && !eye && !brimstone && !comet && !queen && !owl && !iron && !dragon && !raptor && !abyss && !guilt && !joust && !sphinx && !mole && !glutton && !warden && !deluge && (
       (trait(5) && combo % 3 === 0) ||
       (trait(10) && life === max) ||
       (earned &&
@@ -553,6 +558,41 @@ export function expedition(
       if (!hit) {
         circuit?.reward();
         finish(true);
+      }
+      return;
+    }
+    if (deluge) {
+      flash = Math.max(0, flash - dt);
+      if (flash) return;
+      if (deluge.takeCall()) {
+        const token = deluge.version();
+        (c.say as (line: string, played: () => void, valid: () => boolean, started: () => void,
+          pace?: number, unavailable?: () => void) => void)(
+          deluge.word(), () => {}, () => deluge.version() === token && !c.over && !done,
+          () => deluge.acknowledge(token), undefined, () => deluge.caption(token),
+        );
+      }
+      const result = deluge.step(dt), at = deluge.mark();
+      if (result === "strike") {
+        u = bx = at.x;
+        v = by = at.y;
+        impact();
+      } else if (result === "hurt" || result === "wrong") {
+        x = at.x;
+        y = at.y;
+        c.fx.burst(x, y, "#ff9d9e", 73);
+        c.fx.popup(x, y - 65, result === "wrong" ? "ANSWER  ·  " + deluge.word() : "FLOOD IMPACT", "#ffdedb");
+        if (result === "wrong") shock = 0;
+        damage(result === "wrong");
+      } else if (result !== "none") {
+        const heavy = result === "break" || result === "freeze";
+        const blocked = result === "miss";
+        c.fx.burst(at.x, at.y, blocked ? "#dc98ae" : "#a6fff2", heavy ? 67 : 36);
+        if (heavy) c.fx.burst(at.x, at.y, "#ffe9b1", 31);
+        const message = result === "break" ? "SLUICE BROKEN" : result === "freeze" ? "TIDE FROZEN"
+          : blocked ? "SHUTTER CLOSED" : "SHIELD USED";
+        c.fx.popup(at.x, at.y - 54, message, blocked ? "#ffe8da" : "#f9f5c5");
+        c.sfx(heavy ? "good" : "flip");
       }
       return;
     }
@@ -2181,6 +2221,11 @@ export function expedition(
       g.restore();
       return;
     }
+    if (deluge) {
+      deluge.paint(g, phaseTitles[phase], flash > 0, done, reduced);
+      g.restore();
+      return;
+    }
     if (warden) {
       warden.paint(g, phaseTitles[phase], flash > 0, done, reduced);
       g.restore();
@@ -2714,6 +2759,7 @@ export function expedition(
   }
   function bind(scene: Scene) {
     const { down, up, move, act, dir, solve, hint, destroy, dbg } = scene;
+    if (deluge) prismKit = (scene as Scene & { prismKit?: () => PrismKit }).prismKit;
     if (warden) lagoonKit = (scene as Scene & { lagoonKit?: () => LagoonKit }).lagoonKit;
     if (glutton) kitchenKit = (scene as Scene & { kitchenKit?: () => KitchenKit }).kitchenKit;
     if (mole) tunnelKit = (scene as Scene & { tunnelKit?: () => TunnelKit }).tunnelKit;
@@ -2724,6 +2770,7 @@ export function expedition(
     if (raptor) valleyKit = (scene as Scene & { valleyKit?: () => ValleyLoadout }).valleyKit;
     if (dragon) capsuleKit = (scene as Scene & { capsuleKit?: () => CapsuleLoadout }).capsuleKit;
     if (owl) bellPair = () => !!(dbg?.call(scene) as { duo?: boolean } | undefined)?.duo;
+    const stopDeluge = deluge?.listen((c as Session).engine?.canvas, () => active && !flash && !done && !c.over);
     const stopWarden = warden?.listen((c as Session).engine?.canvas, () => active && !flash && !done && !c.over);
     const stopGlutton = glutton?.listen((c as Session).engine?.canvas, () => active && !flash && !done && !c.over);
     const stopMole = mole?.listen((c as Session).engine?.canvas, () => active && !flash && !done && !c.over);
@@ -2733,8 +2780,8 @@ export function expedition(
     const stopOwl = owl?.listen((c as Session).engine?.canvas, () => active && !flash && !done && !c.over);
     const disposeComet = comet?.listen((c as Session).engine?.canvas);
     const queenInputs = queen?.listen((c as Session).engine?.canvas, () => active && !flash && !done && !c.over);
-    if (organ || toad || goat || race || sling || climb || nightChase || knot || circuit || sortie || aguijon || jaguar || eye || brimstone || comet || queen || owl || iron || dragon || raptor || abyss || guilt || joust || mole || glutton || warden) {
-      const dispose = onInterrupt(organ?.cancel ?? toad?.cancel ?? goat?.cancel ?? race?.cancel ?? sling?.cancel ?? climb?.cancel ?? nightChase?.cancel ?? knot?.cancel ?? circuit?.cancel ?? sortie?.cancel ?? aguijon?.cancel ?? jaguar?.cancel ?? eye?.cancel ?? comet?.cancel ?? queenInputs?.cancel ?? owl?.stop ?? iron?.cancel ?? dragon?.cancel ?? raptor?.cancel ?? abyss?.cancel ?? guilt?.cancel ?? joust?.cancel ?? mole?.cancel ?? glutton?.cancel ?? warden?.cancel ?? (() => {}));
+    if (organ || toad || goat || race || sling || climb || nightChase || knot || circuit || sortie || aguijon || jaguar || eye || brimstone || comet || queen || owl || iron || dragon || raptor || abyss || guilt || joust || mole || glutton || warden || deluge) {
+      const dispose = onInterrupt(organ?.cancel ?? toad?.cancel ?? goat?.cancel ?? race?.cancel ?? sling?.cancel ?? climb?.cancel ?? nightChase?.cancel ?? knot?.cancel ?? circuit?.cancel ?? sortie?.cancel ?? aguijon?.cancel ?? jaguar?.cancel ?? eye?.cancel ?? comet?.cancel ?? queenInputs?.cancel ?? owl?.stop ?? iron?.cancel ?? dragon?.cancel ?? raptor?.cancel ?? abyss?.cancel ?? guilt?.cancel ?? joust?.cancel ?? mole?.cancel ?? glutton?.cancel ?? warden?.cancel ?? deluge?.cancel ?? (() => {}));
       const fireKey = (event: KeyboardEvent) => {
         if (!active || flash || done || c.over || event.repeat || event.metaKey || event.ctrlKey || event.altKey) return;
         if (sortie && event.code === "KeyF") sortie.toggle();
@@ -2764,6 +2811,7 @@ export function expedition(
         stopAbyss?.();
         stopGarden?.();
         stopJoust?.();
+        stopDeluge?.();
         stopWarden?.();
         stopGlutton?.();
         stopMole?.();
@@ -2798,6 +2846,7 @@ export function expedition(
       else if (abyss) { if (!flash && !done) abyss.down(p); }
       else if (joust) { if (!flash && !done) joust.down(p); }
       else if (sphinx) { if (!flash && !done) sphinx.down(p); }
+      else if (deluge) { if (!flash && !done) deluge.down(p); }
       else if (warden) { if (!flash && !done) warden.down(p); }
       else if (glutton) { if (!flash && !done) glutton.down(p); }
       else if (mole) { if (!flash && !done) mole.down(p); }
@@ -2877,6 +2926,7 @@ export function expedition(
       else if (abyss && !flash && !done) abyss.up();
       else if (guilt && !flash && !done) guilt.up();
       else if (joust && !flash && !done) joust.up();
+      else if (deluge && !flash && !done) deluge.up();
       else if (warden && !flash && !done) warden.up();
       else if (glutton && !flash && !done) glutton.up();
       else if (mole && !flash && !done) mole.up();
@@ -2908,6 +2958,7 @@ export function expedition(
       else if (abyss && !flash && !done) abyss.dir(d);
       else if (joust && !flash && !done) joust.dir(d);
       else if (sphinx && !flash && !done) sphinx.dir(d);
+      else if (deluge && !flash && !done) deluge.dir(d);
       else if (warden && !flash && !done) warden.dir(d);
       else if (glutton && !flash && !done) glutton.dir(d);
       else if (mole && !flash && !done) mole.dir(d);
@@ -2940,6 +2991,7 @@ export function expedition(
       else if (active && guilt && !flash && !done) guilt.act();
       else if (active && joust && !flash && !done) joust.act();
       else if (active && sphinx && !flash && !done) sphinx.act();
+      else if (active && deluge && !flash && !done) deluge.act();
       else if (active && warden && !flash && !done) warden.act();
       else if (active && glutton && !flash && !done) glutton.act();
       else if (active && mole && !flash && !done) mole.act();
@@ -2975,6 +3027,7 @@ export function expedition(
       else if (active && guilt && !flash && !done) guilt.hint();
       else if (active && joust && !flash && !done) joust.hint();
       else if (active && sphinx && !flash && !done) sphinx.hint();
+      else if (active && deluge && !flash && !done) deluge.hint();
       else if (active && warden && !flash && !done) warden.hint();
       else if (active && glutton && !flash && !done) glutton.hint();
       else if (active && mole && !flash && !done) mole.hint();
@@ -3045,6 +3098,7 @@ export function expedition(
       if (guilt) { if (!flash && !done) guilt.guide(); return; }
       if (joust) { if (!flash && !done) joust.guide(); return; }
       if (sphinx) { if (!flash && !done) sphinx.guide(); return; }
+      if (deluge) { if (!flash && !done) deluge.guide(); return; }
       if (warden) { if (!flash && !done) warden.guide(); return; }
       if (glutton) { if (!flash && !done) glutton.guide(); return; }
       if (mole) { if (!flash && !done) mole.guide(); return; }
@@ -3108,6 +3162,7 @@ export function expedition(
         ...(guilt && active ? { garden: guilt.debug() } : {}),
         ...(joust && active ? { joust: joust.debug() } : {}),
         ...(sphinx && active ? { sphinx: sphinx.debug() } : {}),
+        ...(deluge && active ? { deluge: deluge.debug() } : {}),
         ...(warden && active ? { warden: warden.debug() } : {}),
         ...(glutton && active ? { glutton: glutton.debug() } : {}),
         ...(mole && active ? { mole: mole.debug() } : {}),
@@ -3189,11 +3244,11 @@ export function expedition(
     tick,
     paint,
     gain,
-    remember: twins?.remember ?? trade?.remember ?? raid?.remember ?? court?.remember ?? swamp?.remember ?? snake?.remember ?? press?.remember ?? jail?.remember ?? organ?.remember ?? toad?.remember ?? goat?.remember ?? race?.remember ?? sling?.remember ?? climb?.remember ?? nightChase?.remember ?? glide?.remember ?? knot?.remember ?? circuit?.remember ?? sortie?.remember ?? aguijon?.remember ?? jaguar?.remember ?? eye?.remember ?? brimstone?.remember ?? comet?.remember ?? queen?.remember ?? owl?.remember ?? iron?.remember ?? dragon?.remember ?? raptor?.remember ?? abyss?.remember ?? guilt?.remember ?? joust?.remember ?? sphinx?.remember ?? mole?.remember ?? glutton?.remember ?? warden?.remember,
+    remember: twins?.remember ?? trade?.remember ?? raid?.remember ?? court?.remember ?? swamp?.remember ?? snake?.remember ?? press?.remember ?? jail?.remember ?? organ?.remember ?? toad?.remember ?? goat?.remember ?? race?.remember ?? sling?.remember ?? climb?.remember ?? nightChase?.remember ?? glide?.remember ?? knot?.remember ?? circuit?.remember ?? sortie?.remember ?? aguijon?.remember ?? jaguar?.remember ?? eye?.remember ?? brimstone?.remember ?? comet?.remember ?? queen?.remember ?? owl?.remember ?? iron?.remember ?? dragon?.remember ?? raptor?.remember ?? abyss?.remember ?? guilt?.remember ?? joust?.remember ?? sphinx?.remember ?? mole?.remember ?? glutton?.remember ?? warden?.remember ?? deluge?.remember,
     reset,
     active: () => active,
     fraction:()=>!active?0:(phase+1-life/Math.max(1,max))/(final?3:1),
-    gap: () => active ? warden ? warden.gap() : glutton ? glutton.gap() : mole ? mole.gap() : sphinx ? sphinx.gap() : boss + " · " + life + " HP" + (final ? " · " + (phase + 1) + "/3" : "") : "",
+    gap: () => active ? deluge ? deluge.gap() : warden ? warden.gap() : glutton ? glutton.gap() : mole ? mole.gap() : sphinx ? sphinx.gap() : boss + " · " + life + " HP" + (final ? " · " + (phase + 1) + "/3" : "") : "",
     rate: () => (drift > 0 ? 0.72 : 1),
   };
 }

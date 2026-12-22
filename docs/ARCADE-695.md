@@ -36,6 +36,8 @@ Every solved span now opens a full-screen crossing. The pilgrim jumps between wa
 
 ## Puentes de luz · `arcoiris`
 
+Ten routes have authored ledge plans, named landmarks and separate freeze, tide and arc-span values. Diluvio de la Duda keeps the moving tide and bridge traversal. A called gem freezes the actual flood, a dropped powered arc hits the moving sluice, and the player physically climbs to the summit after the last gate.
+
 | Batch | Item | Initial finding | Current behavior and limits |
 | --- | --- | --- | --- |
 | 320 | 1 | Core found | Collapsing a live bridge of the requested color drops a bouncing jewel. Move under it before it sinks or expires. Catching the jewel pays a coin and freezes the tide. Wrong-color arcs pay 25 points without creating a jewel. |

@@ -551,7 +551,7 @@ export function guided<S extends PanelScene>(
   c.finish = (won) => {
     if (!c.over && !world.active()) {
       if (won) {
-        if (id === "selva" || id === "zona" || id === "misiles" || id === "meteoros" || id === "neon" || id === "campanas" || id === "modulo" || id === "capsulas" || id === "defensor" || id === "tunel" || id === "ciempies" || id === "justa" || id === "piramide" || id === "excava" || id === "hamburguesa" || (id === "pompas" && (c as Partial<Session>).level === 10)) radio.clearPending();
+        if (id === "selva" || id === "zona" || id === "misiles" || id === "meteoros" || id === "neon" || id === "campanas" || id === "modulo" || id === "capsulas" || id === "defensor" || id === "tunel" || id === "ciempies" || id === "justa" || id === "piramide" || id === "excava" || id === "hamburguesa" || ((id === "pompas" || id === "arcoiris") && (c as Partial<Session>).level === 10)) radio.clearPending();
         world.begin();
       } else {run.failed=true;finish.call(c, false);}
     }

@@ -502,3 +502,5 @@ Galerías de ámbar now explains how to dig to a named supply and recover from a
 Cocina a contrarreloj keeps its ladders, food layers, and earned pepper through Glotón del Banquete. Match the called ingredient, crush the Glutton under a falling stack, serve a named order at the oven, and return with the final plate through marked steam lanes. See the [Glutton finale review](REVIEW-A-GAMES-REPORT.md#cocina-a-contrarreloj--glotón-del-banquete).
 
 Pompas de luna runs through ten distinct lagoon routes. Carcelera de Nácar uses the same platforming and bubble capture across all three phases. Burst the named captive through a pearl opening, ride La luna to the upper chains, and race the tide to the exit. See the [Pearl Warden review](REVIEW-A-GAMES-REPORT.md#pompas-de-luna--carcelera-de-nácar).
+
+Puentes de luz has ten authored cliff routes. The Diluvio de la Duda finale carries the native spring and bridge controls into a scrolling climb. A named gem freezes the tide, a charged falling arc breaks a sluice, and the pilgrim must outrun the remaining flood to reach the summit. See the [Deluge finale review](REVIEW-A-GAMES-REPORT.md#puentes-de-luz--diluvio-de-la-duda).

@@ -199,7 +199,7 @@ The transferred games aventura, carrera, deletrea, frases, parejas, conecta, ban
 | excava | bot-pass | 3/3 in 50s · Ten tunnel approaches, named supplies, falling armor breaker, aligned pump and lift rescue |
 | hamburguesa | bot-pass | 3/3 in 62s · Twenty shifts, falling stack finale, steam lanes and oven-to-door delivery |
 | pompas | bot-pass | 3/3 in 56s · Ten lagoon routes, captive volleys, moon lifts, pearl shutters and tide escape |
-| arcoiris | bot-pass | 3/3 in 59s · Gem targeting, waterfall walk, summit recovery, 60 clean campaigns |
+| arcoiris | bot-pass | 3/3 in 62s · Ten cliff routes, named tide freezes, falling arcs and a physical summit escape |
 | nieve | bot-pass | 3/3 in 78s · Ride gate, weather warnings, stacked flasks and protected retries |
 | selva | bot-pass | 3/3 in 75s · Ten routes with different bridge and waterfall layouts. Three Jaguar phases with a ravine, scanner and elevated final shot. |
 | zona | bot-pass | 3/3 in 86s · Ten routes, moving gate rewards and three air-and-ground Ojo phases |
