@@ -2641,3 +2641,19 @@ Chromium and WebKit passed 36 phone-sized checks, 16 desktop checks and 64 check
 Before and after captures cover ten openings and three finale phases. Extra captures show the falling eggs, reserve landing and three simultaneous dives in play. Warm painting used no new gradient allocations and measured 1 ms at the 95th percentile in the 24-frame landscape finale sample. The shared canvas projection still allocates transforms. TypeScript reported no source diagnostics, and the static build passed with the missing-voice allowance.
 
 The fresh level-one bot finished 3/3 in 72 seconds with three hearts and zero page errors.
+
+### Cumbres de jade · Esfinge del Mérito
+
+The ten courses retain 24 connected peak maps. The final encounter now uses the same diagonal jumps on three new pyramids with different skyline art and attack rules. The native word quota, green-before-gold rule, twin capture, serpent warning and escape-disc rewards remain in play. Native armor and unused discs carry into the finale.
+
+Land on the called rune to freeze the hunters and open both directions of the broken seam. Reach the three carved stones to end the first chamber. In the second, the named lower rune earns a disc that the player rides to the apex. Its arrival banks armor. In the final chamber, the Sphinx telegraphs which stones will flare. Light the three seals and jump to the illuminated summit to win. A wrong rune costs a heart and repeats the same order. Falling spends armor or a heart while preserving Spanish credit. The campaign replay found a stalled seal after a player landed before its cooldown expired. The seal now lights when the cooldown ends if the player stays on it.
+
+No spoken text changed. Three finale orders use words earned on the native course. A caption appears when audio is unavailable, muted or delayed. The previous Sucio sample transcribed inconsistently at normal and fast playback. Its replacement transcribed as Sucio at all five sampled speeds. The archived recordings for the native disc and twin still play in the appropriate stages. Human pronunciation, physical iPhone controls and live microphone recognition remain open.
+
+The model passed 1,620 phase runs across five speeds and three input cadences. That includes last-heart runs and recovery after deliberately taking the wrong rune. Chromium and WebKit passed 28 phone-sized and 12 desktop interactions plus 48 slower-pace interactions. The twelve cooldown replays proved that a second jump was unnecessary. Trusted phone-sized taps reached a tile through the arrow pad and opened the rune by tapping its tile after rotation in both directions. The original physics suite passed, including every one of the 24 native maps and 160 native rune routes.
+
+All 20 focused campaigns and eight seeded finale attempts reached full Spanish progress. Before and after captures cover all ten route openings and all three finale phases. Additional captures show the freeze, disc flight and active ward. Both engines opened 550 stages and retained 110 live sessions through rotation. Eight live narration runs verified finale order and overlap, including queued reward calls. The audio archive matched 2,169 required recordings. The source TypeScript filter was empty and the static build passed with the missing-voice allowance. Warm painting in the 24-frame final landscape sample made no new gradients. The shared canvas projection still allocates transforms.
+
+The 1,100-run collection sweep had one landscape loss in Burbujas level ten after full Spanish credit. Cumbres completed both core level-ten runs after the seal fix. All 44 extra Aventura runs passed. The Burbujas failure is tracked separately from the Sphinx fix.
+
+The fresh level-one bot finished 3/3 in 73 seconds with 3 hearts and zero page errors.

@@ -908,7 +908,7 @@ Ten infection reliefs and prescribed cures supplement the existing bottle silhou
 | 320 | 7 | Core found | Advanced boards require the green layer before gold. Premature second hops reset that stone. Completing the first phase locks the sequence so toggles cannot restart the entire phase. |
 | 320 | 8 | Partial | The peak tally speaks the remaining disc count, pays one per disc, four for saving both and two for a clean run. The tally shows each component and pays once after both gold and Spanish requirements. |
 
-Ten courses now offer 24 peak paths. Correct Spanish activates the blue shortcut on every peak and pays a local boost. The original red fall penalty, green and gold tile rules, and spoken twins and escape discs remain in play.
+Ten courses now offer 24 peak paths. Correct Spanish activates the blue shortcut on every peak and pays a local boost. The original red fall penalty, green and gold tile rules, and spoken twins and escape discs remain in play. The final level now ends on three new connected pyramids. The named rune opens both directions of the seam, a recovered disc physically returns to the summit, and the Sphinx warns which tiles will flare before the last three seal jumps. Wrong runes cost a heart and repeat the word.
 
 ## Pompas de luna · `pompas`
 

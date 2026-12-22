@@ -1370,6 +1370,7 @@ export function jade(c: GameCtx, runes = false) {
       move(["left", "up", "down", "right"].indexOf(d));
     },
     solve: pilot,
+    sphinxKit: () => ({ armor: shield, discs: Number(!!lifts[0]?.y) + Number(!!lifts[1]?.y) }),
     hint() {
       c.assisted = c.hintOn = true;
       if (spell) c.say(spell.target.es);

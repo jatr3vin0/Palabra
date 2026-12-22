@@ -2,6 +2,12 @@
 "version": 1,
 "engine": "f5-spanish (jpgallegoar/F5-Spanish), reference voice scripts/voice-f5/ref_alex.wav",
 "clips": {
+"narrator/e95586c7871dd543dce69337dbd0258b0e73f9d5.mp3": {
+"text": "Sucio",
+"status": "f5",
+"score": 1.0,
+"tries": 3
+},
 "narrator/e2c0e9177b20b83ea98e07742477a54ed6cec5ea.mp3": {
 "text": "El azul",
 "status": "f5",
