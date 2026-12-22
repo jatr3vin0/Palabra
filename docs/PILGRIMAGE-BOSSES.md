@@ -30,7 +30,7 @@ Ladrillos de Palabras | Muralla de Legalidad | Mazo de las Obras | Slide under t
 La Serpiente Hambrienta | Huertos del Tentador | Serpiente del Engaño | Eat the chain from its head → Intercept the orbit → Eat the chain from its head |  Weave left and right twice
 Empuja la Palabra | Depósito de Cargas | Prensa del Agobio | Push the crate along its rail → Stay on the seal to charge → Push the crate along its rail |  Slide straight across
 El Laberinto | Pasajes de la Duda | Carcelero sin Rostro | Remember the fading light → Deliver to the moving green dock → Follow the right-angle path |  Visit two opposite corners
-Parejas de la Memoria | Espejos de Hipocresía | Gemelos de la Apariencia | Find gold, avoid its red reflection → Remember the fading light → Find gold, avoid its red reflection |  Stop twice between hits
+Parejas de la Memoria | Espejos de Hipocresía | Gemelos de la Apariencia | Match Spanish words and pictures → Follow the shifting row and complete its pairs → Bind word, picture and recorded echo |  Stop twice between hits
 Conecta y Aprende | Red del Adulador | Araña del Lisonjero | Trace the called-color source → Cross the folding web bridge → Hold the long return at the live coil |  Draw a long L
 Deletrea la Palabra | Archivo del Intérprete | Escriba del Olvido | Climb three carved glyphs → Remember the seal through ink → Bind three glyphs between quill passes | Hit dead center after a climb
 Ordena el Mercado | Puestos de Vanidad | Mercader de Almas | Deliver to the moving green dock → Find gold, avoid its red reflection → Ferry gold to the green shore |  Go counter to counter

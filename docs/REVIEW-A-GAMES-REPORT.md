@@ -2151,3 +2151,17 @@ Chromium and WebKit passed 60 score-card scenarios across portrait, landscape an
 All 1,144 collection campaigns cleared across 55 games and 572 levels with full Spanish credit. The standalone opened all 550 core levels in both browser engines and kept all 110 sessions through rotation. The archive matched 2,169 required recordings, and the source TypeScript diagnostic filter was empty. A physical iPhone share-sheet check remains open.
 
 The fresh Parejas bot finished 12/12 with three hearts and no page errors. The static build passed with ALLOW_MISSING_VOICE=1.
+
+### Parejas · the Twins of Appearance
+
+The initial finale used the shared reflection and recall objectives. The new arena earns a hit when a moving player actually completes a matching set. It reuses vocabulary graded in the native room. The first twin uses a word face and a picture or meaning. The second slides a row after the preview. The last needs a third face carrying the recording. The reveal happens when the player stops at the chosen mirror or uses Enter from it. A stationary player beginning a deal cannot preselect a card.
+
+The first twin sends glass across one row. The second closes a shutter down one column. The final sweep leaves a marked gap that alternates sides. The earned reflection intercepts one projectile, and finishing the second phase awards a shield. A mismatch breaks the set, repeats the correct word and briefly reveals the room for a retry. An unattended room shatters. These setbacks preserve previously earned Spanish credit. Face graphics are cached between draws. There are no new spoken lines.
+
+Playtesting exposed two timing faults. The preview was long enough for an attack to land before cards could be chosen, and rapid card play left old room recordings queued into the finale. Each deal now starts its attack warning after observation and movement finish. A recording already playing can finish, and pending room cues expire when the guardian begins.
+
+Chromium and WebKit passed 28 direct finale cases. In both orientations they covered a mismatch and recovery, keyboard selection, the earned reflection, a complete win, a knockout and fresh retry, and rotating between two faces of the same pair. Four audio cases matched two previously heard words to their archived recordings and checked that they played in order without overlap. Another 120 checks covered the native rooms, Casa and four alternate modes. The daily regression cleared 28 boards. Before-and-after screenshots cover all three guardian phases.
+
+All 1,144 collection campaigns cleared across 55 games and 572 levels with full Spanish credit. Twenty additional Parejas campaigns cleared all ten towns in desktop and landscape. The standalone opened the 550 core stages in both engines and kept all 110 live sessions through rotation. The archive matched all 2,169 required recordings, and TypeScript reported no source diagnostics. Human pronunciation listening and physical iPhone play remain open.
+
+The fresh Parejas bot finished 12/12 with three hearts and no page errors. The static build passed with ALLOW_MISSING_VOICE=1.

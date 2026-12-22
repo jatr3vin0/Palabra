@@ -152,6 +152,8 @@ Any new spoken text (game `name`, `howto`, prompt strings) must go through the v
 
 **21 December · Parejas daily score**  A completed UTC challenge opens a score card after a full tap. The card offers native Share and Copy on supporting browsers and selectable text on the local phone preview. See the [daily score review](REVIEW-A-GAMES-REPORT.md#parejas--daily-score-sharing).
 
+**21 December · Gemelos de la Apariencia**  The Parejas finale uses vocabulary from the finished room. Match the mirrors, follow the shifting row, then bind each word, picture and recorded echo. See the [finale review](REVIEW-A-GAMES-REPORT.md#parejas--the-twins-of-appearance).
+
 [Historical upgrade review](ARCADE-695.md) · All 695 items indexed across 55 games. [Checks, adaptations and outstanding physical phone review](REVIEW-A-GAMES-REPORT.md).
 
 Follow-up on the historical lists · [Burbujas, retry feedback, directional speech and Conecta bridges](REVIEW-A-GAMES-REPORT.md#shared-recovery-display-and-burbujas-follow-up). All 550 recovery checks include the visible correction and the successful retry.

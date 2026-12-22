@@ -350,7 +350,11 @@ export function guided<S extends PanelScene>(
     unavailable?: () => void,
   ) {
     if (typeof side === "function") {
-      radio.reward(text, side, valid, started, pace, unavailable);
+      // A card from the completed room must not play over the next mirror deal.
+      const stillInRoom = id === "parejas" && !world.active()
+        ? () => !world.active() && (!valid || valid())
+        : valid;
+      radio.reward(text, side, stillInRoom, started, pace, unavailable);
       return;
     }
     if ((id === "buscaminas" || id === "bombas" || id === "comecocos") && retry && text === retry.target.es) {
@@ -436,6 +440,7 @@ export function guided<S extends PanelScene>(
     const before = c.lives,
       w = word ?? current?.target;
     const assisted=c.assisted;
+    if (ok && w) world.remember?.(w);
     resolving = true;
     try {
       // Grade once, including first encounters. Keep the physical consequence

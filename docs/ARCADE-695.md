@@ -790,7 +790,7 @@ The ten kitchens have twenty traversable shift layouts. Gaps split walkways and 
 
 ## Parejas de la Memoria · `parejas`
 
-The ten Solo levels have different board outlines and room colors. Each deal places a crest on one physical slot. Matching its set awards the local favor once, even if cards have moved between slots. A mismatch costs one heart and leaves the favor available. Card taps queue the existing recordings so the player can hear both selections. See the room, audio and regression checks in [the review report](REVIEW-A-GAMES-REPORT.md).
+The ten Solo levels have different board outlines and room colors. Each deal places a crest on one physical slot. Matching its set awards the local favor once, even if cards have moved between slots. A mismatch costs one heart and leaves the favor available. Card taps queue the existing recordings so the player can hear both selections. The final twins reuse matched vocabulary in mirror pairs, a shifting row and sets of three that include a recorded echo. See the room, audio and regression checks in [the review report](REVIEW-A-GAMES-REPORT.md).
 
 | Batch | Item | Initial finding | Current behavior and limits |
 | --- | --- | --- | --- |

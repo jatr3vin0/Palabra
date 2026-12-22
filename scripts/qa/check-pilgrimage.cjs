@@ -43,6 +43,7 @@ modules["./scribeAssault"] = compile("scribeAssault");
 modules["./messengerAssault"] = compile("messengerAssault");
 modules["../spoken"] = { T: { gridRed: "rojo", gridGreen: "verde", gridBlue: "azul", gridGold: "amarillo" } };
 modules["./weaverAssault"] = compile("weaverAssault");
+modules["./twinsAssault"] = compile("twinsAssault");
 const { outline } = (modules["./effigy"] = compile("effigy"));
 modules["./despairAssault"] = compile("despairAssault");
 const { assault } = compile("assault");
@@ -533,3 +534,50 @@ spider.update(1.47 + 1.41 * .5, 360, 720, 2);
 assert(spider.cast(null, 617, 704, 2), "the advancing ring is dangerous at its edge");
 assert(!spider.cast(null, 481, 704, 2), "the center is safe after the ring has passed");
 console.log("PASS Conecta polarity, continuity, folding bridge, two coil routes and three web attacks");
+
+const { mirrorBoard } = modules["./twinsAssault"];
+const mirrors = mirrorBoard({ round() { throw Error("re-dealt the completed lesson"); } });
+for (const [id, es, en] of [["apple", "manzana", "apple"], ["house", "casa", "house"], ["table", "mesa", "table"]])
+  mirrors.remember({ id, es, en, emoji: "" });
+mirrors.reset(0, 1);
+assert.equal(mirrors.step(157, 619, 157, 619, 1.5), "wait", "a stationary player does not preselect a mirror");
+const select = (x, y, targetX, targetY, time) => {
+  mirrors.arm(time);
+  return mirrors.step(x, y, targetX, targetY, time);
+};
+assert.equal(select(157, 619, 157, 619, 1), "wait", "preview does not turn a card");
+assert.equal(select(157, 619, 563, 619, 1.6), "wait", "passing a mirror does not select it");
+assert.equal(select(157, 619, 157, 619, 1.6), "echo");
+assert.equal(mirrors.word().es, "mesa", "the face uses vocabulary from the completed room");
+assert.equal(select(360, 619, 360, 619, 2), "miss", "the other meaning cracks the reflection");
+assert.equal(mirrors.count(), 0);
+assert.equal(select(360, 810, 360, 810, 2.3), "wait", "the burst leaves time for a glance");
+assert.equal(select(360, 810, 360, 810, 3), "echo");
+assert.equal(select(157, 619, 157, 619, 3.4), "strike");
+
+mirrors.reset(1, 2);
+assert.equal(select(563, 810, 563, 810, 1.8), "wait", "moving cards cannot be picked during the slide");
+assert.equal(select(563, 810, 563, 810, 2.2), "echo");
+assert.equal(select(360, 810, 360, 810, 2.7), "strike", "the translated card has moved with its row");
+
+mirrors.reset(2, 0);
+assert.equal(select(563, 585, 563, 585, 2.4), "echo");
+assert.equal(select(360, 707, 360, 707, 2.7), "echo", "the recorded echo keeps the word");
+assert.equal(mirrors.count(), 2, "two cards cannot damage the final twin");
+assert.equal(select(563, 829, 563, 829, 3), "strike");
+
+const twins = assault(journey("parejas", routes.parejas, 10));
+twins.update(.8, 360, 620, 0);
+assert(!twins.cast(null, 55, 619, 0), "the mirror shard is only a warning");
+twins.update(.78 + .63, 360, 620, 0);
+assert(twins.cast(null, 360, 619, 0));
+assert(!twins.cast(null, 360, 680, 0));
+twins.reset();
+twins.update(1.48 + .61, 170, 804, 1);
+assert(twins.cast(null, 157, 715, 1), "the falling shutter strikes its lit column");
+assert(!twins.cast(null, 360, 715, 1));
+twins.reset();
+twins.update(1.52 + .68, 360, 805, 2);
+assert(twins.cast(null, 250, 715, 2));
+assert(!twins.cast(null, 540, 715, 2), "the marked green gap is safe");
+console.log("PASS Parejas vocabulary reuse, mismatches, shifting row, triplet lock and three warning patterns");
