@@ -136,7 +136,8 @@ async function scenario({ level, mode }) {
     actions = 0,
     truck = 0,
     wedding = 0,
-    recipes = 0;
+    recipes = 0,
+    returned = false;
   const phaseTime = [];
   if (mode === "retry") {
     serve(0, 1);
@@ -157,7 +158,22 @@ async function scenario({ level, mode }) {
     if (p) {
       const bad = a.crates.find((b) => b.label !== p.tag);
       drag(p, bad.x, 500);
-      check(!c.wrong && c.lives === 3 && p.back > 0, "sort penalty");
+      const x = p.x;
+      const day = d().day;
+      const patience = d().tickets[p.key].time;
+      tick(20);
+      check(
+        !c.wrong &&
+          !c.progress &&
+          c.lives === 3 &&
+          p.packed < 0 &&
+          p.back > 0 &&
+          p.x !== x &&
+          d().day < day &&
+          d().tickets[p.key].time < patience,
+        "the returned parcel moves while the day and customer's patience run down",
+      );
+      snap("moving-return");
       const good = d().crates.find((b) => b.label === p.tag);
       drag(p, good.x, 500);
       check(p.packed >= 0, "staged");
@@ -165,6 +181,7 @@ async function scenario({ level, mode }) {
       check(p.packed < 0, "return pickup");
       tap(120 + p.key * 240, 340);
       check(c.progress === 1, "return sale");
+      returned = true;
     } else {
       serve(1, 1);
       check(c.progress === 1, "same category");
@@ -361,6 +378,7 @@ async function scenario({ level, mode }) {
     truck,
     wedding,
     recipes,
+    returned,
     heard,
     progress: c.progress,
     goal: c.goal,
