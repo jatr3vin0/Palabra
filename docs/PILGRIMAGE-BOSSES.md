@@ -83,6 +83,8 @@ Mesa de estrellas | Firmamento de la Promesa | Relojero de Vanidad | Slide under
 
 ### Campaign variety check · 21 December
 
+Leviatán de Espuma has three attacks based on bubble physics. It banks shots off the walls, rotates a pressure ring with two open passages, and launches staggered upward volleys beside marked safe shafts. See the [well and collision checks](REVIEW-A-GAMES-REPORT.md#burbujas-de-palabras--ten-wells-and-the-foam-leviathan).
+
 Demas el Avaro now runs a three-track mine train, drops paired counterweights, and closes a rockslide around an open lane. The target changes from a fracture to a cart and then a ricochet. See the [mine review](REVIEW-A-GAMES-REPORT.md#gemas-rompedoras--reflected-ore-and-the-demas-mine).
 
 The Idol of Greed in Columnas has three bespoke attacks. Alternating falling stacks leave open lanes. The twin press jaws leave a marked slot. Three advancing rows shift the safe gap sideways. The boss has an original faceted body with moving pillars. See the [chamber review](REVIEW-A-GAMES-REPORT.md#columnas-de-gemas--ten-chambers-and-the-idol-of-greed).

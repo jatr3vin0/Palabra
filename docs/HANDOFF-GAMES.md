@@ -215,3 +215,4 @@ The transferred games aventura, carrera, deletrea, frases, parejas, conecta, ban
 | columnas | bot-pass | 10/10 in 34s · Ten chambers, charged lane rewards and a three-part Idol of Greed finale · see the [review report](REVIEW-A-GAMES-REPORT.md#columnas-de-gemas--ten-chambers-and-the-idol-of-greed) |
 | pildoras | bot-pass | 10/10 in 37s · Ten infection contours, prescribed treatments and a three-part Peste del Rencor finale · see the [review report](REVIEW-A-GAMES-REPORT.md#píldoras--ten-treatment-trials-and-peste-del-rencor) |
 | gemas | bot-pass | 10/10 in 37s · Reflected ore, three-phase Demas finale and all ten arena favors · see the [review report](REVIEW-A-GAMES-REPORT.md#gemas-rompedoras--reflected-ore-and-the-demas-mine) |
+| burbujas | bot-pass | 12/12 in 42s · Ten wells, trajectory rewards, touch cancellation and the Foam Leviathan · see the [review report](REVIEW-A-GAMES-REPORT.md#burbujas-de-palabras--ten-wells-and-the-foam-leviathan) |

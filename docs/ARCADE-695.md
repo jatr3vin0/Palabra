@@ -207,6 +207,8 @@ Ten galleries now have twenty distinct room layouts. The first pair of tool cach
 
 ## Burbujas de Palabras · `burbujas`
 
+The ten route wells now have distinct supports and rewards for charged banks, ring shots and anchor cuts. See the [well review](REVIEW-A-GAMES-REPORT.md#burbujas-de-palabras--ten-wells-and-the-foam-leviathan).
+
 | Batch | Item | Initial finding | Current behavior and limits |
 | --- | --- | --- | --- |
 | 225 | 1 | Core found | The wall count multiplies score by 1 + banks, with coin bonuses and counted calls. Controlled single-bank score and live bank tests. |

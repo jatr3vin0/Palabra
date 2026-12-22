@@ -113,7 +113,63 @@ async function scenario({ level, mode, desktop }) {
   };
   const a = d(),
     l = c.lives;
-  if (mode === "armor") {
+  if (mode === "routePower") {
+    const fixture = () => {
+      const v = d();
+      const bubble = { ...v.board[0], r: 0, k: v.loaded, armor: 0, v: -1, prison: false, chain: 0 };
+      v.board.length = 0;
+      if (level === 2) {
+        v.board.push(...[0, 1, 2].map(c => ({ ...bubble, c })));
+        v.board.push({ ...bubble, r: 1, c: 2, k: (v.loaded + 1) % 3 });
+        v.board.push(...[3, 4, 5].map(c => ({ ...bubble, r: 2, c, k: (v.loaded + 1) % 3 })));
+        tap(153, 713);
+        return [165, 263];
+      }
+      v.board.push(...Array.from({ length: 9 }, (_, c) => ({ ...bubble, c })));
+      if (level === 3) {
+        const ring = 120 + ((v.shots * 5 + v.stage) % 9) * 60;
+        tap(ring, 713);
+        return [ring, 420];
+      }
+      return [685, 668];
+    };
+    let point = fixture();
+    tick(3);
+    shoot(...point);
+    check(!d().favor && !c.progress, "ordinary shot gives no well reward");
+    const word = d().target;
+    tap(d().answer ? 150 : 570, 851);
+    check(c.lives === l - 1 && !c.progress && d().target === word, "wrong word keeps the trajectory reward");
+    tap(d().answer ? 570 : 150, 851);
+    check(c.progress === 1 && !d().favor, "correct word still needs the physical shot");
+    point = fixture();
+    tick(3);
+    shoot(...point);
+    check(d().favor && c.progress === 1, "charged trajectory earns the favor");
+    if (level === 1) check(d().bank > 0, "actual wall bank");
+    if (level === 2) check(d().loose >= 3, "actual unsupported drop");
+    if (level === 3) check(d().thread, "actual ring crossing");
+    snap("well-favor");
+  } else if (mode === "touch") {
+    fire("down", 200, 712, 1);
+    fire("move", 430, 712, 1);
+    check(Math.abs(d().x - 430) < 1, "owner steers the cannon");
+    fire("down", 570, 851, 2);
+    fire("move", 650, 712, 2);
+    fire("up", 650, 712, 2);
+    check(Math.abs(d().x - 430) < 1 && !d().shots && !c.progress, "other finger cannot steer or grade");
+    fire("cancel", 430, 712, 1);
+    fire("down", 350, 485, 3);
+    fire("cancel", 350, 485, 3);
+    check(!d().shots, "canceling an aim does not shoot");
+    fire("down", 350, 485, 4);
+    fire("down", 600, 490, 5);
+    fire("up", 600, 490, 5);
+    check(!d().shots, "other finger cannot release a shot");
+    fire("up", 350, 485, 4);
+    until(() => d().shots === 1);
+    snap("owned-shot");
+  } else if (mode === "armor") {
     const { board, loaded } = d();
     const base = {
       ...board[0],
@@ -475,13 +531,14 @@ async function scenario({ level, mode, desktop }) {
       });
       for (const mode of (
         process.env.MODES ||
-        "armor,seam,offCenter,local,versus,charge,guide,swap,five,tower,duel,rescue,miss,bank,portal,fuse,wildHit,wildMiss,wildTimeout"
+        "armor,seam,offCenter,local,versus,charge,guide,swap,five,tower,duel,rescue,miss,bank,portal,fuse,wildHit,wildMiss,wildTimeout,touch,routePower"
       ).split(",")) {
         for (let level = 1; level <= 10; level++) {
           if (["seam", "offCenter"].includes(mode) && level !== 1) continue;
           if (mode === "portal" && level !== 10) continue;
           if (mode.startsWith("wild") && level !== 4) continue;
           if (mode === "fuse" && level !== 2) continue;
+          if (mode === "routePower" && level > 3) continue;
           const { shots, ...result } = await p.evaluate(scenario, {
             level,
             mode,

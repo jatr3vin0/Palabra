@@ -4,6 +4,11 @@ const fs = require("node:fs"),
   assert = require("node:assert/strict"),
   ts = require("typescript");
 const file = fs.readFileSync("src/quest/games/burbujas.ts", "utf8");
+const definitions = {};
+new Function("exports", ts.transpileModule(
+  fs.readFileSync("src/quest/games/bubbleWells.ts", "utf8"),
+  { compilerOptions: { module: ts.ModuleKind.CommonJS } },
+).outputText)(definitions);
 const start = file.indexOf("const R = 30"),
   end = file.indexOf("return {\n      draw,");
 assert(start > 0 && end > start);
@@ -11,10 +16,11 @@ const code = ts.transpileModule(
   file.slice(start, end) +
     `
 return {
- fixed(){board=[];depth=0;rain=0;gold=false;special=-1;shot.k=0;shot.event="board";charge=0;shot.x=360;shot.y=264;shot.impact=null;shot.bank=0;drops=[];fuse=0;freeze=0},
+ fixed(){board=[];depth=0;rain=0;gold=false;special=-1;shot.k=0;shot.event="board";charge=0;shot.x=360;shot.y=264;shot.impact=null;shot.bank=0;shot.thread=false;drops=[];fuse=0;freeze=0;loose=0;favor=false},
  position,burn,add,attach,resolve,shot,detach,awardDrop,gate,form,scaffold,update,pressure,overflow,spawn,trace,launch,advance,sendWall,send,
+ claimFavor, prime(){charge=2},
  setStage(n){stage=n},versus(){mode="duelo"},protect(){prisoner=true},align(k){shot.k=k},ice(){special=1},
- read(){return {board,drops,score,speech,freeze,depth,gold,bonus,damage,wildEarned,prisoner,free,core,guard,won,rival,wall,canceled,returned,fuse,spark,joint}}
+ read(){return {board,drops,score,speech,freeze,depth,gold,bonus,damage,wildEarned,prisoner,free,core,guard,won,rival,wall,canceled,returned,fuse,spark,joint,favor,charge}}
 }`,
   { compilerOptions: { target: ts.ScriptTarget.ES2022 } },
 ).outputText;
@@ -24,6 +30,8 @@ const fixture = new Function(
   "rank",
   "T",
   "onSurge",
+  "well",
+  "favorText",
   "const COL=[], winch={lower:()=>false};" + code,
 );
 let total = 0;
@@ -48,6 +56,8 @@ function test(name, fn, level = 1) {
     Math.floor((level - 1) / 3),
     new Proxy({}, { get: (_, k) => k }),
     nop,
+    definitions.bubbleWells[level - 1],
+    "",
   );
   f.fixed();
   fn(f, ctx);
@@ -316,4 +326,29 @@ for (const level of [3, 8, 9])
     },
     level,
   );
+const contours = new Set();
+for (let level = 1; level <= 10; level++)
+  test("distinct well and one charged favor at level " + level, (f, c) => {
+    f.form();
+    const contour = f.read().board.map(b => b.r * 9 + b.c).sort((a, b) => a - b);
+    assert.equal(new Set(contour).size, contour.length);
+    contours.add(contour.join(","));
+    const { shot } = definitions.bubbleWells[level - 1];
+    if (shot === "bank") f.shot.bank = 1;
+    if (shot === "ring") f.shot.thread = true;
+    if (shot === "cut") f.awardDrop(3);
+    const before = c.extraCoins;
+    f.claimFavor(false, false, true);
+    assert.equal(f.read().favor, false);
+    f.prime();
+    f.claimFavor(false, false, false);
+    assert.equal(f.read().favor, false);
+    f.claimFavor(false, false, true);
+    assert.equal(f.read().favor, true);
+    assert.equal(c.extraCoins, before + 2);
+    assert.equal(c.progress, 0);
+    f.claimFavor(false, false, true);
+    assert.equal(c.extraCoins, before + 2);
+  }, level);
+assert.equal(contours.size, 10);
 console.log(total, "checks");

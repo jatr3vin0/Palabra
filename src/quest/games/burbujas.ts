@@ -1,9 +1,11 @@
 import { bubbleWinch } from "./bubbleWinch";
+import { bubbleWells, paintWell, wellOrders } from "./bubbleWells";
 import { horizon } from "./horizons";
 import { setPiece } from "./scenery";
 import { stageIndex, mission, onSurge, tier } from "./review";
+import { onInterrupt } from "./interrupt";
 import { card, rr, txt } from "../draw";
-import type { GameCtx, GameDef, Round } from "../engine";
+import type { GameCtx, GameDef, Round, Session } from "../engine";
 
 import { T } from "../spoken";
 const COL = [
@@ -33,6 +35,9 @@ export const burbujas: GameDef = mission({
     ctx.manualEnd = true;
     const pattern = stageIndex(ctx),
       rank = tier(ctx);
+    const well = bubbleWells[pattern],
+      relief = paintWell(pattern),
+      favorText = wellOrders[well.shot] + " · " + well.prize;
     const stamps = COL.map((col) => {
       const canvas = document.createElement("canvas");
       canvas.width = canvas.height = 144;
@@ -55,6 +60,24 @@ export const burbujas: GameDef = mission({
       g.stroke();
       return canvas;
     });
+    // Scope ownership to the native launcher. The shared engine still
+    // converts coordinates and dispatches the guardian's controls.
+    const canvas = (ctx as Partial<Session>).engine?.canvas;
+    const touchEvents = ["pointerdown", "pointermove", "pointerup", "pointercancel", "lostpointercapture"] as const;
+    let event: PointerEvent | undefined,
+      owner = -1;
+    function cancelTouch() {
+      owner = -1;
+      aiming = sliding = false;
+    }
+    function remember(e: PointerEvent) {
+      event = e;
+      if (e.type === "lostpointercapture" && owner === e.pointerId) cancelTouch();
+    }
+    const pointer = () => event?.eventPhase ? event.pointerId : -1;
+    for (const name of touchEvents) canvas?.addEventListener(name, remember, true);
+    const offInput = onInterrupt(cancelTouch);
+    if (typeof window !== "undefined") window.addEventListener("resize", cancelTouch);
     function bub(
       g: CanvasRenderingContext2D,
       x: number,
@@ -218,6 +241,9 @@ export const burbujas: GameDef = mission({
       freeze = 0,
       rescue = true,
       gold = false;
+    let favor = false,
+      favorPower = -1,
+      loose = 0;
     let aiming = false,
       sliding = false,
       x = 360,
@@ -448,13 +474,17 @@ export const burbujas: GameDef = mission({
         const cage = pattern === 3 || pattern === 8;
         for (let r = 0; r < 3 + Number(rank > 0); r++) {
           for (let c = 0; c < 9 - (r & 1); c++) {
-            if (r === 1 && c !== 1 && c !== 6) continue;
-            if (pattern === 5 && r === 0 && c >= 3 && c <= 5) continue;
-            if (
-              r > 1 &&
-              ((c >= 3 && c <= 5) || (r === 3 && (c === 2 || c === 5)))
-            )
-              continue;
+            if (mode === "ruta") {
+              if (well.rows[r]?.[c] !== "#") continue;
+            } else {
+              if (r === 1 && c !== 1 && c !== 6) continue;
+              if (pattern === 5 && r === 0 && c >= 3 && c <= 5) continue;
+              if (
+                r > 1 &&
+                ((c >= 3 && c <= 5) || (r === 3 && (c === 2 || c === 5)))
+              )
+                continue;
+            }
             const b = add(
               r,
               c,
@@ -887,6 +917,7 @@ export const burbujas: GameDef = mission({
     }
     function awardDrop(n: number) {
       if (n < 1) return;
+      loose += n;
       score += n * 250 * (shot.thread ? 2 : 1);
       if (n >= 3) {
         free += n;
@@ -1217,9 +1248,35 @@ export const burbujas: GameDef = mission({
         success = attach();
       if (!spark) finishShot(wasGold, wasBoss, success);
     }
+    function claimFavor(wasGold: boolean, wasBoss: boolean, success: boolean) {
+      if (mode !== "ruta" || favor || !charge || !success || wasGold || wasBoss) return;
+      const qualified =
+        well.shot === "bank" ? shot.bank > 0 :
+        well.shot === "ring" ? shot.thread :
+        loose >= 3;
+      if (!qualified) return;
+      favor = true;
+      switch (pattern) {
+        case 0: clock = Math.min(26, clock + 4); break;
+        case 1: favorPower = 0; break;
+        case 2: favorPower = 2; break;
+        case 3: rescue = true; retreat(); break;
+        case 4: freeze = Math.max(freeze, 10); break;
+        case 5: favorPower = 3; break;
+        case 6: retreat(); retreat(); step = 0; break;
+        case 7: wildEarned = true; break;
+        case 8: favorPower = 4; break;
+        case 9: charge = 3; break;
+      }
+      ctx.extraCoins += 2;
+      ctx.fx.burst(shot.x, shot.y, "#ffce74", 57);
+      ctx.fx.burst(x, Y, "#8affec", 39);
+      celebrate(well.prize + "  +2");
+    }
     function finishShot(wasGold: boolean, wasBoss: boolean, success: boolean) {
       phase = "aim";
       reload = 0.79;
+      claimFavor(wasGold, wasBoss, success);
       if (charge) charge--;
       if (wasGold) {
         gold = false;
@@ -1331,17 +1388,21 @@ export const burbujas: GameDef = mission({
         announce(T.bubFuse);
       }
       launch(shot, to);
+      loose = 0;
       accumulator = 0;
       queued = undefined;
       shots++;
       phase = "fly";
       special =
-        bonus >= 0
+        favorPower >= 0
+          ? favorPower
+          : bonus >= 0
           ? bonus
           : charge
             ? [0, 1, 2, 4, 3][Math.floor((shots - 1) / 2) % 5]
             : -1;
-      bonus = -1;
+      if (favorPower >= 0) favorPower = -1;
+      else bonus = -1;
       if (special === 1 && loaded !== gray) freeze = 10;
       ctx.sfx("pop");
     }
@@ -1723,6 +1784,7 @@ export const burbujas: GameDef = mission({
         g.translate(5 * Math.sin(85 * time), 4 * Math.cos(54 * time));
       g.fillStyle = "#071a39a6";
       g.fillRect(0, 233, 720, 530);
+      if (mode === "ruta" && !boss) g.drawImage(relief, 0, 233);
       g.fillStyle = freeze > 0 ? "#7ce5ff" : "#b49062";
       g.fillRect(0, rowY(0) - 31, 720, 5);
       txt(
@@ -1899,8 +1961,10 @@ export const burbujas: GameDef = mission({
                   ? "∞ " + minute + " m"
                   : Math.min(4, hits) + "/4 · " + shots + "/" + ctx.goal * 2;
       txt(g, info, 360, 753, bold);
+      if (mode === "ruta" && !boss && !favor)
+        txt(g, favorText, 360, 773, small);
       if (bannerTime > 0) txt(g, banner, 360, 569, goldText);
-      else if (!shots) txt(g, "Junta 3  ·  " + room, 360, 555, bold);
+      else if (!shots) txt(g, "Junta 3  ·  " + (mode === "ruta" ? well.title : room), 360, 555, bold);
       if (wind) {
         const u = wind < 0 ? 108 : 612;
         g.fillStyle = "#ffbe48";
@@ -1982,7 +2046,9 @@ export const burbujas: GameDef = mission({
         txt(g, "sigue", 360, 793, small);
         txt(
           g,
-          bonus >= 0
+          favorPower >= 0
+            ? verbs[favorPower]
+            : bonus >= 0
             ? verbs[bonus]
             : charge
               ? verbs[[0, 1, 2, 4, 3][Math.floor(shots / 2) % 5]] +
@@ -2132,8 +2198,15 @@ export const burbujas: GameDef = mission({
     return {
       draw,
       update,
-      destroy: winch.close,
+      destroy() {
+        for (const name of touchEvents) canvas?.removeEventListener(name, remember, true);
+        if (typeof window !== "undefined") window.removeEventListener("resize", cancelTouch);
+        offInput();
+        winch.close();
+      },
       down(p) {
+        const id = pointer();
+        if (id >= 0 && owner >= 0 && owner !== id) return;
         winch.arm();
         if (ctx.over || spark || victoryTime > 0) return;
         if (passing) {
@@ -2142,6 +2215,7 @@ export const burbujas: GameDef = mission({
         }
         if (settling || defending) {
           if (p.y >= 550) {
+            owner = id;
             sliding = true;
             slide(p);
           }
@@ -2228,16 +2302,29 @@ export const burbujas: GameDef = mission({
           return;
         }
         if (p.y >= 687 && p.y < 774 && p.x >= 130) {
+          owner = id;
           sliding = true;
           slide(p);
           return;
         }
-        if (phase === "aim" && p.y < 687) aiming = true;
+        if (phase === "aim" && p.y < 687) {
+          owner = id;
+          aiming = true;
+        }
       },
       move(p) {
+        const id = pointer();
+        if (id >= 0 && owner >= 0 && owner !== id) return;
         if (sliding) slide(p);
       },
       up(p) {
+        const id = pointer();
+        if (id >= 0 && owner >= 0 && owner !== id) return;
+        if (id >= 0 && event?.type === "pointercancel") {
+          cancelTouch();
+          return;
+        }
+        owner = -1;
         if (sliding) {
           sliding = false;
           return;
@@ -2282,6 +2369,9 @@ export const burbujas: GameDef = mission({
         next,
         spare,
         charge,
+        favor,
+        loose,
+        trial: well.shot,
         score,
         bank: shot.bank,
         thread: shot.thread,

@@ -1998,3 +1998,30 @@ All 1,144 automated campaigns cleared across 55 games and 572 levels, including 
 The six sampled recordings began 540–832 ms before impact, including slow speech at level ten. They played without overlapping another sampled recording. Six delayed, missing and replaced cue cases finished without stale playback or language credit. The preview preserved all 110 rotation sessions and contains all 2,169 required recordings. The source-only type check and approved static build passed. Physical phone testing, listening acceptance and broader hands-on review remain open.
 
 The fresh bot finished 10/10 in 37 seconds with three hearts and no page errors. Before-and-after boss screenshots and the reflected-ore input captures are available in the preview evidence.
+
+### Burbujas de Palabras · ten wells and the Foam Leviathan
+
+The bubble shooter rewards reading the next color, banking around supports and using an anchor break to drop a whole group. Before this pass, several campaign patterns shared the same ledges even when wind, armor or a cage changed. The final guardian still used the shared attack generator.
+
+The ten wells now have distinct occupied cells, overhangs, arches and full-board reliefs. The existing fuse, cage, pendulum, snake, armor and rotating ring still work. The route reward requires a correct Spanish charge and a shot that pops a matching group. The timed fuse follows the same rule after the last spark. A wrong word costs one heart and keeps the order. Moving the cannon, hitting a ring and clearing a group never grade a word on their own.
+
+| Well | Required shot after charging | Reward |
+| --- | --- | --- |
+| Pozo del Intérprete | Bank off a wall | Four seconds before the ceiling falls |
+| Galería de la Mecha | Drop at least three unsupported bubbles | Blast on the next shot |
+| Péndulo del Vigía | Pass through the physical ring | Magnet on the next shot |
+| Jaula de la Esperanza | Drop at least three unsupported bubbles | Restore the rescue and raise the ceiling once |
+| Corriente de la Feria | Bank off a wall | Ten seconds of ice |
+| Senda de la Serpiente | Pass through the physical ring | Heavy shot |
+| Cámara de los Anclajes | Drop at least three unsupported bubbles | Raise up to two ceiling rows and reset the shot counter |
+| Anillo del Encantador | Bank off a wall | A spoken wildcard |
+| Vendaval de Beula | Pass through the physical ring | Recolor power |
+| Puerta de Agua Viva | Bank off a wall | Two more charged shots |
+
+A held aim or slide owns its pointer until release. A second finger cannot move the cannon, answer or shoot from that gesture. A canceled contact discards the aim. Rotation, lost capture, pause and focus changes clear the held controls. The shared engine still supplies coordinates. The alternate tower, five-shot room, rival and pass-and-play modes retain their rules. There are no new spoken lines.
+
+The native portal still needs the correct rear wall-and-roof strike. The final Foam Leviathan now fires actual returning bank shots, turns a ring with two open sectors, and releases two waves of bubbles up from marked floor nozzles. The translucent globes and the marked gaps follow the collision geometry. In both browsers, a player who dodged the first bank kept three hearts. Staying on its path cost one heart and preserved all 20 Spanish credits.
+
+All 36 physics checks, 280 portrait interaction cases and 26 additional landscape input cases passed. Twenty desktop and landscape Burbujas campaigns passed alongside all 1,144 full collection runs across 55 games and 572 levels. Before-and-after screenshots cover all ten wells. Both browsers played the quieter armor warning without overlapping another sampled recording on the desktop, portrait and landscape checks. Browser-generated simultaneous Chromium contacts preserved the cannon owner, and a canceled aim fired zero shots. Both engines accepted input after rotation and retained the session. The export opened all 550 core levels in both browsers, preserved 110 rotation sessions and matched all 2,169 required recordings. Phone hardware, microphone acceptance and human pronunciation remain open.
+
+The fresh bot finished 12/12 with three hearts in 42 seconds and reported no page errors.
