@@ -18,8 +18,11 @@ async function scenario({ level, mode }) {
   const key = "pal.crystal.calls";
   const saved = localStorage.getItem(key);
   if (mode === "recall") localStorage.setItem(key, "133");
+  if (mode === "stomp") localStorage.setItem(key, String(1 << 8));
+  if (mode === "normalPace" || mode === "slowPace")
+    q.save().slow = mode === "slowPace";
   q.play("gemas", pack, undefined, level);
-  if (mode === "recall") {
+  if (mode === "recall" || mode === "stomp") {
     if (saved == null) localStorage.removeItem(key);
     else localStorage.setItem(key, saved);
   }
@@ -286,6 +289,69 @@ async function scenario({ level, mode }) {
       "single recall",
     );
     return { shots, slot: d().recallSlot };
+  }
+  if (mode === "stomp") {
+    const { cpu } = d();
+    cpu.a.fill(null);
+    cpu.seed(4, 0);
+    const next = d().next;
+    const adjacent = cpu.a[4];
+    tap(434, 214);
+    check(
+      d().recallSlot === 8 && d().side === 1 && d().march > 0 &&
+        heard.includes("¡Voy por la derecha!"),
+      "a recalled invasion announces the side it will hit",
+    );
+    snap("approach");
+    until(() => d().march <= 0, 280);
+    check(
+      cpu.top(5) === 1 && cpu.a[5]?.ttl === 3 && cpu.a[4] === adjacent &&
+        d().next === next && !c.wrong && !c.progress,
+      "right-side stomp replaces only the warned column and keeps the next pair",
+    );
+    snap("stomp");
+    return { shots, column: 5, height: cpu.top(5), call: "¡Voy por la derecha!" };
+  }
+  if (mode === "leftStomp" || mode === "rightStomp") {
+    const { cpu, self, piece } = d();
+    const right = mode === "rightStomp";
+    const column = right ? 5 : 0;
+    const other = right ? 0 : 5;
+    const call = right ? "¡Voy por la derecha!" : "¡Voy por la izquierda!";
+    cpu.meter = 8;
+    self.a.fill(null);
+    self.seed(4, 0);
+    // Isolate the inbound stomp. A real breaker clear cancels an invasion.
+    piece.cells[0].crash = false;
+    const adjacent = self.a[other];
+    const random = Math.random;
+    try {
+      Math.random = () => right ? 0.75 : 0.25;
+      until(() => d().enemyMarch > 0, 450);
+    } finally {
+      Math.random = random;
+    }
+    check(d().enemySide === Number(right) && heard.includes(call), "the opponent names its own target");
+    until(() => d().enemyMarch <= 0, 360);
+    check(
+      self.top(column) === 1 && self.a[column]?.ttl === 3 &&
+        self.a[other] === adjacent && !c.wrong && !c.progress && c.lives === 3,
+      "the rival stomps only the named edge with no Spanish debit",
+    );
+    return { shots, column, height: self.top(column), call };
+  }
+  if (mode === "normalPace" || mode === "slowPace") {
+    const { enemy, foeRate, clock } = d();
+    const pace = level < 8 ? 1 : 0.93 + (level - 7) * 0.03;
+    const speed = level < 8 || mode === "normalPace" ? 1 : 0.8;
+    until(() => d().enemy !== enemy, 540);
+    const elapsed = d().clock - clock;
+    check(
+      Math.abs(elapsed - foeRate / (pace * speed)) < 0.075 &&
+        !c.wrong && !c.progress,
+      "real rival turns follow late speech pacing, with early rivals unchanged",
+    );
+    return { shots, elapsed, foeRate, pace, speed };
   }
   if (mode === "commands" || mode === "early") {
     const { called, direction, command } = d();
@@ -681,11 +747,20 @@ async function scenario({ level, mode }) {
   }
   if (mode === "ladder") tap(208, 213);
   const phases = new Set();
+  const earnedCalls = new Set();
   for (let n = 0; n < 3000 && !c.over && !s.encounter(); n++) {
     const a = d();
     phases.add(a.match + "-" + a.phase);
     if (a.phase === "sprint") snap("intermission");
     if (a.phase === "won") snap("win");
+    if (mode === "ladder" && (a.phase === "between" || a.phase === "won")) {
+      const bit = 1 << a.level;
+      check(
+        (a.unlocked & bit) && (Number(localStorage.getItem(key)) & bit),
+        "winning a match saves its power call",
+      );
+      earnedCalls.add(a.level);
+    }
     if (a.march > 0) snap("invasion");
     const pt = s.solve();
     if (pt) tap(pt.x, pt.y);
@@ -694,7 +769,8 @@ async function scenario({ level, mode }) {
   check(s.encounter() && c.progress === c.goal && !c.wrong, "win");
   if (mode === "ladder")
     check(
-      phases.has("1-sprint") && phases.has("2-sprint") && d().match === 3,
+      phases.has("1-sprint") && phases.has("2-sprint") && d().match === 3 &&
+        earnedCalls.size === 3,
       "ladder",
     );
   return {
@@ -703,6 +779,7 @@ async function scenario({ level, mode }) {
     goal: c.goal,
     placed: d().placed,
     phases: [...phases],
+    earnedCalls: [...earnedCalls],
   };
 }
 (async () => {
@@ -727,13 +804,15 @@ async function scenario({ level, mode }) {
       });
       for (const mode of (
         process.env.MODES ||
-        "ward,commands,early,recall,red,pulse,intercept,reflect,unmatched,risk,keys,hold,charge,split,sprint,rescue,fail,ladder,replay,finish,seam"
+      "ward,commands,early,recall,stomp,leftStomp,rightStomp,normalPace,slowPace,red,pulse,intercept,reflect,unmatched,risk,keys,hold,charge,split,sprint,rescue,fail,ladder,replay,finish,seam"
       ).split(",")) {
         for (const level of (process.env.LEVELS || "1,2,3,4,5,6,7,8,9,10")
           .split(",")
           .map(Number)) {
           if (mode === "red" && level !== 5) continue;
           if (mode === "seam" && level !== 10) continue;
+          if (mode === "stomp" && level > 5) continue;
+          if (["leftStomp", "rightStomp"].includes(mode) && level !== 9) continue;
           const { shots, ...result } = await p.evaluate(scenario, {
             level,
             mode,

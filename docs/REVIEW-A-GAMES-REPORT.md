@@ -2777,3 +2777,13 @@ Chromium and WebKit passed 260 interaction cases across all ten levels and both 
 The collection regression cleared 1,099 of 1,100 core runs on the first sweep and all 44 additional Aventura runs. A Bloques level-six landscape attempt reached full Spanish credit and ran out of hearts before guardian entry. Three fresh desktop and landscape pairs replayed that level successfully. The original loss remains in the evidence. All 550 core levels cleared. A physical iPhone and live microphone still need verification.
 
 The fresh level-one bot finished 10/10 in 31 seconds with three hearts and no page errors.
+
+### Gemas · steerable breakers and rival cues
+
+The previous fast drop spoke the right color but locked steering as soon as the recording began. Breakers and diamonds can now shift or rotate during the original descent window. A move keeps the same impact deadline and continues from the visible height. A taller stack blocks the move once the piece has fallen below its top. Ordinary pieces retain their quick, committed drop. No new or changed spoken lines.
+
+Both browser engines used the live touch controls in both orientations to move the breaker after actual audio onset. Twelve steered placements cleared a matching target in the new column and twelve blocked slides preserved the adjacent stack. Six runs confirmed the same steering with the standalone recordings. The cue began 540–842 ms before impact across these checks. Eighteen missing, replaced or delayed clip checks completed without a stale call.
+
+The rival fixture verified that left and right warnings name the column actually stomped. Recalling the invasion stomped a high stack without taking the stored next piece. A staged tournament earned three different calls and saved each one as it won the corresponding match. The voice-speed setting left early rival turns unchanged and extended the late rival's turn interval by a factor of 1.25 at 80% speech speed. The model and 244 targeted browser scenarios passed. The collection sweep finished all 1,100 core campaigns with full Spanish credit. The source TypeScript diagnostic filter was empty. The standalone archive matched 2,169 required clips. Physical iPhone play and a human listening review remain open.
+
+The extra 44 Aventura campaigns also cleared. The fresh Gemas bot finished 10/10 in 37 seconds with three hearts and no page errors.

@@ -788,20 +788,37 @@ export function crystalDuel(c: GameCtx) {
     if (cpu.meter >= 8 || (foeTurn % 6 === 0 && level >= 1)) superMove();
     enemyNext();
   }
+  const canAim = () => !flight || piece.diamond || piece.cells[0].crash;
+  const fallingRow = () =>
+    flight > 0 ? landing + (y - landing) * (flight / duration) ** 2 : y;
+  function aim(column: number, rotation: number) {
+    if (!canAim()) return false;
+    const row = fallingRow();
+    if (!self.fits(column, Math.floor(row), piece.cells.length, rotation))
+      return false;
+    if (flight) {
+      // Continue from the visible row and keep the original impact time.
+      // Taller neighboring stacks can stop a late adjustment.
+      y = row;
+      duration = flight;
+      landing = self.floor(column, piece.cells.length, rotation);
+    }
+    x = column;
+    r = rotation;
+    return true;
+  }
   function move(v: number) {
     if (phase === "rescue") {
       x = Math.max(0, Math.min(C - 1, x + v));
       return;
     }
-    if (self.fits(x + v, y, piece.cells.length, r)) x += v;
+    aim(x + v, r);
   }
   function rotate() {
     if (piece.cells.length !== 2 || stop > 0) return;
     const nr = (r + 1) % 4;
     for (const v of [0, -1, 1])
-      if (self.fits(x + v, y, piece.cells.length, nr)) {
-        x += v;
-        r = nr;
+      if (aim(x + v, nr)) {
         c.sfx("tick");
         return;
       }
@@ -1177,7 +1194,7 @@ export function crystalDuel(c: GameCtx) {
       }
       return;
     }
-    if (flight > 0) return;
+    if (!canAim()) return;
     if (h >= 814) {
       if (a < 180) move(-1);
       else if (a < 360) rotate();
@@ -1190,7 +1207,7 @@ export function crystalDuel(c: GameCtx) {
       return;
     }
     if (a <= 240 && h >= 280) {
-      if (ward) {
+      if (ward && !flight) {
         rescueFriend(Math.max(0, Math.min(C - 1, Math.floor((a - 7) / cell))));
         return;
       }
@@ -1210,7 +1227,7 @@ export function crystalDuel(c: GameCtx) {
     );
   }
   function up() {
-    if (held >= 0 && !drag && flight <= 0) rotate();
+    if (held >= 0 && !drag) rotate();
     held = -1;
     drag = false;
   }
@@ -1625,6 +1642,9 @@ export function crystalDuel(c: GameCtx) {
     get y() {
       return y;
     },
+    get fallingRow() {
+      return fallingRow();
+    },
     get r() {
       return r;
     },
@@ -1823,7 +1843,7 @@ export function crystalDuel(c: GameCtx) {
     down,
     up,
     move(p) {
-      if (held >= 0 && !flight && Math.abs(p.x - held) > 17) {
+      if (held >= 0 && canAim() && Math.abs(p.x - held) > 17) {
         move(Math.sign(p.x - held));
         held = p.x;
         drag = true;
@@ -1834,7 +1854,7 @@ export function crystalDuel(c: GameCtx) {
       if (
         ended ||
         (pause > 0 && d !== "down") ||
-        flight ||
+        !canAim() ||
         !["play", "sprint", "rescue"].includes(phase)
       )
         return;

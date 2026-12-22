@@ -415,18 +415,19 @@ export function duelPainter(look: Look) {
         falling(g, piece, v.r, px, base - (h + 0.5) * cell, cell);
         g.globalAlpha = 1;
       }
-      const current =
-        v.flight > 0
-          ? v.landing + (v.y - v.landing) * (v.flight / v.duration) ** 2
-          : v.y;
-      const py = base - (current + 0.5) * cell;
+      const py = base - (v.fallingRow + 0.5) * cell;
       if (v.command && !rescue) {
         const X = v.direction === 1 ? ox(0) + cell * 3 : ox(0);
         const width = v.direction ? cell * 3 : cell * C;
         const tint = v.waiting ? "#ffd570" : "#6bffcd";
         line(g, X, base + 2, X + width, base + 2, tint, 5);
       }
-      if (rescue || v.dropLead > 0 || (v.shout > 0 && piece.cells[0].crash))
+      if (
+        rescue ||
+        v.dropLead > 0 ||
+        (v.flight > 0 && (piece.diamond || piece.cells[0].crash)) ||
+        (v.shout > 0 && piece.cells[0].crash)
+      )
         oval(
           g,
           px,

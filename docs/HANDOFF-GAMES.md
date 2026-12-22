@@ -234,5 +234,5 @@ The transferred games aventura, carrera, deletrea, frases, parejas, conecta, ban
 | ciempies | bot-pass | 3/3 in 59s · Ten gardens and Oruga root, split, bunker key and poison exit |
 | columnas | bot-pass | 10/10 in 34s · Ten chambers, charged lane rewards and a three-part Idol of Greed finale · see the [review report](REVIEW-A-GAMES-REPORT.md#columnas-de-gemas--ten-chambers-and-the-idol-of-greed) |
 | pildoras | bot-pass | 10/10 in 31s · Timed germ actions, audible warnings and the three-part Peste del Rencor finale · see the [warning review](REVIEW-A-GAMES-REPORT.md#píldoras--audible-germ-warnings) |
-| gemas | bot-pass | 10/10 in 37s · Reflected ore, three-phase Demas finale and all ten arena favors · see the [review report](REVIEW-A-GAMES-REPORT.md#gemas-rompedoras--reflected-ore-and-the-demas-mine) |
+| gemas | bot-pass | 10/10 in 37s · Steerable called breakers, rival warnings and the Demas finale · see the [steering review](REVIEW-A-GAMES-REPORT.md#gemas--steerable-breakers-and-rival-cues) |
 | burbujas | bot-pass | 12/12 in 43s · Ten wells, trajectory rewards, touch cancellation and safe Leviathan hints · see the [review report](REVIEW-A-GAMES-REPORT.md#burbujas--safer-leviathan-approaches) |
