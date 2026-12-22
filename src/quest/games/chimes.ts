@@ -1,3 +1,4 @@
+import { padStart } from "./padStart";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import { T } from "../spoken";
@@ -29,12 +30,12 @@ export const simon: GameDef = {
   name: { es: "Simón Dice", en: "Simon Says" },
   icon: "🧠",
   theme: "night",
-  goal: 2,
+  goal: 8,
   howto: {
     es: "Repite el ritmo. Algunas luces se convierten en palabras.",
     en: "Repeat the rhythm. Some lights turn into spoken words.",
   },
-  make: (c) => guided(c,"simon",()=>chimes(c, true)),
+  make: (c) => padStart(guided(c,"simon",()=>chimes(c, true))),
 };
 const tones = ["flip", "jump", "tick", "pop"] as const;
 const dirs: Dir[] = ["up", "left", "right", "down"],
@@ -72,26 +73,32 @@ export function chimes(c: GameCtx, radio = false) {
     lock = 0,
     failed = -1,
     rounds = 0;
-  // Four fixed instrument names. Play a solo inside the prefix, once per instrument.
-  const set = radio ? c.round(4, { speak: false, mode: "w2p" }) : undefined;
+  // One concealed beat per phrase. Its position is fresh, even when
+  // the player already knows every lit beat of the earlier melody.
+  const finale = 5;
+  const phrases = c.goal - finale + 1;
+  let set: ReturnType<GameCtx["round"]> | undefined;
+  let solo = -1, spoken = "", credited = false;
   function cue() {
     if (set) c.setPrompt({ say: "", sub: "♫   " + seq.length + " / " + limit });
   }
-  const credited = new Set<number>();
-  let solo = -1,
-    spoken = "";
-  function soloAt() {
-    if (!set || rounds === 0 || rounds > c.goal) return -1;
-    const lead = set.options.indexOf(set.target);
-    return seq.indexOf((lead + rounds - 1) % 4);
+  function tune() {
+    if (!radio) return;
+    set = c.round(4, { speak: false, mode: "w2e" });
+    solo = boss ? index : duet ? 2 : seq.length - 1;
+    seq[solo] = set.options.indexOf(set.target);
+    credited = false;
+    cue();
   }
-  function mark(ok: boolean) {
-    if (!set || score() !== solo || credited.has(rounds)) return;
-    const i = seq[score()],
-      w = set.options[i];
-    c.answer(ok, x[i], y[i], w, true);
-    if (ok) { credited.add(rounds); shield = true; }
-    else c.setPrompt({ say: w.es, es: w.es, en: w.en, emoji: w.emoji });
+  function mark(ok: boolean, pad: number) {
+    if (!set || score() !== solo || credited) return false;
+    c.answer(ok, x[pad], y[pad], set.target);
+    if (ok) { credited = true; shield = true; }
+    note(pad, ok);
+    c.sfx(ok ? "flip" : "bad");
+    for (let i = 0; i < 4; i++)
+      c.fx.burst(x[i], y[i], ok ? colors[i] : "#e45199", ok ? 15 + c.combo * 2 : 24);
+    return true;
   }
   function append() {
     let pad = Math.floor(Math.random() * 4);
@@ -100,17 +107,25 @@ export function chimes(c: GameCtx, radio = false) {
     seq.push(pad);
   }
   for (let i = 0; i < 3; i++) append();
-  cue();
+  tune();
   function signal(i: number) {
     flash = i;
     lit = 0.35;
     if (radio) note(i);
     else c.sfx(tones[i]);
   }
-  function fail() {
+  function fail(pad = -1) {
     clean = false;
     perfect = 0;
-    mark(false);
+    if (pad >= 0 && mark(false, pad)) {
+      phase = "retry";
+      failed = index;
+      timer = 1.75;
+      flash = pad;
+      lit = 0.75;
+      shield = false;
+      return;
+    }
     if (shield) {
       shield = false;
       timer = 2.6;
@@ -130,15 +145,16 @@ export function chimes(c: GameCtx, radio = false) {
   function strike(i: number) {
     if (c.over || phase !== "echo" || lock > 0 || i < 0) return;
     if (i !== seq[score()]) {
-      fail();
+      fail(i);
       return;
     }
-    mark(true);
+    mark(true, i);
     signal(i);
     index++;
     lock = 0.11;
     timer = rounds >= 10 ? 2.2 : 3.8;
     if (index < seq.length && boss) {
+      tune();
       phase = "listen";
       timer = 0.42;
       spoken = "";
@@ -189,21 +205,20 @@ export function chimes(c: GameCtx, radio = false) {
         timer = 1.02 * c.speed;
         return;
       }
-      c.finish(true);
+      c.finish(c.progress >= c.goal);
       return;
     }
     if (phase === "retry" || phase === "extend") {
       if (phase === "extend") {
         if (rounds % 5 === 0 && set) {
-          set.options = [...set.options.slice(1), set.options[0]];
           seq.splice(0, seq.length);
           for (let j = 0; j < 4; j++) append();
         }
         append();
-        reverse = rounds === 3 || rounds === 8;
-        boss = rounds === 11;
-        duet = rounds === 4 || rounds === 7;
-        if (boss) seq.length = 5;
+        boss = rounds === phrases - 1;
+        reverse = !boss && (rounds === 1 || rounds === 8);
+        duet = !boss && (rounds === 2 || rounds === 7);
+        if (boss) seq.length = finale;
       }
       spoken = "";
       if (radio) {
@@ -220,10 +235,15 @@ export function chimes(c: GameCtx, radio = false) {
                   : "";
         if (msg) c.say(msg);
       }
-      solo = soloAt();
+      if (phase === "retry" && credited) {
+        phase = "echo";
+        timer = 4.4;
+        return;
+      }
+      if (!boss || phase === "extend") index = 0;
+      if (phase === "extend" || !credited) tune();
       cue();
       phase = "listen";
-      index = 0;
       timer = 1.1 * c.speed;
       return;
     }
@@ -272,7 +292,7 @@ export function chimes(c: GameCtx, radio = false) {
       (shield ? "🛡 " : "") +
         "♫ " +
         Math.min(rounds + 1, 12) +
-        "/12   " +
+        "/" + phrases + "   " +
         (boss
           ? "🎤  AL COMPÁS"
           : reverse
@@ -306,7 +326,7 @@ export function chimes(c: GameCtx, radio = false) {
       oval(g, x[i], y[i], 111, 111, on ? (phase === "retry" ? "#f55b61" : "#fffbe8") : "#20274c");
       if (on) ring(g, x[i], y[i], 130 + 8 * lit, "#fff");
       if (set)
-        c.item(g, set.options[i], set.mode, x[i], y[i] - 10, 120, { hl: +(c.hintOn && live && seq[score()] === i) });
+        c.item(g, set.options[i], set.mode, x[i], y[i] - 10, 94, { hl: +(c.hintOn && live && seq[score()] === i) });
       text(g, "↑←→↓"[i], x[i], y[i] + (set ? 74 : 0), set ? 39 : 72, on ? "#182344" : colors[i]);
     }
     if (spoken) {

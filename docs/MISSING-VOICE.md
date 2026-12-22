@@ -1,0 +1,432 @@
+# Missing quest voice lines
+
+428 of 9191 distinct questLines() entries lack an exact narrator clip in the merged manifest or a corresponding file. Each entry below is JSON-quoted to preserve punctuation and whitespace.
+
+- `"En el parque"`
+- `"En el puerto"`
+- `"En el mercado"`
+- `"En casa"`
+- `"En la granja"`
+- `"¡Cruza el puente!"`
+- `"Vocal"`
+- `"¡Sube el agua!"`
+- `"Camino abierto"`
+- `"Sin tinta"`
+- `"¡Cuidado con la letra!"`
+- `"Lento"`
+- `"¡Escudo roto!"`
+- `"¡Deprisa!"`
+- `"¡Al revés!"`
+- `"Humo"`
+- `"Tesoro"`
+- `"Quizás"`
+- `"Seguro"`
+- `"Abre todo"`
+- `"¡Veinte casillas!"`
+- `"La llave azul"`
+- `"La llave roja"`
+- `"El cofre de oro"`
+- `"La campana"`
+- `"El martillo"`
+- `"La antorcha"`
+- `"Cambia"`
+- `"Plumas"`
+- `"¡Cadena de tres!"`
+- `"El parque"`
+- `"La iglesia"`
+- `"El mercado"`
+- `"La escuela"`
+- `"Munición"`
+- `"Viento a la derecha"`
+- `"Viento a la izquierda"`
+- `"Rompe"`
+- `"Divide"`
+- `"Cristal"`
+- `"Piedra"`
+- `"Madera"`
+- `"¡Cadena!"`
+- `"¡Peligro!"`
+- `"¡Agarra!"`
+- `"El sol"`
+- `"Al final"`
+- `"Salida"`
+- `"El láser"`
+- `"Apunta"`
+- `"El cangrejo"`
+- `"Mil seiscientos"`
+- `"Ochocientos"`
+- `"Cuatrocientos"`
+- `"El laberinto grande"`
+- `"¡A cazar!"`
+- `"Se dispersan"`
+- `"La fresa"`
+- `"La cereza"`
+- `"El otoño"`
+- `"El verano"`
+- `"La primavera"`
+- `"¡Por poco!"`
+- `"Va a nacer"`
+- `"El picante"`
+- `"La manzana que corre"`
+- `"Plata"`
+- `"Bronce"`
+- `"En el centro"`
+- `"Tu amigo"`
+- `"La noche"`
+- `"El día"`
+- `"Despacio"`
+- `"La selva"`
+- `"El templo"`
+- `"El río"`
+- `"¡Casi!"`
+- `"¡Cerca!"`
+- `"¡Vuela!"`
+- `"Doscientos"`
+- `"Cien"`
+- `"El espacio"`
+- `"El cielo"`
+- `"¡Aléjate!"`
+- `"El murciélago"`
+- `"La libélula"`
+- `"La hoja"`
+- `"Cuarto"`
+- `"En medio"`
+- `"Último"`
+- `"Libre"`
+- `"Ocupado"`
+- `"Se hunde"`
+- `"Te sigue"`
+- `"El barril"`
+- `"La caja"`
+- `"Diez"`
+- `"Nueve"`
+- `"Ocho"`
+- `"Siete"`
+- `"Seis"`
+- `"Cinco"`
+- `"Cuatro"`
+- `"Ancho"`
+- `"Estrecho"`
+- `"Entre"`
+- `"Debajo"`
+- `"La cúpula"`
+- `"El puente"`
+- `"La torre"`
+- `"¡Diez mil!"`
+- `"Cerrado"`
+- `"Abierto"`
+- `"Ráfaga"`
+- `"Dispersión"`
+- `"Detrás del pingüino"`
+- `"¡Granizo!"`
+- `"¡Viento!"`
+- `"La puerta"`
+- `"¡Más rápido!"`
+- `"Isla de juguetes"`
+- `"Isla de monstruos"`
+- `"Isla de combate"`
+- `"Isla de insectos"`
+- `"Añil"`
+- `"Violeta"`
+- `"Naranja"`
+- `"Rayo"`
+- `"Fuego"`
+- `"Agua"`
+- `"La manzana"`
+- `"La pera"`
+- `"La luna"`
+- `"El pan"`
+- `"La carne"`
+- `"El queso"`
+- `"La lechuga"`
+- `"El helado"`
+- `"El café"`
+- `"Las papas fritas"`
+- `"El huevo"`
+- `"El pepinillo"`
+- `"La salchicha"`
+- `"¡Cuatro capas!"`
+- `"¡Tres capas!"`
+- `"¡Dos capas!"`
+- `"La estrella"`
+- `"Verde, luego oro"`
+- `"¡Ninguno!"`
+- `"¡Queda uno!"`
+- `"¡Quedan dos!"`
+- `"Sucio"`
+- `"Limpio"`
+- `"Tercero"`
+- `"Segundo"`
+- `"Primero"`
+- `"Gris"`
+- `"¡Cuidado!"`
+- `"El huevo de oro"`
+- `"El tanque"`
+- `"El tomate"`
+- `"La zanahoria"`
+- `"El azul"`
+- `"El rojo"`
+- `"El embudo"`
+- `"El pasillo"`
+- `"El muro"`
+- `"El lazo"`
+- `"El triángulo"`
+- `"El cuadrado"`
+- `"La uve"`
+- `"El círculo"`
+- `"¡Ahora!"`
+- `"¡Explota!"`
+- `"¡Tormenta!"`
+- `"¡Tres seguidos!"`
+- `"¡Ya viene el agua!"`
+- `"¡Cuatro a la vez!"`
+- `"¡Date prisa!"`
+- `"La escalera"`
+- `"Pimienta"`
+- `"Sal"`
+- `"¡Aquí!"`
+- `"Al revés"`
+- `"Otra vez"`
+- `"Débil"`
+- `"¡Rápido!"`
+- `"¡Se cae!"`
+- `"¡Fantasma!"`
+- `"Frío"`
+- `"¡Calor!"`
+- `"Terrestre"`
+- `"Guiado"`
+- `"La llave"`
+- `"La cabeza"`
+- `"El hongo rojo"`
+- `"Veneno"`
+- `"¡Púas!"`
+- `"¡Rayo!"`
+- `"Amarillo"`
+- `"Blanco"`
+- `"Verde"`
+- `"¡Bombas!"`
+- `"El taller"`
+- `"La casa"`
+- `"La tienda"`
+- `"La base"`
+- `"El faro"`
+- `"El puerto"`
+- `"¡Giro!"`
+- `"¡Aterriza!"`
+- `"Cohete"`
+- `"Bomba"`
+- `"¡Impacto!"`
+- `"¡Vuelta!"`
+- `"Tres"`
+- `"Dos"`
+- `"Uno"`
+- `"¡Espera!"`
+- `"Atrás"`
+- `"Frente"`
+- `"Oro"`
+- `"Rojo"`
+- `"Rosa"`
+- `"Azul"`
+- `"¡Derecha!"`
+- `"¡Izquierda!"`
+- `"Errante"`
+- `"Tejedor"`
+- `"Perseguidor"`
+- `"Recto"`
+- `"Serpiente"`
+- `"Rodante"`
+- `"Velocidad"`
+- `"Misil"`
+- `"Doble"`
+- `"Láser"`
+- `"Opción"`
+- `"Escudo"`
+- `"¡Arriba!"`
+- `"¡Abajo!"`
+- `"Pulso"`
+- `"¡Roca!"`
+- `"¡Fuego!"`
+- `"¡Se derrite!"`
+- `"¡Más alcance!"`
+- `"¡Agáchate!"`
+- `"¡Salta!"`
+- `"Escucha y dispara"`
+- `"Rompe ambas paredes. Atrapa el objeto nombrado para ensanchar tu pala."`
+- `"¿Cómo se juega? Rompe ambas paredes. Atrapa el objeto nombrado para ensanchar tu pala."`
+- `"Esquiva coches, monta troncos y lleva pasajeros al destino nombrado."`
+- `"¿Cómo se juega? Esquiva coches, monta troncos y lleva pasajeros al destino nombrado."`
+- `"Come manzanas. La fruta nombrada acorta tu cola. Busca la salida."`
+- `"¿Cómo se juega? Come manzanas. La fruta nombrada acorta tu cola. Busca la salida."`
+- `"Cubre ambas bases. La caja nombrada abre el atajo desde la estrella."`
+- `"¿Cómo se juega? Cubre ambas bases. La caja nombrada abre el atajo desde la estrella."`
+- `"Busca llaves en los cofres nombrados. Evita guardianes y alcanza la bandera."`
+- `"¿Cómo se juega? Busca llaves en los cofres nombrados. Evita guardianes y alcanza la bandera."`
+- `"Conecta palabras y dibujos. Ilumina el tablero sin cruzar cables."`
+- `"¿Cómo se juega? Conecta palabras y dibujos. Ilumina el tablero sin cruzar cables."`
+- `"Lleva cada pedido al cliente antes de que se acabe su paciencia."`
+- `"¿Cómo se juega? Lleva cada pedido al cliente antes de que se acabe su paciencia."`
+- `"Repite el ritmo. Algunas luces se convierten en palabras."`
+- `"¿Cómo se juega? Repite el ritmo. Algunas luces se convierten en palabras."`
+- `"Apunta, mantén y suelta. Las piedras nombradas guardan tu avance."`
+- `"¿Cómo se juega? Apunta, mantén y suelta. Las piedras nombradas guardan tu avance."`
+- `"Rebota hasta la cima. La herramienta nombrada te impulsa."`
+- `"¿Cómo se juega? Rebota hasta la cima. La herramienta nombrada te impulsa."`
+- `"Salta, deslízate y gira hacia la señal nombrada."`
+- `"¿Cómo se juega? Salta, deslízate y gira hacia la señal nombrada."`
+- `"Deslízate y dispara. Estaciónate bajo el refugio nombrado para repararlo."`
+- `"¿Cómo se juega? Deslízate y dispara. Estaciónate bajo el refugio nombrado para repararlo."`
+- `"Arrastra y suelta. La torre nombrada devuelve tu tiro."`
+- `"¿Cómo se juega? Arrastra y suelta. La torre nombrada devuelve tu tiro."`
+- `"Corre hasta la bandera. Consigue equipo con la palabra que oyes."`
+- `"¿Cómo se juega? Corre hasta la bandera. Consigue equipo con la palabra que oyes."`
+- `"Recoge todos los puntos. La fruta nombrada invierte la persecución."`
+- `"¿Cómo se juega? Recoge todos los puntos. La fruta nombrada invierte la persecución."`
+- `"Toca para subir. La pluma nombrada te protege de un choque."`
+- `"¿Cómo se juega? Toca para subir. La pluma nombrada te protege de un choque."`
+- `"Completa el puente. Escuchar la palabra cuesta un tramo de cuerda."`
+- `"¿Cómo se juega? Completa el puente. Escuchar la palabra cuesta un tramo de cuerda."`
+- `"Esquiva el tráfico. Recoge la gasolina correcta y llega primero."`
+- `"¿Cómo se juega? Esquiva el tráfico. Recoge la gasolina correcta y llega primero."`
+- `"Derrota a la nodriza. Atrapa la carga nombrada para activar el láser."`
+- `"¿Cómo se juega? Derrota a la nodriza. Atrapa la carga nombrada para activar el láser."`
+- `"Rompe las rocas. Apunta al mineral nombrado para recuperar un salto."`
+- `"¿Cómo se juega? Rompe las rocas. Apunta al mineral nombrado para recuperar un salto."`
+- `"Dispara al núcleo nombrado. Sobrevive y escapa por el portal."`
+- `"¿Cómo se juega? Dispara al núcleo nombrado. Sobrevive y escapa por el portal."`
+- `"Completa líneas. Usa la palabra que oyes para frenar la caída."`
+- `"¿Cómo se juega? Completa líneas. Usa la palabra que oyes para frenar la caída."`
+- `"Junta tres gemas iguales. La palabra correcta frena la caída."`
+- `"¿Cómo se juega? Junta tres gemas iguales. La palabra correcta frena la caída."`
+- `"Junta cuatro colores iguales. Elimina los virus antes de quedarte sin dosis."`
+- `"¿Cómo se juega? Junta cuatro colores iguales. Elimina los virus antes de quedarte sin dosis."`
+- `"Revienta grupos con gemas brillantes para atacar al rival."`
+- `"¿Cómo se juega? Revienta grupos con gemas brillantes para atacar al rival."`
+- `"Apunta y junta tres burbujas iguales. La palabra correcta potencia el tiro."`
+- `"¿Cómo se juega? Apunta y junta tres burbujas iguales. La palabra correcta potencia el tiro."`
+- `"Recoge los premios que oyes y sube al rescate. Salta los barriles."`
+- `"¿Cómo se juega? Recoge los premios que oyes y sube al rescate. Salta los barriles."`
+- `"Golpea la plataforma por debajo. Patea la tortuga que oyes."`
+- `"¿Cómo se juega? Golpea la plataforma por debajo. Patea la tortuga que oyes."`
+- `"Dispara al robot correcto. Rescata viajeros y destruye torres y núcleo."`
+- `"¿Cómo se juega? Dispara al robot correcto. Rescata viajeros y destruye torres y núcleo."`
+- `"Recoge suministros, esquiva con piruetas y aterriza sobre el verde."`
+- `"¿Cómo se juega? Recoge suministros, esquiva con piruetas y aterriza sobre el verde."`
+- `"Atrapa la mejora indicada, cambia de disparo y destruye tres núcleos."`
+- `"¿Cómo se juega? Atrapa la mejora indicada, cambia de disparo y destruye tres núcleos."`
+- `"Golpea la campana, atrapa la mejora indicada y vence al búho."`
+- `"¿Cómo se juega? Golpea la campana, atrapa la mejora indicada y vence al búho."`
+- `"Lanza el módulo por ranuras y protege el lado indicado."`
+- `"¿Cómo se juega? Lanza el módulo por ranuras y protege el lado indicado."`
+- `"Recoge la carga indicada, equípate y ataca el núcleo abierto."`
+- `"¿Cómo se juega? Recoge la carga indicada, equípate y ataca el núcleo abierto."`
+- `"Vuela bajo y lleva viajeros al refugio indicado."`
+- `"¿Cómo se juega? Vuela bajo y lleva viajeros al refugio indicado."`
+- `"Gira, ventila el conducto indicado y desciende sin tocar espinas."`
+- `"¿Cómo se juega? Gira, ventila el conducto indicado y desciende sin tocar espinas."`
+- `"Destruye el hongo indicado, esquiva arañas y elimina cada segmento."`
+- `"¿Cómo se juega? Destruye el hongo indicado, esquiva arañas y elimina cada segmento."`
+- `"Justa del cielo"`
+- `"Ataca desde arriba y recoge los huevos antes de que nazcan."`
+- `"¿Cómo se juega? Ataca desde arriba y recoge los huevos antes de que nazcan."`
+- `"Cumbres de jade"`
+- `"Dora la pirámide. Activa la runa indicada para congelar guardianes."`
+- `"¿Cómo se juega? Dora la pirámide. Activa la runa indicada para congelar guardianes."`
+- `"Galerías de ámbar"`
+- `"Excava, infla las criaturas, rescata al minero y vuelve al ascensor."`
+- `"¿Cómo se juega? Excava, infla las criaturas, rescata al minero y vuelve al ascensor."`
+- `"Cocina a contrarreloj"`
+- `"Cruza las capas. El pedido indicado te da pimienta para escapar."`
+- `"¿Cómo se juega? Cruza las capas. El pedido indicado te da pimienta para escapar."`
+- `"Pompas de luna"`
+- `"Atrapa criaturas. Revienta la burbuja indicada para crear una reacción en cadena."`
+- `"¿Cómo se juega? Atrapa criaturas. Revienta la burbuja indicada para crear una reacción en cadena."`
+- `"Puentes de luz"`
+- `"Sube por los arcos. La gema indicada detiene la inundación."`
+- `"¿Cómo se juega? Sube por los arcos. La gema indicada detiene la inundación."`
+- `"Alud de palabras"`
+- `"Lanza nieve. Empuja las bolas. El paquete indicado duplica tu fuerza."`
+- `"¿Cómo se juega? Lanza nieve. Empuja las bolas. El paquete indicado duplica tu fuerza."`
+- `"Vigías de la selva"`
+- `"Recoge el paquete indicado. Esquiva los rayos y apaga la tormenta."`
+- `"¿Cómo se juega? Recoge el paquete indicado. Esquiva los rayos y apaga la tormenta."`
+- `"Zona celeste"`
+- `"Alinea la mira. Desactiva la torre indicada para evitar refuerzos."`
+- `"¿Cómo se juega? Alinea la mira. Desactiva la torre indicada para evitar refuerzos."`
+- `"Escudo de la ciudad"`
+- `"Activa la estación indicada. Toca delante de los cometas para detenerlos."`
+- `"¿Cómo se juega? Activa la estación indicada. Toca delante de los cometas para detenerlos."`
+- `"Galería de chispas"`
+- `"Atrae guardianes con chispas. Busca la herramienta indicada y escapa."`
+- `"¿Cómo se juega? Atrae guardianes con chispas. Busca la herramienta indicada y escapa."`
+- `"Campo de pistas"`
+- `"Cuenta peligros vecinos. La señal indica una casilla segura."`
+- `"¿Cómo se juega? Cuenta peligros vecinos. La señal indica una casilla segura."`
+- `"Clave de colores"`
+- `"Descifra la palabra. Verde confirma la posición. Amarillo indica otra posición."`
+- `"¿Cómo se juega? Descifra la palabra. Verde confirma la posición. Amarillo indica otra posición."`
+- `"Letras cruzadas"`
+- `"Completa las pistas cruzadas. Toca un cruce para cambiar de dirección."`
+- `"¿Cómo se juega? Completa las pistas cruzadas. Toca un cruce para cambiar de dirección."`
+- `"Mesa de estrellas"`
+- `"Usa las paletas. Asegura la bola al iluminarse el parachoques indicado."`
+- `"¿Cómo se juega? Usa las paletas. Asegura la bola al iluminarse el parachoques indicado."`
+- `"Justa del cielo: todo"`
+- `"Justa del cielo: Expresiones de uso común"`
+- `"Justa del cielo: Vocabulario B2"`
+- `"Justa del cielo: El Pantano del Desánimo"`
+- `"Cumbres de jade: todo"`
+- `"Cumbres de jade: Vocabulario A2"`
+- `"Cumbres de jade: los lugares"`
+- `"Cumbres de jade: El Valle de la Humillación"`
+- `"Galerías de ámbar: todo"`
+- `"Galerías de ámbar: la naturaleza"`
+- `"Galerías de ámbar: La Colina Dificultad"`
+- `"Galerías de ámbar: Los números y el tiempo"`
+- `"Cocina a contrarreloj: todo"`
+- `"Cocina a contrarreloj: La Puerta Estrecha"`
+- `"Cocina a contrarreloj: Los Montes Deleitables"`
+- `"Cocina a contrarreloj: El camino a Belén"`
+- `"Pompas de luna: todo"`
+- `"Pompas de luna: La Feria de la Vanidad"`
+- `"Pompas de luna: La ciudad y el camino"`
+- `"Pompas de luna: La llamada de los discípulos"`
+- `"Puentes de luz: todo"`
+- `"Puentes de luz: El tiempo y cómo son las cosas"`
+- `"Puentes de luz: La familia y los amigos en detalle"`
+- `"Puentes de luz: El tiempo y los planes"`
+- `"Alud de palabras: todo"`
+- `"Alud de palabras: El mercado del pueblo"`
+- `"Alud de palabras: La comida y la mesa"`
+- `"Alud de palabras: La naturaleza y el mundo"`
+- `"Vigías de la selva: todo"`
+- `"Vigías de la selva: El viaje y el camino"`
+- `"Vigías de la selva: Trabajo y responsabilidad"`
+- `"Vigías de la selva: Emociones y relaciones"`
+- `"Zona celeste: todo"`
+- `"Zona celeste: Sentimientos y carácter"`
+- `"Zona celeste: Fe y vida interior"`
+- `"Zona celeste: Precisión y estilo"`
+- `"Escudo de la ciudad: todo"`
+- `"Escudo de la ciudad: Problemas y soluciones"`
+- `"Escudo de la ciudad: Expresiones de uso común"`
+- `"Escudo de la ciudad: Vocabulario B2"`
+- `"Galería de chispas: todo"`
+- `"Galería de chispas: Matices y conectores"`
+- `"Galería de chispas: Vocabulario A2"`
+- `"Galería de chispas: los lugares"`
+- `"Campo de pistas: todo"`
+- `"Campo de pistas: Sabiduría y proverbios"`
+- `"Campo de pistas: la naturaleza"`
+- `"Campo de pistas: La Colina Dificultad"`
+- `"Clave de colores: todo"`
+- `"Clave de colores: la comida"`
+- `"Clave de colores: La Puerta Estrecha"`
+- `"Clave de colores: Los Montes Deleitables"`
+- `"Letras cruzadas: todo"`
+- `"Letras cruzadas: los colores"`
+- `"Letras cruzadas: La Feria de la Vanidad"`
+- `"Letras cruzadas: La ciudad y el camino"`
+- `"Mesa de estrellas: todo"`
+- `"Mesa de estrellas: El Palacio Hermoso"`
+- `"Mesa de estrellas: El tiempo y cómo son las cosas"`
+- `"Mesa de estrellas: La familia y los amigos en detalle"`

@@ -37,8 +37,8 @@ export const lessons = {
   ],
   invasores: [
     "Move beneath the fleet. Shoot through gaps in your cover.",
-    "Target the matching symbol",
-    "Stay by a called bunker to repair it. Clear the invaders before they reach you.",
+    "Park under the matching bunker to charge your gun",
+    "Move or fire to dock. Hold until the ring fills. Each repair powers a limited number of kills. Clear the invaders before they reach you.",
   ],
   meteoros: [
     "Turn and thrust to dodge drifting rocks. Shoot to split them.",
@@ -143,7 +143,7 @@ export const lessons = {
   carriles: [
     "Switch lanes, jump over pits and duck under branches.",
     "Move to the matching lane",
-    "Follow the calls through the obstacles and stay on the path to the finish.",
+    "Choose the matching gate at each fork. A miss costs a heart and adds a detour.",
   ],
   vuelo: [
     "Tap to flap. Let go to descend between the gates.",

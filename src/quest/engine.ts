@@ -57,6 +57,7 @@ export interface GameCtx {
   goal: number;
   /** Level of this run (1 = first time); games may use it to scale difficulty. */
   readonly level: number;
+  readonly combo: number;
   progress: number;
   over: boolean;
   fx: FX;
