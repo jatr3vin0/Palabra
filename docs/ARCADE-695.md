@@ -716,6 +716,8 @@ The Ram’s finale reuses the sector’s Spanish repair orders. Each bunker arms
 
 ## Ladrillos de Palabras · `ladrillos`
 
+Level ten now carries the paddle rally into Mazo de las Obras. Break the named brick in flight, charge a return into the moving Hammer, then bank a charged ball through the open core shutter. The wide paddle is earned in the walls. A wrong brick repeats its call, and a drain keeps previous Spanish credit.
+
 | Batch | Item | Initial finding | Current behavior and limits |
 | --- | --- | --- | --- |
 | 320 | 1 | Partial | True vertical center return, both wing angles tested. Gold cap covers the opening channel. The paddle shows both directions and the three shot paths. |

@@ -25,7 +25,7 @@ Run `node scripts/qa/check-pilgrimage.cjs` to check roster distribution, skill t
 
 Game | Pilgrimage setting | Final opponent | Phase objectives | Extra damage
 --- | --- | --- | --- | ---
-Ladrillos de Palabras | Muralla de Legalidad | Mazo de las Obras | Slide under the falling light → Change lanes to catch gold → Slide under the falling light |  Bank off a side wall
+Ladrillos de Palabras | Muralla de Legalidad | Mazo de las Obras | Bounce into the named brick → Charge and strike the sliding Hammer → Bank a charged ball into the open core | Wider paddle earned by named catches
 ¡Cruza la Calle! | Vado del Desaliento | Barquero del Pantano | Ferry gold to the green shore → Climb the gold steps → Deliver to the moving green dock |  Cross the middle from below
 La Serpiente Hambrienta | Huertos del Tentador | Serpiente del Engaño | Eat the chain from its head → Intercept the orbit → Eat the chain from its head |  Weave left and right twice
 Empuja la Palabra | Depósito de Cargas | Prensa del Agobio | Push the crate along its rail → Stay on the seal to charge → Push the crate along its rail |  Slide straight across

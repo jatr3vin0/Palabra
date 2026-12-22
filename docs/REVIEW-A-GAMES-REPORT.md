@@ -2191,3 +2191,15 @@ Chromium and WebKit passed 20 direct finale cases across portrait and landscape,
 The clean full sweep cleared 1,144 runs across 55 games and 572 levels with full Spanish credit. The standalone opened all 550 core stages in both engines and kept 110 live sessions through rotation. The archive matched all 2,169 required clips, and TypeScript reported no source diagnostics. Physical iPhone play and pronunciation review remain open.
 
 The fresh Invasores bot finished 3/3 with three hearts and no page errors. The static build passed with ALLOW_MISSING_VOICE=1.
+
+### Ladrillos · the Hammer’s last rally
+
+The two original walls still use their stage-specific brick layouts, Spanish supply catches and lesson quota. The old level-ten guardian dropped the ball and counted movement across proximity marks. Mazo de las Obras now stays a brick breaker. Slide the paddle across the court and change the return angle through its center and edges. A marker forecasts where the ball will return, and a dotted trail previews the current paddle angle near contact.
+
+The opening hits require the named pictured brick. In the second phase, a named brick charges the ball. The next return has to reach the sliding Hammer head. In the last phase, approach the core on a real rail bank while its shutter is open. Bad shots ricochet into a faster return, a wrong brick erupts and repeats its word, and a missed ball uses a shield or life. The earned relic widens the paddle. Finishing the second phase grants armor. Fire, debris and three phases of moving stone and metal mark the hits. Archived words come from the finished walls. No new spoken lines.
+
+The browser tests verify wrong-brick recovery without a grade change, a rally continuing after a hit, keyboard movement, a defeat and fresh retry, rotation in flight, and straight-shot rejection followed by an actual wall bank. They passed 28 checks across Chromium and WebKit in portrait and landscape. Four recording checks matched successive words to the displayed prompts and compared actual audio intervals. Eight final layout captures and before-and-after phase images accompany this pass.
+
+Twenty additional runs cleared all ten Ladrillos stages in desktop and landscape. Eight stress runs finished the Hammer with a real banked hit. The collection sweep cleared 1,144 runs across 55 games and 572 stages with full Spanish credit. Both browser engines opened all 550 core stages from the standalone and preserved 110 live sessions through rotation. The standalone matched all 2,169 required audio files. TypeScript reported no source diagnostics. Human pronunciation and physical iPhone play remain open.
+
+The fresh Ladrillos bot finished 3/3 with three hearts and no page errors in 54 seconds. The static build passed with ALLOW_MISSING_VOICE=1.
