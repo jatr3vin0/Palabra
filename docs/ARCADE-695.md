@@ -712,13 +712,13 @@ The Ram’s finale reuses the sector’s Spanish repair orders. Each bunker arms
 
 | Batch | Item | Initial finding | Current behavior and limits |
 | --- | --- | --- | --- |
-| 320 | 1 | Core found | Defeated riders leave hatching eggs. Diving at a matching marked egg grants shield and safety. The fixture checks wrong and correct dives separately. |
-| 320 | 2 | Core found | The higher lance wins and a narrow tie bounces. The height cue follows the duel. Horizontal flight and flaps tested on both phone browsers. |
+| 320 | 1 | Core found | Defeated riders leave hatching eggs. Diving at a matching marked egg grants shield and safety. The finale also makes two eggs fall after the sentry is hit twice. Browser tests catch the decoy, observe a neglected egg hatch into a live rider and confirm a wrong catch costs one heart. |
+| 320 | 2 | Core found | The higher lance wins and a narrow tie bounces. The height cue follows the duel. Trusted two-finger steering and sustained flap passed in portrait and landscape at levels one and ten. The final rider requires one high lance per exposed recovery. |
 | 320 | 3 | Core found | A late dragon warns with Cuidado. A head-on lance at mouth height defeats it. Reviewed the timing, facing and vertical tolerance in source. |
 | 320 | 4 | Core found | The hot zone targets the rider before a timed grab. Losing defense and the spare rescue are distinct from vocabulary credit. |
-| 320 | 5 | Core found | Timed ledges flash material names and disappear by wood and stone lifetime. Their positions move in later waves. |
+| 320 | 5 | Core found | Timed ledges flash material names and disappear by wood and stone lifetime. Ten courses now author different shelf positions, gust directions and sky colors. Wooden and stone ledges still include their timed releases. |
 | 320 | 6 | Core found | Three rider types pursue at different elevations and speeds. The first rider color is verified against the live recording at three preview sizes. |
-| 320 | 7 | Partial | Every third wave carries staggered ordinal eggs. Perfect catches earn triple and a rescue. An early catch changes the multiplier and replay never calls an already collected egg. Ignored eggs hatch. |
+| 320 | 7 | Partial | Every third wave carries staggered ordinal eggs. Perfect catches earn triple and a rescue. An early catch changes the multiplier and replay never calls an already collected egg. The valid current ordinal queues behind the playing line. WebKit and Chromium matched three archived clips to three ordinal catches without overlap. Ignored eggs hatch. |
 | 320 | 8 | Core found | Fast wooden landings skid. Countersteering with a flap arrests it, verified with an isolated momentum fixture. |
 
 ## El Laberinto · `laberinto`

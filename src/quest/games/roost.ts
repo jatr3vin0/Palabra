@@ -1,10 +1,11 @@
+import { wing } from "./joustWing";
 import { horizon } from "./horizons";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import { thumbs } from "./thumbs";
 import { T } from "../spoken";
 import { clamp } from "../draw";
-import { oval, slab, ring, runner, retain, type G } from "./field";
+import { line, oval, slab, ring, retain, type G } from "./field";
 import type { GameCtx, GameDef, Pt, Round } from "../engine";
 export const justa: GameDef = {
   id: "justa",
@@ -50,57 +51,21 @@ type Ledge = {
   wood?: boolean;
 };
 const gap = (a: number, b: number) => ((a - b + 1080) % 720) - 360;
-function wing(g: G, p: Flyer, ally: boolean) {
-  g.save();
-  g.translate(p.x, p.y);
-  const m = g.getTransform();
-  g.scale(
-    p.dir * 0.78 * Math.min(1.12, Math.hypot(m.b, m.d) / Math.hypot(m.a, m.c)),
-    0.78,
-  );
-  const color = ally
-    ? "#32efe0"
-    : p.mind === 1
-      ? "#eb5576"
-      : p.mind === 2
-        ? "#a8bcca"
-        : "#596dff";
-  const dark = ally ? "#075972" : "#5d243e";
-  // Two sweeping tails and layered feathers show direction even in silhouette.
-  for (let i = 0; i < 2; i++) {
-    g.fillStyle = i ? dark : color;
-    g.beginPath();
-    g.moveTo(-24, -10);
-    g.quadraticCurveTo(-70, 20, -85, 7 + i * 22);
-    g.quadraticCurveTo(-44, 46, -7, 9);
-    g.fill();
-  }
-  runner(g, -4, -3, 0, dark);
-  oval(g, 0, 0, 49, 24, dark);
-  oval(g, 4, -3, 44, 18, color);
-  oval(g, 32, -14, 23, 24, color);
-  oval(g, 40, -10, 15, 13, "#fff0cb");
-  oval(g, 42, -18, 5, 6, "#14203b");
-  oval(g, 44, -20, 2, 2, "white");
-  g.fillStyle = "#ffac39";
-  g.beginPath();
-  g.moveTo(51, -17);
-  g.lineTo(72, -9);
-  g.lineTo(52, -4);
-  g.fill();
-  g.rotate(-0.55 + Math.max(0, p.flap) * 7);
-  for (let i = 0; i < 4; i++) {
-    oval(
-      g,
-      -23 - i * 6,
-      6 - i * 6,
-      33 - i * 2,
-      9,
-      i === 3 ? "#fff7d0" : i % 2 ? color : dark,
-    );
-  }
-  g.restore();
-}
+const routes = [
+  { shelf: [[105, 595, 165], [615, 595, 165], [360, 462, 140]], sky: ["#293763", "#ae6383", "#ffa95c"], winds: 0 },
+  { shelf: [[136, 655, 192], [579, 557, 141], [259, 454, 108]], sky: ["#233249", "#557b91", "#ffcf9b"], winds: -24 },
+  { shelf: [[104, 548, 133], [601, 662, 177], [435, 494, 154]], sky: ["#242c4d", "#665d9b", "#fabb85"], winds: 28 },
+  { shelf: [[185, 590, 179], [598, 530, 146], [320, 419, 134]], sky: ["#293958", "#528a92", "#a9d4bb"], winds: 37 },
+  { shelf: [[146, 682, 181], [559, 650, 167], [379, 503, 160]], sky: ["#383059", "#686c8f", "#f0a28b"], winds: -37 },
+  { shelf: [[114, 559, 141], [618, 585, 140], [465, 419, 132]], sky: ["#292d59", "#5c5294", "#d096c6"], winds: 45 },
+  { shelf: [[204, 622, 180], [547, 541, 145], [119, 427, 130]], sky: ["#303052", "#a05a78", "#f6b99d"], winds: -52 },
+  { shelf: [[115, 619, 167], [604, 660, 183], [267, 494, 108]], sky: ["#2d3957", "#497c91", "#8dd8c3"], winds: 58 },
+  { shelf: [[162, 543, 143], [574, 480, 138], [392, 635, 136]], sky: ["#313957", "#8b6296", "#caaaef"], winds: -66 },
+  { shelf: [[107, 680, 176], [609, 578, 138], [468, 443, 140]], sky: ["#2c234a", "#a55675", "#ed8e82"], winds: 78 },
+] as const;
+const foothills = ["#b05a74", "#743967", "#482951"];
+const baseShelf = [360, 770, 240] as const;
+
 function say(
   g: G,
   str: string,
@@ -119,6 +84,8 @@ function say(
 export function roost(c: GameCtx, radio = false) {
   c.manualEnd = true;
   const level = (c as GameCtx & { level?: number }).level ?? 1;
+  const route = routes[Math.min(9, Math.max(0, level - 1))];
+  const skies = new WeakMap<G, CanvasGradient>();
   const rivals: Flyer[] = [],
     eggs: Egg[] = [],
     ledges: Ledge[] = [];
@@ -171,6 +138,20 @@ export function roost(c: GameCtx, radio = false) {
     bonus = 0,
     lastBonus = 0;
   const festival = () => wave % 3 === 0;
+  let cueAt = 0, cueHeard = -1;
+  function callOrdinal() {
+    const currentWave = wave, currentOrdinal = ordinal;
+    cueAt = age;
+    cueHeard = -1;
+    if (!radio) return;
+    const valid = () => wave === currentWave && ordinal === currentOrdinal && !c.over && !ready;
+    (c.say as (line: string, played: () => void, valid: () => boolean, started: () => void) => void)(
+      order[ordinal - 1], () => {}, valid, () => { cueHeard = age; },
+    );
+  }
+  function canCatch(egg: Egg) {
+    return !egg.order || !radio || cueHeard >= 0 && age >= cueHeard + .25 || age >= cueAt + 1.25;
+  }
   function take(n: number) {
     if (n !== ordinal) {
       perfect = false;
@@ -180,7 +161,7 @@ export function roost(c: GameCtx, radio = false) {
     caught |= 1 << (n - 1);
     while (ordinal <= 3 && caught & (1 << (ordinal - 1))) ordinal++;
     if (ordinal <= 3) {
-      if (radio) c.say(order[ordinal - 1]);
+      callOrdinal();
       return;
     }
     multiplier = perfect ? 3 : 1;
@@ -266,27 +247,17 @@ export function roost(c: GameCtx, radio = false) {
     age = 0;
     ledges.length = 0;
     const offset = (wave + level) % 3;
-    for (const [a, b, w] of [
-      [360, 770, 240],
-      [105, 595, 165],
-      [615, 595, 165],
-      [360, 462, 140],
-    ]) {
-      const x = a === 360 ? a + (b === 462 ? (offset - 1) * 125 : 0) : a;
+    for (let i = 0; i < 4; i++) {
+      const [a, b, w] = i === 0 ? baseShelf : route.shelf[i - 1];
+      const wood = i === 1 || i === 3;
+      const x = a + (i === 3 ? (offset - 1) * 38 : 0);
       ledges.push({
         x,
         home: x,
-        wood: b === 462 || a === 105,
-        end:
-          wave < 2 || b === 770
-            ? undefined
-            : b === 462
-              ? 7
-              : a === 105
-                ? 12
-                : 19,
-        y: b + (a === 105 ? offset * 30 : a === 615 ? -offset * 24 : 0),
-        w: w - level * 3,
+        wood,
+        end: wave < 2 || i === 0 ? undefined : i === 3 ? 7 : i === 1 ? 12 : 19,
+        y: b + (i === 1 ? offset * 16 : i === 2 ? -offset * 13 : 0),
+        w: w - level * 2,
         phase: b,
       });
     }
@@ -301,7 +272,7 @@ export function roost(c: GameCtx, radio = false) {
           gone: false,
           order: i + 1,
         });
-      if (radio) c.say(order[0]);
+      callOrdinal();
       return;
     }
     const n = wave === 1 ? 2 : wave === 2 ? 3 : 4;
@@ -443,9 +414,11 @@ export function roost(c: GameCtx, radio = false) {
         shield = 1;
       }
     } else {
+      if (c.held("up") && dive <= 0) flap();
       const dir = +c.held("right") - +c.held("left") || (hold > 0 ? steer : 0);
+      const wind = hero.y < 585 ? route.winds * Math.max(0, Math.sin(age * 1.1)) : 0;
       hero.vx =
-        clamp(hero.vx + dir * dt * 977, -354, 354) *
+        clamp(hero.vx + (dir * 977 + wind) * dt, -354, 354) *
         Math.pow(skid > 0 ? 0.999 : dir ? 0.98 : 0.78, dt * 10);
       if (Math.abs(hero.vx) > 24) hero.dir = Math.sign(hero.vx);
       slide(hero, dt);
@@ -550,6 +523,7 @@ export function roost(c: GameCtx, radio = false) {
       }
       if (
         egg.age > (egg === marked ? 1.3 : 0.28) &&
+        canCatch(egg) &&
         respawn <= 0 &&
         Math.hypot(gap(egg.x, hero.x), egg.y - hero.y) < 61
       ) {
@@ -589,16 +563,20 @@ export function roost(c: GameCtx, radio = false) {
     }
   }
   function paint(g: G) {
-    const sky = g.createLinearGradient(0, 200, 0, 978);
-    sky.addColorStop(0, "#293763");
-    sky.addColorStop(0.55, "#ae6383");
-    sky.addColorStop(1, "#ffa95c");
+    let sky = skies.get(g);
+    if (!sky) {
+      sky = g.createLinearGradient(0, 200, 0, 978);
+      sky.addColorStop(0, route.sky[0]);
+      sky.addColorStop(.55, route.sky[1]);
+      sky.addColorStop(1, route.sky[2]);
+      skies.set(g, sky);
+    }
     g.fillStyle = sky;
     g.fillRect(0, 0, 720, 1000);
     horizon(g, c);
     oval(g, 478, 556, 129, 129, "#ffda91");
     for (let j = 0; j < 3; j++) {
-      g.fillStyle = ["#b05a74", "#743967", "#482951"][j];
+      g.fillStyle = foothills[j];
       g.beginPath();
       g.moveTo(0, 970);
       for (let i = 0; i <= 720; i += 24)
@@ -612,6 +590,12 @@ export function roost(c: GameCtx, radio = false) {
       g.lineTo(720, 980);
       g.fill();
     }
+    if (route.winds && Math.sin(age * 1.1) > .2)
+      for (let i = 0; i < 9; i++) {
+        const x = (7200 + route.winds * time + i * 109) % 720;
+        const y = 333 + (i * 79) % 227;
+        line(g, x, y, x + Math.sign(route.winds) * 38, y + 4, "#fff8cb50", 2);
+      }
     for (const b of ledges) {
       if (b.end && b.end - age < (b.wood ? 2.3 : 4))
         say(g, b.wood ? "madera" : "piedra", b.x, b.y - 20, 20);
@@ -683,11 +667,15 @@ export function roost(c: GameCtx, radio = false) {
         );
       wing(g, hero, true);
       textArrow(g, hero.x, hero.y - 95);
-      const rival = rivals
-        .filter((p) => age >= p.arrival)
-        .sort(
-          (a, b) => Math.abs(gap(a.x, hero.x)) - Math.abs(gap(b.x, hero.x)),
-        )[0];
+      let rival: Flyer | undefined;
+      let distance = Infinity;
+      for (const p of rivals) if (age >= p.arrival) {
+        const dx = Math.abs(gap(p.x, hero.x));
+        if (dx < distance) {
+          distance = dx;
+          rival = p;
+        }
+      }
       if (rival)
         say(
           g,
@@ -700,17 +688,24 @@ export function roost(c: GameCtx, radio = false) {
           262,
           21,
         );
-      if (timer > 3.8)
-        say(
-          g,
-          timer > 4.5 ? "caliente" : "🖐️",
-          clamp(troll, 60, 660),
-          820,
-          timer > 4.5 ? 21 : 74,
-        );
+      if (timer > 4.5) say(g, "caliente", clamp(troll, 60, 660), 820, 21);
+      else if (timer > 3.8) {
+        for (let i = 0; i < 5; i++) {
+          const px = troll + (i - 2) * 18;
+          line(g, px, 880, px + Math.sin(time * 11 + i) * 14, 796 + Math.abs(i - 2) * 16, "#ff5b52", 12);
+          line(g, px, 879, px + 5, 822 + Math.abs(i - 2) * 13, "#ffd477", 5);
+        }
+      }
       if (dragon >= -65 && dragon < 830) {
-        say(g, "🦖", dragon, dy, 69);
-        ring(g, dragon + 27, dy, 14, "#ffdf54");
+        for (let i = 5; i >= 0; i--) {
+          const px = dragon - i * 22, py = dy + Math.sin(time * 9 - i) * 15;
+          oval(g, px, py, 22 - i * 2, 16 - i, "#763550");
+          line(g, px - 8, py, px, py - 18 + i, "#ff877c", 4);
+        }
+        oval(g, dragon + 24, dy, 24, 16, "#ff9676");
+        oval(g, dragon + 29, dy - 6, 5, 4, "#fff3b8");
+        line(g, dragon + 25, dy + 12, dragon + 61, dy + 6, "#401b3a", 5);
+        ring(g, dragon + 27, dy, 17, "#ffdf54");
       }
     }
     slab(g, 0, 173, 720, 68, "#131634");
@@ -826,6 +821,7 @@ export function roost(c: GameCtx, radio = false) {
       c.assisted = true;
     },
     act: flap,
+    joustKit: () => ({ shield, rescue }),
     dir(d: string) {
       if (d === "down") {
         plunge();
@@ -846,6 +842,8 @@ export function roost(c: GameCtx, radio = false) {
       troll,
       skid,
       ordinal,
+      cueAt,
+      cueHeard,
       power,
       notice,
       marked,

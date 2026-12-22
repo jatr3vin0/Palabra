@@ -131,7 +131,7 @@ export function thumbs<S extends Scene>(c: GameCtx, id: Id, scene: S): S {
       box.style.setProperty("--pad", size + "px");
 
       pad.wide = expand;
-      if (!wide && !["aventura","barriles","tuberias","comando","capsulas","defensor","modulo","selva","zona"].includes(id)) box.style.display = "none";
+      if (!wide && !["aventura","barriles","tuberias","comando","capsulas","defensor","modulo","selva","zona","justa"].includes(id)) box.style.display = "none";
       else box.style.display = "";
     }
     function steer(e: PointerEvent) {
@@ -202,6 +202,7 @@ export function thumbs<S extends Scene>(c: GameCtx, id: Id, scene: S): S {
           if(i===1){useFinger=e.pointerId;scene.dir?.("down");return}
           jumpFinger=e.pointerId;
         }
+        if (id === "justa" && i === 0) jumpFinger = e.pointerId;
         if (id === "selva" && i === 1) {
           useFinger = e.pointerId;
           scene.dir?.("down");
