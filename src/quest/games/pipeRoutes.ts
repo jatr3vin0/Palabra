@@ -233,6 +233,19 @@ const routes: readonly PipeRoute[] = [
 
 export const pipeRoute = (course: number) => routes[course % routes.length];
 
+export const returnValves = [
+  { side: -1, prize: "+1 POW" },
+  { side: 1, prize: "+5 monedas" },
+  { side: 1, prize: "Paso lento · 3 s" },
+  { side: -1, prize: "+1 reserva" },
+  { side: 1, prize: "Escudo" },
+  { side: -1, prize: "+2 POW" },
+  { side: -1, prize: "Calma · 5 s" },
+  { side: 1, prize: "Deshielo" },
+  { side: -1, prize: "Fuerza · 12 s" },
+  { side: 1, prize: "Desvía la tormenta" },
+] as const;
+
 export function pipeFrame(route: PipeRoute) {
   if (typeof document === "undefined") return;
   const canvas = document.createElement("canvas");

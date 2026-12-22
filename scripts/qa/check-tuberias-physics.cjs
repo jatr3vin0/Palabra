@@ -251,6 +251,35 @@ test("A recovery-window kick doubles points", () => {
     assert.equal(d().score, late ? 2000 : 1000);
   }
 });
+test("Each course pays only for its named shell reaching the marked valve first", () => {
+  for (let level = 1; level <= 10; level++) {
+    for (const hit of [false, true]) {
+      const f = start(level);
+      const { valve } = f.d();
+      const subject = f.en[0];
+      Object.assign(subject, { x: 360, y: 877, tier: 0, armor: false, delay: 0, solid: true, kind: 0 });
+      f.silent();
+      f.flip(subject);
+      assert(f.heard.includes(valve.side < 0 ? T.colTiltL : T.colTiltR));
+      f.P.face = valve.side * (hit ? 1 : -1);
+      f.launch(subject);
+      const score = f.d().score, coins = f.c.extraCoins;
+      assert.equal(f.c.progress, 1);
+      assert.equal(f.d().valveSpent, false);
+      f.rollShell(.6);
+      assert.equal(f.d().valveSpent, hit);
+      assert.equal(f.d().score, score + (hit ? 850 : 0));
+      assert.equal(f.c.progress, 1);
+      if (level === 2) assert.equal(f.c.extraCoins, coins + (hit ? 5 : 0));
+      if (hit && level === 3) assert(f.d().slow >= 3);
+      if (hit && level === 8) assert.equal(f.d().ice, 0);
+      if (hit && level === 9) assert(f.d().heat >= 12);
+      f.rollShell(2);
+      assert.equal(f.c.progress, 1);
+      assert.equal(f.d().valveSpent, hit);
+    }
+  }
+});
 test("Sliding shells can be ridden, chain three, bounce and recharge", () => {
   const { launch, rollShell, P, en, d, ready, scene, spend, c } = start();
   ready();

@@ -1,6 +1,6 @@
 import { T } from "../spoken";
 import { beast } from "./pipeArt";
-import { pipeFrame, pipeRoute } from "./pipeRoutes";
+import { pipeFrame, pipeRoute, returnValves } from "./pipeRoutes";
 import { horizon } from "./horizons";
 import { setPiece } from "./scenery";
 import { stageIndex, mission, onSurge, tier } from "./review";
@@ -33,6 +33,10 @@ export const tuberias: GameDef = mission({
       ledge = 752,
       high = 590;
     const layout = pipeRoute(course);
+    const valve = returnValves[course],
+      valveX = valve.side < 0 ? 24 : 696,
+      valveCall = valve.side < 0 ? T.colTiltL : T.colTiltR,
+      valveHint = (valve.side < 0 ? "← Válvula · " : "Válvula → · ") + valve.prize;
     const backdrop = pipeFrame(layout);
     const groundLane = [[0, 720]] as const;
     const coinLanes = [groundLane, [[93, 661]], [[255, 591]]] as const;
@@ -155,6 +159,10 @@ export const tuberias: GameDef = mission({
       awaiting = false,
       teamAt = 0,
       buffer = 0;
+    let valveSpent = false,
+      valveAnnounced = false,
+      valveFlash = 0,
+      valveShell = false;
     const recoveryClips = [T.tbThree, T.tbTwo, T.tbRise];
     const recoveryThresholds = [3, 2, 0.62];
     type RecoveryCue = {
@@ -259,6 +267,7 @@ export const tuberias: GameDef = mission({
       waveLabel = titles[chapter] + "   ·   " + phase + "/" + ctx.goal;
       age = 0;
       answered = false;
+      valveAnnounced = false;
       first = true;
       shield = false;
       star = -1;
@@ -377,6 +386,10 @@ export const tuberias: GameDef = mission({
       e.solid = true;
       e.hop = 0;
       e.flash = 0.32;
+      if (!valveSpent && !valveAnnounced && !answered && target(e)) {
+        valveAnnounced = true;
+        speak(valveCall, 2);
+      }
       ctx.fx.burst(e.x, e.y, "#62f7ff", 14);
       ctx.sfx("pop");
       if (e.kind === 3 && e.tier === 0) {
@@ -457,6 +470,7 @@ export const tuberias: GameDef = mission({
         return;
       }
       const good = target(e) && !answered;
+      valveShell = good && !byPal && !valveSpent;
       if (good) {
         answered = true;
         ctx.answer(true, e.x, e.y, rd.target);
@@ -494,6 +508,31 @@ export const tuberias: GameDef = mission({
       lastCount = 1;
       chainWait = 0;
     }
+    function feedValve() {
+      valveSpent = true;
+      valveFlash = 1.65;
+      switch (course) {
+        case 0: regain(); break;
+        case 1: ctx.extraCoins += 5; break;
+        case 2: slow = Math.max(slow, 3); break;
+        case 3: bank = Math.min(3, bank + 1); break;
+        case 4: shield = true; break;
+        case 5: regain(); regain(); break;
+        case 6: gust = 0; next += 5; break;
+        case 7: ice = fall = 0; break;
+        case 8: heat = Math.max(heat, 12); break;
+        case 9:
+          fire = -1;
+          ice = fall = gust = 0;
+          warning = false;
+          next = Math.max(next, 7);
+          break;
+      }
+      points(850, 360, 461);
+      ctx.fx.burst(valveX, floor() - 40, layout.light, 64);
+      ctx.fx.burst(valveX, floor() - 117, "#fff4b2", 27);
+      ctx.sfx("win");
+    }
     function rollShell(dt: number) {
       if (slideTime <= 0) {
         ride = 0;
@@ -503,6 +542,8 @@ export const tuberias: GameDef = mission({
       shell += roll * dt;
       if (shell < 24 || shell > 696) {
         shell = clamp(shell, 24, 696);
+        if (valveShell && shell === valveX && ricochet === 0) feedValve();
+        valveShell = false;
         if (ricochet >= 1 || ctx.held("down") || anticipate) {
           regain();
           slideTime = 0;
@@ -1014,6 +1055,7 @@ export const tuberias: GameDef = mission({
         arc -= dt;
         cool -= dt;
         perkTime -= dt;
+        valveFlash -= dt;
         P.inv = Math.max(0, P.inv - dt);
         if (quiet <= 0 && queued && queueFor > 0) {
           ctx.say(queued);
@@ -1192,6 +1234,10 @@ export const tuberias: GameDef = mission({
         slideTime,
         juggles,
         shell,
+        valve,
+        valveSpent,
+        valveShell,
+        valveFlash,
         call,
         pal: { ...pal },
         en: en.map((e) => ({ ...e, w: e.w.es })),
@@ -1342,6 +1388,10 @@ export const tuberias: GameDef = mission({
         );
         if (phase === 1 && age < 2.5)
           label("↑  Bump below    ·    ↔  Kick", 360, 409, 26, "#a5fdf8");
+        else if (valveFlash > 0) {
+          slab(g, 147, 385, 426, 48, "#193e4c", 14);
+          label(valve.prize, 360, 409, 25, layout.light);
+        }
         else if (perkTime > 0) {
           slab(g, 145, 386, 430, 50, "#13324d", 14);
           label(layout.reward.badge, 360, 410, 26, layout.light);
@@ -1385,6 +1435,13 @@ export const tuberias: GameDef = mission({
             if (i === 0 || rule === 5)
               label(rule === 5 ? "↑" : "↓", x, y, 25, "#ffde66");
           }
+        }
+        if ((!valveSpent && valveAnnounced) || valveFlash > 0) {
+          const y = floor() - 44;
+          ring(g, valveX, y, 30 + Math.sin(clock * 7) * 4, layout.light);
+          if (valveFlash > 0) ring(g, valveX, y, 63 - valveFlash * 16, "#ffd579");
+          slab(g, 207, 936, 306, 34, "#071735e8", 12);
+          label(valveHint, 360, 954, 17, layout.light);
         }
         if (rule === 2) {
           slab(g, 0, 864, 720, 66, "#2799eaa1", 0);

@@ -243,6 +243,41 @@ async function scenario({ level, mode }) {
       d().charges === stock && c.progress === 0 && c.wrong === 0,
       "no debit or word credit",
     );
+  } else if (mode === "valve") {
+    const choose = () => d().en.find(o => o.marked && o.w === d().target);
+    const side = d().valve.side;
+    until(() => {
+      const o = choose();
+      return o.delay <= 0 && o.x > 119 && o.x < 601;
+    }, 840);
+    const aligned = () => {
+      const o = choose();
+      const ahead = (o.x - d().x) * side;
+      return o.delay <= 0 && ahead >= 76 && ahead <= 119;
+    };
+    for (let j = 0; j < 280 && !aligned() && !c.over; j++) {
+      const wanted = Math.max(27, Math.min(693, choose().x - side * 96));
+      const step = Math.sign(wanted - d().x);
+      pad(stick, step, 0);
+      tick(3);
+      pad(stick, 0, 0, false);
+    }
+    check(aligned(), "get behind the named shell");
+    tap(475, 306);
+    const o = choose();
+    check(o.stun > 4 && !d().valveSpent && !c.progress, "only a flip so far");
+    until(() => choose().tier === 0, 230);
+    snap("valve-marked");
+    pad(stick, side, 0);
+    try {
+      until(() => c.progress === 1 || c.wrong > 0, 150);
+    } finally {
+      pad(stick, 0, 0, false);
+    }
+    check(c.progress === 1 && !c.wrong && d().valveShell, "named shell travels from the kick");
+    until(() => d().valveSpent, 160);
+    check(d().valveFlash > 0 && c.progress === 1, "physical valve strike pays no extra learning credit");
+    snap("valve-hit");
   } else if (mode === "weather") {
     // Dodge active ground hazards rather than treating one safe spot in
     // the previous layout as permanent cover.
@@ -369,12 +404,13 @@ async function scenario({ level, mode }) {
         Object.assign(__quest.save(), { stage: 2, gender: "boy" });
       });
       for (const mode of (
-        process.env.MODES || "partner,weather,right,retry,recovery"
+        process.env.MODES || "partner,weather,right,retry,recovery,valve"
       ).split(",")) {
         for (let level = 1; level <= 10; level++) {
           // Test the held quake on the first three distinct floor layouts.
           // Reverse-valve layouts are verified by the chapter and model probes.
           if (mode === "recovery" && ![1, 3, 5].includes(level)) continue;
+          if (mode === "valve" && level > 4) continue;
           const { shots, ...result } = await p.evaluate(scenario, {
             level,
             mode,

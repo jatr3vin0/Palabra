@@ -1,7 +1,7 @@
 import type { GameCtx, Pt, Scene, Session } from "../engine";
 import type { LessonId } from "./lessons";
 import { landscape, palette, setHorizon } from "./horizons";
-import { line, oval, ring, tau, type G } from "./field";
+import { line, oval, ring, slab, tau, type G } from "./field";
 
 import { journey, actions, relicRule } from "./pilgrimage";
 import { effigy } from "./effigy";
@@ -10,6 +10,7 @@ import { trial } from "./trials";
 import { lantern } from "./trails";
 import { assault } from "./assault";
 import { oreCart, oreOrders, oreX, oreY } from "./demasAssault";
+import { drainOrders, drainShell, drainShellX, drainShellY } from "./drainAssault";
 // The order changes by route. Each row visits all nine outer regions once.
 // Formation, gift and end sequence use separate indices so successive games
 // don't always pair the same guardian with the same ability.
@@ -111,7 +112,8 @@ export function expedition(
   const route = routes[id],
     level = 1 + ((Math.max(1, position) - 1) % 10),
     final = level === 10,
-    mine = final && id === "gemas";
+    mine = final && id === "gemas",
+    sewer = final && id === "tuberias";
   const visit = journey(id, route, level),
     { area: biome, gift, moves, boss, place, bonus, power } = visit;
   const seed = 937 * route + position * 239,
@@ -167,8 +169,11 @@ export function expedition(
     flash = 0,
     retreat = 0,
     fragment = 0,
-    portal = 0;
-  const instruction = () => mine ? oreOrders[phase] : actions[kind];
+    portal = 0,
+    latch = false;
+  const instruction = () => mine ? oreOrders[phase] : sewer ? drainOrders[phase] : actions[kind];
+  const needsLatch = () => sewer && phase === 0 && !latch;
+  const underPlate = () => Math.min(891, v + 89);
   let carrying = false,
     dockX = 360,
     dockY = 810,
@@ -250,6 +255,7 @@ export function expedition(
     index++;
     chain = 0;
     carrying = false;
+    latch = false;
     clock = 0;
     hold = 0;
     fragment = kind === 3 ? 1 : 0;
@@ -428,8 +434,8 @@ export function expedition(
           u = ox + 45 * sin(4 * f);
           break;
         case 1:
-          u = mine ? oreX(f, index) : 360 + 262 * sin(f * 1.7 + index);
-          v = mine ? oreY(f, index) : 690 - 134 * Math.abs(sin(f * 4));
+          u = mine ? oreX(f, index) : sewer ? drainShellX(f, index) : 360 + 262 * sin(f * 1.7 + index);
+          v = mine ? oreY(f, index) : sewer ? drainShellY(f, index) : 690 - 134 * Math.abs(sin(f * 4));
           break;
         case 2:
           u = 360 + 247 * cos(f * 1.45 + index);
@@ -511,11 +517,16 @@ export function expedition(
       y += (v - y) * dt * 3;
     }
     mastery?.step(x, y, u, v, dt);
+    if (needsLatch() && Math.hypot(x - u, y - underPlate()) < 31) {
+      latch = true;
+      c.fx.burst(u, v + 43, "#8ffff1", 24);
+      c.sfx("flip");
+    }
     const near =
       (trait(8) && Math.abs(x - u) < radius + 19 && Math.abs(y - v) < radius) ||
       Math.hypot(x - u, y - v) < radius ||
       (earned && gift === 5 && Math.hypot(720 - x - u, y - v) < radius);
-    if (near) {
+    if (near && !needsLatch()) {
       if (!carrying && transit()) {
         carrying = true;
         hold = 0;
@@ -669,6 +680,18 @@ export function expedition(
     }
     if (kind === 17) ring(g, u, v, 83 - 31 * (clock % 1), ink);
     if (kind === 19) line(g, u - 53, v - 47, u + 53, v - 47, ink, 12);
+    if (sewer && phase === 0) {
+      slab(g, u - 65, v + 28, 130, 16, latch ? "#71f3d1b7" : "#ac9f78e0", 6);
+      if (needsLatch()) {
+        ring(g, u, underPlate(), 27, "#8ffff1", 1);
+        label(g, "↑", u, underPlate(), 27, "#bdfcef");
+      }
+    }
+    if (sewer && phase === 2) {
+      for (let i = 0; i < 3; i++)
+        line(g, 82, 612 + i * 114, 638, 612 + i * 114, "#d7bf8c65", 5);
+      drainShell(g, u, v, 26, clock * 2.7, false);
+    }
     if (rail()) {
       line(g, 55, 811, 665, 811, "#95ffdf59", 6);
       line(g, x - 64, 805, x + 64, 805, "#8cfff0", 16);
@@ -842,13 +865,13 @@ export function expedition(
       if (!active) act?.call(scene);
     };
     scene.hint = () => {
-      if (active) aim({ x: u, y: v });
+      if (active) aim({ x: u, y: needsLatch() ? underPlate() : v });
       else hint?.call(scene);
     };
     scene.solve = () => {
       if (!active) return solve?.call(scene);
       target.x = u;
-      target.y = v;
+      target.y = needsLatch() ? underPlate() : v;
       return target;
     };
     Object.assign(scene, {
@@ -872,6 +895,7 @@ export function expedition(
         action: instruction(),
         guide: relic.guide,
         moves,
+        ...(sewer ? { latch } : {}),
       }),
     });
   }

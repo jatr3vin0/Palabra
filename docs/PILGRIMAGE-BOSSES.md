@@ -55,7 +55,7 @@ Pastillas y Virus | Hospital de Misericordia | Peste del Rencor | Break the shel
 Gemas Rompedoras | Minas de Demas | Demas el Avaro | Break ore and catch the shard → Move the ore cart along its track → Intercept bouncing ore |  Cut across on a diagonal
 Burbujas de Palabras | Pozos de Agua Viva | Leviatán de Espuma | Intercept the rebound → Intercept the orbit → Break the shell, catch both halves |  Bounce off the bottom
 Vigas y Barriles | Andamios del Castillo | Gigante Desesperación | Get under the ledge to leap → Intercept the rebound → Climb the gold steps |  Reach the top from the left
-Tuberías y Tortugas | Acueductos del Alivio | Guardián del Desagüe | Get under the ledge to leap → Follow the right-angle path → Intercept the rebound |  Rise, then drop onto gold
+Tuberías y Tortugas | Acueductos del Alivio | Guardián del Desagüe | Get beneath the pressure plate → Open three valves → Catch the shell along its deck banks | Open each latch from below before striking gold
 Comando Palabra | Fortín de la Opresión | Capitán Tirano | Line up below the shield to fire → Get under the ledge to leap → Join the two live terminals |  Cover 320 without taking a hit
 Escuadrilla del Pacífico | Alas del Socorro | Albatros de la Tempestad | Intercept the orbit → Climb the gold steps → Line up below the shield to fire |  Loop up and back down
 Rayo Violeta | Grieta del Relámpago | Aguijón de la Ira | Join the two live terminals → Line up below the shield to fire → Break the shell, catch both halves |  Flash across in under 1s

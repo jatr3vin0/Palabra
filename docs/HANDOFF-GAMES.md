@@ -116,7 +116,7 @@ Any new spoken text (game `name`, `howto`, prompt strings) must go through the v
 
 **21 December · Pompas de luna**  Safe retry moorings, enemy fire warnings and a short-range guide fix. All 729 level-seven carrier orders now clear in the model. See [the review report](REVIEW-A-GAMES-REPORT.md) for browser coverage.
 
-**21 December · Tuberías y Tortugas**  Ten pipe maps now route players and enemies through different deck openings. Flip and kick the named shell to earn a local bonus. See [the review report](REVIEW-A-GAMES-REPORT.md) for touch, audio and campaign checks.
+**21 December · Tuberías y Tortugas**  Ten pipe maps route players and enemies through different deck openings. Bank the named shell into the marked wall for the local valve reward. The final Drain Guardian uses steam shafts, ricocheting shells and a rising flood. See [the review report](REVIEW-A-GAMES-REPORT.md) for touch, audio and campaign checks.
 
 **21 December · Cumbres de jade**  Ten routes and 24 peak maps have reachable starting paths. The first correct rune opens the blue shortcuts and pays the local perk. See [the review report](REVIEW-A-GAMES-REPORT.md) for campaign, touch and audio checks.
 

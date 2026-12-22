@@ -951,7 +951,7 @@ Ten courses now offer 24 peak paths. Correct Spanish activates the blue shortcut
 | --- | --- | --- | --- |
 | 225 | 1 | Core found | Turtles flip on a bump, crabs accelerate and reverse before the second hit, and a fly has intermittent safe landing windows. Each has its own sprite and warning. A shockwave bypasses the ordinary bump rules. |
 | 225 | 2 | Partial | Rocking accelerates as the timer runs out. Every flipped enemy has audible three, two and stand-up warnings. Enemies at the same beat share the call and each enemy displays its own timer. A queued warning expires if the relevant enemy is kicked. |
-| 225 | 3 | Core found | The player’s facing directs the kick. A sliding shell can clear unmarked enemies. A bank shot sends a visible impulse into the ledge above. |
+| 225 | 3 | Core found | The player’s facing directs the kick. A sliding shell can clear unmarked enemies. A bank shot sends a visible impulse into the ledge above. Each course now marks a wall valve. The first bank of the correctly named shell must hit that wall to pay its local reward. |
 | 225 | 4 | Core found | The three panels show Uno, Dos and Tres. One or two charges buy a local shock, three flip the full active arena. Natural refill after five waves plus skill-based recharges. |
 | 225 | 5 | Partial | A rattling valve and translucent preview mark each arrival. A Spanish arrival call is requested before it emerges. Simultaneous events can compete for the audio channel. |
 | 225 | 6 | Core found | Alternating orange and green fireballs accelerate and bounce. A warning, sound effect and ¡Fuego! precede the hazard. Duck under a high bounce or jump over a low one. |
