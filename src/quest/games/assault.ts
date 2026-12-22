@@ -16,6 +16,7 @@ import { tyrantAssault } from "./tyrantAssault";
 import { raptorAssault } from "./raptorAssault";
 import { scribeAssault } from "./scribeAssault";
 import { messengerAssault } from "./messengerAssault";
+import { weaverAssault } from "./weaverAssault";
 const { sin, cos } = Math;
 // Telegraph, live time, recovery and radius. Longer casts trade distance
 // for warning instead of simply punishing the same reaction time.
@@ -49,6 +50,7 @@ export function assault(visit: ReturnType<typeof journey>) {
   if (visit.id === "defensor" && visit.slot >= 150) return raptorAssault();
   if (visit.id === "deletrea" && visit.slot >= 150) return scribeAssault();
   if (visit.id === "frases" && visit.slot >= 150) return messengerAssault();
+  if (visit.id === "conecta" && visit.slot >= 150) return weaverAssault();
   const path = outline(visit),
     final = visit.slot >= 150;
   const face = final ? visit.slot - 150 : visit.family,

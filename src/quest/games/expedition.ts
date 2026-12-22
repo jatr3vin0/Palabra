@@ -16,6 +16,7 @@ import { raptorOrders } from "./raptorAssault";
 import { carvedGlyph, glyphX, glyphY, scribeOrders } from "./scribeAssault";
 import { T } from "../spoken";
 import { ferry, messengerDockX, messengerDockY, messengerOrders, relayX, relayY } from "./messengerAssault";
+import { paintWeaver, weaverCircuit, weaverOrders } from "./weaverAssault";
 // The order changes by route. Each row visits all nine outer regions once.
 // Formation, gift and end sequence use separate indices so successive games
 // don't always pair the same guardian with the same ability.
@@ -123,6 +124,7 @@ export function expedition(
     rescue = final && id === "defensor",
     archive = final && id === "deletrea",
     tower = final && id === "frases";
+  const web = final && id === "conecta" ? weaverCircuit() : undefined;
   const visit = journey(id, route, level),
     { area: biome, gift, moves, boss, place, bonus, power } = visit;
   const seed = 937 * route + position * 239,
@@ -180,7 +182,7 @@ export function expedition(
     fragment = 0,
     portal = 0,
     latch = false;
-  const instruction = () => mine ? oreOrders[phase] : sewer ? drainOrders[phase] : fort ? tyrantOrders[phase] : rescue ? raptorOrders[phase] : archive ? scribeOrders[phase] : tower ? messengerOrders[phase] : actions[kind];
+  const instruction = () => web ? weaverOrders[phase] : mine ? oreOrders[phase] : sewer ? drainOrders[phase] : fort ? tyrantOrders[phase] : rescue ? raptorOrders[phase] : archive ? scribeOrders[phase] : tower ? messengerOrders[phase] : actions[kind];
   const needsLatch = () => ((sewer || fort) && phase === 0 || tower && phase === 2) && !latch;
   const underPlate = () => Math.min(891, v + 89);
   const switchX = () => ox + (ox < 360 ? -97 : 97);
@@ -206,7 +208,7 @@ export function expedition(
   const trait = (n: number) => earned && relic.trait === n;
   const ship = moves[0] === 18 || moves[0] === 7 || moves[0] === 12;
   const transit = () =>
-    kind === 2 || kind === 4 || kind === 9 || kind === 11 || kind === 15;
+    !web && (kind === 2 || kind === 4 || kind === 9 || kind === 11 || kind === 15);
   const rail = () => kind === 0 || kind === 18;
   const delay = () =>
     kind === 6
@@ -269,6 +271,7 @@ export function expedition(
   function choose() {
     warning=.55;
     index++;
+    web?.reset(phase, index);
     chain = 0;
     carrying = false;
     ferryDelay = 0;
@@ -368,6 +371,11 @@ export function expedition(
       c.sfx("win");
       c.extraCoins += final ? 3 : 1;
       if (final && phase < 2) {
+        if (web && phase === 1) {
+          armor++;
+          c.fx.burst(x, y, "#8cffda", 47);
+          c.sfx("flip");
+        }
         phase++;
         prepare();
         return;
@@ -435,6 +443,41 @@ export function expedition(
       360 +
       (59 + visit.family * 5) * sin(age * (1 + visit.organ * 0.12) + seed);
     by = 363 + 18 * sin(age * 3.4);
+    if (web) {
+      if (web.called()) {
+        const circuit = index;
+        (c.say as (text: string, played: () => void, valid: () => boolean) => void)(
+          web.word(), () => {}, () => index === circuit && !c.over && !done,
+        );
+      }
+      const point = web.point();
+      u = point.x;
+      v = point.y;
+      mastery?.step(x, y, u, v, dt);
+      switch (web.step(dt, x, y, clock)) {
+        case "short":
+          c.fx.burst(x, y, "#ff6239", 42);
+          damage();
+          break;
+        case "broken":
+          c.fx.burst(x, y, "#f388ff", 21);
+          c.sfx("bad");
+          break;
+        case "wired":
+          c.fx.burst(u, v, "#93ffdb", 24);
+          c.sfx("pop");
+          break;
+        case "strike":
+          impact();
+          return;
+      }
+      if (clock >= 12) {
+        c.fx.burst(x, y, "#ff7645", 46);
+        damage();
+        choose();
+      }
+      return;
+    }
     const f = clock;
     if (carrying) {
       u = dockX;
@@ -672,7 +715,8 @@ export function expedition(
       g.rotate((0.45 - hit) * 3);
       g.scale(hit / 0.45, hit / 0.45);
     }
-    drawBoss(g, reduced ? 0 : age, phase, hit * 2, attack.wind());
+    if (web) paintWeaver(g, reduced ? 0 : age, phase, hit * 2, attack.wind());
+    else drawBoss(g, reduced ? 0 : age, phase, hit * 2, attack.wind());
     g.restore();
     g.fillStyle = "#070f27dc";
     g.fillRect(0, 175, 720, 66);
@@ -693,7 +737,8 @@ export function expedition(
       attack.cast(g, x, y, phase);
       g.restore();
     }
-    if (kind === 10 || kind === 13 || kind === 14 || kind === 16) {
+    if (web && !done) web.paint(g, clock, reduced);
+    if (!web && (kind === 10 || kind === 13 || kind === 14 || kind === 16)) {
       for (let i = 0; i <= 2; i++)
         ring(g, 308 + 52 * i, 506, 13, i < chain ? "#60ffbf" : "#f5c353");
       if (kind === 13) {
@@ -819,6 +864,7 @@ export function expedition(
       g.stroke();
     }
     if (
+      !web &&
       !carrying &&
       !done &&
       (!flash || flash < 0.3) &&
@@ -927,7 +973,11 @@ export function expedition(
       g,
       done
         ? "¡Victoria!"
-        : ferryDelay
+        : web && !web.node()
+          ? web.prompt()
+          : web && web.gated(clock)
+          ? "Wait for the bridge to open"
+          : ferryDelay
           ? "Listen for dock clearance"
           : carrying && !needsHoop()
           ? "Return to the green ring"
@@ -939,7 +989,9 @@ export function expedition(
     );
     label(
       g,
-      miss
+      web
+        ? clock > 9 ? "Recharge before the overload" : "Stay on the wire  ·  Dodge the red pulses"
+        : miss
         ? "Catch the next gold mark or lose a heart"
         : "Drag / arrows  ·  Gold hits  ·  Blue shields  ·  Dodge red",
       360,
@@ -1004,6 +1056,7 @@ export function expedition(
         moves,
         ...((sewer || fort || rescue || tower) ? { latch, carrying } : {}),
         ...(tower ? { ferryDelay } : {}),
+        ...(web ? { wire: web.node(), cue: web.word(), gated: web.gated(clock) } : {}),
       }),
     });
   }

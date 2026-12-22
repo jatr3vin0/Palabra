@@ -41,6 +41,8 @@ modules["./tyrantAssault"] = compile("tyrantAssault");
 modules["./raptorAssault"] = compile("raptorAssault");
 modules["./scribeAssault"] = compile("scribeAssault");
 modules["./messengerAssault"] = compile("messengerAssault");
+modules["../spoken"] = { T: { gridRed: "rojo", gridGreen: "verde", gridBlue: "azul", gridGold: "amarillo" } };
+modules["./weaverAssault"] = compile("weaverAssault");
 const { outline } = (modules["./effigy"] = compile("effigy"));
 modules["./despairAssault"] = compile("despairAssault");
 const { assault } = compile("assault");
@@ -484,3 +486,50 @@ assert.equal(new Set([0, 1, 2].map(n => relayY(2, n))).size, 3);
 assert(messengerDockX(575, 1) > messengerDockX(575, 0));
 assert(messengerDockY(1) > messengerDockY(0));
 console.log("PASS Frases carrier route, radio channels, signed gate gaps and directional relay posts");
+
+const { weaverCircuit } = modules["./weaverAssault"];
+const circuit = weaverCircuit();
+circuit.reset(0, 1);
+assert.equal(circuit.word(), "verde");
+assert.equal(circuit.called(), true);
+assert.equal(circuit.called(), false);
+assert.equal(circuit.step(.016, 145, 834, 0), "short", "the other green-route source shorts");
+assert.equal(circuit.called(), true, "a short repeats the called color");
+assert.equal(circuit.step(.016, 145, 834, .1), "wait", "a held decoy shorts once");
+assert.equal(circuit.step(.016, 575, 834, .2), "wired", "select the spoken green source");
+assert.equal(circuit.step(.016, 508, 751, .3), "wait", "leaving the line slightly is allowed");
+assert.equal(circuit.step(.016, 480, 751, .4), "broken", "cutting the corner breaks the charge");
+assert.equal(circuit.node(), 0);
+
+circuit.reset(1, 1);
+assert.equal(circuit.word(), "amarillo");
+assert.equal(circuit.step(.016, 145, 830, 1.5), "wired");
+assert.equal(circuit.step(.016, 268, 830, 1.6), "wired");
+assert.equal(circuit.step(.016, 268, 701, 1.9), "wait", "closed bridge locks the turn");
+assert.equal(circuit.step(.016, 268, 701, 2.7), "wired", "the open bridge feeds the outgoing deck");
+assert.equal(circuit.step(.13, 497, 701, 3.1), "strike");
+
+for (const side of [0, 1]) {
+  circuit.reset(2, side);
+  const px = (x) => side ? 720 - x : x;
+  for (const [x, y] of [[146, 841], [146, 584], [386, 584], [386, 771]])
+    assert.equal(circuit.step(.016, px(x), y, 2), "wired");
+  assert.equal(circuit.step(.2, px(566), 771, 3), "wait", "the outer coil needs a full charge");
+  assert.equal(circuit.step(.2, px(566), 771, 3.2), "strike");
+}
+
+const spider = assault(journey("conecta", routes.conecta, 10));
+spider.update(.5, 145, 805, 0);
+assert(!spider.cast(null, 145, 535, 0), "the first cable is only telegraphing");
+spider.update(1.02 + 1.25 * .5, 145, 805, 0);
+assert(spider.cast(null, 145, 711, 0), "tracking current hits on the visible line");
+assert(!spider.cast(null, 215, 711, 0), "a neighboring wire bank is safe");
+spider.reset();
+spider.update(1.62 + 1.16 * .5, 360, 695, 1);
+assert(spider.cast(null, 214, 695, 1), "the front jaw hits along its visible row");
+assert(!spider.cast(null, 214, 750, 1), "an adjacent row stays open");
+spider.reset();
+spider.update(1.47 + 1.41 * .5, 360, 720, 2);
+assert(spider.cast(null, 617, 704, 2), "the advancing ring is dangerous at its edge");
+assert(!spider.cast(null, 481, 704, 2), "the center is safe after the ring has passed");
+console.log("PASS Conecta polarity, continuity, folding bridge, two coil routes and three web attacks");
