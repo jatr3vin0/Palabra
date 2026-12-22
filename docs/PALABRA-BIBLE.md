@@ -552,3 +552,5 @@ Bloques, Columnas, Píldoras and Gemas now cancel a held board action when the b
 Pending vocabulary recordings now follow the active round. An old recording that finishes loading after the word changes or is solved expires before it starts. See the [vocabulary loading and playback review](REVIEW-A-GAMES-REPORT.md#vocabulary-calls-during-audio-loading).
 
 Aventura's river chase calls ¡Agáchate! when the player needs to duck. The radio checks whether the recording fits before the obstacle arrives. The gameplay calls ¡Cerca! and ¡Yo! also have checked replacements. See the [chase warning and pronunciation review](REVIEW-A-GAMES-REPORT.md#chase-warnings-and-short-gameplay-recordings).
+
+Regular guardian families now preview distinct projectile silhouettes before firing. Each projectile follows the marked route. See the [guardian projectile review](REVIEW-A-GAMES-REPORT.md#regular-guardian-projectile-silhouettes) for the timing, collision and browser checks.

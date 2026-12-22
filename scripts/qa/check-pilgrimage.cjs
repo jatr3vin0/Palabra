@@ -84,6 +84,7 @@ const powers = new Set(),
   regularOutlines = new Set(),
   regularAttacks = new Set(),
   regularWarnings = new Set(),
+  volleyMarks = new Map(),
   finalNames = new Set(),
   finalSilhouettes = new Set(),
   finalAreas = new Set(),
@@ -96,20 +97,33 @@ function checkRegularWarning(definition) {
   const live = assault(definition);
   // Capture the projected trajectory without waiting on a real display.
   const points = [];
+  let path = [], mark;
   const g = {
     globalAlpha: 1,
     save() {},
     restore() {},
-    beginPath() {},
-    moveTo(x, y) { points.push([x, y]); },
-    lineTo(x, y) { points.push([x, y]); },
-    stroke() {},
+    translate() {},
+    rotate() {},
+    beginPath() { path = []; },
+    closePath() {},
+    moveTo(x, y) { path.push([x, y]); },
+    lineTo(x, y) { path.push([x, y]); },
+    stroke() {
+      if (this.strokeStyle === "#ffc29a") points.push(...path);
+      if (this.strokeStyle === "#ffe7b6") {
+        const size = Math.max(...path.flat().map(Math.abs));
+        mark = path.flat().map(n => (n / size).toFixed(3)).join(",");
+      }
+    },
   };
   for (let volley = 0; volley < 2; volley++) {
     points.length = 0;
     assert.equal(live.cast(g, 360, 700, 0), false,
       definition.boss + " must give a safe warning");
     assert.ok(points.length >= 24, definition.boss + " must trace its paths");
+    assert.ok(mark, definition.boss + " must preview its projectile");
+    if (volleyMarks.has(definition.family)) assert.equal(mark, volleyMarks.get(definition.family));
+    else volleyMarks.set(definition.family, mark);
     for (const [x, y] of points) {
       assert.ok(Number.isFinite(x) && Number.isFinite(y), definition.boss);
       assert.equal(live.cast(null, x, y, 0), false);
@@ -126,6 +140,19 @@ function checkRegularWarning(definition) {
     }
     assert.equal(seen.size, points.length, definition.boss + " must cross its warning paths");
   }
+  const lead = [0.8, 0.65, 0.5].map((pace) => {
+    const attack = assault(definition);
+    let frames = 0;
+    // Use the fastest allowed level speed and include the remix multiplier.
+    while (attack.wind() < 1 && frames < 300) {
+      assert.equal(attack.cast(null, 360, 685, 0), false);
+      attack.update(pace * 1.28 * 1.14 / 60, 360, 685, 0);
+      frames++;
+    }
+    assert.ok(attack.wind() === 1 && frames >= 66);
+    return frames;
+  });
+  assert.ok(lead[0] < lead[1] && lead[1] < lead[2], definition.boss);
 }
 function attackSample(definition, phase) {
   const live = assault(definition);
@@ -254,6 +281,8 @@ assert.deepEqual(
 assert.equal(regularOutlines.size, 150);
 assert.equal(regularAttacks.size, 150);
 assert.equal(regularWarnings.size, 150);
+assert.equal(volleyMarks.size, 15);
+assert.equal(new Set(volleyMarks.values()).size, 15);
 assert.equal(finalAreas.size, 10);
 assert.equal(finalGifts.size, 10);
 assert.equal(finalPairings.size, 55);

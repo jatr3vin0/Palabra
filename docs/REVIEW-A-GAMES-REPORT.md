@@ -3105,3 +3105,11 @@ Aventura's river pursuit now says ¡Agáchate! for the down-arrow obstacle. Up-a
 The ¡Cerca! and ¡Yo! clips reuse the approved narrator's recordings of the same words. Both matched the Spanish transcript at four playback speeds. Yo matched repeated playback at normal and slow speed. Cerca also matched in a contrasting cerca and lejos sample at both speeds. The automatic transcript combined duplicate repetitions in some samples. Replacement attempts for ¡Hoyo! and ¡Ahí va! did not meet the pronunciation checks, so those recordings still need review.
 
 The river warning played to completion before the first obstacle's action window in Chromium and WebKit at normal speed. It also cleared the window on both engines at slow speed with the earlier narration allowed to finish before the attempt. Eight browser checks played the two replacement clips through their ends at normal and slow speed. The 26 pursuit and platformer physics cases and all 1,144 collection campaigns passed. The standalone archive matched all 2,169 required recordings. No new spoken text. Human pronunciation review and physical iPhone play remain open.
+
+### Regular guardian projectile silhouettes
+
+The 15 regular guardian families now have distinct projectile shapes. A Lobo previews a fang, a Reloj winds up an hourglass, and a Muralla sends a battlement. The outline appears during the warning. The colored projectile follows the marked route when the attack becomes dangerous.
+
+The model recognized all 15 shapes across the 150 regular profiles. Under the fastest configured level and remix multipliers, those profiles still allowed at least 66 frames of safe warning at the default pace. Both slower settings lengthened each warning. The geometry comparison matched all 2,613,600 hit tests across the 550 stages, including the final phases. Chromium and landscape WebKit covered both warning and live art across all 495 regular visits, including Bloques' dedicated Mantis sweep. Before-and-after landscape captures cover one visit per game in warning and live phases. No new spoken text. Physical iPhone readability and play feel remain open.
+
+All 1,144 collection campaigns passed at full Spanish credit. The 165 warmed-up guardian paint samples in landscape WebKit created zero canvas gradients. The standalone preview matched all 2,169 required recordings.

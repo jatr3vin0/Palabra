@@ -35,6 +35,46 @@ const faults = [
   [1.63, 1.09, 0.65, 27, "#fca2ad"], // oscuridad
   [1.42, 1.16, 0.61, 24, "#ffa572"], // envidia
 ] as const;
+
+// Each silhouette faces up before it is turned along its flight path.
+const volleys = [
+  [0, -.94, .44, -.42, .45, .21, .12, .8, -.19, .36, -.55, .17, -.41, -.43], // Lobo fang
+  [0, -.88, .38, -.65, .83, -.15, .63, .02, .46, .5, .25, .36, 0, .85, -.25, .36, -.65, .49, -.52, -.25], // Cuervo feather
+  [0, -.34, .42, -.38, .7, -.8, .81, -.34, .61, .37, .32, .77, -.32, .77, -.61, .37, -.81, -.34, -.7, -.8, -.42, -.38], // Toro horns
+  [0, -.92, .24, -.63, .64, -.7, .55, -.27, .88, 0, .58, .26, .64, .66, .23, .55, 0, .92, -.23, .55, -.64, .66, -.58, .26, -.88, 0, -.55, -.27, -.64, -.7, -.24, -.63], // León sun
+  [0, -.99, .21, -.36, .58, .22, .29, .82, 0, .48, -.29, .82, -.58, .22, -.21, -.36], // Avispa stinger
+  [0, -.92, .48, -.45, .82, .1, .42, .06, .47, .51, 0, .87, -.47, .51, -.42, .06, -.82, .1, -.48, -.45], // Basilisco scale
+  [0, -.36, .52, -.85, .86, -.48, .48, -.25, .67, .13, .45, .75, -.45, .75, -.67, .13, -.48, -.25, -.86, -.48, -.52, -.85], // Cangrejo claw
+  [0, -.93, .56, -.32, .64, .18, .85, .23, .53, .7, -.53, .7, -.85, .23, -.64, .18, -.56, -.32], // Jabalí wedge
+  [0, -.92, .45, -.39, .9, 0, .45, .39, 0, .92, -.45, .39, -.9, 0, -.45, -.39], // Vigía eye
+  [.68, -.72, .17, .17, .52, .83, .07, .91, -.61, .2, -.74, -.54, -.42, -.83, -.22, -.17], // Mantis scythe
+  [-.59, -.84, .59, -.84, .38, -.47, .11, 0, .38, .47, .59, .84, -.59, .84, -.38, .47, -.11, 0, -.38, -.47], // Reloj hourglass
+  [-.77, -.67, -.41, -.67, -.41, -.43, -.15, -.43, -.15, -.73, .15, -.73, .15, -.43, .41, -.43, .41, -.67, .77, -.67, .6, .63, -.6, .63], // Muralla battlement
+  [0, -.9, .58, -.38, .63, .05, .38, .83, .2, .39, 0, .91, -.2, .39, -.38, .83, -.63, .05, -.58, -.38], // Calamar ink
+  [0, -.9, .51, -.52, .66, .15, .82, .77, .18, .48, -.09, .91, -.24, .43, -.82, .77, -.66, .15, -.51, -.52], // Espectro spirit
+  [0, -.92, .6, -.48, .39, -.06, .21, .04, .38, .68, .08, .91, -.29, .59, -.13, .21, -.61, -.05, -.34, -.36], // Áspid coil
+] as const;
+
+function volleyMark(g: G, family: number, x: number, y: number,
+    radius: number, heading: number, tint: string, live: boolean) {
+  const contour = volleys[family];
+  g.save();
+  g.translate(x, y);
+  g.rotate(heading);
+  g.beginPath();
+  g.moveTo(contour[0] * radius, contour[1] * radius);
+  for (let i = 2; i < contour.length; i += 2)
+    g.lineTo(contour[i] * radius, contour[i + 1] * radius);
+  g.closePath();
+  if (live) {
+    g.fillStyle = tint;
+    g.fill();
+  }
+  g.strokeStyle = live ? "#fff0cd" : "#ffe7b6";
+  g.lineWidth = live ? 2.5 : 2;
+  g.stroke();
+  g.restore();
+}
 // A cast runs independently of player scoring. Both the warning and the
 // collision pass use the same coordinates, including a boss's own silhouette.
 export function assault(visit: ReturnType<typeof journey>) {
@@ -271,24 +311,38 @@ export function assault(visit: ReturnType<typeof journey>) {
       if (g) {
         if (!fire) {
           ring(g, px, py, radius + 9, final ? "#ffb29a" : tint, wind());
-          if (!final && (style === 2 || style === 5 || style === 9))
-            line(g, px - 10, py - 7, px + 10, py + 7, tint, 5);
-          else line(g, px, py - 13, px, py + 1, "#ff7759", 6);
-          oval(g, px, py + 10, 3, 3, "white");
+          if (final) {
+            line(g, px, py - 13, px, py + 1, "#ff7759", 6);
+            oval(g, px, py + 10, 3, 3, "white");
+          } else {
+            const centerX = px, centerY = py;
+            locate(i, count, 0.12, dir, a, phase);
+            const heading = Math.atan2(py - centerY, px - centerX) + Math.PI / 2;
+            volleyMark(g, type, centerX, centerY, radius * 0.62, heading, tint, false);
+          }
         } else {
-          if (!final && t > 0) {
+          let heading = 0;
+          if (!final) {
             const headX = px, headY = py;
-            locate(i, count, Math.max(0, t - 0.14), dir, a, phase);
-            line(g, px, py, headX, headY, wakeGlow, radius * 1.1);
-            line(g, px, py, headX, headY, wakeCore, radius * 0.34);
+            if (t > 0) {
+              locate(i, count, Math.max(0, t - 0.14), dir, a, phase);
+              line(g, px, py, headX, headY, wakeGlow, radius * 1.1);
+              line(g, px, py, headX, headY, wakeCore, radius * 0.34);
+              heading = Math.atan2(headY - py, headX - px) + Math.PI / 2;
+            } else {
+              locate(i, count, 0.12, dir, a, phase);
+              heading = Math.atan2(py - headY, px - headX) + Math.PI / 2;
+            }
             px = headX;
             py = headY;
           }
           oval(g, px, py, radius + 8, radius + 8, "#ff224055");
           oval(g, px, py, radius, radius, "#b4143f");
           ring(g, px, py, radius, final ? "#ff8165" : tint);
-          for (let k = -1; k <= 1; k += 2)
-            line(g, px - 9, py - 9 * k, px + 9, py + 9 * k, "#fff2cc", 5);
+          if (final) {
+            for (let k = -1; k <= 1; k += 2)
+              line(g, px - 9, py - 9 * k, px + 9, py + 9 * k, "#fff2cc", 5);
+          } else volleyMark(g, type, px, py, radius * 0.87, heading, tint, true);
         }
       }
     }
