@@ -7,7 +7,8 @@ import { T } from "../spoken";
 import { clamp } from "../draw";
 import type { GameCtx, GameDef, Pt, Round } from "../engine";
 import { glass, line, oval, ring, slab, retain, type G } from "./field";
-import { sprite, galaxy } from "./squadron";
+import { sprite } from "./squadron";
+import { capsuleCanyon, canyonScenery } from "./capsuleCanyons";
 
 export const capsulas: GameDef = {
   id: "capsulas",
@@ -39,7 +40,6 @@ const MAX = 6;
 const sides = [-1, 1],
   spreadDirs = [-1, 0, 1],
   forward = [0];
-const basalt = ["#191b38", "#292448", "#171933", "#33224a"];
 const tiers = ["", "", "#49ebff", "#c997ff", "#ffc44b"];
 const markers = [{ hl: 0 }, { hl: 1 }];
 type Enemy = {
@@ -88,6 +88,7 @@ export function flight(c: GameCtx, radio = false) {
   // Keep the three opening routes and all eight bends in each.
   const SPAN = level === 1 ? 2112 : level === 2 ? 2496 : 2880;
   const vent = SPAN * (1110 / 2880);
+  const canyon = capsuleCanyon(level), scenery = canyonScenery(level);
   const sections = level >= 8 ? 5 : level >= 4 ? 4 : 3,
     END = SPAN * sections;
   const speed = 123,
@@ -160,9 +161,10 @@ export function flight(c: GameCtx, radio = false) {
     T.slotOption,
     T.slotShield,
   ];
+  const ventSide = (section: number) => canyon.vents[section % canyon.vents.length];
   const boiling = (j: number) =>
-    centre(j * SPAN + vent) +
-    (j % 2 ? -1 : 1) * (half(j * SPAN + vent) - 54 - 55 * Math.sin(t * 3));
+    centre(j * SPAN + vent) + ventSide(j) *
+    (half(j * SPAN + vent) - 54 - canyon.sweep * (.45 + .55 * Math.sin(t * canyon.beat + j)));
   function manifest(dt: number) {
     wingTime -= dt;
     boost -= dt;
@@ -304,7 +306,7 @@ export function flight(c: GameCtx, radio = false) {
     victory = 0,
     flash = 0,
     roll = 0;
-  let art: HTMLCanvasElement[] | undefined, sky: HTMLCanvasElement | undefined;
+  let art: HTMLCanvasElement[] | undefined;
   const trail = Array.from({ length: 90 }, () => ({ x, y }));
   let tail = 0,
     trailClock = 0;
@@ -342,7 +344,7 @@ export function flight(c: GameCtx, radio = false) {
   }
   const gateX = (n: number) => (n + 1) * SPAN - SPAN * (1040 / 2880);
   function gateY(n: number) {
-    return centre(gateX(n)) + Math.sin(t * (1 + n * 0.26) + n) * 47;
+    return centre(gateX(n)) + Math.sin(t * (.67 + canyon.beat * .12 + n * .26) + n) * canyon.gate;
   }
   const bossY = () => 562 + Math.sin(cycle * 0.96) * 136;
   const portY = (index: number) =>
@@ -461,7 +463,7 @@ export function flight(c: GameCtx, radio = false) {
   }
   function spawn() {
     const section = Math.floor(distance / SPAN),
-      kind = (pack + level + section) % 4;
+      kind = canyon.formation[(pack + section) % canyon.formation.length];
     if (kind === 2 && radio) {
       // Paired emplacements are fixed in world space. Alternate wall and target.
       const side = (pack >> 2) % 2 ? 1 : -1;
@@ -582,7 +584,8 @@ export function flight(c: GameCtx, radio = false) {
     recovery -= dt;
     slow -= dt;
     const j = Math.floor(distance / SPAN),
-      local = distance % SPAN;
+      local = distance % SPAN,
+      ventUp = ventSide(j) > 0;
     if (
       j < sections &&
       local + x > vent - 230 &&
@@ -591,13 +594,13 @@ export function flight(c: GameCtx, radio = false) {
     ) {
       warning = j;
       if (radio && !delivery) {
-        c.say(j % 2 ? T.jetDown : T.jetUp);
+        c.say(ventUp ? T.jetUp : T.jetDown);
         effect(
           c,
           "guide",
           0,
           0,
-          j % 2 ? "⚠  Dive below the vent" : "⚠  Climb above the vent",
+          ventUp ? "⚠  Climb above the vent" : "⚠  Dive below the vent",
         );
       }
     }
@@ -648,6 +651,20 @@ export function flight(c: GameCtx, radio = false) {
       if (clean) {
         c.extraCoins += 4;
         barrier = true;
+        if (checkpoint < END) {
+          switch (level) {
+            case 2: immune = Math.max(immune, 2.9); break;
+            case 3: tier = Math.max(tier, 2); boost = Math.max(boost, 4.2); break;
+            case 4: immune = Math.max(immune, 1.1); break;
+            case 5: c.extraCoins += 3; break;
+            case 6: boost = Math.max(boost, 8); break;
+            case 7: wingTime = Math.max(wingTime, 9); break;
+            case 8: retain(bolts, b => !b.bad); break;
+            case 9: beam = true; break;
+            case 10: wingTime = Math.max(wingTime, 6); immune = Math.max(immune, 2.5); break;
+          }
+          effect(c, "gain", x, y, canyon.reward);
+        }
         c.sfx("good");
       }
       clean = true;
@@ -947,21 +964,18 @@ export function flight(c: GameCtx, radio = false) {
     retain(bolts, (b) => b.x >= -12 && b.x < 750 && b.y > 205 && b.y < 900);
   }
   function draw(g: G) {
-    if (!art) {
-      art = [0, 1, 2, 3, 4].map(sprite);
-      sky = galaxy(184 + level * 27);
-    }
+    if (!art) art = [0, 1, 2, 3, 4].map(sprite);
     // The full span now shares one projection for terrain, hazards and touch.
     axes(c).showGear?.(bank ? slots[bank - 1] : "");
     const view = axes(c).wide;
-    g.drawImage(sky!, 0, 0, 720, 1100);
+    scenery(g, distance);
     horizon(g, c, 0.42);
     for (let i = 0; i < 73; i++) {
       const X = 746 - ((i * 229 + t * (22 + (i % 6) * 20)) % 746),
         Y = 251 + ((i * 433) % 619);
       line(g, X, Y, X + 3 + (i % 12), Y, "#b1e9ff88", 1.4);
     }
-    // Basalt columns follow the same boundary function used by collisions.
+    // The illuminated canyon walls use the same boundaries as collisions.
     for (let sign = -1; sign <= 1; sign += 2) {
       for (let i = 0; i < 24; i++) {
         const index = Math.floor(distance / 34) + i,
@@ -971,22 +985,22 @@ export function flight(c: GameCtx, radio = false) {
           X2 = X + 34,
           Y2 = centre(wx + 34) + half(wx + 34) * sign;
         const edge = sign === 1 ? 905 : 178;
-        g.fillStyle = basalt[((index % 4) + 4) % 4];
+        g.fillStyle = canyon.walls[((index % 3) + 3) % 3];
         g.beginPath();
         g.moveTo(X, edge);
         g.lineTo(X, Y);
         g.lineTo(X2 + 1, Y2);
         g.lineTo(X2 + 1, edge);
         g.fill();
-        line(g, X, Y + sign * 13, X2, Y2 + sign * 13, "#433865", 22);
-        line(g, X, Y, X2, Y2, sign > 0 ? "#61dfd7" : "#c688ff", 3);
+        line(g, X, Y + sign * 13, X2, Y2 + sign * 13, canyon.walls[1], 22);
+        line(g, X, Y, X2, Y2, canyon.seam, 3);
         const cut = 37 + (index % 6) * 11;
         g.beginPath();
         g.moveTo(X, Y + sign * 20);
         g.lineTo(X2, Y2 + sign * 20);
         g.lineTo(X + 9, Y + sign * cut);
         g.closePath();
-        g.fillStyle = index % 2 ? "#564a8859" : "#6957954f";
+        g.fillStyle = canyon.walls[1] + (index % 2 ? "98" : "55");
         g.fill();
         line(g, X + 10, Y + sign * cut, X2, Y2 + sign * 19, "#b59aff33", 2);
         if (index % 4 === 1) {
@@ -1025,7 +1039,7 @@ export function flight(c: GameCtx, radio = false) {
     if (sector < sections) {
       const a = sector * SPAN + vent - distance,
         b = boiling(sector),
-        side = sector % 2 ? -1 : 1;
+        side = ventSide(sector);
       if (a > -60 && a < 740) {
         line(g, a, b, a, b + side * 148, "#ec5137", 54);
         line(g, a, b, a, b + side * 148, "#ffbb42", 24);
@@ -1033,7 +1047,7 @@ export function flight(c: GameCtx, radio = false) {
         oval(g, a, b, 21, 22, "#ffefa8");
         label(
           g,
-          sector % 2 ? T.jetDown : T.jetUp,
+          side > 0 ? T.jetUp : T.jetDown,
           clamp(a, 90, 630),
           b - side * 72,
           27,
@@ -1326,18 +1340,19 @@ export function flight(c: GameCtx, radio = false) {
       }
       g.restore();
     }
+    if (!delivery && distance < END) label(g, canyon.name, 350, 238, 23, canyon.seam, 350);
     if (velocity && !delivery)
       label(
         g,
         T.slotSpeed + " ×" + velocity,
         350,
-        241,
+        264,
         21,
         velocity > 1 ? "#ffb461" : "#a2faff",
       );
     if (tier > 1) {
       label(g, "×" + Math.max(tier, spread ? 3 : 1), 524, 202, 24, ink);
-      if (boost > 0) slab(g, 197, 218, (310 * boost) / 5.8, 10, ink, 5);
+      if (boost > 0) slab(g, 197, 218, 310 * Math.min(1, boost / 5.8), 10, ink, 5);
     }
     if (recovery > 0 || slow > 0)
       label(
@@ -1428,8 +1443,8 @@ export function flight(c: GameCtx, radio = false) {
                 : radio && !locked
                   ? "◈  AIM AT THE NAMED GATE"
                   : "◈  HIT THE OPEN CORE"
-              : (axes(c).wide > 1 ? "✥  STEER  •  " : "↕  DRAG TO FLY  •  ") +
-                level,
+              : (axes(c).wide > 1 ? "✥  STEER  ·  " : "↕  DRAG TO FLY  ·  ") +
+                canyon.name,
         360,
         bannerY,
         30,
@@ -1533,7 +1548,9 @@ export function flight(c: GameCtx, radio = false) {
       drag = undefined;
     },
     act: equip,
+    capsuleKit: () => ({guns:Math.max(tier, spread ? 3 : 1), escorts:escort, shield:barrier}),
     dbg: () => ({
+      canyon: canyon.name,
       gunsOn,
       resupply,
       replayed,

@@ -3,10 +3,14 @@ import { mobile } from "./screen";
 import type { GameCtx, Scene, Dir } from "../engine";
 
 // This belongs to the scene. No synthetic keys, persistent preferences or global engine changes.
-type Pad = { run?:boolean; x: number; y: number; wide: number; showGear?: (slot: string) => void };
+type Pad = { run?:boolean; x: number; y: number; wide: number; showGear?: (slot: string) => void; equip?: () => void };
 const pads = new WeakMap<GameCtx, Pad>();
 const neutral: Pad = { x: 0, y: 0, wide: 1 };
 export const axes = (c: GameCtx) => pads.get(c) ?? neutral;
+export function redirectEquip(c: GameCtx, equip: () => void) {
+  const pad = pads.get(c);
+  if (pad) pad.equip = equip;
+}
 const actions = {
   aventura: ["Jump","Use","Run"],
   barriles: ["Jump","Grab"],
@@ -208,6 +212,7 @@ export function thumbs<S extends Scene>(c: GameCtx, id: Id, scene: S): S {
         else if (jump && i === 0) scene.dir?.("up");
         else if (id === "justa" && i) scene.dir?.("down");
         else if (id === "defensor" && i) scene.down?.({ x: 105, y: 930 });
+        else if (id === "capsulas" && pad.equip) pad.equip();
         else if (id === "modulo" && i) {
           if (i === 2) charge = e.pointerId;
           scene.down?.({ x: i === 1 ? 360 : 610, y: 925 });

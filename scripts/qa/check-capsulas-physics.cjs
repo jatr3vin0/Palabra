@@ -47,6 +47,7 @@ function load(path) {
   return out;
 }
 const { T } = (mods["../spoken"] = load("spoken"));
+mods["./capsuleCanyons"] = load("games/capsuleCanyons");
 const { flight } = load("games/capsulas");
 function setup(level = 1, radio = true) {
   let count = 0;

@@ -2,6 +2,18 @@
 "version": 1,
 "engine": "f5-spanish (jpgallegoar/F5-Spanish), reference voice scripts/voice-f5/ref_alex.wav",
 "clips": {
+"narrator/ad25032589112e04922d8761f03a6e8f2299ea30.mp3": {
+"text": "Misil",
+"status": "f5",
+"score": 1.0,
+"tries": 3
+},
+"narrator/7710a739924ec4598ad3c549f76dd00b9f76e789.mp3": {
+"text": "¡Abajo!",
+"status": "f5",
+"score": 1.0,
+"tries": 1
+},
 "narrator/4b61ef31c8d0f6451e459b8930aa55899b984991.mp3": {
 "text": "a",
 "status": "f5",

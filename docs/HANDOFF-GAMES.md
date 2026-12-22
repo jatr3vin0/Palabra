@@ -192,7 +192,7 @@ The transferred games aventura, carrera, deletrea, frases, parejas, conecta, ban
 
 | id | status | notes |
 |---|---|---|
-| capsulas | bot-pass | 5/5 in 81s · Returning cargo, fire control, twin gates and 110 arena entries |
+| capsulas | bot-pass | 5/5 in 80s · Ten canyons and three-phase Dragon of the Burden |
 | defensor | bot-pass | 3/3 in 78s · Parachute recovery, shelter retry, radio timing and pod consequences |
 | justa | bot-pass | 3/3 in 75s · Ordered egg flights, triple payout and rescue |
 | piramide | bot-pass | 3/3 in 55s · Serpent warnings, corner jumps, frozen partner catches and disc rewards |
