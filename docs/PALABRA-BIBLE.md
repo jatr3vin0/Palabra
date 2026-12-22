@@ -575,4 +575,4 @@ Starting an arcade game ends the outgoing menu narration. A selected mission or 
 
 Regular projectile guardians now mark a player standing in an imminent hit zone. The preceding vocabulary card clears when a guardian encounter begins. See the [guardian warning and Nieve touch check](REVIEW-A-GAMES-REPORT.md#guardian-collision-warning-at-the-player).
 
-The results screen uses clearer recordings of the existing 11, 12, 13 and 60 coin announcements. The remaining recorded range is tracked in the [coin announcement review](REVIEW-A-GAMES-REPORT.md#clearer-spoken-coin-totals).
+The results screen uses clearer recordings of the existing 11, 12, 13 and 60 coin announcements. The recorded range now reaches the maximum 70-coin payout. See the [coin announcement review](REVIEW-A-GAMES-REPORT.md#clearer-spoken-coin-totals).

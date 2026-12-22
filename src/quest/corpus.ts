@@ -33,7 +33,8 @@ export function questLines(): string[] {
   }
   for (const z of ZONES) out.add(z.say);
   for (const st of STATIONS) out.add(st.es); // the 41 station names
-  for (let c = 0; c <= 60; c++) out.add(winLine(c));
+  // A perfect run pays up to 15 coins doubled by the sword, plus 40 stage coins.
+  for (let c = 0; c <= 70; c++) out.add(winLine(c));
   for (const p of PIECES) for (const m of MATERIALS) { out.add(pieceLine(p.es, m.es)); out.add(upgradeLine(p.es, m.es)); out.add(chestLine(p.es, m.es)); }
   for (const v of VILLAGES) {
     out.add(v.title.es);

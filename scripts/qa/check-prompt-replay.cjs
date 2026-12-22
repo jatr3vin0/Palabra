@@ -350,7 +350,7 @@ async function check(browser, type, mode) {
 (async () => {
   const modes = process.argv.length > 2 ? process.argv.slice(2) :
     ["button", "text", "stale", "repeat", "solved", "direct-solved", "backup", "result", "result-word",
-      "entry", "briefing", "briefing-backup", "coins-11-fast", "coins-60-slow"];
+      "entry", "briefing", "briefing-backup", "coins-11-fast", "coins-60-slow", "coins-70-slow"];
   let failed = 0;
   for (const type of [chromium, webkit]) {
     const browser = await type.launch();

@@ -3234,4 +3234,19 @@ Offline Spanish transcription screened the exact 113 result recordings added to 
 
 The 11, 12, 13 and 60 coin win announcements use replacement recordings of the same Spanish lines. The shipped replacement bytes matched their full transcripts at 0.80×, 0.88×, 1.00× and 1.08×. Loudness was matched to the surrounding win announcements after trimming the unused lead-in. The static build and standalone preview each passed all 16 exact playback checks across desktop Chromium and phone-sized WebKit at both normal and slow game voice speeds. The gameplay bundle stayed byte-identical to the previous release. The standalone build still matches the 2,169 arcade recordings and 113 result clips against the static release.
 
-The reward calculation can reach 70 coins with the top sword tier and the maximum stage bonus. The previous archive displayed 61 and 70 correctly in both browser engines and had no recording for either number. The current recording set stops at 60. Lines for 61–70 are in production and need the same transcript, signal and playback checks before installation. There is no new spoken text in this release.
+The reward calculation can reach 70 coins with the top sword tier and the maximum stage bonus. The previous archive displayed 61 and 70 correctly in both browser engines and had no recording for either number. The corpus and downloadable preview now cover the full range through 70. The ten additions match their complete transcripts at 0.80×, 0.88×, 1.00× and 1.08×. Their Spanish text follows the result line the game already generates.
+
+New recordings:
+
+- ¡Muy bien! Ganaste 61 monedas.
+- ¡Muy bien! Ganaste 62 monedas.
+- ¡Muy bien! Ganaste 63 monedas.
+- ¡Muy bien! Ganaste 64 monedas.
+- ¡Muy bien! Ganaste 65 monedas.
+- ¡Muy bien! Ganaste 66 monedas.
+- ¡Muy bien! Ganaste 67 monedas.
+- ¡Muy bien! Ganaste 68 monedas.
+- ¡Muy bien! Ganaste 69 monedas.
+- ¡Muy bien! Ganaste 70 monedas.
+
+The 61–70 coin results passed 40 full playback cases on the static site and 40 on the standalone preview. Both browsers displayed the actual award, played the matching bytes at the selected normal or slow speed, and reached the end of the recording. The build and source TypeScript filter passed, and the bundled gameplay remained byte-identical. The full sweep cleared 1,144 runs across 55 games and 572 stages. The 2,169 checked arcade recordings and 123 result recordings in the standalone file match the static assets. Other flagged recordings still need listening, and live iPhone testing remains open.
