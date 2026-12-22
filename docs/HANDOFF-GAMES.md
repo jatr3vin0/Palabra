@@ -106,6 +106,8 @@ Any new spoken text (game `name`, `howto`, prompt strings) must go through the v
 
 **21 December · Barriles level 10**  The escape launches a different roller pattern from each deck gate. Fuses, fire lunges and the Giant Despair finale show their attack paths. See [the review report](REVIEW-A-GAMES-REPORT.md) for the original loss, trace correction and replay coverage.
 
+**22 December · Bloques finale**  The Arquitecto de Babel now fights over the original falling-block board. The square foundations, ash drill and crown keyways require powered Spanish deliveries and real row clears. The fresh level-one bot finished 10/10 in 39 seconds with three hearts and no page errors. See [the finale review](REVIEW-A-GAMES-REPORT.md#bloques-de-palabras--arquitecto-de-babel).
+
 **21 December · Bloques**  Ten workshops have different objectives, art and rewards. The Abismo requires an impact, a row clear and a turned placement. A blocked drag or cancelled touch keeps the active piece in play. See [the review report](REVIEW-A-GAMES-REPORT.md) for the controls, campaign and audio checks.
 
 **21 December · Aventura level 10**  Apolión uses a three-part platforming fight with one-way shelves, a Spanish ward that grants a second jump, two wing latches and a timed heart stomp. See [the review report](REVIEW-A-GAMES-REPORT.md#aventura--apolións-broken-bridge).

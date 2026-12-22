@@ -11,7 +11,7 @@ Move with a finger, pointer or arrow keys. Gold marks the current objective. Gre
 - 55 regional skylines, heraldic marks and lantern tracks. Each chapter changes its terrain, lighting, attack and relic blessing across the first ten stages. Some foregrounds cover much of the sky.
 - 150 regular opponents across 495 encounters. Each guardian has a body profile built from its family and its fault. The fault also sets pose, attack motion, warning, strike size and recovery. Each opponent appears three or four times across the collection, once at most in any one game.
 - 55 exclusive opponents on level ten. Each has an authored profile, a three-phase action sequence and a counterattack condition listed below. Finale attacks include silhouette volleys and game-specific patterns such as the Messenger’s radio sweeps, patrol boats and closing gates, and the Flatterer’s tracking current, paired jaws and expanding web rings. Every finale has its own pairing of arena family and earned power. For example, Tuberías finishes in the Foso with speed and armor, while Frases finishes at the Umbral with a repel effect.
-- 550 named relic combinations. Each game has a trait and a trigger in addition to the stage blessing. Abilities, terrain effects, controls and the encounter system are modular. The native missions remain distinct. Bosses share an arena after the native objective, so a change of level is not a replacement of every room or movement system. Stages beyond ten retain the native route and cycle the chapter sequence.
+- 550 named relic combinations. Each game has a trait and a trigger in addition to the stage blessing. Abilities, terrain effects, controls and the encounter system are modular. The native missions remain distinct. Regular bosses reuse the expedition arena after the native objective. Most level-ten bosses carry the original controls and equipment into bespoke rooms. Stages beyond ten retain the native route and cycle the chapter sequence.
 
 ## Verification
 
@@ -49,7 +49,7 @@ La Gran Carrera | Circuito de la Feria | Auriga de Vanagloria | Pass market traf
 Escuadrón de Palabras | Flota de Destrucción | Nave del Acusador | Shoot down the diving pair and pierce the shield with named cargo → Breach the mine screen and rescue the wing with live fire → Shoot through paired moving doors, strip the banks and core, then fly through the exit | Carried wing, hull plating and precision charge
 Lluvia de Meteoros | Cinturón de la Ruina | Cometa del Juicio | Mine the called ore and break both sides of the comet's crust → Cut the moving tow cable and carry the named salvage through a drifting gate → Pulse the escort back and fire through the comet's open core | Armor, jump reserves and a physical repulsion pulse
 Enjambre de Neón | Enjambre de la Lisonja | Reina de Luz Falsa | Charge at the named well and target live prisms → Shoot two cage latches and strafe through the moving gap → Pulse the Queen's shield and shoot her exposed core, then extract | Twin-stick movement, physical well gravity, pulses and a recoverable core window
-Bloques de Palabras | Torres de Moralidad | Arquitecto de Babel | Push the crate along its rail → Change lanes to catch gold → Stay on the seal to charge |  Drop straight down
+Bloques de Palabras | Torres de Moralidad | Arquitecto de Babel | Complete two square foundations → Rotate drill bars into the ash vents → Fit the two crown keyways under closing jaws | Earned shield, returning slow fall and hard-drop ram
 Columnas de Gemas | Pilares de Sal | Ídolo de la Codicia | Follow the right-angle path → Stay on the seal to charge → Trace the glyphs in order |  Climb the center column
 Pastillas y Virus | Hospital de Misericordia | Peste del Rencor | Break the shell, catch both halves → Find gold, avoid its red reflection → Push the crate along its rail |  Reverse vertically and land level
 Gemas Rompedoras | Minas de Demas | Demas el Avaro | Break ore and catch the shard → Move the ore cart along its track → Intercept bouncing ore |  Cut across on a diagonal
@@ -95,11 +95,10 @@ The campaign test checks all 55 routes and their ten standard levels. Each route
 
 ### Post-mission finale audit · 22 December
 
-The latest 550-level browser sweep still reached a shared objective sequence after the native mission in four games. Several of these games already have their own native boss scenes. The extra encounter also needs to carry the same movement, hazards and earned equipment through to the final win.
+The latest 550-level browser sweep still reached a shared objective sequence after the native mission in three games. Several of these games already have their own native boss scenes. The extra encounter also needs to carry the same movement, hazards and earned equipment through to the final win.
 
 | Game | Shared instruction recorded by the level-ten run |
 | --- | --- |
-| Bloques de Palabras | Stay on the seal to charge |
 | Columnas de Gemas | Trace the glyphs in order |
 | Pastillas y Virus | Push the crate along its rail |
 | Burbujas de Palabras | Break the shell and catch both halves |

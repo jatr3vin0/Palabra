@@ -1,3 +1,4 @@
+import type { ForgeKit } from "./babelForge";
 import type { GameCtx, Scene } from "../engine";
 import { T } from "../spoken";
 import {
@@ -935,7 +936,8 @@ export function tower(c: GameCtx): Scene {
     }
   }
   const controls = ["←", "↻", "→", "↓", "GOLPE"];
-  return {
+  const scene: Scene & { forgeKit: () => ForgeKit } = {
+    forgeKit: () => ({ shield: a.shield, slow: a.slow, ram: charge > 0 }),
     destroy() {
       detach();
       if (typeof window !== "undefined") window.removeEventListener("pointercancel", reset, true);
@@ -1064,4 +1066,5 @@ export function tower(c: GameCtx): Scene {
       board: a.board.map((r) => r.map((b) => b?.kind ?? -1)),
     }),
   };
+  return scene;
 }

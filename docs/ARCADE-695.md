@@ -174,7 +174,7 @@ Ten locations now route the pilgrim through different scaffold elevations, lifts
 
 ## Bloques · `bloques`
 
-Workshop feats arm a local seal. Correct Spanish deliveries earn the rewards. In Abismo, three seals require an impact, a real row clear and a turned placement. The first raises a masonry row, the second slows the fall and the third opens the exit before the existing Pilgrimage guardian. See [the review report](REVIEW-A-GAMES-REPORT.md).
+Workshop feats arm a local seal. Correct Spanish deliveries earn the rewards. In Abismo, three seals require an impact, a real row clear and a turned placement. The first raises a masonry row, the second slows the fall and the third opens the exit into a six-rack Architect fight. Falling pieces keep the native collisions, rotations and row-clear logic. A Spanish load powers the rack, then a support piece completes it. See [the finale review](REVIEW-A-GAMES-REPORT.md#bloques-de-palabras--arquitecto-de-babel).
 
 | Batch | Item | Initial finding | Current behavior and limits |
 | --- | --- | --- | --- |

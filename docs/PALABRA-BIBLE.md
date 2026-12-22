@@ -386,6 +386,8 @@ Aventura now marks the takeoff and landing lips on all 114 crossings. Moving sha
 
 Bloques has ten workshop contracts driven by actual placements and correct Spanish deliveries. Its last chamber uses three physical seals under a rising wall and changing gravity. A blocked drag keeps the current piece active, and a cancelled touch keeps the delivery open. The optional game modes retain their own objectives.
 
+The Arquitecto de Babel finale stays on the falling-block board. Build square foundations, turn the drill into four-row ash vents, and fit irregular keys into the crown while its jaws cycle. Spanish determines which receiver can power each rack. Placing a support in the other keyway then clears the rows and hits the Architect. See [the finale review](REVIEW-A-GAMES-REPORT.md#bloques-de-palabras--arquitecto-de-babel).
+
 
 Vigas y Barriles telegraphs reversing barrels and fire lunges. During the rescue, each deck has a marked source and roller type. The detours keep the existing exit jumps and collapsing-deck timer. Gigante Desesperación keeps side-view running, jumping and climbing through all three rooms. The called hammer breaks physical latches, the called clutch powers the lift before the catwalk jump, and the called key frees the captive. The player must take three marked drops and reach the courtyard gate with the captive while the Giant still attacks.
 

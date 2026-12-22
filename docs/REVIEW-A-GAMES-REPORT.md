@@ -2909,3 +2909,19 @@ All 1,100 core runs and 44 extra Aventura runs reached full Spanish credit. The 
 An independent transcription matched 14 of 17 recordings sampled from the clue vocabulary. The lowercase clips for pan, cesta and ciudad need native-speaker review. The clips were preserved.
 
 A fresh level-one bot reached 3/3 in 62 seconds with three hearts and zero page errors.
+
+### Bloques de Palabras · Arquitecto de Babel
+
+The falling-block reference uses a fixed well. The player turns and steers shapes under gravity, reads the landing ghost, anticipates the next piece, and clears rows to avoid losing the well. A simple fit becomes a tactical problem when earlier pieces leave a hole. Palabra’s ten workshops, masonry, named deliveries, queue, timed reserves, original rival, native Abismo seals and optional modes remain in place. The prior finale had a separate movement sequence with a rail, a gold catch and a charge plate.
+
+Babel now has two square foundations, two four-row ash vents and two different irregular crown keyways. Each rack needs a correctly routed Spanish material and a separate support. The blows register only when the support produces a real row clear. A wrong receiver costs a heart and reveals the same material. A misaligned shape is knocked loose and can be retried. The Architect telegraphs a falling hammer on one side, a lateral press at lower height, and alternate inner and outer crown jaws. The red cells are the live danger footprint. The native shield, slow fall and ram carry over. A clean set of four rows grants temporary slow gravity in the ash forge. Charged placements light up the rack, completed rows send a blast into the Architect, and the final crown break ends the fight.
+
+No new or altered spoken lines. The fight makes six calls from the existing vocabulary, with a replay button and a caption for missing or delayed playback. Neighboring racks use different words when the word pool permits it. Finale actions preserve the Spanish credit already earned in the workshop. Drag and release, rotation, the drop buttons, physical arrow keys and two simultaneous touch contacts can all operate the real well.
+
+The model passed 405 phases at five speeds with three input cadences, varied equipment and reduced vocabulary packs. It also checked all three attacks with and without a shield. The browser suite cleared twelve manual finale scenarios, four decoded audio runs, and two trusted touch and keyboard rotation cases. Each manual win cleared 15 real rows at 18/18 Spanish credit. The 520 native interaction probes passed across both orientations, along with the isolated Well checks.
+
+The release cleared 1,100 core and 44 extra Aventura campaigns at full Spanish credit. The archive contained all 2,169 required recordings. In each of the four decoded audio runs the six words finished in order without overlap. Existing clips for olla, cesta and oeste were flagged by independent transcription across multiple playback rates. The test replacements were also ambiguous, so the original recordings remain. The Frases microphone event fixture passed sixteen simulated cases across both browsers and both phone orientations. Physical iPhone play and live microphone recognition remain open.
+
+The static build passed with the missing-voice allowance. The source diagnostics filter was empty, with 22 diagnostics elsewhere. Caching the pictured material cards removed 48 gradient allocations from a 24-frame paint probe. The warmed-up finale created zero gradients. The 90-frame landscape sample measured 17 ms median, 19 ms at the 95th percentile and 19 ms maximum. The shared canvas renderer still queries transforms.
+
+A fresh level-one bot finished 10/10 in 39 seconds with three hearts and zero page errors.
