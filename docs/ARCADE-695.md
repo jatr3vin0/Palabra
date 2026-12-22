@@ -516,6 +516,8 @@ Ten territories now have twenty maze layouts with different corridor cuts, bypas
 
 ## Empuja la Palabra · `empuja`
 
+Level ten keeps separate worker and crate positions. Push the named crate into the press, power the freight lift with a counterweight, then place two weights and approach the last jaws on green. Undo and local Reset recover deadlocked routes.
+
 | Batch | Item | Initial finding | Current behavior and limits |
 | --- | --- | --- | --- |
 | 320 | 1 | Partial | One-way rules now apply to workers, pushed and pulled crates and the slide path. Tested forbidden reverse and side entry plus permitted travel. |

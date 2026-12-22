@@ -2229,3 +2229,17 @@ The landscape WebKit sample of the last phase stayed at or below 19 ms across 90
 Chromium and WebKit passed 44 focused checks in portrait and landscape. Twenty campaigns covered all ten Serpiente levels and eight extra runs reached the final open crown. The collection cleared 1,144 campaigns across 55 games and 572 levels with full Spanish credit. Both engines opened the 550 core stages and preserved 110 sessions through rotation. The standalone matched all 2,169 required audio files. TypeScript reported no source diagnostics. The static build used ALLOW_MISSING_VOICE=1.
 
 The fresh Serpiente bot finished 3/3 with three hearts and no page errors in 61 seconds.
+
+### Empuja · the live freight press
+
+The native warehouse keeps its authored rooms, weighted gates and two-worker puzzle. The original Prensa del Agobio counted movement near a marker and moved a crate on a fixed rail. The new finale has a worker and separately occupied crate tiles. Walk behind a crate and push it one cell. A blocked push leaves the crate in place. The on-screen Undo restores the last position and push count. Reset restarts that bay with the same recorded freight order.
+
+The first bay asks for the named crate under the gold press. The second requires leaving a counterweight on the blue switch, then loading the powered freight lift. Powered belts carry a crate an extra square if there is room. In the final bay, two parked crates keep the gate open while the named load crosses a moving set of jaws. Amber markings warn before the red collision cells. Correct delivery breaks the press with sparks and pays the phase reward. Wrong freight recoils and repeats the correct call without modifying Spanish grades from the native rooms. Earned valor slows the press. No new spoken lines.
+
+The first level-ten test reached the counterweight phase and stopped. Its switch needed access through its own closed gate. The repaired layout starts the loads below the approach and places that switch on the left, clear of the cargo lane. The tested solver routes push from legal walkable positions and can recover from manual detours. The browser checks exercise the real puzzle state and active press, including a wrong load, a freight belt continuing a push, time under the jaws, two fixed weights, keyboard and swipe, undo, and rotation with a moved crate. Physical iPhone play and pronunciation review remain open.
+
+In the landscape WebKit sample of the last phase, all 90 animation intervals were at or below 19 ms. The 24 sampled paints created zero linear and radial gradients. The result describes the browser sample and leaves sustained device performance open.
+
+Chromium and WebKit passed 36 direct checks in portrait and landscape. Twenty extra campaigns covered all ten Empuja stages and eight stress runs delivered the requested crate after setting both counterweights. Four audio checks confirmed that successive orders used the matching archived clips without overlap. The collection passed 1,144 automated runs across 55 games and 572 stages with full Spanish credit. The standalone opened all 550 core stages in both engines, preserved 110 live sessions through rotation, and matched all 2,169 required recordings. The static build passed with ALLOW_MISSING_VOICE=1 and TypeScript reported no source diagnostics.
+
+The fresh Empuja bot finished 2/2 with three hearts and no page errors in 81 seconds.
