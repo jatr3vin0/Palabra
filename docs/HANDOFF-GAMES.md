@@ -224,7 +224,7 @@ The transferred games aventura, carrera, deletrea, frases, parejas, conecta, ban
 | vuelo | bot-pass | Breathing gates, timed count and the Gavilán storm route · see the [review report](REVIEW-A-GAMES-REPORT.md#vuelo--the-gaviláns-storm-route) |
 | ahorcado | bot-pass | Word families, flood retries and Nudo’s three timed crossings · see the [review report](REVIEW-A-GAMES-REPORT.md#ahorcado--the-knots-letter-bridge) |
 | escuadron | bot-pass | Ten physical formations, cargo powers and a three-part Accuser finale · see the [review report](REVIEW-A-GAMES-REPORT.md#escuadrón-de-palabras--ten-flight-sectors-and-the-accusers-ship--21-december) |
-| meteoros | bot-pass | Ten belts, thirty routes, two-thumb steering and an original Comet finale · see the [review report](REVIEW-A-GAMES-REPORT.md#lluvia-de-meteoros--ten-asteroid-belts-and-the-comet-of-judgment--21-december) |
+| meteoros | bot-pass | 3/3 in 66s, three hearts, no page errors · Ten belts and a continuous drift-shooter finale · see the [review report](REVIEW-A-GAMES-REPORT.md#lluvia-de-meteoros--cometa-del-juicio) |
 | neon | bot-pass | Ten arena layouts, separate touch sticks, well powers and the Queen of False Light · see the [review report](REVIEW-A-GAMES-REPORT.md#enjambre-de-neón--ten-arenas-and-the-queen-of-false-light--21-december) |
 | aviones | bot-pass | Ten coastlines and a three-part Albatros sortie · see the [review report](REVIEW-A-GAMES-REPORT.md#aviones--the-albatross-carrier-sortie) |
 | rayo | bot-pass | 3/3 in 58s · Ten citadel landscapes, live gun modes and plasma through Aguijón’s three phases |

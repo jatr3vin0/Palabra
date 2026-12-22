@@ -47,7 +47,7 @@ Vuelo del Ángel | Corrientes de Beula | Gavilán del Temor | Claim the named fe
 El Ahorcado Amable | Puente de Esperanza | Nudo de Desesperación | Land on the missing-letter ferry → Fill two gaps and pass the swinging weight → Tie three letter anchors and cross both timed locks | Wider ferry landings
 La Gran Carrera | Circuito de la Feria | Auriga de Vanagloria | Pass market traffic on named fuel → Race the wet canal with a grip bonus → Boost over the centered drawbridge and finish first | Longer nitro
 Escuadrón de Palabras | Flota de Destrucción | Nave del Acusador | Line up below the shield to fire → Join the two live terminals → Intercept the orbit |  Hold the central firing lane
-Lluvia de Meteoros | Cinturón de la Ruina | Cometa del Juicio | Intercept the orbit → Break the shell, catch both halves → Line up below the shield to fire |  Reverse above the equator
+Lluvia de Meteoros | Cinturón de la Ruina | Cometa del Juicio | Mine the called ore and break both sides of the comet's crust → Cut the moving tow cable and carry the named salvage through a drifting gate → Pulse the escort back and fire through the comet's open core | Armor, jump reserves and a physical repulsion pulse
 Enjambre de Neón | Enjambre de la Lisonja | Reina de Luz Falsa | Find gold, avoid its red reflection → Line up below the shield to fire → Intercept the orbit |  Find blue, then strike fast
 Bloques de Palabras | Torres de Moralidad | Arquitecto de Babel | Push the crate along its rail → Change lanes to catch gold → Stay on the seal to charge |  Drop straight down
 Columnas de Gemas | Pilares de Sal | Ídolo de la Codicia | Follow the right-angle path → Stay on the seal to charge → Trace the glyphs in order |  Climb the center column

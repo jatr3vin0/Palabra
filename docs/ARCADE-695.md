@@ -762,7 +762,7 @@ Level ten now carries the paddle rally into Mazo de las Obras. Break the named b
 | 320 | 5 | Core found | Lead calculation checks nine wrapped positions. A shot that crosses the seam and cracks marked ore grants coins and protection. Seam opportunities emerge from movement instead of a scripted lane. |
 | 320 | 6 | Partial | From wave two or level seven, the beacon emits a double ring across edges and pushes other rocks within 260 units. Its own velocity stays intact and it resists follow-up shots for 0.8 seconds. The extended beacon raises the physical range to 338. |
 | 320 | 7 | Core found | Death during a transmission leaves tagged wreckage drifting for twelve seconds. Recovery restores one jump without duplicating word credit. |
-| 320 | 8 | Partial | Shoot the cable, then fly through matching cargo for a jump and at least three seconds of shields. A wrong pickup costs a life and retries a live order. A new call rechecks the picture and retires unrelated cargo. |
+| 320 | 8 | Partial | Shoot the cable, then fly through matching cargo for a jump and at least three seconds of shields. A wrong pickup costs a life and retries a live order. A new call rechecks the picture and retires unrelated cargo. The level-ten boss now has a separate moving tow and gate, which require a shot at the cable, contact with the named salvage, and physical delivery. |
 
 ## Escudo de la ciudad · `misiles`
 
