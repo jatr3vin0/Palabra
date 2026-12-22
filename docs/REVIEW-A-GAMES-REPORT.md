@@ -2455,3 +2455,15 @@ The local transcription screen matched castillo and cama. It flagged silla and �
 The fresh Selva bot cleared 3/3 in 75 seconds, with all three hearts and no page errors.
 
 Four isolated playback runs matched the three gear recordings and the scanner warning in order with no overlap. An earlier concurrent playback probe did not capture the charge recording. The release probe ran after the fresh bot and captured it in both browsers and orientations. Landscape WebKit sampled 90 live finale frame intervals with a median of 17 ms and a maximum of 19 ms.
+
+### Selva speech follow-up
+
+The delayed gear call reproduced with a queue of native score announcements. The old build played score audio for more than eleven seconds before the first guardian order. The transition now discards pending native calls while allowing the active recording to finish. Native score callbacks expire when the tower is cleared, and the radio warms queued clips that need a playback-start callback. The gear becomes collectible when its order starts, with a 1.5-game-second visual fallback. The scanner starts its warning earlier so the player has time to duck.
+
+The same archive keys now hold a verified recording of silla from the voice dataset and a new take of ¡Agáchate! in the approved narrator voice. The independent transcript check identified silla exactly at all six tested speeds. It identified the warning at all six after folding accent marks and retained the written accent at normal speed. No new spoken lines. Pronunciation still needs a human listening pass.
+
+Four isolated backlog cases in Chromium and WebKit, in portrait and landscape, started the first live order in 447–559 ms. All four ordinary trials and all four backlog trials played the three module calls and scanner cue in order without overlap. The radio fixture confirmed that retiring queued native cues leaves the current recording intact. Six Gemas audio cases checked the existing fast, missing and delayed playback paths.
+
+The release passed 1,144 automated stage runs across 55 games and 572 levels, 110 rotation probes, 100 native touch cases, 36 phone-sized Jaguar checks, 14 desktop checks and 32 slower-speed checks. The archive check matched all 2,169 required recordings. The wider voice audit found 15 objective audio flags across 11,323 entries, including 12 absent files.
+
+The fresh Selva bot cleared 3/3 in 75 seconds with all three hearts and no page errors.

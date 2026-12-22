@@ -110,6 +110,7 @@ export function canopy(c: GameCtx, radio = false) {
     gone: false,
   }));
   const guards: Pt[] = [];
+  const nativeSpeech = () => boss.hp > 0 && !c.over;
   function milestone() {
     if (!refund && score >= 10000) {
       refund = rescue = true;
@@ -124,10 +125,10 @@ export function canopy(c: GameCtx, radio = false) {
       if (c.lives < cap) c.lives++;
       else reserveLives++;
       if (radio) {
-        const say = c.say as (text: string, ended: () => void) => void;
+        const say = c.say as (text: string, ended: () => void, valid: () => boolean) => void;
         say.call(c, extraLifeCalls[index], () => {
-          say.call(c, T.templeClipMil, () => {});
-        });
+          say.call(c, T.templeClipMil, () => {}, nativeSpeech);
+        }, nativeSpeech);
       }
       c.fx.burst(360, 390, "#ff6c95", 45);
       c.fx.popup(360, 390, (extraLives[index] / 1000) + " 000   +1 ♥", "#ffcfdd");

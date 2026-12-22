@@ -184,7 +184,7 @@ export function gameRadio(
     if (playing) {
       // Input that waits for this cue can overlap decoding with the active
       // line. The new cue still waits its turn on the single voice channel.
-      if (unavailable && bus) void clip(bus, text).catch(() => {});
+      if ((started || unavailable) && bus) void clip(bus, text).catch(() => {});
       rewards.push(r);
     } else void start(r);
   }
@@ -194,11 +194,16 @@ export function gameRadio(
     if (!playing) void start(r);
     else if (target || !next?.target) next = r;
   }
+  // A completed activity can discard its pending calls while a line that
+  // has already started keeps ownership of the audio channel until it ends.
+  function clearPending() {
+    rewards.length = 0;
+    next = undefined;
+  }
   function close() {
     live = false;
     if (owner) ownedRadios.delete(owner);
-    rewards.length = 0;
-    next = undefined;
+    clearPending();
     if (source) {
       source.onended = null;
       source.stop();
@@ -209,7 +214,7 @@ export function gameRadio(
       window.removeEventListener("keydown", resume, true);
     }
   }
-  return { send, reward, close };
+  return { send, reward, clearPending, close };
 }
 
 // Bandejas keeps the main Spanish recording at its normal pace. Add quiet

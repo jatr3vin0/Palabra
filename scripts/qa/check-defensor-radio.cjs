@@ -111,6 +111,24 @@ const flush = () => new Promise(setImmediate);
   nodes.at(-1).onended();
   await flush();
   assert.deepEqual(ended, ["first"]);
+  const stages = [];
+  bus.send("pan", true);
+  await flush();
+  const native = nodes.at(-1);
+  bus.send("casa", true);
+  bus.reward("Pulso", () => stages.push("stale score"));
+  bus.clearPending();
+  bus.reward("sol", () => stages.push("guardian finished"), undefined, () => stages.push("guardian started"));
+  await flush();
+  assert.equal(nodes.at(-1), native);
+  assert.deepEqual(stages, []);
+  native.onended();
+  await flush();
+  assert.equal(nodes.at(-1).buffer, "d");
+  assert.deepEqual(stages, ["guardian started"]);
+  nodes.at(-1).onended();
+  await flush();
+  assert.deepEqual(stages, ["guardian started", "guardian finished"]);
   bus.reward("Pulso", () => ended.push("closed"));
   await flush();
   const late = nodes.at(-1).onended;
@@ -119,6 +137,6 @@ const flush = () => new Promise(setImmediate);
   await flush();
   assert.deepEqual(ended, ["first"]);
   console.log(
-    "PASS target priority, queued reward, completion, hint, missing clip and late close",
+    "PASS target priority, queued reward, completion, hint, missing clip, encounter transition and late close",
   );
 })();

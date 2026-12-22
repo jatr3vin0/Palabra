@@ -20,7 +20,7 @@ const pool = (length: number) => Array.from({ length }, (): Bullet =>
   ({ x: 0, y: 0, dx: 0, dy: 0, active: false, high: false }));
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 export const jaguarHeartOpen = (time: number) => time % 4.6 > 1.35 && time % 4.6 < 3.7;
-const sweepCue = 2.37, sweepStart = 3.08, sweepEnd = 3.58, sweepPeriod = 5.2;
+const sweepCue = 1.76, sweepStart = 3.08, sweepEnd = 3.58, sweepPeriod = 5.2;
 const heartX = (time: number) => 550 + Math.sin(time * 1.41) * 47;
 
 function label(g: G, value: string, x: number, y: number, color: string, size = 22) {
@@ -39,11 +39,13 @@ export function jaguarTrap(c: GameCtx) {
   const hp = new Uint8Array(3);
   let phase = 0, time = 0, guideX = 200, position = 200, face = 1, vy = 0, aim = 0;
   let named = 0, slots = 2, version = 0, flash = 0, cool = 0, guard = 0, recover = 0, hintTime = 0;
+  let issuedAt = 0, heard = false;
   let next = 0, attack = 0, dodgeCycle = -1, warningCycle = -1, call = false, warning = false, geared = false, ducking = false;
   let ground = true, pointer = false, hold = 0, duckFor = 0, jumpFor = 0, jumps = 0;
   let keysMoving = false, crossed = false, cloaked = false, armor = false, escaped = false;
   let boltHits = 0, locked = 0, firing = 0, fallCount = 0, faults = 0, crawl = 0;
   const word = () => words[named].es;
+  const orderReady = () => time >= .65 && (heard || time - issuedAt >= 1.5);
   const packageX = (i: number) => phase === 0 ? (i ? 226 : 71) : i ? 502 : 187;
   const packageY = (i: number) => phase === 0 && i === 1 ? floor - 116 : floor - 43;
   const chestX = (i: number) => i === 2 ? phase === 0 ? 596 : heartX(time) : i ? 574 : 146;
@@ -71,6 +73,8 @@ export function jaguarTrap(c: GameCtx) {
   function announce() {
     version++;
     call = true;
+    issuedAt = time;
+    heard = false;
     c.setPrompt({ say: word(), es: word(), en: "Take the called " + phaseNames[phase].toLowerCase() });
   }
   function spawn(full = false) {
@@ -108,6 +112,9 @@ export function jaguarTrap(c: GameCtx) {
     const pending = call;
     call = false;
     return pending;
+  }
+  function heardOrder(orderVersion: number) {
+    if (version === orderVersion) heard = true;
   }
   function warningReady() {
     const pending = warning;
@@ -221,9 +228,9 @@ export function jaguarTrap(c: GameCtx) {
     if (phase === 1) {
       const sweep = cycle();
       const circuit = Math.floor(time / sweepPeriod);
-      if (sweep >= sweepCue && sweep < sweepStart && warningCycle !== circuit) {
+      if (geared && sweep >= sweepCue && sweep < sweepStart && warningCycle !== circuit) {
         warningCycle = circuit;
-        warning = geared;
+        warning = true;
         c.sfx("jump");
       }
       if (sweep >= sweepStart && sweep < sweepEnd) {
@@ -266,7 +273,7 @@ export function jaguarTrap(c: GameCtx) {
   }
 
   function supply(): Result {
-    if (geared || time < .65) return "none";
+    if (geared || !orderReady()) return "none";
     for (let i = 0; i < slots; i++) {
       if (Math.abs(hero.x - packageX(i)) > 44 || Math.abs(hero.y - (ducking ? 22 : 49) - packageY(i)) > 43) continue;
       if (i !== named) return fail("wrong");
@@ -382,7 +389,7 @@ export function jaguarTrap(c: GameCtx) {
     if (!geared) announce();
   }
   function instruction() {
-    if (!geared) return "Follow the Spanish call";
+    if (!geared) return orderReady() ? "Follow the Spanish call" : "Listen for the gear order";
     if (phase === 0) return crossed ? "Break the far trap" : "Jump across the ravine";
     if (phase === 1) {
       if (cycle() >= sweepStart && cycle() < sweepEnd) return "Stay low until the sweep passes";
@@ -449,7 +456,7 @@ export function jaguarTrap(c: GameCtx) {
         g.translate(packageX(i), packageY(i));
         g.scale(fit, 1);
         slab(g, -45, -37, 90, 74, "#303647", 12);
-        ring(g, 0, 0, 46, hintTime && i === named ? gold : "#b1b9dc");
+        ring(g, 0, 0, 46, hintTime && i === named ? gold : orderReady() ? "#b1b9dc" : "#7884ae");
         if (tile) g.drawImage(tile, -52, -38);
         g.restore();
       }
@@ -485,11 +492,11 @@ export function jaguarTrap(c: GameCtx) {
   }
 
   return {
-    reset, step, guide, hint, down, up, move, arrow, cancel, toggleAim, paint, controls, called, warningReady, word, instruction,
+    reset, step, guide, hint, down, up, move, arrow, cancel, toggleAim, paint, controls, called, warningReady, heardOrder, word, instruction,
     remember: vocab.remember, version: () => version, position: () => hero, impact: () => mark,
     debug: () => ({ time, x: hero.x, y: hero.y, ducking, grounded: ground, jumps, geared, crossed, cloaked,
       left: hp[0], right: hp[1], heart: hp[2], locked, firing, boltHits, fallCount, faults, armor, aim,
-      window: cycle(), heartOpen: jaguarHeartOpen(time), word: word(),
+      window: cycle(), heartOpen: jaguarHeartOpen(time), word: word(), heard, orderReady: orderReady(),
       supplyX: packageX(named), supplyY: packageY(named), decoyX: slots > 1 ? packageX(1 - named) : null,
       decoyY: slots > 1 ? packageY(1 - named) : null, rockX: rockX(), flash }),
   };

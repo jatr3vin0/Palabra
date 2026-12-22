@@ -1462,9 +1462,9 @@
 },
 "narrator/b5dc7d7c8e78a074aa796aad39fa8586a228f282.mp3": {
 "text": "silla",
-"status": "fallback",
-"score": 0.36,
-"heard": " See ya."
+"status": "f5",
+"score": 1.0,
+"tries": 3
 },
 "narrator/b65d5da20e8a4b700eaa6eedbe3cb117b7b8849e.mp3": {
 "text": "trigo",
@@ -15720,6 +15720,12 @@
 "status": "fallback",
 "score": 0.91,
 "heard": " En Ejie dije, en aquellos días que salió Edicto de parte de Augusto César, que toda la tierra fuese empadronada. |  pero dio este empadronamiento primero. Fue hecho siendo sireño gobernador de la Siria. |  y iban todos para ser empadronados, cada uno a su ciudad. |  y subió José de Galilea de la ciudad de Nazaret, a Chudé, a Cosé, David, que se llama Bethlehem. |  por cuanto era de la casa y familia de David, para ser empadrado con María su mujer, desposada con él, la cual estaba en cinta. |  Y aconteció que estando ellos allí, se cumplieron los días en que bebía de parir. |  E parió a su hijo primogénito y le le envolvió en pañales, en un pesebre, porque no había lugar para ellos en el mesón."
+},
+"narrator/672e714e70a1b3f4fb705d6d4e9a60cb25966f25.mp3": {
+"text": "¡Agáchate!",
+"status": "f5",
+"score": 1.0,
+"tries": 6
 }
 }
 }

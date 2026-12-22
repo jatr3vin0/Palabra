@@ -497,8 +497,9 @@ export function expedition(
       if (flash) return;
       if (jaguar.called()) {
         const version = jaguar.version();
-        (c.say as (text: string, played: () => void, valid: () => boolean) => void)(
+        (c.say as (text: string, played: () => void, valid: () => boolean, started: () => void) => void)(
           jaguar.word(), () => {}, () => jaguar.version() === version && !c.over && !done,
+          () => jaguar.heardOrder(version),
         );
       }
       age += dt;

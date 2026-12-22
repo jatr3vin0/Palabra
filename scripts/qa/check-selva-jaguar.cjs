@@ -10,6 +10,14 @@ function pilot({ mode, pointer }) {
   engine.g.setTransform(engine.scale * engine.dpr, 0, 0, engine.scale * engine.dpr, 0, 0);
   scene.draw(engine.g);
   canvas.setPointerCapture = () => {};
+  if (mode === "backlog") {
+    const finish = c.finish.bind(c);
+    c.finish = (won) => {
+      if (won && !scene.realm().active)
+        for (let i = 0; i < 12; i++) c.say("mil", () => {});
+      finish(won);
+    };
+  }
   function tick() {
     c.tick(1 / 60);
     scene.update(1 / 60);
@@ -31,8 +39,17 @@ function pilot({ mode, pointer }) {
   const learned = [...c.practiced.values()].filter((entry) => entry.right > 0).map((entry) => entry.es);
   const before = { progress: c.progress, wrong: c.wrong, correct: c.correct, lives: c.lives };
   const calls = [], effects = [];
+  const gearOrders = new Map();
   const say = c.say.bind(c), burst = c.fx.burst.bind(c.fx);
-  c.say = (word, ...args) => { calls.push(word); say(word, ...args); };
+  c.say = (word, ...args) => {
+    calls.push(word);
+    const realm = scene.realm();
+    if (realm.jaguar?.word === word && !gearOrders.has(realm.phase)) {
+      gearOrders.set(realm.phase, word);
+      if (realm.phase === 0) window.jaguarFirstCue = performance.now();
+    }
+    if (mode !== "silent") say(word, ...args);
+  };
   c.fx.burst = (x, y, color, n) => { effects.push(color); burst(x, y, color, n); };
   function until(test, max, reason, drive) {
     for (let i = 0; i < max && !test() && !c.over; i++) {
@@ -91,6 +108,7 @@ function pilot({ mode, pointer }) {
     steer(target);
     if (state().supplyY < 735) {
       until(() => Math.abs(state().x - target) < 13, 125, "run to the raised pack");
+      until(() => state().orderReady, 315, "supply opens if the recording is unavailable");
       jump();
     }
     until(() => state().geared, 470, "collect the requested supply through contact");
@@ -122,11 +140,18 @@ function pilot({ mode, pointer }) {
         if (after.width < 60) throw Error("The other orientation lost the joystick");
       };
     }
+  } else if (mode === "silent") {
+    if (state().heard || state().orderReady) throw Error("The new spoken order should start with a brief listen window");
+    until(() => state().orderReady, 350, "the missing recording must leave a playable visual order");
+    if (state().heard || state().time < 1.5) throw Error("The visual fallback did not wait for the listen window");
+    collect();
+    if (!state().geared || c.lives !== before.lives) throw Error("A missing recording prevented an ordinary pickup");
   } else if (mode === "wrong") {
     const target = state().decoyX;
     steer(target);
     if (state().decoyY < 735) {
       until(() => Math.abs(state().x - target) < 13, 140, "reach the wrong raised pack");
+      until(() => state().orderReady, 315, "allow the word to start");
       jump();
     }
     until(() => calls.length >= 2, 380, "the wrong pack repeats the same call");
@@ -183,13 +208,12 @@ function pilot({ mode, pointer }) {
     until(() => c.over, 8800, "idle under the incoming attacks to lose the encounter");
     if (c.endWin || c.lives > 0 || !effects.includes("#ff755b")) throw Error("The encounter failed to send a losing result");
     window.oldJaguar = c;
-  } else if (mode === "voice") {
+  } else if ((mode === "voice" || mode === "backlog")) {
     window.jaguarVoiceState = () => ({ calls, state: state(), phase: realm().phase,
       win: c.endWin, over: c.over, same: quest.session() === c });
     window.nextJaguarOrder = (count) => {
-      const spoken = () => calls.filter(word => learned.includes(word));
-      until(() => spoken().length >= count, 3200, "announce the next gear", guide);
-      return spoken().at(-1);
+      until(() => gearOrders.has(count - 1), 3200, "announce the next gear", guide);
+      return gearOrders.get(count - 1);
     };
     window.nextJaguarWarning = () => {
       until(() => calls.includes("¡Agáchate!"), 1200, "warn with the archived crouch cue before the sweep", guide);
@@ -199,7 +223,7 @@ function pilot({ mode, pointer }) {
   engine.g.setTransform(engine.scale * engine.dpr, 0, 0, engine.scale * engine.dpr, 0, 0);
   scene.draw(engine.g);
   c.fx.draw(engine.g);
-  return { before, progress: c.progress, correct: c.correct, wrong: c.wrong, calls, learned };
+  return { before, progress: c.progress, correct: c.correct, wrong: c.wrong, calls, learned, firstOrder: gearOrders.get(0) };
 }
 
 (async () => {
@@ -212,11 +236,11 @@ function pilot({ mode, pointer }) {
     const browser = await lib.launch();
     try {
       for (const [width, height] of sizes)
-        for (const mode of (process.env.MODES || "rotate,multitouch,wrong,ravine,fall,cloak,heart,retry,voice").split(",")) {
+        for (const mode of (process.env.MODES || "rotate,multitouch,wrong,ravine,fall,cloak,heart,retry,silent,voice").split(",")) {
           const page = await browser.newPage({ viewport: { width, height }, isMobile: !desktop, hasTouch: !desktop });
           const errors = [];
           page.on("pageerror", (error) => errors.push(error.message));
-          if (mode === "voice") await page.addInitScript(() => {
+          if ((mode === "voice" || mode === "backlog")) await page.addInitScript(() => {
             window.jaguarClips = [];
             window.jaguarHash = (bytes) => {
               let hash = 2166136261;
@@ -233,7 +257,7 @@ function pilot({ mode, pointer }) {
             AudioBufferSourceNode.prototype.start = function (...args) {
               if (sources.has(this.buffer) && window.__quest?.session()?.scene.realm?.()?.active) {
                 const from = this.context.currentTime;
-                jaguarClips.push({ hash: sources.get(this.buffer), from,
+                jaguarClips.push({ hash: sources.get(this.buffer), from, at: performance.now(),
                   until: from + this.buffer.duration / this.playbackRate.value });
               }
               return start.apply(this, args);
@@ -263,7 +287,7 @@ function pilot({ mode, pointer }) {
             await page.waitForFunction(() => __quest.session() !== oldJaguar &&
               __quest.session()?.level === 10 && !__quest.session().scene.realm().active);
           }
-          if (mode === "voice") {
+          if ((mode === "voice" || mode === "backlog")) {
             async function recording(word, after = 0) {
               const hash = await page.evaluate(async (word) => {
                 const library = await window.__clipBoot;
@@ -280,8 +304,15 @@ function pilot({ mode, pointer }) {
                   ". Evidence " + JSON.stringify(await page.evaluate(() => ({ clips: jaguarClips, scene: jaguarVoiceState() }))), { cause });
               }
             }
-            result.recordings = [result.calls[0]];
-            let last = await recording(result.calls[0]);
+            result.recordings = [result.firstOrder];
+            let last = await recording(result.firstOrder);
+            const first = last;
+            if (mode === "backlog") {
+              const live = await page.evaluate(() => ({ at: jaguarFirstCue, heard: jaguarVoiceState().state.heard }));
+              result.firstCueDelay = Math.round(last.at - live.at);
+              assert.ok(live.heard && result.firstCueDelay >= 0 && result.firstCueDelay < 2500,
+                "queued native score calls delayed the guardian " + result.firstCueDelay + "ms");
+            }
             for (let count = 2; count <= 3; count++) {
               const next = await page.evaluate(count => nextJaguarOrder(count), count);
               assert.ok(!result.recordings.includes(next), "each chapter calls a different word");
@@ -293,6 +324,15 @@ function pilot({ mode, pointer }) {
                 last = await recording("¡Agáchate!", last.until - .025);
                 result.warningRecording = "¡Agáchate!";
               }
+            }
+            if (mode === "backlog") {
+              const scoreAfterStart = await page.evaluate(async first => {
+                const library = await window.__clipBoot;
+                const file = library.manifest.clips.narrator.mil;
+                const hash = jaguarHash(await (await fetch(library.url(file))).arrayBuffer());
+                return jaguarClips.some(clip => clip.hash === hash && clip.from > first);
+              }, first.from);
+              assert.equal(scoreAfterStart, false, "a native score clip leaked after the guardian's first order");
             }
           }
           assert.deepEqual(errors, []);

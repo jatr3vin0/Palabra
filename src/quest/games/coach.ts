@@ -550,8 +550,10 @@ export function guided<S extends PanelScene>(
   c.manualEnd = true;
   c.finish = (won) => {
     if (!c.over && !world.active()) {
-      if (won) world.begin();
-      else {run.failed=true;finish.call(c, false);}
+      if (won) {
+        if (id === "selva") radio.clearPending();
+        world.begin();
+      } else {run.failed=true;finish.call(c, false);}
     }
   };
   world.bind(scene);
