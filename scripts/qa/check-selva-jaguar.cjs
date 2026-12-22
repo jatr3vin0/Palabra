@@ -257,8 +257,15 @@ function pilot({ mode, pointer }) {
             AudioBufferSourceNode.prototype.start = function (...args) {
               if (sources.has(this.buffer) && window.__quest?.session()?.scene.realm?.()?.active) {
                 const from = this.context.currentTime;
+                const samples = this.buffer.getChannelData(0);
+                let peak = 0, energy = 0;
+                for (const sample of samples) {
+                  peak = Math.max(peak, Math.abs(sample));
+                  energy += sample * sample;
+                }
                 jaguarClips.push({ hash: sources.get(this.buffer), from, at: performance.now(),
-                  until: from + this.buffer.duration / this.playbackRate.value });
+                  until: from + this.buffer.duration / this.playbackRate.value,
+                  peak, rms: Math.sqrt(energy / samples.length) });
               }
               return start.apply(this, args);
             };
@@ -322,7 +329,10 @@ function pilot({ mode, pointer }) {
               if (count === 2) {
                 await page.evaluate(() => nextJaguarWarning());
                 last = await recording("¡Agáchate!", last.until - .025);
+                assert.ok(last.rms >= 0.04 && last.peak < 0.95,
+                  "The duck warning should be audible without clipping: " + JSON.stringify(last));
                 result.warningRecording = "¡Agáchate!";
+                result.warningRms = Number(last.rms.toFixed(3));
               }
             }
             if (mode === "backlog") {

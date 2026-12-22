@@ -2987,3 +2987,13 @@ All 55 games played their opening Spanish cues in desktop Chromium and phone-siz
 Five recordings were replaced with existing approved recordings of the same words. The affected lines are ¡Fuego!, ¡Roca!, ¡Hielo!, Hielo and ¡Tú! No new spoken text. Automatic transcription matched each replacement at 0.80×, 0.88×, 1.00× and 1.08×. All five replacements decoded and played through in both browsers. The standalone preview contained all 2,169 required assets at the exact checked build bytes.
 
 Transcript screening matched 813 of the 2,169 required recordings and flagged 1,356 for a listening pass. Flags include numeral formatting, accents and short fragments that an automatic transcript cannot reliably judge. Mid-level and boss timing still require sampling beyond the opening runs. Physical-phone touch, microphone recognition, two-finger gestures and sharing remain open.
+
+### Narrator signal and Selva warning
+
+Both Web Audio decoders read all 2,169 required arcade recordings from the standalone archive. Every recording contained measurable speech signal. The quietest recording was the shared ¡Agáchate! warning. Its peak remained below clipping after a 10 dB adjustment to the existing recording. The adjustment keeps the clip key, text and original duration. Local transcription recognized the warning at all four tested speeds after the adjustment, with the accent absent from the automatic transcript at the two slower speeds.
+
+The Jaguar finale check rejected the old recording for low signal. The revised clip passed eight voice and queued-message cases across Chromium and WebKit in portrait and landscape. The check follows the actual warning and the next spoken target through the game's audio channel. It verifies the source has enough signal to hear and that the warning starts before the attack.
+
+The manifest also contained 12 missing recordings for obsolete versions of six game guides. The current corpus generator omits those lines. Removing the dead entries leaves every current guide, recording and game clip in place. Separate app-wide voice issues remain in the strict check. The current corpus includes 80 lines absent from the delivered manifest, including some mission menu titles. Sixteen have existing draft files without recorded approval. The standalone game clip check and this catalog-wide comparison cover different sets.
+
+The updated arcade listening queue has 814 exact transcripts, 31 number-format matches, 104 accent or stress checks, 985 other listening checks and 235 first-priority checks. Recording approval is listed separately. No new spoken text.
