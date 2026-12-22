@@ -50,6 +50,8 @@ const { nightNeighbor, nightHeart, nightGrille } = compile("nightMaze");
 const { gavilanEye, gavilanOpening } = compile("gavilanFlight");
 modules["./ropeCourse"] = compile("ropeCourse");
 const { knotBridge, knotWind, knotArc, knotOpen } = compile("knotBridge");
+modules["./highway"] = compile("highway");
+const { aurigaGrip, aurigaRamp, aurigaWon } = compile("aurigaCircuit");
 modules["./twinsAssault"] = compile("twinsAssault");
 modules["../spoken"].T.bdA = "Quiero";
 modules["./merchantAssault"] = compile("merchantAssault");
@@ -319,6 +321,11 @@ for (let i = 0; i < 1800 && !bridgeClear; i++) {
 }
 assert(bridgeClear && bridge.progress() === 2 && bridge.locks() === 2);
 console.log("PASS Ahorcado crosswind, physical arc, accented letters and separate lock windows");
+assert(aurigaGrip(true, true) > aurigaGrip(true, false), "the named fuel protects wet steering");
+assert(aurigaRamp(.28, 254, true), "the fast centered car takes off");
+assert(!aurigaRamp(.34, 254, true) && !aurigaRamp(.28, 246, true) && !aurigaRamp(.28, 254, false));
+assert(aurigaWon(6.30, 6.34) && !aurigaWon(6.34, 6.30), "the actual crossing time decides a photo finish");
+console.log("PASS Carrera wet traction, drawbridge launch and first-place finish timing");
 
 const accuser = assault(journey("escuadron", routes.escuadron, 10));
 accuser.update(1, 360, 700, 0);

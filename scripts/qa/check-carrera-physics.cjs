@@ -9,6 +9,7 @@ const noop = () => {},
     setItem: (k, v) => store.set(k, v),
   };
 const mods = {
+  "../store": { S: () => ({ muted: true }) },
   "../draw": { clamp: (x, a, b) => Math.min(b, Math.max(a, x)) },
   "./review": {
     stageIndex: (c) => c.level - 1,
@@ -137,16 +138,32 @@ test("Vehicle and part purchases survive re-entry, locked and duplicate purchase
   store.set("pal.carrera.garage.1", '{"wins":-1}');
   assert.equal(highway.loadGarage().model, 0);
 });
+test("A dedicated finale pays the native garage prize only once", () => {
+  const race = start(10);
+  const cashIn = highway.deferGaragePrize(race.c);
+  race.setPlace(1);
+  race.setTime(40);
+  race.finish();
+  assert.equal(highway.loadGarage().wins, 0);
+  cashIn();
+  cashIn();
+  assert.equal(highway.loadGarage().wins, 1);
+  assert.equal(highway.loadGarage().credit, 20);
+});
 test("Direction call and blinker lead the lane change", () => {
   for (const j of [1, 5]) {
-    const { sector, traffic, setSpeed, driveTraffic, heard } = start();
+    const { sector, traffic, setSpeed, setX, tick, heard } = start();
+    tick(231);
     sector(j);
     setSpeed(225);
+    setX(43);
     const o = traffic.find((t) => t.kind === 2);
-    while (!o.signal && o.dy > 0) driveTraffic(1 / 60);
+    assert(o);
+    for (let i = 0; i < 390 && !o.signal && o.dy > 0; i++) tick();
     assert(o.signal && o.x === o.start);
     assert(heard.includes(o.signal === 1 ? T.crRight : T.crLeft));
-    while (!o.passed) driveTraffic(1 / 60);
+    for (let i = 0; i < 680 && !o.passed; i++) tick();
+    assert(o.passed);
     assert.equal(o.x, o.to);
     assert.equal(o.signal, 0);
   }

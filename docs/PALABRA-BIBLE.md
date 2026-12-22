@@ -462,3 +462,5 @@ Comecocos keeps queued maze turns, named-fruit reversals and real chasers throug
 Vuelo keeps one-button flight through Gavilán del Temor. The named feathers give a shield, reduce wind drift or strengthen the stroke. Tap through moving canyons and both storm seals to reach the open eye. See the [storm review](REVIEW-A-GAMES-REPORT.md#vuelo--the-gaviláns-storm-route).
 
 El Ahorcado keeps jump arcs, crosswind and moving decks in Nudo de Desesperación. Land on the missing letters to rebuild the word, then time the weight and jaws. Wrong letters replay the order and keep the last safe deck. See the [letter bridge review](REVIEW-A-GAMES-REPORT.md#ahorcado--the-knots-letter-bridge).
+
+La Gran Carrera keeps steering, braking, nitro and an independent rival in Auriga de Vanagloria. The named fuel grants grip on the canal and powers the drawbridge approach. The garage pays the level-ten prize only after the final first-place finish. See the [race review](REVIEW-A-GAMES-REPORT.md#carrera--aurigas-storm-circuit).

@@ -2383,3 +2383,19 @@ The collection cleared 1,144 automated runs across 55 games and 572 levels. Both
 Landscape WebKit kept the 90 sampled frame intervals at or below 19 ms. The 24 sampled paints created no gradients.
 
 The fresh Ahorcado bot finished 5/5 with three hearts and no page errors in 63 seconds.
+
+### Carrera · Auriga’s storm circuit
+
+La Gran Carrera keeps the ten native routes, steering drift, signals, traffic, shortcuts and garage. The level-ten encounter now adds three scrolling sectors against an independently moving rival. Drag to steer and tap Brake or Boost. The arrow keys and Space offer the same actions. The current chassis, motor and tires carry into the finale.
+
+Market freight and a signaling merger make the first overtake a handling problem. The called fuel gives a nitro charge. The canal adds standing water, and the correct tank protects wet-road grip. The storm drawbridge needs the correct fuel, a fast centered takeoff and a centered landing. The finish compares the cars’ actual crossing times. Second place sends the player back to the fuel checkpoint. Wrong fuel consumes protection, repeats the word and keeps the native vocabulary grades. No new spoken lines.
+
+The garage and lap award for level ten now waits for the complete race to finish in first place. A wrong fuel, a failed ramp and a final loss do not advance the garage. The native physics fixture now drives the full update when checking signal timing, so it observes the radio cue before the actual lane change. Before-and-after captures cover the three sectors. Physical iPhone play and human pronunciation remain open.
+
+Chromium and WebKit passed 44 direct cases and 16 more at 50% and 65% speed. The cases cover braking while steering, rotation during a live race, wrong fuel, a slow drawbridge approach, overtaking, a second-place finish, defeat and Retry, and one garage payout after victory. Four audio checks matched three distinct archived calls to their recorded clips and verified they played in order without overlap.
+
+The collection cleared 1,144 automated runs across 55 games and 572 levels. Both engines opened every core stage and preserved 110 live rotation sessions. The standalone matched all 2,169 required recordings. The static build used ALLOW_MISSING_VOICE=1 and the source TypeScript diagnostic filter was empty.
+
+All four equipped chassis passed in both browsers and orientations. Twenty-four modeled setups also cleared the three sectors across stock and equipped vehicles and three speeds. Eight seeded browser finales landed the drawbridge and finished ahead of Auriga. In landscape WebKit, all 90 sampled frame intervals stayed at or below 19 ms, and 24 sampled paints created no gradients.
+
+The fresh Carrera bot finished 8/8 with three hearts and no page errors in 76 seconds.

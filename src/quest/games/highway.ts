@@ -1,4 +1,5 @@
 import { T } from "../spoken";
+import type { GameCtx } from "../engine";
 import { actor, slab, oval, line, ring, type G } from "./field";
 
 export const cars = [
@@ -63,6 +64,24 @@ export const track = [
 ] as const;
 type Garage = { wins: number; credit: number; parts: number; model: number };
 const key = "pal.carrera.garage.1";
+const pendingPrizes = new WeakMap<GameCtx, { pay?: () => void }>();
+
+// Only the dedicated finale opts into deferral. A departed race drops the
+// pending prize with its session, and an ordinary course can pay at its flag.
+export function deferGaragePrize(c: GameCtx) {
+  const pending: { pay?: () => void } = {};
+  pendingPrizes.set(c, pending);
+  return () => {
+    const pay = pending.pay;
+    pending.pay = undefined;
+    pay?.();
+  };
+}
+export function garagePrize(c: GameCtx, pay: (deferred: boolean) => void) {
+  const pending = pendingPrizes.get(c);
+  if (pending) pending.pay = () => pay(true);
+  else pay(false);
+}
 export function loadGarage(): Garage {
   try {
     const s = JSON.parse(localStorage.getItem(key) || "null");

@@ -301,6 +301,8 @@ Level ten keeps timed hops, drifting rafts, sinking supports and a named dock. O
 
 ## La Gran Carrera · `carrera`
 
+Auriga de Vanagloria drives an independent race through market traffic, wet canals and a storm drawbridge. The spoken fuel order arms nitro and the wet-stage pickup adds traction. Level-ten garage winnings are paid when the entire race is won, including the drawbridge finale.
+
 | Batch | Item | Initial finding | Current behavior and limits |
 | --- | --- | --- | --- |
 | 225 | 1 | Partial | Trucks, signaling cars and oncoming cars close at different rates. A two-tone double horn and Cuidado warn before lane changes. The direction takes the next radio slot. The silent fallback retains text and moving chevrons. Pass the merging car cleanly on the road to earn two seconds without grading a word. |

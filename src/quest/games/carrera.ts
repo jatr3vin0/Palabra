@@ -10,6 +10,7 @@ import {
   cars,
   loadGarage,
   saveGarage,
+  garagePrize,
   buy,
   loadLap,
   saveLap,
@@ -903,10 +904,14 @@ export const carrera: GameDef = mission({
         expiry = 2;
       }
       if (won) {
-        garage.wins++;
-        garage.credit += 20 + Math.min(10, streak) + Math.min(6, escapes * 2);
-        saveGarage(garage);
-        saveLap(course, ctx.goal, time, samples, splits);
+        const credit = 20 + Math.min(10, streak) + Math.min(6, escapes * 2);
+        garagePrize(ctx, (deferred) => {
+          if (deferred) Object.assign(garage, loadGarage());
+          garage.wins++;
+          garage.credit += credit;
+          saveGarage(garage);
+          saveLap(course, ctx.goal, time, samples, splits);
+        });
         ctx.fx.confetti(720);
         ctx.sfx("win");
       } else {
