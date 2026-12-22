@@ -355,11 +355,11 @@ Level ten keeps a continuous road and real lanes. Time the jump or slide, center
 | 320 | 1 | Core found | Scorpions poison remaining caps and veneno pulses above them. A fixture checks that a poisoned neighbor sends the head down. |
 | 320 | 2 | Core found | A low garden triggers flea planting. The named red cap restores shields. The flea uses the color cue and the live picture pair runs separately. |
 | 320 | 3 | Core found | The spider changes its word across passes. A match pays 60 at close range and 10 farther away. Mismatches give no bonus. Source review for these values. |
-| 320 | 4 | Core found | A split creates two falling heads. A key at the designated segment of the called color opens a timed bunker. A fixture checks key creation and both heads. |
-| 320 | 5 | Core found | The three named field layouts rotate by wave and level. The banner time resets every wave. |
-| 320 | 6 | Core found | The last head accelerates and only takes aligned hits during its vulnerable flash. The closed-head fixture checks the blocking cap. |
-| 320 | 7 | Partial | A protected three-beat pause repairs damaged caps with Uno, Dos and Tres. Each surviving damaged cap pays three points once. An active target takes audio priority. |
-| 320 | 8 | Core found | Later waves start with two chains. The blue chain skips every fifth advance and only the called color drops a key. The colors alternate on the HUD. |
+| 320 | 4 | Core found | A split creates two falling heads. A key at the designated segment of the called color opens a timed bunker. The finale requires a center shot and tracks both branches. The second chamber requires recovering the falling key and carrying it to the bunker past two live chains. |
+| 320 | 5 | Core found | Ten authored field profiles change the cap spacing, gaps, sky and lawn beneath three named layouts. The banner resets every wave. |
+| 320 | 6 | Core found | The last head accelerates and only takes aligned hits during its vulnerable flash. The final head telegraphs the poison lane. Shots must meet the moving head while exposed, then the player has to physically reach the opening. |
+| 320 | 7 | Partial | A protected three-beat pause repairs damaged caps with Uno, Dos and Tres. Each surviving damaged cap pays three points once. Real-clock Chromium and WebKit playback matched the three archived recordings to their repair beats without overlap. An active target takes audio priority. |
+| 320 | 8 | Core found | Later waves start with two chains. The blue chain skips every fifth advance and only the called color drops a key. The colors alternate on the HUD. The corrected recording of El azul matched all five transcription speeds tested. |
 
 ## Columnas · `columnas`
 

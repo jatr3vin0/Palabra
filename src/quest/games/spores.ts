@@ -64,6 +64,19 @@ export function garden(c: GameCtx, radio = false) {
     web = 0;
   const layouts = [T.sporeWall, T.sporeHall, T.sporeFunnel],
     numbers = ["", T.chargeOne, T.chargeTwo, T.chargeThree];
+  const profiles = [
+    [6,3,9,3,"#162f38","#224956"],
+    [5,2,8,2,"#243044","#304d62"],
+    [7,4,10,4,"#2c2544","#523b67"],
+    [6,1,10,2,"#3b2f3b","#694956"],
+    [4,2,8,4,"#2a3c37","#3b6556"],
+    [8,5,11,3,"#222d54","#394b78"],
+    [5,1,9,2,"#3f253a","#71394d"],
+    [7,3,11,4,"#322b47","#554575"],
+    [4,1,7,3,"#352d31","#615147"],
+    [8,3,12,2,"#402630","#693844"],
+  ] as const;
+  const [middle,west,east,spacing,sky,lawn] = profiles[Math.min(9,Math.max(0,l-1))];
   const patches: number[] = [];
   let beat = 0,
     healed = 0,
@@ -153,10 +166,10 @@ export function garden(c: GameCtx, radio = false) {
       for (let i = 0; i < 13; i++)
         if (
           layout === 0
-            ? j % 3 === 0 && Math.abs(i - 6) > 1
+            ? j % spacing === 0 && Math.abs(i - middle) > 1
             : layout === 1
-              ? (i === 3 || i === 9) && j % 4 !== 0
-              : Math.abs(i - 6) === Math.max(1, 6 - Math.floor(j / 2))
+              ? (i === west || i === east) && (j + l - 1) % 4 !== 0
+              : Math.abs(i - middle) === Math.max(1, 6 - Math.floor(j / 2))
         )
           caps[j * 13 + i] = 3;
     if (radio && !call) c.say(layouts[layout]);
@@ -481,10 +494,10 @@ export function garden(c: GameCtx, radio = false) {
     steer({ x: dest, y: h });
   }
   function draw(g: G) {
-    g.fillStyle = "#162f38";
+    g.fillStyle = sky;
     g.fillRect(0, 0, 720, 1000);
     horizon(g, c);
-    slab(g, 0, 716, 720, 266, "#224956", 24);
+    slab(g, 0, 716, 720, 266, lawn, 24);
     for (let i = 0; i < 182; i++) {
       const a = col(i),
         b = row(i);
@@ -625,6 +638,7 @@ export function garden(c: GameCtx, radio = false) {
     move(p: Pt) {
       if (c.ptr.down) steer(p);
     },
+    gardenKit: () => ({ barrier, rapid: rapid > 0 }),
     dbg: () => ({
       t,
       layout,

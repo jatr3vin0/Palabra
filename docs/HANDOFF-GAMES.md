@@ -231,7 +231,7 @@ The transferred games aventura, carrera, deletrea, frases, parejas, conecta, ban
 | campanas | bot-pass | 3/3 in 53s, three hearts, no page errors · Ten flight routes and a co-op owl finale with juggling, bombs and extraction |
 | modulo | bot-pass | 3/3 in 53s · Ten yards and three-phase Iron Circle |
 | tunel | bot-pass | 3/3 in 58s · Ten wells, 30 audio checks and three-phase Abyss Worm |
-| ciempies | bot-pass | 3/3 in 59s · Counted regrowth, bunker splits and final word gate |
+| ciempies | bot-pass | 3/3 in 59s · Ten gardens and Oruga root, split, bunker key and poison exit |
 | columnas | bot-pass | 10/10 in 34s · Ten chambers, charged lane rewards and a three-part Idol of Greed finale · see the [review report](REVIEW-A-GAMES-REPORT.md#columnas-de-gemas--ten-chambers-and-the-idol-of-greed) |
 | pildoras | bot-pass | 10/10 in 37s · Ten infection contours, prescribed treatments and a three-part Peste del Rencor finale · see the [review report](REVIEW-A-GAMES-REPORT.md#píldoras--ten-treatment-trials-and-peste-del-rencor) |
 | gemas | bot-pass | 10/10 in 37s · Reflected ore, three-phase Demas finale and all ten arena favors · see the [review report](REVIEW-A-GAMES-REPORT.md#gemas-rompedoras--reflected-ore-and-the-demas-mine) |

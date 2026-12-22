@@ -2611,3 +2611,17 @@ Chromium and WebKit passed 36 phone interactions, 16 desktop interactions and 56
 Both browsers opened all 550 stages and retained 110 sessions through portrait and landscape rotation. The structural audit passed for the 150 standard guardians and 55 final silhouette and arena assignments. Warm painting of the finale created no new gradients in the sample. Shared canvas transforms still allocate. The required source TypeScript filter was empty and the static build passed with the missing-voice allowance. Physical iPhone behavior, microphone recognition, human pronunciation and play feel remain open.
 
 The fresh level-one bot finished 3/3 in 58 seconds with three hearts and zero page errors.
+
+### El Ciempiés de Palabras · Oruga de la Culpa
+
+The ten gardens vary cap spacing, gaps, depth colors and the available firing lanes. The existing wave rules, scoring and vocabulary schedule carry forward. Poisoned caps, a growing garden and two independent late-wave chains keep changing how the narrow lanes play.
+
+The first chamber opens when a bullet hits the named root. The next shot has to split the chain through the middle. Both halves can turn or drop into the player’s space. The second root drops a physical key. Clear its two escorts, catch the key and reach the bunker to store a ground blast. The last chamber forecasts each poison lane, then exposes the moving head for aimed fire. The player must fly to the exit while the remaining pests are still active. A wrong root costs one heart and repeats the same order. A physical hit preserves Spanish credit. The three named roots use words earned during the native run. The caption fallback enables silent play.
+
+The 210-case model passed at five speeds and passed again when it started with one heart. Chromium and WebKit passed 32 phone-sized interactions, 14 desktop interactions and 48 slower-pace interactions. The actions covered wrong roots, a real chain split, a falling key and live escorts, the stored blast, an exposed head, exit, rotation, silent play and the full steering bounds. Two trusted touch contacts independently steered and spent Clear in portrait and landscape.
+
+No new spoken text. The replacement El azul recording matched at all five transcription speeds from 80 to 116 percent, with an audible peak of −3.4 dB. The three native repair recordings played on their three beats without overlap on desktop Chromium and in both phone-sized WebKit orientations.
+
+All 20 focused campaigns, all 1,100 collection campaigns and 44 extra Aventura campaigns finished with the Spanish quota intact. Before and after captures cover the ten garden openings and three finale phases. The TypeScript source filter was empty and the static build passed using the missing-voice allowance. The 24-frame final-landscape sample produced no gradient allocations. Shared canvas transforms still allocate. Physical iPhone controls, microphone recognition, human listening and hands-on play feel remain open.
+
+The fresh level-one bot finished 3/3 in 59 seconds with 3 hearts and zero page errors. Eight extra seeded finale attempts passed. Both browsers opened 550 stages and retained all 110 live sessions through rotation. Eight playback checks verified the archived finale orders played in sequence without overlap, including with native reward calls queued. The standalone voice inventory matched all 2,169 required clips. The replacement left the tested JavaScript bundle byte-identical.
