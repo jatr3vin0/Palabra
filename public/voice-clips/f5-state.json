@@ -437,8 +437,14 @@
 "narrator/9e57859775d5c15372e6a8b9eb8fc61ba9ab99b6.mp3": {
 "text": "uva",
 "status": "f5",
-"score": 0.67,
-"tries": 1
+"score": 1.0,
+"tries": 1,
+"verificationRates": [
+0.8,
+0.88,
+1.0,
+1.08
+]
 },
 "narrator/b4716e32598198aad4d69f1cfc35178283db4001.mp3": {
 "text": "lee",
@@ -462,7 +468,13 @@
 "text": "pan",
 "status": "f5",
 "score": 1.0,
-"tries": 1
+"tries": 1,
+"verificationRates": [
+0.8,
+0.88,
+1.0,
+1.08
+]
 },
 "narrator/ef1e016523758174dcd8ca7711c79fa3a566f482.mp3": {
 "text": "Ana",

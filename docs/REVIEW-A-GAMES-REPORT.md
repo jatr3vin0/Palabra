@@ -3039,3 +3039,9 @@ Chromium in portrait and WebKit in landscape played 26 warnings across the teste
 Local transcription matched the four warning words at normal speed. At the slower speed it matched Salta, Arriba and Abajo exactly and transcribed Agáchate without the accent mark. The exact standalone build still contains all 2,169 checked arcade recordings. A physical-phone listening pass remains open.
 
 The Dragon and Rival finale suites also passed 12 archived-audio cases across Chromium and WebKit in both orientations. The Dragon backlog tests verified that stale native announcements did not interrupt the finale's vocabulary.
+
+### Starter vocabulary pronunciation
+
+The existing pan and uva calls use clearer recordings from the approved Spanish narrator. Their spelling, audio keys and lesson placements stay the same. Automated transcription recognized pan at all four sampled speeds and in repeated passages at normal and slow speed. It wrote uva with a b when isolated, which matches the sound in Latin American Spanish. The repeated passages returned uva or uba at both speeds. Seven other recordings reviewed in this batch still need listening review. The candidate takes were inconsistent across playback speeds.
+
+The standalone archive matched all 2,169 required recordings. Desktop Chromium and phone-sized WebKit played the two replacement files at normal and slow speed. All eight checks identified the expected audio bytes and measured playback through the end of each file. The compiled gameplay bundle matched the prior build byte for byte. No new spoken text. Human pronunciation and physical iPhone controls, microphone and multitouch remain open.
