@@ -54,7 +54,7 @@ Columnas de Gemas | Pilares de Sal | Ídolo de la Codicia | Follow the right-ang
 Pastillas y Virus | Hospital de Misericordia | Peste del Rencor | Break the shell, catch both halves → Find gold, avoid its red reflection → Push the crate along its rail |  Reverse vertically and land level
 Gemas Rompedoras | Minas de Demas | Demas el Avaro | Break ore and catch the shard → Move the ore cart along its track → Intercept bouncing ore |  Cut across on a diagonal
 Burbujas de Palabras | Pozos de Agua Viva | Leviatán de Espuma | Intercept the rebound → Intercept the orbit → Break the shell, catch both halves |  Bounce off the bottom
-Vigas y Barriles | Andamios del Castillo | Gigante Desesperación | Get under the ledge to leap → Intercept the rebound → Climb the gold steps |  Reach the top from the left
+Vigas y Barriles | Andamios del Castillo | Gigante Desesperación | Equip the named hammer and break two latches → Ride the clutch-powered lift and jump the broken catwalk → Unlock the captive and take three marked drops to the gate | Earned brace and quick footing
 Tuberías y Tortugas | Acueductos del Alivio | Guardián del Desagüe | Get beneath the pressure plate → Open three valves → Catch the shell along its deck banks | Open each latch from below before striking gold
 Comando Palabra | Fortín de la Opresión | Capitán Tirano | Use the cover switch and step out to shoot → Break the shield beneath the lift → Carry a charge to the far terminal | Cover 320 without taking a hit
 Escuadrilla del Pacífico | Alas del Socorro | Albatros de la Tempestad | Arm twin guns and disable both engines → Hold fire and deliver the called pilot → Break both cannons, follow the approach and land on the called deck | Extra wing armor
@@ -95,7 +95,7 @@ The campaign test checks all 55 routes and their ten standard levels. Each route
 
 ### Post-mission finale audit · 22 December
 
-The latest 550-level browser sweep still reached a shared objective sequence after the native mission in eight games. Several of these games already have their own native boss scenes. The extra encounter also needs to carry the same movement, hazards and earned equipment through to the final win.
+The latest 550-level browser sweep still reached a shared objective sequence after the native mission in seven games. Several of these games already have their own native boss scenes. The extra encounter also needs to carry the same movement, hazards and earned equipment through to the final win.
 
 | Game | Shared instruction recorded by the level-ten run |
 | --- | --- |
@@ -103,7 +103,6 @@ The latest 550-level browser sweep still reached a shared objective sequence aft
 | Columnas de Gemas | Trace the glyphs in order |
 | Pastillas y Virus | Push the crate along its rail |
 | Burbujas de Palabras | Break the shell and catch both halves |
-| Vigas y Barriles | Climb the gold steps |
 | Clave de colores | Remember the fading light |
 | Letras cruzadas | Join the two live terminals |
 | Mesa de estrellas | Intercept the rebound |

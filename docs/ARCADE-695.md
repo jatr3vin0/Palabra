@@ -136,6 +136,8 @@ All ten markets now have their own belt geometry, directions, scanners, helper p
 
 ## Vigas y Barriles · `barriles`
 
+The Giant Despair finale now preserves the side-view scaffold physics across its three rooms. The named hammer breaks a rolling barrel and two latches. The named clutch enables a physical lift and the player must jump a broken catwalk. The named key releases the captive, who follows through three marked drops before the courtyard exit. The visible entry gates, weight warnings and portcullis lanes share their coordinates with the impact checks.
+
 The escape has authored roller orders for each yard. A gate warns from the launch side, bombs show their fuse before splitting, and fire hunters pause for a visible lunge. Gigante Desesperación uses descending counterweights, two crossing roller lanes and a portcullis with a marked opening. See [the level-ten follow-up](REVIEW-A-GAMES-REPORT.md).
 
 | Batch | Item | Initial finding | Current behavior and limits |

@@ -1132,6 +1132,7 @@ export const barriles: GameDef = mission({
         queue = stage === 3 ? T.brHelp : verbs[stage];
     }
     return {
+      scaffoldKit: () => ({ brace: paidReward, quick: passed }),
       update(dt) {
         if (ctx.over) return;
         quiet -= dt;
