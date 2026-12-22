@@ -10,7 +10,20 @@ const names = Array.from(
   (m) => m[2],
 );
 assert.equal(names.length, 33);
-async function scenario({ level, mode, names }) {
+const accentRow = require("../../src/quest/data/vocab5000.json").find(
+  (word) => word.id === "patron",
+);
+assert.equal(accentRow.es, "patrón");
+// Use the first gloss to fit the temple's English length limit. The
+// unlocked practice pool can omit this word after an earlier scenario.
+const accentWord = {
+  id: accentRow.id,
+  es: accentRow.es,
+  en: accentRow.en.split(";")[0],
+  emoji: "",
+  cat: accentRow.topic,
+};
+async function scenario({ level, mode, names, accentWord }) {
   const q = window.__quest,
     e = q.engine,
     canvas = e.canvas,
@@ -39,13 +52,9 @@ async function scenario({ level, mode, names }) {
     const savedRoute = q.save().route;
     if (newChamberAudio) q.save().route = 40;
     q.play("deletrea", undefined, undefined, level);
-    pack = q
-      .session()
-      .pool()
-      .filter((w) => w.es === soundWord)
-      // The shipping 27-character gloss is outside the temple deck's cap.
-      // Test the accented spelling with the word's first listed gloss.
-      .map((w) => accent ? { ...w, en: w.en.split(";")[0] } : w);
+    pack = accent
+      ? [accentWord]
+      : q.session().pool().filter((w) => w.es === soundWord);
     // Five distinct focus items are required. Other entries are phrases
     // which don't qualify for the single-word temple deck.
     pack.push(
@@ -1042,6 +1051,7 @@ async function scenario({ level, mode, names }) {
             level,
             names,
             mode,
+            accentWord,
           });
           if (process.env.SHOTS)
             for (const [id, data] of Object.entries(shots)) {
