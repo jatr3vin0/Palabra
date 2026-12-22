@@ -1,6 +1,7 @@
 // Independent of solve(). Browser tap plus controlled faults on a throwaway
 // profile. Uses the real game/session wrappers, not a fabricated score.
 const { webkit } = require("playwright");
+const levels = (process.env.LEVELS || "1,2,3,4,5,6,7,8,9,10").split(",").map(Number);
 (async () => {
   const b = await webkit.launch();
   try {
@@ -21,7 +22,7 @@ const { webkit } = require("playwright");
       return q.games;
     });
     for (const id of process.argv.length > 2 ? process.argv.slice(2) : games) {
-      for (let level = 1; level <= 10; level++) {
+      for (const level of levels) {
         try {
           const pt = await p.evaluate(
             async ({ id, level }) => {
@@ -42,7 +43,8 @@ const { webkit } = require("playwright");
               for (let i = 0; i < 2; i++)
                 await new Promise(requestAnimationFrame);
               paint();
-              if (c.scene.realm().level !== level) throw Error("stage");
+              const realmLevel = id === "aventura" ? (level - 1) % 10 + 1 : level;
+              if (s.realm().level !== realmLevel) throw Error("stage");
               const canvas = e.canvas;
               const rect = canvas.getBoundingClientRect();
               const point = {
@@ -67,7 +69,7 @@ const { webkit } = require("playwright");
             { id, level },
           );
           await p.touchscreen.tap(pt.x, pt.y);
-          const frames = await p.evaluate(async (level) => {
+          const result = await p.evaluate(async (level) => {
             if (!window.tapped) throw Error("blocked");
             const q = __quest;
             // A real tap may already have hit a decoy. Isolate the two
@@ -165,11 +167,15 @@ const { webkit } = require("playwright");
               step();
               frames++;
             }
-            if (frames >= 60 || q.session().scene.realm().level !== level)
+            const retryScene = q.session().scene;
+            const realmLevel = id === "aventura" ? (level - 1) % 10 + 1 : level;
+            const map = id === "aventura" ? s.dbg().level : "";
+            if (frames >= 60 || retryScene.realm().level !== realmLevel ||
+                (map && retryScene.dbg().level !== map))
               throw Error("retry " + frames);
-            return frames;
+            return [frames, map];
           }, level);
-          console.log("PASS", id, level, frames);
+          console.log("PASS", id, level, ...result);
         } catch (err) {
           console.log("FAIL", id, level, err.message.split("\n")[0]);
         }

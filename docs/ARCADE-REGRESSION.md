@@ -78,7 +78,7 @@ The following table records opening-stage time across four fixed-step runs, tota
 
 ## Reproduction and remaining work
 
-Serve the static build locally on port 8123. With Playwright and TypeScript available, run the following commands individually. The two stage runs use the game solver. Some native solvers change scene state directly. The other two browser tests avoid it.
+Serve the static build locally on port 8123. With Playwright and TypeScript available, run the following commands individually. The two stage runs use the game solver. Some native solvers change scene state directly. The free-play, recovery and feedback audits avoid it.
 
 ```sh
 SEED=1511 node scripts/qa/audit-stages.cjs
@@ -87,8 +87,11 @@ bun -e 'import {ALL_WORDS} from "./src/quest/words"; console.log(JSON.stringify(
 WORD_POOL=/tmp/palabra-audit-words.json SEED=840 node scripts/qa/audit-stages.cjs
 node scripts/qa/audit-freeplay.cjs
 node scripts/qa/audit-recovery.cjs
+node scripts/qa/audit-feedback.cjs
 node scripts/qa/check-caravan.cjs
 node scripts/qa/check-pilgrimage.cjs
 ```
+
+For Aventura's additional maps, pass `aventura` as the game argument and set `LEVELS="$(seq 11 32 | paste -sd, -)"` on each of the three input and feedback commands. The retry test checks that the new session opens the same physical map. Aventura's ten expedition profiles cycle across its 32 physical maps.
 
 This is a regression audit. The 320, 225 and 150 original suggestions have no one-to-one executable acceptance suite. The earlier [implementation notes](REVIEW-A-GAMES-V2.md) retain the known design differences. In particular, the encounter system shares attack families, some vocabulary boards require exact placements, several scenes use illustrated symbols, and rivals use the pace strip. Check genuine thumb reach, all tap sizes, sustained frame rate, live speech, reward anticipation, variety and enjoyment on real phones. The browser checks cannot certify every visual or physical interaction, zero allocations or all original design items.

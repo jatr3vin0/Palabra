@@ -1,6 +1,7 @@
 // Independently exercise normal input listeners. Random play can end in defeat.
 // Keep the page clock separate from the fixed-step game clock.
 const { chromium } = require("playwright");
+const levels = (process.env.LEVELS || "1,2,3,4,5,6,7,8,9,10").split(",").map(Number);
 (async () => {
   const b = await chromium.launch();
   try {
@@ -16,8 +17,9 @@ const { chromium } = require("playwright");
       window.initial = JSON.stringify(q.save());
       return q.games;
     });
-    for (const id of games)
-      for (let level = 1; level <= 10; level++) {
+    const ids = process.argv.length > 2 ? process.argv.slice(2) : games;
+    for (const id of ids)
+      for (const level of levels) {
         try {
           const data = await page.evaluate(
             async ({ id, level }) => {
@@ -41,7 +43,8 @@ const { chromium } = require("playwright");
               };
               paint();
               await new Promise(requestAnimationFrame);
-              if (s.realm().level !== level) throw Error("stage");
+              const realmLevel = id === "aventura" ? (level - 1) % 10 + 1 : level;
+              if (s.realm().level !== realmLevel) throw Error("stage");
               const box = canvas.getBoundingClientRect();
               let k = 0,
                 presses = 0,
@@ -104,7 +107,7 @@ const { chromium } = require("playwright");
                         c.correct,
                     );
                 }
-                return [mode, presses, c.wrong, c.correct, c.lives, k];
+                return [mode, presses, c.wrong, c.correct, c.lives, k, id === "aventura" ? s.dbg().level : ""];
               } finally {
                 delete canvas.setPointerCapture;
               }
