@@ -15822,6 +15822,41 @@
 "status": "f5",
 "score": 1.0,
 "tries": 1
+},
+"narrator/03c736781fd878be518ac8342e84222d537c62b6.mp3": {
+"text": "¡Fuego!",
+"status": "f5",
+"score": 1.0,
+"tries": 1,
+"sourceFile": "narrator/1eac34460a194e37f09bd252612d425ad4050a64.mp3"
+},
+"narrator/62d4daa2f0c716fefcf0edfae734f13447b3e311.mp3": {
+"text": "¡Roca!",
+"status": "f5",
+"score": 1.0,
+"tries": 1,
+"sourceFile": "narrator/c3e16a67ef8a811291f7dbd2393090c44f24d311.mp3"
+},
+"narrator/0620cd78a87eedb228757f72dbb83144214f83eb.mp3": {
+"text": "¡Hielo!",
+"status": "f5",
+"score": 1.0,
+"tries": 1,
+"sourceFile": "narrator/84bdf8766c7741c38b4bed79e421318bb865f130.mp3"
+},
+"narrator/5332dc7d5efec751adcb6b41bad61e0c6e3ef8b8.mp3": {
+"text": "Hielo",
+"status": "f5",
+"score": 1.0,
+"tries": 1,
+"sourceFile": "narrator/84bdf8766c7741c38b4bed79e421318bb865f130.mp3"
+},
+"narrator/8f14177898dc7ffa48eaef6d289bfa7d20904061.mp3": {
+"text": "¡Tú!",
+"status": "f5",
+"score": 1.0,
+"tries": 1,
+"sourceFile": "narrator/eed2150e429a2964c115b36c05717fcc1670c176.mp3"
 }
 }
 }

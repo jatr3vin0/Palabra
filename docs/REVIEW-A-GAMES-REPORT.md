@@ -2979,3 +2979,11 @@ A fresh level-one bot finished 12/12 in 41 seconds with three hearts and zero pa
 ### Collection pronunciation screen
 
 Automated transcription ran locally against the exact file hashes of all 2,169 required narrator recordings. It matched 808 expected texts strictly and flagged 1,361 for follow-up. Of the flagged records, 266 scored below 0.40 similarity and 170 scored at least 0.90. Isolated words, punctuation, accents and spoken numbers affect this comparison. These results prioritize listening and pronunciation work. The standalone recording inventory and timed browser playback are independent checks.
+
+### Collection-wide narrator playback · 22 December
+
+All 55 games played their opening Spanish cues in desktop Chromium and phone-sized WebKit. The 110 game and browser checks recorded 220 completed cues and no overlaps or page errors in the opening samples. Simón needed its rhythm sequence, Adivina used an audio replay, and Letras cruzadas needed the landmark interaction to reach its word cues.
+
+Five recordings were replaced with existing approved recordings of the same words. The affected lines are ¡Fuego!, ¡Roca!, ¡Hielo!, Hielo and ¡Tú! No new spoken text. Automatic transcription matched each replacement at 0.80×, 0.88×, 1.00× and 1.08×. All five replacements decoded and played through in both browsers. The standalone preview contained all 2,169 required assets at the exact checked build bytes.
+
+Transcript screening matched 813 of the 2,169 required recordings and flagged 1,356 for a listening pass. Flags include numeral formatting, accents and short fragments that an automatic transcript cannot reliably judge. Mid-level and boss timing still require sampling beyond the opening runs. Physical-phone touch, microphone recognition, two-finger gestures and sharing remain open.
