@@ -1,3 +1,4 @@
+import { onBoardInterrupt } from "./interrupt";
 import { setPiece } from "./scenery";
 import { marketHarmony } from "./radio";
 import { horizon } from "./horizons";
@@ -1154,6 +1155,9 @@ export const bandejas: GameDef = mission({
         ctx.sfx("flip");
       }
     }
+    const detachDrag = onBoardInterrupt(ctx, () => {
+      hold = holdingTray = -1;
+    });
     return {
       update(dt) {
         if (ctx.over) return;
@@ -1266,6 +1270,7 @@ export const bandejas: GameDef = mission({
         }
       },
       destroy() {
+        detachDrag();
         harmony.stop();
       },
       down(p) {

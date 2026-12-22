@@ -1,3 +1,4 @@
+import { onBoardInterrupt } from "./interrupt";
 import { horizon } from "./horizons";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
@@ -935,6 +936,7 @@ export function cascade(c: GameCtx, radio = false) {
     move(p: Pt) {
       if (handle) handle = p;
     },
+    destroy: onBoardInterrupt(c, () => { handle = undefined; }),
     up(p: Pt) {
       if (handle) {
         if (p.x < ax - 8) shoot(p);

@@ -19,7 +19,7 @@ import {
   script,
   type Op,
 } from "./intercepts";
-import { onInterrupt } from "./interrupt";
+import { onBoardInterrupt } from "./interrupt";
 import { radioBusy } from "./radio";
 
 type Crate = { word: Word; x: number; y: number; slot: number; shake: number };
@@ -475,10 +475,8 @@ export function rescue(
     stopMic();
     drop = undefined;
   }
-  const detach = onInterrupt(interrupt, () => {
-    // A visible browser permission prompt can take focus before capture starts.
-    if (!receiver || listening) interrupt();
-  });
+  // A visible browser permission prompt can take focus before capture starts.
+  const detach = onBoardInterrupt(c, interrupt, () => !receiver || listening);
   function signalShield(n: number) {
     cloak = Math.max(cloak, 7);
     alarm = hunt = 0;

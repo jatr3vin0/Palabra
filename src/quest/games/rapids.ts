@@ -1,3 +1,4 @@
+import { onBoardInterrupt } from "./interrupt";
 import { horizon } from "./horizons";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
@@ -576,6 +577,7 @@ export function rapids(c: GameCtx, radio = false) {
     move(p: Pt) {
       if (charging) aim = mirror(p.x);
     },
+    destroy: onBoardInterrupt(c, () => { charging = false; }),
     up(p: Pt) {
       if (charging) {
         aim = mirror(p.x);

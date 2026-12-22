@@ -4,7 +4,7 @@ const fs = require("node:fs"),
   assert = require("node:assert/strict");
 const noop = () => {};
 const mods = {
-  "./interrupt": { onInterrupt: () => noop },
+  "./interrupt": { onBoardInterrupt: () => noop },
   "./surge": { onSurge: (c, f) => (c.power = f) },
   "./coach": { cue: noop },
   "./rapids": {},

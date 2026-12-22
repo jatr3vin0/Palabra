@@ -24,17 +24,20 @@ export function onInterrupt(reset: () => void, onBlur = reset) {
   };
 }
 
-// A board drag commits on pointerup. Clear its anchor before the engine
-// forwards a pointercancel to the release handler.
-export function onBoardInterrupt(c: GameCtx, reset: () => void) {
+// These scenes commit on pointerup. Clear the pending gesture before the
+// engine forwards a pointercancel to the release handler.
+export function onBoardInterrupt(c: GameCtx, reset: () => void, shouldResetOnBlur?: () => boolean) {
   const canvas = (c as Partial<Session>).engine?.canvas;
-  if (!canvas) return onInterrupt(reset);
   let owner: number | undefined;
   function clear() {
     owner = undefined;
     c.ptr.down = false;
     reset();
   }
+  const blur = shouldResetOnBlur ? () => {
+    if (shouldResetOnBlur()) clear();
+  } : clear;
+  if (!canvas) return onInterrupt(clear, blur);
   function start(event: PointerEvent) {
     owner = event.pointerId;
   }
@@ -48,7 +51,7 @@ export function onBoardInterrupt(c: GameCtx, reset: () => void) {
   canvas.addEventListener("pointerup", end, true);
   canvas.addEventListener("pointercancel", cancel, true);
   canvas.addEventListener("lostpointercapture", cancel, true);
-  const detach = onInterrupt(clear);
+  const detach = onInterrupt(clear, blur);
   return () => {
     canvas.removeEventListener("pointerdown", start, true);
     canvas.removeEventListener("pointerup", end, true);

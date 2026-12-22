@@ -11,7 +11,7 @@ const noop = () => {},
       tier: (c) => Math.floor((c.level - 1) / 3),
       onSurge: noop,
     },
-    "./interrupt": { onInterrupt: () => noop },
+    "./interrupt": { onBoardInterrupt: () => noop },
   };
 function load(file) {
   const js = ts.transpileModule(

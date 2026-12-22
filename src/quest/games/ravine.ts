@@ -1,3 +1,4 @@
+import { onBoardInterrupt } from "./interrupt";
 import { horizon, tone } from "./horizons";
 import { onSurge } from "./surge";
 import { guided, secondsUntil } from "./coach";
@@ -602,6 +603,7 @@ export function ravine(c: GameCtx, radio = false) {
       if (p.y >= 860) input(dirs[Math.floor(p.x / 180)]);
       else start = p;
     },
+    destroy: onBoardInterrupt(c, () => { start = undefined; }),
     up(p: Pt) {
       if (!start) return;
       const dx = p.x - start.x,

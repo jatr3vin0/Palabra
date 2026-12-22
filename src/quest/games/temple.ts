@@ -5,7 +5,7 @@ import type { Word } from "../words";
 import { clamp, person, type Look } from "../draw";
 import { T } from "../spoken";
 import { stageIndex, onSurge } from "./review";
-import { onInterrupt } from "./interrupt";
+import { onBoardInterrupt } from "./interrupt";
 import { setPiece } from "./scenery";
 import { horizon } from "./horizons";
 import { glass, line, oval, ring, slab, type G } from "./field";
@@ -318,7 +318,7 @@ export function temple(c: TempleContext, look: Look): Scene {
     go = -1;
     ropeIntent = false;
   }
-  const off = onInterrupt(resetMotion);
+  const off = onBoardInterrupt(c, resetMotion);
   function resetPosition() {
     for (const a of players) Object.assign(a, runner());
     if (relay) {
