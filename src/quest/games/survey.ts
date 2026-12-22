@@ -1,3 +1,4 @@
+import { surveyNear as near, infer, spread } from "./surveyGrid";
 import { sectorCell, sectorRelief, surveyRoute } from "./surveyRoutes";
 import { onInterrupt } from "./interrupt";
 import { horizon } from "./horizons";
@@ -26,14 +27,6 @@ const n = 6,
   top = 296,
   X = (i: number) => 95 + (i % n) * size,
   Y = (i: number) => top + pitch / 2 + Math.floor(i / n) * pitch;
-const near = Array.from({ length: N }, (_, p) =>
-  Array.from({ length: N }, (_, i) => i).filter(
-    (i) =>
-      i !== p &&
-      Math.abs(X(i) - X(p)) <= size &&
-      Math.abs(Y(i) - Y(p)) <= pitch,
-  ),
-);
 const colors = [
   "",
   "#61e4ff",
@@ -45,32 +38,6 @@ const colors = [
   "#fff",
   "#ddd",
 ];
-// Work only from visible clues. Negative actions are reversible flag placements.
-function infer(clue: Int8Array, state: Uint8Array) {
-  for (let p = 0; p < N; p++)
-    if (state[p] === 1) {
-      let flags = 0,
-        closed = 0,
-        at = -1;
-      for (const i of near[p])
-        if (state[i] === 2) flags++;
-        else if (!state[i]) {
-          closed++;
-          at = i;
-        }
-      if (!closed) continue;
-      if (flags === clue[p]) return at + 1;
-      if (flags + closed === clue[p]) return -at - 1;
-    }
-  return 0;
-}
-function spread(clue: Int8Array, visible: Uint8Array, i: number) {
-  if (visible[i]) return 0;
-  visible[i] = 1;
-  let count = 1;
-  if (!clue[i]) for (const p of near[i]) count += spread(clue, visible, p);
-  return count;
-}
 // A first click and a mine count determine a family of zero starts.
 // The second pass uses a known seed and still checks every deduction.
 export function terrain(
@@ -308,6 +275,7 @@ export function survey(c: GameCtx, radio = false) {
   const visible = new Uint8Array(N);
   const route = surveyRoute(level);
   const contour = new Uint8Array(N);
+  let earnedWard = false, earnedSonar = false;
   let relay = -1,
     armed = false,
     favorPaid = false,
@@ -396,6 +364,8 @@ export function survey(c: GameCtx, radio = false) {
     left += perk.time ?? 0;
     c.extraCoins += perk.coins ?? 0;
     ward = !!perk.ward;
+    earnedWard ||= ward;
+    earnedSonar ||= !!perk.scan;
     freeze = perk.freeze ?? 0;
     if (perk.clearMist) mist = 0;
     if (perk.scan) {
@@ -989,6 +959,7 @@ export function survey(c: GameCtx, radio = false) {
   return {
     update,
     draw,
+    surveyKit: () => ({ ward: earnedWard, sonar: earnedSonar }),
     solve: pilot,
     destroy,
     hint() {

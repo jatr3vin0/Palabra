@@ -77,6 +77,7 @@ export function mountPower(c: GameCtx, id: LessonId, announce: (name: string) =>
     style = document.createElement("style");
   let ready = true;
   button.id = "pal-power";
+  if (id === "buscaminas") button.classList.add("pal-survey-power");
   button.type = "button";
   button.title = name + " · " + description + " (Shift)";
   style.textContent = `
@@ -85,6 +86,7 @@ export function mountPower(c: GameCtx, id: LessonId, announce: (name: string) =>
  body>#pal-power{position:fixed;z-index:1105;right:max(6px,env(safe-area-inset-right));top:18%}
  #toolbar #pal-power{margin-left:4px}
  @media(orientation:landscape) and (max-height:720px){body.testing:has(.pal-display) #toolbar #pal-power{position:absolute;left:max(7px,env(safe-area-inset-left));top:calc(48px + env(safe-area-inset-top));min-height:44px}}
+ body.testing:has(.pal-display) #toolbar #pal-power.pal-survey-power{position:static}
  @media(max-width:420px){#toolbar:has(#pal-power) #playing{font-size:11px}}
  @media(prefers-reduced-motion:no-preference){#pal-power:not(:disabled){animation:power-ready .38s ease-out}@keyframes power-ready{45%{transform:scale(1.1);box-shadow:0 0 24px #ffae45}}}
  `;

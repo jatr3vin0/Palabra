@@ -367,6 +367,8 @@ Galería de chispas has twenty room layouts across ten galleries. The opening ca
 
 Mecha de Contienda preserves the spark maze after the final native exit. A charged cross blast opens the fuse, a throw over a bulkhead joins two live sparks, and timed blasts break three shutters before a physical escape. The named tools activate equipment and the player retains earned native supplies. See the [finale review](REVIEW-A-GAMES-REPORT.md#galería-de-chispas--mecha-de-contienda).
 
+Sembrador de Tropiezos continues the native clue field through three authored minefields. Use eight-neighbor counts, flags and chords to reach the radio relays. Resolve the existing spoken Spanish orders, then step across cleared ground as the far terraces shake. Earned survey gear supplies a ward or extra sonar. See the [finale review](REVIEW-A-GAMES-REPORT.md#campo-de-pistas--sembrador-de-tropiezos).
+
 
 Comecocos de Palabras has twenty labyrinths across ten territories. Tunnels change rows and interruptions in the main halls have lateral bypasses. The first matching fruit grants the territory's favor, and the two marked fruits have independent approaches. Incorrect choices retain the spoken word and briefly protect the retreat. The next level-variety audit starts with Parejas.
 

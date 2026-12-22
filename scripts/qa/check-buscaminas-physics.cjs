@@ -43,6 +43,7 @@ function load(path) {
 const { T } = (mods["../spoken"] = load("spoken"));
 const { surveyRoutes, sectorCell } = (mods["./surveyRoutes"] =
   load("games/surveyRoutes"));
+mods["./surveyGrid"] = load("games/surveyGrid");
 const { survey, terrain, daily } = load("games/survey");
 function setup(level = 1, radio = true) {
   let count = 0;

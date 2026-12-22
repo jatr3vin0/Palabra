@@ -264,6 +264,8 @@ The ten route wells now have distinct supports and rewards for charged banks, ri
 
 The ten territories now have different hazard contours, opening marks and relay favors across their three standard fields. A terrain bias places more hazards in each territory’s exposed areas, and the original deduction check certifies each result. The daily spelling board keeps its own exact letter layout. Touching a relay on an open cell stages it. Only the correct Spanish signal pays its time, scan, coin or shield perk. The wrong beacon retains the same order and schedules one spoken correction behind the active call.
 
+Level ten carries the actual minefield into the Sembrador's orchard, broken terrace and fault chamber. Opening all safe ground and marking the mines powers the relays. The existing Spanish vocabulary identifies the circuit to cut. Wrong circuits preserve the order, while a marked terrace warns of ground shock. The last circuit opens the exit and the player walks there across adjacent cleared tiles. The Super button stays in the toolbar so it cannot cover a clue.
+
 ## ¡Cruza la Calle! · `calle`
 
 Level ten keeps timed hops, drifting rafts, sinking supports and a named dock. Open the capstan to pass the moving prow, then ride the ferry to a moving lock that opens and closes. Wrong docks repeat the same passenger call. The rising tide threatens slow crossings.
