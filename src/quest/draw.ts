@@ -45,6 +45,42 @@ export function lin(g: CanvasRenderingContext2D, x0: number, y0: number, x1: num
   return gr;
 }
 
+const panelPaint = new WeakMap<CanvasRenderingContext2D, Map<string, Map<string, CanvasGradient>>>();
+
+function fillShadedPath(g: CanvasRenderingContext2D, y: number, height: number, top: string, bottom: string): void {
+  if (height === 0) {
+    g.fillStyle = lin(g, 0, y, 0, y, [[0, top], [1, bottom]]);
+    g.fill();
+    return;
+  }
+  let colors = panelPaint.get(g);
+  if (!colors) {
+    colors = new Map();
+    panelPaint.set(g, colors);
+  }
+  let shades = colors.get(top);
+  if (!shades) {
+    if (colors.size >= 64) colors.clear();
+    shades = new Map();
+    colors.set(top, shades);
+  }
+  let paint = shades.get(bottom);
+  if (!paint) {
+    if (shades.size >= 32) shades.clear();
+    paint = g.createLinearGradient(0, 0, 0, 1);
+    paint.addColorStop(0, top);
+    paint.addColorStop(1, bottom);
+    shades.set(bottom, paint);
+  }
+  // The path already uses board coordinates. Only the paint follows this transform.
+  g.save();
+  g.translate(0, y);
+  g.scale(1, height);
+  g.fillStyle = paint;
+  g.fill();
+  g.restore();
+}
+
 type TxtOpt = { size?: number; weight?: number; color?: string; align?: CanvasTextAlign; stroke?: string; sw?: number; shadow?: boolean; base?: CanvasTextBaseline; alpha?: number };
 export function txt(g: CanvasRenderingContext2D, s: string, x: number, y: number, o: TxtOpt = {}): void {
   g.save();
@@ -91,8 +127,7 @@ export function card(g: CanvasRenderingContext2D, x: number, y: number, w: numbe
   g.shadowBlur = o.glow ? 22 : (o.shadow ?? 14);
   g.shadowOffsetY = o.glow ? 0 : 5;
   rr(g, x, y, w, h, r);
-  g.fillStyle = lin(g, x, y, x, y + h, [[0, o.fill ?? "#ffffff"], [1, o.fill2 ?? "#dfe9ff"]]);
-  g.fill();
+  fillShadedPath(g, y, h, o.fill ?? "#ffffff", o.fill2 ?? "#dfe9ff");
   g.shadowColor = "transparent";
   g.lineWidth = 3;
   g.strokeStyle = o.border ?? "rgba(255,255,255,.9)";
@@ -111,11 +146,10 @@ export function drawItem(g: CanvasRenderingContext2D, w: Word, mode: "w2p" | "p2
   if (mode === "w2p") {
     g.beginPath();
     g.arc(x, y, size * 0.56, 0, Math.PI * 2);
-    g.fillStyle = lin(g, x, y - size / 2, x, y + size / 2, [[0, "#ffffff"], [1, o.tint ?? "#dbe8ff"]]);
     g.shadowColor = o.hl ? "#ffd93d" : "rgba(15,25,60,.3)";
     g.shadowBlur = o.hl ? 26 : 12;
     g.shadowOffsetY = o.hl ? 0 : 4;
-    g.fill();
+    fillShadedPath(g, y - size / 2, size, "#ffffff", o.tint ?? "#dbe8ff");
     g.shadowColor = "transparent";
     g.lineWidth = o.hl ? 5 : 3;
     g.strokeStyle = o.hl ? "#ffd93d" : "rgba(255,255,255,.95)";
@@ -155,16 +189,24 @@ export class FX {
     this.pops.push({ x, y, t, c, life: 0 });
   }
   update(dt: number): void {
-    for (const p of this.ps) {
+    let liveParticles = 0;
+    for (let i = 0; i < this.ps.length; i++) {
+      const p = this.ps[i];
       p.life += dt;
       p.x += p.vx * dt;
       p.y += p.vy * dt;
       p.vy += (p.shape ? 60 : 420) * dt;
       p.rot += p.vr * dt;
+      if (p.life < p.max) this.ps[liveParticles++] = p;
     }
-    this.ps = this.ps.filter((p) => p.life < p.max);
-    for (const q of this.pops) q.life += dt;
-    this.pops = this.pops.filter((q) => q.life < 1.1);
+    this.ps.length = liveParticles;
+    let livePopups = 0;
+    for (let i = 0; i < this.pops.length; i++) {
+      const q = this.pops[i];
+      q.life += dt;
+      if (q.life < 1.1) this.pops[livePopups++] = q;
+    }
+    this.pops.length = livePopups;
   }
   draw(g: CanvasRenderingContext2D): void {
     for (const p of this.ps) {
@@ -225,10 +267,40 @@ export function cloud(g: CanvasRenderingContext2D, x: number, y: number, s: numb
   g.fill();
   g.restore();
 }
+type BackdropPaint = {
+  width: number; height: number; sky: CanvasGradient; ground: CanvasGradient; sun?: CanvasGradient;
+};
+const backdropPaint = new WeakMap<CanvasRenderingContext2D, Map<Pal, BackdropPaint>>();
+
+function backdropLayers(g: CanvasRenderingContext2D, width: number, height: number, pal: Pal): BackdropPaint {
+  let byTheme = backdropPaint.get(g);
+  if (!byTheme) {
+    byTheme = new Map();
+    backdropPaint.set(g, byTheme);
+  }
+  let paint = byTheme.get(pal);
+  if (!paint || paint.width !== width || paint.height !== height) {
+    paint = {
+      width,
+      height,
+      sky: lin(g, 0, 0, 0, height, [[0, pal.top], [0.55, pal.mid], [1, pal.bot]]),
+      ground: lin(g, 0, height - 200, 0, height, [[0, pal.ground], [1, "rgba(0,0,0,.25)"]]),
+    };
+    if (pal.sun) {
+      paint.sun = g.createRadialGradient(width * 0.8, 150, 10, width * 0.8, 150, 150);
+      paint.sun.addColorStop(0, pal.sun);
+      paint.sun.addColorStop(1, "rgba(255,255,255,0)");
+    }
+    byTheme.set(pal, paint);
+  }
+  return paint;
+}
+
 /** Full-canvas themed backdrop. */
 export function backdrop(g: CanvasRenderingContext2D, W: number, H: number, kind: keyof typeof PAL | string, t: number): void {
   const p = PAL[kind] ?? PAL.meadow;
-  g.fillStyle = lin(g, 0, 0, 0, H, [[0, p.top], [0.55, p.mid], [1, p.bot]]);
+  const paint = backdropLayers(g, W, H, p);
+  g.fillStyle = paint.sky;
   g.fillRect(0, 0, W, H);
   if (p.stars) {
     const r = rng(7);
@@ -240,18 +312,15 @@ export function backdrop(g: CanvasRenderingContext2D, W: number, H: number, kind
       g.fill();
     }
   }
-  if (p.sun) {
-    const gr = g.createRadialGradient(W * 0.8, 150, 10, W * 0.8, 150, 150);
-    gr.addColorStop(0, p.sun);
-    gr.addColorStop(1, "rgba(255,255,255,0)");
-    g.fillStyle = gr;
+  if (paint.sun) {
+    g.fillStyle = paint.sun;
     g.fillRect(W * 0.8 - 160, -10, 320, 320);
   }
   cloud(g, ((t * 14) % (W + 300)) - 120, 230, 1.0, 0.7);
   cloud(g, ((t * 9 + 400) % (W + 300)) - 120, 330, 0.7, 0.55);
   hills(g, W, H - 420, 40, p.h1, 11, t * 4);
   hills(g, W, H - 300, 50, p.h2, 23, t * 8);
-  g.fillStyle = lin(g, 0, H - 200, 0, H, [[0, p.ground], [1, "rgba(0,0,0,.25)"]]);
+  g.fillStyle = paint.ground;
   g.fillRect(0, H - 200, W, 200);
 }
 
