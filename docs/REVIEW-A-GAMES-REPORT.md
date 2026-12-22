@@ -3187,3 +3187,11 @@ No spoken lines changed. The standalone archive matched all 2,169 required recor
 In Ladrillos, touch play on the downloadable build confirmed that staying inside the marked Lobo lane costs one life while the central gap is safe. This passed in both phone orientations and both browsers. Neither outcome graded a word. The landscape frame sample covered 810 frames in Ladrillos, Honda and Columnas. The highest 95th-percentile frame interval across those samples was 18 ms.
 
 The exact release passed all 1,144 campaigns across 55 games and 572 stages at full Spanish credit. The source diagnostic filter was empty.
+
+### Prompt replay through the game radio
+
+The Escuchar button and a tap on the Spanish prompt now use the same radio as the game's announcements. Repeated taps queue one replay. A replay expires when its word is solved, the prompt changes, or the active vocabulary round ends. The radio allows the recording already playing to finish.
+
+The static build passed and the source TypeScript filter was empty. All 1,144 campaign runs across 55 games and 572 stages cleared at full Spanish credit. The standalone archive matched all 2,169 required recordings. No spoken text changed. Physical iPhone controls, live recognition and native-speaker listening remain open.
+
+Seven playback cases passed in desktop Chromium and landscape WebKit in both the static site and standalone preview. Both controls finish a recording before starting its replay. Rapid taps coalesce, and queued calls for a solved or replaced word expire. The backup player passed the same sequential playback check when decoding failed. Ten targeted vocabulary cases per build and four restart cases also passed.

@@ -18,6 +18,7 @@ type Tone = "gain" | "loss" | "guard" | "guide" | "blast";
 type Wave = { x: number; y: number; age: number; tone: Tone };
 type Card = { message: string; tone: Tone; left: number; missed?: Round["target"]["id"] };
 type Coach = {
+  replay?: (text: string) => void;
   firstLook?: Round;
   chain: number;
   prize?: { name: string; age: number; at: number; compact?: boolean };
@@ -30,6 +31,12 @@ type Coach = {
   compact?: boolean;
 };
 const states = new WeakMap<GameCtx, Coach>();
+export function replayGamePrompt(c: GameCtx, text: string) {
+  if (c.over || !text) return;
+  const replay = states.get(c)?.replay;
+  if (replay) replay(text);
+  else c.say(text);
+}
 export function secondsUntil(c: GameCtx, courseSeconds: number, sceneSpeed = c.speed) {
   return courseSeconds / (sceneSpeed * (states.get(c)?.nativeRate ?? 1));
 }
@@ -342,6 +349,23 @@ export function guided<S extends PanelScene>(
   const guidedPath=["parejas","conecta","deletrea","frases","bandejas","adivina","crucigrama","ahorcado","barriles","comando","tuberias","aventura","carrera"].includes(id);
   let retry: Round | undefined;
   let offered = false;
+  let visibleWord = "", promptVersion = 0;
+  function showPrompt(p: Parameters<GameCtx["setPrompt"]>[0]) {
+    if (visibleWord !== p.say) {
+      visibleWord = p.say;
+      promptVersion++;
+    }
+    setPrompt.call(c, p);
+  }
+  const liveRound = (r: Round) =>
+    !c.over && !world.active() && current === r && spokenRound === r;
+  s.replay = text => {
+    if (text !== visibleWord) return;
+    const version = promptVersion;
+    const target = !world.active() && spokenRound?.target.es === text ? spokenRound : undefined;
+    radio.send(text, true, undefined, undefined, () =>
+      !c.over && promptVersion === version && (!target || liveRound(target)));
+  };
   // Spellings, crossword batches and musical sequences manage their own timing.
   // For live moving targets, wait until we know the mode, then issue exactly one call.
   c.setPrompt = function (p) {
@@ -349,7 +373,7 @@ export function guided<S extends PanelScene>(
       prompt = p;
       return;
     }
-    setPrompt.call(c, p);
+    showPrompt(p);
   };
   let deferredSide: Direction | undefined;
   c.say = function (
@@ -384,7 +408,10 @@ export function guided<S extends PanelScene>(
       return;
     }
     if (resolving && active && text === current?.target.es) return;
-    radio.send(text, active && current?.target.es === text, side, id === "simon" ? parts.get(c) : undefined);
+    const target = active && current?.target.es === text;
+    const live = target && !world.active() && spokenRound === current ? spokenRound : undefined;
+    radio.send(text, target, side, id === "simon" ? parts.get(c) : undefined,
+      live ? () => liveRound(live) : undefined);
   };
   c.round = function (n, o) {
     calling = n > 1 && o?.speak !== false;
@@ -417,8 +444,7 @@ export function guided<S extends PanelScene>(
       const original = prompt as Parameters<GameCtx["setPrompt"]>[0] | undefined;
       s.firstLook = current.mode === "w2p" && original?.emoji && !original.es ? current : undefined;
       const action = s.instruction ?? lessons[id][1];
-      setPrompt.call(
-        c,
+      showPrompt(
         current.mode === "p2w"
           ? { say: w.es, emoji: w.emoji, sub: w.en }
           : { say: w.es, es: w.es, emoji: original?.emoji, en: original?.en },
@@ -432,8 +458,7 @@ export function guided<S extends PanelScene>(
       spokenRound = announced;
       // Decoding can finish after a quick match or after the field rolls over.
       // Keep the line that's already playing and drop stale calls before they start.
-      radio.send(w.es, true, undefined, undefined,
-        () => !c.over && current === announced && spokenRound === announced);
+      radio.send(w.es, true, undefined, undefined, () => liveRound(announced));
       effect(c, "guide", 0, 0, "♫  " + action);
       return current;
     } finally {

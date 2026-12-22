@@ -566,3 +566,5 @@ Selva now shows the storm's next jump or duck lane and checks that the Spanish w
 A canceled touch now clears the pending action in six native missions and five final fights. Rotating or pausing retains the active round. See the [touch cancellation review](REVIEW-A-GAMES-REPORT.md#touch-cancellation-in-the-arcade).
 
 Regular guardian warnings now show the full width of the coming volley. The live shot outline shows its current contact edge. See the [guardian lane and collision review](REVIEW-A-GAMES-REPORT.md#regular-guardian-danger-lanes).
+
+Both ways of replaying an arcade prompt now use the game's radio. Repeated taps queue one replay and a queued word expires when play moves on. See the [prompt replay review](REVIEW-A-GAMES-REPORT.md#prompt-replay-through-the-game-radio).

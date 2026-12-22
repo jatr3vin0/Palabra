@@ -1,5 +1,6 @@
 import {RunBoard} from "./games/RunBoard";
 import {runOf,launchRemix,type Summary} from "./games/caravan";
+import { replayGamePrompt } from "./games/coach";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { DH, DW, Engine, Session, type Dir, type Hud, type Prompt, type Result } from "./engine";
 import { TitleScene } from "./hub";
@@ -55,6 +56,10 @@ export function QuestApp(): ReactNode {
   const [settings, setSettings] = useState(false);
   const [picker, setPicker] = useState(false);
   const [prompt, setPrompt] = useState<Prompt | null>(null);
+  const replayPrompt = () => {
+    const session = eng.current?.session;
+    if (session && prompt) replayGamePrompt(session, prompt.say);
+  };
   const [hud, setHud] = useState<Hud | null>(null);
   const [result, setResult] = useState<(Result & { gameId: string; first: boolean; chest?: { es: string; en: string } }) | null>(null);
   const [runSummary,setRunSummary]=useState<Summary|null>(null);
@@ -410,8 +415,11 @@ export function QuestApp(): ReactNode {
                   <div className="rounded-full bg-white/80 px-4 py-1 text-[26px] font-extrabold text-amber-700">⭐ {hud?.score ?? 0}</div></>}
                 </div>
                 {prompt && (
-                  <div className="pointer-events-auto absolute left-3 right-3 top-[76px] flex items-center gap-3 rounded-3xl bg-white/92 px-4 py-2 shadow-lg">
-                    <button aria-label="Escuchar" className="h-[60px] w-[60px] shrink-0 rounded-full bg-teal-500 text-[30px] text-white shadow-[0_4px_0_#0f766e] active:translate-y-[2px]" onClick={() => say(prompt.say)}>🔊</button>
+                  <div className="pointer-events-auto absolute left-3 right-3 top-[76px] flex items-center gap-3 rounded-3xl bg-white/92 px-4 py-2 shadow-lg" onClick={(event) => {
+                    event.stopPropagation();
+                    if (sayTarget(event.target)) replayPrompt();
+                  }}>
+                    <button aria-label="Escuchar" className="h-[60px] w-[60px] shrink-0 rounded-full bg-teal-500 text-[30px] text-white shadow-[0_4px_0_#0f766e] active:translate-y-[2px]" onClick={replayPrompt}>🔊</button>
                     {prompt.emoji && <div className="text-[54px] leading-none"><Pic e={prompt.emoji} px={54} /></div>}
                     <div className="min-w-0 flex-1 leading-tight">
                       {prompt.es && <div className="truncate text-[38px] font-extrabold text-slate-800">{prompt.es}</div>}
