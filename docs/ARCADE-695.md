@@ -811,6 +811,8 @@ Level ten now carries the paddle rally into Mazo de las Obras. Break the named b
 
 ## Alud de palabras · `nieve`
 
+Ten named snowfields have separate banks and flask bonuses for the named crate. Oso de la Frialdad keeps snow accumulation, timed thaw, rolling collisions, penguin cover and snowball riding through the finale. A warned avalanche follows the last shell break, and the player has to climb to the exit.
+
 | Batch | Item | Initial finding | Current behavior and limits |
 | --- | --- | --- | --- |
 | 320 | 1 | Core found | Each impact pays increasing coins and leaves its own potion. A marked roll drops green flight. A three-enemy chain calls the color once, Dos on the second hit and ¡Tres seguidos! on the third. Checked three drops and repeat collection. |

@@ -43,6 +43,7 @@ function load(path) {
   return out;
 }
 const { T } = (mods["../spoken"] = load("spoken"));
+const { frostBank, frostRoutes } = (mods["./frostRoutes"] = load("games/frostRoutes"));
 const { frost } = load("games/frost");
 function setup(level = 1, radio = true) {
   let count = 0;
@@ -404,4 +405,28 @@ test("after thaw, shots pass the former cover without a second shield", () => {
   assert.equal(d().saves, 1);
   assert.equal(f.shots.length, 1);
   assert.equal(c.wrong, 0);
+});
+
+test("ten distinct shelf families and correct-crate flask rewards", () => {
+  const layouts = new Set();
+  const rewards = new Set();
+  for (const [index, route] of frostRoutes.entries()) {
+    layouts.add(JSON.stringify(Array.from({ length: 5 }, (_, room) =>
+      Array.from({ length: 4 }, (_, row) => frostBank(route, room + 1, row)))));
+    rewards.add(JSON.stringify([route.flask, route.reserve, route.boost]));
+
+    const { c, f, d, tick } = setup(index + 1);
+    f.prepare();
+    tick(76);
+    const { supply, boxes } = d();
+    const prize = boxes[supply.options.indexOf(supply.target)];
+    f.set(prize.x, prize.y + 36);
+    tick(1);
+    assert.equal(c.progress, 1);
+    assert.equal(c.wrong, 0);
+    assert.equal(d().boost, route.boost);
+    assert.equal(d().durations[route.flask], route.reserve);
+  }
+  assert.equal(layouts.size, 10);
+  assert.equal(rewards.size, 10);
 });

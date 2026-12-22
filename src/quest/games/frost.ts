@@ -1,3 +1,4 @@
+import { frostBank, frostRoutes, frostScenery } from "./frostRoutes";
 import { horizon } from "./horizons";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
@@ -64,6 +65,8 @@ const drawText = (
 export function frost(c: GameCtx, radio = false) {
   c.manualEnd = true;
   const level = (c as GameCtx & { level?: number }).level ?? 1;
+  const terrain = frostRoutes[Math.min(frostRoutes.length - 1, Math.max(0, level - 1))];
+  const sceneArt = frostScenery(terrain, level);
   const hero = { x: 360, y: floor, vx: 0, vy: 0, dir: 1 };
   const ice: Ice[] = [],
     foes: Foe[] = [],
@@ -142,10 +145,12 @@ export function frost(c: GameCtx, radio = false) {
       c.answer(ok, b.x, b.y, w, true);
       c.setPrompt({ say: w.es, es: w.es, en: w.en, emoji: w.emoji });
       if (ok) {
-        boost = 10;
+        boost = terrain.boost;
+        durations[terrain.flask] = Math.max(durations[terrain.flask], terrain.reserve);
         blink = Math.max(2, blink);
         shield = true;
-        c.fx.burst(b.x, b.y, "#fff25e", 15);
+        c.fx.burst(b.x, b.y, "#fff25e", 49);
+        c.fx.popup(b.x, b.y - 58, colors[terrain.flask] + "  +" + terrain.reserve + " s", dyes[terrain.flask]);
       } else {
         boost = 0;
         // Cover the repeat delay and the new crate's arming time.
@@ -178,13 +183,7 @@ export function frost(c: GameCtx, radio = false) {
       loot.length =
         0;
     for (let i = 0; i < 4; i++) {
-      const edge = (i + round + level) % 2,
-        cut = i ? 112 + ((3 * i + level + round) % 4) * 34 : 0;
-      const bar = {
-        left: 15 + (edge ? cut : 0),
-        right: 705 - (edge ? 0 : cut),
-        y: floor - i * 159,
-      };
+      const bar = { ...frostBank(terrain, round, i), y: floor - i * 159 };
       ice.push(bar);
       const n =
         i === 0 ? 2 : i === 3 || i === (round % 2) + 1 || level >= 6 ? 2 : 1;
@@ -733,18 +732,9 @@ export function frost(c: GameCtx, radio = false) {
   function draw(g: G) {
     const wide = axes(c).wide;
     const aspect = wide > 1 ? Math.min(1, 1000 / 875 / wide) : 1;
-    g.fillStyle = "#162544";
-    g.fillRect(0, 0, 720, 1000);
-    horizon(g, c);
-    for (let i = 0; i < 11; i++) {
-      const x = (i * 149) % 720;
-      g.fillStyle = i % 2 ? "#203b62" : "#274872";
-      g.beginPath();
-      g.moveTo(x - 230, 870);
-      g.lineTo(x, 220 + i * 45);
-      g.lineTo(x + 192, 870);
-      g.fill();
-    }
+    if (sceneArt) g.drawImage(sceneArt, 0, 0);
+    else horizon(g, c);
+    drawText(g, terrain.name, 360, 238, 23, terrain.glare);
     for (let i = 0; i < 110; i++)
       oval(
         g,
@@ -1040,6 +1030,7 @@ export function frost(c: GameCtx, radio = false) {
     },
     dir: steer,
     act: fire,
+    frostKit: () => ({ shield, strength: Math.max(boost, durations[1]), flight: durations[3] }),
     down(p: Pt) {
       if (p.y < 880) {
         hero.dir = p.x > hero.x ? 1 : -1;

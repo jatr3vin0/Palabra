@@ -504,3 +504,5 @@ Cocina a contrarreloj keeps its ladders, food layers, and earned pepper through 
 Pompas de luna runs through ten distinct lagoon routes. Carcelera de Nácar uses the same platforming and bubble capture across all three phases. Burst the named captive through a pearl opening, ride La luna to the upper chains, and race the tide to the exit. See the [Pearl Warden review](REVIEW-A-GAMES-REPORT.md#pompas-de-luna--carcelera-de-nácar).
 
 Puentes de luz has ten authored cliff routes. The Diluvio de la Duda finale carries the native spring and bridge controls into a scrolling climb. A named gem freezes the tide, a charged falling arc breaks a sluice, and the pilgrim must outrun the remaining flood to reach the summit. See the [Deluge finale review](REVIEW-A-GAMES-REPORT.md#puentes-de-luz--diluvio-de-la-duda).
+
+Alud de palabras has ten authored snowfields. Oso de la Frialdad keeps the snow shots, kick, moving snowballs, frozen penguin cover and the ride-and-dismount gate. Kick the named prisoner through the bear's armor and use the ice shelves to escape the avalanche. See the [Bear finale review](REVIEW-A-GAMES-REPORT.md#alud-de-palabras--oso-de-la-frialdad).
