@@ -68,7 +68,7 @@ export function recharge(c: GameCtx) {
 }
 
 // The charge belongs to one run. An unused charge carries across waves but never stacks.
-export function mountPower(c: GameCtx, id: LessonId, announce: (name: string) => void) {
+export function mountPower(c: GameCtx, id: LessonId, announce: (name: string) => void, iconOnly = false) {
   const power = powers.get(c);
   if (!power || typeof document === "undefined") return () => powers.delete(c);
   const [name, description] = specials[id],
@@ -78,7 +78,7 @@ export function mountPower(c: GameCtx, id: LessonId, announce: (name: string) =>
   let ready = true;
   button.id = "pal-power";
   button.type = "button";
-  button.title = name + " · " + description + " (Shift)";
+  if (!iconOnly) button.title = name + " · " + description + " (Shift)";
   style.textContent = `
  #pal-power,body.testing #toolbar #pal-power{touch-action:manipulation;pointer-events:auto;min-height:44px;font:900 12px/1 system-ui;cursor:pointer;min-width:64px;padding:0 8px;border:1px solid #ffe6a1;border-radius:22px;color:#251437;background:linear-gradient(#fff29f,#ffad45);box-shadow:0 0 14px #ffbb4255;white-space:nowrap;text-shadow:none}
  #pal-power:disabled,body.testing #toolbar #pal-power:disabled{background:#12253ddd;color:#bcd3ec;border-color:#456287;box-shadow:none;cursor:default}
@@ -93,6 +93,11 @@ export function mountPower(c: GameCtx, id: LessonId, announce: (name: string) =>
   else document.body.append(button);
   function show() {
     button.disabled = !ready;
+    if (iconOnly) {
+      button.textContent = ready ? "⚡" : "◇";
+      button.setAttribute("aria-label", "Energía");
+      return;
+    }
     button.textContent = ready ? "⚡ Super" : "◇ Match";
     button.setAttribute("aria-label", ready ? "Super · " + name : "Make a match to recharge");
   }

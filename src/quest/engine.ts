@@ -40,6 +40,7 @@ export interface Scene {
   dir?(d: Dir): void;
   act?(): void;
   hint?(): void;
+  replay?(): void;
   /** Test/QA: perform (or locate) the correct action. Returns a point to click, or does it itself. */
   solve?(): (Pt & { to?: Pt }) | void;
   destroy?(): void;
@@ -273,7 +274,14 @@ function tone(f: number, d: number, type: OscillatorType = "sine", v = 0.12, del
 }
 export function sfx(k: string): void {
   if (S().muted) return;
-  if (k === "good") { tone(660, 0.12, "triangle"); tone(990, 0.2, "triangle", 0.12, 0.09); }
+  if (k === "crash") {
+    tone(160, .55, "sawtooth", .18, 0, -126);
+    tone(91, .72, "sine", .31, .015, -59);
+    for (let i = 0; i < 7; i++) tone(970 + i * 307, .15, "square", .025, i * .024, -785);
+  } else if (k === "celebrate") {
+    [392, 494, 587, 784, 988, 1175].forEach((f, i) => tone(f,.32,"triangle",.13,i*.062));
+    tone(196,.5,"sine",.18,0,196);
+  } else if (k === "good") { tone(660, 0.12, "triangle"); tone(990, 0.2, "triangle", 0.12, 0.09); }
   else if (k === "bad") tone(190, 0.28, "sawtooth", 0.09, 0, -90);
   else if (k === "pop") tone(520, 0.08, "square", 0.06, 0, 200);
   else if (k === "flip") tone(420, 0.06, "triangle", 0.07);
@@ -428,6 +436,8 @@ export class Session implements GameCtx {
       else pr.wrong++;
       this.practiced.set(w.id, pr);
     }
+    const pilot = ["carriles", "invasores", "simon"].includes(this.def.id);
+    if (pilot) sfx(correct ? "celebrate" : "crash");
     if (correct) {
       this.correct++;
       this.progress++;
@@ -438,7 +448,7 @@ export class Session implements GameCtx {
       const reveal = w && !this.def.exam && (meet || this.curStage <= 1) ? w.es : null;
       if (!this.def.exam) this.fx.popup(x, y - 20, this.combo >= 3 ? `¡x${this.combo}!` : reveal ?? "¡Bien!", "#ffffff");
       sfx("good");
-      if (this.curMode === "e2w" && w) this.say(w.es);
+      if (!this.scene.replay && this.curMode === "e2w" && w) this.say(w.es);
       this.assisted = false;
       if (this.progress >= this.goal && !this.manualEnd) this.finishIn(0.9, true);
     } else {
@@ -446,7 +456,7 @@ export class Session implements GameCtx {
       this.combo = 0;
       if (soft) { this.fx.popup(x, y - 20, "Casi…", "#ffd1a1"); sfx("bad"); } else this.loseLife(x, y);
       if (w && !this.def.exam && this.curStage <= 1) this.fx.popup(x, y - 62, w.es, "#ffffff");
-      if (w && !this.over) window.setTimeout(() => !this.over && this.say(w.es), 350);
+      if (!this.scene.replay && w && !this.over) window.setTimeout(() => !this.over && this.say(w.es), 350);
     }
     this.pushHud();
   }

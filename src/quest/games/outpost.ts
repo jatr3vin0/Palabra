@@ -1,8 +1,8 @@
 import { padStart } from "./padStart";
 import { onSurge } from "./surge";
-import { guided } from "./coach";
+
 import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
-import { T } from "../spoken";
+
 import { clamp } from "../draw";
 import { line, slab, oval, ring, retain, type G } from "./field";
 export const invasores: GameDef = {
@@ -16,7 +16,7 @@ export const invasores: GameDef = {
     es: "Deslízate y dispara. Estaciónate bajo el refugio nombrado para repararlo.",
     en: "Slide and fire. Park under the named shelter to repair it.",
   },
-  make: (c) => padStart(guided(c,"invasores",()=>outpost(c, true))),
+  make: (c) => padStart(c, "invasores", outpost(c, true)),
 };
 type Drone = { col: number; row: number };
 type Block = Pt & { live: boolean; id: number };
@@ -55,23 +55,22 @@ export function outpost(c: GameCtx, radio = false) {
     enemyTurn = 0,
     bounty = -80,
     bonus = 0;
-  let mark: Round | undefined,
-    beat = 0,
+  let beat = 0,
     tempo = 0,
-    lastVoice = -2,
+    reminder = 0,
     repelled = false,
     counter = 0,
     chain = 0,
     jackpot = 0;
   const heldAt = Array<number>(7).fill(0);
-  const pauses = Array<number>(7).fill(0),
-    names = [T.boltLine, T.boltSnake, T.boltRoll];
-  const token = (a: Drone) => mark?.options[(fleet.length === 1 ? turns : a.col) % mark.options.length];
+  const pauses = Array<number>(7).fill(0);
+  const formations = ["012210","210012","020202","202020","0011221","2211002","0210120","1202101","1021201","2010212"];
+  const shape = formations[(level - 1) % formations.length];
   const width = () => 6 + Number(level > 4);
   const pace = () =>
     fleet.length === 1 ? 211 + level * 2 : 44 + level * 2 + wave * 6 + 92 * (1 - fleet.length / (width() * 3)) ** 2;
   const X = (a: Drone) => (pauses[a.col] ? heldAt[a.col] : shift + 100 + a.col * (520 / (width() - 1))),
-    Y = (a: Drone) => 271 + a.row * 71 + drop;
+    Y = (a: Drone) => 271 + a.row * 71 + drop + Number(shape[a.col]) * 16;
   let call: Round | undefined,
     cooldown = 0,
     hover = 0,
@@ -86,10 +85,11 @@ export function outpost(c: GameCtx, radio = false) {
     if (!call) {
       cooldown -= dt;
       if (cooldown > 0) return;
-      mark = undefined;
-      call = c.round(3);
+      call = c.round(3, {speak:false});
+      c.setPrompt({say:call.target.es, es:call.target.es});
+      replay();
       docking = false;
-      lastVoice = clock;
+
       selected = -1;
       hover = 0;
     }
@@ -112,12 +112,12 @@ export function outpost(c: GameCtx, radio = false) {
     c.sfx(ok ? "pop" : "bad");
     for (let row = 0; row < 3; row++)
       c.fx.burst(depot(place), 790 - row * 66, ok ? "#6cfff1" : "#ff5528", ok ? 23 + c.combo * 2 : 37);
-    c.setPrompt({ say: w.es, es: w.es, en: w.en, emoji: w.emoji });
+    c.setPrompt({ say: "", sub: ok ? "⚡" : "✕" });
     if (ok) {
       for (const b of cover) if (b.id === place) b.live = true;
       shield = 8;
       score += 300;
-      mark = call;
+
       repairs++;
       charge = Math.ceil(fleet.length / (quota() - c.progress + 1));
     } else {
@@ -132,11 +132,11 @@ export function outpost(c: GameCtx, radio = false) {
     cooldown = 0;
     charge = 0;
     wave++;
-    mark = undefined;
+
     repelled = false;
     tempo = beat = 0;
     pauses.fill(0);
-    lastVoice = -2;
+
     shift = drop = clock = heat = enemyTurn = 0;
     fire = 1.7;
     dx = wave === 1 ? 1 : -1;
@@ -174,16 +174,12 @@ export function outpost(c: GameCtx, radio = false) {
     const a = fleet[(enemyTurn++ * 7 + 3) % fleet.length];
     let low = a;
     for (const f of fleet) if (f.col === a.col && f.row > low.row) low = f;
-    const type = enemyTurn % 3;
+    const type = (enemyTurn + level + Number(shape[low.col])) % 3;
     if (pauses[low.col]) {
       fire = 0.45;
       return;
     }
     rain.push({ x: X(low), y: Y(low) + 25, type, origin: X(low) });
-    if (radio && clock - lastVoice > 2 && !call) {
-      c.say(names[type]);
-      lastVoice = clock;
-    }
     fire = 1.78 - wave * 0.14 - level * 0.027;
   }
   function tick(dt: number) {
@@ -217,10 +213,6 @@ export function outpost(c: GameCtx, radio = false) {
       if ((dx > 0 && X(a) > 673) || (dx < 0 && X(a) < 47)) {
         dx *= -1;
         drop += 8 + wave;
-        if (mark && radio && clock - lastVoice > Math.max(1.1, 2.6 - drop / 150)) {
-          lastVoice = clock;
-          c.say(drop > 380 ? T.invasionAlert : mark.target.es);
-        }
         turns++;
         break;
       }
@@ -264,7 +256,7 @@ export function outpost(c: GameCtx, radio = false) {
     }
     if (Math.abs(bolt.x - bounty) < 51 && Math.abs(bolt.y - 204) < 25 && clock > 4) {
       bonus++;
-      const jackpotHit = mark && mark.options[Math.floor((bounty + 80) / 190) % mark.options.length] === mark.target;
+      const jackpotHit = Math.abs(bounty - 360) < 90;
       score += jackpotHit ? 1000 + (shots % 7) * 100 : 100 + (shots % 7) * 25;
       if (jackpotHit) {
         jackpot++;
@@ -281,7 +273,7 @@ export function outpost(c: GameCtx, radio = false) {
     for (let i = fleet.length - 1; i >= 0; i--) {
       const a = fleet[i];
       if (Math.abs(X(a) - bolt.x) > 32 || Math.abs(Y(a) - bolt.y) > 27) continue;
-      const correct = mark && token(a) === mark.target;
+      const correct = Math.abs(X(a) - bolt.x) < 14;
       if (correct && fleet.length === 1) score += 750;
       if (a.row === 2) {
         heldAt[a.col] = X(a);
@@ -312,7 +304,13 @@ export function outpost(c: GameCtx, radio = false) {
       return;
     }
   }
+  function replay() {
+    if (!call || c.over) return;
+    reminder = c.t + 6;
+    c.say(call.target.es);
+  }
   function update(dt: number) {
+    if (call && c.t >= reminder) replay();
     const n = Math.ceil(dt * c.speed * 125);
     for (let i = 0; i < n && !c.over; i++) tick((dt * c.speed) / n);
   }
@@ -367,8 +365,6 @@ export function outpost(c: GameCtx, radio = false) {
     if (clock > 4) {
       oval(g, bounty, 200, 28, 21, "#66dafe");
       oval(g, bounty, 207, 52, 11, "#ffcd5c");
-      if (mark && bounty >= 0)
-        c.item(g, mark.options[Math.floor((bounty + 80) / 190) % mark.options.length], mark.mode, bounty, 204, 59);
     }
     for (const a of fleet) {
       const u = X(a),
@@ -382,16 +378,16 @@ export function outpost(c: GameCtx, radio = false) {
       slab(g, u - 28, v - 19, 56, 39, col, 12);
       slab(g, u - 22, v - 11, 44, 19, "#142545", 8);
       for (const j of [-1, 1]) oval(g, u + j * 11, v - 2, 5, 6, drop > 380 ? "#ff3232" : "#fff5bc");
-      if (mark && (a.row === 2 || fleet.length === 1 || (drop > 380 && token(a) === mark.target)))
-        c.item(g, token(a)!, mark.mode, u, v, 55, { hl: +(c.hintOn && token(a) === mark.target) });
       if (pauses[a.col]) ring(g, u, v, 38, "#98ffff");
     }
     for (const a of cover) if (a.live) slab(g, a.x - 10, a.y - 10, 20, 20, "#67dcb7", 4);
     if (call)
       call.options.forEach((w, i) => {
         const u = depot(i);
-        c.item(g, w, call!.mode, u, 657, 93, { hl: +(c.hintOn && w === call!.target) });
-        if (i === selected) ring(g, u, 657, 55, "#ffda63", hover / 1.45);
+        const tip = 704 + Math.sin(clock * 6) * 7;
+        for (const sign of [-1,1]) line(g,u + sign*16,tip-11,u,tip,"#fff199",6);
+        c.item(g, w, w.emoji ? "w2p" : "w2e", u, 630, 93, { hl: +(c.hintOn && w === call!.target) });
+        if (i === selected) ring(g, u, 630, 58, "#ffda63", hover / 1.45);
       });
     if (radio) text(g, "⚡ × " + charge, 590, 220, 26, charge ? "#7dffcf" : "#ffb253");
     if (bolt) line(g, bolt.x, bolt.y, bolt.x, bolt.y + 37, "#fff379", 8);
@@ -402,11 +398,11 @@ export function outpost(c: GameCtx, radio = false) {
       oval(g, a.x, a.y, 7, 7, "#fff0c2");
     }
     if (drop > 380) {
-      text(g, T.invasionAlert, 360, 586, 34, "#ff7287");
+      text(g, "⚠", 360, 510, 47, "#ff7287");
       line(g, 8, 240, 8, 840, "#ff6168", 6 + Math.sin(clock * 15) * 3);
     }
-    text(g, "◎ " + (counter % 3) + " / 3", 108, 962, 21);
-    text(g, "×" + chain, 608, 961, 24);
+
+
     line(g, 12, 840, 708, 840, "#f5608144", 3);
     if (shield) ring(g, x, 896, 62, "#93fff2");
     for (const j of [-1, 1]) {
@@ -415,7 +411,7 @@ export function outpost(c: GameCtx, radio = false) {
     }
     slab(g, x - 13, 849, 26, 71, "#e9faff", 13);
     oval(g, x, 890, 10, 18, "#4f59bc");
-    text(g, "◀      " + fleet.length + "      ▶", 360, 963, 27, "#a6c4f5");
+
     if (wait) text(g, "✓", 360, 467, 75);
   }
   onSurge(c, () => { for(const b of cover) b.live=true; rain.length=0; shield=8; });
@@ -435,6 +431,7 @@ export function outpost(c: GameCtx, radio = false) {
       down = false;
     },
     act: shoot,
+    replay,
     dir(d: Dir) {
       if (call) docking = true;
       if (d === "up") shoot();
@@ -460,6 +457,7 @@ export function outpost(c: GameCtx, radio = false) {
       drop,
       pace: pace(),
       live: fleet.length,
+      fleet: fleet.map(a => ({x:X(a),y:Y(a),col:a.col,row:a.row})), dx, rain, heat,
       cover,
       bolt,
     }),

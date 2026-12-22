@@ -431,10 +431,10 @@ export function QuestApp(): ReactNode {
                 </div>
                 {prompt && (
                   <div className="pointer-events-auto absolute left-3 right-3 top-[76px] flex items-center gap-3 rounded-3xl bg-white/92 px-4 py-2 shadow-lg">
-                    <button aria-label="Escuchar" className="h-[60px] w-[60px] shrink-0 rounded-full bg-teal-500 text-[30px] text-white shadow-[0_4px_0_#0f766e] active:translate-y-[2px]" onClick={() => say(prompt.say)}>🔊</button>
+                    <button aria-label="Escuchar" className="h-[60px] w-[60px] shrink-0 rounded-full bg-teal-500 text-[30px] text-white shadow-[0_4px_0_#0f766e] active:translate-y-[2px]" onClick={() => { const scene = eng.current?.scene; if (scene?.replay) scene.replay(); else say(prompt.say); }}>🔊</button>
                     {prompt.emoji && <div className="text-[54px] leading-none"><Pic e={prompt.emoji} px={54} /></div>}
                     <div className="min-w-0 flex-1 leading-tight">
-                      {prompt.es && <div className="truncate text-[38px] font-extrabold text-slate-800">{prompt.es}</div>}
+                      {prompt.es && <div className="truncate text-[38px] font-extrabold text-slate-800" style={eng.current?.scene?.replay ? { fontSize: Math.min(38, 540 / prompt.es.length) } : undefined}>{prompt.es}</div>}
                       {prompt.sub && <div className="truncate text-[34px] font-extrabold text-orange-700">{prompt.sub}</div>}
                       {!prompt.es && !prompt.sub && <div className="text-[26px] font-bold text-slate-500">{SHOOTERS.has((eng.current?.session as Session | null)?.def.id ?? "") ? T.shootWord : T.tapWord}</div>}
                       <Gloss en={prompt.en} />

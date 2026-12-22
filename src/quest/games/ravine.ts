@@ -1,10 +1,10 @@
 import { padStart } from "./padStart";
 import { onSurge } from "./surge";
-import { guided } from "./coach";
+
 import { T } from "../spoken";
 import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
 import { clamp } from "../draw";
-import { glass, slab, oval, line, ring, type G } from "./field";
+import { slab, oval, line, ring, type G } from "./field";
 export const carriles: GameDef = {
   id: "carriles",
   mechanic: "lane-runner",
@@ -16,9 +16,8 @@ export const carriles: GameDef = {
     es: "Salta, deslízate y gira hacia la señal nombrada.",
     en: "Jump, slide and turn toward the named sign.",
   },
-  make: (c) => padStart(guided(c,"carriles",()=>ravine(c, true))),
+  make: (c) => padStart(c, "carriles", ravine(c, true)),
 };
-const dirs: Dir[] = ["left", "up", "down", "right"];
 type Obstacle = { kind: "log" | "branch" | "pit" | "gap" | "turn" | "coin"; z: number; lane: number };
 const span = 125;
 function label(g: G, t: string, x: number, y: number, size = 28, col = "#fff4cc") {
@@ -43,18 +42,11 @@ export function ravine(c: GameCtx, radio = false) {
   const stages = radio ? c.goal : 6;
   let finish = 0;
   function section(j: number) {
+    const routes = ["JB","BJ","PJ","BP","GP","BG","JG","GB","PG","JP"];
+    const route = routes[(level - 1 + j * 3) % routes.length];
+    const type: Record<string, Obstacle["kind"]> = { J:"log", B:"branch", P:"pit", G:"gap" };
     const side = (j + level) % 2 ? -1 : 1;
-    const kinds: Obstacle["kind"][] = ["log", "branch", "gap", "coin", "pit", "gap", "turn"];
-    if (j % 2) {
-      kinds[0] = "branch";
-      kinds[1] = "pit";
-      kinds[4] = "log";
-    }
-    if (j > 1 && (level + j) % 3 === 1) {
-      kinds[1] = "gap";
-      kinds[2] = "log";
-      kinds[4] = "branch";
-    }
+    const kinds: Obstacle["kind"][] = [type[route[0]], type[route[1]], "gap", "coin", "pit", "gap", "turn"];
     for (const i of [0, 1, 3, 5, 6])
       track.push({
         kind: kinds[i],
@@ -91,13 +83,15 @@ export function ravine(c: GameCtx, radio = false) {
     warned = -1,
     last = -100,
     clean = true,
-    perfect = 0;
+    holdTime = 0;
   const band = () => Math.min(2, Math.floor(turns * 3 / stages));
   function route() {
     if (!radio || call || c.progress >= c.goal) return;
     const fork = track[turns * 5 + 4];
     if (!fork || fork.z - z > 395) return;
-    call = c.round(3);
+    call = c.round(3, { speak:false });
+    c.setPrompt({ say:call.target.es, es:call.target.es });
+    c.say(call.target.es);
     fork.lane = call.options.indexOf(call.target) - 1;
   }
   const speed = () => 91 + z * 0.006 + level * 1.2;
@@ -159,7 +153,7 @@ export function ravine(c: GameCtx, radio = false) {
       turns++;
       if (clean && ok) {
         coins += 2;
-        perfect++;
+
       }
       clean = true;
       if (turns % 2 === 0 && turns < stages && radio) c.say(zones[band()]);
@@ -226,10 +220,20 @@ export function ravine(c: GameCtx, radio = false) {
   function update(dt: number) {
     if (c.over) return;
     dt *= c.speed;
+    const steering = Number(c.held("right")) - Number(c.held("left"));
+    holdTime = steering ? holdTime + dt : 0;
+    if (holdTime >= .34) {
+      input(steering > 0 ? "right" : "left");
+      holdTime = 0;
+    }
+    if (!stun && !jump && !slide) {
+      if (c.held("up")) input("up");
+      else if (c.held("down")) input("down");
+    }
     turbo -= dt;
     magnet -= dt;
     const event = track[next];
-    if (event && event.z - z < 117 && warned !== next && turns < 2 && radio) {
+    if (!call && event && event.z - z < 117 && warned !== next && turns < 2 && radio) {
       warned = next;
       if (event.kind === "branch") c.say(T.canopyLow);
       else if (event.kind === "pit" || event.kind === "log") c.say(T.canopyJump);
@@ -329,11 +333,7 @@ export function ravine(c: GameCtx, radio = false) {
         const cx = a.kind === "gap" ? a.lane * 211 : 0;
         for (let k = 0; k < 3; k++) oval(g, cx, -33 - k * 22 - (a.kind === "pit" ? 68 : 0), 12, 12, "#ffe475");
       }
-      if (i % 5 === 3 && i >= 5) {
-        slab(g, -47, -165, 94, 165, "#b99665");
-        label(g, T.slowR, 0, -186, 32);
-      }
-      if (i % 5 === 2 && [1, 4].includes(Math.floor(i / 5))) label(g, "🗿 sigue", a.lane * 211, -201, 32);
+      if (i % 5 === 2 && [1, 4].includes(Math.floor(i / 5))) label(g, "🗿", a.lane * 211, -201, 32);
       if (a.kind === "gap") {
         for (let j = -1; j <= 1; j++)
           if (j !== a.lane) {
@@ -350,9 +350,9 @@ export function ravine(c: GameCtx, radio = false) {
         for (let j = 0; j < 3; j++) {
           const x = (j - 1) * 211;
           slab(g, x - 99, -242, 198, 235, "#273751", 14);
-          if (call) {
+          if (call && d <= 70) {
             const w = call.options[j];
-            c.item(g, w, call.mode, x, -151, call.mode === "w2p" ? 145 : 83, { hl: +(c.hintOn && w === call.target) });
+            c.item(g, w, w.emoji ? "w2p" : "w2e", x, -151, w.emoji ? 145 : 83, { hl: +(c.hintOn && w === call.target) });
           }
           label(g, "↰↑↱"[j], x, -36, 44);
         }
@@ -371,10 +371,10 @@ export function ravine(c: GameCtx, radio = false) {
     if (call && track[turns * 5 + 4].z - z > 70) {
       for (let i = 0; i < 3; i++) {
         const w = call.options[i];
-        c.item(g, w, call.mode, 133 + 227 * i, 332, 93, { hl: +(c.hintOn && w === call.target) });
+        c.item(g, w, w.emoji ? "w2p" : "w2e", 133 + 227 * i, 332, 93, { hl: +(c.hintOn && w === call.target) });
       }
     }
-    if (finish - z < 440) label(g, "⚑", center(finish - z), Y(finish - z) - 45, 114);
+    if (finish - z < 440 && !call) label(g, "⚑", center(finish - z), Y(finish - z) - 45, 114);
     const x = 360 + lane * 211,
       v = 807 - lift(),
       stride = 25 * Math.sin(z * 0.25);
@@ -406,19 +406,8 @@ export function ravine(c: GameCtx, radio = false) {
     }
     slab(g, 12, 161, 696, 55, "#24233d", 19);
     label(g, Math.floor(z / 10) + " / " + Math.ceil(finish / 10) + " m", 149, 187, 23);
-    label(
-      g,
-      zones[band()] + " · " + (magnet > 0 ? "🧲" : trail.slice(0, letters)) + " · " + near + "/3  ⚡ " + perfect,
-      360,
-      242,
-      21,
-    );
     label(g, "↱ " + turns + "/" + track.length / 5, 381, 187, 23);
     label(g, "● " + coins, 592, 187, 24, "#ffe47a");
-    for (let i = 0; i < 4; i++) {
-      glass(g, 6 + i * 180, 866, 168, 125, "#232840", 18);
-      label(g, "←↑↓→"[i], 90 + i * 180, 925, 58);
-    }
   }
   onSurge(c, () => { pressure=0; armor=1; });
   return {
@@ -426,9 +415,9 @@ export function ravine(c: GameCtx, radio = false) {
     update,
     solve,
     dir: input,
+    replay() { if (call) c.say(call.target.es); },
     down(p: Pt) {
-      if (p.y >= 860) input(dirs[Math.floor(p.x / 180)]);
-      else start = p;
+      start = p;
     },
     up(p: Pt) {
       if (!start) return;

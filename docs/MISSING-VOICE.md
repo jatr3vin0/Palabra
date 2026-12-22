@@ -1,6 +1,13 @@
 # Missing quest voice lines
 
-428 of 9191 distinct questLines() entries lack an exact narrator clip in the merged manifest or a corresponding file. Each entry below is JSON-quoted to preserve punctuation and whitespace.
+428 of 9191 distinct questLines() entries lack an exact narrator clip in the merged manifest or a corresponding file. Each entry is JSON-quoted to preserve punctuation and whitespace.
+
+## New Simón lines included in the inventory
+
+- `"Escucha las palabras y toca las imágenes en el mismo orden."`
+- `"¿Cómo se juega? Escucha las palabras y toca las imágenes en el mismo orden."`
+
+## All missing lines
 
 - `"En el parque"`
 - `"En el puerto"`
@@ -265,8 +272,8 @@
 - `"¿Cómo se juega? Conecta palabras y dibujos. Ilumina el tablero sin cruzar cables."`
 - `"Lleva cada pedido al cliente antes de que se acabe su paciencia."`
 - `"¿Cómo se juega? Lleva cada pedido al cliente antes de que se acabe su paciencia."`
-- `"Repite el ritmo. Algunas luces se convierten en palabras."`
-- `"¿Cómo se juega? Repite el ritmo. Algunas luces se convierten en palabras."`
+- `"Escucha las palabras y toca las imágenes en el mismo orden."`
+- `"¿Cómo se juega? Escucha las palabras y toca las imágenes en el mismo orden."`
 - `"Apunta, mantén y suelta. Las piedras nombradas guardan tu avance."`
 - `"¿Cómo se juega? Apunta, mantén y suelta. Las piedras nombradas guardan tu avance."`
 - `"Rebota hasta la cima. La herramienta nombrada te impulsa."`

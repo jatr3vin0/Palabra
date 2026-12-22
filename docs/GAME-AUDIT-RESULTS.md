@@ -1,21 +1,26 @@
-# Palabra arcade pilot
+# Palabra pilot review
 
-The merged registry contains 55 unique games in the original integration order. This review covers three games. The other 52 await approval.
+The existing games-final branch incorporates palabra-rebuild at `e17f0919`. The integration order and all 55 registry entries are intact. This report covers three games.
 
-Each cell counts passing cases across three consecutive runs of the final build. A uses all ten levels. B runs long words, one- or two-letter words and pictureless words separately at levels 1, 5 and 10. C ignores the calls while continuing arcade actions. D deliberately chooses a wrong option. E uses simulated Start and controller inputs at levels 1, 5 and 10.
+| Game and phone screenshot | A · levels 1–10 | B · stress | C · ignores words | D · wrong choices | E · full gamepad wins | Required words and choices | Reward | Wrong choice |
+|---|---|---|---|---|---|---|---|---|
+| [Carriles](pilot-phone/carriles.png) | PASS 30/30 | PASS 27/27 | PASS 9/9 | PASS 9/9 | PASS 9/9 | 8–16 gates, 3 lanes | Twin turquoise bursts and a jump sound open the gate and recharge armor. | A crash and orange debris signal a lost life, broken armor and an extra stretch of trail. |
+| [Invasores](pilot-phone/invasores.png) | PASS 30/30 | PASS 27/27 | PASS 9/9 | PASS 9/9 | PASS 9/9 | 8–16 repairs across two waves, 3 bunkers | Cyan sparks climb from the bunker. The ship regains cover, shield and a limited charge for destroying drones. | The bunker explodes. Lose a life, cover and shield. The gun needs another repair. |
+| [Simón](pilot-phone/simon.png) | PASS 30/30 | PASS 27/27 | PASS 9/9 | PASS 9/9 | PASS 9/9 | 4 pictures. Finish the current list after reaching the engine quota. Perfect runs take 10, 15 or 21 taps. | Colored sparks mark each match. Confetti marks a completed list and the next list adds one word. | A crash and red burst mark a lost life. Retry with a fresh list of the same length. |
 
-| Game | A | B | C | D | E | Required correct answers | Choices | Right answer | Wrong answer and cost |
-|---|---|---|---|---|---|---|---|---|---|
-| carriles | PASS 30/30 | PASS 27/27 | PASS 9/9 | PASS 9/9 | PASS 9/9 | 8–16 | 3 gates | The gate opens with twin turquoise bursts and a jump cue. Armor recharges. | Orange gate rupture and impact cue. Lose a life, lose runner armor and run a detour. |
-| invasores | PASS 30/30 | PASS 27/27 | PASS 9/9 | PASS 9/9 | PASS 9/9 | 8–16, half per wave | 3 bunkers | A rising cyan burst and pop restore cover, shield and a limited number of drone kills. Both waves must fall. | Red bunker explosion and alarm. Lose a life, the selected cover and the force field. The cannon stays empty. |
-| simon | PASS 30/30 | PASS 27/27 | PASS 9/9 | PASS 9/9 | PASS 9/9 | 8–16, including five finale calls | 4 pads | The hidden beat completes with a chord, four colored bursts and an echo shield. Finish the melody and finale. | A discordant note and magenta bursts signal a missed word. Lose a life and the echo shield, then retry. |
+The engine sets quotas of 8, 8, 10, 10, 12, 12, 14, 14, 16 and 16. Existing first-encounter and equipment protections apply. Each correct choice plays a synthesized fanfare and streaks increase particle counts. English meanings stand in for missing pictures. Simón uses a picture round when the pool supports it and accepts direct taps or the indicated directions. The speaker replays the pending part of the list.
 
-Quotas are 8, 8, 10, 10, 12, 12, 14, 14, 16 and 16. Successful streaks increase burst sizes. Engine protections including the first encounter and equipped defenses still apply. Existing sound cues and synthesized notes supply the audio.
+Each level changes the runner's obstacle sequence, the invaders' formation and fire pattern, or the arrangement of the four pictures. Starting at level 5, Simón also moves the pictures between lists. The three scenes use an animated introduction. Carriles and Invasores use shared thumb controls with independent pointer capture. Simón uses the pictures directly.
 
 ## Verification
 
-Run the static build with `ALLOW_MISSING_VOICE=1 bash scripts/build-static.sh`, serve dist-quest on port 8123 and run `node scripts/qa/game-contract.cjs` with Playwright and Chromium installed. QUEST_URL overrides the server address. The script emits one JSON record per case with the actual session.endWin, end state, goal, progress and wrong-answer penalties.
+Build with `ALLOW_MISSING_VOICE=1 bash scripts/build-static.sh`. Serve dist-quest on port 8123 or set QUEST_URL. With Playwright and Chromium installed, run the following commands.
 
-All 171 positive runs ended in wins. All 54 negative runs ended in losses. The 27 controller cases stop after starting the selected scene, playing and earning credit, including firing a charged shot in Invasores. Those cases do not claim a completed level. The harness uses learned words, fixed time steps, scene controls and the engine gamepad poller. It checks the active word stage and verifies a real cost for every scored miss. Blind play can guess a gate by chance. The tests establish the observed outcomes and the scoring requirement, not a guarantee against lucky guesses.
+- `node scripts/qa/game-contract.cjs` runs 84 cases and prints JSON with session.endWin, goal, progress, elapsed game time and wrong-answer penalties. Each case uses learned words. A covers ten levels. B runs long, short and pictureless packs separately at levels 1, 5 and 10. C, D and E also use levels 1, 5 and 10. C continues with a fixed lane, weaves between bunkers or taps the same picture position. D deliberately chooses a distractor. E starts the selected scene and plays through the end using simulated controller buttons. The Simón driver maps the announced words back to the current pictures.
+- `node scripts/qa/pilot-phone.cjs` plays level 1 at standard speed using browser animation frames and automated scene inputs. It captures the three 390 × 844 CSS-pixel screenshots at 2× resolution. It also holds two buttons together with Chromium touch events and checks the runner's actual movement and jump. A separate real-time session tests speaker taps, the six-second reminder and silence after wrong and right answers.
 
-The build succeeded. TypeScript reported no src diagnostics. The broader type check still reports errors in QA scratch files, scripts and server entry points. Physical devices and audio perception remain unverified. See [the missing narrator inventory](MISSING-VOICE.md) for the exact corpus comparison.
+The tests measure browser behavior and speech requests. Physical phone and controller use, recorded pronunciation and subjective sound quality need human review. The build succeeded. TypeScript reported zero diagnostics under src and 22 outside src. The [voice inventory](MISSING-VOICE.md) lists the two new Simón lines and all 428 missing narrator entries. No voice clips changed.
+
+## Final run
+
+Three consecutive runs passed 252 of 252 cases. All 198 positive cases ended with session.endWin true, including 27 full controller wins. All 54 negative cases ended with session.endWin false. The separate standard-speed runs won Simón in 29.2 seconds (10/8), Carriles in 65.7 seconds (8/8) and Invasores in 74.2 seconds (8/8). The simultaneous touch and real-time speaker checks both passed.
