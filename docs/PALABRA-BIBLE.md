@@ -572,3 +572,5 @@ Both ways of replaying an arcade prompt now use the game's radio. Repeated taps 
 Mission results keep the game's radio through the end of the result announcement and practiced-word playback. The downloadable build includes the existing result recordings. See the [results narration review](REVIEW-A-GAMES-REPORT.md#narration-on-the-results-screen).
 
 Starting an arcade game ends the outgoing menu narration. A selected mission or stage title and its first vocabulary prompt play in order on the same game radio. See the [game launch narration review](REVIEW-A-GAMES-REPORT.md#narration-when-opening-a-game).
+
+Regular projectile guardians now mark a player standing in an imminent hit zone. The preceding vocabulary card clears when a guardian encounter begins. See the [guardian warning and Nieve touch check](REVIEW-A-GAMES-REPORT.md#guardian-collision-warning-at-the-player).

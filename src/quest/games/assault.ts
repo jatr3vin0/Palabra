@@ -376,5 +376,26 @@ export function assault(visit: ReturnType<typeof journey>) {
     }
     return touched;
   }
-  return { update, cast, wind, reset };
+  function incoming(x: number, y: number, phase: number) {
+    if (final || phase !== 0) return false;
+    const horizon = .56;
+    const untilFire = warning - time;
+    if (untilFire > horizon || untilFire < -active) return false;
+    const first = Math.max(0, -untilFire / active);
+    const last = Math.min(1, (horizon - untilFire) / active);
+    const count = 2 + style % 4;
+    const dir = turn % 2 ? 1 : -1;
+    const a = turn * 1.17 + face;
+    const limit = contactRadius * contactRadius;
+    const steps = Math.max(1, Math.ceil((last - first) * samples));
+    for (let i = 0; i < count; i++) {
+      for (let j = 0; j <= steps; j++) {
+        locate(i, count, first + (last - first) * j / steps, dir, a, phase);
+        const dx = px - x, dy = py - y;
+        if (dx * dx + dy * dy < limit) return true;
+      }
+    }
+    return false;
+  }
+  return { update, cast, wind, reset, incoming };
 }

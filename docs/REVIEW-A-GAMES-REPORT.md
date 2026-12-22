@@ -3217,3 +3217,15 @@ The previous downloadable build started the first game cue while a menu recordin
 The static release passed eight browser launch cases and the downloadable build passed ten launch and result cases. The tests covered a forced decoder failure and the actual mission menu with sound effects muted. The source TypeScript filter was empty and the static build passed. The downloadable archive still matches all 2,169 previously checked arcade recordings and the 113 result recordings.
 
 The release sweep cleared 1,143 of 1,144 runs on the first pass. Nieve level four earned full Spanish credit and then lost its standard guardian on desktop. Six isolated replays across three seeds and both layouts cleared the entire stage with lives remaining. Physical iPhone play, live recognition and native-speaker review remain open.
+
+### Guardian collision warning at the player
+
+A regular projectile guardian now puts a red ring and exclamation mark on a player whose current position is about to be hit. The instruction below the arena tells the player to move out of the lane. The warning uses the projectile path and contact radius over the next 0.56 seconds of encounter time. It clears during hit recovery or while the player has a retreat shield. Entering a guardian fight clears the previous mission's word card. The fight can put up its own Spanish cue.
+
+The level-four Nieve fixture used actual browser taps to stand in a Mantis lane, move out on the warning, and stay in a safe position from the start. Both browsers passed the three actions in portrait and landscape on the static site and downloadable preview. Waiting in the lane cost one life. Moving on the warning preserved the life. Neither action recorded a Spanish answer. The before-and-after frames show the warning and the cleared mission prompt. All 2,613,600 collision comparisons against the prior release matched over the 550 standard stages and 660 guardian phases.
+
+The exact release passed all 1,144 campaign runs across 55 games and 572 stages at full Spanish credit. Ten additional live vocabulary playback cases passed. The static build passed and the source TypeScript diagnostic filter was empty.
+
+### Result recording pronunciation screen
+
+Offline Spanish transcription screened the exact 113 result recordings added to the standalone preview. Ninety-three transcripts matched after normalizing punctuation, accents and number notation. Twenty warrant listening. The strongest candidates for a second pass include the win totals 11, 12, 13 and 60, and the treasure descriptions beginning Yelmo de la Salvación. The loss line was transcribed with inténtalo split into two words. No recording changed in this pass.

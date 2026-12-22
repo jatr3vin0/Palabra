@@ -2813,6 +2813,7 @@ export function expedition(
     const projection = captureProjection(g, view);
     const aspect = Math.max(1, Math.abs(projection.a / projection.d));
     const fit = 1 / aspect;
+    let incoming = false;
     g.save();
     g.translate(bx, by);
     const scale = court || swamp || snake || press || jail || organ || toad || goat || race || sling || climb || nightChase || glide || knot || circuit || sortie || aguijon || jaguar || eye || brimstone ? 1.55 : final && phase === 2 ? 1.24 : 0.94;
@@ -3114,6 +3115,19 @@ export function expedition(
       } else star(g, 0, 0, 21, carrying ? "#ffe26d" : "white");
       g.restore();
       ring(g, x, y, 30, "#91fffd");
+      if (!flash && !done && !retreat && !shock && "incoming" in attack) {
+        incoming = attack.incoming(x, y, phase);
+        if (incoming) {
+          ring(g, x, y, 43, "#45142a");
+          ring(g, x, y, 48, "#ff6957");
+          g.save();
+          g.translate(x, y - 54);
+          g.scale(fit, 1);
+          slab(g, -16, -21, 32, 30, "#892a38", 8);
+          label(g, "!", 0, -5, 29, "#fff4db");
+          g.restore();
+        }
+      }
     }
     if (armor && !brimstone) {
       const craft = eye?.position();
@@ -3241,13 +3255,15 @@ export function expedition(
           ? clock > 11 ? "Match before the mirrors shatter" : "Pause at a mirror to reveal it"
           : web
           ? clock > 9 ? "Recharge before the overload" : "Stay on the wire  ·  Dodge the red pulses"
+          : incoming
+          ? "Move clear of the attack lane"
           : miss
           ? "Catch the next gold mark or lose a heart"
           : "Drag / arrows  ·  Gold hits  ·  Blue shields  ·  Dodge red",
         360,
         973,
         23,
-        miss ? "#ff907e" : "#9dffee",
+        incoming || miss ? "#ff907e" : "#9dffee",
       );
     }
     if (flash > 0) {

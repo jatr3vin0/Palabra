@@ -376,6 +376,11 @@ export function guided<S extends PanelScene>(
   let prompt: Parameters<GameCtx["setPrompt"]>[0] | undefined;
   const reduced = typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
   const world = expedition(c, id, position, reduced, (win) => finish.call(c, win));
+  function beginEncounter() {
+    if (world.active() || c.over) return;
+    showPrompt({ say: "" });
+    world.begin();
+  }
   const run = startRun(c,id,position,reduced);
   const guidedPath=["parejas","conecta","deletrea","frases","bandejas","adivina","crucigrama","ahorcado","barriles","comando","tuberias","aventura","carrera"].includes(id);
   let retry: Round | undefined;
@@ -625,7 +630,7 @@ export function guided<S extends PanelScene>(
     if (!c.over && !world.active()) {
       if (won) {
         if (id === "selva" || id === "zona" || id === "misiles" || id === "meteoros" || id === "neon" || id === "campanas" || id === "modulo" || id === "capsulas" || id === "defensor" || id === "tunel" || id === "ciempies" || id === "justa" || id === "piramide" || id === "excava" || id === "hamburguesa" || ((id === "pompas" || id === "arcoiris" || id === "nieve" || id === "bombas" || id === "buscaminas" || id === "escuadron" || id === "barriles" || id === "flipper" || id === "adivina" || id === "crucigrama" || id === "bloques" || id === "columnas" || id === "pildoras" || id === "burbujas") && (c as Partial<Session>).level === 10)) radio.clearPending();
-        world.begin();
+        beginEncounter();
       } else {run.failed=true;finish.call(c, false);}
     }
   };
@@ -682,7 +687,7 @@ export function guided<S extends PanelScene>(
       }
       s.nativeRate = run.rate() * s.pace * (1 - 0.48 * recovery) * world.rate();
       update(dt * s.nativeRate);
-      if (atGoal && c.progress >= c.goal && !c.over) world.begin();
+      if (atGoal && c.progress >= c.goal && !c.over) beginEncounter();
     }
     world.tick(dt * s.pace * (run.remix?1.14:1));
   };

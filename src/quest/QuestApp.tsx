@@ -179,7 +179,7 @@ export function QuestApp(): ReactNode {
     if (briefing && def.exam) say(briefing);
     const game = briefing && !def.exam ? withGameBriefing(def, briefing) : def;
     const launched=new Session(e, game, {
-      prompt: (p) => setPrompt(p),
+      prompt: (p) => setPrompt(p?.say || p?.es || p?.sub || p?.emoji || p?.en ? p : null),
       hud: (h) => setHud(h),
       finish: (r) => {
         const s = S();
