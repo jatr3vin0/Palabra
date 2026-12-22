@@ -1,4 +1,4 @@
-import { speakSpanish, voicePhase } from "~/lib/voice";
+import { onVoicePhase, speakSpanish, voicePhase } from "~/lib/voice";
 import { interceptDecoys } from "../spoken";
 import { convoy } from "./convoy";
 import { harbor, doorColors } from "./harbor";
@@ -20,15 +20,19 @@ import {
   type Op,
 } from "./intercepts";
 import { onInterrupt } from "./interrupt";
+import { radioBusy } from "./radio";
 
 type Crate = { word: Word; x: number; y: number; slot: number; shake: number };
+type SpeechResult = ArrayLike<{ transcript: string }> & { isFinal?: boolean };
 type Receiver = {
   lang: string;
-  onresult:
-    | ((e: { results: ArrayLike<ArrayLike<{ transcript: string }>> }) => void)
-    | null;
+  continuous: boolean;
+  interimResults: boolean;
+  maxAlternatives: number;
+  onstart: (() => void) | null;
+  onresult: ((e: { results: ArrayLike<SpeechResult>; resultIndex?: number }) => void) | null;
   onend: (() => void) | null;
-  onerror: (() => void) | null;
+  onerror: ((e: { error: string }) => void) | null;
   start(): void;
   abort(): void;
 };
@@ -39,7 +43,10 @@ type MicWindow = Window & {
 const clean = (s: string) =>
   s
     .toLowerCase()
-    .replace(/[¿?¡!.,]/g, "")
+    .normalize("NFD")
+    .replace(/\u0301/g, "")
+    .normalize("NFC")
+    .replace(/\p{P}+/gu, " ")
     .trim()
     .replace(/\s+/g, " ");
 const ink = "#0c1a31",
@@ -157,6 +164,10 @@ export function rescue(
   const Recognition =
     browser?.SpeechRecognition ?? browser?.webkitSpeechRecognition;
   let receiver: Receiver | undefined;
+  let listening = false;
+  let micTimer: number | undefined;
+  let voiceWatch: (() => void) | undefined;
+  let voiceCrane = -1;
   const storm = level === 6 || level === 7 || level === 9;
   const sceneColor = profiles[level];
   c.goal = Math.max(11, c.goal);
@@ -351,57 +362,113 @@ export function rescue(
   function stopMic() {
     const r = receiver;
     receiver = undefined;
+    listening = false;
+    voiceCrane = -1;
+    if (micTimer !== undefined) browser?.clearTimeout(micTimer);
+    micTimer = undefined;
+    voiceWatch?.();
+    voiceWatch = undefined;
     if (r) {
-      r.onresult = r.onerror = r.onend = null;
+      r.onstart = r.onresult = r.onerror = r.onend = null;
       try {
         r.abort();
       } catch {}
     }
   }
+  const narratorBusy = () => radioBusy(c) || voicePhase() !== "idle";
   function listen() {
-    if (!Recognition || stage !== 0 || repair >= 0) return;
-    if (receiver) {
+    if (stage !== 0 || repair >= 0 || c.over || upper || drop) return;
+    if (receiver || voiceCrane >= 0) {
       stopMic();
+      return;
+    }
+    if (!Recognition) {
+      announce("Mic unavailable • use the crates");
       return;
     }
     if (!voiceArmed) {
       voiceArmed = true;
-      announce("Tap mic again to send speech to browser recognition", 5);
+      announce("Tap mic again to use browser speech recognition", 5);
+      return;
+    }
+    if (narratorBusy()) {
+      announce("Wait for the order to finish");
       return;
     }
     let r: Receiver;
     try {
       r = receiver = new Recognition();
+      r.lang = "es-MX";
+      r.continuous = false;
+      r.interimResults = false;
+      r.maxAlternatives = 1;
     } catch {
+      stopMic();
       announce("Mic unavailable • use the crates");
       return;
     }
     noticeTime = 0;
-    r.lang = "es-MX";
-    r.onend = () => {
-      if (receiver === r) receiver = undefined;
-    };
-    r.onerror = () => {
-      announce("Mic unavailable • use the crates");
-      stopMic();
-    };
-    r.onresult = (e) => {
+    const order = ph;
+    const current = () => receiver === r && stage === 0 && ph === order && !c.over && repair < 0;
+    const ended = (message: string) => {
       if (receiver !== r) return;
-      const said = clean(e.results[0]?.[0]?.transcript ?? "");
       stopMic();
-      if (stage !== 0 || c.over || repair >= 0 || document.body.dataset.palHelp)
+      announce(message);
+    };
+    r.onstart = () => {
+      if (current()) listening = true;
+    };
+    r.onend = () => ended("No order heard • try again");
+    r.onerror = ({ error }) => {
+      if (error === "no-speech") ended("No order heard • try again");
+      else if (error === "not-allowed" || error === "service-not-allowed")
+        ended(browser?.isSecureContext === false
+          ? "Mic blocked on this link • use the crates"
+          : "Mic permission denied • use the crates");
+      else ended("Mic unavailable • use the crates");
+    };
+    r.onresult = (event) => {
+      if (!current()) return;
+      const result = event.results[event.resultIndex ?? 0];
+      if (!result || result.isFinal === false) return;
+      if (narratorBusy()) {
+        ended("Wait for the order to finish");
         return;
-      if (said !== clean(ph.es)) {
+      }
+      const said = clean(result[0]?.transcript ?? "");
+      stopMic();
+      if (document.body.dataset.palHelp) return;
+      if (said !== clean(order.es)) {
         announce("Radio unclear • try again");
         return;
       }
-      for (const box of ordered) if (box.slot < 0) load(box, true);
+      voiceCrane = 0.16;
+      announce("Order received • watch the crane", 3.2);
     };
+    voiceWatch = onVoicePhase((phase) => {
+      if (phase !== "idle") ended("Wait for the order to finish");
+    });
+    micTimer = browser?.setTimeout(() => ended("Mic timed out • use the crates"), 9000);
     try {
       r.start();
     } catch {
+      ended("Mic unavailable • use the crates");
+    }
+  }
+  function advanceVoiceCrane(dt: number) {
+    if (voiceCrane < 0) return;
+    if (stage !== 0 || repair >= 0 || c.over || upper || drop) {
       stopMic();
-      announce("Mic unavailable • use the crates");
+      return;
+    }
+    voiceCrane -= dt;
+    if (voiceCrane > 0) return;
+    voiceCrane = -1;
+    const next = ordered[placed.length];
+    if (next && next.slot < 0) {
+      load(next, true);
+      if (stage === 0 && repair < 0 && placed.length < words.length && !c.over)
+        voiceCrane = 0.43;
     }
   }
   const detach = onInterrupt(() => {
@@ -796,7 +863,7 @@ export function rescue(
     placed.push(a);
     message += (placed.length > 1 ? " " : "") + a.word.es;
     cool = voice ? 0 : 0.27;
-    inFlight = voice ? 0 : 0.23;
+    inFlight = 0.23;
     c.sfx("pop");
     const full = placed.length === words.length;
     if (
@@ -828,6 +895,7 @@ export function rescue(
   }
   function replay() {
     if (stage > 1 || c.over) return;
+    stopMic();
     c.say(ph.es);
     replaySpent += replayCost;
     orderTime = Math.max(0, orderTime - replayCost);
@@ -840,6 +908,7 @@ export function rescue(
   function tune(x: number) {
     dial = clamp(x, 42, 520);
     if (!tuned && Math.abs(dial - radio) < 35) {
+      stopMic();
       tuned = true;
       cloak = Math.max(2.5, cloak);
       hunt = 0;
@@ -855,6 +924,10 @@ export function rescue(
   spawn();
   function advance(dt: number) {
     if (ledger) return;
+    if (receiver && narratorBusy()) {
+      stopMic();
+      announce("Wait for the order to finish");
+    }
     if (stage <= 1) {
       orderTime = Math.max(0, orderTime - dt);
       if (orderTime <= 0) {
@@ -862,6 +935,7 @@ export function rescue(
         return;
       }
     }
+    advanceVoiceCrane(dt);
     if (upper && lower && !c.over) {
       lift += dt / 0.94;
       if (lift >= 1) {
@@ -1629,7 +1703,7 @@ export function rescue(
             : noticeTime > 0
               ? notice
               : receiver
-                ? "Listening…"
+                ? listening ? "Listening… • tap mic to cancel" : "Opening microphone…"
                 : stage === 2
                   ? rankText || ph.es
                   : c.hintOn
@@ -1779,9 +1853,10 @@ export function rescue(
     }
     line(g, dial, 899, dial, 942, gold, 6);
     label(g, tuned ? "✓   +1" : "Radio   →   ▥", 257, 958, 20, teal);
-    if (Recognition) {
-      slab(g, 520, 889, 85, 85, receiver ? "#ae3751" : "#27557b", 11);
-      label(g, receiver ? "●" : "MIC", 562, 930, 23);
+    if (stage === 0) {
+      slab(g, 520, 889, 85, 85, receiver ? "#ae3751" : Recognition ? "#27557b" : "#26354a", 11);
+      label(g, receiver ? "■" : Recognition ? "MIC" : "MIC ×", 562, 930, 20);
+      if (listening) ring(g, 562, 930, 27 + Math.sin(time * 7) * 3, gold, 2);
     }
     slab(g, 610, 889, 95, 85, "#265571", 11);
     label(g, "↻", 657, 918, 33, gold);
@@ -1854,6 +1929,7 @@ export function rescue(
     },
     down(p) {
       if (c.over) return;
+      if (p.y < 884 || p.x < 515 || p.x >= 607) stopMic();
       if (ledger) {
         choose(p.x, p.y);
         return;
@@ -2076,6 +2152,9 @@ export function rescue(
       objective,
       hero,
       placed: placed.length,
+      micSpeechBusy: narratorBusy(),
+      micState: receiver ? listening ? "listening" : "opening" : voiceCrane >= 0 ? "loading" : "idle",
+      messageNotice: noticeTime > 0 ? notice : "",
       order: ph.es,
       alarm,
       hunt,

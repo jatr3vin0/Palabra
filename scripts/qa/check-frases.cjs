@@ -602,22 +602,33 @@ async function interactions() {
       abort() {}
     },
   });
+  async function arm() {
+    rx = undefined;
+    drag(560, 915);
+    check(!rx, "mic armed");
+    const deadline = performance.now() + 8000;
+    while (s.dbg().micSpeechBusy && performance.now() < deadline)
+      await new Promise(requestAnimationFrame);
+    check(!s.dbg().micSpeechBusy, "narrator released the channel");
+    drag(560, 915);
+    check(rx, "listen after the call");
+  }
+  function send(transcript) {
+    rx.onresult({ results: [[{ transcript }]] });
+    for (let i = 0; i < 240 && s.dbg().micState === "loading"; i++) tick(1);
+  }
   load();
-  drag(560, 915);
-  check(!rx, "mic armed");
-  drag(560, 915);
-  const send = (transcript) => rx.onresult({ results: [[{ transcript }]] });
+  await arm();
   send("ruido");
   check(c.progress === 0 && c.wrong === 0, "uncertain speech");
   drag(560, 915);
   send(s.dbg().order);
   check(c.progress === 1, "accepted voice");
-  const daily = () => {
+  const daily = async () => {
     load();
     drag(360, 400);
     const { order, crates } = s.dbg();
-    drag(560, 915);
-    drag(560, 915);
+    await arm();
     send(order);
     if (s.dbg().stage === 1) {
       check(c.progress === 0, "speech cannot skip the harbor");
@@ -627,8 +638,8 @@ async function interactions() {
     check(c.progress === 1 && s.dbg().dailyScore > 0, "daily");
     return JSON.stringify([order, crates, s.dbg().streak]);
   };
-  const first = daily();
-  check(daily() === first, "daily repeat");
+  const first = await daily();
+  check(await daily() === first, "daily repeat");
   return "stack, patrol, simulated speech and daily replay passed";
 }
 

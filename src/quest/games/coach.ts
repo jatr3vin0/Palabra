@@ -317,6 +317,7 @@ export function guided<S extends PanelScene>(
     (text, ended) => speakSpanish(text, { slow: S().slow }, ended),
     id === "gemas",
     id === "burbujas" ? T.jumpAgain : undefined,
+    id === "frases" ? c : undefined,
   );
   let current: Round | undefined,
     calling = false,

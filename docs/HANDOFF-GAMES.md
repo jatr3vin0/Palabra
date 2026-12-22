@@ -134,7 +134,7 @@ Any new spoken text (game `name`, `howto`, prompt strings) must go through the v
 
 **21 December · Ordena el Mercado**  Ten market tracks now use different belt geometry, scanners, dock directions and routing rewards. The first correct customer handoff through the marked belt pays the local perk. See [the review report](REVIEW-A-GAMES-REPORT.md) for touch controls and live order playback.
 
-**21 December · Arma la Frase**  Ten harbor layouts and escape routes now differ in bridge positions, cover, patrols and steering. Delivering a correct order after reaching the optional seal earns a local favor. Higher-rank dispatches play the full order at the start. See [the review report](REVIEW-A-GAMES-REPORT.md) for touch and playback results.
+**21 December · Arma la Frase**  Ten harbor layouts and escape routes now differ in bridge positions, cover, patrols and steering. Delivering a correct order after reaching the optional seal earns a local favor. Higher-rank dispatches play the full order at the start. See [the review report](REVIEW-A-GAMES-REPORT.md) for touch and playback results. The spoken order now moves one crate at a time. The mic waits until the radio is silent and releases after pause, replay or permission failure.
 
 **21 December · Cocina a contrarreloj**  Twenty shift layouts bring different ladder detours and walkways. Stocking the optional pantry and completing the named order earns its kitchen-specific reward. See [the review report](REVIEW-A-GAMES-REPORT.md) for the walkway, animation and voice checks.
 

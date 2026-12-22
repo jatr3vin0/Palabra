@@ -1,6 +1,7 @@
 // iPhone WebKit can require a fresh gesture for each new media element.
 // Resume one game bus on Play and keep using it for the whole run.
 import { getVoiceVolume } from "~/lib/voice";
+import type { GameCtx } from "../engine";
 import { S } from "../store";
 import { harmonize } from "./choir";
 import { whisper } from "./whisper";
@@ -66,15 +67,21 @@ type Request = {
   part?: number;
   side?: Direction;
 };
+const ownedRadios = new WeakMap<GameCtx, () => boolean>();
+export function radioBusy(c: GameCtx) {
+  return ownedRadios.get(c)?.() ?? false;
+}
 export function gameRadio(
   fallback: (text: string, ended: () => void) => void,
   crystalChains = false,
   whisperLine?: string,
+  owner?: GameCtx,
 ) {
   let live = true,
     playing: Request | undefined,
     next: Request | undefined;
   let source: AudioBufferSourceNode | undefined;
+  if (owner) ownedRadios.set(owner, () => live && !!playing);
   // A delivery reward must survive a new target replacing a pending hint.
   const rewards: Request[] = [];
   if (typeof window !== "undefined") {
@@ -189,6 +196,7 @@ export function gameRadio(
   }
   function close() {
     live = false;
+    if (owner) ownedRadios.delete(owner);
     rewards.length = 0;
     next = undefined;
     if (source) {

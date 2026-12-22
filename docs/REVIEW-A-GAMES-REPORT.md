@@ -2087,3 +2087,17 @@ The release passed 1,144 campaign runs across 55 games and 572 levels. All 40 re
 The standalone opened all 550 core levels in each browser and preserved the original session in all 110 rotation trials. A real browser touch picked up a letter in portrait and delivered it after rotating to landscape in both engines. The slot advanced and the complete word still required its remaining letters. Before-and-after captures cover all ten native openings.
 
 The fresh bot finished 8/8 with three hearts in 76 seconds and reported no page errors.
+
+### Frases · mic timing and the dispatch crane
+
+The baseline browser trace reproduced a delayed error canceling a newer recording, replay leaving the microphone open, and a recognized sentence dispatching all crates in a single callback. The coach uses its own playback queue, so checking the system voice alone missed the main narrator.
+
+The mic waits until that queue and other narration are idle. A new recording cannot be affected by callbacks from a canceled one. The first tap explains browser recognition, and the next deliberate tap can open it. Interruption, permission denial, replay and a nine-second wall-clock limit close the mic with the crates available. Interim results never start the crane. Final matching tolerates punctuation and omitted acute accents, and preserves ñ, word order and negation.
+
+A recognized order now loads one crate at a time with visible movement and impact sounds. An interrupted load leaves the crates already placed. Sabotage still requires repair. The player performs the physical harbor and escape actions before credit. This pass reuses the existing recordings.
+
+The standalone preview accepted a real browser tap after rotation in Chromium and WebKit with a synthetic recognition callback. The first crate moved while the level session and Spanish score were retained. On desktop Google Chrome a fake microphone carrying the existing Spanish clip produced native audio and speech-start events on localhost, then ended without a transcript. This verifies the synthetic capture path. Physical phone controls, recognition accuracy with live voices and human pronunciation remain open. The browser may use an external recognition service. [Web Speech API](https://developer.mozilla.org/en-US/docs/Web/API/SpeechRecognition)
+
+All 16 browser microphone cases passed at levels 1, 4, 7 and 10 in portrait and landscape. They covered expiry, denied permission, replay, late events, interim results, an extra negation, narrator overlap, successful staged loading and cancellation during the crane animation. The direct Frases suite passed 20 missions and two interaction groups. Eight duel and intercept groups passed. The focused campaign passed 20 runs, and the full collection passed 1,144 runs across 55 games and 572 levels. The standalone matched all 2,169 required recordings, opened all 550 core levels in each engine and preserved all 110 rotation sessions. Before-and-after opening captures cover all ten Frases levels.
+
+The fresh bot finished 11/11 with three hearts in 71 seconds and reported no page errors.
