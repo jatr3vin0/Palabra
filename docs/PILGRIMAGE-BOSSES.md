@@ -78,7 +78,7 @@ Escudo de la ciudad | Ciudad del Centinela | Lluvia de Azufre | Intercept a spli
 Galería de chispas | Catacumbas del Peligro | Mecha de Contienda | Collect the named tool and blast the fuse from cover → Throw a spark over the bulkhead and chain both relays → Time three shutter blasts and escape the collapse | Earned spark range, capacity and shield
 Campo de pistas | Campo de Precaución | Sembrador de Tropiezos | Deduce the buried mines and cut the named relay → Chord between tremors and cut two relays → Disarm three relays and walk the cleared route while the terraces shake | Native ward and sonar, extra sonar on a clean chord
 Clave de colores | Cámara del Discernimiento | Camaleón de la Mentira | Use partial green clues to take three floor seals → Place the yellow clues through timed mirror shutters → Open the full code, break the crest and escape the Chameleon | Inherited ward, clue reserve and quick footing
-Letras cruzadas | Biblioteca de la Verdad | Censor del Testimonio | Trace the glyphs in order → Follow the right-angle path → Join the two live terminals |  Cross the middle in both directions
+Letras cruzadas | Biblioteca de la Verdad | Censor del Testimonio | Copy intersecting clues and walk their letters for the seals → Brace the live crossing against the clamp → Carry the collected testimony through active ink to the binding desk | Native vellum, clue ink and the crossing bonus
 Mesa de estrellas | Firmamento de la Promesa | Relojero de Vanidad | Charge the called return lane and ricochet into both gears → Lock the ball and open two returns during live multiball → Break the side banks and shoot the dial through the sliding escapement | Carried spare ball, magnet and scoring multiplier
 
 ### Campaign variety check · 21 December
@@ -95,7 +95,7 @@ The campaign test checks all 55 routes and their ten standard levels. Each route
 
 ### Post-mission finale audit · 22 December
 
-The latest 550-level browser sweep still reached a shared objective sequence after the native mission in five games. Several of these games already have their own native boss scenes. The extra encounter also needs to carry the same movement, hazards and earned equipment through to the final win.
+The latest 550-level browser sweep still reached a shared objective sequence after the native mission in four games. Several of these games already have their own native boss scenes. The extra encounter also needs to carry the same movement, hazards and earned equipment through to the final win.
 
 | Game | Shared instruction recorded by the level-ten run |
 | --- | --- |
@@ -103,6 +103,5 @@ The latest 550-level browser sweep still reached a shared objective sequence aft
 | Columnas de Gemas | Trace the glyphs in order |
 | Pastillas y Virus | Push the crate along its rail |
 | Burbujas de Palabras | Break the shell and catch both halves |
-| Letras cruzadas | Join the two live terminals |
 
 The roster and collision samples establish that the assigned guardians differ in appearance and attack patterns. Review of actual play still has to establish how different each encounter feels, including at the slower settings.

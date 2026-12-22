@@ -331,6 +331,8 @@ The canvas uses cached paints for tile highlights, explosion glows and reward ri
 
 Clave de colores has ten keyed routes with distinct ward rhythms and rewards. Green letter positions open safe passages. Timing a second tap on gold earns a perk. Red costs a coin or heart while the Spanish word remains in play. The Camaleón finale keeps those color rules and gives each green slot a physical door. Read yellow clues, walk through each seal, time the moving shutters, then leave the Chamber of Discernment during a real chase.
 
+Letras cruzadas carries real crossword intersections into the Censor's finale. Copy each Spanish clue to pave the letter path, take the witness seals, brace the clamp from a shared tile, then bind the testimony at the far desk while the Censor follows the printed route. See the [finale review](REVIEW-A-GAMES-REPORT.md#letras-cruzadas--censor-del-testimonio).
+
 El Ahorcado Amable now requires a physical crossing after each solved word. Its ten courses combine stepped ledges, moving ferries, lifts and wind. A missed landing spends a heart and keeps the current span and its Spanish grade. Touch drag and keyboard steering both work in the browser checks.
 
 Pompas de luna resumes at a safe mooring after a physical hit. Targeting lines warn of shots, and the hazard banner names what cost the heart. The level-seven recovery regression covers 729 carrier orders. The original Spanish target and progress survive the hit.

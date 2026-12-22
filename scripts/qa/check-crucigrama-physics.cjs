@@ -40,6 +40,8 @@ function load(path) {
   return out;
 }
 const { T } = (mods["../spoken"] = load("spoken"));
+mods["./codeLetters"] = load("games/codeLetters");
+mods["./crossGrid"] = load("games/crossGrid");
 const { crossings } = load("games/crossings");
 function setup(level = 1, radio = true) {
   let count = 0;

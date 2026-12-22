@@ -2893,3 +2893,19 @@ The model passed 270 phases at five speeds, including 90 pursuits. The negative 
 The exact gameplay build passed all 1,100 core browser runs and 44 extra Aventura runs at full Spanish credit, plus 360 native interaction checks across portrait and landscape. The standalone archive verified all 2,169 required narrator recordings. Independent local transcription matched puerta, pantano and ventana. The source diagnostic filter was empty, with 22 existing diagnostics outside src. The static build passed with the missing-voice allowance. A 24-frame landscape paint sample took at most 1 ms with no new gradients. Shared canvas drawing still requests transform objects. The 90-frame live landscape sample measured 17 ms median, 18 ms at the 95th percentile and 19 ms maximum. Physical iPhone controls, live microphone recognition and human pronunciation review remain open.
 
 A fresh level-one bot completed 3/3 in 51 seconds with 3 hearts and zero page errors.
+
+### Letras cruzadas · Censor del Testimonio
+
+The native crossword places two or more clues on shared letters, with an ink budget and streets that open as words are completed. Its ten districts, existing purchases and Spanish grading stay in place. The previous Censor asked the player to follow tracing and timing instructions after the crossword ended.
+
+The new finale has three connected rooms. Copy Spanish clues across actual shared letters, then walk the printed routes to collect the seals. In the press, follow the stamp warning or brace the shared junction to keep it open. Carry the bound testimony through the moving ink and time the final action at the illuminated desk. Purchased vellum, hint currency and quick crossing carry forward. Checking an incorrect clue costs one heart and keeps that word, solved letters and collected seals. Pressure and ink use the hazard path. The finale preserves the Spanish credit earned in the native district.
+
+No new or altered spoken lines. The finale speaks existing clue words and shows the clue text if the recording cannot start. On touch screens the keyboard becomes a movement pad after the clues are copied. Simultaneous touch contacts allow moving and typing. The desktop keyboard hands off from the native district to the finale.
+
+The model passed 270 phases across five speeds, three vocabulary pack sizes and three loadouts, with and without recordings. All 280 native browser checks, 12 manual finale checks and two trusted touch checks passed. The standalone file verified 2,169 required audio keys. Chromium and WebKit each completed the standalone finale in portrait and landscape while all eight selected clues in each run played through in order with no overlap. A 90-frame landscape WebKit sample measured 17 ms median, 18 ms at the 95th percentile and 19 ms maximum.
+
+All 1,100 core runs and 44 extra Aventura runs reached full Spanish credit. The static build passed with the configured missing-voice allowance. The source diagnostic filter was empty, with 22 diagnostics elsewhere. Before and after screenshots cover all three finale rooms. Physical iPhone control, microphone recognition and native-speaker review remain open.
+
+An independent transcription matched 14 of 17 recordings sampled from the clue vocabulary. The lowercase clips for pan, cesta and ciudad need native-speaker review. The clips were preserved.
+
+A fresh level-one bot reached 3/3 in 62 seconds with three hearts and zero page errors.

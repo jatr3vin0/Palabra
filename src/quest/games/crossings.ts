@@ -1,3 +1,6 @@
+import { foldCode as fold } from "./codeLetters";
+import { arrange, type Cell, type Entry } from "./crossGrid";
+export { arrange } from "./crossGrid";
 import { horizon } from "./horizons";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
@@ -18,48 +21,6 @@ export const crucigrama: GameDef = {
   make: (c) => guided(c, "crucigrama", () => crossings(c, true)),
 };
 const alphabet = "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ";
-type Cell = { x: number; y: number; k: string; letter: string; bad: boolean };
-type Entry = { text: string; slots: Cell[] };
-export function arrange(list: string[], limit: number) {
-  const entries: Entry[] = [];
-  let best: Entry[] = [];
-  for (const text of list) {
-    entries.length = 0;
-    const slots = Array.from(text, (k, x) => ({
-      x,
-      y: 0,
-      k,
-      letter: "",
-      bad: false,
-    }));
-    entries.push({ text, slots });
-    let last = -2,
-      top = 0,
-      bottom = 0;
-    for (let x = 0; x < text.length; x++) {
-      if (x - last < 2) continue;
-      for (const other of list) {
-        if (entries.some((e) => e.text === other)) continue;
-        const j = other.indexOf(text[x]);
-        if (j < 0) continue;
-        const t = Math.min(top, -j),
-          b = Math.max(bottom, other.length - j - 1);
-        if (b - t + 1 > Math.max(7, other.length, text.length)) continue;
-        const column = Array.from(other, (k, y) =>
-          y === j ? slots[x] : { x, y: y - j, k, letter: "", bad: false },
-        );
-        entries.push({ text: other, slots: column });
-        last = x;
-        top = t;
-        bottom = b;
-        if (entries.length === limit) return entries;
-        break;
-      }
-    }
-    if (entries.length > best.length) best = entries.slice();
-  }
-  return best;
-}
 function label(
   g: G,
   t: string,
@@ -94,16 +55,7 @@ export function crossings(c: GameCtx, radio = false) {
   const boards = 3;
   let glossary: Round["options"] = [];
   const played = new Set<string>();
-  function fold(s: string) {
-    return s
-      .toLocaleUpperCase("es")
-      .replaceAll("Á", "A")
-      .replaceAll("É", "E")
-      .replaceAll("Í", "I")
-      .replaceAll("Ó", "O")
-      .replace(/[ÚÜ]/g, "U")
-      .replace(/[^A-ZÑ]/g, "");
-  }
+  let handedOff = false;
   let ink = 65,
     money = 2,
     cost = 2,
@@ -349,6 +301,7 @@ export function crossings(c: GameCtx, radio = false) {
     }
   }
   function key(e: KeyboardEvent) {
+    if (handedOff) return;
     if (c.over || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
     const k =
       e.key === "Backspace"
@@ -393,8 +346,10 @@ export function crossings(c: GameCtx, radio = false) {
       if (wait <= 0) {
         wait = 0;
         board++;
-        if (board === boards) c.finish(true);
-        else setup();
+        if (board === boards) {
+          handedOff = true;
+          c.finish(true);
+        } else setup();
       }
       return;
     }
@@ -765,6 +720,7 @@ export function crossings(c: GameCtx, radio = false) {
     money += cost;
   });
   return {
+    testimonyKit: () => ({ vellum: ink >= 15, coins: money, cross: combo > 0 }),
     draw,
     solve,
     update,

@@ -482,6 +482,8 @@ Ten territories now have twenty maze layouts with different corridor cuts, bypas
 
 ## Letras cruzadas · `crucigrama`
 
+The Censor's final archive uses the native shared-cell arrangement. Completed words physically pave the routes, with protective ink carried from the puzzle. Seals need an actual visit. A clamp can be braced from a live crossing, and the last room requires carrying the bound testimony beyond the pursuing ink. The wrong checked clue spends one heart and keeps confirmed letters and already recovered seals.
+
 | Batch | Item | Initial finding | Current behavior and limits |
 | --- | --- | --- | --- |
 | 320 | 1 | Core found | Each solved entry paves a street. The walker traverses it and the gate opens after the connected grid passes Check. |
