@@ -94,6 +94,8 @@ All 32 approaches now use different opening terrain and a designed obstacle sequ
 
 ## Ordena el Mercado · `bandejas`
 
+The finale at the Mercader de Almas continues with called packages, a physical scanner, a timed dispatch shutter and a two-crate truck delivery.
+
 | Batch | Item | Initial finding | Current behavior and limits |
 | --- | --- | --- | --- |
 | 225 | 1 | Core found | Three active customers with Spanish orders and different patience windows share a waiting queue. Sales serviced below half patience earn half the base pay. A walkout breaks the chain, costs a heart and lowers reputation by eight without grading a word. |

@@ -33,7 +33,7 @@ El Laberinto | Pasajes de la Duda | Carcelero sin Rostro | Remember the fading l
 Parejas de la Memoria | Espejos de Hipocresía | Gemelos de la Apariencia | Match Spanish words and pictures → Follow the shifting row and complete its pairs → Bind word, picture and recorded echo |  Stop twice between hits
 Conecta y Aprende | Red del Adulador | Araña del Lisonjero | Trace the called-color source → Cross the folding web bridge → Hold the long return at the live coil |  Draw a long L
 Deletrea la Palabra | Archivo del Intérprete | Escriba del Olvido | Climb three carved glyphs → Remember the seal through ink → Bind three glyphs between quill passes | Hit dead center after a climb
-Ordena el Mercado | Puestos de Vanidad | Mercader de Almas | Deliver to the moving green dock → Find gold, avoid its red reflection → Ferry gold to the green shore |  Go counter to counter
+Ordena el Mercado | Puestos de Vanidad | Mercader de Almas | Dispatch the called crate → Scan the order and cross the weighbridge → Pack two called goods for the moving truck |  Go counter to counter
 Simón Dice | Órgano de la Vigilia | Director del Silencio | Hold the beat until the ring closes → Remember the fading light → Hold the beat until the ring closes |  Hit on the second beat (1–2s)
 Arma la Frase | Torre del Mensajero | Lengua de Confusión | Connect three relay posts → Carry the order to the radio-cleared ferry → Prime the ground relay and hold at the antenna | Pass the middle then pause
 Las Piedras del Pantano | Islas del Cieno | Sapo de la Pereza | Stay on the seal to charge → Intercept the rebound → Climb the gold steps |  Land after a high arc

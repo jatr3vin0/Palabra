@@ -154,6 +154,8 @@ Any new spoken text (game `name`, `howto`, prompt strings) must go through the v
 
 **21 December · Gemelos de la Apariencia**  The Parejas finale uses vocabulary from the finished room. Match the mirrors, follow the shifting row, then bind each word, picture and recorded echo. See the [finale review](REVIEW-A-GAMES-REPORT.md#parejas--the-twins-of-appearance).
 
+**21 December · Mercader de Almas**  The Bandejas finale calls for a single delivery, an inspected delivery with a timed shutter, and a packed two-item shipment to a moving truck. See the [finale review](REVIEW-A-GAMES-REPORT.md#bandejas--the-merchants-last-order).
+
 [Historical upgrade review](ARCADE-695.md) · All 695 items indexed across 55 games. [Checks, adaptations and outstanding physical phone review](REVIEW-A-GAMES-REPORT.md).
 
 Follow-up on the historical lists · [Burbujas, retry feedback, directional speech and Conecta bridges](REVIEW-A-GAMES-REPORT.md#shared-recovery-display-and-burbujas-follow-up). All 550 recovery checks include the visible correction and the successful retry.

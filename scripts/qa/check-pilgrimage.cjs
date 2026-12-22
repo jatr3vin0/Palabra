@@ -43,7 +43,10 @@ modules["./scribeAssault"] = compile("scribeAssault");
 modules["./messengerAssault"] = compile("messengerAssault");
 modules["../spoken"] = { T: { gridRed: "rojo", gridGreen: "verde", gridBlue: "azul", gridGold: "amarillo" } };
 modules["./weaverAssault"] = compile("weaverAssault");
+modules["./arenaWords"] = compile("arenaWords");
 modules["./twinsAssault"] = compile("twinsAssault");
+modules["../spoken"].T.bdA = "Quiero";
+modules["./merchantAssault"] = compile("merchantAssault");
 const { outline } = (modules["./effigy"] = compile("effigy"));
 modules["./despairAssault"] = compile("despairAssault");
 const { assault } = compile("assault");
@@ -581,3 +584,83 @@ twins.update(1.52 + .68, 360, 805, 2);
 assert(twins.cast(null, 250, 715, 2));
 assert(!twins.cast(null, 540, 715, 2), "the marked green gap is safe");
 console.log("PASS Parejas vocabulary reuse, mismatches, shifting row, triplet lock and three warning patterns");
+
+const { merchantOrder, crateX } = modules["./merchantAssault"];
+const order = merchantOrder({ round() { throw Error("The arena did not use completed orders"); } });
+for (const [id, es, en] of [["apple", "manzana", "apple"], ["pear", "pera", "pear"], ["egg", "huevo", "egg"]])
+  order.remember({ id, es, en, emoji: "" });
+
+function reach(t) {
+  const point = order.next(t);
+  return order.step(point.x, point.y, point.x, point.y, t);
+}
+order.reset(0, 1);
+assert.equal(order.word(), "huevo");
+assert.equal(reach(.02), "wait", "loading waits while the order is being called");
+order.clearCall(order.version());
+const wrongCrate = crateX(0, 0, 1, .16);
+assert.equal(order.step(wrongCrate, 592, wrongCrate, 592, .16), "wrong");
+assert.equal(order.word(), "huevo", "a wrong parcel returns the same order");
+assert.equal(order.called(), true);
+order.clearCall(order.version());
+assert.equal(reach(.9), "load");
+assert.equal(reach(1.3), "strike");
+
+order.reset(1, 2);
+order.clearCall(order.version());
+assert.equal(reach(.35), "load");
+assert.equal(order.step(145, 885, 145, 885, .8), "wait", "the unscanned crate cannot dispatch");
+assert.equal(reach(1.5), "stamp");
+assert.equal(reach(1.8), "wait", "a closed inspection gate rejects the delivery");
+assert.equal(reach(2.6), "strike");
+
+order.reset(2, 3);
+order.clearCall(order.version());
+const firstWord = order.word();
+assert.equal(reach(.3), "load");
+assert.equal(reach(.8), "pack");
+assert.equal(order.packed(), 1);
+assert.notEqual(order.word(), firstWord);
+assert.equal(reach(1.2), "wait", "the second ingredient has its own call");
+order.clearCall(order.version());
+assert.equal(reach(1.7), "load");
+assert.equal(reach(2.2), "pack");
+assert.equal(order.packed(), 2);
+const startX = order.next(2.4).x;
+assert.notEqual(order.next(3).x, startX, "the truck changes position");
+assert.equal(reach(3), "strike");
+
+const merchant = assault(journey("bandejas", routes.bandejas, 10));
+merchant.update(.8, 360, 704, 0);
+assert(!merchant.cast(null, 60, 704, 0), "the tax roller is still a warning");
+merchant.update(.79 + .605, 360, 704, 0);
+assert(merchant.cast(null, 360, 704, 0));
+assert(!merchant.cast(null, 360, 760, 0));
+merchant.reset();
+merchant.update(1.56 + .615, 160, 805, 1);
+assert(merchant.cast(null, 165, 711, 1) && merchant.cast(null, 555, 711, 1));
+assert(!merchant.cast(null, 360, 711, 1), "the aisle between the rollers is open");
+merchant.reset();
+merchant.update(1.66 + .71, 360, 805, 2);
+assert(merchant.cast(null, 451, 592, 2));
+assert(!merchant.cast(null, 451, 648, 2), "the lane edge is safe during the rush");
+console.log("PASS Bandejas correct cargo, returning decoy, scanner, timed gate, packed order and three physical attacks");
+
+const pantry = merchantOrder({
+  round() {
+    return { options: [
+      { id: "bread", es: "pan", en: "bread", emoji: "" },
+      { id: "milk", es: "leche", en: "milk", emoji: "" },
+    ] };
+  },
+});
+pantry.reset(2, 3);
+pantry.clearCall(pantry.version());
+const unavailableX = crateX(2, 2, 3, .2);
+assert.equal(pantry.step(unavailableX, 816, unavailableX, 816, .2), "wait", "an empty belt cannot steal a delivery");
+const firstParcel = { ...pantry.next(.6) };
+assert.equal(pantry.step(firstParcel.x, firstParcel.y, firstParcel.x, firstParcel.y, .6), "load");
+const packing = { ...pantry.next(.9) };
+assert.equal(pantry.step(packing.x, packing.y, packing.x, packing.y, .9), "pack");
+assert.equal(pantry.word(), "leche", "a two-item focus pack serves both meanings");
+console.log("PASS Bandejas two-item focus pack does not populate an empty belt");

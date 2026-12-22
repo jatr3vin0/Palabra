@@ -2165,3 +2165,15 @@ Chromium and WebKit passed 28 direct finale cases. In both orientations they cov
 All 1,144 collection campaigns cleared across 55 games and 572 levels with full Spanish credit. Twenty additional Parejas campaigns cleared all ten towns in desktop and landscape. The standalone opened the 550 core stages in both engines and kept all 110 live sessions through rotation. The archive matched all 2,169 required recordings, and TypeScript reported no source diagnostics. Human pronunciation listening and physical iPhone play remain open.
 
 The fresh Parejas bot finished 12/12 with three hearts and no page errors. The static build passed with ALLOW_MISSING_VOICE=1.
+
+### Bandejas · the Merchant’s last order
+
+The prior final opponent reused the arcade’s gold pickup, reflection and dock objectives. This market uses recent Spanish orders from the completed town. In the first phase, hear Quiero and the item, intercept the matching crate on a moving belt, and carry it to the lit dispatch point. Taking the wrong one returns it to the belt and repeats the same order. The new harness checks that all earned Spanish grades survive the return.
+
+Phase two requires a real scan at the blue station, then a delivery through the alternating inspection shutter. The scanner briefly repels danger. Clearing the phase grants cargo armor. The last phase asks for two separately named crates. Stage each one on the packing counter, then guide the slower loaded cart to the moving truck. Three distinct attacks use rolling tax weights, opposing rollers and red shipments crossing the belts. Completing each phase pays three coins. An expired order causes physical damage and can lead to a knockout. No new spoken lines.
+
+Twenty direct browser cases exercised wrong cargo and recovery, a three-phase win, a knockout and retry, rotation while loaded, and the archived order recordings. Four more browser runs held a scanned crate at a closed shutter. The four playback samples verified that the recorded Quiero completed before queso, sal or huevo began. Model checks also cover the three attack paths and two-word focus packs. The native market passed 180 landscape checks and 20 isolated rule checks. Eight focused Parejas cases also confirmed the shared vocabulary handoff.
+
+Twenty seeded market runs cleared the ten towns in desktop and landscape. All 1,144 collection runs finished across 55 games and 572 levels. The standalone opened all 550 core stages in both browser engines and kept all 110 live sessions through rotation. The static audio check matched all 2,169 required recordings, and there were no source TypeScript diagnostics. Before-and-after captures cover the three final phases. Physical iPhone play and pronunciation listening remain open.
+
+The fresh Bandejas bot finished 36/36 with three hearts and no page errors. The static build passed with ALLOW_MISSING_VOICE=1.

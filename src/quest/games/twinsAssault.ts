@@ -1,6 +1,7 @@
 import type { GameCtx, Pt } from "../engine";
 import type { Word } from "../words";
 import { line, oval, ring, slab, type G } from "./field";
+import { arenaWords } from "./arenaWords";
 
 const amber = "#ffdf8c", mint = "#86ffdc", glass = "#b9dbff", violet = "#a582ef";
 const warning = "#ff8569", dark = "#241937";
@@ -19,10 +20,8 @@ export const twinsOrders = [
   "Bind a word, its picture and its recorded echo",
 ] as const;
 
-type FaceWord = Pick<Word, "id" | "es" | "en" | "emoji">;
-
 export function mirrorBoard(c: GameCtx) {
-  const learned: Word[] = [];
+  const vocabulary = arenaWords(c);
   const words: Word[] = [];
   const art = new Map<string, HTMLCanvasElement>();
   const cards = Array.from({ length: 9 }, () => ({
@@ -31,11 +30,6 @@ export function mirrorBoard(c: GameCtx) {
   const open = [-1, -1, -1];
   let phase = 0, deal = 0, count = 0, total = 6, entered = -1;
   let hintUntil = 0, rejectUntil = 0, picked = 0, armed = false;
-  function remember(w: FaceWord) {
-    if (learned.some((card) => card.id === w.id || card.es === w.es || card.en === w.en)) return;
-    if (learned.length === 9) learned.shift();
-    learned.push({ ...w, cat: "" });
-  }
   function faceArt(word: Word, face: number) {
     if (typeof document === "undefined") return;
     const key = word.id + ":" + face;
@@ -67,10 +61,7 @@ export function mirrorBoard(c: GameCtx) {
     hintUntil = rejectUntil = count = 0;
     entered = -1;
     armed = false;
-    if (learned.length < 3)
-      for (const w of c.round(3, { speak: false }).options) remember(w);
-    for (let i = 0; i < 3; i++)
-      words[i] = learned[(i + deal) % learned.length];
+    vocabulary.deal(words, deal);
     const shiftingRow = (deal + phase) % rows[phase].length;
     const offset = deal % 2 ? 1 : 2;
     for (let i = 0; i < total; i++) {
@@ -146,7 +137,7 @@ export function mirrorBoard(c: GameCtx) {
       if (selected) ring(g, x, y, 30, "#acffdb85", .8);
     }
   }
-  return { remember, reset, next, word, arm, step, hint, paint, watching, closed, count: () => count };
+  return { remember: vocabulary.remember, reset, next, word, arm, step, hint, paint, watching, closed, count: () => count };
 }
 
 export function paintTwins(g: G, time: number, phase: number, flash: number, wind: number) {
