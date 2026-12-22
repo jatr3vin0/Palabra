@@ -85,7 +85,7 @@ export function QuestApp(): ReactNode {
   const [visitorOpen, setVisitorOpen] = useState(false);
   const [letter, setLetter] = useState(false);
   const [featuredNow, setFeaturedNow] = useState(false);
-  const toasts = useToasts(say);
+  const toasts = useToasts();
   const dailyChecked = useRef(false);
   const [teach, setTeach] = useState<{ words: Word[]; game: string; level?: number } | null>(null);
   const [taught, setTaught] = useState<number>(-1); // how many of the lesson cards have been revealed so far

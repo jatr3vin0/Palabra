@@ -67,8 +67,18 @@ export function txt(g: CanvasRenderingContext2D, s: string, x: number, y: number
   g.fillText(s, x, y);
   g.restore();
 }
+const GLYPHS = new Map<string, number>();
+const seg = typeof Intl !== "undefined" && "Segmenter" in Intl ? new Intl.Segmenter("en", { granularity: "grapheme" }) : null;
+/** How many pictures an emoji string shows side by side. */
+export function glyphs(e: string): number {
+  let n = GLYPHS.get(e);
+  if (n == null) { n = seg ? [...seg.segment(e)].length : 1; GLYPHS.set(e, n); }
+  return n;
+}
 export function emoji(g: CanvasRenderingContext2D, e: string, x: number, y: number, size: number, shadow = true): void {
   if (isPic(e)) { drawPic(g, e, x, y, size * 1.05); return; }
+  const count = glyphs(e);
+  if (count > 1) size *= 1.25 / count; // "🟫💦": several emoji share the space of one
   g.save();
   g.font = `${size}px ${EMOJI}`;
   g.textAlign = "center";

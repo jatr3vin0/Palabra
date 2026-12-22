@@ -258,6 +258,7 @@ let ac: AudioContext | null = null;
 function tone(f: number, d: number, type: OscillatorType = "sine", v = 0.12, delay = 0, slide = 0): void {
   try {
     ac ??= new (window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)();
+    if (ac.state !== "running") void ac.resume(); // iOS suspends it after a call, a lock or an app switch
     const t0 = ac.currentTime + delay;
     const o = ac.createOscillator(), gn = ac.createGain();
     o.type = type;

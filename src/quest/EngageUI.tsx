@@ -35,7 +35,7 @@ const STATE_ICON = ["·", "👁️", "🌱", "✅", "🏅", "👑"];
 
 // ---------------------------------------------------------------- card toasts (cue first, then reveal)
 export type Toast = { id: number; kind: "card" | "up"; word: string; dup?: boolean; rarity?: "common" | "rare" | "golden"; to?: number };
-export function useToasts(say: (t: string) => void): Toast[] {
+export function useToasts(): Toast[] {
   const [items, setItems] = useState<Toast[]>([]);
   useEffect(() => {
     let n = 0;
@@ -45,11 +45,10 @@ export function useToasts(say: (t: string) => void): Toast[] {
       if (change && change.to >= 3) add.push({ id: ++n + Math.random(), kind: "up", word: change.id, to: change.to });
       if (!add.length) return;
       setItems((a) => [...a, ...add].slice(-3));
-      const first = add.find((x) => x.kind === "card") ?? add[0];
-      window.setTimeout(() => { const w = BY_ID[first.word]; if (w) say(w.es); }, 650);        // the sound is part of the reveal
+      // silent on purpose: the word was heard a moment ago, and saying it again could push out the next word the game is calling
       for (const t of add) window.setTimeout(() => setItems((a) => a.filter((x) => x.id !== t.id)), 3200);
     });
-  }, [say]);
+  }, []);
   return items;
 }
 export function Toasts({ items }: { items: Toast[] }) {
