@@ -47,6 +47,7 @@ modules["./arenaWords"] = compile("arenaWords");
 modules["./twinsAssault"] = compile("twinsAssault");
 modules["../spoken"].T.bdA = "Quiero";
 modules["./merchantAssault"] = compile("merchantAssault");
+modules["./ramBatteries"] = compile("ramBatteries");
 const { outline } = (modules["./effigy"] = compile("effigy"));
 modules["./despairAssault"] = compile("despairAssault");
 const { assault } = compile("assault");
@@ -664,3 +665,68 @@ const packing = { ...pantry.next(.9) };
 assert.equal(pantry.step(packing.x, packing.y, packing.x, packing.y, .9), "pack");
 assert.equal(pantry.word(), "leche", "a two-item focus pack serves both meanings");
 console.log("PASS Bandejas two-item focus pack does not populate an empty belt");
+
+const { ramBatteries, ramBatteryX } = modules["./ramBatteries"];
+let displayedBunker = "";
+const batteries = ramBatteries({
+  round() { throw Error("A bunker did not use a completed repair"); },
+  setPrompt(prompt) { displayedBunker = prompt.es; },
+});
+for (const [id, es] of [["1", "casa"], ["2", "árbol"], ["3", "luna"]])
+  batteries.remember({ id, es, en: id, emoji: "" });
+batteries.reset(0, 1);
+assert.equal(batteries.word(), "luna");
+assert.equal(displayedBunker, batteries.word(), "the HUD changes when the new bunker is dealt");
+assert.equal(batteries.step(.62, 360, 801, 360, .2, false), "wait", "the radio order is still pending");
+batteries.listen(batteries.version());
+assert.equal(batteries.step(.62, 129, 801, 129, .8, false), "wrong");
+assert.equal(batteries.word(), "luna", "the wrong bunker keeps the repair order");
+assert.ok(batteries.called());
+batteries.listen(batteries.version());
+assert.equal(batteries.step(.62, 360, 801, 360, 1.5, false), "armed");
+assert.equal(batteries.step(.62, 360, 801, 360, 2.2, false), "wait", "the cannon does not waste a shot in port");
+
+function shoot(phase, part, order, when, flight, expected) {
+  const x = ramBatteryX(phase, part, order, when + flight);
+  assert.equal(batteries.step(.57, x, 801, x, when, false), "fire");
+  assert.equal(batteries.shot(), true, "pulling the trigger alone cannot damage the ram");
+  assert.equal(batteries.step(flight, x, 801, x, when + flight, false), expected);
+}
+shoot(0, 0, 1, 2.5, .25, "strike");
+
+batteries.reset(1, 2);
+batteries.listen(batteries.version());
+assert.equal(batteries.step(.62, 591, 801, 591, .8, false), "armed");
+shoot(1, 0, 2, 1.45, .22, "break");
+assert.equal(batteries.stage(), 1, "the exposed engine still needs its own impact");
+shoot(1, 1, 2, 2.14, .26, "strike");
+
+batteries.reset(2, 3);
+batteries.listen(batteries.version());
+assert.equal(batteries.step(.62, 129, 801, 129, .8, false), "armed");
+shoot(2, 0, 3, 1.2, .22, "break");
+shoot(2, 1, 3, 1.72, .22, "break");
+shoot(2, 2, 3, 2.26, .25, "ricochet");
+assert.equal(batteries.stage(), 2);
+shoot(2, 2, 3, 3.07, .25, "strike");
+console.log("PASS Invasores called bunker, wrong repair, real projectile, escort armor and timed core");
+
+const guidingRam = assault(journey("invasores", routes.invasores, 10));
+guidingRam.update(1.52 + (801 - 512) / (904 - 512) * 1.22, 620, 801, 2);
+const gap = guidingRam.guideX(620, 620, 801, 2);
+assert(guidingRam.cast(null, 620, 801, 2));
+assert(!guidingRam.cast(null, gap, 801, 2), "the guided escape uses the painted plasma gap");
+
+const smallBattery = ramBatteries({
+  setPrompt() {},
+  round() {
+    return { options: [
+      { id: "sun", es: "sol", en: "sun", emoji: "" },
+      { id: "moon", es: "luna", en: "moon", emoji: "" },
+    ] };
+  },
+});
+smallBattery.reset(2, 1);
+smallBattery.listen(smallBattery.version());
+assert.equal(smallBattery.step(.62, 591, 801, 591, 2, true), "wait", "an unused bunker cannot steal a repair");
+assert.equal(smallBattery.step(.62, 360, 801, 360, 2.6, true), "armed");

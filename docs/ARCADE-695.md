@@ -675,6 +675,8 @@ The ten kitchens have twenty traversable shift layouts. Gaps split walkways and 
 
 ## Invasores de Palabras · `invasores`
 
+The Ram’s finale reuses the sector’s Spanish repair orders. Each bunker arms a finite magazine for real shell impacts against the barrel, escort and timed core.
+
 | Batch | Item | Initial finding | Current behavior and limits |
 | --- | --- | --- | --- |
 | 320 | 1 | Core found | The steps and thumps accelerate as the fleet thins. The reminder interval shortens as the fleet drops. The native march uses ten different opening profiles and two fleets per sector. The recording itself keeps its original playback rate. |

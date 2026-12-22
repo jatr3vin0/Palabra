@@ -82,6 +82,32 @@ export function ramAssault() {
 
   const wind = () => Math.min(1, age / windup);
 
+  function gapLeft(t: number) {
+    return 145 + (turn % 3) * 100 +
+      Math.sin(t * Math.PI) * (turn % 2 ? 29 : -29);
+  }
+
+  function guideX(desired: number, x: number, y: number, phase: number) {
+    if (phase === 0 && age > windup - .36 && age < windup + discharge[0]) {
+      if (Math.abs(x - aim) < 71 || Math.abs(desired - aim) < 71) {
+        const left = clamp(aim - 87, 55, 665);
+        const right = clamp(aim + 87, 55, 665);
+        if (aim - left < 71) return right;
+        if (right - aim < 71) return left;
+        return Math.abs(x - left) < Math.abs(x - right) ? left : right;
+      }
+    }
+    if (phase === 2) {
+      const atRail = (y - ceiling) / (floor - ceiling);
+      const crossing = windup + Math.max(0, Math.min(1, atRail)) * discharge[2];
+      if (age > crossing - .54 && age < crossing + .145) {
+        const left = gapLeft(atRail), right = left + 245;
+        return Math.abs(x - left) < Math.abs(x - right) ? left : right;
+      }
+    }
+    return desired;
+  }
+
   function cast(g: G | null, x: number, y: number, phase: number) {
     if (age >= windup + discharge[phase]) return false;
     const fired = age >= windup;
@@ -134,9 +160,7 @@ export function ramAssault() {
     // The siege array sends a wave of linked plasma walls. Its two openings
     // travel with the wall and stay visible through the overlapping discharge.
     const wall = ceiling + t * (floor - ceiling);
-    const gap = 145 + (turn % 3) * 100;
-    const bend = Math.sin(t * Math.PI) * (turn % 2 ? 29 : -29);
-    const left = gap + bend, right = gap + 245 + bend;
+    const left = gapLeft(t), right = left + 245;
     const open = 54;
     if (g) {
       slab(g, left - open, ceiling, open * 2, floor - ceiling, "#66e5d226", 8);
@@ -158,5 +182,5 @@ export function ramAssault() {
       Math.abs(x - left) > open - 6 && Math.abs(x - right) > open - 6;
   }
 
-  return { update, cast, wind, reset };
+  return { update, cast, wind, reset, guideX };
 }

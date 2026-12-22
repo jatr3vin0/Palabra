@@ -39,7 +39,7 @@ Arma la Frase | Torre del Mensajero | Lengua de Confusión | Connect three relay
 Las Piedras del Pantano | Islas del Cieno | Sapo de la Pereza | Stay on the seal to charge → Intercept the rebound → Climb the gold steps |  Land after a high arc
 Sube la Colina | Riscos de Dificultad | Cabra del Vértigo | Climb the gold steps → Break the shell, catch both halves → Get under the ledge to leap |  Climb two ledges without dropping
 Corre por el Carril | Calzada de los Atajos | Corredor de la Prisa | Change lanes to catch gold → Climb the gold steps → Change lanes to catch gold |  Change lanes and stay low
-Invasores de Palabras | Baluarte de la Fe | Ariete de Incredulidad | Line up below the shield to fire → Slide under the falling light → Line up below the shield to fire |  Fire from a stop
+Invasores de Palabras | Baluarte de la Fe | Ariete de Incredulidad | Repair the called bunker and hit the moving barrel → Break the escort and then its engine → Disable both emitters and fire through the core shutter |  Fire from a stop
 La Honda de David | Cantera de Humillación | Coloso de Soberbia | Intercept the rebound → Stay on the seal to charge → Line up below the shield to fire |  Pull down then swing up
 Aventura del Peregrino | Sendero de la Cruz | Apolión del Valle | Get under the ledge to leap → Climb the gold steps → Break the shell, catch both halves |  Leap across the center
 Comecocos de Palabras | Claustro de las Sombras | Hambre de la Noche | Eat the chain from its head → Follow the right-angle path → Find gold, avoid its red reflection |  Turn twice through the center

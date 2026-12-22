@@ -432,3 +432,5 @@ Parejas now shares the completed daily score from its own score card. Native Sha
 Parejas level ten now carries words from the finished memory room into Gemelos de la Apariencia. Remember and reveal pairs by moving between mirrors. The second phase shifts a row. The final phase requires its spoken echo as a third match. The earned reflection absorbs one projectile. See the [finale review](REVIEW-A-GAMES-REPORT.md#parejas--the-twins-of-appearance).
 
 Bandejas now enters the Mercader de Almas arena with Spanish goods delivered in the market. Complete a single dispatch, weigh an order through the timed gate, then stage both named ingredients for the moving truck. Roller weights and red shipments keep the floor dangerous while the order is in motion. See the [finale review](REVIEW-A-GAMES-REPORT.md#bandejas--the-merchants-last-order).
+
+Invasores now carries its named bunker repairs into the Ariete de Incredulidad fight. A charged bunker arms real shells. Break the escort and its engine, then disable two siege emitters and stop below the core while its shutter is open. See the [batteries review](REVIEW-A-GAMES-REPORT.md#invasores--the-rams-siege-batteries).

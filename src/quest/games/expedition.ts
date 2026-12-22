@@ -19,6 +19,7 @@ import { ferry, messengerDockX, messengerDockY, messengerOrders, relayX, relayY 
 import { paintWeaver, weaverCircuit, weaverOrders } from "./weaverAssault";
 import { mirrorBoard, paintTwins, twinsOrders } from "./twinsAssault";
 import { merchantOrder, merchantOrders, paintMerchant } from "./merchantAssault";
+import { ramBatteries, ramOrders } from "./ramBatteries";
 // The order changes by route. Each row visits all nine outer regions once.
 // Formation, gift and end sequence use separate indices so successive games
 // don't always pair the same guardian with the same ability.
@@ -129,9 +130,10 @@ export function expedition(
   const web = final && id === "conecta" ? weaverCircuit() : undefined;
   const twins = final && id === "parejas" ? mirrorBoard(c) : undefined;
   const trade = final && id === "bandejas" ? merchantOrder(c) : undefined;
+  const raid = final && id === "invasores" ? ramBatteries(c) : undefined;
   const visit = journey(id, route, level),
     { area: biome, gift, moves, boss, place, bonus: regionBonus, power } = visit;
-  const bonus = twins ? "Reflect one strike" : regionBonus;
+  const bonus = twins ? "Reflect one strike" : raid ? "Wider shell" : regionBonus;
   const seed = 937 * route + position * 239,
     crown = route % 5;
   const colors = palette(route, biome),
@@ -188,7 +190,7 @@ export function expedition(
     fragment = 0,
     portal = 0,
     latch = false;
-  const instruction = () => trade ? merchantOrders[phase] : twins ? twinsOrders[phase] : web ? weaverOrders[phase] : mine ? oreOrders[phase] : sewer ? drainOrders[phase] : fort ? tyrantOrders[phase] : rescue ? raptorOrders[phase] : archive ? scribeOrders[phase] : tower ? messengerOrders[phase] : actions[kind];
+  const instruction = () => raid ? ramOrders[phase] : trade ? merchantOrders[phase] : twins ? twinsOrders[phase] : web ? weaverOrders[phase] : mine ? oreOrders[phase] : sewer ? drainOrders[phase] : fort ? tyrantOrders[phase] : rescue ? raptorOrders[phase] : archive ? scribeOrders[phase] : tower ? messengerOrders[phase] : actions[kind];
   const needsLatch = () => ((sewer || fort) && phase === 0 || tower && phase === 2) && !latch;
   const underPlate = () => Math.min(891, v + 89);
   const switchX = () => ox + (ox < 360 ? -97 : 97);
@@ -215,7 +217,7 @@ export function expedition(
   const ship = moves[0] === 18 || moves[0] === 7 || moves[0] === 12;
   const transit = () =>
     !web && !trade && (kind === 2 || kind === 4 || kind === 9 || kind === 11 || kind === 15);
-  const rail = () => kind === 0 || kind === 18;
+  const rail = () => !!raid || kind === 0 || kind === 18;
   const delay = () =>
     kind === 6
       ? 0.62
@@ -278,6 +280,7 @@ export function expedition(
     warning=.55;
     index++;
     web?.reset(phase, index);
+    raid?.reset(phase, index);
     if (trade) {
       trade.reset(phase, index);
       attack.reset();
@@ -387,7 +390,7 @@ export function expedition(
       c.sfx("win");
       c.extraCoins += final ? 3 : 1;
       if (final && phase < 2) {
-        if ((web || twins || trade) && phase === 1) {
+        if ((web || twins || trade || raid) && phase === 1) {
           armor++;
           c.fx.burst(x, y, "#8cffda", 47);
           c.sfx("flip");
@@ -437,7 +440,7 @@ export function expedition(
     );
     x += (tx - x) * step;
     y += (ty - y) * step;
-    if (rail()) y = ty = 801;
+    if (rail()) y = ty = raid?.floor() ?? 801;
     if (kind === 11 && carrying) y = ty = oy;
     flash = Math.max(0, flash - dt);
     if (flash > 0) return;
@@ -573,6 +576,51 @@ export function expedition(
         clock = 0;
         trade.reset(phase, index);
         attack.reset();
+      }
+      return;
+    }
+    if (raid) {
+      if (raid.called()) {
+        const word = raid.word();
+        const order = raid.version();
+        const valid = () => raid.version() === order && !c.over && !done;
+        const ready = () => { if (valid()) raid.listen(order); };
+        (c.say as (text: string, played: () => void, valid: () => boolean,
+          started: () => void) => void)(word, ready, valid, ready);
+      }
+      const weak = raid.weakPoint(clock);
+      u = weak.x;
+      v = weak.y;
+      mastery?.step(x, y, u, y, dt);
+      switch (raid.step(dt, x, y, tx, clock, earned && gift === 0)) {
+        case "wrong":
+          c.fx.burst(x, y, "#ff7952", 40);
+          damage();
+          break;
+        case "armed":
+          retreat = Math.max(retreat, .84);
+          c.fx.burst(x, y, "#8cfff0", 30);
+          c.sfx("good");
+          break;
+        case "fire":
+          c.fx.burst(x, y - 25, "#9aeeff", 12);
+          c.sfx("pop");
+          break;
+        case "ricochet":
+          c.fx.burst(u, v, "#687db8", 16);
+          break;
+        case "break":
+          c.fx.burst(u, v, "#ffb274", 37);
+          c.sfx("flip");
+          break;
+        case "strike":
+          impact();
+          return;
+      }
+      if (clock > 20) {
+        damage();
+        clock = 0;
+        raid.reset(phase, index);
       }
       return;
     }
@@ -840,7 +888,8 @@ export function expedition(
     if (web && !done) web.paint(g, clock, reduced);
     if (twins && !done) twins.paint(g, clock, reduced);
     if (trade && !done) trade.paint(g, clock, x, y, reduced);
-    if (!web && !twins && !trade && (kind === 10 || kind === 13 || kind === 14 || kind === 16)) {
+    if (raid && !done) raid.paint(g, clock, x, reduced, earned && gift === 0);
+    if (!web && !twins && !trade && !raid && (kind === 10 || kind === 13 || kind === 14 || kind === 16)) {
       for (let i = 0; i <= 2; i++)
         ring(g, 308 + 52 * i, 506, 13, i < chain ? "#60ffbf" : "#f5c353");
       if (kind === 13) {
@@ -896,7 +945,7 @@ export function expedition(
       line(g, 645, 560, 645, 855, "#ffd18a80", 11);
       line(g, 100, 779, 622, 779, "#ffd18a70", 6);
     }
-    if (kind === 12)
+    if (kind === 12 && !raid)
       for (let j = 0; j < 2; j++)
         line(g, 250 + j * 220, 500, 250 + j * 220, 902, "#d4fffb47", 5);
     if (fort && phase === 0) {
@@ -915,7 +964,7 @@ export function expedition(
       line(g, x, y, hoopX(), hoopY, latch ? "#6bf9cb88" : "#efda9b6e", 4);
       ring(g, hoopX(), hoopY, 36 + 4 * sin(age * 5), latch ? "#83ffd2" : "#ffe8a2", 4);
     }
-    if (kind === 18 && !fort) {
+    if (kind === 18 && !fort && !raid) {
       line(g, bx, by, u, 770, spark, 5);
       line(g, x, 780, x, 497, "#77f9ed", 4);
     }
@@ -933,7 +982,7 @@ export function expedition(
         line(g, 82, 612 + i * 114, 638, 612 + i * 114, "#d7bf8c65", 5);
       drainShell(g, u, v, 26, clock * 2.7, false);
     }
-    if (rail()) {
+    if (rail() && !raid) {
       line(g, 55, 811, 665, 811, "#95ffdf59", 6);
       line(g, x - 64, 805, x + 64, 805, "#8cfff0", 16);
     }
@@ -969,6 +1018,7 @@ export function expedition(
       !web &&
       !twins &&
       !trade &&
+      !raid &&
       !carrying &&
       !done &&
       (!flash || flash < 0.3) &&
@@ -1077,7 +1127,9 @@ export function expedition(
       g,
       done
         ? "¡Victoria!"
-        : trade
+        : raid
+          ? raid.instruction(clock)
+          : trade
           ? trade.gate(clock) ? "Wait for the inspection gate" : trade.instruction()
           : twins && twins.count()
           ? twins.word().es
@@ -1097,7 +1149,9 @@ export function expedition(
     );
     label(
       g,
-      trade
+      raid
+        ? "Slide to aim  ·  Fire from a stop  ·  Dodge red"
+        : trade
         ? clock > 13 ? "Deliver before the stall closes" : "Follow the belts  ·  Keep clear of red cargo"
         : twins
         ? clock > 11 ? "Match before the mirrors shatter" : "Pause at a mirror to reveal it"
@@ -1134,11 +1188,13 @@ export function expedition(
         twins.arm(clock);
         tx = x;
         ty = y;
-      } else if (!active) act?.call(scene);
+      } else if (active && raid) raid.charge();
+      else if (!active) act?.call(scene);
     };
     scene.hint = () => {
       if (active && twins) twins.hint(clock);
       else if (active && trade) aim(trade.next(clock));
+      else if (active && raid) aim(raid.next(clock, x));
       else if (active) aim({
         x: needsLatch() ? latchX() : needsHoop() ? hoopX() : u,
         y: needsLatch() ? latchY() : needsHoop() ? hoopY : v,
@@ -1149,6 +1205,14 @@ export function expedition(
       if (!active) return solve?.call(scene);
       if (twins) return twins.next();
       if (trade) return trade.next(clock);
+      if (raid) {
+        const aim = raid.next(clock, x);
+        target.x = "guideX" in attack && typeof attack.guideX === "function"
+          ? attack.guideX(aim.x, x, y, phase)
+          : aim.x;
+        target.y = aim.y;
+        return target;
+      }
       target.x = needsLatch() ? latchX() : needsHoop() ? hoopX() : u;
       target.y = needsLatch() ? latchY() : needsHoop() ? hoopY : v;
       return target;
@@ -1180,6 +1244,8 @@ export function expedition(
         ...(twins ? { reflections: twins.count(), observing: twins.closed(clock), mirrorTime: clock, decoy } : {}),
         ...(trade ? { marketTime: clock, cargo: trade.cargo(), packed: trade.packed(),
           scanning: trade.scanned(), gated: trade.gate(clock), listening: trade.listening(clock) } : {}),
+        ...(raid && active ? { siegeTime: clock, orderWord: raid.word(), shells: raid.ammo(), targetPart: raid.stage(),
+          firing: raid.shot(), shutter: raid.shutter(clock) } : {}),
       }),
     });
   }
@@ -1189,7 +1255,7 @@ export function expedition(
     tick,
     paint,
     gain,
-    remember: twins?.remember ?? trade?.remember,
+    remember: twins?.remember ?? trade?.remember ?? raid?.remember,
     reset,
     active: () => active,
     fraction:()=>!active?0:(phase+1-life/Math.max(1,max))/(final?3:1),

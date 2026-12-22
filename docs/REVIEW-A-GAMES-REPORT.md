@@ -2177,3 +2177,17 @@ Twenty direct browser cases exercised wrong cargo and recovery, a three-phase wi
 Twenty seeded market runs cleared the ten towns in desktop and landscape. All 1,144 collection runs finished across 55 games and 572 levels. The standalone opened all 550 core stages in both browser engines and kept all 110 live sessions through rotation. The static audio check matched all 2,169 required recordings, and there were no source TypeScript diagnostics. Before-and-after captures cover the three final phases. Physical iPhone play and pronunciation listening remain open.
 
 The fresh Bandejas bot finished 36/36 with three hearts and no page errors. The static build passed with ALLOW_MISSING_VOICE=1.
+
+### Invasores · the Ram’s siege batteries
+
+The earlier Ram already had a tracking beam, crossing escorts and a plasma wall. Its weak points were shared gold contacts. The new fight starts with a named bunker from the sector’s completed repair words. The HUD and recorded order name the same bunker. A good repair loads a finite magazine and gives the ship a short departure window under cover. A wrong repair sparks, repeats the same order and leaves Spanish grades intact.
+
+Slide clear of the bunker and stop to launch a shell. The real trajectory must cross a weak point to do damage. Misses and closed shutters deflect the shell. The first phase fires back at a moving barrel. The second puts the pilot in a lower trench and requires breaking the escort shield, then hitting its engine. The last phase requires both emitters to fall before the central shutter can open. The earned relic widens the siege shell. The attacks use their existing warning and collision positions, and the guide dodges through the same painted plasma gaps. No new spoken lines.
+
+The first four proof runs lost ships during the escort or siege phase. A lower trench and a short guard window after loading give the pilot room to leave cover. The guide now anticipates the existing plasma gaps. Browser checks verified that an off-target shell consumes ammo and causes no hit, an aligned shell must travel before paying damage, and a shell stays live through rotation.
+
+Chromium and WebKit passed 20 direct finale cases across portrait and landscape, including a rejected repair, a hit and miss, rotation with a live shell, a knockout with fresh retry, and recorded reloads. The four audio checks matched the two spoken words to their visible HUD labels and checked that the recordings did not overlap. Another 100 landscape tests covered the native outposts. Twenty additional campaigns cleared all ten sectors in desktop and landscape, and eight stress runs completed the level-ten encounter. Before-and-after captures cover the three guardian phases.
+
+The clean full sweep cleared 1,144 runs across 55 games and 572 levels with full Spanish credit. The standalone opened all 550 core stages in both engines and kept 110 live sessions through rotation. The archive matched all 2,169 required clips, and TypeScript reported no source diagnostics. Physical iPhone play and pronunciation review remain open.
+
+The fresh Invasores bot finished 3/3 with three hearts and no page errors. The static build passed with ALLOW_MISSING_VOICE=1.
