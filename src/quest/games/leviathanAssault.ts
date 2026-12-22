@@ -1,7 +1,9 @@
 import { line, oval, ring, slab, type G } from "./field";
+import type { Pt } from "../engine";
 
 const windups = [1.54, 1.67, 1.77];
 const active = [1.45, 1.33, 1.46];
+const shelterRows = [516, 635, 710, 800, 874];
 const teal = "#49e6d2";
 const deep = "#183e60";
 const foam = "#dffff4";
@@ -21,13 +23,14 @@ function bubble(g: G, x: number, y: number, r: number, bright: string) {
 }
 
 export function leviathanAssault() {
-  let age = 0, turn = 0, warning = windups[0], safe = 2;
+  let age = 0, turn = 0, warning = windups[0], safe = 2, part = 0;
   function reset() {
-    age = turn = 0;
+    age = turn = part = 0;
     warning = windups[0];
     safe = 2;
   }
   function update(dt: number, x: number, _y: number, phase: number) {
+    part = phase;
     warning = windups[phase];
     if (age === 0) safe = Math.max(1, Math.min(4, Math.round((x - 106) / 102)));
     age += dt;
@@ -38,10 +41,10 @@ export function leviathanAssault() {
   }
   const wind = () => Math.min(1, age / warning);
 
-  function cast(g: G | null, x: number, y: number, phase: number) {
-    if (age >= warning + active[phase]) return false;
-    const fires = age >= warning;
-    const t = fires ? (age - warning) / active[phase] : 0;
+  function sample(g: G | null, x: number, y: number, phase: number, time: number, margin: number) {
+    if (time >= warning + active[phase]) return false;
+    const fires = time >= warning;
+    const t = fires ? (time - warning) / active[phase] : 0;
     const dir = turn % 2 ? -1 : 1;
     let hit = false;
     if (phase === 0) {
@@ -51,7 +54,7 @@ export function leviathanAssault() {
         const u = 360 + polarity * 302 * reflected(t);
         const v = bankY(row, t);
         const wall = 360 + polarity * 302;
-        if (fires && Math.hypot(x - u, y - v) < 38) hit = true;
+        if (fires && Math.hypot(x - u, y - v) < 38 + margin) hit = true;
         if (g) {
           line(g, 360, bankY(row, 0), wall, bankY(row, .535), "#ff989b7e", 4);
           line(g, wall, bankY(row, .535), 399, bankY(row, 1), "#ff989b60", 4);
@@ -72,7 +75,7 @@ export function leviathanAssault() {
           continue;
         }
         const r = 20 + 12 * t;
-        if (fires && Math.hypot(x - u, y - v) < r + 12) hit = true;
+        if (fires && Math.hypot(x - u, y - v) < r + 12 + margin) hit = true;
         if (g) bubble(g, u, v, r, fires ? danger : "#b384a9");
       }
     } else {
@@ -96,7 +99,7 @@ export function leviathanAssault() {
           if (!fires || z < 0 || z > 1) continue;
           const b = u + 15 * Math.sin(z * tau + lane);
           const v = 894 - 396 * z;
-          if (Math.hypot(x - b, y - v) < 39) hit = true;
+          if (Math.hypot(x - b, y - v) < 39 + margin) hit = true;
           if (g) {
             line(g, u, Math.min(894, v + 95), b, v, "#90ffe1b2", 26);
             bubble(g, b, v, 27, danger);
@@ -106,7 +109,48 @@ export function leviathanAssault() {
     }
     return hit;
   }
-  return { update, cast, wind, reset };
+  function cast(g: G | null, x: number, y: number, phase: number) {
+    return sample(g, x, y, phase, age, 0);
+  }
+
+  function dangerOnPath(fromX: number, fromY: number, toX: number, toY: number) {
+    const dx = toX - fromX, dy = toY - fromY;
+    const length = Math.hypot(dx, dy);
+    let risk = 0;
+    // Follow the same constant-speed walk used by the arena. A small margin
+    // covers the next input interval as well as the player at the destination.
+    for (let time = .04; time <= .72; time += .046) {
+      const step = Math.min(1, time * 660 / Math.max(.01, length));
+      if (sample(null, fromX + step * dx, fromY + step * dy, part, age + time, 11)) risk++;
+    }
+    return risk;
+  }
+
+  function shelter(x: number, y: number, target: Pt) {
+    if (age + .72 < warning || age >= warning + active[part]) return;
+    const goalX = target.x, goalY = target.y;
+    const risk = dangerOnPath(x, y, goalX, goalY);
+    if (!risk) return;
+    let best = 1100 * risk + Math.hypot(goalX - x, goalY - y) * .12;
+    function consider(toX: number, toY: number) {
+      const danger = dangerOnPath(x, y, toX, toY);
+      const cost = 1100 * danger + Math.hypot(toX - goalX, toY - goalY) +
+        Math.hypot(toX - x, toY - y) * .12;
+      if (cost < best) {
+        best = cost;
+        target.x = toX;
+        target.y = toY;
+      }
+    }
+    consider(x, y);
+    for (let lane = 0; lane < 6; lane++) {
+      const position = springLane(lane);
+      consider(position, Math.min(895, Math.max(490, goalY)));
+      for (const row of shelterRows) consider(position, row);
+    }
+  }
+
+  return { update, cast, wind, reset, shelter };
 }
 
 export function drawLeviathan(g: G, age: number, phase: number, hit: number, wind: number) {

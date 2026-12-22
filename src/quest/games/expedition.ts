@@ -2843,10 +2843,13 @@ export function expedition(
         const stop = swamp.next();
         if (stop) aim(stop);
       }
-      else if (active) aim({
-        x: needsLatch() ? latchX() : u,
-        y: needsLatch() ? latchY() : v,
-      });
+      else if (active) {
+        target.x = needsLatch() ? latchX() : u;
+        target.y = needsLatch() ? latchY() : v;
+        if (id === "burbujas" && "shelter" in attack && typeof attack.shelter === "function" && !retreat)
+          attack.shelter(x, y, target);
+        aim(target);
+      }
       else hint?.call(scene);
     };
     scene.solve = () => {

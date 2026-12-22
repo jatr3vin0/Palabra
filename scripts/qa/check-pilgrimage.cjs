@@ -453,6 +453,12 @@ assert(!leviathan.cast(null, 360, 585, 0), "bank line warns before the first bub
 leviathan.update(.14 + 1.45 * .5, 310, 710, 0);
 assert(leviathan.cast(null, 642, 618, 0), "the bubble reaches its marked wall");
 assert(!leviathan.cast(null, 642, 684, 0), "a route stays open between bank shots");
+const bankTarget = { x: 642, y: 618 };
+leviathan.shelter(642, 618, bankTarget);
+assert.notDeepEqual(bankTarget, { x: 642, y: 618 }, "the hint should leave the active bank line");
+const gapTarget = { x: 642, y: 684 };
+leviathan.shelter(642, 684, gapTarget);
+assert.deepEqual(gapTarget, { x: 642, y: 684 }, "the hint should preserve a clear route");
 leviathan.update(1.45 * .4, 310, 710, 0);
 assert(leviathan.cast(null, 456, 595, 0), "the same bubble returns from the wall");
 leviathan.reset();

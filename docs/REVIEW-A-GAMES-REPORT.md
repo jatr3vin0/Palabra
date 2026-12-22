@@ -2657,3 +2657,13 @@ All 20 focused campaigns and eight seeded finale attempts reached full Spanish p
 The 1,100-run collection sweep had one landscape loss in Burbujas level ten after full Spanish credit. Cumbres completed both core level-ten runs after the seal fix. All 44 extra Aventura runs passed. The Burbujas failure is tracked separately from the Sphinx fix.
 
 The fresh level-one bot finished 3/3 in 73 seconds with 3 hearts and zero page errors.
+
+### Burbujas · safer Leviathan approaches
+
+The Cumbres release sweep recorded one landscape loss with all 20 Spanish credits. Replays of that level showed the route guide leading the player through the bank-shot warning before it reached the highlighted target. The guide and the requested hint now evaluate the approach against the same moving bubble geometry as the collision test. They keep a clear route or select a nearby opening ahead of the cast. Manual movement, the projectile hitboxes, and all three attack phases retain their existing rules. No spoken lines changed.
+
+All sixteen seeded desktop and landscape replays cleared at full Spanish credit with two hearts. Fifteen of the sixteen equivalent runs before the change finished with one heart. The new fixture checks that the hint leaves an active bank line and preserves a clear gap. The previous bank, pressure ring and rising volley collision checks still pass.
+
+The follow-up passed all 1,100 core campaign runs and all 44 additional Aventura runs with full Spanish progress. Chromium and WebKit passed 280 native Burbujas checks. Before and after captures cover the ten openings and each Leviathan phase. There were no source TypeScript diagnostics. The standalone preview inventory matched all 2,169 required recordings.
+
+The fresh level-one bot finished 12/12 in 43 seconds with 3 hearts and no page errors.

@@ -494,3 +494,5 @@ El Ciempiés de Palabras has ten authored garden layouts. Oruga de la Culpa stay
 Justa del cielo has ten authored courses with distinct ledges, winds and skies. The Jinete de la Envidia finale keeps flap timing, screen wrap, lance height and hatching eggs. Recognize the called egg, land at the signal tower to bank armor, then capture the banner and counter from above after each dive. See the [Jinete finale review](REVIEW-A-GAMES-REPORT.md#justa-del-cielo--jinete-de-la-envidia).
 
 Cumbres de jade keeps the pyramid controls through Esfinge del Mérito. A named rune freezes the hunters and opens the broken seam. Earn and ride a real disc, then read the changing ward lanes and light three seals before jumping to the summit. See the [Sphinx finale review](REVIEW-A-GAMES-REPORT.md#cumbres-de-jade--esfinge-del-mérito).
+
+The Burbujas finale hint and route guide now check the player’s approach against the actual Leviathan bank shot, ring and upward volleys. A clear approach stays put. See the [Leviathan replay results](REVIEW-A-GAMES-REPORT.md#burbujas--safer-leviathan-approaches).
