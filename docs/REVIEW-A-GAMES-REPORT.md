@@ -2113,3 +2113,17 @@ The 40 focused campaigns cleared in desktop, portrait and landscape. Chromium an
 Chromium and WebKit each cleared seven direct finale checks. They verified that exposed radio static costs a heart, a high exit avoids it, a closed ferry rejects the delivery, audio onset and the silent timeout each open it, and an unprimed antenna cannot be damaged. All 16 Spanish credits were preserved. Both directional recordings started without overlapping another sampled clip. The standalone matched all 2,169 required recordings, opened the 550 core levels in each engine and retained all 110 rotation sessions.
 
 Eight landscape microphone callback scenarios retained their prior behavior, including after narration and after pause. The fresh bot finished 11/11 with three hearts in 71 seconds and reported no page errors.
+
+### Conecta · independent contacts and interrupted cables
+
+The earlier build continued a drag after pause or rotation. A finger that lost pointer capture could also keep its cable. Conecta now tracks the originating contact on every level. Levels one through five accept one wire contact. The two-finger bonus on levels six through ten still requires both wires to complete together.
+
+Losing one contact leaves the other wire controllable. Pause, rotation and leaving the screen end the active gestures while preserving the laid cable, bridge state, hearts and earned Spanish credit. A player can touch either loose end to continue. Late contact moves or releases do not add a tile or pick a house. The shared engine, cable widths, hazards, vocabulary, and completion rules retain their existing behavior. No new spoken lines.
+
+The standalone passed 16 Chromium contact scenarios in portrait and landscape. They covered independent capture loss, a one-contact cancellation, both wires interrupted mid-rotation, the early single-contact levels, correct credit, and the four-coin celebration. Chromium and WebKit passed 130 additional circuit interactions. The route model passed 1,344 layouts. Before-and-after screenshots cover the ten openings.
+
+All 1,144 regression runs reached their Spanish goals across 55 games and 572 levels. The standalone opened the 550 core levels in both engines and kept all 110 sessions through rotation. The archive check matched all 2,169 required recordings. There were no source TypeScript diagnostics. The static build used ALLOW_MISSING_VOICE=1.
+
+The voice trace found that a rail announcement could overwrite the queued Spanish word for the second selected cable. Wire cues now play in selection order on the same voice channel. Repeated requests for a wire supersede their pending duplicates, and requests expire when the town changes or the wire disappears. The six playback fixtures use archived recordings and deliberately queue a competing announcement during the first cue. Both browser engines played the cable words before the competing announcement without overlap. Pronunciation and physical iPhone input remain open.
+
+The fresh completion bot finished 28/28 with three hearts and no page errors.

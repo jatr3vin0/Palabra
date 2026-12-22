@@ -6,6 +6,7 @@ import { person, rr, type Look } from "../draw";
 import { stageIndex, tier, onSurge } from "./review";
 import { horizon } from "./horizons";
 import { circuitPlan } from "./circuitPlan";
+import { onInterrupt } from "./interrupt";
 
 const power = ["#ff705b", "#62ed98", "#65bfff", "#ffd253"];
 const warnings = [T.gridWarn0, T.gridWarn1, T.gridWarn2, T.gridWarn3];
@@ -272,13 +273,28 @@ export function townGrid(c: GameCtx, look: Look): Scene {
   const held = new Map<number, number>();
   let pointer = -1,
     twin = 0,
-    paired = false,
-    secondCall = -1,
-    callDelay = 0;
+    paired = false;
+  const cueVersion = new Uint32Array(8);
   let cancelled = false;
   function identify(e: PointerEvent) {
     pointer = e.pointerId;
     cancelled = e.type === "pointercancel";
+  }
+  function releaseContact(id: number) {
+    if (!held.delete(id)) return;
+    paired = false;
+    if (held.size) {
+      const other = held.values().next().value!;
+      live = connected(other) ? -1 : other;
+    }
+  }
+  function loseCapture(e: PointerEvent) {
+    releaseContact(e.pointerId);
+  }
+  function dropContacts() {
+    held.clear();
+    paired = false;
+    remoteJob = false;
   }
   const events = [
     "pointerdown",
@@ -286,8 +302,10 @@ export function townGrid(c: GameCtx, look: Look): Scene {
     "pointerup",
     "pointercancel",
   ] as const;
-  if (chapter >= 5)
-    for (const event of events) canvas?.addEventListener(event, identify, true);
+  for (const event of events) canvas?.addEventListener(event, identify, true);
+  canvas?.addEventListener("lostpointercapture", loseCapture, true);
+  const offInput = canvas ? onInterrupt(dropContacts) : undefined;
+  if (canvas) window.addEventListener("resize", dropContacts);
   let transfers = 0,
     train = -1,
     previousStop = -1,
@@ -300,9 +318,7 @@ export function townGrid(c: GameCtx, look: Look): Scene {
     transfers = slide = 0;
     train = previousStop = -1;
     reveal = 0;
-    held.clear();
-    paired = false;
-    secondCall = -1;
+    dropContacts();
     board++;
     const finale = chapter === 9 && c.goal - c.progress === 8;
     lines = finale ? 8 : 4;
@@ -714,7 +730,7 @@ export function townGrid(c: GameCtx, look: Look): Scene {
       c.say(T.gridBlue);
       return;
     }
-    if (armed && i !== lamp && !held.size) {
+    if (armed && i !== lamp && (chapter < 5 || !held.size)) {
       snapBridge(i, j);
       return;
     }
@@ -811,6 +827,17 @@ export function townGrid(c: GameCtx, look: Look): Scene {
     }
     if (ends[j] === i + lines) energize(i, j);
   }
+  function speakWire(i: number) {
+    const town = board;
+    const order = ++cueVersion[i];
+    // The two cable cues have to survive any train or storm announcements
+    // made while the first recording is still playing.
+    (c.say as (text: string, played: () => void, valid: () => boolean) => void)(
+      words[i].es,
+      () => {},
+      () => !c.over && board === town && cueVersion[i] === order && paths[i].length > 0,
+    );
+  }
   function begin(j: number) {
     if (j < 0 || wait > 0 || c.over) return;
     if (
@@ -846,7 +873,7 @@ export function townGrid(c: GameCtx, look: Look): Scene {
       }
 
       if (live === i && paths[i].length === 1) {
-        c.say(words[i].es);
+        speakWire(i);
         return;
       }
       if (live >= 0 && live !== i) {
@@ -891,10 +918,7 @@ export function townGrid(c: GameCtx, look: Look): Scene {
       }
       live = i;
       place(i, j);
-      if (held.size) {
-        secondCall = i;
-        callDelay = 0.85;
-      } else c.say(words[i].es);
+      speakWire(i);
     } else if (live < 0 && locked(j)) {
       const h = zone[j];
       c.say(words[h].es);
@@ -977,10 +1001,6 @@ export function townGrid(c: GameCtx, look: Look): Scene {
     safe = Math.max(0, safe - dt);
     heat = Math.max(0, heat - dt * 1.15);
     noticeTime -= dt;
-    if (secondCall >= 0 && (callDelay -= dt) <= 0) {
-      c.say(words[secondCall].es);
-      secondCall = -1;
-    }
     if ((freeze -= dt) > 0) return;
     race(dt);
     if (!duel && rank > 0 && !repair && bridge < 0 && (rail -= dt) <= 0) {
@@ -1732,6 +1752,9 @@ export function townGrid(c: GameCtx, look: Look): Scene {
     update,
     draw,
     down(p) {
+      if (held.size >= (chapter < 5 ? 1 : 2) || held.has(pointer)) return;
+      const j = cell(p);
+      if (held.size && (j < 0 || ends[j] < 0 || ends[j] >= lines)) return;
       remoteJob = false;
       if (
         p.y >= 905 &&
@@ -1750,6 +1773,7 @@ export function townGrid(c: GameCtx, look: Look): Scene {
       }
       if (
         board === 1 &&
+        !held.size &&
         !claimed &&
         !count &&
         !cut &&
@@ -1761,50 +1785,51 @@ export function townGrid(c: GameCtx, look: Look): Scene {
         challenge();
         return;
       }
-      if (held.size >= 2) return;
-      const j = cell(p);
-      if (held.size) {
-        if (j < 0 || ends[j] < 0 || ends[j] >= lines) return;
-        live = -1;
-      }
-      begin(j);
-      if (remoteJob) return;
-      if (pointer >= 0 && live >= 0) {
+      const previous = live;
+      if (held.size) live = -1;
+      // Both cables can end on the same bridge tile. Keep the selected
+      // deck when its tip is there, and otherwise allow either cable to resume.
+      const resume =
+        !held.size && j >= 0 && ends[j] < 0 && (live < 0 || tip(live) !== j)
+          ? paths.findIndex(
+              (path, i) => path.length > 1 && last(path) === j && !connected(i),
+            )
+          : -1;
+      if (resume >= 0) live = resume;
+      else begin(j);
+      if (pointer < 0) return;
+      if (live >= 0 && !remoteJob) {
         held.set(pointer, live);
         if (held.size === 2)
           paired = Array.from(held.values()).every((k) => !paid[k]);
-      }
+      } else if (held.size) live = previous;
     },
     move(p) {
       if (remoteJob) return;
-      if (held.size) {
-        const id = held.get(pointer);
-        if (id === undefined || connected(id) || !paths[id].length) return;
+      const id = held.get(pointer);
+      if (id !== undefined && !connected(id) && paths[id].length) {
         live = id;
         drag(cell(p));
-      } else if (c.ptr.down) drag(cell(p));
+      } else if (pointer < 0 && c.ptr.down) drag(cell(p));
     },
     up(p) {
       if (remoteJob) {
         remoteJob = false;
         return;
       }
-      if (held.size) {
-        const id = held.get(pointer);
-        if (id === undefined) return;
+      const id = held.get(pointer);
+      if (id !== undefined) {
         live = connected(id) || !paths[id].length ? -1 : id;
         if (!cancelled) trace(cell(p));
-        held.delete(pointer);
-        paired = false;
-        if (held.size) {
-          const other = held.values().next().value!;
-          live = connected(other) ? -1 : other;
-        }
-      } else if (!cancelled) trace(cell(p));
+        releaseContact(pointer);
+      } else if (pointer < 0 && !cancelled) trace(cell(p));
     },
     destroy() {
       for (const event of events)
         canvas?.removeEventListener(event, identify, true);
+      canvas?.removeEventListener("lostpointercapture", loseCapture, true);
+      if (canvas) window.removeEventListener("resize", dropContacts);
+      offInput?.();
     },
     hint() {
       accurate = false;
