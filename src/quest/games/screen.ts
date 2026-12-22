@@ -6,12 +6,23 @@ type G = CanvasRenderingContext2D;
 // from the board so a wider letter key never stretches its letter.
 export function drawingSurface(g: G) {
   const bound = new Map<PropertyKey, unknown>();
-  const proportions: number[] = [];
+  const transforms: number[] = [];
+  let a = 1, b = 0, c = 0, d = 1, e = 0, f = 0;
+  let depth = 0;
   let cached = NaN;
+  function readTransform() {
+    const matrix = g.getTransform();
+    a = matrix.a;
+    b = matrix.b;
+    c = matrix.c;
+    d = matrix.d;
+    e = matrix.e;
+    f = matrix.f;
+    cached = NaN;
+  }
   function proportion() {
     if (!Number.isNaN(cached)) return cached;
-    const m = g.getTransform();
-    cached = Math.hypot(m.a, m.c) / Math.max(0.0001, Math.hypot(m.b, m.d));
+    cached = Math.hypot(a, c) / Math.max(0.0001, Math.hypot(b, d));
     return cached;
   }
   function text(method: "strokeText" | "fillText", t: string, x: number, y: number, max?: number) {
@@ -30,20 +41,19 @@ export function drawingSurface(g: G) {
     g.restore();
   }
   function image(...args: Parameters<G["drawImage"]>) {
-    const a = args as unknown as [CanvasImageSource, number, number, number, number];
-    if ((args.length as number) === 5 && a[3] < 410) {
+    const stamp = args as unknown as [CanvasImageSource, number, number, number, number];
+    if ((args.length as number) === 5 && stamp[3] < 410) {
       const q = proportion();
       if (q > 1.1 || q < 0.92) {
-        const m = g.getTransform(),
-          x = a[1] + a[3] / 2,
-          y = a[2] + a[4] / 2;
-        const f = q > 1 ? Math.min(1.32, Math.sqrt(q)) : Math.max(0.83, q);
+        const x = stamp[1] + stamp[3] / 2,
+          y = stamp[2] + stamp[4] / 2;
+        const fit = q > 1 ? Math.min(1.32, Math.sqrt(q)) : Math.max(0.83, q);
         g.save();
         g.setTransform(
-          (m.a * f) / q, m.b * f, (m.c * f) / q, m.d * f,
-          m.e + m.a * x + m.c * y, m.f + m.b * x + m.d * y,
+          (a * fit) / q, b * fit, (c * fit) / q, d * fit,
+          e + a * x + c * y, f + b * x + d * y,
         );
-        g.drawImage(a[0], -a[3] / 2, -a[4] / 2, a[3], a[4]);
+        g.drawImage(stamp[0], -stamp[3] / 2, -stamp[4] / 2, stamp[3], stamp[4]);
         g.restore();
         return;
       }
@@ -59,17 +69,56 @@ export function drawingSurface(g: G) {
   // Both passes of an outlined label must have exactly the same anchor and scale.
   const fill = text.bind(null, "fillText");
   const stroke = text.bind(null, "strokeText");
+  // Reuse storage at each drawing stack depth. Native canvas state still
+  // owns clipping, styles and the transform applied to the actual pixels.
   function save() {
-    proportions.push(cached);
     g.save();
+    transforms[depth++] = a;
+    transforms[depth++] = b;
+    transforms[depth++] = c;
+    transforms[depth++] = d;
+    transforms[depth++] = e;
+    transforms[depth++] = f;
+    transforms[depth++] = cached;
   }
   function restore() {
     g.restore();
-    cached = proportions.pop() ?? NaN;
+    if (!depth) {
+      readTransform();
+      return;
+    }
+    cached = transforms[--depth];
+    f = transforms[--depth];
+    e = transforms[--depth];
+    d = transforms[--depth];
+    c = transforms[--depth];
+    b = transforms[--depth];
+    a = transforms[--depth];
   }
   function scale(x: number, y: number) {
-    cached = NaN;
     g.scale(x, y);
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return;
+    a *= x;
+    b *= x;
+    c *= y;
+    d *= y;
+    cached = NaN;
+  }
+  function translate(x: number, y: number) {
+    g.translate(x, y);
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return;
+    e += a * x + c * y;
+    f += b * x + d * y;
+  }
+  function rotate(angle: number) {
+    g.rotate(angle);
+    if (!Number.isFinite(angle)) return;
+    const cosine = Math.cos(angle), sine = Math.sin(angle);
+    const leftX = a * cosine + c * sine, leftY = b * cosine + d * sine;
+    c = c * cosine - a * sine;
+    d = d * cosine - b * sine;
+    a = leftX;
+    b = leftY;
   }
   // Correct labels and sprite stamps. Paths, platforms and hit regions
   // share the same projection, including when a game has its own scrolling camera.
@@ -82,17 +131,18 @@ export function drawingSurface(g: G) {
       if (k === "save") return save;
       if (k === "restore") return restore;
       if (k === "scale") return scale;
+      if (k === "translate") return translate;
+      if (k === "rotate") return rotate;
       if (bound.has(k)) return bound.get(k);
       const v = Reflect.get(target, k, target);
       if (typeof v !== "function") return v;
-      // Rotation preserves both row lengths used for the proportions.
-      // Translation also leaves them unchanged.
       const method = k === "transform" ||
         k === "resetTransform" || k === "setTransform" || k === "reset"
         ? (...args: unknown[]) => {
-            cached = NaN;
-            if (k === "reset") proportions.length = 0;
-            return Reflect.apply(v, target, args);
+            const result = Reflect.apply(v, target, args);
+            if (k === "reset") depth = 0;
+            readTransform();
+            return result;
           }
         : v.bind(target);
       bound.set(k, method);
@@ -102,9 +152,8 @@ export function drawingSurface(g: G) {
   });
   return {
     frame() {
-      cached = NaN;
-      proportions.length = 0;
-      proportion();
+      depth = 0;
+      readTransform();
       return view;
     },
   };
