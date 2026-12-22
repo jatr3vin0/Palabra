@@ -3017,3 +3017,13 @@ The shared card, word chip and scenery drawing reuses its gradients. Carriles re
 Phone-sized landscape WebKit went from 15,204 gradient creations to zero in the warmed-up sample of 12 paints in each of the 550 standard stages. The same sampler recorded zero in the opening and closing phases of all 55 final encounters. The counter covers native gradient creation. There are still other allocations and transform reads in the frame loop.
 
 The rendered paint comparison covered moving and rotated cards, highlighted pictures, word chips and four scenery themes in Chromium and WebKit. No channel differed by more than two levels out of 255. The before-and-after archive contains 110 full playfield captures across all 55 games. All 1,144 regression campaigns passed at full credit across 572 distinct stage entries, and all 110 rotation checks preserved their active game session. The portable preview still contains the 2,169 checked arcade recordings.
+
+### Regular guardian attack warnings
+
+Regular guardian warnings now trace the upcoming volley through the arena. Dashed amber arrows show which way it will travel, including sweeps, crossings and curves. Live shots leave a short wake along the same path. Both use the existing hitbox calculation. The Bloques level-seven Mantis already shows the width and direction of its blade sweep through its own warning.
+
+The model checked all 150 regular guardian profiles over two consecutive volleys. Every sampled warning point belonged to the following attack, and the warning itself was safe to cross. A comparison with the previous build matched 2,613,600 hit-test queries across 550 stage entries and 660 boss phases. The test also compared the warning clocks before and after resets.
+
+Chromium desktop and phone-sized WebKit in portrait and landscape each displayed all 495 regular guardian visits. Each profile showed the new paths in 494 visits and verified the bespoke Mantis case separately. The landscape before-and-after archive contains one guardian frame per game in each build. The added warning uses a reused trajectory buffer and solid strokes. No new spoken lines.
+
+The exact preview build passed all 1,144 regression campaigns across 572 stage entries with full Spanish credit. The warmed-up paint probe saw zero gradient creations across 165 regular guardian samples on levels 1, 5 and 9. The 2,169 checked Spanish clips in the standalone archive match the build.

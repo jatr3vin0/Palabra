@@ -528,3 +528,5 @@ The shared ¡Agáchate! recording now has enough signal to hear during the Selva
 The mobile canvas now reuses its transform state for sprite, ring and label placement. The landscape audit measured 91% fewer native transform reads across all 550 standard stages. Current before-and-after projections matched in both test browsers. See the [mobile drawing and playback audit](REVIEW-A-GAMES-REPORT.md#mobile-drawing-and-follow-up-playback) for coverage and remaining device and performance checks.
 
 The warmed-up landscape audit recorded zero native gradient creations across all 550 standard stages and the opening and closing phases of all 55 final encounters. Moving word cards, road scenery and lantern light keep their existing appearance. See the [arcade drawing follow-up](REVIEW-A-GAMES-REPORT.md#arcade-drawing-follow-up).
+
+Regular guardian fights now telegraph moving volleys with arrows along the actual shot paths. Once a shot is live, its wake shows its direction. See the [regular guardian attack review](REVIEW-A-GAMES-REPORT.md#regular-guardian-attack-warnings) for the desktop and phone-sized browser checks.

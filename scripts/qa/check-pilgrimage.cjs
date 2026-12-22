@@ -3,7 +3,7 @@ const path = require("node:path"),
   fs = require("node:fs"),
   assert = require("node:assert/strict");
 const ts = require("typescript");
-const modules = { "./field": {} };
+const modules = { "./field": { line() {}, oval() {}, ring() {} } };
 function compile(file) {
   const src = fs.readFileSync(
     path.resolve("src/quest/games", file + ".ts"),
@@ -83,6 +83,7 @@ const powers = new Set(),
   reg = new Set(),
   regularOutlines = new Set(),
   regularAttacks = new Set(),
+  regularWarnings = new Set(),
   finalNames = new Set(),
   finalSilhouettes = new Set(),
   finalAreas = new Set(),
@@ -91,6 +92,41 @@ const powers = new Set(),
   finalAttacks = [new Set(), new Set(), new Set()],
   powerMechanics = new Set(),
   places = new Set();
+function checkRegularWarning(definition) {
+  const live = assault(definition);
+  // Capture the projected trajectory without waiting on a real display.
+  const points = [];
+  const g = {
+    globalAlpha: 1,
+    save() {},
+    restore() {},
+    beginPath() {},
+    moveTo(x, y) { points.push([x, y]); },
+    lineTo(x, y) { points.push([x, y]); },
+    stroke() {},
+  };
+  for (let volley = 0; volley < 2; volley++) {
+    points.length = 0;
+    assert.equal(live.cast(g, 360, 700, 0), false,
+      definition.boss + " must give a safe warning");
+    assert.ok(points.length >= 24, definition.boss + " must trace its paths");
+    for (const [x, y] of points) {
+      assert.ok(Number.isFinite(x) && Number.isFinite(y), definition.boss);
+      assert.equal(live.cast(null, x, y, 0), false);
+    }
+    const seen = new Set();
+    let fired = false;
+    for (let frame = 0; frame < 260; frame++) {
+      live.update(1 / 60, 510, 777, 0);
+      if (live.wind() === 1) fired = true;
+      else if (fired) break;
+      for (const point of points) {
+        if (!seen.has(point) && live.cast(null, point[0], point[1], 0)) seen.add(point);
+      }
+    }
+    assert.equal(seen.size, points.length, definition.boss + " must cross its warning paths");
+  }
+}
 function attackSample(definition, phase) {
   const live = assault(definition);
   const samples = [];
@@ -144,6 +180,10 @@ for (const id of Object.keys(chapters)) {
     powers.add(a.power);
     powerMechanics.add([guide.trait, guide.trigger, a.gift].join("/"));
     if (i < 10) {
+      if (!regularWarnings.has(a.slot) && !(id === "bloques" && a.slot === 24)) {
+        checkRegularWarning(a);
+        regularWarnings.add(a.slot);
+      }
       if (!reg.has(a.boss)) {
         regularOutlines.add(outline(a).join(","));
         regularAttacks.add(attackSample(a, 0));
@@ -213,6 +253,7 @@ assert.deepEqual(
 );
 assert.equal(regularOutlines.size, 150);
 assert.equal(regularAttacks.size, 150);
+assert.equal(regularWarnings.size, 150);
 assert.equal(finalAreas.size, 10);
 assert.equal(finalGifts.size, 10);
 assert.equal(finalPairings.size, 55);
