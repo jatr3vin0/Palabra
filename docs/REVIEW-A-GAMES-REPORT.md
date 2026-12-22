@@ -2285,3 +2285,17 @@ Chromium and WebKit passed 40 focused checks in portrait and landscape. Twenty e
 The collection cleared 1,144 runs across 55 games and 572 levels. Both engines opened all 550 core stages and preserved 110 live sessions through rotation. The standalone matched all 2,169 required recordings. The static build passed with ALLOW_MISSING_VOICE=1 and the source TypeScript filter had no entries.
 
 The fresh Piedras bot finished 3/3 with three hearts and no page errors in 54 seconds.
+
+### Escalada · the Goat’s summit
+
+The native hill keeps its moving ledges, calibrated jumps, tool checks, and summit braking. The old Cabra del Vértigo used free contact with three groups of markers. The new fight keeps automatic jumps and midair steering. Passing through a ledge on ascent does not land. Catch the surface while descending. The first ridge includes moving and fragile ledges, and the named tool saves the high checkpoint.
+
+A stronger spring bounce is required for the second and third high gaps. The crosswind moves the player during flight. A visible amber shaft precedes a falling rock that can physically hit the climber. The final crest closes during the first approach and reopens after another spring bounce. Returning from a fall preserves the named checkpoint and the lesson grades. A wrong tool repeats the same Spanish word. The earned relic widens the landing range. No new spoken lines.
+
+Browser checks cover a one-way landing, automatic rebound, keyboard and touch steering, a wrong tool, spring height, high checkpoint recovery, a rockfall hit, the closed crest, rotation while airborne and knockout with Retry. Four audio checks compare the live sound files and confirm successive calls do not overlap. Before-and-after captures cover all three phases. Physical iPhone testing and pronunciation listening remain open.
+
+Chromium and WebKit passed 40 direct checks. Twenty runs covered all ten Escalada stages, and eight extra finales waited out the closed crest and used at least two spring contacts before a winning landing. The landscape WebKit sample stayed at or below 19 ms across 90 frame intervals. The 24 sampled paints created zero linear or radial gradients.
+
+The collection cleared 1,144 runs across 55 games and 572 levels. Both engines opened all 550 core levels and kept 110 live sessions through rotation. The standalone matched all 2,169 required recordings. The static build passed with ALLOW_MISSING_VOICE=1 and TypeScript reported no source diagnostics.
+
+The fresh Escalada bot finished 3/3 with three hearts and no page errors in 45 seconds.

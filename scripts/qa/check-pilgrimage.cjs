@@ -753,3 +753,14 @@ assert.equal(toadTongue(2.2), 1, "amber warning precedes the physical tongue");
 assert.equal(toadTongue(3.2), 2);
 assert.equal(toadTongue(4.12), 0);
 console.log("PASS Piedras moving throat, landing windows and tongue warning");
+
+const { goatRidge, goatTop, goatWarning } = compile("goatSummit");
+assert.notEqual(goatRidge(2, 4, 0, 0), goatRidge(2, 4, 0, 1));
+assert.equal(goatTop(2.5), true);
+assert.equal(goatTop(2.8), false);
+assert.equal(goatTop(3.7), true);
+assert.equal(goatWarning(.8), 0);
+assert.equal(goatWarning(1.1), 1);
+assert.equal(goatWarning(2.1), 2);
+assert.equal(goatWarning(3.2), 0);
+console.log("PASS Escalada moving crest, closed window, and telegraphed rockfall");

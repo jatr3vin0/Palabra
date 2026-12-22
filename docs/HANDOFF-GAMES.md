@@ -214,7 +214,7 @@ The transferred games aventura, carrera, deletrea, frases, parejas, conecta, ban
 | laberinto | bot-pass | 30 layouts and guard recovery · Level 10 adds a patrol, timed portcullises and a prisoner escort |
 | simon | bot-pass | Conductor timing and shield recovery · Level 10 adds forward echo, reverse echo and a two-contact chord |
 | piedras | bot-pass | Gust forecast and checkpoint retry · Level 10 uses real charge jumps, a tongue sweep and a moving throat |
-| escalada | bot-pass | 3/3 in 45s · Summit braking, moving flight rings, early vortex warning and recovery across ten levels |
+| escalada | bot-pass | Summit braking and moving flight rings · Level 10 keeps automatic bounces and adds a high spring gap and rockfall |
 | carriles | bot-pass | 3/3 in 73s · Beam balance, close calls and same-fork retries |
 | invasores | bot-pass | Ten sectors with distinct fleets, cover and repair powers · three attacks for the Ram of Unbelief · see the [review report](REVIEW-A-GAMES-REPORT.md#invasores-de-palabras--ten-sectors-and-the-ram-of-unbelief--21-december) |
 | honda | bot-pass | Ten terraces, fifty structures, local favors and a three-part Colossus · see the [review report](REVIEW-A-GAMES-REPORT.md#la-honda-de-david--ten-terraces-and-the-colossus-of-pride--21-december) |

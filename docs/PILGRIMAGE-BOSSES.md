@@ -37,7 +37,7 @@ Ordena el Mercado | Puestos de Vanidad | Mercader de Almas | Dispatch the called
 Simón Dice | Órgano de la Vigilia | Director del Silencio | Echo a two-note Spanish phrase → Play three notes in reverse → Sound a two-note chord and separate closer | Longer echo window
 Arma la Frase | Torre del Mensajero | Lengua de Confusión | Connect three relay posts → Carry the order to the radio-cleared ferry → Prime the ground relay and hold at the antenna | Pass the middle then pause
 Las Piedras del Pantano | Islas del Cieno | Sapo de la Pereza | Charge and land on the named stone → Use moving and spring stones around the tongue → Jump from the saved stone into the open throat | Wider landing window
-Sube la Colina | Riscos de Dificultad | Cabra del Vértigo | Climb the gold steps → Break the shell, catch both halves → Get under the ledge to leap |  Climb two ledges without dropping
+Sube la Colina | Riscos de Dificultad | Cabra del Vértigo | Bounce onto the named tool → Use the spring to cross a high gap in the wind → Dodge rockfall and land on the open crest | Wider ledges
 Corre por el Carril | Calzada de los Atajos | Corredor de la Prisa | Change lanes to catch gold → Climb the gold steps → Change lanes to catch gold |  Change lanes and stay low
 Invasores de Palabras | Baluarte de la Fe | Ariete de Incredulidad | Repair the called bunker and hit the moving barrel → Break the escort and then its engine → Disable both emitters and fire through the core shutter |  Fire from a stop
 La Honda de David | Cantera de Humillación | Coloso de Soberbia | Intercept the rebound → Stay on the seal to charge → Line up below the shield to fire |  Pull down then swing up

@@ -531,6 +531,8 @@ Level ten keeps separate worker and crate positions. Push the named crate into t
 
 ## Sube la Colina · `escalada`
 
+Level ten keeps automatic bounces and one-way ledges. Land on the tool named in Spanish, keep the high checkpoint, and use a spring to clear the summit gap. The final route adds crosswind, falling rocks and a crest that opens and closes.
+
 | Batch | Item | Initial finding | Current behavior and limits |
 | --- | --- | --- | --- |
 | 320 | 1 | Partial | Visible edge strips show the direction and entry flash. Crossing left brings you back right and vice versa. Early crossings call the direction. Three crossings at increasing heights earn a coin. |
