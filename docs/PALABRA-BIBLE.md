@@ -536,3 +536,5 @@ Carriles and Cápsulas now give Spanish obstacle warnings on approach. The narra
 The starter words pan and uva use clearer recordings of the same vocabulary. Both play at normal and slow speed in the desktop and phone-sized browser checks. See the [starter vocabulary pronunciation review](REVIEW-A-GAMES-REPORT.md#starter-vocabulary-pronunciation) for transcription evidence and pending listening checks.
 
 The input and reward audits now cover all 55 arcade games and all 32 physical Aventura maps. The browser checks exercise damage, retry, language correction, the visible reward and the three-match coin bonus. See the [independent input and reward regression](REVIEW-A-GAMES-REPORT.md#independent-input-recovery-and-reward-regression) for test scope.
+
+Restarting an arcade game now stops a backup voice clip owned by the departing session. The new game can speak through Web Audio or the backup player. See the [arcade restart voice review](REVIEW-A-GAMES-REPORT.md#arcade-voice-during-restarts).

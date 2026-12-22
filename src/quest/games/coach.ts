@@ -1,5 +1,5 @@
 import { parts } from "./choir";
-import { speakSpanish } from "~/lib/voice";
+import { cancelSpanish, speakSpanish } from "~/lib/voice";
 import { S } from "../store";
 import { T } from "../spoken";
 import {startRun} from "./caravan";
@@ -319,7 +319,10 @@ export function guided<S extends PanelScene>(
   let recovery = 0,
     milestone = 0;
   const radio = gameRadio(
-    (text, ended) => speakSpanish(text, { slow: S().slow }, ended),
+    (text, ended) => {
+      speakSpanish(text, { slow: S().slow }, ended);
+      return () => cancelSpanish(ended);
+    },
     id === "gemas",
     id === "burbujas" ? T.jumpAgain : undefined,
     id === "frases" ? c : undefined,

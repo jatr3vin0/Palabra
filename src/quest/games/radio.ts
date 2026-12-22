@@ -85,7 +85,7 @@ export function timedCue(c: GameCtx, text: string, secondsUntilHazard: () => num
     undefined, undefined, ignoreCue);
 }
 export function gameRadio(
-  fallback: (text: string, ended: () => void) => void,
+  fallback: (text: string, ended: () => void) => void | (() => void),
   crystalChains = false,
   whisperLine?: string,
   owner?: GameCtx,
@@ -94,6 +94,7 @@ export function gameRadio(
     playing: Request | undefined,
     next: Request | undefined;
   let source: AudioBufferSourceNode | undefined;
+  let cancelFallback: void | (() => void);
   if (owner) ownedRadios.set(owner, () => live && !!playing);
   // A delivery reward must survive a new target replacing a pending hint.
   const rewards: Request[] = [];
@@ -106,6 +107,7 @@ export function gameRadio(
     if (!live || playing !== r) return;
     source?.disconnect();
     source = undefined;
+    cancelFallback = undefined;
     playing = undefined;
     const waiting = next?.target || !rewards.length ? next : rewards.shift();
     if (waiting === next) next = undefined;
@@ -167,7 +169,8 @@ export function gameRadio(
           if (r.unavailable) r.unavailable();
           else {
             // A device voice or fallback clip still owns this lane until it ends.
-            fallback(r.text, () => done(r));
+            const cancel = fallback(r.text, () => done(r));
+            if (playing === r) cancelFallback = cancel;
             return;
           }
         }
@@ -216,6 +219,8 @@ export function gameRadio(
     live = false;
     if (owner) ownedRadios.delete(owner);
     clearPending();
+    cancelFallback?.();
+    cancelFallback = undefined;
     if (source) {
       source.onended = null;
       source.stop();

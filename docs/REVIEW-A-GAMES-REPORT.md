@@ -3051,3 +3051,9 @@ The standalone archive matched all 2,169 required recordings. Desktop Chromium a
 All 55 games and 572 stage entries passed a random keyboard and pointer run and a separate landscape WebKit run. The random run sent short bursts of input and cancellations through the browser listeners. The recovery run used a browser tap, controlled damage and grading, a repeated word, guided credit, defeat and quick retry. It also confirmed that retries reopened the same physical map on Aventura's extended route.
 
 A new canvas audit checked loss and recovery in Chromium desktop and landscape WebKit. Each of its 1,144 stage runs checked the heart debit, the Spanish word and English correction, the expanding impact ring, the positive ring and the reward star. It verified the coin and on-screen label in 980 three-match streak cases where the vocabulary goal allowed the full check. The test uses controlled grading calls and real canvas drawing. Device controls, live speech recognition and the feel of the effects still need hands-on testing. No game code, assets or spoken text changed.
+
+### Arcade voice during restarts
+
+If Web Audio decoding fails, the game can play the recording through the shared backup voice player. The restart audit reproduced a departing game's backup clip continuing into a fresh session. Closing the game's radio now cancels its own backup request. Speech waiting for a different owner can still proceed.
+
+The browser check forces a real recording to use the backup player, waits for playback to begin, starts a fresh game and verifies that the old recording stops immediately. It also checks that the new recording plays through either Web Audio or the backup player. No new spoken text or recordings. Physical iPhone listening and live microphone recognition remain open.

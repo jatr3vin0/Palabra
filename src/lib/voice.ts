@@ -784,6 +784,20 @@ export function stopSpeaking(): void {
   fireSpeechEnd();
 }
 
+/** Cancel one owner's fallback while keeping other queued speech intact. */
+export function cancelSpanish(onEnd: () => void): void {
+  if (clipQueued?.onEnd === onEnd) {
+    clipQueued = null;
+    onEnd();
+    return;
+  }
+  if (speechEndCb !== onEnd) return;
+  const waiting = clipQueued;
+  clipQueued = null;
+  stopSpeaking();
+  if (waiting) speakSpanish(waiting.text, waiting.opts, waiting.onEnd ?? undefined);
+}
+
 /**
  * Speak Spanish with a per-character voice. DEVICE-VOICE ONLY (owner P0,
  * 2026-11-12): every line is exactly ONE speechSynthesis.speak, instant — no
