@@ -1,7 +1,7 @@
 import type { GameCtx, Session } from "../engine";
 
 // Changing orientation, pausing or switching pages can swallow input releases.
-export function onInterrupt(reset: () => void) {
+export function onInterrupt(reset: () => void, onBlur = reset) {
   if (typeof window === "undefined") return () => {};
   let wide = window.innerWidth > window.innerHeight;
   function resize() {
@@ -11,12 +11,12 @@ export function onInterrupt(reset: () => void) {
     wide = next;
     reset();
   }
-  window.addEventListener("blur", reset);
+  window.addEventListener("blur", onBlur);
   window.addEventListener("resize", resize);
   window.addEventListener("palabra:pause", reset);
   document.addEventListener("visibilitychange", reset);
   return () => {
-    window.removeEventListener("blur", reset);
+    window.removeEventListener("blur", onBlur);
     window.removeEventListener("resize", resize);
     window.removeEventListener("palabra:pause", reset);
     document.removeEventListener("visibilitychange", reset);

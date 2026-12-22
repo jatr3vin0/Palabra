@@ -3133,3 +3133,15 @@ The fire hunter leaves a dodge window after a complete fuego call. If the radio 
 Chromium and WebKit played the initial roller call at normal and slow speech speeds with no overlapping narration. Both also dropped a recording whose decode was deliberately held until the throw had expired. The Barriles input checks covered 160 runs across ten levels and two engines using the desktop, touch and thumb control paths. A second campaign seed cleared all 20 desktop and landscape cases with full Spanish credit. The existing ¡Ahí va! and ¡Hoyo! recordings remain in use. Four new takes were screened and none passed the transcription gate. Physical phone and native-speaker listening remain open.
 
 The exact release passed all 1,144 collection campaigns at full Spanish credit. The source diagnostic filter was empty and the standalone audit matched all 2,169 required recordings.
+
+### Frases · microphone permission and recovery
+
+A browser permission prompt could take focus, abort capture, and spend the player's order time. Frases now holds the order during the pending browser response, with the existing nine-second timeout. The order clock resumes when listening starts. The game still releases the microphone on rotation, an explicit pause, a visibility change, or focus loss during active listening. Permission results from a canceled request cannot load a crate or grade an order.
+
+The local HTTP preview now gives immediate crate instructions when the microphone needs a secure origin. Actual taps on that preview in both browser engines produced no capture attempt and loaded the first correct crate with lives and Spanish progress intact. The permission-prompt regression failed on the previous standalone build in both browsers.
+
+No spoken lines changed. The static release passed all 1,144 automated campaigns across 55 games and 572 stages at full Spanish credit. The source diagnostic filter was empty, and the standalone archive matched all 2,169 required recordings.
+
+The two-contact regression also exercised Flipper and Meteoros at all ten levels in both browser engines and both layouts. Trusted Chromium contacts covered Conecta and the Accuser, Leviatán, Desesperación and Mecha finales. The Mecha test initially pressed a key before resize callbacks settled. The test now waits for rotation to finish and passed three back-to-back repetitions in each layout.
+
+The microphone regressions passed all ten levels in Chromium and WebKit, in portrait and landscape. Ten additional cases exercised the downloadable preview. The test covers consent delay, denial, timeout, canceled callbacks, rotation, and manual crates. These are browser and simulated recognition results. Live microphone capture and recognition on a physical iPhone remain open.

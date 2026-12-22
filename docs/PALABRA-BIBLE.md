@@ -558,3 +558,5 @@ Regular guardian families now preview distinct projectile silhouettes before fir
 Twenty-eight level ten fights now have purpose-built arenas, including the Alivio aqueduct, the Vanidad market and the Hipocresía mirror hall. The painted landmarks frame the native encounter. See the [arena review](REVIEW-A-GAMES-REPORT.md#level-ten-arena-art).
 
 Barriles now checks whether each spoken roller warning can finish before the throw. The launcher shows the warning early, and the fire hunter preserves a visible dodge window after the word. See the [Barriles timing review](REVIEW-A-GAMES-REPORT.md#barriles--spoken-hazard-timing).
+
+Frases now holds the order timer while the browser opens its microphone permission prompt. On the local HTTP preview, the game explains the microphone restriction and keeps the crate controls ready. See the [permission and recovery tests](REVIEW-A-GAMES-REPORT.md#frases--microphone-permission-and-recovery).

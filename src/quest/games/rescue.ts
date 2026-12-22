@@ -161,8 +161,10 @@ export function rescue(
     guard = { ...suit, robe: "#b34259" };
   const browser =
     typeof window === "undefined" ? undefined : (window as MicWindow);
-  const Recognition =
-    browser?.SpeechRecognition ?? browser?.webkitSpeechRecognition;
+  const secureMic = browser?.isSecureContext !== false;
+  const Recognition = secureMic
+    ? browser?.SpeechRecognition ?? browser?.webkitSpeechRecognition
+    : undefined;
   let receiver: Receiver | undefined;
   let listening = false;
   let micTimer: number | undefined;
@@ -383,7 +385,7 @@ export function rescue(
       return;
     }
     if (!Recognition) {
-      announce("Mic unavailable • use the crates");
+      announce(secureMic ? "Mic unavailable • use the crates" : "Mic blocked on this link • use the crates");
       return;
     }
     if (!voiceArmed) {
@@ -422,9 +424,7 @@ export function rescue(
     r.onerror = ({ error }) => {
       if (error === "no-speech") ended("No order heard • try again");
       else if (error === "not-allowed" || error === "service-not-allowed")
-        ended(browser?.isSecureContext === false
-          ? "Mic blocked on this link • use the crates"
-          : "Mic permission denied • use the crates");
+        ended("Mic permission denied • use the crates");
       else ended("Mic unavailable • use the crates");
     };
     r.onresult = (event) => {
@@ -471,9 +471,13 @@ export function rescue(
         voiceCrane = 0.43;
     }
   }
-  const detach = onInterrupt(() => {
+  function interrupt() {
     stopMic();
     drop = undefined;
+  }
+  const detach = onInterrupt(interrupt, () => {
+    // A visible browser permission prompt can take focus before capture starts.
+    if (!receiver || listening) interrupt();
   });
   function signalShield(n: number) {
     cloak = Math.max(cloak, 7);
@@ -928,6 +932,9 @@ export function rescue(
       stopMic();
       announce("Wait for the order to finish");
     }
+    // Browser consent can run on its own clock. The bounded mic timer
+    // returns the order to normal play even if the browser never answers.
+    if (receiver && !listening) return;
     if (stage <= 1) {
       orderTime = Math.max(0, orderTime - dt);
       if (orderTime <= 0) {

@@ -3,7 +3,7 @@ const { chromium, webkit } = require("playwright");
 const assert = require("node:assert/strict");
 const fs = require("node:fs");
 
-async function micScenario(level) {
+async function micScenario({ level, screenshots }) {
   const q = window.__quest, e = q.engine;
   const canvas = e.canvas;
   const capture = [];
@@ -12,7 +12,7 @@ async function micScenario(level) {
     start() {
       capture.push(this);
       if (behavior === "throw") throw Error("synthetic start failure");
-      this.onstart?.();
+      if (behavior !== "pending") this.onstart?.();
     }
     abort() { this.aborted = true; }
   }
@@ -28,7 +28,7 @@ async function micScenario(level) {
   }
   await open();
   cancelAnimationFrame(e.raf);
-  const failures = [];
+  const failures = [], shots = {};
   function check(condition, label) {
     if (!condition) failures.push({ label, level, progress: c.progress, wrong: c.wrong });
   }
@@ -127,6 +127,65 @@ async function micScenario(level) {
     if(d().stage === 1) check(c.progress === 0, "the crew must complete the field action");
   }
   await open();
+  behavior = "pending";
+  mic();
+  await waitForQuiet();
+  mic();
+  const opening = capture.at(-1);
+  const beforeConsent = d().orderTime;
+  window.dispatchEvent(new Event("blur"));
+  frame(180);
+  check(!opening?.aborted && d().micState === "opening" && d().orderTime === beforeConsent && misses(),
+    "a permission prompt can take focus without spending order time");
+  if (screenshots && level === 1) {
+    e.g.setTransform(e.scale * e.dpr, 0, 0, e.scale * e.dpr, 0, 0);
+    s.draw(e.g);
+    shots.permission = canvas.toDataURL().split(",")[1];
+  }
+  opening?.onstart?.();
+  frame(30);
+  check(d().micState === "listening" && d().orderTime < beforeConsent && misses(),
+    "the order clock resumes when capture begins");
+  window.dispatchEvent(new Event("blur"));
+  check(opening?.aborted && d().micState === "idle" && misses(),
+    "focus loss during capture still releases the microphone");
+
+  await open();
+  mic();
+  await waitForQuiet();
+  mic();
+  const rotating = capture.at(-1);
+  const consentOrder = d().orderTime;
+  await window.rotateMicFixture();
+  await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  check(rotating?.aborted && d().micState === "idle" && d().orderTime === consentOrder && misses(),
+    "rotation cancels a pending permission request without spending order time");
+  rotating?.onstart?.();
+  rotating?.onresult?.(event(d().order));
+  check(d().micState === "idle" && misses(), "a cancelled permission callback cannot score after rotation");
+  await window.rotateMicFixture();
+  await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+  behavior = "";
+
+  const secureDescriptor = Object.getOwnPropertyDescriptor(window, "isSecureContext");
+  Object.defineProperty(window, "isSecureContext", { configurable: true, value: false });
+  try {
+    await open();
+    const before = capture.length;
+    mic();
+    check(capture.length === before && d().messageNotice.includes("blocked on this link") && misses(),
+      "an HTTP preview skips microphone prompts and explains manual play");
+    const first = d().order.split(" ")[0].replace(/[^\p{L}]/gu, "");
+    const crate = d().crates.find(a => a[2].replace(/[^\p{L}]/gu, "").toLowerCase() === first.toLowerCase());
+    check(!!crate, "manual crate is present");
+    if (crate) tap(crate[0], crate[1]);
+    check(d().placed === 1 && misses(), "manual crate input works immediately on the HTTP preview");
+  } finally {
+    if (secureDescriptor) Object.defineProperty(window, "isSecureContext", secureDescriptor);
+    else delete window.isSecureContext;
+  }
+
+  await open();
   mic();
   await waitForQuiet();
   const nativeSet = window.setTimeout;
@@ -165,12 +224,14 @@ async function micScenario(level) {
     "rotation closes the capture without grading or restarting");
   await window.rotateMicFixture();
 
-  return failures;
+  return { failures, shots };
 }
 
 (async () => {
   const all = [];
-  for (const engine of [chromium, webkit]) {
+  const engines = [chromium, webkit].filter(engine => !process.env.ENGINE || engine.name() === process.env.ENGINE);
+  assert(engines.length, "ENGINE must be chromium or webkit");
+  for (const engine of engines) {
     const browser = await engine.launch();
     try {
       const bounds = process.env.WIDE ? { width: 844, height: 390 } : { width: 390, height: 844 };
@@ -188,8 +249,13 @@ async function micScenario(level) {
         __quest.closeAll();
         Object.assign(__quest.save(), { stage: 2, gender: "boy" });
       });
-      for (const level of [1, 4, 7, 10]) {
-        const failures = await p.evaluate(micScenario, level);
+      const levels = process.env.LEVELS?.split(",").map(Number) ?? [1, 2, 3, 4, 5, 6, 7, 8, 9, 10];
+      for (const level of levels) {
+        const { failures, shots } = await p.evaluate(micScenario, { level, screenshots: !!process.env.SHOTS });
+        if (process.env.SHOTS && shots.permission) {
+          fs.mkdirSync(process.env.SHOTS, { recursive: true });
+          fs.writeFileSync(process.env.SHOTS + "/" + engine.name() + "-permission.png", Buffer.from(shots.permission, "base64"));
+        }
         console.log(JSON.stringify({browser: engine.name(), level, ...bounds,failures}));
         all.push(...failures);
       }
