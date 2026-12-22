@@ -2646,6 +2646,7 @@ export function expedition(
       }
       target.x = needsLatch() ? latchX() : needsHoop() ? hoopX() : u;
       target.y = needsLatch() ? latchY() : needsHoop() ? hoopY : v;
+      if ("shelter" in attack && typeof attack.shelter === "function" && !retreat) attack.shelter(x, y, target);
       return target;
     };
     Object.assign(scene, {

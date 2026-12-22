@@ -2571,3 +2571,11 @@ Chromium and WebKit passed 28 release-build controller scenarios. Desktop and sl
 The full release sweep cleared 1,099 of 1,100 core campaigns and all 44 extra Aventura runs. One Bloques level-seven landscape run completed all 16 words and lost its last life during the guardian. Twelve focused desktop and landscape replays over six seeds passed. The original loss remains open. Warm landscape paint samples allocated no new gradients. Shared drawing code still queries transforms. The required source TypeScript filter was empty and the static build passed with the missing-voice allowance. The global strict voice check still reports unresolved corpus entries outside this game.
 
 The fresh level-one bot finished 5/5 in 80 seconds with three hearts and zero page errors.
+
+### Bloques · Mantis de Pereza level-seven recovery
+
+The level-seven guardian previously warned where its projectiles started. Their path could then catch the player at the middle glyph. In twelve matched last-heart scenarios spanning six seeds, nine baseline runs lost. The Mantis now warns across the lane its claws will sweep, alternates the direction and leaves an opening between sweeps. Both the claw art and the live hit check use the same timing and lane. The guide waits above or below a blocked route and resumes the three-glyph trace when the claws pass. The native workshop, glyph order, health cost and Spanish grade carryover remain in force. No spoken lines changed.
+
+All twelve last-heart runs cleared with the new warning and timing. In twelve additional browser scenarios, remaining in the forecast stripe cost the last life and stepping out before the strike preserved it through victory. Those cases used regular canvas input in desktop, portrait and landscape. No extra words were credited or marked wrong. All 20 Bloques campaigns across ten levels passed. Before and after screenshots show the original point warnings and the new full-lane forecast.
+
+The published candidate passed all 1,100 core campaigns and all 44 extra Aventura runs. The fresh Bloques bot finished 10/10 in 39 seconds with three hearts and zero page errors. The required source TypeScript filter was empty. The static build passed with the missing-voice allowance, and the standalone audio inventory matched all 2,169 required recordings.
