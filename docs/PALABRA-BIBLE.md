@@ -329,7 +329,7 @@ The [historical closeout](REVIEW-A-GAMES-REPORT.md) records all 28 tracked imple
 
 The canvas uses cached paints for tile highlights, explosion glows and reward ribbons. The mobile projection reuses the aspect calculation within a drawing state. See the [rendering audit](REVIEW-A-GAMES-REPORT.md) for measured coverage and remaining device checks.
 
-Clave de colores has ten keyed routes with distinct ward rhythms and rewards. Green letter positions open safe passages. Timing a second tap on gold earns a perk. Red costs a coin or heart while the Spanish word remains in play. The next layout review starts with El Ahorcado Amable.
+Clave de colores has ten keyed routes with distinct ward rhythms and rewards. Green letter positions open safe passages. Timing a second tap on gold earns a perk. Red costs a coin or heart while the Spanish word remains in play. The Camaleón finale keeps those color rules and gives each green slot a physical door. Read yellow clues, walk through each seal, time the moving shutters, then leave the Chamber of Discernment during a real chase.
 
 El Ahorcado Amable now requires a physical crossing after each solved word. Its ten courses combine stepped ledges, moving ferries, lifts and wind. A missed landing spends a heart and keeps the current span and its Spanish grade. Touch drag and keyboard steering both work in the browser checks.
 

@@ -1,3 +1,5 @@
+import { foldCode as fold, grade } from "./codeLetters";
+export { grade } from "./codeLetters";
 import { horizon, tone } from "./horizons";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
@@ -39,24 +41,6 @@ const bank = [
   "RRSXVP",
   "VLLLLV",
 ];
-export function grade(secret: string, probe: string) {
-  const match = new Array<number>(probe.length).fill(0);
-  const unused = secret.split("");
-  for (let i = 0; i < probe.length; i++)
-    if (probe[i] === secret[i]) {
-      match[i] = 2;
-      unused[i] = "";
-    }
-  for (let i = 0; i < probe.length; i++)
-    if (!match[i]) {
-      const j = unused.indexOf(probe[i]);
-      if (j >= 0) {
-        match[i] = 1;
-        unused[j] = "";
-      }
-    }
-  return match;
-}
 function label(
   g: G,
   t: string,
@@ -97,16 +81,6 @@ export function codes(c: GameCtx, radio = false) {
   const quota = radio ? c.goal : 3;
   let word: Round["target"] | undefined;
   const used = new Set<string>();
-  function fold(s: string) {
-    return s
-      .toLocaleUpperCase("es")
-      .replaceAll("Á", "A")
-      .replaceAll("É", "E")
-      .replaceAll("Í", "I")
-      .replaceAll("Ó", "O")
-      .replace(/[ÚÜ]/g, "U")
-      .replace(/[^A-ZÑ]/g, "");
-  }
   let cash = 2,
     trap = "",
     ward = false,
@@ -146,6 +120,7 @@ export function codes(c: GameCtx, radio = false) {
   // remains safe and awards its usual hint coin without a timing check.
   let rush = 0;
   let replayCoupon = false;
+  let handedOff = false;
   let vaultClearBonus = 0;
   const steps = () => 6 - Number(floor >= 3) - Number(floor >= 5);
   let laps = 6;
@@ -472,7 +447,7 @@ export function codes(c: GameCtx, radio = false) {
     c.sfx("tick");
   }
   function typed(e: KeyboardEvent) {
-    if (e.altKey || e.ctrlKey || e.metaKey || c.over || e.repeat) return;
+    if (handedOff || e.altKey || e.ctrlKey || e.metaKey || c.over || e.repeat) return;
     const k =
       e.key === "Backspace" ? e.key : e.key.length === 1 ? fold(e.key) : e.key;
     if (k === "Backspace" || (k.length === 1 && letters.includes(k))) {
@@ -555,8 +530,10 @@ export function codes(c: GameCtx, radio = false) {
       wait -= dt;
       if (wait <= 0) {
         wait = 0;
-        if (round === quota) c.finish(true);
-        else setup();
+        if (round === quota) {
+          handedOff = true;
+          c.finish(true);
+        } else setup();
       }
     }
   }
@@ -972,6 +949,7 @@ export function codes(c: GameCtx, radio = false) {
     cash += 3;
   });
   return {
+    vaultKit: () => ({ ward, replay: replayCoupon, coins: cash }),
     update,
     draw,
     solve,

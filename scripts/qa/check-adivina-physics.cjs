@@ -44,6 +44,7 @@ function load(path) {
 }
 const { T } = (mods["../spoken"] = load("spoken"));
 const { codeVault, wardOpen } = (mods["./codeVaults"] = load("games/codeVaults"));
+mods["./codeLetters"] = load("games/codeLetters");
 const { codes, grade } = load("games/codes");
 function setup(level = 1, radio = true) {
   const heard = [],

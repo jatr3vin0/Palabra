@@ -4,6 +4,8 @@ Each row refers to the batch size and original item number in the owner’s thre
 
 ## Clave de colores · `adivina`
 
+The Camaleón finale carries the original letter feedback into three traversable vaults. Exact positions power individual arches before the whole code is known. The mirror vault adds shutters with real open and closed states. The last vault asks players to solve the full code, cross the three seals and escape an active pursuer. Probe mistakes keep the same word and already opened seals. Tongue strikes and moving shutters use the independent life penalty.
+
 | Batch | Item | Initial finding | Current behavior and limits |
 | --- | --- | --- | --- |
 | 320 | 1 | Core found | The runner advances with green feedback and changes lanes with yellow. The final lock needs a complete spelling before the wolf wins the turn race. |
