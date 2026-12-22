@@ -469,6 +469,52 @@ test("Rescued travelers warn from the true patrol, air and rear bearings on all 
   }
 });
 
+test("A train cache reveals a lower attacker the scout calls and a downshot can intercept", () => {
+  for (let level = 1; level <= 10; level++) {
+    const openGrate = (run, rescue) => {
+      if (rescue) run.reward(true);
+      run.goZone(4);
+      run.deploy(commandoRoutes[level - 1].checkpoints[4] + 18);
+      run.P.x = 230;
+      run.approach(0, 2000);
+      run.rear();
+      run.step();
+    };
+    const play = start(level);
+    openGrate(play, true);
+    const original = play.d();
+    assert.equal(original.scout, "below");
+    assert.equal(original.scoutCall, "¡Abajo!");
+    assert(original.scoutY > 1000 && original.scoutY === original.ambushY);
+    const call = play.pending.find(({ text }) => text === "¡Abajo!");
+    assert(call?.valid());
+    play.step(41);
+    const clear = play.d();
+    assert(clear.scoutY < 960 && clear.scoutX === clear.ambushX);
+    const hits = clear.hit;
+    play.equip(0);
+    play.approach(0, clear.scoutX);
+    play.scene.down({ x: clear.scoutX, y: clear.scoutY });
+    play.scene.up();
+    assert.equal(play.bullets.find((bullet) => bullet.ttl > 0)?.target, 5);
+    play.approach(0, 2000);
+    play.step(18);
+    assert.equal(play.d().ambush <= 0, true);
+    assert.equal(play.d().hit, hits + 1);
+    assert(!call.valid());
+    assert.equal(play.c.wrong, 0);
+    assert.equal(play.c.progress, 0);
+
+    const missed = start(level);
+    openGrate(missed, false);
+    assert.notEqual(missed.d().scout, "below");
+    assert(!missed.pending.some(({ text }) => text === "¡Abajo!"));
+    missed.step(185);
+    assert.equal(missed.c.lives, 2);
+    assert.equal(missed.c.wrong, 0);
+  }
+});
+
 test("Ten patrol maps preserve ordered checkpoints and different playable cover patterns", () => {
   assert.equal(new Set(commandoRoutes.map(route => route.name)).size, 10);
   assert.equal(new Set(commandoRoutes.map(route => route.rail.join("/"))).size, 10);

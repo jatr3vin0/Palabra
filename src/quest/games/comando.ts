@@ -59,7 +59,8 @@ const scoutColor = "#ffba63";
 const rearThreat = 1,
   airThreat = 2,
   patrolThreat = 4;
-type ScoutThreat = "" | "patrol" | "air" | "rear";
+const grateShot = 5;
+type ScoutThreat = "" | "patrol" | "air" | "rear" | "below";
 type Robot = {
   w: Word;
   x: number;
@@ -160,6 +161,8 @@ export const comando: GameDef = mission({
       scoutCall = "",
       spotted = 0,
       reported = 0;
+    let ambushFloor = -1,
+      grateRescue = false;
     const threats = [0, 0, 0];
     let ammo = 0,
       gun = 0,
@@ -284,14 +287,31 @@ export const comando: GameDef = mission({
       );
     }
     function ambushX() {
-      return 56 - 172 * clamp((ambush - 1.8) / 1.2, 0, 1);
+      return ambushFloor >= 0
+        ? ambushFloor
+        : 56 - 172 * clamp((ambush - 1.8) / 1.2, 0, 1);
+    }
+    function ambushY() {
+      return ambushFloor >= 0
+        ? 1107 - 259 * clamp((3 - ambush) / 0.85, 0, 1)
+        : 774;
+    }
+    function beginAmbush(below: boolean) {
+      ambush = 3;
+      // Keep the hatch between the two touch controls even on a narrow phone.
+      ambushFloor = below ? clamp(P.x + 22, 260, 460) : -1;
+      spotted &= ~rearThreat;
+      reported &= ~rearThreat;
+      threats[0]++;
+      warn(below ? T.jetDown : T.cmBehind, escort <= 0);
     }
     function scoutThreat() {
       // Once spotted off-screen, track the same source until its attack,
       // interception or exit. A fleeing courier does not threaten the player.
       const scouting = escort > 0 && !boss && !fin;
       if (scouting) {
-        if (ambush > 0 && ambushX() < 0) spotted |= rearThreat;
+        if (ambush > 0 && (ambushX() < 0 || ambushY() > ctx.H))
+          spotted |= rearThreat;
         if (airRaid > 0 && birdY < 0) spotted |= airThreat;
         if (drone !== 5 && sentry > ctx.W && sentry < ctx.W + 210)
           spotted |= patrolThreat;
@@ -307,19 +327,21 @@ export const comando: GameDef = mission({
               : 0;
       scout =
         mark === rearThreat
-          ? "rear"
+          ? ambushFloor >= 0 ? "below" : "rear"
           : mark === airThreat
             ? "air"
             : mark === patrolThreat
               ? "patrol"
               : "";
       if (!scout) return;
-      scoutX = scout === "rear" ? ambushX() : scout === "air" ? bird : sentry;
-      scoutY = scout === "rear" ? 774 : scout === "air" ? birdY : 825;
+      scoutX = mark === rearThreat ? ambushX() : mark === airThreat ? bird : sentry;
+      scoutY = mark === rearThreat ? ambushY() : mark === airThreat ? birdY : 825;
       const dx = scoutX - P.x,
         dy = scoutY - (P.y - 52);
       scoutCall =
-        dy < -Math.abs(dx) ? T.jetUp : dx < 0 ? T.colTiltL : T.colTiltR;
+        Math.abs(dy) > Math.abs(dx)
+          ? dy < 0 ? T.jetUp : T.jetDown
+          : dx < 0 ? T.colTiltL : T.colTiltR;
       if (reported & mark) return;
       reported |= mark;
       const slot = mark === rearThreat ? 0 : mark === airThreat ? 1 : 2;
@@ -522,6 +544,10 @@ export const comando: GameDef = mission({
           ctx.fx.confetti(720);
         }
         ctx.fx.popup(lootX, 496, T.cmNew + " ◈ 2", "#85ffe8");
+        if (zone === 4 && !grateRescue && ambush <= 0) {
+          grateRescue = true;
+          beginAmbush(true);
+        }
       } else {
         food++;
         points += food * 150;
@@ -601,13 +627,7 @@ export const comando: GameDef = mission({
           points += food * 200;
           ctx.extraCoins += food;
           announce(foods[Math.min(2, food - 1)]);
-        } else {
-          ambush = 3;
-          spotted &= ~rearThreat;
-          reported &= ~rearThreat;
-          threats[0]++;
-          warn(T.cmBehind, escort <= 0);
-        }
+        } else beginAmbush(zone === 4);
       }
       prop = -100;
     }
@@ -713,9 +733,12 @@ export const comando: GameDef = mission({
         Math.abs(to.y - 708) < 48 &&
         lootX > 0 &&
         forced <= 0;
+      const lowerShot =
+        !boss && ambush > 0 && ambushFloor >= 0 && ambushY() < 980 &&
+        Math.hypot(to.x - ambushFloor, to.y - ambushY()) < 45;
       const guardShot =
-        !boss && Math.abs(to.x - sentry) < 42 && Math.abs(to.y - 838) < 48;
-      if (!boss && !supply)
+        !boss && !lowerShot && Math.abs(to.x - sentry) < 42 && Math.abs(to.y - 838) < 48;
+      if (!boss && !supply && !lowerShot)
         for (const e of rb) {
           if (
             e.dead ||
@@ -769,6 +792,7 @@ export const comando: GameDef = mission({
       }
       if (to.x < P.x) react(T.cmBehind);
       if (to.y < 535) react(T.jetUp);
+      if (lowerShot) react(T.jetDown);
       const kind = vehicle ? 4 + vehicle : gun;
       let b: Shot | undefined;
       for (const free of bullets)
@@ -781,7 +805,7 @@ export const comando: GameDef = mission({
       b.y = my;
       b.kind = kind;
       b.age = 0;
-      b.target = lockOn ? 0 : supply ? 4 : special ? 1 : rescue ? 2 : guardShot ? 3 : 0;
+      b.target = lockOn ? 0 : supply ? 4 : lowerShot ? grateShot : special ? 1 : rescue ? 2 : guardShot ? 3 : 0;
       b.lock = lockOn;
       b.vx = (dx / length) * 1400;
       b.vy = (dy / length) * 1400;
@@ -828,7 +852,7 @@ export const comando: GameDef = mission({
           b.ttl = 0;
           continue;
         }
-        const tracking = b.lock || b.target > 0;
+        const tracking = b.lock || (b.target > 0 && b.target !== grateShot);
         const tx = b.lock
           ? b.lock.x
           : b.target === 1
@@ -873,6 +897,23 @@ export const comando: GameDef = mission({
           }
           continue;
         }
+        if (
+          !b.lock &&
+          (b.target === 0 || b.target === grateShot) &&
+          ambush > 0 &&
+          Math.abs(b.x - ambushX()) < 45 &&
+          Math.abs(b.y - ambushY()) < (ambushFloor >= 0 ? 45 : 65)
+        ) {
+          b.ttl = 0;
+          ambush = 0;
+          hit++;
+          blast(b.x, b.y);
+          points += 300;
+          continue;
+        }
+        // A deliberate shot down the hatch still has to intersect the
+        // attacker. A vocabulary robot in front of it cannot take that shot.
+        if (b.target === grateShot) continue;
         if (b.target) {
           if (Math.hypot(tx - b.x, ty - b.y) < 46) {
             b.ttl = 0;
@@ -906,19 +947,6 @@ export const comando: GameDef = mission({
           points += 320;
           blast(bird, birdY);
           b.ttl = 0;
-          continue;
-        }
-        if (
-          !b.lock &&
-          ambush > 0 &&
-          Math.abs(b.x - ambushX()) < 45 &&
-          Math.abs(b.y - 774) < 65
-        ) {
-          b.ttl = 0;
-          ambush = 0;
-          hit++;
-          blast(b.x, b.y);
-          points += 300;
           continue;
         }
         if (
@@ -1246,7 +1274,13 @@ export const comando: GameDef = mission({
         scenery = (scenery + 1) % 4;
         prop = 780;
       }
-      if (ambush > 0 && (ambush -= dt) <= 0) damage();
+      if (ambush > 0 && (ambush -= dt) <= 0) {
+        if (ambushFloor < 0) damage();
+        else {
+          blast(ambushFloor, ambushY(), true);
+          if (Math.abs(P.x - ambushFloor) < 100 && P.y > 790) damage();
+        }
+      }
     }
     function enemies(dt: number) {
       if (sentry < -50 || (drone === 5 && windup && sentry > 800)) {
@@ -1961,7 +1995,19 @@ export const comando: GameDef = mission({
             oval(g, aimX, 866 - mortar * 301, 15, 33, "#fd6337");
           }
           if (ambush > 0) {
-            runner(g, ambushX(), 816, t, "#ca3a36");
+            const x = ambushX(), y = ambushY();
+            if (ambushFloor >= 0) {
+              slab(g, x - 44, 884, 88, 19, "#16283c", 6);
+              for (let i = -2; i <= 2; i++)
+                line(g, x + i * 15, 887, x + i * 15, 900, "#8096a3", 4);
+              ring(g, x, 883, 39 + 8 * Math.sin(t * 12), "#ff845e");
+              if (y < 980) {
+                oval(g, x, y + 24, 64, 24, "#31243b");
+                slab(g, x - 27, y - 13, 54, 33, "#ad353f", 9);
+                oval(g, x, y - 5, 24, 12, "#ffe39c");
+                line(g, x, y - 12, x, y - 36, "#fa724f", 6);
+              }
+            } else runner(g, x, y + 42, t, "#ca3a36");
           }
           if (bolt > 0) oval(g, bolt, boltY, 16, 11, "#ff5026");
         }
@@ -2363,6 +2409,7 @@ export const comando: GameDef = mission({
         scoutCall,
         escortX: escortX(),
         ambushX: ambushX(),
+        ambushY: ambushY(),
         rescues,
         rescueDrop,
         food,

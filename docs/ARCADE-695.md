@@ -415,14 +415,14 @@ The campaign has ten layouts and distinct favors earned by physically matching g
 | 225 | 14 | Partial | Rescues restore two armor segments. A successful Spanish streak repairs armor. Damage changes the displayed condition and call. |
 | 225 | 15 | Partial | Rank uses rescue count, destruction, accuracy, time and escape misses. The report includes the quickest reaction to a call or a target. |
 | 150 | 1 | Partial | Terrain changes are distance based. Warnings precede the bridge, river, climb and train. The hanging route is optional and the player may fly past. |
-| 150 | 2 | Partial | Scouts disarm traps, carriers deliver launchers and mounted gunners intercept patrols and can lose protection. Each ally calls out an incoming threat's direction in Spanish, while the arrow follows its position. Three uninterrupted opening rescues unlock an aircraft. |
+| 150 | 2 | Partial | Scouts disarm traps, carriers deliver launchers and mounted gunners intercept patrols and can lose protection. Each ally calls out an incoming threat's direction in Spanish, while the arrow follows its position. A rescued ally can warn of an attacker rising below the train. Three uninterrupted opening rescues unlock an aircraft. |
 | 150 | 3 | Partial | Recoil can lift the runner and flame melts the crossing or ignites fuel. Rocket lock stops at 0.34 seconds and clears on a weapon change, boarding or a broken boss module. Gunfire and grenades cancel stealth. |
 | 150 | 4 | Partial | Tank, aircraft and sub have different handling, armor limits and repair pickups. Torpedoes travel on an arc. Escape from a burning vehicle before the timer expires. |
 | 150 | 5 | Partial | Fuel forces a lower route while clearing the immediate threat. Dynamite creates a ramp and a broken dam floods ground enemies. Reading hazards guides optional shots. |
 | 150 | 6 | Partial | Shield and grenadier share a formation. Mortars aim at the player or decoy. A retreating courier gives a key that reduces leg armor if intercepted. |
 | 150 | 7 | Partial | Disable the leg and jump to start the lift. Hit the cannon and time shots against the swaying fortress heart. Open and closed states have different colors. |
 | 150 | 8 | Partial | Cycle normal, adhesive, smoke and decoy grenades by Spanish name. The rank panel displays all four categories and gives a four-tier spoken result. |
-| 150 | 9 | Not located | Fijar mira fixes the horizontal position for free aiming. Tap or drag above, below or behind the runner, including from a waterfall ledge. Shoot through the steel grate from the high platform. |
+| 150 | 9 | Not located | Fijar mira fixes the horizontal position for free aiming. Tap or drag above, below or behind the runner. The ally calls ¡Abajo! for the train's service hatch. Aiming down its opening can intercept the attacker without grading a nearby word. |
 | 150 | 10 | Partial | Ten escape routes mix sled steering, drone defense, cable timing, bridge running, jumps and ducking. Missed obstacles repeat at the cost of a heart. The tenth combines nine actions. |
 
 ## Comecocos de Palabras · `comecocos`

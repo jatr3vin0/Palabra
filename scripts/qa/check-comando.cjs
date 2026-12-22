@@ -207,8 +207,12 @@ async function scenario({ level, mode, audio }) {
     until(() => d().bomb < 0, 140);
     tap(360, 357);
     check(d().chosen === 0, "normal");
-  } else if (mode === "scout-rear") {
-    for (let t = 0; t < 3600 && !c.over && d().scout !== "rear"; t += 3) {
+  } else if (["scout-rear", "scout-below", "scout-train-before"].includes(mode)) {
+    const before = mode === "scout-train-before";
+    const below = mode !== "scout-rear";
+    const threat = below ? "below" : "rear";
+    const ready = () => before ? d().zone === 4 && d().escort > 0 : d().scout === threat;
+    for (let t = 0; t < 4400 && !c.over && !ready(); t += 3) {
       const a = d();
       key("ArrowRight", a.zone === 2 && a.vehicle === 0 && a.x < a.raft - 29);
       key("ArrowLeft", a.zone === 2 && a.vehicle === 0 && a.x > a.raft + 29);
@@ -233,7 +237,7 @@ async function scenario({ level, mode, audio }) {
         press("ArrowUp");
       if (!a.lock && !a.bullets.length) {
         if (
-          a.escort < 0.5 &&
+          (a.escort < 0.5 || (below && a.zone === 4)) &&
           a.lootX > Math.max(210, a.x + 45) &&
           a.lootX < 630 &&
           a.forced <= 0
@@ -242,7 +246,8 @@ async function scenario({ level, mode, audio }) {
         else if (
           a.prop > Math.max(255, a.x + 52) &&
           a.prop < 668 &&
-          (a.scenery !== 3 || a.broken === 0 || a.escort > 1.5)
+          (a.scenery !== 3 || a.broken === 0 || a.escort > 1.5) &&
+          (!below || a.scenery !== 3 || a.zone === 4)
         )
           tap(a.prop, 481);
       }
@@ -251,15 +256,41 @@ async function scenario({ level, mode, audio }) {
     key("ArrowLeft", false);
     key("ArrowRight", false);
     const a = d();
+    if (before) {
+      check(ready(), "reached the train with an ally");
+      snap("train");
+      return { shots, zone: a.zone, ally: a.ally };
+    }
     check(
-      a.scout === "rear" &&
-        a.scoutCall === "¡A la izquierda!" &&
-        a.scoutX < 0 &&
-        a.scoutX === a.ambushX,
-      "off-screen crate ambush",
+      a.scout === threat &&
+        a.scoutCall === (below ? "¡Abajo!" : "¡A la izquierda!") &&
+        a.scoutX === a.ambushX &&
+        (below ? a.zone === 4 && a.scoutY === a.ambushY : a.scoutX < 0),
+      "off-screen ambush uses the source bearing",
     );
-    snap("rear");
-    check(!c.wrong && !c.progress, "rear warning never grades an answer");
+    snap(threat);
+    const credit = c.progress;
+    const wrong = c.wrong;
+    if (below) {
+      await waitScout(
+        () => d().scoutY < 935 && d().fallen <= 0 && d().eject <= 0 &&
+          (!audio || played.includes("¡Abajo!")),
+        240,
+      );
+      const target = d();
+      for (let frame = 0; frame < 100 && d().ambush > 0 && !c.over; frame += 3) {
+        const now = d();
+        if (now.fallen <= 0 && !now.bullets.length)
+          tap(now.ambushX, now.ambushY);
+        await scoutStep(3);
+      }
+      check(d().ambush <= 0 && d().hit > target.hit, "downward shot intercepted the attacker");
+      snap("intercept");
+    }
+    check(
+      below ? c.progress === credit && c.wrong === wrong : !c.wrong && !c.progress,
+      "the warning and interception never grade an answer",
+    );
   } else if (mode === "scout" || mode === "scout-air") {
     const air = mode === "scout-air";
     await scoutStep(32);
@@ -427,6 +458,7 @@ async function scenario({ level, mode, audio }) {
 }
 (async () => {
   for (const lib of [chromium, webkit]) {
+    if (process.env.BROWSER && process.env.BROWSER !== lib.name()) continue;
     const b = await lib.launch();
     try {
       const p = await b.newPage({
@@ -457,7 +489,11 @@ async function scenario({ level, mode, audio }) {
           const hash = decoded.get(this.buffer);
           if (hash !== undefined) {
             const start = this.context.currentTime;
-            const sound = { hash, start, end: start + this.buffer.duration / this.playbackRate.value };
+            const threat = window.__quest?.session()?.scene.dbg?.();
+            const sound = {
+              hash, start, end: start + this.buffer.duration / this.playbackRate.value,
+              lowerScout: threat?.scout === "below" && threat.ambush > 0,
+            };
             sources.set(this, sound);
             voiceTimes.push(sound);
           }
@@ -472,10 +508,10 @@ async function scenario({ level, mode, audio }) {
       await p.goto(process.env.PLAY_URL || "http://127.0.0.1:8123/");
       await p.waitForFunction(() => window.__quest);
       const audio = !!process.env.SCOUT_AUDIO;
+      if (process.env.PLAY_URL) await p.tap("#play");
       if (audio) {
         await p.waitForFunction(() => __quest.hasClip("¡A la derecha!"));
-        if (process.env.PLAY_URL) await p.tap("#play");
-        else await p.tap("canvas", { force: true });
+        if (!process.env.PLAY_URL) await p.tap("canvas", { force: true });
       }
       await p.evaluate(() => {
         __quest.closeAll();
@@ -503,6 +539,8 @@ async function scenario({ level, mode, audio }) {
                 ? "¡Arriba!"
                 : mode === "scout-rear"
                   ? "¡A la izquierda!"
+                  : mode === "scout-below"
+                    ? "¡Abajo!"
                   : "¡A la derecha!";
             await p.waitForFunction(
               (word) => window.scoutPlayed.includes(word),
@@ -513,17 +551,19 @@ async function scenario({ level, mode, audio }) {
               clearInterval(window.scoutTimer);
               return window.scoutPlayed;
             });
-            if (mode === "armory" && process.env.PLAY_URL) {
-              result.recording = await p.evaluate(async (cue) => {
+            if (["armory", "scout-below"].includes(mode) && process.env.PLAY_URL) {
+              result.recording = await p.evaluate(async ({ cue, below }) => {
                 const lib = await window.__clipBoot;
                 const url = lib.url(lib.manifest.clips.narrator[cue]);
                 const hash = clipHash(await (await fetch(url)).arrayBuffer());
-                const exact = voiceTimes.find(sound => sound.hash === hash);
-                if (!exact) throw Error("Missing armory recording in AudioContext");
+                const exact = voiceTimes.findLast(
+                  (sound) => sound.hash === hash && (!below || sound.lowerScout),
+                );
+                if (!exact) throw Error("Missing directional recording in AudioContext");
                 const overlap = voiceTimes.some(sound => sound !== exact &&
                   sound.end > exact.start + .035 && exact.end > sound.start + .035);
                 return { seconds: exact.end - exact.start, overlap };
-              }, cue);
+              }, { cue, below: mode === "scout-below" });
               assert(result.recording.seconds > .25 && !result.recording.overlap, JSON.stringify(result.recording));
             }
           }

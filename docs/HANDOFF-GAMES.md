@@ -236,3 +236,4 @@ The transferred games aventura, carrera, deletrea, frases, parejas, conecta, ban
 | pildoras | bot-pass | 10/10 in 31s · Timed germ actions, audible warnings and the three-part Peste del Rencor finale · see the [warning review](REVIEW-A-GAMES-REPORT.md#píldoras--audible-germ-warnings) |
 | gemas | bot-pass | 10/10 in 37s · Steerable called breakers, rival warnings and the Demas finale · see the [steering review](REVIEW-A-GAMES-REPORT.md#gemas--steerable-breakers-and-rival-cues) |
 | burbujas | bot-pass | 12/12 in 43s · Ten wells, trajectory rewards, touch cancellation and safe Leviathan hints · see the [review report](REVIEW-A-GAMES-REPORT.md#burbujas--safer-leviathan-approaches) |
+| comando | bot-pass | 7/7 in 72s · Ally warnings above, to either side and below the train · see the [grate review](REVIEW-A-GAMES-REPORT.md#comando--scout-warnings-below-the-train) |

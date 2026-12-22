@@ -2795,3 +2795,13 @@ Forty focused browser cases across the ten levels and both phone layouts passed 
 ### Historical upgrade recheck · Tuberías recovery
 
 Twenty-six physics checks passed, including the final-second kick paying double, ordinary enemies sharing a countdown, and a kick invalidating its queued warning. Twenty-six browser cases covered native quake input and the first ten chapters. Desktop Chromium and both phone-sized WebKit layouts played the exact Tres, Dos and ¡Se levanta! clips in order without overlap. The new playback assertion verified that unmarked enemies were still stunned when the actual ¡Se levanta! recording started. No gameplay or voice assets changed.
+
+### Comando · scout warnings below the train
+
+Rescuing an ally on the train or breaking a booby-trapped train cache can open a service hatch. The attacker rises through it from below the screen. A rescued ally calls ¡Abajo! and points at the actual attacker. Its moving position determines whether a downward shot hits. A missed attacker erupts at the hatch and can hurt a nearby player. The hatch sits between the phone controls. A shot directed into it can miss, but a foreground guard or vocabulary robot cannot take that shot. No new or changed spoken lines.
+
+The narrower hatch position and separate shot handling address two failures in the first phone tests. The controls obscured some targets, and a shot through a robot could grade its word. Forty unrestricted input cases across all ten chapters, two browsers and both orientations now reach the hatch and shoot the attacker without changing Spanish credit during the encounter. Twenty-four model checks cover all ten below warnings, ordinary ground and aerial warnings, stale cues, hits, and missed-hatch damage. Both standalone layouts played the exact embedded ¡Abajo! recording while the attacker was active, with no overlapping narration. The static build passed with missing voice allowed. The TypeScript source diagnostic filter was empty. The preview matched all 2,169 required recordings. Physical iPhone and live microphone testing remain open.
+
+The release sweep passed 1,100 core browser campaigns across all 550 game-level combinations and 44 extra Aventura campaigns. Each run finished at full Spanish credit.
+
+The fresh Comando bot finished 7/7 in 72 seconds with three hearts and no page errors.
