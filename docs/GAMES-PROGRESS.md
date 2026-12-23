@@ -1,6 +1,6 @@
 # Games-final rebuild
 
-In order by type. Only entries marked complete have passed their release checks. Next game is Tuberías. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
+In order by type. Only entries marked complete have passed their release checks. Next game is Escalada. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
 
 ## Runners
 
@@ -163,3 +163,10 @@ The expanded contract also passed 740/740 cases for the first ten games.
 - Hook. Turn falling barrels into a rolling counterattack by climbing to the spoken winch and reversing the flow up the scaffold.
 - Added a protected cable swing to the selected platform. A hit sends barrels back uphill for time and points. A miss unleashes a red barrel. Added paired drops and changed beam palettes, conveyors, sparks and collapse by stage. Moved the streak below the field. Shared the landing handler after finding a touch crash.
 - Replayed 1/5/10 including a missed campo and recovery. One blind run guessed 8 of 10 correctly. A successful floor now rotates out, preventing camping. Kept the original first-option test and added four fixed-floor tests. Random guessing can still get lucky. Three 110/110 sweeps and another 110/110 after ribbon adjustment. WebKit phone and taps each 10/10, listening 20/20. Phone uses the visible winch and asserts no first-hit loss, A and E still climb ladders. Reviewed 50 final captures.
+
+### Tuberías · complete
+
+- Plays 1/5/10. The hero disappears between phases. The same three creatures reset on the same ledge. After a pulse I tapped lago at level 10 and lost a heart to a different creature.
+- Hook. Punch a valve from below, then surf the pressure jet and bank the ejected shell through the pipe network to drain the room.
+- Correct kicks drain the room, launch a ricochet and lift the player toward a steerable star pickup. A miss sends fire back. Changed pipe height, color and bonus routes by level pair. Removed hero blinking, moved the floor and ribbon and kept a pulse from choosing the creature underfoot.
+- Replayed pulse, selection and star steering on 1/5/10. Initial failures exposed a stuck fireball and hazard losses. Jumping vents nearby flames and jets flush the line. Three consecutive 70/70 contract runs. WebKit phone and taps each 10/10, listening including new before-pick pulse tests 40/40. Reviewed 40 captures.

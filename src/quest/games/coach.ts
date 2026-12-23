@@ -340,7 +340,7 @@ export function guided<S extends Scene>(c: GameCtx, id: LessonId, create: () => 
       if (s.chain % 3 === 0 && !s.prize) c.sfx("win");
       const railY = id === "modulo" ? 246
         : id === "aventura" ? 310
-        : id === "barriles" || id === "ciempies" || id === "misiles" ? 835
+        : id === "barriles" || id === "tuberias" || id === "ciempies" || id === "misiles" ? 835
         : id === "comando" || id === "tunel" ? 859 : 0;
       s.prize = railY
         ? { name: rewards[id], age: 0, at: railY, rail: true, x: id === "barriles" ? 264 : 360 }

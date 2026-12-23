@@ -581,9 +581,11 @@ export const tuberias: GameDef = mission({
   dpad: true,
   make(ctx: GameCtx) {
     const scenery = setPiece("tuberias");
-    const GROUND = 830,
-      T1 = 670,
-      T2 = 510,
+    ctx.manualEnd = true;
+    const room = Math.min(4, Math.floor((ctx.level - 1) / 2));
+    const GROUND = 776,
+      T1 = [616, 590, 630, 575, 600][room],
+      T2 = 391,
       SX0 = 70,
       SX1 = 650;
     const rank = tier(ctx);
@@ -598,7 +600,20 @@ export const tuberias: GameDef = mission({
       v = 0,
       flame = -200,
       nextFire = 8;
-    const kinds = ["tortuga", "cangrejo", "mosca"];
+    const tints = ["#36c496", "#6fbdf8", "#ec9955", "#ad83ff", "#f85578"];
+    let jet = 0,
+      jetX = 0,
+      jetEnd = 0,
+      drain = 0,
+      jetTarget = 0,
+      catchCoin = false;
+    let pulseOnly = false,
+      steering = 0;
+    const lineBurst = (x: number, y: number) => {
+      ctx.fx.burst(x, y, "#ff9d46", 31);
+      ctx.fx.burst(x, kickY(), "#84ffeb", 18);
+    };
+    const kickY = () => GROUND - 32 - Math.sin(Math.PI * jet) * 300;
     type En = {
       w: Word;
       x: number;
@@ -620,6 +635,9 @@ export const tuberias: GameDef = mission({
       botOn = false;
     const spawn = () => {
       if (ctx.over) return;
+      pulseOnly = false;
+      steering = 0;
+      pursuit = undefined;
       rd = ctx.round(3);
       read = 3.2;
       if (phase && phase % 5 === 0) charges = 3;
@@ -645,7 +663,6 @@ export const tuberias: GameDef = mission({
         };
       });
     };
-    spawn();
     const jump = () => {
       if (P.y >= GROUND - 0.5 && P.vy === 0) {
         P.vy = -760;
@@ -653,6 +670,7 @@ export const tuberias: GameDef = mission({
       }
     };
     onSurge(ctx, () => {
+      if (!chosen(ctx)) pulseOnly = true;
       for (const e of en)
         if (!e.gone) {
           e.delay = 0;
@@ -664,7 +682,13 @@ export const tuberias: GameDef = mission({
       P.inv = 1.2;
     });
     function shock() {
-      if (!charges || wait > 0 || read) return;
+      if (!charges || wait > 0 || bonusTime > 0) {
+        ctx.sfx("tick");
+        return;
+      }
+      read = reading(ctx, 0);
+      pulseOnly = !chosen(ctx) && !botOn;
+      flame = -200;
       charges--;
       P.inv = 1;
       ctx.sfx("pop");
@@ -684,9 +708,13 @@ export const tuberias: GameDef = mission({
       lonely = false;
     const surface = (e: En) => (e.tier === 2 ? T2 : e.tier === 1 ? T1 : GROUND);
     let pursuit: En | undefined;
-    navigate(ctx, (word) => {
+    spawn();
+    const track = (word: Word) => {
       pursuit = en.find((e) => e.w === word);
-    });
+      pulseOnly = false;
+      read = reading(ctx, 0);
+    };
+    navigate(ctx, track, track);
     return {
       update(dt) {
         if (ctx.over) return;
@@ -698,7 +726,7 @@ export const tuberias: GameDef = mission({
         if (bonusTime > 0) {
           bonusTime -= dt;
           const dx = botOn ? (coins & 1 ? 1 : -1) : Number(ctx.held("right")) - Number(ctx.held("left"));
-          P.x = clamp(P.x + dx * 310 * dt, 30, 690);
+          P.x = clamp(P.x + (dx || (steering ? Math.sign(steering - P.x) : 0)) * 370 * dt, 30, 690);
           for (let j = 0; j < 8; j++)
             if (!(coins & (1 << j)) && Math.abs(P.x - (65 + j * 84)) < 26) {
               coins |= 1 << j;
@@ -720,17 +748,52 @@ export const tuberias: GameDef = mission({
           ctx.fx.popup(360, 395, "+1 ✦", "#ffc644");
         }
         if (wait > 0) {
-          kick += roll * dt;
+          if (jet > 0) {
+            jet = Math.max(0.001, jet - dt / 1.55);
+            const input = (ctx.held("right") ? 1 : 0) - (ctx.held("left") ? 1 : 0);
+            if (input) steering = input > 0 ? 660 : 60;
+            if (steering) P.x += clamp(steering - P.x, -dt * 1040, dt * 1040);
+            else P.x = jetX + (jetEnd - jetX) * (1 - jet);
+            P.y = kickY() + 32;
+            kick += roll * dt;
+            if (kick > 678 || kick < 42) {
+              kick = clamp(kick, 42, 678);
+              roll *= -1;
+              ctx.fx.burst(kick, kickY(), "#83ffff", 22);
+              ctx.sfx("pop");
+            }
+            if (!catchCoin && Math.abs(P.x - jetTarget) < 50 && Math.abs(P.y - 476) < 55) {
+              catchCoin = true;
+              ctx.extraCoins += 3;
+              charges = Math.min(3, charges + 1);
+              heat = 10;
+              ctx.fx.burst(jetTarget, 446, "#ffdf58", 34);
+              ctx.sfx("good");
+            }
+          } else kick += roll * dt;
           for (const o of en)
-            if (!o.gone && o.delay <= 0 && Math.abs(o.x - kick) < 43 && o.tier === 0) {
+            if (jet && !o.gone && o.delay <= 0 && Math.abs(o.x - kick) < 43 && o.tier === 0) {
               o.gone = 1;
               score += 500;
-              ctx.fx.burst(o.x, o.y, "#ff9d46", 31);
-              ctx.fx.popup(o.x, o.y, "¡cadena!", "#fff");
+              lineBurst(o.x, o.y);
+              ctx.sfx("good");
             }
-          if ((wait -= dt) <= 0 && ctx.progress < ctx.goal) {
+          if ((wait -= dt) <= 0) {
+            P.y = GROUND;
+            P.vy = 0;
+            v = 0;
+            jet = 0;
+            steering = 0;
+            kick = -100;
+            roll = 0;
+            if (ctx.progress >= ctx.goal) {
+              ctx.fx.confetti(720);
+              ctx.sfx("win");
+              ctx.finish(true);
+              return;
+            }
             if (phase % 5 === 0) {
-              bonusTime = 20;
+              bonusTime = 6;
               coins = 0;
               P.y = GROUND;
               P.vy = 0;
@@ -740,6 +803,7 @@ export const tuberias: GameDef = mission({
           return;
         }
         let ax = (ctx.held("right") ? 1 : 0) - (ctx.held("left") ? 1 : 0);
+        if (ax) pulseOnly = false;
         if (botOn || chosen(ctx)) {
           ax = 0;
           const t = chosen(ctx) ? pursuit : en.find((e) => e.w === rd.target);
@@ -777,15 +841,21 @@ export const tuberias: GameDef = mission({
         P.x = clamp(P.x + v * dt, 30, 690);
         heat -= dt;
         kick += roll * dt;
-        if (rank > 0) {
-          nextFire -= dt;
+        if (rank > 0 || flame > 0) {
+          if (!pulseOnly && rank > 0) nextFire -= dt;
           if (nextFire <= 0) {
             nextFire = 12;
             flame = 720;
           }
           flame -= dt * 198;
-          if (botOn && flame > P.x && flame - P.x < Math.max(56, (198 + v) * 0.31)) jump();
-          if (Math.abs(flame - P.x) < 33 && P.inv <= 0 && P.y > GROUND - 40) {
+          if ((botOn || chosen(ctx)) && flame > P.x && flame - P.x < Math.max(56, (198 + v) * 0.31)) jump();
+          // A jump vents a nearby fireball into the ceiling. A grounded hit still burns.
+          if (flame > 0 && P.y < GROUND - 18 && Math.abs(flame - P.x) < 123) {
+            ctx.fx.burst(flame, GROUND - 37, "#ffe486", 26);
+            flame = -200;
+            ctx.sfx("pop");
+          }
+          if (!pulseOnly && Math.abs(flame - P.x) < 33 && P.inv <= 0 && P.y > GROUND - 40) {
             ctx.hurt(P.x, GROUND - 25);
             P.inv = 2;
           }
@@ -796,14 +866,7 @@ export const tuberias: GameDef = mission({
           P.y += P.vy * dt;
           // head bump under a floor slab
           const head = P.y - 62;
-          if (
-            P.vy < 0 &&
-            !(flame > 0 && Math.abs(flame - P.x) < 165) &&
-            P.x > SX0 - 10 &&
-            P.x < SX1 + 10 &&
-            head < T1 + 28 &&
-            prevY - 62 >= T1 + 28 - 1
-          ) {
+          if (P.vy < 0 && P.x > SX0 - 10 && P.x < SX1 + 10 && head < T1 + 28 && prevY - 62 >= T1 + 28 - 1) {
             P.vy = 120;
             P.y = T1 + 28 + 62;
             for (const e of en)
@@ -812,9 +875,9 @@ export const tuberias: GameDef = mission({
                 e.delay <= 0 &&
                 (e.tier === 1 || (heat > 0 && e.tier === 2)) &&
                 e.stun <= 0 &&
-                Math.abs(e.x - P.x) < (heat > 0 ? 260 : 80)
+                Math.abs(e.x - P.x) < 80
               ) {
-                if (e.armor > 0) {
+                if (e.armor > 0 && heat <= 0) {
                   e.armor--;
                   e.vx *= -1;
                   ctx.sfx("tick");
@@ -928,12 +991,13 @@ export const tuberias: GameDef = mission({
           )
             continue;
           if (
+            pulseOnly ||
             (chosen(ctx) && chosen(ctx) !== e.w) ||
             e.gone ||
             e.delay > 0 ||
             e.stun <= 0 ||
             e.tier !== 0 ||
-            (!(companion && Math.abs(partner - e.x) < 36) &&
+            (!(companion && chosen(ctx) === e.w && Math.abs(partner - e.x) < 36) &&
               (Math.abs(e.x - P.x) > 52 || Math.abs(e.y - (P.y - 40)) > 50))
           )
             continue;
@@ -944,10 +1008,25 @@ export const tuberias: GameDef = mission({
           ctx.answer(ok, e.x, e.y, rd.target);
           if (!ok) {
             P.inv = 2.5;
+            flame = 720;
             wait = 0.8;
           }
           if (ok) {
+            flame = -200;
+            jet = 1;
+            jetX = P.x;
+            jetEnd = 720 - P.x;
+            jetTarget = [147, 360, 573][(phase + room) % 3];
+            catchCoin = false;
+            drain++;
             score += 1000;
+            for (const o of en)
+              if (o !== e) {
+                o.tier = 0;
+                o.stun = 0;
+                o.y = GROUND - 40;
+              }
+            ctx.fx.burst(e.x, e.y, "#8efeff", 38);
             P.inv = 4.8;
             if (phase % 3 === 0) heat = 15;
             wait = 1.55;
@@ -957,42 +1036,39 @@ export const tuberias: GameDef = mission({
       },
       draw(g) {
         scenery(g, ctx.t);
-        txt(
-          g,
-          "fase " +
-            phase +
-            "    " +
-            score +
-            "   " +
-            (heat > 0 ? "fuerza " + Math.ceil(heat) : rank >= 2 ? "hielo" : ""),
-          360,
-          236,
-          { size: 26, color: "#fff", stroke: "#162548", sw: 6 },
-        );
-        slab(g, 285, 297, 150, 81, charges ? "#ff9144" : "#455274", 19);
-        txt(g, "✦ " + charges, 360, 339, { size: 27, color: "#fff", stroke: "#492a28", sw: 5 });
+        const water = (1 - drain / ctx.goal) * 150;
+        g.fillStyle = "#009ed43b";
+        g.fillRect(0, GROUND - water, 720, water);
+        for (let x = 0; x < 720; x += 24)
+          oval(g, x, GROUND - water + 4 * Math.sin(x * 0.05 + ctx.t * 4), 14, 4, "#75f4ff86");
+        if (!jet) {
+          slab(g, 279, 282, 162, 82, charges ? "#f57e33" : "#385068", 20);
+          txt(g, "✦ ×" + charges, 360, 323, { size: 37, color: "#fff", stroke: "#5d2e18", sw: 5 });
+          runner(g, 536, 372, ctx.t, companion ? "#62fce4" : "#a9afbe");
+          txt(g, companion ? "✓" : "+", 600, 327, { size: 37, color: "#fff" });
+        }
         if (bonusTime > 0) {
-          txt(g, "monedas · " + Math.ceil(bonusTime), 360, 475, {
+          txt(g, "◷ " + Math.ceil(bonusTime), 360, 475, {
             size: 36,
             color: "#ffdb64",
             stroke: "#0b1425",
             sw: 6,
           });
-          for (let j = 0; j < 8; j++) if (!(coins & (1 << j))) oval(g, 65 + j * 84, 873, 17, 24, "#ffce32");
+          for (let j = 0; j < 8; j++) if (!(coins & (1 << j))) oval(g, 65 + j * 84, GROUND - 50, 17, 24, "#ffce32");
           runner(g, P.x, GROUND, ctx.t);
           return;
         }
-        txt(g, companion ? "tú + yo" : "+ aliado", 535, 335, { size: 23, color: "#fff", stroke: "#124", sw: 5 });
+
         if (companion) runner(g, partner, GROUND, ctx.t, "#61ffcc");
-        if (lonely) txt(g, "¡el último!", 360, 415, { size: 23, color: "#fff" });
+
         if (nextFire < 1.5 && rank > 0) txt(g, "¡fuego!", 596, 694, { size: 27, color: "#fff", stroke: "#f42", sw: 5 });
         if (flame > 0) oval(g, flame, GROUND - 28, 29, 18, "#ff6024");
-        if (kick > 0 && kick < 720) oval(g, kick, GROUND - 30, 32, 24, "#79ffb6");
+
         for (const [y, x0, x1] of [
           [T2, 150, 570],
           [T1, SX0, SX1],
         ]) {
-          g.fillStyle = "#5a76c9";
+          g.fillStyle = tints[room];
           g.fillRect(x0, y, x1 - x0, 28);
           g.fillStyle = "#86a1ee";
           g.fillRect(x0, y, x1 - x0, 7);
@@ -1010,7 +1086,6 @@ export const tuberias: GameDef = mission({
           g.fillRect(x - 6, T2 - 90, 72, 14);
         }
         for (const e of en) {
-          if (e.delay > 0 && e.delay < 1) txt(g, kinds[e.species], e.x, 426, { size: 20, color: "#fff" });
           if (e.delay > 0 || e.gone > 0.6) continue;
           g.save();
           g.globalAlpha = e.gone > 0 ? 1 - e.gone / 0.6 : 1;
@@ -1029,6 +1104,7 @@ export const tuberias: GameDef = mission({
           line(g, -9, -19, 5, 9, "#a3daa5", 3);
           if (e.stun > 0) ring(g, 0, 0, 40, "#ffce51", Math.min(1, e.stun / 5));
           g.restore();
+          if (wait > 0) continue;
           card(g, e.x - 48, e.y - 140, 96, 84, {
             fill: "#fff",
             fill2: "#e6f0ff",
@@ -1041,23 +1117,65 @@ export const tuberias: GameDef = mission({
             txt(g, String(Math.ceil(e.stun)), e.x, e.y, { size: 22, color: "#fff", stroke: "#173844", sw: 5 });
           if (ctx.hintOn && e.w === rd.target) ring(g, e.x, e.y, 46, "#9cffe1", 0.55);
         }
-        if (P.inv <= 0 || Math.floor(ctx.t * 12) % 2 === 0) runner(g, P.x, P.y, ctx.t);
+        if (jet) {
+          for (let i = -3; i <= 3; i++) {
+            const dx = i * 7;
+            line(
+              g,
+              P.x + dx,
+              P.y,
+              P.x + dx * 2 + Math.sin(ctx.t * 9 + i) * 19,
+              GROUND,
+              i % 2 ? "#82fff9" : "#10b5fa",
+              8,
+            );
+          }
+          line(g, kick, kickY(), kick, GROUND - 32, "#b8fffa", 6);
+          ring(g, kick, kickY(), 34, "#c8ffec");
+          oval(g, kick, kickY(), 29, 21, "#25df96");
+          if (!catchCoin) {
+            ring(g, jetTarget, 440, 39 + 4 * Math.sin(ctx.t * 9), "#ffde57");
+            txt(g, "✦", jetTarget, 440, { size: 49, color: "#fff681", stroke: "#b35c04", sw: 4 });
+          }
+        }
+        if (P.inv > 0) ring(g, P.x, P.y - 42, 51, "#6bffde");
+        runner(g, P.x, P.y, ctx.t);
       },
       down(p) {
-        if (p.y > 270 && p.y < 399 && p.x > 455) {
+        if (jet) {
+          steering = clamp(p.x, 60, 660);
+          ctx.sfx("tick");
+          return;
+        }
+        if (bonusTime) {
+          steering = p.x;
+          return;
+        }
+        if (p.y > 270 && p.y < 388 && p.x > 455) {
           companion = !companion;
           ctx.sfx("flip");
           return;
         }
-        if (p.y > 270 && p.y < 399 && Math.abs(p.x - 360) < 96) shock();
+        if (p.y > 270 && p.y < 389 && Math.abs(p.x - 360) < 96) shock();
+        else {
+          read = reading(ctx, 0);
+          pulseOnly = false;
+          jump();
+        }
       },
       dir(d) {
         if (read) return;
-        if (d === "up") jump();
+        if (d === "up") {
+          pulseOnly = false;
+          jump();
+        }
         if (d === "down") shock();
       },
       act() {
-        if (!read) jump();
+        if (!read) {
+          pulseOnly = false;
+          jump();
+        }
       },
       dbg: () => ({
         read,

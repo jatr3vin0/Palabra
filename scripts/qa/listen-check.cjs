@@ -105,6 +105,7 @@ async function probe({ id, level, late, arrival, pulse }) {
       if (start >= 0 && !tap) {
         seen++;
         if (answers.length || s.lives < life) break;
+          if (pulse && id==="tuberias" && frame===start) scene.down({x:360,y:326});
         if (frame - start >= (late ? 720 : 6)) {
           if (board) break;
           eligible = true;
@@ -112,7 +113,7 @@ async function probe({ id, level, late, arrival, pulse }) {
             scene.down?.(pos);
             scene.up?.(pos);
             // A defensive pulse during a beam approach must preserve the chosen lens.
-            if (pulse) scene.dir("down");
+            if (pulse && id==="rayo") scene.dir("down");
             tap = true;
           }
         }
@@ -157,7 +158,7 @@ async function probe({ id, level, late, arrival, pulse }) {
             if (!route?.target) throw Error("No initial call for " + id);
             arrival = route.target;
           }
-          for (const pulse of id === "rayo" ? [false, true] : [false]) {
+          for (const pulse of id === "rayo" || id === "tuberias" ? [false, true] : [false]) {
             const result = await p.evaluate(probe, { id, level, late, arrival, pulse });
             console.log(JSON.stringify(result));
             if (!result.pass) process.exitCode = 1;
