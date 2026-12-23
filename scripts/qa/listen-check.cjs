@@ -2,7 +2,7 @@
 // Check idle survival and taps at the positions actually painted on screen.
 const { play } = require("./game-contract.cjs");
 const { chromium, devices } = require("playwright");
-async function probe({ id, level, late, arrival }) {
+async function probe({ id, level, late, arrival, pulse }) {
   const q = __quest,
     engine = q.engine;
   if (!arrival) {
@@ -111,6 +111,8 @@ async function probe({ id, level, late, arrival }) {
           if (pos) {
             scene.down?.(pos);
             scene.up?.(pos);
+            // A defensive pulse during a beam approach must preserve the chosen lens.
+            if (pulse) scene.dir("down");
             tap = true;
           }
         }
@@ -129,7 +131,7 @@ async function probe({ id, level, late, arrival }) {
   const covered = start >= 0;
   const pass =
     covered && !waitingDamage && !answers.includes(false) && (board ? s.lives >= life : tap && answers.includes(true));
-  return { id, level, late, seen, tap, eligible, answers, damage, waitingDamage, hp: s.lives - life, pass };
+  return { id, level, late, pulse, seen, tap, eligible, answers, damage, waitingDamage, hp: s.lives - life, pass };
 }
 (async () => {
   const browser = await chromium.launch();
@@ -155,9 +157,11 @@ async function probe({ id, level, late, arrival }) {
             if (!route?.target) throw Error("No initial call for " + id);
             arrival = route.target;
           }
-          const result = await p.evaluate(probe, { id, level, late, arrival });
-          console.log(JSON.stringify(result));
-          if (!result.pass) process.exitCode = 1;
+          for (const pulse of id === "rayo" ? [false, true] : [false]) {
+            const result = await p.evaluate(probe, { id, level, late, arrival, pulse });
+            console.log(JSON.stringify(result));
+            if (!result.pass) process.exitCode = 1;
+          }
         }
   } finally {
     await browser.close();

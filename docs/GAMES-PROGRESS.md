@@ -1,6 +1,6 @@
 # Games-final rebuild
 
-In order by type. Only entries marked complete have passed their release checks. Next game is Rayo. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
+In order by type. Only entries marked complete have passed their release checks. Next game is Campanas. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
 
 ## Runners
 
@@ -89,3 +89,12 @@ In order by type. Only entries marked complete have passed their release checks.
 - Hook. Catch a parachute with a diving rescue plane and bank back up through a formation, dropping a line of depth charges on the fleet below.
 - Dive straight to a tapped load. Correct rescues replenish armor, add escorts and drop four charges that clear a lane. Mistakes lose an escort and trail smoke. Protected friendly pickups, separated armor from lives and kept escorts on screen. Added gunboats, fan formations, volcanic islands and split attacks before the moving deck landing.
 - Replayed two dives on 1/5/10. Contract 70/70, WebKit taps 10/10 and phone 10/10, listening 20/20, 40 captures reviewed.
+
+The expanded contract also passed 740/740 cases for the first ten games.
+
+### Rayo · complete
+
+- Plays 1/5/10. Gunfire crosses the pictures, a shot that visibly connects takes seconds to count, and the ring button breaks a lock without a clear benefit.
+- Hook. Hijack a wall turret with the spoken beam and bounce its shot down the trench to chain through the defenses.
+- A correct lock powers a five-turret ricochet that cuts through drones and incoming fire. Misses short the weapon. Blocked shots at lenses and queued defensive pulses. Alternating turret layouts, crossfire, weaving waves, split bolts and radial volleys lead to a three-part core.
+- Replayed 1/5/10 including simultaneous selection and pulse. Contract 70/70, WebKit taps 10/10 and phone 10/10, 40 captures reviewed. Added a simultaneous pulse test after losing a lock within one frame. All 40 listening and pulse cases passed three times.
