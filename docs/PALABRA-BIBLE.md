@@ -323,3 +323,7 @@ Shared fixes (all 55 games): one persistent, tap-unlocked audio element (`src/li
 Check: `node scripts/qa/phone-check.cjs` (SOUND, LATE, COVER, TEXT, ENGLISH, END, ERROR; per game and level; screenshots with SHOTS). It cannot judge fun or looks: look at the screenshots too. It plays under an emulation of iPhone's audio rule, not a real iPhone.
 
 Baseline on 2026-12-23, level 1, before the other 52 games are reworked: 28/55 passed (18 LATE, 11 ENGLISH, 2 COVER, 1 NO-WORD: zona, 1 CRASH: aventura opens its world map first, so the check must pick a level there).
+
+### §9q Games-final verification
+
+The 55-game report is in docs/GAME-AUDIT-RESULTS.md. The expanded contract has 1,546 cases including three stationary lanes in Zona. Use scripts/qa/game-life.cjs for real-time browser wins, losses, replay, exit and the first-miss waiver. Use scripts/qa/phone-check.cjs for phone-size sampling. The latter intentionally ends the sample and cannot certify a win. The 550 level checks use Chromium emulation. Device play and listening review are separate. The exact narrator inventory is in docs/MISSING-VOICE.md.

@@ -62,7 +62,7 @@ const roster = [
 const games = process.argv.length > 2 ? process.argv.slice(2) : roster;
 if (require.main === module && games.some((id) => !roster.includes(id))) throw Error("Missing game driver");
 
-async function play({ id, level, test, pack, realtime = false, replay = false, fresh = false }) {
+async function play({ id, level, test, pack, lane = 1, realtime = false, replay = false, fresh = false }) {
   const q = window.__quest;
   const engine = q.engine;
   const pad = {
@@ -235,7 +235,9 @@ async function play({ id, level, test, pack, realtime = false, replay = false, f
     const blind = test === "C",
       wrong = test === "D";
     const pick = () => (wrong ? (target + 1) % choices : target);
-    for (; frames < 60 * 300 && !c.over; frames++) {
+    // Keep the 300-second deadline on both 60 Hz and 120 Hz displays.
+    const deadline = performance.now() + 300_000;
+    for (; !c.over && (realtime ? performance.now() < deadline : frames < 60 * 300); frames++) {
       const state = debug();
       if (realtime && ((fresh && window.freeTry) || (replay && c.progress >= Math.ceil(c.goal / 2)))) {
         return { pass: !c.over, progress: c.progress, goal: c.goal, seconds: c.t, free: window.freeTry };
@@ -965,7 +967,8 @@ async function play({ id, level, test, pack, realtime = false, replay = false, f
         actions++;
       } else if (id === "zona") {
         const { plane, dest, signal, relays, drift, guard, scroll, cycle } = state;
-        const tower = signal && relays[blind ? 1 : pick()];
+        // Move to the tower showing the chosen engine item, even after a layout shuffle.
+        const tower = signal && relays[blind ? lane : signal.options.indexOf(options[pick()])];
         const aim = tower ? tower.x - drift : 360;
         if (Math.abs(plane.x - aim) > 32 && Math.abs(dest.x - plane.x) < 6) {
           const d = aim > plane.x ? "right" : "left";
@@ -1122,6 +1125,7 @@ if (require.main === module)
           cases.push({ id, level, test: "A", pack: "normal" });
           if ([1, 5, 10].includes(level)) {
             for (const pack of ["long", "short", "text"]) cases.push({ id, level, test: "B", pack });
+            if (id === "zona") for (const lane of [0, 2]) cases.push({ id, level, test: "C", pack: "normal", lane });
             for (const test of ["C", "D", "E"]) cases.push({ id, level, test, pack: "normal" });
           }
         }

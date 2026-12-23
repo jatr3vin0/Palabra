@@ -108,8 +108,17 @@ export function delta(c: GameCtx, radio = false) {
     sector === 1 && Math.abs(plane.x - river(scroll - plane.y + 372)) < 65 ? 44 * Math.sin(scroll / 140) : 0;
   const quota = () => Math.ceil(((sector + 1) * c.goal) / 3);
   const armed = () => c.t - askedAt >= 4;
+  let lastLane = -1, consecutive = 0;
   function scan() {
-    signal = c.round(3, { speak: false });
+    const round = c.round(3, { speak: false });
+    // A stationary aircraft cannot clear the sector. Keep the exact same
+    // learning round, but move a third consecutive hit to another tower.
+    const options = round.options.slice();
+    if (consecutive >= 2 && options[lastLane] === round.target) {
+      const alternate = (lastLane + 1 + Math.floor(Math.random() * 2)) % 3;
+      [options[lastLane], options[alternate]] = [options[alternate], options[lastLane]];
+    }
+    signal = { ...round, options };
     askedAt = c.t;
     c.setPrompt({ say: signal.target.es, es: signal.target.es });
     c.say(signal.target.es);
@@ -125,6 +134,9 @@ export function delta(c: GameCtx, radio = false) {
     c.answer(ok, a.x, mapY(a.m), signal.target);
     c.fx.burst(a.x, mapY(a.m), ok ? "#7fffea" : "#ff5837", ok ? 39 + c.combo * 4 : 66);
     if (ok) {
+      const lane = relays.indexOf(a);
+      consecutive = lane === lastLane ? consecutive + 1 : 1;
+      lastLane = lane;
       cleared++;
       cancel = silent = true;
       score += 2;

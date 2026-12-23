@@ -1,14 +1,85 @@
 # Palabra game review
 
+## Final verification
+
+All 55 games passed 1,546 learned-word cases. A requires a win on each level, B tests long, short and pictureless words at 1, 5 and 10, C ignores meaning, D deliberately chooses wrong and E wins full levels using simulated gamepad input. The win check uses session.endWin. C and D must never win. The 165 controller runs completed the objective. This measures the tested strategies, not the impossibility of a lucky guess.
+
+The phone column counts distinct levels with passing phone-check results after fixes, combining the original sweeps and reruns. Real time counts one fresh-save first miss plus loss, replay with halfway exit and full win at each of levels 1, 5 and 10. These are scripted browser runs on the normal animation clock. Screenshots of starts, questions, successes, mistakes and results were reviewed using contact sheets and targeted full-size checks. Chromium with an iPhone profile is not physical Safari. Human difficulty, pronunciation and hardware controls remain unverified.
+
+| Game | A | B | C | D | E | Phone | Real time |
+|---|---|---|---|---|---|---|---|
+| carriles | 10/10 | 9/9 | 3/3 | 3/3 | 3/3 | 10/10 | 10/10 |
+| invasores | 10/10 | 9/9 | 3/3 | 3/3 | 3/3 | 10/10 | 10/10 |
+| simon | 10/10 | 9/9 | 3/3 | 3/3 | 3/3 | 10/10 | 10/10 |
+| zona | 10/10 | 9/9 | 9/9 | 3/3 | 3/3 | 10/10 | 10/10 |
+| aventura | 10/10 | 9/9 | 3/3 | 3/3 | 3/3 | 10/10 | 10/10 |
+| bloques | 10/10 | 9/9 | 3/3 | 3/3 | 3/3 | 10/10 | 10/10 |
+| columnas | 10/10 | 9/9 | 3/3 | 3/3 | 3/3 | 10/10 | 10/10 |
+| pildoras | 10/10 | 9/9 | 3/3 | 3/3 | 3/3 | 10/10 | 10/10 |
+| gemas | 10/10 | 9/9 | 3/3 | 3/3 | 3/3 | 10/10 | 10/10 |
+| burbujas | 10/10 | 9/9 | 3/3 | 3/3 | 3/3 | 10/10 | 10/10 |
+| vuelo | 10/10 | 9/9 | 3/3 | 3/3 | 3/3 | 10/10 | 10/10 |
+| escalada | 10/10 | 9/9 | 3/3 | 3/3 | 3/3 | 10/10 | 10/10 |
+| ahorcado | 10/10 | 9/9 | 3/3 | 3/3 | 3/3 | 10/10 | 10/10 |
+| adivina | 10/10 | 9/9 | 3/3 | 3/3 | 3/3 | 10/10 | 10/10 |
+| crucigrama | 10/10 | 9/9 | 3/3 | 3/3 | 3/3 | 10/10 | 10/10 |
+| deletrea | 10/10 | 9/9 | 3/3 | 3/3 | 3/3 | 10/10 | 10/10 |
+| parejas | 10/10 | 9/9 | 3/3 | 3/3 | 3/3 | 10/10 | 10/10 |
+| conecta | 10/10 | 9/9 | 3/3 | 3/3 | 3/3 | 10/10 | 10/10 |
+| bandejas | 10/10 | 9/9 | 3/3 | 3/3 | 3/3 | 10/10 | 10/10 |
+| frases | 10/10 | 9/9 | 3/3 | 3/3 | 3/3 | 10/10 | 10/10 |
+| carrera | 10/10 | 9/9 | 3/3 | 3/3 | 3/3 | 10/10 | 10/10 |
+| barriles | 10/10 | 9/9 | 3/3 | 3/3 | 3/3 | 10/10 | 10/10 |
+| tuberias | 10/10 | 9/9 | 3/3 | 3/3 | 3/3 | 10/10 | 10/10 |
+| comando | 10/10 | 9/9 | 3/3 | 3/3 | 3/3 | 10/10 | 10/10 |
+| piramide | 10/10 | 9/9 | 3/3 | 3/3 | 3/3 | 10/10 | 10/10 |
+| justa | 10/10 | 9/9 | 3/3 | 3/3 | 3/3 | 10/10 | 10/10 |
+| excava | 10/10 | 9/9 | 3/3 | 3/3 | 3/3 | 10/10 | 10/10 |
+| hamburguesa | 10/10 | 9/9 | 3/3 | 3/3 | 3/3 | 10/10 | 10/10 |
+| arcoiris | 10/10 | 9/9 | 3/3 | 3/3 | 3/3 | 10/10 | 10/10 |
+| pompas | 10/10 | 9/9 | 3/3 | 3/3 | 3/3 | 10/10 | 10/10 |
+| nieve | 10/10 | 9/9 | 3/3 | 3/3 | 3/3 | 10/10 | 10/10 |
+| selva | 10/10 | 9/9 | 3/3 | 3/3 | 3/3 | 10/10 | 10/10 |
+| empuja | 10/10 | 9/9 | 3/3 | 3/3 | 3/3 | 10/10 | 10/10 |
+| piedras | 10/10 | 9/9 | 3/3 | 3/3 | 3/3 | 10/10 | 10/10 |
+| honda | 10/10 | 9/9 | 3/3 | 3/3 | 3/3 | 10/10 | 10/10 |
+| ladrillos | 10/10 | 9/9 | 3/3 | 3/3 | 3/3 | 10/10 | 10/10 |
+| buscaminas | 10/10 | 9/9 | 3/3 | 3/3 | 3/3 | 10/10 | 10/10 |
+| bombas | 10/10 | 9/9 | 3/3 | 3/3 | 3/3 | 10/10 | 10/10 |
+| flipper | 10/10 | 9/9 | 3/3 | 3/3 | 3/3 | 10/10 | 10/10 |
+| misiles | 10/10 | 9/9 | 3/3 | 3/3 | 3/3 | 10/10 | 10/10 |
+| laberinto | 10/10 | 9/9 | 3/3 | 3/3 | 3/3 | 10/10 | 10/10 |
+| calle | 10/10 | 9/9 | 3/3 | 3/3 | 3/3 | 10/10 | 10/10 |
+| serpiente | 10/10 | 9/9 | 3/3 | 3/3 | 3/3 | 10/10 | 10/10 |
+| comecocos | 10/10 | 9/9 | 3/3 | 3/3 | 3/3 | 10/10 | 10/10 |
+| defensor | 10/10 | 9/9 | 3/3 | 3/3 | 3/3 | 10/10 | 10/10 |
+| aviones | 10/10 | 9/9 | 3/3 | 3/3 | 3/3 | 10/10 | 10/10 |
+| capsulas | 10/10 | 9/9 | 3/3 | 3/3 | 3/3 | 10/10 | 10/10 |
+| modulo | 10/10 | 9/9 | 3/3 | 3/3 | 3/3 | 10/10 | 10/10 |
+| campanas | 10/10 | 9/9 | 3/3 | 3/3 | 3/3 | 10/10 | 10/10 |
+| rayo | 10/10 | 9/9 | 3/3 | 3/3 | 3/3 | 10/10 | 10/10 |
+| tunel | 10/10 | 9/9 | 3/3 | 3/3 | 3/3 | 10/10 | 10/10 |
+| ciempies | 10/10 | 9/9 | 3/3 | 3/3 | 3/3 | 10/10 | 10/10 |
+| meteoros | 10/10 | 9/9 | 3/3 | 3/3 | 3/3 | 10/10 | 10/10 |
+| neon | 10/10 | 9/9 | 3/3 | 3/3 | 3/3 | 10/10 | 10/10 |
+| escuadron | 10/10 | 9/9 | 3/3 | 3/3 | 3/3 | 10/10 | 10/10 |
+
+### Regressions and reruns
+
+- A later full run exposed a blind level 1 Zona victory with eight center hits and a single miss. After two hits in the same lane a third target there changes places with a different tower. The engine round and answer credit are unchanged. C now camps each of the three lanes separately. Zona and the pilots passed 354/354 across three reruns, followed by the full passing sweep.
+- Serpiente, Comando, Excava and Bombas each passed three complete ten-level phone sweeps after correcting covered targets. Other controls were checked again in the affected games. The pilot check passed simultaneous touch, speaker replay, six-second reminders and silence after answering.
+- Flipper 5 and Pirámide 10 had full word credit but were still playing when the real-time driver stopped at 150 seconds. It assumed 60 frames per second on a 120 Hz browser. The same 300-second deadline now uses elapsed time. Both games passed three full repeated lifecycle runs, 60/60 checks. No victory or penalty criteria changed.
+- Use LEVELS=1-10 SHOTS=<directory> node scripts/qa/phone-check.cjs <game> for the phone sampler. It forces a loss at the end of a sample. Use SHOTS=<directory> node scripts/qa/game-life.cjs <game> for actual normal-speed outcomes and reward screens. Set QUEST_URL to the newly built static site. The static build uses ALLOW_MISSING_VOICE=1. The exact missing lines are recorded in MISSING-VOICE.md.
+
 ## Verification after the fifth checkpoint
 
 The three full A–E sweeps ran 4,620 cases. The first passed 1,540/1,540. The next two had three losses in total. Aventura 8 and Nieve 10 lost to enemies with unused protection. Their drivers now spend the same earned power as the player. Comecocos 10 lost in a corridor. Activating protection alone still left intermittent failures at 3 and 6. Its planner calculated distances through the other two fruits and could loop at a junction. Route search now excludes the distractors. All three games passed five consecutive complete A–E runs (420/420). No score thresholds or penalties changed.
 
 Phone review exposed blocked cells in Serpiente, Excava and Bombas, plus the lower targets in Comando. The play areas now leave room for the thumb controls. Comando transforms the pointer back into world coordinates. Removed duplicated action art, raised the serving area in Hamburguesa and the lowest Pirámide row, and fixed the snake tunnel drawing a line across the board. Comecocos fades enemies over the options during preview. Carrera lets drivers steer during the approach before traffic reaches them. Short words no longer wrap mid-word in Parejas and Conecta. The phone check flags these splits and overlapping controls.
 
-Initial phone checks ran all ten levels of all 55 games. Rechecks and real-time play are still in progress. See the final verification section for superseding results when complete.
+The final results above supersede the provisional notes in the checkpoint history below.
 
-## Current batch
+## First checkpoint
 
 The existing games-final branch advanced to pilot-fixes at c2ec4a00. The registry still contains 55 unique IDs in its previous order. The table below separates contract runs from phone and real-time work.
 
@@ -145,7 +216,7 @@ Each result counts three runs of the learned-word browser tests. The costs below
 
 ## Original three-game pilot review
 
-The existing games-final branch incorporates palabra-rebuild at `e17f0919`. The integration order and all 55 registry entries are intact. This report covers three games.
+The existing games-final branch incorporates palabra-rebuild at `e17f0919`. The integration order and all 55 registry entries are intact. This historical section covers the three pilots.
 
 | Game and phone screenshot | A · levels 1–10 | B · stress | C · ignores words | D · wrong choices | E · full gamepad wins | Required words and choices | Reward | Wrong choice |
 |---|---|---|---|---|---|---|---|---|
@@ -157,11 +228,11 @@ The engine sets quotas of 8, 8, 10, 10, 12, 12, 14, 14, 16 and 16. Existing firs
 
 Each level changes the runner's obstacle sequence, the invaders' formation and fire pattern, or the arrangement of the four pictures. Starting at level 5, Simón also moves the pictures between lists. The three scenes use an animated introduction. Carriles and Invasores use shared thumb controls with independent pointer capture. Simón uses the pictures directly.
 
-## Verification
+## Reproduction
 
 Build with `ALLOW_MISSING_VOICE=1 bash scripts/build-static.sh`. Serve dist-quest on port 8123 or set QUEST_URL. With Playwright and Chromium installed, run the following commands.
 
-- `node scripts/qa/game-contract.cjs` runs 84 cases and prints JSON with session.endWin, goal, progress, elapsed game time and wrong-answer penalties. Each case uses learned words. A covers ten levels. B runs long, short and pictureless packs separately at levels 1, 5 and 10. C, D and E also use levels 1, 5 and 10. C continues with a fixed lane, weaves between bunkers or taps the same picture position. D deliberately chooses a distractor. E starts the selected scene and plays through the end using simulated controller buttons. The Simón driver maps the announced words back to the current pictures.
+- `node scripts/qa/game-contract.cjs` runs 1,546 cases and prints JSON with session.endWin, goal, progress, elapsed game time and wrong-answer penalties. Each case uses learned words. A covers ten levels. B runs long, short and pictureless packs separately at levels 1, 5 and 10. C, D and E also use levels 1, 5 and 10. C continues with a fixed lane, weaves between bunkers or taps the same picture position. D deliberately chooses a distractor. E starts the selected scene and plays through the end using simulated controller buttons. The Simón driver maps the announced words back to the current pictures.
 - `node scripts/qa/pilot-phone.cjs` plays level 1 at standard speed using browser animation frames and automated scene inputs. It captures the three 390 × 844 CSS-pixel screenshots at 2× resolution. It also holds two buttons together with Chromium touch events and checks the runner's actual movement and jump. A separate real-time session tests speaker taps, the six-second reminder and silence after wrong and right answers.
 
 The tests measure browser behavior and speech requests. Physical phone and controller use, recorded pronunciation and subjective sound quality need human review. The build succeeded. TypeScript reported zero diagnostics under src and 22 outside src. The [voice inventory](MISSING-VOICE.md) lists the two new Simón lines and all 428 missing narrator entries. No voice clips changed.
