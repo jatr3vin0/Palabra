@@ -331,7 +331,7 @@ async function check(b, id, level) {
       await p.screenshot({ path: `${SHOTS}/${id}-L${level}-right.png` });
     }
     // Check that the second streak leaves the player and hazards visible.
-    if (SHOTS && (id === "modulo" || id === "comando") && !(shot & 4) && (await p.evaluate(() => {
+    if (SHOTS && (id === "modulo" || id === "comando" || id === "aventura") && !(shot & 4) && (await p.evaluate(() => {
       const second = W.rounds.filter((r) => r.ok)[1];
       return second && performance.now() - second.done >= 410;
     }))) {

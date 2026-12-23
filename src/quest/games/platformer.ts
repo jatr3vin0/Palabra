@@ -131,7 +131,8 @@ export function build(world: number, n: number, rank = 0): Level {
     }
   };
 
-  floor(10);
+  floor(5);
+  for (let j = 4; j < 8; j++) coin(j, GR - 1);
   const K = 8 + Math.min(2, Math.floor(d / 4));
   const maxGap = d >= 16 ? 4 : 3;
   const kinds = ["flat", "blocks", "gap", "pipe", "stairs", "walkers"] as const;
@@ -342,6 +343,37 @@ export const aventura: GameDef = mission({
       P.inv = Math.max(P.inv, 6);
     });
     let calledAt = 0;
+    let wind = 0,
+      runway = 0,
+      launch = 0,
+      sprint = 0,
+      impulse = 0,
+      taps = 0;
+    const colors = ["#ffdf48", "#08e0d1", "#ee74ff"];
+    // Start the spring before a gap so the rising arc clears the bridge lip.
+    const pads = lev.gates.map((g) => {
+      for (let k = 21; k < 30; k++) if (lev.tiles[(g.c0 + k) * ROWS + GR] === AIR) return (g.c0 + k - 2) * TS;
+      return (g.c0 + 18) * TS;
+    });
+    const winds = pads.map((start) => {
+      const path = [];
+      for (let j = 0; j < 7; j++) {
+        const phase = j / 6,
+          height = [150, 206, 235, 184, 205][Math.min(4, Math.floor((ctx.level - 1) / 2))];
+        path.push({
+          x: start + j * 58,
+          y:
+            GROUND_Y -
+            54 -
+            Math.max(
+              height * Math.sin(phase * Math.PI),
+              lev.tiles[Math.floor((start + j * 58) / TS) * ROWS + GR - 3] === BRICK ? 192 : 0,
+            ),
+          got: false,
+        });
+      }
+      return path;
+    });
     let botOn = false,
       botHold = 0,
       banner = 3.2;
@@ -352,6 +384,7 @@ export const aventura: GameDef = mission({
     };
     const gateWords = (g: Gate) => g.rd?.options ?? [];
     const activate = (g: Gate) => {
+      wind = sprint = 0;
       g.active = true;
       g.rd = ctx.round(3);
       calledAt = ctx.t;
@@ -492,7 +525,11 @@ export const aventura: GameDef = mission({
       if (ok) {
         gear = powers[gi % 3];
         reserve = "escudo";
-        call(gear);
+        runway = pads[gi];
+        wind = gi + 1;
+        launch = 0;
+        if (chosen(ctx)) sprint = runway + 356;
+        ctx.fx.burst(P.x - cam, P.y - 54, colors[gi % 3], 36);
         points += 250;
         P.inv = Math.max(P.inv, 2.4);
         ctx.answer(true, sx - cam, sy);
@@ -501,6 +538,7 @@ export const aventura: GameDef = mission({
         gi = Math.min(gi + 1, lev.gates.length);
       } else {
         perfect = false;
+        sprint = wind = 0;
         gear = "";
         ctx.answer(false, sx - cam, sy, undefined);
         g.miss++;
@@ -521,6 +559,7 @@ export const aventura: GameDef = mission({
       P.vx = -P.face * 240;
     };
     const respawn = () => {
+      sprint = launch = 0;
       P.x = check;
       P.y = GROUND_Y;
       P.vx = P.vy = 0;
@@ -545,6 +584,7 @@ export const aventura: GameDef = mission({
           }
       }
       P.buf = 0.13;
+      impulse = 0.22;
     };
     const solidAt = (x0: number, y0: number, x1: number, y1: number): boolean => {
       for (let c = Math.floor(x0 / TS); c <= Math.floor((x1 - 0.01) / TS); c++)
@@ -623,6 +663,21 @@ export const aventura: GameDef = mission({
         // ---- input
         let ax = (ctx.held("right") ? 1 : 0) - (ctx.held("left") ? 1 : 0),
           jumpHeld = ctx.held("up");
+        impulse -= dt;
+        taps -= dt;
+        if (ax < 0) sprint = 0;
+        if (!ax && taps > 0) ax = 1;
+        if (!ax && !gi && !g?.active) ax = 1;
+        if (!ax && sprint && P.x < sprint && !g?.active) ax = 1;
+        if (sprint && P.x >= sprint) sprint = 0;
+        if (wind && P.x > runway + 420 && P.on && T(Math.floor(P.x / TS), GR) === GROUND) wind = 0;
+        if (wind && P.x > runway - 30 && P.x < runway + 56 && P.on && ax > 0 && !launch) {
+          launch = 1;
+          P.buf = 0.15;
+          impulse = 0.6;
+          ctx.sfx("jump");
+          ctx.fx.burst(P.x - cam, P.y - 15, "#79ffff", 30);
+        }
         if (chosen(ctx) && destination !== undefined) {
           const gate = lev.gates[gi];
           const x =
@@ -794,7 +849,7 @@ export const aventura: GameDef = mission({
           P.buf = 0;
           ctx.sfx("jump");
         }
-        P.vy += GRAV * (P.vy < 0 && !jumpHeld ? 2.3 : 1) * dt;
+        P.vy += GRAV * (P.vy < 0 && !jumpHeld && impulse <= 0 ? 2.3 : 1) * dt;
         P.vy = Math.min(P.vy, 1500);
         // ---- move X
         let nx = P.x + P.vx * dt;
@@ -844,6 +899,33 @@ export const aventura: GameDef = mission({
           P.on = true;
           P.vy = 0;
           ny = GROUND_Y;
+        }
+        if (wind) {
+          const path = winds[wind - 1];
+          for (const orb of path)
+            if (!orb.got && Math.abs(orb.x - P.x) < 48 && Math.abs(orb.y - ny + 46) < 105) {
+              orb.got = true;
+              points += 40;
+              P.inv = Math.max(P.inv, 0.65);
+              ctx.sfx("tick");
+              ctx.fx.burst(orb.x - cam, orb.y, colors[(wind - 1) % 3], 12);
+            }
+          // An energized trail catches one short landing over open space.
+          if (
+            ny >= GROUND_Y &&
+            P.vy > 0 &&
+            T(Math.floor(P.x / TS), GR) === AIR &&
+            P.x > runway &&
+            path.some((o) => o.got)
+          ) {
+            ny = GROUND_Y - 8;
+            P.vy = -1060;
+            P.on = false;
+            impulse = 0.45;
+            ctx.fx.burst(P.x - cam, ny, "#5aeaff", 45);
+            ctx.sfx("jump");
+            wind = 0;
+          }
         }
         P.y = ny;
         if (P.on && slam)
@@ -979,6 +1061,20 @@ export const aventura: GameDef = mission({
             0.9 + (i % 2) * 0.35,
             0.85,
           );
+        // Different landmarks for the two routes through each biome.
+        if (n >= 2) {
+          const tower = theme === "water" ? "#17467577" : "#53364c66";
+          g.fillStyle = tower;
+          for (let j = 0; j < 5; j++) {
+            const x = j * 218 - ((cam * 0.3) % 218),
+              y = 464 + 39 * Math.sin(j * 3);
+            g.fillRect(x, y, 58, 710 - y);
+            for (let k = 0; k < 3; k++) g.fillRect(x + k * 22, y - 18, 14, 18);
+            g.fillStyle = "#ffe8a3";
+            g.fillRect(x + 22, y + 29, 13, 30);
+            g.fillStyle = tower;
+          }
+        }
         // bushes
         for (let i = 0; i < 14; i++) {
           const bx = ((((i * 330 - cam * 0.55) % 4600) + 4600) % 4600) - 200;
@@ -992,7 +1088,13 @@ export const aventura: GameDef = mission({
         }
         const c0 = Math.max(0, Math.floor(cam / TS) - 1),
           c1 = Math.min(lev.W - 1, Math.ceil((cam + 720) / TS) + 1);
-        const word = (i: number, gt: Gate) => gt.rd?.options[i];
+        const marker = (i: number, x: number, y: number) => {
+          g.fillStyle = colors[i];
+          g.beginPath();
+          g.arc(x, y, 17, 0, Math.PI * 2);
+          g.fill();
+          txt(g, ["◆", "●", "▲"][i], x, y, { size: 22, color: "#152048" });
+        };
         // tiles
         for (let c = c0; c <= c1; c++)
           for (let r = 0; r < ROWS; r++) {
@@ -1055,11 +1157,7 @@ export const aventura: GameDef = mission({
               if (tt === WBLOCK) {
                 const gt = lev.gates[gi];
                 const idx = gt ? [0, 1, 2].find((i) => gt.c0 + 4 + i * 4 === c) : undefined;
-                const w = gt && gt.active && idx !== undefined ? word(idx, gt) : undefined;
-                if (w && gt && gt.rd)
-                  ctx.item(g, w, w.emoji ? "w2p" : "w2e", x + 32, y - 58, 66, {
-                    hl: ctx.hintOn && w.id === gt.rd.target.id ? 1 : 0,
-                  });
+                if (gt?.active && idx !== undefined) marker(idx, x + 32, y - 24);
               }
             } else if (tt === STONE) {
               g.fillStyle = lin(g, x, y, x + TS, y + TS, [
@@ -1146,11 +1244,7 @@ export const aventura: GameDef = mission({
               g.fill();
             }
             g.restore();
-            const w = k === gi ? word(i, gg) : undefined;
-            if (w && gg.rd && gg.active && !gg.solved)
-              ctx.item(g, w, w.emoji ? "w2p" : "w2e", dx, GROUND_Y - 150, 66, {
-                hl: ctx.hintOn && w.id === gg.rd.target.id ? 1 : 0,
-              });
+            if (k === gi && gg.active && !gg.solved) marker(i, dx, GROUND_Y - 155);
             if (k === gi && gg.active && !gg.solved && Math.abs(P.x - doorX(gg, i)) < 46)
               txt(g, "▲", dx, GROUND_Y - 118, { size: 30, color: "#fff", stroke: "rgba(0,0,0,.6)", sw: 6 });
           }
@@ -1285,11 +1379,7 @@ export const aventura: GameDef = mission({
           }
           g.restore();
           if (e.kind === "wbug" && !e.dead && gt && e.gate === gi && gt.active && gt.rd) {
-            const w = gt.rd.options[e.idx ?? 0];
-            if (w)
-              ctx.item(g, w, w.emoji ? "w2p" : "w2e", ex, ey - 96, 60, {
-                hl: ctx.hintOn && w.id === gt.rd.target.id ? 1 : 0,
-              });
+            marker(e.idx ?? 0, ex, ey - 90);
           }
         }
         // checkpoint, flag, castle
@@ -1351,28 +1441,52 @@ export const aventura: GameDef = mission({
           g.fillStyle = "#83e9ec";
           g.fillRect(x - 67, lift.y, 134, 5);
           if (lift.kind === 2)
-            txt(g, "empuja →", x, lift.y - 22, { size: 20, color: "#fff", stroke: "#203151", sw: 4 });
+            txt(g, "››", x + 15 * Math.sin(t * 6), lift.y - 22, { size: 34, color: "#fff", stroke: "#203151", sw: 4 });
         }
         if (coinsGot >= 5) {
           for (let i = 0; i < 3; i++) {
-            const x = 180 + i * 180;
+            const x = 223 + i * 137;
             g.fillStyle = "#182649ed";
-            rr(g, x - 83, 840, 166, 77, 18);
+            rr(g, x - 63, 811, 126, 70, 18);
             g.fill();
-            txt(g, offerings[i] + " · 5", x, 877, { size: 23, color: "#ffd578" });
+            txt(g, ["♥", "🗺", "🛡"][i] + " · 5", x, 846, { size: 30, color: "#ffd578" });
           }
+        }
+        if (wind) {
+          const tint = colors[(wind - 1) % 3];
+          g.strokeStyle = tint;
+          g.lineWidth = 6;
+          const path = winds[wind - 1];
+          g.beginPath();
+          g.moveTo(runway - cam, GROUND_Y);
+          for (const orb of path) g.lineTo(orb.x - cam, orb.y);
+          g.stroke();
+          for (const orb of path)
+            if (!orb.got) {
+              g.fillStyle = "#fffce7";
+              g.beginPath();
+              g.arc(orb.x - cam, orb.y, 14 + 3 * Math.sin(t * 9), 0, 6.29);
+              g.fill();
+              g.stroke();
+            }
+          for (let x = P.x + 56; x < runway && x < cam + 690; x += 92)
+            txt(g, "›", x - cam, GROUND_Y - 30, { size: 54, color: tint, stroke: "#182541", sw: 4 });
         }
         // player
         if (theme === "water") {
           g.fillStyle = "#21baff66";
           g.fillRect(0, GROUND_Y - 100, 720, 400);
           const bx = 400 + Math.ceil((cam - 440) / 900) * 900 - cam;
-          txt(g, "aire", bx, 675, { size: 22, color: "#fff", stroke: "#185a94", sw: 5 });
+          g.strokeStyle = "#fff";
+          g.lineWidth = 4;
+          g.beginPath();
+          g.arc(bx, 681, 14, 0, 6.29);
+          g.stroke();
           g.fillStyle = "#55eaff";
-          g.fillRect(180, 257, air * 50, 10);
+          if (!gt?.active) g.fillRect(180, 257, air * 50, 10);
         }
         if (theme === "desert" && elapsed % 9 > 6) {
-          txt(g, "¡lluvia! → rápido", 360, 360, { size: 26, color: "#efff82", stroke: "#152940", sw: 6 });
+          if (!gt?.active) txt(g, "☂ →", 94, 370, { size: 40, color: "#efff82", stroke: "#152940", sw: 6 });
           g.fillStyle = "#cbff8a";
           for (let i = 0; i < 42; i++) g.fillRect(i * 18, (elapsed * 550 + i * 151) % 735, 3, 25);
         }
@@ -1438,8 +1552,8 @@ export const aventura: GameDef = mission({
           g.fillRect(45, 240, 130, 12);
           g.fillStyle = "#39f4e6";
           g.fillRect(45, 240, 65 * pace, 12);
-          label(gear + "  " + (reserve ? "↓ " + reserve : coinsGot >= 5 ? "↓ pan" : ""), 355, 218);
-          label(points + " pts", 615, 251);
+          if (reserve) label("🛡", 355, 242);
+          label("★ " + points, 615, 251);
         }
         if (gear === "chaqueta" || gear === "botas") {
           g.fillStyle = "#ffc145";
@@ -1457,9 +1571,8 @@ export const aventura: GameDef = mission({
           g.arc(P.x - cam, P.y - 43, 54 + 3 * Math.sin(t * 9), 0, 6.284);
           g.stroke();
         }
-        const blink = P.inv > 0 && P.inv < 0.65 && Math.floor(t * 16) % 2 === 0;
-        if (!blink)
-          person(g, P.x - cam, P.y + 4, 0.8, skin, P.run, { walk: P.on && Math.abs(P.vx) > 20 ? 1 : 0, face: P.face });
+
+        person(g, P.x - cam, P.y + 4, 0.8, skin, P.run, { walk: P.on && Math.abs(P.vx) > 20 ? 1 : 0, face: P.face });
         for (const p of parts) {
           g.globalAlpha = clamp(p.life, 0, 1);
           g.fillStyle = p.c;
@@ -1480,13 +1593,14 @@ export const aventura: GameDef = mission({
           person(g, 360 + P.x - secret, 721, 0.88, skin, t, { walk: 1 });
         }
         // hud bits
-        txt(g, `◉ ${coinsGot}`, 60, 214, {
-          size: 28,
-          color: "#fff",
-          stroke: "rgba(20,30,70,.8)",
-          sw: 6,
-          align: "left",
-        });
+        if (!gt?.active)
+          txt(g, `◉ ${coinsGot}`, 60, 214, {
+            size: 28,
+            color: "#fff",
+            stroke: "rgba(20,30,70,.8)",
+            sw: 6,
+            align: "left",
+          });
         // Read the full route even before the far door scrolls into view.
         if (gt?.active && gt.rd && !gt.solved && !vault) {
           const symbol = gt.type === "bloques" ? "↑" : gt.type === "puertas" ? "▲" : "↓";
@@ -1494,15 +1608,28 @@ export const aventura: GameDef = mission({
             const w = gt.rd.options[i],
               x = 166 + 194 * i;
             ctx.item(g, w, w.emoji ? "w2p" : "w2e", x, 269, 105, { hl: ctx.hintOn && w === gt.rd.target ? 1 : 0 });
-            txt(g, symbol, x, 349, { size: 29, color: "#fff", stroke: "#24304a", sw: 5 });
+            marker(i, x, 348);
+            if (chosen(ctx) === w) {
+              g.strokeStyle = colors[i];
+              g.lineWidth = 6;
+              g.beginPath();
+              g.moveTo(x, 370);
+              const pos = gt.type === "bichos" ? lev.ens.find((e) => e.gate === gi && e.idx === i)?.x : doorX(gt, i);
+              g.lineTo(clamp((pos ?? 0) - cam, 24, 696), gt.type === "bloques" ? 460 : 590);
+              g.stroke();
+              txt(g, symbol, x + 45, 348, { size: 28, color: "#fff", stroke: "#172037", sw: 4 });
+            }
           }
         }
       },
       down(p) {
-        if (p.y >= 840 && p.y <= 917) buy(Math.floor((p.x - 90) / 180));
+        if (p.y >= 811 && p.y <= 881 && coinsGot >= 5) buy(Math.floor((p.x - 155) / 137));
+        else if (p.y < GROUND_Y - 90) jumpPress();
+        else taps = 0.7;
       },
       act: jumpPress,
       dir(d) {
+        if (d === "right") taps = 0.17;
         if (d === "up") jumpPress();
         else if (d === "down") use();
       },
