@@ -1268,7 +1268,7 @@ function puzzle(v: Variant): GameDef {
           txt(g, "sigue", nx, 245, { size: 20, color: "#fff", stroke: "#192343", sw: 4 });
           for (let i = 0; i < 3; i++) {
             const p = i === 0 ? nextP : queue[i - 1];
-            for (const q of p.cells) drawCell(g, v, q.cell, nx - 15 + q.dc * 21, 279 + i * 79 + q.dr * 21, 21);
+            for (const q of p.cells) drawCell(g, v, q.cell, nx - 15 + q.dc * 18, 276 + i * 63 + q.dr * 18, 18);
           }
           card(g, 30, 252, 126, 112, { fill: swapped ? "#465167" : "#266993", fill2: "#15213e", r: 17 });
           txt(g, noHold() ? "cerrado" : "reserva", 93, 274, { size: 18, color: "#fff" });

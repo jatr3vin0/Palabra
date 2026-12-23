@@ -2,19 +2,19 @@ import { onSurge } from "./surge";
 import { guided } from "./coach";
 import { T } from "../spoken";
 import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
-import { glass, slab, line, type G } from "./field";
+import { slab, line, type G } from "./field";
 export const crucigrama: GameDef = {
   id: "crucigrama",
   mechanic: "crossing-letters",
   icon: "🧩",
   name: { es: "Letras cruzadas", en: "Crossing Letters" },
   theme: "castle",
-  goal: 3,
+  goal: 8,
   howto: {
     es: "Completa las pistas cruzadas. Toca un cruce para cambiar de dirección.",
     en: "Complete intersecting clues. Tap a crossing to change direction.",
   },
-  make: (c) => guided(c,"crucigrama",()=>crossings(c, true)),
+  make: (c) => guided(c, "crucigrama", () => crossings(c, true)),
 };
 const alphabet = "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ";
 type Cell = { x: number; y: number; k: string; letter: string; bad: boolean };
@@ -73,10 +73,14 @@ export function crossings(c: GameCtx, radio = false) {
     failed = 0,
     top = 0,
     height = 0,
-    review = 0;
-  const boards = 3;
+    focus = 0;
+  const boards = c.goal;
   let glossary: Round["options"] = [];
-  const played = new Set<string>();
+  const trail: Round["options"] = [];
+  let previous: Round["target"] | undefined;
+  let minX = 0,
+    width = 0;
+  const earned = new Set<Cell>();
   function fold(s: string) {
     return s
       .toLocaleUpperCase("es")
@@ -94,174 +98,113 @@ export function crossings(c: GameCtx, radio = false) {
     route: Cell[] = [],
     walk = 0,
     spent = 0;
-  const cracks = new Map<Cell, number>(),
-    solved = new Set<Entry>();
-  function locked() {
-    return board === boards - 1 && entries.slice(1).some((e) => !solved.has(e));
-  }
+  const cracks = new Map<Cell, number>();
   function paved(p: Cell) {
-    return entries.some((e) => solved.has(e) && e.slots.includes(p));
-  }
-  function unlock() {
-    let n = 0;
-    for (const e of entries.slice(1).concat(entries[0]))
-      if (!solved.has(e) && e.slots.every((p) => p.letter === p.k) && !(e === entries[0] && locked())) {
-        solved.add(e);
-        n++;
-        money += 3;
-        ink = Math.min(65, ink + 25);
-        route = e.slots;
-        walk = 0;
-        c.sfx("good");
-        c.fx.burst(X(e.slots[0]), Y(e.slots[0]), "#5ef3be", 12);
-      }
-    if (n > 1) {
-      combo++;
-      left += 20;
-      c.extraCoins += 2;
-      c.fx.popup(360, 300, "×" + n + " +20 s", "#fc7");
-    }
-    if (n && solved.size === entries.length && radio) c.say(T.townGate);
+    return earned.has(p);
   }
   function buy() {
-    const cell = entries[current].slots.find((p) => p.k !== p.letter);
-    if (!cell || money < cost || (!current && locked())) return;
+    if (wait || money < cost) return;
     money -= cost++;
     spent++;
-    cell.letter = cell.k;
-    cell.bad = false;
-    cracks.delete(cell);
-    unlock();
+    c.assisted = true;
+    c.fx.popup(360, 300, at().k, "#ffda67");
+    c.sfx("flip");
   }
-  function prompt() {
-    const w = glossary[current];
-    if (w) c.setPrompt({ say: w.es, emoji: w.emoji, sub: w.en });
-  }
-  function deal() {
-    const all = c.pool().filter((w) => w.es.length <= 22 && w.en.length <= 26 && fold(w.es).length >= 2);
-    const short = all.filter((w) => fold(w.es).length <= 7);
-    const use = short.length >= 4 ? short : all;
-    const batch = c.round(Math.min(22, use.length), { from: use, speak: false }).options;
-    const candidates = batch.slice().sort((a, b) => Number(played.has(a.id)) - Number(played.has(b.id)));
-    entries = arrange(
-      candidates.map((w) => fold(w.es)),
-      3 + Number(level >= 5),
-    );
-    if (entries.length < 3)
-      entries = arrange(
-        c
-          .round(Math.min(40, all.length), { from: all, speak: false })
-          .options.sort((a, b) => a.es.length - b.es.length)
-          .map((w) => fold(w.es)),
-        3,
-      );
-    glossary = entries.map((e) => all.find((w) => fold(w.es) === e.text)!);
-    for (const w of glossary) played.add(w.id);
-  }
+  // A new route crosses the last village at a shared letter. If the vocabulary
+  // pack has no crossing, use parallel tracks instead of rejecting the word.
   function setup() {
-    if (radio) deal();
-    else {
-      const words = ["DBACFE", "AVVR", "BALX", "CJKY", "GCFW", "TLER", "LLFCC", "XDNQH"];
-      const offset = (board + level - 1) % words.length;
-      entries = arrange([...words.slice(offset), ...words.slice(0, offset)], 3 + Number(level >= 5));
-    }
+    const w = c.round(1, { speak: false }).target;
+    const text = fold(w.es);
+    const anchor = trail.find((a) => Array.from(fold(a.es)).some((k) => text.includes(k))) ?? previous;
+    const base = anchor ? fold(anchor.es) : "";
+    const junction = Array.from(text).findIndex((k) => base.includes(k));
+    const pos = junction < 0 ? -1 : base.indexOf(text[junction]);
+    const road: Entry = { text: base, slots: Array.from(base, (k, x) => ({ x, y: 0, k, letter: k, bad: false })) };
+    const branch: Entry = {
+      text,
+      slots: Array.from(text, (k, i) => {
+        if (i === junction && text.length > 1) return road.slots[pos];
+        if (junction >= 0 && text.length > 1) return { x: pos, y: i - junction, k, letter: "", bad: false };
+        return { x: i, y: 2, k, letter: "", bad: false };
+      }),
+    };
+    entries = base ? [road, branch] : [branch];
+    glossary = anchor ? [anchor, w] : [w];
+    current = entries.length - 1;
     cells = Array.from(new Set(entries.flatMap((e) => e.slots)));
+    if ((level + board) % 2 && Math.max(text.length, base.length) < 12) for (const p of cells) [p.x, p.y] = [p.y, p.x];
+    if (level >= 6 && board % 3 === 2) for (const p of cells) p.x = -p.x;
+    minX = Math.min(...cells.map((p) => p.x));
+    width = Math.max(...cells.map((p) => p.x)) - minX + 1;
     top = Math.min(...cells.map((p) => p.y));
     height = Math.max(...cells.map((p) => p.y)) - top + 1;
-    solved.clear();
+    earned.clear();
+    for (const cell of road.slots) earned.add(cell);
     cracks.clear();
     route = [];
     ink = 65;
-    spent = combo = 0;
-    current = locked() ? 1 : 0;
-    index = 0;
-    open = false;
-    next = 1;
+    spent = 0;
+    index = branch.slots.findIndex((p) => !paved(p));
+    open = true;
+    next = 3.2;
     left = 180;
-    prompt();
+    c.setPrompt({ say: w.es, sub: "✒" });
+    c.say(w.es);
   }
-  setup();
   const at = () => entries[current].slots[index];
-  function select(i: number, j = 0) {
-    current = (i + entries.length) % entries.length;
-    if (!current && locked()) current = i === 0 && j === 0 ? entries.length - 1 : 1;
-    prompt();
-    index = Math.min(entries[current].slots.length - 1, j);
-  }
+  setup();
   function write(k: string) {
     if (wait || c.over) return;
-    if (ink <= 0) {
-      const t = entries[current].slots.find((t) => t.k !== t.letter);
-      if (!t) {
-        ink = 20;
-        return;
-      }
-      if (k !== t.k) {
-        c.sfx("bad");
-        return;
-      }
-      ink = 40;
-      index = entries[current].slots.indexOf(t);
-    }
+    const lane = entries[current].slots;
     if (k === "Backspace") {
-      if (!at().letter && index > 0) index--;
-      if (paved(at())) return;
-      cracks.delete(at());
-      at().letter = "";
-      at().bad = false;
-      return;
-    }
-    if (k.length !== 1 || !alphabet.includes(k)) return;
-    if (!paved(at())) {
-      at().letter = k;
-      at().bad = k !== at().k;
-      if (at().bad) cracks.set(at(), 2.8);
-      else cracks.delete(at());
-      unlock();
-    }
-    c.sfx("tick");
-    if (index + 1 < entries[current].slots.length) index++;
-    else open = false;
-  }
-  function check() {
-    if (wait || c.over) return;
-    const blank = cells.find((t) => !t.letter && (!locked() || entries.slice(1).some((e) => e.slots.includes(t))));
-    if (blank) {
-      select(entries.findIndex((e, i) => (i !== 0 || !locked()) && e.slots.includes(blank)));
-      index = entries[current].slots.indexOf(blank);
-      open = true;
-      return;
-    }
-    unlock();
-    let wrong = false;
-    for (const p of cells) {
-      p.bad = p.k !== p.letter;
-      wrong ||= p.bad;
-    }
-    if (wrong) {
-      failed++;
-      c.hurt(360, 436);
-      review = 1.3;
-    } else {
-      if (radio) {
-        const n = Math.min(glossary.length, Math.ceil((c.goal - c.progress) / (boards - board)));
-        for (let i = 0; i < n; i++) {
-          const w = glossary[i];
-          money += 2;
-          c.answer(true, 360, 380 + i * 88, w, true);
+      for (let i = index; i >= 0; i--)
+        if (!paved(lane[i]) && lane[i].letter) {
+          index = i;
+          lane[i].letter = "";
+          lane[i].bad = false;
+          cracks.delete(lane[i]);
+          return;
         }
-        const w = glossary[0];
-        c.setPrompt({ say: w.es, es: w.es, en: w.en, emoji: w.emoji });
-        c.say(w.es);
-      }
+      return;
+    }
+    if (k.length !== 1 || !alphabet.includes(k) || paved(at())) return;
+    if (ink <= 0 && k !== at().k) {
+      c.sfx("bad");
+      return;
+    }
+    if (ink <= 0) ink = 40;
+    at().letter = k;
+    at().bad = k !== at().k;
+    if (at().bad) cracks.set(at(), 2.8);
+    else cracks.delete(at());
+    c.sfx("tick");
+    const blank = lane.findIndex((p) => !p.letter);
+    if (blank >= 0) {
+      index = blank;
+      return;
+    }
+    const ok = lane.every((p) => p.letter === p.k);
+    const w = glossary[current];
+    c.answer(ok, 360, 395, w);
+    c.setPrompt({ say: "", es: w.es, emoji: w.emoji });
+    c.fx.burst(360, 395, ok ? "#61ffdc" : "#ff5837", ok ? 38 + combo * 3 : 65);
+    if (ok) {
+      previous = w;
+      trail.unshift(w);
+      if (trail.length > 3) trail.pop();
+      money += 3;
+      combo++;
       if (!spent) c.extraCoins += 2;
       if (ink > 50) c.extraCoins++;
-      route = entries[0].slots;
+      route = lane;
       walk = 0;
-      wait = 2.6;
       c.sfx("good");
-      c.extraCoins += Math.max(0, 3 - failed);
+    } else {
+      combo = 0;
+      failed++;
+      route = [];
     }
+    wait = 2.3;
   }
   function key(e: KeyboardEvent) {
     if (c.over || e.ctrlKey || e.metaKey || e.altKey || e.repeat) return;
@@ -272,29 +215,30 @@ export function crossings(c: GameCtx, radio = false) {
       write(k);
     }
   }
-  if (typeof window !== "undefined") window.addEventListener("keydown", key, true);
+
   function update(dt: number) {
     if (c.over) return;
     dt *= c.speed;
     next -= dt;
-    review -= dt;
+
     walk += dt * 4;
-    for (const [t, d] of cracks) {
-      if (d <= dt) {
-        if (t.bad) {
-          t.letter = "";
-          t.bad = false;
-          c.fx.burst(X(t), Y(t), "#ffa569", 6);
-        }
-        cracks.delete(t);
-      } else cracks.set(t, d - dt);
-    }
+    if (!wait)
+      for (const [t, d] of cracks) {
+        if (d <= dt) {
+          if (t.bad) {
+            t.letter = "";
+            t.bad = false;
+            c.fx.burst(X(t), Y(t), "#ffa569", 6);
+          }
+          cracks.delete(t);
+        } else cracks.set(t, d - dt);
+      }
     if (wait) {
       wait -= dt;
       if (wait <= 0) {
         wait = 0;
-        board++;
-        if (board === boards) c.finish(true);
+        board = c.progress;
+        if (board >= boards) c.finish(c.progress >= c.goal);
         else setup();
       }
       return;
@@ -311,27 +255,19 @@ export function crossings(c: GameCtx, radio = false) {
     }
   }
   function solve() {
-    if (wait || next > 0) return;
-    const e = entries.findIndex((e, i) => (i !== 0 || !locked()) && e.slots.some((t) => t.letter !== t.k));
-    if (e < 0) {
-      open = false;
-      check();
-      return;
+    if (!wait && next <= 0) {
+      write(at().k);
+      next = 0.38;
     }
-    const j = entries[e].slots.findIndex((t) => t.letter !== t.k);
-    select(e, j);
-    write(at().k);
-    next = Math.min(1.1, 10 / cells.length);
   }
   function control(d: Dir) {
-    if (d === "up" || d === "down") select(current + (d === "up" ? -1 : 1));
-    else index = (index + entries[current].slots.length + (d === "left" ? -1 : 1)) % entries[current].slots.length;
+    focus = (focus + { up: -7, down: 7, left: -1, right: 1 }[d] + 28) % 28;
   }
   function gap() {
-    return Math.min(108, (open ? 323 : 538) / height, 667 / entries[0].slots.length);
+    return Math.min(89, 300 / height, 660 / width);
   }
-  const X = (p: Cell) => 360 + (p.x - (entries[0].slots.length - 1) / 2) * gap();
-  const Y = (p: Cell) => (open ? 416 : 518) + (p.y - top - (height - 1) / 2) * gap();
+  const X = (p: Cell) => 360 + (p.x - minX - (width - 1) / 2) * gap();
+  const Y = (p: Cell) => 427 + (p.y - top - (height - 1) / 2) * gap();
   function draw(g: G) {
     const clue = entries[current],
       w = gap();
@@ -344,21 +280,9 @@ export function crossings(c: GameCtx, radio = false) {
     slab(g, 365, 158, 150, 53, "#465475");
     label(g, "🪙" + money + "  A −" + cost, 440, 185, 22);
     label(g, Math.ceil(left) + " s", 620, 190, 25);
-    label(
-      g,
-      radio
-        ? ink <= 0
-          ? "✒ " + glossary[current].emoji + "  " + clue.slots.map((t) => t.letter || "_").join(" ")
-          : glossary[current].en
-        : clue.text
-            .split("")
-            .map((ch) => alphabet.indexOf(ch) + 1)
-            .join(" · "),
-      360,
-      232,
-      27,
-      "#ffdb88",
-    );
+    const word = glossary[current];
+    c.item(g, word, word.emoji ? "w2p" : "w2e", 78, 271, 90);
+    label(g, wait ? word.es : clue.slots.map((p) => p.letter || "_").join(" "), 390, 243, 25, "#ffc953", 485);
     for (const p of cells) {
       const x = X(p),
         y = Y(p),
@@ -391,73 +315,45 @@ export function crossings(c: GameCtx, radio = false) {
           y = 645 + 101 * Math.floor(j / 7);
         slab(g, x - 49, y - 48, 98, 96, j === 27 ? "#974761" : "#394366");
         label(g, alphabet[j] ?? "⌫", x, y, 32);
+        if (focus === j) slab(g, x - 35, y + 33, 70, 6, "#ffe278");
       }
-    } else {
-      for (let j = 0; j < 4; j++) {
-        glass(g, 9 + j * 178, 871, 167, 116, j === 2 ? "#257a83" : "#3e4262", 15);
-        label(g, ["‹", "›", "TYPE", "CHECK"][j], 93 + j * 178, 928, j < 2 ? 49 : 26);
-      }
-      label(g, ["🏘", "🏞", "🏰"][board], 54, 827, 39);
-      for (let i = 0; i < entries.length; i++) {
-        const x = 160 + i * 133;
-        slab(g, x - 57, 791, 114, 73, solved.has(entries[i]) ? "#218471" : i === current ? "#84532c" : "#344263");
-        label(g, (!i && locked() ? "🔒" : String(i + 1)) + (glossary[i]?.emoji || "◆"), x, 828, 30);
-      }
-    }
-    if (wait) {
-      slab(g, 105, 398, 510, 92, "#163e48");
-      label(g, "🏁 " + glossary.map((w) => w.emoji).join(" ") + "  ✓", 360, 445, 36);
     }
   }
-  onSurge(c, () => { ink=65; money+=cost; });
+  onSurge(c, () => {
+    ink = 65;
+    money += cost;
+  });
   return {
     draw,
     solve,
     update,
     hint() {
-      if (!wait) {
-        at().letter = at().k;
-        at().bad = false;
-        unlock();
-      }
+      if (!wait) c.fx.popup(360, 343, at().k, "#ffda67");
     },
-    act: check,
+    replay() {
+      if (!wait) c.say(glossary[current].es);
+    },
+    act() {
+      write(alphabet[focus] ?? "Backspace");
+    },
     dir: control,
+    typed: key,
     down(p: Pt) {
-      if (c.over || wait) return;
+      if (wait || c.over) return;
       if (p.y < 218 && p.x > 360 && p.x < 530) {
         buy();
         return;
       }
-      if (!open && p.y >= 790 && p.y < 864) {
-        const i = Math.round((p.x - 160) / 133);
-        if (i >= 0 && i < entries.length && (i || !locked())) select(i);
+      if (p.y >= 594) {
+        focus = Math.min(6, Math.floor(p.x / 103)) + 7 * Math.min(3, Math.floor((p.y - 594) / 101));
+        write(alphabet[focus] ?? "Backspace");
         return;
       }
-      if (open && p.y >= 594) {
-        const j = Math.floor(p.x / 103) + 7 * Math.min(3, Math.floor((p.y - 594) / 101));
-        write(alphabet[j] ?? "Backspace");
-        return;
-      }
-      if (!open && p.y >= 863) {
-        if (p.x < 360) select(current + (p.x < 180 ? -1 : 1));
-        else if (p.x < 540) open = true;
-        else check();
-        return;
-      }
-      const t = cells.find((a) => Math.abs(X(a) - p.x) < gap() / 2 && Math.abs(Y(a) - p.y) < gap() / 2);
-      if (t) {
-        if (locked() && !entries.slice(1).some((e) => e.slots.includes(t))) return;
-        const on = entries.map((e, i) => (e.slots.includes(t) ? i : -1)).filter((i) => i >= 0);
-        const i = at() === t ? on[(on.indexOf(current) + 1) % on.length] : on.includes(current) ? current : on[0];
-        const j = !i && locked() ? on[1] : i;
-        select(j, entries[j].slots.indexOf(t));
-      }
-      open = !open && !!t;
+      const i = entries[current].slots.findIndex(
+        (a) => !paved(a) && Math.abs(X(a) - p.x) < gap() / 2 && Math.abs(Y(a) - p.y) < gap() / 2,
+      );
+      if (i >= 0) index = i;
     },
-    destroy() {
-      if (typeof window !== "undefined") window.removeEventListener("keydown", key, true);
-    },
-    dbg: () => ({ entries, board, current, index, cells, left, open, failed, wait }),
+    dbg: () => ({ entries, board, current, index, cells, left, open, failed, wait, focus, alphabet, next }),
   };
 }

@@ -42,8 +42,18 @@ function watch([id, level, src]) {
   const EN = new RegExp(src, "i"),
     eng = (window.ENG = new Set()),
     fill = CanvasRenderingContext2D.prototype.fillText;
+  let tiles;
+  const tiled = id === "frases" || id === "deletrea";
   let own = false; // inside item(): a word's own label
   CanvasRenderingContext2D.prototype.fillText = function (t) {
+    if (tiles && this.canvas.isConnected) {
+      const m = this.getTransform(),
+        p = m.transformPoint({ x: arguments[1], y: arguments[2] }),
+        b = this.canvas.getBoundingClientRect();
+      const x = b.left + (p.x * b.width) / this.canvas.width,
+        y = b.top + (p.y * b.height) / this.canvas.height;
+      if (x > 16 && x < innerWidth - 16 && y > 16 && y < innerHeight - 16) tiles.push({ t: String(t), x, y });
+    }
     if (!own && EN.test(t) && !(window.W?.mean ?? []).some((m) => String(t).toLowerCase().includes(m)))
       eng.add(String(t));
     return fill.apply(this, arguments);
@@ -176,7 +186,40 @@ function watch([id, level, src]) {
     if (session?.def.id !== id || session.level !== level) throw Error("Wrong session for " + id);
     const draw = session.scene.draw;
     session.scene.draw = function (g) {
+      // These games render letter or phrase fragments, not their source
+      // words. Verify every physical tile at its actual drawn location.
+      const r = W.rounds.at(-1);
+      const inspect = tiled && r && !r.done && !r.tilesAt;
+      if (inspect) tiles = [];
       draw.call(this, g);
+      if (inspect) {
+        const state = this.dbg(),
+          b = g.canvas.getBoundingClientRect(),
+          m = g.getTransform();
+        const visible = state.tiles.every((a) => {
+          const p = m.transformPoint(a),
+            x = b.left + (p.x * b.width) / g.canvas.width,
+            y = b.top + (p.y * b.height) / g.canvas.height;
+          const el = document.elementFromPoint(x, y);
+          if (el?.closest("button")) return false;
+          return tiles.some((z) => z.t === (a.ch ?? a.s) && Math.hypot(x - z.x, y - z.y) < 15);
+        });
+        const expected = id === "frases" ? state.words : state.word;
+        const remaining = state.tiles.map((a) => a.ch ?? a.s);
+        if (
+          visible &&
+          remaining.length >= 2 &&
+          expected.every((k) => {
+            const i = remaining.indexOf(k);
+            if (i < 0) return false;
+            remaining.splice(i, 1);
+            return true;
+          })
+        )
+          r.tilesAt = performance.now();
+        r.tiles = true;
+        tiles = undefined;
+      }
       W.inspect();
     };
   } finally {
@@ -245,7 +288,9 @@ async function check(b, id, level) {
     const asked = W.ask.filter((a) => a.clip && performance.now() - a.t > 1500),
       mute = asked.filter((a) => !PL.some((x) => x >= a.t - 20 && x < a.t + 1800));
     const rounds = W.rounds.filter((r) => (r.done || performance.now()) - r.t > 1500);
-    const late = rounds.filter((r) => r.ids.some((i) => !r.seen[i] || r.seen[i] - r.t > 1500));
+    const late = rounds.filter((r) =>
+      r.tiles ? !r.tilesAt || r.tilesAt - r.t > 1500 : r.ids.some((i) => !r.seen[i] || r.seen[i] - r.t > 1500),
+    );
     return {
       covered: W.covered,
       rounds: W.rounds.length,

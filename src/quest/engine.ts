@@ -37,6 +37,7 @@ export interface Scene {
   down?(p: Pt): void;
   move?(p: Pt): void;
   up?(p: Pt): void;
+  typed?(event: KeyboardEvent): void;
   dir?(d: Dir): void;
   act?(): void;
   hint?(): void;
@@ -160,6 +161,8 @@ export class Engine {
     on(canvas, "pointercancel", up);
     on(window, "keydown", (e: KeyboardEvent) => {
       notifyUserGesture();
+      this.scene?.typed?.(e);
+      if (e.defaultPrevented) return;
       const d = KEYDIR[e.key];
       if (d) {
         e.preventDefault();

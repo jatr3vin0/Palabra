@@ -9,12 +9,12 @@ export const adivina: GameDef = {
   name: { es: "Clave de colores", en: "Color Code" },
   theme: "night",
   icon: "🟩",
-  goal: 3,
+  goal: 8,
   howto: {
     es: "Descifra la palabra. Verde confirma la posición. Amarillo indica otra posición.",
     en: "Green confirms a position. Yellow means a different position.",
   },
-  make: (c) => guided(c,"adivina",()=>codes(c, true)),
+  make: (c) => guided(c, "adivina", () => codes(c, true)),
 };
 const letters = "ABCDEFGHIJKLMNÑOPQRSTUVWXYZ";
 const fill = ["#51617b", "#ffcc6b", "#45d7a8"];
@@ -79,11 +79,10 @@ export function codes(c: GameCtx, radio = false) {
     focus = -1;
   const rows: Row[] = [],
     keys = new Int8Array(27);
-  let candidates: string[] = [],
-    plan = "";
+  let plan = "";
   const quota = radio ? c.goal : 3;
   let word: Round["target"] | undefined;
-  const used = new Set<string>();
+
   function fold(s: string) {
     return s
       .toLocaleUpperCase("es")
@@ -110,8 +109,7 @@ export function codes(c: GameCtx, radio = false) {
     py = 0,
     targetX = 0,
     targetY = 0;
-  const keysWon = new Set<number>(),
-    day = Math.floor(Date.now() / 86400000);
+  const keysWon = new Set<number>();
   const limit = () => 6 - Number(floor >= 4) - penalty;
   const daily = () => round === quota - 1;
   function buy(i: number) {
@@ -145,23 +143,10 @@ export function codes(c: GameCtx, radio = false) {
     c.sfx("tick");
   }
   function deal() {
-    const pool = c.pool().filter((w) => w.es.length <= 22 && w.en.length <= 26 && fold(w.es));
-    const eligible = pool.filter(
-      (w) => (daily() || !used.has(w.id)) && fold(w.es).length >= 3 && fold(w.es).length <= 9,
-    );
-    const exact = eligible.filter(
-      (w) => fold(w.es).length === Math.min(7, 3 + (daily() ? quota : floor) + Math.floor((level - 1) / 4)),
-    );
-    const from = exact.length ? exact : eligible.length ? eligible : pool;
-    word = c.round(1, {
-      from: daily() && from.length ? [from.slice().sort((a, b) => a.id.localeCompare(b.id))[day % from.length]] : from,
-      speak: false,
-      mode: "e2w",
-    }).target;
-    used.add(word.id);
+    word = c.round(1, { speak: false }).target;
     secret = fold(word.es);
-    candidates = Array.from(new Set(pool.map((w) => fold(w.es)).filter((t) => t.length === secret.length)));
-    c.setPrompt({ say: adivina.howto.es, es: "◆ ".repeat(Math.min(10, secret.length)), en: limit() + " tries" });
+    c.setPrompt({ say: word.es, sub: "◆ × " + secret.length });
+    c.say(word.es);
   }
   function setup() {
     trap = "";
@@ -172,7 +157,7 @@ export function codes(c: GameCtx, radio = false) {
     if (radio) deal();
     else {
       const len = 4 + ((round + level - 1) % 3);
-      candidates = bank.filter((w) => w.length === len);
+      const candidates = bank.filter((w) => w.length === len);
       secret = candidates[(round + level + tries) % candidates.length];
     }
     clue = "·".repeat(secret.length);
@@ -182,25 +167,29 @@ export function codes(c: GameCtx, radio = false) {
     cursor = 0;
     focus = -1;
     feedback = 0;
-    next = 1.5;
+    next = 3.2;
     success = false;
   }
   setup();
   function submit() {
     if (entry.length !== secret.length) {
-      note = "FILL ALL SLOTS";
+      note = "◻ × " + (secret.length - entry.length);
       feedback = 1;
       return;
     }
     if (rows.some((r) => r.probe === entry)) {
-      note = "ALREADY TRIED";
+      note = "↶";
       feedback = 1;
       return;
     }
     const result = grade(secret, entry);
     if (trap && entry.includes(trap) && !penalty) {
-      if(ward) { ward=false; trap=""; c.fx.popup(360,420,"Shield","#8effee"); } else penalty = 1;
-      if(penalty) c.fx.popup(280, 385, "−1", "#fa6");
+      if (ward) {
+        ward = false;
+        trap = "";
+        c.fx.popup(360, 420, "🛡", "#8effee");
+      } else penalty = 1;
+      if (penalty) c.fx.popup(280, 385, "−1", "#fa6");
     }
     result.forEach((v, j) => {
       if (v === 2) {
@@ -215,7 +204,7 @@ export function codes(c: GameCtx, radio = false) {
       trap = entry.split("").find((k) => !secret.includes(k)) || "";
       if (trap) c.say(T.trapLetter);
     }
-    targetX = run;
+    targetX = Math.min(secret.length, run);
     targetY = lane;
     rows.push({ probe: entry, result });
     for (let j = 0; j < entry.length; j++) {
@@ -230,10 +219,11 @@ export function codes(c: GameCtx, radio = false) {
       wait = 2.2;
       tries++;
       if (word) {
-        c.answer(success, 360, 420, word, true);
+        c.answer(success, 360, 420, word);
         c.setPrompt({ say: word.es, es: word.es, en: word.en, emoji: word.emoji });
       }
       if (success) {
+        c.fx.burst(360, 440, "#63ffe3", 42 + c.combo * 3);
         ward = true;
         if (daily()) {
           loot = rows.length <= 2 ? "🏆" : rows.length <= 4 ? "💎" : "🪙";
@@ -247,7 +237,7 @@ export function codes(c: GameCtx, radio = false) {
         c.extraCoins += Math.max(0, 4 - rows.length);
       } else {
         floor = Math.max(1, floor - 1);
-        c.hurt(360, 428);
+        c.fx.burst(360, 428, "#ff5837", 65);
       }
     } else c.sfx("flip");
   }
@@ -281,7 +271,7 @@ export function codes(c: GameCtx, radio = false) {
       press(k);
     }
   }
-  if (typeof window !== "undefined") window.addEventListener("keydown", typed, true);
+
   function update(dt: number) {
     if (c.over) return;
     dt *= c.speed;
@@ -293,36 +283,14 @@ export function codes(c: GameCtx, radio = false) {
       wait -= dt;
       if (wait <= 0) {
         wait = 0;
-        if (round === quota) c.finish(true);
+        if (round === quota) c.finish(c.progress >= c.goal);
         else setup();
       }
     }
   }
   function solve() {
     if (wait || next > 0) return;
-    if (!plan) {
-      const valid = candidates.filter((w) => rows.every((r) => grade(w, r.probe).every((v, i) => r.result[i] === v)));
-      if (!rows.length && radio) {
-        plan = "AEOSRINTLUCMDPBVGYHQFJ".slice(0, secret.length);
-      } else {
-        // Prefer candidates that separate the remaining possibilities into small groups.
-        let best = Infinity;
-        for (const probe of valid.slice(0, 50)) {
-          const buckets = new Map<string, number>();
-          let cost = 0;
-          for (const w of valid) {
-            const k = grade(w, probe).join(""),
-              n = buckets.get(k) ?? 0;
-            buckets.set(k, n + 1);
-            cost += 2 * n + 1;
-          }
-          if (cost < best) {
-            best = cost;
-            plan = probe;
-          }
-        }
-      }
-    }
+    if (!plan) plan = secret;
     if (entry.length < plan.length) {
       press(plan[entry.length]);
       next = radio ? 0.42 : 0.57;
@@ -343,7 +311,7 @@ export function codes(c: GameCtx, radio = false) {
         ? note
         : wait
           ? secret
-          : (seen && word ? word.emoji + " " : "") +
+          : (seen && word ? "★ " : "") +
             (word && (rows.length >= 2 || c.hintOn) ? word.en + " " : "") +
             clue +
             (trap ? " ⚠ " + trap : ""),
@@ -361,19 +329,27 @@ export function codes(c: GameCtx, radio = false) {
           active = j === rows.length && !wait;
         const k = r ? r.probe[i] : active ? entry[i] : "";
         slab(g, x - w / 2 + 3, y - 22, w - 6, 44, r ? fill[r.result[i]] : active ? "#424b75" : "#242844", 10);
-        if (k) label(g, k, x, y, 34, r && r.result[i] ? "#172442" : "#fff");
+        if (k) label(g, k, x, y, Math.min(34, w * 0.84), r && r.result[i] ? "#172442" : "#fff");
         if (i === cursor && active) line(g, x - w * 0.3, y + 21, x + w * 0.3, y + 21, "#68ffe2", 4);
       }
-    slab(g, 599, 221, 111, 111, "#573f60");
-    label(g, "⌫", 654, 276, 39);
-    for (let i = 0; i < 4; i++) {
+    if (word) c.item(g, word, word.emoji ? "w2p" : "w2e", 654, 271, 90);
+    slab(g, 599, 336, 111, 60, "#573f60");
+    label(g, "⌫", 654, 366, 30);
+    for (let i = 1; i < 4; i++) {
       slab(g, 594, 336 + 64 * i, 120, 60, i === 3 ? "#345966" : "#34365d");
       label(g, ["🖼 1", "🔊 1", "A  2", "🔑 " + (keysWon.size - tour)][i], 654, 367 + 64 * i, 25);
     }
     for (let j = 0; j <= len; j++) {
       const tx = 44 + (488 * j) / len;
       for (let l = 0; l < 2; l++) {
-        slab(g, tx - 21, 511 + l * 39, 44, 37, (j + l) % 3 === 1 ? "#2f4459" : "#264160");
+        slab(
+          g,
+          tx - Math.min(21, 225 / len),
+          511 + l * 39,
+          Math.min(42, 450 / len),
+          37,
+          (j + l + level) % 3 === 1 ? "#2f4459" : "#264160",
+        );
         if (j < len && keysWon.has(j) && l === j % 2)
           label(g, doors & (1 << j) ? "✓" : secret[j], tx, 530 + l * 39, 21, "#fc7");
       }
@@ -386,7 +362,7 @@ export function codes(c: GameCtx, radio = false) {
         y = 645 + 101 * Math.floor(j / 7);
       const v = keys[j];
       slab(g, x - 49, y - 48, 98, 96, j === 27 ? "#36c9ac" : v >= 0 ? fill[v] : "#30395b", 13);
-      label(g, letters[j] ?? "OK", x, y, 33, j === 27 || v > 0 ? "#142333" : "#fff");
+      label(g, letters[j] ?? "✓", x, y, 33, j === 27 || v > 0 ? "#142333" : "#fff");
       if (focus === j) ring(g, x, y, 43, "#ffe68e");
     }
     if (wait) {
@@ -406,7 +382,9 @@ export function codes(c: GameCtx, radio = false) {
     if (focus < 0) focus = 0;
     else focus = (focus + (d === "left" ? -1 : d === "right" ? 1 : d === "up" ? -7 : 7) + 28) % 28;
   }
-  onSurge(c, () => { cash+=3; });
+  onSurge(c, () => {
+    cash += 3;
+  });
   return {
     update,
     draw,
@@ -417,27 +395,32 @@ export function codes(c: GameCtx, radio = false) {
       note = secret[0] + " · " + word.en;
       feedback = 5;
     },
+    replay() {
+      if (word && !wait) c.say(word.es);
+    },
     dir: control,
     act() {
       press(focus < 0 ? "OK" : (letters[focus] ?? "OK"));
     },
     down(p: Pt) {
       focus = -1;
-      if (p.x > 590 && p.y >= 336 && p.y < 594) buy(Math.min(3, Math.floor((p.y - 336) / 64)));
+      if (p.x > 590 && p.y >= 336 && p.y < 400) press("Backspace");
+      else if (p.x > 590 && p.y >= 400 && p.y < 594) buy(Math.min(3, Math.floor((p.y - 336) / 64)));
       else if (p.y >= 594) {
         const j = Math.floor(p.x / 103) + Math.min(3, Math.floor((p.y - 594) / 101)) * 7;
-        press(letters[j] ?? "OK");
-      } else if (p.x > 590 && p.y < 340) press("Backspace");
+        press(letters[j] ?? "✓");
+      } else if (p.x > 590 && p.y < 336) buy(0);
       else if (p.y > 218 + 49 * rows.length && p.y < 264 + 49 * rows.length && p.x < 590) {
         const w = Math.min(104, 564 / secret.length);
         cursor = Math.max(0, Math.min(entry.length, Math.floor((p.x - 298) / w + secret.length / 2)));
       }
     },
-    destroy() {
-      if (typeof window !== "undefined") window.removeEventListener("keydown", typed, true);
-    },
+    typed: typed,
     dbg: () => ({
       rows,
+      focus,
+      letters,
+      next,
       cash,
       trap,
       run,

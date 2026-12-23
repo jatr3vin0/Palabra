@@ -32,6 +32,27 @@ Armor and first encounters apply to the costs above. Each ordinary win requires 
 
 The first iPhone-profile sweep passed 50/50 across the pilots, Zona and Aventura. Two earlier individual runs flagged missing playback on level 10. Further runs and screenshot review are in progress on the corrected build. A phone-check result screen is a forced loss for inspecting layout. It is not evidence of a win. The separate game-life.cjs runner exercises a fresh introductory miss, a learned loss, replay, halfway exit and a full win on the real animation clock. Full lifecycle coverage and the remaining 45 games are outstanding. No physical device is claimed.
 
+## Second checkpoint
+
+The ten games below and all three pilots passed three consecutive contract runs on the second build (1,092 cases). The earlier phone and lifecycle totals above describe the first checkpoint only. The full device-profile sweeps, normal-speed runs and image review remain open.
+
+| Game | A | B | C | D | E | Required words and choices | Reward and wrong choice | Level changes |
+|---|---|---|---|---|---|---|---|---|
+| vuelo | PASS 30/30 | PASS 27/27 | PASS 9/9 | PASS 9/9 | PASS 9/9 | 8–16 × 3 | A feather opens a passage and shields the glider. A bad crossing bursts the shield or takes a life. | Pillar spacing, wind, rhythm windows and moving gaps. |
+| escalada | PASS 30/30 | PASS 27/27 | PASS 9/9 | PASS 9/9 | PASS 9/9 | 8–16 × 3 | Land on a called ledge for lift. A bad landing shatters it and costs protection or life. | Staggered forks, gusts and airborne patrols across three heights. |
+| ahorcado | PASS 30/30 | PASS 27/27 | PASS 9/9 | PASS 9/9 | PASS 9/9 | 8–16 words, 27 keys | Complete the bridge to cross. Bad letters wear out the rope and failure costs a life. | Rotated key layouts and final crossing. |
+| adivina | PASS 30/30 | PASS 27/27 | PASS 9/9 | PASS 9/9 | PASS 9/9 | 8–16 words, 27 keys | Break a lock for treasure. Exhausted guesses crack the lock and cost a life. | Key positions, traps and deduction boards. |
+| crucigrama | PASS 30/30 | PASS 27/27 | PASS 9/9 | PASS 9/9 | PASS 9/9 | 8–16 words, 27 keys | Restore a road. A broken crossing costs a life. | Mirrors, route orientation and intersections from shared letters. |
+| parejas | PASS 30/30 | PASS 27/27 | PASS 9/9 | PASS 9/9 | PASS 9/9 | 12–24 matches, 3–6 pairs | A match clears both cards. A mismatch costs protection or a life. | Frost, shuffled positions, board size and rival turns. |
+| conecta | PASS 30/30 | PASS 27/27 | PASS 9/9 | PASS 9/9 | PASS 9/9 | 12–20 paths, 4–5 options | Complete the called circuit for a surge. A misconnection costs a life. | Valves, keys and bends on changing grids. |
+| deletrea | PASS 30/30 | PASS 27/27 | PASS 9/9 | PASS 9/9 | PASS 9/9 | 8–16 words, 3 sources | Jump along the spelling to escape. A wrong tile breaks the run and costs a life. | Jump timing, long rows and the last room. |
+| bandejas | PASS 30/30 | PASS 27/27 | PASS 9/9 | PASS 9/9 | PASS 9/9 | 12–18 orders, 3 items | Serve the called order for a burst. A bad serving costs a life. | Multi-serving orders, freshness and inspection. |
+| frases | PASS 30/30 | PASS 27/27 | PASS 9/9 | PASS 9/9 | PASS 9/9 | 8–16 transmissions, fragment tiles | Rebuild the message to extract an agent. A wrong fragment costs a life. | Radio channels, guards and extraction routes. |
+
+The first controller run exposed unreachable slots on a short final row in Parejas. Navigation now visits every card. The Deletrea driver mistook a negative countdown for an active delay. It now waits only while the delay is positive. Vuelo's trial pilot was starting its climb too late to make a distant gap. Steering now takes vertical momentum into account.
+
+The phone observer now checks the actual letters and tokens of Deletrea and Frases, including their screen positions and occlusion. A source picture cannot prove that the player can build a word. Contract runs use learned focus words for Frases. Phone runs use the recorded phrase set. After the visual review the puzzle previews were moved clear of the side controls and redundant Escalada platform text removed. Those presentation edits still need repeat checks.
+
 ## Original three-game pilot review
 
 The existing games-final branch incorporates palabra-rebuild at `e17f0919`. The integration order and all 55 registry entries are intact. This report covers three games.

@@ -13,6 +13,16 @@ const roster = [
   "pildoras",
   "gemas",
   "burbujas",
+  "vuelo",
+  "escalada",
+  "ahorcado",
+  "adivina",
+  "crucigrama",
+  "deletrea",
+  "parejas",
+  "conecta",
+  "bandejas",
+  "frases",
 ];
 const games = process.argv.length > 2 ? process.argv.slice(2) : roster;
 if (require.main === module && games.some((id) => !roster.includes(id))) throw Error("Missing game driver");
@@ -47,7 +57,11 @@ async function play({ id, level, test, pack, realtime = false, replay = false, f
   let heard = [];
   proto.round = function (...args) {
     const r = round.apply(this, args);
-    if ((!fresh && this.curStage === 0) || r.options.length < 3 || (pool && !pool.includes(r.target)))
+    if (
+      (!fresh && this.curStage === 0) ||
+      (["ahorcado", "adivina", "crucigrama"].includes(id) ? r.options.length !== 1 : r.options.length < 3) ||
+      (pool && !pool.includes(r.target))
+    )
       throw Error("Invalid learned fixture or options");
     options = r.options;
     heard = [];
@@ -112,8 +126,27 @@ async function play({ id, level, test, pack, realtime = false, replay = false, f
     const falling = ["bloques", "columnas", "gemas", "pildoras"].includes(id);
     let plan,
       pieceId = -1;
-    if (!controller && id !== "aventura" && id !== "burbujas" && !falling) scene.act();
-    if (controller && (id === "aventura" || id === "burbujas" || falling)) button(9);
+    const pointerBoard = ["deletrea", "parejas", "conecta", "bandejas", "frases"].includes(id);
+    if (
+      !controller &&
+      !pointerBoard &&
+      id !== "aventura" &&
+      id !== "ahorcado" &&
+      id !== "adivina" &&
+      id !== "crucigrama" &&
+      id !== "burbujas" &&
+      !falling
+    )
+      scene.act();
+    if (controller && pointerBoard) {
+      if (!scene.act || !scene.dir) throw Error("Missing gamepad controls");
+    } else if (controller && id === "crucigrama") {
+      if (new Set(debug().alphabet).size !== 27) throw Error("Incomplete alphabet");
+    } else if (controller && id === "adivina") {
+      if (debug().letters.length !== 27 || new Set(debug().letters).size !== 27) throw Error("Incomplete alphabet");
+    } else if (controller && id === "ahorcado") {
+      if (debug().keys.length !== 27 || new Set(debug().keys).size !== 27) throw Error("Incomplete alphabet");
+    } else if (controller && (id === "aventura" || id === "escalada" || id === "burbujas" || falling)) button(9);
     else if (controller) {
       const before = JSON.stringify(debug());
       scene.update(0.25);
@@ -131,7 +164,170 @@ async function play({ id, level, test, pack, realtime = false, replay = false, f
         return { pass: !c.over, progress: c.progress, goal: c.goal, seconds: c.t, free: window.freeTry };
       }
       if (!realtime && frames % 120 === 0) draw();
-      if (id === "burbujas") {
+      function input(d) {
+        if (controller) d ? dir(d) : button(0);
+        else d ? scene.dir(d) : scene.act();
+        actions++;
+      }
+      if (id === "frases") {
+        const { age, words, tiles, cursor, filled, wait, cooling, dial, channel, tuned } = state;
+        if (wait <= 0 && cooling <= 0 && frames % 4 === 0) {
+          if (!tuned) input(channel > dial ? "up" : "down");
+          else if (age >= 4) {
+            const i = tiles.findIndex((t) => !t.used && (blind || (t.s === words[filled]) !== wrong));
+            input(i === cursor ? null : i > cursor ? "right" : "left");
+          }
+        }
+      } else if (id === "bandejas") {
+        const { arm, cursor, order, active, held, age, qty } = state;
+        if (arm <= 0 && active >= 0 && frames % 5 === 0 && age >= 4) {
+          const customer = blind ? qty.findIndex((n) => n > 0) : active;
+          const i = held < 0 ? order[wrong ? (customer + 1) % 3 : customer] : customer;
+          input(i === cursor ? null : i > cursor ? "right" : "left");
+        }
+      } else if (id === "deletrea") {
+        const { tiles, cursor, word, filled, target, cooling, wait, trap, flame, light, age } = state;
+        if (!target && cooling <= 0 && wait <= 0 && age >= 4 && frames % 2 === 0) {
+          const i = tiles.findIndex((t) => !t.used && (blind || (t.ch === word[filled]) !== wrong));
+          if (i !== cursor) input(i > cursor ? "right" : "left");
+          else if (i === flame && trap > 2.1 && light <= 0) input("up");
+          else input();
+        }
+      } else if (id === "parejas") {
+        const { preview, lock, first, cards, cursor } = state;
+        if (preview <= 0 && lock <= 0 && frames % 5 === 0) {
+          const dest = cards.find(
+            (a, i) => !a.done && first !== i && (first < 0 || blind || (a.w.id === cards[first].w.id) !== wrong),
+          );
+          const a = cards[cursor];
+          if (dest)
+            input(
+              a.y > dest.y
+                ? "up"
+                : a.x !== dest.x
+                  ? dest.x > a.x
+                    ? "right"
+                    : "left"
+                  : a.y !== dest.y
+                    ? dest.y > a.y
+                      ? "down"
+                      : "up"
+                    : null,
+            );
+        }
+      } else if (id === "conecta") {
+        const { cursor, request, live, route, paths, paid, wait, size, age } = state;
+        if (wait <= 0 && frames % 3 === 0 && age >= 4) {
+          const k = live >= 0 ? live : blind ? paid.findIndex((x) => !x) : wrong ? (request + 1) % 4 : request;
+          if (k >= 0) {
+            const j = route[k][live < 0 ? 0 : paths[k].length];
+            input(
+              cursor % size !== j % size
+                ? cursor % size < j % size
+                  ? "right"
+                  : "left"
+                : cursor !== j
+                  ? cursor < j
+                    ? "down"
+                    : "up"
+                  : null,
+            );
+          }
+        }
+      } else if (id === "crucigrama") {
+        const { index, focus, alphabet, next, wait } = state;
+        if (!wait && next <= 0 && frames % 2 === 0) {
+          const code = options[0].es
+            .toUpperCase()
+            .normalize("NFC")
+            .replace(/[ÁÉÍÓÚÜ]/g, (k) => "AEIOUU"["ÁÉÍÓÚÜ".indexOf(k)])
+            .replace(/[^A-ZÑ]/g, "");
+          const i = blind ? 0 : (alphabet.indexOf(code[index]) + Number(wrong)) % 27;
+          if (i === focus) controller ? button(0) : scene.act();
+          else {
+            const d = focus % 7 !== i % 7 ? (focus % 7 < i % 7 ? "right" : "left") : focus < i ? "down" : "up";
+            if (controller) dir(d);
+            else scene.dir(d);
+          }
+          actions++;
+        }
+      } else if (id === "adivina") {
+        const { letters, focus, next, rows, entry, length, wait } = state;
+        if (!wait && next <= 0 && frames % 2 === 0) {
+          const code = options[0].es
+            .toUpperCase()
+            .normalize("NFC")
+            .replace(/[ÁÉÍÓÚÜ]/g, (k) => "AEIOUU"["ÁÉÍÓÚÜ".indexOf(k)])
+            .replace(/[^A-ZÑ]/g, "");
+          const guess = blind
+            ? letters[rows.length]
+            : wrong
+              ? [...letters].filter((k) => k !== code[0])[rows.length]
+              : null;
+          const i = entry.length === length ? 27 : letters.indexOf(guess ?? code[entry.length]);
+          if (i === focus) controller ? button(0) : scene.act();
+          else {
+            const d =
+              focus < 0
+                ? "right"
+                : focus % 7 !== i % 7
+                  ? focus % 7 < i % 7
+                    ? "right"
+                    : "left"
+                  : focus < i
+                    ? "down"
+                    : "up";
+            if (controller) dir(d);
+            else scene.dir(d);
+          }
+          actions++;
+        }
+      } else if (id === "ahorcado") {
+        const { keys, cursor, used, wait, jump, coins, pace } = state;
+        if (!wait && !jump && pace <= 0 && frames % 3 === 0) {
+          const code = options[0].es
+            .toUpperCase()
+            .normalize("NFC")
+            .replace(/[ÁÉÍÓÚÜ]/g, (k) => "AEIOUU"["ÁÉÍÓÚÜ".indexOf(k)]);
+          const candidates = keys.filter((k) => !used.includes(k) && (blind || code.includes(k) !== wrong));
+          const k = candidates.find((k) => !"AEIOU".includes(k)) ?? candidates[0];
+          if (k) {
+            const index = keys.indexOf(k);
+            const d =
+              index % 7 !== cursor % 7
+                ? index % 7 > cursor % 7
+                  ? "right"
+                  : "left"
+                : index !== cursor
+                  ? index > cursor
+                    ? "down"
+                    : "up"
+                  : null;
+            if (controller) d ? dir(d) : button(0);
+            else d ? scene.dir(d) : scene.act();
+            actions++;
+          }
+        }
+      } else if (id === "escalada") {
+        if (!state.death) {
+          const dest = state.landing(state.kit && !blind ? pick() : 1);
+          if (state.ready || state.danger) controller ? button(0) : scene.act();
+          if (Math.abs(dest - state.aim) > 22.5) {
+            const d = dest > state.aim ? "right" : "left";
+            if (controller) dir(d);
+            else scene.dir(d);
+            actions++;
+          }
+        }
+      } else if (id === "vuelo") {
+        const { feather, gap, y, v, ready, targetY, dead } = state;
+        const altitude = targetY + (feather && !blind ? (pick() - 1) * gap : 0);
+        if (!dead && (ready || (y > altitude + 27 && v >= 0))) {
+          if (controller) button(0);
+          else scene.act();
+          actions++;
+        }
+      } else if (id === "burbujas") {
         if (state.phase === "aim" && state.reload <= 0 && frames % 3 === 0) {
           let turn = 0;
           if (!state.charge) {
@@ -280,7 +476,7 @@ async function play({ id, level, test, pack, realtime = false, replay = false, f
       }
       if (id === "zona" && resolved) {
         const towers = debug().relays;
-        if (towers.length && towers.some(a=>a.off) && towers.filter(a=>a.verdict==="✓").length!==1)
+        if (towers.length && towers.some((a) => a.off) && towers.filter((a) => a.verdict === "✓").length !== 1)
           throw Error("Ambiguous tower verdict");
       }
       if (realtime) await new Promise(requestAnimationFrame);

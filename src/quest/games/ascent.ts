@@ -1,3 +1,4 @@
+import { controls } from "./padStart";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import { T } from "../spoken";
@@ -10,12 +11,12 @@ export const escalada: GameDef = {
   name: { es: "Sube la Colina", en: "Climb the Hill" },
   icon: "⛰️",
   theme: "desert",
-  goal: 3,
+  goal: 8,
   howto: {
     es: "Rebota hasta la cima. La herramienta nombrada te impulsa.",
     en: "Bounce to the summit. Land on named tools to soar higher.",
   },
-  make: (c) => guided(c,"escalada",()=>ascent(c, true)),
+  make: (c) => guided(c, "escalada", () => ascent(c, true)),
 };
 type Pad = { n: number; x: number; h: number; w: number; amp: number; crack: boolean; spring: boolean; gone: boolean };
 const gravity = 1740,
@@ -32,11 +33,19 @@ export function ascent(c: GameCtx, radio = false) {
   c.manualEnd = true;
   const level = (c as GameCtx & { level?: number }).level ?? 1;
   const rows: Pad[][] = [];
+  const ledges = new Set<number>();
+  for (let band = 0; band < 3; band++) {
+    const count = Math.ceil(((band + 1) * c.goal) / 3) - Math.ceil((band * c.goal) / 3);
+    for (let i = 0; i < count; i++) ledges.add(15 * band + [2, 4, 6, 9, 11, 13][Math.floor((6 * i) / count)]);
+  }
+  const earned = new Set<number>();
+  let called = 0;
+  const unmount = controls(c, "escalada", ["◎"]);
   let last = 360,
     height = 0;
   for (let n = 0; n <= summit; n++) {
     const stop = n % 15 === 0,
-      split = n % 15 === 5 || n % 15 === 12;
+      split = ledges.has(n);
     if (n) height += 154 + ((level * 7 + n * 31) % 49);
     const x = stop ? 360 : clamp(last + (n % 2 ? 1 : -1) * (150 + ((n * 71 + level * 23) % 160)), 120, 600);
     const a: Pad = {
@@ -49,7 +58,7 @@ export function ascent(c: GameCtx, radio = false) {
       spring: n % 15 === 8,
       gone: false,
     };
-    if (split) rows.push([170, 550].map((x) => ({ ...a, x, amp: 0, crack: false })));
+    if (split) rows.push([135, 360, 585].map((x) => ({ ...a, x, w: 166, amp: 0, crack: false, spring: false })));
     else {
       const pair = [a];
       if (a.crack) {
@@ -98,24 +107,25 @@ export function ascent(c: GameCtx, radio = false) {
   let kit: Round | undefined,
     next = 0,
     gust = 0;
+  function offer(n: number) {
+    next = n;
+    kit = c.round(3);
+    called = c.t;
+  }
   function tool(a: Pad) {
-    if (!radio) return false;
-    if (kit && a.n === next) {
-      const w = kit.target,
-        ok = kit.options[rows[next].indexOf(a)] === w;
-      c.answer(ok, x, screen(h), undefined, true);
-      c.setPrompt({ say: w.es, es: w.es, en: w.en, emoji: w.emoji });
-      if (!ok) gust = 1.8;
-      kit = undefined;
-      return ok;
+    if (!kit || a.n !== next) return false;
+    const ok = kit.options[rows[next].indexOf(a)] === kit.target;
+    c.answer(ok, x, screen(h));
+    c.fx.burst(x, screen(h), ok ? "#fff356" : "#ff4931", ok ? 40 + c.combo * 3 : 66);
+    kit = undefined;
+    if (ok) {
+      earned.add(a.n);
+      c.setPrompt({ say: "", sub: "↟" });
+    } else {
+      gust = 1.8;
+      death = 1.24;
     }
-    const band = Math.floor(a.n / 15),
-      i = a.n % 15;
-    if (!kit && a.n > next && (i === 2 || i === 9 || i === 10) && c.progress < Math.floor(((band + 1) * c.goal) / 3)) {
-      next = band * 15 + (i === 2 ? 5 : 12);
-      kit = c.round(2);
-    }
-    return false;
+    return ok;
   }
   function bounce(a: Pad) {
     if (a.crack) {
@@ -139,17 +149,20 @@ export function ascent(c: GameCtx, radio = false) {
     bounces++;
     if (a.n < top) drops++;
     h = a.h;
+    const kitBoost = tool(a);
+    if (death) return;
     top = Math.max(top, a.n);
     if (a.n === summit) {
-      c.finish(true);
+      c.finish(c.progress >= c.goal);
       return;
     }
-    const kitBoost = tool(a),
-      jet = a.n % 15 === 13,
+    const jet = a.n % 15 === 13,
       trampoline = a.n % 15 === 6;
     const boost = kitBoost || jet || a.spring || trampoline;
     v = jet ? (a.n < 15 ? 1275 : 1280) : trampoline ? 1280 : boost ? 1190 : leap;
-    if (radio && jet) c.say(T.rocketName);
+    if (!kit && ledges.has(a.n + 1) && !earned.has(a.n + 1)) offer(a.n + 1);
+    // A spring just below a supply ledge must not launch past the choices.
+    if (kit || (ledges.has(a.n + 2) && !earned.has(a.n + 2))) v = leap;
     if (boost) {
       phase = kitBoost ? 3.6 : 1.5;
       boosts++;
@@ -213,6 +226,8 @@ export function ascent(c: GameCtx, radio = false) {
         }
       }
     }
+    // Ride the updraft at the apex while steering toward one of three platforms.
+    if (kit && v <= 0 && c.t - called < 4) return;
     if (gust > 0) {
       gust -= dt;
       x = clamp(x + dt * 284, 24, 696);
@@ -228,7 +243,7 @@ export function ascent(c: GameCtx, radio = false) {
     for (let n = 0; n <= summit; n++) {
       const pair = rows[n],
         y = pair[0].h;
-      if (n % 15 === 10 && !sleeping.has(n)) {
+      if (!kit && n % 15 === 10 && !sleeping.has(n)) {
         const range = Math.hypot(h - y - 156, x - enemy(n));
         if (pulse > 1.47 && range < (1.9 - pulse) * 810 + 40) {
           sleeping.add(n);
@@ -250,6 +265,7 @@ export function ascent(c: GameCtx, radio = false) {
           return;
         }
       }
+      if (kit && n > next) continue;
       if (v >= 0 || before < y || h > y) continue;
       for (const a of pair)
         if (!a.gone && Math.abs(x - pos(a, t)) <= a.w * 0.5 + 13) {
@@ -266,6 +282,10 @@ export function ascent(c: GameCtx, radio = false) {
     if (death || c.over) return;
     for (const i of [10, 25, 40])
       if (!sleeping.has(i) && Math.hypot(h - rows[i][0].h - 156, x - enemy(i)) < 235) cast();
+    steer({ x: landing(kit ? kit.options.indexOf(kit.target) : 0), y: 913 });
+  }
+  function landing(lane: number) {
+    if (kit) return rows[next][lane].x;
     const peak = h + Math.max(0, v) ** 2 / (2 * gravity);
     for (let n = summit; n >= 0; n--) {
       const pair = rows[n],
@@ -273,12 +293,12 @@ export function ascent(c: GameCtx, radio = false) {
       if (y > peak) continue;
       const time = (v + Math.sqrt(Math.max(0, v * v + 2 * gravity * (h - y)))) / gravity;
       if (time <= 0) continue;
-      const a = kit && n === next ? pair[kit.options.indexOf(kit.target)] : pair.find((p) => !p.gone);
+      const a = pair.find((p) => !p.gone);
       if (!a) continue;
       const dest = pos(a, t + time);
-      steer({ x: dest, y: 913 });
-      return;
+      return dest;
     }
+    return x;
   }
   function draw(g: G) {
     const band = Math.min(2, Math.floor(home / 15));
@@ -321,7 +341,7 @@ export function ascent(c: GameCtx, radio = false) {
         if (a.crack) for (let i = -1; i <= 1; i++) line(g, u + 38 * i, y, u + 38 * i - 10, y + 23, "#743e38", 5);
         if (kit && a.n === next) {
           const w = kit.options[pair.indexOf(a)];
-          c.item(g, w, kit.mode, u, y - 57, 92, { hl: +(c.hintOn && w === kit.target) });
+          c.item(g, w, w.emoji ? "w2p" : "w2e", u, y + 66, 92, { hl: +(c.hintOn && w === kit.target) });
         }
         if (a.amp) txt(g, "↔", u, y + 10, 25, "#1d4059");
         if (a.spring) for (let i = 0; i < 3; i++) slab(g, u - 35, y - 10 - i * 10, 70, 8, "#ffdb55");
@@ -334,11 +354,6 @@ export function ascent(c: GameCtx, radio = false) {
           for (const j of [-1, 1]) oval(g, ex + j * 12, ey - 7, 6, 9, "#fff6ca");
         }
       }
-    txt(g, ["hierba", T.skyA, T.spaceA][band] + "  ·  " + Math.floor(top * 10) + " m", 360, 233, 18);
-    if (home === 0) {
-      txt(g, "← izquierda", 80, 263, 18);
-      txt(g, "derecha →", 640, 263, 18);
-    }
     if (armor) ring(g, x, screen(h) - 37, 46, "#fc6");
     if (pulse > 1.47) ring(g, x, screen(h) - 37, (1.9 - pulse) * 810 + 40, "#c6fbff");
     if (gust > 0) txt(g, "→ → →", 360, 282, 46);
@@ -352,7 +367,12 @@ export function ascent(c: GameCtx, radio = false) {
       txt(g, ready ? "←   ↟   →" : "↶  ⚑ " + home, 360, 527, 42);
     }
   }
-  onSurge(c, () => { phase=4; pulse=0; gust=0; armor=true; });
+  onSurge(c, () => {
+    phase = 4;
+    pulse = 0;
+    gust = 0;
+    armor = true;
+  });
   return {
     draw,
     update,
@@ -361,13 +381,32 @@ export function ascent(c: GameCtx, radio = false) {
       steer(p);
       cast();
     },
-    act: cast,
+    destroy: unmount,
+    act: () => (ready ? steer({ x, y: 913 }) : cast()),
     move(p: Pt) {
       if (c.ptr.down) steer(p);
     },
     dir(d: Dir) {
-      if (d === "left" || d === "right") steer({ x: x + (d === "left" ? -91 : 91), y: 900 });
+      if (d === "left" || d === "right") steer({ x: clamp(aim + (d === "left" ? -45 : 45), 45, 675), y: 900 });
     },
-    dbg: () => ({ x, h, v, top, cam, home, bounces, drops, death, boosts, fragments, cleared: sleeping.size, ready }),
+    dbg: () => ({
+      x,
+      aim,
+      kit: !!kit,
+      landing,
+      danger: [10, 25, 40].some((i) => !sleeping.has(i) && Math.hypot(h - rows[i][0].h - 156, x - enemy(i)) < 235),
+      h,
+      v,
+      top,
+      cam,
+      home,
+      bounces,
+      drops,
+      death,
+      boosts,
+      fragments,
+      cleared: sleeping.size,
+      ready,
+    }),
   };
 }

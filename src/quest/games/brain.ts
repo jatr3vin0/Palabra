@@ -1,6 +1,5 @@
 import { setPiece } from "./scenery";
 import { mission, onSurge, tier } from "./review";
-import { T } from "../spoken";
 import { person, pilgrimLook, card, clamp, rr, shuffle, txt } from "../draw";
 import type { GameDef, Round } from "../engine";
 import { S } from "../store";
@@ -56,14 +55,17 @@ export const parejas: GameDef = mission({
     onSurge(ctx, () => {
       preview = 2;
     });
+    let cursor = 0;
+    const pairs = 3 + rank;
+    ctx.goal = Math.ceil(ctx.goal / pairs) * pairs;
     function deal() {
+      cursor = 0;
       board++;
       clock = 0;
       mist = 0;
-      preview = 2.6 - 0.48 * rank;
-      const rd = ctx.round(Math.min(ctx.goal - ctx.progress, 3 + rank), { speak: false });
-      ctx.setPrompt({ say: T.pairs, es: T.pairs, en: "Find the pairs" });
-      ctx.say(T.pairs);
+      preview = 3.25;
+      const rd = ctx.round(pairs, { speak: false });
+      ctx.setPrompt({ say: "", sub: "◫   ↔   ◫" });
       const raw = shuffle(
         rd.options.flatMap((w) => [
           { w, pic: false },
@@ -73,7 +75,14 @@ export const parejas: GameDef = mission({
       cards = raw.map((c, i) => ({
         ...c,
         seenBy: 0,
-        hazard: i === 1 && rank >= 1 ? 1 : i === 4 ? 2 : i === 5 ? 3 : 0,
+        hazard:
+          (i + board + Number((ctx as { level?: number }).level)) % raw.length === 0 && rank
+            ? 1
+            : i === 4
+              ? 2
+              : i === 5
+                ? 3
+                : 0,
         x: 40 + (i % 3) * 215,
         y: 244 + Math.floor(i / 3) * 179,
         open: 0,
@@ -101,12 +110,14 @@ export const parejas: GameDef = mission({
       flips++;
       c.open = 0.5;
       ctx.sfx("flip");
-      ctx.say(c.w.es);
       if (!first) {
+        ctx.say(c.w.es);
+        ctx.setPrompt({ say: c.w.es, sub: "♫" });
         lock = 0.42;
         first = c;
         return;
       }
+      ctx.setPrompt({ say: "", sub: "◫   ↔   ◫" });
       if (first.w.id === c.w.id) {
         const a = first;
         first = null;
@@ -245,9 +256,29 @@ export const parejas: GameDef = mission({
             g.fillRect(-19, -19, 38, 38);
           }
           g.restore();
+          if (cards[cursor] === c) {
+            g.strokeStyle = "#ffdc5a";
+            g.lineWidth = 6;
+            rr(g, c.x, c.y, W, H, 24);
+            g.stroke();
+          }
           if (c.hazard > 0 && !up) txt(g, signs[c.hazard], c.x + 95, c.y + 144, { size: 19, color: "#fff" });
         }
       },
+      dir(d) {
+        const at = cards[cursor];
+        const dx = d === "left" ? -215 : d === "right" ? 215 : 0,
+          dy = d === "up" ? -179 : d === "down" ? 179 : 0;
+        const i = cards.findIndex((a) => a.x === at.x + dx && a.y === at.y + dy);
+        if (i >= 0) cursor = i;
+      },
+      act() {
+        flip(cards[cursor]);
+      },
+      replay() {
+        if (first) ctx.say(first.w.es);
+      },
+      dbg: () => ({ cards, cursor, first: cards.indexOf(first!), lock, preview }),
       down(p) {
         if (rank < 2 && p.y >= 790 && !flips) {
           duel = !duel;
@@ -328,9 +359,25 @@ export const conecta: GameDef = mission({
       owner = new Int16Array(N),
       paid = new Uint8Array(4);
     const last = (a: number[]) => a[a.length - 1];
+    let cursor = 0,
+      request = 0,
+      asked = 0;
+    const level = Number((ctx as { level?: number }).level);
+    function announce() {
+      asked = ctx.t;
+      if (request < 0) {
+        ctx.setPrompt({ say: "", sub: "⚡" });
+        return;
+      }
+      const w = rd.options[request];
+      ctx.setPrompt({ say: w.es, sub: "⚡" });
+      ctx.say(w.es);
+    }
     function start() {
       rd = ctx.round(board >= 2 ? 5 : 4, { speak: false });
-      ctx.setPrompt({ say: T.match, es: T.match, en: "Light every tile" });
+      request = Math.max(0, rd.options.indexOf(rd.target) % 4);
+      announce();
+      cursor = 0;
       ends.fill(-1);
       owner.fill(-1);
       paid.fill(0);
@@ -342,12 +389,12 @@ export const conecta: GameDef = mission({
       for (let i = 0; i < N; i++) {
         const row = Math.floor(i / size),
           col = row % 2 ? size - 1 - (i % size) : i % size;
-        order.push(board % 2 ? row * size + col : col * size + row);
+        order.push((level + board) % 2 ? row * size + col : col * size + row);
       }
       barriers.clear();
       valves.clear();
       load = count = surge = 0;
-      if (board % 3 === 0) order.reverse();
+      if ((level + board) % 3 === 0) order.reverse();
       if (board % 3 === 2)
         for (let k = 0; k < N; k++) order[k] = Math.floor(order[k] / size) * size + size - 1 - (order[k] % size);
       if (board > 1) {
@@ -372,7 +419,7 @@ export const conecta: GameDef = mission({
         ends[last(a)] = i + 4;
       }
     }
-    ctx.goal = Math.max(28, Math.ceil(ctx.goal / 4) * 4);
+    ctx.goal = Math.ceil(ctx.goal / 4) * 4;
     start();
     ctx.manualEnd = true;
     onSurge(ctx, () => {
@@ -440,6 +487,8 @@ export const conecta: GameDef = mission({
           surge = 2;
           ctx.answer(true, X(j), Y(j), rd.options[i]);
           paid[i] = 1;
+          request = paid.findIndex((v) => !v);
+          announce();
           night = Math.max(0, night - 0.12);
         }
         live = -1;
@@ -458,6 +507,10 @@ export const conecta: GameDef = mission({
       if (j < 0 || wait > 0) return;
       const i = ends[j];
       if (i >= 0 && i < 4) {
+        if (!paid[i] && i !== request && request >= 0) {
+          ctx.answer(false, X(j), Y(j), rd.options[request]);
+          return;
+        }
         if (live >= 0 && live !== i) clear(live);
         if (paths[i].length) cut = true;
         clear(i);
@@ -465,7 +518,6 @@ export const conecta: GameDef = mission({
         paths[i].push(j);
         owner[j] = i;
         count++;
-        ctx.say(rd.options[i].es);
       } else trace(j);
     }
     return {
@@ -526,7 +578,7 @@ export const conecta: GameDef = mission({
             rr(g, x - unit * 0.46, y - unit * 0.46, unit * 0.92, unit * 0.92, 14);
             g.fill();
             const w = rd.options[4];
-            ctx.item(g, w, w.emoji ? "w2p" : "w2e", x, y, unit * 0.59);
+            ctx.item(g, w, w.emoji ? "w2p" : "w2e", x, y, unit * 0.84);
             continue;
           }
           if (owner[j] === -2) {
@@ -545,7 +597,7 @@ export const conecta: GameDef = mission({
             rr(g, x - unit * 0.46, y - unit * 0.46, unit * 0.92, unit * 0.92, 14);
             g.fill();
             const w = rd.options[e % 4];
-            ctx.item(g, w, e < 4 ? "p2w" : w.emoji ? "w2p" : "w2e", x, y, unit * 0.59);
+            ctx.item(g, w, e < 4 ? "p2w" : w.emoji ? "w2p" : "w2e", x, y, unit * 0.84);
           }
         }
         for (let i = 0; i < 4; i++) {
@@ -571,11 +623,31 @@ export const conecta: GameDef = mission({
           }
           g.stroke();
         }
+        g.lineWidth = 4;
+        g.strokeStyle = "#ffcb42";
+        rr(g, X(cursor) - unit * 0.47, Y(cursor) - unit * 0.47, unit * 0.94, unit * 0.94, 11);
+        g.stroke();
         if (repair && wait <= 0) txt(g, "repara", 360, 965, { size: 24, color: "#ffde97" });
         if (load === 3 && surge > 0 && cut) txt(g, "¡sobrecarga!", 360, 914, { size: 22, color: "#ff9e35" });
         g.fillStyle = "#fc784d";
         g.fillRect(40, 928, night * 640, 10);
       },
+      dir(d) {
+        const j = cursor + { up: -size, down: size, left: -1, right: 1 }[d];
+        if (j < 0 || j >= N || Math.abs((j % size) - (cursor % size)) > 1) return;
+        cursor = j;
+        if (live >= 0) trace(cursor);
+      },
+      act() {
+        if (live >= 0) {
+          clear(live);
+          live = -1;
+        } else begin(cursor);
+      },
+      replay() {
+        if (request >= 0) ctx.say(rd.options[request].es);
+      },
+      dbg: () => ({ cursor, request, live, route, paths, paid: Array.from(paid), wait, size, age: ctx.t - asked }),
       down(p) {
         begin(cell(p.x, p.y));
       },
@@ -601,7 +673,8 @@ export const conecta: GameDef = mission({
       solve() {
         if (wait > 0) return;
         if (live < 0) {
-          const i = paths.findIndex((a, k) => last(a) !== last(route[k]));
+          if (ctx.t - asked < 4) return;
+          const i = request >= 0 ? request : paths.findIndex((a, k) => last(a) !== last(route[k]));
           if (i >= 0) begin(route[i][0]);
           else if (owner.includes(-1)) for (let k = 0; k < 4; k++) clear(k);
         } else trace(route[live][paths[live].length]);
@@ -667,12 +740,15 @@ export const deletrea: GameDef = mission({
       floor = feet;
     }
 
-    const pool = ctx.pool(),
-      short = pool.filter((w) => !w.es.includes(" ") && w.es.length <= 8 && w.es.length >= 3);
-    const eligible = short.length ? short : pool;
-    let cooling = 0;
+    let cooling = 0,
+      cursor = 0,
+      called = 0;
     const spawn = () => {
-      rd = ctx.round(1, { mode: "p2w", from: eligible });
+      rd = ctx.round(3, { speak: false });
+      called = ctx.t;
+      cursor = 0;
+      ctx.setPrompt({ say: rd.target.es, sub: "♫" });
+      ctx.say(rd.target.es);
       mimic = undefined;
       finalRoom = ctx.progress === ctx.goal - 1;
       word = Array.from(rd.target.es.replace(/\s/g, ""));
@@ -684,7 +760,13 @@ export const deletrea: GameDef = mission({
       feet = 852;
       guard = 0;
       const keys = word.slice();
-      for (let i = 0; i < rank && keys.length < 10; i++) keys.push("rst"[i]);
+      for (const w of rd.options)
+        if (w !== rd.target && keys.length < 12) {
+          const extra = Array.from(w.es).find((ch) => !word.includes(ch) && ch.trim());
+          if (extra) keys.push(extra);
+        }
+      // Repeated or single letters still need a distinct, selectable wrong tile.
+      if (keys.every((k) => k === keys[0])) keys.push(keys[0] === "a" ? "e" : "a");
       filled = 0;
       wr = 0;
       reveal = false;
@@ -697,7 +779,7 @@ export const deletrea: GameDef = mission({
         return {
           ch: o.ch,
           x: 360 + (col - (inRow - 1) / 2) * Math.min(112, 676 / per),
-          y: 640 + row * 182,
+          y: 658 + row * 120,
           used: false,
           shake: 0,
         };
@@ -714,14 +796,14 @@ export const deletrea: GameDef = mission({
         filled++;
         ctx.sfx("pop");
         if (filled >= word.length) {
-          flooded = rd.target.es.includes("agua");
-          glow = rd.target.es.includes("luz");
+          flooded = (ctx.progress + rank) % 4 === 2;
+          glow = ctx.combo >= 2;
           if (guard > 0) {
             ctx.extraCoins += 2;
             ctx.fx.burst(61 + stone * 508, 830, "#fff2a2", 24);
           }
-          ctx.say(rd.target.es);
           ctx.answer(true, 360, 520);
+          ctx.setPrompt({ say: "", es: rd.target.es });
           if (stone < 0.55) {
             relics++;
             ctx.extraCoins++;
@@ -740,6 +822,8 @@ export const deletrea: GameDef = mission({
         ctx.sfx("bad");
         ctx.answer(false, t.x, t.y);
         cooling = 0.6;
+        wait = 1.35;
+        ctx.setPrompt({ say: "", es: rd.target.es });
       }
     };
     return {
@@ -770,7 +854,8 @@ export const deletrea: GameDef = mission({
         veil -= dt;
         boost -= dt;
         if (wait <= 0 && boost <= 0) {
-          stone += (dt * (guard > 0 ? 1.6 : 1)) / (17 - rank * 2);
+          if (ctx.t - called >= 4)
+            stone += (dt * (guard > 0 ? 1.6 : 1)) / (17 + Math.max(0, word.length - 7) * 1.6 - rank * 2);
           if (stone >= 1) {
             ctx.hurt(runner, feet - 50);
             stone = 0;
@@ -782,7 +867,10 @@ export const deletrea: GameDef = mission({
           }
         }
         if (target) {
-          const u = (travel = Math.min(1, travel + dt * (boost > 0 ? 4 : flooded ? 2.1 : cargo ? 2.55 : 3.3)));
+          const u = (travel = Math.min(
+            1,
+            travel + dt * Math.max(1, word.length / 10) * (boost > 0 ? 4 : flooded ? 2.1 : cargo ? 2.55 : 3.3),
+          ));
           runner = from + ((cargo ? 360 : target.x) - from) * u;
           feet =
             floor +
@@ -905,7 +993,7 @@ export const deletrea: GameDef = mission({
             fill: "#ffe9a8",
             fill2: "#ffc94d",
             r: 22,
-            glow: ctx.hintOn && t === next ? "#ffd93d" : undefined,
+            glow: ctx.hintOn && t === next ? "#ffd93d" : tiles[cursor] === t ? "#25faff" : undefined,
           });
           if (tiles[flame] === t && trap > 1.8 && boost <= 0) {
             g.fillStyle = trap < 2.65 ? "#ffdc68" : "#ff6325";
@@ -917,7 +1005,7 @@ export const deletrea: GameDef = mission({
               sw: 5,
             });
           }
-          if (glow || Math.abs(runner - t.x) < 108 || veil < 4 || ctx.hintOn || light > 0)
+          if (glow || Math.abs(runner - t.x) < 108 || veil < 4 || ctx.hintOn || light > 0 || ctx.t - called < 4)
             txt(g, t.ch, t.x + sx, t.y + 3, { size: 60, color: "#5a3a00" });
         }
         txt(g, boostJump <= 0 ? "↑ salto" : "↑ " + Math.ceil(boostJump), 613, 361, {
@@ -938,6 +1026,47 @@ export const deletrea: GameDef = mission({
         person(g, runner, feet, 0.65, suit, ctx.t * 3, { walk: target ? 1 : 0, face: runner < from ? -1 : 1 });
         if (cargo) txt(g, cargo.ch, runner, feet - 96, { size: 38, color: "#ffea8a", stroke: "#2d1520", sw: 7 });
       },
+      dir(d) {
+        if (d === "up") {
+          if (boostJump <= 0) {
+            leap = true;
+            light = 3;
+            boostJump = 4;
+            ctx.sfx("jump");
+          }
+          return;
+        }
+        if (d === "down") {
+          if (!target && !tiles[cursor].used && cooling <= 0 && wait <= 0) {
+            leap = light > 0;
+            move(tiles[cursor]);
+          }
+          return;
+        }
+        cursor = (cursor + (d === "left" ? -1 : 1) + tiles.length) % tiles.length;
+      },
+      act() {
+        if (!target && !tiles[cursor].used && cooling <= 0 && wait <= 0) {
+          leap = light > 0;
+          move(tiles[cursor]);
+        }
+      },
+      replay() {
+        if (!wait) ctx.say(rd.target.es);
+      },
+      dbg: () => ({
+        tiles,
+        cursor,
+        word,
+        filled,
+        target: !!target,
+        cooling,
+        wait,
+        trap,
+        flame,
+        light,
+        age: ctx.t - called,
+      }),
       down(p) {
         if (p.x < 190 && p.y < 360 && !ctx.progress && !filled && !target) {
           relay = !relay;
@@ -965,6 +1094,7 @@ export const deletrea: GameDef = mission({
         if (t) move(t);
       },
       solve() {
+        if (ctx.t - called < 4) return;
         const t = tiles.find((x) => !x.used && x.ch === word[filled]);
         if (!target && t === tiles[flame] && trap > 2.15 && light <= 0 && boost <= 0) return;
         return !target && t && cooling <= 0 && !reveal && wait <= 0 ? { x: t.x, y: t.y } : undefined;
@@ -990,7 +1120,11 @@ export const bandejas: GameDef = mission({
     const rank = tier(ctx),
       timer = [0, 0, 0],
       suit = uniform();
-    ctx.goal = Math.max(ctx.goal, 18);
+    ctx.goal = Math.ceil(ctx.goal / 3) * 3;
+    let cursor = 0,
+      active = 0,
+      asked = 0;
+    const level = Number((ctx as { level?: number }).level);
     let speed = 1,
       counter = 0,
       blocked = -1,
@@ -1015,6 +1149,17 @@ export const bandejas: GameDef = mission({
       x = [0, 0, 0],
       y = [0, 0, 0],
       age = [0, 0, 0];
+    function request(i: number) {
+      active = i;
+      asked = ctx.t;
+      if (i < 0) {
+        ctx.setPrompt({ say: "", sub: "✓" });
+        return;
+      }
+      const w = wave.options[i];
+      ctx.setPrompt({ say: w.es, sub: "♫" });
+      ctx.say(w.es);
+    }
     function deal() {
       day++;
       inspector = ctx.goal - ctx.progress <= 3;
@@ -1034,7 +1179,11 @@ export const bandejas: GameDef = mission({
         timer[i] = 1;
         age[i] = 0;
       }
-      ctx.say(wave.options[0].es);
+      for (let i = 0; i < 3; i++) {
+        x[i] = [175, 360, 545][order[i]];
+        y[i] = order[i] === 1 ? 820 : 606;
+      }
+      request(wave.options.indexOf(wave.target));
     }
     deal();
     onSurge(ctx, () => {
@@ -1052,12 +1201,12 @@ export const bandejas: GameDef = mission({
         ctx.sfx("pop");
         return;
       }
-      if (i !== j) {
+      if (i !== j || j !== active) {
         perfect = false;
         conveyor = -1;
         chain = 0;
         timer[i] = 1;
-        ctx.answer(false, 120 + i * 240, 355, wave.options[i]);
+        ctx.answer(false, 120 + i * 240, 355, wave.options[active]);
         arm = 0.5;
         return;
       }
@@ -1089,6 +1238,7 @@ export const bandejas: GameDef = mission({
           ctx.fx.popup(360, 515, "¡perfecto! +5", "#ffdc57");
         }
         ctx.answer(true, 120 + i * 240, 385, wave.options[i]);
+        request(qty.findIndex((n) => n > 0));
         ctx.extraCoins += Math.floor(receipt / 3);
         if (chain % 4 === 0) freeze = 4;
       } else ctx.sfx("good");
@@ -1112,7 +1262,7 @@ export const bandejas: GameDef = mission({
         freeze -= dt;
         for (let j = 0; j < 3; j++)
           if (qty[j]) {
-            if (freeze <= 0) {
+            if (freeze <= 0 && j === active && ctx.t - asked >= 4) {
               age[j] += dt / (22 - rank * 3);
               if (age[j] > 1.1) age[j] = 0;
               timer[j] -= (dt * (inspector ? 2 : hot ? 1.5 : 1)) / (27 - rank * 3);
@@ -1129,7 +1279,7 @@ export const bandejas: GameDef = mission({
               const k = order[j];
               x[j] =
                 k === 1
-                  ? 360 - 223 * Math.sin(elapsed * 0.65)
+                  ? 360 - 223 * Math.sin(elapsed * 0.65 + level)
                   : k === 0
                     ? 175 + 77 * Math.sin(elapsed)
                     : 545 + 77 * Math.sin(elapsed);
@@ -1159,6 +1309,7 @@ export const bandejas: GameDef = mission({
         for (let i = 0; i < 3; i++) {
           const X = 120 + i * 240;
           if (qty[i]) {
+            if (held >= 0 && cursor === i) txt(g, "▼", X, 251, { size: 26, color: "#ffc740" });
             person(g, X, 490, 0.86, suit, ctx.t, { walk: 0 });
             card(g, X - 105, 260, 210, 125, { fill: "#fff", fill2: "#ffddae", r: 20 });
             ctx.item(g, wave.options[i], "p2w", X, 310, 82);
@@ -1195,9 +1346,11 @@ export const bandejas: GameDef = mission({
         }
         for (let j = 0; j < 3; j++)
           if (qty[j]) {
+            if ((held < 0 && order[j] === cursor) || held === j)
+              txt(g, "▼", x[j], y[j] - 92, { size: 29, color: "#ffe64e", stroke: "#2d2641", sw: 4 });
             const w = wave.options[j];
             card(g, x[j] - 87, y[j] - 79, 174, 158, { fill: "#fff", fill2: age[j] > 1 ? "#ff6758" : "#fac884", r: 22 });
-            ctx.item(g, w, w.emoji ? "w2p" : "w2e", x[j], y[j] - 12, 84, { hl: ctx.hintOn ? 1 : 0 });
+            ctx.item(g, w, w.emoji ? "w2p" : "w2e", x[j], y[j] - 12, 84, { hl: ctx.hintOn && j === active ? 1 : 0 });
             txt(g, age[j] > 1 ? "podrido" : age[j] > 0.6 ? "maduro" : "fresco", x[j], y[j] + 56, {
               size: 19,
               color: "#351c2b",
@@ -1230,7 +1383,7 @@ export const bandejas: GameDef = mission({
             blocked = -1;
             ctx.sfx("pop");
           } else if (held >= 0) serve(i);
-          else if (qty[i]) ctx.say(wave.options[i].es);
+          else if (i === active) ctx.say(wave.options[i].es);
           return;
         }
         for (let i = 0; i < 3; i++)
@@ -1253,10 +1406,24 @@ export const bandejas: GameDef = mission({
           serve(lane);
         } else held = -1;
       },
+      act() {
+        if (arm > 0 || active < 0) return;
+        if (held < 0) {
+          const j = order.indexOf(cursor);
+          if (qty[j]) held = j;
+        } else serve(cursor);
+      },
+      dir(d) {
+        if (d === "left" || d === "right") cursor = (cursor + (d === "left" ? 2 : 1)) % 3;
+      },
+      dbg: () => ({ arm, held, order, qty, cursor, active, age: ctx.t - asked }),
+      replay() {
+        if (active >= 0) ctx.say(wave.options[active].es);
+      },
       solve() {
-        if (arm > 0) return;
+        if (arm > 0 || ctx.t - asked < 4) return;
         if (blocked >= 0) return { x: 360, y: 380 };
-        const i = qty.findIndex((n) => n > 0);
+        const i = active;
         if (i >= 0) return { x: x[i], y: y[i], to: { x: 120 + i * 240, y: 340 } };
       },
     };
@@ -1300,8 +1467,10 @@ export const frases: GameDef = mission({
       alarm = 0;
     });
     const phrases = PHRASES.map((p) => ({ ...p, emoji: "", cat: "phrase" }));
-    let cooling = 0;
-    let ph = phrases[0],
+    let cooling = 0,
+      cursor = 0,
+      called = 0;
+    let ph: Word = phrases[0],
       words: string[] = [],
       filled = 0,
       tiles: T[] = [],
@@ -1310,7 +1479,13 @@ export const frases: GameDef = mission({
       reveal = false;
     const spawn = () => {
       const list = phrases.filter((p) => p.es.split(" ").length <= 3 + rank + Math.floor(ctx.progress / 3));
-      const rd = ctx.round(rank ? 2 : 1, { from: list.length >= 2 ? list : phrases, mode: "w2e", speak: false });
+      const focus = (ctx as unknown as { focus?: Word[] }).focus;
+      const rd = ctx.round(3, {
+        from: focus?.length && focus.length >= 5 ? ctx.pool() : list.length >= 6 ? list : phrases,
+        speak: false,
+      });
+      called = ctx.t;
+      cursor = 0;
       ph = rd.target;
       channel = 100 + ((agents * 133 + ph.es.length * 21) % 520);
       dial = 65;
@@ -1321,6 +1496,9 @@ export const frases: GameDef = mission({
       swap = 6;
       step = 0;
       words = ph.es.split(" ");
+      if (words.length === 1 && ph.es.length > 2)
+        words = ph.es.match(new RegExp(".{1," + Math.ceil(ph.es.length / 3) + "}", "gu"))!;
+      while (words.length > 5) words.splice(4, 2, words[4] + " " + words[5]);
       filled = 0;
       wr = 0;
       reveal = false;
@@ -1332,6 +1510,8 @@ export const frases: GameDef = mission({
         ?.es.split(" ")
         .find((w) => !words.includes(w));
       if (decoy) transmitted.push(decoy);
+      for (const w of rd.options)
+        if (transmitted.length < 3 && w !== ph && !transmitted.includes(w.es)) transmitted.push(w.es);
       const order = shuffle(transmitted.map((s, i) => ({ s, i })));
       const per = 3;
       tiles = order.map((o, k) => {
@@ -1345,7 +1525,6 @@ export const frases: GameDef = mission({
     const done = (ok: boolean) => {
       ctx.answer(ok, 360, 480, ph);
       if (ok) {
-        ctx.say(ph.es);
         agents++;
         if (!codes.has(ph.id)) {
           codes.add(ph.id);
@@ -1376,7 +1555,8 @@ export const frases: GameDef = mission({
         alarm = 0.6;
         swap = 2;
       }
-      wait = ok ? 2.45 : 0;
+      wait = ok ? 2.45 : 1.6;
+      ctx.setPrompt({ say: "", es: ph.es });
     };
     function tune(x: number) {
       if (tuned || wait > 0) return;
@@ -1385,7 +1565,6 @@ export const frases: GameDef = mission({
         tuned = true;
         cloak = Math.max(cloak, 2.3);
         chasing = 0;
-        ctx.say(ph.es);
         ctx.sfx("good");
       }
     }
@@ -1504,15 +1683,26 @@ export const frases: GameDef = mission({
             fill: "#ffe9a8",
             fill2: "#ffc94d",
             r: 22,
-            glow: ctx.hintOn && t === next ? "#ffd93d" : undefined,
+            glow: ctx.hintOn && t === next ? "#ffd93d" : tiles[cursor] === t ? "#25faff" : undefined,
           });
           g.font = "800 40px sans-serif";
           const fs = Math.min(40, (170 / Math.max(1, g.measureText(t.s).width)) * 40);
-          txt(g, trace % 7 > 5.6 && rank > 0 && !tuned && !ctx.hintOn ? "≋ ≋" : t.s, t.x + sx, t.y + 2, {
+          txt(g, t.s, t.x + sx, t.y + 2, {
             size: fs,
             color: "#5a3a00",
           });
         }
+      },
+      dir(d) {
+        if (d === "up" || d === "down") tune(dial + (d === "up" ? 40 : -40));
+        else cursor = (cursor + (d === "left" ? -1 : 1) + tiles.length) % tiles.length;
+      },
+      act() {
+        this.down?.(tiles[cursor]);
+      },
+      dbg: () => ({ cursor, words, tiles, filled, wait, cooling, dial, channel, tuned, age: ctx.t - called }),
+      replay() {
+        if (wait <= 0) ctx.say(ph.es);
       },
       down(p) {
         if (ctx.over || cooling > 0 || wait > 0 || reveal) return;
@@ -1546,6 +1736,7 @@ export const frases: GameDef = mission({
         }
       },
       solve() {
+        if (ctx.t - called < 4) return;
         const t = tiles.find((x) => !x.used && x.s === words[filled]);
         return t && cooling <= 0 && wait <= 0 && !reveal ? { x: t.x, y: t.y } : undefined;
       },
