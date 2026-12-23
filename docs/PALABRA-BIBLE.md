@@ -135,6 +135,8 @@ The road between stations must be **a real arcade level to beat** (≥ 2 min per
 - **My part when it returns:** write the adapter (hero sprite, armor perks, `nextWords/report` → `plan()`/`review()`, station gating), run its solvability test + bot, put `STRINGS.json` through the voice pipeline.
 - Today stretches reuse the 32 platformer levels via `roadLevelFor(k)`. The road does **not** depend on how many games exist.
 
+**OWNER DECISION (2026-12-23), overrides the brief where they differ:** the 40 path games ("El Camino", built by a separate Codex builder; reported build `95c01c74`, code location still to be confirmed) keep their OWN 976 words. Using the 5,000-word engine is NOT a requirement and not a review criterion. Optional later, only if it is easy: keep the 976 and mix in a few engine words. Decide after seeing the code.
+
 ## 7. Games
 
 **Rule:** every game takes a LEVEL 1…10 (more rounds +2 per 2 levels, speed +6%/level, cap 1.8×), has `solve()` for bot tests, and teaches via `ctx.round()/ctx.answer()`; spoken name + how-to text is in the corpus (needs voice clips).
