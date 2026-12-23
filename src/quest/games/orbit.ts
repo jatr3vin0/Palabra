@@ -20,7 +20,7 @@ export const meteoros: GameDef = {
   make: (c) => guided(c, "meteoros", () => orbit(c, true)),
 };
 const W = 720,
-  H = 644,
+  H = 560,
   top = 208,
   pi = Math.PI;
 type Body = Pt & { vx: number; vy: number };
@@ -44,7 +44,7 @@ function text(g: G, t: string, x: number, y: number, size = 26, col = "#fff7ce")
 export function orbit(c: GameCtx, radio = false) {
   c.manualEnd = true;
   const level = (c as GameCtx & { level?: number }).level ?? 1;
-  const ship: Body = { x: 360, y: 322, vx: 0, vy: 0 },
+  const ship: Body = { x: 360, y: H / 2, vx: 0, vy: 0 },
     rocks: Rock[] = [],
     shots: Bolt[] = [];
   let wave = 0,
@@ -71,9 +71,16 @@ export function orbit(c: GameCtx, radio = false) {
     lock = 0,
     selected = -1;
   const remove = controls(c, "meteoros", ["▲", "✧"]);
+  const zone = Math.floor((level - 1) / 2);
+  const tint = ["#3dfbe4", "#fba2ff", "#ffd27a", "#87e0ff", "#ff9764"][zone];
+  let chosen = -1,
+    gravity = 0,
+    shards = 0,
+    spin = 0,
+    volley = 0;
   const crystals: Pt[] = [];
   function place() {
-    const edge = ship.y < 322 ? 526 : 87;
+    const edge = ship.y < H / 2 ? H - 92 : 97;
     crystals.length = 0;
     for (let i = 0; i < 3; i++) crystals.push({ x: 78 + i * 282, y: edge + (i === 1 ? ((level % 3) - 1) * 26 : 0) });
     selected = -1;
@@ -125,6 +132,7 @@ export function orbit(c: GameCtx, radio = false) {
       delay -= dt;
       if (delay > 0) return;
       place();
+      chosen = -1;
       active = call = c.round(3);
       retain(shots, (s) => s.hostile);
       warm = 3.2;
@@ -133,42 +141,60 @@ export function orbit(c: GameCtx, radio = false) {
       lock = 0;
       selected = -1;
     }
-    if (Math.abs(ship.y - crystals[0].y) < 190) place();
+    if (chosen < 0 && Math.abs(ship.y - crystals[0].y) < 147) place();
     warm -= dt;
-    const i = crystals.findIndex((p, k) => {
-      const delta = Math.abs(gap(bearing(p) - angle, 2 * pi));
-      return (
-        delta < 0.16 && crystals.every((other, j) => j === k || Math.abs(gap(bearing(other) - angle, 2 * pi)) > delta)
-      );
-    });
+    const i =
+      chosen >= 0
+        ? chosen
+        : crystals.findIndex((p, k) => {
+            const delta = Math.abs(gap(bearing(p) - angle, 2 * pi));
+            return (
+              delta < 0.16 &&
+              crystals.every((other, j) => j === k || Math.abs(gap(bearing(other) - angle, 2 * pi)) > delta)
+            );
+          });
     if (selected !== i) {
       lock = 0;
       selected = i;
     }
-    if (i < 0 || warm > 0 || !shooting) return;
+    if (chosen >= 0) {
+      warm = 0;
+      desired = bearing(crystals[i]);
+      if (Math.abs(gap(desired - angle, 2 * pi)) > 0.22) return;
+    }
+    if (i < 0 || warm > 0) return;
     lock += dt;
-    if (lock < 0.68) return;
+    if (lock < (chosen >= 0 ? 0.28 : 0.68)) return;
     const w = call.target,
       ok = call.options[i] === w;
     c.answer(ok, ship.x, ship.y + top);
+    chosen = -1;
+    c.setPrompt({ say: "", sub: ok ? "✧" : "↺" });
     call = active = undefined;
-    delay = 1.35;
+    delay = ok ? 2.85 : 1.35;
     if (ok) {
       warp += 2;
       immune = 5;
       jam = 5;
-      if (wave >= 2) repel(crystals[i]);
+      repel(crystals[i]);
+      gravity = 1.25;
+      shards = 4 + Math.min(c.combo, 4);
+      volley = 0;
+      c.sfx("good");
+      c.fx.burst(sx, sy + top, tint, 32);
     } else {
       dead = 1.2;
-      c.fx.burst(ship.x, top + ship.y, "#ff8036", 32);
+      gravity = shards = 0;
+      warp = Math.max(0, warp - 1);
+      c.fx.burst(ship.x, top + ship.y, "#ff8036", 42);
     }
   }
   function restart() {
     let best = -1;
     for (let i = 1; i <= 5; i++)
       for (let j = 1; j <= 5; j++) {
-        const p = { x: i * 120, y: j * 107 };
-        let closest = 400 - Math.hypot(p.x - 360, p.y - 322);
+        const p = { x: i * 120, y: (j * H) / 6 };
+        let closest = 400 - Math.hypot(p.x - 360, p.y - H / 2);
         for (const r of rocks) closest = Math.min(closest, near(r, p) - radius(r));
         if (closest > best) {
           best = closest;
@@ -182,6 +208,7 @@ export function orbit(c: GameCtx, radio = false) {
   }
   function spawn() {
     wave++;
+    gravity = shards = 0;
     rocks.length = shots.length = 0;
     tow = wreck = active = undefined;
     saucer = 0;
@@ -190,10 +217,10 @@ export function orbit(c: GameCtx, radio = false) {
     const count = 3 + wave + Number(level >= 6);
     for (let i = 0; i < count; i++) {
       const a = (i * 2 * pi) / count + wave * 0.32 + level * 0.28,
-        b = a + pi + 0.35 * Math.sin(i * 7 + wave);
+        b = a + pi + 0.35 * Math.sin(i * 7 + wave) + (zone === 1 ? (i % 2 ? 1 : -1) * 0.85 : 0);
       rocks.push({
         x: 360 + Math.cos(a) * 294,
-        y: 322 + Math.sin(a) * 261,
+        y: H / 2 + Math.sin(a) * (H / 2 - 55),
         vx: Math.cos(b) * (44 + i * 6),
         vy: Math.sin(b) * (44 + i * 6),
         size: 2,
@@ -219,7 +246,7 @@ export function orbit(c: GameCtx, radio = false) {
     }
   }
   function hurt() {
-    if (immune || dead || clear) return;
+    if (immune || dead || clear || call) return;
     dead = 1.2;
     if (active) {
       wreck = { ...ship, vx: ship.vx * 0.2 + 12, vy: ship.vy * 0.2, ttl: 12, word: active.target };
@@ -277,7 +304,7 @@ export function orbit(c: GameCtx, radio = false) {
       hostile: false,
       wrapped: false,
     });
-    cool = 0.238;
+    cool = jam > 0 ? 0.167 : 0.238;
     c.sfx("tick");
   }
   function tick(dt: number) {
@@ -324,14 +351,45 @@ export function orbit(c: GameCtx, radio = false) {
     salvage(dt);
     if (dead) return;
     if (shooting && !call) fire();
+    spin += dt * 6;
+    if (gravity > 0) {
+      gravity = Math.max(0, gravity - dt);
+      for (const r of rocks) {
+        const a = Math.atan2(gap(sy - r.y, H), gap(sx - r.x, W));
+        r.vx += dt * 160 * Math.cos(a);
+        r.vy += dt * 160 * Math.sin(a);
+        const speed = Math.max(1, Math.hypot(r.vx, r.vy) / 185);
+        r.vx /= speed;
+        r.vy /= speed;
+      }
+    } else if (shards > 0 && !call && (volley -= dt) <= 0) {
+      const a = angle + (shards % 2 ? -1 : 1) * 0.13;
+      shots.push({
+        x: ship.x,
+        y: ship.y,
+        vx: Math.cos(a) * 650,
+        vy: Math.sin(a) * 650,
+        wrapped: false,
+        hostile: false,
+        life: 1.42,
+      });
+      shards--;
+      volley = 0.14;
+      c.sfx("flip");
+    }
     for (const r of rocks) {
       move(r, dt);
+      if (zone === 4 && r.size === 0) {
+        const a = t * 2 + r.phase;
+        r.x = wrap(r.x + dt * 48 * Math.sin(a), W);
+        r.y = wrap(r.y + dt * 48 * Math.cos(a), H);
+      }
       if (near(ship, r) < radius(r) + 12) hurt();
     }
     if (dead) return;
     hostile -= dt;
     if (hostile <= 0) {
-      hostile = 6.8;
+      hostile = zone >= 2 ? 5.2 : 6.8;
       saucer = 4.4;
       raids++;
       if (active) {
@@ -348,6 +406,17 @@ export function orbit(c: GameCtx, radio = false) {
         const x = 720 - saucer * 160,
           y = 96,
           theta = raids % 2 ? Math.random() * pi : Math.atan2(ship.y - y, ship.x - x) + (jam > 0 ? 1.2 : 0);
+        if (zone >= 3)
+          for (const j of [-1, 1])
+            shots.push({
+              x,
+              y,
+              vx: 170 * Math.cos(theta + j * 0.35),
+              vy: 170 * Math.sin(theta + j * 0.35),
+              hostile: true,
+              wrapped: false,
+              life: 2.6,
+            });
         shots.push({
           x,
           y,
@@ -396,7 +465,8 @@ export function orbit(c: GameCtx, radio = false) {
     retain(shots, (s) => s.life > 0);
     if (!rocks.length && (!radio || c.progress >= Math.ceil((wave * c.goal) / 3))) {
       clear = 1.5;
-      c.sfx("good");
+      for (let j = 0; j < 7; j++) c.fx.burst(100 + j * 86, top + H / 2 + Math.sin(j * 2) * 130, tint, 30);
+      c.sfx("win");
     }
   }
   function update(dt: number) {
@@ -433,17 +503,22 @@ export function orbit(c: GameCtx, radio = false) {
   }
   function down(p: Pt) {
     point(p);
+    if (!call && gravity > 0.25) gravity = 0.25;
     shooting = true;
   }
   navigate(c, (word) => {
     const i = call?.options.indexOf(word) ?? -1;
     if (i < 0) return;
+    if (chosen < 0) {
+      chosen = i;
+      c.sfx("tick");
+    }
     immune = Math.max(immune, 0.25);
     desired = bearing(crystals[i]);
     shooting = true;
   });
   function draw(g: G) {
-    g.fillStyle = "#0c1831";
+    g.fillStyle = ["#0c1831", "#21102e", "#2f2135", "#0b2d3c", "#381629"][zone];
     g.fillRect(0, 0, 720, 1000);
     text(g, "◆ " + wave + " / 3", 101, 175);
     text(g, "● " + rocks.length, 358, 175);
@@ -454,7 +529,15 @@ export function orbit(c: GameCtx, radio = false) {
     g.beginPath();
     g.rect(0, 0, W, H);
     g.clip();
-    for (let i = 0; i < 76; i++) oval(g, (i * 149) % 719, (i * 321 + t * 4) % 644, 2, 2, "#a3ceff88");
+    for (let i = 0; i < 76; i++) oval(g, (i * 149) % 719, (i * 321 + t * 4) % H, 2, 2, "#a3ceff88");
+    if (gravity > 0) {
+      oval(g, sx, sy, 82, 82, "#0a0a1c");
+      for (let j = 0; j < 6; j++) {
+        const radius = 20 + ((spin * 30 + j * 24) % 141);
+        ring(g, sx, sy, radius, tint + "90", 0.8);
+        oval(g, sx + radius * Math.cos(spin + j), sy + radius * Math.sin(spin + j), 8, 8, "#fff6be");
+      }
+    }
     for (const r of rocks) {
       const rad = radius(r);
       for (let k = -1; k <= 1; k++)
@@ -477,6 +560,8 @@ export function orbit(c: GameCtx, radio = false) {
           g.strokeStyle = "#ffbc82";
           g.lineWidth = 3;
           g.stroke();
+          line(g, -rad * 0.74, -rad * 0.32, -rad * 0.46, -rad * 0.65, "#ffdaac", rad * 0.13);
+          line(g, rad * 0.6, rad * 0.5, rad * 0.3, rad * 0.7, "#39263c", rad * 0.16);
           oval(g, -rad * 0.33, rad * 0.25, rad * 0.31, rad * 0.25, "#44293d88");
           oval(g, rad * 0.29, -rad * 0.27, rad * 0.21, rad * 0.18, "#44293d88");
           g.restore();
@@ -504,25 +589,33 @@ export function orbit(c: GameCtx, radio = false) {
       call.options.forEach((w, i) => {
         const p = crystals[i];
         ring(g, p.x, p.y, 54, "#ffce61", 1 - Math.max(0, warm) / 3.2);
-        if (i === selected) {
+        if (i === selected || i === chosen) {
           line(g, ship.x, ship.y, p.x, p.y, "#7affe677", 6);
-          ring(g, p.x, p.y, 52, "#ffdf67", lock / 0.68);
+          ring(g, p.x, p.y, 52, "#ffdf67", lock / (chosen >= 0 ? 0.28 : 0.68));
         }
         c.item(g, w, call!.mode, p.x, p.y, 84, { hl: +(c.hintOn && w === call!.target) });
       });
     if (!dead) {
       g.save();
       g.translate(ship.x, ship.y);
+      oval(g, 0, 0, 34, 34, "#090f2b");
+      for (let j = 0; j < shards; j++) {
+        const a = spin + (j * 2 * pi) / shards;
+        oval(g, Math.cos(a) * 54, Math.sin(a) * 54, 9, 9, tint);
+        oval(g, Math.cos(a) * 54 - 2, Math.sin(a) * 54 - 2, 4, 4, "#fff");
+      }
       g.rotate(angle);
+      line(g, -12, 0, -29 - 5 * Math.cos(t * 30), 0, "#ffac3f", 10);
       if (immune) ring(g, 0, 0, 37, "#5dffd6", Math.min(1, immune / 5));
       if (push > 0) line(g, -17, 0, -42, 0, "#ff985f", 11);
       for (const side of [-1, 1]) line(g, 23, 0, -19, side * 17, "#9cf7ff", 8);
       line(g, -15, 0, 14, 0, "#48b4ff", 12);
       g.restore();
     }
-    if (clear || dead) text(g, clear ? "✓" : "✹", 360, 320, 74);
+    if (clear || dead) text(g, clear ? "✓" : "✹", 360, H / 2, 74);
+    if (!shooting) text(g, "Ⅱ", ship.x, ship.y - 50, 36);
     g.restore();
-    text(g, "✧ " + warp, 360, 878, 28);
+    text(g, "✧ " + warp, 360, 835, 32, tint);
   }
   onSurge(c, () => {
     warp++;
@@ -547,10 +640,23 @@ export function orbit(c: GameCtx, radio = false) {
       else desired = angle + (d === "left" ? -0.14 : 0.14);
     },
     act() {
-      shooting = !shooting;
+      if (call) {
+        shooting = true;
+        c.sfx("tick");
+        return;
+      }
+      if (shards) {
+        gravity = 0;
+        volley = 0;
+        c.sfx("jump");
+      } else {
+        shooting = !shooting;
+        c.sfx(shooting ? "pop" : "flip");
+      }
     },
     dbg: () => ({
       ship,
+      height: H,
       crystals,
       desired,
       warm,

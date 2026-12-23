@@ -1,6 +1,6 @@
 # Games-final rebuild
 
-In order by type. Only entries marked complete have passed their release checks. Next game is Meteoros. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
+In order by type. Only entries marked complete have passed their release checks. Next game is Neón. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
 
 ## Runners
 
@@ -68,3 +68,10 @@ In order by type. Only entries marked complete have passed their release checks.
 - Hook. Catch diving enemies in a tractor beam and turn them into wingmates for a coordinated attack on their carrier.
 - A named pickup attracts the closest available fighter, prioritizing divers. Up to two captured fighters join the attack. Mistakes scatter them. Moved the ship, laser bar and focus control above the thumbs. Later levels introduce a rail attack, wider dives, extra waves and fan fire.
 - Recruited two wingmates on 1/5/10. Adjusted the formation after seeing a clipped fighter on the right. Contract 28/28, WebKit taps 10/10 and phone 10/10, listening 20/20. Reviewed 40 captures.
+
+### Meteoros · complete
+
+- Plays 1/5/10. A beam pointed at the correct picture for over six seconds without scoring. At level 5 the ship and rocks nearly blended together. A successful shot left no clear new move to try.
+- Hook. Turn the spoken beacon into a gravity well, then fling the captured debris through the asteroid belt.
+- A tapped beacon locks as the hull turns. A correct lock summons a gravity well and orbiting ammunition. Aim to fire it early. Errors shatter the orbit and lose a warp. Cross currents, saucer raids, fan shots and erratic fragments change the belts. The contract uses the new field height for wraparound.
+- Replayed 1/5/10. Broke rocks before the next prompt after extending the firing window. Contract 28/28, WebKit taps 10/10 and phone 10/10, listening 20/20. Reviewed 40 captures.

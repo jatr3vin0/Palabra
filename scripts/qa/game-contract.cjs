@@ -695,14 +695,14 @@ async function play({ id, level, test, pack, lane = 1, realtime = false, replay 
         const { ship, rocks, angle, bolts, immune, warp, live, warm, crystals, clear, dead } = state;
         const wrap = (n, w) => n - w * Math.round(n / w);
         const delta = (a) => wrap(a - angle, Math.PI * 2);
-        const distance = (r) => Math.hypot(wrap(r.x - ship.x, 720), wrap(r.y - ship.y, 644));
+        const distance = (r) => Math.hypot(wrap(r.x - ship.x, 720), wrap(r.y - ship.y, state.height));
         let aim = angle,
           best = Infinity;
         for (const r of rocks) {
           const d = distance(r),
             lead = d / 531;
           const a = Math.atan2(
-            wrap(r.y - ship.y, 644) + (r.vy - ship.vy) * lead,
+            wrap(r.y - ship.y, state.height) + (r.vy - ship.vy) * lead,
             wrap(r.x - ship.x, 720) + (r.vx - ship.vx) * lead,
           );
           const cost = d - [19, 35, 57][r.size] + 28 * Math.abs(delta(a));
