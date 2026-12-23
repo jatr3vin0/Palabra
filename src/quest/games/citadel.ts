@@ -1,7 +1,8 @@
+import { controls } from "./padStart";
 import { onSurge } from "./surge";
-import { guided, cue } from "./coach";
+import { guided } from "./coach";
 import type { GameCtx, GameDef, Round, Pt } from "../engine";
-import { T } from "../spoken";
+
 import { clamp } from "../draw";
 import { line, oval, slab, ring, retain, type G } from "./field";
 function label(g: G, s: string, x: number, y: number, n = 28, color = "#fff") {
@@ -17,7 +18,7 @@ export const rayo: GameDef = {
   mechanic: "vertical-shooter-spread",
   name: { es: "Rayo Violeta", en: "Violet Lightning" },
   theme: "night",
-  goal: 3,
+  goal: 8,
   icon: "⚡",
   howto: {
     es: "Atrapa la mejora indicada, cambia de disparo y destruye tres núcleos.",
@@ -53,24 +54,20 @@ export function siege(c: GameCtx, radio = false) {
     kills = 0;
   const core = () => !hp[0] && !hp[1];
   const pos = (i: number) => 360 + Math.sin((t - arrival) * (i === 2 ? 1.24 : 0.75)) * 113 + [-157, 157, 0][i];
-  const interval = 1.6 - l * 0.065,
-    sites = [T.fairyShop, T.fairyHome, T.fairyWorks],
+  const sites = ["◆", "▲", "●"],
     secret = l % 3;
   type Medal = Pt & { kind: number; i: number };
   const medals: Medal[] = [],
     blocks = [true, true, true];
-  let signal: Round | undefined,
-    order: Round | undefined,
-    combo = 0,
+  let combo = 0,
     lapse = 0,
     fairy = 0,
     town = 0,
-    warning = false,
     parry = 0,
     points = 0;
-  const current = () =>
-    core() ? 2 : order && hp[order.options.indexOf(order.target)] ? order.options.indexOf(order.target) : hp[0] ? 0 : 1;
-  const vulnerable = (a: Foe) => !a.ground || !signal || signal.options[a.badge ?? 0] === signal.target;
+  const remove = controls(c, "rayo", ["↗", "◎"]);
+  const current = () => (core() ? 2 : hp[l % 2] ? l % 2 : 1 - (l % 2));
+  const vulnerable = (a: Foe) => !a.ground || beam === !!a.badge;
   function switchGun() {
     beam = !beam;
     c.sfx("flip");
@@ -113,43 +110,38 @@ export function siege(c: GameCtx, radio = false) {
   let crate: Round | undefined,
     age = 0,
     next = 1,
-    cx = 0,
-    cy = 0,
-    idx = 0;
+    lock = 0;
+  const lens = (i: number) => 120 + 240 * i + 38 * Math.sin(t * (0.45 + l * 0.06) + i * l);
+  let locked = -1;
   function cargo(dt: number) {
     if (!radio) return;
-    if (!crate && t >= next && c.progress < c.goal && t < arrival) {
-      crate = signal = c.round(2);
+    if (!crate && t >= next && c.progress < c.goal) {
+      crate = c.round(3);
       age = 0;
-      cx = wave % 2 ? 215 : 505;
+      locked = -1;
+      lock = 0;
     }
     if (!crate) return;
-    if (age < 0.98 && age + dt >= 0.98) c.say(crate.options[0] === crate.target ? T.powerRed : T.powerBlue);
     age += dt;
-    cy = 234 + Math.min(age, 1.4) * 199 + Math.max(0, age - 1.4) * 73;
-    idx = Math.floor(Math.max(0, age - 1.4) / interval) % 2;
-    if (cy > 865) {
-      crate = undefined;
-      next = t + 0.8;
-      return;
-    }
-    if (age < 1.4 || Math.hypot(cx - x, cy - y) > 61) return;
-    const w = crate.target,
-      ok = w === crate.options[idx];
-    c.answer(ok, x, y, undefined, true);
-    c.setPrompt({ say: w.es, es: w.es, en: w.en, emoji: w.emoji });
-    beam = idx === 1;
+    const i = crate.options.findIndex((_, i) => Math.abs(x - lens(i)) < 54);
+    if (!beam || i < 0 || i !== locked || age < 3.2) lock = 0;
+    else lock += dt;
+    locked = i;
+    if (lock < 0.48) return;
+    const ok = crate.options[i] === crate.target;
+    c.answer(ok, lens(i), 465);
     if (ok) {
       rank = 2;
       charges++;
       hull = 3;
       immune = 1.45;
+      for (const b of bolts) if (Math.abs(x - b.x) < 110) b.y = 1200;
     } else {
       rank = 0;
-      aim(cx, cy - 250, 0);
+      aim(lens(i), 268, 0);
     }
     crate = undefined;
-    next = t + 1.35;
+    next = t + 1.4;
   }
   function update(dt: number) {
     if (c.over) return;
@@ -165,19 +157,7 @@ export function siege(c: GameCtx, radio = false) {
     x += (tx - x) * r;
     y += (ty - y) * r;
     cargo(dt);
-    if (radio && t >= arrival && !order) {
-      crate = undefined;
-      cue(c, "Shoot the matching core");
-      order = c.round(2);
-    }
-    if (t >= arrival - 2 && !warning) {
-      warning = true;
-      if (radio) c.say(T.bombAlert);
-    }
-    if (t >= 10 && !town && radio) {
-      town = 181;
-      c.say(sites[secret]);
-    }
+    if (t >= 10 && !town && radio) town = 181;
     if (town) town += dt * 83;
     lapse -= dt;
     fairy -= dt;
@@ -187,7 +167,7 @@ export function siege(c: GameCtx, radio = false) {
       a.i = a.kind === 2 ? Math.floor(t) % 2 : a.i;
       if (Math.hypot(a.x - x, a.y - y) > 51) continue;
       a.y = 1100;
-      const ok = signal && signal.options[a.i] === signal.target;
+      const ok = beam === !!a.i;
       if (a.kind === 1) charges++;
       else if (a.kind === 2) rank = ok ? 2 : 1;
       else if (a.kind === 3) {
@@ -268,15 +248,18 @@ export function siege(c: GameCtx, radio = false) {
       if (t >= arrival && Math.abs(s.y - 308) < 37)
         for (let j = 0; j < 3; j++) {
           if (!hp[j] || (radio && j !== current()) || (j === 2 && !core()) || Math.abs(s.x - pos(j)) > 39) continue;
+          if (radio && j === 2 && c.progress < c.goal) {
+            s.y = 0;
+            continue;
+          }
           hp[j] = Math.max(0, hp[j] - (beam && rank === 2 ? 2 : 1));
           s.y = 0;
           c.fx.burst(pos(j), 308, "#79fcff", hp[j] ? 2 : 20);
           if (!hp[j]) {
             c.sfx("good");
-            if (order && j !== 2) c.say(order.options[1 - j].es);
           }
           if (!hp[2]) {
-            c.finish(true);
+            c.finish(c.progress >= c.goal);
             return;
           }
           break;
@@ -301,12 +284,12 @@ export function siege(c: GameCtx, radio = false) {
   }
   function solve() {
     if (c.over) return;
-    if (t >= arrival !== beam) switchGun();
-    if (crate) {
-      const now = age >= 1.4 && crate.target === crate.options[idx];
-      steer({ x: cx, y: now ? cy : 791 });
+    if (crate && age > 1.35) {
+      if (!beam) switchGun();
+      steer({ x: lens(crate.options.indexOf(crate.target)), y: 720 });
       return;
     }
+    if (t >= arrival !== beam) switchGun();
     const k = current();
     let dest =
       t >= arrival ? pos(k) : (foes.find((a) => a.ground && vulnerable(a) && a.y < 650)?.x ?? 360 + 202 * Math.sin(t));
@@ -340,8 +323,7 @@ export function siege(c: GameCtx, radio = false) {
         }
       });
     for (const a of medals) {
-      if (a.kind === 1 || a.kind === 3) label(g, a.kind === 1 ? T.bombPower : "✧", a.x, a.y, 28, "#fff494");
-      else if (signal) c.item(g, signal.options[a.i], signal.mode, a.x, a.y, 60);
+      label(g, a.kind === 3 ? "✧" : a.kind === 1 ? "◎" : "◆", a.x, a.y, 28, "#fff494");
     }
     if (fairy > 0) label(g, "✧", x + 58 * Math.cos(t * 4), y + 58 * Math.sin(t * 4), 46, "#fff186");
     if (points) label(g, points + " ×" + combo, 355, 237, 21);
@@ -351,7 +333,7 @@ export function siege(c: GameCtx, radio = false) {
         oval(g, a.x, a.y, 26, 26, "#442e47");
         const d = Math.atan2(y - a.y, x - a.x);
         line(g, a.x, a.y, a.x + 55 * Math.cos(d), a.y + 55 * Math.sin(d), "#ffad64", 16);
-        if (signal) label(g, signal.options[a.badge ?? 0].es, a.x, a.y - 48, 21, vulnerable(a) ? "#fff8af" : "#e8acff");
+        label(g, a.badge ? "↑" : "↗", a.x, a.y - 48, 26, vulnerable(a) ? "#afffca" : "#ff9861");
       } else for (const j of [-1, 1]) line(g, a.x, a.y + 20, a.x + j * 33, a.y - 17, "#fa6988", 17);
       oval(g, a.x, a.y, 10, 10, "#fff3ae");
     }
@@ -363,17 +345,11 @@ export function siege(c: GameCtx, radio = false) {
         oval(g, a, 308, 56, 56, "#17162f");
         oval(g, a, 308, 34, 34, i === 2 && !core() ? "#615a94" : "#ff528b");
         ring(g, a, 308, 44, "#fff", hp[i] / (i === 2 ? 54 + l * 2 : 25 + l));
-        if (order && i < 2) c.item(g, order.options[i], order.mode, a, 308, 70);
-        else label(g, i === 2 && !core() ? "×" : "✦", a, 310, 36);
+        label(g, i === 2 && (!core() || c.progress < c.goal) ? "🔒" : "✦", a, 310, 36);
         if (i === current()) ring(g, a, 308, 53, "#afffca");
       }
     }
-    if (crate) {
-      c.item(g, crate.options[idx], crate.mode, cx, cy, 105, {
-        hl: +(c.hintOn && crate.options[idx] === crate.target),
-      });
-      ring(g, cx, cy, 65, idx ? "#41d6ff" : "#ff4149", 1 - (Math.max(0, age - 1.4) % interval) / interval);
-    }
+
     for (const s of shots) line(g, s.x, s.y, s.x - s.vx * 0.032, s.y + 34, beam ? "#76fff4" : "#ff97ff", beam ? 14 : 7);
     for (const b of bolts) {
       oval(g, b.x, b.y, 14, 14, "#ff4957");
@@ -391,12 +367,28 @@ export function siege(c: GameCtx, radio = false) {
     label(g, "♥ ".repeat(hull), 116, 188, 25, "#ff8e99");
     label(g, "⚡ " + (rank + 1), 360, 188);
     label(g, t >= arrival ? "✦ " + hp.filter(Boolean).length : "⚑ " + Math.ceil(arrival - t), 605, 188);
-    for (const j of [0, 1]) slab(g, 19 + j * 354, 858, 328, 124, j ? "#4c4077" : "#7139a2", 26);
-    label(g, beam ? "↑  ↑  ↑" : "↖  ↑  ↗", 181, 923, 44);
-    label(g, "◎   " + charges, 540, 923, 41);
+    if (crate)
+      crate.options.forEach((w, i) => {
+        const a = lens(i);
+        if (locked === i && beam) line(g, x, y, a, 465, "#66fff4", 14);
+        ring(g, a, 465, 60, locked === i && beam ? "#73fff8" : "#ffe581", Math.min(1, age / 3.2));
+        c.item(g, w, crate!.mode, a, 465, 96, { hl: +(c.hintOn && crate!.target === w) });
+        label(g, "↑", a, 547, 34, beam ? "#75fff9" : "#ffad61");
+      });
+    label(g, (beam ? "↑" : "↗") + "  ◎ " + charges, 360, 846, 28);
   }
-  onSurge(c, () => { charges++; flash=0; pulse(); });
+  onSurge(c, () => {
+    charges++;
+    flash = 0;
+    pulse();
+  });
   return {
+    destroy: remove,
+    dir(d: string) {
+      if (d === "up") switchGun();
+      else if (d === "down") pulse();
+      else steer({ x: tx + (d === "left" ? -27 : 27), y: ty });
+    },
     draw,
     update,
     solve,
@@ -410,6 +402,29 @@ export function siege(c: GameCtx, radio = false) {
     move(p: Pt) {
       if (c.ptr.down && p.y < 846) steer(p);
     },
-    dbg: () => ({ t, x, y, beam, hp, charges, hull, kills, rank, points, combo, fairy, parry }),
+    dbg: () => ({
+      t,
+      x,
+      y,
+      tx,
+      ty,
+      beam,
+      hp,
+      charges,
+      hull,
+      kills,
+      rank,
+      points,
+      combo,
+      fairy,
+      parry,
+      bolts,
+      arrival,
+      age,
+      live: !!crate,
+      lenses: [lens(0), lens(1), lens(2)],
+      k: current(),
+      boss: pos(current()),
+    }),
   };
 }

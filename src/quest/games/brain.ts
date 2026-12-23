@@ -578,7 +578,7 @@ export const conecta: GameDef = mission({
             rr(g, x - unit * 0.46, y - unit * 0.46, unit * 0.92, unit * 0.92, 14);
             g.fill();
             const w = rd.options[4];
-            ctx.item(g, w, w.emoji ? "w2p" : "w2e", x, y, unit * 0.84);
+            ctx.item(g, w, w.emoji ? "w2p" : "w2e", x, y, unit * 0.84, { box: unit * .9 });
             continue;
           }
           if (owner[j] === -2) {
@@ -597,7 +597,7 @@ export const conecta: GameDef = mission({
             rr(g, x - unit * 0.46, y - unit * 0.46, unit * 0.92, unit * 0.92, 14);
             g.fill();
             const w = rd.options[e % 4];
-            ctx.item(g, w, e < 4 ? "p2w" : w.emoji ? "w2p" : "w2e", x, y, unit * 0.84);
+            ctx.item(g, w, e < 4 ? "p2w" : w.emoji ? "w2p" : "w2e", x, y, unit * 0.84, { box: unit * .9 });
           }
         }
         for (let i = 0; i < 4; i++) {

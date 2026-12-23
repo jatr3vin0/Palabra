@@ -53,6 +53,32 @@ The first controller run exposed unreachable slots on a short final row in Parej
 
 The phone observer now checks the actual letters and tokens of Deletrea and Frases, including their screen positions and occlusion. A source picture cannot prove that the player can build a word. Contract runs use learned focus words for Frases. Phone runs use the recorded phrase set. After the visual review the puzzle previews were moved clear of the side controls and redundant Escalada platform text removed. Those presentation edits still need repeat checks.
 
+## Third checkpoint
+
+These eleven shooters retain their flight, weapon or rescue objective. Winning requires both the engine quota and the game objective. Costs below apply to learned words, with the usual engine armor and first encounter rules. Three contract runs including the three pilots produced 1,175 passes in 1,176 cases. The exception was Defensor A10. Its row below reports the nine consecutive full reruns after correcting the pilot, independently of those first attempts.
+
+| Game | A | B | C | D | E | Required words and choices | Reward and wrong choice | Level changes |
+|---|---|---|---|---|---|---|---|---|
+| defensor | PASS 90/90 | PASS 81/81 | PASS 27/27 | PASS 27/27 | PASS 27/27 | 8–16 passenger deliveries × 3 | A safe landing restores shields and grants a pulse. Wrong shelter costs a life and the passenger stays aboard. | Wider valleys, terrain, rescue locations, scout pods and extra waves. |
+| aviones | PASS 30/30 | PASS 27/27 | PASS 9/9 | PASS 9/9 | PASS 9/9 | 7–15 supply drops and one deck landing × 3 | Earn escorts and loops. Lose an escort and life or abort a bad landing. | Formation paths, strafing runs, sweep timing and carrier approach. |
+| capsulas | PASS 30/30 | PASS 27/27 | PASS 9/9 | PASS 9/9 | PASS 9/9 | 8–16 couriers × 3 | Twin, triple and quadruple guns, blast wave and core access. Wrong cargo loses a life and resets guns. | Ten canyon profiles, changing vent heights and extra sectors. |
+| modulo | PASS 30/30 | PASS 27/27 | PASS 9/9 | PASS 9/9 | PASS 9/9 | 8–16 pod couplings × 3 | Pierce the wall and earn an orbital shield. A wrong launch costs a life and drains the shield. | Alternating moving openings, approach heights and eye phases. |
+| campanas | PASS 30/30 | PASS 27/27 | PASS 9/9 | PASS 9/9 | PASS 9/9 | 8–16 bell catches × 3 | Juggle the bell to the named face to restore wings and stun the owl. Wrong face costs a life and wings. | Cloud formations, ground turrets, owl volleys and ricochets. |
+| rayo | PASS 30/30 | PASS 27/27 | PASS 9/9 | PASS 9/9 | PASS 9/9 | 8–16 beam locks × 3 | A lens powers the beam and restores hull. Wrong alignment drains rank and a life. | Ground shields, weapon type, lens paths and turret order. |
+| tunel | PASS 30/30 | PASS 27/27 | PASS 9/9 | PASS 9/9 | PASS 9/9 | 8–16 coolant ports × 3 | A cooled rail splits fire and clears spikes. A wrong port spikes the lane and costs a charge and life. | Open and closed shapes, shifting ports, split enemies and escape dive. |
+| ciempies | PASS 30/30 | PASS 27/27 | PASS 9/9 | PASS 9/9 | PASS 9/9 | 8–16 mushroom pairs of hits × 3 | Purge poison and earn rapid fire. Poison spreads after a wrong shot and a life is spent. | Walls, funnels, extra chains and spiders. |
+| meteoros | PASS 30/30 | PASS 27/27 | PASS 9/9 | PASS 9/9 | PASS 9/9 | 8–16 mineral bearings × 3 | A firing lock restores jumps and repels debris. A wrong lock destroys the hull for a life. | Rock arrangements, fragment families, raiders and drift. |
+| escuadron | PASS 30/30 | PASS 27/27 | PASS 9/9 | PASS 9/9 | PASS 9/9 | 8–16 reactor cells × 3 | Cargo strips mothership armor and grants triple fire. A wrong catch explodes the ship for one life. | Fleet paths, dives, challenge waves and rail attacks. |
+| neon | PASS 30/30 | PASS 27/27 | PASS 9/9 | PASS 9/9 | PASS 9/9 | 8–16 wells × 3 | Discharge the well to wipe nearby enemies and power the exit. Wrong wells summon hunters and cost a life. | Rotating gravity wells, pursuing swarms and extraction deadline. |
+
+### Findings and corrections
+
+- Defensor used to send passengers to safety even after a wrong landing. The passenger now stays aboard until correctly delivered. The test pilot sometimes rammed scouts or allowed lifted passengers to fall. An initial navigation change still lost a text-only run. The pilot now catches falling passengers and prioritizes kidnappers. No game difficulty was changed to get the passes.
+- Escuadrón respawned into falling cargo. It now resets the approach time after a crash. A controller win with one accidental wrong answer correctly failed the old run. Módulo now lets the controller charge and release a shot during the eye opening. Before this, the test ship could fire ordinary shots but died in the final fight.
+- The first phone sweep of the seven non-pilot games in checkpoint one passed 70/70. Both additional Zona and Aventura level 10 runs passed. Normal-speed browser lifecycle runs passed for the three pilots, Zona, Aventura and Bloques. These are automated inputs at real speed. The initial Zona lifecycle run predates its presentation fix.
+- Image review exposed English labels on the reward chest after real wins. The new win check opens it and checks both states. Conecta text chips extended into adjacent squares. An optional square text layout now bounds the text and the phone observer compares drawn widths with the cell.
+- A further three runs across Conecta, Escalada, all four falling-piece games, Defensor and the three pilots passed 840 of 840 cases. Phone sweeps, reward retests, screenshot review and real-time coverage are still incomplete. The remaining 24 games are outside these tables.
+
 ## Original three-game pilot review
 
 The existing games-final branch incorporates palabra-rebuild at `e17f0919`. The integration order and all 55 registry entries are intact. This report covers three games.

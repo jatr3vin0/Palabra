@@ -1,9 +1,9 @@
+import { controls } from "./padStart";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
-import { T } from "../spoken";
 import type { GameCtx, GameDef, Round, Pt } from "../engine";
 import { clamp } from "../draw";
-import { glass, line, oval, slab, ring, retain, type G } from "./field";
+import { line, oval, slab, ring, retain, type G } from "./field";
 function label(g: G, s: string, x: number, y: number, n = 28, color = "#fff") {
   g.textAlign = "center";
   g.textBaseline = "middle";
@@ -18,12 +18,12 @@ export const tunel: GameDef = {
   name: { es: "El Túnel de Palabras", en: "Word Tunnel" },
   theme: "night",
   icon: "🕳️",
-  goal: 3,
+  goal: 8,
   howto: {
     es: "Gira, ventila el conducto indicado y desciende sin tocar espinas.",
     en: "Rotate, vent the named lane and dive past the spikes.",
   },
-  make: (c) => guided(c,"tunel",()=>descent(c, true)),
+  make: (c) => guided(c, "tunel", () => descent(c, true)),
 };
 type Bug = {
   a: number;
@@ -35,7 +35,6 @@ type Bug = {
   timer?: number;
   start?: number;
   dir?: number;
-  cargo?: Round;
 };
 export function descent(c: GameCtx, radio = false) {
   c.manualEnd = true;
@@ -44,16 +43,14 @@ export function descent(c: GameCtx, radio = false) {
     n = [12, 13, 16, 15, 12][shape],
     open = shape === 1,
     full = 35 + l * 2;
-  const names = [T.tubeCircle, T.tubeV, T.tubeSquare, T.tubeTriangle, T.tubeTie],
-    nums = ["", "uno", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve", "diez"];
-  const stats = c as GameCtx & { maxLives?: number; score?: number };
+  const remove = controls(c, "tunel", ["✹"]);
   let split = 0,
     used = false,
     lap = 0,
     warp = false,
     shield = false,
     chain = 0;
-  if (radio) c.say(names[shape]);
+
   const bugs: Bug[] = [],
     rays: Bug[] = [],
     spikes = Array<number>(n).fill(0);
@@ -123,7 +120,7 @@ export function descent(c: GameCtx, radio = false) {
       lane = target = age = spawn = dive = 0;
       vent = undefined;
       charges = 1;
-      c.say(names[shape]);
+
       return;
     }
     if (!charges || dive) return;
@@ -132,7 +129,6 @@ export function descent(c: GameCtx, radio = false) {
     flash = 0.56;
     c.sfx("jump");
     for (const m of bugs) {
-      if (m.cargo) continue;
       if (m.alive) kills++;
       m.alive = false;
     }
@@ -152,40 +148,34 @@ export function descent(c: GameCtx, radio = false) {
   }
   let vent: Round | undefined,
     next = 1.2,
+    cooldown = 0,
     wait = 0,
     hold = 0,
     last = -1;
-  let lastCargo = -10,
-    fireHold = 0;
-  const ports = [2, 8];
+  let fireHold = 0;
+  const ports = [0, 4, 8];
   function coolant(dt: number, k: number) {
     if (!radio) return;
-    if (!vent && age > next && c.progress < c.goal && spawn < full) {
-      vent = c.round(2);
+    if (!vent && age > next && c.progress < c.goal) {
+      vent = c.round(3);
       wait = 0;
       hold = 0;
-      ports[0] = (spawn + l) % 6;
-      ports[1] = ports[0] + 6;
+      const start = (spawn + l + c.progress) % n;
+      for (let i = 0; i < 3; i++) ports[i] = (start + Math.floor((i * n) / 3)) % n;
     }
     if (!vent) return;
     wait += dt;
-    if (wait > 4.8) {
-      spikes[ports[vent.options.indexOf(vent.target)]] = 0.73;
-      vent = undefined;
-      next = age + 1.4;
-      return;
-    }
-    if (k !== last || wait < 1.1 || !ports.includes(k)) hold = 0;
+    if (k !== last || wait < 3.2 || !ports.includes(k)) hold = 0;
     else hold += dt;
     last = k;
     if (hold < 0.42) return;
     const w = vent.target,
       ok = w === vent.options[ports.indexOf(k)];
-    c.answer(ok, 360, 510, undefined, true);
-    c.setPrompt({ say: w.es, es: w.es, en: w.en, emoji: w.emoji });
+    const p = point(k, 0.82);
+    c.answer(ok, p.x, p.y);
     if (ok) {
       split = 14;
-      charges = Math.max(charges,1);
+      charges = Math.max(charges, 1);
       spikes[k] = 0;
       immune = 1.5;
     } else {
@@ -199,6 +189,7 @@ export function descent(c: GameCtx, radio = false) {
     if (c.over) return;
     dt *= c.speed;
     t += dt;
+    cooldown -= dt;
     split -= dt;
     const prev = lane;
     if (c.held("down") || (drag && c.ptr.down)) {
@@ -223,12 +214,14 @@ export function descent(c: GameCtx, radio = false) {
         dive = 0.01;
         return;
       }
-      if (dive >= 3.2) c.finish(true);
+      if (dive >= 3.2) c.finish(c.progress >= c.goal);
       return;
     }
     age += dt;
     coolant(dt, k);
-    if (spawn < full && age > 1.18 + spawn * (1 - 0.024 * l)) {
+    const waveLimit = radio ? Math.ceil((full * (c.progress + 1)) / c.goal) : full;
+    if (spawn < Math.min(full, waveLimit) && age > 1.18 + spawn * (1 - 0.024 * l) && cooldown <= 0) {
+      cooldown = 0.92 - 0.022 * l;
       const a = (spawn * 5 + Math.floor(spawn / 3) * 2 + l) % n;
       bugs.push({
         a,
@@ -238,12 +231,7 @@ export function descent(c: GameCtx, radio = false) {
         flip: spawn % 4 === 0 ? (spawn % 3 ? 1 : -1) : 0,
         alive: true,
       });
-      if (radio && !vent && spawn % 11 >= 3 && spawn % 11 <= 8 && age > lastCargo + 8) {
-        lastCargo = age;
-        const cargo = c.round(2, { mode: "w2p" });
-        bugs.push({ a: wrap(a + 3), d: 0.08, v: 0.19, alive: true, flip: 0, cargo, kind: charges ? 5 : 4 });
-        next = age + 5.1;
-      }
+
       spawn++;
       if (spawn === full) {
         for (let i = 0; i < n; i++) if ((i + l) % 3 === 0) spikes[i] = 0.48;
@@ -258,20 +246,10 @@ export function descent(c: GameCtx, radio = false) {
       if (!m.alive) continue;
       if (m.d < 1) {
         m.d = Math.min(1, m.d + dt * m.v);
-        if (m.cargo) {
-          if (m.d >= 1) {
-            m.alive = false;
-            if (m.kind === 5) {
-              if (c.lives < (stats.maxLives ?? 3)) c.lives++;
-              else shield = true;
-              c.sfx("good");
-            }
-          }
-          continue;
-        }
+
         if ((m.kind === 2 || m.kind === 3) && m.d > 0.29) {
           m.timer = (m.timer ?? 0) + dt;
-          if (m.timer === dt && radio) c.say(m.kind === 2 ? T.zap : T.spines);
+
           if (m.timer > 1.55) {
             if (m.kind === 2 && k === m.a && m.timer < 1.98) damage();
             if (m.kind === 3) spikes[m.a] = Math.max(spikes[m.a], m.d * 0.82);
@@ -284,7 +262,7 @@ export function descent(c: GameCtx, radio = false) {
       } else {
         m.start ??= lap;
         const dir = Math.sign(diff(lane, m.a));
-        if (dir !== m.dir && dir && radio) c.say(dir > 0 ? T.escapeRight : T.escapeLeft);
+
         m.dir = dir;
         m.a = wrap(m.a + dir * dt * (1.33 + l * 0.07));
         if (Math.abs(lap - m.start) >= n) {
@@ -305,17 +283,7 @@ export function descent(c: GameCtx, radio = false) {
           const p = point(m.a, m.d);
           m.alive = false;
           s.alive = false;
-          if (m.kind === 5) {
-            stats.score = Math.max(0, (stats.score ?? 0) - 8);
-            bugs.push({ a: m.a, d: 0.16, v: 0.2, flip: 0, alive: true, kind: 2 });
-            c.sfx("bad");
-            break;
-          }
-          if (m.kind === 4) {
-            charges = 1;
-            c.sfx("good");
-            break;
-          }
+
           if (m.kind === 1)
             for (const j of [-1, 1]) bugs.push({ a: wrap(m.a + j), d: m.d * 0.68, v: 0.21, alive: true, flip: 0 });
           if (++chain % 10 === 0) shield = true;
@@ -331,7 +299,7 @@ export function descent(c: GameCtx, radio = false) {
     }
     retain(bugs, (m) => m.alive);
     retain(rays, (s) => s.alive && s.d > 0);
-    if (spawn === full && !bugs.length) {
+    if (spawn === full && !bugs.length && (!radio || c.progress >= c.goal)) {
       dive = 0.01;
       c.sfx("flip");
 
@@ -343,7 +311,7 @@ export function descent(c: GameCtx, radio = false) {
       target = spikes.findIndex((s) => !s);
       return;
     }
-    if (vent && wait > 0.15) {
+    if (vent && wait > 1.25) {
       target = ports[vent.options.indexOf(vent.target)];
       return;
     }
@@ -381,21 +349,17 @@ export function descent(c: GameCtx, radio = false) {
         line(g, a.x, a.y, u.x, u.y, "#ff486d", 10);
         oval(g, u.x, u.y, 8, 8, "#ffd9e6");
       }
-      if (dive && spikes[i]) label(g, spikes[i] > 0.5 ? "hondo" : "corto", b.x, b.y - 20, 20);
+
       if (dive) oval(g, b.x, b.y, 16, 16, spikes[i] ? "#ff5575" : "#44ebad");
     }
     for (const m of bugs) {
       const a = point(m.a, m.d),
         w = 10 + m.d * 15;
-      if (m.cargo) {
-        c.item(g, m.cargo.target, m.cargo.mode, a.x, a.y, 65);
-        label(g, (m.kind === 5 ? "♥ " : "✹ ") + m.cargo.target.es, a.x, a.y - 43, 19);
-        continue;
-      }
+
       if (m.timer && m.timer < 2) {
         const b = point(m.a, 1);
         line(g, a.x, a.y, b.x, b.y, m.timer > 1.55 ? "#fff" : "#ff6657", m.timer > 1.55 ? 12 : 4);
-        label(g, m.kind === 2 ? T.zap : T.spines, b.x, b.y, 23);
+        label(g, m.kind === 2 ? "⚡" : "▲", b.x, b.y, 23);
       }
       if (m.kind === 1) ring(g, a.x, a.y, w + 5, "#ffa036");
       for (const j of [-1, 1]) {
@@ -413,7 +377,7 @@ export function descent(c: GameCtx, radio = false) {
       vent.options.forEach((w, i) => {
         const a = point(ports[i], 0.82);
         c.item(g, w, vent!.mode, a.x, a.y, 92, { hl: +(c.hintOn && w === vent!.target) });
-        ring(g, a.x, a.y, 57, "#ffbd76", 1 - wait / 4.8);
+        ring(g, a.x, a.y, 57, "#ffbd76", Math.min(1, wait / 3.2));
         if (ports[i] === last && hold > 0) ring(g, a.x, a.y, 62, "#63fff8", hold / 0.42);
       });
     if (flash > 0) ring(g, 360, 510, flash * 560, "#a6ffff");
@@ -427,20 +391,20 @@ export function descent(c: GameCtx, radio = false) {
     g.restore();
     slab(g, 0, 149, 720, 51, "#141737", 12);
     label(g, "✦  " + (spawn - bugs.length) + " / " + full, 182, 176);
-    label(g, names[shape], 540, 176);
-    glass(g, 170, 857, 380, 130, "#282954", 26);
-    if (split > 0) label(g, "↯ " + Math.ceil(split), 80, 923);
-    label(g, chain + " ×", 635, 923);
-    if (dive && !used && !warp && l < 9) label(g, "⤴ " + nums[l + 2], 360, 880, 22);
-    label(g, dive ? "↓   " + Math.max(0, 2.35 - dive).toFixed(1) : "✹   " + charges, 360, 924, 43);
+    label(g, "✹ " + charges + "   ×" + chain, 540, 176);
   }
-  onSurge(c, () => { charges++; split=14; });
+  onSurge(c, () => {
+    charges++;
+    split = 14;
+  });
   return {
+    destroy: remove,
     draw,
     update,
     solve,
     act: burst,
     dir(d: string) {
+      if (d === "up") burst();
       if (d === "right" || d === "left") target = wrap(Math.round(lane) + (d === "right" ? 1 : -1));
     },
     down(p: Pt) {
@@ -451,6 +415,26 @@ export function descent(c: GameCtx, radio = false) {
     move(p: Pt) {
       if (drag && c.ptr.down) turn(p);
     },
-    dbg: () => ({ t, shape, split, shield, warp, lane, charges, kills, spawn, spikes, dive, crashes, open }),
+    dbg: () => ({
+      t,
+      shape,
+      split,
+      shield,
+      warp,
+      lane,
+      charges,
+      kills,
+      spawn,
+      spikes,
+      dive,
+      crashes,
+      open,
+      bugs,
+      ports,
+      target,
+      n,
+      wait,
+      live: !!vent,
+    }),
   };
 }

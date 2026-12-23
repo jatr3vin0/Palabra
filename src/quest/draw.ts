@@ -115,7 +115,7 @@ export function card(g: CanvasRenderingContext2D, x: number, y: number, w: numbe
 }
 
 /** A quiz item: picture (w2p) or Spanish word chip (p2w). */
-export function drawItem(g: CanvasRenderingContext2D, w: Word, mode: "w2p" | "p2w" | "w2e" | "e2w", x: number, y: number, size: number, o: { hl?: number; alpha?: number; tint?: string } = {}): void {
+export function drawItem(g: CanvasRenderingContext2D, w: Word, mode: "w2p" | "p2w" | "w2e" | "e2w", x: number, y: number, size: number, o: { hl?: number; alpha?: number; tint?: string; box?: number } = {}): void {
   g.save();
   // A tall phone stretches the board: draw answer cards in their natural proportions.
   const m = g.getTransform(), q = Math.hypot(m.a, m.b) / Math.max(1e-4, Math.hypot(m.c, m.d));
@@ -137,6 +137,34 @@ export function drawItem(g: CanvasRenderingContext2D, w: Word, mode: "w2p" | "p2
   } else {
     // Text chip: Spanish (p2w / e2w) or the English meaning (w2e).
     const label = mode === "w2e" ? w.en : w.es;
+    // A compact board cell has no room for the usual double-width word chip.
+    if (o.box) {
+      const width = o.box;
+      const chars = Array.from(label);
+      let font = width * .32;
+      let lines: string[] = [];
+      for (;;) {
+        lines = [];
+        g.font = `800 ${font}px ${FONT}`;
+        let line = "";
+        for (const ch of chars) {
+          if (line && g.measureText(line + ch).width > width * .91) {
+            lines.push(line);
+            line = "";
+          }
+          line += ch;
+        }
+        if (line) lines.push(line);
+        if (lines.length * font * 1.08 <= width * .94 || font < 1) break;
+        font *= .91;
+      }
+      g.textAlign = "center";
+      g.textBaseline = "middle";
+      g.fillStyle = "#112440";
+      for(let i=0;i<lines.length;i++) g.fillText(lines[i], x, y+(i-(lines.length-1)/2)*font*1.08);
+      g.restore();
+      return;
+    }
     g.font = `800 ${size * 0.4}px ${FONT}`;
     const tw = Math.max(size * 0.9, g.measureText(label).width + size * 0.45);
     const fs = tw > size * 2.3 ? size * 0.4 * ((size * 2.3) / tw) : size * 0.4;

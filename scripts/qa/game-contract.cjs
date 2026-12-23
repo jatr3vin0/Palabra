@@ -23,6 +23,17 @@ const roster = [
   "conecta",
   "bandejas",
   "frases",
+  "defensor",
+  "aviones",
+  "capsulas",
+  "modulo",
+  "campanas",
+  "rayo",
+  "tunel",
+  "ciempies",
+  "meteoros",
+  "neon",
+  "escuadron",
 ];
 const games = process.argv.length > 2 ? process.argv.slice(2) : roster;
 if (require.main === module && games.some((id) => !roster.includes(id))) throw Error("Missing game driver");
@@ -126,7 +137,24 @@ async function play({ id, level, test, pack, realtime = false, replay = false, f
     const falling = ["bloques", "columnas", "gemas", "pildoras"].includes(id);
     let plan,
       pieceId = -1;
-    const pointerBoard = ["deletrea", "parejas", "conecta", "bandejas", "frases"].includes(id);
+    const pointerBoard = [
+      "defensor",
+      "aviones",
+      "capsulas",
+      "modulo",
+      "campanas",
+      "rayo",
+      "tunel",
+      "ciempies",
+      "meteoros",
+      "neon",
+      "escuadron",
+      "deletrea",
+      "parejas",
+      "conecta",
+      "bandejas",
+      "frases",
+    ].includes(id);
     if (
       !controller &&
       !pointerBoard &&
@@ -169,7 +197,234 @@ async function play({ id, level, test, pack, realtime = false, replay = false, f
         else d ? scene.dir(d) : scene.act();
         actions++;
       }
-      if (id === "frases") {
+      if (id === "defensor") {
+        const { x, y, vx, vy, width, hubs, heights, people, raiders, burst, live, face, landing } = state;
+        const diff = (a) => ((a - x + width * 1.5) % width) - width / 2;
+        const carrying = people.some((p) => p.status === "aboard");
+        const person = people
+          .filter((p) => p.status === "ground" || p.status === "fall")
+          .sort((a, b) => Math.abs(diff(a.x)) - Math.abs(diff(b.x)))[0];
+        const nearby = raiders.slice().sort((a, b) => Math.abs(diff(a.x)) - Math.abs(diff(b.x)));
+        const falling = people.find((p) => p.status === "fall");
+        const foe = nearby.find((a) => a.mode === "lifting") ?? nearby.find((a) => a.mode === "seeking") ?? nearby[0];
+        if (burst && nearby.some((a) => Math.abs(diff(a.x)) < 360)) input();
+        let dx = 0,
+          dy = 0,
+          turn = 0;
+        if (carrying && state.target >= 0 && !blind) {
+          const i = pick();
+          dx = diff(hubs[i]);
+          dy = (Math.abs(dx) > 140 ? 515 : heights[i] - 55) - y;
+        } else if (falling && !carrying) {
+          dx = diff(falling.x);
+          dy = falling.y + 35 - y;
+        } else if (foe) {
+          const d = diff(foe.x);
+          turn = Math.sign(d);
+          dx = d - turn * 160;
+          dy = foe.y - y;
+          // Keep the nose pointing at a closing scout instead of continually turning away.
+          if (foe.mode === "scout" && Math.abs(d) < 270 && Math.abs(d) > 88) dx = turn * 19;
+        } else if (!carrying && person) {
+          dx = diff(person.x);
+          dy = person.y - y;
+        } else {
+          dx = diff(hubs[0]);
+          dy = 507 - y;
+        }
+        const h = dx - vx * 0.115,
+          v = dy - vy * 0.08;
+        const ax = Math.abs(h) > 14 ? Math.sign(h) : turn && turn !== face ? turn : 0;
+        const ay = Math.abs(v) > 9 ? Math.sign(v) : 0;
+        if (controller) {
+          pad.axes = [ax, ay];
+          engine.pollPad(1 / 60);
+        } else {
+          engine.dpadHeld.clear();
+          if (ax) engine.dpadHeld.add(ax > 0 ? "right" : "left");
+          if (ay) engine.dpadHeld.add(ay > 0 ? "down" : "up");
+        }
+        actions++;
+      } else if (id === "aviones") {
+        const { t, tx, ty, x, y, drop, read, finalTime, landing, carrier, deck, sweep, flyers, rain } = state;
+        let dest = 360,
+          h = 735;
+        if (landing) {
+          dest = carrier;
+          h = deck && !blind ? 474 + 141 * pick() : 831;
+        } else if (drop && read > 1.56) {
+          dest = blind ? 242 : 125 + 235 * pick();
+          h = 661;
+        } else {
+          if (sweep > 0 && sweep < y && y - sweep < 312) input();
+          if (t >= finalTime) dest = 360 + 193 * Math.sin((t - finalTime + 0.42) * 1.18);
+          else {
+            const a = flyers.find((b) => b.time > -0.35 && b.y < 721);
+            if (a) {
+              const q = a.time + 0.31,
+                b = (a.id + level) % 3;
+              dest = b === 0 ? 360 + 249 * Math.sin(q * 1.1) : b === 1 ? 123 + q * 102 : 591 - q * 105;
+            }
+          }
+          for (const s of rain)
+            if (s.y > y - 113 && s.y < y && Math.abs(s.x - dest) < 55) dest += dest > 360 ? -102 : 102;
+        }
+        if (Math.abs(tx - dest) > 12) input(tx > dest ? "left" : "right");
+        if (Math.abs(ty - h) > 12) input(ty > h ? "up" : "down");
+      } else if (id === "capsulas") {
+        const { x, y, tx, ty, approach, distance, end, bossY, centre, gate, gateY, bank, couriers, cycle, bolts } =
+          state;
+        let dest = distance === end ? bossY + Math.cos(cycle * 0.96) * 58 : centre;
+        if (Math.abs(gate - 148) < 127) dest = centre + (gateY > centre ? -105 : 105);
+        if (bolts.some((b) => b.bad && b.x > x && b.x < x + 106 && Math.abs(b.y - dest) < 41))
+          dest += dest < centre ? 72 : -72;
+        if (couriers.length && approach > 2.8) dest = blind ? couriers[0].y + 76 : couriers[pick()].y;
+        if (Math.abs(tx - 140) > 9) input(tx > 140 ? "left" : "right");
+        if (Math.abs(ty - dest) > 9) input(ty > dest ? "up" : "down");
+        if (
+          (bank === 2 && !state.missile) ||
+          (bank === 3 && !state.spread) ||
+          (bank === 4 && !state.beam) ||
+          (bank === 5 && state.escort < 2) ||
+          bank === 6
+        )
+          input();
+      } else if (id === "modulo") {
+        const { tx, ty, x, y, stage, total, age, gap, flight, open, live, listen, phase } = state;
+        const boss = stage === total;
+        const dest = boss ? 510 + 156 * Math.sin((age + 0.35) * 1.37) : live && !blind ? 337 + 180 * pick() : gap;
+        if (Math.abs(dest - ty) > 12) input(dest > ty ? "down" : "up");
+        const a = boss ? 274 : 154;
+        if (Math.abs(a - tx) > 11) input(a > tx ? "right" : "left");
+        if (boss && open > 0 && (state.charge === 0 || state.charge >= 0.94)) input();
+        else if (boss && open <= 0 && state.charge > 0) input();
+        else if (!flight && (boss ? !phase && open <= 0 : live && !blind && listen > 3.2 && Math.abs(dest - y) < 18))
+          input();
+      } else if (id === "campanas") {
+        const { tx, t, end, cloud, bell, bx, turns, cycle, sparks, read, live, x, y } = state;
+        let dest = t >= end ? 360 + 213 * Math.sin((t - end + 0.36) * 1.4) : 360 + 232 * Math.sin(t * 1.1);
+        if (cloud || bell) {
+          dest = bx;
+          if (bell && live && !blind && turns % 3 !== pick() && cycle <= 0 && read > 1) input("up");
+        } else if (sparks.some((b) => Math.hypot(b.x - x, b.y - y) < 90)) dest = x + (x > 360 ? -135 : 135);
+        if (Math.abs(tx - dest) > 15) input(dest > tx ? "right" : "left");
+        if (frames % 137 === 0) input("down");
+      } else if (id === "rayo") {
+        const { x, y, t, tx, k, live, age, beam, boss, arrival, lenses, charges, bolts } = state;
+        const lock = live && age > 1.35 && !blind;
+        if (beam !== (lock || t >= arrival)) input("up");
+        let dest =
+          t >= arrival
+            ? boss + Math.cos((t - arrival) * (k === 2 ? 1.24 : 0.75)) * (k === 2 ? 52 : 33)
+            : 360 + 202 * Math.sin(t);
+        if (bolts.some((b) => Math.hypot(b.x - x, b.y - y) < 105)) {
+          if (charges && t >= arrival) input("down");
+          else dest = x + (x > 365 ? -133 : 133);
+        }
+        if (lock) dest = lenses[pick()];
+        if (Math.abs(dest - tx) > 14) input(dest > tx ? "right" : "left");
+      } else if (id === "tunel") {
+        const { live, wait, lane, ports, n, open, spikes, dive, bugs, charges } = state;
+        const diff = (a) => (open ? a - lane : ((a - lane + 1.5 * n) % n) - n / 2);
+        let to = lane,
+          score = -Infinity;
+        for (const b of bugs) {
+          const priority = b.d - Math.abs(diff(b.a)) * 0.05;
+          if (priority > score) {
+            score = priority;
+            to = Math.round(b.a);
+          }
+        }
+        if (charges && !dive && bugs.some((m) => m.d > 0.78)) input();
+        if (live && !blind && wait > 1.28) to = ports[pick()];
+        if (dive) to = spikes.findIndex((s) => !s);
+        if (Math.abs(diff(to)) > 0.42) input(diff(to) > 0 ? "right" : "left");
+      } else if (id === "ciempies") {
+        const { x, y, tx, ty, live, marked, warn, chains, spiders } = state;
+        let dest = x,
+          h = 806,
+          best = -Infinity;
+        for (const a of chains)
+          for (const j of a.body) {
+            const col = 48 + 52 * (j % 13),
+              row = 223 + 52 * Math.floor(j / 13);
+            const z = row - 0.43 * Math.abs(col - x);
+            if (z > best) {
+              dest = col;
+              best = z;
+            }
+            if (row > 700 && Math.abs(col - x) < 81) h = row > 841 ? 749 : 940;
+          }
+        for (const a of spiders) if (Math.abs(a.x - x) < 176) h = a.y > 835 ? 750 : 937;
+        if (live && !blind && warn > 1.1) {
+          dest = 48 + 52 * (marked[pick()] % 13);
+          h = 842;
+        }
+        if (Math.abs(dest - tx) > 13) input(dest > tx ? "right" : "left");
+        if (Math.abs(h - ty) > 12) input(h > ty ? "down" : "up");
+      } else if (id === "meteoros") {
+        const { ship, rocks, angle, bolts, immune, warp, live, warm, crystals, clear, dead } = state;
+        const wrap = (n, w) => n - w * Math.round(n / w);
+        const delta = (a) => wrap(a - angle, Math.PI * 2);
+        const distance = (r) => Math.hypot(wrap(r.x - ship.x, 720), wrap(r.y - ship.y, 644));
+        let aim = angle,
+          best = Infinity;
+        for (const r of rocks) {
+          const d = distance(r),
+            lead = d / 531;
+          const a = Math.atan2(
+            wrap(r.y - ship.y, 644) + (r.vy - ship.vy) * lead,
+            wrap(r.x - ship.x, 720) + (r.vx - ship.vx) * lead,
+          );
+          const cost = d - [19, 35, 57][r.size] + 28 * Math.abs(delta(a));
+          if (cost < best) {
+            best = cost;
+            aim = a;
+          }
+        }
+        if (!blind && live && warm < 1.6) {
+          const p = crystals[pick()];
+          aim = Math.atan2(p.y - ship.y, p.x - ship.x);
+        }
+        if (!clear && !dead) {
+          if (
+            immune < 0.3 &&
+            warp &&
+            (rocks.some((r) => distance(r) < [19, 35, 57][r.size] + 58) ||
+              bolts.some((s) => s.hostile && distance(s) < 75))
+          )
+            input("down");
+          else if (Math.abs(delta(aim)) > 0.065) input(delta(aim) > 0 ? "right" : "left");
+        }
+      } else if (id === "neon") {
+        const { x, y, wells, gate, live, unlocked, targets, immune, t } = state;
+        const dest = unlocked
+          ? gate
+          : live && !blind
+            ? wells[pick()]
+            : { x: 360 + 200 * Math.cos(t), y: 430 + 120 * Math.sin(t) };
+        if (targets.some((f) => f.age > 0 && Math.hypot(f.x - x, f.y - y) < 105) && !immune) input();
+        if (frames % 3 === 0) {
+          if (Math.abs(x - dest.x) > 8) input(dest.x > x ? "right" : "left");
+          if (Math.abs(y - dest.y) > 8) input(dest.y > y ? "down" : "up");
+        }
+      } else if (id === "escuadron") {
+        const { ship, shots, units, railClock, railX, age, tx, ty, approach, boss, correction } = state;
+        let x = boss
+            ? 360 + Math.sin((age + 0.39) * (0.95 + level * 0.018)) * 203
+            : units.reduce((a, u) => (Math.abs(u.x - ship.x) < Math.abs(a - ship.x) ? u.x : a), 1100),
+          y = 790;
+        const hazard = shots.find((s) => s.enemy && s.y > ship.y - 160 && s.y < ship.y && Math.abs(s.x - ship.x) < 65);
+        if (hazard) x = ship.x + (ship.x > 360 ? -130 : 130);
+        if (railClock < 1.6 && railX && Math.abs(x - railX) < 85) x = railX + (railX > 360 ? -115 : 115);
+        if (state.target >= 0 && correction <= 0 && approach > 1.5) {
+          x = blind ? 240 : 120 + 240 * pick();
+          y = 728;
+        }
+        if (Math.abs(x - tx) > 15) input(x > tx ? "right" : "left");
+        if (Math.abs(y - ty) > 15) input(y > ty ? "down" : "up");
+        if (state.focus >= 4 && hazard) input();
+      } else if (id === "frases") {
         const { age, words, tiles, cursor, filled, wait, cooling, dial, channel, tuned } = state;
         if (wait <= 0 && cooling <= 0 && frames % 4 === 0) {
           if (!tuned) input(channel > dial ? "up" : "down");
@@ -512,6 +767,7 @@ async function play({ id, level, test, pack, realtime = false, replay = false, f
     };
   } finally {
     engine.dpadHeld.clear();
+    pad.axes = [0, 0];
     for (const b of pad.buttons) b.pressed = false;
     engine.pollPad(1 / 60);
     proto.round = round;

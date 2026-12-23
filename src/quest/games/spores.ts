@@ -1,3 +1,4 @@
+import { controls } from "./padStart";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import { T } from "../spoken";
@@ -18,12 +19,12 @@ export const ciempies: GameDef = {
   name: { es: "El Ciempiés de Palabras", en: "Word Centipede" },
   icon: "🐛",
   theme: "meadow",
-  goal: 3,
+  goal: 8,
   howto: {
     es: "Destruye el hongo indicado, esquiva arañas y elimina cada segmento.",
     en: "Clear the named mushroom, dodge spiders and destroy every segment.",
   },
-  make: (c) => guided(c,"ciempies",()=>garden(c, true)),
+  make: (c) => guided(c, "ciempies", () => garden(c, true)),
 };
 type Chain = { body: number[]; dir: number; up: boolean; fall: number; blue?: boolean };
 type Pest = Pt & { vx: number; base: number; word: string; match: boolean };
@@ -55,8 +56,6 @@ export function garden(c: GameCtx, radio = false) {
     rest = 0,
     acc = 0,
     web = 0;
-  const layouts = [T.sporeWall, T.sporeHall, T.sporeFunnel],
-    numbers = ["", "uno", "dos", "tres"];
   let layout = 0,
     blue = false,
     scorp = -50,
@@ -92,7 +91,7 @@ export function garden(c: GameCtx, radio = false) {
               : Math.abs(i - 6) === Math.max(1, 6 - Math.floor(j / 2))
         )
           caps[j * 13 + i] = 3;
-    if (radio) c.say(layouts[layout]);
+
     chains.push({ body: Array.from({ length: 11 }, (_, i) => 11 - i), dir: 1, up: false, fall: 0 });
     if (wave % 2 === 0 || l >= 6) chains.push({ body: [13, 14, 15, 16, 17], blue: true, dir: -1, up: false, fall: 0 });
     c.sfx("flip");
@@ -163,34 +162,30 @@ export function garden(c: GameCtx, radio = false) {
   let call: Round | undefined,
     next = 1.8,
     warn = 0;
-  const marked = [132, 140],
-    hits = [0, 0];
+  const marked = [132, 136, 140],
+    hits = [0, 0, 0];
+  const remove = controls(c, "ciempies", ["↑", "↓"]);
+  const quota = () => Math.ceil((wave * c.goal) / total);
   function bloom(dt: number) {
     if (!radio) return;
-    if (!call && t >= next && c.progress < c.goal) {
-      call = c.round(2);
+    if (!call && t >= next && c.progress < quota()) {
+      call = c.round(3);
       warn = 0;
       hits.fill(0);
-      for (let i = 0; i < 2; i++) {
-        const j = (marked[i] = 131 + i * 7 + ((wave + step) % 4));
+      for (let i = 0; i < 3; i++) {
+        const j = (marked[i] = 131 + i * 4 + ((l + wave + step + i) % 2));
         caps[j] = 3;
       }
     }
     if (!call) return;
     warn += dt;
-    if (warn > 5.6) {
-      poison.add(marked[call.options.indexOf(call.target)]);
-      call = undefined;
-      next = t + 1;
-    }
   }
   function purge(i: number) {
-    if (!call || warn < 1.05 || ++hits[i] < 2) return;
+    if (!call || warn < 3.2 || ++hits[i] < 2) return;
     const w = call.target,
       ok = call.options[i] === w,
       j = marked[i];
-    c.answer(ok, col(j), row(j), undefined, true);
-    c.setPrompt({ say: w.es, es: w.es, en: w.en, emoji: w.emoji });
+    c.answer(ok, col(j), row(j));
     if (ok) {
       caps[j] = 0;
       poison.clear();
@@ -199,7 +194,7 @@ export function garden(c: GameCtx, radio = false) {
       immune = 2.75;
       c.fx.burst(col(j), row(j), "#a7ffe3", 15);
     } else {
-      poison.add(marked[1 - i]);
+      poison.add(marked[(i + 1) % 3]);
       caps[j] = 0;
       spawn = 0;
     }
@@ -238,7 +233,6 @@ export function garden(c: GameCtx, radio = false) {
     if (flea < 0 && caps.slice(117).filter(Boolean).length < 4 && t > drop) {
       flea = 215;
       drop = t + 9;
-      if (radio) c.say(T.mushroom);
     }
     if (flea > 0) {
       flea += dt * 225;
@@ -248,7 +242,6 @@ export function garden(c: GameCtx, radio = false) {
     }
     if (!solo && chains.reduce((n, a) => n + a.body.length, 0) === 1) {
       solo = true;
-      if (radio) c.say(T.faceBug);
     }
     immune -= dt;
     spawn -= dt;
@@ -266,7 +259,7 @@ export function garden(c: GameCtx, radio = false) {
         step++;
         crawl();
       }
-    } else if ((rest -= dt) <= 0) {
+    } else if (rest > 0 && (rest -= dt) <= 0) {
       emerge();
       acc = 0;
     }
@@ -274,7 +267,7 @@ export function garden(c: GameCtx, radio = false) {
     if (spawn <= 0) {
       side *= -1;
       hunt = blue ? T.bugBlue : T.bugRed;
-      if (radio && !call) c.say(hunt);
+
       pass++;
       const match = pass % 3 !== 0;
       spiders.push({
@@ -344,7 +337,7 @@ export function garden(c: GameCtx, radio = false) {
     retain(shots, (s) => s.y > 180);
     retain(spiders, (s) => s.x > -50 && s.x < 770);
     retain(chains, (a) => a.body.length > 0);
-    if (!chains.length && !rest) {
+    if (!chains.length && !rest && (!radio || c.progress >= quota())) {
       for (let j = 0; j < caps.length; j++)
         if (caps[j] && caps[j] < 3) {
           caps[j] = 3;
@@ -355,7 +348,7 @@ export function garden(c: GameCtx, radio = false) {
         c.extraCoins++;
       }
       if (wave === total) {
-        c.finish(true);
+        c.finish(c.progress >= c.goal);
         return;
       }
       rest = 1.75;
@@ -403,8 +396,7 @@ export function garden(c: GameCtx, radio = false) {
         b = row(i);
       oval(g, a, b, 2.5, 2.5, "#568481");
       if (!caps[i]) continue;
-      if (rest) label(g, numbers[Math.min(caps[i], 3)], a, b - 20, 16);
-      if (poison.has(i)) label(g, "veneno", a, b - 23, 15 + 2 * Math.sin(t * 6), "#ff9bfc");
+      if (poison.has(i)) label(g, "☠", a, b - 23, 18, "#ff9bfc");
       slab(g, a - 8, b, 16, 21, "#ffe1b3", 6);
       oval(
         g,
@@ -444,13 +436,13 @@ export function garden(c: GameCtx, radio = false) {
         const a = col(marked[i]),
           b = row(marked[i]);
         c.item(g, w, call!.mode, a, b, 94, { hl: +(c.hintOn && w === call!.target) });
-        ring(g, a, b, 55, warn < 1.05 ? "#acbdc6" : hits[i] ? "#ff765e" : "#ffda6b", 1 - warn / 5.6);
+        ring(g, a, b, 55, warn < 3.2 ? "#acbdc6" : hits[i] ? "#ff765e" : "#ffda6b", Math.min(1, warn / 3.2));
       });
     for (const a of spiders) {
       for (let j = -1; j <= 1; j++)
         for (const i of [-1, 1]) line(g, a.x, a.y, a.x + 32 * i, a.y + j * 22 + 7 * Math.sin(t * 23), "#ff91ab", 6);
       oval(g, a.x, a.y, 20, 18, "#b13668");
-      label(g, a.word, a.x, a.y - 33, 19);
+
       oval(g, a.x + 4, a.y - 4, 7, 7, "#fee086");
     }
     for (const s of shots) line(g, s.x, s.y, s.x, s.y + 19, "#82fff4", 7);
@@ -460,11 +452,25 @@ export function garden(c: GameCtx, radio = false) {
     if (immune > 0) ring(g, x, y, 44, "#bafff8");
     slab(g, 8, 149, 704, 49, "#11212b", 12);
     label(g, "⚑ " + wave + " / " + total, 125, 174);
-    label(g, t < 2 || rest ? layouts[layout] : (blue ? T.bugBlue : T.bugRed) + " 🔑 " + kills, 360, 174);
+    label(g, "✦ " + kills, 360, 174);
     label(g, "♥ ".repeat(barrier), 585, 174, 23, "#ff998e");
   }
-  onSurge(c, () => { poison.clear(); barrier=3; rapid=10; });
+  onSurge(c, () => {
+    poison.clear();
+    barrier = 3;
+    rapid = 10;
+  });
   return {
+    destroy: remove,
+    dir(d: string) {
+      steer({
+        x: tx + (d === "left" ? -26 : d === "right" ? 26 : 0),
+        y: ty + (d === "up" ? -24 : d === "down" ? 24 : 0),
+      });
+    },
+    act() {
+      steer({ x: tx, y: ty < 850 ? 915 : 765 });
+    },
     draw,
     update,
     solve,
@@ -474,6 +480,13 @@ export function garden(c: GameCtx, radio = false) {
     },
     dbg: () => ({
       t,
+      tx,
+      ty,
+      chains,
+      spiders,
+      marked,
+      warn,
+      live: !!call,
       layout,
       solo,
       bunker,

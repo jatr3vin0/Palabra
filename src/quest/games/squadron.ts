@@ -1,7 +1,9 @@
+// CONTRACT fixed: [ola, nodriza, láser] swappable: [three descending reactor cells]
+import { controls } from "./padStart";
 import { onSurge } from "./surge";
-import { guided, cue } from "./coach";
+import { guided } from "./coach";
 import type { GameDef, GameCtx, Round, Pt } from "../engine";
-import { T } from "../spoken";
+
 import { clamp } from "../draw";
 import { glass, oval, line, ring, slab, retain, type G } from "./field";
 
@@ -15,7 +17,7 @@ export const escuadron: GameDef = {
     en: "Defeat the mothership. Fly into named cargo to activate the laser.",
   },
   theme: "night",
-  goal: 3,
+  goal: 8,
   make: (c) => guided(c, "escuadron", () => mission(c, true)),
 };
 // Bake the dust clouds and distant stars once. Only nearby stars scroll at flight speed.
@@ -177,15 +179,13 @@ export function mission(c: GameCtx, radio = false) {
     bonus = 0;
   let carrier: Unit | undefined;
   const challenge = () => wave % 3 === 0 && !boss();
-  let code: Round | undefined,
-    freeze = 0,
+  let freeze = 0,
     drift = 0,
     focus = 0,
     manual = 0,
     rescuedThisWave = false,
     rank = 0,
     mult = 1,
-    pending = false,
     aimed = 0,
     landed = 0,
     perfect = 0,
@@ -194,8 +194,7 @@ export function mission(c: GameCtx, radio = false) {
     tagged = 0,
     deflected = 0,
     burst = 0;
-  const ord = [T.wingFirst, T.wingSecond, T.wingThird];
-  const debris = new Set<number>();
+  const unmount = controls(c, "escuadron", ["↑", "↓"]);
   function precision() {
     if (respawn > 0 || victory) return;
     if (focus >= 4) {
@@ -208,17 +207,7 @@ export function mission(c: GameCtx, radio = false) {
     manual = 0.32;
     fire = 0;
   }
-  function banner(u: Unit) {
-    if (!code || boss()) return;
-    const w = code.target,
-      other = code.options.find((v) => v !== w) ?? w;
-    if (u === carrier && captured) return u.dive && u.dive < 2.45 ? w : other;
-    if (challenge()) return (u.col + u.row + wave) % 2 ? w : other;
-    if (u.wingman || u.fast) return w;
-    if (age < 2.65 && u.row === 1 && u.col === 1) return w;
-    if (wave >= 4 && u.row === 1 && u.col === Math.floor(drift * 1.45) % 6)
-      return Math.floor(drift * 1.45) % 2 ? w : other;
-  }
+
   let x = 360,
     y = 902,
     tx = x,
@@ -228,10 +217,7 @@ export function mission(c: GameCtx, radio = false) {
   const boss = () => wave > waves;
   function spawn() {
     wave++;
-    if (radio && !boss() && !rd) {
-      cue(c, "Shoot the matching ship");
-      code = c.round(3, { mode: "w2p" });
-    }
+
     rank = 0;
     mult = 1;
     aimed = 0;
@@ -265,7 +251,7 @@ export function mission(c: GameCtx, radio = false) {
       shield = 3;
       immune = 2.6;
     }
-    pending = !boss() && !challenge();
+
     if (!boss() && !challenge()) {
       for (let i = 0; i < 3; i++) {
         const u = units[i * 2];
@@ -299,7 +285,8 @@ export function mission(c: GameCtx, radio = false) {
   }
   let rd: Round | undefined,
     py = 0,
-    next = c.goal > 5 ? 2.1 : 2.65,
+    next = 1.65,
+    approach = 0,
     charge = 0,
     correction = 0,
     skipped = 0;
@@ -307,40 +294,35 @@ export function mission(c: GameCtx, radio = false) {
   const lane = (i: number) => 120 + 240 * i;
   function pickup() {
     rd = c.round(3);
-    code = rd;
-    debris.clear();
-    py = 464;
+    approach = 0;
+    py = 510;
     // The session handles first exposures, picture clues and spoken-only prompts.
   }
   function collect(i: number) {
     if (!rd) return;
     const ok = rd.options[i] === rd.target;
-    // One collision always deals one hit, including the first exposure.
-    // Soft grading keeps the session from also charging a second life.
-    c.answer(ok, x, y, undefined, !ok);
-    if (!ok) c.hurt(x, y);
+    c.answer(ok, x, y);
     if (ok) {
-
       laser = 4.8;
       shield = 3;
       immune = 1.4;
       charge = Math.min(c.progress, c.goal);
-      const word = rd.target;
+      tagged++;
+      if (level >= 4) freeze = 2.45;
       rd = undefined;
       next = c.goal > 5 ? 2.1 : 2.65;
       for (const s of shots) if (s.enemy) s.y = 1100;
-      c.setPrompt({ say: word.es, es: word.es, emoji: word.emoji, en: word.en });
     } else {
       explode();
       correction = 2.25;
-      next = 3.2;
-      c.setPrompt({ say: rd.target.es, es: rd.target.es, en: rd.target.en, emoji: rd.target.emoji });
+      next = 0.75;
     }
   }
   function hit(u: Unit, damage: number) {
     if (u.hp <= 0 || u.y < 185) return;
-    const token = banner(u);
-    if (u === carrier && captured && radio && token !== code?.target) return;
+    // A reactor cell burns through one section of the mothership's armor.
+    if (radio && boss() && u.hp <= Math.ceil(bossMax * (1 - charge / c.goal))) return;
+    if (radio && boss()) damage = Math.min(damage, u.hp - Math.ceil(bossMax * (1 - charge / c.goal)));
     if (u === carrier && !captured && age < 3.2) return;
     if (u === carrier && captured && !u.dive) return;
     u.hp = Math.max(0, u.hp - damage);
@@ -360,21 +342,14 @@ export function mission(c: GameCtx, radio = false) {
         if (rank === u.rank) {
           rank++;
           mult++;
-          pending = true;
+
           if (rank === 3) {
             shield = 3;
             score += 900;
           }
         } else mult = 1;
       }
-      if (token && token === code?.target) {
-        tagged++;
-        score += 150 * mult;
-        if (wave >= 4 && !challenge()) {
-          freeze = 2.45;
-          c.sfx("tick");
-        }
-      }
+
       if (u === carrier && captured) {
         rescuedThisWave = true;
         carrier = undefined;
@@ -386,7 +361,7 @@ export function mission(c: GameCtx, radio = false) {
         c.fx.burst(x, y, "#8bfaff", 21);
       }
       if (challenge()) {
-        if (!radio || (token && token === code?.target)) score += ++combo * 35;
+        score += ++combo * 35;
       } else score += (boss() ? 1000 : 100) * mult;
       if (units.length % 8 === 1 && !boss()) shield = Math.min(3, shield + 1);
       c.fx.burst(u.x, u.y, boss() ? "#ffb437" : "#47e4ff", boss() ? 36 : 9);
@@ -424,7 +399,7 @@ export function mission(c: GameCtx, radio = false) {
     if (victory) {
       victory += dt;
       y -= dt * 465;
-      if (victory >= 1.7) c.finish(true);
+      if (victory >= 1.7) c.finish(c.progress >= c.goal);
       return;
     }
     age += dt;
@@ -432,10 +407,6 @@ export function mission(c: GameCtx, radio = false) {
     burst -= dt;
     freeze -= dt;
     if (freeze <= 0) drift += dt;
-    if (pending && age > 1.25 && rank < 3 && !rd && !challenge() && next > 1.15 && radio) {
-      pending = false;
-      c.say(ord[rank]);
-    }
 
     // Later sectors add a telegraphed beam. Its aim locks before it fires.
     if (boss() && level >= 3) {
@@ -463,8 +434,7 @@ export function mission(c: GameCtx, radio = false) {
       lean += (clamp((tx - x) * 0.006, -0.32, 0.32) - lean) * Math.min(1, dt * 12);
       x += (tx - x) * step;
       y += (ty - y) * step;
-      const waiting =
-        rd && !correction && py < y && rd.options.some((_, i) => !debris.has(i) && Math.abs(lane(i) - x) < 79);
+      const waiting = rd && !correction && py < y && Math.abs(x - lane(Math.round((x - 120) / 240))) < 79;
       if (fire <= 0 && (!waiting || manual > 0)) {
         fire = laser > 0 ? 0.09 : 0.16;
         if (challenge()) aimed += wing ? 2 : 1;
@@ -479,10 +449,17 @@ export function mission(c: GameCtx, radio = false) {
       correction -= dt;
       if (correction <= 0) rd = undefined;
     } else if (rd) {
-      py += dt * 121;
+      // A respawn must never materialize inside an answer. Re-open the approach window.
+      if (respawn > 0) {
+        approach = 0;
+        py = 510;
+      } else {
+        approach += dt;
+        if (approach > 3.2) py += dt * 215;
+      }
       if (respawn <= 0)
         for (let i = 0; i < rd.options.length; i++) {
-          if (!debris.has(i) && Math.hypot(x - lane(i), y - py) < 67) {
+          if (approach >= 3.2 && Math.hypot(x - lane(i), y - py) < 67) {
             collect(i);
             break;
           }
@@ -531,7 +508,8 @@ export function mission(c: GameCtx, radio = false) {
         u.y = 355 + 32 * Math.sin(age * 2) - entry * 305;
       } else {
         const shape =
-          wave % 3 === 2 ? Math.abs(u.col - 2.5) * 28 : wave % 3 === 0 ? Math.sin(age * 2 + u.col * 1.3) * 37 : 0;
+          Math.sin((level - 1) * 0.65 + u.col * ((level % 4) + 1) * 0.5 + drift * 0.8) * 18 +
+          (wave % 3 === 2 ? Math.abs(u.col - 2.5) * 28 : wave % 3 === 0 ? Math.sin(age * 2 + u.col * 1.3) * 37 : 0);
         const arc = clamp(1 - (age - u.col * 0.115 - u.row * 0.21) / 1.38, 0, 1);
         u.x =
           360 +
@@ -585,15 +563,7 @@ export function mission(c: GameCtx, radio = false) {
     for (const s of shots) {
       s.x += dt * s.vx;
       s.y += dt * s.vy;
-      if (!s.enemy && s.manual && rd && correction <= 0) {
-        for (let i = 0; i < rd.options.length; i++)
-          if (!debris.has(i) && Math.hypot(s.x - lane(i), s.y - py) < 49) {
-            debris.add(i);
-            s.y = 0;
-            c.fx.burst(lane(i), py, "#ffda86", 14);
-            break;
-          }
-      }
+
       if (s.enemy) {
         const near = Math.hypot(s.x - x, s.y - y);
         if (!s.grazed && near > 29 && near < 60 && s.y > y && immune <= 0) {
@@ -707,22 +677,13 @@ export function mission(c: GameCtx, radio = false) {
         }
       }
       g.drawImage(ships[u.kind], -w / 2, -w / 2, w, w);
-      if (radio && u.rank !== undefined) {
-        slab(g, -40, -39, 80, 23, u.rank === rank ? "#936021" : "#251947", 8);
-        label(g, ord[u.rank], 0, -28, 17, u.rank === rank ? "#ffe674" : "#fff", 78);
-      }
+
       if (u.flash > 0) oval(g, 0, 0, w * 0.22, w * 0.22, "#fff9b7aa");
       g.restore();
     }
-    if (code)
-      for (const u of units) {
-        const w = banner(u);
-        if (w && u.y > 233 && u.y < 974)
-          c.item(g, w, code.mode, u.x, u.y, 63, { hl: +(c.hintOn && code.target === w) });
-      }
+
     if (rd && correction <= 0) {
       for (let i = 0; i < rd.options.length; i++) {
-        if (debris.has(i)) continue;
         const X = lane(i),
           hint = c.hintOn && rd.target === rd.options[i];
         line(g, X, py - 90, X, py, "#84edf888", 10);
@@ -803,28 +764,22 @@ export function mission(c: GameCtx, radio = false) {
       slab(g, 120, 235, 480, 12, "#36204e", 5);
       slab(g, 120, 235, (480 * units[0].hp) / bossMax, 12, "#ff4385", 5);
     }
-    if (t < 1.45 || transition > 0 || victory || (boss() && age < 1.45) || (challenge() && age < 1.15)) {
-      const msg = victory
-        ? "¡SECTOR LIBRE!"
-        : transition > 0
-          ? challenge()
-            ? perfect + "%  ·  ◆ " + combo
-            : "OLA SUPERADA"
-          : boss()
-            ? "NAVE NODRIZA"
-            : challenge()
-              ? "BONUS"
-              : "ARRASTRA PARA VOLAR";
-      slab(g, 113, 531, 494, 64, "#0e092dcd", 20);
-      label(g, msg, 360, 563, 32, "#e5faff");
-    }
+    if (boss() && charge < c.goal) label(g, "🔒 " + charge + " / " + c.goal, 360, 279, 23, "#8ceeff");
     if (laser > 0) {
       slab(g, 360 - 55 * laser, 978, 110 * laser, 8, "#ffe661", 4);
       if (laser > 2.01) label(g, "LÁSER  ×3", 360, 950, 29, "#ffec95");
     }
   }
-  onSurge(c, () => { for(const shot of shots) if(shot.enemy) shot.y=1100; laser=4.8; shield=3; });
+  onSurge(c, () => {
+    for (const shot of shots) if (shot.enemy) shot.y = 1100;
+    laser = 4.8;
+    shield = 3;
+  });
   return {
+    destroy: unmount,
+    dir(d: string) {
+      steer(tx + (d === "right" ? 28 : d === "left" ? -28 : 0), ty + (d === "down" ? 28 : d === "up" ? -28 : 0));
+    },
     update,
     draw,
     act: precision,
@@ -850,7 +805,7 @@ export function mission(c: GameCtx, radio = false) {
     },
     solve() {
       if (respawn > 0 || victory) return;
-      if (rd && correction <= 0 && py > 560 && !debris.has(rd.options.indexOf(rd.target))) {
+      if (rd && correction <= 0 && approach > 1.6) {
         steer(lane(rd.options.indexOf(rd.target)), 721);
         return;
       }
@@ -888,7 +843,15 @@ export function mission(c: GameCtx, radio = false) {
       tagged,
       freeze,
       rescuedThisWave,
-      broken: debris.size,
+      units: units.map(({ x, y }) => ({ x, y })),
+      shots,
+      railClock,
+      railX,
+      age,
+      tx,
+      ty,
+      approach,
+      boss: boss(),
       wave,
       charge,
       skipped,

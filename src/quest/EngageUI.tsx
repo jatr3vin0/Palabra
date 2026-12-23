@@ -30,7 +30,7 @@ function Panel({ children, dark }: { children: ReactNode; dark?: boolean }) {
   );
 }
 const RAR = { common: "bg-slate-100 text-slate-700", rare: "bg-sky-100 text-sky-800", golden: "bg-amber-200 text-amber-900" } as const;
-const RAR_EN = { common: "Common", rare: "Rare", golden: "Golden" } as const;
+
 const STATE_ICON = ["·", "👁️", "🌱", "✅", "🏅", "👑"];
 
 // ---------------------------------------------------------------- card toasts (cue first, then reveal)
@@ -100,9 +100,9 @@ export function ChestReveal({ grant, onOpen, onClose }: { grant: Extract<Grant, 
       <div className="text-center text-white">
         {!contents ? (
           <>
-            <div className="text-[40px] font-extrabold">{grant.kind === "camp" ? "¡Cofre del campamento!" : "¡Un cofre!"}</div><Gl en={grant.kind === "camp" ? "Camp chest!" : "A chest!"} className="!text-center !text-indigo-200" />
+            <div className="text-[40px] font-extrabold">{grant.kind === "camp" ? "¡Cofre del campamento!" : "¡Un cofre!"}</div>
             <button aria-label="Abrir" className={`mx-auto my-4 block text-[120px] ${shake ? "animate-bounce" : ""}`} onClick={open}>🎁</button>
-            <div className="text-[26px] font-bold">Tócalo para abrirlo</div><Gl en="Tap to open it" className="!text-center !text-indigo-200" />
+            <div className="text-[26px] font-bold">Tócalo para abrirlo</div>
           </>
         ) : (
           <>
@@ -123,14 +123,14 @@ function Reward({ g }: { g: Grant }) {
     return w ? (
       <div className={`flex items-center gap-3 rounded-3xl px-5 py-3 shadow-xl ${RAR[g.rarity]}`}>
         <Pic e={w.emoji} px={64} />
-        <div className="text-left leading-tight"><div className="text-[36px] font-extrabold">{w.es}</div><Gl en={w.en} /><div className="text-[20px] font-bold">{RAR_ES[g.rarity]}<Gl en={RAR_EN[g.rarity]} /></div></div>
+        <div className="text-left leading-tight"><div className="text-[36px] font-extrabold">{w.es}</div><Gl en={w.en} /><div className="text-[20px] font-bold">{RAR_ES[g.rarity]}</div></div>
         {g.dup && <div className="text-[24px] font-extrabold">🪶 +1</div>}
       </div>
     ) : null;
   }
-  const t: Record<string, [string, string, string]> = { gear: ["🛡️", "¡Una pieza de armadura!", "A piece of armor!"], golden: ["✨", "¡Momento dorado!", "Golden moment!"], ink: ["🪶", "Tinta", "Ink"], craft: ["🎴", "Carta creada", "Card crafted"], miles: ["🥾", "Millas", "Miles"] };
-  const [ic, es, en] = t[g.type] ?? ["🎁", "Regalo", "Gift"];
-  return <div className="rounded-3xl bg-white/90 px-6 py-3 text-[32px] font-extrabold text-indigo-900 shadow-xl">{ic} {es}{"n" in g ? <span> +{g.n}</span> : null}<Gl en={en} /></div>;
+  const rewards: Record<string, [string, string]> = { gear: ["🛡️", "¡Una pieza de armadura!"], golden: ["✨", "¡Momento dorado!"], ink: ["🪶", "Tinta"], craft: ["🎴", "Carta creada"], miles: ["🥾", "Millas"] };
+  const [ic, es] = rewards[g.type] ?? ["🎁", "Regalo"];
+  return <div className="rounded-3xl bg-white/90 px-6 py-3 text-[32px] font-extrabold text-indigo-900 shadow-xl">{ic} {es}{"n" in g ? <span> +{g.n}</span> : null}</div>;
 }
 
 // ---------------------------------------------------------------- exit hook + camp bar (result screen)

@@ -1,8 +1,9 @@
-import { onInterrupt } from "./interrupt";
+import { controls } from "./padStart";
+// CONTRACT fixed: [] swappable: [three bell faces]
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import type { GameCtx, GameDef, Round, Pt } from "../engine";
-import { T } from "../spoken";
+
 import { clamp } from "../draw";
 import { line, oval, slab, ring, retain, type G } from "./field";
 function label(g: G, s: string, x: number, y: number, n = 28, color = "#fff") {
@@ -19,12 +20,12 @@ export const campanas: GameDef = {
   name: { es: "Las Campanas Voladoras", en: "Flying Bells" },
   theme: "meadow",
   icon: "🔔",
-  goal: 3,
+  goal: 8,
   howto: {
     es: "Golpea la campana, atrapa la mejora indicada y vence al búho.",
     en: "Juggle the bell, catch the named upgrade and beat the owl.",
   },
-  make: (c) => guided(c,"campanas",()=>chime(c, true)),
+  make: (c) => guided(c, "campanas", () => chime(c, true)),
 };
 type Spark = Pt & { vx: number; vy: number };
 type Mob = Pt & { ground: boolean; life: number; v: number; f: number };
@@ -81,43 +82,10 @@ export function chime(c: GameCtx, radio = false) {
     badX = 0,
     chainTTL = 0,
     who = 0,
-    show = 0,
-    sign: Round | undefined,
+    read = 0,
     reflected = 0;
-  const keys = new Set<string>();
-  const fingers = new Map<number, boolean>();
-  function partner(e: PointerEvent) {
-    if (!duo || !(e.target instanceof HTMLCanvasElement) || c.over) return;
-    const r = e.target.getBoundingClientRect(),
-      a = (720 * (e.clientX - r.left)) / r.width,
-      b = (1000 * (e.clientY - r.top)) / r.height;
-    if (e.type === "pointerdown" && b > 255 && b < 841) {
-      fingers.set(e.pointerId, a > 360);
-      e.target.setPointerCapture?.(e.pointerId);
-    }
-    if (!fingers.has(e.pointerId)) return;
-    e.stopPropagation();
-    if (e.type === "pointercancel" || e.type === "pointerup") {
-      fingers.delete(e.pointerId);
-      return;
-    }
-    if (fingers.get(e.pointerId)) {
-      x2 = clamp(a, 46, 674);
-      y2 = clamp(b, 424, 802);
-    } else steer({ x: a, y: b });
-  }
-  const events = ["pointerdown", "pointermove", "pointerup", "pointercancel"] as const;
-  const detach = onInterrupt(() => { keys.clear(); fingers.clear(); });
-  function key(e: KeyboardEvent) {
-    if (!duo || c.over) return;
-    if (e.type === "keyup") {
-      keys.delete(e.code);
-      return;
-    }
-    keys.add(e.code);
-    if (e.code === "KeyU") flip(true);
-  }
-  const match = () => call && call.target === call.options[turns % 2];
+  const remove = controls(c, "campanas", ["↻", "◎"]);
+  const match = () => call && call.target === call.options[turns % 3];
   function flip(second = false) {
     if (!bell || cycle > 0 || Math.abs((second ? x2 : x) - bx) > 92 || by > (second ? y2 : y) + 35) return;
     vy = -213;
@@ -145,7 +113,7 @@ export function chime(c: GameCtx, radio = false) {
     c.sfx("jump");
     for (const m of mobs)
       if (m.ground && Math.hypot(m.x - px, m.y - py) < 110) {
-        if (sign && sign.options[+(m.x > 360)] === sign.target) {
+        if (chain >= 2) {
           shield = Math.min(3, shield + 1);
           c.sfx("good");
         }
@@ -171,10 +139,9 @@ export function chime(c: GameCtx, radio = false) {
     } else c.sfx("bad");
   }
   let call: Round | undefined;
-  if (typeof window !== "undefined") {
-    for (const k of events) window.addEventListener(k, partner, true);
-    window.addEventListener("keydown", key);
-    window.addEventListener("keyup", key);
+  function tune() {
+    read = 0;
+    if (radio && c.progress < c.goal) call = c.round(3);
   }
   function update(dt: number) {
     if (c.over) return;
@@ -183,13 +150,9 @@ export function chime(c: GameCtx, radio = false) {
     arms -= dt;
     stun -= dt;
     chainTTL -= dt;
-    show -= dt;
+    read += dt;
     if (chainTTL < 0) chain = 0;
-    if (duo) {
-      x2 = clamp(x2 + dt * 500 * (+keys.has("KeyL") - +keys.has("KeyJ")), 35, 685);
-      y2 = clamp(y2 + dt * 500 * (+keys.has("KeyK") - +keys.has("KeyI")), 430, 803);
-      if (show <= 0 && show + dt > 0) c.say(owner ? T.powerPink : T.powerBlue);
-    }
+
     if (t >= end && !cloud && !bell && stun <= 0 && t >= next) {
       owlet = true;
       bell = true;
@@ -199,17 +162,15 @@ export function chime(c: GameCtx, radio = false) {
       turns = 0;
       pass = 0;
       owner = ++count % 2;
-      show = 0.89;
-      if (radio) sign = call = c.round(2);
+      tune();
     }
     immune -= dt;
     gun -= dt;
     cool -= dt;
     blast -= dt;
     cycle -= dt;
-    const u = +c.held("right") - +c.held("left"),
-      v = +c.held("down") - +c.held("up");
-    if (u || v) steer({ x: x + u * 560 * dt, y: y + v * 560 * dt });
+    const u = +c.held("right") - +c.held("left");
+    if (u) steer({ x: x + u * 560 * dt, y });
     const r = Math.min(1, (dt * 866) / Math.max(1, Math.hypot(tx - x, ty - y)));
     x += (tx - x) * r;
     y += (ty - y) * r;
@@ -220,17 +181,19 @@ export function chime(c: GameCtx, radio = false) {
       turns = 0;
       pass = 0;
       owner = count % 2;
-      show = 0.89;
+
       who = 0;
-      if (radio) sign = call = c.round(2);
+      tune();
       badX = count % 2 === 0 ? 720 - bx : 0;
     }
     if (cloud) by += dt * 91;
     if (bell) {
       bx = clamp(bx + pass * dt * 198, 61, 659);
       if (bx <= 61 || bx >= 659) pass = 0;
-      vy = Math.min(222, vy + dt * 318);
-      by += vy * dt;
+      if (!call || read >= 3.2 || vy < 0) {
+        vy = Math.min(222, vy + dt * 318);
+        by += vy * dt;
+      }
       if (by < 260) {
         by = 260;
         vy = 42;
@@ -238,12 +201,13 @@ export function chime(c: GameCtx, radio = false) {
       const second = duo && Math.hypot(x2 - bx, y2 - by) < 61;
       if ((second || Math.hypot(x - bx, y - by) < (arms > 0 && match() ? 123 : 61)) && vy > 0) {
         if (call) {
-          const w = call.target,
-            ok = w === call.options[turns % 2] && (!duo || owner === +second);
-          if (c.progress < c.goal) c.answer(ok, x, y, undefined, true);
-          c.setPrompt({ say: w.es, es: w.es, en: w.en, emoji: w.emoji });
+          const ok = !!match();
+          c.answer(ok, bx, by);
           call = undefined;
-          if (ok) { wings = 2; shield = Math.min(3,shield+1); }
+          if (ok) {
+            wings = 2;
+            shield = Math.min(3, shield + 1);
+          }
           if (!ok) {
             wings = 0;
             shield = 0;
@@ -261,7 +225,7 @@ export function chime(c: GameCtx, radio = false) {
           immune = 3;
         }
         if (owlet) {
-          stun = 5.3;
+          stun = !radio || c.progress >= c.goal ? 5.3 : 0;
           owlet = false;
           wings = 2;
           immune = 2.5;
@@ -354,7 +318,7 @@ export function chime(c: GameCtx, radio = false) {
         s.y = -99;
         c.fx.burst(ox(), 303, "white", 3);
         if (!--owl) {
-          c.finish(true);
+          c.finish(c.progress >= c.goal);
           return;
         }
       }
@@ -377,7 +341,7 @@ export function chime(c: GameCtx, radio = false) {
     if (t >= end && !bell && !cloud) dest = 360 + 213 * Math.sin((t - end + 0.36) * 1.4);
     else if (cloud || bell) {
       dest = bx;
-      if (bell && turns % 2 !== (call ? call.options.indexOf(call.target) : +(wings === 0)) && by > 352) flip();
+      if (bell && call && !match() && read > 1) flip();
       h = 545;
     } else {
       const m = mobs.find((m) => m.ground && m.y > 272 && m.y < 620);
@@ -427,12 +391,11 @@ export function chime(c: GameCtx, radio = false) {
       slab(g, a - 75, 383, (150 * owl) / full, 10, "#ffdb75", 4);
     }
     if (cloud && badX) for (let j = -1; j <= 1; j++) oval(g, badX + j * 40, by + 16 * Math.abs(j), 42, 39, "#dedbf6");
-    if (sign) for (const m of mobs) if (m.ground) label(g, sign.options[+(m.x > 360)].es, m.x, m.y - 39, 22);
     if (t >= end) {
       for (const j of [-1, 1]) label(g, stun > 0 ? "✧" : "♢", ox() + j * 100, 316, 48, "#fff679");
     }
     if (cloud) for (let j = -1; j <= 1; j++) oval(g, bx + j * 41, by + 17 * Math.abs(j), 44, 39, "#fff7ed");
-    if (cloud && call && by < 352) c.item(g, call.target, call.mode, bx, by, 72);
+
     if (duo) {
       oval(g, x2, y2, 39, 27, "#ff94bf");
       oval(g, x2, y2, 17, 38, "#ef528d");
@@ -446,11 +409,7 @@ export function chime(c: GameCtx, radio = false) {
       oval(g, bx, by + 35, 12, 16, "#582646");
       oval(g, bx, by, 39, 46, color);
       slab(g, bx - 52, by + 19, 104, 17, color, 8);
-      if (call)
-        c.item(g, call.options[turns % 2], call.mode, bx + (bx > 536 ? -91 : 91), by, 97, {
-          hl: +(c.hintOn && call.options[turns % 2] === call.target),
-        });
-      label(g, turns % 2 ? "✦" : "◇", bx, by, 37, "#4a2757");
+      label(g, ["◆", "●", "▲"][turns % 3], bx, by, 37, "#4a2757");
     }
     for (const s of sparks) {
       oval(g, s.x, s.y, 14, 14, "#cf3043");
@@ -469,27 +428,30 @@ export function chime(c: GameCtx, radio = false) {
     label(g, "◇ " + shield, 503, 186);
     slab(g, 569, 159, 140, 95, "#233351", 19);
     label(g, duo ? (owner ? "ROSA" : "AZUL") : "2P +", 640, 206, 28, duo && owner ? "#ff9ab4" : "#92ecff");
-    for (const i of [0, 1]) slab(g, 15 + i * 355, 853, 335, 130, i && cool > 0 ? "#283852" : "#203759", 28);
-    label(g, "🔔  ↑", 180, 920, 43);
-    if (duo) {
-      label(g, "↑", 612, 920, 43, "#ff97bd");
-      line(g, 530, 865, 530, 971, "#fff", 4);
-    }
-    label(g, cool > 0 ? cool.toFixed(1) : "◎  ↓", duo ? 443 : 540, 920, 40);
+    if (call)
+      call.options.forEach((w, i) => {
+        const a = 155 + 205 * i,
+          b = 257;
+        ring(g, a, b, 57, i === turns % 3 ? "#fff481" : "#193957", 1);
+        c.item(g, w, call!.mode, a, b, 91, { hl: +(c.hintOn && w === call!.target) });
+        if (i === turns % 3) label(g, "▼", a, b + 70, 29, "#fff481");
+      });
   }
-  onSurge(c, () => { shield=3; wings=2; armor=3; });
+  onSurge(c, () => {
+    shield = 3;
+    wings = 2;
+    armor = 3;
+  });
   return {
     draw,
     update,
     solve,
     act: () => flip(),
-    destroy() {
-      if (typeof window !== "undefined") {
-        for (const k of events) window.removeEventListener(k, partner, true);
-        detach();
-      window.removeEventListener("keydown", key);
-        window.removeEventListener("keyup", key);
-      }
+    destroy: remove,
+    dir(d: string) {
+      if (d === "up") flip(duo && !!owner);
+      else if (d === "down") ground();
+      else steer({ x: tx + (d === "right" ? 29 : -29), y: ty });
     },
     down(p: Pt) {
       if (p.x > 568 && p.y < 255) {
@@ -518,6 +480,14 @@ export function chime(c: GameCtx, radio = false) {
     },
     dbg: () => ({
       x,
+      tx,
+      ty,
+      by,
+      end,
+      cycle,
+      sparks,
+      read,
+      live: !!call,
       t,
       y,
       turns,

@@ -1,7 +1,8 @@
+// CONTRACT fixed: [] swappable: [three energy wells]
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import type { GameCtx, GameDef, Pt, Round } from "../engine";
-import { T } from "../spoken";
+import { controls } from "./padStart";
 import { clamp } from "../draw";
 import { line, oval, ring, slab, retain, type G } from "./field";
 export const neon: GameDef = {
@@ -10,12 +11,12 @@ export const neon: GameDef = {
   name: { es: "Enjambre de Neón", en: "Neon Swarm" },
   icon: "💠",
   theme: "night",
-  goal: 3,
+  goal: 8,
   howto: {
     es: "Dispara al núcleo nombrado. Sobrevive y escapa por el portal.",
     en: "Hit the named core. Survive and escape through the portal.",
   },
-  make: (c) => guided(c,"neon",()=>swarm(c, true)),
+  make: (c) => guided(c, "neon", () => swarm(c, true)),
 };
 type Foe = Pt & { tag?: Round["target"]; kind: number; hp: number; age: number };
 type Pulse = Pt & { vx: number; vy: number };
@@ -50,17 +51,14 @@ export function swarm(c: GameCtx, radio = false) {
     dead = 0,
     won = false;
   const gems: (Pt & { ttl: number; bonus: boolean })[] = [],
-    seen = new Set<number>(),
-    strength = [1, 1];
-  let signal: Round | undefined,
-    restored = 0,
+    strength = [1, 1, 1];
+  let restored = 0,
     returnTime = 0,
     named = 0,
     unlocked = !radio,
     ripple = 0,
     rx = 0,
     ry = 0,
-    tier = 0,
     combo = 0,
     magnet = 0;
   function gemsTick(dt: number) {
@@ -82,17 +80,14 @@ export function swarm(c: GameCtx, radio = false) {
         mult = Math.max(mult, restored);
         returnTime = 0;
       }
-      mult = Math.min(50, mult + (gem.bonus || foes.some((f) => f.tag && f.tag === signal?.target) ? 2 : 1));
-      if (radio && signal && Math.floor(mult / 8) > tier && !call) {
-        tier = Math.floor(mult / 8);
-        c.say(signal.target.es);
-      }
+      mult = Math.min(50, mult + (gem.bonus ? 2 : 1));
+
       score += mult * 12;
       c.sfx("flip");
     }
     retain(gems, (a) => a.ttl > 0);
-    if (!signal) return;
-    for (let i = 0; i < 2; i++) {
+    if (!call) return;
+    for (let i = 0; i < wells.length; i++) {
       const a = wells[i],
         weight = strength[i];
       const h = Math.hypot(a.x - x, a.y - y);
@@ -131,96 +126,65 @@ export function swarm(c: GameCtx, radio = false) {
     c.sfx("jump");
     for (const f of foes) if (Math.hypot(x - f.x, y - f.y) < 310) f.hp = 0;
   }
-  // Keep both thumb identities even when they cross the midpoint.
-  const fingers = new Map<number, number>();
-  function pointer(e: PointerEvent) {
-    if (!(e.target instanceof HTMLCanvasElement) || c.over) return;
-    const r = e.target.getBoundingClientRect();
-    const u = ((e.clientX - r.left) * 720) / r.width,
-      v = ((e.clientY - r.top) * 1000) / r.height;
-    if (e.type === "pointerdown") {
-      if (v > 726 && Math.abs(u - 360) < 75) {
-        panic();
-        return;
-      }
-      fingers.set(e.pointerId, v < 726 ? 2 : u < 360 ? 0 : 1);
-    }
-    const i = fingers.get(e.pointerId);
-    if (i === undefined) return;
-    if (e.type === "pointerup" || e.type === "pointercancel") {
-      pad(i, 0, 0);
-      fingers.delete(e.pointerId);
-      return;
-    }
-    if (i === 2) pad(1, u - x, v - y);
-    else pad(i, u - (i ? 568 : 152), v - 858);
-  }
-  const events = ["pointerdown", "pointermove", "pointerup", "pointercancel"] as const;
-  if (typeof window !== "undefined") for (const k of events) window.addEventListener(k, pointer, true);
+
+  const remove = controls(c, "neon", ["↑", "↓"]);
+  let beam = 0,
+    selected = -1;
+  const limit = c.goal * 6 + 10;
   function spawn(kind: number) {
     const side = (id * 7 + level) % 4,
       q = (id * 139 + level * 29) % 493;
     id++;
     if (kind === 0 && id % 5 === 0) kind = 3;
-    if (radio && !seen.has(kind) && kind !== 2 && !call) {
-      seen.add(kind);
-      c.say(kind === 0 ? T.hunt : kind === 1 ? T.weave : T.drifter);
-    }
+
     foes.push({
       kind,
-      tag:
-        signal &&
-        (id % 3 === 0 || (t >= 40 && !unlocked)
-          ? signal.target
-          : id % 2
-            ? signal.options.find((w) => w !== signal?.target)
-            : undefined),
+
       hp: kind === 2 ? 4 : 1,
       x: side === 0 ? 32 : side === 1 ? 688 : 96 + q,
       y: side === 2 ? 225 : side === 3 ? 695 : 211 + q,
       age: -1,
     });
   }
-  const wells = [
-    { x: 130, y: 340 },
-    { x: 588, y: 588 },
-  ];
+  const wells = [0, 1, 2].map((i) => ({ x: 129 + 231 * i, y: 445 + 132 * Math.sin(level * 1.4 + i * 2.09) }));
   let call: Round | undefined,
     next = 3,
     warm = 0;
   function siphon(dt: number) {
-    if (!radio || t >= 45) return;
-    if (!call && t >= next && c.progress < (Math.ceil(t / 15) * c.goal) / 3) {
-      signal = call = c.round(2);
-      warm = 1.45;
+    if (!radio) return;
+    if (!call && t >= next && c.progress < c.goal) {
+      call = c.round(3);
+      warm = 3.2;
+      for (let i = 0; i < 3; i++)
+        wells[i].y = 453 + 145 * Math.sin(level * 1.4 + i * 2.09 + named * (level >= 4 ? 0.96 : 0.42));
     }
     if (!call) return;
     warm -= dt;
     if (warm > 0) return;
-    for (const shot of shots)
-      for (let i = 0; i < 2; i++) {
-        const u = wells[i];
-        if (Math.hypot(u.x - shot.x, u.y - shot.y) > 45) continue;
-        const w = call.target,
-          ok = w === call.options[i];
-        shot.x = -300;
-        c.answer(ok, u.x, u.y, undefined, true);
-        c.setPrompt({ say: w.es, es: w.es, en: w.en, emoji: w.emoji });
-        call = undefined;
-        next = t + 3;
-        if (ok) {
-          strength[i] = 1;
-          charges+=2;
-          panic();
-          score += 500;
-        } else {
-          strength[i] = Math.min(2.4, strength[i] + 0.45);
-          spawn(0);
-          spawn(1);
-          spawn(0);
-        }
-        return;
+    const i = wells.findIndex((w) => Math.hypot(w.x - x, w.y - y) < 81);
+    if (i >= 0) {
+      const u = wells[i];
+      const ok = call.target === call.options[i];
+      selected = i;
+      beam = 0.45;
+      c.answer(ok, u.x, u.y);
+      call = undefined;
+      next = t + 1.22;
+      if (ok) {
+        named++;
+        unlocked = c.progress >= c.goal;
+        strength[i] = 1;
+        charges += 2;
+        panic();
+        score += 500;
+      } else {
+        strength[i] = Math.min(2.4, strength[i] + 0.45);
+        spawn(0);
+        spawn(1);
+        spawn(0);
       }
+      return;
+    }
   }
   function tick(dt: number) {
     if (dead) {
@@ -238,15 +202,15 @@ export function swarm(c: GameCtx, radio = false) {
     spawnT -= dt;
     siphon(dt);
     gemsTick(dt);
-    if (t >= 45) call = undefined;
+    beam -= dt;
     immune = Math.max(0, immune - dt);
     burst = Math.max(0, burst - dt);
-    if (unlocked && t >= 45 && Math.hypot(x - gate.x, y - gate.y) < 51) {
+    if (unlocked && Math.hypot(x - gate.x, y - gate.y) < 51) {
       won = true;
-      c.finish(true);
+      c.finish(c.progress >= c.goal);
       return;
     }
-    if (t > 56) {
+    if (t > limit) {
       c.finish(false);
       return;
     }
@@ -260,7 +224,15 @@ export function swarm(c: GameCtx, radio = false) {
     const norm = Math.hypot(u, v);
     x += (norm ? u / norm : mx) * dt * 265;
     y += (norm ? v / norm : my) * dt * 265;
-    if (fire <= 0 && (dx || dy)) {
+    let distToThreat = Infinity;
+    for (const f of foes) {
+      const d = Math.hypot(f.x - x, f.y - y);
+      if (f.age >= 0 && d < distToThreat) {
+        distToThreat = d;
+        pad(1, f.x - x, f.y - y);
+      }
+    }
+    if (fire <= 0 && distToThreat < Infinity) {
       shots.push({ x, y, vx: dx * 783, vy: dy * 783 });
       fire = 0.116;
       c.sfx("tick");
@@ -295,17 +267,7 @@ export function swarm(c: GameCtx, radio = false) {
             ripple = 0.55;
             rx = f.x;
             ry = f.y;
-            const good = !!f.tag && f.tag === signal?.target;
-            if (good) {
-              if (t > 30 && !unlocked) {
-                unlocked = true;
-                c.fx.popup(x, y, "⚿", "#fff389");
-              }
-              if (++named % 3 === 0) {
-                charges++;
-                c.sfx("good");
-              }
-            }
+            const good = f.kind === 2;
             for (let j = 0; j < (good ? 3 : 1); j++)
               gems.push({ x: f.x + Math.sin(j * 2) * 19, y: f.y + Math.cos(j * 2) * 18, ttl: 5, bonus: good });
             if (good && shots.length >= 3) score += mult * 85;
@@ -319,7 +281,7 @@ export function swarm(c: GameCtx, radio = false) {
         restored = Math.ceil(mult / 2);
         returnTime = 6;
         mult = 0;
-        combo = tier = 0;
+        combo = 0;
         magnet = 0;
         dead = 1.06;
         c.hurt(x, y);
@@ -337,31 +299,29 @@ export function swarm(c: GameCtx, radio = false) {
   }
   function solve() {
     if (c.over || dead) return;
-    let near = Infinity,
-      target: Foe | undefined;
+    let near = Infinity;
     let u = 360 + 221 * Math.cos(t * 0.94) - x,
       v = 452 + 155 * Math.sin(t * 0.94) - y;
     for (const f of foes) {
       const d = Math.hypot(x - f.x, y - f.y);
       if (d < near && f.age > -0.14) {
         near = d;
-        target = f;
       }
       if (d < 138) {
         u += 1.75 * (x - f.x);
         v += 1.75 * (y - f.y);
       }
     }
-    if (near < 65 && !immune) panic();
-    if (t > 45 && unlocked) {
+    if (unlocked) {
       u = gate.x - x;
       v = gate.y - y;
     }
+    if (near < 92 && !immune) panic();
     pad(0, u, v);
-    if (call && warm < 0.81) {
+    if (call) {
       const p = wells[call.options.indexOf(call.target)];
-      pad(1, p.x - x, p.y - y);
-    } else if (target) pad(1, target.x - x, target.y - y);
+      pad(0, p.x - x, p.y - y);
+    }
   }
   function draw(g: G) {
     g.fillStyle = "#090d25";
@@ -377,24 +337,18 @@ export function swarm(c: GameCtx, radio = false) {
           line(g, a, b, a + 48, b + ripple * 33 * Math.sin(d * 0.035 + ripple * 11), "#6155b766", 3);
         }
       }
-    if (signal)
-      for (let i = 0; i < 2; i++)
-        ring(
-          g,
-          wells[i].x,
-          wells[i].y,
-          strength[i] * (37 + 9 * Math.sin(t * 6)),
-          signal.options[i] === signal.target ? "#5dd9ff77" : "#ff50d877",
-        );
+    if (call)
+      for (let i = 0; i < 3; i++)
+        ring(g, wells[i].x, wells[i].y, strength[i] * (37 + 9 * Math.sin(t * 6)), "#5dd9ff77");
     for (const a of gems) oval(g, a.x, a.y, 7, 8, a.bonus ? "#ffd450" : "#49ffad");
     if (magnet > 0) ring(g, x, y, 61, "#6fffa6");
-    if (t >= 45 && unlocked) {
+    if (unlocked) {
       ring(g, gate.x, gate.y, 53, "#95ff92");
       msg(g, "↗", gate.x, gate.y, 47);
     }
     for (const f of foes) {
       const col = ["#ff557f", "#fdca48", "#ad79ff", "#8dffa8"][f.kind];
-      if (f.tag && f.age < 0) c.item(g, f.tag, signal?.mode ?? "w2p", f.x, f.y, 55);
+
       if (f.age < 0) {
         ring(g, f.x, f.y, 26, col, 1 + f.age);
         continue;
@@ -413,15 +367,8 @@ export function swarm(c: GameCtx, radio = false) {
         if (f.kind === 1) line(g, -13, -13, 13, 13, col, 5);
       }
       g.restore();
-      if (f.tag) c.item(g, f.tag, signal?.mode ?? "w2p", f.x, f.y, 42);
     }
-    if (t > 30 && !unlocked && signal) c.item(g, signal.target, signal.mode, gate.x, gate.y, 64);
-    if (call)
-      call.options.forEach((w, i) => {
-        const p = wells[i];
-        ring(g, p.x, p.y, 52, warm > 0 ? "#ffffff77" : "#5fffea", warm > 0 ? 1 - warm / 1.45 : 1);
-        c.item(g, w, call!.mode, p.x, p.y, 77, { hl: +(c.hintOn && w === call!.target) });
-      });
+
     for (const s of shots) line(g, s.x, s.y, s.x - s.vx * 0.028, s.y - s.vy * 0.028, "#7fffe3", 7);
     if (!dead) {
       if (immune) ring(g, x, y, 32, "#b7ffcd");
@@ -430,31 +377,58 @@ export function swarm(c: GameCtx, radio = false) {
       oval(g, x, y, 13, 13, "#153568");
       line(g, x, y, x + dx * 35, y + dy * 35, "#fff", 9);
     }
-    msg(g, "◆ " + Math.min(3, 1 + Math.floor(t / 15)) + "/3", 95, 171, 23);
-    msg(g, t < 45 ? Math.ceil(45 - t) + " s" : "↗ " + Math.ceil(56 - t), 360, 171, 26, "#77ffd6");
+    if (beam > 0) {
+      const p = wells[selected];
+      line(g, x, y, p.x, p.y, "#e6ffff", 16);
+      ring(g, p.x, p.y, 180 * (1 - beam / 0.45), "#fff");
+    }
+    if (call)
+      call.options.forEach((w, i) => {
+        const p = wells[i];
+        ring(g, p.x, p.y, 64, warm > 0 ? "#fafaff" : "#55ffed", warm > 0 ? 1 - warm / 3.2 : 1);
+        c.item(g, w, call!.mode, p.x, p.y, 98, { hl: +(c.hintOn && w === call!.target) });
+      });
+    msg(g, "◆ " + named + "/" + c.goal, 95, 186, 23);
+    msg(g, Math.ceil(limit - t) + " s", 360, 186, 26, "#77ffd6");
     msg(g, score + " ×" + mult, 592, 171, 23);
     slab(g, 0, 729, 720, 271, "#0e1733");
-    for (let i = 0; i < 2; i++) {
-      const u = i ? 568 : 152;
-      ring(g, u, 858, 105, i ? "#ff80b6" : "#54cbff");
-      oval(g, u + (i ? dx : mx) * 54, 858 + (i ? dy : my) * 54, 42, 42, i ? "#934978" : "#2b6494");
-      msg(g, i ? "◎" : "✥", u, 858, 44);
-    }
-    slab(g, 291, 793, 138, 133, "#392c64", 27);
-    msg(g, "◆ " + (named % 3) + "/3", 360, 754, 20);
-    msg(g, "✧ " + charges, 360, 860, 31);
+    slab(g, 294, 740, 132, 90, "#392c64", 26);
+    msg(g, "✧ " + charges, 360, 785, 31);
   }
-  onSurge(c, () => { charges+=2; panic(); });
+  onSurge(c, () => {
+    charges += 2;
+    panic();
+  });
   return {
     draw,
     update,
     solve,
     act: panic,
-    destroy() {
-      if (typeof window !== "undefined") for (const k of events) window.removeEventListener(k, pointer, true);
+    destroy: remove,
+    dir(d: "up" | "down" | "left" | "right") {
+      mx = my = 0;
+      if (c.held(d)) return;
+      x = clamp(x + (d === "left" ? -12 : d === "right" ? 12 : 0), 24, 696);
+      y = clamp(y + (d === "up" ? -12 : d === "down" ? 12 : 0), 224, 691);
+    },
+    down(p: Pt) {
+      if (p.y >= 729) panic();
+      else pad(0, p.x - x, p.y - y);
+    },
+    move(p: Pt) {
+      if (c.ptr.down) pad(0, p.x - x, p.y - y);
+    },
+    up() {
+      mx = my = 0;
     },
     dbg: () => ({
       x,
+      wells,
+      gate,
+      warm,
+      live: !!call,
+      immune,
+      targets: foes,
       y,
       dx,
       dy,

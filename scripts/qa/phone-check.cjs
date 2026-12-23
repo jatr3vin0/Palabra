@@ -44,8 +44,10 @@ function watch([id, level, src]) {
     fill = CanvasRenderingContext2D.prototype.fillText;
   let tiles;
   const tiled = id === "frases" || id === "deletrea";
+  let chipWidth;
   let own = false; // inside item(): a word's own label
   CanvasRenderingContext2D.prototype.fillText = function (t) {
+    if (own && chipWidth && this.measureText(t).width > chipWidth) W.covered.push("Text wider than cell: " + t);
     if (tiles && this.canvas.isConnected) {
       const m = this.getTransform(),
         p = m.transformPoint({ x: arguments[1], y: arguments[2] }),
@@ -152,6 +154,8 @@ function watch([id, level, src]) {
         if (n) W.cover[n] = (W.cover[n] || 0) + 1;
         if (w.emoji && mode === "w2e") W.text[w.es] = mode;
       }
+      // Compare actual glyph widths with the grid cell, independent of the card renderer.
+      chipWidth = id === "conecta" && mode !== "w2p" ? 640 / s.scene.dbg().size : undefined;
       own = true;
       try {
         const value = item.apply(this, arguments);

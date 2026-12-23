@@ -82,7 +82,7 @@ export interface GameCtx {
   extraCoins: number;
   /** End the game now (used by exams, which decide pass/fail themselves). */
   finish(win: boolean): void;
-  item(g: CanvasRenderingContext2D, w: Word, mode: Mode, x: number, y: number, size: number, o?: { hl?: number; alpha?: number; tint?: string }): void;
+  item(g: CanvasRenderingContext2D, w: Word, mode: Mode, x: number, y: number, size: number, o?: { hl?: number; alpha?: number; tint?: string; box?: number }): void;
   held(d: Dir): boolean;
   sfx(k: "good" | "bad" | "pop" | "flip" | "tick" | "win" | "jump"): void;
 }
@@ -361,7 +361,7 @@ export class Session implements GameCtx {
   held(d: Dir): boolean {
     return this.engine.held(d);
   }
-  item(g: CanvasRenderingContext2D, w: Word, mode: Mode, x: number, y: number, size: number, o?: { hl?: number; alpha?: number; tint?: string }): void {
+  item(g: CanvasRenderingContext2D, w: Word, mode: Mode, x: number, y: number, size: number, o?: { hl?: number; alpha?: number; tint?: string; box?: number }): void {
     drawItem(g, w, mode, x, y, size, o);
   }
   sfx(k: "good" | "bad" | "pop" | "flip" | "tick" | "win" | "jump"): void {

@@ -59,6 +59,23 @@ async function run(browser, id, level, fresh = false) {
         .first()
         .waitFor();
       await shot("win");
+      // The phone sampler forces a loss, so only a real win reveals this overlay.
+      const open = page.getByRole("button", { name: "Abrir", exact: true });
+      if (await open.isVisible()) {
+        assert.equal(await page.getByText(/Tap to open it|A chest!|Camp chest!/).count(), 0);
+        await open.tap();
+        await page
+          .getByText(/¡Genial!/)
+          .first()
+          .waitFor();
+        await shot("reward");
+        assert.equal(
+          await page
+            .getByText(/^(Common|Rare|Golden|A piece of armor!|Golden moment!|Ink|Card crafted|Miles)$/)
+            .count(),
+          0,
+        );
+      }
     }
     assert.deepEqual(errors, []);
   } finally {
