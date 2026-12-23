@@ -137,6 +137,11 @@ The road between stations must be **a real arcade level to beat** (≥ 2 min per
 
 **OWNER DECISION (2026-12-23), overrides the brief where they differ:** the 40 path games ("El Camino", built by a separate Codex builder; reported build `95c01c74`, code location still to be confirmed) keep their OWN 976 words. Using the 5,000-word engine is NOT a requirement and not a review criterion. Optional later, only if it is easy: keep the 976 and mix in a few engine words. Decide after seeing the code.
 
+**El Camino status (2026-12-23):** code is on branch `road-game`. `5ae52e6` is NOT approved: it lays a flashcard quiz (`recognition.ts`, 67–73 cards a game) over the action.
+The in-world choices work without it: 593 of 976 tasks have a wrong object, and touching it costs a heart. Test on game 5 with the quiz off, 10 runs each: a player who knows
+the words won 10; one who guesses lost 7, won 1, and 2 runs got stuck (test-bot limitation). The win came from refilled hearts (11 lost, still finished). Object positions never change between plays.
+383 tasks have no wrong object (game 3: 6, game 5: 3). Plan: fix games 3 and 5 only, owner plays them, then the other 38.
+
 ## 7. Games
 
 **Rule:** every game takes a LEVEL 1…10 (more rounds +2 per 2 levels, speed +6%/level, cap 1.8×), has `solve()` for bot tests, and teaches via `ctx.round()/ctx.answer()`; spoken name + how-to text is in the corpus (needs voice clips).
