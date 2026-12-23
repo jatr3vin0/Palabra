@@ -1,6 +1,6 @@
 # Games-final rebuild
 
-In order by type. Only entries marked complete have passed their release checks. Next game is Bloques. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
+In order by type. Only entries marked complete have passed their release checks. Next game is Columnas. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
 
 ## Runners
 
@@ -293,3 +293,10 @@ The expanded contract also passed 740/740 cases for the first ten games.
 - Hook. Load a picture into a deep-sea cannon and ricochet a charged bubble into the weak point that drops a whole hanging reef.
 - Drag from the picture to shoot or load two shots and aim separately. Added a cannon, ammunition indicators, a shared landing calculation and starred supports. Bank shots cut deeper. Five reef shapes lead to a descending roof and final collapse.
 - Replayed 1/5/10 by dragging then firing during reload. Contract 70/70, listening 20/20, WebKit tap and phone 10/10 each. Tap now requires a second load. Reviewed 40 captures plus 12 on a repeat after delaying the right shot for repaint.
+
+### Bloques · complete
+
+- Plays 1/5/10. Side modes compete for the opening tap. The shadow almost disappears on the skyline. Pressing down leaves the piece drifting and the word seems unrelated to the structure.
+- Hook. Drive steel shapes home with a charged pile driver and turn completed rows into spans of a rising suspension bridge.
+- Replaced side labels with symbols and outlined the landing. Drag or turn before charging. A charged slam welds the last gap in a struck row. Five foundations require three to seven spans, with a truck crossing at the finish.
+- Replayed 1/5/10 with drags and down presses. Contracts 70/70, listening 20/20, WebKit tap and phone each 10/10. Required two drops and a second load in the tap test. Reviewed 40 screenshots.
