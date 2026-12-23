@@ -1,4 +1,38 @@
-# Palabra pilot review
+# Palabra game review
+
+## Current batch
+
+The existing games-final branch advanced to pilot-fixes at c2ec4a00. The registry still contains 55 unique IDs in its previous order. The table below separates contract runs from phone and real-time work.
+
+| Game | A | B | C | D | E | Required words and choices | Reward and wrong choice | Level changes |
+|---|---|---|---|---|---|---|---|---|
+| carriles | PASS 30/30 | PASS 27/27 | PASS 9/9 | PASS 9/9 | PASS 9/9 | 8–16, three routes | Opening a route restores armor. A wrong turn breaks it and costs a life. | Branches, gaps and barricade sequences. |
+| invasores | PASS 30/30 | PASS 27/27 | PASS 9/9 | PASS 9/9 | PASS 9/9 | 8–16, three depots | A repair reloads the ship. An error destroys cover and costs a life. | Formation and firing patterns. |
+| simon | PASS 30/30 | PASS 27/27 | PASS 9/9 | PASS 9/9 | PASS 9/9 | 8–16 minimum, four pictures | Longer sequences and confetti. Wrong order costs a life and resets the sequence. | Pad geometry and moving pictures from level five. |
+| zona | PASS 30/30 | PASS 27/27 | PASS 9/9 | PASS 9/9 | PASS 9/9 | 8–16, three towers | A strike cancels reinforcements and powers an escort. A miss removes the shield and costs a life. | Ten tower routes, changing rivers, formations and three sectors ending in a guardian. |
+| aventura | PASS 30/30 | PASS 27/27 | PASS 9/9 | PASS 9/9 | PASS 9/9 | 8–10, three doors, blocks or creatures | Open a barrier and equip gear. An error costs gear and a life. | Seeded terrain, rotated gate types, changing lifts, guardian every fourth map. |
+| bloques | PASS 30/30 | PASS 27/27 | PASS 9/9 | PASS 9/9 | PASS 9/9 | 10–18, three feed rails | Place two charged pieces, earn row sweeps and clear a line. A miss breaks the charge and costs a life. | Shifted starting gaps and deeper stacks. |
+| columnas | PASS 30/30 | PASS 27/27 | PASS 9/9 | PASS 9/9 | PASS 9/9 | 10–18, three feed rails | Rotate charged gems and clear matches to sweep a column. A miss costs a life. | Different starting column profiles and chain pressure. |
+| pildoras | PASS 30/30 | PASS 27/27 | PASS 9/9 | PASS 9/9 | PASS 9/9 | 10–18, three feed rails | Charged doses remove viruses. A wrong dose costs a life. | Increasing infection counts and changing depth. |
+| gemas | PASS 30/30 | PASS 27/27 | PASS 9/9 | PASS 9/9 | PASS 9/9 | 10–18, three feed rails | Charged cascades fill the rival board. A miss costs a life. | Different gem groups and rival attack intervals. |
+| burbujas | PASS 30/30 | PASS 27/27 | PASS 9/9 | PASS 9/9 | PASS 9/9 | 12–20, three ammunition slots | Load two bank shots with alternating powers. A miss bursts the load and costs a life. | Arch, tooth and diagonal gaps, more colors and crosswinds. |
+
+Armor and first encounters apply to the costs above. Each ordinary win requires correct answers and the game's own objective. A–E use the session result and learned fixtures. Controller tests drive the actual directional and action handlers. The engine scoring, word selection, clips and registration order are unchanged.
+
+### What the checks caught
+
+- The old phone driver read a null session on the world map. It now picks the requested map and checks the actual session level. It also observes synchronous opening rounds and replacement speech handlers. Previously a game could ask its first word before the observer existed.
+- Aventura's flag was reachable without the equipment gates. The route now has solid barriers. Walking past a barrier no longer solves it. Roving enemies stay in their patrol section and the listening alcove shelters the player from heat and water. A three-picture preview shows the far choices before the camera reaches them.
+- Zona now dispatches all three relays at once. The sight arms after four seconds. Screenshots exposed the second bridge painting over the center picture and incorrect checkmarks on inactive towers. The checker samples the finished canvas and checks the tower verdict.
+- The engine's introductory waiver was being bypassed by an additional hazard charge. Mission games now grade once. A resolved word is removed from the pending radio slot. The replay button preserves the selected level.
+- The controller fixture now releases held directions before the next run. A leaked Right press could neutralize Left in the next keyboard case.
+- The four falling-piece games and Burbujas previously offered two optional bonuses. Three ammunition or feed positions now control each two-piece load. Wrong choices use a new engine round. The old four-button strip is gone. Screenshots also exposed clipped power controls, a score behind pictures, and English result glosses.
+
+### Verification still open
+
+The first iPhone-profile sweep passed 50/50 across the pilots, Zona and Aventura. Two earlier individual runs flagged missing playback on level 10. Further runs and screenshot review are in progress on the corrected build. A phone-check result screen is a forced loss for inspecting layout. It is not evidence of a win. The separate game-life.cjs runner exercises a fresh introductory miss, a learned loss, replay, halfway exit and a full win on the real animation clock. Full lifecycle coverage and the remaining 45 games are outstanding. No physical device is claimed.
+
+## Original three-game pilot review
 
 The existing games-final branch incorporates palabra-rebuild at `e17f0919`. The integration order and all 55 registry entries are intact. This report covers three games.
 
@@ -21,6 +55,6 @@ Build with `ALLOW_MISSING_VOICE=1 bash scripts/build-static.sh`. Serve dist-ques
 
 The tests measure browser behavior and speech requests. Physical phone and controller use, recorded pronunciation and subjective sound quality need human review. The build succeeded. TypeScript reported zero diagnostics under src and 22 outside src. The [voice inventory](MISSING-VOICE.md) lists the two new Simón lines and all 428 missing narrator entries. No voice clips changed.
 
-## Final run
+## Original pilot run
 
 Three consecutive runs passed 252 of 252 cases. All 198 positive cases ended with session.endWin true, including 27 full controller wins. All 54 negative cases ended with session.endWin false. The separate standard-speed runs won Simón in 29.2 seconds (10/8), Carriles in 65.7 seconds (8/8) and Invasores in 74.2 seconds (8/8). The simultaneous touch and real-time speaker checks both passed.

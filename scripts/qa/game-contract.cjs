@@ -2,9 +2,22 @@
 // Each case uses a real Session and real engine scoring. Only the frame clock
 // and the controller hardware are simulated.
 const { chromium } = require("playwright");
-const games = ["carriles", "invasores", "simon"];
+const roster = [
+  "carriles",
+  "invasores",
+  "simon",
+  "zona",
+  "aventura",
+  "bloques",
+  "columnas",
+  "pildoras",
+  "gemas",
+  "burbujas",
+];
+const games = process.argv.length > 2 ? process.argv.slice(2) : roster;
+if (require.main === module && games.some((id) => !roster.includes(id))) throw Error("Missing game driver");
 
-function play({ id, level, test, pack }) {
+async function play({ id, level, test, pack, realtime = false, replay = false, fresh = false }) {
   const q = window.__quest;
   const engine = q.engine;
   const pad = {
@@ -24,8 +37,8 @@ function play({ id, level, test, pack }) {
     engine.pollPad(1 / 60);
   }
   const dir = (d) => button({ up: 12, down: 13, left: 14, right: 15 }[d]);
-  const pool = window.packs[pack];
-  const proto = Object.getPrototypeOf(q.session());
+  const pool = window.packs?.[pack];
+  const proto = window.sessionPrototype ?? Object.getPrototypeOf(q.session());
   const round = proto.round;
   let target,
     choices = 0,
@@ -34,7 +47,7 @@ function play({ id, level, test, pack }) {
   let heard = [];
   proto.round = function (...args) {
     const r = round.apply(this, args);
-    if (this.curStage === 0 || r.options.length < 3 || !pool.includes(r.target))
+    if ((!fresh && this.curStage === 0) || r.options.length < 3 || (pool && !pool.includes(r.target)))
       throw Error("Invalid learned fixture or options");
     options = r.options;
     heard = [];
@@ -44,11 +57,17 @@ function play({ id, level, test, pack }) {
     return r;
   };
   try {
-    q.play(id, pool, undefined, level);
+    if (replay) {
+      const prev = q.session();
+      const retry = [...document.querySelectorAll("button")].find((b) => b.textContent.includes("Otra vez"));
+      if (!retry) throw Error("Missing replay");
+      retry.click();
+      if (prev === q.session()) throw Error("Replay did not restart");
+    } else if (id === "aventura") q.pickLevel(Math.floor((level - 1) / 4), (level - 1) % 4, pool);
+    else q.play(id, pool, undefined, level);
     const c = q.session(),
       scene = c.scene;
-    if (c.level !== level || c.def.id !== id || c.goal < 8)
-      throw Error("Incorrect launch");
+    if (c.level !== level || c.def.id !== id || c.goal < 8) throw Error("Incorrect launch");
     const debug = () => scene.dbg();
     const draw = () => scene.draw(engine.g);
     draw();
@@ -61,8 +80,7 @@ function play({ id, level, test, pack }) {
     const say = c.say,
       ask = c.round;
     c.say = function (text) {
-      if (id === "invasores" && (resolved || text !== this.cur.es))
-        throw Error("Stale callout " + text);
+      if (id === "invasores" && (resolved || text !== this.cur.es)) throw Error("Stale callout " + text);
       speech.push({ time: this.t, text });
       if (id === "simon") {
         const pad = options.findIndex((w) => w.es === text);
@@ -78,20 +96,28 @@ function play({ id, level, test, pack }) {
     const answer = c.answer;
     c.answer = function (...args) {
       const hp = this.lives + this.shield + this.revive;
+      const unseen = this.curStage === 0;
       resolved = true;
       answer.apply(this, args);
       if (!args[0]) {
-        if (hp <= this.lives + this.shield + this.revive)
-          throw Error("Unpenalized wrong word");
+        if (fresh && unseen) {
+          if (hp !== this.lives + this.shield + this.revive) throw Error("First meeting cost a life");
+          window.freeTry = true;
+          return;
+        }
+        if (hp <= this.lives + this.shield + this.revive) throw Error("Unpenalized wrong word");
         penalties++;
       }
     };
-    if (!controller) scene.act();
-    if (controller) {
+    const falling = ["bloques", "columnas", "gemas", "pildoras"].includes(id);
+    let plan,
+      pieceId = -1;
+    if (!controller && id !== "aventura" && id !== "burbujas" && !falling) scene.act();
+    if (controller && (id === "aventura" || id === "burbujas" || falling)) button(9);
+    else if (controller) {
       const before = JSON.stringify(debug());
       scene.update(0.25);
-      if (before !== JSON.stringify(debug()))
-        throw Error("Controller ready state missing");
+      if (before !== JSON.stringify(debug())) throw Error("Controller ready state missing");
       button(9);
       scene.update(0.3);
       if (before === JSON.stringify(debug())) throw Error("Start ignored");
@@ -101,8 +127,95 @@ function play({ id, level, test, pack }) {
     const pick = () => (wrong ? (target + 1) % choices : target);
     for (; frames < 60 * 300 && !c.over; frames++) {
       const state = debug();
-      if (frames % 120 === 0) draw();
-      if (id === "carriles") {
+      if (realtime && ((fresh && window.freeTry) || (replay && c.progress >= Math.ceil(c.goal / 2)))) {
+        return { pass: !c.over, progress: c.progress, goal: c.goal, seconds: c.t, free: window.freeTry };
+      }
+      if (!realtime && frames % 120 === 0) draw();
+      if (id === "burbujas") {
+        if (state.phase === "aim" && state.reload <= 0 && frames % 3 === 0) {
+          let turn = 0;
+          if (!state.charge) {
+            turn = (blind ? 1 : pick()) - state.rail;
+            if (!turn && state.age < 4) turn = null;
+          } else {
+            const shot = scene.solve();
+            const theta = Math.max(-2.95, Math.min(-0.19, Math.atan2(Math.min(-60, shot.y - 700), shot.x - 360)));
+            if (Math.abs(theta - state.angle) > 0.028) turn = theta - state.angle;
+          }
+          if (turn !== null) {
+            const d = turn < 0 ? "left" : turn > 0 ? "right" : "up";
+            if (controller) dir(d);
+            else scene.dir(d);
+            actions++;
+          }
+        }
+      } else if (falling) {
+        const press = (d) => {
+          actions++;
+          if (controller) dir(d);
+          else scene.dir(d);
+        };
+        if (state.phase === "place" && state.piece && !state.dropping && frames % 4 === 0) {
+          if (!state.charged) {
+            const aim = blind ? 1 : pick();
+            if (aim !== state.rail) press(aim > state.rail ? "right" : "left");
+            else if (state.age >= 4) press("down");
+          } else if (state.jam <= 0) {
+            if (pieceId !== state.pid) {
+              plan = state.plan();
+              pieceId = state.pid;
+            }
+            if (plan.rot > 0) {
+              press("up");
+              plan.rot--;
+            } else if (plan.c === state.piece.c) press("down");
+            else {
+              press(plan.c > state.piece.c ? "right" : "left");
+              if (debug().piece.c === state.piece.c) plan = debug().plan();
+            }
+          }
+        }
+      } else if (id === "aventura") {
+        const { gate, x, vx, vy, age, on, wall, edge, foe, positions, guardian, lair, attack, dodges, throwV } = state;
+        let run = 1,
+          jump = on ? wall || edge || foe : vy < 0,
+          use = false;
+        if (gate) {
+          const dx = positions[blind ? 0 : pick()] - x;
+          const error = dx - (vx * Math.abs(vx)) / 6400;
+          run = Math.abs(error) < 5 ? 0 : Math.sign(error);
+          if (on) jump = !blind && age >= 4 && Math.abs(dx) < (gate === "bichos" ? 50 : 16) && Math.abs(vx) < 100;
+        } else if (guardian && x >= lair - 260) {
+          if (on) jump = attack > 0.74 && dodges < 3;
+          use = on && x >= lair - 50 && dodges >= 3 && !throwV && frames % 8 === 0;
+        }
+        const held = [jump, use, run < 0, run > 0];
+        for (let i = 0; i < 4; i++) {
+          const d = ["up", "down", "left", "right"][i];
+          if (controller) pad.buttons[12 + i].pressed = held[i];
+          else if (held[i]) {
+            if (!engine.dpadHeld.has(d)) scene.dir(d);
+            engine.dpadHeld.add(d);
+          } else engine.dpadHeld.delete(d);
+        }
+        if (controller) engine.pollPad(1 / 60);
+        actions++;
+      } else if (id === "zona") {
+        const { plane, dest, signal, relays, drift, guard, scroll, cycle } = state;
+        const tower = signal && relays[blind ? 1 : pick()];
+        const aim = tower ? tower.x - drift : 360;
+        if (Math.abs(plane.x - aim) > 32 && Math.abs(dest.x - plane.x) < 6) {
+          const d = aim > plane.x ? "right" : "left";
+          if (controller) dir(d);
+          else scene.dir(d);
+          actions++;
+        }
+        if ((tower && state.armed && Math.abs(plane.x - aim) < 39) || (guard && scroll > 1930 && cycle >= 1.2)) {
+          if (controller) button(0);
+          else scene.act();
+          actions++;
+        }
+      } else if (id === "carriles") {
         const event = state.event;
         if (event?.kind === "turn") {
           const lane = blind ? 0 : pick() - 1;
@@ -114,8 +227,7 @@ function play({ id, level, test, pack }) {
           }
         } else if (controller && event) {
           if (event.kind === "gap" || event.kind === "coin") {
-            if (state.aim !== event.lane)
-              dir(event.lane > state.aim ? "right" : "left");
+            if (state.aim !== event.lane) dir(event.lane > state.aim ? "right" : "left");
           } else if (event.z - state.z < 37 && !state.jump && !state.slide)
             dir(event.kind === "branch" ? "down" : "up");
           actions++;
@@ -123,14 +235,9 @@ function play({ id, level, test, pack }) {
       } else if (id === "invasores") {
         if (state.loading) {
           // Keep firing and weaving between the depots when ignoring calls.
-          const aim = blind
-            ? 245 + 24 * Math.sin(frames / 23)
-            : 133 + 227 * pick();
+          const aim = blind ? 245 + 24 * Math.sin(frames / 23) : 133 + 227 * pick();
           if (controller) {
-            if (
-              Math.abs(aim - state.x) > 32 &&
-              Math.abs(state.aim - state.x) < 5
-            )
+            if (Math.abs(aim - state.x) > 32 && Math.abs(state.aim - state.x) < 5)
               dir(aim > state.x ? "right" : "left");
             button(0);
           } else {
@@ -146,32 +253,23 @@ function play({ id, level, test, pack }) {
           for (const drone of state.fleet) {
             const travel = (state.pace * (832 - drone.y)) / 1120;
             const edge = state.dx > 0 ? 673 - right : left - 47;
-            const u =
-              drone.x + state.dx * (travel > edge ? 2 * edge - travel : travel);
-            const distance =
-              Math.abs(state.x - u) - drone.row * 166 + drone.col * 14;
+            const u = drone.x + state.dx * (travel > edge ? 2 * edge - travel : travel);
+            const distance = Math.abs(state.x - u) - drone.row * 166 + drone.col * 14;
             if (distance < cost) {
               aim = u;
               cost = distance;
             }
           }
-          const threat = state.rain.find(
-            (p) => p.y > 744 && p.y < 916 && Math.abs(p.x - state.x) < 75,
-          );
-          if (threat && !state.shield)
-            aim = threat.x + (threat.x < 360 ? 98 : -98);
-          if (Math.abs(aim - state.x) > 26 && Math.abs(state.x - state.aim) < 5)
-            dir(aim > state.x ? "right" : "left");
+          const threat = state.rain.find((p) => p.y > 744 && p.y < 916 && Math.abs(p.x - state.x) < 75);
+          if (threat && !state.shield) aim = threat.x + (threat.x < 360 ? 98 : -98);
+          if (Math.abs(aim - state.x) > 26 && Math.abs(state.x - state.aim) < 5) dir(aim > state.x ? "right" : "left");
           if (Math.abs(aim - state.x) <= 26) button(0);
           actions++;
         } else if (controller) button(0);
         else scene.solve();
       } else if (state.phase === "echo") {
         if (frames % 20 === 0) {
-          if (
-            heard.length !== state.seq.length ||
-            heard.some((pad, i) => pad !== state.seq[i])
-          )
+          if (heard.length !== state.seq.length || heard.some((pad, i) => pad !== state.seq[i]))
             throw Error("Spoken sequence disagrees with the board");
           const padIndex = blind ? 0 : (heard[state.index] + Number(wrong)) % 4;
           const d = ["up", "left", "right", "down"][padIndex];
@@ -180,17 +278,20 @@ function play({ id, level, test, pack }) {
           actions++;
         }
       }
-      c.tick(1 / 60);
-      scene.update(1 / 60);
-      c.fx.update(1 / 60);
+      if (id === "zona" && resolved) {
+        const towers = debug().relays;
+        if (towers.length && towers.some(a=>a.off) && towers.filter(a=>a.verdict==="✓").length!==1)
+          throw Error("Ambiguous tower verdict");
+      }
+      if (realtime) await new Promise(requestAnimationFrame);
+      else {
+        c.tick(1 / 60);
+        scene.update(1 / 60);
+        c.fx.update(1 / 60);
+      }
     }
     if (id === "invasores" && blind) {
-      if (
-        speech.length < 2 ||
-        speech.some(
-          (s, i) => i && Math.abs(s.time - speech[i - 1].time - 6) > 0.05,
-        )
-      )
+      if (speech.length < 2 || speech.some((s, i) => i && Math.abs(s.time - speech[i - 1].time - 6) > 0.05))
         throw Error("Expected unanswered reminders every six seconds");
     }
     const win = c.endWin === true;
@@ -200,11 +301,7 @@ function play({ id, level, test, pack }) {
         ? !win && rounds > 0 && frames > 0
         : wrong
           ? !win && c.over && penalties > 0 && c.progress === 0
-          : win &&
-            c.over &&
-            c.progress >= c.goal &&
-            c.progress === c.correct &&
-            c.wrong === 0;
+          : win && c.over && c.progress >= c.goal && c.progress === c.correct && c.wrong === 0;
     return {
       pass,
       win,
@@ -214,68 +311,67 @@ function play({ id, level, test, pack }) {
       wrong: c.wrong,
       penalties,
       rounds,
-      seconds: Math.round(frames / 60),
+      seconds: Math.round(realtime ? c.t : frames / 60),
       ...(!pass && { state: debug() }),
     };
   } finally {
+    engine.dpadHeld.clear();
+    for (const b of pad.buttons) b.pressed = false;
+    engine.pollPad(1 / 60);
     proto.round = round;
   }
 }
 
-(async () => {
-  const browser = await chromium.launch();
-  try {
-    const page = await browser.newPage({
-      viewport: { width: 430, height: 900 },
-    });
-    const errors = [];
-    page.on("pageerror", (err) => errors.push(err.message));
-    await page.goto(process.env.QUEST_URL || "http://127.0.0.1:8123/");
-    await page.waitForFunction(() => window.__quest);
-    await page.evaluate(() => {
-      const q = window.__quest;
-      if (q.games.length !== 55 || new Set(q.games).size !== 55)
-        throw Error("Roster mismatch");
-      Object.assign(q.save(), { gender: "boy", stage: 2, muted: true });
-      q.closeAll();
-      q.play("carriles");
-      cancelAnimationFrame(q.engine.raf);
-      q.unlockAll();
-      const bank = q.session().pool();
-      const letters = (w) => Array.from(w.es.replace(/[^\p{L}]/gu, "")).length;
-      window.packs = {
-        normal: bank.slice(0, 100),
-        long: bank
-          .filter((w) => letters(w) >= 16 && w.es.length <= 22)
-          .slice(0, 25),
-        short: bank.filter((w) => letters(w) <= 2).slice(0, 25),
-        text: bank.filter((w) => !w.emoji).slice(0, 25),
-      };
-      for (const pool of Object.values(window.packs))
-        if (pool.length < 5) throw Error("Undersized fixture");
-    });
-    const cases = [];
-    for (const id of games) {
-      for (let level = 1; level <= 10; level++) {
-        cases.push({ id, level, test: "A", pack: "normal" });
-        if ([1, 5, 10].includes(level)) {
-          for (const pack of ["long", "short", "text"])
-            cases.push({ id, level, test: "B", pack });
-          for (const test of ["C", "D", "E"])
-            cases.push({ id, level, test, pack: "normal" });
+module.exports = { play, roster };
+if (require.main === module)
+  (async () => {
+    const browser = await chromium.launch();
+    try {
+      const page = await browser.newPage({
+        viewport: { width: 430, height: 900 },
+      });
+      const errors = [];
+      page.on("pageerror", (err) => errors.push(err.message));
+      await page.goto(process.env.QUEST_URL || "http://127.0.0.1:8123/");
+      await page.waitForFunction(() => window.__quest);
+      await page.evaluate(() => {
+        const q = window.__quest;
+        if (q.games.length !== 55 || new Set(q.games).size !== 55) throw Error("Roster mismatch");
+        Object.assign(q.save(), { gender: "boy", stage: 2, muted: true });
+        q.closeAll();
+        q.play("carriles");
+        cancelAnimationFrame(q.engine.raf);
+        q.unlockAll();
+        const bank = q.session().pool();
+        const letters = (w) => Array.from(w.es.replace(/[^\p{L}]/gu, "")).length;
+        window.packs = {
+          normal: bank.slice(0, 100),
+          long: bank.filter((w) => letters(w) >= 16 && w.es.length <= 22).slice(0, 25),
+          short: bank.filter((w) => letters(w) <= 2).slice(0, 25),
+          text: bank.filter((w) => !w.emoji).slice(0, 25),
+        };
+        for (const pool of Object.values(window.packs)) if (pool.length < 5) throw Error("Undersized fixture");
+      });
+      const cases = [];
+      for (const id of games) {
+        for (let level = 1; level <= 10; level++) {
+          cases.push({ id, level, test: "A", pack: "normal" });
+          if ([1, 5, 10].includes(level)) {
+            for (const pack of ["long", "short", "text"]) cases.push({ id, level, test: "B", pack });
+            for (const test of ["C", "D", "E"]) cases.push({ id, level, test, pack: "normal" });
+          }
         }
       }
+      for (const spec of cases) {
+        const result = await page.evaluate(play, spec);
+        console.log(JSON.stringify({ ...spec, ...result }));
+        if (!result.pass) process.exitCode = 1;
+      }
+      if (errors.length) throw Error(errors.join("\n"));
+    } finally {
+      await browser.close();
     }
-    for (const spec of cases) {
-      const result = await page.evaluate(play, spec);
-      console.log(JSON.stringify({ ...spec, ...result }));
-      if (!result.pass) process.exitCode = 1;
-    }
-    if (errors.length) throw Error(errors.join("\n"));
-  } finally {
-    await browser.close();
-  }
-})().catch((error) => {
-  console.error(error);
-  process.exitCode = 1;
-});
+  })().catch((error) => {
+    console.error(error);
+    process.exitCode = 1;
+  });
