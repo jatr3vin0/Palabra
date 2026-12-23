@@ -1,3 +1,4 @@
+import {studyScreen,recognition,studyDeck} from './recognition.ts'
 import {burst,clearBursts,paintBursts,pathCall,shortStage} from './feedback.ts'
 declare function costume(...args:any[]):void
 import {trailRace,pilgrims} from './engagement.ts'
@@ -190,14 +191,7 @@ function callout(text:string,urgent=false){
  speak(text,false,urgent?3:2)
  return true
 }
-function targetVoice(){
- if(sideMode&&course.id<=39){
-  const cue=pathCall(game,true,course.id).split(' · ').filter(x=>!['Sube','Baja','Acción','Mantén Acción','Espera'].includes(x)).slice(1)[0]||game.task()[0]
-  return cue.toLowerCase().includes(game.task()[0])?cue:game.task()[0]+'. '+cue
- }
- const word=game.task()[0],call=pathCall(game,sideMode,course.id).replace(/^[^·]+ · /,'').trim()
- return call.toLowerCase().includes(word.toLowerCase())?call:word+'. '+call
-}
+function targetVoice(){return game.task()[0]}
 function narrate(es:string){
  readingTime(es)
  if(!active)return
@@ -296,7 +290,7 @@ function sound(n:number){
  a.type='sine';a.frequency.value=n;a.frequency.exponentialRampToValueAtTime(n*1.4,t+.115);v.gain.value=.052;v.gain.exponentialRampToValueAtTime(.001,t+.17);a.connect(v).connect(audio.destination);a.start();a.stop(t+.18)
 }
 const ribbon=el('raceBar')
-const board=el('standings'),pass=el('passWord')
+const board=el('standings')
 let storeA:Storage|undefined,who=0,nextMix=false,race:ReturnType<typeof trailRace>|undefined,owner:any,atWord=0
 try{storeA=localStorage;who=Number(storeA.getItem('camino-pilgrim'))||0}catch{}
 function choice(){
@@ -326,7 +320,7 @@ let walletOwner:any,lastLives=-1,lifeSlots=0,lifeMessageUntil=0,heartsKey=''
 function paintWallet(wallet:Wallet,capacity:number){
  const lives=Math.max(0,wallet.lives)
  if(walletOwner!==game){walletOwner=game;lastLives=lives;lifeSlots=capacity;lifeMessageUntil=0}
- lifeSlots=Math.min(7,Math.max(lifeSlots,lives))
+ lifeSlots=Math.min(5,Math.max(lifeSlots,lives))
  const slots=lifeSlots
  if(active&&lives!==lastLives){
   const change=lives-lastLives
@@ -371,7 +365,7 @@ function shadowTrail(c:CanvasRenderingContext2D,width:number,height:number){
  const {s,rival}=race,body=game.s
  const at=body.marker
  const gap=race.progress(body.n)*count-body.n
- if(!bonus&&at&&game.goal()&&at.x>0&&at.x<width&&at.y>0&&at.y<height){
+ if(body.trace&&!bonus&&at&&game.goal()&&at.x>0&&at.x<width&&at.y>0&&at.y<height){
   c.save()
   const hot=.5+.5*Math.cos(s.time*6)
   c.lineWidth=1.5+hot;c.strokeStyle='rgba(255,237,131,'+(.48+hot*.5)+')'
@@ -407,7 +401,7 @@ function startRace(){
  nextMix=false
 }
 function showRace(win:boolean){
- pass.hidden=ribbon.hidden=true;board.replaceChildren()
+ ribbon.hidden=true;board.replaceChildren()
  if(!race||owner!==game)return
  const {s,rows,lead,rank}=race,r=s.record
  function line(t:string,c=''){
@@ -461,7 +455,6 @@ function signalRace(kind:string,value:any){
   race.miss(gap)
  }
 }
-pass.onclick=()=>{if(active&&!bonus&&!viewing&&game.s.engaged&&race&&race.s.time-atWord>=6){pass.hidden=true;game.bypass()}}
 function beatInput(k:string){if(active&&race&&!viewing&&!game.s.done)race.hit(k,game.s)}
 function paintMoment(c:CanvasRenderingContext2D,s:ReturnType<typeof trailRace>['s'],width:number,height:number){
  const t=16-s.event,n=course.id,draw=ink(c).draw
@@ -482,10 +475,6 @@ function paintMoment(c:CanvasRenderingContext2D,s:ReturnType<typeof trailRace>['
  c.fillText(s.pattern.slice(s.step).split('').map(k=>k==='J'?'↑':'●').join(' ')+'  ·  '+prize+'  '+Math.ceil(s.event)+'s',width/2,23,190)
  c.restore()
 }
-function updatePassControl(){
- pass.hidden=!!(!active||!race||owner!==game||viewing||bonus||!game.s.engaged||game.s.well||!game.goal()||race.s.time-atWord<6||race.s.event)
-}
-
 function crashSound(heavy:boolean){
  if(!audio||mute)return
  const start=audio.currentTime,osc=audio.createOscillator(),vol=audio.createGain()
@@ -683,6 +672,7 @@ function releaseDown(key:string){
  }
 }
 function openMenu(win=false){
+ studying?.hide()
  showRace(win)
  active=false;clearPresses();el("go").hidden=el("feed").hidden=el("detour").hidden=true;panel.hidden=false;panel.scrollTop=0;el('pad').hidden=true;header.hidden=true;
  stopVoice();voiceNeedsGesture=false;const s=game.s;
@@ -700,7 +690,8 @@ function openMenu(win=false){
  el('start').textContent=win?'Otra vez':'Resume · Seguir'
 }
 el('start').onclick=()=>{
- if(!viewing&&!seenHelp&&!workshop){launchAfterHelp=true;helpStep=0;lesson();return}
+ panel.classList.remove('launch')
+
  if(viewing&&game.s.done&&!reviewRun)viewing=false
  if(!audio&&window.AudioContext)audio=new AudioContext();
  void audio?.resume();if(game.s.done){game=newGame();reviewRun=viewing=false;bonus=null;restartStage=null}
@@ -715,7 +706,7 @@ el('start').onclick=()=>{
   game.reveal()
   if(!viewing)enterRoad()
  }
- if(!viewing&&!fresh)speak(currentCue(),false,2)
+ if(!studyingWord()&&!viewing&&!fresh)speak(currentCue(),false,2)
 };
 el('retry').onclick=()=>{
  if(bonus&&'renderStage' in bonus&&restartStage)restartStage()
@@ -724,8 +715,9 @@ el('retry').onclick=()=>{
 };
 el('pause').onclick=()=>{if(active&&!ending)openMenu()};
 el('audio').onclick=()=>{mute=!mute;setCaption('audio',mute?'×':'♪');el('audio').setAttribute('aria-pressed',String(!mute));if(mute)stopVoice();else{void audio?.resume();speak(currentCue(),false,3)}};
-el('voice').onclick=explain;
+el('voice').onclick=()=>speak(currentCue(),true,3);
 window.onkeydown=e=>{
+ if(studying?.open)return
  if(!el('help').hidden){if(e.code==='Escape')closeHelp();else if(e.code==='Enter'){e.preventDefault();el('nextHelp').click()}return}
  if(e.repeat||!el('atlas').hidden)return;
  if(ending)return; if(e.key==='Escape'){if(active&&!ending)openMenu();else el('start').click();return}
@@ -814,8 +806,19 @@ function setCaption(id:string,value:string){
  const element=el(id)
  if(element.textContent!==value)element.textContent=value
 }
+let studying:ReturnType<typeof studyScreen>|undefined,studyOwner:any
+function studyingWord(){
+ if(!active||viewing||bonus||game.s.done)return false
+ if(studyOwner!==game){
+  studying?.hide();studyOwner=game
+  const model=recognition(game,studyDeck(course,meanings),emit)
+  studying=studyScreen(model,es=>speak(es,false,3),()=>{clearPresses();acc=0})
+ }
+ return studying!.blocking()
+}
 function frame(ms:number){
  if(document.hidden){prev=ms;requestAnimationFrame(frame);return}
+ if(studyingWord()){prev=ms;requestAnimationFrame(frame);return}
  if(active&&race){
   bankChanges()
   const before=race.s.event
@@ -856,7 +859,9 @@ function frame(ms:number){
    pos.waitFuse=true;bonus.step(1/120,0,held);pos.waitFuse=false
   }
   acc-=1/120
+  if(studyingWord())break
  }
+ if(studying?.open){requestAnimationFrame(frame);return}
  if(dashboard){el("manual").hidden=!active||!viewing;for(const id of ["bot","strong","plain"])(el(id) as HTMLButtonElement).disabled=!!s.reported.length&&!s.done}
  if(active&&!bonus&&!viewing&&!ending)enterRoad();
 
@@ -906,7 +911,7 @@ function frame(ms:number){
  el('hint').hidden=!!bonus||!s.hints;
  setCaption('hint','?');
  paintWallet(balance(),s.stats.lives)
- updatePassControl()
+
  const top=active?Math.ceil(header.getBoundingClientRect().bottom)+3:0
  const space=Math.max(90,h-top)
  const anim:any=controls().s
@@ -1022,3 +1027,6 @@ if(selected.has('reto')&&!workshop){if(!manualRoad)el('gestures').textContent=gu
 if(workshop){el('jumpIn').hidden=true;document.querySelector('h1')!.textContent='Práctica · El taller';el('start').textContent='Practicar';el('copy').textContent='Cinco encargos del taller. La práctica no cambia tus estrellas.'}
 
 choice()
+
+el('start').textContent='▶ Play'
+el('settings').onclick=()=>panel.classList.remove('launch')

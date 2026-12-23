@@ -1,6 +1,6 @@
 import {pathHeartPrize} from './heart-prizes.ts'
 import {impression,type Echo} from './effects.ts'
-import {equipment,resolveHeartHit,wrongAnswer,tickGear,settleCoins,useHint,type ArmorInput} from './armor.ts';
+import {limitHearts,equipment,resolveHeartHit,wrongAnswer,tickGear,settleCoins,useHint,type ArmorInput} from './armor.ts';
 import {clamp} from './route.ts';
 export type Point=[number,number,string,string,number?];
 export type Prop=[number,number,string,number?];
@@ -12,6 +12,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   coins:0,pickedCoins:0,shards:0,deaths:0,done:false,carry:'',delay:0,fx:0,notice:'',note:0,reported:[] as (boolean|null)[],
   pushed:0,charge:0,chaser:-1,mirror:0,lit:false,hatch:false,light:0,throwX:0,throwY:0,projectile:'',safe:[0,0],checkpoint:[0,0],fall:0,
   awning:false,race:0,echo:0,ladder:0,stun:0,hold:0,stars:0,awarded:0,spent:0};
+ limitHearts(s,send)
  const shortcuts=[[24,0,1,49,0],[49,0,2,34,4],[34,4,4,24,0],[39,8,8,39,4],[24,4,16,57,0]];
  const zone=()=>course.sections[s.room],task=()=>zone().words[s.index];
  const goals=()=>task()[3].filter(p=>p[3]!=='wrong'&&p[3]!=='falseBlock'&&p[3]!=='other');
@@ -62,7 +63,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
  load();
  function flash(t:string){s.note=1.45;s.notice=t}
  function coin(n:number){
-  if(Math.floor(s.coins/30)<Math.floor((s.coins+n)/30)){s.lives++;flash('Una vida más')}
+  if(Math.floor(s.coins/30)<Math.floor((s.coins+n)/30)){const full=s.lives===5;s.lives++;if(!full)flash('Una vida más')}
   s.coins+=n;send('coin')
  }
  const contactHits=new Set<string>()

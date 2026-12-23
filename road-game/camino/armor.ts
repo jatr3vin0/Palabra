@@ -15,7 +15,7 @@ export function roadBonuses(input:ArmorInput={}):Readonly<RoadHelp>{
  const sword=Math.floor(range(pieces.swordTier,0,8));
  const hints=1+Math.floor(range(pieces.beltHints,0,5))+(sword>=7?2:sword>=4?1:0);
  return Object.freeze({
-  lives:Math.floor(range(help.lives,1,7,3+Math.floor(range(pieces.breastplateHearts,0,4)))),
+  lives:Math.floor(range(help.lives,1,5,3+Math.floor(range(pieces.breastplateHearts,0,2)))),
   hints:Math.floor(range(help.hints,0,8,hints)),
   shield:Math.floor(range(help.shield??pieces.shieldSaves,0,5)),
   revive:Math.floor(range(help.revive??pieces.helmetRescues,0,3)),
@@ -70,4 +70,17 @@ export function tickGear(s:Gear,dt:number){
 }
 export function settleCoins(s:Gear&{coins:number,spent?:number}){
  return s.settled??=Math.floor(Math.max(0,s.coins-(s.spent??0))*s.stats.coinBonus)
+}
+
+// Install on the final wallet (spreading equipment would discard accessors).
+export function limitHearts(s:{lives:number,coins:number},emit:(event:string,value?:any)=>void){
+ let hearts=Math.min(5,s.lives)
+ Object.defineProperty(s,'lives',{enumerable:true,get:()=>hearts,set(value:number){
+  hearts=Math.max(0,Math.min(5,value))
+  if(value>5){
+   const gold=5*(value-5)
+   s.coins+=gold
+   emit('burst','♥ → +'+gold+' monedas')
+  }
+ }})
 }
