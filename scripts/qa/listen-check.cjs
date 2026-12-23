@@ -1,0 +1,161 @@
+// Replay a first encounter on a 60 Hz clock. Never call solve or read scene state.
+// Check idle survival and taps at the positions actually painted on screen.
+const { play } = require("./game-contract.cjs");
+const { chromium, devices } = require("playwright");
+async function probe({ id, level, late, arrival }) {
+  const q = __quest,
+    engine = q.engine;
+  if (!arrival) {
+    q.closeAll();
+    q.save().gender = "boy";
+    q.unlockAll();
+  }
+  const answers = [],
+    marks = new Map();
+  let target,
+    round,
+    damage = 0,
+    start = -1;
+  let session = engine.session;
+  Object.defineProperty(engine, "session", {
+    configurable: true,
+    get: () => session,
+    set(s) {
+      session = s;
+      if (!s) return;
+      const { round: ask, item, answer, hurt } = s;
+      s.round = function (...args) {
+        round = ask.apply(s, args);
+        target = round.target;
+        marks.clear();
+        return round;
+      };
+      s.item = function (g, w, m, x, y, ...args) {
+        item.call(s, g, w, m, x, y, ...args);
+        if (!g.canvas.isConnected || !round) return;
+        if (arrival && w.id === arrival) target = w;
+        if (!arrival && !round.options.includes(w)) return;
+        const t = g.getTransform();
+        marks.set(w, {
+          x: ((t.a * x + t.c * y + t.e) * 720) / g.canvas.width,
+          y: ((t.b * x + t.d * y + t.f) * 1000) / g.canvas.height,
+        });
+      };
+      s.answer = function (ok, ...args) {
+        answers.push(ok);
+        answer.call(s, ok, ...args);
+      };
+      s.hurt = function (...args) {
+        if (start >= 0) {
+          damage++;
+          if (!tap) waitingDamage++;
+        }
+        hurt.apply(s, args);
+      };
+    },
+  });
+  if (arrival) {
+    engine.session = session;
+    round = { options: [] };
+  } else if (id === "aventura") q.pickLevel(Math.floor((level - 1) / 4), (level - 1) % 4);
+  else q.play(id, undefined, undefined, level);
+  // Remove the launch observer before any later session. In particular a
+  // previous arrival must never rewrite the engine's target on a new board.
+  Object.defineProperty(engine, "session", { configurable: true, writable: true, value: session });
+  const s = q.session(),
+    scene = s.scene,
+    g = engine.g;
+  const draw = () => {
+    marks.clear();
+    g.setTransform(engine.scale * engine.dpr, 0, 0, engine.scale * engine.dpr, 0, 0);
+    scene.draw(g);
+  };
+  draw();
+  let waitingDamage = 0,
+    seen = 0,
+    tap = false,
+    life = s.lives,
+    eligible = false;
+  const board = [
+    "parejas",
+    "conecta",
+    "simon",
+    "bandejas",
+    "frases",
+    "deletrea",
+    "ahorcado",
+    "adivina",
+    "crucigrama",
+  ].includes(id);
+  for (let frame = 0; frame < 60 * 35 && !s.over; frame++) {
+    s.tick(1 / 60);
+    scene.update(1 / 60);
+    s.fx.update(1 / 60);
+    if (frame % 6 === 0) {
+      draw();
+      const pos = marks.get(target);
+      if (
+        start < 0 &&
+        ((board && frame >= 240) ||
+          (pos && marks.size >= 3 && pos.y > 140 && pos.y < 985 && (id !== "simon" || frame >= 240)))
+      ) {
+        start = frame;
+        life = s.lives;
+      }
+      if (start >= 0 && !tap) {
+        seen++;
+        if (answers.length || s.lives < life) break;
+        if (frame - start >= (late ? 720 : 6)) {
+          if (board) break;
+          eligible = true;
+          if (pos) {
+            scene.down?.(pos);
+            scene.up?.(pos);
+            tap = true;
+          }
+        }
+      }
+      if (answers.length || (frame - start >= (late ? 1920 : 1200) && start >= 0)) break;
+      if (frame === 300 && start < 0) {
+        if (id === "buscaminas" || id === "serpiente" || id === "vuelo" || id === "ladrillos") scene.act?.();
+        if (id === "escalada" || id === "aventura") scene.dir?.("right");
+      }
+    }
+  }
+  const covered = start >= 0;
+  const pass =
+    covered && !waitingDamage && !answers.includes(false) && (board ? s.lives >= life : tap && answers.includes(true));
+  return { id, level, late, seen, tap, eligible, answers, damage, waitingDamage, hp: s.lives - life, pass };
+}
+(async () => {
+  const browser = await chromium.launch();
+  try {
+    const p = await browser.newPage({ ...devices["iPhone 14 Pro"], deviceScaleFactor: 1 });
+    await p.goto(process.env.QUEST_URL || "http://127.0.0.1:8123/");
+    await p.waitForFunction(() => !!window.__quest, null, { polling: 100, timeout: 45000 });
+    const ids = process.argv.length > 2 ? process.argv.slice(2) : await p.evaluate(() => __quest.games);
+    for (const id of ids)
+      for (const level of (process.env.LEVELS || "1").split(",").map(Number))
+        for (const late of [true, false]) {
+          let arrival;
+          if (["escalada", "vuelo", "aventura", "defensor"].includes(id)) {
+            await p.evaluate(() => {
+              const q = __quest;
+              q.closeAll();
+              q.save().gender = "boy";
+              q.play("carriles");
+              q.unlockAll();
+              window.packs = { normal: q.session().pool().slice(0, 100) };
+            });
+            const route = await p.evaluate(play, { id, level, test: "approach", pack: "normal" });
+            if (!route?.target) throw Error("No initial call for " + id);
+            arrival = route.target;
+          }
+          const result = await p.evaluate(probe, { id, level, late, arrival });
+          console.log(JSON.stringify(result));
+          if (!result.pass) process.exitCode = 1;
+        }
+  } finally {
+    await browser.close();
+  }
+})();

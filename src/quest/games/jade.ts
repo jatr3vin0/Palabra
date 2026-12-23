@@ -1,3 +1,4 @@
+import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
@@ -317,7 +318,7 @@ export function jade(c: GameCtx, runes = false) {
     if (c.over) return;
     dt *= c.speed;
     if (read > 0) {
-      read = Math.max(0, read - dt);
+      read = reading(c, read - dt);
       return;
     }
     age += dt;
@@ -557,8 +558,15 @@ export function jade(c: GameCtx, runes = false) {
         tiles[at].links.find((i) => i >= 0)!;
     return tiles[at].links.indexOf(dest);
   }
+  navigate(c, (word) => {
+    const i = spell?.options.indexOf(word) ?? -1;
+    if (i >= 0) travelTo(marks[i]);
+  });
   function pilot() {
-    const i = plan(spell ? marks[spell.options.indexOf(spell.target)] : -1);
+    travelTo(spell ? marks[spell.options.indexOf(spell.target)] : -1);
+  }
+  function travelTo(goal: number) {
+    const i = plan(goal);
     if (i === 4) cast();
     else if (i != null && i >= 0) move(i);
   }

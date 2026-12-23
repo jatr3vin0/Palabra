@@ -1,3 +1,4 @@
+import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
@@ -251,7 +252,7 @@ export function frost(c: GameCtx, radio = false) {
     if (c.over) return;
     dt *= c.speed;
     if (read > 0) {
-      read = Math.max(0, read - dt);
+      read = reading(c, read - dt);
       return;
     }
     clock += dt;
@@ -447,13 +448,21 @@ export function frost(c: GameCtx, radio = false) {
       dy = t.ice.y - hero.y;
     const fire = Math.abs(dy) < 43 && Math.abs(dx) < 322 && throwTime <= 0;
     return {
-      dx: Math.abs(dx) > 36 || fire ? (dx < 0 ? -1 : 1) : 0,
+      // Throw from range. Close for the kick only when the foe is frozen.
+      dx: Math.abs(dx) > (t.snow >= t.max || Math.abs(dy) > 43 ? 36 : 136) || fire ? (dx < 0 ? -1 : 1) : 0,
       dy: ground > 0 && Math.abs(dy) > 62 ? Math.sign(dy) : 0,
       fire,
     };
   }
+  navigate(c, (word) => {
+    const i = supply?.options.indexOf(word) ?? -1;
+    if (i >= 0) travelTo(i);
+  });
   function pilot() {
-    const p = plan(supply ? supply.options.indexOf(supply.target) : 0);
+    travelTo(supply ? supply.options.indexOf(supply.target) : 0);
+  }
+  function travelTo(goal: number) {
+    const p = plan(goal);
     walking = 0;
     if (p?.dx) steer(p.dx < 0 ? "left" : "right");
     if (p?.dy) steer(p.dy < 0 ? "up" : "down");

@@ -1,4 +1,5 @@
 // CONTRACT fixed: [] swappable: [three energy wells]
+import { navigate, chosen } from "./listening";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import type { GameCtx, GameDef, Pt, Round } from "../engine";
@@ -154,6 +155,7 @@ export function swarm(c: GameCtx, radio = false) {
     if (!radio) return;
     if (!call && t >= next && c.progress < c.goal) {
       call = c.round(3);
+      shots.length = 0;
       warm = 3.2;
       for (let i = 0; i < 3; i++)
         wells[i].y = 453 + 145 * Math.sin(level * 1.4 + i * 2.09 + named * (level >= 4 ? 0.96 : 0.42));
@@ -161,13 +163,16 @@ export function swarm(c: GameCtx, radio = false) {
     if (!call) return;
     warm -= dt;
     if (warm > 0) return;
-    const i = wells.findIndex((w) => Math.hypot(w.x - x, w.y - y) < 81);
+    const i = wells.findIndex(
+      (w, k) => (!chosen(c) || call!.options[k] === chosen(c)) && Math.hypot(w.x - x, w.y - y) < 81,
+    );
     if (i >= 0) {
       const u = wells[i];
       const ok = call.target === call.options[i];
       selected = i;
       beam = 0.45;
       c.answer(ok, u.x, u.y);
+      mx = my = 0;
       call = undefined;
       next = t + 1.22;
       if (ok) {
@@ -240,6 +245,21 @@ export function swarm(c: GameCtx, radio = false) {
     for (const s of shots) {
       s.x += s.vx * dt;
       s.y += s.vy * dt;
+      // A well absorbs incoming fire. The discharge hits nearby drones,
+      // never the picture or the learner's score.
+      if (call)
+        for (const p of wells) {
+          if (Math.hypot(p.x - s.x, p.y - s.y) > 68) continue;
+          s.x = -200;
+          ripple = 0.32;
+          rx = p.x;
+          ry = p.y;
+          for (const f of foes)
+            if (f.hp > 0 && f.age >= 0 && Math.hypot(f.x - p.x, f.y - p.y) < 112) {
+              if (--f.hp === 0) c.fx.burst(f.x, f.y, "#ff71dc", 7);
+            }
+          break;
+        }
     }
     for (const f of foes) {
       f.age += dt;
@@ -323,6 +343,16 @@ export function swarm(c: GameCtx, radio = false) {
       pad(0, p.x - x, p.y - y);
     }
   }
+  navigate(c, (word) => {
+    const i = call?.options.indexOf(word) ?? -1;
+    if (i < 0) return;
+    immune = Math.max(immune, 0.25);
+    const dx = wells[i].x - x,
+      dy = wells[i].y - y;
+    const d = Math.hypot(dx, dy);
+    mx = d > 8 ? dx / d : 0;
+    my = d > 8 ? dy / d : 0;
+  });
   function draw(g: G) {
     g.fillStyle = "#090d25";
     g.fillRect(0, 0, 720, 1000);

@@ -1,3 +1,4 @@
+import { navigate, reading, chosen } from "./listening";
 import { setPiece } from "./scenery";
 import { mission, onSurge, tier } from "./review";
 import { runner, oval, line, slab, ring } from "./field";
@@ -76,11 +77,16 @@ export const barriles: GameDef = mission({
     };
     const nearUp = () => P.L < 4 && Math.abs(P.x - LAD[P.L]) < 30;
     const nearDown = () => P.L > 0 && Math.abs(P.x - LAD[P.L - 1]) < 30;
+    navigate(ctx, (word) => {
+      const q = prizes.find((o) => o.w === word && !o.got);
+      if (q && q.L === P.L && !P.climbing && Math.abs(P.x - q.x) < 80)
+        (ctx as import("../engine").Session).scene.down?.({ x: q.x, y: 960 });
+    });
     return {
       update(dt) {
         if (ctx.over) return;
         if (read > 0) {
-          read = Math.max(0, read - dt);
+          read = reading(ctx, read - dt);
           return;
         }
         P.inv = Math.max(0, P.inv - dt);
@@ -151,11 +157,11 @@ export const barriles: GameDef = mission({
         let ax = (ctx.held("right") ? 1 : 0) - (ctx.held("left") ? 1 : 0),
           up = ctx.held("up"),
           down = ctx.held("down");
-        if (botOn && wait <= 0) {
+        if ((botOn || chosen(ctx)) && wait <= 0) {
           ax = 0;
           up = false;
           down = false;
-          const t = prizes.find((q) => q.w.id === rd.target.id && !q.got);
+          const t = prizes.find((q) => q.w === (chosen(ctx) ?? rd.target) && !q.got);
           if (ctx.progress >= ctx.goal) {
             if (P.climbing) up = true;
             else if (P.L < 4) {
@@ -423,7 +429,7 @@ export const barriles: GameDef = mission({
       },
       act() {
         const q = prizes.find((o) => !o.got && o.L === P.L && !P.climbing && Math.abs(o.x - P.x) < 120);
-        if (q) this.down?.({ x: q.x, y: GY[q.L] - 60 });
+        if (q) this.down?.({ x: q.x, y: 960 });
         else jump();
       },
       dbg: () => ({
@@ -574,12 +580,16 @@ export const tuberias: GameDef = mission({
       partner = 30,
       lonely = false;
     const surface = (e: En) => (e.tier === 2 ? T2 : e.tier === 1 ? T1 : GROUND);
+    let pursuit: En | undefined;
+    navigate(ctx, (word) => {
+      pursuit = en.find((e) => e.w === word);
+    });
     return {
       update(dt) {
         if (ctx.over) return;
         P.inv = Math.max(0, P.inv - dt);
         if (read > 0) {
-          read = Math.max(0, read - dt);
+          read = reading(ctx, read - dt);
           return;
         }
         if (bonusTime > 0) {
@@ -627,10 +637,10 @@ export const tuberias: GameDef = mission({
           return;
         }
         let ax = (ctx.held("right") ? 1 : 0) - (ctx.held("left") ? 1 : 0);
-        if (botOn) {
+        if (botOn || chosen(ctx)) {
           ax = 0;
-          const t = en.find((e) => e.w.id === rd.target.id && !e.gone && e.delay <= 0);
-          if (t) {
+          const t = chosen(ctx) ? pursuit : en.find((e) => e.w === rd.target);
+          if (t && !t.gone && t.delay <= 0) {
             if (charges && t.stun <= 0 && (t.armor > 0 || t.tier === 0 || t.species === 2) && Math.abs(t.x - P.x) < 145)
               shock();
             let gx = t.x;
@@ -815,6 +825,7 @@ export const tuberias: GameDef = mission({
           )
             continue;
           if (
+            (chosen(ctx) && chosen(ctx) !== e.w) ||
             e.gone ||
             e.delay > 0 ||
             e.stun <= 0 ||
@@ -1136,6 +1147,10 @@ export const comando: GameDef = mission({
       } else if (crate < 710) reward();
       P.inv = 1.4;
     }
+    navigate(ctx, (word) => {
+      const e = rb.find((o) => o.w === word);
+      if (e && !e.dead && e.delay <= 0) shoot({ x: e.x, y: e.y - 40 });
+    });
     return {
       update(dt) {
         if (fin > 0) {
@@ -1143,7 +1158,7 @@ export const comando: GameDef = mission({
           return;
         }
         if (read) {
-          read = Math.max(0, read - dt);
+          read = reading(ctx, read - dt);
           return;
         }
         elapsed += dt;
@@ -1518,7 +1533,7 @@ export const comando: GameDef = mission({
       act() {
         const e = rb[focus];
         if (boss) shoot({ x: 531, y: modules[0] ? 520 : modules[1] ? 818 : 662 });
-        else if (e && !e.dead && !e.delay) shoot({ x: e.x, y: e.y - 40 });
+        else if (e && !e.dead && e.delay <= 0) shoot({ x: e.x, y: e.y - 40 });
       },
       dbg: () => ({
         read,

@@ -1,3 +1,4 @@
+import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
@@ -264,7 +265,7 @@ export function kitchen(c: GameCtx, radio = false) {
     if (c.over) return;
     dt *= c.speed;
     if (read > 0) {
-      read = Math.max(0, read - dt);
+      read = reading(c, read - dt);
       return;
     }
     time += dt;
@@ -367,8 +368,15 @@ export function kitchen(c: GameCtx, radio = false) {
     if (call && i >= 0) serve(i);
     else spice();
   }
+  navigate(c, (word) => {
+    const i = call?.options.indexOf(word) ?? -1;
+    if (i >= 0) travelTo(i);
+  });
   function pilot() {
-    const d = plan(requested);
+    travelTo(requested);
+  }
+  function travelTo(goal: number) {
+    const d = plan(goal);
     if (d === 4) action();
     else if (d != null) tap = d;
   }

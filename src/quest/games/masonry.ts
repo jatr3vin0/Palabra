@@ -1,3 +1,4 @@
+import { navigate } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
@@ -355,6 +356,11 @@ export function masonry(c: GameCtx, radio = false) {
     }
     return clamp(aim, tx - width() * 0.32, tx + width() * 0.32);
   }
+  navigate(c, (word) => {
+    const i = kit?.options.indexOf(word) ?? -1;
+    if (i < 0) return;
+    target = cx(i);
+  });
   function draw(g: G) {
     g.fillStyle = "#141c35";
     g.fillRect(0, 0, 720, 1000);

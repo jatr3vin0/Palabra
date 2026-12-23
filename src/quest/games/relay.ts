@@ -1,3 +1,4 @@
+import { navigate } from "./listening";
 import { controls } from "./padStart";
 import { onInterrupt } from "./interrupt";
 import { onSurge } from "./surge";
@@ -90,7 +91,13 @@ export function passage(c: GameCtx, radio = false) {
     px = x + side * 68;
     py = y;
   }
+  let queuedLaunch = false;
   function launch() {
+    if (call && listen < 3.2) {
+      queuedLaunch = true;
+      c.sfx("tick");
+      return;
+    }
     if (flight) {
       flight = -1;
       return;
@@ -168,9 +175,15 @@ export function passage(c: GameCtx, radio = false) {
     if (!call) {
       if (age < 0.65) return;
       call = c.round(3);
+      queuedLaunch = false;
+      shots.length = 0;
       listen = 0;
     }
     listen += dt;
+    if (queuedLaunch && listen >= 3.2 && !flight) {
+      queuedLaunch = false;
+      launch();
+    }
     if (listen < 3.2 || flight !== 1 || px < gate() - 38) return;
     const i = call.options.findIndex((_, i) => Math.abs(port(i) - py) < 54);
     flight = -1;
@@ -274,7 +287,7 @@ export function passage(c: GameCtx, radio = false) {
       if (k > lastCount) {
         lastCount = k;
       }
-    } else if (gun <= 0) {
+    } else if (!call && gun <= 0) {
       gun = 0.182;
       shots.push({ x: x + 33, y, v: 896, power: 1 });
     }
@@ -354,6 +367,13 @@ export function passage(c: GameCtx, radio = false) {
     if ((slot() ? 1 : -1) !== side) swap();
     steer({ x: 154, y: gap() });
   }
+  navigate(c, (word) => {
+    const i = call?.options.indexOf(word) ?? -1;
+    if (i < 0) return;
+    const dest = port(i);
+    steer({ x: 154, y: dest });
+    if (listen >= 3.2 && !flight && Math.abs(y - dest) < 16) launch();
+  });
   function draw(g: G) {
     g.fillStyle = "#0b1b39";
     g.fillRect(0, 0, 720, 1000);

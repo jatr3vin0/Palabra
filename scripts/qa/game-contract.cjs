@@ -238,6 +238,21 @@ async function play({ id, level, test, pack, lane = 1, realtime = false, replay 
     // Keep the 300-second deadline on both 60 Hz and 120 Hz displays.
     const deadline = performance.now() + 300_000;
     for (; !c.over && (realtime ? performance.now() < deadline : frames < 60 * 300); frames++) {
+      // A separate pointer test takes over at the first announcement.
+      if (test === "approach" && rounds > 0) {
+        engine.dpadHeld.clear();
+        return { target: options[target].id };
+      }
+      // Staying in a lane or waiting on a moving platform is an explicit
+      // decision now. Use the same neutral start input available to players.
+      if (scene.listening?.()) {
+        if (controller) button(9);
+        else {
+          window.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter" }));
+          window.dispatchEvent(new KeyboardEvent("keyup", { key: "Enter" }));
+        }
+        if (scene.listening()) throw Error("Neutral resume ignored");
+      }
       const state = debug();
       if (realtime && ((fresh && window.freeTry) || (replay && c.progress >= Math.ceil(c.goal / 2)))) {
         return { pass: !c.over, progress: c.progress, goal: c.goal, seconds: c.t, free: window.freeTry };

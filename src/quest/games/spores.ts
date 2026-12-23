@@ -1,3 +1,4 @@
+import { navigate } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
@@ -387,6 +388,11 @@ export function garden(c: GameCtx, radio = false) {
     }
     steer({ x: dest, y: h });
   }
+  navigate(c, (word) => {
+    const i = call?.options.indexOf(word) ?? -1;
+    if (i < 0) return;
+    steer({ x: col(marked[i]), y: 844 });
+  });
   function draw(g: G) {
     g.fillStyle = "#162f38";
     g.fillRect(0, 0, 720, 1000);

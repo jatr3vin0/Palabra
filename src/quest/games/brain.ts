@@ -93,7 +93,13 @@ export const parejas: GameDef = mission({
     deal();
     const W = 190,
       H = 165;
+    const buffered: Cd[] = [];
     const flip = (c: Cd) => {
+      if ((preview > 0 || lock > 0) && !ctx.over && !c.done && c !== first && !buffered.includes(c)) {
+        if (buffered.length < 2) buffered.push(c);
+        ctx.sfx("tick");
+        return;
+      }
       if (ctx.over || preview > 0 || lock > 0 || c.done || c.open > 0.5 || c === first) return;
       if (c.hazard === 1) {
         c.hazard = 0;
@@ -165,6 +171,10 @@ export const parejas: GameDef = mission({
           ctx.sfx("tick");
         }
         preview -= dt;
+        if (preview <= 0 && lock <= 0 && buffered.length) {
+          const card = buffered.shift()!;
+          if (cards.includes(card)) flip(card);
+        }
         ice -= dt;
         if (preview <= 0 && ice <= 0) {
           rival += dt / (75 - 10 * rank);
@@ -363,7 +373,9 @@ export const conecta: GameDef = mission({
       request = 0,
       asked = 0;
     const level = Number((ctx as { level?: number }).level);
+    let tracing = false;
     function announce() {
+      tracing = false;
       asked = ctx.t;
       if (request < 0) {
         ctx.setPrompt({ say: "", sub: "⚡" });
@@ -505,6 +517,7 @@ export const conecta: GameDef = mission({
     }
     function begin(j: number) {
       if (j < 0 || wait > 0) return;
+      tracing = true;
       const i = ends[j];
       if (i >= 0 && i < 4) {
         if (!paid[i] && i !== request && request >= 0) {
@@ -546,7 +559,7 @@ export const conecta: GameDef = mission({
           ctx.sfx("tick");
         }
         surge -= dt;
-        if ((freeze -= dt) <= 0) night += dt / (50 + rank * 5);
+        if (tracing && (freeze -= dt) <= 0) night += dt / (50 + rank * 5);
         if (night >= 1) {
           night = 0;
           ctx.hurt(360, 490);
@@ -733,6 +746,17 @@ export const deletrea: GameDef = mission({
       boost = 7;
       stone = 0;
     });
+    let pendingTile: Tile | undefined;
+    function selectTile(tile: Tile) {
+      if (tile.used || wait > 0 || tile === target || reveal) return;
+      if (target || cooling > 0) {
+        pendingTile = tile;
+        ctx.sfx("tick");
+        return;
+      }
+      leap = light > 0;
+      move(tile);
+    }
     function move(x: Tile) {
       target = x;
       travel = 0;
@@ -829,6 +853,11 @@ export const deletrea: GameDef = mission({
     return {
       update(dt) {
         cooling -= dt;
+        if (pendingTile && !target && cooling <= 0) {
+          const tile = pendingTile;
+          pendingTile = undefined;
+          if (tiles.includes(tile)) selectTile(tile);
+        }
         guard -= dt;
         if (mimic) {
           const u = 3 - guard;
@@ -1046,10 +1075,7 @@ export const deletrea: GameDef = mission({
         cursor = (cursor + (d === "left" ? -1 : 1) + tiles.length) % tiles.length;
       },
       act() {
-        if (!target && !tiles[cursor].used && cooling <= 0 && wait <= 0) {
-          leap = light > 0;
-          move(tiles[cursor]);
-        }
+        selectTile(tiles[cursor]);
       },
       replay() {
         if (!wait) ctx.say(rd.target.es);
@@ -1088,10 +1114,8 @@ export const deletrea: GameDef = mission({
           ctx.sfx("jump");
           return;
         }
-        if (target || cooling > 0 || wait > 0) return;
-        leap = light > 0;
         const t = tiles.find((q) => !q.used && Math.abs(p.x - q.x) < 46 && Math.abs(p.y - q.y) < 46);
-        if (t) move(t);
+        if (t) selectTile(t);
       },
       solve() {
         if (ctx.t - called < 4) return;
@@ -1150,7 +1174,12 @@ export const bandejas: GameDef = mission({
       x = [0, 0, 0],
       y = [0, 0, 0],
       age = [0, 0, 0];
+    let serving = false;
+    let nextTray = -1,
+      dropAt = -1;
     function request(i: number) {
+      serving = false;
+      nextTray = dropAt = -1;
       active = i;
       asked = ctx.t;
       if (i < 0) {
@@ -1193,7 +1222,8 @@ export const bandejas: GameDef = mission({
         x[i] = [175, 360, 545][order[i]];
         y[i] = order[i] === 1 ? 820 : 606;
       }
-      request(firstCustomer);
+      // On a short final wave only some counters have stock.
+      request(qty[firstCustomer] ? firstCustomer : qty.findIndex((n) => n > 0));
     }
     deal();
     onSurge(ctx, () => {
@@ -1263,6 +1293,17 @@ export const bandejas: GameDef = mission({
           }
           return;
         }
+        if (nextTray >= 0) {
+          held = nextTray;
+          serving = true;
+          nextTray = -1;
+          if (dropAt >= 0) {
+            const lane = dropAt;
+            dropAt = -1;
+            serve(lane);
+            return;
+          }
+        }
         if (conveyor >= 0 && qty[conveyor]) {
           held = conveyor;
           serve(conveyor);
@@ -1273,7 +1314,7 @@ export const bandejas: GameDef = mission({
         freeze -= dt;
         for (let j = 0; j < 3; j++)
           if (qty[j]) {
-            if (freeze <= 0 && j === active && ctx.t - asked >= 4) {
+            if (serving && freeze <= 0 && j === active && ctx.t - asked >= 4) {
               age[j] += dt / (22 - rank * 3);
               if (age[j] > 1.1) age[j] = 0;
               timer[j] -= (dt * (inspector ? 2 : hot ? 1.5 : 1)) / (27 - rank * 3);
@@ -1373,7 +1414,12 @@ export const bandejas: GameDef = mission({
           }
       },
       down(p) {
-        if (arm > 0) return;
+        if (arm > 0) {
+          nextTray = qty.findIndex((n, j) => n && Math.abs(x[j] - p.x) < 92 && Math.abs(y[j] - p.y) < 84);
+          dropAt = -1;
+          ctx.sfx("tick");
+          return;
+        }
         if (p.y >= 914) {
           if (p.x < 360 && counter >= 15 && speed === 1) {
             speed = 1.35;
@@ -1404,6 +1450,7 @@ export const bandejas: GameDef = mission({
         for (let i = 0; i < 3; i++)
           if (qty[i] && Math.abs(x[i] - p.x) < 92 && Math.abs(y[i] - p.y) < 84) {
             held = i;
+            serving = true;
             ctx.sfx("flip");
             break;
           }
@@ -1415,6 +1462,10 @@ export const bandejas: GameDef = mission({
         }
       },
       up(p) {
+        if (nextTray >= 0) {
+          dropAt = p.y < 505 ? Math.floor(p.x / 240) : -1;
+          return;
+        }
         if (p.y < 505) {
           const lane = Math.floor(p.x / 240);
           if (held === lane && lane !== 1 && p.y >= 405 && qty[lane] > 1) conveyor = lane;
@@ -1422,7 +1473,14 @@ export const bandejas: GameDef = mission({
         } else held = -1;
       },
       act() {
-        if (arm > 0 || active < 0) return;
+        if (active < 0) return;
+        if (arm > 0) {
+          if (nextTray >= 0) dropAt = cursor;
+          else if (qty[order.indexOf(cursor)]) nextTray = order.indexOf(cursor);
+          ctx.sfx("tick");
+          return;
+        }
+        serving = true;
         if (held < 0) {
           const j = order.indexOf(cursor);
           if (qty[j]) held = j;
@@ -1485,6 +1543,7 @@ export const frases: GameDef = mission({
     let cooling = 0,
       cursor = 0,
       called = 0;
+    let pendingPiece: T | undefined;
     let ph: Word = phrases[0],
       words: string[] = [],
       filled = 0,
@@ -1583,12 +1642,46 @@ export const frases: GameDef = mission({
         ctx.sfx("good");
       }
     }
+    function submitPiece(t: T) {
+      if (cooling > 0) {
+        pendingPiece = t;
+        ctx.sfx("tick");
+        return;
+      }
+      if (t.s === words[filled]) {
+        if (cloak <= 0 && Math.abs(360 + 290 * Math.sin(signal * 1.5) - (70 + (550 * step) / words.length)) < 66) {
+          alarm += 0.23;
+          ctx.sfx("tick");
+        } else {
+          alarm = Math.max(0, alarm - 0.08);
+          intel++;
+          if (intel % 6 === 0) ctx.extraCoins++;
+        }
+        message += (filled ? " " : "") + t.s;
+        cooling = 0.48;
+        t.used = true;
+        filled++;
+        ctx.sfx("pop");
+        if (filled >= words.length) done(true);
+      } else {
+        t.shake = 0.4;
+        wr++;
+        ctx.sfx("bad");
+        cooling = 0.65;
+        done(false);
+      }
+    }
     return {
       move(p) {
         if (ctx.ptr.down && p.y > 889) tune(p.x);
       },
       update(dt) {
         cooling -= dt;
+        if (pendingPiece && cooling <= 0) {
+          const piece = pendingPiece;
+          pendingPiece = undefined;
+          if (tiles.includes(piece) && !piece.used && wait <= 0) submitPiece(piece);
+        }
         cloak -= dt;
         if (wait > 0) chasing = 0;
         if (!tuned && rank) trace += dt;
@@ -1719,35 +1812,14 @@ export const frases: GameDef = mission({
         if (wait <= 0) ctx.say(ph.es);
       },
       down(p) {
-        if (ctx.over || cooling > 0 || wait > 0 || reveal) return;
+        if (ctx.over || wait > 0 || reveal) return;
         if (p.y > 889) {
           tune(p.x);
           return;
         }
         const t = tiles.find((q) => !q.used && Math.abs(p.x - q.x) < 98 && Math.abs(p.y - q.y) < 40);
         if (!t) return;
-        if (t.s === words[filled]) {
-          if (cloak <= 0 && Math.abs(360 + 290 * Math.sin(signal * 1.5) - (70 + (550 * step) / words.length)) < 66) {
-            alarm += 0.23;
-            ctx.sfx("tick");
-          } else {
-            alarm = Math.max(0, alarm - 0.08);
-            intel++;
-            if (intel % 6 === 0) ctx.extraCoins++;
-          }
-          message += (filled ? " " : "") + t.s;
-          cooling = 0.48;
-          t.used = true;
-          filled++;
-          ctx.sfx("pop");
-          if (filled >= words.length) done(true);
-        } else {
-          t.shake = 0.4;
-          wr++;
-          ctx.sfx("bad");
-          cooling = 0.65;
-          done(false);
-        }
+        submitPiece(t);
       },
       solve() {
         if (ctx.t - called < 4) return;

@@ -1,3 +1,4 @@
+import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
@@ -399,7 +400,7 @@ export function canopy(c: GameCtx, radio = false) {
     if (c.over) return;
     dt *= c.speed;
     if (read > 0) {
-      read = Math.max(0, read - dt);
+      read = reading(c, read - dt);
       return;
     }
     clock += dt;
@@ -583,6 +584,10 @@ export function canopy(c: GameCtx, radio = false) {
         }
     }
   }
+  navigate(c, (word) => {
+    const i = signal?.options.indexOf(word) ?? -1;
+    if (i >= 0) openCrate(i);
+  });
   function draw(g: G) {
     g.fillStyle = "#23536a";
     g.fillRect(0, 0, 720, 1000);

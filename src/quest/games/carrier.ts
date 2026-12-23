@@ -1,3 +1,4 @@
+import { navigate } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
@@ -296,7 +297,7 @@ export function crossing(c: GameCtx, radio = false) {
         sweeps++;
       }
     }
-    if (gunOn && fire <= 0 && !spin) {
+    if (!drop && !deck && gunOn && fire <= 0 && !spin) {
       fire = 0.139;
       shots.push({ x, y: y - 38, vx: 0, vy: -894 });
       for (let j = 0; j < escort; j++) shots.push({ x: x + (j ? 79 : -79), y, vx: 0, vy: -880 });
@@ -327,6 +328,7 @@ export function crossing(c: GameCtx, radio = false) {
         a.y = 1120;
       }
     }
+    if (drop || deck) shots.length = 0;
     for (const s of shots) {
       s.y += dt * s.vy;
       if (crewY > 0 && Math.hypot(s.x - 360, s.y - crewY) < 32) {
@@ -399,6 +401,11 @@ export function crossing(c: GameCtx, radio = false) {
     for (const s of rain) if (s.y > y - 113 && s.y < y && Math.abs(s.x - dest) < 55) dest += dest > 360 ? -102 : 102;
     steer({ x: dest, y: 735 });
   }
+  navigate(c, (word) => {
+    const i = (deck ?? drop)?.options.indexOf(word) ?? -1;
+    if (i < 0) return;
+    steer(deck ? { x: carrier(), y: runway(i) } : { x: 125 + 235 * i, y: 661 });
+  });
   function draw(g: G) {
     const water = g.createLinearGradient(0, 0, 720, 1000);
     water.addColorStop(0, "#07417b");

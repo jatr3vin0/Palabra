@@ -23,6 +23,12 @@ export function controls(c: GameCtx, id: string, actions?: readonly [string, str
     barriles: "✋",
   };
   type Input = Dir | "act";
+  // A quick touch can begin and end between animation frames. Keep a
+  // short movement pulse for continuous axes without repeating menu steps.
+  const taps: Partial<Record<Dir, number>> = {};
+  const held = c.held;
+  const continuous = ["barriles", "tuberias", "comando", "aventura", "neon", "defensor"].includes(id);
+  if (continuous) c.held = (d) => held.call(c, d) || (taps[d] ?? 0) > c.t;
   const pressed = new Map<number, Input>();
   const buttons = new Map<Input, HTMLButtonElement>();
   const style = document.createElement("style");
@@ -49,6 +55,7 @@ export function controls(c: GameCtx, id: string, actions?: readonly [string, str
   }
   function clear() {
     for (const pointer of pressed.keys()) release(pointer);
+    for (const d of Object.keys(taps) as Dir[]) delete taps[d];
   }
   function add(d: Input, side: "left" | "right", offset: boolean, high = false) {
     const b = document.createElement("button");
@@ -75,6 +82,10 @@ export function controls(c: GameCtx, id: string, actions?: readonly [string, str
       b.dataset.held = "";
       if (d !== "act") engine.dpadHeld.add(d);
       trigger();
+      if (continuous && d !== "act") {
+        taps[d] = c.t + 0.115;
+        delete taps[({ up: "down", down: "up", left: "right", right: "left" } as const)[d]];
+      }
     };
     b.onpointerup = b.onpointercancel = b.onlostpointercapture = (e) => release(e.pointerId);
     b.onclick = (e) => {
@@ -95,6 +106,7 @@ export function controls(c: GameCtx, id: string, actions?: readonly [string, str
   window.addEventListener("blur", clear);
   return () => {
     clear();
+    if (continuous) c.held = held;
     root.remove();
     window.removeEventListener("blur", clear);
   };

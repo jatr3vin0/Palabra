@@ -1,3 +1,4 @@
+import { navigate } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
@@ -223,6 +224,10 @@ export function siege(c: GameCtx, radio = false) {
       for (let j = -n; j <= n; j++) shots.push({ x, y: y - 22, vx: j * 232, vy: -992 });
     }
     for (const s of shots) {
+      if (crate && s.y <= 534 && s.y > 398 && crate.options.some((_, i) => Math.abs(s.x - lens(i)) < 65)) {
+        s.y = -99;
+        continue;
+      }
       if (town && Math.abs(s.y - town) < 33)
         for (let j = 0; j < 3; j++)
           if (blocks[j] && Math.abs(s.x - 120 - 240 * j) < 72) {
@@ -302,6 +307,12 @@ export function siege(c: GameCtx, radio = false) {
       }
     steer({ x: dest, y: 728 });
   }
+  navigate(c, (word) => {
+    const i = crate?.options.indexOf(word) ?? -1;
+    if (i < 0) return;
+    if (!beam) switchGun();
+    steer({ x: lens(i), y: 720 });
+  });
   function draw(g: G) {
     g.fillStyle = "#221c46";
     g.fillRect(0, 0, 720, 1000);

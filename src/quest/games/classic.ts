@@ -1,3 +1,4 @@
+import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
@@ -278,7 +279,7 @@ export function chase(c: GameCtx, radio = false) {
     }
     drop(dt);
     if (call && read > 0) {
-      read -= dt;
+      read = reading(c, read - dt);
       return;
     }
     t += dt;
@@ -306,8 +307,15 @@ export function chase(c: GameCtx, radio = false) {
     }
     catchUp();
   }
+  navigate(c, (word) => {
+    const i = call?.options.indexOf(word) ?? -1;
+    if (i >= 0 && want < 0) travelTo(fruit[i]);
+  });
   function solve() {
-    const turn = plan(call ? fruit[call.options.indexOf(call.target)] : -1);
+    travelTo(call ? fruit[call.options.indexOf(call.target)] : -1);
+  }
+  function travelTo(goal: number) {
+    const turn = plan(goal);
     if (turn) input(dirs.indexOf(turn));
   }
   // Ordinary maze distances can run through a different fruit. Recompute the

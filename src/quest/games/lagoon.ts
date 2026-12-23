@@ -1,3 +1,4 @@
+import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
@@ -348,7 +349,7 @@ export function lagoon(c: GameCtx, radio = false) {
     if (c.over) return;
     dt *= c.speed;
     if (read > 0) {
-      read = Math.max(0, read - dt);
+      read = reading(c, read - dt);
       return;
     }
     clock += dt;
@@ -504,8 +505,15 @@ export function lagoon(c: GameCtx, radio = false) {
       fire,
     };
   }
+  navigate(c, (word) => {
+    const i = signal?.options.indexOf(word) ?? -1;
+    if (i >= 0) travelTo(i);
+  });
   function pilot() {
-    const p = plan(signal ? signal.options.indexOf(signal.target) : 0);
+    travelTo(signal ? signal.options.indexOf(signal.target) : 0);
+  }
+  function travelTo(goal: number) {
+    const p = plan(goal);
     step = 0;
     if (p?.dx) command(p.dx > 0 ? "right" : "left");
     if (p?.dy) command(p.dy > 0 ? "down" : "up");

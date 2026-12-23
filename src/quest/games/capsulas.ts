@@ -1,3 +1,4 @@
+import { navigate } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
 // CONTRACT fixed: [equipment slots, vent warnings] swappable: [three reactor couriers]
@@ -114,6 +115,7 @@ export function flight(c: GameCtx, radio = false) {
       dispatch -= dt;
       if (dispatch > 0 || c.progress >= c.goal) return;
       delivery = c.round(3);
+      retain(bolts, (b) => b.bad);
       approach = 0;
     }
     approach += dt;
@@ -508,6 +510,13 @@ export function flight(c: GameCtx, radio = false) {
         b.x = -200;
         continue;
       }
+      // The courier convoy intercepts fire on its perimeter. Hull contact
+      // is the only way to claim cargo, even with a beam or escort equipped.
+      if (delivery && couriers.some((p) => Math.hypot((p.x - b.x) * axes(c).wide, p.y - b.y) < 80)) {
+        c.fx.burst(b.x, b.y, "#7df5ff", 3);
+        b.x = -200;
+        continue;
+      }
       if (b.bad) {
         if (Math.hypot((x - b.x) * axes(c).wide, y - b.y) < 27) {
           b.x = -200;
@@ -569,6 +578,15 @@ export function flight(c: GameCtx, radio = false) {
     retain(enemies, (e) => e.hp > 0 && e.x > -55);
     retain(bolts, (b) => b.x >= -12 && b.x < 750 && b.y > 205 && b.y < 900);
   }
+  navigate(c, (word) => {
+    const i = delivery?.options.indexOf(word) ?? -1;
+    if (i < 0) return;
+    // Follow the tunnel until the moving courier chamber reaches the nose.
+    const mid = centre(distance + x);
+    const margin = Math.max(0, half(distance + x) - 50);
+    const row = clamp(couriers[i].y, mid - margin, mid + margin);
+    steer(146, row);
+  });
   function draw(g: G) {
     if (!art) {
       art = [0, 1, 2, 3, 4].map(sprite);

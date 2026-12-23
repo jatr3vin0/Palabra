@@ -1077,7 +1077,7 @@ function puzzle(v: Variant): GameDef {
       };
 
       function release(i: number) {
-        if (ctx.over || charged || ctx.t - called < 0.45 || !piece || phase !== "place") return;
+        if (ctx.over || charged || !piece || phase !== "place") return;
         rail = i;
         charged = rd.options[i] === rd.target;
         ctx.answer(charged, port(i), 782, rd.target);

@@ -326,7 +326,7 @@ export const burbujas: GameDef = mission({
     };
 
     const select = (i: number) => {
-      if (phase !== "aim" || charge || ctx.over || ctx.t - called < 0.45) return;
+      if (phase !== "aim" || charge || ctx.over) return;
       charge = Number(rd.options[i] === rd.target);
       ctx.answer(!!charge, cardX(i), CY, rd.target);
       ctx.fx.burst(cardX(i), CY, charge ? "#5effeb" : "#ff7844", charge ? 38 + ctx.combo * 3 : 63);

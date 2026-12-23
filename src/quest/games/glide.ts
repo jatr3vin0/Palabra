@@ -1,3 +1,4 @@
+import { navigate } from "./listening";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import { thumbs, axes } from "./thumbs";
@@ -229,6 +230,11 @@ export function glide(c: GameCtx, radio = false) {
     const target = a ? a.y + (call ? (call.options.indexOf(call.target) - 1) * gap : 0) : 545;
     if (ready || (y > target + 27 && v >= 0)) flap();
   }
+  navigate(c, (word) => {
+    const i = call?.options.indexOf(word) ?? -1;
+    if (i < 0) return;
+    if (gates[passed] && y > gates[passed].y + (i - 1) * gap + 27 && v >= 0) flap();
+  });
   function draw(g: G) {
     const grad = g.createLinearGradient(0, 0, 0, 1000);
     grad.addColorStop(0, ["#344288", "#5b3276", "#1e234f"][Math.floor(passed / 10) % 2 ? 2 : 0]);

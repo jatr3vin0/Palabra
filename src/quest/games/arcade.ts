@@ -1,3 +1,4 @@
+import { navigate } from "./listening";
 import { mission, tier, onSurge } from "./review";
 import { slab, line, oval, type G } from "./field";
 import { backdrop, txt } from "../draw";
@@ -163,6 +164,14 @@ export const carrera: GameDef = mission({
       barY = 541 + (ctx.level % 4) * 11;
     }
     barricades();
+    navigate(ctx, (word) => {
+      const lane = rd.options.indexOf(word);
+      if (lane < 0) return;
+      if (barY >= 750) aim = lane;
+      else if (second >= 0) aim = 3 - block - second;
+      else if (split % 3 === 1) aim = block === 0 ? 2 : 0;
+      else aim = block === lane ? (lane + 1) % 3 : lane;
+    });
     onSurge(ctx, () => {
       barY = 1100;
       boost = 4;

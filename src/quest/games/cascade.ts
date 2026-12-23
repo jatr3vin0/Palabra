@@ -1,3 +1,4 @@
+import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
@@ -227,7 +228,7 @@ export function cascade(c: GameCtx, radio = false) {
   function update(dt: number) {
     if (c.over) return;
     dt *= c.speed;
-    read = Math.max(0, read - dt);
+    read = reading(c, read - dt);
     clock += dt;
     reveal -= dt;
     if (clear) {
@@ -341,6 +342,14 @@ export function cascade(c: GameCtx, radio = false) {
       }
     return choice ?? aim;
   }
+  navigate(c, (word) => {
+    const i = call?.options.indexOf(word) ?? -1;
+    if (i < 0) return;
+    if (!clear && !cool && !orb && !read) {
+      lane = i;
+      shoot(arc(i));
+    }
+  });
   function draw(g: G) {
     const grad = g.createLinearGradient(0, 0, 0, ground);
     grad.addColorStop(0, "#433965");

@@ -1,3 +1,4 @@
+import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
@@ -339,7 +340,7 @@ export function table(c: GameCtx, radio = false) {
     radioDelay -= dt;
     if (radio && !call && radioDelay <= 0 && !clear && !delay && c.progress < c.goal) tune();
     if (call && read > 0) {
-      read = Math.max(0, read - dt);
+      read = reading(c, read - dt);
       return;
     }
     if (call) {
@@ -399,6 +400,14 @@ export function table(c: GameCtx, radio = false) {
       if (Math.abs(b.x - 360) < 49) nudge();
     } else if (b.y > 640 && Math.hypot(b.vx, b.vy) < 85 && shake < 1) nudge();
   }
+  navigate(c, (word) => {
+    const i = call?.options.indexOf(word) ?? -1;
+    if (i >= 0) {
+      lit = i;
+      charge = 1.75;
+      claim();
+    }
+  });
   function draw(g: G) {
     g.fillStyle = "#14142c";
     g.fillRect(0, 0, 720, 1000);

@@ -1,3 +1,4 @@
+import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
@@ -197,7 +198,7 @@ export function skyline(c: GameCtx, radio = false) {
     if (c.over || c.lives <= 0) return;
     dt *= c.speed;
     if (read > 0) {
-      read = Math.max(0, read - dt);
+      read = reading(c, read - dt);
       return;
     }
     reload -= dt;
@@ -352,6 +353,14 @@ export function skyline(c: GameCtx, radio = false) {
       send(p ?? aim);
     } else choose((chosen + 1) % 3);
   }
+  navigate(c, (word) => {
+    const i = call?.options.indexOf(word) ?? -1;
+    if (i >= 0) {
+      if (chosen !== i) choose(i);
+      const dest = track(i);
+      if (dest) send(dest);
+    }
+  });
   function draw(g: G) {
     g.fillStyle = "#171631";
     g.fillRect(0, 0, 720, 1000);

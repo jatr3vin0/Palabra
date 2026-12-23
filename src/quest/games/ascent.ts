@@ -1,3 +1,4 @@
+import { chosen, navigate } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
@@ -227,7 +228,12 @@ export function ascent(c: GameCtx, radio = false) {
       }
     }
     // Ride the updraft at the apex while steering toward one of three platforms.
-    if (kit && v <= 0 && c.t - called < 4) return;
+    if (kit && v <= 0) {
+      const selected = chosen(c);
+      // Listening can outlast the initial updraft. Don't fall onto an
+      // intermediate platform while crossing to the tapped one.
+      if (c.t - called < 4 || (selected && Math.abs(aim - x) > 32)) return;
+    }
     if (gust > 0) {
       gust -= dt;
       x = clamp(x + dt * 284, 24, 696);
@@ -300,6 +306,11 @@ export function ascent(c: GameCtx, radio = false) {
     }
     return x;
   }
+  navigate(c, (word) => {
+    const i = kit?.options.indexOf(word) ?? -1;
+    if (i < 0) return;
+    steer({ x: pos(rows[next][i], t), y: 500 });
+  });
   function draw(g: G) {
     const band = Math.min(2, Math.floor(home / 15));
     const grad = g.createLinearGradient(0, 0, 0, 1000);
@@ -387,6 +398,7 @@ export function ascent(c: GameCtx, radio = false) {
       if (c.ptr.down) steer(p);
     },
     dir(d: Dir) {
+      if (d === "up") return ready ? steer({ x, y: 913 }) : cast();
       if (d === "left" || d === "right") steer({ x: clamp(aim + (d === "left" ? -45 : 45), 45, 675), y: 900 });
     },
     dbg: () => ({

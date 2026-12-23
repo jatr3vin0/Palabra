@@ -152,9 +152,19 @@ export function outpost(c: GameCtx, radio = false) {
         }
   }
   setup();
+  let queuedShot = false;
   function shoot() {
-    if (call) docking = true;
+    if (call) {
+      if (!docking) c.sfx("tick");
+      docking = true;
+      return;
+    }
+    if (!c.over && (wait || heat || bolt)) {
+      queuedShot = true;
+      return;
+    }
     if (wait || heat || bolt || c.over || (radio && !charge)) return;
+    queuedShot = false;
     bolt = { x, y: 852 };
     heat = 0.32;
     shots++;
@@ -192,13 +202,19 @@ export function outpost(c: GameCtx, radio = false) {
       return;
     }
     repair(dt);
+    // Keep the reminder clock in update, but hold the formation and incoming
+    // fire until the player starts docking. A held direction is also input.
+    if (call && !docking) {
+      if (!down && !c.held("up") && !c.held("left") && !c.held("right")) return;
+      docking = true;
+    }
     clock += dt;
     heat = Math.max(0, heat - dt);
     shield = Math.max(0, shield - dt);
     const key = Number(c.held("right")) - Number(c.held("left"));
     if (key) aim = clamp(aim + dt * 590 * key, 32, 688);
     x += clamp(aim - x, -dt * 995, dt * 995);
-    if (down || c.held("up")) shoot();
+    if (down || c.held("up") || (queuedShot && !call && !heat && !bolt)) shoot();
     if (clock > 4) bounty += dt * 125;
     if (bounty > 815) bounty = -250;
     tempo += dt;

@@ -1,4 +1,5 @@
 // CONTRACT fixed: [ola, nodriza, láser] swappable: [three descending reactor cells]
+import { navigate } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
@@ -294,6 +295,7 @@ export function mission(c: GameCtx, radio = false) {
   const lane = (i: number) => 120 + 240 * i;
   function pickup() {
     rd = c.round(3);
+    shots.length = 0;
     approach = 0;
     py = 510;
     // The session handles first exposures, picture clues and spoken-only prompts.
@@ -435,7 +437,7 @@ export function mission(c: GameCtx, radio = false) {
       x += (tx - x) * step;
       y += (ty - y) * step;
       const waiting = rd && !correction && py < y && Math.abs(x - lane(Math.round((x - 120) / 240))) < 79;
-      if (fire <= 0 && (!waiting || manual > 0)) {
+      if (!rd && fire <= 0 && (!waiting || manual > 0)) {
         fire = laser > 0 ? 0.09 : 0.16;
         if (challenge()) aimed += wing ? 2 : 1;
         shots.push({ x, y: y - 43, vx: 0, vy: -920, enemy: false, manual: manual > 0 });
@@ -532,7 +534,7 @@ export function mission(c: GameCtx, radio = false) {
         c.sfx("flip");
         c.fx.burst(x, y, "#dfb4ff", 8);
       }
-      if (laser > 0 && Math.abs(u.x - x) < (boss() ? 101 : 44) && u.y < y) hit(u, dt * 5);
+      if (!rd && laser > 0 && Math.abs(u.x - x) < (boss() ? 101 : 44) && u.y < y) hit(u, dt * 5);
     }
     retain(units, (u) => u.hp > 0);
     if (units.length && !challenge()) {
@@ -619,6 +621,11 @@ export function mission(c: GameCtx, radio = false) {
     g.textBaseline = "middle";
     g.fillText(str, X, Y, width);
   }
+  navigate(c, (word) => {
+    const i = rd?.options.indexOf(word) ?? -1;
+    if (i < 0) return;
+    steer(lane(i), 810);
+  });
   function draw(g: G) {
     if (!sky) {
       sky = galaxy(228 + (level - 1) * 31);
@@ -634,7 +641,7 @@ export function mission(c: GameCtx, radio = false) {
         Y = (i * 211 + t * (42 + (i % 5) * 26)) % 1000;
       line(g, X, Y, X, Y + 3 + (i % 6), "#caf4ff99", 1.7);
     }
-    if (laser > 0 && respawn <= 0) {
+    if (!rd && laser > 0 && respawn <= 0) {
       g.save();
       g.globalCompositeOperation = "lighter";
       for (let i = 3; i >= 0; i--)

@@ -1,3 +1,4 @@
+import { chosen, navigate } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
@@ -237,7 +238,7 @@ export function patrol(c: GameCtx, radio = false) {
     if (dx || dy) aimX = aimY = 0;
     x = wrap(x + vx * dt);
     y = clamp(y + vy * dt, 332, land(x) - 24);
-    if (fire <= 0) {
+    if (!dispatch && fire <= 0) {
       fire = 0.18;
       rays.push({ x: wrap(x + 34 * face), y, dx: face * 836, dy: 0, enemy: false, life: 0.59 });
     }
@@ -412,11 +413,21 @@ export function patrol(c: GameCtx, radio = false) {
     if (people.some((p) => p.status === "aboard")) {
       if (radio && !dispatch && jump <= 0) {
         dispatch = c.round(3);
+        retain(rays, (r) => r.enemy);
         landing = 3.2;
       }
       const i = nearest(),
         pad = hubs[i];
-      if (jump <= 0 && landing <= 0 && Math.abs(diff(pad, x)) < 85 && y > land(pad) - 105 && Math.abs(vx) < 215) {
+      // A flight plan can pass a different port before reaching its destination.
+      const port = chosen(c);
+      if (
+        (!port || dispatch?.options[i] === port) &&
+        jump <= 0 &&
+        landing <= 0 &&
+        Math.abs(diff(pad, x)) < 85 &&
+        y > land(pad) - 105 &&
+        Math.abs(vx) < 215
+      ) {
         const ok = !dispatch || i === destination();
         if (dispatch) {
           c.answer(ok, 360, y);
@@ -589,6 +600,14 @@ export function patrol(c: GameCtx, radio = false) {
     text(g, "↯ " + Math.ceil(Math.max(0, recharge)) + "    ◉ " + burst, 360, 854, 25);
     if (win || respawn > 0) text(g, win ? "★ ★ ★" : "↶", 360, 490, 56);
   }
+  navigate(c, (word) => {
+    const i = dispatch?.options.indexOf(word) ?? -1;
+    if (i < 0) return;
+    pointer = undefined;
+    releaseAt = 0;
+    const dx = diff(hubs[i], x);
+    fly(clamp((dx - vx * 0.27) / 90, -1, 1), clamp(((Math.abs(dx) < 80 ? land(hubs[i]) - 60 : 380) - y) / 60, -1, 1));
+  });
   function pilot() {
     if (respawn > 0 || win) return;
     let X = hubs[destination()],

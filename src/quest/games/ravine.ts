@@ -1,3 +1,4 @@
+import { navigate } from "./listening";
 import { padStart } from "./padStart";
 import { onSurge } from "./surge";
 
@@ -252,6 +253,10 @@ export function ravine(c: GameCtx, radio = false) {
     jump = Math.max(0, jump - dt);
     slide = Math.max(0, slide - dt);
     const a = track[next];
+    if (a?.kind === "turn" && call && z >= a.z && Math.abs(aim - lane) > 0.3) {
+      z = a.z;
+      return;
+    }
     if (a && z >= a.z) {
       next++;
       check(a);
@@ -277,6 +282,15 @@ export function ravine(c: GameCtx, radio = false) {
     return 360 + (130 * Math.sin((z + d) / 270) + bend * 239) * (1 - scale(d));
   }
   const Y = (d: number) => 221 + 587 * scale(d);
+  navigate(c, (word) => {
+    const i = call?.options.indexOf(word) ?? -1;
+    if (i < 0) return;
+    const a = track[next];
+    if (!a) return;
+    if (a.kind === "turn") aim = i - 1;
+    else if (a.kind === "gap" || a.kind === "coin") aim = a.lane;
+    else if ((a.z - z) / speed() < 0.4 && !jump && !slide) input(a.kind === "branch" ? "down" : "up");
+  });
   function draw(g: G) {
     const sky = g.createLinearGradient(0, 155, 0, 850);
     sky.addColorStop(0, "#674181");

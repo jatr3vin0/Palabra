@@ -1,3 +1,4 @@
+import { navigate } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
@@ -158,6 +159,7 @@ export function descent(c: GameCtx, radio = false) {
     if (!radio) return;
     if (!vent && age > next && c.progress < c.goal) {
       vent = c.round(3);
+      rays.length = 0;
       wait = 0;
       hold = 0;
       const start = (spawn + l + c.progress) % n;
@@ -239,8 +241,12 @@ export function descent(c: GameCtx, radio = false) {
     }
     if (cool <= 0) {
       cool = 0.159;
-      for (const offset of split > 0 ? [-1, 0, 1] : [0])
-        rays.push({ a: wrap(k + offset), d: 1, v: -2.35, alive: true, flip: 0 });
+      for (const offset of split > 0 ? [-1, 0, 1] : [0]) {
+        const a = wrap(k + offset);
+        // Occupied lanes fire from an inner turret, beyond the picture.
+        const d = vent && ports.includes(a) ? 0.54 : 1;
+        rays.push({ a, d, v: -2.35, alive: true, flip: 0 });
+      }
     }
     for (const m of bugs) {
       if (!m.alive) continue;
@@ -329,6 +335,11 @@ export function descent(c: GameCtx, radio = false) {
       }
     }
   }
+  navigate(c, (word) => {
+    const i = vent?.options.indexOf(word) ?? -1;
+    if (i < 0) return;
+    target = ports[i];
+  });
   function draw(g: G) {
     g.fillStyle = "#0a0c27";
     g.fillRect(0, 0, 720, 1000);
@@ -376,6 +387,8 @@ export function descent(c: GameCtx, radio = false) {
     if (vent && !dive)
       vent.options.forEach((w, i) => {
         const a = point(ports[i], 0.82);
+        const muzzle = point(ports[i], 0.54);
+        oval(g, muzzle.x, muzzle.y, 9, 9, "#ffee91");
         c.item(g, w, vent!.mode, a.x, a.y, 92, { hl: +(c.hintOn && w === vent!.target) });
         ring(g, a.x, a.y, 57, "#ffbd76", Math.min(1, wait / 3.2));
         if (ports[i] === last && hold > 0) ring(g, a.x, a.y, 62, "#63fff8", hold / 0.42);

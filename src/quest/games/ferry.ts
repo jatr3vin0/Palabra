@@ -1,3 +1,4 @@
+import { navigate } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
@@ -275,6 +276,14 @@ export function ferry(c: GameCtx, radio = false) {
       layer = next;
     }
   }
+  navigate(c, (word) => {
+    const i = call?.options.indexOf(word) ?? -1;
+    if (i < 0) return;
+    if (!cool && !delay) {
+      const d = plan(stops[i]);
+      if (d) hop(d);
+    }
+  });
   function draw(g: G) {
     g.fillStyle = "#102b39";
     g.fillRect(0, 0, 720, 1000);

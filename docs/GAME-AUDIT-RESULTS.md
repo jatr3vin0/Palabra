@@ -1,5 +1,27 @@
 # Palabra game review
 
+## Zona and first actions on games-final
+
+Integrated `zona-fix` at `dd23a04d` in `fe0c744e`. Kept the stationary lane checks and the separate scoring requirement. No changes to word selection, scoring, game order or recorded audio.
+
+- Opened all 55 games with an emulated iPhone viewport. Used the opening pictures at about 4.4 seconds to choose a first touch, then inspected the response before reviewing the individual implementations. Zona's merge required looking at its code first. This was an opening interaction review, not 55 full human playthroughs or a physical iPhone test.
+- First actions exposed taps with no visible response, contact with the wrong object during travel and loss of health before making a choice. The common input layer uses the positions drawn on the canvas. It pulses available pictures equally and acknowledges the selected one. Each scene steers, catches, aims or walks to the selected object and still resolves its own collision. A player can cancel the route by steering. Enter or Start continues on the current heading.
+- The listening hold protects undecided players. Inputs during a reading interval retain direction and action separately. A quick direction press can drive a held axis even after the thumb lifts. Invasores holds hostile movement while awaiting a docking decision and keeps the six-second reminder. Simón queues early sequence taps. Parejas remembers cards during preview, Deletrea and Frases remember the next tile, and Bandejas remembers a tray and drop during handoff. Conecta and Bandejas start their danger timers again on interaction for each request.
+- Combat and cargo stay separate. Neon absorbs bolts at the wells, Túnel fires from inner turrets beyond occupied ports, Cápsulas intercepts shots at the convoy boundary and follows the tunnel before crossing lanes, and Defensor stops autofire for dispatches and only docks at the selected port on a tap route. Escalada holds the descent until aligned. Nieve's navigation keeps throwing distance until an enemy is frozen.
+- The original Simón tap check repeated one target instead of following the spoken sequence. The updated check records actual announcements and requires at least three correct answers. The phone and contract drivers use the player's Enter or Start input to commit a heading, since steering alone in a solver could leave the scene waiting. The contract still checks actual wins and wrong answers.
+- `LEVELS=1,5,10 node scripts/qa/listen-check.cjs` observes the first encounter at 60 Hz. For 46 games it taps the painted target after 0.1 or 12 seconds, rejects damage while listening and requires a correct answer. For nine multi-step boards it checks safe waiting only. Four games use the contract driver's approach to reach the first call. This complements the real browser taps, which cannot complete every board by tapping one item.
+- During diagnosis the new test's launch observer carried a prior target into a later session, changing the expected answer. This explains the intermittent Defensor mismatch and may also account for the earlier Escalada flag. The observer now detaches at launch and stores its own reference without writing to the engine's round. Kept the explicit port and platform safeguards.
+
+| Verification | Result |
+| --- | --- |
+| Contract A–E | 1,552/1,552 across 55 games. 550 normal wins, 495 stress wins, 177 blind non-wins, 165 wrong-answer losses, 165 full controller wins. |
+| Early and delayed first encounters | Three consecutive runs of 330/330 at levels 1, 5 and 10. Each run included 276 direct selections and 54 board waiting checks. |
+| Browser tap check | 55 games, zero wrong responses or page errors. 40 scored and 15 needed other actions. Rechecked 11 after the last edits, including successful taps in Carriles, Neon, Pompas and Zona and three correct Simón responses. |
+| Phone profile at level 1 | Reviewed 219 captures across 55 games plus 12 Defensor replacements. The old phone check passed all 55 but Defensor scored zero. Added a positive-answer requirement for standard level-one runs and used the visible dispatch row instead of an enemy-chasing solver. The other 54 already met the requirement. Defensor then scored two deliveries in each of three runs. The end screenshots use the checker's forced exit. |
+| Build and voice | Static build passed with ALLOW_MISSING_VOICE=1. No src/ TypeScript errors. 22 diagnostics remain in qa-tmp and scripts. 428 of 9,191 lines still lack clips. |
+
+Scope limits include physical hardware, subjective five-second clarity and every possible combination of button timing, enemy patterns and late-game states. The previous review of whole-word wrapping, scenery labels, power-button backgrounds and level-one writing is recorded below.
+
 ## Phone review after f3789c3a
 
 - The working branch already included 91ecc69c and e44e6036. Rechecked the control clearance in Comando, Excava, Bombas and Comecocos and confirmed the stray box behind ⚡ was gone in the seven reported games. Raised the last Buscaminas row and aligned its touch and flag positions. Moved Justa nests inward and Meteoros crystals higher after inspecting the screenshots. Phone QA now checks badge bounds in these seven collision cases.

@@ -1,3 +1,4 @@
+import { navigate } from "./listening";
 import { controls } from "./padStart";
 // CONTRACT fixed: [] swappable: [three bell faces]
 import { onSurge } from "./surge";
@@ -294,6 +295,10 @@ export function chime(c: GameCtx, radio = false) {
     }
     for (const s of stars) {
       s.y -= dt * 944;
+      if (call && s.y < 330 && [155, 360, 565].some((a) => Math.abs(a - s.x) < 65)) {
+        s.y = -99;
+        continue;
+      }
       if (cloud && badX && Math.hypot(s.x - badX, s.y - by) < 63) {
         mobs.push({ x: badX, y: by, ground: false, life: 2, v: -99, f: 0.44 });
         badX = 0;
@@ -359,6 +364,12 @@ export function chime(c: GameCtx, radio = false) {
         }
     steer({ x: dest, y: h });
   }
+  navigate(c, (word) => {
+    const i = call?.options.indexOf(word) ?? -1;
+    if (i < 0) return;
+    steer({ x: bx, y: 545 });
+    if (turns % 3 !== i && read > 0.4) flip();
+  });
   function draw(g: G) {
     g.fillStyle = "#479776";
     g.fillRect(0, 0, 720, 1000);

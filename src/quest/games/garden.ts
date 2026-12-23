@@ -1,3 +1,4 @@
+import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
@@ -246,7 +247,7 @@ export function garden(c: GameCtx, radio = false) {
     if (c.over) return;
     dt *= c.speed;
     if (read > 0) {
-      read -= dt;
+      read = reading(c, read - dt);
       return;
     }
     t += dt * (alarm > 0 ? 1.4 : 1);
@@ -300,8 +301,15 @@ export function garden(c: GameCtx, radio = false) {
       if (d >= 0) step(d);
     }
   }
+  navigate(c, (word) => {
+    const i = call?.options.indexOf(word) ?? -1;
+    if (i >= 0) travelTo(chests[i]);
+  });
   function solve() {
-    const dir = plan(tools[keys]);
+    travelTo(tools[keys]);
+  }
+  function travelTo(goal: number) {
+    const dir = plan(goal);
     if (dir) step(dirs.indexOf(dir));
   }
   function plan(goal?: number) {

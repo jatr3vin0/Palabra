@@ -1,3 +1,4 @@
+import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
@@ -318,7 +319,7 @@ export function vault(c: GameCtx, radio = false) {
     if (c.over) return;
     dt *= c.speed;
     if (read > 0) {
-      read = Math.max(0, read - dt);
+      read = reading(c, read - dt);
       return;
     }
     time += dt;
@@ -447,8 +448,15 @@ export function vault(c: GameCtx, radio = false) {
     retain(masks, (a) => !a.gone);
   }
   setup();
+  navigate(c, (word) => {
+    const i = call?.options.indexOf(word) ?? -1;
+    if (i >= 0) travelTo(slots[i]);
+  });
   function pilot() {
-    const d = plan(call ? slots[call.options.indexOf(call.target)] : -1);
+    travelTo(call ? slots[call.options.indexOf(call.target)] : -1);
+  }
+  function travelTo(goal: number) {
+    const d = plan(goal);
     if (d === 4) plant();
     else if (d !== undefined) tap = d;
   }

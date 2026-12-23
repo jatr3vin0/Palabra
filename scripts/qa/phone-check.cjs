@@ -172,6 +172,9 @@ function watch([id, level, src]) {
           Y = b.top + (m.b * x + m.d * y + m.f) * ky,
           px = size * Math.hypot(m.a, m.b) * kx;
         const inside = X > 4 && X < innerWidth - 4 && Y > 4 && Y < innerHeight - 4;
+        // Defensor shows each port on the terrain and in the dispatch row.
+        // Use the fixed row, independent of camera position.
+        if (id === "defensor" && inside && w.es === r.w && y === 373) r.port = { x: X, y: Y };
         if (px >= 34 && inside) r.seen[w.id] ??= performance.now();
         // Check the full badge near thumb controls, not only its center.
         const radius = ["justa", "meteoros"].includes(id)
@@ -293,6 +296,18 @@ async function check(b, id, level) {
       .evaluate(() => {
         const s = window.__quest.session();
         if (!s || s.over) return "over";
+        const call = W.rounds.at(-1);
+        if (call?.port && !call.done) {
+          if (call.sent || performance.now() - call.t < 800) return null;
+          call.sent = true;
+          return { ...call.port, touch: true };
+        }
+        // Navigation-only solvers change the heading without dispatching a
+        // pointer event. Commit the heading with the player's Enter control.
+        if (s.scene.listening?.()) {
+          window.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter" }));
+          window.dispatchEvent(new KeyboardEvent("keyup", { key: "Enter" }));
+        }
         const v = window.__quest.solve();
         if (!v) return null;
         const c = document.querySelector("canvas").getBoundingClientRect(),
@@ -301,7 +316,8 @@ async function check(b, id, level) {
       })
       .catch(() => null);
     if (pt === "over") break;
-    if (pt) {
+    if (pt?.touch) await p.touchscreen.tap(pt.x, pt.y);
+    else if (pt) {
       await p.mouse.move(pt.x, pt.y);
       await p.mouse.down();
       if (pt.to) await p.mouse.move(pt.to.x, pt.to.y, { steps: 4 });
@@ -372,6 +388,7 @@ async function check(b, id, level) {
   if (r.end.length) bad.push("END " + r.end);
   if (er.length) bad.push("ERROR " + er[0].slice(0, 80));
   if (r.eng.length) bad.push("ENGLISH " + r.eng.slice(0, 4).join(" | "));
+  if (level === 1 && SECS >= 24 && r.rounds && !r.right) bad.push("NO-ANSWER in " + SECS + " s");
   if (!r.rounds) bad.push("NO-WORD no word asked in " + SECS + " s");
   console.log(
     JSON.stringify({ id, level, ok: !bad.length, bad, rounds: r.rounds, right: r.right, noclip: r.noclip.length }),

@@ -331,3 +331,7 @@ The 55-game report is in docs/GAME-AUDIT-RESULTS.md. The expanded contract has 1
 ### §9r Phone review on games-final
 
 The contract now covers 1,552 cases including all three blind lanes in Carrera and Zona. The follow-up phone sweep covered levels 1, 5 and 10 in all 55 games. See docs/GAME-AUDIT-RESULTS.md for the visual fixes, normal-speed coverage and limitations. No new speech.
+
+### §9s Zona and first actions
+
+On games-final, zona-fix (dd23a04d) is integrated with the existing stationary-lane protection. Picture taps now use the locations painted on screen and a scene-specific action. Keep the listening hold, early direction and action buffers, and the separation between automatic fire and word selection when editing a scene. Run scripts/qa/tap-check.cjs and the 330 cases in LEVELS=1,5,10 node scripts/qa/listen-check.cjs alongside the contract and phone checks. A tap result of "none" needs separate evidence. See docs/GAME-AUDIT-RESULTS.md.

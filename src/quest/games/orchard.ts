@@ -1,3 +1,4 @@
+import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
@@ -314,7 +315,7 @@ export function orchard(c: GameCtx, radio = false) {
     if (ready) return;
     drop();
     if (call && read > 0) {
-      read -= dt;
+      read = reading(c, read - dt);
       return;
     }
     elapsed += dt;
@@ -324,6 +325,12 @@ export function orchard(c: GameCtx, radio = false) {
     }
   }
   // Replan after each step. Compare escape space as well as distance to fruit.
+  navigate(c, (word) => {
+    const i = call?.options.indexOf(word) ?? -1;
+    if (i < 0) return;
+    const d = plan(spots[i]);
+    if (d) turn(dirs.indexOf(d));
+  });
   function solve() {
     const d = plan(target());
     if (d) turn(dirs.indexOf(d));

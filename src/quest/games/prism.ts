@@ -1,3 +1,4 @@
+import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
@@ -203,7 +204,7 @@ export function prism(c: GameCtx, radio = false) {
     if (c.over) return;
     dt *= c.speed;
     if (read > 0) {
-      read = Math.max(0, read - dt);
+      read = reading(c, read - dt);
       return;
     }
     time += dt;
@@ -434,8 +435,15 @@ export function prism(c: GameCtx, radio = false) {
     }
     if (Math.abs(middle - hero.x) > 28) return { dx: Math.sign(middle - hero.x) };
   }
+  navigate(c, (word) => {
+    const i = cache?.options.indexOf(word) ?? -1;
+    if (i >= 0) travelTo(i);
+  });
   function pilot() {
-    const p = plan(cache ? cache.options.indexOf(cache.target) : 0);
+    travelTo(cache ? cache.options.indexOf(cache.target) : 0);
+  }
+  function travelTo(goal: number) {
+    const p = plan(goal);
     step = 0;
     if (p?.dx) input(p.dx < 0 ? "left" : "right");
     if (p?.dy) input(p.dy < 0 ? "up" : "down");

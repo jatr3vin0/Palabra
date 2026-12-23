@@ -87,7 +87,14 @@ export function chimes(c: GameCtx) {
   }
   let spoken = 0;
   begin();
+  const early: number[] = [];
   function strike(i: number) {
+    if (phase === "listen" && i >= 0 && early.length < seq.length - index) {
+      early.push(i);
+      c.sfx("tick");
+      c.fx.burst(x(i), y(i), "#8bfff6", 12);
+      return;
+    }
     if (phase !== "echo" || c.over || i < 0) return;
     const word = round.options[seq[index]];
     const ok = round.options[i] === word;
@@ -117,7 +124,10 @@ export function chimes(c: GameCtx) {
   function update(dt: number) {
     if (c.over) return;
     glow = Math.max(0, glow - dt);
-    if (phase === "echo") return;
+    if (phase === "echo") {
+      if (!glow && early.length) strike(early.shift()!);
+      return;
+    }
     clock -= dt;
     if (clock > 0) return;
     if (phase === "next" || phase === "retry") {
@@ -129,6 +139,7 @@ export function chimes(c: GameCtx) {
         length++;
         list++;
       }
+      early.length = 0;
       index = 0;
       phase = "listen";
       begin();

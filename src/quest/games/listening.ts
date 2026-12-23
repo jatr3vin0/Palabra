@@ -1,0 +1,218 @@
+// A tap identifies the physical object in the rendered frame. Navigation receives
+// only that object's index, never the solution, and the scene still owns collisions.
+import type { GameCtx, GameDef, Round, Dir } from "../engine";
+type Token = Round["target"];
+type Badge = { word: Token; x: number; y: number; radius: number };
+type Intent = {
+  waiting: boolean;
+  reading: boolean;
+  acted: boolean;
+  choice?: Token;
+  follow?: (w: Token) => void;
+};
+const intents = new WeakMap<GameCtx, Intent>();
+export function navigate(c: GameCtx, follow: (w: Token) => void) {
+  const state = intents.get(c);
+  if (state) state.follow = follow;
+}
+export function reading(c: GameCtx, remaining: number) {
+  const s = intents.get(c);
+  if (s) {
+    s.reading = remaining > 0;
+    s.waiting = !s.reading && !s.acted;
+  }
+  return Math.max(0, remaining);
+}
+export function chosen(c: GameCtx) {
+  return intents.get(c)?.choice;
+}
+const countdown = new Set(
+  "barriles tuberias comando justa piramide excava hamburguesa pompas arcoiris nieve selva misiles bombas laberinto piedras flipper comecocos honda serpiente buscaminas empuja".split(
+    " ",
+  ),
+);
+const board = new Set(
+  "deletrea frases bandejas conecta parejas adivina ahorcado crucigrama bloques columnas gemas pildoras burbujas".split(
+    " ",
+  ),
+);
+const live = new Set(
+  "neon escuadron meteoros capsulas campanas modulo ciempies aviones rayo tunel defensor carrera carriles calle ladrillos vuelo escalada aventura".split(
+    " ",
+  ),
+);
+
+export function withListening(game: GameDef): GameDef {
+  if (!countdown.has(game.id) && !live.has(game.id) && !board.has(game.id)) return game;
+  return {
+    ...game,
+    make(c) {
+      const s: Intent = { waiting: false, reading: false, acted: false };
+      intents.set(c, s);
+      let active: Round | undefined;
+      let buffered: Dir | undefined;
+      let action = false;
+      let captured = false;
+      let count = 0;
+      const badges: Badge[] = [];
+      const { round, answer, item } = c;
+      c.round = function (...args) {
+        active = round.apply(c, args);
+        action = false;
+        s.choice = buffered = undefined;
+        s.acted = false;
+        s.reading = countdown.has(game.id);
+        s.waiting = board.has(game.id);
+        count = 0;
+        return active;
+      };
+      c.answer = function (...args) {
+        action = false;
+        active = s.choice = buffered = undefined;
+        s.waiting = s.reading = false;
+        count = 0;
+        answer.apply(c, args);
+      };
+      c.item = function (g, w, mode, x, y, size, o) {
+        item.call(c, g, w, mode, x, y, size, o);
+        if (!active || !active.options.includes(w)) return;
+        const m = g.getTransform(),
+          canvas = g.canvas;
+        const badge = (badges[count++] ??= { word: w, x: 0, y: 0, radius: 0 });
+        badge.word = w;
+        badge.x = ((m.a * x + m.c * y + m.e) * 720) / canvas.width;
+        badge.y = ((m.b * x + m.d * y + m.f) * 1000) / canvas.height;
+        badge.radius = Math.max(48, size * 0.68);
+        if (s.choice === w) {
+          g.save();
+          g.strokeStyle = "#52fff0";
+          g.lineWidth = 6;
+          g.beginPath();
+          g.arc(x, y, size * 0.61, 0, 2 * Math.PI);
+          g.stroke();
+          g.restore();
+        }
+      };
+      const scene = game.make(c);
+      const held = c.held;
+      let pulse: Dir | undefined,
+        until = 0;
+      c.held = (d) => held.call(c, d) || (pulse === d && until > c.t);
+      const { update, draw, dir, act, down, move, up, destroy } = scene;
+      function press(key: Dir | "act") {
+        s.waiting = false;
+        s.acted = true;
+        s.choice = undefined;
+        if (s.reading) {
+          if (key === "act") action = true;
+          else buffered = key;
+          c.sfx("tick");
+          return;
+        }
+        if (key === "act") act?.call(scene);
+        else dir?.call(scene, key);
+      }
+      scene.listening = () => s.waiting;
+      scene.resume = () => {
+        s.waiting = false;
+        s.acted = true;
+        c.sfx("tick");
+      };
+      const typed = scene.typed;
+      if (typed)
+        scene.typed = (e) => {
+          if (e.key !== "Enter") {
+            s.waiting = false;
+            s.acted = true;
+          }
+          typed.call(scene, e);
+        };
+      if (dir) scene.dir = (d) => press(d);
+      if (act) scene.act = () => press("act");
+      scene.down = (p) => {
+        s.waiting = false;
+        s.acted = true;
+        captured = false;
+        let best = Infinity;
+        if (s.follow && active)
+          for (let i = 0; i < count; i++) {
+            const b = badges[i];
+            const distance = Math.hypot(p.x - b.x, p.y - b.y);
+            if (distance <= b.radius && distance < best) {
+              best = distance;
+              s.choice = b.word;
+              captured = true;
+            }
+          }
+        if (captured) {
+          buffered = undefined;
+          action = false;
+          c.sfx("tick");
+          c.fx.burst(p.x, p.y, "#58f4ff", 10);
+        } else {
+          s.choice = undefined;
+          down?.call(scene, p);
+        }
+      };
+      scene.move = (p) => {
+        if (!captured) move?.call(scene, p);
+      };
+      scene.up = (p) => {
+        if (!captured) up?.call(scene, p);
+        captured = false;
+      };
+      scene.draw = (g) => {
+        count = 0;
+        draw.call(scene, g);
+        if (s.waiting && !board.has(game.id) && count > 1 && !c.over) {
+          // Pulse all choices equally. Never disclose the answer.
+          g.save();
+          g.setTransform(g.canvas.width / 720, 0, 0, g.canvas.height / 1000, 0, 0);
+          g.lineWidth = 4;
+          g.strokeStyle = "#80eeff";
+          g.globalAlpha = 0.55 + 0.28 * Math.sin(c.t * 5);
+          for (let i = 0; i < count; i++) {
+            const b = badges[i];
+            g.beginPath();
+            g.arc(b.x, b.y, b.radius, 0, Math.PI * 2);
+            g.stroke();
+          }
+          g.restore();
+        }
+      };
+      scene.update = (dt) => {
+        if (active && !s.acted && !s.reading && (count >= 3 || board.has(game.id))) s.waiting = true;
+        if (s.waiting && !c.over) {
+          if (!c.held("left") && !c.held("right") && !c.held("up") && !c.held("down")) return;
+          s.waiting = false;
+          s.acted = true;
+        }
+        if (!s.reading) {
+          if (buffered) {
+            const key = buffered;
+            buffered = undefined;
+            // A press released during narration still drives held-axis games.
+            if (game.id === "barriles" || game.id === "tuberias" || game.id === "comando") {
+              pulse = key;
+              until = c.t + 0.115;
+            }
+            press(key);
+          }
+          if (action) {
+            action = false;
+            press("act");
+          }
+          if (s.choice) s.follow?.(s.choice);
+        }
+        update.call(scene, dt);
+      };
+      scene.destroy = () => {
+        c.held = held;
+        destroy?.call(scene);
+        intents.delete(c);
+        Object.assign(c, { round, item, answer });
+      };
+      return scene;
+    },
+  };
+}

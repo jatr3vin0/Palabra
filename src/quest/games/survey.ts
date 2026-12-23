@@ -1,3 +1,4 @@
+import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
@@ -323,6 +324,13 @@ export function survey(c: GameCtx, radio = false) {
       c.sfx("tick");
     }
   }
+  navigate(c, (word) => {
+    const i = report?.options.indexOf(word) ?? -1;
+    if (i >= 0) {
+      cursor = markers[i];
+      reveal(cursor);
+    }
+  });
   function update(dt: number) {
     if (c.over) return;
     dt *= c.speed;
@@ -347,7 +355,7 @@ export function survey(c: GameCtx, radio = false) {
       }
       return;
     }
-    read = Math.max(0, read - dt);
+    if (read > 0) read = reading(c, read - dt);
     if (!scanning() && hold >= 0 && (heldFor += dt) > 0.56) {
       flag(hold);
       hold = -1;

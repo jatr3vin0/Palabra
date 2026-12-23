@@ -34,6 +34,9 @@ export type Hooks = { prompt(p: Prompt | null): void; hud(h: Hud): void; finish(
 export interface Scene {
   update(dt: number): void;
   draw(g: CanvasRenderingContext2D): void;
+  /** Start or Enter keeps the current position during an unanswered call. */
+  listening?(): boolean;
+  resume?(): void;
   down?(p: Pt): void;
   move?(p: Pt): void;
   up?(p: Pt): void;
@@ -161,6 +164,12 @@ export class Engine {
     on(canvas, "pointercancel", up);
     on(window, "keydown", (e: KeyboardEvent) => {
       notifyUserGesture();
+      if (e.key === "Enter" && this.scene?.listening?.()) {
+        e.preventDefault();
+        if (!e.repeat) this.scene.resume?.();
+        this.keys.add(e.key);
+        return;
+      }
       this.scene?.typed?.(e);
       if (e.defaultPrevented) return;
       const d = KEYDIR[e.key];
@@ -223,7 +232,10 @@ export class Engine {
     else if (this.repeatKeys && now.size && this.padRepeat <= 0) this.padRepeat = 0.14;
     const fire = fresh.length ? fresh : this.repeatKeys && this.padRepeat === 0.14 ? [...now] : [];
     for (const d of fire) this.scene?.dir?.(d);
-    if (act && !this.padBtn) this.scene?.act?.();
+    if (act && !this.padBtn) {
+      if (b(9) && this.scene?.listening?.()) this.scene.resume?.();
+      else this.scene?.act?.();
+    }
     this.padDirs = now;
     this.padBtn = act;
   }

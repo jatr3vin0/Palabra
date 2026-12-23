@@ -1,3 +1,4 @@
+import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
@@ -209,7 +210,7 @@ export function rapids(c: GameCtx, radio = false) {
     if (c.over) return;
     dt *= c.speed;
     if (read > 0) {
-      read = Math.max(0, read - dt);
+      read = reading(c, read - dt);
       view += (h - view) * Math.min(1, dt * 8);
       return;
     }
@@ -265,6 +266,15 @@ export function rapids(c: GameCtx, radio = false) {
     lane = call ? call.options.indexOf(call.target) : 0;
     jump();
   }
+  navigate(c, (word) => {
+    const i = call?.options.indexOf(word) ?? -1;
+    if (i >= 0) {
+      if (!flight && !wet) {
+        lane = i;
+        jump();
+      }
+    }
+  });
   function draw(g: G) {
     g.fillStyle = "#0d637c";
     g.fillRect(0, 0, 720, 1000);

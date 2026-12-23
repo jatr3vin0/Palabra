@@ -1,3 +1,4 @@
+import { navigate, chosen } from "./listening";
 import { mission, onSurge, tier } from "./review";
 /**
  * AVENTURA DEL PEREGRINO — a real side-scrolling platformer with worlds and levels.
@@ -477,8 +478,16 @@ export const aventura: GameDef = mission({
         ctx.sfx("good");
       }
     };
+    let destination: number | undefined;
+    navigate(ctx, (word) => {
+      const gate = lev.gates[gi];
+      if (!gate?.active || !gate.rd) return;
+      const i = gateWords(gate).indexOf(word);
+      if (i >= 0) destination = i;
+    });
     const answerGate = (g: Gate, i: number, sx: number, sy: number): boolean => {
-      if (ctx.t - calledAt < 1.0) return false;
+      if (ctx.t - calledAt < 1 || (chosen(ctx) && gateWords(g)[i] !== chosen(ctx))) return false;
+      destination = undefined;
       const ok = gateWords(g)[i]?.id === g.rd?.target.id;
       if (ok) {
         gear = powers[gi % 3];
@@ -614,7 +623,25 @@ export const aventura: GameDef = mission({
         // ---- input
         let ax = (ctx.held("right") ? 1 : 0) - (ctx.held("left") ? 1 : 0),
           jumpHeld = ctx.held("up");
-        if (botOn) {
+        if (chosen(ctx) && destination !== undefined) {
+          const gate = lev.gates[gi];
+          const x =
+            gate.type === "bichos"
+              ? lev.ens.find((e) => e.gate === gi && e.idx === destination)?.x
+              : doorX(gate, destination);
+          if (x != null) {
+            const error = x - P.x - (P.vx * Math.abs(P.vx)) / 6400;
+            ax = Math.abs(error) < 5 ? 0 : Math.sign(error);
+            if (
+              P.on &&
+              ctx.t - calledAt > 1 &&
+              Math.abs(P.x - x) < (gate.type === "bichos" ? 50 : 16) &&
+              Math.abs(P.vx) < 100
+            )
+              jumpPress();
+            jumpHeld = P.vy < 0;
+          }
+        } else if (botOn) {
           const gg = lev.gates[gi];
           ax = 1;
           jumpHeld = botHold > 0;

@@ -1,3 +1,4 @@
+import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
@@ -317,11 +318,18 @@ export function depot(c: GameCtx, radio = false) {
       }
     } else c.sfx("tick");
   }
+  navigate(c, (word) => {
+    const i = call?.options.indexOf(word) ?? -1;
+    if (i >= 0) {
+      fork = i;
+      deliver();
+    }
+  });
   function update(dt: number) {
     dt *= c.speed;
     clock = Math.max(0, clock - dt);
     pace -= dt;
-    read = Math.max(0, read - dt);
+    if (read > 0) read = reading(c, read - dt);
     if (clear && !c.over) {
       clear = Math.max(0, clear - dt);
       if (!clear) {

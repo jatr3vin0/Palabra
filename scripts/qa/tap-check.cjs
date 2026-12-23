@@ -1,12 +1,139 @@
 // What a person does first: tap the right picture (level 1, iPhone profile). It must never be scored as wrong.
 // WRONG = fault. "none" = taps are not an answer in this game (fine for steering games, but look at it).  Usage: node scripts/qa/tap-check.cjs [ids]
 const { chromium, devices } = require("playwright");
-const URL=process.env.QUEST_URL||"http://127.0.0.1:8123/";
-(async()=>{const b=await chromium.launch();let ids=process.argv.slice(2);if(!ids.length){const p=await b.newPage();await p.goto(URL);await p.waitForFunction(()=>window.__quest);ids=await p.evaluate(()=>__quest.games);await p.close()}const q=[...ids];
-await Promise.all([0,1,2,3].map(async()=>{for(let id;id=q.shift();){const cx=await b.newContext({...devices["iPhone 14 Pro"],defaultBrowserType:undefined,deviceScaleFactor:1});const p=await cx.newPage();try{
-await p.goto(URL);await p.waitForFunction(()=>window.__quest);
-await p.evaluate((id)=>{const q=__quest,s0=q.save();s0.gender="boy";s0.stage=2;for(let i=0;i<3;i++)q.learn(i);q.closeAll();window.W={ans:[],pos:{},t:null};const e=q.engine;let s=e.session;
-Object.defineProperty(e,"session",{configurable:true,get:()=>s,set(n){s=n;if(!n)return;const r=n.round,i=n.item,a=n.answer;n.round=function(){const z=r.apply(this,arguments);W.t=z.target.id;W.opts=z.options.map(o=>o.id);W.pos={};return z};n.answer=function(ok){W.ans.push(ok);return a.apply(this,arguments)};n.item=function(g,w,m,x,y){const v=i.apply(this,arguments),c=g.canvas;if(c&&c.isConnected){const k=g.getTransform(),bb=c.getBoundingClientRect();W.pos[w.id]={x:bb.left+(k.a*x+k.c*y+k.e)*bb.width/c.width,y:bb.top+(k.b*x+k.d*y+k.f)*bb.height/c.height,at:performance.now()}}return v}}});
-if(id==="aventura")q.pickLevel(0,0);else q.play(id,undefined,undefined,1)},id);
-await p.waitForTimeout(5500);let taps=0;for(let k=0;k<5;k++){const o=await p.evaluate(()=>{const z=W.pos[W.t];return z&&performance.now()-z.at<300&&z.x>5&&z.x<innerWidth-5&&z.y>60&&z.y<innerHeight-5?z:null});if(o){await p.touchscreen.tap(o.x,o.y);taps++}await p.waitForTimeout(2200)}
-const a=await p.evaluate(()=>W.ans);const w=a.filter(x=>!x).length;console.log((w?"WRONG ":a.length?"ok    ":"none  ")+id,"taps",taps,"answers",a.join(","))}catch(e){console.log("ERR",id,e.message.slice(0,80))}await cx.close()}}));await b.close()})();
+const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
+(async () => {
+  const b = await chromium.launch();
+  let ids = process.argv.slice(2);
+  if (!ids.length) {
+    const p = await b.newPage();
+    await p.goto(URL);
+    await p.waitForFunction(() => window.__quest);
+    ids = await p.evaluate(() => __quest.games);
+    await p.close();
+  }
+  const q = [...ids];
+  await Promise.all(
+    [0, 1, 2, 3].map(async () => {
+      for (let id; (id = q.shift());) {
+        const cx = await b.newContext({
+          ...devices["iPhone 14 Pro"],
+          defaultBrowserType: undefined,
+          deviceScaleFactor: 1,
+        });
+        const p = await cx.newPage();
+        try {
+          await p.goto(URL);
+          await p.waitForFunction(() => window.__quest);
+          await p.evaluate((id) => {
+            const q = __quest,
+              s0 = q.save();
+            s0.gender = "boy";
+            s0.stage = 2;
+            for (let i = 0; i < 3; i++) q.learn(i);
+            q.closeAll();
+            window.W = { ans: [], pos: {}, t: null };
+            const e = q.engine;
+            let s = e.session;
+            Object.defineProperty(e, "session", {
+              configurable: true,
+              get: () => s,
+              set(n) {
+                s = n;
+                if (!n) return;
+                const r = n.round,
+                  i = n.item,
+                  a = n.answer,
+                  voice = n.say;
+                n.say = function (line) {
+                  if (id === "simon" && W.cards) {
+                    const card = W.cards.find((w) => w.es === line);
+                    if (card) W.sequence.push(card.id);
+                  }
+                  return voice.apply(this, arguments);
+                };
+                n.round = function () {
+                  const z = r.apply(this, arguments);
+                  W.cards = z.options;
+                  W.sequence = [];
+                  W.index = 0;
+                  W.t = z.target.id;
+                  W.opts = z.options.map((o) => o.id);
+                  W.pos = {};
+                  return z;
+                };
+                n.answer = function (ok) {
+                  W.ans.push(ok);
+                  if (ok) W.index++;
+                  return a.apply(this, arguments);
+                };
+                n.item = function (g, w, m, x, y) {
+                  const v = i.apply(this, arguments),
+                    c = g.canvas;
+                  if (c && c.isConnected) {
+                    const k = g.getTransform(),
+                      bb = c.getBoundingClientRect();
+                    W.pos[w.id] = {
+                      x:
+                        bb.left +
+                        ((k.a * x + k.c * y + k.e) * bb.width) / c.width,
+                      y:
+                        bb.top +
+                        ((k.b * x + k.d * y + k.f) * bb.height) / c.height,
+                      at: performance.now(),
+                    };
+                  }
+                  return v;
+                };
+              },
+            });
+            if (id === "aventura") q.pickLevel(0, 0);
+            else q.play(id, undefined, undefined, 1);
+          }, id);
+          await p.waitForTimeout(5500);
+          let taps = 0;
+          for (let k = 0; k < (id === "simon" ? 10 : 5); k++) {
+            const o = await p.evaluate((id) => {
+              // A Simón round contains several spoken answers. Follow speech in order,
+              // never the private solution or the round's original target after each tap.
+              if (
+                id === "simon" &&
+                __quest.session().scene.dbg().phase !== "echo"
+              )
+                return null;
+              const z = W.pos[id === "simon" ? W.sequence[W.index] : W.t];
+              return z &&
+                performance.now() - z.at < 300 &&
+                z.x > 5 &&
+                z.x < innerWidth - 5 &&
+                z.y > 60 &&
+                z.y < innerHeight - 5
+                ? z
+                : null;
+            }, id);
+            if (o) {
+              await p.touchscreen.tap(o.x, o.y);
+              taps++;
+            }
+            await p.waitForTimeout(id === "simon" ? 1200 : 2200);
+          }
+          const a = await p.evaluate(() => W.ans);
+          const w = a.filter((x) => !x).length;
+          if (w || (id === "simon" && a.length < 3)) process.exitCode = 1;
+          console.log(
+            (w ? "WRONG " : a.length ? "ok    " : "none  ") + id,
+            "taps",
+            taps,
+            "answers",
+            a.join(","),
+          );
+        } catch (e) {
+          process.exitCode = 1;
+          console.log("ERR", id, e.message.slice(0, 80));
+        }
+        await cx.close();
+      }
+    }),
+  );
+  await b.close();
+})();

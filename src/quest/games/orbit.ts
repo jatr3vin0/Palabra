@@ -1,4 +1,5 @@
 // CONTRACT fixed: [] swappable: [three mining bearings]
+import { navigate } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
@@ -125,6 +126,7 @@ export function orbit(c: GameCtx, radio = false) {
       if (delay > 0) return;
       place();
       active = call = c.round(3);
+      retain(shots, (s) => s.hostile);
       warm = 3.2;
       const r = rocks.find((v) => !v.family && v.size === 2) ?? rocks.find((v) => !v.family);
       if (r) r.family = call;
@@ -321,7 +323,7 @@ export function orbit(c: GameCtx, radio = false) {
         r.beamed = true;
     salvage(dt);
     if (dead) return;
-    if (shooting) fire();
+    if (shooting && !call) fire();
     for (const r of rocks) {
       move(r, dt);
       if (near(ship, r) < radius(r) + 12) hurt();
@@ -433,6 +435,13 @@ export function orbit(c: GameCtx, radio = false) {
     point(p);
     shooting = true;
   }
+  navigate(c, (word) => {
+    const i = call?.options.indexOf(word) ?? -1;
+    if (i < 0) return;
+    immune = Math.max(immune, 0.25);
+    desired = bearing(crystals[i]);
+    shooting = true;
+  });
   function draw(g: G) {
     g.fillStyle = "#0c1831";
     g.fillRect(0, 0, 720, 1000);

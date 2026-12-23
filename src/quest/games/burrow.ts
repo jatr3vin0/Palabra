@@ -1,3 +1,4 @@
+import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
@@ -341,7 +342,7 @@ export function mine(c: GameCtx, radio = false) {
     if (c.over) return;
     dt *= c.speed;
     if (read > 0) {
-      read = Math.max(0, read - dt);
+      read = reading(c, read - dt);
       return;
     }
     time += dt;
@@ -602,8 +603,15 @@ export function mine(c: GameCtx, radio = false) {
     tap = d;
     face = d;
   }
+  navigate(c, (word) => {
+    const i = kit?.options.indexOf(word) ?? -1;
+    if (i >= 0) travelTo(bins[i]);
+  });
   function pilot() {
-    const step = plan(kit ? bins[kit.options.indexOf(kit.target)] : -1);
+    travelTo(kit ? bins[kit.options.indexOf(kit.target)] : -1);
+  }
+  function travelTo(goal: number) {
+    const step = plan(goal);
     if (step != null) {
       order(step % 4);
       if (step >= 4) pump();
