@@ -110,6 +110,7 @@ function watch([id, level, src]) {
       if (r && !r.done) {
         r.done = performance.now();
         r.ok = ok;
+        if (id === "comando" && W.rounds.length === 1) W.rescue = ok && s.lives === W.initialLives;
       }
       return answer.apply(this, arguments);
     };
@@ -228,6 +229,7 @@ function watch([id, level, src]) {
     if (id === "aventura") q.pickLevel(Math.floor((level - 1) / 4), (level - 1) % 4);
     else q.play(id, undefined, undefined, level);
     if (session?.def.id !== id || session.level !== level) throw Error("Wrong session for " + id);
+    W.initialLives = session.lives;
     const draw = session.scene.draw;
     session.scene.draw = function (g) {
       // These games render letter or phrase fragments, not their source
@@ -328,8 +330,8 @@ async function check(b, id, level) {
       shot |= 2;
       await p.screenshot({ path: `${SHOTS}/${id}-L${level}-right.png` });
     }
-    // The second bulkhead triggers a streak while the player is still steering.
-    if (SHOTS && id === "modulo" && !(shot & 4) && (await p.evaluate(() => {
+    // Check that the second streak leaves the player and hazards visible.
+    if (SHOTS && (id === "modulo" || id === "comando") && !(shot & 4) && (await p.evaluate(() => {
       const second = W.rounds.filter((r) => r.ok)[1];
       return second && performance.now() - second.done >= 410;
     }))) {
@@ -357,6 +359,7 @@ async function check(b, id, level) {
       r.tiles ? !r.tilesAt || r.tilesAt - r.t > 1500 : r.ids.some((i) => !r.seen[i] || r.seen[i] - r.t > 1500),
     );
     return {
+      rescue: W.rescue,
       covered: W.covered,
       rounds: W.rounds.length,
       right: W.rounds.filter((r) => r.ok).length,
@@ -389,6 +392,7 @@ async function check(b, id, level) {
     ),
   );
   const bad = [];
+  if (id === "comando" && SECS >= 10 && !r.rescue) bad.push("FIRST RESCUE missing, wrong or took damage");
   if (r.covered.length) bad.push("OVERPAINT " + r.covered.join(", "));
   if (r.mute.length) bad.push("SOUND " + r.mute.length + "/" + r.called + " " + r.mute.join(", "));
   if (r.late) bad.push(`LATE ${r.late}/${r.judged}`);

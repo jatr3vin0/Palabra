@@ -1,6 +1,6 @@
 # Games-final rebuild
 
-In order by type. Only entries marked complete have passed their release checks. Next game is Comando. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
+In order by type. Only entries marked complete have passed their release checks. Next game is Aventura. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
 
 ## Runners
 
@@ -140,3 +140,10 @@ The expanded contract also passed 740/740 cases for the first ten games.
 - Hook. Choose a city battery by ear and use its distinctive blast pattern to set up a sky-wide cascade before the raid hits.
 - Sky taps set a safe aim point. Picture taps immediately launch horizontal, radial or vertical interceptors, with city repairs on hits. Removed the city label, moved the streak and brought impacts above the batteries. Splitters, evasive missiles, mirrored and paired strikes enter at levels 3, 5, 7 and 9.
 - Aimed and fired twice on 1/5/10, saw all three blasts. Contract 70/70, WebKit taps and phone each 10/10, listening 20/20. Reviewed 40 captures.
+
+### Comando · complete
+
+- Plays 1/5/10. I mistook the forest scene for the tree. Captives slip behind answers, feedback leaves the hero invisible and the same green field and tiny counters make every outpost feel identical.
+- Hook. Shoot the lock by ear to free a squadmate who covers your advance through a fortified convoy.
+- Immediate locked shots rescue a covering runner, misses bring a charging sentry. Separated the cage, robot patrols, streak and road. Removed blinking, the default target ring and crowded counters. Fronts change every two levels with sentry rotations, alternating laser intervals, staggered formations and twilight ambushes.
+- Replayed rescues, jumps and wrong shots on 1/5/10. Fixed a solver waiting for a clear line and added a first-rescue damage check after seeing a lost heart in a passing capture. Contract 70/70, WebKit phone and taps each 10/10, listening 20/20. Reviewed 50 captures. Levels 9 and 10 timed out during rebuild and passed three times on the stable build.
