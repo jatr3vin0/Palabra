@@ -1,6 +1,6 @@
 # Games-final rebuild
 
-In order by type. Only entries marked complete have passed their release checks. Next game is Cápsulas. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
+In order by type. Only entries marked complete have passed their release checks. Next game is Escuadrón. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
 
 ## Runners
 
@@ -54,3 +54,10 @@ In order by type. Only entries marked complete have passed their release checks.
 - Hook. Turn a bunker into a prism cannon with the spoken picture and sweep its splitting beam through a descending fleet.
 - Named shelters repair and grant a shield and split fire. Wrong docking shatters the shelter. Only enemy shots chip blocks. New formations, bobbing ranks, crossfire and a final fleet burst. Held combat fire cannot dock for the next word.
 - Replayed 1/5/10 and limited the opening blast to one alien after seeing it spend the whole charge. Manual follow-up shots kept the shelter intact. Contract 28/28, listening 20/20, WebKit first taps 10/10 and phone 10/10. Reviewed 40 captures.
+
+### Cápsulas · complete
+
+- Plays 1/5/10. A tapped capsule took seconds to reach and gave little sign of lock. Weapon effects made it look like shots crossed the choices. The low capsule met the up button and the empty upgrade tray obscured the tunnel.
+- Hook. Lock onto a spoken capsule, dash through the rock channel and leave a blazing afterimage that fires alongside you.
+- A tap locks a gold tether and flies the ship into its chosen capsule. Correct pickups power trail fire and a short speed burst. Mistakes end both and reset gun tier. Smoothed tunnel chambers, moved cargo above controls, hid empty equipment, changed formations and added flanking and rotating core fire.
+- Two successive pickups at 1/5/10 with all hearts. Level 1 contract time fell from 94 to 84 s. Contract 28/28, WebKit taps 10/10 (30 correct taps), phone 10/10, listening 20/20. Reviewed 40 captures. Three clip gaps including repeats.

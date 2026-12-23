@@ -87,6 +87,11 @@ export function flight(c: GameCtx, radio = false) {
     tier = 1,
     boost = 0,
     wrong = 0;
+  const band = Math.floor((level - 1) / 2);
+  let targetLane = -1,
+    dash = 0,
+    returning = 0,
+    trailFire = 0;
   const couriers = Array.from({ length: 3 }, () => ({ x: 0, y: 0 }));
   let echo: Round | undefined,
     recovery = 0,
@@ -117,14 +122,29 @@ export function flight(c: GameCtx, radio = false) {
       delivery = c.round(3);
       retain(bolts, (b) => b.bad);
       approach = 0;
+      targetLane = -1;
+      dash = 0;
     }
     approach += dt;
+    if (targetLane >= 0) dash = Math.min(1, dash + dt * 1.48);
+    // Move both ends of the interception. Keyboard and pad pilots can
+    // still fly up to any of the three couriers in the normal approach.
+    const flightX = 572 - Math.max(0, approach - 3.2) * 187;
+    const useDash = targetLane >= 0;
+    const convoyX = useDash ? flightX + (x - flightX) * dash * dash : flightX;
     for (let i = 0; i < 3; i++) {
       const p = couriers[i];
-      p.x = 572 - Math.max(0, approach - 3.2) * 187;
-      const mid = clamp(centre(distance + p.x), 483, 635);
-      p.y = mid + (i - 1) * 153;
-      if (approach < 3.2 || Math.hypot(x - p.x, y - p.y) >= 61) continue;
+      p.x = convoyX;
+      const mid = clamp(centre(distance + p.x), 482, 553);
+      p.y = mid + (i - 1) * 145;
+      if (useDash && i === targetLane) {
+        x += clamp(p.x - x, -dt * 390, dt * 390);
+        y += clamp(p.y - y, -dt * 890, dt * 890);
+        tx = x;
+        ty = y;
+      }
+      if (useDash ? targetLane !== i || dash < 0.82 : approach < 3.2) continue;
+      if (Math.hypot(x - p.x, y - p.y) >= 61) continue;
       const ok = delivery.options[i] === delivery.target;
       c.answer(ok, x, y);
       if (ok && c.progress >= c.goal) {
@@ -136,6 +156,8 @@ export function flight(c: GameCtx, radio = false) {
         bank = (bank % MAX) + 1;
         tier = Math.min(4, tier + 1);
         boost = 5.8;
+        trailFire = 2.8;
+        c.sfx("good");
         // The shock front clears incoming fire, including the red hoops.
         retain(bolts, (b) => !b.bad);
 
@@ -154,6 +176,8 @@ export function flight(c: GameCtx, radio = false) {
         c.fx.burst(x, y, "#a0ffe9", 14);
       } else {
         wrong = 2.5;
+        trailFire = 0;
+        wingTime = 0;
         tier = 1;
         boost = 0;
         immune = 2.65;
@@ -161,8 +185,11 @@ export function flight(c: GameCtx, radio = false) {
 
         c.fx.burst(x, y, "#ff8a39", 22);
       }
+      if (useDash) returning = 0.68;
+      targetLane = -1;
+      dash = 0;
       delivery = undefined;
-      dispatch = 1.18;
+      dispatch = useDash ? 2.45 : 1.18;
       return;
     }
     if (couriers[delivery.options.length - 1].x < -92) {
@@ -205,17 +232,21 @@ export function flight(c: GameCtx, radio = false) {
   function half(wx: number) {
     if (wx <= 0 || wx >= END) return 271;
     // Couriers travel in a moving chamber. Use the same geometry in terrain and hit tests.
-    if (delivery && Math.abs(wx - distance - couriers[0].x) < 192) return 265;
+
     const section = Math.floor(wx / SPAN),
       a = wx % SPAN;
-    return (
+    const base =
       222 -
       level * 3 -
       Math.min(2, section) * 12 +
       30 * Math.cos(wx / 128) +
       36 * Math.cos(a / 302) +
-      Math.max(0, 1 - Math.min(a, SPAN - a) / 240) * 40
-    );
+      Math.max(0, 1 - Math.min(a, SPAN - a) / 240) * 40;
+    if (!delivery) return base;
+    const blend = clamp((240 - Math.abs(wx - distance - couriers[0].x)) / 148, 0, 1);
+    const axis = centre(wx);
+    const chamber = Math.max(265, Math.abs(axis - clamp(axis, 482, 553)) + 226);
+    return base + (chamber - base) * blend * blend * (3 - 2 * blend);
   }
   function rock(wx: number, Y: number, r: number) {
     return Math.abs(Y - centre(wx)) + r >= half(wx);
@@ -256,7 +287,7 @@ export function flight(c: GameCtx, radio = false) {
     bank = 0;
   }
   function harm() {
-    if (immune > 0 || respawn > 0 || victory || c.over) return;
+    if (immune > 0 || targetLane >= 0 || respawn > 0 || victory || c.over) return;
     clean = false;
     streak = 0;
     immune = level < 4 ? 2.25 : 1.75;
@@ -276,6 +307,8 @@ export function flight(c: GameCtx, radio = false) {
   }
   function resume() {
     delivery = undefined;
+    targetLane = -1;
+    trailFire = returning = dash = 0;
     dispatch = 0.22;
     recovery = 6.9;
     saved = escort;
@@ -322,7 +355,7 @@ export function flight(c: GameCtx, radio = false) {
         mark: kind === 2 ? Math.floor(pack / 4) % 2 : undefined,
         hp: kind === 2 ? 5 : 1 + (kind === 3 ? 1 : 0),
         kind,
-        phase: j * 0.74,
+        phase: band === 1 ? (j % 2) * Math.PI : j * 0.74,
         fire: j === 0 ? 1.35 : 4.3,
         flash: 0,
       });
@@ -333,7 +366,11 @@ export function flight(c: GameCtx, radio = false) {
     cycle += dt;
     storm -= dt;
     if (cycle < 1.5 || storm > 0) return;
-    const fan = core < coreMax * 0.5 ? 2 : 1;
+    const fan = (core < coreMax * 0.5 ? 2 : 1) + Number(band >= 3);
+    if (band >= 2 && storm <= 0) {
+      const flank = band === 4 ? Math.sin(cycle * 3) * 100 : 90;
+      fire(555, bossY() + flank, -242, -24, true);
+    }
     const angle = Math.atan2(y - bossY(), 565 - x);
     for (let k = -fan; k <= fan; k++)
       fire(555, bossY(), -230 * Math.cos(angle + k * 0.36), 230 * Math.sin(angle + k * 0.36), true);
@@ -343,6 +380,11 @@ export function flight(c: GameCtx, radio = false) {
     if (c.over) return;
     dt *= c.speed;
     t += dt;
+    trailFire = Math.max(0, trailFire - dt);
+    returning = Math.max(0, returning - dt);
+    if (returning > 0) {
+      steer(145, centre(distance + 145));
+    }
 
     immune -= dt;
     heat -= dt;
@@ -402,7 +444,7 @@ export function flight(c: GameCtx, radio = false) {
       trail[tail].x = x;
       trail[tail].y = y;
     }
-    const shift = Math.min(dt * speed, END - distance);
+    const shift = Math.min(dt * speed * (boost > 0 ? 1.17 : 1), END - distance);
     distance += shift;
     if (distance >= checkpoint + SPAN) {
       checkpoint += SPAN;
@@ -435,7 +477,7 @@ export function flight(c: GameCtx, radio = false) {
       mid = centre(wx),
       limit = half(wx) - 24;
     if (j < sections && Math.hypot(local + x - 1110, boiling(j) - y) < 61) harm();
-    if (rock(wx, y, 20)) {
+    if (targetLane < 0 && rock(wx, y, 20)) {
       harm();
       ty = y = clamp(y, mid - limit, mid + limit);
     }
@@ -456,6 +498,11 @@ export function flight(c: GameCtx, radio = false) {
       if (guns % 2) fire(x + 29, y, 735, 0);
       else for (const sign of [-1, 1]) fire(x + 26, y + sign * 11, 735, 0);
       if (guns >= 3) for (const sign of [-1, 1]) fire(x + 16, y + sign * 24, 695, sign * 142);
+      if (trailFire > 0) {
+        const past = trail[(tail + 68) % 90];
+        fire(past.x - 40, past.y - 32, 756, 0);
+        bolts[bolts.length - 1].echo = echo;
+      }
       for (let k = 1; k <= (wingTime > 0 ? 2 : escort); k++) {
         const p = trail[(tail + 90 - k * 19) % 90];
         const X = p.x - 18 * k,
@@ -581,11 +628,12 @@ export function flight(c: GameCtx, radio = false) {
   navigate(c, (word) => {
     const i = delivery?.options.indexOf(word) ?? -1;
     if (i < 0) return;
-    // Follow the tunnel until the moving courier chamber reaches the nose.
-    const mid = centre(distance + x);
-    const margin = Math.max(0, half(distance + x) - 50);
-    const row = clamp(couriers[i].y, mid - margin, mid + margin);
-    steer(146, row);
+    if (targetLane < 0) {
+      targetLane = i;
+      dash = 0;
+      drag = undefined;
+      c.sfx("jump");
+    }
   });
   function draw(g: G) {
     if (!art) {
@@ -671,7 +719,7 @@ export function flight(c: GameCtx, radio = false) {
         line(g, a, b, a, b + side * 148, "#ffbb42", 24);
         oval(g, a, b, 35, 36, "#ff9233");
         oval(g, a, b, 21, 22, "#ffefa8");
-        label(g, sector % 2 ? T.jetDown : T.jetUp, clamp(a, 90, 630), b - side * 72, 27, "#ffdb72");
+        label(g, sector % 2 ? "↓" : "↑", clamp(a, 90, 630), b - side * 72, 41, "#ffdb72");
       }
     }
     for (const a of cells) {
@@ -711,26 +759,6 @@ export function flight(c: GameCtx, radio = false) {
       slab(g, 132, 259, 456, 16, "#261e49");
       slab(g, 132, 259, (456 * core) / coreMax, 16, "#ff6477");
     }
-    if (delivery) {
-      for (let i = 0; i < delivery.options.length; i++) {
-        const p = couriers[i],
-          hint = +(showRoute(c, delivery) && delivery.options[i] === delivery.target);
-        line(g, p.x + 18, p.y, p.x + 92, p.y, "#8cfae987", 8);
-        g.save();
-        g.translate(p.x, p.y);
-        g.scale(1 / view, 1);
-        oval(g, 0, 0, 60, 60, "#071b37");
-        if (hint) {
-          const dy = -92 + Math.sin(t * 7) * 6;
-          line(g, -16, dy, 0, dy + 14, "#ffda60", 10);
-          line(g, 0, dy + 14, 16, dy, "#ffda60", 10);
-        }
-        g.restore();
-        ring(g, p.x, p.y, 55, hint ? "#ffcd57" : "#43e9d3");
-        ring(g, p.x, p.y, 62 + 5 * Math.sin(6 * t), "#8bfff0aa", 0.75);
-        c.item(g, delivery.options[i], delivery.mode, p.x, p.y, 84, { hl: hint });
-      }
-    }
     const ink = ["", "", "#49ebff", "#c997ff", "#ffc44b"][tier];
     if (wrong > 0) ring(g, x, y, 63 + 9 * Math.sin(t * 9), "#ff765d", Math.min(1, wrong));
     for (const b of bolts) {
@@ -753,6 +781,45 @@ export function flight(c: GameCtx, radio = false) {
         line(g, tailX, tailY, b.x, b.y, (ink || "#19caff") + "52", boost > 0 ? 21 : 13);
         line(g, tailX, tailY, b.x, b.y, ink || "#19caff", 9);
         line(g, tailX, tailY, b.x, b.y, "#faffff", 4);
+      }
+    }
+    if ((trailFire > 0 || targetLane >= 0) && respawn <= 0) {
+      g.save();
+      for (let j = 3; j >= 1; j--) {
+        const past = trail[(tail + 90 - j * 7) % 90];
+        g.save();
+        g.translate(past.x - 14 * j, past.y - 10 * j);
+        g.scale(1 / view, 1);
+        g.rotate(Math.PI / 2 + roll);
+        g.globalAlpha = (4 - j) * 0.19;
+        g.drawImage(art[0], -51, -51, 102, 102);
+        g.restore();
+      }
+      g.restore();
+    }
+    if (delivery) {
+      for (let i = 0; i < delivery.options.length; i++) {
+        const p = couriers[i],
+          hint = +(showRoute(c, delivery) && delivery.options[i] === delivery.target);
+        if (i === targetLane) {
+          line(g, x, y, p.x, p.y, "#ffd63e77", 32);
+          line(g, x, y, p.x, p.y, "#fff9ab", 7);
+          ring(g, p.x, p.y, 78 + 7 * Math.sin(t * 26), "#ffe596");
+        }
+        line(g, p.x + 18, p.y, p.x + 92, p.y, "#8cfae987", 8);
+        g.save();
+        g.translate(p.x, p.y);
+        g.scale(1 / view, 1);
+        oval(g, 0, 0, 60, 60, "#071b37");
+        if (hint) {
+          const dy = -92 + Math.sin(t * 7) * 6;
+          line(g, -16, dy, 0, dy + 14, "#ffda60", 10);
+          line(g, 0, dy + 14, 16, dy, "#ffda60", 10);
+        }
+        g.restore();
+        ring(g, p.x, p.y, 55, hint ? "#ffcd57" : "#43e9d3");
+        ring(g, p.x, p.y, 62 + 5 * Math.sin(6 * t), "#8bfff0aa", 0.75);
+        c.item(g, delivery.options[i], delivery.mode, p.x, p.y, 84, { hl: hint });
       }
     }
     if (respawn <= 0) {
@@ -803,10 +870,12 @@ export function flight(c: GameCtx, radio = false) {
       label(g, "×" + Math.max(tier, spread ? 3 : 1), 524, 202, 24, ink);
       if (boost > 0) slab(g, 197, 218, (310 * boost) / 5.8, 10, ink, 5);
     }
-    if (recovery > 0 || slow > 0)
+    if (!delivery && (recovery > 0 || slow > 0))
       label(g, recovery > 0 ? "↺ " + saved + " · " + recovery.toFixed(1) : T.slotSlow, 350, 277, 29, "#ffdb72");
-    glass(g, 240, 792, 240, 80, "#0f214bce", 22);
-    label(g, bank ? gear[bank - 1] + "  " + slots[bank - 1] : "◇", 360, 830, 30, "#ffeeba", 211);
+    if (bank) {
+      glass(g, 275, 790, 170, 77, "#0f214bf0", 24);
+      label(g, gear[bank - 1] + "  " + slots[bank - 1], 360, 827, 27, "#ffeeba", 152);
+    }
     if (respawn > 0 || victory) label(g, victory ? "★ ★ ★" : "↶", 360, 442, 46);
   }
   function pilot() {
@@ -853,7 +922,7 @@ export function flight(c: GameCtx, radio = false) {
     draw,
     solve: pilot,
     down(p: Pt) {
-      if (p.y >= 785 && Math.abs(p.x - 360) < 120) {
+      if (bank && p.y >= 785 && p.y <= 875 && Math.abs(p.x - 360) < 90) {
         equip();
         return;
       }
