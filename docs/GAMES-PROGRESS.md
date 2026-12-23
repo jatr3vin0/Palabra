@@ -1,6 +1,6 @@
 # Games-final rebuild
 
-In order by type. Only entries marked complete have passed their release checks. Next game is Selva. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
+In order by type. Only entries marked complete have passed their release checks. Next game is Comecocos. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
 
 ## Runners
 
@@ -219,3 +219,12 @@ The expanded contract also passed 740/740 cases for the first ten games.
 - Hook. Freeze a slope with a spoken blizzard and kick its snowballs into a downhill avalanche that grows with every enemy it rolls up.
 - Raised the floor and moved the streak. Correct orders freeze a ledge. Tap frozen foes to kick them into growing snowballs or ride them through a gate. Buffered throws auto-face nearby attackers. Five ridgelines vary gaps, angry patrols and the starting boss attack.
 - Replayed 1/5/10 and kicked a rolling chain through the lower floor. Contracts 70/70, WebKit tap and phone 10/10 each, listening 20/20. Phone QA touches the actual picture since Enter targets the nearest crate. Reviewed 40 captures. Existing clip gaps remain.
+
+### Selva · complete
+
+- Plays 1/5/10. Off-screen commands compete with the pictures, the same green trail opens every level, and a stream of small shots crosses the next targets while the runner stands still.
+- Hook. Dash through a jungle blockade behind a weaponized drone convoy whose flight pattern you choose by ear.
+- Spaced drops along the trail. A correct landing adds a drone, chooses its firing height and starts a short dash that brakes before pits. Removed stray fire during calls, swapped clipped directions for symbols and added five canopy palettes, weaving patrols, split volleys and a tower detonation.
+- Replayed 1/5/10. Found and fixed a level 5 pit death and added a contract check. Replaced shield and pickup chatter after a missed planta call. Level 9 passed three WebKit runs after the change with randomized words. Contracts 70/70, WebKit tap and phone 10/10 each, listening 20/20. Reviewed 40 captures. Existing clip gaps remain.
+
+## Mazes

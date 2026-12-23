@@ -408,6 +408,9 @@ async function play({ id, level, test, pack, lane = 1, floor, realtime = false, 
           signal,
         } = state;
         if (signal) {
+          // No supply stop on a crumbling bridge, including the automatic post-answer dash.
+          if (pits.some(b => hero.x >= b.x && hero.x <= b.end))
+            throw Error("Supply stop over pit");
           hold(0, 0);
           if (!read) input(focus === (blind ? 0 : pick()) ? undefined : "up");
         } else if (zone) {
