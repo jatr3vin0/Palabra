@@ -1,6 +1,6 @@
 # Games-final rebuild
 
-In order by type. Only entries marked complete have passed their release checks. Next game is Nieve. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
+In order by type. Only entries marked complete have passed their release checks. Next game is Selva. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
 
 ## Runners
 
@@ -212,3 +212,10 @@ The expanded contract also passed 740/740 cases for the first ten games.
 - Hook. Race a flood by riding spoken rainbows across the gaps, then shatter the bridge under pursuing bugs.
 - Correct landings freeze the tide, clear a ledge and bank another crossing. Buffered an early tap on the next island and paused flood damage during recovery and selection. Replaced tiny labels with landing arrows. Sky, tier count, routes, drifting rocks and fire direction vary. The summit guard bursts into seven colors.
 - Replayed 1/5/10 and recovered from a deliberate miss after six seconds. Contracts 70/70, WebKit tap and phone 10/10 each, listening 20/20. Reviewed 40 final captures. Phone QA now taps the requested gem and checks first-hit health because the old Enter wake-up cast at the middle gem. Existing clip gaps remain.
+
+### Nieve · complete
+
+- Plays 1/5/10. Buttons and streaks hide two enemy rows, firing beside an enemy seems to miss, and the snowflake bonus barely changes the fight against identical red blobs.
+- Hook. Freeze a slope with a spoken blizzard and kick its snowballs into a downhill avalanche that grows with every enemy it rolls up.
+- Raised the floor and moved the streak. Correct orders freeze a ledge. Tap frozen foes to kick them into growing snowballs or ride them through a gate. Buffered throws auto-face nearby attackers. Five ridgelines vary gaps, angry patrols and the starting boss attack.
+- Replayed 1/5/10 and kicked a rolling chain through the lower floor. Contracts 70/70, WebKit tap and phone 10/10 each, listening 20/20. Phone QA touches the actual picture since Enter targets the nearest crate. Reviewed 40 captures. Existing clip gaps remain.

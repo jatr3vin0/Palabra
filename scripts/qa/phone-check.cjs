@@ -110,7 +110,7 @@ function watch([id, level, src]) {
       if (r && !r.done) {
         r.done = performance.now();
         r.ok = ok;
-        if ((id === "comando" || id === "barriles" || id === "arcoiris") && W.rounds.length === 1) W.rescue = ok && s.lives === W.initialLives;
+        if ((id === "comando" || id === "barriles" || id === "arcoiris" || id === "nieve") && W.rounds.length === 1) W.rescue = ok && s.lives === W.initialLives;
       }
       return answer.apply(this, arguments);
     };
@@ -177,8 +177,8 @@ function watch([id, level, src]) {
         // Defensor shows each port on the terrain and in the dispatch row.
         // Use the fixed row, independent of camera position.
         // Touch the winch, leaving manual ladder traversal to contracts A and E.
-        // Enter casts immediately in Arcoíris, so touch the rendered gem before issuing movement.
-        if ((id === "barriles" || id === "arcoiris") && inside && w.es === r.w) r.port = { x: X, y: Y };
+        // Enter casts in Arcoíris or locks a crate in Nieve. Touch the intended picture first.
+        if ((id === "barriles" || id === "arcoiris" || id === "nieve") && inside && w.es === r.w) r.port = { x: X, y: Y };
         if (id === "defensor" && inside && w.es === r.w && y === 373) r.port = { x: X, y: Y };
         if (px >= 34 && inside) r.seen[w.id] ??= performance.now();
         // Check the full badge near thumb controls, not only its center.
@@ -395,7 +395,7 @@ async function check(b, id, level) {
     ),
   );
   const bad = [];
-  if ((id === "comando" || id === "barriles" || id === "arcoiris") && SECS >= 10 && !r.rescue) bad.push("FIRST RESCUE missing, wrong or took damage");
+  if ((id === "comando" || id === "barriles" || id === "arcoiris" || id === "nieve") && SECS >= 10 && !r.rescue) bad.push("FIRST RESCUE missing, wrong or took damage");
   if (r.covered.length) bad.push("OVERPAINT " + r.covered.join(", "));
   if (r.mute.length) bad.push("SOUND " + r.mute.length + "/" + r.called + " " + r.mute.join(", "));
   if (r.late) bad.push(`LATE ${r.late}/${r.judged}`);
