@@ -4,9 +4,10 @@ import { gameRadio } from "./radio";
 import { mountPower, recharge, drawSurge } from "./surge";
 import { rewards } from "./rewards";
 import type { GameCtx, Round, Scene, Session } from "../engine";
-import { lessons, type LessonId } from "./lessons";
+import type { LessonId } from "./lessons";
 import { screen, mobile, drawingSurface } from "./screen";
 import { slab, type G } from "./field";
+import { isPic } from "../pictos";
 
 type Tone = "gain" | "loss" | "guard" | "guide" | "blast";
 type Wave = { x: number; y: number; age: number; tone: Tone };
@@ -35,7 +36,11 @@ export function cue(c: GameCtx, instruction: string) {
   const s = states.get(c);
   if (s) s.instruction = instruction;
 }
-export function effect(c: GameCtx, tone: Tone, x: number, y: number, message = "") {
+/** A burst at a contact point. Text passed by a game is ignored on purpose: during play the board speaks with pictures, sound and motion. */
+export function effect(c: GameCtx, tone: Tone, x: number, y: number, _message = "") {
+  show(c, tone, x, y);
+}
+function show(c: GameCtx, tone: Tone, x: number, y: number, message = "") {
   const s = states.get(c);
   if (!s) return;
   if (tone !== "guide") {
@@ -49,9 +54,6 @@ export function effect(c: GameCtx, tone: Tone, x: number, y: number, message = "
   if (tone === "loss") {
     s.chain = 0;
     s.prize = undefined;
-  }
-  if (!s.prize && tone === "gain" && message.startsWith("✓  Equipped")) {
-    s.prize = { name: message.split("·").pop()!.trim(), age: 0, at: y < 465 ? 718 : 318 };
   }
   if (message && !(s.card?.tone === "loss" && s.card.left > 1 && tone !== "loss"))
     s.card = { tone, message, left: tone === "loss" ? 2.6 : 2.1 };
@@ -147,7 +149,7 @@ function drawWave(g: G, w: Wave, reduced: boolean) {
 // A short, non-interactive reward ribbon. Its position is independent of the contact point.
 function ribbon(g: G, s: Coach, reduced: boolean) {
   const prize = s.prize;
-  if (!prize) return;
+  if (!prize || s.chain < 2) return;
   const t = prize.age,
     gold = s.chain >= 3;
   const ink = gold ? "#ffe379" : "#79ffea",
@@ -193,7 +195,7 @@ function ribbon(g: G, s: Coach, reduced: boolean) {
   g.textBaseline = "middle";
   g.font = "950 italic 35px system-ui";
   g.fillStyle = "#fff";
-  g.fillText(prize.name.toUpperCase(), 44, 0, 325);
+  g.fillText("★".repeat(Math.min(5, s.chain)), 44, 0, 325);
   g.translate(-174, 0);
   g.rotate(-0.12);
   g.fillStyle = ink;
@@ -206,12 +208,7 @@ function ribbon(g: G, s: Coach, reduced: boolean) {
   g.fill();
   g.fillStyle = "#102039";
   g.font = "1000 32px system-ui";
-  if (s.chain <= 1) g.fillText("★", 0, 0, 65);
-  else {
-    g.fillText(String(s.chain), 0, -10, 56);
-    g.font = "900 17px system-ui";
-    g.fillText("CHAIN", 0, 17, 59);
-  }
+  g.fillText("×" + s.chain, 0, 0, 62);
   g.restore();
 }
 function paint(g: G, s: Coach, reduced: boolean) {
@@ -244,7 +241,7 @@ export function guided<S extends Scene>(c: GameCtx, id: LessonId, create: () => 
   const s: Coach = { chain: 0, waves: [], pace: 0.8,standalone:typeof document!=="undefined"&&!document.getElementById("toolbar") };
   s.compact=compact;
   states.set(c, s);
-  const { round, answer, hurt, setPrompt, say, finish } = c;
+  const { round, answer, hurt, setPrompt, finish } = c;
   const resetInput = onInterrupt(() => {
     const engine = (c as Partial<Session>).engine;
     engine?.keys.clear();
@@ -255,7 +252,7 @@ export function guided<S extends Scene>(c: GameCtx, id: LessonId, create: () => 
   c.finish = (win) => {
     if (!c.over) finish.call(c, win);
   };
-  const radio = gameRadio((text) => say.call(c, text));
+  const radio = gameRadio();
   let current: Round | undefined,
     calling = false,
     protectedFor = 0,
@@ -299,7 +296,6 @@ export function guided<S extends Scene>(c: GameCtx, id: LessonId, create: () => 
       if (current.mode === "e2w") current = { ...current, mode: "w2e" };
       const original = prompt as Parameters<GameCtx["setPrompt"]>[0] | undefined;
       s.firstLook = current.mode === "w2p" && original?.emoji && !original.es ? current : undefined;
-      const action = s.instruction ?? lessons[id][1];
       setPrompt.call(
         c,
         current.mode === "p2w"
@@ -309,7 +305,6 @@ export function guided<S extends Scene>(c: GameCtx, id: LessonId, create: () => 
       protectedFor = 1.65;
       deferred = "";
       radio.send(w.es, true);
-      effect(c, "guide", 0, 0, "♫  " + action);
       return current;
     } finally {
       calling = false;
@@ -333,13 +328,13 @@ export function guided<S extends Scene>(c: GameCtx, id: LessonId, create: () => 
       if (s.chain % 3 === 0 && !s.prize) c.sfx("win");
       s.prize = { name: rewards[id], age: 0, at: y < 465 ? 718 : 318 };
     }
-    const reveal = w ? w.es + " · " + w.en : "";
-    effect(
+    const reveal = w ? w.es + "  " + (w.emoji && !isPic(w.emoji) ? w.emoji : w.en) : "";
+    show(
       c,
       ok ? "gain" : "loss",
       x,
       y,
-      ok ? "✓  " + reveal : (before > c.lives ? "−1 ♥   " : "✕   ") + "Needed   " + reveal,
+      ok ? "✓  " + reveal : (before > c.lives ? "−1 ♥   " : "✕   ") + reveal,
     );
   };
   c.hurt = function (x, y) {
@@ -353,10 +348,10 @@ export function guided<S extends Scene>(c: GameCtx, id: LessonId, create: () => 
     }
     const damage = before > c.lives;
     if (s.card?.tone === "loss" && s.card.left >= 2.59 && s.card.message.startsWith("✕")) {
-      s.card.message = (damage ? "−1 ♥   " : "Shield   ") + s.card.message.slice(1).trim();
+      s.card.message = (damage ? "−1 ♥   " : "🛡️   ") + s.card.message.slice(1).trim();
       return;
     }
-    effect(c, damage ? "loss" : "guard", x, y, damage ? "−1 ♥   Hit" : "Shield protected you");
+    show(c, damage ? "loss" : "guard", x, y, damage ? "−1 ♥" : "🛡️");
   };
   // Large, warm destruction bursts get a second shock wave. Never replace the engine particles.
   const { burst, popup, draw: drawFx } = c.fx;
@@ -382,7 +377,7 @@ export function guided<S extends Scene>(c: GameCtx, id: LessonId, create: () => 
     surgeTime = 0.88;
     if (!reduced) for (const x of [130, 590]) effect(c, "blast", x, 555);
   });
-  const removeHelp=playHelp(id);
+  const removeHelp=playHelp(c);
   let mounted = true;
   function removePower() {
     if (mounted) {unmount();removeHelp?.()}

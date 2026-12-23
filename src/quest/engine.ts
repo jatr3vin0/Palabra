@@ -436,8 +436,7 @@ export class Session implements GameCtx {
       else pr.wrong++;
       this.practiced.set(w.id, pr);
     }
-    const pilot = ["carriles", "invasores", "simon"].includes(this.def.id);
-    if (pilot) sfx(correct ? "celebrate" : "crash");
+    sfx(correct ? "celebrate" : "crash");
     if (correct) {
       this.correct++;
       this.progress++;

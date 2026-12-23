@@ -1,4 +1,5 @@
 import type { GameCtx } from "../engine";
+import { dock } from "./dock";
 import type { LessonId } from "./lessons";
 export const specials: Record<LessonId, [string, string]> = {
   aventura: ["Safe passage", "Block contact damage for six seconds."],
@@ -71,14 +72,13 @@ export function recharge(c: GameCtx) {
 export function mountPower(c: GameCtx, id: LessonId, announce: (name: string) => void, iconOnly = false) {
   const power = powers.get(c);
   if (!power || typeof document === "undefined") return () => powers.delete(c);
-  const [name, description] = specials[id],
+  const [name] = specials[id],
     button = document.createElement("button"),
     toolbar = document.getElementById("toolbar"),
     style = document.createElement("style");
   let ready = true;
   button.id = "pal-power";
   button.type = "button";
-  if (!iconOnly) button.title = name + " · " + description + " (Shift)";
   style.textContent = `
  body[data-screen]:not([data-screen=play]) #pal-power{display:none!important}
  #pal-power,body.testing #toolbar #pal-power{touch-action:manipulation;pointer-events:auto;min-height:44px;font:900 12px/1 system-ui;cursor:pointer;min-width:64px;padding:0 8px;border:1px solid #ffe6a1;border-radius:22px;color:#251437;background:linear-gradient(#fff29f,#ffad45);box-shadow:0 0 14px #ffbb4255;white-space:nowrap;text-shadow:none}
@@ -92,15 +92,11 @@ export function mountPower(c: GameCtx, id: LessonId, announce: (name: string) =>
   document.head.append(style);
   if (toolbar) toolbar.insertBefore(button, document.getElementById("playing"));
   else document.body.append(button);
+  const undock = iconOnly || toolbar ? undefined : dock(button, "Escuchar"); // the pilot pads place it themselves
   function show() {
     button.disabled = !ready;
-    if (iconOnly) {
-      button.textContent = ready ? "⚡" : "◇";
-      button.setAttribute("aria-label", "Energía");
-      return;
-    }
-    button.textContent = ready ? "⚡ Super" : "◇ Match";
-    button.setAttribute("aria-label", ready ? "Super · " + name : "Make a match to recharge");
+    button.textContent = ready ? "⚡" : "◇";
+    button.setAttribute("aria-label", "Energía");
   }
   power.refill = () => {
     if (!ready) {
@@ -125,6 +121,7 @@ export function mountPower(c: GameCtx, id: LessonId, announce: (name: string) =>
   show();
   return () => {
     window.removeEventListener("keydown", key);
+    undock?.();
     button.remove();
     style.remove();
     powers.delete(c);

@@ -8,18 +8,18 @@ const pads = new WeakMap<GameCtx, Pad>();
 const neutral: Pad = { x: 0, y: 0, wide: 1 };
 export const axes = (c: GameCtx) => pads.get(c) ?? neutral;
 const actions = {
-  aventura: ["Jump","Use"],
-  barriles: ["Jump","Grab"],
-  tuberias: ["Jump"],
-  comando: ["Jump"],
-  capsulas: ["Equip"],
-  defensor: ["Pulso", "Salto"],
-  modulo: ["Launch", "Swap", "Charge"],
-  selva: ["Jump", "Aim"],
-  justa: ["Flap", "Dive"],
-  pompas: ["Jump", "Blow"],
-  nieve: ["Jump", "Fire"],
-  arcoiris: ["Jump", "Cast"],
+  aventura: ["⤒", "✋"],
+  barriles: ["⤒", "✊"],
+  tuberias: ["⤒"],
+  comando: ["⤒"],
+  capsulas: ["🛡️"],
+  defensor: ["✴️", "⤒"],
+  modulo: ["🚀", "🔄", "🔋"],
+  selva: ["⤒", "🎯"],
+  justa: ["▲", "▼"],
+  pompas: ["⤒", "🫧"],
+  nieve: ["⤒", "❄️"],
+  arcoiris: ["⤒", "🌈"],
   vuelo: [],
 };
 type Id = keyof typeof actions;
@@ -60,7 +60,7 @@ export function thumbs<S extends Scene>(c: GameCtx, id: Id, scene: S): S {
  #pal-stick{position:absolute;left:max(12px,env(safe-area-inset-left));bottom:calc(17% + env(safe-area-inset-bottom));width:92px;aspect-ratio:1;border-radius:50%;border:2px solid #99ecff91;background:radial-gradient(circle,#23334955 47%,#85edff77 49%,#06133399 51%);display:grid;place-items:center}
  #pal-stick i{display:block;border-radius:50%;width:42%;aspect-ratio:1;background:radial-gradient(circle at 36% 20%,#eaffff,#50dacc 52%,#15899f);box-shadow:0 4px 8px #0006;pointer-events:none}
  #pal-thumbs>div+div{position:absolute;right:max(12px,env(safe-area-inset-right));bottom:calc(17% + env(safe-area-inset-bottom));display:flex;flex-direction:column-reverse;align-items:center;gap:9px}
- #pal-thumbs button{font:800 14px/1 system-ui;color:#d5fcff;background:#15344cde;border:1px solid #59e5d5;border-radius:32px;padding:0 10px;min-width:78px;min-height:46px}
+ #pal-thumbs button{font:800 26px/1 system-ui;color:#d5fcff;background:#15344cde;border:1px solid #59e5d5;border-radius:32px;padding:0 10px;min-width:78px;min-height:46px}
  #pal-thumbs button:first-child{background:#ffcd67;color:#142036;border-color:#fff1bd;min-height:56px}
  #pal-thumbs button.waiting{color:#b9d9e5;background:#163249c9;border-color:#6d98a8}
  #pal-thumbs button[data-slot]::after{content:attr(data-slot);display:block;font-size:12px;font-weight:700;line-height:1.3}
@@ -176,7 +176,7 @@ export function thumbs<S extends Scene>(c: GameCtx, id: Id, scene: S): S {
           if (btn.dataset.slot === slot) return;
           btn.classList.toggle("waiting", !slot);
           btn.dataset.slot = slot;
-          btn.setAttribute("aria-label", slot ? "Equip " + slot : "Equip • collect a capsule");
+          btn.setAttribute("aria-label", "Equipar");
         };
       btn.onpointerdown = (e) => {
         if (c.over) return;
