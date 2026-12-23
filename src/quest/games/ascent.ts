@@ -33,6 +33,15 @@ function txt(g: G, s: string, x: number, y: number, size = 25, col = "#fff9e2") 
 export function ascent(c: GameCtx, radio = false) {
   c.manualEnd = true;
   const level = (c as GameCtx & { level?: number }).level ?? 1;
+  const climate = Math.min(4, Math.floor((level - 1) / 2));
+  const skies = ["#205e94", "#563284", "#ac4532", "#113959", "#121839"];
+  const glow = ["#ffe578", "#efabff", "#ffeeca", "#76ffef", "#b4e7ff"];
+  let glide = 0,
+    ringH = 0,
+    ringX = 0,
+    caught = false,
+    bank = 0,
+    launchTime = 0;
   const rows: Pad[][] = [];
   const ledges = new Set<number>();
   for (let band = 0; band < 3; band++) {
@@ -54,12 +63,22 @@ export function ascent(c: GameCtx, radio = false) {
       h: height,
       x,
       w: stop ? 605 : 205 - level * 5,
-      amp: !stop && n % 3 === 1 ? 62 : 0,
+      amp: !stop && n % 3 === 1 ? 40 + climate * 6 : 0,
       crack: !stop && n % 6 === 2,
       spring: n % 15 === 8,
       gone: false,
     };
-    if (split) rows.push([135, 360, 585].map((x) => ({ ...a, x, w: 166, amp: 0, crack: false, spring: false })));
+    if (split)
+      rows.push(
+        [123 + climate * 5, 360, 597 - climate * 5].map((x) => ({
+          ...a,
+          x,
+          w: 166,
+          amp: 0,
+          crack: false,
+          spring: false,
+        })),
+      );
     else {
       const pair = [a];
       if (a.crack) {
@@ -95,11 +114,18 @@ export function ascent(c: GameCtx, radio = false) {
   const screen = (a: number) => 851 - a + cam;
   function steer(p: Pt) {
     if (!death && !c.over) {
-      ready = false;
+      if (ready) {
+        launchTime = 0.95;
+        ready = false;
+        aim = pos(rows[home + 1][0], t + 0.84);
+        c.sfx("jump");
+        return;
+      }
       aim = p.x <= 14 ? -60 : p.x >= 706 ? 780 : p.x;
     }
   }
   function lose() {
+    glide = 0;
     perfect = 0;
     death = 1.24;
     c.hurt(x, Math.min(900, screen(h)));
@@ -109,6 +135,7 @@ export function ascent(c: GameCtx, radio = false) {
     next = 0,
     gust = 0;
   function offer(n: number) {
+    glide = 0;
     next = n;
     kit = c.round(3);
     called = c.t;
@@ -121,8 +148,13 @@ export function ascent(c: GameCtx, radio = false) {
     kit = undefined;
     if (ok) {
       earned.add(a.n);
-      c.setPrompt({ say: "", sub: "↟" });
+      glide = 1.8;
+      caught = false;
+      ringH = a.h + 224;
+      ringX = clamp(x + (x < 360 ? 1 : -1) * (120 + climate * 33), 68, 652);
+      c.setPrompt({ say: "", sub: "🪂" });
     } else {
+      glide = 0;
       gust = 1.8;
       death = 1.24;
     }
@@ -154,6 +186,11 @@ export function ascent(c: GameCtx, radio = false) {
     if (death) return;
     top = Math.max(top, a.n);
     if (a.n === summit) {
+      if (c.progress >= c.goal) {
+        c.fx.confetti(720);
+        for (let i = 0; i < 5; i++) c.fx.burst(90 + i * 135, 420 + (i % 2) * 140, glow[climate], 42);
+        c.sfx("win");
+      }
       c.finish(c.progress >= c.goal);
       return;
     }
@@ -201,11 +238,25 @@ export function ascent(c: GameCtx, radio = false) {
       return;
     }
     if (ready) return;
+    launchTime = Math.max(0, launchTime - dt);
+    glide = Math.max(0, glide - dt);
+    if (glide && !caught && Math.hypot(x - ringX, h - ringH) < 62) {
+      caught = true;
+      armor = true;
+      phase = Math.max(phase, 3);
+      pulse = 1.9;
+      c.extraCoins += 2;
+      c.fx.burst(x, screen(h), glow[climate], 40);
+      c.sfx("good");
+    }
     pulse = Math.max(0, pulse - dt);
     phase = Math.max(0, phase - dt);
     const key = Number(c.held("right")) - Number(c.held("left"));
-    if (key && (aim - x) * key < dt * 635) aim = x + key * dt * 635;
-    x += clamp(aim - x, -830 * dt, 830 * dt);
+    if (!launchTime && key && !chosen(c) && (aim - x) * key < dt * 635) aim = clamp(x + key * dt * 635, 26, 694);
+    bank += (clamp((aim - x) / 150, -1, 1) - bank) * dt * 10;
+    const step = (glide ? 1020 : 830) * dt;
+    x += clamp(aim - x, -step, step);
+    if (key && aim >= 0 && aim <= 720) x = clamp(x, 26, 694);
     if (x < 0 || x > 720) {
       x = (x + 720) % 720;
       aim = x;
@@ -232,7 +283,7 @@ export function ascent(c: GameCtx, radio = false) {
       const selected = chosen(c);
       // Listening can outlast the initial updraft. Don't fall onto an
       // intermediate platform while crossing to the tapped one.
-      if (c.t - called < 4 || (selected && Math.abs(aim - x) > 32)) return;
+      if (selected ? Math.abs(aim - x) > 32 : c.t - called < 4) return;
     }
     if (gust > 0) {
       gust -= dt;
@@ -314,10 +365,20 @@ export function ascent(c: GameCtx, radio = false) {
   function draw(g: G) {
     const band = Math.min(2, Math.floor(home / 15));
     const grad = g.createLinearGradient(0, 0, 0, 1000);
-    grad.addColorStop(0, ["#286b98", "#76508b", "#131e51"][band]);
+    grad.addColorStop(0, band === 0 ? skies[climate] : band === 1 ? "#76508b" : "#131e51");
     grad.addColorStop(1, ["#ffdeac", "#ffba86", "#6ca4c9"][band]);
     g.fillStyle = grad;
     g.fillRect(0, 0, 720, 1000);
+    const sunX = climate % 2 ? 135 : 572;
+    oval(g, sunX, 324, 85, 85, glow[climate] + "55");
+    oval(g, sunX, 324, 66, 66, glow[climate]);
+    if (climate === 4) oval(g, sunX - 25, 298, 63, 63, skies[climate]);
+    if (climate >= 2 || band === 2)
+      for (let j = 0; j < 64; j++) {
+        const xx = (j * 173 + t * 31) % 720,
+          yy = (j * 127 + cam * 0.35 + t * (climate === 3 ? 144 : 9)) % 990;
+        oval(g, xx, yy, 2 + (j % 3), climate === 3 ? 9 : 3, glow[climate]);
+      }
     for (let i = 0; i < 13; i++) {
       const u = ((i * 127 + 14 * t) % 930) - 95,
         y = ((i * 187 + cam * 0.28) % 1160) - 34;
@@ -341,19 +402,14 @@ export function ascent(c: GameCtx, radio = false) {
         if (y < 110 || y > 1220 || a.gone) continue;
         slab(g, u - a.w / 2, y, a.w, 34, "#25405b", 17);
         slab(g, u - a.w / 2, y, a.w, 21, a.crack ? "#ff9564" : a.amp ? "#8eddff" : "#63efb1", 12);
-        if (a.crack) txt(g, "roto", u, y - 15, 19);
+
         if (a.n % 15 === 7 && a === pair[0]) {
           oval(g, 360, y, 24, 24, "#171436");
           ring(g, 360, y, 36 + 8 * Math.sin(6 * t), "#d38ffe");
-          txt(g, T.awayA, 360, y - 48, 18);
         }
-        if (a.n % 15 === 13 && !a.crack) txt(g, a.n < 15 ? "🪶 hélice" : "🚀 cohete", u, y - 21, 22);
-        if (a.spring || (a.n % 15 === 6 && !a.crack)) txt(g, a.spring ? "salta" : T.flyA, u, y - 46, 21);
+
+        if (!a.crack && (a.spring || a.n % 15 === 13 || a.n % 15 === 6)) txt(g, "↟", u, y + 10, 28, "#152748");
         if (a.crack) for (let i = -1; i <= 1; i++) line(g, u + 38 * i, y, u + 38 * i - 10, y + 23, "#743e38", 5);
-        if (kit && a.n === next) {
-          const w = kit.options[pair.indexOf(a)];
-          c.item(g, w, w.emoji ? "w2p" : "w2e", u, y + 66, 92, { hl: +(c.hintOn && w === kit.target) });
-        }
         if (a.amp) txt(g, "↔", u, y + 10, 25, "#1d4059");
         if (a.spring) for (let i = 0; i < 3; i++) slab(g, u - 35, y - 10 - i * 10, 70, 8, "#ffdb55");
         if (a.n % 15 === 0) txt(g, "⚑", u + 230, y - 27, 52);
@@ -365,18 +421,64 @@ export function ascent(c: GameCtx, radio = false) {
           for (const j of [-1, 1]) oval(g, ex + j * 12, ey - 7, 6, 9, "#fff6ca");
         }
       }
+    if (kit) {
+      for (let i = 0; i < 3; i++) {
+        const a = rows[next][i],
+          w = kit.options[i],
+          u = a.x,
+          y = screen(a.h);
+        line(g, u, 300, u, y + 8, "#ffffffbb", 4);
+        c.item(g, w, w.emoji ? "w2p" : "w2e", u, 300, 96, { hl: +(c.hintOn && w === kit.target) });
+      }
+    }
+    if (ready) {
+      const u = pos(rows[home + 1][0], t),
+        y = screen(rows[home + 1][0].h);
+      for (let j = 1; j < 8; j++) {
+        const f = j / 8;
+        oval(
+          g,
+          x + (u - x) * f,
+          screen(h) - 55 + (y - screen(h) + 30) * f - 84 * Math.sin(f * Math.PI),
+          6,
+          6,
+          "#ffef85",
+        );
+      }
+      ring(g, u, y + 12, 44 + 6 * Math.sin(t * 6), "#ffea89");
+    }
+    if (glide && !death && !kit) {
+      if (!caught) {
+        ring(g, ringX, screen(ringH) - 42, 46 + 6 * Math.sin(t * 9), glow[climate]);
+        txt(g, "✦", ringX, screen(ringH) - 42, 42, glow[climate]);
+      }
+      g.save();
+      g.translate(x, screen(h) - 67);
+      g.rotate(bank * 0.43);
+      for (const side of [-1, 1]) {
+        line(g, 0, 12, side * 98, -44, "#f4f6ff", 4);
+        g.beginPath();
+        g.moveTo(0, -88);
+        g.lineTo(side * 117, -33);
+        g.lineTo(side * 48, -43);
+        g.lineTo(0, -31);
+        g.closePath();
+        g.fillStyle = side > 0 ? "#ff6854" : "#ffb541";
+        g.fill();
+        g.strokeStyle = "#fff2ac";
+        g.lineWidth = 5;
+        g.stroke();
+        line(g, 0, -87, side * 48, -43, "#fff6cd", 4);
+      }
+      g.restore();
+    }
     if (armor) ring(g, x, screen(h) - 37, 46, "#fc6");
     if (pulse > 1.47) ring(g, x, screen(h) - 37, (1.9 - pulse) * 810 + 40, "#c6fbff");
     if (gust > 0) txt(g, "→ → →", 360, 282, 46);
     if (!death) runner(g, x, screen(h), t, phase ? "#ffdd53" : "#19bab1");
-    slab(g, 28, 159, 664, 54, "#142e4b", 22);
-    txt(g, "⚑ " + home, 115, 185);
-    txt(g, "▲ " + top + " / " + summit, 364, 185);
-    txt(g, "↟ " + boosts, 595, 185);
-    if (ready || death) {
-      slab(g, 156, 481, 408, 90, "#153252");
-      txt(g, ready ? "←   ↟   →" : "↶  ⚑ " + home, 360, 527, 42);
-    }
+    slab(g, 423, 900, 149, 62, "#142e4b", 21);
+    txt(g, "▲ " + top + "/" + summit, 497, 931, 28);
+    if (death) txt(g, "↶  ⚑ " + home, 360, 527, 42);
   }
   onSurge(c, () => {
     phase = 4;
@@ -399,6 +501,7 @@ export function ascent(c: GameCtx, radio = false) {
     },
     dir(d: Dir) {
       if (d === "up") return ready ? steer({ x, y: 913 }) : cast();
+      if (launchTime > 0) return;
       if (d === "left" || d === "right") steer({ x: clamp(aim + (d === "left" ? -45 : 45), 45, 675), y: 900 });
     },
     dbg: () => ({

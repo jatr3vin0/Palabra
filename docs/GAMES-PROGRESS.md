@@ -1,6 +1,6 @@
 # Games-final rebuild
 
-In order by type. Only entries marked complete have passed their release checks. Next game is Escalada. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
+In order by type. Only entries marked complete have passed their release checks. Next game is Pirámide. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
 
 ## Runners
 
@@ -170,3 +170,10 @@ The expanded contract also passed 740/740 cases for the first ten games.
 - Hook. Punch a valve from below, then surf the pressure jet and bank the ejected shell through the pipe network to drain the room.
 - Correct kicks drain the room, launch a ricochet and lift the player toward a steerable star pickup. A miss sends fire back. Changed pipe height, color and bonus routes by level pair. Removed hero blinking, moved the floor and ribbon and kept a pulse from choosing the creature underfoot.
 - Replayed pulse, selection and star steering on 1/5/10. Initial failures exposed a stuck fireball and hazard losses. Jumping vents nearby flames and jets flush the line. Three consecutive 70/70 contract runs. WebKit phone and taps each 10/10, listening including new before-pick pulse tests 40/40. Reviewed 40 captures.
+
+### Escalada · complete
+
+- Plays 1/5/10. Right wrapped me around the screen before I reached the first ledge. A picture tap could take five seconds to land. The same dim mountain, repeated ¡Vuela! and a covered altitude bar gave little sense of height.
+- Hook. Catch a spoken updraft and spread a glider to carve through rings above the clouds before the next landing.
+- Added a dotted first jump with assisted takeoff and stopped arrow holds wrapping unexpectedly. Pictures tether to the ledges. Picking one releases the updraft early. Successful landings unfold a glider with stronger steering, bonus rings, armor and pulses. Sky, weather, moving ledges and ring offsets change every two levels.
+- Replayed launch, steering and ring pickups on 1/5/10. Contract 70/70, WebKit phone and taps each 10/10, listening 20/20. Reviewed 40 captures. Phone reported 22 missing clip occurrences including repeats. All five existing fixed calls are listed in MISSING-VOICE.md.

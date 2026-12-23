@@ -103,6 +103,11 @@ const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
             await p.touchscreen.tap(196, 522);
             await p.waitForTimeout(3500);
           }
+          if(id==="escalada"){
+            // Use the launch button to jump onto the moving ledge.
+            await p.touchscreen.tap(352,619);
+            await p.waitForTimeout(1800);
+          }
           if (id === "defensor") {
             // First pick up the visible traveler to the left of the starting hospital.
             await p.touchscreen.tap(82, 498);
@@ -134,7 +139,7 @@ const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
           const w = a.filter((x) => !x).length;
           if (
             w ||
-            (["carriles", "carrera", "vuelo", "calle", "piedras", "zona", "invasores", "capsulas", "escuadron", "meteoros", "neon", "aviones", "rayo", "campanas", "modulo", "defensor", "tunel", "ciempies", "misiles", "comando", "aventura", "barriles", "tuberias"].includes(id) && !a.length) ||
+            (["carriles", "carrera", "vuelo", "calle", "piedras", "zona", "invasores", "capsulas", "escuadron", "meteoros", "neon", "aviones", "rayo", "campanas", "modulo", "defensor", "tunel", "ciempies", "misiles", "comando", "aventura", "barriles", "tuberias", "escalada"].includes(id) && !a.length) ||
             (id === "simon" && a.length < 3)
           )
             process.exitCode = 1;

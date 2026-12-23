@@ -338,7 +338,7 @@ export function guided<S extends Scene>(c: GameCtx, id: LessonId, create: () => 
       s.chain++;
       // Let the spoken word lead. Accent the third consecutive match once.
       if (s.chain % 3 === 0 && !s.prize) c.sfx("win");
-      const railY = id === "modulo" ? 246
+      const railY = id === "escalada" ? 830 : id === "modulo" ? 246
         : id === "aventura" ? 310
         : id === "barriles" || id === "tuberias" || id === "ciempies" || id === "misiles" ? 835
         : id === "comando" || id === "tunel" ? 859 : 0;
