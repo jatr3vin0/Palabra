@@ -10,7 +10,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
  const peak=course.id===14,climb=course.id===3||course.id===31||course.id===32||course.id===36||peak||course.id===15;
  const s={sample:"",sampleUntil:0,engaged:false,ghost:0,echoes:[] as Echo[],level:course.id,city:course.id===39,trellis:course.id===36,sag:0,tombs:course.id===33,abyss:course.id===32,mounts:course.id===31,prison:course.id===30,promise:false,pulses:0,garden:course.id===28,loop:0,letters:'',roofs:course.id===25,trial:course.id===24,inn:course.id===22,cavern:course.id===21,palace:course.id===18,stopper:false,maul:course.id===16,counter:0,rails:[0,0],winch:0,shock:0,arbor:course.id===15,brace:false,fracture:new Map<number,number>(),burden:course.id===12,released:0,peak,roots:course.id===13,hill:course.id===12,stroll:false,cart:0,pair:0,...equipment(armor),work:course.id===10,travel:0,depart:0,fromY:0,halt:0,dug:false,bath:course.id===9,water:0,dive:0,stroke:0,highExit:false,raftY:0,forge:course.id===8,belt:0,jam:false,valves:0,frozen:false,twins:course.id===7,red:false,steady:false,wallTime:0,vehicle:'',dust:course.id===6,clean:0,drained:false,body:1,wind:0,court:course.id===5,locks:0,helmet:false,returnLift:0,bow:0,freed:false,climb,boost:0,boat:0,wall:0,aid:false,paint:[] as Point[],lift:false,x:0,y:0,vx:0,v:0,n:0,phase:0,clock:0,room:0,index:0,dir:1,ground:true,buffer:0,coyote:.09,jumps:0,
   coins:0,pickedCoins:0,shards:0,deaths:0,done:false,carry:'',delay:0,fx:0,notice:'',note:0,reported:[] as (boolean|null)[],
-  pushed:0,charge:0,chaser:-1,mirror:0,lit:false,hatch:false,light:0,throwX:0,throwY:0,projectile:'',safe:[0,0],checkpoint:[0,0],fall:0,
+  pushed:0,charge:0,chaseDelay:0,chaser:-1,mirror:0,lit:false,hatch:false,light:0,throwX:0,throwY:0,projectile:'',safe:[0,0],checkpoint:[0,0],fall:0,
   awning:false,race:0,echo:0,ladder:0,stun:0,hold:0,stars:0,awarded:0,spent:0};
  limitHearts(s,send,course.id===2?2:Infinity)
  const shortcuts=[[24,0,1,49,0],[49,0,2,34,4],[34,4,4,24,0],[39,8,8,39,4],[24,4,16,57,0]];
@@ -229,7 +229,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
      if(!s.carry){refused(op==='unlock'?'Trae la llave':op==='pour'?'Recoge lo que vas a verter':'Recoge lo que vas a entregar');return}flash(op==='pour'?'¡Fuego apagado!':op==='unlock'?'¡Arco abierto!':'¡Entregado!');break;
     case 'light':s.lit=true;break;
     case 'use':break;
-    case 'chase':if(s.arbor||s.mounts||s.abyss||s.tombs||s.city)s.checkpoint=[x,y];s.chaser=s.x-4;break;
+    case 'chase':if(s.arbor||s.mounts||s.abyss||s.tombs||s.city)s.checkpoint=[x,y];s.chaser=Math.max(0,s.x-4);s.chaseDelay=2;flash('¡Corre! →');break;
     case 'warp':s.mirror=12;position(arg!,0);break;
     case 'buy':if(s.coins-s.spent<arg!){refused('Te faltan monedas');return}s.spent+=arg!;s.carry='basket';flash('Cesta · −3');break;
     case 'thaw':flash('¡Se derrite el hielo!');s.lit=true;break;
@@ -428,7 +428,8 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   if(s.ground){s.y=base;s.v=s.jumps=0}
   if(s.ground&&s.y>=0&&!s.water&&floor(s.x-.35,s.y)===s.y&&floor(s.x+.35,s.y)===s.y)s.safe=[s.x,s.y];
   if(s.y< -2){miss(true,'Caída',true);return}
-  if(s.chaser>=0){s.chaser+=dt*((s.mounts||s.abyss||s.tombs||s.city)&&s.engaged?3.22:s.arbor&&s.engaged?3.1:s.hill&&s.engaged?3.65:4.6)*s.stats.enemySlow;if(s.chaser>s.x-.6&&(climb||s.hill||s.dust||s.y<1.2)){miss(true,s.city?(s.n===19?'Dragón · Corre al arco':'León · Salta al asiento'):s.tombs?'Guardia · Corre al portón':s.abyss?(s.n===4?'Dragón · Corre al arco':'León · Corre al arco'):s.mounts?'León · Corre hacia la oveja':s.arbor?'Te alcanzó el dragón':'');return}}
+  if(s.chaser>=0&&s.chaseDelay>0)s.chaseDelay=Math.max(0,s.chaseDelay-dt)
+  else if(s.chaser>=0){s.chaser+=dt*((s.mounts||s.abyss||s.tombs||s.city)&&s.engaged?3.22:s.arbor&&s.engaged?3.1:s.hill&&s.engaged?3.65:4.6)*s.stats.enemySlow;if(s.chaser>s.x-.6&&(climb||s.hill||s.dust||s.y<1.2)){miss(true,s.city?(s.n===19?'Dragón · Corre al arco':'León · Salta al asiento'):s.tombs?'Guardia · Corre al portón':s.abyss?(s.n===4?'Dragón · Corre al arco':'León · Corre al arco'):s.mounts?'León · Corre hacia la oveja':s.arbor?'Te alcanzó el dragón':'');return}}
   if(op==="gavel"&&Math.abs(x-s.x)<1.4){s.chaser=-1;s.shock+=dt*s.stats.enemySlow;if(s.shock>1.66){s.shock=0;if(s.y>y+.7){s.v=13;s.steady=x===148;earn()}else if(contact('Onda · Salta al ver la señal')){flash('¡Salta cuando llegue la onda!');send('buzz')}return}}
   if(op==='waveJump'){
     if(!s.shock)s.shock=65;

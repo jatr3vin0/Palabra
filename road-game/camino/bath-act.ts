@@ -5,7 +5,7 @@ export function bathAct(...args:Parameters<typeof scene>){
  s.sky='#5dafc5';s.free=true
  let shore=false,bank=false,low=false
  let air=9,rain=0,laps=0,suit=false,drop=6,deep=false,high=false,flipped=false,full=true,stroke=-1,burst=0,delay=0
- let fishPhase=0,fishDash=0,fishRest=0,dashDir=0,fishOffset=0,rainAge=0,rainX=4.8,rainCaught=false,shellRoll=0
+ let fishWarning=0,fishPhase=0,fishDash=0,fishRest=0,dashDir=0,fishOffset=0,rainAge=0,rainX=4.8,rainCaught=false,shellRoll=0
  const fishSpeed=()=> (1.5+laps*.2)*main.stats.enemySlow
  const fish=()=>clamp(5+4*Math.sin(fishPhase)+fishOffset,.4,9.6)
  const cloud=()=>4.8+Math.sin(s.a)*2
@@ -28,12 +28,22 @@ export function bathAct(...args:Parameters<typeof scene>){
   if(near(3,.5)&&s.y<1.2)air=9
   if(air<0){hit(3);s.x=3;s.y=level;s.v=0;air=9;full=false;note('Sin aire · respira arriba')}
   const exposed=!bank&&s.y>level-.4&&!near(4)&&(!flipped||laps>0)
-  fishPhase+=dt*fishSpeed();fishRest-=dt;fishDash-=dt
-  if(exposed&&near(fish(),1.35)&&!near(fish(),.52)&&fishRest<=0){
-   fishDash=.22;fishRest=.92;dashDir=Math.sign(s.x-fish());g.emit('hiss')
+  // Signal a lunge before moving into the swimmer's lane. Diving or
+  // reaching the lily during the warning avoids the attack.
+  fishRest-=dt;fishDash-=dt
+  if(fishWarning>0){
+   fishWarning=Math.max(0,fishWarning-dt)
+   if(!fishWarning&&exposed){fishDash=.36;fishRest=1.4;dashDir=Math.sign(s.x-fish())}
+  }else if(fishDash<=0){
+   fishPhase+=dt*fishSpeed()
+   fishOffset*=Math.pow(.012,dt)
+   if(exposed&&near(fish(),1.65)&&fishRest<=0&&s.a>1.5){
+    fishWarning=1.2;g.emit('hiss');note('¡Pez! Baja')
+   }
+  }else{
+   fishOffset+=dashDir*dt*5
+   if(exposed&&near(fish(),.52)&&s.inv<=0){hit(3);full=false;note('¡Pez! Usa el nenúfar')}
   }
-  fishOffset=fishDash>0?fishOffset+dashDir*dt*5:fishOffset*Math.pow(.012,dt)
-  if(exposed&&near(fish(),.52)&&s.inv<=0){hit(3);full=false;note('¡Pez! Usa el nenúfar')}
   if(!s.room){
    say(!s.art?(near(1)?'Rana · Acción. Nada con saltos':(drop>s.x?'→':'←')+' Baja por la gota'):!high?near(7.6)?'Sube el agua · Acción':'Palanca → · Acción suelta la gota':'Nada arriba a la derecha →')
    if(!high&&near(8.8,.45)&&s.y<.7&&!low){low=true;gain(5);note('Paso bajo · +5')}
@@ -42,7 +52,7 @@ export function bathAct(...args:Parameters<typeof scene>){
    if(near(7.6)&&s.action){high=!high;note(high?'Sube el agua':'Baja el agua')}
    else if(s.action&&s.art&&!near(1)&&!bank){drop=s.x;s.art='';delay=.8;note('Gota al fondo · respira')}
    if(!s.art&&near(drop,.65)&&s.y<.7&&delay<=0){s.art='droplet';note('¡Gota recogida!')}
-   if(high&&s.x>8.8&&s.y>3.4&&s.art){next(2);s.y=4;s.art=''}
+   if(high&&s.x>8.8&&s.y>3.4&&s.art){fishWarning=fishDash=0;next(2);s.y=4;s.art=''}
    else if(s.x>9&&s.y>2.65){s.x=9}
   }else{
    say(rain<3?'Llueve · Nada bajo la nube':!flipped?'Tortuga · Acción o cruza en verde':'Nada arriba y cruza en verde')
@@ -67,7 +77,7 @@ export function bathAct(...args:Parameters<typeof scene>){
   for(let i=0;i<9;i++)oval(X(3+.2*Math.sin(i)),Y((s.t+i*.36)%3),.07*u,.07*u,'#a9f7ed')
   icon('lily',4,water())
   if(!flipped||laps>0){
-   icon('fish',fish(),water()-.6+.3*Math.sin(s.t*6),'',1.5)
+   icon('fish',fish(),water()-.6+.3*Math.sin(s.t*6),fishWarning?'¡Baja!':'',1.5)
    if(fishDash>0)for(let i=0;i<4;i++)oval(X(fish()-dashDir*(.42+i*.19)),Y(water()+.1-i*.1),.1*u,.036*u,'#c6f9f1')
   }
   icon('lily',1,0,'rana');label(5,1.4,'← corriente');if(near(3,.5))label(2,2,'burbujas');if(near(4,.48))label(4,water()+.6,'debajo')

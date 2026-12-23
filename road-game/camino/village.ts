@@ -6,10 +6,16 @@ export function village(main:any,emit:(k:string,v?:any)=>void,finish:()=>void){
  const items=[
   [2,'barrel','pesado'],[4,'pot','ligero'],[8,'jug','agua'],[14,'jar','espejo'],[22,'bread','pan']
  ].map(([x,k,label])=>({x:+x,k:String(k),label:String(label),taken:false}))
- const s={onRoof:false,mirrorCoins:0,stack:0,x:0,y:0,v:0,dir:1,t:0,gate:false,door:false,fire:[10],carry:'',ash:0,sideAsh:0,key:false,cellarKey:false,cellarChest:false,ghost:9,charge:0,mirror:false,cellar:false,hp:2,ball:0,egg:true,stun:0,shot:'',shotTime:0,sx:0,dx:1,ride:0,gold:0,tip:'',ttl:0,msg:'',done:false,secret:false,high:false,loaf:false,ovenTime:0,flour:false,inv:0,started:false,flames:15}
+ const s={onRoof:false,mirrorCoins:0,stack:0,x:0,y:0,v:0,dir:1,t:0,gate:false,door:false,fire:[10],carry:'',ash:0,sideAsh:0,key:false,cellarKey:false,cellarChest:false,guardDelay:0,shadowDelay:0,ghost:9,charge:0,mirror:false,cellar:false,hp:2,windup:0,ball:0,egg:true,stun:0,shot:'',shotTime:0,sx:0,dx:1,ride:0,gold:0,tip:'',ttl:0,msg:'',done:false,secret:false,high:false,loaf:false,ovenTime:0,flour:false,inv:0,started:false,flames:15}
  const near=(x:number,r=1)=>Math.abs(s.x-x)<r
  const vendor=()=>17+2*Math.sin(s.t*1.7)
  function note(str:string){s.msg=str;s.ttl=1.6;emit('coin')}
+ function takeKey(){
+  s.carry='key'
+  s.ghost=s.x-3
+  s.guardDelay=2.5
+  note('¡Llave! Corre a la puerta →')
+ }
  function hit(){
   if(s.inv>0)return
   s.inv=1.6
@@ -67,14 +73,14 @@ export function village(main:any,emit:(k:string,v?:any)=>void,finish:()=>void){
   if(near(24)&&s.y>1.9){s.x=21.5;note('Falta pan');return}
   if(s.ball&&s.egg&&near(s.ball,1.65)){s.ball=0;s.carry='egg';note('¡Devuélvelo!');return}
   const item=items.filter(o=>!o.taken&&near(o.x,1.25)).sort((a,b)=>Math.abs(a.x-s.x)-Math.abs(b.x-s.x))[0]
-  if(item){s.carry=item.k;item.taken=true;note(item.label);return}
+  if(item){item.taken=true;if(item.k==='key')takeKey();else{s.carry=item.k;note(item.label)}return}
   const sidePile=near(19.4,.72)
   if(near(12)||sidePile){
    const depth=sidePile?++s.sideAsh:++s.ash
    if(depth>2){
     if(sidePile)s.sideAsh=0
     else s.ash=0
-    s.cellar=true
+    s.cellar=true;s.shadowDelay=2
     s.x=12
     s.y=1.25
     s.v=-2
@@ -85,8 +91,7 @@ export function village(main:any,emit:(k:string,v?:any)=>void,finish:()=>void){
     note('Llave del sótano')
    }else if(depth===2&&!sidePile&&!s.key){
     s.key=true
-    s.carry='key'
-    note('¡Llave!')
+    takeKey()
    }else note('Sigue cavando')
    return
   }
@@ -107,7 +112,7 @@ export function village(main:any,emit:(k:string,v?:any)=>void,finish:()=>void){
   if(!mode&&near(24,1.1)&&s.y<=2.1&&s.y-s.v*dt>=2.1&&s.v<=0){s.y=2.1;s.v=0;s.onRoof=true}
   else s.onRoof=false
   if(!s.y)s.v=0
-  if(s.cellar){if(near(13+Math.sin(s.t*3),.4)&&s.y<.6)hit();return}
+  if(s.cellar){if(s.shadowDelay>0){s.shadowDelay=Math.max(0,s.shadowDelay-dt);return}if(near(13+Math.sin(s.t*3),.4)&&s.y<.6)hit();return}
   if(s.mirror){for(let j=0;j<3;j++)if(near(13+j,.52)&&!(s.mirrorCoins&1<<j)){s.mirrorCoins|=1<<j;s.gold++;note('Espejo +1')}if(near(11)&&!s.secret){s.secret=true;const before=main.lives++;s.gold+=6;note(main.lives>before?'Vida +1':'Espejo +6')}return}
   if(s.shot){
    s.sx+=dt*s.dx*11
@@ -130,13 +135,22 @@ export function village(main:any,emit:(k:string,v?:any)=>void,finish:()=>void){
   }
   if(s.fire.length&&s.gate&&(s.flames-=dt)<=0){s.flames=15;if(s.fire.length<3)s.fire.push([10,9,8].find(x=>!s.fire.includes(x))!)}
   if(s.carry==='key'){
-   s.ghost+=Math.sign(s.x-s.ghost)*dt*3*(main.stats.enemySlow||1)
-   if(near(s.ghost,.55)&&s.y<1&&s.inv<=0){s.ghost=9;hit();items.push({x:s.x,k:'key',label:'llave',taken:false});s.carry=''}
+   if(s.guardDelay>0)s.guardDelay=Math.max(0,s.guardDelay-dt)
+   else s.ghost+=Math.sign(s.x-s.ghost)*dt*3*(main.stats.enemySlow||1)
+   if(!s.guardDelay&&near(s.ghost,.55)&&s.y<1&&s.inv<=0){s.ghost=9;hit();items.push({x:s.x,k:'key',label:'llave',taken:false});s.carry=''}
   }
   if(s.ride>0){s.ride-=dt;s.x=vendor();s.y=1.1+s.stack*.88;if(s.ride<.55&&s.ride+dt>=.55)emit('callout','¡Fuera!');if(s.ride<=0){if(!s.high){main.hints=(main.hints||0)+1;s.high=true;note('Pista +1')} s.v=6;s.x+=1.2}}
   else if(s.carry!=='guard'&&s.shot!=='guard'&&near(vendor(),.72)&&s.stun<=0&&s.y>.9&&s.y<1.15&&s.v<0){s.ride=2;s.stack=0;s.gold++;s.stun=3}
   if(s.x>28&&s.hp>0){
-   if(!s.ball&&!s.shot&&!s.carry){s.ball=34;s.egg=!s.egg;emit('callout',s.egg?'¡Huevo!':'¡Fuego!');note(s.egg?'¡Huevo!':'¡Fuego!')}
+   if(!s.ball&&!s.shot&&!s.carry){
+    if(!s.windup){
+     s.windup=1.2;s.egg=!s.egg
+     emit('callout',s.egg?'¡Huevo!':'¡Fuego!')
+     note(s.egg?'Huevo · Atrapa':'Fuego · Salta')
+    }
+    s.windup=Math.max(0,s.windup-dt)
+    if(!s.windup)s.ball=34
+   }
    if(s.ball){
     s.ball-=dt*3.7*(main.stats.enemySlow||1)
     if(s.ball<s.x+.12){if(s.y<1)hit();s.ball=0}
@@ -158,15 +172,23 @@ export function paintVillage(c:CanvasRenderingContext2D,g:ReturnType<typeof vill
   box(a+.44*u,base-1.8*u,.4*u,.7*u,'#463546',8)
  }
  world("platform",c,0,base,w,u,u,"#c8884c");box(0,base,w,h,'#593936');box(0,base,w,.2*u,'#e19654')
+ const labels:number[][]=[]
  function put(x:number,k:string,label='',y=0){
   const a=X(x),b=base-y*u
   at(a,b,u*.011,()=>draw(k,s.t))
-  if(label){box(a-36,b-1.4*u-15,72,21,'#302743',6);text(label,a,b-1.4*u,13)}
+  if(label&&a>=0&&a<=w){
+   const cx=clamp(a,37,w-37)
+   let cy=b-(s.carry&&Math.abs(s.x-x)<.86?2.85:1.4)*u
+   while(labels.some(([x,y])=>Math.abs(cx-x)<75&&Math.abs(cy-y)<23))cy-=24
+   labels.push([cx,cy])
+   if(cy<b-1.4*u) {c.strokeStyle='#fff3c8';c.beginPath();c.moveTo(a,b-u);c.lineTo(cx,cy);c.stroke()}
+   box(cx-36,cy-15,72,21,'#302743',6);text(label,cx,cy,13)
+  }
  }
  if(s.mirror){for(let j=0;j<3;j++)if(!(s.mirrorCoins&1<<j))put(13+j,'coin');put(18,'door','espejo');if(!s.secret)put(11,'heart','vida')}
  else if(s.cellar){
   put(15,'door','salida',1)
-  put(13+Math.sin(s.t*3),'mask')
+  if(!s.shadowDelay)put(13+Math.sin(s.t*3),'mask')
   if(!s.cellarChest)put(14.45,'chest','cofre')
  }
  else{
@@ -174,11 +196,11 @@ export function paintVillage(c:CanvasRenderingContext2D,g:ReturnType<typeof vill
   if(!s.gate){put(6,'cracked','horno');box(X(6)-u*.52,base-u*.12,u*1.04,u*.12,'#562417')}
   for(const a of s.fire)put(a,'fire',a===s.fire[0]?'foco':'fuego')
   const next=[10,9,8].find(x=>!s.fire.includes(x))
-  if(s.gate&&s.fire.length&&next!==undefined){box(X(next)-42,base-2.8*u,84,21,'#84222d',6);text('fuego '+Math.ceil(s.flames)+' s',X(next),base-2.8*u+15,12)}
+  if(s.gate&&s.fire.length&&next!==undefined){box(X(next)-42,base-1.4*u-99,84,21,'#84222d',6);text('fuego '+Math.ceil(s.flames)+' s',X(next),base-1.4*u-84,12)}
   put(12,'mud','ceniza')
   put(19.4,'mud','ceniza')
   if(!s.door)put(21,'door','llave')
-  if(s.carry==='key')put(s.ghost,'mask')
+  if(s.carry==='key'&&!s.guardDelay)put(s.ghost,'mask')
   if(s.carry!=='guard'&&s.shot!=='guard'){
    put(vendor(),'guard',s.stun>0&&!s.ride?'aturdido':'¡fuera!')
    if(s.stun>0&&!s.ride){
@@ -194,7 +216,7 @@ export function paintVillage(c:CanvasRenderingContext2D,g:ReturnType<typeof vill
   box(X(24)-u,base-2.1*u,2*u,.21*u,'#5b2f32',4)
   if(s.y>1.85&&Math.abs(s.x-24)<1.5)put(24,'jar',s.carry==='bread'?'atajo':'pan',2.1)
   else put(24,'sign','carga',2.1)
-  put(34,'guard','×'+s.hp)
+  put(34,'guard',s.windup?(s.egg?'¡Huevo!':'¡Fuego!'):'×'+s.hp)
   if(s.ball)put(s.ball,s.egg?'egg':'fire','',.4)
   if(s.shot){
    const lift=s.shot==='guard' ? .8*Math.sin(Math.PI*clamp((s.t-s.shotTime)/1.4,0,1)) : 0
@@ -203,6 +225,9 @@ export function paintVillage(c:CanvasRenderingContext2D,g:ReturnType<typeof vill
  }
  at(X(s.x),base-u*s.y,u*.014,()=>{c.scale(s.dir*(s.mirror?-1:1),s.charge>0&&!s.y?.7:1);if(!robe(c,{...main,clock:s.t,v:s.v,ground:!s.y,vx:1},false))draw('runner',s.t)})
  if(s.carry)put(s.x,s.carry,'',s.y+1.55)
- box(w*.15,h*.8,w*.7,34,'#292840',12)
- text(s.ttl>0?s.msg:s.charge>.55?'¡Salta!':s.gold+' monedas · '+(s.fire.length&&s.gate?'fuego en '+Math.ceil(s.flames)+' s':'mercado'),w/2,h*.8+22,14)
+ const banner=h*.29
+ const bannerWidth=Math.min(255,w*.78)
+ box((w-bannerWidth)/2,banner,bannerWidth,32,'#292840',12)
+ const warning=s.cellar&&s.shadowDelay?'Sombra en '+Math.ceil(s.shadowDelay)+' s':s.carry==='key'&&s.guardDelay?'Guardia en '+Math.ceil(s.guardDelay)+' s · Corre →':''
+ text(warning||(s.ttl>0?s.msg:s.charge>.55?'¡Salta!':s.gold+' monedas · '+(s.fire.length&&s.gate?'fuego en '+Math.ceil(s.flames)+' s':'mercado')),w/2,banner+21,14)
 }
