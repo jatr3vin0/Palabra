@@ -1,6 +1,6 @@
 # Games-final rebuild
 
-In order by type. Only entries marked complete have passed their release checks. Next game is Aviones. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
+In order by type. Only entries marked complete have passed their release checks. Next game is Rayo. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
 
 ## Runners
 
@@ -82,3 +82,10 @@ In order by type. Only entries marked complete have passed their release checks.
 - Hook. Carve a luminous circuit through the swarm and reconnect to a spoken node to electrify the entire trail.
 - Tap to dash or steer and dock. A live wire burns drones and draws in gems. Errors short it out. Added flanking waves, anchor drones, dashers and paired assaults, a portal escape and a charge gauge. Narrowed manual docking after a crossing scored by mistake.
 - Replayed two connections on 1/5/10. Contract 70/70 three consecutive times with LEVELS=1-10. WebKit taps 10/10 and phone 10/10, listening 20/20, 40 captures reviewed.
+
+### Aviones · complete
+
+- Plays 1/5/10. A rescue took over four seconds even after lining up. A second row of hearts lost health during the wait. Islands and planes looked identical from first to last.
+- Hook. Catch a parachute with a diving rescue plane and bank back up through a formation, dropping a line of depth charges on the fleet below.
+- Dive straight to a tapped load. Correct rescues replenish armor, add escorts and drop four charges that clear a lane. Mistakes lose an escort and trail smoke. Protected friendly pickups, separated armor from lives and kept escorts on screen. Added gunboats, fan formations, volcanic islands and split attacks before the moving deck landing.
+- Replayed two dives on 1/5/10. Contract 70/70, WebKit taps 10/10 and phone 10/10, listening 20/20, 40 captures reviewed.
