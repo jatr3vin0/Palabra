@@ -11,6 +11,7 @@ if(process.argv.includes('--check-strings')){
  run('ledger.mjs')
  run('build.mjs')
  run('standalone.mjs','..')
+ run('standalone.mjs')
  for(const name of ['Camino.html','demo.html','STRINGS.json','Acciones-976.csv','Pasajes-40.csv','road.mjs','armor.mjs'])
   copyFileSync(cwd+name,cwd+'../'+name)
  copyFileSync(cwd+'Camino.html',cwd+'../Palabra-Aventura.html')

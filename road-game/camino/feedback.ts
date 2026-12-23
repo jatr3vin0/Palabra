@@ -743,8 +743,12 @@ const game40Calls=[["Resuelve el dilema. Toma la hoja sellada", "Envíala con la
  ["Recoge el mensaje", "Pon el sello", "Entrega al rey", "Cruza la puerta a pie", "Aterriza en el amanecer"]]
 export function pathCall(g:any,side:boolean,id:number){
  const b=g.goal(),s=g.s
- if(!s.trace&&b&&g.task()[3].some((p:any)=>side?['other','wrong','falseBlock'].includes(p[3]):p.move==='miss'&&p.z===b.z)){
+ if(!s.trace&&b&&g.task()[3].some((p:any)=>side?(!s.phase&&['other','wrong'].includes(p[3])||p[3]==='falseBlock'&&b[3]==='bump'):p.move==='miss'&&p.z===b.z)){
   const move=side?b[3]:b.move
+  if(s.cart&&side&&s.rails?.some((x:number)=>x>s.x&&x-s.x<3.6))return '¡Salta la barrera!'
+  if(move==='green'||move==='traffic')return s.clock%4<2.45?'Pasa':'Espera'
+  if(move==='clock')return s.clock%2<=1?'¡Ahora! · Acción':'Espera la señal'
+  if(move==='heal'||move==='pull')return 'Mantén Acción'
   return g.task()[0]+' · '+(['jump','bounce','bump','echo'].includes(move)?'Salta': ['walk','land','door','dip','touch','dash','catch'].includes(move)?'Avanza':'Acción')
  }
  if(id===19&&s.arena)return s.arena<2?['Fuego · Ve a la izquierda','Onda · Salta','Alas · Mantén Acción'][s.counters]:'Salta sobre el sello · '+['Derecha','Izquierda','Centro'][s.counters]

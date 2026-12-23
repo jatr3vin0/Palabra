@@ -1,7 +1,7 @@
 import {readFileSync,writeFileSync} from 'node:fs';
 import {stripTypeScriptTypes} from 'node:module';
 const read=f=>readFileSync(new URL(f,import.meta.url),'utf8');
-const files=['armor','heart-prizes','pictures','recognition','touch','costume','depth-script','side-script','route','art','effects','paths/00','paths/01','paths/02','paths/03','paths/04','paths/05','paths/06','paths/07','paths/08','paths/09','paths/10','paths/11','paths/12','paths/13','paths/14','paths/15','paths/16','paths/17','paths/18','paths/19','paths/20','paths/21','paths/22','paths/23','paths/24','paths/25','paths/26','paths/27','paths/28','paths/29','paths/30','paths/31','paths/32','paths/33','paths/34','paths/35','paths/36','paths/37','paths/38','paths/39','side','side-view','horizon','vista','atlas','trails','passage','pilgrimage','sinai-ascent','hedge','scene','house-act','dust-act','twins-act','forge-act','bath-act','axle','parapet','grace','slumber','spiral','timber','maul-act','chain-act','clinic','seals','night','cavern-act','supper','parade','verdict','windows','silver','brine','glow','rush','promise-act','flock','hour','mirrors','flatter','dream','elastic','bloom','locks','relay','village','stages','engagement','feedback','app'];
+const files=['armor','heart-prizes','pictures','speech','recognition','touch','costume','depth-script','side-script','route','art','effects','paths/00','paths/01','paths/02','paths/03','paths/04','paths/05','paths/06','paths/07','paths/08','paths/09','paths/10','paths/11','paths/12','paths/13','paths/14','paths/15','paths/16','paths/17','paths/18','paths/19','paths/20','paths/21','paths/22','paths/23','paths/24','paths/25','paths/26','paths/27','paths/28','paths/29','paths/30','paths/31','paths/32','paths/33','paths/34','paths/35','paths/36','paths/37','paths/38','paths/39','side','side-view','horizon','vista','atlas','trails','passage','pilgrimage','sinai-ascent','hedge','scene','house-act','dust-act','twins-act','forge-act','bath-act','axle','parapet','grace','slumber','spiral','timber','maul-act','chain-act','clinic','seals','night','cavern-act','supper','parade','verdict','windows','silver','brine','glow','rush','promise-act','flock','hour','mirrors','flatter','dream','elastic','bloom','locks','relay','village','stages','engagement','feedback','app'];
 const bundle=parts=>parts.map(f=>stripTypeScriptTypes(read(f+'.ts')).replace(/^import .*$/gm,'').replace(/^export /gm,'')).join('\n');
 const body=bundle(files);
 const graphics='/*\n'+read('graphics/THREE-LICENSE.txt')+'\n*/\n'+read('graphics/render.js')+'\n'
@@ -15,23 +15,8 @@ writeFileSync(new URL('Camino.html',import.meta.url),read('shell.html').replace(
 const armorJS=stripTypeScriptTypes(read('armor.ts'));
 writeFileSync(new URL('armor.mjs',import.meta.url),armorJS);
 import {entries as catalog} from './courses.ts'
-import {trails,tips} from './trails.ts'
-const lines=new Set(Object.values(tips));
-for(const [i,a] of catalog.entries()){
- for(const str of [a.world,a.name,a.start,trails[i].name,...a.sections.map(z=>z.name||z)])lines.add(str);
- for(const [es,prompt,miss] of a.words||a.sections.flatMap(z=>z.words)){lines.add(prompt);lines.add(miss)}
-}
-for(const f of [...files.filter(f=>!f.startsWith('paths/')&&!['costume','trails','touch'].includes(f)),'host']){
- const js=stripTypeScriptTypes(read(f+'.ts'));
- for(const m of js.matchAll(/(['"])([^'"\n]{2,})\1/g)){
-  let q=m[2].trim();
-  if(/^(?:[¡¿ÁÉÍÓÚÑA-Z]|[a-záéíóúñ]+ [a-záéíóúñ])/.test(q)&&!/^((Key|Arrow|Space|Escape|pointer|HTTP|GET|EMBEDDED|IMG|SCRIPT|es-ES|II)|.*[{}<>;=])/.test(q))lines.add(q)
- }
-}
-for(const m of (read('shell.html').split('</style>')[1]+read('review.html')).matchAll(/>([^<>]+)</g))if(/[A-Za-zÁÉÍÓÚÑ]/.test(m[1])&&!/EMBEDDED|SOURCE/.test(m[1]))lines.add(m[1].trim());
-for(const k of ['Dye','Gem','nav a','px system-ui'])lines.delete(k);
-// Keep existing voice assets addressable in older language packs.
-for(const line of ['Gira y huye. En el aire usa Acción para romper el hierro.','Pisa la caja y atrapa la pluma.','Escucha el violín. Salta en las notas en orden. Acción repite junto al violín.','Cadena ×','Ritmo extra','Ritmo','Ritmo doble','Meta ·','Vuelve al punto','Acción para girar. Carga el giro en la señal y desvía la piedra.'])lines.add(line)
+import {voiceBank} from './speech.ts'
+const lines=new Set(voiceBank(catalog).values())
 const strings=JSON.stringify([...lines].filter(Boolean).sort(),null,2)+'\n';
 if(process.argv.includes('--check-strings')){
  if(strings!==read('STRINGS.json'))throw Error('STRINGS.json out of date')

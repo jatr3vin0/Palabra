@@ -15,7 +15,7 @@ export function roadBonuses(input           ={})                   {
  const sword=Math.floor(range(pieces.swordTier,0,8));
  const hints=1+Math.floor(range(pieces.beltHints,0,5))+(sword>=7?2:sword>=4?1:0);
  return Object.freeze({
-  lives:Math.floor(range(help.lives,1,7,3+Math.floor(range(pieces.breastplateHearts,0,4)))),
+  lives:Math.floor(range(help.lives,1,5,3+Math.floor(range(pieces.breastplateHearts,0,2)))),
   hints:Math.floor(range(help.hints,0,8,hints)),
   shield:Math.floor(range(help.shield??pieces.shieldSaves,0,5)),
   revive:Math.floor(range(help.revive??pieces.helmetRescues,0,3)),
@@ -37,10 +37,50 @@ export function spendProtection(s     ,reason                 ){
  if(s[key]<=0)return false;
  s[key]--;s.saveType=key;s.saveFx=1.8;return true
 }
+                                                                                                                         
+export function resolveHeartHit(s            ,emit                              ,fall=false){
+ if(s.done)return 'ended'
+ const protection=fall&&(s.revive??0)>0?'revive':s.shield>0?'shield':null
+ if(protection){
+  s[protection]=(s[protection]??0)-1
+  s.saveType=protection;s.saveFx=1.8
+  emit('guarded',protection==='revive'?'Rescate':undefined)
+  return protection
+ }
+ return takeHeart(s,emit)
+}
+export function wrongAnswer(s            ,emit                              ,word       ){
+ if(s.done)return true
+ return takeHeart(s,emit,word)==='ended'
+}
+function takeHeart(s            ,emit                              ,answer        ){
+ if(!Number.isFinite(s.lives))return 'heart'
+ s.lives=Math.max(0,s.lives-1)
+ s.deaths=(s.deaths??0)+1
+ if(answer!==undefined)emit('wrongAnswer',{word:answer,lives:s.lives})
+ else emit('heartHit',{lives:s.lives})
+ if(s.lives)return 'heart'
+ s.done=true
+ emit('lose')
+ return 'ended'
+}
 export function tickGear(s     ,dt       ){
  s.enemyTime+=dt*s.stats.enemySlow;
  s.trace=Math.max(0,s.trace-dt);s.saveFx=Math.max(0,s.saveFx-dt)
 }
 export function settleCoins(s                                  ){
  return s.settled??=Math.floor(Math.max(0,s.coins-(s.spent??0))*s.stats.coinBonus)
+}
+
+// Install on the final wallet (spreading equipment would discard accessors).
+export function limitHearts(s                            ,emit                                ){
+ let hearts=Math.min(5,s.lives)
+ Object.defineProperty(s,'lives',{enumerable:true,get:()=>hearts,set(value       ){
+  hearts=Math.max(0,Math.min(5,value))
+  if(value>5){
+   const gold=5*(value-5)
+   s.coins+=gold
+   emit('burst','♥ → +'+gold+' monedas')
+  }
+ }})
 }

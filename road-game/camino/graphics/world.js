@@ -358,7 +358,7 @@ function build(){
    }else if(act&&k==='line'||!act&&k==='linen'){
     if(!act)o.label='rojo'
     const red=o.label==='rojo',fabric=red?0xff0026:0x004dff
-    const accent=red?0xbb0020:0x00239f,wide=act&&red?1.24:1
+    const accent=red?0xbb0020:0x00239f,wide=act?1.24:1
     for(const i of [-1,1]){
      box(0x603328,x+i*1.05*wide,1.26,a,.096,2.52,.11)
      ball(0xfbd375,x+i*1.05*wide,2.54,a,.19,.19,.19)
@@ -372,9 +372,6 @@ function build(){
     }
     box(accent,x,.06,a+.45,1.94*wide,.04,1.47)
     box(fabric,x,.09,a+.45,1.77*wide,.035,1.35)
-    if(red&&s.dye&&o.d<13&&o.d>1.2){
-     for(let j=0;j<3;j++)coin(x,.15,a+1.3+j*.57,.3)
-    }
     if(goalLine&&Math.abs(z+d-goalLine.z)<.1&&d<13&&s.dye)sheets.push(o)
    }else if(act&&k==='dye'){
     mesh('c',0xffebb1,x,.095,a,2.2,.14,2.2)

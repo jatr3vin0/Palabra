@@ -7,6 +7,7 @@
     "strings": "node build.mjs",
     "check:strings": "node build.mjs --check-strings",
     "test": "node tests/catalog.mjs && node tests/bonus.mjs && node tests/armor.mjs && node tests/touch.mjs && node tests/equipped.mjs --plain && node tests/equipped.mjs",
+    "test:language": "node language-test.mjs",
     "standalone": "node standalone.mjs",
     "test:journeys": "node journeys/record.mjs && node journeys/stress.mjs && node journeys/full.mjs && node journeys/full.mjs --first"
   }

@@ -690,7 +690,7 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
    at(X(u),Y(floor+lift+offset),riding?size*.02:scale,()=>draw(k,t))
   }
   if(!s.trace&&alternatives.length)continue
-  if(s.tombs&&['squareKey','arrowKey'].includes(k)){box(X(u)-34,Y(y+2.1)-14,68,21,shade,5);text(k==='arrowKey'?'flecha':'cuadrada',X(u),Y(y+2.1),13,cream);continue}
+  if(s.trace&&s.tombs&&['squareKey','arrowKey'].includes(k)){box(X(u)-34,Y(y+2.1)-14,68,21,shade,5);text(k==='arrowKey'?'flecha':'cuadrada',X(u),Y(y+2.1),13,cream);continue}
   const symbol=s.maul&&['waveJump','bossLatch','bounce'].includes(m)?'↑':s.maul&&m==='retreat'?'←':s.maul&&m==='harvest'?'●':['wrong','falseBlock','other'].includes(m)?'×':m==='echo'?'↑↑':m==='dash'||m==='wait'?'●':m==='wrong'||!['land','jump','catch','bounce','walk','push','paint','smash','attract','bump','falseBlock'].includes(m)?'↓':m==='push'?(arg!<tx?'←':'→'):'↑';
   text(symbol,X(u),Y(y+(m==='bump'||m==='falseBlock'?3.5:2.3)+.13*Math.sin(t*6)),size*.76,s.climb?cream:shade)
  }

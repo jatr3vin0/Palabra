@@ -242,7 +242,7 @@ export function pilgrimage(main:any,signal:(k:string,data?:any)=>void,finish:()=
   }
   s.fuse=bomb?.timer?Math.max(0,bomb.timer-s.t):0
   const solid=objects.find(o=>!o.used&&['wood','bank','iron','rock'].includes(o.k)&&o.z>z&&o.z-z<5&&Math.abs(s.x-o.x)<.94)
-  say(danger?'¡Explota! Gira o esquiva.':solid?(solid.k==='rock'?'Roca · Mantén Gira':solid.k==='iron'?'Hierro · Salta y pulsa Slam':'Caja · Mantén Gira'):z<17?'Mantén Gira para romper las cajas.':z<24?'Gira para desviar la roca.':z<38?'Salta sobre la tortuga y rebota hasta el tejado.':z<42?'Rebota y atrapa la pluma.':z<64?'Hierro · Salta y pulsa Slam.':z<82?'Gira en punto. Cae con fuerza sobre la losa dura.':wash?'Centro · Mantén Run para pisar el tinte rojo.':gate?gate.x>0?'Rojo a la derecha · Mantén Slide.':z<109?'Centro · Recoge la pluma.':'Rojo a la izquierda · Mantén Slide.':z<125?'Vuelve al centro y gira en la caja verde.':'¡Corre! Mantén Slide y salta al borde del hueco.')
+  say(danger?'¡Explota! Gira o esquiva.':solid?(solid.k==='rock'?'Roca · Mantén Gira':solid.k==='iron'?'Hierro · Salta y pulsa Slam':'Caja · Mantén Gira'):z<17?'Mantén Gira para romper las cajas.':z<24?'Gira para desviar la roca.':z<38?'Salta sobre la tortuga y rebota hasta el tejado.':z<42?'Rebota y atrapa la pluma.':z<64?'Hierro · Salta y pulsa Slam.':z<82?'Gira en punto. Cae con fuerza sobre la losa dura.':wash?'Pisa el tinte rojo.':gate?gate.x>0?'Rojo · Mantén Slide.':z<109?'Centro · Recoge la pluma.':'Rojo · Mantén Slide.':z<125?'Vuelve al centro y gira en la caja verde.':'¡Corre! Mantén Slide y salta al borde del hueco.')
   s.vx+=(axis*5.6-s.vx)*dt*13;s.x=clamp(s.x+s.vx*dt,-2.45,2.45)
   if(action&&z>90&&(z<117.1||z>=126)&&!s.y)s.slide=.24
   const downhill=z>125&&s.slide>0&&!s.y
@@ -474,7 +474,7 @@ export function paintRoad(c:CanvasRenderingContext2D,g:ReturnType<typeof pilgrim
     poly('#fff3cd',24*direction,-75,9*direction,-87,9*direction,-63)
    }else if(o.k==='stack')draw('crate');else if(o.k==='line'){
     const paint=o.label==='rojo'?'#fc1035':'#185bff'
-    const wide=o.label==='rojo'?redSheetHalfWidth/.93:1
+    const wide=redSheetHalfWidth/.93
     c.scale(wide,1)
     box(-71,-184,142,84,paint,4);box(-71,-114,142,5,'#fff4ca')
     line('#532533',5,-84,-186,84,-186)
@@ -485,7 +485,7 @@ export function paintRoad(c:CanvasRenderingContext2D,g:ReturnType<typeof pilgrim
    else if(o.k==='iron'){box(-34,-67,68,66,'#364352',5);box(-30,-63,60,58,'#91a2b6',4);line('#47546a',6,-25,-55,23,-10);line('#47546a',6,25,-55,-23,-10)}else if(o.k==='bomb'){draw('sparkBomb',s.t)}else if(o.k==='pull'){for(let n=0;n<5;n++)oval(Math.sin(n+s.t*5)*12,0,80-n*14,24-4*n,n%2?'#6bc4c9':'#1d596e')}else if(o.k==='shell'||o.k==='snap'){oval(0,-8,40,20,'#283c3c');oval(0,-19,32,21,'#73ae64');oval(32,-12,13,12,'#c9da6e');oval(36,-14,3,3,'#151e38');if(o.k==='snap'&&Math.sin(s.t*4)>0)poly('#ed5641',22,-10,54,-22,50,-3)}
    else if(o.k==='ducklow'||o.k==='branch'){c.translate(0,o.k==='ducklow'?-72:0);c.scale(o.z>=150?1.9:3,1);draw('log',s.t)}else if(o.art)draw(o.art,s.t)
   })
-  if(o.label&&d>1&&d<10&&(o.k!=='line'||d<8)&&(o.k!=='duck'||d<6))tag(o.timer&&o.k==='bomb'?'¡Explota! '+Math.ceil(s.fuse):o.label,x,y-a*(o.k==='line'?2.35:1.45),o.label==='rojo'?'#a72727':o.label==='azul'?'#194282':'#22304a')
+  if(o.k!=='dye'&&o.k!=='line'&&o.label&&d>1&&d<10&&(o.k!=='duck'||d<6))tag(o.timer&&o.k==='bomb'?'¡Explota! '+Math.ceil(s.fuse):o.label,x,y-a*(o.k==='line'?2.35:1.45),o.label==='rojo'?'#a72727':o.label==='azul'?'#194282':'#22304a')
  }
  const x=mid+s.x*u,y=horizon+h*.65
  oval(x,y,u*.44,u*.13,'#31203277')

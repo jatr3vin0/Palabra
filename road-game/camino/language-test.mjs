@@ -13,7 +13,9 @@ const clips=JSON.parse(readFileSync('journeys/controls.json'))
 function rng(seed){
  return ()=>{seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
 }
+let failures=0
 for(const a of entries){
+ try{
  if(process.argv[2]&&a.id+1!==+process.argv[2])continue
  const deck=studyDeck(a,gloss),dictionary=new Map()
  for(const w of deck){
@@ -63,6 +65,10 @@ for(const a of entries){
   }
   g.s.engaged=true
   g.reveal()
+  assert(quiz.pending())
+  const {clock,x,y}=g.s
+  g.step(1/120,1,false)
+  assert.deepEqual([g.s.clock,g.s.x,g.s.y],[clock,x,y])
   playInputs(g,frames)
   // Finish walking after the final interaction if the live clock differs by a few ticks.
   if(!g.s.done&&solved.size===deck.length)playInputs(g,[[240,a.words?0:1,false]])
@@ -74,4 +80,6 @@ for(const a of entries){
  const blind=wins(false),correct=wins(true)
  console.log(a.id+1,a.name,deck.length,10-blind,correct)
  assert(blind<=1&&correct===10)
+ }catch(e){failures++;console.error('FAIL',a.id+1,e.message)}
 }
+assert.equal(failures,0)

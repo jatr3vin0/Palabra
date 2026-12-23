@@ -1,3 +1,4 @@
+import {actionClip,clipFor,voiceBank} from './speech.ts'
 import {studyScreen,recognition,studyDeck} from './recognition.ts'
 declare const HOST_GLOSS:Record<string,string>
 import {stages,journeyGuide} from './stages.ts'
@@ -48,7 +49,9 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  const kit={crossStoryComplete:true,help:cfg.help};
  const game:any='words' in course?run(course,cfg.seed,notify,kit):platform(course,cfg.seed,notify,kit);
  const s=game.s;s.hero=cfg.hero;
- const study=studyScreen(recognition(game,studyDeck(course,HOST_GLOSS),notify),es=>host.speak(es),()=>{clear();acc=0})
+ const bank=voiceBank(entries)
+ const say=(line:string)=>{const clip=clipFor(bank,line);if(clip)host.speak(clip)}
+ const study=studyScreen(recognition(game,studyDeck(course,HOST_GLOSS),notify),say,()=>{clear();acc=0},()=>{if(!s.done){say(game.task()[0]);say(actionClip(game.task()))}})
  if(course.id>=1&&cfg.hero.gender==='boy'&&typeof preparePilgrim==='function')void preparePilgrim().catch(()=>{});
  const signals:Record<string,SfxName>={pitch:'tick',bell:'good',bad:'bad',jump:'jump',win:'win',good:'good',coin:'tick',gem:'flip',wood:'pop',buzz:'bad',pop:'pop',water:'pop'};
  function stars(){return s.shards===3&&s.deaths<=1?3:s.pickedCoins>=.7*game.total?2:1}
@@ -57,7 +60,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   if(kind==='report'){
    const [n,value]=data,es=tasks[n][0];
    if(value===null){
-    heard.add(es);
+    s.trace=0;heard.add(es);
     if(!pending.get(es)?.length){
      for(const word of host.nextWords(tasks.length-n)){
       const queue=pending.get(word.es)||[];
@@ -70,7 +73,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    if(id!==undefined)host.report(id,value);
    if(value===true)pending.get(es)?.shift()
   }
-  if(kind==='speak')host.speak(extra?data:game.task()[0]);
+  if(kind==='speak')say(extra?data:game.task()[0]);
   if(signals[kind])host.sfx(signals[kind]);
   if(kind==='win'||kind==='lose'){
    const win=kind==='win';pause();
@@ -84,8 +87,8 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
  function pause(){running=false;study.hide();cancelAnimationFrame(frame);clear()}
  function resume(){if(!started||running||dead||s.done)return;running=true;previous=performance.now();frame=requestAnimationFrame(tick)}
  function detour(){
-  clear();extra=extra||s.trailStep===6?null:passage(s,notify,()=>{extra=null;if(s.trailStep<6)detour();else{clear();host.speak(game.task()[1])}});
-  host.speak(extra?.tip||game.task()[1])
+  clear();extra=extra||s.trailStep===6?null:passage(s,notify,()=>{extra=null;if(s.trailStep<6)detour();else{clear();say(game.task()[0])}});
+  say(extra?.tip||game.task()[0])
  }
  const swipes=new Set<number>(),controls=()=>extra||game;
  const input={
@@ -107,7 +110,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    return
   }
   if(available()&&x<182&&(dock?y>=110&&y<175:y>902)){detour();return}
-  if(y<175)return; if(y<310){if(x>588&&!extra)game.hint();else host.speak(extra?.tip||game.task()[1]);return}
+  if(y<175)return; if(y<310){if(x>588&&!extra)game.hint();else say(extra?.tip||game.task()[0]);return}
   touch.begin(e.pointerId,x,y,performance.now(),s.x)
  },options);
  canvas.addEventListener('pointermove',e=>{
@@ -138,7 +141,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   if(!running)return;
   if(!seenStage&&game.task()[0]===journeyGuide[course.id][0]&&!s.delay&&!extra){
    clear();seenStage=true
-   extra=stages[course.id](s,notify,()=>{extra=null;clear();host.speak(game.task()[1])})
+   extra=stages[course.id](s,notify,()=>{extra=null;clear();say(game.task()[0])})
   }
   context.save();context.setTransform(canvas.width/720,0,0,canvas.height/1000,0,0);
   const sceneHeight=dock?715:825
@@ -146,7 +149,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
   box(10,10,700,120,'#142f36ed',18);text(extra?('k' in extra?extra.trail.name:course.name):game.task()[0],320,43,25,'#ffdf81');
   if(!extra&&s.hints)text('Pista '+s.hints,647,40,19);
   let line='',y=73;context.font='800 19px system-ui';
-  for(const word of (extra?.tip||game.task()[1]).split(' ')){
+  for(const word of (extra?.tip||actionClip(game.task())).split(' ')){
    if(context.measureText(line+word).width>658){text(line,360,y,19);line='';y+=23}
    line+=word+' '
   }
@@ -155,9 +158,10 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    const b=controls().s as any
    const label=extra&&'renderStage' in extra&&!b.tunnel?(b.y>.08?'Slam':b.z>90&&b.z<151&&!(b.z>=117.1&&b.z<126)?'Slide':'Spin'):'Acción'
    box(0,715,720,110,'#09202b')
-   for(const [i,name] of ['←','↑','→','↥',label].entries()){
+   for(const [i,name] of ['←','↑','→','↑',label].entries()){
     const x=i<3?i*120:360+(i-3)*180,w=i<3?120:180
     box(x+4,722,w-8,91,i===3?'#66e7d8':i===4?'#ffc365':i===lane+1&&thumb!==-1?'#128476':'#214963',17)
+    if(i===3)box(x+w/2-11,784,22,3,'#142536')
     text(name,x+w/2,778,27,i<3?'#ffffff':'#142536')
    }
    if(available()){box(10,-65,165,61,'#183c4b',13);text(extra?'Regresar':'Secreto',92,-26,25)}

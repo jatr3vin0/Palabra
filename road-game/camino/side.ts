@@ -169,7 +169,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
     case 'railRun':s.cart=arg!;s.x=x;s.depart=x;s.fromY=y;s.rails=[x+(arg!-x)*.32,x+(arg!-x)*.73];return;
     case 'soar':s.travel=arg!;s.depart=s.x;s.fromY=y;s.vehicle='cape';return;
     case 'shutter':s.hatch=true;break;
-    case 'healHeart':s.lives++;flash('¡Corazón! +1');break;
+    case 'healHeart':if(s.lives<5)flash('¡Corazón! +1');s.lives++;break;
     case 'cage':if(cage(x)>.23){refused('Espera la cabina');return}s.ladder=arg!;s.lift=true;s.x=x;return;
     case 'take':s.carry=k;break;
     case 'slide':case 'swing':s.travel=arg!;s.depart=s.x;s.fromY=s.y;s.vehicle=op;return;
@@ -525,7 +525,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
    if(s.trial&&p.art==='meal'){p.taken=true;coin(2);flash('Comida · +2')}
    if(s.work&&p.art==='chair'){p.taken=true;s.halt=3;flash('Descanso · 3 s');send('good')}
    if(s.work&&p.art==='basket'){p.taken=true;coin(3);flash('Cesta · +3');send('burst','Cesta · +3')}
-   if(p.art==='mana'){p.taken=true;s.lives++;flash('Maná · +1')}
+   if(p.art==='mana'){p.taken=true;if(s.lives<5)flash('Maná · +1');s.lives++}
    if(p.art==='shard'){p.taken=true;gem()}
    if(p.art==='spring'&&s.v<=0){s.v=15;s.ground=false;send('jump')}
    if(['crate','brick','cracked','stack'].includes(p.art)){

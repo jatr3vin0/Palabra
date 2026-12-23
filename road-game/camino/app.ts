@@ -1,3 +1,4 @@
+import {actionClip,clipFor,voiceBank} from './speech.ts'
 import {studyScreen,recognition,studyDeck} from './recognition.ts'
 import {burst,clearBursts,paintBursts,pathCall,shortStage} from './feedback.ts'
 declare function costume(...args:any[]):void
@@ -191,7 +192,14 @@ function callout(text:string,urgent=false){
  speak(text,false,urgent?3:2)
  return true
 }
+const spokenBank=voiceBank(entries)
 function targetVoice(){return game.task()[0]}
+function resumeSpeech(){
+ if(!active||game.s.done||viewing)return
+ const word=targetVoice(),cue=actionClip(game.task())
+ speak(word,false,3)
+ if(word!==cue)speak(cue,false,2)
+}
 function narrate(es:string){
  readingTime(es)
  if(!active)return
@@ -242,7 +250,7 @@ function stopVoice(){
 }
 function speak(es:string,pace=true,priority=1){
  if(pace)readingTime(es)
- const synth=window.speechSynthesis,text=es.trim()
+ const synth=window.speechSynthesis,text=clipFor(spokenBank,es)
  if(mute||!text||!synth||typeof SpeechSynthesisUtterance==='undefined')return
  if(priority===3){stopVoice()}
  else if(currentVoice?.text===text)return
@@ -438,6 +446,7 @@ function signalRace(kind:string,value:any){
  const s=game.s
  if(kind==='report'){
   if(value[1]===null){
+   s.trace=0
    if(s.n>0&&s.previousTarget)race.passed(s.n-1,s.previousTarget,s)
    s.previousTarget=game.task()[0];expandedUntil=0;atWord=race.s.time;race.progress(value[0])
   }
@@ -812,7 +821,7 @@ function studyingWord(){
  if(studyOwner!==game){
   studying?.hide();studyOwner=game
   const model=recognition(game,studyDeck(course,meanings),emit)
-  studying=studyScreen(model,es=>speak(es,false,3),()=>{clearPresses();acc=0})
+  studying=studyScreen(model,es=>speak(es,false,3),()=>{clearPresses();acc=0},resumeSpeech)
  }
  return studying!.blocking()
 }
@@ -874,7 +883,7 @@ function frame(ms:number){
  const washLane=course.id===0&&runState&&!runState.tunnel?runState.guide||0:0
  if(runState&&washLane&&runState.waiting)rail.classList.add('waiting')
  else rail.classList.remove('waiting')
- if(rail.dataset.guide!==String(washLane))rail.dataset.guide=String(washLane)
+ rail.removeAttribute('data-guide')
  const actionKey=document.querySelector<HTMLButtonElement>('#pad [data-key=ArrowDown]')!
  const stageAction=bonus&&'renderStage' in bonus?(bonus.s as any).actionLabel:''
  const actionName=belowLog?'Baja':course.id===0&&runState&&!runState.tunnel?(runState.y>.08?'Slam':runState.z>90&&runState.z<151&&!(runState.z>=117.1&&runState.z<126)?'Slide':'Gira'):stageAction||'Acción'
