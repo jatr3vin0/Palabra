@@ -19,7 +19,7 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
  const wet=course.id===1;
  const maze=course.id===4;
  const wall=course.id===11;
- const s={sample:"",sampleUntil:0,engaged:false,stopReason:'',echoes:[] as Echo[],wave:0,crossing:course.id===38,ferry:false,flowers:course.id===37,woods:course.id===35,ravine:course.id===34,snare:0,meadow:course.id===29,escaped:false,saltRoad:course.id===27,pushing:false,mine:course.id===26,racing:false,elapsed:0,hoist:0,tiny:false,high:false,fair:course.id===23,fog:course.id===20,front:false,valley:course.id===19,arena:0,counters:0,tested:false,crossed:false,guardian:false,lions:course.id===17,timeTrial:false,level:course.id,seed,wall,cart:false,quiet:0,...equipment(armor),maze,practice:false,cloak:0,light:0,held:0,hit:0,slamTime:0,sprint:0,hunt:0,inPocket:false,wet,dive:0,drained:false,drift:0,fast:0,ice:false,boat:false,trail:0,shot:0,aim:0,mount:false,x:0,z:0,vx:0,y:0,v:0,clock:0,n:0,phase:0,jumps:0,slam:false,brake:0,buffer:0,grace:0,delay:0,coins:0,
+ const s={sample:"",sampleUntil:0,engaged:false,stopReason:'',echoes:[] as Echo[],wave:0,crossing:course.id===38,ferry:false,flowers:course.id===37,woods:course.id===35,ravine:course.id===34,snare:0,meadow:course.id===29,escaped:false,saltRoad:course.id===27,pushing:false,mine:course.id===26,racing:false,elapsed:0,hoist:0,tiny:false,high:false,fair:course.id===23,fog:course.id===20,front:false,valley:course.id===19,arena:0,counters:0,tested:false,crossed:false,guardian:false,lions:course.id===17,timeTrial:false,level:course.id,seed,wall,cart:false,quiet:0,...equipment(armor),maze,practice:false,cloak:0,light:0,held:0,hit:0,slamTime:0,sprint:0,huntDelay:0,hunt:0,inPocket:false,wet,dive:0,drained:false,drift:0,fast:0,ice:false,boat:false,trail:0,shot:0,aim:0,mount:false,x:0,z:0,vx:0,y:0,v:0,clock:0,n:0,phase:0,jumps:0,slam:false,brake:0,buffer:0,grace:0,delay:0,coins:0,
   shards:0,deaths:0,done:false,carry:'',effect:'',fx:0,slow:0,mask:0,loft:0,hop:0,awarded:0,pickedCoins:0,secret:0,workshop:false,well:false,planks:0,
   recall:false,notice:'',note:0,reported:[] as (boolean|null)[],footprints:[] as number[][]};
  limitHearts(s,send,course.id===4?2:Infinity)
@@ -165,7 +165,7 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
    case 'dash':s.sprint=2.5;break;
    case 'cape':s.cloak=2.9;s.v=5;break;
    case 'glide':s.v=1.5;break;
-   case 'pursuit':s.hunt=4.2;break;
+   case 'pursuit':s.hunt=4.2;s.huntDelay=1.5;flash('¡Huye!');break;
    case 'torch':s.light=3.4;break;
    case 'free':s.hunt=0;break;
    case 'bread':case 'cheese':case 'plant':case 'basket':case 'apple':case 'sheep':case 'dove':case 'boot':case 'ink':case 'seed':s.carry=b.after;break;
@@ -194,6 +194,7 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
  }
  function step(dt:number,axis:number,hold=false){
   if(s.done)return;
+  if(s.hunt&&s.huntDelay>0)s.huntDelay=Math.max(0,s.huntDelay-dt)
   attempt=submitted;submitted=false
   if((wet||wall||s.lions||s.valley||s.fair||s.meadow||s.crossing)&&s.engaged&&s.shot>0&&goal()?.move==='toss')s.shot=Math.max(s.shot,.08+dt)
   s.stopReason="";s.clock+=dt;tickGear(s,dt);
@@ -223,7 +224,7 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
   if(s.crossing){
    const b=goal(),deep=s.n>=5&&s.n<20,raft=raftX(s.n,dist);
    if(b?.move==='heal'&&Math.abs(b.x-s.x)<1&&b.z-dist<2.7&&(s.brake||hold))s.held+=dt;
-   if(s.hunt>0&&(s.hunt-=dt*s.stats.enemySlow)<=0||s.pushing&&Math.abs(s.x)>1.3){fail(s.pushing?'':'Te alcanzó el perseguidor',s.pushing);return}
+   if(s.hunt>0&&!s.huntDelay&&(s.hunt-=dt*s.stats.enemySlow)<=0||s.pushing&&Math.abs(s.x)>1.3){fail(s.pushing?'':'Te alcanzó el perseguidor',s.pushing);return}
    if(dist<2.5&&hold)s.ferry=true;
    s.boat=deep&&(s.ferry||Math.abs(s.x-raft)<1.04||dist>=6);
    if(deep&&dist<6&&!s.y&&!s.boat){s.x=clamp(s.x+dt*.7*Math.cos(s.clock*3),-2.56,2.56);s.dive=.2}else s.dive=0;
@@ -232,7 +233,7 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
    s.z+=dt*(stop?0:s.hunt?6:hold||s.brake?1.65:s.slow?2.12:s.dive?2.37:s.ferry?2.8:3.31)
   }else
   if(s.flowers){
-   if(s.hunt>0&&(s.hunt-=dt*s.stats.enemySlow)<=0||s.pushing&&Math.abs(s.x)>1.3){fail(s.pushing?'':'Te alcanzó el perseguidor',s.pushing);return}
+   if(s.hunt>0&&!s.huntDelay&&(s.hunt-=dt*s.stats.enemySlow)<=0||s.pushing&&Math.abs(s.x)>1.3){fail(s.pushing?'':'Te alcanzó el perseguidor',s.pushing);return}
    const stage=s.n>=10&&s.n<15,left=dist>2.5&&dist<5.3&&s.x<1.22;
    if(left&&stage&&!s.y)s.x=clamp(s.x+2.1*dt*Math.cos(s.clock*Math.PI/3),-2.56,2.56);
    if(left&&!stage&&!s.y&&petal()<.27&&!s.hit){s.slow=.94;s.hit=.72;s.v=5;send('water');flash('Flor cerrada · Salta')}
@@ -246,7 +247,7 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
    if(burrow){s.dive=.46;if(s.n===15&&!s.secret){s.secret=1;collect(8);flash('¡Bajo las raíces!')}}
    else s.dive=Math.max(0,s.dive-dt);
    if(b?.move==='heal'&&Math.abs(b.x-s.x)<1&&b.z-dist<2.7&&(s.brake||hold))s.held+=dt;
-   if(s.hunt>0&&(s.hunt-=dt*s.stats.enemySlow)<=0||s.pushing&&Math.abs(s.x)>1.3){fail(s.pushing?'':'Te alcanzó el perseguidor',s.pushing);return}
+   if(s.hunt>0&&!s.huntDelay&&(s.hunt-=dt*s.stats.enemySlow)<=0||s.pushing&&Math.abs(s.x)>1.3){fail(s.pushing?'':'Te alcanzó el perseguidor',s.pushing);return}
    if((s.n>=5&&s.n<10||s.n>=20)&&dist<5){
     if(!s.quiet){send('buzz');s.quiet=4}
     if(dist>3.2&&!s.dive&&s.x>-.95&&s.y<.7&&!s.hit){s.hit=.68;if(contact('Enjambre')){s.slow=1.2;s.v=4;flash('Abejas · Cava o ve a la izquierda')}if(s.done)return}
@@ -257,7 +258,7 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
    if(s.phase&&goal()?.move==='shield')s.mask=Math.max(s.mask,.15)
    const b=goal();
    if(b?.move==='heal'&&Math.abs(b.x-s.x)<1&&b.z-dist<2.7&&(s.brake||hold))s.held+=dt;
-   if(s.hunt>0&&(s.hunt-=dt*s.stats.enemySlow)<=0||s.pushing&&Math.abs(s.x)>1.3){fail(s.pushing?'':'Te alcanzó el perseguidor',s.pushing);return}
+   if(s.hunt>0&&!s.huntDelay&&(s.hunt-=dt*s.stats.enemySlow)<=0||s.pushing&&Math.abs(s.x)>1.3){fail(s.pushing?'':'Te alcanzó el perseguidor',s.pushing);return}
    if((s.n>=5&&s.n<=9||s.n>=20)&&dist>=3&&dist<4&&s.x<1&&!s.y&&!s.brake&&!hold&&!s.hit){if(!contact('Red · Pulsa Acción'))return;s.snare=1.65;s.hit=2.3;send('buzz')}
    if(s.snare){s.snare=hold||s.brake?0:Math.max(0,s.snare-dt);return}
    if(s.n>=10&&s.n<15&&dist>2&&dist<3&&Math.abs(s.x)<1&&!s.y&&!s.brake&&!hold){s.v=8;s.jumps=1}
@@ -271,7 +272,7 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
    if(s.front){s.wave+=dt*3.46*s.stats.enemySlow;if(s.wave>dist+6){fail('La ola te alcanzó');return}}
    const b=goal(),low=Math.abs(s.x)<1.2,storm=s.n>=5&&s.n<20;
    if(b?.move==='heal'&&Math.abs(b.x-s.x)<1&&b.z-dist<2.6&&(s.brake||hold))s.held+=dt;
-   if(s.hunt>0&&(s.hunt-=dt*s.stats.enemySlow)<=0||s.pushing&&Math.abs(s.x)>1.25){fail(s.pushing?'':'Te alcanzó el perseguidor',s.pushing);return}
+   if(s.hunt>0&&!s.huntDelay&&(s.hunt-=dt*s.stats.enemySlow)<=0||s.pushing&&Math.abs(s.x)>1.25){fail(s.pushing?'':'Te alcanzó el perseguidor',s.pushing);return}
    s.z+=dt*(s.hunt||s.sprint?6:hold||s.brake?1.8:s.front?4.5:low&&storm&&!s.y?rain()>.55?2.26:5.2:3.44)
   }else
   if(s.saltRoad){
@@ -280,7 +281,7 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
    if(b?.move==='heal'&&Math.abs(b.x-s.x)<1&&b.z-dist<2.6&&(s.brake||hold))s.held+=dt;
    if(!s.y&&slick&&!s.brake&&!hold&&dist<14)s.x=clamp(s.x+wind()*dt,-2.55,2.55);
    if(s.pushing&&Math.abs(s.x)>1.3){fail('Bloque fuera de ruta',true);return}
-   if(s.hunt>0&&(s.hunt-=dt*s.stats.enemySlow)<=0){fail(s.pushing?'':'Te alcanzó el perseguidor',s.pushing);return}
+   if(s.hunt>0&&!s.huntDelay&&(s.hunt-=dt*s.stats.enemySlow)<=0){fail(s.pushing?'':'Te alcanzó el perseguidor',s.pushing);return}
    s.z+=dt*(s.hunt?6:s.brake||hold?1.85:s.slow?2.35:slick?4.25:3.13)
   }else
   if(s.mine){
@@ -293,7 +294,7 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
     if(Math.abs(dist-4)<.5&&Math.abs(s.x-3*Math.sin(s.enemyTime*2))<.75&&!s.y&&!s.brake&&!s.hit){s.hit=.68;if(contact('Vagón · Frena o salta')){s.slow=2;send('buzz')}if(s.done)return}
    }
    const red=goal()?.move==='eitherRail'&&dist>6.5&&s.clock%4>=2.45;
-   if(s.hunt>0&&(s.hunt-=dt*s.stats.enemySlow)<=0){fail(s.pushing?'':'Te alcanzó el perseguidor',s.pushing);return}
+   if(s.hunt>0&&!s.huntDelay&&(s.hunt-=dt*s.stats.enemySlow)<=0){fail(s.pushing?'':'Te alcanzó el perseguidor',s.pushing);return}
    if(red)s.stopReason='Espera la luz verde · Wait for green'
    s.z+=dt*(red?0:s.hunt?6:s.brake||hold?1.6:s.slow?2.1:s.racing?(s.n===18&&s.y?8:5):s.n<5?3.4:s.cart?4.2:3.1)
   }else
@@ -302,7 +303,7 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
    const b=goal();
    const above=s.n>=5&&s.n<10&&s.x>.85&&s.high;
    if(b?.move==='heal'&&Math.abs(b.x-s.x)<1&&b.z-dist<2.6&&(s.brake||hold))s.held+=dt;
-   if(s.hunt>0&&(s.hunt-=dt*s.stats.enemySlow)<=0){fail(s.pushing?'':'Te alcanzó el perseguidor',s.pushing);return}
+   if(s.hunt>0&&!s.huntDelay&&(s.hunt-=dt*s.stats.enemySlow)<=0){fail(s.pushing?'':'Te alcanzó el perseguidor',s.pushing);return}
    if(s.cart)s.x=clamp(s.x+.82*dt*Math.sin(s.z*.3),-2.56,2.56);
    if(s.n<5||s.cart){
     const angle=s.enemyTime*1.76+s.n;
@@ -318,7 +319,7 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
    if(s.engaged&&s.phase&&b?.move==='shield')s.mask=Math.max(s.mask,.15)
    s.front=s.n>=11&&s.n<=13;
    if(b?.move==='heal'&&Math.abs(b.x-s.x)<1&&b.z-dist<2.6&&(s.brake||hold))s.held+=dt;
-   if(s.hunt>0&&(s.hunt-=dt*s.stats.enemySlow)<=0){fail(s.pushing?'':'Te alcanzó el perseguidor',s.pushing);return}
+   if(s.hunt>0&&!s.huntDelay&&(s.hunt-=dt*s.stats.enemySlow)<=0){fail(s.pushing?'':'Te alcanzó el perseguidor',s.pushing);return}
    if(s.front){s.wave+=dt*(3.4*s.stats.enemySlow);if(s.wave>dist+5){fail('La ola te alcanzó');return}}
    if(s.n>=15&&s.n<20&&dist>3&&dist<4&&s.clock%4>2.45&&!s.y&&!s.hit){s.hit=.65;if(contact('Vapor · Salta')){s.v=5;s.slow=1;send('buzz')}if(s.done)return}
    const red=b?.move==='green'&&s.clock%4>=2.45&&b.z-dist<2.4;
@@ -355,7 +356,7 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
    if(s.n<15&&dist>3&&dist<4&&!cave&&!s.y&&!s.brake&&!hold&&!s.mask&&Math.abs(s.x-Math.sin(s.enemyTime+s.n)*1.65)<1&&!s.hit){
     s.hit=.7;if(contact('Fuego · Salta o mantén Acción')){s.slow=1.3;s.v=4;send('buzz')}if(s.done)return
    }
-   if(s.hunt>0&&(s.hunt-=dt*s.stats.enemySlow)<=0){fail(s.pushing?'':'Te alcanzó el perseguidor',s.pushing);return}
+   if(s.hunt>0&&!s.huntDelay&&(s.hunt-=dt*s.stats.enemySlow)<=0){fail(s.pushing?'':'Te alcanzó el perseguidor',s.pushing);return}
    s.z+=dt*(s.cart?6:hold||s.brake?2.1:s.slow?2.3:s.sprint||s.hunt?5.9:cave?3.18:3.91)
   }else
   if(s.lions){
@@ -363,7 +364,7 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
    const b=goal(),stop=hold&&Math.abs(s.x)>2&&dist<6;
    if(b?.move==='heal'&&!(s.brake||hold))s.held=0;
    if(b?.move==='heal'&&Math.abs(b.x-s.x)<1&&b.z-dist<2.6&&(s.brake||hold))s.held+=dt;
-   if(s.hunt>0&&(s.hunt-=dt*s.stats.enemySlow)<=0){fail(s.pushing?'':'Te alcanzó el perseguidor',s.pushing);return}
+   if(s.hunt>0&&!s.huntDelay&&(s.hunt-=dt*s.stats.enemySlow)<=0){fail(s.pushing?'':'Te alcanzó el perseguidor',s.pushing);return}
    const high=s.n>=10&&s.n<15&&Math.abs(s.x)<.7||s.n>=15&&dist>12&&dist<19&&s.x<-.85;
    s.loft=high?.78:0;
    for(const p of prides){
@@ -385,7 +386,7 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
    const recess=Math.abs(s.x)>1.95&&s.n>=10;
    s.z+=dt*(s.cart?6.2:brake&&recess?.85:brake?2.35:s.slow?2.75:high?4.6:4.12);
   }else if(maze){
-   if(s.hunt>0&&(s.hunt-=dt*s.stats.enemySlow)<=0){fail(s.pushing?'':'Te alcanzó el perseguidor',s.pushing);return}
+   if(s.hunt>0&&!s.huntDelay&&(s.hunt-=dt*s.stats.enemySlow)<=0){fail(s.pushing?'':'Te alcanzó el perseguidor',s.pushing);return}
    const upcoming=goal(),d=upcoming?upcoming.z-dist:99;
    const aligning=upcoming&&task()[3].some(b=>b.move==='miss'&&b.z===upcoming.z)&&d<5&&d>2;
    if(upcoming?.move==='heal'&&Math.abs(s.x-upcoming.x)<1&&d<2.2&&(hold||s.brake))s.held+=dt;

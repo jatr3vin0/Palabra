@@ -4,7 +4,7 @@ export function maulAct(...args:Parameters<typeof scene>){
  let lavaPaid=false,airJump=true,arm=0,burn=0,maulX=5,ringCenter=5,fall=0,pisa=false
  const leap=g.jump
  g.jump=()=>{if(s.y>0&&!s.art&&airJump){airJump=false;s.v=8;emit('jump')}else leap()}
- let pulls=0,bells=0,stun=0,focus=5,cycle=0,cracks=0,key=1,chase=-3,drops=0,combo=0
+ let pulls=0,bells=0,stun=0,focus=5,cycle=0,cracks=0,key=1,chase=-3,wake=2,drops=0,combo=0
  s.sky='#673946'
  g.logic=dt=>{
   if(!s.y)airJump=true
@@ -55,12 +55,13 @@ export function maulAct(...args:Parameters<typeof scene>){
    if(trench&&near(3)&&fall<=0)s.y=-.24
   }else{
    say(s.art?'Salta la barrera y huye':'Toma la llave · Acción')
-   if(s.action){if(s.art){key=s.x;s.art='';g.note('Llave en el suelo')}else if(near(key)){s.art='key';g.note('Llave recogida')}else g.note(key<s.x?'← Busca la llave':'Busca la llave →')}
+   if(s.action){if(s.art){key=s.x;s.art='';g.note('Llave en el suelo')}else if(near(key)){s.art='key';wake=2;chase=Math.min(chase,s.x-2);g.note('Llave · ¡Corre! →')}else g.note(key<s.x?'← Busca la llave':'Busca la llave →')}
    s.pace=s.art?.65:1
    if(s.art&&s.tap&&s.y<8*dt&&s.v>0)s.v=6
-   chase+=dt*1.7*main.stats.enemySlow
+   if(wake>0)wake=Math.max(0,wake-dt)
+   else chase+=dt*1.7*main.stats.enemySlow
    if(!s.art&&s.strike>0&&near(chase,1)){chase-=2;emit('shatter','¡Atrás!')}
-   if(chase>s.x){chase=-3;hit(1);g.note('¡Huye de Maul!')}
+   if(!wake&&chase>s.x){chase=-3;wake=2;hit(1);g.note('¡Huye de Maul!')}
    if(near(6,.5)&&!s.y&&Math.sin(s.a*3)>0){
     s.x=5.45
     if(s.msg!=='Puerta cerrada · Salta')g.note('Puerta cerrada · Salta')
@@ -71,7 +72,7 @@ export function maulAct(...args:Parameters<typeof scene>){
  }
  function noteDrop(){g.note('¡Frágil! Esquiva la lava')}
  g.paint=({icon,rect,label,X,Y,u,c})=>{
-  if(s.room){for(let j=0;j<chase;j++)rect(j,-1,.98,1,'#271628');icon('maul',chase,0,'¡huye!',1.35);if(!s.art)icon('key',key,0,'pesado');icon('gate',6,Math.sin(s.a*3)>0?0:2);icon('gate',9);return}
+  if(s.room){for(let j=0;j<chase;j++)rect(j,-1,.98,1,'#271628');if(!wake)icon('maul',chase,0,'¡huye!',1.35);if(!s.art)icon('key',key,0,'pesado');icon('gate',6,Math.sin(s.a*3)>0?0:2);icon('gate',9);return}
   icon('maul',maulX,burn>0?1.12:2,burn>0?'¡lava!':stun>0?'aturdido':'Maul',1.4)
   icon('bell',1,0,'primero');icon('bell',9,0,'segundo');icon('lever',5,0,stun>0?'Acción · '+Math.ceil(stun):'cerrado');icon('pillar',3,0,'columna');rect(2.25,-.45,1.5,.4,'#39203a');label(3,2,'abajo');if(focus!==5&&focus!==6)label(focus,1.5,'escucha')
   if(stun<=0){

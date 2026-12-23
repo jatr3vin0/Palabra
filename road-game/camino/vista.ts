@@ -347,13 +347,13 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
    }
   }
   if(s.guardian)place(s.x,0,0,1,()=>oval(0,-66,68,78,'#ffda653d'));
-  if(s.hunt)place(0,0,-1.4,1,()=>draw(s.n===7?'dragon':'guard'));
+  if(s.hunt&&!s.huntDelay)place(0,0,-1.4,1,()=>draw(s.n===7?'dragon':'guard'));
   if(s.n===9)for(const b of task()[3])if(b.after==='painted'&&b.z<z%28)place(b.x,0,b.z-z%28,1,()=>oval(0,-50,40,40,'#42c7fa'));
  }
  if(s.fair){
    if(s.z%28<4.5&&(s.n<5||s.cart))place(1.94*Math.sin(s.enemyTime*1.76+s.n),0,4-z%28,1.36,()=>draw(s.cart?'ball':'shop',t));
    if(s.shot)place(s.aim,1+Math.sin((1.4-s.shot)*2),4*(1.4-s.shot),.77,()=>draw('ball'));
-   if(s.hunt)place(s.x,0,-1.4,1,()=>draw('dragon'));
+   if(s.hunt&&!s.huntDelay)place(s.x,0,-1.4,1,()=>draw('dragon'));
  }
  if(s.mine){
   if(s.n>=5&&s.n<=9)place(3*Math.sin(s.enemyTime*2),0,4-z%28,1.25,()=>draw('wagon'));
@@ -363,7 +363,7 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
   if(s.n===8&&s.tiny)place(0,0,16-z%28,1,()=>box(-295,-106,590,40,timber))
  }
  if(s.meadow&&s.shot)place(s.aim,1+2*Math.sin((1.4-s.shot)*2),4*(1.4-s.shot),.7,()=>draw(s.carry));
- if(s.meadow&&s.hunt)place(0,0,-1.2,1.34,()=>draw(task()[3][0].art));
+ if(s.meadow&&s.hunt&&!s.huntDelay)place(0,0,-1.2,1.34,()=>draw(task()[3][0].art));
  if(s.ravine){
    if(s.n>=5&&s.n<=9||s.n>=20){
     const d=3.5-z%28;
@@ -379,7 +379,7 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
   if(s.n>=10&&s.n<15)for(let i=0;i<5;i++)oval(W*(.5+.36*Math.sin(t+i*.34)),H*(.23+.11*i),W*.37,H*.15,'#bec1d054');
   if((s.n>=5&&s.n<10||s.n>=20)&&z%28<6)for(let j=0;j<9;j++)place(.91+1.58*Math.sin(s.enemyTime*3+j),.42+.25*Math.cos(j+t*3),4-z%28,.41,()=>draw('bee',t));
   place(0,0,3-z%28,1.75,()=>draw('soil'));
-  if(s.hunt)place(0,0,-1.4,1.15,()=>draw(task()[3][0].art))
+  if(s.hunt&&!s.huntDelay)place(0,0,-1.4,1.15,()=>draw(task()[3][0].art))
  }
  if(s.flowers){
   if(s.n>=10&&s.n<15){
@@ -389,7 +389,7 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
   }else for(let i=-1;i<=0;i++)place(i*1.58,0,4-z%28,1,()=>{
    for(let j=0;j<8;j++)oval(Math.cos(j*.785)*g.petal()*70,Math.sin(j*.785)*g.petal()*28,15+26*g.petal(),17,j%2?'#f99aab':'#ffdef1');oval(0,0,24,13,sand)
   })
-  if(s.hunt)place(0,0,-1.4,1.26,()=>draw(task()[3][0].art))
+  if(s.hunt&&!s.huntDelay)place(0,0,-1.4,1.26,()=>draw(task()[3][0].art))
  }
  if(s.crossing){
    for(let i=Math.max(5,s.n);i<=Math.min(s.n+1,19);i++){
@@ -397,11 +397,11 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
     place(0,.15*Math.sin(t*3.2),28*i+13-z,1.5,()=>draw('stone'))
    }
    if(s.boat)place(s.x,-.21,0,1.12,()=>draw('raft'));
-   if(s.hunt)place(0,0,-1.5,1.15,()=>draw('storm'));
+   if(s.hunt&&!s.huntDelay)place(0,0,-1.5,1.15,()=>draw('storm'));
    if(s.shot)place(s.aim,1+Math.sin((1.4-s.shot)*2),4*(1.4-s.shot),.67,()=>draw('stone'))
  }
  if(s.pushing)place(s.x,0,1.5,1.2,()=>draw(s.crossing&&s.n===12||s.flowers&&s.n===4||s.woods&&s.n===7?'statue':s.ravine?'rock':s.meadow?'boards':'crate'));
- if(s.saltRoad&&s.hunt)place(0,0,-1.45,1,()=>draw(s.n===20?'boulder':'maul'));
+ if(s.saltRoad&&s.hunt&&!s.huntDelay)place(0,0,-1.45,1,()=>draw(s.n===20?'boulder':'maul'));
  if(s.crossing||s.flowers||s.lions||s.valley||s.fog||s.mine||s.ravine||s.saltRoad){
   for(const p of g.prides){
    if(p.z-z>36||p.z-z< -2)continue;
@@ -418,7 +418,7 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
   }
   if(s.quiet)place(s.x,0,0,1,()=>oval(0,-61,58,69,'#ffe88655'));
   if(s.shot)place(s.aim,1+2*Math.sin((1.4-s.shot)*2),4*(1.4-s.shot),.7,()=>draw(s.valley?'linen':'mail'));
-  if(s.hunt&&!s.valley&&!s.crossing&&!s.flowers&&!s.fog&&!s.saltRoad)place(s.x,0,-1.6,.79,()=>draw('lion'));
+  if(s.hunt&&!s.huntDelay&&!s.valley&&!s.crossing&&!s.flowers&&!s.fog&&!s.saltRoad)place(s.x,0,-1.6,.79,()=>draw('lion'));
   if(goal()?.after==='five')for(let i=-2;i<=2;i++){const d=s.n*28+goal()!.z-z;place(goal()!.x+i*.55*clamp(d/5,0,1),.7+.24*Math.cos(i),d,.65,()=>draw('coin',t))}
  }
  for(const [x,a] of s.footprints)place(x,.02,a-z,1,()=>{oval(-10,0,7,15,timber);oval(10,21,7,15,timber)});
@@ -437,7 +437,7 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
    if(s.n===5&&!s.light||s.n===23&&!s.light)box(0,0,W,H,'#1920349e');
    if(s.inPocket)place(-2,0,4,1.4,()=>{draw('arch');draw('stairs')});
    if(s.light)place(s.x+1.1,1,1,1,()=>draw('firefly',t));
-   if(s.hunt&&!s.fog)place(s.x+.75,0,-.7,1,()=>draw(s.n===9?'spider':'bee',t));
+   if(s.hunt&&!s.huntDelay&&!s.fog)place(s.x+.75,0,-.7,1,()=>draw(s.n===9?'spider':'bee',t));
    if(s.n===6&&s.practice)text('Práctica',W/2,H*.39,18,cream);
    if(s.n===22&&s.phase===3)place(0,0,4,1.6,()=>{box(-126,-168,252,150,shade);box(-114,-157,228,126,cream);at(35,-41,.75,()=>draw('house'));at(-73+t*45%64,-41,.72,()=>draw('runner',t))});
    if(s.n===17)for(let j=0;j<2;j++)place(j?-2.95:2.95,0,17*28+8+5*j-z,1,()=>{box(-34,-107,68,107,'#45703e',9);box(-34,-108,68,16,'#b5bc63',5)});
@@ -504,7 +504,7 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
   })
  });
  if(s.fog&&s.n>=15&&s.n<20&&z%28<4&&s.clock%4>2.45)place(0,0,3.5-z%28,1,()=>{for(let i=-3;i<=3;i++)oval(i*85,-20,42,33,'#e2feff99')})
- if(s.fog&&s.hunt)place(0,0,-1.6,1.27,()=>draw('boulder'));
+ if(s.fog&&s.hunt&&!s.huntDelay)place(0,0,-1.6,1.27,()=>draw('boulder'));
  list.sort((a,b)=>s.front?a.d-b.d:b.d-a.d);for(const item of list){
   if(s.level<2)c.globalAlpha=clamp(1-(item.d-8)*.026,.14,1);
   if(s.fog&&!s.front)c.globalAlpha=clamp(1-(item.d-(s.light?13:8))*.085,.06,1);

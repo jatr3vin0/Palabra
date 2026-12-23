@@ -517,6 +517,8 @@ function emit(kind:string,data:any){
  if(kind==="hiss"&&audio&&!mute){const n=Math.floor(audio.sampleRate*.31),b=audio.createBuffer(1,n,audio.sampleRate),d=b.getChannelData(0);for(let i=0;i<n;i++)d[i]=(Math.random()-.5)*.15*Math.sin(i*Math.PI/n);const p=audio.createBufferSource(),f=audio.createBiquadFilter();f.type="highpass";f.frequency.value=3300;p.buffer=b;p.connect(f).connect(audio.destination);p.start()}
  if(active){
   const at=bonus?(bonus.s as any)?.origin:game.s.origin
+  // Keep reward bursts clear of both the actor and the next touch target.
+  const prize=bonus?{u:.92,v:.11}:at
   if(kind==='callout'&&bonus&&!viewing){priorityUntil=performance.now()+800;speak(data,false,/^¡(?:Explota|Vienen|Salta|Cae|Viento|Dardo)/.test(data)?3:2)}else if(kind==='callout')callout(data,data.startsWith('¡Explota'))
   else if(kind==='blast'){
    burst(data.strike?'counter':'blast','',(bonus?.s as any)?.blastAt||at);crashSound(!data.strike)
@@ -537,12 +539,12 @@ function emit(kind:string,data:any){
    burst(gold?'gold':'win',game.task()[0]+(gold?(won===5?' · +26 monedas · ★★★':won===3?' · +6 · Escudo':' · +6 monedas'):' · ¡Bien!'),rewardAnchor)
    if(gold)for(const [i,hz] of [523,659,784,1047].entries())setTimeout(()=>sound(hz),i*95)
   }else if(kind==='heartPrize'){
-   burst('heart','Corazón escondido · +1 vida',at)
+   burst('heart','Corazón escondido · +1 vida',prize)
    sound(770)
   }else if(kind==='burst'||kind==='gem'||kind==='milestone'&&data.value===data.total){
-   burst('gold',kind==='burst'?data:kind==='gem'?'¡Tesoro!':data.name+' · ¡Completo!',at)
+   burst('gold',kind==='burst'?data:kind==='gem'?'¡Tesoro!':data.name+' · ¡Completo!',prize)
   }else if(kind==='coin'||kind==='good'||kind==='effect'||kind==='wood'&&!bonus){
-   burst(kind==='coin'?'coin':kind==='good'||kind==='effect'?'contact':'shatter','',at)
+   burst(kind==='coin'?'coin':kind==='good'||kind==='effect'?'contact':'shatter','',prize)
   }
  }
 

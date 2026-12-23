@@ -2,7 +2,7 @@ import {awardHeartPrize} from './heart-prizes.ts'
 import {scene} from './scene.ts'
 export function clinicAct(...args:Parameters<typeof scene>){
  const g=scene(...args),{s,near,say,main,win,gain,note,next,emit}=g
- let paid=false,armor=false,heart=1,loose=0,stop=0,lift=0,key=false,bell=false,loss=0,indoor=false
+ let birdSafeUntil=0,paid=false,armor=false,heart=1,loose=0,stop=0,lift=0,key=false,bell=false,loss=0,indoor=false
  let liftTime=0,paused=0,warning=false,delivery=0,reward=0
  const floor=()=>lift>2.55?'tercero':lift>1.3?'segundo':'primero'
  const platform=()=>5+.72*Math.sin(s.a*3)
@@ -42,12 +42,12 @@ export function clinicAct(...args:Parameters<typeof scene>){
    }
    say(loose>0?'Recupera el corazón':!key?'Toma la llave junto al guardia · Acción':!bell?'Mantén Acción contra el ave':'Entra bajo la campana')
    if(!key&&s.action&&near(guard(),1.55)){
-    if((guard()-s.x)*guardDirection()>.35){key=true;gain(2);note('Llave');awardHeartPrize(main,'challenge',1,'Llave del guardia',emit)}
+    if((guard()-s.x)*guardDirection()>.35){key=true;birdSafeUntil=s.t+2;gain(2);note('Llave · Mantén Acción');awardHeartPrize(main,'challenge',1,'Llave del guardia',emit)}
     else note('Te vio · Rodea al guardia')
    }
    if(!bell&&s.a>5){bell=true;emit('bell')}
    if(!bell&&bird()>7&&s.x>6&&s.ttl<=0){note('¡Cuidado!');emit('callout','¡Cuidado!')}
-   if(!bell&&near(bird(),.48)&&s.y<.5&&!s.held&&s.x>6)drop()
+   if(s.t>=birdSafeUntil&&!bell&&near(bird(),.48)&&s.y<.5&&!s.held&&s.x>6)drop()
    if(bell&&s.art&&key&&near(9)){
     reward=s.t<20?2:1;main.lives+=reward
     if(!loss)main.shield=(main.shield||0)+1

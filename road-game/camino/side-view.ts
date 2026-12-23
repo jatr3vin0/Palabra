@@ -700,7 +700,8 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
   text(symbol,X(u),Y(y+(m==='bump'||m==='falseBlock'?3.5:2.3)+.13*Math.sin(t*6)),size*.76,s.climb?cream:shade)
  }
  if(s.race>0)text(s.race.toFixed(1),W/2,H*.36,28,cream);
- if(s.chaser>=0)paint(s.chaser,s.hill||s.climb||s.dust?s.y:0,s.city?(s.n===19?'dragon':'lion'):s.tombs?'guard':s.abyss?(s.n===4?"dragon":"lion"):s.trial?(s.n===4?"wagon":"lion"):s.inn?s.n===6?"maul":s.n===1?"mouse":"cat":s.cavern?'dragon':s.arbor?'dragon':s.roots?'mouse':s.hill?'boulder':s.dust?'dragon':s.climb?'lion':'snake',1.7);
+ if(s.chaser>=0&&s.chaseDelay>0)text('¡Corre! → '+Math.ceil(s.chaseDelay),W/2,H*.29,20,cream)
+ else if(s.chaser>=0)paint(s.chaser,s.hill||s.climb||s.dust?s.y:0,s.city?(s.n===19?'dragon':'lion'):s.tombs?'guard':s.abyss?(s.n===4?"dragon":"lion"):s.trial?(s.n===4?"wagon":"lion"):s.inn?s.n===6?"maul":s.n===1?"mouse":"cat":s.cavern?'dragon':s.arbor?'dragon':s.roots?'mouse':s.hill?'boulder':s.dust?'dragon':s.climb?'lion':'snake',1.7);
  if(art==='mirror')at(X(tx),Y(ty),size*.011,()=>{c.scale(-s.dir,1);draw('runner',t)});
  if(s.dust&&s.n===6&&!s.lit)at(X(52),Y(0),size*.049,()=>{c.globalAlpha=.5;draw('mouse')});
  if(s.projectile)paint(s.throwX,s.throwY,s.projectile);

@@ -194,7 +194,24 @@ body.pilot #pad #thumb{
 #panel:not(.launch) #settings{display:none}
 #thumb span b,#jumpKey{font-size:26px!important}
 #voice{overflow:hidden;overflow-wrap:anywhere}
-#pad .controlGroup{min-width:0}
+/* Keep stray taps between targets off the jump surface. */
+:root{--key-h:clamp(56px,12dvh,82px);--key-gap:clamp(10px,3.3vw,20px);--key-w:min(18vw,94px)}
+#pad .controlGroup{min-width:0;gap:var(--key-gap);pointer-events:auto}
+#pad:not([hidden]),body.pilot #pad:not([hidden]){gap:var(--key-gap)}
+#pad .controlGroup button[data-key],body.pilot #pad .controlGroup button[data-key]{
+ width:var(--key-w);min-width:0;height:var(--key-h);padding:2px;flex:none;overflow-wrap:anywhere;
+ border-radius:18px;border:2px solid #fff6daaf;background-color:#09213173
+}
+#pad .controlGroup button[data-key=ArrowDown],body.pilot #pad .controlGroup button[data-key=ArrowDown]{
+ width:min(21vw,110px);background-color:#653c187a
+}
+body.pilot #pad #thumb{width:min(44vw,258px);height:var(--key-h);padding:0}
+#pad .direction{font-size:30px}
+#pad #jumpKey svg{width:35px;height:35px}
+#detour,#feed,#passWord{bottom:calc(max(12px,env(safe-area-inset-bottom)) + var(--key-h) + 14px);min-height:48px}
+@media(max-width:360px){:root{--key-w:17.6vw;--key-gap:10px}body.pilot #pad #thumb{width:43vw}}
+@media(orientation:landscape) and (min-width:520px){:root{--key-h:clamp(56px,17dvh,78px);--key-w:min(14vw,98px)}}
+
 </style>
 <div id=answerLoss role=status hidden><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M15 7C6-2-2 9 4 16L15 27L12 15L17 13Z"/><path d="M17 7C26-2 34 9 28 16L17 27L14 17L19 14Z"/></svg><span id=heartLossText>−1 vida</span></div><canvas></canvas><canvas hidden id=raceBar></canvas><div id=meter></div>
 <button id=detour hidden>Secreto</button><div id="pad" hidden>
