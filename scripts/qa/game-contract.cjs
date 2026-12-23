@@ -62,7 +62,7 @@ const roster = [
 const games = process.argv.length > 2 ? process.argv.slice(2) : roster;
 if (require.main === module && games.some((id) => !roster.includes(id))) throw Error("Missing game driver");
 
-async function play({ id, level, test, pack, lane = 1, realtime = false, replay = false, fresh = false }) {
+async function play({ id, level, test, pack, lane = 1, floor, realtime = false, replay = false, fresh = false }) {
   const q = window.__quest;
   const engine = q.engine;
   const pad = {
@@ -295,7 +295,9 @@ async function play({ id, level, test, pack, lane = 1, realtime = false, replay 
           ay = 0,
           act = false;
         if (!read && wait <= 0 && !saved) {
-          const goal = c.progress >= c.goal ? { L: 4, x: 639 } : prizes[blind ? 0 : pick()];
+          const goal = c.progress >= c.goal ? { L: 4, x: 639 }
+            : blind && floor ? prizes.find(q => q.L === floor)
+            : prizes[blind ? 0 : pick()];
           if (clim) ay = lad < goal.L ? -1 : 1;
           else if (L !== goal.L) {
             const tx = LAD[L < goal.L ? L : L - 1];
@@ -1145,6 +1147,9 @@ if (require.main === module)
           // Full release sweep also exercises stress, blind, wrong and gamepad play between milestones.
           if (process.env.LEVELS === "1-10" || [1, 5, 10].includes(level)) {
             for (const pack of ["long", "short", "text"]) cases.push({ id, level, test: "B", pack });
+            // Keep the shuffled first-option probe and also camp each physical winch floor.
+            if (id === "barriles")
+              for (const floor of [1, 2, 3, 4]) cases.push({ id, level, test: "C", pack: "normal", floor });
             if (id === "zona" || id === "carrera")
               for (const lane of [0, 2]) cases.push({ id, level, test: "C", pack: "normal", lane });
             for (const test of ["C", "D", "E"]) cases.push({ id, level, test, pack: "normal" });

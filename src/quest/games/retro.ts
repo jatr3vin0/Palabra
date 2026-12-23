@@ -37,8 +37,27 @@ export const barriles: GameDef = mission({
       saved = false,
       rescue = 0,
       flawless = true;
-    const stages = ["vigas", "cintas", "muelles", "remaches"];
-    const GY = [832, 709, 586, 463, 340];
+    const tierIndex = Math.min(4, Math.floor((ctx.level - 1) / 2));
+    const beams = ["#c2542d", "#866141", "#4355aa", "#0c8088", "#a62d6a"];
+    let hook: { x: number; L: number; w?: Word } | undefined;
+    let startX = 0,
+      startY = 0,
+      flight = 0,
+      span = 0,
+      returning = 0;
+    const pull = (q: { x: number; L: number; w?: Word }) => {
+      if (hook || wait > 0 || saved) return;
+      read = reading(ctx, 0);
+      hook = q;
+      startX = P.x;
+      startY = P.y;
+      span = 0.34 + Math.hypot(q.x - P.x, GY[q.L] - P.y) / 860;
+      flight = 0;
+      P.climbing = false;
+      P.vy = 0;
+      ctx.sfx("jump");
+    };
+    const GY = [786, 674, 562, 450, 338];
     const LAD = [0, 1, 2, 3].map((i) =>
       i % 2 ? 125 + ((ctx.level * 43 + i * 81) % 164) : 425 + ((ctx.level * 39 + i * 51) % 165),
     );
@@ -54,17 +73,36 @@ export const barriles: GameDef = mission({
       wait = 0,
       bt = 1,
       botOn = false;
-    const barrels: Array<{ x: number; L: number; dir: number; ph: number; style: number; scored: boolean }> = [];
+    const barrels: Array<{
+      x: number;
+      L: number;
+      dir: number;
+      ph: number;
+      style: number;
+      scored: boolean;
+      back?: boolean;
+    }> = [];
+    let lastWinch = 0;
     const spawn = () => {
       if (ctx.over) return;
       if (ctx.progress >= ctx.goal) return;
       rd = ctx.round(4);
       read = 3.2;
       const lv = [1, 2, 3, 4].sort(() => Math.random() - 0.5);
+      // Once a winch has fired, another floor must drive the return cable.
+      const target = rd.options.indexOf(rd.target);
+      if (lv[target] === lastWinch) {
+        const other = (target + 1 + Math.floor(Math.random() * 3)) % 4;
+        [lv[target], lv[other]] = [lv[other], lv[target]];
+      }
       prizes = rd.options.map((w: Word, i: number) => ({
         w,
         L: lv[i],
-        x: lv[i] === 4 ? 240 + Math.random() * 217 : 105 + Math.random() * 510,
+        x:
+          [174, 342, 530]
+            .filter((x) => Math.abs(x - P.x) > 85 || lv[i] !== P.L)
+            .filter((x) => lv[i] !== 4 || x < 490)
+            .sort((a, b) => Math.abs(b - (LAD[lv[i] - 1] ?? 360)) - Math.abs(a - (LAD[lv[i] - 1] ?? 360)))[0] ?? 350,
         got: false,
       }));
     };
@@ -77,11 +115,42 @@ export const barriles: GameDef = mission({
     };
     const nearUp = () => P.L < 4 && Math.abs(P.x - LAD[P.L]) < 30;
     const nearDown = () => P.L > 0 && Math.abs(P.x - LAD[P.L - 1]) < 30;
-    navigate(ctx, (word) => {
+    const winch = (word: Word) => {
       const q = prizes.find((o) => o.w === word && !o.got);
-      if (q && q.L === P.L && !P.climbing && Math.abs(P.x - q.x) < 80)
-        (ctx as import("../engine").Session).scene.down?.({ x: q.x, y: 960 });
-    });
+      if (q) pull(q);
+    };
+    function claim(q: (typeof prizes)[number]) {
+      if (ctx.over || q.got || wait > 0) return;
+      q.got = true;
+      const ok = q.w.id === rd.target.id;
+      ctx.answer(ok, q.x, GY[q.L] - 50, rd.target);
+      if (!ok) {
+        for (const o of prizes) o.got = true;
+        barrels.push({ x: P.x > 360 ? 40 : 675, L: P.L, dir: P.x > 360 ? 1 : -1, ph: 0, style: 2, scored: false });
+        P.inv = 1.2;
+        wait = 0.9;
+      }
+      if (ok) {
+        if (!iron && (ctx.progress % 2 === 0 || ctx.progress === ctx.goal)) hammer = ctx.progress === ctx.goal ? 8 : 4;
+        lastWinch = q.L;
+        returning = 1.35;
+        for (const b of barrels)
+          if (!b.back) {
+            b.back = true;
+            b.dir = b.L % 2 ? 1 : -1;
+          }
+        barrels.push({ x: q.x, L: q.L, dir: q.L % 2 ? 1 : -1, ph: 0, style: 0, scored: false, back: true });
+        ctx.fx.burst(q.x, GY[q.L] - 46, "#75faff", 32);
+        points += 100;
+        clock += 2;
+        P.inv = 3;
+        prizes.forEach((o) => {
+          o.got = true;
+        });
+        wait = 1.45;
+      }
+    }
+    navigate(ctx, winch, winch);
     return {
       update(dt) {
         if (ctx.over) return;
@@ -104,6 +173,24 @@ export const barriles: GameDef = mission({
           ctx.extraCoins += (iron ? 8 : 0) + Math.floor(points / 500) + (flawless ? 4 : 0);
           ctx.sfx("win");
         }
+        returning -= dt;
+        if (hook) {
+          flight += dt;
+          const u = Math.min(1, flight / span),
+            f = u * u * (3 - 2 * u);
+          P.x = startX + (hook.x - startX) * f;
+          P.y = startY + (GY[hook.L] - startY) * f - 52 * Math.sin(u * Math.PI);
+          P.inv = 0.45;
+          if (u >= 1) {
+            const q = hook;
+            P.L = q.L;
+            P.y = GY[q.L];
+            hook = undefined;
+            const prize = prizes.find((o) => o.w === q.w);
+            if (prize) claim(prize);
+            return;
+          }
+        }
         if (hammer > 0) hammer = Math.max(0, hammer - dt);
         if (ctx.progress >= ctx.goal && rank === 3 && P.L > collapsed + 1) {
           collapsed = P.L - 1;
@@ -116,7 +203,7 @@ export const barriles: GameDef = mission({
           if (
             wall &&
             Math.abs(P.x - wall) < 33 &&
-            Math.abs(P.y - (832 - spark * 123)) < 40 &&
+            Math.abs(P.y - (786 - spark * 112)) < 40 &&
             !P.inv &&
             !hammer &&
             !P.climbing
@@ -130,9 +217,30 @@ export const barriles: GameDef = mission({
         bt -= dt;
         if (bt <= 0) {
           barrels.push({ x: 50, L: 4, dir: 1, ph: 0, style: serial++ % 3, scored: false });
+          if (tierIndex >= 1 && serial % 3 === 0)
+            barrels.push({ x: 687, L: 3, dir: -1, ph: 0, style: 2, scored: false });
           bt = 5.2 - rank * 0.4 + Math.random() * 1.5;
         }
         for (const b of barrels) {
+          if (b.back) {
+            b.x += b.dir * 638 * dt;
+            b.ph += dt * 17;
+            if (b.x > 690 || b.x < 30) {
+              b.x = clamp(b.x, 30, 690);
+              if (b.L === 4) {
+                b.L = -1;
+                smash++;
+                points += 250;
+                clock += 1;
+                ctx.fx.burst(b.x, 300, "#66fff8", 32);
+                ctx.sfx("pop");
+              } else {
+                b.L++;
+                b.dir *= -1;
+              }
+            }
+            continue;
+          }
           b.x += b.dir * (125 + rank * 10 + b.style * 13) * dt;
           b.ph += dt * 8;
           if (rank > 0 && b.style === 1 && b.L > 0 && Math.abs(b.x - LAD[b.L - 1]) < 2) {
@@ -153,6 +261,7 @@ export const barriles: GameDef = mission({
             return;
           }
         }
+        if (hook) return;
         // input (human or bot)
         let ax = (ctx.held("right") ? 1 : 0) - (ctx.held("left") ? 1 : 0),
           up = ctx.held("up"),
@@ -236,6 +345,7 @@ export const barriles: GameDef = mission({
         // collisions
         for (let i = barrels.length - 1; i >= 0; i--) {
           const b = barrels[i];
+          if (b.back) continue;
           if (P.L === b.L && !P.climbing && Math.abs(P.x - b.x) < 62) {
             if (hammer > 0) {
               smash++;
@@ -249,7 +359,7 @@ export const barriles: GameDef = mission({
               points += 200;
               b.scored = true;
               clock += 1;
-              ctx.fx.popup(P.x, P.y - 80, "¡casi! +200", "#fff");
+              ctx.fx.burst(P.x, P.y, "#ffe484", 12);
             }
           }
           if (P.inv > 0 || P.climbing) continue;
@@ -268,38 +378,26 @@ export const barriles: GameDef = mission({
       },
       draw(g) {
         scenery(g, ctx.t);
-        slab(g, 20, 188, 680, 57, "#172340", 18);
-        txt(
-          g,
-          stages[rank] +
-            "    " +
-            Math.ceil(clock) +
-            " s    " +
-            points +
-            "   " +
-            (hammer > 0 ? "martillo " + Math.ceil(hammer) : smash ? "×" + smash : ""),
-          360,
-          215,
-          { size: 24, color: "#ffda86" },
-        );
+        if (returning <= 0 && wait <= 0) {
+          slab(g, 225, 806, 270, 63, "#10213a", 16);
+          txt(g, "◷ " + Math.ceil(clock) + "   ✦ " + points, 360, 839, {
+            size: 29,
+            color: clock < 15 ? "#ff8052" : "#ffd972",
+          });
+        }
         runner(g, 623, 355, ctx.t, "#65fff0");
         if (!saved && ctx.progress < ctx.goal)
           for (let i = 0; i < 5; i++) line(g, 568 + i * 26, 265, 568 + i * 26, 360, "#405169", 7);
-        else txt(g, saved ? "¡rescate!" : "→ rescate", 488, 287, { size: 28, color: "#fff", stroke: "#192340", sw: 5 });
+        else ring(g, 623, 302, 54 + Math.sin(ctx.t * 7) * 7, "#78ffdb");
         slab(g, 14, 271, 91, 85, "#41253c", 20);
         slab(g, 21, 285, 75, 24, "#0c1325", 10);
         oval(g, 44, 299, 9, 6, "#ff833c");
         oval(g, 78, 299, 9, 6, "#ff833c");
-        if (bt < 1.7)
-          txt(g, serial % 3 === 2 ? "¡rápido!" : "¡barril!", 159, 257, {
-            size: 22,
-            color: "#fff",
-            stroke: "#152243",
-            sw: 5,
-          });
+        if (bt < 1.7) ring(g, 58, 299, 43 + 6 * Math.cos(ctx.t * 10), "#ff672f");
+        if (returning > 0) line(g, 58, 326, 660, 326, "#59f5ec", 6);
         GY.forEach((y, L) => {
           if (L <= collapsed) return;
-          g.fillStyle = "#c2542d";
+          g.fillStyle = beams[tierIndex];
           g.fillRect(0, y, 720, 22);
           g.fillStyle = "#e07a4c";
           g.fillRect(0, y, 720, 6);
@@ -338,19 +436,9 @@ export const barriles: GameDef = mission({
         });
         if (rank >= 2 && spark < 4 && ctx.progress < ctx.goal) {
           const X = LAD[Math.floor(spark)],
-            Y = 832 - spark * 123 - 26;
+            Y = 786 - spark * 112 - 26;
           oval(g, X, Y, 23, 29, "#ff5c27");
           oval(g, X, Y + 2, 12, 18, "#ffda54");
-        }
-        for (const q of prizes) {
-          if (q.got) continue;
-          card(g, q.x - 52, GY[q.L] - 112, 104, 104, {
-            fill: "#fff",
-            fill2: "#ffe9b0",
-            r: 16,
-            glow: ctx.hintOn && q.w.id === rd.target.id ? "#ffd93d" : undefined,
-          });
-          ctx.item(g, q.w, rd.mode, q.x, GY[q.L] - 60, 80, { box: 96 });
         }
         for (const b of barrels) {
           if (b.L <= collapsed) continue;
@@ -359,8 +447,8 @@ export const barriles: GameDef = mission({
           g.translate(b.x, y);
           g.rotate(b.ph * b.dir);
           oval(g, 0, 0, 26, 26, "#263957");
-          ring(g, 0, 0, 24, "#ffbc72");
-          g.fillStyle = b.style === 2 ? "#ed4738" : b.style === 1 ? "#ac8351" : "#b56330";
+          ring(g, 0, 0, 26, b.back ? "#6cffee" : "#ffbc72");
+          g.fillStyle = b.back ? "#26b7ba" : b.style === 2 ? "#ed4738" : b.style === 1 ? "#ac8351" : "#b56330";
           g.beginPath();
           g.arc(0, 0, 22, 0, 6.283);
           g.fill();
@@ -377,8 +465,23 @@ export const barriles: GameDef = mission({
           line(g, -12, -12, 11, -12, "#ffc474", 3);
           g.restore();
         }
-        if (P.inv <= 0 || Math.floor(ctx.t * 12) % 2 === 0)
-          runner(g, P.x, P.y, ctx.t, 0.01 < P.inv ? "#58ffff" : "#ee9748");
+        for (const q of prizes) {
+          if (q.got) continue;
+          card(g, q.x - 52, GY[q.L] - 112, 104, 104, {
+            fill: "#fff",
+            fill2: "#ffe9b0",
+            r: 16,
+            glow: ctx.hintOn && q.w.id === rd.target.id ? "#ffd93d" : undefined,
+          });
+          ctx.item(g, q.w, rd.mode, q.x, GY[q.L] - 60, 80, { box: 96 });
+        }
+        if (hook) {
+          const anchor = GY[hook.L] - 97;
+          line(g, P.x, P.y - 64, hook.x, anchor, "#14243a", 10);
+          line(g, P.x, P.y - 64, hook.x, anchor, "#82ffef", 5);
+          ring(g, hook.x, anchor, 17, "#73ffee");
+        }
+        runner(g, P.x, P.y, ctx.t, 0.01 < P.inv ? "#58ffff" : "#ee9748");
         if (hammer > 0) {
           line(g, P.x, P.y - 48, P.x + 45, P.y - 105, "#ffde79", 11);
           slab(g, P.x + 13, P.y - 124, 67, 31, "#88eeff", 7);
@@ -388,7 +491,20 @@ export const barriles: GameDef = mission({
             ring(g, q.x, GY[q.L] - 60, 61, "#66ffd1");
       },
       down(p) {
-        if (ctx.over || wait > 0 || read) return;
+        if (ctx.over || wait > 0 || hook) return;
+        if (ctx.progress >= ctx.goal) {
+          if (p.y < 440 && p.x > 450) pull({ x: 623, L: 4 });
+          else jump();
+          return;
+        }
+        if (p.y < 930) {
+          const item = prizes.find((q) => !q.got && Math.abs(q.x - p.x) < 64 && Math.abs(GY[q.L] - 60 - p.y) < 54);
+          if (item) {
+            pull(item);
+            return;
+          }
+          read = reading(ctx, 0);
+        }
         if (!ctx.progress && P.L === 0 && p.y < 234) {
           iron = !iron;
           ctx.sfx("flip");
@@ -402,34 +518,21 @@ export const barriles: GameDef = mission({
             Math.abs(o.x - P.x) < 120 &&
             (p.y > 940 || (Math.abs(p.x - o.x) < 74 && Math.abs(p.y - (GY[o.L] - 60)) < 72)),
         );
-        if (!q) return;
-        q.got = true;
-        const ok = q.w.id === rd.target.id;
-        ctx.answer(ok, q.x, GY[q.L] - 50, rd.target);
-        if (!ok) {
-          for (const o of prizes) o.got = true;
-          wait = 0.9;
+        if (!q) {
+          jump();
+          return;
         }
-        if (ok) {
-          if (!iron && (ctx.progress % 2 === 0 || ctx.progress === ctx.goal))
-            hammer = ctx.progress === ctx.goal ? 8 : 4;
-          points += 100;
-          clock += 2;
-          P.inv = 3;
-          prizes.forEach((o) => {
-            o.got = true;
-          });
-          wait = 0.9;
-        }
+        claim(q);
       },
       dir(d) {
-        if (read) return;
+        if (read || hook) return;
         if (d === "up" && !P.climbing && !nearUp()) jump();
         if (d === "down" && !P.climbing && !nearDown()) this.act?.();
       },
       act() {
+        if (hook) return;
         const q = prizes.find((o) => !o.got && o.L === P.L && !P.climbing && Math.abs(o.x - P.x) < 120);
-        if (q) this.down?.({ x: q.x, y: 960 });
+        if (q) claim(q);
         else jump();
       },
       dbg: () => ({

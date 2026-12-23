@@ -1,6 +1,6 @@
 # Games-final rebuild
 
-In order by type. Only entries marked complete have passed their release checks. Next game is Barriles. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
+In order by type. Only entries marked complete have passed their release checks. Next game is Tuberías. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
 
 ## Runners
 
@@ -156,3 +156,10 @@ The expanded contract also passed 740/740 cases for the first ten games.
 - Hook. Hit a spoken cache on the run and ride the trail it launches across the next gap, chaining aerial pickups to the fortress.
 - Start along a coin trail. A single picture rail links by shape and color to blocks, doors and moving enemies. Correct play powers a spring and a chain of airborne pickups that can catch one short landing. Added tap momentum, changed arcs by level pair, alternated outposts within biomes and moved the shop and streak off the action.
 - Replayed 1/5/10 and landed on the level 5 bridge. I mistook the narrow stick picture for la flecha on the small screen, lost a heart and recovered with la fe. Shared art unchanged. Contract 70/70, WebKit phone and taps each 10/10, listening 20/20. Reviewed 50 captures.
+
+### Barriles · complete
+
+- Plays 1/5/10. A long climb takes seconds before a tap pays off, a hazard hit me on the right route to fuego, and the player, barrels and streak hide the next pictures.
+- Hook. Turn falling barrels into a rolling counterattack by climbing to the spoken winch and reversing the flow up the scaffold.
+- Added a protected cable swing to the selected platform. A hit sends barrels back uphill for time and points. A miss unleashes a red barrel. Added paired drops and changed beam palettes, conveyors, sparks and collapse by stage. Moved the streak below the field. Shared the landing handler after finding a touch crash.
+- Replayed 1/5/10 including a missed campo and recovery. One blind run guessed 8 of 10 correctly. A successful floor now rotates out, preventing camping. Kept the original first-option test and added four fixed-floor tests. Random guessing can still get lucky. Three 110/110 sweeps and another 110/110 after ribbon adjustment. WebKit phone and taps each 10/10, listening 20/20. Phone uses the visible winch and asserts no first-hit loss, A and E still climb ladders. Reviewed 50 final captures.
