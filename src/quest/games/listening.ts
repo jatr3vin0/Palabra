@@ -197,7 +197,7 @@ export function withListening(game: GameDef): GameDef {
             const key = buffered;
             buffered = undefined;
             // A press released during narration still drives held-axis games.
-            if (game.id === "barriles" || game.id === "tuberias" || game.id === "comando") {
+            if (game.id === "justa" || game.id === "barriles" || game.id === "tuberias" || game.id === "comando") {
               pulse = key;
               until = c.t + 0.115;
             }

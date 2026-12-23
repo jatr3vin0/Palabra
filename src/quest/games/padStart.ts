@@ -27,7 +27,7 @@ export function controls(c: GameCtx, id: string, actions?: readonly [string, str
   // short movement pulse for continuous axes without repeating menu steps.
   const taps: Partial<Record<Dir, number>> = {};
   const held = c.held;
-  const continuous = ["barriles", "tuberias", "comando", "aventura", "neon", "defensor"].includes(id);
+  const continuous = ["barriles", "tuberias", "comando", "aventura", "justa", "neon", "defensor"].includes(id);
   if (continuous) c.held = (d) => held.call(c, d) || (taps[d] ?? 0) > c.t;
   const pressed = new Map<number, Input>();
   const buttons = new Map<Input, HTMLButtonElement>();

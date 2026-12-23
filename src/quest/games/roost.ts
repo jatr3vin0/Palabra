@@ -82,6 +82,13 @@ export function roost(c: GameCtx, radio = false) {
   const remove = controls(c, "justa", ["↑", "↓"]);
   let read = 0;
   const level = (c as GameCtx & { level?: number }).level ?? 1;
+  const zone = Math.floor((level - 1) / 2);
+  let launch = 0,
+    swoop = 0,
+    lock: Flyer | undefined,
+    gust = 0,
+    buffer = 0,
+    pressed = 0;
   const rivals: Flyer[] = [],
     eggs: Egg[] = [],
     ledges: Ledge[] = [];
@@ -129,21 +136,68 @@ export function roost(c: GameCtx, radio = false) {
   const nest = (i: number) => 360 + (i - 1) * nestSpacing;
   function mark() {
     if (!radio || wind || c.progress >= Math.floor((wave * c.goal) / waves) || respawn > 0) return;
+    if (launch > 0 || swoop > 0 || age < 1.35) return;
+    if (hero.y > 656) {
+      hero.y = 650;
+      hero.vy = -285;
+    }
+    buffer = 0;
     wind = c.round(3);
     read = 3.2;
   }
+  function closest() {
+    let best: Flyer | undefined,
+      dist = Infinity;
+    for (const r of rivals)
+      if (!r.dead && age >= r.arrival) {
+        const d = Math.abs(gap(r.x, hero.x));
+        if (d < dist) {
+          best = r;
+          dist = d;
+        }
+      }
+    return best;
+  }
   function plunge() {
     if (read || respawn > 0 || ready || won || c.over) return;
+    if (launch > 0) {
+      buffer = 0.8;
+      return;
+    }
+    if (!wind && power > 0 && closest()) {
+      lock = closest();
+      swoop = 0.64;
+      dive = 0.64;
+      c.sfx("flip");
+      return;
+    }
     dive = 0.43;
     hero.vy = 246;
-    if (!wind || hero.y > 710) return;
+    if (!wind) return;
+    if (hero.y > 710) {
+      hero.vy = -430;
+      dive = 0;
+      buffer = 0.52;
+      return;
+    }
     const i = clamp(Math.round((hero.x - nest(0)) / nestSpacing), 0, 2);
-    if (Math.abs(hero.x - nest(i)) > 85) return;
+    if (Math.abs(hero.x - nest(i)) > 86) {
+      steer = Math.sign(nest(i) - hero.x);
+      hold = 0.25;
+      buffer = 0.36;
+      return;
+    }
     const ok = wind.options[i] === wind.target;
     c.answer(ok, nest(i), 766);
     if (ok) {
       shield = 1;
       power = 5.8;
+      launch = 0.58;
+      gust = i;
+      lock = closest();
+      hero.vy = -750;
+      dive = 0;
+      c.sfx("win");
       hero.safe = Math.max(hero.safe, power);
       notice = 1.35;
       c.fx.burst(nest(i), 765, "#7fffe6", 13);
@@ -151,6 +205,10 @@ export function roost(c: GameCtx, radio = false) {
       shield = 0;
       power = 0;
       notice = -1.5;
+      hero.vy = -435;
+      hero.safe = 1.8;
+      dive = 0;
+      c.fx.burst(hero.x, hero.y, "#ff5031", 34);
     }
     wind = undefined;
   }
@@ -158,7 +216,7 @@ export function roost(c: GameCtx, radio = false) {
   function round() {
     wave++;
     perfect = true;
-    next = 19;
+    next = wave === waves ? 3 : 19 - zone * 3;
     dragon = -200;
     timer = 0;
     ordinal = 1;
@@ -188,7 +246,7 @@ export function roost(c: GameCtx, radio = false) {
       if (radio) c.say(order[0]);
       return;
     }
-    const n = wave === 1 ? 2 : wave === 2 ? 3 : 4;
+    const n = wave === 1 ? 2 : wave === 2 ? 3 : wave === waves ? 5 : 4;
     for (let i = 0; i < n; i++) {
       const p = flyer(
         (105 + Math.floor(i / 2) * 122) * (i % 2 ? -1 : 1) + 720 * (i % 2),
@@ -196,7 +254,7 @@ export function roost(c: GameCtx, radio = false) {
         1 + ((wave + i + level) % 3),
       );
       p.safe = 0.65;
-      p.arrival = 1 + i * 2.75;
+      p.arrival = 0.7 + i * (wave === waves ? 1.3 : 2.2);
       rivals.push(p);
     }
     hero.safe = Math.max(hero.safe, 3.2);
@@ -209,8 +267,8 @@ export function roost(c: GameCtx, radio = false) {
       skid = 0;
       c.sfx("tick");
     }
-    hero.flap = 0.155;
-    hero.vy = Math.max(-525, Math.min(0, hero.vy) - 284);
+    hero.flap = 0.195;
+    hero.vy = Math.max(-525, Math.min(0, hero.vy) - 382);
     c.sfx("jump");
   }
   function point(p: Pt) {
@@ -243,8 +301,8 @@ export function roost(c: GameCtx, radio = false) {
     p.vy = Math.min(620, p.vy + dt * 752);
     p.x = (p.x + dt * p.vx + 720) % 720;
     p.y += p.vy * dt;
-    if (p.y < 317) {
-      p.y = 317;
+    if (p.y < 351) {
+      p.y = 351;
       p.vy = Math.max(44, p.vy);
     }
     if (p.vy > 0 && (p !== hero || dive <= 0))
@@ -266,6 +324,8 @@ export function roost(c: GameCtx, radio = false) {
       return;
     }
     time += dt;
+    buffer = Math.max(0, buffer - dt);
+    pressed = Math.max(0, pressed - dt);
     power -= dt;
     notice -= Math.sign(notice) * Math.min(Math.abs(notice), dt);
     age += dt;
@@ -293,7 +353,7 @@ export function roost(c: GameCtx, radio = false) {
       dragon = -65;
       dy = hero.y;
       next += 12;
-      if (radio) c.say(T.watchBird);
+      if (radio && !wind) c.say(T.watchBird);
     }
     if (dragon >= -65 && dragon < 830) {
       dragon += dt * 288;
@@ -321,8 +381,35 @@ export function roost(c: GameCtx, radio = false) {
         shield = 1;
       }
     } else {
-      const dir = +c.held("right") - +c.held("left") || (hold > 0 ? steer : 0);
-      hero.vx = clamp(hero.vx + dir * dt * 977, -354, 354) * Math.pow(skid > 0 ? 0.999 : dir ? 0.98 : 0.78, dt * 10);
+      if (launch > 0) {
+        launch = Math.max(0, launch - dt);
+        hero.vy = -680;
+        if (lock) hero.vx = clamp(gap(lock.x, hero.x) * 6, -590, 590);
+        if (!launch) {
+          if (lock && !lock.dead) {
+            swoop = 0.68;
+            dive = swoop;
+          } else hero.vy = -80;
+        }
+      } else if (swoop > 0 && lock && !lock.dead) {
+        swoop = Math.max(0, swoop - dt);
+        hero.vx = clamp(gap(lock.x, hero.x) * 14, -765, 765);
+        hero.vy = clamp((lock.y - hero.y) * 8, -340, 610);
+      } else {
+        swoop = 0;
+        if (buffer > 0) {
+          if (hero.y < 700 && hero.x >= 102 && hero.x <= 618) {
+            buffer = 0;
+            plunge();
+          } else if (hero.y > 720) flap();
+        } else if ((pressed > 0 || c.held("up")) && hero.flap <= 0 && hero.vy > -140) {
+          pressed = 0;
+          flap();
+        }
+        const dir = +c.held("right") - +c.held("left") || (hold > 0 ? steer : 0);
+        hero.vx = clamp(hero.vx + dir * dt * 977, -354, 354) * Math.pow(skid > 0 ? 0.999 : dir ? 0.98 : 0.78, dt * 10);
+        if (zone >= 2 && hero.y < 535) hero.vx += dt * Math.sin(age * 2) * 135;
+      }
       if (Math.abs(hero.vx) > 24) hero.dir = Math.sign(hero.vx);
       slide(hero, dt);
       if (timer < 4.5 && timer > 3.8 && hero.y > 774 && Math.abs(gap(hero.x, troll)) < 60) {
@@ -364,17 +451,20 @@ export function roost(c: GameCtx, radio = false) {
       }
       if (respawn > 0 || p.safe > 0 || Math.abs(d) > 63 || Math.abs(p.y - hero.y) > 51) continue;
       const height = p.y - hero.y;
-      if (height > 12) {
+      if (height > 12 || (swoop > 0 && p === lock)) {
+        swoop = dive = 0;
+        lock = undefined;
+        if (wave === waves) c.sfx("win");
         duels++;
         if (height > 40) {
           c.extraCoins++;
           c.fx.popup(hero.x, hero.y - 70, "+1", "#fce579");
         }
         p.dead = true;
-        hero.vy = -189;
+        hero.vy = -247;
         hero.safe = Math.max(1.6, hero.safe);
         eggs.push({ x: p.x, y: p.y, vx: p.vx * 0.42, vy: -81, age: 0, gone: false });
-        c.fx.burst(p.x, p.y, "#ffe18b", 11);
+        c.fx.burst(p.x, p.y, "#ffe18b", 32);
         c.sfx("pop");
       } else {
         p.safe = 0.55;
@@ -391,7 +481,12 @@ export function roost(c: GameCtx, radio = false) {
     retain(rivals, (p) => !p.dead);
     for (const egg of eggs) {
       egg.age += dt;
-      slide(egg, dt);
+      if (power > 0 && !egg.order && egg.age > 0.2 && Math.abs(gap(hero.x, egg.x)) < 225) {
+        egg.vx = gap(hero.x, egg.x) * 7;
+        egg.vy = clamp((hero.y - egg.y) * 6, -510, 510);
+        egg.y += egg.vy * dt;
+        egg.x = (egg.x + egg.vx * dt + 720) % 720;
+      } else slide(egg, dt);
       if (egg.y > 838) {
         egg.y = 838;
         egg.vy = -168;
@@ -428,21 +523,36 @@ export function roost(c: GameCtx, radio = false) {
     retain(eggs, (e) => !e.gone);
     if (notice === 0) mark();
     if (!rivals.length && !eggs.length && (!radio || c.progress >= Math.floor((wave * c.goal) / waves))) {
-      if (wave === waves) won = 0.01;
-      else {
+      if (wave === waves) {
+        won = 0.01;
+        c.sfx("win");
+        for (let i = 1; i < 7; i++) c.fx.burst(100 * i, 340 + 80 * (i % 3), "#ffcc33", 25);
+      } else {
         ready = 2.6;
         shield = 1;
       }
     }
   }
+  function wrappedWing(g: G, p: Flyer, ally: boolean) {
+    wing(g, p, ally);
+    if (p.x < 68 || p.x > 652) {
+      g.save();
+      g.translate(p.x < 68 ? 720 : -720, 0);
+      wing(g, p, ally);
+      g.restore();
+    }
+  }
   function paint(g: G) {
     const sky = g.createLinearGradient(0, 200, 0, 978);
-    sky.addColorStop(0, "#293763");
-    sky.addColorStop(0.55, "#ae6383");
+    sky.addColorStop(0, ["#293763", "#185680", "#443566", "#081635", "#5d142b"][zone]);
+    sky.addColorStop(0.55, ["#ae6383", "#52bcb1", "#d579af", "#4a69a0", "#ed6430"][zone]);
     sky.addColorStop(1, "#ffa95c");
     g.fillStyle = sky;
     g.fillRect(0, 0, 720, 1000);
-    oval(g, 478, 556, 129, 129, "#ffda91");
+    oval(g, 478 - zone * 65, 535, 129, 129, "#ffda91");
+    if (zone >= 3) oval(g, 478 - zone * 65 + 29, 510, 116, 116, "#332147");
+    if (zone >= 2)
+      for (let i = 0; i < 14; i++) slab(g, ((i * 67 + time * 113) % 780) - 58, 297 + i * 17, 53, 3, "#ffffff52", 2);
     for (let j = 0; j < 3; j++) {
       g.fillStyle = ["#b05a74", "#743967", "#482951"][j];
       g.beginPath();
@@ -453,12 +563,11 @@ export function roost(c: GameCtx, radio = false) {
       g.fill();
     }
     for (const b of ledges) {
-      if (b.end && b.end - age < (b.wood ? 2.3 : 4)) say(g, b.wood ? "madera" : "piedra", b.x, b.y - 20, 20);
-      else if (b.wood) say(g, "resbaloso", b.x, b.y + 36, 17);
+      if (b.end && b.end - age < 2.3) ring(g, b.x, b.y, 32, "#ff593f", 1 - (b.end - age) / 2.3);
       const X = b.x - b.w / 2;
       slab(g, X + 12, b.y, b.w - 24, 42, "#302147", 16);
       slab(g, X, b.y, b.w, 24, "#523659", 7);
-      slab(g, X, b.y, b.w, 9, "#fac579", 5);
+      slab(g, X, b.y, b.w, 9, b.wood ? "#affeef" : "#fac579", 5);
       for (let j = 24; j < b.w - 12; j += 27) oval(g, X + j, b.y + 21, 4, 4, "#dc8374");
     }
     slab(g, 0, 878, 720, 124, "#51244a", 0);
@@ -470,28 +579,33 @@ export function roost(c: GameCtx, radio = false) {
     }
     for (const p of rivals) {
       if (age >= p.arrival) {
-        wing(g, p, false);
-        say(g, colors[p.mind], p.x, p.y - 68, 18);
+        wrappedWing(g, p, false);
+        if (lock === p || power > 0) {
+          ring(g, p.x, p.y - 12, 64 + 5 * Math.cos(time * 9), "#ffdb66");
+          textArrow(g, p.x, p.y - 91);
+        }
       } else if (p.arrival - age < 1) ring(g, p.x, p.y, 42, "#ffb396", 1 - (p.arrival - age));
     }
     for (const e of eggs) {
-      if (e.order) say(g, order[e.order - 1], e.x, e.y - 50, 20);
+      if (e.order) say(g, String(e.order), e.x, e.y - 50, 30);
       oval(g, e.x, e.y, 22, 31, "#fff3c6");
       oval(g, e.x - 5, e.y, 6, 8, "#dda34c");
       ring(g, e.x, e.y, 35, "#ff8e67", 1 - e.age / (8 - level * 0.24));
     }
     if (respawn <= 0) {
       if (shield || hero.safe > 0) ring(g, hero.x, hero.y - 23, 61, hero.safe > 0 ? "#fffff5" : "#74ffed88");
-      wing(g, hero, true);
+      if (launch > 0 || swoop > 0 || power > 0) {
+        for (let k = 1; k < 8; k++)
+          oval(g, hero.x - hero.vx * 0.017 * k, hero.y - hero.vy * 0.017 * k, 22 - k * 2, 14 - k, "#ffec8899");
+      }
+      wrappedWing(g, hero, true);
       textArrow(g, hero.x, hero.y - 95);
-      const rival = rivals
-        .filter((p) => age >= p.arrival)
-        .sort((a, b) => Math.abs(gap(a.x, hero.x)) - Math.abs(gap(b.x, hero.x)))[0];
-      if (rival)
-        say(g, rival.y > hero.y + 12 ? "más alto" : rival.y < hero.y - 12 ? "más bajo" : "igual", 360, 262, 21);
-      if (timer > 3.8) say(g, timer > 4.5 ? "caliente" : "🖐️", clamp(troll, 60, 660), 820, timer > 4.5 ? 21 : 74);
+      if (timer > 3.8) ring(g, clamp(troll, 60, 660), 856, 33 + Math.cos(time * 11) * 7, "#ff773b");
       if (dragon >= -65 && dragon < 830) {
-        say(g, "🦖", dragon, dy, 69);
+        oval(g, dragon, dy, 47, 22, "#671e37");
+        for (let i = 0; i < 5; i++)
+          oval(g, dragon - 15 - i * 14, dy - Math.sin(time * 9 + i) * 11, 22 - i * 3, 17 - i * 2, "#ee4632");
+        oval(g, dragon + 15, dy - 8, 7, 7, "#ffec47");
         ring(g, dragon + 27, dy, 14, "#ffdf54");
       }
     }
@@ -500,10 +614,15 @@ export function roost(c: GameCtx, radio = false) {
     say(g, "⚔ " + duels, 342, 206);
     say(g, "◉ " + collected, 579, 206);
     if (power > 0) slab(g, 100, 230, (520 * power) / 5.8, 7, "#58ffdd");
-    if (notice) say(g, notice > 0 ? "+ ⬡" : "− ⬡", 360, 282, 32);
+    if (launch > 0)
+      for (let i = 0; i < 7; i++) {
+        const u = (launch * 1.5 + i / 7) % 1;
+        oval(g, nest(gust) + (hero.x - nest(gust)) * (1 - u), hero.y + u * (770 - hero.y), 44 * u + 9, 10, "#88ffde9c");
+      }
     if (wind)
       wind.options.forEach((w, i) => {
         const x = nest(i);
+        for (let j = 0; j < 3; j++) oval(g, x, 713 - ((c.t * 57 + j * 14) % 42), 43 - j * 6, 5, "#81fff6aa");
         oval(g, x, 769, 58, 56, "#40396c");
         c.item(g, w, wind!.mode, x, 769, 84, { box: 95, hl: +(c.hintOn && w === wind!.target) });
         if (Math.abs(hero.x - x) <= 85) textArrow(g, x, 700);
@@ -532,10 +651,17 @@ export function roost(c: GameCtx, radio = false) {
         index >= 0 ? Math.abs(dx) < 72 && hero.y < 690 : !wind && !!eggs.length && goal.y > hero.y + 62 && dive <= 0,
     };
   }
-  navigate(c, (word) => {
-    const i = wind?.options.indexOf(word) ?? -1;
-    if (i >= 0) travelTo(i);
-  });
+  navigate(
+    c,
+    (word) => {
+      const i = wind?.options.indexOf(word) ?? -1;
+      if (i >= 0) travelTo(i);
+    },
+    () => {
+      buffer = 0;
+      read = reading(c, 0);
+    },
+  );
   function pilot() {
     travelTo(wind ? wind.options.indexOf(wind.target) : -1);
   }
@@ -561,8 +687,17 @@ export function roost(c: GameCtx, radio = false) {
         plunge();
         return;
       }
+      if (!wind && power > 0)
+        for (const r of rivals)
+          if (r.arrival <= age && Math.hypot(gap(p.x, r.x), p.y - r.y) < 85) {
+            lock = r;
+            swoop = dive = 0.85;
+            c.sfx("flip");
+            return;
+          }
       point(p);
-      flap();
+      if (read || hero.flap > 0) pressed = 0.4;
+      else flap();
     },
     move(p: Pt) {
       if (c.ptr.down) point(p);
@@ -573,7 +708,10 @@ export function roost(c: GameCtx, radio = false) {
       if (d === "down") {
         plunge();
       }
-      if (d === "up") flap();
+      if (d === "up") {
+        if (hero.flap > 0) pressed = 0.34;
+        else flap();
+      }
     },
     destroy: remove,
     dbg: () => ({
