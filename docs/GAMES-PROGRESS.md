@@ -1,6 +1,6 @@
 # Games-final rebuild
 
-In order by type. Only entries marked complete have passed their release checks. Next game is Vuelo. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
+In order by type. Only entries marked complete have passed their release checks. Next game is Calle. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
 
 ## Runners
 
@@ -17,3 +17,10 @@ In order by type. Only entries marked complete have passed their release checks.
 - Hook. Draft behind a rival and turn a spoken fuel pickup into a nitro slingshot past its bumper.
 - Moving road markings and a pink rival show the draft lane. A dashed path explains overtakes. Use earned nitro to break through traffic or bank it for later. Mistakes spin the car and drain nitro. Switchbacks, rain, jump lanes and double chicanes lead to a checkered sprint.
 - Replayed 1/5/10 by picture. Drafted and spent nitro on the next pass with all hearts. Contract 34/34, WebKit taps 10/10 and phone 10/10. Reviewed 40 captures.
+
+### Vuelo · complete
+
+- First play 1/5/10. The bird dropped out of the first gap before I could judge lift at 10. Hoops gave no clear reason to risk aiming for the center. All three skies looked alike and nothing suggested a destination.
+- Hook. Thread wind rings to gather a migrating flock, and guide it through spoken currents to punch through the last storm together.
+- Launch along a dotted thermal. Rings and correct word passages recruit wingmates. Two can save a collision. Incorrect currents scatter the flock and send the bird to a checkpoint. Five skies change flight paths, gusts and gate movement before a lightning storm and reunion.
+- On 1/5/10 I caught the first ring and selected a word to add a second bird. Contract 28/28, WebKit taps 10/10 and phone 10/10. Reviewed 40 captures. Existing clips missing on some calls.

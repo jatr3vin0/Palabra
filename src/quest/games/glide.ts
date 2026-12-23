@@ -33,6 +33,40 @@ export function glide(c: GameCtx, radio = false) {
   c.manualEnd = true;
   const level = (c as GameCtx & { level?: number }).level ?? 1;
   const gates: Gate[] = [];
+  const region = Math.min(4, Math.floor((level - 1) / 2));
+  const [sky, horizon, ridge, trim] = [
+    ["#30297a", "#ffc889", "#745289", "#ffcd55"],
+    ["#064453", "#8bf6dc", "#167171", "#deff78"],
+    ["#14154b", "#a7d8ff", "#494b9d", "#7dffff"],
+    ["#591638", "#ff8b42", "#852635", "#ffed97"],
+    ["#0c0b39", "#ad69df", "#502a8c", "#72fcda"],
+  ][region];
+  let flock = 0,
+    glideGate = -1,
+    flash = 0,
+    trailTime = 0,
+    queued = false,
+    savedAt = -1;
+  const ringGate = (i: number) => !passages.has(i) && (i % 4 === 0 || i % 6 === region);
+  const draftGate = (i: number) => i % 5 === 3 || (region === 1 && i % 6 === 2) || (region >= 3 && i % 7 === 2);
+  function join() {
+    flock = Math.min(5, flock + 1);
+    flash = 0.8;
+    c.sfx("good");
+    c.fx.burst(X, y, trim, 22);
+  }
+  function companion(g: G, u: number, h: number, scale: number, t: number) {
+    g.save();
+    g.translate(u, h);
+    g.scale(scale, scale);
+    oval(g, 0, 0, 21, 12, "#fff8db");
+    line(g, 16, -3, 29, -1, "#ffb139", 6);
+    oval(g, 10, -4, 3, 3, ridge);
+    const up = 16 * Math.sin(t);
+    line(g, 1, 0, -14, up, trim, 10);
+    line(g, -14, up, -29, up - 7, "#fff", 7);
+    g.restore();
+  }
   // Space the feather passages across the whole course. A blown approach
   // must be reflown, while regular pillars remain purely physical hazards.
   const passages = new Set<number>();
@@ -50,6 +84,12 @@ export function glide(c: GameCtx, radio = false) {
         : 559 + 112 * Math.sin(i * 0.91 + level) + 51 * Math.cos(1.62 * i + level),
       r: 145 - 2.8 * level - 6 * part,
     });
+    if (!passages.has(i) && i > 1) {
+      if (region === 1) gates[i].y = 540 + 122 * Math.cos(i * 0.59);
+      if (region === 2) gates[i].y = 548 + (i % 4 < 2 ? -92 : 95);
+      if (region === 3) gates[i].y = 546 + 125 * Math.sin(i * 1.58);
+      if (region === 4) gates[i].y = 559 + 123 * Math.cos(i * 1.17);
+    }
     dist += 267 + Math.round(31 * Math.sin(i + level)) - part * 11;
   }
   const finish = dist;
@@ -69,8 +109,7 @@ export function glide(c: GameCtx, radio = false) {
   let call: Round | undefined,
     shield = false,
     saves = 0;
-  let friend = -1,
-    beat = -1,
+  let beat = -1,
     bonusGate = -1,
     wide = -1,
     brushed = -1,
@@ -82,7 +121,9 @@ export function glide(c: GameCtx, radio = false) {
   const radius = (i: number) =>
     passages.has(i)
       ? gap + 88
-      : gates[i].r + (i % 4 === 1 ? 10 * Math.sin(air * 2.4 + i) : 0) + (wide === i || bonusGate === i ? 19 : 0);
+      : gates[i].r +
+        (i % 4 === 1 || region === 2 ? 10 * Math.sin(air * 2.4 + i) : 0) +
+        (wide === i || bonusGate === i ? 19 : 0);
   const medal = () => (passed >= 30 ? T.powerGold : passed >= 20 ? T.silverG : passed >= 10 ? T.bronzeG : "");
   function feather(gate: Gate, dx: number) {
     if (!radio) return;
@@ -99,11 +140,14 @@ export function glide(c: GameCtx, radio = false) {
     call = undefined;
     if (ok) {
       cleared.add(passed);
+      join();
+      trailTime = 1.8;
       shield = true;
       bonusGate = passed + 1;
-      friend = passed + 5;
     } else {
       shield = false;
+      flock = Math.max(0, flock - 2);
+      glideGate = -1;
       combo = 0;
       dead = 1.05;
 
@@ -111,7 +155,11 @@ export function glide(c: GameCtx, radio = false) {
     }
   }
   function flap() {
-    if (dead || c.over || lock > 0) return;
+    if (c.over) return;
+    if (dead || lock > 0) {
+      queued = true;
+      return;
+    }
     if (rhythm() && Math.abs(air / 0.6 - Math.round(air / 0.6)) < 0.17) {
       wide = passed;
       c.fx.popup(X, y - 33, "+19", "#fc7");
@@ -123,7 +171,12 @@ export function glide(c: GameCtx, radio = false) {
     c.sfx("flip");
   }
   function crash() {
-    if (shield) {
+    if (shield || (!call && flock >= 2 && savedAt !== passed)) {
+      if (!shield) {
+        flock -= 2;
+        savedAt = passed;
+      }
+      flash = 0.55;
       shield = false;
       saves++;
       v = 0;
@@ -131,9 +184,11 @@ export function glide(c: GameCtx, radio = false) {
       c.fx.burst(X, y, "#9cfcff", 14);
       return;
     }
+    glideGate = -1;
+    queued = false;
     perfectRow = false;
     path.length = 0;
-    friend = wide = bonusGate = -1;
+    wide = bonusGate = -1;
     best = Math.max(best, passed);
     if (radio && medal()) c.say(medal());
     call = undefined;
@@ -152,11 +207,22 @@ export function glide(c: GameCtx, radio = false) {
         ready = true;
         v = lock = 0;
         y = gates[home].y + 22;
+        if (queued) {
+          queued = false;
+          glideGate = home;
+          flap();
+        }
       }
       return;
     }
     if (ready) return;
     air += dt;
+    flash = Math.max(0, flash - dt);
+    trailTime = Math.max(0, trailTime - dt);
+    if (queued && lock <= 0) {
+      queued = false;
+      flap();
+    }
     if (!path.length || z - path[path.length - 1].z > 6) path.push({ z, y });
     if (path.length > 55) path.shift();
     if (rhythm() && Math.floor(air / 0.6) !== beat) {
@@ -165,8 +231,14 @@ export function glide(c: GameCtx, radio = false) {
     }
     z += dt * (call ? approach : speed());
     lock = Math.max(0, lock - dt);
-    y += dt * v + dt * dt * 510;
-    v += 1020 * dt;
+    if (passed === glideGate && !call && gates[passed]) {
+      // An aimed launch catches the thermal until the first arch clears.
+      v += (Math.max(-235, Math.min(235, (gates[passed].y - y) * 6)) - v) * Math.min(1, dt * 12);
+      y += v * dt;
+    } else {
+      y += dt * v + dt * dt * 510;
+      v += 1020 * dt;
+    }
     if (y < 194 || y > 939) {
       crash();
       return;
@@ -176,13 +248,14 @@ export function glide(c: GameCtx, radio = false) {
       const dx = a.x - z;
       feather(a, dx);
       if (dead) return;
-      if (passed % 5 === 3 && dx > 90 && dx < 172) v += dt * (passed % 2 ? 155 : -155);
-      if (passed % 4 === 0 && dx < 255 && announced !== passed && !call) {
+      if (draftGate(passed) && dx > 90 && dx < 172) v += dt * (passed % 2 ? 155 : -155);
+      if (ringGate(passed) && dx < 255 && announced !== passed && !call) {
         announced = passed;
         if (radio) c.say(T.centerG);
       }
-      if (passed % 4 === 0 && Math.abs(dx) < 5 && Math.abs(y - a.y) < 22 && ringed !== passed) {
+      if (ringGate(passed) && Math.abs(dx) < 5 && Math.abs(y - a.y) < 22 && ringed !== passed) {
         ringed = passed;
+        join();
         c.extraCoins += 2;
         c.fx.popup(X, y - 39, "+2", "#ffe083");
       }
@@ -216,6 +289,11 @@ export function glide(c: GameCtx, radio = false) {
       }
     }
     if (z >= finish) {
+      if (c.progress >= c.goal) {
+        c.fx.confetti(720);
+        c.sfx("win");
+        c.fx.burst(X, y, trim, 62);
+      }
       c.extraCoins += Math.floor(perfect / 3);
       c.finish(c.progress >= c.goal);
     }
@@ -237,20 +315,42 @@ export function glide(c: GameCtx, radio = false) {
   });
   function draw(g: G) {
     const grad = g.createLinearGradient(0, 0, 0, 1000);
-    grad.addColorStop(0, ["#344288", "#5b3276", "#1e234f"][Math.floor(passed / 10) % 2 ? 2 : 0]);
-    grad.addColorStop(1, ["#ffb480", "#ff877c", "#469dba"][Math.floor(passed / 10) % 2 ? 2 : 0]);
+    grad.addColorStop(0, passed >= 30 ? "#121328" : sky);
+    grad.addColorStop(1, passed >= 30 ? "#7460ad" : horizon);
     g.fillStyle = grad;
     g.fillRect(0, 0, 720, 1000);
-    oval(g, 508, 373, 113, 113, "#ffe0a2");
+    const now = c.t;
+    for (let i = 4; i > 0; i--) oval(g, 508, 373, 111 + 16 * i, 111 + 16 * i, "#ffe0a218");
+    oval(g, 508, 373, 111, 111, trim);
+    if (region === 4 || passed >= 30) oval(g, 476, 345, 99, 99, "#241446");
+    if (region >= 2 || passed >= 30)
+      for (let i = 0; i < 52; i++) {
+        const u = 760 - ((i * 117 + now * 86 + z * 0.35) % 840),
+          v = 201 + ((i * 69 + now * (region === 3 ? -44 : 33) + 8400) % 718);
+        if (passed >= 30) line(g, u, v, u - 15, v + 24, "#d5faff99", 3);
+        else oval(g, u, v, 2 + (i % 4), 3 + (i % 4), trim + "9e");
+      }
+    if (passed >= 30 && air % 2 < 0.14) {
+      for (let j = 0; j < 4; j++)
+        line(
+          g,
+          631 - 34 * j + (j % 2) * 47,
+          170 + j * 76,
+          597 - 34 * j + ((j + 1) % 2) * 47,
+          246 + j * 76,
+          "#fffac1",
+          9,
+        );
+    }
     for (let i = 0; i < 13; i++) {
-      const x = 903 - ((z * 0.19 + i * 391) % 1120),
+      const x = 903 - ((z * 0.19 + now * 16 + i * 391) % 1120),
         v = 297 + i * 57;
       oval(g, x, v, 140, 29, "#fff4");
       oval(g, x - 39, v - 27, 57, 42, "#fff3");
     }
     for (let i = 0; i < 7; i++) {
       const x = 918 - ((z * 0.39 + 183 * i) % 1230);
-      oval(g, x, 992, 195, 247 + 113 * Math.cos(i * 4), "#33356470");
+      oval(g, x, 992, 195, 247 + 113 * Math.cos(i * 4), ridge + "99");
     }
     const view = axes(c).wide;
     g.save();
@@ -262,12 +362,24 @@ export function glide(c: GameCtx, radio = false) {
       for (const j of [-1, 1]) {
         const v = a.y + j * radius(i);
         if (j === 1) {
-          if (i % 4 === 0) ring(g, x, a.y, 29, "#ffdc45");
-          if (i % 5 === 3) {
+          if (ringGate(i) && i !== ringed) {
+            ring(g, x, a.y, 47 + 4 * Math.sin(now * 6), trim);
+            ring(g, x, a.y, 42, "#fff2ba");
+            companion(g, x, a.y, 0.87, now * 11);
+            for (let k = 0; k < 3; k++)
+              oval(g, x + 46 * Math.cos(now * 3 + k * 2.09), a.y + 46 * Math.sin(now * 3 + k * 2.09), 6, 6, "#fff");
+          }
+          if (draftGate(i)) {
             slab(g, x - 172, 237, 82, 659, "#b3fbea40");
-            text(g, i % 2 ? "baja" : "sube", x - 131, 390, 20);
+
             for (let k = 0; k < 4; k++)
-              text(g, "🪶", x - 130, 260 + ((((k * 144 + air * (i % 2 ? 120 : -120)) % 580) + 580) % 580), 22);
+              text(
+                g,
+                i % 2 ? "↓" : "↑",
+                x - 130,
+                260 + ((((k * 144 + air * (i % 2 ? 120 : -120)) % 580) + 580) % 580),
+                22,
+              );
           }
 
           if (Math.floor(passed / 10) % 2) ring(g, x, v, 39, "#edfb7f");
@@ -276,6 +388,16 @@ export function glide(c: GameCtx, radio = false) {
         line(g, x - 15, j === 1 ? v + 19 : 156, x - 15, j === 1 ? 949 : v - 19, "#537698", 10);
         slab(g, x - 39, j === 1 ? v : v - 24, 78, 24, col, 10);
         oval(g, x, v + j * 43, 9, 9, col);
+        line(g, x + 20, v + j * 24, x + 20, v + j * 96, ridge, 14);
+        slab(g, x - 33, j > 0 ? v + 4 : v - 18, 66, 6, "#fff9", 3);
+        if (region === 1 || region === 3) {
+          for (let k = 0; k < 3; k++) oval(g, x + 23 - k * 9, v + j * (50 + 21 * k), 23 - k * 3, 11, trim + "c0");
+        }
+        if (region === 2 || region === 4)
+          for (let k = -1; k <= 1; k++) {
+            line(g, x + k * 23, v + j * 9, x + k * 33, v + j * 37, trim, 7);
+            line(g, x + k * 33, v + j * 37, x + k * 23, v + j * 63, trim, 7);
+          }
       }
     }
     if (call)
@@ -285,14 +407,34 @@ export function glide(c: GameCtx, radio = false) {
           hl: +(c.hintOn && w === call!.target),
         });
       });
-    if (friend >= passed && path.length) {
-      const q = path.find((a) => a.z > z - 247) ?? path[0];
-      oval(g, 56, q.y, 24, 16, "#fff9");
-      oval(g, 67, q.y - 7, 7, 7, "#99f");
+    if (ready) {
+      for (let i = 1; i <= 8; i++) {
+        const t = i / 9;
+        oval(
+          g,
+          X + t * (gates[passed].x - z),
+          y + (gates[passed].y - y) * t - 36 * Math.sin(t * Math.PI),
+          3 + 3 * Math.sin(i + now * 6),
+          5,
+          "#fff9b7",
+        );
+      }
     }
+    if (!dead)
+      for (let i = 0; i < flock; i++) {
+        const u = X - 49 - (i % 3) * 33;
+        const a = path.find((a) => a.z >= z - (X - u))?.y ?? y;
+        companion(g, u, a + (i % 2 ? -1 : 1) * (29 + i * 9) + 9 * Math.sin(now * 4 + i), 0.72, now * 14 + i);
+      }
+    if (flash > 0) ring(g, X, y, 37 + (0.8 - flash) * 122, trim, flash);
+    if (trailTime > 0)
+      for (let k = 0; k < 11; k++)
+        oval(g, X - ((k * 19 + now * 118) % 170), y + 18 * Math.cos(k * 1.3 + now), 5, 5, trim);
     if (shield) ring(g, X, y, 42, "#a1feff");
     if (finish - z < 600) {
       const u = X + finish - z;
+      for (let j = 0; j < 4; j++) ring(g, u, 550, 124 + j * 39 + 21 * Math.sin(now * 5), trim);
+      for (let i = 0; i < 8; i++) companion(g, u + 79 * Math.sin(i + now), 500 + i * 22, 0.94, now * 14 + i);
       oval(g, u, 644, 83, 25, "#b67547");
       line(g, u, 634, u, 455, "#fff9d8", 6);
       text(g, "⚑", u + 20, 454, 57);
@@ -317,7 +459,8 @@ export function glide(c: GameCtx, radio = false) {
     slab(g, 20, 152, 680, 57, "#192f52", 18);
     text(g, passed + " / " + total, 117, 180, 24);
     text(g, "⚑ " + home, 355, 180, 24);
-    text(g, "× " + combo, 584, 180, 24);
+    companion(g, 538, 181, 1.1, now * 10);
+    text(g, "× " + flock, 603, 180, 26);
     text(
       g,
       (Math.floor(passed / 10) % 2 ? T.nightG : T.dayG) +
@@ -348,7 +491,16 @@ export function glide(c: GameCtx, radio = false) {
     dir(d: Dir) {
       if (d === "up") flap();
     },
-    down(_: Pt) {
+    down(p: Pt) {
+      if (ready) glideGate = passed;
+      else if (
+        !call &&
+        gates[passed] &&
+        ringGate(passed) &&
+        Math.hypot(p.x * axes(c).wide - X - gates[passed].x + z, p.y - gates[passed].y) < 66
+      )
+        glideGate = passed;
+      else glideGate = -1;
       flap();
     },
     dbg: () => ({

@@ -98,6 +98,11 @@ const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
             { id, level },
           );
           await p.waitForTimeout(5500);
+          if (id === "vuelo") {
+            // Launch from the visible start cue. A stationary bird has no word yet.
+            await p.touchscreen.tap(196, 522);
+            await p.waitForTimeout(3500);
+          }
           let taps = 0;
           for (let k = 0; k < (id === "simon" ? 10 : 5); k++) {
             const o = await p.evaluate((id) => {
@@ -122,7 +127,8 @@ const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
           }
           const a = await p.evaluate(() => W.ans);
           const w = a.filter((x) => !x).length;
-          if (w || (id === "carriles" && !a.length) || (id === "simon" && a.length < 3)) process.exitCode = 1;
+          if (w || (["carriles", "carrera", "vuelo"].includes(id) && !a.length) || (id === "simon" && a.length < 3))
+            process.exitCode = 1;
           console.log(
             (w ? "WRONG " : a.length ? "ok    " : "none  ") + id + "@" + level,
             "taps",
