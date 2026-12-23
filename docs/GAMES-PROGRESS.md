@@ -1,6 +1,6 @@
 # Games-final rebuild
 
-In order by type. Only entries marked complete have passed their release checks. Next game is Neón. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
+In order by type. Only entries marked complete have passed their release checks. Next game is Aviones. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
 
 ## Runners
 
@@ -75,3 +75,10 @@ In order by type. Only entries marked complete have passed their release checks.
 - Hook. Turn the spoken beacon into a gravity well, then fling the captured debris through the asteroid belt.
 - A tapped beacon locks as the hull turns. A correct lock summons a gravity well and orbiting ammunition. Aim to fire it early. Errors shatter the orbit and lose a warp. Cross currents, saucer raids, fan shots and erratic fragments change the belts. The contract uses the new field height for wraparound.
 - Replayed 1/5/10. Broke rocks before the next prompt after extending the firing window. Contract 28/28, WebKit taps 10/10 and phone 10/10, listening 20/20. Reviewed 40 captures.
+
+### Neón · complete
+
+- Plays 1/5/10. Ship disappears under answers, a selected crown sits for seconds looking stuck, and the two central buttons give no clear idea of their effect.
+- Hook. Carve a luminous circuit through the swarm and reconnect to a spoken node to electrify the entire trail.
+- Tap to dash or steer and dock. A live wire burns drones and draws in gems. Errors short it out. Added flanking waves, anchor drones, dashers and paired assaults, a portal escape and a charge gauge. Narrowed manual docking after a crossing scored by mistake.
+- Replayed two connections on 1/5/10. Contract 70/70 three consecutive times with LEVELS=1-10. WebKit taps 10/10 and phone 10/10, listening 20/20, 40 captures reviewed.

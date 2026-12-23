@@ -1142,7 +1142,8 @@ if (require.main === module)
       for (const id of games) {
         for (let level = 1; level <= 10; level++) {
           cases.push({ id, level, test: "A", pack: "normal" });
-          if ([1, 5, 10].includes(level)) {
+          // Full release sweep also exercises stress, blind, wrong and gamepad play between milestones.
+          if (process.env.LEVELS === "1-10" || [1, 5, 10].includes(level)) {
             for (const pack of ["long", "short", "text"]) cases.push({ id, level, test: "B", pack });
             if (id === "zona" || id === "carrera")
               for (const lane of [0, 2]) cases.push({ id, level, test: "C", pack: "normal", lane });
