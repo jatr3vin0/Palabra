@@ -2,7 +2,7 @@ import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
-import { T } from "../spoken";
+
 import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
 import { slab, line, oval, ring, type G } from "./field";
 export const comecocos: GameDef = {
@@ -41,6 +41,12 @@ export function chase(c: GameCtx, radio = false) {
     roads: number[][] = [],
     dist: number[][] = [];
   const hunters: Hunter[] = [];
+  const zone = Math.min(4, Math.floor((level - 1) / 2));
+  const walls = ["#437ee0", "#099b86", "#cf763d", "#ac53da", "#e14b78"];
+  const passages = [[6], [2, 10], [4, 8], [2, 6, 10], [2, 4, 8, 10]][zone];
+  let source = -1,
+    wave = 0,
+    radius = 0;
   let map = 1,
     t = 0,
     a = start,
@@ -66,9 +72,9 @@ export function chase(c: GameCtx, radio = false) {
   let bonus = 0,
     appear = 0,
     perfect = true,
-    runner = 0,
-    mode = false;
+    runner = 0;
   function reset() {
+    source = -1;
     a = from = start;
     want = d = -1;
     elapsed = enemyT = fright = 0;
@@ -113,12 +119,16 @@ export function chase(c: GameCtx, radio = false) {
       ok = call.options[fruit.indexOf(a)] === w;
     c.answer(ok, X(a), Y(a));
     if (ok) {
+      source = a;
+      wave = 0;
+      radius = c.progress >= Math.ceil((c.goal * map) / 2) ? 9 : 4 + Math.min(3, streak);
       fright = 8;
       chain = 0;
       points += 500;
       streak++;
     } else {
-      points += 25;
+      grace = Math.max(2, grace);
+      c.fx.burst(X(a), Y(a), "#ff6f32", 30);
       streak = 0;
     }
     call = undefined;
@@ -131,7 +141,6 @@ export function chase(c: GameCtx, radio = false) {
     bonus = appear = 0;
     perfect = true;
     runner = 0;
-    mode = false;
 
     dots.clear();
     stars.clear();
@@ -142,7 +151,7 @@ export function chase(c: GameCtx, radio = false) {
       if (n !== start) dots.add(n);
       for (let i = 0; i < 4; i++) {
         let b = n + delta[i];
-        if (Math.abs((b % N) - (n % N)) > 1) b = n === 78 ? 90 : n === 90 ? 78 : -1;
+        if (Math.abs((b % N) - (n % N)) > 1) b = passages.includes(Math.floor(n / N)) ? n + (i === 0 ? 12 : -12) : -1;
         roads[n][i] = open(b) ? b : -1;
       }
     }
@@ -167,6 +176,8 @@ export function chase(c: GameCtx, radio = false) {
       if (fright) {
         const k = Math.min(chain++, 3);
         points += 200 * 2 ** k;
+        c.fx.popup(X(a), Y(a), "+" + 200 * 2 ** k, "#6fffee");
+        c.fx.burst(X(a), Y(a), "#62ffee", 28);
         h.eye = a;
 
         h.retreat = 3.4;
@@ -218,19 +229,32 @@ export function chase(c: GameCtx, radio = false) {
       chain = 0;
       c.sfx("jump");
     }
-    if (!dots.size && (!radio || c.progress >= Math.ceil((c.goal * map) / 2))) {
-      if (perfect) c.extraCoins += 3;
-      wait = 1.5;
-      c.sfx("good");
-      return;
+    if (!complete()) catchUp();
+  }
+  function complete() {
+    if (dots.size || (radio && c.progress < Math.ceil((c.goal * map) / 2))) return false;
+    if (perfect) c.extraCoins += 3;
+    wait = 1.5;
+    for (const corner of [28, 36, 132, 140]) c.fx.burst(X(corner), Y(corner), "#ffdb55", 36);
+    c.sfx("good");
+    return true;
+  }
+  function pulse(dt: number) {
+    if (source < 0) return;
+    wave += dt * 7;
+    for (const n of dots) {
+      if (dist[source][n] > Math.min(radius, wave)) continue;
+      dots.delete(n);
+      points += 10;
+      eaten++;
     }
-    catchUp();
+    if (wave > radius + 1) source = -1;
   }
   function hunt() {
     for (let i = 0; i < hunters.length; i++) {
       const h = hunters[i];
       if (h.retreat) continue;
-      if ((h.a === 78 || h.a === 90) && !h.pause) {
+      if ((h.a % N === 0 || h.a % N === 12) && passages.includes(Math.floor(h.a / N)) && !h.pause) {
         h.pause = true;
         h.from = h.a;
         continue;
@@ -284,9 +308,9 @@ export function chase(c: GameCtx, radio = false) {
     }
     t += dt;
     bonus -= dt;
-    if (mode !== t % 15 > 10) {
-      mode = !mode;
-      if (radio && !call) c.say(mode ? T.scatterMaze : T.huntMaze);
+    if (source >= 0) {
+      pulse(dt);
+      if (complete()) return;
     }
     if (appear < 2 && t > 8 + appear * 14) {
       bonus = 6;
@@ -307,10 +331,17 @@ export function chase(c: GameCtx, radio = false) {
     }
     catchUp();
   }
-  navigate(c, (word) => {
-    const i = call?.options.indexOf(word) ?? -1;
-    if (i >= 0 && want < 0) travelTo(fruit[i]);
-  });
+  navigate(
+    c,
+    (word) => {
+      const i = call?.options.indexOf(word) ?? -1;
+      if (i >= 0 && want < 0) travelTo(fruit[i]);
+    },
+    () => {
+      want = -1;
+      read = reading(c, 0);
+    },
+  );
   function solve() {
     travelTo(call ? fruit[call.options.indexOf(call.target)] : -1);
   }
@@ -397,17 +428,24 @@ export function chase(c: GameCtx, radio = false) {
     const safe = counts.indexOf(Math.min(...counts));
     for (let n = 0; n < 169; n++) {
       if (!roads[n].length) {
-        slab(g, X(n) - 24, Y(n) - 21, 48, 42, map === 1 ? "#496cb7" : "#8562bd", 10);
+        slab(g, X(n) - 24, Y(n) - 21, 48, 42, walls[(zone + map - 1) % 5], 10);
         slab(g, X(n) - 19, Y(n) - 19, 38, 38, "#192555", 8);
       } else if (stars.has(n)) label(g, "★", X(n), Y(n), 42, "#ffde61");
       else if (dots.has(n))
         oval(g, X(n), Y(n), quadrant(n) === safe ? 7 : 5, 5, quadrant(n) === safe ? "#6fffff" : "#ffeaba");
     }
-    if (call)
-      call.options.forEach((w, i) =>
-        c.item(g, w, call!.mode, X(fruit[i]), Y(fruit[i]), 68, { box: 79, hl: +(c.hintOn && w === call!.target) }),
-      );
-    for (const u of [18, 702]) label(g, "↔", u, Y(84), 28, "#75ebd8");
+    if (source >= 0)
+      for (let n = 0; n < 169; n++) {
+        const range = dist[source][n];
+        const fade = 1 - Math.abs(wave - range);
+        if (range > radius || fade <= 0) continue;
+        g.globalAlpha = fade;
+        oval(g, X(n), Y(n), 22, 20, "#1476b0");
+        ring(g, X(n), Y(n), 17, "#6bffef");
+        oval(g, X(n), Y(n), 7, 7, "white");
+      }
+    g.globalAlpha = 1;
+    for (const row of passages) for (const u of [18, 702]) label(g, "↔", u, Y(row * N), 28, "#75ebd8");
     if (bonus > 0) label(g, appear === 1 ? "🍒" : "🍓", X(110), Y(110), 37);
     function render(n: number, prev: number, f: number) {
       g.save();
@@ -424,12 +462,16 @@ export function chase(c: GameCtx, radio = false) {
       }
       render(h.a, h.from, enemyT / slow());
       // The game is paused during the listening preview. Keep all cards readable.
-      if (read > 0 && fruit.some((v) => Math.min(dist[h.a][v], dist[h.from][v]) <= 1)) g.globalAlpha = 0.17;
+      if (call && fruit.some((v) => Math.min(dist[h.a][v], dist[h.from][v]) <= 1)) g.globalAlpha = 0.17;
       const color = fright ? (fright < 1 && Math.sin(t * 24) > 0 ? "white" : "#5195ef") : palette[i];
+      if (fright) ring(g, 0, 0, 24 + Math.sin(t * 9) * 3, "#65fff3");
+      g.save();
+      g.rotate(t * (fright ? -4 : 2));
       for (let j = 0; j < 6; j++) {
         g.rotate(Math.PI / 3);
         line(g, 0, -10, 0, -24, color, 7);
       }
+      g.restore();
       oval(g, 0, 0, 19, 19, color);
       oval(g, 0, 0, 12, 12, "#202346");
       oval(g, i ? 4 : -4, -2, 6, 6, "#fff9d4");
@@ -446,7 +488,14 @@ export function chase(c: GameCtx, radio = false) {
       line(g, 10, 7, 22, 6 + Math.sin(t * 33) * 4, "#144444", 4);
     }
     g.restore();
-    if (fright) line(g, 48, 854, 48 + fright * 78, 854, "#6cdbff", 6);
+    if (call)
+      call.options.forEach((w, i) =>
+        c.item(g, w, call!.mode, X(fruit[i]), Y(fruit[i]), 68, { box: 79, hl: +(c.hintOn && w === call!.target) }),
+      );
+    if (fright) {
+      label(g, "◎", 50, 814, 36, "#5bfde8");
+      line(g, 80, 814, 80 + fright * 51, 814, "#6cdbff", 8);
+    }
   }
   onSurge(c, () => {
     fright = 8;
