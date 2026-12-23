@@ -1,6 +1,6 @@
 # Games-final rebuild
 
-In order by type. Only entries marked complete have passed their release checks. Next game is Empuja. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
+In order by type. Only entries marked complete have passed their release checks. Next game is Conecta. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
 
 ## Runners
 
@@ -265,3 +265,10 @@ The expanded contract also passed 740/740 cases for the first ten games.
 - Replayed 1/5/10 by picture including misses and recovery. Contracts 70/70. WebKit tap and phone 10/10 each. Reviewed 40 final captures. New recovery check caught six double penalties before the fix. Three subsequent 30/30 listening and recovery runs. Eleven clip gaps including repeats.
 
 ## Puzzles
+
+### Empuja · complete
+
+- Plays 1/5/10. Repeated picture prompts block walking, the answer and streak banners cover the next cargo and docks, and tiny undo symbols make mistakes look permanent.
+- Hook. Run a magnetic freight yard where the radio dispatch energizes a crate and its matching berth for a long push.
+- Replaced the upfront menu with directional couplers beside the worker. Pickups open shutters and power a shove with a landing preview. Added floor and crate taps, large undo and reset, collision feedback, five yard palettes across 40 layouts and pictorial controls in the two-worker finale.
+- Replayed 1/5/10, moved crates and confirmed the long slide. Controller tests now steer toward a physical coupler instead of cycling the old menu. Contracts 70/70, WebKit taps and phone 10/10 each, listening 20/20. Reviewed 40 captures.
