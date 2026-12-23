@@ -115,6 +115,10 @@ async function probe({ id, level, late, arrival }) {
           }
         }
       }
+      if (id === "calle" && tap && (frame - start) % 120 === 0 && pos) {
+        scene.down(pos);
+        scene.up(pos);
+      }
       if (answers.length || (frame - start >= (late ? 1920 : 1200) && start >= 0)) break;
       if (frame === 300 && start < 0) {
         if (id === "buscaminas" || id === "serpiente" || id === "vuelo" || id === "ladrillos") scene.act?.();

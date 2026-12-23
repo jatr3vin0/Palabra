@@ -1,6 +1,6 @@
 # Games-final rebuild
 
-In order by type. Only entries marked complete have passed their release checks. Next game is Calle. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
+In order by type. Only entries marked complete have passed their release checks. Next game is Piedras. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
 
 ## Runners
 
@@ -11,7 +11,7 @@ In order by type. Only entries marked complete have passed their release checks.
 - Replaced the opening jump with a coin trail, moved flood pressure below the board, buffered jumps and kept the tapped turn through obstacle maneuvers. Five channels vary slalom, duck and vault sequences. The final surge breaks through a checkered arch.
 - Replayed 1/5/10 by picture. Collected coins, cleared the first gate without losing a heart and spent the earned wave in all three. Contracts 28/28. WebKit taps 10/10 and phone 10/10, 40 screenshots reviewed. Existing clip gaps remain.
 
-### Carrera · in progress
+### Carrera · complete
 
 - First plays at 1/5/10. The road stood still until I touched a picture. Tapping the dress steered away from it with no indication why. “Primero” appeared without a visible rival or pass, and the same gray road hid level differences.
 - Hook. Draft behind a rival and turn a spoken fuel pickup into a nitro slingshot past its bumper.
@@ -24,3 +24,10 @@ In order by type. Only entries marked complete have passed their release checks.
 - Hook. Thread wind rings to gather a migrating flock, and guide it through spoken currents to punch through the last storm together.
 - Launch along a dotted thermal. Rings and correct word passages recruit wingmates. Two can save a collision. Incorrect currents scatter the flock and send the bird to a checkpoint. Five skies change flight paths, gusts and gate movement before a lightning storm and reunion.
 - On 1/5/10 I caught the first ring and selected a word to add a second bird. Contract 28/28, WebKit taps 10/10 and phone 10/10. Reviewed 40 captures. Existing clips missing on some calls.
+
+### Calle · complete
+
+- Plays 1/5/10. One tap drove the entire route. A reward covered the next dock pictures. Identical roads offered little sense of progress.
+- Hook. Lead a convoy of rescued frogs across moving traffic, then launch from the bank onto a raft bound for the spoken dock.
+- Pick a dock and tap the launch arrow on gold for coins and extra time. Correct deliveries shield a crossing. Wrong ones scatter the convoy and return to the bank. Long trucks, extra diving rafts, pulsing traffic and a night storm lead to a rescue parade. Clear reward cards before the next call.
+- Replayed 1/5/10. Fixed damage while waiting on the bank and landed all three with full hearts. Contract 28/28. WebKit taps 10/10 and phone 10/10. Reviewed 40 captures. Listening check repeats the selected dock for launch and passed 60/60.

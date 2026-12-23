@@ -8,12 +8,16 @@ type Intent = {
   reading: boolean;
   acted: boolean;
   choice?: Token;
+  select?: (w: Token) => void;
   follow?: (w: Token) => void;
 };
 const intents = new WeakMap<GameCtx, Intent>();
-export function navigate(c: GameCtx, follow: (w: Token) => void) {
+export function navigate(c: GameCtx, follow: (w: Token) => void, select?: (w: Token) => void) {
   const state = intents.get(c);
-  if (state) state.follow = follow;
+  if (state) {
+    state.follow = follow;
+    state.select = select;
+  }
 }
 export function reading(c: GameCtx, remaining: number) {
   const s = intents.get(c);
@@ -145,6 +149,7 @@ export function withListening(game: GameDef): GameDef {
             }
           }
         if (captured) {
+          if (s.choice) s.select?.(s.choice);
           buffered = undefined;
           action = false;
           c.sfx("tick");

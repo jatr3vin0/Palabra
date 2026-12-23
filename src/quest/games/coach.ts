@@ -280,6 +280,8 @@ export function guided<S extends Scene>(c: GameCtx, id: LessonId, create: () => 
     radio.send(text, active && current?.target.es === text);
   };
   c.round = function (n, o) {
+    // The dock row occupies the feedback area while listening pauses the scene.
+    if (id === "calle") s.card = undefined;
     calling = n > 1 && o?.speak !== false;
     prompt = undefined;
     try {

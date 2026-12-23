@@ -127,7 +127,11 @@ const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
           }
           const a = await p.evaluate(() => W.ans);
           const w = a.filter((x) => !x).length;
-          if (w || (["carriles", "carrera", "vuelo"].includes(id) && !a.length) || (id === "simon" && a.length < 3))
+          if (
+            w ||
+            (["carriles", "carrera", "vuelo", "calle"].includes(id) && !a.length) ||
+            (id === "simon" && a.length < 3)
+          )
             process.exitCode = 1;
           console.log(
             (w ? "WRONG " : a.length ? "ok    " : "none  ") + id + "@" + level,

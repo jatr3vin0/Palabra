@@ -47,6 +47,16 @@ export function ferry(c: GameCtx, radio = false) {
     p = { ...from },
     cool = 0,
     queued: Dir | undefined;
+  const zone = Math.min(4, Math.floor((level - 1) / 2));
+  const grass = ["#408760", "#8d7542", "#336476", "#753d61", "#32457f"][zone];
+  const water = ["#167f9b", "#377b75", "#3689b8", "#704982", "#19406e"][zone];
+  let route = -1,
+    berthed = false,
+    sailing = false,
+    early = false,
+    charge = 0,
+    convoy = 0,
+    shield = false;
   const full = new Set<number>();
   const budget = () => 26 - level * 0.55 - bank;
   const lanes = [0, 83, -101, 61, 0, -165, 118, -201, 98];
@@ -55,23 +65,26 @@ export function ferry(c: GameCtx, radio = false) {
     guest = false,
     otter = -1,
     otime = 0,
-    streak = 0,
-    heard = false;
+    streak = 0;
   const snake = (at: number) => mod(at * (85 + full.size * 7) + 350, 964) - 120;
   const croc = (at: number) => (mod(at, 6) < 1.7 ? Math.floor(at / 6) % 5 : -1);
   function lane(r: number, at: number) {
     const v = lanes[r] * (bank === 2 ? -1.1 : 1) * ((r + level) % 5 === 0 ? -1 : 1);
-    const gap = [0, 325, 305, 343, 0, 386, 344, 412, 307][r];
-    const half = [0, 104, 98, 118, 0, 63, 49, 49, 44][r];
-    const phase = mod((at + (r === 5 ? 0.28 * Math.sin(at * 1.4) : 0)) * v + level * 101 + r * 87 + bank * 47, 3 * gap);
+    const gap = [0, 325, 305, 343, 0, 386, 344, 412, 307][r] + (zone === 1 && r === 6 ? 100 : 0);
+    const half = [0, 104, 98, 118, 0, 63, 49, 49, 44][r] + (zone === 1 && r === 6 ? 42 : zone >= 3 && r === 8 ? 24 : 0);
+    const phase = mod(
+      (at + (r === 5 || (zone >= 3 && r === 7) ? 0.28 * Math.sin(at * 1.4) : 0)) * v + level * 101 + r * 87 + bank * 47,
+      3 * gap,
+    );
     const cycle = mod(at + level, 6);
     return { v, gap, half, phase, cycle };
   }
   function sinks(r: number, i: number) {
-    return r === 2 && mod(i + level, 3) === 1;
+    return (r === 2 || (zone >= 2 && r === 3)) && mod(i + level, 3) === 1;
   }
   function safe(a: Rider, at: number) {
     if (a.x < 19 || a.x > 701) return false;
+    if (a.r === 4 && (berthed || route >= 0)) return true;
     if (a.r === 4 && Math.abs(a.x - snake(at)) < 30) return false;
     if (!lanes[a.r]) return true;
     const { phase, half, gap, cycle } = lane(a.r, at);
@@ -101,8 +114,11 @@ export function ferry(c: GameCtx, radio = false) {
   }
   function launch() {
     p = from = { x: 360, r: 9 };
+    route = -1;
+    berthed = sailing = early = false;
+    charge = 0;
     clock = budget() + bonus;
-    guest = heard = false;
+    guest = false;
     otter = -1;
     otime = 0;
     bonus = 0;
@@ -122,6 +138,17 @@ export function ferry(c: GameCtx, radio = false) {
   }
   launch();
   function die(reason: string) {
+    if (shield) {
+      shield = false;
+      p = from = { x: 360, r: 9 };
+      queued = undefined;
+      cool = 0.25;
+      clock = budget();
+      berthed = sailing = early = false;
+      c.fx.burst(p.x, Y(9), "#65ffcf", 28);
+      c.sfx("good");
+      return;
+    }
     streak = 0;
     loss = reason;
     delay = 1.1;
@@ -132,6 +159,17 @@ export function ferry(c: GameCtx, radio = false) {
     if (delay || c.over) return;
     if (cool > 0) {
       queued = d;
+      return;
+    }
+    if (berthed) {
+      berthed = false;
+      sailing = true;
+      if (Math.sin(charge * 5) > 0.35) {
+        clock += 4;
+        c.extraCoins += 2;
+        c.fx.burst(p.x, Y(4), "#ffe66c", 28);
+      }
+      c.sfx("good");
       return;
     }
     from = p;
@@ -163,12 +201,17 @@ export function ferry(c: GameCtx, radio = false) {
         c.answer(ok, p.x, Y(0));
         call = undefined;
         if (!ok) {
-          delay = 1.15;
+          delay = 1.6;
+          shield = false;
+          convoy = streak = 0;
+          c.fx.burst(p.x, Y(0), "#ff8349", 38);
           detour = true;
           queued = undefined;
           return;
         }
         bonus = 7;
+        convoy = Math.min(5, convoy + 1);
+        shield = true;
       }
       if (guest) c.extraCoins += 3;
       if (i === fly && clock > budget() - 10) c.extraCoins += 4;
@@ -179,7 +222,7 @@ export function ferry(c: GameCtx, radio = false) {
       if (clock > budget() - 5) c.extraCoins++;
       full.add(i);
       p.x = X(i);
-      delay = 0.85;
+      delay = c.progress >= c.goal ? 2 : 1.6;
       c.sfx("good");
       c.fx.burst(p.x, Y(0), "#ffe793", 16);
     } else if (!safe(p, t)) die(p.r < 4 ? "≈" : "✹");
@@ -187,8 +230,16 @@ export function ferry(c: GameCtx, radio = false) {
   function update(dt: number) {
     if (c.over) return;
     dt *= c.speed;
+    if (sailing && route >= 0 && !cool && !delay) {
+      const d = plan(route);
+      if (d) hop(d);
+    }
     t += dt;
     if (delay) {
+      cool = Math.max(0, cool - dt);
+      if (c.progress >= c.goal && Math.floor(delay * 5) !== Math.floor((delay - dt) * 5)) {
+        c.fx.burst(X(Math.floor(delay * 5) % 5), Y(1) + Math.floor(delay * 5) * 30, "#ffde64", 15);
+      }
       delay = Math.max(0, delay - dt);
       if (!delay) {
         if (detour) {
@@ -211,20 +262,17 @@ export function ferry(c: GameCtx, radio = false) {
       }
       return;
     }
+    if (berthed) {
+      charge += dt;
+      cool = Math.max(0, cool - dt);
+      return;
+    }
+
     clock -= dt;
-    if (Math.floor((t + 0.6) / 4.488) !== Math.floor((t + 0.6 - dt) / 4.488)) {
-      c.sfx("tick");
-      if (radio) c.say(guest ? T.watchBird : T.flyFast);
-    }
-    if (!heard && p.r === 4 && Math.abs(p.x - snake(t)) < 172) {
-      heard = true;
-      if (radio) c.say(T.boltSnake);
-    }
     if (p.r === 3 && Math.abs(mod(p.x - lane(3, t).phase + 171.5, 343) - 171.5) < 41) guest = true;
     if (clock < 8 && clock + dt >= 8 && full.size) {
       otter = [...full][0];
       otime = 5;
-      if (radio) c.say(positions[otter]);
     }
     if (otter >= 0 && (otime -= dt) <= 0) {
       full.delete(otter);
@@ -276,14 +324,40 @@ export function ferry(c: GameCtx, radio = false) {
       layer = next;
     }
   }
-  navigate(c, (word) => {
-    const i = call?.options.indexOf(word) ?? -1;
-    if (i < 0) return;
-    if (!cool && !delay) {
-      const d = plan(stops[i]);
-      if (d) hop(d);
+  navigate(
+    c,
+    (word) => {
+      const i = call?.options.indexOf(word) ?? -1;
+      if (i < 0) return;
+      if (!delay) {
+        route = stops[i];
+        queued = undefined;
+      }
+      if (!cool && !delay && !sailing) {
+        if (p.r === 4 && !sailing) {
+          if (!early) {
+            berthed = true;
+            return;
+          }
+          sailing = true;
+        }
+        const d = plan(route);
+        if (d) hop(d);
+      }
+    },
+    () => {
+      if (berthed) hop("up");
+      else if (route >= 0) early = true;
+    },
+  );
+  function tadpole(g: G, x: number, y: number) {
+    oval(g, x, y, 15, 12, "#84d343");
+    for (const d of [-1, 1]) {
+      oval(g, x + d * 8, y - 8, 6, 6, "white");
+      oval(g, x + d * 8, y - 9, 3, 4, "#153245");
     }
-  });
+    line(g, x - 4, y + 3, x + 4, y + 3, "#164f30", 2);
+  }
   function draw(g: G) {
     g.fillStyle = "#102b39";
     g.fillRect(0, 0, 720, 1000);
@@ -294,7 +368,7 @@ export function ferry(c: GameCtx, radio = false) {
     for (let r = 0; r < 10; r++) {
       const y = Y(r),
         wet = r < 4;
-      g.fillStyle = !lanes[r] ? "#408760" : wet ? (r % 2 ? "#10799b" : "#126888") : r % 2 ? "#394056" : "#30394d";
+      g.fillStyle = !lanes[r] ? grass : wet ? (r % 2 ? water : "#126888") : r % 2 ? "#394056" : "#30394d";
       g.fillRect(0, y - 34, 720, 68);
       if (!lanes[r]) {
         for (let x = 0; x < 720; x += 60) line(g, x, y + 18, x + 6, y + 8, "#6bba77", 5);
@@ -315,13 +389,13 @@ export function ferry(c: GameCtx, radio = false) {
           for (let j of [-1, 1]) line(g, x + j * (h - 22), y - 26, x + j * (h - 22), y + 18, "#ffe2a5", 6);
           if (dive && cycle > 3.55) {
             slab(g, x - 80, y + 12, (160 * (4.94 - cycle)) / 1.39, 6, "#fff");
-            text(g, T.sinkF, x, y - 4, 20);
+            text(g, "↓↓", x, y - 4, 25);
           } else text(g, dive ? "🐢" : r === 3 && !guest ? "🐸" : v > 0 ? "»" : "«", x, y - 3);
           if (r === 1 && mod(i, 3) === 1) text(g, "🐍", x + 60, y, 29);
         } else {
           for (const j of [-1, 1])
             for (const k of [-1, 1]) slab(g, x + j * (h - 19) - 11, y + k * 21 - 6, 22, 12, "#0e1529", 4);
-          if (bank === 2) {
+          if (bank === 2 || zone === 4) {
             g.fillStyle = "#ffef9e70";
             g.beginPath();
             g.moveTo(x + Math.sign(v) * h, y);
@@ -345,14 +419,50 @@ export function ferry(c: GameCtx, radio = false) {
     if (clock > budget() - 10) text(g, "🪰", X(fly) + 39, 277, 17);
     if (otter >= 0) text(g, "🦦 " + Math.ceil(otime), X(otter), 231);
     if (croc(t) >= 0) text(g, "🐊", X(croc(t)), 286, 23);
-    text(g, "🐍", snake(t), Y(4), 39);
-    text(g, Math.cos(t * 1.4) > 0.24 ? "rápido" : "lento", 65, Y(5), 19);
-    if (bank === 2)
-      for (const [i, w] of ["casa", "río", "calle"].entries()) text(g, w, 40, Y([0, 3, 8][i]) + 22, 17, "#fff693");
+    if (route < 0) text(g, "🐍", snake(t), Y(4), 39);
+    else if (!sailing)
+      for (let n = 0; n < 5; n++) line(g, n * 144 + 22, Y(4) + 24, n * 144 + 120, Y(4) + 24, "#ffd958", 5);
+    if (zone === 4) {
+      for (let n = 0; n < 52; n++) {
+        const u = mod(n * 113 - t * 120, 720),
+          v = 290 + mod(n * 53 + t * 260, 510);
+        line(g, u, v, u - 6, v + 15, "#9adeff90", 2);
+      }
+    }
+    if (route >= 0 && call) {
+      const tx = X(route);
+      line(g, tx - 13, 281, tx, 268, "#fff98b", 7);
+      line(g, tx, 268, tx + 13, 281, "#fff98b", 7);
+    }
+    if (berthed) {
+      const pulse = Math.sin(charge * 5);
+      const ink = pulse > 0.35 ? "#ffe961" : "#92fcff";
+      const y = Y(4) - 52 - 7 * pulse;
+      oval(g, p.x, y, 33, 29, "#132c49");
+      line(g, p.x, y + 14, p.x, y - 15, ink, 7);
+      for (const j of [-1, 1]) line(g, p.x, y - 15, p.x + j * 15, y, ink, 7);
+    }
+    for (let i = 0; i < convoy; i++) {
+      const atEnd = c.progress >= c.goal;
+      tadpole(
+        g,
+        280 + i * 40,
+        atEnd
+          ? Y(9) - Math.min(570, (2 - delay) * 360) - Math.abs(Math.sin(t * 8 + i)) * 38
+          : 889 - 4 * Math.sin(t * 7 + i),
+      );
+    }
     const k = Math.min(1, cool / 0.16),
       x = p.x + (from.x - p.x) * k,
       y = Y(p.r) + (Y(from.r) - Y(p.r)) * k - 18 * Math.sin(Math.PI * k);
     if (!loss) {
+      if (shield) {
+        g.strokeStyle = "#85fff4";
+        g.lineWidth = 4;
+        g.beginPath();
+        g.arc(x, y, 34, 0, Math.PI * 2);
+        g.stroke();
+      }
       oval(g, x, y + 13, 30, 15, "#13274366");
       oval(g, x, y, 26, 24, "#b5f570");
       for (const j of [-1, 1]) {
@@ -371,19 +481,32 @@ export function ferry(c: GameCtx, radio = false) {
   return {
     draw,
     update,
-    dir: hop,
+    dir(d: Dir) {
+      if (!berthed) {
+        sailing = false;
+        route = -1;
+      }
+      hop(d);
+    },
     destroy: remove,
     plan,
     act() {
       hop("up");
     },
     down(a: Pt) {
+      if (berthed) {
+        hop("up");
+        return;
+      }
+      route = -1;
+      sailing = false;
       const dx = a.x - p.x,
         dy = a.y - Y(p.r);
       hop(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? "right" : "left") : dy > 0 ? "down" : "up");
     },
     solve,
     dbg: () => ({
+      berthed,
       stops,
       cool,
       p,
