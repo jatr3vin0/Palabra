@@ -397,7 +397,7 @@ export function guided<S extends Scene>(c: GameCtx, id: LessonId, create: () => 
     effect(c, "gain", 360, 540);
     surgeTime = 0.88;
     if (!reduced) for (const x of [130, 590]) effect(c, "blast", x, 555);
-  }, !!document.querySelector("#arcade-controls"));
+  }, !!document.querySelector(`#arcade-controls[data-game=${id}]`));
   const removeHelp=playHelp(c);
   let mounted = true;
   function removePower() {

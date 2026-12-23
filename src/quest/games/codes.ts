@@ -1,6 +1,5 @@
 import { onSurge } from "./surge";
 import { guided } from "./coach";
-import { T } from "../spoken";
 import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
 import { slab, line, ring, type G } from "./field";
 export const adivina: GameDef = {
@@ -93,55 +92,21 @@ export function codes(c: GameCtx, radio = false) {
       .replace(/[ÚÜ]/g, "U")
       .replace(/[^A-ZÑ]/g, "");
   }
-  let cash = 2,
-    trap = "",
-    ward = false,
-    penalty = 0,
-    run = 0,
+  let run = 0,
     lane = 0,
-    seen = false,
-    clue = "",
-    floor = 1,
     loot = "",
-    tour = 0,
-    doors = 0,
     px = 0,
     py = 0,
     targetX = 0,
     targetY = 0;
-  const keysWon = new Set<number>();
-  const limit = () => 6 - Number(floor >= 4) - penalty;
-  const daily = () => round === quota - 1;
-  function buy(i: number) {
-    if (!word || wait || c.over) return;
-    if (i === 3) {
-      const k = [...keysWon].find((j) => !(doors & (1 << j)));
-      if (k === undefined) return;
-      targetX = k;
-      targetY = k % 2;
-      doors |= 1 << k;
-      cash++;
-      tour++;
-      c.sfx("flip");
-      return;
-    }
-    if (cash < 1 + Number(i === 2)) {
-      c.sfx("bad");
-      return;
-    }
-    if (i === 0) {
-      if (seen) return;
-      seen = true;
-    }
-    if (i === 1) c.say(word.es);
-    if (i === 2) {
-      let k = secret.split("").findIndex((_, j) => !keysWon.has(j) && clue[j] === "·");
-      if (k < 0) return;
-      clue = clue.slice(0, k) + secret[k] + clue.slice(k + 1);
-    }
-    cash -= 1 + Number(i === 2);
-    c.sfx("tick");
+  const keysWon = new Set<number>(),
+    ghosts = new Set<number>();
+  function uncover() {
+    const k = secret.split("").findIndex((_, j) => !keysWon.has(j) && !ghosts.has(j));
+    if (k >= 0) ghosts.add(k);
   }
+  const limit = () => 6 - Number(level >= 7);
+  const daily = () => round === quota - 1;
   function deal() {
     word = c.round(1, { speak: false }).target;
     secret = fold(word.es);
@@ -149,10 +114,9 @@ export function codes(c: GameCtx, radio = false) {
     c.say(word.es);
   }
   function setup() {
-    trap = "";
-    px = py = targetX = targetY = penalty = run = lane = doors = tour = 0;
+    px = py = targetX = targetY = run = lane = 0;
+    ghosts.clear();
     keysWon.clear();
-    seen = level <= 2;
     loot = "";
     if (radio) deal();
     else {
@@ -160,7 +124,6 @@ export function codes(c: GameCtx, radio = false) {
       const candidates = bank.filter((w) => w.length === len);
       secret = candidates[(round + level + tries) % candidates.length];
     }
-    clue = "·".repeat(secret.length);
     rows.length = 0;
     keys.fill(-1);
     entry = plan = note = "";
@@ -183,27 +146,14 @@ export function codes(c: GameCtx, radio = false) {
       return;
     }
     const result = grade(secret, entry);
-    if (trap && entry.includes(trap) && !penalty) {
-      if (ward) {
-        ward = false;
-        trap = "";
-        c.fx.popup(360, 420, "🛡", "#8effee");
-      } else penalty = 1;
-      if (penalty) c.fx.popup(280, 385, "−1", "#fa6");
-    }
     result.forEach((v, j) => {
       if (v === 2) {
         run = Math.min(secret.length, run + 1);
         if (!keysWon.has(j)) {
           keysWon.add(j);
-          cash++;
         }
       } else if (v === 1) lane = 1 - lane;
     });
-    if (level >= 4 && !trap) {
-      trap = entry.split("").find((k) => !secret.includes(k)) || "";
-      if (trap) c.say(T.trapLetter);
-    }
     targetX = Math.min(secret.length, run);
     targetY = lane;
     rows.push({ probe: entry, result });
@@ -212,6 +162,8 @@ export function codes(c: GameCtx, radio = false) {
       keys[i] = Math.max(keys[i], result[j]);
     }
     success = entry === secret;
+    // From the third miss on, each try uncovers one more letter, so a stuck player always learns the word.
+    if (!success && rows.length >= 3) uncover();
     entry = plan = "";
     cursor = 0;
     feedback = 0;
@@ -224,19 +176,15 @@ export function codes(c: GameCtx, radio = false) {
       }
       if (success) {
         c.fx.burst(360, 440, "#63ffe3", 42 + c.combo * 3);
-        ward = true;
         if (daily()) {
           loot = rows.length <= 2 ? "🏆" : rows.length <= 4 ? "💎" : "🪙";
           c.extraCoins += Math.max(1, 7 - rows.length);
         }
-        if (tour >= 2) c.extraCoins += 2;
         if (rows.length === 1) c.extraCoins += 2;
-        floor++;
         round++;
         c.sfx("good");
         c.extraCoins += Math.max(0, 4 - rows.length);
       } else {
-        floor = Math.max(1, floor - 1);
         c.fx.burst(360, 428, "#ff5837", 65);
       }
     } else c.sfx("flip");
@@ -304,23 +252,8 @@ export function codes(c: GameCtx, radio = false) {
     g.fillRect(0, 0, 720, 1000);
     const len = secret.length,
       w = Math.min(104, 564 / len);
-    label(g, (daily() ? "🎁 " : "▲ " + floor + "  ") + "🪙" + cash, 90, 186, 25, "#7ce0c4", 168);
-    label(
-      g,
-      feedback > 0
-        ? note
-        : wait
-          ? secret
-          : (seen && word ? "★ " : "") +
-            (word && (rows.length >= 2 || c.hintOn) ? word.en + " " : "") +
-            clue +
-            (trap ? " ⚠ " + trap : ""),
-      434,
-      186,
-      24,
-      feedback > 0 ? "#ffc080" : "#fee8ac",
-      505,
-    );
+    label(g, "⚑ " + Math.min(quota, round + 1) + " / " + quota, 90, 186, 25, "#7ce0c4", 168);
+    if (feedback > 0) label(g, note, 298, 186, 24, "#ffc080", 300);
     for (let j = 0; j < limit(); j++)
       for (let i = 0; i < len; i++) {
         const x = 298 + (i - (len - 1) / 2) * w,
@@ -330,15 +263,12 @@ export function codes(c: GameCtx, radio = false) {
         const k = r ? r.probe[i] : active ? entry[i] : "";
         slab(g, x - w / 2 + 3, y - 22, w - 6, 44, r ? fill[r.result[i]] : active ? "#424b75" : "#242844", 10);
         if (k) label(g, k, x, y, Math.min(34, w * 0.84), r && r.result[i] ? "#172442" : "#fff");
+        else if (active && (keysWon.has(i) || ghosts.has(i))) label(g, secret[i], x, y, Math.min(34, w * 0.84), "#8f9bd0");
         if (i === cursor && active) line(g, x - w * 0.3, y + 21, x + w * 0.3, y + 21, "#68ffe2", 4);
       }
-    if (word) c.item(g, word, word.emoji ? "w2p" : "w2e", 654, 271, 90);
-    slab(g, 599, 336, 111, 60, "#573f60");
-    label(g, "⌫", 654, 366, 30);
-    for (let i = 1; i < 4; i++) {
-      slab(g, 594, 336 + 64 * i, 120, 60, i === 3 ? "#345966" : "#34365d");
-      label(g, ["🖼 1", "🔊 1", "A  2", "🔑 " + (keysWon.size - tour)][i], 654, 367 + 64 * i, 25);
-    }
+    if (word) c.item(g, word, word.emoji ? "w2p" : "w2e", 646, 296, 112);
+    slab(g, 594, 410, 118, 84, "#573f60");
+    label(g, "⌫", 653, 453, 40);
     for (let j = 0; j <= len; j++) {
       const tx = 44 + (488 * j) / len;
       for (let l = 0; l < 2; l++) {
@@ -350,8 +280,6 @@ export function codes(c: GameCtx, radio = false) {
           37,
           (j + l + level) % 3 === 1 ? "#2f4459" : "#264160",
         );
-        if (j < len && keysWon.has(j) && l === j % 2)
-          label(g, doors & (1 << j) ? "✓" : secret[j], tx, 530 + l * 39, 21, "#fc7");
       }
     }
     label(g, success ? "🏆" : "🚪", 554, 550, 32);
@@ -382,17 +310,15 @@ export function codes(c: GameCtx, radio = false) {
     if (focus < 0) focus = 0;
     else focus = (focus + (d === "left" ? -1 : d === "right" ? 1 : d === "up" ? -7 : 7) + 28) % 28;
   }
-  onSurge(c, () => {
-    cash += 3;
-  });
+  onSurge(c, uncover);
   return {
     update,
     draw,
     solve,
     hint() {
       if (!word || wait) return;
-      c.setPrompt({ say: adivina.howto.es, sub: word.en, emoji: word.emoji });
-      note = secret[0] + " · " + word.en;
+      c.setPrompt({ say: adivina.howto.es, emoji: word.emoji });
+      note = secret[0] + " …";
       feedback = 5;
     },
     replay() {
@@ -404,13 +330,11 @@ export function codes(c: GameCtx, radio = false) {
     },
     down(p: Pt) {
       focus = -1;
-      if (p.x > 590 && p.y >= 336 && p.y < 400) press("Backspace");
-      else if (p.x > 590 && p.y >= 400 && p.y < 594) buy(Math.min(3, Math.floor((p.y - 336) / 64)));
+      if (p.x > 585 && p.y >= 400 && p.y < 504) press("Backspace");
       else if (p.y >= 594) {
         const j = Math.floor(p.x / 103) + Math.min(3, Math.floor((p.y - 594) / 101)) * 7;
-        press(letters[j] ?? "✓");
-      } else if (p.x > 590 && p.y < 336) buy(0);
-      else if (p.y > 218 + 49 * rows.length && p.y < 264 + 49 * rows.length && p.x < 590) {
+        press(letters[j] ?? "OK");
+      } else if (p.y > 218 + 49 * rows.length && p.y < 264 + 49 * rows.length && p.x < 590) {
         const w = Math.min(104, 564 / secret.length);
         cursor = Math.max(0, Math.min(entry.length, Math.floor((p.x - 298) / w + secret.length / 2)));
       }
@@ -421,11 +345,8 @@ export function codes(c: GameCtx, radio = false) {
       focus,
       letters,
       next,
-      cash,
-      trap,
       run,
       lane,
-      floor,
       entry,
       cursor,
       round,

@@ -196,6 +196,7 @@ export const burbujas: GameDef = mission({
       );
       return [...s];
     };
+    let limit = ctx.goal * 3;
     spawn();
     const descend = () => {
       // one new row appears at the top, everything else moves down a row
@@ -502,8 +503,12 @@ export const burbujas: GameDef = mission({
                     falling.push({ x: cx(r, x), y: cy(r), vy: -140 - r * 32, k });
                     grid[r][x] = null;
                   }
-              } else if (shots >= ctx.goal * 3) ctx.finish(false);
-              else spawn();
+              } else if (shots >= limit) {
+                // Out of bubbles: a heart buys another eight.
+                limit = shots + 8;
+                ctx.hurt(360, LINE);
+                if (!ctx.over) spawn();
+              } else spawn();
             }
           }
         }

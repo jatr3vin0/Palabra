@@ -316,7 +316,7 @@ export function patrol(c: GameCtx, radio = false) {
       }
     } else {
       const gap = diff(x, a.x),
-        speed = a.hunter ? 311 : a.swarm ? 221 : a.mode === "rogue" ? 221 : 136;
+        speed = a.hunter ? 290 : a.swarm ? 221 : a.mode === "rogue" ? 221 : 136;
       a.x = wrap(a.x + clamp(gap, -speed * dt, speed * dt));
       a.y += clamp(y - a.y, -dt * 87, dt * 87) + Math.sin(a.phase * 3) * dt * 71;
       if (a.hunter) a.y += Math.sin(a.phase * 8) * dt * 236;
@@ -329,7 +329,7 @@ export function patrol(c: GameCtx, radio = false) {
     const gap = diff(x, a.x);
     if (a.cool <= 0 && Math.abs(gap) < 342) {
       const angle = Math.atan2(y - a.y, gap);
-      a.cool = a.hunter ? 1.4 : 3.8 - level * 0.13;
+      a.cool = a.hunter ? 1.8 : 3.8 - level * 0.13;
       rays.push({ x: a.x, y: a.y, dx: Math.cos(angle) * 168, dy: Math.sin(angle) * 168, enemy: true, life: 3.5 });
       if (valley >= 3 && a.mode === "scout")
         rays.push({
@@ -378,7 +378,7 @@ export function patrol(c: GameCtx, radio = false) {
         y = 535;
         vx = vy = 0;
         shield = 2;
-        inv = 3;
+        inv = 4.2;
         fly(0, 0);
       }
     } else route(dt);
@@ -539,7 +539,9 @@ export function patrol(c: GameCtx, radio = false) {
       }
     }
     if (total - lost < needed) {
-      c.finish(false);
+      // One rescue too few. A heart brings one more traveler back.
+      lost--;
+      c.hurt(360, y);
       return;
     }
     if (sent >= waveSize() && !raiders.length) {

@@ -60,7 +60,8 @@ export function rapids(c: GameCtx) {
   const duration = () => 3.35 - 0.038 * c.level - (0.43 * rock) / finish;
   const pearl = (r: number) => (c.level + Math.floor(r / 3) + (r % 3 === 2 ? 1 : zone >= 2 ? 2 : 1)) % 3;
   const danger = (r: number) =>
-    zone >= 1 && r % 3 !== 1 && (zone >= 3 || r % 3 === 2) ? (pearl(r) + 1 + (r % 2)) % 3 : -1;
+    // Spikes on every crossing. Three gold stones in a row earn the bubble that absorbs one hit.
+    r % 3 === 2 || (zone >= 2 && r % 3 === 0) ? (pearl(r) + 1 + (r % 2)) % 3 : -1;
   function ask() {
     lane = 1;
     call = c.round(3);
@@ -101,7 +102,7 @@ export function rapids(c: GameCtx) {
     if (Math.abs(x - point(row, k)) < 83) {
       chain++;
       c.extraCoins += 1 + Math.min(3, chain);
-      if (chain >= 2) shield = true;
+      if (chain >= 3) shield = true;
       c.sfx(chain % 2 ? "pop" : "good");
       c.fx.burst(x, 756, "#fff290", 16 + Math.min(chain, 8) * 2);
     } else if (danger(row) >= 0 && Math.abs(x - point(row, danger(row))) < 70 && boost <= 0) {
@@ -144,7 +145,6 @@ export function rapids(c: GameCtx) {
           c.fx.burst(x, 756, "#ff7154", 40);
         } else {
           ride = 0.001;
-          shield = true;
           boost = 0;
           c.sfx("good");
           c.fx.burst(x, 756, foam, 34);

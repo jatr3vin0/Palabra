@@ -299,7 +299,10 @@ export function outpost(c: GameCtx, radio = false) {
     }
     for (const a of fleet)
       if (Y(a) > 828) {
-        c.finish(false);
+        // They landed: one heart, and the survivors are thrown back up.
+        drop -= 260;
+        c.fx.burst(360, 828, "#ff6b3d", 60);
+        c.hurt(360, 860);
         return;
       }
     fire -= dt;

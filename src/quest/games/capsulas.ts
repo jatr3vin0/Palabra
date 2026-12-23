@@ -291,7 +291,7 @@ export function flight(c: GameCtx, radio = false) {
     if (immune > 0 || targetLane >= 0 || respawn > 0 || victory || c.over) return;
     clean = false;
     streak = 0;
-    immune = 1.6;
+    immune = 2.1;
     if (barrier || armor > (ram ? 1 : 0)) {
       effect(c, "guard", x, y, barrier ? "Shield blocked the hit" : "Armor absorbed the hit");
       if (barrier) barrier = false;

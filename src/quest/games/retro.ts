@@ -165,7 +165,10 @@ export const barriles: GameDef = mission({
           return;
         }
         if ((clock -= dt) <= 0) {
-          ctx.finish(false);
+          // Out of time costs a heart and buys another stretch. It never ends a run that still has hearts.
+          clock = 40;
+          P.inv = 2;
+          ctx.hurt(P.x, P.y - 40);
           return;
         }
         if (ctx.progress >= ctx.goal && P.L === 4 && !P.climbing && P.x >= 574) {
@@ -298,6 +301,16 @@ export const barriles: GameDef = mission({
             return b.L === P.L && contact > 0 && contact < 0.38;
           });
           if (!P.climbing && P.vy === 0 && danger) jump();
+          // Let a barrel pass before stepping onto a ladder.
+          if (!P.climbing && (up || down)) {
+            const far = up ? P.L + 1 : P.L - 1;
+            const busy = barrels.some((b) => {
+              if (b.back || (b.L !== far && b.L !== P.L)) return false;
+              const eta = ((P.x - b.x) * b.dir) / (125 + rank * 10 + b.style * 13);
+              return eta > -0.3 && eta < 1.15;
+            });
+            if (busy) up = down = false;
+          }
         }
         if (ax) P.face = ax;
         if (P.climbing) {
@@ -366,7 +379,7 @@ export const barriles: GameDef = mission({
           // A barrel rolling past a ladder knocks a climber off it too.
           if (P.inv > 0) continue;
           if (
-            Math.abs(b.x - P.x) < 30 &&
+            Math.abs(b.x - P.x) < (P.climbing ? 22 : 30) &&
             P.y > GY[b.L] - 28 - spring(b) &&
             P.y < GY[b.L] + 30 - spring(b) &&
             (P.climbing ? b.L === P.lad || b.L === P.lad + 1 : b.L === P.L)
@@ -629,6 +642,7 @@ export const tuberias: GameDef = mission({
       delay: number;
       species: number;
       armor: number;
+      angry?: number;
     };
     const P = { x: 360, y: GROUND, vy: 0, inv: 0, face: 1 };
     let rd!: Round,
@@ -843,10 +857,10 @@ export const tuberias: GameDef = mission({
         P.x = clamp(P.x + v * dt, 30, 690);
         heat -= dt;
         kick += roll * dt;
-        if (rank > 0 || flame > 0) {
-          if (!pulseOnly && rank > 0) nextFire -= dt;
+        {
+          if (!pulseOnly) nextFire -= dt;
           if (nextFire <= 0) {
-            nextFire = 12;
+            nextFire = rank ? 12 : 17;
             flame = 720;
           }
           flame -= dt * 198;
@@ -924,11 +938,18 @@ export const tuberias: GameDef = mission({
             }
             if (e.stun <= 0) {
               e.flip = 0;
-              e.vx = (Math.random() < 0.5 ? -1 : 1) * (175 + rank * 9);
+              // It wakes up angry on the ground: touching it costs a heart, jumping on it flips it again.
+              e.vx = (Math.random() < 0.5 ? -1 : 1) * (95 + rank * 14);
+              e.angry = 6;
+            }
+            continue;
+          }
+          if (e.tier === 0 && e.angry) {
+            e.angry = Math.max(0, e.angry - dt);
+            if (!e.angry) {
               e.tier = 1;
               e.y = T1 - 40;
             }
-            continue;
           }
           e.x += e.vx * dt;
           // Each pipe has its own patrol. Jumping through a seam never flips two labels.
@@ -1063,7 +1084,7 @@ export const tuberias: GameDef = mission({
 
         if (companion) runner(g, partner, GROUND, ctx.t, "#61ffcc");
 
-        if (nextFire < 1.5 && rank > 0) txt(g, "¡fuego!", 596, 694, { size: 27, color: "#fff", stroke: "#f42", sw: 5 });
+        if (nextFire < 1.5) txt(g, "🔥", 668, 720, { size: 44, color: "#fff", stroke: "#f42", sw: 5 });
         if (flame > 0) oval(g, flame, GROUND - 28, 29, 18, "#ff6024");
 
         for (const [y, x0, x1] of [
@@ -1101,7 +1122,7 @@ export const tuberias: GameDef = mission({
           oval(g, 33, 0, 4, 5, "#152d39");
           for (let j = -1; j <= 1; j += 2) oval(g, j * 18, 18 + Math.sin(ctx.t * 11) * j * 4, 10, 7, "#a4c56a");
           oval(g, 0, -2, 32, 22, "#173844");
-          oval(g, 0, -6, 29, 19, e.armor ? "#ce5327" : e.species === 2 ? "#9f6cce" : "#1e987b");
+          oval(g, 0, -6, 29, 19, e.armor || e.angry ? "#ce5327" : e.species === 2 ? "#9f6cce" : "#1e987b");
           line(g, -23, -4, 22, -4, "#a3daa5", 3);
           line(g, -9, -19, 5, 9, "#a3daa5", 3);
           if (e.stun > 0) ring(g, 0, 0, 40, "#ffce51", Math.min(1, e.stun / 5));

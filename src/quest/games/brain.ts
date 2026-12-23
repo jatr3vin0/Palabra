@@ -24,6 +24,7 @@ export const parejas: GameDef = mission({
     type Cd = {
       hazard: number;
       seenBy: number;
+      met: boolean;
       w: Word;
       pic: boolean;
       x: number;
@@ -75,6 +76,7 @@ export const parejas: GameDef = mission({
       cards = raw.map((c, i) => ({
         ...c,
         seenBy: 0,
+        met: false,
         hazard:
           (i + board + Number((ctx as { level?: number }).level)) % raw.length === 0 && rank
             ? 1
@@ -139,7 +141,7 @@ export const parejas: GameDef = mission({
         if (run % 3 === 0) {
           eyes++;
           ctx.extraCoins += 3;
-          ctx.fx.popup(360, 480, "¡racha! +3", "#fff290");
+          ctx.fx.popup(360, 480, "★ +3", "#fff290");
         }
         if (run % 2 === 0) ice = 5;
         a.done = c.done = true;
@@ -156,9 +158,18 @@ export const parejas: GameDef = mission({
         }
         lock = 1;
         run = 0;
-        rival += 0.1;
         shuffleIn -= 5;
-        ctx.answer(false, c.x + W / 2, c.y + H / 2, a.w);
+        // A first look is a fair guess: it only feeds the red bar. Missing a card you already turned over costs a heart.
+        if ((a.met && c.met) || cards.some((q) => q !== a && q.w.id === a.w.id && q.met)) {
+          rival += 0.1;
+          ctx.answer(false, c.x + W / 2, c.y + H / 2, a.w);
+        } else {
+          rival += 0.2;
+          a.flash = c.flash = 0.9;
+          ctx.sfx("bad");
+          ctx.fx.burst(c.x + W / 2, c.y + H / 2, "#ff6a4a", 20);
+        }
+        a.met = c.met = true;
       }
     };
     return {
@@ -1359,7 +1370,7 @@ export const bandejas: GameDef = mission({
         if (inspector && perfect && !qty.some(Boolean)) {
           ctx.extraCoins += 5;
           ctx.fx.confetti(720);
-          ctx.fx.popup(360, 515, "¡perfecto! +5", "#ffdc57");
+          ctx.fx.popup(360, 515, "★ +5", "#ffdc57");
         }
         ctx.answer(true, 120 + i * 240, 385, wave.options[i]);
         const waiting = [0, 1, 2].filter((k) => qty[k] > 0);
@@ -1398,7 +1409,7 @@ export const bandejas: GameDef = mission({
         freeze -= dt;
         for (let j = 0; j < 3; j++)
           if (qty[j]) {
-            if (serving && freeze <= 0 && j === active && ctx.t - asked >= 4) {
+            if ((serving || ctx.t - asked >= 8) && freeze <= 0 && j === active && ctx.t - asked >= 4) {
               age[j] += dt / (22 - rank * 3);
               if (age[j] > 1.1) age[j] = 0;
               timer[j] -= (dt * (inspector ? 2 : hot ? 1.5 : 1)) / (27 - rank * 3);
@@ -1706,7 +1717,7 @@ export const frases: GameDef = mission({
         if (chain % 2 === 0) {
           cloak = 6;
           ctx.extraCoins += 2;
-          ctx.fx.popup(360, 490, "+2 camuflaje", "#adffba");
+          ctx.fx.popup(360, 490, "🛡️ +2", "#adffba");
         }
       } else {
         chain = 0;

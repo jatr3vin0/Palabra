@@ -169,7 +169,7 @@ export function swarm(c: GameCtx, radio = false) {
   const remove = controls(c, "neon", ["↑", "↓"]);
   let beam = 0,
     selected = -1;
-  const limit = c.goal * 6 + 10;
+  let limit = c.goal * 6 + 10;
   function spawn(kind: number) {
     const side = (id * 7 + level) % 4,
       q = (id * 139 + level * 29) % 493;
@@ -297,7 +297,8 @@ export function swarm(c: GameCtx, radio = false) {
       return;
     }
     if (t > limit) {
-      c.finish(false);
+      limit = t + 25;
+      c.hurt(x, y);
       return;
     }
     if (spawnT <= 0) {

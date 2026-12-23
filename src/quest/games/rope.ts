@@ -33,8 +33,7 @@ function fold(k: string) {
 export function rescue(c: GameCtx, radio = false) {
   c.manualEnd = true;
   const level = (c as GameCtx & { level?: number }).level ?? 1;
-  const used = new Set<string>(),
-    pencil: string[] = [];
+  const used = new Set<string>();
   let answer = "",
     code = "",
     rope = 0,
@@ -42,93 +41,41 @@ export function rescue(c: GameCtx, radio = false) {
     done = 0,
     wait = 0,
     complete = false,
-    writing = false,
     t = 0,
     pace = 0,
     wrong = 0;
-  let coins = 3,
-    water = 0,
-    peek = 0,
+  let water = 0,
     back = 0,
-    place = "",
     cursor = 0,
     boss = false,
-    walk = 0,
-    pad = 21,
-    target = 21,
-    jump = 0,
-    tx = 0,
-    ty = 0,
-    bonus = -1,
-    stock = 0;
-  const vowels = "AEIOU";
+    walk = 0;
   const keys = Array.from(alphabet);
-  function layout() {
-    // Each crossing winds around the bridge differently. The final bridge is mirrored.
-    for (let i = 0; i < 27; i++) keys[i] = alphabet[(i + level - 1) % 27];
-    if (level > 3) keys.splice(0, 7, ...keys.slice(0, 7).reverse());
-    if (level > 6) keys.splice(14, 7, ...keys.slice(14, 21).reverse());
-    if (boss) keys.reverse();
-  }
-  const X = (i: number) => 60 + (i % 7) * 100,
-    Y = (i: number) => 653 + Math.floor(i / 7) * 104;
+  // The keyboard stays in alphabetical order on every level. Levels change the rope and the water, not where A lives.
   function fetch(k: string) {
-    if (wait || c.over || jump > 0) return;
-    if (writing || k.length !== 1 || !alphabet.includes(k)) {
-      choose(k);
-      return;
-    }
-    if (used.has(k)) return;
-    target = keys.indexOf(k);
-    tx = X(pad);
-    ty = Y(pad);
-    jump = 0.46;
+    choose(k);
   }
   function shown(i: number) {
     return !alphabet.includes(code[i]) || used.has(code[i]);
   }
   function mask() {
-    return Array.from(answer, (k, i) => (shown(i) || wait ? k : pencil[i] || "_")).join("");
+    return Array.from(answer, (k, i) => (shown(i) || wait ? k : "_")).join("");
   }
   function unfinished() {
-    return Array.from(code).findIndex((_, i) => !shown(i) && !pencil[i]);
+    return Array.from(code).findIndex((_, i) => !shown(i));
   }
-  let call: Round | undefined,
-    heard = false;
-  function listen() {
-    if (!call || wait || c.over || writing || rope <= 1) return;
-    rope--;
-    heard = true;
-    peek = 3;
-    c.assisted = true;
-    c.say(call.target.es);
-  }
+  let call: Round | undefined;
   function begin() {
-    heard = false;
-    water = peek = jump = back = walk = 0;
-    bonus = Math.floor(Math.random() * 27);
+    water = back = walk = 0;
     boss = done === c.goal - 1;
-    coins = Math.max(2, coins);
     used.clear();
-    pencil.length = 0;
-    complete = writing = false;
+    complete = false;
     rope = 7 + spare - Math.floor(level / 4);
     spare = 0;
     pace = 3.2;
-    layout();
     {
       call = c.round(1, { speak: false });
       const w = call.target;
       answer = w.es.normalize("NFC").toUpperCase();
-      place = /animal|granja/i.test(w.cat)
-        ? T.farmR
-        : /casa|ropa|famil/i.test(w.cat)
-          ? T.homeR
-          : /comida|fruta|alimento/i.test(w.cat)
-            ? T.marketR
-            : /transporte/i.test(w.cat)
-              ? T.portR
-              : T.parkR;
       c.setPrompt({ say: w.es, sub: "♫" });
       c.say(w.es);
     }
@@ -145,13 +92,8 @@ export function rescue(c: GameCtx, radio = false) {
     complete = win;
     wait = win ? 1.95 : 2.24;
     if (win) {
-      if (writing) {
-        stock++;
-        c.extraCoins += 2;
-        coins += 2;
-      }
       if (water < 0.3) c.extraCoins++;
-      if (!heard && rope >= 5) c.extraCoins += 2;
+      if (rope >= 5) c.extraCoins += 2;
       done++;
       spare = rope >= 5 ? 2 : 1;
       c.sfx("good");
@@ -164,55 +106,11 @@ export function rescue(c: GameCtx, radio = false) {
     wrong++;
     back = 1.15;
     rope = Math.max(0, rope - n);
-    pencil.length = 0;
-    writing = false;
     if (!rope) resolve(false);
     else c.sfx("bad");
   }
   function choose(k: string) {
-    if (wait || c.over || jump) return;
-    if (k === "✎") {
-      writing = !writing;
-      pencil.length = 0;
-      return;
-    }
-    if (k === "⌫" && !writing) {
-      listen();
-      return;
-    }
-    if (k === "⌫") {
-      if (writing)
-        for (let i = pencil.length - 1; i >= 0; i--)
-          if (pencil[i]) {
-            pencil[i] = "";
-            break;
-          }
-      return;
-    }
-    if (k === "✓" && writing && unfinished() < 0) {
-      if (fold(mask()) === code) resolve(true);
-      else penalty(2);
-      return;
-    }
-    if (k.length !== 1 || !alphabet.includes(k)) return;
-    if (writing) {
-      const i = unfinished();
-      if (i >= 0) pencil[i] = k;
-      return;
-    }
-    if (used.has(k)) return;
-    if (vowels.includes(k)) {
-      if (!coins && Array.from(code).some((ch) => alphabet.includes(ch) && !vowels.includes(ch) && !used.has(ch))) {
-        c.fx.popup(352, 408, "🪙 −1", "#ff7");
-        return;
-      }
-      if (coins) coins--;
-    } else if (code.includes(k)) coins++;
-    if (bonus === alphabet.indexOf(k)) {
-      coins++;
-      water = Math.max(0, water - 0.16);
-      bonus = -1;
-    }
+    if (wait || c.over || k.length !== 1 || !alphabet.includes(k) || used.has(k)) return;
     used.add(k);
     if (!code.includes(k)) penalty(1);
     else if (unfinished() < 0) resolve(true);
@@ -221,9 +119,6 @@ export function rescue(c: GameCtx, radio = false) {
   function keyboard(e: KeyboardEvent) {
     if (c.over || e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
     if (e.key.length === 1 && alphabet.includes(fold(e.key))) fetch(fold(e.key));
-    else if (e.key === "?") listen();
-    else if (writing && e.key === "Backspace") choose("⌫");
-    else if (e.key === "Enter") choose(writing ? "✓" : "✎");
     else return;
     e.preventDefault();
     e.stopPropagation();
@@ -234,21 +129,13 @@ export function rescue(c: GameCtx, radio = false) {
     dt *= c.speed;
     t += dt;
     pace -= dt;
-    peek -= dt;
     back -= dt;
     if (!wait) {
-      water += dt / 82;
+      water += dt / (92 - level * 3);
       if (water >= 1) {
         water = 0.52;
         if (radio) c.say(T.ropeWater);
         penalty(1);
-      }
-      if (!wait && jump > 0) {
-        jump = Math.max(0, jump - dt);
-        if (!jump) {
-          pad = target;
-          choose(keys[pad]);
-        }
       }
     }
     const amount = complete ? 1 : Array.from(code).filter((_, i) => shown(i)).length / code.length;
@@ -263,23 +150,15 @@ export function rescue(c: GameCtx, radio = false) {
   }
   function solve() {
     if (wait || pace > 0 || c.over) return;
-    if (jump) return;
-    if (writing) {
-      if (unfinished() < 0) choose("✓");
-      else choose(code[unfinished()]);
-      pace = 0.27;
-      return;
-    }
-    const k = Array.from(code).find((ch, j) => !shown(j) && (!vowels.includes(ch) || coins > 0));
+    const k = Array.from(code).find((_, j) => !shown(j));
     if (k) fetch(k);
-    else choose("✎");
     pace = 0.95;
   }
   function down(p: Pt) {
     if (p.y >= 570 && p.y < 986 && p.x >= 10 && p.x < 710) {
       const i = Math.floor((p.y - 570) / 104) * 7 + Math.floor((p.x - 10) / 100);
-      fetch(keys[i] ?? "✎");
-    } else if (p.y >= 456 && p.y < 566) choose(p.x < 240 ? "✎" : p.x < 480 ? "⌫" : "✓");
+      if (keys[i]) fetch(keys[i]);
+    }
   }
   function draw(g: G) {
     g.fillStyle = "#15394d";
@@ -296,88 +175,32 @@ export function rescue(c: GameCtx, radio = false) {
     const x = 94 + walk * 520;
     runner(g, x, wait && !complete ? 382 : 319, t);
     for (let i = 0; i < rope; i++) line(g, 61 + i * 61, 189, 111 + i * 61, 189, "#ffe493", 13);
-    text(g, (stock ? "★" + stock + " " : "⚑ ") + done + "/" + c.goal, 613, 192, 28);
+    text(g, "⚑ " + done + "/" + c.goal, 613, 192, 28);
     if (call) {
       const w = call.target;
-      if (!boss)
-        text(
-          g,
-          place === T.homeR
-            ? "🏡"
-            : place === T.farmR
-              ? "🐄"
-              : place === T.marketR
-                ? "🍊"
-                : place === T.portR
-                  ? "⛵"
-                  : "🌳",
-          53,
-          256,
-          42,
-        );
-      c.item(g, w, w.emoji ? "w2p" : "w2e", 624, 272, 95);
-      const article = /^(el|la|los|las|un|una|unas|unos) /i.exec(answer)?.[1];
-      const marks = Array.from(answer).filter((k) => fold(k) !== k).length;
-      const clue = article ?? (w.cat && w.cat.toLowerCase() !== w.es.toLowerCase() ? w.cat : "");
-      text(
-        g,
-        [boss ? "★" : place + " " + clue, marks ? "´ × " + marks : "", heard ? "♫" : ""].filter(Boolean).join("  ·  "),
-        350,
-        223,
-        20,
-        "#ffe795",
-        370,
-      );
-      if (c.hintOn && unfinished() >= 0) text(g, code[unfinished()], 356, 272, 31);
-    } else
-      text(
-        g,
-        "A = 1    ·    " + Array.from(code, (k) => (k === " " ? "  /  " : String(alphabet.indexOf(k) + 1))).join(" "),
-        422,
-        262,
-        25,
-        "#ddfff4",
-        481,
-      );
-    const word = mask();
-    text(g, word.split("").join(" "), 360, 405, 43, wait ? (complete ? "#86fadb" : "#ffbc9a") : "#fff6d5");
-    for (let i = 0; i < 3; i++) {
-      if (i !== 2 || writing) slab(g, 12 + i * 236, 459, 224, 99, writing ? "#2d6882" : "#234b60", 16);
-      text(
-        g,
-        [
-          writing ? "×" : "✎",
-          writing ? "⌫" : "♫ −1",
-          writing ? "✓ ×2  /  −2" : "🪙 " + coins + "  · " + Math.ceil((1 - water) * 82) + "s",
-        ][i],
-        124 + i * 236,
-        509,
-        25,
-      );
+      c.item(g, w, w.emoji ? "w2p" : "w2e", 648, 258, 104);
+      if (c.hintOn && unfinished() >= 0) text(g, code[unfinished()], 356, 250, 48, "#ffe795");
     }
-    for (let i = 0; i < 28; i++) {
-      const k = keys[i] ?? "✎",
+    const word = Array.from(mask()),
+      cell = Math.min(66, 690 / word.length),
+      left = 360 - (cell * (word.length - 1)) / 2;
+    word.forEach((k, i) => {
+      if (k === " ") return;
+      slab(g, left + i * cell - cell * 0.44, 446, cell * 0.88, 88, k === "_" ? "#0f2b3d" : wait && !complete ? "#8a3f45" : "#2d8a76", 12);
+      if (k !== "_") text(g, k, left + i * cell, 492, cell * 0.72);
+    });
+    for (let i = 0; i < 27; i++) {
+      const k = keys[i],
         x = 10 + (i % 7) * 100,
         y = 570 + Math.floor(i / 7) * 104;
       const chosen = used.has(k);
       slab(g, x + 3, y + 3, 94, 98, chosen ? (code.includes(k) ? "#4abb9f" : "#9e5360") : "#fff1cd", 13);
-      if (!chosen && !writing && vowels.includes(k)) text(g, "−1", x + 76, y + 20, 18, "#a45b13");
       if (i === cursor) slab(g, x + 12, y + 84, 75, 9, "#017aad", 4);
-      if (i === bonus) text(g, "★", x + 21, y + 19, 23, "#f59931");
       line(g, x + 9, y + 94, x + 90, y + 94, "#946045", 6);
       text(g, k, x + 50, y + 54, 39, chosen ? "#fff" : "#163451");
     }
-    const f = 1 - jump / 0.46;
     g.fillStyle = "#119acc55";
     g.fillRect(0, 1000 - 430 * water, 720, 430 * water);
-    g.save();
-    g.translate(
-      (jump ? tx + (X(target) - tx) * f : X(pad)) - 29,
-      (jump ? ty + (Y(target) - ty) * f - 95 * Math.sin(Math.PI * f) : Y(pad)) + 6,
-    );
-    g.scale(0.46, 0.46);
-    runner(g, 0, 0, t, "#ea615a");
-    g.restore();
   }
   onSurge(c, () => {
     if (wait) spare += 2;
@@ -385,17 +208,17 @@ export function rescue(c: GameCtx, radio = false) {
   });
   return {
     dir(d: "left" | "right" | "up" | "down") {
-      if (jump || wait) return;
+      if (wait) return;
       const j = cursor + { left: -1, right: 1, up: -7, down: 7 }[d];
-      if (j >= 0 && j < 28) cursor = j;
+      if (j >= 0 && j < 27) cursor = j;
+      else if (j === 27) cursor = 20; // the last row is one key short
     },
     draw,
     down,
     solve,
     update,
     act() {
-      if (cursor === 27) choose(writing && unfinished() < 0 ? "✓" : "✎");
-      else fetch(keys[cursor]);
+      fetch(keys[cursor]);
     },
     replay() {
       if (!wait && call) c.say(call.target.es);
@@ -406,19 +229,14 @@ export function rescue(c: GameCtx, radio = false) {
       keys,
       cursor,
       pace,
-      coins,
       water,
-      jump,
-      pad,
       boss,
-      heard,
       used: [...used],
       mask: mask(),
       rope,
       done,
       spare,
       wrong,
-      writing,
       wait,
       complete,
     }),

@@ -129,7 +129,7 @@ export function skyline(c: GameCtx, radio = false) {
   setup();
   function spawn(x: number, y: number, i: number, fork: boolean) {
     for (let k = 0; k < 3 && !cities[i]; k++) i = (i + 1) % 3;
-    const speed = 99 + wave * 12 + level * 2;
+    const speed = 72 + wave * 10 + level * 4;
     stars.push({
       x,
       y,

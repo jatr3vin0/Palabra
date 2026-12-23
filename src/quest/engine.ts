@@ -446,6 +446,11 @@ export class Session implements GameCtx {
     // A word's first meeting hands the child the answer (picture or gloss shown): it counts as "seen", not as a score.
     const meet = !!w && w === this.cur && this.curStage === 0 && (this.curMode === "w2p" || this.curMode === "w2e");
     if (meet) soft = true;
+    // One mistake on a brand-new word is forgiven per game. After that every wrong answer costs a heart, new word or not.
+    if (soft && !correct && !this.def.exam) {
+      soft = this.freeMiss;
+      this.freeMiss = false;
+    }
     if (w) {
       if (meet) markSeen(w.id);
       else record(w.id, correct, this.assisted);
@@ -484,6 +489,7 @@ export class Session implements GameCtx {
     this.loseLife(x, y);
     this.pushHud();
   }
+  private freeMiss = true;
   private loseLife(x: number, y: number): void {
     sfx("bad");
     if (this.shield > 0) {

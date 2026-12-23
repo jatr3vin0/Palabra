@@ -43,6 +43,8 @@ export function garden(c: GameCtx, radio = false) {
     vault = -1,
     trail = -1,
     stun = 0;
+  // Nothing can hit you at the start tile until you take a step (or stand there for eight seconds).
+  let rested = 0;
   let floor = 1,
     me = start,
     from = start,
@@ -137,6 +139,7 @@ export function garden(c: GameCtx, radio = false) {
     cool = wait = 0;
     hold = queued = -1;
     shield = 2;
+    rested = 8;
     dead = cleared = false;
   }
   function setup() {
@@ -204,6 +207,7 @@ export function garden(c: GameCtx, radio = false) {
     }
     const n = neighbor(me, d);
     if (n < 0) return;
+    rested = 0;
     from = me;
     me = n;
     cool = shield > 2 ? 0.13 : 0.205;
@@ -313,7 +317,8 @@ export function garden(c: GameCtx, radio = false) {
         }
       }
     }
-    shield = Math.max(0, shield - dt);
+    rested = Math.max(0, rested - dt);
+    shield = Math.max(rested ? 1.2 : 0, shield - dt);
     if (!shield && (danger(me, t) || (floor === 2 && row(me) > 10.8 - water && row(me) > 2))) {
       dead = true;
       wait = 1.1;

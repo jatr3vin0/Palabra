@@ -1,16 +1,16 @@
 // English play instructions for the arcade. No answers, audio or fixed lesson vocabulary.
 export const lessons = {
   aventura: ["Run right. Hold jump for height. Use throws crates or spends a shield.", "Collect gear or run past", "Hit the named block, door or creature for gear. At the guardian jump three attacks then use twice facing right."],
-  carrera: ["Steer by tapping or dragging between lanes. Watch the turn signals.", "Collect named fuel for turbo", "Slip behind traffic then dodge. Reach checkpoints before time or fuel runs out."],
-  deletrea: ["Tap a ledge to leap to its letter. The runner carries it to the lock.", "Spell before the boulder catches you", "Wait out fire or tap salto to leap over it. Early escapes earn relics."],
+  carrera: ["Steer by tapping or dragging between lanes. Watch the turn signals.", "Collect named fuel for turbo", "Slip behind traffic then dodge. An empty clock or tank costs a heart. Beat the rival for bonus stars."],
+  deletrea: ["Tap a ledge to leap to its letter. The runner carries it to the lock.", "Spell before the boulder catches you", "Wait out fire or tap ⤴ to leap over it. Early escapes earn relics."],
   frases: ["Build the spoken message to move the agent. Wait for the searchlight to pass.", "Send orders while clear", "Tune the radio to green to break pursuit. Chain rescues to go invisible."],
-  parejas: ["Memorize the board before it turns over. Tap ver for a second look.", "Pair Spanish with its meaning", "Tap 2P before flipping to take turns on small boards. Streaks freeze the rival. Watch for cards switching places."],
+  parejas: ["Memorize the board before it turns over. Tap 👁 for a second look.", "Pair Spanish with its meaning", "A first look is free. Missing a card you already saw costs a heart, and so does a full red bar."],
   conecta: ["Start at a gold word. Trace through adjacent tiles to its picture.", "Light every tile without crossing", "Follow arrow tiles. Tap a gold terminal again to reroute. Super shows a complete layout."],
   bandejas: ["Drag goods from both belts to the customer asking for them.", "Serve orders before patience runs out", "Tap an order to hear it. Four in a row freezes spoilage. Rush deliveries pay double."],
-  bloques: ["Complete rows. Use the arrows to move, rotate and drop.", "Tap named bonus for slow fall", "Survive the drops with a row clear. Tap reserva to hold, or 40 filas before dropping to race for 40 lines."],
-  columnas: ["Line up three gems horizontally, vertically or diagonally.", "Tap named bonus for slow fall", "Chain cascades. Tap 120 s before dropping for a 2,000 point chase with bombs and gem rain."],
-  pildoras: ["Connect four of one color to remove infections.", "Tap named bonus for slow fall", "Cure all viruses within your dose limit. Tap epidemia before dropping for three spreading outbreaks."],
-  gemas: ["Group colors then land a matching breaker.", "Tap named bonus for slow fall", "Fill the rival board. Tap torneo before dropping for three rivals. Large squares power your attack."],
+  bloques: ["Complete rows. Use the arrows to move, rotate and drop.", "Tap named bonus for slow fall", "Survive the drops with a row clear. Tap ⇄ to hold a piece."],
+  columnas: ["Line up three gems horizontally, vertically or diagonally.", "Tap named bonus for slow fall", "Chain cascades. A stack that reaches the top costs a heart."],
+  pildoras: ["Connect four of one color to remove infections.", "Tap named bonus for slow fall", "Cure all viruses within your dose limit. Running out costs a heart."],
+  gemas: ["Group colors then land a matching breaker.", "Tap named bonus for slow fall", "Fill the rival board. Large squares power your attack."],
   burbujas: ["Drag to aim. Release to launch off a wall or straight up.", "Aim freely. Match for blast shots", "Pop 4 groups and hit the shot count. Tap torre before firing for endless waves. Use salir to bank a clear."],
   barriles: ["Climb ladders and jump the drums. Grab named prizes nearby.", "Rescue the traveler at top right", "Jump near drums for time. Try the hammer-free challenge at the base."],
   tuberias: ["Jump under the ledge to flip shells. Kick before they recover.", "Kick the named shell", "Tap POW to flip active enemies or aliado for a partner. Collect coins between phases."],
@@ -171,7 +171,7 @@ export const lessons = {
     "Claim a lit match with the middle button. Keep the ball above the drain.",
   ],
   honda: [
-    "Pull the orb back, aim at a weak point and release.",
+    "Drag back anywhere, aim along the dots and let go. Tap in flight to use the stone's power.",
     "Hit the named tower first",
     "A first hit refunds your shot. Break all cyan crystals before you run out.",
   ],
@@ -203,17 +203,17 @@ export const lessons = {
   adivina: [
     "Spell the hidden Spanish word before the wolf reaches the gate.",
     "Use the clue to spell it",
-    "Green letters are in place. Yellow letters belong elsewhere. Spend coins for clues.",
+    "Green letters are in place. Yellow letters belong elsewhere. After three misses a missing letter appears.",
   ],
   crucigrama: [
-    "Pick a street and type the Spanish name of its picture.",
-    "Spell the street name",
-    "Crossing letters help the next street. Complete the grid and press Check.",
+    "Type the Spanish name of the picture.",
+    "Spell the word",
+    "Words cross at a shared letter. A wrong word or an empty clock costs a heart.",
   ],
   ahorcado: [
     "Pick letters to build a bridge before the water rises.",
     "Spell the missing word",
-    "Correct consonants earn coins for vowels. Wrong guesses cost rope. Cross to rescue the traveler.",
+    "Each wrong letter costs a length of rope. No rope left costs a heart.",
   ],
 } as const;
 export type LessonId = keyof typeof lessons;

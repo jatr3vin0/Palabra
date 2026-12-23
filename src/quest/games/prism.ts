@@ -92,6 +92,7 @@ export function prism(c: GameCtx, radio = false) {
     return (b.left + b.right) / 2 + (i - 1) * (shelf ? 96 : 159);
   };
   const words = [T.powerRed, T.orangeP, T.goldBell, T.pigmentGreen, T.powerBlue, T.indigoP, T.violetP];
+  let asked = 0; // seconds the word has been waiting
   let order = 0,
     streak = 0,
     lastCast = -10,
@@ -110,6 +111,7 @@ export function prism(c: GameCtx, radio = false) {
     shelf = i;
     read = 3.2;
     cache = c.round(3);
+    asked = 0;
   }
   function cross() {
     if (ride || stone < 0 || stone === tiers) return;
@@ -363,6 +365,7 @@ export function prism(c: GameCtx, radio = false) {
       c.say(T.prismFlood);
     }
     if (hero.h - sea > 190) warned = false;
+    if (cache && (asked += dt) > 8) sea += dt * 22; // the water does not wait for ever
     if (!cache && frost <= 0) sea += dt * (52 + level * 2.3 + peak * 4 + Math.min(38, Math.max(0, dwell - 3) * 7));
     for (const a of arcs) {
       a.life -= dt;

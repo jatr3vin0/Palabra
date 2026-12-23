@@ -679,6 +679,7 @@ function puzzle(v: Variant): GameDef {
       const heat = ["#ff5a6b", "#ffd23f", "#4bb8ff", "#46d67c", "#b57bff"];
       let dig = false;
       const noHold = () => special && v.rowShift && !dig && rowsCleared >= 20 && rowsCleared < 30;
+      let extraDoses = 0;
       let inverted = false,
         reverseFor = 0;
       const boardRow = (r: number) => (inverted ? R - 1 - r : r);
@@ -803,7 +804,7 @@ function puzzle(v: Variant): GameDef {
             for (const row of grid) row.fill(null);
             if (patient === 3) {
               reverseFor = 17;
-              ctx.fx.popup(360, 410, "¡al revés! ↑", "#b3ffff");
+              ctx.fx.popup(360, 410, "⤒", "#b3ffff");
             }
             v.seed?.(grid, ctx);
             const chief = grid.flat().find((c) => c?.kind === "virus");
@@ -894,7 +895,7 @@ function puzzle(v: Variant): GameDef {
           grid.reverse();
           settle(v, grid);
           ctx.sfx("flip");
-          ctx.fx.popup(360, 470, inverted ? "↑ arriba" : "↓ abajo", "#cbffff");
+          ctx.fx.popup(360, 470, inverted ? "⤒" : "⤓", "#cbffff");
         }
         const p = take();
         piece = p;
@@ -973,7 +974,7 @@ function puzzle(v: Variant): GameDef {
             pressure = 0;
             if (special && enemy === 3) {
               jam = 3;
-              ctx.fx.popup(360, 420, "¡quieto!", "#ffba85");
+              ctx.fx.popup(360, 420, "✋", "#ffba85");
             }
             for (let i = 0; i <= rank + Number(special && enemy === 1); i++) {
               const col = special && enemy === 1 ? pid % C : (pid + i) % C;
@@ -989,7 +990,7 @@ function puzzle(v: Variant): GameDef {
             wind = false;
             slow = 7;
             pending = true;
-            ctx.fx.popup(360, 485, "¡ánimo!", "#fc8");
+            ctx.fx.popup(360, 485, "❤", "#fc8");
           }
         }
         if (v.id === "columnas" && pid % 5 === 0 && charged) {
@@ -1001,7 +1002,7 @@ function puzzle(v: Variant): GameDef {
                 score += 100;
               }
           settle(v, grid);
-          ctx.fx.popup(360, 455, "¡prisma!", "#ffccff");
+          ctx.fx.popup(360, 455, "🌈", "#ffccff");
           ctx.fx.burst(360, 500, "#c08bff", 48);
           clears++;
         }
@@ -1084,7 +1085,7 @@ function puzzle(v: Variant): GameDef {
           if (fever >= 3) {
             fever = 0;
             slow = 8;
-            ctx.fx.popup(360, 430, "¡fiebre!", "#ffdf71");
+            ctx.fx.popup(360, 430, "🌡", "#ffdf71");
           }
           if (bonus) {
             score += bonus;
@@ -1101,7 +1102,7 @@ function puzzle(v: Variant): GameDef {
             if (attackMeter >= 3) {
               pending = true;
               attackMeter = 0;
-              ctx.fx.popup(360, 437, "¡tormenta!", "#fff");
+              ctx.fx.popup(360, 437, "⛈", "#fff");
             }
             for (let i = 0; i < chainDepth && rivalHeight < 9; i++)
               rival[8 - rivalHeight++].fill({ k: 2, kind: "junk" });
@@ -1112,7 +1113,7 @@ function puzzle(v: Variant): GameDef {
             }
           }
           back = huge;
-          if (!steel) ctx.fx.popup(360, 490, spin ? "¡giro!" : huge ? "¡cuatro!" : "cadena ×" + combo, "#faff85");
+          if (!steel) ctx.fx.popup(360, 490, spin ? "↻ ★" : "★ ×" + combo, "#faff85");
           ctx.fx.burst(360, 530, "#55ffcf", 32);
           popT = 0.3;
           phase = "pop";
@@ -1121,7 +1122,7 @@ function puzzle(v: Variant): GameDef {
         }
         if (v.rowShift && !dig && charged && pid % 5 === 0 && !chainDepth) {
           sweep();
-          ctx.fx.popup(360, 630, "−1 fila", "#81ffe3");
+          ctx.fx.popup(360, 630, "▰ −1", "#81ffe3");
         }
         if (!chainDepth) combo = 0;
         if (chainDepth && !grid.some((row) => row.some(Boolean))) {
@@ -1136,9 +1137,11 @@ function puzzle(v: Variant): GameDef {
         }
         if (v.linked) {
           if (pid % 4 === 0 && charged) sweep();
-          if (!special && pid >= ctx.goal * 3 && grid.some((row) => row.some((c) => c?.kind === "virus"))) {
-            ctx.finish(false);
-            return;
+          if (!special && pid >= ctx.goal * 3 + extraDoses && grid.some((row) => row.some((c) => c?.kind === "virus"))) {
+            // Out of pills: a heart buys six more.
+            extraDoses += 6;
+            ctx.hurt(360, BY + 40);
+            if (ctx.over) return;
           }
         }
         spawn();
@@ -1253,7 +1256,7 @@ function puzzle(v: Variant): GameDef {
                       ctx.fx.burst(BX + (x + 0.5) * cs, BY + (y + 0.5) * cs, "#92ffff", 14);
                     }
                   }
-                if (thaw) ctx.fx.popup(360, 430, "hielo → agua ×" + thaw, "#92ffff");
+                if (thaw) ctx.fx.popup(360, 430, "❄ ×" + thaw, "#92ffff");
               }
               if (special && v.linked)
                 for (let r = 0; r < R; r++)
@@ -1438,7 +1441,7 @@ function puzzle(v: Variant): GameDef {
           if (v.linked) {
             txt(
               g,
-              special ? (inverted ? "↑ " + Math.ceil(reverseFor) : "💊 ∞") : "💊 " + (ctx.goal * 3 - pid),
+              special ? (inverted ? "↑ " + Math.ceil(reverseFor) : "💊 ∞") : "💊 " + (ctx.goal * 3 + extraDoses - pid),
               95,
               430,
               { size: 22, color: "#fff", stroke: "#112245", sw: 4 },

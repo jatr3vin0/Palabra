@@ -1,5 +1,4 @@
-import { navigate, reading } from "./listening";
-import { controls } from "./padStart";
+import { reading } from "./listening";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
@@ -40,7 +39,6 @@ function label(g: G, t: string, x: number, y: number, size = 27, col = "#fff8da"
 }
 export function cascade(c: GameCtx, radio = false) {
   c.manualEnd = true;
-  const remove = controls(c, "honda", ["↗", "✦"]);
   let lane = 1,
     read = 0;
   const quota = () => Math.ceil((stage * c.goal) / 5);
@@ -58,6 +56,9 @@ export function cascade(c: GameCtx, radio = false) {
     stock = 0,
     orb: Orb | undefined,
     handle: Pt | undefined,
+    grab: Pt | undefined,
+    keyed = false, // arrow keys aim at a tower; fingers pull the sling
+    pulls = 0,
     aim = { x: 97, y: 817 },
     cool = 0,
     clear = 0,
@@ -69,8 +70,7 @@ export function cascade(c: GameCtx, radio = false) {
     retry = false;
   let call: Round | undefined,
     refunds = 0;
-  let chosen = 0,
-    verb = 0,
+  let verb = 0,
     wind = 0,
     clock = 0,
     gold = false,
@@ -116,6 +116,7 @@ export function cascade(c: GameCtx, radio = false) {
     armor();
   }
   make();
+  const pulled = (p: Pt): Pt => ({ x: clamp(p.x, ax - 148, ax), y: clamp(p.y, ay - 30, ay + 155) });
   function ball(p: Pt): Orb {
     const dx = clamp(ax - p.x, 11, 148),
       dy = clamp(p.y - ay, -30, 155);
@@ -200,7 +201,8 @@ export function cascade(c: GameCtx, radio = false) {
   }
   function shoot(p: Pt) {
     if (read || c.over || clear || cool || orb || !stock) return;
-    verb = chosen;
+    // Each hill has its own stone: a diver, a blaster or a splitter.
+    verb = [0, 0, 2, 3, 2][stage - 1];
     wild = gold;
     gold = cross = false;
     first = -1;
@@ -293,10 +295,8 @@ export function cascade(c: GameCtx, radio = false) {
       return;
     }
     if (orb || cool || clear) return;
-    if (d === "down") {
-      chosen = (chosen + 1) % 4;
-      return;
-    }
+    if (d === "down") return;
+    keyed = true;
     lane = (lane + (d === "right" ? 1 : 2)) % 3;
     aim = arc(lane);
   }
@@ -340,14 +340,6 @@ export function cascade(c: GameCtx, radio = false) {
       }
     return choice ?? aim;
   }
-  navigate(c, (word) => {
-    const i = call?.options.indexOf(word) ?? -1;
-    if (i < 0) return;
-    if (!clear && !cool && !orb && !read) {
-      lane = i;
-      shoot(arc(i));
-    }
-  });
   function draw(g: G) {
     const grad = g.createLinearGradient(0, 0, 0, ground);
     grad.addColorStop(0, "#433965");
@@ -378,23 +370,29 @@ export function cascade(c: GameCtx, radio = false) {
       call.options.forEach((w, i) => {
         const gem = pieces.find((p) => p.col === i && p.kind === "gem")!;
         const y = 291;
-        line(g, gem.x, y + 42, gem.x, gem.y - 32, i === lane ? "#fc5" : "#fff5cd", i === lane ? 9 : 3);
+        line(g, gem.x, y + 42, gem.x, gem.y - 32, keyed && i === lane ? "#fc5" : "#fff5cd", keyed && i === lane ? 9 : 3);
         c.item(g, w, call!.mode, gem.x, y, 96, { box: 108, hl: +(c.hintOn && w === call!.target) });
       });
     for (const a of bits) if (a.y < ground) slab(g, a.x, a.y, 12, 11, "#ffbf79", 3);
     line(g, ax, ground, ax, ay + 63, "#4d2931", 28);
     for (const j of [-1, 1]) line(g, ax, ay + 70, ax + j * 36, ay, "#633630", 21);
     if (!orb && !cool && !clear) {
-      const p = handle ?? aim;
+      const p = handle ? pulled(handle) : keyed ? aim : { x: ax, y: ay };
       for (const j of [-1, 1]) line(g, ax + j * 36, ay, p.x, p.y, "#4b2458", 9);
       const a = ball(p);
-      for (let i = 0; i < (reveal > 0 ? 42 : 9); i++) {
+      const dots = !handle && !keyed ? 0 : reveal > 0 || level < 4 ? 42 : level < 7 ? 24 : 15;
+      for (let i = 0; i < dots; i++) {
         project(a, 0.048);
         if (a.y > ground || a.x > 735 || hit(a)) break;
         oval(g, a.x, a.y, 5, 5, "#fff3c4");
       }
       oval(g, p.x, p.y, 24, 24, "#ffe264");
       ring(g, p.x, p.y, 27, "#fff6c2");
+      if (!handle && !keyed && pulls < 2 && !read) {
+        // Show the pull until the player has done it twice.
+        const u = (clock % 1.6) / 1.6;
+        label(g, "👆", ax - 105 * u, ay + 45 + 80 * u, 54);
+      }
     }
     if (orb) oval(g, orb.x, orb.y, 19, 19, boost ? "#71fbff" : "#ffe56b");
     slab(g, 29, 164, 662, 61, "#302542");
@@ -402,8 +400,7 @@ export function cascade(c: GameCtx, radio = false) {
     label(g, "● " + stock, 353, 194);
     label(g, "◆ " + (direct + chain), 572, 194);
     if (clear) label(g, retry ? "↶" : "✓", 360, 377, 83);
-    label(g, ["●", "↓", "✶", "⋔"][chosen], 128, 517, 42);
-    label(g, "▼", 357 + 130 * lane, 365, 32, "#ffd44f");
+    if (keyed) label(g, "▼", 357 + 130 * lane, 365, 32, "#ffd44f");
     for (const s of split) oval(g, s.x, s.y, 16, 16, "#ff8647");
   }
   onSurge(c, () => {
@@ -421,18 +418,26 @@ export function cascade(c: GameCtx, radio = false) {
         act();
         return;
       }
-      if (!clear && !cool) handle = p;
-    },
-    move(p: Pt) {
-      if (handle) handle = p;
-    },
-    up(p: Pt) {
-      if (handle) {
-        if (p.x < ax - 8) shoot(p);
-        handle = undefined;
+      if (!clear && !cool && !read) {
+        // The pull starts wherever the thumb lands, so it never hides the sling.
+        grab = p;
+        handle = { x: ax, y: ay };
+        keyed = false;
       }
     },
-    destroy: remove,
+    move(p: Pt) {
+      if (handle && grab) handle = { x: ax + p.x - grab.x, y: ay + p.y - grab.y };
+    },
+    up(p: Pt) {
+      if (handle && grab) {
+        const q = { x: ax + p.x - grab.x, y: ay + p.y - grab.y };
+        handle = grab = undefined;
+        if (q.x < ax - 18) {
+          pulls++;
+          shoot(q);
+        }
+      }
+    },
     dbg: () => ({
       read,
       lane,

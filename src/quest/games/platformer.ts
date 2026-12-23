@@ -465,7 +465,12 @@ export const aventura: GameDef = mission({
       perfect = true;
     const lair = lev.flagX - 380;
     const caches = lev.gates.map((g) => ({ x: g.c0 * TS - 80, taken: false }));
-    const call = (msg: string) => ctx.fx.popup(P.x - cam, P.y - 130, msg, "#fff295");
+    const icons: [RegExp, string][] = [
+      [/resbala/, "💨"], [/llave/, "🔑"], [/ligero/, "💨"], [/^pan/, "❤ +1"], [/mapa/, "🗺"], [/escudo/, "🛡️"],
+      [/secreto/, "⭐"], [/llegaste/, "🏁"], [/botas/, "👢"], [/chaqueta/, "🧥"], [/antorcha/, "🔥"],
+    ];
+    const call = (msg: string) =>
+      ctx.fx.popup(P.x - cam, P.y - 130, icons.find(([k]) => k.test(msg))?.[1] ?? msg, "#fff295");
     const use = () => {
       if (P.on && T(Math.floor(P.x / TS), Math.round((P.y - OY) / TS)) === STONE) {
         slide = 0.9;

@@ -1,6 +1,5 @@
 import { onSurge } from "./surge";
 import { guided } from "./coach";
-import { T } from "../spoken";
 import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
 import { slab, line, type G } from "./field";
 export const crucigrama: GameDef = {
@@ -60,6 +59,7 @@ function label(g: G, t: string, x: number, y: number, s = 26, color = "#edffff",
 }
 export function crossings(c: GameCtx, radio = false) {
   c.manualEnd = true;
+  void radio;
   const level = (c as GameCtx & { level?: number }).level ?? 1;
   let entries: Entry[] = [],
     cells: Cell[] = [],
@@ -91,24 +91,12 @@ export function crossings(c: GameCtx, radio = false) {
       .replace(/[ÚÜ]/g, "U")
       .replace(/[^A-ZÑ]/g, "");
   }
-  let ink = 65,
-    money = 2,
-    cost = 2,
-    combo = 0,
+  let combo = 0,
     route: Cell[] = [],
-    walk = 0,
-    spent = 0;
+    walk = 0;
   const cracks = new Map<Cell, number>();
   function paved(p: Cell) {
     return earned.has(p);
-  }
-  function buy() {
-    if (wait || money < cost) return;
-    money -= cost++;
-    spent++;
-    c.assisted = true;
-    c.fx.popup(360, 300, at().k, "#ffda67");
-    c.sfx("flip");
   }
   // A new route crosses the last village at a shared letter. If the vocabulary
   // pack has no crossing, use parallel tracks instead of rejecting the word.
@@ -142,8 +130,6 @@ export function crossings(c: GameCtx, radio = false) {
     for (const cell of road.slots) earned.add(cell);
     cracks.clear();
     route = [];
-    ink = 65;
-    spent = 0;
     index = branch.slots.findIndex((p) => !paved(p));
     open = true;
     next = 3.2;
@@ -168,11 +154,6 @@ export function crossings(c: GameCtx, radio = false) {
       return;
     }
     if (k.length !== 1 || !alphabet.includes(k) || paved(at())) return;
-    if (ink <= 0 && k !== at().k) {
-      c.sfx("bad");
-      return;
-    }
-    if (ink <= 0) ink = 40;
     at().letter = k;
     at().bad = k !== at().k;
     if (at().bad) cracks.set(at(), 2.8);
@@ -192,10 +173,8 @@ export function crossings(c: GameCtx, radio = false) {
       previous = w;
       trail.unshift(w);
       if (trail.length > 3) trail.pop();
-      money += 3;
       combo++;
-      if (!spent) c.extraCoins += 2;
-      if (ink > 50) c.extraCoins++;
+      if (left > 120) c.extraCoins += 2;
       route = lane;
       walk = 0;
       c.sfx("good");
@@ -243,10 +222,6 @@ export function crossings(c: GameCtx, radio = false) {
       }
       return;
     }
-    if (ink > 0) {
-      ink = Math.max(0, ink - dt);
-      if (!ink && radio) c.say(T.inkDry);
-    }
     left -= dt;
     if (left <= 0) {
       c.hurt(360, 403);
@@ -264,25 +239,22 @@ export function crossings(c: GameCtx, radio = false) {
     focus = (focus + { up: -7, down: 7, left: -1, right: 1 }[d] + 28) % 28;
   }
   function gap() {
-    return Math.min(89, 300 / height, 660 / width);
+    return Math.min(89, 250 / height, 660 / width);
   }
   const X = (p: Cell) => 360 + (p.x - minX - (width - 1) / 2) * gap();
-  const Y = (p: Cell) => 427 + (p.y - top - (height - 1) / 2) * gap();
+  const Y = (p: Cell) => 465 + (p.y - top - (height - 1) / 2) * gap();
   function draw(g: G) {
     const clue = entries[current],
       w = gap();
-    g.fillStyle = ["#1b1a34", "#11333f", "#272243"][board];
+    g.fillStyle = ["#1b1a34", "#11333f", "#272243"][board % 3];
     g.fillRect(0, 0, 720, 1000);
     label(g, "◆ " + Math.min(boards, board + 1) + " / " + boards, 95, 190, 24);
-    slab(g, 210, 171, 130, 30, "#334669");
-    slab(g, 210, 171, (130 * ink) / 65, 30, "#27ada5");
-    label(g, ink > 0 ? "✒ " + Math.ceil(ink) : "✒ 0", 275, 187, 20);
-    slab(g, 365, 158, 150, 53, "#465475");
-    label(g, "🪙" + money + "  A −" + cost, 440, 185, 22);
-    label(g, Math.ceil(left) + " s", 620, 190, 25);
+    slab(g, 210, 176, 420, 24, "#334669", 10);
+    slab(g, 210, 176, Math.max(24, 420 * Math.min(1, left / 180)), 24, left < 30 ? "#ff7146" : "#27ada5", 10);
+    label(g, "◷", 668, 188, 34, left < 30 ? "#ff9c73" : "#edffff");
     const word = glossary[current];
-    c.item(g, word, word.emoji ? "w2p" : "w2e", 78, 271, 90);
-    label(g, wait ? word.es : clue.slots.map((p) => p.letter || "_").join(" "), 390, 243, 25, "#ffc953", 485);
+    c.item(g, word, word.emoji ? "w2p" : "w2e", 80, 272, 112);
+    if (wait) label(g, word.es, 420, 240, 40, "#ffc953", 485);
     for (const p of cells) {
       const x = X(p),
         y = Y(p),
@@ -320,8 +292,8 @@ export function crossings(c: GameCtx, radio = false) {
     }
   }
   onSurge(c, () => {
-    ink = 65;
-    money += cost;
+    left = Math.min(180, left + 60);
+    c.fx.popup(360, 343, at().k, "#ffda67");
   });
   return {
     draw,
@@ -340,10 +312,6 @@ export function crossings(c: GameCtx, radio = false) {
     typed: key,
     down(p: Pt) {
       if (wait || c.over) return;
-      if (p.y < 218 && p.x > 360 && p.x < 530) {
-        buy();
-        return;
-      }
       if (p.y >= 594) {
         focus = Math.min(6, Math.floor(p.x / 103)) + 7 * Math.min(3, Math.floor((p.y - 594) / 101));
         write(alphabet[focus] ?? "Backspace");
