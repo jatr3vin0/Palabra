@@ -254,7 +254,7 @@ const VARIANTS: Variant[] = [
         placed = 0;
       while (placed < n && tries++ < 400) {
         const c = ri(C),
-          r = R - 1 - ri(5);
+          r = R - 1 - ri(4 + ((ctx as GameCtx & { level: number }).level % 3));
         if (g[r][c]) continue;
         g[r][c] = { k: ri(3), kind: "virus" };
         if (
@@ -580,7 +580,7 @@ function puzzle(v: Variant): GameDef {
       const BX = Math.round((720 - C * cs) / 2),
         BY = 238;
       const grid = mkGrid(C, R);
-      const controls = ["◀", "↻", "▶", "▼"];
+      const level = (ctx as GameCtx & { level: number }).level;
       let pending = false,
         dropping = 0,
         landing = 0,
@@ -689,11 +689,21 @@ function puzzle(v: Variant): GameDef {
         fallT = 0;
         ctx.sfx("flip");
       };
-      const port = (i: number) => (i ? 626 : 94);
+      // Three feed rails. Steer the suspended piece to its matching socket, then release.
+      const port = (i: number) => 194 + 166 * i;
+      let rail = 1,
+        called = 0;
+      function load() {
+        rail = 1;
+        charged = false;
+        called = ctx.t;
+        rd = ctx.round(3);
+      }
       const spawn = () => {
         if (ctx.over) return;
         if (
           !special &&
+          ctx.progress >= ctx.goal &&
           pid >= ctx.goal * 2 &&
           (v.linked
             ? !grid.some((row) => row.some((c) => c?.kind === "virus"))
@@ -701,17 +711,17 @@ function puzzle(v: Variant): GameDef {
               ? rivalHeight === 9
               : clears > 0)
         ) {
-          ctx.finish(true);
+          ctx.finish(ctx.progress >= ctx.goal);
           return;
         }
-        if (special) {
+        if (special && ctx.progress >= ctx.goal) {
           if (v.rowShift && (dig ? !grid.some((row) => row.some((a) => a?.kind === "junk")) : rowsCleared >= 40)) {
-            ctx.finish(true);
+            ctx.finish(ctx.progress >= ctx.goal);
             return;
           }
           if (v.linked && !grid.some((row) => row.some((a) => a?.kind === "virus"))) {
             if (++patient > 3) {
-              ctx.finish(true);
+              ctx.finish(ctx.progress >= ctx.goal);
               return;
             }
             for (const row of grid) row.fill(null);
@@ -727,7 +737,7 @@ function puzzle(v: Variant): GameDef {
           }
           if (v.id === "gemas" && rivalHeight >= 9) {
             if (++enemy > 3) {
-              ctx.finish(true);
+              ctx.finish(ctx.progress >= ctx.goal);
               return;
             }
             for (const row of rival) row.fill(null);
@@ -737,8 +747,7 @@ function puzzle(v: Variant): GameDef {
           }
         }
         if (!pid || (charged && pid % 2 === 0 && ctx.progress < ctx.goal)) {
-          rd = ctx.round(2);
-          charged = false;
+          load();
         }
         swapped = false;
         spin = false;
@@ -748,14 +757,16 @@ function puzzle(v: Variant): GameDef {
       v.seed?.(grid, ctx);
       if (v.id === "bloques")
         for (let i = 0; i <= rank; i++)
-          for (let x = 0; x < C; x++) if ((x + 2 * i) % C > 1) grid[R - 1 - i][x] = { k: (i + x) % v.colors.length };
+          for (let x = 0; x < C; x++)
+            if ((x + 2 * i + level - 1) % C > 1) grid[R - 1 - i][x] = { k: (i + x) % v.colors.length };
       if (v.id === "columnas")
         for (let x = 0; x < C; x++)
-          for (let i = 0; i < 1 + ((x * 3 + rank) % (rank + 2)); i++)
+          for (let i = 0; i < 1 + ((x * ((level % 3) + 1) + level) % (rank + 2)); i++)
             grid[R - i - 1][x] = { kind: "gem", k: (x * 2 + i) % 5 };
       if (v.id === "gemas")
         for (let i = 0; i <= rank; i++)
-          for (let x = 0; x < C; x++) grid[R - i - 1][x] = { kind: "gem", k: (i + Math.floor(x / 2)) % 4 };
+          for (let x = 0; x < C; x++)
+            grid[R - i - 1][x] = { kind: "gem", k: (i + Math.floor((x + (level % 3)) / ((level % 2) + 1))) % 4 };
       function sweep() {
         pending = false;
         if (v.id === "gemas") {
@@ -1065,10 +1076,39 @@ function puzzle(v: Variant): GameDef {
         return best;
       };
 
+      function release(i: number) {
+        if (ctx.over || charged || ctx.t - called < 0.45 || !piece || phase !== "place") return;
+        rail = i;
+        charged = rd.options[i] === rd.target;
+        ctx.answer(charged, port(i), 782, rd.target);
+        if (charged) {
+          if (dig) {
+            let row = R - 1;
+            while (row >= 0 && !grid[row].some((a) => a?.kind === "junk")) row--;
+            if (row >= 0) {
+              grid[row].fill(null);
+              settle(v, grid);
+              ctx.fx.burst(360, BY + row * cs, "#ffc859", 30);
+            }
+          }
+          if (piece) {
+            const lane = rail - 1;
+            for (let x = 0; x < 2; x++) if (lane) move(lane);
+          }
+          ctx.fx.burst(port(i), 782, "#47ffda", 35 + ctx.combo * 3);
+          slow = 3;
+          score += 100;
+        } else {
+          ctx.fx.burst(port(i), 782, "#ff5119", 58);
+          if (!ctx.over) load();
+        }
+      }
+      const launch = () => (charged ? turn() : release(rail));
       spawn();
       return {
         update(dt) {
           if (ctx.over) return;
+          if (!charged) return;
           if (reverseFor > 0) reverseFor = Math.max(0, reverseFor - dt);
           jam -= dt;
           slow -= dt;
@@ -1076,7 +1116,7 @@ function puzzle(v: Variant): GameDef {
             roundTime -= dt;
             if (roundTime <= 0) {
               if (special) {
-                ctx.finish(score >= 2000);
+                ctx.finish(score >= 2000 && ctx.progress >= ctx.goal);
                 return;
               }
               roundTime = 120;
@@ -1275,52 +1315,19 @@ function puzzle(v: Variant): GameDef {
           if (v.rowShift && pid >= ctx.goal * 2 && !clears)
             txt(g, "¡una fila!", 95, 430, { size: 22, color: "#fff", stroke: "#112245", sw: 4 });
           if (v.id === "columnas") txt(g, "↺", 92, 447, { size: 58, color: "#fff", stroke: "#122341", sw: 5 });
-          if (!charged && phase === "place")
-            for (let i = 0; i < 2; i++) {
+          if (!charged && phase === "place") {
+            for (let i = 0; i < 3; i++) {
               const w = rd.options[i],
                 x = port(i);
-              card(g, x - 73, 547, 146, 145, {
-                fill: "#fff",
-                fill2: "#9ef5ef",
-                r: 36,
-                glow: ctx.hintOn && w === rd.target ? "#ffb11b" : undefined,
-              });
-              ctx.item(g, w, rd.mode, x, 615, 79);
+              card(g, x - 68, 715, 136, 134, { fill: i === rail ? "#ffe6a1" : "#447194", fill2: "#102039", r: 30 });
+              ctx.item(g, w, w.emoji ? "w2p" : "w2e", x, 782, 95, { hl: +(ctx.hintOn && w === rd.target) });
+              if (i === rail) txt(g, "▼", x, 707, { size: 28, color: "#ffee87", stroke: "#092034", sw: 6 });
             }
-          const objective = special
-            ? v.rowShift
-              ? dig
-                ? "excava ↓"
-                : rowsCleared + " / 40"
-              : v.linked
-                ? "sala " + patient + " / 3"
-                : v.id === "gemas"
-                  ? "VS " + enemy + " / 3"
-                  : Math.ceil(roundTime) + " s   " + score + " / 2000"
-            : charged
-              ? "energía"
-              : "extra";
-          txt(g, objective, 360, 733, {
-            size: 21,
-            color: "#fff",
-            stroke: "#122341",
-            sw: 5,
-          });
-          if (phase === "place") {
-            for (let i = 0; i < 4; i++) {
-              const x = 90 + 180 * i;
-              card(g, x - 79, 776, 158, 158, {
-                fill: i === 3 ? "#da7733" : "#255978",
-                fill2: "#101e3d",
-                r: 25,
-                border: "#80e4f8",
-              });
-              txt(g, inverted && i === 3 ? "▲" : jam > 0 && i === 1 ? String(Math.ceil(jam)) : controls[i], x, 853, {
-                size: 57,
-                color: "#fff",
-              });
-            }
-          }
+          } else
+            txt(g, jam > 0 ? "↻  " + Math.ceil(jam) : inverted ? "↑" : "↻   ↓", 360, 773, {
+              size: 38,
+              color: "#66ffe3",
+            });
         },
         down(p) {
           if (ctx.over) return;
@@ -1333,6 +1340,10 @@ function puzzle(v: Variant): GameDef {
             challenge();
             return;
           }
+          if (!charged) {
+            if (p.y >= 710 && p.y <= 858) for (let i = 0; i < 3; i++) if (Math.abs(p.x - port(i)) <= 70) release(i);
+            return;
+          }
           if (v.id === "columnas" && p.x < 160 && p.y >= 380 && p.y < 510) {
             for (let j = 1; j < piece.cells.length; j++) turn();
             return;
@@ -1341,34 +1352,7 @@ function puzzle(v: Variant): GameDef {
             swap();
             return;
           }
-          if (!charged && p.y > 535 && p.y < 706 && Math.abs(p.x - 360) > 187) {
-            const i = p.x < 360 ? 0 : 1;
-            charged = rd.options[i] === rd.target;
-            ctx.answer(charged, port(i), 615, rd.target);
-            if (charged) {
-              if (dig) {
-                let row = R - 1;
-                while (row >= 0 && !grid[row].some((a) => a?.kind === "junk")) row--;
-                if (row >= 0) {
-                  grid[row].fill(null);
-                  settle(v, grid);
-                  ctx.fx.burst(360, BY + row * cs, "#ffc859", 30);
-                }
-              }
-              slow = 3;
-              score += 100;
-            }
-            return;
-          }
           if (phase === "place" && !dropping) {
-            if (p.y >= 765) {
-              const index = Math.min(3, Math.floor(p.x / 180));
-              if (index === 0) move(-1);
-              else if (index === 1) turn();
-              else if (index === 2) move(1);
-              else hardDrop();
-              return;
-            }
             startX = p.x;
             dragged = false;
           }
@@ -1391,20 +1375,35 @@ function puzzle(v: Variant): GameDef {
           dragged = false;
         },
         dir(d) {
-          if (d === "left") move(-1);
+          if (!charged) {
+            if (d === "left" || d === "right") rail = Math.max(0, Math.min(2, rail + (d === "left" ? -1 : 1)));
+            else release(rail);
+            return;
+          }
+          if (d === "up") turn();
+          else if (d === "left") move(-1);
           else if (d === "right") move(1);
           else if (d === "down") hardDrop();
         },
-        act: turn,
+        act: launch,
         dbg: () => ({
           phase,
           target: rd.target.es,
+          pid,
+          charged,
+          rail,
+          age: ctx.t - called,
+          jam,
+          dropping,
+          rivalHeight,
+          clears,
+          plan: () => (piece ? bestMove() : null),
           piece: piece && { c: piece.c, r: piece.r },
           filled: grid.flat().filter(Boolean).length,
         }),
         solve() {
           if (piece && !dropping && !charged && ctx.progress < ctx.goal)
-            return { x: port(rd.options.indexOf(rd.target)), y: 615 };
+            return ctx.t - called >= 4 ? { x: port(rd.options.indexOf(rd.target)), y: 782 } : undefined;
           if (phase === "place" && piece && !dropping) {
             if (jam > 0) return;
             const m = bestMove();
