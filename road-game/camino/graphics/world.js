@@ -269,7 +269,7 @@ function build(){
    const goal=g.goal()
    for(const p of g.pickups)if(!p.taken)items.push({x:lane(p),d:p.z-z,y:p.h,k:p.art,art:p.art==='buoyShard'?'shard':p.art})
    const permanent=['house','castle','gate','city','wave','neighbor','linen','redDye','blueDye','bridge','tree','well','fire','tower','duck','pool','nest','king','guard','flag','fountain','door','apprentice','lock']
-   for(let n=s.n;n<=s.n+1;n++)for(const b of g.courseWords[n]?.[3]||[]){
+   for(let n=s.n;n<=s.n;n++)for(const b of g.courseWords[n]?.[3]||[]){
     if(s.level===0&&s.n===0&&n===1)continue
     const d=n*28+b.z-z
     if(d>36||d< -3.8)continue
@@ -286,7 +286,7 @@ function build(){
     for(let i=0;i<5;i++)for(const side of [-1,1])box(0xffecaa,-1.4+.29*i+side*.18,.055,a+8-1.42*i,.46,.06,.11,0,-side*.55)
    }
    s.marker=null
-   if(goal){
+   if(goal&&s.trace){
     const d=s.n*28+goal.z-z
     const [x,y]=project(goal.x,.08,-d)
     s.marker={x,y}
@@ -323,7 +323,7 @@ function build(){
   for(const o of items){
    const {x,d,k,art}=o,y=o.y||0,a=-d
    if(d<(act?-.6:-3.8)||d>36)continue
-   if(o.target)mesh('c',o.objective?0x46ffba:0xc83b3a,x,.038,a,1.56,.046,1.56)
+   if(o.target)mesh('c',0xffde93,x,.038,a,1.56,.046,1.56)
    shadow(x,a,k==='coin'?.52:1.43,.72)
    if(k==='coin'||k==='shore'){coin(x,y,a,t);continue}
    if(!act&&(k==='redDye'||k==='blueDye'||k==='yellowDye')){
@@ -443,7 +443,7 @@ function build(){
     }
    }else if(!act&&(k==='house'||k==='castle')){
     const fort=k==='castle',wall=fort?0xa099ab:0xf6bf79,tile=fort?0x254cc5:0xde291a
-    const opening=o.move!=='miss'?Math.max(0,Math.min(1,(4-d)/2)):0
+    const opening=Math.max(0,Math.min(1,(4-d)/2))
     const fade=Math.min(1,Math.max(.01,(d+3.8)/2.4))
     for(const sign of [-1,1]){
      const col=x+sign*1.04
@@ -460,7 +460,7 @@ function build(){
     if(d>-.65){
      box(wall,x,2.32,a,2.5,.51,1.14)
      if(!fort)mesh('p',tile,x,3.02,a,3.96,1.16,2.34,0,.3)
-     box(o.objective?0x39ffb6:0xb63032,x,2.33,a+.61,.44,.44,.12,0,0,.785)
+     box(0xffde93,x,2.33,a+.61,.44,.44,.12,0,0,.785)
     }
    }else if(k==='save')house(x,a,1.72,k==='castle'?0x245596:0xce3722,k==='castle')
    else if(k==='wood'||k==='crate'||k==='iron'||k==='bank'||k==='bounce'){
@@ -601,19 +601,13 @@ function build(){
    c.restore()
   }
   flush(c)
-  for(const o of items){
-   if(!o.target||o.d<1.3||o.d>25||!['house','castle'].includes(o.k))continue
-   const [x,y]=project(o.x,3.9,-o.d),xx=Math.max(42,Math.min(w-42,x+Math.sign(o.x)*15))
-   tools.box(xx-39,Math.max(4,y-29),78,24,o.objective?'#075343':'#612339',9)
-   tools.text(o.k==='house'?'casa':'castillo',xx,Math.max(4,y-29)+17,14,'#ffffff')
-  }
   if(!act&&!s.level&&s.fx>0&&s.effect==='ring'){
    const [cx,cy]=project(-1.5,1.52,z-660)
    c.save();c.strokeStyle='#ffed8c';c.lineWidth=3;c.globalAlpha=s.fx/1.5
    for(let i=0;i<3;i++){c.beginPath();c.arc(cx,cy,(1.5-s.fx)*100+i*17,0,Math.PI*2);c.stroke()}
    c.restore()
   }
-  if(!act&&g.goal()&&!s.well){
+  if(!act&&s.trace&&g.goal()&&!s.well){
    const b=g.goal(),ahead=s.n*28+b.z-z
    if(ahead>2&&ahead<24&&!['redDye','blueDye','linen','house','castle'].includes(b.art)){
     const [x,y]=project(b.x,(b.height||0)+2.26,-ahead)
@@ -644,6 +638,7 @@ function build(){
   }
   const kOccludes=k=>k==="spin"||k==="wood"
   for(const o of sheets){
+   if(!s.trace)continue
    const [x,y]=project(o.x,o.top||2.66,-o.d)
    const red=o.label==='rojo',yellow=o.label==='amarillo',width=yellow?78:red?54:48
    tools.box(x-width/2,y-20,width,21,yellow?'#ffda32':red?'#cd0022':'#0647b9',6)

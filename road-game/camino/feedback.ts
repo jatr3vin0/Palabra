@@ -743,13 +743,14 @@ const game40Calls=[["Resuelve el dilema. Toma la hoja sellada", "Envíala con la
  ["Recoge el mensaje", "Pon el sello", "Entrega al rey", "Cruza la puerta a pie", "Aterriza en el amanecer"]]
 export function pathCall(g:any,side:boolean,id:number){
  const b=g.goal(),s=g.s
+ if(!s.trace&&b&&g.task()[3].some((p:any)=>side?['other','wrong','falseBlock'].includes(p[3]):p.move==='miss'&&p.z===b.z)){
+  const move=side?b[3]:b.move
+  return g.task()[0]+' · '+(['jump','bounce','bump','echo'].includes(move)?'Salta': ['walk','land','door','dip','touch','dash','catch'].includes(move)?'Avanza':'Acción')
+ }
  if(id===19&&s.arena)return s.arena<2?['Fuego · Ve a la izquierda','Onda · Salta','Alas · Mantén Acción'][s.counters]:'Salta sobre el sello · '+['Derecha','Izquierda','Centro'][s.counters]
  if(!b){
   if(id===0&&s.n===0)return 'Corre a los tejados ↑'
-  const next=g.courseWords?.[s.n+1]
-  if(!next)return 'Avanza hasta la meta'
-  const step=next[3].find((v:any)=>v.move!=='miss')
-  return 'Sigue · '+next[0]+(step?.x<-.7?' ←':step?.x>.7?' →':' ↑')
+  return 'Avanza'
  }
  if(id===8&&s.belt)return Math.abs(s.belt-27)<1.55?'¡Ahora! · Acción':s.belt<27?'Espera la zona amarilla':'Se pasó la vasija'
  if(side&&[6,9,10,13].includes(id)&&b[3]==='clock'&&Math.abs(s.x-b[0])<1.23&&Math.abs(s.y-b[1])<1.1)return s.clock%2<=1?'¡Ahora! · Acción':'Espera la señal'

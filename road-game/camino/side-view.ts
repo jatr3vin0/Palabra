@@ -679,7 +679,7 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
  for(const [x,y,k,m] of [...alternatives,goal()]){
   if(s.garden&&s.loop&&m==='loop')continue
   const u=['wrong','falseBlock','other'].includes(m)?x:gx;
-  oval(X(u),Y(y),size*.86,size*.16,['wrong','falseBlock','other'].includes(m)?'#d81b42cc':'#fff2aeac');if(m==='board'){
+  oval(X(u),Y(y),size*.86,size*.16,'#fff2aeac');if(m==='board'){
     if(!s.boat){paint(u+2.6*(1-g.tide()),y-.75,k,1.2);oval(X(u),Y(y+1.35),size*.2,size*.2,g.tide()>=.08?'#5bf482':clay)}
   }else {
    const lift=m==='bump'||m==='falseBlock'?1.71:0
@@ -689,6 +689,7 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
    const offset=s.level===2&&Math.abs(u-s.x)<.73&&Math.abs(floor-s.y)<1&&['arrowKey','squareKey','milk','egg','salt','leaves','relic','bread','soup','orange','wheat'].includes(k)?1.69:!lift&&!riding&&Math.abs(u-s.x)<.63&&Math.abs(floor-s.y)<.9&&['leaves','bread','coin','chain','seed','dust','key','apple'].includes(k)?1.74:0
    at(X(u),Y(floor+lift+offset),riding?size*.02:scale,()=>draw(k,t))
   }
+  if(!s.trace&&alternatives.length)continue
   if(s.tombs&&['squareKey','arrowKey'].includes(k)){box(X(u)-34,Y(y+2.1)-14,68,21,shade,5);text(k==='arrowKey'?'flecha':'cuadrada',X(u),Y(y+2.1),13,cream);continue}
   const symbol=s.maul&&['waveJump','bossLatch','bounce'].includes(m)?'↑':s.maul&&m==='retreat'?'←':s.maul&&m==='harvest'?'●':['wrong','falseBlock','other'].includes(m)?'×':m==='echo'?'↑↑':m==='dash'||m==='wait'?'●':m==='wrong'||!['land','jump','catch','bounce','walk','push','paint','smash','attract','bump','falseBlock'].includes(m)?'↓':m==='push'?(arg!<tx?'←':'→'):'↑';
   text(symbol,X(u),Y(y+(m==='bump'||m==='falseBlock'?3.5:2.3)+.13*Math.sin(t*6)),size*.76,s.climb?cream:shade)
@@ -708,9 +709,9 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
  if(s.charge)box(X(s.x-1),Y(s.y+2),size*2*Math.min(1,s.charge/(arg??.38)),6,yellow);
  world('flush',c,true)
  const dx=op==='toss'?arg!:gx;
- if(Math.abs(dx-s.x)<2&&Math.abs(ty-s.y)>1.2)text(ty>s.y?'↑':'↓',X(s.x),Y(s.y+2.3),27,cream);
+ if((s.trace||!alternatives.length)&&Math.abs(dx-s.x)<2&&Math.abs(ty-s.y)>1.2)text(ty>s.y?'↑':'↓',X(s.x),Y(s.y+2.3),27,cream);
  const px=X(gx),py=Y(aim)
- if(!s.belt&&(px<8||px>W-8||py<size||py>H-5)){
+ if((s.trace||!alternatives.length)&&!s.belt&&(px<8||px>W-8||py<size||py>H-5)){
   const dir=Math.atan2(py-H*.5,px-W*.5)
   const edgeX=clamp(px,24,W-24),edgeY=clamp(py,H*.18,H*.82)
   oval(edgeX,edgeY,20,20,'#102636ed')

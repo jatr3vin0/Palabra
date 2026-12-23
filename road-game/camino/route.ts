@@ -1,6 +1,6 @@
 import {pathHeartPrize} from './heart-prizes.ts'
 import {impression,type Echo} from './effects.ts'
-import {equipment,resolveHeartHit,wrongAnswer,tickGear,settleCoins,useHint,type ArmorInput} from './armor.ts';
+import {limitHearts,equipment,resolveHeartHit,wrongAnswer,tickGear,settleCoins,useHint,type ArmorInput} from './armor.ts';
 export type Move='pushEnd'|'small'|'eitherRail'|'green'|'dash'|'duck'|'heal'|'slam'|'toss'|'surface'|'dive'|'miss'|'touch'|'wide'|'door'|'jump'|'press'|'dip'|'smash'|'deliver'|'shield';
 export type Beat={z:number,x:number,art:string,move:Move,after:string,height:number};
 export type Course={id:number,name:string,start:string,world:string,sections:string[],words:[string,string,string,Beat[]][],extras:[number,number,number,string,number?][]};
@@ -22,6 +22,7 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
  const s={engaged:false,stopReason:'',echoes:[] as Echo[],wave:0,crossing:course.id===38,ferry:false,flowers:course.id===37,woods:course.id===35,ravine:course.id===34,snare:0,meadow:course.id===29,escaped:false,saltRoad:course.id===27,pushing:false,mine:course.id===26,racing:false,elapsed:0,hoist:0,tiny:false,high:false,fair:course.id===23,fog:course.id===20,front:false,valley:course.id===19,arena:0,counters:0,tested:false,crossed:false,guardian:false,lions:course.id===17,timeTrial:false,level:course.id,seed,wall,cart:false,quiet:0,...equipment(armor),maze,practice:false,cloak:0,light:0,held:0,hit:0,slamTime:0,sprint:0,hunt:0,inPocket:false,wet,dive:0,drained:false,drift:0,fast:0,ice:false,boat:false,trail:0,shot:0,aim:0,mount:false,x:0,z:0,vx:0,y:0,v:0,clock:0,n:0,phase:0,jumps:0,slam:false,brake:0,buffer:0,grace:0,delay:0,coins:0,
   shards:0,deaths:0,done:false,carry:'',effect:'',fx:0,slow:0,mask:0,loft:0,hop:0,awarded:0,pickedCoins:0,secret:0,workshop:false,well:false,planks:0,
   recall:false,notice:'',note:0,reported:[] as (boolean|null)[],footprints:[] as number[][]};
+ limitHearts(s,send)
  const raftX=(i:number,d:number)=>Math.sin(s.clock*1.56+i+(i>=10&&i<15&&d>=3?Math.PI:0))*1.78;
  const petal=()=>.5+.5*Math.sin(s.clock*2+s.n);
  const rain=()=>.5+.5*Math.cos(s.clock*1.63);
@@ -31,7 +32,7 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
  const paw=(p:{z:number,side:number})=>Math.sin(s.enemyTime*2.26+p.side*1.86+p.z*.38+seed*.05);
  const pickups=course.extras.map(([i,d,x,art,h])=>({z:i*length+d,x,art,h:h??0,taken:false}));
  for(let i=0;i<course.words.length;i++){
-  const right=course.words[i][3][0].x,sign=(Math.imul(i+seed,2654435761)>>>8)&1?1:-1;
+  const right=0,sign=(Math.imul(i+seed,2654435761)>>>8)&1?1:-1;
   for(let j=0;j<4;j++)pickups.push({z:i*length+1.1+j*1.5,x:sign*(3-j)*.46+right*j/3,art:'coin',h:.35,taken:false});
  }
  const total=pickups.filter(p=>p.art==='coin').length;
@@ -43,7 +44,7 @@ export function run(course:Course,seed:number,send:Event,armor:ArmorInput={}){
  function reveal(){report(null);send('speak',task()[1])}
  function flash(note:string){s.note=1.6;s.notice=note}
  function collect(n:number){
-  if(Math.floor((s.coins+n)/30)>Math.floor(s.coins/30)){s.lives++;flash('30 monedas · Una vida más')}
+  if(Math.floor((s.coins+n)/30)>Math.floor(s.coins/30)){const full=s.lives===5;s.lives++;if(!full)flash('30 monedas · Una vida más')}
   s.coins+=n;send('coin')
  }
  function gem(){if(s.shards>=3){s.coins+=5;return}s.shards++;flash('Fragmento de luz  '+s.shards+' / 3');send('gem')}
