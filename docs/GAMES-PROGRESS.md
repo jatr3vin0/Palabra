@@ -1,6 +1,6 @@
 # Games-final rebuild
 
-In order by type. Only entries marked complete have passed their release checks. Next game is Laberinto. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
+In order by type. Only entries marked complete have passed their release checks. Next game is Excava. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
 
 ## Runners
 
@@ -235,3 +235,10 @@ The expanded contract also passed 740/740 cases for the first ten games.
 - Hook. Hunt the hunters with a spoken pulse that races down corridors, harvesting dots and turning the gears into prey.
 - Taps leave preview immediately. Cards draw over gears. Five different tunnel networks and palettes change the escape routes. Chains widen the pulse, the last word on each board launches the widest sweep and a miss gives a brief escape window.
 - Replayed 1/5/10 by picture, triggered pulses, steered and collected the next words. Contracts 70/70, WebKit taps and phone 10/10 each with first pickup damage checks, listening 20/20. Reviewed 40 captures.
+
+### Laberinto · complete
+
+- Plays 1/5/10. A correct tap can wait and then run into danger, streaks obscure the route and the same dark rooms are cluttered with tiny unexplained icons.
+- Hook. Steal a path through three guarded vaults by using each spoken seal to blast a shortcut and dash through the patrol.
+- Correct picks stun patrols and drain floodwater. Completed seals cut a dash lane straight to the patrol above. Five districts change the walls, chests, guards and final crystal routes. Moved streaks off the board, cleared clutter, marked and enabled taps on the next beacon.
+- Replayed 1/5/10 by picture and reached the flood vault at 1. Removed a stale timer caught on the first build. Three consecutive 70/70 contracts. WebKit taps and phone 10/10 each, listening 20/20. Reviewed 40 captures.
