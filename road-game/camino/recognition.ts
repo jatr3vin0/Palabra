@@ -2,6 +2,12 @@ import {pictureSets} from './pictures.ts'
 import {wrongAnswer} from './armor.ts'
 import {ink} from './art.ts'
 
+// Gestures use screen coordinates. A different gesture is a committed answer.
+export const handSigns:Record<string,string>={
+ 'mira':'up','dobla':'left','espera':'hold','toca':'tap','sigue':'right','cruza':'right',
+ 'arriba':'up','abajo':'down','izquierda':'left','derecha':'right','saltar':'up','subir':'up','bajar':'down'
+}
+const motions:Record<string,string>={up:'↑',down:'↓',left:'←',right:'→',hold:'✋',tap:'☝️'}
 type StudyWord={es:string,en:string,pictures:string[]}
 export function studyDeck(course:any,gloss:Record<string,string>){
  const tasks=course.words??course.sections.flatMap((s:any)=>s.words)
@@ -50,10 +56,15 @@ export function recognition(game:any,deck:StudyWord[],emit:(k:string,v?:any)=>vo
   learned.add(queue.shift()!.index)
   deal()
  }
+ function gesture(direction:string){
+  if(!pending()||queue[0].teach||!handSigns[current().es])return
+  const right=handSigns[current().es]===direction
+  answer(faces.findIndex(x=>(x===current().pictures[0])===right))
+ }
  function hint(){if(!shown&&!queue[0].teach&&s.hints>0){s.hints--;shown=true}}
- return {pending,answer,hint,view(){
+ return {pending,answer,gesture,hint,view(){
   const w=current()
-  return {word:w.es,teaching:queue[0].teach,meaning:shown||queue[0].teach?w.en:'',faces,
+  return {word:w.es,gesture:handSigns[w.es],teaching:queue[0].teach,meaning:shown||queue[0].teach?w.en:'',faces,
    reveal:shown?faces.indexOf(w.pictures[0]):-1,lives:s.lives,hints:s.hints}
  }}
 }
@@ -104,8 +115,32 @@ export function studyScreen(model:ReturnType<typeof recognition>,say:(word:strin
    }
    b.append(c);row.append(b)
   }
+  if(v.gesture){
+   const sign=motions[v.gesture]
+   if(v.teaching)caption.textContent=v.meaning+' · '+sign+' · Continue'
+   else{
+    const pad=button('↔   ↕   ☝️   ✋',()=>{})
+    pad.style.cssText+=';width:94%;height:min(27dvh,148px);font-size:26px;touch-action:none'
+    let p:{x:number,y:number,t:number,id:number}|undefined
+    function act(m:string){model.gesture(m);paint()}
+    pad.onpointerdown=e=>{pad.setPointerCapture(e.pointerId);p={x:e.clientX,y:e.clientY,t:e.timeStamp,id:e.pointerId}}
+    pad.onpointerup=e=>{
+     if(!p||p.id!==e.pointerId)return
+     const x=e.clientX-p.x,y=e.clientY-p.y
+     act(Math.max(Math.abs(x),Math.abs(y))<22?(e.timeStamp-p.t>=500?'hold':'tap'):Math.abs(x)>Math.abs(y)?(x>0?'right':'left'):(y>0?'down':'up'))
+     p=undefined
+    }
+    pad.onkeydown=e=>{
+     const dir=({ArrowUp:'up',ArrowDown:'down',ArrowLeft:'left',ArrowRight:'right',Enter:'tap',Space:'hold'} as Record<string,string>)[e.code]
+     if(dir&&!e.repeat){e.preventDefault();act(dir)}
+    }
+    row.replaceChildren(pad)
+    caption.textContent=v.reveal>=0?sign+' · '+v.meaning:'Swipe, tap or hold (½ s)'
+   }
+  }
   panel.replaceChildren(top,row,caption)
   if(!panel.open){document.body.append(panel);panel.showModal()}
+  if(v.gesture&&!v.teaching)row.querySelector('button')?.focus()
   say(v.word)
  }
  return {hide,blocking(){

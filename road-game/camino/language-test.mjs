@@ -7,7 +7,7 @@ import {entries} from './courses.ts'
 import {platform} from './side.ts'
 import {run} from './route.ts'
 import {stages,journeyGuide} from './stages.ts'
-import {recognition,studyDeck} from './recognition.ts'
+import {recognition,studyDeck,handSigns} from './recognition.ts'
 const gloss=Object.fromEntries(JSON.parse(readFileSync('../data/words-1000.json')).map(w=>[w.es,w.en]))
 const clips=JSON.parse(readFileSync('journeys/controls.json'))
 function rng(seed){
@@ -38,13 +38,18 @@ for(const a of entries){
        playInputs(stages[a.id](g.s,emit,()=>{cleared=true}),clips[a.id])
       }
       while(quiz.pending()){
-       const {word,faces,teaching,reveal}=quiz.view()
+       const {word,faces,teaching,reveal,gesture}=quiz.view()
        if(teaching)introduced.add(word)
        else {assert(introduced.has(word));tested.add(word)}
        const pick=teaching?0:reveal>=0?reveal:known?faces.indexOf(dictionary.get(word)):Math.floor(guess()*faces.length)
        assert(pick>=0)
-       const correct=faces[pick]===dictionary.get(word),before=g.s.lives
-       quiz.answer(pick)
+       const before=g.s.lives
+       let correct=faces[pick]===dictionary.get(word)
+       if(!teaching&&gesture){
+        const move=known||reveal>=0?handSigns[word]:['up','down','left','right','tap','hold'][Math.floor(guess()*6)]
+        correct=move===handSigns[word]
+        quiz.gesture(move)
+       }else quiz.answer(pick)
        assert.equal(g.s.lives,before-Number(!correct))
       }
       if(g.s.done)return
@@ -59,8 +64,10 @@ for(const a of entries){
   g.s.engaged=true
   g.reveal()
   playInputs(g,frames)
+  // Finish walking after the final interaction if the live clock differs by a few ticks.
+  if(!g.s.done&&solved.size===deck.length)playInputs(g,[[240,a.words?0:1,false]])
   if(g.s.done&&g.s.lives===0)return false
-  assert(g.s.done&&cleared&&solved.size===deck.length&&tested.size===deck.length,JSON.stringify([a.id+1,g.s.n,cleared,solved.size,tested.size,g.s.lives]))
+  assert(g.s.done&&cleared&&solved.size===deck.length&&tested.size===deck.length,JSON.stringify([a.id+1,g.s.n,cleared,solved.size,tested.size,g.s.lives,g.s.z,g.s.x,g.s.stopReason,g.s.phase,g.s.arena,g.s.deaths]))
   return true
  }
  const wins=known=>Array.from({length:10},(_,i)=>play(i,known)).filter(Boolean).length
