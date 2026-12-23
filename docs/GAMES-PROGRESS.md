@@ -1,6 +1,6 @@
 # Games-final rebuild
 
-In order by type. Only entries marked complete have passed their release checks. Next game is Zona. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
+In order by type. Only entries marked complete have passed their release checks. Next game is Invasores. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
 
 ## Runners
 
@@ -38,3 +38,12 @@ In order by type. Only entries marked complete have passed their release checks.
 - Hook. Chain springboard landings to surf a crest through reefs toward the waterfall.
 - Each right jump launches a shielded wave. Steer for pearls and jump over reefs. Misses break the chain and return to shore. Levels add rocks, switchbacks, paired hazards and whirlpools. One count tracks the waterfall finish.
 - Caught both pearls at 1/5/10 from screenshots. The old test stood still on the wave and died. All strategies now steer for visible pearls. Contracts 28/28 three times, WebKit taps and phone both 10/10, listening 20/20. Reviewed 40 captures.
+
+## Shooters
+
+### Zona · complete
+
+- Plays 1/5/10. A tap on a direction barely shifted the jet. Tiny signs slipped behind the HUD. Shooting a bridge did little to change the next dogfight.
+- Hook. Punch through a coded bridge to recruit its escorts, then bank the squadron through enemy formations and break a river blockade.
+- One press lines up with a tower. Each hit recruits a firing wing up to triple fire. Mistakes strip the formation. V flights, crossing attacks, heavier cores and aimed fire escalate across sectors. Icons replace signs. Automatic fire stops at bridges and cores. Early bombs queue until the core opens.
+- Cleared the first blockade by picture at 1/5/10. The readiness light had been bound before the button existed. Added a real-button WebKit check, 3/3. Contract 34/34, listening 20/20, WebKit taps and phone both 10/10. Reviewed 40 captures. Six clip gaps including repeats. The existing ¡Ahora! cue is on the missing list.
