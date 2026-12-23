@@ -1,7 +1,7 @@
 import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
-import { guided } from "./coach";
+import { effect, guided } from "./coach";
 
 import { T } from "../spoken";
 import type { GameCtx, GameDef, Pt, Dir, Round } from "../engine";
@@ -283,9 +283,10 @@ export function lagoon(c: GameCtx, radio = false) {
   function hit() {
     if (blink > 0 || retry || clear || c.over) return;
     clean = false;
-    blink = 2;
+    blink = 1.6;
     if (armor) {
       armor = false;
+      effect(c, "guard", hero.x, screenY(hero.y - 36));
       c.sfx("bad");
       return;
     }

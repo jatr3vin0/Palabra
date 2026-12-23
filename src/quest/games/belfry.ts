@@ -2,7 +2,7 @@ import { navigate } from "./listening";
 import { controls } from "./padStart";
 // CONTRACT fixed: [] swappable: [three bell faces]
 import { onSurge } from "./surge";
-import { guided } from "./coach";
+import { effect, guided } from "./coach";
 import type { GameCtx, GameDef, Round, Pt } from "../engine";
 
 import { clamp } from "../draw";
@@ -188,21 +188,27 @@ export function chime(c: GameCtx, radio = false) {
         c.fx.burst(m.x, m.y, "#ffe060", 12);
       }
   }
-  function hurt() {
-    if (immune > 0 || (call && (tapped >= 0 || read < 3.2))) return;
+  // Bullets wear down the armor bars. Ramming an enemy costs a heart at once.
+  function hurt(ram = false) {
+    if (immune > 0 || (call && (tapped >= 0 || read < 1.2))) return;
     immune = 1.68;
     c.fx.burst(x, y, "#ff745d", 10);
-    if (shield) {
+    if (shield && !ram) {
       shield--;
+      effect(c, "guard", x, y);
+      c.sfx("bad");
       return;
     }
     wings = 0;
     cool = 3;
     chain = 0;
-    if (!--armor) {
+    if (ram || !--armor) {
       armor = 3;
       c.hurt(x, y);
-    } else c.sfx("bad");
+    } else {
+      effect(c, "guard", x, y);
+      c.sfx("bad");
+    }
   }
   let call: Round | undefined;
   function tune() {
@@ -401,7 +407,7 @@ export function chime(c: GameCtx, radio = false) {
         if (sky >= 2 && m.ground)
           sparks.push({ x: m.x, y: m.y, vx: 180 * Math.cos(a + 0.42), vy: 180 * Math.sin(a + 0.42) });
       }
-      if (!m.ground && Math.hypot(m.x - x, m.y - y) < 46) hurt();
+      if (!m.ground && Math.hypot(m.x - x, m.y - y) < 46) hurt(true);
     }
     if (t >= end && stun <= 0 && (fan -= dt) <= 0) {
       fan = 1.12 - 0.024 * l;

@@ -2,7 +2,7 @@
 import { navigate } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
-import { guided } from "./coach";
+import { effect, guided } from "./coach";
 import { T } from "../spoken";
 import type { GameCtx, GameDef, Round, Pt } from "../engine";
 import { clamp } from "../draw";
@@ -124,15 +124,19 @@ export function garden(c: GameCtx, radio = false) {
     tx = clamp(p.x, 36, 684);
     ty = clamp(p.y, 749, 942);
   }
-  function hurt() {
-    if (immune > 0 || (call && (warn < 3.2 || tapped >= 0))) return;
+  // Bullets wear down the armor bars. Ramming an enemy costs a heart at once.
+  function hurt(ram = false) {
+    if (immune > 0 || (call && (warn < 1.2 || tapped >= 0))) return;
     clean = false;
-    immune = 2.4;
+    immune = 1.8;
     c.fx.burst(x, screenY(y), "#ff9073", 16);
-    if (--barrier === 0) {
+    if (ram || --barrier === 0) {
       c.hurt(x, screenY(y));
       barrier = 3;
-    } else c.sfx("bad");
+    } else {
+      effect(c, "guard", x, screenY(y));
+      c.sfx("bad");
+    }
   }
   function crawl() {
     for (const a of chains) {
@@ -407,7 +411,7 @@ export function garden(c: GameCtx, radio = false) {
         }
       }
     }
-    for (const a of chains) for (const h of a.body) if (Math.hypot(col(h) - x, row(h) - y) < 41) hurt();
+    for (const a of chains) for (const h of a.body) if (Math.hypot(col(h) - x, row(h) - y) < 41) hurt(true);
     retain(shots, (s) => s.y > 180);
     retain(spiders, (s) => s.x > -50 && s.x < 770);
     retain(chains, (a) => a.body.length > 0);

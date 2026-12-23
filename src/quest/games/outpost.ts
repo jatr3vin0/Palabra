@@ -105,7 +105,8 @@ export function outpost(c: GameCtx, radio = false) {
   // still cost firing time, but only destroyed drones consume the charge.
   const quota = () => Math.ceil((wave * c.goal) / 2);
   let charge = 0,
-    docking = false;
+    docking = false,
+    marchAt = 0;
   function repair(dt: number) {
     if (!radio || charge || c.progress >= quota()) return;
     if (!call) {
@@ -115,6 +116,7 @@ export function outpost(c: GameCtx, radio = false) {
       c.setPrompt({ say: call.target.es, es: call.target.es });
       replay();
       docking = false;
+      marchAt = clock + 3;
       down = false;
       queuedShot = false;
       stepping = 0;
@@ -271,8 +273,12 @@ export function outpost(c: GameCtx, radio = false) {
     stepping = key ? stepping + dt : 0;
     if (key && !call && stepping > 0.095) aim = clamp(aim + dt * 590 * key, 32, 688);
     x += clamp(aim - x, -dt * 995, dt * 995);
-    if (call) return;
-    if (down || c.held("up") || (queuedShot && !call && !heat && !bolt)) shoot();
+    // The raiders wait while the player reads, then march and shoot at half speed.
+    if (call) {
+      if (clock < marchAt) return;
+      dt *= 0.5;
+    }
+    if (!call && (down || c.held("up") || (queuedShot && !heat && !bolt))) shoot();
     if (clock > 4) bounty += dt * 125;
     if (bounty > 815) bounty = -250;
     tempo += dt;
@@ -304,7 +310,7 @@ export function outpost(c: GameCtx, radio = false) {
       if (chip(p)) p.y = 1100;
       if (!shield && p.y > 861 && p.y < 920 && Math.abs(p.x - x) < 36) {
         p.y = 1100;
-        shield = 3.5;
+        shield = 2;
         c.hurt(x, 902);
         if (c.over) return;
       }

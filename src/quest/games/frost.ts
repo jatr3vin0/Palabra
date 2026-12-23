@@ -1,7 +1,7 @@
 import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
-import { guided } from "./coach";
+import { effect, guided } from "./coach";
 
 import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
 import { T } from "../spoken";
@@ -199,9 +199,10 @@ export function frost(c: GameCtx, radio = false) {
   setup();
   function damage() {
     if (blink > 0 || clear || retry || c.over) return;
-    blink = 2;
+    blink = 1.6;
     if (shield) {
       shield = false;
+      effect(c, "guard", hero.x, screenY(hero.y - 30));
       c.sfx("bad");
       return;
     }
@@ -412,11 +413,13 @@ export function frost(c: GameCtx, radio = false) {
           thaws++;
         }
       }
-      if (a.snow >= a.max || supply) continue;
-      a.x += dt * a.dir * (a.snow ? 22 : (a.angry ? 120 : 70) + level * 4 + round * 6);
+      if (a.snow >= a.max) continue;
+      // Creatures slow down while a word is up, but they still walk and still bite.
+      a.x += (supply ? 0.45 : 1) * dt * a.dir * (a.snow ? 22 : (a.angry ? 120 : 70) + level * 4 + round * 6);
       if (a.x > a.ice.right - 33) a.dir = -1;
       if (a.x < a.ice.left + 33) a.dir = 1;
-      if (!a.snow && Math.abs(hero.y - a.ice.y) < 51 && Math.abs(hero.x - a.x) < 42) damage();
+      if (!a.snow && Math.abs(hero.y - a.ice.y) < 51 && Math.abs(hero.x - a.x) < 42 && !(supply && locked >= 0)) damage();
+      if (supply) continue;
       if (a.max > 3 && a.timer > 1 && a.timer - dt <= 1 && !a.snow && radio) c.say(weather[a.attack ?? 0]);
       if (a.max > 3 && !a.snow && (a.timer -= dt) <= 0) {
         if (!a.attack) {
@@ -438,7 +441,7 @@ export function frost(c: GameCtx, radio = false) {
         c.sfx("tick");
         continue;
       }
-      if (!supply && Math.hypot(p.x - hero.x, p.y - hero.y + 32) < 31) {
+      if (!(supply && locked >= 0) && Math.hypot(p.x - hero.x, p.y - hero.y + 32) < 31) {
         p.life = 0;
         damage();
       }

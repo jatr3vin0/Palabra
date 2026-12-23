@@ -2,7 +2,7 @@
 import { navigate } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
-import { guided } from "./coach";
+import { effect, guided } from "./coach";
 import type { GameCtx, GameDef, Round, Pt } from "../engine";
 
 import { clamp } from "../draw";
@@ -132,17 +132,21 @@ export function siege(c: GameCtx, radio = false) {
     for (const a of foes) if (vulnerable(a)) a.hp -= 4;
     c.sfx("jump");
   }
-  function hurt() {
-    if (immune > 0 || (crate && (age < 3.2 || tapped >= 0))) return;
+  // Bullets wear down the armor bars. Ramming an enemy costs a heart at once.
+  function hurt(ram = false) {
+    if (immune > 0 || (crate && (age < 1.2 || tapped >= 0))) return;
     immune = 1.6;
     c.fx.burst(x, y, "#ff705f", 12);
     rank = Math.max(0, rank - 1);
-    if (!--hull) {
+    if (ram || !--hull) {
       hull = 3;
       rank = 0;
       medals.push({ kind: 2, x, y: y - 360, i: wave % 2 });
       c.hurt(x, y);
-    } else c.sfx("bad");
+    } else {
+      effect(c, "guard", x, y);
+      c.sfx("bad");
+    }
   }
   function aim(a: number, b: number, d: number) {
     const angle = Math.atan2(y - b, x - a) + d;
@@ -280,7 +284,7 @@ export function siege(c: GameCtx, radio = false) {
         aim(a.x, a.y, 0);
         if (sector >= 3 && a.ground) aim(a.x, a.y, a.x < 360 ? -0.36 : 0.36);
       }
-      if (!a.ground && Math.hypot(x - a.x, y - a.y) < 46) hurt();
+      if (!a.ground && Math.hypot(x - a.x, y - a.y) < 46) hurt(true);
     }
     if (gun <= 0) {
       gun = beam ? 0.068 : 0.16;

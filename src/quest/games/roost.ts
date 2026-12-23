@@ -1,7 +1,7 @@
 import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
-import { guided } from "./coach";
+import { effect, guided } from "./coach";
 
 import { T } from "../spoken";
 import { clamp } from "../draw";
@@ -277,17 +277,19 @@ export function roost(c: GameCtx, radio = false) {
   }
   function hit() {
     if (hero.safe > 0 || respawn > 0) return;
-    hero.safe = 2.5;
+    hero.safe = 1.6;
     hero.vy = -335;
     hero.vx *= -0.5;
     if (shield > 0) {
       shield--;
-      c.fx.burst(hero.x, hero.y, "#7cffff", 12);
+      effect(c, "guard", hero.x, hero.y);
       c.sfx("bad");
     } else {
       if (rescue) {
         rescue = 0;
-        hero.safe = 3;
+        hero.safe = 1.8;
+        effect(c, "guard", hero.x, hero.y);
+        c.sfx("bad");
         hero.vy = -445;
         return;
       }
@@ -470,7 +472,8 @@ export function roost(c: GameCtx, radio = false) {
         p.safe = 0.55;
         p.vx = -Math.sign(d || 1) * 264;
         hero.vx = -p.vx;
-        if (height < -12) hit();
+        // Meeting level or from below loses the joust. Only a hair above bounces apart.
+        if (height < 4) hit();
         else {
           hero.vy = -293;
           p.vy = 139;

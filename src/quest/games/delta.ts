@@ -1,3 +1,4 @@
+import { effect } from "./coach";
 import { onSurge } from "./surge";
 import { padStart } from "./padStart";
 import { T } from "../spoken";
@@ -105,6 +106,7 @@ export function delta(c: GameCtx, radio = false) {
     bank = 0,
     salvo = 0,
     silent = false,
+    nextRaid = 0,
     bonus = false,
     clean = true,
     span = 0;
@@ -130,6 +132,7 @@ export function delta(c: GameCtx, radio = false) {
     drones.length = sparks.length = pulses.length = 0;
     pending = false;
     askedAt = c.t;
+    nextRaid = c.t + 7;
     c.setPrompt({ say: signal.target.es, es: signal.target.es });
     c.say(signal.target.es);
     const route = paths[(level - 1 + sector + cleared) % paths.length];
@@ -267,12 +270,15 @@ export function delta(c: GameCtx, radio = false) {
         c.fx.burst(a.x, mapY(a.m), "#b9fffa", 16);
       }
   }
-  function hit() {
-    if (away || pass || signal || blink > 0 || c.over) return;
+  // Bullets are absorbed by the shield ring. Ramming a plane or a pillar costs a heart at once.
+  function hit(ram = false) {
+    if (away || pass || (signal && lock) || blink > 0 || c.over) return;
     clean = false;
-    blink = 2.6;
-    if (shield) {
+    blink = 1.5;
+    if (shield && !ram) {
       shield--;
+      effect(c, "guard", plane.x, plane.y);
+      c.sfx("bad");
       c.fx.burst(plane.x, plane.y, "#91fff7", 13);
       return;
     }
@@ -376,12 +382,12 @@ export function delta(c: GameCtx, radio = false) {
         a.shot = 1;
       }
     const wall = mapY(740);
-    if (Math.abs(wall - plane.y) < 40) {
+    if (!signal && Math.abs(wall - plane.y) < 40) {
       if (Math.abs(plane.x - 360) < 109 && !bonus) {
         bonus = true;
         score += 5;
         c.extraCoins++;
-      } else if (Math.abs(Math.abs(plane.x - 360) - 192) < 57) hit();
+      } else if (Math.abs(Math.abs(plane.x - 360) - 192) < 57) hit(true);
     }
     disrupt = Math.sign(disrupt) * Math.max(0, Math.abs(disrupt) - dt);
 
@@ -412,10 +418,15 @@ export function delta(c: GameCtx, radio = false) {
     // Shielded blockade cores only respond to a bomb. Stop the gun stream
     // on approach so it cannot appear to fire straight through the core.
     if (guard && scroll > 1930) pulses.length = 0;
-    else if (shoot <= 0 && !signal) {
+    else if (shoot <= 0) {
       pulses.push({ x: plane.x, y: plane.y - 36 });
       for (let i = 0; i < wings; i++) pulses.push({ x: wingX(i), y: plane.y - 12 });
       shoot = salvo > 0 ? 0.106 : 0.17;
+    }
+    // Time to read, then the squadron comes for a pilot who will not choose.
+    if (signal && !lock && c.t > nextRaid) {
+      nextRaid = c.t + 5;
+      group();
     }
     if (!signal && c.progress >= quota() && scroll > 72 + wave * 457 && scroll < 1910) group();
     for (const b of pulses) {
@@ -439,7 +450,7 @@ export function delta(c: GameCtx, radio = false) {
       if (level >= 9 && a.y >= 310 && a.y - dt * a.vy < 310)
         sparks.push({ x: a.x, y: a.y, vx: (plane.x - a.x) * 0.29, vy: 206, phase: 0, hard: false });
       if (Math.hypot(plane.x - a.x, plane.y - a.y) < 51) {
-        hit();
+        hit(true);
         a.y = 1500;
       }
     }
@@ -550,7 +561,8 @@ export function delta(c: GameCtx, radio = false) {
       say(g, pending ? "⌛" : cycle >= 1.2 ? "◎" : "×", 360, 410, 56, tint);
       for (let j = 0; j < guard; j++) slab(g, 360 - guard * 23 + j * 46, 309, 38, 17, tint, 6);
     }
-    for (const x of [168, 552]) {
+    // The answer towers stand in the same lanes, so the pillars sink while a word is up.
+    for (const x of signal ? [] : [168, 552]) {
       g.save();
       g.translate(x, mapY(740));
       g.rotate(time * 3);

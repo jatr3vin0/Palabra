@@ -1,6 +1,6 @@
 import { navigate } from "./listening";
 import { onSurge } from "./surge";
-import { guided } from "./coach";
+import { effect, guided } from "./coach";
 import { thumbs, axes } from "./thumbs";
 import { T } from "../spoken";
 let best = 0;
@@ -181,7 +181,8 @@ export function glide(c: GameCtx, radio = false) {
       saves++;
       v = 0;
       y = gates[passed]?.y ?? 540;
-      c.fx.burst(X, y, "#9cfcff", 14);
+      effect(c, "guard", X, y);
+      c.sfx("bad");
       return;
     }
     glideGate = -1;

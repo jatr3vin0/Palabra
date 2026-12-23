@@ -1,7 +1,7 @@
 import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
-import { guided } from "./coach";
+import { effect, guided } from "./coach";
 import type { GameCtx, GameDef, Pt, Round } from "../engine";
 import { line, oval, ring, runner, slab, retain, type G } from "./field";
 import { T } from "../spoken";
@@ -266,10 +266,10 @@ export function mine(c: GameCtx, radio = false) {
     if (blink > 0 || away || exit || c.over) return;
     release();
     perfect = false;
-    blink = 2.8;
+    blink = 1.8;
     if (helmet) {
       helmet = 0;
-      c.fx.burst(X(pos), Y(pos), "#fffaae", 14);
+      effect(c, "guard", X(pos), Y(pos));
       c.sfx("bad");
     } else {
       c.hurt(X(pos), Y(pos));

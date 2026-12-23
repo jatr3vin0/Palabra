@@ -1,7 +1,7 @@
 import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
-import { guided } from "./coach";
+import { effect, guided } from "./coach";
 import { axes } from "./thumbs";
 const records: number[] = [];
 import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
@@ -300,13 +300,15 @@ export function canopy(c: GameCtx, radio = false) {
     if (retry || clear || c.over || (!pit && blink > 0)) return;
     if (!pit && coat) {
       coat = false;
-      blink = 2.25;
-      c.fx.burst(hero.x - camera, hero.y - 40, "#ffe758", 14);
+      blink = 1.6;
+      effect(c, "guard", hero.x - camera, hero.y - 40);
+      c.sfx("bad");
       return;
     }
     if (score >= 10000 && !refund) {
       if (pit) respawn();
       refund = true;
+      effect(c, "guard", hero.x - camera, Math.min(815, hero.y - 32));
       c.sfx("win");
       blink = 3;
       return;

@@ -1,3 +1,4 @@
+import { effect } from "./coach";
 import { navigate } from "./listening";
 import { padStart } from "./padStart";
 import { onSurge } from "./surge";
@@ -262,23 +263,16 @@ export function ravine(c: GameCtx, radio = false) {
       }
       pressure += 0.65;
       if (radio) c.say(T.closeR);
-      if (pressure < 1) {
-        jump = slide = 0;
-        return;
-      }
       if (pressure >= 1) {
         pressure = 0.42;
-        if (revive) {
-          revive = false;
-          pressure = 0;
-          c.fx.popup(360, 610, "sigue", "#fff");
-          return;
-        }
         c.fx.burst(360, 812, "#7eefff", 18);
       }
+      // Hitting an obstacle costs a heart every time, unless earned armor takes the blow.
       jump = slide = 0;
-      if (armor) {
-        armor = 0;
+      if (armor || revive) {
+        if (armor) armor = 0;
+        else revive = false;
+        effect(c, "guard", 360 + lane * 211, 784);
         c.sfx("bad");
       } else c.hurt(360 + lane * 211, 784);
     }

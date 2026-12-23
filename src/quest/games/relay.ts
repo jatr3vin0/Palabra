@@ -3,7 +3,7 @@ import { navigate } from "./listening";
 import { controls } from "./padStart";
 import { onInterrupt } from "./interrupt";
 import { onSurge } from "./surge";
-import { guided } from "./coach";
+import { effect, guided } from "./coach";
 import type { GameCtx, GameDef, Round, Pt } from "../engine";
 
 import { clamp } from "../draw";
@@ -110,7 +110,8 @@ export function passage(c: GameCtx, radio = false) {
     px = x + side * 68;
     py = y;
   }
-  let queuedLaunch = false;
+  let queuedLaunch = false,
+    flank = false;
   function launch() {
     if (call && intent < 0 && listen < 3.2) {
       queuedLaunch = true;
@@ -186,7 +187,10 @@ export function passage(c: GameCtx, radio = false) {
     else if (!--shield) {
       c.hurt(x, y);
       shield = 3;
-    } else c.sfx("bad");
+    } else {
+      effect(c, "guard", x, y);
+      c.sfx("bad");
+    }
     immune = 1.37;
     c.fx.burst(x, y, "#fe945b", 14);
   }
@@ -341,13 +345,14 @@ export function passage(c: GameCtx, radio = false) {
       if (k > lastCount) {
         lastCount = k;
       }
-    } else if (!call && gun <= 0) {
+    } else if (gun <= 0) {
       gun = 0.182;
       shots.push({ x: x + 33, y, v: 896, power: 1 });
     }
     if (attack <= 0) {
       attack = stage < total ? 2.15 : 1.13;
-      const rear = stage < total && stage % 2 === 1;
+      // The first shots at a waiting player come head on. After a few seconds they also come from behind.
+      const rear = stage < total && (stage % 2 === 1 || (!!call && listen > 5 && (flank = !flank)));
       if (sector >= 1 && stage < total && stage % 2)
         orbs.push({ x: 620, y: y + (y > 520 ? -140 : 140), v: -221, power: 1 });
       if (sector >= 3) orbs.push({ x: 663, y: stage === total ? eye() + 45 : gap(), v: -310, power: 1 });

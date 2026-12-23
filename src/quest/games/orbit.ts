@@ -163,8 +163,20 @@ export function orbit(c: GameCtx, radio = false) {
       if (Math.abs(gap(desired - angle, 2 * pi)) > 0.22) return;
     }
     if (i < 0 || warm > 0) return;
+    // Aiming at a rock in front of a mineral is a shot at the rock, not an answer.
+    if (chosen < 0) {
+      const reach = Math.hypot(crystals[i].x - ship.x, crystals[i].y - ship.y);
+      const dx = Math.cos(angle), dy = Math.sin(angle);
+      for (const r of rocks) {
+        const along = (r.x - ship.x) * dx + (r.y - ship.y) * dy;
+        if (along > 0 && along < reach && Math.abs((r.y - ship.y) * dx - (r.x - ship.x) * dy) < radius(r) + 8) {
+          lock = 0;
+          return;
+        }
+      }
+    }
     lock += dt;
-    if (lock < (chosen >= 0 ? 0.28 : 0.68)) return;
+    if (lock < (chosen >= 0 ? 0.28 : 0.9)) return;
     const w = call.target,
       ok = call.options[i] === w;
     c.answer(ok, ship.x, ship.y + top);
@@ -174,7 +186,7 @@ export function orbit(c: GameCtx, radio = false) {
     delay = ok ? 2.85 : 1.35;
     if (ok) {
       warp += 2;
-      immune = 5;
+      immune = 2.5;
       jam = 5;
       repel(crystals[i]);
       gravity = 1.25;
@@ -203,7 +215,7 @@ export function orbit(c: GameCtx, radio = false) {
         }
       }
     ship.vx = ship.vy = 0;
-    immune = 3.25;
+    immune = 1.8;
     push = 0;
   }
   function spawn() {
@@ -238,7 +250,7 @@ export function orbit(c: GameCtx, radio = false) {
       if (beacon) {
         ship.x = wrap(beacon.x + 96, W);
         ship.y = beacon.y;
-        immune = 3.2;
+        immune = 1.8;
       } else if (call) {
         place();
       }
@@ -246,7 +258,8 @@ export function orbit(c: GameCtx, radio = false) {
     }
   }
   function hurt() {
-    if (immune || dead || clear || call) return;
+    // A new word grants a moment to read. After that the rocks are as solid as ever.
+    if (immune || dead || clear || (call && warm > 2)) return;
     dead = 1.2;
     if (active) {
       wreck = { ...ship, vx: ship.vx * 0.2 + 12, vy: ship.vy * 0.2, ttl: 12, word: active.target };
@@ -350,7 +363,7 @@ export function orbit(c: GameCtx, radio = false) {
         r.beamed = true;
     salvage(dt);
     if (dead) return;
-    if (shooting && !call) fire();
+    if (shooting) fire();
     spin += dt * 6;
     if (gravity > 0) {
       gravity = Math.max(0, gravity - dt);
@@ -362,7 +375,7 @@ export function orbit(c: GameCtx, radio = false) {
         r.vx /= speed;
         r.vy /= speed;
       }
-    } else if (shards > 0 && !call && (volley -= dt) <= 0) {
+    } else if (shards > 0 && (volley -= dt) <= 0) {
       const a = angle + (shards % 2 ? -1 : 1) * 0.13;
       shots.push({
         x: ship.x,
@@ -448,10 +461,11 @@ export function orbit(c: GameCtx, radio = false) {
         continue;
       }
       if (saucer > 0 && near(s, { x: 720 - saucer * 160, y: 96 }) < 36) {
+        c.fx.burst(720 - saucer * 160, 96 + top, "#dc62ac", 16);
         saucer = 0;
         if (!loose) tow = undefined;
         s.life = 0;
-        immune = 3;
+        immune = Math.max(immune, 1);
         c.extraCoins += 2;
         continue;
       }
@@ -591,7 +605,7 @@ export function orbit(c: GameCtx, radio = false) {
         ring(g, p.x, p.y, 54, "#ffce61", 1 - Math.max(0, warm) / 3.2);
         if (i === selected || i === chosen) {
           line(g, ship.x, ship.y, p.x, p.y, "#7affe677", 6);
-          ring(g, p.x, p.y, 52, "#ffdf67", lock / (chosen >= 0 ? 0.28 : 0.68));
+          ring(g, p.x, p.y, 52, "#ffdf67", lock / (chosen >= 0 ? 0.28 : 0.9));
         }
         c.item(g, w, call!.mode, p.x, p.y, 84, { hl: +(c.hintOn && w === call!.target) });
       });
@@ -606,7 +620,7 @@ export function orbit(c: GameCtx, radio = false) {
       }
       g.rotate(angle);
       line(g, -12, 0, -29 - 5 * Math.cos(t * 30), 0, "#ffac3f", 10);
-      if (immune) ring(g, 0, 0, 37, "#5dffd6", Math.min(1, immune / 5));
+      if (immune) ring(g, 0, 0, 37, "#5dffd6", Math.min(1, immune / 2.5));
       if (push > 0) line(g, -17, 0, -42, 0, "#ff985f", 11);
       for (const side of [-1, 1]) line(g, 23, 0, -19, side * 17, "#9cf7ff", 8);
       line(g, -15, 0, 14, 0, "#48b4ff", 12);

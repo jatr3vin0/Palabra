@@ -2,7 +2,7 @@
 import { navigate, chosen } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
-import { guided } from "./coach";
+import { effect, guided } from "./coach";
 import type { GameCtx, GameDef, Round, Pt } from "../engine";
 
 import { clamp } from "../draw";
@@ -144,20 +144,26 @@ export function crossing(c: GameCtx, radio = false) {
       c.sfx("jump");
     }
   }
-  function hurt() {
-    if (immune || spin || sortie > 0 || (drop && (read < 3.2 || chosen(c)))) return;
+  // Bullets wear down the armor bars. Ramming an enemy costs a heart at once.
+  function hurt(ram = false) {
+    if (immune || spin || sortie > 0 || (drop && (read < 1.2 || chosen(c)))) return;
     immune = 1.75;
     c.fx.burst(x, y, "#ff9155", 14);
-    if (escort) {
+    if (escort && !ram) {
       escort--;
+      effect(c, "guard", x, y);
+      c.sfx("bad");
       tag = { x: wing(escort), y: y - 168 };
 
       return;
     }
-    if (--hull === 0) {
+    if (ram || --hull === 0) {
       hull = 3;
       c.hurt(x, y);
-    } else c.sfx("bad");
+    } else {
+      effect(c, "guard", x, y);
+      c.sfx("bad");
+    }
   }
   let drop: Round | undefined,
     next = 1.6,
@@ -338,7 +344,7 @@ export function crossing(c: GameCtx, radio = false) {
         sweeps++;
       }
     }
-    if (!deck && gunOn && fire <= 0 && !spin && (!drop || y > dy + 125)) {
+    if (!deck && gunOn && fire <= 0 && !spin) {
       fire = 0.139;
       shots.push({ x, y: y - 38, vx: 0, vy: -894 });
       for (let j = 0; j < escort; j++) shots.push({ x: wing(j), y, vx: 0, vy: -880 });
@@ -357,7 +363,7 @@ export function crossing(c: GameCtx, radio = false) {
         const angle = Math.atan2(y - a.y, x - a.x);
         rain.push({ x: a.x, y: a.y, vx: 190 * Math.cos(angle), vy: 190 * Math.sin(angle) });
       }
-      if (Math.hypot(a.x - x, a.y - y) < 46 && !spin) hurt();
+      if (Math.hypot(a.x - x, a.y - y) < 46 && !spin) hurt(true);
     }
     if (t >= finalTime && attack <= 0) {
       attack = 1.25 - level * 0.025;

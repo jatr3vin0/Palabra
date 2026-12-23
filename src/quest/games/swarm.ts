@@ -383,7 +383,7 @@ export function swarm(c: GameCtx, radio = false) {
             break;
           }
         }
-      if (f.hp && dist < (f.kind === 2 ? 51 : 35) && !immune && !warm) {
+      if (f.hp && dist < (f.kind === 2 ? 51 : 35) && !immune && warm < 2) {
         f.hp = 0;
         restored = Math.ceil(mult / 2);
         returnTime = 6;

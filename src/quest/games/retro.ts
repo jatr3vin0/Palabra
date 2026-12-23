@@ -1,3 +1,4 @@
+import { effect } from "./coach";
 import { navigate, reading, chosen } from "./listening";
 import { setPiece } from "./scenery";
 import { mission, onSurge, tier } from "./review";
@@ -1332,12 +1333,16 @@ export const comando: GameDef = mission({
       P.inv = 1.75;
       if (vehicle > 0) {
         vehicle--;
+        effect(ctx, "guard", P.x, P.y - camera - 50);
+        ctx.sfx("bad");
 
         ctx.fx.burst(P.x, P.y - 50, "#ff7525", 40);
         return;
       }
       if (shield > 0) {
         shield--;
+        effect(ctx, "guard", P.x, P.y - camera - 50);
+        ctx.sfx("bad");
         ctx.fx.burst(P.x, 690, "#7afcff", 24);
         return;
       }
@@ -1446,11 +1451,7 @@ export const comando: GameDef = mission({
           }
           if (Math.abs(sentry - P.x) < 47 && P.y > 875) {
             ctx.fx.burst(P.x + 23, P.y - 34, "#fff3a1", 30);
-            if (drone === 2 && !vehicle) damage();
-            else {
-              ctx.extraCoins++;
-              ctx.fx.burst(P.x, 710, "#ffeb82", 18);
-            }
+            damage();
             sentry = -60;
           }
           if (distance > 2140 && distance < 2480) {

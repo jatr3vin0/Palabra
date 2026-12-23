@@ -1,7 +1,7 @@
 import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
-import { guided } from "./coach";
+import { effect, guided } from "./coach";
 import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
 import { T } from "../spoken";
 import { line, oval, slab, runner, ring, retain, type G } from "./field";
@@ -321,7 +321,8 @@ export function vault(c: GameCtx, radio = false) {
     if (retry || clear || (!force && blink > 0) || c.over) return;
     if (protect && !force) {
       protect = false;
-      blink = 2.1;
+      blink = 1.6;
+      effect(c, "guard", X(pos), Y(pos));
       c.sfx("bad");
       return;
     }

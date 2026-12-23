@@ -2,7 +2,7 @@
 import { chosen, navigate } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
-import { guided } from "./coach";
+import { effect, guided } from "./coach";
 import { axes } from "./thumbs";
 import type { GameCtx, GameDef, Pt, Round } from "../engine";
 
@@ -208,14 +208,16 @@ export function patrol(c: GameCtx, radio = false) {
       }
     rays.length = 0;
   }
-  function damage() {
-    if (inv > 0 || respawn > 0 || c.over || (dispatch && landing > 0)) return;
+  // Shots wear down the shield. Ramming a raider costs a heart at once.
+  function damage(ram = false) {
+    if (inv > 0 || respawn > 0 || c.over || (dispatch && landing > 2)) return;
     chain = 0;
-    inv = 2;
+    inv = 1.5;
     flash = 0.23;
     c.sfx("bad");
-    if (shield) {
+    if (shield && !ram) {
       shield--;
+      effect(c, "guard", 360, y);
       return;
     }
     dispatch = undefined;
@@ -276,7 +278,7 @@ export function patrol(c: GameCtx, radio = false) {
     if (dx || dy) aimX = aimY = 0;
     x = wrap(x + vx * dt);
     y = clamp(y + vy * dt, 332, land(x) - 24);
-    if (!dispatch && fire <= 0) {
+    if (fire <= 0) {
       fire = escort > 0 ? 0.128 : 0.18;
       if (escort > 0)
         for (let j = -1; j <= 1; j += 2)
@@ -350,7 +352,7 @@ export function patrol(c: GameCtx, radio = false) {
     }
     if (Math.hypot(gap, y - a.y) < 48 && respawn <= 0) {
       intercept(a);
-      damage();
+      damage(true);
     }
   }
   function tick(dt: number) {

@@ -2,7 +2,7 @@
 import { navigate } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
-import { guided } from "./coach";
+import { effect, guided } from "./coach";
 import type { GameDef, GameCtx, Round, Pt } from "../engine";
 
 import { clamp } from "../draw";
@@ -291,7 +291,7 @@ export function mission(c: GameCtx, radio = false) {
     converts.length = 0;
     tractor = 0;
     respawn = 0.72;
-    immune = 3;
+    immune = 2.2;
     laser = 0;
     shield = 3;
   }
@@ -307,7 +307,7 @@ export function mission(c: GameCtx, radio = false) {
   function pickup() {
     targetLane = -1;
     rd = c.round(3);
-    shots.length = 0;
+    retain(shots, (s) => !s.enemy);
     approach = 0;
     py = 510;
     // The session handles first exposures, picture clues and spoken-only prompts.
@@ -357,13 +357,21 @@ export function mission(c: GameCtx, radio = false) {
       next = 0.75;
     }
   }
+  // An armored target must visibly throw the shot back. A silent miss looks like a broken gun.
+  let ricochet = 0;
+  function deflect(u: Unit) {
+    if (ricochet > 0) return;
+    ricochet = 0.14;
+    c.fx.burst(u.x, u.y + (boss() ? 60 : 24), "#8ceeff", 5);
+    c.sfx("tick");
+  }
   function hit(u: Unit, damage: number) {
     if (u.hp <= 0 || u.y < 185) return;
     // A reactor cell burns through one section of the mothership's armor.
-    if (radio && boss() && u.hp <= Math.ceil(bossMax * (1 - charge / c.goal))) return;
+    if (radio && boss() && u.hp <= Math.ceil(bossMax * (1 - charge / c.goal))) return deflect(u);
     if (radio && boss()) damage = Math.min(damage, u.hp - Math.ceil(bossMax * (1 - charge / c.goal)));
-    if (u === carrier && !captured && age < 3.2) return;
-    if (u === carrier && captured && !u.dive) return;
+    if (u === carrier && !captured && age < 3.2) return deflect(u);
+    if (u === carrier && captured && !u.dive) return deflect(u);
     u.hp = Math.max(0, u.hp - damage);
     u.flash = 0.09;
     if (!u.hp) {
@@ -407,9 +415,16 @@ export function mission(c: GameCtx, radio = false) {
       c.sfx("pop");
     }
   }
-  function danger() {
-    if (immune > 0 || respawn > 0 || victory || rd) return;
-    immune = 1.95;
+  // Bullets wear down three shield bars. Ramming a fighter costs a heart at once.
+  // A new word grants a moment to read. The autopilot flight to a tapped answer is protected.
+  function danger(ram = false) {
+    if (immune > 0 || respawn > 0 || victory || (rd && (approach < 1.2 || targetLane >= 0 || correction > 0))) return;
+    immune = 1.5;
+    if (ram) {
+      c.hurt(x, y);
+      explode();
+      return;
+    }
     if (wing) {
       wing = false;
       c.fx.burst(x + 56, y, "#ffce69", 12);
@@ -419,8 +434,9 @@ export function mission(c: GameCtx, radio = false) {
       c.hurt(x, y);
       explode();
     } else {
-      c.fx.burst(x, y, "#6bdcff", 9);
-      c.sfx("tick");
+      c.fx.burst(x, y, "#6bdcff", 14);
+      effect(c, "guard", x, y);
+      c.sfx("bad");
     }
   }
   function fireAt(u: Unit) {
@@ -459,6 +475,7 @@ export function mission(c: GameCtx, radio = false) {
     }
     laser -= dt;
     immune -= dt;
+    ricochet -= dt;
     fire -= dt;
     if (respawn > 0) {
       respawn -= dt;
@@ -474,7 +491,7 @@ export function mission(c: GameCtx, radio = false) {
       lean += (clamp((tx - x) * 0.006, -0.32, 0.32) - lean) * Math.min(1, dt * 12);
       x += (tx - x) * step;
       y += (ty - y) * step;
-      if (!rd && fire <= 0) {
+      if (fire <= 0) {
         fire = laser > 0 ? 0.09 : 0.16;
         if (challenge()) aimed += wing ? 2 : 1;
         shots.push({ x, y: y - 43, vx: 0, vy: -920, enemy: false, manual: manual > 0 });
@@ -523,6 +540,18 @@ export function mission(c: GameCtx, radio = false) {
     for (const u of units) {
       u.flash -= dt;
       const entry = Math.max(0, 1 - age / 1.25) ** 2;
+      if (u.hp > 0 && u.y > 185 && Math.hypot(u.x - x, u.y - y) < (boss() ? 125 : 54)) {
+        const lives = c.lives;
+        danger(true);
+        if (c.lives < lives && !boss()) {
+          u.hp = 0;
+          c.fx.burst(u.x, u.y, "#ff8b39", 18);
+          if (u === carrier) {
+            carrier = undefined;
+            captured = false;
+          }
+        }
+      }
       if (challenge()) {
         const q = (age - u.col * 0.37 - u.row * 1.7) / 4.8;
         u.x = 360 + (u.row ? 1 : -1) * 268 * Math.sin(q * 7.6);
@@ -536,7 +565,6 @@ export function mission(c: GameCtx, radio = false) {
         u.dive += dt;
         u.y += dt * (u.fast ? 355 : 205);
         u.x = clamp(u.startX + Math.sin(u.dive * (sector >= 2 ? 4 : 3)) * (sector >= 2 ? 125 : 78), 35, 685);
-        if (Math.hypot(u.x - x, u.y - y) < 50) danger();
         if (u.y > 1050) {
           u.dive = 0;
           u.fast = false;
@@ -577,10 +605,10 @@ export function mission(c: GameCtx, radio = false) {
         c.sfx("flip");
         c.fx.burst(x, y, "#dfb4ff", 8);
       }
-      if (!rd && laser > 0 && Math.abs(u.x - x) < (boss() ? 101 : 44) && u.y < y) hit(u, dt * 5);
+      if (laser > 0 && Math.abs(u.x - x) < (boss() ? 101 : 44) && u.y < y) hit(u, dt * 5);
     }
     retain(units, (u) => u.hp > 0);
-    if (units.length && !challenge() && !rd) {
+    if (units.length && !challenge() && correction <= 0 && (!rd || approach > 1.2)) {
       if ((volley -= dt) <= 0) {
         volley = boss() ? 1.55 : 1.65 - level * 0.045;
         fireAt(units[Math.floor(Math.random() * units.length)]);
@@ -692,7 +720,7 @@ export function mission(c: GameCtx, radio = false) {
         Y = (i * 211 + t * (42 + (i % 5) * 26)) % 1000;
       line(g, X, Y, X, Y + 3 + (i % 6), "#caf4ff99", 1.7);
     }
-    if (!rd && laser > 0 && respawn <= 0) {
+    if (laser > 0 && respawn <= 0) {
       g.save();
       g.globalCompositeOperation = "lighter";
       for (let i = 3; i >= 0; i--)
@@ -711,7 +739,7 @@ export function mission(c: GameCtx, radio = false) {
       }
       g.restore();
     }
-    if (railX && railClock < 1.6 && !victory && !rd) {
+    if (railX && railClock < 1.6 && !victory) {
       const firing = railClock >= 1.2;
       line(g, railX, 410, railX, 1000, firing ? "#ff1754" : "#ff234433", 66);
       line(g, railX, 410, railX, 1000, firing ? "#ffffcf" : "#ff5a72", firing ? 25 : 3);
@@ -774,8 +802,7 @@ export function mission(c: GameCtx, radio = false) {
       }
     }
     if (respawn <= 0) {
-      if (!rd)
-        for (let i = 0; i < converts.length; i++) {
+      for (let i = 0; i < converts.length; i++) {
           const f = i === converts.length - 1 ? tractor / 0.82 : 0;
           const u = flank(i) * (1 - f) + originX * f,
             v = flankY(flank(i)) * (1 - f) + originY * f;

@@ -2,7 +2,7 @@
 import { navigate } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
-import { guided } from "./coach";
+import { effect, guided } from "./coach";
 import type { GameCtx, GameDef, Round, Pt } from "../engine";
 import { clamp } from "../draw";
 import { line, oval, slab, ring, retain, type G } from "./field";
@@ -174,11 +174,14 @@ export function descent(c: GameCtx, radio = false) {
     }
   }
   function damage() {
-    if (immune > 0 || (vent && (wait < 3.2 || tapped >= 0))) return;
+    if (immune > 0 || (vent && (wait < 1.2 || tapped >= 0))) return;
     chain = 0;
     if (shield) {
       shield = false;
       immune = 1;
+      const q = point(lane, 1);
+      effect(c, "guard", q.x, q.y);
+      c.sfx("bad");
       return;
     }
     immune = 1.8;

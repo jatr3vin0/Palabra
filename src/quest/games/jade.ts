@@ -1,7 +1,7 @@
 import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
-import { guided } from "./coach";
+import { effect, guided } from "./coach";
 import { T } from "../spoken";
 import type { GameCtx, GameDef, Pt, Round } from "../engine";
 import { slab, oval, runner, ring, retain, type G } from "./field";
@@ -339,7 +339,8 @@ export function jade(c: GameCtx, runes = false) {
     streak = 0;
     if (shield > 0 && !fall) {
       shield--;
-      c.fx.burst(p.x, p.y, "#a5fff1", 10);
+      effect(c, "guard", p.x, p.y);
+      c.sfx("bad");
     } else c.hurt(p.x, p.y);
     at = to = 0;
     grace = 3;

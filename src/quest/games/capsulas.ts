@@ -286,15 +286,16 @@ export function flight(c: GameCtx, radio = false) {
     c.fx.popup(x, y - 59, gear[bank - 1], "#7dffdd");
     bank = 0;
   }
-  function harm() {
+  // Bullets wear down one armor bar. Ramming a ship smashes full armor, and costs a heart without it.
+  function harm(ram = false) {
     if (immune > 0 || targetLane >= 0 || respawn > 0 || victory || c.over) return;
     clean = false;
     streak = 0;
-    immune = level < 4 ? 2.25 : 1.75;
-    if (barrier || armor > 0) {
+    immune = 1.6;
+    if (barrier || armor > (ram ? 1 : 0)) {
       effect(c, "guard", x, y, barrier ? "Shield blocked the hit" : "Armor absorbed the hit");
       if (barrier) barrier = false;
-      else armor--;
+      else armor = ram ? 0 : armor - 1;
       c.fx.burst(x, y, "#68ebff", 12);
       c.sfx("bad");
       return;
@@ -353,7 +354,7 @@ export function flight(c: GameCtx, radio = false) {
         y: centre(distance + X),
         origin,
         mark: kind === 2 ? Math.floor(pack / 4) % 2 : undefined,
-        hp: kind === 2 ? 5 : 1 + (kind === 3 ? 1 : 0),
+        hp: kind === 2 ? 5 : 1,
         kind,
         phase: band === 1 ? (j % 2) * Math.PI : j * 0.74,
         fire: j === 0 ? 1.35 : 4.3,
@@ -534,7 +535,7 @@ export function flight(c: GameCtx, radio = false) {
       e.x -= shift + dt * (e.kind === 2 ? 0 : e.kind === 1 ? 131 : 64);
       const local = distance + e.x;
       e.y = centre(local) + e.origin * half(local) + (e.kind === 2 ? 0 : Math.sin(e.phase * 2.35) * 47);
-      if (e.kind === 3) e.y += (y - e.y) * clamp((410 - e.x) / 360, 0, 0.9);
+      if (e.kind === 3) e.y += (y - e.y) * clamp((410 - e.x) / 360, 0, 0.45);
       if (e.x < 660 && e.x > 115 && e.fire <= 0) {
         const angle = Math.atan2(y - e.y, x - e.x);
         fire(e.x, e.y, Math.cos(angle) * 189, Math.sin(angle) * 189, true);
@@ -543,7 +544,7 @@ export function flight(c: GameCtx, radio = false) {
       }
       if (Math.hypot((x - e.x) * axes(c).wide, y - e.y) < 48) {
         e.hp = 0;
-        harm();
+        harm(true);
       }
     }
     for (const b of bolts) {
@@ -895,6 +896,15 @@ export function flight(c: GameCtx, radio = false) {
     if (delivery) {
       const p = couriers[delivery.options.indexOf(delivery.target)];
       if (approach > 2.2) Y = p.y;
+    }
+    // Go around a ship that is about to be rammed. Wait for it to pass before lining up a courier.
+    const threat = enemies.find((e) => e.hp > 0 && e.x > x - 45 && e.x < x + 210 && Math.abs(e.y - Y) < 66);
+    if (threat) {
+      const mid = centre(distance + x),
+        room = half(distance + x) - 34,
+        up = threat.y - 74,
+        low = threat.y + 74;
+      Y = low > mid + room || (up > mid - room && Math.abs(up - y) < Math.abs(low - y)) ? up : low;
     }
     steer(140, Y);
     if (
