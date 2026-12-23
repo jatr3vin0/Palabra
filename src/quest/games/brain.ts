@@ -65,7 +65,7 @@ export const parejas: GameDef = mission({
       mist = 0;
       preview = 3.25;
       const rd = ctx.round(pairs, { speak: false });
-      ctx.setPrompt({ say: "", sub: "◫   ↔   ◫" });
+      ctx.setPrompt({ say: "", sub: "◆   ↔   ◆" });
       const raw = shuffle(
         rd.options.flatMap((w) => [
           { w, pic: false },
@@ -117,7 +117,7 @@ export const parejas: GameDef = mission({
         first = c;
         return;
       }
-      ctx.setPrompt({ say: "", sub: "◫   ↔   ◫" });
+      ctx.setPrompt({ say: "", sub: "◆   ↔   ◆" });
       if (first.w.id === c.w.id) {
         const a = first;
         first = null;
@@ -245,7 +245,7 @@ export const parejas: GameDef = mission({
               r: 24,
               glow: c.flash > 0 ? "#ffd93d" : undefined,
             });
-            ctx.item(g, c.w, c.pic ? (c.w.emoji ? "w2p" : "w2e") : "p2w", 0, 0, 99);
+            ctx.item(g, c.w, c.pic ? (c.w.emoji ? "w2p" : "w2e") : "p2w", 0, 0, 99, {box:W-12});
           } else {
             card(g, -W / 2, -H / 2, W, H, { fill: "#8f7cff", fill2: "#5a45d6", r: 24 });
             g.rotate(Math.PI / 4);

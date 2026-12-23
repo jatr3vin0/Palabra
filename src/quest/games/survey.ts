@@ -1,20 +1,21 @@
+import { controls } from "./padStart";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import { T } from "../spoken";
 import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
-import { glass, slab, oval, line, ring, type G } from "./field";
+import { slab, oval, line, ring, type G } from "./field";
 export const buscaminas: GameDef = {
   id: "buscaminas",
   mechanic: "sonar-flags",
   icon: "🚩",
   theme: "night",
   name: { es: "Campo de pistas", en: "Clue Field" },
-  goal: 3,
+  goal: 8,
   howto: {
     es: "Cuenta peligros vecinos. La señal indica una casilla segura.",
     en: "Count neighboring hazards. The radio identifies a safe tile.",
   },
-  make: (c) => guided(c,"buscaminas",()=>survey(c, true)),
+  make: (c) => guided(c, "buscaminas", () => survey(c, true)),
 };
 const n = 6,
   N = n * n,
@@ -92,6 +93,7 @@ function label(g: G, t: string, x: number, y: number, size = 26, col = "#e0f6ff"
   g.fillText(t, x, y);
 }
 export function survey(c: GameCtx, radio = false) {
+  const remove = controls(c, "buscaminas", ["↑", "↓"]);
   c.manualEnd = true;
   const level = (c as GameCtx & { level?: number }).level ?? 1;
   const visible = new Uint8Array(N);
@@ -147,9 +149,10 @@ export function survey(c: GameCtx, radio = false) {
     markers: number[] = [],
     delay = 0,
     received = 0;
+  let read = 0;
+  const scanning = () => radio && c.progress < Math.floor(((board + 1) * c.goal) / boards);
   function broadcast() {
-    if (!radio || !started || report || delay > 0 || c.progress >= c.goal || received >= 1 + Number(board < c.goal - 3))
-      return;
+    if (!radio || !started || report || delay > 0 || !scanning()) return;
     let candidate = -1,
       priority = -1;
     const hazards: number[] = [];
@@ -164,23 +167,22 @@ export function survey(c: GameCtx, radio = false) {
           }
         }
       }
-    if (!hazards.length || candidate < 0) return;
-    report = c.round(Math.min(3, hazards.length + 1));
+    if (hazards.length < 2 || candidate < 0) return;
+    read = 3.2;
+    report = c.round(3);
     markers = report.options.map((w) => (w === report!.target ? candidate : hazards.pop()!));
   }
   function surveyTile(i: number) {
     if (!report || !markers.includes(i)) return;
-    const w = report.target,
-      ok = clue[i] >= 0;
-    c.answer(ok, X(i), Y(i), undefined, true);
-    c.setPrompt({ es: w.es, en: w.en, emoji: w.emoji, say: w.es });
+    const ok = clue[i] >= 0;
+    c.answer(ok, X(i), Y(i));
     if (ok) {
       left += 18;
       for (const j of near[i]) if (!visible[j] && clue[j] >= 0) ripple[j] = 3.5;
       received++;
     }
     report = undefined;
-    delay = 2.8;
+    delay = 0.4;
   }
   function setup() {
     attempt++;
@@ -226,6 +228,11 @@ export function survey(c: GameCtx, radio = false) {
   }
   function reveal(i: number) {
     if (clear || retry || c.over) return;
+    if (started && scanning()) {
+      if (!report || read || !markers.includes(i)) return;
+      surveyTile(i);
+      if (clue[i] < 0) return;
+    }
     if (visible[i] === 2) {
       if (i === chest) {
         chest = -1;
@@ -265,7 +272,6 @@ export function survey(c: GameCtx, radio = false) {
       if (marked === clue[i]) for (const j of near[i]) if (!visible[j]) reveal(j);
       return;
     }
-    surveyTile(i);
     if (clue[i] < 0) {
       if (i === smoke) {
         visible[i] = 2;
@@ -278,7 +284,7 @@ export function survey(c: GameCtx, radio = false) {
       return;
     }
     const before = visible.slice(),
-      opened = spread(clue, visible, i);
+      opened = scanning() ? (visible[i] = 1) : spread(clue, visible, i);
     safe += opened;
     if (opened >= 20 && radio) c.say(T.floodS);
     for (let j = 0; j < N; j++)
@@ -303,7 +309,7 @@ export function survey(c: GameCtx, radio = false) {
     }
   }
   function action() {
-    if (mark) flag(cursor);
+    if (mark && !scanning()) flag(cursor);
     else reveal(cursor);
   }
   function control(d: Dir) {
@@ -327,7 +333,7 @@ export function survey(c: GameCtx, radio = false) {
       if (clear <= 0) {
         clear = 0;
         board++;
-        if (board === boards) c.finish(true);
+        if (board === boards) c.finish(c.progress >= c.goal);
         else setup();
       }
       return;
@@ -340,7 +346,8 @@ export function survey(c: GameCtx, radio = false) {
       }
       return;
     }
-    if (hold >= 0 && (heldFor += dt) > 0.56) {
+    read = Math.max(0, read - dt);
+    if (!scanning() && hold >= 0 && (heldFor += dt) > 0.56) {
       flag(hold);
       hold = -1;
     }
@@ -358,6 +365,7 @@ export function survey(c: GameCtx, radio = false) {
       reveal(14);
       return;
     }
+    if (scanning() && (!report || read)) return;
     if (report) {
       const i = markers[report.options.indexOf(report.target)];
       if (visible[i] === 2) flag(i);
@@ -408,31 +416,31 @@ export function survey(c: GameCtx, radio = false) {
       if (clear && board === 3 && letter.includes(i)) label(g, "L", x, y, 28, "#fc8");
       if (report && !visible[i] && !retry && !clear) {
         const w = report.options[markers.indexOf(i)];
-        if (w) c.item(g, w, report.mode, x, y, 78, { hl: +(c.hintOn && w === report.target) });
+        if (w) c.item(g, w, report.mode, x, y, 78, { box: 98, hl: +(c.hintOn && w === report.target) });
       }
       if (i === cursor || i === fail) ring(g, x, y, 44, i === fail ? "#ff6153" : "#d3ffe5");
     }
-    for (let i = 0; i < 2; i++) {
-      const on = !!i === mark;
-      glass(g, 42 + 322 * i, 877, 314, 109, on ? "#ffdb80" : "#264c63");
-      label(g, i ? "⚑ FLAG" : "◉ REVEAL", 199 + 322 * i, 932, 29, on ? "#162d45" : "#c4ebff");
-    }
+    if (!scanning()) label(g, mark ? "⚑" : "◎", 360, 904, 48);
     if (clear || retry) {
       slab(g, 142, 426, 436, 94, "#122032f2");
-      label(g, clear ? (board === 3 ? "L  ·  LUNA" : "ALL CLEAR") : left <= 0 ? "TIME UP" : "FIELD LOST", 360, 473, 32);
+      label(g, clear ? "✦ ✓ ✦" : left <= 0 ? "⌛" : "✹", 360, 473, 32);
     }
   }
-  onSurge(c, () => { left+=15; for(const i of near[cursor]) if(!visible[i] && clue[i]>=0) ripple[i]=3.5; });
+  onSurge(c, () => {
+    left += 15;
+    for (const i of near[cursor]) if (!visible[i] && clue[i] >= 0) ripple[i] = 3.5;
+  });
   return {
     update,
     draw,
     solve: pilot,
+    destroy: remove,
     act: action,
     dir: control,
     down(p: Pt) {
       if (clear || retry) return;
       if (p.y >= 870) {
-        mark = p.x >= 360;
+        if (!scanning()) mark = !mark;
         return;
       }
       const x = Math.floor((p.x - 42) / size),
@@ -449,6 +457,9 @@ export function survey(c: GameCtx, radio = false) {
       }
     },
     dbg: () => ({
+      read,
+      scanning: scanning(),
+      deduction: infer(clue, visible),
       clue: Array.from(clue),
       report,
       markers,

@@ -79,6 +79,34 @@ These eleven shooters retain their flight, weapon or rescue objective. Winning r
 - Image review exposed English labels on the reward chest after real wins. The new win check opens it and checks both states. Conecta text chips extended into adjacent squares. An optional square text layout now bounds the text and the phone observer compares drawn widths with the cell.
 - A further three runs across Conecta, Escalada, all four falling-piece games, Defensor and the three pilots passed 840 of 840 cases. Phone sweeps, reward retests, screenshot review and real-time coverage are still incomplete. The remaining 24 games are outside these tables.
 
+## Fourth checkpoint
+
+Costs apply to learned words with the engine's usual armor and first encounter exceptions. All twelve require both correct answers and the physical objective. The table counts completed browser sessions with the real session result. It does not certify phone presentation or subjective play.
+
+| Game | A | B | C | D | E | Required words and choices | Reward and wrong choice | Level changes |
+|---|---|---|---|---|---|---|---|---|
+| calle | PASS 30/30 | PASS 27/27 | PASS 9/9 | PASS 9/9 | PASS 9/9 | 8–16, 3–5 docks | Cross live traffic and moving logs into the spoken bay. A miss costs a heart and the crossing. | Lane reversals, river speed, occupied bays and second-bank hazards. |
+| serpiente | PASS 30/30 | PASS 27/27 | PASS 9/9 | PASS 9/9 | PASS 9/9 | 8–16, 3 fruits | Fruit trims the tail and slows the snake. A miss costs a heart and adds growth. Eat the exit after charging each orchard. | Mirrored rocks, extra walls, rival hatchlings and moving fruit. |
+| comecocos | PASS 30/30 | PASS 27/27 | PASS 9/9 | PASS 9/9 | PASS 9/9 | 8–16, 3 fruits | Turn hunters into prey, then clear all dots on both maps. A wrong fruit costs a heart and breaks the streak. | Passages shift, hunters flank, corners and escape tunnels change. |
+| laberinto | PASS 30/30 | PASS 27/27 | PASS 9/9 | PASS 9/9 | PASS 9/9 | 8–16, 3 chests | Charge six keys, unlock the gates and finish the duel. A wrong chest costs a heart. | Shifting walls, alternate gates and final patrols. |
+| empuja | PASS 30/30 | PASS 27/27 | PASS 9/9 | PASS 9/9 | PASS 9/9 | 8–16, 3 loads | Use the loading rail to power crates and open the shutter. A wrong shipment costs a heart. Cover the pads and solve the two-worker room. | Four different warehouse plans per level, then a cooperative ice puzzle. |
+| piedras | PASS 30/30 | PASS 27/27 | PASS 9/9 | PASS 9/9 | PASS 9/9 | 8–16, 3 stones | Each named landing anchors a checkpoint and grants grip. A miss costs a heart and returns to the anchor. Reach bank 30. | Moving, fragile and tilting stones, uneven jumps, crosswinds. |
+| honda | PASS 30/30 | PASS 27/27 | PASS 9/9 | PASS 9/9 | PASS 9/9 | 8–16, 3 towers | Hit the spoken tower to strip armor and refund the shot. A wrong hit loses a heart and ammo. Destroy the crystals. | Rearranged columns, stone bases, wind and tower caps. |
+| ladrillos | PASS 30/30 | PASS 27/27 | PASS 9/9 | PASS 9/9 | PASS 9/9 | 8–16, 3 drops | Steer the paddle under a falling supply for laser and width. A miss loses a heart and shrinks the bat. Break both walls. | Brick gaps, armor, height and warp opportunities. |
+| buscaminas | PASS 30/30 | PASS 27/27 | PASS 9/9 | PASS 9/9 | PASS 9/9 | 8–16, 3 signals | Identify safe squares to open the field and add time, then deduce remaining mines. A wrong signal costs a heart without double damage. | Changing mine density and solvable layouts plus a daily field. |
+| bombas | PASS 30/30 | PASS 27/27 | PASS 9/9 | PASS 9/9 | PASS 9/9 | 8–16, 3 crates | Collect shields and blast capacity. Wrong crate removes protection and costs a heart. Clear both vaults and reach their exits. | Breakable mazes, pursuers, kickable bombs and timed traps. |
+| flipper | PASS 30/30 | PASS 27/27 | PASS 9/9 | PASS 9/9 | PASS 9/9 | 8–16, 3 bumpers | Trigger the called magnetic return for a ball save. A miss costs a heart and breaks the chain. Complete all eight banks. | Changed bumper geometry, bank sizes, orbit locks and multiball. |
+| misiles | PASS 30/30 | PASS 27/27 | PASS 9/9 | PASS 9/9 | PASS 9/9 | 8–16, 3 batteries | The named station reloads and fires an interceptor. A wrong launch costs a heart and fizzles. Survive four waves. | Attack lanes, priority districts, split comets and strafing runs. |
+
+### Findings and corrections
+
+- Serpiente could loop outside a bottleneck. Fruit placement now checks exits. Its hint planner follows the moving tail. Comecocos lost late runs when a hunter sealed a corridor. The route planner now looks ahead at exits under threat.
+- Bombas could put a crate behind a distractor. Test each route with the other crates blocked. Buscaminas could score a wrong word and detonate the same mine. Signal mistakes now resolve once.
+- Flipper repeated banked vocabulary on a drain. Removed that replay and its stale timer. Piloted and controller runs use bumper timing, both flippers and nudges.
+- Phone review found an unsupported glyph and wide text in Parejas. The card renderer now wraps within the card. The phone checker measures both matching boards and checks the voice manifest and a picture atlas before a sweep. A trial without working asset links was discarded.
+- Two repeat runs exposed shots clipping the wrong tower in Honda. Wind now uses the same continuous arc in preview and play, and aiming accounts for nearby obstacles. Ladrillos could drop supplies on a descending ball too close to the paddle. Supplies start on the outgoing arc. Three new runs of each game and the pilots passed after those fixes.
+- Real-time lifecycle runs and level-by-level phone sweeps are continuing. Earlier win captures include the English chest overlay corrected in checkpoint three. These results are provisional pending visual review and retesting.
+
 ## Original three-game pilot review
 
 The existing games-final branch incorporates palabra-rebuild at `e17f0919`. The integration order and all 55 registry entries are intact. This report covers three games.

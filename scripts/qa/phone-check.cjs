@@ -155,7 +155,12 @@ function watch([id, level, src]) {
         if (w.emoji && mode === "w2e") W.text[w.es] = mode;
       }
       // Compare actual glyph widths with the grid cell, independent of the card renderer.
-      chipWidth = id === "conecta" && mode !== "w2p" ? 640 / s.scene.dbg().size : undefined;
+      chipWidth =
+        id === "parejas" && mode !== "w2p"
+          ? 190
+          : id === "conecta" && mode !== "w2p"
+            ? 640 / s.scene.dbg().size
+            : undefined;
       own = true;
       try {
         const value = item.apply(this, arguments);
@@ -344,6 +349,14 @@ async function check(b, id, level) {
   return !bad.length;
 }
 (async () => {
+  const manifest = await (await fetch(new globalThis.URL("voice-clips/manifest.json", URL))).json();
+  const atlas = await fetch(new globalThis.URL("pictos/s5.webp", URL));
+  if (
+    !Object.keys(manifest.clips?.narrator || {}).length ||
+    !atlas.ok ||
+    !atlas.headers.get("content-type")?.includes("webp")
+  )
+    throw Error("Preview is missing the voice manifest or picture atlas");
   const b = await chromium.launch();
   let ids = process.argv.slice(2);
   if (!ids.length) {

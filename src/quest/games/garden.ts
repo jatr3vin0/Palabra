@@ -1,20 +1,21 @@
+import { controls } from "./padStart";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import { T } from "../spoken";
 import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
-import { glass, actor, slab, line, oval, ring, type G } from "./field";
+import { actor, slab, line, oval, ring, type G } from "./field";
 export const laberinto: GameDef = {
   id: "laberinto",
   mechanic: "maze",
   name: { es: "El Laberinto", en: "The Maze" },
   icon: "🌿",
   theme: "meadow",
-  goal: 3,
+  goal: 8,
   howto: {
     es: "Busca llaves en los cofres nombrados. Evita guardianes y alcanza la bandera.",
     en: "Find keys in named chests. Dodge guards and reach the flag.",
   },
-  make: (c) => guided(c,"laberinto",()=>garden(c, true)),
+  make: (c) => guided(c, "laberinto", () => garden(c, true)),
 };
 const dirs: Dir[] = ["left", "up", "down", "right"],
   delta = [-1, -11, 11, 1, 0];
@@ -31,6 +32,7 @@ function label(g: G, t: string, x: number, y: number, size = 26, col = "#fff7d8"
   g.fillText(t, x, y);
 }
 export function garden(c: GameCtx, radio = false) {
+  const remove = controls(c, "laberinto", ["↑", "↓"]);
   c.manualEnd = true;
   const level = (c as GameCtx & { level?: number }).level ?? 1;
   let floor = 1,
@@ -67,26 +69,44 @@ export function garden(c: GameCtx, radio = false) {
     cracks = [82, 38];
   const arenas = [14, 18, 16],
     signs = [T.escapeLeft, T.escapeRight, T.jetUp];
+  let chests: number[] = [],
+    read = 0;
+  const quota = () => Math.floor((((floor - 1) * 2 + keys + 1) * c.goal) / 6);
   function reveal() {
     wrong = -1;
     alarm = 0;
     call = undefined;
-    if (!radio || keys >= 2 || c.progress >= Math.floor((floor * c.goal) / 3)) return;
-    call = c.round(2);
-    tools[keys] = (8 - keys * 4) * 11 + 10 * call.options.indexOf(call.target);
+    chests = [];
+    if (!radio || keys >= 2) return;
+    const r = 8 - keys * 4;
+    const candidates = [0, 5, 10, 1, 4, 9, 3, 6, 7, 8, 2];
+    for (const row of [r, r + 2]) {
+      for (const col of candidates) {
+        const a = row * 11 + col;
+        if (!walls.has(a) && a !== me && !chests.some((b) => Math.hypot(X(a) - X(b), Y(a) - Y(b)) < 111))
+          chests.push(a);
+        if (chests.length === 3) break;
+      }
+      if (chests.length === 3) break;
+    }
+    call = c.round(3);
+    read = 3.2;
+    tools[keys] = chests[call.options.indexOf(call.target)];
   }
   function open(a: number) {
-    if (!call || a === wrong || row(a) !== 8 - keys * 4 || (a % 11 !== 0 && a % 11 !== 10)) return;
-    const ok = a === tools[keys],
-      w = call.target;
-    c.answer(ok, X(a), Y(a), undefined, true);
-    c.setPrompt({ say: w.es, es: w.es, en: w.en, emoji: w.emoji });
+    if (!call || !chests.includes(a)) return !radio;
+    const ok = a === tools[keys];
+    c.answer(ok, X(a), Y(a));
+    call = undefined;
     if (ok) shield = 6;
-    else {
+    if (ok && c.progress >= quota()) return true;
+    reveal();
+    if (!ok) {
       wrong = a;
       alarm = 5;
       shield = 0;
     }
+    return false;
   }
   function home() {
     me = from = start;
@@ -107,7 +127,7 @@ export function garden(c: GameCtx, radio = false) {
       walls.add(77 + i);
       walls.add(33 + i);
     }
-    const pattern = level * 3 + floor;
+    const pattern = level + floor;
     for (let i = 0; i < 2; i++) {
       const left = (pattern + i + (floor === 3 ? i : 0)) % 2 === 0;
       gates[i] = (7 - i * 4) * 11 + (left ? 9 : 1);
@@ -126,7 +146,7 @@ export function garden(c: GameCtx, radio = false) {
       [3, 6, 8],
     ][floor - 1])
       walls.add(22 + j);
-    for (const j of [2, 4, 6, 8]) walls.add(j);
+    for (const j of [2, 4, 6, 8]) if (j !== 2 * (1 + Math.floor((level - 1) / 3))) walls.add(j);
     seen.add(me);
     reveal();
   }
@@ -146,7 +166,7 @@ export function garden(c: GameCtx, radio = false) {
     return n < 0 || n >= 121 || Math.abs((n % 11) - (a % 11)) > 1 || walls.has(n) ? -1 : n;
   }
   function step(d: number) {
-    if (c.over || wait || d < 0 || d > 3) return;
+    if (c.over || wait || read > 0 || d < 0 || d > 3) return;
     if (cool) {
       queued = d;
       return;
@@ -201,8 +221,8 @@ export function garden(c: GameCtx, radio = false) {
       if (duel < 3 && radio) c.say(signs[duel]);
     }
     c.sfx("tick");
-    open(n);
-    if (n === tools[keys]) {
+    const unlock = open(n);
+    if (unlock && n === tools[keys]) {
       walls.delete(gates[keys]);
       keys++;
       if (keys === 2 && floor === 3 && radio) c.say(signs[0]);
@@ -210,7 +230,7 @@ export function garden(c: GameCtx, radio = false) {
       c.sfx("good");
       c.fx.burst(X(n), Y(n), "#ffda6f", 10);
     }
-    if (n === exit && floor === 3 && duel < 3) {
+    if (n === exit && (keys < 2 || (floor === 3 && duel < 3))) {
       me = from;
       c.sfx("bad");
       return;
@@ -226,6 +246,10 @@ export function garden(c: GameCtx, radio = false) {
   function update(dt: number) {
     if (c.over) return;
     dt *= c.speed;
+    if (read > 0) {
+      read -= dt;
+      return;
+    }
     t += dt * (alarm > 0 ? 1.4 : 1);
     alarm = Math.max(0, alarm - dt);
     if (wait) {
@@ -235,7 +259,7 @@ export function garden(c: GameCtx, radio = false) {
           home();
           water = 0;
           for (let i = 0; i < keys; i++) walls.delete(gates[i]);
-        } else if (floor === 3) c.finish(true);
+        } else if (floor === 3) c.finish(c.progress >= c.goal);
         else {
           floor++;
           setup();
@@ -278,8 +302,12 @@ export function garden(c: GameCtx, radio = false) {
     }
   }
   function solve() {
-    if (wait || cool || c.over) return;
-    const target = tools[keys] ?? (floor === 3 && duel < 3 ? arenas[duel] : exit);
+    const dir = plan(tools[keys]);
+    if (dir) step(dirs.indexOf(dir));
+  }
+  function plan(goal?: number) {
+    if (wait || read > 0 || cool || c.over) return;
+    const target = goal ?? (floor === 3 && duel < 3 ? arenas[duel] : exit);
     let layer = [{ a: me, first: -1 }];
     const period = (Math.ceil(0.205 / ((8 * c.speed) / 60)) * 8 * c.speed) / 60;
     for (let i = 0; i < 55; i++) {
@@ -288,7 +316,7 @@ export function garden(c: GameCtx, radio = false) {
       for (const p of layer)
         for (const d of [1, 0, 3, 2, 4]) {
           const n = neighbor(p.a, d);
-          if (n < 0 || marked.has(n)) continue;
+          if (n < 0 || marked.has(n) || (chests.includes(n) && n !== target)) continue;
           const now = t + i * period * (alarm > 0 ? 1.4 : 1);
           if (
             shield < (i + 1) * period &&
@@ -297,8 +325,7 @@ export function garden(c: GameCtx, radio = false) {
             continue;
           const first = i ? p.first : d;
           if (n === target) {
-            if (first !== 4) step(first);
-            return;
+            return dirs[first];
           }
           marked.add(n);
           next.push({ a: n, first });
@@ -363,18 +390,21 @@ export function garden(c: GameCtx, radio = false) {
       const x = X(gates[j]),
         y = Y(gates[j]);
       label(g, colors[j], x, y + 22, 15);
-      if (j >= keys) label(g, colors[j], X(tools[j]), Y(tools[j]) + 26, 14);
+
       if (j < keys) label(g, "↑", x, y, 37, "#72ebaf");
       else {
         if (j === keys && call) {
           call.options.forEach((w, i) => {
-            const a = (8 - j * 4) * 11 + 10 * i;
+            const a = chests[i];
             if (a === wrong) {
               label(g, "×", X(a), Y(a), 38, "#ffa374");
               return;
             }
             slab(g, X(a) - 30, Y(a) - 29, 60, 58, "#d89042");
-            c.item(g, w, call!.mode, X(a), Y(a), 53, { hl: +((c.hintOn || wrong >= 0) && w === call!.target) });
+            c.item(g, w, call!.mode, X(a), Y(a), 68, {
+              box: 74,
+              hl: +((c.hintOn || wrong >= 0) && w === call!.target),
+            });
           });
           continue;
         }
@@ -410,12 +440,11 @@ export function garden(c: GameCtx, radio = false) {
       g.restore();
     }
     if (cleared) label(g, "✓", 360, 510, 83);
-    for (let i = 0; i < 4; i++) {
-      glass(g, 6 + i * 180, 865, 168, 126, i === hold ? "#347b6c" : "#255356", 22);
-      label(g, "←↑↓→"[i], 90 + i * 180, 929, 54);
-    }
   }
-  onSurge(c, () => { alarm=0; shield=6; });
+  onSurge(c, () => {
+    alarm = 0;
+    shield = 6;
+  });
   return {
     update,
     draw,
@@ -423,15 +452,32 @@ export function garden(c: GameCtx, radio = false) {
     dir(d: Dir) {
       step(dirs.indexOf(d));
     },
+    destroy: remove,
+    plan,
+    act() {
+      step(1);
+    },
     down(p: Pt) {
-      if (p.y >= 859) {
-        hold = Math.floor(p.x / 180);
-        step(hold);
-      }
+      const dx = p.x - X(me),
+        dy = p.y - Y(me);
+      step(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 3 : 0) : dy > 0 ? 2 : 1);
     },
-    up() {
-      hold = -1;
-    },
-    dbg: () => ({ floor, me, tools, alarm, wrong, gates, keys, hops, wait, dead, seen: seen.size, walls: [...walls] }),
+    dbg: () => ({
+      chests,
+      read,
+      cool,
+      floor,
+      me,
+      tools,
+      alarm,
+      wrong,
+      gates,
+      keys,
+      hops,
+      wait,
+      dead,
+      seen: seen.size,
+      walls: [...walls],
+    }),
   };
 }

@@ -1,20 +1,21 @@
+import { controls } from "./padStart";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import { T } from "../spoken";
 import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
-import { glass, slab, line, oval, ring, type G } from "./field";
+import { slab, line, oval, ring, type G } from "./field";
 export const serpiente: GameDef = {
   id: "serpiente",
   mechanic: "snake",
   name: { es: "La Serpiente Hambrienta", en: "The Hungry Snake" },
   icon: "🐍",
   theme: "desert",
-  goal: 3,
+  goal: 8,
   howto: {
     es: "Come manzanas. La fruta nombrada acorta tu cola. Busca la salida.",
     en: "Eat apples. Named fruit shortens your tail. Reach the exit.",
   },
-  make: (c) => guided(c,"serpiente",()=>orchard(c, true)),
+  make: (c) => guided(c, "serpiente", () => orchard(c, true)),
 };
 const N = 12,
   dirs: Dir[] = ["left", "up", "down", "right"],
@@ -39,6 +40,7 @@ function msg(g: G, t: string, x: number, y: number, size = 25, col = "#fdf3ce") 
   g.fillText(t, x, y);
 }
 export function orchard(c: GameCtx, radio = false) {
+  const remove = controls(c, "serpiente", ["↑", "↓"]);
   c.manualEnd = true;
   const level = (c as GameCtx & { level?: number }).level ?? 1;
   const body: number[] = [],
@@ -57,6 +59,7 @@ export function orchard(c: GameCtx, radio = false) {
     high = 0;
   let call: Round | undefined,
     spots: number[] = [],
+    read = 0,
     extra = 0,
     slow = 0,
     rest = 0;
@@ -79,32 +82,46 @@ export function orchard(c: GameCtx, radio = false) {
   function target() {
     return call ? spots[call.options.indexOf(call.target)] : food;
   }
+  // A fruit or exit needs an approach and a way back out.
+  function routes(n: number) {
+    let exits = 0;
+    for (let d = 0; d < 4; d++) {
+      const a = travel(n, d);
+      if (a >= 0 && !rocks.has(a)) exits++;
+    }
+    return exits;
+  }
   function drop() {
-    if (!radio || call || c.progress >= Math.floor((zone * c.goal) / 3) || eaten < 2 || rest > 0 || eaten >= quota())
-      return;
+    if (!radio || call || c.progress >= Math.floor((zone * c.goal) / 3) || rest > 0) return;
     const free = Array.from({ length: 144 }, (_, i) => i).filter(
       (i) =>
         !rocks.has(i) &&
+        routes(i) >= 3 &&
         distance(i, food) > 2 &&
-        distance(i, body[0]) >= 6 &&
+        distance(i, body[0]) >= 4 &&
         !body.includes(i) &&
         i !== egg &&
         i !== chili &&
         !rival.includes(i),
     );
-    if (!free.length) return;
-    const a = free[Math.floor(Math.random() * free.length)];
-    const far = free.filter((i) => distance(i, a) > 5);
-    if (!far.length) return;
-    spots = [a, far[Math.floor(Math.random() * far.length)]];
-    call = c.round(2);
+    const start = (moves + zone * 19 + level * 11) % 144;
+    for (let j = 0; j < 144; j++) {
+      const k = (j + start) % 144;
+      if (!free.includes(k) || spots.some((a) => distance(a, k) < 4) || [0, 11, 132, 143].includes(k)) continue;
+      spots.push(k);
+      if (spots.length === 3) break;
+    }
+    if (spots.length < 3) {
+      spots = [];
+      return;
+    }
+    call = c.round(3);
+    read = 3.2;
   }
   function take(n: number) {
     if (!call || !spots.includes(n)) return;
-    const w = call.target,
-      ok = n === target();
-    c.answer(ok, X(n), Y(n), undefined, true);
-    c.setPrompt({ say: w.es, es: w.es, en: w.en, emoji: w.emoji });
+    const ok = n === target();
+    c.answer(ok, X(n), Y(n));
     if (ok) {
       body.length = Math.max(4, body.length - 4);
       slow = 24;
@@ -113,9 +130,9 @@ export function orchard(c: GameCtx, radio = false) {
     } else extra += 3;
     call = undefined;
     spots = [];
-    rest = 10;
+    rest = 3;
   }
-  const quota = () => 6 + zone + Math.floor(level / 4);
+  const quota = () => 2 + zone + Math.floor(level / 5);
   const tempo = () =>
     0.278 +
     (slow > 0 ? 0.068 : 0) -
@@ -132,6 +149,7 @@ export function orchard(c: GameCtx, radio = false) {
         !rival.includes(n) &&
         !spots.some((a) => distance(a, n) < 2) &&
         !rocks.has(n) &&
+        routes(n) >= 3 &&
         !body.includes(n) &&
         distance(body[0], n) >= 5
       )
@@ -149,7 +167,10 @@ export function orchard(c: GameCtx, radio = false) {
       if (radio) c.say(T.hotO);
     }
   }
+  const lastVisit = new Int32Array(144);
   function start() {
+    lastVisit.fill(-100);
+    read = 0;
     body.splice(0, body.length, 76, 75, 74, 73);
     turns.length = 0;
     heading = 3;
@@ -162,7 +183,7 @@ export function orchard(c: GameCtx, radio = false) {
     egg = chili = -1;
     heat = 0;
     rival.length = 0;
-    if (radio) c.say(seasons[zone - 1]);
+
     const patterns = [
       [28, 29, 114, 115],
       [26, 38, 50, 93, 105, 117, 44, 45, 98, 99],
@@ -170,6 +191,7 @@ export function orchard(c: GameCtx, radio = false) {
     ];
     for (const a of patterns[zone - 1]) rocks.add(level % 2 ? a : row(a) * 12 + 11 - (a % 12));
     if (level > 4) for (const a of [18, 125, 61, 70]) rocks.add(a);
+    for (const a of [12 + level, 131 - level]) rocks.add(a);
     spawn();
   }
   start();
@@ -182,18 +204,18 @@ export function orchard(c: GameCtx, radio = false) {
   function advance() {
     heading = turns.shift() ?? heading;
     const n = travel(body[0], heading),
-      grow = n === food;
+      grow = n === food && (eaten < quota() || c.progress >= Math.floor((zone * c.goal) / 3));
     if (n < 0 || rocks.has(n) || bites(body, n, grow || extra > 0)) {
       dead = 1.1;
       c.fx.burst(X(body[0]), Y(body[0]), "#f95969", 20);
       c.hurt(X(body[0]), Y(body[0]));
       return;
     }
-    moves++;
+    lastVisit[body[0]] = moves++;
     fresh++;
     if (body.slice(3).filter((b) => distance(b, n) === 1).length >= 2) {
       score += 125;
-      if (radio) c.say(T.nearO);
+
       c.fx.popup(X(n), Y(n), T.nearO, "#ff8");
     }
     if (n === egg) {
@@ -217,7 +239,7 @@ export function orchard(c: GameCtx, radio = false) {
     if (rival.length && moves % 3 === 0 && !grow && eaten < quota()) {
       const j = [0, 1, 2, 3]
         .map((d) => travel(rival[0], d))
-        .filter((b) => b >= 0 && !rocks.has(b) && !body.includes(b) && !rival.includes(b))
+        .filter((b) => b >= 0 && !rocks.has(b) && !body.includes(b) && !rival.includes(b) && !spots.includes(b))
         .sort((a, b) => distance(food, a) - distance(food, b))[0];
       if (j !== undefined) {
         rival.unshift(j);
@@ -233,7 +255,12 @@ export function orchard(c: GameCtx, radio = false) {
         .map((d) => step(food, d))
         .find(
           (b) =>
-            b >= 0 && !rocks.has(b) && !spots.includes(b) && !body.includes(b) && distance(n, b) > distance(n, food),
+            b >= 0 &&
+            routes(b) >= 3 &&
+            !rocks.has(b) &&
+            !spots.includes(b) &&
+            !body.includes(b) &&
+            distance(n, b) > distance(n, food),
         );
       if (j !== undefined) food = j;
       mobile = false;
@@ -250,7 +277,7 @@ export function orchard(c: GameCtx, radio = false) {
       high = Math.max(high, body.length);
       score += body.length * (zone === 2 && fresh > 14 ? 5 : 10);
       if (fresh < 7) score += 60;
-      if (eaten === 4 && radio) c.say(T.fasterP);
+
       c.sfx("pop");
       c.fx.burst(X(n), Y(n), "#ffd45b", 9);
       if (eaten >= quota()) {
@@ -275,7 +302,7 @@ export function orchard(c: GameCtx, radio = false) {
       clear = Math.max(0, clear - dt);
       if (!clear) {
         if (zone === 3) {
-          c.finish(true);
+          c.finish(c.progress >= c.goal);
           return;
         }
         zone++;
@@ -285,6 +312,11 @@ export function orchard(c: GameCtx, radio = false) {
       return;
     }
     if (ready) return;
+    drop();
+    if (call && read > 0) {
+      read -= dt;
+      return;
+    }
     elapsed += dt;
     if (elapsed >= tempo()) {
       elapsed -= tempo();
@@ -293,7 +325,29 @@ export function orchard(c: GameCtx, radio = false) {
   }
   // Replan after each step. Compare escape space as well as distance to fruit.
   function solve() {
+    const d = plan(target());
+    if (d) turn(dirs.indexOf(d));
+  }
+  function plan(goal: number) {
     if (dead || clear || turns.length || c.over) return;
+    // Search through the moving tail, including the first three steps past the fruit.
+    const queue = [{ tail: body, first: -1, depth: 0, after: -1 }],
+      visited = new Set<string>();
+    for (let i = 0; i < queue.length && i < 4000; i++) {
+      const { tail, first, depth, after } = queue[i];
+      if (after >= 3) return dirs[first];
+      for (let d = 0; d < 4; d++) {
+        const n = travel(tail[0], d);
+        if (n < 0 || rocks.has(n) || (spots.includes(n) && n !== goal) || bites(tail, n, n === food || depth < extra))
+          continue;
+        const next = [n, ...tail.slice(0, n === food || depth < extra ? tail.length : -1)];
+        const since = n === goal ? 0 : after < 0 ? -1 : after + 1;
+        const key = next.slice(0, 4).join(",") + ":" + since;
+        if (visited.has(key)) continue;
+        visited.add(key);
+        queue.push({ tail: next, first: first < 0 ? d : first, depth: depth + 1, after: since });
+      }
+    }
     let best = -Infinity,
       choice = heading;
     for (let d = 0; d < 4; d++) {
@@ -302,14 +356,14 @@ export function orchard(c: GameCtx, radio = false) {
       const seen = new Set([
         ...body.slice(0, n === food ? body.length : -1),
         ...rocks,
-        ...spots.filter((i) => i !== target()),
+        ...spots.filter((i) => i !== goal),
         n,
       ]);
       const path = [n],
         dist = [0];
       let length = 999;
       for (let i = 0; i < path.length; i++) {
-        if (path[i] === target()) length = dist[i];
+        if (path[i] === goal) length = dist[i];
         for (let j = 0; j < 4; j++) {
           const b = travel(path[i], j);
           if (b < 0 || seen.has(b)) continue;
@@ -320,15 +374,16 @@ export function orchard(c: GameCtx, radio = false) {
       }
       const rank =
         Math.min(path.length, 34) * 50 -
-        length -
-        (spots.includes(n) && n !== target() ? 1200 : 0) +
+        (n === goal ? 0 : Math.max(0, 12 - (moves - lastVisit[n])) * 2) -
+        (length === 999 ? 100 + distance(n, goal) : length) -
+        (spots.includes(n) && n !== goal ? 1200 : 0) +
         (d === heading ? 0.2 : 0);
       if (rank > best) {
         best = rank;
         choice = d;
       }
     }
-    turn(choice);
+    return dirs[choice];
   }
   function draw(g: G) {
     g.fillStyle = "#112c30";
@@ -377,11 +432,11 @@ export function orchard(c: GameCtx, radio = false) {
         const x = X(spots[i]),
           y = Y(spots[i]);
         ring(g, x, y, 26, "#ffd476");
-        c.item(g, w, call!.mode, x, y, 54, { hl: +(c.hintOn && w === call!.target) });
+        c.item(g, w, call!.mode, x, y, 68, { box: 70, hl: +(c.hintOn && w === call!.target) });
       });
     const x = X(food),
       y = Y(food);
-    if (eaten >= quota()) {
+    if (eaten >= quota() && c.progress >= Math.floor((zone * c.goal) / 3)) {
       ring(g, x, y, 22, "#ffd461");
       msg(g, "➜", x, y, 24);
     } else {
@@ -418,12 +473,12 @@ export function orchard(c: GameCtx, radio = false) {
       slab(g, 204, 441, 312, 77, "#0d2433ec");
       msg(g, dead ? "×" : clear ? "✓" : "←  ↑  ↓  →", 360, 480, 37);
     }
-    for (let i = 0; i < 4; i++) {
-      glass(g, 6 + 180 * i, 874, 168, 118, turns.includes(i) ? "#328c74" : "#26555a", 19);
-      msg(g, "←↑↓→"[i], 90 + i * 180, 932, 56);
-    }
   }
-  onSurge(c, () => { body.length=Math.max(4,body.length-6); slow=28; extra=0; });
+  onSurge(c, () => {
+    body.length = Math.max(4, body.length - 6);
+    slow = 28;
+    extra = 0;
+  });
   return {
     draw,
     update,
@@ -431,11 +486,19 @@ export function orchard(c: GameCtx, radio = false) {
     dir(d: Dir) {
       turn(dirs.indexOf(d));
     },
+    destroy: remove,
+    plan,
+    act() {
+      turn(heading);
+    },
     down(p: Pt) {
-      if (p.y >= 864) turn(Math.floor(p.x / 180));
+      const dx = p.x - X(body[0]),
+        dy = p.y - Y(body[0]);
+      turn(Math.abs(dx) > Math.abs(dy) ? (dx > 0 ? 3 : 0) : dy > 0 ? 2 : 1);
     },
     dbg: () => ({
       body,
+      read,
       spots,
       extra,
       slow,

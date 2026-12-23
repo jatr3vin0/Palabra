@@ -2,7 +2,7 @@
 
 428 of 9191 distinct questLines() entries lack an exact narrator clip in the merged manifest or a corresponding file. Each entry is JSON-quoted to preserve punctuation and whitespace.
 
-The first three batches after pilot-fixes add no spoken lines. The manifest comparison still finds 428 missing entries, including runner warnings such as “¡Salta!” and “¡Agáchate!”. No clips changed.
+The first four batches after pilot-fixes add no spoken lines. The manifest comparison still finds 428 missing entries, including runner warnings such as “¡Salta!” and “¡Agáchate!”. No clips changed.
 
 ## New Simón lines included in the inventory
 

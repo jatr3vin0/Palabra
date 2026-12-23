@@ -23,6 +23,18 @@ const roster = [
   "conecta",
   "bandejas",
   "frases",
+  "empuja",
+  "piedras",
+  "honda",
+  "ladrillos",
+  "buscaminas",
+  "bombas",
+  "flipper",
+  "misiles",
+  "laberinto",
+  "calle",
+  "serpiente",
+  "comecocos",
   "defensor",
   "aviones",
   "capsulas",
@@ -138,6 +150,18 @@ async function play({ id, level, test, pack, realtime = false, replay = false, f
     let plan,
       pieceId = -1;
     const pointerBoard = [
+      "empuja",
+      "piedras",
+      "honda",
+      "ladrillos",
+      "buscaminas",
+      "bombas",
+      "flipper",
+      "misiles",
+      "laberinto",
+      "calle",
+      "serpiente",
+      "comecocos",
       "defensor",
       "aviones",
       "capsulas",
@@ -183,6 +207,7 @@ async function play({ id, level, test, pack, realtime = false, replay = false, f
       scene.update(0.3);
       if (before === JSON.stringify(debug())) throw Error("Start ignored");
     }
+    let snakeMove = -1;
     const blind = test === "C",
       wrong = test === "D";
     const pick = () => (wrong ? (target + 1) % choices : target);
@@ -197,7 +222,91 @@ async function play({ id, level, test, pack, realtime = false, replay = false, f
         else d ? scene.dir(d) : scene.act();
         actions++;
       }
-      if (id === "defensor") {
+      if (id === "empuja") {
+        if (state.dock) {
+          if (!state.read && frames % 10 === 0) input(state.fork === (blind ? 1 : pick()) ? "down" : "right");
+        } else if (!state.clock && !state.clear) {
+          const n = scene.next();
+          if (n != null) input(["left", "up", "down", "right"][n]);
+        }
+      } else if (id === "piedras") {
+        if (!state.read && !state.wet && !state.flight) {
+          const dest = state.marked && !blind ? pick() : 0;
+          input(dest === state.lane ? undefined : dest > state.lane ? "right" : "left");
+        }
+      } else if (id === "honda") {
+        if (!state.clear && !state.orb && !state.cool && !state.read) {
+          const dest = state.marked && !blind ? pick() : (state.pieces.find((p) => p.hp && p.kind === "gem")?.col ?? 0);
+          input(state.lane === dest ? undefined : "right");
+        }
+      } else if (id === "ladrillos") {
+        if (!state.clear && !state.drain) {
+          if (state.ready) input();
+          else {
+            const aim = state.kit && !blind ? 155 + 205 * pick() : state.kit ? state.b.x : state.aim();
+            if (Math.abs(state.x - aim) > 12) input(aim > state.x ? "right" : "left");
+          }
+        }
+      } else if (id === "buscaminas") {
+        if (!state.retry && !state.clear && !state.read) {
+          const d = state.deduction;
+          const flag = state.started && !state.scanning && d < 0;
+          let dest = !state.started
+            ? 14
+            : state.scanning
+              ? state.report
+                ? state.markers[blind ? 0 : pick()]
+                : -1
+              : Math.abs(d) - 1;
+          const i = state.cursor;
+          if (dest >= 0) {
+            if (flag !== state.mark) input("down");
+            else if (i === dest) input();
+            else input(i % 6 !== dest % 6 ? (i % 6 > dest % 6 ? "left" : "right") : i > dest ? "up" : "down");
+          }
+        }
+      } else if (id === "bombas") {
+        if (!state.read && !state.walk && !state.retry && !state.clear) {
+          const d = scene.plan(state.call ? state.slots[blind ? 0 : pick()] : -1);
+          if (d != null) input(["left", "up", "down", "right"][d]);
+        }
+      } else if (id === "flipper") {
+        if (!state.read && !state.clear && !state.delay) {
+          const b = state.b;
+          if (state.call && !blind && state.lit === pick()) input("up");
+          else if (state.parked) input("left");
+          else if (b.y + Math.max(0, b.vy) * 0.098 > 709 && b.y < 832 && b.vy > 0) {
+            input(b.x < 360 ? "left" : "right");
+            if (Math.abs(b.x - 360) < 49) input("down");
+          } else if (b.y > 640 && Math.hypot(b.vx, b.vy) < 85 && state.shake < 1) input("down");
+        }
+      } else if (id === "misiles") {
+        if (!state.read && !state.clear) {
+          const p = scene.track(state.call && !blind ? pick() : -1);
+          if (p) input(state.chosen === p.pad ? "up" : (state.chosen + 1) % 3 === p.pad ? "right" : "left");
+        }
+      } else if (id === "laberinto") {
+        if (!state.cool && !state.wait && state.read <= 0) {
+          const d = scene.plan(state.chests[blind ? 0 : pick()]);
+          if (d) input(d);
+        }
+      } else if (id === "calle") {
+        if (!state.delay && !state.cool) {
+          const d = scene.plan(blind ? -1 : state.stops[pick()]);
+          if (d) input(d);
+        }
+      } else if (id === "serpiente") {
+        if (!state.turns.length && state.read <= 0 && (state.moves !== snakeMove || state.ready)) {
+          snakeMove = state.moves;
+          const d = scene.plan(!blind && state.spots.length ? state.spots[pick()] : state.food);
+          if (d) input(d);
+        }
+      } else if (id === "comecocos") {
+        if (state.read <= 0 && state.want < 0) {
+          const d = scene.plan(!blind && state.fruit.length ? state.fruit[pick()] : -1);
+          if (d) input(d);
+        }
+      } else if (id === "defensor") {
         const { x, y, vx, vy, width, hubs, heights, people, raiders, burst, live, face, landing } = state;
         const diff = (a) => ((a - x + width * 1.5) % width) - width / 2;
         const carrying = people.some((p) => p.status === "aboard");

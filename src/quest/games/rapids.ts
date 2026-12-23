@@ -1,21 +1,22 @@
+import { controls } from "./padStart";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import { T } from "../spoken";
 import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
 import { clamp } from "../draw";
-import { glass, line, oval, ring, slab, runner, type G } from "./field";
+import { line, oval, ring, slab, runner, type G } from "./field";
 export const piedras: GameDef = {
   id: "piedras",
   mechanic: "ordered-stepping",
   name: { es: "Las Piedras del Pantano", en: "Swamp Stepping Stones" },
   icon: "🪨",
   theme: "water",
-  goal: 3,
+  goal: 8,
   howto: {
     es: "Apunta, mantén y suelta. Las piedras nombradas guardan tu avance.",
     en: "Aim, hold and release. Named stones save your progress.",
   },
-  make: (c) => guided(c,"piedras",()=>rapids(c, true)),
+  make: (c) => guided(c, "piedras", () => rapids(c, true)),
 };
 type Rock = { n: number; lane: number; h: number; base: number; amp: number; bank: boolean };
 function label(g: G, t: string, x: number, y: number, size = 27, col = "#fff9e1") {
@@ -28,6 +29,9 @@ function label(g: G, t: string, x: number, y: number, size = 27, col = "#fff9e1"
 const air = 0.67;
 export function rapids(c: GameCtx, radio = false) {
   c.manualEnd = true;
+  const remove = controls(c, "piedras", ["↥"]);
+  let read = 0,
+    lane = 1;
   const level = (c as GameCtx & { level?: number }).level ?? 1;
   const end = 30,
     rows: Rock[][] = [];
@@ -36,13 +40,13 @@ export function rapids(c: GameCtx, radio = false) {
     const bank = n % 10 === 0;
     if (n) height += n % 4 === 1 ? 148 : 169 + Math.floor((40 * (1 + Math.sin(n * 11 + level))) / 2);
     rows.push(
-      (bank ? [0] : [0, 1]).map((lane) => ({
+      (bank ? [0] : [0, 1, 2]).map((lane) => ({
         n,
         lane,
         h: height,
         bank,
-        base: bank ? 360 : lane ? 511 : 209,
-        amp: bank ? 0 : 49 + level * 3 + (n % 3) * 8,
+        base: bank ? 360 : 146 + 214 * lane,
+        amp: bank ? 0 : 24 + level * 2 + (n % 3) * 5,
       })),
     );
   }
@@ -67,7 +71,8 @@ export function rapids(c: GameCtx, radio = false) {
   let call: Round | undefined,
     beacon = 0,
     checkpoint = rock,
-    grip = 0, weak = -1;
+    grip = 0,
+    weak = -1;
   let gust = 0,
     poison = 0,
     streak = 0,
@@ -75,7 +80,7 @@ export function rapids(c: GameCtx, radio = false) {
     soft = 0,
     frog = false;
   const wind = () => (rock.n > 1 ? Math.sin(rock.n + t * 0.8) * 42 : 0);
-  const tilt = (a: Rock) => !a.bank && a.n % 5 === 2;
+  const tilt = (a: Rock) => !a.bank && (a.n + level) % 5 === 2;
   const bug = () => rock.n % 10 === 8 && !call;
   const mirror = (u: number) => (poison > 0 ? 720 - u : u);
   function station(a: Rock) {
@@ -84,47 +89,51 @@ export function rapids(c: GameCtx, radio = false) {
       checkpoint = a;
       home = a.n;
     }
-    if (call && a.n >= beacon) {
-      if (a.n === beacon) {
-        const w = call.target,
-          ok = w === call.options[a.lane];
-        c.answer(ok, x, 788, undefined, true);
-        c.setPrompt({ say: w.es, es: w.es, en: w.en, emoji: w.emoji });
-        if (ok) {
-          grip = 8;
-        checkpoint = a;
-          home = a.n;
-          c.sfx("good");
-        } else weak = a.n;
-      }
+    if (call && a.n === beacon) {
+      const ok = call.target === call.options[a.lane];
+      c.answer(ok, x, 788);
       call = undefined;
+      if (ok) {
+        grip = 8;
+        checkpoint = a;
+        home = a.n;
+      } else {
+        weak = a.n;
+        rock = checkpoint;
+        view = h = rock.h;
+        x = aim = px(rock, t);
+        c.fx.burst(x, 785, "#da493c", 24);
+      }
     }
     if (
       !call &&
-      a.n > beacon &&
-      a.n % 10 >= 2 &&
-      a.n % 10 <= 7 &&
-      c.progress < Math.floor(((1 + Math.floor(a.n / 10)) * c.goal) / 3)
+      !c.over &&
+      rock.n < end &&
+      rock.n % 10 !== 9 &&
+      c.progress < Math.floor(((1 + Math.floor(rock.n / 10)) * c.goal) / 3)
     ) {
-      beacon = a.n + 2;
-      call = c.round(2);
+      beacon = rock.n + 1;
+      call = c.round(3);
+      read = 3.2;
     }
   }
-  const px = (a: Rock, time: number) => a.base + a.amp * Math.sin(a.n * 1.82 + level + time * (a.lane ? 1.4 : -1.18));
+  station(rock);
+  const px = (a: Rock, time: number) =>
+    a.base + a.amp * Math.sin(a.n * 1.82 + level + time * (a.lane === 1 ? 1.4 : -1.18));
   const fragile = (a: Rock) => !a.bank && a.n % 3 === 0 && a.lane === (a.n / 3 + level) % 2;
-  const life = () => (grip>0 ? 3 : 0) + (weak === rock.n || fragile(rock) ? 1.9 : normal());
+  const life = () => (grip > 0 ? 3 : 0) + (weak === rock.n || fragile(rock) ? 1.9 : normal());
   const normal = () => Math.max(2.8, 5.5 - level * 0.17 - rock.n * 0.036);
   const radius = (a: Rock) => (a.bank ? 290 : 87 - level * 2);
   const dy = (a: Rock) => (a.bank ? 62 : 49 - level * 0.8);
-  const guide = () => clamp(aim, Math.max(28, x - 470), Math.min(692, x + 470));
+  const guide = () => clamp(aim, 28, 692);
   function down(p: Pt) {
-    if (c.over || wet || flight) return;
+    if (c.over || wet || flight || read > 0) return;
     charging = true;
     aim = mirror(p.x);
     power = 56;
   }
   function launch() {
-    if (wet || flight || c.over) return;
+    if (wet || flight || c.over || read > 0) return;
     charging = false;
     flight = 0.001;
     ox = x;
@@ -138,7 +147,7 @@ export function rapids(c: GameCtx, radio = false) {
       c.extraCoins += 2;
       c.sfx("good");
     }
-    if (rock.n % 5 === 3 && Math.abs(tx - 360) < 72) {
+    if (!call && rock.n % 5 === 3 && Math.abs(tx - 360) < 72) {
       if (tx < 360) {
         th += 106;
         tx = px(rows[rock.n + 1][0], t + air);
@@ -166,12 +175,12 @@ export function rapids(c: GameCtx, radio = false) {
   function land() {
     for (let n = rock.n + 1; n <= end; n++)
       for (const a of rows[n]) {
+        if (call && n !== beacon) continue;
         if (((x - px(a, t)) / radius(a)) ** 2 + ((h - a.h) / dy(a)) ** 2 > 1) continue;
         soft = Math.abs(h - a.h) < 18 ? 1.1 : 0;
         if (soft && Math.abs(x - px(a, t)) < 35) {
           c.extraCoins += Math.min(4, ++streak);
           if (streak % 4 === 0) shield = true;
-          if (radio && streak > 1) c.say(T.jumpAgain);
         } else streak = 0;
         if (frog && a.lane === 0) {
           c.extraCoins++;
@@ -179,8 +188,7 @@ export function rapids(c: GameCtx, radio = false) {
         }
         frog = a.n % 10 === 5;
         rock = a;
-        if (radio && frog) c.say(T.leafR);
-        if (radio && bug()) c.say(T.dragonR);
+
         age = 0;
         landed++;
         h = a.h;
@@ -192,7 +200,7 @@ export function rapids(c: GameCtx, radio = false) {
           home = n;
           c.sfx("good");
         } else c.sfx("pop");
-        if (n === end) c.finish(true);
+        if (n === end) c.finish(c.progress >= c.goal);
         return;
       }
     splash();
@@ -200,6 +208,11 @@ export function rapids(c: GameCtx, radio = false) {
   function update(dt: number) {
     if (c.over) return;
     dt *= c.speed;
+    if (read > 0) {
+      read = Math.max(0, read - dt);
+      view += (h - view) * Math.min(1, dt * 8);
+      return;
+    }
     t += dt;
     grip -= dt;
     poison -= dt;
@@ -212,6 +225,7 @@ export function rapids(c: GameCtx, radio = false) {
         x = aim = px(rock, t);
         age = 0;
         power = 148;
+        if (call) beacon = rock.n + 1;
       }
       return;
     }
@@ -228,7 +242,7 @@ export function rapids(c: GameCtx, radio = false) {
         age += dt * (frog ? 1.65 : soft > 0 ? 0.55 : 1);
         x = px(rock, t) + (tilt(rock) ? (rock.lane ? 1 : -1) * Math.min(114, age ** 2 * 17) : 0);
         if (tilt(rock) && age > 2.28 && rock !== checkpoint) splash();
-        if (rock !== checkpoint && age > life()) splash();
+        else if (rock !== checkpoint && age > life()) splash();
       }
       if (charging) power = 56 + ((power - 56 + dt * 237) % 313);
       else {
@@ -238,18 +252,18 @@ export function rapids(c: GameCtx, radio = false) {
     }
     view += Math.min(1, dt * 7) * (h - view);
   }
+  function jump() {
+    if (wet || flight || read || rock.n >= end || c.over) return;
+    const row = rows[rock.n + 1],
+      a = row[lane] ?? row[0];
+    aim = px(a, t + air) - wind();
+    power = a.h - h;
+    launch();
+  }
   function solve() {
-    if (wet || flight || c.over || rock.n >= end) return;
-    const pair = rows[rock.n + 1];
-    let a = pair[rock.lane] ?? pair[0];
-    if (fragile(a)) a = pair[1 - a.lane];
-    if (call && a.n === beacon) a = pair[call.options.indexOf(call.target)];
-    if (!charging) {
-      down({ x: px(a, t + air), y: 938 });
-      return;
-    }
-    aim = (a.bank ? 360 : px(a, t + air)) - wind();
-    if (power >= a.h - h - 17) launch();
+    if (wet || flight || read || c.over) return;
+    lane = call ? call.options.indexOf(call.target) : 0;
+    jump();
   }
   function draw(g: G) {
     g.fillStyle = "#0d637c";
@@ -293,7 +307,7 @@ export function rapids(c: GameCtx, radio = false) {
           }
           if (call && a.n === beacon) {
             const w = call.options[a.lane];
-            c.item(g, w, call.mode, u, v, 85, { hl: +(c.hintOn && w === call.target) });
+            c.item(g, w, call.mode, u, v, 85, { box: 103, hl: +(c.hintOn && w === call.target) });
           }
           if (a === checkpoint) label(g, "⚑", u - 49, v - 32, 32, "#ffce68");
           if (a === rock && a !== checkpoint && !flight)
@@ -302,13 +316,10 @@ export function rapids(c: GameCtx, radio = false) {
       }
     const v = 803 - h + view;
     if (!flight && !wet) {
-      const u = guide() + wind();
-      if (frog) {
-        label(g, "🐸", x + 38, v, 37);
-        label(g, "🍃", px(rows[rock.n + 1][0], t), v - 160, 30);
-      }
+      const u = charging ? guide() + wind() : px(rows[rock.n + 1]?.[lane] ?? rows[rock.n + 1]?.[0] ?? rock, t + air);
+      if (!call && frog) label(g, "🍃", px(rows[rock.n + 1][0], t), v - 160, 30);
       if (bug()) label(g, "🪰 " + T.dragonR, 360, v - 171, 23);
-      if (rock.n % 5 === 3) {
+      if (!call && rock.n % 5 === 3) {
         label(g, "🟢 sube", 318, v - 86, 18);
         label(g, "🟣 veneno", 417, v - 86, 18);
       }
@@ -325,14 +336,7 @@ export function rapids(c: GameCtx, radio = false) {
     slab(g, 19, 153, 682, 58, "#112f46", 16);
     label(g, "⚑  " + rock.n + " / " + end, 145, 182);
     label(g, "◆ " + home, 556, 182);
-    glass(g, 16, 893, 688, 92, "#113449", 18);
-    slab(g, 41, 930, (power / 370) * 635, 17, "#5ce7d7", 7);
-    const need = rows[rock.n + 1]?.[0].h - h;
-    if (!flight && need > 0) {
-      const bar = 41 + (need / 370) * 635;
-      slab(g, bar - 30, 924, 60, 27, "#8ed844a8");
-      label(g, "justo", bar, 910, 17);
-    }
+
     label(
       g,
       poison > 0 ? "veneno" : (wind() > 0 ? "viento →" : "← viento") + " ×" + streak + (shield ? " ◈" : ""),
@@ -342,7 +346,11 @@ export function rapids(c: GameCtx, radio = false) {
     );
     if (wet) label(g, "↶  ◆ " + home, 360, 867, 37);
   }
-  onSurge(c, () => { poison=0; weak=-1; grip=12; });
+  onSurge(c, () => {
+    poison = 0;
+    weak = -1;
+    grip = 12;
+  });
   return {
     draw,
     update,
@@ -357,14 +365,33 @@ export function rapids(c: GameCtx, radio = false) {
         launch();
       }
     },
+    destroy: remove,
     dir(d: Dir) {
-      if (!flight && !wet) {
-        if (d === "right" || d === "left")
-          aim = clamp(aim + (poison > 0 ? -1 : 1) * (d === "right" ? 34 : -34), 30, 690);
-        else power = clamp(power + (d === "up" ? 17 : -17), 55, 368);
-      }
+      if (flight || wet) return;
+      if (d === "left" || d === "right") lane = clamp(lane + (d === "right" ? 1 : -1), 0, 2);
+      else jump();
     },
-    act: launch,
-    dbg: () => ({ rock, beacon, weak, x, h, aim, power, home, jumps, landed, wet, flight, ox, oh, age, t }),
+    act: jump,
+    dbg: () => ({
+      rock,
+      beacon,
+      weak,
+      x,
+      h,
+      aim,
+      power,
+      home,
+      jumps,
+      landed,
+      wet,
+      flight,
+      ox,
+      oh,
+      age,
+      t,
+      read,
+      lane,
+      marked: !!call,
+    }),
   };
 }

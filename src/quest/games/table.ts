@@ -1,21 +1,22 @@
+import { controls } from "./padStart";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import { T } from "../spoken";
 import type { GameCtx, GameDef, Pt, Dir, Round } from "../engine";
 import { clamp } from "../draw";
-import { glass, actor, line, slab, ring, oval, type G } from "./field";
+import { actor, line, slab, ring, oval, type G } from "./field";
 export const flipper: GameDef = {
   id: "flipper",
   mechanic: "bumper-table",
   name: { es: "Mesa de estrellas", en: "Star Table" },
   icon: "🎱",
   theme: "night",
-  goal: 3,
+  goal: 8,
   howto: {
     es: "Usa las paletas. Asegura la bola al iluminarse el parachoques indicado.",
     en: "Flip to light stars. Claim protection when the named bumper flashes.",
   },
-  make: (c) => guided(c,"flipper",()=>table(c, true)),
+  make: (c) => guided(c, "flipper", () => table(c, true)),
 };
 type Rail = [number, number, number, number];
 const rails: Rail[] = [
@@ -47,12 +48,14 @@ function label(g: G, t: string, x: number, y: number, size = 26, col = "#fff") {
 }
 export function table(c: GameCtx, radio = false) {
   c.manualEnd = true;
+  const remove = controls(c, "flipper", ["◎", "↯"]);
+  let read = 0;
   const level = (c as GameCtx & { level?: number }).level ?? 1;
   let b = { x: 647, y: 657, vx: 0, vy: 0, spin: 0, angle: 0 };
   const bumpers = [
-    { x: 202, y: 377 },
-    { x: 518, y: 377 },
-    { x: 360, y: 519 },
+    { x: 186 + (level % 4) * 15, y: 376 + (level % 2) * 38 },
+    { x: 534 - (level % 3) * 20, y: 376 + ((level + 1) % 2) * 38 },
+    { x: 360 + Math.round(Math.cos(level) * 39), y: 502 + (level % 4) * 9 },
   ];
   const bats = [0, 1].map((i) => ({ side: i, angle: 0.38, omega: 0, hold: false, tap: 0 }));
   const lamps = [0, 0, 0];
@@ -80,7 +83,6 @@ export function table(c: GameCtx, radio = false) {
     charge = 0,
     radioDelay = 0;
   const multi: (typeof b)[] = [],
-    words: Round["target"][] = [],
     letters = "LUNAS",
     phrase = [T.firstEgg, T.thenT, T.finalT],
     steps = ["puente", "puerta", "ciudad"];
@@ -94,7 +96,6 @@ export function table(c: GameCtx, radio = false) {
     skill = false,
     orbit = 0,
     extra = false,
-    wordTick = 0,
     slot = -1,
     shieldHit = false;
   const strength = () => Math.min(2, Math.floor(time * 1.9) % 3);
@@ -109,6 +110,7 @@ export function table(c: GameCtx, radio = false) {
   function tune() {
     if (!radio || c.progress >= c.goal) return;
     call = c.round(3);
+    read = 3.2;
     lit = -1;
     charge = 0;
   }
@@ -118,10 +120,15 @@ export function table(c: GameCtx, radio = false) {
     const w = call.target,
       ok = call.options[lit] === w,
       p = bumpers[lit];
-    c.answer(ok, p.x, p.y, undefined, true);
-    c.setPrompt({ say: w.es, es: w.es, en: w.en, emoji: w.emoji });
+    c.answer(ok, p.x, p.y);
     if (ok) {
-      words.push(w);
+      // Magnetic return shoots the live ball out of the selected bumper.
+      if (parked) launch();
+      b.x = p.x;
+      b.y = p.y - 65;
+      b.vx = (360 - p.x) * 2.1;
+      b.vy = -560;
+      light(lit);
       score += 750;
       save = Math.max(save, 10);
       c.fx.burst(p.x, p.y, "#fff8bc", 15);
@@ -161,7 +168,7 @@ export function table(c: GameCtx, radio = false) {
   function nudge() {
     if (parked || delay || tilt > 0 || clear) return;
     shake += 1;
-    if (radio) c.say(shake > 1.7 ? T.dangerT : T.watchBird);
+
     if (shake > 2.55) {
       tilt = 2.4;
       shake = 0;
@@ -202,13 +209,9 @@ export function table(c: GameCtx, radio = false) {
   }
   function light(i: number) {
     lamps[i] = 0.32;
-    if (call && call.options[i] && !(charge > 0 && call.target === call.options[lit])) {
-      charge = 1.75;
-      lit = i;
-    }
+
     if (i === 2 && flips) kick = true;
     if (i === mode && flips) {
-      if (radio) c.say(phrase[mode]);
       if (++mode === 3) {
         score += 1500;
         mode = 0;
@@ -232,7 +235,7 @@ export function table(c: GameCtx, radio = false) {
     last = i;
     hits++;
     chain++;
-    if (hits === quota) {
+    if (hits === quota && bank < banks) {
       bank++;
       hits = 0;
       last = -1;
@@ -240,7 +243,7 @@ export function table(c: GameCtx, radio = false) {
       score += 500;
       c.extraCoins += 2;
       c.sfx("good");
-      if (bank === banks) clear = 1.5;
+      if (bank === banks && (!radio || c.progress >= c.goal)) clear = 1.5;
     }
   }
   function physics(dt: number, other = false) {
@@ -325,8 +328,7 @@ export function table(c: GameCtx, radio = false) {
         drains++;
         chain = 0;
       } else c.sfx("flip");
-      wordTick = 0;
-      delay = 0.95 + Math.min(words.length, 6) * 0.7;
+      delay = 0.95;
       b.vx = b.vy = 0;
     }
   }
@@ -337,7 +339,16 @@ export function table(c: GameCtx, radio = false) {
     orbit -= dt;
     charge -= dt;
     radioDelay -= dt;
-    if (radio && !call && radioDelay <= 0 && !clear && c.progress < c.goal) tune();
+    if (radio && !call && radioDelay <= 0 && !clear && !delay && c.progress < c.goal) tune();
+    if (call && read > 0) {
+      read = Math.max(0, read - dt);
+      return;
+    }
+    if (call) {
+      lit = strength();
+      charge = 1.75;
+    }
+    if (!clear && bank === banks && c.progress >= c.goal) clear = 1.5;
     save -= dt;
     bonus -= dt;
     tilt -= dt;
@@ -345,18 +356,12 @@ export function table(c: GameCtx, radio = false) {
     for (let i = 0; i < 3; i++) lamps[i] -= dt;
     if (clear) {
       clear -= dt;
-      if (clear <= 0) c.finish(true);
+      if (clear <= 0) c.finish(c.progress >= c.goal);
       return;
     }
     if (delay) {
       delay -= dt;
-      if (words.length && (wordTick -= dt) <= 0) {
-        const w = words.shift()!;
-        wordTick = 0.7;
-        score += 200 * mult;
-        c.fx.popup(360, 559, (w.emoji ?? "") + " " + w.es + " +" + 200 * mult, "#fff");
-        if (radio) c.say(w.es);
-      }
+
       if (delay <= 0) {
         delay = 0;
         parked = true;
@@ -383,12 +388,13 @@ export function table(c: GameCtx, radio = false) {
     }
   }
   function pilot() {
-    if (clear || delay) return;
+    if (clear || delay || read) return;
+    if (call && lit === call.options.indexOf(call.target)) claim();
     if (parked) {
       launch();
       return;
     }
-    if (call && charge > 0 && call.target === call.options[lit]) claim();
+
     const soon = b.y + Math.max(0, b.vy) * 0.098;
     if (soon > 709 && b.y < 832 && b.vy > 0) {
       flip(b.x < 360 ? 0 : 1);
@@ -420,26 +426,23 @@ export function table(c: GameCtx, radio = false) {
       ring(g, x, y, 47 + (lamps[i] > 0 ? 6 : 0), slings[i]);
       oval(g, x, y, 37, 37, lamps[i] > 0 ? "#fff7cf" : "#33375d");
       const w = call?.options[i];
-      if (call && w) c.item(g, w, call.mode, x, y, 72, { hl: +(c.hintOn && w === call.target) });
+      if (call && w) c.item(g, w, call.mode, x, y, 78, { box: 92, hl: +(c.hintOn && w === call.target) });
       else label(g, "✦", x, y, 42, slings[i]);
       if (charge > 0 && lit === i) ring(g, x, y, 64, "#ffdf78", charge / 1.75);
     }
-    if (parked && call)
-      call.options.forEach((w, i) => {
-        label(g, w.es, 180 * i + 180, 310, 16, i === strength() ? "#ffdc62" : "#a6b8d6");
-      });
+
     for (let j = 0; j < 5; j++) label(g, letters[j], 216 + j * 72, 651, 22, j < spell ? "#5cfbbc" : "#d8a2ff");
     for (let i = 0; i < 2; i++)
       label(g, i ? T.moonL : T.sunT, 202 + i * 316, 455, 17, locks & (1 << i) ? "#f7e768" : "#fff");
     label(g, phrase[mode] + " · " + steps[mode] + " ×" + mult, 360, 593, 19);
     label(g, kick ? "escudo" : "fuera", 171, 818, 20);
     label(g, magnet ? T.grabT : "—", 555, 816, 20);
-    label(g, ["🍎 manzana", "🍐 pera", "🌙 luna"][spin], 360, 351, 18);
+    label(g, ["◆", "✦", "☾"][spin], 360, 351, 18);
     for (const a of multi) oval(g, a.x, a.y, 17, 17, "#ffd979");
     if (save > 0 || tilt > 0 || bonus > 0)
       label(
         g,
-        tilt > 0 ? "TILT" : bonus > 0 ? (skill ? "★ +300" : "BANK +500") : "SAVE " + Math.ceil(save),
+        tilt > 0 ? "⚠" : bonus > 0 ? (skill ? "★ +300" : "★ +500") : "◈ " + Math.ceil(save),
         360,
         629,
         26,
@@ -461,35 +464,49 @@ export function table(c: GameCtx, radio = false) {
       oval(g, b.x + 10 * Math.cos(b.angle), b.y + 10 * Math.sin(b.angle), 3, 3, "#8791ce");
       g.restore();
     }
-    for (let i = 0; i < 3; i++) {
-      const x = i * 240 + 120;
-      glass(g, x - 114, 877, 228, 114, i === 1 ? "#774869" : i ? "#983e77" : "#285793", 18);
-      label(g, i === 1 ? (parked ? "LAUNCH" : charge > 0 ? "CLAIM" : "NUDGE") : i ? "RIGHT" : "LEFT", x, 930, 29);
-    }
+
     if (clear || delay) {
       slab(g, 145, 403, 430, 80, "#1e2144");
-      label(g, clear ? "TABLE CLEAR" : rescued ? "BALL SAVED" : "DRAIN", 360, 443, 32);
+      label(g, clear ? "★ ✓ ★" : rescued ? "◈" : "↶", 360, 443, 32);
     }
   }
   function control(d: Dir) {
+    if (read || delay || clear) return;
     if (d === "up") {
+      if (call) {
+        claim();
+        return;
+      }
       if (parked) launch();
       else grab();
     } else if (d === "down") nudge();
     else flip(d === "left" ? 0 : 1);
   }
-  onSurge(c, () => { save=12; tilt=0; shake=0; });
+  onSurge(c, () => {
+    save = 12;
+    tilt = 0;
+    shake = 0;
+  });
   return {
     update: tick,
     draw,
     solve: pilot,
+    destroy: remove,
     act() {
-      if (parked) launch();
-      else if (charge > 0) claim();
-      else nudge();
+      control("up");
     },
     dir: control,
     down(p: Pt) {
+      if (read || delay || clear) return;
+      if (call) {
+        const i = bumpers.findIndex((a) => Math.hypot(a.x - p.x, a.y - p.y) < 72);
+        if (i >= 0) {
+          lit = i;
+          charge = 1.75;
+          claim();
+          return;
+        }
+      }
       if (parked) {
         launch();
         return;
@@ -512,6 +529,10 @@ export function table(c: GameCtx, radio = false) {
     },
     dbg: () => ({
       b,
+      read,
+      clear,
+      delay,
+      shake,
       slot,
       mode,
       locks,

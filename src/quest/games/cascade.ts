@@ -1,3 +1,4 @@
+import { controls } from "./padStart";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import { T } from "../spoken";
@@ -10,12 +11,12 @@ export const honda: GameDef = {
   name: { es: "La Honda de David", en: "David's Sling" },
   icon: "🪨",
   theme: "desert",
-  goal: 2,
+  goal: 8,
   howto: {
     es: "Arrastra y suelta. La torre nombrada devuelve tu tiro.",
     en: "Pull back and release. The named tower refunds your shot.",
   },
-  make: (c) => guided(c,"honda",()=>cascade(c, true)),
+  make: (c) => guided(c, "honda", () => cascade(c, true)),
 };
 const ax = 163,
   ay = 727,
@@ -39,6 +40,17 @@ function label(g: G, t: string, x: number, y: number, size = 27, col = "#fff8da"
 }
 export function cascade(c: GameCtx, radio = false) {
   c.manualEnd = true;
+  const remove = controls(c, "honda", ["↗", "✦"]);
+  let lane = 1,
+    read = 0;
+  const quota = () => Math.ceil((stage * c.goal) / 5);
+  function armor() {
+    if (radio && !call && c.progress < quota() && !c.over) {
+      call = c.round(3);
+      read = 3.2;
+    }
+    aim = arc(lane);
+  }
   const level = (c as GameCtx & { level?: number }).level ?? 1;
   const pieces: Piece[] = [],
     bits: Orb[] = [];
@@ -57,8 +69,7 @@ export function cascade(c: GameCtx, radio = false) {
     retry = false;
   let call: Round | undefined,
     refunds = 0;
-  const verbs = [T.breakH, T.flyA, T.fallingBridge, T.divideH],
-    materials = [T.woodH, T.glassH, T.stoneH];
+  const materials = [T.woodH, T.glassH, T.stoneH];
   let chosen = 0,
     verb = 0,
     wind = 0,
@@ -71,15 +82,13 @@ export function cascade(c: GameCtx, radio = false) {
     medal = 0,
     cross = false;
   const split: Orb[] = [];
-  const open = () => clock % 3 < 2.12;
+
   function make() {
-    call = radio && c.progress < Math.ceil((stage * c.goal) / 5) ? c.round(2) : undefined;
     pieces.length = bits.length = split.length = 0;
     gold = false;
     medal = 0;
     clock = 0;
-    wind = stage < 3 ? 0 : stage % 2 ? 44 : -55;
-    if (radio && wind) c.say(wind > 0 ? T.windRightH : T.windLeftH);
+    wind = stage < 3 ? 0 : (stage % 2 ? 44 : -55) + (level - 5) * 6;
     orb = handle = undefined;
     cool = clear = 0;
     stock = level >= 7 ? 5 : 6;
@@ -105,6 +114,7 @@ export function cascade(c: GameCtx, radio = false) {
       if (stage >= 3 && col === (level + stage) % 3) add("stone", 95, 52);
       if (stage === 5 && col === 2) add("cap", 110, 26);
     }
+    armor();
   }
   make();
   function ball(p: Pt): Orb {
@@ -113,8 +123,8 @@ export function cascade(c: GameCtx, radio = false) {
     return { x: ax, y: ay, vx: dx * 5.9, vy: -dy * 6.65 };
   }
   function project(a: Orb, dt: number) {
+    a.x += dt * (a.vx + 0.5 * dt * wind);
     a.vx += dt * wind;
-    a.x += dt * a.vx;
     a.y += dt * a.vy + dt * dt * 561;
     a.vy += dt * 1122;
   }
@@ -130,27 +140,21 @@ export function cascade(c: GameCtx, radio = false) {
     }
   }
   function collide(p: Piece) {
-    if (call && p.kind === "gem" && !open() && !wild) {
-      c.sfx("bad");
-      return;
-    }
     if (first === -1) first = p.col;
     if (p.kind === (stage < 3 ? "wood" : "stone")) medal |= 1;
     if (verb === 2) medal |= 2;
-    if (call && p.col < 2) {
-      const w = call.target,
-        ok = call.options[p.col] === w;
-      c.answer(ok, p.x, p.y, undefined, true);
-      c.setPrompt({ say: w.es, es: w.es, en: w.en, emoji: w.emoji });
+    if (call) {
+      const ok = call.options[p.col] === call.target;
+      c.answer(ok, p.x, p.y);
       if (ok) {
         stock++;
         refunds++;
         gold = p.kind === "gem";
-        if (gold) medal |= 4;
         boost = true;
       }
       call = undefined;
-    }
+      if (!ok || c.progress < quota()) return;
+    } else if (radio && c.progress < quota()) return;
     if (p.kind === "gem") direct++;
     breakPiece(p, boost || wild || (verb === 0 && p.kind === "stone") ? 2 : 1);
     if (verb === 2 || wild) {
@@ -179,7 +183,6 @@ export function cascade(c: GameCtx, radio = false) {
           if (first !== p.col && !cross) {
             cross = true;
             c.extraCoins += 3;
-            if (radio) c.say(T.chainH);
           }
           if (!cross && p.col < 2) {
             const q = pieces.find((z) => z.col === p.col + 1 && z.kind === "wood" && z.hp && Math.abs(z.y - p.y) < 98);
@@ -187,7 +190,6 @@ export function cascade(c: GameCtx, radio = false) {
               breakPiece(q);
               cross = true;
               c.extraCoins += 2;
-              if (radio) c.say(T.chainH);
             }
           }
           breakPiece(p);
@@ -198,7 +200,7 @@ export function cascade(c: GameCtx, radio = false) {
     }
   }
   function shoot(p: Pt) {
-    if (c.over || clear || cool || orb || !stock) return;
+    if (read || c.over || clear || cool || orb || !stock) return;
     verb = chosen;
     wild = gold;
     gold = cross = false;
@@ -225,6 +227,7 @@ export function cascade(c: GameCtx, radio = false) {
   function update(dt: number) {
     if (c.over) return;
     dt *= c.speed;
+    read = Math.max(0, read - dt);
     clock += dt;
     reveal -= dt;
     if (clear) {
@@ -232,7 +235,7 @@ export function cascade(c: GameCtx, radio = false) {
       if (!clear) {
         if (!retry) {
           if (stage === 5) {
-            c.finish(true);
+            c.finish(c.progress >= c.goal);
             return;
           }
           stage++;
@@ -272,7 +275,8 @@ export function cascade(c: GameCtx, radio = false) {
     if (cool) {
       cool = Math.max(0, cool - dt);
       if (!cool) {
-        if (!pieces.some((p) => p.hp && p.kind === "gem")) {
+        if (stock) armor();
+        if (!pieces.some((p) => p.hp && p.kind === "gem") && (!radio || c.progress >= quota())) {
           clear = 1.45;
           c.extraCoins += stock + Number(!!(medal & 1)) + Number(!!(medal & 2)) + Number(!!(medal & 4));
           c.sfx("good");
@@ -285,32 +289,49 @@ export function cascade(c: GameCtx, radio = false) {
     }
   }
   function dir(d: Dir) {
+    if (d === "up") {
+      act();
+      return;
+    }
     if (orb || cool || clear) return;
-    if (d === "down" && aim.y <= ay - 30) {
+    if (d === "down") {
       chosen = (chosen + 1) % 4;
       return;
     }
-    if (d === "left" || d === "right") aim.x = clamp(aim.x + (d === "left" ? -5 : 5), 15, 152);
-    else aim.y = clamp(aim.y + (d === "up" ? 5 : -5), ay - 30, ay + 155);
+    lane = (lane + (d === "right" ? 1 : 2)) % 3;
+    aim = arc(lane);
   }
   function solve() {
-    if (clear || cool || orb || c.over) return;
+    if (clear || cool || orb || read || c.over) return;
+    lane = call ? call.options.indexOf(call.target) : (pieces.find((p) => p.hp && p.kind === "gem")?.col ?? 0);
+    shoot(arc(lane));
+  }
+  function arc(col: number) {
     let best = -Infinity,
       choice: Pt | undefined;
     const remaining = new Set(pieces.filter((p) => p.hp && p.kind === "gem").map((p) => p.col));
-    for (let x = 20; x < 151; x += 5)
-      for (let y = 712; y < 884; y += 5) {
+    for (let x = 16; x < 151; x += 4)
+      for (let y = 720; y <= 882; y += 3) {
         const a = ball({ x, y });
-        for (let i = 0; i < 175 && a.x < 742 && a.y < ground; i++) {
-          project(a, 1 / 94);
+        // Reject glancing paths past another tower even when frame subdivision changes.
+        let margin = 30;
+        for (let i = 0; i < 320 && a.x < 742 && a.y < ground; i++) {
+          project(a, 1 / 180);
+          for (const q of pieces) {
+            if (q.hp && q.col !== col)
+              margin = Math.min(
+                margin,
+                Math.max(Math.abs(q.x - a.x) - q.w / 2 - 15, Math.abs(q.y - a.y) - q.h / 2 - 15),
+              );
+          }
           const p = hit(a);
           if (!p) continue;
           const value =
-            (call && call.options[p.col] === call.target ? 400 : 0) +
+            (p.col === col ? 1000 + margin * 8 : 0) +
             (remaining.has(p.col) ? 200 : 0) +
             (p.kind === "wood" ? 55 : p.kind === "cap" ? 33 : p.kind === "gem" ? 22 : 0) -
-            Math.abs(p.y - a.y) * 0.2 -
-            Math.abs(i - 63) * 0.09;
+            Math.abs(p.y - a.y) * 0.3 -
+            Math.abs(p.x - a.x) * 0.1;
           if (value > best) {
             best = value;
             choice = { x, y };
@@ -318,7 +339,7 @@ export function cascade(c: GameCtx, radio = false) {
           break;
         }
       }
-    shoot(choice ?? aim);
+    return choice ?? aim;
   }
   function draw(g: G) {
     const grad = g.createLinearGradient(0, 0, 0, ground);
@@ -338,7 +359,7 @@ export function cascade(c: GameCtx, radio = false) {
       if (kind === "gem") {
         oval(g, x, y, 28, 28, "#134462");
         ring(g, x, y, 25, "#59ffef");
-        label(g, call && !open() && p.col < 2 ? "🔒" : "◆", x, y, 29, "#9affff");
+        label(g, call ? "🔒" : "◆", x, y, 29, "#9affff");
       } else {
         slab(g, x - w / 2, y - h / 2, w, h, kind === "stone" ? "#516079" : "#843f31", 6);
         slab(g, x - w / 2 + 5, y - h / 2 + 5, w - 10, h - 11, kind === "stone" ? "#8893ae" : "#e79752", 4);
@@ -349,9 +370,9 @@ export function cascade(c: GameCtx, radio = false) {
     if (call)
       call.options.forEach((w, i) => {
         const gem = pieces.find((p) => p.col === i && p.kind === "gem")!;
-        const y = gem.y - 147;
-        line(g, gem.x, y + 42, gem.x, gem.y - 32, "#fff5cd", 4);
-        c.item(g, w, call!.mode, gem.x, y, 100, { hl: +(c.hintOn && w === call!.target) });
+        const y = 291;
+        line(g, gem.x, y + 42, gem.x, gem.y - 32, i === lane ? "#fc5" : "#fff5cd", i === lane ? 9 : 3);
+        c.item(g, w, call!.mode, gem.x, y, 96, { box: 108, hl: +(c.hintOn && w === call!.target) });
       });
     for (const a of bits) if (a.y < ground) slab(g, a.x, a.y, 12, 11, "#ffbf79", 3);
     line(g, ax, ground, ax, ay + 63, "#4d2931", 28);
@@ -374,28 +395,14 @@ export function cascade(c: GameCtx, radio = false) {
     label(g, "● " + stock, 353, 194);
     label(g, "◆ " + (direct + chain), 572, 194);
     if (clear) label(g, retry ? "↶" : "✓", 360, 377, 83);
-    for (let i = 0; i < 4; i++) {
-      slab(g, i * 177 + 6, 908, 170, 76, i === chosen ? "#b14e27" : "#292440");
-      label(g, verbs[i], 91 + i * 177, 945, 21);
-    }
+    label(g, ["●", "↓", "✶", "⋔"][chosen], 128, 517, 42);
+    label(g, "▼", 357 + 130 * lane, 365, 32, "#ffd44f");
     for (const s of split) oval(g, s.x, s.y, 16, 16, "#ff8647");
-    label(g, "arriba", 269, 501, 19);
-    label(
-      g,
-      (wind ? (wind > 0 ? T.windRightH : T.windLeftH) : "") +
-        " " +
-        (gold ? "🟡" : "") +
-        " " +
-        [1, 2, 4].map((i) => (medal & i ? "★" : "☆")).join(""),
-      360,
-      249,
-      20,
-    );
-    if (wind)
-      for (let i = 0; i < 5; i++) label(g, "🍃", (720 + ((120 * i + clock * wind) % 720)) % 720, 300 + i * 45, 17);
-    if (call) label(g, open() ? call.target.es : "🔒", 150, 320, 20);
   }
-  onSurge(c, () => { wind=0; stock+=2; });
+  onSurge(c, () => {
+    wind = 0;
+    stock += 2;
+  });
   return {
     draw,
     update,
@@ -403,11 +410,6 @@ export function cascade(c: GameCtx, radio = false) {
     act,
     dir,
     down(p: Pt) {
-      if (p.y >= 900 && !orb) {
-        chosen = clamp(Math.floor(p.x / 180), 0, 3);
-        if (radio) c.say(verbs[chosen]);
-        return;
-      }
       if (orb) {
         act();
         return;
@@ -423,6 +425,23 @@ export function cascade(c: GameCtx, radio = false) {
         handle = undefined;
       }
     },
-    dbg: () => ({ stock, refunds, stage, spent, chain, direct, orb, aim, cool, clear, retry, pieces }),
+    destroy: remove,
+    dbg: () => ({
+      read,
+      lane,
+      marked: !!call,
+      stock,
+      refunds,
+      stage,
+      spent,
+      chain,
+      direct,
+      orb,
+      aim,
+      cool,
+      clear,
+      retry,
+      pieces,
+    }),
   };
 }

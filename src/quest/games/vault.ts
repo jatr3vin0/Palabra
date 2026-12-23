@@ -1,20 +1,21 @@
+import { controls } from "./padStart";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
 import { T } from "../spoken";
-import { glass, line, oval, slab, runner, ring, retain, type G } from "./field";
+import { line, oval, slab, runner, ring, retain, type G } from "./field";
 export const bombas: GameDef = {
   id: "bombas",
   mechanic: "crate-maze",
   name: { es: "Galería de chispas", en: "Spark Vault" },
   theme: "castle",
   icon: "💣",
-  goal: 3,
+  goal: 8,
   howto: {
     es: "Atrae guardianes con chispas. Busca la herramienta indicada y escapa.",
     en: "Lure guards with sparks. Retrieve the named tool and escape.",
   },
-  make: (c) => guided(c,"bombas",()=>vault(c, true)),
+  make: (c) => guided(c, "bombas", () => vault(c, true)),
 };
 const N = 81,
   X = (p: number) => 72 + 72 * (p % 9),
@@ -42,6 +43,7 @@ function label(g: G, t: string, x: number, y: number, size = 26, col = "#fff") {
   g.fillText(t, x, y);
 }
 export function vault(c: GameCtx, radio = false) {
+  const remove = controls(c, "bombas", ["↑", "↓"]);
   c.manualEnd = true;
   const level = (c as GameCtx & { level?: number }).level ?? 1;
   const wall = new Uint8Array(N),
@@ -94,16 +96,35 @@ export function vault(c: GameCtx, radio = false) {
     ringStep = 10,
     trap = false,
     perfect = true;
+  let read = 0;
+  const quota = () => Math.floor((c.goal * stage) / stages);
   function deliver() {
-    if (
-      !radio ||
-      c.progress >= c.goal ||
-      (tool >= Math.ceil((c.goal - c.progress + tool) / (stages - stage + 1)) && stage < stages)
-    )
-      return;
-    slots = tool === 0 ? [2, 18] : tool === 1 ? [24, 56] : [58, 22];
-    if (slots.some((i) => Math.abs(X(pos) - X(i)) + Math.abs(Y(pos) - Y(i)) < 130)) return;
-    call = c.round(2);
+    if (!radio || c.progress >= quota() || seeds.length || c.over) return;
+    slots = [];
+    const n = paths(pos, true);
+    // Only offer crates that can each be reached without walking over another.
+    const candidates = Array.from(q.slice(1, n)).reverse();
+    for (const p of candidates) {
+      if (p === exit || prize[p] || glow[p] || slots.some((a) => Math.hypot(X(a) - X(p), Y(a) - Y(p)) < 145)) continue;
+      slots.push(p);
+      let valid = true;
+      for (const goal of slots) {
+        paths(pos, true, goal);
+        if (step[goal] === -1) {
+          valid = false;
+          break;
+        }
+      }
+      if (!valid) {
+        slots.pop();
+        continue;
+      }
+      if (slots.length === 3) break;
+    }
+    if (slots.length === 3) {
+      call = c.round(3);
+      read = 3.2;
+    } else slots = [];
   }
   function collect() {
     if (!call) return;
@@ -111,16 +132,16 @@ export function vault(c: GameCtx, radio = false) {
     if (i < 0) return;
     const w = call.target,
       ok = w === call.options[i];
-    c.answer(ok, X(pos), Y(pos), undefined, true);
-    c.setPrompt({ es: w.es, en: w.en, emoji: w.emoji, say: w.es });
+    c.answer(ok, X(pos), Y(pos));
     protect = ok;
-    if(ok) capacity=2;
+    if (ok) capacity = 2;
     if (ok) {
       kick = true;
       left += 9;
       c.fx.burst(X(pos), Y(pos), "#8af8fb", 12);
     }
     call = undefined;
+    slots = [];
     tool++;
     wait = 3;
   }
@@ -134,7 +155,6 @@ export function vault(c: GameCtx, radio = false) {
     tool = 0;
     wait = 0;
     protect = false;
-    deliver();
     pos = prev = 0;
     walk = 0;
     hold = tap = -1;
@@ -158,7 +178,7 @@ export function vault(c: GameCtx, radio = false) {
     prize[3] = 1;
     wall[42] = 2;
     prize[42] = 3;
-    if (radio) c.say(stage === 1 ? T.boxV : T.barrelV);
+
     prize[27] = 2;
     wall[36] = 2;
     wall[40] = 2;
@@ -169,7 +189,6 @@ export function vault(c: GameCtx, radio = false) {
       masks.push({ pos: p, prev: p, delay: 1 + i * 0.5, slide: 0, kind: i % 3, gone: false });
     }
   }
-  setup();
   function rays(p: number, n: number, visit: (i: number) => void) {
     visit(p);
     for (let d = 0; d < 4; d++) {
@@ -214,7 +233,7 @@ export function vault(c: GameCtx, radio = false) {
     if (n > 1) {
       c.extraCoins += n;
       c.fx.popup(X(a.pos), Y(a.pos), numbers[n] ?? "×" + n, "#fff");
-      if (radio) c.say(numbers[Math.min(10, n)]);
+      if (radio && !call) c.say(numbers[Math.min(10, n)]);
     }
     a.wait = -1;
     rays(a.pos, a.size, (i) => {
@@ -258,7 +277,7 @@ export function vault(c: GameCtx, radio = false) {
   const q = new Int16Array(N),
     step = new Int8Array(N),
     danger = new Uint8Array(N);
-  function paths(p: number, avoid = false) {
+  function paths(p: number, avoid = false, goal = -1) {
     step.fill(-1);
     step[p] = 4;
     q[0] = p;
@@ -269,10 +288,7 @@ export function vault(c: GameCtx, radio = false) {
         if (
           (avoid ? blocked(t) : t < 0 || wall[t]) ||
           step[t] !== -1 ||
-          (avoid &&
-            ((call && slots.includes(t) && call.options[slots.indexOf(t)] !== call.target) ||
-              glow[t] ||
-              masks.some((a) => a.pos === t)))
+          (avoid && ((slots.includes(t) && t !== goal) || glow[t] || masks.some((a) => a.pos === t)))
         )
           continue;
         step[t] = j === 0 ? d : step[q[j]];
@@ -301,6 +317,10 @@ export function vault(c: GameCtx, radio = false) {
   function update(dt: number) {
     if (c.over) return;
     dt *= c.speed;
+    if (read > 0) {
+      read = Math.max(0, read - dt);
+      return;
+    }
     time += dt;
     blink -= dt;
     wait -= dt;
@@ -309,7 +329,7 @@ export function vault(c: GameCtx, radio = false) {
       clear -= dt;
       if (clear <= 0) {
         clear = 0;
-        if (stage === stages) c.finish(true);
+        if (stage === stages) c.finish(c.progress >= c.goal);
         else setup();
       }
       return;
@@ -328,7 +348,7 @@ export function vault(c: GameCtx, radio = false) {
     }
     left -= dt;
     if (left <= ringStep && ringStep > 0) {
-      if (radio) c.say(numbers[ringStep]);
+      if (radio && !call) c.say(numbers[ringStep]);
       for (const i of [9 - ringStep + 1, 72 + ringStep - 2])
         if (i !== exit && i > 0 && i < 80 && i !== pos && !masks.some((a) => a.pos === i) && !wall[i])
           glow[i] = Math.max(left, 1);
@@ -352,7 +372,10 @@ export function vault(c: GameCtx, radio = false) {
     }
     walk = Math.max(0, walk - dt);
     if (!walk) {
-      if (!call && wait <= 0 && tool < 3) deliver();
+      if (!call && wait <= 0) {
+        deliver();
+        if (call) return;
+      }
       collect();
       if (prize[pos]) {
         if (prize[pos] === 3) {
@@ -362,7 +385,6 @@ export function vault(c: GameCtx, radio = false) {
           range = Math.min(4, range + 1);
           if (radio) {
             flash = 1.7;
-            if (wait < 1) c.say(T.vaultRange);
           }
         } else {
           capacity = 2;
@@ -371,7 +393,7 @@ export function vault(c: GameCtx, radio = false) {
         prize[pos] = 0;
         c.sfx("good");
       }
-      if (pos === exit && !masks.length && !glow[pos]) {
+      if (pos === exit && !masks.length && !glow[pos] && (!radio || c.progress >= quota())) {
         if (perfect) c.extraCoins += 3;
         if (left >= 40) c.extraCoins++;
         clear = 1.4;
@@ -410,7 +432,7 @@ export function vault(c: GameCtx, radio = false) {
         }
         if (d >= 0 && d < 4) {
           const n = adj(a.pos, d);
-          if (!masks.some((m) => m.pos === n)) {
+          if (!(call && slots.includes(n)) && !masks.some((m) => m.pos === n)) {
             a.prev = a.pos;
             a.pos = n;
             a.slide = 1;
@@ -422,30 +444,34 @@ export function vault(c: GameCtx, radio = false) {
     }
     retain(masks, (a) => !a.gone);
   }
+  setup();
   function pilot() {
+    const d = plan(call ? slots[call.options.indexOf(call.target)] : -1);
+    if (d === 4) plant();
+    else if (d !== undefined) tap = d;
+  }
+  function plan(goal: number) {
+    if (read) return;
     if (walk || retry || clear) return;
     danger.fill(0);
     for (const s of seeds) rays(s.pos, s.size, (i) => (danger[i] = 1));
-    const n = paths(pos, true);
+    const n = paths(pos, true, goal);
     if (danger[pos] || glow[pos]) {
       for (let j = 1; j < n; j++)
         if (!danger[q[j]]) {
-          tap = step[q[j]];
-          return;
+          return step[q[j]];
         }
       return;
     }
     if (seeds.length) return;
     if (call) {
-      const t = slots[call.options.indexOf(call.target)];
+      const t = goal;
       if (step[t] >= 0 && step[t] < 4) {
-        tap = step[t];
-        return;
+        return step[t];
       }
     }
     if (!masks.length && !wall[exit] && step[exit] >= 0) {
-      tap = step[exit];
-      return;
+      return step[exit] < 4 ? step[exit] : undefined;
     }
     let best = Infinity,
       target = -1;
@@ -464,8 +490,8 @@ export function vault(c: GameCtx, radio = false) {
         target = t;
       }
     }
-    if (target === pos) plant();
-    else if (target >= 0) tap = step[target];
+    if (target === pos) return 4;
+    if (target >= 0) return step[target];
   }
   function draw(g: G) {
     g.fillStyle = "#171734";
@@ -505,7 +531,7 @@ export function vault(c: GameCtx, radio = false) {
           y = Y(slots[i]),
           w = call.options[i];
         slab(g, x - 34, y - 34, 68, 68, "#1b7277");
-        c.item(g, w, call.mode, x, y, 63, { hl: +(c.hintOn && call.target === w) });
+        c.item(g, w, call.mode, x, y, 68, { box: 70, hl: +(c.hintOn && call.target === w) });
       }
     for (const a of seeds) {
       const x = X(a.pos),
@@ -537,29 +563,30 @@ export function vault(c: GameCtx, radio = false) {
     label(g, (remote ? "📡" : "") + (glove ? "🧤" : "") + (kick ? "👟" : "") + "◉ " + masks.length, 269, 191);
     label(g, flash > 0 ? T.vaultRange : "✦ " + range, 435, 191, flash > 0 ? 21 : 26);
     label(g, Math.ceil(left) + " s", 621, 191, 26, left < 10 ? "#ff8051" : "#ffdd92");
-    for (let i = 0; i < 5; i++) {
-      glass(g, 7 + i * 142, 883, 134, 109, i === 4 ? "#b94679" : "#424471");
-      label(g, ["←", "↑", "↓", "→", "✦"][i], 74 + i * 142, 937, 44);
-    }
+    slab(g, 280, 866, 160, 110, "#b94679");
+    label(g, "✦", 360, 920, 53);
     if (retry || clear) {
       slab(g, 138, 445, 444, 84, "#171642");
-      label(g, clear ? "VAULT OPEN" : "TRY AGAIN", 360, 487, 32);
+      label(g, clear ? "✦ ✓ ✦" : "↶", 360, 487, 32);
     }
   }
-  onSurge(c, () => { capacity=2; protect=true; });
+  onSurge(c, () => {
+    capacity = 2;
+    protect = true;
+  });
   return {
     draw,
     update,
     solve: pilot,
+    destroy: remove,
+    plan,
     act: plant,
     dir(d: Dir) {
       tap = dirs.indexOf(d);
     },
     down(p: Pt) {
-      if (p.y >= 877) {
-        if (p.x >= 568) plant();
-        else tap = hold = Math.floor(p.x / 142);
-      } else {
+      if (p.y >= 866) plant();
+      else {
         const dx = p.x - X(pos),
           dy = p.y - Y(pos);
         if (Math.hypot(dx, dy) < 48) plant();
@@ -571,6 +598,10 @@ export function vault(c: GameCtx, radio = false) {
     },
     dbg: () => ({
       pos,
+      read,
+      walk,
+      retry,
+      clear,
       wall: Array.from(wall),
       prize: Array.from(prize),
       masks,
