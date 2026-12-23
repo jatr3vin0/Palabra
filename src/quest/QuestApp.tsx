@@ -428,7 +428,7 @@ export function QuestApp(): ReactNode {
                   <div className="relative h-5 flex-1 overflow-hidden rounded-full bg-white/60 shadow-inner">
                     <div className="h-full rounded-full bg-gradient-to-r from-amber-300 to-emerald-400 transition-all duration-300" style={{ width: `${hud ? (hud.progress / hud.goal) * 100 : 0}%` }} />
                   </div>
-                  <div className="rounded-full bg-white/80 px-4 py-1 text-[26px] font-extrabold text-amber-700">⭐ {hud?.score ?? 0}</div>
+                  <div className={`whitespace-nowrap rounded-full px-4 py-1 text-[26px] font-extrabold ${featuredNow ? "bg-fuchsia-500 text-white" : "bg-white/80 text-amber-700"}`}>⭐ {hud?.score ?? 0}{featuredNow && <span className="text-[18px]"> ×2</span>}</div>
                 </div>
                 {prompt && (
                   <div className="pointer-events-auto absolute left-3 right-3 top-[76px] flex items-center gap-3 rounded-3xl bg-white/92 px-4 py-2 shadow-lg">
@@ -450,7 +450,6 @@ export function QuestApp(): ReactNode {
             {/* ------------------------------------------------ RESULT */}
             {screen === "play" && <Toasts items={toasts} />}
             {screen === "play" && <GoldenRibbon />}
-            {screen === "play" && featuredNow && <div className="pointer-events-none absolute bottom-[26px] right-3 z-20 rounded-full bg-fuchsia-500 px-3 py-1 text-[20px] font-extrabold text-white shadow">⭐ ×2</div>}
             {album && <AlbumPanel route={route()} say={say} onClose={() => { setAlbum(false); hub.current?.setFrozen(false); }} />}
             {league && <LeaguePanel say={say} onClose={() => { setLeague(false); hub.current?.setFrozen(false); }} />}
             {parent && <ParentPanel onClose={() => { setParent(false); hub.current?.setFrozen(false); }} />}

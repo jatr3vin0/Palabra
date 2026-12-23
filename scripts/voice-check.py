@@ -16,6 +16,14 @@ sp = os.path.join(cl, "f5-state.json")
 st = json.load(open(sp))["clips"] if os.path.exists(sp) else {}
 lines = [(v, t, f) for v, d in man.items() for t, f in d.items()]
 missing = [l for l in lines if not os.path.exists(os.path.join(cl, l[2]))]
+# The manifest only knows lines it was generated from. Compare it with everything the games can say NOW, or "0 missing" can be false.
+say = "import {questLines} from './src/quest/corpus'; console.log(JSON.stringify(questLines()))"
+r = subprocess.run(["bun", "-e", say], cwd=root, capture_output=True, text=True)
+if r.returncode: print("FAIL: could not list the game lines (needs bun)\n" + r.stderr[-400:]); sys.exit(2)
+game = json.loads(r.stdout.strip().splitlines()[-1]); known = man.get("narrator", {})
+unlisted = [t for t in dict.fromkeys(game) if t not in known]
+print(f"{len(set(game))} lines the games can say: {len(unlisted)} not in the manifest")
+for t in unlisted[:15]: print(f"   no recording: {t[:70]!r}")
 status = {"f5": [], "fallback": [], "never": []}
 for v, t, f in lines:
     s = st.get(f)
@@ -31,7 +39,7 @@ if "--asr" in sys.argv:
     r = subprocess.run([py, "-c", code], input=json.dumps([(v, t, os.path.join(cl, f)) for v, t, f in sample]), text=True)
     if r.returncode: sys.exit(1)
 rc = subprocess.run([sys.executable, os.path.join(root, "scripts", "check-voice-clips.py")]).returncode
-if missing or rc: print("FAIL: missing or broken clips — run scripts/voice.sh"); sys.exit(2)
+if missing or rc or unlisted: print("FAIL: missing or broken clips — run scripts/voice.sh"); sys.exit(2)
 if "--strict" in sys.argv and (status["fallback"] or status["never"]):
     print("FAIL (--strict): every spoken line must be F5-verified — run scripts/voice.sh, then fix any fallback lines (reword them or add a pronunciation override)"); sys.exit(1)
 print("OK")
