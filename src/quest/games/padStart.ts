@@ -15,7 +15,7 @@ export function controls(c: GameCtx, id: string, actions?: readonly [string, str
     bombas: "✦",
     piramide: "◆",
     hamburguesa: "✦",
-    excava: "✦",
+    excava: "◎",
     arcoiris: "🌈",
     pompas: "◉",
     nieve: "❄",

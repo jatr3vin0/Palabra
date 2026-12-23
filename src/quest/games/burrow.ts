@@ -60,6 +60,11 @@ export function mine(c: GameCtx, radio = false) {
   let read = 0;
   const level = (c as GameCtx & { level?: number }).level ?? 1,
     stages = 3 + Number(level >= 7);
+  const layer = Math.min(4, Math.floor((level - 1) / 2));
+  const minerals = ["#874633", "#176872", "#893e71", "#536591", "#a03e21"];
+  const fault = new Uint8Array(W * H);
+  let quake = 0,
+    routeTo = -1;
   const ground = new Uint8Array(W * H),
     beasts: Beast[] = [],
     rocks: Stone[] = [];
@@ -104,7 +109,7 @@ export function mine(c: GameCtx, radio = false) {
     silence = 0,
     bonus = 0;
   function warn(word: string) {
-    if (radio && silence <= 0) {
+    if (radio && !kit && silence <= 0) {
       c.say(word);
       silence = 1.5;
     }
@@ -115,6 +120,7 @@ export function mine(c: GameCtx, radio = false) {
       kit = undefined;
       return;
     }
+    routeTo = -1;
     kit = c.round(3);
     read = 3.2;
     silence = 2;
@@ -122,6 +128,45 @@ export function mine(c: GameCtx, radio = false) {
     bins = [at(0, row), at(4, row === 8 ? 2 : row), at(8, row)];
     if (bins[1] === pos) bins[1] = at(4, 1);
     held = tap = -1;
+  }
+  function split() {
+    // Loosen the supports beneath the closest rocks. Their fall still uses
+    // the same warning, crush and gem physics as digging by hand.
+    quake = 1.45;
+    fault.fill(0);
+    let count = 0;
+    const pattern = (depth + layer - 1) % 5;
+    for (let d = 0; d < W && count < 2; d++)
+      for (const r of rocks) {
+        if (r.gone || r.fall || Math.abs((r.pos % W) - (pos % W)) !== d || count === 2) continue;
+        count++;
+        const col = r.pos % W;
+        for (let n = r.pos + W; n < W * H; n += W) {
+          const y = Math.floor(n / W);
+          fault[n] = 1;
+          if (pattern === 1 && col > 0) fault[n - 1] = 1;
+          if (pattern === 2 && col < W - 1) fault[n + 1] = 1;
+          if (pattern === 3 && y === 5) fault.fill(1, 5 * W, 6 * W);
+          if (pattern === 4 && y % 2 === 0) {
+            if (col > 0) fault[n - 1] = 1;
+            if (col < W - 1) fault[n + 1] = 1;
+          }
+        }
+        r.warn = 0.48;
+      }
+    for (let x = 0; x < W; x++) fault[W * Math.floor(pos / W) + x] = 1;
+    for (let i = 0; i < fault.length; i++)
+      if (fault[i] && !blocked(i)) {
+        ground[i] = 1;
+        if (i % 3 === 0) c.fx.burst(X(i), Y(i), "#ffcf65", 5);
+      }
+    for (const b of beasts)
+      if (fault[b.pos]) {
+        b.fire = 0;
+        b.delay = 1.85;
+      }
+    blink = Math.max(blink, 1.65);
+    c.sfx("pop");
   }
   function collect() {
     const i = bins.indexOf(pos);
@@ -131,7 +176,13 @@ export function mine(c: GameCtx, radio = false) {
     c.answer(ok, X(pos), Y(pos));
     silence = 2;
     hose = ok ? hose + 2 : 3;
-    if (ok) drill = Math.max(8, drill);
+    if (ok) {
+      drill = Math.max(8, drill);
+      split();
+    } else {
+      blink = Math.max(blink, 1.3);
+      c.fx.burst(X(pos), Y(pos), "#ff6529", 25);
+    }
     helmet = ok ? 1 : 0;
     bonus = ok ? 1.7 : -1.7;
     kit = undefined;
@@ -139,6 +190,8 @@ export function mine(c: GameCtx, radio = false) {
     else supply = 1;
   }
   function setup() {
+    quake = 0;
+    routeTo = -1;
     depth++;
     carrying = false;
     perfect = true;
@@ -254,7 +307,23 @@ export function mine(c: GameCtx, radio = false) {
     return 0;
   }
   function pump() {
-    if (read || away || exit || carrying) return;
+    if (read || away || exit) return;
+    if (carrying) {
+      routeTo = entry;
+      c.sfx("tick");
+      return;
+    }
+    // Snap the hose to an exposed creature when the facing tunnel is empty.
+    let nearest = hose + 1;
+    for (const b of beasts)
+      if (!b.gone && !b.ghost)
+        for (let d = 0; d < 4; d++) {
+          const distance = range(b.pos, d);
+          if (distance && distance < nearest) {
+            nearest = distance;
+            face = d;
+          }
+        }
     held = tap = -1;
     pumping = true;
     nozzle = 0.42;
@@ -345,6 +414,7 @@ export function mine(c: GameCtx, radio = false) {
       read = reading(c, read - dt);
       return;
     }
+    quake = Math.max(0, quake - dt);
     time += dt;
     food -= dt;
     drill -= dt;
@@ -397,6 +467,7 @@ export function mine(c: GameCtx, radio = false) {
         return;
       }
       collect();
+      if (routeTo === pos) routeTo = -1;
       if (pos === miner && !saved) {
         saved = true;
         carrying = true;
@@ -413,7 +484,13 @@ export function mine(c: GameCtx, radio = false) {
         return;
       }
       const key = dirs.findIndex((d) => c.held(d as "up" | "down" | "left" | "right"));
-      if (key >= 0) release();
+      if (key >= 0) {
+        routeTo = -1;
+        release();
+      } else if (routeTo >= 0 && !pumping && !kit) {
+        let next = path(pos, routeTo, true);
+        if (next >= 0) tap = next;
+      }
       if (!pumping) step(key >= 0 ? key : tap >= 0 ? tap : held);
       tap = -1;
     }
@@ -485,7 +562,7 @@ export function mine(c: GameCtx, radio = false) {
   }
   function paint(g: G) {
     const earth = g.createLinearGradient(0, 200, 0, 910);
-    earth.addColorStop(0, "#874633");
+    earth.addColorStop(0, minerals[(layer + depth - 1) % 5]);
     earth.addColorStop(1, depth === 1 ? "#482039" : "#26284b");
     g.fillStyle = earth;
     g.fillRect(0, 0, 720, 1000);
@@ -508,14 +585,17 @@ export function mine(c: GameCtx, radio = false) {
           if (j % W && ground[j - 1]) slab(g, x - S, y - size / 2, S, size, fill, 0);
           if (ground[j - W]) slab(g, x - size / 2, y - 61, size, 61, fill, 0);
         }
-    if (kit)
-      kit.options.forEach((w, i) => {
-        const x = X(bins[i]),
-          y = Y(bins[i]);
-        slab(g, x - 35, y - 39, 70, 78, "#21788f", 15);
-        slab(g, x - 15, y - 45, 30, 8, "#c2ffff", 3);
-        c.item(g, w, kit!.mode, x, y, 68, { box: 71, hl: +(c.hintOn && w === kit!.target) });
-      });
+    if (quake > 0) {
+      g.save();
+      g.globalAlpha = Math.min(1, quake * 1.1);
+      for (let n = 0; n < fault.length; n++)
+        if (fault[n]) {
+          if (n >= W && fault[n - W]) line(g, X(n), Y(n), X(n), Y(n - W), "#ff8040", 13);
+          if (n % W && fault[n - 1]) line(g, X(n), Y(n), X(n - 1), Y(n), "#ffd84c", 12);
+          oval(g, X(n), Y(n), 10, 9, "#fff9cb");
+        }
+      g.restore();
+    }
     if (bridge >= 0) caption(g, "⚒", X(bridge), Y(bridge), 32);
     if (food > 0) caption(g, (depth % 2 ? "🥕" : "🍅") + Math.ceil(food), X(at(4, 4)), Y(at(4, 4)), 32);
     if (gem >= 0) caption(g, "💎", X(gem), Y(gem), 32);
@@ -579,6 +659,13 @@ export function mine(c: GameCtx, radio = false) {
         if (blocked(i) || !ground[i]) break;
         j = i;
       }
+      if (!kit && !carrying)
+        for (const b of beasts)
+          if (!b.ghost)
+            for (let d = 0; d < 4; d++)
+              if (range(b.pos, d)) {
+                ring(g, X(b.pos), Y(b.pos), 32 + Math.sin(time * 7) * 3, "#74fffe");
+              }
       if (pumping) {
         line(g, x, y, X(hook?.pos ?? j), Y(hook?.pos ?? j), "#80fff5", 10);
       }
@@ -594,8 +681,17 @@ export function mine(c: GameCtx, radio = false) {
     caption(g, "◆ " + depth + " / " + stages, 84, 193);
     caption(g, "◉  " + beasts.length, 244, 193);
     caption(g, carrying || open ? "↑" : saved ? "✓" : "✦", 525, 193, 34);
-    caption(g, hook ? Math.floor(hook.fill * 4) + "/4" : "✦ ×" + hose, 381, 193, 23);
+    caption(g, hook ? Math.floor(hook.fill * 4) + "/4" : "◎ ×" + hose, 381, 193, 23);
     if (exit || flare > 0) caption(g, "↑", 360, 424, 64);
+    if (exit) ring(g, X(entry), Y(entry), 40 + (1.7 - exit) * 185, "#8fffea");
+    if (kit)
+      kit.options.forEach((w, i) => {
+        const x = X(bins[i]),
+          y = Y(bins[i]);
+        slab(g, x - 35, y - 39, 70, 78, "#21788f", 15);
+        slab(g, x - 15, y - 45, 30, 8, "#c2ffff", 3);
+        c.item(g, w, kit!.mode, x, y, 68, { box: 71, hl: +(c.hintOn && w === kit!.target) });
+      });
   }
   function order(d: number) {
     if (read || away || exit) return;
@@ -603,10 +699,18 @@ export function mine(c: GameCtx, radio = false) {
     tap = d;
     face = d;
   }
-  navigate(c, (word) => {
-    const i = kit?.options.indexOf(word) ?? -1;
-    if (i >= 0) travelTo(bins[i]);
-  });
+  navigate(
+    c,
+    (word) => {
+      const i = kit?.options.indexOf(word) ?? -1;
+      if (i >= 0) travelTo(bins[i]);
+    },
+    () => {
+      release();
+      held = tap = routeTo = -1;
+      read = reading(c, 0);
+    },
+  );
   function pilot() {
     travelTo(kit ? bins[kit.options.indexOf(kit.target)] : -1);
   }
@@ -619,6 +723,10 @@ export function mine(c: GameCtx, radio = false) {
   }
   function plan(goal: number) {
     if (read || away || exit || walking || pumping) return;
+    if (goal >= 0 && goal !== pos) {
+      const direct = path(pos, goal, true);
+      if (direct >= 0) return direct;
+    }
     let nearest = -1,
       best = Infinity;
     for (const b of beasts) {
@@ -661,6 +769,26 @@ export function mine(c: GameCtx, radio = false) {
         pump();
         return;
       }
+      if (!kit) {
+        if ((carrying || saved) && Math.hypot(p.x - X(entry), p.y - Y(entry)) < 47) {
+          routeTo = entry;
+          return;
+        }
+        if (!saved && Math.hypot(p.x - X(miner), p.y - Y(miner)) < 49) {
+          routeTo = miner;
+          return;
+        }
+        for (const b of beasts)
+          if (Math.hypot(p.x - X(b.pos), p.y - Y(b.pos)) < 45) {
+            for (let i = 0; i < 4; i++)
+              if (range(b.pos, i)) {
+                face = i;
+                pump();
+                return;
+              }
+          }
+      }
+      routeTo = -1;
       const dx = p.x - X(pos),
         dy = p.y - Y(pos);
       if (Math.hypot(dx, dy) < 45) {
@@ -674,6 +802,7 @@ export function mine(c: GameCtx, radio = false) {
       held = -1;
     },
     dir(d: string) {
+      routeTo = -1;
       order(dirs.indexOf(d));
     },
     plan,

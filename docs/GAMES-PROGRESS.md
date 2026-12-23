@@ -1,6 +1,6 @@
 # Games-final rebuild
 
-In order by type. Only entries marked complete have passed their release checks. Next game is Excava. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
+In order by type. Only entries marked complete have passed their release checks. Next game is Bombas. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
 
 ## Runners
 
@@ -242,3 +242,10 @@ The expanded contract also passed 740/740 cases for the first ten games.
 - Hook. Steal a path through three guarded vaults by using each spoken seal to blast a shortcut and dash through the patrol.
 - Correct picks stun patrols and drain floodwater. Completed seals cut a dash lane straight to the patrol above. Five districts change the walls, chests, guards and final crystal routes. Moved streaks off the board, cleared clutter, marked and enabled taps on the next beacon.
 - Replayed 1/5/10 by picture and reached the flood vault at 1. Removed a stale timer caught on the first build. Three consecutive 70/70 contracts. WebKit taps and phone 10/10 each, listening 20/20. Reviewed 40 captures.
+
+### Excava · complete
+
+- Plays 1/5/10. A monster hid an answer, the star button had no obvious job and the miner stalled far from a tapped picture while enemies crowded the tunnel.
+- Hook. Drill across a living mine, then use a spoken charge to split a seam and send boulders crashing into the pack.
+- Five mine palettes and fracture patterns open tunnels, stun creatures and drop nearby rock supports. Cards draw last and win priority over auto-attacks. Added a targeting reticle and matching hose control, return and rescue taps, and moved the streak off the tunnels.
+- Replayed 1/5/10 by picture, caused collapses and picked up trapped miners. Contracts 70/70, WebKit taps and phone 10/10 each, listening 20/20. Reviewed 40 captures. Three calls lacked clips including any repeats.
