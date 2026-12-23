@@ -1,6 +1,6 @@
 # Games-final rebuild
 
-In order by type. Only entries marked complete have passed their release checks. Next game is Hamburguesa. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
+In order by type. Only entries marked complete have passed their release checks. Next game is Pompas. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
 
 ## Runners
 
@@ -191,3 +191,10 @@ The expanded contract also passed 740/740 cases for the first ten games.
 - Hook. Catch a spoken thermal, vault above a rival and dive like a falcon to knock the rider out of the saddle.
 - Raised the approach, separated pictures from the rider, buffered controls, strengthened held flaps and drew both sides of edge crossings. A correct thermal starts a dive and briefly lets you strike another marked rider and pull in nearby eggs. Five skies introduce moving ledges, high wind, eclipse flights and earlier dragon passes, ending against five riders.
 - Replayed 1/5/10 by picture and cleared the first waves. Contracts 70/70, WebKit tap and phone 10/10 each, listening 20/20. Reviewed 40 captures. Existing clip gaps remain.
+
+### Hamburguesa · complete
+
+- Plays 1/5/10. The chef vanishes behind orders, the reward banner covers the plates, and tapping orders leaves flat bars that hardly look like food or explain how to drop them.
+- Hook. Slam the spoken order through a stack of floors, trapping pursuers under tumbling ingredients as you build towering burgers.
+- Separated orders, floors and streaks. Redrew buns, cheese and lettuce. Correct orders slam two floors and charge the next stomp. Tapping a layer routes the chef across it. Five kitchen palettes track changing ladder routes, taller burgers and more pursuers. Completing both services fires a burst over each plate.
+- Replayed 1/5/10 by picture. Watched chains crush pursuers and build the plated burgers. Contracts 70/70, WebKit tap and phone 10/10 each, listening 20/20. Reviewed 40 captures. Existing clip gaps remain.
