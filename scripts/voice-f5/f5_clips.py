@@ -58,8 +58,11 @@ def es_num(m):  # Whisper writes "7"; the line says "siete"
     if n < 30: return "veinti" + _U[n - 20]
     if n < 100: return _T[n // 10] + ("" if n % 10 == 0 else " y " + _U[n % 10])
     return m.group(0)
+_BIG = {"100": "cien", "200": "doscientos", "400": "cuatrocientos", "800": "ochocientos", "10000": "diez mil"}
 def norm(s):
-    s = re.sub(r"\d+", es_num, s)
+    s = re.sub(r"\b\d{1,3}(?:[.,]\d{3})+\b", lambda m: re.sub(r"[.,]", "", m.group(0)), s)   # "10.000" -> "10000"
+    s = re.sub(r"\d+", lambda m: _BIG.get(m.group(0)) or es_num(m), s)   # Whisper writes "400"; the line says "cuatrocientos"
+    s = re.sub(r"^\s*la v\.?\s*$", "la uve", s, flags=re.I)   # the letter's name
     s = unicodedata.normalize("NFD", s.lower()); s = "".join(c for c in s if unicodedata.category(c) != "Mn")
     return re.sub(r"\s+", " ", re.sub(r"[^a-z0-9ñ ]", " ", s)).strip()
 _LET = {"A": "a", "B": "be", "C": "ce"}
@@ -222,8 +225,8 @@ for idx, (v, text, f) in enumerate(jobs):
         os.remove(lst)
     elif a.lone and " " not in text.strip() and len(text) <= 14:
         import difflib as _dl, random as _rn
-        nb = sorted([p for p in LONE_POOL if p != text], key=lambda p: -_dl.SequenceMatcher(None, p, text).ratio())[:12]
-        nb += _rn.Random(text).sample([p for p in LONE_POOL if p not in nb and p != text], 10)
+        nb = sorted([p for p in LONE_POOL if fold(p) != fold(text)], key=lambda p: -_dl.SequenceMatcher(None, p, text).ratio())[:12]
+        nb += _rn.Random(text).sample([p for p in LONE_POOL if p not in nb and fold(p) != fold(text)], 10)
         ok, sc, heard, tries = lone_word(text, outp, alex, nb); best = (sc, heard)
     else:
         ok, sc, heard, tries = render(text, alex, outp, False); best = (sc, heard)
