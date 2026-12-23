@@ -13,7 +13,7 @@ export function controls(c: GameCtx, id: string, actions?: readonly [string, str
   root.dataset.game = id;
   const action: Record<string, string> = {
     bombas: "✦",
-    piramide: "⚡",
+    piramide: "◆",
     hamburguesa: "✦",
     excava: "✦",
     arcoiris: "🌈",

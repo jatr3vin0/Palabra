@@ -1,6 +1,6 @@
 # Games-final rebuild
 
-In order by type. Only entries marked complete have passed their release checks. Next game is Pirámide. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
+In order by type. Only entries marked complete have passed their release checks. Next game is Justa. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
 
 ## Runners
 
@@ -177,3 +177,10 @@ The expanded contract also passed 740/740 cases for the first ten games.
 - Hook. Catch a spoken updraft and spread a glider to carve through rings above the clouds before the next landing.
 - Added a dotted first jump with assisted takeoff and stopped arrow holds wrapping unexpectedly. Pictures tether to the ledges. Picking one releases the updraft early. Successful landings unfold a glider with stronger steering, bonus rings, armor and pulses. Sky, weather, moving ledges and ring offsets change every two levels.
 - Replayed launch, steering and ring pickups on 1/5/10. Contract 70/70, WebKit phone and taps each 10/10, listening 20/20. Reviewed 40 captures. Phone reported 22 missing clip occurrences including repeats. All five existing fixed calls are listed in MISSING-VOICE.md.
+
+### Pirámide · complete
+
+- Plays 1/5/10. Duplicate lightning controls obscure the first move, tiny tile instructions and streaks cover the climb, and identical terraces give little reason to paint the rest of the board.
+- Hook. Hop along a prism’s branching rays and turn whole staircases to gold before the pursuers reclaim them.
+- Routed taps to any terrace or lift, separated the diamond action from the time lock and moved streaks off the climb. Correct landings gild intersecting paths and charge two more hops. Five stone colors mark paired levels with cracked floors, shifting crossfire, flank attacks and earlier hatching. The completed pyramid erupts in gold.
+- Replayed 1/5/10 by picture. Confused the landscape and lake on 5 and could continue after losing a heart. Contracts 70/70, WebKit tap and phone 10/10 each, listening 20/20. Reviewed 40 captures. Existing missing audio remains.
