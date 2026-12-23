@@ -338,12 +338,12 @@ export function guided<S extends Scene>(c: GameCtx, id: LessonId, create: () => 
       s.chain++;
       // Let the spoken word lead. Accent the third consecutive match once.
       if (s.chain % 3 === 0 && !s.prize) c.sfx("win");
-      const railY = id === "justa" ? 862 : id === "piramide" ? 831 : id === "escalada" ? 830 : id === "modulo" ? 246
+      const railY = id === "pompas" ? 838 : id === "hamburguesa" ? 838 : id === "justa" ? 862 : id === "piramide" ? 831 : id === "escalada" ? 830 : id === "modulo" ? 246
         : id === "aventura" ? 310
         : id === "barriles" || id === "tuberias" || id === "ciempies" || id === "misiles" ? 835
         : id === "comando" || id === "tunel" ? 859 : 0;
       s.prize = railY
-        ? { name: rewards[id], age: 0, at: railY, rail: true, x: id === "barriles" || id === "piramide" ? 264 : 360 }
+        ? { name: rewards[id], age: 0, at: railY, rail: true, x: id === "pompas" || id === "hamburguesa" || id === "barriles" || id === "piramide" ? 264 : 360 }
         : { name: rewards[id], age: 0, at: y < 465 ? 718 : 318 };
     }
     const reveal = w ? w.es + "  " + (w.emoji && !isPic(w.emoji) ? w.emoji : w.en) : "";

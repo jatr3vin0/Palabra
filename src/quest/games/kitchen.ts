@@ -1,3 +1,4 @@
+import { clamp } from "../draw";
 import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
@@ -65,6 +66,14 @@ export function kitchen(c: GameCtx, radio = false) {
   const remove = controls(c, "hamburguesa", ["↑", "↓"]);
   let read = 0;
   const level = (c as GameCtx & { level?: number }).level ?? 1;
+  const kitchenStyle = Math.floor((level - 1) / 2);
+  const wall = ["#36223b", "#173954", "#325141", "#52203a", "#542917"][kitchenStyle];
+  let smash = -1,
+    steam = 0,
+    boots = 0,
+    pending = false,
+    sweep = -1,
+    destination = -1;
   const player = walker(0),
     foes: Walker[] = [],
     layers: Layer[] = [],
@@ -101,6 +110,8 @@ export function kitchen(c: GameCtx, radio = false) {
   function ticket() {
     if (!radio || c.progress >= quota()) return;
     plates = [0, 1, 2];
+    pending = false;
+    sweep = destination = -1;
     read = 3.2;
     call = c.round(3);
     requested = call.options.indexOf(call.target);
@@ -112,10 +123,21 @@ export function kitchen(c: GameCtx, radio = false) {
     c.answer(ok, X(orderX[i]), 256);
     call = undefined;
     requested = -1;
-    wait = 1.6;
-    if (!ok) return;
+    wait = 2;
+    pending = false;
+    if (!ok) {
+      shield = 1.7;
+      boots = 0;
+      c.fx.burst(X(orderX[i]), 353, "#ff4c21", 27);
+      return;
+    }
     const top = layers.find((l) => l.stack === i && l.row < base && !l.fall);
-    if (top) drop(top);
+    smash = i;
+    steam = 1.15;
+    if (top) drop(top, 2);
+    boots = top ? 1 : 3;
+    c.fx.burst(X(orderX[i]), 384, "#ffce46", 26);
+    c.sfx("flip");
     earned++;
     pepper = Math.min(5, pepper + 3);
     shield = Math.max(shield, 4);
@@ -123,6 +145,9 @@ export function kitchen(c: GameCtx, radio = false) {
   }
   function setup() {
     shift++;
+    steam = boots = 0;
+    pending = false;
+    sweep = destination = -1;
     bonus = 0;
     player.riding = undefined;
     crush = 0;
@@ -199,6 +224,11 @@ export function kitchen(c: GameCtx, radio = false) {
       if (i < 0 || i > 2 || l.mask & (1 << i)) continue;
       l.mask |= 1 << i;
       c.sfx("tick");
+      if (boots && l.stack !== smash && !call) {
+        boots--;
+        l.mask = 7;
+        c.fx.burst(px(player), 170 + 0.68 * py(player), "#ffbd4c", 13);
+      }
       if (l.mask === 7) {
         if (l.row < 4 && (c.held("down") || held === 2 || (shift === 2 && l.stack === 1))) {
           player.riding = l;
@@ -218,10 +248,11 @@ export function kitchen(c: GameCtx, radio = false) {
         continue;
       }
       const row = l.row + 1;
-      const dest = row === base ? 850 - 18 * (orders - 1 - l.kind) : 298 + row * 120;
+      const dest = row === base ? 850 - 22 * (orders - 1 - l.kind) : 298 + row * 120;
       l.y = Math.min(dest, l.y + dt * (player.riding === l ? 850 : 525));
       for (const a of foes)
         if (!a.rest && Math.abs(px(a) - X(center(l))) < 78 && Math.abs(py(a) - l.y) < 30) {
+          c.fx.burst(px(a), 170 + 0.68 * l.y, "#fa4e3d", 25);
           crush++;
           a.at = a.old = 52 + center(l);
           a.phase = 0;
@@ -229,7 +260,6 @@ export function kitchen(c: GameCtx, radio = false) {
           if (crush % 3 === 0) rush = 5;
           a.stun = 3.4;
           a.rest = 1.1;
-          c.fx.burst(px(a), py(a) - 30, "#ffea86", 8);
         }
       if (l.y < dest) continue;
       const below = l.kind < orders - 1 ? layers[k + 1] : undefined;
@@ -238,7 +268,7 @@ export function kitchen(c: GameCtx, radio = false) {
         below.depth = (l.depth ?? 1) + 1;
         drop(below, l.fall);
         if (radio && !call) c.say([T.k2, T.k3, T.k4][Math.min(2, below.depth - 2)]);
-        c.fx.popup(X(center(l)), l.y - 35, "× " + below.depth, "#ffe45c");
+        c.fx.popup(X(center(l)), 170 + 0.68 * l.y - 35, "× " + below.depth, "#ffe45c");
         combo++;
         c.sfx("good");
       }
@@ -248,7 +278,7 @@ export function kitchen(c: GameCtx, radio = false) {
       if (row === base) {
         l.fall = 0;
         if (!radio) pepper = Math.min(5, pepper + 1);
-        c.fx.burst(X(center(l)), l.y, "#fbc05a", 9);
+        c.fx.burst(X(center(l)), 170 + 0.68 * l.y, "#fbc05a", 9);
         c.sfx("good");
       }
     }
@@ -269,6 +299,7 @@ export function kitchen(c: GameCtx, radio = false) {
       return;
     }
     time += dt;
+    steam = Math.max(0, steam - dt);
     shield -= dt;
     burst -= dt;
     if (win) {
@@ -299,7 +330,7 @@ export function kitchen(c: GameCtx, radio = false) {
       spot = [38, 52, 60][snack];
       bonus = 6;
       nextSnack = time + 15;
-      if (radio) c.say(food[snack]);
+      if (radio && !call) c.say(food[snack]);
     }
     if (bonus > 0 && player.at === spot) {
       bonus = 0;
@@ -319,6 +350,8 @@ export function kitchen(c: GameCtx, radio = false) {
     }
     if ((!radio || c.progress >= quota()) && layers.every((l) => l.row === base)) {
       win = 1.6;
+      c.sfx("win");
+      for (const i of orderX) c.fx.burst(X(i), 709, "#ffda65", 34);
       return;
     }
     if (player.phase) {
@@ -329,6 +362,19 @@ export function kitchen(c: GameCtx, radio = false) {
       if (!player.phase) press();
     }
     if (!player.phase && !player.riding) {
+      if (pending) {
+        pending = false;
+        action();
+      }
+      if (destination >= 0) {
+        paths(player.at);
+        if (destination === player.at) {
+          press();
+          destination = sweep;
+          sweep = -1;
+        }
+        if (destination >= 0) tap = route[destination];
+      }
       const d = dirs.findIndex((d) => c.held(d));
       walk(player, tap >= 0 ? tap : d >= 0 ? d : held);
       tap = -1;
@@ -352,26 +398,38 @@ export function kitchen(c: GameCtx, radio = false) {
           goal = k === 1 ? next(player.at, player.face === 1 ? 3 : 0) : k === 2 ? next(player.at, 1) : -1;
         if (goal >= 0 && time > flank) {
           flank = time + 6;
-          if (radio) c.say(enemies[k]);
+          if (radio && !call) c.say(enemies[k]);
         }
         walk(a, route[goal >= 0 && a.at !== goal ? goal : player.at]);
       }
       if (shield <= 0 && r < 39) {
-        c.hurt(px(player), py(player) - 36);
+        c.hurt(px(player), 170 + 0.68 * (py(player) - 36));
         retry = 1;
         break;
       }
     }
   }
   function action() {
+    if (player.phase || player.riding) {
+      pending = true;
+      return;
+    }
     const i = orderX.indexOf(player.at);
     if (call && i >= 0) serve(i);
     else spice();
   }
-  navigate(c, (word) => {
-    const i = call?.options.indexOf(word) ?? -1;
-    if (i >= 0) travelTo(i);
-  });
+  navigate(
+    c,
+    (word) => {
+      const i = call?.options.indexOf(word) ?? -1;
+      if (i >= 0) travelTo(i);
+    },
+    () => {
+      pending = false;
+      tap = sweep = destination = -1;
+      read = reading(c, 0);
+    },
+  );
   function pilot() {
     travelTo(requested);
   }
@@ -406,11 +464,11 @@ export function kitchen(c: GameCtx, radio = false) {
     g.fillStyle = "#27172e";
     g.fillRect(0, 0, 720, 1000);
     g.save();
-    g.translate(0, 47);
-    g.scale(1, 0.84);
+    g.translate(0, 170);
+    g.scale(1, 0.68);
     for (let i = 0; i < 5; i++) {
       const y = Y(i * width);
-      for (let j = 0; j < 12; j++) slab(g, j * 60 + 2, y - 95, 55, 78, (i + j) % 2 ? "#36223b" : "#39253d", 6);
+      for (let j = 0; j < 12; j++) slab(g, j * 60 + 2, y - 95, 55, 78, (i + j) % 2 ? wall : "#241d32", 6);
       slab(g, 15, y + 4, 690, 17, "#92546b", 6);
       slab(g, 15, y, 690, 8, "#ffcd89", 4);
       for (const x of ladders[i] ?? []) {
@@ -418,6 +476,15 @@ export function kitchen(c: GameCtx, radio = false) {
         for (let j = 0; j < 6; j++) line(g, u - 17, y + 10 + j * 20, u + 17, y + 10 + j * 20, "#ce895c", 6);
         for (const j of [-17, 17]) line(g, u + j, y + 6, u + j, y + 116, "#fcbd75", 6);
       }
+    }
+    if (steam > 0) {
+      const sx = X(orderX[smash]),
+        u = 1 - steam / 1.15;
+      g.save();
+      g.globalAlpha = 1 - u;
+      slab(g, sx - 75, 216, 150, 120 + u * 473, "#ffd43688", 16);
+      for (let i = 0; i < 3; i++) label(g, "▼", sx, 255 + u * 418 - i * 47, 54, "#fff189");
+      g.restore();
     }
     for (let j = 0; j < 3; j++) {
       const x = X(2 + 4 * j);
@@ -432,7 +499,21 @@ export function kitchen(c: GameCtx, radio = false) {
         const bun = !l.kind || l.kind === orders - 1;
         slab(g, x - 26, y - 17, 52, 18, bun ? "#d0713a" : l.kind === 2 ? "#459952" : "#732c2a", 7);
         slab(g, x - 26, y - 20, 52, 13, bun ? "#ffb646" : l.kind === 2 ? "#94d744" : "#bf5042", 6);
-        if (!l.kind) for (let a = -1; a <= 1; a++) oval(g, x + 13 * a, y - 15 + 2 * a, 3, 2, "#fff3bb");
+        if (!l.kind) {
+          const h = i === 1 ? 26 : 19;
+          oval(g, x, y - 18, 26, h, "#ed922b");
+          oval(g, x, y - 23, 23, h * 0.67, "#ffc24c");
+          for (let a = -1; a <= 1; a++) oval(g, x + 13 * a, y - h - 5 + 3 * a, 4, 2.5, "#fff3bb");
+        } else if (!bun && l.kind === 1) {
+          for (let a = -1; a <= 1; a++) oval(g, x + 16 * a, y - 10, 10, 8, "#863e29");
+          slab(g, x - 26, y - 25, 52, 9, "#ffdb44", 3);
+          oval(g, x + 9, y - 17, 6, 12, "#ffc43e");
+        } else if (!bun) {
+          for (let a = -1; a <= 1; a++) oval(g, x + 16 * a, y - 15, 12, 9, "#9dda36");
+        }
+        if (!call && !l.fall && l.row < base && !(l.mask & (1 << i))) {
+          oval(g, x, y - 48 + 5 * Math.sin(c.t * 6), 5, 7, "#fff8c2");
+        }
         if (l.mask & (1 << i)) line(g, x - 14, y - 7, x + 14, y - 7, "#fff", 4);
       }
     if (bonus > 0) label(g, ["☕", "🍟", "🍨"][snack] + Math.ceil(bonus), X(spot), Y(spot) - 28, 32);
@@ -455,6 +536,10 @@ export function kitchen(c: GameCtx, radio = false) {
     if (!retry) {
       const x = px(player),
         y = player.riding?.y ?? py(player);
+      if (boots) {
+        oval(g, x - 11, y - 5, 13, 8, "#ffd133");
+        oval(g, x + 11, y - 5, 13, 8, "#ffd133");
+      }
       if (shield > 0) ring(g, x, y - 36, 45, "#80fff4");
       if (burst > 0) {
         ring(g, x, y - 36, 142, "#ffdc76");
@@ -463,7 +548,7 @@ export function kitchen(c: GameCtx, radio = false) {
       }
       g.save();
       g.translate(x, y);
-      g.scale(0.78 * player.face, 0.78);
+      g.scale(0.66 * player.face, 0.81);
       runner(g, 0, 0, player.phase ? time : 0, "#19bba3");
       for (let i = -1; i <= 1; i++) oval(g, i * 15, -92, 15, 14, "#fff9e8");
       g.restore();
@@ -474,11 +559,21 @@ export function kitchen(c: GameCtx, radio = false) {
     label(g, "🍔   " + layers.filter((l) => l.row === base).length + " / " + layers.length, 360, 182);
     label(g, "✦ " + pepper, 480, 182, 20);
     label(g, rush > 0 ? "⚡ " + Math.ceil(rush) : "↳ × " + combo, 601, 182);
+    if (!call && !win) {
+      for (const l of layers)
+        if (l.row < base && !l.fall) {
+          const x = X(center(l)),
+            y = 170 + 0.68 * l.y;
+          ring(g, x, y - 11, 23 + 4 * Math.sin(c.t * 7), "#ffdc64");
+          break;
+        }
+    }
     if (call)
       for (let i = 0; i < 3; i++) {
         const w = call.options[i],
           x = X(orderX[plates[i]]);
         slab(g, x - 58, 207, 116, 95, player.at === orderX[i] ? "#fba74b" : "#14445b", 16);
+        label(g, "▼", x, 317, 23, "#ffdf77");
         c.item(g, w, call.mode, x, 253, 79, { box: 92, hl: +(c.hintOn && w === call.target) });
       }
     if (win || retry) {
@@ -488,7 +583,20 @@ export function kitchen(c: GameCtx, radio = false) {
   }
   function down(p: Pt) {
     if (p.y >= 864) action();
-    else if (call && p.y < 326 && Math.abs(p.x - X(player.at)) < 69) action();
+    else if (p.y >= 318) {
+      const col = clamp(Math.round((p.x - 48) / 52), 0, 12);
+      const row = clamp(Math.round(((p.y - 170) / 0.68 - 270) / 120), 0, 4);
+      sweep = -1;
+      destination = row * width + col;
+      const l = layers.find((l) => l.row === row && Math.abs(center(l) - col) <= 1 && !l.fall);
+      if (l) {
+        const side = player.at % width <= center(l) ? 1 : -1;
+        destination = row * width + center(l) - side;
+        sweep = row * width + center(l) + side;
+        if (!call) wait = Math.max(wait, 1.3);
+      }
+      c.sfx("tick");
+    }
   }
   onSurge(c, () => {
     pepper = 5;
@@ -499,6 +607,7 @@ export function kitchen(c: GameCtx, radio = false) {
     draw,
     solve: pilot,
     dir(d: Dir) {
+      sweep = destination = -1;
       tap = dirs.indexOf(d);
     },
     plan,
