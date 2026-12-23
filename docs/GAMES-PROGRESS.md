@@ -1,6 +1,6 @@
 # Games-final rebuild
 
-In order by type. Only entries marked complete have passed their release checks. Next game is Defensor. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
+In order by type. Only entries marked complete have passed their release checks. Next game is Túnel. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
 
 ## Runners
 
@@ -112,3 +112,10 @@ The expanded contract also passed 740/740 cases for the first ten games.
 - Hook. Fire a detachable shield through the named port and ride its magnetic wake through closing bulkheads.
 - Taps launch the shield and tow the ship through the gap. Steering overrides the tow. Wrong launches cut armor. Red tracers, drawn recall arrows, rear fire, weaving shots and oscillating gaps lead to a charged eye fight. Early eye taps queue the opening shot.
 - Contract 70/70, WebKit taps 10/10 and phone 10/10, listening 20/20. Replayed 1/5/10 including a wrong moon choice and a full-size level 10 replay. Added streak captures after a banner crossed the ship. Reviewed all 50 final captures.
+
+### Defensor · complete
+
+- Plays 1/5/10. Five taps still did not reach a stranded person. No word appeared during the whole approach. Nothing pointed from the people to the base or explained the tiny radar dots.
+- Hook. Snatch a stranded traveler from a descending saucer, route the rescue beam by Spanish and race home with a shielded convoy.
+- Tap a traveler or radar contact to pursue it. A visible beam lifts the passenger. A spoken shelter steers the delivery and earns temporary escorts. Errors strip the escort. Later valleys add weaving abductors, drifting lifts and split fire.
+- Two deliveries and radar pursuit at 1/5/10. Contract 70/70, WebKit pickup and tap 10/10 and phone 10/10, listening 20/20. Reviewed 40 captures.
