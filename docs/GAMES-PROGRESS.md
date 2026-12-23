@@ -1,6 +1,6 @@
 # Games-final rebuild
 
-In order by type. Only entries marked complete have passed their release checks. Next game is Burbujas. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
+In order by type. Only entries marked complete have passed their release checks. Next game is Bloques. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
 
 ## Runners
 
@@ -286,3 +286,10 @@ The expanded contract also passed 740/740 cases for the first ten games.
 - Hook. Sweep a submerged minefield with spoken sonar, then use its echoes to mark mines and trigger a safe chain of salvaged tiles.
 - Added a pulsing first dig, immediate picture selection, persistent safe numbers and stored sonar for cascades. Five basins vary scan footprints. The last board is a shared daily field. Separated the streak from its counters after replay.
 - Replayed 1/5/10 and used a zero echo to clear a frontier. Contracts 70/70, WebKit tap and phone 10/10 each, listening 20/20. Reviewed 40 captures.
+
+### Burbujas · complete
+
+- Plays 1/5/10. A correct choice leaves the same plain bubble and a tiny label. The little ring and predicted landing change in ways that are hard to follow. All three towers feel like the same ceiling with more colors and a cramped row of numbers.
+- Hook. Load a picture into a deep-sea cannon and ricochet a charged bubble into the weak point that drops a whole hanging reef.
+- Drag from the picture to shoot or load two shots and aim separately. Added a cannon, ammunition indicators, a shared landing calculation and starred supports. Bank shots cut deeper. Five reef shapes lead to a descending roof and final collapse.
+- Replayed 1/5/10 by dragging then firing during reload. Contract 70/70, listening 20/20, WebKit tap and phone 10/10 each. Tap now requires a second load. Reviewed 40 captures plus 12 on a repeat after delaying the right shot for repaint.
