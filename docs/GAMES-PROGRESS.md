@@ -1,6 +1,6 @@
 # Games-final rebuild
 
-In order by type. Only entries marked complete have passed their release checks. Next game is Invasores. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
+In order by type. Only entries marked complete have passed their release checks. Next game is Cápsulas. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
 
 ## Runners
 
@@ -47,3 +47,10 @@ In order by type. Only entries marked complete have passed their release checks.
 - Hook. Punch through a coded bridge to recruit its escorts, then bank the squadron through enemy formations and break a river blockade.
 - One press lines up with a tower. Each hit recruits a firing wing up to triple fire. Mistakes strip the formation. V flights, crossing attacks, heavier cores and aimed fire escalate across sectors. Icons replace signs. Automatic fire stops at bridges and cores. Early bombs queue until the core opens.
 - Cleared the first blockade by picture at 1/5/10. The readiness light had been bound before the button existed. Added a real-button WebKit check, 3/3. Contract 34/34, listening 20/20, WebKit taps and phone both 10/10. Reviewed 40 captures. Six clip gaps including repeats. The existing ¡Ahora! cue is on the missing list.
+
+### Invasores · complete
+
+- Plays 1/5/10. Repeated fire chewed holes in my own bunker while the aliens stayed intact. The first reward looked like a score tick. Later fleets looked like the same grid with extra columns.
+- Hook. Turn a bunker into a prism cannon with the spoken picture and sweep its splitting beam through a descending fleet.
+- Named shelters repair and grant a shield and split fire. Wrong docking shatters the shelter. Only enemy shots chip blocks. New formations, bobbing ranks, crossfire and a final fleet burst. Held combat fire cannot dock for the next word.
+- Replayed 1/5/10 and limited the opening blast to one alien after seeing it spend the whole charge. Manual follow-up shots kept the shelter intact. Contract 28/28, listening 20/20, WebKit first taps 10/10 and phone 10/10. Reviewed 40 captures.
