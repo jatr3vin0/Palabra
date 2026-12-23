@@ -1,6 +1,6 @@
 # Games-final rebuild
 
-In order by type. Only entries marked complete have passed their release checks. Next game is Campanas. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
+In order by type. Only entries marked complete have passed their release checks. Next game is Módulo. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
 
 ## Runners
 
@@ -98,3 +98,10 @@ The expanded contract also passed 740/740 cases for the first ten games.
 - Hook. Hijack a wall turret with the spoken beam and bounce its shot down the trench to chain through the defenses.
 - A correct lock powers a five-turret ricochet that cuts through drones and incoming fire. Misses short the weapon. Blocked shots at lenses and queued defensive pulses. Alternating turret layouts, crossfire, weaving waves, split bolts and radial volleys lead to a three-part core.
 - Replayed 1/5/10 including simultaneous selection and pulse. Contract 70/70, WebKit taps 10/10 and phone 10/10, 40 captures reviewed. Added a simultaneous pulse test after losing a lock within one frame. All 40 listening and pulse cases passed three times.
+
+### Campanas · complete
+
+- Plays 1/5/10. The second-player panel overlaps the pictures, the target marker hops away from a tap when defending, and identical green ovals give no sense of flight or distance.
+- Hook. Ring a flying bell to send a widening sound wave through the swarm, turning enemy fire into music and collectible notes.
+- Tap to tune and catch, or juggle by hand. Five notes grant rapid fire. A miss breaks the shield. Relocated the partner switch and delayed the next call until combo stars clear. Towers scroll past weaving flocks, split shots, converging formations and a radial owl attack.
+- Two catches on 1/5/10. Contract 70/70, WebKit taps 10/10 and phone 10/10, listening 20/20. Reviewed 40 captures. Some supplied emoji contain lettering, including the arrow for hasta luego.
