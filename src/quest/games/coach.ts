@@ -1,3 +1,4 @@
+import { stageOf } from "../store";
 import { playHelp } from "./playHelp";
 import { onInterrupt } from "./interrupt";
 import { gameRadio } from "./radio";
@@ -250,7 +251,7 @@ export function guided<S extends Scene>(c: GameCtx, id: LessonId, create: () => 
   });
   // A collision and a stage clear can occur on the same frame. The first result stands.
   c.finish = (win) => {
-    if (!c.over) finish.call(c, win);
+    if (!c.over) finish.call(c, win && c.progress >= c.goal);
   };
   const radio = gameRadio();
   let current: Round | undefined,
@@ -302,9 +303,10 @@ export function guided<S extends Scene>(c: GameCtx, id: LessonId, create: () => 
           ? { say: w.es, emoji: w.emoji, sub: w.en }
           : { say: w.es, es: w.es, emoji: original?.emoji, en: original?.en },
       );
-      protectedFor = 1.65;
+      protectedFor = 0;
       deferred = "";
-      radio.send(w.es, true);
+      c.say(w.es);
+      protectedFor = 1.65;
       return current;
     } finally {
       calling = false;
@@ -317,7 +319,13 @@ export function guided<S extends Scene>(c: GameCtx, id: LessonId, create: () => 
       w = word ?? current?.target;
     resolving = true;
     try {
-      answer.call(c, ok, x, y, word, soft);
+      if (w) radio.answered(w.es);
+      if (current?.target === w) {
+        active = false;
+        protectedFor = 0;
+        deferred = "";
+      }
+      answer.call(c, ok, x, y, word, w ? stageOf(w.id) === 0 : soft);
     } finally {
       resolving = false;
     }
@@ -370,13 +378,16 @@ export function guided<S extends Scene>(c: GameCtx, id: LessonId, create: () => 
   };
   const scene = create(),
     { update, draw, destroy } = scene;
+  scene.replay ??= () => {
+    if (active && current) radio.send(current.target.es, true);
+  };
   let surgeTime = 0;
   const unmount = mountPower(c, id, (name) => {
     s.prize = { name, age: 0, at: 320 };
     effect(c, "gain", 360, 540);
     surgeTime = 0.88;
     if (!reduced) for (const x of [130, 590]) effect(c, "blast", x, 555);
-  });
+  }, !!document.querySelector("#arcade-controls"));
   const removeHelp=playHelp(c);
   let mounted = true;
   function removePower() {

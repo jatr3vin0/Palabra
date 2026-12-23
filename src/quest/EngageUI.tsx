@@ -135,14 +135,13 @@ function Reward({ g }: { g: Grant }) {
 
 // ---------------------------------------------------------------- exit hook + camp bar (result screen)
 export function ExitHook({ summary }: { summary: Summary }) {
-  const h = summary.nextHook, [ic, es, en] = HOOK[h.type], bar = CFG.miles.campBar, fill = Math.min(100, Math.round(((bar - milesToChest()) / bar) * 100));
+  const h = summary.nextHook, [ic, es] = HOOK[h.type], bar = CFG.miles.campBar, fill = Math.min(100, Math.round(((bar - milesToChest()) / bar) * 100));
   return (
     <div className="mx-auto mt-3 w-full rounded-3xl bg-indigo-50 p-3 text-center">
       <div className="flex items-center justify-center gap-3 text-[30px] font-extrabold text-indigo-800"><span>{ic}</span><span className="rounded-xl bg-white px-3 tabular-nums shadow">{h.n}</span><span className="text-[24px]">{es}</span></div>
-      <Gl en={en} />
       <div className="mx-auto mt-2 h-[16px] w-[82%] overflow-hidden rounded-full bg-white shadow-inner"><div className="h-full rounded-full bg-gradient-to-r from-amber-300 to-orange-400" style={{ width: `${fill}%` }} /></div>
       <div className="mt-1 text-[18px] font-bold text-slate-500">🥾 {Math.round(E().miles)} / {bar}</div>
-      {summary.nearMiss != null && summary.nearMiss > 0 && <div className="mt-1 text-[24px] font-extrabold text-orange-600">¡Casi! <span className="tabular-nums">{summary.nearMiss}</span> <span className="text-[20px]">más</span><Gl en="Almost! this many more" /></div>}
+      {summary.nearMiss != null && summary.nearMiss > 0 && <div className="mt-1 text-[24px] font-extrabold text-orange-600">¡Casi! <span className="tabular-nums">{summary.nearMiss}</span> <span className="text-[20px]">más</span></div>}
       {summary.rankChange != null && summary.rankChange > 0 && <div className="mt-1 text-[24px] font-extrabold text-emerald-700">⬆ ¡Subiste! <span className="tabular-nums">+{summary.rankChange}</span></div>}
     </div>
   );

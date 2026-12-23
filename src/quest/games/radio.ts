@@ -28,5 +28,8 @@ export function gameRadio() {
     if (playing) stopSpeaking();
     playing = undefined;
   }
-  return { send, close };
+  function answered(text: string) {
+    if (next?.text === text) next = undefined;
+  }
+  return { send, close, answered };
 }

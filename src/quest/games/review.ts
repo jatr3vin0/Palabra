@@ -1,3 +1,4 @@
+import { controls } from "./padStart";
 import { impact } from "./impact";
 import { thumbs } from "./thumbs";
 import type { GameCtx, GameDef, Session } from "../engine";
@@ -18,12 +19,10 @@ export function mission(def: GameDef): GameDef {
         () => {
           const grade = c.answer,
             blast = impact(c);
-          // markSeen can waive an introductory penalty. Debit the hit exactly once via hurt.
           c.answer = (ok, x, y, w) => {
             if (c.over) return;
-            grade.call(c, ok, x, y, w, !ok);
-            if (!ok) c.hurt(x, y);
-            else blast.fire(true, x, y);
+            grade.call(c, ok, x, y, w);
+            blast.fire(ok, x, y);
           };
           const scene = def.make(c);
           const tick = scene.update,
@@ -38,6 +37,15 @@ export function mission(def: GameDef): GameDef {
           };
           if (!scene.hint) scene.hint = () => c.sfx("flip");
           effect(c, "guide", 0, 0, lessons[id][1]);
+          if (["aventura", "columnas", "pildoras", "bloques", "gemas", "burbujas"].includes(id)) {
+            const unmount = controls(c, id, id === "aventura" ? ["⤒", "✋"] : id === "burbujas" ? ["◎"] : ["↻", "⬇"]);
+            const dispose = scene.destroy;
+            scene.destroy = () => {
+              unmount();
+              dispose?.();
+            };
+            return scene;
+          }
           return pad ? thumbs(c, pad, scene) : scene;
         },
         true,

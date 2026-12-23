@@ -3,10 +3,10 @@ import { screen } from "./screen";
 import { mountPower, recharge } from "./surge";
 import { ring, slab, type G } from "./field";
 
-type Pilot = "carriles" | "invasores" | "simon";
+type Pilot = "carriles" | "invasores" | "simon" | "zona";
 const arrows = { left: "←", right: "→", up: "↑", down: "↓" };
 
-function controls(c: GameCtx, id: Pilot) {
+export function controls(c: GameCtx, id: string, actions?: readonly [string, string?]) {
   const engine = (c as Session).engine;
   const root = document.createElement("div");
   root.id = "arcade-controls";
@@ -40,17 +40,12 @@ function controls(c: GameCtx, id: Pilot) {
     const b = document.createElement("button");
     b.type = "button";
     b.dataset.dir = d;
-    b.textContent = id === "invasores" && d === "up" ? "◎" : arrows[d];
+    b.textContent = (id === "invasores" || id === "zona") && d === "up" ? "◎" : arrows[d];
+    if (actions && side === "right") b.textContent = actions[d === "up" ? 0 : 1] ?? arrows[d];
     b.style[side] =
-      "calc(max(10px, env(safe-area-inset-" +
-      side +
-      ")) + " +
-      (offset ? "clamp(56px,15vw,74px) + 6px" : "0px") +
-      ")";
+      "calc(max(10px, env(safe-area-inset-" + side + ")) + " + (offset ? "clamp(56px,15vw,74px) + 6px" : "0px") + ")";
     b.style.bottom =
-      "calc(max(10px, env(safe-area-inset-bottom)) + " +
-      (high ? "clamp(56px,15vw,74px) + 6px" : "0px") +
-      ")";
+      "calc(max(10px, env(safe-area-inset-bottom)) + " + (high ? "clamp(56px,15vw,74px) + 6px" : "0px") + ")";
     b.onpointerdown = (e) => {
       e.preventDefault();
       b.setPointerCapture(e.pointerId);
@@ -59,13 +54,9 @@ function controls(c: GameCtx, id: Pilot) {
       engine.dpadHeld.add(d);
       engine.scene?.dir?.(d);
     };
-    b.onpointerup =
-      b.onpointercancel =
-      b.onlostpointercapture =
-        (e) => release(e.pointerId);
+    b.onpointerup = b.onpointercancel = b.onlostpointercapture = (e) => release(e.pointerId);
     b.onclick = (e) => {
-      if (!e.detail && !("pointerType" in e && e.pointerType))
-        engine.scene?.dir?.(d);
+      if (!e.detail && !("pointerType" in e && e.pointerType)) engine.scene?.dir?.(d);
     };
     buttons.set(d, b);
     root.append(b);
@@ -73,8 +64,9 @@ function controls(c: GameCtx, id: Pilot) {
   if (id !== "simon") {
     add("left", "left", false);
     add("right", "left", true);
-    add("up", "right", false, id === "carriles");
-    if (id === "carriles") add("down", "right", false);
+    const stack = id === "carriles" || !!actions?.[1];
+    add("up", "right", false, stack);
+    if (stack) add("down", "right", false);
   }
   document.body.append(root);
   window.addEventListener("blur", clear);
@@ -95,11 +87,7 @@ function demo(g: G, id: Pilot, elapsed: number, preview?: Preview) {
   g.font = "bold 52px system-ui";
   g.fillStyle = "#f9dd83";
   g.fillText(
-    id === "simon"
-      ? "🔊   ①  ②"
-      : id === "invasores"
-        ? "🔊   ↓   ⚡"
-        : "↑     ↓     ↔",
+    id === "simon" ? "🔊   ①  ②" : id === "invasores" || id === "zona" ? "🔊   ↓   ⚡" : "↑     ↓     ↔",
     360,
     363,
   );
@@ -108,12 +96,12 @@ function demo(g: G, id: Pilot, elapsed: number, preview?: Preview) {
       const x = 159 + i * 134;
       preview?.(g, i, x, 492);
     }
-    const current = t < .5 ? 1 : 3;
-    ring(g,159+current*134,492,58,"#72eed7");
+    const current = t < 0.5 ? 1 : 3;
+    ring(g, 159 + current * 134, 492, 58, "#72eed7");
     g.fillStyle = "#fff";
     g.fillText("👆", t < 0.5 ? 293 : 561, 572);
   } else {
-    const ship = id === "invasores";
+    const ship = id === "invasores" || id === "zona";
     const x = 180 + Math.min(1, t * 1.8) * 350;
     if (ship) {
       for (const u of [180, 355, 530]) slab(g, u - 62, 432, 124, 34, "#50e8cb");
@@ -126,11 +114,7 @@ function demo(g: G, id: Pilot, elapsed: number, preview?: Preview) {
     g.fillText(
       ship ? "🚀" : "🏃",
       x,
-      ship
-        ? 539
-        : 535 -
-            85 * Math.max(0, Math.sin(t * 11)) +
-            (x > 350 && x < 465 ? 30 : 0),
+      ship ? 539 : 535 - 85 * Math.max(0, Math.sin(t * 11)) + (x > 350 && x < 465 ? 30 : 0),
     );
   }
   g.fillStyle = "#72eed7";
@@ -146,12 +130,13 @@ export function padStart(c: GameCtx, id: Pilot, scene: Scene & { preview?: Previ
     answer.apply(c, args);
     if (args[0]) recharge(c);
   };
-  const controller = Array.from(navigator.getGamepads?.() ?? []).some(
-    (p) => p?.connected,
-  );
+  const controller = Array.from(navigator.getGamepads?.() ?? []).some((p) => p?.connected);
   let elapsed = 0,
     ready = true;
+  const panel = document.querySelector<HTMLElement>("#arcade-controls");
+  if (panel) panel.dataset.demo = "";
   const start = () => {
+    if (panel) delete panel.dataset.demo;
     ready = false;
   };
   scene.act = () => (ready ? start() : act?.());
@@ -174,13 +159,7 @@ export function padStart(c: GameCtx, id: Pilot, scene: Scene & { preview?: Previ
       g.fillStyle = "#0b1128";
       g.fillRect(0, 0, 720, 1000);
       const reserve = id === "carriles" ? 156 : 88;
-      const ratio = Math.min(
-        1,
-        Math.max(
-          0.48,
-          (0.84 - reserve / innerHeight) / (id === "carriles" ? 0.67 : 0.8),
-        ),
-      );
+      const ratio = Math.min(1, Math.max(0.48, (0.84 - reserve / innerHeight) / (id === "carriles" ? 0.67 : 0.8)));
       g.translate(0, 160 * (1 - ratio));
       g.scale(1, ratio);
     }
