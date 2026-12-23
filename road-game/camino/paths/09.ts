@@ -2,7 +2,7 @@ import type {SidePath} from '../side.ts';
 export const baths:SidePath={id:9,name:'El Baño del Jardín',start:'El Fuego tras el Muro',world:'Las Salas del Intérprete',sections:[
 {name:'La señal del muelle',width:134,spawn:[2,0],shelves:[[6,17,2.2],[34,47,2.2],[50,68,4],[70,88,2.3],[90,103,4],[108,131,2]],props:[[52,0,'chest'],[71,0,'spring']],
 words:[
- ['español','Busca la carta en español. Sube a la balsa al oír la señal y dásela al cartero.','La otra carta está en inglés. Busca «hola».',[[5,0,'@hola','take'],[10,0,'@hello','wrong'],[15,2.2,'raft','board',40],[43,2.2,'neighbor','serve']]],
+ ['español','Busca la carta en español. Sube a la balsa al oír la señal y dásela al cartero.','La otra carta está en inglés. Busca la bandera española.',[[5,0,'@hola','take'],[10,0,'@hello','wrong'],[15,2.2,'raft','board',40],[43,2.2,'neighbor','serve']]],
  ['años','Celebra tres años de viaje. Enciende las tres velas y lleva la tarta al muelle.','Cuenta las velas, una por cada año.',[[52,4,'candle','light'],[59,4,'candle','light'],[66,4,'candle','light'],[70,2.3,'cake','take'],[40,2.2,'dock','serve']]],
  ['dos','Reúne dos patos en la orilla y salta sobre su nido.','El pez se queda en el agua.',[[74,0,'duck','take'],[79,0,'fish','wrong'],[84,0,'duck','use'],[93,4,'nest','land']]],
  ['miércoles','Abre la ducha del miércoles y recoge la toalla de arriba.','El martes viene antes del miércoles.',[[100,0,'@martes','wrong'],[108,0,'@miércoles','date',2],[117,2,'linen','take']]],

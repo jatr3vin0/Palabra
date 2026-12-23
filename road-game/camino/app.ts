@@ -888,7 +888,7 @@ function frame(ms:number){
  if(duckReady||throwReady)setCaption('feed','Dar pan')
  const expanded=performance.now()<expandedUntil
  const delayHint=!bonus&&s.stopReason||''
- const short=bonus?shortStage(prompt||journeyGuide[course.id][2]):s.well?prompt:pathCall(game,sideMode,course.id).replace(/^[^·]+ · /,'')
+ const short=!bonus&&['azureRope'].includes(game.goal()?.art)?'Salta · cuerda azul':!bonus&&label==='fecha'?'14 de mayo':!bonus&&label==='ayer'?'Hoy es martes':!bonus&&label==='equivocarse'&&s.phase?'Farol del oeste':bonus?shortStage(prompt||journeyGuide[course.id][2]):s.well?prompt:pathCall(game,sideMode,course.id).replace(/^[^·]+ · /,'')
  const cue=expanded?prompt||short:delayHint||short
  const shown=[expanded,label,cue,!!bonus].join('|')
  if(previous!==shown){

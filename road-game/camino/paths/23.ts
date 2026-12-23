@@ -6,7 +6,7 @@ ayer|Ayer cerraron al atardecer. Busca la hoja de ayer y espera la puesta del so
 habló|El pregonero habló de la campana roja. Hazla sonar con la cabeza.|Busca el color rojo antes de saltar.|8:1.5:redDye 8:-1.5:blueDye:miss 18:0:bell:jump:ring:1.4
 cayó|El premio cayó en el estanque. Recupera la estrella saltando por las piedras.|La flor no es el premio.|8:-1.4:stone:jump 16:0:rock:jump 23:1.5:star:press:treasure 23:-1.5:flower:miss
 por fin|Por fin se abre el paso. Cruza en verde y rebota al toldo.|Espera el verde antes del globo.|9:-1.6:signal:green 17:1.3:balloon:jump:bounce 24:1.5:shop
-vas|Vas a la derecha. Trepa por la cadena del puesto azul.|La cadena de la izquierda lleva abajo.|9:1.6:chain:jump:wind 9:-1.6:chain:miss 19:1.5:blueDye
+vas|Vas al puesto azul. Trepa por la cadena del puesto azul.|La cadena de la izquierda lleva abajo.|9:1.6:azureRope:jump:wind 9:-1.6:scarletRope:miss 19:1.5:blueDye
 tarde|Pasa la tarde bajo el toldo de rayas y espera hasta el ocaso.|El mostrador al sol está cerrado.|8:1.5:shop:press:rest 8:-1.5:table:miss 21:0:sunset
 gritó|El niño gritó dos veces. Repite su aviso con dos campanadas.|Busca al niño y salta dos veces.|7:-1.5:child 15:0:bell:jump:ring:1.4 23:1.5:bell:jump:ring:1.4
 respondió|La niña respondió con una carta. Entrega el mensaje al ave blanca.|El cuervo lleva otro encargo.|9:-1.6:mail:press:mail 19:1.5:dove:deliver 19:-1.5:crow:miss
