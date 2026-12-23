@@ -112,7 +112,16 @@ export function build(world: number, n: number, rank = 0): Level {
   };
   const coin = (cc: number, r: number) => coins.push({ x: px(cc), y: OY + r * TS + TS / 2, got: false });
   const walker = (cc: number, kind: En["kind"] = "walker") =>
-    ens.push({ kind, x: px(cc), y: GROUND_Y, dir: rnd() < 0.5 ? -1 : 1, dead: 0, x0: 0, x1: 0, ph: rnd() * 6 });
+    ens.push({
+      kind,
+      x: px(cc),
+      y: GROUND_Y,
+      dir: rnd() < 0.5 ? -1 : 1,
+      dead: 0,
+      x0: px(cc - 2),
+      x1: px(cc + 2),
+      ph: rnd() * 6,
+    });
   const pipe = (cc: number, h: number) => {
     for (let j = 0; j < h; j++) {
       const r = GR - 1 - j;
@@ -122,7 +131,7 @@ export function build(world: number, n: number, rank = 0): Level {
   };
 
   floor(10);
-  const K = Math.min(6, 3 + Math.floor(d / 8));
+  const K = 8 + Math.min(2, Math.floor(d / 4));
   const maxGap = d >= 16 ? 4 : 3;
   const kinds = ["flat", "blocks", "gap", "pipe", "stairs", "walkers"] as const;
   type K2 = (typeof kinds)[number] | "flyers" | "piranha" | "spiky" | "platforms";
@@ -233,7 +242,7 @@ export function build(world: number, n: number, rank = 0): Level {
   };
   const gateTypes = ["bloques", "puertas", "bichos"] as const;
   for (let s = 0; s < K; s++) {
-    const nObs = 2 + (d >= 8 ? 1 : 0) + (d >= 20 ? 1 : 0);
+    const nObs = s === 0 ? 0 : 1 + Number(d >= 8 && s % 3 === 0);
     for (let o = 0; o < nObs; o++) {
       const p = pool();
       chunk(p[Math.floor(rnd() * p.length)]);
@@ -244,7 +253,7 @@ export function build(world: number, n: number, rank = 0): Level {
       gs = c;
     floor(17);
     const bc = gs + 15;
-    // Supply stations are optional. The road remains open.
+    for (let r = 0; r < GR; r++) set(bc, r, BARRIER);
     if (type === "bloques")
       for (const [i, off] of [4, 8, 12].entries()) {
         set(gs + off, GR - 4, WBLOCK);
@@ -290,7 +299,7 @@ export const aventura: GameDef = mission({
     es: "Corre hasta la bandera. Consigue equipo con la palabra que oyes.",
     en: "Reach the flag. Jump and collect gear using the word you hear.",
   },
-  goal: 4,
+  goal: 8,
   theme: "meadow",
   dpad: true,
   repeat: false,
@@ -331,10 +340,12 @@ export const aventura: GameDef = mission({
     onSurge(ctx, () => {
       P.inv = Math.max(P.inv, 6);
     });
+    let calledAt = 0;
     let botOn = false,
       botHold = 0,
       banner = 3.2;
-    const T = (c: number, r: number) => (c < 0 || c >= lev.W ? STONE : r < 0 ? AIR : r >= ROWS ? AIR : lev.tiles[c * ROWS + r]);
+    const T = (c: number, r: number) =>
+      c < 0 || c >= lev.W ? STONE : r < 0 ? AIR : r >= ROWS ? AIR : lev.tiles[c * ROWS + r];
     const setT = (c: number, r: number, t: number) => {
       if (c >= 0 && c < lev.W && r >= 0 && r < ROWS) lev.tiles[c * ROWS + r] = t;
     };
@@ -342,6 +353,7 @@ export const aventura: GameDef = mission({
     const activate = (g: Gate) => {
       g.active = true;
       g.rd = ctx.round(3);
+      calledAt = ctx.t;
       // bugs of this gate get their words
       lev.ens.filter((e) => e.kind === "wbug" && e.gate === lev.gates.indexOf(g)).forEach((e) => (e.ph = e.idx ?? 0));
     };
@@ -466,6 +478,7 @@ export const aventura: GameDef = mission({
       }
     };
     const answerGate = (g: Gate, i: number, sx: number, sy: number): boolean => {
+      if (ctx.t - calledAt < 1.0) return false;
       const ok = gateWords(g)[i]?.id === g.rd?.target.id;
       if (ok) {
         gear = powers[gi % 3];
@@ -482,6 +495,7 @@ export const aventura: GameDef = mission({
         gear = "";
         ctx.answer(false, sx - cam, sy, undefined);
         g.miss++;
+        if (!ctx.over) activate(g);
         P.inv = 1.2;
         g.shake[i] = 0.5;
       }
@@ -570,7 +584,7 @@ export const aventura: GameDef = mission({
         banner = Math.max(0, banner - dt);
         // ---- gates wake up when they come into view
         const g = lev.gates[gi];
-        if (g && !g.active && cam + 720 > g.c0 * TS) activate(g);
+        if (g && !g.active && P.x + 160 > g.c0 * TS && P.on) activate(g);
         for (const k in bump) {
           bump[k] += dt * 4;
           if (bump[k] > 1) delete bump[k];
@@ -586,14 +600,15 @@ export const aventura: GameDef = mission({
             parts[i] = parts[parts.length - 1];
             parts.pop();
           }
-        for (const gg of lev.gates) for (let i = 0; i < gg.shake.length; i++) gg.shake[i] = Math.max(0, gg.shake[i] - dt);
+        for (const gg of lev.gates)
+          for (let i = 0; i < gg.shake.length; i++) gg.shake[i] = Math.max(0, gg.shake[i] - dt);
         if (wait > 0) wait -= dt;
         // ---- finish run
         if (P.win > 0) {
           P.win += dt;
           P.vx = 120;
           P.x += P.vx * dt;
-          if (P.win > 1.8) ctx.finish(true);
+          if (P.win > 1.8) ctx.finish(ctx.progress >= ctx.goal);
           return;
         }
         // ---- input
@@ -689,13 +704,12 @@ export const aventura: GameDef = mission({
           if (P.on && Math.abs(P.y - lift.y) < 8 && Math.abs(P.x - old) < 73)
             P.x += lift.x - old + (lift.kind === 2 ? dt * 150 : 0);
         }
-        if (g && P.x > (g.barrierCol + 1) * TS && !g.solved) {
-          solve(g, P.x, P.y);
-          gi++;
-        }
+        // The approach is a sheltered place to listen, including on the water and desert maps.
+        const shelter = g?.active && P.x >= (g.c0 - 3) * TS && P.x < g.barrierCol * TS;
+        if (g && !g.solved) P.x = Math.min(P.x, g.barrierCol * TS - HW);
         if (P.on) chain = 0;
         pace = clamp(pace + (ax && ax === P.face ? dt : -3 * dt), 0, 2);
-        wet = theme === "water" && P.y > GROUND_Y - 20 && pace < 2;
+        wet = !shelter && theme === "water" && P.y > GROUND_Y - 20 && pace < 2;
         if (wet) {
           air -= dt;
           if (air <= 0) {
@@ -767,7 +781,10 @@ export const aventura: GameDef = mission({
         const py0 = P.y;
         let ny = P.y + P.vy * dt;
         if (P.vy >= 0) {
-          if (solidAt(P.x - HW + 2, ny - 2, P.x + HW - 2, ny + 1) && !solidAt(P.x - HW + 2, py0 - 8, P.x + HW - 2, py0 - 2)) {
+          if (
+            solidAt(P.x - HW + 2, ny - 2, P.x + HW - 2, ny + 1) &&
+            !solidAt(P.x - HW + 2, py0 - 8, P.x + HW - 2, py0 - 2)
+          ) {
             ny = Math.floor((ny - OY) / TS) * TS + OY; // land on the top of the tile
             if (ny < py0 - 1) ny = py0;
             P.vy = 0;
@@ -782,7 +799,8 @@ export const aventura: GameDef = mission({
           if (solidAt(P.x - HW + 3, ny - PH, P.x + HW - 3, ny - PH + 4)) {
             const r = Math.floor((ny - PH - OY) / TS),
               cc = Math.floor(P.x / TS);
-            const cand = [cc, P.x % TS < 20 ? cc - 1 : P.x % TS > 44 ? cc + 1 : cc].find((c2) => solidTile(T(c2, r))) ?? cc;
+            const cand =
+              [cc, P.x % TS < 20 ? cc - 1 : P.x % TS > 44 ? cc + 1 : cc].find((c2) => solidTile(T(c2, r))) ?? cc;
             bumpTile(cand, r);
             ny = OY + (r + 1) * TS + PH + 1;
             P.vy = 160;
@@ -820,7 +838,7 @@ export const aventura: GameDef = mission({
               points += 150;
             }
         }
-        if (theme === "desert" && gear !== "chaqueta" && elapsed % 9 > 8.9 && P.on && pace < 1) hurt();
+        if (!shelter && theme === "desert" && gear !== "chaqueta" && elapsed % 9 > 8.9 && P.on && pace < 1) hurt();
         if (guardian && P.x > lair) P.x = lair;
         for (const cp of lev.checks)
           if (P.x > cp && cp > check) {
@@ -854,7 +872,7 @@ export const aventura: GameDef = mission({
             const nxe = e.x + e.dir * sp * dt;
             const tc = Math.floor((nxe + e.dir * 26) / TS),
               hit = solidTile(T(tc, GR - 1)) || !solidTile(T(tc, GR));
-            if ((e.kind === "wbug" && (nxe < e.x0 || nxe > e.x1)) || (e.kind !== "wbug" && hit)) e.dir *= -1;
+            if (nxe < e.x0 || nxe > e.x1 || (e.kind !== "wbug" && hit)) e.dir *= -1;
             else e.x = nxe;
           } else if (e.kind === "flyer") {
             e.x += e.dir * 70 * dt;
@@ -905,7 +923,7 @@ export const aventura: GameDef = mission({
           ctx.hurt(P.x - cam, 900);
           respawn();
         }
-        if (P.x > lev.flagX && P.win === 0) {
+        if (P.x > lev.flagX && P.win === 0 && gi === lev.gates.length && ctx.progress >= ctx.goal) {
           if (!ghost || elapsed < ghost.time) {
             trail.time = elapsed;
             records.set(key, trail);
@@ -1012,7 +1030,9 @@ export const aventura: GameDef = mission({
                 const idx = gt ? [0, 1, 2].find((i) => gt.c0 + 4 + i * 4 === c) : undefined;
                 const w = gt && gt.active && idx !== undefined ? word(idx, gt) : undefined;
                 if (w && gt && gt.rd)
-                  ctx.item(g, w, gt.rd.mode, x + 32, y - 58, 66, { hl: ctx.hintOn && w.id === gt.rd.target.id ? 1 : 0 });
+                  ctx.item(g, w, w.emoji ? "w2p" : "w2e", x + 32, y - 58, 66, {
+                    hl: ctx.hintOn && w.id === gt.rd.target.id ? 1 : 0,
+                  });
               }
             } else if (tt === STONE) {
               g.fillStyle = lin(g, x, y, x + TS, y + TS, [
@@ -1101,7 +1121,9 @@ export const aventura: GameDef = mission({
             g.restore();
             const w = k === gi ? word(i, gg) : undefined;
             if (w && gg.rd && gg.active && !gg.solved)
-              ctx.item(g, w, gg.rd.mode, dx, GROUND_Y - 150, 66, { hl: ctx.hintOn && w.id === gg.rd.target.id ? 1 : 0 });
+              ctx.item(g, w, w.emoji ? "w2p" : "w2e", dx, GROUND_Y - 150, 66, {
+                hl: ctx.hintOn && w.id === gg.rd.target.id ? 1 : 0,
+              });
             if (k === gi && gg.active && !gg.solved && Math.abs(P.x - doorX(gg, i)) < 46)
               txt(g, "▲", dx, GROUND_Y - 118, { size: 30, color: "#fff", stroke: "rgba(0,0,0,.6)", sw: 6 });
           }
@@ -1237,7 +1259,10 @@ export const aventura: GameDef = mission({
           g.restore();
           if (e.kind === "wbug" && !e.dead && gt && e.gate === gi && gt.active && gt.rd) {
             const w = gt.rd.options[e.idx ?? 0];
-            if (w) ctx.item(g, w, gt.rd.mode, ex, ey - 96, 60, { hl: ctx.hintOn && w.id === gt.rd.target.id ? 1 : 0 });
+            if (w)
+              ctx.item(g, w, w.emoji ? "w2p" : "w2e", ex, ey - 96, 60, {
+                hl: ctx.hintOn && w.id === gt.rd.target.id ? 1 : 0,
+              });
           }
         }
         // checkpoint, flag, castle
@@ -1298,7 +1323,8 @@ export const aventura: GameDef = mission({
           g.fill();
           g.fillStyle = "#83e9ec";
           g.fillRect(x - 67, lift.y, 134, 5);
-          if (lift.kind === 2) txt(g, "empuja →", x, lift.y - 22, { size: 20, color: "#fff", stroke: "#203151", sw: 4 });
+          if (lift.kind === 2)
+            txt(g, "empuja →", x, lift.y - 22, { size: 20, color: "#fff", stroke: "#203151", sw: 4 });
         }
         if (coinsGot >= 5) {
           for (let i = 0; i < 3; i++) {
@@ -1380,12 +1406,14 @@ export const aventura: GameDef = mission({
             g.fill();
           }
         }
-        g.fillStyle = "#182943";
-        g.fillRect(45, 240, 130, 12);
-        g.fillStyle = "#39f4e6";
-        g.fillRect(45, 240, 65 * pace, 12);
-        label(gear + "  " + (reserve ? "↓ " + reserve : coinsGot >= 5 ? "↓ pan" : ""), 355, 218);
-        label(points + " pts", 615, 251);
+        if (!gt?.active) {
+          g.fillStyle = "#182943";
+          g.fillRect(45, 240, 130, 12);
+          g.fillStyle = "#39f4e6";
+          g.fillRect(45, 240, 65 * pace, 12);
+          label(gear + "  " + (reserve ? "↓ " + reserve : coinsGot >= 5 ? "↓ pan" : ""), 355, 218);
+          label(points + " pts", 615, 251);
+        }
         if (gear === "chaqueta" || gear === "botas") {
           g.fillStyle = "#ffc145";
           g.fillRect(P.x - cam - 23, P.y - (gear === "botas" ? 15 : 60), 46, 14);
@@ -1425,23 +1453,23 @@ export const aventura: GameDef = mission({
           person(g, 360 + P.x - secret, 721, 0.88, skin, t, { walk: 1 });
         }
         // hud bits
-        txt(g, `◉ ${coinsGot}`, 60, 214, { size: 28, color: "#fff", stroke: "rgba(20,30,70,.8)", sw: 6, align: "left" });
-        if (gt && !gt.solved)
-          txt(g, `Equipo ${Math.min(gi + 1, lev.gates.length)} de ${lev.gates.length}`, 690, 214, {
-            size: 22,
-            color: "#fff",
-            stroke: "rgba(20,30,70,.8)",
-            sw: 5,
-            align: "right",
-          });
-        if (banner > 0)
-          txt(g, levelName(world, n), 360, 330, {
-            size: 36,
-            color: "#fff",
-            stroke: "rgba(20,30,70,.85)",
-            sw: 8,
-            alpha: clamp(banner, 0, 1),
-          });
+        txt(g, `◉ ${coinsGot}`, 60, 214, {
+          size: 28,
+          color: "#fff",
+          stroke: "rgba(20,30,70,.8)",
+          sw: 6,
+          align: "left",
+        });
+        // Read the full route even before the far door scrolls into view.
+        if (gt?.active && gt.rd && !gt.solved && !vault) {
+          const symbol = gt.type === "bloques" ? "↑" : gt.type === "puertas" ? "▲" : "↓";
+          for (let i = 0; i < 3; i++) {
+            const w = gt.rd.options[i],
+              x = 166 + 194 * i;
+            ctx.item(g, w, w.emoji ? "w2p" : "w2e", x, 269, 105, { hl: ctx.hintOn && w === gt.rd.target ? 1 : 0 });
+            txt(g, symbol, x, 349, { size: 29, color: "#fff", stroke: "#24304a", sw: 5 });
+          }
+        }
       },
       down(p) {
         if (p.y >= 840 && p.y <= 917) buy(Math.floor((p.x - 90) / 180));
@@ -1462,6 +1490,28 @@ export const aventura: GameDef = mission({
         inv: +P.inv.toFixed(2),
         gi,
         gates: lev.gates.length,
+        vx: P.vx,
+        attack,
+        dodges,
+        guardian,
+        lair,
+        held,
+        throwV,
+        edge: !solidAt(P.x + HW + 40, P.y + 4, P.x + HW + 48, P.y + 30),
+        wall: solidAt(P.x + HW + 12, P.y - 60, P.x + HW + 80, P.y - 8),
+        foe: lev.ens.some(
+          (e) => !e.dead && e.kind !== "wbug" && e.x > P.x && e.x - P.x < 150 && Math.abs(e.y - P.y) < 100,
+        ),
+        age: ctx.t - calledAt,
+        gate: lev.gates[gi]?.active ? lev.gates[gi].type : null,
+        positions: lev.gates[gi]?.active
+          ? [0, 1, 2].map((i) =>
+              lev.gates[gi].type === "bichos"
+                ? lev.ens.find((e) => e.gate === gi && e.idx === i)?.x
+                : doorX(lev.gates[gi], i),
+            )
+          : [],
+
         coins: coinsGot,
         W: lev.W,
         level: levelName(world, n),
