@@ -24,7 +24,7 @@ function iosAudio() {
     return play.call(this);
   };
 }
-const EN = /\b(the|your|you|and|with|shoot|jump|flap|dive|wait|ready|wave|score|shield|match|matching|grab|hit|needed|repeat|listen|chain|equip|launch|swap|charge|rivals|enemy|level|lives|time|start|stop|above|below|follow|find|catch|break|open|close|hold|press|fire|left|right|bonus|super|solve|clear|ghost|bomb|boost|turbo ready|gate|core|boss)\b/i;
+const EN = /\b(the|your|you|and|with|shoot|jump|flap|dive|wait|ready|wave|score|shield|match|matching|grab|hit|needed|repeat|listen|chain|equip|launch|swap|charge|rivals|enemy|level|lives|time|start|stop|above|below|follow|find|catch|break|open|close|hold|press|fire|left|right|bonus|super|solve|clear|ghost|bomb|boost|turbo ready|gate|core|boss|rescue|pump|nudge|save|dock|reload|speed|combo|stage|round|lap|win|lost)\b/i;
 function watch([id, level, src]) {
   const EN = new RegExp(src, "i"), eng = (window.ENG = new Set()), fill = CanvasRenderingContext2D.prototype.fillText;
   let own = false; // inside item(): a word's own label
