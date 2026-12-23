@@ -1,6 +1,6 @@
 # Games-final rebuild
 
-In order by type. Only entries marked complete have passed their release checks. Next game is Arcoíris. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
+In order by type. Only entries marked complete have passed their release checks. Next game is Nieve. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
 
 ## Runners
 
@@ -205,3 +205,10 @@ The expanded contract also passed 740/740 cases for the first ten games.
 - Hook. Catch a whole column of enemies in rising bubbles and surf a chain of pops to the moon.
 - Raised the floor above the thumb controls, reserved the streak rail and separated sustained fire from the next call. Correct hits launch a column of traps, chained pops boost the rider and trapped enemies can be tapped. Five moonlit palettes accompany shifting ledges, current reversals, crossfire and larger swarms. Moon armor breaks by matching bubble color in the last room.
 - Replayed 1/5/10 by picture. Rode the current up three platforms and saw the chain burst. Contracts 70/70, WebKit tap and phone 10/10 each, listening 20/20. Reviewed 40 captures. Existing clip gaps remain.
+
+### Arcoíris · complete
+
+- Plays 1/5/10. The flood took a heart during my recovery after tapping maíz, a right answer left me stranded on the starting ledge, and tiny scenery labels ran under the HUD.
+- Hook. Race a flood by riding spoken rainbows across the gaps, then shatter the bridge under pursuing bugs.
+- Correct landings freeze the tide, clear a ledge and bank another crossing. Buffered an early tap on the next island and paused flood damage during recovery and selection. Replaced tiny labels with landing arrows. Sky, tier count, routes, drifting rocks and fire direction vary. The summit guard bursts into seven colors.
+- Replayed 1/5/10 and recovered from a deliberate miss after six seconds. Contracts 70/70, WebKit tap and phone 10/10 each, listening 20/20. Reviewed 40 final captures. Phone QA now taps the requested gem and checks first-hit health because the old Enter wake-up cast at the middle gem. Existing clip gaps remain.

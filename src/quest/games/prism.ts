@@ -48,6 +48,17 @@ export function prism(c: GameCtx, radio = false) {
   const level = (c as GameCtx & { level?: number }).level ?? 1,
     tiers = 6 + Number(level >= 4) + Number(level >= 8),
     peaks = 4;
+  const zone = Math.floor((level - 1) / 2);
+  const sky = ["#152e59", "#452b55", "#183f51", "#413668", "#71314d"];
+  let ride = 0,
+    originX = 0,
+    originH = 0,
+    destination = 0,
+    landing = 0,
+    trail = 0,
+    charged = false;
+  let climb = -1,
+    nextRide = false;
   const hero = { x: 360, h: 0, v: 0, face: 1 };
   const land: Island[] = [],
     arcs: Arc[] = [],
@@ -80,8 +91,7 @@ export function prism(c: GameCtx, radio = false) {
     const b = land[shelf];
     return (b.left + b.right) / 2 + (i - 1) * (shelf ? 96 : 159);
   };
-  const words = [T.powerRed, T.orangeP, T.goldBell, T.pigmentGreen, T.powerBlue, T.indigoP, T.violetP],
-    names = [T.insectP, T.combatP, T.monsterP, T.toyP];
+  const words = [T.powerRed, T.orangeP, T.goldBell, T.pigmentGreen, T.powerBlue, T.indigoP, T.violetP];
   let order = 0,
     streak = 0,
     lastCast = -10,
@@ -101,23 +111,47 @@ export function prism(c: GameCtx, radio = false) {
     read = 3.2;
     cache = c.round(3);
   }
+  function cross() {
+    if (ride || stone < 0 || stone === tiers) return;
+    destination = stone + 1;
+    const ledge = land[destination];
+    landing = (ledge.left + ledge.right) / 2;
+    if (Math.abs(landing - hero.x) < 105) landing += hero.x > landing ? -101 : 101;
+    originX = hero.x;
+    originH = hero.h;
+    ride = 0.001;
+    arc = undefined;
+    hero.face = Math.sign(landing - originX) || 1;
+    blink = 1.9;
+    c.sfx("flip");
+  }
   function claim(i: number) {
     if (!cache || !cache.options[i]) return;
     const x = gemX(i),
-      v = y(land[shelf].h + 102);
+      v = y(land[shelf].h + 121);
     const w = cache.target,
       ok = w === cache.options[i];
     c.answer(ok, x, v);
     if (ok) {
       frost = 6;
+      charged = true;
+      cross();
       sea -= 65;
       boosts++;
       c.fx.burst(x, v, "#a6ffff", 15);
-    } else sea += 48;
+    } else {
+      sea = Math.min(sea, hero.h - 160);
+      blink = 2.4;
+      c.fx.burst(x, v, "#ff7334", 28);
+    }
     cache = undefined;
   }
   function spawn() {
     const b = land[high];
+    climb = -1;
+    nextRide = false;
+    ride = trail = 0;
+    charged = false;
     hero.x = (b.left + b.right) / 2;
     hero.h = b.h;
     hero.v = 0;
@@ -133,6 +167,7 @@ export function prism(c: GameCtx, radio = false) {
   function setup() {
     high = 0;
     peak++;
+    rockH = 0;
     hazard = 4;
     secret = shortcut = false;
     flawless = true;
@@ -159,16 +194,35 @@ export function prism(c: GameCtx, radio = false) {
   }
   setup();
   function cast() {
-    if (read || retry || clear || cool > 0 || (stone < 0 && (!arc || arc.sink || hero.h < arc.h + 70)) || c.over)
+    if (
+      ride ||
+      read ||
+      retry ||
+      clear ||
+      cool > 0 ||
+      (stone < 0 && (!arc || arc.sink || hero.h < arc.h + 70)) ||
+      c.over
+    )
       return;
     if (cache) {
       if (stone !== shelf) return;
       const i = cache.options.findIndex((_, j) => Math.abs(gemX(j) - hero.x) < 53);
+      if (i < 0) {
+        const nearest = clamp(1 + Math.round((hero.x - gemX(1)) / (shelf ? 96 : 159)), 0, 2);
+        tap = Math.sign(gemX(nearest) - hero.x);
+        step = 0.16;
+        return;
+      }
       if (i >= 0) {
         claim(i);
         cool = 0.23;
         tap = step = 0;
       }
+      return;
+    }
+    if (charged && stone >= 0 && stone < tiers) {
+      charged = false;
+      cross();
       return;
     }
     const span = hero.face * (frost > 0 ? 336 : 282);
@@ -185,7 +239,11 @@ export function prism(c: GameCtx, radio = false) {
     c.sfx("pop");
   }
   function input(d: Dir) {
-    if (read) return;
+    if (read || ride) return;
+    if (cache && (d === "up" || d === "down")) {
+      cast();
+      return;
+    }
     if (d === "up") jump = 0.22;
     else if (d === "down") {
       for (const a of arcs) if (!a.sink) a.sink = 1;
@@ -229,26 +287,61 @@ export function prism(c: GameCtx, radio = false) {
       }
       return;
     }
-    frost -= dt;
-    dwell += dt;
-    hazard -= dt;
-    if (hazard < 0) {
-      hazard = 5;
-      rockX = peak === 2 ? 15 : hero.x;
-      rockH = hero.h + (peak === 2 ? 35 : 460);
+    if (ride) {
+      ride = Math.min(1, ride + dt / 1.04);
+      const u = ride * ride * (3 - 2 * ride);
+      hero.x = originX + (landing - originX) * u;
+      hero.h = originH + (land[destination].h - originH) * u + Math.sin(Math.PI * u) * 103;
+      camera = originH + (land[destination].h - originH) * u;
+      if (ride === 1) {
+        ride = 0;
+        trail = 0.82;
+        stone = destination;
+        high = Math.max(high, stone);
+        dwell = 0;
+        hero.v = 0;
+        step = tap = 0;
+        c.sfx("good");
+        for (const a of crabs)
+          if (!a.dead && !a.guard && a.bar === land[stone]) {
+            a.dead = true;
+            broken++;
+            c.fx.burst(a.x, y(a.bar.h) - 22, colors[stone % 7], 25);
+          }
+      }
+      return;
     }
-    if (rockH && hazard > 3) {
-      if (peak === 2) rockX += dt * 365;
-      else rockH -= dt * (peak === 4 ? 245 : 315);
-      if (peak === 3) rockX += Math.sin(time * 7) * dt * 199;
-      if (Math.hypot(hero.x - rockX, hero.h + 32 - rockH) < 33 && blink <= 0) {
-        rockH = 0;
-        if (frost > 0) frost = 0;
-        else if (streak > 1) {
-          streak = 0;
-          blink = 1;
-        } else hurt();
+    if (nextRide) {
+      nextRide = false;
+      if (charged && stone >= 0 && stone < tiers) {
+        charged = false;
+        cross();
         return;
+      }
+    }
+    trail = Math.max(0, trail - dt);
+    if (!cache) {
+      frost -= dt;
+      dwell += dt;
+      hazard -= dt;
+      if (hazard < 0) {
+        hazard = 5;
+        rockX = peak === 2 ? (zone >= 3 ? 705 : 15) : hero.x;
+        rockH = hero.h + (peak === 2 ? 35 : 460);
+      }
+      if (rockH && hazard > 3) {
+        if (peak === 2) rockX += dt * (zone >= 3 ? -365 : 365);
+        else rockH -= dt * (peak === 4 ? 245 : 315);
+        if (peak === 3 || (zone >= 2 && peak === 1)) rockX += Math.sin(time * 7) * dt * 199;
+        if (Math.hypot(hero.x - rockX, hero.h + 32 - rockH) < 33 && blink <= 0) {
+          rockH = 0;
+          if (frost > 0) frost = 0;
+          else if (streak > 1) {
+            streak = 0;
+            blink = 1;
+          } else hurt();
+          return;
+        }
       }
     }
     if (bonus > 0) {
@@ -265,12 +358,12 @@ export function prism(c: GameCtx, radio = false) {
       }
       return;
     }
-    if (radio && hero.h - sea < 110 && !warned) {
+    if (!cache && radio && hero.h - sea < 110 && !warned) {
       warned = true;
       c.say(T.prismFlood);
     }
     if (hero.h - sea > 190) warned = false;
-    if (frost <= 0) sea += dt * (52 + level * 2.3 + peak * 4 + Math.min(38, Math.max(0, dwell - 3) * 7));
+    if (!cache && frost <= 0) sea += dt * (52 + level * 2.3 + peak * 4 + Math.min(38, Math.max(0, dwell - 3) * 7));
     for (const a of arcs) {
       a.life -= dt;
       if (a.life <= 0 && !a.sink) a.sink = 1;
@@ -309,6 +402,24 @@ export function prism(c: GameCtx, radio = false) {
     ) {
       gems(stone);
       if (cache) return;
+    }
+    if (climb >= 0) {
+      if (cache || high >= climb || c.held("left") || c.held("right")) climb = -1;
+      else {
+        const ledge = land[climb];
+        const delta = (ledge.left + ledge.right) / 2 - hero.x;
+        if (arc && !arc.sink) {
+          tap = Math.sign(arc.span);
+          step = 0.08;
+          if ((hero.x - arc.x) / arc.span > 0.34) jump = 0.18;
+        } else if (stone < 0) {
+          tap = Math.abs(delta) > 15 ? Math.sign(delta) : 0;
+          step = 0.08;
+        } else if (cool <= 0) {
+          hero.face = delta < 0 ? -1 : 1;
+          cast();
+        }
+      }
     }
     const d = Number(c.held("right")) - Number(c.held("left")) || held || (step > 0 ? tap : 0);
     if (d) hero.face = d;
@@ -362,7 +473,7 @@ export function prism(c: GameCtx, radio = false) {
     }
     camera += clamp(hero.h - camera, -500 * dt, 500 * dt);
     for (const a of crabs) {
-      if (a.dead) continue;
+      if (a.dead || cache) continue;
       a.x += a.d * dt * (a.guard ? 132 : 84);
       if (a.x > a.bar.right - 32) a.d = -1;
       if (a.x < a.bar.left + 32) a.d = 1;
@@ -408,11 +519,12 @@ export function prism(c: GameCtx, radio = false) {
     if ((!radio || c.progress >= quota()) && high === tiers && !crabs.some((a) => a.guard && !a.dead)) {
       if (flawless) c.extraCoins += 2;
       clear = 1.45;
-      c.sfx("good");
+      for (let i = 0; i < 7; i++) c.fx.burst(100 + i * 85, 335 + (i % 2) * 165, colors[i], 15);
+      c.sfx("win");
     }
   }
   function plan(index: number) {
-    if (read || clear || retry) return;
+    if (ride || read || clear || retry) return;
     if (bonus > 0) return { dx: Math.sign(360 - hero.x) };
     const target = land[Math.min(tiers, high + 1)];
     const middle = (target.left + target.right) / 2;
@@ -435,10 +547,17 @@ export function prism(c: GameCtx, radio = false) {
     }
     if (Math.abs(middle - hero.x) > 28) return { dx: Math.sign(middle - hero.x) };
   }
-  navigate(c, (word) => {
-    const i = cache?.options.indexOf(word) ?? -1;
-    if (i >= 0) travelTo(i);
-  });
+  navigate(
+    c,
+    (word) => {
+      const i = cache?.options.indexOf(word) ?? -1;
+      if (i >= 0) travelTo(i);
+    },
+    () => {
+      read = reading(c, 0);
+      step = held = tap = 0;
+    },
+  );
   function pilot() {
     travelTo(cache ? cache.options.indexOf(cache.target) : 0);
   }
@@ -450,9 +569,14 @@ export function prism(c: GameCtx, radio = false) {
     if (p?.cast) cast();
   }
   function draw(g: G) {
-    g.fillStyle = ["#152e59", "#452b55", "#183f51", "#413668"][peak - 1];
+    g.fillStyle = sky[(zone + peak - 1) % sky.length];
     g.fillRect(0, 0, 720, 1000);
-    oval(g, 565, 315, 82, 82, "#ffce8a");
+    g.save();
+    g.beginPath();
+    g.rect(0, 214, 720, 590);
+    g.clip();
+    oval(g, 565 - 94 * zone, 315, 82, 82, "#ffce8a");
+    if (zone >= 2) oval(g, 542 - 94 * zone, 293, 68, 68, "#492c66");
     for (let i = 0; i < 18; i++) {
       const x = (i * 277) % 720,
         v = 158 + ((i * 137 + camera * 0.26) % 770);
@@ -468,25 +592,34 @@ export function prism(c: GameCtx, radio = false) {
         oval(g, a.left + (w * (j + 0.5)) / 6, v + 23, w / 10, 25 + ((j * 27) % 34), "#433965");
       slab(g, a.left, v, w, 31, "#826088", 13);
       slab(g, a.left, v - 5, w, 16, "#63ddb8", 8);
-      text(g, "◆ " + i, a.left + 48, v + 16, 18);
-      if (i === 2 && !secret) text(g, "secreto", a.left + 52, v - 28, 18, "#bfd9ff");
+      if (i === (ride ? destination + 1 : high + 1) && !cache) {
+        const mid = (a.left + a.right) / 2;
+        text(g, "⇧", mid, v - 37 + 8 * Math.sin(time * 6), 48, "#fff48a");
+      }
+      if (i === 2 && !secret) text(g, "◆", a.left + 51, v + 13, 27, "#ffed62");
       if (i === tiers) {
         line(g, a.left + w / 2, v, a.left + w / 2, v - 85, "#fff");
         slab(g, a.left + w / 2, v - 85, 74, 44, "#ffa549");
       }
     }
-    if (cache)
-      for (let i = 0; i < cache.options.length; i++) {
-        const x = gemX(i),
-          v = y(land[shelf].h + 102),
-          w = cache.options[i];
-        g.save();
-        g.translate(x, v);
-        g.rotate(Math.PI / 4);
-        slab(g, -35, -35, 70, 70, "#327abf", 10);
-        g.restore();
-        c.item(g, w, cache.mode, x, v, 70, { box: 85, hl: +(c.hintOn && w === cache.target) });
+    if (ride || trail) {
+      g.save();
+      g.globalAlpha = ride ? 1 : trail / 0.82;
+      for (let k = 0; k < 7; k++) {
+        g.beginPath();
+        g.lineWidth = 7;
+        g.strokeStyle = colors[k];
+        for (let n = 0; n <= 32; n++) {
+          const u = n / 32;
+          g.lineTo(
+            originX + (landing - originX) * u,
+            y(originH + (land[destination].h - originH) * u + 103 * Math.sin(Math.PI * u)) + k * 6,
+          );
+        }
+        g.stroke();
       }
+      g.restore();
+    }
     for (const a of arcs) {
       if (a.sink && a.h < camera - 160) continue;
       g.save();
@@ -515,7 +648,7 @@ export function prism(c: GameCtx, radio = false) {
         }
         if (a.guard) {
           ring(g, weak(a), v, 17, "#fff");
-          text(g, Math.floor(time) % 2 ? "cabeza" : "cola", x, v - 46, 22);
+          text(g, "↓", weak(a), v - 49, 36, "#fff185");
         } else if (a.bar === land[2]) text(g, "🕷️", x, v - 42, 26);
       }
     if (!retry) {
@@ -526,21 +659,32 @@ export function prism(c: GameCtx, radio = false) {
       g.restore();
       if (blink > 0) ring(g, hero.x, y(hero.h) - 38, 43, "#fef4a987");
     }
-    if (rockH && hazard > 3) text(g, ["🐝", "🔥", "👁", "🧸"][peak - 1], rockX, y(rockH), 39);
-    text(g, names[peak - 1] + "  ·  ◆ " + words[order % 7] + "  ×" + streak, 360, 231, 21, colors[order % 7]);
-    for (const a of arcs) if (!a.sink) text(g, words[a.ink], a.x + a.span * 0.5, y(a.h) - 125, 20);
+    if (rockH && hazard > 3) text(g, ["🐝", "🔥", "👁", "☄"][peak - 1], rockX, y(rockH), 39);
     if (bonus > 0) {
       slab(g, 0, 280, 720, 510, "#152141");
       text(g, "SECRETO   " + Math.ceil(bonus), 360, 360);
       text(g, "💎", 360, 590, 50);
       runner(g, hero.x, 630, time, "#4af");
     }
-    if (frost > 0) text(g, "❄ " + Math.ceil(frost), 620, 255, 28, "#8dfffc");
-    else if (radio && warned) text(g, T.prismFlood, 360, 257, 29, "#ffde74");
+    if (frost > 0) slab(g, 0, 214, (720 * frost) / 8, 9, "#66e6ff", 0);
+    else if (warned) text(g, "≈ ↑", 360, 256, 37, "#ffde74");
+    g.restore();
     const tide = Math.min(886, y(sea));
     g.fillStyle = "#158dcddd";
     g.fillRect(0, tide, 720, 1000 - tide);
     for (let x = 0; x <= 740; x += 38) oval(g, x, tide + 4 * Math.sin(time * 5 + x), 22, 9, "#82e7ff");
+    if (cache)
+      for (let i = 0; i < cache.options.length; i++) {
+        const x = gemX(i),
+          v = y(land[shelf].h + 121),
+          w = cache.options[i];
+        g.save();
+        g.translate(x, v);
+        g.rotate(Math.PI / 4);
+        slab(g, -35, -35, 70, 70, "#327abf", 10);
+        g.restore();
+        c.item(g, w, cache.mode, x, v, 70, { box: 85, hl: +(c.hintOn && w === cache.target) });
+      }
     slab(g, 0, 162, 720, 52, "#112744", 0);
     text(g, "▲ " + peak + " / " + peaks, 103, 189);
     text(g, high + " / " + tiers, 354, 189);
@@ -567,8 +711,36 @@ export function prism(c: GameCtx, radio = false) {
     solve: pilot,
     plan,
     act: cast,
-    dir: input,
+    dir(d: Dir) {
+      climb = -1;
+      input(d);
+    },
     down(p: Pt) {
+      if (ride && charged && p.y < y(hero.h) - 40) {
+        nextRide = true;
+        c.sfx("tick");
+        return;
+      }
+      if (ride || cache) return;
+      if (p.y < 875 && stone >= 0 && stone < tiers) {
+        const next = land[stone + 1];
+        if (Math.abs(y(next.h) - p.y) < 86 && p.x >= next.left - 15 && p.x <= next.right + 15) {
+          hero.face = p.x < hero.x ? -1 : 1;
+          if (charged) {
+            cast();
+            return;
+          }
+          climb = stone + 1;
+          const mid = (next.left + next.right) / 2;
+          hero.face = mid < hero.x ? -1 : 1;
+          cast();
+          return;
+        }
+      }
+      if (stone === tiers && arcs.some((a) => !a.sink)) {
+        input("down");
+        return;
+      }
       if (p.y < 875) {
         hero.face = p.x > hero.x ? 1 : -1;
         cast();
