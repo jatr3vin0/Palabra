@@ -98,6 +98,35 @@ export function survey(c: GameCtx, radio = false) {
   const remove = controls(c, "buscaminas", ["↑", "↓"]);
   c.manualEnd = true;
   const level = (c as GameCtx & { level?: number }).level ?? 1;
+  const basin = Math.min(4, Math.floor((level - 1) / 2));
+  const currents = ["#287c90", "#3465a0", "#477783", "#604c95", "#217361"];
+  const echo = new Uint8Array(N);
+  let ping = 0,
+    source = 14,
+    sonar = 0,
+    chain = 0;
+  function sweep(i: number) {
+    ping = 1.5;
+    source = i;
+    const shape = (basin + board) % 5;
+    for (let j = 0; j < N; j++) {
+      const x = Math.abs((j % n) - (i % n)),
+        y = Math.abs(Math.floor(j / n) - Math.floor(i / n));
+      if (
+        !visible[j] &&
+        clue[j] >= 0 &&
+        [
+          x <= 1 && y <= 1,
+          y === 0 || (x === 0 && y <= 1),
+          x === 0 || (y === 0 && x <= 1),
+          x === y || x + y === 1,
+          x + y <= 2,
+        ][shape]
+      )
+        echo[j] = 1;
+    }
+    c.sfx("flip");
+  }
   const visible = new Uint8Array(N);
   let clue = new Int8Array(N),
     count = 0,
@@ -162,7 +191,8 @@ export function survey(c: GameCtx, radio = false) {
       if (!visible[i]) {
         if (clue[i] === -1) hazards.push(i);
         else {
-          const value = near[i].reduce((n, p) => n + Number(!visible[p]), 0) + Number(clue[i] > 0) * 10;
+          const value =
+            (echo[i] ? 0 : 40) + near[i].reduce((n, p) => n + Number(!visible[p]), 0) + Number(clue[i] > 0) * 10;
           if (value > priority) {
             priority = value;
             candidate = i;
@@ -170,6 +200,7 @@ export function survey(c: GameCtx, radio = false) {
         }
       }
     if (hazards.length < 2 || candidate < 0) return;
+    hazards.push(...hazards.splice(0, (received + board + attempt) % hazards.length));
     read = 3.2;
     report = c.round(3);
     markers = report.options.map((w) => (w === report!.target ? candidate : hazards.pop()!));
@@ -180,8 +211,13 @@ export function survey(c: GameCtx, radio = false) {
     c.answer(ok, X(i), Y(i));
     if (ok) {
       left += 18;
-      for (const j of near[i]) if (!visible[j] && clue[j] >= 0) ripple[j] = 3.5;
+      sweep(i);
+      sonar++;
       received++;
+    } else {
+      perfect = false;
+      c.fx.burst(X(i), Y(i), "#ff6c3d", 32);
+      c.sfx("bad");
     }
     report = undefined;
     delay = 0.4;
@@ -189,6 +225,8 @@ export function survey(c: GameCtx, radio = false) {
   function setup() {
     attempt++;
     report = undefined;
+    echo.fill(0);
+    ping = sonar = chain = 0;
     received = delay = 0;
     visible.fill(0);
     clue.fill(0);
@@ -212,6 +250,7 @@ export function survey(c: GameCtx, radio = false) {
     perfect = false;
     fail = i;
     retry = 2.2;
+    c.fx.burst(X(i), Y(i), "#ff693e", 38);
     c.hurt(X(i), Y(i));
   }
   function flag(i: number) {
@@ -231,7 +270,11 @@ export function survey(c: GameCtx, radio = false) {
   function reveal(i: number) {
     if (clear || retry || c.over) return;
     if (started && scanning()) {
-      if (!report || read || !markers.includes(i)) return;
+      if (!report || !markers.includes(i)) {
+        c.sfx("tick");
+        return;
+      }
+      read = reading(c, 0);
       surveyTile(i);
       if (clue[i] < 0) return;
     }
@@ -285,9 +328,19 @@ export function survey(c: GameCtx, radio = false) {
       lose(i);
       return;
     }
+    const charged = !scanning() && !!echo[i] && sonar > 0 && !report;
     const before = visible.slice(),
       opened = scanning() ? (visible[i] = 1) : spread(clue, visible, i);
     safe += opened;
+    if (charged && opened && delay <= 0) {
+      sonar--;
+      chain++;
+      c.fx.burst(X(i), Y(i), "#62ffff", 22);
+      c.sfx("good");
+      // A charged return opens adjacent zeroes that were already identified
+      // as safe, then cascades through their normal numbered frontier.
+      for (const j of near[i]) if (echo[j] && !visible[j] && clue[j] === 0) safe += spread(clue, visible, j);
+    }
     if (opened >= 20 && radio) c.say(T.floodS);
     for (let j = 0; j < N; j++)
       if (!before[j] && visible[j]) {
@@ -305,7 +358,7 @@ export function survey(c: GameCtx, radio = false) {
       if (flags === count) carry = 20;
       if (perfect && mist <= 0) c.extraCoins++;
       if (chords > 2) c.extraCoins += 2;
-      c.fx.burst(X(i), Y(i), "#8af6ca", 14);
+      for (const k of [0, 5, 30, 35, i]) c.fx.burst(X(k), Y(k), "#8af6ca", 28);
       c.sfx("good");
       if (left > 90) c.extraCoins++;
     }
@@ -324,16 +377,24 @@ export function survey(c: GameCtx, radio = false) {
       c.sfx("tick");
     }
   }
-  navigate(c, (word) => {
-    const i = report?.options.indexOf(word) ?? -1;
-    if (i >= 0) {
-      cursor = markers[i];
-      reveal(cursor);
-    }
-  });
+  navigate(
+    c,
+    (word) => {
+      const i = report?.options.indexOf(word) ?? -1;
+      if (i >= 0) {
+        cursor = markers[i];
+        reveal(cursor);
+      }
+    },
+    () => {
+      hold = -1;
+      read = reading(c, 0);
+    },
+  );
   function update(dt: number) {
     if (c.over) return;
     dt *= c.speed;
+    ping = Math.max(0, ping - dt);
     think -= dt;
     mist -= dt;
     for (let j = 0; j < N; j++) ripple[j] = Math.max(0, ripple[j] - dt);
@@ -361,7 +422,7 @@ export function survey(c: GameCtx, radio = false) {
       hold = -1;
     }
     if (started) {
-      left -= dt;
+      if (!scanning()) left -= dt;
       delay -= dt;
       broadcast();
       if (left <= 0) lose(cursor);
@@ -386,8 +447,14 @@ export function survey(c: GameCtx, radio = false) {
     else if (d > 0) reveal(d - 1);
   }
   function draw(g: G) {
-    g.fillStyle = "#122638";
+    g.fillStyle = "#092039";
     g.fillRect(0, 0, 720, 1000);
+    if (ping > 0) {
+      g.save();
+      g.globalAlpha = ping / 1.5;
+      for (let k = 0; k < 4; k++) ring(g, X(source), Y(source), 16 + (1.5 - ping) * 290 + k * 66, "#55f3fd");
+      g.restore();
+    }
     label(g, "◆ " + (board + 1) + " / " + boards, 95, 189);
     label(g, "⚑ " + flags + " / " + count, 305, 189);
     label(g, safe + " / " + (N - count), 495, 189);
@@ -398,7 +465,15 @@ export function survey(c: GameCtx, radio = false) {
         open = visible[i] === 1;
       slab(g, x - 51, y - 46, 102, 92, open ? "#20384c" : "#265668", 13);
       if (!open) {
-        slab(g, x - 51, y - 46, 102, 86, "#388097", 13);
+        slab(g, x - 51, y - 46, 102, 86, currents[(basin + board) % 5], 13);
+        if (ping > 0) {
+          const wave = Math.abs(Math.hypot(x - X(source), y - Y(source)) - (1.5 - ping) * 390);
+          if (wave < 74) {
+            g.globalAlpha = (1 - wave / 74) * 0.85;
+            slab(g, x - 49, y - 44, 98, 84, "#6cfff9", 12);
+            g.globalAlpha = 1;
+          }
+        }
         line(g, x - 34, y - 39, x + 33, y - 39, "#59a6b7", 4);
         oval(g, x, y, 6, 6, "#9de1de55");
       }
@@ -408,18 +483,23 @@ export function survey(c: GameCtx, radio = false) {
       } else if (open && clue[i]) label(g, String(clue[i]), x, y, 55, colors[clue[i]]);
       else if (visible[i] === 2) label(g, i === chest ? "📦" : "⚑", x, y, 32, "#ffe589");
       else if (maybe.has(i)) label(g, "?", x, y, 32);
-      if (!started && board === 3 && i === 14) label(g, "DIARIO", x, y, 19);
+      if (!started && i === 14) {
+        ring(g, x, y, 20 + 17 * ((c.t * 1.45) % 1), "#6dfff1");
+        line(g, x, y, x + 25 * Math.cos(c.t * 4), y + 25 * Math.sin(c.t * 4), "#a5fff4", 5);
+        oval(g, x, y, 9, 9, "#ffdf66");
+      }
       if (
         open &&
         clue[i] &&
         near[i].filter((j) => visible[j] === 2).length === clue[i] &&
         near[i].some((j) => !visible[j])
       )
-        label(g, T.openS, x, y + 35, 15);
+        ring(g, x, y, 36 + 2 * Math.sin(c.t * 5), "#ffda69");
       if (ripple[i] && open) ring(g, x, y, 46 * (1 - Math.min(1, ripple[i] / 0.5)) + 0.5, "#6af9c3");
-      if (!open && ripple[i] && clue[i] >= 0) {
-        ring(g, x, y, 28, "#76ffe4", Math.min(1, ripple[i] / 3.5));
-        label(g, String(clue[i]), x, y, 25);
+      if (!visible[i] && (echo[i] || ripple[i]) && clue[i] >= 0 && !scanning() && !clear && !retry) {
+        oval(g, x, y, 33, 33, "#133957");
+        ring(g, x, y, 32, "#76ffe4");
+        label(g, String(clue[i]), x, y, 38, "#abfff0");
       }
       if (mist > 0 && near[smoke].includes(i) && open) slab(g, x - 45, y - 40, 90, 80, "#848ba5f9");
       if (clear && board === 3 && letter.includes(i)) label(g, "L", x, y, 28, "#fc8");
@@ -429,7 +509,12 @@ export function survey(c: GameCtx, radio = false) {
       }
       if (i === cursor || i === fail) ring(g, x, y, 44, i === fail ? "#ff6153" : "#d3ffe5");
     }
-    if (!scanning()) label(g, mark ? "⚑" : "◎", 360, 841, 42);
+    if (!scanning()) {
+      slab(g, 390, 808, 82, 86, mark ? "#93712d" : "#236b7a", 18);
+      label(g, mark ? "⚑" : "◎", 431, 850, 52);
+      label(g, "◉ ×" + sonar, 520, 829, 26, "#8bfff3");
+      label(g, "✦ " + chain, 520, 872, 26, "#ffda69");
+    }
     if (clear || retry) {
       slab(g, 142, 426, 436, 94, "#122032f2");
       label(g, clear ? "✦ ✓ ✦" : left <= 0 ? "⌛" : "✹", 360, 473, 32);
@@ -437,7 +522,8 @@ export function survey(c: GameCtx, radio = false) {
   }
   onSurge(c, () => {
     left += 15;
-    for (const i of near[cursor]) if (!visible[i] && clue[i] >= 0) ripple[i] = 3.5;
+    sweep(cursor);
+    sonar++;
   });
   return {
     update,
@@ -449,7 +535,10 @@ export function survey(c: GameCtx, radio = false) {
     down(p: Pt) {
       if (clear || retry) return;
       if (p.y >= 808) {
-        if (!scanning()) mark = !mark;
+        if (!scanning() && p.x >= 380 && p.x < 480) {
+          mark = !mark;
+          c.sfx("tick");
+        }
         return;
       }
       const x = Math.floor((p.x - 42) / size),

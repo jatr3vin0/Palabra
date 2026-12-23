@@ -101,6 +101,11 @@ const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
             { id, level },
           );
           await p.waitForTimeout(5500);
+          if(id==="buscaminas"){
+            // Start sonar by tapping the animated beacon.
+            await p.touchscreen.tap(167,306);
+            await p.waitForTimeout(1300);
+          }
           if (id === "vuelo") {
             // Launch from the visible start cue. A stationary bird has no word yet.
             await p.touchscreen.tap(196, 522);
@@ -142,7 +147,7 @@ const URL = process.env.QUEST_URL || "http://127.0.0.1:8123/";
           const w = a.filter((x) => !x).length;
           if (
             w ||
-            (["carriles", "carrera", "vuelo", "calle", "piedras", "zona", "invasores", "capsulas", "escuadron", "meteoros", "neon", "aviones", "rayo", "campanas", "modulo", "defensor", "tunel", "ciempies", "misiles", "comando", "aventura", "barriles", "tuberias", "escalada", "piramide", "justa", "hamburguesa", "pompas", "arcoiris", "nieve", "selva", "comecocos", "laberinto", "excava", "bombas", "serpiente", "empuja", "conecta"].includes(id) && !a.length) ||
+            (["carriles", "carrera", "vuelo", "calle", "piedras", "zona", "invasores", "capsulas", "escuadron", "meteoros", "neon", "aviones", "rayo", "campanas", "modulo", "defensor", "tunel", "ciempies", "misiles", "comando", "aventura", "barriles", "tuberias", "escalada", "piramide", "justa", "hamburguesa", "pompas", "arcoiris", "nieve", "selva", "comecocos", "laberinto", "excava", "bombas", "serpiente", "empuja", "conecta", "buscaminas"].includes(id) && !a.length) ||
             (id === "simon" && a.length < 3)
           )
             process.exitCode = 1;

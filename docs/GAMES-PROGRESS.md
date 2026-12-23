@@ -1,6 +1,6 @@
 # Games-final rebuild
 
-In order by type. Only entries marked complete have passed their release checks. Next game is Buscaminas. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
+In order by type. Only entries marked complete have passed their release checks. Next game is Burbujas. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
 
 ## Runners
 
@@ -279,3 +279,10 @@ The expanded contract also passed 740/740 cases for the first ten games.
 - Hook. Power a city at night by routing spoken circuits around each other, firing a light train through every finished cable.
 - Made the Spanish call and live source visible, replaced the edge pile with rotating spiral blocks, kept endpoints stable, and added one-way junctions, animated current and detour repair. Trace by hand or tap the picture per straight run. Completing a feeder jumps the load to the opposite circuit.
 - Replayed 1/5/10, including a wrong connection and recovery. A level 2 blind sweep won before the feeder fix. Added the reverse sweep and ran three 80/80 contracts. WebKit picture taps and phone 10/10 each, idle checks 20/20. Reviewed 40 captures.
+
+### Buscaminas · complete
+
+- Plays 1/5/10. The blank opening grid gives no clue what is safe. A tapped picture can sit pending and disappear on the next board tap. Scan numbers fade behind a streak, leaving little evidence for a deduction.
+- Hook. Sweep a submerged minefield with spoken sonar, then use its echoes to mark mines and trigger a safe chain of salvaged tiles.
+- Added a pulsing first dig, immediate picture selection, persistent safe numbers and stored sonar for cascades. Five basins vary scan footprints. The last board is a shared daily field. Separated the streak from its counters after replay.
+- Replayed 1/5/10 and used a zero echo to clear a frontier. Contracts 70/70, WebKit tap and phone 10/10 each, listening 20/20. Reviewed 40 captures.
