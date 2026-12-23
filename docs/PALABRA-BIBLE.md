@@ -1,7 +1,7 @@
 # PALABRA — THE BIBLE (single source of truth)
 
 > **Read this first. Update it at the end of every work session** (status tables, decisions, next steps). The chat history gets compacted and forgets; this file does not.
-> Last updated: 2026-12-15 (rev 2: recovered early-conversation details, §15–§17). Branch: `palabra-rebuild` (mirror: `fix/game-layout-and-build`). `master` is untouched.
+> Last updated: 2026-12-23 (rev 2: recovered early-conversation details, §15–§17). Branch: `palabra-rebuild` (mirror: `fix/game-layout-and-build`). `master` is untouched.
 
 ---
 
@@ -327,3 +327,13 @@ New checks: `scripts/qa/reckless-check.cjs` (careless or idle player, any game/l
 Results: game-contract 1,565 of 1,567 over 55 games × 10 levels; phone-check 69/69 (23 games, levels 1, 5, 10); tap-check 23/23. The careful bot still loses Barriles level 10 now and then (untouched so far). Not judged: fun, a real iPhone, every level by eye.
 
 **Same day, Codex out of quota:** Builder A now owns the games too (branch `play-fixes`). Codex rebuilt 41; still the older versions: simon, columnas, pildoras, gemas, ahorcado, adivina, crucigrama, deletrea, parejas, bandejas, frases, honda, ladrillos, flipper. Done on them: Spanish text labels replaced by symbols, hidden 2-player switches and the gem-game mode button removed, Honda buttons moved off the towers. Barriles: more time (level 10 was losing on the clock), barrels now hit climbers. Next: real rebuild of the 14, one at a time.
+
+**2026-12-23, all 55 games reviewed (branch `play-fixes`, `b632b90f`):**
+- **Root cause of "I can't lose":** `Session.answer` treated every wrong answer on a brand-new word as free, in all games. A new player has only new words. Now one free miss per game, then a heart each. Guard test: `scripts/qa/new-word-check.cjs` (550/550 game levels).
+- Rule: running out of time, fuel, shots, pills or travelers costs a heart and refills. It never ends the game at once.
+- Honda: no buttons. Pull anywhere, release to shoot, tap in flight for the stone's power.
+- Ahorcado, Adivina, Crucigrama: coins, shops, ink, traps and pencil mode removed. Picture, letters, one danger.
+- Tuberías and Piedras enemies now hurt from level 1.
+- The power button was misplaced on some games when one game replaced another: fixed.
+- Checks: contract 1567/1567, phone 110/110 (levels 1 and 10), tap check no wrong answers, voice 9,850 clips 0 problems, random play 0 wins in 385 runs (levels 2-4, 6-9). Defensor level 10: the test bot sometimes loses (about 1 full run in 30), accepted for the hardest level.
+- NOT done: the real rebuild of the 14 older games listed above; no check on a real iPhone; tests cannot judge fun.
