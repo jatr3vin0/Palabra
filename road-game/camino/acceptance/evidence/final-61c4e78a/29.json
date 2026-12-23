@@ -1,0 +1,298 @@
+{
+  "build": "61c4e78a05fa5c899d5b99c7a801a445558377ae11858f0f748011fb2533bd0a",
+  "demoHash": "f7112d60ce67078b4b46b678d3abaced2b74dc710fb487a2444d617f8988102e",
+  "game": 29,
+  "renderer": "Canvas fallback",
+  "touch": {
+    "passed": true,
+    "start": {
+      "active": true,
+      "bonus": false,
+      "n": 0,
+      "x": 2.0225845974693453,
+      "y": 0.1,
+      "v": 0,
+      "t": 0.29166666666666674,
+      "dir": 1,
+      "task": "cuidado"
+    },
+    "movement": {
+      "active": true,
+      "bonus": false,
+      "n": 0,
+      "x": 2.252902627065946,
+      "y": 0.1,
+      "v": 0,
+      "t": 0.5500000000000005,
+      "dir": 1,
+      "task": "cuidado"
+    },
+    "paused": "EL CAMINO　 /　 LA HUIDA\nPaused · Pausa\n★ 0/5 · +6 monedas por misión · 3 = escudo · 5 = +20\nPalabras +10 · 0 pts · 0/25\nSeguir · cuidado\n\nMantén un lado para moverte y toca para saltar. Usa Acción para interactuar o bajar.\n\nBeginner\nOriginal pace\nHow to play\n\nMantén el lado izquierdo o derecho para moverte. Toca para saltar, incluso con otro dedo. Usa Acción para interactuar.\n\nEl huerto\n\nSin casco\nCasco 1\nCasco 2\nCasco 3\nCasco 4\nCasco 5\nCasco 6\nCasco 7\nCasco 8\nPistas 8 · Escudo 5 · Rescates 3 · Monedas ×2\nMapa · Las Tentaciones del Camino\nElegir entre los 40 caminos\nVolver al farolResume · Seguir",
+    "armor": {
+      "lives": 7,
+      "hints": 8,
+      "shield": 5,
+      "revive": 3,
+      "enemySlow": 0.7,
+      "coinBonus": 2
+    },
+    "speech": [
+      {
+        "text": "Ten cuidado. Ponte el casco",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Ten cuidado. Ponte el casco",
+        "language": "es-ES",
+        "volume": 1
+      }
+    ],
+    "input": [
+      {
+        "type": "pointerdown",
+        "id": 2,
+        "target": "fullMode"
+      },
+      {
+        "type": "pointerup",
+        "id": 2,
+        "target": "fullMode"
+      },
+      {
+        "type": "pointerdown",
+        "id": 3,
+        "target": "start"
+      },
+      {
+        "type": "pointerup",
+        "id": 3,
+        "target": "start"
+      },
+      {
+        "type": "pointerdown",
+        "id": 4,
+        "target": "skipHelp"
+      },
+      {
+        "type": "pointerup",
+        "id": 4,
+        "target": "skipHelp"
+      },
+      {
+        "type": "pointerdown",
+        "id": 5,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 5,
+        "target": ""
+      },
+      {
+        "type": "pointerdown",
+        "id": 6,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 6,
+        "target": ""
+      },
+      {
+        "type": "pointerdown",
+        "id": 7,
+        "target": "jumpKey"
+      },
+      {
+        "type": "pointerup",
+        "id": 7,
+        "target": "jumpKey"
+      },
+      {
+        "type": "pointerdown",
+        "id": 8,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 8,
+        "target": ""
+      }
+    ],
+    "errors": []
+  },
+  "playback": {
+    "passed": true,
+    "terminal": {
+      "done": true,
+      "lives": 11,
+      "words": 25,
+      "total": 25,
+      "coins": 290,
+      "settled": 290,
+      "reportLog": [
+        "783 · caja · Acierto",
+        "783 · caja · Escuchado",
+        "779 · el propósito · Acierto",
+        "779 · el propósito · Escuchado",
+        "775 · la razón · Acierto",
+        "775 · la razón · Escuchado",
+        "771 · papel · Acierto",
+        "771 · papel · Escuchado",
+        "767 · caer · Acierto",
+        "767 · caer · Escuchado",
+        "763 · ganar · Acierto",
+        "763 · ganar · Escuchado",
+        "759 · sala · Acierto",
+        "759 · sala · Escuchado",
+        "751 · la creación · Acierto",
+        "751 · la creación · Escuchado",
+        "747 · cocina · Acierto",
+        "747 · cocina · Escuchado",
+        "739 · el relámpago · Acierto",
+        "739 · el relámpago · Escuchado",
+        "735 · lengua · Acierto",
+        "735 · lengua · Escuchado",
+        "731 · el mundo · Acierto",
+        "731 · el mundo · Escuchado",
+        "727 · el ministerio · Acierto",
+        "727 · el ministerio · Escuchado",
+        "719 · congregarse · Acierto",
+        "719 · congregarse · Escuchado",
+        "715 · la limosna · Acierto",
+        "715 · la limosna · Escuchado",
+        "703 · dirigir · Acierto",
+        "703 · dirigir · Escuchado",
+        "695 · el salario · Acierto",
+        "695 · el salario · Escuchado",
+        "691 · el trabajador · Acierto",
+        "691 · el trabajador · Escuchado",
+        "755 · el error · Acierto",
+        "755 · el error · Escuchado",
+        "743 · sembrar · Acierto",
+        "743 · sembrar · Escuchado",
+        "723 · frase · Acierto",
+        "723 · frase · Escuchado",
+        "711 · letra · Acierto",
+        "711 · letra · Escuchado",
+        "707 · el éxito · Acierto",
+        "707 · el éxito · Escuchado",
+        "699 · regla · Acierto",
+        "699 · regla · Escuchado",
+        "687 · cuidado · Acierto",
+        "687 · cuidado · Escuchado"
+      ],
+      "stageEntered": true,
+      "stageExited": true
+    },
+    "errors": [],
+    "correct": [
+      "caja",
+      "el propósito",
+      "la razón",
+      "papel",
+      "caer",
+      "ganar",
+      "sala",
+      "la creación",
+      "cocina",
+      "el relámpago",
+      "lengua",
+      "el mundo",
+      "el ministerio",
+      "congregarse",
+      "la limosna",
+      "dirigir",
+      "el salario",
+      "el trabajador",
+      "el error",
+      "sembrar",
+      "frase",
+      "letra",
+      "el éxito",
+      "regla",
+      "cuidado"
+    ],
+    "heard": [
+      "caja",
+      "el propósito",
+      "la razón",
+      "papel",
+      "caer",
+      "ganar",
+      "sala",
+      "la creación",
+      "cocina",
+      "el relámpago",
+      "lengua",
+      "el mundo",
+      "el ministerio",
+      "congregarse",
+      "la limosna",
+      "dirigir",
+      "el salario",
+      "el trabajador",
+      "el error",
+      "sembrar",
+      "frase",
+      "letra",
+      "el éxito",
+      "regla",
+      "cuidado"
+    ],
+    "speech": [
+      {
+        "text": "Derecha  · Sube · Ten cuidado. Ponte el casco · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Sube · Ten cuidado. Ponte el casco · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Sube · La estrella trae el éxito. Tómala · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Sube · Para sembrar toma la semilla · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Para cobrar el salario toma el imán · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Baja · Medicina para el ministerio. Tómala · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Sube · Tras el relámpago enciende el farol · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Baja · La creación comienza con la semilla. Tómala · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Sube · Evita caer. Aterriza en la piedra",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Busca la razón. Espera en el libro",
+        "language": "es-ES",
+        "volume": 1
+      }
+    ],
+    "runnerCorrection": "The original snapshot put the number of available coins in the vocabulary total field. The recorded word receipts were checked against the actual course vocabulary separately."
+  }
+}

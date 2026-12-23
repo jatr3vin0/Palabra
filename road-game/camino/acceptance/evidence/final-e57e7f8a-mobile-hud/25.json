@@ -1,0 +1,874 @@
+{
+  "build": "e57e7f8af1c72af0e48ed3be23c033995e5e254fbed6b53f2c6cbbba1593267f",
+  "demoHash": "d4493ebce4fb94b71d86670a259c4992abff444da861e391853ec068d6813e57",
+  "game": 25,
+  "renderer": "Canvas fallback",
+  "touch": {
+    "passed": false,
+    "message": "rgb(115, 227, 206)",
+    "errors": [],
+    "last": {
+      "active": true,
+      "viewing": false,
+      "ending": false,
+      "record": {
+        "active": true,
+        "bonus": false,
+        "n": 0,
+        "x": 4.8475,
+        "y": 9,
+        "v": 0,
+        "t": 1.0083333333333322,
+        "dir": 1,
+        "task": "el médico"
+      },
+      "stats": {
+        "lives": 7,
+        "hints": 8,
+        "shield": 5,
+        "revive": 3,
+        "enemySlow": 0.7,
+        "coinBonus": 2
+      },
+      "lives": 7,
+      "shield": 5,
+      "revive": 3,
+      "hints": 8,
+      "stageEntered": false,
+      "stageExited": false,
+      "pace": 0.81,
+      "reportCount": 0,
+      "moves": [
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4,
+          "y": 9,
+          "v": 0,
+          "t": 0.008333333333333333,
+          "dir": 1,
+          "task": "el médico"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4,
+          "y": 9,
+          "v": 0,
+          "t": 0.06666666666666667,
+          "dir": 1,
+          "task": "el médico"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4,
+          "y": 9,
+          "v": 0,
+          "t": 0.075,
+          "dir": 1,
+          "task": "el médico"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4,
+          "y": 9,
+          "v": 0,
+          "t": 0.09166666666666666,
+          "dir": 1,
+          "task": "el médico"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4,
+          "y": 9,
+          "v": 0,
+          "t": 0.10833333333333332,
+          "dir": 1,
+          "task": "el médico"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4,
+          "y": 9,
+          "v": 0,
+          "t": 0.13333333333333333,
+          "dir": 1,
+          "task": "el médico"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4,
+          "y": 9,
+          "v": 0,
+          "t": 0.14166666666666666,
+          "dir": 1,
+          "task": "el médico"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4,
+          "y": 9,
+          "v": 0,
+          "t": 0.15833333333333333,
+          "dir": 1,
+          "task": "el médico"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4,
+          "y": 9,
+          "v": 0,
+          "t": 0.175,
+          "dir": 1,
+          "task": "el médico"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4,
+          "y": 9,
+          "v": 0,
+          "t": 0.18333333333333332,
+          "dir": 1,
+          "task": "el médico"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4,
+          "y": 9,
+          "v": 0,
+          "t": 0.20833333333333331,
+          "dir": 1,
+          "task": "el médico"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4,
+          "y": 9,
+          "v": 0,
+          "t": 0.22499999999999998,
+          "dir": 1,
+          "task": "el médico"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4,
+          "y": 9,
+          "v": 0,
+          "t": 0.24166666666666664,
+          "dir": 1,
+          "task": "el médico"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4,
+          "y": 9,
+          "v": 0,
+          "t": 0.24999999999999997,
+          "dir": 1,
+          "task": "el médico"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4,
+          "y": 9,
+          "v": 0,
+          "t": 0.26666666666666666,
+          "dir": 1,
+          "task": "el médico"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4,
+          "y": 9,
+          "v": 0,
+          "t": 0.29166666666666674,
+          "dir": 1,
+          "task": "el médico"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4,
+          "y": 9,
+          "v": 0,
+          "t": 0.30833333333333346,
+          "dir": 1,
+          "task": "el médico"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4,
+          "y": 9,
+          "v": 0,
+          "t": 0.3166666666666668,
+          "dir": 1,
+          "task": "el médico"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4,
+          "y": 9,
+          "v": 0,
+          "t": 0.33333333333333354,
+          "dir": 1,
+          "task": "el médico"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4,
+          "y": 9,
+          "v": 0,
+          "t": 0.35000000000000026,
+          "dir": 1,
+          "task": "el médico"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4,
+          "y": 9,
+          "v": 0,
+          "t": 0.37500000000000033,
+          "dir": 1,
+          "task": "el médico"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4,
+          "y": 9,
+          "v": 0,
+          "t": 0.4000000000000004,
+          "dir": 1,
+          "task": "el médico"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4,
+          "y": 9,
+          "v": 0,
+          "t": 0.41666666666666713,
+          "dir": 1,
+          "task": "el médico"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4,
+          "y": 9,
+          "v": 0,
+          "t": 0.4250000000000005,
+          "dir": 1,
+          "task": "el médico"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4,
+          "y": 9,
+          "v": 0,
+          "t": 0.4583333333333339,
+          "dir": 1,
+          "task": "el médico"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4,
+          "y": 9,
+          "v": 0,
+          "t": 0.4666666666666673,
+          "dir": 1,
+          "task": "el médico"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4,
+          "y": 9,
+          "v": 0,
+          "t": 0.483333333333334,
+          "dir": 1,
+          "task": "el médico"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4,
+          "y": 9,
+          "v": 0,
+          "t": 0.49166666666666736,
+          "dir": 1,
+          "task": "el médico"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4,
+          "y": 9,
+          "v": 0,
+          "t": 0.508333333333334,
+          "dir": 1,
+          "task": "el médico"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4.019166666666667,
+          "y": 9,
+          "v": 0,
+          "t": 0.5333333333333339,
+          "dir": 1,
+          "task": "el médico"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4.0479166666666675,
+          "y": 9,
+          "v": 0,
+          "t": 0.5500000000000005,
+          "dir": 1,
+          "task": "el médico"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4.089444444444446,
+          "y": 9,
+          "v": 0,
+          "t": 0.5666666666666671,
+          "dir": 1,
+          "task": "el médico"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4.115000000000002,
+          "y": 9,
+          "v": 0,
+          "t": 0.5750000000000004,
+          "dir": 1,
+          "task": "el médico"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4.175694444444446,
+          "y": 9,
+          "v": 0,
+          "t": 0.591666666666667,
+          "dir": 1,
+          "task": "el médico"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4.210833333333334,
+          "y": 9,
+          "v": 0,
+          "t": 0.6000000000000003,
+          "dir": 1,
+          "task": "el médico"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4.290694444444445,
+          "y": 9,
+          "v": 0,
+          "t": 0.6166666666666669,
+          "dir": 1,
+          "task": "el médico"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4.3825,
+          "y": 9,
+          "v": 0,
+          "t": 0.6333333333333335,
+          "dir": 1,
+          "task": "el médico"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4.429583333333333,
+          "y": 9,
+          "v": 0,
+          "t": 0.6416666666666668,
+          "dir": 1,
+          "task": "el médico"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4.52375,
+          "y": 9,
+          "v": 0,
+          "t": 0.6583333333333334,
+          "dir": 1,
+          "task": "el médico"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4.6083333333333325,
+          "y": 9,
+          "v": 0,
+          "t": 0.675,
+          "dir": 1,
+          "task": "el médico"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4.645833333333332,
+          "y": 9,
+          "v": 0,
+          "t": 0.6833333333333333,
+          "dir": 1,
+          "task": "el médico"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4.711249999999999,
+          "y": 9,
+          "v": 0,
+          "t": 0.7,
+          "dir": 1,
+          "task": "el médico"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4.739166666666666,
+          "y": 9,
+          "v": 0,
+          "t": 0.7083333333333333,
+          "dir": 1,
+          "task": "el médico"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4.785416666666666,
+          "y": 9,
+          "v": 0,
+          "t": 0.7249999999999999,
+          "dir": 1,
+          "task": "el médico"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4.818888888888889,
+          "y": 9.19,
+          "v": 11.3,
+          "t": 0.7416666666666665,
+          "dir": 1,
+          "task": "el médico"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4.8308333333333335,
+          "y": 9.282499999999999,
+          "v": 11.100000000000001,
+          "t": 0.7499999999999998,
+          "dir": 1,
+          "task": "el médico"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4.845138888888889,
+          "y": 9.4625,
+          "v": 10.700000000000003,
+          "t": 0.7666666666666664,
+          "dir": 1,
+          "task": "el médico"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4.8475,
+          "y": 9.635833333333334,
+          "v": 10.300000000000004,
+          "t": 0.783333333333333,
+          "dir": 1,
+          "task": "el médico"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4.8475,
+          "y": 9.72,
+          "v": 10.100000000000005,
+          "t": 0.7916666666666663,
+          "dir": 1,
+          "task": "el médico"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4.8475,
+          "y": 9.883333333333333,
+          "v": 9.700000000000006,
+          "t": 0.8083333333333329,
+          "dir": 1,
+          "task": "el médico"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4.8475,
+          "y": 9.748333333333333,
+          "v": -16.2,
+          "t": 0.8166666666666662,
+          "dir": 1,
+          "task": "el médico"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4.8475,
+          "y": 9.473333333333333,
+          "v": -16.599999999999998,
+          "t": 0.8333333333333328,
+          "dir": 1,
+          "task": "el médico"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4.8475,
+          "y": 9.191666666666665,
+          "v": -16.999999999999996,
+          "t": 0.8499999999999994,
+          "dir": 1,
+          "task": "el médico"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4.8475,
+          "y": 9.048333333333332,
+          "v": -17.199999999999996,
+          "t": 0.8583333333333327,
+          "dir": 1,
+          "task": "el médico"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4.8475,
+          "y": 9,
+          "v": 0,
+          "t": 0.8749999999999993,
+          "dir": 1,
+          "task": "el médico"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4.8475,
+          "y": 9,
+          "v": 0,
+          "t": 0.8833333333333326,
+          "dir": 1,
+          "task": "el médico"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4.8475,
+          "y": 9,
+          "v": 0,
+          "t": 0.8999999999999992,
+          "dir": 1,
+          "task": "el médico"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4.8475,
+          "y": 9,
+          "v": 0,
+          "t": 0.9083333333333325,
+          "dir": 1,
+          "task": "el médico"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4.8475,
+          "y": 9,
+          "v": 0,
+          "t": 0.9249999999999992,
+          "dir": 1,
+          "task": "el médico"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4.8475,
+          "y": 9,
+          "v": 0,
+          "t": 0.9416666666666658,
+          "dir": 1,
+          "task": "el médico"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4.8475,
+          "y": 9,
+          "v": 0,
+          "t": 0.9499999999999991,
+          "dir": 1,
+          "task": "el médico"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4.8475,
+          "y": 9,
+          "v": 0,
+          "t": 0.9666666666666657,
+          "dir": 1,
+          "task": "el médico"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4.8475,
+          "y": 9,
+          "v": 0,
+          "t": 0.974999999999999,
+          "dir": 1,
+          "task": "el médico"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4.8475,
+          "y": 9,
+          "v": 0,
+          "t": 0.9916666666666656,
+          "dir": 1,
+          "task": "el médico"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 4.8475,
+          "y": 9,
+          "v": 0,
+          "t": 1.0083333333333322,
+          "dir": 1,
+          "task": "el médico"
+        }
+      ],
+      "prompt": "el médico El médico necesita ayuda. Rescata a los dos pacientes de los globos.\nthe doctor",
+      "panel": "",
+      "clock": 1.0083333333333322,
+      "t": 1.0083333333333322,
+      "audioState": "running",
+      "speech": [
+        {
+          "text": "El médico espera. Ve a la clínica",
+          "language": "es-ES",
+          "volume": 1
+        },
+        {
+          "text": "El médico espera. Ve a la clínica",
+          "language": "es-ES",
+          "volume": 1
+        },
+        {
+          "text": "El médico espera. Ve a la clínica",
+          "language": "es-ES",
+          "volume": 1
+        }
+      ],
+      "input": [
+        {
+          "type": "pointerdown",
+          "id": 2,
+          "target": "fullMode"
+        },
+        {
+          "type": "pointerup",
+          "id": 2,
+          "target": "fullMode"
+        },
+        {
+          "type": "pointerdown",
+          "id": 3,
+          "target": "start"
+        },
+        {
+          "type": "pointerup",
+          "id": 3,
+          "target": "start"
+        },
+        {
+          "type": "pointerdown",
+          "id": 4,
+          "target": "skipHelp"
+        },
+        {
+          "type": "pointerup",
+          "id": 4,
+          "target": "skipHelp"
+        },
+        {
+          "type": "pointerdown",
+          "id": 5,
+          "target": "voice"
+        },
+        {
+          "type": "pointerup",
+          "id": 5,
+          "target": "voice"
+        },
+        {
+          "type": "pointerdown",
+          "id": 6,
+          "target": ""
+        },
+        {
+          "type": "pointerup",
+          "id": 6,
+          "target": ""
+        },
+        {
+          "type": "pointerdown",
+          "id": 7,
+          "target": "jumpKey"
+        },
+        {
+          "type": "pointerup",
+          "id": 7,
+          "target": "jumpKey"
+        },
+        {
+          "type": "pointerdown",
+          "id": 8,
+          "target": ""
+        },
+        {
+          "type": "pointerup",
+          "id": 8,
+          "target": ""
+        },
+        {
+          "type": "pointerdown",
+          "id": 9,
+          "target": "pause"
+        },
+        {
+          "type": "pointerup",
+          "id": 9,
+          "target": "pause"
+        },
+        {
+          "type": "pointerdown",
+          "id": 10,
+          "target": "start"
+        },
+        {
+          "type": "pointerup",
+          "id": 10,
+          "target": "start"
+        }
+      ]
+    }
+  }
+}

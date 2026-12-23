@@ -1,0 +1,909 @@
+{
+  "seen": [
+    {
+      "key": "01-0",
+      "word": "vivo",
+      "art": "house",
+      "voice": "★ +6 · vivo · 1/24 Derecha → · Sube · Vivo en la casa. Entra · Acción\nI live",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Vivo en la casa. Entra"
+        ]
+      ]
+    },
+    {
+      "key": "01-1",
+      "word": "vivo",
+      "art": "star",
+      "voice": "★ +6 · vivo · 1/24 Derecha → · Rebota en la estrella\nI live",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Vivo en la casa. Entra"
+        ]
+      ]
+    },
+    {
+      "key": "02-0",
+      "word": "señala",
+      "art": "chain",
+      "voice": "señala · 2/24 Derecha → · Baja · Señala el este. Sube por la cuerda · Acción",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Señala el este. Sube por la cuerda"
+        ]
+      ]
+    },
+    {
+      "key": "02-1",
+      "word": "señala",
+      "art": "east",
+      "voice": "señala · 2/24 Derecha → · Pisa la flecha derecha",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Señala el este. Sube por la cuerda"
+        ]
+      ]
+    },
+    {
+      "key": "03-0",
+      "word": "crece",
+      "art": "water",
+      "voice": "crece · 3/24 ← Izquierda · Riega el brote que crece · Acción",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Riega el brote que crece"
+        ]
+      ]
+    },
+    {
+      "key": "03-1",
+      "word": "crece",
+      "art": "sprout",
+      "voice": "crece · 3/24 ← Izquierda · Sube · Trepa por el tallo · Acción",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Riega el brote que crece"
+        ]
+      ]
+    },
+    {
+      "key": "03-2",
+      "word": "crece",
+      "art": "flag",
+      "voice": "crece · 3/24 ← Izquierda · Alcanza la bandera",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Riega el brote que crece"
+        ]
+      ]
+    },
+    {
+      "key": "04-0",
+      "word": "nada",
+      "art": "duck",
+      "voice": "nada · 4/24 Derecha → · El pato nada. Síguelo",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "El pato nada. Síguelo"
+        ]
+      ]
+    },
+    {
+      "key": "04-1",
+      "word": "nada",
+      "art": "stone",
+      "voice": "nada · 4/24 Derecha → · Sube · Salta a la primera piedra",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "El pato nada. Síguelo"
+        ]
+      ]
+    },
+    {
+      "key": "04-2",
+      "word": "nada",
+      "art": "rock",
+      "voice": "nada · 4/24 Derecha → · Cruza la roca",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "El pato nada. Síguelo"
+        ]
+      ]
+    },
+    {
+      "key": "04-3",
+      "word": "nada",
+      "art": "stone",
+      "voice": "nada · 4/24 Derecha → · Sube · Pisa la última piedra",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "El pato nada. Síguelo"
+        ]
+      ]
+    },
+    {
+      "key": "05-0",
+      "word": "vive",
+      "art": "dove",
+      "voice": "★ +6 · vive · 5/24 ← Izquierda · ¿Dónde vive la paloma? Síguela",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "¿Dónde vive la paloma? Síguela"
+        ]
+      ]
+    },
+    {
+      "key": "05-1",
+      "word": "vive",
+      "art": "house",
+      "voice": "★ +6 · vive · 5/24 ← Izquierda · Sube · Entra al palomar · Acción",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "¿Dónde vive la paloma? Síguela"
+        ]
+      ]
+    },
+    {
+      "key": "05-2",
+      "word": "vive",
+      "art": "star",
+      "voice": "★ +6 · vive · 5/24 ← Izquierda · Sube · Rebota sobre la estrella",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "¿Dónde vive la paloma? Síguela"
+        ]
+      ]
+    },
+    {
+      "key": "06-0",
+      "word": "están",
+      "art": "chain",
+      "voice": "están · 6/24 Derecha → · Están arriba. Elige la cuerda o las rocas · Acción",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Están arriba. Elige la cuerda o las rocas"
+        ]
+      ]
+    },
+    {
+      "key": "06-1",
+      "word": "están",
+      "art": "child",
+      "voice": "están · 6/24 Derecha → · Reúnete con los niños",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Están arriba. Elige la cuerda o las rocas"
+        ]
+      ]
+    },
+    {
+      "key": "07-0",
+      "word": "chico",
+      "art": "child",
+      "voice": "chico · 7/24 ← Izquierda · Sube · Imita dos saltos del chico",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Imita dos saltos del chico"
+        ]
+      ]
+    },
+    {
+      "key": "07-1",
+      "word": "chico",
+      "art": "wave",
+      "voice": "chico · 7/24 ← Izquierda · Saluda · Acción",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Imita dos saltos del chico"
+        ]
+      ]
+    },
+    {
+      "key": "08-0",
+      "word": "duermo",
+      "art": "pine",
+      "voice": "duermo · 8/24 Derecha → · Sube · Duermo bajo el pino. Espera",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Duermo bajo el pino. Espera"
+        ]
+      ]
+    },
+    {
+      "key": "08-1",
+      "word": "duermo",
+      "art": "sunset",
+      "voice": "duermo · 8/24 Derecha → · Sube · Camina al atardecer",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Duermo bajo el pino. Espera"
+        ]
+      ]
+    },
+    {
+      "key": "09-0",
+      "word": "pequeña",
+      "art": "seed",
+      "voice": "pequeña · 9/24 Derecha → · Elige la semilla pequeña · Acción",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Elige la semilla pequeña"
+        ]
+      ]
+    },
+    {
+      "key": "09-1",
+      "word": "pequeña",
+      "art": "branch",
+      "voice": "pequeña · 9/24 Derecha → · Pasa bajo la rama",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Elige la semilla pequeña"
+        ]
+      ]
+    },
+    {
+      "key": "09-2",
+      "word": "pequeña",
+      "art": "flower",
+      "voice": "pequeña · 9/24 Derecha → · Sube · Sube a la flor",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Elige la semilla pequeña"
+        ]
+      ]
+    },
+    {
+      "key": "10-0",
+      "word": "gente",
+      "art": "child",
+      "voice": "★ +6 · gente · 10/24 ← Izquierda · Espera a la gente",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Espera a la gente"
+        ]
+      ]
+    },
+    {
+      "key": "10-1",
+      "word": "gente",
+      "art": "pad",
+      "voice": "★ +6 · gente · 10/24 ← Izquierda · Sube · Corre al botón",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Espera a la gente"
+        ]
+      ]
+    },
+    {
+      "key": "10-2",
+      "word": "gente",
+      "art": "bell",
+      "voice": "★ +6 · gente · 10/24 ← Izquierda · Toca la campana · Acción",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Espera a la gente"
+        ]
+      ]
+    },
+    {
+      "key": "11-0",
+      "word": "cerca",
+      "art": "chain",
+      "voice": "cerca · 11/24 Derecha → · Sube · Sube por la cuerda que está cerca · Acción",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Sube por la cuerda que está cerca"
+        ]
+      ]
+    },
+    {
+      "key": "11-1",
+      "word": "cerca",
+      "art": "lamp",
+      "voice": "cerca · 11/24 Derecha → · Toca el farol · Acción",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Sube por la cuerda que está cerca"
+        ]
+      ]
+    },
+    {
+      "key": "12-0",
+      "word": "escoge",
+      "art": "mail",
+      "voice": "escoge · 12/24 ← Izquierda · Sube · Escoge la carta · Acción",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Escoge la carta"
+        ]
+      ]
+    },
+    {
+      "key": "12-1",
+      "word": "escoge",
+      "art": "dove",
+      "voice": "escoge · 12/24 Derecha → · Sube · Entrégala al abrirse la ventana · Acción",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Escoge la carta"
+        ]
+      ]
+    },
+    {
+      "key": "13-0",
+      "word": "dormir",
+      "art": "bed",
+      "voice": "dormir · 13/24 Derecha → · Sube · Deja dormir al guardia. Avanza en verde",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Deja dormir al guardia. Avanza en verde"
+        ]
+      ]
+    },
+    {
+      "key": "13-1",
+      "word": "dormir",
+      "art": "guard",
+      "voice": "dormir · 13/24 ← Izquierda · Sube · Pasa en verde",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Deja dormir al guardia. Avanza en verde"
+        ]
+      ]
+    },
+    {
+      "key": "14-0",
+      "word": "techo",
+      "art": "lever",
+      "voice": "techo · 14/24 Derecha → · Sube al techo · Acción",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Sube al techo"
+        ]
+      ]
+    },
+    {
+      "key": "14-1",
+      "word": "techo",
+      "art": "flag",
+      "voice": "techo · 14/24 Derecha → · Pisa la bandera",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Sube al techo"
+        ]
+      ]
+    },
+    {
+      "key": "15-0",
+      "word": "alfombra",
+      "art": "linen",
+      "voice": "★ +6 · alfombra · 15/24 Aquí · Sube · Recoge la alfombra · Acción",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Recoge la alfombra"
+        ]
+      ]
+    },
+    {
+      "key": "15-1",
+      "word": "alfombra",
+      "art": "wagon",
+      "voice": "★ +6 · alfombra · 15/24 ← Izquierda · Sube · Lanza desde la raya · Acción",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Recoge la alfombra"
+        ]
+      ]
+    },
+    {
+      "key": "16-0",
+      "word": "beber",
+      "art": "juice",
+      "voice": "beber · 16/24 Derecha → · Sube · Toma zumo para beber · Acción",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Toma zumo para beber"
+        ]
+      ]
+    },
+    {
+      "key": "16-1",
+      "word": "beber",
+      "art": "crate",
+      "voice": "beber · 16/24 Derecha → · Cae sobre la caja",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Toma zumo para beber"
+        ]
+      ]
+    },
+    {
+      "key": "17-0",
+      "word": "mío",
+      "art": "wagon",
+      "voice": "mío · 17/24 Derecha → · Sube · Ese vagón es mío. Sube · Acción",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Ese vagón es mío. Sube"
+        ]
+      ]
+    },
+    {
+      "key": "17-1",
+      "word": "mío",
+      "art": "sign",
+      "voice": "mío · 17/24 Derecha → · Sube · Llega al letrero",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Ese vagón es mío. Sube"
+        ]
+      ]
+    },
+    {
+      "key": "18-0",
+      "word": "saltar",
+      "art": "spring",
+      "voice": "saltar · 18/24 ← Izquierda · Para saltar usa el resorte",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Para saltar usa el resorte"
+        ]
+      ]
+    },
+    {
+      "key": "18-1",
+      "word": "saltar",
+      "art": "bridge",
+      "voice": "saltar · 18/24 ← Izquierda · Sube · Aterriza en el puente",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Para saltar usa el resorte"
+        ]
+      ]
+    },
+    {
+      "key": "19-0",
+      "word": "pueblo",
+      "art": "bell",
+      "voice": "pueblo · 19/24 ← Izquierda · Sube · Tira de la campana del pueblo · Mantén Acción",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Tira de la campana del pueblo"
+        ]
+      ]
+    },
+    {
+      "key": "19-1",
+      "word": "pueblo",
+      "art": "chapel",
+      "voice": "pueblo · 19/24 ← Izquierda · Abre la capilla · Acción",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Tira de la campana del pueblo"
+        ]
+      ]
+    },
+    {
+      "key": "19-2",
+      "word": "pueblo",
+      "art": "star",
+      "voice": "pueblo · 19/24 ← Izquierda · Sube · Rebota en la estrella",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Tira de la campana del pueblo"
+        ]
+      ]
+    },
+    {
+      "key": "20-0",
+      "word": "llorar",
+      "art": "star",
+      "voice": "★ +6 · llorar · 20/24 Derecha → · Sube · Dejan de llorar. Libera la primera estrella · Acción",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Dejan de llorar. Libera la primera estrella"
+        ]
+      ]
+    },
+    {
+      "key": "20-1",
+      "word": "llorar",
+      "art": "star",
+      "voice": "★ +6 · llorar · 20/24 Derecha → · Sube · Libera la segunda estrella · Acción",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Dejan de llorar. Libera la primera estrella"
+        ]
+      ]
+    },
+    {
+      "key": "20-2",
+      "word": "llorar",
+      "art": "child",
+      "voice": "★ +6 · llorar · 20/24 Derecha → · Ve con los niños",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Dejan de llorar. Libera la primera estrella"
+        ]
+      ]
+    },
+    {
+      "key": "21-0",
+      "word": "abajo",
+      "art": "rock",
+      "voice": "abajo · 21/24 Derecha → · Sube · Mira abajo. Pisa la roca",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Mira abajo. Pisa la roca"
+        ]
+      ]
+    },
+    {
+      "key": "21-1",
+      "word": "abajo",
+      "art": "stone",
+      "voice": "abajo · 21/24 Derecha → · Baja · Baja a la piedra",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Mira abajo. Pisa la roca"
+        ]
+      ]
+    },
+    {
+      "key": "21-2",
+      "word": "abajo",
+      "art": "stone",
+      "voice": "abajo · 21/24 Derecha → · Sube · Cruza la otra piedra",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Mira abajo. Pisa la roca"
+        ]
+      ]
+    },
+    {
+      "key": "21-3",
+      "word": "abajo",
+      "art": "bridge",
+      "voice": "abajo · 21/24 Derecha → · Sube · Salta al puente",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Mira abajo. Pisa la roca"
+        ]
+      ]
+    },
+    {
+      "key": "22-0",
+      "word": "carro",
+      "art": "bell",
+      "voice": "carro · 22/24 Derecha → · Sube · Llama al carro · Acción",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Llama al carro"
+        ]
+      ]
+    },
+    {
+      "key": "22-1",
+      "word": "carro",
+      "art": "lift",
+      "voice": "carro · 22/24 Derecha → · Sube · Sube al ascensor · Acción",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Llama al carro"
+        ]
+      ]
+    },
+    {
+      "key": "22-2",
+      "word": "carro",
+      "art": "house",
+      "voice": "carro · 22/24 ← Izquierda · Aterriza en la casa",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Llama al carro"
+        ]
+      ]
+    },
+    {
+      "key": "23-0",
+      "word": "van",
+      "art": "neighbor",
+      "voice": "van · 23/24 ← Izquierda · Sube · Van al oeste. Sigue a los viajeros",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Van al oeste. Sigue a los viajeros"
+        ]
+      ]
+    },
+    {
+      "key": "23-1",
+      "word": "van",
+      "art": "chain",
+      "voice": "van · 23/24 ← Izquierda · Sube por la cuerda · Acción",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Van al oeste. Sigue a los viajeros"
+        ]
+      ]
+    },
+    {
+      "key": "23-2",
+      "word": "van",
+      "art": "west",
+      "voice": "van · 23/24 ← Izquierda · Salta al oeste",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Van al oeste. Sigue a los viajeros"
+        ]
+      ]
+    },
+    {
+      "key": "24-0",
+      "word": "volar",
+      "art": "feather",
+      "voice": "volar · 24/24 Derecha → · Sube · Usa la capa para volar · Acción",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Usa la capa para volar"
+        ]
+      ]
+    },
+    {
+      "key": "24-1",
+      "word": "volar",
+      "art": "house",
+      "voice": "volar · 24/24 Derecha → · Entra al refugio · Acción",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Usa la capa para volar"
+        ]
+      ]
+    }
+  ],
+  "calls": [
+    [
+      0,
+      "es-ES",
+      "Vivo en la casa. Entra"
+    ],
+    [
+      1,
+      "es-ES",
+      "Señala el este. Sube por la cuerda"
+    ],
+    [
+      2,
+      "es-ES",
+      "Riega el brote que crece"
+    ],
+    [
+      3,
+      "es-ES",
+      "El pato nada. Síguelo"
+    ],
+    [
+      4,
+      "es-ES",
+      "¿Dónde vive la paloma? Síguela"
+    ],
+    [
+      5,
+      "es-ES",
+      "Están arriba. Elige la cuerda o las rocas"
+    ],
+    [
+      6,
+      "es-ES",
+      "Imita dos saltos del chico"
+    ],
+    [
+      7,
+      "es-ES",
+      "Duermo bajo el pino. Espera"
+    ],
+    [
+      8,
+      "es-ES",
+      "Elige la semilla pequeña"
+    ],
+    [
+      9,
+      "es-ES",
+      "Espera a la gente"
+    ],
+    [
+      10,
+      "es-ES",
+      "Sube por la cuerda que está cerca"
+    ],
+    [
+      11,
+      "es-ES",
+      "Escoge la carta"
+    ],
+    [
+      12,
+      "es-ES",
+      "Deja dormir al guardia. Avanza en verde"
+    ],
+    [
+      13,
+      "es-ES",
+      "Sube al techo"
+    ],
+    [
+      14,
+      "es-ES",
+      "Recoge la alfombra"
+    ],
+    [
+      15,
+      "es-ES",
+      "Toma zumo para beber"
+    ],
+    [
+      16,
+      "es-ES",
+      "Ese vagón es mío. Sube"
+    ],
+    [
+      17,
+      "es-ES",
+      "Para saltar usa el resorte"
+    ],
+    [
+      18,
+      "es-ES",
+      "Tira de la campana del pueblo"
+    ],
+    [
+      19,
+      "es-ES",
+      "Dejan de llorar. Libera la primera estrella"
+    ],
+    [
+      20,
+      "es-ES",
+      "Mira abajo. Pisa la roca"
+    ],
+    [
+      21,
+      "es-ES",
+      "Llama al carro"
+    ],
+    [
+      22,
+      "es-ES",
+      "Van al oeste. Sigue a los viajeros"
+    ],
+    [
+      23,
+      "es-ES",
+      "Usa la capa para volar"
+    ]
+  ],
+  "done": true,
+  "awarded": 24,
+  "shots": 214
+}

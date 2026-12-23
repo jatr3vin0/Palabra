@@ -1,0 +1,480 @@
+{
+  "build": "06a4ade962f7aeaafb124de06c464801adfd0d1f4933378655fd06201c9fbedd",
+  "route": "summit",
+  "observations": {
+    "last-frame": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 1,
+      "game": {
+        "engaged": true,
+        "ghost": 0,
+        "echoes": [],
+        "level": 32,
+        "city": false,
+        "trellis": false,
+        "sag": 0,
+        "tombs": false,
+        "abyss": true,
+        "mounts": false,
+        "prison": false,
+        "promise": false,
+        "pulses": 0,
+        "garden": false,
+        "loop": 0,
+        "letters": "",
+        "roofs": false,
+        "trial": false,
+        "inn": false,
+        "cavern": false,
+        "palace": false,
+        "stopper": false,
+        "maul": false,
+        "counter": 0,
+        "rails": [
+          0,
+          0
+        ],
+        "winch": 0,
+        "shock": 0,
+        "arbor": false,
+        "brace": false,
+        "fracture": {},
+        "burden": false,
+        "released": 0,
+        "peak": false,
+        "roots": false,
+        "hill": false,
+        "stroll": false,
+        "cart": 0,
+        "pair": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "work": false,
+        "travel": 0,
+        "depart": 0,
+        "fromY": 0,
+        "halt": 0,
+        "dug": false,
+        "bath": false,
+        "water": 0,
+        "dive": 0,
+        "stroke": 0,
+        "highExit": false,
+        "raftY": 0,
+        "forge": false,
+        "belt": 0,
+        "jam": false,
+        "valves": 0,
+        "frozen": false,
+        "twins": false,
+        "red": false,
+        "steady": false,
+        "wallTime": 0,
+        "vehicle": "",
+        "dust": false,
+        "clean": 0,
+        "drained": false,
+        "body": 1,
+        "wind": 0,
+        "court": false,
+        "locks": 0,
+        "helmet": false,
+        "returnLift": 0,
+        "bow": 0,
+        "freed": false,
+        "climb": true,
+        "boost": 0,
+        "boat": 0,
+        "wall": 0,
+        "aid": false,
+        "paint": [],
+        "lift": false,
+        "x": 2,
+        "y": 0,
+        "vx": 0,
+        "v": 0,
+        "n": 0,
+        "phase": 0,
+        "clock": 0.016666666666666666,
+        "room": 0,
+        "index": 0,
+        "dir": 1,
+        "ground": true,
+        "buffer": 0,
+        "coyote": 0.1,
+        "jumps": 0,
+        "coins": 0,
+        "pickedCoins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "delay": 0,
+        "fx": 0,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "pushed": 0,
+        "charge": 0,
+        "chaser": -1,
+        "mirror": 0,
+        "lit": false,
+        "hatch": false,
+        "light": 0,
+        "throwX": 0,
+        "throwY": 0,
+        "projectile": "",
+        "safe": [
+          2,
+          0
+        ],
+        "checkpoint": [
+          2,
+          0
+        ],
+        "fall": 0,
+        "awning": false,
+        "race": 0,
+        "echo": 0,
+        "ladder": 0,
+        "stun": 0,
+        "hold": 0,
+        "stars": 0,
+        "awarded": 0,
+        "spent": 0,
+        "origin": {
+          "u": 0.13333333333333333,
+          "v": 0.6045483870967743
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "reconocer"
+      },
+      "state": {
+        "x": 6.170267857142867,
+        "y": 0.4489000000000012,
+        "v": -1.08,
+        "vx": 0,
+        "t": 16.94999999999968,
+        "a": 13.124999999999895,
+        "room": 1,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 1,
+        "coins": 1,
+        "inv": -16.94999999999968,
+        "tip": "Falsa cumbre · Recupera el paso.",
+        "msg": "Falsa cumbre · Cornisa rota",
+        "ttl": 0.8000000000000016,
+        "done": false,
+        "camera": 5,
+        "sky": "#90738f",
+        "ground": "#544760",
+        "strike": -16.94999999999968,
+        "score": "Arena 4.0 s · Sin parar 50%",
+        "art": "",
+        "water": 0,
+        "free": true,
+        "pace": 1,
+        "rise": 0,
+        "front": false,
+        "back": false,
+        "origin": {
+          "u": 0.611454081632654,
+          "v": 0.6274595831215047
+        },
+        "nearLabel": "verdadera cumbre",
+        "lastLabel": "verdadera cumbre"
+      },
+      "precipice": {
+        "sand": 3.96,
+        "picked": true,
+        "slowing": false,
+        "clock": 19.27159265359004,
+        "bell": -1,
+        "minute": {
+          "x": 7.849750168548496,
+          "y": 2.548044212357816
+        },
+        "hourTip": {
+          "x": 5.4741050666244515,
+          "y": 0.934057659936748
+        },
+        "support": -1,
+        "safe": 2,
+        "ledges": [
+          {
+            "x": 1.02,
+            "y": 0,
+            "w": 1.72,
+            "kind": "orilla",
+            "age": 0,
+            "broken": false,
+            "fall": 0,
+            "cue": 0
+          },
+          {
+            "x": 3.04,
+            "y": 0.08,
+            "w": 1.9856,
+            "kind": "peligro",
+            "age": 0.8691666666666724,
+            "broken": false,
+            "fall": 0,
+            "cue": 2
+          },
+          {
+            "x": 5.26,
+            "y": 0.11,
+            "w": 0.888,
+            "kind": "seguro",
+            "age": 0.5753333333333337,
+            "broken": false,
+            "fall": 0,
+            "cue": 1
+          },
+          {
+            "x": 7.71,
+            "y": 0.05,
+            "w": 0.942,
+            "kind": "seguro",
+            "age": 0.2666666666666661,
+            "broken": false,
+            "fall": 0,
+            "cue": 0
+          },
+          {
+            "x": 9.43,
+            "y": 0,
+            "w": 1.47,
+            "kind": "orilla",
+            "age": 0,
+            "broken": false,
+            "fall": 0,
+            "cue": 0
+          }
+        ],
+        "falling": false,
+        "ropeDir": 0,
+        "ropeX": 0,
+        "ropeTime": 0,
+        "ropeSpent": false,
+        "ropePull": 0,
+        "ropeTarget": 0,
+        "grabs": 0,
+        "tries": 0,
+        "clockHits": 0,
+        "rides": 0,
+        "dismounts": 0,
+        "ride": false,
+        "marker": false,
+        "slide": 0.6700000000000017,
+        "falseSummits": 5,
+        "combo": 0.9056666666666586,
+        "bestCombo": 1.8713333333333297,
+        "noWaitReward": false,
+        "nightfall": 0,
+        "dark": -1.41,
+        "shadowHits": 0,
+        "sun": 1,
+        "settled": 0,
+        "finished": false,
+        "column": "calma",
+        "gravity": 20,
+        "fallGhostLength": 0,
+        "goodGhostLength": 100,
+        "goodGhostTip": [
+          9.72,
+          0
+        ]
+      },
+      "prompt": "Falsa cumbre · Recupera el paso.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Lee la cornisa.",
+          "language": "es-ES",
+          "at": 2194.199999999255
+        },
+        {
+          "text": "arena",
+          "language": "es-ES",
+          "at": 3456.800000000745
+        },
+        {
+          "text": "verdadera cumbre",
+          "language": "es-ES",
+          "at": 8087.800000000745
+        },
+        {
+          "text": "cumbre",
+          "language": "es-ES",
+          "at": 11920.699999999255
+        },
+        {
+          "text": "verdadera cumbre",
+          "language": "es-ES",
+          "at": 15987
+        },
+        {
+          "text": "Falsa cumbre · Recupera el paso.",
+          "language": "es-ES",
+          "at": 18902.699999999255
+        },
+        {
+          "text": "cumbre",
+          "language": "es-ES",
+          "at": 21537.5
+        }
+      ],
+      "tones": [
+        {
+          "value": 454.99999999999994,
+          "time": 0.3762244897959184,
+          "at": 2412
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 1.4153174603174603,
+          "at": 3443.5
+        },
+        {
+          "value": 546,
+          "time": 1.7258843537414965,
+          "at": 3753.800000000745
+        },
+        {
+          "value": 1204,
+          "time": 1.7258843537414965,
+          "at": 3753.800000000745
+        },
+        {
+          "value": 546,
+          "time": 1.7258843537414965,
+          "at": 3754
+        },
+        {
+          "value": 1204,
+          "time": 1.7258843537414965,
+          "at": 3754
+        },
+        {
+          "value": 546,
+          "time": 1.7374943310657596,
+          "at": 3770
+        },
+        {
+          "value": 728,
+          "time": 2.785294784580499,
+          "at": 4820.199999999255
+        },
+        {
+          "value": 728,
+          "time": 2.785294784580499,
+          "at": 4820.300000000745
+        },
+        {
+          "value": 728,
+          "time": 2.785294784580499,
+          "at": 4820.5
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 2.907199546485261,
+          "at": 4941.800000000745
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 3.7750453514739233,
+          "at": 5808
+        },
+        {
+          "value": 644,
+          "time": 4.805430839002268,
+          "at": 6836.800000000745
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 5.876451247165533,
+          "at": 7907.300000000745
+        },
+        {
+          "value": 33,
+          "time": 7.171836734693877,
+          "at": 8937.39999999851
+        },
+        {
+          "value": 33,
+          "time": 10.541632653061225,
+          "at": 12319.699999999255
+        },
+        {
+          "value": 33,
+          "time": 13.952063492063493,
+          "at": 15727.800000000745
+        },
+        {
+          "value": 33,
+          "time": 17.10126984126984,
+          "at": 18886
+        },
+        {
+          "value": 33,
+          "time": 20.102448979591834,
+          "at": 21886.099999997765
+        }
+      ],
+      "buffers": [
+        {
+          "duration": 0.19,
+          "at": 8938.89999999851
+        },
+        {
+          "duration": 0.19,
+          "at": 12320.89999999851
+        },
+        {
+          "duration": 0.19,
+          "at": 15729.599999997765
+        },
+        {
+          "duration": 0.19,
+          "at": 18886.800000000745
+        },
+        {
+          "duration": 0.19,
+          "at": 21886.699999999255
+        }
+      ]
+    }
+  },
+  "errors": []
+}

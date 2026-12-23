@@ -1,0 +1,162 @@
+188.01416666667066 1 { level: 0, coins: 50, shield: 1, stats: { enemySlow: 1 }, shards: 1 } [ 'shell', 'pit', 'mud', 'gap', 'gap' ]
+188.01416666667066 1 {
+  level: 0,
+  coins: 50,
+  shield: 3,
+  stats: { enemySlow: 0.7 },
+  shards: 1
+} [ 'shell', 'pit', 'mud', 'gap', 'gap' ]
+1 El Campo del Evangelista PASS 25 272
+188.0216666666763 30.583333333332238 1 { level: 1, coins: 27, shield: 0, stats: { enemySlow: 1 }, shards: 1 } [
+  'gate',     'gate',    'launch',
+  'branch',   'ducklow', 'save',
+  'bankSide', 'bread',   'duck',
+  'duck',     'time',    'lift',
+  'treasure', 'save',    'ducklow',
+  'branch',   'ducklow', 'branch',
+  'shore'
+]
+188.0216666666763 30.583333333332238 1 {
+  level: 1,
+  coins: 27,
+  shield: 2,
+  stats: { enemySlow: 0.7 },
+  shards: 1
+} [
+  'gate',     'gate',    'launch',
+  'branch',   'ducklow', 'save',
+  'bankSide', 'bread',   'duck',
+  'duck',     'time',    'lift',
+  'treasure', 'save',    'ducklow',
+  'branch',   'ducklow', 'branch',
+  'shore'
+]
+2 El Pantano del Desánimo PASS 25 228
+market { level: 2, shield: 1, stats: { enemySlow: 1 }, coins: 24, lives: 4 } 17.641666666666307
+market { level: 2, shield: 3, stats: { enemySlow: 0.7 }, coins: 24, lives: 4 } 19.158333333332887
+3 La Aldea de la Moralidad PASS 24 348
+true 15.566666666666423 6 3 1 3.8148277792528544 0.2927777777777778 { shield: 0, stats: { enemySlow: 1 }, coins: 10, hints: 0 }
+true 15.566666666666423 6 3 1 3.8148277792528544 0.2927777777777778 { shield: 3, stats: { enemySlow: 0.7 }, coins: 10, hints: 0 }
+4 El Monte Sinaí PASS 24 484
+-1 true 21 0 { shield: 0, stats: { enemySlow: 1 }, coins: 29, hints: 1, shards: 0 }
+1 true 17 0 { shield: 0, stats: { enemySlow: 1 }, coins: 25, hints: 1, shards: 0 }
+-1 true 21 0 {
+  shield: 3,
+  stats: { enemySlow: 0.7 },
+  coins: 29,
+  hints: 1,
+  shards: 0
+}
+1 true 17 0 {
+  shield: 3,
+  stats: { enemySlow: 0.7 },
+  coins: 25,
+  hints: 1,
+  shards: 0
+}
+5 La Puerta Estrecha PASS 25 228
+houseAct 28.20 21
+houseAct 28.20 21
+6 La Casa del Intérprete PASS 25 224
+dustAct 12.28 7
+dustAct 12.28 7
+7 La Sala del Polvo PASS 24 362
+twinsAct 16.12 14
+twinsAct 16.12 14
+8 El Cuarto de Pasión y Paciencia PASS 24 288
+forgeAct 13.97 9
+forgeAct 13.97 9
+9 El Fuego tras el Muro PASS 25 388
+bathAct 10.92 5
+bathAct 9.66 9
+10 El Baño del Jardín PASS 25 324
+axleAct 11.09 8
+axleAct 10.71 9
+11 El Cuarto del Hombre del Rastrillo PASS 24 446
+parapetAct 25.01 10
+parapetAct 25.01 10
+12 El Camino del Muro de la Salvación PASS 24 262
+graceAct 17.35 12
+graceAct 17.35 12
+13 La Cruz PASS 25 436
+slumberAct 7.04 6
+slumberAct 7.04 6
+14 La Hondonada de los Tres Durmientes PASS 25 400
+spiralAct 24.73 11
+spiralAct 24.08 12
+15 La Colina Dificultad PASS 24 466
+timberAct 6.03 4
+timberAct 6.03 4
+16 El Cenador de la Colina PASS 24 618
+maulAct 16.07 15
+maulAct 13.39 17
+17 El Paso del Gigante Maul PASS through adaptive armored route 25 armored 162.3 0 3 267
+chainAct 4.78 5
+chainAct 4.78 5
+18 El Paso de los Leones Encadenados PASS through adaptive armored route 25 armored 25 5 0 3 216
+clinicAct 8.56 5
+clinicAct 8.56 5
+19 El Palacio Hermoso PASS 24 390
+sealsAct 21.23 9
+sealsAct 26.12 13
+20 El Valle de la Humillación PASS through adaptive armored route 24 armored 24 5 0 3 244
+nightAct 44.86 13
+nightAct 44.86 14
+21 El Valle de Sombra de Muerte PASS 25 228
+cavernAct 9.89 12
+cavernAct 9.89 12
+22 La Cueva a la Salida del Valle PASS 25 502
+supperAct 17.75 13
+supperAct 17.75 13
+23 La Posada de Gayo PASS 24 496
+paradeAct 11.24 17
+paradeAct 11.24 17
+24 La Feria de la Vanidad PASS through adaptive armored route 24 armored 24 5 0 3 220
+verdictAct 22.72 19
+verdictAct 23.25 19
+25 El Tribunal de la Feria PASS through adaptive armored route 25 armored 170.8 0 3 232
+windowsAct 12.70 6
+windowsAct 12.70 6
+26 La Casa de Mnasón PASS 25 450
+silverAct 19.99 14
+silverAct 19.97 20
+27 La Mina de Plata de Demas PASS through adaptive armored route 24 armored 24 2 0 3 228
+brineAct 16.32 14
+brineAct 16.30 11
+28 El Pilar de Sal PASS 24 184
+glowAct 15.80 11
+glowAct 15.80 11
+29 El Río de Dios PASS 25 480
+rushAct 21.80 4
+rushAct 21.80 4
+30 El Prado del Atajo PASS 25 192
+promiseAct 29.78 8
+promiseAct 30.18 8
+31 El Castillo de la Desesperación PASS through adaptive armored route 24 armored 199.3 0 3 293
+flockAct 28.48 23
+flockAct 28.48 23
+32 Los Montes Deleitables PASS 24 710
+hourAct 8.89 10
+hourAct 8.89 10
+33 El Precipicio del Error PASS 25 630
+mirrorsAct 12.52 10
+mirrorsAct 12.15 12
+34 Las Tumbas del Monte Cautela PASS 25 444
+flatterAct 13.66 11
+flatterAct 13.66 11
+35 La Encrucijada del Adulador PASS 24 246
+dreamAct 5.44 14
+dreamAct 5.41 15
+36 La Tierra Encantada PASS 24 190
+elasticAct 11.56 7
+elasticAct 11.56 7
+37 El Cenador del Perezoso PASS 24 560
+bloomAct 9.79 17
+bloomAct 9.83 17
+38 Los Jardines de Beulah PASS 24 206
+lockAct 17.27 27
+lockAct 17.27 27
+39 El Río de la Muerte PASS 23 198
+relayAct 29.87 41
+relayAct 29.87 41
+40 La Ciudad Celestial PASS through adaptive armored route 23 armored 207.6 0 3 209

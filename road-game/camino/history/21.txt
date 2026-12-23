@@ -1,0 +1,10 @@
+P|The lamp had a speed threshold but lacked speed signs. Added rápido and lento and limited the running range.
+P|Flooding was tied to distance. It now runs on elapsed time and signals two seconds before the surge.
+P|Moving early only snapped the player back. Added an impact and visible flood lane under the tree.
+P|Direction text had no separately timed warning. Added a callout before the stone enters lamp range.
+P|A single jump cleared mud and the dry route had no cost. Three taps consume oil and seco takes longer.
+P|The companion never panicked. Falling behind now slows him, while timed ven markers close the gap and restore oil.
+P|Uno punished pairs but solo crossing could count as a miss. Solo now works and dos waits for the traveler.
+P|The ping attracted a bat but revealed all stones simultaneously. Added sequential highlights.
+C|Edge grazing builds the multiplier and central landings reset it.
+P|Called alternating holds worked but were unmarked. Only the next usable hold now carries a hand label.

@@ -1,0 +1,318 @@
+{
+  "build": "61c4e78a05fa5c899d5b99c7a801a445558377ae11858f0f748011fb2533bd0a",
+  "demoHash": "f7112d60ce67078b4b46b678d3abaced2b74dc710fb487a2444d617f8988102e",
+  "game": 34,
+  "renderer": "Canvas fallback",
+  "touch": {
+    "passed": true,
+    "start": {
+      "active": true,
+      "bonus": false,
+      "n": 0,
+      "x": 2,
+      "y": 0,
+      "v": 0,
+      "t": 0.9833333333333323,
+      "dir": 1,
+      "task": "apoyar"
+    },
+    "movement": {
+      "active": true,
+      "bonus": false,
+      "n": 0,
+      "x": 2.3825000000000003,
+      "y": 0,
+      "v": 0,
+      "t": 1.3249999999999977,
+      "dir": 1,
+      "task": "apoyar"
+    },
+    "paused": "EL CAMINO　 /　 LA HUIDA\nPaused · Pausa\n★ 0/5 · +6 monedas por misión · 3 = escudo · 5 = +20\nPalabras +10 · 0 pts · 0/25\nSeguir · apoyar\n\nMantén un lado para moverte y toca para saltar. Usa Acción para interactuar o bajar.\n\nBeginner\nOriginal pace\nHow to play\n\nMantén el lado izquierdo o derecho para moverte. Toca para saltar, incluso con otro dedo. Usa Acción para interactuar.\n\nLa hilera de piedra\n\nSin casco\nCasco 1\nCasco 2\nCasco 3\nCasco 4\nCasco 5\nCasco 6\nCasco 7\nCasco 8\nPistas 8 · Escudo 5 · Rescates 3 · Monedas ×2\nMapa · El Castillo y los Montes\nElegir entre los 40 caminos\nVolver al farolResume · Seguir",
+    "armor": {
+      "lives": 7,
+      "hints": 8,
+      "shield": 5,
+      "revive": 3,
+      "enemySlow": 0.7,
+      "coinBonus": 2
+    },
+    "speech": [
+      {
+        "text": "Para apoyar a los cautivos lanza la estrella",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Para apoyar a los cautivos lanza la estrella",
+        "language": "es-ES",
+        "volume": 1
+      }
+    ],
+    "input": [
+      {
+        "type": "pointerdown",
+        "id": 2,
+        "target": "fullMode"
+      },
+      {
+        "type": "pointerup",
+        "id": 2,
+        "target": "fullMode"
+      },
+      {
+        "type": "pointerdown",
+        "id": 3,
+        "target": "start"
+      },
+      {
+        "type": "pointerup",
+        "id": 3,
+        "target": "start"
+      },
+      {
+        "type": "pointerdown",
+        "id": 4,
+        "target": "skipHelp"
+      },
+      {
+        "type": "pointerup",
+        "id": 4,
+        "target": "skipHelp"
+      },
+      {
+        "type": "pointerdown",
+        "id": 5,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 5,
+        "target": ""
+      },
+      {
+        "type": "pointerdown",
+        "id": 6,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 6,
+        "target": ""
+      },
+      {
+        "type": "pointerdown",
+        "id": 7,
+        "target": "jumpKey"
+      },
+      {
+        "type": "pointerup",
+        "id": 7,
+        "target": "jumpKey"
+      },
+      {
+        "type": "pointerdown",
+        "id": 8,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 8,
+        "target": ""
+      }
+    ],
+    "errors": []
+  },
+  "playback": {
+    "passed": true,
+    "terminal": {
+      "done": true,
+      "lives": 12,
+      "words": 25,
+      "total": 25,
+      "coins": 270,
+      "settled": 270,
+      "reportLog": [
+        "882 · la esencia · Acierto",
+        "882 · la esencia · Escuchado",
+        "878 · la providencia · Acierto",
+        "878 · la providencia · Escuchado",
+        "874 · así pues · Acierto",
+        "874 · así pues · Escuchado",
+        "870 · si bien · Acierto",
+        "870 · si bien · Escuchado",
+        "862 · el anhelo · Acierto",
+        "862 · el anhelo · Escuchado",
+        "858 · la ternura · Acierto",
+        "858 · la ternura · Escuchado",
+        "854 · traicionar · Acierto",
+        "854 · traicionar · Escuchado",
+        "850 · la decepción · Acierto",
+        "850 · la decepción · Escuchado",
+        "846 · la soledad · Acierto",
+        "846 · la soledad · Escuchado",
+        "842 · la desconfianza · Acierto",
+        "842 · la desconfianza · Escuchado",
+        "838 · la viuda · Acierto",
+        "838 · la viuda · Escuchado",
+        "834 · el pueblo · Acierto",
+        "834 · el pueblo · Escuchado",
+        "818 · la justicia · Acierto",
+        "818 · la justicia · Escuchado",
+        "826 · la libertad · Acierto",
+        "826 · la libertad · Escuchado",
+        "866 · en efecto · Acierto",
+        "866 · en efecto · Escuchado",
+        "830 · la pobreza · Acierto",
+        "830 · la pobreza · Escuchado",
+        "814 · el perdón · Acierto",
+        "814 · el perdón · Escuchado",
+        "810 · la humildad · Acierto",
+        "810 · la humildad · Escuchado",
+        "822 · la ley · Acierto",
+        "822 · la ley · Escuchado",
+        "802 · arrepentirse · Acierto",
+        "802 · arrepentirse · Escuchado",
+        "794 · sugerir · Acierto",
+        "794 · sugerir · Escuchado",
+        "798 · la gracia · Acierto",
+        "798 · la gracia · Escuchado",
+        "790 · la evidencia · Acierto",
+        "790 · la evidencia · Escuchado",
+        "806 · la redención · Acierto",
+        "806 · la redención · Escuchado",
+        "786 · apoyar · Acierto",
+        "786 · apoyar · Escuchado"
+      ],
+      "stageEntered": true,
+      "stageExited": true
+    },
+    "errors": [],
+    "correct": [
+      "la esencia",
+      "la providencia",
+      "así pues",
+      "si bien",
+      "el anhelo",
+      "la ternura",
+      "traicionar",
+      "la decepción",
+      "la soledad",
+      "la desconfianza",
+      "la viuda",
+      "el pueblo",
+      "la justicia",
+      "la libertad",
+      "en efecto",
+      "la pobreza",
+      "el perdón",
+      "la humildad",
+      "la ley",
+      "arrepentirse",
+      "sugerir",
+      "la gracia",
+      "la evidencia",
+      "la redención",
+      "apoyar"
+    ],
+    "heard": [
+      "la esencia",
+      "la providencia",
+      "así pues",
+      "si bien",
+      "el anhelo",
+      "la ternura",
+      "traicionar",
+      "la decepción",
+      "la soledad",
+      "la desconfianza",
+      "la viuda",
+      "el pueblo",
+      "la justicia",
+      "la libertad",
+      "en efecto",
+      "la pobreza",
+      "el perdón",
+      "la humildad",
+      "la ley",
+      "arrepentirse",
+      "sugerir",
+      "la gracia",
+      "la evidencia",
+      "la redención",
+      "apoyar"
+    ],
+    "speech": [
+      {
+        "text": "Derecha  · Sube · Para apoyar a los cautivos lanza la estrella · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "¡Ahora",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "¡Ahora",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "¡Ahora",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Sube · Para apoyar a los cautivos lanza la estrella · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Baja · Comparte la gracia. Toma medicina · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Sube · Tras arrepentirse necesita una venda. Tómala · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Baja · Sirve con humildad. Toma pan · Acción, la humildad",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Sube · Alivia la pobreza. Toma la cesta · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Equilibra la justicia. Empuja desde la izquierda",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Baja · Para la viuda toma agua del pozo · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Baja · Alivia la decepción. Toma el pan · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Muestra ternura. Lanza una estrella · Acción, la ternura",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Baja · Así pues toma la hoja · Acción",
+        "language": "es-ES",
+        "volume": 1
+      }
+    ],
+    "runnerCorrection": "The original snapshot put the number of available coins in the vocabulary total field. The recorded word receipts were checked against the actual course vocabulary separately."
+  }
+}

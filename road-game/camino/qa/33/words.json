@@ -1,0 +1,630 @@
+[
+  {
+    "word": "reconocer",
+    "es": "Debes reconocer el sello de la carta y entregarla a la paloma que lo lleva.",
+    "hint": "Busca la carta junto a la insignia.",
+    "actions": [
+      {
+        "k": "crest",
+        "op": "use",
+        "x": 8,
+        "y": 4
+      },
+      {
+        "k": "mail",
+        "op": "take",
+        "x": 16,
+        "y": 4
+      },
+      {
+        "k": "dove",
+        "op": "bird",
+        "x": 29,
+        "y": 4
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "suponer",
+    "es": "No basta con suponer el camino. Guía la luciérnaga al farol del rellano.",
+    "hint": "Elige el insecto luminoso.",
+    "actions": [
+      {
+        "k": "firefly",
+        "op": "take",
+        "x": 35,
+        "y": 8
+      },
+      {
+        "k": "darkLamp",
+        "op": "light",
+        "x": 55,
+        "y": 8
+      }
+    ],
+    "wrong": [
+      "bee"
+    ]
+  },
+  {
+    "word": "torre",
+    "es": "Gira la rueda de la torre y sube por las escaleras hasta el banderín.",
+    "hint": "Usa la rueda y no el reloj.",
+    "actions": [
+      {
+        "k": "gear",
+        "op": "use",
+        "x": 61,
+        "y": 8
+      },
+      {
+        "k": "steps",
+        "op": "climb",
+        "x": 49,
+        "y": 12
+      },
+      {
+        "k": "flag",
+        "op": "land",
+        "x": 36,
+        "y": 16
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "mina",
+    "es": "Ilumina la mina y usa la carga mágica para abrir el muro agrietado.",
+    "hint": "Elige el farol del túnel.",
+    "actions": [
+      {
+        "k": "darkLamp",
+        "op": "light",
+        "x": 20,
+        "y": 16
+      },
+      {
+        "k": "sparkBomb",
+        "op": "take",
+        "x": 12,
+        "y": 16
+      },
+      {
+        "k": "cracked",
+        "op": "blast",
+        "x": 29,
+        "y": 16
+      },
+      {
+        "k": "hidden",
+        "op": "open",
+        "x": 42,
+        "y": 16
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "los celos",
+    "es": "Los celos despiertan al dragón. Huye por encima de los sacos hasta la cornisa.",
+    "hint": "Busca el primer escalón de la derecha.",
+    "actions": [
+      {
+        "k": "dragon",
+        "op": "chase",
+        "x": 45,
+        "y": 16
+      },
+      {
+        "k": "sack",
+        "op": "land",
+        "x": 58,
+        "y": 20
+      },
+      {
+        "k": "crate",
+        "op": "land",
+        "x": 78,
+        "y": 20
+      },
+      {
+        "k": "arch",
+        "op": "walk",
+        "x": 86,
+        "y": 20
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "estudiar",
+    "es": "Para estudiar las grietas recoge el informe y séllalo arriba.",
+    "hint": "Elige el documento del geólogo.",
+    "actions": [
+      {
+        "k": "book",
+        "op": "wait",
+        "x": 8,
+        "y": 4
+      },
+      {
+        "k": "paper",
+        "op": "take",
+        "x": 22,
+        "y": 4
+      },
+      {
+        "k": "stamp",
+        "op": "stamp",
+        "x": 39,
+        "y": 8
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "bolsa",
+    "es": "Recoge la bolsa de plata. Lánzala desde el borde dorado al carro.",
+    "hint": "Lanza desde la derecha.",
+    "actions": [
+      {
+        "k": "bag",
+        "op": "take",
+        "x": 56,
+        "y": 8
+      },
+      {
+        "k": "wagon",
+        "op": "toss",
+        "x": 28,
+        "y": 12
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "el compromiso",
+    "es": "Cumple el compromiso de liberar a los dos viajeros. Lanza las estrellas sobre el vacío.",
+    "hint": "Llega a cada marca antes de actuar.",
+    "actions": [
+      {
+        "k": "star",
+        "op": "rescue",
+        "x": 16,
+        "y": 12
+      },
+      {
+        "k": "star",
+        "op": "rescue",
+        "x": 30,
+        "y": 16
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "plata",
+    "es": "Recupera la plata con el imán y guarda las cinco monedas en el cofre.",
+    "hint": "El oro no es el objetivo.",
+    "actions": [
+      {
+        "k": "magnet",
+        "op": "take",
+        "x": 40,
+        "y": 16
+      },
+      {
+        "k": "coin",
+        "op": "harvest",
+        "x": 55,
+        "y": 20
+      },
+      {
+        "k": "chest",
+        "op": "open",
+        "x": 46,
+        "y": 24
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "la salvación",
+    "es": "El botiquín es la salvación de los heridos. Llévalo al puesto alto.",
+    "hint": "Busca la cruz en el frasco.",
+    "actions": [
+      {
+        "k": "medicine",
+        "op": "take",
+        "x": 35,
+        "y": 24
+      },
+      {
+        "k": "hospital",
+        "op": "serve",
+        "x": 21,
+        "y": 28
+      },
+      {
+        "k": "wave",
+        "op": "bow",
+        "x": 8,
+        "y": 28
+      }
+    ],
+    "wrong": [
+      "bottle"
+    ]
+  },
+  {
+    "word": "la santidad",
+    "es": "La luz de la santidad te protege durante el paso del espino.",
+    "hint": "Elige la luz que brilla.",
+    "actions": [
+      {
+        "k": "star",
+        "op": "protect",
+        "x": 9,
+        "y": 4
+      },
+      {
+        "k": "thorn",
+        "op": "guard",
+        "x": 27,
+        "y": 8
+      }
+    ],
+    "wrong": [
+      "darkLamp"
+    ]
+  },
+  {
+    "word": "teatro",
+    "es": "Entra en el teatro de sombras. Salta para encender la estrella del escenario.",
+    "hint": "Las escaleras del exterior no llevan al palco.",
+    "actions": [
+      {
+        "k": "door",
+        "op": "open",
+        "x": 36,
+        "y": 8
+      },
+      {
+        "k": "star",
+        "op": "bounce",
+        "x": 48,
+        "y": 12
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "la eternidad",
+    "es": "El reloj de la eternidad no tiene fin. Espera bajo el reloj hasta que desaparezca el sol.",
+    "hint": "Detente en la zona de sombra.",
+    "actions": [
+      {
+        "k": "clock",
+        "op": "wait",
+        "x": 61,
+        "y": 12
+      },
+      {
+        "k": "sunset",
+        "op": "walk",
+        "x": 75,
+        "y": 12
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "el derecho",
+    "es": "Los viajeros tienen el derecho de pasar. Empuja la estatua al botón derecho.",
+    "hint": "Empuja hacia el lado de la luz.",
+    "actions": [
+      {
+        "k": "statue",
+        "op": "push",
+        "x": 86,
+        "y": 16
+      },
+      {
+        "k": "lever",
+        "op": "use",
+        "x": 114,
+        "y": 16
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "la riqueza",
+    "es": "La riqueza de la mina viaja en vagoneta. Baja y salta dos obstáculos con ella.",
+    "hint": "Salta antes de cada poste.",
+    "actions": [
+      {
+        "k": "wagon",
+        "op": "railRun",
+        "x": 118,
+        "y": 0
+      },
+      {
+        "k": "flag",
+        "op": "land",
+        "x": 159,
+        "y": 4
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "el rey",
+    "es": "Salta con el rey sobre los pasamanos y llévale su corona.",
+    "hint": "Espera al rey al inicio de la barandilla.",
+    "actions": [
+      {
+        "k": "king",
+        "op": "echo",
+        "x": 11,
+        "y": 4
+      },
+      {
+        "k": "crown",
+        "op": "take",
+        "x": 21,
+        "y": 8
+      },
+      {
+        "k": "chair",
+        "op": "serve",
+        "x": 33,
+        "y": 8
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "la confianza",
+    "es": "Gana la confianza del herido. Mantén la venda sobre la herida hasta que sane.",
+    "hint": "Usa Acción para sujetarla.",
+    "actions": [
+      {
+        "k": "bandage",
+        "op": "take",
+        "x": 40,
+        "y": 8
+      },
+      {
+        "k": "injured",
+        "op": "pull",
+        "x": 50,
+        "y": 8
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "la traición",
+    "es": "La traición soltó al león. Salta las cajas para dejarlo atrás.",
+    "hint": "No te detengas ante los sacos.",
+    "actions": [
+      {
+        "k": "lion",
+        "op": "chase",
+        "x": 56,
+        "y": 8
+      },
+      {
+        "k": "crate",
+        "op": "land",
+        "x": 68,
+        "y": 12
+      },
+      {
+        "k": "sack",
+        "op": "land",
+        "x": 82,
+        "y": 12
+      },
+      {
+        "k": "arch",
+        "op": "walk",
+        "x": 91,
+        "y": 12
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "la compasión",
+    "es": "Demuestra la compasión repartiendo pan a ambos lados del banco.",
+    "hint": "Comparte la hogaza con los dos.",
+    "actions": [
+      {
+        "k": "bread",
+        "op": "take",
+        "x": 78,
+        "y": 16
+      },
+      {
+        "k": "child",
+        "op": "serve",
+        "x": 62,
+        "y": 16
+      },
+      {
+        "k": "neighbor",
+        "op": "serve",
+        "x": 51,
+        "y": 20
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "contar",
+    "es": "Cuenta las campanas para contar la historia. Envía el número dos al mensajero.",
+    "hint": "Son dos campanas en la barandilla.",
+    "actions": [
+      {
+        "k": "bell",
+        "op": "use",
+        "x": 37,
+        "y": 20
+      },
+      {
+        "k": "bell",
+        "op": "use",
+        "x": 27,
+        "y": 24
+      },
+      {
+        "k": "#2",
+        "op": "take",
+        "x": 17,
+        "y": 24
+      },
+      {
+        "k": "dove",
+        "op": "bird",
+        "x": 10,
+        "y": 24
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "de hecho",
+    "es": "De hecho hay otra salida. Acompaña la luz hasta el arco y enciende el farol.",
+    "hint": "La luz es una luciérnaga.",
+    "actions": [
+      {
+        "k": "firefly",
+        "op": "take",
+        "x": 9,
+        "y": 4
+      },
+      {
+        "k": "arch",
+        "op": "walk",
+        "x": 24,
+        "y": 4
+      },
+      {
+        "k": "darkLamp",
+        "op": "light",
+        "x": 37,
+        "y": 8
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "en definitiva",
+    "es": "En definitiva hay que subir. Sella la orden y déjala en el buzón alto.",
+    "hint": "Recoge la orden en papel.",
+    "actions": [
+      {
+        "k": "paper",
+        "op": "take",
+        "x": 52,
+        "y": 8
+      },
+      {
+        "k": "stamp",
+        "op": "stamp",
+        "x": 60,
+        "y": 12
+      },
+      {
+        "k": "slot",
+        "op": "serve",
+        "x": 42,
+        "y": 16
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "levantar",
+    "es": "Usa la palanca para levantar la escalera. Alcanza la bandera del viento.",
+    "hint": "Busca el mecanismo del lado izquierdo.",
+    "actions": [
+      {
+        "k": "lever",
+        "op": "use",
+        "x": 29,
+        "y": 16
+      },
+      {
+        "k": "steps",
+        "op": "climb",
+        "x": 16,
+        "y": 16
+      },
+      {
+        "k": "flag",
+        "op": "land",
+        "x": 9,
+        "y": 20
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "el destino",
+    "es": "La flecha señala el destino al este. Sube por el cable y toca la señal.",
+    "hint": "No sigas la del oeste.",
+    "actions": [
+      {
+        "k": "east",
+        "op": "use",
+        "x": 26,
+        "y": 20
+      },
+      {
+        "k": "chain",
+        "op": "climb",
+        "x": 34,
+        "y": 24
+      },
+      {
+        "k": "sign",
+        "op": "walk",
+        "x": 49,
+        "y": 28
+      }
+    ],
+    "wrong": [
+      "west"
+    ]
+  },
+  {
+    "word": "la apariencia",
+    "es": "La apariencia engaña. Ilumina la puerta y descubre la escalera real del mirador.",
+    "hint": "Evita el espejo.",
+    "actions": [
+      {
+        "k": "lamp",
+        "op": "light",
+        "x": 55,
+        "y": 28
+      },
+      {
+        "k": "hidden",
+        "op": "open",
+        "x": 60,
+        "y": 32
+      },
+      {
+        "k": "scope",
+        "op": "use",
+        "x": 67,
+        "y": 32
+      }
+    ],
+    "wrong": []
+  }
+]

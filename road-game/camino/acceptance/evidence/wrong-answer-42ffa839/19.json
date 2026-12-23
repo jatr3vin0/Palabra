@@ -1,0 +1,19 @@
+{
+  "game": 19,
+  "build": "42ffa839babfa6340d4c98586eeeb4d8d0bc28f0dd532f29744144a4bf5fec27",
+  "errors": [],
+  "before": {
+    "word": "compro",
+    "lives": 3,
+    "shield": 0
+  },
+  "after": {
+    "lives": 2,
+    "hints": 1,
+    "shield": 0,
+    "revive": 0,
+    "enemySlow": 1,
+    "coinBonus": 1
+  },
+  "passed": true
+}

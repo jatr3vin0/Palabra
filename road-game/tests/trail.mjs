@@ -1,0 +1,53 @@
+import assert from 'node:assert/strict';
+import { FINISH, makeTrail, pits } from '../dist/trail.js';
+const idle = { steer: 0, jump: false, dive: false, brake: false };
+const muted = () => {};
+const trail = makeTrail(muted);
+for (let i = 0; i < 120 * 145 && !trail.state.done; i++) {
+  const s = trail.state;
+  const threats = trail.things.filter(item => (item.kind === 'beam' || item.kind === 'bug') && item.z >= s.z - 0.85 && item.z < s.z + 10);
+  const danger = threats.at(-1);
+  const steer = danger && danger.x < 0 ? 1 : -1;
+  const beforePit = pits.some(z => s.z > z - 1.15 && s.z < z - 0.75);
+  trail.step({ ...idle, steer, jump: s.grounded && beforePit });
+}
+assert.ok(trail.state.won, JSON.stringify(trail.state));
+assert.equal(trail.state.deaths, 0);
+assert.ok(trail.state.time >= 120);
+assert.ok(trail.state.z >= FINISH);
+console.log('Perspective route completed in', trail.state.time.toFixed(2), 'seconds with no deaths.');
+
+const cues = [];
+const crateRun = makeTrail(s => cues.push(s));
+const crate = crateRun.things.find(item => item.kind === 'crate' && item.z === 24);
+assert.ok(crate);
+Object.assign(crateRun.state, { x: crate.x, z: crate.z - 0.28, vz: 0, y: 1.1, grounded: false });
+for (let i = 0; i < 12; i++) crateRun.step({ ...idle, dive: i === 0, brake: true });
+assert.ok(crate.removed);
+assert.ok(crateRun.state.coins >= 3);
+assert.ok(cues.includes('wood'));
+const spring = crateRun.things.find(item => item.kind === 'spring');
+Object.assign(crateRun.state, { x: spring.x, z: spring.z - 0.21, vz: 0, y: 0.79, vy: -1.5, diving: false, grounded: false });
+for (let i = 0; i < 6; i++) crateRun.step({ ...idle, brake: true });
+assert.ok(spring.removed);
+assert.ok(crateRun.state.vy > 5);
+const respawn = makeTrail(muted);
+Object.assign(respawn.state, { z: 190, y: -2.5, grounded: false, falling: true, checkpoint: 180 });
+respawn.step(idle);
+assert.equal(respawn.state.lives, 2);
+assert.equal(respawn.state.z, 186);
+console.log('Crate slam, spring bounce and checkpoint recovery passed.');
+
+const protectedRun = makeTrail(muted);
+const obstacle = protectedRun.things.find(item => item.kind === 'beam');
+Object.assign(protectedRun.state, { x: obstacle.x, z: obstacle.z - 0.2, bubble: 1 });
+protectedRun.step(idle);
+assert.equal(protectedRun.state.lives, 3);
+assert.equal(protectedRun.state.bubble, 0);
+const magnetic = makeTrail(muted);
+const magneticCoin = magnetic.things.find(item => item.kind === 'coin');
+Object.assign(magnetic.state, { x: 2.8, z: magneticCoin.z - 1.8, magnet: 12 });
+magnetic.step(idle);
+assert.equal(magneticCoin.removed, true);
+assert.ok(magnetic.state.coins >= 1);
+console.log('Vocabulary bubble absorbs one hit and the magnet attracts off-lane coins.');

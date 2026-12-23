@@ -1,0 +1,56 @@
+{
+  "hit": {
+    "game": 39,
+    "index": 5,
+    "art": "stone",
+    "shield": false,
+    "before": {
+      "x": 0,
+      "lives": 3,
+      "shield": 0,
+      "phase": 1
+    },
+    "impact": {
+      "z": 153.74,
+      "phase": 1,
+      "n": 5,
+      "lives": 2,
+      "shield": 0
+    },
+    "recovered": {
+      "z": 153.8503333333333,
+      "phase": 2,
+      "n": 5,
+      "lives": 2,
+      "shield": 0
+    },
+    "build": "95c01c748a1935df5ee5b4779be733ff0754e132f25d78c8a3b4980bc1ab0e97"
+  },
+  "armored": {
+    "game": 39,
+    "index": 5,
+    "art": "stone",
+    "shield": true,
+    "before": {
+      "x": 0,
+      "lives": 3,
+      "shield": 1,
+      "phase": 1
+    },
+    "impact": {
+      "z": 153.74,
+      "phase": 1,
+      "n": 5,
+      "lives": 3,
+      "shield": 0
+    },
+    "recovered": {
+      "z": 153.8503333333333,
+      "phase": 2,
+      "n": 5,
+      "lives": 3,
+      "shield": 0
+    },
+    "build": "95c01c748a1935df5ee5b4779be733ff0754e132f25d78c8a3b4980bc1ab0e97"
+  }
+}

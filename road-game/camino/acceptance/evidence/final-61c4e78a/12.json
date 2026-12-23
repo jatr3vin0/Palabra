@@ -1,0 +1,309 @@
+{
+  "build": "61c4e78a05fa5c899d5b99c7a801a445558377ae11858f0f748011fb2533bd0a",
+  "demoHash": "f7112d60ce67078b4b46b678d3abaced2b74dc710fb487a2444d617f8988102e",
+  "game": 12,
+  "renderer": "Canvas fallback",
+  "touch": {
+    "passed": true,
+    "start": {
+      "active": true,
+      "bonus": false,
+      "n": 0,
+      "x": 0,
+      "y": 0,
+      "z": 6.42033333333336,
+      "v": 0,
+      "t": 1.5583333333333302,
+      "task": "cero"
+    },
+    "movement": {
+      "active": true,
+      "bonus": false,
+      "n": 0,
+      "x": 1.530625000000001,
+      "y": 0,
+      "z": 7.15,
+      "v": 0,
+      "t": 2.099999999999995,
+      "task": "cero"
+    },
+    "paused": "EL CAMINO　 /　 LA HUIDA\nPaused · Pausa\n★ 0/5 · +6 monedas por misión · 3 = escudo · 5 = +20\nPalabras +10 · 4 pts · 0/24\nSeguir · cero\n\nArrastra para girar, toca para saltar y desliza hacia abajo para actuar. Toca la palabra para volver a escucharla.\n\nBeginner\nOriginal pace\nHow to play\n\nArrastra para girar o mantén un lado. Toca para saltar. Desliza hacia abajo para frenar o usa Acción.\n\nLas troneras\n\nPistas 8 · Escudo 5 · Rescates 3 · Monedas ×2\nMapa · La Cruz y la Colina\nElegir entre los 40 caminos\nResume · Seguir",
+    "armor": {
+      "lives": 7,
+      "hints": 8,
+      "shield": 5,
+      "revive": 3,
+      "enemySlow": 0.7,
+      "coinBonus": 2
+    },
+    "speech": [
+      {
+        "text": "Vacía el saco hasta cero · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Vacía el saco hasta cero · Acción",
+        "language": "es-ES",
+        "volume": 1
+      }
+    ],
+    "input": [
+      {
+        "type": "pointerdown",
+        "id": 2,
+        "target": "fullMode"
+      },
+      {
+        "type": "pointerup",
+        "id": 2,
+        "target": "fullMode"
+      },
+      {
+        "type": "pointerdown",
+        "id": 3,
+        "target": "start"
+      },
+      {
+        "type": "pointerup",
+        "id": 3,
+        "target": "start"
+      },
+      {
+        "type": "pointerdown",
+        "id": 4,
+        "target": "skipHelp"
+      },
+      {
+        "type": "pointerup",
+        "id": 4,
+        "target": "skipHelp"
+      },
+      {
+        "type": "pointerdown",
+        "id": 5,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 5,
+        "target": ""
+      },
+      {
+        "type": "pointerdown",
+        "id": 6,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 6,
+        "target": ""
+      },
+      {
+        "type": "pointerdown",
+        "id": 7,
+        "target": "jumpKey"
+      },
+      {
+        "type": "pointerup",
+        "id": 7,
+        "target": "jumpKey"
+      },
+      {
+        "type": "pointerdown",
+        "id": 8,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 8,
+        "target": ""
+      }
+    ],
+    "errors": []
+  },
+  "playback": {
+    "passed": true,
+    "terminal": {
+      "done": true,
+      "lives": 7,
+      "words": 24,
+      "total": 24,
+      "coins": 181,
+      "settled": 181,
+      "reportLog": [
+        "292 · dice · Acierto",
+        "292 · dice · Escuchado",
+        "288 · tengo · Acierto",
+        "288 · tengo · Escuchado",
+        "284 · cuándo · Acierto",
+        "284 · cuándo · Escuchado",
+        "252 · diciembre · Acierto",
+        "252 · diciembre · Escuchado",
+        "224 · veinte · Acierto",
+        "224 · veinte · Escuchado",
+        "280 · cómo · Acierto",
+        "280 · cómo · Escuchado",
+        "276 · primavera · Acierto",
+        "276 · primavera · Escuchado",
+        "272 · seco · Acierto",
+        "272 · seco · Escuchado",
+        "248 · agosto · Acierto",
+        "248 · agosto · Escuchado",
+        "220 · diecisiete · Acierto",
+        "220 · diecisiete · Escuchado",
+        "268 · sucio · Acierto",
+        "268 · sucio · Escuchado",
+        "264 · nuevo · Acierto",
+        "264 · nuevo · Escuchado",
+        "260 · nieve · Acierto",
+        "260 · nieve · Escuchado",
+        "244 · mayo · Acierto",
+        "244 · mayo · Escuchado",
+        "216 · catorce · Acierto",
+        "216 · catorce · Escuchado",
+        "256 · hace sol · Acierto",
+        "256 · hace sol · Escuchado",
+        "240 · febrero · Acierto",
+        "240 · febrero · Escuchado",
+        "212 · diez · Acierto",
+        "212 · diez · Escuchado",
+        "236 · hoy · Acierto",
+        "236 · hoy · Escuchado",
+        "208 · siete · Acierto",
+        "208 · siete · Escuchado",
+        "232 · viernes · Acierto",
+        "232 · viernes · Escuchado",
+        "204 · cuatro · Acierto",
+        "204 · cuatro · Escuchado",
+        "228 · martes · Acierto",
+        "228 · martes · Escuchado",
+        "200 · cero · Acierto",
+        "200 · cero · Escuchado"
+      ],
+      "stageEntered": true,
+      "stageExited": true
+    },
+    "errors": [],
+    "correct": [
+      "dice",
+      "tengo",
+      "cuándo",
+      "diciembre",
+      "veinte",
+      "cómo",
+      "primavera",
+      "seco",
+      "agosto",
+      "diecisiete",
+      "sucio",
+      "nuevo",
+      "nieve",
+      "mayo",
+      "catorce",
+      "hace sol",
+      "febrero",
+      "diez",
+      "hoy",
+      "siete",
+      "viernes",
+      "cuatro",
+      "martes",
+      "cero"
+    ],
+    "heard": [
+      "dice",
+      "tengo",
+      "cuándo",
+      "diciembre",
+      "veinte",
+      "cómo",
+      "primavera",
+      "seco",
+      "agosto",
+      "diecisiete",
+      "sucio",
+      "nuevo",
+      "nieve",
+      "mayo",
+      "catorce",
+      "hace sol",
+      "febrero",
+      "diez",
+      "hoy",
+      "siete",
+      "viernes",
+      "cuatro",
+      "martes",
+      "cero"
+    ],
+    "speech": [
+      {
+        "text": "Izquierda · Vacía el saco hasta cero · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Equilibrio.",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "uno. Pasa por izquierda.",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "dos. Pasa por derecha.",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "tres. Pasa por centro.",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Salta al cuatro",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Recoge la carta de hoy",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Hace sol. Cruza por el sol",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Toma la nieve",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Salta al diecisiete",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Siembra en primavera · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Entra por diciembre",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Escucha lo que dice el guardia",
+        "language": "es-ES",
+        "volume": 1
+      }
+    ],
+    "runnerCorrection": "The original snapshot put the number of available coins in the vocabulary total field. The recorded word receipts were checked against the actual course vocabulary separately."
+  }
+}

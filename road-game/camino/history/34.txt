@@ -1,0 +1,10 @@
+P|Added a refill off the main route to the speed-sensitive oil economy.
+P|The beam worked but had no darkness seal. Added a visible seal removed by alignment.
+M|Added an optional chamber with two return destinations and a misleading label on reuse.
+P|The partner already occupied the switch and restored light. Added a visible second lantern.
+C|The crate and prisoner solve the two successive weight plates.
+P|The unlit scene stayed readable. Deepened darkness so the sound ring reveals the route and wakes guards on overuse.
+P|Added apaga and enciende cues at the stealth toggle and tested pursuit on relighting.
+P|The return boundary advanced as one rectangle. The route now breaks in sections on the one-way return.
+C|The visible gold cache wakes guardians and costs the quiet-exit shield.
+P|The last room lacked the lift and the guardian moved downward. Added a rising lift and climbing threats on both sides.

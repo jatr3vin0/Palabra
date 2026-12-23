@@ -1,0 +1,98 @@
+{
+  "game": 1,
+  "build": "c5d257e3e7d9dbaca20ea27653dded7133793bae8bf1b1e59e784492f223b5f8",
+  "errors": [],
+  "final": {
+    "prizes": [
+      {
+        "level": "challenge",
+        "point": 0,
+        "action": "Sábanas rojas",
+        "lives": 4,
+        "frame": 2796
+      },
+      {
+        "level": "challenge",
+        "point": 1,
+        "action": "Sábanas rojas",
+        "lives": 5,
+        "frame": 3161
+      },
+      {
+        "level": "path/0",
+        "point": 0,
+        "action": "rojo",
+        "lives": 8,
+        "frame": 1182
+      },
+      {
+        "level": "path/0",
+        "point": 1,
+        "action": "adiós",
+        "lives": 9,
+        "frame": 2508
+      },
+      {
+        "level": "path/1",
+        "point": 0,
+        "action": "verde",
+        "lives": 10,
+        "frame": 4711
+      },
+      {
+        "level": "path/1",
+        "point": 1,
+        "action": "mucho gusto",
+        "lives": 13,
+        "frame": 6079
+      },
+      {
+        "level": "path/2",
+        "point": 0,
+        "action": "uva",
+        "lives": 14,
+        "frame": 8212
+      },
+      {
+        "level": "path/2",
+        "point": 1,
+        "action": "norte",
+        "lives": 16,
+        "frame": 9599
+      },
+      {
+        "level": "path/3",
+        "point": 0,
+        "action": "amarillo",
+        "lives": 17,
+        "frame": 11732
+      },
+      {
+        "level": "path/3",
+        "point": 1,
+        "action": "paloma",
+        "lives": 19,
+        "frame": 13177
+      },
+      {
+        "level": "path/4",
+        "point": 0,
+        "action": "puente",
+        "lives": 20,
+        "frame": 15188
+      },
+      {
+        "level": "path/4",
+        "point": 1,
+        "action": "la campana",
+        "lives": 22,
+        "frame": 16447
+      }
+    ],
+    "lives": 22,
+    "awarded": 25,
+    "inChallenge": false,
+    "done": true
+  },
+  "passed": true
+}

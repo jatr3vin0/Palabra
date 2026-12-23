@@ -1,0 +1,10 @@
+P|Added visible pronto and ya stages at the shrinking ledge.
+P|Sand existed as a fixed timer. Added a one-time pickup and hourglass.
+P|The recovery input was invisible. A rope now appears during the single grab window.
+C|Marked updraft and downdraft change vertical velocity in opposite directions.
+P|The recorded path used an opaque mask. It now shows the previous traveler with a translucent echo.
+P|Alternate attempts swap the safe ledge and the expanding danger zone.
+P|The clock worked without hour calls. Added spoken positions during the ride.
+P|The moving combo now uses its requested name sin parar and drains when stationary.
+P|An immediate reset replaced the false summit. Missing the marker now breaks the ledge and slides the player back.
+P|The chase ended with the sun still above the horizon. Winning now fixes it at the horizon and awards eternidad.

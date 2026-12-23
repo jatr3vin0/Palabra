@@ -1,0 +1,10 @@
+P|Spin had cooldown and row clearing. Added an incoming arc and a visible ricochet to the stationary rocks.
+P|Added a second tortoise, flipped shell animation and two launch heights with the high bounce reaching the roof.
+P|Changed the fuse from 3.2 to 3 seconds and included the explosive in crate accounting. Tested wood, bounce and iron responses.
+P|Added an upper crate to the iron stack and a cracked roof slab that opens on impact.
+P|Added an unmarked side pit into the tunnel. Both entrances now reopen after taking entrada.
+P|Added 20-second dye expiry, timer, red slide refresh and a return to the tub that preserves earned checkpoints.
+C|Breaking punto already banks coins and updates respawn. Verified rollback after a missed jump.
+P|Added missing crate counts in Spanish to the WebGL view and checked both gem conditions independently.
+P|Added a rolling hay cart and changing corre and salta warnings to the 3D chase.
+P|Replaced the fixed slide speed with acceleration and carried momentum into jumps. Mud cancels the stored boost.

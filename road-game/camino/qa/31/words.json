@@ -1,0 +1,650 @@
+[
+  {
+    "word": "el trabajo",
+    "es": "Termina el trabajo de la entrada. Empuja el bloque bajo el rastrillo y baja la palanca.",
+    "hint": "Empuja desde el lado de la celda.",
+    "actions": [
+      {
+        "k": "crate",
+        "op": "push",
+        "x": 9,
+        "y": 3
+      },
+      {
+        "k": "lever",
+        "op": "latch",
+        "x": 28,
+        "y": 3
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "memoria",
+    "es": "Reconstruye de memoria el mensaje y dáselo a la paloma.",
+    "hint": "Usa el papel que coincide con el libro.",
+    "actions": [
+      {
+        "k": "book",
+        "op": "wait",
+        "x": 36,
+        "y": 4
+      },
+      {
+        "k": "paper",
+        "op": "take",
+        "x": 43,
+        "y": 4
+      },
+      {
+        "k": "dove",
+        "op": "bird",
+        "x": 55,
+        "y": 4
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "lograr",
+    "es": "Para lograr el ascenso gira la rueda que levanta la escalera. Alcanza la bandera.",
+    "hint": "La válvula solo mueve el agua.",
+    "actions": [
+      {
+        "k": "gear",
+        "op": "use",
+        "x": 61,
+        "y": 4
+      },
+      {
+        "k": "steps",
+        "op": "climb",
+        "x": 69,
+        "y": 4
+      },
+      {
+        "k": "flag",
+        "op": "land",
+        "x": 82,
+        "y": 7
+      }
+    ],
+    "wrong": [
+      "valve"
+    ]
+  },
+  {
+    "word": "la iglesia",
+    "es": "Entra en la iglesia tras las rejas. Salta sobre la estrella del altar para abrir la galería.",
+    "hint": "Busca la cruz de la capilla.",
+    "actions": [
+      {
+        "k": "chapel",
+        "op": "open",
+        "x": 93,
+        "y": 3
+      },
+      {
+        "k": "star",
+        "op": "bounce",
+        "x": 108,
+        "y": 3
+      }
+    ],
+    "wrong": [
+      "house"
+    ]
+  },
+  {
+    "word": "palabra",
+    "es": "Ilumina el muro y forma la palabra SUR para abrir la puerta.",
+    "hint": "Empieza por la ese.",
+    "actions": [
+      {
+        "k": "firefly",
+        "op": "take",
+        "x": 117,
+        "y": 4
+      },
+      {
+        "k": "lamp",
+        "op": "light",
+        "x": 125,
+        "y": 4
+      },
+      {
+        "k": "S",
+        "op": "spell",
+        "x": 130,
+        "y": 4
+      },
+      {
+        "k": "U",
+        "op": "spell",
+        "x": 135,
+        "y": 4
+      },
+      {
+        "k": "R",
+        "op": "spell",
+        "x": 140,
+        "y": 4
+      },
+      {
+        "k": "door",
+        "op": "open",
+        "x": 146,
+        "y": 0
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "cantar",
+    "es": "Antes de cantar toca las campanas de las dos celdas y recoge la nota.",
+    "hint": "Salta para hacerlas sonar.",
+    "actions": [
+      {
+        "k": "bell",
+        "op": "bump",
+        "x": 10,
+        "y": 3
+      },
+      {
+        "k": "bell",
+        "op": "bump",
+        "x": 22,
+        "y": 3
+      },
+      {
+        "k": "note",
+        "op": "take",
+        "x": 34,
+        "y": 6
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "el mar",
+    "es": "Cruza el mar de la galería. Salta por las islas de piedra hasta la orilla.",
+    "hint": "La madera está podrida.",
+    "actions": [
+      {
+        "k": "stone",
+        "op": "land",
+        "x": 45,
+        "y": 6
+      },
+      {
+        "k": "island",
+        "op": "land",
+        "x": 59,
+        "y": 3
+      },
+      {
+        "k": "sand",
+        "op": "land",
+        "x": 69,
+        "y": 3
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "secreto",
+    "es": "Descubre el secreto de la pared. Ilumina el escalón y baja la palanca oculta.",
+    "hint": "La luz revela el pasadizo.",
+    "actions": [
+      {
+        "k": "darkLamp",
+        "op": "light",
+        "x": 75,
+        "y": 3
+      },
+      {
+        "k": "lever",
+        "op": "latch",
+        "x": 81,
+        "y": 6
+      },
+      {
+        "k": "hidden",
+        "op": "open",
+        "x": 91,
+        "y": 6
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "el deber",
+    "es": "Cumple el deber de rescatar a los cautivos. Lanza estrellas a ambos globos.",
+    "hint": "Activa las marcas bajo los globos.",
+    "actions": [
+      {
+        "k": "star",
+        "op": "rescue",
+        "x": 102,
+        "y": 4
+      },
+      {
+        "k": "star",
+        "op": "rescue",
+        "x": 117,
+        "y": 4
+      },
+      {
+        "k": "lock",
+        "op": "free",
+        "x": 124,
+        "y": 4
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "ayudar",
+    "es": "Para ayudar al cautivo lleva el vendaje a la enfermería y abre la celda.",
+    "hint": "El papel no detiene la sangre.",
+    "actions": [
+      {
+        "k": "bandage",
+        "op": "take",
+        "x": 130,
+        "y": 0
+      },
+      {
+        "k": "hospital",
+        "op": "serve",
+        "x": 140,
+        "y": 3
+      },
+      {
+        "k": "lever",
+        "op": "latch",
+        "x": 146,
+        "y": 3
+      }
+    ],
+    "wrong": [
+      "paper"
+    ]
+  },
+  {
+    "word": "la ofrenda",
+    "es": "Toma la llave y lleva la ofrenda de medicinas. Mantén Acción para curar al viajero.",
+    "hint": "Puedes dejar la llave sobre una base.",
+    "actions": [
+      {
+        "k": "bigKey",
+        "op": "promise",
+        "x": 8,
+        "y": 3
+      },
+      {
+        "k": "medicine",
+        "op": "take",
+        "x": 19,
+        "y": 3
+      },
+      {
+        "k": "injured",
+        "op": "pull",
+        "x": 27,
+        "y": 3
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "idioma",
+    "es": "El idioma del mensaje es español. Copia la palabra del libro y sella la nota.",
+    "hint": "No copies el mapa.",
+    "actions": [
+      {
+        "k": "book",
+        "op": "wait",
+        "x": 38,
+        "y": 4
+      },
+      {
+        "k": "paper",
+        "op": "take",
+        "x": 51,
+        "y": 4
+      },
+      {
+        "k": "stamp",
+        "op": "stamp",
+        "x": 59,
+        "y": 4
+      }
+    ],
+    "wrong": [
+      "map"
+    ]
+  },
+  {
+    "word": "la lluvia",
+    "es": "La lluvia inundó el pasillo. Salta por las piedras hasta el refugio seco.",
+    "hint": "El charco es profundo.",
+    "actions": [
+      {
+        "k": "stone",
+        "op": "land",
+        "x": 71,
+        "y": 3
+      },
+      {
+        "k": "rock",
+        "op": "land",
+        "x": 82,
+        "y": 3
+      },
+      {
+        "k": "house",
+        "op": "land",
+        "x": 92,
+        "y": 3
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "oír",
+    "es": "Para oír la respuesta haz sonar las dos campanas del corredor.",
+    "hint": "Golpea cada campana desde abajo.",
+    "actions": [
+      {
+        "k": "bell",
+        "op": "bump",
+        "x": 106,
+        "y": 4
+      },
+      {
+        "k": "bell",
+        "op": "bump",
+        "x": 121,
+        "y": 4
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "el fruto",
+    "es": "Elige el fruto del manzano. Rompe la caja y lleva la llave al cierre interior.",
+    "hint": "Necesitas la llave de una base.",
+    "actions": [
+      {
+        "k": "apple",
+        "op": "power",
+        "x": 132,
+        "y": 3
+      },
+      {
+        "k": "crate",
+        "op": "smash",
+        "x": 142,
+        "y": 3
+      },
+      {
+        "k": "lock",
+        "op": "keyGate",
+        "x": 151,
+        "y": 0
+      }
+    ],
+    "wrong": [
+      "carrot"
+    ]
+  },
+  {
+    "word": "crecer",
+    "es": "Riega la planta para verla crecer. Trepa al banderín y salta la onda del primer cierre.",
+    "hint": "La placa vibra antes del golpe.",
+    "actions": [
+      {
+        "k": "water",
+        "op": "take",
+        "x": 8,
+        "y": 3
+      },
+      {
+        "k": "sprout",
+        "op": "climb",
+        "x": 21,
+        "y": 3
+      },
+      {
+        "k": "flag",
+        "op": "land",
+        "x": 28,
+        "y": 6
+      },
+      {
+        "k": "pad",
+        "op": "quake",
+        "x": 39,
+        "y": 6
+      },
+      {
+        "k": "lever",
+        "op": "latch",
+        "x": 46,
+        "y": 6
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "habitación",
+    "es": "Entra en la habitación y activa la estrella. Salta la onda de la segunda placa.",
+    "hint": "Mantente en la marca al saltar.",
+    "actions": [
+      {
+        "k": "door",
+        "op": "open",
+        "x": 52,
+        "y": 3
+      },
+      {
+        "k": "star",
+        "op": "bounce",
+        "x": 59,
+        "y": 3
+      },
+      {
+        "k": "pad",
+        "op": "quake",
+        "x": 68,
+        "y": 3
+      },
+      {
+        "k": "lever",
+        "op": "latch",
+        "x": 74,
+        "y": 3
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "resolver",
+    "es": "Para resolver el acertijo entrega la nota al ave y salta las dos ondas antes de girar el cierre.",
+    "hint": "Hay un segundo pulso tras la pausa.",
+    "actions": [
+      {
+        "k": "mail",
+        "op": "take",
+        "x": 82,
+        "y": 4
+      },
+      {
+        "k": "dove",
+        "op": "bird",
+        "x": 89,
+        "y": 4
+      },
+      {
+        "k": "pad",
+        "op": "quake",
+        "x": 95,
+        "y": 4
+      },
+      {
+        "k": "lever",
+        "op": "latch",
+        "x": 103,
+        "y": 4
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "romper",
+    "es": "Levanta el saco y lánzalo antes de tocar el muro para romper las grietas.",
+    "hint": "Deja unos pasos entre el muro y tú.",
+    "actions": [
+      {
+        "k": "sack",
+        "op": "take",
+        "x": 113,
+        "y": 3
+      },
+      {
+        "k": "cracked",
+        "op": "throw",
+        "x": 131,
+        "y": 3
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "madera",
+    "es": "Recoge la madera y lánzala al carro desde la línea del fondo.",
+    "hint": "Lanza el tablón desde la marca dorada.",
+    "actions": [
+      {
+        "k": "boards",
+        "op": "take",
+        "x": 142,
+        "y": 3
+      },
+      {
+        "k": "wagon",
+        "op": "toss",
+        "x": 151,
+        "y": 3
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "soportar",
+    "es": "Para soportar el peso del portón empuja la estatua y recupera la llave del pedestal.",
+    "hint": "Coloca la estatua en el centro.",
+    "actions": [
+      {
+        "k": "bigKey",
+        "op": "promise",
+        "x": 9,
+        "y": 3
+      },
+      {
+        "k": "statue",
+        "op": "push",
+        "x": 17,
+        "y": 3
+      },
+      {
+        "k": "lock",
+        "op": "keyGate",
+        "x": 39,
+        "y": 3
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "vencer",
+    "es": "Para vencer las espinas toma la luz de la promesa y cruza la galería.",
+    "hint": "El farol debe estar encendido.",
+    "actions": [
+      {
+        "k": "lamp",
+        "op": "protect",
+        "x": 48,
+        "y": 6
+      },
+      {
+        "k": "thorn",
+        "op": "guard",
+        "x": 71,
+        "y": 6
+      }
+    ],
+    "wrong": [
+      "darkLamp"
+    ]
+  },
+  {
+    "word": "hoja",
+    "es": "Planta la semilla bajo la hoja y rebota sobre la flor hasta la cornisa.",
+    "hint": "Usa tierra y agua.",
+    "actions": [
+      {
+        "k": "seed",
+        "op": "take",
+        "x": 78,
+        "y": 3
+      },
+      {
+        "k": "leaves",
+        "op": "plant",
+        "x": 85,
+        "y": 3
+      },
+      {
+        "k": "flower",
+        "op": "bounce",
+        "x": 94,
+        "y": 3
+      },
+      {
+        "k": "flag",
+        "op": "land",
+        "x": 103,
+        "y": 6
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "afirmar",
+    "es": "Para afirmar que eres libre guía la luz al farol del corredor y abre la salida.",
+    "hint": "El pasadizo está arriba.",
+    "actions": [
+      {
+        "k": "firefly",
+        "op": "take",
+        "x": 112,
+        "y": 6
+      },
+      {
+        "k": "lamp",
+        "op": "light",
+        "x": 118,
+        "y": 9
+      },
+      {
+        "k": "door",
+        "op": "open",
+        "x": 129,
+        "y": 9
+      }
+    ],
+    "wrong": []
+  }
+]

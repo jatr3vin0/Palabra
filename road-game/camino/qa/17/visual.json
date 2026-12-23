@@ -1,0 +1,1005 @@
+{
+  "seen": [
+    {
+      "key": "01-0",
+      "word": "escribir",
+      "art": "ink",
+      "voice": "★ +6 · escribir · 1/25 Derecha → · Sube · Toma tinta para escribir · Acción\nto write",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Toma tinta para escribir"
+        ]
+      ]
+    },
+    {
+      "key": "01-1",
+      "word": "escribir",
+      "art": "paper",
+      "voice": "★ +6 · escribir · 1/25 Derecha → · Recoge el papel · Acción\nto write",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Toma tinta para escribir"
+        ]
+      ]
+    },
+    {
+      "key": "01-2",
+      "word": "escribir",
+      "art": "dove",
+      "voice": "★ +6 · escribir · 1/25 Derecha → · Entrega la carta a la paloma · Acción\nto write",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Toma tinta para escribir"
+        ]
+      ]
+    },
+    {
+      "key": "02-0",
+      "word": "precio",
+      "art": "magnet",
+      "voice": "precio · 2/25 Derecha → · Baja · El precio es cinco. Usa el imán · Acción",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "El precio es cinco. Usa el imán"
+        ]
+      ]
+    },
+    {
+      "key": "02-1",
+      "word": "precio",
+      "art": "coin",
+      "voice": "precio · 2/25 Derecha → · Espera bajo las monedas",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "El precio es cinco. Usa el imán"
+        ]
+      ]
+    },
+    {
+      "key": "03-0",
+      "word": "barato",
+      "art": "#2",
+      "voice": "barato · 3/25 Derecha → · Elige el billete barato · Acción",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Elige el billete barato"
+        ]
+      ]
+    },
+    {
+      "key": "03-1",
+      "word": "barato",
+      "art": "wagon",
+      "voice": "barato · 3/25 Derecha → · Sube al carro · Acción",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Elige el billete barato"
+        ]
+      ]
+    },
+    {
+      "key": "04-0",
+      "word": "subir",
+      "art": "steps",
+      "voice": "subir · 4/25 Derecha → · Para subir usa la escalera · Acción",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Para subir usa la escalera"
+        ]
+      ]
+    },
+    {
+      "key": "04-1",
+      "word": "subir",
+      "art": "flag",
+      "voice": "subir · 4/25 Derecha → · Salta a la bandera",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Para subir usa la escalera"
+        ]
+      ]
+    },
+    {
+      "key": "04-2",
+      "word": "subir",
+      "art": "greenTile",
+      "voice": "subir · 4/25 Derecha → · Cae en verde",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Para subir usa la escalera"
+        ]
+      ]
+    },
+    {
+      "key": "05-0",
+      "word": "tela",
+      "art": "linen",
+      "voice": "tela · 5/25 Derecha → · Recoge la tela · Acción",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Recoge la tela"
+        ]
+      ]
+    },
+    {
+      "key": "05-1",
+      "word": "tela",
+      "art": "wagon",
+      "voice": "tela · 5/25 Derecha → · Lanza desde la raya · Acción",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Recoge la tela"
+        ]
+      ]
+    },
+    {
+      "key": "06-0",
+      "word": "cabeza",
+      "art": "star",
+      "voice": "★ +6 · cabeza · 6/25 Derecha → · Sube · Sobre tu cabeza hay un globo. Libéralo · Acción",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Sobre tu cabeza hay un globo. Libéralo"
+        ]
+      ]
+    },
+    {
+      "key": "06-1",
+      "word": "cabeza",
+      "art": "star",
+      "voice": "★ +6 · cabeza · 6/25 Derecha → · Sube · Libera el otro globo · Acción",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Sobre tu cabeza hay un globo. Libéralo"
+        ]
+      ]
+    },
+    {
+      "key": "07-0",
+      "word": "zapato",
+      "art": "boot",
+      "voice": "zapato · 7/25 Derecha → · Elige el zapato reforzado · Acción",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Elige el zapato reforzado"
+        ]
+      ]
+    },
+    {
+      "key": "07-1",
+      "word": "zapato",
+      "art": "thorn",
+      "voice": "zapato · 7/25 Derecha → · Baja · Cruza las espinas",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Elige el zapato reforzado"
+        ]
+      ]
+    },
+    {
+      "key": "07-2",
+      "word": "zapato",
+      "art": "shield",
+      "voice": "zapato · 7/25 Derecha → · Sube · Toma el escudo · Acción",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Elige el zapato reforzado"
+        ]
+      ]
+    },
+    {
+      "key": "08-0",
+      "word": "entrar",
+      "art": "door",
+      "voice": "entrar · 8/25 Derecha → · Para entrar abre la puerta · Acción",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Para entrar abre la puerta"
+        ]
+      ]
+    },
+    {
+      "key": "08-1",
+      "word": "entrar",
+      "art": "star",
+      "voice": "entrar · 8/25 Derecha → · Rebota en la estrella",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Para entrar abre la puerta"
+        ]
+      ]
+    },
+    {
+      "key": "09-0",
+      "word": "estas",
+      "art": "chain",
+      "voice": "estas · 9/25 Derecha → · Baja · De estas cadenas sube por la derecha · Acción",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "De estas cadenas sube por la derecha"
+        ]
+      ]
+    },
+    {
+      "key": "09-1",
+      "word": "estas",
+      "art": "sign",
+      "voice": "estas · 9/25 Derecha → · Recoge la señal · Acción",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "De estas cadenas sube por la derecha"
+        ]
+      ]
+    },
+    {
+      "key": "10-0",
+      "word": "me levanto",
+      "art": "sunrise",
+      "voice": "me levanto · 10/25 Derecha → · Baja · Me levanto al amanecer. Elige el sol · Acción",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Me levanto al amanecer. Elige el sol"
+        ]
+      ]
+    },
+    {
+      "key": "10-1",
+      "word": "me levanto",
+      "art": "steps",
+      "voice": "me levanto · 10/25 Derecha → · Sube la escalera · Acción",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Me levanto al amanecer. Elige el sol"
+        ]
+      ]
+    },
+    {
+      "key": "10-2",
+      "word": "me levanto",
+      "art": "flag",
+      "voice": "me levanto · 10/25 Derecha → · Cae en la bandera",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Me levanto al amanecer. Elige el sol"
+        ]
+      ]
+    },
+    {
+      "key": "11-0",
+      "word": "escuchar",
+      "art": "bell",
+      "voice": "★ +6 · escuchar · 11/25 Derecha → · Sube · Para escuchar salta bajo la campana",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Para escuchar salta bajo la campana"
+        ]
+      ]
+    },
+    {
+      "key": "11-1",
+      "word": "escuchar",
+      "art": "note",
+      "voice": "★ +6 · escuchar · 11/25 Derecha → · Sigue la nota",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Para escuchar salta bajo la campana"
+        ]
+      ]
+    },
+    {
+      "key": "12-0",
+      "word": "me acuesto",
+      "art": "pine",
+      "voice": "me acuesto · 12/25 Derecha → · Sube · Me acuesto bajo el pino. Espera",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Me acuesto bajo el pino. Espera"
+        ]
+      ]
+    },
+    {
+      "key": "12-1",
+      "word": "me acuesto",
+      "art": "sunset",
+      "voice": "me acuesto · 12/25 Derecha → · Baja · Ve al atardecer",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Me acuesto bajo el pino. Espera"
+        ]
+      ]
+    },
+    {
+      "key": "13-0",
+      "word": "siempre",
+      "art": "signal",
+      "voice": "siempre · 13/25 Derecha → · Pasa siempre en verde",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Pasa siempre en verde"
+        ]
+      ]
+    },
+    {
+      "key": "13-1",
+      "word": "siempre",
+      "art": "lever",
+      "voice": "siempre · 13/25 Derecha → · Baja las dos palancas · Acción",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Pasa siempre en verde"
+        ]
+      ]
+    },
+    {
+      "key": "14-0",
+      "word": "vender",
+      "art": "wheat",
+      "voice": "vender · 14/25 ← Izquierda · Recoge trigo para vender · Mantén Acción",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Recoge trigo para vender"
+        ]
+      ]
+    },
+    {
+      "key": "14-1",
+      "word": "vender",
+      "art": "shop",
+      "voice": "vender · 14/25 Derecha → · Vende en el puesto · Acción",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Recoge trigo para vender"
+        ]
+      ]
+    },
+    {
+      "key": "14-2",
+      "word": "vender",
+      "art": "magnet",
+      "voice": "vender · 14/25 Derecha → · Toma el imán · Acción",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Recoge trigo para vender"
+        ]
+      ]
+    },
+    {
+      "key": "14-3",
+      "word": "vender",
+      "art": "coin",
+      "voice": "vender · 14/25 Derecha → · Espera bajo las monedas",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Recoge trigo para vender"
+        ]
+      ]
+    },
+    {
+      "key": "15-0",
+      "word": "boca",
+      "art": "bandage",
+      "voice": "boca · 15/25 Derecha → · Baja · Le duele la boca. Toma el vendaje · Acción",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Le duele la boca. Toma el vendaje"
+        ]
+      ]
+    },
+    {
+      "key": "15-1",
+      "word": "boca",
+      "art": "hospital",
+      "voice": "boca · 15/25 Derecha → · Sube · Ve a la clínica",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Le duele la boca. Toma el vendaje"
+        ]
+      ]
+    },
+    {
+      "key": "15-2",
+      "word": "boca",
+      "art": "child",
+      "voice": "boca · 15/25 Derecha → · Ayuda al niño · Acción",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Le duele la boca. Toma el vendaje"
+        ]
+      ]
+    },
+    {
+      "key": "16-0",
+      "word": "usar",
+      "art": "lever",
+      "voice": "★ +6 · usar · 16/25 Derecha → · Para usar el carro acciona el freno · Acción",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Para usar el carro acciona el freno"
+        ]
+      ]
+    },
+    {
+      "key": "16-1",
+      "word": "usar",
+      "art": "wagon",
+      "voice": "★ +6 · usar · 16/25 Derecha → · Sube al carro · Acción",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Para usar el carro acciona el freno"
+        ]
+      ]
+    },
+    {
+      "key": "16-2",
+      "word": "usar",
+      "art": "signal",
+      "voice": "★ +6 · usar · 16/25 Espera la onda roja",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Para usar el carro acciona el freno"
+        ]
+      ]
+    },
+    {
+      "key": "17-0",
+      "word": "sano",
+      "art": "injured",
+      "voice": "sano · 17/25 Derecha → · Cúralo hasta que esté sano · Mantén Acción",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Cúralo hasta que esté sano"
+        ]
+      ]
+    },
+    {
+      "key": "17-1",
+      "word": "sano",
+      "art": "shield",
+      "voice": "sano · 17/25 ← Izquierda · Retrocede al escudo",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Cúralo hasta que esté sano"
+        ]
+      ]
+    },
+    {
+      "key": "18-0",
+      "word": "leproso",
+      "art": "bread",
+      "voice": "leproso · 18/25 Derecha → · Baja · Lleva pan al leproso · Acción",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Lleva pan al leproso"
+        ]
+      ]
+    },
+    {
+      "key": "18-1",
+      "word": "leproso",
+      "art": "injured",
+      "voice": "leproso · 18/25 Derecha → · Comparte el pan · Acción",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Lleva pan al leproso"
+        ]
+      ]
+    },
+    {
+      "key": "18-2",
+      "word": "leproso",
+      "art": "neighbor",
+      "voice": "leproso · 18/25 Derecha → · Ayuda al compañero · Acción",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Lleva pan al leproso"
+        ]
+      ]
+    },
+    {
+      "key": "18-3",
+      "word": "leproso",
+      "art": "spring",
+      "voice": "leproso · 18/25 Derecha → · Rebota en el resorte",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Lleva pan al leproso"
+        ]
+      ]
+    },
+    {
+      "key": "18-4",
+      "word": "leproso",
+      "art": "pad",
+      "voice": "leproso · 18/25 Derecha → · Cae sobre el cierre",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Lleva pan al leproso"
+        ]
+      ]
+    },
+    {
+      "key": "19-0",
+      "word": "pregunta",
+      "art": "firefly",
+      "voice": "pregunta · 19/25 Derecha → · Baja · Ilumina la pregunta. Toma la luciérnaga · Acción",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Ilumina la pregunta. Toma la luciérnaga"
+        ]
+      ]
+    },
+    {
+      "key": "19-1",
+      "word": "pregunta",
+      "art": "mystery",
+      "voice": "pregunta · 19/25 Derecha → · Ilumina el signo · Acción",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Ilumina la pregunta. Toma la luciérnaga"
+        ]
+      ]
+    },
+    {
+      "key": "19-2",
+      "word": "pregunta",
+      "art": "bigKey",
+      "voice": "pregunta · 19/25 Derecha → · Sube · Recoge la llave · Acción",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Ilumina la pregunta. Toma la luciérnaga"
+        ]
+      ]
+    },
+    {
+      "key": "19-3",
+      "word": "pregunta",
+      "art": "lock",
+      "voice": "pregunta · 19/25 Derecha → · Abre el candado · Acción",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Ilumina la pregunta. Toma la luciérnaga"
+        ]
+      ]
+    },
+    {
+      "key": "20-0",
+      "word": "tía",
+      "art": "mother",
+      "voice": "tía · 20/25 ← Izquierda · Salta dos veces con tu tía",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Salta dos veces con tu tía"
+        ]
+      ]
+    },
+    {
+      "key": "20-1",
+      "word": "tía",
+      "art": "chair",
+      "voice": "tía · 20/25 ← Izquierda · Baja · Descansa en el refugio",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Salta dos veces con tu tía"
+        ]
+      ]
+    },
+    {
+      "key": "21-0",
+      "word": "amigo",
+      "art": "child",
+      "voice": "★ +6 · amigo · 21/25 Derecha → · Sube · Espera a tu amigo",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Espera a tu amigo"
+        ]
+      ]
+    },
+    {
+      "key": "21-1",
+      "word": "amigo",
+      "art": "pad",
+      "voice": "★ +6 · amigo · 21/25 Derecha → · Sube · Corre a la placa",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Espera a tu amigo"
+        ]
+      ]
+    },
+    {
+      "key": "22-0",
+      "word": "idea",
+      "art": "darkLamp",
+      "voice": "idea · 22/25 Derecha → · ¡Qué buena idea! Enciende el farol · Acción",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "¡Qué buena idea! Enciende el farol"
+        ]
+      ]
+    },
+    {
+      "key": "22-1",
+      "word": "idea",
+      "art": "steps",
+      "voice": "idea · 22/25 Derecha → · Sube la escalera · Acción",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "¡Qué buena idea! Enciende el farol"
+        ]
+      ]
+    },
+    {
+      "key": "22-2",
+      "word": "idea",
+      "art": "hidden",
+      "voice": "idea · 22/25 Derecha → · Abre el escondite · Acción",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "¡Qué buena idea! Enciende el farol"
+        ]
+      ]
+    },
+    {
+      "key": "23-0",
+      "word": "nuestra",
+      "art": "apple",
+      "voice": "nuestra · 23/25 Derecha → · Baja · Nuestra cesta lleva manzanas. Toma una · Acción",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Nuestra cesta lleva manzanas. Toma una"
+        ]
+      ]
+    },
+    {
+      "key": "23-1",
+      "word": "nuestra",
+      "art": "basket",
+      "voice": "nuestra · 23/25 Derecha → · Recoge la cesta · Acción",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Nuestra cesta lleva manzanas. Toma una"
+        ]
+      ]
+    },
+    {
+      "key": "23-2",
+      "word": "nuestra",
+      "art": "wagon",
+      "voice": "nuestra · 23/25 Derecha → · Lanza desde la raya · Acción",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Nuestra cesta lleva manzanas. Toma una"
+        ]
+      ]
+    },
+    {
+      "key": "24-0",
+      "word": "amable",
+      "art": "star",
+      "voice": "amable · 24/25 Derecha → · Sé amable. Libera al viajero · Acción",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Sé amable. Libera al viajero"
+        ]
+      ]
+    },
+    {
+      "key": "24-1",
+      "word": "amable",
+      "art": "star",
+      "voice": "amable · 24/25 Derecha → · Libera al compañero · Acción",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Sé amable. Libera al viajero"
+        ]
+      ]
+    },
+    {
+      "key": "24-2",
+      "word": "amable",
+      "art": "wave",
+      "voice": "amable · 24/25 Derecha → · Saluda · Acción",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Sé amable. Libera al viajero"
+        ]
+      ]
+    },
+    {
+      "key": "25-0",
+      "word": "juego",
+      "art": "spring",
+      "voice": "juego · 25/25 Derecha → · Termina el juego. Rebota en el resorte",
+      "spoken": [
+        [
+          24,
+          "es-ES",
+          "Termina el juego. Rebota en el resorte"
+        ]
+      ]
+    },
+    {
+      "key": "25-1",
+      "word": "juego",
+      "art": "chest",
+      "voice": "juego · 25/25 Derecha → · Abre el cofre · Acción",
+      "spoken": [
+        [
+          24,
+          "es-ES",
+          "Termina el juego. Rebota en el resorte"
+        ]
+      ]
+    },
+    {
+      "key": "25-2",
+      "word": "juego",
+      "art": "flag",
+      "voice": "juego · 25/25 Derecha → · Cae en la bandera",
+      "spoken": [
+        [
+          24,
+          "es-ES",
+          "Termina el juego. Rebota en el resorte"
+        ]
+      ]
+    }
+  ],
+  "calls": [
+    [
+      0,
+      "es-ES",
+      "Toma tinta para escribir"
+    ],
+    [
+      1,
+      "es-ES",
+      "El precio es cinco. Usa el imán"
+    ],
+    [
+      2,
+      "es-ES",
+      "Elige el billete barato"
+    ],
+    [
+      3,
+      "es-ES",
+      "Para subir usa la escalera"
+    ],
+    [
+      4,
+      "es-ES",
+      "Recoge la tela"
+    ],
+    [
+      5,
+      "es-ES",
+      "Sobre tu cabeza hay un globo. Libéralo"
+    ],
+    [
+      6,
+      "es-ES",
+      "Elige el zapato reforzado"
+    ],
+    [
+      7,
+      "es-ES",
+      "Para entrar abre la puerta"
+    ],
+    [
+      8,
+      "es-ES",
+      "De estas cadenas sube por la derecha"
+    ],
+    [
+      9,
+      "es-ES",
+      "Me levanto al amanecer. Elige el sol"
+    ],
+    [
+      10,
+      "es-ES",
+      "Para escuchar salta bajo la campana"
+    ],
+    [
+      11,
+      "es-ES",
+      "Me acuesto bajo el pino. Espera"
+    ],
+    [
+      12,
+      "es-ES",
+      "Pasa siempre en verde"
+    ],
+    [
+      13,
+      "es-ES",
+      "Recoge trigo para vender"
+    ],
+    [
+      14,
+      "es-ES",
+      "Le duele la boca. Toma el vendaje"
+    ],
+    [
+      15,
+      "es-ES",
+      "Para usar el carro acciona el freno"
+    ],
+    [
+      16,
+      "es-ES",
+      "Cúralo hasta que esté sano"
+    ],
+    [
+      17,
+      "es-ES",
+      "Lleva pan al leproso"
+    ],
+    [
+      18,
+      "es-ES",
+      "Ilumina la pregunta. Toma la luciérnaga"
+    ],
+    [
+      19,
+      "es-ES",
+      "Salta dos veces con tu tía"
+    ],
+    [
+      20,
+      "es-ES",
+      "Espera a tu amigo"
+    ],
+    [
+      21,
+      "es-ES",
+      "¡Qué buena idea! Enciende el farol"
+    ],
+    [
+      22,
+      "es-ES",
+      "Nuestra cesta lleva manzanas. Toma una"
+    ],
+    [
+      23,
+      "es-ES",
+      "Sé amable. Libera al viajero"
+    ],
+    [
+      24,
+      "es-ES",
+      "Termina el juego. Rebota en el resorte"
+    ]
+  ],
+  "done": true,
+  "awarded": 25,
+  "shots": 221
+}

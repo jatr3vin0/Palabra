@@ -1,0 +1,95 @@
+{
+  "game": 4,
+  "build": "166e8503a9febf2bb828219456a089b12fcb5428a313a99e460afcf641b995e5",
+  "errors": [],
+  "damage": {
+    "before": {
+      "lives": 3,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 2,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1,
+      "done": false,
+      "scene": {
+        "time": 3.433333333333324,
+        "x": 4,
+        "y": 0,
+        "tip": "Toma el plato de sopa · Acción"
+      }
+    },
+    "actions": 412
+  },
+  "recovery": {
+    "before": {
+      "lives": 2,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1
+    },
+    "after": {
+      "lives": 2,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1,
+      "done": false,
+      "scene": {
+        "time": 3.633333333333323,
+        "x": 4,
+        "y": 0,
+        "tip": "Toma el plato de sopa · Acción"
+      }
+    },
+    "actions": 24
+  },
+  "armor": {
+    "before": {
+      "lives": 7,
+      "shield": 1,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 7,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0,
+      "done": false,
+      "scene": {
+        "time": 3.433333333333324,
+        "x": 0.1,
+        "y": 0,
+        "tip": "Toma el plato de sopa · Acción"
+      }
+    },
+    "actions": 412
+  },
+  "gameOver": {
+    "before": {
+      "lives": 1,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 0,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1,
+      "done": true,
+      "scene": {
+        "time": 3.433333333333324,
+        "x": 0.1,
+        "y": 0,
+        "tip": "Toma el plato de sopa · Acción"
+      }
+    },
+    "actions": 412
+  },
+  "restart": true,
+  "passed": true
+}

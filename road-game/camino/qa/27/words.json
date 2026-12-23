@@ -1,0 +1,546 @@
+[
+  {
+    "word": "aire",
+    "prompt": "Busca aire fresco. Salta en la corriente y aterriza en la vía alta.",
+    "correction": "El humo no es aire limpio.",
+    "actions": [
+      {
+        "art": "gust",
+        "move": "jump",
+        "recovery": "aire · Derecha →"
+      },
+      {
+        "art": "rail",
+        "move": "touch",
+        "recovery": "aire · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "fire"
+    ]
+  },
+  {
+    "word": "compartir",
+    "prompt": "Para compartir el pan frena en el puesto y reparte dos raciones.",
+    "correction": "Busca la panadería.",
+    "actions": [
+      {
+        "art": "bread",
+        "move": "press",
+        "recovery": "compartir · ← Izquierda"
+      },
+      {
+        "art": "child",
+        "move": "deliver",
+        "recovery": "compartir · ← Izquierda"
+      },
+      {
+        "art": "guard",
+        "move": "deliver",
+        "recovery": "compartir · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "pot"
+    ]
+  },
+  {
+    "word": "el desayuno",
+    "prompt": "El desayuno te da fuerzas. Come un huevo y rompe las dos cajas.",
+    "correction": "El cascarón vacío no alimenta.",
+    "actions": [
+      {
+        "art": "egg",
+        "move": "press",
+        "recovery": "el desayuno · Derecha →"
+      },
+      {
+        "art": "crate",
+        "move": "smash",
+        "recovery": "el desayuno · ← Izquierda"
+      },
+      {
+        "art": "stack",
+        "move": "smash",
+        "recovery": "el desayuno · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "shell"
+    ]
+  },
+  {
+    "word": "la cuenta",
+    "prompt": "Paga la cuenta del viaje. Recoge cinco monedas con el imán y frena junto a la caja.",
+    "correction": "La cuenta es de cinco.",
+    "actions": [
+      {
+        "art": "magnet",
+        "move": "press",
+        "recovery": "la cuenta · ← Izquierda"
+      },
+      {
+        "art": "coin",
+        "move": "touch",
+        "recovery": "la cuenta · ← Izquierda"
+      },
+      {
+        "art": "#5",
+        "move": "press",
+        "recovery": "la cuenta · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "#2"
+    ]
+  },
+  {
+    "word": "hermoso",
+    "prompt": "El hermoso cristal azul te protege. Cruza las espinas del túnel.",
+    "correction": "Toma el cristal azul.",
+    "actions": [
+      {
+        "art": "crystal",
+        "move": "press",
+        "recovery": "hermoso · Derecha →"
+      },
+      {
+        "art": "thorn",
+        "move": "shield",
+        "recovery": "hermoso · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "rock"
+    ]
+  },
+  {
+    "word": "tranquilo",
+    "prompt": "Mantén el carro tranquilo en el desvío. Frena y espera al ocaso.",
+    "correction": "Usa el banco apartado.",
+    "actions": [
+      {
+        "art": "chair",
+        "move": "press",
+        "recovery": "tranquilo · ← Izquierda"
+      },
+      {
+        "art": "sunset",
+        "move": "touch",
+        "recovery": "tranquilo · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "engine"
+    ]
+  },
+  {
+    "word": "tonto",
+    "prompt": "No seas tonto. Escapa del carro suelto y salta el cargamento.",
+    "correction": "Salta al ver las cajas.",
+    "actions": [
+      {
+        "art": "wagon",
+        "move": "touch",
+        "recovery": "tonto · Derecha →"
+      },
+      {
+        "art": "crate",
+        "move": "jump",
+        "recovery": "tonto · ← Izquierda"
+      },
+      {
+        "art": "flag",
+        "move": "touch",
+        "recovery": "tonto · ← Izquierda"
+      }
+    ],
+    "alternatives": []
+  },
+  {
+    "word": "la bondad",
+    "prompt": "Demuestra la bondad compartiendo pan con dos mineros.",
+    "correction": "Elige la hogaza redonda.",
+    "actions": [
+      {
+        "art": "bread",
+        "move": "press",
+        "recovery": "la bondad · ← Izquierda"
+      },
+      {
+        "art": "helm",
+        "move": "deliver",
+        "recovery": "la bondad · ← Izquierda"
+      },
+      {
+        "art": "neighbor",
+        "move": "deliver",
+        "recovery": "la bondad · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "rock"
+    ]
+  },
+  {
+    "word": "débil",
+    "prompt": "El soporte débil se dobla. Hazte pequeño y pasa por debajo.",
+    "correction": "La manzana te haría grande.",
+    "actions": [
+      {
+        "art": "seed",
+        "move": "press",
+        "recovery": "débil · Derecha →"
+      },
+      {
+        "art": "branch",
+        "move": "small",
+        "recovery": "débil · ← Izquierda"
+      },
+      {
+        "art": "arch",
+        "move": "touch",
+        "recovery": "débil · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "apple"
+    ]
+  },
+  {
+    "word": "calor",
+    "prompt": "Lleva calor a la vía helada. Cruza la puerta del sol y derrite el hielo.",
+    "correction": "La luna enfría la vía.",
+    "actions": [
+      {
+        "art": "sunGate",
+        "move": "door",
+        "recovery": "calor · ← Izquierda"
+      },
+      {
+        "art": "ice",
+        "move": "press",
+        "recovery": "calor · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "moonGate"
+    ]
+  },
+  {
+    "word": "la sopa",
+    "prompt": "Baja del carro para tomar la sopa. Rompe el cajón bajo el puente.",
+    "correction": "El aceite no se come.",
+    "actions": [
+      {
+        "art": "soup",
+        "move": "press",
+        "recovery": "la sopa · Derecha →"
+      },
+      {
+        "art": "crate",
+        "move": "smash",
+        "recovery": "la sopa · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "oil"
+    ]
+  },
+  {
+    "word": "la ropa",
+    "prompt": "Elige la ropa de trabajo y pasa entre las chispas de la fragua.",
+    "correction": "El vestido es de fiesta.",
+    "actions": [
+      {
+        "art": "shirt",
+        "move": "press",
+        "recovery": "la ropa · ← Izquierda"
+      },
+      {
+        "art": "fire",
+        "move": "shield",
+        "recovery": "la ropa · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "dress"
+    ]
+  },
+  {
+    "word": "feliz",
+    "prompt": "Haz feliz al niño llevando su regalo a la clínica del puente alto.",
+    "correction": "Busca el paquete con lazo.",
+    "actions": [
+      {
+        "art": "gift",
+        "move": "press",
+        "recovery": "feliz · Derecha →"
+      },
+      {
+        "art": "boards",
+        "move": "jump",
+        "recovery": "feliz · ← Izquierda"
+      },
+      {
+        "art": "hospital",
+        "move": "deliver",
+        "recovery": "feliz · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "bag"
+    ]
+  },
+  {
+    "word": "gastar",
+    "prompt": "Vas a gastar dos monedas. Sube al carro barato y salta dos topes.",
+    "correction": "Cinco monedas es demasiado.",
+    "actions": [
+      {
+        "art": "#2",
+        "move": "press",
+        "recovery": "gastar · ← Izquierda"
+      },
+      {
+        "art": "rail",
+        "move": "jump",
+        "recovery": "gastar · ← Izquierda"
+      },
+      {
+        "art": "rail",
+        "move": "jump",
+        "recovery": "gastar · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "#5"
+    ]
+  },
+  {
+    "word": "la oferta",
+    "prompt": "Aprovecha la oferta del minero. Usa el imán para recoger cinco monedas de plata.",
+    "correction": "La pala no atrae monedas.",
+    "actions": [
+      {
+        "art": "magnet",
+        "move": "press",
+        "recovery": "la oferta · Derecha →"
+      },
+      {
+        "art": "coin",
+        "move": "touch",
+        "recovery": "la oferta · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "stick"
+    ]
+  },
+  {
+    "word": "el futuro",
+    "prompt": "Decide el futuro del viaje. Ve a la derecha para competir o al centro para pasear. Cruza en verde.",
+    "correction": "Espera en el semáforo.",
+    "actions": [
+      {
+        "art": "signal",
+        "move": "eitherRail",
+        "recovery": "el futuro · Derecha →"
+      },
+      {
+        "art": "gate",
+        "move": "touch",
+        "recovery": "el futuro · ← Izquierda"
+      }
+    ],
+    "alternatives": []
+  },
+  {
+    "word": "esperar",
+    "prompt": "Hay que esperar a que se ponga el sol. Frena junto al reloj.",
+    "correction": "Elige el reloj y no la campana.",
+    "actions": [
+      {
+        "art": "clock",
+        "move": "press",
+        "recovery": "esperar · ← Izquierda"
+      },
+      {
+        "art": "sunset",
+        "move": "touch",
+        "recovery": "esperar · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "bell"
+    ]
+  },
+  {
+    "word": "el enojo",
+    "prompt": "El enojo de la bestia la hace correr. Escapa y salta las cajas.",
+    "correction": "Salta al ver el cargamento.",
+    "actions": [
+      {
+        "art": "dragon",
+        "move": "touch",
+        "recovery": "el enojo · Derecha →"
+      },
+      {
+        "art": "stack",
+        "move": "jump",
+        "recovery": "el enojo · ← Izquierda"
+      },
+      {
+        "art": "lamp",
+        "move": "press",
+        "recovery": "el enojo · ← Izquierda"
+      }
+    ],
+    "alternatives": []
+  },
+  {
+    "word": "fácil",
+    "prompt": "La ruta fácil usa la rampa. Salta en el resorte para volar sobre el agua.",
+    "correction": "El tronco no da impulso.",
+    "actions": [
+      {
+        "art": "spring",
+        "move": "jump",
+        "recovery": "fácil · ← Izquierda"
+      },
+      {
+        "art": "pool",
+        "move": "touch",
+        "recovery": "fácil · ← Izquierda"
+      },
+      {
+        "art": "flag",
+        "move": "touch",
+        "recovery": "fácil · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "log"
+    ]
+  },
+  {
+    "word": "perdonar",
+    "prompt": "Aprende a perdonar. Da pan a tus dos rivales al bajar del carro.",
+    "correction": "Elige el pan para los dos.",
+    "actions": [
+      {
+        "art": "bread",
+        "move": "press",
+        "recovery": "perdonar · Derecha →"
+      },
+      {
+        "art": "guard",
+        "move": "deliver",
+        "recovery": "perdonar · ← Izquierda"
+      },
+      {
+        "art": "neighbor",
+        "move": "deliver",
+        "recovery": "perdonar · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "gift"
+    ]
+  },
+  {
+    "word": "creer",
+    "prompt": "Vuelve a creer. Toma la luz y cruza las espinas hacia el ascensor.",
+    "correction": "La lámpara apagada no protege.",
+    "actions": [
+      {
+        "art": "lamp",
+        "move": "press",
+        "recovery": "creer · ← Izquierda"
+      },
+      {
+        "art": "thorn",
+        "move": "shield",
+        "recovery": "creer · ← Izquierda"
+      },
+      {
+        "art": "lift",
+        "move": "press",
+        "recovery": "creer · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "darkLamp"
+    ]
+  },
+  {
+    "word": "largo",
+    "prompt": "Sigue el paso largo por las tres piedras del camino de salida.",
+    "correction": "Evita el tronco de la izquierda.",
+    "actions": [
+      {
+        "art": "stone",
+        "move": "jump",
+        "recovery": "largo · Derecha →"
+      },
+      {
+        "art": "rock",
+        "move": "jump",
+        "recovery": "largo · ← Izquierda"
+      },
+      {
+        "art": "stone",
+        "move": "jump",
+        "recovery": "largo · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "log"
+    ]
+  },
+  {
+    "word": "seguramente",
+    "prompt": "Seguramente el minero espera noticias. Entrega la carta a la paloma blanca.",
+    "correction": "El cuervo regresa al túnel.",
+    "actions": [
+      {
+        "art": "mail",
+        "move": "press",
+        "recovery": "seguramente · ← Izquierda"
+      },
+      {
+        "art": "dove",
+        "move": "deliver",
+        "recovery": "seguramente · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "crow"
+    ]
+  },
+  {
+    "word": "además",
+    "prompt": "Además del farol busca una luciérnaga. Guíala hasta la lámpara de salida.",
+    "correction": "La abeja no da luz.",
+    "actions": [
+      {
+        "art": "firefly",
+        "move": "press",
+        "recovery": "además · Derecha →"
+      },
+      {
+        "art": "darkLamp",
+        "move": "press",
+        "recovery": "además · ← Izquierda"
+      },
+      {
+        "art": "gate",
+        "move": "touch",
+        "recovery": "además · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "bee"
+    ]
+  }
+]

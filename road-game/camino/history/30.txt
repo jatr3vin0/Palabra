@@ -1,0 +1,10 @@
+C|Detour crates cost distance immediately and impose a carrying penalty.
+C|The shortcut saves 22 meters through a wider obstacle while long-road water moves faster.
+P|Hazards appeared with their words. Separated spoken warnings from visual entry.
+P|Mud lacked a contrasting stone lane. Added a narrow speed strip and edge cost.
+P|A high jump anywhere granted the wagon boost. It now requires roof overlap and has a driver call.
+P|The water pulse was invisible. Added sube and baja signs tied to the surge.
+P|Branch strikes closed the flood gap without slowing the player. Added a brief speed loss.
+P|The traveler lacked a rock and audible help call. Added both and verified the life reward.
+P|The lightning had no lane flash. Added a marked scorch lane and flash.
+P|The door animation could not reject late arrival. A final catch now retries the sprint, with a treasure drop and boost option.

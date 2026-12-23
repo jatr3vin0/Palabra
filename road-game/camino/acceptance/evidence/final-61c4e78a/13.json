@@ -1,0 +1,293 @@
+{
+  "build": "61c4e78a05fa5c899d5b99c7a801a445558377ae11858f0f748011fb2533bd0a",
+  "demoHash": "f7112d60ce67078b4b46b678d3abaced2b74dc710fb487a2444d617f8988102e",
+  "game": 13,
+  "renderer": "Canvas fallback",
+  "touch": {
+    "passed": true,
+    "start": {
+      "active": true,
+      "bonus": false,
+      "n": 0,
+      "x": 2,
+      "y": 0,
+      "v": 0,
+      "t": 0.7416666666666665,
+      "dir": 1,
+      "task": "niña"
+    },
+    "movement": {
+      "active": true,
+      "bonus": false,
+      "n": 0,
+      "x": 2.4295833333333334,
+      "y": 0,
+      "v": 0,
+      "t": 0.9833333333333323,
+      "dir": 1,
+      "task": "niña"
+    },
+    "paused": "EL CAMINO　 /　 LA HUIDA\nPaused · Pausa\n★ 0/5 · +6 monedas por misión · 3 = escudo · 5 = +20\nPalabras +10 · 0 pts · 0/25\nSeguir · niña\n\nMantén un lado para moverte y toca para saltar. Usa Acción para interactuar o bajar.\n\nBeginner\nOriginal pace\nHow to play\n\nMantén el lado izquierdo o derecho para moverte. Toca para saltar, incluso con otro dedo. Usa Acción para interactuar.\n\nLa primera pendiente\n\nPistas 8 · Escudo 5 · Rescates 3 · Monedas ×2\nMapa · La Cruz y la Colina\nElegir entre los 40 caminos\nVolver al farolResume · Seguir",
+    "armor": {
+      "lives": 7,
+      "hints": 8,
+      "shield": 5,
+      "revive": 3,
+      "enemySlow": 0.7,
+      "coinBonus": 2
+    },
+    "speech": [
+      {
+        "text": "Salta dos veces con la niña",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Salta dos veces con la niña",
+        "language": "es-ES",
+        "volume": 1
+      }
+    ],
+    "input": [
+      {
+        "type": "pointerdown",
+        "id": 2,
+        "target": "fullMode"
+      },
+      {
+        "type": "pointerup",
+        "id": 2,
+        "target": "fullMode"
+      },
+      {
+        "type": "pointerdown",
+        "id": 3,
+        "target": "start"
+      },
+      {
+        "type": "pointerup",
+        "id": 3,
+        "target": "start"
+      },
+      {
+        "type": "pointerdown",
+        "id": 4,
+        "target": "skipHelp"
+      },
+      {
+        "type": "pointerup",
+        "id": 4,
+        "target": "skipHelp"
+      },
+      {
+        "type": "pointerdown",
+        "id": 5,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 5,
+        "target": ""
+      },
+      {
+        "type": "pointerdown",
+        "id": 6,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 6,
+        "target": ""
+      },
+      {
+        "type": "pointerdown",
+        "id": 7,
+        "target": "jumpKey"
+      },
+      {
+        "type": "pointerup",
+        "id": 7,
+        "target": "jumpKey"
+      },
+      {
+        "type": "pointerdown",
+        "id": 8,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 8,
+        "target": ""
+      }
+    ],
+    "errors": []
+  },
+  "playback": {
+    "passed": true,
+    "terminal": {
+      "done": true,
+      "lives": 11,
+      "words": 25,
+      "total": 25,
+      "coins": 271,
+      "settled": 268,
+      "reportLog": [
+        "391 · espera · Acierto",
+        "391 · espera · Escuchado",
+        "387 · dobla · Acierto",
+        "387 · dobla · Escuchado",
+        "379 · reír · Acierto",
+        "379 · reír · Escuchado",
+        "371 · mercado · Acierto",
+        "371 · mercado · Escuchado",
+        "367 · bailar · Acierto",
+        "367 · bailar · Escuchado",
+        "355 · nuestro · Acierto",
+        "355 · nuestro · Escuchado",
+        "351 · tiene · Acierto",
+        "351 · tiene · Escuchado",
+        "347 · comer · Acierto",
+        "347 · comer · Escuchado",
+        "343 · por qué · Acierto",
+        "343 · por qué · Escuchado",
+        "339 · nunca · Acierto",
+        "339 · nunca · Escuchado",
+        "383 · voy · Acierto",
+        "383 · voy · Escuchado",
+        "331 · escribe · Acierto",
+        "331 · escribe · Escuchado",
+        "323 · perdición · Acierto",
+        "323 · perdición · Escuchado",
+        "319 · abre · Acierto",
+        "319 · abre · Escuchado",
+        "303 · muy · Acierto",
+        "303 · muy · Escuchado",
+        "375 · recto · Acierto",
+        "375 · recto · Escuchado",
+        "299 · jugamos · Acierto",
+        "299 · jugamos · Escuchado",
+        "363 · detrás · Acierto",
+        "363 · detrás · Escuchado",
+        "327 · come · Acierto",
+        "327 · come · Escuchado",
+        "359 · debajo · Acierto",
+        "359 · debajo · Escuchado",
+        "311 · grande · Acierto",
+        "311 · grande · Escuchado",
+        "335 · obedece · Acierto",
+        "335 · obedece · Escuchado",
+        "307 · como · Acierto",
+        "307 · como · Escuchado",
+        "315 · aquí · Acierto",
+        "315 · aquí · Escuchado",
+        "295 · niña · Acierto",
+        "295 · niña · Escuchado"
+      ],
+      "stageEntered": true,
+      "stageExited": true
+    },
+    "errors": [],
+    "correct": [
+      "espera",
+      "dobla",
+      "reír",
+      "mercado",
+      "bailar",
+      "nuestro",
+      "tiene",
+      "comer",
+      "por qué",
+      "nunca",
+      "voy",
+      "escribe",
+      "perdición",
+      "abre",
+      "muy",
+      "recto",
+      "jugamos",
+      "detrás",
+      "come",
+      "debajo",
+      "grande",
+      "obedece",
+      "como",
+      "aquí",
+      "niña"
+    ],
+    "heard": [
+      "espera",
+      "dobla",
+      "reír",
+      "mercado",
+      "bailar",
+      "nuestro",
+      "tiene",
+      "comer",
+      "por qué",
+      "nunca",
+      "voy",
+      "escribe",
+      "perdición",
+      "abre",
+      "muy",
+      "recto",
+      "jugamos",
+      "detrás",
+      "come",
+      "debajo",
+      "grande",
+      "obedece",
+      "como",
+      "aquí",
+      "niña"
+    ],
+    "speech": [
+      {
+        "text": "Derecha  · Sube · Salta dos veces con la niña",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Baja · Obedece al guía. Espera",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Baja · Entra por detrás · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Baja · Abre con la llave de flecha · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Voy por la cadena · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Baja · Lleva pan para comer · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Sube · Para bailar salta al tambor",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Baja · Dobla junto al letrero",
+        "language": "es-ES",
+        "volume": 1
+      }
+    ],
+    "runnerCorrection": "The original snapshot put the number of available coins in the vocabulary total field. The recorded word receipts were checked against the actual course vocabulary separately."
+  }
+}

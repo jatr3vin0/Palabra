@@ -1,0 +1,299 @@
+{
+  "build": "61c4e78a05fa5c899d5b99c7a801a445558377ae11858f0f748011fb2533bd0a",
+  "demoHash": "f7112d60ce67078b4b46b678d3abaced2b74dc710fb487a2444d617f8988102e",
+  "game": 38,
+  "renderer": "Canvas fallback",
+  "touch": {
+    "passed": true,
+    "start": {
+      "active": true,
+      "bonus": false,
+      "n": 0,
+      "x": 0,
+      "y": 0,
+      "z": 2.9680000000000026,
+      "v": 0,
+      "t": 0.7999999999999996,
+      "task": "la paradoja"
+    },
+    "movement": {
+      "active": true,
+      "bonus": false,
+      "n": 0,
+      "x": 0.16041666666666665,
+      "y": 0,
+      "z": 4.575666666666663,
+      "v": 0,
+      "t": 1.2333333333333314,
+      "task": "la paradoja"
+    },
+    "paused": "EL CAMINO　 /　 LA HUIDA\nPaused · Pausa\n★ 0/5 · +6 monedas por misión · 3 = escudo · 5 = +20\nPalabras +10 · 2 pts · 0/24\nSeguir · la paradoja\n\nArrastra para girar, toca para saltar y desliza hacia abajo para actuar. Toca la palabra para volver a escucharla.\n\nBeginner\nOriginal pace\nHow to play\n\nArrastra para girar o mantén un lado. Toca para saltar. Desliza hacia abajo para frenar o usa Acción.\n\nLa primera flor\n\nSin casco\nCasco 1\nCasco 2\nCasco 3\nCasco 4\nCasco 5\nCasco 6\nCasco 7\nCasco 8\nPistas 8 · Escudo 5 · Rescates 3 · Monedas ×2\nMapa · La Última Jornada\nElegir entre los 40 caminos\nResume · Seguir",
+    "armor": {
+      "lives": 7,
+      "hints": 8,
+      "shield": 5,
+      "revive": 3,
+      "enemySlow": 0.7,
+      "coinBonus": 2
+    },
+    "speech": [
+      {
+        "text": "La paradoja está en la hoja sellada · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "La paradoja está en la hoja sellada · Acción",
+        "language": "es-ES",
+        "volume": 1
+      }
+    ],
+    "input": [
+      {
+        "type": "pointerdown",
+        "id": 2,
+        "target": "fullMode"
+      },
+      {
+        "type": "pointerup",
+        "id": 2,
+        "target": "fullMode"
+      },
+      {
+        "type": "pointerdown",
+        "id": 3,
+        "target": "start"
+      },
+      {
+        "type": "pointerup",
+        "id": 3,
+        "target": "start"
+      },
+      {
+        "type": "pointerdown",
+        "id": 4,
+        "target": "skipHelp"
+      },
+      {
+        "type": "pointerup",
+        "id": 4,
+        "target": "skipHelp"
+      },
+      {
+        "type": "pointerdown",
+        "id": 5,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 5,
+        "target": ""
+      },
+      {
+        "type": "pointerdown",
+        "id": 6,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 6,
+        "target": ""
+      },
+      {
+        "type": "pointerdown",
+        "id": 7,
+        "target": "jumpKey"
+      },
+      {
+        "type": "pointerup",
+        "id": 7,
+        "target": "jumpKey"
+      },
+      {
+        "type": "pointerdown",
+        "id": 8,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 8,
+        "target": ""
+      }
+    ],
+    "errors": []
+  },
+  "playback": {
+    "passed": true,
+    "terminal": {
+      "done": true,
+      "lives": 6,
+      "words": 24,
+      "total": 24,
+      "coins": 153,
+      "settled": 153,
+      "reportLog": [
+        "976 · mono · Acierto",
+        "976 · mono · Escuchado",
+        "972 · revista · Acierto",
+        "972 · revista · Escuchado",
+        "968 · lista · Acierto",
+        "968 · lista · Escuchado",
+        "964 · la codicia · Acierto",
+        "964 · la codicia · Escuchado",
+        "960 · el sosiego · Acierto",
+        "960 · el sosiego · Escuchado",
+        "956 · la rectitud · Acierto",
+        "956 · la rectitud · Escuchado",
+        "952 · la soberbia · Acierto",
+        "952 · la soberbia · Escuchado",
+        "948 · la sensatez · Acierto",
+        "948 · la sensatez · Escuchado",
+        "944 · pregonar · Acierto",
+        "944 · pregonar · Escuchado",
+        "940 · cavilar · Acierto",
+        "940 · cavilar · Escuchado",
+        "932 · enaltecer · Acierto",
+        "932 · enaltecer · Escuchado",
+        "928 · ponderar · Acierto",
+        "928 · ponderar · Escuchado",
+        "912 · el abismo · Acierto",
+        "912 · el abismo · Escuchado",
+        "936 · desistir · Acierto",
+        "936 · desistir · Escuchado",
+        "924 · matizar · Acierto",
+        "924 · matizar · Escuchado",
+        "920 · la profecía · Acierto",
+        "920 · la profecía · Escuchado",
+        "916 · el cántico · Acierto",
+        "916 · el cántico · Escuchado",
+        "908 · el sendero · Acierto",
+        "908 · el sendero · Escuchado",
+        "904 · a solas · Acierto",
+        "904 · a solas · Escuchado",
+        "900 · en vano · Acierto",
+        "900 · en vano · Escuchado",
+        "892 · la perseverancia · Acierto",
+        "892 · la perseverancia · Escuchado",
+        "888 · el vicio · Acierto",
+        "888 · el vicio · Escuchado",
+        "896 · de repente · Acierto",
+        "896 · de repente · Escuchado",
+        "884 · la paradoja · Acierto",
+        "884 · la paradoja · Escuchado"
+      ],
+      "stageEntered": true,
+      "stageExited": true
+    },
+    "errors": [],
+    "correct": [
+      "mono",
+      "revista",
+      "lista",
+      "la codicia",
+      "el sosiego",
+      "la rectitud",
+      "la soberbia",
+      "la sensatez",
+      "pregonar",
+      "cavilar",
+      "enaltecer",
+      "ponderar",
+      "el abismo",
+      "desistir",
+      "matizar",
+      "la profecía",
+      "el cántico",
+      "el sendero",
+      "a solas",
+      "en vano",
+      "la perseverancia",
+      "el vicio",
+      "de repente",
+      "la paradoja"
+    ],
+    "heard": [
+      "mono",
+      "revista",
+      "lista",
+      "la codicia",
+      "el sosiego",
+      "la rectitud",
+      "la soberbia",
+      "la sensatez",
+      "pregonar",
+      "cavilar",
+      "enaltecer",
+      "ponderar",
+      "el abismo",
+      "desistir",
+      "matizar",
+      "la profecía",
+      "el cántico",
+      "el sendero",
+      "a solas",
+      "en vano",
+      "la perseverancia",
+      "el vicio",
+      "de repente",
+      "la paradoja"
+    ],
+    "speech": [
+      {
+        "text": "Derecha  · La paradoja está en la hoja sellada · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · De repente suena la campana. Salta",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Recto · No empujes en vano. Estatua · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Sigue el sendero. Salta a la piedra",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Ilumina la profecía. Luciérnaga · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Sin desistir espera el verde",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Recto · Para ponderar la carga empuja la caja · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Para pregonar salta a la campana",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Huye de la soberbia del gigante",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · La codicia atrae monedas. Imán · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Toma la revista · Acción",
+        "language": "es-ES",
+        "volume": 1
+      }
+    ],
+    "runnerCorrection": "The original snapshot put the number of available coins in the vocabulary total field. The recorded word receipts were checked against the actual course vocabulary separately."
+  }
+}

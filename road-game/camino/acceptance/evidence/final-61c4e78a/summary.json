@@ -1,0 +1,408 @@
+{
+  "build": "61c4e78a05fa5c899d5b99c7a801a445558377ae11858f0f748011fb2533bd0a",
+  "demoHash": "f7112d60ce67078b4b46b678d3abaced2b74dc710fb487a2444d617f8988102e",
+  "totals": {
+    "games": 40,
+    "touch": 25,
+    "playback": 17,
+    "passed": 17,
+    "words": 417
+  },
+  "summary": [
+    {
+      "game": 1,
+      "name": "El Campo del Evangelista",
+      "words": 25,
+      "touch": true,
+      "playback": false,
+      "file": "01.json",
+      "error": "page.waitForFunction: Timeout 460000ms exceeded.",
+      "passed": false
+    },
+    {
+      "game": 2,
+      "name": "El Pantano del Desánimo",
+      "words": 25,
+      "touch": true,
+      "playback": true,
+      "file": "02.json",
+      "coins": 164,
+      "wordInteractions": 25,
+      "passed": true
+    },
+    {
+      "game": 3,
+      "name": "La Aldea de la Moralidad",
+      "words": 24,
+      "touch": true,
+      "playback": true,
+      "file": "03.json",
+      "coins": 224,
+      "wordInteractions": 24,
+      "passed": true
+    },
+    {
+      "game": 4,
+      "name": "El Monte Sinaí",
+      "words": 24,
+      "touch": true,
+      "playback": true,
+      "file": "04.json",
+      "coins": 292,
+      "wordInteractions": 24,
+      "passed": true
+    },
+    {
+      "game": 5,
+      "name": "La Puerta Estrecha",
+      "words": 25,
+      "touch": true,
+      "playback": true,
+      "file": "05.json",
+      "coins": 168,
+      "wordInteractions": 25,
+      "passed": true
+    },
+    {
+      "game": 6,
+      "name": "La Casa del Intérprete",
+      "words": 25,
+      "touch": true,
+      "playback": true,
+      "file": "06.json",
+      "coins": 162,
+      "wordInteractions": 25,
+      "passed": true
+    },
+    {
+      "game": 7,
+      "name": "La Sala del Polvo",
+      "words": 24,
+      "touch": true,
+      "playback": true,
+      "file": "07.json",
+      "coins": 231,
+      "wordInteractions": 24,
+      "passed": true
+    },
+    {
+      "game": 8,
+      "name": "El Cuarto de Pasión y Paciencia",
+      "words": 24,
+      "touch": true,
+      "playback": true,
+      "file": "08.json",
+      "coins": 194,
+      "wordInteractions": 24,
+      "passed": true
+    },
+    {
+      "game": 9,
+      "name": "El Fuego tras el Muro",
+      "words": 25,
+      "touch": true,
+      "playback": true,
+      "file": "09.json",
+      "coins": 244,
+      "wordInteractions": 25,
+      "passed": true
+    },
+    {
+      "game": 10,
+      "name": "El Baño del Jardín",
+      "words": 25,
+      "touch": true,
+      "playback": true,
+      "file": "10.json",
+      "coins": 208,
+      "wordInteractions": 25,
+      "passed": true
+    },
+    {
+      "game": 11,
+      "name": "El Cuarto del Hombre del Rastrillo",
+      "words": 24,
+      "touch": true,
+      "playback": true,
+      "file": "11.json",
+      "coins": 272,
+      "wordInteractions": 24,
+      "passed": true
+    },
+    {
+      "game": 12,
+      "name": "El Camino del Muro de la Salvación",
+      "words": 24,
+      "touch": true,
+      "playback": true,
+      "file": "12.json",
+      "coins": 181,
+      "wordInteractions": 24,
+      "passed": true
+    },
+    {
+      "game": 13,
+      "name": "La Cruz",
+      "words": 25,
+      "touch": true,
+      "playback": true,
+      "file": "13.json",
+      "coins": 268,
+      "wordInteractions": 25,
+      "passed": true
+    },
+    {
+      "game": 14,
+      "name": "La Hondonada de los Tres Durmientes",
+      "words": 25,
+      "touch": true,
+      "playback": true,
+      "file": "14.json",
+      "coins": 250,
+      "wordInteractions": 25,
+      "passed": true
+    },
+    {
+      "game": 15,
+      "name": "La Colina Dificultad",
+      "words": 24,
+      "touch": true,
+      "playback": true,
+      "file": "15.json",
+      "coins": 282,
+      "wordInteractions": 24,
+      "passed": true
+    },
+    {
+      "game": 16,
+      "name": "El Cenador de la Colina",
+      "words": 24,
+      "touch": true,
+      "playback": false,
+      "file": "16.json",
+      "passed": false
+    },
+    {
+      "game": 17,
+      "name": "El Paso del Gigante Maul",
+      "words": 25,
+      "touch": true,
+      "playback": true,
+      "file": "17.json",
+      "coins": 331,
+      "wordInteractions": 25,
+      "passed": true
+    },
+    {
+      "game": 18,
+      "name": "El Paso de los Leones Encadenados",
+      "words": 25,
+      "touch": true,
+      "playback": true,
+      "file": "18.json",
+      "coins": 143,
+      "wordInteractions": 25,
+      "passed": true
+    },
+    {
+      "game": 19,
+      "name": "El Palacio Hermoso",
+      "words": 24,
+      "touch": true,
+      "playback": true,
+      "file": "19.json",
+      "coins": 245,
+      "wordInteractions": 24,
+      "passed": true
+    },
+    {
+      "game": 20,
+      "name": "El Valle de la Humillación",
+      "words": 24,
+      "touch": true,
+      "playback": false,
+      "file": "20.json",
+      "passed": false
+    },
+    {
+      "game": 21,
+      "name": "El Valle de Sombra de Muerte",
+      "words": 25,
+      "touch": true,
+      "playback": false,
+      "file": "21.json",
+      "passed": false
+    },
+    {
+      "game": 22,
+      "name": "La Cueva a la Salida del Valle",
+      "words": 25,
+      "touch": true,
+      "playback": false,
+      "file": "22.json",
+      "passed": false
+    },
+    {
+      "game": 23,
+      "name": "La Posada de Gayo",
+      "words": 24,
+      "touch": true,
+      "playback": false,
+      "file": "23.json",
+      "passed": false
+    },
+    {
+      "game": 24,
+      "name": "La Feria de la Vanidad",
+      "words": 24,
+      "touch": true,
+      "playback": false,
+      "file": "24.json",
+      "passed": false
+    },
+    {
+      "game": 25,
+      "name": "El Tribunal de la Feria",
+      "words": 25,
+      "touch": true,
+      "playback": false,
+      "file": "25.json",
+      "passed": false
+    },
+    {
+      "game": 26,
+      "name": "La Casa de Mnasón",
+      "words": 25,
+      "touch": false,
+      "playback": false,
+      "file": null,
+      "passed": false
+    },
+    {
+      "game": 27,
+      "name": "La Mina de Plata de Demas",
+      "words": 24,
+      "touch": false,
+      "playback": false,
+      "file": null,
+      "passed": false
+    },
+    {
+      "game": 28,
+      "name": "El Pilar de Sal",
+      "words": 24,
+      "touch": false,
+      "playback": false,
+      "file": null,
+      "passed": false
+    },
+    {
+      "game": 29,
+      "name": "El Río de Dios",
+      "words": 25,
+      "touch": false,
+      "playback": false,
+      "file": null,
+      "passed": false
+    },
+    {
+      "game": 30,
+      "name": "El Prado del Atajo",
+      "words": 25,
+      "touch": false,
+      "playback": false,
+      "file": null,
+      "passed": false
+    },
+    {
+      "game": 31,
+      "name": "El Castillo de la Desesperación",
+      "words": 24,
+      "touch": false,
+      "playback": false,
+      "file": null,
+      "passed": false
+    },
+    {
+      "game": 32,
+      "name": "Los Montes Deleitables",
+      "words": 24,
+      "touch": false,
+      "playback": false,
+      "file": null,
+      "passed": false
+    },
+    {
+      "game": 33,
+      "name": "El Precipicio del Error",
+      "words": 25,
+      "touch": false,
+      "playback": false,
+      "file": null,
+      "passed": false
+    },
+    {
+      "game": 34,
+      "name": "Las Tumbas del Monte Cautela",
+      "words": 25,
+      "touch": false,
+      "playback": false,
+      "file": null,
+      "passed": false
+    },
+    {
+      "game": 35,
+      "name": "La Encrucijada del Adulador",
+      "words": 24,
+      "touch": false,
+      "playback": false,
+      "file": null,
+      "passed": false
+    },
+    {
+      "game": 36,
+      "name": "La Tierra Encantada",
+      "words": 24,
+      "touch": false,
+      "playback": false,
+      "file": null,
+      "passed": false
+    },
+    {
+      "game": 37,
+      "name": "El Cenador del Perezoso",
+      "words": 24,
+      "touch": false,
+      "playback": false,
+      "file": null,
+      "passed": false
+    },
+    {
+      "game": 38,
+      "name": "Los Jardines de Beulah",
+      "words": 24,
+      "touch": false,
+      "playback": false,
+      "file": null,
+      "passed": false
+    },
+    {
+      "game": 39,
+      "name": "El Río de la Muerte",
+      "words": 23,
+      "touch": false,
+      "playback": false,
+      "file": null,
+      "passed": false
+    },
+    {
+      "game": 40,
+      "name": "La Ciudad Celestial",
+      "words": 23,
+      "touch": false,
+      "playback": false,
+      "file": null,
+      "passed": false
+    }
+  ]
+}

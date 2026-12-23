@@ -1,0 +1,202 @@
+[
+  {
+    "target": "vamos",
+    "text": "Vamos. Guía al niño",
+    "lang": "es-ES",
+    "request": 1797562024858,
+    "start": 1797562024941,
+    "end": 1797562027095
+  },
+  {
+    "target": "calle",
+    "text": "Entra en la calle",
+    "lang": "es-ES",
+    "request": 1797562027496,
+    "start": 1797562027558,
+    "end": 1797562029092
+  },
+  {
+    "target": "delante",
+    "text": "Ponte delante de la carreta",
+    "lang": "es-ES",
+    "request": 1797562029491,
+    "start": 1797562029540,
+    "end": 1797562031688
+  },
+  {
+    "target": "bebo",
+    "text": "Bebo agua. Toma el vaso",
+    "lang": "es-ES",
+    "request": 1797562032092,
+    "start": 1797562032146,
+    "end": 1797562034535
+  },
+  {
+    "target": "joven",
+    "text": "Imita al joven con dos saltos",
+    "lang": "es-ES",
+    "request": 1797562034924,
+    "start": 1797562035005,
+    "end": 1797562037619
+  },
+  {
+    "target": "dentro",
+    "text": "Entra dentro. Toma la semilla",
+    "lang": "es-ES",
+    "request": 1797562038020,
+    "start": 1797562038108,
+    "end": 1797562040873
+  },
+  {
+    "target": "junto a",
+    "text": "Deja la cesta junto a la silla. Cruza",
+    "lang": "es-ES",
+    "request": 1797562041274,
+    "start": 1797562041326,
+    "end": 1797562044771
+  },
+  {
+    "target": "hacer",
+    "text": "Para hacer un nido toma una rama",
+    "lang": "es-ES",
+    "request": 1797562045174,
+    "start": 1797562045218,
+    "end": 1797562047669
+  },
+  {
+    "target": "ahora",
+    "text": "Toca ahora el reloj",
+    "lang": "es-ES",
+    "request": 1797562048068,
+    "start": 1797562048121,
+    "end": 1797562049900
+  },
+  {
+    "target": "toca",
+    "text": "Toca la campana de un salto",
+    "lang": "es-ES",
+    "request": 1797562050307,
+    "start": 1797562050361,
+    "end": 1797562052701
+  },
+  {
+    "target": "reina",
+    "text": "Toma la corona de la reina",
+    "lang": "es-ES",
+    "request": 1797562053227,
+    "start": 1797562053281,
+    "end": 1797562055261
+  },
+  {
+    "target": "derecha",
+    "text": "Lleva la caja a la derecha",
+    "lang": "es-ES",
+    "request": 1797562055672,
+    "start": 1797562055729,
+    "end": 1797562057760
+  },
+  {
+    "target": "bebe",
+    "text": "El viajero bebe leche. Ordeña",
+    "lang": "es-ES",
+    "request": 1797562058174,
+    "start": 1797562058237,
+    "end": 1797562061080
+  },
+  {
+    "target": "lee",
+    "text": "El guía lee. Toma el libro",
+    "lang": "es-ES",
+    "request": 1797562061521,
+    "start": 1797562061600,
+    "end": 1797562064123
+  },
+  {
+    "target": "esposa",
+    "text": "Toma el anillo de la esposa",
+    "lang": "es-ES",
+    "request": 1797562064531,
+    "start": 1797562064597,
+    "end": 1797562066678
+  },
+  {
+    "target": "tampoco",
+    "text": "No despiertes al segundo tampoco. Usa la máscara",
+    "lang": "es-ES",
+    "request": 1797562067081,
+    "start": 1797562067176,
+    "end": 1797562071436
+  },
+  {
+    "target": "porque",
+    "text": "Come porque tiene hambre. Toma la bellota",
+    "lang": "es-ES",
+    "request": 1797562071845,
+    "start": 1797562071965,
+    "end": 1797562075404
+  },
+  {
+    "target": "lámpara",
+    "text": "Enciende la lámpara",
+    "lang": "es-ES",
+    "request": 1797562075804,
+    "start": 1797562075883,
+    "end": 1797562077579
+  },
+  {
+    "target": "tienen",
+    "text": "Tienen una cesta vacía. Toma fruta",
+    "lang": "es-ES",
+    "request": 1797562077978,
+    "start": 1797562078056,
+    "end": 1797562081180
+  },
+  {
+    "target": "correr",
+    "text": "¡A correr! Huye del ratón",
+    "lang": "es-ES",
+    "request": 1797562081577,
+    "start": 1797562081655,
+    "end": 1797562084287
+  },
+  {
+    "target": "arriba",
+    "text": "Lanza el gancho arriba",
+    "lang": "es-ES",
+    "request": 1797562084702,
+    "start": 1797562084764,
+    "end": 1797562086672
+  },
+  {
+    "target": "camello",
+    "text": "Toma agua para el camello",
+    "lang": "es-ES",
+    "request": 1797562087072,
+    "start": 1797562087118,
+    "end": 1797562089286
+  },
+  {
+    "target": "caminar",
+    "text": "Toca el letrero para caminar",
+    "lang": "es-ES",
+    "request": 1797562089718,
+    "start": 1797562090113,
+    "end": 1797562092352
+  },
+  {
+    "target": "sigue",
+    "text": "Sigue a la mariposa",
+    "lang": "es-ES",
+    "request": 1797562092776,
+    "start": 1797562092854,
+    "end": 1797562094502
+  },
+  {
+    "target": "pesebre",
+    "text": "Recoge heno para el pesebre",
+    "lang": "es-ES",
+    "request": 1797562094918,
+    "start": 1797562094980,
+    "end": 1797562097172
+  }
+]

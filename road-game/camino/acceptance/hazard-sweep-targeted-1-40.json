@@ -1,0 +1,1254 @@
+[
+  {
+    "game": 1,
+    "name": "El Campo del Evangelista",
+    "build": "d51a4202f0747b5a3c9d7499e1c9f948a74938115a55ae6dd9e0dd3315ea17e8",
+    "rows": [
+      {
+        "callsite": "pilgrimage.ts:23 ← pilgrimage.ts:299 ← stages.ts:54",
+        "level": "challenge",
+        "fall": false,
+        "heart": 1,
+        "shield": 1,
+        "revive": 0,
+        "ended": 0
+      }
+    ]
+  },
+  {
+    "game": 2,
+    "name": "El Pantano del Desánimo",
+    "build": "d51a4202f0747b5a3c9d7499e1c9f948a74938115a55ae6dd9e0dd3315ea17e8",
+    "rows": [
+      {
+        "callsite": "pilgrimage.ts:23 ← pilgrimage.ts:145 ← pilgrimage.ts:196",
+        "level": "challenge",
+        "fall": false,
+        "heart": 1,
+        "shield": 1,
+        "revive": 0,
+        "ended": 0
+      }
+    ]
+  },
+  {
+    "game": 3,
+    "name": "La Aldea de la Moralidad",
+    "build": "d51a4202f0747b5a3c9d7499e1c9f948a74938115a55ae6dd9e0dd3315ea17e8",
+    "rows": [
+      {
+        "callsite": "village.ts:16 ← village.ts:130 ← stages.ts:54",
+        "level": "challenge",
+        "fall": false,
+        "heart": 1,
+        "shield": 3,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:74 ← side.ts:380",
+        "level": "path/3",
+        "fall": false,
+        "heart": 2,
+        "shield": 2,
+        "revive": 0,
+        "ended": 0
+      }
+    ]
+  },
+  {
+    "game": 4,
+    "name": "El Monte Sinaí",
+    "build": "d51a4202f0747b5a3c9d7499e1c9f948a74938115a55ae6dd9e0dd3315ea17e8",
+    "rows": [
+      {
+        "callsite": "sinai-ascent.ts:95 ← stages.ts:54",
+        "level": "challenge",
+        "fall": false,
+        "heart": 1,
+        "shield": 1,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:74 ← side.ts:340",
+        "level": "path/1",
+        "fall": false,
+        "heart": 6,
+        "shield": 5,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:74 ← side.ts:380",
+        "level": "path/3",
+        "fall": false,
+        "heart": 5,
+        "shield": 5,
+        "revive": 0,
+        "ended": 0
+      }
+    ]
+  },
+  {
+    "game": 5,
+    "name": "La Puerta Estrecha",
+    "build": "d51a4202f0747b5a3c9d7499e1c9f948a74938115a55ae6dd9e0dd3315ea17e8",
+    "rows": [
+      {
+        "callsite": "hedge.ts:12 ← hedge.ts:75 ← stages.ts:54",
+        "level": "challenge",
+        "fall": false,
+        "heart": 1,
+        "shield": 1,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "route.ts:75 ← route.ts:367",
+        "level": "path/1",
+        "fall": false,
+        "heart": 13,
+        "shield": 12,
+        "revive": 0,
+        "ended": 0
+      }
+    ]
+  },
+  {
+    "game": 6,
+    "name": "La Casa del Intérprete",
+    "build": "d51a4202f0747b5a3c9d7499e1c9f948a74938115a55ae6dd9e0dd3315ea17e8",
+    "rows": [
+      {
+        "callsite": "scene.ts:16 ← scene.ts:27 ← house-act.ts:38",
+        "level": "challenge",
+        "fall": false,
+        "heart": 1,
+        "shield": 1,
+        "revive": 0,
+        "ended": 0
+      }
+    ]
+  },
+  {
+    "game": 7,
+    "name": "La Sala del Polvo",
+    "build": "d51a4202f0747b5a3c9d7499e1c9f948a74938115a55ae6dd9e0dd3315ea17e8",
+    "rows": [
+      {
+        "callsite": "scene.ts:16 ← scene.ts:27 ← dust-act.ts:39",
+        "level": "challenge",
+        "fall": false,
+        "heart": 1,
+        "shield": 1,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:74 ← side.ts:380",
+        "level": "path/0",
+        "fall": false,
+        "heart": 3,
+        "shield": 3,
+        "revive": 0,
+        "ended": 0
+      }
+    ]
+  },
+  {
+    "game": 8,
+    "name": "El Cuarto de Pasión y Paciencia",
+    "build": "d51a4202f0747b5a3c9d7499e1c9f948a74938115a55ae6dd9e0dd3315ea17e8",
+    "rows": [
+      {
+        "callsite": "scene.ts:16 ← scene.ts:27 ← twins-act.ts:31",
+        "level": "challenge",
+        "fall": false,
+        "heart": 1,
+        "shield": 1,
+        "revive": 0,
+        "ended": 0
+      }
+    ]
+  },
+  {
+    "game": 9,
+    "name": "El Fuego tras el Muro",
+    "build": "d51a4202f0747b5a3c9d7499e1c9f948a74938115a55ae6dd9e0dd3315ea17e8",
+    "rows": [
+      {
+        "callsite": "scene.ts:16 ← scene.ts:27 ← forge-act.ts:23",
+        "level": "challenge",
+        "fall": false,
+        "heart": 1,
+        "shield": 1,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:67 ← side.ts:327",
+        "level": "path/1",
+        "fall": false,
+        "heart": 1,
+        "shield": 0,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:67 ← side.ts:327",
+        "level": "path/2",
+        "fall": false,
+        "heart": 2,
+        "shield": 0,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:67 ← side.ts:327",
+        "level": "path/3",
+        "fall": false,
+        "heart": 2,
+        "shield": 0,
+        "revive": 0,
+        "ended": 0
+      }
+    ]
+  },
+  {
+    "game": 10,
+    "name": "El Baño del Jardín",
+    "build": "d51a4202f0747b5a3c9d7499e1c9f948a74938115a55ae6dd9e0dd3315ea17e8",
+    "rows": [
+      {
+        "callsite": "scene.ts:16 ← scene.ts:27 ← bath-act.ts:29",
+        "level": "challenge",
+        "fall": false,
+        "heart": 1,
+        "shield": 1,
+        "revive": 0,
+        "ended": 0
+      }
+    ]
+  },
+  {
+    "game": 11,
+    "name": "El Cuarto del Hombre del Rastrillo",
+    "build": "d51a4202f0747b5a3c9d7499e1c9f948a74938115a55ae6dd9e0dd3315ea17e8",
+    "rows": [
+      {
+        "callsite": "scene.ts:16 ← scene.ts:27 ← axle.ts:22",
+        "level": "challenge",
+        "fall": false,
+        "heart": 1,
+        "shield": 1,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:67 ← side.ts:323",
+        "level": "path/0",
+        "fall": false,
+        "heart": 1,
+        "shield": 0,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:67 ← side.ts:323",
+        "level": "path/1",
+        "fall": false,
+        "heart": 3,
+        "shield": 0,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:67 ← side.ts:323",
+        "level": "path/2",
+        "fall": false,
+        "heart": 2,
+        "shield": 0,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:67 ← side.ts:323",
+        "level": "path/3",
+        "fall": false,
+        "heart": 3,
+        "shield": 0,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:67 ← side.ts:323",
+        "level": "path/4",
+        "fall": false,
+        "heart": 2,
+        "shield": 0,
+        "revive": 0,
+        "ended": 0
+      }
+    ]
+  },
+  {
+    "game": 12,
+    "name": "El Camino del Muro de la Salvación",
+    "build": "d51a4202f0747b5a3c9d7499e1c9f948a74938115a55ae6dd9e0dd3315ea17e8",
+    "rows": [
+      {
+        "callsite": "scene.ts:16 ← scene.ts:27 ← parapet.ts:17",
+        "level": "challenge",
+        "fall": true,
+        "heart": 1,
+        "shield": 0,
+        "revive": 1,
+        "ended": 0
+      },
+      {
+        "callsite": "route.ts:75 ← route.ts:363",
+        "level": "path/2",
+        "fall": false,
+        "heart": 12,
+        "shield": 10,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "route.ts:75 ← route.ts:363",
+        "level": "path/4",
+        "fall": false,
+        "heart": 7,
+        "shield": 5,
+        "revive": 0,
+        "ended": 0
+      }
+    ]
+  },
+  {
+    "game": 13,
+    "name": "La Cruz",
+    "build": "d51a4202f0747b5a3c9d7499e1c9f948a74938115a55ae6dd9e0dd3315ea17e8",
+    "rows": [
+      {
+        "callsite": "scene.ts:16 ← grace.ts:44 ← scene.ts:43",
+        "level": "challenge",
+        "fall": false,
+        "heart": 1,
+        "shield": 1,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:74 ← side.ts:380",
+        "level": "path/2",
+        "fall": false,
+        "heart": 4,
+        "shield": 4,
+        "revive": 0,
+        "ended": 0
+      }
+    ]
+  },
+  {
+    "game": 14,
+    "name": "La Hondonada de los Tres Durmientes",
+    "build": "d51a4202f0747b5a3c9d7499e1c9f948a74938115a55ae6dd9e0dd3315ea17e8",
+    "rows": [
+      {
+        "callsite": "scene.ts:16 ← slumber.ts:32 ← scene.ts:43",
+        "level": "challenge",
+        "fall": true,
+        "heart": 1,
+        "shield": 0,
+        "revive": 1,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:67 ← side.ts:319",
+        "level": "path/0",
+        "fall": false,
+        "heart": 18,
+        "shield": 15,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:67 ← side.ts:319",
+        "level": "path/2",
+        "fall": false,
+        "heart": 34,
+        "shield": 10,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:67 ← side.ts:319",
+        "level": "path/3",
+        "fall": false,
+        "heart": 4,
+        "shield": 0,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:74 ← side.ts:380",
+        "level": "path/3",
+        "fall": false,
+        "heart": 10,
+        "shield": 0,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:67 ← side.ts:319",
+        "level": "path/4",
+        "fall": false,
+        "heart": 3,
+        "shield": 0,
+        "revive": 0,
+        "ended": 0
+      }
+    ]
+  },
+  {
+    "game": 15,
+    "name": "La Colina Dificultad",
+    "build": "d51a4202f0747b5a3c9d7499e1c9f948a74938115a55ae6dd9e0dd3315ea17e8",
+    "rows": [
+      {
+        "callsite": "scene.ts:16 ← scene.ts:27 ← spiral.ts:16",
+        "level": "challenge",
+        "fall": false,
+        "heart": 1,
+        "shield": 1,
+        "revive": 0,
+        "ended": 0
+      }
+    ]
+  },
+  {
+    "game": 16,
+    "name": "El Cenador de la Colina",
+    "build": "d51a4202f0747b5a3c9d7499e1c9f948a74938115a55ae6dd9e0dd3315ea17e8",
+    "rows": [
+      {
+        "callsite": "scene.ts:16 ← scene.ts:27 ← timber.ts:24",
+        "level": "challenge",
+        "fall": false,
+        "heart": 1,
+        "shield": 1,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:67 ← side.ts:450",
+        "level": "path/3",
+        "fall": false,
+        "heart": 6,
+        "shield": 5,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:74 ← side.ts:380",
+        "level": "path/3",
+        "fall": false,
+        "heart": 3,
+        "shield": 3,
+        "revive": 0,
+        "ended": 0
+      }
+    ]
+  },
+  {
+    "game": 17,
+    "name": "El Paso del Gigante Maul",
+    "build": "d51a4202f0747b5a3c9d7499e1c9f948a74938115a55ae6dd9e0dd3315ea17e8",
+    "rows": [
+      {
+        "callsite": "scene.ts:16 ← scene.ts:27 ← maul-act.ts:44",
+        "level": "challenge",
+        "fall": false,
+        "heart": 1,
+        "shield": 1,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:67 ← side.ts:385",
+        "level": "path/3",
+        "fall": false,
+        "heart": 3,
+        "shield": 3,
+        "revive": 0,
+        "ended": 0
+      }
+    ]
+  },
+  {
+    "game": 18,
+    "name": "El Paso de los Leones Encadenados",
+    "build": "d51a4202f0747b5a3c9d7499e1c9f948a74938115a55ae6dd9e0dd3315ea17e8",
+    "rows": [
+      {
+        "callsite": "scene.ts:16 ← scene.ts:27 ← chain-act.ts:26",
+        "level": "challenge",
+        "fall": false,
+        "heart": 1,
+        "shield": 1,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "route.ts:75 ← route.ts:322",
+        "level": "path/0",
+        "fall": false,
+        "heart": 34,
+        "shield": 32,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "route.ts:75 ← route.ts:322",
+        "level": "path/2",
+        "fall": false,
+        "heart": 22,
+        "shield": 20,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "route.ts:75 ← route.ts:322",
+        "level": "path/3",
+        "fall": false,
+        "heart": 74,
+        "shield": 10,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "route.ts:75 ← route.ts:322",
+        "level": "path/4",
+        "fall": false,
+        "heart": 42,
+        "shield": 0,
+        "revive": 0,
+        "ended": 0
+      }
+    ]
+  },
+  {
+    "game": 19,
+    "name": "El Palacio Hermoso",
+    "build": "d51a4202f0747b5a3c9d7499e1c9f948a74938115a55ae6dd9e0dd3315ea17e8",
+    "rows": [
+      {
+        "callsite": "scene.ts:16 ← clinic.ts:12 ← clinic.ts:25",
+        "level": "challenge",
+        "fall": false,
+        "heart": 1,
+        "shield": 1,
+        "revive": 0,
+        "ended": 0
+      }
+    ]
+  },
+  {
+    "game": 20,
+    "name": "El Valle de la Humillación",
+    "build": "d51a4202f0747b5a3c9d7499e1c9f948a74938115a55ae6dd9e0dd3315ea17e8",
+    "rows": [
+      {
+        "callsite": "scene.ts:16 ← scene.ts:27 ← seals.ts:49",
+        "level": "challenge",
+        "fall": false,
+        "heart": 1,
+        "shield": 0,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "route.ts:75 ← route.ts:305",
+        "level": "path/0",
+        "fall": false,
+        "heart": 42,
+        "shield": 40,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "route.ts:75 ← route.ts:305",
+        "level": "path/1",
+        "fall": false,
+        "heart": 17,
+        "shield": 16,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "route.ts:84 ← route.ts:307",
+        "level": "path/1",
+        "fall": false,
+        "heart": 2,
+        "shield": 2,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "route.ts:75 ← route.ts:305",
+        "level": "path/2",
+        "fall": false,
+        "heart": 64,
+        "shield": 20,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "route.ts:75 ← route.ts:287",
+        "level": "path/3",
+        "fall": false,
+        "heart": 18,
+        "shield": 0,
+        "revive": 0,
+        "ended": 0
+      }
+    ]
+  },
+  {
+    "game": 21,
+    "name": "El Valle de Sombra de Muerte",
+    "build": "d51a4202f0747b5a3c9d7499e1c9f948a74938115a55ae6dd9e0dd3315ea17e8",
+    "rows": [
+      {
+        "callsite": "scene.ts:16 ← scene.ts:27 ← night.ts:30",
+        "level": "challenge",
+        "fall": false,
+        "heart": 1,
+        "shield": 1,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "route.ts:84 ← route.ts:271",
+        "level": "path/2",
+        "fall": false,
+        "heart": 2,
+        "shield": 2,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "route.ts:75 ← route.ts:272",
+        "level": "path/3",
+        "fall": false,
+        "heart": 18,
+        "shield": 15,
+        "revive": 0,
+        "ended": 0
+      }
+    ]
+  },
+  {
+    "game": 22,
+    "name": "La Cueva a la Salida del Valle",
+    "build": "d51a4202f0747b5a3c9d7499e1c9f948a74938115a55ae6dd9e0dd3315ea17e8",
+    "rows": [
+      {
+        "callsite": "scene.ts:16 ← scene.ts:27 ← cavern-act.ts:72",
+        "level": "challenge",
+        "fall": false,
+        "heart": 1,
+        "shield": 1,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:74 ← side.ts:380",
+        "level": "path/1",
+        "fall": false,
+        "heart": 3,
+        "shield": 3,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:74 ← side.ts:340",
+        "level": "path/4",
+        "fall": false,
+        "heart": 1,
+        "shield": 0,
+        "revive": 0,
+        "ended": 0
+      }
+    ]
+  },
+  {
+    "game": 23,
+    "name": "La Posada de Gayo",
+    "build": "d51a4202f0747b5a3c9d7499e1c9f948a74938115a55ae6dd9e0dd3315ea17e8",
+    "rows": [
+      {
+        "callsite": "scene.ts:16 ← scene.ts:27 ← supper.ts:137",
+        "level": "challenge",
+        "fall": false,
+        "heart": 1,
+        "shield": 1,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:67 ← side.ts:317",
+        "level": "path/0",
+        "fall": false,
+        "heart": 42,
+        "shield": 43,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:74 ← side.ts:380",
+        "level": "path/0",
+        "fall": false,
+        "heart": 0,
+        "shield": 3,
+        "revive": 0,
+        "ended": 3
+      },
+      {
+        "callsite": "side.ts:67 ← side.ts:317",
+        "level": "path/1",
+        "fall": false,
+        "heart": 11,
+        "shield": 10,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:74 ← side.ts:380",
+        "level": "path/1",
+        "fall": false,
+        "heart": 3,
+        "shield": 3,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:67 ← side.ts:317",
+        "level": "path/2",
+        "fall": false,
+        "heart": 11,
+        "shield": 10,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:74 ← side.ts:380",
+        "level": "path/3",
+        "fall": false,
+        "heart": 5,
+        "shield": 5,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:67 ← side.ts:317",
+        "level": "path/4",
+        "fall": false,
+        "heart": 2,
+        "shield": 0,
+        "revive": 0,
+        "ended": 0
+      }
+    ]
+  },
+  {
+    "game": 24,
+    "name": "La Feria de la Vanidad",
+    "build": "d51a4202f0747b5a3c9d7499e1c9f948a74938115a55ae6dd9e0dd3315ea17e8",
+    "rows": [
+      {
+        "callsite": "scene.ts:16 ← scene.ts:27 ← parade.ts:101",
+        "level": "challenge",
+        "fall": false,
+        "heart": 1,
+        "shield": 1,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "route.ts:75 ← route.ts:259",
+        "level": "path/2",
+        "fall": false,
+        "heart": 9,
+        "shield": 8,
+        "revive": 0,
+        "ended": 0
+      }
+    ]
+  },
+  {
+    "game": 25,
+    "name": "El Tribunal de la Feria",
+    "build": "d51a4202f0747b5a3c9d7499e1c9f948a74938115a55ae6dd9e0dd3315ea17e8",
+    "rows": [
+      {
+        "callsite": "scene.ts:16 ← scene.ts:27 ← verdict.ts:28",
+        "level": "challenge",
+        "fall": false,
+        "heart": 1,
+        "shield": 1,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:74 ← side.ts:380",
+        "level": "path/0",
+        "fall": false,
+        "heart": 3,
+        "shield": 3,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:67 ← side.ts:319",
+        "level": "path/1",
+        "fall": false,
+        "heart": 32,
+        "shield": 30,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:67 ← side.ts:319",
+        "level": "path/2",
+        "fall": false,
+        "heart": 16,
+        "shield": 15,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:67 ← side.ts:381",
+        "level": "path/3",
+        "fall": false,
+        "heart": 1,
+        "shield": 1,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:74 ← side.ts:380",
+        "level": "path/3",
+        "fall": false,
+        "heart": 3,
+        "shield": 3,
+        "revive": 0,
+        "ended": 0
+      }
+    ]
+  },
+  {
+    "game": 26,
+    "name": "La Casa de Mnasón",
+    "build": "d51a4202f0747b5a3c9d7499e1c9f948a74938115a55ae6dd9e0dd3315ea17e8",
+    "rows": [
+      {
+        "callsite": "scene.ts:16 ← scene.ts:27 ← windows.ts:42",
+        "level": "challenge",
+        "fall": false,
+        "heart": 1,
+        "shield": 1,
+        "revive": 0,
+        "ended": 0
+      }
+    ]
+  },
+  {
+    "game": 27,
+    "name": "La Mina de Plata de Demas",
+    "build": "d51a4202f0747b5a3c9d7499e1c9f948a74938115a55ae6dd9e0dd3315ea17e8",
+    "rows": [
+      {
+        "callsite": "scene.ts:16 ← silver.ts:30 ← silver.ts:128",
+        "level": "challenge",
+        "fall": false,
+        "heart": 1,
+        "shield": 1,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "route.ts:75 ← route.ts:242",
+        "level": "path/1",
+        "fall": false,
+        "heart": 73,
+        "shield": 69,
+        "revive": 0,
+        "ended": 0
+      }
+    ]
+  },
+  {
+    "game": 28,
+    "name": "El Pilar de Sal",
+    "build": "d51a4202f0747b5a3c9d7499e1c9f948a74938115a55ae6dd9e0dd3315ea17e8",
+    "rows": [
+      {
+        "callsite": "scene.ts:16 ← scene.ts:27 ← brine.ts:82",
+        "level": "challenge",
+        "fall": false,
+        "heart": 1,
+        "shield": 1,
+        "revive": 0,
+        "ended": 0
+      }
+    ]
+  },
+  {
+    "game": 29,
+    "name": "El Río de Dios",
+    "build": "d51a4202f0747b5a3c9d7499e1c9f948a74938115a55ae6dd9e0dd3315ea17e8",
+    "rows": [
+      {
+        "callsite": "scene.ts:16 ← scene.ts:27 ← glow.ts:51",
+        "level": "challenge",
+        "fall": false,
+        "heart": 1,
+        "shield": 1,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:67 ← side.ts:450",
+        "level": "path/0",
+        "fall": false,
+        "heart": 11,
+        "shield": 10,
+        "revive": 0,
+        "ended": 0
+      }
+    ]
+  },
+  {
+    "game": 30,
+    "name": "El Prado del Atajo",
+    "build": "d51a4202f0747b5a3c9d7499e1c9f948a74938115a55ae6dd9e0dd3315ea17e8",
+    "rows": [
+      {
+        "callsite": "scene.ts:16 ← rush.ts:134 ← scene.ts:43",
+        "level": "challenge",
+        "fall": true,
+        "heart": 1,
+        "shield": 0,
+        "revive": 1,
+        "ended": 0
+      },
+      {
+        "callsite": "route.ts:84 ← route.ts:220",
+        "level": "path/2",
+        "fall": false,
+        "heart": 2,
+        "shield": 2,
+        "revive": 0,
+        "ended": 0
+      }
+    ]
+  },
+  {
+    "game": 31,
+    "name": "El Castillo de la Desesperación",
+    "build": "d51a4202f0747b5a3c9d7499e1c9f948a74938115a55ae6dd9e0dd3315ea17e8",
+    "rows": [
+      {
+        "callsite": "scene.ts:16 ← scene.ts:27 ← promise-act.ts:91",
+        "level": "challenge",
+        "fall": false,
+        "heart": 1,
+        "shield": 1,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:67 ← side.ts:313",
+        "level": "path/0",
+        "fall": false,
+        "heart": 18,
+        "shield": 15,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:67 ← side.ts:313",
+        "level": "path/2",
+        "fall": false,
+        "heart": 12,
+        "shield": 10,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:67 ← side.ts:310",
+        "level": "path/3",
+        "fall": false,
+        "heart": 2,
+        "shield": 0,
+        "revive": 0,
+        "ended": 0
+      }
+    ]
+  },
+  {
+    "game": 32,
+    "name": "Los Montes Deleitables",
+    "build": "d51a4202f0747b5a3c9d7499e1c9f948a74938115a55ae6dd9e0dd3315ea17e8",
+    "rows": [
+      {
+        "callsite": "scene.ts:16 ← flock.ts:193 ← flock.ts:264",
+        "level": "challenge",
+        "fall": false,
+        "heart": 1,
+        "shield": 1,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:67 ← side.ts:302",
+        "level": "path/2",
+        "fall": false,
+        "heart": 30,
+        "shield": 25,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:74 ← side.ts:380",
+        "level": "path/3",
+        "fall": false,
+        "heart": 8,
+        "shield": 0,
+        "revive": 0,
+        "ended": 0
+      }
+    ]
+  },
+  {
+    "game": 33,
+    "name": "El Precipicio del Error",
+    "build": "d51a4202f0747b5a3c9d7499e1c9f948a74938115a55ae6dd9e0dd3315ea17e8",
+    "rows": [
+      {
+        "callsite": "scene.ts:16 ← scene.ts:27 ← hour.ts:178",
+        "level": "challenge",
+        "fall": false,
+        "heart": 1,
+        "shield": 1,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:74 ← side.ts:380",
+        "level": "path/0",
+        "fall": false,
+        "heart": 3,
+        "shield": 3,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:74 ← side.ts:340",
+        "level": "path/2",
+        "fall": false,
+        "heart": 11,
+        "shield": 10,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:74 ← side.ts:380",
+        "level": "path/3",
+        "fall": false,
+        "heart": 3,
+        "shield": 3,
+        "revive": 0,
+        "ended": 0
+      }
+    ]
+  },
+  {
+    "game": 34,
+    "name": "Las Tumbas del Monte Cautela",
+    "build": "d51a4202f0747b5a3c9d7499e1c9f948a74938115a55ae6dd9e0dd3315ea17e8",
+    "rows": [
+      {
+        "callsite": "scene.ts:16 ← scene.ts:27 ← mirrors.ts:60",
+        "level": "challenge",
+        "fall": false,
+        "heart": 1,
+        "shield": 1,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:67 ← side.ts:319",
+        "level": "path/3",
+        "fall": false,
+        "heart": 13,
+        "shield": 10,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:74 ← side.ts:380",
+        "level": "path/3",
+        "fall": false,
+        "heart": 2,
+        "shield": 2,
+        "revive": 0,
+        "ended": 0
+      }
+    ]
+  },
+  {
+    "game": 35,
+    "name": "La Encrucijada del Adulador",
+    "build": "d51a4202f0747b5a3c9d7499e1c9f948a74938115a55ae6dd9e0dd3315ea17e8",
+    "rows": [
+      {
+        "callsite": "scene.ts:16 ← scene.ts:27 ← flatter.ts:96",
+        "level": "challenge",
+        "fall": false,
+        "heart": 1,
+        "shield": 1,
+        "revive": 0,
+        "ended": 0
+      }
+    ]
+  },
+  {
+    "game": 36,
+    "name": "La Tierra Encantada",
+    "build": "d51a4202f0747b5a3c9d7499e1c9f948a74938115a55ae6dd9e0dd3315ea17e8",
+    "rows": [
+      {
+        "callsite": "scene.ts:16 ← scene.ts:27 ← dream.ts:84",
+        "level": "challenge",
+        "fall": false,
+        "heart": 1,
+        "shield": 1,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "route.ts:75 ← route.ts:201",
+        "level": "path/1",
+        "fall": false,
+        "heart": 41,
+        "shield": 38,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "route.ts:75 ← route.ts:201",
+        "level": "path/4",
+        "fall": false,
+        "heart": 2,
+        "shield": 0,
+        "revive": 0,
+        "ended": 0
+      }
+    ]
+  },
+  {
+    "game": 37,
+    "name": "El Cenador del Perezoso",
+    "build": "d51a4202f0747b5a3c9d7499e1c9f948a74938115a55ae6dd9e0dd3315ea17e8",
+    "rows": [
+      {
+        "callsite": "scene.ts:16 ← scene.ts:27 ← elastic.ts:165",
+        "level": "challenge",
+        "fall": false,
+        "heart": 1,
+        "shield": 1,
+        "revive": 0,
+        "ended": 0
+      }
+    ]
+  },
+  {
+    "game": 38,
+    "name": "Los Jardines de Beulah",
+    "build": "d51a4202f0747b5a3c9d7499e1c9f948a74938115a55ae6dd9e0dd3315ea17e8",
+    "rows": [
+      {
+        "callsite": "scene.ts:16 ← scene.ts:27 ← bloom.ts:79",
+        "level": "challenge",
+        "fall": true,
+        "heart": 1,
+        "shield": 0,
+        "revive": 1,
+        "ended": 0
+      }
+    ]
+  },
+  {
+    "game": 39,
+    "name": "El Río de la Muerte",
+    "build": "d51a4202f0747b5a3c9d7499e1c9f948a74938115a55ae6dd9e0dd3315ea17e8",
+    "rows": [
+      {
+        "callsite": "scene.ts:16 ← scene.ts:27 ← locks.ts:166",
+        "level": "challenge",
+        "fall": false,
+        "heart": 1,
+        "shield": 1,
+        "revive": 0,
+        "ended": 0
+      }
+    ]
+  },
+  {
+    "game": 40,
+    "name": "La Ciudad Celestial",
+    "build": "d51a4202f0747b5a3c9d7499e1c9f948a74938115a55ae6dd9e0dd3315ea17e8",
+    "rows": [
+      {
+        "callsite": "scene.ts:16 ← relay.ts:36 ← relay.ts:178",
+        "level": "challenge",
+        "fall": true,
+        "heart": 1,
+        "shield": 0,
+        "revive": 1,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:74 ← side.ts:380",
+        "level": "path/1",
+        "fall": false,
+        "heart": 3,
+        "shield": 3,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:67 ← side.ts:310",
+        "level": "path/3",
+        "fall": false,
+        "heart": 1,
+        "shield": 1,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:74 ← side.ts:380",
+        "level": "path/3",
+        "fall": false,
+        "heart": 0,
+        "shield": 4,
+        "revive": 0,
+        "ended": 0
+      }
+    ]
+  }
+]

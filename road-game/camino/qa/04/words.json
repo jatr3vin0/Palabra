@@ -1,0 +1,686 @@
+[
+  {
+    "word": "perro",
+    "es": "Llama al perro. Mantén ↓ y salta al muro o usa los escalones. Rebota en su lomo.",
+    "hint": "El gato duerme. Silba para llamar al perro.",
+    "actions": [
+      {
+        "k": "whistle",
+        "op": "use",
+        "x": 4,
+        "y": 0
+      },
+      {
+        "k": "dog",
+        "op": "bounce",
+        "x": 18,
+        "y": 6.7
+      }
+    ],
+    "wrong": [
+      "cat"
+    ]
+  },
+  {
+    "word": "río",
+    "es": "Sube por las piedras del río hasta la otra orilla.",
+    "hint": "El hielo se rompe. Busca piedras secas.",
+    "actions": [
+      {
+        "k": "stone",
+        "op": "land",
+        "x": 21,
+        "y": 8.7
+      },
+      {
+        "k": "stone",
+        "op": "land",
+        "x": 26,
+        "y": 10.3
+      },
+      {
+        "k": "dock",
+        "op": "land",
+        "x": 32,
+        "y": 12
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "azul",
+    "es": "Moja el pincel en azul y enciende tres faroles al saltar.",
+    "hint": "El rojo es para el fuego. Elige el azul.",
+    "actions": [
+      {
+        "k": "blueDye",
+        "op": "take",
+        "x": 30,
+        "y": 12
+      },
+      {
+        "k": "darkLamp",
+        "op": "paint",
+        "x": 27,
+        "y": 14.2
+      },
+      {
+        "k": "darkLamp",
+        "op": "paint",
+        "x": 20,
+        "y": 16.4
+      },
+      {
+        "k": "darkLamp",
+        "op": "paint",
+        "x": 12,
+        "y": 18.6
+      }
+    ],
+    "wrong": [
+      "redDye"
+    ]
+  },
+  {
+    "word": "oeste",
+    "es": "Busca el oeste y trepa por la cadena. Vuelve de la bandera a la campana.",
+    "hint": "El este mira al sol naciente.",
+    "actions": [
+      {
+        "k": "west",
+        "op": "climb",
+        "x": 6,
+        "y": 20.7
+      },
+      {
+        "k": "flag",
+        "op": "walk",
+        "x": 23,
+        "y": 28
+      },
+      {
+        "k": "bell",
+        "op": "use",
+        "x": 4,
+        "y": 28
+      }
+    ],
+    "wrong": [
+      "east"
+    ]
+  },
+  {
+    "word": "buenas noches",
+    "es": "Da las buenas noches al centinela. Repite sus dos saltos.",
+    "hint": "Salta dos veces junto al centinela de la luna.",
+    "actions": [
+      {
+        "k": "guard",
+        "op": "echo",
+        "x": 28,
+        "y": 28
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "gracias",
+    "es": "Dale las gracias al guía. Corre a la otra placa mientras él pisa la suya.",
+    "hint": "El guía soltó la placa. Espera a su señal.",
+    "actions": [
+      {
+        "k": "wave",
+        "op": "wait",
+        "x": 31,
+        "y": 0
+      },
+      {
+        "k": "pad",
+        "op": "dash",
+        "x": 7,
+        "y": 0
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "camino",
+    "es": "Sigue el camino de piedras claras por encima del barranco.",
+    "hint": "Las espinas cortan el camino. Sube a la piedra.",
+    "actions": [
+      {
+        "k": "sign",
+        "op": "use",
+        "x": 9,
+        "y": 2.1
+      },
+      {
+        "k": "stone",
+        "op": "land",
+        "x": 15,
+        "y": 4.3
+      },
+      {
+        "k": "stone",
+        "op": "land",
+        "x": 23,
+        "y": 6.3
+      },
+      {
+        "k": "flag",
+        "op": "walk",
+        "x": 34,
+        "y": 8.4
+      }
+    ],
+    "wrong": [
+      "thorn"
+    ]
+  },
+  {
+    "word": "cama",
+    "es": "Busca la cama bajo la roca y descansa hasta el anochecer.",
+    "hint": "En la silla no puedes dormir. Busca la cama.",
+    "actions": [
+      {
+        "k": "bed",
+        "op": "wait",
+        "x": 23,
+        "y": 10.5
+      }
+    ],
+    "wrong": [
+      "chair"
+    ]
+  },
+  {
+    "word": "moneda",
+    "es": "Activa el imán y atrae cinco monedas de cobre.",
+    "hint": "Las fichas de piedra no son monedas.",
+    "actions": [
+      {
+        "k": "magnet",
+        "op": "take",
+        "x": 5,
+        "y": 14.7
+      },
+      {
+        "k": "coin",
+        "op": "attract",
+        "x": 11,
+        "y": 16.8
+      },
+      {
+        "k": "coin",
+        "op": "attract",
+        "x": 15,
+        "y": 16.8
+      },
+      {
+        "k": "coin",
+        "op": "attract",
+        "x": 20,
+        "y": 18.9
+      },
+      {
+        "k": "coin",
+        "op": "attract",
+        "x": 24,
+        "y": 18.9
+      },
+      {
+        "k": "coin",
+        "op": "attract",
+        "x": 32,
+        "y": 21
+      }
+    ],
+    "wrong": [
+      "rock"
+    ]
+  },
+  {
+    "word": "pared",
+    "es": "Recoge la bomba de luz y rompe la pared agrietada.",
+    "hint": "Las tablas cubren el techo. Busca las grietas.",
+    "actions": [
+      {
+        "k": "sparkBomb",
+        "op": "take",
+        "x": 27,
+        "y": 23
+      },
+      {
+        "k": "cracked",
+        "op": "blast",
+        "x": 6,
+        "y": 25
+      }
+    ],
+    "wrong": [
+      "boards"
+    ]
+  },
+  {
+    "word": "miel",
+    "es": "Come miel y rompe tres cajas de un salto.",
+    "hint": "El aceite no te da fuerza.",
+    "actions": [
+      {
+        "k": "honey",
+        "op": "power",
+        "x": 5,
+        "y": 0
+      },
+      {
+        "k": "crate",
+        "op": "smash",
+        "x": 12,
+        "y": 0
+      },
+      {
+        "k": "crate",
+        "op": "smash",
+        "x": 19,
+        "y": 0
+      },
+      {
+        "k": "crate",
+        "op": "smash",
+        "x": 24,
+        "y": 0
+      }
+    ],
+    "wrong": [
+      "oil"
+    ]
+  },
+  {
+    "word": "plato",
+    "es": "Sube en el ascensor o por la cadena. Llena el plato y lánzalo desde la raya hasta el carro.",
+    "hint": "Prueba otra vez desde la raya dorada.",
+    "actions": [
+      {
+        "k": "plate",
+        "op": "take",
+        "x": 33,
+        "y": 9.5
+      },
+      {
+        "k": "soup",
+        "op": "dish",
+        "x": 24,
+        "y": 9.5
+      },
+      {
+        "k": "wagon",
+        "op": "toss",
+        "x": 12,
+        "y": 9.5
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "maíz",
+    "es": "Planta maíz y rebota en los tres brotes.",
+    "hint": "El trigo no produce mazorcas.",
+    "actions": [
+      {
+        "k": "corn",
+        "op": "plant",
+        "x": 4,
+        "y": 11.6
+      },
+      {
+        "k": "sprout",
+        "op": "bounce",
+        "x": 11,
+        "y": 13.7
+      },
+      {
+        "k": "sprout",
+        "op": "bounce",
+        "x": 18,
+        "y": 16.6
+      },
+      {
+        "k": "sprout",
+        "op": "bounce",
+        "x": 25,
+        "y": 19.4
+      },
+      {
+        "k": "corn",
+        "op": "land",
+        "x": 34,
+        "y": 22.1
+      }
+    ],
+    "wrong": [
+      "wheat"
+    ]
+  },
+  {
+    "word": "roca",
+    "es": "Empuja la roca a la izquierda hasta la placa.",
+    "hint": "La piedra debe quedar sobre la placa.",
+    "actions": [
+      {
+        "k": "rock",
+        "op": "push",
+        "x": 31,
+        "y": 24.3
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "desierto",
+    "es": "Atraviesa el desierto de arena por los tres oasis.",
+    "hint": "El cactus pincha. Busca las palmeras.",
+    "actions": [
+      {
+        "k": "sand",
+        "op": "use",
+        "x": 5,
+        "y": 26.4
+      },
+      {
+        "k": "palm",
+        "op": "land",
+        "x": 16,
+        "y": 28.5
+      },
+      {
+        "k": "palm",
+        "op": "land",
+        "x": 26,
+        "y": 30.6
+      },
+      {
+        "k": "palm",
+        "op": "land",
+        "x": 36,
+        "y": 32.7
+      }
+    ],
+    "wrong": [
+      "cactus"
+    ]
+  },
+  {
+    "word": "santuario",
+    "es": "Entra al santuario de la cumbre y salta hasta la estrella.",
+    "hint": "Esa casa no tiene campana. Busca el santuario.",
+    "actions": [
+      {
+        "k": "chapel",
+        "op": "use",
+        "x": 17,
+        "y": 7
+      },
+      {
+        "k": "bell",
+        "op": "use",
+        "x": 26,
+        "y": 9.1
+      },
+      {
+        "k": "star",
+        "op": "land",
+        "x": 35,
+        "y": 11.2
+      }
+    ],
+    "wrong": [
+      "house"
+    ]
+  },
+  {
+    "word": "morado",
+    "es": "Baja por detrás de las rocas. Mezcla rojo y azul para pintar de morado los faroles.",
+    "hint": "El amarillo con azul da verde.",
+    "actions": [
+      {
+        "k": "redDye",
+        "op": "take",
+        "x": 33,
+        "y": 4
+      },
+      {
+        "k": "blueDye",
+        "op": "mix",
+        "x": 26,
+        "y": 2
+      },
+      {
+        "k": "darkLamp",
+        "op": "paint",
+        "x": 23,
+        "y": 2
+      },
+      {
+        "k": "darkLamp",
+        "op": "paint",
+        "x": 13,
+        "y": 0
+      },
+      {
+        "k": "darkLamp",
+        "op": "paint",
+        "x": 6,
+        "y": 0
+      }
+    ],
+    "wrong": [
+      "yellowDye"
+    ]
+  },
+  {
+    "word": "león",
+    "es": "Sube la cuerda. Despierta al león y salta la carga hasta el refugio.",
+    "hint": "El león te alcanzó. Corre y salta al ver las cajas.",
+    "actions": [
+      {
+        "k": "chain",
+        "op": "climb",
+        "x": 5,
+        "y": 0
+      },
+      {
+        "k": "lion",
+        "op": "chase",
+        "x": 10,
+        "y": 9.2
+      },
+      {
+        "k": "crate",
+        "op": "land",
+        "x": 19,
+        "y": 11.3
+      },
+      {
+        "k": "crate",
+        "op": "land",
+        "x": 26,
+        "y": 13.4
+      },
+      {
+        "k": "grotto",
+        "op": "walk",
+        "x": 36,
+        "y": 15.5
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "luna",
+    "es": "Gira la luna para iluminar los peldaños secretos.",
+    "hint": "El sol ha desaparecido. Busca la luna.",
+    "actions": [
+      {
+        "k": "moon",
+        "op": "light",
+        "x": 24,
+        "y": 17.6
+      },
+      {
+        "k": "steps",
+        "op": "land",
+        "x": 14,
+        "y": 19.7
+      },
+      {
+        "k": "steps",
+        "op": "land",
+        "x": 4,
+        "y": 21.8
+      }
+    ],
+    "wrong": [
+      "sunset"
+    ]
+  },
+  {
+    "word": "libro",
+    "es": "Saca el libro y entrégalo a la paloma cuando pase a tu lado.",
+    "hint": "Acércate a la paloma con el libro.",
+    "actions": [
+      {
+        "k": "book",
+        "op": "take",
+        "x": 8,
+        "y": 24
+      },
+      {
+        "k": "dove",
+        "op": "bird",
+        "x": 30,
+        "y": 24
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "barco",
+    "es": "Toca la campana y cruza el lago en barco hasta el puerto.",
+    "hint": "Vuelve al embarcadero para llamar al barco.",
+    "actions": [
+      {
+        "k": "bell",
+        "op": "use",
+        "x": 6,
+        "y": 0
+      },
+      {
+        "k": "boat",
+        "op": "ferry",
+        "x": 8,
+        "y": 0
+      },
+      {
+        "k": "dock",
+        "op": "walk",
+        "x": 36,
+        "y": 0
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "parque",
+    "es": "Abre el parque y sube hasta el banderín de los pinos.",
+    "hint": "La puerta seca lleva al desierto.",
+    "actions": [
+      {
+        "k": "gate",
+        "op": "light",
+        "x": 27,
+        "y": 2.1
+      },
+      {
+        "k": "pine",
+        "op": "land",
+        "x": 19,
+        "y": 4.2
+      },
+      {
+        "k": "pine",
+        "op": "land",
+        "x": 10,
+        "y": 6.3
+      },
+      {
+        "k": "flag",
+        "op": "land",
+        "x": 4,
+        "y": 8.4
+      }
+    ],
+    "wrong": [
+      "cactus"
+    ]
+  },
+  {
+    "word": "la ayuda",
+    "es": "Da la ayuda que piden. Lanza una estrella a cada globo para liberar a los viajeros.",
+    "hint": "Busca a los dos viajeros en el aire.",
+    "actions": [
+      {
+        "k": "star",
+        "op": "take",
+        "x": 13,
+        "y": 10.5
+      },
+      {
+        "k": "balloon",
+        "op": "rescue",
+        "x": 22,
+        "y": 12.6
+      },
+      {
+        "k": "balloon",
+        "op": "rescue",
+        "x": 31,
+        "y": 14.7
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "la flecha",
+    "es": "Sigue la flecha hacia arriba. Acciona la manivela y sube hasta la cima. Pasa la bandera y toca la campana.",
+    "hint": "La otra flecha apunta hacia el lago.",
+    "actions": [
+      {
+        "k": "north",
+        "op": "use",
+        "x": 16,
+        "y": 16.8
+      },
+      {
+        "k": "lift",
+        "op": "climb",
+        "x": 9,
+        "y": 16.8
+      },
+      {
+        "k": "flag",
+        "op": "walk",
+        "x": 35,
+        "y": 25
+      },
+      {
+        "k": "bell",
+        "op": "use",
+        "x": 8,
+        "y": 25
+      }
+    ],
+    "wrong": [
+      "south"
+    ]
+  }
+]

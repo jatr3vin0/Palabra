@@ -1,0 +1,202 @@
+[
+  {
+    "target": "el mapa",
+    "text": "Abre el mapa · Acción",
+    "lang": "es-ES",
+    "request": 1797560267228,
+    "start": 1797560267295,
+    "end": 1797560269908
+  },
+  {
+    "target": "el viento",
+    "text": "Salta con el viento",
+    "lang": "es-ES",
+    "request": 1797560270321,
+    "start": 1797560270378,
+    "end": 1797560272069
+  },
+  {
+    "target": "el escudo",
+    "text": "Toma el escudo",
+    "lang": "es-ES",
+    "request": 1797560272465,
+    "start": 1797560272556,
+    "end": 1797560273942
+  },
+  {
+    "target": "el pastor",
+    "text": "el pastor. Salta al pastor",
+    "lang": "es-ES",
+    "request": 1797560274346,
+    "start": 1797560274421,
+    "end": 1797560277031
+  },
+  {
+    "target": "muchas gracias",
+    "text": "Di muchas gracias · Acción",
+    "lang": "es-ES",
+    "request": 1797560277433,
+    "start": 1797560277510,
+    "end": 1797560280498
+  },
+  {
+    "target": "la lámpara",
+    "text": "Enciende la lámpara · Acción",
+    "lang": "es-ES",
+    "request": 1797560280893,
+    "start": 1797560280968,
+    "end": 1797560283993
+  },
+  {
+    "target": "el violín",
+    "text": "Entra por el violín",
+    "lang": "es-ES",
+    "request": 1797560284409,
+    "start": 1797560284503,
+    "end": 1797560286165
+  },
+  {
+    "target": "la nube",
+    "text": "Salta a la nube",
+    "lang": "es-ES",
+    "request": 1797560286559,
+    "start": 1797560286646,
+    "end": 1797560288056
+  },
+  {
+    "target": "el vestido",
+    "text": "Salta por el vestido",
+    "lang": "es-ES",
+    "request": 1797560288443,
+    "start": 1797560288554,
+    "end": 1797560290313
+  },
+  {
+    "target": "la araña",
+    "text": "Despierta a la araña",
+    "lang": "es-ES",
+    "request": 1797560290747,
+    "start": 1797560290806,
+    "end": 1797560292473
+  },
+  {
+    "target": "disculpe",
+    "text": "Di disculpe · Acción",
+    "lang": "es-ES",
+    "request": 1797560292891,
+    "start": 1797560292953,
+    "end": 1797560295607
+  },
+  {
+    "target": "madre",
+    "text": "Guía al niño hasta su madre",
+    "lang": "es-ES",
+    "request": 1797560296017,
+    "start": 1797560296090,
+    "end": 1797560298152
+  },
+  {
+    "target": "el polvo",
+    "text": "Toma la escoba para quitar el polvo",
+    "lang": "es-ES",
+    "request": 1797560298543,
+    "start": 1797560298617,
+    "end": 1797560301300
+  },
+  {
+    "target": "la venda",
+    "text": "Toma la venda",
+    "lang": "es-ES",
+    "request": 1797560301697,
+    "start": 1797560301790,
+    "end": 1797560303073
+  },
+  {
+    "target": "la máscara",
+    "text": "Ponte la máscara",
+    "lang": "es-ES",
+    "request": 1797560303461,
+    "start": 1797560303550,
+    "end": 1797560305046
+  },
+  {
+    "target": "el tambor",
+    "text": "Salta y golpea el tambor · Acción",
+    "lang": "es-ES",
+    "request": 1797560305444,
+    "start": 1797560305504,
+    "end": 1797560309024
+  },
+  {
+    "target": "el girasol",
+    "text": "Riega el girasol · Acción",
+    "lang": "es-ES",
+    "request": 1797560309426,
+    "start": 1797560309482,
+    "end": 1797560312508
+  },
+  {
+    "target": "la abeja",
+    "text": "Sigue a la abeja",
+    "lang": "es-ES",
+    "request": 1797560312993,
+    "start": 1797560313056,
+    "end": 1797560314523
+  },
+  {
+    "target": "comida",
+    "text": "Recoge comida",
+    "lang": "es-ES",
+    "request": 1797560314926,
+    "start": 1797560314978,
+    "end": 1797560316488
+  },
+  {
+    "target": "hijo",
+    "text": "Busca al hijo perdido",
+    "lang": "es-ES",
+    "request": 1797560316893,
+    "start": 1797560316961,
+    "end": 1797560318854
+  },
+  {
+    "target": "Dios",
+    "text": "Entra para dar gracias a Dios",
+    "lang": "es-ES",
+    "request": 1797560319256,
+    "start": 1797560319316,
+    "end": 1797560321716
+  },
+  {
+    "target": "cielo",
+    "text": "Salta hacia el cielo",
+    "lang": "es-ES",
+    "request": 1797560322142,
+    "start": 1797560322210,
+    "end": 1797560323976
+  },
+  {
+    "target": "película",
+    "text": "Toma el rollo de película",
+    "lang": "es-ES",
+    "request": 1797560324390,
+    "start": 1797560324453,
+    "end": 1797560326595
+  },
+  {
+    "target": "tinieblas",
+    "text": "Disipa las tinieblas · Acción",
+    "lang": "es-ES",
+    "request": 1797560327002,
+    "start": 1797560327049,
+    "end": 1797560330270
+  },
+  {
+    "target": "llave",
+    "text": "Toma la llave de flecha",
+    "lang": "es-ES",
+    "request": 1797560330669,
+    "start": 1797560330729,
+    "end": 1797560332648
+  }
+]

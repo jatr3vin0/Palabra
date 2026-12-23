@@ -1,0 +1,994 @@
+{
+  "seen": [
+    {
+      "key": "01-0",
+      "word": "paciente",
+      "art": "pine",
+      "voice": "★ +6 · paciente · 1/25 Recto · Sé paciente. Descansa bajo el pino · Acción\npatient",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Sé paciente. Descansa bajo el pino · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "01-1",
+      "word": "paciente",
+      "art": "sunset",
+      "voice": "★ +6 · paciente · 1/25 Recto · Camina al atardecer\npatient",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Sé paciente. Descansa bajo el pino · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "02-0",
+      "word": "jugar",
+      "art": "spring",
+      "voice": "jugar · 2/25 Recto · Para jugar salta al resorte",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Para jugar salta al resorte"
+        ]
+      ]
+    },
+    {
+      "key": "02-1",
+      "word": "jugar",
+      "art": "pool",
+      "voice": "jugar · 2/25 Recto · Cruza el agua",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Para jugar salta al resorte"
+        ]
+      ]
+    },
+    {
+      "key": "02-2",
+      "word": "jugar",
+      "art": "ball",
+      "voice": "jugar · 2/25 Recto · Atrapa la pelota",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Para jugar salta al resorte"
+        ]
+      ]
+    },
+    {
+      "key": "03-0",
+      "word": "salió",
+      "art": "house",
+      "voice": "salió · 3/25 Recto · Salió de la casa. Entra a pie",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Salió de la casa. Entra a pie"
+        ]
+      ]
+    },
+    {
+      "key": "03-1",
+      "word": "salió",
+      "art": "star",
+      "voice": "salió · 3/25 Recto · Salta a la estrella",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Salió de la casa. Entra a pie"
+        ]
+      ]
+    },
+    {
+      "key": "04-0",
+      "word": "bajó",
+      "art": "stone",
+      "voice": "bajó · 4/25 Recto · Bajó a la piedra. Salta",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Bajó a la piedra. Salta"
+        ]
+      ]
+    },
+    {
+      "key": "04-1",
+      "word": "bajó",
+      "art": "island",
+      "voice": "bajó · 4/25 Recto · Salta a la isla",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Bajó a la piedra. Salta"
+        ]
+      ]
+    },
+    {
+      "key": "04-2",
+      "word": "bajó",
+      "art": "lamp",
+      "voice": "bajó · 4/25 Recto · Ve al farol",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Bajó a la piedra. Salta"
+        ]
+      ]
+    },
+    {
+      "key": "05-0",
+      "word": "escuchó",
+      "art": "bell",
+      "voice": "escuchó · 5/25 Recto · Escuchó la campana. Salta para tocarla",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Escuchó la campana. Salta para tocarla"
+        ]
+      ]
+    },
+    {
+      "key": "05-1",
+      "word": "escuchó",
+      "art": "guard",
+      "voice": "escuchó · 5/25 Recto · Busca al guardia",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Escuchó la campana. Salta para tocarla"
+        ]
+      ]
+    },
+    {
+      "key": "06-0",
+      "word": "medicina",
+      "art": "medicine",
+      "voice": "★ +6 · medicina · 6/25 Recto · Toma la medicina · Acción",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Toma la medicina · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "06-1",
+      "word": "medicina",
+      "art": "injured",
+      "voice": "★ +6 · medicina · 6/25 Recto · Cura a la niña · Mantén Acción",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Toma la medicina · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "07-0",
+      "word": "deporte",
+      "art": "flag",
+      "voice": "deporte · 7/25 Recto · Haz deporte. Toca la bandera",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Haz deporte. Toca la bandera"
+        ]
+      ]
+    },
+    {
+      "key": "07-1",
+      "word": "deporte",
+      "art": "spring",
+      "voice": "deporte · 7/25 Recto · Salta al resorte",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Haz deporte. Toca la bandera"
+        ]
+      ]
+    },
+    {
+      "key": "07-2",
+      "word": "deporte",
+      "art": "pool",
+      "voice": "deporte · 7/25 Recto · Cruza la piscina",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Haz deporte. Toca la bandera"
+        ]
+      ]
+    },
+    {
+      "key": "08-0",
+      "word": "puerto",
+      "art": "house",
+      "voice": "puerto · 8/25 Recto · Entra en la casa del puerto",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Entra en la casa del puerto"
+        ]
+      ]
+    },
+    {
+      "key": "08-1",
+      "word": "puerto",
+      "art": "dock",
+      "voice": "puerto · 8/25 Recto · Ve al muelle",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Entra en la casa del puerto"
+        ]
+      ]
+    },
+    {
+      "key": "08-2",
+      "word": "puerto",
+      "art": "star",
+      "voice": "puerto · 8/25 Recto · Salta a la estrella",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Entra en la casa del puerto"
+        ]
+      ]
+    },
+    {
+      "key": "09-0",
+      "word": "isla",
+      "art": "stone",
+      "voice": "isla · 9/25 Recto · Para ir a la isla salta a la piedra",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Para ir a la isla salta a la piedra"
+        ]
+      ]
+    },
+    {
+      "key": "09-1",
+      "word": "isla",
+      "art": "rock",
+      "voice": "isla · 9/25 Recto · Salta a la roca",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Para ir a la isla salta a la piedra"
+        ]
+      ]
+    },
+    {
+      "key": "09-2",
+      "word": "isla",
+      "art": "palm",
+      "voice": "isla · 9/25 Recto · Llega a la palmera",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Para ir a la isla salta a la piedra"
+        ]
+      ]
+    },
+    {
+      "key": "10-0",
+      "word": "llegar",
+      "art": "west",
+      "voice": "llegar · 10/25 Recto · Para llegar sigue el oeste",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Para llegar sigue el oeste"
+        ]
+      ]
+    },
+    {
+      "key": "10-1",
+      "word": "llegar",
+      "art": "chain",
+      "voice": "llegar · 10/25 Recto · Salta a la cadena",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Para llegar sigue el oeste"
+        ]
+      ]
+    },
+    {
+      "key": "10-2",
+      "word": "llegar",
+      "art": "arch",
+      "voice": "llegar · 10/25 Recto · Entra en el arco",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Para llegar sigue el oeste"
+        ]
+      ]
+    },
+    {
+      "key": "11-0",
+      "word": "ganó",
+      "art": "lamp",
+      "voice": "★ +6 · ganó · 11/25 Recto · Toma la luz que ganó · Acción",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Toma la luz que ganó · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "11-1",
+      "word": "ganó",
+      "art": "thorn",
+      "voice": "★ +6 · ganó · 11/25 Recto · Cruza las espinas",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Toma la luz que ganó · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "11-2",
+      "word": "ganó",
+      "art": "arch",
+      "voice": "★ +6 · ganó · 11/25 Recto · Abre el arco · Acción",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Toma la luz que ganó · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "12-0",
+      "word": "equipo",
+      "art": "balloon",
+      "voice": "equipo · 12/25 Recto · Rescata al equipo. Suelta el globo · Acción",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Rescata al equipo. Suelta el globo · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "12-1",
+      "word": "equipo",
+      "art": "balloon",
+      "voice": "equipo · 12/25 Recto · Libera al otro · Acción",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Rescata al equipo. Suelta el globo · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "13-0",
+      "word": "ejército",
+      "art": "shield",
+      "voice": "ejército · 13/25 Recto · Toma el escudo del ejército · Acción",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Toma el escudo del ejército · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "13-1",
+      "word": "ejército",
+      "art": "water",
+      "voice": "ejército · 13/25 Recto · Cruza la ola",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Toma el escudo del ejército · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "14-0",
+      "word": "pastor",
+      "art": "shepherd",
+      "voice": "pastor · 14/25 Recto · Sigue al pastor",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Sigue al pastor"
+        ]
+      ]
+    },
+    {
+      "key": "14-1",
+      "word": "pastor",
+      "art": "sheep",
+      "voice": "pastor · 14/25 Recto · Salta la oveja",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Sigue al pastor"
+        ]
+      ]
+    },
+    {
+      "key": "14-2",
+      "word": "pastor",
+      "art": "sheep",
+      "voice": "pastor · 14/25 Recto · Salta la otra",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Sigue al pastor"
+        ]
+      ]
+    },
+    {
+      "key": "15-0",
+      "word": "premio",
+      "art": "magnet",
+      "voice": "premio · 15/25 Recto · Recoge el premio con el imán · Acción",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Recoge el premio con el imán · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "15-1",
+      "word": "premio",
+      "art": "coin",
+      "voice": "premio · 15/25 Recto · Atrae las monedas",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Recoge el premio con el imán · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "15-2",
+      "word": "premio",
+      "art": "valve",
+      "voice": "premio · 15/25 Recto · Gira la válvula · Acción",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Recoge el premio con el imán · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "16-0",
+      "word": "llamó",
+      "art": "bell",
+      "voice": "★ +6 · llamó · 16/25 Recto · Llamó con dos campanadas. Salta",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Llamó con dos campanadas. Salta"
+        ]
+      ]
+    },
+    {
+      "key": "16-1",
+      "word": "llamó",
+      "art": "bell",
+      "voice": "★ +6 · llamó · 16/25 Recto · Toca la segunda al saltar",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Llamó con dos campanadas. Salta"
+        ]
+      ]
+    },
+    {
+      "key": "17-0",
+      "word": "maestro",
+      "art": "teacher",
+      "voice": "maestro · 17/25 Recto · Ayuda al maestro · Acción",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Ayuda al maestro · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "17-1",
+      "word": "maestro",
+      "art": "school",
+      "voice": "maestro · 17/25 Recto · Corre a la escuela",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Ayuda al maestro · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "18-0",
+      "word": "a veces",
+      "art": "chair",
+      "voice": "a veces · 18/25 Recto · A veces sale vapor. Espera · Acción",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "A veces sale vapor. Espera · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "18-1",
+      "word": "a veces",
+      "art": "signal",
+      "voice": "a veces · 18/25 Recto · Cruza en verde",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "A veces sale vapor. Espera · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "18-2",
+      "word": "a veces",
+      "art": "vent",
+      "voice": "a veces · 18/25 Recto · Pasa la salida de vapor",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "A veces sale vapor. Espera · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "19-0",
+      "word": "perderse",
+      "art": "map",
+      "voice": "perderse · 19/25 Recto · Para no perderse toma el mapa · Acción",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Para no perderse toma el mapa · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "19-1",
+      "word": "perderse",
+      "art": "north",
+      "voice": "perderse · 19/25 Recto · Busca el norte",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Para no perderse toma el mapa · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "19-2",
+      "word": "perderse",
+      "art": "chain",
+      "voice": "perderse · 19/25 Recto · Salta a la cadena",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Para no perderse toma el mapa · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "20-0",
+      "word": "carretera",
+      "art": "rock",
+      "voice": "carretera · 20/25 Recto · Cruza la carretera. Salta la roca",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Cruza la carretera. Salta la roca"
+        ]
+      ]
+    },
+    {
+      "key": "20-1",
+      "word": "carretera",
+      "art": "stone",
+      "voice": "carretera · 20/25 Recto · Salta la piedra",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Cruza la carretera. Salta la roca"
+        ]
+      ]
+    },
+    {
+      "key": "20-2",
+      "word": "carretera",
+      "art": "sign",
+      "voice": "carretera · 20/25 Recto · Llega al cartel",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Cruza la carretera. Salta la roca"
+        ]
+      ]
+    },
+    {
+      "key": "21-0",
+      "word": "rápido",
+      "art": "boulder",
+      "voice": "★ +6 · rápido · 21/25 Recto · Corre rápido desde la roca",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Corre rápido desde la roca"
+        ]
+      ]
+    },
+    {
+      "key": "21-1",
+      "word": "rápido",
+      "art": "crate",
+      "voice": "★ +6 · rápido · 21/25 Recto · Salta la caja",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Corre rápido desde la roca"
+        ]
+      ]
+    },
+    {
+      "key": "21-2",
+      "word": "rápido",
+      "art": "lamp",
+      "voice": "★ +6 · rápido · 21/25 Recto · Enciende el farol · Acción",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Corre rápido desde la roca"
+        ]
+      ]
+    },
+    {
+      "key": "22-0",
+      "word": "la posada",
+      "art": "hotel",
+      "voice": "la posada · 22/25 Recto · Entra a pie en la posada",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Entra a pie en la posada"
+        ]
+      ]
+    },
+    {
+      "key": "22-1",
+      "word": "la posada",
+      "art": "star",
+      "voice": "la posada · 22/25 Recto · Salta a la estrella",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Entra a pie en la posada"
+        ]
+      ]
+    },
+    {
+      "key": "23-0",
+      "word": "animal",
+      "art": "whistle",
+      "voice": "animal · 23/25 Recto · Llama al animal · Acción",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Llama al animal · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "23-1",
+      "word": "animal",
+      "art": "donkey",
+      "voice": "animal · 23/25 Recto · Salta al burro",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Llama al animal · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "23-2",
+      "word": "animal",
+      "art": "lamp",
+      "voice": "animal · 23/25 Recto · Ve al farol",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Llama al animal · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "24-0",
+      "word": "la boca",
+      "art": "fountain",
+      "voice": "la boca · 24/25 Recto · Agua para la boca · Acción",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Agua para la boca · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "24-1",
+      "word": "la boca",
+      "art": "injured",
+      "voice": "la boca · 24/25 Recto · Enjuaga · Mantén Acción",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Agua para la boca · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "25-0",
+      "word": "doler",
+      "art": "bread",
+      "voice": "doler · 25/25 Recto · El hambre puede doler. Toma pan · Acción",
+      "spoken": [
+        [
+          24,
+          "es-ES",
+          "El hambre puede doler. Toma pan · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "25-1",
+      "word": "doler",
+      "art": "child",
+      "voice": "doler · 25/25 Recto · Comparte con el niño",
+      "spoken": [
+        [
+          24,
+          "es-ES",
+          "El hambre puede doler. Toma pan · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "25-2",
+      "word": "doler",
+      "art": "mother",
+      "voice": "doler · 25/25 Recto · Comparte con la madre",
+      "spoken": [
+        [
+          24,
+          "es-ES",
+          "El hambre puede doler. Toma pan · Acción"
+        ]
+      ]
+    }
+  ],
+  "calls": [
+    [
+      0,
+      "es-ES",
+      "ven"
+    ],
+    [
+      0,
+      "es-ES",
+      "Cruza por dos con tu compañero."
+    ],
+    [
+      0,
+      "es-ES",
+      "¡Ahora! Corre a la derecha."
+    ],
+    [
+      0,
+      "es-ES",
+      "Sé paciente. Descansa bajo el pino · Acción"
+    ],
+    [
+      1,
+      "es-ES",
+      "Para jugar salta al resorte"
+    ],
+    [
+      2,
+      "es-ES",
+      "Salió de la casa. Entra a pie"
+    ],
+    [
+      3,
+      "es-ES",
+      "Bajó a la piedra. Salta"
+    ],
+    [
+      4,
+      "es-ES",
+      "Escuchó la campana. Salta para tocarla"
+    ],
+    [
+      5,
+      "es-ES",
+      "Toma la medicina · Acción"
+    ],
+    [
+      6,
+      "es-ES",
+      "Haz deporte. Toca la bandera"
+    ],
+    [
+      7,
+      "es-ES",
+      "Entra en la casa del puerto"
+    ],
+    [
+      8,
+      "es-ES",
+      "Para ir a la isla salta a la piedra"
+    ],
+    [
+      9,
+      "es-ES",
+      "Para llegar sigue el oeste"
+    ],
+    [
+      10,
+      "es-ES",
+      "Toma la luz que ganó · Acción"
+    ],
+    [
+      11,
+      "es-ES",
+      "Rescata al equipo. Suelta el globo · Acción"
+    ],
+    [
+      12,
+      "es-ES",
+      "Toma el escudo del ejército · Acción"
+    ],
+    [
+      13,
+      "es-ES",
+      "Sigue al pastor"
+    ],
+    [
+      14,
+      "es-ES",
+      "Recoge el premio con el imán · Acción"
+    ],
+    [
+      15,
+      "es-ES",
+      "Llamó con dos campanadas. Salta"
+    ],
+    [
+      16,
+      "es-ES",
+      "Ayuda al maestro · Acción"
+    ],
+    [
+      17,
+      "es-ES",
+      "A veces sale vapor. Espera · Acción"
+    ],
+    [
+      18,
+      "es-ES",
+      "Para no perderse toma el mapa · Acción"
+    ],
+    [
+      19,
+      "es-ES",
+      "Cruza la carretera. Salta la roca"
+    ],
+    [
+      20,
+      "es-ES",
+      "Corre rápido desde la roca"
+    ],
+    [
+      21,
+      "es-ES",
+      "Entra a pie en la posada"
+    ],
+    [
+      22,
+      "es-ES",
+      "Llama al animal · Acción"
+    ],
+    [
+      23,
+      "es-ES",
+      "Agua para la boca · Acción"
+    ],
+    [
+      24,
+      "es-ES",
+      "El hambre puede doler. Toma pan · Acción"
+    ]
+  ],
+  "done": true,
+  "awarded": 25,
+  "shots": 259
+}

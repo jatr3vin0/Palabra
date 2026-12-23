@@ -1,0 +1,971 @@
+{
+  "seen": [
+    {
+      "key": "01-0",
+      "word": "la mentira",
+      "art": "chalk",
+      "voice": "★ +6 · la mentira · 1/25 Recto · Corrige la mentira con tiza · Acción\nthe lie",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Corrige la mentira con tiza · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "01-1",
+      "word": "la mentira",
+      "art": "dove",
+      "voice": "★ +6 · la mentira · 1/25 Recto · Envía la corrección a la paloma\nthe lie",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Corrige la mentira con tiza · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "02-0",
+      "word": "el fracaso",
+      "art": "dragon",
+      "voice": "el fracaso · 2/25 Recto · Evita el fracaso. Huye del dragón",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Evita el fracaso. Huye del dragón"
+        ]
+      ]
+    },
+    {
+      "key": "02-1",
+      "word": "el fracaso",
+      "art": "sack",
+      "voice": "el fracaso · 2/25 Recto · Salta el saco",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Evita el fracaso. Huye del dragón"
+        ]
+      ]
+    },
+    {
+      "key": "02-2",
+      "word": "el fracaso",
+      "art": "flag",
+      "voice": "el fracaso · 2/25 Recto · Busca la bandera",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Evita el fracaso. Huye del dragón"
+        ]
+      ]
+    },
+    {
+      "key": "03-0",
+      "word": "cumplir",
+      "art": "north",
+      "voice": "cumplir · 3/25 Recto · Para cumplir el encargo elige norte · Acción",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Para cumplir el encargo elige norte · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "03-1",
+      "word": "cumplir",
+      "art": "chain",
+      "voice": "cumplir · 3/25 Recto · Salta a la cadena",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Para cumplir el encargo elige norte · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "03-2",
+      "word": "cumplir",
+      "art": "slot",
+      "voice": "cumplir · 3/25 Recto · Entrega en la ranura",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Para cumplir el encargo elige norte · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "04-0",
+      "word": "la tierra",
+      "art": "seed",
+      "voice": "la tierra · 4/25 Recto · Semilla para la tierra · Acción",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Semilla para la tierra · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "04-1",
+      "word": "la tierra",
+      "art": "soil",
+      "voice": "la tierra · 4/25 Recto · Plántala en la tierra",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Semilla para la tierra · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "04-2",
+      "word": "la tierra",
+      "art": "flower",
+      "voice": "la tierra · 4/25 Recto · Salta a la flor",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Semilla para la tierra · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "05-0",
+      "word": "el problema",
+      "art": "firefly",
+      "voice": "el problema · 5/25 Recto · Resuelve el problema. Luciérnaga · Acción",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Resuelve el problema. Luciérnaga · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "05-1",
+      "word": "el problema",
+      "art": "darkLamp",
+      "voice": "el problema · 5/25 Recto · Enciende el farol · Acción",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Resuelve el problema. Luciérnaga · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "06-0",
+      "word": "el jefe",
+      "art": "neighbor",
+      "voice": "★ +6 · el jefe · 6/25 Recto · Sigue al jefe",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "el jefe. Sigue al jefe"
+        ]
+      ]
+    },
+    {
+      "key": "06-1",
+      "word": "el jefe",
+      "art": "rail",
+      "voice": "★ +6 · el jefe · 6/25 Recto · Salta la primera vía",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "el jefe. Sigue al jefe"
+        ]
+      ]
+    },
+    {
+      "key": "06-2",
+      "word": "el jefe",
+      "art": "rail",
+      "voice": "★ +6 · el jefe · 6/25 Recto · Salta la segunda",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "el jefe. Sigue al jefe"
+        ]
+      ]
+    },
+    {
+      "key": "07-0",
+      "word": "la tormenta",
+      "art": "storm",
+      "voice": "la tormenta · 7/25 Recto · Escapa de la tormenta",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Escapa de la tormenta"
+        ]
+      ]
+    },
+    {
+      "key": "07-1",
+      "word": "la tormenta",
+      "art": "wagon",
+      "voice": "la tormenta · 7/25 Recto · Salta el carro",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Escapa de la tormenta"
+        ]
+      ]
+    },
+    {
+      "key": "07-2",
+      "word": "la tormenta",
+      "art": "house",
+      "voice": "la tormenta · 7/25 Recto · Entra en casa sin saltar",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Escapa de la tormenta"
+        ]
+      ]
+    },
+    {
+      "key": "08-0",
+      "word": "la tarea",
+      "art": "paper",
+      "voice": "la tarea · 8/25 Recto · Recoge la tarea · Acción",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Recoge la tarea · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "08-1",
+      "word": "la tarea",
+      "art": "wagon",
+      "voice": "la tarea · 8/25 Recto · Lanza al carro · Acción",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Recoge la tarea · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "09-0",
+      "word": "obedecer",
+      "art": "west",
+      "voice": "obedecer · 9/25 Recto · Para obedecer ve al oeste",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Para obedecer ve al oeste"
+        ]
+      ]
+    },
+    {
+      "key": "09-1",
+      "word": "obedecer",
+      "art": "chain",
+      "voice": "obedecer · 9/25 Recto · Salta a la cadena",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Para obedecer ve al oeste"
+        ]
+      ]
+    },
+    {
+      "key": "09-2",
+      "word": "obedecer",
+      "art": "guard",
+      "voice": "obedecer · 9/25 Recto · Busca al guardia",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Para obedecer ve al oeste"
+        ]
+      ]
+    },
+    {
+      "key": "10-0",
+      "word": "la comunidad",
+      "art": "balloon",
+      "voice": "la comunidad · 10/25 Recto · Ayuda a la comunidad. Suelta un globo · Acción",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Ayuda a la comunidad. Suelta un globo · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "10-1",
+      "word": "la comunidad",
+      "art": "balloon",
+      "voice": "la comunidad · 10/25 Recto · Libera el otro · Acción",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Ayuda a la comunidad. Suelta un globo · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "11-0",
+      "word": "la hospitalidad",
+      "art": "linen",
+      "voice": "★ +6 · la hospitalidad · 11/25 Recto · Muestra hospitalidad. Sábanas · Acción",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "la hospitalidad. Muestra hospitalidad. Sábanas · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "11-1",
+      "word": "la hospitalidad",
+      "art": "rail",
+      "voice": "★ +6 · la hospitalidad · 11/25 Recto · Salta la vía",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "la hospitalidad. Muestra hospitalidad. Sábanas · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "11-2",
+      "word": "la hospitalidad",
+      "art": "hospital",
+      "voice": "★ +6 · la hospitalidad · 11/25 Recto · Entrégalas en la clínica",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "la hospitalidad. Muestra hospitalidad. Sábanas · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "12-0",
+      "word": "la oración",
+      "art": "child",
+      "voice": "la oración · 12/25 Recto · Empieza la oración con el niño · Acción",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Empieza la oración con el niño · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "12-1",
+      "word": "la oración",
+      "art": "chapel",
+      "voice": "la oración · 12/25 Recto · Corre a la capilla",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Empieza la oración con el niño · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "13-0",
+      "word": "el sermón",
+      "art": "bell",
+      "voice": "el sermón · 13/25 Recto · Para el sermón salta a la campana",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Para el sermón salta a la campana"
+        ]
+      ]
+    },
+    {
+      "key": "13-1",
+      "word": "el sermón",
+      "art": "book",
+      "voice": "el sermón · 13/25 Recto · Abre el libro · Acción",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Para el sermón salta a la campana"
+        ]
+      ]
+    },
+    {
+      "key": "14-0",
+      "word": "la unidad",
+      "art": "bandage",
+      "voice": "la unidad · 14/25 Recto · La unidad nos ayuda. Venda · Acción",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "La unidad nos ayuda. Venda · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "14-1",
+      "word": "la unidad",
+      "art": "injured",
+      "voice": "la unidad · 14/25 Recto · Cura al herido · Mantén Acción",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "La unidad nos ayuda. Venda · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "15-0",
+      "word": "la sequía",
+      "art": "sunGate",
+      "voice": "la sequía · 15/25 Recto · Hay sequía. Cruza al sol",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "la sequía. Hay sequía. Cruza al sol"
+        ]
+      ]
+    },
+    {
+      "key": "15-1",
+      "word": "la sequía",
+      "art": "ice",
+      "voice": "la sequía · 15/25 Recto · Derrite el hielo · Acción",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "la sequía. Hay sequía. Cruza al sol"
+        ]
+      ]
+    },
+    {
+      "key": "15-2",
+      "word": "la sequía",
+      "art": "well",
+      "voice": "la sequía · 15/25 Recto · Ve al pozo",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "la sequía. Hay sequía. Cruza al sol"
+        ]
+      ]
+    },
+    {
+      "key": "16-0",
+      "word": "cosechar",
+      "art": "seed",
+      "voice": "★ +6 · cosechar · 16/25 Recto · Para cosechar toma semillas · Acción",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Para cosechar toma semillas · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "16-1",
+      "word": "cosechar",
+      "art": "sprout",
+      "voice": "★ +6 · cosechar · 16/25 Recto · Salta al brote",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Para cosechar toma semillas · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "16-2",
+      "word": "cosechar",
+      "art": "wheat",
+      "voice": "★ +6 · cosechar · 16/25 Recto · Recoge trigo · Acción",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Para cosechar toma semillas · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "17-0",
+      "word": "la raíz",
+      "art": "carrot",
+      "voice": "la raíz · 17/25 Recto · Tira de la raíz · Acción",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Tira de la raíz · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "17-1",
+      "word": "la raíz",
+      "art": "branch",
+      "voice": "la raíz · 17/25 Recto · Lánzala a las ramas · Acción",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Tira de la raíz · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "18-0",
+      "word": "la dificultad",
+      "art": "greenTile",
+      "voice": "la dificultad · 18/25 Recto · Supera la dificultad. Verde · Acción",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Supera la dificultad. Verde · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "18-1",
+      "word": "la dificultad",
+      "art": "stairs",
+      "voice": "la dificultad · 18/25 Recto · Salta la escalera",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Supera la dificultad. Verde · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "18-2",
+      "word": "la dificultad",
+      "art": "flag",
+      "voice": "la dificultad · 18/25 Recto · Busca la bandera",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Supera la dificultad. Verde · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "19-0",
+      "word": "arreglar",
+      "art": "boards",
+      "voice": "arreglar · 19/25 Recto · Para arreglar la cerca empuja · Acción",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Para arreglar la cerca empuja · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "19-1",
+      "word": "arreglar",
+      "art": "pad",
+      "voice": "arreglar · 19/25 Recto · Lleva las tablas al centro",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Para arreglar la cerca empuja · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "20-0",
+      "word": "la tentación",
+      "art": "maul",
+      "voice": "la tentación · 20/25 Recto · Resiste la tentación. Huye del mazo",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Resiste la tentación. Huye del mazo"
+        ]
+      ]
+    },
+    {
+      "key": "20-1",
+      "word": "la tentación",
+      "art": "crate",
+      "voice": "la tentación · 20/25 Recto · Salta la caja",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Resiste la tentación. Huye del mazo"
+        ]
+      ]
+    },
+    {
+      "key": "20-2",
+      "word": "la tentación",
+      "art": "gate",
+      "voice": "la tentación · 20/25 Recto · Entra sin saltar",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Resiste la tentación. Huye del mazo"
+        ]
+      ]
+    },
+    {
+      "key": "21-0",
+      "word": "la prueba",
+      "art": "spring",
+      "voice": "★ +6 · la prueba · 21/25 Recto · Para la prueba salta al resorte",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Para la prueba salta al resorte"
+        ]
+      ]
+    },
+    {
+      "key": "21-1",
+      "word": "la prueba",
+      "art": "pool",
+      "voice": "★ +6 · la prueba · 21/25 Recto · Cruza el agua",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Para la prueba salta al resorte"
+        ]
+      ]
+    },
+    {
+      "key": "21-2",
+      "word": "la prueba",
+      "art": "flag",
+      "voice": "★ +6 · la prueba · 21/25 Recto · Busca la bandera",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Para la prueba salta al resorte"
+        ]
+      ]
+    },
+    {
+      "key": "22-0",
+      "word": "luchar",
+      "art": "cloak",
+      "voice": "luchar · 22/25 Recto · Para luchar ponte la capa · Acción",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Para luchar ponte la capa · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "22-1",
+      "word": "luchar",
+      "art": "gust",
+      "voice": "luchar · 22/25 Recto · Cruza el viento",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Para luchar ponte la capa · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "23-0",
+      "word": "la consecuencia",
+      "art": "paper",
+      "voice": "la consecuencia · 23/25 Recto · Lee la consecuencia. Nota · Acción",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Lee la consecuencia. Nota · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "23-1",
+      "word": "la consecuencia",
+      "art": "stamp",
+      "voice": "la consecuencia · 23/25 Recto · Sella el papel · Acción",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Lee la consecuencia. Nota · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "23-2",
+      "word": "la consecuencia",
+      "art": "castle",
+      "voice": "la consecuencia · 23/25 Recto · Entrega en el castillo",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Lee la consecuencia. Nota · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "24-0",
+      "word": "demostrar",
+      "art": "crest",
+      "voice": "demostrar · 24/25 Recto · Para demostrar tu valor toma el escudo · Acción",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Para demostrar tu valor toma el escudo · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "24-1",
+      "word": "demostrar",
+      "art": "dove",
+      "voice": "demostrar · 24/25 Recto · Llévalo a la paloma",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Para demostrar tu valor toma el escudo · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "25-0",
+      "word": "admitir",
+      "art": "firefly",
+      "voice": "admitir · 25/25 Recto · Para admitir el error busca luz · Acción",
+      "spoken": [
+        [
+          24,
+          "es-ES",
+          "Para admitir el error busca luz · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "25-1",
+      "word": "admitir",
+      "art": "darkLamp",
+      "voice": "admitir · 25/25 Recto · Enciende el farol · Acción",
+      "spoken": [
+        [
+          24,
+          "es-ES",
+          "Para admitir el error busca luz · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "25-2",
+      "word": "admitir",
+      "art": "gate",
+      "voice": "admitir · 25/25 Recto · Abre la puerta · Acción",
+      "spoken": [
+        [
+          24,
+          "es-ES",
+          "Para admitir el error busca luz · Acción"
+        ]
+      ]
+    }
+  ],
+  "calls": [
+    [
+      0,
+      "es-ES",
+      "Corrige la mentira con tiza · Acción"
+    ],
+    [
+      1,
+      "es-ES",
+      "Evita el fracaso. Huye del dragón"
+    ],
+    [
+      2,
+      "es-ES",
+      "Para cumplir el encargo elige norte · Acción"
+    ],
+    [
+      3,
+      "es-ES",
+      "Semilla para la tierra · Acción"
+    ],
+    [
+      4,
+      "es-ES",
+      "Resuelve el problema. Luciérnaga · Acción"
+    ],
+    [
+      5,
+      "es-ES",
+      "el jefe. Sigue al jefe"
+    ],
+    [
+      6,
+      "es-ES",
+      "Esquiva el rayo por la izquierda"
+    ],
+    [
+      6,
+      "es-ES",
+      "Escapa de la tormenta"
+    ],
+    [
+      7,
+      "es-ES",
+      "Recoge la tarea · Acción"
+    ],
+    [
+      8,
+      "es-ES",
+      "Para obedecer ve al oeste"
+    ],
+    [
+      9,
+      "es-ES",
+      "Ayuda a la comunidad. Suelta un globo · Acción"
+    ],
+    [
+      10,
+      "es-ES",
+      "la hospitalidad. Muestra hospitalidad. Sábanas · Acción"
+    ],
+    [
+      11,
+      "es-ES",
+      "Empieza la oración con el niño · Acción"
+    ],
+    [
+      12,
+      "es-ES",
+      "Para el sermón salta a la campana"
+    ],
+    [
+      13,
+      "es-ES",
+      "La unidad nos ayuda. Venda · Acción"
+    ],
+    [
+      14,
+      "es-ES",
+      "la sequía. Hay sequía. Cruza al sol"
+    ],
+    [
+      15,
+      "es-ES",
+      "Para cosechar toma semillas · Acción"
+    ],
+    [
+      16,
+      "es-ES",
+      "Tira de la raíz · Acción"
+    ],
+    [
+      17,
+      "es-ES",
+      "Supera la dificultad. Verde · Acción"
+    ],
+    [
+      18,
+      "es-ES",
+      "Para arreglar la cerca empuja · Acción"
+    ],
+    [
+      19,
+      "es-ES",
+      "Resiste la tentación. Huye del mazo"
+    ],
+    [
+      20,
+      "es-ES",
+      "Para la prueba salta al resorte"
+    ],
+    [
+      21,
+      "es-ES",
+      "Para luchar ponte la capa · Acción"
+    ],
+    [
+      22,
+      "es-ES",
+      "Lee la consecuencia. Nota · Acción"
+    ],
+    [
+      23,
+      "es-ES",
+      "Para demostrar tu valor toma el escudo · Acción"
+    ],
+    [
+      24,
+      "es-ES",
+      "Para admitir el error busca luz · Acción"
+    ]
+  ],
+  "done": true,
+  "awarded": 25,
+  "shots": 241
+}

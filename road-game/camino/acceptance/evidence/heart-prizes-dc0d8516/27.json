@@ -1,0 +1,98 @@
+{
+  "game": 27,
+  "build": "dc0d8516768a1e4863d2ef32a04a0b68c992ab156a6597761d1ee4d7434b18f1",
+  "errors": [],
+  "final": {
+    "prizes": [
+      {
+        "level": "challenge",
+        "point": 0,
+        "action": "Tramos de plata",
+        "lives": 4,
+        "frame": 480
+      },
+      {
+        "level": "challenge",
+        "point": 1,
+        "action": "Tramos de plata",
+        "lives": 5,
+        "frame": 2032
+      },
+      {
+        "level": "path/0",
+        "point": 0,
+        "action": "compartir",
+        "lives": 6,
+        "frame": 1831
+      },
+      {
+        "level": "path/0",
+        "point": 1,
+        "action": "la cuenta",
+        "lives": 8,
+        "frame": 3914
+      },
+      {
+        "level": "path/1",
+        "point": 0,
+        "action": "tonto",
+        "lives": 10,
+        "frame": 6764
+      },
+      {
+        "level": "path/1",
+        "point": 1,
+        "action": "débil",
+        "lives": 10,
+        "frame": 8626
+      },
+      {
+        "level": "path/2",
+        "point": 0,
+        "action": "la ropa",
+        "lives": 10,
+        "frame": 11588
+      },
+      {
+        "level": "path/2",
+        "point": 1,
+        "action": "gastar",
+        "lives": 11,
+        "frame": 13803
+      },
+      {
+        "level": "path/3",
+        "point": 0,
+        "action": "esperar",
+        "lives": 13,
+        "frame": 16212
+      },
+      {
+        "level": "path/3",
+        "point": 1,
+        "action": "fácil",
+        "lives": 15,
+        "frame": 17507
+      },
+      {
+        "level": "path/4",
+        "point": 0,
+        "action": "creer",
+        "lives": 16,
+        "frame": 19417
+      },
+      {
+        "level": "path/4",
+        "point": 1,
+        "action": "además",
+        "lives": 17,
+        "frame": 23179
+      }
+    ],
+    "lives": 17,
+    "awarded": 24,
+    "inChallenge": false,
+    "done": true
+  },
+  "passed": true
+}

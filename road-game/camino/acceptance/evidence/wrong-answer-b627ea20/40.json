@@ -1,0 +1,19 @@
+{
+  "game": 40,
+  "build": "b627ea2055193f0e065656ddc17bb3a0b1cc81647cfbf7ed6596fb77a16420c5",
+  "errors": [],
+  "before": {
+    "word": "el dilema",
+    "lives": 3,
+    "shield": 0
+  },
+  "after": {
+    "lives": 2,
+    "hints": 1,
+    "shield": 0,
+    "revive": 0,
+    "enemySlow": 1,
+    "coinBonus": 1
+  },
+  "passed": true
+}

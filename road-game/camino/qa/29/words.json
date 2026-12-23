@@ -1,0 +1,648 @@
+[
+  {
+    "word": "cuidado",
+    "es": "Ten cuidado con las ramas. Ponte el casco y pasa por el jardín.",
+    "hint": "El sombrero se rompe.",
+    "actions": [
+      {
+        "k": "helm",
+        "op": "protect",
+        "x": 8,
+        "y": 3
+      },
+      {
+        "k": "branch",
+        "op": "guard",
+        "x": 26,
+        "y": 3
+      }
+    ],
+    "wrong": [
+      "hat"
+    ]
+  },
+  {
+    "word": "regla",
+    "es": "Lee la regla del muelle y entrega el aviso al pájaro antes de embarcar.",
+    "hint": "Busca el cartel del puerto.",
+    "actions": [
+      {
+        "k": "sign",
+        "op": "wait",
+        "x": 36,
+        "y": 4
+      },
+      {
+        "k": "mail",
+        "op": "take",
+        "x": 44,
+        "y": 4
+      },
+      {
+        "k": "dove",
+        "op": "bird",
+        "x": 49,
+        "y": 4
+      },
+      {
+        "k": "raft",
+        "op": "ferry",
+        "x": 53,
+        "y": 4
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "el éxito",
+    "es": "Para alcanzar el éxito toma la luz y cruza las espinas sin tocar el agua.",
+    "hint": "La rama seca no da luz.",
+    "actions": [
+      {
+        "k": "star",
+        "op": "protect",
+        "x": 74,
+        "y": 3
+      },
+      {
+        "k": "thorn",
+        "op": "guard",
+        "x": 92,
+        "y": 3
+      }
+    ],
+    "wrong": [
+      "branch"
+    ]
+  },
+  {
+    "word": "letra",
+    "es": "Guía la luciérnaga a la lámpara y busca cada letra de LUZ en orden.",
+    "hint": "Empieza por la ele.",
+    "actions": [
+      {
+        "k": "firefly",
+        "op": "take",
+        "x": 101,
+        "y": 0
+      },
+      {
+        "k": "lamp",
+        "op": "light",
+        "x": 107,
+        "y": 4
+      },
+      {
+        "k": "L",
+        "op": "spell",
+        "x": 111,
+        "y": 4
+      },
+      {
+        "k": "U",
+        "op": "spell",
+        "x": 116,
+        "y": 4
+      },
+      {
+        "k": "Z",
+        "op": "spell",
+        "x": 121,
+        "y": 4
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "frase",
+    "es": "Termina la frase del libro y sella el papel en la torre.",
+    "hint": "El mapa no contiene la frase.",
+    "actions": [
+      {
+        "k": "book",
+        "op": "wait",
+        "x": 127,
+        "y": 3
+      },
+      {
+        "k": "paper",
+        "op": "take",
+        "x": 134,
+        "y": 3
+      },
+      {
+        "k": "stamp",
+        "op": "stamp",
+        "x": 143,
+        "y": 3
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "sembrar",
+    "es": "Para sembrar toma la semilla, planta la flor y rebota hacia la balsa. Salta en verde.",
+    "hint": "Toca el muelle verde en el extremo del recorrido.",
+    "actions": [
+      {
+        "k": "seed",
+        "op": "take",
+        "x": 8,
+        "y": 3
+      },
+      {
+        "k": "soil",
+        "op": "plant",
+        "x": 15,
+        "y": 3
+      },
+      {
+        "k": "flower",
+        "op": "bounce",
+        "x": 21,
+        "y": 3
+      },
+      {
+        "k": "raft",
+        "op": "loop",
+        "x": 27,
+        "y": 3
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "el error",
+    "es": "Corrige el error del aviso y entrega el papel al ave cuando pase.",
+    "hint": "Borra la marca antes de enviarlo.",
+    "actions": [
+      {
+        "k": "chalk",
+        "op": "take",
+        "x": 65,
+        "y": 3
+      },
+      {
+        "k": "paper",
+        "op": "take",
+        "x": 71,
+        "y": 3
+      },
+      {
+        "k": "dove",
+        "op": "bird",
+        "x": 76,
+        "y": 3
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "el trabajador",
+    "es": "El trabajador salta dos veces al acabar. Imítalo y toca la campana.",
+    "hint": "Busca al trabajador junto al molino.",
+    "actions": [
+      {
+        "k": "neighbor",
+        "op": "echo",
+        "x": 84,
+        "y": 3
+      },
+      {
+        "k": "bell",
+        "op": "use",
+        "x": 96,
+        "y": 4
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "el salario",
+    "es": "Reúne el salario de cinco monedas con el imán y deposítalo en la bolsa.",
+    "hint": "El martillo no atrae metal.",
+    "actions": [
+      {
+        "k": "magnet",
+        "op": "take",
+        "x": 101,
+        "y": 4
+      },
+      {
+        "k": "coin",
+        "op": "harvest",
+        "x": 111,
+        "y": 4
+      },
+      {
+        "k": "bag",
+        "op": "use",
+        "x": 118,
+        "y": 4
+      }
+    ],
+    "wrong": [
+      "stick"
+    ]
+  },
+  {
+    "word": "dirigir",
+    "es": "Para dirigir la balsa mira al este. Sube por la cuerda al puesto del guía.",
+    "hint": "La señal del oeste apunta al huerto.",
+    "actions": [
+      {
+        "k": "east",
+        "op": "use",
+        "x": 123,
+        "y": 0
+      },
+      {
+        "k": "chain",
+        "op": "climb",
+        "x": 128,
+        "y": 0
+      },
+      {
+        "k": "flag",
+        "op": "walk",
+        "x": 132,
+        "y": 4
+      }
+    ],
+    "wrong": [
+      "west"
+    ]
+  },
+  {
+    "word": "la limosna",
+    "es": "Entrega la limosna de pan a la niña y al anciano del huerto.",
+    "hint": "Busca pan en la cesta.",
+    "actions": [
+      {
+        "k": "bread",
+        "op": "take",
+        "x": 8,
+        "y": 3
+      },
+      {
+        "k": "child",
+        "op": "serve",
+        "x": 16,
+        "y": 3
+      },
+      {
+        "k": "neighbor",
+        "op": "serve",
+        "x": 28,
+        "y": 6
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "congregarse",
+    "es": "Para congregarse en el huerto espera al niño y corre al botón de reunión.",
+    "hint": "Corre en cuanto se reúna la gente.",
+    "actions": [
+      {
+        "k": "child",
+        "op": "wait",
+        "x": 35,
+        "y": 6
+      },
+      {
+        "k": "pad",
+        "op": "dash",
+        "x": 51,
+        "y": 6
+      },
+      {
+        "k": "bell",
+        "op": "use",
+        "x": 59,
+        "y": 6
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "el ministerio",
+    "es": "Lleva la medicina del ministerio a la clínica sobre el embarcadero.",
+    "hint": "Evita la botella de vino.",
+    "actions": [
+      {
+        "k": "medicine",
+        "op": "take",
+        "x": 65,
+        "y": 3
+      },
+      {
+        "k": "hospital",
+        "op": "serve",
+        "x": 87,
+        "y": 6
+      }
+    ],
+    "wrong": [
+      "bottle"
+    ]
+  },
+  {
+    "word": "el mundo",
+    "es": "El mundo está en el mapa. Llama a la balsa y llévalo al otro lado.",
+    "hint": "Embarca después de tocar la campana.",
+    "actions": [
+      {
+        "k": "map",
+        "op": "take",
+        "x": 92,
+        "y": 3
+      },
+      {
+        "k": "bell",
+        "op": "use",
+        "x": 95,
+        "y": 0
+      },
+      {
+        "k": "raft",
+        "op": "ferry",
+        "x": 100,
+        "y": 0
+      },
+      {
+        "k": "table",
+        "op": "serve",
+        "x": 127,
+        "y": 4
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "lengua",
+    "es": "La lengua de la campana está trabada. Salta dos veces bajo las campanas.",
+    "hint": "Toca ambas con la cabeza.",
+    "actions": [
+      {
+        "k": "bell",
+        "op": "bump",
+        "x": 133,
+        "y": 4
+      },
+      {
+        "k": "bell",
+        "op": "bump",
+        "x": 140,
+        "y": 4
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "el relámpago",
+    "es": "El relámpago revela la escalera. Enciende la lámpara y gira la rueda del río.",
+    "hint": "Sube al escalón iluminado.",
+    "actions": [
+      {
+        "k": "darkLamp",
+        "op": "light",
+        "x": 8,
+        "y": 3
+      },
+      {
+        "k": "hidden",
+        "op": "open",
+        "x": 25,
+        "y": 6
+      },
+      {
+        "k": "gear",
+        "op": "balance",
+        "x": 34,
+        "y": 0
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "cocina",
+    "es": "Entra en la cocina. Come sopa y rompe el cajón del fogón.",
+    "hint": "Elige la olla caliente.",
+    "actions": [
+      {
+        "k": "pot",
+        "op": "use",
+        "x": 48,
+        "y": 4
+      },
+      {
+        "k": "soup",
+        "op": "power",
+        "x": 56,
+        "y": 4
+      },
+      {
+        "k": "crate",
+        "op": "smash",
+        "x": 65,
+        "y": 4
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "la creación",
+    "es": "Cuida la creación. Planta una flor, riégala y rebota sobre sus pétalos.",
+    "hint": "No plantes una piedra.",
+    "actions": [
+      {
+        "k": "seed",
+        "op": "take",
+        "x": 74,
+        "y": 3
+      },
+      {
+        "k": "soil",
+        "op": "plant",
+        "x": 79,
+        "y": 3
+      },
+      {
+        "k": "water",
+        "op": "take",
+        "x": 85,
+        "y": 3
+      },
+      {
+        "k": "flower",
+        "op": "bounce",
+        "x": 95,
+        "y": 3
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "sala",
+    "es": "Entra en la sala por la puerta alta y salta sobre la estrella del techo.",
+    "hint": "La puerta baja da al molino.",
+    "actions": [
+      {
+        "k": "door",
+        "op": "open",
+        "x": 104,
+        "y": 6
+      },
+      {
+        "k": "star",
+        "op": "bounce",
+        "x": 121,
+        "y": 6
+      }
+    ],
+    "wrong": [
+      "door"
+    ]
+  },
+  {
+    "word": "ganar",
+    "es": "Para ganar el paso del espino toma el escudo que brilla.",
+    "hint": "El plato solo refleja la luz.",
+    "actions": [
+      {
+        "k": "shield",
+        "op": "protect",
+        "x": 130,
+        "y": 3
+      },
+      {
+        "k": "thorn",
+        "op": "guard",
+        "x": 143,
+        "y": 3
+      }
+    ],
+    "wrong": [
+      "plate"
+    ]
+  },
+  {
+    "word": "caer",
+    "es": "Para no caer al agua salta de piedra en piedra y desembarca cuando el muelle brille.",
+    "hint": "Toca para saltar al llegar a la isla.",
+    "actions": [
+      {
+        "k": "stone",
+        "op": "land",
+        "x": 8,
+        "y": 3
+      },
+      {
+        "k": "rock",
+        "op": "land",
+        "x": 16,
+        "y": 3
+      },
+      {
+        "k": "raft",
+        "op": "loop",
+        "x": 25,
+        "y": 3
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "papel",
+    "es": "Guía la luz hasta la lámpara para leer el papel de la orilla.",
+    "hint": "La abeja no brilla.",
+    "actions": [
+      {
+        "k": "firefly",
+        "op": "take",
+        "x": 67,
+        "y": 3
+      },
+      {
+        "k": "darkLamp",
+        "op": "light",
+        "x": 74,
+        "y": 3
+      },
+      {
+        "k": "paper",
+        "op": "take",
+        "x": 81,
+        "y": 3
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "la razón",
+    "es": "Busca la razón del mensaje en el libro y sella tu respuesta en la torre.",
+    "hint": "Lee la página antes de sellar.",
+    "actions": [
+      {
+        "k": "book",
+        "op": "wait",
+        "x": 90,
+        "y": 3
+      },
+      {
+        "k": "paper",
+        "op": "take",
+        "x": 94,
+        "y": 6
+      },
+      {
+        "k": "stamp",
+        "op": "stamp",
+        "x": 102,
+        "y": 6
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "el propósito",
+    "es": "Comunica el propósito del viaje. Da el mensaje al ave blanca.",
+    "hint": "El cuervo no conoce el destino.",
+    "actions": [
+      {
+        "k": "mail",
+        "op": "take",
+        "x": 110,
+        "y": 6
+      },
+      {
+        "k": "dove",
+        "op": "bird",
+        "x": 119,
+        "y": 3
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "caja",
+    "es": "Recoge la caja y lánzala al carro desde la marca dorada del muelle.",
+    "hint": "Sube al borde de la isla para lanzar.",
+    "actions": [
+      {
+        "k": "crate",
+        "op": "take",
+        "x": 124,
+        "y": 3
+      },
+      {
+        "k": "wagon",
+        "op": "toss",
+        "x": 133,
+        "y": 3
+      }
+    ],
+    "wrong": []
+  }
+]

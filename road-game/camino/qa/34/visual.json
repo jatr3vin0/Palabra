@@ -1,0 +1,1044 @@
+{
+  "seen": [
+    {
+      "key": "01-0",
+      "word": "apoyar",
+      "art": "star",
+      "voice": "★ +6 · apoyar · 1/25 Derecha → · Sube · Para apoyar a los cautivos lanza la estrella · Acción\nto support",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Para apoyar a los cautivos lanza la estrella"
+        ]
+      ]
+    },
+    {
+      "key": "01-1",
+      "word": "apoyar",
+      "art": "star",
+      "voice": "★ +6 · apoyar · 1/25 Derecha → · Libera el otro globo · Acción\nto support",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Para apoyar a los cautivos lanza la estrella"
+        ]
+      ]
+    },
+    {
+      "key": "02-0",
+      "word": "la redención",
+      "art": "arrowKey",
+      "voice": "la redención · 2/25 Derecha → · La redención requiere la llave de flecha. Tómala · Acción",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "La redención requiere la llave de flecha. Tómala"
+        ]
+      ]
+    },
+    {
+      "key": "02-1",
+      "word": "la redención",
+      "art": "lock",
+      "voice": "la redención · 2/25 Derecha → · Sube · Abre el candado · Acción",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "La redención requiere la llave de flecha. Tómala"
+        ]
+      ]
+    },
+    {
+      "key": "03-0",
+      "word": "la evidencia",
+      "art": "picture",
+      "voice": "la evidencia · 3/25 Derecha → · Busca la evidencia en el cuadro · Acción",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Busca la evidencia en el cuadro"
+        ]
+      ]
+    },
+    {
+      "key": "03-1",
+      "word": "la evidencia",
+      "art": "paper",
+      "voice": "la evidencia · 3/25 Derecha → · Toma la hoja · Acción",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Busca la evidencia en el cuadro"
+        ]
+      ]
+    },
+    {
+      "key": "03-2",
+      "word": "la evidencia",
+      "art": "dove",
+      "voice": "la evidencia · 3/25 Derecha → · Baja · Envíala con la paloma · Acción",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Busca la evidencia en el cuadro"
+        ]
+      ]
+    },
+    {
+      "key": "04-0",
+      "word": "la gracia",
+      "art": "medicine",
+      "voice": "la gracia · 4/25 ← Izquierda · Baja · Comparte la gracia. Toma medicina · Acción",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Comparte la gracia. Toma medicina"
+        ]
+      ]
+    },
+    {
+      "key": "04-1",
+      "word": "la gracia",
+      "art": "hospital",
+      "voice": "la gracia · 4/25 ← Izquierda · Sube · Entrégala en la clínica · Acción",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Comparte la gracia. Toma medicina"
+        ]
+      ]
+    },
+    {
+      "key": "05-0",
+      "word": "sugerir",
+      "art": "firefly",
+      "voice": "sugerir · 5/25 ← Izquierda · Para sugerir una salida toma la luciérnaga · Acción",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Para sugerir una salida toma la luciérnaga"
+        ]
+      ]
+    },
+    {
+      "key": "05-1",
+      "word": "sugerir",
+      "art": "darkLamp",
+      "voice": "sugerir · 5/25 ← Izquierda · Baja · Enciende el farol · Acción",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Para sugerir una salida toma la luciérnaga"
+        ]
+      ]
+    },
+    {
+      "key": "05-2",
+      "word": "sugerir",
+      "art": "gate",
+      "voice": "sugerir · 5/25 ← Izquierda · Baja · Abre la puerta · Acción",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Para sugerir una salida toma la luciérnaga"
+        ]
+      ]
+    },
+    {
+      "key": "06-0",
+      "word": "arrepentirse",
+      "art": "bandage",
+      "voice": "★ +6 · arrepentirse · 6/25 Derecha → · Sube · Tras arrepentirse necesita una venda. Tómala · Acción",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Tras arrepentirse necesita una venda. Tómala"
+        ]
+      ]
+    },
+    {
+      "key": "06-1",
+      "word": "arrepentirse",
+      "art": "injured",
+      "voice": "★ +6 · arrepentirse · 6/25 Derecha → · Ayúdalo · Mantén Acción",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Tras arrepentirse necesita una venda. Tómala"
+        ]
+      ]
+    },
+    {
+      "key": "06-2",
+      "word": "arrepentirse",
+      "art": "lamp",
+      "voice": "★ +6 · arrepentirse · 6/25 Derecha → · Baja · Activa la luz siete segundos · Acción",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Tras arrepentirse necesita una venda. Tómala"
+        ]
+      ]
+    },
+    {
+      "key": "07-0",
+      "word": "la ley",
+      "art": "paper",
+      "voice": "la ley · 7/25 Derecha → · Recoge la ley escrita · Acción",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Recoge la ley escrita"
+        ]
+      ]
+    },
+    {
+      "key": "07-1",
+      "word": "la ley",
+      "art": "stamp",
+      "voice": "la ley · 7/25 Derecha → · Sube · Pon el sello · Acción",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Recoge la ley escrita"
+        ]
+      ]
+    },
+    {
+      "key": "07-2",
+      "word": "la ley",
+      "art": "book",
+      "voice": "la ley · 7/25 ← Izquierda · Pon la hoja en el libro · Acción",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Recoge la ley escrita"
+        ]
+      ]
+    },
+    {
+      "key": "08-0",
+      "word": "la humildad",
+      "art": "bread",
+      "voice": "la humildad · 8/25 ← Izquierda · Baja · Sirve con humildad. Toma pan · Acción",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "la humildad. Sirve con humildad. Toma pan"
+        ]
+      ]
+    },
+    {
+      "key": "08-1",
+      "word": "la humildad",
+      "art": "neighbor",
+      "voice": "la humildad · 8/25 ← Izquierda · Sube · Dale pan al vecino · Acción",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "la humildad. Sirve con humildad. Toma pan"
+        ]
+      ]
+    },
+    {
+      "key": "08-2",
+      "word": "la humildad",
+      "art": "child",
+      "voice": "la humildad · 8/25 ← Izquierda · Comparte con el niño · Acción",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "la humildad. Sirve con humildad. Toma pan"
+        ]
+      ]
+    },
+    {
+      "key": "09-0",
+      "word": "el perdón",
+      "art": "star",
+      "voice": "el perdón · 9/25 ← Izquierda · Baja · El perdón libera. Lanza la estrella · Acción",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "El perdón libera. Lanza la estrella"
+        ]
+      ]
+    },
+    {
+      "key": "09-1",
+      "word": "el perdón",
+      "art": "star",
+      "voice": "el perdón · 9/25 Derecha → · Libera el segundo globo · Acción",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "El perdón libera. Lanza la estrella"
+        ]
+      ]
+    },
+    {
+      "key": "09-2",
+      "word": "el perdón",
+      "art": "lock",
+      "voice": "el perdón · 9/25 Derecha → · Baja · Abre el candado · Acción",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "El perdón libera. Lanza la estrella"
+        ]
+      ]
+    },
+    {
+      "key": "10-0",
+      "word": "la pobreza",
+      "art": "basket",
+      "voice": "la pobreza · 10/25 Derecha → · Sube · Alivia la pobreza. Toma la cesta · Acción",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Alivia la pobreza. Toma la cesta"
+        ]
+      ]
+    },
+    {
+      "key": "10-1",
+      "word": "la pobreza",
+      "art": "bread",
+      "voice": "la pobreza · 10/25 Derecha → · Recoge el pan · Acción",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Alivia la pobreza. Toma la cesta"
+        ]
+      ]
+    },
+    {
+      "key": "10-2",
+      "word": "la pobreza",
+      "art": "hospital",
+      "voice": "la pobreza · 10/25 Derecha → · Sube · Entrégalo en la clínica · Acción",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Alivia la pobreza. Toma la cesta"
+        ]
+      ]
+    },
+    {
+      "key": "11-0",
+      "word": "en efecto",
+      "art": "lamp",
+      "voice": "★ +6 · en efecto · 11/25 Derecha → · Sube · En efecto falta luz. Enciende el farol · Acción",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "En efecto falta luz. Enciende el farol"
+        ]
+      ]
+    },
+    {
+      "key": "11-1",
+      "word": "en efecto",
+      "art": "mail",
+      "voice": "★ +6 · en efecto · 11/25 Derecha → · Toma la carta · Acción",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "En efecto falta luz. Enciende el farol"
+        ]
+      ]
+    },
+    {
+      "key": "11-2",
+      "word": "en efecto",
+      "art": "dove",
+      "voice": "★ +6 · en efecto · 11/25 Derecha → · Sube · Envía con la paloma · Acción",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "En efecto falta luz. Enciende el farol"
+        ]
+      ]
+    },
+    {
+      "key": "12-0",
+      "word": "la libertad",
+      "art": "bigKey",
+      "voice": "la libertad · 12/25 Derecha → · Busca la libertad. Toma la llave grande · Acción",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Busca la libertad. Toma la llave grande"
+        ]
+      ]
+    },
+    {
+      "key": "12-1",
+      "word": "la libertad",
+      "art": "lock",
+      "voice": "la libertad · 12/25 Derecha → · Abre el candado · Acción",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Busca la libertad. Toma la llave grande"
+        ]
+      ]
+    },
+    {
+      "key": "12-2",
+      "word": "la libertad",
+      "art": "guard",
+      "voice": "la libertad · 12/25 Derecha → · Baja · Libera al guardia · Acción",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Busca la libertad. Toma la llave grande"
+        ]
+      ]
+    },
+    {
+      "key": "13-0",
+      "word": "la justicia",
+      "art": "statue",
+      "voice": "la justicia · 13/25 Derecha → · Equilibra la justicia. Empuja desde la izquierda",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Equilibra la justicia. Empuja desde la izquierda"
+        ]
+      ]
+    },
+    {
+      "key": "13-1",
+      "word": "la justicia",
+      "art": "lever",
+      "voice": "la justicia · 13/25 Derecha → · Sube · Mueve la palanca · Acción",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Equilibra la justicia. Empuja desde la izquierda"
+        ]
+      ]
+    },
+    {
+      "key": "14-0",
+      "word": "el pueblo",
+      "art": "city",
+      "voice": "el pueblo · 14/25 ← Izquierda · Vuelve al pueblo",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "el pueblo. Vuelve al pueblo"
+        ]
+      ]
+    },
+    {
+      "key": "14-1",
+      "word": "el pueblo",
+      "art": "neighbor",
+      "voice": "el pueblo · 14/25 ← Izquierda · Sube · Salta dos veces con el vecino",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "el pueblo. Vuelve al pueblo"
+        ]
+      ]
+    },
+    {
+      "key": "14-2",
+      "word": "el pueblo",
+      "art": "child",
+      "voice": "el pueblo · 14/25 ← Izquierda · Salta dos veces con el niño",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "el pueblo. Vuelve al pueblo"
+        ]
+      ]
+    },
+    {
+      "key": "15-0",
+      "word": "la viuda",
+      "art": "well",
+      "voice": "la viuda · 15/25 ← Izquierda · Baja · Para la viuda toma agua del pozo · Acción",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Para la viuda toma agua del pozo"
+        ]
+      ]
+    },
+    {
+      "key": "15-1",
+      "word": "la viuda",
+      "art": "mother",
+      "voice": "la viuda · 15/25 ← Izquierda · Ayúdala · Mantén Acción",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Para la viuda toma agua del pozo"
+        ]
+      ]
+    },
+    {
+      "key": "15-2",
+      "word": "la viuda",
+      "art": "lamp",
+      "voice": "la viuda · 15/25 ← Izquierda · Baja · Enciende el farol · Acción",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Para la viuda toma agua del pozo"
+        ]
+      ]
+    },
+    {
+      "key": "16-0",
+      "word": "la desconfianza",
+      "art": "shield",
+      "voice": "★ +6 · la desconfianza · 16/25 Derecha → · Sube · Supera la desconfianza. Toma el escudo · Acción",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Supera la desconfianza. Toma el escudo"
+        ]
+      ]
+    },
+    {
+      "key": "16-1",
+      "word": "la desconfianza",
+      "art": "thorn",
+      "voice": "★ +6 · la desconfianza · 16/25 Derecha → · Cruza las espinas",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Supera la desconfianza. Toma el escudo"
+        ]
+      ]
+    },
+    {
+      "key": "17-0",
+      "word": "la soledad",
+      "art": "pine",
+      "voice": "la soledad · 17/25 Derecha → · Sube · En la soledad espera bajo el pino",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "En la soledad espera bajo el pino"
+        ]
+      ]
+    },
+    {
+      "key": "17-1",
+      "word": "la soledad",
+      "art": "sunset",
+      "voice": "la soledad · 17/25 Derecha → · Ve al atardecer",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "En la soledad espera bajo el pino"
+        ]
+      ]
+    },
+    {
+      "key": "17-2",
+      "word": "la soledad",
+      "art": "lever",
+      "voice": "la soledad · 17/25 Derecha → · Baja · Tira de la palanca · Acción",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "En la soledad espera bajo el pino"
+        ]
+      ]
+    },
+    {
+      "key": "18-0",
+      "word": "la decepción",
+      "art": "bread",
+      "voice": "la decepción · 18/25 Derecha → · Baja · Alivia la decepción. Toma el pan · Acción",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Alivia la decepción. Toma el pan"
+        ]
+      ]
+    },
+    {
+      "key": "18-1",
+      "word": "la decepción",
+      "art": "child",
+      "voice": "la decepción · 18/25 ← Izquierda · Comparte con el niño · Acción",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Alivia la decepción. Toma el pan"
+        ]
+      ]
+    },
+    {
+      "key": "18-2",
+      "word": "la decepción",
+      "art": "mother",
+      "voice": "la decepción · 18/25 ← Izquierda · Sirve a mamá · Acción",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Alivia la decepción. Toma el pan"
+        ]
+      ]
+    },
+    {
+      "key": "19-0",
+      "word": "traicionar",
+      "art": "guard",
+      "voice": "traicionar · 19/25 Derecha → · Sube · Te quiere traicionar. Huye del guardia · Acción",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Te quiere traicionar. Huye del guardia"
+        ]
+      ]
+    },
+    {
+      "key": "19-1",
+      "word": "traicionar",
+      "art": "crate",
+      "voice": "traicionar · 19/25 Derecha → · Sube · Cae en la caja",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Te quiere traicionar. Huye del guardia"
+        ]
+      ]
+    },
+    {
+      "key": "19-2",
+      "word": "traicionar",
+      "art": "stack",
+      "voice": "traicionar · 19/25 Derecha → · Baja · Salta a la pila",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Te quiere traicionar. Huye del guardia"
+        ]
+      ]
+    },
+    {
+      "key": "19-3",
+      "word": "traicionar",
+      "art": "gate",
+      "voice": "traicionar · 19/25 Derecha → · Cruza la puerta",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Te quiere traicionar. Huye del guardia"
+        ]
+      ]
+    },
+    {
+      "key": "20-0",
+      "word": "la ternura",
+      "art": "star",
+      "voice": "la ternura · 20/25 Derecha → · Muestra ternura. Lanza una estrella · Acción",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "la ternura. Muestra ternura. Lanza una estrella"
+        ]
+      ]
+    },
+    {
+      "key": "20-1",
+      "word": "la ternura",
+      "art": "star",
+      "voice": "la ternura · 20/25 Derecha → · Libera el otro globo · Acción",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "la ternura. Muestra ternura. Lanza una estrella"
+        ]
+      ]
+    },
+    {
+      "key": "20-2",
+      "word": "la ternura",
+      "art": "chair",
+      "voice": "la ternura · 20/25 Derecha → · Espera en la silla",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "la ternura. Muestra ternura. Lanza una estrella"
+        ]
+      ]
+    },
+    {
+      "key": "21-0",
+      "word": "el anhelo",
+      "art": "lamp",
+      "voice": "★ +6 · el anhelo · 21/25 Derecha → · Sube · Sigue el anhelo de luz. Toma el farol · Acción",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Sigue el anhelo de luz. Toma el farol"
+        ]
+      ]
+    },
+    {
+      "key": "21-1",
+      "word": "el anhelo",
+      "art": "thorn",
+      "voice": "★ +6 · el anhelo · 21/25 Derecha → · Sube · Cruza las espinas",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Sigue el anhelo de luz. Toma el farol"
+        ]
+      ]
+    },
+    {
+      "key": "22-0",
+      "word": "si bien",
+      "art": "firefly",
+      "voice": "si bien · 22/25 Derecha → · Baja · Si bien hay sombra toma la luciérnaga · Acción",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Si bien hay sombra toma la luciérnaga"
+        ]
+      ]
+    },
+    {
+      "key": "22-1",
+      "word": "si bien",
+      "art": "lamp",
+      "voice": "si bien · 22/25 Derecha → · Enciende el farol · Acción",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Si bien hay sombra toma la luciérnaga"
+        ]
+      ]
+    },
+    {
+      "key": "23-0",
+      "word": "así pues",
+      "art": "paper",
+      "voice": "así pues · 23/25 Derecha → · Baja · Así pues toma la hoja · Acción",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Así pues toma la hoja"
+        ]
+      ]
+    },
+    {
+      "key": "23-1",
+      "word": "así pues",
+      "art": "stamp",
+      "voice": "así pues · 23/25 Derecha → · Séllala · Acción",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Así pues toma la hoja"
+        ]
+      ]
+    },
+    {
+      "key": "23-2",
+      "word": "así pues",
+      "art": "slot",
+      "voice": "así pues · 23/25 Derecha → · Sube · Ponla en la ranura · Acción",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Así pues toma la hoja"
+        ]
+      ]
+    },
+    {
+      "key": "24-0",
+      "word": "la providencia",
+      "art": "jug",
+      "voice": "la providencia · 24/25 Derecha → · La providencia da agua. Toma la jarra · Acción",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "La providencia da agua. Toma la jarra"
+        ]
+      ]
+    },
+    {
+      "key": "24-1",
+      "word": "la providencia",
+      "art": "well",
+      "voice": "la providencia · 24/25 Derecha → · Baja · Llénala en el pozo · Acción",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "La providencia da agua. Toma la jarra"
+        ]
+      ]
+    },
+    {
+      "key": "24-2",
+      "word": "la providencia",
+      "art": "hospital",
+      "voice": "la providencia · 24/25 Derecha → · Llévala a la clínica · Acción",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "La providencia da agua. Toma la jarra"
+        ]
+      ]
+    },
+    {
+      "key": "24-3",
+      "word": "la providencia",
+      "art": "child",
+      "voice": "la providencia · 24/25 Derecha → · Sirve al niño · Acción",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "La providencia da agua. Toma la jarra"
+        ]
+      ]
+    },
+    {
+      "key": "25-0",
+      "word": "la esencia",
+      "art": "flower",
+      "voice": "la esencia · 25/25 Derecha → · Extrae la esencia · Mantén Acción",
+      "spoken": [
+        [
+          24,
+          "es-ES",
+          "Extrae la esencia"
+        ]
+      ]
+    },
+    {
+      "key": "25-1",
+      "word": "la esencia",
+      "art": "bottle",
+      "voice": "la esencia · 25/25 Derecha → · Toma el frasco · Acción",
+      "spoken": [
+        [
+          24,
+          "es-ES",
+          "Extrae la esencia"
+        ]
+      ]
+    },
+    {
+      "key": "25-2",
+      "word": "la esencia",
+      "art": "dove",
+      "voice": "la esencia · 25/25 Derecha → · Sube · Dáselo a la paloma · Acción",
+      "spoken": [
+        [
+          24,
+          "es-ES",
+          "Extrae la esencia"
+        ]
+      ]
+    }
+  ],
+  "calls": [
+    [
+      0,
+      "es-ES",
+      "Para apoyar a los cautivos lanza la estrella"
+    ],
+    [
+      1,
+      "es-ES",
+      "La redención requiere la llave de flecha. Tómala"
+    ],
+    [
+      2,
+      "es-ES",
+      "Busca la evidencia en el cuadro"
+    ],
+    [
+      3,
+      "es-ES",
+      "Comparte la gracia. Toma medicina"
+    ],
+    [
+      4,
+      "es-ES",
+      "Para sugerir una salida toma la luciérnaga"
+    ],
+    [
+      5,
+      "es-ES",
+      "Tras arrepentirse necesita una venda. Tómala"
+    ],
+    [
+      6,
+      "es-ES",
+      "Recoge la ley escrita"
+    ],
+    [
+      7,
+      "es-ES",
+      "la humildad. Sirve con humildad. Toma pan"
+    ],
+    [
+      8,
+      "es-ES",
+      "El perdón libera. Lanza la estrella"
+    ],
+    [
+      9,
+      "es-ES",
+      "Alivia la pobreza. Toma la cesta"
+    ],
+    [
+      10,
+      "es-ES",
+      "En efecto falta luz. Enciende el farol"
+    ],
+    [
+      11,
+      "es-ES",
+      "Busca la libertad. Toma la llave grande"
+    ],
+    [
+      12,
+      "es-ES",
+      "Equilibra la justicia. Empuja desde la izquierda"
+    ],
+    [
+      13,
+      "es-ES",
+      "el pueblo. Vuelve al pueblo"
+    ],
+    [
+      14,
+      "es-ES",
+      "Para la viuda toma agua del pozo"
+    ],
+    [
+      15,
+      "es-ES",
+      "Supera la desconfianza. Toma el escudo"
+    ],
+    [
+      16,
+      "es-ES",
+      "En la soledad espera bajo el pino"
+    ],
+    [
+      17,
+      "es-ES",
+      "Alivia la decepción. Toma el pan"
+    ],
+    [
+      18,
+      "es-ES",
+      "Te quiere traicionar. Huye del guardia"
+    ],
+    [
+      19,
+      "es-ES",
+      "la ternura. Muestra ternura. Lanza una estrella"
+    ],
+    [
+      20,
+      "es-ES",
+      "Sigue el anhelo de luz. Toma el farol"
+    ],
+    [
+      21,
+      "es-ES",
+      "Si bien hay sombra toma la luciérnaga"
+    ],
+    [
+      22,
+      "es-ES",
+      "Así pues toma la hoja"
+    ],
+    [
+      23,
+      "es-ES",
+      "La providencia da agua. Toma la jarra"
+    ],
+    [
+      24,
+      "es-ES",
+      "Extrae la esencia"
+    ]
+  ],
+  "done": true,
+  "awarded": 25,
+  "shots": 220
+}

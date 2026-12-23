@@ -1,0 +1,914 @@
+{
+  "seen": [
+    {
+      "key": "01-0",
+      "word": "español",
+      "art": "@hola",
+      "voice": "★ +6 · español · 1/25 Derecha → · Busca «hola» en español · Acción\nSpanish",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Busca «hola» en español"
+        ]
+      ]
+    },
+    {
+      "key": "01-1",
+      "word": "español",
+      "art": "raft",
+      "voice": "★ +6 · español · 1/25 Derecha → · Sube a la balsa · Acción\nSpanish",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Busca «hola» en español"
+        ]
+      ]
+    },
+    {
+      "key": "01-2",
+      "word": "español",
+      "art": "neighbor",
+      "voice": "★ +6 · español · 1/25 Derecha → · Entrega la carta al cartero · Acción\nSpanish",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Busca «hola» en español"
+        ]
+      ]
+    },
+    {
+      "key": "02-0",
+      "word": "años",
+      "art": "candle",
+      "voice": "años · 2/25 Derecha → · Sube · Tres años. Enciende la primera vela · Acción",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Tres años. Enciende la primera vela"
+        ]
+      ]
+    },
+    {
+      "key": "02-1",
+      "word": "años",
+      "art": "candle",
+      "voice": "años · 2/25 Derecha → · Enciende la segunda vela · Acción",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Tres años. Enciende la primera vela"
+        ]
+      ]
+    },
+    {
+      "key": "02-2",
+      "word": "años",
+      "art": "candle",
+      "voice": "años · 2/25 Derecha → · Enciende la tercera vela · Acción",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Tres años. Enciende la primera vela"
+        ]
+      ]
+    },
+    {
+      "key": "02-3",
+      "word": "años",
+      "art": "cake",
+      "voice": "años · 2/25 Derecha → · Baja · Recoge la tarta · Acción",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Tres años. Enciende la primera vela"
+        ]
+      ]
+    },
+    {
+      "key": "02-4",
+      "word": "años",
+      "art": "dock",
+      "voice": "años · 2/25 ← Izquierda · Entrégala en el muelle · Acción",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Tres años. Enciende la primera vela"
+        ]
+      ]
+    },
+    {
+      "key": "03-0",
+      "word": "dos",
+      "art": "duck",
+      "voice": "dos · 3/25 Derecha → · Baja · Reúne dos patos. Toma uno · Acción",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Reúne dos patos. Toma uno"
+        ]
+      ]
+    },
+    {
+      "key": "03-1",
+      "word": "dos",
+      "art": "duck",
+      "voice": "dos · 3/25 Derecha → · Recoge el segundo pato · Acción",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Reúne dos patos. Toma uno"
+        ]
+      ]
+    },
+    {
+      "key": "03-2",
+      "word": "dos",
+      "art": "nest",
+      "voice": "dos · 3/25 Derecha → · Sube · Salta al nido",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Reúne dos patos. Toma uno"
+        ]
+      ]
+    },
+    {
+      "key": "04-0",
+      "word": "miércoles",
+      "art": "@miércoles",
+      "voice": "miércoles · 4/25 Derecha → · Baja · Elige miércoles · Acción",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Elige miércoles"
+        ]
+      ]
+    },
+    {
+      "key": "04-1",
+      "word": "miércoles",
+      "art": "linen",
+      "voice": "miércoles · 4/25 Derecha → · Recoge la toalla · Acción",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Elige miércoles"
+        ]
+      ]
+    },
+    {
+      "key": "05-0",
+      "word": "cinco",
+      "art": "#5",
+      "voice": "cinco · 5/25 Derecha → · Baja · Salta bajo el cinco",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Salta bajo el cinco"
+        ]
+      ]
+    },
+    {
+      "key": "05-1",
+      "word": "cinco",
+      "art": "coin",
+      "voice": "cinco · 5/25 Derecha → · Sube · Pisa la moneda",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Salta bajo el cinco"
+        ]
+      ]
+    },
+    {
+      "key": "06-0",
+      "word": "domingo",
+      "art": "@domingo",
+      "voice": "★ +6 · domingo · 6/25 Derecha → · Abre la válvula del domingo · Acción",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Abre la válvula del domingo"
+        ]
+      ]
+    },
+    {
+      "key": "06-1",
+      "word": "domingo",
+      "art": "raft",
+      "voice": "★ +6 · domingo · 6/25 Derecha → · Sube a la balsa · Acción",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Abre la válvula del domingo"
+        ]
+      ]
+    },
+    {
+      "key": "07-0",
+      "word": "nueve",
+      "art": "#9",
+      "voice": "nueve · 7/25 Derecha → · Baja · Bucea hasta el nueve · Acción",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Bucea hasta el nueve"
+        ]
+      ]
+    },
+    {
+      "key": "07-1",
+      "word": "nueve",
+      "art": "buoy",
+      "voice": "nueve · 7/25 Derecha → · Sube a la boya · Acción",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Bucea hasta el nueve"
+        ]
+      ]
+    },
+    {
+      "key": "08-0",
+      "word": "hora",
+      "art": "clock",
+      "voice": "hora · 8/25 Derecha → · Mira la hora en el reloj · Acción",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Mira la hora en el reloj"
+        ]
+      ]
+    },
+    {
+      "key": "08-1",
+      "word": "hora",
+      "art": "valve",
+      "voice": "hora · 8/25 Derecha → · Baja · Abre la compuerta · Acción",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Mira la hora en el reloj"
+        ]
+      ]
+    },
+    {
+      "key": "09-0",
+      "word": "hace frío",
+      "art": "scarf",
+      "voice": "hace frío · 9/25 Derecha → · Hace frío. Toma la bufanda · Acción",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Hace frío. Toma la bufanda"
+        ]
+      ]
+    },
+    {
+      "key": "09-1",
+      "word": "hace frío",
+      "art": "ice",
+      "voice": "hace frío · 9/25 Derecha → · Patina sobre el hielo · Acción",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Hace frío. Toma la bufanda"
+        ]
+      ]
+    },
+    {
+      "key": "09-2",
+      "word": "hace frío",
+      "art": "fire",
+      "voice": "hace frío · 9/25 Derecha → · Frena en la estufa · Acción",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Hace frío. Toma la bufanda"
+        ]
+      ]
+    },
+    {
+      "key": "10-0",
+      "word": "doce",
+      "art": "#12",
+      "voice": "doce · 10/25 Derecha → · Salta bajo el doce",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Salta bajo el doce"
+        ]
+      ]
+    },
+    {
+      "key": "10-1",
+      "word": "doce",
+      "art": "bell",
+      "voice": "doce · 10/25 Derecha → · Sube · Rebota en la campana",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Salta bajo el doce"
+        ]
+      ]
+    },
+    {
+      "key": "11-0",
+      "word": "marzo",
+      "art": "@marzo",
+      "voice": "★ +6 · marzo · 11/25 Derecha → · Abre el canal de marzo · Acción",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Abre el canal de marzo"
+        ]
+      ]
+    },
+    {
+      "key": "11-1",
+      "word": "marzo",
+      "art": "tunnel",
+      "voice": "★ +6 · marzo · 11/25 Derecha → · Bucea por el túnel · Acción",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Abre el canal de marzo"
+        ]
+      ]
+    },
+    {
+      "key": "12-0",
+      "word": "llueve",
+      "art": "water",
+      "voice": "llueve · 12/25 Derecha → · Llueve. Bucea por la gota · Acción",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Llueve. Bucea por la gota"
+        ]
+      ]
+    },
+    {
+      "key": "12-1",
+      "word": "llueve",
+      "art": "cloud",
+      "voice": "llueve · 12/25 Derecha → · Sube a respirar · Acción",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Llueve. Bucea por la gota"
+        ]
+      ]
+    },
+    {
+      "key": "13-0",
+      "word": "viejo",
+      "art": "pot",
+      "voice": "viejo · 13/25 Derecha → · Baja · Recoge el cántaro viejo · Acción",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Recoge el cántaro viejo"
+        ]
+      ]
+    },
+    {
+      "key": "13-1",
+      "word": "viejo",
+      "art": "buoy",
+      "voice": "viejo · 13/25 ← Izquierda · Sube a la boya · Acción",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Recoge el cántaro viejo"
+        ]
+      ]
+    },
+    {
+      "key": "13-2",
+      "word": "viejo",
+      "art": "neighbor",
+      "voice": "viejo · 13/25 Derecha → · Llévalo al anciano · Acción",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Recoge el cántaro viejo"
+        ]
+      ]
+    },
+    {
+      "key": "14-0",
+      "word": "frío",
+      "art": "snow",
+      "voice": "frío · 14/25 Derecha → · Baja · Busca el copo frío · Acción",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Busca el copo frío"
+        ]
+      ]
+    },
+    {
+      "key": "14-1",
+      "word": "frío",
+      "art": "ice",
+      "voice": "frío · 14/25 Derecha → · Sube · Congela la salida · Acción",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Busca el copo frío"
+        ]
+      ]
+    },
+    {
+      "key": "15-0",
+      "word": "quince",
+      "art": "#15",
+      "voice": "quince · 15/25 Derecha → · Baja · Salta bajo el quince",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Salta bajo el quince"
+        ]
+      ]
+    },
+    {
+      "key": "15-1",
+      "word": "quince",
+      "art": "steps",
+      "voice": "quince · 15/25 Derecha → · Sube la escalera",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Salta bajo el quince"
+        ]
+      ]
+    },
+    {
+      "key": "16-0",
+      "word": "julio",
+      "art": "@julio",
+      "voice": "★ +6 · julio · 16/25 Derecha → · Elige julio · Acción",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Elige julio"
+        ]
+      ]
+    },
+    {
+      "key": "16-1",
+      "word": "julio",
+      "art": "raft",
+      "voice": "★ +6 · julio · 16/25 Derecha → · Sube a la balsa · Acción",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Elige julio"
+        ]
+      ]
+    },
+    {
+      "key": "17-0",
+      "word": "mojado",
+      "art": "linen",
+      "voice": "mojado · 17/25 Derecha → · Baja · Busca el paño mojado · Acción",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Busca el paño mojado"
+        ]
+      ]
+    },
+    {
+      "key": "17-1",
+      "word": "mojado",
+      "art": "fountain",
+      "voice": "mojado · 17/25 ← Izquierda · Sube · Enjuágalo en la fuente · Acción",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Busca el paño mojado"
+        ]
+      ]
+    },
+    {
+      "key": "17-2",
+      "word": "mojado",
+      "art": "redLine",
+      "voice": "mojado · 17/25 Derecha → · Cuélgalo en el tendedero · Acción",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Busca el paño mojado"
+        ]
+      ]
+    },
+    {
+      "key": "18-0",
+      "word": "verano",
+      "art": "sunGate",
+      "voice": "verano · 18/25 Derecha → · Elige la puerta de verano · Acción",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Elige la puerta de verano"
+        ]
+      ]
+    },
+    {
+      "key": "18-1",
+      "word": "verano",
+      "art": "fountain",
+      "voice": "verano · 18/25 Derecha → · Baja · Activa el chorro · Acción",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Elige la puerta de verano"
+        ]
+      ]
+    },
+    {
+      "key": "19-0",
+      "word": "tiempo",
+      "art": "palm",
+      "voice": "tiempo · 19/25 Derecha → · Deja pasar el tiempo bajo la palma",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Deja pasar el tiempo bajo la palma"
+        ]
+      ]
+    },
+    {
+      "key": "19-1",
+      "word": "tiempo",
+      "art": "valve",
+      "voice": "tiempo · 19/25 Derecha → · Baja · Vacía el estanque · Acción",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Deja pasar el tiempo bajo la palma"
+        ]
+      ]
+    },
+    {
+      "key": "20-0",
+      "word": "diecinueve",
+      "art": "#19",
+      "voice": "diecinueve · 20/25 Derecha → · Salta bajo el diecinueve",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Salta bajo el diecinueve"
+        ]
+      ]
+    },
+    {
+      "key": "20-1",
+      "word": "diecinueve",
+      "art": "gust",
+      "voice": "diecinueve · 20/25 Derecha → · Rebota en el chorro",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Salta bajo el diecinueve"
+        ]
+      ]
+    },
+    {
+      "key": "21-0",
+      "word": "octubre",
+      "art": "@octubre",
+      "voice": "★ +6 · octubre · 21/25 Derecha → · Abre el riego de octubre · Acción",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Abre el riego de octubre"
+        ]
+      ]
+    },
+    {
+      "key": "21-1",
+      "word": "octubre",
+      "art": "leaves",
+      "voice": "★ +6 · octubre · 21/25 Derecha → · Bucea por la hoja · Acción",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Abre el riego de octubre"
+        ]
+      ]
+    },
+    {
+      "key": "21-2",
+      "word": "octubre",
+      "art": "buoy",
+      "voice": "★ +6 · octubre · 21/25 Derecha → · Sube a la boya · Acción",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Abre el riego de octubre"
+        ]
+      ]
+    },
+    {
+      "key": "22-0",
+      "word": "quién",
+      "art": "shepherd",
+      "voice": "quién · 22/25 Derecha → · ¿Quién cuida las ovejas? · Acción",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "¿Quién cuida las ovejas?"
+        ]
+      ]
+    },
+    {
+      "key": "22-1",
+      "word": "quién",
+      "art": "sheep",
+      "voice": "quién · 22/25 Derecha → · Saluda a la oveja · Acción",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "¿Quién cuida las ovejas?"
+        ]
+      ]
+    },
+    {
+      "key": "23-0",
+      "word": "hay",
+      "art": "chest",
+      "voice": "hay · 23/25 Derecha → · Baja · ¿Hay un cofre bajo el muelle? · Acción",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "¿Hay un cofre bajo el muelle?"
+        ]
+      ]
+    },
+    {
+      "key": "23-1",
+      "word": "hay",
+      "art": "dock",
+      "voice": "hay · 23/25 Derecha → · Sube al muelle · Acción",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "¿Hay un cofre bajo el muelle?"
+        ]
+      ]
+    },
+    {
+      "key": "24-0",
+      "word": "me gusta",
+      "art": "flower",
+      "voice": "me gusta · 24/25 Derecha → · Me gusta la rosa o el girasol · Acción",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Me gusta la rosa o el girasol"
+        ]
+      ]
+    },
+    {
+      "key": "24-1",
+      "word": "me gusta",
+      "art": "wave",
+      "voice": "me gusta · 24/25 Derecha → · Entrega la flor · Acción",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Me gusta la rosa o el girasol"
+        ]
+      ]
+    },
+    {
+      "key": "25-0",
+      "word": "ora",
+      "art": "valve",
+      "voice": "ora · 25/25 Derecha → · Vacía el estanque → · Acción",
+      "spoken": [
+        [
+          24,
+          "es-ES",
+          "ora. Vacía el estanque →"
+        ]
+      ]
+    },
+    {
+      "key": "25-1",
+      "word": "ora",
+      "art": "door",
+      "voice": "ora · 25/25 Derecha → · Baja · Abre la puerta · Acción",
+      "spoken": [
+        [
+          24,
+          "es-ES",
+          "ora. Vacía el estanque →"
+        ]
+      ]
+    },
+    {
+      "key": "25-2",
+      "word": "ora",
+      "art": "chapel",
+      "voice": "ora · 25/25 Derecha → · Sube · Espera junto a la capilla",
+      "spoken": [
+        [
+          24,
+          "es-ES",
+          "ora. Vacía el estanque →"
+        ]
+      ]
+    }
+  ],
+  "calls": [
+    [
+      0,
+      "es-ES",
+      "Busca «hola» en español"
+    ],
+    [
+      1,
+      "es-ES",
+      "Tres años. Enciende la primera vela"
+    ],
+    [
+      2,
+      "es-ES",
+      "Reúne dos patos. Toma uno"
+    ],
+    [
+      3,
+      "es-ES",
+      "Elige miércoles"
+    ],
+    [
+      4,
+      "es-ES",
+      "Salta bajo el cinco"
+    ],
+    [
+      5,
+      "es-ES",
+      "Abre la válvula del domingo"
+    ],
+    [
+      6,
+      "es-ES",
+      "Bucea hasta el nueve"
+    ],
+    [
+      7,
+      "es-ES",
+      "Mira la hora en el reloj"
+    ],
+    [
+      8,
+      "es-ES",
+      "Hace frío. Toma la bufanda"
+    ],
+    [
+      9,
+      "es-ES",
+      "Salta bajo el doce"
+    ],
+    [
+      10,
+      "es-ES",
+      "Abre el canal de marzo"
+    ],
+    [
+      11,
+      "es-ES",
+      "Llueve. Bucea por la gota"
+    ],
+    [
+      12,
+      "es-ES",
+      "Recoge el cántaro viejo"
+    ],
+    [
+      13,
+      "es-ES",
+      "Busca el copo frío"
+    ],
+    [
+      14,
+      "es-ES",
+      "Salta bajo el quince"
+    ],
+    [
+      15,
+      "es-ES",
+      "Elige julio"
+    ],
+    [
+      16,
+      "es-ES",
+      "Busca el paño mojado"
+    ],
+    [
+      17,
+      "es-ES",
+      "Elige la puerta de verano"
+    ],
+    [
+      18,
+      "es-ES",
+      "Deja pasar el tiempo bajo la palma"
+    ],
+    [
+      19,
+      "es-ES",
+      "Salta bajo el diecinueve"
+    ],
+    [
+      20,
+      "es-ES",
+      "Abre el riego de octubre"
+    ],
+    [
+      21,
+      "es-ES",
+      "¿Quién cuida las ovejas?"
+    ],
+    [
+      22,
+      "es-ES",
+      "¿Hay un cofre bajo el muelle?"
+    ],
+    [
+      23,
+      "es-ES",
+      "Me gusta la rosa o el girasol"
+    ],
+    [
+      24,
+      "es-ES",
+      "ora. Vacía el estanque →"
+    ]
+  ],
+  "done": true,
+  "awarded": 25,
+  "shots": 195
+}

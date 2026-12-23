@@ -1,0 +1,10 @@
+P|Radius marks lacked a safe-side label. Added lejos at the outer edges.
+P|Range triggered a silent lunge. Added an ataca warning on activation.
+P|The shortcut worked but the chains did not cross. The lions now trade sides when tangled.
+P|The meat was unboxed. Breaking its crate gives the heavy lure, which distracts for five seconds.
+P|Roar pushback worked without sound waves. Added a spoken cue and expanding rings.
+P|The traveler could be dropped anywhere. Added signed safe zones and a free-hand counter.
+P|Added a visible paw sweep and lane flash to the timed hit check.
+P|The chase began silently. Added a falling broken chain and a corre cue.
+P|Dust paused pursuit without obscuring the rock. It now hides the hazard but retains its collision.
+P|The jam worked but the gate stayed motionless for most of the countdown. It now lowers throughout.

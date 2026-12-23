@@ -1,0 +1,656 @@
+[
+  {
+    "word": "vamos",
+    "es": "Di «vamos» y guía al niño hasta la cuerda de salida.",
+    "hint": "Busca al niño de la izquierda.",
+    "actions": [
+      {
+        "k": "child",
+        "op": "take",
+        "x": 8,
+        "y": 0
+      },
+      {
+        "k": "chain",
+        "op": "climb",
+        "x": 23,
+        "y": 0
+      },
+      {
+        "k": "flag",
+        "op": "serve",
+        "x": 32,
+        "y": 3.8
+      }
+    ],
+    "wrong": [
+      "guard"
+    ]
+  },
+  {
+    "word": "calle",
+    "es": "Entra en la calle de las casas y toca la puerta del fondo.",
+    "hint": "El sendero de pinos sale de la calle.",
+    "actions": [
+      {
+        "k": "house",
+        "op": "walk",
+        "x": 42,
+        "y": 0
+      },
+      {
+        "k": "door",
+        "op": "open",
+        "x": 59,
+        "y": 0
+      }
+    ],
+    "wrong": [
+      "pine"
+    ]
+  },
+  {
+    "word": "delante",
+    "es": "Ponte delante de la carreta. Espera ahí y salta al banco.",
+    "hint": "La señal está a la derecha de la carreta.",
+    "actions": [
+      {
+        "k": "wagon",
+        "op": "walk",
+        "x": 65,
+        "y": 0
+      },
+      {
+        "k": "sign",
+        "op": "wait",
+        "x": 70,
+        "y": 0
+      },
+      {
+        "k": "chair",
+        "op": "land",
+        "x": 81,
+        "y": 4
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "bebo",
+    "es": "Di «bebo agua». Llena el vaso y bebe a la sombra.",
+    "hint": "El aceite no se bebe.",
+    "actions": [
+      {
+        "k": "jug",
+        "op": "take",
+        "x": 93,
+        "y": 0
+      },
+      {
+        "k": "fountain",
+        "op": "fill",
+        "x": 108,
+        "y": 2
+      },
+      {
+        "k": "pine",
+        "op": "drink",
+        "x": 119,
+        "y": 3.5
+      }
+    ],
+    "wrong": [
+      "oil"
+    ]
+  },
+  {
+    "word": "joven",
+    "es": "Saluda al joven y repite dos saltos sobre las raíces.",
+    "hint": "El anciano lleva bastón. Busca al joven.",
+    "actions": [
+      {
+        "k": "wave",
+        "op": "echo",
+        "x": 135,
+        "y": 3.5
+      },
+      {
+        "k": "branch",
+        "op": "walk",
+        "x": 142,
+        "y": 0
+      }
+    ],
+    "wrong": [
+      "stick"
+    ]
+  },
+  {
+    "word": "dentro",
+    "es": "Hazte pequeño y entra dentro de la madriguera. Busca la nuez en el túnel.",
+    "hint": "La manzana te haría grande. Usa la semilla.",
+    "actions": [
+      {
+        "k": "seed",
+        "op": "tiny",
+        "x": 7,
+        "y": 0
+      },
+      {
+        "k": "burrow",
+        "op": "warp",
+        "x": 14,
+        "y": 0
+      },
+      {
+        "k": "acorn",
+        "op": "take",
+        "x": 41,
+        "y": 0
+      }
+    ],
+    "wrong": [
+      "apple"
+    ]
+  },
+  {
+    "word": "junto a",
+    "es": "Vuelve por el túnel y deja la cesta junto a la silla. Lleva la manta a la otra entrada.",
+    "hint": "Sal por el otro extremo y busca el banco.",
+    "actions": [
+      {
+        "k": "burrow",
+        "op": "warp",
+        "x": 47,
+        "y": 0
+      },
+      {
+        "k": "basket",
+        "op": "take",
+        "x": 21,
+        "y": 3
+      },
+      {
+        "k": "chair",
+        "op": "serve",
+        "x": 35,
+        "y": 3.8
+      },
+      {
+        "k": "linen",
+        "op": "take",
+        "x": 7,
+        "y": 0
+      },
+      {
+        "k": "door",
+        "op": "serve",
+        "x": 45,
+        "y": 0
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "hacer",
+    "es": "Para hacer un nido lleva dos ramas al pájaro.",
+    "hint": "La piedra pesa demasiado.",
+    "actions": [
+      {
+        "k": "branch",
+        "op": "take",
+        "x": 49,
+        "y": 2
+      },
+      {
+        "k": "branch",
+        "op": "use",
+        "x": 62,
+        "y": 2
+      },
+      {
+        "k": "nest",
+        "op": "serve",
+        "x": 75,
+        "y": 4
+      }
+    ],
+    "wrong": [
+      "rock"
+    ]
+  },
+  {
+    "word": "ahora",
+    "es": "Toca ahora el reloj cuando se encienda y cruza sin que te vean.",
+    "hint": "Espera el destello dorado.",
+    "actions": [
+      {
+        "k": "clock",
+        "op": "clock",
+        "x": 85,
+        "y": 4
+      },
+      {
+        "k": "mask",
+        "op": "vanish",
+        "x": 97,
+        "y": 2.3
+      },
+      {
+        "k": "guard",
+        "op": "sneak",
+        "x": 110,
+        "y": 2.3
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "toca",
+    "es": "Toca la campana al salir del túnel y alcanza la nota.",
+    "hint": "El tambor da otra señal.",
+    "actions": [
+      {
+        "k": "bell",
+        "op": "bounce",
+        "x": 124,
+        "y": 0
+      },
+      {
+        "k": "note",
+        "op": "land",
+        "x": 132,
+        "y": 0
+      }
+    ],
+    "wrong": [
+      "drum"
+    ]
+  },
+  {
+    "word": "reina",
+    "es": "Recoge la corona y devuélvesela a la reina bajo el roble. Lleva el anillo al trono.",
+    "hint": "El rey espera al otro lado.",
+    "actions": [
+      {
+        "k": "crown",
+        "op": "take",
+        "x": 9,
+        "y": 2.4
+      },
+      {
+        "k": "queen",
+        "op": "serve",
+        "x": 23,
+        "y": 2.4
+      },
+      {
+        "k": "ring",
+        "op": "take",
+        "x": 45,
+        "y": 4
+      },
+      {
+        "k": "chair",
+        "op": "serve",
+        "x": 12,
+        "y": 0
+      }
+    ],
+    "wrong": [
+      "king"
+    ]
+  },
+  {
+    "word": "derecha",
+    "es": "Lleva el peso de madera a la derecha para apartar la cadena.",
+    "hint": "El oeste queda a tu izquierda.",
+    "actions": [
+      {
+        "k": "crate",
+        "op": "take",
+        "x": 30,
+        "y": 0
+      },
+      {
+        "k": "pad",
+        "op": "balance",
+        "x": 49,
+        "y": 0
+      },
+      {
+        "k": "east",
+        "op": "land",
+        "x": 39,
+        "y": 4
+      }
+    ],
+    "wrong": [
+      "west"
+    ]
+  },
+  {
+    "word": "bebe",
+    "es": "El viajero bebe leche. Llena su jarra y entrégasela.",
+    "hint": "La fuente da agua. Busca la vaca.",
+    "actions": [
+      {
+        "k": "cow",
+        "op": "use",
+        "x": 57,
+        "y": 2.2
+      },
+      {
+        "k": "milk",
+        "op": "take",
+        "x": 61,
+        "y": 2.2
+      },
+      {
+        "k": "neighbor",
+        "op": "serve",
+        "x": 81,
+        "y": 3.9
+      }
+    ],
+    "wrong": [
+      "fountain"
+    ]
+  },
+  {
+    "word": "lee",
+    "es": "El guía lee en voz alta. Lleva el libro al atril y espera la lectura.",
+    "hint": "El mapa no es el libro.",
+    "actions": [
+      {
+        "k": "book",
+        "op": "take",
+        "x": 91,
+        "y": 0
+      },
+      {
+        "k": "table",
+        "op": "serve",
+        "x": 109,
+        "y": 0
+      },
+      {
+        "k": "neighbor",
+        "op": "wait",
+        "x": 116,
+        "y": 3.8
+      }
+    ],
+    "wrong": [
+      "map"
+    ]
+  },
+  {
+    "word": "esposa",
+    "es": "Reúne al viajero con su esposa y saluda a ambos.",
+    "hint": "Busca a la mujer del anillo.",
+    "actions": [
+      {
+        "k": "ring",
+        "op": "take",
+        "x": 126,
+        "y": 0
+      },
+      {
+        "k": "mother",
+        "op": "serve",
+        "x": 132,
+        "y": 0
+      },
+      {
+        "k": "wave",
+        "op": "bow",
+        "x": 140,
+        "y": 0
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "tampoco",
+    "es": "No despiertes al primero ni al segundo tampoco. Pasa invisible junto a los dos.",
+    "hint": "Recoge la máscara antes de pasar.",
+    "actions": [
+      {
+        "k": "mask",
+        "op": "vanish",
+        "x": 6,
+        "y": 0
+      },
+      {
+        "k": "bed",
+        "op": "sneak",
+        "x": 16,
+        "y": 0
+      },
+      {
+        "k": "bed",
+        "op": "sneak",
+        "x": 27,
+        "y": 0
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "porque",
+    "es": "La ardilla sube porque tiene hambre. Llévale una bellota al mirador.",
+    "hint": "Busca una bellota entre las ramas.",
+    "actions": [
+      {
+        "k": "acorn",
+        "op": "take",
+        "x": 31,
+        "y": 4
+      },
+      {
+        "k": "mousePet",
+        "op": "serve",
+        "x": 50,
+        "y": 6
+      }
+    ],
+    "wrong": [
+      "stone"
+    ]
+  },
+  {
+    "word": "lámpara",
+    "es": "Enciende la lámpara y baja con su luz al pasadizo.",
+    "hint": "La luna no ilumina el túnel.",
+    "actions": [
+      {
+        "k": "darkLamp",
+        "op": "light",
+        "x": 70,
+        "y": 2
+      },
+      {
+        "k": "hidden",
+        "op": "open",
+        "x": 83,
+        "y": 0
+      }
+    ],
+    "wrong": [
+      "moon"
+    ]
+  },
+  {
+    "word": "tienen",
+    "es": "Los niños tienen una cesta vacía. Recoge fruta y llena la cesta.",
+    "hint": "La caja de madera es del guardia.",
+    "actions": [
+      {
+        "k": "apple",
+        "op": "take",
+        "x": 88,
+        "y": 4
+      },
+      {
+        "k": "basket",
+        "op": "serve",
+        "x": 108,
+        "y": 2.6
+      }
+    ],
+    "wrong": [
+      "crate"
+    ]
+  },
+  {
+    "word": "correr",
+    "es": "¡A correr! Escapa del ratón y salta los dos troncos.",
+    "hint": "Corre sin detenerte entre los troncos.",
+    "actions": [
+      {
+        "k": "mouse",
+        "op": "chase",
+        "x": 115,
+        "y": 0
+      },
+      {
+        "k": "log",
+        "op": "land",
+        "x": 125,
+        "y": 3.4
+      },
+      {
+        "k": "log",
+        "op": "land",
+        "x": 136,
+        "y": 3.4
+      },
+      {
+        "k": "grotto",
+        "op": "walk",
+        "x": 143,
+        "y": 0
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "arriba",
+    "es": "Lanza el gancho hacia arriba desde el ancla y toca el banderín.",
+    "hint": "Mira hacia las ramas altas.",
+    "actions": [
+      {
+        "k": "hook",
+        "op": "grapple",
+        "x": 13,
+        "y": 2
+      },
+      {
+        "k": "flag",
+        "op": "land",
+        "x": 33,
+        "y": 4
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "camello",
+    "es": "Dale agua al camello y rebota sobre su joroba.",
+    "hint": "El caballo no tiene joroba.",
+    "actions": [
+      {
+        "k": "water",
+        "op": "take",
+        "x": 44,
+        "y": 0
+      },
+      {
+        "k": "camel",
+        "op": "bounce",
+        "x": 56,
+        "y": 2
+      },
+      {
+        "k": "star",
+        "op": "land",
+        "x": 68,
+        "y": 3.8
+      }
+    ],
+    "wrong": [
+      "horse"
+    ]
+  },
+  {
+    "word": "caminar",
+    "es": "Toca el letrero para caminar despacio sin despertar al durmiente.",
+    "hint": "Avanza sin saltar hasta el banco.",
+    "actions": [
+      {
+        "k": "sign",
+        "op": "stroll",
+        "x": 76,
+        "y": 3.8
+      },
+      {
+        "k": "chair",
+        "op": "walk",
+        "x": 85,
+        "y": 3.8
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "sigue",
+    "es": "Sigue a la mariposa entre las dos cadenas hasta el pino.",
+    "hint": "La abeja sigue otro camino.",
+    "actions": [
+      {
+        "k": "butterfly",
+        "op": "walk",
+        "x": 93,
+        "y": 2.1
+      },
+      {
+        "k": "butterfly",
+        "op": "walk",
+        "x": 111,
+        "y": 3
+      },
+      {
+        "k": "pine",
+        "op": "land",
+        "x": 119,
+        "y": 3
+      }
+    ],
+    "wrong": [
+      "bee"
+    ]
+  },
+  {
+    "word": "pesebre",
+    "es": "Recoge el heno y déjalo en el pesebre del establo.",
+    "hint": "La caja no es para la comida del camello.",
+    "actions": [
+      {
+        "k": "wheat",
+        "op": "pull",
+        "x": 125,
+        "y": 0
+      },
+      {
+        "k": "trough",
+        "op": "serve",
+        "x": 141,
+        "y": 1.6
+      }
+    ],
+    "wrong": [
+      "crate"
+    ]
+  }
+]

@@ -1,0 +1,5865 @@
+{
+  "build": "086c4c9939fd022fbba0fb3dd2af5c9cb4bfb93aed28ba10c61969c852ecd374",
+  "observations": {
+    "enemy-before-burdened-approach": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 0,
+      "game": {
+        "engaged": true,
+        "ghost": 0,
+        "echoes": [],
+        "level": 12,
+        "city": false,
+        "trellis": false,
+        "sag": 0,
+        "tombs": false,
+        "abyss": false,
+        "mounts": false,
+        "prison": false,
+        "promise": false,
+        "pulses": 0,
+        "garden": false,
+        "loop": 0,
+        "letters": "",
+        "roofs": false,
+        "trial": false,
+        "inn": false,
+        "cavern": false,
+        "palace": false,
+        "stopper": false,
+        "maul": false,
+        "counter": 0,
+        "rails": [
+          0,
+          0
+        ],
+        "winch": 0,
+        "shock": 0,
+        "arbor": false,
+        "brace": false,
+        "fracture": {},
+        "burden": true,
+        "released": 0,
+        "peak": false,
+        "roots": false,
+        "hill": true,
+        "stroll": false,
+        "cart": 0,
+        "pair": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "work": false,
+        "travel": 0,
+        "depart": 0,
+        "fromY": 0,
+        "halt": 0,
+        "dug": false,
+        "bath": false,
+        "water": 0,
+        "dive": 0,
+        "stroke": 0,
+        "highExit": false,
+        "raftY": 0,
+        "forge": false,
+        "belt": 0,
+        "jam": false,
+        "valves": 0,
+        "frozen": false,
+        "twins": false,
+        "red": false,
+        "steady": false,
+        "wallTime": 0,
+        "vehicle": "",
+        "dust": false,
+        "clean": 0,
+        "drained": false,
+        "body": 1,
+        "wind": 0,
+        "court": false,
+        "locks": 0,
+        "helmet": false,
+        "returnLift": 0,
+        "bow": 0,
+        "freed": false,
+        "climb": false,
+        "boost": 0,
+        "boat": 0,
+        "wall": 0,
+        "aid": false,
+        "paint": [],
+        "lift": false,
+        "x": 2,
+        "y": 0,
+        "vx": 0,
+        "v": 0,
+        "n": 0,
+        "phase": 0,
+        "clock": 0.016666666666666666,
+        "room": 0,
+        "index": 0,
+        "dir": 1,
+        "ground": true,
+        "buffer": 0,
+        "coyote": 0.1,
+        "jumps": 0,
+        "coins": 0,
+        "pickedCoins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "delay": 0,
+        "fx": 0,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "pushed": 0,
+        "charge": 0,
+        "chaser": -1,
+        "mirror": 0,
+        "lit": false,
+        "hatch": false,
+        "light": 0,
+        "throwX": 0,
+        "throwY": 0,
+        "projectile": "",
+        "safe": [
+          2,
+          0
+        ],
+        "checkpoint": [
+          2,
+          0
+        ],
+        "fall": 0,
+        "awning": false,
+        "race": 0,
+        "echo": 0,
+        "ladder": 0,
+        "stun": 0,
+        "hold": 0,
+        "stars": 0,
+        "awarded": 0,
+        "spent": 0,
+        "origin": {
+          "u": 0.16666666666666666,
+          "v": 0.7306854838709678
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "niña"
+      },
+      "state": {
+        "x": 1,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 0.12499999999999999,
+        "a": 0.12499999999999999,
+        "room": 0,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 0,
+        "inv": -0.12499999999999999,
+        "tip": "Sube a la luz de la Cruz →",
+        "msg": "",
+        "ttl": -0.12499999999999999,
+        "done": false,
+        "camera": 5,
+        "sky": "#778caa",
+        "ground": "#563c39",
+        "strike": -0.12499999999999999,
+        "score": "Pesado · 0.0",
+        "art": "sack",
+        "water": 0,
+        "free": false,
+        "pace": 0,
+        "origin": {
+          "u": 0.11904761904761901,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "",
+        "rise": 0
+      },
+      "cross": {
+        "burden": true,
+        "hold": 0,
+        "hearts": 3,
+        "mob": 4.906250000000005,
+        "hidden": false,
+        "roll": 0,
+        "momentum": 0
+      },
+      "prompt": "Sube a la luz de la Cruz →",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Sube a la luz de la Cruz →",
+          "language": "es-ES",
+          "at": 2320.699999999255
+        }
+      ],
+      "tones": []
+    },
+    "enemy-chases-burdened-pilgrim": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 0,
+      "game": {
+        "engaged": true,
+        "ghost": 0,
+        "echoes": [],
+        "level": 12,
+        "city": false,
+        "trellis": false,
+        "sag": 0,
+        "tombs": false,
+        "abyss": false,
+        "mounts": false,
+        "prison": false,
+        "promise": false,
+        "pulses": 0,
+        "garden": false,
+        "loop": 0,
+        "letters": "",
+        "roofs": false,
+        "trial": false,
+        "inn": false,
+        "cavern": false,
+        "palace": false,
+        "stopper": false,
+        "maul": false,
+        "counter": 0,
+        "rails": [
+          0,
+          0
+        ],
+        "winch": 0,
+        "shock": 0,
+        "arbor": false,
+        "brace": false,
+        "fracture": {},
+        "burden": true,
+        "released": 0,
+        "peak": false,
+        "roots": false,
+        "hill": true,
+        "stroll": false,
+        "cart": 0,
+        "pair": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "work": false,
+        "travel": 0,
+        "depart": 0,
+        "fromY": 0,
+        "halt": 0,
+        "dug": false,
+        "bath": false,
+        "water": 0,
+        "dive": 0,
+        "stroke": 0,
+        "highExit": false,
+        "raftY": 0,
+        "forge": false,
+        "belt": 0,
+        "jam": false,
+        "valves": 0,
+        "frozen": false,
+        "twins": false,
+        "red": false,
+        "steady": false,
+        "wallTime": 0,
+        "vehicle": "",
+        "dust": false,
+        "clean": 0,
+        "drained": false,
+        "body": 1,
+        "wind": 0,
+        "court": false,
+        "locks": 0,
+        "helmet": false,
+        "returnLift": 0,
+        "bow": 0,
+        "freed": false,
+        "climb": false,
+        "boost": 0,
+        "boat": 0,
+        "wall": 0,
+        "aid": false,
+        "paint": [],
+        "lift": false,
+        "x": 2,
+        "y": 0,
+        "vx": 0,
+        "v": 0,
+        "n": 0,
+        "phase": 0,
+        "clock": 0.016666666666666666,
+        "room": 0,
+        "index": 0,
+        "dir": 1,
+        "ground": true,
+        "buffer": 0,
+        "coyote": 0.1,
+        "jumps": 0,
+        "coins": 0,
+        "pickedCoins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "delay": 0,
+        "fx": 0,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "pushed": 0,
+        "charge": 0,
+        "chaser": -1,
+        "mirror": 0,
+        "lit": false,
+        "hatch": false,
+        "light": 0,
+        "throwX": 0,
+        "throwY": 0,
+        "projectile": "",
+        "safe": [
+          2,
+          0
+        ],
+        "checkpoint": [
+          2,
+          0
+        ],
+        "fall": 0,
+        "awning": false,
+        "race": 0,
+        "echo": 0,
+        "ladder": 0,
+        "stun": 0,
+        "hold": 0,
+        "stars": 0,
+        "awarded": 0,
+        "spent": 0,
+        "origin": {
+          "u": 0.16666666666666666,
+          "v": 0.7306854838709678
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "niña"
+      },
+      "state": {
+        "x": 1,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 0.591666666666667,
+        "a": 0.591666666666667,
+        "room": 0,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 0,
+        "inv": -0.591666666666667,
+        "tip": "Sube a la luz de la Cruz →",
+        "msg": "",
+        "ttl": -0.591666666666667,
+        "done": false,
+        "camera": 5,
+        "sky": "#778caa",
+        "ground": "#563c39",
+        "strike": -0.591666666666667,
+        "score": "Pesado · 0.0",
+        "art": "sack",
+        "water": 0,
+        "free": false,
+        "pace": 0,
+        "origin": {
+          "u": 0.11904761904761901,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "",
+        "rise": 0
+      },
+      "cross": {
+        "burden": true,
+        "hold": 0,
+        "hearts": 3,
+        "mob": 4.556250000000025,
+        "hidden": false,
+        "roll": 0,
+        "momentum": 0
+      },
+      "prompt": "Sube a la luz de la Cruz →",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Sube a la luz de la Cruz →",
+          "language": "es-ES",
+          "at": 2320.699999999255
+        }
+      ],
+      "tones": []
+    },
+    "cross-releases-burden-before-enemy-reversal": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 0,
+      "game": {
+        "engaged": true,
+        "ghost": 0,
+        "echoes": [],
+        "level": 12,
+        "city": false,
+        "trellis": false,
+        "sag": 0,
+        "tombs": false,
+        "abyss": false,
+        "mounts": false,
+        "prison": false,
+        "promise": false,
+        "pulses": 0,
+        "garden": false,
+        "loop": 0,
+        "letters": "",
+        "roofs": false,
+        "trial": false,
+        "inn": false,
+        "cavern": false,
+        "palace": false,
+        "stopper": false,
+        "maul": false,
+        "counter": 0,
+        "rails": [
+          0,
+          0
+        ],
+        "winch": 0,
+        "shock": 0,
+        "arbor": false,
+        "brace": false,
+        "fracture": {},
+        "burden": true,
+        "released": 0,
+        "peak": false,
+        "roots": false,
+        "hill": true,
+        "stroll": false,
+        "cart": 0,
+        "pair": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "work": false,
+        "travel": 0,
+        "depart": 0,
+        "fromY": 0,
+        "halt": 0,
+        "dug": false,
+        "bath": false,
+        "water": 0,
+        "dive": 0,
+        "stroke": 0,
+        "highExit": false,
+        "raftY": 0,
+        "forge": false,
+        "belt": 0,
+        "jam": false,
+        "valves": 0,
+        "frozen": false,
+        "twins": false,
+        "red": false,
+        "steady": false,
+        "wallTime": 0,
+        "vehicle": "",
+        "dust": false,
+        "clean": 0,
+        "drained": false,
+        "body": 1,
+        "wind": 0,
+        "court": false,
+        "locks": 0,
+        "helmet": false,
+        "returnLift": 0,
+        "bow": 0,
+        "freed": false,
+        "climb": false,
+        "boost": 0,
+        "boat": 0,
+        "wall": 0,
+        "aid": false,
+        "paint": [],
+        "lift": false,
+        "x": 2,
+        "y": 0,
+        "vx": 0,
+        "v": 0,
+        "n": 0,
+        "phase": 0,
+        "clock": 0.016666666666666666,
+        "room": 0,
+        "index": 0,
+        "dir": 1,
+        "ground": true,
+        "buffer": 0,
+        "coyote": 0.1,
+        "jumps": 0,
+        "coins": 0,
+        "pickedCoins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "delay": 0,
+        "fx": 0,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "pushed": 0,
+        "charge": 0,
+        "chaser": -1,
+        "mirror": 0,
+        "lit": false,
+        "hatch": false,
+        "light": 0,
+        "throwX": 0,
+        "throwY": 0,
+        "projectile": "",
+        "safe": [
+          2,
+          0
+        ],
+        "checkpoint": [
+          2,
+          0
+        ],
+        "fall": 0,
+        "awning": false,
+        "race": 0,
+        "echo": 0,
+        "ladder": 0,
+        "stun": 0,
+        "hold": 0,
+        "stars": 0,
+        "awarded": 0,
+        "spent": 0,
+        "origin": {
+          "u": 0.16666666666666666,
+          "v": 0.7306854838709678
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "niña"
+      },
+      "state": {
+        "x": 7.9601546326485595,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 7.375000000000156,
+        "a": 7.375000000000156,
+        "room": 0,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 0,
+        "inv": -4.149999999999993,
+        "tip": "Salta la carga",
+        "msg": "¡Libre!",
+        "ttl": 1.2333333333333334,
+        "done": false,
+        "camera": 5,
+        "sky": "#8ccacf",
+        "ground": "#563c39",
+        "strike": -3.271666666666658,
+        "score": "Libre · 2 corazones",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 0,
+        "origin": {
+          "u": 0.7819194888236725,
+          "v": 0.5943416370106761
+        },
+        "nearLabel": "",
+        "rise": 0.95
+      },
+      "cross": {
+        "burden": false,
+        "hold": 3.0083333333333253,
+        "hearts": 2,
+        "mob": 5.98,
+        "hidden": false,
+        "roll": 9.745000000000001,
+        "momentum": 0.0000011453432059119402
+      },
+      "prompt": "Salta la carga",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Sube a la luz de la Cruz →",
+          "language": "es-ES",
+          "at": 2320.699999999255
+        }
+      ],
+      "tones": [
+        {
+          "value": 1078,
+          "time": 9.176587301587302,
+          "at": 11328.89999999851
+        }
+      ]
+    },
+    "enemy-retreats-from-unburdened-pilgrim": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 0,
+      "game": {
+        "engaged": true,
+        "ghost": 0,
+        "echoes": [],
+        "level": 12,
+        "city": false,
+        "trellis": false,
+        "sag": 0,
+        "tombs": false,
+        "abyss": false,
+        "mounts": false,
+        "prison": false,
+        "promise": false,
+        "pulses": 0,
+        "garden": false,
+        "loop": 0,
+        "letters": "",
+        "roofs": false,
+        "trial": false,
+        "inn": false,
+        "cavern": false,
+        "palace": false,
+        "stopper": false,
+        "maul": false,
+        "counter": 0,
+        "rails": [
+          0,
+          0
+        ],
+        "winch": 0,
+        "shock": 0,
+        "arbor": false,
+        "brace": false,
+        "fracture": {},
+        "burden": true,
+        "released": 0,
+        "peak": false,
+        "roots": false,
+        "hill": true,
+        "stroll": false,
+        "cart": 0,
+        "pair": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "work": false,
+        "travel": 0,
+        "depart": 0,
+        "fromY": 0,
+        "halt": 0,
+        "dug": false,
+        "bath": false,
+        "water": 0,
+        "dive": 0,
+        "stroke": 0,
+        "highExit": false,
+        "raftY": 0,
+        "forge": false,
+        "belt": 0,
+        "jam": false,
+        "valves": 0,
+        "frozen": false,
+        "twins": false,
+        "red": false,
+        "steady": false,
+        "wallTime": 0,
+        "vehicle": "",
+        "dust": false,
+        "clean": 0,
+        "drained": false,
+        "body": 1,
+        "wind": 0,
+        "court": false,
+        "locks": 0,
+        "helmet": false,
+        "returnLift": 0,
+        "bow": 0,
+        "freed": false,
+        "climb": false,
+        "boost": 0,
+        "boat": 0,
+        "wall": 0,
+        "aid": false,
+        "paint": [],
+        "lift": false,
+        "x": 2,
+        "y": 0,
+        "vx": 0,
+        "v": 0,
+        "n": 0,
+        "phase": 0,
+        "clock": 0.016666666666666666,
+        "room": 0,
+        "index": 0,
+        "dir": 1,
+        "ground": true,
+        "buffer": 0,
+        "coyote": 0.1,
+        "jumps": 0,
+        "coins": 0,
+        "pickedCoins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "delay": 0,
+        "fx": 0,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "pushed": 0,
+        "charge": 0,
+        "chaser": -1,
+        "mirror": 0,
+        "lit": false,
+        "hatch": false,
+        "light": 0,
+        "throwX": 0,
+        "throwY": 0,
+        "projectile": "",
+        "safe": [
+          2,
+          0
+        ],
+        "checkpoint": [
+          2,
+          0
+        ],
+        "fall": 0,
+        "awning": false,
+        "race": 0,
+        "echo": 0,
+        "ladder": 0,
+        "stun": 0,
+        "hold": 0,
+        "stars": 0,
+        "awarded": 0,
+        "spent": 0,
+        "origin": {
+          "u": 0.16666666666666666,
+          "v": 0.7306854838709678
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "niña"
+      },
+      "state": {
+        "x": 7.199801176330619,
+        "y": 1.8486111111111114,
+        "v": 7.000000000000009,
+        "vx": 0,
+        "t": 7.65000000000017,
+        "a": 7.65000000000017,
+        "room": 0,
+        "dir": -1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": -1,
+        "coins": 0,
+        "inv": -4.425000000000007,
+        "tip": "Salta la carga",
+        "msg": "¡Libre!",
+        "ttl": 0.9583333333333344,
+        "done": false,
+        "camera": 5,
+        "sky": "#8ccacf",
+        "ground": "#563c39",
+        "strike": -3.546666666666657,
+        "score": "Libre · 2 corazones",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 0,
+        "origin": {
+          "u": 0.7095048739362494,
+          "v": 0.4721660170592554
+        },
+        "nearLabel": "",
+        "rise": 0.95,
+        "lastLabel": "carga"
+      },
+      "cross": {
+        "burden": false,
+        "hold": 3.0083333333333253,
+        "hearts": 2,
+        "mob": 5.6500000000000075,
+        "hidden": false,
+        "roll": 8.837500000000006,
+        "momentum": -4.822511032063554
+      },
+      "prompt": "Salta la carga",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Sube a la luz de la Cruz →",
+          "language": "es-ES",
+          "at": 2320.699999999255
+        },
+        {
+          "text": "carga",
+          "language": "es-ES",
+          "at": 11446.699999999255
+        }
+      ],
+      "tones": [
+        {
+          "value": 1078,
+          "time": 9.176587301587302,
+          "at": 11328.89999999851
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 9.295589569160997,
+          "at": 11441.5
+        }
+      ]
+    },
+    "unburdened-stomp-rebounds-without-breaking-floor": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 0,
+      "game": {
+        "engaged": true,
+        "ghost": 0,
+        "echoes": [],
+        "level": 12,
+        "city": false,
+        "trellis": false,
+        "sag": 0,
+        "tombs": false,
+        "abyss": false,
+        "mounts": false,
+        "prison": false,
+        "promise": false,
+        "pulses": 0,
+        "garden": false,
+        "loop": 0,
+        "letters": "",
+        "roofs": false,
+        "trial": false,
+        "inn": false,
+        "cavern": false,
+        "palace": false,
+        "stopper": false,
+        "maul": false,
+        "counter": 0,
+        "rails": [
+          0,
+          0
+        ],
+        "winch": 0,
+        "shock": 0,
+        "arbor": false,
+        "brace": false,
+        "fracture": {},
+        "burden": true,
+        "released": 0,
+        "peak": false,
+        "roots": false,
+        "hill": true,
+        "stroll": false,
+        "cart": 0,
+        "pair": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "work": false,
+        "travel": 0,
+        "depart": 0,
+        "fromY": 0,
+        "halt": 0,
+        "dug": false,
+        "bath": false,
+        "water": 0,
+        "dive": 0,
+        "stroke": 0,
+        "highExit": false,
+        "raftY": 0,
+        "forge": false,
+        "belt": 0,
+        "jam": false,
+        "valves": 0,
+        "frozen": false,
+        "twins": false,
+        "red": false,
+        "steady": false,
+        "wallTime": 0,
+        "vehicle": "",
+        "dust": false,
+        "clean": 0,
+        "drained": false,
+        "body": 1,
+        "wind": 0,
+        "court": false,
+        "locks": 0,
+        "helmet": false,
+        "returnLift": 0,
+        "bow": 0,
+        "freed": false,
+        "climb": false,
+        "boost": 0,
+        "boat": 0,
+        "wall": 0,
+        "aid": false,
+        "paint": [],
+        "lift": false,
+        "x": 2,
+        "y": 0,
+        "vx": 0,
+        "v": 0,
+        "n": 0,
+        "phase": 0,
+        "clock": 0.016666666666666666,
+        "room": 0,
+        "index": 0,
+        "dir": 1,
+        "ground": true,
+        "buffer": 0,
+        "coyote": 0.1,
+        "jumps": 0,
+        "coins": 0,
+        "pickedCoins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "delay": 0,
+        "fx": 0,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "pushed": 0,
+        "charge": 0,
+        "chaser": -1,
+        "mirror": 0,
+        "lit": false,
+        "hatch": false,
+        "light": 0,
+        "throwX": 0,
+        "throwY": 0,
+        "projectile": "",
+        "safe": [
+          2,
+          0
+        ],
+        "checkpoint": [
+          2,
+          0
+        ],
+        "fall": 0,
+        "awning": false,
+        "race": 0,
+        "echo": 0,
+        "ladder": 0,
+        "stun": 0,
+        "hold": 0,
+        "stars": 0,
+        "awarded": 0,
+        "spent": 0,
+        "origin": {
+          "u": 0.16666666666666666,
+          "v": 0.7306854838709678
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "niña"
+      },
+      "state": {
+        "x": 5.293552793225825,
+        "y": 0.6847222222222263,
+        "v": 11.833333333333334,
+        "vx": 0,
+        "t": 8.500000000000158,
+        "a": 8.500000000000158,
+        "room": 0,
+        "dir": -1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 0,
+        "inv": -5.275000000000049,
+        "tip": "Salta la carga",
+        "msg": "Ligero · el suelo aguanta",
+        "ttl": 1.2416666666666667,
+        "done": false,
+        "camera": 5,
+        "sky": "#8ccacf",
+        "ground": "#563c39",
+        "strike": -4.396666666666675,
+        "score": "Libre · 2 corazones",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 0,
+        "origin": {
+          "u": 0.52795740887865,
+          "v": 0.5754942877287568
+        },
+        "nearLabel": "carga",
+        "rise": 0.5504526703741979,
+        "lastLabel": "carga"
+      },
+      "cross": {
+        "burden": false,
+        "hold": 3.0083333333333253,
+        "hearts": 2,
+        "mob": 4.99,
+        "hidden": false,
+        "roll": 6.03250000000002,
+        "momentum": -0.0011101788385052458
+      },
+      "prompt": "Salta la carga",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Sube a la luz de la Cruz →",
+          "language": "es-ES",
+          "at": 2320.699999999255
+        },
+        {
+          "text": "carga",
+          "language": "es-ES",
+          "at": 11446.699999999255
+        }
+      ],
+      "tones": [
+        {
+          "value": 1078,
+          "time": 9.176587301587302,
+          "at": 11328.89999999851
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 9.295589569160997,
+          "at": 11441.5
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 10.575589569160998,
+          "at": 12727.599999999627
+        }
+      ]
+    },
+    "slope-slide-begins": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 0,
+      "game": {
+        "engaged": true,
+        "ghost": 0,
+        "echoes": [],
+        "level": 12,
+        "city": false,
+        "trellis": false,
+        "sag": 0,
+        "tombs": false,
+        "abyss": false,
+        "mounts": false,
+        "prison": false,
+        "promise": false,
+        "pulses": 0,
+        "garden": false,
+        "loop": 0,
+        "letters": "",
+        "roofs": false,
+        "trial": false,
+        "inn": false,
+        "cavern": false,
+        "palace": false,
+        "stopper": false,
+        "maul": false,
+        "counter": 0,
+        "rails": [
+          0,
+          0
+        ],
+        "winch": 0,
+        "shock": 0,
+        "arbor": false,
+        "brace": false,
+        "fracture": {},
+        "burden": true,
+        "released": 0,
+        "peak": false,
+        "roots": false,
+        "hill": true,
+        "stroll": false,
+        "cart": 0,
+        "pair": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "work": false,
+        "travel": 0,
+        "depart": 0,
+        "fromY": 0,
+        "halt": 0,
+        "dug": false,
+        "bath": false,
+        "water": 0,
+        "dive": 0,
+        "stroke": 0,
+        "highExit": false,
+        "raftY": 0,
+        "forge": false,
+        "belt": 0,
+        "jam": false,
+        "valves": 0,
+        "frozen": false,
+        "twins": false,
+        "red": false,
+        "steady": false,
+        "wallTime": 0,
+        "vehicle": "",
+        "dust": false,
+        "clean": 0,
+        "drained": false,
+        "body": 1,
+        "wind": 0,
+        "court": false,
+        "locks": 0,
+        "helmet": false,
+        "returnLift": 0,
+        "bow": 0,
+        "freed": false,
+        "climb": false,
+        "boost": 0,
+        "boat": 0,
+        "wall": 0,
+        "aid": false,
+        "paint": [],
+        "lift": false,
+        "x": 2,
+        "y": 0,
+        "vx": 0,
+        "v": 0,
+        "n": 0,
+        "phase": 0,
+        "clock": 0.016666666666666666,
+        "room": 0,
+        "index": 0,
+        "dir": 1,
+        "ground": true,
+        "buffer": 0,
+        "coyote": 0.1,
+        "jumps": 0,
+        "coins": 0,
+        "pickedCoins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "delay": 0,
+        "fx": 0,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "pushed": 0,
+        "charge": 0,
+        "chaser": -1,
+        "mirror": 0,
+        "lit": false,
+        "hatch": false,
+        "light": 0,
+        "throwX": 0,
+        "throwY": 0,
+        "projectile": "",
+        "safe": [
+          2,
+          0
+        ],
+        "checkpoint": [
+          2,
+          0
+        ],
+        "fall": 0,
+        "awning": false,
+        "race": 0,
+        "echo": 0,
+        "ladder": 0,
+        "stun": 0,
+        "hold": 0,
+        "stars": 0,
+        "awarded": 0,
+        "spent": 0,
+        "origin": {
+          "u": 0.16666666666666666,
+          "v": 0.7306854838709678
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "niña"
+      },
+      "state": {
+        "x": 5.004875,
+        "y": 0,
+        "v": 0,
+        "vx": 0.585,
+        "t": 11.175000000000006,
+        "a": 0.008333333333333333,
+        "room": 1,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 1,
+        "coins": 0,
+        "inv": -7.950000000000182,
+        "tip": "Izquierda",
+        "msg": "Ligero · el suelo aguanta",
+        "ttl": -1.433333333333329,
+        "done": false,
+        "camera": 5,
+        "sky": "#8ccacf",
+        "ground": "#563c39",
+        "strike": -7.071666666666808,
+        "score": "Luz 10",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 0,
+        "origin": {
+          "u": 0.5004642857142857,
+          "v": 0.6572818166412472
+        },
+        "nearLabel": "",
+        "rise": -0.0023333333333333335,
+        "lastLabel": "carga"
+      },
+      "cross": {
+        "burden": false,
+        "hold": 3.0083333333333253,
+        "hearts": 2,
+        "mob": 1.7900000000000638,
+        "hidden": false,
+        "roll": -0.017499999999961158,
+        "momentum": 4.974754608669862
+      },
+      "prompt": "Izquierda",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Sube a la luz de la Cruz →",
+          "language": "es-ES",
+          "at": 2320.699999999255
+        },
+        {
+          "text": "carga",
+          "language": "es-ES",
+          "at": 11446.699999999255
+        }
+      ],
+      "tones": [
+        {
+          "value": 1078,
+          "time": 9.176587301587302,
+          "at": 11328.89999999851
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 9.295589569160997,
+          "at": 11441.5
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 10.575589569160998,
+          "at": 12727.599999999627
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 13.507108843537415,
+          "at": 15669.89999999851
+        },
+        {
+          "value": 854,
+          "time": 13.86701814058957,
+          "at": 16028.099999999627
+        }
+      ]
+    },
+    "izquierda-coin-line-caught": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 1,
+      "game": {
+        "engaged": true,
+        "ghost": 0,
+        "echoes": [],
+        "level": 12,
+        "city": false,
+        "trellis": false,
+        "sag": 0,
+        "tombs": false,
+        "abyss": false,
+        "mounts": false,
+        "prison": false,
+        "promise": false,
+        "pulses": 0,
+        "garden": false,
+        "loop": 0,
+        "letters": "",
+        "roofs": false,
+        "trial": false,
+        "inn": false,
+        "cavern": false,
+        "palace": false,
+        "stopper": false,
+        "maul": false,
+        "counter": 0,
+        "rails": [
+          0,
+          0
+        ],
+        "winch": 0,
+        "shock": 0,
+        "arbor": false,
+        "brace": false,
+        "fracture": {},
+        "burden": true,
+        "released": 0,
+        "peak": false,
+        "roots": false,
+        "hill": true,
+        "stroll": false,
+        "cart": 0,
+        "pair": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "work": false,
+        "travel": 0,
+        "depart": 0,
+        "fromY": 0,
+        "halt": 0,
+        "dug": false,
+        "bath": false,
+        "water": 0,
+        "dive": 0,
+        "stroke": 0,
+        "highExit": false,
+        "raftY": 0,
+        "forge": false,
+        "belt": 0,
+        "jam": false,
+        "valves": 0,
+        "frozen": false,
+        "twins": false,
+        "red": false,
+        "steady": false,
+        "wallTime": 0,
+        "vehicle": "",
+        "dust": false,
+        "clean": 0,
+        "drained": false,
+        "body": 1,
+        "wind": 0,
+        "court": false,
+        "locks": 0,
+        "helmet": false,
+        "returnLift": 0,
+        "bow": 0,
+        "freed": false,
+        "climb": false,
+        "boost": 0,
+        "boat": 0,
+        "wall": 0,
+        "aid": false,
+        "paint": [],
+        "lift": false,
+        "x": 2,
+        "y": 0,
+        "vx": 0,
+        "v": 0,
+        "n": 0,
+        "phase": 0,
+        "clock": 0.016666666666666666,
+        "room": 0,
+        "index": 0,
+        "dir": 1,
+        "ground": true,
+        "buffer": 0,
+        "coyote": 0.1,
+        "jumps": 0,
+        "coins": 0,
+        "pickedCoins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "delay": 0,
+        "fx": 0,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "pushed": 0,
+        "charge": 0,
+        "chaser": -1,
+        "mirror": 0,
+        "lit": false,
+        "hatch": false,
+        "light": 0,
+        "throwX": 0,
+        "throwY": 0,
+        "projectile": "",
+        "safe": [
+          2,
+          0
+        ],
+        "checkpoint": [
+          2,
+          0
+        ],
+        "fall": 0,
+        "awning": false,
+        "race": 0,
+        "echo": 0,
+        "ladder": 0,
+        "stun": 0,
+        "hold": 0,
+        "stars": 0,
+        "awarded": 0,
+        "spent": 0,
+        "origin": {
+          "u": 0.16666666666666666,
+          "v": 0.7306854838709678
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "niña"
+      },
+      "state": {
+        "x": 2.220947994877083,
+        "y": 0,
+        "v": 0,
+        "vx": -7.111926436641906,
+        "t": 11.708333333333309,
+        "a": 0.5416666666666672,
+        "room": 1,
+        "dir": -1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 2,
+        "inv": -8.48333333333349,
+        "tip": "Izquierda",
+        "msg": "Ligero · el suelo aguanta",
+        "ttl": -1.9666666666666603,
+        "done": false,
+        "camera": 5,
+        "sky": "#8ccacf",
+        "ground": "#563c39",
+        "strike": -7.605000000000168,
+        "score": "Luz 10",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 0,
+        "origin": {
+          "u": 0.2353283804644841,
+          "v": 0.6671513302830028
+        },
+        "nearLabel": "",
+        "rise": -0.15166666666666684,
+        "lastLabel": "carga"
+      },
+      "cross": {
+        "burden": false,
+        "hold": 3.0083333333333253,
+        "hearts": 2,
+        "mob": 1.7900000000000638,
+        "hidden": false,
+        "roll": -0.017499999999961158,
+        "momentum": 4.974754608669862
+      },
+      "prompt": "Izquierda",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Sube a la luz de la Cruz →",
+          "language": "es-ES",
+          "at": 2320.699999999255
+        },
+        {
+          "text": "carga",
+          "language": "es-ES",
+          "at": 11446.699999999255
+        }
+      ],
+      "tones": [
+        {
+          "value": 1078,
+          "time": 9.176587301587302,
+          "at": 11328.89999999851
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 9.295589569160997,
+          "at": 11441.5
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 10.575589569160998,
+          "at": 12727.599999999627
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 13.507108843537415,
+          "at": 15669.89999999851
+        },
+        {
+          "value": 854,
+          "time": 13.86701814058957,
+          "at": 16028.099999999627
+        },
+        {
+          "value": 546,
+          "time": 14.435907029478459,
+          "at": 16594.199999999255
+        },
+        {
+          "value": 1204,
+          "time": 14.435907029478459,
+          "at": 16594.39999999851
+        },
+        {
+          "value": 644,
+          "time": 14.435907029478459,
+          "at": 16594.599999999627
+        },
+        {
+          "value": 546,
+          "time": 14.447517006802721,
+          "at": 16610.89999999851
+        }
+      ]
+    },
+    "derecha-coin-line-caught": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 2,
+      "game": {
+        "engaged": true,
+        "ghost": 0,
+        "echoes": [],
+        "level": 12,
+        "city": false,
+        "trellis": false,
+        "sag": 0,
+        "tombs": false,
+        "abyss": false,
+        "mounts": false,
+        "prison": false,
+        "promise": false,
+        "pulses": 0,
+        "garden": false,
+        "loop": 0,
+        "letters": "",
+        "roofs": false,
+        "trial": false,
+        "inn": false,
+        "cavern": false,
+        "palace": false,
+        "stopper": false,
+        "maul": false,
+        "counter": 0,
+        "rails": [
+          0,
+          0
+        ],
+        "winch": 0,
+        "shock": 0,
+        "arbor": false,
+        "brace": false,
+        "fracture": {},
+        "burden": true,
+        "released": 0,
+        "peak": false,
+        "roots": false,
+        "hill": true,
+        "stroll": false,
+        "cart": 0,
+        "pair": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "work": false,
+        "travel": 0,
+        "depart": 0,
+        "fromY": 0,
+        "halt": 0,
+        "dug": false,
+        "bath": false,
+        "water": 0,
+        "dive": 0,
+        "stroke": 0,
+        "highExit": false,
+        "raftY": 0,
+        "forge": false,
+        "belt": 0,
+        "jam": false,
+        "valves": 0,
+        "frozen": false,
+        "twins": false,
+        "red": false,
+        "steady": false,
+        "wallTime": 0,
+        "vehicle": "",
+        "dust": false,
+        "clean": 0,
+        "drained": false,
+        "body": 1,
+        "wind": 0,
+        "court": false,
+        "locks": 0,
+        "helmet": false,
+        "returnLift": 0,
+        "bow": 0,
+        "freed": false,
+        "climb": false,
+        "boost": 0,
+        "boat": 0,
+        "wall": 0,
+        "aid": false,
+        "paint": [],
+        "lift": false,
+        "x": 2,
+        "y": 0,
+        "vx": 0,
+        "v": 0,
+        "n": 0,
+        "phase": 0,
+        "clock": 0.016666666666666666,
+        "room": 0,
+        "index": 0,
+        "dir": 1,
+        "ground": true,
+        "buffer": 0,
+        "coyote": 0.1,
+        "jumps": 0,
+        "coins": 0,
+        "pickedCoins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "delay": 0,
+        "fx": 0,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "pushed": 0,
+        "charge": 0,
+        "chaser": -1,
+        "mirror": 0,
+        "lit": false,
+        "hatch": false,
+        "light": 0,
+        "throwX": 0,
+        "throwY": 0,
+        "projectile": "",
+        "safe": [
+          2,
+          0
+        ],
+        "checkpoint": [
+          2,
+          0
+        ],
+        "fall": 0,
+        "awning": false,
+        "race": 0,
+        "echo": 0,
+        "ladder": 0,
+        "stun": 0,
+        "hold": 0,
+        "stars": 0,
+        "awarded": 0,
+        "spent": 0,
+        "origin": {
+          "u": 0.16666666666666666,
+          "v": 0.7306854838709678
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "niña"
+      },
+      "state": {
+        "x": 7.8242252602276015,
+        "y": 0,
+        "v": 0,
+        "vx": 6.672402873461154,
+        "t": 13.408333333333212,
+        "a": 2.2416666666666614,
+        "room": 1,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 4,
+        "inv": -10.183333333333394,
+        "tip": "Derecha",
+        "msg": "Ligero · el suelo aguanta",
+        "ttl": -3.6666666666666545,
+        "done": false,
+        "camera": 5,
+        "sky": "#8ccacf",
+        "ground": "#563c39",
+        "strike": -9.305000000000113,
+        "score": "Luz 8",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 0,
+        "origin": {
+          "u": 0.7689738343073906,
+          "v": 0.6986104050160988
+        },
+        "nearLabel": "",
+        "rise": -0.6276666666666653,
+        "lastLabel": "carga"
+      },
+      "cross": {
+        "burden": false,
+        "hold": 3.0083333333333253,
+        "hearts": 2,
+        "mob": 1.7900000000000638,
+        "hidden": false,
+        "roll": -0.017499999999961158,
+        "momentum": 4.974754608669862
+      },
+      "prompt": "Derecha",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Sube a la luz de la Cruz →",
+          "language": "es-ES",
+          "at": 2320.699999999255
+        },
+        {
+          "text": "carga",
+          "language": "es-ES",
+          "at": 11446.699999999255
+        }
+      ],
+      "tones": [
+        {
+          "value": 1078,
+          "time": 9.176587301587302,
+          "at": 11328.89999999851
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 9.295589569160997,
+          "at": 11441.5
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 10.575589569160998,
+          "at": 12727.599999999627
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 13.507108843537415,
+          "at": 15669.89999999851
+        },
+        {
+          "value": 854,
+          "time": 13.86701814058957,
+          "at": 16028.099999999627
+        },
+        {
+          "value": 546,
+          "time": 14.435907029478459,
+          "at": 16594.199999999255
+        },
+        {
+          "value": 1204,
+          "time": 14.435907029478459,
+          "at": 16594.39999999851
+        },
+        {
+          "value": 644,
+          "time": 14.435907029478459,
+          "at": 16594.599999999627
+        },
+        {
+          "value": 546,
+          "time": 14.447517006802721,
+          "at": 16610.89999999851
+        },
+        {
+          "value": 728,
+          "time": 15.506927437641723,
+          "at": 17661
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 15.506927437641723,
+          "at": 17661.099999999627
+        },
+        {
+          "value": 728,
+          "time": 15.506927437641723,
+          "at": 17661.199999999255
+        },
+        {
+          "value": 546,
+          "time": 16.38638321995465,
+          "at": 18544.699999999255
+        },
+        {
+          "value": 1204,
+          "time": 16.38638321995465,
+          "at": 18544.89999999851
+        },
+        {
+          "value": 644,
+          "time": 16.38638321995465,
+          "at": 18544.89999999851
+        },
+        {
+          "value": 546,
+          "time": 16.406700680272106,
+          "at": 18567.89999999851
+        }
+      ]
+    },
+    "remaining-right-misses-left-line": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 2,
+      "game": {
+        "engaged": true,
+        "ghost": 0,
+        "echoes": [],
+        "level": 12,
+        "city": false,
+        "trellis": false,
+        "sag": 0,
+        "tombs": false,
+        "abyss": false,
+        "mounts": false,
+        "prison": false,
+        "promise": false,
+        "pulses": 0,
+        "garden": false,
+        "loop": 0,
+        "letters": "",
+        "roofs": false,
+        "trial": false,
+        "inn": false,
+        "cavern": false,
+        "palace": false,
+        "stopper": false,
+        "maul": false,
+        "counter": 0,
+        "rails": [
+          0,
+          0
+        ],
+        "winch": 0,
+        "shock": 0,
+        "arbor": false,
+        "brace": false,
+        "fracture": {},
+        "burden": true,
+        "released": 0,
+        "peak": false,
+        "roots": false,
+        "hill": true,
+        "stroll": false,
+        "cart": 0,
+        "pair": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "work": false,
+        "travel": 0,
+        "depart": 0,
+        "fromY": 0,
+        "halt": 0,
+        "dug": false,
+        "bath": false,
+        "water": 0,
+        "dive": 0,
+        "stroke": 0,
+        "highExit": false,
+        "raftY": 0,
+        "forge": false,
+        "belt": 0,
+        "jam": false,
+        "valves": 0,
+        "frozen": false,
+        "twins": false,
+        "red": false,
+        "steady": false,
+        "wallTime": 0,
+        "vehicle": "",
+        "dust": false,
+        "clean": 0,
+        "drained": false,
+        "body": 1,
+        "wind": 0,
+        "court": false,
+        "locks": 0,
+        "helmet": false,
+        "returnLift": 0,
+        "bow": 0,
+        "freed": false,
+        "climb": false,
+        "boost": 0,
+        "boat": 0,
+        "wall": 0,
+        "aid": false,
+        "paint": [],
+        "lift": false,
+        "x": 2,
+        "y": 0,
+        "vx": 0,
+        "v": 0,
+        "n": 0,
+        "phase": 0,
+        "clock": 0.016666666666666666,
+        "room": 0,
+        "index": 0,
+        "dir": 1,
+        "ground": true,
+        "buffer": 0,
+        "coyote": 0.1,
+        "jumps": 0,
+        "coins": 0,
+        "pickedCoins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "delay": 0,
+        "fx": 0,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "pushed": 0,
+        "charge": 0,
+        "chaser": -1,
+        "mirror": 0,
+        "lit": false,
+        "hatch": false,
+        "light": 0,
+        "throwX": 0,
+        "throwY": 0,
+        "projectile": "",
+        "safe": [
+          2,
+          0
+        ],
+        "checkpoint": [
+          2,
+          0
+        ],
+        "fall": 0,
+        "awning": false,
+        "race": 0,
+        "echo": 0,
+        "ladder": 0,
+        "stun": 0,
+        "hold": 0,
+        "stars": 0,
+        "awarded": 0,
+        "spent": 0,
+        "origin": {
+          "u": 0.16666666666666666,
+          "v": 0.7306854838709678
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "niña"
+      },
+      "state": {
+        "x": 8.50999984152487,
+        "y": 0,
+        "v": 0,
+        "vx": 0.000001541920127557489,
+        "t": 15.041666666666453,
+        "a": 3.874999999999989,
+        "room": 1,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 4,
+        "inv": -11.816666666666634,
+        "tip": "Izquierda",
+        "msg": "Ligero · el suelo aguanta",
+        "ttl": -5.300000000000051,
+        "done": false,
+        "camera": 5,
+        "sky": "#8ccacf",
+        "ground": "#563c39",
+        "strike": -10.938333333333354,
+        "score": "Luz 7",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 0,
+        "origin": {
+          "u": 0.8342856991928449,
+          "v": 0.7288357905439754
+        },
+        "nearLabel": "",
+        "rise": -1.084999999999997,
+        "lastLabel": "carga"
+      },
+      "cross": {
+        "burden": false,
+        "hold": 3.0083333333333253,
+        "hearts": 2,
+        "mob": 1.7900000000000638,
+        "hidden": false,
+        "roll": -0.017499999999961158,
+        "momentum": 4.974754608669862
+      },
+      "prompt": "Izquierda",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Sube a la luz de la Cruz →",
+          "language": "es-ES",
+          "at": 2320.699999999255
+        },
+        {
+          "text": "carga",
+          "language": "es-ES",
+          "at": 11446.699999999255
+        },
+        {
+          "text": "Izquierda",
+          "language": "es-ES",
+          "at": 19044.5
+        }
+      ],
+      "tones": [
+        {
+          "value": 1078,
+          "time": 9.176587301587302,
+          "at": 11328.89999999851
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 9.295589569160997,
+          "at": 11441.5
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 10.575589569160998,
+          "at": 12727.599999999627
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 13.507108843537415,
+          "at": 15669.89999999851
+        },
+        {
+          "value": 854,
+          "time": 13.86701814058957,
+          "at": 16028.099999999627
+        },
+        {
+          "value": 546,
+          "time": 14.435907029478459,
+          "at": 16594.199999999255
+        },
+        {
+          "value": 1204,
+          "time": 14.435907029478459,
+          "at": 16594.39999999851
+        },
+        {
+          "value": 644,
+          "time": 14.435907029478459,
+          "at": 16594.599999999627
+        },
+        {
+          "value": 546,
+          "time": 14.447517006802721,
+          "at": 16610.89999999851
+        },
+        {
+          "value": 728,
+          "time": 15.506927437641723,
+          "at": 17661
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 15.506927437641723,
+          "at": 17661.099999999627
+        },
+        {
+          "value": 728,
+          "time": 15.506927437641723,
+          "at": 17661.199999999255
+        },
+        {
+          "value": 546,
+          "time": 16.38638321995465,
+          "at": 18544.699999999255
+        },
+        {
+          "value": 1204,
+          "time": 16.38638321995465,
+          "at": 18544.89999999851
+        },
+        {
+          "value": 644,
+          "time": 16.38638321995465,
+          "at": 18544.89999999851
+        },
+        {
+          "value": 546,
+          "time": 16.406700680272106,
+          "at": 18567.89999999851
+        },
+        {
+          "value": 728,
+          "time": 17.44579365079365,
+          "at": 19610.699999999255
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 17.44579365079365,
+          "at": 19610.799999998882
+        },
+        {
+          "value": 728,
+          "time": 17.44579365079365,
+          "at": 19610.799999998882
+        }
+      ]
+    },
+    "later-line-remains-playable": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 4,
+      "game": {
+        "engaged": true,
+        "ghost": 0,
+        "echoes": [],
+        "level": 12,
+        "city": false,
+        "trellis": false,
+        "sag": 0,
+        "tombs": false,
+        "abyss": false,
+        "mounts": false,
+        "prison": false,
+        "promise": false,
+        "pulses": 0,
+        "garden": false,
+        "loop": 0,
+        "letters": "",
+        "roofs": false,
+        "trial": false,
+        "inn": false,
+        "cavern": false,
+        "palace": false,
+        "stopper": false,
+        "maul": false,
+        "counter": 0,
+        "rails": [
+          0,
+          0
+        ],
+        "winch": 0,
+        "shock": 0,
+        "arbor": false,
+        "brace": false,
+        "fracture": {},
+        "burden": true,
+        "released": 0,
+        "peak": false,
+        "roots": false,
+        "hill": true,
+        "stroll": false,
+        "cart": 0,
+        "pair": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "work": false,
+        "travel": 0,
+        "depart": 0,
+        "fromY": 0,
+        "halt": 0,
+        "dug": false,
+        "bath": false,
+        "water": 0,
+        "dive": 0,
+        "stroke": 0,
+        "highExit": false,
+        "raftY": 0,
+        "forge": false,
+        "belt": 0,
+        "jam": false,
+        "valves": 0,
+        "frozen": false,
+        "twins": false,
+        "red": false,
+        "steady": false,
+        "wallTime": 0,
+        "vehicle": "",
+        "dust": false,
+        "clean": 0,
+        "drained": false,
+        "body": 1,
+        "wind": 0,
+        "court": false,
+        "locks": 0,
+        "helmet": false,
+        "returnLift": 0,
+        "bow": 0,
+        "freed": false,
+        "climb": false,
+        "boost": 0,
+        "boat": 0,
+        "wall": 0,
+        "aid": false,
+        "paint": [],
+        "lift": false,
+        "x": 2,
+        "y": 0,
+        "vx": 0,
+        "v": 0,
+        "n": 0,
+        "phase": 0,
+        "clock": 0.016666666666666666,
+        "room": 0,
+        "index": 0,
+        "dir": 1,
+        "ground": true,
+        "buffer": 0,
+        "coyote": 0.1,
+        "jumps": 0,
+        "coins": 0,
+        "pickedCoins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "delay": 0,
+        "fx": 0,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "pushed": 0,
+        "charge": 0,
+        "chaser": -1,
+        "mirror": 0,
+        "lit": false,
+        "hatch": false,
+        "light": 0,
+        "throwX": 0,
+        "throwY": 0,
+        "projectile": "",
+        "safe": [
+          2,
+          0
+        ],
+        "checkpoint": [
+          2,
+          0
+        ],
+        "fall": 0,
+        "awning": false,
+        "race": 0,
+        "echo": 0,
+        "ladder": 0,
+        "stun": 0,
+        "hold": 0,
+        "stars": 0,
+        "awarded": 0,
+        "spent": 0,
+        "origin": {
+          "u": 0.16666666666666666,
+          "v": 0.7306854838709678
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "niña"
+      },
+      "state": {
+        "x": 2.1893303771789405,
+        "y": 0,
+        "v": 0,
+        "vx": -6.171863129308671,
+        "t": 17.32499999999966,
+        "a": 6.158333333333429,
+        "room": 1,
+        "dir": -1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 8,
+        "inv": -14.099999999999838,
+        "tip": "Izquierda",
+        "msg": "Ligero · el suelo aguanta",
+        "ttl": -7.583333333333498,
+        "done": false,
+        "camera": 5,
+        "sky": "#8ccacf",
+        "ground": "#563c39",
+        "strike": -13.221666666666557,
+        "score": "Luz 4",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 0,
+        "origin": {
+          "u": 0.23231717877894667,
+          "v": 0.7571276054905949
+        },
+        "nearLabel": "",
+        "rise": -1.65,
+        "lastLabel": "carga"
+      },
+      "cross": {
+        "burden": false,
+        "hold": 3.0083333333333253,
+        "hearts": 2,
+        "mob": 1.7900000000000638,
+        "hidden": false,
+        "roll": -0.017499999999961158,
+        "momentum": 4.974754608669862
+      },
+      "prompt": "Izquierda",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Sube a la luz de la Cruz →",
+          "language": "es-ES",
+          "at": 2320.699999999255
+        },
+        {
+          "text": "carga",
+          "language": "es-ES",
+          "at": 11446.699999999255
+        },
+        {
+          "text": "Izquierda",
+          "language": "es-ES",
+          "at": 19044.5
+        }
+      ],
+      "tones": [
+        {
+          "value": 1078,
+          "time": 9.176587301587302,
+          "at": 11328.89999999851
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 9.295589569160997,
+          "at": 11441.5
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 10.575589569160998,
+          "at": 12727.599999999627
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 13.507108843537415,
+          "at": 15669.89999999851
+        },
+        {
+          "value": 854,
+          "time": 13.86701814058957,
+          "at": 16028.099999999627
+        },
+        {
+          "value": 546,
+          "time": 14.435907029478459,
+          "at": 16594.199999999255
+        },
+        {
+          "value": 1204,
+          "time": 14.435907029478459,
+          "at": 16594.39999999851
+        },
+        {
+          "value": 644,
+          "time": 14.435907029478459,
+          "at": 16594.599999999627
+        },
+        {
+          "value": 546,
+          "time": 14.447517006802721,
+          "at": 16610.89999999851
+        },
+        {
+          "value": 728,
+          "time": 15.506927437641723,
+          "at": 17661
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 15.506927437641723,
+          "at": 17661.099999999627
+        },
+        {
+          "value": 728,
+          "time": 15.506927437641723,
+          "at": 17661.199999999255
+        },
+        {
+          "value": 546,
+          "time": 16.38638321995465,
+          "at": 18544.699999999255
+        },
+        {
+          "value": 1204,
+          "time": 16.38638321995465,
+          "at": 18544.89999999851
+        },
+        {
+          "value": 644,
+          "time": 16.38638321995465,
+          "at": 18544.89999999851
+        },
+        {
+          "value": 546,
+          "time": 16.406700680272106,
+          "at": 18567.89999999851
+        },
+        {
+          "value": 728,
+          "time": 17.44579365079365,
+          "at": 19610.699999999255
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 17.44579365079365,
+          "at": 19610.799999998882
+        },
+        {
+          "value": 728,
+          "time": 17.44579365079365,
+          "at": 19610.799999998882
+        },
+        {
+          "value": 546,
+          "time": 18.296224489795918,
+          "at": 20461.599999999627
+        },
+        {
+          "value": 1204,
+          "time": 18.296224489795918,
+          "at": 20461.699999999255
+        },
+        {
+          "value": 644,
+          "time": 18.296224489795918,
+          "at": 20461.799999998882
+        },
+        {
+          "value": 546,
+          "time": 18.30783446712018,
+          "at": 20477.5
+        },
+        {
+          "value": 728,
+          "time": 19.35563492063492,
+          "at": 21527.699999999255
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 19.35563492063492,
+          "at": 21527.699999999255
+        },
+        {
+          "value": 728,
+          "time": 19.35563492063492,
+          "at": 21527.799999998882
+        },
+        {
+          "value": 546,
+          "time": 20.63563492063492,
+          "at": 22811
+        },
+        {
+          "value": 1204,
+          "time": 20.63563492063492,
+          "at": 22811.099999999627
+        },
+        {
+          "value": 644,
+          "time": 20.63563492063492,
+          "at": 22811.099999999627
+        },
+        {
+          "value": 546,
+          "time": 20.655952380952378,
+          "at": 22827.5
+        }
+      ]
+    },
+    "exit-light-narrows": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 4,
+      "game": {
+        "engaged": true,
+        "ghost": 0,
+        "echoes": [],
+        "level": 12,
+        "city": false,
+        "trellis": false,
+        "sag": 0,
+        "tombs": false,
+        "abyss": false,
+        "mounts": false,
+        "prison": false,
+        "promise": false,
+        "pulses": 0,
+        "garden": false,
+        "loop": 0,
+        "letters": "",
+        "roofs": false,
+        "trial": false,
+        "inn": false,
+        "cavern": false,
+        "palace": false,
+        "stopper": false,
+        "maul": false,
+        "counter": 0,
+        "rails": [
+          0,
+          0
+        ],
+        "winch": 0,
+        "shock": 0,
+        "arbor": false,
+        "brace": false,
+        "fracture": {},
+        "burden": true,
+        "released": 0,
+        "peak": false,
+        "roots": false,
+        "hill": true,
+        "stroll": false,
+        "cart": 0,
+        "pair": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "work": false,
+        "travel": 0,
+        "depart": 0,
+        "fromY": 0,
+        "halt": 0,
+        "dug": false,
+        "bath": false,
+        "water": 0,
+        "dive": 0,
+        "stroke": 0,
+        "highExit": false,
+        "raftY": 0,
+        "forge": false,
+        "belt": 0,
+        "jam": false,
+        "valves": 0,
+        "frozen": false,
+        "twins": false,
+        "red": false,
+        "steady": false,
+        "wallTime": 0,
+        "vehicle": "",
+        "dust": false,
+        "clean": 0,
+        "drained": false,
+        "body": 1,
+        "wind": 0,
+        "court": false,
+        "locks": 0,
+        "helmet": false,
+        "returnLift": 0,
+        "bow": 0,
+        "freed": false,
+        "climb": false,
+        "boost": 0,
+        "boat": 0,
+        "wall": 0,
+        "aid": false,
+        "paint": [],
+        "lift": false,
+        "x": 2,
+        "y": 0,
+        "vx": 0,
+        "v": 0,
+        "n": 0,
+        "phase": 0,
+        "clock": 0.016666666666666666,
+        "room": 0,
+        "index": 0,
+        "dir": 1,
+        "ground": true,
+        "buffer": 0,
+        "coyote": 0.1,
+        "jumps": 0,
+        "coins": 0,
+        "pickedCoins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "delay": 0,
+        "fx": 0,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "pushed": 0,
+        "charge": 0,
+        "chaser": -1,
+        "mirror": 0,
+        "lit": false,
+        "hatch": false,
+        "light": 0,
+        "throwX": 0,
+        "throwY": 0,
+        "projectile": "",
+        "safe": [
+          2,
+          0
+        ],
+        "checkpoint": [
+          2,
+          0
+        ],
+        "fall": 0,
+        "awning": false,
+        "race": 0,
+        "echo": 0,
+        "ladder": 0,
+        "stun": 0,
+        "hold": 0,
+        "stars": 0,
+        "awarded": 0,
+        "spent": 0,
+        "origin": {
+          "u": 0.16666666666666666,
+          "v": 0.7306854838709678
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "niña"
+      },
+      "state": {
+        "x": 1.8458927096035513,
+        "y": 0,
+        "v": 0,
+        "vx": -2.8303074447913747,
+        "t": 17.408333333332987,
+        "a": 6.241666666666767,
+        "room": 1,
+        "dir": -1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 8,
+        "inv": -14.183333333333167,
+        "tip": "Izquierda",
+        "msg": "Ligero · el suelo aguanta",
+        "ttl": -7.666666666666836,
+        "done": false,
+        "camera": 5,
+        "sky": "#8ccacf",
+        "ground": "#563c39",
+        "strike": -13.304999999999886,
+        "score": "Luz 4",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 0,
+        "origin": {
+          "u": 0.19960882948605244,
+          "v": 0.7571276054905949
+        },
+        "nearLabel": "",
+        "rise": -1.65,
+        "lastLabel": "carga"
+      },
+      "cross": {
+        "burden": false,
+        "hold": 3.0083333333333253,
+        "hearts": 2,
+        "mob": 1.7900000000000638,
+        "hidden": false,
+        "roll": -0.017499999999961158,
+        "momentum": 4.974754608669862
+      },
+      "prompt": "Izquierda",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Sube a la luz de la Cruz →",
+          "language": "es-ES",
+          "at": 2320.699999999255
+        },
+        {
+          "text": "carga",
+          "language": "es-ES",
+          "at": 11446.699999999255
+        },
+        {
+          "text": "Izquierda",
+          "language": "es-ES",
+          "at": 19044.5
+        }
+      ],
+      "tones": [
+        {
+          "value": 1078,
+          "time": 9.176587301587302,
+          "at": 11328.89999999851
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 9.295589569160997,
+          "at": 11441.5
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 10.575589569160998,
+          "at": 12727.599999999627
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 13.507108843537415,
+          "at": 15669.89999999851
+        },
+        {
+          "value": 854,
+          "time": 13.86701814058957,
+          "at": 16028.099999999627
+        },
+        {
+          "value": 546,
+          "time": 14.435907029478459,
+          "at": 16594.199999999255
+        },
+        {
+          "value": 1204,
+          "time": 14.435907029478459,
+          "at": 16594.39999999851
+        },
+        {
+          "value": 644,
+          "time": 14.435907029478459,
+          "at": 16594.599999999627
+        },
+        {
+          "value": 546,
+          "time": 14.447517006802721,
+          "at": 16610.89999999851
+        },
+        {
+          "value": 728,
+          "time": 15.506927437641723,
+          "at": 17661
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 15.506927437641723,
+          "at": 17661.099999999627
+        },
+        {
+          "value": 728,
+          "time": 15.506927437641723,
+          "at": 17661.199999999255
+        },
+        {
+          "value": 546,
+          "time": 16.38638321995465,
+          "at": 18544.699999999255
+        },
+        {
+          "value": 1204,
+          "time": 16.38638321995465,
+          "at": 18544.89999999851
+        },
+        {
+          "value": 644,
+          "time": 16.38638321995465,
+          "at": 18544.89999999851
+        },
+        {
+          "value": 546,
+          "time": 16.406700680272106,
+          "at": 18567.89999999851
+        },
+        {
+          "value": 728,
+          "time": 17.44579365079365,
+          "at": 19610.699999999255
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 17.44579365079365,
+          "at": 19610.799999998882
+        },
+        {
+          "value": 728,
+          "time": 17.44579365079365,
+          "at": 19610.799999998882
+        },
+        {
+          "value": 546,
+          "time": 18.296224489795918,
+          "at": 20461.599999999627
+        },
+        {
+          "value": 1204,
+          "time": 18.296224489795918,
+          "at": 20461.699999999255
+        },
+        {
+          "value": 644,
+          "time": 18.296224489795918,
+          "at": 20461.799999998882
+        },
+        {
+          "value": 546,
+          "time": 18.30783446712018,
+          "at": 20477.5
+        },
+        {
+          "value": 728,
+          "time": 19.35563492063492,
+          "at": 21527.699999999255
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 19.35563492063492,
+          "at": 21527.699999999255
+        },
+        {
+          "value": 728,
+          "time": 19.35563492063492,
+          "at": 21527.799999998882
+        },
+        {
+          "value": 546,
+          "time": 20.63563492063492,
+          "at": 22811
+        },
+        {
+          "value": 1204,
+          "time": 20.63563492063492,
+          "at": 22811.099999999627
+        },
+        {
+          "value": 644,
+          "time": 20.63563492063492,
+          "at": 22811.099999999627
+        },
+        {
+          "value": 546,
+          "time": 20.655952380952378,
+          "at": 22827.5
+        }
+      ]
+    },
+    "remaining-hearts-convert-into-reward": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 4,
+      "game": {
+        "engaged": true,
+        "ghost": 0,
+        "echoes": [],
+        "level": 12,
+        "city": false,
+        "trellis": false,
+        "sag": 0,
+        "tombs": false,
+        "abyss": false,
+        "mounts": false,
+        "prison": false,
+        "promise": false,
+        "pulses": 0,
+        "garden": false,
+        "loop": 0,
+        "letters": "",
+        "roofs": false,
+        "trial": false,
+        "inn": false,
+        "cavern": false,
+        "palace": false,
+        "stopper": false,
+        "maul": false,
+        "counter": 0,
+        "rails": [
+          0,
+          0
+        ],
+        "winch": 0,
+        "shock": 0,
+        "arbor": false,
+        "brace": false,
+        "fracture": {},
+        "burden": true,
+        "released": 0,
+        "peak": false,
+        "roots": false,
+        "hill": true,
+        "stroll": false,
+        "cart": 0,
+        "pair": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "work": false,
+        "travel": 0,
+        "depart": 0,
+        "fromY": 0,
+        "halt": 0,
+        "dug": false,
+        "bath": false,
+        "water": 0,
+        "dive": 0,
+        "stroke": 0,
+        "highExit": false,
+        "raftY": 0,
+        "forge": false,
+        "belt": 0,
+        "jam": false,
+        "valves": 0,
+        "frozen": false,
+        "twins": false,
+        "red": false,
+        "steady": false,
+        "wallTime": 0,
+        "vehicle": "",
+        "dust": false,
+        "clean": 0,
+        "drained": false,
+        "body": 1,
+        "wind": 0,
+        "court": false,
+        "locks": 0,
+        "helmet": false,
+        "returnLift": 0,
+        "bow": 0,
+        "freed": false,
+        "climb": false,
+        "boost": 0,
+        "boat": 0,
+        "wall": 0,
+        "aid": false,
+        "paint": [],
+        "lift": false,
+        "x": 2,
+        "y": 0,
+        "vx": 0,
+        "v": 0,
+        "n": 0,
+        "phase": 0,
+        "clock": 0.016666666666666666,
+        "room": 0,
+        "index": 0,
+        "dir": 1,
+        "ground": true,
+        "buffer": 0,
+        "coyote": 0.1,
+        "jumps": 0,
+        "coins": 0,
+        "pickedCoins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "delay": 0,
+        "fx": 0,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "pushed": 0,
+        "charge": 0,
+        "chaser": -1,
+        "mirror": 0,
+        "lit": false,
+        "hatch": false,
+        "light": 0,
+        "throwX": 0,
+        "throwY": 0,
+        "projectile": "",
+        "safe": [
+          2,
+          0
+        ],
+        "checkpoint": [
+          2,
+          0
+        ],
+        "fall": 0,
+        "awning": false,
+        "race": 0,
+        "echo": 0,
+        "ladder": 0,
+        "stun": 0,
+        "hold": 0,
+        "stars": 0,
+        "awarded": 0,
+        "spent": 0,
+        "origin": {
+          "u": 0.16666666666666666,
+          "v": 0.7306854838709678
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "niña"
+      },
+      "state": {
+        "x": 2.972386775903589,
+        "y": 0,
+        "v": 0,
+        "vx": 7.079480018235289,
+        "t": 17.749999999999634,
+        "a": 6.58333333333345,
+        "room": 1,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 1,
+        "coins": 12,
+        "inv": -14.524999999999814,
+        "tip": "Entra en la luz del centro.",
+        "msg": "Corazones · +4",
+        "ttl": 1.2416666666666667,
+        "done": false,
+        "camera": 5,
+        "sky": "#8ccacf",
+        "ground": "#563c39",
+        "strike": -13.646666666666533,
+        "score": "Corazones · +4",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 0,
+        "origin": {
+          "u": 0.30689397865748463,
+          "v": 0.7571276054905949
+        },
+        "nearLabel": "",
+        "rise": -1.65,
+        "lastLabel": "carga"
+      },
+      "cross": {
+        "burden": false,
+        "hold": 3.0083333333333253,
+        "hearts": 2,
+        "mob": 1.7900000000000638,
+        "hidden": false,
+        "roll": -0.017499999999961158,
+        "momentum": 4.974754608669862
+      },
+      "prompt": "Entra en la luz del centro.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Sube a la luz de la Cruz →",
+          "language": "es-ES",
+          "at": 2320.699999999255
+        },
+        {
+          "text": "carga",
+          "language": "es-ES",
+          "at": 11446.699999999255
+        },
+        {
+          "text": "Izquierda",
+          "language": "es-ES",
+          "at": 19044.5
+        }
+      ],
+      "tones": [
+        {
+          "value": 1078,
+          "time": 9.176587301587302,
+          "at": 11328.89999999851
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 9.295589569160997,
+          "at": 11441.5
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 10.575589569160998,
+          "at": 12727.599999999627
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 13.507108843537415,
+          "at": 15669.89999999851
+        },
+        {
+          "value": 854,
+          "time": 13.86701814058957,
+          "at": 16028.099999999627
+        },
+        {
+          "value": 546,
+          "time": 14.435907029478459,
+          "at": 16594.199999999255
+        },
+        {
+          "value": 1204,
+          "time": 14.435907029478459,
+          "at": 16594.39999999851
+        },
+        {
+          "value": 644,
+          "time": 14.435907029478459,
+          "at": 16594.599999999627
+        },
+        {
+          "value": 546,
+          "time": 14.447517006802721,
+          "at": 16610.89999999851
+        },
+        {
+          "value": 728,
+          "time": 15.506927437641723,
+          "at": 17661
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 15.506927437641723,
+          "at": 17661.099999999627
+        },
+        {
+          "value": 728,
+          "time": 15.506927437641723,
+          "at": 17661.199999999255
+        },
+        {
+          "value": 546,
+          "time": 16.38638321995465,
+          "at": 18544.699999999255
+        },
+        {
+          "value": 1204,
+          "time": 16.38638321995465,
+          "at": 18544.89999999851
+        },
+        {
+          "value": 644,
+          "time": 16.38638321995465,
+          "at": 18544.89999999851
+        },
+        {
+          "value": 546,
+          "time": 16.406700680272106,
+          "at": 18567.89999999851
+        },
+        {
+          "value": 728,
+          "time": 17.44579365079365,
+          "at": 19610.699999999255
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 17.44579365079365,
+          "at": 19610.799999998882
+        },
+        {
+          "value": 728,
+          "time": 17.44579365079365,
+          "at": 19610.799999998882
+        },
+        {
+          "value": 546,
+          "time": 18.296224489795918,
+          "at": 20461.599999999627
+        },
+        {
+          "value": 1204,
+          "time": 18.296224489795918,
+          "at": 20461.699999999255
+        },
+        {
+          "value": 644,
+          "time": 18.296224489795918,
+          "at": 20461.799999998882
+        },
+        {
+          "value": 546,
+          "time": 18.30783446712018,
+          "at": 20477.5
+        },
+        {
+          "value": 728,
+          "time": 19.35563492063492,
+          "at": 21527.699999999255
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 19.35563492063492,
+          "at": 21527.699999999255
+        },
+        {
+          "value": 728,
+          "time": 19.35563492063492,
+          "at": 21527.799999998882
+        },
+        {
+          "value": 546,
+          "time": 20.63563492063492,
+          "at": 22811
+        },
+        {
+          "value": 1204,
+          "time": 20.63563492063492,
+          "at": 22811.099999999627
+        },
+        {
+          "value": 644,
+          "time": 20.63563492063492,
+          "at": 22811.099999999627
+        },
+        {
+          "value": 546,
+          "time": 20.655952380952378,
+          "at": 22827.5
+        },
+        {
+          "value": 546,
+          "time": 21.17549886621315,
+          "at": 23347.5
+        },
+        {
+          "value": 1204,
+          "time": 21.17549886621315,
+          "at": 23347.599999999627
+        }
+      ]
+    },
+    "light-exit-complete": {
+      "active": true,
+      "inChallenge": false,
+      "game": {
+        "engaged": true,
+        "ghost": 0,
+        "echoes": [],
+        "level": 12,
+        "city": false,
+        "trellis": false,
+        "sag": 0,
+        "tombs": false,
+        "abyss": false,
+        "mounts": false,
+        "prison": false,
+        "promise": false,
+        "pulses": 0,
+        "garden": false,
+        "loop": 0,
+        "letters": "",
+        "roofs": false,
+        "trial": false,
+        "inn": false,
+        "cavern": false,
+        "palace": false,
+        "stopper": false,
+        "maul": false,
+        "counter": 0,
+        "rails": [
+          0,
+          0
+        ],
+        "winch": 0,
+        "shock": 0,
+        "arbor": false,
+        "brace": false,
+        "fracture": {},
+        "burden": true,
+        "released": 0,
+        "peak": false,
+        "roots": false,
+        "hill": true,
+        "stroll": false,
+        "cart": 0,
+        "pair": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "work": false,
+        "travel": 0,
+        "depart": 0,
+        "fromY": 0,
+        "halt": 0,
+        "dug": false,
+        "bath": false,
+        "water": 0,
+        "dive": 0,
+        "stroke": 0,
+        "highExit": false,
+        "raftY": 0,
+        "forge": false,
+        "belt": 0,
+        "jam": false,
+        "valves": 0,
+        "frozen": false,
+        "twins": false,
+        "red": false,
+        "steady": false,
+        "wallTime": 0,
+        "vehicle": "",
+        "dust": false,
+        "clean": 0,
+        "drained": false,
+        "body": 1,
+        "wind": 0,
+        "court": false,
+        "locks": 0,
+        "helmet": false,
+        "returnLift": 0,
+        "bow": 0,
+        "freed": false,
+        "climb": false,
+        "boost": 0,
+        "boat": 0,
+        "wall": 0,
+        "aid": false,
+        "paint": [],
+        "lift": false,
+        "x": 2,
+        "y": 0,
+        "vx": 0,
+        "v": 0,
+        "n": 0,
+        "phase": 0,
+        "clock": 0.016666666666666666,
+        "room": 0,
+        "index": 0,
+        "dir": 1,
+        "ground": true,
+        "buffer": 0,
+        "coyote": 0.1,
+        "jumps": 0,
+        "coins": 12,
+        "pickedCoins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "delay": 0,
+        "fx": 0,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "pushed": 0,
+        "charge": 0,
+        "chaser": -1,
+        "mirror": 0,
+        "lit": false,
+        "hatch": false,
+        "light": 0,
+        "throwX": 0,
+        "throwY": 0,
+        "projectile": "",
+        "safe": [
+          2,
+          0
+        ],
+        "checkpoint": [
+          2,
+          0
+        ],
+        "fall": 0,
+        "awning": false,
+        "race": 0,
+        "echo": 0,
+        "ladder": 0,
+        "stun": 0,
+        "hold": 0,
+        "stars": 0,
+        "awarded": 0,
+        "spent": 0,
+        "origin": {
+          "u": 0.16666666666666666,
+          "v": 0.715429104477612
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "niña",
+        "marker": {
+          "x": 260,
+          "y": 347.72
+        }
+      },
+      "state": {
+        "engaged": true,
+        "ghost": 0,
+        "echoes": [],
+        "level": 12,
+        "city": false,
+        "trellis": false,
+        "sag": 0,
+        "tombs": false,
+        "abyss": false,
+        "mounts": false,
+        "prison": false,
+        "promise": false,
+        "pulses": 0,
+        "garden": false,
+        "loop": 0,
+        "letters": "",
+        "roofs": false,
+        "trial": false,
+        "inn": false,
+        "cavern": false,
+        "palace": false,
+        "stopper": false,
+        "maul": false,
+        "counter": 0,
+        "rails": [
+          0,
+          0
+        ],
+        "winch": 0,
+        "shock": 0,
+        "arbor": false,
+        "brace": false,
+        "fracture": {},
+        "burden": true,
+        "released": 0,
+        "peak": false,
+        "roots": false,
+        "hill": true,
+        "stroll": false,
+        "cart": 0,
+        "pair": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "work": false,
+        "travel": 0,
+        "depart": 0,
+        "fromY": 0,
+        "halt": 0,
+        "dug": false,
+        "bath": false,
+        "water": 0,
+        "dive": 0,
+        "stroke": 0,
+        "highExit": false,
+        "raftY": 0,
+        "forge": false,
+        "belt": 0,
+        "jam": false,
+        "valves": 0,
+        "frozen": false,
+        "twins": false,
+        "red": false,
+        "steady": false,
+        "wallTime": 0,
+        "vehicle": "",
+        "dust": false,
+        "clean": 0,
+        "drained": false,
+        "body": 1,
+        "wind": 0,
+        "court": false,
+        "locks": 0,
+        "helmet": false,
+        "returnLift": 0,
+        "bow": 0,
+        "freed": false,
+        "climb": false,
+        "boost": 0,
+        "boat": 0,
+        "wall": 0,
+        "aid": false,
+        "paint": [],
+        "lift": false,
+        "x": 2,
+        "y": 0,
+        "vx": 0,
+        "v": 0,
+        "n": 0,
+        "phase": 0,
+        "clock": 0.016666666666666666,
+        "room": 0,
+        "index": 0,
+        "dir": 1,
+        "ground": true,
+        "buffer": 0,
+        "coyote": 0.1,
+        "jumps": 0,
+        "coins": 12,
+        "pickedCoins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "delay": 0,
+        "fx": 0,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "pushed": 0,
+        "charge": 0,
+        "chaser": -1,
+        "mirror": 0,
+        "lit": false,
+        "hatch": false,
+        "light": 0,
+        "throwX": 0,
+        "throwY": 0,
+        "projectile": "",
+        "safe": [
+          2,
+          0
+        ],
+        "checkpoint": [
+          2,
+          0
+        ],
+        "fall": 0,
+        "awning": false,
+        "race": 0,
+        "echo": 0,
+        "ladder": 0,
+        "stun": 0,
+        "hold": 0,
+        "stars": 0,
+        "awarded": 0,
+        "spent": 0,
+        "origin": {
+          "u": 0.16666666666666666,
+          "v": 0.715429104477612
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "niña",
+        "marker": {
+          "x": 260,
+          "y": 347.72
+        }
+      },
+      "objects": [
+        [
+          {
+            "x": 20,
+            "y": 0,
+            "art": "chain",
+            "opt": 6,
+            "taken": false
+          },
+          {
+            "x": 42,
+            "y": 6,
+            "art": "chest",
+            "taken": false
+          },
+          {
+            "x": 85,
+            "y": 0,
+            "art": "crate",
+            "taken": false
+          },
+          {
+            "x": 102,
+            "y": 0,
+            "art": "crate",
+            "taken": false
+          },
+          {
+            "x": 3,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 6,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 9,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 12,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 15,
+            "y": 4.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 18,
+            "y": 4.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 21,
+            "y": 4.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 24,
+            "y": 6.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 27,
+            "y": 6.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 30,
+            "y": 6.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 33,
+            "y": 6.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 36,
+            "y": 6.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 39,
+            "y": 6.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 42,
+            "y": 6.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 45,
+            "y": 4.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 48,
+            "y": 4.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 51,
+            "y": 4.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 54,
+            "y": 4.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 57,
+            "y": 0.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 60,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 63,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 66,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 69,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 72,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 75,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 78,
+            "y": 0.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 81,
+            "y": 4.25,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 84,
+            "y": 4.25,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 87,
+            "y": 4.25,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 90,
+            "y": 4.25,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 93,
+            "y": 4.25,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 96,
+            "y": 4.25,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 99,
+            "y": 4.25,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 102,
+            "y": 0.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 105,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 108,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 111,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 114,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 117,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 120,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 123,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 126,
+            "y": 4.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 129,
+            "y": 4.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 132,
+            "y": 4.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 135,
+            "y": 4.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          }
+        ],
+        [
+          {
+            "x": 30,
+            "y": 5.2,
+            "art": "shard",
+            "taken": false
+          },
+          {
+            "x": 19,
+            "y": 0,
+            "art": "chain",
+            "opt": 3,
+            "taken": false
+          },
+          {
+            "x": 75,
+            "y": 0,
+            "art": "ladder",
+            "opt": 2,
+            "taken": false
+          },
+          {
+            "x": 102,
+            "y": 0,
+            "art": "chest",
+            "taken": false
+          },
+          {
+            "x": 4,
+            "y": 0.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 7,
+            "y": 3.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 10,
+            "y": 3.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 13,
+            "y": 3.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 16,
+            "y": 3.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 19,
+            "y": 3.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 22,
+            "y": 3.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 25,
+            "y": 3.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 28,
+            "y": 5.8500000000000005,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 31,
+            "y": 5.8500000000000005,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 34,
+            "y": 5.8500000000000005,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 37,
+            "y": 5.8500000000000005,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 40,
+            "y": 3.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 43,
+            "y": 3.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 46,
+            "y": 3.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 49,
+            "y": 3.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 52,
+            "y": 3.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 55,
+            "y": 3.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 58,
+            "y": 3.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 61,
+            "y": 3.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 64,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 67,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 70,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 73,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 76,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 79,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 82,
+            "y": 0.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 85,
+            "y": 4.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 88,
+            "y": 4.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 91,
+            "y": 4.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 94,
+            "y": 4.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 97,
+            "y": 4.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 100,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 103,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 106,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 109,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 112,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 115,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 118,
+            "y": 0.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 121,
+            "y": 0.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 124,
+            "y": 4.15,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 127,
+            "y": 4.15,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 130,
+            "y": 4.15,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 133,
+            "y": 4.15,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 136,
+            "y": 0.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          }
+        ],
+        [
+          {
+            "x": 27,
+            "y": 7,
+            "art": "shard",
+            "taken": false
+          },
+          {
+            "x": 16,
+            "y": 2,
+            "art": "lift",
+            "opt": 7,
+            "taken": false
+          },
+          {
+            "x": 59,
+            "y": 0,
+            "art": "crate",
+            "taken": false
+          },
+          {
+            "x": 91,
+            "y": 0,
+            "art": "crate",
+            "taken": false
+          },
+          {
+            "x": 130,
+            "y": 0,
+            "art": "ladder",
+            "opt": 6,
+            "taken": false
+          },
+          {
+            "x": 2,
+            "y": 0.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 5,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 8,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 11,
+            "y": 7.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 14,
+            "y": 7.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 17,
+            "y": 7.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 20,
+            "y": 7.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 23,
+            "y": 7.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 26,
+            "y": 7.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 29,
+            "y": 7.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 32,
+            "y": 7.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 35,
+            "y": 7.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 38,
+            "y": 7.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 41,
+            "y": 7.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 44,
+            "y": 0.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 47,
+            "y": 4.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 50,
+            "y": 4.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 53,
+            "y": 4.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 56,
+            "y": 4.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 59,
+            "y": 0.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 62,
+            "y": 0.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 65,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 68,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 71,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 74,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 77,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 80,
+            "y": 3.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 83,
+            "y": 3.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 86,
+            "y": 3.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 89,
+            "y": 3.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 92,
+            "y": 3.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 95,
+            "y": 0.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 98,
+            "y": 2.45,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 101,
+            "y": 2.45,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 104,
+            "y": 2.45,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 107,
+            "y": 2.45,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 110,
+            "y": 2.45,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 113,
+            "y": 2.45,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 116,
+            "y": 2.45,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 119,
+            "y": 0.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 122,
+            "y": 6.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 125,
+            "y": 6.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 128,
+            "y": 6.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 131,
+            "y": 6.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 134,
+            "y": 6.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 137,
+            "y": 6.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 140,
+            "y": 6.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 143,
+            "y": 0.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          }
+        ],
+        [
+          {
+            "x": 42,
+            "y": 0,
+            "art": "ladder",
+            "opt": 2,
+            "taken": false
+          },
+          {
+            "x": 75,
+            "y": 0,
+            "art": "chest",
+            "taken": false
+          },
+          {
+            "x": 100,
+            "y": 0,
+            "art": "crate",
+            "taken": false
+          },
+          {
+            "x": 3,
+            "y": 6.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 6,
+            "y": 6.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 9,
+            "y": 6.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 12,
+            "y": 6.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 15,
+            "y": 6.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 18,
+            "y": 6.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 21,
+            "y": 0.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 24,
+            "y": 0.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 27,
+            "y": 0.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 30,
+            "y": 0.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 33,
+            "y": 0.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 36,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 39,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 42,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 45,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 48,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 51,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 54,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 57,
+            "y": 4.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 60,
+            "y": 4.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 63,
+            "y": 4.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 66,
+            "y": 4.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 69,
+            "y": 4.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 72,
+            "y": 4.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 75,
+            "y": 0.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 78,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 81,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 84,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 87,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 90,
+            "y": 0.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 93,
+            "y": 4.45,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 96,
+            "y": 4.45,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 99,
+            "y": 4.45,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 102,
+            "y": 4.45,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 105,
+            "y": 4.45,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 108,
+            "y": 4.45,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 111,
+            "y": 4.45,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 114,
+            "y": 4.45,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 117,
+            "y": 0.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 120,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 123,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 126,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 129,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 132,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 135,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 138,
+            "y": 0.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 141,
+            "y": 0.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          }
+        ],
+        [
+          {
+            "x": 106,
+            "y": 0,
+            "art": "cross",
+            "taken": false
+          },
+          {
+            "x": 111,
+            "y": 0,
+            "art": "hidden",
+            "taken": false
+          },
+          {
+            "x": 115,
+            "y": 0,
+            "art": "shard",
+            "taken": false
+          },
+          {
+            "x": 110,
+            "y": 6.8,
+            "art": "bell",
+            "taken": false
+          },
+          {
+            "x": 4,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 7,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 10,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 13,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 16,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 19,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 22,
+            "y": 0.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 25,
+            "y": 4.15,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 28,
+            "y": 4.15,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 31,
+            "y": 4.15,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 34,
+            "y": 4.15,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 37,
+            "y": 4.15,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 40,
+            "y": 4.15,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 43,
+            "y": 0.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 46,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 49,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 52,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 55,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 58,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 61,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 64,
+            "y": 2.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 67,
+            "y": 0.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 70,
+            "y": 4.15,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 73,
+            "y": 4.15,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 76,
+            "y": 4.15,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 79,
+            "y": 4.15,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 82,
+            "y": 4.15,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 85,
+            "y": 4.15,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 88,
+            "y": 0.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 91,
+            "y": 2.35,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 94,
+            "y": 2.35,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 97,
+            "y": 2.35,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 100,
+            "y": 0.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 103,
+            "y": 7.45,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 106,
+            "y": 7.45,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 109,
+            "y": 7.45,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 112,
+            "y": 7.45,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 115,
+            "y": 7.45,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 118,
+            "y": 0.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 121,
+            "y": 0.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 124,
+            "y": 0.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 127,
+            "y": 0.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          },
+          {
+            "x": 130,
+            "y": 0.65,
+            "art": "coin",
+            "opt": 0,
+            "taken": false
+          }
+        ]
+      ],
+      "prompt": "★ +6 · niña · 1/25 Derecha → · Sube · Salta dos veces con la niña",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Sube a la luz de la Cruz →",
+          "language": "es-ES",
+          "at": 2320.699999999255
+        },
+        {
+          "text": "carga",
+          "language": "es-ES",
+          "at": 11446.699999999255
+        },
+        {
+          "text": "Izquierda",
+          "language": "es-ES",
+          "at": 19044.5
+        },
+        {
+          "text": "Salta dos veces con la niña",
+          "language": "es-ES",
+          "at": 24228.299999998882
+        }
+      ],
+      "tones": [
+        {
+          "value": 1078,
+          "time": 9.176587301587302,
+          "at": 11328.89999999851
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 9.295589569160997,
+          "at": 11441.5
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 10.575589569160998,
+          "at": 12727.599999999627
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 13.507108843537415,
+          "at": 15669.89999999851
+        },
+        {
+          "value": 854,
+          "time": 13.86701814058957,
+          "at": 16028.099999999627
+        },
+        {
+          "value": 546,
+          "time": 14.435907029478459,
+          "at": 16594.199999999255
+        },
+        {
+          "value": 1204,
+          "time": 14.435907029478459,
+          "at": 16594.39999999851
+        },
+        {
+          "value": 644,
+          "time": 14.435907029478459,
+          "at": 16594.599999999627
+        },
+        {
+          "value": 546,
+          "time": 14.447517006802721,
+          "at": 16610.89999999851
+        },
+        {
+          "value": 728,
+          "time": 15.506927437641723,
+          "at": 17661
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 15.506927437641723,
+          "at": 17661.099999999627
+        },
+        {
+          "value": 728,
+          "time": 15.506927437641723,
+          "at": 17661.199999999255
+        },
+        {
+          "value": 546,
+          "time": 16.38638321995465,
+          "at": 18544.699999999255
+        },
+        {
+          "value": 1204,
+          "time": 16.38638321995465,
+          "at": 18544.89999999851
+        },
+        {
+          "value": 644,
+          "time": 16.38638321995465,
+          "at": 18544.89999999851
+        },
+        {
+          "value": 546,
+          "time": 16.406700680272106,
+          "at": 18567.89999999851
+        },
+        {
+          "value": 728,
+          "time": 17.44579365079365,
+          "at": 19610.699999999255
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 17.44579365079365,
+          "at": 19610.799999998882
+        },
+        {
+          "value": 728,
+          "time": 17.44579365079365,
+          "at": 19610.799999998882
+        },
+        {
+          "value": 546,
+          "time": 18.296224489795918,
+          "at": 20461.599999999627
+        },
+        {
+          "value": 1204,
+          "time": 18.296224489795918,
+          "at": 20461.699999999255
+        },
+        {
+          "value": 644,
+          "time": 18.296224489795918,
+          "at": 20461.799999998882
+        },
+        {
+          "value": 546,
+          "time": 18.30783446712018,
+          "at": 20477.5
+        },
+        {
+          "value": 728,
+          "time": 19.35563492063492,
+          "at": 21527.699999999255
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 19.35563492063492,
+          "at": 21527.699999999255
+        },
+        {
+          "value": 728,
+          "time": 19.35563492063492,
+          "at": 21527.799999998882
+        },
+        {
+          "value": 546,
+          "time": 20.63563492063492,
+          "at": 22811
+        },
+        {
+          "value": 1204,
+          "time": 20.63563492063492,
+          "at": 22811.099999999627
+        },
+        {
+          "value": 644,
+          "time": 20.63563492063492,
+          "at": 22811.099999999627
+        },
+        {
+          "value": 546,
+          "time": 20.655952380952378,
+          "at": 22827.5
+        },
+        {
+          "value": 546,
+          "time": 21.17549886621315,
+          "at": 23347.5
+        },
+        {
+          "value": 1204,
+          "time": 21.17549886621315,
+          "at": 23347.599999999627
+        },
+        {
+          "value": 546,
+          "time": 21.187108843537413,
+          "at": 23360.799999998882
+        },
+        {
+          "value": 728,
+          "time": 21.706655328798185,
+          "at": 23878.89999999851
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 21.706655328798185,
+          "at": 23879
+        },
+        {
+          "value": 728,
+          "time": 21.706655328798185,
+          "at": 23879
+        },
+        {
+          "value": 854,
+          "time": 22.05785714285714,
+          "at": 24227.799999998882
+        }
+      ]
+    }
+  },
+  "errors": []
+}

@@ -1,0 +1,618 @@
+[
+  {
+    "word": "el cuadro",
+    "es": "Recoge el cuadro y pasa por la puerta doble para colgarlo en la sala roja.",
+    "hint": "El mapa no cabe en este marco.",
+    "actions": [
+      {
+        "k": "picture",
+        "op": "take",
+        "x": 5,
+        "y": 0
+      },
+      {
+        "k": "portal",
+        "op": "swap",
+        "x": 8,
+        "y": 0
+      },
+      {
+        "k": "frame",
+        "op": "serve",
+        "x": 23,
+        "y": 2
+      }
+    ],
+    "wrong": [
+      "map"
+    ]
+  },
+  {
+    "word": "me llamo",
+    "es": "Di «me llamo» ante el espejo y lleva tu nombre a la silla azul.",
+    "hint": "Busca tu reflejo al otro lado.",
+    "actions": [
+      {
+        "k": "mirror",
+        "op": "use",
+        "x": 34,
+        "y": 0
+      },
+      {
+        "k": "portal",
+        "op": "swap",
+        "x": 43,
+        "y": 0
+      },
+      {
+        "k": "chair",
+        "op": "land",
+        "x": 29,
+        "y": 2
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "aeropuerto",
+    "es": "Entra al aeropuerto y alcanza el avión de la pista superior.",
+    "hint": "El coche espera fuera del aeropuerto.",
+    "actions": [
+      {
+        "k": "arch",
+        "op": "use",
+        "x": 41,
+        "y": 0
+      },
+      {
+        "k": "plane",
+        "op": "ferry",
+        "x": 60,
+        "y": 2
+      }
+    ],
+    "wrong": [
+      "car"
+    ]
+  },
+  {
+    "word": "la hierba",
+    "es": "Arranca la hierba y alimenta al conejo del otro lado.",
+    "hint": "La flor no es hierba.",
+    "actions": [
+      {
+        "k": "leaves",
+        "op": "pull",
+        "x": 92,
+        "y": 2
+      },
+      {
+        "k": "portal",
+        "op": "swap",
+        "x": 87,
+        "y": 0
+      },
+      {
+        "k": "rabbit",
+        "op": "serve",
+        "x": 70,
+        "y": 2
+      }
+    ],
+    "wrong": [
+      "flower"
+    ]
+  },
+  {
+    "word": "el dulce",
+    "es": "Come el dulce y rompe las cajas saltando encima.",
+    "hint": "Ese café es amargo.",
+    "actions": [
+      {
+        "k": "candy",
+        "op": "power",
+        "x": 80,
+        "y": 0
+      },
+      {
+        "k": "crate",
+        "op": "smash",
+        "x": 95,
+        "y": 0
+      },
+      {
+        "k": "crate",
+        "op": "smash",
+        "x": 108,
+        "y": 2
+      }
+    ],
+    "wrong": [
+      "coffee"
+    ]
+  },
+  {
+    "word": "eres",
+    "es": "Descubre quién eres. Sigue al espejo y pisa la placa al mismo tiempo.",
+    "hint": "La placa se apagó. Espera al reflejo.",
+    "actions": [
+      {
+        "k": "mirror",
+        "op": "wait",
+        "x": 9,
+        "y": 2
+      },
+      {
+        "k": "pad",
+        "op": "dash",
+        "x": 30,
+        "y": 2
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "perdón",
+    "es": "Pide perdón por la silla caída. Vuelve a colocarla en la marca.",
+    "hint": "Acércate al vecino y saluda.",
+    "actions": [
+      {
+        "k": "neighbor",
+        "op": "bow",
+        "x": 41,
+        "y": 0
+      },
+      {
+        "k": "chair",
+        "op": "push",
+        "x": 46,
+        "y": 0
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "el sudor",
+    "es": "Sécate el sudor con un paño y descansa en la sala fresca.",
+    "hint": "El papel se deshace. Busca la tela.",
+    "actions": [
+      {
+        "k": "linen",
+        "op": "take",
+        "x": 65,
+        "y": 2
+      },
+      {
+        "k": "portal",
+        "op": "swap",
+        "x": 56,
+        "y": 0
+      },
+      {
+        "k": "chair",
+        "op": "wait",
+        "x": 43,
+        "y": 2
+      }
+    ],
+    "wrong": [
+      "paper"
+    ]
+  },
+  {
+    "word": "coche",
+    "es": "Llama al coche y viaja bajo las bandejas que se pliegan.",
+    "hint": "El avión vuela. El coche va por el suelo.",
+    "actions": [
+      {
+        "k": "bell",
+        "op": "use",
+        "x": 52,
+        "y": 0
+      },
+      {
+        "k": "car",
+        "op": "ferry",
+        "x": 62,
+        "y": 0
+      },
+      {
+        "k": "flag",
+        "op": "walk",
+        "x": 101,
+        "y": 0
+      }
+    ],
+    "wrong": [
+      "plane"
+    ]
+  },
+  {
+    "word": "la batalla",
+    "es": "Acaba la batalla de los juguetes. Recoge el escudo y protege al niño.",
+    "hint": "El gorro no detiene las pelotas.",
+    "actions": [
+      {
+        "k": "crest",
+        "op": "protect",
+        "x": 91,
+        "y": 2
+      },
+      {
+        "k": "portal",
+        "op": "swap",
+        "x": 104,
+        "y": 0
+      },
+      {
+        "k": "child",
+        "op": "guard",
+        "x": 114,
+        "y": 0
+      }
+    ],
+    "wrong": [
+      "hat"
+    ]
+  },
+  {
+    "word": "la fe",
+    "es": "Pon a prueba la fe. Salta desde el resorte hacia la bandeja sobre el agua.",
+    "hint": "Salta sobre el resorte para subir.",
+    "actions": [
+      {
+        "k": "spring",
+        "op": "bounce",
+        "x": 10,
+        "y": 2
+      },
+      {
+        "k": "star",
+        "op": "land",
+        "x": 19,
+        "y": 2
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "piso",
+    "es": "Lleva el peso al otro piso para nivelar la bandeja.",
+    "hint": "La pluma no nivela la bandeja.",
+    "actions": [
+      {
+        "k": "rock",
+        "op": "take",
+        "x": 32,
+        "y": 0
+      },
+      {
+        "k": "portal",
+        "op": "swap",
+        "x": 43,
+        "y": 0
+      },
+      {
+        "k": "pad",
+        "op": "balance",
+        "x": 57,
+        "y": 0
+      },
+      {
+        "k": "stairs",
+        "op": "land",
+        "x": 49,
+        "y": 4
+      }
+    ],
+    "wrong": [
+      "feather"
+    ]
+  },
+  {
+    "word": "la bandera",
+    "es": "Levanta la bandera saltando en el extremo del mástil.",
+    "hint": "Sube por la bandeja que acabas de nivelar.",
+    "actions": [
+      {
+        "k": "flag",
+        "op": "bounce",
+        "x": 63,
+        "y": 4
+      },
+      {
+        "k": "pad",
+        "op": "land",
+        "x": 71,
+        "y": 2
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "carta",
+    "es": "Lleva la carta al buzón de la sala azul.",
+    "hint": "La tarjeta no tiene sello.",
+    "actions": [
+      {
+        "k": "mail",
+        "op": "take",
+        "x": 82,
+        "y": 2
+      },
+      {
+        "k": "portal",
+        "op": "swap",
+        "x": 87,
+        "y": 0
+      },
+      {
+        "k": "slot",
+        "op": "serve",
+        "x": 66,
+        "y": 0
+      }
+    ],
+    "wrong": [
+      "card"
+    ]
+  },
+  {
+    "word": "la esperanza",
+    "es": "Lleva la luz de la esperanza a través de los espinos hasta el farol.",
+    "hint": "La llama se apaga sin la burbuja.",
+    "actions": [
+      {
+        "k": "star",
+        "op": "protect",
+        "x": 79,
+        "y": 0
+      },
+      {
+        "k": "thorn",
+        "op": "guard",
+        "x": 93,
+        "y": 0
+      },
+      {
+        "k": "darkLamp",
+        "op": "light",
+        "x": 113,
+        "y": 2
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "la manzana",
+    "es": "Come la manzana que te hace pequeño y pasa bajo las ramas.",
+    "hint": "El dulce da fuerza. Busca la manzana.",
+    "actions": [
+      {
+        "k": "apple",
+        "op": "tiny",
+        "x": 8,
+        "y": 0
+      },
+      {
+        "k": "branch",
+        "op": "crawl",
+        "x": 22,
+        "y": 0
+      }
+    ],
+    "wrong": [
+      "candy"
+    ]
+  },
+  {
+    "word": "café",
+    "es": "Lleva café a la sala roja. Tira de la palanca y alcanza la mesa antes del cierre.",
+    "hint": "Si se cierra el tabique, tira de la palanca otra vez.",
+    "actions": [
+      {
+        "k": "coffee",
+        "op": "take",
+        "x": 34,
+        "y": 0
+      },
+      {
+        "k": "portal",
+        "op": "swap",
+        "x": 43,
+        "y": 0
+      },
+      {
+        "k": "lever",
+        "op": "timed",
+        "x": 51,
+        "y": 0
+      },
+      {
+        "k": "table",
+        "op": "rush",
+        "x": 69,
+        "y": 2
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "regalo",
+    "es": "Saca dos estrellas del regalo y libera los globos.",
+    "hint": "La caja de madera está vacía. Busca el lazo.",
+    "actions": [
+      {
+        "k": "gift",
+        "op": "take",
+        "x": 80,
+        "y": 0
+      },
+      {
+        "k": "balloon",
+        "op": "rescue",
+        "x": 93,
+        "y": 2
+      },
+      {
+        "k": "balloon",
+        "op": "rescue",
+        "x": 106,
+        "y": 2
+      }
+    ],
+    "wrong": [
+      "crate"
+    ]
+  },
+  {
+    "word": "hermana",
+    "es": "Ayuda a tu hermana a pasar al lado tranquilo y espérala.",
+    "hint": "Vuelve a buscar a tu hermana.",
+    "actions": [
+      {
+        "k": "child",
+        "op": "take",
+        "x": 114,
+        "y": 0
+      },
+      {
+        "k": "portal",
+        "op": "swap",
+        "x": 104,
+        "y": 0
+      },
+      {
+        "k": "chair",
+        "op": "wait",
+        "x": 88,
+        "y": 2
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "bueno",
+    "es": "Haz algo bueno. Busca una venda y cura al caminante.",
+    "hint": "El paño está sucio. Recoge la venda.",
+    "actions": [
+      {
+        "k": "bandage",
+        "op": "take",
+        "x": 75,
+        "y": 0
+      },
+      {
+        "k": "injured",
+        "op": "serve",
+        "x": 102,
+        "y": 2
+      }
+    ],
+    "wrong": [
+      "linen"
+    ]
+  },
+  {
+    "word": "tierra",
+    "es": "Abre un surco en la tierra. Planta la semilla y salta sobre el brote.",
+    "hint": "Las piedras no dejan crecer raíces.",
+    "actions": [
+      {
+        "k": "seed",
+        "op": "take",
+        "x": 7,
+        "y": 0
+      },
+      {
+        "k": "soil",
+        "op": "plant",
+        "x": 25,
+        "y": 0
+      },
+      {
+        "k": "sprout",
+        "op": "bounce",
+        "x": 36,
+        "y": 2
+      }
+    ],
+    "wrong": [
+      "rock"
+    ]
+  },
+  {
+    "word": "principio",
+    "es": "Vuelve al principio de la sala por el pasillo de abajo.",
+    "hint": "La silla del principio está junto a la entrada.",
+    "actions": [
+      {
+        "k": "portal",
+        "op": "swap",
+        "x": 43,
+        "y": 0
+      },
+      {
+        "k": "chair",
+        "op": "wait",
+        "x": 5,
+        "y": 0
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "era",
+    "es": "Recuerda cómo era la sala. Avanza en verde y párate en rojo.",
+    "hint": "El semáforo está rojo. Detente hasta que cambie.",
+    "actions": [
+      {
+        "k": "mirror",
+        "op": "use",
+        "x": 17,
+        "y": 0
+      },
+      {
+        "k": "signal",
+        "op": "traffic",
+        "x": 44,
+        "y": 0
+      },
+      {
+        "k": "portal",
+        "op": "swap",
+        "x": 56,
+        "y": 0
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "hombre",
+    "es": "Encuentra al hombre de la segunda silla y salta con él hasta la salida.",
+    "hint": "El niño espera al otro lado. Busca al hombre mayor.",
+    "actions": [
+      {
+        "k": "neighbor",
+        "op": "echo",
+        "x": 88,
+        "y": 2
+      },
+      {
+        "k": "chair",
+        "op": "land",
+        "x": 105,
+        "y": 2
+      },
+      {
+        "k": "arch",
+        "op": "walk",
+        "x": 114,
+        "y": 0
+      }
+    ],
+    "wrong": [
+      "child"
+    ]
+  }
+]

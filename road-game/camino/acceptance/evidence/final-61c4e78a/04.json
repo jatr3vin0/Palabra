@@ -1,0 +1,290 @@
+{
+  "build": "61c4e78a05fa5c899d5b99c7a801a445558377ae11858f0f748011fb2533bd0a",
+  "demoHash": "f7112d60ce67078b4b46b678d3abaced2b74dc710fb487a2444d617f8988102e",
+  "game": 4,
+  "renderer": "Canvas fallback",
+  "touch": {
+    "passed": true,
+    "start": {
+      "active": true,
+      "bonus": false,
+      "n": 0,
+      "x": 2,
+      "y": 0,
+      "v": 0,
+      "t": 0.4666666666666673,
+      "dir": 1,
+      "task": "perro"
+    },
+    "movement": {
+      "active": true,
+      "bonus": false,
+      "n": 0,
+      "x": 2.290694444444445,
+      "y": 0,
+      "v": 0,
+      "t": 0.783333333333333,
+      "dir": 1,
+      "task": "perro"
+    },
+    "paused": "EL CAMINO　 /　 LA HUIDA\nPaused · Pausa\n★ 0/5 · +6 monedas por misión · 3 = escudo · 5 = +20\nPalabras +10 · 2 pts · 0/24\nSeguir · perro\n\nMantén un lado para moverte y toca para saltar. Usa Acción para interactuar o bajar.\n\nBeginner\nOriginal pace\nHow to play\n\nMantén el lado izquierdo o derecho para moverte. Toca para saltar, incluso con otro dedo. Usa Acción para interactuar.\n\nLa escalinata del perro\n\nPistas 8 · Escudo 5 · Rescates 3 · Monedas ×2\nMapa · La Huida\nElegir entre los 40 caminos\nVolver al farolResume · Seguir",
+    "armor": {
+      "lives": 7,
+      "hints": 8,
+      "shield": 5,
+      "revive": 3,
+      "enemySlow": 0.7,
+      "coinBonus": 2
+    },
+    "speech": [
+      {
+        "text": "Silba para llamar al perro",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Silba para llamar al perro",
+        "language": "es-ES",
+        "volume": 1
+      }
+    ],
+    "input": [
+      {
+        "type": "pointerdown",
+        "id": 2,
+        "target": "fullMode"
+      },
+      {
+        "type": "pointerup",
+        "id": 2,
+        "target": "fullMode"
+      },
+      {
+        "type": "pointerdown",
+        "id": 3,
+        "target": "start"
+      },
+      {
+        "type": "pointerup",
+        "id": 3,
+        "target": "start"
+      },
+      {
+        "type": "pointerdown",
+        "id": 4,
+        "target": "skipHelp"
+      },
+      {
+        "type": "pointerup",
+        "id": 4,
+        "target": "skipHelp"
+      },
+      {
+        "type": "pointerdown",
+        "id": 5,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 5,
+        "target": ""
+      },
+      {
+        "type": "pointerdown",
+        "id": 6,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 6,
+        "target": ""
+      },
+      {
+        "type": "pointerdown",
+        "id": 7,
+        "target": "jumpKey"
+      },
+      {
+        "type": "pointerup",
+        "id": 7,
+        "target": "jumpKey"
+      },
+      {
+        "type": "pointerdown",
+        "id": 8,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 8,
+        "target": ""
+      }
+    ],
+    "errors": []
+  },
+  "playback": {
+    "passed": true,
+    "terminal": {
+      "done": true,
+      "lives": 11,
+      "words": 24,
+      "total": 24,
+      "coins": 292,
+      "settled": 292,
+      "reportLog": [
+        "96 · la flecha · Acierto",
+        "96 · la flecha · Escuchado",
+        "92 · la ayuda · Acierto",
+        "92 · la ayuda · Escuchado",
+        "88 · parque · Acierto",
+        "88 · parque · Escuchado",
+        "84 · barco · Acierto",
+        "84 · barco · Escuchado",
+        "80 · libro · Acierto",
+        "80 · libro · Escuchado",
+        "76 · luna · Acierto",
+        "76 · luna · Escuchado",
+        "72 · león · Acierto",
+        "72 · león · Escuchado",
+        "68 · morado · Acierto",
+        "68 · morado · Escuchado",
+        "64 · santuario · Acierto",
+        "64 · santuario · Escuchado",
+        "60 · desierto · Acierto",
+        "60 · desierto · Escuchado",
+        "48 · roca · Acierto",
+        "48 · roca · Escuchado",
+        "44 · maíz · Acierto",
+        "44 · maíz · Escuchado",
+        "40 · plato · Acierto",
+        "40 · plato · Escuchado",
+        "36 · miel · Acierto",
+        "36 · miel · Escuchado",
+        "32 · pared · Acierto",
+        "32 · pared · Escuchado",
+        "28 · moneda · Acierto",
+        "28 · moneda · Escuchado",
+        "24 · cama · Acierto",
+        "24 · cama · Escuchado",
+        "52 · camino · Acierto",
+        "52 · camino · Error",
+        "52 · camino · Escuchado",
+        "20 · gracias · Acierto",
+        "20 · gracias · Escuchado",
+        "16 · buenas noches · Acierto",
+        "16 · buenas noches · Escuchado",
+        "56 · oeste · Acierto",
+        "56 · oeste · Escuchado",
+        "8 · azul · Acierto",
+        "8 · azul · Escuchado",
+        "12 · río · Acierto",
+        "12 · río · Escuchado",
+        "4 · perro · Acierto",
+        "4 · perro · Escuchado"
+      ],
+      "stageEntered": true,
+      "stageExited": true
+    },
+    "errors": [],
+    "correct": [
+      "la flecha",
+      "la ayuda",
+      "parque",
+      "barco",
+      "libro",
+      "luna",
+      "león",
+      "morado",
+      "santuario",
+      "desierto",
+      "roca",
+      "maíz",
+      "plato",
+      "miel",
+      "pared",
+      "moneda",
+      "cama",
+      "camino",
+      "gracias",
+      "buenas noches",
+      "oeste",
+      "azul",
+      "río",
+      "perro"
+    ],
+    "heard": [
+      "la flecha",
+      "la ayuda",
+      "parque",
+      "barco",
+      "libro",
+      "luna",
+      "león",
+      "morado",
+      "santuario",
+      "desierto",
+      "roca",
+      "maíz",
+      "plato",
+      "miel",
+      "pared",
+      "moneda",
+      "cama",
+      "camino",
+      "gracias",
+      "buenas noches",
+      "oeste",
+      "azul",
+      "río",
+      "perro"
+    ],
+    "speech": [
+      {
+        "text": "Derecha  · Silba para llamar al perro · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Silba para llamar al perro · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Di buenas noches con dos saltos",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Sube · Descansa en la cama · Espera",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Sube · Recoge el plato · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Sube · Entra en el desierto · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Baja · Trepa hacia el león · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Llama al barco · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Sube · Sigue la flecha hacia arriba · Acción",
+        "language": "es-ES",
+        "volume": 1
+      }
+    ],
+    "runnerCorrection": "The original snapshot put the number of available coins in the vocabulary total field. The recorded word receipts were checked against the actual course vocabulary separately."
+  }
+}

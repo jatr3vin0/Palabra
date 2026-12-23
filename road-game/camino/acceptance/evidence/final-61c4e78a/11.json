@@ -1,0 +1,309 @@
+{
+  "build": "61c4e78a05fa5c899d5b99c7a801a445558377ae11858f0f748011fb2533bd0a",
+  "demoHash": "f7112d60ce67078b4b46b678d3abaced2b74dc710fb487a2444d617f8988102e",
+  "game": 11,
+  "renderer": "Canvas fallback",
+  "touch": {
+    "passed": true,
+    "start": {
+      "active": true,
+      "bonus": false,
+      "n": 0,
+      "x": 2,
+      "y": 0,
+      "v": 0,
+      "t": 0.5000000000000007,
+      "dir": 1,
+      "task": "televisión"
+    },
+    "movement": {
+      "active": true,
+      "bonus": false,
+      "n": 0,
+      "x": 2.664999999999999,
+      "y": 0,
+      "v": 0,
+      "t": 0.8499999999999994,
+      "dir": 1,
+      "task": "televisión"
+    },
+    "paused": "EL CAMINO　 /　 LA HUIDA\nPaused · Pausa\n★ 0/5 · +6 monedas por misión · 3 = escudo · 5 = +20\nPalabras +10 · 2 pts · 0/24\nSeguir · televisión\n\nMantén un lado para moverte y toca para saltar. Usa Acción para interactuar o bajar.\n\nBeginner\nOriginal pace\nHow to play\n\nMantén el lado izquierdo o derecho para moverte. Toca para saltar, incluso con otro dedo. Usa Acción para interactuar.\n\nLos dientes de madera\n\nPistas 8 · Escudo 5 · Rescates 3 · Monedas ×2\nMapa · La Cruz y la Colina\nElegir entre los 40 caminos\nVolver al farolResume · Seguir",
+    "armor": {
+      "lives": 7,
+      "hints": 8,
+      "shield": 5,
+      "revive": 3,
+      "enemySlow": 0.7,
+      "coinBonus": 2
+    },
+    "speech": [
+      {
+        "text": "Sube a la antena de televisión",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Sube a la antena de televisión",
+        "language": "es-ES",
+        "volume": 1
+      }
+    ],
+    "input": [
+      {
+        "type": "pointerdown",
+        "id": 2,
+        "target": "fullMode"
+      },
+      {
+        "type": "pointerup",
+        "id": 2,
+        "target": "fullMode"
+      },
+      {
+        "type": "pointerdown",
+        "id": 3,
+        "target": "start"
+      },
+      {
+        "type": "pointerup",
+        "id": 3,
+        "target": "start"
+      },
+      {
+        "type": "pointerdown",
+        "id": 4,
+        "target": "skipHelp"
+      },
+      {
+        "type": "pointerup",
+        "id": 4,
+        "target": "skipHelp"
+      },
+      {
+        "type": "pointerdown",
+        "id": 5,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 5,
+        "target": ""
+      },
+      {
+        "type": "pointerdown",
+        "id": 6,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 6,
+        "target": ""
+      },
+      {
+        "type": "pointerdown",
+        "id": 7,
+        "target": "jumpKey"
+      },
+      {
+        "type": "pointerup",
+        "id": 7,
+        "target": "jumpKey"
+      },
+      {
+        "type": "pointerdown",
+        "id": 8,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 8,
+        "target": ""
+      }
+    ],
+    "errors": []
+  },
+  "playback": {
+    "passed": true,
+    "terminal": {
+      "done": true,
+      "lives": 9,
+      "words": 24,
+      "total": 24,
+      "coins": 272,
+      "settled": 272,
+      "reportLog": [
+        "291 · mira · Acierto",
+        "291 · mira · Escuchado",
+        "287 · está · Acierto",
+        "287 · está · Escuchado",
+        "283 · mamá · Acierto",
+        "283 · mamá · Escuchado",
+        "279 · qué · Acierto",
+        "279 · qué · Escuchado",
+        "275 · otoño · Acierto",
+        "275 · otoño · Escuchado",
+        "271 · cerebro · Acierto",
+        "271 · cerebro · Escuchado",
+        "251 · noviembre · Acierto",
+        "251 · noviembre · Escuchado",
+        "219 · dieciséis · Acierto",
+        "219 · dieciséis · Escuchado",
+        "267 · limpio · Acierto",
+        "267 · limpio · Escuchado",
+        "263 · caliente · Acierto",
+        "263 · caliente · Escuchado",
+        "259 · policía · Acierto",
+        "259 · policía · Escuchado",
+        "243 · abril · Acierto",
+        "243 · abril · Escuchado",
+        "215 · trece · Acierto",
+        "215 · trece · Escuchado",
+        "247 · universidad · Acierto",
+        "247 · universidad · Escuchado",
+        "223 · cine · Acierto",
+        "223 · cine · Escuchado",
+        "211 · radio · Acierto",
+        "211 · radio · Escuchado",
+        "239 · enero · Acierto",
+        "239 · enero · Escuchado",
+        "207 · seis · Acierto",
+        "207 · seis · Escuchado",
+        "255 · hace calor · Acierto",
+        "255 · hace calor · Escuchado",
+        "235 · profesor · Acierto",
+        "235 · profesor · Escuchado",
+        "231 · jueves · Acierto",
+        "231 · jueves · Escuchado",
+        "203 · tres · Acierto",
+        "203 · tres · Escuchado",
+        "227 · lunes · Acierto",
+        "227 · lunes · Escuchado",
+        "199 · televisión · Acierto",
+        "199 · televisión · Escuchado"
+      ],
+      "stageEntered": true,
+      "stageExited": true
+    },
+    "errors": [],
+    "correct": [
+      "mira",
+      "está",
+      "mamá",
+      "qué",
+      "otoño",
+      "cerebro",
+      "noviembre",
+      "dieciséis",
+      "limpio",
+      "caliente",
+      "policía",
+      "abril",
+      "trece",
+      "universidad",
+      "cine",
+      "radio",
+      "enero",
+      "seis",
+      "hace calor",
+      "profesor",
+      "jueves",
+      "tres",
+      "lunes",
+      "televisión"
+    ],
+    "heard": [
+      "mira",
+      "está",
+      "mamá",
+      "qué",
+      "otoño",
+      "cerebro",
+      "noviembre",
+      "dieciséis",
+      "limpio",
+      "caliente",
+      "policía",
+      "abril",
+      "trece",
+      "universidad",
+      "cine",
+      "radio",
+      "enero",
+      "seis",
+      "hace calor",
+      "profesor",
+      "jueves",
+      "tres",
+      "lunes",
+      "televisión"
+    ],
+    "speech": [
+      {
+        "text": "Derecha  · Sube a la antena de televisión · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "tres",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "uno",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "dos",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "tres",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Baja · Toma la hoja del lunes · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Busca la tiza del profesor · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Baja · Salta bajo el seis",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Frena el rastrillo de la universidad · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Sube · Toma la olla caliente · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Baja · Salta bajo el dieciséis",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Sube · ¿Qué suena? Toca la campana · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Mira arriba. Toma la corona · Acción",
+        "language": "es-ES",
+        "volume": 1
+      }
+    ],
+    "runnerCorrection": "The original snapshot put the number of available coins in the vocabulary total field. The recorded word receipts were checked against the actual course vocabulary separately."
+  }
+}

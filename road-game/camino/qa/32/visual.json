@@ -1,0 +1,953 @@
+{
+  "seen": [
+    {
+      "key": "01-0",
+      "word": "el empleo",
+      "art": "crate",
+      "voice": "★ +6 · el empleo · 1/24 Derecha → · Sube · El empleo es mover la caja. Empuja por la izquierda\nthe job",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "El empleo es mover la caja. Empuja por la izquierda"
+        ]
+      ]
+    },
+    {
+      "key": "01-1",
+      "word": "el empleo",
+      "art": "gate",
+      "voice": "★ +6 · el empleo · 1/24 Derecha → · Abre el portón · Acción\nthe job",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "El empleo es mover la caja. Empuja por la izquierda"
+        ]
+      ]
+    },
+    {
+      "key": "02-0",
+      "word": "el siervo",
+      "art": "neighbor",
+      "voice": "el siervo · 2/24 Derecha → · Sube · Salta dos veces junto al siervo",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "el siervo. Salta dos veces junto al siervo"
+        ]
+      ]
+    },
+    {
+      "key": "02-1",
+      "word": "el siervo",
+      "art": "sheep",
+      "voice": "el siervo · 2/24 ← Izquierda · Espera junto a la oveja",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "el siervo. Salta dos veces junto al siervo"
+        ]
+      ]
+    },
+    {
+      "key": "03-0",
+      "word": "la cosecha",
+      "art": "seed",
+      "voice": "la cosecha · 3/24 Derecha → · Sube · Para la cosecha toma la semilla · Acción",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Para la cosecha toma la semilla"
+        ]
+      ]
+    },
+    {
+      "key": "03-1",
+      "word": "la cosecha",
+      "art": "soil",
+      "voice": "la cosecha · 3/24 Derecha → · Planta la semilla · Acción",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Para la cosecha toma la semilla"
+        ]
+      ]
+    },
+    {
+      "key": "03-2",
+      "word": "la cosecha",
+      "art": "flower",
+      "voice": "la cosecha · 3/24 Derecha → · Rebota en la flor",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Para la cosecha toma la semilla"
+        ]
+      ]
+    },
+    {
+      "key": "03-3",
+      "word": "la cosecha",
+      "art": "wheat",
+      "voice": "la cosecha · 3/24 Derecha → · Sube · Cae en el trigo",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Para la cosecha toma la semilla"
+        ]
+      ]
+    },
+    {
+      "key": "04-0",
+      "word": "la reunión",
+      "art": "shepherd",
+      "voice": "la reunión · 4/24 Derecha → · Para la reunión espera al pastor",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Para la reunión espera al pastor"
+        ]
+      ]
+    },
+    {
+      "key": "04-1",
+      "word": "la reunión",
+      "art": "pad",
+      "voice": "la reunión · 4/24 Derecha → · Sube · Corre a la placa",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Para la reunión espera al pastor"
+        ]
+      ]
+    },
+    {
+      "key": "04-2",
+      "word": "la reunión",
+      "art": "house",
+      "voice": "la reunión · 4/24 Derecha → · Baja · Ve a la casa",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Para la reunión espera al pastor"
+        ]
+      ]
+    },
+    {
+      "key": "05-0",
+      "word": "la alabanza",
+      "art": "bell",
+      "voice": "★ +6 · la alabanza · 5/24 Derecha → · Canta la alabanza. Salta bajo la campana",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Canta la alabanza. Salta bajo la campana"
+        ]
+      ]
+    },
+    {
+      "key": "05-1",
+      "word": "la alabanza",
+      "art": "bell",
+      "voice": "★ +6 · la alabanza · 5/24 Derecha → · Golpea la otra desde abajo",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Canta la alabanza. Salta bajo la campana"
+        ]
+      ]
+    },
+    {
+      "key": "06-0",
+      "word": "la solución",
+      "art": "mail",
+      "voice": "la solución · 6/24 Derecha → · Sube · Busca la solución en la carta. Tómala · Acción",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Busca la solución en la carta. Tómala"
+        ]
+      ]
+    },
+    {
+      "key": "06-1",
+      "word": "la solución",
+      "art": "dove",
+      "voice": "la solución · 6/24 Derecha → · Dásela a la paloma · Acción",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Busca la solución en la carta. Tómala"
+        ]
+      ]
+    },
+    {
+      "key": "07-0",
+      "word": "el vecino",
+      "art": "neighbor",
+      "voice": "el vecino · 7/24 Derecha → · Sube · Salta dos veces junto al vecino",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "el vecino. Salta dos veces junto al vecino"
+        ]
+      ]
+    },
+    {
+      "key": "07-1",
+      "word": "el vecino",
+      "art": "window",
+      "voice": "el vecino · 7/24 ← Izquierda · Sube · Abre la ventana · Acción",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "el vecino. Salta dos veces junto al vecino"
+        ]
+      ]
+    },
+    {
+      "key": "08-0",
+      "word": "la semilla",
+      "art": "seed",
+      "voice": "la semilla · 8/24 ← Izquierda · Recoge la semilla · Acción",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Recoge la semilla"
+        ]
+      ]
+    },
+    {
+      "key": "08-1",
+      "word": "la semilla",
+      "art": "soil",
+      "voice": "la semilla · 8/24 ← Izquierda · Sube · Plántala · Acción",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Recoge la semilla"
+        ]
+      ]
+    },
+    {
+      "key": "08-2",
+      "word": "la semilla",
+      "art": "flower",
+      "voice": "la semilla · 8/24 Derecha → · Rebota en la flor",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Recoge la semilla"
+        ]
+      ]
+    },
+    {
+      "key": "08-3",
+      "word": "la semilla",
+      "art": "flag",
+      "voice": "la semilla · 8/24 Derecha → · Sube · Aterriza en la bandera",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Recoge la semilla"
+        ]
+      ]
+    },
+    {
+      "key": "09-0",
+      "word": "resistir",
+      "art": "coat",
+      "voice": "resistir · 9/24 Derecha → · Para resistir ponte el abrigo · Acción",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Para resistir ponte el abrigo"
+        ]
+      ]
+    },
+    {
+      "key": "09-1",
+      "word": "resistir",
+      "art": "gust",
+      "voice": "resistir · 9/24 Derecha → · Sube · Atraviesa el viento",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Para resistir ponte el abrigo"
+        ]
+      ]
+    },
+    {
+      "key": "10-0",
+      "word": "la responsabilidad",
+      "art": "linen",
+      "voice": "★ +6 · la responsabilidad · 10/24 ← Izquierda · Sube · Tu responsabilidad es la ropa. Tómala · Acción",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "la responsabilidad. Tu responsabilidad es la ropa. Tómala"
+        ]
+      ]
+    },
+    {
+      "key": "10-1",
+      "word": "la responsabilidad",
+      "art": "wagon",
+      "voice": "★ +6 · la responsabilidad · 10/24 ← Izquierda · Lanza desde la marca · Acción",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "la responsabilidad. Tu responsabilidad es la ropa. Tómala"
+        ]
+      ]
+    },
+    {
+      "key": "11-0",
+      "word": "servir",
+      "art": "star",
+      "voice": "servir · 11/24 Derecha → · Sube · Para servir rescata con la estrella · Acción",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Para servir rescata con la estrella"
+        ]
+      ]
+    },
+    {
+      "key": "11-1",
+      "word": "servir",
+      "art": "star",
+      "voice": "servir · 11/24 Derecha → · Libera el otro globo · Acción",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Para servir rescata con la estrella"
+        ]
+      ]
+    },
+    {
+      "key": "12-0",
+      "word": "el esfuerzo",
+      "art": "statue",
+      "voice": "el esfuerzo · 12/24 Derecha → · Sube · Haz el esfuerzo. Empuja desde la izquierda",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Haz el esfuerzo. Empuja desde la izquierda"
+        ]
+      ]
+    },
+    {
+      "key": "12-1",
+      "word": "el esfuerzo",
+      "art": "gate",
+      "voice": "el esfuerzo · 12/24 Derecha → · Pasa por la puerta",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Haz el esfuerzo. Empuja desde la izquierda"
+        ]
+      ]
+    },
+    {
+      "key": "13-0",
+      "word": "el huésped",
+      "art": "neighbor",
+      "voice": "el huésped · 13/24 Derecha → · Sube · Espera al huésped",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "el huésped. Espera al huésped"
+        ]
+      ]
+    },
+    {
+      "key": "13-1",
+      "word": "el huésped",
+      "art": "pad",
+      "voice": "el huésped · 13/24 Derecha → · Sube · Corre a la placa",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "el huésped. Espera al huésped"
+        ]
+      ]
+    },
+    {
+      "key": "13-2",
+      "word": "el huésped",
+      "art": "house",
+      "voice": "el huésped · 13/24 Derecha → · Baja · Abre la casa · Acción",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "el huésped. Espera al huésped"
+        ]
+      ]
+    },
+    {
+      "key": "14-0",
+      "word": "el culto",
+      "art": "chapel",
+      "voice": "el culto · 14/24 ← Izquierda · Sube · Ve al culto en la capilla",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "el culto. Ve al culto en la capilla"
+        ]
+      ]
+    },
+    {
+      "key": "14-1",
+      "word": "el culto",
+      "art": "shepherd",
+      "voice": "el culto · 14/24 ← Izquierda · Baja · Salta dos veces junto al pastor",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "el culto. Ve al culto en la capilla"
+        ]
+      ]
+    },
+    {
+      "key": "15-0",
+      "word": "el prójimo",
+      "art": "medicine",
+      "voice": "★ +6 · el prójimo · 15/24 ← Izquierda · Ayuda al prójimo. Toma medicina · Acción",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "el prójimo. Ayuda al prójimo. Toma medicina"
+        ]
+      ]
+    },
+    {
+      "key": "15-1",
+      "word": "el prójimo",
+      "art": "hospital",
+      "voice": "★ +6 · el prójimo · 15/24 ← Izquierda · Sube · Entrégala en la clínica · Acción",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "el prójimo. Ayuda al prójimo. Toma medicina"
+        ]
+      ]
+    },
+    {
+      "key": "15-2",
+      "word": "el prójimo",
+      "art": "neighbor",
+      "voice": "★ +6 · el prójimo · 15/24 ← Izquierda · Saluda al vecino · Acción",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "el prójimo. Ayuda al prójimo. Toma medicina"
+        ]
+      ]
+    },
+    {
+      "key": "16-0",
+      "word": "el cielo",
+      "art": "gust",
+      "voice": "el cielo · 16/24 Derecha → · Sube · Sube al cielo con el viento · Acción",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "el cielo. Sube al cielo con el viento"
+        ]
+      ]
+    },
+    {
+      "key": "16-1",
+      "word": "el cielo",
+      "art": "cloud",
+      "voice": "el cielo · 16/24 Derecha → · Cae en la nube",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "el cielo. Sube al cielo con el viento"
+        ]
+      ]
+    },
+    {
+      "key": "17-0",
+      "word": "el trueno",
+      "art": "bell",
+      "voice": "el trueno · 17/24 Derecha → · Sube · Imita el trueno. Salta bajo la campana",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Imita el trueno. Salta bajo la campana"
+        ]
+      ]
+    },
+    {
+      "key": "17-1",
+      "word": "el trueno",
+      "art": "lift",
+      "voice": "el trueno · 17/24 Derecha → · Sube · Activa el ascensor · Acción",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Imita el trueno. Salta bajo la campana"
+        ]
+      ]
+    },
+    {
+      "key": "17-2",
+      "word": "el trueno",
+      "art": "flag",
+      "voice": "el trueno · 17/24 ← Izquierda · Llega a la bandera",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Imita el trueno. Salta bajo la campana"
+        ]
+      ]
+    },
+    {
+      "key": "18-0",
+      "word": "florecer",
+      "art": "seed",
+      "voice": "florecer · 18/24 ← Izquierda · Para florecer toma la semilla · Acción",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Para florecer toma la semilla"
+        ]
+      ]
+    },
+    {
+      "key": "18-1",
+      "word": "florecer",
+      "art": "soil",
+      "voice": "florecer · 18/24 ← Izquierda · Sube · Siembra · Acción",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Para florecer toma la semilla"
+        ]
+      ]
+    },
+    {
+      "key": "18-2",
+      "word": "florecer",
+      "art": "flower",
+      "voice": "florecer · 18/24 Derecha → · Rebota sobre la flor",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Para florecer toma la semilla"
+        ]
+      ]
+    },
+    {
+      "key": "18-3",
+      "word": "florecer",
+      "art": "flag",
+      "voice": "florecer · 18/24 Derecha → · Sube · Aterriza en la bandera",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Para florecer toma la semilla"
+        ]
+      ]
+    },
+    {
+      "key": "19-0",
+      "word": "intentar",
+      "art": "spring",
+      "voice": "intentar · 19/24 Derecha → · Vuelve a intentar el salto. Pisa el resorte",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Vuelve a intentar el salto. Pisa el resorte"
+        ]
+      ]
+    },
+    {
+      "key": "19-1",
+      "word": "intentar",
+      "art": "boat",
+      "voice": "intentar · 19/24 Derecha → · Baja · Cae en el barco",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Vuelve a intentar el salto. Pisa el resorte"
+        ]
+      ]
+    },
+    {
+      "key": "20-0",
+      "word": "perder",
+      "art": "lion",
+      "voice": "★ +6 · perder · 20/24 Derecha → · Para no perder al rebaño huye del león · Acción",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Para no perder al rebaño huye del león"
+        ]
+      ]
+    },
+    {
+      "key": "20-1",
+      "word": "perder",
+      "art": "crate",
+      "voice": "★ +6 · perder · 20/24 Derecha → · Sube · Cae en la caja",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Para no perder al rebaño huye del león"
+        ]
+      ]
+    },
+    {
+      "key": "20-2",
+      "word": "perder",
+      "art": "sheep",
+      "voice": "★ +6 · perder · 20/24 Derecha → · Alcanza la oveja",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Para no perder al rebaño huye del león"
+        ]
+      ]
+    },
+    {
+      "key": "21-0",
+      "word": "la lucha",
+      "art": "cloak",
+      "voice": "la lucha · 21/24 Derecha → · La lucha contra el frío. Toma el manto · Acción",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "La lucha contra el frío. Toma el manto"
+        ]
+      ]
+    },
+    {
+      "key": "21-1",
+      "word": "la lucha",
+      "art": "gust",
+      "voice": "la lucha · 21/24 Derecha → · Cruza la ráfaga",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "La lucha contra el frío. Toma el manto"
+        ]
+      ]
+    },
+    {
+      "key": "21-2",
+      "word": "la lucha",
+      "art": "slope",
+      "voice": "la lucha · 21/24 Derecha → · Deslízate · Acción",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "La lucha contra el frío. Toma el manto"
+        ]
+      ]
+    },
+    {
+      "key": "22-0",
+      "word": "el argumento",
+      "art": "firefly",
+      "voice": "el argumento · 22/24 Derecha → · Busca el argumento. Toma la luciérnaga · Acción",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Busca el argumento. Toma la luciérnaga"
+        ]
+      ]
+    },
+    {
+      "key": "22-1",
+      "word": "el argumento",
+      "art": "lamp",
+      "voice": "el argumento · 22/24 Derecha → · Sube · Enciende la lámpara · Acción",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Busca el argumento. Toma la luciérnaga"
+        ]
+      ]
+    },
+    {
+      "key": "22-2",
+      "word": "el argumento",
+      "art": "book",
+      "voice": "el argumento · 22/24 Derecha → · Lee el libro sin moverte",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Busca el argumento. Toma la luciérnaga"
+        ]
+      ]
+    },
+    {
+      "key": "23-0",
+      "word": "la causa",
+      "art": "paper",
+      "voice": "la causa · 23/24 Derecha → · Lee la causa. Toma la hoja · Acción",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Lee la causa. Toma la hoja"
+        ]
+      ]
+    },
+    {
+      "key": "23-1",
+      "word": "la causa",
+      "art": "stamp",
+      "voice": "la causa · 23/24 Derecha → · Sube · Sella el papel · Acción",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Lee la causa. Toma la hoja"
+        ]
+      ]
+    },
+    {
+      "key": "23-2",
+      "word": "la causa",
+      "art": "slot",
+      "voice": "la causa · 23/24 Derecha → · Entrégalo en la ranura · Acción",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Lee la causa. Toma la hoja"
+        ]
+      ]
+    },
+    {
+      "key": "24-0",
+      "word": "negar",
+      "art": "mail",
+      "voice": "negar · 24/24 Derecha → · No puedes negar ayuda. Toma la carta · Acción",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "No puedes negar ayuda. Toma la carta"
+        ]
+      ]
+    },
+    {
+      "key": "24-1",
+      "word": "negar",
+      "art": "dove",
+      "voice": "negar · 24/24 Derecha → · Dásela a la paloma · Acción",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "No puedes negar ayuda. Toma la carta"
+        ]
+      ]
+    },
+    {
+      "key": "24-2",
+      "word": "negar",
+      "art": "house",
+      "voice": "negar · 24/24 Derecha → · Abre la casa · Acción",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "No puedes negar ayuda. Toma la carta"
+        ]
+      ]
+    }
+  ],
+  "calls": [
+    [
+      0,
+      "es-ES",
+      "último"
+    ],
+    [
+      0,
+      "es-ES",
+      "El empleo es mover la caja. Empuja por la izquierda"
+    ],
+    [
+      1,
+      "es-ES",
+      "el siervo. Salta dos veces junto al siervo"
+    ],
+    [
+      2,
+      "es-ES",
+      "Para la cosecha toma la semilla"
+    ],
+    [
+      3,
+      "es-ES",
+      "Para la reunión espera al pastor"
+    ],
+    [
+      4,
+      "es-ES",
+      "Canta la alabanza. Salta bajo la campana"
+    ],
+    [
+      5,
+      "es-ES",
+      "Busca la solución en la carta. Tómala"
+    ],
+    [
+      6,
+      "es-ES",
+      "el vecino. Salta dos veces junto al vecino"
+    ],
+    [
+      7,
+      "es-ES",
+      "Recoge la semilla"
+    ],
+    [
+      8,
+      "es-ES",
+      "Para resistir ponte el abrigo"
+    ],
+    [
+      9,
+      "es-ES",
+      "la responsabilidad. Tu responsabilidad es la ropa. Tómala"
+    ],
+    [
+      10,
+      "es-ES",
+      "Para servir rescata con la estrella"
+    ],
+    [
+      11,
+      "es-ES",
+      "Haz el esfuerzo. Empuja desde la izquierda"
+    ],
+    [
+      12,
+      "es-ES",
+      "el huésped. Espera al huésped"
+    ],
+    [
+      13,
+      "es-ES",
+      "el culto. Ve al culto en la capilla"
+    ],
+    [
+      14,
+      "es-ES",
+      "el prójimo. Ayuda al prójimo. Toma medicina"
+    ],
+    [
+      15,
+      "es-ES",
+      "el cielo. Sube al cielo con el viento"
+    ],
+    [
+      16,
+      "es-ES",
+      "Imita el trueno. Salta bajo la campana"
+    ],
+    [
+      17,
+      "es-ES",
+      "Para florecer toma la semilla"
+    ],
+    [
+      18,
+      "es-ES",
+      "Vuelve a intentar el salto. Pisa el resorte"
+    ],
+    [
+      19,
+      "es-ES",
+      "Para no perder al rebaño huye del león"
+    ],
+    [
+      20,
+      "es-ES",
+      "La lucha contra el frío. Toma el manto"
+    ],
+    [
+      21,
+      "es-ES",
+      "Busca el argumento. Toma la luciérnaga"
+    ],
+    [
+      22,
+      "es-ES",
+      "Lee la causa. Toma la hoja"
+    ],
+    [
+      23,
+      "es-ES",
+      "No puedes negar ayuda. Toma la carta"
+    ]
+  ],
+  "done": true,
+  "awarded": 24,
+  "shots": 200
+}

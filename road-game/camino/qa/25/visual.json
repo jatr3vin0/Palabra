@@ -1,0 +1,1005 @@
+{
+  "seen": [
+    {
+      "key": "01-0",
+      "word": "el médico",
+      "art": "hospital",
+      "voice": "★ +6 · el médico · 1/25 Derecha → · El médico espera. Ve a la clínica\nthe doctor",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "El médico espera. Ve a la clínica"
+        ]
+      ]
+    },
+    {
+      "key": "01-1",
+      "word": "el médico",
+      "art": "star",
+      "voice": "★ +6 · el médico · 1/25 Derecha → · Libera un globo · Acción\nthe doctor",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "El médico espera. Ve a la clínica"
+        ]
+      ]
+    },
+    {
+      "key": "01-2",
+      "word": "el médico",
+      "art": "star",
+      "voice": "★ +6 · el médico · 1/25 Derecha → · Libera el otro · Acción\nthe doctor",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "El médico espera. Ve a la clínica"
+        ]
+      ]
+    },
+    {
+      "key": "02-0",
+      "word": "la cena",
+      "art": "bread",
+      "voice": "la cena · 2/25 Derecha → · Baja · Toma el pan de la cena · Acción",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Toma el pan de la cena"
+        ]
+      ]
+    },
+    {
+      "key": "02-1",
+      "word": "la cena",
+      "art": "crate",
+      "voice": "la cena · 2/25 Derecha → · Salta sobre la caja",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Toma el pan de la cena"
+        ]
+      ]
+    },
+    {
+      "key": "03-0",
+      "word": "bonito",
+      "art": "lamp",
+      "voice": "bonito · 3/25 Derecha → · Baja · Elige el farol bonito · Acción",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Elige el farol bonito"
+        ]
+      ]
+    },
+    {
+      "key": "03-1",
+      "word": "bonito",
+      "art": "thorn",
+      "voice": "bonito · 3/25 Derecha → · Cruza las espinas",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Elige el farol bonito"
+        ]
+      ]
+    },
+    {
+      "key": "04-0",
+      "word": "los zapatos",
+      "art": "boot",
+      "voice": "los zapatos · 4/25 Derecha → · Baja · Ponte los zapatos · Acción",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Ponte los zapatos"
+        ]
+      ]
+    },
+    {
+      "key": "04-1",
+      "word": "los zapatos",
+      "art": "ice",
+      "voice": "los zapatos · 4/25 Derecha → · Sube · Cruza el hielo",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Ponte los zapatos"
+        ]
+      ]
+    },
+    {
+      "key": "05-0",
+      "word": "loco",
+      "art": "wagon",
+      "voice": "loco · 5/25 Derecha → · Baja · Activa el carro loco · Acción",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Activa el carro loco"
+        ]
+      ]
+    },
+    {
+      "key": "05-1",
+      "word": "loco",
+      "art": "sack",
+      "voice": "loco · 5/25 Derecha → · Sube · Cae en el saco",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Activa el carro loco"
+        ]
+      ]
+    },
+    {
+      "key": "05-2",
+      "word": "loco",
+      "art": "chair",
+      "voice": "loco · 5/25 Derecha → · Llega al banco",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Activa el carro loco"
+        ]
+      ]
+    },
+    {
+      "key": "06-0",
+      "word": "planear",
+      "art": "map",
+      "voice": "★ +6 · planear · 6/25 Derecha → · Sube · Para planear toma el mapa · Acción",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Para planear toma el mapa"
+        ]
+      ]
+    },
+    {
+      "key": "06-1",
+      "word": "planear",
+      "art": "vine",
+      "voice": "★ +6 · planear · 6/25 Derecha → · Balancéate en la liana · Acción",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Para planear toma el mapa"
+        ]
+      ]
+    },
+    {
+      "key": "06-2",
+      "word": "planear",
+      "art": "dove",
+      "voice": "★ +6 · planear · 6/25 Derecha → · Entrega a la paloma · Acción",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Para planear toma el mapa"
+        ]
+      ]
+    },
+    {
+      "key": "07-0",
+      "word": "el pescado",
+      "art": "fish",
+      "voice": "el pescado · 7/25 Derecha → · Come el pescado · Acción",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Come el pescado"
+        ]
+      ]
+    },
+    {
+      "key": "07-1",
+      "word": "el pescado",
+      "art": "crate",
+      "voice": "el pescado · 7/25 Derecha → · Baja · Salta sobre la caja",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Come el pescado"
+        ]
+      ]
+    },
+    {
+      "key": "08-0",
+      "word": "la fiebre",
+      "art": "water",
+      "voice": "la fiebre · 8/25 Derecha → · Baja · Agua para la fiebre. Tómala · Acción",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Agua para la fiebre. Tómala"
+        ]
+      ]
+    },
+    {
+      "key": "08-1",
+      "word": "la fiebre",
+      "art": "hospital",
+      "voice": "la fiebre · 8/25 Derecha → · Sube · Llévala a la clínica · Acción",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Agua para la fiebre. Tómala"
+        ]
+      ]
+    },
+    {
+      "key": "09-0",
+      "word": "clima",
+      "art": "gust",
+      "voice": "clima · 9/25 Derecha → · Cambió el clima. Usa el viento · Acción",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Cambió el clima. Usa el viento"
+        ]
+      ]
+    },
+    {
+      "key": "09-1",
+      "word": "clima",
+      "art": "cloud",
+      "voice": "clima · 9/25 Derecha → · Cae en la nube",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Cambió el clima. Usa el viento"
+        ]
+      ]
+    },
+    {
+      "key": "10-0",
+      "word": "lindo",
+      "art": "flower",
+      "voice": "lindo · 10/25 Derecha → · Busca el ramo lindo · Acción",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Busca el ramo lindo"
+        ]
+      ]
+    },
+    {
+      "key": "10-1",
+      "word": "lindo",
+      "art": "thorn",
+      "voice": "lindo · 10/25 Derecha → · Cruza las espinas",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Busca el ramo lindo"
+        ]
+      ]
+    },
+    {
+      "key": "11-0",
+      "word": "el precio",
+      "art": "magnet",
+      "voice": "★ +6 · el precio · 11/25 Derecha → · Sube · El precio es cinco. Usa el imán · Acción",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "El precio es cinco. Usa el imán"
+        ]
+      ]
+    },
+    {
+      "key": "11-1",
+      "word": "el precio",
+      "art": "coin",
+      "voice": "★ +6 · el precio · 11/25 Derecha → · Espera bajo las monedas",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "El precio es cinco. Usa el imán"
+        ]
+      ]
+    },
+    {
+      "key": "11-2",
+      "word": "el precio",
+      "art": "statue",
+      "voice": "★ +6 · el precio · 11/25 Derecha → · Empuja la estatua desde la izquierda",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "El precio es cinco. Usa el imán"
+        ]
+      ]
+    },
+    {
+      "key": "11-3",
+      "word": "el precio",
+      "art": "shop",
+      "voice": "★ +6 · el precio · 11/25 Derecha → · Sube · Paga cinco · Acción",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "El precio es cinco. Usa el imán"
+        ]
+      ]
+    },
+    {
+      "key": "12-0",
+      "word": "cocinar",
+      "art": "pan",
+      "voice": "cocinar · 12/25 Derecha → · Para cocinar toma la sartén · Acción",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Para cocinar toma la sartén"
+        ]
+      ]
+    },
+    {
+      "key": "12-1",
+      "word": "cocinar",
+      "art": "egg",
+      "voice": "cocinar · 12/25 Derecha → · Baja · Toma el huevo · Acción",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Para cocinar toma la sartén"
+        ]
+      ]
+    },
+    {
+      "key": "12-2",
+      "word": "cocinar",
+      "art": "crate",
+      "voice": "cocinar · 12/25 Derecha → · Salta sobre la caja",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Para cocinar toma la sartén"
+        ]
+      ]
+    },
+    {
+      "key": "13-0",
+      "word": "triste",
+      "art": "injured",
+      "voice": "triste · 13/25 Derecha → · Ayuda al niño triste · Mantén Acción",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Ayuda al niño triste"
+        ]
+      ]
+    },
+    {
+      "key": "13-1",
+      "word": "triste",
+      "art": "wave",
+      "voice": "triste · 13/25 Derecha → · Saluda · Acción",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Ayuda al niño triste"
+        ]
+      ]
+    },
+    {
+      "key": "14-0",
+      "word": "la talla",
+      "art": "#3",
+      "voice": "la talla · 14/25 Derecha → · Elige la talla tres · Acción",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Elige la talla tres"
+        ]
+      ]
+    },
+    {
+      "key": "14-1",
+      "word": "la talla",
+      "art": "gust",
+      "voice": "la talla · 14/25 Derecha → · Sube · Cruza el viento",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Elige la talla tres"
+        ]
+      ]
+    },
+    {
+      "key": "15-0",
+      "word": "pronto",
+      "art": "chair",
+      "voice": "pronto · 15/25 Derecha → · Llegaste pronto. Espera en la silla",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Llegaste pronto. Espera en la silla"
+        ]
+      ]
+    },
+    {
+      "key": "15-1",
+      "word": "pronto",
+      "art": "sunset",
+      "voice": "pronto · 15/25 Derecha → · Baja · Ve al atardecer",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Llegaste pronto. Espera en la silla"
+        ]
+      ]
+    },
+    {
+      "key": "16-0",
+      "word": "la alegría",
+      "art": "bread",
+      "voice": "★ +6 · la alegría · 16/25 Derecha → · Sube · Comparte la alegría. Toma el pan · Acción",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Comparte la alegría. Toma el pan"
+        ]
+      ]
+    },
+    {
+      "key": "16-1",
+      "word": "la alegría",
+      "art": "child",
+      "voice": "★ +6 · la alegría · 16/25 Derecha → · Dale pan al niño · Acción",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Comparte la alegría. Toma el pan"
+        ]
+      ]
+    },
+    {
+      "key": "16-2",
+      "word": "la alegría",
+      "art": "neighbor",
+      "voice": "★ +6 · la alegría · 16/25 Derecha → · Comparte con el vecino · Acción",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Comparte la alegría. Toma el pan"
+        ]
+      ]
+    },
+    {
+      "key": "16-3",
+      "word": "la alegría",
+      "art": "pad",
+      "voice": "★ +6 · la alegría · 16/25 Derecha → · Salta la onda en la placa",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Comparte la alegría. Toma el pan"
+        ]
+      ]
+    },
+    {
+      "key": "16-4",
+      "word": "la alegría",
+      "art": "steps",
+      "voice": "★ +6 · la alegría · 16/25 Derecha → · Rebota en los escalones",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Comparte la alegría. Toma el pan"
+        ]
+      ]
+    },
+    {
+      "key": "17-0",
+      "word": "amargo",
+      "art": "coffee",
+      "voice": "amargo · 17/25 Derecha → · Baja · Toma el café amargo · Acción",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Toma el café amargo"
+        ]
+      ]
+    },
+    {
+      "key": "17-1",
+      "word": "amargo",
+      "art": "crate",
+      "voice": "amargo · 17/25 Derecha → · Sube · Salta sobre la caja",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Toma el café amargo"
+        ]
+      ]
+    },
+    {
+      "key": "17-2",
+      "word": "amargo",
+      "art": "pad",
+      "voice": "amargo · 17/25 Derecha → · Baja · Salta la onda en la placa",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Toma el café amargo"
+        ]
+      ]
+    },
+    {
+      "key": "17-3",
+      "word": "amargo",
+      "art": "steps",
+      "voice": "amargo · 17/25 Derecha → · Baja · Rebota en los escalones",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Toma el café amargo"
+        ]
+      ]
+    },
+    {
+      "key": "18-0",
+      "word": "rico",
+      "art": "shop",
+      "voice": "rico · 18/25 Derecha → · Baja · Visita al mercader rico",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Visita al mercader rico"
+        ]
+      ]
+    },
+    {
+      "key": "18-1",
+      "word": "rico",
+      "art": "wagon",
+      "voice": "rico · 18/25 Derecha → · Baja · Sube al carro · Acción",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Visita al mercader rico"
+        ]
+      ]
+    },
+    {
+      "key": "19-0",
+      "word": "cobarde",
+      "art": "lion",
+      "voice": "cobarde · 19/25 Derecha → · No seas cobarde. Activa al león · Acción",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "No seas cobarde. Activa al león"
+        ]
+      ]
+    },
+    {
+      "key": "19-1",
+      "word": "cobarde",
+      "art": "crate",
+      "voice": "cobarde · 19/25 Derecha → · Sube · Cae en la caja",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "No seas cobarde. Activa al león"
+        ]
+      ]
+    },
+    {
+      "key": "19-2",
+      "word": "cobarde",
+      "art": "pad",
+      "voice": "cobarde · 19/25 Derecha → · Salta la última onda",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "No seas cobarde. Activa al león"
+        ]
+      ]
+    },
+    {
+      "key": "19-3",
+      "word": "cobarde",
+      "art": "steps",
+      "voice": "cobarde · 19/25 Derecha → · Rebota en los escalones",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "No seas cobarde. Activa al león"
+        ]
+      ]
+    },
+    {
+      "key": "20-0",
+      "word": "honesto",
+      "art": "star",
+      "voice": "honesto · 20/25 Derecha → · Baja · El testigo honesto señala el globo. Libéralo · Acción",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "El testigo honesto señala el globo. Libéralo"
+        ]
+      ]
+    },
+    {
+      "key": "20-1",
+      "word": "honesto",
+      "art": "star",
+      "voice": "honesto · 20/25 Derecha → · Suelta el otro · Acción",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "El testigo honesto señala el globo. Libéralo"
+        ]
+      ]
+    },
+    {
+      "key": "20-2",
+      "word": "honesto",
+      "art": "bigKey",
+      "voice": "honesto · 20/25 Derecha → · Toma la llave grande · Acción",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "El testigo honesto señala el globo. Libéralo"
+        ]
+      ]
+    },
+    {
+      "key": "21-0",
+      "word": "difícil",
+      "art": "bigKey",
+      "voice": "★ +6 · difícil · 21/25 Derecha → · Sube · Es difícil. Busca la llave grande · Acción",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Es difícil. Busca la llave grande"
+        ]
+      ]
+    },
+    {
+      "key": "21-1",
+      "word": "difícil",
+      "art": "lock",
+      "voice": "★ +6 · difícil · 21/25 Derecha → · Abre el cerrojo · Acción",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Es difícil. Busca la llave grande"
+        ]
+      ]
+    },
+    {
+      "key": "21-2",
+      "word": "difícil",
+      "art": "steps",
+      "voice": "★ +6 · difícil · 21/25 Derecha → · Sube la escalera · Acción",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Es difícil. Busca la llave grande"
+        ]
+      ]
+    },
+    {
+      "key": "21-3",
+      "word": "difícil",
+      "art": "flag",
+      "voice": "★ +6 · difícil · 21/25 Derecha → · Cae en la bandera",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Es difícil. Busca la llave grande"
+        ]
+      ]
+    },
+    {
+      "key": "22-0",
+      "word": "opinar",
+      "art": "firefly",
+      "voice": "opinar · 22/25 Derecha → · Para opinar toma la luciérnaga · Acción",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Para opinar toma la luciérnaga"
+        ]
+      ]
+    },
+    {
+      "key": "22-1",
+      "word": "opinar",
+      "art": "darkLamp",
+      "voice": "opinar · 22/25 Derecha → · Sube · Enciende el farol · Acción",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Para opinar toma la luciérnaga"
+        ]
+      ]
+    },
+    {
+      "key": "23-0",
+      "word": "quizás",
+      "art": "paper",
+      "voice": "quizás · 23/25 Derecha → · Baja · Quizás sea el papel. Tómalo · Acción",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Quizás sea el papel. Tómalo"
+        ]
+      ]
+    },
+    {
+      "key": "23-1",
+      "word": "quizás",
+      "art": "stamp",
+      "voice": "quizás · 23/25 Derecha → · Sella el mensaje · Acción",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Quizás sea el papel. Tómalo"
+        ]
+      ]
+    },
+    {
+      "key": "24-0",
+      "word": "corto",
+      "art": "stone",
+      "voice": "corto · 24/25 Derecha → · Baja · El camino corto pasa por la piedra",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "El camino corto pasa por la piedra"
+        ]
+      ]
+    },
+    {
+      "key": "24-1",
+      "word": "corto",
+      "art": "rock",
+      "voice": "corto · 24/25 Derecha → · Salta a la roca",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "El camino corto pasa por la piedra"
+        ]
+      ]
+    },
+    {
+      "key": "24-2",
+      "word": "corto",
+      "art": "door",
+      "voice": "corto · 24/25 Derecha → · Abre la puerta · Acción",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "El camino corto pasa por la piedra"
+        ]
+      ]
+    },
+    {
+      "key": "25-0",
+      "word": "sin duda",
+      "art": "mail",
+      "voice": "sin duda · 25/25 Derecha → · Sin duda es la carta. Tómala · Acción",
+      "spoken": [
+        [
+          24,
+          "es-ES",
+          "Sin duda es la carta. Tómala"
+        ]
+      ]
+    },
+    {
+      "key": "25-1",
+      "word": "sin duda",
+      "art": "dove",
+      "voice": "sin duda · 25/25 Derecha → · Sube · Dásela a la paloma · Acción",
+      "spoken": [
+        [
+          24,
+          "es-ES",
+          "Sin duda es la carta. Tómala"
+        ]
+      ]
+    }
+  ],
+  "calls": [
+    [
+      0,
+      "es-ES",
+      "El médico espera. Ve a la clínica"
+    ],
+    [
+      1,
+      "es-ES",
+      "Toma el pan de la cena"
+    ],
+    [
+      2,
+      "es-ES",
+      "Elige el farol bonito"
+    ],
+    [
+      3,
+      "es-ES",
+      "Ponte los zapatos"
+    ],
+    [
+      4,
+      "es-ES",
+      "Activa el carro loco"
+    ],
+    [
+      5,
+      "es-ES",
+      "Para planear toma el mapa"
+    ],
+    [
+      6,
+      "es-ES",
+      "Come el pescado"
+    ],
+    [
+      7,
+      "es-ES",
+      "Agua para la fiebre. Tómala"
+    ],
+    [
+      8,
+      "es-ES",
+      "Cambió el clima. Usa el viento"
+    ],
+    [
+      9,
+      "es-ES",
+      "Busca el ramo lindo"
+    ],
+    [
+      10,
+      "es-ES",
+      "El precio es cinco. Usa el imán"
+    ],
+    [
+      11,
+      "es-ES",
+      "Para cocinar toma la sartén"
+    ],
+    [
+      12,
+      "es-ES",
+      "Ayuda al niño triste"
+    ],
+    [
+      13,
+      "es-ES",
+      "Elige la talla tres"
+    ],
+    [
+      14,
+      "es-ES",
+      "Llegaste pronto. Espera en la silla"
+    ],
+    [
+      15,
+      "es-ES",
+      "Comparte la alegría. Toma el pan"
+    ],
+    [
+      16,
+      "es-ES",
+      "Toma el café amargo"
+    ],
+    [
+      17,
+      "es-ES",
+      "Visita al mercader rico"
+    ],
+    [
+      18,
+      "es-ES",
+      "No seas cobarde. Activa al león"
+    ],
+    [
+      19,
+      "es-ES",
+      "El testigo honesto señala el globo. Libéralo"
+    ],
+    [
+      20,
+      "es-ES",
+      "Es difícil. Busca la llave grande"
+    ],
+    [
+      21,
+      "es-ES",
+      "Para opinar toma la luciérnaga"
+    ],
+    [
+      22,
+      "es-ES",
+      "Quizás sea el papel. Tómalo"
+    ],
+    [
+      23,
+      "es-ES",
+      "El camino corto pasa por la piedra"
+    ],
+    [
+      24,
+      "es-ES",
+      "Sin duda es la carta. Tómala"
+    ]
+  ],
+  "done": true,
+  "awarded": 25,
+  "shots": 218
+}

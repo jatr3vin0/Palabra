@@ -1,0 +1,987 @@
+{
+  "seen": [
+    {
+      "key": "01-0",
+      "word": "fiel",
+      "art": "dog",
+      "voice": "★ +6 · fiel · 1/24 Recto · Sigue al perro fiel\nfaithful",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Sigue al perro fiel"
+        ]
+      ]
+    },
+    {
+      "key": "01-1",
+      "word": "fiel",
+      "art": "balloon",
+      "voice": "★ +6 · fiel · 1/24 Recto · Libera el globo · Acción\nfaithful",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Sigue al perro fiel"
+        ]
+      ]
+    },
+    {
+      "key": "01-2",
+      "word": "fiel",
+      "art": "balloon",
+      "voice": "★ +6 · fiel · 1/24 Recto · Libera el otro · Acción\nfaithful",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Sigue al perro fiel"
+        ]
+      ]
+    },
+    {
+      "key": "02-0",
+      "word": "llegó",
+      "art": "slot",
+      "voice": "llegó · 2/24 Recto · Llegó la carta. Busca el buzón",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Llegó la carta. Busca el buzón"
+        ]
+      ]
+    },
+    {
+      "key": "02-1",
+      "word": "llegó",
+      "art": "chain",
+      "voice": "llegó · 2/24 Recto · Salta a la cadena",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Llegó la carta. Busca el buzón"
+        ]
+      ]
+    },
+    {
+      "key": "02-2",
+      "word": "llegó",
+      "art": "mail",
+      "voice": "llegó · 2/24 Recto · Recoge el correo · Acción",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Llegó la carta. Busca el buzón"
+        ]
+      ]
+    },
+    {
+      "key": "03-0",
+      "word": "ayer",
+      "art": "@lunes",
+      "voice": "ayer · 3/24 Recto · Hoy es martes. Pisa el día de ayer",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Hoy es martes. Pisa el día de ayer"
+        ]
+      ]
+    },
+    {
+      "key": "03-1",
+      "word": "ayer",
+      "art": "pine",
+      "voice": "ayer · 3/24 Recto · Descansa bajo el pino · Acción",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Hoy es martes. Pisa el día de ayer"
+        ]
+      ]
+    },
+    {
+      "key": "03-2",
+      "word": "ayer",
+      "art": "sunset",
+      "voice": "ayer · 3/24 Recto · Ve al atardecer",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Hoy es martes. Pisa el día de ayer"
+        ]
+      ]
+    },
+    {
+      "key": "04-0",
+      "word": "habló",
+      "art": "redDye",
+      "voice": "habló · 4/24 Recto · Habló de la campana roja. Toca el rojo",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Habló de la campana roja. Toca el rojo"
+        ]
+      ]
+    },
+    {
+      "key": "04-1",
+      "word": "habló",
+      "art": "bell",
+      "voice": "habló · 4/24 Recto · Salta a la campana",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Habló de la campana roja. Toca el rojo"
+        ]
+      ]
+    },
+    {
+      "key": "05-0",
+      "word": "cayó",
+      "art": "stone",
+      "voice": "★ +6 · cayó · 5/24 Recto · Cayó el premio. Salta a la piedra",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Cayó el premio. Salta a la piedra"
+        ]
+      ]
+    },
+    {
+      "key": "05-1",
+      "word": "cayó",
+      "art": "rock",
+      "voice": "★ +6 · cayó · 5/24 Recto · Salta a la roca",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Cayó el premio. Salta a la piedra"
+        ]
+      ]
+    },
+    {
+      "key": "05-2",
+      "word": "cayó",
+      "art": "star",
+      "voice": "★ +6 · cayó · 5/24 Recto · Toma la estrella · Acción",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Cayó el premio. Salta a la piedra"
+        ]
+      ]
+    },
+    {
+      "key": "06-0",
+      "word": "por fin",
+      "art": "signal",
+      "voice": "por fin · 6/24 Recto · Por fin se abre. Cruza en verde",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Por fin se abre. Cruza en verde"
+        ]
+      ]
+    },
+    {
+      "key": "06-1",
+      "word": "por fin",
+      "art": "balloon",
+      "voice": "por fin · 6/24 Recto · Rebota en el globo",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Por fin se abre. Cruza en verde"
+        ]
+      ]
+    },
+    {
+      "key": "06-2",
+      "word": "por fin",
+      "art": "shop",
+      "voice": "por fin · 6/24 Recto · Llega al puesto",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Por fin se abre. Cruza en verde"
+        ]
+      ]
+    },
+    {
+      "key": "07-0",
+      "word": "vas",
+      "art": "chain",
+      "voice": "vas · 7/24 Recto · Vas a la derecha. Salta a la cadena",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Vas a la derecha. Salta a la cadena"
+        ]
+      ]
+    },
+    {
+      "key": "07-1",
+      "word": "vas",
+      "art": "blueDye",
+      "voice": "vas · 7/24 Recto · Busca el azul",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Vas a la derecha. Salta a la cadena"
+        ]
+      ]
+    },
+    {
+      "key": "08-0",
+      "word": "tarde",
+      "art": "shop",
+      "voice": "tarde · 8/24 Recto · Pasa la tarde bajo el toldo · Acción",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Pasa la tarde bajo el toldo · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "08-1",
+      "word": "tarde",
+      "art": "sunset",
+      "voice": "tarde · 8/24 Recto · Camina al atardecer",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Pasa la tarde bajo el toldo · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "09-0",
+      "word": "gritó",
+      "art": "child",
+      "voice": "gritó · 9/24 Recto · El niño gritó. Síguelo",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "El niño gritó. Síguelo"
+        ]
+      ]
+    },
+    {
+      "key": "09-1",
+      "word": "gritó",
+      "art": "bell",
+      "voice": "gritó · 9/24 Recto · Salta a la campana",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "El niño gritó. Síguelo"
+        ]
+      ]
+    },
+    {
+      "key": "09-2",
+      "word": "gritó",
+      "art": "bell",
+      "voice": "gritó · 9/24 Recto · Haz sonar la otra",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "El niño gritó. Síguelo"
+        ]
+      ]
+    },
+    {
+      "key": "10-0",
+      "word": "respondió",
+      "art": "mail",
+      "voice": "★ +6 · respondió · 10/24 Recto · Respondió con una carta. Tómala · Acción",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Respondió con una carta. Tómala · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "10-1",
+      "word": "respondió",
+      "art": "dove",
+      "voice": "★ +6 · respondió · 10/24 Recto · Entrega a la paloma",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Respondió con una carta. Tómala · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "11-0",
+      "word": "subió",
+      "art": "greenTile",
+      "voice": "subió · 11/24 Recto · El carro subió. Activa el verde · Acción",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "El carro subió. Activa el verde · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "11-1",
+      "word": "subió",
+      "art": "steps",
+      "voice": "subió · 11/24 Recto · Salta al escalón",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "El carro subió. Activa el verde · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "11-2",
+      "word": "subió",
+      "art": "flag",
+      "voice": "subió · 11/24 Recto · Llega a la bandera",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "El carro subió. Activa el verde · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "12-0",
+      "word": "valle",
+      "art": "rock",
+      "voice": "valle · 12/24 Recto · Cruza el valle. Salta a la roca",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Cruza el valle. Salta a la roca"
+        ]
+      ]
+    },
+    {
+      "key": "12-1",
+      "word": "valle",
+      "art": "stone",
+      "voice": "valle · 12/24 Recto · Salta a la piedra",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Cruza el valle. Salta a la roca"
+        ]
+      ]
+    },
+    {
+      "key": "12-2",
+      "word": "valle",
+      "art": "arch",
+      "voice": "valle · 12/24 Recto · Pasa bajo el arco",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Cruza el valle. Salta a la roca"
+        ]
+      ]
+    },
+    {
+      "key": "13-0",
+      "word": "lanza",
+      "art": "ball",
+      "voice": "lanza · 13/24 Recto · Lanza la pelota. Recógela · Acción",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Lanza la pelota. Recógela · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "13-1",
+      "word": "lanza",
+      "art": "ring",
+      "voice": "lanza · 13/24 Recto · Apunta al aro · Acción",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Lanza la pelota. Recógela · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "14-0",
+      "word": "pescador",
+      "art": "whistle",
+      "voice": "pescador · 14/24 Recto · Llama al pescador · Acción",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Llama al pescador · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "14-1",
+      "word": "pescador",
+      "art": "fish",
+      "voice": "pescador · 14/24 Recto · Salta al pez",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Llama al pescador · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "14-2",
+      "word": "pescador",
+      "art": "net",
+      "voice": "pescador · 14/24 Recto · Ve a la red",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Llama al pescador · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "15-0",
+      "word": "nariz",
+      "art": "bandage",
+      "voice": "★ +6 · nariz · 15/24 Recto · Recoge la venda para la nariz · Acción",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Recoge la venda para la nariz · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "15-1",
+      "word": "nariz",
+      "art": "stairs",
+      "voice": "★ +6 · nariz · 15/24 Recto · Salta los escalones",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Recoge la venda para la nariz · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "15-2",
+      "word": "nariz",
+      "art": "hospital",
+      "voice": "★ +6 · nariz · 15/24 Recto · Entrégala en la clínica",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Recoge la venda para la nariz · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "16-0",
+      "word": "viajar",
+      "art": "bell",
+      "voice": "viajar · 16/24 ← Izquierda · Para viajar toca la campana · Acción",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Para viajar toca la campana · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "16-1",
+      "word": "viajar",
+      "art": "spring",
+      "voice": "viajar · 16/24 Recto · Salta al resorte",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Para viajar toca la campana · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "16-2",
+      "word": "viajar",
+      "art": "spring",
+      "voice": "viajar · 16/24 Recto · Rebota otra vez",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Para viajar toca la campana · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "16-3",
+      "word": "viajar",
+      "art": "spring",
+      "voice": "viajar · 16/24 Recto · Salta al último",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Para viajar toca la campana · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "17-0",
+      "word": "la estación",
+      "art": "engine",
+      "voice": "la estación · 17/24 Recto · Entra en la estación",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Entra en la estación"
+        ]
+      ]
+    },
+    {
+      "key": "17-1",
+      "word": "la estación",
+      "art": "gate",
+      "voice": "la estación · 17/24 Recto · Cruza la puerta",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Entra en la estación"
+        ]
+      ]
+    },
+    {
+      "key": "17-2",
+      "word": "la estación",
+      "art": "star",
+      "voice": "la estación · 17/24 Recto · Salta a la estrella",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Entra en la estación"
+        ]
+      ]
+    },
+    {
+      "key": "18-0",
+      "word": "volver",
+      "art": "west",
+      "voice": "volver · 18/24 Recto · Para volver ve al oeste",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Para volver ve al oeste"
+        ]
+      ]
+    },
+    {
+      "key": "18-1",
+      "word": "volver",
+      "art": "chain",
+      "voice": "volver · 18/24 Recto · Salta a la cadena",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Para volver ve al oeste"
+        ]
+      ]
+    },
+    {
+      "key": "18-2",
+      "word": "volver",
+      "art": "lamp",
+      "voice": "volver · 18/24 Recto · Busca la luz",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Para volver ve al oeste"
+        ]
+      ]
+    },
+    {
+      "key": "19-0",
+      "word": "el peligro",
+      "art": "dragon",
+      "voice": "el peligro · 19/24 Recto · Evita el peligro. Despierta al dragón",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Evita el peligro. Despierta al dragón"
+        ]
+      ]
+    },
+    {
+      "key": "19-1",
+      "word": "el peligro",
+      "art": "crate",
+      "voice": "el peligro · 19/24 Recto · Salta la caja",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Evita el peligro. Despierta al dragón"
+        ]
+      ]
+    },
+    {
+      "key": "19-2",
+      "word": "el peligro",
+      "art": "gate",
+      "voice": "el peligro · 19/24 Recto · Entra sin saltar",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Evita el peligro. Despierta al dragón"
+        ]
+      ]
+    },
+    {
+      "key": "20-0",
+      "word": "despacio",
+      "art": "chair",
+      "voice": "★ +6 · despacio · 20/24 Recto · Ve despacio. Descansa · Acción",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Ve despacio. Descansa · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "20-1",
+      "word": "despacio",
+      "art": "signal",
+      "voice": "★ +6 · despacio · 20/24 Recto · Cruza en verde",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Ve despacio. Descansa · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "20-2",
+      "word": "despacio",
+      "art": "flag",
+      "voice": "★ +6 · despacio · 20/24 Recto · Ve a la bandera",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Ve despacio. Descansa · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "21-0",
+      "word": "descansar",
+      "art": "chair",
+      "voice": "descansar · 21/24 Recto · Para descansar elige la silla · Acción",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Para descansar elige la silla · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "21-1",
+      "word": "descansar",
+      "art": "sunset",
+      "voice": "descansar · 21/24 Recto · Ve al atardecer",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Para descansar elige la silla · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "22-0",
+      "word": "el corazón",
+      "art": "water",
+      "voice": "el corazón · 22/24 Recto · Agua para el corazón · Acción",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Agua para el corazón · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "22-1",
+      "word": "el corazón",
+      "art": "injured",
+      "voice": "el corazón · 22/24 Recto · Ayuda al corredor · Mantén Acción",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Agua para el corazón · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "23-0",
+      "word": "el ojo",
+      "art": "bread",
+      "voice": "el ojo · 23/24 Recto · Pan para el hombre del parche en el ojo · Acción",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Pan para el hombre del parche en el ojo · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "23-1",
+      "word": "el ojo",
+      "art": "injured",
+      "voice": "el ojo · 23/24 Recto · Dale pan",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Pan para el hombre del parche en el ojo · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "23-2",
+      "word": "el ojo",
+      "art": "child",
+      "voice": "el ojo · 23/24 Recto · Comparte con la niña",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Pan para el hombre del parche en el ojo · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "24-0",
+      "word": "la espalda",
+      "art": "chain",
+      "voice": "la espalda · 24/24 Recto · Toma la cuerda de la espalda · Acción",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Toma la cuerda de la espalda · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "24-1",
+      "word": "la espalda",
+      "art": "balloon",
+      "voice": "la espalda · 24/24 Recto · Suelta el globo · Acción",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Toma la cuerda de la espalda · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "24-2",
+      "word": "la espalda",
+      "art": "balloon",
+      "voice": "la espalda · 24/24 Recto · Suelta el otro · Acción",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Toma la cuerda de la espalda · Acción"
+        ]
+      ]
+    }
+  ],
+  "calls": [
+    [
+      0,
+      "es-ES",
+      "Sigue al perro fiel"
+    ],
+    [
+      1,
+      "es-ES",
+      "Llegó la carta. Busca el buzón"
+    ],
+    [
+      2,
+      "es-ES",
+      "Hoy es martes. Pisa el día de ayer"
+    ],
+    [
+      3,
+      "es-ES",
+      "Habló de la campana roja. Toca el rojo"
+    ],
+    [
+      4,
+      "es-ES",
+      "Cayó el premio. Salta a la piedra"
+    ],
+    [
+      5,
+      "es-ES",
+      "Por fin se abre. Cruza en verde"
+    ],
+    [
+      6,
+      "es-ES",
+      "Vas a la derecha. Salta a la cadena"
+    ],
+    [
+      7,
+      "es-ES",
+      "Pasa la tarde bajo el toldo · Acción"
+    ],
+    [
+      8,
+      "es-ES",
+      "El niño gritó. Síguelo"
+    ],
+    [
+      9,
+      "es-ES",
+      "Respondió con una carta. Tómala · Acción"
+    ],
+    [
+      10,
+      "es-ES",
+      "El carro subió. Activa el verde · Acción"
+    ],
+    [
+      11,
+      "es-ES",
+      "Cruza el valle. Salta a la roca"
+    ],
+    [
+      12,
+      "es-ES",
+      "Lanza la pelota. Recógela · Acción"
+    ],
+    [
+      13,
+      "es-ES",
+      "Llama al pescador · Acción"
+    ],
+    [
+      14,
+      "es-ES",
+      "Recoge la venda para la nariz · Acción"
+    ],
+    [
+      15,
+      "es-ES",
+      "Para viajar toca la campana · Acción"
+    ],
+    [
+      16,
+      "es-ES",
+      "Entra en la estación"
+    ],
+    [
+      17,
+      "es-ES",
+      "Para volver ve al oeste"
+    ],
+    [
+      18,
+      "es-ES",
+      "Evita el peligro. Despierta al dragón"
+    ],
+    [
+      19,
+      "es-ES",
+      "Ve despacio. Descansa · Acción"
+    ],
+    [
+      20,
+      "es-ES",
+      "Para descansar elige la silla · Acción"
+    ],
+    [
+      21,
+      "es-ES",
+      "Agua para el corazón · Acción"
+    ],
+    [
+      22,
+      "es-ES",
+      "Pan para el hombre del parche en el ojo · Acción"
+    ],
+    [
+      23,
+      "es-ES",
+      "Toma la cuerda de la espalda · Acción"
+    ]
+  ],
+  "done": true,
+  "awarded": 24,
+  "shots": 235
+}

@@ -1,0 +1,19 @@
+{
+  "game": 2,
+  "build": "96114fa92ef6ae350f34f6f8b8ac29b520c85ee2182102d0157cfa0042b66d51",
+  "errors": [],
+  "before": {
+    "word": "pan",
+    "lives": 3,
+    "shield": 0
+  },
+  "after": {
+    "lives": 2,
+    "hints": 1,
+    "shield": 0,
+    "revive": 0,
+    "enemySlow": 1,
+    "coinBonus": 1
+  },
+  "passed": true
+}

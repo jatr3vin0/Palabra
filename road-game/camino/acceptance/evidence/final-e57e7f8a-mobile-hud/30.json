@@ -1,0 +1,1655 @@
+{
+  "build": "e57e7f8af1c72af0e48ed3be23c033995e5e254fbed6b53f2c6cbbba1593267f",
+  "demoHash": "d4493ebce4fb94b71d86670a259c4992abff444da861e391853ec068d6813e57",
+  "game": 30,
+  "renderer": "Canvas fallback",
+  "touch": {
+    "passed": false,
+    "message": "rgb(115, 227, 206)",
+    "errors": [],
+    "last": {
+      "active": true,
+      "viewing": false,
+      "ending": false,
+      "record": {
+        "active": true,
+        "bonus": false,
+        "n": 0,
+        "x": 1.9741666666666675,
+        "y": 0,
+        "z": 8.265000000000004,
+        "v": 0,
+        "t": 2.5499999999999936,
+        "task": "la mentira"
+      },
+      "stats": {
+        "lives": 7,
+        "hints": 8,
+        "shield": 5,
+        "revive": 3,
+        "enemySlow": 0.7,
+        "coinBonus": 2
+      },
+      "lives": 7,
+      "shield": 5,
+      "revive": 3,
+      "hints": 8,
+      "stageEntered": false,
+      "stageExited": false,
+      "pace": 0.81,
+      "reportCount": 0,
+      "moves": [
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 0.05733333333333333,
+          "v": 0,
+          "t": 0.016666666666666666,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 0.22933333333333336,
+          "v": 0,
+          "t": 0.06666666666666667,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 0.3726666666666667,
+          "v": 0,
+          "t": 0.10833333333333332,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 0.4586666666666667,
+          "v": 0,
+          "t": 0.13333333333333333,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 0.6019999999999999,
+          "v": 0,
+          "t": 0.175,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 0.6879999999999997,
+          "v": 0,
+          "t": 0.19999999999999998,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 0.745333333333333,
+          "v": 0,
+          "t": 0.21666666666666665,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 0.7739999999999996,
+          "v": 0,
+          "t": 0.22499999999999998,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 0.888666666666666,
+          "v": 0,
+          "t": 0.2583333333333333,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 0.9746666666666659,
+          "v": 0,
+          "t": 0.2833333333333334,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 1.0319999999999991,
+          "v": 0,
+          "t": 0.3000000000000001,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 1.0606666666666658,
+          "v": 0,
+          "t": 0.30833333333333346,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 1.1466666666666656,
+          "v": 0,
+          "t": 0.33333333333333354,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 1.2039999999999988,
+          "v": 0,
+          "t": 0.35000000000000026,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 1.2899999999999987,
+          "v": 0,
+          "t": 0.37500000000000033,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 1.347333333333332,
+          "v": 0,
+          "t": 0.39166666666666705,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 1.4333333333333318,
+          "v": 0,
+          "t": 0.41666666666666713,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 1.490666666666665,
+          "v": 0,
+          "t": 0.43333333333333385,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 1.5193333333333316,
+          "v": 0,
+          "t": 0.4416666666666672,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 1.5766666666666649,
+          "v": 0,
+          "t": 0.4583333333333339,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 1.7486666666666646,
+          "v": 0,
+          "t": 0.508333333333334,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 1.863333333333331,
+          "v": 0,
+          "t": 0.5416666666666672,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 2.0353333333333308,
+          "v": 0,
+          "t": 0.591666666666667,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 2.092666666666664,
+          "v": 0,
+          "t": 0.6083333333333336,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 2.178666666666664,
+          "v": 0,
+          "t": 0.6333333333333335,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 2.235999999999997,
+          "v": 0,
+          "t": 0.6500000000000001,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 2.2646666666666637,
+          "v": 0,
+          "t": 0.6583333333333334,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 2.37933333333333,
+          "v": 0,
+          "t": 0.6916666666666667,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 2.407999999999997,
+          "v": 0,
+          "t": 0.7,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 2.46533333333333,
+          "v": 0,
+          "t": 0.7166666666666666,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 2.4939999999999967,
+          "v": 0,
+          "t": 0.7249999999999999,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 2.55133333333333,
+          "v": 0,
+          "t": 0.7416666666666665,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 2.608666666666663,
+          "v": 0,
+          "t": 0.7583333333333331,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 2.6373333333333298,
+          "v": 0,
+          "t": 0.7666666666666664,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 2.694666666666663,
+          "v": 0,
+          "t": 0.783333333333333,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 2.7519999999999962,
+          "v": 0,
+          "t": 0.7999999999999996,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 2.837999999999996,
+          "v": 0,
+          "t": 0.8249999999999995,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 2.8666666666666627,
+          "v": 0,
+          "t": 0.8333333333333328,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 2.923999999999996,
+          "v": 0,
+          "t": 0.8499999999999994,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 3.0959999999999956,
+          "v": 0,
+          "t": 0.8999999999999992,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 3.210666666666662,
+          "v": 0,
+          "t": 0.9333333333333325,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 3.2393333333333287,
+          "v": 0,
+          "t": 0.9416666666666658,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 3.296666666666662,
+          "v": 0,
+          "t": 0.9583333333333324,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 3.353999999999995,
+          "v": 0,
+          "t": 0.974999999999999,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 3.439999999999995,
+          "v": 0,
+          "t": 0.9999999999999989,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 3.525999999999995,
+          "v": 0,
+          "t": 1.0249999999999988,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 3.6119999999999948,
+          "v": 0,
+          "t": 1.0499999999999987,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 3.755333333333328,
+          "v": 0,
+          "t": 1.0916666666666652,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 3.8413333333333277,
+          "v": 0,
+          "t": 1.1166666666666651,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 3.955999999999994,
+          "v": 0,
+          "t": 1.1499999999999984,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 4.0419999999999945,
+          "v": 0,
+          "t": 1.1749999999999983,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 4.0706666666666615,
+          "v": 0,
+          "t": 1.1833333333333316,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 4.127999999999996,
+          "v": 0,
+          "t": 1.1999999999999982,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 4.213999999999997,
+          "v": 0,
+          "t": 1.224999999999998,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 4.271333333333331,
+          "v": 0,
+          "t": 1.2416666666666647,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 4.328666666666665,
+          "v": 0,
+          "t": 1.2583333333333313,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 4.357333333333332,
+          "v": 0,
+          "t": 1.2666666666666646,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 4.5006666666666675,
+          "v": 0,
+          "t": 1.3083333333333311,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 4.644000000000003,
+          "v": 0,
+          "t": 1.3499999999999976,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 4.730000000000004,
+          "v": 0,
+          "t": 1.3749999999999976,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 4.787333333333338,
+          "v": 0,
+          "t": 1.3916666666666642,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 4.816000000000005,
+          "v": 0,
+          "t": 1.3999999999999975,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 4.930666666666673,
+          "v": 0,
+          "t": 1.4333333333333307,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 5.102666666666676,
+          "v": 0,
+          "t": 1.4833333333333305,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 5.188666666666677,
+          "v": 0,
+          "t": 1.5083333333333304,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0,
+          "y": 0,
+          "z": 5.332000000000012,
+          "v": 0,
+          "t": 1.549999999999997,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.007291666666666667,
+          "y": 0,
+          "z": 5.389333333333346,
+          "v": 0,
+          "t": 1.5666666666666635,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.014583333333333334,
+          "y": 0,
+          "z": 5.4180000000000135,
+          "v": 0,
+          "t": 1.5749999999999968,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.06805555555555556,
+          "y": 0,
+          "z": 5.532666666666682,
+          "v": 0,
+          "t": 1.60833333333333,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.18958333333333333,
+          "y": 0,
+          "z": 5.676000000000017,
+          "v": 0,
+          "t": 1.6499999999999966,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.22118055555555555,
+          "y": 0,
+          "z": 5.704666666666684,
+          "v": 0,
+          "t": 1.6583333333333299,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.29166666666666663,
+          "y": 0,
+          "z": 5.762000000000018,
+          "v": 0,
+          "t": 1.6749999999999965,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.3305555555555555,
+          "y": 0,
+          "z": 5.790666666666685,
+          "v": 0,
+          "t": 1.6833333333333298,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.4147916666666666,
+          "y": 0,
+          "z": 5.848000000000019,
+          "v": 0,
+          "t": 1.6999999999999964,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.500625,
+          "y": 0,
+          "z": 5.9053333333333535,
+          "v": 0,
+          "t": 1.716666666666663,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.5435416666666667,
+          "y": 0,
+          "z": 5.934000000000021,
+          "v": 0,
+          "t": 1.7249999999999963,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.6293750000000001,
+          "y": 0,
+          "z": 5.991333333333355,
+          "v": 0,
+          "t": 1.741666666666663,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.7152083333333336,
+          "y": 0,
+          "z": 6.048666666666689,
+          "v": 0,
+          "t": 1.7583333333333295,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.7581250000000003,
+          "y": 0,
+          "z": 6.077333333333356,
+          "v": 0,
+          "t": 1.7666666666666628,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.8868750000000004,
+          "y": 0,
+          "z": 6.163333333333357,
+          "v": 0,
+          "t": 1.7916666666666627,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 0.9727083333333338,
+          "y": 0,
+          "z": 6.220666666666691,
+          "v": 0,
+          "t": 1.8083333333333294,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.0585416666666672,
+          "y": 0,
+          "z": 6.278000000000025,
+          "v": 0,
+          "t": 1.824999999999996,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.1014583333333339,
+          "y": 0,
+          "z": 6.306666666666692,
+          "v": 0,
+          "t": 1.8333333333333293,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.230208333333334,
+          "y": 0,
+          "z": 6.392666666666694,
+          "v": 0,
+          "t": 1.8583333333333292,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.4447916666666676,
+          "y": 0,
+          "z": 6.536000000000029,
+          "v": 0,
+          "t": 1.8999999999999957,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.530625000000001,
+          "y": 0,
+          "z": 6.593333333333363,
+          "v": 0,
+          "t": 1.9166666666666623,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.6164583333333344,
+          "y": 0,
+          "z": 6.650666666666697,
+          "v": 0,
+          "t": 1.933333333333329,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.730625000000001,
+          "y": 0,
+          "z": 6.736666666666698,
+          "v": 0,
+          "t": 1.9583333333333288,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.8229166666666676,
+          "y": 0,
+          "z": 6.8226666666666995,
+          "v": 0,
+          "t": 1.9833333333333287,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.8722916666666676,
+          "y": 0,
+          "z": 6.880000000000034,
+          "v": 0,
+          "t": 1.9999999999999953,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.9531944444444453,
+          "y": 0,
+          "z": 7.023333333333369,
+          "v": 0,
+          "t": 2.041666666666662,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.9725694444444453,
+          "y": 0,
+          "z": 7.10933333333337,
+          "v": 0,
+          "t": 2.066666666666662,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.9741666666666675,
+          "y": 0,
+          "z": 7.138000000000037,
+          "v": 0,
+          "t": 2.0749999999999953,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.9741666666666675,
+          "y": 0,
+          "z": 7.195333333333371,
+          "v": 0,
+          "t": 2.091666666666662,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.9741666666666675,
+          "y": 0,
+          "z": 7.2526666666667055,
+          "v": 0,
+          "t": 2.1083333333333285,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.9741666666666675,
+          "y": 0,
+          "z": 7.338666666666707,
+          "v": 0,
+          "t": 2.1333333333333284,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.9741666666666675,
+          "y": 0,
+          "z": 7.396000000000041,
+          "v": 0,
+          "t": 2.149999999999995,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.9741666666666675,
+          "y": 0,
+          "z": 7.424666666666708,
+          "v": 0,
+          "t": 2.1583333333333283,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.9741666666666675,
+          "y": 0.11770833333333333,
+          "z": 7.482000000000042,
+          "v": 6.983333333333333,
+          "t": 2.174999999999995,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.9741666666666675,
+          "y": 0.17458333333333334,
+          "z": 7.510666666666709,
+          "v": 6.825,
+          "t": 2.1833333333333282,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.9741666666666675,
+          "y": 0.3888888888888889,
+          "z": 7.625333333333377,
+          "v": 6.191666666666667,
+          "t": 2.2166666666666615,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.9741666666666675,
+          "y": 0.4391666666666667,
+          "z": 7.654000000000044,
+          "v": 6.033333333333334,
+          "t": 2.2249999999999948,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.9741666666666675,
+          "y": 0.6270833333333334,
+          "z": 7.74,
+          "v": 5.400000000000001,
+          "t": 2.258333333333328,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.9741666666666675,
+          "y": 0.6270833333333334,
+          "z": 7.74,
+          "v": 5.400000000000001,
+          "t": 2.258333333333328,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.9741666666666675,
+          "y": 0.6270833333333334,
+          "z": 7.74,
+          "v": 5.400000000000001,
+          "t": 2.258333333333328,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.9741666666666675,
+          "y": 0.6270833333333334,
+          "z": 7.74,
+          "v": 5.400000000000001,
+          "t": 2.258333333333328,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.9741666666666675,
+          "y": 0.6270833333333334,
+          "z": 7.74,
+          "v": 5.400000000000001,
+          "t": 2.258333333333328,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.9741666666666675,
+          "y": 0.6270833333333334,
+          "z": 7.74,
+          "v": 5.400000000000001,
+          "t": 2.258333333333328,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.9741666666666675,
+          "y": 0.6270833333333334,
+          "z": 7.74,
+          "v": 5.400000000000001,
+          "t": 2.258333333333328,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.9741666666666675,
+          "y": 0.6270833333333334,
+          "z": 7.74,
+          "v": 5.400000000000001,
+          "t": 2.258333333333328,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.9741666666666675,
+          "y": 0.6270833333333334,
+          "z": 7.74,
+          "v": 5.400000000000001,
+          "t": 2.258333333333328,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.9741666666666675,
+          "y": 0.6270833333333334,
+          "z": 7.74,
+          "v": 5.400000000000001,
+          "t": 2.258333333333328,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.9741666666666675,
+          "y": 0.6270833333333334,
+          "z": 7.74,
+          "v": 5.400000000000001,
+          "t": 2.258333333333328,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.9741666666666675,
+          "y": 0.6270833333333334,
+          "z": 7.74,
+          "v": -13,
+          "t": 2.258333333333328,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.9741666666666675,
+          "y": 0.6270833333333334,
+          "z": 7.74,
+          "v": -13,
+          "t": 2.258333333333328,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.9741666666666675,
+          "y": 0.5174305555555556,
+          "z": 7.755,
+          "v": -13.158333333333333,
+          "t": 2.2666666666666613,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.9741666666666675,
+          "y": 0.2941666666666667,
+          "z": 7.784999999999999,
+          "v": -13.475,
+          "t": 2.283333333333328,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.9741666666666675,
+          "y": 0,
+          "z": 7.829999999999998,
+          "v": 0,
+          "t": 2.308333333333328,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.9741666666666675,
+          "y": 0,
+          "z": 7.859999999999998,
+          "v": 0,
+          "t": 2.3249999999999944,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.9741666666666675,
+          "y": 0,
+          "z": 7.889999999999997,
+          "v": 0,
+          "t": 2.341666666666661,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.9741666666666675,
+          "y": 0,
+          "z": 7.904999999999997,
+          "v": 0,
+          "t": 2.3499999999999943,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.9741666666666675,
+          "y": 0,
+          "z": 7.934999999999996,
+          "v": 0,
+          "t": 2.366666666666661,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.9741666666666675,
+          "y": 0,
+          "z": 7.949999999999996,
+          "v": 0,
+          "t": 2.3749999999999942,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.9741666666666675,
+          "y": 0,
+          "z": 7.979999999999995,
+          "v": 0,
+          "t": 2.391666666666661,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.9741666666666675,
+          "y": 0,
+          "z": 8.009999999999994,
+          "v": 0,
+          "t": 2.4083333333333274,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.9741666666666675,
+          "y": 0,
+          "z": 8.024999999999995,
+          "v": 0,
+          "t": 2.4166666666666607,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.9741666666666675,
+          "y": 0,
+          "z": 8.054999999999996,
+          "v": 0,
+          "t": 2.4333333333333274,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.9741666666666675,
+          "y": 0,
+          "z": 8.084999999999997,
+          "v": 0,
+          "t": 2.449999999999994,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.9741666666666675,
+          "y": 0,
+          "z": 8.099999999999998,
+          "v": 0,
+          "t": 2.4583333333333273,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.9741666666666675,
+          "y": 0,
+          "z": 8.129999999999999,
+          "v": 0,
+          "t": 2.474999999999994,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.9741666666666675,
+          "y": 0,
+          "z": 8.145,
+          "v": 0,
+          "t": 2.483333333333327,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.9741666666666675,
+          "y": 0,
+          "z": 8.175,
+          "v": 0,
+          "t": 2.499999999999994,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.9741666666666675,
+          "y": 0,
+          "z": 8.205000000000002,
+          "v": 0,
+          "t": 2.5166666666666604,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.9741666666666675,
+          "y": 0,
+          "z": 8.220000000000002,
+          "v": 0,
+          "t": 2.5249999999999937,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.9741666666666675,
+          "y": 0,
+          "z": 8.250000000000004,
+          "v": 0,
+          "t": 2.5416666666666603,
+          "task": "la mentira"
+        },
+        {
+          "active": true,
+          "bonus": false,
+          "n": 0,
+          "x": 1.9741666666666675,
+          "y": 0,
+          "z": 8.265000000000004,
+          "v": 0,
+          "t": 2.5499999999999936,
+          "task": "la mentira"
+        }
+      ],
+      "prompt": "la mentira Tacha la mentira y entrega la carta corregida a la paloma.\nthe lie",
+      "panel": "",
+      "clock": 2.5499999999999936,
+      "t": 2.5499999999999936,
+      "audioState": "running",
+      "speech": [
+        {
+          "text": "Corrige la mentira con tiza · Acción",
+          "language": "es-ES",
+          "volume": 1
+        },
+        {
+          "text": "Corrige la mentira con tiza · Acción",
+          "language": "es-ES",
+          "volume": 1
+        },
+        {
+          "text": "la mentira. Envía la corrección a la paloma",
+          "language": "es-ES",
+          "volume": 1
+        }
+      ],
+      "input": [
+        {
+          "type": "pointerdown",
+          "id": 2,
+          "target": "fullMode"
+        },
+        {
+          "type": "pointerup",
+          "id": 2,
+          "target": "fullMode"
+        },
+        {
+          "type": "pointerdown",
+          "id": 3,
+          "target": "start"
+        },
+        {
+          "type": "pointerup",
+          "id": 3,
+          "target": "start"
+        },
+        {
+          "type": "pointerdown",
+          "id": 4,
+          "target": "skipHelp"
+        },
+        {
+          "type": "pointerup",
+          "id": 4,
+          "target": "skipHelp"
+        },
+        {
+          "type": "pointerdown",
+          "id": 5,
+          "target": "voice"
+        },
+        {
+          "type": "pointerup",
+          "id": 5,
+          "target": "voice"
+        },
+        {
+          "type": "pointerdown",
+          "id": 6,
+          "target": ""
+        },
+        {
+          "type": "pointerup",
+          "id": 6,
+          "target": ""
+        },
+        {
+          "type": "pointerdown",
+          "id": 7,
+          "target": "jumpKey"
+        },
+        {
+          "type": "pointerup",
+          "id": 7,
+          "target": "jumpKey"
+        },
+        {
+          "type": "pointerdown",
+          "id": 8,
+          "target": ""
+        },
+        {
+          "type": "pointerup",
+          "id": 8,
+          "target": ""
+        },
+        {
+          "type": "pointerdown",
+          "id": 9,
+          "target": "pause"
+        },
+        {
+          "type": "pointerup",
+          "id": 9,
+          "target": "pause"
+        },
+        {
+          "type": "pointerdown",
+          "id": 10,
+          "target": "start"
+        },
+        {
+          "type": "pointerup",
+          "id": 10,
+          "target": "start"
+        }
+      ]
+    }
+  }
+}

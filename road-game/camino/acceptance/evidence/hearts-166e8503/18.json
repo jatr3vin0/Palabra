@@ -1,0 +1,103 @@
+{
+  "game": 18,
+  "build": "166e8503a9febf2bb828219456a089b12fcb5428a313a99e460afcf641b995e5",
+  "errors": [],
+  "damage": {
+    "before": {
+      "lives": 3,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 2,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1,
+      "done": false,
+      "scene": {
+        "time": 0.6833333333333333,
+        "room": 0,
+        "x": 1,
+        "y": 0,
+        "tip": "Toma carne · Acción o enreda las cadenas",
+        "msg": "¡Salta el zarpazo!"
+      }
+    },
+    "actions": 82
+  },
+  "recovery": {
+    "before": {
+      "lives": 2,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1
+    },
+    "after": {
+      "lives": 2,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1,
+      "done": false,
+      "scene": {
+        "time": 0.8833333333333326,
+        "room": 0,
+        "x": 1,
+        "y": 0,
+        "tip": "Toma carne · Acción o enreda las cadenas",
+        "msg": "¡Salta el zarpazo!"
+      }
+    },
+    "actions": 24
+  },
+  "armor": {
+    "before": {
+      "lives": 7,
+      "shield": 1,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 7,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0,
+      "done": false,
+      "scene": {
+        "time": 0.6833333333333333,
+        "room": 0,
+        "x": 3.7333333333333303,
+        "y": 0,
+        "tip": "Toma carne · Acción o enreda las cadenas",
+        "msg": "¡Salta el zarpazo!"
+      }
+    },
+    "actions": 82
+  },
+  "gameOver": {
+    "before": {
+      "lives": 1,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 0,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1,
+      "done": true,
+      "scene": {
+        "time": 0.6833333333333333,
+        "room": 0,
+        "x": 3.7333333333333303,
+        "y": 0,
+        "tip": "Toma carne · Acción o enreda las cadenas",
+        "msg": "¡Salta el zarpazo!"
+      }
+    },
+    "actions": 82
+  },
+  "restart": true,
+  "passed": true
+}

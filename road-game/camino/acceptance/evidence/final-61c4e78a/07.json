@@ -1,0 +1,289 @@
+{
+  "build": "61c4e78a05fa5c899d5b99c7a801a445558377ae11858f0f748011fb2533bd0a",
+  "demoHash": "f7112d60ce67078b4b46b678d3abaced2b74dc710fb487a2444d617f8988102e",
+  "game": 7,
+  "renderer": "Canvas fallback",
+  "touch": {
+    "passed": true,
+    "start": {
+      "active": true,
+      "bonus": true,
+      "n": 0,
+      "x": 1,
+      "y": 0,
+      "v": 0,
+      "t": 0.4416666666666672,
+      "dir": 1,
+      "task": "la vela"
+    },
+    "movement": {
+      "active": true,
+      "bonus": true,
+      "n": 0,
+      "x": 1.233333333333334,
+      "y": 0,
+      "v": 0,
+      "t": 0.7166666666666666,
+      "dir": 1,
+      "task": "la vela"
+    },
+    "paused": "EL CAMINO　 /　 LA HUIDA\nPaused · Pausa\n★ 0/5 · +6 monedas por misión · 3 = escudo · 5 = +20\nPalabras +10 · 0 pts · 0/24\nSeguir · La llama entre el polvo\n\nMantén un lado para moverte y toca para saltar. Usa Acción para interactuar o bajar.\n\nBeginner\nOriginal pace\nHow to play\n\nMantén el lado izquierdo o derecho para moverte. Toca para saltar, incluso con otro dedo. Usa Acción para interactuar.\n\nLas vigas y el barril\n\nPistas 8 · Escudo 5 · Rescates 3 · Monedas ×2\nMapa · Las Salas del Intérprete\nElegir entre los 40 caminos\nRestart challengeResume · Seguir",
+    "armor": {
+      "lives": 7,
+      "hints": 8,
+      "shield": 5,
+      "revive": 3,
+      "enemySlow": 0.7,
+      "coinBonus": 2
+    },
+    "speech": [
+      {
+        "text": "tira",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Barre el polvo · Acción",
+        "language": "es-ES",
+        "volume": 1
+      }
+    ],
+    "input": [
+      {
+        "type": "pointerdown",
+        "id": 2,
+        "target": "fullMode"
+      },
+      {
+        "type": "pointerup",
+        "id": 2,
+        "target": "fullMode"
+      },
+      {
+        "type": "pointerdown",
+        "id": 3,
+        "target": "start"
+      },
+      {
+        "type": "pointerup",
+        "id": 3,
+        "target": "start"
+      },
+      {
+        "type": "pointerdown",
+        "id": 4,
+        "target": "skipHelp"
+      },
+      {
+        "type": "pointerup",
+        "id": 4,
+        "target": "skipHelp"
+      },
+      {
+        "type": "pointerdown",
+        "id": 5,
+        "target": "voice"
+      },
+      {
+        "type": "pointerup",
+        "id": 5,
+        "target": "voice"
+      },
+      {
+        "type": "pointerdown",
+        "id": 6,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 6,
+        "target": ""
+      },
+      {
+        "type": "pointerdown",
+        "id": 7,
+        "target": "jumpKey"
+      },
+      {
+        "type": "pointerup",
+        "id": 7,
+        "target": "jumpKey"
+      },
+      {
+        "type": "pointerdown",
+        "id": 8,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 8,
+        "target": ""
+      }
+    ],
+    "errors": []
+  },
+  "playback": {
+    "passed": true,
+    "terminal": {
+      "done": true,
+      "lives": 9,
+      "words": 24,
+      "total": 24,
+      "coins": 231,
+      "settled": 231,
+      "reportLog": [
+        "193 · foto · Acierto",
+        "193 · foto · Escuchado",
+        "189 · vio · Acierto",
+        "189 · vio · Escuchado",
+        "181 · canción · Acierto",
+        "181 · canción · Escuchado",
+        "177 · hija · Acierto",
+        "177 · hija · Escuchado",
+        "173 · hermano · Acierto",
+        "173 · hermano · Escuchado",
+        "153 · el arcoíris · Acierto",
+        "153 · el arcoíris · Escuchado",
+        "145 · el gigante · Acierto",
+        "145 · el gigante · Escuchado",
+        "141 · el candado · Acierto",
+        "141 · el candado · Escuchado",
+        "137 · el reloj · Acierto",
+        "137 · el reloj · Escuchado",
+        "133 · el globo · Acierto",
+        "133 · el globo · Escuchado",
+        "129 · las joyas · Acierto",
+        "129 · las joyas · Escuchado",
+        "113 · el cactus · Acierto",
+        "113 · el cactus · Escuchado",
+        "109 · el bastón · Acierto",
+        "109 · el bastón · Escuchado",
+        "185 · noche · Acierto",
+        "185 · noche · Escuchado",
+        "105 · el aceite · Acierto",
+        "105 · el aceite · Escuchado",
+        "169 · familia · Acierto",
+        "169 · familia · Escuchado",
+        "165 · de nada · Acierto",
+        "165 · de nada · Escuchado",
+        "125 · el miedo · Acierto",
+        "125 · el miedo · Escuchado",
+        "149 · el telescopio · Acierto",
+        "149 · el telescopio · Escuchado",
+        "117 · el piano · Acierto",
+        "117 · el piano · Escuchado",
+        "161 · soy · Acierto",
+        "161 · soy · Escuchado",
+        "157 · hasta mañana · Acierto",
+        "157 · hasta mañana · Escuchado",
+        "121 · el dragón · Acierto",
+        "121 · el dragón · Escuchado",
+        "101 · la vela · Acierto",
+        "101 · la vela · Escuchado"
+      ],
+      "stageEntered": true,
+      "stageExited": true
+    },
+    "errors": [],
+    "correct": [
+      "foto",
+      "vio",
+      "canción",
+      "hija",
+      "hermano",
+      "el arcoíris",
+      "el gigante",
+      "el candado",
+      "el reloj",
+      "el globo",
+      "las joyas",
+      "el cactus",
+      "el bastón",
+      "noche",
+      "el aceite",
+      "familia",
+      "de nada",
+      "el miedo",
+      "el telescopio",
+      "el piano",
+      "soy",
+      "hasta mañana",
+      "el dragón",
+      "la vela"
+    ],
+    "heard": [
+      "foto",
+      "vio",
+      "canción",
+      "hija",
+      "hermano",
+      "el arcoíris",
+      "el gigante",
+      "el candado",
+      "el reloj",
+      "el globo",
+      "las joyas",
+      "el cactus",
+      "el bastón",
+      "noche",
+      "el aceite",
+      "familia",
+      "de nada",
+      "el miedo",
+      "el telescopio",
+      "el piano",
+      "soy",
+      "hasta mañana",
+      "el dragón",
+      "la vela"
+    ],
+    "speech": [
+      {
+        "text": "Barre el polvo · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Sube · Despierta al dragón · Acción, el dragón",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Sube · Apunta el telescopio · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Baja · Busca al niño de la familia · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Sube · Cierra las cortinas de noche · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Baja · Usa el imán para las joyas · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Activa el reloj al sonar · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Sube · Rebota hacia el arcoíris",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Salta a la primera nota de la canción",
+        "language": "es-ES",
+        "volume": 1
+      }
+    ],
+    "runnerCorrection": "The original snapshot put the number of available coins in the vocabulary total field. The recorded word receipts were checked against the actual course vocabulary separately."
+  }
+}

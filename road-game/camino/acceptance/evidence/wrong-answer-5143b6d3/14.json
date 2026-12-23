@@ -1,0 +1,12 @@
+{
+  "game": 14,
+  "build": "5143b6d306bdfa470909fed58603026fafaa18a04464e3a36be7e444d0c3debe",
+  "errors": [],
+  "before": {
+    "word": "vamos",
+    "lives": 3,
+    "shield": 0
+  },
+  "failure": "locator.waitFor: Timeout 30000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('#answerLoss') to be visible\u001b[22m\n\u001b[2m    47 × locator resolved to hidden <div hidden=\"\" role=\"status\" id=\"answerLoss\" class=\"cracking\" aria-label=\"Respuesta incorrecta. Perdiste una vida. 2 vidas.\">…</div>\u001b[22m\n",
+  "passed": false
+}

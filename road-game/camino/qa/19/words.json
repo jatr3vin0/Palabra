@@ -1,0 +1,626 @@
+[
+  {
+    "word": "compro",
+    "es": "Compro un imán. Atrapa cinco monedas y sube al primer piso.",
+    "hint": "La bolsa vacía no atrae metal.",
+    "actions": [
+      {
+        "k": "magnet",
+        "op": "take",
+        "x": 6,
+        "y": 0
+      },
+      {
+        "k": "coin",
+        "op": "harvest",
+        "x": 12,
+        "y": 0
+      },
+      {
+        "k": "lift",
+        "op": "cage",
+        "x": 15,
+        "y": 0
+      }
+    ],
+    "wrong": [
+      "bag"
+    ]
+  },
+  {
+    "word": "ropa",
+    "es": "Elige ropa de trabajo y cruza la ventana rota.",
+    "hint": "El vestido es delicado.",
+    "actions": [
+      {
+        "k": "shirt",
+        "op": "protect",
+        "x": 21,
+        "y": 6
+      },
+      {
+        "k": "window",
+        "op": "guard",
+        "x": 27,
+        "y": 6
+      },
+      {
+        "k": "chair",
+        "op": "wait",
+        "x": 34,
+        "y": 6
+      }
+    ],
+    "wrong": [
+      "dress"
+    ]
+  },
+  {
+    "word": "cerrar",
+    "es": "Recoge la llave cuadrada para cerrar la puerta alta.",
+    "hint": "La flecha abre otra puerta.",
+    "actions": [
+      {
+        "k": "squareKey",
+        "op": "take",
+        "x": 41,
+        "y": 6
+      },
+      {
+        "k": "lift",
+        "op": "cage",
+        "x": 54,
+        "y": 6
+      },
+      {
+        "k": "lock",
+        "op": "serve",
+        "x": 62,
+        "y": 9
+      }
+    ],
+    "wrong": [
+      "arrowKey"
+    ]
+  },
+  {
+    "word": "comprar",
+    "es": "Baja para comprar el billete de tres monedas y viaja saltando barreras.",
+    "hint": "El billete de cinco es más caro.",
+    "actions": [
+      {
+        "k": "#3",
+        "op": "pay",
+        "x": 68,
+        "y": 0
+      },
+      {
+        "k": "wagon",
+        "op": "railRun",
+        "x": 79,
+        "y": 0
+      }
+    ],
+    "wrong": [
+      "#5"
+    ]
+  },
+  {
+    "word": "bajar",
+    "es": "Para bajar al patio pasa de la roca alta a las piedras bajas.",
+    "hint": "Busca primero la piedra más alta.",
+    "actions": [
+      {
+        "k": "rock",
+        "op": "land",
+        "x": 120,
+        "y": 4
+      },
+      {
+        "k": "stone",
+        "op": "land",
+        "x": 134,
+        "y": 2
+      },
+      {
+        "k": "flower",
+        "op": "walk",
+        "x": 142,
+        "y": 0
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "púrpura",
+    "es": "Mezcla rojo y azul. Salta por los tres faroles para teñirlos de púrpura.",
+    "hint": "El amarillo cambia el color.",
+    "actions": [
+      {
+        "k": "redDye",
+        "op": "take",
+        "x": 6,
+        "y": 0
+      },
+      {
+        "k": "blueDye",
+        "op": "mix",
+        "x": 14,
+        "y": 0
+      },
+      {
+        "k": "lamp",
+        "op": "paint",
+        "x": 19,
+        "y": 3
+      },
+      {
+        "k": "lamp",
+        "op": "paint",
+        "x": 24,
+        "y": 3
+      },
+      {
+        "k": "lamp",
+        "op": "paint",
+        "x": 32,
+        "y": 3
+      }
+    ],
+    "wrong": [
+      "yellowDye"
+    ]
+  },
+  {
+    "word": "pantalón",
+    "es": "Usa el pantalón grueso para pasar las espinas del balcón.",
+    "hint": "El vestido se engancha.",
+    "actions": [
+      {
+        "k": "pants",
+        "op": "protect",
+        "x": 37,
+        "y": 3
+      },
+      {
+        "k": "thorn",
+        "op": "guard",
+        "x": 49,
+        "y": 6
+      }
+    ],
+    "wrong": [
+      "dress"
+    ]
+  },
+  {
+    "word": "esto",
+    "es": "¿Qué es esto? Descubre la cadena bajo la tela y sube por ella.",
+    "hint": "La caja de metal está vacía.",
+    "actions": [
+      {
+        "k": "linen",
+        "op": "pull",
+        "x": 60,
+        "y": 0
+      },
+      {
+        "k": "chain",
+        "op": "climb",
+        "x": 64,
+        "y": 0
+      },
+      {
+        "k": "sign",
+        "op": "walk",
+        "x": 71,
+        "y": 6
+      }
+    ],
+    "wrong": [
+      "crate"
+    ]
+  },
+  {
+    "word": "mirar",
+    "es": "Enciende la lámpara para mirar detrás del tapiz y encontrar la escalera.",
+    "hint": "La ventana da al jardín.",
+    "actions": [
+      {
+        "k": "lamp",
+        "op": "light",
+        "x": 79,
+        "y": 6
+      },
+      {
+        "k": "linen",
+        "op": "pull",
+        "x": 85,
+        "y": 6
+      },
+      {
+        "k": "hidden",
+        "op": "open",
+        "x": 92,
+        "y": 9
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "se levanta",
+    "es": "Al girar la rueda se levanta el último tramo. Sube hasta el estandarte.",
+    "hint": "El botón rojo lo baja.",
+    "actions": [
+      {
+        "k": "gear",
+        "op": "use",
+        "x": 99,
+        "y": 9
+      },
+      {
+        "k": "steps",
+        "op": "climb",
+        "x": 108,
+        "y": 9
+      },
+      {
+        "k": "flag",
+        "op": "land",
+        "x": 116,
+        "y": 12
+      }
+    ],
+    "wrong": [
+      "redTile"
+    ]
+  },
+  {
+    "word": "primero",
+    "es": "Primero abre la ventana. Después espera el ocaso bajo el árbol.",
+    "hint": "Empieza por el cristal azul.",
+    "actions": [
+      {
+        "k": "window",
+        "op": "open",
+        "x": 8,
+        "y": 3
+      },
+      {
+        "k": "pine",
+        "op": "wait",
+        "x": 22,
+        "y": 3
+      },
+      {
+        "k": "sunset",
+        "op": "walk",
+        "x": 31,
+        "y": 6
+      }
+    ],
+    "wrong": [
+      "door"
+    ]
+  },
+  {
+    "word": "me visto",
+    "es": "Me visto para el viento. Toma el abrigo y cruza la galería.",
+    "hint": "El sombrero puede volar.",
+    "actions": [
+      {
+        "k": "coat",
+        "op": "protect",
+        "x": 41,
+        "y": 6
+      },
+      {
+        "k": "gust",
+        "op": "guard",
+        "x": 55,
+        "y": 6
+      }
+    ],
+    "wrong": [
+      "hat"
+    ]
+  },
+  {
+    "word": "tenemos",
+    "es": "Tenemos un regalo para el cochero. Lánzalo desde la marca al carro.",
+    "hint": "El baúl es demasiado pesado.",
+    "actions": [
+      {
+        "k": "gift",
+        "op": "take",
+        "x": 64,
+        "y": 6
+      },
+      {
+        "k": "wagon",
+        "op": "toss",
+        "x": 41,
+        "y": 6
+      }
+    ],
+    "wrong": [
+      "chest"
+    ]
+  },
+  {
+    "word": "abrir",
+    "es": "Activa la ventana exterior y lleva la llave al cerrojo alto para abrir el balcón.",
+    "hint": "La llave tiene forma de flecha.",
+    "actions": [
+      {
+        "k": "lever",
+        "op": "shutter",
+        "x": 52,
+        "y": 6
+      },
+      {
+        "k": "arrowKey",
+        "op": "take",
+        "x": 60,
+        "y": 9
+      },
+      {
+        "k": "lock",
+        "op": "unlock",
+        "x": 70,
+        "y": 12
+      },
+      {
+        "k": "window",
+        "op": "open",
+        "x": 84,
+        "y": 12
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "brazo",
+    "es": "Levanta el brazo en cada estrella para liberar a los viajeros.",
+    "hint": "Busca las dos marcas bajo los globos.",
+    "actions": [
+      {
+        "k": "star",
+        "op": "rescue",
+        "x": 91,
+        "y": 9
+      },
+      {
+        "k": "star",
+        "op": "rescue",
+        "x": 104,
+        "y": 12
+      },
+      {
+        "k": "wave",
+        "op": "bow",
+        "x": 111,
+        "y": 12
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "corazón",
+    "es": "Lleva el corazón al dispensario de arriba. Coloca el tope si quieres detener la cabina.",
+    "hint": "La clínica está en el sexto piso.",
+    "actions": [
+      {
+        "k": "heart",
+        "op": "take",
+        "x": 6,
+        "y": 0
+      },
+      {
+        "k": "lift",
+        "op": "cage",
+        "x": 29,
+        "y": 0
+      },
+      {
+        "k": "hospital",
+        "op": "healHeart",
+        "x": 38,
+        "y": 6
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "llamar",
+    "es": "Salta bajo la campana para llamar a la enfermera.",
+    "hint": "El reloj no llama a nadie.",
+    "actions": [
+      {
+        "k": "bell",
+        "op": "bump",
+        "x": 46,
+        "y": 6
+      },
+      {
+        "k": "mother",
+        "op": "walk",
+        "x": 57,
+        "y": 9
+      }
+    ],
+    "wrong": [
+      "clock"
+    ]
+  },
+  {
+    "word": "te duele",
+    "es": "¿Te duele la rodilla? Recoge la venda y mantén Acción junto al herido.",
+    "hint": "Sujeta la venda un instante más.",
+    "actions": [
+      {
+        "k": "bandage",
+        "op": "take",
+        "x": 66,
+        "y": 9
+      },
+      {
+        "k": "injured",
+        "op": "pull",
+        "x": 77,
+        "y": 6
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "abuela",
+    "es": "Lleva el bastón a la abuela y salta dos veces a su lado.",
+    "hint": "La niña no usa bastón.",
+    "actions": [
+      {
+        "k": "stick",
+        "op": "take",
+        "x": 85,
+        "y": 6
+      },
+      {
+        "k": "mother",
+        "op": "echo",
+        "x": 102,
+        "y": 3
+      }
+    ],
+    "wrong": [
+      "child"
+    ]
+  },
+  {
+    "word": "respuesta",
+    "es": "Sella la respuesta y entrégasela a la paloma del balcón.",
+    "hint": "El libro se queda en casa.",
+    "actions": [
+      {
+        "k": "paper",
+        "op": "take",
+        "x": 109,
+        "y": 3
+      },
+      {
+        "k": "stamp",
+        "op": "stamp",
+        "x": 116,
+        "y": 6
+      },
+      {
+        "k": "dove",
+        "op": "bird",
+        "x": 125,
+        "y": 6
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "vecino",
+    "es": "Tu vecino sostiene el botón. Espera su señal, corre a la placa y visita la fuente.",
+    "hint": "Pisa la placa antes de que cierre.",
+    "actions": [
+      {
+        "k": "neighbor",
+        "op": "wait",
+        "x": 8,
+        "y": 3
+      },
+      {
+        "k": "pad",
+        "op": "dash",
+        "x": 22,
+        "y": 6
+      },
+      {
+        "k": "fountain",
+        "op": "land",
+        "x": 37,
+        "y": 9
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "tus",
+    "es": "Busca tus maletas y baja al carro. Salta las barreras del jardín.",
+    "hint": "La cesta es del jardinero.",
+    "actions": [
+      {
+        "k": "bag",
+        "op": "take",
+        "x": 49,
+        "y": 9
+      },
+      {
+        "k": "wagon",
+        "op": "railRun",
+        "x": 57,
+        "y": 0
+      }
+    ],
+    "wrong": [
+      "basket"
+    ]
+  },
+  {
+    "word": "sueño",
+    "es": "El portero tiene sueño. Cruza en verde para no despertarlo.",
+    "hint": "Cuando esté rojo espera sin correr.",
+    "actions": [
+      {
+        "k": "bed",
+        "op": "traffic",
+        "x": 102,
+        "y": 3
+      },
+      {
+        "k": "guard",
+        "op": "traffic",
+        "x": 116,
+        "y": 6
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "humilde",
+    "es": "Comparte el pan humilde con dos huéspedes y baja a la entrada del palacio.",
+    "hint": "Busca el pan sencillo.",
+    "actions": [
+      {
+        "k": "bread",
+        "op": "take",
+        "x": 122,
+        "y": 6
+      },
+      {
+        "k": "child",
+        "op": "serve",
+        "x": 127,
+        "y": 9
+      },
+      {
+        "k": "neighbor",
+        "op": "serve",
+        "x": 133,
+        "y": 9
+      },
+      {
+        "k": "door",
+        "op": "open",
+        "x": 138,
+        "y": 0
+      }
+    ],
+    "wrong": [
+      "cake"
+    ]
+  }
+]

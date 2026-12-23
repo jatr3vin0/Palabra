@@ -1,0 +1,55 @@
+
+> test
+> node tests/catalog.mjs && node tests/bonus.mjs && node tests/armor.mjs && node tests/touch.mjs && node tests/equipped.mjs --plain && node tests/equipped.mjs
+
+976 ranks, 976 prompts, Set(0) {}
+48 mechanics, 40 routes
+Armor totals, gates, exams, hints, charge isolation, saved footing, protected misses, enemy-only slowdown, settlement passed
+Touch steering, tap, multi-pointer jump, drag, down, reset passed
+abyss.mjs passed
+arbor.mjs passed
+baths.mjs passed
+beulah.mjs passed
+bonus.mjs passed
+cavern.mjs passed
+city.mjs passed
+climb.mjs passed
+court.mjs passed
+cross.mjs passed
+crossing.mjs passed
+difficulty.mjs passed
+dust.mjs passed
+enchanted.mjs passed
+file:///workspace/road-game/camino/tests/equipped.mjs:6
+ if(child.status)throw Error(path+' '+child.stderr.slice(0,900));
+                       ^
+
+Error: fair.mjs node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+0 !== 3
+
+    at drive (file:///workspace/road-game/camino/tests/depth.ts:29:25)
+    at file:///workspace/road-game/camino/tests/fair.mjs:1:70
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 0,
+  expected: 3,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.3
+
+    at file:///workspace/road-game/camino/tests/equipped.mjs:6:24
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5)
+
+Node.js v24.22.3

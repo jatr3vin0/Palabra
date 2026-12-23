@@ -1,0 +1,3362 @@
+{
+  "build": "4d668da636e97cc632980c3e3189ecfefdbceac2de4f356cf9ec5dac7d88dacf",
+  "route": "order",
+  "observations": {
+    "landed-on-letter-0": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 1,
+      "game": {
+        "engaged": true,
+        "ghost": 0,
+        "echoes": [],
+        "level": 28,
+        "city": false,
+        "trellis": false,
+        "sag": 0,
+        "tombs": false,
+        "abyss": false,
+        "mounts": false,
+        "prison": false,
+        "promise": false,
+        "pulses": 0,
+        "garden": true,
+        "loop": 0,
+        "letters": "",
+        "roofs": false,
+        "trial": false,
+        "inn": false,
+        "cavern": false,
+        "palace": false,
+        "stopper": false,
+        "maul": false,
+        "counter": 0,
+        "rails": [
+          0,
+          0
+        ],
+        "winch": 0,
+        "shock": 0,
+        "arbor": false,
+        "brace": false,
+        "fracture": {},
+        "burden": false,
+        "released": 0,
+        "peak": false,
+        "roots": false,
+        "hill": false,
+        "stroll": false,
+        "cart": 0,
+        "pair": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.008333333333333333,
+        "settled": null,
+        "work": false,
+        "travel": 0,
+        "depart": 0,
+        "fromY": 0,
+        "halt": 0,
+        "dug": false,
+        "bath": false,
+        "water": 0.1,
+        "dive": 0,
+        "stroke": 0,
+        "highExit": false,
+        "raftY": 0,
+        "forge": false,
+        "belt": 0,
+        "jam": false,
+        "valves": 0,
+        "frozen": false,
+        "twins": false,
+        "red": false,
+        "steady": false,
+        "wallTime": 0,
+        "vehicle": "",
+        "dust": false,
+        "clean": 0,
+        "drained": false,
+        "body": 1,
+        "wind": 0,
+        "court": false,
+        "locks": 0,
+        "helmet": false,
+        "returnLift": 0,
+        "bow": 0,
+        "freed": false,
+        "climb": false,
+        "boost": 0,
+        "boat": 0,
+        "wall": 0,
+        "aid": false,
+        "paint": [],
+        "lift": false,
+        "x": 2.0000361106931597,
+        "y": 0.1,
+        "vx": 0,
+        "v": 0,
+        "n": 0,
+        "phase": 0,
+        "clock": 0.008333333333333333,
+        "room": 0,
+        "index": 0,
+        "dir": 1,
+        "ground": true,
+        "buffer": 0,
+        "coyote": 0.1,
+        "jumps": 0,
+        "coins": 0,
+        "pickedCoins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "delay": 0,
+        "fx": 0,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "pushed": 0,
+        "charge": 0,
+        "chaser": -1,
+        "mirror": 0,
+        "lit": false,
+        "hatch": false,
+        "light": 0,
+        "throwX": 0,
+        "throwY": 0,
+        "projectile": "",
+        "safe": [
+          2,
+          0
+        ],
+        "checkpoint": [
+          2,
+          0
+        ],
+        "fall": 0,
+        "awning": false,
+        "race": 0,
+        "echo": 0,
+        "ladder": 0,
+        "stun": 0,
+        "hold": 0,
+        "stars": 0,
+        "awarded": 0,
+        "spent": 0,
+        "origin": {
+          "u": 0.16666666666666666,
+          "v": 0.7306854838709678
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "cuidado"
+      },
+      "state": {
+        "x": 2.3900000000000015,
+        "y": 0.6149151923401832,
+        "v": 0,
+        "vx": 0,
+        "t": 4.09166666666666,
+        "a": 1.6249999999999967,
+        "room": 1,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 1,
+        "inv": -4.09166666666666,
+        "tip": "Salta a las hojas al subir. Recoge L, U y Z.",
+        "msg": "L · Cadena ×1",
+        "ttl": 1.225,
+        "done": false,
+        "camera": 5,
+        "sky": "#719cab",
+        "ground": "#24617d",
+        "strike": -4.09166666666666,
+        "score": "L   Cruza el río",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": false,
+        "origin": {
+          "u": 0.25142857142857156,
+          "v": 0.6164875571915486
+        },
+        "nearLabel": "sube",
+        "lastLabel": "sube"
+      },
+      "river": {
+        "raftSpeed": 4.379693325594052,
+        "poleTime": 0.6841666666666665,
+        "spin": 0,
+        "spins": 0,
+        "dockHits": 0,
+        "fruit": 0,
+        "delivered": 0,
+        "gapFalls": 0,
+        "leaves": [
+          {
+            "x": 2.222485615104979,
+            "y": 0.6149151923401832,
+            "rising": true,
+            "under": false
+          },
+          {
+            "x": 4.868800657861722,
+            "y": 0.8190705204583348,
+            "rising": false,
+            "under": false
+          },
+          {
+            "x": 7.884611900323729,
+            "y": 0.5656195108784992,
+            "rising": false,
+            "under": false
+          }
+        ],
+        "leafPhase": 6.79216666666668,
+        "leafRide": 0,
+        "onLedge": false,
+        "swimming": false,
+        "wet": 0,
+        "rockHits": 0,
+        "leafDrops": 0,
+        "current": 0,
+        "picked": [
+          0
+        ],
+        "combo": 1,
+        "ordered": 1,
+        "letterCoins": 1,
+        "dropChoice": -1,
+        "drop": 0,
+        "landed": false,
+        "treasure": false,
+        "fishHits": 0,
+        "fish": {
+          "x": 5.718255813953478,
+          "y": 1.3252253516819166,
+          "rising": true,
+          "warning": false,
+          "active": true,
+          "from": 4.7,
+          "to": 7.48,
+          "part": 0.36627906976743796,
+          "clock": 1.6249999999999967
+        },
+        "light": 1.05,
+        "wind": 0,
+        "screened": false,
+        "charge": 0,
+        "defenses": 0,
+        "lampHits": 0,
+        "weather": 1.6249999999999967,
+        "rain": false,
+        "rainWarn": true,
+        "waterHeight": 0
+      },
+      "prompt": "Salta a las hojas al subir. Recoge L, U y Z.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Rema hacia los juncos.",
+          "language": "es-ES",
+          "at": 1374
+        },
+        {
+          "text": "fruta",
+          "language": "es-ES",
+          "at": 1957.3999999985099
+        },
+        {
+          "text": "¡Llueve!",
+          "language": "es-ES",
+          "at": 3156.5
+        },
+        {
+          "text": "¡Pez!",
+          "language": "es-ES",
+          "at": 5144.5
+        },
+        {
+          "text": "¡Llueve!",
+          "language": "es-ES",
+          "at": 6205.099999997765
+        }
+      ],
+      "tones": [
+        {
+          "value": 454.99999999999994,
+          "time": 4.155272108843538,
+          "at": 5470.5
+        },
+        {
+          "value": 546,
+          "time": 4.996995464852608,
+          "at": 6306.29999999702
+        },
+        {
+          "value": 1204,
+          "time": 4.996995464852608,
+          "at": 6306.39999999851
+        },
+        {
+          "value": 644,
+          "time": 4.996995464852608,
+          "at": 6306.5
+        },
+        {
+          "value": 546,
+          "time": 5.005702947845805,
+          "at": 6322.5
+        }
+      ],
+      "buffers": []
+    },
+    "landed-on-letter-1": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 2,
+      "game": {
+        "engaged": true,
+        "ghost": 0,
+        "echoes": [],
+        "level": 28,
+        "city": false,
+        "trellis": false,
+        "sag": 0,
+        "tombs": false,
+        "abyss": false,
+        "mounts": false,
+        "prison": false,
+        "promise": false,
+        "pulses": 0,
+        "garden": true,
+        "loop": 0,
+        "letters": "",
+        "roofs": false,
+        "trial": false,
+        "inn": false,
+        "cavern": false,
+        "palace": false,
+        "stopper": false,
+        "maul": false,
+        "counter": 0,
+        "rails": [
+          0,
+          0
+        ],
+        "winch": 0,
+        "shock": 0,
+        "arbor": false,
+        "brace": false,
+        "fracture": {},
+        "burden": false,
+        "released": 0,
+        "peak": false,
+        "roots": false,
+        "hill": false,
+        "stroll": false,
+        "cart": 0,
+        "pair": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.008333333333333333,
+        "settled": null,
+        "work": false,
+        "travel": 0,
+        "depart": 0,
+        "fromY": 0,
+        "halt": 0,
+        "dug": false,
+        "bath": false,
+        "water": 0.1,
+        "dive": 0,
+        "stroke": 0,
+        "highExit": false,
+        "raftY": 0,
+        "forge": false,
+        "belt": 0,
+        "jam": false,
+        "valves": 0,
+        "frozen": false,
+        "twins": false,
+        "red": false,
+        "steady": false,
+        "wallTime": 0,
+        "vehicle": "",
+        "dust": false,
+        "clean": 0,
+        "drained": false,
+        "body": 1,
+        "wind": 0,
+        "court": false,
+        "locks": 0,
+        "helmet": false,
+        "returnLift": 0,
+        "bow": 0,
+        "freed": false,
+        "climb": false,
+        "boost": 0,
+        "boat": 0,
+        "wall": 0,
+        "aid": false,
+        "paint": [],
+        "lift": false,
+        "x": 2.0000361106931597,
+        "y": 0.1,
+        "vx": 0,
+        "v": 0,
+        "n": 0,
+        "phase": 0,
+        "clock": 0.008333333333333333,
+        "room": 0,
+        "index": 0,
+        "dir": 1,
+        "ground": true,
+        "buffer": 0,
+        "coyote": 0.1,
+        "jumps": 0,
+        "coins": 0,
+        "pickedCoins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "delay": 0,
+        "fx": 0,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "pushed": 0,
+        "charge": 0,
+        "chaser": -1,
+        "mirror": 0,
+        "lit": false,
+        "hatch": false,
+        "light": 0,
+        "throwX": 0,
+        "throwY": 0,
+        "projectile": "",
+        "safe": [
+          2,
+          0
+        ],
+        "checkpoint": [
+          2,
+          0
+        ],
+        "fall": 0,
+        "awning": false,
+        "race": 0,
+        "echo": 0,
+        "ladder": 0,
+        "stun": 0,
+        "hold": 0,
+        "stars": 0,
+        "awarded": 0,
+        "spent": 0,
+        "origin": {
+          "u": 0.16666666666666666,
+          "v": 0.7306854838709678
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "cuidado"
+      },
+      "state": {
+        "x": 4.889999999999993,
+        "y": 0.4123783122422735,
+        "v": 0,
+        "vx": 0,
+        "t": 5.008333333333372,
+        "a": 2.5416666666666603,
+        "room": 1,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 3,
+        "inv": -5.008333333333372,
+        "tip": "Salta a las hojas al subir. Recoge L, U y Z.",
+        "msg": "U · Cadena ×2",
+        "ttl": 1.25,
+        "done": false,
+        "camera": 5,
+        "sky": "#719cab",
+        "ground": "#24617d",
+        "strike": -5.008333333333372,
+        "score": "L   Cruza el río",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": false,
+        "origin": {
+          "u": 0.4895238095238088,
+          "v": 0.6298733194755995
+        },
+        "nearLabel": "baja",
+        "lastLabel": "baja"
+      },
+      "river": {
+        "raftSpeed": 4.379693325594052,
+        "poleTime": 0.6841666666666665,
+        "spin": 0,
+        "spins": 0,
+        "dockHits": 0,
+        "fruit": 0,
+        "delivered": 0,
+        "gapFalls": 0,
+        "leaves": [
+          {
+            "x": 2.0972006497517888,
+            "y": 0.7784473301842834,
+            "rising": false,
+            "under": false
+          },
+          {
+            "x": 4.996315765467518,
+            "y": 0.4123783122422735,
+            "rising": false,
+            "under": false
+          },
+          {
+            "x": 8.005611622955694,
+            "y": 0.055048934146086415,
+            "rising": false,
+            "under": true
+          }
+        ],
+        "leafPhase": 8.31383333333333,
+        "leafRide": 1,
+        "onLedge": false,
+        "swimming": false,
+        "wet": 0,
+        "rockHits": 0,
+        "leafDrops": 0,
+        "current": 0,
+        "picked": [
+          0,
+          1
+        ],
+        "combo": 2,
+        "ordered": 2,
+        "letterCoins": 3,
+        "dropChoice": -1,
+        "drop": 0,
+        "landed": false,
+        "treasure": false,
+        "fishHits": 0,
+        "fish": {
+          "x": 7.48,
+          "y": 0.12000000000000016,
+          "rising": false,
+          "warning": false,
+          "active": false,
+          "from": 4.7,
+          "to": 7.48,
+          "part": 1,
+          "clock": 2.5416666666666603
+        },
+        "light": 1.05,
+        "wind": 0,
+        "screened": false,
+        "charge": 0,
+        "defenses": 0,
+        "lampHits": 0,
+        "weather": 2.5416666666666603,
+        "rain": false,
+        "rainWarn": true,
+        "waterHeight": 0
+      },
+      "prompt": "Salta a las hojas al subir. Recoge L, U y Z.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Rema hacia los juncos.",
+          "language": "es-ES",
+          "at": 1374
+        },
+        {
+          "text": "fruta",
+          "language": "es-ES",
+          "at": 1957.3999999985099
+        },
+        {
+          "text": "¡Llueve!",
+          "language": "es-ES",
+          "at": 3156.5
+        },
+        {
+          "text": "¡Pez!",
+          "language": "es-ES",
+          "at": 5144.5
+        },
+        {
+          "text": "¡Llueve!",
+          "language": "es-ES",
+          "at": 6205.099999997765
+        },
+        {
+          "text": "baja",
+          "language": "es-ES",
+          "at": 7243.599999997765
+        }
+      ],
+      "tones": [
+        {
+          "value": 454.99999999999994,
+          "time": 4.155272108843538,
+          "at": 5470.5
+        },
+        {
+          "value": 546,
+          "time": 4.996995464852608,
+          "at": 6306.29999999702
+        },
+        {
+          "value": 1204,
+          "time": 4.996995464852608,
+          "at": 6306.39999999851
+        },
+        {
+          "value": 644,
+          "time": 4.996995464852608,
+          "at": 6306.5
+        },
+        {
+          "value": 546,
+          "time": 5.005702947845805,
+          "at": 6322.5
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 5.1450226757369615,
+          "at": 6454.29999999702
+        },
+        {
+          "value": 728,
+          "time": 6.047698412698413,
+          "at": 7355
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 6.047698412698413,
+          "at": 7355.5
+        },
+        {
+          "value": 728,
+          "time": 6.047698412698413,
+          "at": 7355.5
+        },
+        {
+          "value": 546,
+          "time": 6.146383219954648,
+          "at": 7455.599999997765
+        },
+        {
+          "value": 1204,
+          "time": 6.146383219954648,
+          "at": 7455.699999999255
+        },
+        {
+          "value": 644,
+          "time": 6.146383219954648,
+          "at": 7455.699999999255
+        }
+      ],
+      "buffers": []
+    },
+    "landed-on-letter-2": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 3,
+      "game": {
+        "engaged": true,
+        "ghost": 0,
+        "echoes": [],
+        "level": 28,
+        "city": false,
+        "trellis": false,
+        "sag": 0,
+        "tombs": false,
+        "abyss": false,
+        "mounts": false,
+        "prison": false,
+        "promise": false,
+        "pulses": 0,
+        "garden": true,
+        "loop": 0,
+        "letters": "",
+        "roofs": false,
+        "trial": false,
+        "inn": false,
+        "cavern": false,
+        "palace": false,
+        "stopper": false,
+        "maul": false,
+        "counter": 0,
+        "rails": [
+          0,
+          0
+        ],
+        "winch": 0,
+        "shock": 0,
+        "arbor": false,
+        "brace": false,
+        "fracture": {},
+        "burden": false,
+        "released": 0,
+        "peak": false,
+        "roots": false,
+        "hill": false,
+        "stroll": false,
+        "cart": 0,
+        "pair": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.008333333333333333,
+        "settled": null,
+        "work": false,
+        "travel": 0,
+        "depart": 0,
+        "fromY": 0,
+        "halt": 0,
+        "dug": false,
+        "bath": false,
+        "water": 0.1,
+        "dive": 0,
+        "stroke": 0,
+        "highExit": false,
+        "raftY": 0,
+        "forge": false,
+        "belt": 0,
+        "jam": false,
+        "valves": 0,
+        "frozen": false,
+        "twins": false,
+        "red": false,
+        "steady": false,
+        "wallTime": 0,
+        "vehicle": "",
+        "dust": false,
+        "clean": 0,
+        "drained": false,
+        "body": 1,
+        "wind": 0,
+        "court": false,
+        "locks": 0,
+        "helmet": false,
+        "returnLift": 0,
+        "bow": 0,
+        "freed": false,
+        "climb": false,
+        "boost": 0,
+        "boat": 0,
+        "wall": 0,
+        "aid": false,
+        "paint": [],
+        "lift": false,
+        "x": 2.0000361106931597,
+        "y": 0.1,
+        "vx": 0,
+        "v": 0,
+        "n": 0,
+        "phase": 0,
+        "clock": 0.008333333333333333,
+        "room": 0,
+        "index": 0,
+        "dir": 1,
+        "ground": true,
+        "buffer": 0,
+        "coyote": 0.1,
+        "jumps": 0,
+        "coins": 0,
+        "pickedCoins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "delay": 0,
+        "fx": 0,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "pushed": 0,
+        "charge": 0,
+        "chaser": -1,
+        "mirror": 0,
+        "lit": false,
+        "hatch": false,
+        "light": 0,
+        "throwX": 0,
+        "throwY": 0,
+        "projectile": "",
+        "safe": [
+          2,
+          0
+        ],
+        "checkpoint": [
+          2,
+          0
+        ],
+        "fall": 0,
+        "awning": false,
+        "race": 0,
+        "echo": 0,
+        "ladder": 0,
+        "stun": 0,
+        "hold": 0,
+        "stars": 0,
+        "awarded": 0,
+        "spent": 0,
+        "origin": {
+          "u": 0.16666666666666666,
+          "v": 0.7306854838709678
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "cuidado"
+      },
+      "state": {
+        "x": 8.017916666666638,
+        "y": 0.45294771664904815,
+        "v": 0,
+        "vx": 0,
+        "t": 6.258333333333434,
+        "a": 3.791666666666656,
+        "room": 1,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 6,
+        "inv": -6.258333333333434,
+        "tip": "LUZ · Llega a la orilla.",
+        "msg": "Z · Cadena ×3",
+        "ttl": 1.2416666666666667,
+        "done": false,
+        "camera": 5,
+        "sky": "#719cab",
+        "ground": "#24617d",
+        "strike": -6.258333333333434,
+        "score": "L · U · Z   Cruza el río",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": false,
+        "origin": {
+          "u": 0.7874206349206323,
+          "v": 0.6271920675320913
+        },
+        "nearLabel": "sube",
+        "lastLabel": "sube"
+      },
+      "river": {
+        "raftSpeed": 4.379693325594052,
+        "poleTime": 0.6841666666666665,
+        "spin": 0,
+        "spins": 0,
+        "dockHits": 0,
+        "fruit": 0,
+        "delivered": 0,
+        "gapFalls": 0,
+        "leaves": [
+          {
+            "x": 2.13258477652258,
+            "y": 0.09139573483197877,
+            "rising": false,
+            "under": true
+          },
+          {
+            "x": 5.229329266969492,
+            "y": 0.07352191251235607,
+            "rising": true,
+            "under": true
+          },
+          {
+            "x": 7.962396899246184,
+            "y": 0.45294771664904815,
+            "rising": true,
+            "under": false
+          }
+        ],
+        "leafPhase": 10.388833333333201,
+        "leafRide": 2,
+        "onLedge": false,
+        "swimming": false,
+        "wet": 0.49166666666666736,
+        "rockHits": 0,
+        "leafDrops": 0,
+        "current": 0,
+        "picked": [
+          0,
+          1,
+          2
+        ],
+        "combo": 3,
+        "ordered": 3,
+        "letterCoins": 6,
+        "dropChoice": -1,
+        "drop": 0,
+        "landed": false,
+        "treasure": false,
+        "fishHits": 0,
+        "fish": {
+          "x": 4.7,
+          "y": 0.12,
+          "rising": true,
+          "warning": false,
+          "active": false,
+          "from": 4.7,
+          "to": 7.48,
+          "part": 0,
+          "clock": 0.32166666666665567
+        },
+        "light": 1.05,
+        "wind": 0,
+        "screened": false,
+        "charge": 0,
+        "defenses": 0,
+        "lampHits": 0,
+        "weather": 3.791666666666656,
+        "rain": false,
+        "rainWarn": true,
+        "waterHeight": 0
+      },
+      "prompt": "LUZ · Llega a la orilla.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Rema hacia los juncos.",
+          "language": "es-ES",
+          "at": 1374
+        },
+        {
+          "text": "fruta",
+          "language": "es-ES",
+          "at": 1957.3999999985099
+        },
+        {
+          "text": "¡Llueve!",
+          "language": "es-ES",
+          "at": 3156.5
+        },
+        {
+          "text": "¡Pez!",
+          "language": "es-ES",
+          "at": 5144.5
+        },
+        {
+          "text": "¡Llueve!",
+          "language": "es-ES",
+          "at": 6205.099999997765
+        },
+        {
+          "text": "baja",
+          "language": "es-ES",
+          "at": 7243.599999997765
+        }
+      ],
+      "tones": [
+        {
+          "value": 454.99999999999994,
+          "time": 4.155272108843538,
+          "at": 5470.5
+        },
+        {
+          "value": 546,
+          "time": 4.996995464852608,
+          "at": 6306.29999999702
+        },
+        {
+          "value": 1204,
+          "time": 4.996995464852608,
+          "at": 6306.39999999851
+        },
+        {
+          "value": 644,
+          "time": 4.996995464852608,
+          "at": 6306.5
+        },
+        {
+          "value": 546,
+          "time": 5.005702947845805,
+          "at": 6322.5
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 5.1450226757369615,
+          "at": 6454.29999999702
+        },
+        {
+          "value": 728,
+          "time": 6.047698412698413,
+          "at": 7355
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 6.047698412698413,
+          "at": 7355.5
+        },
+        {
+          "value": 728,
+          "time": 6.047698412698413,
+          "at": 7355.5
+        },
+        {
+          "value": 546,
+          "time": 6.146383219954648,
+          "at": 7455.599999997765
+        },
+        {
+          "value": 1204,
+          "time": 6.146383219954648,
+          "at": 7455.699999999255
+        },
+        {
+          "value": 644,
+          "time": 6.146383219954648,
+          "at": 7455.699999999255
+        },
+        {
+          "value": 546,
+          "time": 6.155090702947846,
+          "at": 7472.29999999702
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 7.156451247165533,
+          "at": 8466.699999999255
+        },
+        {
+          "value": 728,
+          "time": 7.205793650793651,
+          "at": 8521.89999999851
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 7.205793650793651,
+          "at": 8522
+        },
+        {
+          "value": 728,
+          "time": 7.205793650793651,
+          "at": 8522
+        },
+        {
+          "value": 546,
+          "time": 7.675997732426304,
+          "at": 8988.39999999851
+        },
+        {
+          "value": 1204,
+          "time": 7.675997732426304,
+          "at": 8988.39999999851
+        },
+        {
+          "value": 840,
+          "time": 7.675997732426304,
+          "at": 8988.5
+        },
+        {
+          "value": 546,
+          "time": 7.696315192743764,
+          "at": 9004.89999999851
+        }
+      ],
+      "buffers": []
+    },
+    "full-letter-outcome": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 3,
+      "game": {
+        "engaged": true,
+        "ghost": 0,
+        "echoes": [],
+        "level": 28,
+        "city": false,
+        "trellis": false,
+        "sag": 0,
+        "tombs": false,
+        "abyss": false,
+        "mounts": false,
+        "prison": false,
+        "promise": false,
+        "pulses": 0,
+        "garden": true,
+        "loop": 0,
+        "letters": "",
+        "roofs": false,
+        "trial": false,
+        "inn": false,
+        "cavern": false,
+        "palace": false,
+        "stopper": false,
+        "maul": false,
+        "counter": 0,
+        "rails": [
+          0,
+          0
+        ],
+        "winch": 0,
+        "shock": 0,
+        "arbor": false,
+        "brace": false,
+        "fracture": {},
+        "burden": false,
+        "released": 0,
+        "peak": false,
+        "roots": false,
+        "hill": false,
+        "stroll": false,
+        "cart": 0,
+        "pair": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.008333333333333333,
+        "settled": null,
+        "work": false,
+        "travel": 0,
+        "depart": 0,
+        "fromY": 0,
+        "halt": 0,
+        "dug": false,
+        "bath": false,
+        "water": 0.1,
+        "dive": 0,
+        "stroke": 0,
+        "highExit": false,
+        "raftY": 0,
+        "forge": false,
+        "belt": 0,
+        "jam": false,
+        "valves": 0,
+        "frozen": false,
+        "twins": false,
+        "red": false,
+        "steady": false,
+        "wallTime": 0,
+        "vehicle": "",
+        "dust": false,
+        "clean": 0,
+        "drained": false,
+        "body": 1,
+        "wind": 0,
+        "court": false,
+        "locks": 0,
+        "helmet": false,
+        "returnLift": 0,
+        "bow": 0,
+        "freed": false,
+        "climb": false,
+        "boost": 0,
+        "boat": 0,
+        "wall": 0,
+        "aid": false,
+        "paint": [],
+        "lift": false,
+        "x": 2.0000361106931597,
+        "y": 0.1,
+        "vx": 0,
+        "v": 0,
+        "n": 0,
+        "phase": 0,
+        "clock": 0.008333333333333333,
+        "room": 0,
+        "index": 0,
+        "dir": 1,
+        "ground": true,
+        "buffer": 0,
+        "coyote": 0.1,
+        "jumps": 0,
+        "coins": 0,
+        "pickedCoins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "delay": 0,
+        "fx": 0,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "pushed": 0,
+        "charge": 0,
+        "chaser": -1,
+        "mirror": 0,
+        "lit": false,
+        "hatch": false,
+        "light": 0,
+        "throwX": 0,
+        "throwY": 0,
+        "projectile": "",
+        "safe": [
+          2,
+          0
+        ],
+        "checkpoint": [
+          2,
+          0
+        ],
+        "fall": 0,
+        "awning": false,
+        "race": 0,
+        "echo": 0,
+        "ladder": 0,
+        "stun": 0,
+        "hold": 0,
+        "stars": 0,
+        "awarded": 0,
+        "spent": 0,
+        "origin": {
+          "u": 0.16666666666666666,
+          "v": 0.7306854838709678
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "cuidado"
+      },
+      "state": {
+        "x": 8.017916666666638,
+        "y": 0.5183656707291682,
+        "v": 0,
+        "vx": 0,
+        "t": 6.358333333333439,
+        "a": 3.8916666666666555,
+        "room": 1,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 6,
+        "inv": -6.358333333333439,
+        "tip": "LUZ · Llega a la orilla.",
+        "msg": "Z · Cadena ×3",
+        "ttl": 1.141666666666667,
+        "done": false,
+        "camera": 5,
+        "sky": "#719cab",
+        "ground": "#24617d",
+        "strike": -6.358333333333439,
+        "score": "L · U · Z   Cruza el río",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": false,
+        "origin": {
+          "u": 0.7874206349206323,
+          "v": 0.6228685626869385
+        },
+        "nearLabel": "sube",
+        "lastLabel": "sube"
+      },
+      "river": {
+        "raftSpeed": 4.379693325594052,
+        "poleTime": 0.6841666666666665,
+        "spin": 0,
+        "spins": 0,
+        "dockHits": 0,
+        "fruit": 0,
+        "delivered": 0,
+        "gapFalls": 0,
+        "leaves": [
+          {
+            "x": 2.1458642133926418,
+            "y": 0.05822567470410572,
+            "rising": false,
+            "under": true
+          },
+          {
+            "x": 5.243854553441217,
+            "y": 0.11131302073589633,
+            "rising": true,
+            "under": true
+          },
+          {
+            "x": 7.948629329014552,
+            "y": 0.5183656707291682,
+            "rising": true,
+            "under": false
+          }
+        ],
+        "leafPhase": 10.55483333333319,
+        "leafRide": 2,
+        "onLedge": false,
+        "swimming": false,
+        "wet": 0.49166666666666736,
+        "rockHits": 0,
+        "leafDrops": 0,
+        "current": 0,
+        "picked": [
+          0,
+          1,
+          2
+        ],
+        "combo": 3,
+        "ordered": 3,
+        "letterCoins": 6,
+        "dropChoice": -1,
+        "drop": 0,
+        "landed": false,
+        "treasure": false,
+        "fishHits": 0,
+        "fish": {
+          "x": 4.7,
+          "y": 0.12,
+          "rising": true,
+          "warning": false,
+          "active": false,
+          "from": 4.7,
+          "to": 7.48,
+          "part": 0,
+          "clock": 0.4216666666666553
+        },
+        "light": 1.05,
+        "wind": 0,
+        "screened": false,
+        "charge": 0,
+        "defenses": 0,
+        "lampHits": 0,
+        "weather": 3.8916666666666555,
+        "rain": false,
+        "rainWarn": true,
+        "waterHeight": 0
+      },
+      "prompt": "LUZ · Llega a la orilla.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Rema hacia los juncos.",
+          "language": "es-ES",
+          "at": 1374
+        },
+        {
+          "text": "fruta",
+          "language": "es-ES",
+          "at": 1957.3999999985099
+        },
+        {
+          "text": "¡Llueve!",
+          "language": "es-ES",
+          "at": 3156.5
+        },
+        {
+          "text": "¡Pez!",
+          "language": "es-ES",
+          "at": 5144.5
+        },
+        {
+          "text": "¡Llueve!",
+          "language": "es-ES",
+          "at": 6205.099999997765
+        },
+        {
+          "text": "baja",
+          "language": "es-ES",
+          "at": 7243.599999997765
+        }
+      ],
+      "tones": [
+        {
+          "value": 454.99999999999994,
+          "time": 4.155272108843538,
+          "at": 5470.5
+        },
+        {
+          "value": 546,
+          "time": 4.996995464852608,
+          "at": 6306.29999999702
+        },
+        {
+          "value": 1204,
+          "time": 4.996995464852608,
+          "at": 6306.39999999851
+        },
+        {
+          "value": 644,
+          "time": 4.996995464852608,
+          "at": 6306.5
+        },
+        {
+          "value": 546,
+          "time": 5.005702947845805,
+          "at": 6322.5
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 5.1450226757369615,
+          "at": 6454.29999999702
+        },
+        {
+          "value": 728,
+          "time": 6.047698412698413,
+          "at": 7355
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 6.047698412698413,
+          "at": 7355.5
+        },
+        {
+          "value": 728,
+          "time": 6.047698412698413,
+          "at": 7355.5
+        },
+        {
+          "value": 546,
+          "time": 6.146383219954648,
+          "at": 7455.599999997765
+        },
+        {
+          "value": 1204,
+          "time": 6.146383219954648,
+          "at": 7455.699999999255
+        },
+        {
+          "value": 644,
+          "time": 6.146383219954648,
+          "at": 7455.699999999255
+        },
+        {
+          "value": 546,
+          "time": 6.155090702947846,
+          "at": 7472.29999999702
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 7.156451247165533,
+          "at": 8466.699999999255
+        },
+        {
+          "value": 728,
+          "time": 7.205793650793651,
+          "at": 8521.89999999851
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 7.205793650793651,
+          "at": 8522
+        },
+        {
+          "value": 728,
+          "time": 7.205793650793651,
+          "at": 8522
+        },
+        {
+          "value": 546,
+          "time": 7.675997732426304,
+          "at": 8988.39999999851
+        },
+        {
+          "value": 1204,
+          "time": 7.675997732426304,
+          "at": 8988.39999999851
+        },
+        {
+          "value": 840,
+          "time": 7.675997732426304,
+          "at": 8988.5
+        },
+        {
+          "value": 546,
+          "time": 7.696315192743764,
+          "at": 9004.89999999851
+        }
+      ],
+      "buffers": []
+    },
+    "waterfall-safe-pool": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 3,
+      "game": {
+        "engaged": true,
+        "ghost": 0,
+        "echoes": [],
+        "level": 28,
+        "city": false,
+        "trellis": false,
+        "sag": 0,
+        "tombs": false,
+        "abyss": false,
+        "mounts": false,
+        "prison": false,
+        "promise": false,
+        "pulses": 0,
+        "garden": true,
+        "loop": 0,
+        "letters": "",
+        "roofs": false,
+        "trial": false,
+        "inn": false,
+        "cavern": false,
+        "palace": false,
+        "stopper": false,
+        "maul": false,
+        "counter": 0,
+        "rails": [
+          0,
+          0
+        ],
+        "winch": 0,
+        "shock": 0,
+        "arbor": false,
+        "brace": false,
+        "fracture": {},
+        "burden": false,
+        "released": 0,
+        "peak": false,
+        "roots": false,
+        "hill": false,
+        "stroll": false,
+        "cart": 0,
+        "pair": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.008333333333333333,
+        "settled": null,
+        "work": false,
+        "travel": 0,
+        "depart": 0,
+        "fromY": 0,
+        "halt": 0,
+        "dug": false,
+        "bath": false,
+        "water": 0.1,
+        "dive": 0,
+        "stroke": 0,
+        "highExit": false,
+        "raftY": 0,
+        "forge": false,
+        "belt": 0,
+        "jam": false,
+        "valves": 0,
+        "frozen": false,
+        "twins": false,
+        "red": false,
+        "steady": false,
+        "wallTime": 0,
+        "vehicle": "",
+        "dust": false,
+        "clean": 0,
+        "drained": false,
+        "body": 1,
+        "wind": 0,
+        "court": false,
+        "locks": 0,
+        "helmet": false,
+        "returnLift": 0,
+        "bow": 0,
+        "freed": false,
+        "climb": false,
+        "boost": 0,
+        "boat": 0,
+        "wall": 0,
+        "aid": false,
+        "paint": [],
+        "lift": false,
+        "x": 2.0000361106931597,
+        "y": 0.1,
+        "vx": 0,
+        "v": 0,
+        "n": 0,
+        "phase": 0,
+        "clock": 0.008333333333333333,
+        "room": 0,
+        "index": 0,
+        "dir": 1,
+        "ground": true,
+        "buffer": 0,
+        "coyote": 0.1,
+        "jumps": 0,
+        "coins": 0,
+        "pickedCoins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "delay": 0,
+        "fx": 0,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "pushed": 0,
+        "charge": 0,
+        "chaser": -1,
+        "mirror": 0,
+        "lit": false,
+        "hatch": false,
+        "light": 0,
+        "throwX": 0,
+        "throwY": 0,
+        "projectile": "",
+        "safe": [
+          2,
+          0
+        ],
+        "checkpoint": [
+          2,
+          0
+        ],
+        "fall": 0,
+        "awning": false,
+        "race": 0,
+        "echo": 0,
+        "ladder": 0,
+        "stun": 0,
+        "hold": 0,
+        "stars": 0,
+        "awarded": 0,
+        "spent": 0,
+        "origin": {
+          "u": 0.16666666666666666,
+          "v": 0.7306854838709678
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "cuidado"
+      },
+      "state": {
+        "x": 5.351476851113847,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 8.12500000000018,
+        "a": 0.008333333333333333,
+        "room": 2,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 1,
+        "coins": 6,
+        "inv": -8.12500000000018,
+        "tip": "Cruza la poza. El farol está al otro lado.",
+        "msg": "Sin regreso · Sigue a la derecha",
+        "ttl": 1.2416666666666667,
+        "done": false,
+        "camera": 5,
+        "sky": "#719cab",
+        "ground": "#24617d",
+        "strike": -8.12500000000018,
+        "score": "Poza tranquila",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": false,
+        "origin": {
+          "u": 0.5334739858203663,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "",
+        "lastLabel": "sube"
+      },
+      "river": {
+        "raftSpeed": 4.379693325594052,
+        "poleTime": 0.6841666666666665,
+        "spin": 0,
+        "spins": 0,
+        "dockHits": 0,
+        "fruit": 0,
+        "delivered": 0,
+        "gapFalls": 0,
+        "leaves": [
+          {
+            "x": 2.2236955902993185,
+            "y": 0.04394449128355915,
+            "rising": true,
+            "under": true
+          },
+          {
+            "x": 5.294613753123556,
+            "y": 0.3828387526728195,
+            "rising": true,
+            "under": false
+          },
+          {
+            "x": 7.869092150379296,
+            "y": 0.7643450874223213,
+            "rising": true,
+            "under": false
+          }
+        ],
+        "leafPhase": 11.343333333333142,
+        "leafRide": -1,
+        "onLedge": false,
+        "swimming": false,
+        "wet": 0.49166666666666736,
+        "rockHits": 0,
+        "leafDrops": 0,
+        "current": 0,
+        "picked": [
+          0,
+          1,
+          2
+        ],
+        "combo": 3,
+        "ordered": 3,
+        "letterCoins": 6,
+        "dropChoice": 1,
+        "drop": 0,
+        "landed": true,
+        "treasure": false,
+        "fishHits": 0,
+        "fish": {
+          "x": 2.03,
+          "y": 0.12,
+          "rising": true,
+          "warning": false,
+          "active": false,
+          "from": 2.03,
+          "to": 4.28,
+          "part": 0,
+          "clock": 0.008333333333333333
+        },
+        "light": 1.05,
+        "wind": 0,
+        "screened": false,
+        "charge": 0,
+        "defenses": 0,
+        "lampHits": 0,
+        "weather": 4.366666666666673,
+        "rain": false,
+        "rainWarn": true,
+        "waterHeight": 0
+      },
+      "prompt": "Cruza la poza. El farol está al otro lado.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Rema hacia los juncos.",
+          "language": "es-ES",
+          "at": 1374
+        },
+        {
+          "text": "fruta",
+          "language": "es-ES",
+          "at": 1957.3999999985099
+        },
+        {
+          "text": "¡Llueve!",
+          "language": "es-ES",
+          "at": 3156.5
+        },
+        {
+          "text": "¡Pez!",
+          "language": "es-ES",
+          "at": 5144.5
+        },
+        {
+          "text": "¡Llueve!",
+          "language": "es-ES",
+          "at": 6205.099999997765
+        },
+        {
+          "text": "baja",
+          "language": "es-ES",
+          "at": 7243.599999997765
+        },
+        {
+          "text": "¡Pez!",
+          "language": "es-ES",
+          "at": 9423.099999997765
+        }
+      ],
+      "tones": [
+        {
+          "value": 454.99999999999994,
+          "time": 4.155272108843538,
+          "at": 5470.5
+        },
+        {
+          "value": 546,
+          "time": 4.996995464852608,
+          "at": 6306.29999999702
+        },
+        {
+          "value": 1204,
+          "time": 4.996995464852608,
+          "at": 6306.39999999851
+        },
+        {
+          "value": 644,
+          "time": 4.996995464852608,
+          "at": 6306.5
+        },
+        {
+          "value": 546,
+          "time": 5.005702947845805,
+          "at": 6322.5
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 5.1450226757369615,
+          "at": 6454.29999999702
+        },
+        {
+          "value": 728,
+          "time": 6.047698412698413,
+          "at": 7355
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 6.047698412698413,
+          "at": 7355.5
+        },
+        {
+          "value": 728,
+          "time": 6.047698412698413,
+          "at": 7355.5
+        },
+        {
+          "value": 546,
+          "time": 6.146383219954648,
+          "at": 7455.599999997765
+        },
+        {
+          "value": 1204,
+          "time": 6.146383219954648,
+          "at": 7455.699999999255
+        },
+        {
+          "value": 644,
+          "time": 6.146383219954648,
+          "at": 7455.699999999255
+        },
+        {
+          "value": 546,
+          "time": 6.155090702947846,
+          "at": 7472.29999999702
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 7.156451247165533,
+          "at": 8466.699999999255
+        },
+        {
+          "value": 728,
+          "time": 7.205793650793651,
+          "at": 8521.89999999851
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 7.205793650793651,
+          "at": 8522
+        },
+        {
+          "value": 728,
+          "time": 7.205793650793651,
+          "at": 8522
+        },
+        {
+          "value": 546,
+          "time": 7.675997732426304,
+          "at": 8988.39999999851
+        },
+        {
+          "value": 1204,
+          "time": 7.675997732426304,
+          "at": 8988.39999999851
+        },
+        {
+          "value": 840,
+          "time": 7.675997732426304,
+          "at": 8988.5
+        },
+        {
+          "value": 546,
+          "time": 7.696315192743764,
+          "at": 9004.89999999851
+        },
+        {
+          "value": 728,
+          "time": 8.755725623582766,
+          "at": 10064.599999997765
+        },
+        {
+          "value": 1484,
+          "time": 8.755725623582766,
+          "at": 10064.89999999851
+        },
+        {
+          "value": 728,
+          "time": 8.755725623582766,
+          "at": 10065
+        }
+      ],
+      "buffers": []
+    },
+    "one-way-pool-rejects-return": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 3,
+      "game": {
+        "engaged": true,
+        "ghost": 0,
+        "echoes": [],
+        "level": 28,
+        "city": false,
+        "trellis": false,
+        "sag": 0,
+        "tombs": false,
+        "abyss": false,
+        "mounts": false,
+        "prison": false,
+        "promise": false,
+        "pulses": 0,
+        "garden": true,
+        "loop": 0,
+        "letters": "",
+        "roofs": false,
+        "trial": false,
+        "inn": false,
+        "cavern": false,
+        "palace": false,
+        "stopper": false,
+        "maul": false,
+        "counter": 0,
+        "rails": [
+          0,
+          0
+        ],
+        "winch": 0,
+        "shock": 0,
+        "arbor": false,
+        "brace": false,
+        "fracture": {},
+        "burden": false,
+        "released": 0,
+        "peak": false,
+        "roots": false,
+        "hill": false,
+        "stroll": false,
+        "cart": 0,
+        "pair": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.008333333333333333,
+        "settled": null,
+        "work": false,
+        "travel": 0,
+        "depart": 0,
+        "fromY": 0,
+        "halt": 0,
+        "dug": false,
+        "bath": false,
+        "water": 0.1,
+        "dive": 0,
+        "stroke": 0,
+        "highExit": false,
+        "raftY": 0,
+        "forge": false,
+        "belt": 0,
+        "jam": false,
+        "valves": 0,
+        "frozen": false,
+        "twins": false,
+        "red": false,
+        "steady": false,
+        "wallTime": 0,
+        "vehicle": "",
+        "dust": false,
+        "clean": 0,
+        "drained": false,
+        "body": 1,
+        "wind": 0,
+        "court": false,
+        "locks": 0,
+        "helmet": false,
+        "returnLift": 0,
+        "bow": 0,
+        "freed": false,
+        "climb": false,
+        "boost": 0,
+        "boat": 0,
+        "wall": 0,
+        "aid": false,
+        "paint": [],
+        "lift": false,
+        "x": 2.0000361106931597,
+        "y": 0.1,
+        "vx": 0,
+        "v": 0,
+        "n": 0,
+        "phase": 0,
+        "clock": 0.008333333333333333,
+        "room": 0,
+        "index": 0,
+        "dir": 1,
+        "ground": true,
+        "buffer": 0,
+        "coyote": 0.1,
+        "jumps": 0,
+        "coins": 0,
+        "pickedCoins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "delay": 0,
+        "fx": 0,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "pushed": 0,
+        "charge": 0,
+        "chaser": -1,
+        "mirror": 0,
+        "lit": false,
+        "hatch": false,
+        "light": 0,
+        "throwX": 0,
+        "throwY": 0,
+        "projectile": "",
+        "safe": [
+          2,
+          0
+        ],
+        "checkpoint": [
+          2,
+          0
+        ],
+        "fall": 0,
+        "awning": false,
+        "race": 0,
+        "echo": 0,
+        "ladder": 0,
+        "stun": 0,
+        "hold": 0,
+        "stars": 0,
+        "awarded": 0,
+        "spent": 0,
+        "origin": {
+          "u": 0.16666666666666666,
+          "v": 0.7306854838709678
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "cuidado"
+      },
+      "state": {
+        "x": 4.63,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 9.041666666666794,
+        "a": 0.9249999999999992,
+        "room": 2,
+        "dir": -1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": -1,
+        "coins": 6,
+        "inv": -9.041666666666794,
+        "tip": "Cruza la poza. El farol está al otro lado.",
+        "msg": "Sin regreso · Sigue a la derecha",
+        "ttl": 0.3250000000000021,
+        "done": false,
+        "camera": 5,
+        "sky": "#719cab",
+        "ground": "#24617d",
+        "strike": -9.041666666666794,
+        "score": "Poza tranquila",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": false,
+        "origin": {
+          "u": 0.46476190476190476,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "",
+        "lastLabel": "sube"
+      },
+      "river": {
+        "raftSpeed": 4.379693325594052,
+        "poleTime": 0.6841666666666665,
+        "spin": 0,
+        "spins": 0,
+        "dockHits": 0,
+        "fruit": 0,
+        "delivered": 0,
+        "gapFalls": 0,
+        "leaves": [
+          {
+            "x": 2.2236955902993185,
+            "y": 0.04394449128355915,
+            "rising": true,
+            "under": true
+          },
+          {
+            "x": 5.294613753123556,
+            "y": 0.3828387526728195,
+            "rising": true,
+            "under": false
+          },
+          {
+            "x": 7.869092150379296,
+            "y": 0.7643450874223213,
+            "rising": true,
+            "under": false
+          }
+        ],
+        "leafPhase": 11.343333333333142,
+        "leafRide": -1,
+        "onLedge": false,
+        "swimming": false,
+        "wet": 0.49166666666666736,
+        "rockHits": 0,
+        "leafDrops": 0,
+        "current": 0,
+        "picked": [
+          0,
+          1,
+          2
+        ],
+        "combo": 3,
+        "ordered": 3,
+        "letterCoins": 6,
+        "dropChoice": 1,
+        "drop": 0,
+        "landed": true,
+        "treasure": false,
+        "fishHits": 0,
+        "fish": {
+          "x": 2.03,
+          "y": 0.12,
+          "rising": true,
+          "warning": true,
+          "active": false,
+          "from": 2.03,
+          "to": 4.28,
+          "part": 0,
+          "clock": 0.9249999999999992
+        },
+        "light": 1.05,
+        "wind": 0,
+        "screened": false,
+        "charge": 0,
+        "defenses": 0,
+        "lampHits": 0,
+        "weather": 4.366666666666673,
+        "rain": false,
+        "rainWarn": true,
+        "waterHeight": 0
+      },
+      "prompt": "Cruza la poza. El farol está al otro lado.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Rema hacia los juncos.",
+          "language": "es-ES",
+          "at": 1374
+        },
+        {
+          "text": "fruta",
+          "language": "es-ES",
+          "at": 1957.3999999985099
+        },
+        {
+          "text": "¡Llueve!",
+          "language": "es-ES",
+          "at": 3156.5
+        },
+        {
+          "text": "¡Pez!",
+          "language": "es-ES",
+          "at": 5144.5
+        },
+        {
+          "text": "¡Llueve!",
+          "language": "es-ES",
+          "at": 6205.099999997765
+        },
+        {
+          "text": "baja",
+          "language": "es-ES",
+          "at": 7243.599999997765
+        },
+        {
+          "text": "¡Pez!",
+          "language": "es-ES",
+          "at": 9423.099999997765
+        }
+      ],
+      "tones": [
+        {
+          "value": 454.99999999999994,
+          "time": 4.155272108843538,
+          "at": 5470.5
+        },
+        {
+          "value": 546,
+          "time": 4.996995464852608,
+          "at": 6306.29999999702
+        },
+        {
+          "value": 1204,
+          "time": 4.996995464852608,
+          "at": 6306.39999999851
+        },
+        {
+          "value": 644,
+          "time": 4.996995464852608,
+          "at": 6306.5
+        },
+        {
+          "value": 546,
+          "time": 5.005702947845805,
+          "at": 6322.5
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 5.1450226757369615,
+          "at": 6454.29999999702
+        },
+        {
+          "value": 728,
+          "time": 6.047698412698413,
+          "at": 7355
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 6.047698412698413,
+          "at": 7355.5
+        },
+        {
+          "value": 728,
+          "time": 6.047698412698413,
+          "at": 7355.5
+        },
+        {
+          "value": 546,
+          "time": 6.146383219954648,
+          "at": 7455.599999997765
+        },
+        {
+          "value": 1204,
+          "time": 6.146383219954648,
+          "at": 7455.699999999255
+        },
+        {
+          "value": 644,
+          "time": 6.146383219954648,
+          "at": 7455.699999999255
+        },
+        {
+          "value": 546,
+          "time": 6.155090702947846,
+          "at": 7472.29999999702
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 7.156451247165533,
+          "at": 8466.699999999255
+        },
+        {
+          "value": 728,
+          "time": 7.205793650793651,
+          "at": 8521.89999999851
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 7.205793650793651,
+          "at": 8522
+        },
+        {
+          "value": 728,
+          "time": 7.205793650793651,
+          "at": 8522
+        },
+        {
+          "value": 546,
+          "time": 7.675997732426304,
+          "at": 8988.39999999851
+        },
+        {
+          "value": 1204,
+          "time": 7.675997732426304,
+          "at": 8988.39999999851
+        },
+        {
+          "value": 840,
+          "time": 7.675997732426304,
+          "at": 8988.5
+        },
+        {
+          "value": 546,
+          "time": 7.696315192743764,
+          "at": 9004.89999999851
+        },
+        {
+          "value": 728,
+          "time": 8.755725623582766,
+          "at": 10064.599999997765
+        },
+        {
+          "value": 1484,
+          "time": 8.755725623582766,
+          "at": 10064.89999999851
+        },
+        {
+          "value": 728,
+          "time": 8.755725623582766,
+          "at": 10065
+        }
+      ],
+      "buffers": []
+    },
+    "unprotected-firefly-start": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 3,
+      "game": {
+        "engaged": true,
+        "ghost": 0,
+        "echoes": [],
+        "level": 28,
+        "city": false,
+        "trellis": false,
+        "sag": 0,
+        "tombs": false,
+        "abyss": false,
+        "mounts": false,
+        "prison": false,
+        "promise": false,
+        "pulses": 0,
+        "garden": true,
+        "loop": 0,
+        "letters": "",
+        "roofs": false,
+        "trial": false,
+        "inn": false,
+        "cavern": false,
+        "palace": false,
+        "stopper": false,
+        "maul": false,
+        "counter": 0,
+        "rails": [
+          0,
+          0
+        ],
+        "winch": 0,
+        "shock": 0,
+        "arbor": false,
+        "brace": false,
+        "fracture": {},
+        "burden": false,
+        "released": 0,
+        "peak": false,
+        "roots": false,
+        "hill": false,
+        "stroll": false,
+        "cart": 0,
+        "pair": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.008333333333333333,
+        "settled": null,
+        "work": false,
+        "travel": 0,
+        "depart": 0,
+        "fromY": 0,
+        "halt": 0,
+        "dug": false,
+        "bath": false,
+        "water": 0.1,
+        "dive": 0,
+        "stroke": 0,
+        "highExit": false,
+        "raftY": 0,
+        "forge": false,
+        "belt": 0,
+        "jam": false,
+        "valves": 0,
+        "frozen": false,
+        "twins": false,
+        "red": false,
+        "steady": false,
+        "wallTime": 0,
+        "vehicle": "",
+        "dust": false,
+        "clean": 0,
+        "drained": false,
+        "body": 1,
+        "wind": 0,
+        "court": false,
+        "locks": 0,
+        "helmet": false,
+        "returnLift": 0,
+        "bow": 0,
+        "freed": false,
+        "climb": false,
+        "boost": 0,
+        "boat": 0,
+        "wall": 0,
+        "aid": false,
+        "paint": [],
+        "lift": false,
+        "x": 2.0000361106931597,
+        "y": 0.1,
+        "vx": 0,
+        "v": 0,
+        "n": 0,
+        "phase": 0,
+        "clock": 0.008333333333333333,
+        "room": 0,
+        "index": 0,
+        "dir": 1,
+        "ground": true,
+        "buffer": 0,
+        "coyote": 0.1,
+        "jumps": 0,
+        "coins": 0,
+        "pickedCoins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "delay": 0,
+        "fx": 0,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "pushed": 0,
+        "charge": 0,
+        "chaser": -1,
+        "mirror": 0,
+        "lit": false,
+        "hatch": false,
+        "light": 0,
+        "throwX": 0,
+        "throwY": 0,
+        "projectile": "",
+        "safe": [
+          2,
+          0
+        ],
+        "checkpoint": [
+          2,
+          0
+        ],
+        "fall": 0,
+        "awning": false,
+        "race": 0,
+        "echo": 0,
+        "ladder": 0,
+        "stun": 0,
+        "hold": 0,
+        "stars": 0,
+        "awarded": 0,
+        "spent": 0,
+        "origin": {
+          "u": 0.16666666666666666,
+          "v": 0.7306854838709678
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "cuidado"
+      },
+      "state": {
+        "x": 1.07,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 10.22500000000006,
+        "a": 0,
+        "room": 3,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 1,
+        "coins": 6,
+        "inv": -10.22500000000006,
+        "tip": "Cruza la poza. El farol está al otro lado.",
+        "msg": "Sin regreso · Sigue a la derecha",
+        "ttl": -0.8583333333333308,
+        "done": false,
+        "camera": 5,
+        "sky": "#719cab",
+        "ground": "#24617d",
+        "strike": -10.22500000000006,
+        "score": "Poza tranquila",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": false,
+        "origin": {
+          "u": 0.12571428571428575,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "",
+        "lastLabel": "sube"
+      },
+      "river": {
+        "raftSpeed": 4.379693325594052,
+        "poleTime": 0.6841666666666665,
+        "spin": 0,
+        "spins": 0,
+        "dockHits": 0,
+        "fruit": 0,
+        "delivered": 0,
+        "gapFalls": 0,
+        "leaves": [
+          {
+            "x": 2.2236955902993185,
+            "y": 0.04394449128355915,
+            "rising": true,
+            "under": true
+          },
+          {
+            "x": 5.294613753123556,
+            "y": 0.3828387526728195,
+            "rising": true,
+            "under": false
+          },
+          {
+            "x": 7.869092150379296,
+            "y": 0.7643450874223213,
+            "rising": true,
+            "under": false
+          }
+        ],
+        "leafPhase": 11.343333333333142,
+        "leafRide": -1,
+        "onLedge": false,
+        "swimming": false,
+        "wet": 0.49166666666666736,
+        "rockHits": 0,
+        "leafDrops": 0,
+        "current": 0,
+        "picked": [
+          0,
+          1,
+          2
+        ],
+        "combo": 3,
+        "ordered": 3,
+        "letterCoins": 6,
+        "dropChoice": 1,
+        "drop": 0,
+        "landed": true,
+        "treasure": false,
+        "fishHits": 0,
+        "fish": {
+          "x": 9.21,
+          "y": 0.12,
+          "rising": true,
+          "warning": false,
+          "active": false,
+          "from": 9.21,
+          "to": 6.74,
+          "part": 0,
+          "clock": 0
+        },
+        "light": 0.85,
+        "wind": 0,
+        "screened": false,
+        "charge": 0,
+        "defenses": 0,
+        "lampHits": 0,
+        "weather": 4.366666666666673,
+        "rain": false,
+        "rainWarn": true,
+        "waterHeight": 0
+      },
+      "prompt": "Cruza la poza. El farol está al otro lado.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Rema hacia los juncos.",
+          "language": "es-ES",
+          "at": 1374
+        },
+        {
+          "text": "fruta",
+          "language": "es-ES",
+          "at": 1957.3999999985099
+        },
+        {
+          "text": "¡Llueve!",
+          "language": "es-ES",
+          "at": 3156.5
+        },
+        {
+          "text": "¡Pez!",
+          "language": "es-ES",
+          "at": 5144.5
+        },
+        {
+          "text": "¡Llueve!",
+          "language": "es-ES",
+          "at": 6205.099999997765
+        },
+        {
+          "text": "baja",
+          "language": "es-ES",
+          "at": 7243.599999997765
+        },
+        {
+          "text": "¡Pez!",
+          "language": "es-ES",
+          "at": 9423.099999997765
+        }
+      ],
+      "tones": [
+        {
+          "value": 454.99999999999994,
+          "time": 4.155272108843538,
+          "at": 5470.5
+        },
+        {
+          "value": 546,
+          "time": 4.996995464852608,
+          "at": 6306.29999999702
+        },
+        {
+          "value": 1204,
+          "time": 4.996995464852608,
+          "at": 6306.39999999851
+        },
+        {
+          "value": 644,
+          "time": 4.996995464852608,
+          "at": 6306.5
+        },
+        {
+          "value": 546,
+          "time": 5.005702947845805,
+          "at": 6322.5
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 5.1450226757369615,
+          "at": 6454.29999999702
+        },
+        {
+          "value": 728,
+          "time": 6.047698412698413,
+          "at": 7355
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 6.047698412698413,
+          "at": 7355.5
+        },
+        {
+          "value": 728,
+          "time": 6.047698412698413,
+          "at": 7355.5
+        },
+        {
+          "value": 546,
+          "time": 6.146383219954648,
+          "at": 7455.599999997765
+        },
+        {
+          "value": 1204,
+          "time": 6.146383219954648,
+          "at": 7455.699999999255
+        },
+        {
+          "value": 644,
+          "time": 6.146383219954648,
+          "at": 7455.699999999255
+        },
+        {
+          "value": 546,
+          "time": 6.155090702947846,
+          "at": 7472.29999999702
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 7.156451247165533,
+          "at": 8466.699999999255
+        },
+        {
+          "value": 728,
+          "time": 7.205793650793651,
+          "at": 8521.89999999851
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 7.205793650793651,
+          "at": 8522
+        },
+        {
+          "value": 728,
+          "time": 7.205793650793651,
+          "at": 8522
+        },
+        {
+          "value": 546,
+          "time": 7.675997732426304,
+          "at": 8988.39999999851
+        },
+        {
+          "value": 1204,
+          "time": 7.675997732426304,
+          "at": 8988.39999999851
+        },
+        {
+          "value": 840,
+          "time": 7.675997732426304,
+          "at": 8988.5
+        },
+        {
+          "value": 546,
+          "time": 7.696315192743764,
+          "at": 9004.89999999851
+        },
+        {
+          "value": 728,
+          "time": 8.755725623582766,
+          "at": 10064.599999997765
+        },
+        {
+          "value": 1484,
+          "time": 8.755725623582766,
+          "at": 10064.89999999851
+        },
+        {
+          "value": 728,
+          "time": 8.755725623582766,
+          "at": 10065
+        }
+      ],
+      "buffers": []
+    },
+    "last-frame": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 3,
+      "game": {
+        "engaged": true,
+        "ghost": 0,
+        "echoes": [],
+        "level": 28,
+        "city": false,
+        "trellis": false,
+        "sag": 0,
+        "tombs": false,
+        "abyss": false,
+        "mounts": false,
+        "prison": false,
+        "promise": false,
+        "pulses": 0,
+        "garden": true,
+        "loop": 0,
+        "letters": "",
+        "roofs": false,
+        "trial": false,
+        "inn": false,
+        "cavern": false,
+        "palace": false,
+        "stopper": false,
+        "maul": false,
+        "counter": 0,
+        "rails": [
+          0,
+          0
+        ],
+        "winch": 0,
+        "shock": 0,
+        "arbor": false,
+        "brace": false,
+        "fracture": {},
+        "burden": false,
+        "released": 0,
+        "peak": false,
+        "roots": false,
+        "hill": false,
+        "stroll": false,
+        "cart": 0,
+        "pair": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.008333333333333333,
+        "settled": null,
+        "work": false,
+        "travel": 0,
+        "depart": 0,
+        "fromY": 0,
+        "halt": 0,
+        "dug": false,
+        "bath": false,
+        "water": 0.1,
+        "dive": 0,
+        "stroke": 0,
+        "highExit": false,
+        "raftY": 0,
+        "forge": false,
+        "belt": 0,
+        "jam": false,
+        "valves": 0,
+        "frozen": false,
+        "twins": false,
+        "red": false,
+        "steady": false,
+        "wallTime": 0,
+        "vehicle": "",
+        "dust": false,
+        "clean": 0,
+        "drained": false,
+        "body": 1,
+        "wind": 0,
+        "court": false,
+        "locks": 0,
+        "helmet": false,
+        "returnLift": 0,
+        "bow": 0,
+        "freed": false,
+        "climb": false,
+        "boost": 0,
+        "boat": 0,
+        "wall": 0,
+        "aid": false,
+        "paint": [],
+        "lift": false,
+        "x": 2.0000361106931597,
+        "y": 0.1,
+        "vx": 0,
+        "v": 0,
+        "n": 0,
+        "phase": 0,
+        "clock": 0.008333333333333333,
+        "room": 0,
+        "index": 0,
+        "dir": 1,
+        "ground": true,
+        "buffer": 0,
+        "coyote": 0.1,
+        "jumps": 0,
+        "coins": 0,
+        "pickedCoins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "delay": 0,
+        "fx": 0,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "pushed": 0,
+        "charge": 0,
+        "chaser": -1,
+        "mirror": 0,
+        "lit": false,
+        "hatch": false,
+        "light": 0,
+        "throwX": 0,
+        "throwY": 0,
+        "projectile": "",
+        "safe": [
+          2,
+          0
+        ],
+        "checkpoint": [
+          2,
+          0
+        ],
+        "fall": 0,
+        "awning": false,
+        "race": 0,
+        "echo": 0,
+        "ladder": 0,
+        "stun": 0,
+        "hold": 0,
+        "stars": 0,
+        "awarded": 0,
+        "spent": 0,
+        "origin": {
+          "u": 0.16666666666666666,
+          "v": 0.7306854838709678
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "cuidado"
+      },
+      "state": {
+        "x": 1.07,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 27.64999999999907,
+        "a": 17.424999999999653,
+        "room": 3,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 6,
+        "inv": -27.64999999999907,
+        "tip": "Cúbrela del viento. Guía la luciérnaga entre los juncos.",
+        "msg": "Sin regreso · Sigue a la derecha",
+        "ttl": -18.283333333332934,
+        "done": false,
+        "camera": 5,
+        "sky": "#719cab",
+        "ground": "#24617d",
+        "strike": -27.64999999999907,
+        "score": "← Viento · Protegida",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": false,
+        "origin": {
+          "u": 0.12571428571428575,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "",
+        "lastLabel": "sube"
+      },
+      "river": {
+        "raftSpeed": 4.379693325594052,
+        "poleTime": 0.6841666666666665,
+        "spin": 0,
+        "spins": 0,
+        "dockHits": 0,
+        "fruit": 0,
+        "delivered": 0,
+        "gapFalls": 0,
+        "leaves": [
+          {
+            "x": 2.2236955902993185,
+            "y": 0.04394449128355915,
+            "rising": true,
+            "under": true
+          },
+          {
+            "x": 5.294613753123556,
+            "y": 0.3828387526728195,
+            "rising": true,
+            "under": false
+          },
+          {
+            "x": 7.869092150379296,
+            "y": 0.7643450874223213,
+            "rising": true,
+            "under": false
+          }
+        ],
+        "leafPhase": 11.343333333333142,
+        "leafRide": -1,
+        "onLedge": false,
+        "swimming": false,
+        "wet": 0.49166666666666736,
+        "rockHits": 0,
+        "leafDrops": 0,
+        "current": 0,
+        "picked": [
+          0,
+          1,
+          2
+        ],
+        "combo": 3,
+        "ordered": 3,
+        "letterCoins": 6,
+        "dropChoice": 1,
+        "drop": 0,
+        "landed": true,
+        "treasure": false,
+        "fishHits": 0,
+        "fish": {
+          "x": 9.21,
+          "y": 0.12,
+          "rising": true,
+          "warning": false,
+          "active": false,
+          "from": 9.21,
+          "to": 6.74,
+          "part": 0,
+          "clock": 0.07499999999965157
+        },
+        "light": 1.0653574690717917,
+        "wind": -0.8412905405274591,
+        "screened": true,
+        "charge": 0,
+        "defenses": 0,
+        "lampHits": 0,
+        "weather": 4.366666666666673,
+        "rain": false,
+        "rainWarn": true,
+        "waterHeight": 0
+      },
+      "prompt": "Cúbrela del viento.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Rema hacia los juncos.",
+          "language": "es-ES",
+          "at": 1374
+        },
+        {
+          "text": "fruta",
+          "language": "es-ES",
+          "at": 1957.3999999985099
+        },
+        {
+          "text": "¡Llueve!",
+          "language": "es-ES",
+          "at": 3156.5
+        },
+        {
+          "text": "¡Pez!",
+          "language": "es-ES",
+          "at": 5144.5
+        },
+        {
+          "text": "¡Llueve!",
+          "language": "es-ES",
+          "at": 6205.099999997765
+        },
+        {
+          "text": "baja",
+          "language": "es-ES",
+          "at": 7243.599999997765
+        },
+        {
+          "text": "¡Pez!",
+          "language": "es-ES",
+          "at": 9423.099999997765
+        }
+      ],
+      "tones": [
+        {
+          "value": 454.99999999999994,
+          "time": 4.155272108843538,
+          "at": 5470.5
+        },
+        {
+          "value": 546,
+          "time": 4.996995464852608,
+          "at": 6306.29999999702
+        },
+        {
+          "value": 1204,
+          "time": 4.996995464852608,
+          "at": 6306.39999999851
+        },
+        {
+          "value": 644,
+          "time": 4.996995464852608,
+          "at": 6306.5
+        },
+        {
+          "value": 546,
+          "time": 5.005702947845805,
+          "at": 6322.5
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 5.1450226757369615,
+          "at": 6454.29999999702
+        },
+        {
+          "value": 728,
+          "time": 6.047698412698413,
+          "at": 7355
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 6.047698412698413,
+          "at": 7355.5
+        },
+        {
+          "value": 728,
+          "time": 6.047698412698413,
+          "at": 7355.5
+        },
+        {
+          "value": 546,
+          "time": 6.146383219954648,
+          "at": 7455.599999997765
+        },
+        {
+          "value": 1204,
+          "time": 6.146383219954648,
+          "at": 7455.699999999255
+        },
+        {
+          "value": 644,
+          "time": 6.146383219954648,
+          "at": 7455.699999999255
+        },
+        {
+          "value": 546,
+          "time": 6.155090702947846,
+          "at": 7472.29999999702
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 7.156451247165533,
+          "at": 8466.699999999255
+        },
+        {
+          "value": 728,
+          "time": 7.205793650793651,
+          "at": 8521.89999999851
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 7.205793650793651,
+          "at": 8522
+        },
+        {
+          "value": 728,
+          "time": 7.205793650793651,
+          "at": 8522
+        },
+        {
+          "value": 546,
+          "time": 7.675997732426304,
+          "at": 8988.39999999851
+        },
+        {
+          "value": 1204,
+          "time": 7.675997732426304,
+          "at": 8988.39999999851
+        },
+        {
+          "value": 840,
+          "time": 7.675997732426304,
+          "at": 8988.5
+        },
+        {
+          "value": 546,
+          "time": 7.696315192743764,
+          "at": 9004.89999999851
+        },
+        {
+          "value": 728,
+          "time": 8.755725623582766,
+          "at": 10064.599999997765
+        },
+        {
+          "value": 1484,
+          "time": 8.755725623582766,
+          "at": 10064.89999999851
+        },
+        {
+          "value": 728,
+          "time": 8.755725623582766,
+          "at": 10065
+        }
+      ],
+      "buffers": []
+    }
+  },
+  "errors": []
+}

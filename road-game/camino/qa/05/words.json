@@ -1,0 +1,582 @@
+[
+  {
+    "word": "el mapa",
+    "prompt": "Despliega el mapa y entrégaselo a la paloma.",
+    "correction": "El libro cuenta historias. Busca el mapa de los caminos.",
+    "actions": [
+      {
+        "art": "map",
+        "move": "press",
+        "recovery": "el mapa · ← Izquierda"
+      },
+      {
+        "art": "dove",
+        "move": "deliver",
+        "recovery": "el mapa · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "book"
+    ]
+  },
+  {
+    "word": "el viento",
+    "prompt": "Salta donde ondean las cintas. Deja que el viento te lleve al balcón.",
+    "correction": "Las cintas quietas indican que no sopla el viento.",
+    "actions": [
+      {
+        "art": "gust",
+        "move": "jump",
+        "recovery": "el viento · Derecha →"
+      },
+      {
+        "art": "balcony",
+        "move": "jump",
+        "recovery": "el viento · Derecha →"
+      },
+      {
+        "art": "flag",
+        "move": "touch",
+        "recovery": "el viento · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "ice"
+    ]
+  },
+  {
+    "word": "el escudo",
+    "prompt": "Toma el escudo y protege a la oveja de las espinas.",
+    "correction": "El sombrero no cubre las espinas.",
+    "actions": [
+      {
+        "art": "crest",
+        "move": "touch",
+        "recovery": "el escudo · ← Izquierda"
+      },
+      {
+        "art": "thorn",
+        "move": "shield",
+        "recovery": "el escudo · ← Izquierda"
+      },
+      {
+        "art": "sheep",
+        "move": "touch",
+        "recovery": "el escudo · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "hat"
+    ]
+  },
+  {
+    "word": "el pastor",
+    "prompt": "Imita los saltos del pastor para reunir el rebaño.",
+    "correction": "Salta junto al pastor y su cayado.",
+    "actions": [
+      {
+        "art": "shepherd",
+        "move": "jump",
+        "recovery": "el pastor · Derecha →"
+      },
+      {
+        "art": "sheep",
+        "move": "jump",
+        "recovery": "el pastor · ← Izquierda"
+      },
+      {
+        "art": "pen",
+        "move": "door",
+        "recovery": "el pastor · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "king"
+    ]
+  },
+  {
+    "word": "muchas gracias",
+    "prompt": "Di «muchas gracias» al jardinero. Pisa la segunda placa antes de que suelte la suya.",
+    "correction": "Saluda bajando la cabeza y corre hasta la otra placa.",
+    "actions": [
+      {
+        "art": "wave",
+        "move": "press",
+        "recovery": "muchas gracias · ← Izquierda"
+      },
+      {
+        "art": "pad",
+        "move": "dash",
+        "recovery": "muchas gracias · Derecha →"
+      }
+    ],
+    "alternatives": []
+  },
+  {
+    "word": "la lámpara",
+    "prompt": "Enciende la lámpara para ver los escalones y salta al mirador.",
+    "correction": "El sol ya se ha puesto. Busca la lámpara.",
+    "actions": [
+      {
+        "art": "darkLamp",
+        "move": "press",
+        "recovery": "la lámpara · ← Izquierda"
+      },
+      {
+        "art": "steps",
+        "move": "jump",
+        "recovery": "la lámpara · ← Izquierda"
+      },
+      {
+        "art": "flag",
+        "move": "touch",
+        "recovery": "la lámpara · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "sunset"
+    ]
+  },
+  {
+    "word": "el violín",
+    "prompt": "Entra por el violín y salta para tocar la nota alta. Arriesgas una vida.",
+    "correction": "Busca el violín a la derecha.",
+    "actions": [
+      {
+        "art": "violin",
+        "move": "door",
+        "recovery": "el violín · Derecha →"
+      },
+      {
+        "art": "note",
+        "move": "jump",
+        "recovery": "el violín · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "drum",
+      "bell"
+    ]
+  },
+  {
+    "word": "la nube",
+    "prompt": "Sube a la nube blanca y abre la capa para flotar entre las nubes.",
+    "correction": "La nube gris trae lluvia. Salta sobre la blanca.",
+    "actions": [
+      {
+        "art": "cloud",
+        "move": "jump",
+        "recovery": "la nube · ← Izquierda"
+      },
+      {
+        "art": "cloud",
+        "move": "jump",
+        "recovery": "la nube · ← Izquierda"
+      },
+      {
+        "art": "cloud",
+        "move": "jump",
+        "recovery": "la nube · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "storm"
+    ]
+  },
+  {
+    "word": "el vestido",
+    "prompt": "Saca el vestido del tendedero y llévalo a la costurera antes de que llueva.",
+    "correction": "La bufanda se queda en la cuerda.",
+    "actions": [
+      {
+        "art": "dress",
+        "move": "jump",
+        "recovery": "el vestido · Derecha →"
+      },
+      {
+        "art": "storm",
+        "move": "deliver",
+        "recovery": "el vestido · ← Izquierda"
+      },
+      {
+        "art": "neighbor",
+        "move": "deliver",
+        "recovery": "el vestido · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "scarf"
+    ]
+  },
+  {
+    "word": "la araña",
+    "prompt": "Despierta a la araña y escapa saltando las telarañas.",
+    "correction": "Te atrapó la red. Salta las dos telarañas.",
+    "actions": [
+      {
+        "art": "spider",
+        "move": "touch",
+        "recovery": "la araña · ← Izquierda"
+      },
+      {
+        "art": "web",
+        "move": "jump",
+        "recovery": "la araña · ← Izquierda"
+      },
+      {
+        "art": "web",
+        "move": "jump",
+        "recovery": "la araña · Derecha →"
+      }
+    ],
+    "alternatives": []
+  },
+  {
+    "word": "disculpe",
+    "prompt": "Di «disculpe», inclínate y deja pasar al viajero por la derecha.",
+    "correction": "Inclínate con ↓ y pasa por la izquierda.",
+    "actions": [
+      {
+        "art": "neighbor",
+        "move": "press",
+        "recovery": "disculpe · Derecha →"
+      },
+      {
+        "art": "tunnel",
+        "move": "duck",
+        "recovery": "disculpe · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "bag"
+    ]
+  },
+  {
+    "word": "madre",
+    "prompt": "Busca a la madre y guía a su hijo hasta ella por las dos placas.",
+    "correction": "El pastor busca sus ovejas. Reúne a la familia.",
+    "actions": [
+      {
+        "art": "child",
+        "move": "touch",
+        "recovery": "madre · ← Izquierda"
+      },
+      {
+        "art": "pad",
+        "move": "press",
+        "recovery": "madre · ← Izquierda"
+      },
+      {
+        "art": "mother",
+        "move": "dash",
+        "recovery": "madre · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "shepherd"
+    ]
+  },
+  {
+    "word": "el polvo",
+    "prompt": "Recoge la escoba. Barre el polvo hacia la salida con dos golpes hacia abajo.",
+    "correction": "La pluma levanta más polvo. Usa la escoba.",
+    "actions": [
+      {
+        "art": "broom",
+        "move": "touch",
+        "recovery": "el polvo · Derecha →"
+      },
+      {
+        "art": "dust",
+        "move": "press",
+        "recovery": "el polvo · ← Izquierda"
+      },
+      {
+        "art": "dust",
+        "move": "press",
+        "recovery": "el polvo · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "feather"
+    ]
+  },
+  {
+    "word": "la venda",
+    "prompt": "Recoge la venda y mantén ↓ junto al viajero herido.",
+    "correction": "El papel se rompe. Busca una venda enrollada.",
+    "actions": [
+      {
+        "art": "bandage",
+        "move": "touch",
+        "recovery": "la venda · ← Izquierda"
+      },
+      {
+        "art": "injured",
+        "move": "heal",
+        "recovery": "la venda · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "paper"
+    ]
+  },
+  {
+    "word": "la máscara",
+    "prompt": "Ponte la máscara para pasar por la nube de polvo.",
+    "correction": "La corona no cubre la nariz.",
+    "actions": [
+      {
+        "art": "mask",
+        "move": "touch",
+        "recovery": "la máscara · Derecha →"
+      },
+      {
+        "art": "dust",
+        "move": "shield",
+        "recovery": "la máscara · ← Izquierda"
+      },
+      {
+        "art": "tunnel",
+        "move": "duck",
+        "recovery": "la máscara · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "crown"
+    ]
+  },
+  {
+    "word": "el tambor",
+    "prompt": "Golpea el tambor desde arriba para abrir las dos hojas del portón.",
+    "correction": "Salta y cae con ↓ sobre cada tambor.",
+    "actions": [
+      {
+        "art": "drum",
+        "move": "slam",
+        "recovery": "el tambor · ← Izquierda"
+      },
+      {
+        "art": "drum",
+        "move": "slam",
+        "recovery": "el tambor · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "violin"
+    ]
+  },
+  {
+    "word": "el girasol",
+    "prompt": "Planta el girasol y rebota en las flores que miran al sol.",
+    "correction": "La rosa tiene espinas. Busca pétalos amarillos.",
+    "actions": [
+      {
+        "art": "sunflower",
+        "move": "press",
+        "recovery": "el girasol · Derecha →"
+      },
+      {
+        "art": "sunflower",
+        "move": "jump",
+        "recovery": "el girasol · ← Izquierda"
+      },
+      {
+        "art": "sunflower",
+        "move": "jump",
+        "recovery": "el girasol · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "flower"
+    ]
+  },
+  {
+    "word": "la abeja",
+    "prompt": "Sigue a la abeja entre los muros y salta al panal antes de que vuelva.",
+    "correction": "Evita la araña. El panal está en lo alto.",
+    "actions": [
+      {
+        "art": "bee",
+        "move": "touch",
+        "recovery": "la abeja · ← Izquierda"
+      },
+      {
+        "art": "honey",
+        "move": "jump",
+        "recovery": "la abeja · Derecha →"
+      },
+      {
+        "art": "nest",
+        "move": "deliver",
+        "recovery": "la abeja · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "spider"
+    ]
+  },
+  {
+    "word": "comida",
+    "prompt": "Come la comida del plato y atraviesa las cajas del huerto.",
+    "correction": "La olla está vacía. Busca el plato lleno.",
+    "actions": [
+      {
+        "art": "meal",
+        "move": "touch",
+        "recovery": "comida · Derecha →"
+      },
+      {
+        "art": "crate",
+        "move": "smash",
+        "recovery": "comida · ← Izquierda"
+      },
+      {
+        "art": "crate",
+        "move": "smash",
+        "recovery": "comida · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "pot"
+    ]
+  },
+  {
+    "word": "hijo",
+    "prompt": "Encuentra al hijo perdido y salta con él para llamar a su madre.",
+    "correction": "El niño te espera junto al seto.",
+    "actions": [
+      {
+        "art": "child",
+        "move": "touch",
+        "recovery": "hijo · ← Izquierda"
+      },
+      {
+        "art": "bell",
+        "move": "jump",
+        "recovery": "hijo · ← Izquierda"
+      },
+      {
+        "art": "mother",
+        "move": "deliver",
+        "recovery": "hijo · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "king"
+    ]
+  },
+  {
+    "word": "Dios",
+    "prompt": "Entra en la capilla para dar gracias a Dios. Arrodíllate ante la luz.",
+    "correction": "Sigue la campana de la capilla.",
+    "actions": [
+      {
+        "art": "chapel",
+        "move": "door",
+        "recovery": "Dios · Derecha →"
+      },
+      {
+        "art": "star",
+        "move": "press",
+        "recovery": "Dios · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "castle"
+    ]
+  },
+  {
+    "word": "cielo",
+    "prompt": "Eleva la cometa hacia el cielo. Planea sobre las dos estrellas.",
+    "correction": "El pozo baja a la tierra. Busca la cometa.",
+    "actions": [
+      {
+        "art": "kite",
+        "move": "jump",
+        "recovery": "cielo · ← Izquierda"
+      },
+      {
+        "art": "star",
+        "move": "jump",
+        "recovery": "cielo · ← Izquierda"
+      },
+      {
+        "art": "star",
+        "move": "jump",
+        "recovery": "cielo · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "well"
+    ]
+  },
+  {
+    "word": "película",
+    "prompt": "Recoge el rollo de película y guía la luciérnaga hasta el proyector.",
+    "correction": "El libro no cabe en el proyector.",
+    "actions": [
+      {
+        "art": "film",
+        "move": "touch",
+        "recovery": "película · Derecha →"
+      },
+      {
+        "art": "firefly",
+        "move": "deliver",
+        "recovery": "película · ← Izquierda"
+      },
+      {
+        "art": "projector",
+        "move": "deliver",
+        "recovery": "película · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "book"
+    ]
+  },
+  {
+    "word": "tinieblas",
+    "prompt": "Disipa las tinieblas encendiendo las tres antorchas de la escalera.",
+    "correction": "La sombra vuelve. Baja la mano con ↓ para prender el fuego.",
+    "actions": [
+      {
+        "art": "darkLamp",
+        "move": "press",
+        "recovery": "tinieblas · ← Izquierda"
+      },
+      {
+        "art": "darkLamp",
+        "move": "press",
+        "recovery": "tinieblas · Derecha →"
+      },
+      {
+        "art": "darkLamp",
+        "move": "press",
+        "recovery": "tinieblas · ← Izquierda"
+      }
+    ],
+    "alternatives": []
+  },
+  {
+    "word": "llave",
+    "prompt": "Toma la llave de flecha y salta a la cerradura alta de la Puerta Estrecha.",
+    "correction": "La llave cuadrada no gira en esta puerta.",
+    "actions": [
+      {
+        "art": "arrowKey",
+        "move": "touch",
+        "recovery": "llave · Derecha →"
+      },
+      {
+        "art": "lock",
+        "move": "jump",
+        "recovery": "llave · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "squareKey"
+    ]
+  }
+]

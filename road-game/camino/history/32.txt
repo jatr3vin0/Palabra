@@ -1,0 +1,10 @@
+P|Proximity only drove the sheep away. Added separate ven and ve call stations.
+P|The counter lacked a signed target and loose sheep could not escape. Four now locks the pen and incomplete counts can fall.
+P|Marked ice and added a scarce braking patch.
+P|The bell repelled the wolf without scattering sheep. It now displaces the flock.
+P|The rescue required parking the flock but allowed whistles while carrying. Calls are now disabled with the lamb.
+P|Both levers now toggle and a closed unsealed pen can lose a sheep.
+P|The growing ball lacked opposing force. Nearby sheep now resist and a large ball prevents escapes.
+C|Aquí and allá switch the dog between near and far positions.
+P|The avalanche tested only the runner. The flock now runs ahead and must reach shelter too.
+P|A weak tint never changed wolf behavior. Dusk now accelerates the wolf and adds a lantern and glowing sheep.

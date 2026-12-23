@@ -1,0 +1,1044 @@
+{
+  "seen": [
+    {
+      "key": "01-0",
+      "word": "vamos",
+      "art": "child",
+      "voice": "★ +6 · vamos · 1/25 Derecha → · Vamos. Guía al niño · Acción\nlet's go / we go",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Vamos. Guía al niño"
+        ]
+      ]
+    },
+    {
+      "key": "01-1",
+      "word": "vamos",
+      "art": "chain",
+      "voice": "★ +6 · vamos · 1/25 Derecha → · Sube por la cadena · Acción\nlet's go / we go",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Vamos. Guía al niño"
+        ]
+      ]
+    },
+    {
+      "key": "01-2",
+      "word": "vamos",
+      "art": "flag",
+      "voice": "★ +6 · vamos · 1/25 Derecha → · Llévalo a la bandera · Acción\nlet's go / we go",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Vamos. Guía al niño"
+        ]
+      ]
+    },
+    {
+      "key": "02-0",
+      "word": "calle",
+      "art": "house",
+      "voice": "calle · 2/25 Derecha → · Baja · Entra en la calle",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Entra en la calle"
+        ]
+      ]
+    },
+    {
+      "key": "02-1",
+      "word": "calle",
+      "art": "door",
+      "voice": "calle · 2/25 Derecha → · Baja · Abre la puerta · Acción",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Entra en la calle"
+        ]
+      ]
+    },
+    {
+      "key": "03-0",
+      "word": "delante",
+      "art": "wagon",
+      "voice": "delante · 3/25 Derecha → · Ponte delante de la carreta",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Ponte delante de la carreta"
+        ]
+      ]
+    },
+    {
+      "key": "03-1",
+      "word": "delante",
+      "art": "sign",
+      "voice": "delante · 3/25 Derecha → · Espera en el letrero",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Ponte delante de la carreta"
+        ]
+      ]
+    },
+    {
+      "key": "03-2",
+      "word": "delante",
+      "art": "chair",
+      "voice": "delante · 3/25 Derecha → · Sube · Salta al banco",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Ponte delante de la carreta"
+        ]
+      ]
+    },
+    {
+      "key": "04-0",
+      "word": "bebo",
+      "art": "jug",
+      "voice": "bebo · 4/25 Derecha → · Baja · Bebo agua. Toma el vaso · Acción",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Bebo agua. Toma el vaso"
+        ]
+      ]
+    },
+    {
+      "key": "04-1",
+      "word": "bebo",
+      "art": "fountain",
+      "voice": "bebo · 4/25 Derecha → · Sube · Llena el vaso · Acción",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Bebo agua. Toma el vaso"
+        ]
+      ]
+    },
+    {
+      "key": "04-2",
+      "word": "bebo",
+      "art": "pine",
+      "voice": "bebo · 4/25 Derecha → · Sube · Bebe bajo el pino · Acción",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Bebo agua. Toma el vaso"
+        ]
+      ]
+    },
+    {
+      "key": "05-0",
+      "word": "joven",
+      "art": "wave",
+      "voice": "joven · 5/25 Derecha → · Imita al joven con dos saltos",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Imita al joven con dos saltos"
+        ]
+      ]
+    },
+    {
+      "key": "05-1",
+      "word": "joven",
+      "art": "branch",
+      "voice": "joven · 5/25 Derecha → · Baja · Cruza la rama",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Imita al joven con dos saltos"
+        ]
+      ]
+    },
+    {
+      "key": "06-0",
+      "word": "dentro",
+      "art": "seed",
+      "voice": "★ +6 · dentro · 6/25 Derecha → · Entra dentro. Toma la semilla · Acción",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Entra dentro. Toma la semilla"
+        ]
+      ]
+    },
+    {
+      "key": "06-1",
+      "word": "dentro",
+      "art": "burrow",
+      "voice": "★ +6 · dentro · 6/25 Derecha → · Cruza la madriguera · Acción",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Entra dentro. Toma la semilla"
+        ]
+      ]
+    },
+    {
+      "key": "06-2",
+      "word": "dentro",
+      "art": "acorn",
+      "voice": "★ +6 · dentro · 6/25 ← Izquierda · Recoge la bellota · Acción",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Entra dentro. Toma la semilla"
+        ]
+      ]
+    },
+    {
+      "key": "07-0",
+      "word": "junto a",
+      "art": "burrow",
+      "voice": "junto a · 7/25 Derecha → · Deja la cesta junto a la silla. Cruza · Acción",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Deja la cesta junto a la silla. Cruza"
+        ]
+      ]
+    },
+    {
+      "key": "07-1",
+      "word": "junto a",
+      "art": "basket",
+      "voice": "junto a · 7/25 Derecha → · Sube · Toma la cesta · Acción",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Deja la cesta junto a la silla. Cruza"
+        ]
+      ]
+    },
+    {
+      "key": "07-2",
+      "word": "junto a",
+      "art": "chair",
+      "voice": "junto a · 7/25 Derecha → · Déjala junto a la silla · Acción",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Deja la cesta junto a la silla. Cruza"
+        ]
+      ]
+    },
+    {
+      "key": "07-3",
+      "word": "junto a",
+      "art": "linen",
+      "voice": "junto a · 7/25 ← Izquierda · Baja · Recoge la manta · Acción",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Deja la cesta junto a la silla. Cruza"
+        ]
+      ]
+    },
+    {
+      "key": "07-4",
+      "word": "junto a",
+      "art": "door",
+      "voice": "junto a · 7/25 Derecha → · Entrégala en la puerta · Acción",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Deja la cesta junto a la silla. Cruza"
+        ]
+      ]
+    },
+    {
+      "key": "08-0",
+      "word": "hacer",
+      "art": "branch",
+      "voice": "hacer · 8/25 Derecha → · Sube · Para hacer un nido toma una rama · Acción",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Para hacer un nido toma una rama"
+        ]
+      ]
+    },
+    {
+      "key": "08-1",
+      "word": "hacer",
+      "art": "branch",
+      "voice": "hacer · 8/25 Derecha → · Toma la otra rama · Acción",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Para hacer un nido toma una rama"
+        ]
+      ]
+    },
+    {
+      "key": "08-2",
+      "word": "hacer",
+      "art": "nest",
+      "voice": "hacer · 8/25 Derecha → · Sube · Completa el nido · Acción",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Para hacer un nido toma una rama"
+        ]
+      ]
+    },
+    {
+      "key": "09-0",
+      "word": "ahora",
+      "art": "clock",
+      "voice": "ahora · 9/25 Derecha → · Toca ahora el reloj · Acción",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Toca ahora el reloj"
+        ]
+      ]
+    },
+    {
+      "key": "09-1",
+      "word": "ahora",
+      "art": "mask",
+      "voice": "ahora · 9/25 Derecha → · Baja · Ponte la máscara · Acción",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Toca ahora el reloj"
+        ]
+      ]
+    },
+    {
+      "key": "09-2",
+      "word": "ahora",
+      "art": "guard",
+      "voice": "ahora · 9/25 Derecha → · Pasa sin ruido · 9 s",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Toca ahora el reloj"
+        ]
+      ]
+    },
+    {
+      "key": "10-0",
+      "word": "toca",
+      "art": "bell",
+      "voice": "toca · 10/25 Derecha → · Baja · Toca la campana de un salto",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Toca la campana de un salto"
+        ]
+      ]
+    },
+    {
+      "key": "10-1",
+      "word": "toca",
+      "art": "note",
+      "voice": "toca · 10/25 Derecha → · Baja · Alcanza la nota",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Toca la campana de un salto"
+        ]
+      ]
+    },
+    {
+      "key": "11-0",
+      "word": "reina",
+      "art": "crown",
+      "voice": "★ +6 · reina · 11/25 Derecha → · Sube · Toma la corona de la reina · Acción",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Toma la corona de la reina"
+        ]
+      ]
+    },
+    {
+      "key": "11-1",
+      "word": "reina",
+      "art": "queen",
+      "voice": "★ +6 · reina · 11/25 Derecha → · Devuélvela a la reina · Acción",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Toma la corona de la reina"
+        ]
+      ]
+    },
+    {
+      "key": "11-2",
+      "word": "reina",
+      "art": "ring",
+      "voice": "★ +6 · reina · 11/25 Derecha → · Sube · Recoge el anillo · Acción",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Toma la corona de la reina"
+        ]
+      ]
+    },
+    {
+      "key": "11-3",
+      "word": "reina",
+      "art": "chair",
+      "voice": "★ +6 · reina · 11/25 ← Izquierda · Baja · Llévalo al trono · Acción",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Toma la corona de la reina"
+        ]
+      ]
+    },
+    {
+      "key": "12-0",
+      "word": "derecha",
+      "art": "crate",
+      "voice": "derecha · 12/25 Derecha → · Lleva la caja a la derecha · Acción",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Lleva la caja a la derecha"
+        ]
+      ]
+    },
+    {
+      "key": "12-1",
+      "word": "derecha",
+      "art": "pad",
+      "voice": "derecha · 12/25 Derecha → · Equilibra el ancla · Acción",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Lleva la caja a la derecha"
+        ]
+      ]
+    },
+    {
+      "key": "12-2",
+      "word": "derecha",
+      "art": "east",
+      "voice": "derecha · 12/25 ← Izquierda · Sube · Salta a la flecha",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Lleva la caja a la derecha"
+        ]
+      ]
+    },
+    {
+      "key": "13-0",
+      "word": "bebe",
+      "art": "cow",
+      "voice": "bebe · 13/25 Derecha → · Baja · El viajero bebe leche. Ordeña · Acción",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "El viajero bebe leche. Ordeña"
+        ]
+      ]
+    },
+    {
+      "key": "13-1",
+      "word": "bebe",
+      "art": "milk",
+      "voice": "bebe · 13/25 Derecha → · Toma la leche · Acción",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "El viajero bebe leche. Ordeña"
+        ]
+      ]
+    },
+    {
+      "key": "13-2",
+      "word": "bebe",
+      "art": "neighbor",
+      "voice": "bebe · 13/25 Derecha → · Sube · Entrégala al viajero · Acción",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "El viajero bebe leche. Ordeña"
+        ]
+      ]
+    },
+    {
+      "key": "14-0",
+      "word": "lee",
+      "art": "book",
+      "voice": "lee · 14/25 Derecha → · Baja · El guía lee. Toma el libro · Acción",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "El guía lee. Toma el libro"
+        ]
+      ]
+    },
+    {
+      "key": "14-1",
+      "word": "lee",
+      "art": "table",
+      "voice": "lee · 14/25 Derecha → · Ponlo en el atril · Acción",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "El guía lee. Toma el libro"
+        ]
+      ]
+    },
+    {
+      "key": "14-2",
+      "word": "lee",
+      "art": "neighbor",
+      "voice": "lee · 14/25 Derecha → · Sube · Espera la lectura",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "El guía lee. Toma el libro"
+        ]
+      ]
+    },
+    {
+      "key": "15-0",
+      "word": "esposa",
+      "art": "ring",
+      "voice": "esposa · 15/25 Derecha → · Baja · Toma el anillo de la esposa · Acción",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Toma el anillo de la esposa"
+        ]
+      ]
+    },
+    {
+      "key": "15-1",
+      "word": "esposa",
+      "art": "mother",
+      "voice": "esposa · 15/25 Derecha → · Entrega el anillo · Acción",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Toma el anillo de la esposa"
+        ]
+      ]
+    },
+    {
+      "key": "15-2",
+      "word": "esposa",
+      "art": "wave",
+      "voice": "esposa · 15/25 Derecha → · Saluda a los dos · Acción",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Toma el anillo de la esposa"
+        ]
+      ]
+    },
+    {
+      "key": "16-0",
+      "word": "tampoco",
+      "art": "mask",
+      "voice": "★ +6 · tampoco · 16/25 Derecha → · No despiertes al segundo tampoco. Usa la máscara · Acción",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "No despiertes al segundo tampoco. Usa la máscara"
+        ]
+      ]
+    },
+    {
+      "key": "16-1",
+      "word": "tampoco",
+      "art": "bed",
+      "voice": "★ +6 · tampoco · 16/25 Derecha → · Pasa sin ruido · 9 s",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "No despiertes al segundo tampoco. Usa la máscara"
+        ]
+      ]
+    },
+    {
+      "key": "16-2",
+      "word": "tampoco",
+      "art": "bed",
+      "voice": "★ +6 · tampoco · 16/25 Derecha → · Pasa sin ruido · 8 s",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "No despiertes al segundo tampoco. Usa la máscara"
+        ]
+      ]
+    },
+    {
+      "key": "17-0",
+      "word": "porque",
+      "art": "acorn",
+      "voice": "porque · 17/25 Derecha → · Sube · Come porque tiene hambre. Toma la bellota · Acción",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Come porque tiene hambre. Toma la bellota"
+        ]
+      ]
+    },
+    {
+      "key": "17-1",
+      "word": "porque",
+      "art": "mousePet",
+      "voice": "porque · 17/25 Derecha → · Sube · Alimenta a la ardilla · Acción",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Come porque tiene hambre. Toma la bellota"
+        ]
+      ]
+    },
+    {
+      "key": "18-0",
+      "word": "lámpara",
+      "art": "darkLamp",
+      "voice": "lámpara · 18/25 Derecha → · Baja · Enciende la lámpara · Acción",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Enciende la lámpara"
+        ]
+      ]
+    },
+    {
+      "key": "18-1",
+      "word": "lámpara",
+      "art": "hidden",
+      "voice": "lámpara · 18/25 Derecha → · Baja · Abre el pasadizo · Acción",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Enciende la lámpara"
+        ]
+      ]
+    },
+    {
+      "key": "19-0",
+      "word": "tienen",
+      "art": "apple",
+      "voice": "tienen · 19/25 Derecha → · Sube · Tienen una cesta vacía. Toma fruta · Acción",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Tienen una cesta vacía. Toma fruta"
+        ]
+      ]
+    },
+    {
+      "key": "19-1",
+      "word": "tienen",
+      "art": "basket",
+      "voice": "tienen · 19/25 Derecha → · Baja · Llena la cesta · Acción",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Tienen una cesta vacía. Toma fruta"
+        ]
+      ]
+    },
+    {
+      "key": "20-0",
+      "word": "correr",
+      "art": "mouse",
+      "voice": "correr · 20/25 Derecha → · Baja · ¡A correr! Huye del ratón · Acción",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "¡A correr! Huye del ratón"
+        ]
+      ]
+    },
+    {
+      "key": "20-1",
+      "word": "correr",
+      "art": "log",
+      "voice": "correr · 20/25 Derecha → · Sube · Salta al tronco",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "¡A correr! Huye del ratón"
+        ]
+      ]
+    },
+    {
+      "key": "20-2",
+      "word": "correr",
+      "art": "log",
+      "voice": "correr · 20/25 Derecha → · Pisa el otro tronco",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "¡A correr! Huye del ratón"
+        ]
+      ]
+    },
+    {
+      "key": "20-3",
+      "word": "correr",
+      "art": "grotto",
+      "voice": "correr · 20/25 Derecha → · Baja · Entra en la gruta",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "¡A correr! Huye del ratón"
+        ]
+      ]
+    },
+    {
+      "key": "21-0",
+      "word": "arriba",
+      "art": "hook",
+      "voice": "★ +6 · arriba · 21/25 Derecha → · Sube · Lanza el gancho arriba · Acción",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Lanza el gancho arriba"
+        ]
+      ]
+    },
+    {
+      "key": "21-1",
+      "word": "arriba",
+      "art": "flag",
+      "voice": "★ +6 · arriba · 21/25 Derecha → · Salta al banderín",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Lanza el gancho arriba"
+        ]
+      ]
+    },
+    {
+      "key": "22-0",
+      "word": "camello",
+      "art": "water",
+      "voice": "camello · 22/25 Derecha → · Baja · Toma agua para el camello · Acción",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Toma agua para el camello"
+        ]
+      ]
+    },
+    {
+      "key": "22-1",
+      "word": "camello",
+      "art": "camel",
+      "voice": "camello · 22/25 Derecha → · Sube · Rebota en la joroba",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Toma agua para el camello"
+        ]
+      ]
+    },
+    {
+      "key": "22-2",
+      "word": "camello",
+      "art": "star",
+      "voice": "camello · 22/25 Derecha → · Alcanza la estrella",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Toma agua para el camello"
+        ]
+      ]
+    },
+    {
+      "key": "23-0",
+      "word": "caminar",
+      "art": "sign",
+      "voice": "caminar · 23/25 Derecha → · Toca el letrero para caminar · Acción",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Toca el letrero para caminar"
+        ]
+      ]
+    },
+    {
+      "key": "23-1",
+      "word": "caminar",
+      "art": "chair",
+      "voice": "caminar · 23/25 Derecha → · Ve despacio al banco",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Toca el letrero para caminar"
+        ]
+      ]
+    },
+    {
+      "key": "24-0",
+      "word": "sigue",
+      "art": "butterfly",
+      "voice": "sigue · 24/25 Derecha → · Baja · Sigue a la mariposa",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Sigue a la mariposa"
+        ]
+      ]
+    },
+    {
+      "key": "24-1",
+      "word": "sigue",
+      "art": "butterfly",
+      "voice": "sigue · 24/25 Derecha → · Sigue su vuelo",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Sigue a la mariposa"
+        ]
+      ]
+    },
+    {
+      "key": "24-2",
+      "word": "sigue",
+      "art": "pine",
+      "voice": "sigue · 24/25 Derecha → · Baja · Salta al pino",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Sigue a la mariposa"
+        ]
+      ]
+    },
+    {
+      "key": "25-0",
+      "word": "pesebre",
+      "art": "wheat",
+      "voice": "pesebre · 25/25 Derecha → · Baja · Recoge heno para el pesebre · Mantén Acción",
+      "spoken": [
+        [
+          24,
+          "es-ES",
+          "Recoge heno para el pesebre"
+        ]
+      ]
+    },
+    {
+      "key": "25-1",
+      "word": "pesebre",
+      "art": "trough",
+      "voice": "pesebre · 25/25 Derecha → · Sube · Llena el pesebre · Acción",
+      "spoken": [
+        [
+          24,
+          "es-ES",
+          "Recoge heno para el pesebre"
+        ]
+      ]
+    }
+  ],
+  "calls": [
+    [
+      0,
+      "es-ES",
+      "Vamos. Guía al niño"
+    ],
+    [
+      1,
+      "es-ES",
+      "Entra en la calle"
+    ],
+    [
+      2,
+      "es-ES",
+      "Ponte delante de la carreta"
+    ],
+    [
+      3,
+      "es-ES",
+      "Bebo agua. Toma el vaso"
+    ],
+    [
+      4,
+      "es-ES",
+      "Imita al joven con dos saltos"
+    ],
+    [
+      5,
+      "es-ES",
+      "Entra dentro. Toma la semilla"
+    ],
+    [
+      6,
+      "es-ES",
+      "Deja la cesta junto a la silla. Cruza"
+    ],
+    [
+      7,
+      "es-ES",
+      "Para hacer un nido toma una rama"
+    ],
+    [
+      8,
+      "es-ES",
+      "Toca ahora el reloj"
+    ],
+    [
+      9,
+      "es-ES",
+      "Toca la campana de un salto"
+    ],
+    [
+      10,
+      "es-ES",
+      "Toma la corona de la reina"
+    ],
+    [
+      11,
+      "es-ES",
+      "Lleva la caja a la derecha"
+    ],
+    [
+      12,
+      "es-ES",
+      "El viajero bebe leche. Ordeña"
+    ],
+    [
+      13,
+      "es-ES",
+      "El guía lee. Toma el libro"
+    ],
+    [
+      14,
+      "es-ES",
+      "Toma el anillo de la esposa"
+    ],
+    [
+      15,
+      "es-ES",
+      "No despiertes al segundo tampoco. Usa la máscara"
+    ],
+    [
+      16,
+      "es-ES",
+      "Come porque tiene hambre. Toma la bellota"
+    ],
+    [
+      17,
+      "es-ES",
+      "Enciende la lámpara"
+    ],
+    [
+      18,
+      "es-ES",
+      "Tienen una cesta vacía. Toma fruta"
+    ],
+    [
+      19,
+      "es-ES",
+      "¡A correr! Huye del ratón"
+    ],
+    [
+      20,
+      "es-ES",
+      "Lanza el gancho arriba"
+    ],
+    [
+      21,
+      "es-ES",
+      "Toma agua para el camello"
+    ],
+    [
+      22,
+      "es-ES",
+      "Toca el letrero para caminar"
+    ],
+    [
+      23,
+      "es-ES",
+      "Sigue a la mariposa"
+    ],
+    [
+      24,
+      "es-ES",
+      "Recoge heno para el pesebre"
+    ]
+  ],
+  "done": true,
+  "awarded": 25,
+  "shots": 218
+}

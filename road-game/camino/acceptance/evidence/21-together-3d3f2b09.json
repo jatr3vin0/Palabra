@@ -1,0 +1,951 @@
+{
+  "build": "3d3f2b09a42cdcbbba11441044a7d408bf34a0bff78311bca8014c3ccb21e07d",
+  "route": "together",
+  "observations": {
+    "nearby-companion-drops-collectible-oil": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 0,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": true,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 20,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0.066,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0.016666666666666666,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "paciente"
+      },
+      "state": {
+        "x": 4.033333333333337,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 1.7666666666666628,
+        "a": 1.7666666666666628,
+        "room": 0,
+        "dir": -1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": true,
+        "axis": 0,
+        "coins": 1,
+        "inv": -1.7666666666666628,
+        "tip": "Acción · Ven",
+        "msg": "Aceite · Lámpara llena",
+        "ttl": 1.25,
+        "done": false,
+        "camera": 5,
+        "sky": "#111333",
+        "ground": "#252238",
+        "strike": -1.2883333333333316,
+        "score": "Aceite 100% · cerca ×1",
+        "art": "lamp",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "origin": {
+          "u": 0.40793650793650826,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "",
+        "lastLabel": "aceite"
+      },
+      "night": {
+        "z": 1.364583333333336,
+        "cell": 0,
+        "flood": 1.7666666666666628,
+        "wave": 0,
+        "oil": 1,
+        "radius": 3,
+        "friend": 1.3583333333333358,
+        "panic": false,
+        "oilDrop": -1,
+        "echo": 0,
+        "bat": 0,
+        "mud": 0,
+        "multi": 1,
+        "hand": 0,
+        "water": 0,
+        "stumble": 0,
+        "bridgeBroken": false,
+        "bridgeChecked": false,
+        "announced": -1,
+        "dry": false
+      },
+      "prompt": "Acción · Ven",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Acción · Ven",
+          "language": "es-ES",
+          "at": 2351.5
+        },
+        {
+          "text": "¡Ven!",
+          "language": "es-ES",
+          "at": 2474.199999999255
+        }
+      ],
+      "tones": [
+        {
+          "value": 546,
+          "time": 2.2773582766439913,
+          "at": 4446
+        },
+        {
+          "value": 1204,
+          "time": 2.2773582766439913,
+          "at": 4446.199999999255
+        }
+      ],
+      "buffers": []
+    },
+    "ven-oil-refills-lamp-after-mud": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 0,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": true,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 20,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0.066,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0.016666666666666666,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "paciente"
+      },
+      "state": {
+        "x": 4.073333333333322,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 17.90833333333296,
+        "a": 17.90833333333296,
+        "room": 0,
+        "dir": -1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": true,
+        "axis": 0,
+        "coins": 4,
+        "inv": -17.90833333333296,
+        "tip": "Acción · Ven",
+        "msg": "Aceite · Lámpara llena",
+        "ttl": 1.25,
+        "done": false,
+        "camera": 5,
+        "sky": "#111333",
+        "ground": "#252238",
+        "strike": -1.2966666666666649,
+        "score": "Aceite 55% · cerca ×1",
+        "art": "lamp",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "origin": {
+          "u": 0.41174603174603064,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "",
+        "lastLabel": "aceite"
+      },
+      "night": {
+        "z": 13.234583333332882,
+        "cell": 2,
+        "flood": 17.90833333333296,
+        "wave": 0,
+        "oil": 1,
+        "radius": 3,
+        "friend": 13.228333333332882,
+        "panic": false,
+        "oilDrop": -1,
+        "echo": 0,
+        "bat": 0,
+        "mud": 0,
+        "multi": 1,
+        "hand": 0,
+        "water": 0,
+        "stumble": 0,
+        "bridgeBroken": false,
+        "bridgeChecked": false,
+        "announced": 1,
+        "dry": true
+      },
+      "prompt": "Acción · Ven",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Acción · Ven",
+          "language": "es-ES",
+          "at": 2351.5
+        },
+        {
+          "text": "¡Ven!",
+          "language": "es-ES",
+          "at": 2474.199999999255
+        },
+        {
+          "text": "¡izquierda!",
+          "language": "es-ES",
+          "at": 6540
+        },
+        {
+          "text": "izquierda",
+          "language": "es-ES",
+          "at": 9290.89999999851
+        },
+        {
+          "text": "¡derecha!",
+          "language": "es-ES",
+          "at": 19089.5
+        },
+        {
+          "text": "Acción · Ven",
+          "language": "es-ES",
+          "at": 22022.89999999851
+        },
+        {
+          "text": "¡Ven!",
+          "language": "es-ES",
+          "at": 22058.299999998882
+        }
+      ],
+      "tones": [
+        {
+          "value": 546,
+          "time": 2.2773582766439913,
+          "at": 4446
+        },
+        {
+          "value": 1204,
+          "time": 2.2773582766439913,
+          "at": 4446.199999999255
+        },
+        {
+          "value": 546,
+          "time": 2.2860657596371885,
+          "at": 4459.0999999996275
+        },
+        {
+          "value": 728,
+          "time": 3.3367687074829933,
+          "at": 5506.699999999255
+        },
+        {
+          "value": 728,
+          "time": 3.3367687074829933,
+          "at": 5506.799999998882
+        },
+        {
+          "value": 546,
+          "time": 9.95735827664399,
+          "at": 12357.699999999255
+        },
+        {
+          "value": 1204,
+          "time": 9.95735827664399,
+          "at": 12357.799999998882
+        },
+        {
+          "value": 546,
+          "time": 9.977675736961451,
+          "at": 12376.199999999255
+        },
+        {
+          "value": 728,
+          "time": 11.00515873015873,
+          "at": 13425.799999998882
+        },
+        {
+          "value": 728,
+          "time": 11.00515873015873,
+          "at": 13425.799999998882
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 11.295408163265307,
+          "at": 13708.799999998882
+        },
+        {
+          "value": 168,
+          "time": 11.295408163265307,
+          "at": 13709.39999999851
+        },
+        {
+          "value": 168,
+          "time": 11.315725623582766,
+          "at": 13723.799999998882
+        },
+        {
+          "value": 168,
+          "time": 11.336043083900227,
+          "at": 13740.799999998882
+        },
+        {
+          "value": 546,
+          "time": 19.555907029478455,
+          "at": 22022.599999999627
+        },
+        {
+          "value": 1204,
+          "time": 19.555907029478455,
+          "at": 22022.699999999255
+        },
+        {
+          "value": 546,
+          "time": 19.576224489795916,
+          "at": 22039.5
+        },
+        {
+          "value": 728,
+          "time": 20.60660997732426,
+          "at": 23073.199999999255
+        },
+        {
+          "value": 728,
+          "time": 20.60660997732426,
+          "at": 23073.299999998882
+        },
+        {
+          "value": 546,
+          "time": 21.28579365079365,
+          "at": 23756.099999999627
+        },
+        {
+          "value": 1204,
+          "time": 21.28579365079365,
+          "at": 23756.099999999627
+        }
+      ],
+      "buffers": []
+    },
+    "dos-supports-both-travelers": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 0,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": true,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 20,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0.066,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0.016666666666666666,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "paciente"
+      },
+      "state": {
+        "x": 5.039999999999985,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 24.29166666666593,
+        "a": 24.29166666666593,
+        "room": 0,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": true,
+        "axis": 0,
+        "coins": 5,
+        "inv": -24.29166666666593,
+        "tip": "Acción · Ven",
+        "msg": "Dos · Los dos cruzaron",
+        "ttl": 1.225,
+        "done": false,
+        "camera": 5,
+        "sky": "#111333",
+        "ground": "#252238",
+        "strike": -7.680000000000172,
+        "score": "Aceite 100% · cerca ×1",
+        "art": "lamp",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "origin": {
+          "u": 0.5038095238095224,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "",
+        "lastLabel": "aceite"
+      },
+      "night": {
+        "z": 18.022083333333185,
+        "cell": 3,
+        "flood": 4.291666666666175,
+        "wave": 0,
+        "oil": 1,
+        "radius": 3,
+        "friend": 18.015833333333184,
+        "panic": false,
+        "oilDrop": -1,
+        "echo": 0,
+        "bat": 0,
+        "mud": 0,
+        "multi": 1,
+        "hand": 0,
+        "water": 0,
+        "stumble": 0,
+        "bridgeBroken": false,
+        "bridgeChecked": false,
+        "announced": 2,
+        "dry": true
+      },
+      "prompt": "Acción · Ven",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Acción · Ven",
+          "language": "es-ES",
+          "at": 2351.5
+        },
+        {
+          "text": "¡Ven!",
+          "language": "es-ES",
+          "at": 2474.199999999255
+        },
+        {
+          "text": "¡izquierda!",
+          "language": "es-ES",
+          "at": 6540
+        },
+        {
+          "text": "izquierda",
+          "language": "es-ES",
+          "at": 9290.89999999851
+        },
+        {
+          "text": "¡derecha!",
+          "language": "es-ES",
+          "at": 19089.5
+        },
+        {
+          "text": "Acción · Ven",
+          "language": "es-ES",
+          "at": 22022.89999999851
+        },
+        {
+          "text": "¡Ven!",
+          "language": "es-ES",
+          "at": 22058.299999998882
+        },
+        {
+          "text": "¡Viene el agua!",
+          "language": "es-ES",
+          "at": 23855.89999999851
+        },
+        {
+          "text": "¡centro!",
+          "language": "es-ES",
+          "at": 25672.5
+        }
+      ],
+      "tones": [
+        {
+          "value": 546,
+          "time": 2.2773582766439913,
+          "at": 4446
+        },
+        {
+          "value": 1204,
+          "time": 2.2773582766439913,
+          "at": 4446.199999999255
+        },
+        {
+          "value": 546,
+          "time": 2.2860657596371885,
+          "at": 4459.0999999996275
+        },
+        {
+          "value": 728,
+          "time": 3.3367687074829933,
+          "at": 5506.699999999255
+        },
+        {
+          "value": 728,
+          "time": 3.3367687074829933,
+          "at": 5506.799999998882
+        },
+        {
+          "value": 546,
+          "time": 9.95735827664399,
+          "at": 12357.699999999255
+        },
+        {
+          "value": 1204,
+          "time": 9.95735827664399,
+          "at": 12357.799999998882
+        },
+        {
+          "value": 546,
+          "time": 9.977675736961451,
+          "at": 12376.199999999255
+        },
+        {
+          "value": 728,
+          "time": 11.00515873015873,
+          "at": 13425.799999998882
+        },
+        {
+          "value": 728,
+          "time": 11.00515873015873,
+          "at": 13425.799999998882
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 11.295408163265307,
+          "at": 13708.799999998882
+        },
+        {
+          "value": 168,
+          "time": 11.295408163265307,
+          "at": 13709.39999999851
+        },
+        {
+          "value": 168,
+          "time": 11.315725623582766,
+          "at": 13723.799999998882
+        },
+        {
+          "value": 168,
+          "time": 11.336043083900227,
+          "at": 13740.799999998882
+        },
+        {
+          "value": 546,
+          "time": 19.555907029478455,
+          "at": 22022.599999999627
+        },
+        {
+          "value": 1204,
+          "time": 19.555907029478455,
+          "at": 22022.699999999255
+        },
+        {
+          "value": 546,
+          "time": 19.576224489795916,
+          "at": 22039.5
+        },
+        {
+          "value": 728,
+          "time": 20.60660997732426,
+          "at": 23073.199999999255
+        },
+        {
+          "value": 728,
+          "time": 20.60660997732426,
+          "at": 23073.299999998882
+        },
+        {
+          "value": 546,
+          "time": 21.28579365079365,
+          "at": 23756.099999999627
+        },
+        {
+          "value": 1204,
+          "time": 21.28579365079365,
+          "at": 23756.099999999627
+        },
+        {
+          "value": 546,
+          "time": 21.30611111111111,
+          "at": 23772.699999999255
+        },
+        {
+          "value": 33,
+          "time": 21.652380952380952,
+          "at": 23856.799999998882
+        },
+        {
+          "value": 728,
+          "time": 22.356814058956914,
+          "at": 24822.299999998882
+        },
+        {
+          "value": 728,
+          "time": 22.356814058956914,
+          "at": 24822.39999999851
+        },
+        {
+          "value": 546,
+          "time": 27.61613378684807,
+          "at": 30089
+        },
+        {
+          "value": 1204,
+          "time": 27.61613378684807,
+          "at": 30089
+        },
+        {
+          "value": 546,
+          "time": 27.627743764172333,
+          "at": 30105.699999999255
+        }
+      ],
+      "buffers": [
+        {
+          "duration": 0.76,
+          "at": 23859.5
+        }
+      ]
+    }
+  },
+  "errors": []
+}

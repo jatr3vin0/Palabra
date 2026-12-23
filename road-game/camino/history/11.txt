@@ -1,0 +1,10 @@
+P|The beat worked but the safe flash was absent at the teeth. Added ¡Ahora! over the crossing.
+P|Drift applied everywhere. The axle now drips onto a visible slick with time-based friction until washed.
+P|The platform tilted but gave no heavy-side sign. Added izquierda and derecha driven by combined player and crate weight.
+P|Pressure gated a flat path. Steam now physically lifts a platform and excess pressure still bursts the pipe.
+P|The statue blocked teeth without marking the target or protected lane. Both now appear on the floor.
+C|Pulling the chain stops the teeth for the spoken three-second count.
+C|Mud reduces speed and jump impulse until the water trough.
+P|Faster teeth gave no shortcut. Passing the fast teeth skips the junk lane.
+P|A lever fell without warning. A falling wrench repairs the lever, shadows show impact lanes and unshielded junk costs a spare heart.
+P|The crank counted turns with no visible closure. Teeth now descend during the attempt and the door slams on release.

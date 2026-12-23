@@ -1,0 +1,25 @@
+{
+  "game": 1,
+  "build": "42ffa839babfa6340d4c98586eeeb4d8d0bc28f0dd532f29744144a4bf5fec27",
+  "errors": [],
+  "hit": {
+    "event": {
+      "lives": 2
+    },
+    "before": {
+      "lives": 3,
+      "shield": 0,
+      "deaths": 0,
+      "time": 6.308333333333437,
+      "tip": "Salta sobre la tortuga y rebota hasta el tejado."
+    },
+    "after": {
+      "lives": 2,
+      "shield": 0,
+      "deaths": 1,
+      "time": 6.31666666666677,
+      "tip": "Salta sobre la tortuga y rebota hasta el tejado."
+    }
+  },
+  "passed": true
+}

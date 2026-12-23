@@ -1,0 +1,10 @@
+P|Added a track and riding platform. Upper and lower junctions route the player up or back down.
+P|Made short and long fuse bombs visible and animated the throw. Tested failed, successful and expired throws.
+P|Stopped the elevator until the plate is weighted. The crate keeps it moving when the player boards.
+P|Separated the bomb secret from the optional refuge, keeping three keys and four door choices independent.
+P|Require an uninterrupted hold. Identified the escaping musician with a violin under the lowering ceiling.
+P|Added an al revés sign and verified reversed movement.
+C|Tested the locked exit with enemies remaining and cleared both waves with the Spanish countdown.
+P|Added draft particles, cracked masonry and a revealed heart. A missed throw consumes the bomb.
+P|Show a coin line through each successive opening. Verified lateral travel while falling.
+P|Added a visible Interpreter and a stun on correct catches. Tested a wrong catch and all three matches.

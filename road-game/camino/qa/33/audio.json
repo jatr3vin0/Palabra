@@ -1,0 +1,202 @@
+[
+  {
+    "target": "reconocer",
+    "text": "Para reconocer el sello mira el escudo",
+    "lang": "es-ES",
+    "request": 1797565927052,
+    "start": 1797565927111,
+    "end": 1797565929974
+  },
+  {
+    "target": "suponer",
+    "text": "No basta suponer. Toma la luciérnaga",
+    "lang": "es-ES",
+    "request": 1797565930367,
+    "start": 1797565930404,
+    "end": 1797565933672
+  },
+  {
+    "target": "torre",
+    "text": "Activa la rueda de la torre",
+    "lang": "es-ES",
+    "request": 1797565934066,
+    "start": 1797565934105,
+    "end": 1797565936266
+  },
+  {
+    "target": "mina",
+    "text": "Ilumina la mina",
+    "lang": "es-ES",
+    "request": 1797565936668,
+    "start": 1797565936704,
+    "end": 1797565938100
+  },
+  {
+    "target": "los celos",
+    "text": "Los celos despiertan al dragón. Huye",
+    "lang": "es-ES",
+    "request": 1797565938513,
+    "start": 1797565938564,
+    "end": 1797565941811
+  },
+  {
+    "target": "estudiar",
+    "text": "Para estudiar espera junto al libro",
+    "lang": "es-ES",
+    "request": 1797565942205,
+    "start": 1797565942246,
+    "end": 1797565944895
+  },
+  {
+    "target": "bolsa",
+    "text": "Recoge la bolsa",
+    "lang": "es-ES",
+    "request": 1797565945286,
+    "start": 1797565945331,
+    "end": 1797565946936
+  },
+  {
+    "target": "el compromiso",
+    "text": "Cumple el compromiso. Lanza la estrella",
+    "lang": "es-ES",
+    "request": 1797565947348,
+    "start": 1797565947395,
+    "end": 1797565950798
+  },
+  {
+    "target": "plata",
+    "text": "Para recoger plata toma el imán",
+    "lang": "es-ES",
+    "request": 1797565951203,
+    "start": 1797565951250,
+    "end": 1797565953801
+  },
+  {
+    "target": "la salvación",
+    "text": "Lleva la salvación. Toma medicina",
+    "lang": "es-ES",
+    "request": 1797565954233,
+    "start": 1797565954299,
+    "end": 1797565957390
+  },
+  {
+    "target": "la santidad",
+    "text": "Busca la santidad en la estrella",
+    "lang": "es-ES",
+    "request": 1797565957798,
+    "start": 1797565957837,
+    "end": 1797565960308
+  },
+  {
+    "target": "teatro",
+    "text": "Entra en el teatro",
+    "lang": "es-ES",
+    "request": 1797565960712,
+    "start": 1797565960777,
+    "end": 1797565962249
+  },
+  {
+    "target": "la eternidad",
+    "text": "La eternidad. Espera bajo el reloj",
+    "lang": "es-ES",
+    "request": 1797565962648,
+    "start": 1797565962689,
+    "end": 1797565965842
+  },
+  {
+    "target": "el derecho",
+    "text": "Tienes el derecho de pasar. Empuja a la derecha",
+    "lang": "es-ES",
+    "request": 1797565966245,
+    "start": 1797565966292,
+    "end": 1797565970115
+  },
+  {
+    "target": "la riqueza",
+    "text": "La riqueza viaja en carro. Sube",
+    "lang": "es-ES",
+    "request": 1797565970545,
+    "start": 1797565970591,
+    "end": 1797565973567
+  },
+  {
+    "target": "el rey",
+    "text": "Salta dos veces con el rey",
+    "lang": "es-ES",
+    "request": 1797565973973,
+    "start": 1797565974169,
+    "end": 1797565976513
+  },
+  {
+    "target": "la confianza",
+    "text": "Recobra la confianza. Toma la venda",
+    "lang": "es-ES",
+    "request": 1797565976899,
+    "start": 1797565976961,
+    "end": 1797565980153
+  },
+  {
+    "target": "la traición",
+    "text": "La traición soltó al león. Huye",
+    "lang": "es-ES",
+    "request": 1797565980551,
+    "start": 1797565980635,
+    "end": 1797565983592
+  },
+  {
+    "target": "la compasión",
+    "text": "la compasión. Muestra compasión. Toma pan",
+    "lang": "es-ES",
+    "request": 1797565984068,
+    "start": 1797565984136,
+    "end": 1797565988368
+  },
+  {
+    "target": "contar",
+    "text": "Para contar toca la campana",
+    "lang": "es-ES",
+    "request": 1797565988764,
+    "start": 1797565988805,
+    "end": 1797565991069
+  },
+  {
+    "target": "de hecho",
+    "text": "De hecho hay luz. Toma la luciérnaga",
+    "lang": "es-ES",
+    "request": 1797565991471,
+    "start": 1797565991532,
+    "end": 1797565994531
+  },
+  {
+    "target": "en definitiva",
+    "text": "En definitiva toma la hoja",
+    "lang": "es-ES",
+    "request": 1797565994964,
+    "start": 1797565995009,
+    "end": 1797565997166
+  },
+  {
+    "target": "levantar",
+    "text": "Para levantar la escalera tira de la palanca",
+    "lang": "es-ES",
+    "request": 1797565997583,
+    "start": 1797565997628,
+    "end": 1797566000685
+  },
+  {
+    "target": "el destino",
+    "text": "El destino está al este. Elige este",
+    "lang": "es-ES",
+    "request": 1797566001253,
+    "start": 1797566001417,
+    "end": 1797566004548
+  },
+  {
+    "target": "la apariencia",
+    "text": "La apariencia engaña. Enciende el farol",
+    "lang": "es-ES",
+    "request": 1797566004952,
+    "start": 1797566005037,
+    "end": 1797566008555
+  }
+]

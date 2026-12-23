@@ -1,0 +1,194 @@
+[
+  {
+    "target": "aire",
+    "text": "Salta al aire fresco",
+    "lang": "es-ES",
+    "request": 1797564745865,
+    "start": 1797564745927,
+    "end": 1797564747733
+  },
+  {
+    "target": "compartir",
+    "text": "Pan para compartir · Acción",
+    "lang": "es-ES",
+    "request": 1797564748135,
+    "start": 1797564748259,
+    "end": 1797564751348
+  },
+  {
+    "target": "el desayuno",
+    "text": "Come el huevo del desayuno · Acción",
+    "lang": "es-ES",
+    "request": 1797564751748,
+    "start": 1797564751814,
+    "end": 1797564755359
+  },
+  {
+    "target": "la cuenta",
+    "text": "La cuenta es cinco. Imán · Acción",
+    "lang": "es-ES",
+    "request": 1797564755751,
+    "start": 1797564755820,
+    "end": 1797564759903
+  },
+  {
+    "target": "hermoso",
+    "text": "Toma el hermoso cristal · Acción",
+    "lang": "es-ES",
+    "request": 1797564760300,
+    "start": 1797564760391,
+    "end": 1797564763665
+  },
+  {
+    "target": "tranquilo",
+    "text": "Siéntate tranquilo · Acción",
+    "lang": "es-ES",
+    "request": 1797564764064,
+    "start": 1797564764255,
+    "end": 1797564767182
+  },
+  {
+    "target": "tonto",
+    "text": "No seas tonto. Huye del carro",
+    "lang": "es-ES",
+    "request": 1797564767586,
+    "start": 1797564767668,
+    "end": 1797564770545
+  },
+  {
+    "target": "la bondad",
+    "text": "la bondad. Muestra bondad. Toma el pan · Acción",
+    "lang": "es-ES",
+    "request": 1797564770988,
+    "start": 1797564771067,
+    "end": 1797564776197
+  },
+  {
+    "target": "débil",
+    "text": "Techo débil. Toma la semilla · Acción",
+    "lang": "es-ES",
+    "request": 1797564776610,
+    "start": 1797564776694,
+    "end": 1797564780905
+  },
+  {
+    "target": "calor",
+    "text": "Busca calor en el sol",
+    "lang": "es-ES",
+    "request": 1797564781299,
+    "start": 1797564781423,
+    "end": 1797564783281
+  },
+  {
+    "target": "la sopa",
+    "text": "Toma la sopa · Acción",
+    "lang": "es-ES",
+    "request": 1797564783700,
+    "start": 1797564783780,
+    "end": 1797564786478
+  },
+  {
+    "target": "la ropa",
+    "text": "Elige la ropa de trabajo · Acción",
+    "lang": "es-ES",
+    "request": 1797564786881,
+    "start": 1797564786931,
+    "end": 1797564790526
+  },
+  {
+    "target": "feliz",
+    "text": "Haz feliz al niño. Regalo · Acción",
+    "lang": "es-ES",
+    "request": 1797564790914,
+    "start": 1797564791008,
+    "end": 1797564794975
+  },
+  {
+    "target": "gastar",
+    "text": "Vas a gastar dos. Elige dos · Acción",
+    "lang": "es-ES",
+    "request": 1797564795367,
+    "start": 1797564795455,
+    "end": 1797564799840
+  },
+  {
+    "target": "la oferta",
+    "text": "La oferta de plata. Imán · Acción",
+    "lang": "es-ES",
+    "request": 1797564800230,
+    "start": 1797564800369,
+    "end": 1797564804360
+  },
+  {
+    "target": "el futuro",
+    "text": "Elige el futuro. Centro paseo, derecha carrera",
+    "lang": "es-ES",
+    "request": 1797564804762,
+    "start": 1797564804805,
+    "end": 1797564808918
+  },
+  {
+    "target": "esperar",
+    "text": "Para esperar usa el reloj · Acción",
+    "lang": "es-ES",
+    "request": 1797564809324,
+    "start": 1797564809375,
+    "end": 1797564812971
+  },
+  {
+    "target": "el enojo",
+    "text": "Huye del enojo del dragón",
+    "lang": "es-ES",
+    "request": 1797564813389,
+    "start": 1797564813475,
+    "end": 1797564815647
+  },
+  {
+    "target": "fácil",
+    "text": "Ruta fácil. Salta al resorte",
+    "lang": "es-ES",
+    "request": 1797564816058,
+    "start": 1797564816133,
+    "end": 1797564819080
+  },
+  {
+    "target": "perdonar",
+    "text": "Para perdonar toma el pan · Acción",
+    "lang": "es-ES",
+    "request": 1797564819508,
+    "start": 1797564819782,
+    "end": 1797564823262
+  },
+  {
+    "target": "creer",
+    "text": "Vuelve a creer. Luz · Acción",
+    "lang": "es-ES",
+    "request": 1797564823681,
+    "start": 1797564823728,
+    "end": 1797564827253
+  },
+  {
+    "target": "largo",
+    "text": "Paso largo. Salta a la piedra",
+    "lang": "es-ES",
+    "request": 1797564827651,
+    "start": 1797564827696,
+    "end": 1797564830559
+  },
+  {
+    "target": "seguramente",
+    "text": "Seguramente espera correo. Carta · Acción",
+    "lang": "es-ES",
+    "request": 1797564831005,
+    "start": 1797564831124,
+    "end": 1797564835497
+  },
+  {
+    "target": "además",
+    "text": "Además del farol toma la luciérnaga · Acción",
+    "lang": "es-ES",
+    "request": 1797564835904,
+    "start": 1797564835964,
+    "end": 1797564840230
+  }
+]

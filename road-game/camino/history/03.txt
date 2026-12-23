@@ -1,0 +1,10 @@
+P|Made the oven barrier visibly cracked. Verified barrel destruction, light pot stun and enemy throws.
+C|The full jug slows movement and lowers the jump. Tested setting it down and picking it up again.
+C|Verified that the guard moves while carrying the key, stops on drop and stays away after unlocking.
+P|Added a chimney rooftop reachable by charging, with crouch feedback and a carga marker.
+P|Reversed the mirror market, including movement, and added three hidden coins alongside the heart and mirror exit.
+C|Verified digging twice for the key, overdigging, the cellar pursuer and escape.
+P|Added an extra rider and a timed audible fuera warning before eviction from the moving vendor.
+P|Marked the next stall with a countdown. Targeting the source first buys 15 seconds. Fixed overlapping water targets.
+P|Concealed the jar on the chimney and verified both the bread warp and empty-handed return.
+P|Added direct egg and fire callouts. Replayed catching, returning eggs and avoiding fire.

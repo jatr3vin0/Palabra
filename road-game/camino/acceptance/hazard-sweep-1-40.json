@@ -1,0 +1,459 @@
+[
+  {
+    "game": 1,
+    "name": "El Campo del Evangelista",
+    "build": "5143b6d306bdfa470909fed58603026fafaa18a04464e3a36be7e444d0c3debe",
+    "rows": [
+      {
+        "callsite": "pilgrimage.ts:29 ← pilgrimage.ts:24 ← pilgrimage.ts:274",
+        "level": "challenge",
+        "fall": false,
+        "heart": 4,
+        "shield": 6,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "pilgrimage.ts:29 ← pilgrimage.ts:24 ← pilgrimage.ts:289",
+        "level": "challenge",
+        "fall": false,
+        "heart": 4,
+        "shield": 4,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "pilgrimage.ts:29 ← pilgrimage.ts:24 ← pilgrimage.ts:310",
+        "level": "challenge",
+        "fall": true,
+        "heart": 32,
+        "shield": 14,
+        "revive": 55,
+        "ended": 0
+      },
+      {
+        "callsite": "pilgrimage.ts:29 ← pilgrimage.ts:24 ← pilgrimage.ts:331",
+        "level": "challenge",
+        "fall": false,
+        "heart": 6,
+        "shield": 6,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "pilgrimage.ts:301 ← stages.ts:54",
+        "level": "challenge",
+        "fall": false,
+        "heart": 41,
+        "shield": 42,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "route.ts:432",
+        "level": "path/0",
+        "fall": false,
+        "heart": 1,
+        "shield": 1,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "route.ts:108 ← route.ts:445",
+        "level": "path/1",
+        "fall": false,
+        "heart": 109,
+        "shield": 108,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "route.ts:108 ← route.ts:444",
+        "level": "path/2",
+        "fall": false,
+        "heart": 135,
+        "shield": 133,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "route.ts:432",
+        "level": "path/4",
+        "fall": false,
+        "heart": 1,
+        "shield": 1,
+        "revive": 0,
+        "ended": 0
+      }
+    ],
+    "checkpoints": {
+      "pilgrimage": 101
+    }
+  },
+  {
+    "game": 2,
+    "name": "El Pantano del Desánimo",
+    "build": "5143b6d306bdfa470909fed58603026fafaa18a04464e3a36be7e444d0c3debe",
+    "rows": [
+      {
+        "callsite": "pilgrimage.ts:162 ← pilgrimage.ts:222 ← stages.ts:54",
+        "level": "challenge",
+        "fall": false,
+        "heart": 16,
+        "shield": 17,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "pilgrimage.ts:29 ← pilgrimage.ts:24 ← pilgrimage.ts:140",
+        "level": "challenge",
+        "fall": false,
+        "heart": 13,
+        "shield": 14,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "pilgrimage.ts:29 ← pilgrimage.ts:24 ← pilgrimage.ts:152",
+        "level": "challenge",
+        "fall": false,
+        "heart": 41,
+        "shield": 39,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "pilgrimage.ts:29 ← pilgrimage.ts:24 ← pilgrimage.ts:153",
+        "level": "challenge",
+        "fall": false,
+        "heart": 53,
+        "shield": 28,
+        "revive": 0,
+        "ended": 6
+      },
+      {
+        "callsite": "pilgrimage.ts:29 ← pilgrimage.ts:24 ← pilgrimage.ts:170",
+        "level": "challenge",
+        "fall": false,
+        "heart": 1,
+        "shield": 1,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "route.ts:108 ← route.ts:422",
+        "level": "path/4",
+        "fall": false,
+        "heart": 14,
+        "shield": 13,
+        "revive": 0,
+        "ended": 0
+      }
+    ],
+    "checkpoints": {
+      "pilgrimage": 108
+    }
+  },
+  {
+    "game": 3,
+    "name": "La Aldea de la Moralidad",
+    "build": "5143b6d306bdfa470909fed58603026fafaa18a04464e3a36be7e444d0c3debe",
+    "rows": [
+      {
+        "callsite": "village.ts:16 ← village.ts:134 ← stages.ts:54",
+        "level": "challenge",
+        "fall": false,
+        "heart": 1,
+        "shield": 19,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "village.ts:16 ← village.ts:142 ← stages.ts:54",
+        "level": "challenge",
+        "fall": false,
+        "heart": 45,
+        "shield": 90,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:92 ← side.ts:87 ← side.ts:401",
+        "level": "path/0",
+        "fall": true,
+        "heart": 19,
+        "shield": 18,
+        "revive": 29,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:92 ← side.ts:87 ← side.ts:401",
+        "level": "path/1",
+        "fall": true,
+        "heart": 19,
+        "shield": 16,
+        "revive": 21,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:512",
+        "level": "path/2",
+        "fall": false,
+        "heart": 1,
+        "shield": 1,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:512",
+        "level": "path/4",
+        "fall": false,
+        "heart": 2,
+        "shield": 2,
+        "revive": 0,
+        "ended": 0
+      }
+    ],
+    "checkpoints": {
+      "platform": 122
+    }
+  },
+  {
+    "game": 4,
+    "name": "El Monte Sinaí",
+    "build": "5143b6d306bdfa470909fed58603026fafaa18a04464e3a36be7e444d0c3debe",
+    "rows": [
+      {
+        "callsite": "sinai-ascent.ts:31 ← sinai-ascent.ts:112 ← stages.ts:54",
+        "level": "challenge",
+        "fall": true,
+        "heart": 1,
+        "shield": 0,
+        "revive": 1,
+        "ended": 0
+      },
+      {
+        "callsite": "sinai-ascent.ts:68 ← stages.ts:54",
+        "level": "challenge",
+        "fall": true,
+        "heart": 141,
+        "shield": 0,
+        "revive": 73,
+        "ended": 35
+      },
+      {
+        "callsite": "sinai-ascent.ts:95 ← stages.ts:54",
+        "level": "challenge",
+        "fall": false,
+        "heart": 50,
+        "shield": 51,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:92 ← side.ts:87 ← side.ts:362",
+        "level": "path/1",
+        "fall": false,
+        "heart": 103,
+        "shield": 102,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:92 ← side.ts:87 ← side.ts:362",
+        "level": "path/3",
+        "fall": false,
+        "heart": 1,
+        "shield": 1,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:92 ← side.ts:87 ← side.ts:401",
+        "level": "path/4",
+        "fall": true,
+        "heart": 9,
+        "shield": 16,
+        "revive": 15,
+        "ended": 0
+      }
+    ],
+    "checkpoints": {
+      "platform": 247
+    }
+  },
+  {
+    "game": 5,
+    "name": "La Puerta Estrecha",
+    "build": "5143b6d306bdfa470909fed58603026fafaa18a04464e3a36be7e444d0c3debe",
+    "rows": [
+      {
+        "callsite": "hedge.ts:12 ← hedge.ts:109 ← stages.ts:54",
+        "level": "challenge",
+        "fall": false,
+        "heart": 75,
+        "shield": 75,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "hedge.ts:12 ← hedge.ts:74 ← stages.ts:54",
+        "level": "challenge",
+        "fall": false,
+        "heart": 5,
+        "shield": 5,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "hedge.ts:12 ← hedge.ts:77 ← stages.ts:54",
+        "level": "challenge",
+        "fall": false,
+        "heart": 6,
+        "shield": 5,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "hedge.ts:12 ← hedge.ts:83 ← stages.ts:54",
+        "level": "challenge",
+        "fall": false,
+        "heart": 4,
+        "shield": 5,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "hedge.ts:12 ← hedge.ts:87 ← stages.ts:54",
+        "level": "challenge",
+        "fall": false,
+        "heart": 6,
+        "shield": 10,
+        "revive": 0,
+        "ended": 4
+      },
+      {
+        "callsite": "route.ts:108 ← route.ts:408",
+        "level": "path/1",
+        "fall": false,
+        "heart": 128,
+        "shield": 127,
+        "revive": 0,
+        "ended": 0
+      }
+    ],
+    "checkpoints": {}
+  },
+  {
+    "game": 6,
+    "name": "La Casa del Intérprete",
+    "build": "5143b6d306bdfa470909fed58603026fafaa18a04464e3a36be7e444d0c3debe",
+    "rows": [
+      {
+        "callsite": "scene.ts:20 ← scene.ts:34 ← scene.ts:27",
+        "level": "challenge",
+        "fall": false,
+        "heart": 137,
+        "shield": 168,
+        "revive": 0,
+        "ended": 18
+      }
+    ],
+    "checkpoints": {
+      "challenge scene": 137
+    }
+  },
+  {
+    "game": 7,
+    "name": "La Sala del Polvo",
+    "build": "5143b6d306bdfa470909fed58603026fafaa18a04464e3a36be7e444d0c3debe",
+    "rows": [
+      {
+        "callsite": "scene.ts:20 ← scene.ts:34 ← scene.ts:27",
+        "level": "challenge",
+        "fall": false,
+        "heart": 15,
+        "shield": 17,
+        "revive": 0,
+        "ended": 0
+      }
+    ],
+    "checkpoints": {
+      "challenge scene": 15
+    }
+  },
+  {
+    "game": 8,
+    "name": "El Cuarto de Pasión y Paciencia",
+    "build": "5143b6d306bdfa470909fed58603026fafaa18a04464e3a36be7e444d0c3debe",
+    "rows": [
+      {
+        "callsite": "scene.ts:20 ← scene.ts:34 ← scene.ts:27",
+        "level": "challenge",
+        "fall": false,
+        "heart": 56,
+        "shield": 66,
+        "revive": 0,
+        "ended": 0
+      }
+    ],
+    "checkpoints": {
+      "challenge scene": 56
+    }
+  },
+  {
+    "game": 9,
+    "name": "El Fuego tras el Muro",
+    "build": "5143b6d306bdfa470909fed58603026fafaa18a04464e3a36be7e444d0c3debe",
+    "rows": [
+      {
+        "callsite": "scene.ts:20 ← scene.ts:34 ← scene.ts:27",
+        "level": "challenge",
+        "fall": false,
+        "heart": 59,
+        "shield": 69,
+        "revive": 0,
+        "ended": 2
+      },
+      {
+        "callsite": "side.ts:67 ← side.ts:349",
+        "level": "path/0",
+        "fall": false,
+        "heart": 2,
+        "shield": 2,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:67 ← side.ts:349",
+        "level": "path/1",
+        "fall": false,
+        "heart": 118,
+        "shield": 117,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:67 ← side.ts:349",
+        "level": "path/2",
+        "fall": false,
+        "heart": 143,
+        "shield": 141,
+        "revive": 0,
+        "ended": 0
+      },
+      {
+        "callsite": "side.ts:67 ← side.ts:349",
+        "level": "path/3",
+        "fall": false,
+        "heart": 104,
+        "shield": 102,
+        "revive": 0,
+        "ended": 0
+      }
+    ],
+    "checkpoints": {
+      "challenge scene": 59
+    }
+  }
+]

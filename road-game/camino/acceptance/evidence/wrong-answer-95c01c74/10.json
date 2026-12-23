@@ -1,0 +1,19 @@
+{
+  "game": 10,
+  "build": "95c01c748a1935df5ee5b4779be733ff0754e132f25d78c8a3b4980bc1ab0e97",
+  "errors": [],
+  "before": {
+    "word": "español",
+    "lives": 3,
+    "shield": 0
+  },
+  "after": {
+    "lives": 2,
+    "hints": 1,
+    "shield": 0,
+    "revive": 0,
+    "enemySlow": 1,
+    "coinBonus": 1
+  },
+  "passed": true
+}

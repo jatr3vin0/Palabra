@@ -1,0 +1,194 @@
+[
+  {
+    "target": "perro",
+    "text": "Silba para llamar al perro",
+    "lang": "es-ES",
+    "request": 1797559936327,
+    "start": 1797559936411,
+    "end": 1797559938475
+  },
+  {
+    "target": "río",
+    "text": "Salta sobre el río",
+    "lang": "es-ES",
+    "request": 1797559938877,
+    "start": 1797559938971,
+    "end": 1797559940635
+  },
+  {
+    "target": "azul",
+    "text": "Toma el tinte azul",
+    "lang": "es-ES",
+    "request": 1797559941031,
+    "start": 1797559941111,
+    "end": 1797559942881
+  },
+  {
+    "target": "oeste",
+    "text": "Trepa por el oeste",
+    "lang": "es-ES",
+    "request": 1797559943274,
+    "start": 1797559943341,
+    "end": 1797559944873
+  },
+  {
+    "target": "buenas noches",
+    "text": "Di buenas noches con dos saltos",
+    "lang": "es-ES",
+    "request": 1797559945276,
+    "start": 1797559945371,
+    "end": 1797559947898
+  },
+  {
+    "target": "gracias",
+    "text": "Da las gracias al guía",
+    "lang": "es-ES",
+    "request": 1797559948291,
+    "start": 1797559948382,
+    "end": 1797559950173
+  },
+  {
+    "target": "camino",
+    "text": "Busca el camino",
+    "lang": "es-ES",
+    "request": 1797559950573,
+    "start": 1797559950627,
+    "end": 1797559952162
+  },
+  {
+    "target": "cama",
+    "text": "Descansa en la cama",
+    "lang": "es-ES",
+    "request": 1797559952574,
+    "start": 1797559952642,
+    "end": 1797559954331
+  },
+  {
+    "target": "moneda",
+    "text": "Usa el imán para atraer cada moneda",
+    "lang": "es-ES",
+    "request": 1797559954741,
+    "start": 1797559954804,
+    "end": 1797559957564
+  },
+  {
+    "target": "pared",
+    "text": "Toma la bomba para la pared",
+    "lang": "es-ES",
+    "request": 1797559958004,
+    "start": 1797559958094,
+    "end": 1797559960157
+  },
+  {
+    "target": "miel",
+    "text": "Recoge la miel",
+    "lang": "es-ES",
+    "request": 1797559960555,
+    "start": 1797559960607,
+    "end": 1797559962154
+  },
+  {
+    "target": "plato",
+    "text": "Recoge el plato",
+    "lang": "es-ES",
+    "request": 1797559962556,
+    "start": 1797559962625,
+    "end": 1797559964205
+  },
+  {
+    "target": "maíz",
+    "text": "Planta el maíz",
+    "lang": "es-ES",
+    "request": 1797559964614,
+    "start": 1797559964669,
+    "end": 1797559966092
+  },
+  {
+    "target": "roca",
+    "text": "Empuja la roca a la izquierda",
+    "lang": "es-ES",
+    "request": 1797559966501,
+    "start": 1797559966561,
+    "end": 1797559968973
+  },
+  {
+    "target": "desierto",
+    "text": "Entra en el desierto",
+    "lang": "es-ES",
+    "request": 1797559969391,
+    "start": 1797559969452,
+    "end": 1797559971130
+  },
+  {
+    "target": "santuario",
+    "text": "Entra en el santuario",
+    "lang": "es-ES",
+    "request": 1797559971532,
+    "start": 1797559971601,
+    "end": 1797559973346
+  },
+  {
+    "target": "morado",
+    "text": "Prepara morado con rojo",
+    "lang": "es-ES",
+    "request": 1797559973751,
+    "start": 1797559973807,
+    "end": 1797559975783
+  },
+  {
+    "target": "león",
+    "text": "Trepa hacia el león",
+    "lang": "es-ES",
+    "request": 1797559976188,
+    "start": 1797559976280,
+    "end": 1797559977954
+  },
+  {
+    "target": "luna",
+    "text": "Gira la luna",
+    "lang": "es-ES",
+    "request": 1797559978367,
+    "start": 1797559978433,
+    "end": 1797559979656
+  },
+  {
+    "target": "libro",
+    "text": "Toma el libro",
+    "lang": "es-ES",
+    "request": 1797559980067,
+    "start": 1797559980129,
+    "end": 1797559981474
+  },
+  {
+    "target": "barco",
+    "text": "Llama al barco",
+    "lang": "es-ES",
+    "request": 1797559981881,
+    "start": 1797559981942,
+    "end": 1797559983315
+  },
+  {
+    "target": "parque",
+    "text": "Abre el parque",
+    "lang": "es-ES",
+    "request": 1797559983717,
+    "start": 1797559983772,
+    "end": 1797559985126
+  },
+  {
+    "target": "la ayuda",
+    "text": "Recoge la estrella de la ayuda",
+    "lang": "es-ES",
+    "request": 1797559985538,
+    "start": 1797559985610,
+    "end": 1797559988050
+  },
+  {
+    "target": "la flecha",
+    "text": "Sigue la flecha hacia arriba",
+    "lang": "es-ES",
+    "request": 1797559988445,
+    "start": 1797559988515,
+    "end": 1797559990624
+  }
+]

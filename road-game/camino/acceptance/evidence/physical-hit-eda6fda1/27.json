@@ -1,0 +1,25 @@
+{
+  "game": 27,
+  "build": "eda6fda1105e31b6b402a0ddbbe3a8b03e4fb876c9671028db0da08e7318329b",
+  "errors": [],
+  "hit": {
+    "event": {
+      "lives": 2
+    },
+    "before": {
+      "lives": 3,
+      "shield": 0,
+      "deaths": 0,
+      "time": 8.975000000000131,
+      "tip": "Salta el riel con velocidad bien."
+    },
+    "after": {
+      "lives": 2,
+      "shield": 0,
+      "deaths": 1,
+      "time": 8.983333333333464,
+      "tip": "¡Agáchate! Mantén Acción bajo el tronco."
+    }
+  },
+  "passed": true
+}

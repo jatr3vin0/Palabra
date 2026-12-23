@@ -1,0 +1,18 @@
+{
+  "Camino.html": {
+    "previous": "61c4e78a05fa5c899d5b99c7a801a445558377ae11858f0f748011fb2533bd0a",
+    "current": "22736cc83111cd84c65e4d498e632fc4e753c89c08b0a2b31cbbb042c3874b48",
+    "changed": [
+      1
+    ],
+    "applicationBytesIdentical": true
+  },
+  "demo.html": {
+    "previous": "f7112d60ce67078b4b46b678d3abaced2b74dc710fb487a2444d617f8988102e",
+    "current": "75f37ce243ffd1c629b6207c0c9d5fe917cac8c8fc5193a00a5abb64cdff3f36",
+    "changed": [
+      1
+    ],
+    "applicationBytesIdentical": true
+  }
+}

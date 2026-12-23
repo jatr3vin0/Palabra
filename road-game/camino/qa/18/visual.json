@@ -1,0 +1,1018 @@
+{
+  "seen": [
+    {
+      "key": "01-0",
+      "word": "mercader",
+      "art": "shop",
+      "voice": "★ +6 · mercader · 1/25 Recto · Pide un imán al mercader · Acción\nmerchant",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Pide un imán al mercader · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "01-1",
+      "word": "mercader",
+      "art": "coin",
+      "voice": "★ +6 · mercader · 1/25 Recto · Atrae las cinco monedas\nmerchant",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Pide un imán al mercader · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "02-0",
+      "word": "camisa",
+      "art": "shirt",
+      "voice": "camisa · 2/25 Recto · Ponte la camisa · Acción",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Ponte la camisa · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "02-1",
+      "word": "camisa",
+      "art": "thorn",
+      "voice": "camisa · 2/25 Recto · Cruza las espinas",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Ponte la camisa · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "03-0",
+      "word": "cuesta",
+      "art": "wagon",
+      "voice": "cuesta · 3/25 Recto · Baja la cuesta en carro · Acción",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Baja la cuesta en carro · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "03-1",
+      "word": "cuesta",
+      "art": "log",
+      "voice": "cuesta · 3/25 Recto · Salta el tronco",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Baja la cuesta en carro · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "03-2",
+      "word": "cuesta",
+      "art": "log",
+      "voice": "cuesta · 3/25 Recto · Salta el segundo tronco",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Baja la cuesta en carro · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "04-0",
+      "word": "esta",
+      "art": "east",
+      "voice": "esta · 4/25 Recto · Sigue esta flecha al este",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Sigue esta flecha al este"
+        ]
+      ]
+    },
+    {
+      "key": "04-1",
+      "word": "esta",
+      "art": "chain",
+      "voice": "esta · 4/25 Recto · Salta a la cadena",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Sigue esta flecha al este"
+        ]
+      ]
+    },
+    {
+      "key": "04-2",
+      "word": "esta",
+      "art": "flag",
+      "voice": "esta · 4/25 Recto · Toca la bandera",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Sigue esta flecha al este"
+        ]
+      ]
+    },
+    {
+      "key": "05-0",
+      "word": "cara",
+      "art": "wave",
+      "voice": "cara · 5/25 Recto · Busca la cara alegre",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Busca la cara alegre"
+        ]
+      ]
+    },
+    {
+      "key": "05-1",
+      "word": "cara",
+      "art": "balloon",
+      "voice": "cara · 5/25 Recto · Suelta el globo · Acción",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Busca la cara alegre"
+        ]
+      ]
+    },
+    {
+      "key": "05-2",
+      "word": "cara",
+      "art": "balloon",
+      "voice": "cara · 5/25 Recto · Suelta el otro · Acción",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Busca la cara alegre"
+        ]
+      ]
+    },
+    {
+      "key": "06-0",
+      "word": "médico",
+      "art": "hospital",
+      "voice": "★ +6 · médico · 6/25 Recto · Pide pan al médico · Acción",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Pide pan al médico · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "06-1",
+      "word": "médico",
+      "art": "injured",
+      "voice": "★ +6 · médico · 6/25 Recto · Dale pan al paciente",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Pide pan al médico · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "06-2",
+      "word": "médico",
+      "art": "child",
+      "voice": "★ +6 · médico · 6/25 Recto · Comparte con el niño",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Pide pan al médico · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "07-0",
+      "word": "sombrero",
+      "art": "hat",
+      "voice": "sombrero · 7/25 Recto · Ponte el sombrero · Acción",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Ponte el sombrero · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "07-1",
+      "word": "sombrero",
+      "art": "sunrise",
+      "voice": "sombrero · 7/25 Recto · Cruza bajo el sol",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Ponte el sombrero · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "08-0",
+      "word": "abuelo",
+      "art": "neighbor",
+      "voice": "abuelo · 8/25 Recto · Sigue al abuelo",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Sigue al abuelo"
+        ]
+      ]
+    },
+    {
+      "key": "08-1",
+      "word": "abuelo",
+      "art": "stone",
+      "voice": "abuelo · 8/25 Recto · Salta la piedra",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Sigue al abuelo"
+        ]
+      ]
+    },
+    {
+      "key": "08-2",
+      "word": "abuelo",
+      "art": "rock",
+      "voice": "abuelo · 8/25 Recto · Salta la roca",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Sigue al abuelo"
+        ]
+      ]
+    },
+    {
+      "key": "09-0",
+      "word": "dinero",
+      "art": "magnet",
+      "voice": "dinero · 9/25 Recto · Recoge el dinero con el imán · Acción",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Recoge el dinero con el imán · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "09-1",
+      "word": "dinero",
+      "art": "coin",
+      "voice": "dinero · 9/25 Recto · Atrae las monedas",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Recoge el dinero con el imán · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "09-2",
+      "word": "dinero",
+      "art": "shop",
+      "voice": "dinero · 9/25 Recto · Paga en la tienda · Acción",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Recoge el dinero con el imán · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "10-0",
+      "word": "ese",
+      "art": "pine",
+      "voice": "ese · 10/25 Recto · Pasa por ese pino alto",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Pasa por ese pino alto"
+        ]
+      ]
+    },
+    {
+      "key": "10-1",
+      "word": "ese",
+      "art": "chain",
+      "voice": "ese · 10/25 Recto · Salta a la cadena",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Pasa por ese pino alto"
+        ]
+      ]
+    },
+    {
+      "key": "10-2",
+      "word": "ese",
+      "art": "arch",
+      "voice": "ese · 10/25 Recto · Entra en el arco",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Pasa por ese pino alto"
+        ]
+      ]
+    },
+    {
+      "key": "11-0",
+      "word": "te levantas",
+      "art": "sunrise",
+      "voice": "★ +6 · te levantas · 11/25 Recto · Te levantas al amanecer · Acción",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Te levantas al amanecer · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "11-1",
+      "word": "te levantas",
+      "art": "steps",
+      "voice": "★ +6 · te levantas · 11/25 Recto · Salta los escalones",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Te levantas al amanecer · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "11-2",
+      "word": "te levantas",
+      "art": "flag",
+      "voice": "★ +6 · te levantas · 11/25 Recto · Alcanza la bandera",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Te levantas al amanecer · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "12-0",
+      "word": "abrigo",
+      "art": "coat",
+      "voice": "abrigo · 12/25 Recto · Ponte el abrigo · Acción",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Ponte el abrigo · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "12-1",
+      "word": "abrigo",
+      "art": "gust",
+      "voice": "abrigo · 12/25 Recto · Cruza el viento",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Ponte el abrigo · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "13-0",
+      "word": "me lavo",
+      "art": "fountain",
+      "voice": "me lavo · 13/25 Recto · Me lavo con agua. Llena el cubo · Acción",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Me lavo con agua. Llena el cubo · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "13-1",
+      "word": "me lavo",
+      "art": "bridge",
+      "voice": "me lavo · 13/25 Recto · Pasa sin saltar",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Me lavo con agua. Llena el cubo · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "13-2",
+      "word": "me lavo",
+      "art": "bath",
+      "voice": "me lavo · 13/25 Recto · Lleva agua al lavabo",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Me lavo con agua. Llena el cubo · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "14-0",
+      "word": "me despierto",
+      "art": "bell",
+      "voice": "me despierto · 14/25 Recto · Me despierto. Salta a la campana",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Me despierto. Salta a la campana"
+        ]
+      ]
+    },
+    {
+      "key": "14-1",
+      "word": "me despierto",
+      "art": "bed",
+      "voice": "me despierto · 14/25 Recto · Haz la cama · Acción",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Me despierto. Salta a la campana"
+        ]
+      ]
+    },
+    {
+      "key": "15-0",
+      "word": "después",
+      "art": "rock",
+      "voice": "después · 15/25 Recto · Salta la roca. Descansa después",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Salta la roca. Descansa después"
+        ]
+      ]
+    },
+    {
+      "key": "15-1",
+      "word": "después",
+      "art": "pine",
+      "voice": "después · 15/25 Recto · Descansa bajo el pino · Acción",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Salta la roca. Descansa después"
+        ]
+      ]
+    },
+    {
+      "key": "15-2",
+      "word": "después",
+      "art": "sunset",
+      "voice": "después · 15/25 Recto · Camina al atardecer",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Salta la roca. Descansa después"
+        ]
+      ]
+    },
+    {
+      "key": "16-0",
+      "word": "cena",
+      "art": "soup",
+      "voice": "★ +6 · cena · 16/25 Recto · Toma la sopa de la cena · Acción",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Toma la sopa de la cena · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "16-1",
+      "word": "cena",
+      "art": "crate",
+      "voice": "★ +6 · cena · 16/25 Recto · Rompe la caja",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Toma la sopa de la cena · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "16-2",
+      "word": "cena",
+      "art": "stack",
+      "voice": "★ +6 · cena · 16/25 Recto · Rompe la pila",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Toma la sopa de la cena · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "17-0",
+      "word": "mano",
+      "art": "bandage",
+      "voice": "mano · 17/25 Recto · Venda la mano · Acción",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Venda la mano · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "17-1",
+      "word": "mano",
+      "art": "stone",
+      "voice": "mano · 17/25 Recto · Salta la piedra",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Venda la mano · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "17-2",
+      "word": "mano",
+      "art": "hospital",
+      "voice": "mano · 17/25 Recto · Entrega la venda",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Venda la mano · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "18-0",
+      "word": "pie",
+      "art": "boot",
+      "voice": "pie · 18/25 Recto · Busca el pie junto a la bota",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Busca el pie junto a la bota"
+        ]
+      ]
+    },
+    {
+      "key": "18-1",
+      "word": "pie",
+      "art": "injured",
+      "voice": "pie · 18/25 Recto · Cura al viajero · Mantén Acción",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Busca el pie junto a la bota"
+        ]
+      ]
+    },
+    {
+      "key": "19-0",
+      "word": "me duele",
+      "art": "bandage",
+      "voice": "me duele · 19/25 Recto · Me duele. Busca la venda",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Me duele. Busca la venda"
+        ]
+      ]
+    },
+    {
+      "key": "19-1",
+      "word": "me duele",
+      "art": "balloon",
+      "voice": "me duele · 19/25 Recto · Suelta el globo · Acción",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Me duele. Busca la venda"
+        ]
+      ]
+    },
+    {
+      "key": "19-2",
+      "word": "me duele",
+      "art": "balloon",
+      "voice": "me duele · 19/25 Recto · Libera el otro · Acción",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Me duele. Busca la venda"
+        ]
+      ]
+    },
+    {
+      "key": "20-0",
+      "word": "primo",
+      "art": "child",
+      "voice": "primo · 20/25 Recto · Pide ayuda a tu primo · Acción",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Pide ayuda a tu primo · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "20-1",
+      "word": "primo",
+      "art": "greenTile",
+      "voice": "primo · 20/25 Recto · Corre al botón verde",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Pide ayuda a tu primo · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "20-2",
+      "word": "primo",
+      "art": "gate",
+      "voice": "primo · 20/25 Recto · Cruza la puerta",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Pide ayuda a tu primo · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "21-0",
+      "word": "amiga",
+      "art": "scarf",
+      "voice": "★ +6 · amiga · 21/25 Recto · Sigue la cinta de tu amiga",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Sigue la cinta de tu amiga"
+        ]
+      ]
+    },
+    {
+      "key": "21-1",
+      "word": "amiga",
+      "art": "stone",
+      "voice": "★ +6 · amiga · 21/25 Recto · Salta la piedra",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Sigue la cinta de tu amiga"
+        ]
+      ]
+    },
+    {
+      "key": "21-2",
+      "word": "amiga",
+      "art": "log",
+      "voice": "★ +6 · amiga · 21/25 Recto · Salta el tronco",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Sigue la cinta de tu amiga"
+        ]
+      ]
+    },
+    {
+      "key": "22-0",
+      "word": "mis",
+      "art": "mail",
+      "voice": "mis · 22/25 Recto · Recoge mis cartas · Acción",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Recoge mis cartas · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "22-1",
+      "word": "mis",
+      "art": "wagon",
+      "voice": "mis · 22/25 Recto · Lanza al carro · Acción",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Recoge mis cartas · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "23-0",
+      "word": "nuestros",
+      "art": "wheat",
+      "voice": "nuestros · 23/25 Recto · Nuestros carros llevan trigo · Acción",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Nuestros carros llevan trigo · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "23-1",
+      "word": "nuestros",
+      "art": "rail",
+      "voice": "nuestros · 23/25 Recto · Salta la valla",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Nuestros carros llevan trigo · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "23-2",
+      "word": "nuestros",
+      "art": "rail",
+      "voice": "nuestros · 23/25 Recto · Salta la otra valla",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Nuestros carros llevan trigo · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "24-0",
+      "word": "generoso",
+      "art": "bread",
+      "voice": "generoso · 24/25 Recto · Sé generoso. Toma el pan · Acción",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Sé generoso. Toma el pan · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "24-1",
+      "word": "generoso",
+      "art": "guard",
+      "voice": "generoso · 24/25 Recto · Comparte con el guardia",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Sé generoso. Toma el pan · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "24-2",
+      "word": "generoso",
+      "art": "child",
+      "voice": "generoso · 24/25 Recto · Dale pan al niño",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Sé generoso. Toma el pan · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "25-0",
+      "word": "celoso",
+      "art": "lion",
+      "voice": "celoso · 25/25 Recto · Huye del león celoso",
+      "spoken": [
+        [
+          24,
+          "es-ES",
+          "Huye del león celoso"
+        ]
+      ]
+    },
+    {
+      "key": "25-1",
+      "word": "celoso",
+      "art": "crate",
+      "voice": "celoso · 25/25 Recto · Salta la caja",
+      "spoken": [
+        [
+          24,
+          "es-ES",
+          "Huye del león celoso"
+        ]
+      ]
+    },
+    {
+      "key": "25-2",
+      "word": "celoso",
+      "art": "lamp",
+      "voice": "celoso · 25/25 Recto · Enciende el farol · Acción",
+      "spoken": [
+        [
+          24,
+          "es-ES",
+          "Huye del león celoso"
+        ]
+      ]
+    }
+  ],
+  "calls": [
+    [
+      0,
+      "es-ES",
+      "Pide un imán al mercader · Acción"
+    ],
+    [
+      1,
+      "es-ES",
+      "Ponte la camisa · Acción"
+    ],
+    [
+      2,
+      "es-ES",
+      "Baja la cuesta en carro · Acción"
+    ],
+    [
+      3,
+      "es-ES",
+      "Sigue esta flecha al este"
+    ],
+    [
+      4,
+      "es-ES",
+      "Busca la cara alegre"
+    ],
+    [
+      5,
+      "es-ES",
+      "Pide pan al médico · Acción"
+    ],
+    [
+      6,
+      "es-ES",
+      "Ponte el sombrero · Acción"
+    ],
+    [
+      7,
+      "es-ES",
+      "Sigue al abuelo"
+    ],
+    [
+      8,
+      "es-ES",
+      "Recoge el dinero con el imán · Acción"
+    ],
+    [
+      9,
+      "es-ES",
+      "Pasa por ese pino alto"
+    ],
+    [
+      10,
+      "es-ES",
+      "Te levantas al amanecer · Acción"
+    ],
+    [
+      11,
+      "es-ES",
+      "Ponte el abrigo · Acción"
+    ],
+    [
+      12,
+      "es-ES",
+      "Me lavo con agua. Llena el cubo · Acción"
+    ],
+    [
+      13,
+      "es-ES",
+      "Me despierto. Salta a la campana"
+    ],
+    [
+      14,
+      "es-ES",
+      "Salta la roca. Descansa después"
+    ],
+    [
+      15,
+      "es-ES",
+      "Toma la sopa de la cena · Acción"
+    ],
+    [
+      16,
+      "es-ES",
+      "Venda la mano · Acción"
+    ],
+    [
+      17,
+      "es-ES",
+      "Busca el pie junto a la bota"
+    ],
+    [
+      18,
+      "es-ES",
+      "Me duele. Busca la venda"
+    ],
+    [
+      19,
+      "es-ES",
+      "Pide ayuda a tu primo · Acción"
+    ],
+    [
+      20,
+      "es-ES",
+      "Sigue la cinta de tu amiga"
+    ],
+    [
+      21,
+      "es-ES",
+      "Recoge mis cartas · Acción"
+    ],
+    [
+      22,
+      "es-ES",
+      "Nuestros carros llevan trigo · Acción"
+    ],
+    [
+      23,
+      "es-ES",
+      "Sé generoso. Toma el pan · Acción"
+    ],
+    [
+      24,
+      "es-ES",
+      "Huye del león celoso"
+    ]
+  ],
+  "done": true,
+  "awarded": 25,
+  "shots": 235
+}

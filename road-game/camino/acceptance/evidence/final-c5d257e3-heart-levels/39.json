@@ -1,0 +1,279 @@
+{
+  "build": "c5d257e3e7d9dbaca20ea27653dded7133793bae8bf1b1e59e784492f223b5f8",
+  "demoHash": "5e3a889f9f6a3bb9d36a8345f33473b6fa7076c9067b944c2f5121ecaba2c18a",
+  "game": 39,
+  "renderer": "Canvas fallback",
+  "touch": {
+    "passed": true,
+    "start": {
+      "active": true,
+      "bonus": true,
+      "n": 0,
+      "x": 1.11,
+      "y": 0.07,
+      "v": 0,
+      "t": 1.1333333333333317,
+      "dir": 1,
+      "task": "terminar"
+    },
+    "movement": {
+      "active": true,
+      "bonus": true,
+      "n": 0,
+      "x": 1.5605970762620516,
+      "y": 0.07,
+      "v": 0,
+      "t": 1.8166666666666627,
+      "dir": 1,
+      "task": "terminar"
+    },
+    "paused": "EL CAMINO　 /　 LA HUIDA\nPaused · Pausa\n★ 0/5 · +6 monedas por misión · 3 = escudo · 5 = +20\nPalabras +10 · 0 pts · 0/23\nSeguir · Las tres llaves del río\n\nMantén un lado para moverte y toca para saltar. Usa Acción para interactuar o bajar.\n\nBeginner\nOriginal pace\nHow to play\n\nArrastra para girar o mantén un lado. Toca para saltar. Desliza hacia abajo para frenar o usa Acción.\n\nLos tres muelles\n\nSin casco\nCasco 1\nCasco 2\nCasco 3\nCasco 4\nCasco 5\nCasco 6\nCasco 7\nCasco 8\nPistas 8 · Escudo 5 · Rescates 3 · Monedas ×2 · Fragmentos 0/3\nMapa · La Última Jornada\nElegir entre los 40 caminos\nRestart challengeResume · Seguir",
+    "armor": {
+      "lives": 7,
+      "hints": 8,
+      "shield": 5,
+      "revive": 3,
+      "enemySlow": 0.7,
+      "coinBonus": 2
+    },
+    "startupSpeech": [
+      {
+        "text": "Reconoce las formas, tira de la cuerda y eleva la esclusa.",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "flecha",
+        "language": "es-ES",
+        "volume": 1
+      }
+    ],
+    "speech": [
+      {
+        "text": "Reconoce las formas, tira de la cuerda y eleva la esclusa.",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "flecha",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Busca la llave cuadrada.",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "cuadrada",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "cuadrada",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "flecha",
+        "language": "es-ES",
+        "volume": 1
+      }
+    ],
+    "input": [
+      {
+        "type": "pointerdown",
+        "id": 2,
+        "target": "fullMode"
+      },
+      {
+        "type": "pointerup",
+        "id": 2,
+        "target": "fullMode"
+      },
+      {
+        "type": "pointerdown",
+        "id": 3,
+        "target": "start"
+      },
+      {
+        "type": "pointerup",
+        "id": 3,
+        "target": "start"
+      },
+      {
+        "type": "pointerdown",
+        "id": 4,
+        "target": "skipHelp"
+      },
+      {
+        "type": "pointerup",
+        "id": 4,
+        "target": "skipHelp"
+      },
+      {
+        "type": "pointerdown",
+        "id": 5,
+        "target": "voice"
+      },
+      {
+        "type": "pointerup",
+        "id": 5,
+        "target": "voice"
+      },
+      {
+        "type": "pointerdown",
+        "id": 6,
+        "target": "BUTTON"
+      },
+      {
+        "type": "pointerup",
+        "id": 6,
+        "target": "BUTTON"
+      },
+      {
+        "type": "pointerdown",
+        "id": 7,
+        "target": "jumpKey"
+      },
+      {
+        "type": "pointerup",
+        "id": 7,
+        "target": "jumpKey"
+      },
+      {
+        "type": "pointerdown",
+        "id": 8,
+        "target": "BUTTON"
+      },
+      {
+        "type": "pointerup",
+        "id": 8,
+        "target": "BUTTON"
+      },
+      {
+        "type": "pointerdown",
+        "id": 9,
+        "target": "CANVAS"
+      },
+      {
+        "type": "pointerup",
+        "id": 9,
+        "target": "CANVAS"
+      }
+    ],
+    "portrait": {
+      "canvas": [
+        0,
+        0,
+        390,
+        744
+      ],
+      "header": [
+        8,
+        5,
+        374,
+        80
+      ],
+      "buttons": [
+        {
+          "rect": [
+            10,
+            670,
+            46,
+            62
+          ],
+          "background": "rgba(14, 35, 56, 0.282)",
+          "text": "←"
+        },
+        {
+          "rect": [
+            62,
+            670,
+            46,
+            62
+          ],
+          "background": "rgba(14, 35, 56, 0.282)",
+          "text": "→"
+        },
+        {
+          "rect": [
+            269.03125,
+            670,
+            49.25,
+            62
+          ],
+          "background": "rgba(24, 59, 70, 0.282)",
+          "text": "Jump"
+        },
+        {
+          "rect": [
+            324.28125,
+            670,
+            55.71875,
+            62
+          ],
+          "background": "rgba(14, 35, 56, 0.282)",
+          "text": "Suelta"
+        }
+      ]
+    },
+    "landscape": {
+      "canvas": [
+        0,
+        0,
+        844,
+        390
+      ],
+      "header": [
+        8,
+        5,
+        828,
+        80
+      ],
+      "buttons": [
+        {
+          "rect": [
+            10,
+            332,
+            46,
+            46
+          ],
+          "background": "rgba(14, 35, 56, 0.282)",
+          "text": "←"
+        },
+        {
+          "rect": [
+            62,
+            332,
+            46,
+            46
+          ],
+          "background": "rgba(14, 35, 56, 0.282)",
+          "text": "→"
+        },
+        {
+          "rect": [
+            700.0625,
+            332,
+            59.65625,
+            46
+          ],
+          "background": "rgba(24, 59, 70, 0.282)",
+          "text": "Jump"
+        },
+        {
+          "rect": [
+            765.71875,
+            332,
+            68.28125,
+            46
+          ],
+          "background": "rgba(14, 35, 56, 0.282)",
+          "text": "Suelta"
+        }
+      ]
+    },
+    "errors": []
+  }
+}

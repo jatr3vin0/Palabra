@@ -1,0 +1,10 @@
+P|Fire dots lacked a stomp warning. Added dust, ¡pisa! and an expanding shock ring.
+P|Bell pitches and targeting worked. Added escucha over the current target.
+C|Three pulls require a fresh opening each time, accelerate attacks and count in Spanish.
+P|Added a landing shadow to the falling rock in the peligro zone.
+P|Jumping bypassed a static strip. The moving sweep now catches jumps and spares the crouched trench.
+P|The key reduced speed and jump height but there was no double jump to lose. Free hands now allow a second jump and a defensive strike.
+P|The floor only hurt players. Added first-impact cracks and a second-impact lava stun on Maul with a one-time reward.
+C|First and second bells in sequence stun Maul for one pull.
+P|The anchor was invisible. Added a pillar and a named roar warning.
+P|The chase and gate worked. The floor now collapses behind the giant.

@@ -1,0 +1,10 @@
+P|The burden changed speed but there was no marked impassable incline. Added a heavy limit and ledge.
+P|Stomps paid coins without breaking a floor. Added cracking, an opening at the impact site and a collectible cave reward.
+P|Uphill drag worked on a flat screen. The terrain and camera now rise with the climb.
+C|Wind and rolling rocks interrupt unbraced waiting inside the light.
+P|The falling bag caused damage but lacked a name and impact event. Added both.
+P|The new jump existed without a visible return ledge. Both ledges now appear before release and the return is marked libre.
+P|A floating heart acted as the block. Added a stone marker that releases the heart only after transformation.
+C|Pursuers reverse direction after release and the stomp bounce doubles.
+P|The steering cues worked but single icons paid two coins. Added actual coin lines.
+P|Remaining hearts already converted to coins. Added the amount to the gate feedback.

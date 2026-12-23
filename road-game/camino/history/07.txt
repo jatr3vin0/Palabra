@@ -1,0 +1,10 @@
+P|Only a water tuft existed. Added a harvestable root, color clues and spoken hold instructions.
+P|The haze barely obscured anything. Vents now whiten the room with a readable floor direction until plugged.
+C|Dust builds to a backward sneeze and fresh air clears it.
+P|Heavy barrels could be walked through. Added push resistance and a visible vent at the plug position.
+P|Only the return crossing could throw the player off. Both crossings now need balance and crouching is visible.
+C|The brazier lights the candle and running extinguishes it.
+P|Water silently reset the enemy. The pot now travels to a spinning enemy and disperses it temporarily.
+P|The buried air switch worked but the sweep was invisible. Added a spinning dust trail.
+P|There was no reachable upper beam. Bounce from a barrel or devil and collect the SUBE arc for a shield.
+P|The reverse route had a timer and smoke but no ignition. Added advancing flames.

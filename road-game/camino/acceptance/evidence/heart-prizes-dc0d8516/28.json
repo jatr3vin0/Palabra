@@ -1,0 +1,98 @@
+{
+  "game": 28,
+  "build": "dc0d8516768a1e4863d2ef32a04a0b68c992ab156a6597761d1ee4d7434b18f1",
+  "errors": [],
+  "final": {
+    "prizes": [
+      {
+        "level": "challenge",
+        "point": 0,
+        "action": "Altura de sal",
+        "lives": 5,
+        "frame": 1264
+      },
+      {
+        "level": "challenge",
+        "point": 1,
+        "action": "Altura de sal",
+        "lives": 6,
+        "frame": 1816
+      },
+      {
+        "level": "path/0",
+        "point": 0,
+        "action": "el almuerzo",
+        "lives": 7,
+        "frame": 1477
+      },
+      {
+        "level": "path/0",
+        "point": 1,
+        "action": "tener sed",
+        "lives": 9,
+        "frame": 3172
+      },
+      {
+        "level": "path/1",
+        "point": 0,
+        "action": "pensar",
+        "lives": 10,
+        "frame": 5646
+      },
+      {
+        "level": "path/1",
+        "point": 1,
+        "action": "probarse",
+        "lives": 11,
+        "frame": 7643
+      },
+      {
+        "level": "path/2",
+        "point": 0,
+        "action": "ahorrar",
+        "lives": 12,
+        "frame": 10479
+      },
+      {
+        "level": "path/2",
+        "point": 1,
+        "action": "el manto",
+        "lives": 13,
+        "frame": 12389
+      },
+      {
+        "level": "path/3",
+        "point": 0,
+        "action": "la promesa",
+        "lives": 14,
+        "frame": 15380
+      },
+      {
+        "level": "path/3",
+        "point": 1,
+        "action": "la paz",
+        "lives": 15,
+        "frame": 17342
+      },
+      {
+        "level": "path/4",
+        "point": 0,
+        "action": "temer",
+        "lives": 16,
+        "frame": 19028
+      },
+      {
+        "level": "path/4",
+        "point": 1,
+        "action": "aunque",
+        "lives": 17,
+        "frame": 21917
+      }
+    ],
+    "lives": 17,
+    "awarded": 24,
+    "inChallenge": false,
+    "done": true
+  },
+  "passed": true
+}

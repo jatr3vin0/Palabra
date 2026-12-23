@@ -1,0 +1,556 @@
+[
+  {
+    "word": "cero",
+    "prompt": "Vacía el saco en el cuenco y salta al bloque cero.",
+    "correction": "Sin monedas en el saco quedan cero.",
+    "actions": [
+      {
+        "art": "bag",
+        "move": "press",
+        "recovery": "cero · ← Izquierda"
+      },
+      {
+        "art": "#0",
+        "move": "jump",
+        "recovery": "cero · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "coin"
+    ]
+  },
+  {
+    "word": "martes",
+    "prompt": "Elige el martes y frena antes de pasar por la abertura pequeña.",
+    "correction": "El lunes va antes del martes.",
+    "actions": [
+      {
+        "art": "@martes",
+        "move": "door",
+        "recovery": "martes · Derecha →"
+      },
+      {
+        "art": "tunnel",
+        "move": "press",
+        "recovery": "martes · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "@lunes"
+    ]
+  },
+  {
+    "word": "cuatro",
+    "prompt": "Salta bajo el cuatro y sigue las cuatro monedas hasta la caja.",
+    "correction": "Elige el cuatro, no el nueve.",
+    "actions": [
+      {
+        "art": "#4",
+        "move": "jump",
+        "recovery": "cuatro · ← Izquierda"
+      },
+      {
+        "art": "chest",
+        "move": "press",
+        "recovery": "cuatro · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "#9"
+    ]
+  },
+  {
+    "word": "viernes",
+    "prompt": "Entrega el paquete del viernes antes del fin de semana.",
+    "correction": "El sábado ya es fin de semana.",
+    "actions": [
+      {
+        "art": "gift",
+        "move": "touch",
+        "recovery": "viernes · Derecha →"
+      },
+      {
+        "art": "@viernes",
+        "move": "deliver",
+        "recovery": "viernes · ← Izquierda"
+      },
+      {
+        "art": "bell",
+        "move": "jump",
+        "recovery": "viernes · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "@sábado"
+    ]
+  },
+  {
+    "word": "siete",
+    "prompt": "Golpea el siete y rebota en el tambor para alcanzar la torre.",
+    "correction": "El uno no tiene barra horizontal.",
+    "actions": [
+      {
+        "art": "#7",
+        "move": "jump",
+        "recovery": "siete · Derecha →"
+      },
+      {
+        "art": "drum",
+        "move": "jump",
+        "recovery": "siete · ← Izquierda"
+      },
+      {
+        "art": "star",
+        "move": "jump",
+        "recovery": "siete · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "#1"
+    ]
+  },
+  {
+    "word": "hoy",
+    "prompt": "Lleva el mensaje de hoy por lo alto de la muralla.",
+    "correction": "El mensaje de ayer ya llegó.",
+    "actions": [
+      {
+        "art": "@hoy",
+        "move": "touch",
+        "recovery": "hoy · ← Izquierda"
+      },
+      {
+        "art": "slot",
+        "move": "deliver",
+        "recovery": "hoy · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "@ayer"
+    ]
+  },
+  {
+    "word": "diez",
+    "prompt": "Reúne dos grupos de cinco y salta al diez.",
+    "correction": "Cinco y cinco suman diez.",
+    "actions": [
+      {
+        "art": "#5",
+        "move": "touch",
+        "recovery": "diez · Derecha →"
+      },
+      {
+        "art": "#5",
+        "move": "touch",
+        "recovery": "diez · ← Izquierda"
+      },
+      {
+        "art": "#10",
+        "move": "jump",
+        "recovery": "diez · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "#15"
+    ]
+  },
+  {
+    "word": "febrero",
+    "prompt": "Tira de la palanca de febrero y recoge la hoja de veintiocho días.",
+    "correction": "Enero tiene treinta y un días.",
+    "actions": [
+      {
+        "art": "@febrero",
+        "move": "press",
+        "recovery": "febrero · ← Izquierda"
+      },
+      {
+        "art": "@28",
+        "move": "jump",
+        "recovery": "febrero · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "@enero",
+      "@31"
+    ]
+  },
+  {
+    "word": "hace sol",
+    "prompt": "Hace sol. Abre la puerta iluminada y seca el paño.",
+    "correction": "La luna deja el paño mojado.",
+    "actions": [
+      {
+        "art": "sunGate",
+        "move": "door",
+        "recovery": "hace sol · Derecha →"
+      },
+      {
+        "art": "linen",
+        "move": "jump",
+        "recovery": "hace sol · ← Izquierda"
+      },
+      {
+        "art": "redLine",
+        "move": "deliver",
+        "recovery": "hace sol · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "moonGate"
+    ]
+  },
+  {
+    "word": "catorce",
+    "prompt": "Salta al catorce y toca las dos campanas de la torre.",
+    "correction": "Busca el uno delante del cuatro.",
+    "actions": [
+      {
+        "art": "#14",
+        "move": "jump",
+        "recovery": "catorce · ← Izquierda"
+      },
+      {
+        "art": "bell",
+        "move": "jump",
+        "recovery": "catorce · ← Izquierda"
+      },
+      {
+        "art": "bell",
+        "move": "jump",
+        "recovery": "catorce · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "#41"
+    ]
+  },
+  {
+    "word": "mayo",
+    "prompt": "Abre el paso de mayo y riega las flores antes del rodillo.",
+    "correction": "Abril tiene otro paso.",
+    "actions": [
+      {
+        "art": "@mayo",
+        "move": "press",
+        "recovery": "mayo · Derecha →"
+      },
+      {
+        "art": "jug",
+        "move": "touch",
+        "recovery": "mayo · ← Izquierda"
+      },
+      {
+        "art": "flower",
+        "move": "deliver",
+        "recovery": "mayo · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "@abril"
+    ]
+  },
+  {
+    "word": "nieve",
+    "prompt": "Recoge nieve y congela el charco. Frena sobre la marca.",
+    "correction": "La arena no congela el agua.",
+    "actions": [
+      {
+        "art": "snow",
+        "move": "touch",
+        "recovery": "nieve · ← Izquierda"
+      },
+      {
+        "art": "pool",
+        "move": "wide",
+        "recovery": "nieve · Derecha →"
+      },
+      {
+        "art": "pad",
+        "move": "press",
+        "recovery": "nieve · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "sand"
+    ]
+  },
+  {
+    "word": "nuevo",
+    "prompt": "Lanza el cántaro nuevo al carro desde la raya dorada.",
+    "correction": "El viejo está agrietado. Toca para lanzar.",
+    "actions": [
+      {
+        "art": "jug",
+        "move": "touch",
+        "recovery": "nuevo · Derecha →"
+      },
+      {
+        "art": "wagon",
+        "move": "toss",
+        "recovery": "nuevo · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "cracked"
+    ]
+  },
+  {
+    "word": "sucio",
+    "prompt": "Recoge el paño sucio y lánzalo a la bañera.",
+    "correction": "La ropa limpia ya está colgada.",
+    "actions": [
+      {
+        "art": "dirty",
+        "move": "touch",
+        "recovery": "sucio · ← Izquierda"
+      },
+      {
+        "art": "bath",
+        "move": "toss",
+        "recovery": "sucio · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "linen"
+    ]
+  },
+  {
+    "word": "diecisiete",
+    "prompt": "Golpea el diecisiete. Desvía el rodillo con la placa.",
+    "correction": "Busca un uno y un siete.",
+    "actions": [
+      {
+        "art": "#17",
+        "move": "jump",
+        "recovery": "diecisiete · Derecha →"
+      },
+      {
+        "art": "pad",
+        "move": "press",
+        "recovery": "diecisiete · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "#71"
+    ]
+  },
+  {
+    "word": "agosto",
+    "prompt": "Abre el paso de agosto y salta a la cornisa con el resorte.",
+    "correction": "Julio llega antes.",
+    "actions": [
+      {
+        "art": "@agosto",
+        "move": "press",
+        "recovery": "agosto · ← Izquierda"
+      },
+      {
+        "art": "spring",
+        "move": "dip",
+        "recovery": "agosto · Derecha →"
+      },
+      {
+        "art": "star",
+        "move": "jump",
+        "recovery": "agosto · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "@julio"
+    ]
+  },
+  {
+    "word": "seco",
+    "prompt": "Busca el sendero seco. Lleva la leña a la estufa.",
+    "correction": "El paso azul está mojado.",
+    "actions": [
+      {
+        "art": "sand",
+        "move": "dip",
+        "recovery": "seco · Derecha →"
+      },
+      {
+        "art": "boards",
+        "move": "touch",
+        "recovery": "seco · ← Izquierda"
+      },
+      {
+        "art": "fire",
+        "move": "deliver",
+        "recovery": "seco · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "pool"
+    ]
+  },
+  {
+    "word": "primavera",
+    "prompt": "Planta en primavera y cruza el hueco sobre las flores.",
+    "correction": "La nieve pertenece al invierno.",
+    "actions": [
+      {
+        "art": "seed",
+        "move": "press",
+        "recovery": "primavera · ← Izquierda"
+      },
+      {
+        "art": "flower",
+        "move": "jump",
+        "recovery": "primavera · ← Izquierda"
+      },
+      {
+        "art": "flower",
+        "move": "jump",
+        "recovery": "primavera · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "snow"
+    ]
+  },
+  {
+    "word": "cómo",
+    "prompt": "¿Cómo enviarás la carta? Llévala al palomar y salta junto al ave.",
+    "correction": "La jaula vacía no puede llevarla.",
+    "actions": [
+      {
+        "art": "mail",
+        "move": "touch",
+        "recovery": "cómo · Derecha →"
+      },
+      {
+        "art": "dove",
+        "move": "jump",
+        "recovery": "cómo · ← Izquierda"
+      },
+      {
+        "art": "slot",
+        "move": "deliver",
+        "recovery": "cómo · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "cell"
+    ]
+  },
+  {
+    "word": "veinte",
+    "prompt": "Activa dos decenas y salta al veinte para abrir el arco.",
+    "correction": "Diez y diez suman veinte.",
+    "actions": [
+      {
+        "art": "#10",
+        "move": "press",
+        "recovery": "veinte · ← Izquierda"
+      },
+      {
+        "art": "#10",
+        "move": "press",
+        "recovery": "veinte · Derecha →"
+      },
+      {
+        "art": "#20",
+        "move": "jump",
+        "recovery": "veinte · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "#12"
+    ]
+  },
+  {
+    "word": "diciembre",
+    "prompt": "Lleva la rama de diciembre al pino del último arco.",
+    "correction": "Busca el mes que cierra el año.",
+    "actions": [
+      {
+        "art": "@diciembre",
+        "move": "door",
+        "recovery": "diciembre · Derecha →"
+      },
+      {
+        "art": "pine",
+        "move": "deliver",
+        "recovery": "diciembre · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "@noviembre"
+    ]
+  },
+  {
+    "word": "cuándo",
+    "prompt": "¿Cuándo sale la luna? Espera al atardecer y entra por la noche.",
+    "correction": "El amanecer trae el sol.",
+    "actions": [
+      {
+        "art": "sunset",
+        "move": "press",
+        "recovery": "cuándo · ← Izquierda"
+      },
+      {
+        "art": "moonGate",
+        "move": "door",
+        "recovery": "cuándo · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "sunrise"
+    ]
+  },
+  {
+    "word": "tengo",
+    "prompt": "Tengo un billete. Súbete a la vagoneta y salta las dos barreras.",
+    "correction": "Recoge el billete y salta dos veces.",
+    "actions": [
+      {
+        "art": "card",
+        "move": "touch",
+        "recovery": "tengo · ← Izquierda"
+      },
+      {
+        "art": "wagon",
+        "move": "deliver",
+        "recovery": "tengo · ← Izquierda"
+      },
+      {
+        "art": "crate",
+        "move": "jump",
+        "recovery": "tengo · ← Izquierda"
+      },
+      {
+        "art": "crate",
+        "move": "jump",
+        "recovery": "tengo · ← Izquierda"
+      }
+    ],
+    "alternatives": []
+  },
+  {
+    "word": "dice",
+    "prompt": "El guardia dice «toca la campana y entra por el arco».",
+    "correction": "El tambor suena distinto. Busca la campana.",
+    "actions": [
+      {
+        "art": "guard",
+        "move": "touch",
+        "recovery": "dice · Derecha →"
+      },
+      {
+        "art": "bell",
+        "move": "jump",
+        "recovery": "dice · ← Izquierda"
+      },
+      {
+        "art": "arch",
+        "move": "door",
+        "recovery": "dice · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "drum"
+    ]
+  }
+]

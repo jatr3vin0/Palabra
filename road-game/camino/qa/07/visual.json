@@ -1,0 +1,979 @@
+{
+  "seen": [
+    {
+      "key": "01-0",
+      "word": "la vela",
+      "art": "fire",
+      "voice": "★ +6 · la vela · 1/24 Derecha → · Toma fuego para la vela · Acción\nthe candle",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Toma fuego para la vela"
+        ]
+      ]
+    },
+    {
+      "key": "01-1",
+      "word": "la vela",
+      "art": "barrel",
+      "voice": "★ +6 · la vela · 1/24 Derecha → · Empuja el barril a la derecha\nthe candle",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Toma fuego para la vela"
+        ]
+      ]
+    },
+    {
+      "key": "01-2",
+      "word": "la vela",
+      "art": "candle",
+      "voice": "★ +6 · la vela · 1/24 Derecha → · Sube · Enciende la vela · Acción\nthe candle",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Toma fuego para la vela"
+        ]
+      ]
+    },
+    {
+      "key": "02-0",
+      "word": "el dragón",
+      "art": "dragon",
+      "voice": "el dragón · 2/24 Derecha → · Sube · Despierta al dragón · Acción",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "el dragón. Despierta al dragón"
+        ]
+      ]
+    },
+    {
+      "key": "02-1",
+      "word": "el dragón",
+      "art": "crate",
+      "voice": "el dragón · 2/24 Derecha → · Salta a la primera caja",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "el dragón. Despierta al dragón"
+        ]
+      ]
+    },
+    {
+      "key": "02-2",
+      "word": "el dragón",
+      "art": "crate",
+      "voice": "el dragón · 2/24 Derecha → · Salta a la segunda caja",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "el dragón. Despierta al dragón"
+        ]
+      ]
+    },
+    {
+      "key": "02-3",
+      "word": "el dragón",
+      "art": "window",
+      "voice": "el dragón · 2/24 Derecha → · Baja · Escapa por la ventana",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "el dragón. Despierta al dragón"
+        ]
+      ]
+    },
+    {
+      "key": "03-0",
+      "word": "hasta mañana",
+      "art": "window",
+      "voice": "hasta mañana · 3/24 Derecha → · Baja · Cierra la ventana hasta mañana · Acción",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Cierra la ventana hasta mañana"
+        ]
+      ]
+    },
+    {
+      "key": "03-1",
+      "word": "hasta mañana",
+      "art": "wave",
+      "voice": "hasta mañana · 3/24 Derecha → · Sube · Despídete con dos saltos",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Cierra la ventana hasta mañana"
+        ]
+      ]
+    },
+    {
+      "key": "04-0",
+      "word": "soy",
+      "art": "mirror",
+      "voice": "soy · 4/24 Derecha → · Baja · Soy yo. Mira el espejo · Acción",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Soy yo. Mira el espejo"
+        ]
+      ]
+    },
+    {
+      "key": "04-1",
+      "word": "soy",
+      "art": "pad",
+      "voice": "soy · 4/24 ← Izquierda · Pisa la placa",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Soy yo. Mira el espejo"
+        ]
+      ]
+    },
+    {
+      "key": "05-0",
+      "word": "el piano",
+      "art": "piano",
+      "voice": "★ +6 · el piano · 5/24 Derecha → · Salta al piano",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "el piano. Salta al piano"
+        ]
+      ]
+    },
+    {
+      "key": "05-1",
+      "word": "el piano",
+      "art": "piano",
+      "voice": "★ +6 · el piano · 5/24 Derecha → · Toca la segunda tecla",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "el piano. Salta al piano"
+        ]
+      ]
+    },
+    {
+      "key": "05-2",
+      "word": "el piano",
+      "art": "piano",
+      "voice": "★ +6 · el piano · 5/24 Derecha → · Baja · Toca la última tecla",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "el piano. Salta al piano"
+        ]
+      ]
+    },
+    {
+      "key": "06-0",
+      "word": "el telescopio",
+      "art": "scope",
+      "voice": "el telescopio · 6/24 Derecha → · Sube · Apunta el telescopio · Acción",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Apunta el telescopio"
+        ]
+      ]
+    },
+    {
+      "key": "06-1",
+      "word": "el telescopio",
+      "art": "star",
+      "voice": "el telescopio · 6/24 Derecha → · Salta a la estrella",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Apunta el telescopio"
+        ]
+      ]
+    },
+    {
+      "key": "07-0",
+      "word": "el miedo",
+      "art": "switch",
+      "voice": "el miedo · 7/24 Derecha → · Baja · Enciende la luz contra el miedo · Acción",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Enciende la luz contra el miedo"
+        ]
+      ]
+    },
+    {
+      "key": "07-1",
+      "word": "el miedo",
+      "art": "mouse",
+      "voice": "el miedo · 7/24 Derecha → · Espera junto al ratón",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Enciende la luz contra el miedo"
+        ]
+      ]
+    },
+    {
+      "key": "08-0",
+      "word": "de nada",
+      "art": "hat",
+      "voice": "de nada · 8/24 Derecha → · Sube · De nada. Toma el sombrero · Acción",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "De nada. Toma el sombrero"
+        ]
+      ]
+    },
+    {
+      "key": "08-1",
+      "word": "de nada",
+      "art": "wave",
+      "voice": "de nada · 8/24 Derecha → · Sube · Devuélvelo al guía · Acción",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "De nada. Toma el sombrero"
+        ]
+      ]
+    },
+    {
+      "key": "09-0",
+      "word": "familia",
+      "art": "child",
+      "voice": "familia · 9/24 Derecha → · Baja · Busca al niño de la familia · Acción",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Busca al niño de la familia"
+        ]
+      ]
+    },
+    {
+      "key": "09-1",
+      "word": "familia",
+      "art": "mother",
+      "voice": "familia · 9/24 Derecha → · Sube · Reúnete con la madre · Acción",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Busca al niño de la familia"
+        ]
+      ]
+    },
+    {
+      "key": "09-2",
+      "word": "familia",
+      "art": "table",
+      "voice": "familia · 9/24 Derecha → · Baja · Llévalos a la mesa · Acción",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Busca al niño de la familia"
+        ]
+      ]
+    },
+    {
+      "key": "10-0",
+      "word": "el aceite",
+      "art": "oil",
+      "voice": "★ +6 · el aceite · 10/24 Derecha → · Toma el aceite · Acción",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Toma el aceite"
+        ]
+      ]
+    },
+    {
+      "key": "10-1",
+      "word": "el aceite",
+      "art": "fan",
+      "voice": "★ +6 · el aceite · 10/24 ← Izquierda · Baja · Lubrica el ventilador · Acción",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Toma el aceite"
+        ]
+      ]
+    },
+    {
+      "key": "10-2",
+      "word": "el aceite",
+      "art": "door",
+      "voice": "★ +6 · el aceite · 10/24 Derecha → · Cruza la puerta",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Toma el aceite"
+        ]
+      ]
+    },
+    {
+      "key": "11-0",
+      "word": "noche",
+      "art": "moon",
+      "voice": "noche · 11/24 Derecha → · Sube · Cierra las cortinas de noche · Acción",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Cierra las cortinas de noche"
+        ]
+      ]
+    },
+    {
+      "key": "11-1",
+      "word": "noche",
+      "art": "jug",
+      "voice": "noche · 11/24 Derecha → · Baja · Toma la jarra · Acción",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Cierra las cortinas de noche"
+        ]
+      ]
+    },
+    {
+      "key": "11-2",
+      "word": "noche",
+      "art": "trough",
+      "voice": "noche · 11/24 Derecha → · Moja el canal · Acción",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Cierra las cortinas de noche"
+        ]
+      ]
+    },
+    {
+      "key": "12-0",
+      "word": "el bastón",
+      "art": "stick",
+      "voice": "el bastón · 12/24 Derecha → · Sube · Recoge el bastón · Acción",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Recoge el bastón"
+        ]
+      ]
+    },
+    {
+      "key": "12-1",
+      "word": "el bastón",
+      "art": "greenTile",
+      "voice": "el bastón · 12/24 Derecha → · Sube · Rebota en el verde",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Recoge el bastón"
+        ]
+      ]
+    },
+    {
+      "key": "12-2",
+      "word": "el bastón",
+      "art": "greenTile",
+      "voice": "el bastón · 12/24 Derecha → · Baja · Rebota otra vez",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Recoge el bastón"
+        ]
+      ]
+    },
+    {
+      "key": "13-0",
+      "word": "el cactus",
+      "art": "jug",
+      "voice": "el cactus · 13/24 ← Izquierda · Baja · Toma agua para el cactus · Acción",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Toma agua para el cactus"
+        ]
+      ]
+    },
+    {
+      "key": "13-1",
+      "word": "el cactus",
+      "art": "cactus",
+      "voice": "el cactus · 13/24 Derecha → · Sube · Riega el cactus · Acción",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Toma agua para el cactus"
+        ]
+      ]
+    },
+    {
+      "key": "13-2",
+      "word": "el cactus",
+      "art": "flower",
+      "voice": "el cactus · 13/24 Derecha → · Rebota en la flor",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Toma agua para el cactus"
+        ]
+      ]
+    },
+    {
+      "key": "14-0",
+      "word": "las joyas",
+      "art": "magnet",
+      "voice": "las joyas · 14/24 Derecha → · Baja · Usa el imán para las joyas · Acción",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Usa el imán para las joyas"
+        ]
+      ]
+    },
+    {
+      "key": "14-1",
+      "word": "las joyas",
+      "art": "shard",
+      "voice": "las joyas · 14/24 ← Izquierda · Atrae la primera joya",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Usa el imán para las joyas"
+        ]
+      ]
+    },
+    {
+      "key": "14-2",
+      "word": "las joyas",
+      "art": "shard",
+      "voice": "las joyas · 14/24 ← Izquierda · Atrae la segunda",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Usa el imán para las joyas"
+        ]
+      ]
+    },
+    {
+      "key": "14-3",
+      "word": "las joyas",
+      "art": "shard",
+      "voice": "las joyas · 14/24 ← Izquierda · Atrae la última",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Usa el imán para las joyas"
+        ]
+      ]
+    },
+    {
+      "key": "15-0",
+      "word": "el globo",
+      "art": "balloon",
+      "voice": "★ +6 · el globo · 15/24 Derecha → · Infla el globo · Acción",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Infla el globo"
+        ]
+      ]
+    },
+    {
+      "key": "15-1",
+      "word": "el globo",
+      "art": "window",
+      "voice": "★ +6 · el globo · 15/24 Derecha → · Sal por la ventana",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Infla el globo"
+        ]
+      ]
+    },
+    {
+      "key": "16-0",
+      "word": "el reloj",
+      "art": "clock",
+      "voice": "el reloj · 16/24 Derecha → · Activa el reloj al sonar · Acción",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Activa el reloj al sonar"
+        ]
+      ]
+    },
+    {
+      "key": "16-1",
+      "word": "el reloj",
+      "art": "switch",
+      "voice": "el reloj · 16/24 Derecha → · Abre el desagüe · Acción",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Activa el reloj al sonar"
+        ]
+      ]
+    },
+    {
+      "key": "17-0",
+      "word": "el candado",
+      "art": "key",
+      "voice": "el candado · 17/24 Derecha → · Baja · Toma la llave del candado · Acción",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Toma la llave del candado"
+        ]
+      ]
+    },
+    {
+      "key": "17-1",
+      "word": "el candado",
+      "art": "lock",
+      "voice": "el candado · 17/24 Derecha → · Abre el candado · Acción",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Toma la llave del candado"
+        ]
+      ]
+    },
+    {
+      "key": "18-0",
+      "word": "el gigante",
+      "art": "apple",
+      "voice": "el gigante · 18/24 Derecha → · Come la fruta del gigante · Acción",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Come la fruta del gigante"
+        ]
+      ]
+    },
+    {
+      "key": "18-1",
+      "word": "el gigante",
+      "art": "cracked",
+      "voice": "el gigante · 18/24 Derecha → · Derriba el muro",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Come la fruta del gigante"
+        ]
+      ]
+    },
+    {
+      "key": "18-2",
+      "word": "el gigante",
+      "art": "cracked",
+      "voice": "el gigante · 18/24 Derecha → · Rompe el otro muro",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Come la fruta del gigante"
+        ]
+      ]
+    },
+    {
+      "key": "19-0",
+      "word": "el arcoíris",
+      "art": "spring",
+      "voice": "el arcoíris · 19/24 Derecha → · Sube · Rebota hacia el arcoíris",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Rebota hacia el arcoíris"
+        ]
+      ]
+    },
+    {
+      "key": "19-1",
+      "word": "el arcoíris",
+      "art": "rainbow",
+      "voice": "el arcoíris · 19/24 Derecha → · Baja · Pisa el primer color",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Rebota hacia el arcoíris"
+        ]
+      ]
+    },
+    {
+      "key": "19-2",
+      "word": "el arcoíris",
+      "art": "rainbow",
+      "voice": "el arcoíris · 19/24 Derecha → · Salta al otro color",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Rebota hacia el arcoíris"
+        ]
+      ]
+    },
+    {
+      "key": "20-0",
+      "word": "hermano",
+      "art": "seed",
+      "voice": "★ +6 · hermano · 20/24 ← Izquierda · Baja · Hazte pequeño para ver a tu hermano · Acción",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Hazte pequeño para ver a tu hermano"
+        ]
+      ]
+    },
+    {
+      "key": "20-1",
+      "word": "hermano",
+      "art": "tunnel",
+      "voice": "★ +6 · hermano · 20/24 Derecha → · Cruza el túnel",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Hazte pequeño para ver a tu hermano"
+        ]
+      ]
+    },
+    {
+      "key": "20-2",
+      "word": "hermano",
+      "art": "child",
+      "voice": "★ +6 · hermano · 20/24 Derecha → · Ayuda a tu hermano · Acción",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Hazte pequeño para ver a tu hermano"
+        ]
+      ]
+    },
+    {
+      "key": "21-0",
+      "word": "hija",
+      "art": "child",
+      "voice": "hija · 21/24 Derecha → · Sube · Busca a la hija del alfarero · Acción",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Busca a la hija del alfarero"
+        ]
+      ]
+    },
+    {
+      "key": "21-1",
+      "word": "hija",
+      "art": "mother",
+      "voice": "hija · 21/24 Derecha → · Sube · Llévala con su madre · Acción",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Busca a la hija del alfarero"
+        ]
+      ]
+    },
+    {
+      "key": "22-0",
+      "word": "canción",
+      "art": "note",
+      "voice": "canción · 22/24 Derecha → · Salta a la primera nota de la canción",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Salta a la primera nota de la canción"
+        ]
+      ]
+    },
+    {
+      "key": "22-1",
+      "word": "canción",
+      "art": "note",
+      "voice": "canción · 22/24 Derecha → · Baja · Toca la segunda nota",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Salta a la primera nota de la canción"
+        ]
+      ]
+    },
+    {
+      "key": "22-2",
+      "word": "canción",
+      "art": "note",
+      "voice": "canción · 22/24 Derecha → · Baja · Toca la tercera nota",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Salta a la primera nota de la canción"
+        ]
+      ]
+    },
+    {
+      "key": "23-0",
+      "word": "vio",
+      "art": "window",
+      "voice": "vio · 23/24 Derecha → · Baja · Limpia el vidrio. ¿Qué vio? · Acción",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Limpia el vidrio. ¿Qué vio?"
+        ]
+      ]
+    },
+    {
+      "key": "23-1",
+      "word": "vio",
+      "art": "dove",
+      "voice": "vio · 23/24 Derecha → · Sube · Salta hacia la paloma",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Limpia el vidrio. ¿Qué vio?"
+        ]
+      ]
+    },
+    {
+      "key": "24-0",
+      "word": "foto",
+      "art": "jug",
+      "voice": "foto · 24/24 Derecha → · Baja · Toma agua para lavar la foto · Acción",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Toma agua para lavar la foto"
+        ]
+      ]
+    },
+    {
+      "key": "24-1",
+      "word": "foto",
+      "art": "trough",
+      "voice": "foto · 24/24 Derecha → · Lava el suelo · Acción",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Toma agua para lavar la foto"
+        ]
+      ]
+    },
+    {
+      "key": "24-2",
+      "word": "foto",
+      "art": "picture",
+      "voice": "foto · 24/24 ← Izquierda · Recoge la foto · Acción",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Toma agua para lavar la foto"
+        ]
+      ]
+    },
+    {
+      "key": "24-3",
+      "word": "foto",
+      "art": "neighbor",
+      "voice": "foto · 24/24 Derecha → · Sube · Entrega la foto · Acción",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Toma agua para lavar la foto"
+        ]
+      ]
+    }
+  ],
+  "calls": [
+    [
+      0,
+      "es-ES",
+      "tira"
+    ],
+    [
+      0,
+      "es-ES",
+      "Toma fuego para la vela"
+    ],
+    [
+      1,
+      "es-ES",
+      "el dragón. Despierta al dragón"
+    ],
+    [
+      2,
+      "es-ES",
+      "Cierra la ventana hasta mañana"
+    ],
+    [
+      3,
+      "es-ES",
+      "Soy yo. Mira el espejo"
+    ],
+    [
+      4,
+      "es-ES",
+      "el piano. Salta al piano"
+    ],
+    [
+      5,
+      "es-ES",
+      "Apunta el telescopio"
+    ],
+    [
+      6,
+      "es-ES",
+      "Enciende la luz contra el miedo"
+    ],
+    [
+      7,
+      "es-ES",
+      "De nada. Toma el sombrero"
+    ],
+    [
+      8,
+      "es-ES",
+      "Busca al niño de la familia"
+    ],
+    [
+      9,
+      "es-ES",
+      "Toma el aceite"
+    ],
+    [
+      10,
+      "es-ES",
+      "Cierra las cortinas de noche"
+    ],
+    [
+      11,
+      "es-ES",
+      "Recoge el bastón"
+    ],
+    [
+      12,
+      "es-ES",
+      "Toma agua para el cactus"
+    ],
+    [
+      13,
+      "es-ES",
+      "Usa el imán para las joyas"
+    ],
+    [
+      14,
+      "es-ES",
+      "Infla el globo"
+    ],
+    [
+      15,
+      "es-ES",
+      "Activa el reloj al sonar"
+    ],
+    [
+      16,
+      "es-ES",
+      "Toma la llave del candado"
+    ],
+    [
+      17,
+      "es-ES",
+      "Come la fruta del gigante"
+    ],
+    [
+      18,
+      "es-ES",
+      "Rebota hacia el arcoíris"
+    ],
+    [
+      19,
+      "es-ES",
+      "Hazte pequeño para ver a tu hermano"
+    ],
+    [
+      20,
+      "es-ES",
+      "Busca a la hija del alfarero"
+    ],
+    [
+      21,
+      "es-ES",
+      "Salta a la primera nota de la canción"
+    ],
+    [
+      22,
+      "es-ES",
+      "Limpia el vidrio. ¿Qué vio?"
+    ],
+    [
+      23,
+      "es-ES",
+      "Toma agua para lavar la foto"
+    ]
+  ],
+  "done": true,
+  "awarded": 24,
+  "shots": 210
+}

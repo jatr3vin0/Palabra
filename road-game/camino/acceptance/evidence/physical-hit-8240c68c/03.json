@@ -1,0 +1,25 @@
+{
+  "game": 3,
+  "build": "8240c68c9271b0f5fdc447a5370865c89dcf946d9ceab23bc0574e4ced4bf080",
+  "errors": [],
+  "hit": {
+    "event": {
+      "lives": 4
+    },
+    "before": {
+      "lives": 5,
+      "shield": 0,
+      "deaths": 0,
+      "time": 10.641666666666703,
+      "tip": "Corre hasta la cerradura. Suelta la llave para frenar al guardia."
+    },
+    "after": {
+      "lives": 4,
+      "shield": 0,
+      "deaths": 1,
+      "time": 10.650000000000036,
+      "tip": "Corre hasta la cerradura. Suelta la llave para frenar al guardia."
+    }
+  },
+  "passed": true
+}

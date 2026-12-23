@@ -1,0 +1,186 @@
+[
+  {
+    "target": "el dilema",
+    "text": "Resuelve el dilema. Toma la hoja sellada",
+    "lang": "es-ES",
+    "request": 1797567141070,
+    "start": 1797567141144,
+    "end": 1797567144627
+  },
+  {
+    "target": "dar fruto",
+    "text": "Para dar fruto toma semillas",
+    "lang": "es-ES",
+    "request": 1797567145022,
+    "start": 1797567145073,
+    "end": 1797567147490
+  },
+  {
+    "target": "el júbilo",
+    "text": "el júbilo. Salta a la campana con júbilo",
+    "lang": "es-ES",
+    "request": 1797567147885,
+    "start": 1797567147926,
+    "end": 1797567151450
+  },
+  {
+    "target": "la parábola",
+    "text": "Para leer la parábola toma luz",
+    "lang": "es-ES",
+    "request": 1797567151865,
+    "start": 1797567151944,
+    "end": 1797567154216
+  },
+  {
+    "target": "discernir",
+    "text": "Para discernir elige papel",
+    "lang": "es-ES",
+    "request": 1797567154621,
+    "start": 1797567154669,
+    "end": 1797567156938
+  },
+  {
+    "target": "la insensatez",
+    "text": "Huye de la insensatez. Despierta al león",
+    "lang": "es-ES",
+    "request": 1797567157336,
+    "start": 1797567157376,
+    "end": 1797567160883
+  },
+  {
+    "target": "la templanza",
+    "text": "la templanza. Con templanza espera la cabina",
+    "lang": "es-ES",
+    "request": 1797567161293,
+    "start": 1797567161341,
+    "end": 1797567165049
+  },
+  {
+    "target": "el sacrificio",
+    "text": "El sacrificio empieza en la cabina",
+    "lang": "es-ES",
+    "request": 1797567165454,
+    "start": 1797567165508,
+    "end": 1797567168227
+  },
+  {
+    "target": "sin querer",
+    "text": "Sin querer cayó un muro. Toma el saco",
+    "lang": "es-ES",
+    "request": 1797567168620,
+    "start": 1797567168670,
+    "end": 1797567171963
+  },
+  {
+    "target": "el peregrino",
+    "text": "el peregrino. Imita al peregrino. Salta dos veces",
+    "lang": "es-ES",
+    "request": 1797567172356,
+    "start": 1797567172469,
+    "end": 1797567176897
+  },
+  {
+    "target": "la senda",
+    "text": "Sigue la senda. Salta a la piedra",
+    "lang": "es-ES",
+    "request": 1797567177296,
+    "start": 1797567177423,
+    "end": 1797567180492
+  },
+  {
+    "target": "la gloria",
+    "text": "Busca la gloria. Toma la estrella",
+    "lang": "es-ES",
+    "request": 1797567180909,
+    "start": 1797567181074,
+    "end": 1797567184190
+  },
+  {
+    "target": "menoscabar",
+    "text": "Para no menoscabar el puente empuja la caja",
+    "lang": "es-ES",
+    "request": 1797567184590,
+    "start": 1797567184683,
+    "end": 1797567187952
+  },
+  {
+    "target": "fomentar",
+    "text": "Para fomentar el crecimiento toma semillas",
+    "lang": "es-ES",
+    "request": 1797567188378,
+    "start": 1797567188442,
+    "end": 1797567191708
+  },
+  {
+    "target": "perseverar",
+    "text": "Hay que perseverar. Rebota en el resorte",
+    "lang": "es-ES",
+    "request": 1797567192101,
+    "start": 1797567192158,
+    "end": 1797567195508
+  },
+  {
+    "target": "inferir",
+    "text": "Para inferir quién reina toma la corona",
+    "lang": "es-ES",
+    "request": 1797567195902,
+    "start": 1797567195962,
+    "end": 1797567198716
+  },
+  {
+    "target": "exhortar",
+    "text": "Para exhortar salta a la campana",
+    "lang": "es-ES",
+    "request": 1797567199123,
+    "start": 1797567199247,
+    "end": 1797567201878
+  },
+  {
+    "target": "la austeridad",
+    "text": "Practica la austeridad. Toma pan",
+    "lang": "es-ES",
+    "request": 1797567202273,
+    "start": 1797567202340,
+    "end": 1797567205394
+  },
+  {
+    "target": "la integridad",
+    "text": "la integridad. Actúa con integridad. Toma la medicina",
+    "lang": "es-ES",
+    "request": 1797567205840,
+    "start": 1797567205894,
+    "end": 1797567210666
+  },
+  {
+    "target": "la presunción",
+    "text": "Huye de la presunción. Despierta al dragón",
+    "lang": "es-ES",
+    "request": 1797567211067,
+    "start": 1797567211107,
+    "end": 1797567214748
+  },
+  {
+    "target": "la generosidad",
+    "text": "Practica la generosidad. Toma pan",
+    "lang": "es-ES",
+    "request": 1797567215169,
+    "start": 1797567215222,
+    "end": 1797567218456
+  },
+  {
+    "target": "artículo",
+    "text": "Para leer el artículo toma luz",
+    "lang": "es-ES",
+    "request": 1797567218900,
+    "start": 1797567218954,
+    "end": 1797567221406
+  },
+  {
+    "target": "mensaje",
+    "text": "Recoge el mensaje",
+    "lang": "es-ES",
+    "request": 1797567221825,
+    "start": 1797567221912,
+    "end": 1797567223712
+  }
+]

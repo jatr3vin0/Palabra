@@ -1,0 +1,25 @@
+{
+  "game": 25,
+  "build": "eda6fda1105e31b6b402a0ddbbe3a8b03e4fb876c9671028db0da08e7318329b",
+  "errors": [],
+  "hit": {
+    "event": {
+      "lives": 2
+    },
+    "before": {
+      "lives": 3,
+      "shield": 0,
+      "deaths": 0,
+      "time": 2.6583333333333266,
+      "tip": "Busca al testigo. Acción · Ven."
+    },
+    "after": {
+      "lives": 2,
+      "shield": 0,
+      "deaths": 1,
+      "time": 2.66666666666666,
+      "tip": "Busca al testigo. Acción · Ven."
+    }
+  },
+  "passed": true
+}

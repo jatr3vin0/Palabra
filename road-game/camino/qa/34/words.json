@@ -1,0 +1,634 @@
+[
+  {
+    "word": "apoyar",
+    "es": "Para apoyar al grupo libera a los dos viajeros de los globos sobre las lápidas.",
+    "hint": "Busca dos estrellas a la altura de las figuras.",
+    "actions": [
+      {
+        "k": "star",
+        "op": "rescue",
+        "x": 12,
+        "y": 3
+      },
+      {
+        "k": "star",
+        "op": "rescue",
+        "x": 28,
+        "y": 3
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "la redención",
+    "es": "Toma la llave con forma de flecha y abre el arco de la redención.",
+    "hint": "La llave cuadrada no corresponde.",
+    "actions": [
+      {
+        "k": "arrowKey",
+        "op": "take",
+        "x": 37,
+        "y": 3
+      },
+      {
+        "k": "lock",
+        "op": "unlock",
+        "x": 53,
+        "y": 6
+      }
+    ],
+    "wrong": [
+      "squareKey"
+    ]
+  },
+  {
+    "word": "la evidencia",
+    "es": "Recoge la evidencia grabada y entrégasela al pájaro blanco de la colina.",
+    "hint": "Copia el dibujo en el papel.",
+    "actions": [
+      {
+        "k": "picture",
+        "op": "use",
+        "x": 63,
+        "y": 6
+      },
+      {
+        "k": "paper",
+        "op": "take",
+        "x": 75,
+        "y": 6
+      },
+      {
+        "k": "dove",
+        "op": "bird",
+        "x": 85,
+        "y": 3
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "la gracia",
+    "es": "Comparte la gracia recibida llevando medicinas hasta el dispensario del otro extremo.",
+    "hint": "Busca el frasco del botiquín.",
+    "actions": [
+      {
+        "k": "medicine",
+        "op": "take",
+        "x": 83,
+        "y": 0
+      },
+      {
+        "k": "hospital",
+        "op": "serve",
+        "x": 58,
+        "y": 6
+      }
+    ],
+    "wrong": [
+      "oil"
+    ]
+  },
+  {
+    "word": "sugerir",
+    "es": "La luz puede sugerir el camino de vuelta. Acompáñala al farol de la entrada.",
+    "hint": "Busca la luciérnaga entre las lápidas.",
+    "actions": [
+      {
+        "k": "firefly",
+        "op": "take",
+        "x": 45,
+        "y": 6
+      },
+      {
+        "k": "darkLamp",
+        "op": "light",
+        "x": 30,
+        "y": 3
+      },
+      {
+        "k": "gate",
+        "op": "open",
+        "x": 12,
+        "y": 0
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "arrepentirse",
+    "es": "Tras arrepentirse el viajero necesita ayuda. Mantén Acción para curarlo y abre el atajo con la luz.",
+    "hint": "Usa la venda primero.",
+    "actions": [
+      {
+        "k": "bandage",
+        "op": "take",
+        "x": 9,
+        "y": 3
+      },
+      {
+        "k": "injured",
+        "op": "pull",
+        "x": 20,
+        "y": 3
+      },
+      {
+        "k": "lamp",
+        "op": "timed",
+        "x": 30,
+        "y": 0
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "la ley",
+    "es": "Recoge el texto de la ley al otro lado de la niebla y séllalo en la galería.",
+    "hint": "Busca el pergamino de la torre.",
+    "actions": [
+      {
+        "k": "paper",
+        "op": "take",
+        "x": 85,
+        "y": 0
+      },
+      {
+        "k": "stamp",
+        "op": "stamp",
+        "x": 96,
+        "y": 6
+      },
+      {
+        "k": "book",
+        "op": "serve",
+        "x": 81,
+        "y": 6
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "la humildad",
+    "es": "Practica la humildad compartiendo pan con el mendigo y su hija.",
+    "hint": "Todos reciben la misma ración.",
+    "actions": [
+      {
+        "k": "bread",
+        "op": "take",
+        "x": 69,
+        "y": 3
+      },
+      {
+        "k": "neighbor",
+        "op": "serve",
+        "x": 54,
+        "y": 6
+      },
+      {
+        "k": "child",
+        "op": "serve",
+        "x": 36,
+        "y": 6
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "el perdón",
+    "es": "Concede el perdón a ambos cautivos. Lanza dos estrellas sobre sus marcas.",
+    "hint": "Toca las dos marcas de rescate.",
+    "actions": [
+      {
+        "k": "star",
+        "op": "rescue",
+        "x": 21,
+        "y": 3
+      },
+      {
+        "k": "star",
+        "op": "rescue",
+        "x": 41,
+        "y": 3
+      },
+      {
+        "k": "lock",
+        "op": "free",
+        "x": 57,
+        "y": 0
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "la pobreza",
+    "es": "Combate la pobreza. Lleva una cesta de comida al hospital de la colina.",
+    "hint": "Añade el pan antes de llegar.",
+    "actions": [
+      {
+        "k": "basket",
+        "op": "take",
+        "x": 67,
+        "y": 3
+      },
+      {
+        "k": "bread",
+        "op": "take",
+        "x": 79,
+        "y": 3
+      },
+      {
+        "k": "hospital",
+        "op": "serve",
+        "x": 97,
+        "y": 6
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "en efecto",
+    "es": "En efecto el mensaje era para ti. Ilumina el puente y envía la respuesta al ave.",
+    "hint": "Usa la lámpara para ver el paso.",
+    "actions": [
+      {
+        "k": "lamp",
+        "op": "light",
+        "x": 12,
+        "y": 3
+      },
+      {
+        "k": "mail",
+        "op": "take",
+        "x": 23,
+        "y": 3
+      },
+      {
+        "k": "dove",
+        "op": "bird",
+        "x": 36,
+        "y": 6
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "la libertad",
+    "es": "La libertad está tras el cierre alto. Lleva la llave grande para rescatar al prisionero.",
+    "hint": "La llave pequeña abre otro pasillo.",
+    "actions": [
+      {
+        "k": "bigKey",
+        "op": "take",
+        "x": 44,
+        "y": 6
+      },
+      {
+        "k": "lock",
+        "op": "unlock",
+        "x": 67,
+        "y": 6
+      },
+      {
+        "k": "guard",
+        "op": "free",
+        "x": 75,
+        "y": 3
+      }
+    ],
+    "wrong": [
+      "key"
+    ]
+  },
+  {
+    "word": "la justicia",
+    "es": "Equilibra la balanza de la justicia. Empuja la estatua desde la izquierda hasta la placa.",
+    "hint": "Empuja desde la izquierda.",
+    "actions": [
+      {
+        "k": "statue",
+        "op": "push",
+        "x": 81,
+        "y": 3
+      },
+      {
+        "k": "lever",
+        "op": "balance",
+        "x": 101,
+        "y": 6
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "el pueblo",
+    "es": "El pueblo se reúne al otro lado. Vuelve por la galería alta y salta con los vecinos.",
+    "hint": "Busca a los dos vecinos.",
+    "actions": [
+      {
+        "k": "city",
+        "op": "walk",
+        "x": 87,
+        "y": 6
+      },
+      {
+        "k": "neighbor",
+        "op": "echo",
+        "x": 69,
+        "y": 9
+      },
+      {
+        "k": "child",
+        "op": "echo",
+        "x": 47,
+        "y": 9
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "la viuda",
+    "es": "La viuda espera junto a la lápida. Dale agua y mantén Acción para ayudarla.",
+    "hint": "Busca el agua en el pozo de abajo.",
+    "actions": [
+      {
+        "k": "well",
+        "op": "take",
+        "x": 35,
+        "y": 3
+      },
+      {
+        "k": "mother",
+        "op": "pull",
+        "x": 26,
+        "y": 3
+      },
+      {
+        "k": "lamp",
+        "op": "light",
+        "x": 12,
+        "y": 0
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "la desconfianza",
+    "es": "Vence la desconfianza. Toma el escudo del guardia y pasa las espinas.",
+    "hint": "La máscara no protege del espino.",
+    "actions": [
+      {
+        "k": "shield",
+        "op": "protect",
+        "x": 12,
+        "y": 3
+      },
+      {
+        "k": "thorn",
+        "op": "guard",
+        "x": 33,
+        "y": 3
+      }
+    ],
+    "wrong": [
+      "mask"
+    ]
+  },
+  {
+    "word": "la soledad",
+    "es": "Busca la soledad junto al árbol. Espera a que se oculte el sol y abre la galería de regreso.",
+    "hint": "Detente en el pino de la colina.",
+    "actions": [
+      {
+        "k": "pine",
+        "op": "wait",
+        "x": 55,
+        "y": 6
+      },
+      {
+        "k": "sunset",
+        "op": "walk",
+        "x": 65,
+        "y": 6
+      },
+      {
+        "k": "lever",
+        "op": "latch",
+        "x": 74,
+        "y": 3
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "la decepción",
+    "es": "Alivia la decepción del niño. Lleva el pan de vuelta y comparte otra ración con su madre.",
+    "hint": "El niño espera bajo la galería.",
+    "actions": [
+      {
+        "k": "bread",
+        "op": "take",
+        "x": 83,
+        "y": 0
+      },
+      {
+        "k": "child",
+        "op": "serve",
+        "x": 54,
+        "y": 0
+      },
+      {
+        "k": "mother",
+        "op": "serve",
+        "x": 29,
+        "y": 0
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "traicionar",
+    "es": "El guardia quiere traicionar al grupo. Escapa por encima de las cajas hacia el otro lazo.",
+    "hint": "Salta al corredor alto.",
+    "actions": [
+      {
+        "k": "guard",
+        "op": "chase",
+        "x": 38,
+        "y": 3
+      },
+      {
+        "k": "crate",
+        "op": "land",
+        "x": 53,
+        "y": 6
+      },
+      {
+        "k": "stack",
+        "op": "land",
+        "x": 74,
+        "y": 3
+      },
+      {
+        "k": "gate",
+        "op": "walk",
+        "x": 91,
+        "y": 3
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "la ternura",
+    "es": "Muestra la ternura de un buen amigo. Libera los globos y acompáñalos al banco.",
+    "hint": "Libera ambos antes de llegar al banco.",
+    "actions": [
+      {
+        "k": "star",
+        "op": "rescue",
+        "x": 99,
+        "y": 4
+      },
+      {
+        "k": "star",
+        "op": "rescue",
+        "x": 113,
+        "y": 4
+      },
+      {
+        "k": "chair",
+        "op": "wait",
+        "x": 127,
+        "y": 4
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "el anhelo",
+    "es": "Sigue el anhelo de llegar a la cima. Toma la luz y cruza los espinos.",
+    "hint": "Elige el farol encendido.",
+    "actions": [
+      {
+        "k": "lamp",
+        "op": "protect",
+        "x": 8,
+        "y": 3
+      },
+      {
+        "k": "thorn",
+        "op": "guard",
+        "x": 28,
+        "y": 6
+      }
+    ],
+    "wrong": [
+      "darkLamp"
+    ]
+  },
+  {
+    "word": "si bien",
+    "es": "Si bien hay niebla, la luciérnaga puede guiarte. Llévala al farol alto.",
+    "hint": "La mariposa se pierde entre la niebla.",
+    "actions": [
+      {
+        "k": "firefly",
+        "op": "take",
+        "x": 37,
+        "y": 6
+      },
+      {
+        "k": "lamp",
+        "op": "light",
+        "x": 58,
+        "y": 6
+      }
+    ],
+    "wrong": [
+      "butterfly"
+    ]
+  },
+  {
+    "word": "así pues",
+    "es": "El camino está abierto. Así pues sella el aviso y déjalo en el buzón.",
+    "hint": "Falta el sello del archivo.",
+    "actions": [
+      {
+        "k": "paper",
+        "op": "take",
+        "x": 66,
+        "y": 3
+      },
+      {
+        "k": "stamp",
+        "op": "stamp",
+        "x": 79,
+        "y": 3
+      },
+      {
+        "k": "slot",
+        "op": "serve",
+        "x": 91,
+        "y": 6
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "la providencia",
+    "es": "Lleva el agua de la providencia al hospital y comparte el resto con la niña.",
+    "hint": "La jarra debe estar llena.",
+    "actions": [
+      {
+        "k": "jug",
+        "op": "take",
+        "x": 98,
+        "y": 6
+      },
+      {
+        "k": "well",
+        "op": "fill",
+        "x": 105,
+        "y": 3
+      },
+      {
+        "k": "hospital",
+        "op": "serve",
+        "x": 112,
+        "y": 3
+      },
+      {
+        "k": "child",
+        "op": "serve",
+        "x": 118,
+        "y": 3
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "la esencia",
+    "es": "Extrae la esencia de la flor y pásasela al ave que cruza el mirador.",
+    "hint": "Entrega el frasco después del salto.",
+    "actions": [
+      {
+        "k": "flower",
+        "op": "pull",
+        "x": 125,
+        "y": 3
+      },
+      {
+        "k": "bottle",
+        "op": "take",
+        "x": 132,
+        "y": 3
+      },
+      {
+        "k": "dove",
+        "op": "bird",
+        "x": 142,
+        "y": 5
+      }
+    ],
+    "wrong": []
+  }
+]

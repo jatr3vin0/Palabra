@@ -1,0 +1,194 @@
+[
+  {
+    "game": 3,
+    "level": 1,
+    "art": "lake",
+    "left": 46,
+    "right": 63,
+    "evidence": [
+      {
+        "protectedFall": false,
+        "lives": 2,
+        "recovery": [
+          2,
+          0
+        ],
+        "events": [
+          {
+            "kind": "heartHit",
+            "data": {
+              "lives": 2
+            }
+          },
+          {
+            "kind": "impact",
+            "data": "Caída · Vuelve al punto seguro"
+          },
+          {
+            "kind": "report",
+            "data": [
+              0,
+              false
+            ]
+          },
+          {
+            "kind": "bad"
+          },
+          {
+            "kind": "speak",
+            "data": "El aceite no apaga el fuego."
+          }
+        ]
+      },
+      {
+        "protectedFall": true,
+        "lives": 3,
+        "recovery": [
+          45.55,
+          0
+        ],
+        "events": [
+          {
+            "kind": "guarded",
+            "data": "Rescate"
+          },
+          {
+            "kind": "report",
+            "data": [
+              0,
+              false
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "game": 3,
+    "level": 2,
+    "art": "marsh",
+    "left": 56,
+    "right": 71,
+    "evidence": [
+      {
+        "protectedFall": false,
+        "lives": 2,
+        "recovery": [
+          3,
+          0
+        ],
+        "events": [
+          {
+            "kind": "heartHit",
+            "data": {
+              "lives": 2
+            }
+          },
+          {
+            "kind": "impact",
+            "data": "Caída · Vuelve al punto seguro"
+          },
+          {
+            "kind": "report",
+            "data": [
+              5,
+              false
+            ]
+          },
+          {
+            "kind": "bad"
+          },
+          {
+            "kind": "speak",
+            "data": "La pluma no pesa lo suficiente."
+          }
+        ]
+      },
+      {
+        "protectedFall": true,
+        "lives": 3,
+        "recovery": [
+          55.55,
+          0
+        ],
+        "events": [
+          {
+            "kind": "guarded",
+            "data": "Rescate"
+          },
+          {
+            "kind": "report",
+            "data": [
+              5,
+              false
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "game": 4,
+    "level": 5,
+    "art": "lake",
+    "left": 9,
+    "right": 31,
+    "evidence": [
+      {
+        "protectedFall": false,
+        "lives": 2,
+        "recovery": [
+          2,
+          0
+        ],
+        "events": [
+          {
+            "kind": "heartHit",
+            "data": {
+              "lives": 2
+            }
+          },
+          {
+            "kind": "impact",
+            "data": "Caída · Vuelve al punto seguro"
+          },
+          {
+            "kind": "report",
+            "data": [
+              20,
+              false
+            ]
+          },
+          {
+            "kind": "bad"
+          },
+          {
+            "kind": "speak",
+            "data": "Vuelve al embarcadero para llamar al barco."
+          }
+        ]
+      },
+      {
+        "protectedFall": true,
+        "lives": 3,
+        "recovery": [
+          8.55,
+          0
+        ],
+        "events": [
+          {
+            "kind": "guarded",
+            "data": "Rescate"
+          },
+          {
+            "kind": "report",
+            "data": [
+              20,
+              false
+            ]
+          }
+        ]
+      }
+    ]
+  }
+]

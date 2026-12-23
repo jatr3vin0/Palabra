@@ -1,0 +1,202 @@
+[
+  {
+    "target": "escribir",
+    "text": "Toma tinta para escribir",
+    "lang": "es-ES",
+    "request": 1797562752885,
+    "start": 1797562752997,
+    "end": 1797562755052
+  },
+  {
+    "target": "precio",
+    "text": "El precio es cinco. Usa el imán",
+    "lang": "es-ES",
+    "request": 1797562755453,
+    "start": 1797562755545,
+    "end": 1797562758598
+  },
+  {
+    "target": "barato",
+    "text": "Elige el billete barato",
+    "lang": "es-ES",
+    "request": 1797562758998,
+    "start": 1797562759050,
+    "end": 1797562761036
+  },
+  {
+    "target": "subir",
+    "text": "Para subir usa la escalera",
+    "lang": "es-ES",
+    "request": 1797562761438,
+    "start": 1797562761490,
+    "end": 1797562763632
+  },
+  {
+    "target": "tela",
+    "text": "Recoge la tela",
+    "lang": "es-ES",
+    "request": 1797562764090,
+    "start": 1797562764211,
+    "end": 1797562765655
+  },
+  {
+    "target": "cabeza",
+    "text": "Sobre tu cabeza hay un globo. Libéralo",
+    "lang": "es-ES",
+    "request": 1797562766044,
+    "start": 1797562766121,
+    "end": 1797562769339
+  },
+  {
+    "target": "zapato",
+    "text": "Elige el zapato reforzado",
+    "lang": "es-ES",
+    "request": 1797562769739,
+    "start": 1797562769794,
+    "end": 1797562772184
+  },
+  {
+    "target": "entrar",
+    "text": "Para entrar abre la puerta",
+    "lang": "es-ES",
+    "request": 1797562772578,
+    "start": 1797562772622,
+    "end": 1797562774602
+  },
+  {
+    "target": "estas",
+    "text": "De estas cadenas sube por la derecha",
+    "lang": "es-ES",
+    "request": 1797562775028,
+    "start": 1797562775090,
+    "end": 1797562777785
+  },
+  {
+    "target": "me levanto",
+    "text": "Me levanto al amanecer. Elige el sol",
+    "lang": "es-ES",
+    "request": 1797562778181,
+    "start": 1797562778258,
+    "end": 1797562781456
+  },
+  {
+    "target": "escuchar",
+    "text": "Para escuchar salta bajo la campana",
+    "lang": "es-ES",
+    "request": 1797562781865,
+    "start": 1797562781913,
+    "end": 1797562784658
+  },
+  {
+    "target": "me acuesto",
+    "text": "Me acuesto bajo el pino. Espera",
+    "lang": "es-ES",
+    "request": 1797562785078,
+    "start": 1797562785125,
+    "end": 1797562787996
+  },
+  {
+    "target": "siempre",
+    "text": "Pasa siempre en verde",
+    "lang": "es-ES",
+    "request": 1797562788411,
+    "start": 1797562788610,
+    "end": 1797562790622
+  },
+  {
+    "target": "vender",
+    "text": "Recoge trigo para vender",
+    "lang": "es-ES",
+    "request": 1797562791011,
+    "start": 1797562791067,
+    "end": 1797562793180
+  },
+  {
+    "target": "boca",
+    "text": "Le duele la boca. Toma el vendaje",
+    "lang": "es-ES",
+    "request": 1797562793578,
+    "start": 1797562793686,
+    "end": 1797562796621
+  },
+  {
+    "target": "usar",
+    "text": "Para usar el carro acciona el freno",
+    "lang": "es-ES",
+    "request": 1797562797045,
+    "start": 1797562797256,
+    "end": 1797562799933
+  },
+  {
+    "target": "sano",
+    "text": "Cúralo hasta que esté sano",
+    "lang": "es-ES",
+    "request": 1797562800334,
+    "start": 1797562800383,
+    "end": 1797562802401
+  },
+  {
+    "target": "leproso",
+    "text": "Lleva pan al leproso",
+    "lang": "es-ES",
+    "request": 1797562802800,
+    "start": 1797562802866,
+    "end": 1797562804631
+  },
+  {
+    "target": "pregunta",
+    "text": "Ilumina la pregunta. Toma la luciérnaga",
+    "lang": "es-ES",
+    "request": 1797562805045,
+    "start": 1797562805101,
+    "end": 1797562808491
+  },
+  {
+    "target": "tía",
+    "text": "Salta dos veces con tu tía",
+    "lang": "es-ES",
+    "request": 1797562808901,
+    "start": 1797562808967,
+    "end": 1797562811230
+  },
+  {
+    "target": "amigo",
+    "text": "Espera a tu amigo",
+    "lang": "es-ES",
+    "request": 1797562811638,
+    "start": 1797562811688,
+    "end": 1797562813222
+  },
+  {
+    "target": "idea",
+    "text": "¡Qué buena idea! Enciende el farol",
+    "lang": "es-ES",
+    "request": 1797562813623,
+    "start": 1797562813685,
+    "end": 1797562816886
+  },
+  {
+    "target": "nuestra",
+    "text": "Nuestra cesta lleva manzanas. Toma una",
+    "lang": "es-ES",
+    "request": 1797562817306,
+    "start": 1797562817363,
+    "end": 1797562820660
+  },
+  {
+    "target": "amable",
+    "text": "Sé amable. Libera al viajero",
+    "lang": "es-ES",
+    "request": 1797562821073,
+    "start": 1797562821140,
+    "end": 1797562823803
+  },
+  {
+    "target": "juego",
+    "text": "Termina el juego. Rebota en el resorte",
+    "lang": "es-ES",
+    "request": 1797562824208,
+    "start": 1797562824268,
+    "end": 1797562827583
+  }
+]

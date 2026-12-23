@@ -1,0 +1,98 @@
+{
+  "game": 25,
+  "build": "d51a4202f0747b5a3c9d7499e1c9f948a74938115a55ae6dd9e0dd3315ea17e8",
+  "errors": [],
+  "final": {
+    "prizes": [
+      {
+        "level": "challenge",
+        "point": 0,
+        "action": "Testigos libres",
+        "lives": 3,
+        "frame": 1273
+      },
+      {
+        "level": "challenge",
+        "point": 1,
+        "action": "Testigos libres",
+        "lives": 4,
+        "frame": 1452
+      },
+      {
+        "level": "path/0",
+        "point": 0,
+        "action": "la cena",
+        "lives": 5,
+        "frame": 1499
+      },
+      {
+        "level": "path/0",
+        "point": 1,
+        "action": "los zapatos",
+        "lives": 6,
+        "frame": 2625
+      },
+      {
+        "level": "path/1",
+        "point": 0,
+        "action": "el pescado",
+        "lives": 9,
+        "frame": 5156
+      },
+      {
+        "level": "path/1",
+        "point": 1,
+        "action": "clima",
+        "lives": 10,
+        "frame": 6745
+      },
+      {
+        "level": "path/2",
+        "point": 0,
+        "action": "cocinar",
+        "lives": 12,
+        "frame": 9847
+      },
+      {
+        "level": "path/2",
+        "point": 1,
+        "action": "la talla",
+        "lives": 13,
+        "frame": 11155
+      },
+      {
+        "level": "path/3",
+        "point": 0,
+        "action": "amargo",
+        "lives": 16,
+        "frame": 14131
+      },
+      {
+        "level": "path/3",
+        "point": 1,
+        "action": "cobarde",
+        "lives": 17,
+        "frame": 16027
+      },
+      {
+        "level": "path/4",
+        "point": 0,
+        "action": "opinar",
+        "lives": 19,
+        "frame": 18337
+      },
+      {
+        "level": "path/4",
+        "point": 1,
+        "action": "corto",
+        "lives": 20,
+        "frame": 19636
+      }
+    ],
+    "lives": 21,
+    "awarded": 25,
+    "inChallenge": false,
+    "done": true
+  },
+  "passed": true
+}

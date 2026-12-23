@@ -1,0 +1,314 @@
+{
+  "build": "61c4e78a05fa5c899d5b99c7a801a445558377ae11858f0f748011fb2533bd0a",
+  "demoHash": "f7112d60ce67078b4b46b678d3abaced2b74dc710fb487a2444d617f8988102e",
+  "game": 32,
+  "renderer": "Canvas fallback",
+  "touch": {
+    "passed": true,
+    "start": {
+      "active": true,
+      "bonus": true,
+      "n": 0,
+      "x": 1.1,
+      "y": 0,
+      "v": 0,
+      "t": 2.1916666666666615,
+      "dir": 1,
+      "task": "el empleo"
+    },
+    "movement": {
+      "active": true,
+      "bonus": true,
+      "n": 0,
+      "x": 1.441486013236612,
+      "y": 0,
+      "v": 0,
+      "t": 2.783333333333326,
+      "dir": 1,
+      "task": "el empleo"
+    },
+    "paused": "EL CAMINO　 /　 LA HUIDA\nPaused · Pausa\n★ 0/5 · +6 monedas por misión · 3 = escudo · 5 = +20\nPalabras +10 · 0 pts · 0/24\nSeguir · El último cordero\n\nMantén un lado para moverte y toca para saltar. Usa Acción para interactuar o bajar.\n\nBeginner\nOriginal pace\nHow to play\n\nMantén el lado izquierdo o derecho para moverte. Toca para saltar, incluso con otro dedo. Usa Acción para interactuar.\n\nEl redil\n\nSin casco\nCasco 1\nCasco 2\nCasco 3\nCasco 4\nCasco 5\nCasco 6\nCasco 7\nCasco 8\nPistas 8 · Escudo 5 · Rescates 3 · Monedas ×2\nMapa · El Castillo y los Montes\nElegir entre los 40 caminos\nRestart challengeResume · Seguir",
+    "armor": {
+      "lives": 7,
+      "hints": 8,
+      "shield": 5,
+      "revive": 3,
+      "enemySlow": 0.7,
+      "coinBonus": 2
+    },
+    "speech": [
+      {
+        "text": "carga",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Guía tres ovejas al corral. Cuenta y cierra.",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "campana",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "¡Aquí!",
+        "language": "es-ES",
+        "volume": 1
+      }
+    ],
+    "input": [
+      {
+        "type": "pointerdown",
+        "id": 2,
+        "target": "fullMode"
+      },
+      {
+        "type": "pointerup",
+        "id": 2,
+        "target": "fullMode"
+      },
+      {
+        "type": "pointerdown",
+        "id": 3,
+        "target": "start"
+      },
+      {
+        "type": "pointerup",
+        "id": 3,
+        "target": "start"
+      },
+      {
+        "type": "pointerdown",
+        "id": 4,
+        "target": "skipHelp"
+      },
+      {
+        "type": "pointerup",
+        "id": 4,
+        "target": "skipHelp"
+      },
+      {
+        "type": "pointerdown",
+        "id": 5,
+        "target": "voice"
+      },
+      {
+        "type": "pointerup",
+        "id": 5,
+        "target": "voice"
+      },
+      {
+        "type": "pointerdown",
+        "id": 6,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 6,
+        "target": ""
+      },
+      {
+        "type": "pointerdown",
+        "id": 7,
+        "target": "jumpKey"
+      },
+      {
+        "type": "pointerup",
+        "id": 7,
+        "target": "jumpKey"
+      },
+      {
+        "type": "pointerdown",
+        "id": 8,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 8,
+        "target": ""
+      }
+    ],
+    "errors": []
+  },
+  "playback": {
+    "passed": true,
+    "terminal": {
+      "done": true,
+      "lives": 15,
+      "words": 24,
+      "total": 24,
+      "coins": 405,
+      "settled": 405,
+      "reportLog": [
+        "782 · negar · Acierto",
+        "782 · negar · Escuchado",
+        "778 · la causa · Acierto",
+        "778 · la causa · Escuchado",
+        "774 · el argumento · Acierto",
+        "774 · el argumento · Escuchado",
+        "770 · la lucha · Acierto",
+        "770 · la lucha · Escuchado",
+        "762 · perder · Acierto",
+        "762 · perder · Escuchado",
+        "758 · intentar · Acierto",
+        "758 · intentar · Escuchado",
+        "750 · florecer · Acierto",
+        "750 · florecer · Escuchado",
+        "738 · el trueno · Acierto",
+        "738 · el trueno · Escuchado",
+        "734 · el cielo · Acierto",
+        "734 · el cielo · Escuchado",
+        "730 · el prójimo · Acierto",
+        "730 · el prójimo · Escuchado",
+        "726 · el culto · Acierto",
+        "726 · el culto · Escuchado",
+        "718 · el huésped · Acierto",
+        "718 · el huésped · Escuchado",
+        "706 · el esfuerzo · Acierto",
+        "706 · el esfuerzo · Escuchado",
+        "702 · servir · Acierto",
+        "702 · servir · Escuchado",
+        "698 · la responsabilidad · Acierto",
+        "698 · la responsabilidad · Escuchado",
+        "766 · resistir · Acierto",
+        "766 · resistir · Escuchado",
+        "746 · la semilla · Acierto",
+        "746 · la semilla · Escuchado",
+        "714 · el vecino · Acierto",
+        "714 · el vecino · Escuchado",
+        "754 · la solución · Acierto",
+        "754 · la solución · Escuchado",
+        "722 · la alabanza · Acierto",
+        "722 · la alabanza · Escuchado",
+        "710 · la reunión · Acierto",
+        "710 · la reunión · Escuchado",
+        "742 · la cosecha · Acierto",
+        "742 · la cosecha · Escuchado",
+        "694 · el siervo · Acierto",
+        "694 · el siervo · Escuchado",
+        "690 · el empleo · Acierto",
+        "690 · el empleo · Escuchado"
+      ],
+      "stageEntered": true,
+      "stageExited": true
+    },
+    "errors": [],
+    "correct": [
+      "negar",
+      "la causa",
+      "el argumento",
+      "la lucha",
+      "perder",
+      "intentar",
+      "florecer",
+      "el trueno",
+      "el cielo",
+      "el prójimo",
+      "el culto",
+      "el huésped",
+      "el esfuerzo",
+      "servir",
+      "la responsabilidad",
+      "resistir",
+      "la semilla",
+      "el vecino",
+      "la solución",
+      "la alabanza",
+      "la reunión",
+      "la cosecha",
+      "el siervo",
+      "el empleo"
+    ],
+    "heard": [
+      "negar",
+      "la causa",
+      "el argumento",
+      "la lucha",
+      "perder",
+      "intentar",
+      "florecer",
+      "el trueno",
+      "el cielo",
+      "el prójimo",
+      "el culto",
+      "el huésped",
+      "el esfuerzo",
+      "servir",
+      "la responsabilidad",
+      "resistir",
+      "la semilla",
+      "el vecino",
+      "la solución",
+      "la alabanza",
+      "la reunión",
+      "la cosecha",
+      "el siervo",
+      "el empleo"
+    ],
+    "speech": [
+      {
+        "text": "Guía tres ovejas al corral. Cuenta y cierra.",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Carga · Deja el cordero dentro del corral.",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Sube · El empleo es mover la caja. Empuja por la izquierda",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Sube · Para la cosecha toma la semilla · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Canta la alabanza. Salta bajo la campana",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Recoge la semilla · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Sube · Para servir rescata con la estrella · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Sube · Espera al huésped, el huésped",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Ayuda al prójimo. Toma medicina · Acción, el prójimo",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Sube · Imita el trueno. Salta bajo la campana",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Vuelve a intentar el salto. Pisa el resorte",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Busca el argumento. Toma la luciérnaga · Acción",
+        "language": "es-ES",
+        "volume": 1
+      }
+    ],
+    "runnerCorrection": "The original snapshot put the number of available coins in the vocabulary total field. The recorded word receipts were checked against the actual course vocabulary separately."
+  }
+}

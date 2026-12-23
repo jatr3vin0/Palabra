@@ -1,0 +1,10 @@
+P|The timing gauge was a line. A contracting ring now matches the hammock cycle.
+C|Three timed launches raise jump strength with spoken counts and a miss clears the streak.
+P|Added side names and thorn penalties outside the steering targets.
+P|Waiting worked but quiet passage did not. Holding on launch now gives a gentle bounce.
+P|Stairs changed height without carrying the runner. The player now rises and falls with the steps.
+P|Added an advance viento call before a high gust.
+P|Replaced a single marker with fruit arcs and verified the complete-set life.
+C|The old hammock tears after a bounce while the new one remains usable.
+P|The key was static. A hard bounce now tensions the opposite hammock, raises the key and affects rebound.
+P|The summit lacked vertical progression and combo payout. Added rising camera, open shaft and bell score.

@@ -1,0 +1,30 @@
+{
+  "game": 39,
+  "build": "cd3d1b18c967fb7f23e0c8b86f530494cd3006cd69aeed31cc4fe84f3b0f4db3",
+  "errors": [],
+  "damage": {
+    "before": {
+      "lives": 3,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 3,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1,
+      "done": false,
+      "scene": {
+        "room": 2,
+        "x": 7.86,
+        "y": 0.025445083429885607,
+        "tip": "Derecha · Esquiva la roca y busca el tesoro.",
+        "msg": "Rápidos · Golpeaste la roca"
+      }
+    },
+    "actions": 1307
+  },
+  "passed": false,
+  "failure": "Expected values to be strictly equal:\n\n3 !== 2\n"
+}

@@ -1,0 +1,202 @@
+[
+  {
+    "target": "español",
+    "text": "Busca «hola» en español",
+    "lang": "es-ES",
+    "request": 1797561325102,
+    "start": 1797561325180,
+    "end": 1797561327387
+  },
+  {
+    "target": "años",
+    "text": "Tres años. Enciende la primera vela",
+    "lang": "es-ES",
+    "request": 1797561327793,
+    "start": 1797561327883,
+    "end": 1797561330989
+  },
+  {
+    "target": "dos",
+    "text": "Reúne dos patos. Toma uno",
+    "lang": "es-ES",
+    "request": 1797561331407,
+    "start": 1797561331572,
+    "end": 1797561334138
+  },
+  {
+    "target": "miércoles",
+    "text": "Elige miércoles",
+    "lang": "es-ES",
+    "request": 1797561334539,
+    "start": 1797561334619,
+    "end": 1797561336278
+  },
+  {
+    "target": "cinco",
+    "text": "Salta bajo el cinco",
+    "lang": "es-ES",
+    "request": 1797561336671,
+    "start": 1797561336777,
+    "end": 1797561338594
+  },
+  {
+    "target": "domingo",
+    "text": "Abre la válvula del domingo",
+    "lang": "es-ES",
+    "request": 1797561338990,
+    "start": 1797561339070,
+    "end": 1797561341300
+  },
+  {
+    "target": "nueve",
+    "text": "Bucea hasta el nueve",
+    "lang": "es-ES",
+    "request": 1797561341762,
+    "start": 1797561341850,
+    "end": 1797561343565
+  },
+  {
+    "target": "hora",
+    "text": "Mira la hora en el reloj",
+    "lang": "es-ES",
+    "request": 1797561343996,
+    "start": 1797561344057,
+    "end": 1797561345904
+  },
+  {
+    "target": "hace frío",
+    "text": "Hace frío. Toma la bufanda",
+    "lang": "es-ES",
+    "request": 1797561346342,
+    "start": 1797561346417,
+    "end": 1797561349026
+  },
+  {
+    "target": "doce",
+    "text": "Salta bajo el doce",
+    "lang": "es-ES",
+    "request": 1797561349429,
+    "start": 1797561349501,
+    "end": 1797561351298
+  },
+  {
+    "target": "marzo",
+    "text": "Abre el canal de marzo",
+    "lang": "es-ES",
+    "request": 1797561351709,
+    "start": 1797561351802,
+    "end": 1797561353775
+  },
+  {
+    "target": "llueve",
+    "text": "Llueve. Bucea por la gota",
+    "lang": "es-ES",
+    "request": 1797561354176,
+    "start": 1797561354236,
+    "end": 1797561356716
+  },
+  {
+    "target": "viejo",
+    "text": "Recoge el cántaro viejo",
+    "lang": "es-ES",
+    "request": 1797561357149,
+    "start": 1797561357226,
+    "end": 1797561359326
+  },
+  {
+    "target": "frío",
+    "text": "Busca el copo frío",
+    "lang": "es-ES",
+    "request": 1797561359716,
+    "start": 1797561359765,
+    "end": 1797561361512
+  },
+  {
+    "target": "quince",
+    "text": "Salta bajo el quince",
+    "lang": "es-ES",
+    "request": 1797561361925,
+    "start": 1797561362001,
+    "end": 1797561363910
+  },
+  {
+    "target": "julio",
+    "text": "Elige julio",
+    "lang": "es-ES",
+    "request": 1797561364313,
+    "start": 1797561364397,
+    "end": 1797561365788
+  },
+  {
+    "target": "mojado",
+    "text": "Busca el paño mojado",
+    "lang": "es-ES",
+    "request": 1797561366201,
+    "start": 1797561366274,
+    "end": 1797561368192
+  },
+  {
+    "target": "verano",
+    "text": "Elige la puerta de verano",
+    "lang": "es-ES",
+    "request": 1797561368598,
+    "start": 1797561368661,
+    "end": 1797561370704
+  },
+  {
+    "target": "tiempo",
+    "text": "Deja pasar el tiempo bajo la palma",
+    "lang": "es-ES",
+    "request": 1797561371104,
+    "start": 1797561371163,
+    "end": 1797561373878
+  },
+  {
+    "target": "diecinueve",
+    "text": "Salta bajo el diecinueve",
+    "lang": "es-ES",
+    "request": 1797561374300,
+    "start": 1797561374358,
+    "end": 1797561376529
+  },
+  {
+    "target": "octubre",
+    "text": "Abre el riego de octubre",
+    "lang": "es-ES",
+    "request": 1797561376916,
+    "start": 1797561376965,
+    "end": 1797561379007
+  },
+  {
+    "target": "quién",
+    "text": "¿Quién cuida las ovejas?",
+    "lang": "es-ES",
+    "request": 1797561379413,
+    "start": 1797561379461,
+    "end": 1797561381498
+  },
+  {
+    "target": "hay",
+    "text": "¿Hay un cofre bajo el muelle?",
+    "lang": "es-ES",
+    "request": 1797561381919,
+    "start": 1797561382179,
+    "end": 1797561384442
+  },
+  {
+    "target": "me gusta",
+    "text": "Me gusta la rosa o el girasol",
+    "lang": "es-ES",
+    "request": 1797561384840,
+    "start": 1797561384920,
+    "end": 1797561387369
+  },
+  {
+    "target": "ora",
+    "text": "ora. Vacía el estanque →",
+    "lang": "es-ES",
+    "request": 1797561387770,
+    "start": 1797561387841,
+    "end": 1797561390068
+  }
+]

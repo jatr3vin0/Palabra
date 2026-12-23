@@ -1,0 +1,244 @@
+{
+  "build": "96841978e71e7cb63a5042f6d79cd218d38a24c01ca37a1e4143453edb397dde",
+  "demoHash": "aac6dc8fed1b0a8be763e45a5ba5334cc06293fb5790734f659cc82da9b5f2da",
+  "game": 15,
+  "renderer": "Canvas fallback",
+  "touch": {
+    "passed": true,
+    "start": {
+      "active": true,
+      "bonus": false,
+      "n": 0,
+      "x": 2,
+      "y": 0,
+      "v": 0,
+      "t": 0.16666666666666666,
+      "dir": 1,
+      "task": "vivo"
+    },
+    "movement": {
+      "active": true,
+      "bonus": false,
+      "n": 0,
+      "x": 2.290694444444445,
+      "y": 0,
+      "v": 0,
+      "t": 0.3416666666666669,
+      "dir": 1,
+      "task": "vivo"
+    },
+    "paused": "EL CAMINO　 /　 LA HUIDA\nPaused · Pausa\n★ 0/5 · +6 monedas por misión · 3 = escudo · 5 = +20\nPalabras +10 · 0 pts · 0/24\nSeguir · vivo\n\nMantén un lado para moverte y toca para saltar. Usa Acción para interactuar o bajar.\n\nBeginner\nOriginal pace\nHow to play\n\nMantén el lado izquierdo o derecho para moverte. Toca para saltar, incluso con otro dedo. Usa Acción para interactuar.\n\nEl primer cable\n\nSin casco\nCasco 1\nCasco 2\nCasco 3\nCasco 4\nCasco 5\nCasco 6\nCasco 7\nCasco 8\nPistas 8 · Escudo 5 · Rescates 3 · Monedas ×2 · Fragmentos 0/3\nMapa · La Cruz y la Colina\nElegir entre los 40 caminos\nVolver al farolResume · Seguir",
+    "armor": {
+      "lives": 7,
+      "hints": 8,
+      "shield": 5,
+      "revive": 3,
+      "enemySlow": 0.7,
+      "coinBonus": 2
+    },
+    "startupSpeech": [
+      {
+        "text": "Vivo en la casa. Entra",
+        "language": "es-ES",
+        "volume": 1
+      }
+    ],
+    "speech": [
+      {
+        "text": "Vivo en la casa. Entra",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Vivo en la casa. Entra",
+        "language": "es-ES",
+        "volume": 1
+      }
+    ],
+    "input": [
+      {
+        "type": "pointerdown",
+        "id": 2,
+        "target": "fullMode"
+      },
+      {
+        "type": "pointerup",
+        "id": 2,
+        "target": "fullMode"
+      },
+      {
+        "type": "pointerdown",
+        "id": 3,
+        "target": "start"
+      },
+      {
+        "type": "pointerup",
+        "id": 3,
+        "target": "start"
+      },
+      {
+        "type": "pointerdown",
+        "id": 4,
+        "target": "skipHelp"
+      },
+      {
+        "type": "pointerup",
+        "id": 4,
+        "target": "skipHelp"
+      },
+      {
+        "type": "pointerdown",
+        "id": 5,
+        "target": "voice"
+      },
+      {
+        "type": "pointerup",
+        "id": 5,
+        "target": "voice"
+      },
+      {
+        "type": "pointerdown",
+        "id": 6,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 6,
+        "target": ""
+      },
+      {
+        "type": "pointerdown",
+        "id": 7,
+        "target": "jumpKey"
+      },
+      {
+        "type": "pointerup",
+        "id": 7,
+        "target": "jumpKey"
+      },
+      {
+        "type": "pointerdown",
+        "id": 8,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 8,
+        "target": ""
+      }
+    ],
+    "portrait": {
+      "canvas": [
+        0,
+        0,
+        390,
+        744
+      ],
+      "header": [
+        8,
+        5,
+        374,
+        101
+      ],
+      "buttons": [
+        {
+          "rect": [
+            10,
+            670,
+            46,
+            62
+          ],
+          "background": "rgba(14, 35, 56, 0.282)",
+          "text": "←"
+        },
+        {
+          "rect": [
+            62,
+            670,
+            46,
+            62
+          ],
+          "background": "rgba(14, 35, 56, 0.282)",
+          "text": "→"
+        },
+        {
+          "rect": [
+            267.15625,
+            670,
+            49.25,
+            62
+          ],
+          "background": "rgba(24, 59, 70, 0.282)",
+          "text": "Jump"
+        },
+        {
+          "rect": [
+            322.40625,
+            670,
+            57.59375,
+            62
+          ],
+          "background": "rgba(14, 35, 56, 0.282)",
+          "text": "Acción"
+        }
+      ]
+    },
+    "landscape": {
+      "canvas": [
+        0,
+        0,
+        844,
+        390
+      ],
+      "header": [
+        8,
+        5,
+        828,
+        88.78125
+      ],
+      "buttons": [
+        {
+          "rect": [
+            10,
+            332,
+            46,
+            46
+          ],
+          "background": "rgba(14, 35, 56, 0.282)",
+          "text": "←"
+        },
+        {
+          "rect": [
+            62,
+            332,
+            46,
+            46
+          ],
+          "background": "rgba(14, 35, 56, 0.282)",
+          "text": "→"
+        },
+        {
+          "rect": [
+            697.546875,
+            332,
+            59.65625,
+            46
+          ],
+          "background": "rgba(24, 59, 70, 0.282)",
+          "text": "Jump"
+        },
+        {
+          "rect": [
+            763.203125,
+            332,
+            70.796875,
+            46
+          ],
+          "background": "rgba(14, 35, 56, 0.282)",
+          "text": "Acción"
+        }
+      ]
+    },
+    "errors": []
+  }
+}

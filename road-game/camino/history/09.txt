@@ -1,0 +1,10 @@
+P|Refuge protected against rolling barrels but fire was absent. Added a flame to the moving barrel.
+P|The jet stayed fixed. It now sweeps across the pressure valve, with feedback on early release.
+P|The shield was a flat countdown. Visible ice shrinks and melts faster near an active jet.
+C|The spoken number sequence spawns fire on mistakes and retains progress.
+C|Holding Action counters the fan that pushes back unbraced players.
+C|The water valve replaces floor fire with intermittent hot steam.
+C|Active jets build heat and the cold pool resets it.
+P|One barrel removed two decorative masks. Added a staggered chain and damaging guards, with separate safe and unsafe results.
+P|The overlay barely dimmed the tunnel. A high jet now determines when the passage is visible.
+P|The escape used a lever and a solid rectangle. Added the shortcut valve and visible advancing fire opposite the gold detour.

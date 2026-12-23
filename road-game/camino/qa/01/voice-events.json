@@ -1,0 +1,210 @@
+[
+  {
+    "target": "casa",
+    "text": "Entra en la casa",
+    "lang": "es-ES",
+    "request": 1797554944111,
+    "start": 1797554944191,
+    "end": 1797554945620
+  },
+  {
+    "target": "rojo",
+    "text": "Pisa el tinte rojo",
+    "lang": "es-ES",
+    "request": 1797554946006,
+    "start": 1797554946043,
+    "end": 1797554947836
+  },
+  {
+    "target": "hola",
+    "text": "Salta para decir hola",
+    "lang": "es-ES",
+    "request": 1797554948223,
+    "start": 1797554948270,
+    "end": 1797554950087
+  },
+  {
+    "target": "adiós",
+    "text": "adiós. Pulsa Acción para despedirte",
+    "lang": "es-ES",
+    "request": 1797554950501,
+    "start": 1797554950549,
+    "end": 1797554953957
+  },
+  {
+    "target": "leche",
+    "text": "Bebe la leche",
+    "lang": "es-ES",
+    "request": 1797554954358,
+    "start": 1797554954400,
+    "end": 1797554955639
+  },
+  {
+    "target": "castillo",
+    "text": "Salta al castillo",
+    "lang": "es-ES",
+    "request": 1797554956042,
+    "start": 1797554956108,
+    "end": 1797554957768
+  },
+  {
+    "target": "verde",
+    "text": "Pisa la teja verde",
+    "lang": "es-ES",
+    "request": 1797554958159,
+    "start": 1797554958207,
+    "end": 1797554959995
+  },
+  {
+    "target": "campo",
+    "text": "campo. Cruza el trigo",
+    "lang": "es-ES",
+    "request": 1797554960389,
+    "start": 1797554960431,
+    "end": 1797554962772
+  },
+  {
+    "target": "mucho gusto",
+    "text": "mucho gusto. Pulsa Acción para saludar",
+    "lang": "es-ES",
+    "request": 1797554963173,
+    "start": 1797554963216,
+    "end": 1797554966741
+  },
+  {
+    "target": "olla",
+    "text": "Recoge la olla",
+    "lang": "es-ES",
+    "request": 1797554967140,
+    "start": 1797554967184,
+    "end": 1797554968667
+  },
+  {
+    "target": "ventana",
+    "text": "Salta por la ventana",
+    "lang": "es-ES",
+    "request": 1797554969056,
+    "start": 1797554969097,
+    "end": 1797554970785
+  },
+  {
+    "target": "uva",
+    "text": "Salta por la uva",
+    "lang": "es-ES",
+    "request": 1797554971172,
+    "start": 1797554971219,
+    "end": 1797554972689
+  },
+  {
+    "target": "barro",
+    "text": "Pisa el barro",
+    "lang": "es-ES",
+    "request": 1797554973088,
+    "start": 1797554973136,
+    "end": 1797554974468
+  },
+  {
+    "target": "norte",
+    "text": "Salta al norte, hacia la N",
+    "lang": "es-ES",
+    "request": 1797554974855,
+    "start": 1797554974899,
+    "end": 1797554977249
+  },
+  {
+    "target": "colina",
+    "text": "Sube la colina",
+    "lang": "es-ES",
+    "request": 1797554977639,
+    "start": 1797554977679,
+    "end": 1797554979080
+  },
+  {
+    "target": "ciudad",
+    "text": "Entra en la ciudad",
+    "lang": "es-ES",
+    "request": 1797554979471,
+    "start": 1797554979523,
+    "end": 1797554981080
+  },
+  {
+    "target": "amarillo",
+    "text": "Pisa el tinte amarillo",
+    "lang": "es-ES",
+    "request": 1797554981475,
+    "start": 1797554981519,
+    "end": 1797554983446
+  },
+  {
+    "target": "pez",
+    "text": "Libera al pez · Acción",
+    "lang": "es-ES",
+    "request": 1797554983836,
+    "start": 1797554983882,
+    "end": 1797554986536
+  },
+  {
+    "target": "paloma",
+    "text": "Sigue la paloma",
+    "lang": "es-ES",
+    "request": 1797554986938,
+    "start": 1797554986982,
+    "end": 1797554988386
+  },
+  {
+    "target": "estrella",
+    "text": "Salta por la estrella",
+    "lang": "es-ES",
+    "request": 1797554988788,
+    "start": 1797554988846,
+    "end": 1797554990618
+  },
+  {
+    "target": "corona",
+    "text": "Toma la corona",
+    "lang": "es-ES",
+    "request": 1797554991070,
+    "start": 1797554991143,
+    "end": 1797554992441
+  },
+  {
+    "target": "puente",
+    "text": "puente. Pulsa Acción en la palanca",
+    "lang": "es-ES",
+    "request": 1797554992838,
+    "start": 1797554992889,
+    "end": 1797554995992
+  },
+  {
+    "target": "la niebla",
+    "text": "la niebla. Salta hasta el farol",
+    "lang": "es-ES",
+    "request": 1797554996399,
+    "start": 1797554996443,
+    "end": 1797554999289
+  },
+  {
+    "target": "la campana",
+    "text": "Salta a la campana",
+    "lang": "es-ES",
+    "request": 1797554999718,
+    "start": 1797554999764,
+    "end": 1797555001389
+  },
+  {
+    "target": "el guardia",
+    "text": "el guardia. Pulsa Acción junto al guardia",
+    "lang": "es-ES",
+    "request": 1797555001800,
+    "start": 1797555001850,
+    "end": 1797555005656
+  },
+  {
+    "target": "explota",
+    "text": "¡Explota! Gira o esquiva.",
+    "lang": "es-ES",
+    "request": 1797555006059,
+    "start": 1797555006101,
+    "end": 1797555008589
+  }
+]

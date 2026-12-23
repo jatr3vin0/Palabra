@@ -1,0 +1,10 @@
+C|Each named seal activates its own attack pattern.
+C|The injured leg slows leftward travel until healed.
+P|Healing could finish before choosing a seal. It now requires stillness in light during an attack phase and pauses outside.
+P|Darts launched without a hiss. Added high-frequency noise and an advance glint before travel.
+P|Wind pushed without a terrain cue. Added visible gusts alongside the lava and ice hazards.
+P|The boss remained upright and very early strikes did nothing. Added kneeling and early recoil.
+P|Helpers granted health but did not intercept shots. They now visibly carry hearts and block passing darts.
+C|Choosing the side determines the active seal and which attack remains for the final phase.
+C|The last seal speeds up the boss and extends the combo with a furia warning.
+C|The victoria descent awards individually steered lines and a shield for a perfect run.

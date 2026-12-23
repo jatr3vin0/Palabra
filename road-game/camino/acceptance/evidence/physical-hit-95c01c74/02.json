@@ -1,0 +1,25 @@
+{
+  "game": 2,
+  "build": "95c01c748a1935df5ee5b4779be733ff0754e132f25d78c8a3b4980bc1ab0e97",
+  "errors": [],
+  "hit": {
+    "event": {
+      "lives": 2
+    },
+    "before": {
+      "lives": 3,
+      "shield": 0,
+      "deaths": 0,
+      "time": 8.016666666666852,
+      "tip": "Salta por la rampa y aterriza a la izquierda."
+    },
+    "after": {
+      "lives": 2,
+      "shield": 0,
+      "deaths": 1,
+      "time": 8.025000000000185,
+      "tip": "Salta por la rampa y aterriza a la izquierda."
+    }
+  },
+  "passed": true
+}

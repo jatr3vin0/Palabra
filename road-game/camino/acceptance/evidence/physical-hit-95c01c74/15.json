@@ -1,0 +1,25 @@
+{
+  "game": 15,
+  "build": "95c01c748a1935df5ee5b4779be733ff0754e132f25d78c8a3b4980bc1ab0e97",
+  "errors": [],
+  "hit": {
+    "event": {
+      "lives": 2
+    },
+    "before": {
+      "lives": 3,
+      "shield": 0,
+      "deaths": 0,
+      "time": 2.2999999999999945,
+      "tip": "Atajo · Acción"
+    },
+    "after": {
+      "lives": 2,
+      "shield": 0,
+      "deaths": 1,
+      "time": 2.308333333333328,
+      "tip": "Atajo · Acción"
+    }
+  },
+  "passed": true
+}

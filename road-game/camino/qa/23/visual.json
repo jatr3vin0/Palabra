@@ -1,0 +1,1000 @@
+{
+  "seen": [
+    {
+      "key": "01-0",
+      "word": "suyo",
+      "art": "bread",
+      "voice": "★ +6 · suyo · 1/24 Derecha → · Sube · El pan es suyo. Tómalo · Acción\nhis / hers / yours",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "El pan es suyo. Tómalo"
+        ]
+      ]
+    },
+    {
+      "key": "01-1",
+      "word": "suyo",
+      "art": "plate",
+      "voice": "★ +6 · suyo · 1/24 Derecha → · Recoge el plato · Acción\nhis / hers / yours",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "El pan es suyo. Tómalo"
+        ]
+      ]
+    },
+    {
+      "key": "01-2",
+      "word": "suyo",
+      "art": "wagon",
+      "voice": "★ +6 · suyo · 1/24 Derecha → · Lanza desde la raya · Acción\nhis / hers / yours",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "El pan es suyo. Tómalo"
+        ]
+      ]
+    },
+    {
+      "key": "02-0",
+      "word": "egoísta",
+      "art": "mouse",
+      "voice": "egoísta · 2/24 Derecha → · Baja · Persigue al ratón egoísta · Acción",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Persigue al ratón egoísta"
+        ]
+      ]
+    },
+    {
+      "key": "02-1",
+      "word": "egoísta",
+      "art": "crate",
+      "voice": "egoísta · 2/24 Derecha → · Sube · Salta a la caja",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Persigue al ratón egoísta"
+        ]
+      ]
+    },
+    {
+      "key": "02-2",
+      "word": "egoísta",
+      "art": "cheese",
+      "voice": "egoísta · 2/24 Derecha → · Toma el queso · Acción",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Persigue al ratón egoísta"
+        ]
+      ]
+    },
+    {
+      "key": "03-0",
+      "word": "fútbol",
+      "art": "ball",
+      "voice": "fútbol · 3/24 Derecha → · Baja · Toma el balón de fútbol · Acción",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Toma el balón de fútbol"
+        ]
+      ]
+    },
+    {
+      "key": "03-1",
+      "word": "fútbol",
+      "art": "net",
+      "voice": "fútbol · 3/24 Derecha → · Lanza antes de la red · Acción",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Toma el balón de fútbol"
+        ]
+      ]
+    },
+    {
+      "key": "04-0",
+      "word": "jugador",
+      "art": "spring",
+      "voice": "jugador · 4/24 Derecha → · Sube · Rebota como un jugador",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Rebota como un jugador"
+        ]
+      ]
+    },
+    {
+      "key": "04-1",
+      "word": "jugador",
+      "art": "net",
+      "voice": "jugador · 4/24 Derecha → · Cae sobre la red",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Rebota como un jugador"
+        ]
+      ]
+    },
+    {
+      "key": "05-0",
+      "word": "llegaste",
+      "art": "chain",
+      "voice": "★ +6 · llegaste · 5/24 Derecha → · Baja · Llegaste. Sube la cadena · Acción",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Llegaste. Sube la cadena"
+        ]
+      ]
+    },
+    {
+      "key": "05-1",
+      "word": "llegaste",
+      "art": "bell",
+      "voice": "★ +6 · llegaste · 5/24 Derecha → · Toca la campana · Acción",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Llegaste. Sube la cadena"
+        ]
+      ]
+    },
+    {
+      "key": "06-0",
+      "word": "oró",
+      "art": "child",
+      "voice": "oró · 6/24 Derecha → · Sube · El niño oró. Inclínate · Acción",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "El niño oró. Inclínate"
+        ]
+      ]
+    },
+    {
+      "key": "06-1",
+      "word": "oró",
+      "art": "bread",
+      "voice": "oró · 6/24 Derecha → · Salta dos veces",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "El niño oró. Inclínate"
+        ]
+      ]
+    },
+    {
+      "key": "06-2",
+      "word": "oró",
+      "art": "sack",
+      "voice": "oró · 6/24 Derecha → · Rebota en el saco",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "El niño oró. Inclínate"
+        ]
+      ]
+    },
+    {
+      "key": "06-3",
+      "word": "oró",
+      "art": "sack",
+      "voice": "oró · 6/24 Derecha → · Sube · Rebota otra vez",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "El niño oró. Inclínate"
+        ]
+      ]
+    },
+    {
+      "key": "07-0",
+      "word": "gigante",
+      "art": "maul",
+      "voice": "gigante · 7/24 Derecha → · Baja · Despierta al gigante · Acción",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Despierta al gigante"
+        ]
+      ]
+    },
+    {
+      "key": "07-1",
+      "word": "gigante",
+      "art": "stack",
+      "voice": "gigante · 7/24 Derecha → · Sube · Cae sobre la pila",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Despierta al gigante"
+        ]
+      ]
+    },
+    {
+      "key": "07-2",
+      "word": "gigante",
+      "art": "apple",
+      "voice": "gigante · 7/24 Derecha → · Come la manzana · Acción",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Despierta al gigante"
+        ]
+      ]
+    },
+    {
+      "key": "07-3",
+      "word": "gigante",
+      "art": "cracked",
+      "voice": "gigante · 7/24 Derecha → · Rompe la puerta",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Despierta al gigante"
+        ]
+      ]
+    },
+    {
+      "key": "08-0",
+      "word": "gol",
+      "art": "ball",
+      "voice": "gol · 8/24 Derecha → · Para marcar gol toma el balón · Acción",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Para marcar gol toma el balón"
+        ]
+      ]
+    },
+    {
+      "key": "08-1",
+      "word": "gol",
+      "art": "net",
+      "voice": "gol · 8/24 Derecha → · Lanza antes de la red · Acción",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Para marcar gol toma el balón"
+        ]
+      ]
+    },
+    {
+      "key": "09-0",
+      "word": "peleó",
+      "art": "shield",
+      "voice": "peleó · 9/24 Derecha → · Baja · Peleó con el escudo. Tómalo · Acción",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Peleó con el escudo. Tómalo"
+        ]
+      ]
+    },
+    {
+      "key": "09-1",
+      "word": "peleó",
+      "art": "gust",
+      "voice": "peleó · 9/24 Derecha → · Sube · Cruza el viento",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Peleó con el escudo. Tómalo"
+        ]
+      ]
+    },
+    {
+      "key": "10-0",
+      "word": "luego",
+      "art": "window",
+      "voice": "★ +6 · luego · 10/24 Derecha → · Baja · Espera y luego avanza",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Espera y luego avanza"
+        ]
+      ]
+    },
+    {
+      "key": "10-1",
+      "word": "luego",
+      "art": "sunset",
+      "voice": "★ +6 · luego · 10/24 Derecha → · Ve al atardecer",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Espera y luego avanza"
+        ]
+      ]
+    },
+    {
+      "key": "10-2",
+      "word": "luego",
+      "art": "door",
+      "voice": "★ +6 · luego · 10/24 Derecha → · Baja · Abre la puerta · Acción",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Espera y luego avanza"
+        ]
+      ]
+    },
+    {
+      "key": "11-0",
+      "word": "campeón",
+      "art": "star",
+      "voice": "campeón · 11/24 Derecha → · Sube · Toma la luz del campeón · Acción",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Toma la luz del campeón"
+        ]
+      ]
+    },
+    {
+      "key": "11-1",
+      "word": "campeón",
+      "art": "meal",
+      "voice": "campeón · 11/24 Derecha → · Recoge la cena · Acción",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Toma la luz del campeón"
+        ]
+      ]
+    },
+    {
+      "key": "11-2",
+      "word": "campeón",
+      "art": "thorn",
+      "voice": "campeón · 11/24 Derecha → · Cruza las espinas",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Toma la luz del campeón"
+        ]
+      ]
+    },
+    {
+      "key": "11-3",
+      "word": "campeón",
+      "art": "pad",
+      "voice": "campeón · 11/24 Derecha → · Equilibra la placa · Acción",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Toma la luz del campeón"
+        ]
+      ]
+    },
+    {
+      "key": "12-0",
+      "word": "escucharon",
+      "art": "plate",
+      "voice": "escucharon · 12/24 Derecha → · Sube · Escucharon la campana. Toma el plato · Acción",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Escucharon la campana. Toma el plato"
+        ]
+      ]
+    },
+    {
+      "key": "12-1",
+      "word": "escucharon",
+      "art": "lift",
+      "voice": "escucharon · 12/24 ← Izquierda · Devuelve el plato · Acción",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Escucharon la campana. Toma el plato"
+        ]
+      ]
+    },
+    {
+      "key": "12-2",
+      "word": "escucharon",
+      "art": "bell",
+      "voice": "escucharon · 12/24 ← Izquierda · Salta bajo la campana",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Escucharon la campana. Toma el plato"
+        ]
+      ]
+    },
+    {
+      "key": "13-0",
+      "word": "honda",
+      "art": "basket",
+      "voice": "honda · 13/24 Derecha → · Baja · Elige la cesta honda · Acción",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Elige la cesta honda"
+        ]
+      ]
+    },
+    {
+      "key": "13-1",
+      "word": "honda",
+      "art": "ball",
+      "voice": "honda · 13/24 Derecha → · Recoge el balón · Acción",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Elige la cesta honda"
+        ]
+      ]
+    },
+    {
+      "key": "13-2",
+      "word": "honda",
+      "art": "net",
+      "voice": "honda · 13/24 Derecha → · Lanza antes de la red · Acción",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Elige la cesta honda"
+        ]
+      ]
+    },
+    {
+      "key": "14-0",
+      "word": "se levantan",
+      "art": "meal",
+      "voice": "se levantan · 14/24 Derecha → · Se levantan los escalones. Toma la cena · Acción",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Se levantan los escalones. Toma la cena"
+        ]
+      ]
+    },
+    {
+      "key": "14-1",
+      "word": "se levantan",
+      "art": "pad",
+      "voice": "se levantan · 14/24 Derecha → · Ponla en la placa · Acción",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Se levantan los escalones. Toma la cena"
+        ]
+      ]
+    },
+    {
+      "key": "14-2",
+      "word": "se levantan",
+      "art": "steps",
+      "voice": "se levantan · 14/24 Derecha → · Sube los escalones · Acción",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Se levantan los escalones. Toma la cena"
+        ]
+      ]
+    },
+    {
+      "key": "14-3",
+      "word": "se levantan",
+      "art": "flag",
+      "voice": "se levantan · 14/24 Derecha → · Cae en la bandera",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Se levantan los escalones. Toma la cena"
+        ]
+      ]
+    },
+    {
+      "key": "15-0",
+      "word": "costa",
+      "art": "stone",
+      "voice": "★ +6 · costa · 15/24 Derecha → · Salta hacia la costa",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Salta hacia la costa"
+        ]
+      ]
+    },
+    {
+      "key": "15-1",
+      "word": "costa",
+      "art": "rock",
+      "voice": "★ +6 · costa · 15/24 Derecha → · Cae en la roca",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Salta hacia la costa"
+        ]
+      ]
+    },
+    {
+      "key": "15-2",
+      "word": "costa",
+      "art": "sand",
+      "voice": "★ +6 · costa · 15/24 Derecha → · Baja · Llega a la arena",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Salta hacia la costa"
+        ]
+      ]
+    },
+    {
+      "key": "16-0",
+      "word": "diente",
+      "art": "star",
+      "voice": "diente · 16/24 Derecha → · Sube · Perdió un diente. Libera el globo · Acción",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Perdió un diente. Libera el globo"
+        ]
+      ]
+    },
+    {
+      "key": "16-1",
+      "word": "diente",
+      "art": "star",
+      "voice": "diente · 16/24 Derecha → · Sube · Libera al otro · Acción",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Perdió un diente. Libera el globo"
+        ]
+      ]
+    },
+    {
+      "key": "16-2",
+      "word": "diente",
+      "art": "hatch",
+      "voice": "diente · 16/24 Derecha → · Abre la trampilla · Acción",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Perdió un diente. Libera el globo"
+        ]
+      ]
+    },
+    {
+      "key": "16-3",
+      "word": "diente",
+      "art": "slope",
+      "voice": "diente · 16/24 Derecha → · Baja por la rampa · Acción",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Perdió un diente. Libera el globo"
+        ]
+      ]
+    },
+    {
+      "key": "17-0",
+      "word": "la maleta",
+      "art": "bag",
+      "voice": "la maleta · 17/24 Derecha → · Toma la maleta · Acción",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Toma la maleta"
+        ]
+      ]
+    },
+    {
+      "key": "17-1",
+      "word": "la maleta",
+      "art": "wagon",
+      "voice": "la maleta · 17/24 Derecha → · Sube al carro · Acción",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Toma la maleta"
+        ]
+      ]
+    },
+    {
+      "key": "18-0",
+      "word": "ruta",
+      "art": "chain",
+      "voice": "ruta · 18/24 Derecha → · Sube por la ruta alta · Acción",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Sube por la ruta alta"
+        ]
+      ]
+    },
+    {
+      "key": "18-1",
+      "word": "ruta",
+      "art": "map",
+      "voice": "ruta · 18/24 Derecha → · Llega al mapa",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Sube por la ruta alta"
+        ]
+      ]
+    },
+    {
+      "key": "19-0",
+      "word": "buscar",
+      "art": "candle",
+      "voice": "buscar · 19/24 Derecha → · Para buscar usa la vela · Acción",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Para buscar usa la vela"
+        ]
+      ]
+    },
+    {
+      "key": "19-1",
+      "word": "buscar",
+      "art": "hidden",
+      "voice": "buscar · 19/24 Derecha → · Abre el escondite · Acción",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Para buscar usa la vela"
+        ]
+      ]
+    },
+    {
+      "key": "20-0",
+      "word": "peligroso",
+      "art": "cat",
+      "voice": "★ +6 · peligroso · 20/24 Derecha → · Baja · El gato es peligroso. Despiértalo · Acción",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "El gato es peligroso. Despiértalo"
+        ]
+      ]
+    },
+    {
+      "key": "20-1",
+      "word": "peligroso",
+      "art": "sack",
+      "voice": "★ +6 · peligroso · 20/24 Derecha → · Sube · Salta al saco",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "El gato es peligroso. Despiértalo"
+        ]
+      ]
+    },
+    {
+      "key": "20-2",
+      "word": "peligroso",
+      "art": "gate",
+      "voice": "★ +6 · peligroso · 20/24 Derecha → · Cruza la puerta",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "El gato es peligroso. Despiértalo"
+        ]
+      ]
+    },
+    {
+      "key": "21-0",
+      "word": "barrio",
+      "art": "house",
+      "voice": "barrio · 21/24 Derecha → · Sube · Entra en la casa del barrio · Acción",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Entra en la casa del barrio"
+        ]
+      ]
+    },
+    {
+      "key": "21-1",
+      "word": "barrio",
+      "art": "star",
+      "voice": "barrio · 21/24 Derecha → · Rebota en la estrella",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Entra en la casa del barrio"
+        ]
+      ]
+    },
+    {
+      "key": "22-0",
+      "word": "la cabeza",
+      "art": "bandage",
+      "voice": "la cabeza · 22/24 Derecha → · Baja · Toma la venda para la cabeza · Acción",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Toma la venda para la cabeza"
+        ]
+      ]
+    },
+    {
+      "key": "22-1",
+      "word": "la cabeza",
+      "art": "hospital",
+      "voice": "la cabeza · 22/24 Derecha → · Sube · Llévala a la clínica · Acción",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Toma la venda para la cabeza"
+        ]
+      ]
+    },
+    {
+      "key": "23-0",
+      "word": "el pie",
+      "art": "water",
+      "voice": "el pie · 23/24 Derecha → · Trae agua para el pie · Acción",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Trae agua para el pie"
+        ]
+      ]
+    },
+    {
+      "key": "23-1",
+      "word": "el pie",
+      "art": "injured",
+      "voice": "el pie · 23/24 Derecha → · Lava el pie · Mantén Acción",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Trae agua para el pie"
+        ]
+      ]
+    },
+    {
+      "key": "24-0",
+      "word": "ganado",
+      "art": "bell",
+      "voice": "ganado · 24/24 Derecha → · Baja · Llama al ganado · Acción",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Llama al ganado"
+        ]
+      ]
+    },
+    {
+      "key": "24-1",
+      "word": "ganado",
+      "art": "cow",
+      "voice": "ganado · 24/24 Derecha → · Sube · Rebota en la vaca",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Llama al ganado"
+        ]
+      ]
+    },
+    {
+      "key": "24-2",
+      "word": "ganado",
+      "art": "meal",
+      "voice": "ganado · 24/24 Derecha → · Baja · Recoge la comida · Acción",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Llama al ganado"
+        ]
+      ]
+    },
+    {
+      "key": "24-3",
+      "word": "ganado",
+      "art": "table",
+      "voice": "ganado · 24/24 Derecha → · Ponla en la mesa · Acción",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Llama al ganado"
+        ]
+      ]
+    }
+  ],
+  "calls": [
+    [
+      0,
+      "es-ES",
+      "El pan es suyo. Tómalo"
+    ],
+    [
+      1,
+      "es-ES",
+      "Persigue al ratón egoísta"
+    ],
+    [
+      2,
+      "es-ES",
+      "Toma el balón de fútbol"
+    ],
+    [
+      3,
+      "es-ES",
+      "Rebota como un jugador"
+    ],
+    [
+      4,
+      "es-ES",
+      "Llegaste. Sube la cadena"
+    ],
+    [
+      5,
+      "es-ES",
+      "El niño oró. Inclínate"
+    ],
+    [
+      6,
+      "es-ES",
+      "Despierta al gigante"
+    ],
+    [
+      7,
+      "es-ES",
+      "Para marcar gol toma el balón"
+    ],
+    [
+      8,
+      "es-ES",
+      "Peleó con el escudo. Tómalo"
+    ],
+    [
+      9,
+      "es-ES",
+      "Espera y luego avanza"
+    ],
+    [
+      10,
+      "es-ES",
+      "Toma la luz del campeón"
+    ],
+    [
+      11,
+      "es-ES",
+      "Escucharon la campana. Toma el plato"
+    ],
+    [
+      12,
+      "es-ES",
+      "Elige la cesta honda"
+    ],
+    [
+      13,
+      "es-ES",
+      "Se levantan los escalones. Toma la cena"
+    ],
+    [
+      14,
+      "es-ES",
+      "Salta hacia la costa"
+    ],
+    [
+      15,
+      "es-ES",
+      "Perdió un diente. Libera el globo"
+    ],
+    [
+      16,
+      "es-ES",
+      "Toma la maleta"
+    ],
+    [
+      17,
+      "es-ES",
+      "Sube por la ruta alta"
+    ],
+    [
+      18,
+      "es-ES",
+      "Para buscar usa la vela"
+    ],
+    [
+      19,
+      "es-ES",
+      "El gato es peligroso. Despiértalo"
+    ],
+    [
+      20,
+      "es-ES",
+      "Entra en la casa del barrio"
+    ],
+    [
+      21,
+      "es-ES",
+      "Toma la venda para la cabeza"
+    ],
+    [
+      22,
+      "es-ES",
+      "Trae agua para el pie"
+    ],
+    [
+      23,
+      "es-ES",
+      "Llama al ganado"
+    ]
+  ],
+  "done": true,
+  "awarded": 24,
+  "shots": 213
+}

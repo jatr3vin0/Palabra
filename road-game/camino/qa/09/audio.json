@@ -1,0 +1,202 @@
+[
+  {
+    "target": "jardín",
+    "text": "Toma la semilla para el jardín",
+    "lang": "es-ES",
+    "request": 1797561151914,
+    "start": 1797561152004,
+    "end": 1797561154475
+  },
+  {
+    "target": "uno",
+    "text": "Salta bajo el uno",
+    "lang": "es-ES",
+    "request": 1797561154881,
+    "start": 1797561154963,
+    "end": 1797561156521
+  },
+  {
+    "target": "sábado",
+    "text": "Elige el sábado",
+    "lang": "es-ES",
+    "request": 1797561156911,
+    "start": 1797561156971,
+    "end": 1797561158501
+  },
+  {
+    "target": "escuela",
+    "text": "Toma el libro para la escuela",
+    "lang": "es-ES",
+    "request": 1797561158893,
+    "start": 1797561158949,
+    "end": 1797561161145
+  },
+  {
+    "target": "estudiante",
+    "text": "Salta dos veces con el estudiante",
+    "lang": "es-ES",
+    "request": 1797561161550,
+    "start": 1797561161675,
+    "end": 1797561164315
+  },
+  {
+    "target": "hace viento",
+    "text": "Hace viento. Salta en la corriente",
+    "lang": "es-ES",
+    "request": 1797561164707,
+    "start": 1797561164758,
+    "end": 1797561167749
+  },
+  {
+    "target": "ocho",
+    "text": "Salta bajo el ocho",
+    "lang": "es-ES",
+    "request": 1797561168179,
+    "start": 1797561168255,
+    "end": 1797561169891
+  },
+  {
+    "target": "fecha",
+    "text": "Busca la fecha del 14 de mayo",
+    "lang": "es-ES",
+    "request": 1797561170313,
+    "start": 1797561170373,
+    "end": 1797561173266
+  },
+  {
+    "target": "teléfono",
+    "text": "Contesta el teléfono",
+    "lang": "es-ES",
+    "request": 1797561173679,
+    "start": 1797561173750,
+    "end": 1797561175597
+  },
+  {
+    "target": "cámara",
+    "text": "Recoge la cámara",
+    "lang": "es-ES",
+    "request": 1797561176015,
+    "start": 1797561176078,
+    "end": 1797561177666
+  },
+  {
+    "target": "tienes",
+    "text": "¿Tienes la vasija? Recógela",
+    "lang": "es-ES",
+    "request": 1797561178077,
+    "start": 1797561178141,
+    "end": 1797561180866
+  },
+  {
+    "target": "once",
+    "text": "Salta bajo el once",
+    "lang": "es-ES",
+    "request": 1797561181279,
+    "start": 1797561181340,
+    "end": 1797561183033
+  },
+  {
+    "target": "junio",
+    "text": "Elige junio",
+    "lang": "es-ES",
+    "request": 1797561183438,
+    "start": 1797561183502,
+    "end": 1797561184844
+  },
+  {
+    "target": "hospital",
+    "text": "Toma la venda para el hospital",
+    "lang": "es-ES",
+    "request": 1797561185258,
+    "start": 1797561185333,
+    "end": 1797561187741
+  },
+  {
+    "target": "nublado",
+    "text": "Deja el cielo nublado con vapor",
+    "lang": "es-ES",
+    "request": 1797561188141,
+    "start": 1797561188234,
+    "end": 1797561190829
+  },
+  {
+    "target": "salud",
+    "text": "Cuida la salud. Abre el botiquín",
+    "lang": "es-ES",
+    "request": 1797561191234,
+    "start": 1797561191337,
+    "end": 1797561194353
+  },
+  {
+    "target": "dieciocho",
+    "text": "Salta bajo el dieciocho",
+    "lang": "es-ES",
+    "request": 1797561194744,
+    "start": 1797561194806,
+    "end": 1797561196892
+  },
+  {
+    "target": "septiembre",
+    "text": "Elige septiembre",
+    "lang": "es-ES",
+    "request": 1797561197296,
+    "start": 1797561197377,
+    "end": 1797561199120
+  },
+  {
+    "target": "oscuro",
+    "text": "Ilumina el pasadizo oscuro",
+    "lang": "es-ES",
+    "request": 1797561199507,
+    "start": 1797561199587,
+    "end": 1797561201839
+  },
+  {
+    "target": "invierno",
+    "text": "Trae el invierno. Congela el agua",
+    "lang": "es-ES",
+    "request": 1797561202246,
+    "start": 1797561202352,
+    "end": 1797561205343
+  },
+  {
+    "target": "bebé",
+    "text": "Recoge la manta del bebé",
+    "lang": "es-ES",
+    "request": 1797561205788,
+    "start": 1797561205913,
+    "end": 1797561208069
+  },
+  {
+    "target": "dónde",
+    "text": "¿Dónde está la válvula? Sube",
+    "lang": "es-ES",
+    "request": 1797561208464,
+    "start": 1797561208540,
+    "end": 1797561211157
+  },
+  {
+    "target": "cuál",
+    "text": "¿Cuál es la llave cuadrada?",
+    "lang": "es-ES",
+    "request": 1797561211580,
+    "start": 1797561211635,
+    "end": 1797561213799
+  },
+  {
+    "target": "papá",
+    "text": "Salta dos veces con papá",
+    "lang": "es-ES",
+    "request": 1797561214199,
+    "start": 1797561214260,
+    "end": 1797561216494
+  },
+  {
+    "target": "paz",
+    "text": "Trae la paz. Toma la paloma",
+    "lang": "es-ES",
+    "request": 1797561216912,
+    "start": 1797561216991,
+    "end": 1797561219558
+  }
+]

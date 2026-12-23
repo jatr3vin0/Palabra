@@ -1,0 +1,289 @@
+{
+  "build": "61c4e78a05fa5c899d5b99c7a801a445558377ae11858f0f748011fb2533bd0a",
+  "demoHash": "f7112d60ce67078b4b46b678d3abaced2b74dc710fb487a2444d617f8988102e",
+  "game": 19,
+  "renderer": "Canvas fallback",
+  "touch": {
+    "passed": true,
+    "start": {
+      "active": true,
+      "bonus": false,
+      "n": 0,
+      "x": 2,
+      "y": 0,
+      "v": 0,
+      "t": 1.1166666666666651,
+      "dir": 1,
+      "task": "compro"
+    },
+    "movement": {
+      "active": true,
+      "bonus": false,
+      "n": 0,
+      "x": 2.290694444444445,
+      "y": 0,
+      "v": 0,
+      "t": 1.6833333333333298,
+      "dir": 1,
+      "task": "compro"
+    },
+    "paused": "EL CAMINO　 /　 LA HUIDA\nPaused · Pausa\n★ 0/5 · +6 monedas por misión · 3 = escudo · 5 = +20\nPalabras +10 · 0 pts · 0/24\nSeguir · compro\n\nMantén un lado para moverte y toca para saltar. Usa Acción para interactuar o bajar.\n\nBeginner\nOriginal pace\nHow to play\n\nMantén el lado izquierdo o derecho para moverte. Toca para saltar, incluso con otro dedo. Usa Acción para interactuar.\n\nEl balcón de compras\n\nSin casco\nCasco 1\nCasco 2\nCasco 3\nCasco 4\nCasco 5\nCasco 6\nCasco 7\nCasco 8\nPistas 8 · Escudo 5 · Rescates 3 · Monedas ×2\nMapa · El Palacio y los Gigantes\nElegir entre los 40 caminos\nVolver al farolResume · Seguir",
+    "armor": {
+      "lives": 7,
+      "hints": 8,
+      "shield": 5,
+      "revive": 3,
+      "enemySlow": 0.7,
+      "coinBonus": 2
+    },
+    "speech": [
+      {
+        "text": "Compro un imán. Recógelo",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Compro un imán. Recógelo",
+        "language": "es-ES",
+        "volume": 1
+      }
+    ],
+    "input": [
+      {
+        "type": "pointerdown",
+        "id": 2,
+        "target": "fullMode"
+      },
+      {
+        "type": "pointerup",
+        "id": 2,
+        "target": "fullMode"
+      },
+      {
+        "type": "pointerdown",
+        "id": 3,
+        "target": "start"
+      },
+      {
+        "type": "pointerup",
+        "id": 3,
+        "target": "start"
+      },
+      {
+        "type": "pointerdown",
+        "id": 4,
+        "target": "skipHelp"
+      },
+      {
+        "type": "pointerup",
+        "id": 4,
+        "target": "skipHelp"
+      },
+      {
+        "type": "pointerdown",
+        "id": 5,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 5,
+        "target": ""
+      },
+      {
+        "type": "pointerdown",
+        "id": 6,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 6,
+        "target": ""
+      },
+      {
+        "type": "pointerdown",
+        "id": 7,
+        "target": "jumpKey"
+      },
+      {
+        "type": "pointerup",
+        "id": 7,
+        "target": "jumpKey"
+      },
+      {
+        "type": "pointerdown",
+        "id": 8,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 8,
+        "target": ""
+      }
+    ],
+    "errors": []
+  },
+  "playback": {
+    "passed": true,
+    "terminal": {
+      "done": true,
+      "lives": 12,
+      "words": 24,
+      "total": 24,
+      "coins": 248,
+      "settled": 245,
+      "reportLog": [
+        "487 · humilde · Acierto",
+        "487 · humilde · Escuchado",
+        "483 · sueño · Acierto",
+        "483 · sueño · Escuchado",
+        "479 · tus · Acierto",
+        "479 · tus · Escuchado",
+        "475 · vecino · Acierto",
+        "475 · vecino · Escuchado",
+        "471 · respuesta · Acierto",
+        "471 · respuesta · Escuchado",
+        "467 · abuela · Acierto",
+        "467 · abuela · Escuchado",
+        "463 · te duele · Acierto",
+        "463 · te duele · Escuchado",
+        "459 · llamar · Acierto",
+        "459 · llamar · Escuchado",
+        "455 · corazón · Acierto",
+        "455 · corazón · Escuchado",
+        "451 · brazo · Acierto",
+        "451 · brazo · Escuchado",
+        "447 · abrir · Acierto",
+        "447 · abrir · Escuchado",
+        "443 · tenemos · Acierto",
+        "443 · tenemos · Escuchado",
+        "431 · me visto · Acierto",
+        "431 · me visto · Escuchado",
+        "439 · primero · Acierto",
+        "439 · primero · Escuchado",
+        "427 · se levanta · Acierto",
+        "427 · se levanta · Escuchado",
+        "423 · mirar · Acierto",
+        "423 · mirar · Escuchado",
+        "419 · esto · Acierto",
+        "419 · esto · Escuchado",
+        "407 · pantalón · Acierto",
+        "407 · pantalón · Escuchado",
+        "415 · púrpura · Acierto",
+        "415 · púrpura · Escuchado",
+        "411 · bajar · Acierto",
+        "411 · bajar · Escuchado",
+        "435 · comprar · Acierto",
+        "435 · comprar · Escuchado",
+        "399 · cerrar · Acierto",
+        "399 · cerrar · Escuchado",
+        "403 · ropa · Acierto",
+        "403 · ropa · Escuchado",
+        "395 · compro · Acierto",
+        "395 · compro · Escuchado"
+      ],
+      "stageEntered": true,
+      "stageExited": true
+    },
+    "errors": [],
+    "correct": [
+      "humilde",
+      "sueño",
+      "tus",
+      "vecino",
+      "respuesta",
+      "abuela",
+      "te duele",
+      "llamar",
+      "corazón",
+      "brazo",
+      "abrir",
+      "tenemos",
+      "me visto",
+      "primero",
+      "se levanta",
+      "mirar",
+      "esto",
+      "pantalón",
+      "púrpura",
+      "bajar",
+      "comprar",
+      "cerrar",
+      "ropa",
+      "compro"
+    ],
+    "heard": [
+      "humilde",
+      "sueño",
+      "tus",
+      "vecino",
+      "respuesta",
+      "abuela",
+      "te duele",
+      "llamar",
+      "corazón",
+      "brazo",
+      "abrir",
+      "tenemos",
+      "me visto",
+      "primero",
+      "se levanta",
+      "mirar",
+      "esto",
+      "pantalón",
+      "púrpura",
+      "bajar",
+      "comprar",
+      "cerrar",
+      "ropa",
+      "compro"
+    ],
+    "speech": [
+      {
+        "text": "Derecha  · Compro un imán. Recógelo · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Elige la ropa de trabajo · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Sube · Para bajar salta a la roca",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Baja · ¿Qué es esto? Tira de la tela · Mantén Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Sube · Primero abre la ventana · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Para abrir mueve la palanca · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Para llamar salta bajo la campana",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Sube · Espera al vecino",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Rojo · Espera, sueño",
+        "language": "es-ES",
+        "volume": 1
+      }
+    ],
+    "runnerCorrection": "The original snapshot put the number of available coins in the vocabulary total field. The recorded word receipts were checked against the actual course vocabulary separately."
+  }
+}

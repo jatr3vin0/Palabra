@@ -1,0 +1,1010 @@
+{
+  "seen": [
+    {
+      "key": "01-0",
+      "word": "el mapa",
+      "art": "map",
+      "voice": "★ +6 · el mapa · 1/25 Recto · Abre el mapa · Acción\nthe map",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Abre el mapa · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "01-1",
+      "word": "el mapa",
+      "art": "dove",
+      "voice": "★ +6 · el mapa · 1/25 Recto · Dáselo a la paloma\nthe map",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Abre el mapa · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "02-0",
+      "word": "el viento",
+      "art": "gust",
+      "voice": "el viento · 2/25 Recto · Salta con el viento",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Salta con el viento"
+        ]
+      ]
+    },
+    {
+      "key": "02-1",
+      "word": "el viento",
+      "art": "balcony",
+      "voice": "el viento · 2/25 Recto · Salta al balcón",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Salta con el viento"
+        ]
+      ]
+    },
+    {
+      "key": "02-2",
+      "word": "el viento",
+      "art": "flag",
+      "voice": "el viento · 2/25 Recto · Toca la bandera",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Salta con el viento"
+        ]
+      ]
+    },
+    {
+      "key": "03-0",
+      "word": "el escudo",
+      "art": "crest",
+      "voice": "el escudo · 3/25 Recto · Toma el escudo",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Toma el escudo"
+        ]
+      ]
+    },
+    {
+      "key": "03-1",
+      "word": "el escudo",
+      "art": "thorn",
+      "voice": "el escudo · 3/25 Recto · Cruza las espinas",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Toma el escudo"
+        ]
+      ]
+    },
+    {
+      "key": "03-2",
+      "word": "el escudo",
+      "art": "sheep",
+      "voice": "el escudo · 3/25 Derecha → · Protege a la oveja",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Toma el escudo"
+        ]
+      ]
+    },
+    {
+      "key": "04-0",
+      "word": "el pastor",
+      "art": "shepherd",
+      "voice": "el pastor · 4/25 Recto · Salta al pastor",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "el pastor. Salta al pastor"
+        ]
+      ]
+    },
+    {
+      "key": "04-1",
+      "word": "el pastor",
+      "art": "sheep",
+      "voice": "el pastor · 4/25 ← Izquierda · Salta a la oveja",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "el pastor. Salta al pastor"
+        ]
+      ]
+    },
+    {
+      "key": "04-2",
+      "word": "el pastor",
+      "art": "pen",
+      "voice": "el pastor · 4/25 Recto · Entra en el corral",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "el pastor. Salta al pastor"
+        ]
+      ]
+    },
+    {
+      "key": "05-0",
+      "word": "muchas gracias",
+      "art": "wave",
+      "voice": "muchas gracias · 5/25 Recto · Di muchas gracias · Acción",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Di muchas gracias · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "05-1",
+      "word": "muchas gracias",
+      "art": "pad",
+      "voice": "muchas gracias · 5/25 Recto · Corre a la placa",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Di muchas gracias · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "06-0",
+      "word": "la lámpara",
+      "art": "darkLamp",
+      "voice": "★ +6 · la lámpara · 6/25 Recto · Enciende la lámpara · Acción",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Enciende la lámpara · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "06-1",
+      "word": "la lámpara",
+      "art": "steps",
+      "voice": "★ +6 · la lámpara · 6/25 Recto · Salta al peldaño",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Enciende la lámpara · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "06-2",
+      "word": "la lámpara",
+      "art": "flag",
+      "voice": "★ +6 · la lámpara · 6/25 Derecha → · Toma la bandera",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Enciende la lámpara · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "07-0",
+      "word": "el violín",
+      "art": "violin",
+      "voice": "el violín · 7/25 Recto · Entra por el violín",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Entra por el violín"
+        ]
+      ]
+    },
+    {
+      "key": "07-1",
+      "word": "el violín",
+      "art": "note",
+      "voice": "el violín · 7/25 Recto · Salta a la nota",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Entra por el violín"
+        ]
+      ]
+    },
+    {
+      "key": "08-0",
+      "word": "la nube",
+      "art": "cloud",
+      "voice": "la nube · 8/25 Recto · Salta a la nube",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Salta a la nube"
+        ]
+      ]
+    },
+    {
+      "key": "08-1",
+      "word": "la nube",
+      "art": "cloud",
+      "voice": "la nube · 8/25 Derecha → · Salta a la siguiente",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Salta a la nube"
+        ]
+      ]
+    },
+    {
+      "key": "08-2",
+      "word": "la nube",
+      "art": "cloud",
+      "voice": "la nube · 8/25 Derecha → · Salta a la última",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Salta a la nube"
+        ]
+      ]
+    },
+    {
+      "key": "09-0",
+      "word": "el vestido",
+      "art": "dress",
+      "voice": "el vestido · 9/25 Recto · Salta por el vestido",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Salta por el vestido"
+        ]
+      ]
+    },
+    {
+      "key": "09-1",
+      "word": "el vestido",
+      "art": "storm",
+      "voice": "el vestido · 9/25 Recto · Llévalo bajo la lluvia",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Salta por el vestido"
+        ]
+      ]
+    },
+    {
+      "key": "09-2",
+      "word": "el vestido",
+      "art": "neighbor",
+      "voice": "el vestido · 9/25 Recto · Entrégalo a la vecina",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Salta por el vestido"
+        ]
+      ]
+    },
+    {
+      "key": "10-0",
+      "word": "la araña",
+      "art": "spider",
+      "voice": "la araña · 10/25 Recto · Despierta a la araña",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Despierta a la araña"
+        ]
+      ]
+    },
+    {
+      "key": "10-1",
+      "word": "la araña",
+      "art": "web",
+      "voice": "la araña · 10/25 Recto · Salta la primera red",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Despierta a la araña"
+        ]
+      ]
+    },
+    {
+      "key": "10-2",
+      "word": "la araña",
+      "art": "web",
+      "voice": "la araña · 10/25 Recto · Salta la segunda red",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Despierta a la araña"
+        ]
+      ]
+    },
+    {
+      "key": "11-0",
+      "word": "disculpe",
+      "art": "neighbor",
+      "voice": "★ +6 · disculpe · 11/25 Recto · Di disculpe · Acción",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Di disculpe · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "11-1",
+      "word": "disculpe",
+      "art": "tunnel",
+      "voice": "★ +6 · disculpe · 11/25 Recto · Agáchate · Acción",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Di disculpe · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "12-0",
+      "word": "madre",
+      "art": "child",
+      "voice": "madre · 12/25 Recto · Guía al niño hasta su madre",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Guía al niño hasta su madre"
+        ]
+      ]
+    },
+    {
+      "key": "12-1",
+      "word": "madre",
+      "art": "pad",
+      "voice": "madre · 12/25 Recto · Activa la placa · Acción",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Guía al niño hasta su madre"
+        ]
+      ]
+    },
+    {
+      "key": "12-2",
+      "word": "madre",
+      "art": "mother",
+      "voice": "madre · 12/25 Recto · Corre hasta su madre",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Guía al niño hasta su madre"
+        ]
+      ]
+    },
+    {
+      "key": "13-0",
+      "word": "el polvo",
+      "art": "broom",
+      "voice": "el polvo · 13/25 Recto · Toma la escoba para quitar el polvo",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Toma la escoba para quitar el polvo"
+        ]
+      ]
+    },
+    {
+      "key": "13-1",
+      "word": "el polvo",
+      "art": "dust",
+      "voice": "el polvo · 13/25 Recto · Barre · Acción",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Toma la escoba para quitar el polvo"
+        ]
+      ]
+    },
+    {
+      "key": "13-2",
+      "word": "el polvo",
+      "art": "dust",
+      "voice": "el polvo · 13/25 Recto · Barre otra vez · Acción",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Toma la escoba para quitar el polvo"
+        ]
+      ]
+    },
+    {
+      "key": "14-0",
+      "word": "la venda",
+      "art": "bandage",
+      "voice": "la venda · 14/25 Recto · Toma la venda",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Toma la venda"
+        ]
+      ]
+    },
+    {
+      "key": "14-1",
+      "word": "la venda",
+      "art": "injured",
+      "voice": "la venda · 14/25 Recto · Mantén Acción para curar",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Toma la venda"
+        ]
+      ]
+    },
+    {
+      "key": "15-0",
+      "word": "la máscara",
+      "art": "mask",
+      "voice": "la máscara · 15/25 Recto · Ponte la máscara",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Ponte la máscara"
+        ]
+      ]
+    },
+    {
+      "key": "15-1",
+      "word": "la máscara",
+      "art": "dust",
+      "voice": "la máscara · 15/25 ← Izquierda · Cruza el polvo",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Ponte la máscara"
+        ]
+      ]
+    },
+    {
+      "key": "15-2",
+      "word": "la máscara",
+      "art": "tunnel",
+      "voice": "la máscara · 15/25 Recto · Agáchate · Acción",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Ponte la máscara"
+        ]
+      ]
+    },
+    {
+      "key": "16-0",
+      "word": "el tambor",
+      "art": "drum",
+      "voice": "★ +6 · el tambor · 16/25 Recto · Salta y golpea el tambor · Acción",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Salta y golpea el tambor · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "16-1",
+      "word": "el tambor",
+      "art": "drum",
+      "voice": "★ +6 · el tambor · 16/25 Recto · Salta y golpea otra vez · Acción",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Salta y golpea el tambor · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "17-0",
+      "word": "el girasol",
+      "art": "sunflower",
+      "voice": "el girasol · 17/25 Recto · Riega el girasol · Acción",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Riega el girasol · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "17-1",
+      "word": "el girasol",
+      "art": "sunflower",
+      "voice": "el girasol · 17/25 Recto · Salta al girasol",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Riega el girasol · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "17-2",
+      "word": "el girasol",
+      "art": "sunflower",
+      "voice": "el girasol · 17/25 ← Izquierda · Salta a la flor más alta",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Riega el girasol · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "18-0",
+      "word": "la abeja",
+      "art": "bee",
+      "voice": "la abeja · 18/25 Recto · Sigue a la abeja",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Sigue a la abeja"
+        ]
+      ]
+    },
+    {
+      "key": "18-1",
+      "word": "la abeja",
+      "art": "honey",
+      "voice": "la abeja · 18/25 Derecha → · Salta al panal",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Sigue a la abeja"
+        ]
+      ]
+    },
+    {
+      "key": "18-2",
+      "word": "la abeja",
+      "art": "nest",
+      "voice": "la abeja · 18/25 Recto · Lleva la miel al nido",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Sigue a la abeja"
+        ]
+      ]
+    },
+    {
+      "key": "19-0",
+      "word": "comida",
+      "art": "meal",
+      "voice": "comida · 19/25 Recto · Recoge comida",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Recoge comida"
+        ]
+      ]
+    },
+    {
+      "key": "19-1",
+      "word": "comida",
+      "art": "crate",
+      "voice": "comida · 19/25 Recto · Rompe la primera caja",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Recoge comida"
+        ]
+      ]
+    },
+    {
+      "key": "19-2",
+      "word": "comida",
+      "art": "crate",
+      "voice": "comida · 19/25 ← Izquierda · Rompe la segunda caja",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Recoge comida"
+        ]
+      ]
+    },
+    {
+      "key": "20-0",
+      "word": "hijo",
+      "art": "child",
+      "voice": "hijo · 20/25 Recto · Busca al hijo perdido",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Busca al hijo perdido"
+        ]
+      ]
+    },
+    {
+      "key": "20-1",
+      "word": "hijo",
+      "art": "bell",
+      "voice": "hijo · 20/25 Recto · Salta a la campana",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Busca al hijo perdido"
+        ]
+      ]
+    },
+    {
+      "key": "20-2",
+      "word": "hijo",
+      "art": "mother",
+      "voice": "hijo · 20/25 Recto · Llévalo con su madre",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Busca al hijo perdido"
+        ]
+      ]
+    },
+    {
+      "key": "21-0",
+      "word": "Dios",
+      "art": "chapel",
+      "voice": "★ +6 · Dios · 21/25 Recto · Entra para dar gracias a Dios",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Entra para dar gracias a Dios"
+        ]
+      ]
+    },
+    {
+      "key": "21-1",
+      "word": "Dios",
+      "art": "star",
+      "voice": "★ +6 · Dios · 21/25 Recto · Arrodíllate · Acción",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Entra para dar gracias a Dios"
+        ]
+      ]
+    },
+    {
+      "key": "22-0",
+      "word": "cielo",
+      "art": "kite",
+      "voice": "cielo · 22/25 Recto · Salta hacia el cielo",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Salta hacia el cielo"
+        ]
+      ]
+    },
+    {
+      "key": "22-1",
+      "word": "cielo",
+      "art": "star",
+      "voice": "cielo · 22/25 Derecha → · Planea hacia la estrella",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Salta hacia el cielo"
+        ]
+      ]
+    },
+    {
+      "key": "22-2",
+      "word": "cielo",
+      "art": "star",
+      "voice": "cielo · 22/25 Derecha → · Planea a la siguiente",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Salta hacia el cielo"
+        ]
+      ]
+    },
+    {
+      "key": "23-0",
+      "word": "película",
+      "art": "film",
+      "voice": "película · 23/25 Recto · Toma el rollo de película",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Toma el rollo de película"
+        ]
+      ]
+    },
+    {
+      "key": "23-1",
+      "word": "película",
+      "art": "firefly",
+      "voice": "película · 23/25 Recto · Guía la luciérnaga",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Toma el rollo de película"
+        ]
+      ]
+    },
+    {
+      "key": "23-2",
+      "word": "película",
+      "art": "projector",
+      "voice": "película · 23/25 Recto · Llévala al proyector",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Toma el rollo de película"
+        ]
+      ]
+    },
+    {
+      "key": "24-0",
+      "word": "tinieblas",
+      "art": "darkLamp",
+      "voice": "tinieblas · 24/25 Recto · Disipa las tinieblas · Acción",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Disipa las tinieblas · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "24-1",
+      "word": "tinieblas",
+      "art": "darkLamp",
+      "voice": "tinieblas · 24/25 Recto · Enciende la segunda · Acción",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Disipa las tinieblas · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "24-2",
+      "word": "tinieblas",
+      "art": "darkLamp",
+      "voice": "tinieblas · 24/25 Recto · Enciende la tercera · Acción",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Disipa las tinieblas · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "25-0",
+      "word": "llave",
+      "art": "arrowKey",
+      "voice": "llave · 25/25 Recto · Toma la llave de flecha",
+      "spoken": [
+        [
+          24,
+          "es-ES",
+          "Toma la llave de flecha"
+        ]
+      ]
+    },
+    {
+      "key": "25-1",
+      "word": "llave",
+      "art": "lock",
+      "voice": "llave · 25/25 Recto · Salta a la cerradura",
+      "spoken": [
+        [
+          24,
+          "es-ES",
+          "Toma la llave de flecha"
+        ]
+      ]
+    }
+  ],
+  "calls": [
+    [
+      0,
+      "es-ES",
+      "Abre el mapa · Acción"
+    ],
+    [
+      1,
+      "es-ES",
+      "Salta con el viento"
+    ],
+    [
+      2,
+      "es-ES",
+      "Toma el escudo"
+    ],
+    [
+      3,
+      "es-ES",
+      "el pastor. Salta al pastor"
+    ],
+    [
+      4,
+      "es-ES",
+      "Di muchas gracias · Acción"
+    ],
+    [
+      5,
+      "es-ES",
+      "Enciende la lámpara · Acción"
+    ],
+    [
+      6,
+      "es-ES",
+      "Treinta monedas. ¡Una vida más!"
+    ],
+    [
+      6,
+      "es-ES",
+      "Entra por el violín"
+    ],
+    [
+      7,
+      "es-ES",
+      "Salta a la nube"
+    ],
+    [
+      8,
+      "es-ES",
+      "Salta por el vestido"
+    ],
+    [
+      9,
+      "es-ES",
+      "Despierta a la araña"
+    ],
+    [
+      10,
+      "es-ES",
+      "Di disculpe · Acción"
+    ],
+    [
+      11,
+      "es-ES",
+      "Guía al niño hasta su madre"
+    ],
+    [
+      12,
+      "es-ES",
+      "Toma la escoba para quitar el polvo"
+    ],
+    [
+      13,
+      "es-ES",
+      "Toma la venda"
+    ],
+    [
+      14,
+      "es-ES",
+      "Ponte la máscara"
+    ],
+    [
+      15,
+      "es-ES",
+      "Salta y golpea el tambor · Acción"
+    ],
+    [
+      16,
+      "es-ES",
+      "Riega el girasol · Acción"
+    ],
+    [
+      17,
+      "es-ES",
+      "Sigue a la abeja"
+    ],
+    [
+      18,
+      "es-ES",
+      "Recoge comida"
+    ],
+    [
+      19,
+      "es-ES",
+      "Busca al hijo perdido"
+    ],
+    [
+      20,
+      "es-ES",
+      "Entra para dar gracias a Dios"
+    ],
+    [
+      21,
+      "es-ES",
+      "Salta hacia el cielo"
+    ],
+    [
+      22,
+      "es-ES",
+      "Toma el rollo de película"
+    ],
+    [
+      23,
+      "es-ES",
+      "Disipa las tinieblas · Acción"
+    ],
+    [
+      24,
+      "es-ES",
+      "Toma la llave de flecha"
+    ]
+  ],
+  "done": true,
+  "awarded": 25,
+  "shots": 250
+}

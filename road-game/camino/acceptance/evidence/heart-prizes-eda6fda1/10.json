@@ -1,0 +1,98 @@
+{
+  "game": 10,
+  "build": "eda6fda1105e31b6b402a0ddbbe3a8b03e4fb876c9671028db0da08e7318329b",
+  "errors": [],
+  "final": {
+    "prizes": [
+      {
+        "level": "challenge",
+        "point": 0,
+        "action": "Gotas de lluvia",
+        "lives": 4,
+        "frame": 471
+      },
+      {
+        "level": "challenge",
+        "point": 1,
+        "action": "Gotas de lluvia",
+        "lives": 4,
+        "frame": 728
+      },
+      {
+        "level": "path/0",
+        "point": 0,
+        "action": "años",
+        "lives": 3,
+        "frame": 2267
+      },
+      {
+        "level": "path/0",
+        "point": 1,
+        "action": "miércoles",
+        "lives": 5,
+        "frame": 4128
+      },
+      {
+        "level": "path/1",
+        "point": 0,
+        "action": "nueve",
+        "lives": 7,
+        "frame": 5988
+      },
+      {
+        "level": "path/1",
+        "point": 1,
+        "action": "hace frío",
+        "lives": 8,
+        "frame": 7130
+      },
+      {
+        "level": "path/2",
+        "point": 0,
+        "action": "llueve",
+        "lives": 10,
+        "frame": 8559
+      },
+      {
+        "level": "path/2",
+        "point": 1,
+        "action": "frío",
+        "lives": 11,
+        "frame": 10357
+      },
+      {
+        "level": "path/3",
+        "point": 0,
+        "action": "mojado",
+        "lives": 12,
+        "frame": 13498
+      },
+      {
+        "level": "path/3",
+        "point": 1,
+        "action": "tiempo",
+        "lives": 13,
+        "frame": 14902
+      },
+      {
+        "level": "path/4",
+        "point": 0,
+        "action": "quién",
+        "lives": 15,
+        "frame": 16567
+      },
+      {
+        "level": "path/4",
+        "point": 1,
+        "action": "me gusta",
+        "lives": 16,
+        "frame": 17629
+      }
+    ],
+    "lives": 17,
+    "awarded": 25,
+    "inChallenge": false,
+    "done": true
+  },
+  "passed": true
+}

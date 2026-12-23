@@ -1,0 +1,18 @@
+<style>
+#portrait{position:static;display:block;width:clamp(80px,22vh,170px);height:auto;margin:0 auto 6px}#gearPanel{flex-wrap:wrap}#gearPanel button{padding:6px 8px}
+#gear{position:absolute;top:100px;left:10px;display:flex;gap:6px;z-index:2}
+#gear button{font-size:14px;padding:6px 12px}
+#cover:not([hidden]){z-index:3;background:#10213395}
+#cover article{padding:16px 24px}
+#cover p{margin:5px auto 12px}
+#gearPanel{display:flex;justify-content:center;align-items:center;gap:6px;margin-bottom:10px}
+#gearPanel button{font-size:14px}
+#gearPanel button.selected{background:#ffdb91;color:#372717}
+#cover details{font-size:13px;margin-top:10px;cursor:pointer}
+#cover label{display:block;text-align:left;margin:8px}
+input{width:180px}
+#cover *{touch-action:pan-y}
+#cover{place-content:safe center}
+@media(max-height:450px){#gear{top:8px;left:5px}#gear button{font-size:12px;padding:6px}#cover article{padding:10px}}
+</style>
+<div id="gear"><button id="cycle"></button><button id="swap">⇄</button></div>

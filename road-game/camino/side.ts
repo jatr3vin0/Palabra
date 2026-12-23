@@ -1,0 +1,552 @@
+import {pathHeartPrize} from './heart-prizes.ts'
+import {impression,type Echo} from './effects.ts'
+import {equipment,resolveHeartHit,wrongAnswer,tickGear,settleCoins,useHint,type ArmorInput} from './armor.ts';
+import {clamp} from './route.ts';
+export type Point=[number,number,string,string,number?];
+export type Prop=[number,number,string,number?];
+export type Zone={name:string,width:number,spawn:number[],shelves:number[][],pits?:[number,number,string][],props:Prop[],words:[string,string,string,Point[]][]};
+export type SidePath={id:number,name:string,start:string,world:string,sections:Zone[]};
+export function platform(course:SidePath,seed:number,send:(event:string,data?:any)=>void,armor:ArmorInput={}){
+ const peak=course.id===14,climb=course.id===3||course.id===31||course.id===32||course.id===36||peak||course.id===15;
+ const s={engaged:false,ghost:0,echoes:[] as Echo[],level:course.id,city:course.id===39,trellis:course.id===36,sag:0,tombs:course.id===33,abyss:course.id===32,mounts:course.id===31,prison:course.id===30,promise:false,pulses:0,garden:course.id===28,loop:0,letters:'',roofs:course.id===25,trial:course.id===24,inn:course.id===22,cavern:course.id===21,palace:course.id===18,stopper:false,maul:course.id===16,counter:0,rails:[0,0],winch:0,shock:0,arbor:course.id===15,brace:false,fracture:new Map<number,number>(),burden:course.id===12,released:0,peak,roots:course.id===13,hill:course.id===12,stroll:false,cart:0,pair:0,...equipment(armor),work:course.id===10,travel:0,depart:0,fromY:0,halt:0,dug:false,bath:course.id===9,water:0,dive:0,stroke:0,highExit:false,raftY:0,forge:course.id===8,belt:0,jam:false,valves:0,frozen:false,twins:course.id===7,red:false,steady:false,wallTime:0,vehicle:'',dust:course.id===6,clean:0,drained:false,body:1,wind:0,court:course.id===5,locks:0,helmet:false,returnLift:0,bow:0,freed:false,climb,boost:0,boat:0,wall:0,aid:false,paint:[] as Point[],lift:false,x:0,y:0,vx:0,v:0,n:0,phase:0,clock:0,room:0,index:0,dir:1,ground:true,buffer:0,coyote:.09,jumps:0,
+  coins:0,pickedCoins:0,shards:0,deaths:0,done:false,carry:'',delay:0,fx:0,notice:'',note:0,reported:[] as (boolean|null)[],
+  pushed:0,charge:0,chaser:-1,mirror:0,lit:false,hatch:false,light:0,throwX:0,throwY:0,projectile:'',safe:[0,0],checkpoint:[0,0],fall:0,
+  awning:false,race:0,echo:0,ladder:0,stun:0,hold:0,stars:0,awarded:0,spent:0};
+ const shortcuts=[[24,0,1,49,0],[49,0,2,34,4],[34,4,4,24,0],[39,8,8,39,4],[24,4,16,57,0]];
+ const zone=()=>course.sections[s.room],task=()=>zone().words[s.index];
+ const goals=()=>task()[3].filter(p=>p[3]!=='wrong'&&p[3]!=='falseBlock'&&p[3]!=='other');
+ const goal=():Point=>{
+  const a=goals()[s.phase];if(task()[0]==='fuego'&&!s.carry)return [8,1.7,'fountain','refill'];
+  if(a?.[3]==='exit'&&s.water)return [a[0],3,a[2],a[3]];
+  if(a?.[3]==='choice'&&s.x<7)return [4,0,'chain','climb',4];
+  if(a?.[3]==='winches'&&s.winch===1)return [a[4]!,4,a[2],a[3],a[0]];
+  if(a?.[3]==='bird')return [a[0]+5*Math.sin(s.clock*2),a[1],a[2],a[3]];
+  return a?.[3]==='catch'?[a[0]+Math.sin(s.enemyTime*1.55)*1.8,...a.slice(1)] as Point:a
+ };
+ const tray=(x:number)=>Math.cos(s.clock*2.25+x*.24);
+ const shelves=()=>zone().shelves.filter(p=>p[3]===7&&(s.fracture.get(p[0])??Infinity)>s.clock||!p[3]&&(!s.twins||!s.red||s.room!==1||s.steady||tray(p[0])>-.4)||p[3]===5&&s.steady||p[3]===6&&s.wallTime>0||p[3]===1&&s.hatch||p[3]===2&&s.awning||p[3]===3&&s.lit||p[3]===4&&s.aid);
+ const fallY=(p:any)=>{const f=(s.clock+seed*.31+p.x)%4.2;return f<2.7?p.opt:p.opt-(p.opt-p.y)*((f-2.7)/1.5)**2};
+ const items=course.sections.map((a,i)=>{
+  const row=a.props.map(([x,y,art,opt])=>({x,y,art,opt,taken:false}));
+  for(let x=2+(i+seed)%3;x<a.width;x+=3){
+   if(a.pits?.some(([l,r])=>l<x&&x<r)&&!a.shelves.some(([l,r])=>l<=x&&x<=r))continue;
+   const shelf=a.shelves.filter(([l,r])=>l<=x&&x<=r).at(-1);
+   row.push({x,y:(shelf?.[2]??0)+.65,art:'coin',opt:0,taken:false})
+  }
+  return row
+ });
+ if(climb)for(const [i,a] of course.sections.entries())for(const [l,r,h] of a.shelves){
+   for(let j=l+1+seed%3;j<r;j+=4)if(!items[i].some(p=>Math.abs(j-p.x)<1&&p.y>h&&p.y<h+1))items[i].push({x:j,y:h+.65,art:'coin',opt:0,taken:false})
+ }
+ const vent=(p:{x:number})=>(s.clock+seed*.29+p.x*.16)%5;
+ const heat=(x:number)=>s.clean||s.room===4&&((s.valves&(x<45?1:x<75?2:4))||s.valves===7)||s.room===2&&s.jam&&x===23?0:(s.clock+x*.09+seed*.28)%4.1;
+ const tide=()=>Math.cos(s.clock*1.64+seed*.3);
+ const cage=(x:number)=>s.inn&&s.steady?1:s.stopper?0:(1+Math.sin(s.clock*1.8+(x===64?Math.PI:0)))*.5;
+ const rakeX=(x:number)=>x+(s.halt?0:6*Math.sin(s.clock*1.65+x+seed*.12));
+ const swingX=(x:number)=>x+(s.steady&&x===49?5:0)+Math.sin(s.clock*1.85+seed*.09+x)*((s.clean||s.steady)?2.1:5.3);
+ const wrongButtons:Record<string,string>={
+  land:'Aterriza sobre la plataforma',jump:'Salta',bounce:'Salta y cae encima',
+  bump:'Golpea desde abajo',paint:'Salta para marcar la luz',catch:'Salta encima',
+  crush:'Crece antes de romperlo',smash:'Salta y cae con fuerza',guard:'Busca la protección'
+ }
+ const total=items.flat().filter(p=>p.art==='coin').length;
+ const report=(v:boolean|null)=>{s.reported.push(v);send('report',[s.n,v])}
+ function hint(){if(goal()&&useHint(s)){send('speak',task()[1]);return true}return false}
+ const reveal=()=>{report(null);send('speak',task()[1])};
+ function position(x:number,y:number){
+  s.safe=[x,y];s.x=x;s.y=y;s.boat=s.boost=s.ladder=s.v=s.vx=s.buffer=s.jumps=s.hold=0;s.ground=true;s.coyote=.1;
+ }
+ function load(){
+  s.stopper=false;s.fracture.clear();s.brace=false;s.water=s.dive=0;s.red=s.room===1;s.steady=false;s.wallTime=0;s.clean=0;s.drained=false;s.aid=false;s.paint=[];position(zone().spawn[0],zone().spawn[1]);s.checkpoint=[s.x,s.y];s.lit=s.hatch=s.awning=false;s.index=s.phase=0;s.mirror=0;
+ }
+ load();
+ function flash(t:string){s.note=1.45;s.notice=t}
+ function coin(n:number){
+  if(Math.floor(s.coins/30)<Math.floor((s.coins+n)/30)){s.lives++;flash('Una vida más')}
+  s.coins+=n;send('coin')
+ }
+ const contactHits=new Set<string>()
+ function contact(reason:string,obstacle:string|number=reason){
+  const key=s.n+'/'+obstacle
+  if(contactHits.has(key))return true
+  const result=resolveHeartHit(s,send)
+  contactHits.add(key)
+  if(result==='heart')send('impact',reason)
+  return result!=='ended'
+ }
+ function rejectAnswer(cue=''){
+  report(false)
+  const ended=wrongAnswer(s,send,task()[0])
+  if(!ended){
+   flash(cue||task()[2].split('.')[0])
+   send('speak',task()[2])
+  }
+  return ended
+ }
+ function refused(cue:string){
+  if(s.notice!==cue||!s.note)send('contact',cue)
+  flash(cue)
+ }
+ function miss(cost=false,reason='',fall=false,answer=false){
+  if(s.delay||s.done||answer&&rejectAnswer())return;
+  const damage=cost?resolveHeartHit(s,send,fall):null
+  if(damage==='ended')return
+  if(damage==='revive'||damage==='shield'&&fall){
+   report(false);position(s.safe[0],s.safe[1]);s.delay=.4;return
+  }
+  send('impact',(reason||(s.y< -1?'Caída':task()[2].split('.')[0]))+' · Vuelve al punto seguro')
+  s.cart=s.pair=s.belt=s.dive=0;s.frozen=false;s.body=1;s.aid=true;if(!answer)report(false);send('bad');s.delay=s.engaged?0:1.25;send('speak',task()[2]);
+  if(task()[0]==='silla')s.hatch=false;
+  s.carry='';
+  if(task()[0]==='fuego'){position(8,1.7);s.checkpoint=[8,1.7]}
+  s.pushed=s.charge=s.echo=s.race=0;s.phase=0;s.chaser=-1;s.projectile='';
+  contactHits.clear();position(s.checkpoint[0],s.checkpoint[1])
+ }
+ function earn(){
+  const point=goal();impression(s,s.room,point[0]+s.pushed,point[1],point[2],point[3]);
+  if(goal()[3]==='paint')s.paint.push(goal());s.fx=.44;send('good');if(goal()[3]==='throw')s.awning=true;s.phase++;s.pushed=s.hold=s.charge=0;
+  if(goal())return;if(s.inn)s.halt=2;if(s.cavern)s.stun=3;if(s.arbor)s.brace=true;
+  pathHeartPrize(s,s.room,s.index,zone().words.length,task()[0],send)
+  s.body=1;s.stroll=false;if(s.dust||s.forge||s.roots)s.clean=Math.max(s.clean,2.6);report(true);coin(s.edge?2:1);s.awarded++;s.phase=0;
+  advance()
+ }
+ function bypass(){
+  if(!s.engaged||s.done)return
+  report(false);s.phase=s.pushed=s.hold=s.charge=s.belt=s.race=s.cart=s.pair=0;s.carry=s.projectile='';s.frozen=false;s.body=1
+  advance()
+ }
+ function advance(){
+  if(task()[0]!=='agua')s.carry='';
+  s.chaser=-1;
+  if(s.index+1===zone().words.length){
+   if(s.room===course.sections.length-1){
+    s.done=true;s.stars=s.shards===3&&s.deaths<=1?3:s.pickedCoins>=.7*total?2:1;settleCoins(s);send('win');return
+   }
+   s.room++;load();flash(zone().name)
+  }else{
+   s.index++;
+   const f=floor(s.x,s.y+.1);if(f>=0)s.checkpoint=[s.x,f];
+  }
+  s.n++;reveal()
+ }
+ function floor(x:number,y:number){
+  let top=zone().pits?.some(([a,b])=>x>a&&x<b)?-10:0;
+  for(const [a,b,h] of shelves())if(x>=a-.2&&x<=b+.2&&y>=h-.04&&h>top)top=h;
+  return top
+ }
+ function gem(){if(s.shards>=3){s.coins+=5;return}s.shards++;send('gem');flash('Fragmento de luz  '+s.shards+'/3')}
+ function near(x:number,y:number,r=1.23){return Math.abs(s.x-x)<r&&Math.abs(s.y-y)<1.1}
+ function jump(){if(!s.delay&&!s.done){if(s.water&&s.y<s.water+.2){s.dive=0;s.stroke=.68;s.v=s.garden?12:7.3;if(s.garden){s.jumps=1;s.ground=false;}return}s.buffer=.13}}
+ function down(){
+  if(s.done||s.delay||s.ladder||s.boat)return;
+  const [x,y,k,op,arg]=goal();
+  if(op==='either'&&near(99,3)){s.carry='sunflower';earn();return}
+  if(s.belt){if(Math.abs(s.belt-arg!)<1.55){s.jam=true;s.belt=0;earn()}else{miss(false,s.belt<arg!?'Demasiado pronto':'Demasiado tarde',false,true)};return}
+  if((course.id===3||peak||course.id===15||s.maul||s.palace||s.cavern||s.inn)&&op==='toss'&&s.carry&&Math.abs(s.x-arg!)>=1.4&&Math.abs(s.y-y)<.8){refused(s.x<arg!?'Ve a la raya →':'← Ve a la raya');return}
+  if(op==='toss'&&Math.abs(s.x-arg!)<1.4&&Math.abs(s.y-y)<.8&&s.carry){
+   s.projectile=peak?'linen':(s.city||s.trellis||s.abyss||s.prison||s.maul||s.palace||s.cavern||s.garden)?s.carry:'plate';s.throwX=s.x;s.throwY=s.y+1;s.carry='';return
+  }
+  if(op==='throw'&&["sack","net","ball"].includes(s.carry)&&x-s.x>0&&x-s.x<10){
+   s.projectile=s.carry;s.throwX=s.x;s.throwY=s.y+1;s.carry='';return
+  }
+  if(!s.phase&&task()[3].some(([a,b,,move])=>['wrong','other'].includes(move)&&near(a,b)&&Math.hypot(a-s.x,b-s.y)<Math.hypot(x-s.x,y-s.y))){
+   rejectAnswer()
+   return
+  }
+  if(op==='winches'&&(near(72,2)||near(92,4))){
+    s.winch|=s.x<80?1:2;
+    if(s.winch===3){s.steady=true;earn()}else flash('Otra palanca');return
+  }
+  if(near(x,y)){
+   switch(op){
+    case 'loop':s.loop=.01;s.buffer=0;return;
+    case 'spell':s.letters+=k;flash(s.letters);if(s.letters===(s.prison?'SUR':'LUZ'))coin(9);break;
+    case 'promise':s.promise=true;break;case 'keyGate':if(!s.promise){refused('Recupera la llave en la base');return}s.promise=false;break;
+    case 'fork':s.lift=true;s.ladder=arg!;s.x=x;return;
+    case 'transfer':s.pair=1;s.x=x;return;
+    case 'pay':if(s.carry==='ticket')break;if(s.coins-s.spent<arg!){refused('Te faltan monedas');return}s.spent+=arg!;s.carry='ticket';break;
+    case 'railRun':s.cart=arg!;s.x=x;s.depart=x;s.fromY=y;s.rails=[x+(arg!-x)*.32,x+(arg!-x)*.73];return;
+    case 'soar':s.travel=arg!;s.depart=s.x;s.fromY=y;s.vehicle='cape';return;
+    case 'shutter':s.hatch=true;break;
+    case 'healHeart':s.lives++;flash('¡Corazón! +1');break;
+    case 'cage':if(cage(x)>.23){refused('Espera la cabina');return}s.ladder=arg!;s.lift=true;s.x=x;return;
+    case 'take':s.carry=k;break;
+    case 'slide':case 'swing':s.travel=arg!;s.depart=s.x;s.fromY=s.y;s.vehicle=op;return;
+    case 'dig':if(!s.dug){s.dug=true;gem();coin(6)}break;
+    case 'scan':s.halt=3;break;
+    case 'halt':s.halt=7;break;
+    case 'drink':if(!s.carry){refused('Recoge la bebida primero');return}coin(2);break;
+    case 'vanish':s.ghost=9;break;
+    case 'stroll':s.stroll=true;break;
+    case 'grapple':s.travel=arg!;s.depart=s.x;s.fromY=s.y;s.vehicle=op;return;
+    case 'flood':s.water=3;s.dive=0;break;
+    case 'either':s.carry=k;break;
+    case 'exit':case 'air':break;
+    case 'route':if(s.dir>0)s.water=0;else s.highExit=true;break;
+    case 'dive':s.carry=k;if(k==='chest')coin(9);break;
+    case 'spout':if(s.y>.5){refused('Baja a la base del chorro');return}s.ladder=arg!;s.x=x;return;
+    case 'board':if(tide()<.08){refused('Espera la balsa');return}s.raftY=y;s.vehicle=k;s.boat=arg!;s.x=x;s.y=y;return;
+    case 'date':s.x=x;s.lift=true;s.ladder=arg!;return;
+    case 'belt':s.belt=x;s.carry='';return;
+    case 'freeze':s.frozen=true;break;
+    case 'stop':s.frozen=false;s.vx=0;break;
+    case 'valve':s.valves|=arg!;break;
+    case 'cool':if(s.valves!==7){refused('Abre las tres válvulas');return}s.clean=25;break;
+    case 'swap':s.red=!!arg;flash(s.red?'Pasión':'Paciencia');break;
+    case 'balance':s.steady=true;s.carry='';break;
+    case 'timed':s.wallTime=7;break;
+    case 'clock':if(s.clock%2>1){refused('Espera la campanada');return}break;
+    case 'settle':s.clean=12;s.carry='';if(s.room===4){const p=items[s.room].find(p=>p.art==='washTile');if(p&&!p.taken){p.taken=true;gem()}}break;
+    case 'drain':s.water=0;s.dive=0;s.drained=true;break;
+    case 'giant':s.body=1.9;break;
+    case 'tiny':s.body=.46;break;
+    case 'float':s.x=x;s.carry='balloon';s.ladder=arg!;return;
+    case 'refill':s.carry='water';flash('Cubo lleno');return;
+    case 'link':s.carry='chain';coin(5);break;
+    case 'sweep':if(!s.dust&&s.carry!=='broom'){refused('Recoge la escoba');return}s.v=5;break;
+    case 'latch':s.locks|=arg!;flash('Paso abierto');break;
+    case 'bow':if(s.bow)return;s.bow=.55;break;
+    case 'free':s.freed=true;coin(8);flash('¡Músico libre!');break;
+    case 'choice':s.lift=true;s.x=x;s.ladder=arg!;return;
+    case 'protect':s.helmet=true;break;
+    case 'stool':if(s.carry!=='stool'){refused('Trae el taburete');return}s.carry='';s.locks|=64;break;
+    case 'stamp':s.carry='sealed';break;
+    case 'open':coin(5);flash('¡Tesoro!');break;
+    case 'mix':s.carry='purple';break;
+    case 'power':s.carry=k==='egg'?'meal':k;flash('¡Fuerza de miel!');break;
+    case 'dish':s.carry='plate';flash('Plato lleno');break;
+    case 'rescue':s.projectile='star';s.throwX=x;s.throwY=y;return;
+    case 'bird':if(peak&&Math.cos(s.clock*2)<-.3){refused('Espera la ventana');return}break;case 'plant':break;
+    case 'blast':s.projectile='sparkBomb';s.throwX=x;s.throwY=y+1;return;
+    case 'ferry':s.vehicle=k;s.boat=arg!;s.x=x;s.y=y;return;
+    case 'climb':s.ladder=arg!;s.lift=k==='lift';s.x=x;return;
+    case 'fill':s.carry='water';break;
+    case 'serve':case 'pour':case 'unlock':case 'fragile':
+     if(!s.carry){refused(op==='unlock'?'Trae la llave':op==='pour'?'Recoge lo que vas a verter':'Recoge lo que vas a entregar');return}flash(op==='pour'?'¡Fuego apagado!':op==='unlock'?'¡Arco abierto!':'¡Entregado!');break;
+    case 'light':s.lit=true;break;
+    case 'use':break;
+    case 'chase':if(s.arbor||s.mounts||s.abyss||s.tombs||s.city)s.checkpoint=[x,y];s.chaser=s.x-4;break;
+    case 'warp':s.mirror=12;position(arg!,0);break;
+    case 'buy':if(s.coins-s.spent<arg!){refused('Te faltan monedas');return}s.spent+=arg!;s.carry='basket';flash('Cesta · −3');break;
+    case 'thaw':flash('¡Se derrite el hielo!');s.lit=true;break;
+    case 'pull':s.hold=.55;return;
+    default:{
+     const cue=wrongButtons[op]
+     if(cue){rejectAnswer(cue);return}
+     const condition=op==='toss'||op==='throw'?'Recoge el objeto y apunta antes de lanzar':op==='push'?'Empuja caminando':op==='wait'||op==='release'?'Quédate aquí sin pulsar':
+      op==='traffic'?'Cruza cuando esté verde':op==='echo'?'Salta dos veces':['waveJump','gavel','quake','bossLatch'].includes(op)?'Espera la señal y salta':op==='sneak'?'Usa la máscara para pasar':op==='crawl'?'Encógete antes de pasar':op==='dash'||op==='rush'?'Corre hacia la salida':'Completa el movimiento indicado'
+     refused(condition)
+     return
+    }
+   }
+   earn();return
+  }
+  if(s.court&&s.ground&&s.dir<0){
+   for(const [px,py,mask,ox,oy] of shortcuts)if(s.locks&mask&&near(px,py,.75)&&Math.abs(x-s.x)>2){
+    position(ox,oy);s.dir=1;flash('Atajo del patio');return
+   }
+  }
+  for(const p of items[s.room]){
+   if(s.roofs&&p.art==='stairs'&&near(p.x,6)){position(p.x,0);return}
+   if(s.garden&&p.art==='stairs'&&near(p.x,0)){position(p.x,3);return}
+   if(s.inn&&p.art==='stairs'&&near(p.x,3)){position(s.x,0);return}
+   if(p.taken||!near(p.x,p.y))continue;
+   if(s.roofs&&p.art==='stairs'){position(p.x,6);return}
+   if(s.roofs&&p.art==='fountain'){p.taken=true;s.hints++;flash('Fuente · Pista +1');send('good');return}
+   if(s.roofs&&p.art==='awning'&&tray(p.x)<=0){flash('Espera el toldo verde');return}
+   if(s.roofs&&p.art==='portalV'&&!s.steady&&s.room!==4){flash('Equilibra el balcón primero');return}
+   if(s.roofs&&p.art==='heartShop'&&s.coins-s.spent<10){flash('Corazón · Faltan '+(10-s.coins+s.spent));return}
+   if(p.art==='stopper'){s.stopper=true;p.taken=true;flash('Cabina sujeta');return}
+   if(p.art==='portalV'&&(s.steady||s.room===4)){position(items[s.room].find(o=>o.art==='portalV'&&o!==p)!.x,6);return}
+   if(p.art==='awning'&&tray(p.x)>0){s.v=19;s.jumps=1;s.ground=false;send('jump');return}
+   if(p.art==='heartShop'&&s.coins-s.spent>=10){s.spent+=10;p.taken=true;s.lives++;flash('Corazón · −10');return}
+   if(s.inn&&p.art==="stairs"){position(s.x,s.y>1?0:3);return}
+   if(p.art==="cage"&&cage(p.x)<.23){s.ladder=p.opt!;s.lift=true;s.x=p.x;return}
+   if(['ladder','chain','lift'].includes(p.art)){s.lift=p.art==='lift';s.ladder=p.opt!;s.x=p.x;return}
+   if(p.art==='restKey'){s.promise=!s.promise;flash(s.promise?'Llave recuperada':s.room===2?'Patrulla detenida':'Llave en la base');return}
+   if(s.bath&&p.art==='dock'&&s.water){s.dive=2.5;s.stroke=0;s.v=-6;flash('Bucea · salta para subir');return}
+   if(s.garden&&p.art==='stairs'){position(p.x,0);return}
+   if(s.garden&&p.art==='dock'&&s.room===4){position(25,3);return}
+   if(s.garden&&p.art==='dock'&&!s.steady){flash('Gira la rueda primero');return}
+   if(s.garden&&p.art==='dock'&&s.steady){position(p.x===45?91:45,0);return}
+   if(s.tombs&&p.art==='lanternWay'&&!s.wallTime){s.wallTime=7;flash('Luz · 7 s · Pulsa otra vez');return}
+   if(p.art==='lanternWay'&&s.wallTime){position(p.opt!,0);return}
+   if(p.art==='burrow'){position(p.opt!,0);return}
+   if(p.art==='portal'){s.red=!s.red;flash(s.red?'Pasión':'Paciencia');return}
+   if(p.art==='chest'||p.art==='jar'){impression(s,s.room,p.x,p.y,p.art,'open');p.taken=true;if(p.art==='jar')gem();else{coin(6);send('burst','¡Tesoro! +6 monedas')}return}
+   if(p.art==='sackMob'&&s.stun&&!s.carry&&(course.id!==2||stunnedBag===p)){p.taken=true;s.carry='sackMob';return}
+  }
+  if(s.carry==='sackMob'){s.projectile=s.carry;s.throwX=s.x;s.throwY=s.y+1;s.carry='';return}
+  if(s.water){s.dive=2.5;s.stroke=0;s.v=-6;return}
+  if(!s.ground)s.v=-16;
+  else if(s.y>0){s.y-=.25;s.ground=false;s.v=-2}
+ }
+ let stunnedBag:object|undefined
+ let lastContact='',announced='',hazardContact=''
+ let solidProp:(typeof items)[number][number]|undefined
+ const solidActions=new Set(['fill','use','pour','take','serve','light','buy','open','unlock','latch','shutter','valve','drain','plant','mix','dig','link','free','stamp','pay','keyGate','stop','thaw','drink','climb','protect','refill','swap','power','dish','halt','healHeart','freeze','promise','giant','tiny'])
+ function step(dt:number,axis:number,hold=false){
+  if(s.done)return;s.clock+=dt;tickGear(s,dt);
+  for(const k of ['ghost','halt','stroke','dive','wallTime','clean','wind','bow','returnLift','delay','buffer','coyote','fx','note','mirror','hold','stun'] as const)s[k]=Math.max(0,s[k]-dt);
+  if(s.delay)return;
+  if(s.loop){
+   s.loop+=dt;const [x,y,,,end]=goal(),f=(1-Math.cos(s.loop*.57))*.5;
+   s.x=x+(end!-x)*f;s.y=y-.66*Math.sin(s.loop*1.14);
+   for(const p of items[s.room])if(!p.taken&&p.art==='shard'&&Math.abs(s.x-p.x)<.6){p.taken=true;gem()}
+   if(s.buffer&&f>.87){s.loop=0;position(end!,y);s.v=6;s.ground=false;earn()}return
+  }
+  if(s.pair){
+   if(s.pair===1){s.y=16+4*Math.abs(Math.sin(s.clock));if(Math.abs(s.y-18)<.65&&(axis<0||s.buffer)){s.pair=2;s.buffer=0}else if(axis<0)flash('Salta a la misma altura')}
+   else {s.x-=dt*6;s.y=18+2*(53-s.x)/16+Math.sin((53-s.x)*Math.PI/16);if(s.x<=37){s.pair=0;position(37,20);earn()}}
+   return
+  }
+  if(s.travel){
+   const swing=s.vehicle==='swing'||s.vehicle==='grapple';
+   s.x=Math.min(s.travel,s.x+dt*(swing?6:9));
+   const f=(s.x-s.depart)/(s.travel-s.depart);
+   s.y=s.vehicle==='cape'?s.fromY-4*f+Math.sin(f*Math.PI)*1.5:swing?s.fromY+2*f+Math.sin(f*Math.PI)*2:s.fromY*(1-f*f);
+   if(f>=1){s.travel=0;position(s.x,s.y);earn()}return
+  }
+  if(s.belt){s.belt+=dt*4;if(s.belt>30){miss(false,'Se pasó la vasija',false,true)};return}
+  if(s.boat){if(s.vehicle==='raft')s.y=s.raftY+.18*Math.sin(s.clock*5);if(s.vehicle==='plane')s.y=Math.sin((s.x-(s.court?10:60))/(s.court?32:20)*Math.PI)*3+(s.court?0:2);s.x=Math.min(s.x+dt*4.6,s.boat);if(s.x===s.boat){position(s.x,s.vehicle==='raft'?s.raftY:0);earn()}return}
+  if(s.ladder){s.y=Math.min(s.y+(s.lift?2.6:4)*dt,s.ladder);if(s.y===s.ladder){position(s.x,s.y);if(s.court&&s.x===39)s.returnLift=4;if(['spout','date','cage','choice','fork','climb','float'].includes(goal()[3])&&goal()[0]===s.x)earn()}return}
+  const [x,y,k,op,arg]=goal();
+  if(s.roots&&op==='sneak'&&!s.ghost){s.phase=goals().findIndex(b=>b[3]==='vanish');send('impact','Vuelve a la máscara');return}
+  if((s.work||s.bath||s.dust||s.roots)&&op==='clock'&&near(x,y)&&s.clock%2<dt)send('bell')
+  if(op==='rush'&&!s.wallTime){s.phase--;flash('Se cerró · vuelve a la palanca');if(s.twins)send('impact','Tiempo agotado');return}
+  if(op==='traffic'&&s.clock%4>=2.45&&(peak?axis<0:axis>0)){axis=0;s.vx=0;flash('Rojo · Espera')}
+  if(s.race>0&&(s.race-=dt)<=0){miss(false,s.arbor?'Se apagó el botón':'Se agotó el tiempo',false,true);return}
+  for(const p of items[s.room])if(p.art==='sackMob'&&!s.stun)p.x+=dt*s.stats.enemySlow*1.35*Math.cos(s.enemyTime*1.35);
+  if(peak&&op==='fork'&&s.y>=12&&s.x>=23){earn();return}
+  if(peak&&s.room===2&&s.y<=0&&s.v< -10){position(2,0);flash('La red te devuelve');return}
+  if(s.arbor||s.abyss){for(const [l,r,h,gate] of zone().shelves)if(gate===7){const until=s.fracture.get(l);if(until&&s.clock>until+3)s.fracture.delete(l);else if(!until&&s.ground&&s.y===h&&s.x>=l&&s.x<=r){s.fracture.set(l,s.clock+(s.brace?4:1.35));s.brace=false;send("buzz")}}}
+  if(s.garden&&s.y<.12){s.x=clamp(s.x+Math.sin(s.clock)*dt*.52,.4,zone().width-.4);s.water=.1}else if(s.garden)s.water=0
+  if(s.abyss&&s.y<=0&&s.v< -12&&s.checkpoint[1]>=7&&y>=4&&s.n!==14){position(s.checkpoint[0],s.checkpoint[1]);flash("La red te devuelve");return}
+  if(s.trellis){if(s.sag>0){s.sag-=dt;if(s.buffer||s.sag<=0){s.v=s.buffer?19:13;s.jumps=1;s.sag=s.buffer=0;s.ground=false;s.stun=1.9;send("jump")}else return}
+   else if(!s.stun&&s.ground&&items[s.room].some(p=>["hammock","highVine"].includes(p.art)&&near(p.x,p.y,.7))){s.sag=.23;flash('Salta para subir más');return}}
+  if(s.city&&s.n===11&&!s.phase&&s.x<41&&s.x>37&&s.y>=5)s.wallTime=7;
+  if(s.ground)s.coyote=.1;
+  if(s.mounts){
+   s.frozen=s.ground&&s.y>0&&s.y%6===0&&!hold;
+   if(hold&&s.ground)s.vx*=.78;
+   if(!s.stun)for(const p of items[s.room])if(p.art==='snowRoll'&&near(p.x+8*tray(p.x),p.y,.76)&&s.ground){s.stun=2;if(contact('Bola de nieve · Salta','Bola de nieve/'+p.x)){s.v=5;s.ground=false;s.vx=-6;send('buzz')}if(s.done)return}
+  }
+  if(s.prison||s.city){
+   if(op==='quake'&&Math.abs(s.x-x)<1.4&&s.y>=y-.2){
+    s.shock+=dt*s.stats.enemySlow;
+    if(s.shock>=1.63){
+     s.shock=0;
+     if(s.y>y+.57){s.pulses++;if(s.pulses>=(arg||1)){s.pulses=0;earn();return}flash('¡Otra onda!')}
+     else{s.pulses=0;if(contact('Onda · Salta')){send('buzz');flash('¡Salta el pulso!')}if(s.done)return}
+    }
+   }
+   if(!s.stun&&(s.room!==2||s.promise))for(const p of items[s.room])if(p.art==='patrol'&&near(p.x+7*Math.sin(s.enemyTime*1.3+p.x),p.y,.65)){s.stun=2;if(contact('Guardia · Salta','Guardia/'+p.x)){s.vx=-8;s.v=5;s.ground=false;s.wind=.45;send('buzz')}if(s.done)return}
+  }
+  if(axis)s.dir=Math.sign(axis);
+  if(s.roofs&&!s.helmet)for(const p of items[s.room])if(p.art==='jet'&&tray(p.x)>.2&&near(p.x,0)&&s.ground){s.v=15;s.jumps=1;s.ground=false;send('water')}
+  if(s.inn&&!s.halt)for(const p of items[s.room])if(p.art==="platter"&&near(p.x+6*tray(p.x),p.y,.68)&&s.ground){s.halt=2;if(contact('Bandeja caliente · Salta','Bandeja caliente/'+p.x)){s.v=6;s.vx=-5;s.ground=false;flash('¡Bandeja caliente!');send('buzz')}if(s.done)return}
+  if((s.roots||s.trial||s.tombs)&&!s.stun&&!s.ghost&&!hold)for(const p of items[s.room])if(p.art==='pendulum'&&near(swingX(p.x),p.y,.6)){
+    s.stun=2.5;if(contact('Cadena · Mantén Acción','Cadena/'+p.x)){s.wind=.9;s.vx=-8;flash('Mantén Acción')}if(s.done)return
+   }
+   if(s.work&&!s.halt&&!s.stun)for(const p of items[s.room]){
+   if(p.art==='rake'&&near(rakeX(p.x),p.y,.58)&&s.y<p.y+.45){
+    s.stun=2.3;if(contact('Salta sobre el rastrillo','Salta sobre el rastrillo/'+p.x)){s.vx=-9;s.wind=.46;s.v=4.5;s.ground=false;flash('¡Salta sobre el rastrillo!');send('buzz')}if(s.done)return
+   }
+  }
+  {
+   for(const p of items[s.room])if(p.art==='burner'&&heat(p.x)>3.15&&near(p.x,p.y,.7)){s.clean=1.5;if(contact('¡Calor!','¡Calor!/'+p.x)){s.wind=.52;s.v=6.8;s.ground=false;flash('¡Calor!')}if(s.done)return}
+   if(op==='bump'&&s.v>0&&s.y>y+.68&&s.y<y+1.7){
+    if(task()[3].some(([u,h,k,o])=>o==='falseBlock'&&Math.abs(s.x-u)<.84)){miss(false,'',false,true);return}
+    if(Math.abs(s.x-x)<.9){s.v=12;s.jumps=1;coin(3);earn();return}
+   }
+  }
+  if(s.dust&&!s.clean&&s.y<1.25&&s.body<=1){
+   for(const p of items[s.room])if(p.art==='vent'&&Math.abs(s.x-p.x)<1.15&&vent(p)<1.4){
+    if(s.v>0)s.v=Math.max(s.v,13);else s.wind=.21
+   }
+  }
+  if(climb||s.hill||s.maul||s.cavern){
+   if(hold&&s.ground)s.boost=Math.min(.8,s.boost+dt);else if(!s.buffer)s.boost=Math.max(0,s.boost-dt*3);
+   for(const p of items[s.room])if(p.art==='fall'&&!(s.cavern&&s.helmet)&&!s.stun&&s.y>=p.y-.3&&near(p.x,fallY(p),.72)&&fallY(p)<p.opt!-.1){s.stun=9;miss(true,course.id===3||peak||s.maul||s.cavern||s.abyss?'Roca que cae':'');return}
+   if(!s.ground&&s.buffer&&(s.x<.6||s.x>zone().width-.6)){
+    s.vx=s.x<1?7:-7;s.v=12;s.jumps=1;s.wall=.3;s.buffer=0;send('jump')
+   }
+  }
+  s.wall=Math.max(0,s.wall-dt);
+  if(s.buffer>0&&(s.coyote||s.jumps<2)){
+   if(op==='echo'&&near(x,y)&&s.ground){s.echo++;flash(task()[0]+' '+s.echo+'/2');if(s.echo===2){s.echo=0;earn();return}}
+   if(s.carry==='egg'){miss(false,'No saltes con el huevo',false,true);return}
+   s.v=s.boost>.56?19.7:s.coyote?11.7:10.6;s.boost=0;s.jumps=s.coyote?1:2;s.coyote=s.buffer=0;s.ground=false;send('jump')
+  }
+  const speed=s.city&&s.n!==5&&s.n!==19?4.04:s.trellis?4.52:s.abyss&&s.n!==4&&s.n!==17?5.17:s.mounts&&s.room!==3?4.62:s.prison?4.28:s.garden&&s.room!==2?3.76:s.trial&&s.room!==3&&s.room!==0?4.45:s.cavern&&s.room!==1?4.78:s.stroll?2.7:s.twins&&s.red?6.25:s.wind?2.7:s.carry==='egg'?3.2:s.mirror?6.35:5.65;
+  if(s.cart){s.vx=7.5;const rail=s.rails.find(a=>Math.abs(s.x-a)<.38);if(rail!==undefined&&s.y<s.fromY+1){if(resolveHeartHit(s,send)==='ended')return;send('impact','Barrera · Salta antes');position(s.depart,s.fromY);flash('¡Salta antes de la barrera!');return}
+    if(s.x>=s.cart){position(s.cart,s.fromY);s.cart=0;earn();return}}
+  else if(!s.wall)s.vx+=clamp(axis*speed-s.vx,-dt*(s.frozen?12:46),dt*(s.frozen?12:46));
+  const priorX=s.x
+  s.x=clamp(s.x+s.vx*dt,.4,zone().width-.4);
+  const contactKey=s.n+'-'+s.phase+'-'+op
+  if(hazardContact&&(hazardContact!==contactKey||Math.abs(s.x-x)>.82||Math.abs(s.y-y)>.7))hazardContact=''
+  const barrier=op==='smash'&&k==='crate'?'Caja · Salta y cae con fuerza':
+   op==='guard'&&!s.helmet&&k!=='child'?'Peligro · Busca la protección':
+   op==='crush'&&s.body<=1?'Bloque · Crece para romperlo':
+   op==='crawl'&&s.body>=1?'Paso estrecho · Encógete':''
+  if(barrier&&s.ground&&Math.abs(s.y-y)<.6&&
+     Math.abs(priorX-x)>=.639999&&Math.abs(s.x-x)<.64){
+   s.x=x+Math.sign(priorX-x)*.64
+   s.vx=0
+   if(hazardContact!==contactKey){
+    hazardContact=contactKey
+    const result=resolveHeartHit(s,send)
+    if(result==='ended')return
+    if(result==='heart')send('impact',barrier)
+   }
+  }
+  if(solidActions.has(op)&&Math.abs(s.x-x)<2&&Math.abs(s.y-y)<1&&announced!==contactKey){
+   announced=contactKey;send('callout',task()[0]+' · Acción')
+  }
+  if(!s.cart&&!s.travel&&!s.ghost&&s.ground&&Math.abs(s.y-y)<.7&&solidActions.has(op)&&
+     Math.abs(priorX-x)>=.559999&&Math.abs(s.x-x)<.56){
+   s.x=x+Math.sign(priorX-x)*.56;s.vx=0
+   if(lastContact!==contactKey){lastContact=contactKey;send('contact',task()[0]+' · Pulsa Acción')}
+  }
+  if(s.cavern&&s.room===2&&s.y<8.8&&s.body>.55&&s.x>60&&s.x<66){s.x=s.vx>0?60:66;flash('Usa la semilla o sube a la columna')}
+  const old=s.y;
+  if(s.water&&s.y<=s.water+.05){
+   if(hold)s.dive=.3;
+   const under=s.room===2&&((s.x>19&&s.x<43)||(s.x>57&&s.x<73));
+   if(s.dive||under){s.v=-5;s.y=Math.max(0,s.y-5*dt)}
+   else if(s.stroke){s.v-=10*dt;s.y+=s.v*dt}
+   else{s.y=Math.min(s.water,s.y+dt*3.5);s.v=0}
+  }else{s.v-=24*dt;s.y+=s.v*dt}
+  const base=s.water?(s.dive||s.y<s.water-.1?0:Math.max(s.water,floor(s.x,old))):floor(s.x,old);
+  s.ground=s.v<=0&&s.y<=base;
+  if(s.ground){s.y=base;s.v=s.jumps=0}
+  if(s.ground&&s.y>=0&&!s.water&&floor(s.x-.35,s.y)===s.y&&floor(s.x+.35,s.y)===s.y)s.safe=[s.x,s.y];
+  if(s.y< -2){miss(true,'Caída',true);return}
+  if(s.chaser>=0){s.chaser+=dt*((s.mounts||s.abyss||s.tombs||s.city)&&s.engaged?3.22:s.arbor&&s.engaged?3.1:s.hill&&s.engaged?3.65:4.6)*s.stats.enemySlow;if(s.chaser>s.x-.6&&(climb||s.hill||s.dust||s.y<1.2)){miss(true,s.city?(s.n===19?'Dragón · Corre al arco':'León · Salta al asiento'):s.tombs?'Guardia · Corre al portón':s.abyss?(s.n===4?'Dragón · Corre al arco':'León · Corre al arco'):s.mounts?'León · Corre hacia la oveja':s.arbor?'Te alcanzó el dragón':'');return}}
+  if(op==="gavel"&&Math.abs(x-s.x)<1.4){s.chaser=-1;s.shock+=dt*s.stats.enemySlow;if(s.shock>1.66){s.shock=0;if(s.y>y+.7){s.v=13;s.steady=x===148;earn()}else if(contact('Onda · Salta al ver la señal')){flash('¡Salta cuando llegue la onda!');send('buzz')}return}}
+  if(op==='waveJump'){
+    if(!s.shock)s.shock=65;
+    s.shock-=dt*6*s.stats.enemySlow;
+    if(s.shock<s.x+.3){if(!s.ground&&s.y>.65){s.counter=1;s.shock=0;earn()}else {s.shock=65;if(contact('Onda roja · Salta')){position(50,0);send('bad');flash('¡Salta la onda roja!')}}return}
+  }
+  if(op==='retreat'){
+    s.shock+=dt*s.stats.enemySlow;
+    if(s.shock>2.6){if(s.x<60&&s.x>54&&Math.abs(s.y-2)<1){s.counter=2;s.shock=0;earn()}else{s.shock=0;if(contact('Peso · Retrocede')){position(66,2);send('bad');flash('Retrocede hasta el escudo')}}return}
+  }
+  if(op==='harvest'&&s.carry==='magnet'&&Math.abs(s.x-x)<3){
+    s.charge+=dt;
+    if(s.charge>=1){coin(5);earn()}return
+  }
+  if(op==='bossLatch'&&near(x,y)&&s.y>y+.12&&s.v<0){s.counter=3;s.v=9;coin(10);flash('¡Maul suelta la llave!');earn();return}
+  if(s.projectile){
+   if(op==='toss'){s.throwX-=dt*12;s.throwY=y+.65+Math.sin(Math.PI*(s.throwX-x)/6)*1.8;if(s.throwX<x){s.projectile='';earn()}return}
+   if(s.projectile==='star'||s.projectile==='sparkBomb'){s.throwY+=dt*8;if(s.throwY>y+3){s.projectile='';coin(3);earn()}return}
+   s.throwX+=dt*13;s.throwY-=dt*.72;
+   if(["sack","net","ball"].includes(s.projectile)&&s.throwX>=x){s.projectile='';if(Math.abs(s.throwY-y-1)<1.3)earn();else miss(false,'',false,true);return}
+   if(s.projectile==='sackMob'){
+    const hit=items[s.room].find(p=>!p.taken&&['sackMob','pad'].includes(p.art)&&Math.abs(p.x-s.throwX)<.55);
+    if(hit){hit.taken=true;s.projectile='';coin(5)}
+    if(s.throwX>zone().width)s.projectile=''
+   }
+  }
+  if(op==='push'){
+   const bx=x+s.pushed,d=Math.sign(arg!-x);
+   if(Math.abs(s.y-y)<.75&&s.vx*d>0&&(s.x-bx)*d>=-.89&&(s.x-bx)*d<.25){
+    s.pushed+=dt*s.vx*.65;s.x=x+s.pushed-.87*d;
+    if((x+s.pushed-arg!)*d>=0){if(k==='statue')s.steady=true;if(k==='barrel')s.clean=5;if(k==='crate')s.hatch=true;earn();return}
+   }
+  }
+  if(near(x,y)){
+   if(op==='sneak'&&s.ghost){earn();return}
+   if(op==='rush'&&s.ground&&s.wallTime||op==='traffic'&&s.clock%4<2.45){earn();return}
+   if(op==='crush'&&s.body>1||op==='crawl'&&s.body<1){coin(3);earn();return}
+   if(op==='guard'&&s.helmet){s.helmet=false;coin(2);earn();return}
+   if(op==='paint'&&s.v!==0){earn();return}
+   if(op==='smash'&&s.v<0&&['honey','candy','bread','fish','meal','apple','soup','meat','coffee','juice'].includes(s.carry)){s.v=10;coin(2);earn();return}
+   if(op==='dash'){s.race=0;earn();return}
+   if(op==='land'&&s.ground||op==='walk'){earn();return}
+   if((op==='catch'||op==='bounce')&&s.v<=0&&s.y>=y+.14){
+    if(op==='catch')s.carry=k;
+    s.v=s.court||s.dust||s.twins?11:13;s.jumps=1;earn();return
+   }
+   if((op==='wait'||op==='release')&&Math.abs(s.vx)<.1||op==='pull'&&(s.hold>0||hold)){
+    s.charge+=dt;
+    if(s.charge>=(arg??.38)){if(op==='release'){s.burden=false;s.released=s.clock}if(op==='pull')s.carry=k;if(op==='wait'&&goal()&&goals()[s.phase+1]?.[3]==='dash')s.race=goals()[s.phase+1][4]??3;earn();return}
+   }else s.charge=0
+  }else s.charge=0;
+  if(op==='attract'&&Math.hypot(x-s.x,y-s.y)<2.8){coin(1);earn();return}
+  if(solidProp&&(solidProp.taken||Math.abs(s.x-solidProp.x)>.82||Math.abs(s.y-solidProp.y)>.7))solidProp=undefined
+  for(const p of items[s.room]){
+   if(p.taken)continue;
+   if(p.art==='coin'&&s.carry==='magnet'&&Math.hypot(p.x-s.x,p.y-s.y)<4){p.taken=true;s.pickedCoins++;coin(1)}
+   if(p.taken||!near(p.x,p.y,.76))continue;
+   if(p.art==='coin'){p.taken=true;s.pickedCoins++;coin(s.mirror?2:1)}
+   if(s.forge&&s.room===2&&p.art==='shard'&&!s.jam)continue;
+   if(s.twins&&p.art==='shard'&&(s.room===3&&!s.wallTime||s.room===2&&!s.steady))continue;
+   if(s.trellis&&p.art==='leaves'){p.taken=true;coin(4);flash('Hojas · +4');send('good')}
+   if(s.dust&&p.art==='jarDust'){p.taken=true;s.clean=8;flash('Aire limpio · 8 s');send('good')}
+   if(s.dust&&p.art==='shard'&&s.room===3&&!s.drained)continue;
+   if(s.hill&&p.art==='hidden'&&!s.burden){p.taken=true;coin(5);flash('Gruta · +5');send('burst','Gruta · +5')}
+   if(s.hill&&p.art==='bell'){p.taken=true;coin(10);flash('¡Campana! +10')}
+   if(s.garden&&['sprout','lamp','pool'].includes(p.art)){
+    p.taken=true;if(p.art==='lamp'){s.hints++;flash('Luz · Pista +1');send('good')}else{coin(2);flash(p.art==='sprout'?'Brote · +2':'Agua · +2')}}
+   if((course.id===2||s.garden)&&p.art==='apple'){p.taken=true;coin(2);flash('Manzana · +2')}
+   if((s.arbor||s.garden)&&p.art==='thorn'){
+    if(s.helmet){p.taken=true;coin(1);flash('Luz protectora · +1')}
+    else if(!s.stun){s.stun=.33;if(contact('Espinas · Salta o usa la luz','Espinas/'+p.x))send('bad');if(s.done)return}
+   }
+   if(s.arbor&&['vine','wheat','pine','rail'].includes(p.art)){
+    p.taken=true
+    if(p.art==='pine'){s.hints++;flash('Pista del bosque · +1');send('good')}
+    else if(p.art==='rail'){s.brace=true;flash('Refuerzo para el tablón');send('wood')}
+    else{coin(2);flash(p.art==='vine'?'Liana · +2':'Heno · +2')}
+   }
+   if(peak&&p.art==='gear'){p.taken=true;coin(3);flash('Engranaje · +3');send('burst','Engranaje · +3')}
+   if(s.palace&&p.art==='pine'){p.taken=true;s.hints++;flash('Pino · Pista +1');send('good')}
+   if(s.maul&&p.art==='guard'){p.taken=true;send('good');s.hints++;flash('Guardia · Pista +1')}
+   if(s.mounts&&p.art==='house'){p.taken=true;coin(2);flash('Refugio · +2')}
+   if(s.mounts&&['sheep','pine'].includes(p.art)){p.taken=true;coin(2);flash(p.art==='sheep'?'Oveja a salvo · +2':'Refugio · +2')}
+   if(s.abyss&&['net','chair','scope'].includes(p.art)){p.taken=true;if(p.art==='net'){s.brace=true;flash('Red · Puente firme 4 s');send('good')}else{s.hints++;flash('Pista +1');send('good')}}
+   if(s.city&&['window','pool','crest','house','lamp','castle'].includes(p.art)){
+    p.taken=true
+    if(p.art==='crest'){s.shield++;flash('Escudo +1')}
+    else if(p.art==='lamp'){s.hints++;flash('Luz · Pista +1')}
+    else {coin(3);flash(({window:'Ventana',house:'Casa',pool:'Fuente',castle:'Castillo'} as Record<string,string>)[p.art]+' · +3')}
+    send('good')
+   }
+   if(s.tombs&&p.art==='grave'){p.taken=true;coin(1);flash('Memoria · +1')}
+   if(s.tombs&&p.art==='net'){p.taken=true;s.hints++;flash('Red · Pista +1');send('good')}
+   if(s.prison&&p.art==='lamp'){p.taken=true;s.hints++;flash('Luz · Pista +1');send('good')}
+   if((peak||s.maul||s.cavern||s.prison)&&p.art==='pool'){p.taken=true;send('water');flash('Agua fresca · +1');coin(1)}
+   if(peak&&['branch','stone'].includes(p.art)){p.taken=true;coin(2);flash((p.art==='branch'?'Rama':'Piedra')+' · +2');send('wood')}
+   if(s.trial&&p.art==='chair'){p.taken=true;s.stun=3;flash('Descanso · Péndulo seguro 3 s');send('good')}
+   if(s.trial&&p.art==='meal'){p.taken=true;coin(2);flash('Comida · +2')}
+   if(s.work&&p.art==='chair'){p.taken=true;s.halt=3;flash('Descanso · 3 s');send('good')}
+   if(s.work&&p.art==='basket'){p.taken=true;coin(3);flash('Cesta · +3');send('burst','Cesta · +3')}
+   if(p.art==='mana'){p.taken=true;s.lives++;flash('Maná · +1')}
+   if(p.art==='shard'){p.taken=true;gem()}
+   if(p.art==='spring'&&s.v<=0){s.v=15;s.ground=false;send('jump')}
+   if(['crate','brick','cracked','stack'].includes(p.art)){
+    const floatingCrate=s.garden&&p.art==='crate'
+    const stomp=s.v<0&&(!floatingCrate||old>p.y+.22)
+    if(s.edge||stomp||hold){
+     const coins=floatingCrate?2:3
+     p.taken=true;coin(coins);if(stomp)s.v=8
+     send('shatter','¡Roto! +'+coins)
+    }
+    else if((s.ground||floatingCrate&&s.water>0)&&Math.abs(s.y-p.y)<.6&&Math.abs(priorX-p.x)>=.639999&&Math.abs(s.x-p.x)<.64){
+     s.x=p.x+Math.sign(priorX-p.x)*.64;s.vx=0
+     if(solidProp!==p){
+      solidProp=p
+      const result=resolveHeartHit(s,send)
+      if(result==='ended')return
+      if(result==='heart')send('impact','Salta o mantén Acción')
+     }
+    }
+   }
+   if(p.art==='sackMob'&&s.v<0&&(course.id!==2||!s.carry&&!(stunnedBag===p&&s.stun))){stunnedBag=p;s.stun=2;s.v=4;flash('Acción · Recoger')}
+  }
+ }
+ return {s,bypass,hint,cage,swingX,rakeX,tide,heat,tray,vent,shortcuts,fallY,retry:()=>miss(),shelves,zone,task,goal,items,total,step,jump,down,reveal}
+}

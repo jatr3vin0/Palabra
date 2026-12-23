@@ -1,0 +1,194 @@
+[
+  {
+    "target": "la paradoja",
+    "text": "La paradoja está en la hoja sellada · Acción",
+    "lang": "es-ES",
+    "request": 1797566786718,
+    "start": 1797566786786,
+    "end": 1797566790779
+  },
+  {
+    "target": "de repente",
+    "text": "De repente suena la campana. Salta",
+    "lang": "es-ES",
+    "request": 1797566791166,
+    "start": 1797566791211,
+    "end": 1797566794273
+  },
+  {
+    "target": "el vicio",
+    "text": "Huye del vicio. Evita el cofre",
+    "lang": "es-ES",
+    "request": 1797566794668,
+    "start": 1797566794708,
+    "end": 1797566797587
+  },
+  {
+    "target": "la perseverancia",
+    "text": "la perseverancia. Salta con perseverancia en el resorte",
+    "lang": "es-ES",
+    "request": 1797566797987,
+    "start": 1797566798027,
+    "end": 1797566802514
+  },
+  {
+    "target": "en vano",
+    "text": "No empujes en vano. Estatua · Acción",
+    "lang": "es-ES",
+    "request": 1797566802925,
+    "start": 1797566802975,
+    "end": 1797566807074
+  },
+  {
+    "target": "a solas",
+    "text": "Descansa a solas bajo el pino · Acción",
+    "lang": "es-ES",
+    "request": 1797566807465,
+    "start": 1797566807545,
+    "end": 1797566811323
+  },
+  {
+    "target": "el sendero",
+    "text": "Sigue el sendero. Salta a la piedra",
+    "lang": "es-ES",
+    "request": 1797566811749,
+    "start": 1797566811865,
+    "end": 1797566814897
+  },
+  {
+    "target": "el cántico",
+    "text": "Inicia el cántico. Salta a la campana",
+    "lang": "es-ES",
+    "request": 1797566815301,
+    "start": 1797566815360,
+    "end": 1797566818774
+  },
+  {
+    "target": "la profecía",
+    "text": "Ilumina la profecía. Luciérnaga · Acción",
+    "lang": "es-ES",
+    "request": 1797566819166,
+    "start": 1797566819226,
+    "end": 1797566823516
+  },
+  {
+    "target": "matizar",
+    "text": "Para matizar el dibujo toma papel · Acción",
+    "lang": "es-ES",
+    "request": 1797566823918,
+    "start": 1797566823993,
+    "end": 1797566828190
+  },
+  {
+    "target": "desistir",
+    "text": "Sin desistir espera el verde",
+    "lang": "es-ES",
+    "request": 1797566828593,
+    "start": 1797566828692,
+    "end": 1797566831153
+  },
+  {
+    "target": "el abismo",
+    "text": "Cruza el abismo. Salta a la roca",
+    "lang": "es-ES",
+    "request": 1797566831576,
+    "start": 1797566831662,
+    "end": 1797566834713
+  },
+  {
+    "target": "ponderar",
+    "text": "Para ponderar la carga empuja la caja · Acción",
+    "lang": "es-ES",
+    "request": 1797566835116,
+    "start": 1797566835155,
+    "end": 1797566839496
+  },
+  {
+    "target": "enaltecer",
+    "text": "Para enaltecer al rey toma la corona · Acción",
+    "lang": "es-ES",
+    "request": 1797566839908,
+    "start": 1797566839969,
+    "end": 1797566844015
+  },
+  {
+    "target": "cavilar",
+    "text": "Tras cavilar toma la carta · Acción",
+    "lang": "es-ES",
+    "request": 1797566844436,
+    "start": 1797566844493,
+    "end": 1797566848053
+  },
+  {
+    "target": "pregonar",
+    "text": "Para pregonar salta a la campana",
+    "lang": "es-ES",
+    "request": 1797566848473,
+    "start": 1797566848540,
+    "end": 1797566850959
+  },
+  {
+    "target": "la sensatez",
+    "text": "la sensatez. Actúa con sensatez. Descansa · Acción",
+    "lang": "es-ES",
+    "request": 1797566851409,
+    "start": 1797566851455,
+    "end": 1797566857049
+  },
+  {
+    "target": "la soberbia",
+    "text": "Huye de la soberbia del gigante",
+    "lang": "es-ES",
+    "request": 1797566857464,
+    "start": 1797566857729,
+    "end": 1797566860267
+  },
+  {
+    "target": "la rectitud",
+    "text": "la rectitud. Sigue con rectitud. Salta a la cadena",
+    "lang": "es-ES",
+    "request": 1797566860662,
+    "start": 1797566860745,
+    "end": 1797566865459
+  },
+  {
+    "target": "el sosiego",
+    "text": "Busca el sosiego. Descansa · Acción",
+    "lang": "es-ES",
+    "request": 1797566865846,
+    "start": 1797566865911,
+    "end": 1797566870037
+  },
+  {
+    "target": "la codicia",
+    "text": "La codicia atrae monedas. Imán · Acción",
+    "lang": "es-ES",
+    "request": 1797566870448,
+    "start": 1797566870490,
+    "end": 1797566874783
+  },
+  {
+    "target": "lista",
+    "text": "Para leer la lista toma la luciérnaga · Acción",
+    "lang": "es-ES",
+    "request": 1797566875250,
+    "start": 1797566875340,
+    "end": 1797566879447
+  },
+  {
+    "target": "revista",
+    "text": "Toma la revista · Acción",
+    "lang": "es-ES",
+    "request": 1797566879892,
+    "start": 1797566879940,
+    "end": 1797566882774
+  },
+  {
+    "target": "mono",
+    "text": "Manzana para el mono · Acción",
+    "lang": "es-ES",
+    "request": 1797566883185,
+    "start": 1797566883237,
+    "end": 1797566886456
+  }
+]

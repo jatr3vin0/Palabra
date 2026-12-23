@@ -1,0 +1,10 @@
+P|Missed rocks only shoved the player. Added a lower-loop retry on the upper approach without repeating rewards.
+P|The refuge lacked a label. Added the sign and checked the faster second lap.
+P|Soot stopped wall jumps but had no position. The current grip now blackens on slippery beats.
+P|Springs computed rebound speed but overshoots could bypass the ceiling. Added compression and a peak-height check.
+C|The railway advances on a timer and a wrong junction repeats without extra coins.
+P|The climb had almost no wind. Gusts increase on the second loop and the wall jumps, with stronger flags.
+P|The short route recycled one rock. It now sends a second one down while the long route offers a life.
+P|Hesitation caused a drop without a visible ledge. Added ledges and a warning color before the break.
+C|Jumping the boulder and bracing in the cave both protect the pilgrim.
+P|The bell sounded without a summit marker. Added the final bell and marked the steering descent.

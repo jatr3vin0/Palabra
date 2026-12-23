@@ -1,0 +1,38 @@
+import assert from 'node:assert/strict'
+import {run,clamp} from '../../route.ts'
+import {yard} from '../../paths/00.ts'
+import {pathCall} from '../../feedback.ts'
+const dt=1/120
+const records=[]
+for(const [n,[word,prompt,correction,beats]] of yard.words.entries()){
+ const row={word,prompt,correction,actions:[],alternatives:[]}
+ for(const [i,b] of beats.filter(x=>x.move!=='miss').entries()){
+  const opts=beats.filter(x=>x.move==='miss'&&x.z===b.z)
+  const other=opts[0]?.x??(b.x>0?-2:2)
+  const events=[]
+  const g=run(yard,1,(k,v)=>events.push([k,v])),s=g.s
+  Object.assign(s,{n,phase:i,z:n*28+b.z-1.3,x:other,engaged:true,mask:3,carry:i?'item':''})
+  for(let j=0;j<65;j++)g.step(dt,0)
+  assert.equal(s.phase,i,word);assert.equal(s.awarded,0)
+  assert(s.stopReason&&s.z<n*28+b.z,word+' unblocked '+i)
+  assert(events.some(([k])=>k==='impact'),word)
+  if(opts.length){
+   assert.equal(events.filter(([k,v])=>k==='report'&&v[1]===false).length,1,word)
+   row.alternatives.push(opts[0].art)
+  }
+  const recovery=s.stopReason
+  for(let j=0;j<500&&s.phase===i;j++){
+   if(Math.abs(s.x-b.x)<.8){
+    if(b.move==='press')g.down()
+    if(b.move==='jump'&&!s.jumps)g.jump()
+   }
+   g.step(dt,clamp((b.x-s.x)*4-s.vx*.1,-1,1))
+  }
+  assert.equal(s.phase,i+1,word+' could not recover '+i)
+  assert.equal(s.awarded,+!g.goal(),word)
+  row.actions.push({art:b.art,move:b.move,recovery})
+ }
+ records.push(row)
+}
+assert.equal(records.flatMap(r=>r.actions).length,45)
+console.log(JSON.stringify(records,null,2))

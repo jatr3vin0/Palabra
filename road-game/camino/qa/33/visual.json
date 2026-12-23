@@ -1,0 +1,1044 @@
+{
+  "seen": [
+    {
+      "key": "01-0",
+      "word": "reconocer",
+      "art": "crest",
+      "voice": "★ +6 · reconocer · 1/25 Derecha → · Sube · Para reconocer el sello mira el escudo · Acción\nto acknowledge",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Para reconocer el sello mira el escudo"
+        ]
+      ]
+    },
+    {
+      "key": "01-1",
+      "word": "reconocer",
+      "art": "mail",
+      "voice": "★ +6 · reconocer · 1/25 Derecha → · Recoge la carta · Acción\nto acknowledge",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Para reconocer el sello mira el escudo"
+        ]
+      ]
+    },
+    {
+      "key": "01-2",
+      "word": "reconocer",
+      "art": "dove",
+      "voice": "★ +6 · reconocer · 1/25 Derecha → · Envíala con la paloma · Acción\nto acknowledge",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Para reconocer el sello mira el escudo"
+        ]
+      ]
+    },
+    {
+      "key": "02-0",
+      "word": "suponer",
+      "art": "firefly",
+      "voice": "suponer · 2/25 Derecha → · Sube · No basta suponer. Toma la luciérnaga · Acción",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "No basta suponer. Toma la luciérnaga"
+        ]
+      ]
+    },
+    {
+      "key": "02-1",
+      "word": "suponer",
+      "art": "darkLamp",
+      "voice": "suponer · 2/25 Derecha → · Ilumina el farol · Acción",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "No basta suponer. Toma la luciérnaga"
+        ]
+      ]
+    },
+    {
+      "key": "03-0",
+      "word": "torre",
+      "art": "gear",
+      "voice": "torre · 3/25 Derecha → · Activa la rueda de la torre · Acción",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Activa la rueda de la torre"
+        ]
+      ]
+    },
+    {
+      "key": "03-1",
+      "word": "torre",
+      "art": "steps",
+      "voice": "torre · 3/25 ← Izquierda · Sube · Sube los peldaños · Acción",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Activa la rueda de la torre"
+        ]
+      ]
+    },
+    {
+      "key": "03-2",
+      "word": "torre",
+      "art": "flag",
+      "voice": "torre · 3/25 ← Izquierda · Cae en la bandera",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Activa la rueda de la torre"
+        ]
+      ]
+    },
+    {
+      "key": "04-0",
+      "word": "mina",
+      "art": "darkLamp",
+      "voice": "mina · 4/25 ← Izquierda · Ilumina la mina · Acción",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Ilumina la mina"
+        ]
+      ]
+    },
+    {
+      "key": "04-1",
+      "word": "mina",
+      "art": "sparkBomb",
+      "voice": "mina · 4/25 ← Izquierda · Toma la bomba · Acción",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Ilumina la mina"
+        ]
+      ]
+    },
+    {
+      "key": "04-2",
+      "word": "mina",
+      "art": "cracked",
+      "voice": "mina · 4/25 Derecha → · Explota el muro · Acción",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Ilumina la mina"
+        ]
+      ]
+    },
+    {
+      "key": "04-3",
+      "word": "mina",
+      "art": "hidden",
+      "voice": "mina · 4/25 Derecha → · Abre el paso · Acción",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Ilumina la mina"
+        ]
+      ]
+    },
+    {
+      "key": "05-0",
+      "word": "los celos",
+      "art": "dragon",
+      "voice": "los celos · 5/25 Derecha → · Los celos despiertan al dragón. Huye · Acción",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Los celos despiertan al dragón. Huye"
+        ]
+      ]
+    },
+    {
+      "key": "05-1",
+      "word": "los celos",
+      "art": "sack",
+      "voice": "los celos · 5/25 Derecha → · Sube · Cae en el saco",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Los celos despiertan al dragón. Huye"
+        ]
+      ]
+    },
+    {
+      "key": "05-2",
+      "word": "los celos",
+      "art": "crate",
+      "voice": "los celos · 5/25 Derecha → · Salta a la caja",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Los celos despiertan al dragón. Huye"
+        ]
+      ]
+    },
+    {
+      "key": "05-3",
+      "word": "los celos",
+      "art": "arch",
+      "voice": "los celos · 5/25 Derecha → · Cruza el arco",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Los celos despiertan al dragón. Huye"
+        ]
+      ]
+    },
+    {
+      "key": "06-0",
+      "word": "estudiar",
+      "art": "book",
+      "voice": "★ +6 · estudiar · 6/25 Derecha → · Sube · Para estudiar espera junto al libro",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Para estudiar espera junto al libro"
+        ]
+      ]
+    },
+    {
+      "key": "06-1",
+      "word": "estudiar",
+      "art": "paper",
+      "voice": "★ +6 · estudiar · 6/25 Derecha → · Recoge la hoja · Acción",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Para estudiar espera junto al libro"
+        ]
+      ]
+    },
+    {
+      "key": "06-2",
+      "word": "estudiar",
+      "art": "stamp",
+      "voice": "★ +6 · estudiar · 6/25 Derecha → · Sube · Sella la hoja · Acción",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Para estudiar espera junto al libro"
+        ]
+      ]
+    },
+    {
+      "key": "07-0",
+      "word": "bolsa",
+      "art": "bag",
+      "voice": "bolsa · 7/25 Derecha → · Recoge la bolsa · Acción",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Recoge la bolsa"
+        ]
+      ]
+    },
+    {
+      "key": "07-1",
+      "word": "bolsa",
+      "art": "wagon",
+      "voice": "bolsa · 7/25 ← Izquierda · Sube · Lanza desde la marca · Acción",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Recoge la bolsa"
+        ]
+      ]
+    },
+    {
+      "key": "08-0",
+      "word": "el compromiso",
+      "art": "star",
+      "voice": "el compromiso · 8/25 ← Izquierda · Cumple el compromiso. Lanza la estrella · Acción",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Cumple el compromiso. Lanza la estrella"
+        ]
+      ]
+    },
+    {
+      "key": "08-1",
+      "word": "el compromiso",
+      "art": "star",
+      "voice": "el compromiso · 8/25 Derecha → · Sube · Libera el otro globo · Acción",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Cumple el compromiso. Lanza la estrella"
+        ]
+      ]
+    },
+    {
+      "key": "09-0",
+      "word": "plata",
+      "art": "magnet",
+      "voice": "plata · 9/25 Derecha → · Para recoger plata toma el imán · Acción",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Para recoger plata toma el imán"
+        ]
+      ]
+    },
+    {
+      "key": "09-1",
+      "word": "plata",
+      "art": "coin",
+      "voice": "plata · 9/25 Derecha → · Sube · Espera bajo las monedas",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Para recoger plata toma el imán"
+        ]
+      ]
+    },
+    {
+      "key": "09-2",
+      "word": "plata",
+      "art": "chest",
+      "voice": "plata · 9/25 ← Izquierda · Sube · Abre el cofre · Acción",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Para recoger plata toma el imán"
+        ]
+      ]
+    },
+    {
+      "key": "10-0",
+      "word": "la salvación",
+      "art": "medicine",
+      "voice": "la salvación · 10/25 ← Izquierda · Lleva la salvación. Toma medicina · Acción",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Lleva la salvación. Toma medicina"
+        ]
+      ]
+    },
+    {
+      "key": "10-1",
+      "word": "la salvación",
+      "art": "hospital",
+      "voice": "la salvación · 10/25 ← Izquierda · Sube · Entrégala en la clínica · Acción",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Lleva la salvación. Toma medicina"
+        ]
+      ]
+    },
+    {
+      "key": "10-2",
+      "word": "la salvación",
+      "art": "wave",
+      "voice": "la salvación · 10/25 ← Izquierda · Saluda · Acción",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Lleva la salvación. Toma medicina"
+        ]
+      ]
+    },
+    {
+      "key": "11-0",
+      "word": "la santidad",
+      "art": "star",
+      "voice": "★ +6 · la santidad · 11/25 Derecha → · Sube · Busca la santidad en la estrella · Acción",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Busca la santidad en la estrella"
+        ]
+      ]
+    },
+    {
+      "key": "11-1",
+      "word": "la santidad",
+      "art": "thorn",
+      "voice": "★ +6 · la santidad · 11/25 Derecha → · Sube · Cruza las espinas",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Busca la santidad en la estrella"
+        ]
+      ]
+    },
+    {
+      "key": "12-0",
+      "word": "teatro",
+      "art": "door",
+      "voice": "teatro · 12/25 Derecha → · Baja · Entra en el teatro · Acción",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Entra en el teatro"
+        ]
+      ]
+    },
+    {
+      "key": "12-1",
+      "word": "teatro",
+      "art": "star",
+      "voice": "teatro · 12/25 Derecha → · Sube · Rebota sobre la estrella",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Entra en el teatro"
+        ]
+      ]
+    },
+    {
+      "key": "13-0",
+      "word": "la eternidad",
+      "art": "clock",
+      "voice": "la eternidad · 13/25 Derecha → · Baja · La eternidad. Espera bajo el reloj",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "La eternidad. Espera bajo el reloj"
+        ]
+      ]
+    },
+    {
+      "key": "13-1",
+      "word": "la eternidad",
+      "art": "sunset",
+      "voice": "la eternidad · 13/25 Derecha → · Ve al atardecer",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "La eternidad. Espera bajo el reloj"
+        ]
+      ]
+    },
+    {
+      "key": "14-0",
+      "word": "el derecho",
+      "art": "statue",
+      "voice": "el derecho · 14/25 Derecha → · Sube · Tienes el derecho de pasar. Empuja a la derecha",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Tienes el derecho de pasar. Empuja a la derecha"
+        ]
+      ]
+    },
+    {
+      "key": "14-1",
+      "word": "el derecho",
+      "art": "lever",
+      "voice": "el derecho · 14/25 Derecha → · Baja la palanca · Acción",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Tienes el derecho de pasar. Empuja a la derecha"
+        ]
+      ]
+    },
+    {
+      "key": "15-0",
+      "word": "la riqueza",
+      "art": "wagon",
+      "voice": "la riqueza · 15/25 Derecha → · Baja · La riqueza viaja en carro. Sube · Acción",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "La riqueza viaja en carro. Sube"
+        ]
+      ]
+    },
+    {
+      "key": "15-1",
+      "word": "la riqueza",
+      "art": "flag",
+      "voice": "la riqueza · 15/25 Derecha → · Sube · Aterriza en la bandera",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "La riqueza viaja en carro. Sube"
+        ]
+      ]
+    },
+    {
+      "key": "16-0",
+      "word": "el rey",
+      "art": "king",
+      "voice": "★ +6 · el rey · 16/25 Derecha → · Sube · Salta dos veces con el rey",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Salta dos veces con el rey"
+        ]
+      ]
+    },
+    {
+      "key": "16-1",
+      "word": "el rey",
+      "art": "crown",
+      "voice": "★ +6 · el rey · 16/25 Derecha → · Sube · Toma la corona · Acción",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Salta dos veces con el rey"
+        ]
+      ]
+    },
+    {
+      "key": "16-2",
+      "word": "el rey",
+      "art": "chair",
+      "voice": "★ +6 · el rey · 16/25 Derecha → · Llévala al trono · Acción",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Salta dos veces con el rey"
+        ]
+      ]
+    },
+    {
+      "key": "17-0",
+      "word": "la confianza",
+      "art": "bandage",
+      "voice": "la confianza · 17/25 Derecha → · Recobra la confianza. Toma la venda · Acción",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Recobra la confianza. Toma la venda"
+        ]
+      ]
+    },
+    {
+      "key": "17-1",
+      "word": "la confianza",
+      "art": "injured",
+      "voice": "la confianza · 17/25 Derecha → · Cura al herido · Mantén Acción",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Recobra la confianza. Toma la venda"
+        ]
+      ]
+    },
+    {
+      "key": "18-0",
+      "word": "la traición",
+      "art": "lion",
+      "voice": "la traición · 18/25 Derecha → · La traición soltó al león. Huye · Acción",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "La traición soltó al león. Huye"
+        ]
+      ]
+    },
+    {
+      "key": "18-1",
+      "word": "la traición",
+      "art": "crate",
+      "voice": "la traición · 18/25 Derecha → · Sube · Salta a la caja",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "La traición soltó al león. Huye"
+        ]
+      ]
+    },
+    {
+      "key": "18-2",
+      "word": "la traición",
+      "art": "sack",
+      "voice": "la traición · 18/25 Derecha → · Cae en el saco",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "La traición soltó al león. Huye"
+        ]
+      ]
+    },
+    {
+      "key": "18-3",
+      "word": "la traición",
+      "art": "arch",
+      "voice": "la traición · 18/25 Derecha → · Ve al arco",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "La traición soltó al león. Huye"
+        ]
+      ]
+    },
+    {
+      "key": "19-0",
+      "word": "la compasión",
+      "art": "bread",
+      "voice": "la compasión · 19/25 ← Izquierda · Sube · Muestra compasión. Toma pan · Acción",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "la compasión. Muestra compasión. Toma pan"
+        ]
+      ]
+    },
+    {
+      "key": "19-1",
+      "word": "la compasión",
+      "art": "child",
+      "voice": "la compasión · 19/25 ← Izquierda · Sirve al niño · Acción",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "la compasión. Muestra compasión. Toma pan"
+        ]
+      ]
+    },
+    {
+      "key": "19-2",
+      "word": "la compasión",
+      "art": "neighbor",
+      "voice": "la compasión · 19/25 ← Izquierda · Sube · Comparte con el vecino · Acción",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "la compasión. Muestra compasión. Toma pan"
+        ]
+      ]
+    },
+    {
+      "key": "20-0",
+      "word": "contar",
+      "art": "bell",
+      "voice": "contar · 20/25 ← Izquierda · Para contar toca la campana · Acción",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Para contar toca la campana"
+        ]
+      ]
+    },
+    {
+      "key": "20-1",
+      "word": "contar",
+      "art": "bell",
+      "voice": "contar · 20/25 ← Izquierda · Sube · Toca la segunda · Acción",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Para contar toca la campana"
+        ]
+      ]
+    },
+    {
+      "key": "20-2",
+      "word": "contar",
+      "art": "#2",
+      "voice": "contar · 20/25 ← Izquierda · Recoge el dos · Acción",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Para contar toca la campana"
+        ]
+      ]
+    },
+    {
+      "key": "20-3",
+      "word": "contar",
+      "art": "dove",
+      "voice": "contar · 20/25 ← Izquierda · Envía el número a la paloma · Acción",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Para contar toca la campana"
+        ]
+      ]
+    },
+    {
+      "key": "21-0",
+      "word": "de hecho",
+      "art": "firefly",
+      "voice": "★ +6 · de hecho · 21/25 Derecha → · Sube · De hecho hay luz. Toma la luciérnaga · Acción",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "De hecho hay luz. Toma la luciérnaga"
+        ]
+      ]
+    },
+    {
+      "key": "21-1",
+      "word": "de hecho",
+      "art": "arch",
+      "voice": "★ +6 · de hecho · 21/25 Derecha → · Cruza el arco",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "De hecho hay luz. Toma la luciérnaga"
+        ]
+      ]
+    },
+    {
+      "key": "21-2",
+      "word": "de hecho",
+      "art": "darkLamp",
+      "voice": "★ +6 · de hecho · 21/25 Derecha → · Sube · Enciende el farol · Acción",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "De hecho hay luz. Toma la luciérnaga"
+        ]
+      ]
+    },
+    {
+      "key": "22-0",
+      "word": "en definitiva",
+      "art": "paper",
+      "voice": "en definitiva · 22/25 Derecha → · En definitiva toma la hoja · Acción",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "En definitiva toma la hoja"
+        ]
+      ]
+    },
+    {
+      "key": "22-1",
+      "word": "en definitiva",
+      "art": "stamp",
+      "voice": "en definitiva · 22/25 Derecha → · Sube · Séllala · Acción",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "En definitiva toma la hoja"
+        ]
+      ]
+    },
+    {
+      "key": "22-2",
+      "word": "en definitiva",
+      "art": "slot",
+      "voice": "en definitiva · 22/25 ← Izquierda · Sube · Ponla en la ranura · Acción",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "En definitiva toma la hoja"
+        ]
+      ]
+    },
+    {
+      "key": "23-0",
+      "word": "levantar",
+      "art": "lever",
+      "voice": "levantar · 23/25 ← Izquierda · Para levantar la escalera tira de la palanca · Acción",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Para levantar la escalera tira de la palanca"
+        ]
+      ]
+    },
+    {
+      "key": "23-1",
+      "word": "levantar",
+      "art": "steps",
+      "voice": "levantar · 23/25 ← Izquierda · Sube los escalones · Acción",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Para levantar la escalera tira de la palanca"
+        ]
+      ]
+    },
+    {
+      "key": "23-2",
+      "word": "levantar",
+      "art": "flag",
+      "voice": "levantar · 23/25 ← Izquierda · Cae en la bandera",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Para levantar la escalera tira de la palanca"
+        ]
+      ]
+    },
+    {
+      "key": "24-0",
+      "word": "el destino",
+      "art": "east",
+      "voice": "el destino · 24/25 Derecha → · El destino está al este. Elige este · Acción",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "El destino está al este. Elige este"
+        ]
+      ]
+    },
+    {
+      "key": "24-1",
+      "word": "el destino",
+      "art": "chain",
+      "voice": "el destino · 24/25 Derecha → · Sube · Sube por la cadena · Acción",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "El destino está al este. Elige este"
+        ]
+      ]
+    },
+    {
+      "key": "24-2",
+      "word": "el destino",
+      "art": "sign",
+      "voice": "el destino · 24/25 Derecha → · Llega a la señal",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "El destino está al este. Elige este"
+        ]
+      ]
+    },
+    {
+      "key": "25-0",
+      "word": "la apariencia",
+      "art": "lamp",
+      "voice": "la apariencia · 25/25 Derecha → · La apariencia engaña. Enciende el farol · Acción",
+      "spoken": [
+        [
+          24,
+          "es-ES",
+          "La apariencia engaña. Enciende el farol"
+        ]
+      ]
+    },
+    {
+      "key": "25-1",
+      "word": "la apariencia",
+      "art": "hidden",
+      "voice": "la apariencia · 25/25 Derecha → · Sube · Descubre el paso · Acción",
+      "spoken": [
+        [
+          24,
+          "es-ES",
+          "La apariencia engaña. Enciende el farol"
+        ]
+      ]
+    },
+    {
+      "key": "25-2",
+      "word": "la apariencia",
+      "art": "scope",
+      "voice": "la apariencia · 25/25 Derecha → · Mira por el telescopio · Acción",
+      "spoken": [
+        [
+          24,
+          "es-ES",
+          "La apariencia engaña. Enciende el farol"
+        ]
+      ]
+    }
+  ],
+  "calls": [
+    [
+      0,
+      "es-ES",
+      "Para reconocer el sello mira el escudo"
+    ],
+    [
+      1,
+      "es-ES",
+      "No basta suponer. Toma la luciérnaga"
+    ],
+    [
+      2,
+      "es-ES",
+      "Activa la rueda de la torre"
+    ],
+    [
+      3,
+      "es-ES",
+      "Ilumina la mina"
+    ],
+    [
+      4,
+      "es-ES",
+      "Los celos despiertan al dragón. Huye"
+    ],
+    [
+      5,
+      "es-ES",
+      "Para estudiar espera junto al libro"
+    ],
+    [
+      6,
+      "es-ES",
+      "Recoge la bolsa"
+    ],
+    [
+      7,
+      "es-ES",
+      "Cumple el compromiso. Lanza la estrella"
+    ],
+    [
+      8,
+      "es-ES",
+      "Para recoger plata toma el imán"
+    ],
+    [
+      9,
+      "es-ES",
+      "Lleva la salvación. Toma medicina"
+    ],
+    [
+      10,
+      "es-ES",
+      "Busca la santidad en la estrella"
+    ],
+    [
+      11,
+      "es-ES",
+      "Entra en el teatro"
+    ],
+    [
+      12,
+      "es-ES",
+      "La eternidad. Espera bajo el reloj"
+    ],
+    [
+      13,
+      "es-ES",
+      "Tienes el derecho de pasar. Empuja a la derecha"
+    ],
+    [
+      14,
+      "es-ES",
+      "La riqueza viaja en carro. Sube"
+    ],
+    [
+      15,
+      "es-ES",
+      "Salta dos veces con el rey"
+    ],
+    [
+      16,
+      "es-ES",
+      "Recobra la confianza. Toma la venda"
+    ],
+    [
+      17,
+      "es-ES",
+      "La traición soltó al león. Huye"
+    ],
+    [
+      18,
+      "es-ES",
+      "la compasión. Muestra compasión. Toma pan"
+    ],
+    [
+      19,
+      "es-ES",
+      "Para contar toca la campana"
+    ],
+    [
+      20,
+      "es-ES",
+      "De hecho hay luz. Toma la luciérnaga"
+    ],
+    [
+      21,
+      "es-ES",
+      "En definitiva toma la hoja"
+    ],
+    [
+      22,
+      "es-ES",
+      "Para levantar la escalera tira de la palanca"
+    ],
+    [
+      23,
+      "es-ES",
+      "El destino está al este. Elige este"
+    ],
+    [
+      24,
+      "es-ES",
+      "La apariencia engaña. Enciende el farol"
+    ]
+  ],
+  "done": true,
+  "awarded": 25,
+  "shots": 217
+}

@@ -1,0 +1,318 @@
+{
+  "build": "61c4e78a05fa5c899d5b99c7a801a445558377ae11858f0f748011fb2533bd0a",
+  "demoHash": "f7112d60ce67078b4b46b678d3abaced2b74dc710fb487a2444d617f8988102e",
+  "game": 6,
+  "renderer": "Canvas fallback",
+  "touch": {
+    "passed": true,
+    "start": {
+      "active": true,
+      "bonus": false,
+      "n": 0,
+      "x": 2,
+      "y": 0,
+      "v": 0,
+      "t": 0.49166666666666736,
+      "dir": 1,
+      "task": "avión"
+    },
+    "movement": {
+      "active": true,
+      "bonus": false,
+      "n": 0,
+      "x": 2.290694444444445,
+      "y": 0,
+      "v": 0,
+      "t": 0.8166666666666662,
+      "dir": 1,
+      "task": "avión"
+    },
+    "paused": "EL CAMINO　 /　 LA HUIDA\nPaused · Pausa\n★ 0/5 · +6 monedas por misión · 3 = escudo · 5 = +20\nPalabras +10 · 4 pts · 0/25\nSeguir · avión\n\nMantén un lado para moverte y toca para saltar. Usa Acción para interactuar o bajar.\n\nBeginner\nOriginal pace\nHow to play\n\nMantén el lado izquierdo o derecho para moverte. Toca para saltar, incluso con otro dedo. Usa Acción para interactuar.\n\nLas tres puertas\n\nPistas 8 · Escudo 5 · Rescates 3 · Monedas ×2\nMapa · Las Salas del Intérprete\nElegir entre los 40 caminos\nVolver al farolResume · Seguir",
+    "armor": {
+      "lives": 7,
+      "hints": 8,
+      "shield": 5,
+      "revive": 3,
+      "enemySlow": 0.7,
+      "coinBonus": 2
+    },
+    "speech": [
+      {
+        "text": "Llama al avión",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Llama al avión",
+        "language": "es-ES",
+        "volume": 1
+      }
+    ],
+    "input": [
+      {
+        "type": "pointerdown",
+        "id": 2,
+        "target": "fullMode"
+      },
+      {
+        "type": "pointerup",
+        "id": 2,
+        "target": "fullMode"
+      },
+      {
+        "type": "pointerdown",
+        "id": 3,
+        "target": "start"
+      },
+      {
+        "type": "pointerup",
+        "id": 3,
+        "target": "start"
+      },
+      {
+        "type": "pointerdown",
+        "id": 4,
+        "target": "skipHelp"
+      },
+      {
+        "type": "pointerup",
+        "id": 4,
+        "target": "skipHelp"
+      },
+      {
+        "type": "pointerdown",
+        "id": 5,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 5,
+        "target": ""
+      },
+      {
+        "type": "pointerdown",
+        "id": 6,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 6,
+        "target": ""
+      },
+      {
+        "type": "pointerdown",
+        "id": 7,
+        "target": "jumpKey"
+      },
+      {
+        "type": "pointerup",
+        "id": 7,
+        "target": "jumpKey"
+      },
+      {
+        "type": "pointerdown",
+        "id": 8,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 8,
+        "target": ""
+      }
+    ],
+    "errors": []
+  },
+  "playback": {
+    "passed": true,
+    "terminal": {
+      "done": true,
+      "lives": 7,
+      "words": 25,
+      "total": 25,
+      "coins": 162,
+      "settled": 162,
+      "reportLog": [
+        "196 · mañana · Acierto",
+        "196 · mañana · Escuchado",
+        "192 · imagen · Acierto",
+        "192 · imagen · Escuchado",
+        "188 · creó · Acierto",
+        "188 · creó · Escuchado",
+        "184 · día · Acierto",
+        "184 · día · Escuchado",
+        "180 · amor · Acierto",
+        "180 · amor · Escuchado",
+        "176 · música · Acierto",
+        "176 · música · Escuchado",
+        "172 · padre · Acierto",
+        "172 · padre · Escuchado",
+        "168 · lo siento · Acierto",
+        "168 · lo siento · Escuchado",
+        "156 · la zanahoria · Acierto",
+        "156 · la zanahoria · Escuchado",
+        "152 · la mariposa · Acierto",
+        "152 · la mariposa · Escuchado",
+        "148 · tarjeta · Acierto",
+        "148 · tarjeta · Escuchado",
+        "136 · correo · Acierto",
+        "136 · correo · Escuchado",
+        "132 · el anillo · Acierto",
+        "132 · el anillo · Escuchado",
+        "128 · el murciélago · Acierto",
+        "128 · el murciélago · Escuchado",
+        "124 · baño · Acierto",
+        "124 · baño · Escuchado",
+        "116 · la biblioteca · Acierto",
+        "116 · la biblioteca · Escuchado",
+        "120 · el casco · Acierto",
+        "120 · el casco · Escuchado",
+        "164 · fiesta · Acierto",
+        "164 · fiesta · Escuchado",
+        "144 · la celda · Acierto",
+        "144 · la celda · Escuchado",
+        "160 · usted · Acierto",
+        "160 · usted · Escuchado",
+        "112 · hotel · Acierto",
+        "112 · hotel · Escuchado",
+        "108 · la fuente · Acierto",
+        "108 · la fuente · Escuchado",
+        "104 · la escoba · Acierto",
+        "104 · la escoba · Escuchado",
+        "140 · la cadena · Acierto",
+        "140 · la cadena · Escuchado",
+        "100 · avión · Acierto",
+        "100 · avión · Escuchado"
+      ],
+      "stageEntered": true,
+      "stageExited": true
+    },
+    "errors": [],
+    "correct": [
+      "mañana",
+      "imagen",
+      "creó",
+      "día",
+      "amor",
+      "música",
+      "padre",
+      "lo siento",
+      "la zanahoria",
+      "la mariposa",
+      "tarjeta",
+      "correo",
+      "el anillo",
+      "el murciélago",
+      "baño",
+      "la biblioteca",
+      "el casco",
+      "fiesta",
+      "la celda",
+      "usted",
+      "hotel",
+      "la fuente",
+      "la escoba",
+      "la cadena",
+      "avión"
+    ],
+    "heard": [
+      "mañana",
+      "imagen",
+      "creó",
+      "día",
+      "amor",
+      "música",
+      "padre",
+      "lo siento",
+      "la zanahoria",
+      "la mariposa",
+      "tarjeta",
+      "correo",
+      "el anillo",
+      "el murciélago",
+      "baño",
+      "la biblioteca",
+      "el casco",
+      "fiesta",
+      "la celda",
+      "usted",
+      "hotel",
+      "la fuente",
+      "la escoba",
+      "la cadena",
+      "avión"
+    ],
+    "speech": [
+      {
+        "text": "Derecha  · Llama al avión · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Al revés.",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Atrapa la carta de casa.",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Atrapa la carta de pan.",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Atrapa la carta de llave.",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Toma la escoba · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Saluda de usted · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Ponte el casco · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Busca el anillo con el taburete · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Toma la tarjeta · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Di lo siento · Espera",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Haz música sobre el violín",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · El artesano creó escalones · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Descansa hasta la mañana · Espera",
+        "language": "es-ES",
+        "volume": 1
+      }
+    ],
+    "runnerCorrection": "The original snapshot put the number of available coins in the vocabulary total field. The recorded word receipts were checked against the actual course vocabulary separately."
+  }
+}

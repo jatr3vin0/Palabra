@@ -1,0 +1,194 @@
+[
+  {
+    "target": "la vela",
+    "text": "Toma fuego para la vela",
+    "lang": "es-ES",
+    "request": 1797560794738,
+    "start": 1797560794804,
+    "end": 1797560796671
+  },
+  {
+    "target": "el dragón",
+    "text": "el dragón. Despierta al dragón",
+    "lang": "es-ES",
+    "request": 1797560797077,
+    "start": 1797560797143,
+    "end": 1797560799987
+  },
+  {
+    "target": "hasta mañana",
+    "text": "Cierra la ventana hasta mañana",
+    "lang": "es-ES",
+    "request": 1797560800392,
+    "start": 1797560800464,
+    "end": 1797560802700
+  },
+  {
+    "target": "soy",
+    "text": "Soy yo. Mira el espejo",
+    "lang": "es-ES",
+    "request": 1797560803090,
+    "start": 1797560803198,
+    "end": 1797560805800
+  },
+  {
+    "target": "el piano",
+    "text": "el piano. Salta al piano",
+    "lang": "es-ES",
+    "request": 1797560806193,
+    "start": 1797560806290,
+    "end": 1797560808839
+  },
+  {
+    "target": "el telescopio",
+    "text": "Apunta el telescopio",
+    "lang": "es-ES",
+    "request": 1797560809252,
+    "start": 1797560809345,
+    "end": 1797560811202
+  },
+  {
+    "target": "el miedo",
+    "text": "Enciende la luz contra el miedo",
+    "lang": "es-ES",
+    "request": 1797560811593,
+    "start": 1797560811638,
+    "end": 1797560814092
+  },
+  {
+    "target": "de nada",
+    "text": "De nada. Toma el sombrero",
+    "lang": "es-ES",
+    "request": 1797560814522,
+    "start": 1797560814582,
+    "end": 1797560816980
+  },
+  {
+    "target": "familia",
+    "text": "Busca al niño de la familia",
+    "lang": "es-ES",
+    "request": 1797560817377,
+    "start": 1797560817427,
+    "end": 1797560819683
+  },
+  {
+    "target": "el aceite",
+    "text": "Toma el aceite",
+    "lang": "es-ES",
+    "request": 1797560820088,
+    "start": 1797560820136,
+    "end": 1797560821516
+  },
+  {
+    "target": "noche",
+    "text": "Cierra las cortinas de noche",
+    "lang": "es-ES",
+    "request": 1797560821920,
+    "start": 1797560821975,
+    "end": 1797560824206
+  },
+  {
+    "target": "el bastón",
+    "text": "Recoge el bastón",
+    "lang": "es-ES",
+    "request": 1797560824613,
+    "start": 1797560824675,
+    "end": 1797560826345
+  },
+  {
+    "target": "el cactus",
+    "text": "Toma agua para el cactus",
+    "lang": "es-ES",
+    "request": 1797560826758,
+    "start": 1797560826840,
+    "end": 1797560828960
+  },
+  {
+    "target": "las joyas",
+    "text": "Usa el imán para las joyas",
+    "lang": "es-ES",
+    "request": 1797560829369,
+    "start": 1797560829438,
+    "end": 1797560831658
+  },
+  {
+    "target": "el globo",
+    "text": "Infla el globo",
+    "lang": "es-ES",
+    "request": 1797560832078,
+    "start": 1797560832152,
+    "end": 1797560833583
+  },
+  {
+    "target": "el reloj",
+    "text": "Activa el reloj al sonar",
+    "lang": "es-ES",
+    "request": 1797560833985,
+    "start": 1797560834046,
+    "end": 1797560836204
+  },
+  {
+    "target": "el candado",
+    "text": "Toma la llave del candado",
+    "lang": "es-ES",
+    "request": 1797560836624,
+    "start": 1797560836683,
+    "end": 1797560838811
+  },
+  {
+    "target": "el gigante",
+    "text": "Come la fruta del gigante",
+    "lang": "es-ES",
+    "request": 1797560839238,
+    "start": 1797560839339,
+    "end": 1797560841550
+  },
+  {
+    "target": "el arcoíris",
+    "text": "Rebota hacia el arcoíris",
+    "lang": "es-ES",
+    "request": 1797560841943,
+    "start": 1797560842036,
+    "end": 1797560844022
+  },
+  {
+    "target": "hermano",
+    "text": "Hazte pequeño para ver a tu hermano",
+    "lang": "es-ES",
+    "request": 1797560844481,
+    "start": 1797560844565,
+    "end": 1797560847078
+  },
+  {
+    "target": "hija",
+    "text": "Busca a la hija del alfarero",
+    "lang": "es-ES",
+    "request": 1797560847473,
+    "start": 1797560847575,
+    "end": 1797560849657
+  },
+  {
+    "target": "canción",
+    "text": "Salta a la primera nota de la canción",
+    "lang": "es-ES",
+    "request": 1797560850053,
+    "start": 1797560850112,
+    "end": 1797560852885
+  },
+  {
+    "target": "vio",
+    "text": "Limpia el vidrio. ¿Qué vio?",
+    "lang": "es-ES",
+    "request": 1797560853327,
+    "start": 1797560853385,
+    "end": 1797560855913
+  },
+  {
+    "target": "foto",
+    "text": "Toma agua para lavar la foto",
+    "lang": "es-ES",
+    "request": 1797560856317,
+    "start": 1797560856379,
+    "end": 1797560858598
+  }
+]

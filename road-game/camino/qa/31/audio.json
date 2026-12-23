@@ -1,0 +1,194 @@
+[
+  {
+    "target": "el trabajo",
+    "text": "Empieza el trabajo. Empuja desde la izquierda",
+    "lang": "es-ES",
+    "request": 1797565597550,
+    "start": 1797565597589,
+    "end": 1797565601494
+  },
+  {
+    "target": "memoria",
+    "text": "Ejercita la memoria. Espera en el libro",
+    "lang": "es-ES",
+    "request": 1797565601885,
+    "start": 1797565601935,
+    "end": 1797565605286
+  },
+  {
+    "target": "lograr",
+    "text": "Para lograr salir gira la rueda",
+    "lang": "es-ES",
+    "request": 1797565605693,
+    "start": 1797565605785,
+    "end": 1797565608253
+  },
+  {
+    "target": "la iglesia",
+    "text": "Entra en la iglesia",
+    "lang": "es-ES",
+    "request": 1797565608652,
+    "start": 1797565608698,
+    "end": 1797565610282
+  },
+  {
+    "target": "palabra",
+    "text": "Forma la palabra SUR. Toma la luciérnaga",
+    "lang": "es-ES",
+    "request": 1797565610684,
+    "start": 1797565610733,
+    "end": 1797565614394
+  },
+  {
+    "target": "cantar",
+    "text": "Para cantar salta bajo la campana",
+    "lang": "es-ES",
+    "request": 1797565614802,
+    "start": 1797565614852,
+    "end": 1797565617471
+  },
+  {
+    "target": "el mar",
+    "text": "Cruza el mar. Salta a la piedra",
+    "lang": "es-ES",
+    "request": 1797565617866,
+    "start": 1797565617916,
+    "end": 1797565620819
+  },
+  {
+    "target": "secreto",
+    "text": "Descubre el secreto. Enciende la luz",
+    "lang": "es-ES",
+    "request": 1797565621217,
+    "start": 1797565621258,
+    "end": 1797565624486
+  },
+  {
+    "target": "el deber",
+    "text": "el deber. Tu deber es rescatar. Lanza la estrella",
+    "lang": "es-ES",
+    "request": 1797565624908,
+    "start": 1797565624957,
+    "end": 1797565629501
+  },
+  {
+    "target": "ayudar",
+    "text": "Para ayudar toma la venda",
+    "lang": "es-ES",
+    "request": 1797565629916,
+    "start": 1797565630023,
+    "end": 1797565632080
+  },
+  {
+    "target": "la ofrenda",
+    "text": "Lleva la ofrenda. Toma la llave",
+    "lang": "es-ES",
+    "request": 1797565632517,
+    "start": 1797565632618,
+    "end": 1797565635377
+  },
+  {
+    "target": "idioma",
+    "text": "El idioma es español. Lee el libro",
+    "lang": "es-ES",
+    "request": 1797565635799,
+    "start": 1797565635891,
+    "end": 1797565639174
+  },
+  {
+    "target": "la lluvia",
+    "text": "Evita la lluvia. Salta a la piedra",
+    "lang": "es-ES",
+    "request": 1797565639562,
+    "start": 1797565639655,
+    "end": 1797565642807
+  },
+  {
+    "target": "oír",
+    "text": "Para oír salta bajo la campana",
+    "lang": "es-ES",
+    "request": 1797565643201,
+    "start": 1797565643275,
+    "end": 1797565645711
+  },
+  {
+    "target": "el fruto",
+    "text": "Come el fruto rojo",
+    "lang": "es-ES",
+    "request": 1797565646112,
+    "start": 1797565646168,
+    "end": 1797565648011
+  },
+  {
+    "target": "crecer",
+    "text": "Haz crecer la planta. Toma agua",
+    "lang": "es-ES",
+    "request": 1797565648416,
+    "start": 1797565648467,
+    "end": 1797565651407
+  },
+  {
+    "target": "habitación",
+    "text": "Entra en la habitación",
+    "lang": "es-ES",
+    "request": 1797565651818,
+    "start": 1797565651867,
+    "end": 1797565653695
+  },
+  {
+    "target": "resolver",
+    "text": "Para resolver el acertijo toma la carta",
+    "lang": "es-ES",
+    "request": 1797565654121,
+    "start": 1797565654181,
+    "end": 1797565657152
+  },
+  {
+    "target": "romper",
+    "text": "Para romper el muro toma el saco",
+    "lang": "es-ES",
+    "request": 1797565657560,
+    "start": 1797565657677,
+    "end": 1797565660169
+  },
+  {
+    "target": "madera",
+    "text": "Toma la madera",
+    "lang": "es-ES",
+    "request": 1797565660576,
+    "start": 1797565660627,
+    "end": 1797565661969
+  },
+  {
+    "target": "soportar",
+    "text": "Para soportar el peso toma la llave",
+    "lang": "es-ES",
+    "request": 1797565662385,
+    "start": 1797565662449,
+    "end": 1797565665208
+  },
+  {
+    "target": "vencer",
+    "text": "Para vencer toma el farol encendido",
+    "lang": "es-ES",
+    "request": 1797565665613,
+    "start": 1797565665668,
+    "end": 1797565668395
+  },
+  {
+    "target": "hoja",
+    "text": "Haz brotar una hoja. Toma la semilla",
+    "lang": "es-ES",
+    "request": 1797565668813,
+    "start": 1797565668857,
+    "end": 1797565671950
+  },
+  {
+    "target": "afirmar",
+    "text": "Para afirmar tu fe toma la luciérnaga",
+    "lang": "es-ES",
+    "request": 1797565672353,
+    "start": 1797565672398,
+    "end": 1797565675257
+  }
+]

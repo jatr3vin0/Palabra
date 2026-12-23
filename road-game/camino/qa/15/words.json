@@ -1,0 +1,574 @@
+[
+  {
+    "word": "vivo",
+    "es": "Vivo en la casa de madera. Entra y salta sobre la estrella del tejado.",
+    "hint": "El castillo es de piedra.",
+    "actions": [
+      {
+        "k": "house",
+        "op": "open",
+        "x": 9,
+        "y": 3
+      },
+      {
+        "k": "star",
+        "op": "bounce",
+        "x": 20,
+        "y": 3
+      }
+    ],
+    "wrong": [
+      "castle"
+    ]
+  },
+  {
+    "word": "señala",
+    "es": "La flecha señala el este. Sube por el cable y marca el extremo derecho.",
+    "hint": "El oeste queda al otro lado.",
+    "actions": [
+      {
+        "k": "chain",
+        "op": "climb",
+        "x": 23,
+        "y": 3
+      },
+      {
+        "k": "east",
+        "op": "land",
+        "x": 42,
+        "y": 7
+      }
+    ],
+    "wrong": [
+      "west"
+    ]
+  },
+  {
+    "word": "crece",
+    "es": "Riega el brote. Cuando crece, sube por el tallo hasta la bandera.",
+    "hint": "El árbol seco no crece.",
+    "actions": [
+      {
+        "k": "water",
+        "op": "take",
+        "x": 24,
+        "y": 7
+      },
+      {
+        "k": "sprout",
+        "op": "climb",
+        "x": 21,
+        "y": 11
+      },
+      {
+        "k": "flag",
+        "op": "land",
+        "x": 6,
+        "y": 15
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "nada",
+    "es": "El pato nada en el estanque. Cruza por las piedras que deja atrás.",
+    "hint": "Busca las huellas del pato.",
+    "actions": [
+      {
+        "k": "duck",
+        "op": "walk",
+        "x": 17,
+        "y": 15
+      },
+      {
+        "k": "stone",
+        "op": "land",
+        "x": 24,
+        "y": 19
+      },
+      {
+        "k": "rock",
+        "op": "land",
+        "x": 36,
+        "y": 19
+      },
+      {
+        "k": "stone",
+        "op": "land",
+        "x": 42,
+        "y": 23
+      }
+    ],
+    "wrong": [
+      "fish"
+    ]
+  },
+  {
+    "word": "vive",
+    "es": "¿Dónde vive la paloma? Sube al palomar y haz rebotar la estrella.",
+    "hint": "En la cueva vive el murciélago.",
+    "actions": [
+      {
+        "k": "dove",
+        "op": "walk",
+        "x": 26,
+        "y": 23
+      },
+      {
+        "k": "house",
+        "op": "open",
+        "x": 19,
+        "y": 27
+      },
+      {
+        "k": "star",
+        "op": "bounce",
+        "x": 7,
+        "y": 31
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "están",
+    "es": "Los niños están arriba. Sube por la cuerda o por el lado de las rocas y reúnete con ellos.",
+    "hint": "Búscalos en el rellano alto.",
+    "actions": [
+      {
+        "k": "chain",
+        "op": "fork",
+        "x": 10,
+        "y": 0
+      },
+      {
+        "k": "child",
+        "op": "walk",
+        "x": 25,
+        "y": 12
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "chico",
+    "es": "El chico salta dos veces. Imita sus saltos y salúdalo.",
+    "hint": "El hombre del bastón es el abuelo.",
+    "actions": [
+      {
+        "k": "child",
+        "op": "echo",
+        "x": 19,
+        "y": 16
+      },
+      {
+        "k": "wave",
+        "op": "bow",
+        "x": 7,
+        "y": 16
+      }
+    ],
+    "wrong": [
+      "neighbor"
+    ]
+  },
+  {
+    "word": "duermo",
+    "es": "Duermo bajo el pino hasta que se pone el sol. Descansa sin moverte.",
+    "hint": "La roca no da sombra.",
+    "actions": [
+      {
+        "k": "pine",
+        "op": "wait",
+        "x": 15,
+        "y": 20
+      },
+      {
+        "k": "sunset",
+        "op": "walk",
+        "x": 23,
+        "y": 24
+      }
+    ],
+    "wrong": [
+      "rock"
+    ]
+  },
+  {
+    "word": "pequeña",
+    "es": "Elige la semilla pequeña para pasar por debajo de la rama.",
+    "hint": "La manzana es demasiado grande.",
+    "actions": [
+      {
+        "k": "seed",
+        "op": "tiny",
+        "x": 28,
+        "y": 24
+      },
+      {
+        "k": "branch",
+        "op": "crawl",
+        "x": 37,
+        "y": 24
+      },
+      {
+        "k": "flower",
+        "op": "land",
+        "x": 43,
+        "y": 28
+      }
+    ],
+    "wrong": [
+      "apple"
+    ]
+  },
+  {
+    "word": "gente",
+    "es": "La gente sostiene un botón. Espera su señal y corre al segundo.",
+    "hint": "Vuelve a intentarlo cuando se reúnan.",
+    "actions": [
+      {
+        "k": "child",
+        "op": "wait",
+        "x": 28,
+        "y": 28
+      },
+      {
+        "k": "pad",
+        "op": "dash",
+        "x": 13,
+        "y": 32
+      },
+      {
+        "k": "bell",
+        "op": "use",
+        "x": 5,
+        "y": 32
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "cerca",
+    "es": "Sube por la cuerda que está cerca de la entrada y toca el farol.",
+    "hint": "La otra está lejos de la puerta.",
+    "actions": [
+      {
+        "k": "chain",
+        "op": "climb",
+        "x": 11,
+        "y": 4
+      },
+      {
+        "k": "lamp",
+        "op": "use",
+        "x": 20,
+        "y": 8
+      }
+    ],
+    "wrong": [
+      "chain"
+    ]
+  },
+  {
+    "word": "escoge",
+    "es": "Escoge la carta y pásasela al ave cuando se abra la ventana.",
+    "hint": "El ave solo acepta cartas.",
+    "actions": [
+      {
+        "k": "mail",
+        "op": "take",
+        "x": 12,
+        "y": 12
+      },
+      {
+        "k": "dove",
+        "op": "bird",
+        "x": 17,
+        "y": 16
+      }
+    ],
+    "wrong": [
+      "book"
+    ]
+  },
+  {
+    "word": "dormir",
+    "es": "Deja dormir al guardia. Cuando veas verde, pasa ante su cama.",
+    "hint": "Espera la luz verde para cruzar.",
+    "actions": [
+      {
+        "k": "bed",
+        "op": "traffic",
+        "x": 14,
+        "y": 20
+      },
+      {
+        "k": "guard",
+        "op": "traffic",
+        "x": 6,
+        "y": 24
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "techo",
+    "es": "Levanta la escalera hasta el techo y pisa la bandera del tejado.",
+    "hint": "Usa la palanca junto a la escalera.",
+    "actions": [
+      {
+        "k": "lever",
+        "op": "climb",
+        "x": 10,
+        "y": 24
+      },
+      {
+        "k": "flag",
+        "op": "land",
+        "x": 21,
+        "y": 28
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "alfombra",
+    "es": "Enrolla la alfombra y lánzala desde la línea dorada al carro.",
+    "hint": "Acércate a la franja amarilla.",
+    "actions": [
+      {
+        "k": "linen",
+        "op": "take",
+        "x": 20,
+        "y": 32
+      },
+      {
+        "k": "wagon",
+        "op": "toss",
+        "x": 10,
+        "y": 36
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "beber",
+    "es": "Antes de romper la caja, busca zumo para beber. Cae sobre la tapa.",
+    "hint": "El aceite no se bebe.",
+    "actions": [
+      {
+        "k": "juice",
+        "op": "power",
+        "x": 6,
+        "y": 4
+      },
+      {
+        "k": "crate",
+        "op": "smash",
+        "x": 19,
+        "y": 4
+      }
+    ],
+    "wrong": [
+      "oil"
+    ]
+  },
+  {
+    "word": "mío",
+    "es": "Ese vagón es mío. Súbete al rojo y salta las dos barreras.",
+    "hint": "Toca para saltar justo antes de cada barrera.",
+    "actions": [
+      {
+        "k": "wagon",
+        "op": "railRun",
+        "x": 25,
+        "y": 8
+      },
+      {
+        "k": "sign",
+        "op": "walk",
+        "x": 75,
+        "y": 12
+      }
+    ],
+    "wrong": [
+      "car"
+    ]
+  },
+  {
+    "word": "saltar",
+    "es": "Usa el resorte para saltar sobre el arroyo y aterriza en el puente.",
+    "hint": "Cae encima del resorte.",
+    "actions": [
+      {
+        "k": "spring",
+        "op": "bounce",
+        "x": 57,
+        "y": 12
+      },
+      {
+        "k": "bridge",
+        "op": "land",
+        "x": 45,
+        "y": 16
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "pueblo",
+    "es": "Baja la campana del pueblo. Entra en la capilla y salta sobre la estrella.",
+    "hint": "La posada no tiene campanario.",
+    "actions": [
+      {
+        "k": "bell",
+        "op": "pull",
+        "x": 36,
+        "y": 20
+      },
+      {
+        "k": "chapel",
+        "op": "open",
+        "x": 24,
+        "y": 20
+      },
+      {
+        "k": "star",
+        "op": "bounce",
+        "x": 11,
+        "y": 24
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "llorar",
+    "es": "Los niños empiezan a llorar. Lanza una estrella a cada globo para liberarlos.",
+    "hint": "Busca las dos marcas de rescate.",
+    "actions": [
+      {
+        "k": "star",
+        "op": "rescue",
+        "x": 20,
+        "y": 28
+      },
+      {
+        "k": "star",
+        "op": "rescue",
+        "x": 34,
+        "y": 32
+      },
+      {
+        "k": "child",
+        "op": "walk",
+        "x": 51,
+        "y": 32
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "abajo",
+    "es": "Mira abajo desde la roca. Sigue las piedras hasta el cauce inferior.",
+    "hint": "El refugio está en la dirección contraria.",
+    "actions": [
+      {
+        "k": "rock",
+        "op": "land",
+        "x": 9,
+        "y": 4
+      },
+      {
+        "k": "stone",
+        "op": "land",
+        "x": 17,
+        "y": 0
+      },
+      {
+        "k": "stone",
+        "op": "walk",
+        "x": 21,
+        "y": 4
+      },
+      {
+        "k": "bridge",
+        "op": "land",
+        "x": 31,
+        "y": 8
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "carro",
+    "es": "Llama al carro con la campana. Pasa del primer ascensor al segundo cuando coincidan.",
+    "hint": "Baja un peldaño para volver a subir.",
+    "actions": [
+      {
+        "k": "bell",
+        "op": "use",
+        "x": 41,
+        "y": 12
+      },
+      {
+        "k": "lift",
+        "op": "transfer",
+        "x": 53,
+        "y": 16
+      },
+      {
+        "k": "house",
+        "op": "land",
+        "x": 31,
+        "y": 20
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "van",
+    "es": "¿Adónde van los viajeros? Sube por su cuerda y busca el camino del oeste.",
+    "hint": "Sigue las pisadas hacia la izquierda.",
+    "actions": [
+      {
+        "k": "neighbor",
+        "op": "walk",
+        "x": 22,
+        "y": 24
+      },
+      {
+        "k": "chain",
+        "op": "climb",
+        "x": 12,
+        "y": 24
+      },
+      {
+        "k": "west",
+        "op": "land",
+        "x": 6,
+        "y": 28
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "volar",
+    "es": "Extiende la capa para volar sobre el embalse. Aterriza en el refugio.",
+    "hint": "Busca la capa en el borde alto.",
+    "actions": [
+      {
+        "k": "feather",
+        "op": "soar",
+        "x": 22,
+        "y": 32
+      },
+      {
+        "k": "house",
+        "op": "open",
+        "x": 56,
+        "y": 28
+      }
+    ],
+    "wrong": []
+  }
+]

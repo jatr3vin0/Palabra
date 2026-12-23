@@ -1,0 +1,614 @@
+[
+  {
+    "word": "curar",
+    "es": "Para curar al vecino abre la ventana y mantén la venda en su brazo.",
+    "hint": "Acércate al viajero herido.",
+    "actions": [
+      {
+        "k": "window",
+        "op": "shutter",
+        "x": 9,
+        "y": 0
+      },
+      {
+        "k": "bandage",
+        "op": "take",
+        "x": 17,
+        "y": 4
+      },
+      {
+        "k": "injured",
+        "op": "pull",
+        "x": 24,
+        "y": 4
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "fuerte",
+    "es": "Hazte fuerte con la manzana y derriba la pared del balcón.",
+    "hint": "La semilla te encoge.",
+    "actions": [
+      {
+        "k": "apple",
+        "op": "giant",
+        "x": 36,
+        "y": 4
+      },
+      {
+        "k": "cracked",
+        "op": "crush",
+        "x": 55,
+        "y": 6
+      }
+    ],
+    "wrong": [
+      "seed"
+    ]
+  },
+  {
+    "word": "el abrigo",
+    "es": "Busca el abrigo de invierno antes de pasar por el arco del viento.",
+    "hint": "Elige la prenda más gruesa.",
+    "actions": [
+      {
+        "k": "coat",
+        "op": "protect",
+        "x": 68,
+        "y": 3
+      },
+      {
+        "k": "gust",
+        "op": "guard",
+        "x": 88,
+        "y": 3
+      }
+    ],
+    "wrong": [
+      "shirt"
+    ]
+  },
+  {
+    "word": "tener hambre",
+    "es": "Si vuelves a tener hambre, come el pan y rompe las cajas de fruta.",
+    "hint": "El cántaro está vacío.",
+    "actions": [
+      {
+        "k": "bread",
+        "op": "power",
+        "x": 96,
+        "y": 0
+      },
+      {
+        "k": "crate",
+        "op": "smash",
+        "x": 116,
+        "y": 4
+      }
+    ],
+    "wrong": [
+      "jug"
+    ]
+  },
+  {
+    "word": "muchas veces",
+    "es": "Toca la campana muchas veces y descansa a la sombra hasta el atardecer.",
+    "hint": "Toca las tres campanas en orden.",
+    "actions": [
+      {
+        "k": "bell",
+        "op": "use",
+        "x": 122,
+        "y": 4
+      },
+      {
+        "k": "bell",
+        "op": "use",
+        "x": 129,
+        "y": 4
+      },
+      {
+        "k": "bell",
+        "op": "use",
+        "x": 137,
+        "y": 4
+      },
+      {
+        "k": "pine",
+        "op": "wait",
+        "x": 145,
+        "y": 4
+      },
+      {
+        "k": "sunset",
+        "op": "walk",
+        "x": 151,
+        "y": 0
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "la carne",
+    "es": "Come la carne asada y rompe el cajón del carnicero.",
+    "hint": "El pescado está crudo.",
+    "actions": [
+      {
+        "k": "meat",
+        "op": "power",
+        "x": 8,
+        "y": 3
+      },
+      {
+        "k": "crate",
+        "op": "smash",
+        "x": 24,
+        "y": 3
+      }
+    ],
+    "wrong": [
+      "fish"
+    ]
+  },
+  {
+    "word": "decidir",
+    "es": "Debes decidir quién lleva la nota. Salta al toldo y dásela al ave blanca.",
+    "hint": "La abeja no lleva cartas.",
+    "actions": [
+      {
+        "k": "mail",
+        "op": "take",
+        "x": 31,
+        "y": 6
+      },
+      {
+        "k": "dove",
+        "op": "bird",
+        "x": 43,
+        "y": 6
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "sabio",
+    "es": "El sabio espera a oscuras. Lleva la luciérnaga hasta su lámpara.",
+    "hint": "Busca el insecto que brilla.",
+    "actions": [
+      {
+        "k": "firefly",
+        "op": "take",
+        "x": 56,
+        "y": 3
+      },
+      {
+        "k": "darkLamp",
+        "op": "light",
+        "x": 72,
+        "y": 6
+      },
+      {
+        "k": "neighbor",
+        "op": "bow",
+        "x": 82,
+        "y": 6
+      }
+    ],
+    "wrong": [
+      "bee"
+    ]
+  },
+  {
+    "word": "tener razón",
+    "es": "Para demostrar que puedes tener razón, toma la prueba del libro y séllala.",
+    "hint": "Busca el papel dentro del libro.",
+    "actions": [
+      {
+        "k": "book",
+        "op": "use",
+        "x": 92,
+        "y": 6
+      },
+      {
+        "k": "paper",
+        "op": "take",
+        "x": 103,
+        "y": 3
+      },
+      {
+        "k": "stamp",
+        "op": "stamp",
+        "x": 114,
+        "y": 3
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "el banquete",
+    "es": "Prepara el banquete. Come una ración y rompe la caja de platos.",
+    "hint": "La mesa necesita platos.",
+    "actions": [
+      {
+        "k": "meal",
+        "op": "power",
+        "x": 121,
+        "y": 3
+      },
+      {
+        "k": "crate",
+        "op": "smash",
+        "x": 130,
+        "y": 6
+      },
+      {
+        "k": "plate",
+        "op": "take",
+        "x": 138,
+        "y": 6
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "respirar",
+    "es": "Sube al balcón para respirar aire fresco y toca la campana de la ventana.",
+    "hint": "Busca la corriente ascendente.",
+    "actions": [
+      {
+        "k": "gust",
+        "op": "float",
+        "x": 11,
+        "y": 3
+      },
+      {
+        "k": "bell",
+        "op": "shutter",
+        "x": 19,
+        "y": 6
+      },
+      {
+        "k": "door",
+        "op": "open",
+        "x": 27,
+        "y": 6
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "dar gracias",
+    "es": "Para dar gracias regala el jarrón y salta dos veces junto al vecino.",
+    "hint": "Busca el jarrón alto.",
+    "actions": [
+      {
+        "k": "vase",
+        "op": "take",
+        "x": 33,
+        "y": 6
+      },
+      {
+        "k": "balcony",
+        "op": "balance",
+        "x": 41,
+        "y": 6
+      },
+      {
+        "k": "neighbor",
+        "op": "echo",
+        "x": 54,
+        "y": 6
+      }
+    ],
+    "wrong": [
+      "pot"
+    ]
+  },
+  {
+    "word": "pagar",
+    "es": "Usa el imán para pagar cinco monedas al dueño del carro.",
+    "hint": "Recoge las monedas antes de comprar.",
+    "actions": [
+      {
+        "k": "magnet",
+        "op": "take",
+        "x": 62,
+        "y": 3
+      },
+      {
+        "k": "coin",
+        "op": "harvest",
+        "x": 71,
+        "y": 3
+      },
+      {
+        "k": "shop",
+        "op": "pay",
+        "x": 83,
+        "y": 6
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "el dinero",
+    "es": "Guarda el dinero en la bolsa y viaja en el carro. Salta las dos barreras.",
+    "hint": "Sube junto a las monedas.",
+    "actions": [
+      {
+        "k": "bag",
+        "op": "take",
+        "x": 89,
+        "y": 0
+      },
+      {
+        "k": "wagon",
+        "op": "railRun",
+        "x": 96,
+        "y": 0
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "delicioso",
+    "es": "Prueba el delicioso pan de miel y abre la caja de postres de un salto.",
+    "hint": "El frasco de sal no es dulce.",
+    "actions": [
+      {
+        "k": "honey",
+        "op": "power",
+        "x": 139,
+        "y": 4
+      },
+      {
+        "k": "crate",
+        "op": "smash",
+        "x": 155,
+        "y": 4
+      }
+    ],
+    "wrong": [
+      "salt"
+    ]
+  },
+  {
+    "word": "la túnica",
+    "es": "Ponte la túnica blanca y cruza el chorro de la fuente.",
+    "hint": "No te pongas el pantalón.",
+    "actions": [
+      {
+        "k": "robe",
+        "op": "protect",
+        "x": 8,
+        "y": 0
+      },
+      {
+        "k": "water",
+        "op": "guard",
+        "x": 21,
+        "y": 0
+      }
+    ],
+    "wrong": [
+      "pants"
+    ]
+  },
+  {
+    "word": "el presente",
+    "es": "Entrega el presente. Detente en rojo y cruza al encenderse el verde.",
+    "hint": "El paquete tiene lazo.",
+    "actions": [
+      {
+        "k": "gift",
+        "op": "take",
+        "x": 32,
+        "y": 4
+      },
+      {
+        "k": "signal",
+        "op": "traffic",
+        "x": 43,
+        "y": 6
+      },
+      {
+        "k": "mother",
+        "op": "serve",
+        "x": 56,
+        "y": 6
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "la tristeza",
+    "es": "Alivia la tristeza de la niña. Lleva flores al hospital y salúdala.",
+    "hint": "No lleves espinas.",
+    "actions": [
+      {
+        "k": "flower",
+        "op": "take",
+        "x": 62,
+        "y": 3
+      },
+      {
+        "k": "hospital",
+        "op": "serve",
+        "x": 85,
+        "y": 4
+      },
+      {
+        "k": "child",
+        "op": "bow",
+        "x": 92,
+        "y": 4
+      }
+    ],
+    "wrong": [
+      "thorn"
+    ]
+  },
+  {
+    "word": "la paciencia",
+    "es": "Practica la paciencia. Descansa bajo la palmera hasta el último rayo de sol.",
+    "hint": "Espera sin moverte.",
+    "actions": [
+      {
+        "k": "palm",
+        "op": "wait",
+        "x": 101,
+        "y": 4
+      },
+      {
+        "k": "sunset",
+        "op": "walk",
+        "x": 115,
+        "y": 3
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "dulce",
+    "es": "Come el dulce de miel y rompe la caja de caramelos.",
+    "hint": "El limón es ácido.",
+    "actions": [
+      {
+        "k": "candy",
+        "op": "power",
+        "x": 124,
+        "y": 3
+      },
+      {
+        "k": "crate",
+        "op": "smash",
+        "x": 139,
+        "y": 3
+      }
+    ],
+    "wrong": [
+      "lemon"
+    ]
+  },
+  {
+    "word": "confiar",
+    "es": "El viajero vuelve a confiar en ti. Mantén Acción para curarlo y dale la mano.",
+    "hint": "Busca al hombre con la venda.",
+    "actions": [
+      {
+        "k": "injured",
+        "op": "pull",
+        "x": 11,
+        "y": 3
+      },
+      {
+        "k": "wave",
+        "op": "bow",
+        "x": 19,
+        "y": 6
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "alegrarse",
+    "es": "Para alegrarse todos, comparte el pan con Mnasón y su vecina.",
+    "hint": "El pan está en el horno.",
+    "actions": [
+      {
+        "k": "bread",
+        "op": "take",
+        "x": 29,
+        "y": 6
+      },
+      {
+        "k": "neighbor",
+        "op": "serve",
+        "x": 42,
+        "y": 6
+      },
+      {
+        "k": "mother",
+        "op": "serve",
+        "x": 53,
+        "y": 6
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "probablemente",
+    "es": "Probablemente la carta sea para el dueño. Dásela al pájaro que pasa.",
+    "hint": "Espera al ave sobre el tejado.",
+    "actions": [
+      {
+        "k": "mail",
+        "op": "take",
+        "x": 61,
+        "y": 3
+      },
+      {
+        "k": "dove",
+        "op": "bird",
+        "x": 75,
+        "y": 3
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "por eso",
+    "es": "La casa está oscura. Por eso debes guiar la luciérnaga hasta la entrada.",
+    "hint": "La mariposa no brilla.",
+    "actions": [
+      {
+        "k": "firefly",
+        "op": "take",
+        "x": 85,
+        "y": 6
+      },
+      {
+        "k": "darkLamp",
+        "op": "light",
+        "x": 104,
+        "y": 6
+      }
+    ],
+    "wrong": [
+      "butterfly"
+    ]
+  },
+  {
+    "word": "la verdad",
+    "es": "Encuentra la verdad en el libro, sella el mensaje y entrégalo en casa de Mnasón.",
+    "hint": "Usa el sello de la puerta.",
+    "actions": [
+      {
+        "k": "book",
+        "op": "use",
+        "x": 112,
+        "y": 3
+      },
+      {
+        "k": "paper",
+        "op": "take",
+        "x": 120,
+        "y": 3
+      },
+      {
+        "k": "stamp",
+        "op": "stamp",
+        "x": 128,
+        "y": 3
+      },
+      {
+        "k": "house",
+        "op": "serve",
+        "x": 137,
+        "y": 3
+      }
+    ],
+    "wrong": []
+  }
+]

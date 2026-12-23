@@ -1,0 +1,10 @@
+P|The faster current now carries a coin over the rock hazard with visible lane signs.
+P|Added a circular eddy and extended reversed controls after overstaying.
+P|Dropping returned the square key to spawn. It now remains at valid island drop sites.
+C|The three gate shapes accept only their matching carried key.
+P|Added distinct water colors, hondo and a narrow dangerous shallow lane.
+P|Releasing the ferry could be canceled by forward input. The current now pulls back harder.
+P|The island now visibly shrinks with elapsed time and stops refilling stamina.
+P|The rescued swimmer kept slowing the raft after delivery. The dock now removes the burden and awards the life.
+P|Both branches previously took one frame. The calm route now takes longer and costs stamina while the rapids offer gold.
+P|Added rising chamber water to the ordered three-stage lock.

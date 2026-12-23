@@ -1,0 +1,10 @@
+P|The key accelerated patrols but closed doors invisibly. Added staged shutters and a slam with a release prompt.
+P|Cones pursued the key but gave no empty-hand warning. Added alto on entry.
+P|Fast footsteps drew patrols silently. Added the carpet, silencio and a creak.
+P|The fake key redirected the patrol without moving. It now flies toward the decoy position.
+P|The prisoner lacked a side key, return chute and timed directions. Added all three.
+P|Post rotation worked on a 45-second bell. Added before and after wording to the timer.
+C|The key reduces pace and disables the second jump until dropped.
+C|Fast pushing attracts patrols and slow pressure moves the wall quietly.
+C|Carrying the key shrinks lantern radius and reaching a sconce refills it.
+P|The escape discarded the key. It now stays visible during approaching guard and exit forks.

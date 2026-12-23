@@ -1,0 +1,565 @@
+[
+  {
+    "word": "paciente",
+    "prompt": "Sé paciente. Descansa bajo el pino hasta ver el último rayo de sol.",
+    "correction": "El tronco no da sombra.",
+    "actions": [
+      {
+        "art": "pine",
+        "move": "press",
+        "recovery": "paciente · Derecha →"
+      },
+      {
+        "art": "sunset",
+        "move": "touch",
+        "recovery": "paciente · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "log"
+    ]
+  },
+  {
+    "word": "jugar",
+    "prompt": "Vamos a jugar. Salta sobre el resorte y vuela sobre el agua hasta la pelota.",
+    "correction": "Usa el resorte azul.",
+    "actions": [
+      {
+        "art": "spring",
+        "move": "jump",
+        "recovery": "jugar · ← Izquierda"
+      },
+      {
+        "art": "pool",
+        "move": "touch",
+        "recovery": "jugar · ← Izquierda"
+      },
+      {
+        "art": "ball",
+        "move": "touch",
+        "recovery": "jugar · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "stump"
+    ]
+  },
+  {
+    "word": "salió",
+    "prompt": "El niño salió de casa. Entra por su puerta y salta a la estrella que dejó.",
+    "correction": "Busca la casa pequeña.",
+    "actions": [
+      {
+        "art": "house",
+        "move": "door",
+        "recovery": "salió · Derecha →"
+      },
+      {
+        "art": "star",
+        "move": "jump",
+        "recovery": "salió · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "castle"
+    ]
+  },
+  {
+    "word": "bajó",
+    "prompt": "La luz bajó al río. Salta de la piedra al islote bajo.",
+    "correction": "Empieza por la piedra iluminada.",
+    "actions": [
+      {
+        "art": "stone",
+        "move": "jump",
+        "recovery": "bajó · ← Izquierda"
+      },
+      {
+        "art": "island",
+        "move": "jump",
+        "recovery": "bajó · ← Izquierda"
+      },
+      {
+        "art": "lamp",
+        "move": "touch",
+        "recovery": "bajó · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "stump"
+    ]
+  },
+  {
+    "word": "escuchó",
+    "prompt": "¿Qué escuchó el guardia? Salta para tocar la campana sobre tu cabeza.",
+    "correction": "La señal no es el tambor.",
+    "actions": [
+      {
+        "art": "bell",
+        "move": "jump",
+        "recovery": "escuchó · Derecha →"
+      },
+      {
+        "art": "guard",
+        "move": "touch",
+        "recovery": "escuchó · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "drum"
+    ]
+  },
+  {
+    "word": "medicina",
+    "prompt": "Busca la medicina en el frasco y mantén Acción para curar a la niña.",
+    "correction": "El aceite no sirve de medicina.",
+    "actions": [
+      {
+        "art": "medicine",
+        "move": "press",
+        "recovery": "medicina · ← Izquierda"
+      },
+      {
+        "art": "injured",
+        "move": "heal",
+        "recovery": "medicina · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "oil"
+    ]
+  },
+  {
+    "word": "deporte",
+    "prompt": "Practica el deporte de salto largo. Usa el resorte para pasar la poza.",
+    "correction": "Empieza en el banderín.",
+    "actions": [
+      {
+        "art": "flag",
+        "move": "touch",
+        "recovery": "deporte · Derecha →"
+      },
+      {
+        "art": "spring",
+        "move": "jump",
+        "recovery": "deporte · ← Izquierda"
+      },
+      {
+        "art": "pool",
+        "move": "touch",
+        "recovery": "deporte · ← Izquierda"
+      }
+    ],
+    "alternatives": []
+  },
+  {
+    "word": "puerto",
+    "prompt": "Entra por la caseta del puerto y salta hacia la estrella del muelle.",
+    "correction": "La escuela queda lejos del agua.",
+    "actions": [
+      {
+        "art": "house",
+        "move": "door",
+        "recovery": "puerto · ← Izquierda"
+      },
+      {
+        "art": "dock",
+        "move": "touch",
+        "recovery": "puerto · ← Izquierda"
+      },
+      {
+        "art": "star",
+        "move": "jump",
+        "recovery": "puerto · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "school"
+    ]
+  },
+  {
+    "word": "isla",
+    "prompt": "Cruza por las piedras hasta la isla de la palmera.",
+    "correction": "No saltes al tronco.",
+    "actions": [
+      {
+        "art": "stone",
+        "move": "jump",
+        "recovery": "isla · Derecha →"
+      },
+      {
+        "art": "rock",
+        "move": "jump",
+        "recovery": "isla · Derecha →"
+      },
+      {
+        "art": "palm",
+        "move": "touch",
+        "recovery": "isla · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "log"
+    ]
+  },
+  {
+    "word": "llegar",
+    "prompt": "Para llegar al arco toma la ruta del oeste y sube la cuerda.",
+    "correction": "El este lleva al río.",
+    "actions": [
+      {
+        "art": "west",
+        "move": "touch",
+        "recovery": "llegar · ← Izquierda"
+      },
+      {
+        "art": "chain",
+        "move": "jump",
+        "recovery": "llegar · ← Izquierda"
+      },
+      {
+        "art": "arch",
+        "move": "touch",
+        "recovery": "llegar · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "east"
+    ]
+  },
+  {
+    "word": "ganó",
+    "prompt": "El guía ganó una luz. Recógela y cruza las espinas hasta el arco.",
+    "correction": "Elige la lámpara encendida.",
+    "actions": [
+      {
+        "art": "lamp",
+        "move": "press",
+        "recovery": "ganó · Derecha →"
+      },
+      {
+        "art": "thorn",
+        "move": "shield",
+        "recovery": "ganó · ← Izquierda"
+      },
+      {
+        "art": "arch",
+        "move": "press",
+        "recovery": "ganó · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "darkLamp"
+    ]
+  },
+  {
+    "word": "equipo",
+    "prompt": "Salva al equipo de rescate. Activa cada estrella para liberar un globo.",
+    "correction": "Busca los dos globos entre las rocas.",
+    "actions": [
+      {
+        "art": "balloon",
+        "move": "press",
+        "recovery": "equipo · ← Izquierda"
+      },
+      {
+        "art": "balloon",
+        "move": "press",
+        "recovery": "equipo · Derecha →"
+      }
+    ],
+    "alternatives": []
+  },
+  {
+    "word": "ejército",
+    "prompt": "Busca el escudo del ejército para resistir la ola.",
+    "correction": "No elijas el saco.",
+    "actions": [
+      {
+        "art": "shield",
+        "move": "press",
+        "recovery": "ejército · Derecha →"
+      },
+      {
+        "art": "water",
+        "move": "shield",
+        "recovery": "ejército · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "sack"
+    ]
+  },
+  {
+    "word": "pastor",
+    "prompt": "Salta como el pastor sobre las dos ovejas y alcanza la salida.",
+    "correction": "Imita al hombre del bastón.",
+    "actions": [
+      {
+        "art": "shepherd",
+        "move": "touch",
+        "recovery": "pastor · ← Izquierda"
+      },
+      {
+        "art": "sheep",
+        "move": "jump",
+        "recovery": "pastor · ← Izquierda"
+      },
+      {
+        "art": "sheep",
+        "move": "jump",
+        "recovery": "pastor · Derecha →"
+      }
+    ],
+    "alternatives": []
+  },
+  {
+    "word": "premio",
+    "prompt": "Tu premio está en el arco. Toma el imán, atrae cinco monedas y abre el desagüe.",
+    "correction": "La llave no atrae monedas.",
+    "actions": [
+      {
+        "art": "magnet",
+        "move": "press",
+        "recovery": "premio · Derecha →"
+      },
+      {
+        "art": "coin",
+        "move": "touch",
+        "recovery": "premio · ← Izquierda"
+      },
+      {
+        "art": "valve",
+        "move": "press",
+        "recovery": "premio · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "key"
+    ]
+  },
+  {
+    "word": "llamó",
+    "prompt": "El guardia llamó dos veces. Repite la señal saltando bajo ambas campanas.",
+    "correction": "Salta antes de pasar por debajo.",
+    "actions": [
+      {
+        "art": "bell",
+        "move": "jump",
+        "recovery": "llamó · ← Izquierda"
+      },
+      {
+        "art": "bell",
+        "move": "jump",
+        "recovery": "llamó · Derecha →"
+      }
+    ],
+    "alternatives": []
+  },
+  {
+    "word": "maestro",
+    "prompt": "El maestro sujeta el interruptor. Corre hasta la placa de la escuela.",
+    "correction": "Evita la del mercado.",
+    "actions": [
+      {
+        "art": "teacher",
+        "move": "press",
+        "recovery": "maestro · Derecha →"
+      },
+      {
+        "art": "school",
+        "move": "dash",
+        "recovery": "maestro · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "shop"
+    ]
+  },
+  {
+    "word": "a veces",
+    "prompt": "A veces sale vapor. Espera en el hueco y cruza solo con luz verde.",
+    "correction": "Mantén Acción junto a la señal roja.",
+    "actions": [
+      {
+        "art": "chair",
+        "move": "press",
+        "recovery": "a veces · ← Izquierda"
+      },
+      {
+        "art": "signal",
+        "move": "green",
+        "recovery": "a veces · ← Izquierda"
+      },
+      {
+        "art": "vent",
+        "move": "touch",
+        "recovery": "a veces · Derecha →"
+      }
+    ],
+    "alternatives": []
+  },
+  {
+    "word": "perderse",
+    "prompt": "Para no perderse hay que mirar el mapa y subir por la cuerda al norte.",
+    "correction": "El libro no muestra el camino.",
+    "actions": [
+      {
+        "art": "map",
+        "move": "press",
+        "recovery": "perderse · Derecha →"
+      },
+      {
+        "art": "north",
+        "move": "touch",
+        "recovery": "perderse · ← Izquierda"
+      },
+      {
+        "art": "chain",
+        "move": "jump",
+        "recovery": "perderse · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "book"
+    ]
+  },
+  {
+    "word": "carretera",
+    "prompt": "La carretera está rota. Salta por las losas hasta la señal de salida.",
+    "correction": "Busca el tramo de piedra.",
+    "actions": [
+      {
+        "art": "rock",
+        "move": "jump",
+        "recovery": "carretera · ← Izquierda"
+      },
+      {
+        "art": "stone",
+        "move": "jump",
+        "recovery": "carretera · ← Izquierda"
+      },
+      {
+        "art": "sign",
+        "move": "touch",
+        "recovery": "carretera · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "pool"
+    ]
+  },
+  {
+    "word": "rápido",
+    "prompt": "Corre rápido para escapar de la roca. Salta las cajas de la grieta.",
+    "correction": "Elige la salida junto a la luz.",
+    "actions": [
+      {
+        "art": "boulder",
+        "move": "touch",
+        "recovery": "rápido · Derecha →"
+      },
+      {
+        "art": "crate",
+        "move": "jump",
+        "recovery": "rápido · ← Izquierda"
+      },
+      {
+        "art": "lamp",
+        "move": "press",
+        "recovery": "rápido · ← Izquierda"
+      }
+    ],
+    "alternatives": []
+  },
+  {
+    "word": "la posada",
+    "prompt": "Busca la posada entre los faroles. Entra y salta hasta la estrella.",
+    "correction": "La capilla no es la posada.",
+    "actions": [
+      {
+        "art": "hotel",
+        "move": "door",
+        "recovery": "la posada · ← Izquierda"
+      },
+      {
+        "art": "star",
+        "move": "jump",
+        "recovery": "la posada · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "chapel"
+    ]
+  },
+  {
+    "word": "animal",
+    "prompt": "Llama al animal que rebuzna y rebota sobre su lomo hasta el farol.",
+    "correction": "El caballo relincha.",
+    "actions": [
+      {
+        "art": "whistle",
+        "move": "press",
+        "recovery": "animal · Derecha →"
+      },
+      {
+        "art": "donkey",
+        "move": "jump",
+        "recovery": "animal · Derecha →"
+      },
+      {
+        "art": "lamp",
+        "move": "touch",
+        "recovery": "animal · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "horse"
+    ]
+  },
+  {
+    "word": "la boca",
+    "prompt": "Enjuaga la boca del herido. Trae agua y mantén Acción junto a él.",
+    "correction": "Usa agua limpia de la fuente.",
+    "actions": [
+      {
+        "art": "fountain",
+        "move": "press",
+        "recovery": "la boca · ← Izquierda"
+      },
+      {
+        "art": "injured",
+        "move": "heal",
+        "recovery": "la boca · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "salt"
+    ]
+  },
+  {
+    "word": "doler",
+    "prompt": "El hambre puede doler. Reparte el pan entre los dos viajeros.",
+    "correction": "Busca el pan y no las piedras.",
+    "actions": [
+      {
+        "art": "bread",
+        "move": "press",
+        "recovery": "doler · Derecha →"
+      },
+      {
+        "art": "child",
+        "move": "deliver",
+        "recovery": "doler · ← Izquierda"
+      },
+      {
+        "art": "mother",
+        "move": "deliver",
+        "recovery": "doler · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "rock"
+    ]
+  }
+]

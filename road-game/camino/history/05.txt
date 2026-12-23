@@ -1,0 +1,10 @@
+C|Replayed both combat and platform forks with and without armor through the final duel.
+P|Made shell rotation visible. Verified that spinning against closed armor fails and the open window works.
+P|Added paired peligro and seguro crates and an explosion after the audible hiss.
+P|Made the pack retrievable after dropping it. Increased gate clearance needed while wearing it.
+P|Build the bridge in three visible sections. Tested the violin, note order and timer suspension.
+P|The collapsing shortcut now skips eleven units. Failure ends the attempt and returns to the fork.
+P|Replaced the stationary bug with a moving mole. Spin range follows contact and plugging stops spawns.
+P|Close the gate at expiry in regular play. Show prisa and apply the double rate and clock extension.
+P|Added a visible return pit and require crossing its far lip before jumping for the gem.
+P|The middle shout now misdirects the player. Watch the guard's feet for the actual attack side.

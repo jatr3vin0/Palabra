@@ -1,0 +1,304 @@
+{
+  "build": "61c4e78a05fa5c899d5b99c7a801a445558377ae11858f0f748011fb2533bd0a",
+  "demoHash": "f7112d60ce67078b4b46b678d3abaced2b74dc710fb487a2444d617f8988102e",
+  "game": 31,
+  "renderer": "Canvas fallback",
+  "touch": {
+    "passed": true,
+    "start": {
+      "active": true,
+      "bonus": false,
+      "n": 0,
+      "x": 2,
+      "y": 0,
+      "v": 0,
+      "t": 0.483333333333334,
+      "dir": 1,
+      "task": "el trabajo"
+    },
+    "movement": {
+      "active": true,
+      "bonus": false,
+      "n": 0,
+      "x": 2.317833333333334,
+      "y": 0,
+      "v": 0,
+      "t": 0.7916666666666663,
+      "dir": 1,
+      "task": "el trabajo"
+    },
+    "paused": "EL CAMINO　 /　 LA HUIDA\nPaused · Pausa\n★ 0/5 · +6 monedas por misión · 3 = escudo · 5 = +20\nPalabras +10 · 2 pts · 0/24\nSeguir · el trabajo\n\nMantén un lado para moverte y toca para saltar. Usa Acción para interactuar o bajar.\n\nBeginner\nOriginal pace\nHow to play\n\nMantén el lado izquierdo o derecho para moverte. Toca para saltar, incluso con otro dedo. Usa Acción para interactuar.\n\nEl rastrillo\n\nSin casco\nCasco 1\nCasco 2\nCasco 3\nCasco 4\nCasco 5\nCasco 6\nCasco 7\nCasco 8\nPistas 8 · Escudo 5 · Rescates 3 · Monedas ×2\nMapa · El Castillo y los Montes\nElegir entre los 40 caminos\nVolver al farolResume · Seguir",
+    "armor": {
+      "lives": 7,
+      "hints": 8,
+      "shield": 5,
+      "revive": 3,
+      "enemySlow": 0.7,
+      "coinBonus": 2
+    },
+    "speech": [
+      {
+        "text": "Empieza el trabajo. Empuja desde la izquierda",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Empieza el trabajo. Empuja desde la izquierda",
+        "language": "es-ES",
+        "volume": 1
+      }
+    ],
+    "input": [
+      {
+        "type": "pointerdown",
+        "id": 2,
+        "target": "fullMode"
+      },
+      {
+        "type": "pointerup",
+        "id": 2,
+        "target": "fullMode"
+      },
+      {
+        "type": "pointerdown",
+        "id": 3,
+        "target": "start"
+      },
+      {
+        "type": "pointerup",
+        "id": 3,
+        "target": "start"
+      },
+      {
+        "type": "pointerdown",
+        "id": 4,
+        "target": "skipHelp"
+      },
+      {
+        "type": "pointerup",
+        "id": 4,
+        "target": "skipHelp"
+      },
+      {
+        "type": "pointerdown",
+        "id": 5,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 5,
+        "target": ""
+      },
+      {
+        "type": "pointerdown",
+        "id": 6,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 6,
+        "target": ""
+      },
+      {
+        "type": "pointerdown",
+        "id": 7,
+        "target": "jumpKey"
+      },
+      {
+        "type": "pointerup",
+        "id": 7,
+        "target": "jumpKey"
+      },
+      {
+        "type": "pointerdown",
+        "id": 8,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 8,
+        "target": ""
+      }
+    ],
+    "errors": []
+  },
+  "playback": {
+    "passed": true,
+    "terminal": {
+      "done": true,
+      "lives": 13,
+      "words": 24,
+      "total": 24,
+      "coins": 347,
+      "settled": 347,
+      "reportLog": [
+        "781 · afirmar · Acierto",
+        "781 · afirmar · Escuchado",
+        "777 · hoja · Acierto",
+        "777 · hoja · Escuchado",
+        "773 · vencer · Acierto",
+        "773 · vencer · Escuchado",
+        "769 · soportar · Acierto",
+        "769 · soportar · Escuchado",
+        "765 · madera · Acierto",
+        "765 · madera · Escuchado",
+        "761 · romper · Acierto",
+        "761 · romper · Escuchado",
+        "757 · resolver · Acierto",
+        "757 · resolver · Escuchado",
+        "753 · habitación · Acierto",
+        "753 · habitación · Escuchado",
+        "749 · crecer · Acierto",
+        "749 · crecer · Escuchado",
+        "745 · el fruto · Acierto",
+        "745 · el fruto · Escuchado",
+        "741 · oír · Acierto",
+        "741 · oír · Escuchado",
+        "737 · la lluvia · Acierto",
+        "737 · la lluvia · Escuchado",
+        "729 · idioma · Acierto",
+        "729 · idioma · Escuchado",
+        "725 · la ofrenda · Acierto",
+        "725 · la ofrenda · Escuchado",
+        "701 · ayudar · Acierto",
+        "701 · ayudar · Escuchado",
+        "697 · el deber · Acierto",
+        "697 · el deber · Escuchado",
+        "693 · secreto · Acierto",
+        "693 · secreto · Escuchado",
+        "733 · el mar · Acierto",
+        "733 · el mar · Escuchado",
+        "721 · cantar · Acierto",
+        "721 · cantar · Escuchado",
+        "717 · palabra · Acierto",
+        "717 · palabra · Escuchado",
+        "713 · la iglesia · Acierto",
+        "713 · la iglesia · Escuchado",
+        "709 · lograr · Acierto",
+        "709 · lograr · Escuchado",
+        "705 · memoria · Acierto",
+        "705 · memoria · Escuchado",
+        "689 · el trabajo · Acierto",
+        "689 · el trabajo · Escuchado"
+      ],
+      "stageEntered": true,
+      "stageExited": true
+    },
+    "errors": [],
+    "correct": [
+      "afirmar",
+      "hoja",
+      "vencer",
+      "soportar",
+      "madera",
+      "romper",
+      "resolver",
+      "habitación",
+      "crecer",
+      "el fruto",
+      "oír",
+      "la lluvia",
+      "idioma",
+      "la ofrenda",
+      "ayudar",
+      "el deber",
+      "secreto",
+      "el mar",
+      "cantar",
+      "palabra",
+      "la iglesia",
+      "lograr",
+      "memoria",
+      "el trabajo"
+    ],
+    "heard": [
+      "afirmar",
+      "hoja",
+      "vencer",
+      "soportar",
+      "madera",
+      "romper",
+      "resolver",
+      "habitación",
+      "crecer",
+      "el fruto",
+      "oír",
+      "la lluvia",
+      "idioma",
+      "la ofrenda",
+      "ayudar",
+      "el deber",
+      "secreto",
+      "el mar",
+      "cantar",
+      "palabra",
+      "la iglesia",
+      "lograr",
+      "memoria",
+      "el trabajo"
+    ],
+    "speech": [
+      {
+        "text": "Derecha  · Sube · Empieza el trabajo. Empuja desde la izquierda",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "La llave verdadera abre la salida.",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Sube · Empieza el trabajo. Empuja desde la izquierda",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Para lograr salir gira la rueda · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Sube · Para cantar salta bajo la campana",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Baja · Tu deber es rescatar. Lanza la estrella · Acción, el deber",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · El idioma es español. Lee el libro",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Para oír salta bajo la campana",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Sube · Haz crecer la planta. Toma agua · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Para resolver el acertijo toma la carta · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Sube · Para soportar el peso toma la llave",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Baja · Haz brotar una hoja. Toma la semilla · Acción",
+        "language": "es-ES",
+        "volume": 1
+      }
+    ],
+    "runnerCorrection": "The original snapshot put the number of available coins in the vocabulary total field. The recorded word receipts were checked against the actual course vocabulary separately."
+  }
+}

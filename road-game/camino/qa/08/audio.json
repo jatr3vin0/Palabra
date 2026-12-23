@@ -1,0 +1,194 @@
+[
+  {
+    "target": "el cuadro",
+    "text": "Recoge el cuadro",
+    "lang": "es-ES",
+    "request": 1797560991016,
+    "start": 1797560991076,
+    "end": 1797560992743
+  },
+  {
+    "target": "me llamo",
+    "text": "Di «me llamo» al espejo",
+    "lang": "es-ES",
+    "request": 1797560993135,
+    "start": 1797560993195,
+    "end": 1797560995249
+  },
+  {
+    "target": "aeropuerto",
+    "text": "Entra en el aeropuerto",
+    "lang": "es-ES",
+    "request": 1797560995650,
+    "start": 1797560995714,
+    "end": 1797560997513
+  },
+  {
+    "target": "la hierba",
+    "text": "Arranca la hierba",
+    "lang": "es-ES",
+    "request": 1797560997925,
+    "start": 1797560998024,
+    "end": 1797560999506
+  },
+  {
+    "target": "el dulce",
+    "text": "Come el dulce",
+    "lang": "es-ES",
+    "request": 1797560999900,
+    "start": 1797560999994,
+    "end": 1797561001536
+  },
+  {
+    "target": "eres",
+    "text": "Mira quién eres",
+    "lang": "es-ES",
+    "request": 1797561001936,
+    "start": 1797561002057,
+    "end": 1797561003404
+  },
+  {
+    "target": "perdón",
+    "text": "Pide perdón",
+    "lang": "es-ES",
+    "request": 1797561003798,
+    "start": 1797561003880,
+    "end": 1797561005261
+  },
+  {
+    "target": "el sudor",
+    "text": "Seca el sudor con el paño",
+    "lang": "es-ES",
+    "request": 1797561005648,
+    "start": 1797561005725,
+    "end": 1797561008043
+  },
+  {
+    "target": "coche",
+    "text": "Llama al coche",
+    "lang": "es-ES",
+    "request": 1797561008454,
+    "start": 1797561008513,
+    "end": 1797561009920
+  },
+  {
+    "target": "la batalla",
+    "text": "Toma el escudo para la batalla",
+    "lang": "es-ES",
+    "request": 1797561010346,
+    "start": 1797561010433,
+    "end": 1797561012778
+  },
+  {
+    "target": "la fe",
+    "text": "Salta con la fe en el resorte",
+    "lang": "es-ES",
+    "request": 1797561013165,
+    "start": 1797561013236,
+    "end": 1797561015662
+  },
+  {
+    "target": "piso",
+    "text": "Lleva la piedra al otro piso",
+    "lang": "es-ES",
+    "request": 1797561016080,
+    "start": 1797561016136,
+    "end": 1797561018311
+  },
+  {
+    "target": "la bandera",
+    "text": "Rebota en la bandera",
+    "lang": "es-ES",
+    "request": 1797561018698,
+    "start": 1797561018786,
+    "end": 1797561020469
+  },
+  {
+    "target": "carta",
+    "text": "Recoge la carta",
+    "lang": "es-ES",
+    "request": 1797561020868,
+    "start": 1797561020915,
+    "end": 1797561022527
+  },
+  {
+    "target": "la esperanza",
+    "text": "Toma la luz de la esperanza",
+    "lang": "es-ES",
+    "request": 1797561022938,
+    "start": 1797561022998,
+    "end": 1797561025171
+  },
+  {
+    "target": "la manzana",
+    "text": "Come la manzana",
+    "lang": "es-ES",
+    "request": 1797561025566,
+    "start": 1797561025632,
+    "end": 1797561027108
+  },
+  {
+    "target": "café",
+    "text": "Toma el café",
+    "lang": "es-ES",
+    "request": 1797561027515,
+    "start": 1797561027580,
+    "end": 1797561028999
+  },
+  {
+    "target": "regalo",
+    "text": "Abre el regalo",
+    "lang": "es-ES",
+    "request": 1797561029414,
+    "start": 1797561029467,
+    "end": 1797561030853
+  },
+  {
+    "target": "hermana",
+    "text": "Busca a tu hermana",
+    "lang": "es-ES",
+    "request": 1797561031281,
+    "start": 1797561031340,
+    "end": 1797561032845
+  },
+  {
+    "target": "bueno",
+    "text": "Haz algo bueno. Toma la venda",
+    "lang": "es-ES",
+    "request": 1797561033282,
+    "start": 1797561033346,
+    "end": 1797561036043
+  },
+  {
+    "target": "tierra",
+    "text": "Toma la semilla para la tierra",
+    "lang": "es-ES",
+    "request": 1797561036453,
+    "start": 1797561036528,
+    "end": 1797561038744
+  },
+  {
+    "target": "principio",
+    "text": "Vuelve al principio",
+    "lang": "es-ES",
+    "request": 1797561039144,
+    "start": 1797561039198,
+    "end": 1797561040951
+  },
+  {
+    "target": "era",
+    "text": "Mira cómo era la sala",
+    "lang": "es-ES",
+    "request": 1797561041361,
+    "start": 1797561041408,
+    "end": 1797561043148
+  },
+  {
+    "target": "hombre",
+    "text": "Salta dos veces con el hombre",
+    "lang": "es-ES",
+    "request": 1797561043564,
+    "start": 1797561043628,
+    "end": 1797561045974
+  }
+]

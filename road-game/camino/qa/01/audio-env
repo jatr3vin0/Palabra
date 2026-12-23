@@ -1,0 +1,10 @@
+export BASE=/tmp/g1audio
+export USR=$BASE/pkgs/usr
+export LIB=$USR/lib/x86_64-linux-gnu
+export PATH=$USR/bin:$PATH LD_LIBRARY_PATH=$LIB:$LIB/pulseaudio:$USR/lib/pulseaudio
+export XDG_RUNTIME_DIR=$BASE/rt PULSE_SERVER=unix:$BASE/rt/sink-$$ SPEECHD_ADDRESS=unix_socket:$BASE/rt/speech-$$.sock ESPEAK_DATA_PATH=$LIB
+export SPEECHD_PLUGIN_DIR=$LIB/speech-dispatcher
+export PULSE_RUNTIME_PATH=$BASE/rt/pulse-$$
+export PULSE_STATE_PATH=$BASE/rt/state
+export PULSE_COOKIE=$BASE/rt/cookie
+export LD_LIBRARY_PATH=$LD_LIBRARY_PATH:$USR/lib/pulse-17.0+dfsg1/modules

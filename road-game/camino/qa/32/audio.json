@@ -1,0 +1,194 @@
+[
+  {
+    "target": "el empleo",
+    "text": "El empleo es mover la caja. Empuja por la izquierda",
+    "lang": "es-ES",
+    "request": 1797565724830,
+    "start": 1797565724892,
+    "end": 1797565729030
+  },
+  {
+    "target": "el siervo",
+    "text": "el siervo. Salta dos veces junto al siervo",
+    "lang": "es-ES",
+    "request": 1797565729426,
+    "start": 1797565729468,
+    "end": 1797565733296
+  },
+  {
+    "target": "la cosecha",
+    "text": "Para la cosecha toma la semilla",
+    "lang": "es-ES",
+    "request": 1797565733708,
+    "start": 1797565733761,
+    "end": 1797565736157
+  },
+  {
+    "target": "la reunión",
+    "text": "Para la reunión espera al pastor",
+    "lang": "es-ES",
+    "request": 1797565736561,
+    "start": 1797565736608,
+    "end": 1797565738946
+  },
+  {
+    "target": "la alabanza",
+    "text": "Canta la alabanza. Salta bajo la campana",
+    "lang": "es-ES",
+    "request": 1797565739361,
+    "start": 1797565739422,
+    "end": 1797565742906
+  },
+  {
+    "target": "la solución",
+    "text": "Busca la solución en la carta. Tómala",
+    "lang": "es-ES",
+    "request": 1797565743322,
+    "start": 1797565743390,
+    "end": 1797565746570
+  },
+  {
+    "target": "el vecino",
+    "text": "el vecino. Salta dos veces junto al vecino",
+    "lang": "es-ES",
+    "request": 1797565746971,
+    "start": 1797565747018,
+    "end": 1797565750758
+  },
+  {
+    "target": "la semilla",
+    "text": "Recoge la semilla",
+    "lang": "es-ES",
+    "request": 1797565751162,
+    "start": 1797565751213,
+    "end": 1797565752914
+  },
+  {
+    "target": "resistir",
+    "text": "Para resistir ponte el abrigo",
+    "lang": "es-ES",
+    "request": 1797565753310,
+    "start": 1797565753361,
+    "end": 1797565755614
+  },
+  {
+    "target": "la responsabilidad",
+    "text": "la responsabilidad. Tu responsabilidad es la ropa. Tómala",
+    "lang": "es-ES",
+    "request": 1797565756017,
+    "start": 1797565756058,
+    "end": 1797565761158
+  },
+  {
+    "target": "servir",
+    "text": "Para servir rescata con la estrella",
+    "lang": "es-ES",
+    "request": 1797565761571,
+    "start": 1797565761626,
+    "end": 1797565764314
+  },
+  {
+    "target": "el esfuerzo",
+    "text": "Haz el esfuerzo. Empuja desde la izquierda",
+    "lang": "es-ES",
+    "request": 1797565764718,
+    "start": 1797565764826,
+    "end": 1797565768546
+  },
+  {
+    "target": "el huésped",
+    "text": "el huésped. Espera al huésped",
+    "lang": "es-ES",
+    "request": 1797565768958,
+    "start": 1797565769024,
+    "end": 1797565771630
+  },
+  {
+    "target": "el culto",
+    "text": "el culto. Ve al culto en la capilla",
+    "lang": "es-ES",
+    "request": 1797565772050,
+    "start": 1797565772112,
+    "end": 1797565775320
+  },
+  {
+    "target": "el prójimo",
+    "text": "el prójimo. Ayuda al prójimo. Toma medicina",
+    "lang": "es-ES",
+    "request": 1797565775706,
+    "start": 1797565775770,
+    "end": 1797565779961
+  },
+  {
+    "target": "el cielo",
+    "text": "el cielo. Sube al cielo con el viento",
+    "lang": "es-ES",
+    "request": 1797565780390,
+    "start": 1797565780452,
+    "end": 1797565783642
+  },
+  {
+    "target": "el trueno",
+    "text": "Imita el trueno. Salta bajo la campana",
+    "lang": "es-ES",
+    "request": 1797565784041,
+    "start": 1797565784084,
+    "end": 1797565787423
+  },
+  {
+    "target": "florecer",
+    "text": "Para florecer toma la semilla",
+    "lang": "es-ES",
+    "request": 1797565787845,
+    "start": 1797565787938,
+    "end": 1797565790261
+  },
+  {
+    "target": "intentar",
+    "text": "Vuelve a intentar el salto. Pisa el resorte",
+    "lang": "es-ES",
+    "request": 1797565790673,
+    "start": 1797565790840,
+    "end": 1797565794593
+  },
+  {
+    "target": "perder",
+    "text": "Para no perder al rebaño huye del león",
+    "lang": "es-ES",
+    "request": 1797565794994,
+    "start": 1797565795033,
+    "end": 1797565798006
+  },
+  {
+    "target": "la lucha",
+    "text": "La lucha contra el frío. Toma el manto",
+    "lang": "es-ES",
+    "request": 1797565798410,
+    "start": 1797565798481,
+    "end": 1797565801751
+  },
+  {
+    "target": "el argumento",
+    "text": "Busca el argumento. Toma la luciérnaga",
+    "lang": "es-ES",
+    "request": 1797565802139,
+    "start": 1797565802232,
+    "end": 1797565805527
+  },
+  {
+    "target": "la causa",
+    "text": "Lee la causa. Toma la hoja",
+    "lang": "es-ES",
+    "request": 1797565805929,
+    "start": 1797565805980,
+    "end": 1797565808510
+  },
+  {
+    "target": "negar",
+    "text": "No puedes negar ayuda. Toma la carta",
+    "lang": "es-ES",
+    "request": 1797565808919,
+    "start": 1797565808969,
+    "end": 1797565812420
+  }
+]

@@ -1,0 +1,202 @@
+[
+  {
+    "target": "avión",
+    "text": "Llama al avión",
+    "lang": "es-ES",
+    "request": 1797560441426,
+    "start": 1797560441524,
+    "end": 1797560442868
+  },
+  {
+    "target": "la cadena",
+    "text": "Toma el eslabón de la cadena",
+    "lang": "es-ES",
+    "request": 1797560443273,
+    "start": 1797560443366,
+    "end": 1797560445505
+  },
+  {
+    "target": "la escoba",
+    "text": "Toma la escoba",
+    "lang": "es-ES",
+    "request": 1797560445906,
+    "start": 1797560445997,
+    "end": 1797560447369
+  },
+  {
+    "target": "la fuente",
+    "text": "Llena el cubo en la fuente",
+    "lang": "es-ES",
+    "request": 1797560447773,
+    "start": 1797560447886,
+    "end": 1797560449896
+  },
+  {
+    "target": "hotel",
+    "text": "Entra al hotel",
+    "lang": "es-ES",
+    "request": 1797560450292,
+    "start": 1797560450375,
+    "end": 1797560451678
+  },
+  {
+    "target": "usted",
+    "text": "Saluda de usted",
+    "lang": "es-ES",
+    "request": 1797560452069,
+    "start": 1797560452167,
+    "end": 1797560453731
+  },
+  {
+    "target": "la celda",
+    "text": "Toma la llave de la celda",
+    "lang": "es-ES",
+    "request": 1797560454127,
+    "start": 1797560454191,
+    "end": 1797560456246
+  },
+  {
+    "target": "fiesta",
+    "text": "Sube a la fiesta por la cadena",
+    "lang": "es-ES",
+    "request": 1797560456638,
+    "start": 1797560456738,
+    "end": 1797560459036
+  },
+  {
+    "target": "el casco",
+    "text": "Ponte el casco",
+    "lang": "es-ES",
+    "request": 1797560459449,
+    "start": 1797560459498,
+    "end": 1797560460980
+  },
+  {
+    "target": "la biblioteca",
+    "text": "Entra en la biblioteca",
+    "lang": "es-ES",
+    "request": 1797560461414,
+    "start": 1797560461482,
+    "end": 1797560463325
+  },
+  {
+    "target": "baño",
+    "text": "Abre el grifo del baño",
+    "lang": "es-ES",
+    "request": 1797560463736,
+    "start": 1797560463792,
+    "end": 1797560465711
+  },
+  {
+    "target": "el murciélago",
+    "text": "Cierra la cortina para el murciélago",
+    "lang": "es-ES",
+    "request": 1797560466122,
+    "start": 1797560466190,
+    "end": 1797560468989
+  },
+  {
+    "target": "el anillo",
+    "text": "Busca el anillo con el taburete",
+    "lang": "es-ES",
+    "request": 1797560469387,
+    "start": 1797560469440,
+    "end": 1797560471768
+  },
+  {
+    "target": "correo",
+    "text": "Recoge el correo",
+    "lang": "es-ES",
+    "request": 1797560472209,
+    "start": 1797560472305,
+    "end": 1797560473946
+  },
+  {
+    "target": "tarjeta",
+    "text": "Toma la tarjeta",
+    "lang": "es-ES",
+    "request": 1797560474348,
+    "start": 1797560474401,
+    "end": 1797560475919
+  },
+  {
+    "target": "la mariposa",
+    "text": "Salta hacia la mariposa",
+    "lang": "es-ES",
+    "request": 1797560476338,
+    "start": 1797560476419,
+    "end": 1797560478322
+  },
+  {
+    "target": "la zanahoria",
+    "text": "Arranca la zanahoria",
+    "lang": "es-ES",
+    "request": 1797560478732,
+    "start": 1797560478791,
+    "end": 1797560480461
+  },
+  {
+    "target": "lo siento",
+    "text": "Di lo siento",
+    "lang": "es-ES",
+    "request": 1797560480872,
+    "start": 1797560480923,
+    "end": 1797560482147
+  },
+  {
+    "target": "padre",
+    "text": "Lleva al niño con su padre",
+    "lang": "es-ES",
+    "request": 1797560482548,
+    "start": 1797560482627,
+    "end": 1797560484767
+  },
+  {
+    "target": "música",
+    "text": "Haz música sobre el violín",
+    "lang": "es-ES",
+    "request": 1797560485178,
+    "start": 1797560485248,
+    "end": 1797560487486
+  },
+  {
+    "target": "amor",
+    "text": "Comparte el pan con amor",
+    "lang": "es-ES",
+    "request": 1797560487894,
+    "start": 1797560487960,
+    "end": 1797560490018
+  },
+  {
+    "target": "día",
+    "text": "Elige el día",
+    "lang": "es-ES",
+    "request": 1797560490427,
+    "start": 1797560490487,
+    "end": 1797560491808
+  },
+  {
+    "target": "creó",
+    "text": "El artesano creó escalones",
+    "lang": "es-ES",
+    "request": 1797560492216,
+    "start": 1797560492275,
+    "end": 1797560494437
+  },
+  {
+    "target": "imagen",
+    "text": "Toma la imagen",
+    "lang": "es-ES",
+    "request": 1797560494874,
+    "start": 1797560494958,
+    "end": 1797560496375
+  },
+  {
+    "target": "mañana",
+    "text": "Descansa hasta la mañana",
+    "lang": "es-ES",
+    "request": 1797560496768,
+    "start": 1797560496832,
+    "end": 1797560498778
+  }
+]

@@ -1,0 +1,25 @@
+{
+  "game": 4,
+  "build": "8240c68c9271b0f5fdc447a5370865c89dcf946d9ceab23bc0574e4ced4bf080",
+  "errors": [],
+  "hit": {
+    "event": {
+      "lives": 2
+    },
+    "before": {
+      "lives": 3,
+      "shield": 0,
+      "deaths": 0,
+      "time": 3.4249999999999905,
+      "tip": "Toma el plato de sopa · Acción"
+    },
+    "after": {
+      "lives": 2,
+      "shield": 0,
+      "deaths": 1,
+      "time": 3.433333333333324,
+      "tip": "Toma el plato de sopa · Acción"
+    }
+  },
+  "passed": true
+}

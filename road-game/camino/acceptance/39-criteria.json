@@ -1,0 +1,12 @@
+{
+ "39.01": ["Identify rápido and lento by flow streaks and labels, then measure both actual lane speed effects using ordinary input.", "Take the fast lane for a coin and hazard and the slow lane for a safer approach."],
+ "39.02": ["Rest in the visible remolino and observe safe circling rather than downstream travel.", "Stay too long and verify Mareo temporarily reverses both steering inputs, then visibly wears off."],
+ "39.03": ["Compare empty and square-key raft draft and actual steering response.", "Drop the square key on a safe island, scout without it, return to its real dropped spot, and recover it."],
+ "39.04": ["Try the wrong shape against the first lock, verify the locked gate and read the requested word.", "Open the square, round and arrow gates with the matching physical cargo, one item at a time."],
+ "39.05": ["Identify pale shallows, rocks and deep colored water. Contact a rock while shallow, see the raft ground, then use real controls to free it.", "Traverse the safe deep channel and observe its faster motion."],
+ "39.06": ["Use Tira to pull the ferry against the flow and advance. Release it midway to verify actual backward travel.", "Resume pulling with browser touch involved and reach the other dock."],
+ "39.07": ["Arrive with stamina spent, rest on an island and measure restoration.", "Observe the rising-water warning and actual shrinking island, then verify the flooded space no longer restores stamina."],
+ "39.08": ["Rescue a swimmer from debris and compare defined steering response before and afterward.", "Bring the rescued passenger to the delivery dock and verify the actual one-life reward."],
+ "39.09": ["Choose Izquierda and Derecha in separate routes, verify the calm route is longer and the rapid one includes a real hazard.", "Collect treasure on the rapid route and verify it is absent on the calm route."],
+ "39.10": ["Attempt a wrong lock action to verify no step is credited.", "Operate Abre, Llena and Sube in order with actual chamber movement, cross the raised exit and verify progression and rewards."]
+}

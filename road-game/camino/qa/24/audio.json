@@ -1,0 +1,194 @@
+[
+  {
+    "target": "fiel",
+    "text": "Sigue al perro fiel",
+    "lang": "es-ES",
+    "request": 1797564127479,
+    "start": 1797564127567,
+    "end": 1797564129356
+  },
+  {
+    "target": "llegó",
+    "text": "Llegó la carta. Busca el buzón",
+    "lang": "es-ES",
+    "request": 1797564129765,
+    "start": 1797564129863,
+    "end": 1797564132820
+  },
+  {
+    "target": "ayer",
+    "text": "Hoy es martes. Pisa el día de ayer",
+    "lang": "es-ES",
+    "request": 1797564133226,
+    "start": 1797564133304,
+    "end": 1797564136443
+  },
+  {
+    "target": "habló",
+    "text": "Habló de la campana roja. Toca el rojo",
+    "lang": "es-ES",
+    "request": 1797564136844,
+    "start": 1797564136924,
+    "end": 1797564140512
+  },
+  {
+    "target": "cayó",
+    "text": "Cayó el premio. Salta a la piedra",
+    "lang": "es-ES",
+    "request": 1797564140910,
+    "start": 1797564141021,
+    "end": 1797564144272
+  },
+  {
+    "target": "por fin",
+    "text": "Por fin se abre. Cruza en verde",
+    "lang": "es-ES",
+    "request": 1797564144674,
+    "start": 1797564144724,
+    "end": 1797564147731
+  },
+  {
+    "target": "vas",
+    "text": "Vas a la derecha. Salta a la cadena",
+    "lang": "es-ES",
+    "request": 1797564148121,
+    "start": 1797564148181,
+    "end": 1797564151201
+  },
+  {
+    "target": "tarde",
+    "text": "Pasa la tarde bajo el toldo · Acción",
+    "lang": "es-ES",
+    "request": 1797564151587,
+    "start": 1797564151662,
+    "end": 1797564155442
+  },
+  {
+    "target": "gritó",
+    "text": "El niño gritó. Síguelo",
+    "lang": "es-ES",
+    "request": 1797564155841,
+    "start": 1797564155910,
+    "end": 1797564158302
+  },
+  {
+    "target": "respondió",
+    "text": "Respondió con una carta. Tómala · Acción",
+    "lang": "es-ES",
+    "request": 1797564158749,
+    "start": 1797564158811,
+    "end": 1797564163072
+  },
+  {
+    "target": "subió",
+    "text": "El carro subió. Activa el verde · Acción",
+    "lang": "es-ES",
+    "request": 1797564163506,
+    "start": 1797564163580,
+    "end": 1797564168062
+  },
+  {
+    "target": "valle",
+    "text": "Cruza el valle. Salta a la roca",
+    "lang": "es-ES",
+    "request": 1797564168478,
+    "start": 1797564168532,
+    "end": 1797564171519
+  },
+  {
+    "target": "lanza",
+    "text": "Lanza la pelota. Recógela · Acción",
+    "lang": "es-ES",
+    "request": 1797564171989,
+    "start": 1797564172132,
+    "end": 1797564176176
+  },
+  {
+    "target": "pescador",
+    "text": "Llama al pescador · Acción",
+    "lang": "es-ES",
+    "request": 1797564176613,
+    "start": 1797564176688,
+    "end": 1797564179760
+  },
+  {
+    "target": "nariz",
+    "text": "Recoge la venda para la nariz · Acción",
+    "lang": "es-ES",
+    "request": 1797564180153,
+    "start": 1797564180228,
+    "end": 1797564183921
+  },
+  {
+    "target": "viajar",
+    "text": "Para viajar toca la campana · Acción",
+    "lang": "es-ES",
+    "request": 1797564184325,
+    "start": 1797564184418,
+    "end": 1797564188117
+  },
+  {
+    "target": "la estación",
+    "text": "Entra en la estación",
+    "lang": "es-ES",
+    "request": 1797564188504,
+    "start": 1797564188559,
+    "end": 1797564190315
+  },
+  {
+    "target": "volver",
+    "text": "Para volver ve al oeste",
+    "lang": "es-ES",
+    "request": 1797564190703,
+    "start": 1797564190793,
+    "end": 1797564192678
+  },
+  {
+    "target": "el peligro",
+    "text": "Evita el peligro. Despierta al dragón",
+    "lang": "es-ES",
+    "request": 1797564193070,
+    "start": 1797564193134,
+    "end": 1797564196393
+  },
+  {
+    "target": "despacio",
+    "text": "Ve despacio. Descansa · Acción",
+    "lang": "es-ES",
+    "request": 1797564196785,
+    "start": 1797564196836,
+    "end": 1797564200610
+  },
+  {
+    "target": "descansar",
+    "text": "Para descansar elige la silla · Acción",
+    "lang": "es-ES",
+    "request": 1797564201007,
+    "start": 1797564201068,
+    "end": 1797564204884
+  },
+  {
+    "target": "el corazón",
+    "text": "Agua para el corazón · Acción",
+    "lang": "es-ES",
+    "request": 1797564205286,
+    "start": 1797564205338,
+    "end": 1797564208484
+  },
+  {
+    "target": "el ojo",
+    "text": "Pan para el hombre del parche en el ojo · Acción",
+    "lang": "es-ES",
+    "request": 1797564208884,
+    "start": 1797564209043,
+    "end": 1797564213134
+  },
+  {
+    "target": "la espalda",
+    "text": "Toma la cuerda de la espalda · Acción",
+    "lang": "es-ES",
+    "request": 1797564213555,
+    "start": 1797564213610,
+    "end": 1797564217275
+  }
+]

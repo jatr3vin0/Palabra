@@ -1,0 +1,564 @@
+[
+  {
+    "word": "la mentira",
+    "prompt": "Tacha la mentira y entrega la carta corregida a la paloma.",
+    "correction": "Usa la tiza y no el pincel.",
+    "actions": [
+      {
+        "art": "chalk",
+        "move": "press",
+        "recovery": "la mentira · Derecha →"
+      },
+      {
+        "art": "dove",
+        "move": "deliver",
+        "recovery": "la mentira · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "ink"
+    ]
+  },
+  {
+    "word": "el fracaso",
+    "prompt": "Evita el fracaso. Deja atrás a la bestia y salta la carga del molino.",
+    "correction": "Busca la bandera antes de que te alcance.",
+    "actions": [
+      {
+        "art": "dragon",
+        "move": "touch",
+        "recovery": "el fracaso · ← Izquierda"
+      },
+      {
+        "art": "sack",
+        "move": "jump",
+        "recovery": "el fracaso · ← Izquierda"
+      },
+      {
+        "art": "flag",
+        "move": "touch",
+        "recovery": "el fracaso · Derecha →"
+      }
+    ],
+    "alternatives": []
+  },
+  {
+    "word": "cumplir",
+    "prompt": "Para cumplir el encargo sube por la cuerda del norte y lleva la carta.",
+    "correction": "No tomes el camino del sur.",
+    "actions": [
+      {
+        "art": "north",
+        "move": "press",
+        "recovery": "cumplir · Derecha →"
+      },
+      {
+        "art": "chain",
+        "move": "jump",
+        "recovery": "cumplir · ← Izquierda"
+      },
+      {
+        "art": "slot",
+        "move": "deliver",
+        "recovery": "cumplir · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "south"
+    ]
+  },
+  {
+    "word": "la tierra",
+    "prompt": "Planta la semilla en la tierra y rebota sobre la flor del arroyo.",
+    "correction": "Busca tierra oscura y no arena.",
+    "actions": [
+      {
+        "art": "seed",
+        "move": "press",
+        "recovery": "la tierra · ← Izquierda"
+      },
+      {
+        "art": "soil",
+        "move": "deliver",
+        "recovery": "la tierra · ← Izquierda"
+      },
+      {
+        "art": "flower",
+        "move": "jump",
+        "recovery": "la tierra · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "sand"
+    ]
+  },
+  {
+    "word": "el problema",
+    "prompt": "El problema es la oscuridad. Lleva una luciérnaga al farol de la cerca.",
+    "correction": "El sol ya se ocultó.",
+    "actions": [
+      {
+        "art": "firefly",
+        "move": "press",
+        "recovery": "el problema · Derecha →"
+      },
+      {
+        "art": "darkLamp",
+        "move": "press",
+        "recovery": "el problema · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "bee"
+    ]
+  },
+  {
+    "word": "el jefe",
+    "prompt": "El jefe salta la cerca dos veces. Sigue sus pasos secos.",
+    "correction": "Sigue al hombre del bastón.",
+    "actions": [
+      {
+        "art": "neighbor",
+        "move": "touch",
+        "recovery": "el jefe · ← Izquierda"
+      },
+      {
+        "art": "rail",
+        "move": "jump",
+        "recovery": "el jefe · ← Izquierda"
+      },
+      {
+        "art": "rail",
+        "move": "jump",
+        "recovery": "el jefe · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "child"
+    ]
+  },
+  {
+    "word": "la tormenta",
+    "prompt": "Huye de la tormenta. Salta el carro y alcanza la casa seca.",
+    "correction": "No te detengas en el agua.",
+    "actions": [
+      {
+        "art": "storm",
+        "move": "touch",
+        "recovery": "la tormenta · Derecha →"
+      },
+      {
+        "art": "wagon",
+        "move": "jump",
+        "recovery": "la tormenta · ← Izquierda"
+      },
+      {
+        "art": "house",
+        "move": "door",
+        "recovery": "la tormenta · ← Izquierda"
+      }
+    ],
+    "alternatives": []
+  },
+  {
+    "word": "la tarea",
+    "prompt": "Recoge la tarea y lánzala al carro del maestro desde la marca.",
+    "correction": "Toca al llegar a la línea.",
+    "actions": [
+      {
+        "art": "paper",
+        "move": "press",
+        "recovery": "la tarea · ← Izquierda"
+      },
+      {
+        "art": "wagon",
+        "move": "toss",
+        "recovery": "la tarea · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "map"
+    ]
+  },
+  {
+    "word": "obedecer",
+    "prompt": "Para obedecer al guía toma la izquierda y sube por la cuerda de la cerca.",
+    "correction": "Sigue la flecha del oeste.",
+    "actions": [
+      {
+        "art": "west",
+        "move": "touch",
+        "recovery": "obedecer · ← Izquierda"
+      },
+      {
+        "art": "chain",
+        "move": "jump",
+        "recovery": "obedecer · ← Izquierda"
+      },
+      {
+        "art": "guard",
+        "move": "touch",
+        "recovery": "obedecer · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "east"
+    ]
+  },
+  {
+    "word": "la comunidad",
+    "prompt": "Ayuda a la comunidad a soltar los dos globos del prado.",
+    "correction": "Lanza una estrella desde cada orilla.",
+    "actions": [
+      {
+        "art": "balloon",
+        "move": "press",
+        "recovery": "la comunidad · Derecha →"
+      },
+      {
+        "art": "balloon",
+        "move": "press",
+        "recovery": "la comunidad · ← Izquierda"
+      }
+    ],
+    "alternatives": []
+  },
+  {
+    "word": "la hospitalidad",
+    "prompt": "Practica la hospitalidad. Trae una manta seca al hospital de la loma.",
+    "correction": "Salta la cerca de entrada.",
+    "actions": [
+      {
+        "art": "linen",
+        "move": "press",
+        "recovery": "la hospitalidad · ← Izquierda"
+      },
+      {
+        "art": "rail",
+        "move": "jump",
+        "recovery": "la hospitalidad · ← Izquierda"
+      },
+      {
+        "art": "hospital",
+        "move": "deliver",
+        "recovery": "la hospitalidad · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "water"
+    ]
+  },
+  {
+    "word": "la oración",
+    "prompt": "Después de la oración tu amigo sujeta la placa. Corre al botón de la capilla.",
+    "correction": "La escuela está cerrada.",
+    "actions": [
+      {
+        "art": "child",
+        "move": "press",
+        "recovery": "la oración · Derecha →"
+      },
+      {
+        "art": "chapel",
+        "move": "dash",
+        "recovery": "la oración · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "school"
+    ]
+  },
+  {
+    "word": "el sermón",
+    "prompt": "El sermón comienza al sonar la campana. Salta para tocarla y busca el libro.",
+    "correction": "El tambor no da la señal.",
+    "actions": [
+      {
+        "art": "bell",
+        "move": "jump",
+        "recovery": "el sermón · ← Izquierda"
+      },
+      {
+        "art": "book",
+        "move": "press",
+        "recovery": "el sermón · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "drum"
+    ]
+  },
+  {
+    "word": "la unidad",
+    "prompt": "Mantengan la unidad. Recoge la venda y mantén Acción para curar al último del grupo.",
+    "correction": "Espera junto al compañero.",
+    "actions": [
+      {
+        "art": "bandage",
+        "move": "press",
+        "recovery": "la unidad · Derecha →"
+      },
+      {
+        "art": "injured",
+        "move": "heal",
+        "recovery": "la unidad · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "stick"
+    ]
+  },
+  {
+    "word": "la sequía",
+    "prompt": "Combate la sequía. Entra por el arco cálido y derrite el hielo del pozo.",
+    "correction": "El arco lunar no da calor.",
+    "actions": [
+      {
+        "art": "sunGate",
+        "move": "door",
+        "recovery": "la sequía · ← Izquierda"
+      },
+      {
+        "art": "ice",
+        "move": "press",
+        "recovery": "la sequía · ← Izquierda"
+      },
+      {
+        "art": "well",
+        "move": "touch",
+        "recovery": "la sequía · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "moonGate"
+    ]
+  },
+  {
+    "word": "cosechar",
+    "prompt": "Antes de cosechar planta el grano y rebota sobre el brote hasta el trigo.",
+    "correction": "Elige la semilla.",
+    "actions": [
+      {
+        "art": "seed",
+        "move": "press",
+        "recovery": "cosechar · Derecha →"
+      },
+      {
+        "art": "sprout",
+        "move": "jump",
+        "recovery": "cosechar · ← Izquierda"
+      },
+      {
+        "art": "wheat",
+        "move": "press",
+        "recovery": "cosechar · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "rock"
+    ]
+  },
+  {
+    "word": "la raíz",
+    "prompt": "Saca la raíz de la tierra y lánzala para romper la barrera de ramas.",
+    "correction": "Recoge la zanahoria por las hojas.",
+    "actions": [
+      {
+        "art": "carrot",
+        "move": "press",
+        "recovery": "la raíz · ← Izquierda"
+      },
+      {
+        "art": "branch",
+        "move": "toss",
+        "recovery": "la raíz · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "apple"
+    ]
+  },
+  {
+    "word": "la dificultad",
+    "prompt": "Supera la dificultad del muro. Pisa la placa, sube y alcanza el banderín.",
+    "correction": "La placa roja es una trampa.",
+    "actions": [
+      {
+        "art": "greenTile",
+        "move": "press",
+        "recovery": "la dificultad · Derecha →"
+      },
+      {
+        "art": "stairs",
+        "move": "jump",
+        "recovery": "la dificultad · ← Izquierda"
+      },
+      {
+        "art": "flag",
+        "move": "touch",
+        "recovery": "la dificultad · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "redTile"
+    ]
+  },
+  {
+    "word": "arreglar",
+    "prompt": "Para arreglar la cerca empuja el tablón por el centro hasta el soporte.",
+    "correction": "Sigue detrás de las tablas.",
+    "actions": [
+      {
+        "art": "boards",
+        "move": "press",
+        "recovery": "arreglar · ← Izquierda"
+      },
+      {
+        "art": "pad",
+        "move": "pushEnd",
+        "recovery": "arreglar · ← Izquierda"
+      }
+    ],
+    "alternatives": []
+  },
+  {
+    "word": "la tentación",
+    "prompt": "Resiste la tentación del cofre. Escapa del gigante y salta las cajas.",
+    "correction": "Busca la salida sin detenerte.",
+    "actions": [
+      {
+        "art": "maul",
+        "move": "touch",
+        "recovery": "la tentación · ← Izquierda"
+      },
+      {
+        "art": "crate",
+        "move": "jump",
+        "recovery": "la tentación · ← Izquierda"
+      },
+      {
+        "art": "gate",
+        "move": "door",
+        "recovery": "la tentación · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "chest"
+    ]
+  },
+  {
+    "word": "la prueba",
+    "prompt": "La prueba final de salto empieza en el resorte. Pasa sobre el arroyo.",
+    "correction": "No caigas en el barro.",
+    "actions": [
+      {
+        "art": "spring",
+        "move": "jump",
+        "recovery": "la prueba · Derecha →"
+      },
+      {
+        "art": "pool",
+        "move": "touch",
+        "recovery": "la prueba · ← Izquierda"
+      },
+      {
+        "art": "flag",
+        "move": "touch",
+        "recovery": "la prueba · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "mud"
+    ]
+  },
+  {
+    "word": "luchar",
+    "prompt": "Para luchar contra el viento ponte el manto y cruza la cresta.",
+    "correction": "La bufanda es demasiado corta.",
+    "actions": [
+      {
+        "art": "cloak",
+        "move": "press",
+        "recovery": "luchar · ← Izquierda"
+      },
+      {
+        "art": "gust",
+        "move": "shield",
+        "recovery": "luchar · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "scarf"
+    ]
+  },
+  {
+    "word": "la consecuencia",
+    "prompt": "Anota la consecuencia del atajo y sella el informe en la torre.",
+    "correction": "Busca el informe en papel.",
+    "actions": [
+      {
+        "art": "paper",
+        "move": "press",
+        "recovery": "la consecuencia · Derecha →"
+      },
+      {
+        "art": "stamp",
+        "move": "press",
+        "recovery": "la consecuencia · ← Izquierda"
+      },
+      {
+        "art": "castle",
+        "move": "deliver",
+        "recovery": "la consecuencia · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "book"
+    ]
+  },
+  {
+    "word": "demostrar",
+    "prompt": "Para demostrar que llegaste manda la insignia con el ave blanca.",
+    "correction": "El cuervo no llega a la torre.",
+    "actions": [
+      {
+        "art": "crest",
+        "move": "press",
+        "recovery": "demostrar · ← Izquierda"
+      },
+      {
+        "art": "dove",
+        "move": "deliver",
+        "recovery": "demostrar · Derecha →"
+      }
+    ],
+    "alternatives": [
+      "crow"
+    ]
+  },
+  {
+    "word": "admitir",
+    "prompt": "Para admitir al viajero guía la luz hasta el farol y abre la puerta.",
+    "correction": "La polilla no ilumina el arco.",
+    "actions": [
+      {
+        "art": "firefly",
+        "move": "press",
+        "recovery": "admitir · Derecha →"
+      },
+      {
+        "art": "darkLamp",
+        "move": "press",
+        "recovery": "admitir · ← Izquierda"
+      },
+      {
+        "art": "gate",
+        "move": "press",
+        "recovery": "admitir · ← Izquierda"
+      }
+    ],
+    "alternatives": [
+      "butterfly"
+    ]
+  }
+]

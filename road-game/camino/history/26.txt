@@ -1,0 +1,10 @@
+P|Only one window existed. Added an opposite-cycle window to a different balcony with named floors.
+P|Closed entry caused a hit without a visible plant. Added a snapping plant at the closed window.
+P|Returning did not create a persistent route. Unlatching now leaves a usable shortcut until commitment.
+P|Medicine blocked climbing but offered no stair route. Added slower stairs and consistent reduced jumps.
+M|Added quieter lejos and louder cerca calls as the rider approaches the neighbor.
+P|The compulsory clothesline lacked the rápido warning. Added the cue and a canopy option.
+P|Pots lacked shadows and safe cover. Added a timed warning, shadow and slower sheltered crossing.
+P|Added a no-return warning and committed balcony key state for the roof.
+P|Noise blocked entry but the awakened guest remained invisible. Added the blocking guest.
+P|The wind and hold response lacked advance notice or speed cost. Added both.

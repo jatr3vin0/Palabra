@@ -1,0 +1,349 @@
+{
+  "build": "61c4e78a05fa5c899d5b99c7a801a445558377ae11858f0f748011fb2533bd0a",
+  "demoHash": "f7112d60ce67078b4b46b678d3abaced2b74dc710fb487a2444d617f8988102e",
+  "game": 37,
+  "renderer": "Canvas fallback",
+  "touch": {
+    "passed": true,
+    "start": {
+      "active": true,
+      "bonus": false,
+      "n": 0,
+      "x": 2,
+      "y": 0,
+      "v": 0,
+      "t": 0.591666666666667,
+      "dir": 1,
+      "task": "el sentido"
+    },
+    "movement": {
+      "active": true,
+      "bonus": false,
+      "n": 0,
+      "x": 3.0771666666666637,
+      "y": 0,
+      "v": 0,
+      "t": 1.1583333333333317,
+      "dir": 1,
+      "task": "el sentido"
+    },
+    "paused": "EL CAMINO　 /　 LA HUIDA\nPaused · Pausa\n★ 0/5 · +6 monedas por misión · 3 = escudo · 5 = +20\nPalabras +10 · 0 pts · 0/24\nSeguir · el sentido\n\nMantén un lado para moverte y toca para saltar. Usa Acción para interactuar o bajar.\n\nBeginner\nOriginal pace\nHow to play\n\nMantén el lado izquierdo o derecho para moverte. Toca para saltar, incluso con otro dedo. Usa Acción para interactuar.\n\nEl primer rebote\n\nSin casco\nCasco 1\nCasco 2\nCasco 3\nCasco 4\nCasco 5\nCasco 6\nCasco 7\nCasco 8\nPistas 8 · Escudo 5 · Rescates 3 · Monedas ×2\nMapa · La Última Jornada\nElegir entre los 40 caminos\nVolver al farolResume · Seguir",
+    "armor": {
+      "lives": 7,
+      "hints": 8,
+      "shield": 5,
+      "revive": 3,
+      "enemySlow": 0.7,
+      "coinBonus": 2
+    },
+    "speech": [
+      {
+        "text": "Elige el sentido hacia el este",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Elige el sentido hacia el este",
+        "language": "es-ES",
+        "volume": 1
+      }
+    ],
+    "input": [
+      {
+        "type": "pointerdown",
+        "id": 2,
+        "target": "fullMode"
+      },
+      {
+        "type": "pointerup",
+        "id": 2,
+        "target": "fullMode"
+      },
+      {
+        "type": "pointerdown",
+        "id": 3,
+        "target": "start"
+      },
+      {
+        "type": "pointerup",
+        "id": 3,
+        "target": "start"
+      },
+      {
+        "type": "pointerdown",
+        "id": 4,
+        "target": "skipHelp"
+      },
+      {
+        "type": "pointerup",
+        "id": 4,
+        "target": "skipHelp"
+      },
+      {
+        "type": "pointerdown",
+        "id": 5,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 5,
+        "target": ""
+      },
+      {
+        "type": "pointerdown",
+        "id": 6,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 6,
+        "target": ""
+      },
+      {
+        "type": "pointerdown",
+        "id": 7,
+        "target": "jumpKey"
+      },
+      {
+        "type": "pointerup",
+        "id": 7,
+        "target": "jumpKey"
+      },
+      {
+        "type": "pointerdown",
+        "id": 8,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 8,
+        "target": ""
+      }
+    ],
+    "errors": []
+  },
+  "playback": {
+    "passed": true,
+    "terminal": {
+      "done": true,
+      "lives": 13,
+      "words": 24,
+      "total": 24,
+      "coins": 330,
+      "settled": 330,
+      "reportLog": [
+        "975 · internet · Acierto",
+        "975 · internet · Escuchado",
+        "971 · periódico · Acierto",
+        "971 · periódico · Escuchado",
+        "967 · el desprendimiento · Acierto",
+        "967 · el desprendimiento · Escuchado",
+        "963 · número · Acierto",
+        "963 · número · Escuchado",
+        "959 · la entereza · Acierto",
+        "959 · la entereza · Escuchado",
+        "955 · la clemencia · Acierto",
+        "955 · la clemencia · Escuchado",
+        "951 · segundo · Acierto",
+        "951 · segundo · Escuchado",
+        "947 · amonestar · Acierto",
+        "947 · amonestar · Escuchado",
+        "943 · aludir · Acierto",
+        "943 · aludir · Escuchado",
+        "935 · acatar · Acierto",
+        "935 · acatar · Escuchado",
+        "931 · ensalzar · Acierto",
+        "931 · ensalzar · Escuchado",
+        "927 · nacer · Acierto",
+        "927 · nacer · Escuchado",
+        "919 · el profeta · Acierto",
+        "919 · el profeta · Escuchado",
+        "915 · sentir · Acierto",
+        "915 · sentir · Escuchado",
+        "907 · la peregrinación · Acierto",
+        "907 · la peregrinación · Escuchado",
+        "895 · la plenitud · Acierto",
+        "895 · la plenitud · Escuchado",
+        "891 · recibir · Acierto",
+        "891 · recibir · Escuchado",
+        "939 · construir · Acierto",
+        "939 · construir · Escuchado",
+        "887 · la virtud · Acierto",
+        "887 · la virtud · Escuchado",
+        "923 · el resplandor · Acierto",
+        "923 · el resplandor · Escuchado",
+        "911 · la cumbre · Acierto",
+        "911 · la cumbre · Escuchado",
+        "899 · de memoria · Acierto",
+        "899 · de memoria · Escuchado",
+        "903 · cambiar · Acierto",
+        "903 · cambiar · Escuchado",
+        "883 · el sentido · Acierto",
+        "883 · el sentido · Escuchado"
+      ],
+      "stageEntered": true,
+      "stageExited": true
+    },
+    "errors": [],
+    "correct": [
+      "internet",
+      "periódico",
+      "el desprendimiento",
+      "número",
+      "la entereza",
+      "la clemencia",
+      "segundo",
+      "amonestar",
+      "aludir",
+      "acatar",
+      "ensalzar",
+      "nacer",
+      "el profeta",
+      "sentir",
+      "la peregrinación",
+      "la plenitud",
+      "recibir",
+      "construir",
+      "la virtud",
+      "el resplandor",
+      "la cumbre",
+      "de memoria",
+      "cambiar",
+      "el sentido"
+    ],
+    "heard": [
+      "internet",
+      "periódico",
+      "el desprendimiento",
+      "número",
+      "la entereza",
+      "la clemencia",
+      "segundo",
+      "amonestar",
+      "aludir",
+      "acatar",
+      "ensalzar",
+      "nacer",
+      "el profeta",
+      "sentir",
+      "la peregrinación",
+      "la plenitud",
+      "recibir",
+      "construir",
+      "la virtud",
+      "el resplandor",
+      "la cumbre",
+      "de memoria",
+      "cambiar",
+      "el sentido"
+    ],
+    "speech": [
+      {
+        "text": "Derecha  · Sube · Elige el sentido hacia el este · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "¡Ahora!",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "¡Ahora!",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "¡Ahora!",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "¡Ahora!",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "¡Ahora!",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "¡Ahora!",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "¡Ahora!",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "¡Ahora!",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "¡Ahora!",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "¡Ahora!",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Para cambiar de ruta empuja la caja a la derecha",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Hacia la cumbre. Tira de la cadena · Mantén Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Sube · Practica la virtud. Rescata la estrella · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Sube · Para recibir el premio toma el regalo · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · La peregrinación empieza en la piedra",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Izquierda · Para ver nacer la flor toma semillas · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Para acatar la orden elige el este · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Usa el segundo asiento. Espera dos segundos",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Con entereza empuja la estatua a la derecha, la entereza",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Para leer el periódico toma la luciérnaga · Acción",
+        "language": "es-ES",
+        "volume": 1
+      }
+    ],
+    "runnerCorrection": "The original snapshot put the number of available coins in the vocabulary total field. The recorded word receipts were checked against the actual course vocabulary separately."
+  }
+}

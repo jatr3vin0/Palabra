@@ -1,0 +1,10 @@
+C|Repeated pumps boost straight runs and overdriving a curve damages the cart.
+P|Yield and acceleration differed without a readable cue. The rival now announces cede or acelera.
+P|Added actual track alignment and a last-meter spark penalty to the lever.
+C|Silver alters acceleration, braking, downhill speed and score. It can be dropped before the jump.
+P|The gap lacked a rail break and differentiated miss feedback. Added slow-fall and fast-wall outcomes.
+P|The overhead beam lacked a timed shout. Its fixed warning distance now gives less time at higher speeds.
+P|A red signal merely sped up the rival. It now releases a pursuing guard cart.
+P|The detour lacked paired route markers. Added glittering plata and salida cues for the split.
+C|Impacts wobble the wheels and repairs give the rival a four-meter lead.
+P|Added lean braking, visible position, a close rival and a final boost risk.

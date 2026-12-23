@@ -1,0 +1,25 @@
+{
+  "game": 11,
+  "build": "8240c68c9271b0f5fdc447a5370865c89dcf946d9ceab23bc0574e4ced4bf080",
+  "errors": [],
+  "hit": {
+    "event": {
+      "lives": 2
+    },
+    "before": {
+      "lives": 3,
+      "shield": 0,
+      "deaths": 0,
+      "time": 0.5750000000000004,
+      "tip": "Lava el eje · Acción"
+    },
+    "after": {
+      "lives": 2,
+      "shield": 0,
+      "deaths": 1,
+      "time": 0.5833333333333337,
+      "tip": "Lava el eje · Acción"
+    }
+  },
+  "passed": true
+}

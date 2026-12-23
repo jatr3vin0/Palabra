@@ -1,0 +1,12 @@
+{
+  "30.01": ["Notice an off-line crate marked tesoro and steer to collect it. Check the visible reward, actual running slowdown and closing flood gap.", "Stay on the safe line with a similar approach and verify the crate can be missed cleanly without the delay."],
+  "30.02": ["Choose atajo and camino largo through real movement at the fork. Measure the shorter real distance and denser obstacle spacing of atajo, and the faster flood on camino largo.", "Complete both routes, showing the choice affects hazards and progression."],
+  "30.03": ["Hear ¡Hoyo!, ¡Carro!, and ¡Árbol! before the matching obstacles become visible in the toward-camera view.", "Demonstrate an appropriate normal jump for the pit, a higher roof-level jump for the wagon and a lateral dodge for the tree. Try a wrong action and observe its consequence."],
+  "30.04": ["Read lodo and piedra and compare actual progress and flood margin on both surfaces.", "Leave the narrow stone route through its dangerous edge, see the fall and recovery, then take the stable stone line."],
+  "30.05": ["Observe a moving wagon and hear ¡Cuidado! before it crosses. Time a jump early enough to reach the roof and receive a real speed boost.", "Repeat with a late jump at the same crossing and see the side collision and recovery."],
+  "30.06": ["Read sube and baja and observe a real slower uphill and faster downhill flood.", "Take treasure under different surge conditions, or compare chase-margin outcomes under matched approaches to show why the rhythm affects the safe window."],
+  "30.07": ["Recognize a low fallen tree with agáchate and hold Slide to cross unharmed with visible low posture.", "Jump into its branches or stay upright, observe real speed loss and recover."],
+  "30.08": ["Hear ¡Ayuda! and actively detour to rescue the traveler on the rock. Observe the companion and measure the real weight penalty.", "Complete the rescue for one life at the shelter. Compare with continuing faster without taking the rescue."],
+  "30.09": ["See the scorch marks and warning flash and hear ¡Rayo! before the strike. Stay in the marked lane and take a consequence.", "Leave the lane using normal controls and cross safely without stopping the chase."],
+  "30.10": ["Reach a live narrowing shelter door with quiet terrain. Pump the sprint with taps and compare running speed and retained treasure with holding to drop it.", "Arrive too late to see the door deny entry and show a clear recovery. Finish the retry and verify the score versus survival result."]
+}

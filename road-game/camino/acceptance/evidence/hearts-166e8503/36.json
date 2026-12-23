@@ -1,0 +1,103 @@
+{
+  "game": 36,
+  "build": "166e8503a9febf2bb828219456a089b12fcb5428a313a99e460afcf641b995e5",
+  "errors": [],
+  "damage": {
+    "before": {
+      "lives": 3,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 2,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1,
+      "done": false,
+      "scene": {
+        "time": 5.275000000000052,
+        "room": 0,
+        "x": 1.04,
+        "y": 0,
+        "tip": "Cava debajo de la caja para pulsar el interruptor.",
+        "msg": "Enjambre · Te alcanzaron"
+      }
+    },
+    "actions": 633
+  },
+  "recovery": {
+    "before": {
+      "lives": 2,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1
+    },
+    "after": {
+      "lives": 2,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1,
+      "done": false,
+      "scene": {
+        "time": 5.475000000000062,
+        "room": 0,
+        "x": 1.04,
+        "y": 0,
+        "tip": "Cava debajo de la caja para pulsar el interruptor.",
+        "msg": "Enjambre · Te alcanzaron"
+      }
+    },
+    "actions": 24
+  },
+  "armor": {
+    "before": {
+      "lives": 7,
+      "shield": 1,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 7,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0,
+      "done": false,
+      "scene": {
+        "time": 5.275000000000052,
+        "room": 0,
+        "x": 0.2,
+        "y": 0,
+        "tip": "Cava debajo de la caja para pulsar el interruptor.",
+        "msg": "Enjambre · Te alcanzaron"
+      }
+    },
+    "actions": 633
+  },
+  "gameOver": {
+    "before": {
+      "lives": 1,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 0,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1,
+      "done": true,
+      "scene": {
+        "time": 5.275000000000052,
+        "room": 0,
+        "x": 0.2,
+        "y": 0,
+        "tip": "Cava debajo de la caja para pulsar el interruptor.",
+        "msg": "Enjambre · Te alcanzaron"
+      }
+    },
+    "actions": 633
+  },
+  "restart": true,
+  "passed": true
+}

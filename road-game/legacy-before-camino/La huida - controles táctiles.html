@@ -1,0 +1,990 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#211c2d">
+<title>El Camino · La huida</title>
+<style>
+:root { color-scheme:dark; font-family:system-ui,-apple-system,sans-serif; color:#f8ebd6; background:#211c2d; }
+* { box-sizing:border-box; }
+[hidden] { display:none !important; }
+html,body { margin:0; min-height:100%; overflow:hidden; overscroll-behavior:none; }
+body { display:grid; justify-items:center; align-items:start; min-height:100vh; min-height:var(--visible-height,100svh); }
+main { isolation:isolate; position:relative; width:min(100vw,1420px); height:100vh; height:var(--visible-height,100svh); max-height:950px; overflow:hidden; background:#7e515c; }
+canvas { position:absolute; display:block; width:100%; height:100%; }
+button { color:inherit; font:inherit; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+button:focus-visible,a:focus-visible { outline:2px solid #efbd85; outline-offset:4px; }
+header { padding:max(11px,env(safe-area-inset-top)) max(15px,env(safe-area-inset-right)) 9px max(15px,env(safe-area-inset-left)); position:absolute; left:0; right:0; top:0; z-index:2; display:flex; align-items:center; justify-content:space-between; background:linear-gradient(#231c32bc,transparent); }
+.brand { text-decoration:none; color:#fae9d7; font:700 23px Georgia,serif; }
+.brand span { color:#edb687; margin-right:4px; }
+.toolset { display:flex; gap:8px; }
+.icon { width:42px; height:42px; background:#372c42d9; border:1px solid #eab89470; border-radius:13px; color:#f5d9b8; font-size:19px; }
+.icon[aria-pressed="false"] { opacity:.69; }
+.pause-icon span { display:inline-block; width:11px; height:13px; border-inline:3px solid currentColor; }
+.stats { position:absolute; top:max(62px,calc(env(safe-area-inset-top) + 49px)); left:max(16px,env(safe-area-inset-left)); width:min(235px,calc(100% - 32px)); }
+.counts { display:flex; gap:6px; }
+.counts span { background:#2c2539e0; border:1px solid #e0ac865f; border-radius:19px; min-width:44px; text-align:center; padding:4px 9px; font-size:13px; font-variant-numeric:tabular-nums; font-weight:700;}
+.counts b { margin-right:3px; }
+.heart { color:#ee8e83; } .coin { color:#efc176; } .shard { color:#bfd6a1; }
+progress { width:100%; height:5px; background:#211b2c80; border:0; border-radius:5px; overflow:hidden; accent-color:#f2c58a; }
+progress::-webkit-progress-bar { background:#211b2c80; }
+progress::-webkit-progress-value { background:#f2c58a; }
+.notice { position:absolute; left:50%; top:19%; transform:translateX(-50%); padding:7px 13px; max-width:76%; width:max-content; border-radius:12px; color:#ffe5ba; background:#302537e5; font-size:13px; font-weight:650; text-align:center; pointer-events:none; }
+.cover { position:absolute; inset:0; display:grid; place-items:center; padding:clamp(16px,12svh,100px) 15px max(22px,env(safe-area-inset-bottom)); background:linear-gradient(0deg,#231c30 1%,#2a2038eb 21%,#261d30a8 44%,#211b3024 79%,transparent); }
+.panel { text-align:center; width:min(470px,100%); }
+.ornament { display:flex; gap:9px; align-items:center; justify-content:center; color:#f5bd7e; }
+.ornament i { width:43px; height:1px; background:#e5b8897b; }
+h1 { margin:4px 0 0; font:700 clamp(41px,9vw,70px)/.96 Georgia,serif; letter-spacing:-.055em; text-wrap:balance; }
+#destination { margin:8px 0 0; color:#f2bd82; font-weight:740; letter-spacing:.12em; font-size:11px; text-transform:uppercase; }
+#description { color:#e7d5cf; margin:11px auto 13px; max-width:300px; font-size:14px; line-height:1.42; }
+#start { width:min(266px,100%); min-height:49px; border-radius:13px; padding:0 15px; border:1px solid #ffddaa; background:linear-gradient(110deg,#f8d49a,#e6a983); color:#39283b; font-weight:800; box-shadow:inset 0 -3px #8f575e48; }
+.avatars { display:flex; gap:7px; justify-content:center; margin-top:12px; }
+.avatars button { background:#3f31499c; border:1px solid #8f7077; border-radius:20px; padding:5px 12px; font-size:12px; }
+.avatars button[aria-pressed="true"] { border-color:#f5c28b; background:#604658; }
+main[data-playing], main[data-playing] * {
+  user-select:none; -webkit-user-select:none; -webkit-touch-callout:none;
+}
+.gesture { position:absolute; inset:19% 0 0; touch-action:none; }
+.touch { position:absolute; left:max(13px,env(safe-area-inset-left)); right:max(13px,env(safe-area-inset-right)); bottom:max(12%,calc(env(safe-area-inset-bottom) + 15px)); display:flex; justify-content:space-between; pointer-events:none; }
+.move { display:flex; gap:clamp(5px,1.5vw,10px); }
+.touch button { pointer-events:auto; touch-action:none; user-select:none; width:clamp(58px,13vw,72px); height:clamp(58px,13vw,72px); display:grid; place-items:center; padding:0; border-radius:18px; font-size:39px; line-height:1; font-weight:650; border:1px solid #cfad996a; background:linear-gradient(#4c3b53da,#30273fd9); box-shadow:inset 0 -4px #251d31aa; }
+.touch button span {
+  position:relative; display:block; width:13px; height:13px; border:solid currentColor;
+  border-width:3px 0 0 3px; transform:rotate(-45deg); pointer-events:none;
+}
+.touch #right span { transform:rotate(135deg); }
+.touch #jump span, .touch #brake span { transform:rotate(45deg) translate(0,0); }
+.touch #brake span { transform:rotate(225deg); }
+.touch :is(#jump,#brake) span::after {
+  content:""; position:absolute; width:3px; height:22px; background:currentColor;
+  top:-2px; left:-2px; transform-origin:top center; transform:rotate(-45deg);
+}
+.touch #jump { background:linear-gradient(#f6cc99eb,#d9a080eb); color:#39293a; border-color:#ffdbad; }
+.touch button.pressed { transform:translateY(2px); filter:brightness(1.2); }
+@media (orientation:landscape) {
+  .touch { bottom:max(15%,env(safe-area-inset-bottom)); }
+  .notice { top:31%; }
+  #description { margin:7px auto 9px; }
+}
+@media (orientation:landscape) and (max-height:430px) {
+  .cover { padding:34px 15px max(13px,env(safe-area-inset-bottom)); }
+  h1 { font-size:47px; }
+  #start { min-height:43px; }
+  .avatars { margin-top:8px; }
+}
+@media (hover:hover) and (pointer:fine) { .touch, .gesture { display:none; } }
+
+main[data-short] .cover { padding:34px 12px 8px; }
+main[data-short] h1 { font-size:clamp(28px,8vw,43px); }
+main[data-short] #description { margin:5px auto 8px; font-size:12px; }
+main[data-short] #start { min-height:43px; }
+main[data-short] .avatars { margin-top:7px; }
+
+</style>
+<script type="module">
+const CITY = 'La Ciudad de la Destrucción';
+const FIELD = 'El Campo del Evangelista';
+const DISTRICTS = ['La última luz', 'Los tejados', 'El mercado', 'Las chimeneas', 'La muralla', 'El huerto', 'Entre la niebla'];
+const UI = {
+  game: 'El Camino', chapter: 'La huida', intro: 'Salta dos veces en el aire. Rompe cajas y busca los tres fragmentos de luz.',
+  play: 'Jugar', again: 'Jugar de nuevo', continue: 'Continuar', pause: 'Pausa', sound: 'Sonido',
+  soundOff: 'Sonido desactivado', soundOn: 'Sonido activado', boy: 'Peregrino', girl: 'Peregrina',
+  pound: 'Golpe al suelo', double: 'Pulsa salto otra vez en el aire',
+  crate: '¡Salta sobre la caja para romperla!', poundHelp: 'En el aire, pulsa abajo para romper cajas de un golpe',
+  left: 'Izquierda', right: 'Derecha', jump: 'Salta', move: 'Avanza', life: 'Vidas', coins: 'Monedas',
+  shards: 'Fragmentos de luz', time: 'Tiempo', progress: 'Progreso', checkpoint: 'Farol encendido',
+  win: '¡Llegaste al campo!', lose: 'Se apagó el último farol', retry: 'Inténtalo de nuevo',
+  ember: 'Espera a que pase el fuego', fell: '¡Uy!', shard: '¡Un fragmento de luz!',
+  bale: '¡Salta sobre la paja!', stars: 'Estrellas', short: 'Pulsa dos veces para saltar más alto. Pulsa abajo en el aire para golpear el suelo.',
+};
+const TRAIL_UI = {
+  instructions: 'El peregrino avanza solo. Muévete a los lados, salta las grietas y rompe las cajas.',
+  run: 'Desliza el pulgar izquierdo para moverte. Toca a la derecha para saltar.',
+  keyboard: 'Usa las flechas para moverte y pulsa la barra espaciadora para saltar.',
+  gap: 'Salta la grieta. Sigue las monedas.',
+  brake: 'Frena o golpea el suelo',
+  complete: 'El farol del Evangelista te espera.',
+  classic: 'Volver a la vista lateral',
+};
+const STRINGS           = [CITY, FIELD, ...DISTRICTS, ...Object.values(UI), ...Object.values(TRAIL_UI)];
+
+const STEP = 1 / 120;
+const FINISH = 1110;
+const CHECKPOINT = 180;
+                                                                          
+                                                                                           
+const pits = [140, 309, 469, 658, 817, 1010];
+const PIT_WIDTH = 2.85;
+const center = (z        ) => Math.sin(z * 0.036) * 3.6 + Math.sin(z * 0.013) * 5;
+const bugX = (item       , time        ) => item.x + Math.sin(time * 1.9 + item.offset) * 0.78;
+function course() {
+  const items          = [];
+  function add(x        , z        , kind      ) {
+    items.push({ x, z, kind, removed: false, offset: z * 0.3 });
+  }
+  for (let segment = 0; segment < 6; segment++) {
+    const start = 180 * segment;
+    const flip = segment % 2 ? -1 : 1;
+    add(0, start + 24, segment > 1 ? 'spring' : 'crate');
+    add(-1.9 * flip, start + 42, 'crate');
+    add(1.95 * flip, start + 48, 'crate');
+    add(1.5 * flip, start + 61, 'bug');
+    for (let i = 0; i < 6; i++) add(-1.55 * flip, start + 60 + i * 3.7, 'coin');
+    add(0, start + 89, segment % 2 ? 'beam' : 'spring');
+    add(-1.12 * flip, start + 97, 'crate');
+    if (segment === 1 || segment === 3 || segment === 5) add(2.07 * flip, start + 113, 'shard');
+    else add(2.07 * flip, start + 113, 'crate');
+    add(0.72 * flip, start + 126, 'bug');
+    if (segment >= 2) add(-1.7 * flip, start + 153, 'beam');
+    add(1.42 * flip, start + 168, 'crate');
+    if (segment >= 3) add(-1.45 * flip, start + 170, 'bug');
+  }
+  for (const gap of pits) {
+    for (let i = 0; i < 5; i++) add(0, gap - 2.8 + i * 1.65, 'coin');
+  }
+  return items.sort((a, b) => b.z - a.z);
+}
+
+                                                                                    
+                                                                                                               
+function makeTrail(emit                          ) {
+  const things = course();
+  const state = { x: 0, z: 5, y: 0, vx: 0, vz: 0, vy: 0, time: 0, lives: 3, coins: 0, shards: 0,
+    checkpoint: 0, shield: 0, grounded: true, jumping: true, falling: false, diving: false,
+    done: false, won: false, deaths: 0, maxZ: 5, shake: 0, notice: 0 };
+  function hit() {
+    state.lives--;
+    state.deaths++;
+    state.shake = 0.34;
+    if (!state.lives) {
+      state.done = true;
+      emit('lose');
+      return;
+    }
+    state.z = state.checkpoint + 6;
+    state.x = state.y = state.vx = state.vy = state.vz = 0;
+    state.falling = state.diving = false;
+    state.grounded = state.jumping = true;
+    state.shield = 1.8;
+    emit('hurt');
+  }
+  function step(input       ) {
+    if (state.done) return;
+    state.time += STEP;
+    state.shield = Math.max(0, state.shield - STEP);
+    state.notice = Math.max(0, state.notice - STEP);
+    state.shake = Math.max(0, state.shake - STEP);
+    const s = state;
+    const steer = input.steer * 5.2;
+    s.vx += (steer - s.vx) * (s.grounded ? 0.095 : 0.055);
+    const target = input.brake ? 2.3 : 9;
+    s.vz += (target - s.vz) * 0.044;
+    const old = s.y;
+    const oldZ = s.z;
+    if (input.jump && !s.falling && (s.grounded || s.jumping) && !s.diving) {
+      emit(s.grounded ? 'jump' : 'air');
+      s.vy = s.grounded ? 6.8 : 5.6;
+      s.jumping = s.grounded;
+      s.grounded = false;
+    }
+    if (input.dive && !s.grounded && !s.falling) {
+      s.diving = true;
+      s.vy = Math.min(-12.4, s.vy);
+    }
+    s.x = Math.max(-2.95, Math.min(2.95, s.x + s.vx * STEP));
+    s.z += s.vz * STEP;
+    s.maxZ = Math.max(s.maxZ, s.z);
+    let onPit = false;
+    for (const gap of pits) if (s.z > gap && s.z < gap + PIT_WIDTH) onPit = true;
+    if (s.grounded && onPit) { s.grounded = false; s.falling = true; }
+    if (!s.grounded) {
+      s.vy -= 20 * STEP;
+      s.y += s.vy * STEP;
+    }
+    for (const item of things) {
+      if (item.removed || Math.abs(s.z - item.z) > 0.76) continue;
+      const x = item.kind === 'bug' ? bugX(item, s.time) : item.x;
+      if (Math.abs(s.x - x) > (item.kind === 'coin' ? 0.58 : 0.76)) continue;
+      if (item.kind === 'coin') {
+        const height = isPitCoin(item.z) ? 0.84 : 0.26;
+        if (Math.abs(s.y + 0.35 - height) < 0.85) {
+          item.removed = true;
+          s.coins++;
+          emit('coin');
+        }
+        continue;
+      }
+      if (s.falling) continue;
+      const top = item.kind === 'beam' ? 0.52 : item.kind === 'bug' ? 0.28 : 0.73;
+      if (old >= top && s.y <= top && s.vy < 0 && item.kind !== 'beam') {
+        item.removed = true;
+        if (item.kind === 'shard') { s.shards++; emit('light'); }
+        else { s.coins += item.kind === 'bug' ? 1 : 3; emit('wood'); }
+        s.y = top;
+        s.vy = s.diving ? 1.6 : item.kind === 'spring' ? 7.6 : 4.6;
+        s.diving = false;
+        s.jumping = true;
+      } else if (s.y < top - 0.1 && (item.kind === 'bug' || item.kind === 'beam') && !s.shield) {
+        hit();
+        return;
+      } else if (s.diving && s.y <= 0.2 && item.kind !== 'beam') {
+        item.removed = true;
+        s.shards += Number(item.kind === 'shard');
+        s.coins += item.kind === 'shard' ? 0 : 3;
+        emit(item.kind === 'shard' ? 'light' : 'wood');
+      } else if (item.kind !== 'bug' && item.kind !== 'beam' && s.y < top - 0.1
+        && oldZ <= item.z - 0.59 && s.z > item.z - 0.59) {
+        s.z = item.z - 0.59;
+        s.vz = 1.3;
+      }
+    }
+    if (!s.grounded && s.y <= 0) {
+      if (onPit) s.falling = true;
+      if (!s.falling) {
+        if (s.diving) { s.shake = 0.18; emit('land'); }
+        s.grounded = s.jumping = true;
+        s.diving = false;
+        s.y = s.vy = 0;
+      }
+    }
+    if (s.y < -1.9) { hit(); return; }
+    const lamp = Math.floor(s.z / CHECKPOINT) * CHECKPOINT;
+    if (lamp > s.checkpoint && lamp <= FINISH - 27) {
+      s.checkpoint = lamp;
+      s.notice = 2.3;
+      emit('lantern');
+    }
+    if (s.z >= FINISH) {
+      s.done = s.won = true;
+      emit('win');
+    }
+  }
+  return { state, things, step };
+}
+
+function isPitCoin(z        ) {
+  for (const gap of pits) if (z >= gap - 2.9 && z <= gap + 3.9) return true;
+  return false;
+}
+
+                                                           
+
+                                    
+                                          
+                                             
+const PI = Math.PI;
+const TAU = PI * 2;
+function rng(seed        ) {
+  return ((Math.imul(seed ^ 0x46b821, 2654435761) >>> 7) % 65521) / 65521;
+}
+function disk(c     , x        , y        , rx        , ry        , color        ) {
+  c.fillStyle = color;
+  c.beginPath();
+  c.ellipse(x, y, Math.max(0.1, rx), Math.max(0.1, ry), 0, 0, TAU);
+  c.fill();
+}
+function polygon(c     , color        , ...points          ) {
+  c.fillStyle = color;
+  c.beginPath();
+  c.moveTo(points[0], points[1]);
+  for (let i = 2; i < points.length; i += 2) c.lineTo(points[i], points[i + 1]);
+  c.closePath();
+  c.fill();
+}
+function line(c     , color        , width        , x        , y        , toX        , toY        ) {
+  c.strokeStyle = color;
+  c.lineWidth = width;
+  c.beginPath();
+  c.moveTo(x, y);
+  c.lineTo(toX, toY);
+  c.stroke();
+}
+function sky(w        , h        ) {
+  const canvas = document.createElement('canvas');
+  canvas.width = w;
+  canvas.height = h;
+  const c = canvas.getContext('2d') ;
+  const gradient = c.createLinearGradient(0, 0, 0, h * 0.58);
+  gradient.addColorStop(0, '#282039');
+  gradient.addColorStop(0.36, '#854e59');
+  gradient.addColorStop(0.72, '#e29a70');
+  gradient.addColorStop(1, '#f3bf89');
+  c.fillStyle = gradient;
+  c.fillRect(0, 0, w, h);
+  const x = w * 0.71;
+  const y = h * 0.18;
+  const r = h * 0.079;
+  const halo = c.createRadialGradient(x, y, r * 0.5, x, y, r * 2.9);
+  halo.addColorStop(0, '#ffcc86a8');
+  halo.addColorStop(1, '#ffba8100');
+  c.fillStyle = halo;
+  c.fillRect(0, 0, w, h * 0.42);
+  disk(c, x, y, r, r, '#f9d69d');
+  for (let i = 0; i < 22; i++) {
+    const xx = rng(i + 450) * w;
+    const yy = h * 0.06 + rng(i + 75) * h * 0.32;
+    disk(c, xx, yy, (0.025 + rng(i + 90) * 0.12) * w, (0.0015 + rng(i + 1) * 0.007) * h,
+      i % 3 ? '#f4b58636' : '#6f49592d');
+  }
+  for (let row = 0; row < 3; row++) {
+    c.beginPath();
+    c.moveTo(0, h * 0.53);
+    for (let i = 0; i <= 18; i++) {
+      const xx = i * w / 18;
+      const yy = h * (0.255 + row * 0.027 - rng(i + row * 32) * 0.067);
+      c.lineTo(xx, yy);
+    }
+    c.lineTo(w, h * 0.53);
+    c.fillStyle = ['#7b5865', '#655260', '#504752'][row];
+    c.fill();
+  }
+  return canvas;
+}
+
+function makeTrailArt(c     ) {
+  let width = 960;
+  let height = 540;
+  let horizon = 135;
+  let focal = 500;
+  let skyArt = sky(width, height);
+  let eye = 3.4;
+  let cameraZ = -1;
+  let cameraX = 0;
+  let playerZ = 0;
+  let heading = 0;
+  const fragments = Array.from({ length: 64 }, () => ({ x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, birth: -10, color: '' }));
+  let pushed = 0;
+  function effect(trail       , kind        ) {
+    if (kind !== 'wood' && kind !== 'light' && kind !== 'land' && kind !== 'air') return;
+    const { x, y, z, time } = trail.state;
+    const color = kind === 'light' ? '#d6eea5' : kind === 'air' ? '#f3dfbb' : '#dfab78';
+    const count = kind === 'air' ? 7 : 15;
+    for (let i = 0; i < count; i++) {
+      const part = fragments[pushed++ % fragments.length];
+      part.x = x;
+      part.y = Math.max(.06,y + (kind === 'wood' ? .18 : -.06));
+      part.z = z + .21;
+      part.vx = (rng(i + pushed) - .5) * 3.7;
+      part.vy = rng(i + pushed * 8) * 2.1 + .6;
+      part.vz = rng(i + pushed * 7) * 2 + 3.5;
+      part.birth = time;
+      part.color = color;
+    }
+  }
+  function resize(w        , h        ) {
+    width = w;
+    height = h;
+    horizon = height * (w >= h ? 0.255 : 0.275);
+    focal = Math.min(height * 0.94, width * 0.72);
+    eye = (height * 0.81 - horizon) * 5.7 / focal;
+    skyArt = sky(width, height);
+  }
+  function project(x        , y        , z        )    {
+    const s = focal / Math.max(0.37, z - cameraZ);
+    const offset = x + center(z) - cameraX - heading * (z - playerZ);
+    return { x: width / 2 + offset * s, y: horizon + (eye - y) * s, s };
+  }
+  function quad(color        , x        , toX        , z        , toZ        ) {
+    const a = project(x, 0, z);
+    const b = project(toX, 0, z);
+    const d = project(x, 0, toZ);
+    const e = project(toX, 0, toZ);
+    polygon(c, color, a.x, a.y, b.x, b.y, e.x, e.y, d.x, d.y);
+  }
+  function renderGroundField(orchard         ) {
+    const start = Math.floor((cameraZ + 0.4) * 2) / 2;
+    const ground = c.createLinearGradient(0,horizon,0,height);
+    ground.addColorStop(0, orchard ? '#6d7355' : '#726a55');
+    ground.addColorStop(1, orchard ? '#42574b' : '#514f43');
+    c.fillStyle = ground;
+    c.fillRect(0,horizon,width,height-horizon);
+    for (let i = 132; i >= 0; i--) {
+      const z = start + i * 0.75;
+      const date = Math.floor(z * 2);
+      const next = z + 0.76;
+      quad(orchard ? '#8d8a60' : '#a5825f', -3.69, 3.69, z, next);
+      quad(orchard ? (date % 5 ? '#baa676' : '#b7a374') : (date % 5 ? '#c39970' : '#c09770'), -3.46, 3.46, z, next);
+      if (date % 3 === 0 && z > cameraZ + 0.75) {
+        const stone = project((rng(date) - 0.5) * 6.3, 0.001, z);
+        disk(c, stone.x, stone.y, stone.s * 0.06, stone.s * 0.015, '#72564462');
+      }
+      if (date % 2 === 0) {
+        for (const side of [-1,1]) {
+          const foot = project(side * (3.68 + rng(date + side) * 0.54), 0, next);
+          const sz = foot.s;
+          polygon(c, orchard ? '#87936a' : '#8e875f', foot.x,foot.y,foot.x - sz * 0.14,foot.y-sz*0.11,
+            foot.x,foot.y-sz*0.08,foot.x+sz*0.10,foot.y-sz*0.15,foot.x+sz*0.07,foot.y);
+        }
+      }
+    }
+    for (const z of pits) {
+      if (z < cameraZ + 0.4 || z > cameraZ + 95) continue;
+      quad('#e49f70', -3.48, 3.48, z - 0.16, z + 0.03);
+      quad('#2d2a36', -3.48, 3.48, z, z + PIT_WIDTH);
+      quad('#735747', -3.48, 3.48, z + PIT_WIDTH - 0.3, z + PIT_WIDTH);
+      for (let i = -3; i <= 3; i++) {
+        const a = project(i, 0.015, z - 0.19);
+        const b = project(i, 0.015, z + 0.15);
+        line(c, '#ead2a0', a.s * 0.052, a.x, a.y, b.x, b.y);
+      }
+    }
+  }
+  function building(z        , side        , index        ) {
+    const x = side * (4.65 + rng(index + 37) * 1.1);
+    const p = project(x, 0, z);
+    const size = p.s;
+    const body = (1.1 + rng(index + 730) * 0.64) * size;
+    const wallH = (2.25 + rng(index + 53) * 1.74) * size;
+    const wallW = (1.65 + rng(index + 11) * 0.44) * size;
+    const f = p.x - wallW * 0.5;
+    if (f > width + size || f + wallW < -size) return;
+    const y = p.y - wallH;
+    const dx = -side * body * 0.45;
+    polygon(c, index % 2 ? '#684654' : '#84594f', f, y, f + dx, y - size * 0.27, f + dx, p.y - size * 0.25, f, p.y);
+    polygon(c, '#956a60', f, y, f + wallW, y, f + wallW, p.y, f, p.y);
+    c.fillStyle = '#594553';
+    c.fillRect(f + wallW * 0.38, p.y - size * 0.84, wallW * 0.24, size * 0.84);
+    polygon(c, '#703e45', f - size * 0.16,y, f+wallW*0.49,y-size*0.92, f+wallW+size*0.13,y);
+    polygon(c, '#bd785f', f-size*0.16,y, f+wallW*0.49,y-size*0.92, f+wallW*0.44,y-size*0.53);
+    for (let row = 0; row < 4; row++) {
+      const py = y + size * (0.23 + row * 0.32);
+      line(c, '#c68d7357', size * 0.015, f,py, f+wallW,py);
+    }
+    for (let j = 0; j < 2; j++) {
+      const xx = f + wallW * (0.23 + j * 0.55);
+      const yy = y + size * 0.53;
+      c.fillStyle = '#5b4b57';
+      c.fillRect(xx - size * 0.15, yy, size * 0.3, size * 0.54);
+      c.fillStyle = '#eaae74';
+      c.fillRect(xx - size * 0.10, yy + size * 0.06, size * 0.2, size * 0.39);
+      line(c, '#9d635b', size * 0.024, xx, yy, xx, yy + size * 0.47);
+    }
+  }
+  function tree(z        , side        , i        ) {
+    const p = project(side * (4.3 + rng(i + 8) * 2.8), 0, z);
+    const s = p.s;
+    if (p.x < -2.2 * s || p.x > width + 2.2 * s) return;
+    const lift = (1.72 + rng(i + 900) * 1.2) * s;
+    disk(c, p.x - s * 0.44, p.y - s * 0.04, s * 0.92, s * 0.16, '#2437334f');
+    line(c, '#594b42', 0.24*s, p.x,p.y,p.x+side*0.18*s,p.y-lift);
+    line(c, '#997651', 0.065*s, p.x-0.065*s,p.y-0.2*s,p.x+side*0.13*s,p.y-lift);
+    disk(c, p.x, p.y - lift, s * 0.93, s * 0.73, '#394e44');
+    disk(c, p.x - s * 0.37, p.y - lift-s*0.17, s * 0.62, s * 0.61, '#59674d');
+    disk(c, p.x + s * 0.39, p.y - lift-s*0.09, s * 0.63, s * 0.52, '#50644e');
+    disk(c, p.x + s * 0.07, p.y - lift-s*0.43, s * 0.62, s * 0.46, '#768361');
+    for (let j = 0; j < 5; j++) {
+      disk(c, p.x + (rng(i+j)-0.5)*1.16*s, p.y-lift+(rng(i+j+51)-0.6)*0.65*s,
+        s*0.043, s*0.042, j % 2 ? '#c9825e' : '#d69d64');
+    }
+  }
+  function brush(z        , index        ) {
+    for (let side = -1; side <= 1; side += 2) {
+      const px = side * (3.79 + rng(index + side + 192) * 0.8);
+      const p = project(px, 0, z);
+      const s = p.s;
+      if (p.x < -s || p.x > width + s || p.y > height + s) continue;
+      const lift = 0.32 + rng(index + side + 77) * 0.33;
+      disk(c, p.x-side*s*.13,p.y,s*.62,s*.10,'#303c393e');
+      disk(c, p.x,p.y-s*lift*.47,s*.53,s*lift*.56,'#4a5947');
+      for (let i = 0; i < 7; i++) {
+        const x = p.x + (i - 3) * s * .12;
+        const y = p.y + rng(index + i * 7) * s * .05;
+        const top = y - (0.19 + rng(index + i * 19 + side) * lift) * s;
+        const bend = (rng(index + i * 23) - .5) * s * .22;
+        polygon(c, i % 2 ? '#788060' : '#636f53', x - s * .06,y,x+bend,top,x+s*.025,y);
+        if ((index+i+side) % 4 === 0) disk(c,x+bend,top,s*.035,s*.038,'#d6a476');
+      }
+      if ((index + side) % 3 === 0) {
+        const rock = project(px * 1.16,0,z + .22);
+        polygon(c,'#776e61',rock.x-rock.s*.19,rock.y,rock.x-rock.s*.12,rock.y-rock.s*.14,
+          rock.x+rock.s*.06,rock.y-rock.s*.18,rock.x+rock.s*.19,rock.y-rock.s*.03,rock.x+rock.s*.13,rock.y);
+      }
+    }
+  }
+  function lantern(x        , z        , lit         ) {
+    const p = project(x, 0, z);
+    const s = p.s;
+    line(c, '#514352', s * 0.09, p.x,p.y,p.x,p.y-s*1.65);
+    line(c, '#534754', s * 0.07, p.x,p.y-s*1.63,p.x+s*0.35,p.y-s*1.63);
+    if (lit) disk(c, p.x+s*0.3,p.y-s*1.41,s*0.51,s*0.53, '#ffd07026');
+    c.fillStyle = '#514352';
+    c.fillRect(p.x+s*0.16,p.y-s*1.64,s*0.29,s*0.38);
+    c.fillStyle = lit ? '#ffdc92' : '#987b72';
+    c.fillRect(p.x+s*0.20,p.y-s*1.59,s*0.21,s*0.26);
+  }
+  function prop(item       , t        ) {
+    const z = item.z;
+    const x = item.kind === 'bug' ? bugX(item,t) : item.x;
+    const p = project(x, 0, z);
+    const s = p.s;
+    if (p.x < -2*s || p.x > width + 2*s || p.y > height + 1.4*s) return;
+    if (item.kind === 'coin') {
+      const height = isPitCoin(z) ? 0.85 : 0.36;
+      const pp = project(x, height + Math.sin(t * 5 + z * 0.4) * 0.042, z);
+      const flip = 0.48 + Math.abs(Math.cos(t * 5 + z * 0.19)) * 0.52;
+      disk(c, pp.x, pp.y, s * 0.25, s * 0.25, '#ffd17f41');
+      disk(c, pp.x, pp.y, s * 0.155 * flip, s * 0.177, '#b87755');
+      disk(c, pp.x, pp.y - s * 0.012, s * 0.12 * flip, s * 0.14, '#ffdb85');
+      return;
+    }
+    disk(c, p.x + 0.18*s, p.y + 0.035*s, s*0.55, s*0.15, '#48354168');
+    if (item.kind === 'bug') {
+      disk(c,p.x,p.y-s*0.16,s*0.43,s*0.21,'#51445b');
+      disk(c,p.x,p.y-s*0.23,s*0.38,s*0.14,'#8b5670');
+      for (let j = -1; j <= 1; j += 2) {
+        line(c, '#5c4360', s*0.035,p.x+j*s*0.13,p.y-s*0.29,p.x+j*s*0.19,p.y-s*(0.44+Math.sin(t*6)*0.018));
+        disk(c,p.x+j*s*0.185,p.y-s*0.43,s*0.073,s*0.071,'#ebcaac');
+        disk(c,p.x+j*s*0.176,p.y-s*0.44,s*0.03,s*0.035,'#392a40');
+      }
+      return;
+    }
+    const beam = item.kind === 'beam';
+    const h = beam ? 0.52 : 0.74;
+    const r = beam ? 0.65 : 0.45;
+    const a = project(x-r,h,z-0.38);
+    const b = project(x+r,h,z-0.38);
+    const d = project(x-r,h,z+0.40);
+    const e = project(x+r,h,z+0.40);
+    const fa = project(x-r,0,z-0.38);
+    const fb = project(x+r,0,z-0.38);
+    const rear = project(x+r,0,z+0.40);
+    const rich = item.kind === 'shard';
+    const spring = item.kind === 'spring';
+    polygon(c,rich ? '#8b9c69' : '#a96e47', b.x,b.y,e.x,e.y,rear.x,rear.y,fb.x,fb.y);
+    polygon(c,rich ? '#d6cf83' : '#efbd78', a.x,a.y,b.x,b.y,e.x,e.y,d.x,d.y);
+    polygon(c,rich ? '#7d8152' : '#936044', a.x,a.y,b.x,b.y,fb.x,fb.y,fa.x,fa.y);
+    line(c, '#f4c082',s*0.065,a.x,a.y,b.x,b.y);
+    line(c, '#c89563',s*0.064,a.x,a.y,fa.x,fa.y);
+    line(c, '#c89563',s*0.065,a.x+0.06*s,a.y+0.07*s,fb.x-0.07*s,fb.y-0.07*s);
+    line(c, '#c89563',s*0.065,b.x-0.06*s,b.y+0.07*s,fa.x+0.07*s,fa.y-0.07*s);
+    line(c, '#ac7551',s*0.055,fa.x,fa.y,fb.x,fb.y);
+    if (rich || spring) {
+      const xx = (a.x + b.x) / 2;
+      const yy = (a.y + fa.y) / 2;
+      polygon(c,'#5e554a',xx,yy-s*0.19,xx+s*0.18,yy,xx,yy+s*0.19,xx-s*0.18,yy);
+      polygon(c,rich ? '#d3ec9f':'#f2d590',xx,yy-s*0.13,xx+s*0.095,yy,xx,yy+s*0.13,xx-s*0.095,yy);
+    }
+  }
+  function pilgrim(trail       , girl         ) {
+    const a = trail.state;
+    const shadow = project(a.x, 0, a.z);
+    const p = project(a.x, a.y, a.z);
+    if (a.y > -0.07) disk(c,shadow.x,shadow.y,shadow.s*0.36,shadow.s*0.10,'#392e3988');
+    c.save();
+    c.translate(p.x,p.y);
+    c.scale(p.s,p.s);
+    c.rotate(a.vx * 0.028);
+    const gait = a.grounded ? Math.sin(a.time * 18) * 0.17 : -0.09;
+    const bob = a.grounded ? Math.abs(gait) * 0.085 : 0;
+    c.translate(0,-bob);
+    c.lineCap = 'round';
+    line(c,'#513849',0.16,-0.11,-0.52,-0.16+gait,-0.11);
+    line(c,'#665052',0.15,0.11,-0.53,0.15-gait,-0.12);
+    disk(c,-0.16+gait,-0.084,0.107,0.10,'#ba8866');
+    disk(c,0.15-gait,-0.077,0.105,0.10,'#d5a17c');
+    line(c,'#bf8e72',0.102,-0.24,-0.8,-0.35-gait*.14,-0.59+gait*.55);
+    line(c,'#d9a081',0.11,0.24,-0.82,0.36+gait*.14,-0.59-gait*.55);
+    polygon(c,'#99826a',-0.22,-0.92,0.21,-0.92,0.28,-0.48,0.12,-0.51,0.06,-0.47,-0.13,-0.52,-0.27,-0.47);
+    line(c,'#5f4149',0.065,-0.24,-0.56,0.24,-0.56);
+    disk(c, -0.02,-0.73,0.23,0.18,'#7a514e');
+    disk(c, -0.02,-0.76,0.21,0.157,'#8e6254');
+    line(c,'#a7785e',0.024,-0.16,-0.76,0.11,-0.77);
+    disk(c,0,-1.01,0.189,0.17,'#d7a484');
+    disk(c,0,-1.095,0.24,0.224,'#583643');
+    disk(c,-0.029,-1.16,0.191,0.145,'#79504c');
+    polygon(c,'#9d6b58',-0.19,-1.22,-0.09,-1.33,0.03,-1.27,0.13,-1.28,0.18,-1.13,0.054,-1.23,-0.08,-1.16);
+    if (girl) for (let i=0;i<6;i++) disk(c,-0.08-i*0.017,-0.98+i*0.047,0.074-i*.006,0.065,'#543540');
+    c.restore();
+  }
+  function paint(trail       , girl         ) {
+    const a = trail.state;
+    playerZ = a.z;
+    cameraZ = a.z - 5.7;
+    cameraX = center(a.z) + a.x * 0.55;
+    heading = (center(a.z + 0.5) - center(a.z - 0.5)) * 0.67;
+    c.drawImage(skyArt,0,0);
+    c.save();
+    c.translate(Math.sin(a.time * 74) * a.shake * 11, 0);
+    renderGroundField(a.z > 540);
+    let index = Math.floor((cameraZ + 91) / 3.8);
+    const cutoff = cameraZ + 0.8;
+    let cursor = 0;
+    for (; index * 3.8 > cutoff; index--) {
+      const z = index * 3.8;
+      while (cursor < trail.things.length && trail.things[cursor].z > z) {
+        const item = trail.things[cursor++];
+        if (!item.removed && item.z < cameraZ + 91) prop(item, a.time);
+      }
+      if (index % 2 === 0) {
+        const side = index % 4 === 0 ? 1 : -1;
+        if (z < 530 && index % 8 !== 0) building(z, side, index);
+        else tree(z, side, index);
+      } else tree(z, index % 4 === 1 ? 1 : -1, index);
+      brush(z, index);
+      if (Math.floor(z / CHECKPOINT) !== Math.floor((z - 3.8) / CHECKPOINT)) {
+        lantern(-3.46,z,z <= a.checkpoint + 4);
+        lantern(3.46,z,z <= a.checkpoint + 4);
+      }
+      if (z >= FINISH && z - 3.8 < FINISH) {
+        lantern(-2.9,z,true);
+        lantern(2.9,z,true);
+        const marker = project(0,1.9,z);
+        line(c,'#b4805b',marker.s*.06,marker.x,marker.y,marker.x,marker.y+marker.s*1.9);
+        polygon(c,'#d8aa73',marker.x,marker.y,marker.x+marker.s*0.72,marker.y+marker.s*0.15,marker.x,marker.y+marker.s*0.35);
+      }
+    }
+    if (!a.shield || Math.floor(a.time * 13) % 2) pilgrim(trail,girl);
+    for (const part of fragments) {
+      const dt = a.time - part.birth;
+      if (dt < 0 || dt > .5) continue;
+      const z = part.z + part.vz * dt;
+      if (z <= cutoff) continue;
+      const point = project(part.x + part.vx * dt, Math.max(.04, part.y + part.vy * dt - 4.5 * dt * dt), z);
+      c.globalAlpha = 1 - dt * 2;
+      disk(c,point.x,point.y,point.s * .055,point.s * .036,part.color);
+    }
+    c.restore();
+  }
+  return { resize, paint, effect };
+}
+
+                                                
+
+const find =                                      (id        ) => document.getElementById(id)     ;
+const canvas = find                   ('trail');
+const stage = canvas.parentElement ;
+const c = canvas.getContext('2d', { alpha: false }) ;
+const art = makeTrailArt(c);
+const cover = find('cover');
+const start = find                   ('start');
+const pauseButton = find                   ('pause');
+const sound = find                   ('sound');
+const touch = find('touch');
+const gesture = find('gesture');
+const progress = find                     ('progress');
+const notice = find('notice');
+const title = find('title');
+const destination = find('destination');
+const description = find('description');
+const keys = new Set        ();
+const pointers = new Map                ();
+const steering = new Map                ();
+const activeInput        = { steer: 0, brake: false, jump: false, dive: false };
+const buttons = ['left','right','brake','jump'].map(name => find                   (name));
+let clock = 0;
+let uptime = 0;
+let mode = 'intro';
+let girl = false;
+let muted = false;
+let jumpPressed = false;
+let divePressed = false;
+let audio                          ;
+let messageUntil = 0;
+let introPrompt = false;
+let trail = makeTrail(signal);
+const frequencies                                        = {
+  jump:[255,480,.13], air:[410,730,.15], land:[150,83,.12], coin:[690,960,.09],
+  wood:[210,115,.12], light:[520,1040,.37], hurt:[230,87,.26], lantern:[510,900,.24],
+  win:[550,1100,.55], lose:[180,80,.48],
+};
+function unlock() {
+  if (muted) return;
+  const Factory = window.AudioContext ?? (window                                                                ).webkitAudioContext;
+  if (!audio && Factory) audio = new Factory();
+  if (audio?.state === 'suspended') void audio.resume().catch(() => {});
+}
+function speak(message        ) {
+  if (muted || !window.speechSynthesis) return;
+  const phrase = new SpeechSynthesisUtterance(message);
+  phrase.lang = 'es';
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(phrase);
+}
+function beep(type        ) {
+  if (muted || audio?.state !== 'running') return;
+  const [low, high, length] = frequencies[type];
+  const oscillator = audio.createOscillator();
+  const gain = audio.createGain();
+  const at = audio.currentTime;
+  oscillator.type = type === 'wood' || type === 'land' ? 'triangle' : 'sine';
+  oscillator.frequency.setValueAtTime(low, at);
+  oscillator.frequency.exponentialRampToValueAtTime(high, at + length * .82);
+  gain.gain.setValueAtTime(.0001, at);
+  gain.gain.exponentialRampToValueAtTime(.044, at + .013);
+  gain.gain.exponentialRampToValueAtTime(.0001, at + length);
+  oscillator.connect(gain).connect(audio.destination);
+  oscillator.onended = () => { gain.disconnect(); oscillator.disconnect(); };
+  oscillator.start(at);
+  oscillator.stop(at + length);
+}
+function say(line        ) {
+  notice.textContent = line;
+  messageUntil = trail.state.time + 2.5;
+  notice.hidden = false;
+  speak(line);
+}
+function signal(event        ) {
+  beep(event);
+  art.effect(trail, event);
+  if (event === 'lantern') say(UI.checkpoint);
+  if (event === 'light') say(UI.shard);
+  if (event === 'hurt') say(UI.fell);
+  if (event === 'win' || event === 'lose') {
+    mode = event;
+    show();
+    speak(event === 'win' ? UI.win : UI.lose);
+  }
+}
+function refreshHud() {
+  const s = trail.state;
+  find('lives').textContent = String(s.lives);
+  find('coins').textContent = String(s.coins);
+  find('shards').textContent = s.shards + '/3';
+  progress.value = s.maxZ * 100 / FINISH;
+}
+function show() {
+  const playing = mode === 'playing';
+  cover.hidden = playing;
+  touch.hidden = gesture.hidden = !playing;
+  stage.toggleAttribute('data-playing', playing);
+  pauseButton.hidden = !playing;
+  find('stats').hidden = mode === 'intro';
+  find('avatars').hidden = mode !== 'intro';
+  if (playing) return;
+  notice.hidden = true;
+  clearInputs();
+  title.textContent = mode === 'intro' ? UI.chapter : mode === 'paused' ? UI.pause : mode === 'win' ? UI.win : UI.lose;
+  destination.textContent = FIELD;
+  description.textContent = mode === 'intro' ? TRAIL_UI.instructions : mode === 'paused' ? UI.short : mode === 'win' ? TRAIL_UI.complete : UI.retry;
+  start.textContent = mode === 'intro' ? UI.play : mode === 'paused' ? UI.continue : UI.again;
+}
+function resize() {
+  const box = canvas.getBoundingClientRect();
+  const factor = Math.min(1.5, window.devicePixelRatio || 1);
+  canvas.width = Math.max(1, Math.round(box.width * factor));
+  canvas.height = Math.max(1, Math.round(box.height * factor));
+  art.resize(canvas.width,canvas.height);
+  art.paint(trail,girl);
+}
+function held(action        ) {
+  for (const value of pointers.values()) if (value === action) return true;
+  return keys.has(action);
+}
+function clearInputs() {
+  keys.clear();
+  pointers.clear();
+  steering.clear();
+  jumpPressed = divePressed = false;
+  for (const button of buttons) button.classList.remove('pressed');
+}
+function begin() {
+  unlock();
+  const isResume = mode === 'paused';
+  if (!isResume) {
+    trail = makeTrail(signal);
+    introPrompt = false;
+    messageUntil = 0;
+  }
+  mode = 'playing';
+  clock = uptime = 0;
+  show();
+  start.blur();
+  if (!isResume) say(matchMedia('(pointer: coarse)').matches ? TRAIL_UI.run : TRAIL_UI.keyboard);
+}
+function pause() {
+  if (mode !== 'playing') return;
+  mode = 'paused';
+  show();
+  speak(UI.pause);
+}
+function frame(now        ) {
+  if (mode === 'playing') {
+    uptime += clock ? Math.min(0.1, (now - clock) / 1000) : 0;
+    clock = now;
+    while (uptime >= STEP && mode === 'playing') {
+      activeInput.steer = Number(held('right')) - Number(held('left'));
+      activeInput.brake = held('brake');
+      activeInput.jump = jumpPressed;
+      activeInput.dive = divePressed;
+      jumpPressed = divePressed = false;
+      trail.step(activeInput);
+      uptime -= STEP;
+    }
+    if (!introPrompt && trail.state.z > 106 && trail.state.z < 135) {
+      introPrompt = true;
+      say(TRAIL_UI.gap);
+    }
+    if (messageUntil <= trail.state.time) notice.hidden = true;
+    art.paint(trail,girl);
+    refreshHud();
+  }
+  requestAnimationFrame(frame);
+}
+
+const keyAction                        = {
+  ArrowLeft:'left', KeyA:'left', ArrowRight:'right', KeyD:'right',
+  Space:'jump', KeyW:'jump', ArrowUp:'jump', ArrowDown:'brake', KeyS:'brake',
+};
+const heldKeys = new Map               ();
+window.addEventListener('keydown', e => {
+  if (e.code === 'Escape') { pause(); return; }
+  const action = keyAction[e.code];
+  if (mode !== 'playing' || !action) return;
+  e.preventDefault();
+  if (e.repeat) return;
+  heldKeys.set(e.code,action);
+  keys.add(action);
+  if (action === 'jump') jumpPressed = true;
+  if (action === 'brake') divePressed = true;
+});
+window.addEventListener('keyup', e => {
+  const action = heldKeys.get(e.code);
+  if (!action) return;
+  heldKeys.delete(e.code);
+  if (![...heldKeys.values()].includes(action)) keys.delete(action);
+});
+window.addEventListener('blur', () => { heldKeys.clear(); clearInputs(); });
+document.addEventListener('visibilitychange', () => { if (document.hidden) pause(); });
+function cancelCallout(event       ) {
+  if (mode === 'playing' && event.cancelable) event.preventDefault();
+}
+stage.addEventListener('selectstart', cancelCallout);
+stage.addEventListener('contextmenu', cancelCallout);
+for (const surface of [touch, gesture]) {
+  surface.addEventListener('touchstart', cancelCallout, { passive: false });
+}
+gesture.addEventListener('pointerdown', event => {
+  if (event.pointerType === 'mouse' || event.button !== 0 || mode !== 'playing') return;
+  event.preventDefault();
+  gesture.setPointerCapture(event.pointerId);
+  const box = gesture.getBoundingClientRect();
+  if (event.clientX < box.left + box.width / 2) steering.set(event.pointerId, event.clientX);
+  else jumpPressed = true;
+});
+gesture.addEventListener('pointermove', event => {
+  const origin = steering.get(event.pointerId);
+  if (origin === undefined) return;
+  const dx = event.clientX - origin;
+  pointers.set(event.pointerId, Math.abs(dx) < 9 ? '' : dx < 0 ? 'left' : 'right');
+});
+function endGesture(event              ) {
+  steering.delete(event.pointerId);
+  pointers.delete(event.pointerId);
+}
+gesture.addEventListener('pointerup', endGesture);
+gesture.addEventListener('pointercancel', endGesture);
+gesture.addEventListener('lostpointercapture', endGesture);
+
+buttons.forEach(button => {
+  const action = button.id;
+  button.setAttribute('aria-label', action === 'brake' ? TRAIL_UI.brake : action === 'left' ? UI.left : action === 'right' ? UI.right : UI.jump);
+  button.addEventListener('pointerdown', e => {
+    if (e.button !== 0 || mode !== 'playing') return;
+    e.preventDefault();
+    button.setPointerCapture(e.pointerId);
+    pointers.set(e.pointerId,action);
+    button.classList.add('pressed');
+    if (action === 'jump') jumpPressed = true;
+    if (action === 'brake') divePressed = true;
+  });
+  function stop(e              ) {
+    pointers.delete(e.pointerId);
+    if (!held(action)) button.classList.remove('pressed');
+  }
+  button.addEventListener('pointercancel', stop);
+  button.addEventListener('pointerup', stop);
+  button.addEventListener('lostpointercapture', stop);
+  button.addEventListener('contextmenu', e => e.preventDefault());
+});
+for (const [id, word] of [['boy',UI.boy],['girl',UI.girl]]) {
+  const button = find                   (id);
+  button.textContent = word;
+  button.addEventListener('click', () => {
+    girl = id === 'girl';
+    find('girl').setAttribute('aria-pressed',String(girl));
+    find('boy').setAttribute('aria-pressed',String(!girl));
+    art.paint(trail,girl);
+    unlock();
+    speak(word);
+  });
+}
+sound.setAttribute('aria-label',UI.sound);
+sound.addEventListener('click', () => {
+  muted = !muted;
+  sound.setAttribute('aria-pressed',String(!muted));
+  sound.setAttribute('aria-label',muted ? UI.soundOff : UI.sound);
+  if (muted) window.speechSynthesis?.cancel();
+  else { unlock(); speak(UI.soundOn); }
+});
+pauseButton.setAttribute('aria-label',UI.pause);
+pauseButton.addEventListener('click',pause);
+start.addEventListener('click',begin);
+find('classic').setAttribute('aria-label',TRAIL_UI.classic);
+find('lives').setAttribute('aria-label',UI.life);
+find('coins').setAttribute('aria-label',UI.coins);
+find('shards').setAttribute('aria-label',UI.shards);
+progress.setAttribute('aria-label',UI.progress);
+function setVisibleHeight() {
+  const height = Math.floor(window.visualViewport?.height || window.innerHeight);
+  if (height <= 0) return;
+  document.documentElement.style.setProperty('--visible-height', height + 'px');
+  stage.toggleAttribute('data-short', height < 380);
+}
+window.visualViewport?.addEventListener('resize', setVisibleHeight);
+window.addEventListener('resize', setVisibleHeight);
+window.addEventListener('pageshow', setVisibleHeight);
+setVisibleHeight();
+new ResizeObserver(resize).observe(canvas);
+show();
+resize();
+requestAnimationFrame(frame);
+
+</script>
+</head>
+<body>
+<main>
+  <canvas id="trail" width="960" height="540"></canvas>
+  <header>
+    <a class="brand" id="classic" href="https://palabra-el-camino-la-huida.promisingflask5.chatgpt.site"><span aria-hidden="true">✦</span> Palabra</a>
+    <div class="toolset">
+      <button class="icon" id="sound" type="button" aria-pressed="true">♪</button>
+      <button class="icon pause-icon" id="pause" type="button" hidden><span aria-hidden="true"></span></button>
+    </div>
+  </header>
+  <div class="stats" id="stats" hidden>
+    <div class="counts">
+      <span><b class="heart" aria-hidden="true">♥</b> <output id="lives">3</output></span>
+      <span><b class="coin" aria-hidden="true">●</b> <output id="coins">0</output></span>
+      <span><b class="shard" aria-hidden="true">◆</b> <output id="shards">0/3</output></span>
+    </div>
+    <progress id="progress" max="100" value="0"></progress>
+  </div>
+  <div class="notice" id="notice" hidden aria-live="polite"></div>
+  <section id="cover" class="cover">
+    <div class="panel">
+      <div class="ornament" aria-hidden="true"><i></i>✦<i></i></div>
+      <h1 id="title"></h1>
+      <p id="destination"></p>
+      <p id="description"></p>
+      <button id="start" type="button"></button>
+      <div class="avatars" id="avatars">
+        <button id="boy" type="button" aria-pressed="true"></button>
+        <button id="girl" type="button" aria-pressed="false"></button>
+      </div>
+    </div>
+  </section>
+  <div class="gesture" id="gesture" aria-hidden="true" hidden></div>
+  <div class="touch" id="touch" hidden>
+    <div class="move">
+      <button id="left" type="button"><span aria-hidden="true"></span></button>
+      <button id="right" type="button"><span aria-hidden="true"></span></button>
+    </div>
+    <div class="move">
+      <button id="brake" type="button"><span aria-hidden="true"></span></button>
+      <button id="jump" type="button"><span aria-hidden="true"></span></button>
+    </div>
+  </div>
+</main>
+</body>
+</html>

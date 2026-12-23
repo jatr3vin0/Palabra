@@ -1,0 +1,3347 @@
+{
+  "build": "e07574d3bb3d63d67608c25be9cd324c4d4b7e784b6b716a4858f4bdefdf88ff",
+  "route": "fog",
+  "observations": {
+    "start": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 0,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": true,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 35,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0.06416666666666666,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0.016666666666666666,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "convencer"
+      },
+      "state": {
+        "x": 1,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 0.15833333333333333,
+        "a": 0.15833333333333333,
+        "room": 0,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 0,
+        "inv": -0.15833333333333333,
+        "tip": "Cava debajo de la caja para pulsar el interruptor.",
+        "msg": "",
+        "ttl": -0.15833333333333333,
+        "done": false,
+        "camera": 5,
+        "sky": "#836785",
+        "ground": "#745348",
+        "strike": -0.15833333333333333,
+        "score": "Sueño 2% · Aire 3.1",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": false,
+        "back": false,
+        "actionLabel": "",
+        "origin": {
+          "u": 0.11904761904761901,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "despierta a todos",
+        "lastLabel": "despierta a todos"
+      },
+      "enchanted": {
+        "sleep": 0.02596666666666666,
+        "sleepRate": 0.164,
+        "sleepLoss": 0,
+        "air": 3.15,
+        "depth": 0,
+        "density": "suelo",
+        "digRate": 0,
+        "softTimer": 0,
+        "collapses": 0,
+        "airLoss": 0,
+        "airRests": 0,
+        "shaft": -1,
+        "dugFog": false,
+        "gateDenied": 0,
+        "boxY": 1.25,
+        "boxV": 0,
+        "boxDropping": false,
+        "plate": false,
+        "switchHits": 0,
+        "swarmX": 9.512471915758345,
+        "swarmTarget": 9.51,
+        "swarmHits": 0,
+        "warning": 0,
+        "beat": 0,
+        "buzzStage": 0,
+        "critTimes": [],
+        "nested": [
+          true,
+          true
+        ],
+        "giantAwake": false,
+        "giantRide": false,
+        "belly": 1.1431070279778797,
+        "perch": false,
+        "wakings": 0,
+        "giantHits": 0,
+        "alarm": false,
+        "workers": [
+          {
+            "x": 2.39,
+            "goal": 4.72,
+            "done": false
+          },
+          {
+            "x": 3.36,
+            "goal": 8.41,
+            "done": false
+          }
+        ],
+        "dreamTime": 0,
+        "dreamStart": 0,
+        "dreamWon": 0,
+        "dreamSeen": 0,
+        "bubbles": [],
+        "herbs": [
+          [],
+          []
+        ],
+        "fog": 0,
+        "shadowPulses": 0
+      },
+      "prompt": "Cava debajo de la caja para pulsar el interruptor.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "despierta a todos",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1872.0999999977648
+        }
+      ],
+      "tones": [],
+      "buffers": []
+    },
+    "surface-cannot-unlock": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 1,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": true,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 35,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0.06416666666666666,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0.016666666666666666,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "convencer"
+      },
+      "state": {
+        "x": 5.84,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 1.5999999999999968,
+        "a": 1.5999999999999968,
+        "room": 0,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 1,
+        "coins": 2,
+        "inv": -1.5999999999999968,
+        "tip": "Cava debajo de la caja para pulsar el interruptor.",
+        "msg": "Hierba amarga · Sueño a cero",
+        "ttl": 0.2833333333333353,
+        "done": false,
+        "camera": 5,
+        "sky": "#836785",
+        "ground": "#745348",
+        "strike": -1.5999999999999968,
+        "score": "Sueño 4% · Aire 3.1",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": false,
+        "back": false,
+        "actionLabel": "Cava",
+        "origin": {
+          "u": 0.58,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "debajo",
+        "lastLabel": "debajo"
+      },
+      "enchanted": {
+        "sleep": 0.041566666666666675,
+        "sleepRate": 0.043,
+        "sleepLoss": 0,
+        "air": 3.15,
+        "depth": 0,
+        "density": "dura",
+        "digRate": 0,
+        "softTimer": 0,
+        "collapses": 0,
+        "airLoss": 0,
+        "airRests": 0,
+        "shaft": -1,
+        "dugFog": false,
+        "gateDenied": 0,
+        "boxY": 1.25,
+        "boxV": 0,
+        "boxDropping": false,
+        "plate": false,
+        "switchHits": 0,
+        "swarmX": 9.519432632935748,
+        "swarmTarget": 9.51,
+        "swarmHits": 0,
+        "warning": 0,
+        "beat": 0,
+        "buzzStage": 0,
+        "critTimes": [],
+        "nested": [
+          true,
+          true
+        ],
+        "giantAwake": false,
+        "giantRide": false,
+        "belly": 0.7758538811344133,
+        "perch": false,
+        "wakings": 0,
+        "giantHits": 0,
+        "alarm": false,
+        "workers": [
+          {
+            "x": 2.39,
+            "goal": 4.72,
+            "done": false
+          },
+          {
+            "x": 3.36,
+            "goal": 8.41,
+            "done": false
+          }
+        ],
+        "dreamTime": 0,
+        "dreamStart": 0,
+        "dreamWon": 0,
+        "dreamSeen": 0,
+        "bubbles": [],
+        "herbs": [
+          [
+            0
+          ],
+          []
+        ],
+        "fog": 0,
+        "shadowPulses": 0
+      },
+      "prompt": "Cava debajo de la caja para pulsar el interruptor.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "despierta a todos",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1872.0999999977648
+        }
+      ],
+      "tones": [
+        {
+          "value": 546,
+          "time": 0.8957709750566893,
+          "at": 2591.89999999851
+        },
+        {
+          "value": 1204,
+          "time": 0.8957709750566893,
+          "at": 2592
+        },
+        {
+          "value": 1078,
+          "time": 0.8957709750566893,
+          "at": 2592.099999997765
+        },
+        {
+          "value": 644,
+          "time": 0.8957709750566893,
+          "at": 2592.199999999255
+        },
+        {
+          "value": 546,
+          "time": 0.9160884353741496,
+          "at": 2608.89999999851
+        },
+        {
+          "value": 728,
+          "time": 1.9667913832199546,
+          "at": 3657.5
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 1.9667913832199546,
+          "at": 3657.7999999970198
+        },
+        {
+          "value": 728,
+          "time": 1.9667913832199546,
+          "at": 3657.7999999970198
+        }
+      ],
+      "buffers": []
+    },
+    "physical-drop": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 1,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": true,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 35,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0.06416666666666666,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0.016666666666666666,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "convencer"
+      },
+      "state": {
+        "x": 5.206666666666669,
+        "y": -0.8265000000000006,
+        "v": 0,
+        "vx": 0,
+        "t": 2.1583333333333283,
+        "a": 2.1583333333333283,
+        "room": 0,
+        "dir": -1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": true,
+        "axis": 0,
+        "coins": 2,
+        "inv": -2.1583333333333283,
+        "tip": "Cava debajo de la caja para pulsar el interruptor.",
+        "msg": "Debajo · La caja cae",
+        "ttl": 1.25,
+        "done": false,
+        "camera": 5,
+        "sky": "#836785",
+        "ground": "#745348",
+        "strike": 0.003333333333333185,
+        "score": "Sueño 11% · Aire 2.9",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 0.72,
+        "rise": 0,
+        "front": false,
+        "back": false,
+        "actionLabel": "Cava",
+        "origin": {
+          "u": 0.5196825396825399,
+          "v": 0.7117513980681242
+        },
+        "nearLabel": "debajo",
+        "lastLabel": "debajo"
+      },
+      "enchanted": {
+        "sleep": 0.11397500000000015,
+        "sleepRate": 0.164,
+        "sleepLoss": 0,
+        "air": 2.947416666666668,
+        "depth": 0.8265000000000006,
+        "density": "blanda",
+        "digRate": 2.61,
+        "softTimer": 0.05833333333333333,
+        "collapses": 0,
+        "airLoss": 0,
+        "airRests": 0,
+        "shaft": -1,
+        "dugFog": false,
+        "gateDenied": 0,
+        "boxY": 1.2490715277777777,
+        "boxV": -0.11141666666666666,
+        "boxDropping": true,
+        "plate": false,
+        "switchHits": 0,
+        "swarmX": 9.519791543893424,
+        "swarmTarget": 9.51,
+        "swarmHits": 0,
+        "warning": 0,
+        "beat": 0,
+        "buzzStage": 0,
+        "critTimes": [],
+        "nested": [
+          true,
+          true
+        ],
+        "giantAwake": false,
+        "giantRide": false,
+        "belly": 0.9271156028475408,
+        "perch": false,
+        "wakings": 0,
+        "giantHits": 0,
+        "alarm": false,
+        "workers": [
+          {
+            "x": 2.39,
+            "goal": 4.72,
+            "done": false
+          },
+          {
+            "x": 3.36,
+            "goal": 8.41,
+            "done": false
+          }
+        ],
+        "dreamTime": 0,
+        "dreamStart": 0,
+        "dreamWon": 0,
+        "dreamSeen": 0,
+        "bubbles": [],
+        "herbs": [
+          [
+            0
+          ],
+          []
+        ],
+        "fog": 0,
+        "shadowPulses": 0
+      },
+      "prompt": "Cava debajo de la caja para pulsar el interruptor.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "despierta a todos",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1872.0999999977648
+        }
+      ],
+      "tones": [
+        {
+          "value": 546,
+          "time": 0.8957709750566893,
+          "at": 2591.89999999851
+        },
+        {
+          "value": 1204,
+          "time": 0.8957709750566893,
+          "at": 2592
+        },
+        {
+          "value": 1078,
+          "time": 0.8957709750566893,
+          "at": 2592.099999997765
+        },
+        {
+          "value": 644,
+          "time": 0.8957709750566893,
+          "at": 2592.199999999255
+        },
+        {
+          "value": 546,
+          "time": 0.9160884353741496,
+          "at": 2608.89999999851
+        },
+        {
+          "value": 728,
+          "time": 1.9667913832199546,
+          "at": 3657.5
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 1.9667913832199546,
+          "at": 3657.7999999970198
+        },
+        {
+          "value": 728,
+          "time": 1.9667913832199546,
+          "at": 3657.7999999970198
+        },
+        {
+          "value": 168,
+          "time": 2.785294784580499,
+          "at": 4474.099999997765
+        }
+      ],
+      "buffers": []
+    },
+    "plate-reward": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 1,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": true,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 35,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0.06416666666666666,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0.016666666666666666,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "convencer"
+      },
+      "state": {
+        "x": 5.206666666666669,
+        "y": -0.98,
+        "v": 0,
+        "vx": 0,
+        "t": 2.6833333333333265,
+        "a": 2.6833333333333265,
+        "room": 0,
+        "dir": -1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": true,
+        "axis": 0,
+        "coins": 5,
+        "inv": -2.6833333333333265,
+        "tip": "Sube con cuidado al vientre del gigante.",
+        "msg": "Debajo · Interruptor activado",
+        "ttl": 1.2416666666666667,
+        "done": false,
+        "camera": 5,
+        "sky": "#836785",
+        "ground": "#745348",
+        "strike": -0.5216666666666675,
+        "score": "Sueño 20% · Aire 2.2",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 0.72,
+        "rise": 0,
+        "front": false,
+        "back": false,
+        "actionLabel": "Cava",
+        "origin": {
+          "u": 0.5196825396825399,
+          "v": 0.7218962887646162
+        },
+        "nearLabel": "abierto",
+        "lastLabel": "abierto"
+      },
+      "enchanted": {
+        "sleep": 0.20007499999999953,
+        "sleepRate": 0.164,
+        "sleepLoss": 0,
+        "air": 2.196666666666674,
+        "depth": 0.98,
+        "density": "blanda",
+        "digRate": 2.61,
+        "softTimer": 0.5833333333333337,
+        "collapses": 0,
+        "airLoss": 0,
+        "airRests": 0,
+        "shaft": -1,
+        "dugFog": false,
+        "gateDenied": 0,
+        "boxY": -0.61,
+        "boxV": 0,
+        "boxDropping": false,
+        "plate": true,
+        "switchHits": 1,
+        "swarmX": 9.51991869330896,
+        "swarmTarget": 9.51,
+        "swarmHits": 0,
+        "warning": 0,
+        "beat": 0,
+        "buzzStage": 0,
+        "critTimes": [],
+        "nested": [
+          true,
+          true
+        ],
+        "giantAwake": false,
+        "giantRide": false,
+        "belly": 1.263164888280212,
+        "perch": false,
+        "wakings": 0,
+        "giantHits": 0,
+        "alarm": false,
+        "workers": [
+          {
+            "x": 2.39,
+            "goal": 4.72,
+            "done": false
+          },
+          {
+            "x": 3.36,
+            "goal": 8.41,
+            "done": false
+          }
+        ],
+        "dreamTime": 0,
+        "dreamStart": 0,
+        "dreamWon": 0,
+        "dreamSeen": 0,
+        "bubbles": [],
+        "herbs": [
+          [
+            0
+          ],
+          []
+        ],
+        "fog": 0,
+        "shadowPulses": 0
+      },
+      "prompt": "Sube con cuidado al vientre del gigante.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "despierta a todos",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1872.0999999977648
+        },
+        {
+          "text": "Sube con cuidado al vientre del gigante.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5123.89999999851
+        }
+      ],
+      "tones": [
+        {
+          "value": 546,
+          "time": 0.8957709750566893,
+          "at": 2591.89999999851
+        },
+        {
+          "value": 1204,
+          "time": 0.8957709750566893,
+          "at": 2592
+        },
+        {
+          "value": 1078,
+          "time": 0.8957709750566893,
+          "at": 2592.099999997765
+        },
+        {
+          "value": 644,
+          "time": 0.8957709750566893,
+          "at": 2592.199999999255
+        },
+        {
+          "value": 546,
+          "time": 0.9160884353741496,
+          "at": 2608.89999999851
+        },
+        {
+          "value": 728,
+          "time": 1.9667913832199546,
+          "at": 3657.5
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 1.9667913832199546,
+          "at": 3657.7999999970198
+        },
+        {
+          "value": 728,
+          "time": 1.9667913832199546,
+          "at": 3657.7999999970198
+        },
+        {
+          "value": 168,
+          "time": 2.785294784580499,
+          "at": 4474.099999997765
+        },
+        {
+          "value": 168,
+          "time": 3.4354535147392293,
+          "at": 5123.79999999702
+        },
+        {
+          "value": 546,
+          "time": 3.4354535147392293,
+          "at": 5123.89999999851
+        },
+        {
+          "value": 1204,
+          "time": 3.4354535147392293,
+          "at": 5123.89999999851
+        }
+      ],
+      "buffers": []
+    },
+    "daylight-still-rate": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 1,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": true,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 35,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0.06416666666666666,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0.016666666666666666,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "convencer"
+      },
+      "state": {
+        "x": 6.190666666666667,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 3.058333333333325,
+        "a": 3.058333333333325,
+        "room": 0,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 5,
+        "inv": -3.058333333333325,
+        "tip": "Sube con cuidado al vientre del gigante.",
+        "msg": "Debajo · Interruptor activado",
+        "ttl": 0.866666666666668,
+        "done": false,
+        "camera": 5,
+        "sky": "#836785",
+        "ground": "#745348",
+        "strike": -0.8966666666666662,
+        "score": "Sueño 24% · Aire 2.3",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": false,
+        "back": false,
+        "actionLabel": "Cava",
+        "origin": {
+          "u": 0.6133968253968254,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "abierto",
+        "lastLabel": "abierto"
+      },
+      "enchanted": {
+        "sleep": 0.24140833333333234,
+        "sleepRate": 0.164,
+        "sleepLoss": 0,
+        "air": 2.310416666666674,
+        "depth": 0,
+        "density": "dura",
+        "digRate": 0,
+        "softTimer": 0.2268333333333334,
+        "collapses": 0,
+        "airLoss": 0,
+        "airRests": 0,
+        "shaft": -1,
+        "dugFog": false,
+        "gateDenied": 0,
+        "boxY": -0.61,
+        "boxV": 0,
+        "boxDropping": false,
+        "plate": true,
+        "switchHits": 1,
+        "swarmX": 9.519958498557674,
+        "swarmTarget": 9.51,
+        "swarmHits": 0,
+        "warning": 0,
+        "beat": 0,
+        "buzzStage": 0,
+        "critTimes": [],
+        "nested": [
+          true,
+          true
+        ],
+        "giantAwake": false,
+        "giantRide": false,
+        "belly": 1.2675571228642943,
+        "perch": false,
+        "wakings": 0,
+        "giantHits": 0,
+        "alarm": false,
+        "workers": [
+          {
+            "x": 2.39,
+            "goal": 4.72,
+            "done": false
+          },
+          {
+            "x": 3.36,
+            "goal": 8.41,
+            "done": false
+          }
+        ],
+        "dreamTime": 0,
+        "dreamStart": 0,
+        "dreamWon": 0,
+        "dreamSeen": 0,
+        "bubbles": [],
+        "herbs": [
+          [
+            0
+          ],
+          []
+        ],
+        "fog": 0,
+        "shadowPulses": 0
+      },
+      "prompt": "Sube con cuidado al vientre del gigante.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "despierta a todos",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1872.0999999977648
+        },
+        {
+          "text": "Sube con cuidado al vientre del gigante.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5123.89999999851
+        }
+      ],
+      "tones": [
+        {
+          "value": 546,
+          "time": 0.8957709750566893,
+          "at": 2591.89999999851
+        },
+        {
+          "value": 1204,
+          "time": 0.8957709750566893,
+          "at": 2592
+        },
+        {
+          "value": 1078,
+          "time": 0.8957709750566893,
+          "at": 2592.099999997765
+        },
+        {
+          "value": 644,
+          "time": 0.8957709750566893,
+          "at": 2592.199999999255
+        },
+        {
+          "value": 546,
+          "time": 0.9160884353741496,
+          "at": 2608.89999999851
+        },
+        {
+          "value": 728,
+          "time": 1.9667913832199546,
+          "at": 3657.5
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 1.9667913832199546,
+          "at": 3657.7999999970198
+        },
+        {
+          "value": 728,
+          "time": 1.9667913832199546,
+          "at": 3657.7999999970198
+        },
+        {
+          "value": 168,
+          "time": 2.785294784580499,
+          "at": 4474.099999997765
+        },
+        {
+          "value": 168,
+          "time": 3.4354535147392293,
+          "at": 5123.79999999702
+        },
+        {
+          "value": 546,
+          "time": 3.4354535147392293,
+          "at": 5123.89999999851
+        },
+        {
+          "value": 1204,
+          "time": 3.4354535147392293,
+          "at": 5123.89999999851
+        },
+        {
+          "value": 546,
+          "time": 3.447063492063492,
+          "at": 5140.39999999851
+        }
+      ],
+      "buffers": []
+    },
+    "fog-doubles-still-rate": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 1,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": true,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 35,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0.06416666666666666,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0.016666666666666666,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "convencer"
+      },
+      "state": {
+        "x": 1.04,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 4.058333333333325,
+        "a": 0.24166666666666664,
+        "room": 1,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 5,
+        "inv": -4.058333333333325,
+        "tip": "Niebla · Busca hierba y respira bajo tierra.",
+        "msg": "Niebla · El sueño avanza más rápido",
+        "ttl": 1.0083333333333342,
+        "done": false,
+        "camera": 5,
+        "sky": "#827183",
+        "ground": "#745348",
+        "strike": -1.8966666666666627,
+        "score": "Sueño 35% · Aire 3.1",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": false,
+        "back": false,
+        "actionLabel": "",
+        "origin": {
+          "u": 0.12285714285714285,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "aire",
+        "lastLabel": "aire"
+      },
+      "enchanted": {
+        "sleep": 0.35630833333333267,
+        "sleepRate": 0.328,
+        "sleepLoss": 0,
+        "air": 3.15,
+        "depth": 0,
+        "density": "suelo",
+        "digRate": 0,
+        "softTimer": 0,
+        "collapses": 0,
+        "airLoss": 0,
+        "airRests": 0,
+        "shaft": -1,
+        "dugFog": false,
+        "gateDenied": 0,
+        "boxY": -0.61,
+        "boxV": 0,
+        "boxDropping": false,
+        "plate": true,
+        "switchHits": 1,
+        "swarmX": 9.513516917324285,
+        "swarmTarget": 9.51,
+        "swarmHits": 0,
+        "warning": 0,
+        "beat": 0,
+        "buzzStage": 0,
+        "critTimes": [
+          3.133333333333325,
+          3.52499999999999
+        ],
+        "nested": [
+          true,
+          true
+        ],
+        "giantAwake": false,
+        "giantRide": false,
+        "belly": 0.7609446679777236,
+        "perch": false,
+        "wakings": 0,
+        "giantHits": 0,
+        "alarm": false,
+        "workers": [
+          {
+            "x": 2.39,
+            "goal": 4.72,
+            "done": false
+          },
+          {
+            "x": 3.36,
+            "goal": 8.41,
+            "done": false
+          }
+        ],
+        "dreamTime": 0,
+        "dreamStart": 0,
+        "dreamWon": 0,
+        "dreamSeen": 0,
+        "bubbles": [],
+        "herbs": [
+          [
+            0
+          ],
+          []
+        ],
+        "fog": 0.172475,
+        "shadowPulses": 0
+      },
+      "prompt": "Niebla · Busca hierba y respira bajo tierra.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "despierta a todos",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1872.0999999977648
+        },
+        {
+          "text": "Sube con cuidado al vientre del gigante.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5123.89999999851
+        },
+        {
+          "text": "aire",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5809.39999999851
+        }
+      ],
+      "tones": [
+        {
+          "value": 546,
+          "time": 0.8957709750566893,
+          "at": 2591.89999999851
+        },
+        {
+          "value": 1204,
+          "time": 0.8957709750566893,
+          "at": 2592
+        },
+        {
+          "value": 1078,
+          "time": 0.8957709750566893,
+          "at": 2592.099999997765
+        },
+        {
+          "value": 644,
+          "time": 0.8957709750566893,
+          "at": 2592.199999999255
+        },
+        {
+          "value": 546,
+          "time": 0.9160884353741496,
+          "at": 2608.89999999851
+        },
+        {
+          "value": 728,
+          "time": 1.9667913832199546,
+          "at": 3657.5
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 1.9667913832199546,
+          "at": 3657.7999999970198
+        },
+        {
+          "value": 728,
+          "time": 1.9667913832199546,
+          "at": 3657.7999999970198
+        },
+        {
+          "value": 168,
+          "time": 2.785294784580499,
+          "at": 4474.099999997765
+        },
+        {
+          "value": 168,
+          "time": 3.4354535147392293,
+          "at": 5123.79999999702
+        },
+        {
+          "value": 546,
+          "time": 3.4354535147392293,
+          "at": 5123.89999999851
+        },
+        {
+          "value": 1204,
+          "time": 3.4354535147392293,
+          "at": 5123.89999999851
+        },
+        {
+          "value": 546,
+          "time": 3.447063492063492,
+          "at": 5140.39999999851
+        },
+        {
+          "value": 366.79999999999995,
+          "time": 3.9956349206349207,
+          "at": 5690.39999999851
+        },
+        {
+          "value": 461.99999999999994,
+          "time": 4.4861564625850345,
+          "at": 6175.5
+        },
+        {
+          "value": 728,
+          "time": 4.497766439909297,
+          "at": 6190.599999997765
+        },
+        {
+          "value": 728,
+          "time": 4.497766439909297,
+          "at": 6190.599999997765
+        }
+      ],
+      "buffers": []
+    },
+    "gate-requires-real-air-pocket": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 4,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": true,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 35,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0.06416666666666666,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0.016666666666666666,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "convencer"
+      },
+      "state": {
+        "x": 8.973333333333333,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 6.975000000000136,
+        "a": 3.1583333333333248,
+        "room": 1,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 1,
+        "coins": 11,
+        "inv": -6.975000000000136,
+        "tip": "Niebla · Busca hierba y respira bajo tierra.",
+        "msg": "Salida · Usa una bolsa de aire",
+        "ttl": 1.2416666666666667,
+        "done": false,
+        "camera": 5,
+        "sky": "#827183",
+        "ground": "#745348",
+        "strike": -4.813333333333363,
+        "score": "Sueño 10% · Aire 3.1",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": false,
+        "back": false,
+        "actionLabel": "",
+        "origin": {
+          "u": 0.8784126984126983,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "salida",
+        "lastLabel": "salida"
+      },
+      "enchanted": {
+        "sleep": 0.1089333333333335,
+        "sleepRate": 0.086,
+        "sleepLoss": 0,
+        "air": 3.15,
+        "depth": 0,
+        "density": "suelo",
+        "digRate": 0,
+        "softTimer": 0,
+        "collapses": 0,
+        "airLoss": 0,
+        "airRests": 0,
+        "shaft": -1,
+        "dugFog": false,
+        "gateDenied": 1,
+        "boxY": -0.61,
+        "boxV": 0,
+        "boxDropping": false,
+        "plate": true,
+        "switchHits": 1,
+        "swarmX": 9.519965311965066,
+        "swarmTarget": 9.51,
+        "swarmHits": 0,
+        "warning": 0,
+        "beat": 1,
+        "buzzStage": 1,
+        "critTimes": [
+          3.133333333333325,
+          3.52499999999999,
+          6.950000000000135
+        ],
+        "nested": [
+          true,
+          true
+        ],
+        "giantAwake": false,
+        "giantRide": false,
+        "belly": 1.0815735189121527,
+        "perch": false,
+        "wakings": 0,
+        "giantHits": 0,
+        "alarm": false,
+        "workers": [
+          {
+            "x": 2.39,
+            "goal": 4.72,
+            "done": false
+          },
+          {
+            "x": 3.36,
+            "goal": 8.41,
+            "done": false
+          }
+        ],
+        "dreamTime": 0,
+        "dreamStart": 0,
+        "dreamWon": 0,
+        "dreamSeen": 0,
+        "bubbles": [],
+        "herbs": [
+          [
+            0
+          ],
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        "fog": 0.44372499999999915,
+        "shadowPulses": 1
+      },
+      "prompt": "Niebla · Busca hierba y respira bajo tierra.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "despierta a todos",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1872.0999999977648
+        },
+        {
+          "text": "Sube con cuidado al vientre del gigante.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5123.89999999851
+        },
+        {
+          "text": "aire",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5809.39999999851
+        }
+      ],
+      "tones": [
+        {
+          "value": 546,
+          "time": 0.8957709750566893,
+          "at": 2591.89999999851
+        },
+        {
+          "value": 1204,
+          "time": 0.8957709750566893,
+          "at": 2592
+        },
+        {
+          "value": 1078,
+          "time": 0.8957709750566893,
+          "at": 2592.099999997765
+        },
+        {
+          "value": 644,
+          "time": 0.8957709750566893,
+          "at": 2592.199999999255
+        },
+        {
+          "value": 546,
+          "time": 0.9160884353741496,
+          "at": 2608.89999999851
+        },
+        {
+          "value": 728,
+          "time": 1.9667913832199546,
+          "at": 3657.5
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 1.9667913832199546,
+          "at": 3657.7999999970198
+        },
+        {
+          "value": 728,
+          "time": 1.9667913832199546,
+          "at": 3657.7999999970198
+        },
+        {
+          "value": 168,
+          "time": 2.785294784580499,
+          "at": 4474.099999997765
+        },
+        {
+          "value": 168,
+          "time": 3.4354535147392293,
+          "at": 5123.79999999702
+        },
+        {
+          "value": 546,
+          "time": 3.4354535147392293,
+          "at": 5123.89999999851
+        },
+        {
+          "value": 1204,
+          "time": 3.4354535147392293,
+          "at": 5123.89999999851
+        },
+        {
+          "value": 546,
+          "time": 3.447063492063492,
+          "at": 5140.39999999851
+        },
+        {
+          "value": 366.79999999999995,
+          "time": 3.9956349206349207,
+          "at": 5690.39999999851
+        },
+        {
+          "value": 461.99999999999994,
+          "time": 4.4861564625850345,
+          "at": 6175.5
+        },
+        {
+          "value": 728,
+          "time": 4.497766439909297,
+          "at": 6190.599999997765
+        },
+        {
+          "value": 728,
+          "time": 4.497766439909297,
+          "at": 6190.599999997765
+        },
+        {
+          "value": 546,
+          "time": 5.615226757369615,
+          "at": 7307.099999997765
+        },
+        {
+          "value": 1204,
+          "time": 5.615226757369615,
+          "at": 7307.199999999255
+        },
+        {
+          "value": 1078,
+          "time": 5.615226757369615,
+          "at": 7307.199999999255
+        },
+        {
+          "value": 644,
+          "time": 5.615226757369615,
+          "at": 7307.29999999702
+        },
+        {
+          "value": 546,
+          "time": 5.635544217687075,
+          "at": 7323.79999999702
+        },
+        {
+          "value": 546,
+          "time": 6.387290249433107,
+          "at": 8074.099999997765
+        },
+        {
+          "value": 1204,
+          "time": 6.387290249433107,
+          "at": 8074.099999997765
+        },
+        {
+          "value": 1078,
+          "time": 6.387290249433107,
+          "at": 8074.099999997765
+        },
+        {
+          "value": 840,
+          "time": 6.387290249433107,
+          "at": 8074.199999999255
+        },
+        {
+          "value": 546,
+          "time": 6.395997732426304,
+          "at": 8090.199999999255
+        },
+        {
+          "value": 728,
+          "time": 6.68624716553288,
+          "at": 8373.5
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 6.68624716553288,
+          "at": 8374
+        },
+        {
+          "value": 728,
+          "time": 6.68624716553288,
+          "at": 8374.099999997765
+        },
+        {
+          "value": 546,
+          "time": 7.165158730158731,
+          "at": 8857.39999999851
+        },
+        {
+          "value": 1204,
+          "time": 7.165158730158731,
+          "at": 8857.5
+        },
+        {
+          "value": 1078,
+          "time": 7.165158730158731,
+          "at": 8857.599999997765
+        },
+        {
+          "value": 546,
+          "time": 7.185476190476191,
+          "at": 8874.29999999702
+        },
+        {
+          "value": 728,
+          "time": 7.446700680272109,
+          "at": 9140.29999999702
+        },
+        {
+          "value": 1484,
+          "time": 7.446700680272109,
+          "at": 9140.5
+        },
+        {
+          "value": 728,
+          "time": 7.446700680272109,
+          "at": 9140.5
+        },
+        {
+          "value": 728,
+          "time": 8.236179138321996,
+          "at": 9926.29999999702
+        },
+        {
+          "value": 728,
+          "time": 8.236179138321996,
+          "at": 9926.39999999851
+        },
+        {
+          "value": 366.79999999999995,
+          "time": 8.697675736961452,
+          "at": 10390.29999999702
+        },
+        {
+          "value": 168,
+          "time": 8.735408163265307,
+          "at": 10423.5
+        }
+      ],
+      "buffers": []
+    },
+    "touch-cava-in-fog": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 4,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": true,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 35,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.016666666666666666,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0.06416666666666666,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0.016666666666666666,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "convencer"
+      },
+      "state": {
+        "x": 8.306666666666668,
+        "y": -0.6096666666666657,
+        "v": 0,
+        "vx": 0,
+        "t": 7.7333333333335075,
+        "a": 3.9166666666666554,
+        "room": 1,
+        "dir": -1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": true,
+        "axis": 0,
+        "coins": 11,
+        "inv": -7.7333333333335075,
+        "tip": "Niebla · Busca hierba y respira bajo tierra.",
+        "msg": "Aire · Respira en la bolsa",
+        "ttl": 1.2166666666666668,
+        "done": false,
+        "camera": 5,
+        "sky": "#827183",
+        "ground": "#745348",
+        "strike": -0.1716666666666668,
+        "score": "Sueño 31% · Aire 3.1",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 0.72,
+        "rise": 0,
+        "front": false,
+        "back": false,
+        "actionLabel": "Cava",
+        "origin": {
+          "u": 0.8149206349206352,
+          "v": 0.6974207761396373
+        },
+        "nearLabel": "salida",
+        "lastLabel": "salida"
+      },
+      "enchanted": {
+        "sleep": 0.3173333333333332,
+        "sleepRate": 0.328,
+        "sleepLoss": 0,
+        "air": 3.15,
+        "depth": 0.6096666666666657,
+        "density": "dura",
+        "digRate": 1.24,
+        "softTimer": 0,
+        "collapses": 0,
+        "airLoss": 0,
+        "airRests": 1,
+        "shaft": 3,
+        "dugFog": true,
+        "gateDenied": 1,
+        "boxY": -0.61,
+        "boxV": 0,
+        "boxDropping": false,
+        "plate": true,
+        "switchHits": 1,
+        "swarmX": 9.51999109644976,
+        "swarmTarget": 9.51,
+        "swarmHits": 0,
+        "warning": 0,
+        "beat": 2,
+        "buzzStage": 2,
+        "critTimes": [
+          3.133333333333325,
+          3.52499999999999,
+          6.950000000000135,
+          7.341666666666821
+        ],
+        "nested": [
+          true,
+          true
+        ],
+        "giantAwake": false,
+        "giantRide": false,
+        "belly": 1.2379529505827676,
+        "perch": false,
+        "wakings": 0,
+        "giantHits": 0,
+        "alarm": false,
+        "workers": [
+          {
+            "x": 2.39,
+            "goal": 4.72,
+            "done": false
+          },
+          {
+            "x": 3.36,
+            "goal": 8.41,
+            "done": false
+          }
+        ],
+        "dreamTime": 0,
+        "dreamStart": 0,
+        "dreamWon": 0,
+        "dreamSeen": 0,
+        "bubbles": [],
+        "herbs": [
+          [
+            0
+          ],
+          [
+            0,
+            1,
+            2
+          ]
+        ],
+        "fog": 0.514249999999999,
+        "shadowPulses": 2
+      },
+      "prompt": "Niebla · Busca hierba y respira bajo tierra.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "despierta a todos",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1872.0999999977648
+        },
+        {
+          "text": "Sube con cuidado al vientre del gigante.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5123.89999999851
+        },
+        {
+          "text": "aire",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5809.39999999851
+        }
+      ],
+      "tones": [
+        {
+          "value": 546,
+          "time": 0.8957709750566893,
+          "at": 2591.89999999851
+        },
+        {
+          "value": 1204,
+          "time": 0.8957709750566893,
+          "at": 2592
+        },
+        {
+          "value": 1078,
+          "time": 0.8957709750566893,
+          "at": 2592.099999997765
+        },
+        {
+          "value": 644,
+          "time": 0.8957709750566893,
+          "at": 2592.199999999255
+        },
+        {
+          "value": 546,
+          "time": 0.9160884353741496,
+          "at": 2608.89999999851
+        },
+        {
+          "value": 728,
+          "time": 1.9667913832199546,
+          "at": 3657.5
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 1.9667913832199546,
+          "at": 3657.7999999970198
+        },
+        {
+          "value": 728,
+          "time": 1.9667913832199546,
+          "at": 3657.7999999970198
+        },
+        {
+          "value": 168,
+          "time": 2.785294784580499,
+          "at": 4474.099999997765
+        },
+        {
+          "value": 168,
+          "time": 3.4354535147392293,
+          "at": 5123.79999999702
+        },
+        {
+          "value": 546,
+          "time": 3.4354535147392293,
+          "at": 5123.89999999851
+        },
+        {
+          "value": 1204,
+          "time": 3.4354535147392293,
+          "at": 5123.89999999851
+        },
+        {
+          "value": 546,
+          "time": 3.447063492063492,
+          "at": 5140.39999999851
+        },
+        {
+          "value": 366.79999999999995,
+          "time": 3.9956349206349207,
+          "at": 5690.39999999851
+        },
+        {
+          "value": 461.99999999999994,
+          "time": 4.4861564625850345,
+          "at": 6175.5
+        },
+        {
+          "value": 728,
+          "time": 4.497766439909297,
+          "at": 6190.599999997765
+        },
+        {
+          "value": 728,
+          "time": 4.497766439909297,
+          "at": 6190.599999997765
+        },
+        {
+          "value": 546,
+          "time": 5.615226757369615,
+          "at": 7307.099999997765
+        },
+        {
+          "value": 1204,
+          "time": 5.615226757369615,
+          "at": 7307.199999999255
+        },
+        {
+          "value": 1078,
+          "time": 5.615226757369615,
+          "at": 7307.199999999255
+        },
+        {
+          "value": 644,
+          "time": 5.615226757369615,
+          "at": 7307.29999999702
+        },
+        {
+          "value": 546,
+          "time": 5.635544217687075,
+          "at": 7323.79999999702
+        },
+        {
+          "value": 546,
+          "time": 6.387290249433107,
+          "at": 8074.099999997765
+        },
+        {
+          "value": 1204,
+          "time": 6.387290249433107,
+          "at": 8074.099999997765
+        },
+        {
+          "value": 1078,
+          "time": 6.387290249433107,
+          "at": 8074.099999997765
+        },
+        {
+          "value": 840,
+          "time": 6.387290249433107,
+          "at": 8074.199999999255
+        },
+        {
+          "value": 546,
+          "time": 6.395997732426304,
+          "at": 8090.199999999255
+        },
+        {
+          "value": 728,
+          "time": 6.68624716553288,
+          "at": 8373.5
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 6.68624716553288,
+          "at": 8374
+        },
+        {
+          "value": 728,
+          "time": 6.68624716553288,
+          "at": 8374.099999997765
+        },
+        {
+          "value": 546,
+          "time": 7.165158730158731,
+          "at": 8857.39999999851
+        },
+        {
+          "value": 1204,
+          "time": 7.165158730158731,
+          "at": 8857.5
+        },
+        {
+          "value": 1078,
+          "time": 7.165158730158731,
+          "at": 8857.599999997765
+        },
+        {
+          "value": 546,
+          "time": 7.185476190476191,
+          "at": 8874.29999999702
+        },
+        {
+          "value": 728,
+          "time": 7.446700680272109,
+          "at": 9140.29999999702
+        },
+        {
+          "value": 1484,
+          "time": 7.446700680272109,
+          "at": 9140.5
+        },
+        {
+          "value": 728,
+          "time": 7.446700680272109,
+          "at": 9140.5
+        },
+        {
+          "value": 728,
+          "time": 8.236179138321996,
+          "at": 9926.29999999702
+        },
+        {
+          "value": 728,
+          "time": 8.236179138321996,
+          "at": 9926.39999999851
+        },
+        {
+          "value": 366.79999999999995,
+          "time": 8.697675736961452,
+          "at": 10390.29999999702
+        },
+        {
+          "value": 168,
+          "time": 8.735408163265307,
+          "at": 10423.5
+        },
+        {
+          "value": 461.99999999999994,
+          "time": 9.185294784580499,
+          "at": 10873.5
+        },
+        {
+          "value": 168,
+          "time": 9.635181405895691,
+          "at": 11323.39999999851
+        }
+      ],
+      "buffers": []
+    },
+    "exit-pays-and-advances": {
+      "active": true,
+      "inChallenge": false,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": true,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 35,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 2,
+        "shield": 1,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.08333333333333333,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0.32083333333333336,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0.08333333333333333,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 15,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7231208955223881
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "convencer",
+        "marker": {
+          "x": 252.86145358681358,
+          "y": 241.78269387755103,
+          "l": 22.409259823332317
+        }
+      },
+      "state": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": true,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 35,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 2,
+        "shield": 1,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.08333333333333333,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0.32083333333333336,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0.08333333333333333,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 15,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7231208955223881
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "convencer",
+        "marker": {
+          "x": 252.86145358681358,
+          "y": 241.78269387755103,
+          "l": 22.409259823332317
+        }
+      },
+      "wind": 0.2353153747726005,
+      "prompt": "★ +6 · convencer · 1/24 Derecha → · Para convencer al guía toma el mapa · Acción",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "despierta a todos",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1872.0999999977648
+        },
+        {
+          "text": "Sube con cuidado al vientre del gigante.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5123.89999999851
+        },
+        {
+          "text": "aire",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 5809.39999999851
+        },
+        {
+          "text": "¡Vienen!",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 11390.599999997765
+        },
+        {
+          "text": "Para convencer al guía toma el mapa · Acción",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 11690.89999999851
+        }
+      ],
+      "tones": [
+        {
+          "value": 546,
+          "time": 0.8957709750566893,
+          "at": 2591.89999999851
+        },
+        {
+          "value": 1204,
+          "time": 0.8957709750566893,
+          "at": 2592
+        },
+        {
+          "value": 1078,
+          "time": 0.8957709750566893,
+          "at": 2592.099999997765
+        },
+        {
+          "value": 644,
+          "time": 0.8957709750566893,
+          "at": 2592.199999999255
+        },
+        {
+          "value": 546,
+          "time": 0.9160884353741496,
+          "at": 2608.89999999851
+        },
+        {
+          "value": 728,
+          "time": 1.9667913832199546,
+          "at": 3657.5
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 1.9667913832199546,
+          "at": 3657.7999999970198
+        },
+        {
+          "value": 728,
+          "time": 1.9667913832199546,
+          "at": 3657.7999999970198
+        },
+        {
+          "value": 168,
+          "time": 2.785294784580499,
+          "at": 4474.099999997765
+        },
+        {
+          "value": 168,
+          "time": 3.4354535147392293,
+          "at": 5123.79999999702
+        },
+        {
+          "value": 546,
+          "time": 3.4354535147392293,
+          "at": 5123.89999999851
+        },
+        {
+          "value": 1204,
+          "time": 3.4354535147392293,
+          "at": 5123.89999999851
+        },
+        {
+          "value": 546,
+          "time": 3.447063492063492,
+          "at": 5140.39999999851
+        },
+        {
+          "value": 366.79999999999995,
+          "time": 3.9956349206349207,
+          "at": 5690.39999999851
+        },
+        {
+          "value": 461.99999999999994,
+          "time": 4.4861564625850345,
+          "at": 6175.5
+        },
+        {
+          "value": 728,
+          "time": 4.497766439909297,
+          "at": 6190.599999997765
+        },
+        {
+          "value": 728,
+          "time": 4.497766439909297,
+          "at": 6190.599999997765
+        },
+        {
+          "value": 546,
+          "time": 5.615226757369615,
+          "at": 7307.099999997765
+        },
+        {
+          "value": 1204,
+          "time": 5.615226757369615,
+          "at": 7307.199999999255
+        },
+        {
+          "value": 1078,
+          "time": 5.615226757369615,
+          "at": 7307.199999999255
+        },
+        {
+          "value": 644,
+          "time": 5.615226757369615,
+          "at": 7307.29999999702
+        },
+        {
+          "value": 546,
+          "time": 5.635544217687075,
+          "at": 7323.79999999702
+        },
+        {
+          "value": 546,
+          "time": 6.387290249433107,
+          "at": 8074.099999997765
+        },
+        {
+          "value": 1204,
+          "time": 6.387290249433107,
+          "at": 8074.099999997765
+        },
+        {
+          "value": 1078,
+          "time": 6.387290249433107,
+          "at": 8074.099999997765
+        },
+        {
+          "value": 840,
+          "time": 6.387290249433107,
+          "at": 8074.199999999255
+        },
+        {
+          "value": 546,
+          "time": 6.395997732426304,
+          "at": 8090.199999999255
+        },
+        {
+          "value": 728,
+          "time": 6.68624716553288,
+          "at": 8373.5
+        },
+        {
+          "value": 979.9999999999999,
+          "time": 6.68624716553288,
+          "at": 8374
+        },
+        {
+          "value": 728,
+          "time": 6.68624716553288,
+          "at": 8374.099999997765
+        },
+        {
+          "value": 546,
+          "time": 7.165158730158731,
+          "at": 8857.39999999851
+        },
+        {
+          "value": 1204,
+          "time": 7.165158730158731,
+          "at": 8857.5
+        },
+        {
+          "value": 1078,
+          "time": 7.165158730158731,
+          "at": 8857.599999997765
+        },
+        {
+          "value": 546,
+          "time": 7.185476190476191,
+          "at": 8874.29999999702
+        },
+        {
+          "value": 728,
+          "time": 7.446700680272109,
+          "at": 9140.29999999702
+        },
+        {
+          "value": 1484,
+          "time": 7.446700680272109,
+          "at": 9140.5
+        },
+        {
+          "value": 728,
+          "time": 7.446700680272109,
+          "at": 9140.5
+        },
+        {
+          "value": 728,
+          "time": 8.236179138321996,
+          "at": 9926.29999999702
+        },
+        {
+          "value": 728,
+          "time": 8.236179138321996,
+          "at": 9926.39999999851
+        },
+        {
+          "value": 366.79999999999995,
+          "time": 8.697675736961452,
+          "at": 10390.29999999702
+        },
+        {
+          "value": 168,
+          "time": 8.735408163265307,
+          "at": 10423.5
+        },
+        {
+          "value": 461.99999999999994,
+          "time": 9.185294784580499,
+          "at": 10873.5
+        },
+        {
+          "value": 168,
+          "time": 9.635181405895691,
+          "at": 11323.39999999851
+        },
+        {
+          "value": 548.8,
+          "time": 9.696133786848073,
+          "at": 11390.5
+        },
+        {
+          "value": 546,
+          "time": 9.995090702947847,
+          "at": 11690.29999999702
+        },
+        {
+          "value": 1204,
+          "time": 9.995090702947847,
+          "at": 11690.5
+        },
+        {
+          "value": 1078,
+          "time": 9.995090702947847,
+          "at": 11690.5
+        },
+        {
+          "value": 854,
+          "time": 9.995090702947847,
+          "at": 11690.599999997765
+        },
+        {
+          "value": 546,
+          "time": 10.02701814058957,
+          "at": 11714.39999999851
+        },
+        {
+          "value": 546,
+          "time": 10.02701814058957,
+          "at": 11714.39999999851
+        },
+        {
+          "value": 546,
+          "time": 10.02701814058957,
+          "at": 11714.5
+        }
+      ],
+      "buffers": []
+    }
+  },
+  "errors": []
+}

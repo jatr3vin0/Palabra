@@ -1,0 +1,202 @@
+[
+  {
+    "target": "curar",
+    "text": "Para curar abre la ventana",
+    "lang": "es-ES",
+    "request": 1797564572396,
+    "start": 1797564572477,
+    "end": 1797564574541
+  },
+  {
+    "target": "fuerte",
+    "text": "La manzana te hace fuerte",
+    "lang": "es-ES",
+    "request": 1797564574965,
+    "start": 1797564575124,
+    "end": 1797564577129
+  },
+  {
+    "target": "el abrigo",
+    "text": "Ponte el abrigo",
+    "lang": "es-ES",
+    "request": 1797564577524,
+    "start": 1797564577600,
+    "end": 1797564579338
+  },
+  {
+    "target": "tener hambre",
+    "text": "¿Vuelves a tener hambre? Come pan",
+    "lang": "es-ES",
+    "request": 1797564579738,
+    "start": 1797564579800,
+    "end": 1797564582810
+  },
+  {
+    "target": "muchas veces",
+    "text": "Toca muchas veces la campana",
+    "lang": "es-ES",
+    "request": 1797564583205,
+    "start": 1797564583248,
+    "end": 1797564585615
+  },
+  {
+    "target": "la carne",
+    "text": "Come la carne",
+    "lang": "es-ES",
+    "request": 1797564586011,
+    "start": 1797564586072,
+    "end": 1797564587402
+  },
+  {
+    "target": "decidir",
+    "text": "Hay que decidir. Toma la carta",
+    "lang": "es-ES",
+    "request": 1797564587806,
+    "start": 1797564587854,
+    "end": 1797564590643
+  },
+  {
+    "target": "sabio",
+    "text": "El sabio usa la luciérnaga. Tómala",
+    "lang": "es-ES",
+    "request": 1797564591040,
+    "start": 1797564591109,
+    "end": 1797564594286
+  },
+  {
+    "target": "tener razón",
+    "text": "¿Quién puede tener razón? Lee",
+    "lang": "es-ES",
+    "request": 1797564594705,
+    "start": 1797564594772,
+    "end": 1797564597622
+  },
+  {
+    "target": "el banquete",
+    "text": "Come en el banquete",
+    "lang": "es-ES",
+    "request": 1797564598047,
+    "start": 1797564598377,
+    "end": 1797564599959
+  },
+  {
+    "target": "respirar",
+    "text": "Para respirar sube con el viento",
+    "lang": "es-ES",
+    "request": 1797564600369,
+    "start": 1797564600675,
+    "end": 1797564603192
+  },
+  {
+    "target": "dar gracias",
+    "text": "Para dar gracias toma el jarrón",
+    "lang": "es-ES",
+    "request": 1797564603594,
+    "start": 1797564603652,
+    "end": 1797564606153
+  },
+  {
+    "target": "pagar",
+    "text": "Para pagar toma el imán",
+    "lang": "es-ES",
+    "request": 1797564606553,
+    "start": 1797564606623,
+    "end": 1797564608583
+  },
+  {
+    "target": "el dinero",
+    "text": "Recoge el dinero",
+    "lang": "es-ES",
+    "request": 1797564608986,
+    "start": 1797564609038,
+    "end": 1797564610626
+  },
+  {
+    "target": "delicioso",
+    "text": "Prueba algo delicioso. Toma la miel",
+    "lang": "es-ES",
+    "request": 1797564611035,
+    "start": 1797564611102,
+    "end": 1797564614437
+  },
+  {
+    "target": "la túnica",
+    "text": "Ponte la túnica",
+    "lang": "es-ES",
+    "request": 1797564614844,
+    "start": 1797564614906,
+    "end": 1797564616389
+  },
+  {
+    "target": "el presente",
+    "text": "Toma el presente",
+    "lang": "es-ES",
+    "request": 1797564616804,
+    "start": 1797564616891,
+    "end": 1797564618400
+  },
+  {
+    "target": "la tristeza",
+    "text": "Alivia la tristeza. Toma la flor",
+    "lang": "es-ES",
+    "request": 1797564618801,
+    "start": 1797564618878,
+    "end": 1797564621775
+  },
+  {
+    "target": "la paciencia",
+    "text": "Practica la paciencia. Espera bajo la palma",
+    "lang": "es-ES",
+    "request": 1797564622193,
+    "start": 1797564622455,
+    "end": 1797564626146
+  },
+  {
+    "target": "dulce",
+    "text": "Come el dulce",
+    "lang": "es-ES",
+    "request": 1797564626551,
+    "start": 1797564626766,
+    "end": 1797564628223
+  },
+  {
+    "target": "confiar",
+    "text": "Puedes confiar. Ayuda al herido",
+    "lang": "es-ES",
+    "request": 1797564628620,
+    "start": 1797564628681,
+    "end": 1797564631604
+  },
+  {
+    "target": "alegrarse",
+    "text": "Para alegrarse comparte el pan. Tómalo",
+    "lang": "es-ES",
+    "request": 1797564632014,
+    "start": 1797564632070,
+    "end": 1797564635435
+  },
+  {
+    "target": "probablemente",
+    "text": "Probablemente llegue hoy. Toma la carta",
+    "lang": "es-ES",
+    "request": 1797564635856,
+    "start": 1797564635948,
+    "end": 1797564639186
+  },
+  {
+    "target": "por eso",
+    "text": "Está oscuro. Por eso toma la luciérnaga",
+    "lang": "es-ES",
+    "request": 1797564639594,
+    "start": 1797564639666,
+    "end": 1797564643076
+  },
+  {
+    "target": "la verdad",
+    "text": "Busca la verdad en el libro",
+    "lang": "es-ES",
+    "request": 1797564643485,
+    "start": 1797564643630,
+    "end": 1797564645982
+  }
+]

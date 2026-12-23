@@ -1,0 +1,656 @@
+[
+  {
+    "word": "quieres",
+    "es": "¿Quieres enviar una carta? Alcánzala en el tablón y dásela al pájaro.",
+    "hint": "La hoja verde no es una carta.",
+    "actions": [
+      {
+        "k": "mail",
+        "op": "take",
+        "x": 14,
+        "y": 4
+      },
+      {
+        "k": "dove",
+        "op": "bird",
+        "x": 24,
+        "y": 6
+      }
+    ],
+    "wrong": [
+      "leaves"
+    ]
+  },
+  {
+    "word": "sobre",
+    "es": "Sube por la cuerda sobre la puerta. Deja la carta sobre el banco.",
+    "hint": "Busca el extremo superior.",
+    "actions": [
+      {
+        "k": "chain",
+        "op": "climb",
+        "x": 36,
+        "y": 6
+      },
+      {
+        "k": "mail",
+        "op": "take",
+        "x": 45,
+        "y": 10
+      },
+      {
+        "k": "chair",
+        "op": "serve",
+        "x": 58,
+        "y": 10
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "chica",
+    "es": "La chica del lazo hace dos saltos. Salta con ella y toca la cinta.",
+    "hint": "El niño espera en el nivel de abajo.",
+    "actions": [
+      {
+        "k": "mother",
+        "op": "echo",
+        "x": 52,
+        "y": 14
+      },
+      {
+        "k": "scarf",
+        "op": "take",
+        "x": 41,
+        "y": 14
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "entre",
+    "es": "Pasa entre los pinos y trepa por la cadena del centro.",
+    "hint": "La cuerda de la derecha se ha roto.",
+    "actions": [
+      {
+        "k": "pine",
+        "op": "walk",
+        "x": 33,
+        "y": 18
+      },
+      {
+        "k": "chain",
+        "op": "climb",
+        "x": 19,
+        "y": 18
+      },
+      {
+        "k": "pine",
+        "op": "walk",
+        "x": 9,
+        "y": 22
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "suelo",
+    "es": "Evita el suelo roto. Salta por las piedras hasta el suelo firme.",
+    "hint": "Salta dos veces para atravesar los huecos.",
+    "actions": [
+      {
+        "k": "stone",
+        "op": "land",
+        "x": 22,
+        "y": 26
+      },
+      {
+        "k": "rock",
+        "op": "land",
+        "x": 38,
+        "y": 26
+      },
+      {
+        "k": "stone",
+        "op": "land",
+        "x": 55,
+        "y": 26
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "patio",
+    "es": "Entra en la casa del patio, abre la ventana y salta sobre la estrella.",
+    "hint": "La torre no tiene patio.",
+    "actions": [
+      {
+        "k": "house",
+        "op": "open",
+        "x": 8,
+        "y": 4
+      },
+      {
+        "k": "window",
+        "op": "open",
+        "x": 21,
+        "y": 4
+      },
+      {
+        "k": "star",
+        "op": "bounce",
+        "x": 32,
+        "y": 8
+      }
+    ],
+    "wrong": [
+      "castle"
+    ]
+  },
+  {
+    "word": "lejos",
+    "es": "Busca la cuerda que está más lejos del pozo y trepa hasta el nido.",
+    "hint": "La primera cuerda está demasiado cerca.",
+    "actions": [
+      {
+        "k": "chain",
+        "op": "climb",
+        "x": 45,
+        "y": 8
+      },
+      {
+        "k": "nest",
+        "op": "land",
+        "x": 58,
+        "y": 12
+      }
+    ],
+    "wrong": [
+      "chain"
+    ]
+  },
+  {
+    "word": "también",
+    "es": "La luciérnaga también da luz. Guíala hasta la lámpara apagada.",
+    "hint": "La abeja no brilla.",
+    "actions": [
+      {
+        "k": "firefly",
+        "op": "take",
+        "x": 44,
+        "y": 12
+      },
+      {
+        "k": "darkLamp",
+        "op": "light",
+        "x": 29,
+        "y": 16
+      },
+      {
+        "k": "lamp",
+        "op": "walk",
+        "x": 16,
+        "y": 20
+      }
+    ],
+    "wrong": [
+      "bee"
+    ]
+  },
+  {
+    "word": "lleva",
+    "es": "Lleva el plato al borde dorado y lánzalo al carro.",
+    "hint": "Lanza desde la franja dorada.",
+    "actions": [
+      {
+        "k": "plate",
+        "op": "take",
+        "x": 23,
+        "y": 24
+      },
+      {
+        "k": "wagon",
+        "op": "toss",
+        "x": 33,
+        "y": 28
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "bonita",
+    "es": "Busca la flor más bonita y salva a las dos amigas de los globos.",
+    "hint": "El cardo tiene espinas.",
+    "actions": [
+      {
+        "k": "flower",
+        "op": "take",
+        "x": 48,
+        "y": 28
+      },
+      {
+        "k": "star",
+        "op": "rescue",
+        "x": 38,
+        "y": 32
+      },
+      {
+        "k": "star",
+        "op": "rescue",
+        "x": 27,
+        "y": 36
+      }
+    ],
+    "wrong": [
+      "thorn"
+    ]
+  },
+  {
+    "word": "adulto",
+    "es": "Un adulto sujeta el botón. Corre al otro y empuja la caja hasta la placa.",
+    "hint": "Ponte a la izquierda de la caja para moverla.",
+    "actions": [
+      {
+        "k": "neighbor",
+        "op": "wait",
+        "x": 8,
+        "y": 3
+      },
+      {
+        "k": "pad",
+        "op": "dash",
+        "x": 24,
+        "y": 3
+      },
+      {
+        "k": "crate",
+        "op": "push",
+        "x": 29,
+        "y": 3
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "izquierda",
+    "es": "Recoge la flecha de la izquierda y trepa por la cuerda hacia el muro.",
+    "hint": "La del este señala la derecha.",
+    "actions": [
+      {
+        "k": "west",
+        "op": "take",
+        "x": 40,
+        "y": 7
+      },
+      {
+        "k": "chain",
+        "op": "climb",
+        "x": 52,
+        "y": 7
+      },
+      {
+        "k": "flag",
+        "op": "serve",
+        "x": 32,
+        "y": 11
+      }
+    ],
+    "wrong": [
+      "east"
+    ]
+  },
+  {
+    "word": "muro",
+    "es": "Levanta el saco y lánzalo contra el muro agrietado desde unos pasos atrás.",
+    "hint": "Lánzalo antes de tocar la pared.",
+    "actions": [
+      {
+        "k": "sack",
+        "op": "take",
+        "x": 17,
+        "y": 15
+      },
+      {
+        "k": "cracked",
+        "op": "throw",
+        "x": 30,
+        "y": 15
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "aprende",
+    "es": "Aprende el mensaje del libro, recupera el papel y séllalo en lo alto de la torre.",
+    "hint": "La tinta sola no contiene el mensaje.",
+    "actions": [
+      {
+        "k": "book",
+        "op": "wait",
+        "x": 36,
+        "y": 19
+      },
+      {
+        "k": "paper",
+        "op": "take",
+        "x": 49,
+        "y": 19
+      },
+      {
+        "k": "stamp",
+        "op": "stamp",
+        "x": 65,
+        "y": 23
+      },
+      {
+        "k": "slot",
+        "op": "serve",
+        "x": 49,
+        "y": 27
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "novia",
+    "es": "Lleva flores a la novia e imita sus dos saltos de alegría.",
+    "hint": "Busca el ramo del balcón.",
+    "actions": [
+      {
+        "k": "flower",
+        "op": "pull",
+        "x": 34,
+        "y": 31
+      },
+      {
+        "k": "mother",
+        "op": "echo",
+        "x": 18,
+        "y": 35
+      },
+      {
+        "k": "ring",
+        "op": "serve",
+        "x": 7,
+        "y": 35
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "cree",
+    "es": "El viajero cree en la promesa. Toma la luz y cruza las espinas.",
+    "hint": "Busca la luz del escudo.",
+    "actions": [
+      {
+        "k": "star",
+        "op": "protect",
+        "x": 9,
+        "y": 4
+      },
+      {
+        "k": "thorn",
+        "op": "guard",
+        "x": 21,
+        "y": 4
+      },
+      {
+        "k": "lamp",
+        "op": "land",
+        "x": 32,
+        "y": 8
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "nadie",
+    "es": "No hay nadie bajo el roble. Descansa hasta la puesta del sol y baja por la rampa.",
+    "hint": "El banco está ocupado.",
+    "actions": [
+      {
+        "k": "pine",
+        "op": "wait",
+        "x": 46,
+        "y": 8
+      },
+      {
+        "k": "sunset",
+        "op": "walk",
+        "x": 61,
+        "y": 12
+      },
+      {
+        "k": "slope",
+        "op": "slide",
+        "x": 72,
+        "y": 16
+      }
+    ],
+    "wrong": [
+      "chair"
+    ]
+  },
+  {
+    "word": "miedo",
+    "es": "¡Qué miedo! Despierta a la bestia y salta la carga antes de que te alcance.",
+    "hint": "Corre hacia la derecha y salta las cajas.",
+    "actions": [
+      {
+        "k": "dragon",
+        "op": "chase",
+        "x": 39,
+        "y": 0
+      },
+      {
+        "k": "crate",
+        "op": "land",
+        "x": 54,
+        "y": 3
+      },
+      {
+        "k": "stack",
+        "op": "land",
+        "x": 70,
+        "y": 4
+      },
+      {
+        "k": "gate",
+        "op": "walk",
+        "x": 86,
+        "y": 4
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "cuántos",
+    "es": "¿Cuántos huevos hay? Cuenta tres y entrega el número al mensajero.",
+    "hint": "Hay tres huevos en el nido.",
+    "actions": [
+      {
+        "k": "egg",
+        "op": "walk",
+        "x": 70,
+        "y": 4
+      },
+      {
+        "k": "egg",
+        "op": "walk",
+        "x": 76,
+        "y": 4
+      },
+      {
+        "k": "egg",
+        "op": "walk",
+        "x": 82,
+        "y": 4
+      },
+      {
+        "k": "#3",
+        "op": "use",
+        "x": 91,
+        "y": 4
+      },
+      {
+        "k": "dove",
+        "op": "bird",
+        "x": 76,
+        "y": 8
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "plaza",
+    "es": "Entra en el mercado de la plaza y activa la estrella del reloj.",
+    "hint": "Pasa por la tienda antes de subir.",
+    "actions": [
+      {
+        "k": "shop",
+        "op": "open",
+        "x": 70,
+        "y": 8
+      },
+      {
+        "k": "clock",
+        "op": "clock",
+        "x": 59,
+        "y": 12
+      },
+      {
+        "k": "star",
+        "op": "bounce",
+        "x": 49,
+        "y": 12
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "burro",
+    "es": "Llama al burro con el silbato y rebota sobre su lomo hasta el heno.",
+    "hint": "No llames al caballo.",
+    "actions": [
+      {
+        "k": "whistle",
+        "op": "use",
+        "x": 9,
+        "y": 3
+      },
+      {
+        "k": "donkey",
+        "op": "bounce",
+        "x": 23,
+        "y": 3
+      },
+      {
+        "k": "wheat",
+        "op": "land",
+        "x": 32,
+        "y": 7
+      }
+    ],
+    "wrong": [
+      "horse"
+    ]
+  },
+  {
+    "word": "viaje",
+    "es": "Paga el viaje con el billete y sube al ascensor de equipaje.",
+    "hint": "El mapa no sirve de billete.",
+    "actions": [
+      {
+        "k": "card",
+        "op": "take",
+        "x": 45,
+        "y": 7
+      },
+      {
+        "k": "lift",
+        "op": "climb",
+        "x": 53,
+        "y": 7
+      },
+      {
+        "k": "bag",
+        "op": "serve",
+        "x": 69,
+        "y": 11
+      }
+    ],
+    "wrong": [
+      "map"
+    ]
+  },
+  {
+    "word": "ven",
+    "es": "Grita «ven» al viajero, toca la campana y sube con él por la cuerda.",
+    "hint": "Espera al viajero bajo la campana.",
+    "actions": [
+      {
+        "k": "neighbor",
+        "op": "wait",
+        "x": 51,
+        "y": 15
+      },
+      {
+        "k": "bell",
+        "op": "use",
+        "x": 35,
+        "y": 15
+      },
+      {
+        "k": "chain",
+        "op": "climb",
+        "x": 24,
+        "y": 15
+      },
+      {
+        "k": "wave",
+        "op": "use",
+        "x": 11,
+        "y": 19
+      }
+    ],
+    "wrong": []
+  },
+  {
+    "word": "cruza",
+    "es": "Cruza el último tramo por las piedras y descansa en el banco del cenador.",
+    "hint": "Aterriza en cada piedra antes de seguir.",
+    "actions": [
+      {
+        "k": "stone",
+        "op": "land",
+        "x": 23,
+        "y": 23
+      },
+      {
+        "k": "rock",
+        "op": "land",
+        "x": 33,
+        "y": 23
+      },
+      {
+        "k": "stone",
+        "op": "land",
+        "x": 43,
+        "y": 23
+      },
+      {
+        "k": "rock",
+        "op": "land",
+        "x": 51,
+        "y": 23
+      },
+      {
+        "k": "chair",
+        "op": "wait",
+        "x": 69,
+        "y": 23
+      }
+    ],
+    "wrong": []
+  }
+]

@@ -1,0 +1,966 @@
+{
+  "seen": [
+    {
+      "key": "01-0",
+      "word": "el sentido",
+      "art": "east",
+      "voice": "★ +6 · el sentido · 1/24 Derecha → · Sube · Elige el sentido hacia el este · Acción\nthe meaning",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Elige el sentido hacia el este"
+        ]
+      ]
+    },
+    {
+      "key": "01-1",
+      "word": "el sentido",
+      "art": "map",
+      "voice": "★ +6 · el sentido · 1/24 Derecha → · Toma el mapa · Acción\nthe meaning",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Elige el sentido hacia el este"
+        ]
+      ]
+    },
+    {
+      "key": "01-2",
+      "word": "el sentido",
+      "art": "dove",
+      "voice": "★ +6 · el sentido · 1/24 Derecha → · Sube · Dáselo a la paloma · Acción\nthe meaning",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Elige el sentido hacia el este"
+        ]
+      ]
+    },
+    {
+      "key": "02-0",
+      "word": "cambiar",
+      "art": "crate",
+      "voice": "cambiar · 2/24 Derecha → · Para cambiar de ruta empuja la caja a la derecha",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Para cambiar de ruta empuja la caja a la derecha"
+        ]
+      ]
+    },
+    {
+      "key": "02-1",
+      "word": "cambiar",
+      "art": "lever",
+      "voice": "cambiar · 2/24 Derecha → · Sube · Activa la palanca · Acción",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Para cambiar de ruta empuja la caja a la derecha"
+        ]
+      ]
+    },
+    {
+      "key": "03-0",
+      "word": "de memoria",
+      "art": "firefly",
+      "voice": "de memoria · 3/24 ← Izquierda · De memoria busca la luciérnaga · Acción",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "De memoria busca la luciérnaga"
+        ]
+      ]
+    },
+    {
+      "key": "03-1",
+      "word": "de memoria",
+      "art": "lamp",
+      "voice": "de memoria · 3/24 ← Izquierda · Enciende el farol · Acción",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "De memoria busca la luciérnaga"
+        ]
+      ]
+    },
+    {
+      "key": "03-2",
+      "word": "de memoria",
+      "art": "flag",
+      "voice": "de memoria · 3/24 ← Izquierda · Sube · Aterriza en la bandera",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "De memoria busca la luciérnaga"
+        ]
+      ]
+    },
+    {
+      "key": "04-0",
+      "word": "la cumbre",
+      "art": "chain",
+      "voice": "la cumbre · 4/24 ← Izquierda · Hacia la cumbre. Tira de la cadena · Mantén Acción",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Hacia la cumbre. Tira de la cadena"
+        ]
+      ]
+    },
+    {
+      "key": "04-1",
+      "word": "la cumbre",
+      "art": "sprout",
+      "voice": "la cumbre · 4/24 Derecha → · Trepa por el brote · Acción",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Hacia la cumbre. Tira de la cadena"
+        ]
+      ]
+    },
+    {
+      "key": "04-2",
+      "word": "la cumbre",
+      "art": "flag",
+      "voice": "la cumbre · 4/24 Derecha → · Aterriza en la bandera",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "Hacia la cumbre. Tira de la cadena"
+        ]
+      ]
+    },
+    {
+      "key": "05-0",
+      "word": "el resplandor",
+      "art": "firefly",
+      "voice": "★ +6 · el resplandor · 5/24 Derecha → · Busca el resplandor de la luciérnaga · Acción",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Busca el resplandor de la luciérnaga"
+        ]
+      ]
+    },
+    {
+      "key": "05-1",
+      "word": "el resplandor",
+      "art": "darkLamp",
+      "voice": "★ +6 · el resplandor · 5/24 Derecha → · Sube · Enciende el farol · Acción",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Busca el resplandor de la luciérnaga"
+        ]
+      ]
+    },
+    {
+      "key": "05-2",
+      "word": "el resplandor",
+      "art": "hidden",
+      "voice": "★ +6 · el resplandor · 5/24 Derecha → · Abre el escondite · Acción",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Busca el resplandor de la luciérnaga"
+        ]
+      ]
+    },
+    {
+      "key": "06-0",
+      "word": "la virtud",
+      "art": "star",
+      "voice": "la virtud · 6/24 Derecha → · Sube · Practica la virtud. Rescata la estrella · Acción",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Practica la virtud. Rescata la estrella"
+        ]
+      ]
+    },
+    {
+      "key": "06-1",
+      "word": "la virtud",
+      "art": "chain",
+      "voice": "la virtud · 6/24 Derecha → · Sube por la cadena · Acción",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Practica la virtud. Rescata la estrella"
+        ]
+      ]
+    },
+    {
+      "key": "06-2",
+      "word": "la virtud",
+      "art": "star",
+      "voice": "la virtud · 6/24 Derecha → · Salva la otra estrella · Acción",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Practica la virtud. Rescata la estrella"
+        ]
+      ]
+    },
+    {
+      "key": "07-0",
+      "word": "construir",
+      "art": "crate",
+      "voice": "construir · 7/24 Derecha → · Para construir empuja la caja a la derecha",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Para construir empuja la caja a la derecha"
+        ]
+      ]
+    },
+    {
+      "key": "07-1",
+      "word": "construir",
+      "art": "lever",
+      "voice": "construir · 7/24 Derecha → · Sube · Activa la palanca · Acción",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Para construir empuja la caja a la derecha"
+        ]
+      ]
+    },
+    {
+      "key": "08-0",
+      "word": "recibir",
+      "art": "gift",
+      "voice": "recibir · 8/24 ← Izquierda · Sube · Para recibir el premio toma el regalo · Acción",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Para recibir el premio toma el regalo"
+        ]
+      ]
+    },
+    {
+      "key": "08-1",
+      "word": "recibir",
+      "art": "wagon",
+      "voice": "recibir · 8/24 ← Izquierda · Lánzalo al carro desde la derecha · Acción",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Para recibir el premio toma el regalo"
+        ]
+      ]
+    },
+    {
+      "key": "09-0",
+      "word": "la plenitud",
+      "art": "star",
+      "voice": "la plenitud · 9/24 ← Izquierda · Busca la plenitud. Protégete con la estrella · Acción",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Busca la plenitud. Protégete con la estrella"
+        ]
+      ]
+    },
+    {
+      "key": "09-1",
+      "word": "la plenitud",
+      "art": "thorn",
+      "voice": "la plenitud · 9/24 Derecha → · Sube · Cruza las espinas",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Busca la plenitud. Protégete con la estrella"
+        ]
+      ]
+    },
+    {
+      "key": "09-2",
+      "word": "la plenitud",
+      "art": "chain",
+      "voice": "la plenitud · 9/24 Derecha → · Baja · Sube por la cadena · Acción",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Busca la plenitud. Protégete con la estrella"
+        ]
+      ]
+    },
+    {
+      "key": "10-0",
+      "word": "la peregrinación",
+      "art": "stone",
+      "voice": "★ +6 · la peregrinación · 10/24 Derecha → · La peregrinación empieza en la piedra",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "La peregrinación empieza en la piedra"
+        ]
+      ]
+    },
+    {
+      "key": "10-1",
+      "word": "la peregrinación",
+      "art": "rock",
+      "voice": "★ +6 · la peregrinación · 10/24 Derecha → · Sube · Salta a la roca",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "La peregrinación empieza en la piedra"
+        ]
+      ]
+    },
+    {
+      "key": "10-2",
+      "word": "la peregrinación",
+      "art": "stone",
+      "voice": "★ +6 · la peregrinación · 10/24 Derecha → · Llega a la última piedra",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "La peregrinación empieza en la piedra"
+        ]
+      ]
+    },
+    {
+      "key": "11-0",
+      "word": "sentir",
+      "art": "medicine",
+      "voice": "sentir · 11/24 Derecha → · Sube · Para sentir alivio toma la medicina · Acción",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Para sentir alivio toma la medicina"
+        ]
+      ]
+    },
+    {
+      "key": "11-1",
+      "word": "sentir",
+      "art": "hospital",
+      "voice": "sentir · 11/24 Derecha → · Sube · Entrega en la clínica · Acción",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Para sentir alivio toma la medicina"
+        ]
+      ]
+    },
+    {
+      "key": "12-0",
+      "word": "el profeta",
+      "art": "neighbor",
+      "voice": "el profeta · 12/24 Derecha → · Imita al profeta. Salta dos veces",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "el profeta. Imita al profeta. Salta dos veces"
+        ]
+      ]
+    },
+    {
+      "key": "12-1",
+      "word": "el profeta",
+      "art": "book",
+      "voice": "el profeta · 12/24 Derecha → · Sube · Lee sin moverte un segundo",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "el profeta. Imita al profeta. Salta dos veces"
+        ]
+      ]
+    },
+    {
+      "key": "13-0",
+      "word": "nacer",
+      "art": "seed",
+      "voice": "nacer · 13/24 ← Izquierda · Para ver nacer la flor toma semillas · Acción",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Para ver nacer la flor toma semillas"
+        ]
+      ]
+    },
+    {
+      "key": "13-1",
+      "word": "nacer",
+      "art": "soil",
+      "voice": "nacer · 13/24 ← Izquierda · Sube · Plántalas en la tierra · Acción",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Para ver nacer la flor toma semillas"
+        ]
+      ]
+    },
+    {
+      "key": "13-2",
+      "word": "nacer",
+      "art": "flower",
+      "voice": "nacer · 13/24 ← Izquierda · Rebota en la flor",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Para ver nacer la flor toma semillas"
+        ]
+      ]
+    },
+    {
+      "key": "14-0",
+      "word": "ensalzar",
+      "art": "gear",
+      "voice": "ensalzar · 14/24 ← Izquierda · Sube · Para ensalzar la bandera activa el engranaje · Acción",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Para ensalzar la bandera activa el engranaje"
+        ]
+      ]
+    },
+    {
+      "key": "14-1",
+      "word": "ensalzar",
+      "art": "steps",
+      "voice": "ensalzar · 14/24 Derecha → · Sube la escalera · Acción",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Para ensalzar la bandera activa el engranaje"
+        ]
+      ]
+    },
+    {
+      "key": "14-2",
+      "word": "ensalzar",
+      "art": "flag",
+      "voice": "ensalzar · 14/24 Derecha → · Aterriza en la bandera",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Para ensalzar la bandera activa el engranaje"
+        ]
+      ]
+    },
+    {
+      "key": "15-0",
+      "word": "acatar",
+      "art": "east",
+      "voice": "★ +6 · acatar · 15/24 Derecha → · Para acatar la orden elige el este · Acción",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Para acatar la orden elige el este"
+        ]
+      ]
+    },
+    {
+      "key": "15-1",
+      "word": "acatar",
+      "art": "chain",
+      "voice": "★ +6 · acatar · 15/24 Derecha → · Sube por la cadena · Acción",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Para acatar la orden elige el este"
+        ]
+      ]
+    },
+    {
+      "key": "15-2",
+      "word": "acatar",
+      "art": "flag",
+      "voice": "★ +6 · acatar · 15/24 Derecha → · Aterriza en la bandera",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Para acatar la orden elige el este"
+        ]
+      ]
+    },
+    {
+      "key": "16-0",
+      "word": "aludir",
+      "art": "leaves",
+      "voice": "aludir · 16/24 Derecha → · Sube · Para aludir al bosque toma hojas · Acción",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Para aludir al bosque toma hojas"
+        ]
+      ]
+    },
+    {
+      "key": "16-1",
+      "word": "aludir",
+      "art": "paper",
+      "voice": "aludir · 16/24 Derecha → · Toma papel · Acción",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Para aludir al bosque toma hojas"
+        ]
+      ]
+    },
+    {
+      "key": "16-2",
+      "word": "aludir",
+      "art": "stamp",
+      "voice": "aludir · 16/24 Derecha → · Sube · Sella el mensaje · Acción",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Para aludir al bosque toma hojas"
+        ]
+      ]
+    },
+    {
+      "key": "17-0",
+      "word": "amonestar",
+      "art": "bell",
+      "voice": "amonestar · 17/24 Derecha → · Para amonestar salta bajo la campana",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Para amonestar salta bajo la campana"
+        ]
+      ]
+    },
+    {
+      "key": "17-1",
+      "word": "amonestar",
+      "art": "bell",
+      "voice": "amonestar · 17/24 Derecha → · Sube · Golpea la segunda al saltar",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Para amonestar salta bajo la campana"
+        ]
+      ]
+    },
+    {
+      "key": "18-0",
+      "word": "segundo",
+      "art": "chair",
+      "voice": "segundo · 18/24 Derecha → · Usa el segundo asiento. Espera dos segundos",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Usa el segundo asiento. Espera dos segundos"
+        ]
+      ]
+    },
+    {
+      "key": "18-1",
+      "word": "segundo",
+      "art": "sunset",
+      "voice": "segundo · 18/24 ← Izquierda · Sube · Camina al ocaso",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Usa el segundo asiento. Espera dos segundos"
+        ]
+      ]
+    },
+    {
+      "key": "19-0",
+      "word": "la clemencia",
+      "art": "bandage",
+      "voice": "la clemencia · 19/24 ← Izquierda · Muestra clemencia. Toma la venda · Acción",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "la clemencia. Muestra clemencia. Toma la venda"
+        ]
+      ]
+    },
+    {
+      "key": "19-1",
+      "word": "la clemencia",
+      "art": "injured",
+      "voice": "la clemencia · 19/24 ← Izquierda · Sube · Ayuda al herido · Mantén Acción",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "la clemencia. Muestra clemencia. Toma la venda"
+        ]
+      ]
+    },
+    {
+      "key": "20-0",
+      "word": "la entereza",
+      "art": "statue",
+      "voice": "★ +6 · la entereza · 20/24 Derecha → · Con entereza empuja la estatua a la derecha",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "la entereza. Con entereza empuja la estatua a la derecha"
+        ]
+      ]
+    },
+    {
+      "key": "20-1",
+      "word": "la entereza",
+      "art": "lever",
+      "voice": "★ +6 · la entereza · 20/24 Derecha → · Sube · Activa la palanca · Acción",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "la entereza. Con entereza empuja la estatua a la derecha"
+        ]
+      ]
+    },
+    {
+      "key": "20-2",
+      "word": "la entereza",
+      "art": "gate",
+      "voice": "★ +6 · la entereza · 20/24 Derecha → · Abre la puerta · Acción",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "la entereza. Con entereza empuja la estatua a la derecha"
+        ]
+      ]
+    },
+    {
+      "key": "21-0",
+      "word": "número",
+      "art": "#7",
+      "voice": "número · 21/24 Derecha → · Toma el número siete · Acción",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Toma el número siete"
+        ]
+      ]
+    },
+    {
+      "key": "21-1",
+      "word": "número",
+      "art": "dove",
+      "voice": "número · 21/24 Derecha → · Entrégalo a la paloma · Acción",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Toma el número siete"
+        ]
+      ]
+    },
+    {
+      "key": "22-0",
+      "word": "el desprendimiento",
+      "art": "bread",
+      "voice": "el desprendimiento · 22/24 Derecha → · Practica el desprendimiento. Toma pan · Acción",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Practica el desprendimiento. Toma pan"
+        ]
+      ]
+    },
+    {
+      "key": "22-1",
+      "word": "el desprendimiento",
+      "art": "child",
+      "voice": "el desprendimiento · 22/24 Derecha → · Comparte con el niño · Acción",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Practica el desprendimiento. Toma pan"
+        ]
+      ]
+    },
+    {
+      "key": "22-2",
+      "word": "el desprendimiento",
+      "art": "neighbor",
+      "voice": "el desprendimiento · 22/24 Derecha → · Dale pan al vecino · Acción",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Practica el desprendimiento. Toma pan"
+        ]
+      ]
+    },
+    {
+      "key": "22-3",
+      "word": "el desprendimiento",
+      "art": "slope",
+      "voice": "el desprendimiento · 22/24 Derecha → · Deslízate cuesta abajo · Acción",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Practica el desprendimiento. Toma pan"
+        ]
+      ]
+    },
+    {
+      "key": "23-0",
+      "word": "periódico",
+      "art": "firefly",
+      "voice": "periódico · 23/24 Derecha → · Para leer el periódico toma la luciérnaga · Acción",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Para leer el periódico toma la luciérnaga"
+        ]
+      ]
+    },
+    {
+      "key": "23-1",
+      "word": "periódico",
+      "art": "darkLamp",
+      "voice": "periódico · 23/24 Derecha → · Sube · Enciende el farol · Acción",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Para leer el periódico toma la luciérnaga"
+        ]
+      ]
+    },
+    {
+      "key": "23-2",
+      "word": "periódico",
+      "art": "paper",
+      "voice": "periódico · 23/24 Derecha → · Lee quieto un segundo",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Para leer el periódico toma la luciérnaga"
+        ]
+      ]
+    },
+    {
+      "key": "24-0",
+      "word": "internet",
+      "art": "aerial",
+      "voice": "internet · 24/24 Derecha → · Activa internet en la antena · Acción",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Activa internet en la antena"
+        ]
+      ]
+    },
+    {
+      "key": "24-1",
+      "word": "internet",
+      "art": "hidden",
+      "voice": "internet · 24/24 Derecha → · Baja · Descubre la escalera · Acción",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Activa internet en la antena"
+        ]
+      ]
+    },
+    {
+      "key": "24-2",
+      "word": "internet",
+      "art": "arch",
+      "voice": "internet · 24/24 Derecha → · Abre el arco de la derecha · Acción",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Activa internet en la antena"
+        ]
+      ]
+    }
+  ],
+  "calls": [
+    [
+      0,
+      "es-ES",
+      "Elige el sentido hacia el este"
+    ],
+    [
+      1,
+      "es-ES",
+      "Para cambiar de ruta empuja la caja a la derecha"
+    ],
+    [
+      2,
+      "es-ES",
+      "De memoria busca la luciérnaga"
+    ],
+    [
+      3,
+      "es-ES",
+      "Suave…"
+    ],
+    [
+      3,
+      "es-ES",
+      "Hacia la cumbre. Tira de la cadena"
+    ],
+    [
+      4,
+      "es-ES",
+      "Busca el resplandor de la luciérnaga"
+    ],
+    [
+      5,
+      "es-ES",
+      "Practica la virtud. Rescata la estrella"
+    ],
+    [
+      6,
+      "es-ES",
+      "Para construir empuja la caja a la derecha"
+    ],
+    [
+      7,
+      "es-ES",
+      "Para recibir el premio toma el regalo"
+    ],
+    [
+      8,
+      "es-ES",
+      "Busca la plenitud. Protégete con la estrella"
+    ],
+    [
+      9,
+      "es-ES",
+      "La peregrinación empieza en la piedra"
+    ],
+    [
+      10,
+      "es-ES",
+      "Para sentir alivio toma la medicina"
+    ],
+    [
+      11,
+      "es-ES",
+      "el profeta. Imita al profeta. Salta dos veces"
+    ],
+    [
+      12,
+      "es-ES",
+      "Para ver nacer la flor toma semillas"
+    ],
+    [
+      13,
+      "es-ES",
+      "Para ensalzar la bandera activa el engranaje"
+    ],
+    [
+      14,
+      "es-ES",
+      "Para acatar la orden elige el este"
+    ],
+    [
+      15,
+      "es-ES",
+      "Para aludir al bosque toma hojas"
+    ],
+    [
+      16,
+      "es-ES",
+      "Para amonestar salta bajo la campana"
+    ],
+    [
+      17,
+      "es-ES",
+      "Usa el segundo asiento. Espera dos segundos"
+    ],
+    [
+      18,
+      "es-ES",
+      "la clemencia. Muestra clemencia. Toma la venda"
+    ],
+    [
+      19,
+      "es-ES",
+      "la entereza. Con entereza empuja la estatua a la derecha"
+    ],
+    [
+      20,
+      "es-ES",
+      "Toma el número siete"
+    ],
+    [
+      21,
+      "es-ES",
+      "Practica el desprendimiento. Toma pan"
+    ],
+    [
+      22,
+      "es-ES",
+      "Para leer el periódico toma la luciérnaga"
+    ],
+    [
+      23,
+      "es-ES",
+      "Activa internet en la antena"
+    ]
+  ],
+  "done": true,
+  "awarded": 24,
+  "shots": 206
+}

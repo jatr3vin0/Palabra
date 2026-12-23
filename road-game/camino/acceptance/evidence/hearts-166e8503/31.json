@@ -1,0 +1,103 @@
+{
+  "game": 31,
+  "build": "166e8503a9febf2bb828219456a089b12fcb5428a313a99e460afcf641b995e5",
+  "errors": [],
+  "damage": {
+    "before": {
+      "lives": 3,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 2,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1,
+      "done": false,
+      "scene": {
+        "time": 9.283333333333447,
+        "room": 0,
+        "x": 9.39,
+        "y": 0,
+        "tip": "Linterna por las escaleras. Silencio por la alfombra.",
+        "msg": "Guardia · Retrocediste"
+      }
+    },
+    "actions": 1114
+  },
+  "recovery": {
+    "before": {
+      "lives": 2,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1
+    },
+    "after": {
+      "lives": 2,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1,
+      "done": false,
+      "scene": {
+        "time": 9.483333333333436,
+        "room": 0,
+        "x": 9.39,
+        "y": 0,
+        "tip": "Linterna por las escaleras. Silencio por la alfombra.",
+        "msg": "¡Alto! · Guardia en persecución"
+      }
+    },
+    "actions": 24
+  },
+  "armor": {
+    "before": {
+      "lives": 7,
+      "shield": 1,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 7,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0,
+      "done": false,
+      "scene": {
+        "time": 9.283333333333447,
+        "room": 0,
+        "x": 8.69317333333335,
+        "y": 0,
+        "tip": "Linterna por las escaleras. Silencio por la alfombra.",
+        "msg": "Guardia · Retrocediste"
+      }
+    },
+    "actions": 1114
+  },
+  "gameOver": {
+    "before": {
+      "lives": 1,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 0,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1,
+      "done": true,
+      "scene": {
+        "time": 9.283333333333447,
+        "room": 0,
+        "x": 8.69317333333335,
+        "y": 0,
+        "tip": "Linterna por las escaleras. Silencio por la alfombra.",
+        "msg": "Guardia · Retrocediste"
+      }
+    },
+    "actions": 1114
+  },
+  "restart": true,
+  "passed": true
+}

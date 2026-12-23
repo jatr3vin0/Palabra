@@ -1,0 +1,1957 @@
+{
+  "build": "166e8503a9febf2bb828219456a089b12fcb5428a313a99e460afcf641b995e5",
+  "snapshots": {
+    "lost-one-at-checkpoint": {
+      "active": true,
+      "inChallenge": true,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 0,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 2,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 1,
+        "done": false,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "casa"
+      },
+      "state": {
+        "wellOpening": 0,
+        "lean": 0,
+        "logTime": 0,
+        "crumbFlight": 0,
+        "liftY": 0,
+        "relic": false,
+        "momentum": 0,
+        "dyed": 0,
+        "deflect": 0,
+        "flipped": 0,
+        "waitFuse": false,
+        "fuse": 0,
+        "t": 6.31666666666677,
+        "z": 0,
+        "x": 0,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "jumps": 0,
+        "spin": 0,
+        "cool": 0,
+        "double": false,
+        "slam": false,
+        "dye": 0,
+        "guide": 0,
+        "waiting": false,
+        "slide": 0,
+        "boost": 0,
+        "check": 0,
+        "bank": 0,
+        "gold": 0,
+        "deaths": 1,
+        "cart": -10,
+        "tunnel": false,
+        "tx": 1,
+        "feathers": 0,
+        "elapsed": 0,
+        "crumbs": 0,
+        "freeze": 0,
+        "gates": 0,
+        "saved": 0,
+        "grace": 1,
+        "flash": "Tortuga · Salta encima",
+        "ttl": 1.5,
+        "tip": "Salta sobre la tortuga y rebota hasta el tejado.",
+        "done": false,
+        "gem": false,
+        "roof": 0,
+        "slow": 0,
+        "blastAt": {
+          "u": 0.5,
+          "v": 0.2979801456028772
+        }
+      },
+      "objects": [
+        {
+          "z": 9,
+          "x": 0,
+          "k": "spin",
+          "label": "gira",
+          "art": "sign",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 15,
+          "x": -1.8,
+          "k": "wood",
+          "label": "",
+          "art": "crate",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 15,
+          "x": 0,
+          "k": "wood",
+          "label": "",
+          "art": "crate",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 15,
+          "x": 1.8,
+          "k": "wood",
+          "label": "",
+          "art": "crate",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 22,
+          "x": 0,
+          "k": "rock",
+          "label": "desvía",
+          "art": "boulder",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 29,
+          "x": 0,
+          "k": "shell",
+          "label": "alto",
+          "art": "",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 29,
+          "x": -1.9,
+          "k": "shell",
+          "label": "rebota",
+          "art": "",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 35.5,
+          "x": 0,
+          "k": "roof",
+          "label": "tejado",
+          "art": "star",
+          "y": 3.6,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 40,
+          "x": 0,
+          "k": "bounce",
+          "label": "rebota",
+          "art": "crate",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 43,
+          "x": 0,
+          "k": "feather",
+          "label": "pluma",
+          "art": "dove",
+          "y": 2,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 52,
+          "x": 0,
+          "k": "bomb",
+          "label": "explota",
+          "art": "crate",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 58,
+          "x": 0,
+          "k": "iron",
+          "label": "hierro",
+          "art": "crate",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 58,
+          "x": 0,
+          "k": "stack",
+          "label": "",
+          "art": "crate",
+          "y": 1.12,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 66,
+          "x": 0,
+          "k": "bank",
+          "label": "punto",
+          "art": "crate",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 76,
+          "x": 0,
+          "k": "well",
+          "label": "duro",
+          "art": "well",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 76,
+          "x": -1.86,
+          "k": "pit",
+          "label": "",
+          "art": "pool",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 86,
+          "x": 0,
+          "k": "wood",
+          "label": "",
+          "art": "crate",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 94,
+          "x": 0,
+          "k": "dye",
+          "label": "rojo",
+          "art": "redDye",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 103,
+          "x": 1.5,
+          "k": "line",
+          "label": "rojo",
+          "art": "linen",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 103,
+          "x": -1.5,
+          "k": "line",
+          "label": "azul",
+          "art": "linen",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 110,
+          "x": 0,
+          "k": "feather",
+          "label": "pluma",
+          "art": "feather",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 117,
+          "x": -1.5,
+          "k": "line",
+          "label": "rojo",
+          "art": "linen",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 117,
+          "x": 1.5,
+          "k": "line",
+          "label": "azul",
+          "art": "linen",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 124,
+          "x": 0,
+          "k": "bank",
+          "label": "punto",
+          "art": "crate",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 131,
+          "x": 0,
+          "k": "ramp",
+          "label": "rápido",
+          "art": "hill",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 131,
+          "x": -2,
+          "k": "mud",
+          "label": "lento",
+          "art": "mud",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 138,
+          "x": 0,
+          "k": "gap",
+          "label": "¡salta!",
+          "art": "",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 148,
+          "x": 0,
+          "k": "feather",
+          "label": "pluma",
+          "art": "dove",
+          "y": 1,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 155,
+          "x": 0,
+          "k": "rock",
+          "label": "gira",
+          "art": "boulder",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 161,
+          "x": 0,
+          "k": "ramp",
+          "label": "rápido",
+          "art": "hill",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 168,
+          "x": 0,
+          "k": "gap",
+          "label": "¡salta!",
+          "art": "",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 180,
+          "x": 0,
+          "k": "wood",
+          "label": "",
+          "art": "crate",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        }
+      ],
+      "prompt": "Salta sobre la tortuga y rebota hasta el tejado.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Gira, salta sobre el caparazón y abre el pozo con una caída fuerte.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1561.1000000005588
+        },
+        {
+          "text": "gira",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1612.7000000001863
+        },
+        {
+          "text": "Caja · Mantén Gira",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 4354.200000000186
+        },
+        {
+          "text": "desvía",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 4904.200000000186
+        },
+        {
+          "text": "alto",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 6770.5
+        },
+        {
+          "text": "Salta sobre la tortuga y rebota hasta el tejado.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 8120.700000000186
+        },
+        {
+          "text": "tejado",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 8520.5
+        }
+      ],
+      "tones": [
+        {
+          "value": 168,
+          "time": 0.25722222222222224,
+          "at": 1682.5
+        },
+        {
+          "value": 168,
+          "time": 1.3253401360544217,
+          "at": 2754.5
+        },
+        {
+          "value": 168,
+          "time": 2.4050680272108846,
+          "at": 3840.2000000001863
+        },
+        {
+          "value": 546,
+          "time": 2.4050680272108846,
+          "at": 3840.5
+        },
+        {
+          "value": 1204,
+          "time": 2.4050680272108846,
+          "at": 3840.600000000559
+        },
+        {
+          "value": 728,
+          "time": 3.47608843537415,
+          "at": 4904
+        },
+        {
+          "value": 168,
+          "time": 3.49640589569161,
+          "at": 4920.700000000186
+        },
+        {
+          "value": 546,
+          "time": 3.955,
+          "at": 5387.5
+        },
+        {
+          "value": 1204,
+          "time": 3.955,
+          "at": 5387.600000000559
+        },
+        {
+          "value": 33,
+          "time": 4.22,
+          "at": 5388.600000000559
+        },
+        {
+          "value": 546,
+          "time": 3.955,
+          "at": 5389.700000000186
+        },
+        {
+          "value": 1204,
+          "time": 3.955,
+          "at": 5389.800000000745
+        },
+        {
+          "value": 33,
+          "time": 4.22,
+          "at": 5389.9000000003725
+        },
+        {
+          "value": 546,
+          "time": 3.955,
+          "at": 5390.100000000559
+        },
+        {
+          "value": 1204,
+          "time": 3.955,
+          "at": 5390.100000000559
+        },
+        {
+          "value": 33,
+          "time": 4.22,
+          "at": 5390.200000000186
+        },
+        {
+          "value": 546,
+          "time": 3.9753174603174606,
+          "at": 5404.200000000186
+        },
+        {
+          "value": 168,
+          "time": 4.5761337868480725,
+          "at": 6003.800000000745
+        },
+        {
+          "value": 728,
+          "time": 5.026020408163266,
+          "at": 6454
+        },
+        {
+          "value": 728,
+          "time": 5.026020408163266,
+          "at": 6454.100000000559
+        },
+        {
+          "value": 728,
+          "time": 5.026020408163266,
+          "at": 6454.100000000559
+        },
+        {
+          "value": 728,
+          "time": 5.026020408163266,
+          "at": 6454.300000000745
+        },
+        {
+          "value": 168,
+          "time": 5.655861678004535,
+          "at": 7087.100000000559
+        },
+        {
+          "value": 546,
+          "time": 5.847426303854876,
+          "at": 7270.700000000186
+        },
+        {
+          "value": 1204,
+          "time": 5.847426303854876,
+          "at": 7270.700000000186
+        },
+        {
+          "value": 33,
+          "time": 6.112426303854876,
+          "at": 7270.9000000003725
+        },
+        {
+          "value": 546,
+          "time": 5.847426303854876,
+          "at": 7271.300000000745
+        },
+        {
+          "value": 1204,
+          "time": 5.847426303854876,
+          "at": 7271.300000000745
+        },
+        {
+          "value": 546,
+          "time": 5.856133786848073,
+          "at": 7287.600000000559
+        },
+        {
+          "value": 728,
+          "time": 6.9068367346938775,
+          "at": 8337.100000000559
+        },
+        {
+          "value": 728,
+          "time": 6.9068367346938775,
+          "at": 8337.100000000559
+        },
+        {
+          "value": 728,
+          "time": 6.9068367346938775,
+          "at": 8337.100000000559
+        },
+        {
+          "value": 33,
+          "time": 8.29219954648526,
+          "at": 9455.400000000373
+        },
+        {
+          "value": 114.8,
+          "time": 8.02719954648526,
+          "at": 9456.100000000559
+        },
+        {
+          "value": 137.2,
+          "time": 8.02719954648526,
+          "at": 9456.200000000186
+        }
+      ],
+      "buffers": [
+        {
+          "duration": 0.19,
+          "at": 5389.600000000559
+        },
+        {
+          "duration": 0.19,
+          "at": 5390.100000000559
+        },
+        {
+          "duration": 0.19,
+          "at": 5390.5
+        },
+        {
+          "duration": 0.19,
+          "at": 7271.200000000186
+        },
+        {
+          "duration": 0.19,
+          "at": 9455.900000000373
+        }
+      ]
+    },
+    "game-over": {
+      "active": false,
+      "inChallenge": true,
+      "game": {
+        "engaged": true,
+        "stopReason": "",
+        "echoes": [],
+        "wave": 0,
+        "crossing": false,
+        "ferry": false,
+        "flowers": false,
+        "woods": false,
+        "ravine": false,
+        "snare": 0,
+        "meadow": false,
+        "escaped": false,
+        "saltRoad": false,
+        "pushing": false,
+        "mine": false,
+        "racing": false,
+        "elapsed": 0,
+        "hoist": 0,
+        "tiny": false,
+        "high": false,
+        "fair": false,
+        "fog": false,
+        "front": false,
+        "valley": false,
+        "arena": 0,
+        "counters": 0,
+        "tested": false,
+        "crossed": false,
+        "guardian": false,
+        "lions": false,
+        "timeTrial": false,
+        "level": 0,
+        "seed": 1,
+        "wall": false,
+        "cart": false,
+        "quiet": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 0,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0,
+        "settled": null,
+        "maze": false,
+        "practice": false,
+        "cloak": 0,
+        "light": 0,
+        "held": 0,
+        "hit": 0,
+        "slamTime": 0,
+        "sprint": 0,
+        "hunt": 0,
+        "inPocket": false,
+        "wet": false,
+        "dive": 0,
+        "drained": false,
+        "drift": 0,
+        "fast": 0,
+        "ice": false,
+        "boat": false,
+        "trail": 0,
+        "shot": 0,
+        "aim": 0,
+        "mount": false,
+        "x": 0,
+        "z": 0,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "clock": 0,
+        "n": 0,
+        "phase": 0,
+        "jumps": 0,
+        "slam": false,
+        "brake": 0,
+        "buffer": 0,
+        "grace": 0,
+        "delay": 0,
+        "coins": 0,
+        "shards": 0,
+        "deaths": 3,
+        "done": true,
+        "carry": "",
+        "effect": "",
+        "fx": 0,
+        "slow": 0,
+        "mask": 0,
+        "loft": 0,
+        "hop": 0,
+        "awarded": 0,
+        "pickedCoins": 0,
+        "secret": 0,
+        "workshop": false,
+        "well": false,
+        "planks": 0,
+        "recall": false,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "footprints": [],
+        "origin": {
+          "u": 0.5,
+          "v": 0.7465709677419355
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "casa"
+      },
+      "state": {
+        "wellOpening": 0,
+        "lean": 0,
+        "logTime": 0,
+        "crumbFlight": 0,
+        "liftY": 0,
+        "relic": false,
+        "momentum": 0,
+        "dyed": 0,
+        "deflect": -1.1549999999999987,
+        "flipped": -6.31666666666677,
+        "waitFuse": false,
+        "fuse": 0,
+        "t": 18.949999999999566,
+        "z": 29.056666666666995,
+        "x": 0,
+        "vx": 0,
+        "y": 0,
+        "v": 0,
+        "jumps": 0,
+        "spin": -1.211666666666665,
+        "cool": -1.0716666666666648,
+        "double": false,
+        "slam": false,
+        "dye": 0,
+        "guide": 0,
+        "waiting": false,
+        "slide": -6.31666666666677,
+        "boost": -6.31666666666677,
+        "check": 0,
+        "bank": 0,
+        "gold": 5,
+        "deaths": 3,
+        "cart": -10,
+        "tunnel": false,
+        "tx": 1,
+        "feathers": 0,
+        "elapsed": 0,
+        "crumbs": 0,
+        "freeze": 0,
+        "gates": 0,
+        "saved": 0,
+        "grace": -5.31666666666672,
+        "flash": "Desvío +2",
+        "ttl": -0.2749999999999972,
+        "tip": "Salta sobre la tortuga y rebota hasta el tejado.",
+        "done": true,
+        "gem": false,
+        "roof": -6.31666666666677,
+        "slow": -6.31666666666677,
+        "blastAt": {
+          "u": 0.5,
+          "v": 0.30001765472285213
+        }
+      },
+      "objects": [
+        {
+          "z": 9,
+          "x": 0,
+          "k": "spin",
+          "label": "gira",
+          "art": "sign",
+          "y": 0,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 15,
+          "x": -1.8,
+          "k": "wood",
+          "label": "",
+          "art": "crate",
+          "y": 0,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 15,
+          "x": 0,
+          "k": "wood",
+          "label": "",
+          "art": "crate",
+          "y": 0,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 15,
+          "x": 1.8,
+          "k": "wood",
+          "label": "",
+          "art": "crate",
+          "y": 0,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 22,
+          "x": 0,
+          "k": "rock",
+          "label": "desvía",
+          "art": "boulder",
+          "y": 0,
+          "used": true,
+          "timer": 0
+        },
+        {
+          "z": 29,
+          "x": 0,
+          "k": "shell",
+          "label": "alto",
+          "art": "",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 29,
+          "x": -1.9,
+          "k": "shell",
+          "label": "rebota",
+          "art": "",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 35.5,
+          "x": 0,
+          "k": "roof",
+          "label": "tejado",
+          "art": "star",
+          "y": 3.6,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 40,
+          "x": 0,
+          "k": "bounce",
+          "label": "rebota",
+          "art": "crate",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 43,
+          "x": 0,
+          "k": "feather",
+          "label": "pluma",
+          "art": "dove",
+          "y": 2,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 52,
+          "x": 0,
+          "k": "bomb",
+          "label": "explota",
+          "art": "crate",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 58,
+          "x": 0,
+          "k": "iron",
+          "label": "hierro",
+          "art": "crate",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 58,
+          "x": 0,
+          "k": "stack",
+          "label": "",
+          "art": "crate",
+          "y": 1.12,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 66,
+          "x": 0,
+          "k": "bank",
+          "label": "punto",
+          "art": "crate",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 76,
+          "x": 0,
+          "k": "well",
+          "label": "duro",
+          "art": "well",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 76,
+          "x": -1.86,
+          "k": "pit",
+          "label": "",
+          "art": "pool",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 86,
+          "x": 0,
+          "k": "wood",
+          "label": "",
+          "art": "crate",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 94,
+          "x": 0,
+          "k": "dye",
+          "label": "rojo",
+          "art": "redDye",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 103,
+          "x": 1.5,
+          "k": "line",
+          "label": "rojo",
+          "art": "linen",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 103,
+          "x": -1.5,
+          "k": "line",
+          "label": "azul",
+          "art": "linen",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 110,
+          "x": 0,
+          "k": "feather",
+          "label": "pluma",
+          "art": "feather",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 117,
+          "x": -1.5,
+          "k": "line",
+          "label": "rojo",
+          "art": "linen",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 117,
+          "x": 1.5,
+          "k": "line",
+          "label": "azul",
+          "art": "linen",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 124,
+          "x": 0,
+          "k": "bank",
+          "label": "punto",
+          "art": "crate",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 131,
+          "x": 0,
+          "k": "ramp",
+          "label": "rápido",
+          "art": "hill",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 131,
+          "x": -2,
+          "k": "mud",
+          "label": "lento",
+          "art": "mud",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 138,
+          "x": 0,
+          "k": "gap",
+          "label": "¡salta!",
+          "art": "",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 148,
+          "x": 0,
+          "k": "feather",
+          "label": "pluma",
+          "art": "dove",
+          "y": 1,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 155,
+          "x": 0,
+          "k": "rock",
+          "label": "gira",
+          "art": "boulder",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 161,
+          "x": 0,
+          "k": "ramp",
+          "label": "rápido",
+          "art": "hill",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 168,
+          "x": 0,
+          "k": "gap",
+          "label": "¡salta!",
+          "art": "",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        },
+        {
+          "z": 180,
+          "x": 0,
+          "k": "wood",
+          "label": "",
+          "art": "crate",
+          "y": 0,
+          "used": false,
+          "timer": 0
+        }
+      ],
+      "prompt": " Salta sobre la tortuga y rebota hasta el tejado.",
+      "overlay": "EL CAMINO　 /　 LA HUIDA\nFin del intento\n★ 0/5 · +6 monedas por misión · 3 = escudo · 5 = +20\nPalabras +10 · 36 pts · 0/25\nSeguir · La huida por los tejados\n\n0 vidas · Vuelve a intentarlo desde el principio.\n\nBeginner\nOriginal pace\nHow to play\n\nHold Run and slide left or right. Tap Jump or Acción with your other thumb.\n\nEl tendedero\n\nPistas 1 · Escudo 0 · Rescates 0 · Monedas ×1 · Fragmentos 0/3\nMapa · La Huida\nElegir entre los 40 caminos\nOtra vez",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Gira, salta sobre el caparazón y abre el pozo con una caída fuerte.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1561.1000000005588
+        },
+        {
+          "text": "gira",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 1612.7000000001863
+        },
+        {
+          "text": "Caja · Mantén Gira",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 4354.200000000186
+        },
+        {
+          "text": "desvía",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 4904.200000000186
+        },
+        {
+          "text": "alto",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 6770.5
+        },
+        {
+          "text": "Salta sobre la tortuga y rebota hasta el tejado.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 8120.700000000186
+        },
+        {
+          "text": "tejado",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 8520.5
+        },
+        {
+          "text": "gira",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 9737.400000000373
+        },
+        {
+          "text": "Caja · Mantén Gira",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 12420.400000000373
+        },
+        {
+          "text": "desvía",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 12970.400000000373
+        },
+        {
+          "text": "alto",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 14836.800000000745
+        },
+        {
+          "text": "Salta sobre la tortuga y rebota hasta el tejado.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 16187.600000000559
+        },
+        {
+          "text": "tejado",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 16571.200000000186
+        },
+        {
+          "text": "gira",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 17722.900000000373
+        },
+        {
+          "text": "Caja · Mantén Gira",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 20103.60000000056
+        },
+        {
+          "text": "desvía",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 20587.60000000056
+        },
+        {
+          "text": "alto",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 22203.300000000745
+        },
+        {
+          "text": "Salta sobre la tortuga y rebota hasta el tejado.",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 23344.5
+        },
+        {
+          "text": "tejado",
+          "language": "es-ES",
+          "volume": 1,
+          "at": 23689.10000000056
+        }
+      ],
+      "tones": [
+        {
+          "value": 168,
+          "time": 0.25722222222222224,
+          "at": 1682.5
+        },
+        {
+          "value": 168,
+          "time": 1.3253401360544217,
+          "at": 2754.5
+        },
+        {
+          "value": 168,
+          "time": 2.4050680272108846,
+          "at": 3840.2000000001863
+        },
+        {
+          "value": 546,
+          "time": 2.4050680272108846,
+          "at": 3840.5
+        },
+        {
+          "value": 1204,
+          "time": 2.4050680272108846,
+          "at": 3840.600000000559
+        },
+        {
+          "value": 728,
+          "time": 3.47608843537415,
+          "at": 4904
+        },
+        {
+          "value": 168,
+          "time": 3.49640589569161,
+          "at": 4920.700000000186
+        },
+        {
+          "value": 546,
+          "time": 3.955,
+          "at": 5387.5
+        },
+        {
+          "value": 1204,
+          "time": 3.955,
+          "at": 5387.600000000559
+        },
+        {
+          "value": 33,
+          "time": 4.22,
+          "at": 5388.600000000559
+        },
+        {
+          "value": 546,
+          "time": 3.955,
+          "at": 5389.700000000186
+        },
+        {
+          "value": 1204,
+          "time": 3.955,
+          "at": 5389.800000000745
+        },
+        {
+          "value": 33,
+          "time": 4.22,
+          "at": 5389.9000000003725
+        },
+        {
+          "value": 546,
+          "time": 3.955,
+          "at": 5390.100000000559
+        },
+        {
+          "value": 1204,
+          "time": 3.955,
+          "at": 5390.100000000559
+        },
+        {
+          "value": 33,
+          "time": 4.22,
+          "at": 5390.200000000186
+        },
+        {
+          "value": 546,
+          "time": 3.9753174603174606,
+          "at": 5404.200000000186
+        },
+        {
+          "value": 168,
+          "time": 4.5761337868480725,
+          "at": 6003.800000000745
+        },
+        {
+          "value": 728,
+          "time": 5.026020408163266,
+          "at": 6454
+        },
+        {
+          "value": 728,
+          "time": 5.026020408163266,
+          "at": 6454.100000000559
+        },
+        {
+          "value": 728,
+          "time": 5.026020408163266,
+          "at": 6454.100000000559
+        },
+        {
+          "value": 728,
+          "time": 5.026020408163266,
+          "at": 6454.300000000745
+        },
+        {
+          "value": 168,
+          "time": 5.655861678004535,
+          "at": 7087.100000000559
+        },
+        {
+          "value": 546,
+          "time": 5.847426303854876,
+          "at": 7270.700000000186
+        },
+        {
+          "value": 1204,
+          "time": 5.847426303854876,
+          "at": 7270.700000000186
+        },
+        {
+          "value": 33,
+          "time": 6.112426303854876,
+          "at": 7270.9000000003725
+        },
+        {
+          "value": 546,
+          "time": 5.847426303854876,
+          "at": 7271.300000000745
+        },
+        {
+          "value": 1204,
+          "time": 5.847426303854876,
+          "at": 7271.300000000745
+        },
+        {
+          "value": 546,
+          "time": 5.856133786848073,
+          "at": 7287.600000000559
+        },
+        {
+          "value": 728,
+          "time": 6.9068367346938775,
+          "at": 8337.100000000559
+        },
+        {
+          "value": 728,
+          "time": 6.9068367346938775,
+          "at": 8337.100000000559
+        },
+        {
+          "value": 728,
+          "time": 6.9068367346938775,
+          "at": 8337.100000000559
+        },
+        {
+          "value": 33,
+          "time": 8.29219954648526,
+          "at": 9455.400000000373
+        },
+        {
+          "value": 114.8,
+          "time": 8.02719954648526,
+          "at": 9456.100000000559
+        },
+        {
+          "value": 137.2,
+          "time": 8.02719954648526,
+          "at": 9456.200000000186
+        },
+        {
+          "value": 168,
+          "time": 8.297131519274377,
+          "at": 9730.5
+        },
+        {
+          "value": 168,
+          "time": 9.385566893424036,
+          "at": 10820.200000000186
+        },
+        {
+          "value": 168,
+          "time": 10.48561224489796,
+          "at": 11910.700000000186
+        },
+        {
+          "value": 546,
+          "time": 10.48561224489796,
+          "at": 11910.700000000186
+        },
+        {
+          "value": 1204,
+          "time": 10.48561224489796,
+          "at": 11910.800000000745
+        },
+        {
+          "value": 728,
+          "time": 11.536315192743764,
+          "at": 12970.200000000186
+        },
+        {
+          "value": 168,
+          "time": 11.545022675736961,
+          "at": 12970.600000000559
+        },
+        {
+          "value": 546,
+          "time": 12.026836734693878,
+          "at": 13453.800000000745
+        },
+        {
+          "value": 1204,
+          "time": 12.026836734693878,
+          "at": 13453.900000000373
+        },
+        {
+          "value": 33,
+          "time": 12.291836734693879,
+          "at": 13453.900000000373
+        },
+        {
+          "value": 546,
+          "time": 12.026836734693878,
+          "at": 13454.200000000186
+        },
+        {
+          "value": 1204,
+          "time": 12.026836734693878,
+          "at": 13454.200000000186
+        },
+        {
+          "value": 33,
+          "time": 12.291836734693879,
+          "at": 13454.300000000745
+        },
+        {
+          "value": 546,
+          "time": 12.026836734693878,
+          "at": 13454.5
+        },
+        {
+          "value": 1204,
+          "time": 12.026836734693878,
+          "at": 13454.5
+        },
+        {
+          "value": 33,
+          "time": 12.291836734693879,
+          "at": 13454.5
+        },
+        {
+          "value": 546,
+          "time": 12.035544217687075,
+          "at": 13470.300000000745
+        },
+        {
+          "value": 168,
+          "time": 12.62765306122449,
+          "at": 14053.5
+        },
+        {
+          "value": 728,
+          "time": 13.08624716553288,
+          "at": 14520.300000000745
+        },
+        {
+          "value": 728,
+          "time": 13.097857142857142,
+          "at": 14520.5
+        },
+        {
+          "value": 728,
+          "time": 13.097857142857142,
+          "at": 14520.5
+        },
+        {
+          "value": 728,
+          "time": 13.097857142857142,
+          "at": 14520.5
+        },
+        {
+          "value": 168,
+          "time": 13.707380952380953,
+          "at": 15136.800000000745
+        },
+        {
+          "value": 546,
+          "time": 13.90765306122449,
+          "at": 15336.900000000373
+        },
+        {
+          "value": 1204,
+          "time": 13.90765306122449,
+          "at": 15336.900000000373
+        },
+        {
+          "value": 33,
+          "time": 14.17265306122449,
+          "at": 15336.900000000373
+        },
+        {
+          "value": 546,
+          "time": 13.90765306122449,
+          "at": 15337.300000000745
+        },
+        {
+          "value": 1204,
+          "time": 13.90765306122449,
+          "at": 15337.400000000373
+        },
+        {
+          "value": 546,
+          "time": 13.925068027210884,
+          "at": 15353.700000000186
+        },
+        {
+          "value": 728,
+          "time": 14.97577097505669,
+          "at": 16403.400000000373
+        },
+        {
+          "value": 728,
+          "time": 14.97577097505669,
+          "at": 16403.400000000373
+        },
+        {
+          "value": 728,
+          "time": 14.97577097505669,
+          "at": 16403.5
+        },
+        {
+          "value": 33,
+          "time": 16.230521541950115,
+          "at": 17423.200000000186
+        },
+        {
+          "value": 114.8,
+          "time": 15.965521541950114,
+          "at": 17424.300000000745
+        },
+        {
+          "value": 137.2,
+          "time": 15.965521541950114,
+          "at": 17424.300000000745
+        },
+        {
+          "value": 168,
+          "time": 16.006156462585032,
+          "at": 17463.800000000745
+        },
+        {
+          "value": 168,
+          "time": 17.22520408163265,
+          "at": 18688.900000000373
+        },
+        {
+          "value": 168,
+          "time": 18.17722222222222,
+          "at": 19637.60000000056
+        },
+        {
+          "value": 546,
+          "time": 18.17722222222222,
+          "at": 19637.800000000745
+        },
+        {
+          "value": 1204,
+          "time": 18.17722222222222,
+          "at": 19637.800000000745
+        },
+        {
+          "value": 168,
+          "time": 19.097312925170066,
+          "at": 20588.200000000186
+        },
+        {
+          "value": 728,
+          "time": 19.207607709750565,
+          "at": 20703.300000000745
+        },
+        {
+          "value": 546,
+          "time": 19.497857142857143,
+          "at": 21003.400000000373
+        },
+        {
+          "value": 1204,
+          "time": 19.497857142857143,
+          "at": 21003.5
+        },
+        {
+          "value": 33,
+          "time": 19.762857142857143,
+          "at": 21003.5
+        },
+        {
+          "value": 546,
+          "time": 19.497857142857143,
+          "at": 21003.900000000373
+        },
+        {
+          "value": 1204,
+          "time": 19.497857142857143,
+          "at": 21003.900000000373
+        },
+        {
+          "value": 33,
+          "time": 19.762857142857143,
+          "at": 21004
+        },
+        {
+          "value": 546,
+          "time": 19.497857142857143,
+          "at": 21004.300000000745
+        },
+        {
+          "value": 1204,
+          "time": 19.497857142857143,
+          "at": 21004.300000000745
+        },
+        {
+          "value": 33,
+          "time": 19.762857142857143,
+          "at": 21004.300000000745
+        },
+        {
+          "value": 546,
+          "time": 19.506564625850338,
+          "at": 21020.10000000056
+        },
+        {
+          "value": 168,
+          "time": 19.976768707482993,
+          "at": 21524
+        },
+        {
+          "value": 728,
+          "time": 20.49631519274376,
+          "at": 22080.5
+        },
+        {
+          "value": 728,
+          "time": 20.49631519274376,
+          "at": 22080.60000000056
+        },
+        {
+          "value": 728,
+          "time": 20.49631519274376,
+          "at": 22080.60000000056
+        },
+        {
+          "value": 728,
+          "time": 20.49631519274376,
+          "at": 22080.700000000186
+        },
+        {
+          "value": 168,
+          "time": 20.876541950113378,
+          "at": 22453.700000000186
+        },
+        {
+          "value": 546,
+          "time": 21.047789115646257,
+          "at": 22621.300000000745
+        },
+        {
+          "value": 1204,
+          "time": 21.047789115646257,
+          "at": 22621.400000000373
+        },
+        {
+          "value": 33,
+          "time": 21.312789115646257,
+          "at": 22621.400000000373
+        },
+        {
+          "value": 546,
+          "time": 21.047789115646257,
+          "at": 22622.300000000745
+        },
+        {
+          "value": 1204,
+          "time": 21.047789115646257,
+          "at": 22622.5
+        },
+        {
+          "value": 546,
+          "time": 21.056496598639455,
+          "at": 22640.300000000745
+        },
+        {
+          "value": 728,
+          "time": 22.06656462585034,
+          "at": 23688.800000000745
+        },
+        {
+          "value": 728,
+          "time": 22.06656462585034,
+          "at": 23688.900000000373
+        },
+        {
+          "value": 728,
+          "time": 22.06656462585034,
+          "at": 23689
+        }
+      ],
+      "buffers": [
+        {
+          "duration": 0.19,
+          "at": 5389.600000000559
+        },
+        {
+          "duration": 0.19,
+          "at": 5390.100000000559
+        },
+        {
+          "duration": 0.19,
+          "at": 5390.5
+        },
+        {
+          "duration": 0.19,
+          "at": 7271.200000000186
+        },
+        {
+          "duration": 0.19,
+          "at": 9455.900000000373
+        },
+        {
+          "duration": 0.19,
+          "at": 13454.100000000559
+        },
+        {
+          "duration": 0.19,
+          "at": 13454.5
+        },
+        {
+          "duration": 0.19,
+          "at": 13454.800000000745
+        },
+        {
+          "duration": 0.19,
+          "at": 15337.300000000745
+        },
+        {
+          "duration": 0.19,
+          "at": 17424.10000000056
+        },
+        {
+          "duration": 0.19,
+          "at": 21003.900000000373
+        },
+        {
+          "duration": 0.19,
+          "at": 21004.200000000186
+        },
+        {
+          "duration": 0.19,
+          "at": 21004.5
+        },
+        {
+          "duration": 0.19,
+          "at": 22622.300000000745
+        }
+      ]
+    }
+  },
+  "errors": []
+}

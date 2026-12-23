@@ -1,0 +1,10 @@
+P|The hook followed a fixed arc. Added a gravity-driven pendulum with release velocity from the swing.
+C|The three breathing platforms reward inhalation with extra bounce height.
+P|The block expired after three seconds. Wakefulness lasts ten seconds and landings and the descending crate generate noise.
+P|The noisy path was unmarked. Gravel and signed grass now distinguish the surfaces.
+P|The key rose independently of the player. Added a ridden descending crate, cable and rising counter-crate.
+P|Holding anywhere stopped the current. Drift now stops at reachable root handholds.
+P|Acorns lacked shadows and handoff was instant. Added a shadow, knockdown and throwable acorn.
+P|Grip only refilled at ground level. Added the intermediate rest ledge and shrinking bar.
+P|A static flag marked the end. The sign now tracks the available anchor as wind changes.
+P|The snore affected only flight. A ronca warning marks gusts that shorten the grapple.

@@ -1,0 +1,330 @@
+[
+  {
+    "game": 1,
+    "room": 1,
+    "art": "crate",
+    "x": 1.6,
+    "z": 5,
+    "result": "passed"
+  },
+  {
+    "game": 1,
+    "room": 1,
+    "art": "crate",
+    "x": 1.6,
+    "z": 8,
+    "result": "passed"
+  },
+  {
+    "game": 1,
+    "room": 4,
+    "art": "crate",
+    "x": 2,
+    "z": 87,
+    "result": "passed"
+  },
+  {
+    "game": 1,
+    "room": 7,
+    "art": "skylight",
+    "x": -1.5,
+    "z": 171,
+    "result": "passed"
+  },
+  {
+    "game": 1,
+    "room": 9,
+    "art": "crate",
+    "x": -1,
+    "z": 229,
+    "result": "passed"
+  },
+  {
+    "game": 1,
+    "room": 11,
+    "art": "bug",
+    "x": -1.6,
+    "z": 285,
+    "result": "passed"
+  },
+  {
+    "game": 1,
+    "room": 12,
+    "art": "stump",
+    "x": 1,
+    "z": 311,
+    "result": "passed"
+  },
+  {
+    "game": 1,
+    "room": 13,
+    "art": "bug",
+    "x": -1,
+    "z": 339,
+    "result": "passed"
+  },
+  {
+    "game": 1,
+    "room": 15,
+    "art": "bug",
+    "x": -1.6,
+    "z": 394,
+    "result": "passed"
+  },
+  {
+    "game": 1,
+    "room": 20,
+    "art": "crate",
+    "x": -1,
+    "z": 535,
+    "result": "passed"
+  },
+  {
+    "game": 1,
+    "room": 22,
+    "art": "crate",
+    "x": 1.55,
+    "z": 591,
+    "result": "passed"
+  },
+  {
+    "game": 2,
+    "room": 16,
+    "art": "debris",
+    "x": 1.5,
+    "z": 424,
+    "result": "passed"
+  },
+  {
+    "game": 2,
+    "room": 18,
+    "art": "debris",
+    "x": 1.4,
+    "z": 479,
+    "result": "passed"
+  },
+  {
+    "game": 2,
+    "room": 20,
+    "art": "debris",
+    "x": -1,
+    "z": 535,
+    "result": "passed"
+  },
+  {
+    "game": 2,
+    "room": 21,
+    "art": "stone",
+    "x": 1,
+    "z": 564,
+    "result": "passed"
+  },
+  {
+    "game": 2,
+    "room": 22,
+    "art": "stone",
+    "x": -1,
+    "z": 591,
+    "result": "passed"
+  },
+  {
+    "game": 2,
+    "room": 23,
+    "art": "stone",
+    "x": 0,
+    "z": 619,
+    "result": "passed"
+  },
+  {
+    "game": 3,
+    "room": 1,
+    "art": "crate",
+    "x": 11,
+    "y": 1.7,
+    "result": "passed"
+  },
+  {
+    "game": 3,
+    "room": 3,
+    "art": "crate",
+    "x": 29,
+    "y": 3.7,
+    "result": "passed"
+  },
+  {
+    "game": 3,
+    "room": 4,
+    "art": "crate",
+    "x": 12,
+    "y": 1.3,
+    "result": "passed"
+  },
+  {
+    "game": 3,
+    "room": 5,
+    "art": "crate",
+    "x": 71,
+    "y": 1.7,
+    "result": "passed"
+  },
+  {
+    "game": 4,
+    "room": 4,
+    "art": "crate",
+    "x": 16,
+    "y": 11.3,
+    "result": "passed"
+  },
+  {
+    "game": 4,
+    "room": 4,
+    "art": "crate",
+    "x": 24,
+    "y": 13.4,
+    "result": "passed"
+  },
+  {
+    "game": 6,
+    "room": 1,
+    "art": "crate",
+    "x": 44,
+    "y": 0,
+    "result": "passed"
+  },
+  {
+    "game": 13,
+    "room": 1,
+    "art": "crate",
+    "x": 85,
+    "y": 0,
+    "result": "passed"
+  },
+  {
+    "game": 13,
+    "room": 1,
+    "art": "crate",
+    "x": 102,
+    "y": 0,
+    "result": "passed"
+  },
+  {
+    "game": 13,
+    "room": 3,
+    "art": "crate",
+    "x": 59,
+    "y": 0,
+    "result": "passed"
+  },
+  {
+    "game": 13,
+    "room": 3,
+    "art": "crate",
+    "x": 91,
+    "y": 0,
+    "result": "passed"
+  },
+  {
+    "game": 13,
+    "room": 4,
+    "art": "crate",
+    "x": 100,
+    "y": 0,
+    "result": "passed"
+  },
+  {
+    "game": 16,
+    "room": 3,
+    "art": "crate",
+    "x": 18,
+    "y": 3,
+    "result": "passed"
+  },
+  {
+    "game": 16,
+    "room": 3,
+    "art": "stack",
+    "x": 38,
+    "y": 3,
+    "result": "passed"
+  },
+  {
+    "game": 16,
+    "room": 3,
+    "art": "brick",
+    "x": 44,
+    "y": 19,
+    "result": "passed"
+  },
+  {
+    "game": 16,
+    "room": 3,
+    "art": "stack",
+    "x": 60,
+    "y": 23,
+    "result": "passed"
+  },
+  {
+    "game": 16,
+    "room": 4,
+    "art": "crate",
+    "x": 41,
+    "y": 0,
+    "result": "passed"
+  },
+  {
+    "game": 17,
+    "room": 5,
+    "art": "crate",
+    "x": 12,
+    "y": 2,
+    "result": "passed"
+  },
+  {
+    "game": 22,
+    "room": 2,
+    "art": "brick",
+    "x": 18,
+    "y": 6,
+    "result": "passed"
+  },
+  {
+    "game": 22,
+    "room": 2,
+    "art": "cracked",
+    "x": 32,
+    "y": 6,
+    "result": "passed"
+  },
+  {
+    "game": 23,
+    "room": 2,
+    "art": "stack",
+    "x": 10,
+    "y": 0,
+    "result": "passed"
+  },
+  {
+    "game": 29,
+    "room": 3,
+    "art": "crate",
+    "x": 13,
+    "y": 0,
+    "result": "passed"
+  },
+  {
+    "game": 29,
+    "room": 3,
+    "art": "crate",
+    "x": 49,
+    "y": 0,
+    "result": "passed"
+  },
+  {
+    "game": 29,
+    "room": 3,
+    "art": "crate",
+    "x": 88,
+    "y": 0,
+    "result": "passed"
+  }
+]

@@ -1,0 +1,202 @@
+[
+  {
+    "target": "mercader",
+    "text": "Pide un imán al mercader · Acción",
+    "lang": "es-ES",
+    "request": 1797563071341,
+    "start": 1797563071419,
+    "end": 1797563074919
+  },
+  {
+    "target": "camisa",
+    "text": "Ponte la camisa · Acción",
+    "lang": "es-ES",
+    "request": 1797563075322,
+    "start": 1797563075374,
+    "end": 1797563078247
+  },
+  {
+    "target": "cuesta",
+    "text": "Baja la cuesta en carro · Acción",
+    "lang": "es-ES",
+    "request": 1797563078648,
+    "start": 1797563078703,
+    "end": 1797563082059
+  },
+  {
+    "target": "esta",
+    "text": "Sigue esta flecha al este",
+    "lang": "es-ES",
+    "request": 1797563082449,
+    "start": 1797563082514,
+    "end": 1797563084536
+  },
+  {
+    "target": "cara",
+    "text": "Busca la cara alegre",
+    "lang": "es-ES",
+    "request": 1797563084932,
+    "start": 1797563085003,
+    "end": 1797563086736
+  },
+  {
+    "target": "médico",
+    "text": "Pide pan al médico · Acción",
+    "lang": "es-ES",
+    "request": 1797563087131,
+    "start": 1797563087235,
+    "end": 1797563090432
+  },
+  {
+    "target": "sombrero",
+    "text": "Ponte el sombrero · Acción",
+    "lang": "es-ES",
+    "request": 1797563090840,
+    "start": 1797563090911,
+    "end": 1797563093816
+  },
+  {
+    "target": "abuelo",
+    "text": "Sigue al abuelo",
+    "lang": "es-ES",
+    "request": 1797563094231,
+    "start": 1797563094287,
+    "end": 1797563095711
+  },
+  {
+    "target": "dinero",
+    "text": "Recoge el dinero con el imán · Acción",
+    "lang": "es-ES",
+    "request": 1797563096123,
+    "start": 1797563096184,
+    "end": 1797563099806
+  },
+  {
+    "target": "ese",
+    "text": "Pasa por ese pino alto",
+    "lang": "es-ES",
+    "request": 1797563100213,
+    "start": 1797563100265,
+    "end": 1797563102244
+  },
+  {
+    "target": "te levantas",
+    "text": "Te levantas al amanecer · Acción",
+    "lang": "es-ES",
+    "request": 1797563102647,
+    "start": 1797563102713,
+    "end": 1797563105993
+  },
+  {
+    "target": "abrigo",
+    "text": "Ponte el abrigo · Acción",
+    "lang": "es-ES",
+    "request": 1797563106399,
+    "start": 1797563106452,
+    "end": 1797563109333
+  },
+  {
+    "target": "me lavo",
+    "text": "Me lavo con agua. Llena el cubo · Acción",
+    "lang": "es-ES",
+    "request": 1797563109731,
+    "start": 1797563109785,
+    "end": 1797563114015
+  },
+  {
+    "target": "me despierto",
+    "text": "Me despierto. Salta a la campana",
+    "lang": "es-ES",
+    "request": 1797563114449,
+    "start": 1797563114532,
+    "end": 1797563117441
+  },
+  {
+    "target": "después",
+    "text": "Salta la roca. Descansa después",
+    "lang": "es-ES",
+    "request": 1797563117846,
+    "start": 1797563117920,
+    "end": 1797563121064
+  },
+  {
+    "target": "cena",
+    "text": "Toma la sopa de la cena · Acción",
+    "lang": "es-ES",
+    "request": 1797563121476,
+    "start": 1797563121535,
+    "end": 1797563124858
+  },
+  {
+    "target": "mano",
+    "text": "Venda la mano · Acción",
+    "lang": "es-ES",
+    "request": 1797563125289,
+    "start": 1797563125352,
+    "end": 1797563127940
+  },
+  {
+    "target": "pie",
+    "text": "Busca el pie junto a la bota",
+    "lang": "es-ES",
+    "request": 1797563128345,
+    "start": 1797563128412,
+    "end": 1797563130670
+  },
+  {
+    "target": "me duele",
+    "text": "Me duele. Busca la venda",
+    "lang": "es-ES",
+    "request": 1797563131067,
+    "start": 1797563131112,
+    "end": 1797563133566
+  },
+  {
+    "target": "primo",
+    "text": "Pide ayuda a tu primo · Acción",
+    "lang": "es-ES",
+    "request": 1797563133962,
+    "start": 1797563134030,
+    "end": 1797563137456
+  },
+  {
+    "target": "amiga",
+    "text": "Sigue la cinta de tu amiga",
+    "lang": "es-ES",
+    "request": 1797563137848,
+    "start": 1797563137923,
+    "end": 1797563140016
+  },
+  {
+    "target": "mis",
+    "text": "Recoge mis cartas · Acción",
+    "lang": "es-ES",
+    "request": 1797563140414,
+    "start": 1797563140538,
+    "end": 1797563143653
+  },
+  {
+    "target": "nuestros",
+    "text": "Nuestros carros llevan trigo · Acción",
+    "lang": "es-ES",
+    "request": 1797563144046,
+    "start": 1797563144096,
+    "end": 1797563147617
+  },
+  {
+    "target": "generoso",
+    "text": "Sé generoso. Toma el pan · Acción",
+    "lang": "es-ES",
+    "request": 1797563148014,
+    "start": 1797563148074,
+    "end": 1797563151981
+  },
+  {
+    "target": "celoso",
+    "text": "Huye del león celoso",
+    "lang": "es-ES",
+    "request": 1797563152378,
+    "start": 1797563152422,
+    "end": 1797563154444
+  }
+]

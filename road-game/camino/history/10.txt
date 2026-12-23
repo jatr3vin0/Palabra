@@ -1,0 +1,10 @@
+P|Air and treasure worked. Added a burbujas sign for the refill.
+P|The fish patrolled at constant height and vanished for all retries. It now lunges and returns on missed cycles, with a marked lily refuge.
+P|Rhythm and sinking worked. Added the nada sign in the first pool.
+P|Swimming against the current drained extra air but the channel had no gates. Marked both channel boundaries.
+P|Only high water had a purpose. Lowering the water opens a treasure passage.
+P|The droplet was heavy but could not be released. Action now drops it to the bottom for later recovery.
+C|Spinning the shell launches the swimmer toward the surface.
+P|Rain counted below the cloud without a bucket. Added the carried collector.
+P|The suit improved swimming without a land penalty. A bank jump now rewards removing it.
+P|The exit was just a label. Added the moving bridge and restored the faster predator after a miss.

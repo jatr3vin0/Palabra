@@ -1,0 +1,989 @@
+{
+  "seen": [
+    {
+      "key": "01-0",
+      "word": "curar",
+      "art": "window",
+      "voice": "★ +6 · curar · 1/25 Derecha → · Para curar abre la ventana · Acción\nto heal",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Para curar abre la ventana"
+        ]
+      ]
+    },
+    {
+      "key": "01-1",
+      "word": "curar",
+      "art": "bandage",
+      "voice": "★ +6 · curar · 1/25 Derecha → · Sube · Toma la venda · Acción\nto heal",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Para curar abre la ventana"
+        ]
+      ]
+    },
+    {
+      "key": "01-2",
+      "word": "curar",
+      "art": "injured",
+      "voice": "★ +6 · curar · 1/25 Derecha → · Venda al herido · Mantén Acción\nto heal",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Para curar abre la ventana"
+        ]
+      ]
+    },
+    {
+      "key": "02-0",
+      "word": "fuerte",
+      "art": "apple",
+      "voice": "fuerte · 2/25 Derecha → · La manzana te hace fuerte · Acción",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "La manzana te hace fuerte"
+        ]
+      ]
+    },
+    {
+      "key": "02-1",
+      "word": "fuerte",
+      "art": "cracked",
+      "voice": "fuerte · 2/25 Derecha → · Sube · Cruza el muro",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "La manzana te hace fuerte"
+        ]
+      ]
+    },
+    {
+      "key": "03-0",
+      "word": "el abrigo",
+      "art": "coat",
+      "voice": "el abrigo · 3/25 Derecha → · Baja · Ponte el abrigo · Acción",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Ponte el abrigo"
+        ]
+      ]
+    },
+    {
+      "key": "03-1",
+      "word": "el abrigo",
+      "art": "gust",
+      "voice": "el abrigo · 3/25 Derecha → · Cruza el viento",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Ponte el abrigo"
+        ]
+      ]
+    },
+    {
+      "key": "04-0",
+      "word": "tener hambre",
+      "art": "bread",
+      "voice": "tener hambre · 4/25 Derecha → · Baja · ¿Vuelves a tener hambre? Come pan · Acción",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "¿Vuelves a tener hambre? Come pan"
+        ]
+      ]
+    },
+    {
+      "key": "04-1",
+      "word": "tener hambre",
+      "art": "crate",
+      "voice": "tener hambre · 4/25 Derecha → · Sube · Salta sobre la caja",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "¿Vuelves a tener hambre? Come pan"
+        ]
+      ]
+    },
+    {
+      "key": "05-0",
+      "word": "muchas veces",
+      "art": "bell",
+      "voice": "muchas veces · 5/25 Derecha → · Baja · Toca muchas veces la campana · Acción",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Toca muchas veces la campana"
+        ]
+      ]
+    },
+    {
+      "key": "05-1",
+      "word": "muchas veces",
+      "art": "bell",
+      "voice": "muchas veces · 5/25 Derecha → · Toca la segunda · Acción",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Toca muchas veces la campana"
+        ]
+      ]
+    },
+    {
+      "key": "05-2",
+      "word": "muchas veces",
+      "art": "bell",
+      "voice": "muchas veces · 5/25 Derecha → · Toca la tercera · Acción",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Toca muchas veces la campana"
+        ]
+      ]
+    },
+    {
+      "key": "05-3",
+      "word": "muchas veces",
+      "art": "pine",
+      "voice": "muchas veces · 5/25 Derecha → · Espera bajo el pino",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Toca muchas veces la campana"
+        ]
+      ]
+    },
+    {
+      "key": "05-4",
+      "word": "muchas veces",
+      "art": "sunset",
+      "voice": "muchas veces · 5/25 Derecha → · Baja · Ve al atardecer",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Toca muchas veces la campana"
+        ]
+      ]
+    },
+    {
+      "key": "06-0",
+      "word": "la carne",
+      "art": "meat",
+      "voice": "★ +6 · la carne · 6/25 Derecha → · Sube · Come la carne · Acción",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Come la carne"
+        ]
+      ]
+    },
+    {
+      "key": "06-1",
+      "word": "la carne",
+      "art": "crate",
+      "voice": "★ +6 · la carne · 6/25 Derecha → · Salta sobre la caja",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Come la carne"
+        ]
+      ]
+    },
+    {
+      "key": "07-0",
+      "word": "decidir",
+      "art": "mail",
+      "voice": "decidir · 7/25 Derecha → · Sube · Hay que decidir. Toma la carta · Acción",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Hay que decidir. Toma la carta"
+        ]
+      ]
+    },
+    {
+      "key": "07-1",
+      "word": "decidir",
+      "art": "dove",
+      "voice": "decidir · 7/25 Derecha → · Dásela a la paloma · Acción",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Hay que decidir. Toma la carta"
+        ]
+      ]
+    },
+    {
+      "key": "08-0",
+      "word": "sabio",
+      "art": "firefly",
+      "voice": "sabio · 8/25 Derecha → · Baja · El sabio usa la luciérnaga. Tómala · Acción",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "El sabio usa la luciérnaga. Tómala"
+        ]
+      ]
+    },
+    {
+      "key": "08-1",
+      "word": "sabio",
+      "art": "darkLamp",
+      "voice": "sabio · 8/25 Derecha → · Sube · Enciende el farol · Acción",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "El sabio usa la luciérnaga. Tómala"
+        ]
+      ]
+    },
+    {
+      "key": "08-2",
+      "word": "sabio",
+      "art": "neighbor",
+      "voice": "sabio · 8/25 Derecha → · Saluda al vecino · Acción",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "El sabio usa la luciérnaga. Tómala"
+        ]
+      ]
+    },
+    {
+      "key": "09-0",
+      "word": "tener razón",
+      "art": "book",
+      "voice": "tener razón · 9/25 Derecha → · ¿Quién puede tener razón? Lee · Acción",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "¿Quién puede tener razón? Lee"
+        ]
+      ]
+    },
+    {
+      "key": "09-1",
+      "word": "tener razón",
+      "art": "paper",
+      "voice": "tener razón · 9/25 Derecha → · Baja · Recoge el papel · Acción",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "¿Quién puede tener razón? Lee"
+        ]
+      ]
+    },
+    {
+      "key": "09-2",
+      "word": "tener razón",
+      "art": "stamp",
+      "voice": "tener razón · 9/25 Derecha → · Sella la prueba · Acción",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "¿Quién puede tener razón? Lee"
+        ]
+      ]
+    },
+    {
+      "key": "10-0",
+      "word": "el banquete",
+      "art": "meal",
+      "voice": "el banquete · 10/25 Derecha → · Come en el banquete · Acción",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Come en el banquete"
+        ]
+      ]
+    },
+    {
+      "key": "10-1",
+      "word": "el banquete",
+      "art": "crate",
+      "voice": "el banquete · 10/25 Derecha → · Sube · Salta sobre la caja",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Come en el banquete"
+        ]
+      ]
+    },
+    {
+      "key": "10-2",
+      "word": "el banquete",
+      "art": "plate",
+      "voice": "el banquete · 10/25 Derecha → · Baja · Recoge el plato · Acción",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Come en el banquete"
+        ]
+      ]
+    },
+    {
+      "key": "11-0",
+      "word": "respirar",
+      "art": "gust",
+      "voice": "★ +6 · respirar · 11/25 Derecha → · Sube · Para respirar sube con el viento · Acción",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Para respirar sube con el viento"
+        ]
+      ]
+    },
+    {
+      "key": "11-1",
+      "word": "respirar",
+      "art": "bell",
+      "voice": "★ +6 · respirar · 11/25 Derecha → · Toca la campana · Acción",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Para respirar sube con el viento"
+        ]
+      ]
+    },
+    {
+      "key": "11-2",
+      "word": "respirar",
+      "art": "door",
+      "voice": "★ +6 · respirar · 11/25 Derecha → · Abre la puerta · Acción",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Para respirar sube con el viento"
+        ]
+      ]
+    },
+    {
+      "key": "12-0",
+      "word": "dar gracias",
+      "art": "vase",
+      "voice": "dar gracias · 12/25 Derecha → · Para dar gracias toma el jarrón · Acción",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Para dar gracias toma el jarrón"
+        ]
+      ]
+    },
+    {
+      "key": "12-1",
+      "word": "dar gracias",
+      "art": "balcony",
+      "voice": "dar gracias · 12/25 Derecha → · Equilíbrate en el balcón · Acción",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Para dar gracias toma el jarrón"
+        ]
+      ]
+    },
+    {
+      "key": "12-2",
+      "word": "dar gracias",
+      "art": "neighbor",
+      "voice": "dar gracias · 12/25 Derecha → · Saluda dos veces · Acción",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Para dar gracias toma el jarrón"
+        ]
+      ]
+    },
+    {
+      "key": "13-0",
+      "word": "pagar",
+      "art": "magnet",
+      "voice": "pagar · 13/25 Derecha → · Baja · Para pagar toma el imán · Acción",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Para pagar toma el imán"
+        ]
+      ]
+    },
+    {
+      "key": "13-1",
+      "word": "pagar",
+      "art": "coin",
+      "voice": "pagar · 13/25 Derecha → · Espera bajo las monedas",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Para pagar toma el imán"
+        ]
+      ]
+    },
+    {
+      "key": "13-2",
+      "word": "pagar",
+      "art": "shop",
+      "voice": "pagar · 13/25 Derecha → · Sube · Paga cinco · Acción",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Para pagar toma el imán"
+        ]
+      ]
+    },
+    {
+      "key": "14-0",
+      "word": "el dinero",
+      "art": "bag",
+      "voice": "el dinero · 14/25 Derecha → · Baja · Recoge el dinero · Acción",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Recoge el dinero"
+        ]
+      ]
+    },
+    {
+      "key": "14-1",
+      "word": "el dinero",
+      "art": "wagon",
+      "voice": "el dinero · 14/25 Derecha → · Sube al carro y salta las vías · Acción",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Recoge el dinero"
+        ]
+      ]
+    },
+    {
+      "key": "15-0",
+      "word": "delicioso",
+      "art": "honey",
+      "voice": "delicioso · 15/25 Derecha → · Sube · Prueba algo delicioso. Toma la miel · Acción",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Prueba algo delicioso. Toma la miel"
+        ]
+      ]
+    },
+    {
+      "key": "15-1",
+      "word": "delicioso",
+      "art": "crate",
+      "voice": "delicioso · 15/25 Derecha → · Salta sobre la caja",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Prueba algo delicioso. Toma la miel"
+        ]
+      ]
+    },
+    {
+      "key": "16-0",
+      "word": "la túnica",
+      "art": "robe",
+      "voice": "★ +6 · la túnica · 16/25 Derecha → · Ponte la túnica · Acción",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Ponte la túnica"
+        ]
+      ]
+    },
+    {
+      "key": "16-1",
+      "word": "la túnica",
+      "art": "water",
+      "voice": "★ +6 · la túnica · 16/25 Derecha → · Cruza el agua",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Ponte la túnica"
+        ]
+      ]
+    },
+    {
+      "key": "17-0",
+      "word": "el presente",
+      "art": "gift",
+      "voice": "el presente · 17/25 Derecha → · Sube · Toma el presente · Acción",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Toma el presente"
+        ]
+      ]
+    },
+    {
+      "key": "17-1",
+      "word": "el presente",
+      "art": "signal",
+      "voice": "el presente · 17/25 Derecha → · Sube · Cruza en verde",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Toma el presente"
+        ]
+      ]
+    },
+    {
+      "key": "17-2",
+      "word": "el presente",
+      "art": "mother",
+      "voice": "el presente · 17/25 Derecha → · Sube · Dáselo a mamá · Acción",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Toma el presente"
+        ]
+      ]
+    },
+    {
+      "key": "18-0",
+      "word": "la tristeza",
+      "art": "flower",
+      "voice": "la tristeza · 18/25 Derecha → · Baja · Alivia la tristeza. Toma la flor · Acción",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Alivia la tristeza. Toma la flor"
+        ]
+      ]
+    },
+    {
+      "key": "18-1",
+      "word": "la tristeza",
+      "art": "hospital",
+      "voice": "la tristeza · 18/25 Derecha → · Llévala al hospital · Acción",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Alivia la tristeza. Toma la flor"
+        ]
+      ]
+    },
+    {
+      "key": "18-2",
+      "word": "la tristeza",
+      "art": "child",
+      "voice": "la tristeza · 18/25 Derecha → · Saluda al niño · Acción",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Alivia la tristeza. Toma la flor"
+        ]
+      ]
+    },
+    {
+      "key": "19-0",
+      "word": "la paciencia",
+      "art": "palm",
+      "voice": "la paciencia · 19/25 Derecha → · Practica la paciencia. Espera bajo la palma",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Practica la paciencia. Espera bajo la palma"
+        ]
+      ]
+    },
+    {
+      "key": "19-1",
+      "word": "la paciencia",
+      "art": "sunset",
+      "voice": "la paciencia · 19/25 Derecha → · Ve al atardecer",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Practica la paciencia. Espera bajo la palma"
+        ]
+      ]
+    },
+    {
+      "key": "20-0",
+      "word": "dulce",
+      "art": "candy",
+      "voice": "dulce · 20/25 Derecha → · Come el dulce · Acción",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Come el dulce"
+        ]
+      ]
+    },
+    {
+      "key": "20-1",
+      "word": "dulce",
+      "art": "crate",
+      "voice": "dulce · 20/25 Derecha → · Salta sobre la caja",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Come el dulce"
+        ]
+      ]
+    },
+    {
+      "key": "21-0",
+      "word": "confiar",
+      "art": "injured",
+      "voice": "★ +6 · confiar · 21/25 Derecha → · Sube · Puedes confiar. Ayuda al herido · Mantén Acción",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Puedes confiar. Ayuda al herido"
+        ]
+      ]
+    },
+    {
+      "key": "21-1",
+      "word": "confiar",
+      "art": "wave",
+      "voice": "★ +6 · confiar · 21/25 Derecha → · Sube · Devuelve el saludo · Acción",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Puedes confiar. Ayuda al herido"
+        ]
+      ]
+    },
+    {
+      "key": "22-0",
+      "word": "alegrarse",
+      "art": "bread",
+      "voice": "alegrarse · 22/25 Derecha → · Para alegrarse comparte el pan. Tómalo · Acción",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Para alegrarse comparte el pan. Tómalo"
+        ]
+      ]
+    },
+    {
+      "key": "22-1",
+      "word": "alegrarse",
+      "art": "neighbor",
+      "voice": "alegrarse · 22/25 Derecha → · Sirve al vecino · Acción",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Para alegrarse comparte el pan. Tómalo"
+        ]
+      ]
+    },
+    {
+      "key": "22-2",
+      "word": "alegrarse",
+      "art": "mother",
+      "voice": "alegrarse · 22/25 Derecha → · Sirve a mamá · Acción",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Para alegrarse comparte el pan. Tómalo"
+        ]
+      ]
+    },
+    {
+      "key": "23-0",
+      "word": "probablemente",
+      "art": "mail",
+      "voice": "probablemente · 23/25 Derecha → · Baja · Probablemente llegue hoy. Toma la carta · Acción",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Probablemente llegue hoy. Toma la carta"
+        ]
+      ]
+    },
+    {
+      "key": "23-1",
+      "word": "probablemente",
+      "art": "dove",
+      "voice": "probablemente · 23/25 Derecha → · Dásela a la paloma · Acción",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Probablemente llegue hoy. Toma la carta"
+        ]
+      ]
+    },
+    {
+      "key": "24-0",
+      "word": "por eso",
+      "art": "firefly",
+      "voice": "por eso · 24/25 Derecha → · Sube · Está oscuro. Por eso toma la luciérnaga · Acción",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Está oscuro. Por eso toma la luciérnaga"
+        ]
+      ]
+    },
+    {
+      "key": "24-1",
+      "word": "por eso",
+      "art": "darkLamp",
+      "voice": "por eso · 24/25 Derecha → · Enciende el farol · Acción",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Está oscuro. Por eso toma la luciérnaga"
+        ]
+      ]
+    },
+    {
+      "key": "25-0",
+      "word": "la verdad",
+      "art": "book",
+      "voice": "la verdad · 25/25 Derecha → · Baja · Busca la verdad en el libro · Acción",
+      "spoken": [
+        [
+          24,
+          "es-ES",
+          "Busca la verdad en el libro"
+        ]
+      ]
+    },
+    {
+      "key": "25-1",
+      "word": "la verdad",
+      "art": "paper",
+      "voice": "la verdad · 25/25 Derecha → · Toma la prueba · Acción",
+      "spoken": [
+        [
+          24,
+          "es-ES",
+          "Busca la verdad en el libro"
+        ]
+      ]
+    },
+    {
+      "key": "25-2",
+      "word": "la verdad",
+      "art": "stamp",
+      "voice": "la verdad · 25/25 Derecha → · Sella el papel · Acción",
+      "spoken": [
+        [
+          24,
+          "es-ES",
+          "Busca la verdad en el libro"
+        ]
+      ]
+    },
+    {
+      "key": "25-3",
+      "word": "la verdad",
+      "art": "house",
+      "voice": "la verdad · 25/25 Derecha → · Entrégalo en casa · Acción",
+      "spoken": [
+        [
+          24,
+          "es-ES",
+          "Busca la verdad en el libro"
+        ]
+      ]
+    }
+  ],
+  "calls": [
+    [
+      0,
+      "es-ES",
+      "Toma la medicina · Acción"
+    ],
+    [
+      0,
+      "es-ES",
+      "dentro"
+    ],
+    [
+      0,
+      "es-ES",
+      "Para curar abre la ventana"
+    ],
+    [
+      1,
+      "es-ES",
+      "La manzana te hace fuerte"
+    ],
+    [
+      2,
+      "es-ES",
+      "Ponte el abrigo"
+    ],
+    [
+      3,
+      "es-ES",
+      "¿Vuelves a tener hambre? Come pan"
+    ],
+    [
+      4,
+      "es-ES",
+      "Toca muchas veces la campana"
+    ],
+    [
+      5,
+      "es-ES",
+      "Come la carne"
+    ],
+    [
+      6,
+      "es-ES",
+      "Hay que decidir. Toma la carta"
+    ],
+    [
+      7,
+      "es-ES",
+      "El sabio usa la luciérnaga. Tómala"
+    ],
+    [
+      8,
+      "es-ES",
+      "¿Quién puede tener razón? Lee"
+    ],
+    [
+      9,
+      "es-ES",
+      "Come en el banquete"
+    ],
+    [
+      10,
+      "es-ES",
+      "Para respirar sube con el viento"
+    ],
+    [
+      11,
+      "es-ES",
+      "Para dar gracias toma el jarrón"
+    ],
+    [
+      12,
+      "es-ES",
+      "Para pagar toma el imán"
+    ],
+    [
+      13,
+      "es-ES",
+      "Recoge el dinero"
+    ],
+    [
+      14,
+      "es-ES",
+      "Prueba algo delicioso. Toma la miel"
+    ],
+    [
+      15,
+      "es-ES",
+      "Ponte la túnica"
+    ],
+    [
+      16,
+      "es-ES",
+      "Toma el presente"
+    ],
+    [
+      17,
+      "es-ES",
+      "Alivia la tristeza. Toma la flor"
+    ],
+    [
+      18,
+      "es-ES",
+      "Practica la paciencia. Espera bajo la palma"
+    ],
+    [
+      19,
+      "es-ES",
+      "Come el dulce"
+    ],
+    [
+      20,
+      "es-ES",
+      "Puedes confiar. Ayuda al herido"
+    ],
+    [
+      21,
+      "es-ES",
+      "Para alegrarse comparte el pan. Tómalo"
+    ],
+    [
+      22,
+      "es-ES",
+      "Probablemente llegue hoy. Toma la carta"
+    ],
+    [
+      23,
+      "es-ES",
+      "Está oscuro. Por eso toma la luciérnaga"
+    ],
+    [
+      24,
+      "es-ES",
+      "Busca la verdad en el libro"
+    ]
+  ],
+  "done": true,
+  "awarded": 25,
+  "shots": 209
+}

@@ -1,0 +1,202 @@
+[
+  {
+    "target": "cuidado",
+    "text": "Ten cuidado. Ponte el casco",
+    "lang": "es-ES",
+    "request": 1797565241299,
+    "start": 1797565241432,
+    "end": 1797565244210
+  },
+  {
+    "target": "regla",
+    "text": "Lee la regla. Espera en el cartel",
+    "lang": "es-ES",
+    "request": 1797565244624,
+    "start": 1797565244714,
+    "end": 1797565247737
+  },
+  {
+    "target": "el éxito",
+    "text": "La estrella trae el éxito. Tómala",
+    "lang": "es-ES",
+    "request": 1797565248144,
+    "start": 1797565248204,
+    "end": 1797565251162
+  },
+  {
+    "target": "letra",
+    "text": "Busca cada letra. Toma la luciérnaga",
+    "lang": "es-ES",
+    "request": 1797565251571,
+    "start": 1797565251618,
+    "end": 1797565254843
+  },
+  {
+    "target": "frase",
+    "text": "Lee la frase. Espera en el libro",
+    "lang": "es-ES",
+    "request": 1797565255244,
+    "start": 1797565255286,
+    "end": 1797565258277
+  },
+  {
+    "target": "sembrar",
+    "text": "Para sembrar toma la semilla",
+    "lang": "es-ES",
+    "request": 1797565258703,
+    "start": 1797565258772,
+    "end": 1797565260997
+  },
+  {
+    "target": "el error",
+    "text": "Corrige el error. Toma la tiza",
+    "lang": "es-ES",
+    "request": 1797565261415,
+    "start": 1797565261479,
+    "end": 1797565264283
+  },
+  {
+    "target": "el trabajador",
+    "text": "el trabajador. Salta dos veces frente al trabajador",
+    "lang": "es-ES",
+    "request": 1797565265058,
+    "start": 1797565265188,
+    "end": 1797565269534
+  },
+  {
+    "target": "el salario",
+    "text": "Para cobrar el salario toma el imán",
+    "lang": "es-ES",
+    "request": 1797565269951,
+    "start": 1797565270010,
+    "end": 1797565272642
+  },
+  {
+    "target": "dirigir",
+    "text": "Para dirigir el viaje elige el este",
+    "lang": "es-ES",
+    "request": 1797565273064,
+    "start": 1797565273125,
+    "end": 1797565275767
+  },
+  {
+    "target": "la limosna",
+    "text": "Pan para la limosna. Tómalo",
+    "lang": "es-ES",
+    "request": 1797565276218,
+    "start": 1797565276294,
+    "end": 1797565278903
+  },
+  {
+    "target": "congregarse",
+    "text": "Para congregarse espera al niño",
+    "lang": "es-ES",
+    "request": 1797565279328,
+    "start": 1797565279395,
+    "end": 1797565281854
+  },
+  {
+    "target": "el ministerio",
+    "text": "Medicina para el ministerio. Tómala",
+    "lang": "es-ES",
+    "request": 1797565282249,
+    "start": 1797565282352,
+    "end": 1797565285402
+  },
+  {
+    "target": "el mundo",
+    "text": "Recoge el mapa del mundo",
+    "lang": "es-ES",
+    "request": 1797565285814,
+    "start": 1797565285883,
+    "end": 1797565288056
+  },
+  {
+    "target": "lengua",
+    "text": "Salta bajo la lengua de la campana",
+    "lang": "es-ES",
+    "request": 1797565288456,
+    "start": 1797565288547,
+    "end": 1797565291101
+  },
+  {
+    "target": "el relámpago",
+    "text": "Tras el relámpago enciende el farol",
+    "lang": "es-ES",
+    "request": 1797565291499,
+    "start": 1797565291557,
+    "end": 1797565294327
+  },
+  {
+    "target": "cocina",
+    "text": "En la cocina usa la olla",
+    "lang": "es-ES",
+    "request": 1797565294731,
+    "start": 1797565294790,
+    "end": 1797565296776
+  },
+  {
+    "target": "la creación",
+    "text": "La creación comienza con la semilla. Tómala",
+    "lang": "es-ES",
+    "request": 1797565297196,
+    "start": 1797565297302,
+    "end": 1797565300995
+  },
+  {
+    "target": "sala",
+    "text": "Entra en la sala por arriba",
+    "lang": "es-ES",
+    "request": 1797565301411,
+    "start": 1797565301500,
+    "end": 1797565303483
+  },
+  {
+    "target": "ganar",
+    "text": "Para ganar elige el escudo",
+    "lang": "es-ES",
+    "request": 1797565303883,
+    "start": 1797565303931,
+    "end": 1797565306004
+  },
+  {
+    "target": "caer",
+    "text": "Evita caer. Aterriza en la piedra",
+    "lang": "es-ES",
+    "request": 1797565306404,
+    "start": 1797565306494,
+    "end": 1797565309514
+  },
+  {
+    "target": "papel",
+    "text": "Busca el papel. Toma la luciérnaga",
+    "lang": "es-ES",
+    "request": 1797565309936,
+    "start": 1797565310024,
+    "end": 1797565313169
+  },
+  {
+    "target": "la razón",
+    "text": "Busca la razón. Espera en el libro",
+    "lang": "es-ES",
+    "request": 1797565313663,
+    "start": 1797565313756,
+    "end": 1797565316878
+  },
+  {
+    "target": "el propósito",
+    "text": "El propósito es enviar la carta. Tómala",
+    "lang": "es-ES",
+    "request": 1797565317278,
+    "start": 1797565317469,
+    "end": 1797565321043
+  },
+  {
+    "target": "caja",
+    "text": "Recoge la caja",
+    "lang": "es-ES",
+    "request": 1797565321489,
+    "start": 1797565321598,
+    "end": 1797565323166
+  }
+]

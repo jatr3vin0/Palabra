@@ -1,0 +1,25 @@
+{
+  "game": 31,
+  "build": "8240c68c9271b0f5fdc447a5370865c89dcf946d9ceab23bc0574e4ced4bf080",
+  "errors": [],
+  "hit": {
+    "event": {
+      "lives": 2
+    },
+    "before": {
+      "lives": 3,
+      "shield": 0,
+      "deaths": 0,
+      "time": 9.275000000000114,
+      "tip": "Linterna por las escaleras. Silencio por la alfombra."
+    },
+    "after": {
+      "lives": 2,
+      "shield": 0,
+      "deaths": 1,
+      "time": 9.283333333333447,
+      "tip": "Linterna por las escaleras. Silencio por la alfombra."
+    }
+  },
+  "passed": true
+}

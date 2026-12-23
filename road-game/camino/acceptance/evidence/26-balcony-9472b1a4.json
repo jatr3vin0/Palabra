@@ -1,0 +1,7651 @@
+{
+  "build": "9472b1a40be1c6f788f59ee8746e6052af99f3e645aa9abb6fe7c0e10122acfb",
+  "route": "balcony",
+  "observations": {
+    "ordinary-jump-with-free-hands": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 0,
+      "game": {
+        "engaged": true,
+        "ghost": 0,
+        "echoes": [],
+        "level": 25,
+        "city": false,
+        "trellis": false,
+        "sag": 0,
+        "tombs": false,
+        "abyss": false,
+        "mounts": false,
+        "prison": false,
+        "promise": false,
+        "pulses": 0,
+        "garden": false,
+        "loop": 0,
+        "letters": "",
+        "roofs": true,
+        "trial": false,
+        "inn": false,
+        "cavern": false,
+        "palace": false,
+        "stopper": false,
+        "maul": false,
+        "counter": 0,
+        "rails": [
+          0,
+          0
+        ],
+        "winch": 0,
+        "shock": 0,
+        "arbor": false,
+        "brace": false,
+        "fracture": {},
+        "burden": false,
+        "released": 0,
+        "peak": false,
+        "roots": false,
+        "hill": false,
+        "stroll": false,
+        "cart": 0,
+        "pair": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.008333333333333333,
+        "settled": null,
+        "work": false,
+        "travel": 0,
+        "depart": 0,
+        "fromY": 0,
+        "halt": 0,
+        "dug": false,
+        "bath": false,
+        "water": 0,
+        "dive": 0,
+        "stroke": 0,
+        "highExit": false,
+        "raftY": 0,
+        "forge": false,
+        "belt": 0,
+        "jam": false,
+        "valves": 0,
+        "frozen": false,
+        "twins": false,
+        "red": false,
+        "steady": false,
+        "wallTime": 0,
+        "vehicle": "",
+        "dust": false,
+        "clean": 0,
+        "drained": false,
+        "body": 1,
+        "wind": 0,
+        "court": false,
+        "locks": 0,
+        "helmet": false,
+        "returnLift": 0,
+        "bow": 0,
+        "freed": false,
+        "climb": false,
+        "boost": 0,
+        "boat": 0,
+        "wall": 0,
+        "aid": false,
+        "paint": [],
+        "lift": false,
+        "x": 2,
+        "y": 0,
+        "vx": 0,
+        "v": 0,
+        "n": 0,
+        "phase": 0,
+        "clock": 0.008333333333333333,
+        "room": 0,
+        "index": 0,
+        "dir": 1,
+        "ground": true,
+        "buffer": 0,
+        "coyote": 0.1,
+        "jumps": 0,
+        "coins": 0,
+        "pickedCoins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "delay": 0,
+        "fx": 0,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "pushed": 0,
+        "charge": 0,
+        "chaser": -1,
+        "mirror": 0,
+        "lit": false,
+        "hatch": false,
+        "light": 0,
+        "throwX": 0,
+        "throwY": 0,
+        "projectile": "",
+        "safe": [
+          2,
+          0
+        ],
+        "checkpoint": [
+          2,
+          0
+        ],
+        "fall": 0,
+        "awning": false,
+        "race": 0,
+        "echo": 0,
+        "ladder": 0,
+        "stun": 0,
+        "hold": 0,
+        "stars": 0,
+        "awarded": 0,
+        "spent": 0,
+        "origin": {
+          "u": 0.16666666666666666,
+          "v": 0.7306854838709678
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "curar"
+      },
+      "state": {
+        "x": 1,
+        "y": 1.565277777777775,
+        "v": -0.16666666666667193,
+        "vx": 0,
+        "t": 0.6083333333333336,
+        "a": 0.6083333333333336,
+        "room": 0,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 0,
+        "inv": -0.6083333333333336,
+        "tip": "Toma la medicina · Acción.",
+        "msg": "",
+        "ttl": -0.6083333333333336,
+        "done": false,
+        "camera": 5,
+        "sky": "#8c826a",
+        "ground": "#563c39",
+        "strike": -0.6083333333333336,
+        "score": "Patio",
+        "art": "",
+        "water": 0,
+        "free": false,
+        "pace": 1,
+        "rise": 0,
+        "front": false,
+        "origin": {
+          "u": 0.11904761904761901,
+          "v": 0.5536776252612553
+        },
+        "nearLabel": ""
+      },
+      "house": {
+        "windowIndex": -1,
+        "firstKey": false,
+        "secondKey": false,
+        "roofKey": false,
+        "usedFirst": false,
+        "usedSecond": false,
+        "lowerLatch": false,
+        "upperLatch": false,
+        "stairs": 0,
+        "wake": 0,
+        "zip": 0,
+        "lined": false,
+        "health": 0,
+        "clean": true,
+        "callNear": -1,
+        "open": [
+          true,
+          true,
+          false
+        ],
+        "potY": 5.1,
+        "potPhase": 0.6083333333333336,
+        "underAwning": false,
+        "wind": 0,
+        "windPhase": 0.6083333333333336
+      },
+      "prompt": "Toma la medicina · Acción.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Toma la medicina · Acción.",
+          "language": "es-ES",
+          "at": 1489.300000000745
+        }
+      ],
+      "tones": [
+        {
+          "value": 454.99999999999994,
+          "time": 0.35590702947845804,
+          "at": 1668.9000000003725
+        }
+      ],
+      "buffers": []
+    },
+    "medicine-shortens-the-jump-with-both-hands-full": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 0,
+      "game": {
+        "engaged": true,
+        "ghost": 0,
+        "echoes": [],
+        "level": 25,
+        "city": false,
+        "trellis": false,
+        "sag": 0,
+        "tombs": false,
+        "abyss": false,
+        "mounts": false,
+        "prison": false,
+        "promise": false,
+        "pulses": 0,
+        "garden": false,
+        "loop": 0,
+        "letters": "",
+        "roofs": true,
+        "trial": false,
+        "inn": false,
+        "cavern": false,
+        "palace": false,
+        "stopper": false,
+        "maul": false,
+        "counter": 0,
+        "rails": [
+          0,
+          0
+        ],
+        "winch": 0,
+        "shock": 0,
+        "arbor": false,
+        "brace": false,
+        "fracture": {},
+        "burden": false,
+        "released": 0,
+        "peak": false,
+        "roots": false,
+        "hill": false,
+        "stroll": false,
+        "cart": 0,
+        "pair": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.008333333333333333,
+        "settled": null,
+        "work": false,
+        "travel": 0,
+        "depart": 0,
+        "fromY": 0,
+        "halt": 0,
+        "dug": false,
+        "bath": false,
+        "water": 0,
+        "dive": 0,
+        "stroke": 0,
+        "highExit": false,
+        "raftY": 0,
+        "forge": false,
+        "belt": 0,
+        "jam": false,
+        "valves": 0,
+        "frozen": false,
+        "twins": false,
+        "red": false,
+        "steady": false,
+        "wallTime": 0,
+        "vehicle": "",
+        "dust": false,
+        "clean": 0,
+        "drained": false,
+        "body": 1,
+        "wind": 0,
+        "court": false,
+        "locks": 0,
+        "helmet": false,
+        "returnLift": 0,
+        "bow": 0,
+        "freed": false,
+        "climb": false,
+        "boost": 0,
+        "boat": 0,
+        "wall": 0,
+        "aid": false,
+        "paint": [],
+        "lift": false,
+        "x": 2,
+        "y": 0,
+        "vx": 0,
+        "v": 0,
+        "n": 0,
+        "phase": 0,
+        "clock": 0.008333333333333333,
+        "room": 0,
+        "index": 0,
+        "dir": 1,
+        "ground": true,
+        "buffer": 0,
+        "coyote": 0.1,
+        "jumps": 0,
+        "coins": 0,
+        "pickedCoins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "delay": 0,
+        "fx": 0,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "pushed": 0,
+        "charge": 0,
+        "chaser": -1,
+        "mirror": 0,
+        "lit": false,
+        "hatch": false,
+        "light": 0,
+        "throwX": 0,
+        "throwY": 0,
+        "projectile": "",
+        "safe": [
+          2,
+          0
+        ],
+        "checkpoint": [
+          2,
+          0
+        ],
+        "fall": 0,
+        "awning": false,
+        "race": 0,
+        "echo": 0,
+        "ladder": 0,
+        "stun": 0,
+        "hold": 0,
+        "stars": 0,
+        "awarded": 0,
+        "spent": 0,
+        "origin": {
+          "u": 0.16666666666666666,
+          "v": 0.7306854838709678
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "curar"
+      },
+      "state": {
+        "x": 1,
+        "y": 0.8381944444444441,
+        "v": -0.1833333333333341,
+        "vx": 0,
+        "t": 1.3083333333333311,
+        "a": 1.3083333333333311,
+        "room": 0,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 0,
+        "inv": -1.3083333333333311,
+        "tip": "Lleva la medicina. Mira dentro y fuera.",
+        "msg": "Medicina · Usa ambas manos",
+        "ttl": 0.9500000000000011,
+        "done": false,
+        "camera": 5,
+        "sky": "#8c826a",
+        "ground": "#563c39",
+        "strike": 0.011666666666666518,
+        "score": "Patio · Medicina",
+        "art": "medicine",
+        "water": 0,
+        "free": false,
+        "pace": 0.69,
+        "rise": 0,
+        "front": false,
+        "origin": {
+          "u": 0.11904761904761901,
+          "v": 0.6017309213127718
+        },
+        "nearLabel": ""
+      },
+      "house": {
+        "windowIndex": -1,
+        "firstKey": false,
+        "secondKey": false,
+        "roofKey": false,
+        "usedFirst": false,
+        "usedSecond": false,
+        "lowerLatch": false,
+        "upperLatch": false,
+        "stairs": 0,
+        "wake": 0,
+        "zip": 0,
+        "lined": false,
+        "health": 0,
+        "clean": true,
+        "callNear": -1,
+        "open": [
+          true,
+          false,
+          false
+        ],
+        "potY": 5.1,
+        "potPhase": 1.3083333333333311,
+        "underAwning": false,
+        "wind": 2.36,
+        "windPhase": 1.3083333333333311
+      },
+      "prompt": "Lleva la medicina. Mira dentro y fuera.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Toma la medicina · Acción.",
+          "language": "es-ES",
+          "at": 1489.300000000745
+        }
+      ],
+      "tones": [
+        {
+          "value": 454.99999999999994,
+          "time": 0.35590702947845804,
+          "at": 1668.9000000003725
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 1.357267573696145,
+          "at": 2664.4000000003725
+        }
+      ],
+      "buffers": []
+    },
+    "cannot-climb-the-vine-while-carrying": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 0,
+      "game": {
+        "engaged": true,
+        "ghost": 0,
+        "echoes": [],
+        "level": 25,
+        "city": false,
+        "trellis": false,
+        "sag": 0,
+        "tombs": false,
+        "abyss": false,
+        "mounts": false,
+        "prison": false,
+        "promise": false,
+        "pulses": 0,
+        "garden": false,
+        "loop": 0,
+        "letters": "",
+        "roofs": true,
+        "trial": false,
+        "inn": false,
+        "cavern": false,
+        "palace": false,
+        "stopper": false,
+        "maul": false,
+        "counter": 0,
+        "rails": [
+          0,
+          0
+        ],
+        "winch": 0,
+        "shock": 0,
+        "arbor": false,
+        "brace": false,
+        "fracture": {},
+        "burden": false,
+        "released": 0,
+        "peak": false,
+        "roots": false,
+        "hill": false,
+        "stroll": false,
+        "cart": 0,
+        "pair": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.008333333333333333,
+        "settled": null,
+        "work": false,
+        "travel": 0,
+        "depart": 0,
+        "fromY": 0,
+        "halt": 0,
+        "dug": false,
+        "bath": false,
+        "water": 0,
+        "dive": 0,
+        "stroke": 0,
+        "highExit": false,
+        "raftY": 0,
+        "forge": false,
+        "belt": 0,
+        "jam": false,
+        "valves": 0,
+        "frozen": false,
+        "twins": false,
+        "red": false,
+        "steady": false,
+        "wallTime": 0,
+        "vehicle": "",
+        "dust": false,
+        "clean": 0,
+        "drained": false,
+        "body": 1,
+        "wind": 0,
+        "court": false,
+        "locks": 0,
+        "helmet": false,
+        "returnLift": 0,
+        "bow": 0,
+        "freed": false,
+        "climb": false,
+        "boost": 0,
+        "boat": 0,
+        "wall": 0,
+        "aid": false,
+        "paint": [],
+        "lift": false,
+        "x": 2,
+        "y": 0,
+        "vx": 0,
+        "v": 0,
+        "n": 0,
+        "phase": 0,
+        "clock": 0.008333333333333333,
+        "room": 0,
+        "index": 0,
+        "dir": 1,
+        "ground": true,
+        "buffer": 0,
+        "coyote": 0.1,
+        "jumps": 0,
+        "coins": 0,
+        "pickedCoins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "delay": 0,
+        "fx": 0,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "pushed": 0,
+        "charge": 0,
+        "chaser": -1,
+        "mirror": 0,
+        "lit": false,
+        "hatch": false,
+        "light": 0,
+        "throwX": 0,
+        "throwY": 0,
+        "projectile": "",
+        "safe": [
+          2,
+          0
+        ],
+        "checkpoint": [
+          2,
+          0
+        ],
+        "fall": 0,
+        "awning": false,
+        "race": 0,
+        "echo": 0,
+        "ladder": 0,
+        "stun": 0,
+        "hold": 0,
+        "stars": 0,
+        "awarded": 0,
+        "spent": 0,
+        "origin": {
+          "u": 0.16666666666666666,
+          "v": 0.7306854838709678
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "curar"
+      },
+      "state": {
+        "x": 8.566999999999945,
+        "y": 0.06527777777777777,
+        "v": 0,
+        "vx": 0,
+        "t": 4.35833333333334,
+        "a": 4.35833333333334,
+        "room": 0,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 0,
+        "inv": -4.35833333333334,
+        "tip": "Lleva la medicina. Mira dentro y fuera.",
+        "msg": "Ambas manos ocupadas · Usa la escalera",
+        "ttl": 1.25,
+        "done": false,
+        "camera": 5,
+        "sky": "#8c826a",
+        "ground": "#563c39",
+        "strike": -3.0383333333333256,
+        "score": "Patio · Medicina",
+        "art": "medicine",
+        "water": 0,
+        "free": false,
+        "pace": 0.69,
+        "rise": 0,
+        "front": false,
+        "origin": {
+          "u": 0.8397142857142805,
+          "v": 0.6528133649663898
+        },
+        "nearLabel": "sube",
+        "lastLabel": "sube"
+      },
+      "house": {
+        "windowIndex": -1,
+        "firstKey": false,
+        "secondKey": false,
+        "roofKey": false,
+        "usedFirst": false,
+        "usedSecond": false,
+        "lowerLatch": false,
+        "upperLatch": false,
+        "stairs": 0,
+        "wake": 0,
+        "zip": 0,
+        "lined": false,
+        "health": 0,
+        "clean": true,
+        "callNear": -1,
+        "open": [
+          true,
+          false,
+          false
+        ],
+        "potY": 5.1,
+        "potPhase": 0.10833333333333961,
+        "underAwning": false,
+        "wind": 0,
+        "windPhase": 0.5583333333333398
+      },
+      "prompt": "Lleva la medicina. Mira dentro y fuera.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Toma la medicina · Acción.",
+          "language": "es-ES",
+          "at": 1489.300000000745
+        },
+        {
+          "text": "sube",
+          "language": "es-ES",
+          "at": 6069.800000000745
+        }
+      ],
+      "tones": [
+        {
+          "value": 454.99999999999994,
+          "time": 0.35590702947845804,
+          "at": 1668.9000000003725
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 1.357267573696145,
+          "at": 2664.4000000003725
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 5.475907029478458,
+          "at": 6782.300000000745
+        }
+      ],
+      "buffers": []
+    },
+    "first-balcony-shortcut-locked-from-outside": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 0,
+      "game": {
+        "engaged": true,
+        "ghost": 0,
+        "echoes": [],
+        "level": 25,
+        "city": false,
+        "trellis": false,
+        "sag": 0,
+        "tombs": false,
+        "abyss": false,
+        "mounts": false,
+        "prison": false,
+        "promise": false,
+        "pulses": 0,
+        "garden": false,
+        "loop": 0,
+        "letters": "",
+        "roofs": true,
+        "trial": false,
+        "inn": false,
+        "cavern": false,
+        "palace": false,
+        "stopper": false,
+        "maul": false,
+        "counter": 0,
+        "rails": [
+          0,
+          0
+        ],
+        "winch": 0,
+        "shock": 0,
+        "arbor": false,
+        "brace": false,
+        "fracture": {},
+        "burden": false,
+        "released": 0,
+        "peak": false,
+        "roots": false,
+        "hill": false,
+        "stroll": false,
+        "cart": 0,
+        "pair": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.008333333333333333,
+        "settled": null,
+        "work": false,
+        "travel": 0,
+        "depart": 0,
+        "fromY": 0,
+        "halt": 0,
+        "dug": false,
+        "bath": false,
+        "water": 0,
+        "dive": 0,
+        "stroke": 0,
+        "highExit": false,
+        "raftY": 0,
+        "forge": false,
+        "belt": 0,
+        "jam": false,
+        "valves": 0,
+        "frozen": false,
+        "twins": false,
+        "red": false,
+        "steady": false,
+        "wallTime": 0,
+        "vehicle": "",
+        "dust": false,
+        "clean": 0,
+        "drained": false,
+        "body": 1,
+        "wind": 0,
+        "court": false,
+        "locks": 0,
+        "helmet": false,
+        "returnLift": 0,
+        "bow": 0,
+        "freed": false,
+        "climb": false,
+        "boost": 0,
+        "boat": 0,
+        "wall": 0,
+        "aid": false,
+        "paint": [],
+        "lift": false,
+        "x": 2,
+        "y": 0,
+        "vx": 0,
+        "v": 0,
+        "n": 0,
+        "phase": 0,
+        "clock": 0.008333333333333333,
+        "room": 0,
+        "index": 0,
+        "dir": 1,
+        "ground": true,
+        "buffer": 0,
+        "coyote": 0.1,
+        "jumps": 0,
+        "coins": 0,
+        "pickedCoins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "delay": 0,
+        "fx": 0,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "pushed": 0,
+        "charge": 0,
+        "chaser": -1,
+        "mirror": 0,
+        "lit": false,
+        "hatch": false,
+        "light": 0,
+        "throwX": 0,
+        "throwY": 0,
+        "projectile": "",
+        "safe": [
+          2,
+          0
+        ],
+        "checkpoint": [
+          2,
+          0
+        ],
+        "fall": 0,
+        "awning": false,
+        "race": 0,
+        "echo": 0,
+        "ladder": 0,
+        "stun": 0,
+        "hold": 0,
+        "stars": 0,
+        "awarded": 0,
+        "spent": 0,
+        "origin": {
+          "u": 0.16666666666666666,
+          "v": 0.7306854838709678
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "curar"
+      },
+      "state": {
+        "x": 1.8739999999999961,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 6.883333333333465,
+        "a": 6.883333333333465,
+        "room": 0,
+        "dir": -1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 0,
+        "inv": -6.883333333333465,
+        "tip": "Lleva la medicina. Mira dentro y fuera.",
+        "msg": "Cerrado desde dentro · Busca el pestillo",
+        "ttl": 1.2416666666666667,
+        "done": false,
+        "camera": 5,
+        "sky": "#8c826a",
+        "ground": "#563c39",
+        "strike": 0.3033333333333333,
+        "score": "Patio · Medicina",
+        "art": "medicine",
+        "water": 0,
+        "free": false,
+        "pace": 0.69,
+        "rise": 0,
+        "front": false,
+        "origin": {
+          "u": 0.2022857142857139,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "",
+        "lastLabel": "sube"
+      },
+      "house": {
+        "windowIndex": -1,
+        "firstKey": false,
+        "secondKey": false,
+        "roofKey": false,
+        "usedFirst": false,
+        "usedSecond": false,
+        "lowerLatch": false,
+        "upperLatch": false,
+        "stairs": 0,
+        "wake": 0,
+        "zip": 0,
+        "lined": false,
+        "health": 0,
+        "clean": true,
+        "callNear": -1,
+        "open": [
+          false,
+          true,
+          false
+        ],
+        "potY": -0.8598666666673571,
+        "potPhase": 2.633333333333465,
+        "underAwning": false,
+        "wind": 0,
+        "windPhase": 3.0833333333334654
+      },
+      "prompt": "Lleva la medicina. Mira dentro y fuera.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Toma la medicina · Acción.",
+          "language": "es-ES",
+          "at": 1489.300000000745
+        },
+        {
+          "text": "sube",
+          "language": "es-ES",
+          "at": 6069.800000000745
+        }
+      ],
+      "tones": [
+        {
+          "value": 454.99999999999994,
+          "time": 0.35590702947845804,
+          "at": 1668.9000000003725
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 1.357267573696145,
+          "at": 2664.4000000003725
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 5.475907029478458,
+          "at": 6782.300000000745
+        }
+      ],
+      "buffers": []
+    },
+    "closed-plant-window-warning": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 0,
+      "game": {
+        "engaged": true,
+        "ghost": 0,
+        "echoes": [],
+        "level": 25,
+        "city": false,
+        "trellis": false,
+        "sag": 0,
+        "tombs": false,
+        "abyss": false,
+        "mounts": false,
+        "prison": false,
+        "promise": false,
+        "pulses": 0,
+        "garden": false,
+        "loop": 0,
+        "letters": "",
+        "roofs": true,
+        "trial": false,
+        "inn": false,
+        "cavern": false,
+        "palace": false,
+        "stopper": false,
+        "maul": false,
+        "counter": 0,
+        "rails": [
+          0,
+          0
+        ],
+        "winch": 0,
+        "shock": 0,
+        "arbor": false,
+        "brace": false,
+        "fracture": {},
+        "burden": false,
+        "released": 0,
+        "peak": false,
+        "roots": false,
+        "hill": false,
+        "stroll": false,
+        "cart": 0,
+        "pair": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.008333333333333333,
+        "settled": null,
+        "work": false,
+        "travel": 0,
+        "depart": 0,
+        "fromY": 0,
+        "halt": 0,
+        "dug": false,
+        "bath": false,
+        "water": 0,
+        "dive": 0,
+        "stroke": 0,
+        "highExit": false,
+        "raftY": 0,
+        "forge": false,
+        "belt": 0,
+        "jam": false,
+        "valves": 0,
+        "frozen": false,
+        "twins": false,
+        "red": false,
+        "steady": false,
+        "wallTime": 0,
+        "vehicle": "",
+        "dust": false,
+        "clean": 0,
+        "drained": false,
+        "body": 1,
+        "wind": 0,
+        "court": false,
+        "locks": 0,
+        "helmet": false,
+        "returnLift": 0,
+        "bow": 0,
+        "freed": false,
+        "climb": false,
+        "boost": 0,
+        "boat": 0,
+        "wall": 0,
+        "aid": false,
+        "paint": [],
+        "lift": false,
+        "x": 2,
+        "y": 0,
+        "vx": 0,
+        "v": 0,
+        "n": 0,
+        "phase": 0,
+        "clock": 0.008333333333333333,
+        "room": 0,
+        "index": 0,
+        "dir": 1,
+        "ground": true,
+        "buffer": 0,
+        "coyote": 0.1,
+        "jumps": 0,
+        "coins": 0,
+        "pickedCoins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "delay": 0,
+        "fx": 0,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "pushed": 0,
+        "charge": 0,
+        "chaser": -1,
+        "mirror": 0,
+        "lit": false,
+        "hatch": false,
+        "light": 0,
+        "throwX": 0,
+        "throwY": 0,
+        "projectile": "",
+        "safe": [
+          2,
+          0
+        ],
+        "checkpoint": [
+          2,
+          0
+        ],
+        "fall": 0,
+        "awning": false,
+        "race": 0,
+        "echo": 0,
+        "ladder": 0,
+        "stun": 0,
+        "hold": 0,
+        "stars": 0,
+        "awarded": 0,
+        "spent": 0,
+        "origin": {
+          "u": 0.16666666666666666,
+          "v": 0.7306854838709678
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "curar"
+      },
+      "state": {
+        "x": 3.484000000000004,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 8.325000000000168,
+        "a": 8.325000000000168,
+        "room": 0,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 0,
+        "inv": -8.325000000000168,
+        "tip": "Lleva la medicina. Mira dentro y fuera.",
+        "msg": "Cerrado desde dentro · Busca el pestillo",
+        "ttl": -0.19999999999999804,
+        "done": false,
+        "camera": 5,
+        "sky": "#8c826a",
+        "ground": "#563c39",
+        "strike": -1.138333333333332,
+        "score": "Patio · Medicina",
+        "art": "medicine",
+        "water": 0,
+        "free": false,
+        "pace": 0.69,
+        "rise": 0,
+        "front": false,
+        "origin": {
+          "u": 0.355619047619048,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "",
+        "lastLabel": "sube"
+      },
+      "house": {
+        "windowIndex": -1,
+        "firstKey": false,
+        "secondKey": false,
+        "roofKey": false,
+        "usedFirst": false,
+        "usedSecond": false,
+        "lowerLatch": false,
+        "upperLatch": false,
+        "stairs": 0,
+        "wake": 0,
+        "zip": 0,
+        "lined": false,
+        "health": 0,
+        "clean": true,
+        "callNear": -1,
+        "open": [
+          false,
+          false,
+          false
+        ],
+        "potY": -8.414200000000882,
+        "potPhase": 4.075000000000168,
+        "underAwning": false,
+        "wind": 0,
+        "windPhase": 0.7250000000001684
+      },
+      "prompt": "Lleva la medicina. Mira dentro y fuera.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Toma la medicina · Acción.",
+          "language": "es-ES",
+          "at": 1489.300000000745
+        },
+        {
+          "text": "sube",
+          "language": "es-ES",
+          "at": 6069.800000000745
+        }
+      ],
+      "tones": [
+        {
+          "value": 454.99999999999994,
+          "time": 0.35590702947845804,
+          "at": 1668.9000000003725
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 1.357267573696145,
+          "at": 2664.4000000003725
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 5.475907029478458,
+          "at": 6782.300000000745
+        }
+      ],
+      "buffers": []
+    },
+    "closed-window-bites-and-recovers-in-patio": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 0,
+      "game": {
+        "engaged": true,
+        "ghost": 0,
+        "echoes": [],
+        "level": 25,
+        "city": false,
+        "trellis": false,
+        "sag": 0,
+        "tombs": false,
+        "abyss": false,
+        "mounts": false,
+        "prison": false,
+        "promise": false,
+        "pulses": 0,
+        "garden": false,
+        "loop": 0,
+        "letters": "",
+        "roofs": true,
+        "trial": false,
+        "inn": false,
+        "cavern": false,
+        "palace": false,
+        "stopper": false,
+        "maul": false,
+        "counter": 0,
+        "rails": [
+          0,
+          0
+        ],
+        "winch": 0,
+        "shock": 0,
+        "arbor": false,
+        "brace": false,
+        "fracture": {},
+        "burden": false,
+        "released": 0,
+        "peak": false,
+        "roots": false,
+        "hill": false,
+        "stroll": false,
+        "cart": 0,
+        "pair": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.008333333333333333,
+        "settled": null,
+        "work": false,
+        "travel": 0,
+        "depart": 0,
+        "fromY": 0,
+        "halt": 0,
+        "dug": false,
+        "bath": false,
+        "water": 0,
+        "dive": 0,
+        "stroke": 0,
+        "highExit": false,
+        "raftY": 0,
+        "forge": false,
+        "belt": 0,
+        "jam": false,
+        "valves": 0,
+        "frozen": false,
+        "twins": false,
+        "red": false,
+        "steady": false,
+        "wallTime": 0,
+        "vehicle": "",
+        "dust": false,
+        "clean": 0,
+        "drained": false,
+        "body": 1,
+        "wind": 0,
+        "court": false,
+        "locks": 0,
+        "helmet": false,
+        "returnLift": 0,
+        "bow": 0,
+        "freed": false,
+        "climb": false,
+        "boost": 0,
+        "boat": 0,
+        "wall": 0,
+        "aid": false,
+        "paint": [],
+        "lift": false,
+        "x": 2,
+        "y": 0,
+        "vx": 0,
+        "v": 0,
+        "n": 0,
+        "phase": 0,
+        "clock": 0.008333333333333333,
+        "room": 0,
+        "index": 0,
+        "dir": 1,
+        "ground": true,
+        "buffer": 0,
+        "coyote": 0.1,
+        "jumps": 0,
+        "coins": 0,
+        "pickedCoins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "delay": 0,
+        "fx": 0,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "pushed": 0,
+        "charge": 0,
+        "chaser": -1,
+        "mirror": 0,
+        "lit": false,
+        "hatch": false,
+        "light": 0,
+        "throwX": 0,
+        "throwY": 0,
+        "projectile": "",
+        "safe": [
+          2,
+          0
+        ],
+        "checkpoint": [
+          2,
+          0
+        ],
+        "fall": 0,
+        "awning": false,
+        "race": 0,
+        "echo": 0,
+        "ladder": 0,
+        "stun": 0,
+        "hold": 0,
+        "stars": 0,
+        "awarded": 0,
+        "spent": 0,
+        "origin": {
+          "u": 0.16666666666666666,
+          "v": 0.7306854838709678
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "curar"
+      },
+      "state": {
+        "x": 1.13,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 8.41666666666683,
+        "a": 8.41666666666683,
+        "room": 0,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 0,
+        "inv": 1.25,
+        "tip": "Lleva la medicina. Mira dentro y fuera.",
+        "msg": "Cerrado · ¡La planta mordió!",
+        "ttl": 1.25,
+        "done": false,
+        "camera": 5,
+        "sky": "#8c826a",
+        "ground": "#563c39",
+        "strike": 0.31166666666666665,
+        "score": "Patio · Medicina",
+        "art": "medicine",
+        "water": 0,
+        "free": false,
+        "pace": 0.69,
+        "rise": 0,
+        "front": false,
+        "origin": {
+          "u": 0.13142857142857137,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "",
+        "lastLabel": "sube"
+      },
+      "house": {
+        "windowIndex": -1,
+        "firstKey": false,
+        "secondKey": false,
+        "roofKey": false,
+        "usedFirst": false,
+        "usedSecond": false,
+        "lowerLatch": false,
+        "upperLatch": false,
+        "stairs": 0,
+        "wake": 0,
+        "zip": 0,
+        "lined": false,
+        "health": 0,
+        "clean": false,
+        "callNear": -1,
+        "open": [
+          false,
+          false,
+          false
+        ],
+        "potY": -8.894533333334188,
+        "potPhase": 4.1666666666668295,
+        "underAwning": false,
+        "wind": 0,
+        "windPhase": 0.8166666666668299
+      },
+      "prompt": "Lleva la medicina. Mira dentro y fuera.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Toma la medicina · Acción.",
+          "language": "es-ES",
+          "at": 1489.300000000745
+        },
+        {
+          "text": "sube",
+          "language": "es-ES",
+          "at": 6069.800000000745
+        }
+      ],
+      "tones": [
+        {
+          "value": 454.99999999999994,
+          "time": 0.35590702947845804,
+          "at": 1668.9000000003725
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 1.357267573696145,
+          "at": 2664.4000000003725
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 5.475907029478458,
+          "at": 6782.300000000745
+        },
+        {
+          "value": 168,
+          "time": 10.476904761904763,
+          "at": 11800.400000000373
+        },
+        {
+          "value": 114.8,
+          "time": 10.476904761904763,
+          "at": 11800.599999999627
+        },
+        {
+          "value": 137.2,
+          "time": 10.476904761904763,
+          "at": 11800.599999999627
+        }
+      ],
+      "buffers": []
+    },
+    "open-gate-leads-to-balcony-primero": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 0,
+      "game": {
+        "engaged": true,
+        "ghost": 0,
+        "echoes": [],
+        "level": 25,
+        "city": false,
+        "trellis": false,
+        "sag": 0,
+        "tombs": false,
+        "abyss": false,
+        "mounts": false,
+        "prison": false,
+        "promise": false,
+        "pulses": 0,
+        "garden": false,
+        "loop": 0,
+        "letters": "",
+        "roofs": true,
+        "trial": false,
+        "inn": false,
+        "cavern": false,
+        "palace": false,
+        "stopper": false,
+        "maul": false,
+        "counter": 0,
+        "rails": [
+          0,
+          0
+        ],
+        "winch": 0,
+        "shock": 0,
+        "arbor": false,
+        "brace": false,
+        "fracture": {},
+        "burden": false,
+        "released": 0,
+        "peak": false,
+        "roots": false,
+        "hill": false,
+        "stroll": false,
+        "cart": 0,
+        "pair": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.008333333333333333,
+        "settled": null,
+        "work": false,
+        "travel": 0,
+        "depart": 0,
+        "fromY": 0,
+        "halt": 0,
+        "dug": false,
+        "bath": false,
+        "water": 0,
+        "dive": 0,
+        "stroke": 0,
+        "highExit": false,
+        "raftY": 0,
+        "forge": false,
+        "belt": 0,
+        "jam": false,
+        "valves": 0,
+        "frozen": false,
+        "twins": false,
+        "red": false,
+        "steady": false,
+        "wallTime": 0,
+        "vehicle": "",
+        "dust": false,
+        "clean": 0,
+        "drained": false,
+        "body": 1,
+        "wind": 0,
+        "court": false,
+        "locks": 0,
+        "helmet": false,
+        "returnLift": 0,
+        "bow": 0,
+        "freed": false,
+        "climb": false,
+        "boost": 0,
+        "boat": 0,
+        "wall": 0,
+        "aid": false,
+        "paint": [],
+        "lift": false,
+        "x": 2,
+        "y": 0,
+        "vx": 0,
+        "v": 0,
+        "n": 0,
+        "phase": 0,
+        "clock": 0.008333333333333333,
+        "room": 0,
+        "index": 0,
+        "dir": 1,
+        "ground": true,
+        "buffer": 0,
+        "coyote": 0.1,
+        "jumps": 0,
+        "coins": 0,
+        "pickedCoins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "delay": 0,
+        "fx": 0,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "pushed": 0,
+        "charge": 0,
+        "chaser": -1,
+        "mirror": 0,
+        "lit": false,
+        "hatch": false,
+        "light": 0,
+        "throwX": 0,
+        "throwY": 0,
+        "projectile": "",
+        "safe": [
+          2,
+          0
+        ],
+        "checkpoint": [
+          2,
+          0
+        ],
+        "fall": 0,
+        "awning": false,
+        "race": 0,
+        "echo": 0,
+        "ladder": 0,
+        "stun": 0,
+        "hold": 0,
+        "stars": 0,
+        "awarded": 0,
+        "spent": 0,
+        "origin": {
+          "u": 0.16666666666666666,
+          "v": 0.7306854838709678
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "curar"
+      },
+      "state": {
+        "x": 2.6,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 10.383333333333384,
+        "a": 0.016666666666666666,
+        "room": 4,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 0,
+        "inv": -0.7166666666666647,
+        "tip": "Primero · Busca la llave y el pestillo.",
+        "msg": "Dentro · primero",
+        "ttl": 1.2333333333333334,
+        "done": false,
+        "camera": 5,
+        "sky": "#8c826a",
+        "ground": "#563c39",
+        "strike": 0.29499999999999993,
+        "score": "Primero · Medicina",
+        "art": "medicine",
+        "water": 0,
+        "free": false,
+        "pace": 0.69,
+        "rise": 0,
+        "front": false,
+        "origin": {
+          "u": 0.2714285714285714,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "cerrado",
+        "lastLabel": "cerrado"
+      },
+      "house": {
+        "windowIndex": 0,
+        "firstKey": false,
+        "secondKey": false,
+        "roofKey": false,
+        "usedFirst": false,
+        "usedSecond": false,
+        "lowerLatch": false,
+        "upperLatch": false,
+        "stairs": 0,
+        "wake": 0,
+        "zip": 0,
+        "lined": false,
+        "health": 0,
+        "clean": false,
+        "callNear": -1,
+        "open": [
+          true,
+          true,
+          false
+        ],
+        "potY": 5.1,
+        "potPhase": 0.016666666666666666,
+        "underAwning": false,
+        "wind": 0,
+        "windPhase": 0.016666666666666666
+      },
+      "prompt": "Primero · Busca la llave y el pestillo.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Toma la medicina · Acción.",
+          "language": "es-ES",
+          "at": 1489.300000000745
+        },
+        {
+          "text": "sube",
+          "language": "es-ES",
+          "at": 6069.800000000745
+        },
+        {
+          "text": "cerrado",
+          "language": "es-ES",
+          "at": 14492.900000000373
+        }
+      ],
+      "tones": [
+        {
+          "value": 454.99999999999994,
+          "time": 0.35590702947845804,
+          "at": 1668.9000000003725
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 1.357267573696145,
+          "at": 2664.4000000003725
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 5.475907029478458,
+          "at": 6782.300000000745
+        },
+        {
+          "value": 168,
+          "time": 10.476904761904763,
+          "at": 11800.400000000373
+        },
+        {
+          "value": 114.8,
+          "time": 10.476904761904763,
+          "at": 11800.599999999627
+        },
+        {
+          "value": 137.2,
+          "time": 10.476904761904763,
+          "at": 11800.599999999627
+        },
+        {
+          "value": 854,
+          "time": 13.155907029478458,
+          "at": 14487.199999999255
+        }
+      ],
+      "buffers": []
+    },
+    "inside-latch-opens-first-balcony-return": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 0,
+      "game": {
+        "engaged": true,
+        "ghost": 0,
+        "echoes": [],
+        "level": 25,
+        "city": false,
+        "trellis": false,
+        "sag": 0,
+        "tombs": false,
+        "abyss": false,
+        "mounts": false,
+        "prison": false,
+        "promise": false,
+        "pulses": 0,
+        "garden": false,
+        "loop": 0,
+        "letters": "",
+        "roofs": true,
+        "trial": false,
+        "inn": false,
+        "cavern": false,
+        "palace": false,
+        "stopper": false,
+        "maul": false,
+        "counter": 0,
+        "rails": [
+          0,
+          0
+        ],
+        "winch": 0,
+        "shock": 0,
+        "arbor": false,
+        "brace": false,
+        "fracture": {},
+        "burden": false,
+        "released": 0,
+        "peak": false,
+        "roots": false,
+        "hill": false,
+        "stroll": false,
+        "cart": 0,
+        "pair": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.008333333333333333,
+        "settled": null,
+        "work": false,
+        "travel": 0,
+        "depart": 0,
+        "fromY": 0,
+        "halt": 0,
+        "dug": false,
+        "bath": false,
+        "water": 0,
+        "dive": 0,
+        "stroke": 0,
+        "highExit": false,
+        "raftY": 0,
+        "forge": false,
+        "belt": 0,
+        "jam": false,
+        "valves": 0,
+        "frozen": false,
+        "twins": false,
+        "red": false,
+        "steady": false,
+        "wallTime": 0,
+        "vehicle": "",
+        "dust": false,
+        "clean": 0,
+        "drained": false,
+        "body": 1,
+        "wind": 0,
+        "court": false,
+        "locks": 0,
+        "helmet": false,
+        "returnLift": 0,
+        "bow": 0,
+        "freed": false,
+        "climb": false,
+        "boost": 0,
+        "boat": 0,
+        "wall": 0,
+        "aid": false,
+        "paint": [],
+        "lift": false,
+        "x": 2,
+        "y": 0,
+        "vx": 0,
+        "v": 0,
+        "n": 0,
+        "phase": 0,
+        "clock": 0.008333333333333333,
+        "room": 0,
+        "index": 0,
+        "dir": 1,
+        "ground": true,
+        "buffer": 0,
+        "coyote": 0.1,
+        "jumps": 0,
+        "coins": 0,
+        "pickedCoins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "delay": 0,
+        "fx": 0,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "pushed": 0,
+        "charge": 0,
+        "chaser": -1,
+        "mirror": 0,
+        "lit": false,
+        "hatch": false,
+        "light": 0,
+        "throwX": 0,
+        "throwY": 0,
+        "projectile": "",
+        "safe": [
+          2,
+          0
+        ],
+        "checkpoint": [
+          2,
+          0
+        ],
+        "fall": 0,
+        "awning": false,
+        "race": 0,
+        "echo": 0,
+        "ladder": 0,
+        "stun": 0,
+        "hold": 0,
+        "stars": 0,
+        "awarded": 0,
+        "spent": 0,
+        "origin": {
+          "u": 0.16666666666666666,
+          "v": 0.7306854838709678
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "curar"
+      },
+      "state": {
+        "x": 6.601999999999973,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 12.016666666666625,
+        "a": 1.6499999999999966,
+        "room": 4,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 1,
+        "inv": -2.3499999999999925,
+        "tip": "Primero · Busca la llave y el pestillo.",
+        "msg": "Abre · Pestillo del primero",
+        "ttl": 1.2000000000000002,
+        "done": false,
+        "camera": 5,
+        "sky": "#8c826a",
+        "ground": "#563c39",
+        "strike": 0.2616666666666665,
+        "score": "Primero · Medicina",
+        "art": "medicine",
+        "water": 0,
+        "free": false,
+        "pace": 0.69,
+        "rise": 0,
+        "front": false,
+        "origin": {
+          "u": 0.652571428571426,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "abre",
+        "lastLabel": "abre"
+      },
+      "house": {
+        "windowIndex": 0,
+        "firstKey": true,
+        "secondKey": false,
+        "roofKey": false,
+        "usedFirst": false,
+        "usedSecond": false,
+        "lowerLatch": true,
+        "upperLatch": false,
+        "stairs": 0,
+        "wake": 0,
+        "zip": 0,
+        "lined": false,
+        "health": 0,
+        "clean": false,
+        "callNear": -1,
+        "open": [
+          false,
+          false,
+          false
+        ],
+        "potY": 4.292800000000018,
+        "potPhase": 1.6499999999999966,
+        "underAwning": false,
+        "wind": 2.36,
+        "windPhase": 1.6499999999999966
+      },
+      "prompt": "Primero · Busca la llave y el pestillo.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Toma la medicina · Acción.",
+          "language": "es-ES",
+          "at": 1489.300000000745
+        },
+        {
+          "text": "sube",
+          "language": "es-ES",
+          "at": 6069.800000000745
+        },
+        {
+          "text": "cerrado",
+          "language": "es-ES",
+          "at": 14492.900000000373
+        }
+      ],
+      "tones": [
+        {
+          "value": 454.99999999999994,
+          "time": 0.35590702947845804,
+          "at": 1668.9000000003725
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 1.357267573696145,
+          "at": 2664.4000000003725
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 5.475907029478458,
+          "at": 6782.300000000745
+        },
+        {
+          "value": 168,
+          "time": 10.476904761904763,
+          "at": 11800.400000000373
+        },
+        {
+          "value": 114.8,
+          "time": 10.476904761904763,
+          "at": 11800.599999999627
+        },
+        {
+          "value": 137.2,
+          "time": 10.476904761904763,
+          "at": 11800.599999999627
+        },
+        {
+          "value": 854,
+          "time": 13.155907029478458,
+          "at": 14487.199999999255
+        },
+        {
+          "value": 546,
+          "time": 14.38656462585034,
+          "at": 15717.099999999627
+        },
+        {
+          "value": 1204,
+          "time": 14.38656462585034,
+          "at": 15717.199999999255
+        },
+        {
+          "value": 546,
+          "time": 14.406882086167801,
+          "at": 15737.699999999255
+        },
+        {
+          "value": 168,
+          "time": 15.126700680272108,
+          "at": 16458.599999999627
+        }
+      ],
+      "buffers": []
+    },
+    "permanent-shortcut-works-before-key-commitment": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 0,
+      "game": {
+        "engaged": true,
+        "ghost": 0,
+        "echoes": [],
+        "level": 25,
+        "city": false,
+        "trellis": false,
+        "sag": 0,
+        "tombs": false,
+        "abyss": false,
+        "mounts": false,
+        "prison": false,
+        "promise": false,
+        "pulses": 0,
+        "garden": false,
+        "loop": 0,
+        "letters": "",
+        "roofs": true,
+        "trial": false,
+        "inn": false,
+        "cavern": false,
+        "palace": false,
+        "stopper": false,
+        "maul": false,
+        "counter": 0,
+        "rails": [
+          0,
+          0
+        ],
+        "winch": 0,
+        "shock": 0,
+        "arbor": false,
+        "brace": false,
+        "fracture": {},
+        "burden": false,
+        "released": 0,
+        "peak": false,
+        "roots": false,
+        "hill": false,
+        "stroll": false,
+        "cart": 0,
+        "pair": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.008333333333333333,
+        "settled": null,
+        "work": false,
+        "travel": 0,
+        "depart": 0,
+        "fromY": 0,
+        "halt": 0,
+        "dug": false,
+        "bath": false,
+        "water": 0,
+        "dive": 0,
+        "stroke": 0,
+        "highExit": false,
+        "raftY": 0,
+        "forge": false,
+        "belt": 0,
+        "jam": false,
+        "valves": 0,
+        "frozen": false,
+        "twins": false,
+        "red": false,
+        "steady": false,
+        "wallTime": 0,
+        "vehicle": "",
+        "dust": false,
+        "clean": 0,
+        "drained": false,
+        "body": 1,
+        "wind": 0,
+        "court": false,
+        "locks": 0,
+        "helmet": false,
+        "returnLift": 0,
+        "bow": 0,
+        "freed": false,
+        "climb": false,
+        "boost": 0,
+        "boat": 0,
+        "wall": 0,
+        "aid": false,
+        "paint": [],
+        "lift": false,
+        "x": 2,
+        "y": 0,
+        "vx": 0,
+        "v": 0,
+        "n": 0,
+        "phase": 0,
+        "clock": 0.008333333333333333,
+        "room": 0,
+        "index": 0,
+        "dir": 1,
+        "ground": true,
+        "buffer": 0,
+        "coyote": 0.1,
+        "jumps": 0,
+        "coins": 0,
+        "pickedCoins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "delay": 0,
+        "fx": 0,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "pushed": 0,
+        "charge": 0,
+        "chaser": -1,
+        "mirror": 0,
+        "lit": false,
+        "hatch": false,
+        "light": 0,
+        "throwX": 0,
+        "throwY": 0,
+        "projectile": "",
+        "safe": [
+          2,
+          0
+        ],
+        "checkpoint": [
+          2,
+          0
+        ],
+        "fall": 0,
+        "awning": false,
+        "race": 0,
+        "echo": 0,
+        "ladder": 0,
+        "stun": 0,
+        "hold": 0,
+        "stars": 0,
+        "awarded": 0,
+        "spent": 0,
+        "origin": {
+          "u": 0.16666666666666666,
+          "v": 0.7306854838709678
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "curar"
+      },
+      "state": {
+        "x": 6.56,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 14.133333333333171,
+        "a": 0.008333333333333333,
+        "room": 4,
+        "dir": -1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 1,
+        "inv": -4.4666666666666766,
+        "tip": "Primero · Busca la llave y el pestillo.",
+        "msg": "Fuera · Atajo abierto",
+        "ttl": 1.2333333333333334,
+        "done": false,
+        "camera": 5,
+        "sky": "#8c826a",
+        "ground": "#563c39",
+        "strike": 0.3033333333333333,
+        "score": "Primero · Medicina",
+        "art": "medicine",
+        "water": 0,
+        "free": false,
+        "pace": 0.69,
+        "rise": 0,
+        "front": false,
+        "origin": {
+          "u": 0.6485714285714285,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "abre",
+        "lastLabel": "abre"
+      },
+      "house": {
+        "windowIndex": -1,
+        "firstKey": true,
+        "secondKey": false,
+        "roofKey": false,
+        "usedFirst": false,
+        "usedSecond": false,
+        "lowerLatch": true,
+        "upperLatch": false,
+        "stairs": 0,
+        "wake": 0,
+        "zip": 0,
+        "lined": false,
+        "health": 0,
+        "clean": false,
+        "callNear": -1,
+        "open": [
+          true,
+          true,
+          false
+        ],
+        "potY": 5.1,
+        "potPhase": 0.008333333333333333,
+        "underAwning": false,
+        "wind": 0,
+        "windPhase": 0.008333333333333333
+      },
+      "prompt": "Primero · Busca la llave y el pestillo.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Toma la medicina · Acción.",
+          "language": "es-ES",
+          "at": 1489.300000000745
+        },
+        {
+          "text": "sube",
+          "language": "es-ES",
+          "at": 6069.800000000745
+        },
+        {
+          "text": "cerrado",
+          "language": "es-ES",
+          "at": 14492.900000000373
+        },
+        {
+          "text": "fuera",
+          "language": "es-ES",
+          "at": 18214.099999999627
+        }
+      ],
+      "tones": [
+        {
+          "value": 454.99999999999994,
+          "time": 0.35590702947845804,
+          "at": 1668.9000000003725
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 1.357267573696145,
+          "at": 2664.4000000003725
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 5.475907029478458,
+          "at": 6782.300000000745
+        },
+        {
+          "value": 168,
+          "time": 10.476904761904763,
+          "at": 11800.400000000373
+        },
+        {
+          "value": 114.8,
+          "time": 10.476904761904763,
+          "at": 11800.599999999627
+        },
+        {
+          "value": 137.2,
+          "time": 10.476904761904763,
+          "at": 11800.599999999627
+        },
+        {
+          "value": 854,
+          "time": 13.155907029478458,
+          "at": 14487.199999999255
+        },
+        {
+          "value": 546,
+          "time": 14.38656462585034,
+          "at": 15717.099999999627
+        },
+        {
+          "value": 1204,
+          "time": 14.38656462585034,
+          "at": 15717.199999999255
+        },
+        {
+          "value": 546,
+          "time": 14.406882086167801,
+          "at": 15737.699999999255
+        },
+        {
+          "value": 168,
+          "time": 15.126700680272108,
+          "at": 16458.599999999627
+        },
+        {
+          "value": 728,
+          "time": 15.457585034013606,
+          "at": 16784.400000000373
+        },
+        {
+          "value": 728,
+          "time": 15.457585034013606,
+          "at": 16784.599999999627
+        },
+        {
+          "value": 854,
+          "time": 17.50674603174603,
+          "at": 18833.599999999627
+        },
+        {
+          "value": 854,
+          "time": 17.515453514739228,
+          "at": 18850
+        }
+      ],
+      "buffers": []
+    },
+    "repeat-first-window-reaches-the-same-balcony": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 0,
+      "game": {
+        "engaged": true,
+        "ghost": 0,
+        "echoes": [],
+        "level": 25,
+        "city": false,
+        "trellis": false,
+        "sag": 0,
+        "tombs": false,
+        "abyss": false,
+        "mounts": false,
+        "prison": false,
+        "promise": false,
+        "pulses": 0,
+        "garden": false,
+        "loop": 0,
+        "letters": "",
+        "roofs": true,
+        "trial": false,
+        "inn": false,
+        "cavern": false,
+        "palace": false,
+        "stopper": false,
+        "maul": false,
+        "counter": 0,
+        "rails": [
+          0,
+          0
+        ],
+        "winch": 0,
+        "shock": 0,
+        "arbor": false,
+        "brace": false,
+        "fracture": {},
+        "burden": false,
+        "released": 0,
+        "peak": false,
+        "roots": false,
+        "hill": false,
+        "stroll": false,
+        "cart": 0,
+        "pair": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.008333333333333333,
+        "settled": null,
+        "work": false,
+        "travel": 0,
+        "depart": 0,
+        "fromY": 0,
+        "halt": 0,
+        "dug": false,
+        "bath": false,
+        "water": 0,
+        "dive": 0,
+        "stroke": 0,
+        "highExit": false,
+        "raftY": 0,
+        "forge": false,
+        "belt": 0,
+        "jam": false,
+        "valves": 0,
+        "frozen": false,
+        "twins": false,
+        "red": false,
+        "steady": false,
+        "wallTime": 0,
+        "vehicle": "",
+        "dust": false,
+        "clean": 0,
+        "drained": false,
+        "body": 1,
+        "wind": 0,
+        "court": false,
+        "locks": 0,
+        "helmet": false,
+        "returnLift": 0,
+        "bow": 0,
+        "freed": false,
+        "climb": false,
+        "boost": 0,
+        "boat": 0,
+        "wall": 0,
+        "aid": false,
+        "paint": [],
+        "lift": false,
+        "x": 2,
+        "y": 0,
+        "vx": 0,
+        "v": 0,
+        "n": 0,
+        "phase": 0,
+        "clock": 0.008333333333333333,
+        "room": 0,
+        "index": 0,
+        "dir": 1,
+        "ground": true,
+        "buffer": 0,
+        "coyote": 0.1,
+        "jumps": 0,
+        "coins": 0,
+        "pickedCoins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "delay": 0,
+        "fx": 0,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "pushed": 0,
+        "charge": 0,
+        "chaser": -1,
+        "mirror": 0,
+        "lit": false,
+        "hatch": false,
+        "light": 0,
+        "throwX": 0,
+        "throwY": 0,
+        "projectile": "",
+        "safe": [
+          2,
+          0
+        ],
+        "checkpoint": [
+          2,
+          0
+        ],
+        "fall": 0,
+        "awning": false,
+        "race": 0,
+        "echo": 0,
+        "ladder": 0,
+        "stun": 0,
+        "hold": 0,
+        "stars": 0,
+        "awarded": 0,
+        "spent": 0,
+        "origin": {
+          "u": 0.16666666666666666,
+          "v": 0.7306854838709678
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "curar"
+      },
+      "state": {
+        "x": 2.6,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 14.983333333333123,
+        "a": 0.008333333333333333,
+        "room": 4,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 1,
+        "inv": -5.316666666666719,
+        "tip": "Primero · Busca la llave y el pestillo.",
+        "msg": "Dentro · primero",
+        "ttl": 1.2416666666666667,
+        "done": false,
+        "camera": 5,
+        "sky": "#8c826a",
+        "ground": "#563c39",
+        "strike": 0.3033333333333333,
+        "score": "Primero · Medicina",
+        "art": "medicine",
+        "water": 0,
+        "free": false,
+        "pace": 0.69,
+        "rise": 0,
+        "front": false,
+        "origin": {
+          "u": 0.2714285714285714,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "fuera",
+        "lastLabel": "fuera"
+      },
+      "house": {
+        "windowIndex": 0,
+        "firstKey": true,
+        "secondKey": false,
+        "roofKey": false,
+        "usedFirst": false,
+        "usedSecond": false,
+        "lowerLatch": true,
+        "upperLatch": false,
+        "stairs": 0,
+        "wake": 0,
+        "zip": 0,
+        "lined": false,
+        "health": 0,
+        "clean": false,
+        "callNear": -1,
+        "open": [
+          true,
+          false,
+          false
+        ],
+        "potY": 5.1,
+        "potPhase": 0.008333333333333333,
+        "underAwning": false,
+        "wind": 0,
+        "windPhase": 0.008333333333333333
+      },
+      "prompt": "Primero · Busca la llave y el pestillo.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Toma la medicina · Acción.",
+          "language": "es-ES",
+          "at": 1489.300000000745
+        },
+        {
+          "text": "sube",
+          "language": "es-ES",
+          "at": 6069.800000000745
+        },
+        {
+          "text": "cerrado",
+          "language": "es-ES",
+          "at": 14492.900000000373
+        },
+        {
+          "text": "fuera",
+          "language": "es-ES",
+          "at": 18214.099999999627
+        },
+        {
+          "text": "Lleva la medicina. Mira dentro y fuera.",
+          "language": "es-ES",
+          "at": 19766.900000000373
+        }
+      ],
+      "tones": [
+        {
+          "value": 454.99999999999994,
+          "time": 0.35590702947845804,
+          "at": 1668.9000000003725
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 1.357267573696145,
+          "at": 2664.4000000003725
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 5.475907029478458,
+          "at": 6782.300000000745
+        },
+        {
+          "value": 168,
+          "time": 10.476904761904763,
+          "at": 11800.400000000373
+        },
+        {
+          "value": 114.8,
+          "time": 10.476904761904763,
+          "at": 11800.599999999627
+        },
+        {
+          "value": 137.2,
+          "time": 10.476904761904763,
+          "at": 11800.599999999627
+        },
+        {
+          "value": 854,
+          "time": 13.155907029478458,
+          "at": 14487.199999999255
+        },
+        {
+          "value": 546,
+          "time": 14.38656462585034,
+          "at": 15717.099999999627
+        },
+        {
+          "value": 1204,
+          "time": 14.38656462585034,
+          "at": 15717.199999999255
+        },
+        {
+          "value": 546,
+          "time": 14.406882086167801,
+          "at": 15737.699999999255
+        },
+        {
+          "value": 168,
+          "time": 15.126700680272108,
+          "at": 16458.599999999627
+        },
+        {
+          "value": 728,
+          "time": 15.457585034013606,
+          "at": 16784.400000000373
+        },
+        {
+          "value": 728,
+          "time": 15.457585034013606,
+          "at": 16784.599999999627
+        },
+        {
+          "value": 854,
+          "time": 17.50674603174603,
+          "at": 18833.599999999627
+        },
+        {
+          "value": 854,
+          "time": 17.515453514739228,
+          "at": 18850
+        },
+        {
+          "value": 854,
+          "time": 18.415226757369613,
+          "at": 19749.900000000373
+        },
+        {
+          "value": 854,
+          "time": 18.455861678004535,
+          "at": 19783.5
+        }
+      ],
+      "buffers": []
+    },
+    "third-window-has-its-own-upper-balcony": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 0,
+      "game": {
+        "engaged": true,
+        "ghost": 0,
+        "echoes": [],
+        "level": 25,
+        "city": false,
+        "trellis": false,
+        "sag": 0,
+        "tombs": false,
+        "abyss": false,
+        "mounts": false,
+        "prison": false,
+        "promise": false,
+        "pulses": 0,
+        "garden": false,
+        "loop": 0,
+        "letters": "",
+        "roofs": true,
+        "trial": false,
+        "inn": false,
+        "cavern": false,
+        "palace": false,
+        "stopper": false,
+        "maul": false,
+        "counter": 0,
+        "rails": [
+          0,
+          0
+        ],
+        "winch": 0,
+        "shock": 0,
+        "arbor": false,
+        "brace": false,
+        "fracture": {},
+        "burden": false,
+        "released": 0,
+        "peak": false,
+        "roots": false,
+        "hill": false,
+        "stroll": false,
+        "cart": 0,
+        "pair": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.008333333333333333,
+        "settled": null,
+        "work": false,
+        "travel": 0,
+        "depart": 0,
+        "fromY": 0,
+        "halt": 0,
+        "dug": false,
+        "bath": false,
+        "water": 0,
+        "dive": 0,
+        "stroke": 0,
+        "highExit": false,
+        "raftY": 0,
+        "forge": false,
+        "belt": 0,
+        "jam": false,
+        "valves": 0,
+        "frozen": false,
+        "twins": false,
+        "red": false,
+        "steady": false,
+        "wallTime": 0,
+        "vehicle": "",
+        "dust": false,
+        "clean": 0,
+        "drained": false,
+        "body": 1,
+        "wind": 0,
+        "court": false,
+        "locks": 0,
+        "helmet": false,
+        "returnLift": 0,
+        "bow": 0,
+        "freed": false,
+        "climb": false,
+        "boost": 0,
+        "boat": 0,
+        "wall": 0,
+        "aid": false,
+        "paint": [],
+        "lift": false,
+        "x": 2,
+        "y": 0,
+        "vx": 0,
+        "v": 0,
+        "n": 0,
+        "phase": 0,
+        "clock": 0.008333333333333333,
+        "room": 0,
+        "index": 0,
+        "dir": 1,
+        "ground": true,
+        "buffer": 0,
+        "coyote": 0.1,
+        "jumps": 0,
+        "coins": 0,
+        "pickedCoins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "delay": 0,
+        "fx": 0,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "pushed": 0,
+        "charge": 0,
+        "chaser": -1,
+        "mirror": 0,
+        "lit": false,
+        "hatch": false,
+        "light": 0,
+        "throwX": 0,
+        "throwY": 0,
+        "projectile": "",
+        "safe": [
+          2,
+          0
+        ],
+        "checkpoint": [
+          2,
+          0
+        ],
+        "fall": 0,
+        "awning": false,
+        "race": 0,
+        "echo": 0,
+        "ladder": 0,
+        "stun": 0,
+        "hold": 0,
+        "stars": 0,
+        "awarded": 0,
+        "spent": 0,
+        "origin": {
+          "u": 0.16666666666666666,
+          "v": 0.7306854838709678
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "curar"
+      },
+      "state": {
+        "x": 5.7,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 19.099999999999557,
+        "a": 0.008333333333333333,
+        "room": 5,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 1,
+        "inv": -9.433333333333437,
+        "tip": "Balcón tercero. Abre hacia las cuerdas.",
+        "msg": "Dentro · tercero",
+        "ttl": 1.2416666666666667,
+        "done": false,
+        "camera": 5,
+        "sky": "#8c826a",
+        "ground": "#563c39",
+        "strike": 0.3033333333333333,
+        "score": "Tercero · balcón · Medicina",
+        "art": "medicine",
+        "water": 0,
+        "free": false,
+        "pace": 0.69,
+        "rise": 0,
+        "front": false,
+        "origin": {
+          "u": 0.5666666666666667,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "cerrado",
+        "lastLabel": "cerrado"
+      },
+      "house": {
+        "windowIndex": 2,
+        "firstKey": true,
+        "secondKey": false,
+        "roofKey": false,
+        "usedFirst": false,
+        "usedSecond": false,
+        "lowerLatch": true,
+        "upperLatch": false,
+        "stairs": 0,
+        "wake": 0,
+        "zip": 0,
+        "lined": false,
+        "health": 0,
+        "clean": false,
+        "callNear": 0,
+        "open": [
+          false,
+          false,
+          true
+        ],
+        "potY": 5.1,
+        "potPhase": 0.008333333333333333,
+        "underAwning": false,
+        "wind": 0,
+        "windPhase": 0.008333333333333333
+      },
+      "prompt": "Balcón tercero. Abre hacia las cuerdas.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Toma la medicina · Acción.",
+          "language": "es-ES",
+          "at": 1489.300000000745
+        },
+        {
+          "text": "sube",
+          "language": "es-ES",
+          "at": 6069.800000000745
+        },
+        {
+          "text": "cerrado",
+          "language": "es-ES",
+          "at": 14492.900000000373
+        },
+        {
+          "text": "fuera",
+          "language": "es-ES",
+          "at": 18214.099999999627
+        },
+        {
+          "text": "Lleva la medicina. Mira dentro y fuera.",
+          "language": "es-ES",
+          "at": 19766.900000000373
+        },
+        {
+          "text": "sube",
+          "language": "es-ES",
+          "at": 22435
+        },
+        {
+          "text": "¡Aquí! Lejos",
+          "language": "es-ES",
+          "at": 24199.900000000373
+        }
+      ],
+      "tones": [
+        {
+          "value": 454.99999999999994,
+          "time": 0.35590702947845804,
+          "at": 1668.9000000003725
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 1.357267573696145,
+          "at": 2664.4000000003725
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 5.475907029478458,
+          "at": 6782.300000000745
+        },
+        {
+          "value": 168,
+          "time": 10.476904761904763,
+          "at": 11800.400000000373
+        },
+        {
+          "value": 114.8,
+          "time": 10.476904761904763,
+          "at": 11800.599999999627
+        },
+        {
+          "value": 137.2,
+          "time": 10.476904761904763,
+          "at": 11800.599999999627
+        },
+        {
+          "value": 854,
+          "time": 13.155907029478458,
+          "at": 14487.199999999255
+        },
+        {
+          "value": 546,
+          "time": 14.38656462585034,
+          "at": 15717.099999999627
+        },
+        {
+          "value": 1204,
+          "time": 14.38656462585034,
+          "at": 15717.199999999255
+        },
+        {
+          "value": 546,
+          "time": 14.406882086167801,
+          "at": 15737.699999999255
+        },
+        {
+          "value": 168,
+          "time": 15.126700680272108,
+          "at": 16458.599999999627
+        },
+        {
+          "value": 728,
+          "time": 15.457585034013606,
+          "at": 16784.400000000373
+        },
+        {
+          "value": 728,
+          "time": 15.457585034013606,
+          "at": 16784.599999999627
+        },
+        {
+          "value": 854,
+          "time": 17.50674603174603,
+          "at": 18833.599999999627
+        },
+        {
+          "value": 854,
+          "time": 17.515453514739228,
+          "at": 18850
+        },
+        {
+          "value": 854,
+          "time": 18.415226757369613,
+          "at": 19749.900000000373
+        },
+        {
+          "value": 854,
+          "time": 18.455861678004535,
+          "at": 19783.5
+        },
+        {
+          "value": 854,
+          "time": 19.106020408163264,
+          "at": 20433.199999999255
+        },
+        {
+          "value": 854,
+          "time": 22.867653061224487,
+          "at": 24199.800000000745
+        },
+        {
+          "value": 366.79999999999995,
+          "time": 22.867653061224487,
+          "at": 24199.900000000373
+        }
+      ],
+      "buffers": []
+    },
+    "upper-door-refuses-before-second-key": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 0,
+      "game": {
+        "engaged": true,
+        "ghost": 0,
+        "echoes": [],
+        "level": 25,
+        "city": false,
+        "trellis": false,
+        "sag": 0,
+        "tombs": false,
+        "abyss": false,
+        "mounts": false,
+        "prison": false,
+        "promise": false,
+        "pulses": 0,
+        "garden": false,
+        "loop": 0,
+        "letters": "",
+        "roofs": true,
+        "trial": false,
+        "inn": false,
+        "cavern": false,
+        "palace": false,
+        "stopper": false,
+        "maul": false,
+        "counter": 0,
+        "rails": [
+          0,
+          0
+        ],
+        "winch": 0,
+        "shock": 0,
+        "arbor": false,
+        "brace": false,
+        "fracture": {},
+        "burden": false,
+        "released": 0,
+        "peak": false,
+        "roots": false,
+        "hill": false,
+        "stroll": false,
+        "cart": 0,
+        "pair": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.008333333333333333,
+        "settled": null,
+        "work": false,
+        "travel": 0,
+        "depart": 0,
+        "fromY": 0,
+        "halt": 0,
+        "dug": false,
+        "bath": false,
+        "water": 0,
+        "dive": 0,
+        "stroke": 0,
+        "highExit": false,
+        "raftY": 0,
+        "forge": false,
+        "belt": 0,
+        "jam": false,
+        "valves": 0,
+        "frozen": false,
+        "twins": false,
+        "red": false,
+        "steady": false,
+        "wallTime": 0,
+        "vehicle": "",
+        "dust": false,
+        "clean": 0,
+        "drained": false,
+        "body": 1,
+        "wind": 0,
+        "court": false,
+        "locks": 0,
+        "helmet": false,
+        "returnLift": 0,
+        "bow": 0,
+        "freed": false,
+        "climb": false,
+        "boost": 0,
+        "boat": 0,
+        "wall": 0,
+        "aid": false,
+        "paint": [],
+        "lift": false,
+        "x": 2,
+        "y": 0,
+        "vx": 0,
+        "v": 0,
+        "n": 0,
+        "phase": 0,
+        "clock": 0.008333333333333333,
+        "room": 0,
+        "index": 0,
+        "dir": 1,
+        "ground": true,
+        "buffer": 0,
+        "coyote": 0.1,
+        "jumps": 0,
+        "coins": 0,
+        "pickedCoins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "delay": 0,
+        "fx": 0,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "pushed": 0,
+        "charge": 0,
+        "chaser": -1,
+        "mirror": 0,
+        "lit": false,
+        "hatch": false,
+        "light": 0,
+        "throwX": 0,
+        "throwY": 0,
+        "projectile": "",
+        "safe": [
+          2,
+          0
+        ],
+        "checkpoint": [
+          2,
+          0
+        ],
+        "fall": 0,
+        "awning": false,
+        "race": 0,
+        "echo": 0,
+        "ladder": 0,
+        "stun": 0,
+        "hold": 0,
+        "stars": 0,
+        "awarded": 0,
+        "spent": 0,
+        "origin": {
+          "u": 0.16666666666666666,
+          "v": 0.7306854838709678
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "curar"
+      },
+      "state": {
+        "x": 6.987999999999983,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 19.666666666666192,
+        "a": 0.5750000000000004,
+        "room": 5,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 1,
+        "inv": -10.000000000000071,
+        "tip": "Balcón tercero. Abre hacia las cuerdas.",
+        "msg": "Cerrado · Gira la llave del segundo",
+        "ttl": 1.2416666666666667,
+        "done": false,
+        "camera": 5,
+        "sky": "#8c826a",
+        "ground": "#563c39",
+        "strike": 0.3033333333333333,
+        "score": "Tercero · balcón · Medicina",
+        "art": "medicine",
+        "water": 0,
+        "free": false,
+        "pace": 0.69,
+        "rise": 0,
+        "front": false,
+        "origin": {
+          "u": 0.6893333333333317,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "cerrado",
+        "lastLabel": "cerrado"
+      },
+      "house": {
+        "windowIndex": 2,
+        "firstKey": true,
+        "secondKey": false,
+        "roofKey": false,
+        "usedFirst": false,
+        "usedSecond": false,
+        "lowerLatch": true,
+        "upperLatch": false,
+        "stairs": 0,
+        "wake": 0,
+        "zip": 0,
+        "lined": false,
+        "health": 0,
+        "clean": false,
+        "callNear": 0,
+        "open": [
+          false,
+          false,
+          true
+        ],
+        "potY": 5.1,
+        "potPhase": 0.5750000000000004,
+        "underAwning": false,
+        "wind": 0,
+        "windPhase": 0.5750000000000004
+      },
+      "prompt": "Balcón tercero. Abre hacia las cuerdas.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Toma la medicina · Acción.",
+          "language": "es-ES",
+          "at": 1489.300000000745
+        },
+        {
+          "text": "sube",
+          "language": "es-ES",
+          "at": 6069.800000000745
+        },
+        {
+          "text": "cerrado",
+          "language": "es-ES",
+          "at": 14492.900000000373
+        },
+        {
+          "text": "fuera",
+          "language": "es-ES",
+          "at": 18214.099999999627
+        },
+        {
+          "text": "Lleva la medicina. Mira dentro y fuera.",
+          "language": "es-ES",
+          "at": 19766.900000000373
+        },
+        {
+          "text": "sube",
+          "language": "es-ES",
+          "at": 22435
+        },
+        {
+          "text": "¡Aquí! Lejos",
+          "language": "es-ES",
+          "at": 24199.900000000373
+        }
+      ],
+      "tones": [
+        {
+          "value": 454.99999999999994,
+          "time": 0.35590702947845804,
+          "at": 1668.9000000003725
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 1.357267573696145,
+          "at": 2664.4000000003725
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 5.475907029478458,
+          "at": 6782.300000000745
+        },
+        {
+          "value": 168,
+          "time": 10.476904761904763,
+          "at": 11800.400000000373
+        },
+        {
+          "value": 114.8,
+          "time": 10.476904761904763,
+          "at": 11800.599999999627
+        },
+        {
+          "value": 137.2,
+          "time": 10.476904761904763,
+          "at": 11800.599999999627
+        },
+        {
+          "value": 854,
+          "time": 13.155907029478458,
+          "at": 14487.199999999255
+        },
+        {
+          "value": 546,
+          "time": 14.38656462585034,
+          "at": 15717.099999999627
+        },
+        {
+          "value": 1204,
+          "time": 14.38656462585034,
+          "at": 15717.199999999255
+        },
+        {
+          "value": 546,
+          "time": 14.406882086167801,
+          "at": 15737.699999999255
+        },
+        {
+          "value": 168,
+          "time": 15.126700680272108,
+          "at": 16458.599999999627
+        },
+        {
+          "value": 728,
+          "time": 15.457585034013606,
+          "at": 16784.400000000373
+        },
+        {
+          "value": 728,
+          "time": 15.457585034013606,
+          "at": 16784.599999999627
+        },
+        {
+          "value": 854,
+          "time": 17.50674603174603,
+          "at": 18833.599999999627
+        },
+        {
+          "value": 854,
+          "time": 17.515453514739228,
+          "at": 18850
+        },
+        {
+          "value": 854,
+          "time": 18.415226757369613,
+          "at": 19749.900000000373
+        },
+        {
+          "value": 854,
+          "time": 18.455861678004535,
+          "at": 19783.5
+        },
+        {
+          "value": 854,
+          "time": 19.106020408163264,
+          "at": 20433.199999999255
+        },
+        {
+          "value": 854,
+          "time": 22.867653061224487,
+          "at": 24199.800000000745
+        },
+        {
+          "value": 366.79999999999995,
+          "time": 22.867653061224487,
+          "at": 24199.900000000373
+        }
+      ],
+      "buffers": []
+    },
+    "second-window-reaches-guest-balcony-with-medicine": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 0,
+      "game": {
+        "engaged": true,
+        "ghost": 0,
+        "echoes": [],
+        "level": 25,
+        "city": false,
+        "trellis": false,
+        "sag": 0,
+        "tombs": false,
+        "abyss": false,
+        "mounts": false,
+        "prison": false,
+        "promise": false,
+        "pulses": 0,
+        "garden": false,
+        "loop": 0,
+        "letters": "",
+        "roofs": true,
+        "trial": false,
+        "inn": false,
+        "cavern": false,
+        "palace": false,
+        "stopper": false,
+        "maul": false,
+        "counter": 0,
+        "rails": [
+          0,
+          0
+        ],
+        "winch": 0,
+        "shock": 0,
+        "arbor": false,
+        "brace": false,
+        "fracture": {},
+        "burden": false,
+        "released": 0,
+        "peak": false,
+        "roots": false,
+        "hill": false,
+        "stroll": false,
+        "cart": 0,
+        "pair": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.008333333333333333,
+        "settled": null,
+        "work": false,
+        "travel": 0,
+        "depart": 0,
+        "fromY": 0,
+        "halt": 0,
+        "dug": false,
+        "bath": false,
+        "water": 0,
+        "dive": 0,
+        "stroke": 0,
+        "highExit": false,
+        "raftY": 0,
+        "forge": false,
+        "belt": 0,
+        "jam": false,
+        "valves": 0,
+        "frozen": false,
+        "twins": false,
+        "red": false,
+        "steady": false,
+        "wallTime": 0,
+        "vehicle": "",
+        "dust": false,
+        "clean": 0,
+        "drained": false,
+        "body": 1,
+        "wind": 0,
+        "court": false,
+        "locks": 0,
+        "helmet": false,
+        "returnLift": 0,
+        "bow": 0,
+        "freed": false,
+        "climb": false,
+        "boost": 0,
+        "boat": 0,
+        "wall": 0,
+        "aid": false,
+        "paint": [],
+        "lift": false,
+        "x": 2,
+        "y": 0,
+        "vx": 0,
+        "v": 0,
+        "n": 0,
+        "phase": 0,
+        "clock": 0.008333333333333333,
+        "room": 0,
+        "index": 0,
+        "dir": 1,
+        "ground": true,
+        "buffer": 0,
+        "coyote": 0.1,
+        "jumps": 0,
+        "coins": 0,
+        "pickedCoins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "delay": 0,
+        "fx": 0,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "pushed": 0,
+        "charge": 0,
+        "chaser": -1,
+        "mirror": 0,
+        "lit": false,
+        "hatch": false,
+        "light": 0,
+        "throwX": 0,
+        "throwY": 0,
+        "projectile": "",
+        "safe": [
+          2,
+          0
+        ],
+        "checkpoint": [
+          2,
+          0
+        ],
+        "fall": 0,
+        "awning": false,
+        "race": 0,
+        "echo": 0,
+        "ladder": 0,
+        "stun": 0,
+        "hold": 0,
+        "stars": 0,
+        "awarded": 0,
+        "spent": 0,
+        "origin": {
+          "u": 0.16666666666666666,
+          "v": 0.7306854838709678
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "curar"
+      },
+      "state": {
+        "x": 2.2,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 23.35833333333265,
+        "a": 0.008333333333333333,
+        "room": 1,
+        "dir": -1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 1,
+        "inv": -13.691666666666528,
+        "tip": "Abre con la llave primero.",
+        "msg": "Dentro · segundo",
+        "ttl": 1.2416666666666667,
+        "done": false,
+        "camera": 5,
+        "sky": "#8c826a",
+        "ground": "#563c39",
+        "strike": 0.3033333333333333,
+        "score": "Segundo · Medicina",
+        "art": "medicine",
+        "water": 0,
+        "free": false,
+        "pace": 0.69,
+        "rise": 0,
+        "front": false,
+        "origin": {
+          "u": 0.23333333333333334,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "cerrado",
+        "lastLabel": "cerrado"
+      },
+      "house": {
+        "windowIndex": 1,
+        "firstKey": true,
+        "secondKey": false,
+        "roofKey": false,
+        "usedFirst": false,
+        "usedSecond": false,
+        "lowerLatch": true,
+        "upperLatch": false,
+        "stairs": 0,
+        "wake": 0,
+        "zip": 0,
+        "lined": false,
+        "health": 0,
+        "clean": false,
+        "callNear": -1,
+        "open": [
+          false,
+          true,
+          true
+        ],
+        "potY": 5.1,
+        "potPhase": 0.008333333333333333,
+        "underAwning": false,
+        "wind": 0,
+        "windPhase": 0.008333333333333333
+      },
+      "prompt": "Abre con la llave primero.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Toma la medicina · Acción.",
+          "language": "es-ES",
+          "at": 1489.300000000745
+        },
+        {
+          "text": "sube",
+          "language": "es-ES",
+          "at": 6069.800000000745
+        },
+        {
+          "text": "cerrado",
+          "language": "es-ES",
+          "at": 14492.900000000373
+        },
+        {
+          "text": "fuera",
+          "language": "es-ES",
+          "at": 18214.099999999627
+        },
+        {
+          "text": "Lleva la medicina. Mira dentro y fuera.",
+          "language": "es-ES",
+          "at": 19766.900000000373
+        },
+        {
+          "text": "sube",
+          "language": "es-ES",
+          "at": 22435
+        },
+        {
+          "text": "¡Aquí! Lejos",
+          "language": "es-ES",
+          "at": 24199.900000000373
+        },
+        {
+          "text": "fuera",
+          "language": "es-ES",
+          "at": 26450.900000000373
+        }
+      ],
+      "tones": [
+        {
+          "value": 454.99999999999994,
+          "time": 0.35590702947845804,
+          "at": 1668.9000000003725
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 1.357267573696145,
+          "at": 2664.4000000003725
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 5.475907029478458,
+          "at": 6782.300000000745
+        },
+        {
+          "value": 168,
+          "time": 10.476904761904763,
+          "at": 11800.400000000373
+        },
+        {
+          "value": 114.8,
+          "time": 10.476904761904763,
+          "at": 11800.599999999627
+        },
+        {
+          "value": 137.2,
+          "time": 10.476904761904763,
+          "at": 11800.599999999627
+        },
+        {
+          "value": 854,
+          "time": 13.155907029478458,
+          "at": 14487.199999999255
+        },
+        {
+          "value": 546,
+          "time": 14.38656462585034,
+          "at": 15717.099999999627
+        },
+        {
+          "value": 1204,
+          "time": 14.38656462585034,
+          "at": 15717.199999999255
+        },
+        {
+          "value": 546,
+          "time": 14.406882086167801,
+          "at": 15737.699999999255
+        },
+        {
+          "value": 168,
+          "time": 15.126700680272108,
+          "at": 16458.599999999627
+        },
+        {
+          "value": 728,
+          "time": 15.457585034013606,
+          "at": 16784.400000000373
+        },
+        {
+          "value": 728,
+          "time": 15.457585034013606,
+          "at": 16784.599999999627
+        },
+        {
+          "value": 854,
+          "time": 17.50674603174603,
+          "at": 18833.599999999627
+        },
+        {
+          "value": 854,
+          "time": 17.515453514739228,
+          "at": 18850
+        },
+        {
+          "value": 854,
+          "time": 18.415226757369613,
+          "at": 19749.900000000373
+        },
+        {
+          "value": 854,
+          "time": 18.455861678004535,
+          "at": 19783.5
+        },
+        {
+          "value": 854,
+          "time": 19.106020408163264,
+          "at": 20433.199999999255
+        },
+        {
+          "value": 854,
+          "time": 22.867653061224487,
+          "at": 24199.800000000745
+        },
+        {
+          "value": 366.79999999999995,
+          "time": 22.867653061224487,
+          "at": 24199.900000000373
+        },
+        {
+          "value": 854,
+          "time": 25.7062925170068,
+          "at": 27033.400000000373
+        },
+        {
+          "value": 854,
+          "time": 27.186564625850338,
+          "at": 28516.300000000745
+        }
+      ],
+      "buffers": []
+    },
+    "first-key-consumed-and-old-shortcut-sealed": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 0,
+      "game": {
+        "engaged": true,
+        "ghost": 0,
+        "echoes": [],
+        "level": 25,
+        "city": false,
+        "trellis": false,
+        "sag": 0,
+        "tombs": false,
+        "abyss": false,
+        "mounts": false,
+        "prison": false,
+        "promise": false,
+        "pulses": 0,
+        "garden": false,
+        "loop": 0,
+        "letters": "",
+        "roofs": true,
+        "trial": false,
+        "inn": false,
+        "cavern": false,
+        "palace": false,
+        "stopper": false,
+        "maul": false,
+        "counter": 0,
+        "rails": [
+          0,
+          0
+        ],
+        "winch": 0,
+        "shock": 0,
+        "arbor": false,
+        "brace": false,
+        "fracture": {},
+        "burden": false,
+        "released": 0,
+        "peak": false,
+        "roots": false,
+        "hill": false,
+        "stroll": false,
+        "cart": 0,
+        "pair": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.008333333333333333,
+        "settled": null,
+        "work": false,
+        "travel": 0,
+        "depart": 0,
+        "fromY": 0,
+        "halt": 0,
+        "dug": false,
+        "bath": false,
+        "water": 0,
+        "dive": 0,
+        "stroke": 0,
+        "highExit": false,
+        "raftY": 0,
+        "forge": false,
+        "belt": 0,
+        "jam": false,
+        "valves": 0,
+        "frozen": false,
+        "twins": false,
+        "red": false,
+        "steady": false,
+        "wallTime": 0,
+        "vehicle": "",
+        "dust": false,
+        "clean": 0,
+        "drained": false,
+        "body": 1,
+        "wind": 0,
+        "court": false,
+        "locks": 0,
+        "helmet": false,
+        "returnLift": 0,
+        "bow": 0,
+        "freed": false,
+        "climb": false,
+        "boost": 0,
+        "boat": 0,
+        "wall": 0,
+        "aid": false,
+        "paint": [],
+        "lift": false,
+        "x": 2,
+        "y": 0,
+        "vx": 0,
+        "v": 0,
+        "n": 0,
+        "phase": 0,
+        "clock": 0.008333333333333333,
+        "room": 0,
+        "index": 0,
+        "dir": 1,
+        "ground": true,
+        "buffer": 0,
+        "coyote": 0.1,
+        "jumps": 0,
+        "coins": 0,
+        "pickedCoins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "delay": 0,
+        "fx": 0,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "pushed": 0,
+        "charge": 0,
+        "chaser": -1,
+        "mirror": 0,
+        "lit": false,
+        "hatch": false,
+        "light": 0,
+        "throwX": 0,
+        "throwY": 0,
+        "projectile": "",
+        "safe": [
+          2,
+          0
+        ],
+        "checkpoint": [
+          2,
+          0
+        ],
+        "fall": 0,
+        "awning": false,
+        "race": 0,
+        "echo": 0,
+        "ladder": 0,
+        "stun": 0,
+        "hold": 0,
+        "stars": 0,
+        "awarded": 0,
+        "spent": 0,
+        "origin": {
+          "u": 0.16666666666666666,
+          "v": 0.7306854838709678
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "curar"
+      },
+      "state": {
+        "x": 3.212000000000006,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 23.89166666666595,
+        "a": 0.5416666666666672,
+        "room": 1,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 1,
+        "inv": -14.224999999999831,
+        "tip": "Despacio · El huésped duerme.",
+        "msg": "Sin regreso · Atajo primero cerrado",
+        "ttl": 1.2333333333333334,
+        "done": false,
+        "camera": 5,
+        "sky": "#8c826a",
+        "ground": "#563c39",
+        "strike": 0.29499999999999993,
+        "score": "Segundo · Medicina",
+        "art": "medicine",
+        "water": 0,
+        "free": false,
+        "pace": 0.69,
+        "rise": 0,
+        "front": false,
+        "origin": {
+          "u": 0.32971428571428624,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "despacio",
+        "lastLabel": "despacio"
+      },
+      "house": {
+        "windowIndex": 1,
+        "firstKey": false,
+        "secondKey": false,
+        "roofKey": false,
+        "usedFirst": true,
+        "usedSecond": false,
+        "lowerLatch": false,
+        "upperLatch": false,
+        "stairs": 0,
+        "wake": 0,
+        "zip": 0,
+        "lined": false,
+        "health": 0,
+        "clean": false,
+        "callNear": -1,
+        "open": [
+          false,
+          true,
+          true
+        ],
+        "potY": 5.1,
+        "potPhase": 0.5416666666666672,
+        "underAwning": false,
+        "wind": 0,
+        "windPhase": 0.5416666666666672
+      },
+      "prompt": "Despacio · El huésped duerme.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Toma la medicina · Acción.",
+          "language": "es-ES",
+          "at": 1489.300000000745
+        },
+        {
+          "text": "sube",
+          "language": "es-ES",
+          "at": 6069.800000000745
+        },
+        {
+          "text": "cerrado",
+          "language": "es-ES",
+          "at": 14492.900000000373
+        },
+        {
+          "text": "fuera",
+          "language": "es-ES",
+          "at": 18214.099999999627
+        },
+        {
+          "text": "Lleva la medicina. Mira dentro y fuera.",
+          "language": "es-ES",
+          "at": 19766.900000000373
+        },
+        {
+          "text": "sube",
+          "language": "es-ES",
+          "at": 22435
+        },
+        {
+          "text": "¡Aquí! Lejos",
+          "language": "es-ES",
+          "at": 24199.900000000373
+        },
+        {
+          "text": "fuera",
+          "language": "es-ES",
+          "at": 26450.900000000373
+        }
+      ],
+      "tones": [
+        {
+          "value": 454.99999999999994,
+          "time": 0.35590702947845804,
+          "at": 1668.9000000003725
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 1.357267573696145,
+          "at": 2664.4000000003725
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 5.475907029478458,
+          "at": 6782.300000000745
+        },
+        {
+          "value": 168,
+          "time": 10.476904761904763,
+          "at": 11800.400000000373
+        },
+        {
+          "value": 114.8,
+          "time": 10.476904761904763,
+          "at": 11800.599999999627
+        },
+        {
+          "value": 137.2,
+          "time": 10.476904761904763,
+          "at": 11800.599999999627
+        },
+        {
+          "value": 854,
+          "time": 13.155907029478458,
+          "at": 14487.199999999255
+        },
+        {
+          "value": 546,
+          "time": 14.38656462585034,
+          "at": 15717.099999999627
+        },
+        {
+          "value": 1204,
+          "time": 14.38656462585034,
+          "at": 15717.199999999255
+        },
+        {
+          "value": 546,
+          "time": 14.406882086167801,
+          "at": 15737.699999999255
+        },
+        {
+          "value": 168,
+          "time": 15.126700680272108,
+          "at": 16458.599999999627
+        },
+        {
+          "value": 728,
+          "time": 15.457585034013606,
+          "at": 16784.400000000373
+        },
+        {
+          "value": 728,
+          "time": 15.457585034013606,
+          "at": 16784.599999999627
+        },
+        {
+          "value": 854,
+          "time": 17.50674603174603,
+          "at": 18833.599999999627
+        },
+        {
+          "value": 854,
+          "time": 17.515453514739228,
+          "at": 18850
+        },
+        {
+          "value": 854,
+          "time": 18.415226757369613,
+          "at": 19749.900000000373
+        },
+        {
+          "value": 854,
+          "time": 18.455861678004535,
+          "at": 19783.5
+        },
+        {
+          "value": 854,
+          "time": 19.106020408163264,
+          "at": 20433.199999999255
+        },
+        {
+          "value": 854,
+          "time": 22.867653061224487,
+          "at": 24199.800000000745
+        },
+        {
+          "value": 366.79999999999995,
+          "time": 22.867653061224487,
+          "at": 24199.900000000373
+        },
+        {
+          "value": 854,
+          "time": 25.7062925170068,
+          "at": 27033.400000000373
+        },
+        {
+          "value": 854,
+          "time": 27.186564625850338,
+          "at": 28516.300000000745
+        },
+        {
+          "value": 168,
+          "time": 27.70611111111111,
+          "at": 29032.900000000373
+        }
+      ],
+      "buffers": []
+    },
+    "old-first-shortcut-actually-refuses-return": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 0,
+      "game": {
+        "engaged": true,
+        "ghost": 0,
+        "echoes": [],
+        "level": 25,
+        "city": false,
+        "trellis": false,
+        "sag": 0,
+        "tombs": false,
+        "abyss": false,
+        "mounts": false,
+        "prison": false,
+        "promise": false,
+        "pulses": 0,
+        "garden": false,
+        "loop": 0,
+        "letters": "",
+        "roofs": true,
+        "trial": false,
+        "inn": false,
+        "cavern": false,
+        "palace": false,
+        "stopper": false,
+        "maul": false,
+        "counter": 0,
+        "rails": [
+          0,
+          0
+        ],
+        "winch": 0,
+        "shock": 0,
+        "arbor": false,
+        "brace": false,
+        "fracture": {},
+        "burden": false,
+        "released": 0,
+        "peak": false,
+        "roots": false,
+        "hill": false,
+        "stroll": false,
+        "cart": 0,
+        "pair": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.008333333333333333,
+        "settled": null,
+        "work": false,
+        "travel": 0,
+        "depart": 0,
+        "fromY": 0,
+        "halt": 0,
+        "dug": false,
+        "bath": false,
+        "water": 0,
+        "dive": 0,
+        "stroke": 0,
+        "highExit": false,
+        "raftY": 0,
+        "forge": false,
+        "belt": 0,
+        "jam": false,
+        "valves": 0,
+        "frozen": false,
+        "twins": false,
+        "red": false,
+        "steady": false,
+        "wallTime": 0,
+        "vehicle": "",
+        "dust": false,
+        "clean": 0,
+        "drained": false,
+        "body": 1,
+        "wind": 0,
+        "court": false,
+        "locks": 0,
+        "helmet": false,
+        "returnLift": 0,
+        "bow": 0,
+        "freed": false,
+        "climb": false,
+        "boost": 0,
+        "boat": 0,
+        "wall": 0,
+        "aid": false,
+        "paint": [],
+        "lift": false,
+        "x": 2,
+        "y": 0,
+        "vx": 0,
+        "v": 0,
+        "n": 0,
+        "phase": 0,
+        "clock": 0.008333333333333333,
+        "room": 0,
+        "index": 0,
+        "dir": 1,
+        "ground": true,
+        "buffer": 0,
+        "coyote": 0.1,
+        "jumps": 0,
+        "coins": 0,
+        "pickedCoins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "delay": 0,
+        "fx": 0,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "pushed": 0,
+        "charge": 0,
+        "chaser": -1,
+        "mirror": 0,
+        "lit": false,
+        "hatch": false,
+        "light": 0,
+        "throwX": 0,
+        "throwY": 0,
+        "projectile": "",
+        "safe": [
+          2,
+          0
+        ],
+        "checkpoint": [
+          2,
+          0
+        ],
+        "fall": 0,
+        "awning": false,
+        "race": 0,
+        "echo": 0,
+        "ladder": 0,
+        "stun": 0,
+        "hold": 0,
+        "stars": 0,
+        "awarded": 0,
+        "spent": 0,
+        "origin": {
+          "u": 0.16666666666666666,
+          "v": 0.7306854838709678
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "curar"
+      },
+      "state": {
+        "x": 1.8440000000000072,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 25.9583333333325,
+        "a": 1.3083333333333311,
+        "room": 0,
+        "dir": -1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 1,
+        "inv": -16.29166666666638,
+        "tip": "Lleva la medicina. Mira dentro y fuera.",
+        "msg": "Sin regreso · La llave cerró el atajo primero",
+        "ttl": 1.2416666666666667,
+        "done": false,
+        "camera": 5,
+        "sky": "#8c826a",
+        "ground": "#563c39",
+        "strike": 0.3033333333333333,
+        "score": "Patio · Medicina",
+        "art": "medicine",
+        "water": 0,
+        "free": false,
+        "pace": 0.69,
+        "rise": 0,
+        "front": false,
+        "origin": {
+          "u": 0.1994285714285721,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "sin regreso",
+        "lastLabel": "sin regreso"
+      },
+      "house": {
+        "windowIndex": 1,
+        "firstKey": false,
+        "secondKey": false,
+        "roofKey": false,
+        "usedFirst": true,
+        "usedSecond": false,
+        "lowerLatch": false,
+        "upperLatch": false,
+        "stairs": 0,
+        "wake": 0,
+        "zip": 0,
+        "lined": false,
+        "health": 0,
+        "clean": false,
+        "callNear": -1,
+        "open": [
+          false,
+          false,
+          false
+        ],
+        "potY": 5.1,
+        "potPhase": 1.3083333333333311,
+        "underAwning": false,
+        "wind": 2.36,
+        "windPhase": 1.3083333333333311
+      },
+      "prompt": "Lleva la medicina. Mira dentro y fuera.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Toma la medicina · Acción.",
+          "language": "es-ES",
+          "at": 1489.300000000745
+        },
+        {
+          "text": "sube",
+          "language": "es-ES",
+          "at": 6069.800000000745
+        },
+        {
+          "text": "cerrado",
+          "language": "es-ES",
+          "at": 14492.900000000373
+        },
+        {
+          "text": "fuera",
+          "language": "es-ES",
+          "at": 18214.099999999627
+        },
+        {
+          "text": "Lleva la medicina. Mira dentro y fuera.",
+          "language": "es-ES",
+          "at": 19766.900000000373
+        },
+        {
+          "text": "sube",
+          "language": "es-ES",
+          "at": 22435
+        },
+        {
+          "text": "¡Aquí! Lejos",
+          "language": "es-ES",
+          "at": 24199.900000000373
+        },
+        {
+          "text": "fuera",
+          "language": "es-ES",
+          "at": 26450.900000000373
+        },
+        {
+          "text": "sin regreso",
+          "language": "es-ES",
+          "at": 30487.800000000745
+        }
+      ],
+      "tones": [
+        {
+          "value": 454.99999999999994,
+          "time": 0.35590702947845804,
+          "at": 1668.9000000003725
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 1.357267573696145,
+          "at": 2664.4000000003725
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 5.475907029478458,
+          "at": 6782.300000000745
+        },
+        {
+          "value": 168,
+          "time": 10.476904761904763,
+          "at": 11800.400000000373
+        },
+        {
+          "value": 114.8,
+          "time": 10.476904761904763,
+          "at": 11800.599999999627
+        },
+        {
+          "value": 137.2,
+          "time": 10.476904761904763,
+          "at": 11800.599999999627
+        },
+        {
+          "value": 854,
+          "time": 13.155907029478458,
+          "at": 14487.199999999255
+        },
+        {
+          "value": 546,
+          "time": 14.38656462585034,
+          "at": 15717.099999999627
+        },
+        {
+          "value": 1204,
+          "time": 14.38656462585034,
+          "at": 15717.199999999255
+        },
+        {
+          "value": 546,
+          "time": 14.406882086167801,
+          "at": 15737.699999999255
+        },
+        {
+          "value": 168,
+          "time": 15.126700680272108,
+          "at": 16458.599999999627
+        },
+        {
+          "value": 728,
+          "time": 15.457585034013606,
+          "at": 16784.400000000373
+        },
+        {
+          "value": 728,
+          "time": 15.457585034013606,
+          "at": 16784.599999999627
+        },
+        {
+          "value": 854,
+          "time": 17.50674603174603,
+          "at": 18833.599999999627
+        },
+        {
+          "value": 854,
+          "time": 17.515453514739228,
+          "at": 18850
+        },
+        {
+          "value": 854,
+          "time": 18.415226757369613,
+          "at": 19749.900000000373
+        },
+        {
+          "value": 854,
+          "time": 18.455861678004535,
+          "at": 19783.5
+        },
+        {
+          "value": 854,
+          "time": 19.106020408163264,
+          "at": 20433.199999999255
+        },
+        {
+          "value": 854,
+          "time": 22.867653061224487,
+          "at": 24199.800000000745
+        },
+        {
+          "value": 366.79999999999995,
+          "time": 22.867653061224487,
+          "at": 24199.900000000373
+        },
+        {
+          "value": 854,
+          "time": 25.7062925170068,
+          "at": 27033.400000000373
+        },
+        {
+          "value": 854,
+          "time": 27.186564625850338,
+          "at": 28516.300000000745
+        },
+        {
+          "value": 168,
+          "time": 27.70611111111111,
+          "at": 29032.900000000373
+        },
+        {
+          "value": 854,
+          "time": 28.45785714285714,
+          "at": 29782.900000000373
+        }
+      ],
+      "buffers": []
+    },
+    "reenter-second-floor-through-regular-window": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 0,
+      "game": {
+        "engaged": true,
+        "ghost": 0,
+        "echoes": [],
+        "level": 25,
+        "city": false,
+        "trellis": false,
+        "sag": 0,
+        "tombs": false,
+        "abyss": false,
+        "mounts": false,
+        "prison": false,
+        "promise": false,
+        "pulses": 0,
+        "garden": false,
+        "loop": 0,
+        "letters": "",
+        "roofs": true,
+        "trial": false,
+        "inn": false,
+        "cavern": false,
+        "palace": false,
+        "stopper": false,
+        "maul": false,
+        "counter": 0,
+        "rails": [
+          0,
+          0
+        ],
+        "winch": 0,
+        "shock": 0,
+        "arbor": false,
+        "brace": false,
+        "fracture": {},
+        "burden": false,
+        "released": 0,
+        "peak": false,
+        "roots": false,
+        "hill": false,
+        "stroll": false,
+        "cart": 0,
+        "pair": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.008333333333333333,
+        "settled": null,
+        "work": false,
+        "travel": 0,
+        "depart": 0,
+        "fromY": 0,
+        "halt": 0,
+        "dug": false,
+        "bath": false,
+        "water": 0,
+        "dive": 0,
+        "stroke": 0,
+        "highExit": false,
+        "raftY": 0,
+        "forge": false,
+        "belt": 0,
+        "jam": false,
+        "valves": 0,
+        "frozen": false,
+        "twins": false,
+        "red": false,
+        "steady": false,
+        "wallTime": 0,
+        "vehicle": "",
+        "dust": false,
+        "clean": 0,
+        "drained": false,
+        "body": 1,
+        "wind": 0,
+        "court": false,
+        "locks": 0,
+        "helmet": false,
+        "returnLift": 0,
+        "bow": 0,
+        "freed": false,
+        "climb": false,
+        "boost": 0,
+        "boat": 0,
+        "wall": 0,
+        "aid": false,
+        "paint": [],
+        "lift": false,
+        "x": 2,
+        "y": 0,
+        "vx": 0,
+        "v": 0,
+        "n": 0,
+        "phase": 0,
+        "clock": 0.008333333333333333,
+        "room": 0,
+        "index": 0,
+        "dir": 1,
+        "ground": true,
+        "buffer": 0,
+        "coyote": 0.1,
+        "jumps": 0,
+        "coins": 0,
+        "pickedCoins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "delay": 0,
+        "fx": 0,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "pushed": 0,
+        "charge": 0,
+        "chaser": -1,
+        "mirror": 0,
+        "lit": false,
+        "hatch": false,
+        "light": 0,
+        "throwX": 0,
+        "throwY": 0,
+        "projectile": "",
+        "safe": [
+          2,
+          0
+        ],
+        "checkpoint": [
+          2,
+          0
+        ],
+        "fall": 0,
+        "awning": false,
+        "race": 0,
+        "echo": 0,
+        "ladder": 0,
+        "stun": 0,
+        "hold": 0,
+        "stars": 0,
+        "awarded": 0,
+        "spent": 0,
+        "origin": {
+          "u": 0.16666666666666666,
+          "v": 0.7306854838709678
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "curar"
+      },
+      "state": {
+        "x": 2.2,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 27.391666666665753,
+        "a": 0.025,
+        "room": 1,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 1,
+        "inv": -17.724999999999632,
+        "tip": "Despacio · El huésped duerme.",
+        "msg": "Dentro · segundo",
+        "ttl": 1.225,
+        "done": false,
+        "camera": 5,
+        "sky": "#8c826a",
+        "ground": "#563c39",
+        "strike": 0.28666666666666657,
+        "score": "Segundo · Medicina",
+        "art": "medicine",
+        "water": 0,
+        "free": false,
+        "pace": 0.69,
+        "rise": 0,
+        "front": false,
+        "origin": {
+          "u": 0.23333333333333334,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "abierto",
+        "lastLabel": "abierto"
+      },
+      "house": {
+        "windowIndex": 1,
+        "firstKey": false,
+        "secondKey": false,
+        "roofKey": false,
+        "usedFirst": true,
+        "usedSecond": false,
+        "lowerLatch": false,
+        "upperLatch": false,
+        "stairs": 0,
+        "wake": 0,
+        "zip": 0,
+        "lined": false,
+        "health": 0,
+        "clean": false,
+        "callNear": -1,
+        "open": [
+          false,
+          true,
+          true
+        ],
+        "potY": 5.1,
+        "potPhase": 0.025,
+        "underAwning": false,
+        "wind": 0,
+        "windPhase": 0.025
+      },
+      "prompt": "Despacio · El huésped duerme.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Toma la medicina · Acción.",
+          "language": "es-ES",
+          "at": 1489.300000000745
+        },
+        {
+          "text": "sube",
+          "language": "es-ES",
+          "at": 6069.800000000745
+        },
+        {
+          "text": "cerrado",
+          "language": "es-ES",
+          "at": 14492.900000000373
+        },
+        {
+          "text": "fuera",
+          "language": "es-ES",
+          "at": 18214.099999999627
+        },
+        {
+          "text": "Lleva la medicina. Mira dentro y fuera.",
+          "language": "es-ES",
+          "at": 19766.900000000373
+        },
+        {
+          "text": "sube",
+          "language": "es-ES",
+          "at": 22435
+        },
+        {
+          "text": "¡Aquí! Lejos",
+          "language": "es-ES",
+          "at": 24199.900000000373
+        },
+        {
+          "text": "fuera",
+          "language": "es-ES",
+          "at": 26450.900000000373
+        },
+        {
+          "text": "sin regreso",
+          "language": "es-ES",
+          "at": 30487.800000000745
+        }
+      ],
+      "tones": [
+        {
+          "value": 454.99999999999994,
+          "time": 0.35590702947845804,
+          "at": 1668.9000000003725
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 1.357267573696145,
+          "at": 2664.4000000003725
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 5.475907029478458,
+          "at": 6782.300000000745
+        },
+        {
+          "value": 168,
+          "time": 10.476904761904763,
+          "at": 11800.400000000373
+        },
+        {
+          "value": 114.8,
+          "time": 10.476904761904763,
+          "at": 11800.599999999627
+        },
+        {
+          "value": 137.2,
+          "time": 10.476904761904763,
+          "at": 11800.599999999627
+        },
+        {
+          "value": 854,
+          "time": 13.155907029478458,
+          "at": 14487.199999999255
+        },
+        {
+          "value": 546,
+          "time": 14.38656462585034,
+          "at": 15717.099999999627
+        },
+        {
+          "value": 1204,
+          "time": 14.38656462585034,
+          "at": 15717.199999999255
+        },
+        {
+          "value": 546,
+          "time": 14.406882086167801,
+          "at": 15737.699999999255
+        },
+        {
+          "value": 168,
+          "time": 15.126700680272108,
+          "at": 16458.599999999627
+        },
+        {
+          "value": 728,
+          "time": 15.457585034013606,
+          "at": 16784.400000000373
+        },
+        {
+          "value": 728,
+          "time": 15.457585034013606,
+          "at": 16784.599999999627
+        },
+        {
+          "value": 854,
+          "time": 17.50674603174603,
+          "at": 18833.599999999627
+        },
+        {
+          "value": 854,
+          "time": 17.515453514739228,
+          "at": 18850
+        },
+        {
+          "value": 854,
+          "time": 18.415226757369613,
+          "at": 19749.900000000373
+        },
+        {
+          "value": 854,
+          "time": 18.455861678004535,
+          "at": 19783.5
+        },
+        {
+          "value": 854,
+          "time": 19.106020408163264,
+          "at": 20433.199999999255
+        },
+        {
+          "value": 854,
+          "time": 22.867653061224487,
+          "at": 24199.800000000745
+        },
+        {
+          "value": 366.79999999999995,
+          "time": 22.867653061224487,
+          "at": 24199.900000000373
+        },
+        {
+          "value": 854,
+          "time": 25.7062925170068,
+          "at": 27033.400000000373
+        },
+        {
+          "value": 854,
+          "time": 27.186564625850338,
+          "at": 28516.300000000745
+        },
+        {
+          "value": 168,
+          "time": 27.70611111111111,
+          "at": 29032.900000000373
+        },
+        {
+          "value": 854,
+          "time": 28.45785714285714,
+          "at": 29782.900000000373
+        },
+        {
+          "value": 854,
+          "time": 31.055589569160997,
+          "at": 32382.900000000373
+        }
+      ],
+      "buffers": []
+    },
+    "running-wakes-guest-who-blocks-door": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 0,
+      "game": {
+        "engaged": true,
+        "ghost": 0,
+        "echoes": [],
+        "level": 25,
+        "city": false,
+        "trellis": false,
+        "sag": 0,
+        "tombs": false,
+        "abyss": false,
+        "mounts": false,
+        "prison": false,
+        "promise": false,
+        "pulses": 0,
+        "garden": false,
+        "loop": 0,
+        "letters": "",
+        "roofs": true,
+        "trial": false,
+        "inn": false,
+        "cavern": false,
+        "palace": false,
+        "stopper": false,
+        "maul": false,
+        "counter": 0,
+        "rails": [
+          0,
+          0
+        ],
+        "winch": 0,
+        "shock": 0,
+        "arbor": false,
+        "brace": false,
+        "fracture": {},
+        "burden": false,
+        "released": 0,
+        "peak": false,
+        "roots": false,
+        "hill": false,
+        "stroll": false,
+        "cart": 0,
+        "pair": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.008333333333333333,
+        "settled": null,
+        "work": false,
+        "travel": 0,
+        "depart": 0,
+        "fromY": 0,
+        "halt": 0,
+        "dug": false,
+        "bath": false,
+        "water": 0,
+        "dive": 0,
+        "stroke": 0,
+        "highExit": false,
+        "raftY": 0,
+        "forge": false,
+        "belt": 0,
+        "jam": false,
+        "valves": 0,
+        "frozen": false,
+        "twins": false,
+        "red": false,
+        "steady": false,
+        "wallTime": 0,
+        "vehicle": "",
+        "dust": false,
+        "clean": 0,
+        "drained": false,
+        "body": 1,
+        "wind": 0,
+        "court": false,
+        "locks": 0,
+        "helmet": false,
+        "returnLift": 0,
+        "bow": 0,
+        "freed": false,
+        "climb": false,
+        "boost": 0,
+        "boat": 0,
+        "wall": 0,
+        "aid": false,
+        "paint": [],
+        "lift": false,
+        "x": 2,
+        "y": 0,
+        "vx": 0,
+        "v": 0,
+        "n": 0,
+        "phase": 0,
+        "clock": 0.008333333333333333,
+        "room": 0,
+        "index": 0,
+        "dir": 1,
+        "ground": true,
+        "buffer": 0,
+        "coyote": 0.1,
+        "jumps": 0,
+        "coins": 0,
+        "pickedCoins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "delay": 0,
+        "fx": 0,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "pushed": 0,
+        "charge": 0,
+        "chaser": -1,
+        "mirror": 0,
+        "lit": false,
+        "hatch": false,
+        "light": 0,
+        "throwX": 0,
+        "throwY": 0,
+        "projectile": "",
+        "safe": [
+          2,
+          0
+        ],
+        "checkpoint": [
+          2,
+          0
+        ],
+        "fall": 0,
+        "awning": false,
+        "race": 0,
+        "echo": 0,
+        "ladder": 0,
+        "stun": 0,
+        "hold": 0,
+        "stars": 0,
+        "awarded": 0,
+        "spent": 0,
+        "origin": {
+          "u": 0.16666666666666666,
+          "v": 0.7306854838709678
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "curar"
+      },
+      "state": {
+        "x": 7.834999999999958,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 29.574999999998962,
+        "a": 2.208333333333328,
+        "room": 1,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 2,
+        "inv": -19.90833333333284,
+        "tip": "Espera · El huésped vigila.",
+        "msg": "Puerta bloqueada · Espera en silencio",
+        "ttl": 1.2416666666666667,
+        "done": false,
+        "camera": 5,
+        "sky": "#8c826a",
+        "ground": "#563c39",
+        "strike": 0.3033333333333333,
+        "score": "Segundo · Medicina",
+        "art": "medicine",
+        "water": 0,
+        "free": false,
+        "pace": 0.69,
+        "rise": 0,
+        "front": false,
+        "origin": {
+          "u": 0.7699999999999961,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "despierto",
+        "lastLabel": "despierto"
+      },
+      "house": {
+        "windowIndex": 1,
+        "firstKey": false,
+        "secondKey": true,
+        "roofKey": false,
+        "usedFirst": true,
+        "usedSecond": false,
+        "lowerLatch": false,
+        "upperLatch": false,
+        "stairs": 0,
+        "wake": 1.3783333333333365,
+        "zip": 0,
+        "lined": false,
+        "health": 0,
+        "clean": false,
+        "callNear": -1,
+        "open": [
+          false,
+          false,
+          true
+        ],
+        "potY": 1.3671333333333613,
+        "potPhase": 2.208333333333328,
+        "underAwning": false,
+        "wind": 2.36,
+        "windPhase": 2.208333333333328
+      },
+      "prompt": "Espera · El huésped vigila.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Toma la medicina · Acción.",
+          "language": "es-ES",
+          "at": 1489.300000000745
+        },
+        {
+          "text": "sube",
+          "language": "es-ES",
+          "at": 6069.800000000745
+        },
+        {
+          "text": "cerrado",
+          "language": "es-ES",
+          "at": 14492.900000000373
+        },
+        {
+          "text": "fuera",
+          "language": "es-ES",
+          "at": 18214.099999999627
+        },
+        {
+          "text": "Lleva la medicina. Mira dentro y fuera.",
+          "language": "es-ES",
+          "at": 19766.900000000373
+        },
+        {
+          "text": "sube",
+          "language": "es-ES",
+          "at": 22435
+        },
+        {
+          "text": "¡Aquí! Lejos",
+          "language": "es-ES",
+          "at": 24199.900000000373
+        },
+        {
+          "text": "fuera",
+          "language": "es-ES",
+          "at": 26450.900000000373
+        },
+        {
+          "text": "sin regreso",
+          "language": "es-ES",
+          "at": 30487.800000000745
+        },
+        {
+          "text": "despierto",
+          "language": "es-ES",
+          "at": 33900.40000000037
+        }
+      ],
+      "tones": [
+        {
+          "value": 454.99999999999994,
+          "time": 0.35590702947845804,
+          "at": 1668.9000000003725
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 1.357267573696145,
+          "at": 2664.4000000003725
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 5.475907029478458,
+          "at": 6782.300000000745
+        },
+        {
+          "value": 168,
+          "time": 10.476904761904763,
+          "at": 11800.400000000373
+        },
+        {
+          "value": 114.8,
+          "time": 10.476904761904763,
+          "at": 11800.599999999627
+        },
+        {
+          "value": 137.2,
+          "time": 10.476904761904763,
+          "at": 11800.599999999627
+        },
+        {
+          "value": 854,
+          "time": 13.155907029478458,
+          "at": 14487.199999999255
+        },
+        {
+          "value": 546,
+          "time": 14.38656462585034,
+          "at": 15717.099999999627
+        },
+        {
+          "value": 1204,
+          "time": 14.38656462585034,
+          "at": 15717.199999999255
+        },
+        {
+          "value": 546,
+          "time": 14.406882086167801,
+          "at": 15737.699999999255
+        },
+        {
+          "value": 168,
+          "time": 15.126700680272108,
+          "at": 16458.599999999627
+        },
+        {
+          "value": 728,
+          "time": 15.457585034013606,
+          "at": 16784.400000000373
+        },
+        {
+          "value": 728,
+          "time": 15.457585034013606,
+          "at": 16784.599999999627
+        },
+        {
+          "value": 854,
+          "time": 17.50674603174603,
+          "at": 18833.599999999627
+        },
+        {
+          "value": 854,
+          "time": 17.515453514739228,
+          "at": 18850
+        },
+        {
+          "value": 854,
+          "time": 18.415226757369613,
+          "at": 19749.900000000373
+        },
+        {
+          "value": 854,
+          "time": 18.455861678004535,
+          "at": 19783.5
+        },
+        {
+          "value": 854,
+          "time": 19.106020408163264,
+          "at": 20433.199999999255
+        },
+        {
+          "value": 854,
+          "time": 22.867653061224487,
+          "at": 24199.800000000745
+        },
+        {
+          "value": 366.79999999999995,
+          "time": 22.867653061224487,
+          "at": 24199.900000000373
+        },
+        {
+          "value": 854,
+          "time": 25.7062925170068,
+          "at": 27033.400000000373
+        },
+        {
+          "value": 854,
+          "time": 27.186564625850338,
+          "at": 28516.300000000745
+        },
+        {
+          "value": 168,
+          "time": 27.70611111111111,
+          "at": 29032.900000000373
+        },
+        {
+          "value": 854,
+          "time": 28.45785714285714,
+          "at": 29782.900000000373
+        },
+        {
+          "value": 854,
+          "time": 31.055589569160997,
+          "at": 32382.900000000373
+        },
+        {
+          "value": 168,
+          "time": 31.816043083900226,
+          "at": 33149.40000000037
+        },
+        {
+          "value": 546,
+          "time": 32.756451247165536,
+          "at": 34082.699999999255
+        },
+        {
+          "value": 1204,
+          "time": 32.756451247165536,
+          "at": 34082.699999999255
+        },
+        {
+          "value": 546,
+          "time": 32.76515873015873,
+          "at": 34099.40000000037
+        }
+      ],
+      "buffers": []
+    },
+    "guest-settles-and-route-reopens": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 0,
+      "game": {
+        "engaged": true,
+        "ghost": 0,
+        "echoes": [],
+        "level": 25,
+        "city": false,
+        "trellis": false,
+        "sag": 0,
+        "tombs": false,
+        "abyss": false,
+        "mounts": false,
+        "prison": false,
+        "promise": false,
+        "pulses": 0,
+        "garden": false,
+        "loop": 0,
+        "letters": "",
+        "roofs": true,
+        "trial": false,
+        "inn": false,
+        "cavern": false,
+        "palace": false,
+        "stopper": false,
+        "maul": false,
+        "counter": 0,
+        "rails": [
+          0,
+          0
+        ],
+        "winch": 0,
+        "shock": 0,
+        "arbor": false,
+        "brace": false,
+        "fracture": {},
+        "burden": false,
+        "released": 0,
+        "peak": false,
+        "roots": false,
+        "hill": false,
+        "stroll": false,
+        "cart": 0,
+        "pair": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.008333333333333333,
+        "settled": null,
+        "work": false,
+        "travel": 0,
+        "depart": 0,
+        "fromY": 0,
+        "halt": 0,
+        "dug": false,
+        "bath": false,
+        "water": 0,
+        "dive": 0,
+        "stroke": 0,
+        "highExit": false,
+        "raftY": 0,
+        "forge": false,
+        "belt": 0,
+        "jam": false,
+        "valves": 0,
+        "frozen": false,
+        "twins": false,
+        "red": false,
+        "steady": false,
+        "wallTime": 0,
+        "vehicle": "",
+        "dust": false,
+        "clean": 0,
+        "drained": false,
+        "body": 1,
+        "wind": 0,
+        "court": false,
+        "locks": 0,
+        "helmet": false,
+        "returnLift": 0,
+        "bow": 0,
+        "freed": false,
+        "climb": false,
+        "boost": 0,
+        "boat": 0,
+        "wall": 0,
+        "aid": false,
+        "paint": [],
+        "lift": false,
+        "x": 2,
+        "y": 0,
+        "vx": 0,
+        "v": 0,
+        "n": 0,
+        "phase": 0,
+        "clock": 0.008333333333333333,
+        "room": 0,
+        "index": 0,
+        "dir": 1,
+        "ground": true,
+        "buffer": 0,
+        "coyote": 0.1,
+        "jumps": 0,
+        "coins": 0,
+        "pickedCoins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "delay": 0,
+        "fx": 0,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "pushed": 0,
+        "charge": 0,
+        "chaser": -1,
+        "mirror": 0,
+        "lit": false,
+        "hatch": false,
+        "light": 0,
+        "throwX": 0,
+        "throwY": 0,
+        "projectile": "",
+        "safe": [
+          2,
+          0
+        ],
+        "checkpoint": [
+          2,
+          0
+        ],
+        "fall": 0,
+        "awning": false,
+        "race": 0,
+        "echo": 0,
+        "ladder": 0,
+        "stun": 0,
+        "hold": 0,
+        "stars": 0,
+        "awarded": 0,
+        "spent": 0,
+        "origin": {
+          "u": 0.16666666666666666,
+          "v": 0.7306854838709678
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "curar"
+      },
+      "state": {
+        "x": 7.834999999999958,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 30.96666666666555,
+        "a": 3.59999999999999,
+        "room": 1,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 2,
+        "inv": -21.29999999999943,
+        "tip": "Despacio · El huésped duerme.",
+        "msg": "Puerta bloqueada · Espera en silencio",
+        "ttl": -0.14999999999999805,
+        "done": false,
+        "camera": 5,
+        "sky": "#8c826a",
+        "ground": "#563c39",
+        "strike": -1.0883333333333323,
+        "score": "Segundo · Medicina",
+        "art": "medicine",
+        "water": 0,
+        "free": false,
+        "pace": 0.69,
+        "rise": 0,
+        "front": false,
+        "origin": {
+          "u": 0.7699999999999961,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "tercero",
+        "lastLabel": "tercero"
+      },
+      "house": {
+        "windowIndex": 1,
+        "firstKey": false,
+        "secondKey": true,
+        "roofKey": false,
+        "usedFirst": true,
+        "usedSecond": false,
+        "lowerLatch": false,
+        "upperLatch": false,
+        "stairs": 0,
+        "wake": 0,
+        "zip": 0,
+        "lined": false,
+        "health": 0,
+        "clean": false,
+        "callNear": -1,
+        "open": [
+          false,
+          true,
+          false
+        ],
+        "potY": -5.925199999999946,
+        "potPhase": 3.59999999999999,
+        "underAwning": false,
+        "wind": 0,
+        "windPhase": 3.59999999999999
+      },
+      "prompt": "Despacio · El huésped duerme.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Toma la medicina · Acción.",
+          "language": "es-ES",
+          "at": 1489.300000000745
+        },
+        {
+          "text": "sube",
+          "language": "es-ES",
+          "at": 6069.800000000745
+        },
+        {
+          "text": "cerrado",
+          "language": "es-ES",
+          "at": 14492.900000000373
+        },
+        {
+          "text": "fuera",
+          "language": "es-ES",
+          "at": 18214.099999999627
+        },
+        {
+          "text": "Lleva la medicina. Mira dentro y fuera.",
+          "language": "es-ES",
+          "at": 19766.900000000373
+        },
+        {
+          "text": "sube",
+          "language": "es-ES",
+          "at": 22435
+        },
+        {
+          "text": "¡Aquí! Lejos",
+          "language": "es-ES",
+          "at": 24199.900000000373
+        },
+        {
+          "text": "fuera",
+          "language": "es-ES",
+          "at": 26450.900000000373
+        },
+        {
+          "text": "sin regreso",
+          "language": "es-ES",
+          "at": 30487.800000000745
+        },
+        {
+          "text": "despierto",
+          "language": "es-ES",
+          "at": 33900.40000000037
+        }
+      ],
+      "tones": [
+        {
+          "value": 454.99999999999994,
+          "time": 0.35590702947845804,
+          "at": 1668.9000000003725
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 1.357267573696145,
+          "at": 2664.4000000003725
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 5.475907029478458,
+          "at": 6782.300000000745
+        },
+        {
+          "value": 168,
+          "time": 10.476904761904763,
+          "at": 11800.400000000373
+        },
+        {
+          "value": 114.8,
+          "time": 10.476904761904763,
+          "at": 11800.599999999627
+        },
+        {
+          "value": 137.2,
+          "time": 10.476904761904763,
+          "at": 11800.599999999627
+        },
+        {
+          "value": 854,
+          "time": 13.155907029478458,
+          "at": 14487.199999999255
+        },
+        {
+          "value": 546,
+          "time": 14.38656462585034,
+          "at": 15717.099999999627
+        },
+        {
+          "value": 1204,
+          "time": 14.38656462585034,
+          "at": 15717.199999999255
+        },
+        {
+          "value": 546,
+          "time": 14.406882086167801,
+          "at": 15737.699999999255
+        },
+        {
+          "value": 168,
+          "time": 15.126700680272108,
+          "at": 16458.599999999627
+        },
+        {
+          "value": 728,
+          "time": 15.457585034013606,
+          "at": 16784.400000000373
+        },
+        {
+          "value": 728,
+          "time": 15.457585034013606,
+          "at": 16784.599999999627
+        },
+        {
+          "value": 854,
+          "time": 17.50674603174603,
+          "at": 18833.599999999627
+        },
+        {
+          "value": 854,
+          "time": 17.515453514739228,
+          "at": 18850
+        },
+        {
+          "value": 854,
+          "time": 18.415226757369613,
+          "at": 19749.900000000373
+        },
+        {
+          "value": 854,
+          "time": 18.455861678004535,
+          "at": 19783.5
+        },
+        {
+          "value": 854,
+          "time": 19.106020408163264,
+          "at": 20433.199999999255
+        },
+        {
+          "value": 854,
+          "time": 22.867653061224487,
+          "at": 24199.800000000745
+        },
+        {
+          "value": 366.79999999999995,
+          "time": 22.867653061224487,
+          "at": 24199.900000000373
+        },
+        {
+          "value": 854,
+          "time": 25.7062925170068,
+          "at": 27033.400000000373
+        },
+        {
+          "value": 854,
+          "time": 27.186564625850338,
+          "at": 28516.300000000745
+        },
+        {
+          "value": 168,
+          "time": 27.70611111111111,
+          "at": 29032.900000000373
+        },
+        {
+          "value": 854,
+          "time": 28.45785714285714,
+          "at": 29782.900000000373
+        },
+        {
+          "value": 854,
+          "time": 31.055589569160997,
+          "at": 32382.900000000373
+        },
+        {
+          "value": 168,
+          "time": 31.816043083900226,
+          "at": 33149.40000000037
+        },
+        {
+          "value": 546,
+          "time": 32.756451247165536,
+          "at": 34082.699999999255
+        },
+        {
+          "value": 1204,
+          "time": 32.756451247165536,
+          "at": 34082.699999999255
+        },
+        {
+          "value": 546,
+          "time": 32.76515873015873,
+          "at": 34099.40000000037
+        },
+        {
+          "value": 728,
+          "time": 33.80715419501134,
+          "at": 35132.699999999255
+        },
+        {
+          "value": 728,
+          "time": 33.80715419501134,
+          "at": 35132.699999999255
+        }
+      ],
+      "buffers": []
+    },
+    "inside-pestillo-unlocks-second-shortcut": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 0,
+      "game": {
+        "engaged": true,
+        "ghost": 0,
+        "echoes": [],
+        "level": 25,
+        "city": false,
+        "trellis": false,
+        "sag": 0,
+        "tombs": false,
+        "abyss": false,
+        "mounts": false,
+        "prison": false,
+        "promise": false,
+        "pulses": 0,
+        "garden": false,
+        "loop": 0,
+        "letters": "",
+        "roofs": true,
+        "trial": false,
+        "inn": false,
+        "cavern": false,
+        "palace": false,
+        "stopper": false,
+        "maul": false,
+        "counter": 0,
+        "rails": [
+          0,
+          0
+        ],
+        "winch": 0,
+        "shock": 0,
+        "arbor": false,
+        "brace": false,
+        "fracture": {},
+        "burden": false,
+        "released": 0,
+        "peak": false,
+        "roots": false,
+        "hill": false,
+        "stroll": false,
+        "cart": 0,
+        "pair": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.008333333333333333,
+        "settled": null,
+        "work": false,
+        "travel": 0,
+        "depart": 0,
+        "fromY": 0,
+        "halt": 0,
+        "dug": false,
+        "bath": false,
+        "water": 0,
+        "dive": 0,
+        "stroke": 0,
+        "highExit": false,
+        "raftY": 0,
+        "forge": false,
+        "belt": 0,
+        "jam": false,
+        "valves": 0,
+        "frozen": false,
+        "twins": false,
+        "red": false,
+        "steady": false,
+        "wallTime": 0,
+        "vehicle": "",
+        "dust": false,
+        "clean": 0,
+        "drained": false,
+        "body": 1,
+        "wind": 0,
+        "court": false,
+        "locks": 0,
+        "helmet": false,
+        "returnLift": 0,
+        "bow": 0,
+        "freed": false,
+        "climb": false,
+        "boost": 0,
+        "boat": 0,
+        "wall": 0,
+        "aid": false,
+        "paint": [],
+        "lift": false,
+        "x": 2,
+        "y": 0,
+        "vx": 0,
+        "v": 0,
+        "n": 0,
+        "phase": 0,
+        "clock": 0.008333333333333333,
+        "room": 0,
+        "index": 0,
+        "dir": 1,
+        "ground": true,
+        "buffer": 0,
+        "coyote": 0.1,
+        "jumps": 0,
+        "coins": 0,
+        "pickedCoins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "delay": 0,
+        "fx": 0,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "pushed": 0,
+        "charge": 0,
+        "chaser": -1,
+        "mirror": 0,
+        "lit": false,
+        "hatch": false,
+        "light": 0,
+        "throwX": 0,
+        "throwY": 0,
+        "projectile": "",
+        "safe": [
+          2,
+          0
+        ],
+        "checkpoint": [
+          2,
+          0
+        ],
+        "fall": 0,
+        "awning": false,
+        "race": 0,
+        "echo": 0,
+        "ladder": 0,
+        "stun": 0,
+        "hold": 0,
+        "stars": 0,
+        "awarded": 0,
+        "spent": 0,
+        "origin": {
+          "u": 0.16666666666666666,
+          "v": 0.7306854838709678
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "curar"
+      },
+      "state": {
+        "x": 5.9719999999999835,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 31.69166666666551,
+        "a": 4.325000000000005,
+        "room": 1,
+        "dir": -1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 2,
+        "inv": -22.024999999999388,
+        "tip": "Despacio · El huésped duerme.",
+        "msg": "Abre · Pestillo del segundo",
+        "ttl": 1.2416666666666667,
+        "done": false,
+        "camera": 5,
+        "sky": "#8c826a",
+        "ground": "#563c39",
+        "strike": 0.3033333333333333,
+        "score": "Segundo · Medicina",
+        "art": "medicine",
+        "water": 0,
+        "free": false,
+        "pace": 0.69,
+        "rise": 0,
+        "front": false,
+        "origin": {
+          "u": 0.592571428571427,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "abre",
+        "lastLabel": "abre"
+      },
+      "house": {
+        "windowIndex": 1,
+        "firstKey": false,
+        "secondKey": true,
+        "roofKey": false,
+        "usedFirst": true,
+        "usedSecond": false,
+        "lowerLatch": false,
+        "upperLatch": true,
+        "stairs": 0,
+        "wake": 0,
+        "zip": 0,
+        "lined": false,
+        "health": 0,
+        "clean": false,
+        "callNear": -1,
+        "open": [
+          true,
+          false,
+          false
+        ],
+        "potY": 5.1,
+        "potPhase": 0.07500000000000462,
+        "underAwning": false,
+        "wind": 0,
+        "windPhase": 0.5250000000000048
+      },
+      "prompt": "Despacio · El huésped duerme.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Toma la medicina · Acción.",
+          "language": "es-ES",
+          "at": 1489.300000000745
+        },
+        {
+          "text": "sube",
+          "language": "es-ES",
+          "at": 6069.800000000745
+        },
+        {
+          "text": "cerrado",
+          "language": "es-ES",
+          "at": 14492.900000000373
+        },
+        {
+          "text": "fuera",
+          "language": "es-ES",
+          "at": 18214.099999999627
+        },
+        {
+          "text": "Lleva la medicina. Mira dentro y fuera.",
+          "language": "es-ES",
+          "at": 19766.900000000373
+        },
+        {
+          "text": "sube",
+          "language": "es-ES",
+          "at": 22435
+        },
+        {
+          "text": "¡Aquí! Lejos",
+          "language": "es-ES",
+          "at": 24199.900000000373
+        },
+        {
+          "text": "fuera",
+          "language": "es-ES",
+          "at": 26450.900000000373
+        },
+        {
+          "text": "sin regreso",
+          "language": "es-ES",
+          "at": 30487.800000000745
+        },
+        {
+          "text": "despierto",
+          "language": "es-ES",
+          "at": 33900.40000000037
+        }
+      ],
+      "tones": [
+        {
+          "value": 454.99999999999994,
+          "time": 0.35590702947845804,
+          "at": 1668.9000000003725
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 1.357267573696145,
+          "at": 2664.4000000003725
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 5.475907029478458,
+          "at": 6782.300000000745
+        },
+        {
+          "value": 168,
+          "time": 10.476904761904763,
+          "at": 11800.400000000373
+        },
+        {
+          "value": 114.8,
+          "time": 10.476904761904763,
+          "at": 11800.599999999627
+        },
+        {
+          "value": 137.2,
+          "time": 10.476904761904763,
+          "at": 11800.599999999627
+        },
+        {
+          "value": 854,
+          "time": 13.155907029478458,
+          "at": 14487.199999999255
+        },
+        {
+          "value": 546,
+          "time": 14.38656462585034,
+          "at": 15717.099999999627
+        },
+        {
+          "value": 1204,
+          "time": 14.38656462585034,
+          "at": 15717.199999999255
+        },
+        {
+          "value": 546,
+          "time": 14.406882086167801,
+          "at": 15737.699999999255
+        },
+        {
+          "value": 168,
+          "time": 15.126700680272108,
+          "at": 16458.599999999627
+        },
+        {
+          "value": 728,
+          "time": 15.457585034013606,
+          "at": 16784.400000000373
+        },
+        {
+          "value": 728,
+          "time": 15.457585034013606,
+          "at": 16784.599999999627
+        },
+        {
+          "value": 854,
+          "time": 17.50674603174603,
+          "at": 18833.599999999627
+        },
+        {
+          "value": 854,
+          "time": 17.515453514739228,
+          "at": 18850
+        },
+        {
+          "value": 854,
+          "time": 18.415226757369613,
+          "at": 19749.900000000373
+        },
+        {
+          "value": 854,
+          "time": 18.455861678004535,
+          "at": 19783.5
+        },
+        {
+          "value": 854,
+          "time": 19.106020408163264,
+          "at": 20433.199999999255
+        },
+        {
+          "value": 854,
+          "time": 22.867653061224487,
+          "at": 24199.800000000745
+        },
+        {
+          "value": 366.79999999999995,
+          "time": 22.867653061224487,
+          "at": 24199.900000000373
+        },
+        {
+          "value": 854,
+          "time": 25.7062925170068,
+          "at": 27033.400000000373
+        },
+        {
+          "value": 854,
+          "time": 27.186564625850338,
+          "at": 28516.300000000745
+        },
+        {
+          "value": 168,
+          "time": 27.70611111111111,
+          "at": 29032.900000000373
+        },
+        {
+          "value": 854,
+          "time": 28.45785714285714,
+          "at": 29782.900000000373
+        },
+        {
+          "value": 854,
+          "time": 31.055589569160997,
+          "at": 32382.900000000373
+        },
+        {
+          "value": 168,
+          "time": 31.816043083900226,
+          "at": 33149.40000000037
+        },
+        {
+          "value": 546,
+          "time": 32.756451247165536,
+          "at": 34082.699999999255
+        },
+        {
+          "value": 1204,
+          "time": 32.756451247165536,
+          "at": 34082.699999999255
+        },
+        {
+          "value": 546,
+          "time": 32.76515873015873,
+          "at": 34099.40000000037
+        },
+        {
+          "value": 728,
+          "time": 33.80715419501134,
+          "at": 35132.699999999255
+        },
+        {
+          "value": 728,
+          "time": 33.80715419501134,
+          "at": 35132.699999999255
+        },
+        {
+          "value": 168,
+          "time": 35.1074716553288,
+          "at": 36432.90000000037
+        }
+      ],
+      "buffers": []
+    },
+    "second-key-turn-seals-previous-shortcut": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 0,
+      "game": {
+        "engaged": true,
+        "ghost": 0,
+        "echoes": [],
+        "level": 25,
+        "city": false,
+        "trellis": false,
+        "sag": 0,
+        "tombs": false,
+        "abyss": false,
+        "mounts": false,
+        "prison": false,
+        "promise": false,
+        "pulses": 0,
+        "garden": false,
+        "loop": 0,
+        "letters": "",
+        "roofs": true,
+        "trial": false,
+        "inn": false,
+        "cavern": false,
+        "palace": false,
+        "stopper": false,
+        "maul": false,
+        "counter": 0,
+        "rails": [
+          0,
+          0
+        ],
+        "winch": 0,
+        "shock": 0,
+        "arbor": false,
+        "brace": false,
+        "fracture": {},
+        "burden": false,
+        "released": 0,
+        "peak": false,
+        "roots": false,
+        "hill": false,
+        "stroll": false,
+        "cart": 0,
+        "pair": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.008333333333333333,
+        "settled": null,
+        "work": false,
+        "travel": 0,
+        "depart": 0,
+        "fromY": 0,
+        "halt": 0,
+        "dug": false,
+        "bath": false,
+        "water": 0,
+        "dive": 0,
+        "stroke": 0,
+        "highExit": false,
+        "raftY": 0,
+        "forge": false,
+        "belt": 0,
+        "jam": false,
+        "valves": 0,
+        "frozen": false,
+        "twins": false,
+        "red": false,
+        "steady": false,
+        "wallTime": 0,
+        "vehicle": "",
+        "dust": false,
+        "clean": 0,
+        "drained": false,
+        "body": 1,
+        "wind": 0,
+        "court": false,
+        "locks": 0,
+        "helmet": false,
+        "returnLift": 0,
+        "bow": 0,
+        "freed": false,
+        "climb": false,
+        "boost": 0,
+        "boat": 0,
+        "wall": 0,
+        "aid": false,
+        "paint": [],
+        "lift": false,
+        "x": 2,
+        "y": 0,
+        "vx": 0,
+        "v": 0,
+        "n": 0,
+        "phase": 0,
+        "clock": 0.008333333333333333,
+        "room": 0,
+        "index": 0,
+        "dir": 1,
+        "ground": true,
+        "buffer": 0,
+        "coyote": 0.1,
+        "jumps": 0,
+        "coins": 0,
+        "pickedCoins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "delay": 0,
+        "fx": 0,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "pushed": 0,
+        "charge": 0,
+        "chaser": -1,
+        "mirror": 0,
+        "lit": false,
+        "hatch": false,
+        "light": 0,
+        "throwX": 0,
+        "throwY": 0,
+        "projectile": "",
+        "safe": [
+          2,
+          0
+        ],
+        "checkpoint": [
+          2,
+          0
+        ],
+        "fall": 0,
+        "awning": false,
+        "race": 0,
+        "echo": 0,
+        "ladder": 0,
+        "stun": 0,
+        "hold": 0,
+        "stars": 0,
+        "awarded": 0,
+        "spent": 0,
+        "origin": {
+          "u": 0.16666666666666666,
+          "v": 0.7306854838709678
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "curar"
+      },
+      "state": {
+        "x": 5.7,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 33.0833333333321,
+        "a": 0.008333333333333333,
+        "room": 5,
+        "dir": 1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 2,
+        "inv": -23.416666666665975,
+        "tip": "Balcón tercero. Abre hacia las cuerdas.",
+        "msg": "Sin regreso · Atajo segundo cerrado",
+        "ttl": 1.2416666666666667,
+        "done": false,
+        "camera": 5,
+        "sky": "#8c826a",
+        "ground": "#563c39",
+        "strike": 0.3033333333333333,
+        "score": "Tercero · balcón · Medicina",
+        "art": "medicine",
+        "water": 0,
+        "free": false,
+        "pace": 0.69,
+        "rise": 0,
+        "front": false,
+        "origin": {
+          "u": 0.5666666666666667,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "dentro",
+        "lastLabel": "dentro"
+      },
+      "house": {
+        "windowIndex": 1,
+        "firstKey": false,
+        "secondKey": false,
+        "roofKey": false,
+        "usedFirst": true,
+        "usedSecond": true,
+        "lowerLatch": false,
+        "upperLatch": false,
+        "stairs": 0,
+        "wake": 0,
+        "zip": 0,
+        "lined": false,
+        "health": 0,
+        "clean": false,
+        "callNear": 0,
+        "open": [
+          false,
+          false,
+          true
+        ],
+        "potY": 5.1,
+        "potPhase": 0.008333333333333333,
+        "underAwning": false,
+        "wind": 0,
+        "windPhase": 0.008333333333333333
+      },
+      "prompt": "Balcón tercero. Abre hacia las cuerdas.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Toma la medicina · Acción.",
+          "language": "es-ES",
+          "at": 1489.300000000745
+        },
+        {
+          "text": "sube",
+          "language": "es-ES",
+          "at": 6069.800000000745
+        },
+        {
+          "text": "cerrado",
+          "language": "es-ES",
+          "at": 14492.900000000373
+        },
+        {
+          "text": "fuera",
+          "language": "es-ES",
+          "at": 18214.099999999627
+        },
+        {
+          "text": "Lleva la medicina. Mira dentro y fuera.",
+          "language": "es-ES",
+          "at": 19766.900000000373
+        },
+        {
+          "text": "sube",
+          "language": "es-ES",
+          "at": 22435
+        },
+        {
+          "text": "¡Aquí! Lejos",
+          "language": "es-ES",
+          "at": 24199.900000000373
+        },
+        {
+          "text": "fuera",
+          "language": "es-ES",
+          "at": 26450.900000000373
+        },
+        {
+          "text": "sin regreso",
+          "language": "es-ES",
+          "at": 30487.800000000745
+        },
+        {
+          "text": "despierto",
+          "language": "es-ES",
+          "at": 33900.40000000037
+        },
+        {
+          "text": "¡Aquí! Lejos",
+          "language": "es-ES",
+          "at": 37733.199999999255
+        }
+      ],
+      "tones": [
+        {
+          "value": 454.99999999999994,
+          "time": 0.35590702947845804,
+          "at": 1668.9000000003725
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 1.357267573696145,
+          "at": 2664.4000000003725
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 5.475907029478458,
+          "at": 6782.300000000745
+        },
+        {
+          "value": 168,
+          "time": 10.476904761904763,
+          "at": 11800.400000000373
+        },
+        {
+          "value": 114.8,
+          "time": 10.476904761904763,
+          "at": 11800.599999999627
+        },
+        {
+          "value": 137.2,
+          "time": 10.476904761904763,
+          "at": 11800.599999999627
+        },
+        {
+          "value": 854,
+          "time": 13.155907029478458,
+          "at": 14487.199999999255
+        },
+        {
+          "value": 546,
+          "time": 14.38656462585034,
+          "at": 15717.099999999627
+        },
+        {
+          "value": 1204,
+          "time": 14.38656462585034,
+          "at": 15717.199999999255
+        },
+        {
+          "value": 546,
+          "time": 14.406882086167801,
+          "at": 15737.699999999255
+        },
+        {
+          "value": 168,
+          "time": 15.126700680272108,
+          "at": 16458.599999999627
+        },
+        {
+          "value": 728,
+          "time": 15.457585034013606,
+          "at": 16784.400000000373
+        },
+        {
+          "value": 728,
+          "time": 15.457585034013606,
+          "at": 16784.599999999627
+        },
+        {
+          "value": 854,
+          "time": 17.50674603174603,
+          "at": 18833.599999999627
+        },
+        {
+          "value": 854,
+          "time": 17.515453514739228,
+          "at": 18850
+        },
+        {
+          "value": 854,
+          "time": 18.415226757369613,
+          "at": 19749.900000000373
+        },
+        {
+          "value": 854,
+          "time": 18.455861678004535,
+          "at": 19783.5
+        },
+        {
+          "value": 854,
+          "time": 19.106020408163264,
+          "at": 20433.199999999255
+        },
+        {
+          "value": 854,
+          "time": 22.867653061224487,
+          "at": 24199.800000000745
+        },
+        {
+          "value": 366.79999999999995,
+          "time": 22.867653061224487,
+          "at": 24199.900000000373
+        },
+        {
+          "value": 854,
+          "time": 25.7062925170068,
+          "at": 27033.400000000373
+        },
+        {
+          "value": 854,
+          "time": 27.186564625850338,
+          "at": 28516.300000000745
+        },
+        {
+          "value": 168,
+          "time": 27.70611111111111,
+          "at": 29032.900000000373
+        },
+        {
+          "value": 854,
+          "time": 28.45785714285714,
+          "at": 29782.900000000373
+        },
+        {
+          "value": 854,
+          "time": 31.055589569160997,
+          "at": 32382.900000000373
+        },
+        {
+          "value": 168,
+          "time": 31.816043083900226,
+          "at": 33149.40000000037
+        },
+        {
+          "value": 546,
+          "time": 32.756451247165536,
+          "at": 34082.699999999255
+        },
+        {
+          "value": 1204,
+          "time": 32.756451247165536,
+          "at": 34082.699999999255
+        },
+        {
+          "value": 546,
+          "time": 32.76515873015873,
+          "at": 34099.40000000037
+        },
+        {
+          "value": 728,
+          "time": 33.80715419501134,
+          "at": 35132.699999999255
+        },
+        {
+          "value": 728,
+          "time": 33.80715419501134,
+          "at": 35132.699999999255
+        },
+        {
+          "value": 168,
+          "time": 35.1074716553288,
+          "at": 36432.90000000037
+        },
+        {
+          "value": 168,
+          "time": 35.2177664399093,
+          "at": 36549.5
+        },
+        {
+          "value": 168,
+          "time": 36.40778911564626,
+          "at": 37732.699999999255
+        },
+        {
+          "value": 854,
+          "time": 36.40778911564626,
+          "at": 37732.699999999255
+        },
+        {
+          "value": 366.79999999999995,
+          "time": 36.40778911564626,
+          "at": 37732.90000000037
+        }
+      ],
+      "buffers": []
+    },
+    "last-frame": {
+      "active": true,
+      "inChallenge": true,
+      "measure": 0,
+      "game": {
+        "engaged": true,
+        "ghost": 0,
+        "echoes": [],
+        "level": 25,
+        "city": false,
+        "trellis": false,
+        "sag": 0,
+        "tombs": false,
+        "abyss": false,
+        "mounts": false,
+        "prison": false,
+        "promise": false,
+        "pulses": 0,
+        "garden": false,
+        "loop": 0,
+        "letters": "",
+        "roofs": true,
+        "trial": false,
+        "inn": false,
+        "cavern": false,
+        "palace": false,
+        "stopper": false,
+        "maul": false,
+        "counter": 0,
+        "rails": [
+          0,
+          0
+        ],
+        "winch": 0,
+        "shock": 0,
+        "arbor": false,
+        "brace": false,
+        "fracture": {},
+        "burden": false,
+        "released": 0,
+        "peak": false,
+        "roots": false,
+        "hill": false,
+        "stroll": false,
+        "cart": 0,
+        "pair": 0,
+        "stats": {
+          "lives": 3,
+          "shield": 0,
+          "revive": 0,
+          "hints": 1,
+          "enemySlow": 1,
+          "coinBonus": 1
+        },
+        "edge": false,
+        "royal": false,
+        "trailStep": 0,
+        "extraCoins": 0,
+        "lives": 3,
+        "hints": 1,
+        "shield": 0,
+        "revive": 0,
+        "trace": 0,
+        "saveFx": 0,
+        "saveType": "",
+        "enemyTime": 0.008333333333333333,
+        "settled": null,
+        "work": false,
+        "travel": 0,
+        "depart": 0,
+        "fromY": 0,
+        "halt": 0,
+        "dug": false,
+        "bath": false,
+        "water": 0,
+        "dive": 0,
+        "stroke": 0,
+        "highExit": false,
+        "raftY": 0,
+        "forge": false,
+        "belt": 0,
+        "jam": false,
+        "valves": 0,
+        "frozen": false,
+        "twins": false,
+        "red": false,
+        "steady": false,
+        "wallTime": 0,
+        "vehicle": "",
+        "dust": false,
+        "clean": 0,
+        "drained": false,
+        "body": 1,
+        "wind": 0,
+        "court": false,
+        "locks": 0,
+        "helmet": false,
+        "returnLift": 0,
+        "bow": 0,
+        "freed": false,
+        "climb": false,
+        "boost": 0,
+        "boat": 0,
+        "wall": 0,
+        "aid": false,
+        "paint": [],
+        "lift": false,
+        "x": 2,
+        "y": 0,
+        "vx": 0,
+        "v": 0,
+        "n": 0,
+        "phase": 0,
+        "clock": 0.008333333333333333,
+        "room": 0,
+        "index": 0,
+        "dir": 1,
+        "ground": true,
+        "buffer": 0,
+        "coyote": 0.1,
+        "jumps": 0,
+        "coins": 0,
+        "pickedCoins": 0,
+        "shards": 0,
+        "deaths": 0,
+        "done": false,
+        "carry": "",
+        "delay": 0,
+        "fx": 0,
+        "notice": "",
+        "note": 0,
+        "reported": [
+          null
+        ],
+        "pushed": 0,
+        "charge": 0,
+        "chaser": -1,
+        "mirror": 0,
+        "lit": false,
+        "hatch": false,
+        "light": 0,
+        "throwX": 0,
+        "throwY": 0,
+        "projectile": "",
+        "safe": [
+          2,
+          0
+        ],
+        "checkpoint": [
+          2,
+          0
+        ],
+        "fall": 0,
+        "awning": false,
+        "race": 0,
+        "echo": 0,
+        "ladder": 0,
+        "stun": 0,
+        "hold": 0,
+        "stars": 0,
+        "awarded": 0,
+        "spent": 0,
+        "origin": {
+          "u": 0.16666666666666666,
+          "v": 0.7306854838709678
+        },
+        "seals": 0,
+        "observing": false,
+        "previousTarget": "curar"
+      },
+      "state": {
+        "x": 1.35,
+        "y": 0,
+        "v": 0,
+        "vx": 0,
+        "t": 52.974999999997635,
+        "a": 18.14999999999961,
+        "room": 2,
+        "dir": -1,
+        "scale": 1,
+        "action": false,
+        "tap": false,
+        "held": false,
+        "axis": 0,
+        "coins": 2,
+        "inv": -43.30833333333151,
+        "tip": "Rápido · Agarra la cuerda.",
+        "msg": "Dentro · Cuerdas del tercero",
+        "ttl": -16.89999999999968,
+        "done": false,
+        "camera": 5,
+        "sky": "#8c826a",
+        "ground": "#563c39",
+        "strike": -17.83833333333296,
+        "score": "Tercero · Medicina",
+        "art": "medicine",
+        "water": 0,
+        "free": false,
+        "pace": 0.69,
+        "rise": 0,
+        "front": false,
+        "origin": {
+          "u": 0.15238095238095234,
+          "v": 0.6571276054905948
+        },
+        "nearLabel": "rápido",
+        "lastLabel": "rápido"
+      },
+      "house": {
+        "windowIndex": 1,
+        "firstKey": false,
+        "secondKey": false,
+        "roofKey": false,
+        "usedFirst": true,
+        "usedSecond": true,
+        "lowerLatch": false,
+        "upperLatch": false,
+        "stairs": 0,
+        "wake": 0,
+        "zip": 0,
+        "lined": false,
+        "health": 0,
+        "clean": false,
+        "callNear": 0,
+        "open": [
+          true,
+          false,
+          false
+        ],
+        "potY": 5.1,
+        "potPhase": 1.1499999999996113,
+        "underAwning": false,
+        "wind": 0,
+        "windPhase": 2.949999999999612
+      },
+      "prompt": "Rápido · Agarra la cuerda.",
+      "overlay": "",
+      "audioState": "running",
+      "mute": false,
+      "effects": null,
+      "speech": [
+        {
+          "text": "Toma la medicina · Acción.",
+          "language": "es-ES",
+          "at": 1489.300000000745
+        },
+        {
+          "text": "sube",
+          "language": "es-ES",
+          "at": 6069.800000000745
+        },
+        {
+          "text": "cerrado",
+          "language": "es-ES",
+          "at": 14492.900000000373
+        },
+        {
+          "text": "fuera",
+          "language": "es-ES",
+          "at": 18214.099999999627
+        },
+        {
+          "text": "Lleva la medicina. Mira dentro y fuera.",
+          "language": "es-ES",
+          "at": 19766.900000000373
+        },
+        {
+          "text": "sube",
+          "language": "es-ES",
+          "at": 22435
+        },
+        {
+          "text": "¡Aquí! Lejos",
+          "language": "es-ES",
+          "at": 24199.900000000373
+        },
+        {
+          "text": "fuera",
+          "language": "es-ES",
+          "at": 26450.900000000373
+        },
+        {
+          "text": "sin regreso",
+          "language": "es-ES",
+          "at": 30487.800000000745
+        },
+        {
+          "text": "despierto",
+          "language": "es-ES",
+          "at": 33900.40000000037
+        },
+        {
+          "text": "¡Aquí! Lejos",
+          "language": "es-ES",
+          "at": 37733.199999999255
+        },
+        {
+          "text": "fuera",
+          "language": "es-ES",
+          "at": 38850.09999999963
+        },
+        {
+          "text": "¡Aquí! Lejos",
+          "language": "es-ES",
+          "at": 39383.59999999963
+        }
+      ],
+      "tones": [
+        {
+          "value": 454.99999999999994,
+          "time": 0.35590702947845804,
+          "at": 1668.9000000003725
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 1.357267573696145,
+          "at": 2664.4000000003725
+        },
+        {
+          "value": 454.99999999999994,
+          "time": 5.475907029478458,
+          "at": 6782.300000000745
+        },
+        {
+          "value": 168,
+          "time": 10.476904761904763,
+          "at": 11800.400000000373
+        },
+        {
+          "value": 114.8,
+          "time": 10.476904761904763,
+          "at": 11800.599999999627
+        },
+        {
+          "value": 137.2,
+          "time": 10.476904761904763,
+          "at": 11800.599999999627
+        },
+        {
+          "value": 854,
+          "time": 13.155907029478458,
+          "at": 14487.199999999255
+        },
+        {
+          "value": 546,
+          "time": 14.38656462585034,
+          "at": 15717.099999999627
+        },
+        {
+          "value": 1204,
+          "time": 14.38656462585034,
+          "at": 15717.199999999255
+        },
+        {
+          "value": 546,
+          "time": 14.406882086167801,
+          "at": 15737.699999999255
+        },
+        {
+          "value": 168,
+          "time": 15.126700680272108,
+          "at": 16458.599999999627
+        },
+        {
+          "value": 728,
+          "time": 15.457585034013606,
+          "at": 16784.400000000373
+        },
+        {
+          "value": 728,
+          "time": 15.457585034013606,
+          "at": 16784.599999999627
+        },
+        {
+          "value": 854,
+          "time": 17.50674603174603,
+          "at": 18833.599999999627
+        },
+        {
+          "value": 854,
+          "time": 17.515453514739228,
+          "at": 18850
+        },
+        {
+          "value": 854,
+          "time": 18.415226757369613,
+          "at": 19749.900000000373
+        },
+        {
+          "value": 854,
+          "time": 18.455861678004535,
+          "at": 19783.5
+        },
+        {
+          "value": 854,
+          "time": 19.106020408163264,
+          "at": 20433.199999999255
+        },
+        {
+          "value": 854,
+          "time": 22.867653061224487,
+          "at": 24199.800000000745
+        },
+        {
+          "value": 366.79999999999995,
+          "time": 22.867653061224487,
+          "at": 24199.900000000373
+        },
+        {
+          "value": 854,
+          "time": 25.7062925170068,
+          "at": 27033.400000000373
+        },
+        {
+          "value": 854,
+          "time": 27.186564625850338,
+          "at": 28516.300000000745
+        },
+        {
+          "value": 168,
+          "time": 27.70611111111111,
+          "at": 29032.900000000373
+        },
+        {
+          "value": 854,
+          "time": 28.45785714285714,
+          "at": 29782.900000000373
+        },
+        {
+          "value": 854,
+          "time": 31.055589569160997,
+          "at": 32382.900000000373
+        },
+        {
+          "value": 168,
+          "time": 31.816043083900226,
+          "at": 33149.40000000037
+        },
+        {
+          "value": 546,
+          "time": 32.756451247165536,
+          "at": 34082.699999999255
+        },
+        {
+          "value": 1204,
+          "time": 32.756451247165536,
+          "at": 34082.699999999255
+        },
+        {
+          "value": 546,
+          "time": 32.76515873015873,
+          "at": 34099.40000000037
+        },
+        {
+          "value": 728,
+          "time": 33.80715419501134,
+          "at": 35132.699999999255
+        },
+        {
+          "value": 728,
+          "time": 33.80715419501134,
+          "at": 35132.699999999255
+        },
+        {
+          "value": 168,
+          "time": 35.1074716553288,
+          "at": 36432.90000000037
+        },
+        {
+          "value": 168,
+          "time": 35.2177664399093,
+          "at": 36549.5
+        },
+        {
+          "value": 168,
+          "time": 36.40778911564626,
+          "at": 37732.699999999255
+        },
+        {
+          "value": 854,
+          "time": 36.40778911564626,
+          "at": 37732.699999999255
+        },
+        {
+          "value": 366.79999999999995,
+          "time": 36.40778911564626,
+          "at": 37732.90000000037
+        },
+        {
+          "value": 854,
+          "time": 38.05640589569161,
+          "at": 39383.300000000745
+        },
+        {
+          "value": 854,
+          "time": 38.05640589569161,
+          "at": 39383.40000000037
+        },
+        {
+          "value": 366.79999999999995,
+          "time": 38.05640589569161,
+          "at": 39383.5
+        }
+      ],
+      "buffers": []
+    }
+  },
+  "errors": []
+}

@@ -1,0 +1,11 @@
+{
+  "name": "palabra-road-game",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "strings": "node build.mjs",
+    "check:strings": "node build.mjs --check-strings",
+    "test": "npm --prefix camino test"
+  }
+}

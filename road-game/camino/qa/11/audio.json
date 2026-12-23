@@ -1,0 +1,194 @@
+[
+  {
+    "target": "televisión",
+    "text": "Sube a la antena de televisión",
+    "lang": "es-ES",
+    "request": 1797561505742,
+    "start": 1797561505825,
+    "end": 1797561508253
+  },
+  {
+    "target": "lunes",
+    "text": "Toma la hoja del lunes",
+    "lang": "es-ES",
+    "request": 1797561508648,
+    "start": 1797561508731,
+    "end": 1797561510621
+  },
+  {
+    "target": "tres",
+    "text": "Rompe tres ladrillos. Salta debajo",
+    "lang": "es-ES",
+    "request": 1797561511012,
+    "start": 1797561511114,
+    "end": 1797561514439
+  },
+  {
+    "target": "jueves",
+    "text": "Elige jueves",
+    "lang": "es-ES",
+    "request": 1797561514835,
+    "start": 1797561514907,
+    "end": 1797561516413
+  },
+  {
+    "target": "profesor",
+    "text": "Busca la tiza del profesor",
+    "lang": "es-ES",
+    "request": 1797561516812,
+    "start": 1797561516909,
+    "end": 1797561519219
+  },
+  {
+    "target": "hace calor",
+    "text": "Hace calor. Abre la ventana",
+    "lang": "es-ES",
+    "request": 1797561519647,
+    "start": 1797561519754,
+    "end": 1797561522469
+  },
+  {
+    "target": "seis",
+    "text": "Salta bajo el seis",
+    "lang": "es-ES",
+    "request": 1797561522867,
+    "start": 1797561522924,
+    "end": 1797561524762
+  },
+  {
+    "target": "enero",
+    "text": "Elige enero",
+    "lang": "es-ES",
+    "request": 1797561525162,
+    "start": 1797561525241,
+    "end": 1797561526425
+  },
+  {
+    "target": "radio",
+    "text": "Sintoniza la radio al oír la señal",
+    "lang": "es-ES",
+    "request": 1797561526872,
+    "start": 1797561526949,
+    "end": 1797561529792
+  },
+  {
+    "target": "cine",
+    "text": "Toma la película de cine",
+    "lang": "es-ES",
+    "request": 1797561530219,
+    "start": 1797561530315,
+    "end": 1797561532365
+  },
+  {
+    "target": "universidad",
+    "text": "Frena el rastrillo de la universidad",
+    "lang": "es-ES",
+    "request": 1797561532761,
+    "start": 1797561532805,
+    "end": 1797561535633
+  },
+  {
+    "target": "trece",
+    "text": "Abre el cajón trece",
+    "lang": "es-ES",
+    "request": 1797561536044,
+    "start": 1797561536094,
+    "end": 1797561537873
+  },
+  {
+    "target": "abril",
+    "text": "Riega los brotes de abril",
+    "lang": "es-ES",
+    "request": 1797561538278,
+    "start": 1797561538338,
+    "end": 1797561540457
+  },
+  {
+    "target": "policía",
+    "text": "Espera a la policía",
+    "lang": "es-ES",
+    "request": 1797561540882,
+    "start": 1797561540932,
+    "end": 1797561542612
+  },
+  {
+    "target": "caliente",
+    "text": "Toma la olla caliente",
+    "lang": "es-ES",
+    "request": 1797561543025,
+    "start": 1797561543079,
+    "end": 1797561544885
+  },
+  {
+    "target": "limpio",
+    "text": "Deja el eje limpio. Toma agua",
+    "lang": "es-ES",
+    "request": 1797561545286,
+    "start": 1797561545340,
+    "end": 1797561548102
+  },
+  {
+    "target": "dieciséis",
+    "text": "Salta bajo el dieciséis",
+    "lang": "es-ES",
+    "request": 1797561548538,
+    "start": 1797561548607,
+    "end": 1797561550787
+  },
+  {
+    "target": "noviembre",
+    "text": "Busca noviembre",
+    "lang": "es-ES",
+    "request": 1797561551187,
+    "start": 1797561551245,
+    "end": 1797561552721
+  },
+  {
+    "target": "cerebro",
+    "text": "Usa el cerebro. Primero azul",
+    "lang": "es-ES",
+    "request": 1797561553123,
+    "start": 1797561553172,
+    "end": 1797561555964
+  },
+  {
+    "target": "otoño",
+    "text": "Recoge la hoja de otoño",
+    "lang": "es-ES",
+    "request": 1797561556360,
+    "start": 1797561556447,
+    "end": 1797561558476
+  },
+  {
+    "target": "qué",
+    "text": "¿Qué suena? Toca la campana",
+    "lang": "es-ES",
+    "request": 1797561558882,
+    "start": 1797561558935,
+    "end": 1797561561540
+  },
+  {
+    "target": "mamá",
+    "text": "Toma la cesta de mamá",
+    "lang": "es-ES",
+    "request": 1797561561945,
+    "start": 1797561562003,
+    "end": 1797561563819
+  },
+  {
+    "target": "está",
+    "text": "¿Dónde está el rastrillo? Sube",
+    "lang": "es-ES",
+    "request": 1797561564210,
+    "start": 1797561564251,
+    "end": 1797561567019
+  },
+  {
+    "target": "mira",
+    "text": "Mira arriba. Toma la corona",
+    "lang": "es-ES",
+    "request": 1797561567416,
+    "start": 1797561567470,
+    "end": 1797561569909
+  }
+]

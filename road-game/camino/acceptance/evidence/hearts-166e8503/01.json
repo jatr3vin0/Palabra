@@ -1,0 +1,103 @@
+{
+  "game": 1,
+  "build": "166e8503a9febf2bb828219456a089b12fcb5428a313a99e460afcf641b995e5",
+  "errors": [],
+  "damage": {
+    "before": {
+      "lives": 3,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 2,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1,
+      "done": false,
+      "scene": {
+        "time": 6.31666666666677,
+        "x": 0,
+        "y": 0,
+        "z": 0,
+        "tip": "Salta sobre la tortuga y rebota hasta el tejado.",
+        "flash": "Tortuga · Salta encima"
+      }
+    },
+    "actions": 758
+  },
+  "recovery": {
+    "before": {
+      "lives": 2,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1
+    },
+    "after": {
+      "lives": 2,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1,
+      "done": false,
+      "scene": {
+        "time": 6.51666666666678,
+        "x": 0,
+        "y": 0,
+        "z": 0.9199999999999999,
+        "tip": "Mantén Gira para romper las cajas.",
+        "flash": "Tortuga · Salta encima"
+      }
+    },
+    "actions": 24
+  },
+  "armor": {
+    "before": {
+      "lives": 7,
+      "shield": 1,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 7,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0,
+      "done": false,
+      "scene": {
+        "time": 6.31666666666677,
+        "x": -2.45,
+        "y": 0,
+        "z": 29.056666666666995,
+        "tip": "Salta sobre la tortuga y rebota hasta el tejado.",
+        "flash": "Escudo"
+      }
+    },
+    "actions": 758
+  },
+  "gameOver": {
+    "before": {
+      "lives": 1,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 0
+    },
+    "after": {
+      "lives": 0,
+      "shield": 0,
+      "revive": 0,
+      "deaths": 1,
+      "done": true,
+      "scene": {
+        "time": 6.31666666666677,
+        "x": -2.45,
+        "y": 0,
+        "z": 29.056666666666995,
+        "tip": "Salta sobre la tortuga y rebota hasta el tejado.",
+        "flash": ""
+      }
+    },
+    "actions": 758
+  },
+  "restart": true,
+  "passed": true
+}

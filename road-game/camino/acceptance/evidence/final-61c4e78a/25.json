@@ -1,0 +1,318 @@
+{
+  "build": "61c4e78a05fa5c899d5b99c7a801a445558377ae11858f0f748011fb2533bd0a",
+  "demoHash": "f7112d60ce67078b4b46b678d3abaced2b74dc710fb487a2444d617f8988102e",
+  "game": 25,
+  "renderer": "Canvas fallback",
+  "touch": {
+    "passed": true,
+    "start": {
+      "active": true,
+      "bonus": false,
+      "n": 0,
+      "x": 4,
+      "y": 9,
+      "v": 0,
+      "t": 0.30833333333333346,
+      "dir": 1,
+      "task": "el médico"
+    },
+    "movement": {
+      "active": true,
+      "bonus": false,
+      "n": 0,
+      "x": 4.290694444444445,
+      "y": 9,
+      "v": 0,
+      "t": 0.6333333333333335,
+      "dir": 1,
+      "task": "el médico"
+    },
+    "paused": "EL CAMINO　 /　 LA HUIDA\nPaused · Pausa\n★ 0/5 · +6 monedas por misión · 3 = escudo · 5 = +20\nPalabras +10 · 0 pts · 0/25\nSeguir · el médico\n\nMantén un lado para moverte y toca para saltar. Usa Acción para interactuar o bajar.\n\nBeginner\nOriginal pace\nHow to play\n\nMantén el lado izquierdo o derecho para moverte. Toca para saltar, incluso con otro dedo. Usa Acción para interactuar.\n\nLa escalinata\n\nSin casco\nCasco 1\nCasco 2\nCasco 3\nCasco 4\nCasco 5\nCasco 6\nCasco 7\nCasco 8\nPistas 8 · Escudo 5 · Rescates 3 · Monedas ×2\nMapa · De la Sombra a la Feria\nElegir entre los 40 caminos\nVolver al farolResume · Seguir",
+    "armor": {
+      "lives": 7,
+      "hints": 8,
+      "shield": 5,
+      "revive": 3,
+      "enemySlow": 0.7,
+      "coinBonus": 2
+    },
+    "speech": [
+      {
+        "text": "El médico espera. Ve a la clínica",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "El médico espera. Ve a la clínica",
+        "language": "es-ES",
+        "volume": 1
+      }
+    ],
+    "input": [
+      {
+        "type": "pointerdown",
+        "id": 2,
+        "target": "fullMode"
+      },
+      {
+        "type": "pointerup",
+        "id": 2,
+        "target": "fullMode"
+      },
+      {
+        "type": "pointerdown",
+        "id": 3,
+        "target": "start"
+      },
+      {
+        "type": "pointerup",
+        "id": 3,
+        "target": "start"
+      },
+      {
+        "type": "pointerdown",
+        "id": 4,
+        "target": "skipHelp"
+      },
+      {
+        "type": "pointerup",
+        "id": 4,
+        "target": "skipHelp"
+      },
+      {
+        "type": "pointerdown",
+        "id": 5,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 5,
+        "target": ""
+      },
+      {
+        "type": "pointerdown",
+        "id": 6,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 6,
+        "target": ""
+      },
+      {
+        "type": "pointerdown",
+        "id": 7,
+        "target": "jumpKey"
+      },
+      {
+        "type": "pointerup",
+        "id": 7,
+        "target": "jumpKey"
+      },
+      {
+        "type": "pointerdown",
+        "id": 8,
+        "target": ""
+      },
+      {
+        "type": "pointerup",
+        "id": 8,
+        "target": ""
+      }
+    ],
+    "errors": []
+  },
+  "playback": {
+    "passed": true,
+    "terminal": {
+      "done": true,
+      "lives": 12,
+      "words": 25,
+      "total": 25,
+      "coins": 304,
+      "settled": 299,
+      "reportLog": [
+        "685 · sin duda · Acierto",
+        "685 · sin duda · Escuchado",
+        "681 · corto · Acierto",
+        "681 · corto · Escuchado",
+        "677 · quizás · Acierto",
+        "677 · quizás · Escuchado",
+        "673 · opinar · Acierto",
+        "673 · opinar · Escuchado",
+        "669 · difícil · Acierto",
+        "669 · difícil · Escuchado",
+        "665 · honesto · Acierto",
+        "665 · honesto · Escuchado",
+        "661 · cobarde · Acierto",
+        "661 · cobarde · Escuchado",
+        "657 · rico · Acierto",
+        "657 · rico · Escuchado",
+        "617 · amargo · Acierto",
+        "617 · amargo · Escuchado",
+        "653 · la alegría · Acierto",
+        "653 · la alegría · Escuchado",
+        "641 · pronto · Acierto",
+        "641 · pronto · Escuchado",
+        "637 · la talla · Acierto",
+        "637 · la talla · Escuchado",
+        "633 · triste · Acierto",
+        "633 · triste · Escuchado",
+        "613 · cocinar · Acierto",
+        "613 · cocinar · Escuchado",
+        "629 · el precio · Acierto",
+        "629 · el precio · Escuchado",
+        "621 · lindo · Acierto",
+        "621 · lindo · Escuchado",
+        "597 · clima · Acierto",
+        "597 · clima · Escuchado",
+        "593 · la fiebre · Acierto",
+        "593 · la fiebre · Escuchado",
+        "605 · el pescado · Acierto",
+        "605 · el pescado · Escuchado",
+        "649 · planear · Acierto",
+        "649 · planear · Escuchado",
+        "645 · loco · Acierto",
+        "645 · loco · Escuchado",
+        "625 · los zapatos · Acierto",
+        "625 · los zapatos · Escuchado",
+        "609 · bonito · Acierto",
+        "609 · bonito · Escuchado",
+        "601 · la cena · Acierto",
+        "601 · la cena · Escuchado",
+        "589 · el médico · Acierto",
+        "589 · el médico · Escuchado"
+      ],
+      "stageEntered": true,
+      "stageExited": true
+    },
+    "errors": [],
+    "correct": [
+      "sin duda",
+      "corto",
+      "quizás",
+      "opinar",
+      "difícil",
+      "honesto",
+      "cobarde",
+      "rico",
+      "amargo",
+      "la alegría",
+      "pronto",
+      "la talla",
+      "triste",
+      "cocinar",
+      "el precio",
+      "lindo",
+      "clima",
+      "la fiebre",
+      "el pescado",
+      "planear",
+      "loco",
+      "los zapatos",
+      "bonito",
+      "la cena",
+      "el médico"
+    ],
+    "heard": [
+      "sin duda",
+      "corto",
+      "quizás",
+      "opinar",
+      "difícil",
+      "honesto",
+      "cobarde",
+      "rico",
+      "amargo",
+      "la alegría",
+      "pronto",
+      "la talla",
+      "triste",
+      "cocinar",
+      "el precio",
+      "lindo",
+      "clima",
+      "la fiebre",
+      "el pescado",
+      "planear",
+      "loco",
+      "los zapatos",
+      "bonito",
+      "la cena",
+      "el médico"
+    ],
+    "speech": [
+      {
+        "text": "Derecha  · El médico espera. Ve a la clínica",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "¡Orden",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "¡Orden",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "¡Ahora",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Espera · Busca la marca seguro.",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Baja · Toma el pan de la cena · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Baja · Activa el carro loco · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Baja · Agua para la fiebre. Tómala · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Sube · El precio es cinco. Usa el imán · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Ayuda al niño triste · Mantén Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Sube · Comparte la alegría. Toma el pan · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Baja · Visita al mercader rico",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Sube · Es difícil. Busca la llave grande · Acción",
+        "language": "es-ES",
+        "volume": 1
+      },
+      {
+        "text": "Derecha  · Baja · El camino corto pasa por la piedra",
+        "language": "es-ES",
+        "volume": 1
+      }
+    ],
+    "runnerCorrection": "The original snapshot put the number of available coins in the vocabulary total field. The recorded word receipts were checked against the actual course vocabulary separately."
+  }
+}

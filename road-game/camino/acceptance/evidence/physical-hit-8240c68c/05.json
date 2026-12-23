@@ -1,0 +1,25 @@
+{
+  "game": 5,
+  "build": "8240c68c9271b0f5fdc447a5370865c89dcf946d9ceab23bc0574e4ced4bf080",
+  "errors": [],
+  "hit": {
+    "event": {
+      "lives": 2
+    },
+    "before": {
+      "lives": 3,
+      "shield": 0,
+      "deaths": 0,
+      "time": 0.9999999999999989,
+      "tip": "Gira con Acción cuando se abra."
+    },
+    "after": {
+      "lives": 2,
+      "shield": 0,
+      "deaths": 1,
+      "time": 1.0083333333333322,
+      "tip": "Gira con Acción cuando se abra."
+    }
+  },
+  "passed": true
+}

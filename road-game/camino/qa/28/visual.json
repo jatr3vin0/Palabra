@@ -1,0 +1,896 @@
+{
+  "seen": [
+    {
+      "key": "01-0",
+      "word": "la herida",
+      "art": "bandage",
+      "voice": "★ +6 · la herida · 1/24 Recto · Venda para la herida · Acción\nthe wound",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Venda para la herida · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "01-1",
+      "word": "la herida",
+      "art": "injured",
+      "voice": "★ +6 · la herida · 1/24 Recto · Cura al herido · Mantén Acción\nthe wound",
+      "spoken": [
+        [
+          0,
+          "es-ES",
+          "Venda para la herida · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "02-0",
+      "word": "el almuerzo",
+      "art": "meal",
+      "voice": "el almuerzo · 2/24 Recto · Come el almuerzo · Acción",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Come el almuerzo · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "02-1",
+      "word": "el almuerzo",
+      "art": "crate",
+      "voice": "el almuerzo · 2/24 Recto · Rompe la caja",
+      "spoken": [
+        [
+          1,
+          "es-ES",
+          "Come el almuerzo · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "03-0",
+      "word": "la camisa",
+      "art": "shirt",
+      "voice": "la camisa · 3/24 Recto · Ponte la camisa · Acción",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Ponte la camisa · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "03-1",
+      "word": "la camisa",
+      "art": "gust",
+      "voice": "la camisa · 3/24 Recto · Cruza la ráfaga",
+      "spoken": [
+        [
+          2,
+          "es-ES",
+          "Ponte la camisa · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "04-0",
+      "word": "tener sed",
+      "art": "water",
+      "voice": "tener sed · 4/24 Recto · ¿Vuelves a tener sed? Agua · Acción",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "¿Vuelves a tener sed? Agua · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "04-1",
+      "word": "tener sed",
+      "art": "crate",
+      "voice": "tener sed · 4/24 Recto · Rompe la caja",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "¿Vuelves a tener sed? Agua · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "04-2",
+      "word": "tener sed",
+      "art": "stack",
+      "voice": "tener sed · 4/24 ← Izquierda · Rompe la pila",
+      "spoken": [
+        [
+          3,
+          "es-ES",
+          "¿Vuelves a tener sed? Agua · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "05-0",
+      "word": "el sombrero",
+      "art": "hat",
+      "voice": "★ +6 · el sombrero · 5/24 Recto · Ponte el sombrero · Acción",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Ponte el sombrero · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "05-1",
+      "word": "el sombrero",
+      "art": "sunrise",
+      "voice": "★ +6 · el sombrero · 5/24 Recto · Cruza bajo el sol",
+      "spoken": [
+        [
+          4,
+          "es-ES",
+          "Ponte el sombrero · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "06-0",
+      "word": "necio",
+      "art": "maul",
+      "voice": "necio · 6/24 Recto · Huye del necio",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Huye del necio"
+        ]
+      ]
+    },
+    {
+      "key": "06-1",
+      "word": "necio",
+      "art": "sack",
+      "voice": "necio · 6/24 Recto · Salta el saco",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Huye del necio"
+        ]
+      ]
+    },
+    {
+      "key": "06-2",
+      "word": "necio",
+      "art": "arch",
+      "voice": "necio · 6/24 Recto · Entra sin saltar",
+      "spoken": [
+        [
+          5,
+          "es-ES",
+          "Huye del necio"
+        ]
+      ]
+    },
+    {
+      "key": "07-0",
+      "word": "pensar",
+      "art": "book",
+      "voice": "pensar · 7/24 ← Izquierda · Para pensar lee el libro · Acción",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Para pensar lee el libro · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "07-1",
+      "word": "pensar",
+      "art": "dove",
+      "voice": "pensar · 7/24 Recto · Entrega el mensaje a la paloma",
+      "spoken": [
+        [
+          6,
+          "es-ES",
+          "Para pensar lee el libro · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "08-0",
+      "word": "el vino",
+      "art": "grape",
+      "voice": "el vino · 8/24 Recto · Uvas para el vino · Acción",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Uvas para el vino · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "08-1",
+      "word": "el vino",
+      "art": "crate",
+      "voice": "el vino · 8/24 Recto · Aplasta las uvas en la caja",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Uvas para el vino · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "08-2",
+      "word": "el vino",
+      "art": "bottle",
+      "voice": "el vino · 8/24 Recto · Llena la botella · Acción",
+      "spoken": [
+        [
+          7,
+          "es-ES",
+          "Uvas para el vino · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "09-0",
+      "word": "probarse",
+      "art": "boot",
+      "voice": "probarse · 9/24 Recto · Hora de probarse la bota · Acción",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Hora de probarse la bota · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "09-1",
+      "word": "probarse",
+      "art": "thorn",
+      "voice": "probarse · 9/24 Recto · Cruza las espinas",
+      "spoken": [
+        [
+          8,
+          "es-ES",
+          "Hora de probarse la bota · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "10-0",
+      "word": "la fuerza",
+      "art": "crate",
+      "voice": "★ +6 · la fuerza · 10/24 Recto · Usa la fuerza. Empuja · Acción",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Usa la fuerza. Empuja · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "10-1",
+      "word": "la fuerza",
+      "art": "pad",
+      "voice": "★ +6 · la fuerza · 10/24 Recto · Lleva la caja por el centro",
+      "spoken": [
+        [
+          9,
+          "es-ES",
+          "Usa la fuerza. Empuja · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "11-0",
+      "word": "la bendición",
+      "art": "paper",
+      "voice": "la bendición · 11/24 Recto · Toma la bendición · Acción",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Toma la bendición · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "11-1",
+      "word": "la bendición",
+      "art": "stone",
+      "voice": "la bendición · 11/24 Recto · Salta a la piedra",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Toma la bendición · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "11-2",
+      "word": "la bendición",
+      "art": "hospital",
+      "voice": "la bendición · 11/24 Recto · Entrégala en la clínica",
+      "spoken": [
+        [
+          10,
+          "es-ES",
+          "Toma la bendición · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "12-0",
+      "word": "ahorrar",
+      "art": "magnet",
+      "voice": "ahorrar · 12/24 Recto · Para ahorrar usa el imán · Acción",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Para ahorrar usa el imán · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "12-1",
+      "word": "ahorrar",
+      "art": "coin",
+      "voice": "ahorrar · 12/24 Recto · Recoge cinco monedas",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Para ahorrar usa el imán · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "12-2",
+      "word": "ahorrar",
+      "art": "chest",
+      "voice": "ahorrar · 12/24 Recto · Guárdalas en el cofre · Acción",
+      "spoken": [
+        [
+          11,
+          "es-ES",
+          "Para ahorrar usa el imán · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "13-0",
+      "word": "probar",
+      "art": "cheese",
+      "voice": "probar · 13/24 Recto · Vamos a probar el queso · Acción",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Vamos a probar el queso · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "13-1",
+      "word": "probar",
+      "art": "crate",
+      "voice": "probar · 13/24 Recto · Rompe la caja",
+      "spoken": [
+        [
+          12,
+          "es-ES",
+          "Vamos a probar el queso · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "14-0",
+      "word": "el manto",
+      "art": "cloak",
+      "voice": "el manto · 14/24 Recto · Ponte el manto · Acción",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Ponte el manto · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "14-1",
+      "word": "el manto",
+      "art": "gust",
+      "voice": "el manto · 14/24 Recto · Cruza el viento",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Ponte el manto · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "14-2",
+      "word": "el manto",
+      "art": "rock",
+      "voice": "el manto · 14/24 Derecha → · Ve a la roca",
+      "spoken": [
+        [
+          13,
+          "es-ES",
+          "Ponte el manto · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "15-0",
+      "word": "el pasado",
+      "art": "book",
+      "voice": "★ +6 · el pasado · 15/24 Recto · Lee sobre el pasado · Acción",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Lee sobre el pasado · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "15-1",
+      "word": "el pasado",
+      "art": "sunset",
+      "voice": "★ +6 · el pasado · 15/24 Recto · Busca el atardecer",
+      "spoken": [
+        [
+          14,
+          "es-ES",
+          "Lee sobre el pasado · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "16-0",
+      "word": "prometer",
+      "art": "fountain",
+      "voice": "prometer · 16/24 Recto · Vas a prometer ayuda. Agua · Acción",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Vas a prometer ayuda. Agua · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "16-1",
+      "word": "prometer",
+      "art": "injured",
+      "voice": "prometer · 16/24 Recto · Cura al herido · Mantén Acción",
+      "spoken": [
+        [
+          15,
+          "es-ES",
+          "Vas a prometer ayuda. Agua · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "17-0",
+      "word": "la promesa",
+      "art": "bread",
+      "voice": "la promesa · 17/24 Recto · Cumple la promesa. Pan · Acción",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Cumple la promesa. Pan · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "17-1",
+      "word": "la promesa",
+      "art": "guard",
+      "voice": "la promesa · 17/24 Recto · Dáselo al guardia",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Cumple la promesa. Pan · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "17-2",
+      "word": "la promesa",
+      "art": "neighbor",
+      "voice": "la promesa · 17/24 Recto · Comparte con el vecino",
+      "spoken": [
+        [
+          16,
+          "es-ES",
+          "Cumple la promesa. Pan · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "18-0",
+      "word": "sabroso",
+      "art": "cake",
+      "voice": "sabroso · 18/24 Recto · Come el pastel sabroso · Acción",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Come el pastel sabroso · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "18-1",
+      "word": "sabroso",
+      "art": "crate",
+      "voice": "sabroso · 18/24 Recto · Rompe la caja",
+      "spoken": [
+        [
+          17,
+          "es-ES",
+          "Come el pastel sabroso · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "19-0",
+      "word": "la paz",
+      "art": "dove",
+      "voice": "la paz · 19/24 Recto · Sigue la paloma de la paz",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Sigue la paloma de la paz"
+        ]
+      ]
+    },
+    {
+      "key": "19-1",
+      "word": "la paz",
+      "art": "balloon",
+      "voice": "la paz · 19/24 Recto · Suelta un globo · Acción",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Sigue la paloma de la paz"
+        ]
+      ]
+    },
+    {
+      "key": "19-2",
+      "word": "la paz",
+      "art": "balloon",
+      "voice": "la paz · 19/24 Recto · Suelta el otro · Acción",
+      "spoken": [
+        [
+          18,
+          "es-ES",
+          "Sigue la paloma de la paz"
+        ]
+      ]
+    },
+    {
+      "key": "20-0",
+      "word": "valiente",
+      "art": "shield",
+      "voice": "★ +6 · valiente · 20/24 Recto · Sé valiente. Escudo · Acción",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Sé valiente. Escudo · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "20-1",
+      "word": "valiente",
+      "art": "gust",
+      "voice": "★ +6 · valiente · 20/24 Recto · Cruza el viento",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Sé valiente. Escudo · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "20-2",
+      "word": "valiente",
+      "art": "arch",
+      "voice": "★ +6 · valiente · 20/24 Recto · Salta al arco",
+      "spoken": [
+        [
+          19,
+          "es-ES",
+          "Sé valiente. Escudo · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "21-0",
+      "word": "temer",
+      "art": "boulder",
+      "voice": "temer · 21/24 Recto · Sin temer a la roca, huye",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Sin temer a la roca, huye"
+        ]
+      ]
+    },
+    {
+      "key": "21-1",
+      "word": "temer",
+      "art": "crate",
+      "voice": "temer · 21/24 Recto · Salta la caja",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Sin temer a la roca, huye"
+        ]
+      ]
+    },
+    {
+      "key": "21-2",
+      "word": "temer",
+      "art": "flag",
+      "voice": "temer · 21/24 Recto · Ve a la bandera",
+      "spoken": [
+        [
+          20,
+          "es-ES",
+          "Sin temer a la roca, huye"
+        ]
+      ]
+    },
+    {
+      "key": "22-0",
+      "word": "equivocarse",
+      "art": "firefly",
+      "voice": "equivocarse · 22/24 Recto · Para no equivocarse toma la luz · Acción",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Para no equivocarse toma la luz · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "22-1",
+      "word": "equivocarse",
+      "art": "darkLamp",
+      "voice": "equivocarse · 22/24 Recto · Enciende el farol izquierdo · Acción",
+      "spoken": [
+        [
+          21,
+          "es-ES",
+          "Para no equivocarse toma la luz · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "23-0",
+      "word": "sin embargo",
+      "art": "paper",
+      "voice": "sin embargo · 23/24 Recto · Sin embargo queda otra nota. Tómala · Acción",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Sin embargo queda otra nota. Tómala · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "23-1",
+      "word": "sin embargo",
+      "art": "stamp",
+      "voice": "sin embargo · 23/24 Recto · Sella la nota · Acción",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Sin embargo queda otra nota. Tómala · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "23-2",
+      "word": "sin embargo",
+      "art": "castle",
+      "voice": "sin embargo · 23/24 Recto · Entrégala en el castillo",
+      "spoken": [
+        [
+          22,
+          "es-ES",
+          "Sin embargo queda otra nota. Tómala · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "24-0",
+      "word": "aunque",
+      "art": "mail",
+      "voice": "aunque · 24/24 Recto · Aunque sople el viento toma la carta · Acción",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Aunque sople el viento toma la carta · Acción"
+        ]
+      ]
+    },
+    {
+      "key": "24-1",
+      "word": "aunque",
+      "art": "dove",
+      "voice": "aunque · 24/24 Recto · Dásela a la paloma",
+      "spoken": [
+        [
+          23,
+          "es-ES",
+          "Aunque sople el viento toma la carta · Acción"
+        ]
+      ]
+    }
+  ],
+  "calls": [
+    [
+      0,
+      "es-ES",
+      "Venda para la herida · Acción"
+    ],
+    [
+      1,
+      "es-ES",
+      "Come el almuerzo · Acción"
+    ],
+    [
+      2,
+      "es-ES",
+      "Ponte la camisa · Acción"
+    ],
+    [
+      3,
+      "es-ES",
+      "¿Vuelves a tener sed? Agua · Acción"
+    ],
+    [
+      4,
+      "es-ES",
+      "Ponte el sombrero · Acción"
+    ],
+    [
+      5,
+      "es-ES",
+      "Huye del necio"
+    ],
+    [
+      6,
+      "es-ES",
+      "Para pensar lee el libro · Acción"
+    ],
+    [
+      7,
+      "es-ES",
+      "Uvas para el vino · Acción"
+    ],
+    [
+      8,
+      "es-ES",
+      "Hora de probarse la bota · Acción"
+    ],
+    [
+      9,
+      "es-ES",
+      "Usa la fuerza. Empuja · Acción"
+    ],
+    [
+      10,
+      "es-ES",
+      "Toma la bendición · Acción"
+    ],
+    [
+      11,
+      "es-ES",
+      "Para ahorrar usa el imán · Acción"
+    ],
+    [
+      12,
+      "es-ES",
+      "Vamos a probar el queso · Acción"
+    ],
+    [
+      13,
+      "es-ES",
+      "Ponte el manto · Acción"
+    ],
+    [
+      14,
+      "es-ES",
+      "Lee sobre el pasado · Acción"
+    ],
+    [
+      15,
+      "es-ES",
+      "Vas a prometer ayuda. Agua · Acción"
+    ],
+    [
+      16,
+      "es-ES",
+      "Cumple la promesa. Pan · Acción"
+    ],
+    [
+      17,
+      "es-ES",
+      "Come el pastel sabroso · Acción"
+    ],
+    [
+      18,
+      "es-ES",
+      "Sigue la paloma de la paz"
+    ],
+    [
+      19,
+      "es-ES",
+      "Sé valiente. Escudo · Acción"
+    ],
+    [
+      20,
+      "es-ES",
+      "Sin temer a la roca, huye"
+    ],
+    [
+      21,
+      "es-ES",
+      "Para no equivocarse toma la luz · Acción"
+    ],
+    [
+      22,
+      "es-ES",
+      "Sin embargo queda otra nota. Tómala · Acción"
+    ],
+    [
+      23,
+      "es-ES",
+      "Aunque sople el viento toma la carta · Acción"
+    ]
+  ],
+  "done": true,
+  "awarded": 24,
+  "shots": 214
+}

@@ -1,0 +1,98 @@
+{
+  "game": 38,
+  "build": "d51a4202f0747b5a3c9d7499e1c9f948a74938115a55ae6dd9e0dd3315ea17e8",
+  "errors": [],
+  "final": {
+    "prizes": [
+      {
+        "level": "challenge",
+        "point": 0,
+        "action": "Flores abiertas",
+        "lives": 4,
+        "frame": 338
+      },
+      {
+        "level": "challenge",
+        "point": 1,
+        "action": "Flores abiertas",
+        "lives": 5,
+        "frame": 985
+      },
+      {
+        "level": "path/0",
+        "point": 0,
+        "action": "de repente",
+        "lives": 6,
+        "frame": 1657
+      },
+      {
+        "level": "path/0",
+        "point": 1,
+        "action": "la perseverancia",
+        "lives": 8,
+        "frame": 3570
+      },
+      {
+        "level": "path/1",
+        "point": 0,
+        "action": "el sendero",
+        "lives": 9,
+        "frame": 6581
+      },
+      {
+        "level": "path/1",
+        "point": 1,
+        "action": "la profecía",
+        "lives": 10,
+        "frame": 8594
+      },
+      {
+        "level": "path/2",
+        "point": 0,
+        "action": "el abismo",
+        "lives": 12,
+        "frame": 11620
+      },
+      {
+        "level": "path/2",
+        "point": 1,
+        "action": "enaltecer",
+        "lives": 13,
+        "frame": 13564
+      },
+      {
+        "level": "path/3",
+        "point": 0,
+        "action": "la sensatez",
+        "lives": 14,
+        "frame": 16640
+      },
+      {
+        "level": "path/3",
+        "point": 1,
+        "action": "la rectitud",
+        "lives": 15,
+        "frame": 18285
+      },
+      {
+        "level": "path/4",
+        "point": 0,
+        "action": "la codicia",
+        "lives": 16,
+        "frame": 20602
+      },
+      {
+        "level": "path/4",
+        "point": 1,
+        "action": "mono",
+        "lives": 18,
+        "frame": 23763
+      }
+    ],
+    "lives": 18,
+    "awarded": 24,
+    "inChallenge": false,
+    "done": true
+  },
+  "passed": true
+}
