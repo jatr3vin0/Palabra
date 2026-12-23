@@ -1,6 +1,6 @@
 # Games-final rebuild
 
-In order by type. Only entries marked complete have passed their release checks. Next game is Bombas. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
+In order by type. Only entries marked complete have passed their release checks. Next game is Serpiente. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
 
 ## Runners
 
@@ -249,3 +249,10 @@ The expanded contract also passed 740/740 cases for the first ten games.
 - Hook. Drill across a living mine, then use a spoken charge to split a seam and send boulders crashing into the pack.
 - Five mine palettes and fracture patterns open tunnels, stun creatures and drop nearby rock supports. Cards draw last and win priority over auto-attacks. Added a targeting reticle and matching hose control, return and rescue taps, and moved the streak off the tunnels.
 - Replayed 1/5/10 by picture, caused collapses and picked up trapped miners. Contracts 70/70, WebKit taps and phone 10/10 each, listening 20/20. Reviewed 40 captures. Three calls lacked clips including any repeats.
+
+### Bombas · complete
+
+- Plays 1/5/10. The miner hides a bomb underfoot, there is no clear blast boundary before detonation and collecting a picture leaves the same board with little sense of power.
+- Hook. Bank a spoken charge, preview its fuse and bend a chain blast around cover to clear a way to the exit.
+- Five charge patterns bend blasts around pillars. Countdown, red warnings and path planning use the same footprint. Fixed damage while waiting beside a mask, ranked routes by patrol distance, and backtracked when the first crate placement blocked a complete set.
+- Replayed 1/5/10 by picture. Three consecutive 70/70 contracts after fixing a 13/14 stall. WebKit taps and phone 10/10 each, three clean level 7 and 8 phone runs after first pickup damage. Listening 20/20 now rejects that damage. Reviewed 40 final captures.

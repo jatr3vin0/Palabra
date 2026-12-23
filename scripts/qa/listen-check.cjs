@@ -131,7 +131,7 @@ async function probe({ id, level, late, arrival, pulse }) {
   }
   const covered = start >= 0;
   const pass =
-    covered && !waitingDamage && !answers.includes(false) && (board ? s.lives >= life : tap && answers.includes(true));
+    covered && !waitingDamage && (id !== "bombas" || !damage) && !answers.includes(false) && (board ? s.lives >= life : tap && answers.includes(true));
   return { id, level, late, pulse, seen, tap, eligible, answers, damage, waitingDamage, hp: s.lives - life, pass };
 }
 (async () => {
