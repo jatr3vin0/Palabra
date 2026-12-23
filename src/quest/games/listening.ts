@@ -163,6 +163,9 @@ export function withListening(game: GameDef): GameDef {
         if (!captured) move?.call(scene, p);
       };
       scene.up = (p) => {
+        // Letting go counts as playing, even when the finger went down before this word was called.
+        s.waiting = false;
+        s.acted = true;
         if (!captured) up?.call(scene, p);
         captured = false;
       };

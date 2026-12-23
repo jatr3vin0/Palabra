@@ -10,7 +10,7 @@ import { clamp } from "../draw";
 export const pompas: GameDef = {
   id: "pompas",
   mechanic: "bubble-capture",
-  name: { es: "Pompas de luna", en: "Moon Bubbles" },
+  name: { es: "Burbujas de luna", en: "Moon Bubbles" },
   theme: "night",
   icon: "🌀",
   goal: 8,

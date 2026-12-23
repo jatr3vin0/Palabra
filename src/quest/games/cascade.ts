@@ -47,7 +47,7 @@ export function cascade(c: GameCtx, radio = false) {
       call = c.round(3);
       read = 3.2;
     }
-    aim = arc(lane);
+    if (keyed) aim = arc(lane); // slow search, only needed for arrow keys
   }
   const level = (c as GameCtx & { level?: number }).level ?? 1;
   const pieces: Piece[] = [],
@@ -57,6 +57,7 @@ export function cascade(c: GameCtx, radio = false) {
     orb: Orb | undefined,
     handle: Pt | undefined,
     grab: Pt | undefined,
+    queued: Pt | undefined, // let go while the last stone settled
     keyed = false, // arrow keys aim at a tower; fingers pull the sling
     pulls = 0,
     aim = { x: 97, y: 817 },
@@ -223,7 +224,10 @@ export function cascade(c: GameCtx, radio = false) {
         for (const p of pieces) if (p.hp && Math.hypot(orb.x - p.x, orb.y - p.y) < 117) collide(p);
       if (verb === 1 || verb === 0) orb.vy += 380;
       c.sfx("jump");
-    } else shoot(aim);
+    } else {
+      if (!keyed && !read && !cool && !clear) aim = arc(lane);
+      shoot(aim);
+    }
   }
   function update(dt: number) {
     if (c.over) return;
@@ -268,7 +272,7 @@ export function cascade(c: GameCtx, radio = false) {
         if (p) collide(p);
         if (p || orb.y > ground || orb.x > 752 || age > 2.25) {
           orb = undefined;
-          cool = 1.2;
+          cool = 0.5;
         }
       }
       settle(d);
@@ -276,6 +280,7 @@ export function cascade(c: GameCtx, radio = false) {
     if (cool) {
       cool = Math.max(0, cool - dt);
       if (!cool) {
+        const wasCalled = !!call;
         if (stock) armor();
         if (!pieces.some((p) => p.hp && p.kind === "gem") && (!radio || c.progress >= quota())) {
           clear = 1.45;
@@ -286,6 +291,9 @@ export function cascade(c: GameCtx, radio = false) {
           clear = 1.4;
           c.hurt(ax, ay);
         }
+        // A stone let go early flies only if its word had already been called.
+        if (queued && wasCalled && !clear) shoot(queued);
+        queued = undefined;
       }
     }
   }
@@ -376,7 +384,7 @@ export function cascade(c: GameCtx, radio = false) {
     for (const a of bits) if (a.y < ground) slab(g, a.x, a.y, 12, 11, "#ffbf79", 3);
     line(g, ax, ground, ax, ay + 63, "#4d2931", 28);
     for (const j of [-1, 1]) line(g, ax, ay + 70, ax + j * 36, ay, "#633630", 21);
-    if (!orb && !cool && !clear) {
+    if (!orb && !clear && (!cool || handle)) {
       const p = handle ? pulled(handle) : keyed ? aim : { x: ax, y: ay };
       for (const j of [-1, 1]) line(g, ax + j * 36, ay, p.x, p.y, "#4b2458", 9);
       const a = ball(p);
@@ -388,9 +396,9 @@ export function cascade(c: GameCtx, radio = false) {
       }
       oval(g, p.x, p.y, 24, 24, "#ffe264");
       ring(g, p.x, p.y, 27, "#fff6c2");
-      if (!handle && !keyed && pulls < 2 && !read) {
+      if (!handle && !keyed && pulls < 2) {
         // Show the pull until the player has done it twice.
-        const u = (clock % 1.6) / 1.6;
+        const u = (c.t % 1.6) / 1.6;
         label(g, "👆", ax - 105 * u, ay + 45 + 80 * u, 54);
       }
     }
@@ -418,7 +426,8 @@ export function cascade(c: GameCtx, radio = false) {
         act();
         return;
       }
-      if (!clear && !cool && !read) {
+      if (!clear) {
+        // Never make the thumb wait: pull while the word plays or the last stone settles.
         // The pull starts wherever the thumb lands, so it never hides the sling.
         grab = p;
         handle = { x: ax, y: ay };
@@ -434,7 +443,9 @@ export function cascade(c: GameCtx, radio = false) {
         handle = grab = undefined;
         if (q.x < ax - 18) {
           pulls++;
-          shoot(q);
+          read = 0;
+          if (cool) queued = q;
+          else shoot(q);
         }
       }
     },

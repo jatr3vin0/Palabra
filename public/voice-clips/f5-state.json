@@ -57998,12 +57998,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/1cfc17d77952e05ce70771d006df31bc1e97eea5.mp3": {
-"text": "Pompas de luna",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/552d7cf35466e514b04fe60b6bed51194d151718.mp3": {
 "text": "¡Cuatro capas!",
 "status": "f5",
@@ -58222,12 +58216,6 @@
 },
 "narrator/135df3fc1748186baa5e338fd7b56cac34fffac1.mp3": {
 "text": "Letras cruzadas: La ciudad y el camino",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/3dc43b85e5cc239469813d9ae84fc6f1d6f5e215.mp3": {
-"text": "Pompas de luna: La Feria de la Vanidad",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -59354,12 +59342,6 @@
 "score": 1.0,
 "tries": 1
 },
-"narrator/c03fb64cfd13f1f327551b2d1c3eed83478017ac.mp3": {
-"text": "Pompas de luna: todo",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/a5aca1a10ab3ee741215075887b028a33a94b6e4.mp3": {
 "text": "Viento a la izquierda",
 "status": "f5",
@@ -59438,12 +59420,6 @@
 "score": 0.97,
 "tries": 1
 },
-"narrator/7e8697d131e549b3e393b9f3285738fef4d55bcd.mp3": {
-"text": "Pompas de luna: La ciudad y el camino",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
 "narrator/97cb71cd9469a8cb28e25c00be911d01d25e6029.mp3": {
 "text": "Mesa de estrellas: El Palacio Hermoso",
 "status": "f5",
@@ -59500,12 +59476,6 @@
 },
 "narrator/a2e0db34bb502574947db3c798e9b586ae18a541.mp3": {
 "text": "Vigías de la selva: Emociones y relaciones",
-"status": "f5",
-"score": 1.0,
-"tries": 1
-},
-"narrator/e0866a9236bf90cfe55d73e7671485b882ac3caa.mp3": {
-"text": "Pompas de luna: La llamada de los discípulos",
 "status": "f5",
 "score": 1.0,
 "tries": 1
@@ -59845,6 +59815,36 @@
 "status": "f5",
 "score": 1.0,
 "tries": 1
+},
+"narrator/6b48efb653959d323b2f15299ad09653d1212133.mp3": {
+"text": "Burbujas de luna",
+"status": "f5",
+"score": 1.0,
+"tries": 7
+},
+"narrator/836a063f8ffb9ba64bc0b4502519256e68853005.mp3": {
+"text": "Burbujas de luna: La ciudad y el camino",
+"status": "f5",
+"score": 1.0,
+"tries": 3
+},
+"narrator/833fb79030c297c04a3ba6f754aa638b4b55f162.mp3": {
+"text": "Burbujas de luna: La llamada de los discípulos",
+"status": "f5",
+"score": 1.0,
+"tries": 2
+},
+"narrator/8cf4248ec1d46349ee90f6b4965fee4bacdb30e2.mp3": {
+"text": "Burbujas de luna: todo",
+"status": "f5",
+"score": 1.0,
+"tries": 2
+},
+"narrator/1567e9c1d235d301879262607889a6d2a7d8ddd9.mp3": {
+"text": "Burbujas de luna: La Feria de la Vanidad",
+"status": "f5",
+"score": 1.0,
+"tries": 3
 }
 }
 }
