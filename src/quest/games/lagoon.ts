@@ -52,6 +52,12 @@ export function lagoon(c: GameCtx, radio = false) {
   const remove = controls(c, "pompas", ["↑", "↓"]);
   let read = 0;
   const level = (c as GameCtx & { level?: number }).level ?? 1;
+  const zone = Math.floor((level - 1) / 2);
+  const sky = ["#0c1136", "#123c54", "#291047", "#163c3a", "#48172d"][zone];
+  const deck = ["#77eee7", "#ffcb73", "#a09fff", "#a0fa74", "#ff8059"][zone];
+  const screenY = (y: number) => 206 + 0.65 * y;
+  let geyser = 0,
+    queued = false;
   const bars: Bar[] = [],
     beasts: Critter[] = [],
     bubbles: Bubble[] = [],
@@ -109,13 +115,17 @@ export function lagoon(c: GameCtx, radio = false) {
   const quota = () => Math.floor((room * c.goal) / rooms);
   const nozzle = (i: number) => 136 + 224 * i;
   function refill() {
-    if (!radio || signal || c.over || c.progress >= quota()) return;
+    if (!radio || signal || c.over || age < 0.85 || c.progress >= quota()) return;
+    queued = false;
+    if (hero.y < 277) hero.y = 277;
     signal = c.round(3);
     read = 3.2;
     shots = false;
   }
   function setup() {
     room++;
+    wave = geyser = 0;
+    queued = false;
     hp = room === rooms ? 3 : 0;
     clean = true;
     ghost = { x: 10, y: 300 };
@@ -154,21 +164,56 @@ export function lagoon(c: GameCtx, radio = false) {
   }
   setup();
   function blow() {
-    if (read || cool > 0 || retry || clear || c.over) return;
+    if (retry || clear || c.over) return;
+    if (read || cool > 0) {
+      queued = true;
+      return;
+    }
+    queued = false;
     if (signal) {
       const i = signal.options.findIndex((_, j) => Math.abs(hero.x - nozzle(j)) < 76);
-      if (i < 0) return;
+      if (i < 0) {
+        const j = clamp(Math.round((hero.x - 136) / 224), 0, 2);
+        hold = Math.sign(nozzle(j) - hero.x);
+        step = 0.26;
+        queued = true;
+        return;
+      }
       const ok = signal.options[i] === signal.target;
-      c.answer(ok, nozzle(i), 312);
+      c.answer(ok, nozzle(i), 268);
       signal = undefined;
       wave = ok ? 1.35 : 0;
       wx = hero.x;
       wy = hero.y;
       armor = ok;
       if (!ok) {
+        blink = 1.8;
+        c.fx.burst(hero.x, screenY(hero.y - 35), "#ff5a37", 32);
         cool = 0.45;
         return;
       }
+      geyser = 1.6;
+      wx = nozzle(i);
+      blink = 1.75;
+      // The current pulls every creature in its column plus the nearest
+      // swimmer if the column was empty.
+      let nearest: Critter | undefined,
+        dx = Infinity;
+      for (const a of beasts)
+        if (!a.gone && !a.trapped && Math.abs(a.x - wx) < dx) {
+          nearest = a;
+          dx = Math.abs(a.x - wx);
+        }
+      for (const a of beasts)
+        if (!a.gone && !a.trapped && (a === nearest || Math.abs(a.x - wx) < 133)) {
+          a.trapped = true;
+          caught++;
+          bubbles.push({ x: a.x, y: a.y, age: 0, vx: 0, caught: a, gone: false, color, moon: true });
+        }
+      hero.vy = -890;
+      ground = 0;
+      drop = 0;
+      c.sfx("win");
       sparks.length = 0;
       fast = 5;
     }
@@ -194,19 +239,19 @@ export function lagoon(c: GameCtx, radio = false) {
       hp--;
       color = 1 - color;
       c.fx.popup(360, 270, "−1", "#fff");
-      if (radio && hp) c.say(colors[color]);
+      if (radio && hp && !signal) c.say(colors[color]);
     }
     if (n > 1) {
       c.extraCoins += star ? 2 * n : n;
       if (star) fast = 5;
-      if (radio) c.say(n >= 4 ? T.bubbleFour : n === 3 ? T.chargeThree : T.chargeTwo);
+      if (radio && !signal) c.say(n >= 4 ? T.bubbleFour : n === 3 ? T.chargeThree : T.chargeTwo);
     }
     if (b.element !== undefined) {
       kind = b.element;
       light = 0.46;
       ax = b.x;
       ay = b.y;
-      if (radio) c.say(elements[kind]);
+      if (radio && !signal) c.say(elements[kind]);
       for (const a of beasts)
         if (
           !a.trapped &&
@@ -221,7 +266,12 @@ export function lagoon(c: GameCtx, radio = false) {
         }
     }
 
-    c.fx.burst(b.x, b.y, "#82ffff", 15);
+    c.fx.burst(b.x, screenY(b.y), "#82ffff", 25);
+    if (geyser > 0 && hero.y > 370) {
+      hero.vy = -775;
+      ground = 0;
+      bounces++;
+    }
     c.sfx("good");
     pearls.push({ x: b.x, y: b.y, vx: 0, vy: 40 });
     for (const a of bubbles)
@@ -239,7 +289,7 @@ export function lagoon(c: GameCtx, radio = false) {
       c.sfx("bad");
       return;
     }
-    c.hurt(hero.x, hero.y - 36);
+    c.hurt(hero.x, screenY(hero.y - 36));
     retry = 0.78;
   }
   function move(dt: number) {
@@ -300,15 +350,18 @@ export function lagoon(c: GameCtx, radio = false) {
           break;
         }
     }
-    if (hero.y < 202) {
-      hero.y = 202;
+    if (hero.y < (signal ? 277 : 231)) {
+      hero.y = signal ? 277 : 231;
       hero.vy = 0;
     }
   }
   function drift(dt: number) {
     for (const b of bubbles) {
       b.age += dt;
-      if (!b.caught && b.age < 0.42) b.x += b.vx * dt;
+      if (geyser > 0 && b.caught && b.moon) {
+        b.x += (wx - b.x) * Math.min(1, dt * 6);
+        b.y += (Math.max(259, hero.y - 39) - b.y) * Math.min(1, dt * 3.1);
+      } else if (!b.caught && b.age < 0.42) b.x += b.vx * dt;
       else {
         b.y = Math.max(247, b.y - dt * (b.caught ? 49 : b.moon ? 155 : 88));
         b.x += dt * (wind * 42 + 21 * Math.sin(clock * 2 + b.y * 0.01));
@@ -338,7 +391,7 @@ export function lagoon(c: GameCtx, radio = false) {
           a.charge = 1.3;
           b.gone = true;
           freed++;
-          c.fx.burst(b.x, b.y, "#ff7157", 10);
+          c.fx.burst(b.x, screenY(b.y), "#ff7157", 10);
         }
       }
     }
@@ -354,6 +407,8 @@ export function lagoon(c: GameCtx, radio = false) {
     }
     clock += dt;
     wave -= dt;
+    geyser = Math.max(0, geyser - dt);
+    if (zone >= 2 && Math.floor(age / 5) !== Math.floor((age + dt) / 5)) wind = -wind;
     cool -= dt;
     blink -= dt;
     if (clear) {
@@ -395,7 +450,7 @@ export function lagoon(c: GameCtx, radio = false) {
       ghost.y += ((hero.y - 35 - ghost.y) * dt * 87) / Math.max(1, d);
     }
     move(dt);
-    if (shots) blow();
+    if ((shots && !signal) || queued) blow();
     drift(dt);
     for (const a of beasts) {
       if (a.trapped) continue;
@@ -404,7 +459,7 @@ export function lagoon(c: GameCtx, radio = false) {
       if (a.x >= a.bar.right - 24) a.dir = -1;
       if (Math.hypot(a.x - hero.x, a.y - hero.y + 35) < 39) hit();
       a.charge -= dt;
-      if (a.charge <= 0 && (a.angry || a.bar === bars[3] || age > 19)) {
+      if (a.charge <= 0 && (a.angry || a.bar === bars[3] || (zone >= 3 && a.bar === bars[1]) || age > 19)) {
         const dx = hero.x - a.x,
           dy = hero.y - 33 - a.y,
           r = 190 / Math.max(1, Math.hypot(dx, dy));
@@ -445,11 +500,13 @@ export function lagoon(c: GameCtx, radio = false) {
           gone: false,
           charge: 3,
         });
-      if (radio) c.say(colors[color]);
+      if (radio && !signal) c.say(colors[color]);
     }
-    if (!signal && cool <= 0 && wave <= 0) refill();
+    if (!signal && wave <= 0 && geyser <= 0 && (cool <= 0 || age > 1.1)) refill();
     if (!beasts.length && (!radio || c.progress >= quota())) {
       clear = 2.4;
+      c.sfx("win");
+      for (let i = 0; i < 5; i++) c.fx.burst(96 + 132 * i, 385 + 65 * (i % 2), deck, 14);
       if (clean) c.extraCoins += 2;
       if (radio) c.say(fruit[room % 2]);
       for (let i = 0; i < 7; i++) pearls.push({ x: 60 + i * 100, y: 300 + i * 33, vx: 0, vy: 342, fruit: i % 2 });
@@ -505,10 +562,18 @@ export function lagoon(c: GameCtx, radio = false) {
       fire,
     };
   }
-  navigate(c, (word) => {
-    const i = signal?.options.indexOf(word) ?? -1;
-    if (i >= 0) travelTo(i);
-  });
+  navigate(
+    c,
+    (word) => {
+      const i = signal?.options.indexOf(word) ?? -1;
+      if (i >= 0) travelTo(i);
+    },
+    () => {
+      queued = shots = false;
+      step = 0;
+      read = reading(c, 0);
+    },
+  );
   function pilot() {
     travelTo(signal ? signal.options.indexOf(signal.target) : 0);
   }
@@ -520,8 +585,14 @@ export function lagoon(c: GameCtx, radio = false) {
     if (p?.fire) blow();
   }
   function draw(g: G) {
-    g.fillStyle = "#0c1136";
+    g.fillStyle = sky;
     g.fillRect(0, 0, 720, 1000);
+    g.save();
+    g.beginPath();
+    g.rect(0, signal ? 325 : 201, 720, signal ? 457 : 581);
+    g.clip();
+    g.translate(0, 206);
+    g.scale(1, 0.65);
     oval(g, wind < 0 ? 604 : 116, 307, 72, 72, "#5c65b8");
     oval(g, wind < 0 ? 582 : 94, 286, 62, 62, "#191d51");
     for (let i = 0; i < 70; i++)
@@ -535,7 +606,7 @@ export function lagoon(c: GameCtx, radio = false) {
       );
     for (const a of bars) {
       slab(g, a.left, a.y, a.right - a.left, 23, "#36488f");
-      slab(g, a.left, a.y, a.right - a.left, 8, "#77eee7");
+      slab(g, a.left, a.y, a.right - a.left, 8, deck);
       for (let x = a.left + 19; x < a.right - 12; x += 35) line(g, x, a.y + 13, x + 6, a.y + 13, "#8495f7", 4);
     }
     for (const a of pearls) {
@@ -549,7 +620,9 @@ export function lagoon(c: GameCtx, radio = false) {
         const m = g.getTransform();
         g.save();
         g.translate(x, 0);
-        g.scale(Math.min(1.12, (1.16 * m.d) / m.a), 1);
+        g.translate(0, y);
+        g.scale(Math.min(1.12, (1.25 * m.d) / m.a), 1.24);
+        g.translate(0, -y);
         g.translate(-x, 0);
         oval(g, x, y + 18, 21, 8, "#090e29");
         for (const k of [-1, 1]) oval(g, x + k * 24, y - 9, 9, 13 + 6 * Math.sin(clock * 14), "#d5d6ff");
@@ -560,12 +633,29 @@ export function lagoon(c: GameCtx, radio = false) {
         }
         g.restore();
 
-        if (a.charge < 0.8 && (a.angry || a.bar === bars[3] || age > 19)) ring(g, x, y, 33, "#ff9253");
+        if (a.charge < 0.8 && (a.angry || a.bar === bars[3] || (zone >= 3 && a.bar === bars[1]) || age > 19))
+          ring(g, x, y, 33, "#ff9253");
       }
+    if (geyser > 0) {
+      g.save();
+      g.globalAlpha = Math.min(1, geyser * 1.8);
+      const stream = g.createLinearGradient(wx - 80, 0, wx + 80, 0);
+      stream.addColorStop(0, "#26c7ff00");
+      stream.addColorStop(0.5, "#26eaff99");
+      stream.addColorStop(1, "#26c7ff00");
+      g.fillStyle = stream;
+      g.fillRect(wx - 80, 245, 160, 610);
+      for (let i = 0; i < 21; i++)
+        ring(g, wx + Math.cos(clock * 8 + i * 2) * 58, 840 - ((clock * 490 + i * 94) % 583), 7 + (i % 19), "#aaffff");
+      g.restore();
+    }
     for (const b of bubbles) {
+      g.save();
+      g.translate(b.x, b.y);
+      g.scale(0.9, 1.13);
+      g.translate(-b.x, -b.y);
       const r = b.caught ? 39 : 29;
-      if (b.caught && b.age > 5) text(g, T.flyFast, b.x, b.y - 52, 18);
-      else if (b.element !== undefined) text(g, elements[b.element], b.x, b.y - 41, 18);
+      if (b.element !== undefined) text(g, ["♨", "≈", "ϟ"][b.element], b.x, b.y - 42, 30);
       if (hp) ring(g, b.x, b.y, r + 4, b.color ? "#42aaff" : "#ff4e5c");
       if (!b.caught && !b.moon) text(g, "LUNA"[letters], b.x, b.y, 28);
       if (!b.caught && b.moon) text(g, "🌙", b.x, b.y, 25);
@@ -575,6 +665,7 @@ export function lagoon(c: GameCtx, radio = false) {
       if (b.caught) {
         text(g, "••", b.x, b.y + 4, 34);
       }
+      g.restore();
     }
     for (const a of sparks) {
       oval(g, a.x, a.y, 14, 14, "#ff603b");
@@ -586,17 +677,22 @@ export function lagoon(c: GameCtx, radio = false) {
       if (kind === 1) line(g, ax, ay, ax, 853, "#44dcffaa", 110);
       else line(g, 0, ay, 720, ay, kind === 0 ? "#ff842599" : "#ffff99", 22);
     }
-    if (hp) text(g, "👹 " + colors[color] + " ×" + hp, 360, 233, 26);
+    if (hp) {
+      oval(g, 360, 246, 54, 40, color ? "#438af4" : "#d33347");
+      for (const sign of [-1, 1]) oval(g, 360 + sign * 24, 233, 10, 11, "white");
+      for (let i = 0; i < hp; i++) oval(g, 339 + i * 21, 256, 8, 8, "#fff781");
+    }
     for (const a of pearls) if (a.fruit !== undefined) text(g, a.fruit ? "🍐" : "🍎", a.x, a.y, 32);
     if (!retry) {
       g.save();
       g.translate(hero.x, hero.y);
-      g.scale(hero.face * 0.78, 0.78);
+      g.scale(hero.face * 0.82, 1.05);
       runner(g, 0, 0, hero.vx ? clock : 0, "#24d2ce");
       ring(g, 31, -47, 10, "#fbbe5f");
       g.restore();
       if (blink > 0 || armor) ring(g, hero.x, hero.y - 36, 43, armor ? "#ffeb84" : "#bafaff77");
     }
+    g.restore();
     slab(g, 0, 161, 720, 44, "#181538", 0);
     text(g, "☾ " + room + " / " + rooms, 95, 183);
     text(g, wind < 0 ? "‹ ‹ ‹" : "› › ›", 266, 182);
@@ -605,9 +701,9 @@ export function lagoon(c: GameCtx, radio = false) {
     if (signal)
       signal.options.forEach((w, i) => {
         const x = nozzle(i);
-        ring(g, x, 312, 59, Math.abs(x - hero.x) < 76 ? "#fc5" : "#9ff");
-        if (Math.abs(x - hero.x) < 76) line(g, x, 373, hero.x, hero.y - 56, "#ffc63588", 4);
-        c.item(g, w, signal!.mode, x, 312, 86, { box: 102, hl: +(c.hintOn && w === signal!.target) });
+        ring(g, x, 268, 56, Math.abs(x - hero.x) < 76 ? "#fc5" : "#9ff");
+        if (Math.abs(x - hero.x) < 76) line(g, x, 324, hero.x, screenY(hero.y - 56), "#ffc63588", 4);
+        c.item(g, w, signal!.mode, x, 268, 86, { box: 102, hl: +(c.hintOn && w === signal!.target) });
       });
     if (clear || retry) {
       slab(g, 120, 438, 480, 77, "#172351");
@@ -647,6 +743,15 @@ export function lagoon(c: GameCtx, radio = false) {
     },
     down(p: Pt) {
       anchor = p;
+      if (signal) {
+        command(p.x < hero.x ? "left" : "right");
+        return;
+      }
+      for (const b of bubbles)
+        if (b.caught && Math.hypot(p.x - b.x, p.y - screenY(b.y)) < 46) {
+          pop(b);
+          return;
+        }
       if (p.y < 875) {
         command(p.x < hero.x ? "left" : "right");
         step = 999;
