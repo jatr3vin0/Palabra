@@ -1,20 +1,21 @@
+import { controls } from "./padStart";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import { T } from "../spoken";
 import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
-import { glass, line, oval, slab, ring, runner, type G } from "./field";
+import { line, oval, slab, ring, runner, type G } from "./field";
 export const hamburguesa: GameDef = {
   id: "hamburguesa",
   mechanic: "recipe-run",
   icon: "🍔",
   theme: "castle",
   name: { es: "Cocina a contrarreloj", en: "Kitchen Rush" },
-  goal: 3,
+  goal: 8,
   howto: {
     es: "Cruza las capas. El pedido indicado te da pimienta para escapar.",
     en: "Cross layers. The named order earns pepper to stun pursuers.",
   },
-  make: (c) => guided(c,"hamburguesa",()=>kitchen(c, true)),
+  make: (c) => guided(c, "hamburguesa", () => kitchen(c, true)),
 };
 const width = 13,
   base = 5,
@@ -22,7 +23,7 @@ const width = 13,
   Y = (p: number) => 298 + 120 * Math.floor(p / width);
 const dirs: Dir[] = ["left", "up", "down", "right"],
   offsets = [-1, -width, width, 1],
-  arrows = ["←", "↑", "↓", "→"];
+  orderX = [2, 6, 10];
 const designs = [
   [0, 4, 12],
   [0, 8, 12],
@@ -60,6 +61,8 @@ function label(g: G, t: string, x: number, y: number, size = 24, col = "#fff4cf"
 }
 export function kitchen(c: GameCtx, radio = false) {
   c.manualEnd = true;
+  const remove = controls(c, "hamburguesa", ["↑", "↓"]);
+  let read = 0;
   const level = (c as GameCtx & { level?: number }).level ?? 1;
   const player = walker(0),
     foes: Walker[] = [],
@@ -95,26 +98,28 @@ export function kitchen(c: GameCtx, radio = false) {
     flank = 5,
     rush = 0,
     spot = 0;
+  const quota = () => Math.floor((shift * c.goal) / 2);
   function ticket() {
-    if (!radio || c.progress >= c.goal) return;
-    plates = [];
-    for (let i = 0; i < 3; i++) if (layers[i * orders].row < base) plates.push(i);
-    if (plates.length < 2) return;
-    call = c.round(plates.length);
-    requested = plates[call.options.indexOf(call.target)];
+    if (!radio || c.progress >= quota()) return;
+    plates = [0, 1, 2];
+    read = 3.2;
+    call = c.round(3);
+    requested = call.options.indexOf(call.target);
   }
-  function serve(l: Layer) {
-    if (!call || l.stack !== requested) return;
-    const w = call.target;
-    c.answer(true, X(center(l)), l.y, undefined, true);
-    c.setPrompt({ es: w.es, en: w.en, emoji: w.emoji, say: w.es });
-    c.fx.burst(X(center(l)), l.y - 30, "#6bffda", 16);
+  // Pull the chute above a stack. It flattens the top layer and sends a chain down.
+  function serve(i: number) {
+    if (!call || read || player.phase || player.riding) return;
+    const ok = i === requested;
+    c.answer(ok, X(orderX[i]), 256);
     call = undefined;
     requested = -1;
-    wait = 2.5;
+    wait = 1.6;
+    if (!ok) return;
+    const top = layers.find((l) => l.stack === i && l.row < base && !l.fall);
+    if (top) drop(top);
     earned++;
     pepper = Math.min(5, pepper + 3);
-    shield = Math.max(shield,4);
+    shield = Math.max(shield, 4);
     burst = 0.6;
   }
   function setup() {
@@ -122,7 +127,7 @@ export function kitchen(c: GameCtx, radio = false) {
     bonus = 0;
     player.riding = undefined;
     crush = 0;
-    if (radio) c.say(items[shift]);
+
     ladders.length = layers.length = foes.length = 0;
     for (let i = 0; i < 4; i++) ladders.push(designs[(i * 3 + level + shift * 4) % designs.length]);
     for (let stack = 0; stack < 3; stack++)
@@ -200,7 +205,7 @@ export function kitchen(c: GameCtx, radio = false) {
           player.riding = l;
           shield = Math.max(0.65, shield);
         }
-        serve(l);
+
         drop(l);
       }
     }
@@ -233,7 +238,7 @@ export function kitchen(c: GameCtx, radio = false) {
         if (below.fall) continue;
         below.depth = (l.depth ?? 1) + 1;
         drop(below, l.fall);
-        if (radio) c.say([T.k2, T.k3, T.k4][Math.min(2, below.depth - 2)]);
+        if (radio && !call) c.say([T.k2, T.k3, T.k4][Math.min(2, below.depth - 2)]);
         c.fx.popup(X(center(l)), l.y - 35, "× " + below.depth, "#ffe45c");
         combo++;
         c.sfx("good");
@@ -252,7 +257,7 @@ export function kitchen(c: GameCtx, radio = false) {
   function spice() {
     if (retry || win || burst > 0 || !pepper || c.over) return;
     pepper--;
-    if (radio) c.say(T.kitchenPepper);
+
     burst = 0.65;
     c.sfx("pop");
   }
@@ -260,6 +265,10 @@ export function kitchen(c: GameCtx, radio = false) {
   function tick(dt: number) {
     if (c.over) return;
     dt *= c.speed;
+    if (read > 0) {
+      read = Math.max(0, read - dt);
+      return;
+    }
     time += dt;
     shield -= dt;
     burst -= dt;
@@ -267,7 +276,7 @@ export function kitchen(c: GameCtx, radio = false) {
       win -= dt;
       if (win <= 0) {
         win = 0;
-        if (shift === 2) c.finish(true);
+        if (shift === 2) c.finish(c.progress >= c.goal);
         else setup();
       }
       return;
@@ -309,7 +318,7 @@ export function kitchen(c: GameCtx, radio = false) {
       wait -= dt;
       if (wait < 0) ticket();
     }
-    if (layers.every((l) => l.row === base)) {
+    if ((!radio || c.progress >= quota()) && layers.every((l) => l.row === base)) {
       win = 1.6;
       return;
     }
@@ -355,22 +364,37 @@ export function kitchen(c: GameCtx, radio = false) {
       }
     }
   }
+  function action() {
+    const i = orderX.indexOf(player.at);
+    if (call && i >= 0) serve(i);
+    else spice();
+  }
   function pilot() {
-    if (win || retry || player.riding) return;
-    if (foes.some((a) => a.stun < 0.34 && distance(a) < 114)) spice();
+    const d = plan(requested);
+    if (d === 4) action();
+    else if (d != null) tap = d;
+  }
+  function plan(goal: number) {
+    if (read || win || retry || player.riding) return;
+    if (
+      pepper &&
+      burst <= 0 &&
+      foes.some((a) => a.stun < 0.34 && distance(a) < 114) &&
+      (!call || !orderX.includes(player.at))
+    )
+      return 4;
+
     if (player.phase || tap >= 0) return;
     paths(player.at);
-    for (let priority = Number(requested >= 0); priority >= 0; priority--)
-      for (const p of q)
-        for (const l of layers) {
-          if ((priority && l.stack !== requested) || l.fall || l.row !== Math.floor(p / width) || p === player.at)
-            continue;
-          const i = (p % width) - center(l) + 1;
-          if (i >= 0 && i <= 2 && !(l.mask & (1 << i))) {
-            tap = route[p];
-            return;
-          }
+    if (goal >= 0) return route[orderX[goal]];
+    for (const p of q)
+      for (const l of layers) {
+        if (l.fall || l.row !== Math.floor(p / width) || p === player.at) continue;
+        const i = (p % width) - center(l) + 1;
+        if (i >= 0 && i <= 2 && !(l.mask & (1 << i))) {
+          return route[p];
         }
+      }
   }
   function draw(g: G) {
     g.fillStyle = "#27172e";
@@ -411,16 +435,6 @@ export function kitchen(c: GameCtx, radio = false) {
         if (l.mask & (1 << i)) line(g, x - 14, y - 7, x + 14, y - 7, "#fff", 4);
       }
     if (bonus > 0) label(g, ["☕", "🍟", "🍨"][snack] + Math.ceil(bonus), X(spot), Y(spot) - 28, 32);
-    if (call) {
-      for (let i = 0; i < call.options.length; i++) {
-        const l = layers[plates[i] * orders],
-          x = X(center(l)),
-          y = Math.min(734, l.y - 58);
-        const w = call.options[i];
-        slab(g, x - 47, y - 35, 94, 70, "#14445b", 14);
-        c.item(g, w, call.mode, x, y, 67, { hl: +(c.hintOn && w === call.target) });
-      }
-    }
     for (const a of foes) {
       const x = px(a),
         y = (a.riding?.y ?? py(a)) - 27;
@@ -458,24 +472,28 @@ export function kitchen(c: GameCtx, radio = false) {
     label(g, "★  " + shift + " / 2", 105, 182);
     label(g, "🍔   " + layers.filter((l) => l.row === base).length + " / " + layers.length, 360, 182);
     label(g, rush > 0 ? "⚡ " + Math.ceil(rush) : "↳ × " + combo, 601, 182);
-    for (let i = 0; i < 4; i++) {
-      glass(g, 8 + 130 * i, 884, 122, 108, held === i ? "#188580" : "#503955");
-      label(g, arrows[i], 69 + 130 * i, 935, 46);
-    }
-    glass(g, 528, 884, 185, 108, pepper ? "#ffe79c" : "#927381");
-    label(g, "✦ × " + pepper, 620, 920, 29, "#432538");
-    label(g, T.kitchenPepper, 620, 961, 22, "#432538");
+    if (call)
+      for (let i = 0; i < 3; i++) {
+        const w = call.options[i],
+          x = X(orderX[plates[i]]);
+        slab(g, x - 58, 207, 116, 95, player.at === orderX[i] ? "#fba74b" : "#14445b", 16);
+        c.item(g, w, call.mode, x, 253, 79, { box: 92, hl: +(c.hintOn && w === call.target) });
+      }
+    slab(g, 272, 864, 176, 102, "#ffca57", 16);
+    label(g, call && orderX.includes(player.at) ? "↓" : "✦ × " + pepper, 360, 916, 35, "#432538");
     if (win || retry) {
       slab(g, 145, 424, 430, 80, "#18162c");
-      label(g, win ? "ORDER READY" : "BACK TO WORK", 360, 464, 30);
+      label(g, win ? "★ ✓ ★" : "↶", 360, 464, 30);
     }
   }
   function down(p: Pt) {
-    if (p.y < 880) return;
-    if (p.x >= 528) spice();
-    else tap = held = Math.min(3, Math.floor(p.x / 130));
+    if (p.y >= 864) action();
+    else if (call && p.y < 326 && Math.abs(p.x - X(player.at)) < 69) action();
   }
-  onSurge(c, () => { pepper=5; shield=5; });
+  onSurge(c, () => {
+    pepper = 5;
+    shield = 5;
+  });
   return {
     update: tick,
     draw,
@@ -483,11 +501,13 @@ export function kitchen(c: GameCtx, radio = false) {
     dir(d: Dir) {
       tap = dirs.indexOf(d);
     },
-    act: spice,
+    plan,
+    act: action,
     down,
     up() {
       held = -1;
     },
-    dbg: () => ({ player, foes, layers, ladders, shift, pepper, combo, carried, retry, call, requested, earned }),
+    destroy: remove,
+    dbg: () => ({ read, player, foes, layers, ladders, shift, pepper, combo, carried, retry, call, requested, earned }),
   };
 }

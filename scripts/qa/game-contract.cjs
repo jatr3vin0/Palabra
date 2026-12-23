@@ -23,6 +23,18 @@ const roster = [
   "conecta",
   "bandejas",
   "frases",
+  "carrera",
+  "barriles",
+  "tuberias",
+  "comando",
+  "piramide",
+  "justa",
+  "excava",
+  "hamburguesa",
+  "arcoiris",
+  "pompas",
+  "nieve",
+  "selva",
   "empuja",
   "piedras",
   "honda",
@@ -150,6 +162,18 @@ async function play({ id, level, test, pack, realtime = false, replay = false, f
     let plan,
       pieceId = -1;
     const pointerBoard = [
+      "carrera",
+      "barriles",
+      "tuberias",
+      "comando",
+      "piramide",
+      "justa",
+      "excava",
+      "hamburguesa",
+      "arcoiris",
+      "pompas",
+      "nieve",
+      "selva",
       "empuja",
       "piedras",
       "honda",
@@ -217,12 +241,172 @@ async function play({ id, level, test, pack, realtime = false, replay = false, f
         return { pass: !c.over, progress: c.progress, goal: c.goal, seconds: c.t, free: window.freeTry };
       }
       if (!realtime && frames % 120 === 0) draw();
+      function hold(ax, ay, act = false) {
+        const held = [ay < 0, ay > 0, ax < 0, ax > 0];
+        for (let i = 0; i < 4; i++) {
+          const d = ["up", "down", "left", "right"][i];
+          if (controller) pad.buttons[12 + i].pressed = held[i];
+          else if (held[i]) {
+            if (!engine.dpadHeld.has(d)) scene.dir(d);
+            engine.dpadHeld.add(d);
+          } else engine.dpadHeld.delete(d);
+        }
+        if (controller) {
+          pad.buttons[0].pressed = act;
+          engine.pollPad(1 / 60);
+        } else if (act) scene.act();
+        if (act || ax || ay) actions++;
+      }
       function input(d) {
         if (controller) d ? dir(d) : button(0);
         else d ? scene.dir(d) : scene.act();
         actions++;
       }
-      if (id === "empuja") {
+      if (id === "carrera") {
+        if (state.gap <= 0 && state.finish <= 0) {
+          let lane = blind ? 1 : pick();
+          if (state.barY < 750) {
+            if (state.second >= 0) lane = 3 - state.block - state.second;
+            else if (state.split % 3 === 1) lane = state.block === 0 ? 2 : 0;
+            else if (lane === state.block) lane = (lane + 1) % 3;
+          }
+          if (state.aim !== lane) input(lane < state.aim ? "left" : "right");
+        }
+      } else if (id === "barriles") {
+        const { read, wait, prizes, LAD, lad, rank, barrels, hammer, inv, L, x, clim, vy, saved } = state;
+        let ax = 0,
+          ay = 0,
+          act = false;
+        if (!read && wait <= 0 && !saved) {
+          const goal = c.progress >= c.goal ? { L: 4, x: 639 } : prizes[blind ? 0 : pick()];
+          if (clim) ay = lad < goal.L ? -1 : 1;
+          else if (L !== goal.L) {
+            const tx = LAD[L < goal.L ? L : L - 1];
+            if (Math.abs(x - tx) > 20) ax = Math.sign(tx - x);
+            else ay = L < goal.L ? -1 : 1;
+          } else if (Math.abs(x - goal.x) > 42) ax = Math.sign(goal.x - x);
+          else if (c.progress < c.goal) act = true;
+          // Use the earned shockwave against incoming barrels or a live ladder.
+          const danger =
+            !clim &&
+            inv < 0.35 &&
+            hammer < 0.35 &&
+            (barrels.some((b) => b.L === L && Math.abs(b.x - x) < 158) ||
+              (rank >= 2 && Math.abs(state.spark - L) < 0.4 && Math.abs(x - LAD[L]) < 86));
+          if (controller) pad.buttons[4].pressed = danger;
+          else if (danger) document.getElementById("pal-power")?.click();
+          // Wait outside the energized ladder until the spark clears the landing.
+          if (!clim && ax && L < 4 && rank >= 2 && c.progress < c.goal && inv < 0.25 && hammer < 0.25) {
+            const until = ((L - state.spark + 6.4) % 6) - 0.4;
+            const distance = ax * (LAD[L] - x);
+            if (until >= -0.33 && until < 0.14 && distance >= 34 && distance < 64) ax = 0;
+          }
+          if (
+            !clim &&
+            !ay &&
+            hammer <= 0 &&
+            inv <= 0 &&
+            vy === 0 &&
+            barrels.some((b) => {
+              const t = (x - b.x) / (b.dir * (125 + rank * 10 + b.style * 13) - ax * 240);
+              return b.L === L && t > 0 && t < (rank === 2 && b.style === 1 ? 0.38 : 0.3);
+            })
+          ) {
+            // Up grabs a nearby ladder. Jump with the action key when the floor has no loot nearby.
+            if (!prizes.some((q) => !q.got && q.L === L && Math.abs(q.x - x) < 120)) act = true;
+            else ay = -1;
+          }
+        }
+        hold(ax, ay, act);
+      } else if (id === "tuberias") {
+        if (state.read || state.wait > 0) hold(0, 0);
+        else if (state.bonusTime > 0) hold(state.coins & 1 ? 1 : -1, 0);
+        else {
+          const t = state.foes[blind ? 0 : pick()];
+          const dx = t.x - state.x,
+            near = Math.abs(dx) < 45;
+          const danger = state.flame > state.x && state.flame - state.x < Math.max(65, (198 + state.v) * 0.33);
+          const jump = !state.vy && (danger || (near && t.stun <= 0));
+          hold(Math.abs(dx) > 17 ? Math.sign(dx) : 0, jump ? -1 : 0);
+        }
+      } else if (id === "comando") {
+        if (!state.fin) {
+          const jump = state.boss
+            ? state.warning < 0.36
+            : (state.sentry > state.x && state.sentry - state.x < 89) ||
+              (state.boltY > 850 && state.bolt > state.x && state.bolt - state.x < 117);
+          if (!state.vy && jump) input("up");
+          if (!state.boss && state.focus !== (blind ? 0 : pick())) input("right");
+          else if (!state.read && state.wait <= 0 && state.cool <= 0) input();
+        }
+      } else if (id === "piramide") {
+        const d = scene.plan(state.target < 0 ? -1 : state.marks[blind ? 0 : pick()]);
+        if (d != null && d >= 0) input(["left", "up", "down", "right"][d]);
+      } else if (id === "justa") {
+        const p = scene.plan(state.target < 0 || blind ? -1 : pick());
+        hold(p?.ax ?? 0, p?.down ? 1 : 0, p?.up && frames % 2 === 0);
+      } else if (id === "excava") {
+        const d = scene.plan(state.kit ? state.bins[blind ? 0 : pick()] : -1);
+        if (d != null) {
+          input(["left", "up", "down", "right"][d % 4]);
+          if (d >= 4) input();
+        }
+      } else if (id === "hamburguesa") {
+        const d = scene.plan(state.call ? (blind ? 0 : pick()) : -1);
+        if (d != null) input(["left", "up", "down", "right"][d]);
+      } else if (id === "arcoiris") {
+        const p = scene.plan(state.cache && !blind ? pick() : 0);
+        hold(p?.dx ?? 0, p?.dy ?? 0, !!p?.cast);
+      } else if (id === "pompas") {
+        const p = scene.plan(state.signal && !blind ? pick() : 0);
+        hold(p?.dx ?? 0, p?.dy ?? 0, !!p?.fire);
+      } else if (id === "nieve") {
+        const p = scene.plan(state.supply && !blind ? pick() : 0);
+        hold(p?.dx ?? 0, p?.dy ?? 0, !!p?.fire);
+      } else if (id === "selva") {
+        const {
+          hero,
+          zone,
+          ground,
+          clear,
+          drops,
+          end,
+          ledgeX,
+          read,
+          focus,
+          retry,
+          room,
+          px,
+          age,
+          foot,
+          climb,
+          pits,
+          gates,
+          signal,
+        } = state;
+        if (signal) {
+          hold(0, 0);
+          if (!read) input(focus === (blind ? 0 : pick()) ? undefined : "up");
+        } else if (zone) {
+          const delta = (zone === 1 ? ledgeX : 150 + 210 * ((room + level) % 3)) - px;
+          hold(
+            Math.abs(delta) > 35 ? Math.sign(delta) : 0,
+            zone === 1 && climb === foot * 130 ? -1 : zone === 2 && age > 1.6 && age < 2.3 ? 1 : 0,
+          );
+        } else if (!retry && !clear) {
+          let dy = 0;
+          if (ground > 0) {
+            if (pits.some((b) => b.x - hero.x < 48 && b.x - hero.x > -20)) dy = -1;
+            else if (gates.some((a) => !a.done && a.time > 0 && a.time < 0.45 && Math.abs(a.x - hero.x) < 326)) dy = 1;
+            else if (!pits.some((a) => a.x > hero.x - 10 && a.x < hero.x + 340))
+              for (const p of drops) {
+                if (p.dx < 0 && p.x - hero.x < 112 && p.x > hero.x - 30 && p.y > hero.y - 98)
+                  dy = p.y < hero.y - 45 && Math.abs(p.dy) < 25 ? 1 : -1;
+              }
+          }
+          hold(hero.x < end - 393 ? 1 : 0, dy);
+        }
+      } else if (id === "empuja") {
         if (state.dock) {
           if (!state.read && frames % 10 === 0) input(state.fork === (blind ? 1 : pick()) ? "down" : "right");
         } else if (!state.clock && !state.clear) {

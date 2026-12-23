@@ -1,8 +1,9 @@
+import { controls } from "./padStart";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import { T } from "../spoken";
 import type { GameCtx, GameDef, Pt, Round } from "../engine";
-import { glass, slab, oval, runner, ring, retain, type G } from "./field";
+import { slab, oval, runner, ring, retain, type G } from "./field";
 import { clamp } from "../draw";
 
 export const piramide: GameDef = {
@@ -10,13 +11,13 @@ export const piramide: GameDef = {
   mechanic: "cube-hop",
   icon: "🔺",
   name: { es: "Cumbres de jade", en: "Jade Peaks" },
-  goal: 3,
+  goal: 8,
   theme: "night",
   howto: {
     es: "Dora la pirámide. Activa la runa indicada para congelar guardianes.",
     en: "Turn tiles gold. Activate the named rune to freeze guardians.",
   },
-  make: (c) => guided(c,"piramide",()=>jade(c, true)),
+  make: (c) => guided(c, "piramide", () => jade(c, true)),
 };
 type Tile = {
   r: number;
@@ -39,7 +40,7 @@ type Hunter = {
   gone: boolean;
 };
 const index = (r: number, k: number) => (r * (r + 1)) / 2 + k;
-const icons = ["↖", "↗", "↙", "↘"];
+
 function label(g: G, str: string, x: number, y: number, size = 27, col = "#fff", width = 660) {
   g.fillStyle = col;
   g.font = "800 " + size + "px system-ui";
@@ -49,6 +50,8 @@ function label(g: G, str: string, x: number, y: number, size = 27, col = "#fff",
 }
 export function jade(c: GameCtx, runes = false) {
   c.manualEnd = true;
+  const remove = controls(c, "piramide", ["↗", "↙"]);
+  let read = 0;
   const level = (c as GameCtx & { level?: number }).level ?? 1,
     boards = 2 + Number(level >= 7);
   let rows = 5,
@@ -85,21 +88,21 @@ export function jade(c: GameCtx, runes = false) {
     clean = true,
     chosen = 0;
   const twins: string[] = [T.cleanJade, T.dirtyJade];
+  const quota = () => Math.floor((board * c.goal) / boards);
   function reveal() {
-    spell = c.round(2);
-    const row = 2 + ((casts + board) % (rows - 2));
-    marks = [index(row, 0), index(row, row)];
-    if (marks.includes(at)) marks = [index(rows - 1, 1), index(rows - 1, rows - 2)];
+    const r = 2 + ((board + casts + level) % (rows - 2));
+    marks = [index(r, 0), index(r, Math.floor(r / 2)), index(r, r)];
+    spell = c.round(3);
+    read = 3.2;
   }
   function cast() {
-    if (!spell || jump || fall || clear || c.over) return;
+    if (read || !spell || jump || fall || clear || c.over) return;
     const i = marks.indexOf(at);
     if (i < 0 || !spell.options[i]) return;
     const w = spell.target,
       ok = spell.options[i] === w,
       p = tiles[at];
-    c.answer(ok, p.x, p.y, undefined, true);
-    c.setPrompt({ say: w.es, es: w.es, en: w.en, emoji: w.emoji });
+    c.answer(ok, p.x, p.y);
     if (ok) {
       freeze = 5.5;
       shield = 1;
@@ -109,7 +112,7 @@ export function jade(c: GameCtx, runes = false) {
       shield = 0;
     }
     spell = undefined;
-    delay = 3.8;
+    delay = 2;
     casts++;
   }
   function setup() {
@@ -180,7 +183,7 @@ export function jade(c: GameCtx, runes = false) {
     c.sfx(lift ? "flip" : "jump");
   }
   function move(i: number) {
-    if (jump || clear || fall) return;
+    if (read || jump || clear || fall) return;
     const p = tiles[at];
     if (p.links[i] < 0) {
       const side = p.k === 0 ? 0 : 1;
@@ -211,7 +214,7 @@ export function jade(c: GameCtx, runes = false) {
       return;
     }
     if (p.y >= 881) {
-      move(clamp(Math.floor(p.x / 180), 0, 3));
+      cast();
       return;
     }
     for (let j = 0; j < lifts.length; j++) {
@@ -262,7 +265,7 @@ export function jade(c: GameCtx, runes = false) {
       streak = 0;
     }
     count();
-    if (!left) {
+    if (!left && (!runes || c.progress >= quota())) {
       const leftDiscs = lifts.filter((a) => a.y).length;
       c.extraCoins += leftDiscs + (leftDiscs === 2 ? 4 : 0) + (clean ? 2 : 0);
       if (runes) c.say([T.noneJade, T.oneJade, T.twoJade][leftDiscs]);
@@ -313,13 +316,17 @@ export function jade(c: GameCtx, runes = false) {
   function tick(dt: number) {
     if (c.over) return;
     dt *= c.speed;
+    if (read > 0) {
+      read = Math.max(0, read - dt);
+      return;
+    }
     age += dt;
     clock += dt;
     grace -= dt;
     if (clear) {
       clear = Math.max(0, clear - dt);
       if (!clear) {
-        if (board === boards) c.finish(true);
+        if (board === boards) c.finish(c.progress >= c.goal);
         else setup();
       }
       return;
@@ -334,7 +341,7 @@ export function jade(c: GameCtx, runes = false) {
       if (jump >= 1) arrive();
       if (clear) return;
     }
-    if (runes && !spell && c.progress < c.goal && left > 1 && (delay -= dt) <= 0) reveal();
+    if (runes && !spell && c.progress < quota() && (delay -= dt) <= 0 && !jump) reveal();
     if (freeze > 0) {
       freeze = Math.max(0, freeze - dt);
       nextBall += dt;
@@ -477,6 +484,7 @@ export function jade(c: GameCtx, runes = false) {
         const Y = p.y + (marks[i] === at ? 34 : -8);
         oval(g, X, Y, 43, 40, "#513e88");
         c.item(g, spell.options[i], spell.mode, X, Y, spell.mode === "w2p" ? 68 : 74, {
+          box: 88,
           hl: +(c.hintOn && spell.target === spell.options[i]),
         });
         if (at === marks[i]) ring(g, X, Y, 46 + Math.sin(age * 6) * 4, "#fff584");
@@ -531,55 +539,46 @@ export function jade(c: GameCtx, runes = false) {
       19,
     );
     label(g, "↗ " + moves, 606, 205);
-    for (let i = 0; i < 4; i++) {
-      glass(g, 11 + i * 179, 890, 161, 98, "#2b3655", 20);
-      label(g, icons[i], 91 + i * 179, 937, 55, tiles[at].links[i] < 0 ? "#dd9ea3" : "#9affde");
-    }
+    if (spell && marks.includes(at)) label(g, "✦", 360, 899, 53);
     if (freeze > 0) {
       slab(g, 0, 222, (720 * freeze) / 5.5, 11, "#76ffff");
       label(g, "❄", 562, 202, 26, "#8effff");
     }
-    if (clear || age < 2.1) {
-      slab(g, 100, 446, 520, 76, "#102039ee", 17);
-      label(g, clear ? "✦  ALL GOLD  ✦" : "TURN EVERY STONE GOLD", 360, 483, 31, "#ffea89");
-    }
+    if (clear) label(g, "✦ ✓ ✦", 360, 480, 41);
+  }
+  function plan(goal: number) {
+    if (jump || read || clear || fall || clock < 1.5) return;
+    if (at === goal) return 4;
+    let dest = goal < 0 ? -1 : next(at, goal, true);
+    if (dest < 0) dest = next(at, -1, true);
+    if (dest < 0)
+      dest =
+        tiles[at].links.find((i) => i >= 0 && !enemies.some((e) => i === e.pos || i === e.dest)) ??
+        tiles[at].links.find((i) => i >= 0)!;
+    return tiles[at].links.indexOf(dest);
   }
   function pilot() {
-    if (jump || clear || fall || clock < 1.5) return;
-    if (spell) {
-      const goal = marks[spell.options.indexOf(spell.target)];
-      if (at === goal) {
-        cast();
-        return;
-      }
-      const route = next(at, goal, true);
-      if (route >= 0) {
-        launch(route);
-        return;
-      }
-    }
-    const dest = next(at, -1, true);
-    if (dest >= 0) launch(dest);
-    else {
-      const alt = tiles[at].links.find((i) => i >= 0 && !enemies.some((e) => i === e.pos || i === e.dest));
-      if (alt !== undefined) launch(alt);
-      else {
-        const escape = tiles[at].links.find((i) => i >= 0);
-        if (escape !== undefined) launch(escape);
-      }
-    }
+    const i = plan(spell ? marks[spell.options.indexOf(spell.target)] : -1);
+    if (i === 4) cast();
+    else if (i != null && i >= 0) move(i);
   }
-  onSurge(c, () => { freeze=5.5; shield=1; });
+  onSurge(c, () => {
+    freeze = 5.5;
+    shield = 1;
+  });
   return {
     update: tick,
     draw: paint,
     down: tap,
+    plan,
     act: cast,
     dir(d: string) {
       move(["left", "up", "down", "right"].indexOf(d));
     },
     solve: pilot,
+    destroy: remove,
     dbg: () => ({
+      read,
       marks,
       target: spell ? spell.options.indexOf(spell.target) : -1,
       freeze,

@@ -136,6 +136,21 @@ function watch([id, level, src]) {
           (e) => e.offsetParent !== null || getComputedStyle(e).position === "fixed" || e.closest("#arcade-controls"),
         )
         .map((e) => ({ r: e.getBoundingClientRect(), n: e.id || e.getAttribute("aria-label") || e.dataset.dir }));
+      const pads = [...document.querySelectorAll("#arcade-controls button,#pal-power")]
+        .filter((b) => b.getClientRects().length)
+        .map((b) => b.getBoundingClientRect());
+      for (const [i, a] of pads.entries()) {
+        if (
+          a.left < 0 ||
+          a.top < 0 ||
+          a.right > innerWidth ||
+          a.bottom > innerHeight ||
+          pads.slice(i + 1).some((b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom)
+        ) {
+          if (!W.covered.includes("Thumb controls overlap or clipped"))
+            W.covered.push("Thumb controls overlap or clipped");
+        }
+      }
     }, 500);
     s.item = function (g, w, mode, x, y, size) {
       const r = W.rounds.at(-1),

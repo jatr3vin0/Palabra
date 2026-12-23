@@ -11,8 +11,20 @@ export function controls(c: GameCtx, id: string, actions?: readonly [string, str
   const root = document.createElement("div");
   root.id = "arcade-controls";
   root.dataset.game = id;
-  const pressed = new Map<number, Dir>();
-  const buttons = new Map<Dir, HTMLButtonElement>();
+  const action: Record<string, string> = {
+    bombas: "✦",
+    piramide: "⚡",
+    hamburguesa: "✦",
+    excava: "✦",
+    arcoiris: "🌈",
+    pompas: "◉",
+    nieve: "❄",
+    selva: "◎",
+    barriles: "✋",
+  };
+  type Input = Dir | "act";
+  const pressed = new Map<number, Input>();
+  const buttons = new Map<Input, HTMLButtonElement>();
   const style = document.createElement("style");
   style.textContent = `
     body[data-screen]:not([data-screen=play]) #arcade-controls{display:none}
@@ -30,33 +42,41 @@ export function controls(c: GameCtx, id: string, actions?: readonly [string, str
     const d = pressed.get(pointer);
     pressed.delete(pointer);
     if (!d || [...pressed.values()].includes(d)) return;
-    engine.dpadHeld.delete(d);
+    if (d !== "act") engine.dpadHeld.delete(d);
     buttons.get(d)!.removeAttribute("data-held");
   }
   function clear() {
     for (const pointer of pressed.keys()) release(pointer);
   }
-  function add(d: Dir, side: "left" | "right", offset: boolean, high = false) {
+  function add(d: Input, side: "left" | "right", offset: boolean, high = false) {
     const b = document.createElement("button");
     b.type = "button";
     b.dataset.dir = d;
-    b.textContent = (id === "invasores" || id === "zona") && d === "up" ? "◎" : arrows[d];
-    if (actions && side === "right") b.textContent = actions[d === "up" ? 0 : 1] ?? arrows[d];
+    b.textContent =
+      d === "act"
+        ? action[id]
+        : id === "piramide"
+          ? { left: "↖", right: "↘", up: "↗", down: "↙" }[d]
+          : (id === "invasores" || id === "zona") && d === "up"
+            ? "◎"
+            : arrows[d];
+    if (d !== "act" && actions && side === "right") b.textContent = actions[d === "up" ? 0 : 1] ?? arrows[d];
     b.style[side] =
       "calc(max(10px, env(safe-area-inset-" + side + ")) + " + (offset ? "clamp(56px,15vw,74px) + 6px" : "0px") + ")";
     b.style.bottom =
       "calc(max(10px, env(safe-area-inset-bottom)) + " + (high ? "clamp(56px,15vw,74px) + 6px" : "0px") + ")";
+    const trigger = () => (d === "act" ? engine.scene?.act?.() : engine.scene?.dir?.(d));
     b.onpointerdown = (e) => {
       e.preventDefault();
       b.setPointerCapture(e.pointerId);
       pressed.set(e.pointerId, d);
       b.dataset.held = "";
-      engine.dpadHeld.add(d);
-      engine.scene?.dir?.(d);
+      if (d !== "act") engine.dpadHeld.add(d);
+      trigger();
     };
     b.onpointerup = b.onpointercancel = b.onlostpointercapture = (e) => release(e.pointerId);
     b.onclick = (e) => {
-      if (!e.detail && !("pointerType" in e && e.pointerType)) engine.scene?.dir?.(d);
+      if (!e.detail && !("pointerType" in e && e.pointerType)) trigger();
     };
     buttons.set(d, b);
     root.append(b);
@@ -66,6 +86,7 @@ export function controls(c: GameCtx, id: string, actions?: readonly [string, str
     add("right", "left", true);
     const stack = id === "carriles" || !!actions?.[1];
     add("up", "right", false, stack);
+    if (action[id]) add("act", "right", true, true);
     if (stack) add("down", "right", false);
   }
   document.body.append(root);

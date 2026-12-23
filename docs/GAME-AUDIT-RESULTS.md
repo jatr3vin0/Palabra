@@ -107,6 +107,34 @@ Costs apply to learned words with the engine's usual armor and first encounter e
 - Two repeat runs exposed shots clipping the wrong tower in Honda. Wind now uses the same continuous arc in preview and play, and aiming accounts for nearby obstacles. Ladrillos could drop supplies on a descending ball too close to the paddle. Supplies start on the outgoing arc. Three new runs of each game and the pilots passed after those fixes.
 - Real-time lifecycle runs and level-by-level phone sweeps are continuing. Earlier win captures include the English chest overlay corrected in checkpoint three. These results are provisional pending visual review and retesting.
 
+## Fifth checkpoint
+
+Each result counts three runs of the learned-word browser tests. The costs below are for learned words without armor. The first encounter waiver still applies. The final three pilot reruns passed 252/252.
+
+| Game | A | B | C | D | E | Required words and choices | Reward and wrong choice | Level changes |
+|---|---|---|---|---|---|---|---|---|
+| carrera | PASS 30/30 | PASS 27/27 | PASS 9/9 | PASS 9/9 | PASS 9/9 | 8–16, 3 lanes | Steer through the fuel cell for a turbo split. A wrong lane costs a heart and a spin. | Rain, lane closures, double traffic, terrain rotation and changing approach distances. |
+| barriles | PASS 30/30 | PASS 27/27 | PASS 9/9 | PASS 9/9 | PASS 9/9 | 8–16, 4 floors | Climb to collect the named prize for time and periodic hammers. A mistake costs a heart. Reach the rescue point. | Ladders move, belts push, barrels bounce, sparks climb and floors collapse. |
+| tuberias | PASS 30/30 | PASS 27/27 | PASS 9/9 | PASS 9/9 | PASS 9/9 | 8–16, 3 runners | Strike the called creature through the floor to build a chain. A mistake costs a heart. | Entry sides, armor, ice, fire and changing impact radii. |
+| comando | PASS 30/30 | PASS 27/27 | PASS 9/9 | PASS 9/9 | PASS 9/9 | 8–16, 4 enemies | Lock and shoot the called enemy to advance the assault. A miss costs a heart. Finish the boss modules. | Air patrols, shield patterns and module sizes. |
+| justa | PASS 30/30 | PASS 27/27 | PASS 9/9 | PASS 9/9 | PASS 9/9 | 8–16, 3 nests | Dive over the nest to recover a shield. A wrong dive loses protection and a heart. Clear rivals and eggs. | Nest approach, rival formations, altitude and wave composition. |
+| piramide | PASS 30/30 | PASS 27/27 | PASS 9/9 | PASS 9/9 | PASS 9/9 | 8–16, 3 runes | Activate the named tile to freeze guards. A mistake costs a heart. Gild the boards. | Fragile tiles, two-layer routes, escape lifts, a third board and moving rune rows. |
+| excava | PASS 30/30 | PASS 27/27 | PASS 9/9 | PASS 9/9 | PASS 9/9 | 8–16, 3 bins | Tunnel to the called tool for a stronger pump. A mistake costs a heart and protection. Rescue the miner. | Tunnel layouts, depth, enemy routes and an extra stage. |
+| hamburguesa | PASS 30/30 | PASS 27/27 | PASS 9/9 | PASS 9/9 | PASS 9/9 | 8–16, 3 chutes | Reach the right order chute for a drop and pepper. A mistake costs a heart. Serve each stack. | New ladder paths, layer positions, larger orders and extra pursuers. |
+| arcoiris | PASS 30/30 | PASS 27/27 | PASS 9/9 | PASS 9/9 | PASS 9/9 | 8–16, 3 gems | Align the cast to freeze the rising water. A wrong cast costs a heart. Climb the peaks. | Shelf routes, height, gaps, tier count and crab positions. |
+| pompas | PASS 30/30 | PASS 27/27 | PASS 9/9 | PASS 9/9 | PASS 9/9 | 8–16, 3 nozzles | Fire the named bubble for protection. A wrong shot costs a heart. Trap and clear the creatures. | Six room plans, more shelves and enemy waves. |
+| nieve | PASS 30/30 | PASS 27/27 | PASS 9/9 | PASS 9/9 | PASS 9/9 | 8–16, 3 crates | Claim the named crate for double snow and a shield. A mistake costs a heart and boost. Launch frozen foes. | Shelf spans, enemy pressure, thawing, charges and boss rounds. |
+| selva | PASS 30/30 | PASS 27/27 | PASS 9/9 | PASS 9/9 | PASS 9/9 | 8–16, 3 crates | Aim at tower supplies for armor and rapid fire. A wrong crate costs a heart. Destroy the boss. | Shifting ledges, weapon rotations, patrols and attack patterns. |
+
+### Findings and corrections
+
+- Carrera's lane planner misread signaling traffic. Comando could reach the boss by distance alone. Supply choices now power the run and the boss requires the full quota.
+- Nieve's firing cooldown blocked crate pickups on a single gamepad press. The crate action is independent of the shot timer. All three reruns passed.
+- Barriles could leave the hammer timer negative and disable spark damage. The timer now bottoms out at zero. The driver stopped short of rescue, then lost to live ladders and falling barrels. It now uses the player's earned shockwave, waits out sparks and jumps independently of ladder movement. The controller bumpers activate the same power as Shift. Three consecutive runs passed after the last change.
+- Excava could keep a queued movement into a new supply round. Tuberias could let a helper select an answer. Both now require the player's own new action.
+- Added a separate thumb action beside the stacked controls on nine games and diagonal legends in Pirámide. Phone QA now checks thumb control overlap and clipping. The phone sweep includes Bombas again.
+- Phone checks and real-time win, loss, replay, exit and new-save runs remain open. Browser tests use an emulated iPhone viewport. They do not establish physical Safari or human play quality.
+
 ## Original three-game pilot review
 
 The existing games-final branch incorporates palabra-rebuild at `e17f0919`. The integration order and all 55 registry entries are intact. This report covers three games.

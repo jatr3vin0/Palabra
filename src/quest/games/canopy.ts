@@ -1,6 +1,7 @@
+import { controls } from "./padStart";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
-import { thumbs, axes } from "./thumbs";
+import { axes } from "./thumbs";
 const records: number[] = [];
 import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
 import { T } from "../spoken";
@@ -12,12 +13,12 @@ export const selva: GameDef = {
   name: { es: "Vigías de la selva", en: "Canopy Watch" },
   icon: "🌿",
   theme: "meadow",
-  goal: 3,
+  goal: 8,
   howto: {
     es: "Recoge el paquete indicado. Esquiva los rayos y apaga la tormenta.",
     en: "Grab named supplies, dodge beams and shut down the storm.",
   },
-  make: (c) => guided(c,"selva",()=>thumbs(c, "selva", canopy(c, true))),
+  make: (c) => guided(c, "selva", () => canopy(c, true)),
 };
 type Platform = { x: number; end: number; y: number };
 type Cloud = Pt & { home: number; hp: number; timer: number; kind: number };
@@ -34,6 +35,8 @@ function label(g: G, t: string, x: number, y: number, size = 26, color = "#fff")
 }
 export function canopy(c: GameCtx, radio = false) {
   c.manualEnd = true;
+  const remove = controls(c, "selva", ["↑", "↓"]);
+  let read = 0;
   const level = (c as GameCtx & { level?: number }).level ?? 1;
   const hero = { x: 148, y: floor, v: 0, face: 1, duck: false };
   const land: Platform[] = [],
@@ -231,43 +234,38 @@ export function canopy(c: GameCtx, radio = false) {
   const caches: number[] = [];
   for (let j = 0; j < 3; j++) {
     caches.push(section * j + 413);
-    if (j < c.goal - 3) caches.push(section * j + 2090);
+    caches.push(section * j + 2090);
   }
   let signal: Round | undefined,
     box = 0,
     called = -1;
   const packY = (i: number) => floor - 42 - i * 174;
+  let focus = 0;
   function supplies() {
-    if (!radio || box >= caches.length || c.progress >= c.goal) return;
-    const x = caches[box];
-    if (!signal && x - hero.x < 440) signal = c.round(2);
-    if (!signal) return;
-    if (hero.x > x + 70) {
-      signal = undefined;
-      box++;
-      return;
-    }
-    for (let i = 0; i < signal.options.length; i++) {
-      if (Math.abs(x - hero.x) > 38 || Math.abs(hero.y - 41 - packY(i)) > 51) continue;
-      const w = signal.target,
-        ok = w === signal.options[i];
-      c.answer(ok, x - camera, packY(i), undefined, true);
-      c.setPrompt({ say: w.es, es: w.es, en: w.en, emoji: w.emoji });
-      if (ok) {
-        coat = true;
-        rapid = 8; heat = overheat = 0;
-        blink = Math.max(1.5, blink);
-        c.fx.burst(x - camera, packY(i), "#80faff", 13);
-      } else {
-        coat = false;
-        rapid = 0;
-      }
-      box++;
-      signal = undefined;
-      break;
+    if (!radio || signal || box >= caches.length || c.progress >= c.goal) return;
+    if (caches[box] - hero.x < 407) {
+      signal = c.round(3);
+      read = 3.2;
+      focus = 0;
     }
   }
-
+  function openCrate(i: number) {
+    if (!signal || read || retry || c.over) return;
+    const x = caches[box] - camera,
+      y = packY(i);
+    const ok = signal.options[i] === signal.target;
+    signal = undefined;
+    c.answer(ok, x, y);
+    coat = ok;
+    rapid = ok ? 8 : 0;
+    if (ok) {
+      heat = overheat = 0;
+      blink = Math.max(1.5, blink);
+      c.fx.burst(x, y, "#80faff", 24);
+      if (c.progress >= Math.floor(((box + 1) * c.goal) / caches.length)) box++;
+    }
+    if (!c.over) supplies();
+  }
   function damage(pit = false) {
     if (retry || clear || c.over || (!pit && blink > 0)) return;
     if (!pit && coat) {
@@ -298,6 +296,10 @@ export function canopy(c: GameCtx, radio = false) {
     drops.length = pulses.length = 0;
   }
   function command(d: Dir) {
+    if (signal && (d === "up" || d === "down")) {
+      focus = (focus + (d === "up" ? 1 : 2)) % 3;
+      return;
+    }
     if (d === "up") {
       leap = 0.2;
       prone = 0;
@@ -338,6 +340,7 @@ export function canopy(c: GameCtx, radio = false) {
       c.sfx("pop");
     }
     hero.x = clamp(hero.x + d * (hero.duck ? 85 : 238) * dt, 38, end - 114);
+    if (signal) hero.x = clamp(hero.x, caches[box] - 409, caches[box] - 117);
     const old = hero.y;
     hero.v += dt * 1390;
     hero.y += hero.v * dt;
@@ -395,13 +398,17 @@ export function canopy(c: GameCtx, radio = false) {
   function update(dt: number) {
     if (c.over) return;
     dt *= c.speed;
+    if (read > 0) {
+      read = Math.max(0, read - dt);
+      return;
+    }
     clock += dt;
     blink -= dt;
     cool -= dt;
     rapid -= dt;
     if (clear) {
       clear -= dt;
-      if (clear <= 0) c.finish(true);
+      if (clear <= 0) c.finish(c.progress >= c.goal);
       return;
     }
     if (retry) {
@@ -500,7 +507,7 @@ export function canopy(c: GameCtx, radio = false) {
           }
           break;
         }
-      if (a.x >= boss.x - 50 && Math.abs(a.y - boss.y) < 57 && boss.hp > 0) {
+      if ((!radio || c.progress >= c.goal) && a.x >= boss.x - 50 && Math.abs(a.y - boss.y) < 57 && boss.hp > 0) {
         if (boss.timer < 0.48) {
           a.y = 0;
           heat += 0.42;
@@ -537,7 +544,11 @@ export function canopy(c: GameCtx, radio = false) {
     retain(drops, (a) => a.y > 173 && a.y < 862 && a.x > camera - 50 && a.x < camera + 770);
   }
   function pilot() {
-    if (clear || retry) return;
+    if (clear || retry || read) return;
+    if (signal) {
+      openCrate(signal.options.indexOf(signal.target));
+      return;
+    }
     if (zone) {
       const delta = (zone === 1 ? ledge(foot + 1) : 150 + 210 * ((room + level) % 3)) - px;
       if (Math.abs(delta) > 35) command(delta > 0 ? "right" : "left");
@@ -555,8 +566,6 @@ export function canopy(c: GameCtx, radio = false) {
     if (hero.x < end - 393) command("right");
     else step = 0;
     if (ground > 0) {
-      if (signal && signal.options[1] === signal.target && caches[box] - hero.x < 153 && caches[box] > hero.x)
-        command("up");
       for (const a of pits) if (a.x - hero.x < 48 && a.x - hero.x > -20) command("up");
       for (const a of gates)
         if (!a.done && a.time > 0 && a.time < 0.45 && Math.abs(a.x - hero.x) < 326) command("down");
@@ -610,9 +619,10 @@ export function canopy(c: GameCtx, radio = false) {
         const x = caches[box],
           v = packY(i),
           w = signal.options[i];
+        if (i === focus) ring(g, x, v, 61, "#ffcf57");
         slab(g, x - 41, v - 39, 82, 78, "#197f80");
         line(g, x - 37, v - 37, x + 37, v - 37, "#f5cb5b", 6);
-        c.item(g, w, signal.mode, x, v, 71, { hl: +(c.hintOn && signal.target === w) });
+        c.item(g, w, signal.mode, x, v, 75, { box: 90, hl: +(c.hintOn && signal.target === w) });
       }
     for (const a of stars) if (a.y) label(g, "✦", a.x, a.y, 46, "#ffed86");
     for (const a of gates)
@@ -694,30 +704,30 @@ export function canopy(c: GameCtx, radio = false) {
     slab(g, 189, 183, 328, 14, "#406572");
     slab(g, 189, 183, (328 * hero.x) / end, 14, "#83eac3");
     label(g, rapid > 0 ? "✦ " + Math.ceil(rapid) : "◉ " + hits, 613, 190);
-    for (let i = 0; i < 5; i++) {
-      slab(g, 7 + 142 * i, 886, 135, 108, i === 3 ? "#198c7a" : i === 4 ? "#916237" : "#22475a");
-      label(
-        g,
-        ["←", "→", "↓", "↑", aim === -2 ? "↑" : aim === 2 ? "↓" : aim < 0 ? "↗" : aim > 0 ? "↘" : "→"][i],
-        74 + 142 * i,
-        936,
-        47,
-      );
-    }
+    slab(g, 281, 874, 158, 96, "#227779");
+    label(g, "◎", 360, 920, 45);
     if (zone) special(g);
     label(g, String(score) + "  " + (refund ? "" : "+1 ≥ 10000"), 360, 235, 17);
     if (clear) label(g, records.join("  •  "), 360, 550);
     if (clear || retry) {
       slab(g, 108, 430, 504, 86, "#162943");
-      label(g, clear ? "STORM CLEARED" : "CHECKPOINT", 360, 474, 34);
+      label(g, clear ? "★ ✓ ★" : "⚑", 360, 474, 34);
     }
   }
   function angle() {
+    if (signal) {
+      openCrate(focus);
+      return;
+    }
     aim = aim === 0 ? -1 : aim === -1 ? 1 : aim === 1 ? -2 : aim === -2 ? 2 : 0;
     cool = 0;
     shoot();
   }
-  onSurge(c, () => { heat=overheat=0; rapid=10; coat=true; });
+  onSurge(c, () => {
+    heat = overheat = 0;
+    rapid = 10;
+    coat = true;
+  });
   return {
     draw,
     update,
@@ -730,23 +740,36 @@ export function canopy(c: GameCtx, radio = false) {
       if (p.y >= 880 && p.x > 290 && p.x < 415) command("down");
     },
     down(p: Pt) {
+      if (signal) {
+        if (p.y >= 880) angle();
+        else if (Math.abs(p.x - caches[box] + camera) < 82)
+          for (let i = 0; i < 3; i++)
+            if (Math.abs(p.y - packY(i)) < 71) {
+              openCrate(i);
+              break;
+            }
+        return;
+      }
       if (p.y < 880) {
         hero.face = (p.x - 163) * axes(c).wide + 163 > hero.x - camera ? 1 : -1;
         aim = Math.abs(p.y - hero.y + 50) < 72 ? 0 : p.y < hero.y - 50 ? -1 : 1;
         return;
       }
-      const i = Math.min(4, Math.floor(p.x / 142));
-      if (i === 4) angle();
-      else {
-        command((["left", "right", "down", "up"] as Dir[])[i]);
-        if (i < 2) hold = tap;
-      }
+      angle();
     },
     up() {
       if (hold && ground <= 0) step = 0.6;
       hold = 0;
     },
+    destroy: remove,
     dbg: () => ({
+      read,
+      focus,
+      ground,
+      clear,
+      drops,
+      end,
+      ledgeX: ledge(foot + 1),
       hero,
       zone,
       climb,

@@ -200,10 +200,11 @@ export class Engine {
   /** Physical gamepad (handheld, Bluetooth pad): D-pad or left stick = directions, A/B/X/Start = act. Same paths as keyboard, so every game works with it. */
   private padDirs = new Set<Dir>();
   private padBtn = false;
+  private padPower = false;
   private padRepeat = 0;
   pollPad(dt: number): void {
     const gp = typeof navigator !== "undefined" && navigator.getGamepads ? Array.from(navigator.getGamepads()).find((x) => x && x.connected) : undefined;
-    if (!gp) { this.padDirs.clear(); this.padBtn = false; return; }
+    if (!gp) { this.padDirs.clear(); this.padBtn = this.padPower = false; return; }
     const b = (i: number) => !!gp.buttons[i]?.pressed;
     const ax = gp.axes[0] ?? 0, ay = gp.axes[1] ?? 0;
     const now = new Set<Dir>();
@@ -212,7 +213,10 @@ export class Engine {
     if (b(14) || ax < -0.55) now.add("left");
     if (b(15) || ax > 0.55) now.add("right");
     const act = b(0) || b(1) || b(2) || b(3) || b(9);
-    if (now.size || act) notifyUserGesture();
+    const power = b(4) || b(5);
+    if (now.size || act || power) notifyUserGesture();
+    if (power && !this.padPower) document.getElementById("pal-power")?.click();
+    this.padPower = power;
     this.padRepeat -= dt;
     const fresh = [...now].filter((d) => !this.padDirs.has(d));
     if (fresh.length) this.padRepeat = 0.28;

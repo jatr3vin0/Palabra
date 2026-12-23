@@ -1,9 +1,9 @@
+import { controls } from "./padStart";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
 import type { GameCtx, GameDef, Pt, Round } from "../engine";
 import { line, oval, ring, runner, slab, retain, type G } from "./field";
 import { T } from "../spoken";
-import { clamp } from "../draw";
 
 export const excava: GameDef = {
   id: "excava",
@@ -11,12 +11,12 @@ export const excava: GameDef = {
   icon: "⛏️",
   name: { es: "Galerías de ámbar", en: "Amber Tunnels" },
   theme: "desert",
-  goal: 3,
+  goal: 8,
   howto: {
     es: "Excava, infla las criaturas, rescata al minero y vuelve al ascensor.",
     en: "Dig, inflate creatures, rescue the miner and return to the lift.",
   },
-  make: (c) => guided(c,"excava",()=>mine(c, true)),
+  make: (c) => guided(c, "excava", () => mine(c, true)),
 };
 const W = 9,
   H = 9,
@@ -55,6 +55,8 @@ type Beast = {
 type Stone = { pos: number; warn: number; fall: number; gone: boolean; speed: number; combo?: number };
 export function mine(c: GameCtx, radio = false) {
   c.manualEnd = true;
+  const remove = controls(c, "excava", ["↑", "↓"]);
+  let read = 0;
   const level = (c as GameCtx & { level?: number }).level ?? 1,
     stages = 3 + Number(level >= 7);
   const ground = new Uint8Array(W * H),
@@ -106,26 +108,29 @@ export function mine(c: GameCtx, radio = false) {
       silence = 1.5;
     }
   }
+  const quota = () => Math.floor((depth * c.goal) / stages);
   function stock() {
-    if (!radio || c.progress >= c.goal) {
+    if (!radio || c.progress >= quota()) {
       kit = undefined;
       return;
     }
-    kit = c.round(2);
+    kit = c.round(3);
+    read = 3.2;
     silence = 2;
     const row = supply === 0 ? 2 : Math.floor(pos / W) >= 5 ? 1 : 8;
-    bins = [at(0, row), at(8, row)];
+    bins = [at(0, row), at(4, row === 8 ? 2 : row), at(8, row)];
+    if (bins[1] === pos) bins[1] = at(4, 1);
+    held = tap = -1;
   }
   function collect() {
     const i = bins.indexOf(pos);
     if (!kit || i < 0) return;
     const w = kit.target,
       ok = kit.options[i] === w;
-    c.answer(ok, X(pos), Y(pos), undefined, true);
-    c.setPrompt({ es: w.es, en: w.en, emoji: w.emoji, say: w.es });
+    c.answer(ok, X(pos), Y(pos));
     silence = 2;
     hose = ok ? hose + 2 : 3;
-    if(ok) drill = Math.max(8,drill);
+    if (ok) drill = Math.max(8, drill);
     helmet = ok ? 1 : 0;
     bonus = ok ? 1.7 : -1.7;
     kit = undefined;
@@ -218,7 +223,7 @@ export function mine(c: GameCtx, radio = false) {
     }
   }
   function step(d: number) {
-    if (walking || exit || away || d < 0) return;
+    if (read || walking || exit || away || d < 0) return;
     face = d;
     const n = adjacent(pos, d);
     if (blocked(n)) return;
@@ -248,7 +253,7 @@ export function mine(c: GameCtx, radio = false) {
     return 0;
   }
   function pump() {
-    if (away || exit || carrying) return;
+    if (read || away || exit || carrying) return;
     held = tap = -1;
     pumping = true;
     nozzle = 0.42;
@@ -335,6 +340,10 @@ export function mine(c: GameCtx, radio = false) {
   function tick(dt: number) {
     if (c.over) return;
     dt *= c.speed;
+    if (read > 0) {
+      read = Math.max(0, read - dt);
+      return;
+    }
     time += dt;
     food -= dt;
     drill -= dt;
@@ -363,7 +372,7 @@ export function mine(c: GameCtx, radio = false) {
       exit -= dt;
       if (exit <= 0) {
         exit = 0;
-        if (depth === stages) c.finish(true);
+        if (depth === stages) c.finish(c.progress >= c.goal);
         else setup();
       }
       return;
@@ -382,7 +391,10 @@ export function mine(c: GameCtx, radio = false) {
     }
     walking = Math.max(0, walking - dt);
     if (!walking) {
-      if (!kit && !bonus && c.progress < c.goal && c.goal - c.progress > stages - depth && supply >= 1) stock();
+      if (!kit && !bonus && c.progress < quota() && supply >= 1 && !pumping) {
+        stock();
+        return;
+      }
       collect();
       if (pos === miner && !saved) {
         saved = true;
@@ -393,7 +405,7 @@ export function mine(c: GameCtx, radio = false) {
         flare = 1.4;
         helmet = 1;
       }
-      if (pos === entry && saved && !beasts.length) {
+      if (pos === entry && saved && !beasts.length && (!radio || c.progress >= quota())) {
         if (perfect) c.extraCoins += 2;
         exit = 1.7;
         c.sfx("good");
@@ -501,13 +513,13 @@ export function mine(c: GameCtx, radio = false) {
           y = Y(bins[i]);
         slab(g, x - 35, y - 39, 70, 78, "#21788f", 15);
         slab(g, x - 15, y - 45, 30, 8, "#c2ffff", 3);
-        c.item(g, w, kit!.mode, x, y, 66, { hl: +(c.hintOn && w === kit!.target) });
+        c.item(g, w, kit!.mode, x, y, 68, { box: 71, hl: +(c.hintOn && w === kit!.target) });
       });
     if (bridge >= 0) caption(g, "rompe", X(bridge), Y(bridge), 19);
     if (food > 0) caption(g, (depth % 2 ? "🥕" : "🍅") + Math.ceil(food), X(at(4, 4)), Y(at(4, 4)), 32);
     if (gem >= 0) caption(g, "💎", X(gem), Y(gem), 32);
     for (let i = 0; i < 3; i++) caption(g, ["arriba", "en medio", "abajo"][i], 360, Y(i * 3 * W) - 24, 17, "#ffeab1");
-    const open = saved && !beasts.length;
+    const open = saved && !beasts.length && (!radio || c.progress >= quota());
     slab(g, X(entry) - 36, Y(entry) - 33, 72, 67, open ? "#1a996b" : "#35415c");
     caption(g, open ? "↑" : "▥", X(entry), Y(entry), 46, open ? "#a8ffda" : "#ddddfc");
     if (!saved) {
@@ -583,60 +595,33 @@ export function mine(c: GameCtx, radio = false) {
     slab(g, 0, 163, 720, 56, "#1e1631", 0);
     caption(g, "◆ " + depth + " / " + stages, 84, 193);
     caption(g, "◉  " + beasts.length, 244, 193);
-    caption(
-      g,
-      carrying ? "↑   LIFT" : open ? "↑   LIFT" : saved ? "✓  RESCUED" : "✦  RESCUE",
-      505,
-      193,
-      25,
-      open ? "#85ffce" : "#ffdd7b",
-    );
-    slab(g, 0, 880, 720, 120, "#17132b", 0);
-    for (let i = 0; i < 4; i++) {
-      slab(g, 10 + 130 * i, 891, 122, 99, face === i ? "#176476" : "#393254", 16);
-      caption(g, arrows[i], 71 + i * 130, 935, 48);
-    }
-    slab(g, 531, 891, 179, 99, pumping ? "#e68358" : "#ffcb64", 15);
-    caption(
-      g,
-      carrying
-        ? "↑"
-        : hook
-          ? Math.floor(hook.fill * 4) + " / 4"
-          : drill > 0
-            ? "⚡ " + Math.ceil(drill)
-            : bonus < 0
-              ? "⚠ −1 ⛑"
-              : pumping
-                ? "•••"
-                : "PUMP ×" + hose,
-      620,
-      941,
-      29,
-      "#30203c",
-    );
-    if (exit || flare > 0 || time < 2.3) {
-      slab(g, 105, 413, 510, 75, "#1a142cf0", 18);
-      caption(g, exit ? "↑  LIFT" : flare > 0 ? "↑   TO LIFT" : "DIG  •  RESCUE  •  RETURN", 360, 451, 30);
-    }
+    caption(g, carrying || open ? "↑" : saved ? "✓" : "✦", 525, 193, 34);
+    slab(g, 270, 862, 180, 104, pumping ? "#e68358" : "#ffcb64", 18);
+    caption(g, hook ? Math.floor(hook.fill * 4) + "/4" : "✦ ×" + hose, 360, 920, 32, "#30203c");
+    if (exit || flare > 0) caption(g, "↑", 360, 424, 64);
   }
   function order(d: number) {
-    if (away || exit) return;
+    if (read || away || exit) return;
     release();
     tap = d;
     face = d;
   }
   function pilot() {
-    if (away || exit || walking || pumping) return;
+    const step = plan(kit ? bins[kit.options.indexOf(kit.target)] : -1);
+    if (step != null) {
+      order(step % 4);
+      if (step >= 4) pump();
+    }
+  }
+  function plan(goal: number) {
+    if (read || away || exit || walking || pumping) return;
     let nearest = -1,
       best = Infinity;
     for (const b of beasts) {
       if (b.ghost) continue;
       for (let d = 0; d < 4; d++)
         if (!carrying && range(b.pos, d)) {
-          face = d;
-          pump();
-          return;
+          return d + 4;
         }
       const dist = Math.abs(X(b.pos) - X(pos)) + Math.abs(Y(b.pos) - Y(pos));
       if (dist < best) {
@@ -644,15 +629,8 @@ export function mine(c: GameCtx, radio = false) {
         nearest = b.pos;
       }
     }
-    const target = kit
-      ? bins[kit.options.indexOf(kit.target)]
-      : carrying
-        ? entry
-        : nearest >= 0 && nearest !== pos
-          ? nearest
-          : !saved
-            ? miner
-            : entry;
+    const target =
+      goal >= 0 ? goal : carrying ? entry : nearest >= 0 && nearest !== pos ? nearest : !saved ? miner : entry;
     let d = path(pos, target, true);
     if (d < 0 || !safe(pos)) {
       for (let i = 0; i < 4; i++) {
@@ -663,20 +641,20 @@ export function mine(c: GameCtx, radio = false) {
         }
       }
     }
-    if (d >= 0) order(d);
+    if (d >= 0) return d;
   }
-  onSurge(c, () => { drill=12; helmet=1; hose+=3; });
+  onSurge(c, () => {
+    drill = 12;
+    helmet = 1;
+    hose += 3;
+  });
   return {
     update: tick,
     draw: paint,
     solve: pilot,
     down(p: Pt) {
-      if (p.y >= 880) {
-        if (p.x >= 528) pump();
-        else {
-          held = clamp(Math.floor(p.x / 130), 0, 3);
-          order(held);
-        }
+      if (p.y >= 862) {
+        pump();
         return;
       }
       const dx = p.x - X(pos),
@@ -694,8 +672,11 @@ export function mine(c: GameCtx, radio = false) {
     dir(d: string) {
       order(dirs.indexOf(d));
     },
+    plan,
     act: pump,
+    destroy: remove,
     dbg: () => ({
+      read,
       pos,
       face,
       depth,
