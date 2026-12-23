@@ -745,6 +745,7 @@ export function pathCall(g:any,side:boolean,id:number){
  const b=g.goal(),s=g.s
  if(!s.trace&&b&&g.task()[3].some((p:any)=>side?(!s.phase&&['other','wrong'].includes(p[3])||p[3]==='falseBlock'&&b[3]==='bump'):p.move==='miss'&&p.z===b.z)){
   const move=side?b[3]:b.move
+  if(id===2&&['wait','push','catch'].includes(move))return g.task()[0]+' · '+(move==='wait'?'Espera':move==='push'?'Acción y empuja':'Salta encima')
   if(s.cart&&side&&s.rails?.some((x:number)=>x>s.x&&x-s.x<3.6))return '¡Salta la barrera!'
   if(move==='green'||move==='traffic')return s.clock%4<2.45?'Pasa':'Espera'
   if(move==='clock')return s.clock%2<=1?'¡Ahora! · Acción':'Espera la señal'

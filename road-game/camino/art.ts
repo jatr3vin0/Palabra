@@ -280,6 +280,23 @@ export function ink(c:CanvasRenderingContext2D){
  case 'feather':oval(0,-45,15,38,cream);line(wood,3,0,-62,-9,-9);break;
  case 'rock':poly('#4e4655',-39,-3,-36,-41,-13,-63,17,-60,35,-34,37,-2);poly('#877e89',-36,-41,-13,-63,17,-60,35,-34,-6,-24);break;
  case 'switch':case 'speaker':box(-28,-62,56,61,dark,7);if(k==='switch'){box(-14,-49,28,32,cream);box(-12,-44,24,11,red)}else{oval(0,-31,21,21,wood);oval(0,-31,12,12,dark)}break;
+ case 'lakePool':case 'reedPool':{
+  const reeds=k==='reedPool'
+  oval(0,-8,65,22,reeds?'#785633':'#d7b375')
+  oval(0,-13,62,19,reeds?'#61954b':'#249ce9')
+  if(reeds){
+   for(const x of [-40,-26,32,45]){
+    line('#325732',5,x,-15,x-6,-61)
+    box(x-11,-76,10,24,'#844421',5)
+   }
+   at(0,-12,.36,()=>draw('lily'))
+  }else{
+   for(const x of [-32,8])line(cream,4,x,-16,x+23,-16)
+   poly(cream,-4,-30,-4,-76,29,-30)
+   poly(wood,-26,-28,35,-28,21,-17,-15,-17)
+  }
+  break
+ }
  case 'lily':oval(0,0,69,16,leaf);at(0,-2,.43,()=>draw('flower'));break;
  case 'sunset':oval(0,-58,50,50,'#bf536f');oval(0,-39,32,32,gold);box(-47,-42,94,27,wood);line(red,5,-37,-35,37,-35);break;
  case 'hatch':case 'pad':box(-55,-12,110,15,dark);box(-45,-18,90,12,red);break;

@@ -11,7 +11,9 @@ for(let seed=1;seed<=25;seed++){
   const b=g.goal(),d=s.z-length*s.n;
   const fail=seed===2&&!missed.has(s.n);
   let x=b?.x||0;
-  if(fail)x=x>0?-2.5:2.5;
+  // Miss the route in empty space. Choosing actual decoys on every
+  // stretch now ends the run (tested separately in field-test.mjs).
+  if(fail)x=s.n===10?-2.5:0;
   if(seed===3&&s.n===6)x=0;
   if(s.delay){if(missed.has(s.n)&&last!=='reset')throw Error(JSON.stringify([seed,s.n,s.z,s.x,s.phase,log.slice(-3)]));missed.add(s.n);last='reset'}
   if(s.stopReason?.includes('Cofre'))g.down();

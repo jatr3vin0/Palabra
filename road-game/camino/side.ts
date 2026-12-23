@@ -8,21 +8,21 @@ export type Zone={name:string,width:number,spawn:number[],shelves:number[][],pit
 export type SidePath={id:number,name:string,start:string,world:string,sections:Zone[]};
 export function platform(course:SidePath,seed:number,send:(event:string,data?:any)=>void,armor:ArmorInput={}){
  const peak=course.id===14,climb=course.id===3||course.id===31||course.id===32||course.id===36||peak||course.id===15;
- const s={engaged:false,ghost:0,echoes:[] as Echo[],level:course.id,city:course.id===39,trellis:course.id===36,sag:0,tombs:course.id===33,abyss:course.id===32,mounts:course.id===31,prison:course.id===30,promise:false,pulses:0,garden:course.id===28,loop:0,letters:'',roofs:course.id===25,trial:course.id===24,inn:course.id===22,cavern:course.id===21,palace:course.id===18,stopper:false,maul:course.id===16,counter:0,rails:[0,0],winch:0,shock:0,arbor:course.id===15,brace:false,fracture:new Map<number,number>(),burden:course.id===12,released:0,peak,roots:course.id===13,hill:course.id===12,stroll:false,cart:0,pair:0,...equipment(armor),work:course.id===10,travel:0,depart:0,fromY:0,halt:0,dug:false,bath:course.id===9,water:0,dive:0,stroke:0,highExit:false,raftY:0,forge:course.id===8,belt:0,jam:false,valves:0,frozen:false,twins:course.id===7,red:false,steady:false,wallTime:0,vehicle:'',dust:course.id===6,clean:0,drained:false,body:1,wind:0,court:course.id===5,locks:0,helmet:false,returnLift:0,bow:0,freed:false,climb,boost:0,boat:0,wall:0,aid:false,paint:[] as Point[],lift:false,x:0,y:0,vx:0,v:0,n:0,phase:0,clock:0,room:0,index:0,dir:1,ground:true,buffer:0,coyote:.09,jumps:0,
+ const s={sample:"",sampleUntil:0,engaged:false,ghost:0,echoes:[] as Echo[],level:course.id,city:course.id===39,trellis:course.id===36,sag:0,tombs:course.id===33,abyss:course.id===32,mounts:course.id===31,prison:course.id===30,promise:false,pulses:0,garden:course.id===28,loop:0,letters:'',roofs:course.id===25,trial:course.id===24,inn:course.id===22,cavern:course.id===21,palace:course.id===18,stopper:false,maul:course.id===16,counter:0,rails:[0,0],winch:0,shock:0,arbor:course.id===15,brace:false,fracture:new Map<number,number>(),burden:course.id===12,released:0,peak,roots:course.id===13,hill:course.id===12,stroll:false,cart:0,pair:0,...equipment(armor),work:course.id===10,travel:0,depart:0,fromY:0,halt:0,dug:false,bath:course.id===9,water:0,dive:0,stroke:0,highExit:false,raftY:0,forge:course.id===8,belt:0,jam:false,valves:0,frozen:false,twins:course.id===7,red:false,steady:false,wallTime:0,vehicle:'',dust:course.id===6,clean:0,drained:false,body:1,wind:0,court:course.id===5,locks:0,helmet:false,returnLift:0,bow:0,freed:false,climb,boost:0,boat:0,wall:0,aid:false,paint:[] as Point[],lift:false,x:0,y:0,vx:0,v:0,n:0,phase:0,clock:0,room:0,index:0,dir:1,ground:true,buffer:0,coyote:.09,jumps:0,
   coins:0,pickedCoins:0,shards:0,deaths:0,done:false,carry:'',delay:0,fx:0,notice:'',note:0,reported:[] as (boolean|null)[],
   pushed:0,charge:0,chaser:-1,mirror:0,lit:false,hatch:false,light:0,throwX:0,throwY:0,projectile:'',safe:[0,0],checkpoint:[0,0],fall:0,
   awning:false,race:0,echo:0,ladder:0,stun:0,hold:0,stars:0,awarded:0,spent:0};
- limitHearts(s,send)
+ limitHearts(s,send,course.id===2?2:Infinity)
  const shortcuts=[[24,0,1,49,0],[49,0,2,34,4],[34,4,4,24,0],[39,8,8,39,4],[24,4,16,57,0]];
  const zone=()=>course.sections[s.room],task=()=>zone().words[s.index];
  const goals=()=>task()[3].filter(p=>p[3]!=='wrong'&&p[3]!=='falseBlock'&&p[3]!=='other');
  const goal=():Point=>{
-  const a=goals()[s.phase];if(task()[0]==='fuego'&&!s.carry)return [8,1.7,'fountain','refill'];
+  const a=goals()[s.phase];if(task()[0]==='fuego'&&!s.carry)return [zone().words[0][3][0][0],1.7,'fountain','refill'];
   if(a?.[3]==='exit'&&s.water)return [a[0],3,a[2],a[3]];
   if(a?.[3]==='choice'&&s.x<7)return [4,0,'chain','climb',4];
   if(a?.[3]==='winches'&&s.winch===1)return [a[4]!,4,a[2],a[3],a[0]];
   if(a?.[3]==='bird')return [a[0]+5*Math.sin(s.clock*2),a[1],a[2],a[3]];
-  return a?.[3]==='catch'?[a[0]+Math.sin(s.enemyTime*1.55)*1.8,...a.slice(1)] as Point:a
+  return a?.[3]==='catch'?[a[0]+Math.sin(s.enemyTime*1.55)*(course.id===2?.65:1.8),...a.slice(1)] as Point:a
  };
  const tray=(x:number)=>Math.cos(s.clock*2.25+x*.24);
  const shelves=()=>zone().shelves.filter(p=>p[3]===7&&(s.fracture.get(p[0])??Infinity)>s.clock||!p[3]&&(!s.twins||!s.red||s.room!==1||s.steady||tray(p[0])>-.4)||p[3]===5&&s.steady||p[3]===6&&s.wallTime>0||p[3]===1&&s.hatch||p[3]===2&&s.awning||p[3]===3&&s.lit||p[3]===4&&s.aid);
@@ -63,7 +63,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
  load();
  function flash(t:string){s.note=1.45;s.notice=t}
  function coin(n:number){
-  if(Math.floor(s.coins/30)<Math.floor((s.coins+n)/30)){const full=s.lives===5;s.lives++;if(!full)flash('Una vida más')}
+  if(Math.floor(s.coins/30)<Math.floor((s.coins+n)/30)){const before=s.lives;s.lives++;if(s.lives>before)flash('Una vida más')}
   s.coins+=n;send('coin')
  }
  const contactHits=new Set<string>()
@@ -77,6 +77,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
  }
  function rejectAnswer(cue=''){
   report(false)
+  if(course.id===2)s.trace=6
   const ended=wrongAnswer(s,send,task()[0])
   if(!ended){
    flash(cue||task()[2].split('.')[0])
@@ -99,13 +100,13 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
   s.cart=s.pair=s.belt=s.dive=0;s.frozen=false;s.body=1;s.aid=true;if(!answer)report(false);send('bad');s.delay=s.engaged?0:1.25;send('speak',task()[2]);
   if(task()[0]==='silla')s.hatch=false;
   s.carry='';
-  if(task()[0]==='fuego'){position(8,1.7);s.checkpoint=[8,1.7]}
+  if(task()[0]==='fuego'){s.checkpoint=[zone().words[0][3][0][0],1.7]}
   s.pushed=s.charge=s.echo=s.race=0;s.phase=0;s.chaser=-1;s.projectile='';
   contactHits.clear();position(s.checkpoint[0],s.checkpoint[1])
  }
  function earn(){
   const point=goal();impression(s,s.room,point[0]+s.pushed,point[1],point[2],point[3]);
-  if(goal()[3]==='paint')s.paint.push(goal());s.fx=.44;send('good');if(goal()[3]==='throw')s.awning=true;s.phase++;s.pushed=s.hold=s.charge=0;
+  if(goal()[3]==='paint')s.paint.push(goal());s.fx=.44;send('good');if(goal()[3]==='throw')s.awning=true;s.phase++;if(course.id===2)s.trace=0;s.pushed=s.hold=s.charge=0;
   if(goal())return;if(s.inn)s.halt=2;if(s.cavern)s.stun=3;if(s.arbor)s.brace=true;
   pathHeartPrize(s,s.room,s.index,zone().words.length,task()[0],send)
   s.body=1;s.stroll=false;if(s.dust||s.forge||s.roots)s.clean=Math.max(s.clean,2.6);report(true);coin(s.edge?2:1);s.awarded++;s.phase=0;
@@ -139,7 +140,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
  function near(x:number,y:number,r=1.23){return Math.abs(s.x-x)<r&&Math.abs(s.y-y)<1.1}
  function jump(){if(!s.delay&&!s.done){if(s.water&&s.y<s.water+.2){s.dive=0;s.stroke=.68;s.v=s.garden?12:7.3;if(s.garden){s.jumps=1;s.ground=false;}return}s.buffer=.13}}
  function down(){
-  if(s.done||s.delay||s.ladder||s.boat)return;
+  if(s.done||s.delay||s.ladder||s.boat||s.clock<s.sampleUntil)return;
   const [x,y,k,op,arg]=goal();
   if(op==='either'&&near(99,3)){s.carry='sunflower';earn();return}
   if(s.belt){if(Math.abs(s.belt-arg!)<1.55){s.jam=true;s.belt=0;earn()}else{miss(false,s.belt<arg!?'Demasiado pronto':'Demasiado tarde',false,true)};return}
@@ -151,6 +152,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
    s.projectile=s.carry;s.throwX=s.x;s.throwY=s.y+1;s.carry='';return
   }
   if(!s.phase&&task()[3].some(([a,b,,move])=>['wrong','other'].includes(move)&&near(a,b)&&Math.hypot(a-s.x,b-s.y)<Math.hypot(x-s.x,y-s.y))){
+   selectedPush=-1
    rejectAnswer()
    return
   }
@@ -159,6 +161,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
     if(s.winch===3){s.steady=true;earn()}else flash('Otra palanca');return
   }
   if(near(x,y)){
+   if(course.id===2&&s.engaged&&!s.phase&&op==='push'){selectedPush=s.n;return}
    switch(op){
     case 'loop':s.loop=.01;s.buffer=0;return;
     case 'spell':s.letters+=k;flash(s.letters);if(s.letters===(s.prison?'SUR':'LUZ'))coin(9);break;
@@ -286,6 +289,7 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
  let lastContact='',announced='',hazardContact=''
  let solidProp:(typeof items)[number][number]|undefined
  const solidActions=new Set(['fill','use','pour','take','serve','light','buy','open','unlock','latch','shutter','valve','drain','plant','mix','dig','link','free','stamp','pay','keyGate','stop','thaw','drink','climb','protect','refill','swap','power','dish','halt','healHeart','freeze','promise','giant','tiny'])
+ let wrongTime=0,selectedPush=-1
  function step(dt:number,axis:number,hold=false){
   if(s.done)return;s.clock+=dt;tickGear(s,dt);
   for(const k of ['ghost','halt','stroke','dive','wallTime','clean','wind','bow','returnLift','delay','buffer','coyote','fx','note','mirror','hold','stun'] as const)s[k]=Math.max(0,s[k]-dt);
@@ -402,10 +406,10 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
     if(result==='heart')send('impact',barrier)
    }
   }
-  if(solidActions.has(op)&&Math.abs(s.x-x)<2&&Math.abs(s.y-y)<1&&announced!==contactKey){
+  if((course.id!==2||s.phase)&&solidActions.has(op)&&Math.abs(s.x-x)<2&&Math.abs(s.y-y)<1&&announced!==contactKey){
    announced=contactKey;send('callout',task()[0]+' · Acción')
   }
-  if(!s.cart&&!s.travel&&!s.ghost&&s.ground&&Math.abs(s.y-y)<.7&&solidActions.has(op)&&
+  if((course.id!==2||s.phase)&&!s.cart&&!s.travel&&!s.ghost&&s.ground&&Math.abs(s.y-y)<.7&&solidActions.has(op)&&
      Math.abs(priorX-x)>=.559999&&Math.abs(s.x-x)<.56){
    s.x=x+Math.sign(priorX-x)*.56;s.vx=0
    if(lastContact!==contactKey){lastContact=contactKey;send('contact',task()[0]+' · Pulsa Acción')}
@@ -451,7 +455,17 @@ export function platform(course:SidePath,seed:number,send:(event:string,data?:an
     if(s.throwX>zone().width)s.projectile=''
    }
   }
-  if(op==='push'){
+  if(s.clock<s.sampleUntil)return
+  if(course.id===2&&!s.phase&&(op==='wait'||op==='catch')){
+   const other=task()[3].find(p=>p[3]==='wrong')!;
+   const onWrong=near(other[0],other[1])
+   if(!onWrong)wrongTime=0
+   else if(op==='wait'?Math.abs(s.vx)<.1:s.v<0&&s.y>y+.14&&Math.abs(s.x-other[0])<.75){
+    wrongTime+=dt
+    if(wrongTime>=(arg??0)&&wrongTime<10){wrongTime=10;rejectAnswer();return}
+   }
+  }
+  if(op==='push'&&(course.id!==2||!s.engaged||s.phase||selectedPush===s.n)){
    const bx=x+s.pushed,d=Math.sign(arg!-x);
    if(Math.abs(s.y-y)<.75&&s.vx*d>0&&(s.x-bx)*d>=-.89&&(s.x-bx)*d<.25){
     s.pushed+=dt*s.vx*.65;s.x=x+s.pushed-.87*d;

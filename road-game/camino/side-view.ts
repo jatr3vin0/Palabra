@@ -5,11 +5,15 @@ import {platform} from './side.ts';
 import {clamp} from './route.ts';
 export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform>,W:number,H:number){
  const {s,zone,task,goal,items}=g,{box,line,oval,draw,at,text,star,poly}=ink(c);
- const [goalX,goalY,,move]=goal()
+ let [goalX,goalY,,move]=goal()
+ if(s.level===2&&!s.phase&&!s.trace){
+  const other=task()[3].find(p=>p[3]==='wrong')!;
+  goalX=(goalX+other[0])/2;goalY=(goalY+other[1])/2
+ }
  const a=zone(),t=s.clock,baseSize=s.palace?Math.min(H/15,W/16):s.court?Math.min(H/20,W/16):s.climb?Math.min(H/12,W/15):Math.min(H/12,W/12)
  // A throw can start ten units from the receiver. Keep both ends on screen.
  const throwing=move==='throw'||move==='toss'
- const size=throwing?Math.min(baseSize,W/16):baseSize,v=W/size;
+ const size=throwing||s.level===2&&!s.phase?Math.min(baseSize,W/16):baseSize,v=W/size;
  // Favor the direction of the objective, including throws and backtracking.
  const anchor=s.belt||s.x
  const riding=s.cart&&move==='railRun'
@@ -676,7 +680,8 @@ export function sideView(c:CanvasRenderingContext2D,g:ReturnType<typeof platform
  const alternatives=task()[3].filter(([,,,m])=>((m==='other'||m==='wrong')&&!s.phase)||m==='falseBlock'&&op==='bump'&&art!=='brick')
  ;(s as any).origin={u:X(s.x)/W,v:Y(s.y+.9)/H}
  if(s.engaged)(s as any).marker={x:X(gx),y:Y(ty)}
- for(const [x,y,k,m] of [...alternatives,goal()]){
+ if(t<s.sampleUntil)at(clamp(X(s.x),size*1.4,W-size*1.4),Math.max(size*2.5,Y(s.y+2.6)),objectiveScale(s.sample,size*.018),()=>draw(s.sample,t))
+ else for(const [x,y,k,m] of [...alternatives,goal()]){
   if(s.garden&&s.loop&&m==='loop')continue
   const u=['wrong','falseBlock','other'].includes(m)?x:gx;
   oval(X(u),Y(y),size*.86,size*.16,'#fff2aeac');if(m==='board'){
