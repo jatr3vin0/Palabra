@@ -79,6 +79,7 @@ export function createRoadGame(canvas:HTMLCanvasElement,cfg:RoadConfig,onDone:(r
    if(id!==undefined)host.report(id,value);
    if(value===true)pending.get(es)?.shift()
   }
+  if(course.id===2&&extra&&kind==='callout'&&['¡Fuego!','¡Huevo!','Lanza'].includes(data))say(data)
   if(kind==='speak'&&(!fieldMode(course.id)||extra||data!==game.task()[1]))say(extra?data:game.task()[0]);
   if(signals[kind])host.sfx(signals[kind]);
   if(kind==='win'||kind==='lose'){

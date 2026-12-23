@@ -17982,7 +17982,7 @@ function village(main    ,emit                        ,finish         ){
  const items=[
   [2,'barrel','pesado'],[4,'pot','ligero'],[8,'jug','agua'],[14,'jar','espejo'],[22,'bread','pan']
  ].map(([x,k,label])=>({x:+x,k:String(k),label:String(label),taken:false}))
- const s={onRoof:false,mirrorCoins:0,stack:0,x:0,y:0,v:0,dir:1,t:0,gate:false,door:false,fire:[10],carry:'',ash:0,sideAsh:0,key:false,cellarKey:false,cellarChest:false,guardDelay:0,shadowDelay:0,ghost:9,charge:0,mirror:false,cellar:false,hp:2,windup:0,ball:0,egg:true,stun:0,shot:'',shotTime:0,sx:0,dx:1,ride:0,gold:0,tip:'',ttl:0,msg:'',done:false,secret:false,high:false,loaf:false,ovenTime:0,flour:false,inv:0,started:false,flames:15}
+ const s={onRoof:false,mirrorCoins:0,stack:0,x:0,y:0,v:0,dir:1,t:0,gate:false,door:false,fire:[10],carry:'',ash:0,sideAsh:0,key:false,cellarKey:false,cellarChest:false,guardDelay:0,shadowDelay:0,ghost:9,charge:0,mirror:false,cellar:false,hp:2,arena:false,retry:false,queued:false,leaping:false,actionLabel:"",windup:0,ball:0,egg:true,stun:0,shot:'',shotTime:0,sx:0,dx:1,ride:0,gold:0,tip:'',ttl:0,msg:'',done:false,secret:false,high:false,loaf:false,ovenTime:0,flour:false,inv:0,started:false,flames:15}
  const near=(x       ,r=1)=>Math.abs(s.x-x)<r
  const vendor=()=>17+2*Math.sin(s.t*1.7)
  function note(str       ){s.msg=str;s.ttl=1.6;emit('coin')}
@@ -18000,13 +18000,34 @@ function village(main    ,emit                        ,finish         ){
   if(result==='ended'){s.done=true;return}
   const lost=s.gold>0;if(lost)s.gold--;s.x=Math.max(0,s.x-2);s.msg=(s.cellar?'Sombra':s.carry==='key'?'Guardián':s.x>25?'Proyectil':'Golpe')+(lost?' · −1 moneda':' · Salta');s.ttl=1.6;emit('bad')
  }
+ function attack(){
+  s.windup=1.2;s.leaping=false;s.queued=false;s.retry=false
+  emit('callout',s.egg?'¡Huevo!':'¡Fuego!')
+ }
+ function catchEgg(){
+  s.ball=0;s.queued=false;s.carry='egg'
+  note('¡Atrapado!');emit('callout','Lanza')
+ }
  function jump(){
+  if(s.arena&&!s.done&&!s.egg&&!s.shot){
+   if(s.retry)attack()
+   if(!s.leaping)s.queued=true
+   return
+  }
   if(s.done)return
   if(s.y>.02&&!s.ride)return
   s.v=s.carry==='jug'?5:s.charge>.55?12:8;s.charge=0;s.ride=0;emit('jump')
  }
  function down(){
   if(s.done||s.shot)return
+  if(s.arena&&!s.carry){
+   if(s.egg){
+    if(s.retry)attack()
+    if(s.ball&&near(s.ball,1.65))catchEgg()
+    else if(s.windup||s.ball)s.queued=true
+   }
+   return
+  }
   if(s.cellar){
    if(near(15)&&s.y>1){
     s.cellar=false
@@ -18041,13 +18062,12 @@ function village(main    ,emit                        ,finish         ){
    s.shot=s.carry
    s.shotTime=s.t
    s.sx=s.x
-   s.dx=s.dir
+   s.dx=s.shot==='egg'?1:s.dir
    s.carry=''
    if(s.shot==='guard')note('¡Guardia lanzado!')
    return
   }
   if(near(24)&&s.y>1.9){s.x=21.5;note('Falta pan');return}
-  if(s.ball&&s.egg&&near(s.ball,1.65)){s.ball=0;s.carry='egg';note('¡Devuélvelo!');return}
   const item=items.filter(o=>!o.taken&&near(o.x,1.25)).sort((a,b)=>Math.abs(a.x-s.x)-Math.abs(b.x-s.x))[0]
   if(item){item.taken=true;if(item.k==='key')takeKey();else{s.carry=item.k;note(item.label)}return}
   const sidePile=near(19.4,.72)
@@ -18078,12 +18098,12 @@ function village(main    ,emit                        ,finish         ){
   if(s.done)return
   s.t+=dt;s.inv-=dt;s.ttl-=dt;s.stun-=dt
   const mode=s.mirror||s.cellar
-  const tip=s.cellar?'Esquiva la sombra. Salta y pulsa Acción en la salida.':s.mirror?'Busca el corazón y vuelve por la puerta de espejo.':!s.gate?s.carry==='barrel'?'Mira a la derecha y lanza · Acción':s.carry?'Suelta la olla · Acción':'Toma el barril pesado · Acción':s.fire.length?s.carry==='jug'?'Apaga el fuego · Acción':'Recoge agua de la jarra · Acción':!s.door?s.carry==='key'?'Corre hasta la cerradura. Suelta la llave para frenar al guardia.':'Cava dos veces en la ceniza. Lleva la llave a la puerta.':s.x<29?'Ve a pie o salta con pan al tarro':s.carry==='egg'?'Lanza el huevo a la derecha · Acción':s.carry?'Suelta lo que llevas · Acción':s.egg?'Atrapa el huevo · Acción':'Salta sobre el fuego'
-  if(s.tip!==tip){s.tip=tip;emit('speak',tip)}
+  const tip=s.cellar?'Esquiva la sombra. Salta y pulsa Acción en la salida.':s.mirror?'Busca el corazón y vuelve por la puerta de espejo.':!s.gate?s.carry==='barrel'?'Mira a la derecha y lanza · Acción':s.carry?'Suelta la olla · Acción':'Toma el barril pesado · Acción':s.fire.length?s.carry==='jug'?'Apaga el fuego · Acción':'Recoge agua de la jarra · Acción':!s.door?s.carry==='key'?'Corre hasta la cerradura. Suelta la llave para frenar al guardia.':'Cava dos veces en la ceniza. Lleva la llave a la puerta.':'Ve a pie o salta con pan al tarro'
+  if(!s.arena&&s.x<29&&s.tip!==tip){s.tip=tip;emit('speak',tip)}
   if(s.mirror)axis=-axis
   if(axis)s.dir=axis>0?1:-1
   if(held&&!s.y)s.charge+=dt;else if(!held)s.charge=0
-  s.x=clamp(s.x+axis*dt*(s.carry==='jug'?2.4:4.4),mode?10:0,s.cellar?16:s.mirror?19:!s.gate?5.3:s.fire.length?11:!s.door?20.7:33)
+  s.x=clamp(s.x+axis*dt*(s.carry==='jug'?2.4:4.4),mode?10:s.arena?29:0,s.cellar?16:s.mirror?19:!s.gate?5.3:s.fire.length?11:!s.door?20.7:30.5)
   s.v-=20*dt;s.y=Math.max(0,s.y+s.v*dt)
   if(!mode&&near(24,1.1)&&s.y<=2.1&&s.y-s.v*dt>=2.1&&s.v<=0){s.y=2.1;s.v=0;s.onRoof=true}
   else s.onRoof=false
@@ -18099,7 +18119,7 @@ function village(main    ,emit                        ,finish         ){
    }
    if(s.shot==='jar'&&Math.abs(s.sx-s.x)>1){s.mirror=true;s.x=17;s.shot='';return}
    if(s.shot==='barrel'&&s.sx>=6){s.gate=true;s.ovenTime=s.t;s.gold+=2;s.shot='';note('Horno abierto')}
-   if(s.shot==='egg'&&s.sx>34&&s.dx>0){s.hp--;s.shot='';s.gold+=4;note('¡Acierto!')}
+   if(s.shot==='egg'&&s.sx>34&&s.dx>0){s.hp--;s.shot='';s.gold+=4;note('¡Acierto!');s.egg=false}
    if(s.shot&&s.shot!=='guard'&&s.shot!=='egg'&&s.shot!=='jar'&&
       s.stun<=0&&Math.abs(s.sx-vendor())<.5){
     if(s.shot==='bread')items.find(o=>o.k==='bread') .taken=false
@@ -18117,20 +18137,35 @@ function village(main    ,emit                        ,finish         ){
   }
   if(s.ride>0){s.ride-=dt;s.x=vendor();s.y=1.1+s.stack*.88;if(s.ride<.55&&s.ride+dt>=.55)emit('callout','¡Fuera!');if(s.ride<=0){if(!s.high){main.hints=(main.hints||0)+1;s.high=true;note('Pista +1')} s.v=6;s.x+=1.2}}
   else if(s.carry!=='guard'&&s.shot!=='guard'&&near(vendor(),.72)&&s.stun<=0&&s.y>.9&&s.y<1.15&&s.v<0){s.ride=2;s.stack=0;s.gold++;s.stun=3}
-  if(s.x>28&&s.hp>0){
-   if(!s.ball&&!s.shot&&!s.carry){
-    if(!s.windup){
-     s.windup=1.2;s.egg=!s.egg
-     emit('callout',s.egg?'¡Huevo!':'¡Fuego!')
-     note(s.egg?'Huevo · Atrapa':'Fuego · Salta')
-    }
+  if(s.x>=29&&s.hp>0){
+   if(!s.arena&&!s.carry&&!s.shot){s.arena=true;s.egg=false}
+   if(!s.arena){s.tip='Suelta lo que llevas · Acción';return}
+   if(!s.ball&&!s.shot&&!s.carry&&!s.retry){
+    if(!s.windup)attack()
     s.windup=Math.max(0,s.windup-dt)
     if(!s.windup)s.ball=34
    }
    if(s.ball){
-    s.ball-=dt*3.7*(main.stats.enemySlow||1)
-    if(s.ball<s.x+.12){if(s.y<1)hit();s.ball=0}
+    const speed=3.7*(main.stats.enemySlow||1)
+    s.ball-=dt*speed
+    // Keep a correct tap from the warning through contact. Trigger the jump
+    // close to impact so a player who reacts to the voice cannot land early.
+    const gap=s.ball-s.x
+    if(s.queued&&s.egg&&gap<=1.65)catchEgg()
+    else if(s.queued&&!s.egg&&gap<=speed*.38){
+     s.queued=false;s.leaping=true;s.v=8;s.charge=0;emit('jump')
+    }else if(gap<.12){
+     s.ball=0
+     if(!s.egg&&s.leaping){s.egg=true;attack()}
+     else{
+      // One consequence per missed attack. Let the player initiate the retry.
+      hit();s.x=Math.max(29,s.x);s.retry=true
+     }
+    }
    }
+   s.actionLabel=s.carry==='egg'?'Lanza':s.egg&&!s.shot?'Atrapa':''
+   s.tip=s.shot?'¡Huevo en camino!':s.leaping&&!s.retry?'¡Salta!':s.carry?'Huevo · Pulsa Lanza':s.queued?
+    (s.egg?'¡Listo para atrapar!':'¡Salto preparado!'):s.egg?'Huevo · Pulsa Atrapa':'Fuego · Pulsa ↑ para saltar'
   }
   if(!s.hp){s.done=true;main.coins+=s.gold;emit('good');finish()}
  }
@@ -18139,7 +18174,7 @@ function village(main    ,emit                        ,finish         ){
 function paintVillage(c                         ,g                           ,main    ,w       ,h       ){
  const {s,items,vendor}=g,{box,at,draw,text,oval,poly}=ink(c)
  const u=Math.min(w/9,h/7),base=h*.71
- const X=(x       )=>w*.43+(x-s.x)*u*(s.mirror?-1:1)
+ const X=(x       )=>w*(s.arena?.31:.43)+(x-s.x)*u*(s.mirror?-1:1)
  box(0,0,w,h,s.cellar?'#363451':s.mirror?'#4c657e':'#f6ca89')
  if(!world('backdrop',c,w,h,main.level,s.x,false,true)) for(let i=-2;i<21;i++){
   const a=X(i*2)*.65
@@ -18192,7 +18227,7 @@ function paintVillage(c                         ,g                           ,ma
   box(X(24)-u,base-2.1*u,2*u,.21*u,'#5b2f32',4)
   if(s.y>1.85&&Math.abs(s.x-24)<1.5)put(24,'jar',s.carry==='bread'?'atajo':'pan',2.1)
   else put(24,'sign','carga',2.1)
-  put(34,'guard',s.windup?(s.egg?'¡Huevo!':'¡Fuego!'):'×'+s.hp)
+  put(34,'guard',s.windup?(s.egg?'¡Huevo!':'¡Fuego!'):'',0)
   if(s.ball)put(s.ball,s.egg?'egg':'fire','',.4)
   if(s.shot){
    const lift=s.shot==='guard' ? .8*Math.sin(Math.PI*clamp((s.t-s.shotTime)/1.4,0,1)) : 0
@@ -18205,7 +18240,9 @@ function paintVillage(c                         ,g                           ,ma
  const bannerWidth=Math.min(255,w*.78)
  box((w-bannerWidth)/2,banner,bannerWidth,32,'#292840',12)
  const warning=s.cellar&&s.shadowDelay?'Sombra en '+Math.ceil(s.shadowDelay)+' s':s.carry==='key'&&s.guardDelay?'Guardia en '+Math.ceil(s.guardDelay)+' s · Corre →':''
- text(warning||(s.ttl>0?s.msg:s.charge>.55?'¡Salta!':s.gold+' monedas · '+(s.fire.length&&s.gate?'fuego en '+Math.ceil(s.flames)+' s':'mercado')),w/2,banner+21,14)
+ if(s.arena){
+  text(s.retry?'Reintenta · '+(s.egg?'Atrapa':'Salta ↑'):'Huevos devueltos  '+(2-s.hp)+' / 2',w/2,banner+21,14)
+ }else text(warning||(s.ttl>0?s.msg:s.charge>.55?'¡Salta!':s.gold+' monedas · '+(s.fire.length&&s.gate?'fuego en '+Math.ceil(s.flames)+' s':'mercado')),w/2,banner+21,14)
 }
 
 
