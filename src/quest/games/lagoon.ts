@@ -601,8 +601,6 @@ export function lagoon(c: GameCtx, radio = false) {
         if (Math.abs(x - hero.x) < 76) line(g, x, 373, hero.x, hero.y - 56, "#ffc63588", 4);
         c.item(g, w, signal!.mode, x, 312, 86, { box: 102, hl: +(c.hintOn && w === signal!.target) });
       });
-    slab(g, 282, 872, 156, 103, "#328ba2");
-    text(g, "◎", 360, 922, 52);
     if (clear || retry) {
       slab(g, 120, 438, 480, 77, "#172351");
       text(g, clear ? "✦ ✓ ✦" : "↶", 360, 476, 32);

@@ -544,8 +544,6 @@ export function prism(c: GameCtx, radio = false) {
       24,
       hero.h - sea < 120 ? "#ff9770" : "#a1fffc",
     );
-    slab(g, 281, 874, 158, 96, "#227779");
-    text(g, "🌈", 360, 920, 45);
     if (clear || retry) {
       slab(g, 120, 390, 480, 85, "#14203b");
       text(g, clear ? "🌈 ✓" : "↶", 360, 432, 30);

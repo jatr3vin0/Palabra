@@ -22,7 +22,7 @@ const N = 12,
   delta = [-1, -N, N, 1];
 const row = (a: number) => Math.floor(a / N),
   X = (a: number) => 52 + (a % N) * 56,
-  Y = (a: number) => 222 + row(a) * 56;
+  Y = (a: number) => 222 + row(a) * 48;
 const distance = (a: number, b: number) => Math.abs((a % N) - (b % N)) + Math.abs(row(a) - row(b));
 function step(a: number, d: number) {
   const b = a + delta[d];
@@ -395,10 +395,10 @@ export function orchard(c: GameCtx, radio = false) {
       const x = X(i),
         y = Y(i);
       g.fillStyle = (row(i) + i) % 2 ? "#234740" : "#20423e";
-      g.fillRect(x - 28, y - 28, 56, 56);
+      g.fillRect(x - 28, y - 24, 56, 48);
       if (rocks.has(i)) {
         slab(g, x - 27, y - 26, 54, 54, "#263339", 8);
-        slab(g, x - 26, y - 26, 52, 43, "#748384", 8);
+        slab(g, x - 26, y - 22, 52, 39, "#748384", 8);
         line(g, x - 18, y - 18, x + 14, y - 18, "#b9c8b9", 5);
       }
     }
@@ -424,7 +424,7 @@ export function orchard(c: GameCtx, radio = false) {
         " / " +
         molt,
       360,
-      866,
+      813,
       18,
     );
     if (call)
@@ -460,7 +460,7 @@ export function orchard(c: GameCtx, radio = false) {
             : i % 2
               ? "#50d0a3"
               : "#63e391";
-      if (b !== undefined) line(g, x, y, X(b), Y(b), col, 32);
+      if (b !== undefined && distance(a, b) === 1) line(g, x, y, X(b), Y(b), col, 32);
       oval(g, x, y, i ? 20 : 25, i ? 20 : 25, col);
       if (!i)
         for (const s of [-1, 1]) {

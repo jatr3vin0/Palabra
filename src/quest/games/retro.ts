@@ -1020,6 +1020,8 @@ export const comando: GameDef = mission({
     const modules = [3 + (ctx.level % 3), 3 + (ctx.level % 4), 5 + Math.floor(ctx.level / 3)];
     const names = ["pulso", "ráfaga", "onda", "plasma"];
     const GROUND = 930;
+    // Reserve the thumb strip without changing jump physics or projectile ranges.
+    const camera = 136;
     const rank = tier(ctx);
     type Rb = { w: Word; x: number; y: number; vx: number; fly: boolean; dead: number; delay: number };
     const P = { x: 160, y: GROUND, vy: 0, inv: 0 };
@@ -1099,7 +1101,7 @@ export const comando: GameDef = mission({
         ctx.fx.popup(P.x, 740, shield ? "dañado" : "roto", "#fff");
         return;
       }
-      ctx.hurt(P.x, P.y - 50);
+      ctx.hurt(P.x, P.y - camera - 50);
       ammo = gun = food = 0;
       P.x = 108;
       distance = checkpoint;
@@ -1326,7 +1328,7 @@ export const comando: GameDef = mission({
               ctx.fx.burst(e.x, e.y - 40, "#ff8d40", 44);
               e.dead = 0.001;
               const ok = e.w.id === rd.target.id;
-              ctx.answer(ok, e.x, e.y - 40, rd.target);
+              ctx.answer(ok, e.x, e.y - camera - 40, rd.target);
               if (!ok) {
                 wait = 0.85;
                 for (const o of rb) o.dead = 0.001;
@@ -1389,6 +1391,8 @@ export const comando: GameDef = mission({
           217,
           { size: 24, color: "#fff" },
         );
+        g.save();
+        g.translate(0, -camera);
         if (!boss && crate < 795) {
           const y = crateType % 2 ? 890 : 784;
           if (!(crateType % 2)) runner(g, crate, y + 30, ctx.t, "#7dffca");
@@ -1428,15 +1432,15 @@ export const comando: GameDef = mission({
             stroke: "#162543",
             sw: 7,
           });
-        slab(g, 32, 353, 147, 74, "#16253c", 18);
-        txt(g, "pulso " + grenades, 105, 389, { size: 24, color: "#8ef4ff" });
+        slab(g, 32, 353 + camera, 147, 74, "#16253c", 18);
+        txt(g, "pulso " + grenades, 105, 389 + camera, { size: 24, color: "#8ef4ff" });
         if (vehicle > 0) {
           slab(g, P.x - 78, P.y - 60, 169, 53, "#35768d", 15);
           for (let j = -1; j <= 1; j++) oval(g, P.x + j * 53, P.y - 15, 24, 24, "#21314a");
           txt(g, "carro " + vehicle, P.x, P.y - 133, { size: 22, color: "#fff", stroke: "#192343", sw: 5 });
         }
         g.fillStyle = "#cf9144";
-        g.fillRect(0, GROUND, 720, 80);
+        g.fillRect(0, GROUND, 720, 80 + camera);
         g.fillStyle = "#e3b062";
         g.fillRect(0, GROUND, 720, 8);
         g.fillStyle = "rgba(90,50,10,.35)";
@@ -1444,7 +1448,7 @@ export const comando: GameDef = mission({
         if (!boss) {
           if (zone === 2) {
             g.fillStyle = "#126990";
-            g.fillRect(0, 930, 720, 70);
+            g.fillRect(0, 930, 720, 70 + camera);
             for (let i = 0; i < 11; i++) slab(g, P.x - 101 + i * 19, 930, 18, 31, "#bf7a3b", 6);
             if (distance > 2140 && distance < 2480)
               txt(g, "¡corre! →", 360, 463, { size: 28, color: "#fff", stroke: "#a1292f", sw: 6 });
@@ -1499,11 +1503,12 @@ export const comando: GameDef = mission({
         }
         if (P.inv <= 0 || Math.floor(ctx.t * 12) % 2 === 0) runner(g, P.x, P.y, ctx.t, "#e69845");
         if (P.inv > 0) ring(g, P.x, P.y - 44, 58, "#8ffcff");
+        g.restore();
         void aim;
       },
       down(p) {
         if (p.x < 190 && p.y > 336 && p.y < 443) pulse();
-        else shoot(p);
+        else shoot({ x: p.x, y: p.y + camera });
       },
       dir(d) {
         if (d === "up") jump();
@@ -1542,7 +1547,7 @@ export const comando: GameDef = mission({
         if (boss) {
           if (cool > 0 || fin) return;
           const y = modules[0] ? 520 : modules[1] ? 818 : 662;
-          return { x: 531, y };
+          return { x: 531, y: y - camera };
         }
         const t = rb.find((e) => e.w.id === rd.target.id && e.dead <= 0 && e.delay <= 0 && e.x < 700 && e.x > P.x + 60);
         if (!t || cool > 0 || wait > 0) return undefined;
@@ -1562,7 +1567,7 @@ export const comando: GameDef = mission({
             e.x < tx + 20 &&
             Math.abs((e.x - mx) * (ty - my) - (e.y - 40 - my) * (tx - mx)) / L < 70,
         );
-        return blocked ? undefined : { x: tx, y: ty };
+        return blocked ? undefined : { x: tx, y: ty - camera };
       },
     };
   },

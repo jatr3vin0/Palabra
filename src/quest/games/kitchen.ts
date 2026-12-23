@@ -399,6 +399,9 @@ export function kitchen(c: GameCtx, radio = false) {
   function draw(g: G) {
     g.fillStyle = "#27172e";
     g.fillRect(0, 0, 720, 1000);
+    g.save();
+    g.translate(0, 47);
+    g.scale(1, 0.84);
     for (let i = 0; i < 5; i++) {
       const y = Y(i * width);
       for (let j = 0; j < 12; j++) slab(g, j * 60 + 2, y - 95, 55, 78, (i + j) % 2 ? "#36223b" : "#39253d", 6);
@@ -468,9 +471,11 @@ export function kitchen(c: GameCtx, radio = false) {
       for (let i = -1; i <= 1; i++) oval(g, i * 15, -92, 15, 14, "#fff9e8");
       g.restore();
     }
+    g.restore();
     slab(g, 0, 160, 720, 45, "#151229", 0);
     label(g, "★  " + shift + " / 2", 105, 182);
     label(g, "🍔   " + layers.filter((l) => l.row === base).length + " / " + layers.length, 360, 182);
+    label(g, "✦ " + pepper, 480, 182, 20);
     label(g, rush > 0 ? "⚡ " + Math.ceil(rush) : "↳ × " + combo, 601, 182);
     if (call)
       for (let i = 0; i < 3; i++) {
@@ -479,8 +484,6 @@ export function kitchen(c: GameCtx, radio = false) {
         slab(g, x - 58, 207, 116, 95, player.at === orderX[i] ? "#fba74b" : "#14445b", 16);
         c.item(g, w, call.mode, x, 253, 79, { box: 92, hl: +(c.hintOn && w === call.target) });
       }
-    slab(g, 272, 864, 176, 102, "#ffca57", 16);
-    label(g, call && orderX.includes(player.at) ? "↓" : "✦ × " + pepper, 360, 916, 35, "#432538");
     if (win || retry) {
       slab(g, 145, 424, 430, 80, "#18162c");
       label(g, win ? "★ ✓ ★" : "↶", 360, 464, 30);

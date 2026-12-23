@@ -19,7 +19,7 @@ export const bombas: GameDef = {
 };
 const N = 81,
   X = (p: number) => 72 + 72 * (p % 9),
-  Y = (p: number) => 257 + 72 * Math.floor(p / 9);
+  Y = (p: number) => 257 + 61 * Math.floor(p / 9);
 const dirs: Dir[] = ["left", "up", "down", "right"];
 function adj(p: number, d: number) {
   if (
@@ -420,7 +420,9 @@ export function vault(c: GameCtx, radio = false) {
       if (a.delay <= 0) {
         paths(a.pos);
         const lure = seeds.find(
-          (s) => Math.abs(X(s.pos) - X(a.pos)) + Math.abs(Y(s.pos) - Y(a.pos)) <= 72 * (a.kind ? 3 : 5),
+          (s) =>
+            Math.abs(X(s.pos) - X(a.pos)) + 72 * Math.abs(Math.floor(s.pos / 9) - Math.floor(a.pos / 9)) <=
+            72 * (a.kind ? 3 : 5),
         );
         let d = step[lure?.pos ?? (a.kind === 2 ? (trail[2] ?? pos) : pos)];
         if (!lure && a.kind === 1 && a.prev !== a.pos && Math.floor(time * 2) % 3 === 1) {
@@ -499,13 +501,13 @@ export function vault(c: GameCtx, radio = false) {
     for (let i = 0; i < N; i++) {
       const x = X(i),
         y = Y(i);
-      slab(g, x - 35, y - 35, 70, 70, i % 2 ? "#32305a" : "#2b2a50", 8);
+      slab(g, x - 35, y - 30, 70, 60, i % 2 ? "#32305a" : "#2b2a50", 8);
       if (wall[i] === 1) {
-        slab(g, x - 33, y - 34, 66, 69, "#555b89");
-        slab(g, x - 30, y - 32, 60, 51, "#8491bf");
+        slab(g, x - 33, y - 29, 66, 59, "#555b89");
+        slab(g, x - 30, y - 27, 60, 45, "#8491bf");
         slab(g, x - 17, y - 21, 34, 26, "#59648f");
       } else if (wall[i] === 2) {
-        slab(g, x - 33, y - 33, 66, 66, "#bc7347");
+        slab(g, x - 33, y - 29, 66, 58, "#bc7347");
         slab(g, x - 26, y - 26, 52, 52, "#763947");
         for (const k of [-1, 1]) line(g, x - 23, y + k * 23, x + 23, y - k * 23, "#eea955", 9);
         if (i === exit) {
@@ -530,7 +532,7 @@ export function vault(c: GameCtx, radio = false) {
         const x = X(slots[i]),
           y = Y(slots[i]),
           w = call.options[i];
-        slab(g, x - 34, y - 34, 68, 68, "#1b7277");
+        slab(g, x - 34, y - 30, 68, 60, "#1b7277");
         c.item(g, w, call.mode, x, y, 68, { box: 70, hl: +(c.hintOn && call.target === w) });
       }
     for (const a of seeds) {
@@ -563,8 +565,6 @@ export function vault(c: GameCtx, radio = false) {
     label(g, (remote ? "📡" : "") + (glove ? "🧤" : "") + (kick ? "👟" : "") + "◉ " + masks.length, 269, 191);
     label(g, flash > 0 ? T.vaultRange : "✦ " + range, 435, 191, flash > 0 ? 21 : 26);
     label(g, Math.ceil(left) + " s", 621, 191, 26, left < 10 ? "#ff8051" : "#ffdd92");
-    slab(g, 280, 866, 160, 110, "#b94679");
-    label(g, "✦", 360, 920, 53);
     if (retry || clear) {
       slab(g, 138, 445, 444, 84, "#171642");
       label(g, clear ? "✦ ✓ ✦" : "↶", 360, 487, 32);

@@ -361,6 +361,10 @@ async function play({ id, level, test, pack, realtime = false, replay = false, f
         const p = scene.plan(state.signal && !blind ? pick() : 0);
         hold(p?.dx ?? 0, p?.dy ?? 0, !!p?.fire);
       } else if (id === "nieve") {
+        if (!state.shield && !state.read && document.getElementById("pal-power")?.matches(":enabled")) {
+          if (controller) button(4);
+          else document.getElementById("pal-power").click();
+        }
         const p = scene.plan(state.supply && !blind ? pick() : 0);
         hold(p?.dx ?? 0, p?.dy ?? 0, !!p?.fire);
       } else if (id === "selva") {
@@ -486,6 +490,17 @@ async function play({ id, level, test, pack, realtime = false, replay = false, f
           if (d) input(d);
         }
       } else if (id === "comecocos") {
+        // Spend a stored fright charge before entering the next unprotected corridor.
+        if (
+          !state.wait &&
+          state.read <= 0 &&
+          state.fright < 0.4 &&
+          state.steps > 0 &&
+          document.getElementById("pal-power")?.matches(":enabled")
+        ) {
+          if (controller) button(4);
+          else document.getElementById("pal-power").click();
+        }
         if (state.read <= 0 && state.want < 0) {
           const d = scene.plan(!blind && state.fruit.length ? state.fruit[pick()] : -1);
           if (d) input(d);
@@ -921,6 +936,10 @@ async function play({ id, level, test, pack, realtime = false, replay = false, f
         }
       } else if (id === "aventura") {
         const { gate, x, vx, vy, age, on, wall, edge, foe, positions, guardian, lair, attack, dodges, throwV } = state;
+        if (!gate && foe && state.inv < 0.25 && document.getElementById("pal-power")?.matches(":enabled")) {
+          if (controller) button(4);
+          else document.getElementById("pal-power").click();
+        }
         let run = 1,
           jump = on ? wall || edge || foe : vy < 0,
           use = false;

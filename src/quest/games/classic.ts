@@ -22,7 +22,7 @@ const N = 13,
   delta = [-1, -N, N, 1],
   start = 162;
 const X = (a: number) => 60 + 50 * (a % N),
-  Y = (a: number) => 220 + 50 * Math.floor(a / N);
+  Y = (a: number) => 220 + 44 * Math.floor(a / N);
 function label(g: G, t: string, x: number, y: number, size = 26, col = "#fff5d6") {
   g.font = "900 " + size + "px system-ui";
   g.textAlign = "center";
@@ -311,8 +311,25 @@ export function chase(c: GameCtx, radio = false) {
     const turn = plan(call ? fruit[call.options.indexOf(call.target)] : -1);
     if (turn) input(dirs.indexOf(turn));
   }
+  // Ordinary maze distances can run through a different fruit. Recompute the
+  // route for the selected destination with the other two choices blocked.
+  const route = new Int16Array(169),
+    queue = new Int16Array(169);
   function plan(goal: number) {
     if (wait || c.over) return;
+    if (call && goal >= 0) {
+      route.fill(999);
+      route[goal] = 0;
+      queue[0] = goal;
+      for (let i = 0, end = 1; i < end; i++) {
+        const u = queue[i];
+        for (const b of roads[u])
+          if (b >= 0 && route[b] === 999 && !fruit.includes(b)) {
+            queue[end++] = b;
+            route[b] = route[u] + 1;
+          }
+      }
+    }
     // Look beyond the next junction. Avoid a corridor if hunters can seal both ends.
     function escape(n: number, prev: number, steps: number): number {
       if (stars.has(n) || n === goal) return 6;
@@ -332,7 +349,7 @@ export function chase(c: GameCtx, radio = false) {
       let cost = 999;
       for (const n of dots) cost = Math.min(cost, dist[b][n] * 4);
       if (call && goal >= 0) {
-        cost = dist[b][goal] * 4;
+        cost = route[b] * 4;
         if (b !== goal && fruit.includes(b)) cost += 1200;
       }
       if (b === from) cost += 2;
@@ -373,7 +390,7 @@ export function chase(c: GameCtx, radio = false) {
     const safe = counts.indexOf(Math.min(...counts));
     for (let n = 0; n < 169; n++) {
       if (!roads[n].length) {
-        slab(g, X(n) - 24, Y(n) - 24, 48, 48, map === 1 ? "#496cb7" : "#8562bd", 10);
+        slab(g, X(n) - 24, Y(n) - 21, 48, 42, map === 1 ? "#496cb7" : "#8562bd", 10);
         slab(g, X(n) - 19, Y(n) - 19, 38, 38, "#192555", 8);
       } else if (stars.has(n)) label(g, "★", X(n), Y(n), 42, "#ffde61");
       else if (dots.has(n))
@@ -383,12 +400,12 @@ export function chase(c: GameCtx, radio = false) {
       call.options.forEach((w, i) =>
         c.item(g, w, call!.mode, X(fruit[i]), Y(fruit[i]), 68, { box: 79, hl: +(c.hintOn && w === call!.target) }),
       );
-    for (const u of [18, 702]) label(g, "↔", u, 520, 28, "#75ebd8");
+    for (const u of [18, 702]) label(g, "↔", u, Y(84), 28, "#75ebd8");
     label(g, "la casa", X(84), Y(84) + 23, 15);
     if (bonus > 0) label(g, appear === 1 ? "🍒" : "🍓", X(110), Y(110), 37);
-    for (const u of [48, 672]) label(g, "túnel", u, 548, 15);
+    for (const u of [48, 672]) label(g, "túnel", u, Y(84) + 22, 15);
     label(g, "por aquí", safe % 2 ? 540 : 180, safe < 2 ? 348 : 695, 17, "#75ffea");
-    label(g, mode ? T.scatterMaze : T.huntMaze, 360, 845, 17);
+    label(g, mode ? T.scatterMaze : T.huntMaze, 360, 801, 17);
     function render(n: number, prev: number, f: number) {
       g.save();
       const k = Math.abs(n - prev) === 12 ? 1 : Math.min(1, f);
@@ -402,8 +419,10 @@ export function chase(c: GameCtx, radio = false) {
         label(g, "👀", X(q) + (X(84) - X(q)) * k, Y(q) + (Y(84) - Y(q)) * k, 19);
         continue;
       }
-      if (t < 3) label(g, traits[i], Math.max(71, Math.min(649, X(h.a))), Y(h.a) - 26, 17, palette[i]);
+      if (!call && t < 3) label(g, traits[i], Math.max(71, Math.min(649, X(h.a))), Y(h.a) - 26, 17, palette[i]);
       render(h.a, h.from, enemyT / slow());
+      // The game is paused during the listening preview. Keep all cards readable.
+      if (read > 0 && fruit.some((v) => Math.min(dist[h.a][v], dist[h.from][v]) <= 1)) g.globalAlpha = 0.17;
       const color = fright ? (fright < 1 && Math.sin(t * 24) > 0 ? "white" : "#5195ef") : palette[i];
       for (let j = 0; j < 6; j++) {
         g.rotate(Math.PI / 3);

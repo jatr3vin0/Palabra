@@ -153,7 +153,7 @@ export function jade(c: GameCtx, runes = false) {
           r,
           k,
           x: 360 + (k - r / 2) * scale,
-          y: 331 + r * (454 / (rows - 1)),
+          y: 331 + r * (397 / (rows - 1)),
           layers,
           value: 0,
           fragile,
@@ -539,7 +539,7 @@ export function jade(c: GameCtx, runes = false) {
       19,
     );
     label(g, "↗ " + moves, 606, 205);
-    if (spell && marks.includes(at)) label(g, "✦", 360, 899, 53);
+
     if (freeze > 0) {
       slab(g, 0, 222, (720 * freeze) / 5.5, 11, "#76ffff");
       label(g, "❄", 562, 202, 26, "#8effff");

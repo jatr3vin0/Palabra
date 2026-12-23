@@ -26,7 +26,7 @@ const W = 9,
 const dirs = ["left", "up", "down", "right"],
   arrows = ["←", "↑", "↓", "→"];
 const X = (pos: number) => 72 + (pos % W) * S,
-  Y = (pos: number) => 257 + Math.floor(pos / W) * S;
+  Y = (pos: number) => 257 + Math.floor(pos / W) * 61;
 function adjacent(i: number, d: number) {
   if ((d === 0 && i % W === 0) || (d === 3 && i % W === W - 1) || (d === 1 && i < W) || (d === 2 && i >= W * (H - 1)))
     return -1;
@@ -505,7 +505,7 @@ export function mine(c: GameCtx, radio = false) {
             fill = size === 70 ? "#c27b4b" : "#1b172d";
           oval(g, x, y, size / 2, size / 2, fill);
           if (j % W && ground[j - 1]) slab(g, x - S, y - size / 2, S, size, fill, 0);
-          if (ground[j - W]) slab(g, x - size / 2, y - S, size, S, fill, 0);
+          if (ground[j - W]) slab(g, x - size / 2, y - 61, size, 61, fill, 0);
         }
     if (kit)
       kit.options.forEach((w, i) => {
@@ -532,7 +532,7 @@ export function mine(c: GameCtx, radio = false) {
     }
     for (const a of rocks) {
       const x = X(a.pos) + (a.warn ? Math.sin(time * 39) * 6 : 0),
-        y = Y(a.pos) + a.fall;
+        y = Y(a.pos) + (a.fall * 61) / S;
       oval(g, x, y, 37, 34, "#2e273a");
       oval(g, x - 3, y - 3, 31, 27, "#716377");
       oval(g, x - 9, y - 13, 18, 10, "#ae9b95");
@@ -596,8 +596,7 @@ export function mine(c: GameCtx, radio = false) {
     caption(g, "◆ " + depth + " / " + stages, 84, 193);
     caption(g, "◉  " + beasts.length, 244, 193);
     caption(g, carrying || open ? "↑" : saved ? "✓" : "✦", 525, 193, 34);
-    slab(g, 270, 862, 180, 104, pumping ? "#e68358" : "#ffcb64", 18);
-    caption(g, hook ? Math.floor(hook.fill * 4) + "/4" : "✦ ×" + hose, 360, 920, 32, "#30203c");
+    caption(g, hook ? Math.floor(hook.fill * 4) + "/4" : "✦ ×" + hose, 381, 193, 23);
     if (exit || flare > 0) caption(g, "↑", 360, 424, 64);
   }
   function order(d: number) {

@@ -1,5 +1,13 @@
 # Palabra game review
 
+## Verification after the fifth checkpoint
+
+The three full A–E sweeps ran 4,620 cases. The first passed 1,540/1,540. The next two had three losses in total. Aventura 8 and Nieve 10 lost to enemies with unused protection. Their drivers now spend the same earned power as the player. Comecocos 10 lost in a corridor. Activating protection alone still left intermittent failures at 3 and 6. Its planner calculated distances through the other two fruits and could loop at a junction. Route search now excludes the distractors. All three games passed five consecutive complete A–E runs (420/420). No score thresholds or penalties changed.
+
+Phone review exposed blocked cells in Serpiente, Excava and Bombas, plus the lower targets in Comando. The play areas now leave room for the thumb controls. Comando transforms the pointer back into world coordinates. Removed duplicated action art, raised the serving area in Hamburguesa and the lowest Pirámide row, and fixed the snake tunnel drawing a line across the board. Comecocos fades enemies over the options during preview. Carrera lets drivers steer during the approach before traffic reaches them. Short words no longer wrap mid-word in Parejas and Conecta. The phone check flags these splits and overlapping controls.
+
+Initial phone checks ran all ten levels of all 55 games. Rechecks and real-time play are still in progress. See the final verification section for superseding results when complete.
+
 ## Current batch
 
 The existing games-final branch advanced to pilot-fixes at c2ec4a00. The registry still contains 55 unique IDs in its previous order. The table below separates contract runs from phone and real-time work.

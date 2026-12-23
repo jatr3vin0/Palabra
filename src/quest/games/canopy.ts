@@ -704,8 +704,6 @@ export function canopy(c: GameCtx, radio = false) {
     slab(g, 189, 183, 328, 14, "#406572");
     slab(g, 189, 183, (328 * hero.x) / end, 14, "#83eac3");
     label(g, rapid > 0 ? "✦ " + Math.ceil(rapid) : "◉ " + hits, 613, 190);
-    slab(g, 281, 874, 158, 96, "#227779");
-    label(g, "◎", 360, 920, 45);
     if (zone) special(g);
     label(g, String(score) + "  " + (refund ? "" : "+1 ≥ 10000"), 360, 235, 17);
     if (clear) label(g, records.join("  •  "), 360, 550);

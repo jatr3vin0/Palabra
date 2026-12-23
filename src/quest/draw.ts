@@ -140,22 +140,32 @@ export function drawItem(g: CanvasRenderingContext2D, w: Word, mode: "w2p" | "p2
     // A compact board cell has no room for the usual double-width word chip.
     if (o.box) {
       const width = o.box;
-      const chars = Array.from(label);
+      // Keep familiar words whole. Balance exceptional long tokens instead of
+      // leaving an isolated letter on the last line of a memory card.
+      const words = label.trim().split(/\s+/);
       let font = width * .32;
       let lines: string[] = [];
       for (;;) {
         lines = [];
         g.font = `800 ${font}px ${FONT}`;
         let line = "";
-        for (const ch of chars) {
-          if (line && g.measureText(line + ch).width > width * .91) {
-            lines.push(line);
-            line = "";
+        let fits = true;
+        for (const word of words) {
+          const chars = Array.from(word);
+          const count = Math.ceil(chars.length / 10);
+          for (let i = 0; i < count; i++) {
+            const token = chars.slice(Math.floor(i * chars.length / count), Math.floor((i+1)*chars.length/count)).join("");
+            if (g.measureText(token).width > width * .91) { fits = false; break; }
+            const next = line ? line + " " + token : token;
+            if (line && (i || g.measureText(next).width > width * .91)) {
+              lines.push(line);
+              line = token;
+            } else line = next;
           }
-          line += ch;
+          if (!fits) break;
         }
         if (line) lines.push(line);
-        if (lines.length * font * 1.08 <= width * .94 || font < 1) break;
+        if (fits && lines.length * font * 1.08 <= width * .94) break;
         font *= .91;
       }
       g.textAlign = "center";

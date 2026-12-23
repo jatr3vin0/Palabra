@@ -44,9 +44,11 @@ function watch([id, level, src]) {
     fill = CanvasRenderingContext2D.prototype.fillText;
   let tiles;
   const tiled = id === "frases" || id === "deletrea";
-  let chipWidth;
+  let chipWidth, chipToken;
   let own = false; // inside item(): a word's own label
   CanvasRenderingContext2D.prototype.fillText = function (t) {
+    if (own && chipToken && t !== chipToken && !W.covered.includes("Broken word: " + chipToken))
+      W.covered.push("Broken word: " + chipToken);
     if (own && chipWidth && this.measureText(t).width > chipWidth) W.covered.push("Text wider than cell: " + t);
     if (tiles && this.canvas.isConnected) {
       const m = this.getTransform(),
@@ -176,6 +178,8 @@ function watch([id, level, src]) {
           : id === "conecta" && mode !== "w2p"
             ? 640 / s.scene.dbg().size
             : undefined;
+      const token = mode === "w2e" ? w.en : w.es;
+      chipToken = chipWidth && /^\S{1,10}$/u.test(token) ? token : undefined;
       own = true;
       try {
         const value = item.apply(this, arguments);

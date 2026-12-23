@@ -532,8 +532,6 @@ export function frost(c: GameCtx, radio = false) {
     drawText(g, "❄ " + round + " / " + stages, 110, 187);
     drawText(g, "◉ " + foes.length, 352, 187);
     drawText(g, "✦ × " + chain, 599, 187);
-    slab(g, 281, 874, 158, 96, "#227779");
-    drawText(g, "❄", 360, 920, 45);
     if (clear || retry) {
       slab(g, 134, 400, 452, 78, "#1b2141");
       drawText(g, clear ? "✦ ✓ ✦" : "↶", 360, 439, 31);

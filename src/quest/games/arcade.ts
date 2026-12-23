@@ -150,10 +150,12 @@ export const carrera: GameDef = mission({
       boost = 0,
       guard = 0,
       gap = 0;
+    let approach = 0;
     let block = 0,
       second = -1,
       barY = 550;
     function barricades() {
+      approach = 2.18;
       block = (ctx.level + Math.floor(Math.random() * 3)) % 3;
       second = rank >= 2 ? (block + 1 + Math.floor(Math.random() * 2)) % 3 : -1;
       barY = 541 + (ctx.level % 4) * 11;
@@ -219,6 +221,13 @@ export const carrera: GameDef = mission({
       update(dt) {
         if (finish > 0) {
           if ((finish -= dt) <= 0) ctx.finish(won && ctx.progress >= ctx.goal);
+          return;
+        }
+        // Rolling approach: preview all lanes and steer before traffic can hit.
+        if (approach > 0) {
+          approach = Math.max(0, approach - dt);
+          road += dt * 180;
+          x += Math.max(-dt * 625, Math.min(dt * 625, lane(aim) - x));
           return;
         }
         time += dt;
@@ -422,6 +431,7 @@ export const carrera: GameDef = mission({
           if (split % 5 === 3) oval(g, 360, barY + 130, 55, 25, "#101221");
         }
         if (gap <= 0 && finish <= 0) {
+          if (approach > 0) line(g, 80, 264, 80 + (560 * approach) / 2.18, 264, "#ffdf75", 6);
           for (let i = 0; i < 3; i++) {
             const X = lane(i) + bend(y),
               w = rd.options[i];
