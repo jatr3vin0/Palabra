@@ -8,7 +8,7 @@ mover|Para mover la compuerta empuja la caja hasta el botón del centro.|No deje
 morir|Evita que la luz llegue a morir. Huye de la ola y salta hasta el farol.|Busca el fuego sobre la roca.|7:1.6:storm:touch:pursuit 14:0:stone:jump 23:-1.6:lamp:press:free
 minuto|Tómate un minuto de descanso. Frena junto al reloj y espera la puesta del sol.|Busca el reloj sobre la roca.|9:-1.6:clock:press:rest 9:1.6:bell:miss 22:0:sunset
 la renuncia|Tras la renuncia al tesoro libera los dos globos que sostienen a tus amigos.|Deja el cofre y ayuda al primero.|8:1.6:balloon:press:free 8:-1.6:chest:miss 20:-1.6:balloon:press:free
-hacer caso|Debes hacer caso al guía. Sube por la cuerda de la izquierda hasta el arco azul.|Usa la cuerda occidental.|8:-1.6:chain:jump:wind 8:1.6:chain:miss 19:0:arch:press
+hacer caso|Debes hacer caso al guía. Sube por la cuerda azul hasta el arco azul.|Usa la cuerda occidental.|8:-1.6:azureRope:jump:wind 8:1.6:scarletRope:miss 19:0:arch:press
 la aflicción|Alivia la aflicción del enfermo. Lleva el frasco por las piedras hasta la clínica.|No confundas la medicina con el aceite.|8:1.6:medicine:press:medicine 8:-1.6:oil:miss 15:0:rock:jump 23:-1.6:hospital:deliver
 el salmo|Guía la luciérnaga al farol de la isla y abre el libro del salmo.|La mariposa no alumbra la página.|8:-1.6:firefly:press:torch 8:1.6:butterfly:miss 16:0:lamp:press:torch 23:1.6:book
 esclarecer|Para esclarecer la ruta enciende la lámpara y sube por el peldaño oculto.|La lámpara está en la derecha.|8:1.6:lamp:press:torch 8:-1.6:moon:miss 18:0:steps:jump:lift

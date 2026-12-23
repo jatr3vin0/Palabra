@@ -470,7 +470,6 @@ export function vista(c:CanvasRenderingContext2D,g:ReturnType<typeof run>,W:numb
    }
    if(active&&s.crossing&&b.move==='toss'){box(-115,-239,230,58,shade,8);text('Acción',0,-196,42,cream)}else if(active&&b.move==='toss')text(s.lions||s.valley||s.fair||s.meadow||s.crossing?'Acción':'↑',0,-140,45,cream);
    if((s.saltRoad||s.meadow||s.ravine||s.woods||s.flowers||s.crossing)&&active&&b.move==='pushEnd'){box(-108,-193,216,55,shade,8);text('Centro',0,-152,42,cream)}
-   if(s.saltRoad&&s.n===21&&b.art==='darkLamp'){box(-78,-192,156,55,shade,8);text(b.x<0?'Oeste':'Este',0,-153,41,cream)}
    else if(s.saltRoad&&active&&['press','heal'].includes(b.move)){box(-86,-146,172,47,shade,8);text(b.move==='heal'?'Mantén':'Acción',0,-112,37,cream)}
    else if(active&&(['press','dive','heal','duck'].includes(b.move)))text('↓',0,-140+Math.sin(t*6)*6,53,cream)
   })

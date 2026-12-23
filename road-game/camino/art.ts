@@ -75,7 +75,22 @@ export function ink(c:CanvasRenderingContext2D){
   try{illustrate(k,t)}finally{depth--}
  }
  function illustrate(k:string,t=0){
- if(k.startsWith("@")||k.startsWith("#")){const num=k.startsWith("#");box(num?-35:-65,-68,num?70:130,68,wood,7);box(num?-32:-62,-65,num?64:124,59,num?gold:cream,5);if(!num)box(-62,-65,124,13,red);text(k.slice(1),0,-22,num?37:19,dark);return}
+ if(k.startsWith("@")||k.startsWith("#")){
+  const face=k.slice(1)
+  const day=['lunes','martes','miércoles','jueves','viernes','sábado','domingo'].indexOf(face)
+  const month=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'].indexOf(face)
+  box(-52,-85,104,85,wood,7);box(-48,-80,96,74,cream,5)
+  if(day>=0||month>=0){
+   const index=day>=0?day:month,n=day>=0?7:12
+   box(-48,-80,96,13,red)
+   for(let i=0;i<n;i++)oval(-37+74*i/(n-1),-54,i===index?5:2,4,i===index?red:wood)
+   text(String(index+1),0,-15,33,dark)
+  }else if(face==='hola'||face==='hello'){
+   if(face==='hola'){box(-41,-68,82,50,red);box(-41,-55,82,24,gold)}
+   else{box(-41,-68,82,50,blue);line(cream,6,-41,-68,41,-18);line(cream,6,-41,-18,41,-68);box(-41,-48,82,10,red);box(-5,-68,10,50,red)}
+  }else text(({'14 MAY':'14/5','14 JUN':'14/6',hoy:'↓',ayer:'←'} as Record<string,string>)[face]||face,0,-28,30,dark)
+  return
+ }
  const b=Math.sin(t*5)*4;
  switch(k){
  case 'monkey':line(wood,9,0,-15,46,-22,59,-55,40,-59);oval(0,-30,24,29,wood);for(let d of [-1,1])oval(30*d,-72,16,16,pale);oval(0,-69,33,34,wood);oval(0,-66,26,25,pale);for(let d of [-1,1])oval(11*d,-70,4,6,dark);line(dark,3,-9,-59,0,-55,9,-59);break;
@@ -230,6 +245,8 @@ export function ink(c:CanvasRenderingContext2D){
  case 'film':oval(0,-39,39,39,dark);for(let j=0;j<5;j++)oval(21*Math.cos(j*1.257),-39+21*Math.sin(j*1.257),9,9,cream);box(1,-7,57,7,dark);break;
  case 'projector':box(-37,-50,71,45,teal,6);poly(dark,28,-37,58,-49,58,-9,28,-21);for(let x of [-19,19])at(x,-47,.5,()=>draw('film'));break;
  case 'firefly':oval(0,-33,35+b,37+b,'#fff19d75');oval(0,-30,15,20,gold);for(let d of [-1,1])oval(d*16,-52+b,14,16,cream);break;
+ case 'scarletRope':case 'azureRope':
+  draw('chain');box(-24,-86,48,28,k==='azureRope'?'#1964dc':'#e12d32',4);break;
  case 'chain':for(let i=0;i<5;i++){oval(0,-9-16*i,i%2?4:9,12,gold);oval(0,-9-16*i,i%2?2:5,8,wood)}break;
  case 'lift':box(-75,-10,150,15,wood);line(gold,6,-65,-9,-65,-44,65,-44,65,-9);oval(0,-44,18,18,dark);line(pale,5,0,-44,16,-62,24,-62);break;
  case 'boat':poly(wood,-115,-31,117,-31,80,4,-89,4);line(gold,5,-115,-31,117,-31);line(wood,7,-45,-32,-45,-110);poly(cream,-42,-110,43,-44,-42,-44);break;
@@ -259,7 +276,7 @@ export function ink(c:CanvasRenderingContext2D){
  case 'water':box(-24,-41,48,41,blue,6);oval(0,-40,24,6,'#71eeff');line(cream,3,-22,-42,-9,-59,12,-59,23,-42);break;
  case 'droplet':poly('#2bb6de',0,-82,-18,-52,-28,-33,28,-33,17,-57);oval(0,-29,28,29,'#2bb6de');oval(-10,-31,10,15,'#8cf4f8');oval(-13,-34,4,6,'#e3ffff');break;
  case 'dog':case 'cat':case 'mousePet':oval(0,-28,35,22,k==='cat'?gold:wood);oval(19,-51,22,19,k==='cat'?gold:pale);for(let i of [-1,1]){let x=19+i*12;poly(k==='cat'?gold:wood,x-9,-60,x,-86,x+10,-58);oval(x,-48,3,5,dark);oval(i*17,-7,10,7,pale)}line(k==='cat'?gold:wood,8,-24,-23,-44,-31,-48,-55);break;
- case 'sugar':case 'salt':box(-17,-52,34,52,k==='salt'?cream:'#fca9ac',7);box(-19,-58,38,14,k==='salt'?blue:red);text(k==='salt'?'S':'A',0,-18,20,dark);break;
+ case 'sugar':case 'salt':box(-17,-52,34,52,k==='salt'?cream:'#fca9ac',7);box(-19,-58,38,14,k==='salt'?blue:red);for(let i=-1;i<=1;i++)oval(i*9,-39,2,2,dark);break;
  case 'feather':oval(0,-45,15,38,cream);line(wood,3,0,-62,-9,-9);break;
  case 'rock':poly('#4e4655',-39,-3,-36,-41,-13,-63,17,-60,35,-34,37,-2);poly('#877e89',-36,-41,-13,-63,17,-60,35,-34,-6,-24);break;
  case 'switch':case 'speaker':box(-28,-62,56,61,dark,7);if(k==='switch'){box(-14,-49,28,32,cream);box(-12,-44,24,11,red)}else{oval(0,-31,21,21,wood);oval(0,-31,12,12,dark)}break;
@@ -274,7 +291,7 @@ export function ink(c:CanvasRenderingContext2D){
  case 'mill':poly(pale,-43,0,43,0,23,-108,-23,-108);poly(red,-42,-99,0,-143,42,-99);at(0,-94,1,()=>{c.rotate(t);for(let j=0;j<4;j++){c.rotate(Math.PI/2);box(0,-11,73,13,wood)}});break;
  case 'snake':line('#23523b',22,-32,-9,22,-9,5,-29,19,-46);oval(21,-49,22,16,leaf);oval(29,-54,4,6,dark);line(red,3,36,-44,50,-41);break;
  case 'pipe':poly(wood,-29,0,29,0,42,-77,-42,-77);for(let i=0;i<3;i++)box(-35,-17-21*i,70,9,gold);oval(0,-74,46,13,red);oval(0,-75,39,9,dark);break;
- case 'east':case 'west':box(-5,-80,10,80,wood);box(-34,-86,68,49,teal,6);text(k==='east'?'E':'O',0,-52,32);break;
+ case 'east':case 'west':box(-5,-80,10,80,wood);box(-34,-86,68,49,teal,6);text(k==='east'?'→':'←',0,-52,32);break;
  case 'orange':oval(0,-32,32,32,'#ff831b');oval(-9,-43,8,10,gold);oval(11,-66,16,7,leaf);break;
  case 'moonGate':case 'sunGate':arch(0,0,117,177,wood);arch(0,0,96,165,k==='moonGate'?dark:'#e58e24');at(0,-43,.76,()=>draw(k==='moonGate'?'moon':'sunrise'));break;
  case 'scarf':line(red,16,-24,-27,0,-74,26,-8);break;
@@ -356,7 +373,7 @@ export function ink(c:CanvasRenderingContext2D){
  case 'grape':for(let j=0;j<4;j++)for(let i=0;i<4-j;i++){let x=(i-(3-j)/2)*16,y=-37+j*14;oval(x,y,10,10,'#6b3287');oval(x-3,y-3,4,4,'#c281e5')}oval(9,-55,18,8,leaf);break;
  case 'apple':oval(0,-22,24,25,red);oval(-8,-31,6,8,'#ffa989');oval(12,-49,13,7,leaf);break;
  case 'mud':case 'pool':oval(0,-3,85,23,k==='mud'?'#744432':'#56c3cb');oval(13,-7,47,6,k==='mud'?'#a86d44':'#b3f1ea');break;
- case 'south':case 'north':case 'sign':case 'mark':case 'flag':box(-4,-104,8,105,wood);box(-40,-109,80,60,k==='mark'?gold:k==='flag'?red:teal,8);text(k==='north'?'N':k==='south'?'S':'➜',0,-65,36);break;
+ case 'south':case 'north':case 'sign':case 'mark':case 'flag':box(-4,-104,8,105,wood);box(-40,-109,80,60,k==='mark'?gold:k==='flag'?red:teal,8);text(k==='north'?'↑':k==='south'?'↓':'➜',0,-65,36);break;
  case 'hill':oval(0,4,96,56,leaf);at(0,-44,.65,()=>draw('flag'));break;
  case 'fish':poly('#f17738',6,-28,46,-54,40,-9);oval(-6,-32,36,21,'#ffa435');oval(-20,-37,6,6,dark);for(let i=-2;i<=2;i++)line('#eae0bc',2,i*16-10,-60,i*16+14,-3);break;
  case 'dove':case 'crow':case 'butterfly':{

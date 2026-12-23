@@ -283,7 +283,7 @@ function build(){
      mesh('p',0xffc14f,sign*2.8,4,a,.52,.82,.52)
      for(let j=0;j<5;j++)box(j%2?0xffbb30:0xa72440,sign*(2.52-j*.54),3.42-j*.093,a,.51,.76,.07)
     }
-    for(let i=0;i<5;i++)for(const side of [-1,1])box(0xffecaa,-1.4+.29*i+side*.18,.055,a+8-1.42*i,.46,.06,.11,0,-side*.55)
+    if(s.trace)for(let i=0;i<5;i++)for(const side of [-1,1])box(0xffecaa,-1.4+.29*i+side*.18,.055,a+8-1.42*i,.46,.06,.11,0,-side*.55)
    }
    s.marker=null
    if(goal&&s.trace){
