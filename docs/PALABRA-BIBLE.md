@@ -337,3 +337,5 @@ Results: game-contract 1,565 of 1,567 over 55 games × 10 levels; phone-check 69
 - The power button was misplaced on some games when one game replaced another: fixed.
 - Checks: contract 1567/1567, phone 110/110 (levels 1 and 10), tap check no wrong answers, voice 9,850 clips 0 problems, random play 0 wins in 385 runs (levels 2-4, 6-9). Defensor level 10: the test bot sometimes loses (about 1 full run in 30), accepted for the hardest level.
 - NOT done: the real rebuild of the 14 older games listed above; no check on a real iPhone; tests cannot judge fun.
+
+**2026-12-23, later:** owner renamed Pompas de luna to **Burbujas de luna** (id stays `pompas`; 5 new F5 clips; voice still 9,850/9,850). F5 tends to say an opening "B" as "P" and the normal check lets it pass, so check the first word strictly. Honda: the sling can be pulled at once and while the last stone settles. A release now counts as playing in `listening.ts`; without that the stone froze in the air.
