@@ -30,7 +30,7 @@ export const barriles: GameDef = mission({
       spark = 0;
     const spring = (b: { style: number; ph: number }) =>
       rank === 2 && b.style === 1 ? Math.abs(Math.sin(b.ph * 0.65)) * 63 : 0;
-    let clock = 78 + ctx.goal * 3,
+    let clock = 90 + ctx.goal * 5,
       hammer = 0,
       points = 0,
       smash = 0,
@@ -363,12 +363,13 @@ export const barriles: GameDef = mission({
               ctx.fx.burst(P.x, P.y, "#ffe484", 12);
             }
           }
-          if (P.inv > 0 || P.climbing) continue;
+          // A barrel rolling past a ladder knocks a climber off it too.
+          if (P.inv > 0) continue;
           if (
             Math.abs(b.x - P.x) < 30 &&
             P.y > GY[b.L] - 28 - spring(b) &&
             P.y < GY[b.L] + 30 - spring(b) &&
-            b.L === P.L
+            (P.climbing ? b.L === P.lad || b.L === P.lad + 1 : b.L === P.L)
           ) {
             barrels.splice(i, 1);
             flawless = false;

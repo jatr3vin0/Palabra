@@ -246,7 +246,6 @@ export const carrera: GameDef = mission({
     }
     const best = laps.get(ctx.goal),
       trail = new Int16Array(3600);
-    const styles = ["ágil", "rápido", "fuerte"];
 
     let model = 0,
       time = 0,
@@ -651,7 +650,7 @@ export const carrera: GameDef = mission({
         car(g, x, 800, guard > 0 ? "#51fae4" : "#ffc642");
         if (slip > 0) line(g, x - 47, 881, x - 47 + 94 * slip, 881, slip >= 1 ? "#ffde50" : paint, 9);
         g.restore();
-        txt(g, nitro ? "⚡ ×" + nitro + "   »" : styles[model] + "   ×" + overtakes, 360, 897, {
+        if (nitro) txt(g, "⚡ ×" + nitro + "   »", 360, 746, {
           size: 21,
           color: "#fff",
         });

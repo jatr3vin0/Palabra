@@ -33,13 +33,13 @@ export const parejas: GameDef = mission({
       flash: number;
     };
     const rank = tier(ctx);
-    let duel = false,
-      player = 1,
+    const duel = false;
+    let player = 1,
       mist = 0,
       board = 0,
       clock = 0;
     const scores = [0, 0, 0];
-    const signs = ["", "hielo", "fuego", "tiempo", "niebla"];
+    const signs = ["", "❄", "🔥", "⏳", "☁"];
     let flips = 0,
       run = 0,
       loot = 0,
@@ -206,39 +206,19 @@ export const parejas: GameDef = mission({
       },
       draw(g) {
         scenery(g, ctx.t);
-        if (rank < 2) {
-          card(g, 182, 802, 356, 96, { fill: "#184258", fill2: "#08182d", r: 22 });
-          txt(
-            g,
-            duel
-              ? "P1  " + scores[1] + "   ·   P2  " + scores[2] + "    → P" + player
-              : flips
-                ? "meta   " + flips + " / " + ctx.goal * 2
-                : "2P   ·   turnos",
-            360,
-            849,
-            { size: 25, color: "#b7ffee" },
-          );
-        }
         g.fillStyle = "#182346";
         g.fillRect(23, 190, 675, 48);
         txt(
           g,
-          "tesoro " +
-            chest.size +
-            "    ×" +
-            run +
-            "   " +
-            loot +
-            " pts    " +
-            (flips <= ctx.progress * 2 + 1 ? "oro" : flips <= ctx.progress * 3 + 2 ? "plata" : "bronce"),
-          293,
+          "★ " + loot + "      ×" + run + "      " +
+            (flips <= ctx.progress * 2 + 1 ? "🥇" : flips <= ctx.progress * 3 + 2 ? "🥈" : "🥉"),
+          253,
           211,
           { size: 23, color: "#ffe095" },
         );
         g.fillStyle = ice > 0 ? "#64e6ff" : "#f73f61";
         g.fillRect(29, 231, 650 * rival, 6);
-        txt(g, "ver " + eyes, 540, 211, { size: 23, color: "#9bffed" });
+        txt(g, "👁 " + eyes, 580, 211, { size: 27, color: "#9bffed" });
         for (const c of cards) {
           const up = preview > 0 || c.done || c.open > 0.5 || c.flash > 0;
           g.save();
@@ -272,7 +252,7 @@ export const parejas: GameDef = mission({
             rr(g, c.x, c.y, W, H, 24);
             g.stroke();
           }
-          if (c.hazard > 0 && !up) txt(g, signs[c.hazard], c.x + 95, c.y + 144, { size: 19, color: "#fff" });
+          if (c.hazard > 0 && !up) txt(g, signs[c.hazard], c.x + 95, c.y + 140, { size: 30, color: "#fff" });
         }
       },
       dir(d) {
@@ -290,11 +270,6 @@ export const parejas: GameDef = mission({
       },
       dbg: () => ({ cards, cursor, first: cards.indexOf(first!), lock, preview }),
       down(p) {
-        if (rank < 2 && p.y >= 790 && !flips) {
-          duel = !duel;
-          ctx.sfx("flip");
-          return;
-        }
         if (p.y < 244 && p.y > 180 && p.x > 476 && eyes > 0) {
           eyes--;
           preview = 1.6;
@@ -840,14 +815,12 @@ export const deletrea: GameDef = mission({
       reveal = false;
     const rank = tier(ctx);
     const suit = uniform();
-    let relay = false,
-      mimic: Tile | undefined,
+    let mimic: Tile | undefined,
       mx = 0,
       my = 0,
       flooded = false,
       glow = false,
       finalRoom = false;
-    const vowel = (ch: string) => "aeiouáéíóúü".includes(ch);
     let boostJump = 0,
       leap = false,
       flame = 0,
@@ -954,7 +927,7 @@ export const deletrea: GameDef = mission({
           if (stone < 0.55) {
             relics++;
             ctx.extraCoins++;
-            ctx.fx.popup(360, 445, "tesoro +1", "#ffd03c");
+            ctx.fx.popup(360, 445, "★ +1", "#ffd03c");
           }
           wait = 1.1;
         }
@@ -1063,14 +1036,7 @@ export const deletrea: GameDef = mission({
           const h = 20 + stone * 49 + 14 * Math.sin(i * 3 + ctx.t * 6);
           g.fillRect(30 * i, 998 - h, 31, h);
         }
-        if (relay || (!ctx.progress && !filled))
-          txt(g, relay ? (vowel(word[filled] || "") ? "1 · vocal" : "2 · consonante") : "2P · relevo", 109, 310, {
-            size: 22,
-            color: "#fff",
-            stroke: "#182437",
-            sw: 4,
-          });
-        if (mimic) txt(g, "↓ basura", 108, 408, { size: 25, color: "#ffb974", stroke: "#331d21", sw: 5 });
+        if (mimic) txt(g, "🗑", 108, 408, { size: 44, color: "#ffb974", stroke: "#331d21", sw: 5 });
         if (finalRoom) {
           for (let side = -1; side <= 1; side += 2) {
             const x = 360 + 228 * side;
@@ -1097,7 +1063,7 @@ export const deletrea: GameDef = mission({
         g.lineWidth = 7;
         g.strokeRect(-18, -18, 36, 36);
         g.restore();
-        txt(g, guard > 0 ? "¡guardián!" : "¡corre!  ×" + relics, 360, 470, {
+        txt(g, guard > 0 ? "⚠" : "★ " + relics, 360, 470, {
           size: 26,
           color: "#ffdb75",
           stroke: "#291832",
@@ -1150,8 +1116,8 @@ export const deletrea: GameDef = mission({
           if (tiles[flame] === t && trap > 1.8 && boost <= 0) {
             g.fillStyle = trap < 2.65 ? "#ffdc68" : "#ff6325";
             g.fillRect(t.x - 45, t.y + 35, 90, 9);
-            txt(g, trap < 2.65 ? "¡calor!" : "¡fuego!", t.x, t.y - 58, {
-              size: 21,
+            txt(g, trap < 2.65 ? "⚠" : "🔥", t.x, t.y - 58, {
+              size: 32,
               color: "#fff",
               stroke: "#792321",
               sw: 5,
@@ -1160,8 +1126,8 @@ export const deletrea: GameDef = mission({
           if (glow || Math.abs(runner - t.x) < 108 || veil < 4 || ctx.hintOn || light > 0 || ctx.t - called < 4)
             txt(g, t.ch, t.x + sx, t.y + 3, { size: 60, color: "#5a3a00" });
         }
-        txt(g, boostJump <= 0 ? "↑ salto" : "↑ " + Math.ceil(boostJump), 613, 361, {
-          size: 26,
+        txt(g, boostJump <= 0 ? "⤴" : String(Math.ceil(boostJump)), 613, 361, {
+          size: 48,
           color: "#fff",
           stroke: "#192342",
           sw: 5,
@@ -1217,11 +1183,6 @@ export const deletrea: GameDef = mission({
         age: ctx.t - called,
       }),
       down(p) {
-        if (p.x < 190 && p.y < 360 && !ctx.progress && !filled && !target) {
-          relay = !relay;
-          ctx.sfx("flip");
-          return;
-        }
         if (mimic && p.x < 190 && p.y > 365 && p.y < 460) {
           mimic = undefined;
           guard = 0;
@@ -1470,8 +1431,8 @@ export const bandejas: GameDef = mission({
         }
         txt(
           g,
-          (inspector ? "inspección" : hot ? "¡hora pico! ×2" : freeze > 0 ? "hielo" : "mercado") +
-            "   " +
+          (inspector ? "🔍   " : hot ? "⏰ ×2   " : freeze > 0 ? "❄   " : "") +
+            "🪙 " +
             cash +
             "   " +
             (cash >= 36 ? "★★★" : cash >= 20 ? "★★" : "★") +
@@ -1500,17 +1461,17 @@ export const bandejas: GameDef = mission({
         }
         if (offer >= 0 && blocked < 0) {
           card(g, 256, 412, 208, 76, { fill: "#154c54", fill2: "#14303f", r: 16 });
-          txt(g, bargain ? "cinco +5" : "tres → cinco", 360, 450, { size: 25, color: "#ffe46b" });
+          txt(g, bargain ? "🪙 +5 ✓" : "⏰  →  🪙 +5", 360, 450, { size: 27, color: "#ffe46b" });
         }
         if (held >= 0 && qty[held] > 1) {
-          txt(g, "↖ izquierda", 118, 460, { size: 27, color: "#fff", stroke: "#1c3341", sw: 6 });
-          txt(g, "derecha ↗", 600, 460, { size: 27, color: "#fff", stroke: "#1c3341", sw: 6 });
+          txt(g, "↖", 118, 460, { size: 44, color: "#fff", stroke: "#1c3341", sw: 6 });
+          txt(g, "↗", 600, 460, { size: 44, color: "#fff", stroke: "#1c3341", sw: 6 });
         }
         if (blocked >= 0) {
           card(g, 265, 319, 190, 130, { fill: "#8e533b", fill2: "#532735", r: 15 });
-          txt(g, "¡quita!", 360, 385, { size: 26, color: "#fff" });
+          txt(g, "👆", 360, 385, { size: 52, color: "#fff" });
         }
-        txt(g, "$" + counter + "   " + (speed === 1 ? "brazo · 15" : "rápido") + "        hielo · 9", 360, 953, {
+        txt(g, (speed === 1 ? "⏩ 15" : "⏩ ✓") + "          🪙 " + counter + "          ❄ 9", 360, 953, {
           size: 25,
           color: "#fff",
           stroke: "#152541",
@@ -1530,8 +1491,8 @@ export const bandejas: GameDef = mission({
             const w = wave.options[j];
             card(g, x[j] - 87, y[j] - 79, 174, 158, { fill: "#fff", fill2: age[j] > 1 ? "#ff6758" : "#fac884", r: 22 });
             ctx.item(g, w, w.emoji ? "w2p" : "w2e", x[j], y[j] - 12, 84, { hl: ctx.hintOn && j === active ? 1 : 0 });
-            txt(g, age[j] > 1 ? "podrido" : age[j] > 0.6 ? "maduro" : "fresco", x[j], y[j] + 56, {
-              size: 19,
+            txt(g, age[j] > 1 ? "✕" : age[j] > 0.6 ? "⏳" : "", x[j], y[j] + 56, {
+              size: 28,
               color: "#351c2b",
             });
           }
@@ -1868,7 +1829,7 @@ export const frases: GameDef = mission({
         }
         if (chasing > 0) {
           person(g, Math.max(25, x - chasing * 55), 498, 0.8, suit, ctx.t * 7, { walk: 1 });
-          txt(g, "¡corre! " + Math.ceil(chasing), 135, 378, { size: 24, color: "#ff9898" });
+          txt(g, "🏃 " + Math.ceil(chasing), 135, 378, { size: 34, color: "#ff9898" });
         }
         if (agents >= ctx.goal - 5) {
           g.fillStyle = "#183756";
@@ -1884,15 +1845,15 @@ export const frases: GameDef = mission({
           }
         }
         person(g, x, 498, 0.74, suit, ctx.t * 4, { walk: filled - step > 0.05 ? 1 : 0, glow: cloak > 0 });
-        txt(g, "RESCATE  " + agents + " / " + ctx.goal + "     ×" + chain, 360, 229, { size: 26, color: "#83fadd" });
+        txt(g, "⚑ " + agents + " / " + ctx.goal + "     ×" + chain, 360, 229, { size: 26, color: "#83fadd" });
         g.fillStyle = "#f95d54";
         g.fillRect(40, 532, 640 * alarm, 10);
         txt(g, message + " …", 360, 585, { size: 24, color: "#fbd077" });
-        txt(g, cloak > 0 ? "invisible" : Math.abs(scan - x) < 66 ? "¡alto!" : "adelante", 360, 346, {
-          size: 24,
+        txt(g, cloak > 0 ? "🛡️" : Math.abs(scan - x) < 66 ? "✋" : "▶", 360, 346, {
+          size: 38,
           color: "#fff",
         });
-        txt(g, "códigos " + codes.size + "   ◈ " + armor, 360, 873, { size: 19, color: "#adffe5" });
+        if (armor) txt(g, "🛡️ × " + armor, 360, 873, { size: 25, color: "#adffe5" });
         g.fillStyle = "#111d39";
         g.fillRect(40, 894, 640, 83);
         for (let k = 0; k < 54; k++) {
@@ -1904,7 +1865,7 @@ export const frases: GameDef = mission({
         g.fillRect(channel - 34, 913, 68, 39);
         g.fillStyle = "#fff";
         g.fillRect(dial - 4, 902, 8, 55);
-        txt(g, tuned ? "señal ✓" : "radio →", 360, 966, { size: 19, color: "#abddff" });
+        txt(g, tuned ? "📻 ✓" : "📻 ↔", 360, 966, { size: 24, color: "#abddff" });
         const next = tiles.find((t) => !t.used && t.s === words[filled]);
         for (const t of tiles) {
           if (t.used) continue;

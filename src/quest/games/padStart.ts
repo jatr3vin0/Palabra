@@ -98,7 +98,9 @@ export function controls(c: GameCtx, id: string, actions?: readonly [string, str
     add("left", "left", false);
     add("right", "left", true);
     const stack = id === "carriles" || !!actions?.[1];
-    add("up", "right", false, stack);
+    // Honda keeps its towers clear: both buttons sit side by side.
+    const row = id === "honda";
+    add("up", "right", row, stack && !row);
     if (action[id]) add("act", "right", true, true);
     if (stack) add("down", "right", false);
   }

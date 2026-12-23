@@ -2,7 +2,6 @@ import { navigate, reading } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
-import { T } from "../spoken";
 import type { GameCtx, GameDef, Dir, Pt, Round } from "../engine";
 import { clamp } from "../draw";
 import { slab, oval, line, ring, type G } from "./field";
@@ -70,7 +69,6 @@ export function cascade(c: GameCtx, radio = false) {
     retry = false;
   let call: Round | undefined,
     refunds = 0;
-  const materials = [T.woodH, T.glassH, T.stoneH];
   let chosen = 0,
     verb = 0,
     wind = 0,
@@ -373,7 +371,7 @@ export function cascade(c: GameCtx, radio = false) {
         slab(g, x - w / 2, y - h / 2, w, h, kind === "stone" ? "#516079" : "#843f31", 6);
         slab(g, x - w / 2 + 5, y - h / 2 + 5, w - 10, h - 11, kind === "stone" ? "#8893ae" : "#e79752", 4);
         if (kind === "wood") for (const j of [-1, 1]) line(g, x - 28, y + j * 29, x + 28, y - j * 29, "#ffbe74", 8);
-        label(g, materials[kind === "wood" ? 0 : kind === "cap" ? 1 : 2], x, y, 15, "#201a38");
+        if (kind === "cap") for (const j of [-14, 4]) line(g, x + j - 8, y + 9, x + j + 8, y - 9, "#c9fbff", 4);
       }
     }
     if (call)

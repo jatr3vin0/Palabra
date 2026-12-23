@@ -676,7 +676,7 @@ function puzzle(v: Variant): GameDef {
         rivalHeight = 0,
         wind = true;
       const names = ["rojo", "amarillo", "azul", "verde", "morado"];
-      const modeName = v.rowShift ? "40 filas" : v.linked ? "epidemia" : v.id === "columnas" ? "120 s" : "torneo";
+      const heat = ["#ff5a6b", "#ffd23f", "#4bb8ff", "#46d67c", "#b57bff"];
       let dig = false;
       const noHold = () => special && v.rowShift && !dig && rowsCleared >= 20 && rowsCleared < 30;
       let inverted = false,
@@ -1378,12 +1378,12 @@ function puzzle(v: Variant): GameDef {
           if (!steel)
             txt(
               g,
-              (panic ? "¡cuidado!  " : "") +
+              (panic ? "⚠  " : "") +
                 pid +
                 (special ? "" : "/" + ctx.goal * 2) +
                 "    " +
                 score +
-                " pts    ×" +
+                " ★    ×" +
                 combo,
               360,
               205,
@@ -1399,33 +1399,30 @@ function puzzle(v: Variant): GameDef {
             txt(g, "✦ " + score, 618, 590, { size: 26, color: girder });
             txt(g, "▰ " + rowsCleared, 618, 650, { size: 26, color: "#fff" });
             if (!pid && !special) txt(g, "≡ 40", 627, 505, { size: 26, color: "#a9bcd1" });
-          } else if (pid === 0) {
-            card(g, 555, 465, 145, 75, { fill: special ? "#00967e" : "#365287", fill2: "#102038", r: 18 });
-            txt(g, modeName, 627, 503, { size: 20, color: "#fff" });
-          } else {
+          } else if (pid > 0) {
             const status = v.rowShift
               ? rowsCleared + " filas"
               : v.linked
-                ? "sala " + patient + " · " + fever + "/3"
+                ? "🧪 " + patient + "   " + fever + "/3"
                 : v.id === "gemas"
-                  ? "VS " + enemy + " · " + attackMeter + "/3"
-                  : names[Math.floor((120 - roundTime) / 20) % 5];
-            txt(g, status, 625, 508, { size: 20, color: "#ffde9a", stroke: "#152341", sw: 4 });
+                  ? "⚔ " + enemy + "   " + attackMeter + "/3"
+                  : "●";
+            txt(g, status, 625, 508, { size: status === "●" ? 46 : 22, color: status === "●" ? heat[Math.floor((120 - roundTime) / 20) % 5] : "#ffde9a", stroke: "#152341", sw: 4 });
           }
-          txt(g, steel ? "▼" : "sigue", nx, 245, { size: 20, color: "#fff", stroke: "#192343", sw: 4 });
+          txt(g, "▼", nx, 245, { size: 24, color: "#fff", stroke: "#192343", sw: 4 });
           for (let i = 0; i < 3; i++) {
             const p = i === 0 ? nextP : queue[i - 1];
             for (const q of p.cells) drawCell(g, v, q.cell, nx - 15 + q.dc * 18, 276 + i * 63 + q.dr * 18, 18);
           }
           if (!steel) card(g, 30, 252, 126, 112, { fill: swapped ? "#465167" : "#266993", fill2: "#15213e", r: 17 });
-          txt(g, steel ? (noHold() ? "×" : "⇄") : noHold() ? "cerrado" : "reserva", 93, 274, {
-            size: steel ? 38 : 18,
+          txt(g, steel ? (noHold() ? "×" : "⇄") : noHold() ? "×" : "⇄", 93, 274, {
+            size: 38,
             color: steel && swapped ? "#596986" : "#fff",
           });
           if (hold) for (const q of hold.cells) drawCell(g, v, q.cell, 74 + q.dc * 21, 310 + q.dr * 21, 21);
           if (v.id === "gemas") {
-            txt(g, "rival " + Math.ceil(rivalPace() - pressure), 95, 383, {
-              size: 18,
+            txt(g, "⚔ " + Math.ceil(rivalPace() - pressure), 95, 383, {
+              size: 24,
               color: "#fff",
               stroke: "#122341",
               sw: 4,
@@ -1441,7 +1438,7 @@ function puzzle(v: Variant): GameDef {
           if (v.linked) {
             txt(
               g,
-              special ? (inverted ? "↑ " + Math.ceil(reverseFor) : "dosis ∞") : "dosis " + (ctx.goal * 3 - pid),
+              special ? (inverted ? "↑ " + Math.ceil(reverseFor) : "💊 ∞") : "💊 " + (ctx.goal * 3 - pid),
               95,
               430,
               { size: 22, color: "#fff", stroke: "#112245", sw: 4 },
@@ -1462,7 +1459,7 @@ function puzzle(v: Variant): GameDef {
             txt(g, "⛏", 91, 437, { size: 36, color: "#b2c3db" });
           }
           if (v.rowShift && pid >= ctx.goal * 2 && !clears)
-            txt(g, "¡una fila!", 95, 430, { size: 22, color: "#fff", stroke: "#112245", sw: 4 });
+            txt(g, "▰ 1", 95, 430, { size: 30, color: "#fff", stroke: "#112245", sw: 4 });
           if (v.id === "columnas") txt(g, "↺", 92, 447, { size: 58, color: "#fff", stroke: "#122341", sw: 5 });
           if (!charged && phase === "place") {
             for (let i = 0; i < 3; i++) {
@@ -1488,7 +1485,7 @@ function puzzle(v: Variant): GameDef {
             mine();
             return;
           }
-          if (pid === 0 && p.x > 551 && p.y >= 460 && p.y < 538) {
+          if (steel && pid === 0 && p.x > 551 && p.y >= 460 && p.y < 538) {
             challenge();
             return;
           }

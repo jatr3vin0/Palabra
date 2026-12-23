@@ -2,7 +2,6 @@ import { navigate } from "./listening";
 import { controls } from "./padStart";
 import { onSurge } from "./surge";
 import { guided } from "./coach";
-import { T } from "../spoken";
 import type { GameCtx, GameDef, Dir, Round, Pt } from "../engine";
 import { clamp } from "../draw";
 import { line, oval, slab, retain, type G } from "./field";
@@ -80,7 +79,6 @@ export function masonry(c: GameCtx, radio = false) {
     crab = 0,
     time = 0,
     bank = 0;
-  const names = [T.chargeThree, T.laserM, T.aimM];
   const cx = (i: number) => 155 + 205 * i;
   function supply(dt: number) {
     boost -= Math.sign(boost) * Math.min(Math.abs(boost), dt);
@@ -377,11 +375,11 @@ export function masonry(c: GameCtx, radio = false) {
       line(g, p.x - 34, p.y - 17, p.x + 34, p.y - 17, "#fff8", 4);
       if (!Number.isFinite(p.hp)) {
         slab(g, p.x - 43, p.y - 23, 86, 45, "#ebad20");
-        label(g, T.powerGold, p.x, p.y, 21);
+        label(g, "★", p.x, p.y, 34, "#7a4a00");
       }
       if (p.hp === 2) {
         slab(g, p.x - 37, p.y - 10, 74, 22, "#32395e");
-        label(g, T.silverG, p.x, p.y, 19);
+        for (const j of [-1, 1]) oval(g, p.x + j * 24, p.y + 1, 6, 6, "#dfe8ff");
       }
     }
     for (let i = 0; i < trail.length && !ready; i++) oval(g, trail[i].x, trail[i].y, 11 - i, 11 - i, "#7effe444");
@@ -396,11 +394,10 @@ export function masonry(c: GameCtx, radio = false) {
     for (const s of shots) line(g, s.x, s.y, s.x, s.y + 22, "#fc8", 6);
     for (const p of caps) {
       slab(g, p.x - 42, p.y - 15, 84, 30, "#116866");
-      label(g, names[p.k], p.x, p.y, 16);
+      label(g, ["●●●", "⚡", "◎"][p.k], p.x, p.y, 23);
     }
-    if (speedWarn > 0) label(g, T.fasterP, 360, 628, 22);
-    if (warp && wall === 1) for (const i of [58, 662]) label(g, T.exitM, i, 245, 21);
-    if (ready) label(g, T.aimM, 360, 697, 31, "#82ffe1");
+    if (speedWarn > 0) label(g, "⏩", 360, 628, 40);
+    if (warp && wall === 1) for (const i of [58, 662]) label(g, "🚪", i, 245, 36);
     if (!drain) {
       oval(g, b.x, b.y, r, r, "#c4fffa");
       oval(g, b.x - 3, b.y - 4, 9, 9, "#fff");
