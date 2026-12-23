@@ -16,7 +16,7 @@ type Card = { message: string; tone: Tone; left: number };
 type Coach = {
   firstLook?: Round;
   chain: number;
-  prize?: { name: string; age: number; at: number };
+  prize?: { name: string; age: number; at: number; rail?: boolean };
   waves: Wave[];
   card?: Card;
   instruction?: string;
@@ -158,6 +158,8 @@ function ribbon(g: G, s: Coach, reduced: boolean) {
   const pop = reduced ? 1 : 1 + 0.16 * Math.sin(Math.min(1, t * 3.8) * Math.PI);
   g.save();
   g.translate(360, prize.at);
+  // The ship crosses both standard ribbon positions after unlocking a bulkhead.
+  if (prize.rail) g.scale(0.56, 0.56);
   if (!reduced && t < 0.85) {
     g.save();
     g.scale(m.d / m.a, 1);
@@ -336,7 +338,9 @@ export function guided<S extends Scene>(c: GameCtx, id: LessonId, create: () => 
       s.chain++;
       // Let the spoken word lead. Accent the third consecutive match once.
       if (s.chain % 3 === 0 && !s.prize) c.sfx("win");
-      s.prize = { name: rewards[id], age: 0, at: y < 465 ? 718 : 318 };
+      s.prize = id === "modulo"
+        ? { name: rewards[id], age: 0, at: 246, rail: true }
+        : { name: rewards[id], age: 0, at: y < 465 ? 718 : 318 };
     }
     const reveal = w ? w.es + "  " + (w.emoji && !isPic(w.emoji) ? w.emoji : w.en) : "";
     show(

@@ -1,6 +1,6 @@
 # Games-final rebuild
 
-In order by type. Only entries marked complete have passed their release checks. Next game is Módulo. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
+In order by type. Only entries marked complete have passed their release checks. Next game is Defensor. Test with BROWSER=webkit LEVELS=1-10 for both tap and phone checks. Screenshot play uses the opening stretches at levels 1, 5 and 10. Contract tests cover wins through the finish. Phone samples force a result screen at timeout. Missing clips are logged separately.
 
 ## Runners
 
@@ -105,3 +105,10 @@ The expanded contract also passed 740/740 cases for the first ten games.
 - Hook. Ring a flying bell to send a widening sound wave through the swarm, turning enemy fire into music and collectible notes.
 - Tap to tune and catch, or juggle by hand. Five notes grant rapid fire. A miss breaks the shield. Relocated the partner switch and delayed the next call until combo stars clear. Towers scroll past weaving flocks, split shots, converging formations and a radial owl attack.
 - Two catches on 1/5/10. Contract 70/70, WebKit taps 10/10 and phone 10/10, listening 20/20. Reviewed 40 captures. Some supplied emoji contain lettering, including the arrow for hasta luego.
+
+### Módulo · complete
+
+- Plays 1/5/10. A thin targeting line hides an incoming shot. The detached ring button becomes an unreadable mark. The three identical tunnels barely move after choosing.
+- Hook. Fire a detachable shield through the named port and ride its magnetic wake through closing bulkheads.
+- Taps launch the shield and tow the ship through the gap. Steering overrides the tow. Wrong launches cut armor. Red tracers, drawn recall arrows, rear fire, weaving shots and oscillating gaps lead to a charged eye fight. Early eye taps queue the opening shot.
+- Contract 70/70, WebKit taps 10/10 and phone 10/10, listening 20/20. Replayed 1/5/10 including a wrong moon choice and a full-size level 10 replay. Added streak captures after a banner crossed the ship. Reviewed all 50 final captures.

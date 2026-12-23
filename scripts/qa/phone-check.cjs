@@ -328,6 +328,14 @@ async function check(b, id, level) {
       shot |= 2;
       await p.screenshot({ path: `${SHOTS}/${id}-L${level}-right.png` });
     }
+    // The second bulkhead triggers a streak while the player is still steering.
+    if (SHOTS && id === "modulo" && !(shot & 4) && (await p.evaluate(() => {
+      const second = W.rounds.filter((r) => r.ok)[1];
+      return second && performance.now() - second.done >= 410;
+    }))) {
+      shot |= 4;
+      await p.screenshot({ path: `${SHOTS}/${id}-L${level}-streak.png` });
+    }
     if (
       SHOTS &&
       !(shot & 1) &&

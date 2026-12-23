@@ -1,3 +1,4 @@
+// CONTRACT fixed: [] swappable: [three shield ports]
 import { navigate } from "./listening";
 import { controls } from "./padStart";
 import { onInterrupt } from "./interrupt";
@@ -60,13 +61,31 @@ export function passage(c: GameCtx, radio = false) {
     drag = false;
   const shots: Shot[] = [],
     orbs: Shot[] = [];
+  const sector = Math.min(4, Math.floor((l - 1) / 2));
+  const rail = ["#66ffee", "#ffa873", "#6cbaff", "#f7a6ff", "#ffdb60"][sector];
+  const sky = ["#0b1b39", "#341c33", "#142555", "#29143a", "#191335"][sector];
+  let intent = -1,
+    tow = false,
+    warp = 0,
+    short = 0,
+    finish = 0,
+    aimEye = false,
+    autoCharge = false,
+    eyeQueued = false;
   const gate = () => (unlocked ? 599 - travel * 282 : 599),
     slot = () => stage % 2 === 0,
     center = () => [379, 551, 665, 401, 514, 620, 349, 546][(stage + l - 1) % 8];
-  const gap = () => center() + (slot() ? 0 : 93 * Math.sin(age * 1.67 + l));
+  const gap = () =>
+    clamp(
+      center() +
+        (slot() ? 0 : 93 * Math.sin(age * 1.67 + l)) +
+        (sector >= 2 ? 42 * Math.sin(age * 2.6) : 0) +
+        (sector >= 4 ? 28 * Math.cos(age * 3.1) : 0),
+      304,
+      705,
+    );
   const eye = () => 510 + 156 * Math.sin(age * 1.37);
-  const bits: number[] = [],
-    types = ["↝", "↘"];
+  const bits: number[] = [];
   const remove = controls(c, "modulo", ["↑", "↓"]);
   let jet = -1,
     restore = -1,
@@ -93,7 +112,7 @@ export function passage(c: GameCtx, radio = false) {
   }
   let queuedLaunch = false;
   function launch() {
-    if (call && listen < 3.2) {
+    if (call && intent < 0 && listen < 3.2) {
       queuedLaunch = true;
       c.sfx("tick");
       return;
@@ -112,6 +131,9 @@ export function passage(c: GameCtx, radio = false) {
     if (stage === total && (open > 0 || holding)) {
       if (holding) release();
       else holding = true;
+    } else if (intent >= 0 && call) {
+      c.fx.burst(px, py, rail, 7);
+      c.sfx("tick");
     } else launch();
   }
   function swap() {
@@ -175,6 +197,8 @@ export function passage(c: GameCtx, radio = false) {
     if (!call) {
       if (age < 0.65) return;
       call = c.round(3);
+      dock();
+      intent = -1;
       queuedLaunch = false;
       shots.length = 0;
       listen = 0;
@@ -184,15 +208,21 @@ export function passage(c: GameCtx, radio = false) {
       queuedLaunch = false;
       launch();
     }
-    if (listen < 3.2 || flight !== 1 || px < gate() - 38) return;
+    if (intent >= 0 && !flight && Math.abs(port(intent) - y) < 17) launch();
+    if ((intent < 0 && listen < 3.2) || flight !== 1 || px < gate() - 38) return;
     const i = call.options.findIndex((_, i) => Math.abs(port(i) - py) < 54);
     flight = -1;
-    if (i < 0) return;
+    if (i < 0 || (intent >= 0 && intent !== i)) return;
+    tow = intent >= 0;
+    intent = -1;
     const ok = call.options[i] === call.target;
     c.answer(ok, gate(), py);
     call = undefined;
     if (ok) {
       unlocked = true;
+      warp = 2.4;
+      c.fx.burst(589, py, rail, 26);
+      c.sfx("jump");
       locks++;
       bits.length < 2 && bits.push(stage);
       blocks++;
@@ -204,12 +234,35 @@ export function passage(c: GameCtx, radio = false) {
     } else {
       age = 0;
       shield = 1;
+      tow = false;
+      short = 0.87;
+      immune = 1.35;
+      c.fx.burst(x, y, "#ff5359", 24);
     }
   }
   function update(dt: number) {
     if (c.over) return;
     dt *= c.speed;
+    if (finish > 0) {
+      finish -= dt;
+      if (finish <= 0) c.finish(c.progress >= c.goal);
+      return;
+    }
     t += dt;
+    short -= dt;
+    warp -= dt;
+    if (intent >= 0 && call) steer({ x: 154, y: port(intent) });
+    if (unlocked && tow) steer({ x: 154 + 85 * Math.sin(travel * 1.29), y: gap() });
+    if (aimEye && stage === total) steer({ x: 262, y: 510 + 156 * Math.sin((age + 0.36) * 1.37) });
+    if (eyeQueued && aimEye && !phase() && !flight && open <= 0 && Math.abs(y - eye()) < 88) {
+      eyeQueued = false;
+      launch();
+    }
+    if (autoCharge && charge >= 0.94) {
+      autoCharge = false;
+      release();
+    }
+
     age += dt;
     gun -= dt;
     immune -= dt;
@@ -244,7 +297,7 @@ export function passage(c: GameCtx, radio = false) {
     }
     if (!flight) dock();
     else if (flight === 1) {
-      px += dt * 588;
+      px += dt * (intent >= 0 ? 866 : 588);
 
       if (stage === total && launchMatch && px > 644 && Math.abs(py - eye()) < 114 && open <= 0) {
         open = 2.45;
@@ -277,6 +330,7 @@ export function passage(c: GameCtx, radio = false) {
         stage++;
         age = travel = 0;
         unlocked = false;
+        tow = false;
         attack = 0;
         c.sfx("tick");
       }
@@ -294,11 +348,15 @@ export function passage(c: GameCtx, radio = false) {
     if (attack <= 0) {
       attack = stage < total ? 2.15 : 1.13;
       const rear = stage < total && stage % 2 === 1;
+      if (sector >= 1 && stage < total && stage % 2)
+        orbs.push({ x: 620, y: y + (y > 520 ? -140 : 140), v: -221, power: 1 });
+      if (sector >= 3) orbs.push({ x: 663, y: stage === total ? eye() + 45 : gap(), v: -310, power: 1 });
       orbs.push({ x: rear ? -8 : 713, y: stage === total ? eye() : y, v: rear ? 204 : -213, power: 1 });
       if (stage === total) for (const j of [-1, 1]) orbs.push({ x: 635, y: eye() + j * 90, v: -244, power: 1 });
     }
     for (const a of orbs) {
       a.x += a.v * dt;
+      if (sector >= 2 && a.v === -221) a.y += Math.sin(t * 4) * dt * 213;
       for (let i = bits.length - 1; i >= 0; i--) {
         const b = contact(i);
         if (Math.hypot(b.x - a.x, b.y - a.y) < 30) {
@@ -341,7 +399,10 @@ export function passage(c: GameCtx, radio = false) {
         s.x = 880;
         c.fx.burst(576, eye(), "#fff39c", 6);
         if (hp <= 0) {
-          c.finish(c.progress >= c.goal);
+          finish = 1;
+          orbs.length = shots.length = 0;
+          c.fx.burst(580, eye(), rail, 56);
+          c.sfx("jump");
           return;
         }
       }
@@ -367,15 +428,17 @@ export function passage(c: GameCtx, radio = false) {
     if ((slot() ? 1 : -1) !== side) swap();
     steer({ x: 154, y: gap() });
   }
-  navigate(c, (word) => {
+  function targetPort(word: Round["target"]) {
     const i = call?.options.indexOf(word) ?? -1;
     if (i < 0) return;
-    const dest = port(i);
-    steer({ x: 154, y: dest });
-    if (listen >= 3.2 && !flight && Math.abs(y - dest) < 16) launch();
-  });
+    if (intent !== i && flight === 1) flight = -1;
+    intent = i;
+    queuedLaunch = false;
+    steer({ x: 154, y: port(i) });
+  }
+  navigate(c, targetPort, targetPort);
   function draw(g: G) {
-    g.fillStyle = "#0b1b39";
+    g.fillStyle = sky;
     g.fillRect(0, 0, 720, 1000);
     const view = 1,
       wake = 300 * (view - 1);
@@ -390,6 +453,28 @@ export function passage(c: GameCtx, radio = false) {
       }
       line(g, a, 296 + i * 34, a + 35, 296 + i * 34, "#45609d", 4);
     }
+    for (let i = 0; i < 7; i++) {
+      const h = 780 - ((i * 127 + t * 136 + travel * 286) % 890);
+      line(g, h, 257, h - 68, 355, rail + "40", 7);
+      line(g, h, 785, h - 68, 687, rail + "40", 7);
+      line(g, h - 68, 355, h - 68, 687, rail + "16", 3);
+    }
+    if (unlocked) {
+      const b = gap();
+      for (let j = -1; j <= 1; j++) {
+        g.strokeStyle = j ? rail + "71" : rail;
+        g.lineWidth = j ? 6 : 12;
+        g.beginPath();
+        g.moveTo(x - 50, y + j * 42);
+        g.bezierCurveTo(x + 105, y + j * 42, gate() - 97, b + j * 45, gate(), b + j * 45);
+        g.stroke();
+      }
+      for (let i = 0; i < 32; i++) {
+        const a = 754 - ((t * 947 + i * 97) % 907),
+          h = 263 + ((i * 51) % 498);
+        line(g, a, h, a + 76, h, rail + "70", 4);
+      }
+    }
     if (stage < total) {
       const a = gate(),
         b = gap(),
@@ -401,12 +486,19 @@ export function passage(c: GameCtx, radio = false) {
       }
 
       if (dropTime > 0)
-        types.forEach((w, i) => {
-          if (restore < 0 || restore === i) label(g, w, 130 + 176 * dropTime, 410 + 213 * i, 24, "#ffda66");
-        });
+        for (let i = 0; i < 2; i++) {
+          if (restore >= 0 && restore !== i) continue;
+          const X = 130 + 176 * dropTime,
+            Y = 410 + 213 * i;
+          oval(g, X, Y, 28, 28, "#162648");
+          ring(g, X, Y, 25, "#ffc959");
+          if (i === 0) {
+            ring(g, X, Y, 12, rail);
+            oval(g, X, Y, 4, 4, "white");
+          } else for (let d = -1; d <= 1; d += 2) line(g, X - 9, Y + 12 * d, X + 10, Y, rail, 7);
+        }
       if (small) {
         ring(g, a, b, 20, "#ffca68");
-        line(g, 38, b, a - 35, b, "#ffc97477", 4);
       }
     } else {
       const b = eye();
@@ -414,12 +506,15 @@ export function passage(c: GameCtx, radio = false) {
       oval(g, 622, b, 84, 104, "#ad5e9c");
       oval(g, 594, b, 59, 59, "#3c244d");
       oval(g, 577, b, 36, 36, "#ffb967");
+      if (eyeQueued) ring(g, 589, b, 93, rail, 0.5 + 0.45 * Math.sin(t * 7));
       if (!phase()) ring(g, 589, b, 63, "#ffcf78");
       if (open > 0) ring(g, 594, b, 84, "#7afee5", open / 2.45);
       ring(g, 594, b, 69, "white", hp / max);
     }
     for (const s of shots) line(g, s.x, s.y, s.x - 36, s.y, s.power > 1 ? "#fff68d" : "#73ffff", s.power > 1 ? 37 : 8);
     for (const a of orbs) {
+      line(g, a.x, a.y, a.x - a.v * 0.22, a.y, "#ff617896", 11);
+      ring(g, a.x, a.y, 21, "#ff644b");
       oval(g, a.x, a.y, 14, 14, "#ff565d");
       oval(g, a.x, a.y, 7, 7, "#ffe17b");
     }
@@ -427,7 +522,16 @@ export function passage(c: GameCtx, radio = false) {
       const b = contact(i);
       oval(g, b.x, b.y, 16, 16, "#9dfaff");
     }
+    if (short > 0) ring(g, x, y, short * 189, "#ff3456");
+    if (finish > 0)
+      for (let i = 0; i < 6; i++) ring(g, 580, eye(), (1.01 - finish) * 654 + i * 24, i % 2 ? rail : "#fff");
+    if (warp > 0)
+      for (let i = -1; i <= 1; i++) line(g, x - 28, y + 21 * i, x - 115 - 19 * Math.cos(t * 34), y + 26 * i, rail, 10);
     if (!flight) line(g, x, y, px, py, "#a0ffed", 8);
+    else {
+      ring(g, px, py, 29, rail);
+      line(g, px, py, px - flight * 56, py, rail + "99", 12);
+    }
     oval(g, px, py, 20, 20, "#4bfbe0");
     oval(g, px, py, 11, 11, "#205089");
     for (const j of [-1, 1]) line(g, x + 12, y, x - 26, y + 31 * j, "#73bde3", 17);
@@ -439,17 +543,30 @@ export function passage(c: GameCtx, radio = false) {
     slab(g, 0, 153, 720, 64, "#122543", 10);
     label(g, "⚑ " + stage + "/" + total, 138, 184);
     label(g, "◇ " + blocks, 360, 184);
-    label(g, "♥ ".repeat(shield), 584, 184, 23, "#ff9985");
+    for (let i = 0; i < 3; i++) slab(g, 520 + i * 39, 174, 32, 19, i < shield ? rail : "#3e4568", 5);
     if (call)
       call.options.forEach((w, i) => {
         const b = port(i);
         const aligned = Math.abs(y - b) < 54;
         ring(g, 599, b, 62, aligned ? "#ffff85" : "#91cdea", Math.min(1, listen / 3.2));
         c.item(g, w, call!.mode, 599, b, 106, { hl: +(c.hintOn && call!.target === w) });
-        if (aligned) line(g, x + 56, y, 533, b, "#ffdc72", 4);
+        if (aligned)
+          for (let j = 0; j < 3; j++) {
+            const X = 454 + j * 28;
+            line(g, X, b - 12, X + 11, b, rail, 5);
+            line(g, X, b + 12, X + 11, b, rail, 5);
+          }
       });
     slab(g, 286, 786, 148, 84, "#264472", 22);
-    label(g, open > 0 || holding ? "ϟ " + Math.round(charge * 100) + "%" : flight ? "↶" : "● →", 360, 830, 36);
+    if (open > 0 || holding) {
+      ring(g, 360, 828, 28, rail, Math.max(0.09, charge));
+      label(g, "⚡", 360, 828, 28);
+    } else {
+      const d = flight ? -1 : 1;
+      ring(g, 360 - 28 * d, 828, 16, rail);
+      line(g, 360 - 7 * d, 828, 360 + 41 * d, 828, "white", 8);
+      for (const j of [-1, 1]) line(g, 360 + 24 * d, 828 + 16 * j, 360 + 41 * d, 828, "white", 7);
+    }
   }
   onSurge(c, () => {
     orbs.length = 0;
@@ -462,6 +579,9 @@ export function passage(c: GameCtx, radio = false) {
     solve,
     act: trigger,
     dir(d: string) {
+      tow = false;
+      aimEye = eyeQueued = false;
+      intent = -1;
       steer({
         x: tx + (d === "right" ? 22 : d === "left" ? -22 : 0),
         y: ty + (d === "up" ? -23 : d === "down" ? 23 : 0),
@@ -472,10 +592,24 @@ export function passage(c: GameCtx, radio = false) {
       remove();
     },
     down(p: Pt) {
+      if (stage === total && p.x > 470 && p.y < 780) {
+        aimEye = true;
+        if (open > 0) {
+          autoCharge = holding = true;
+        } else {
+          eyeQueued = true;
+          c.sfx("tick");
+          c.fx.burst(584, eye(), rail, 8);
+        }
+        return;
+      }
       if (Math.abs(p.x - 360) < 82 && p.y >= 784) {
         trigger();
         return;
       }
+      tow = false;
+      aimEye = eyeQueued = false;
+      intent = -1;
       drag = p.y < 846;
       if (drag) steer(p);
       else if (p.x < 240) launch();
@@ -487,7 +621,7 @@ export function passage(c: GameCtx, radio = false) {
     },
     up() {
       drag = false;
-      release();
+      if (!autoCharge) release();
     },
     dbg: () => ({
       t,
